@@ -1,8 +1,8 @@
 import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
-import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
+import { ELEMENTS, FORM_BASE, HELD, ELS, FORM_IDS, def } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
+import { S, maxHp, charNeed, totalPending, pending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
 import { W, VW, VH } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
@@ -286,7 +286,11 @@ function hud(): void {
     button(x, ry, w, 26, act); ry += 32;
   };
   const pend = totalPending(), pts = pointsFree();
-  if (pend) badge(`${pend} mastery choice${pend > 1 ? 's' : ''} · T`, 'book');
+  if (pend) {
+    // Name what can be upgraded rather than counting choices: at the start Fire and Ball each have one, which reads as one level-up.
+    const ids = ([...ELS, ...FORM_IDS] as MId[]).filter(id => pending(id) > 0), names = ids.slice(0, 3).map(id => def(id).name).join(', ');
+    badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
+  }
   if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
 
   // --- boss bar, top centre ---
