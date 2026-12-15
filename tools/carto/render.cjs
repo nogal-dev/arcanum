@@ -6,7 +6,7 @@ const fs = require('fs'), path = require('path'), os = require('os');
 const [app, input, out] = process.argv.slice(2);
 if (!app || !input || !out) { console.error('Usage: node tools/carto/render.cjs <cartografo.html> <map.json> <out.png>'); process.exit(1); }
 const doc = JSON.parse(fs.readFileSync(input, 'utf8'));
-doc.objects = doc.objects.filter(o => o.k !== 'l' && o.t !== 'exit' && !String(o.t || '').startsWith('npc'));
+doc.objects = doc.objects.filter(o => o.k !== 'l' && o.t !== 'exit' && (process.env.KEEP_NPC || !String(o.t || '').startsWith('npc')));  // KEEP_NPC=1 keeps people (for sprite sheets)
 for (const o of doc.objects) delete o.lbl;
 const tmp = path.join(os.tmpdir(), 'carto-clean-' + process.pid + '.json'); fs.writeFileSync(tmp, JSON.stringify(doc));
 (async () => {
@@ -15,6 +15,8 @@ const tmp = path.join(os.tmpdir(), 'carto-clean-' + process.pid + '.json'); fs.w
   await p.getByText("I'm the GM").click(); await p.waitForTimeout(800);
   await p.getByText('Each map its own').click(); await p.waitForTimeout(1200);
   // "Import a map" on the home screen opens a file picker; give it the cleaned map.
+  // PATCH_JS: a snippet run in the app first, e.g. to draw a person without a hat (for sprite sheets).
+  if (process.env.PATCH_JS) await p.evaluate(process.env.PATCH_JS);
   await p.getByText('Import a map', { exact: true }).click(); await p.waitForTimeout(1200);
   // Then pick "Cartographer map" (a .json exported before), which opens the file picker.
   const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByRole('button', { name: /^Cartographer map/ }).click()]);
