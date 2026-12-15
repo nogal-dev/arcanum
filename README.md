@@ -24,7 +24,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - **Dash:** Space dashes a short way and makes you briefly untouchable, from the start; dashing through enemy magic that would have hit you is a perfect dodge, which teaches 50% more mastery than an ordinary dodge. The Blink node makes the dash go further.
 - **Shield:** a fifth base form taught by Old Maren. Raise a shield in front of you for 0.6 s to block enemy projectiles and line attacks from the front; you can't cast while it is up. A block in its first 0.2 s is a perfect block (more mastery). Enemies touching it get your element's status.
 - **Pacing:** every mastery level costs at least 60, so early levels take real time (about ball 2 after the first quest, 3 with the away bonus).
-- **Hollowmere is a Dungeon Cartographer map:** the village picture and its solids (buildings, trees, well, carts) come from a map made in the Dungeon Cartographer, scaled so one map square is 48 game units.
+- **Maps from the Dungeon Cartographer:** Hollowmere (a generated village) and the three outdoor zones (generated road maps: the Cinder Road is a desert road re-themed with ash and a lava river, the Saltmarsh a swamp, Stormcrag a mountain pass under cliffs). The pictures and their solids (buildings, trees, walls, cliffs, rivers) come from the Cartographer, scaled so one map square is 48 game units.
 - **Interface:** the game fills the window; wider screens see more of the world. ARPG layout: health and mana at the bottom left (an orb with a mana arc, or bars, chosen in Options), spells at the bottom right, experience as a purple line in 10 segments along the bottom, boss bar between them, Menu with the upgrade badges and notifications under it at the top left, the zone name at the top centre, up to 3 pinned quests at the top right (pin them in the journal).
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
@@ -77,8 +77,11 @@ Element milestones are written as effects that run when a spell of any form hits
 Some zones are drawn from maps made in the Dungeon Cartographer (a separate app, not in this repository).
 
 1. Keep the map file in `maps/<name>.carto.json` (exported from the Cartographer, or generated).
+Generate one with `node tools/carto/generate.cjs <path to cartografo.html> "A stretch of outdoors" "a swamp road" maps/<name>.carto.json`, or export it from the Cartographer.
+
 2. Render it to a clean image with the Cartographer itself (labels and NPC tokens are stripped):
    `node tools/carto/render.cjs <path to cartografo.html> maps/<name>.carto.json <out.png>`
-3. Turn it into game data: `python3 tools/carto/convert.py maps/<name>.carto.json <out.png> <name> 48 64`.
+3. To re-theme a generated map first (for example desert to burnt land): `python3 tools/carto/remix.py <in.json> <out.json> cinder`.
+4. Turn it into game data: `python3 tools/carto/convert.py maps/<name>.carto.json <out.png> <name> 48 64`.
    This writes `src/assets/<name>.webp` and `src/data/maps/<name>.ts` (size, solids, building names, road ends).
-4. Use it in a zone with `art`, `houses` from `rects`, `rocks` from `circles`, and add names, people and exits.
+5. Use it in a zone with `art`, `houses` from `rects`, `rocks` from `circles`, and add names, people and exits.

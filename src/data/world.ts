@@ -1,4 +1,7 @@
 import { MAP as HOLLOWMERE } from './maps/hollowmere';
+import { MAP as CINDER } from './maps/cinder';
+import { MAP as MARSH } from './maps/marsh';
+import { MAP as CRAG } from './maps/crag';
 import type { El, EnemyDef, QuestDef, CharNode } from '../types';
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -98,6 +101,30 @@ function scatter(seed: number, n: number, w: number, h: number, rmin: number, rm
 }
 const clearOf = (pts: [number, number, number][]) => (x: number, y: number) => pts.every(([px, py, pr]) => Math.hypot(x - px, y - py) > pr);
 
+type ArtMap = typeof HOLLOWMERE;
+/** Is (x, y) inside anything solid on the map, with a margin? */
+const solidAt = (m: ArtMap, x: number, y: number, pad: number) => m.rects.some(([rx, ry, rw, rh]) => x > rx - pad && x < rx + rw + pad && y > ry - pad && y < ry + rh + pad)
+  || m.circles.some(([cx, cy, cr]) => Math.hypot(x - cx, y - cy) < cr + pad);
+/** The nearest free spot to (x, y), searching outwards in rings. */
+function freeSpot(m: ArtMap, x: number, y: number, pad = 60): [number, number] {
+  for (let r = 0; r < 600; r += 24) for (let a = 0; a < 16; a++) {
+    const px = x + Math.cos(a / 16 * Math.PI * 2) * r, py = y + Math.sin(a / 16 * Math.PI * 2) * r;
+    if (px > pad && py > pad && px < m.w - pad && py < m.h - pad && !solidAt(m, px, py, pad)) return [Math.round(px), Math.round(py)];
+    if (r === 0) break;
+  }
+  return [x, y];
+}
+/** A zone drawn from a Cartographer map: its solids, with creature groups, boss and spawn moved to free ground. */
+function artZone(id: string, name: string, m: ArtMap, ground: string, lvl: [number, number], spawns: SpawnDef[], boss: { x: number; y: number; type: string }, exits: ExitDef[], spawn: [number, number]): ZoneDef {
+  const [bx, by] = freeSpot(m, boss.x, boss.y, 90);
+  return {
+    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 1,
+    spawns: spawns.map(s => { const [x, y] = freeSpot(m, s.x, s.y, 70); return { ...s, x, y }; }),
+    boss: { ...boss, x: bx, y: by }, exits, npcs: [], spawn: freeSpot(m, ...spawn, 20),
+    houses: m.rects.map(([x, y, w, h]) => [x, y, w, h, ''] as House), rocks: m.circles,
+  };
+}
+
 export const ZONES: Record<string, ZoneDef> = {
   // Hollowmere is drawn from a Dungeon Cartographer map (maps/hollowmere.carto.json): one map square is 48 units.
   // Its buildings, trees, well and carts are the solids; we add our own names, people and exits.
@@ -119,51 +146,34 @@ export const ZONES: Record<string, ZoneDef> = {
       { id: 'bram', name: 'Bram', x: 1560, y: 1250, c: '#f0c060', role: 'Village child' },
     ],
   },
-  cinder: {
-    id: 'cinder', name: 'Cinder Road', w: 2600, h: 1200, ground: '#2a1d19', speck: '#3a2620', lvl: [1, 4],
-    spawns: [
-      { x: 520, y: 380, n: 3, types: ['imp'] }, { x: 700, y: 860, n: 3, types: ['imp', 'brute'] },
-      { x: 1100, y: 520, n: 4, types: ['imp', 'devil'] }, { x: 1450, y: 900, n: 3, types: ['brute', 'devil'] },
-      { x: 1700, y: 340, n: 4, types: ['imp', 'devil', 'brute'] }, { x: 2050, y: 760, n: 4, types: ['imp', 'brute'] },
-    ],
-    boss: { x: 2300, y: 520, type: 'warden' },
-    exits: [
-      { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 2830, ty: 1176, label: 'Hollowmere' },
-      { x: 2560, y: 980, w: 40, h: 140, to: 'marsh', tx: 90, ty: 400, label: 'Saltmarsh' },
-      { x: 1300, y: 0, w: 120, h: 40, to: 'forge1', tx: 700, ty: 860, label: 'The Ember Forge (level 4–7)' },
-    ],
-    npcs: [],
-    rocks: scatter(11, 40, 2600, 1200, 16, 40, clearOf([[90, 600, 180], [2480, 1050, 180], [2300, 520, 220], [1360, 60, 150]])),
-  },
-  marsh: {
-    id: 'marsh', name: 'Saltmarsh', w: 2600, h: 1400, ground: '#16242a', speck: '#1f3238', lvl: [4, 8],
-    spawns: [
-      { x: 480, y: 700, n: 3, types: ['tide', 'wisp'] }, { x: 900, y: 300, n: 4, types: ['wisp', 'lurker'] },
-      { x: 1150, y: 1000, n: 4, types: ['tide', 'archer'] }, { x: 1600, y: 600, n: 4, types: ['lurker', 'archer', 'wisp'] },
-      { x: 1950, y: 1150, n: 4, types: ['tide', 'lurker'] }, { x: 2100, y: 350, n: 4, types: ['archer', 'wisp'] },
-    ],
-    boss: { x: 2350, y: 750, type: 'witch' },
-    exits: [
-      { x: 0, y: 330, w: 40, h: 140, to: 'cinder', tx: 2480, ty: 1050, label: 'Cinder Road' },
-      { x: 2560, y: 1200, w: 40, h: 140, to: 'crag', tx: 90, ty: 600, label: 'Stormcrag' },
-      { x: 1300, y: 1360, w: 120, h: 40, to: 'archive1', tx: 700, ty: 860, label: 'The Drowned Archive (level 7–10)' },
-    ],
-    npcs: [],
-    rocks: scatter(23, 44, 2600, 1400, 14, 36, clearOf([[90, 400, 180], [2480, 1270, 180], [2350, 750, 240], [1360, 1340, 150]])),
-  },
-  crag: {
-    id: 'crag', name: 'Stormcrag', w: 2800, h: 1400, ground: '#1e1d2c', speck: '#2a2840', lvl: [8, 12],
-    spawns: [
-      { x: 520, y: 900, n: 4, types: ['shaman', 'hawk'] }, { x: 900, y: 380, n: 4, types: ['hawk', 'sentinel'] },
-      { x: 1300, y: 1000, n: 5, types: ['shaman', 'sentinel', 'hawk'] }, { x: 1700, y: 500, n: 5, types: ['shaman', 'hawk'] },
-      { x: 2100, y: 1100, n: 5, types: ['sentinel', 'shaman'] },
-    ],
-    boss: { x: 2500, y: 600, type: 'tempest' },
-    exits: [{ x: 0, y: 530, w: 40, h: 140, to: 'marsh', tx: 2480, ty: 1270, label: 'Saltmarsh' },
-      { x: 1400, y: 0, w: 120, h: 40, to: 'spire1', tx: 700, ty: 860, label: 'The Sky Spire (level 11–14)' }],
-    npcs: [],
-    rocks: scatter(37, 46, 2800, 1400, 16, 44, clearOf([[90, 600, 180], [2500, 600, 260], [1460, 60, 150]])),
-  },
+  // The three outdoor zones are Dungeon Cartographer road maps (maps/<name>.carto.json; the Cinder Road is a desert
+  // road re-themed as burnt land with a lava river). Creature groups and bosses are nudged off anything solid.
+  cinder: artZone('cinder', 'Cinder Road', CINDER, '#3a3434', [1, 4], [
+      { x: 500, y: 430, n: 3, types: ['imp'] }, { x: 670, y: 1030, n: 3, types: ['imp', 'brute'] },
+      { x: 1060, y: 620, n: 4, types: ['imp', 'devil'] }, { x: 1600, y: 1080, n: 3, types: ['brute', 'devil'] },
+      { x: 1700, y: 410, n: 4, types: ['imp', 'devil', 'brute'] }, { x: 2000, y: 1000, n: 4, types: ['imp', 'brute'] },
+    ], { x: 2150, y: 760, type: 'warden' }, [
+      { x: 0, y: 720, w: 40, h: 144, to: 'hub', tx: 2830, ty: 1176, label: 'Hollowmere' },
+      { x: 2456, y: 720, w: 40, h: 144, to: 'marsh', tx: 90, ty: 744, label: 'Saltmarsh' },
+      { x: 1900, y: 0, w: 120, h: 40, to: 'forge1', tx: 700, ty: 860, label: 'The Ember Forge (level 4–7)' },
+    ], [70, 792]),
+  marsh: artZone('marsh', 'Saltmarsh', MARSH, '#2a3426', [4, 8], [
+      { x: 460, y: 1000, n: 3, types: ['tide', 'wisp'] }, { x: 860, y: 330, n: 4, types: ['wisp', 'lurker'] },
+      { x: 1100, y: 1200, n: 4, types: ['tide', 'archer'] }, { x: 1540, y: 700, n: 4, types: ['lurker', 'archer', 'wisp'] },
+      { x: 1870, y: 1250, n: 4, types: ['tide', 'lurker'] }, { x: 2020, y: 300, n: 4, types: ['archer', 'wisp'] },
+    ], { x: 2150, y: 900, type: 'witch' }, [
+      { x: 0, y: 672, w: 40, h: 144, to: 'cinder', tx: 2420, ty: 792, label: 'Cinder Road' },
+      { x: 2456, y: 480, w: 40, h: 144, to: 'crag', tx: 90, ty: 792, label: 'Stormcrag' },
+      { x: 1300, y: 1400, w: 120, h: 40, to: 'archive1', tx: 700, ty: 860, label: 'The Drowned Archive (level 7–10)' },
+    ], [70, 744]),
+  crag: artZone('crag', 'Stormcrag', CRAG, '#3a3026', [8, 12], [
+      { x: 500, y: 1100, n: 4, types: ['shaman', 'hawk'] }, { x: 860, y: 560, n: 4, types: ['hawk', 'sentinel'] },
+      { x: 1250, y: 1150, n: 5, types: ['shaman', 'sentinel', 'hawk'] }, { x: 1630, y: 620, n: 5, types: ['shaman', 'hawk'] },
+      { x: 2020, y: 1200, n: 5, types: ['sentinel', 'shaman'] },
+    ], { x: 2200, y: 760, type: 'tempest' }, [
+      { x: 0, y: 720, w: 40, h: 144, to: 'marsh', tx: 2420, ty: 552, label: 'Saltmarsh' },
+      { x: 1400, y: 1400, w: 120, h: 40, to: 'spire1', tx: 700, ty: 860, label: 'The Sky Spire (level 11–14)' },
+    ], [70, 792]),
 };
 
 // ---------- Dungeons ----------
@@ -201,14 +211,14 @@ export const DUNGEONS: DungeonDef[] = [
   { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'hub', x: 1440, y: 90, label: 'Leave the mine' },
     lvls: [[2, 3], [3, 4], [4, 5], [5, 5]], bossRoom: 'The heart of the mine', boss: 'stoneheart', guards: 'pebble',
     floors: [[['pebble']], [['pebble'], ['spiker'], ['pebble', 'spiker']], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']]] },
-  { key: 'forge', name: 'The Ember Forge', el: 'fire', ground: '#22140f', speck: '#3a1d14', hazard: 'eruption', out: { zone: 'cinder', x: 1360, y: 90, label: 'Leave the forge' },
+  { key: 'forge', name: 'The Ember Forge', el: 'fire', ground: '#22140f', speck: '#3a1d14', hazard: 'eruption', out: { zone: 'cinder', x: 1960, y: 90, label: 'Leave the forge' },
     lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The Forgemother\'s anvil', boss: 'forgemother', guards: 'cinderling',
     floors: [[['cinderling']], [['cinderling'], ['flarecaller'], ['cinderling', 'flarecaller']], [['cinderling', 'emberlancer'], ['flarecaller', 'emberlancer'], ['forgegolem', 'cinderling']]] },
-  { key: 'archive', name: 'The Drowned Archive', el: 'water', ground: '#0f1a22', speck: '#16283a', hazard: 'tide', out: { zone: 'marsh', x: 1360, y: 1300, label: 'Leave the archive' },
+  { key: 'archive', name: 'The Drowned Archive', el: 'water', ground: '#0f1a22', speck: '#16283a', hazard: 'tide', out: { zone: 'marsh', x: 1360, y: 1350, label: 'Leave the archive' },
     lvls: [[7, 8], [8, 9], [9, 10], [10, 10]], bossRoom: 'The flooded reading room', boss: 'archivist', guards: 'droplet',
     platforms: [[220, 180, 200, 120], [980, 180, 200, 120], [600, 560, 200, 120], [200, 700, 160, 110], [1040, 700, 160, 110]],
     floors: [[['droplet']], [['droplet'], ['eelstrike'], ['droplet', 'eelstrike']], [['droplet', 'jelly'], ['eelstrike', 'jelly'], ['warden2', 'droplet']]] },
-  { key: 'spire', name: 'The Sky Spire', el: 'wind', ground: '#1a1d2a', speck: '#262b40', hazard: 'gust', out: { zone: 'crag', x: 1460, y: 90, label: 'Climb down' },
+  { key: 'spire', name: 'The Sky Spire', el: 'wind', ground: '#1a1d2a', speck: '#262b40', hazard: 'gust', out: { zone: 'crag', x: 1460, y: 1350, label: 'Climb down' },
     lvls: [[11, 12], [12, 13], [13, 14], [14, 14]], bossRoom: 'The open summit', boss: 'sovereign', guards: 'zephyr',
     pits: [[250, 520, 60], [1150, 520, 60], [700, 250, 50], [520, 820, 45], [880, 820, 45]],
     floors: [[['zephyr']], [['zephyr'], ['galecaller'], ['zephyr', 'galecaller']], [['zephyr', 'skylancer'], ['galecaller', 'skylancer'], ['stormsentry', 'zephyr']]] },
