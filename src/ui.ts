@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.30</p></div>`;
+    </div><p class="ver">v0.31</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';

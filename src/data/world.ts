@@ -79,6 +79,8 @@ export interface ZoneDef {
   dark?: boolean;
   /** A picture drawn as the whole ground (from the Dungeon Cartographer); its houses and rocks are then invisible solids. */
   art?: string;
+  /** Bumped when the zone's map is replaced, so saved positions from the old map are not used. */
+  ver?: number;
   /** Names drawn over buildings on art maps: x, y, text. */
   signs?: [number, number, string][];
 }
@@ -101,7 +103,7 @@ export const ZONES: Record<string, ZoneDef> = {
   // Its buildings, trees, well and carts are the solids; we add our own names, people and exits.
   hub: {
     id: 'hub', name: 'Hollowmere', w: HOLLOWMERE.w, h: HOLLOWMERE.h, ground: '#2f5a26', speck: '#3a6a30', lvl: [0, 0] as [number, number], safe: true,
-    art: HOLLOWMERE.img,
+    art: HOLLOWMERE.img, ver: 1,
     spawns: [], spawn: [1500, 1268] as [number, number],
     exits: [{ x: 2888, y: 1106, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' },
       { x: 1380, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],

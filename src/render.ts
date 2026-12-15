@@ -3,7 +3,7 @@ import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
 import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
-import { W, VW, VH, setViewWidth } from './world';
+import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
 import { armourOpen } from './combat';
@@ -40,7 +40,9 @@ export function draw(): void {
   ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
   ctx.save();
   if (W.shake > 0 && settings.shake) { const m = W.shake * 22; ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m); }
-  ctx.translate(-cx, -cy);
+  ctx.scale(ZOOM, ZOOM); ctx.translate(-cx, -cy);
+  // In the world, the screen covers more ground than VW by VH.
+  const WV = VW / ZOOM, WH = VH / ZOOM;
 
   // ground: a Cartographer picture, or plain ground with a fixed speckle pattern
   const art = z.art ? artImage(z.art) : null;
@@ -48,7 +50,7 @@ export function draw(): void {
   else {
   ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h);
   ctx.fillStyle = z.speck;
-  for (let gx = Math.floor(cx / 48) * 48; gx < cx + VW + 48; gx += 48) for (let gy = Math.floor(cy / 48) * 48; gy < cy + VH + 48; gy += 48) {
+  for (let gx = Math.floor(cx / 48) * 48; gx < cx + WV + 48; gx += 48) for (let gy = Math.floor(cy / 48) * 48; gy < cy + WH + 48; gy += 48) {
     const h = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453, f = h - Math.floor(h);
     if (f < .35) ctx.fillRect(gx + f * 40, gy + (f * 97 % 1) * 40, 3, 3);
   }
@@ -75,7 +77,7 @@ export function draw(): void {
     ctx.fillStyle = '#8a6a44'; for (let x = fx; x <= fx + fw; x += 30) { ctx.fillRect(x - 3, fy - 4, 6, 8); ctx.fillRect(x - 3, fy + fh - 4, 6, 8); }
   }
   for (const [rx, ry, rr] of art ? [] : z.rocks) {
-    if (rx < cx - 60 || rx > cx + VW + 60 || ry < cy - 60 || ry > cy + VH + 60) continue;
+    if (rx < cx - 60 || rx > cx + WV + 60 || ry < cy - 60 || ry > cy + WH + 60) continue;
     ctx.fillStyle = '#00000055'; circle(rx + 5, ry + 6, rr); ctx.fill();
     if (z.safe) { ctx.fillStyle = '#2f5a38'; circle(rx, ry, rr); ctx.fill(); ctx.fillStyle = '#3c7046'; circle(rx - rr * .25, ry - rr * .25, rr * .6); ctx.fill(); }
     else { ctx.fillStyle = z.speck; circle(rx, ry, rr); ctx.fill(); }
@@ -146,7 +148,7 @@ export function draw(): void {
   }
 
   for (const e of W.E) {
-    if (e.x < cx - 80 || e.x > cx + VW + 80 || e.y < cy - 80 || e.y > cy + VH + 80) continue;
+    if (e.x < cx - 80 || e.x > cx + WV + 80 || e.y < cy - 80 || e.y > cy + WH + 80) continue;
     const a = e.def.attacks[e.atkIdx % e.def.attacks.length], ec = ELEMENTS[a.el].c;
     ctx.fillStyle = '#0006'; circle(e.x + 3, e.y + 4, e.r); ctx.fill();
     ctx.fillStyle = e.frozen > 0 ? '#bfe9ff' : e.stun > 0 ? '#9a94b8' : e.def.c; circle(e.x, e.y, e.r); ctx.fill();
@@ -212,7 +214,7 @@ export function draw(): void {
   ctx.restore();
   if (z.dark) {
     // Dungeons are dark: only the area around you is lit.
-    const sx = P.x - cx, sy = P.y - cy, g = ctx.createRadialGradient(sx, sy, 160, sx, sy, 520);
+    const sx = (P.x - cx) * ZOOM, sy = (P.y - cy) * ZOOM, g = ctx.createRadialGradient(sx, sy, 160 * ZOOM, sx, sy, 520 * ZOOM);
     g.addColorStop(0, '#00000000'); g.addColorStop(1, '#000000d0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
   }

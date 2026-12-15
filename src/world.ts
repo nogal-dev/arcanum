@@ -3,6 +3,10 @@ import type { El, Ent, Enemy, Fx, Mods, Player, Proj, TrapE, Summon, Tele, Txt, 
 /** The view is always 600 units tall; its width follows the window's shape, so wider screens see more of the world. */
 export const VH = 600;
 export let VW = 960;
+/** The world is drawn at this scale, so you see more of it; the interface keeps its size. */
+export const ZOOM = .8;
+/** How much of the world fits on screen, in world units. */
+export const worldView = (): [number, number] => [VW / ZOOM, VH / ZOOM];
 export function setViewWidth(w: number): void { VW = Math.max(600, Math.min(1800, Math.round(w))); }
 export type Mode = 'start' | 'play' | 'menu' | 'dead';
 

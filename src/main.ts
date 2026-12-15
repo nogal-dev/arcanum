@@ -2,6 +2,7 @@ import { S, save, toasts, applyAway, initSlots } from './state';
 import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
+import { ZONES } from './data/world';
 import { setHandlers, openTitle, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, render } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
@@ -10,7 +11,12 @@ function resume(): void { if (W.mode === 'menu') W.mode = 'play'; }
 /** A slot has just been loaded into S: continue it where it was left, or begin a new one in the village. */
 function play(): void {
   W.bossDown = {};
-  applyAway(); resetPlayer(); enterZone(S.zone, S.px, S.py);
+  applyAway(); resetPlayer();
+  // A save from before this zone's map was replaced: its position belongs to the old map, so start at the spawn.
+  const z = ZONES[S.zone];
+  if (!z) enterZone('hub', ...ZONES.hub.spawn!);
+  else if ((S.zoneVer || 0) !== (z.ver || 0)) z.spawn ? enterZone(S.zone, ...z.spawn) : enterZone('hub', ...ZONES.hub.spawn!);
+  else enterZone(S.zone, S.px, S.py);
   W.mode = 'play';
 }
 setHandlers(resume, play);

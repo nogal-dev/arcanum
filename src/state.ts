@@ -1,6 +1,6 @@
 import type { El, Form, MId, Mods, Save, CharStat } from './types';
 import { EL_SPEED, ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choiceLevels, options, NEIGH, SPILL, FORM_FIRST, DERIVED_NEED, mileOpts } from './data/magic';
-import { CHAR_NODES } from './data/world';
+import { CHAR_NODES, ZONES } from './data/world';
 
 // ---------- notifications (read by the UI) ----------
 export interface Toast { text: string; c: string; t: number; n: number }
@@ -51,6 +51,7 @@ export interface SlotMeta { el: El | null; lvl: number; zone: string; insight: n
 export function save(): void {
   if (!slot) return;
   S.lastSeen = Date.now();
+  S.zoneVer = ZONES[S.zone]?.ver || 0;
   put(slotKey(slot), JSON.stringify(S));
   writeMeta();
 }

@@ -134,4 +134,6 @@ export interface Save {
   played: number;
   /** Quests shown in the tracker, at most 3. */
   pinned: string[];
+  /** Map version of the zone you saved in; a newer map means you start at its spawn. */
+  zoneVer?: number;
 }

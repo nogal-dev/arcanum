@@ -1,6 +1,6 @@
 import { ZONES } from './data/world';
 import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M } from './state';
-import { W, VW, VH, blankEnt, txt } from './world';
+import { W, blankEnt, txt, ZOOM, worldView } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
 import { updateEnemies, populate } from './enemies';
@@ -22,7 +22,7 @@ export function resetPlayer(): void {
 }
 
 /** Screen-space mouse to world-space. */
-export const aim = (): [number, number] => [W.mouse.x + W.cam.x, W.mouse.y + W.cam.y];
+export const aim = (): [number, number] => [W.mouse.x / ZOOM + W.cam.x, W.mouse.y / ZOOM + W.cam.y];
 
 let lastSealMsg = -9;
 
@@ -151,10 +151,11 @@ export function update(dt: number): void {
   if (charStat('secondWind') > 0 && P.hp > 0 && P.hp < P.max * .3 && W.secondWind <= 0) { P.hp += P.max * .25; W.secondWind = 60; toast('Second wind!', '#7ee07e'); }
   if (P.hp <= 0) { W.mode = 'dead'; W.deadT = 2.2; }
 
-  W.cam.x = Math.max(0, Math.min(z.w - VW, P.x - VW / 2));
-  W.cam.y = Math.max(0, Math.min(z.h - VH, P.y - VH / 2));
-  if (z.w < VW) W.cam.x = (z.w - VW) / 2;
-  if (z.h < VH) W.cam.y = (z.h - VH) / 2;
+  const [vw, vh] = worldView();
+  W.cam.x = Math.max(0, Math.min(z.w - vw, P.x - vw / 2));
+  W.cam.y = Math.max(0, Math.min(z.h - vh, P.y - vh / 2));
+  if (z.w < vw) W.cam.x = (z.w - vw) / 2;
+  if (z.h < vh) W.cam.y = (z.h - vh) / 2;
   S.px = P.x; S.py = P.y;
   // The away bonus is only spent while adventuring, never in the village.
   if (!z.safe && S.rested > 0) S.rested = Math.max(0, S.rested - dt);
