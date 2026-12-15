@@ -64,16 +64,23 @@ function push(e: Ent, fx: number, fy: number, force: number): void {
 }
 
 // ---------- statuses ----------
+/** How many stacks of burning you can keep on an enemy: 3 to start, +1 at fire mastery 10, 20 and 30, +3 with Stoke. */
+export const burnMax = (): number => 3 + [10, 20, 30].filter(L => levelOf('fire') >= L).length + (M('fire', 'Stoke') ? 3 : 0);
 function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number, infused = false): void {
   // A status applied through an infusion only gets the milestones the spell carries.
   const pm = (id: El, n: string) => byPlayer && M(id, n) && (!infused || !!mods?.carry?.includes(n));
   let dur = BASE_STATUS[el] * (1 + (mods?.statusDur || 0));
   const str = 1 + (mods?.statusStr || 0);
   if (el === 'fire') {
+    // Burning does not depend on how hard the hit was: each fire hit adds stacks, and each stack burns for a set amount
+    // that grows with your fire mastery and damage bonuses. Slow heavy spells add no more than fast light ones.
     if (pm('fire', 'Kindling')) dur *= 1.5;
-    const maxStacks = pm('fire', 'Stoke') ? 3 : 1;
-    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str * (pm('fire', 'Inferno') ? 1.6 : 1) * (byPlayer && S.seals.includes('embers') ? 1.2 : 1));
-    t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + 1);
+    const maxStacks = !byPlayer ? 3 : burnMax();
+    const perStack = byPlayer
+      ? 3 * (1 + (mods?.dmg || 0)) * (1 + .03 * levelOf('fire')) * (pm('fire', 'Inferno') ? 1.6 : 1) * (S.seals.includes('embers') ? 1.2 : 1)
+      : Math.max(.5, t.max * .006);
+    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, perStack * str);
+    t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + (pm('fire', 'Flashpoint') ? 2 : 1));
   } else if (el === 'earth') {
     // Earth staggers instead of pushing: a short stun, then the target cannot be staggered again until Staggered wears off.
     if (t.st.earth <= 0) {
@@ -304,7 +311,7 @@ export function enemyDied(e: Enemy): void {
 function explode(e: Enemy): void {
   const ref = Math.max(10, e.max * .08);
   ring(e.x, e.y, 70, ELEMENTS.fire.c, .4); txt(e.x, e.y - 30, 'Combustion', ELEMENTS.fire.c, true);
-  for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, e.burnDps * 4 + ref, ELEMENTS.fire.c, true);
+  for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, e.burnDps * e.burnStacks * 2 + ref, ELEMENTS.fire.c, true);
 }
 function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
   const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
@@ -316,13 +323,15 @@ function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
 let wildT = 0, stormT = 0;
 export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): void {
   const burning = t.st.fire > 0;
-  if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) * (byPlayerMilestones && M('fire', 'Flashpoint') ? 1.5 : 1) : 1);
+  if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) : 1);
   if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;
   if (t.st.steam > 0) t.hp -= t.steamDps * dt;
   if (t.st.steel > 0) t.hp -= t.bleedDps * dt; else t.bleedDps = 0;
   if (t.st.sand > 0) t.hp -= t.sandDps * dt; else t.erode = 0;
   if (t.frozen > 0 && byPlayerMilestones && M('frost', 'Frostbite')) t.hp -= Math.max(4, t.max * .03) * dt;
   for (const k in t.st) { const el = k as El; t.st[el] = Math.max(0, t.st[el] - dt); }
+  // When burning runs out, stacks fall off one per second instead of all at once.
+  if (burning && t.st.fire <= 0 && t.burnStacks > 1) { t.burnStacks--; t.st.fire = 1; }
   if (burning && t.st.fire <= 0 && t.team === 'enemy' && t.hp > 0 && byPlayerMilestones && M('fire', 'Embers')) {
     // Burning that runs out jumps to two nearby enemies.
     W.E.filter(o => o !== t && o.hp > 0 && o.st.fire <= 0 && Math.hypot(o.x - t.x, o.y - t.y) < 120).slice(0, 2)

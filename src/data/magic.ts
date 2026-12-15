@@ -2,9 +2,9 @@ import type { El, Form, MId, ElementDef, FormDef, ComboDef, Stat, Mile } from '.
 
 // Element tree: base elements on the compass points, derived ones between their parents.
 export const ELEMENTS: Record<El, ElementDef> = {
-  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', tag: 'Raw, relentless damage', desc: 'Sets enemies burning, so every hit keeps hurting after it lands.', miles: [
-    [3, 'Kindling', 'Burning lasts 50% longer.', 'Flashpoint', 'Burning deals its damage 50% faster.', 'Burning lasts 50% longer and burns 50% faster.'],
-    [6, 'Stoke', 'Burning stacks up to three times.', 'Inferno', 'Burning is 60% stronger.', 'Burning stacks up to three times, and each stack is 60% stronger.'],
+  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', tag: 'Raw, relentless damage', desc: 'Every fire hit adds a stack of burning, up to 3 at first and more as your fire mastery grows. Each stack burns on its own, so the longer you keep at an enemy, the more it hurts.', miles: [
+    [3, 'Kindling', 'Burning lasts 50% longer.', 'Flashpoint', 'Each fire hit adds 2 stacks of burning instead of 1.', 'Burning lasts 50% longer, and each fire hit adds 2 stacks.'],
+    [6, 'Stoke', 'Burning stacks 3 more times.', 'Inferno', 'Each stack of burning is 60% stronger.', 'Burning stacks 3 more times, and each stack is 60% stronger.'],
     [10, 'Combustion', 'Burning enemies explode when they die.', 'Backdraft', 'Every fifth fire hit on a burning enemy makes it explode.', 'Burning enemies explode when they die, and every fifth fire hit on one explodes it too.'],
     [15, 'Wildfire', 'Burning spreads to a nearby enemy every 2 seconds.', 'Embers', 'When burning ends, it jumps to two nearby enemies.', 'Burning spreads every 2 seconds, and jumps to two enemies when it ends.'],
     [20, 'Searing', 'Burning enemies take 20% more fire damage.', 'Cauterize', 'Fire hits on burning enemies have +25% critical chance.', 'Burning enemies take 20% more fire damage, and fire crits on them 25% more often.']] },

@@ -140,6 +140,8 @@ export function draw(): void {
     glyph(a.form, e.x, e.y, e.r * 1.25, '#ffffffcc');
     let si = 0;
     for (const k in e.st) if (e.st[k as keyof typeof e.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(e.x - e.r + si * 8, e.y + e.r + 6, 3); ctx.fill(); si++; }
+    // Burning stacks: small embers on the left above the health bar.
+    if (e.st.fire > 0) for (let k = 0; k < e.burnStacks; k++) { ctx.fillStyle = ELEMENTS.fire.c; circle(e.x - e.r + 3 + k * 6, e.y - e.r - 15, 2.4); ctx.fill(); }
     // Soak layers: small drops above the health bar; the third means the next water hit crashes.
     if (e.st.water > 0 && e.soak > 0) for (let k = 0; k < e.soak; k++) { ctx.fillStyle = e.soak >= 3 ? '#9fd0ff' : ELEMENTS.water.c; circle(e.x + e.r - 4 - k * 8, e.y - e.r - 15, 3); ctx.fill(); }
     ctx.fillStyle = '#0009'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2, 4);
