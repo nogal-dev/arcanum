@@ -4,32 +4,25 @@ Usage: python3 tools/carto/compose.py <recipe> [seed]
 Recipes: cinder, marsh, crag (see RECIPES below).
 
 Writes maps/<recipe>.carto.json (a normal Cartographer map: open it in the app to edit it by hand)
-and maps/<recipe>.layout.json (what the game needs to know: entry, exits, open clearings for
-creature groups, the boss arena), in map squares.
+and maps/<recipe>.layout.json (what the game needs to know: exits, open clearings for creature
+groups, the boss arena), in map squares.
 
 A map is built in layers, with the app's own floors, paths and objects:
-  1. a base floor with natural patches of other floors (value noise);
-  2. roads: a main road and branches that wander between waypoints (path strokes);
-  3. rivers of water, lava or chasms crossing the map, with a bridge wherever a road crosses;
-  4. pools (blobs of water or lava) and rock walls along the edges and in outcrops;
+  1. a base floor with one or two large zones of other floors (value noise), small leftovers removed;
+  2. one road with its side paths as branches of the same path (the way the Cartographer's village
+     generator joins its streets, so they meet without seams);
+  3. rivers of water, lava or chasms, with a bridge wherever the road or a branch crosses;
+  4. pools of water or lava, and rock walls along the edges;
   5. open clearings kept free for fights, and a boss arena;
-  6. trees, rocks and plants scattered from the biome's list, kept off roads and clearings.
+  6. formations (a big rock or two with smaller rocks and rubble around them) and scattered trees,
+     rocks and plants, placed on the quarter-square grid, turned, and in several sizes and colours.
+What blocks what (and how the game sees each object) is in shapes.py.
 """
 import json, math, os, random, sys, time
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from shapes import SOLID_FLOORS, LAVA_FLOORS, TALL, LOW, LAVA, foot, circles as solid_circles
 
-# Floors that block movement (same set as convert.py).
-SOLID = set('wKLYZ90αβγδεpgáéÍh')
-# Props that block movement, with the radius (in squares) the game gives them; see convert.py.
-SOLID_PROPS = {'bareTree', 'bareTreeA', 'bareLobed', 'pine', 'barePineTop', 'treeA', 'tree', 'lobed', 'willowTop', 'cursedTree',
-               'cursedTreeA', 'cursedLobed', 'ruffle', 'bigRockA', 'bigRockB', 'rockCluster', 'rockSlab', 'glMenhir', 'snowRock'}
-SIZE = {'bareTree': 2, 'bareTreeA': 2, 'bareLobed': 2, 'pine': 2, 'barePineTop': 2, 'treeA': 2, 'tree': 2, 'lobed': 2, 'ruffle': 2,
-        'cursedTree': 2, 'cursedTreeA': 2, 'cursedLobed': 2, 'willowTop': 3, 'bigRockA': 2, 'swampGas': 2, 'fallenWillow': 2,
-        'fallenPine': 2, 'snowDrift': (2, 1), 'bigRockB': (2, 1), 'rockSlab': (2, 1), 'hollowLog': (3, 1), 'log': (3, 1)}
-
-
-def size_of(t):
-    s = SIZE.get(t, 1)
-    return (s, s) if isinstance(s, int) else s
+q4 = lambda v: round(v * 4) / 4  # the Cartographer's fine grid: a quarter square
 
 
 # ---------------------------------------------------------------- noise
@@ -125,6 +118,27 @@ class DistField:
 
 
 # ---------------------------------------------------------------- the composer
+def despeckle(T, W, H, min_size, keep=''):
+    """Floor leftovers smaller than min_size squares take the floor that surrounds them most."""
+    seen = [[False] * W for _ in range(H)]
+    for y0 in range(H):
+        for x0 in range(W):
+            if seen[y0][x0]: continue
+            code = T[y0][x0]
+            comp, todo, border = [], [(x0, y0)], {}
+            seen[y0][x0] = True
+            while todo:
+                x, y = todo.pop(); comp.append((x, y))
+                for nx, ny in ((x + 1, y), (x - 1, y), (x, y + 1), (x, y - 1)):
+                    if not (0 <= nx < W and 0 <= ny < H): continue
+                    if T[ny][nx] == code:
+                        if not seen[ny][nx]: seen[ny][nx] = True; todo.append((nx, ny))
+                    else: border[T[ny][nx]] = border.get(T[ny][nx], 0) + 1
+            if code in keep or len(comp) >= min_size or not border: continue
+            fill = max(border, key=border.get)
+            for x, y in comp: T[y][x] = fill
+
+
 def compose(name, R, seed):
     rng = random.Random(seed)
     W, H = R['w'], R['h']
@@ -135,37 +149,43 @@ def compose(name, R, seed):
         uid[0] += 1
         return f'c{seed % 100000:05d}{uid[0]:05d}'
 
-    # 1. Floor patches, in order: later ones paint over earlier ones.
-    for code, scale, thr, *rest in R.get('patches', []):
-        n = Fbm(rng, W, H, scale)
-        band = rest[0] if rest else None  # optional (y0, y1): only within these rows, fading at the edges
+    # 1. Large floor zones, in order: later ones paint over earlier ones.
+    for code, scale, thr, *rest in R.get('zones', []):
+        n = Fbm(rng, W, H, scale, 2)
+        band = rest[0] if rest else None  # optional (y0, y1): only within these rows, thinning towards the band's edge
         for y in range(H):
             for x in range(W):
                 v = n.at(x, y)
                 if band:
                     y0, y1 = band
                     if y < y0 or y > y1: continue
-                    v -= .2 * max(0, 1 - min(y - y0 if y0 > 0 else 99, y1 - y if y1 < H else 99) / 6)  # thins out towards the band's edge
+                    v -= .25 * max(0, 1 - min(y - y0 if y0 > 0 else 99, y1 - y if y1 < H else 99) / 7)
                 if v > thr: T[y][x] = code
 
-    # 2. Roads.
+    # 2. The road: a main road and side paths, all one path object (branches join without seams).
     roads = []
     for rd in R['roads']:
         way = [tuple(p) for p in rd['way']]
-        if 'from' in rd:  # a branch: starts on an earlier road
-            way[0] = point_on(roads[rd['from']]['pts'], rd['at'])
+        if 'from' in rd: way[0] = point_on(roads[rd['from']]['pts'], rd['at'])  # a branch starts on an earlier road
         pts = wander(rng, way, W, H, rd.get('amp', 2.5))
-        roads.append({'pts': pts, 'st': rd['st'], 'w': rd['w']})
+        if 'from' in rd: pts[0] = [round(way[0][0], 2), round(way[0][1], 2)]
+        roads.append({'pts': pts, 'w': rd['w']})
     road_d = DistField(W, H)
     for r in roads: road_d.add(r['pts'], 10)
+    main_w = roads[0]['w']
 
-    # 3. Rivers (water, lava or chasms), and bridges where roads cross them.
+    # 3. Rivers (water, lava or chasms), and bridges where the road or a branch crosses them.
     rivers = []
     for rv in R.get('rivers', []):
         pts = wander(rng, [tuple(p) for p in rv['way']], W, H, rv.get('amp', 3), 3)
         rivers.append({'pts': pts, 'st': rv['st'], 'w': rv['w']})
     river_d = DistField(W, H)
     for r in rivers: river_d.add(r['pts'], 8)
+    river_w = max([r['w'] for r in rivers] or [0])
+    # Rivers run over the base floor, so they never melt into a zone of bog water or similar.
+    for y in range(H):
+        for x in range(W):
+            if river_d.d[y][x] < max([r['w'] for r in rivers] or [0]) / 2 + 1.5: T[y][x] = R['base']
     bridges = []
     for rv in rivers:
         for rd in roads:
@@ -182,17 +202,16 @@ def compose(name, R, seed):
     # 4. Clearings: open ground for creature groups, spread along the map; and the boss arena.
     clear = [dict(c) for c in R.get('fixed', [])]
     tries = 0
-    while len(clear) < R['clearings'] and tries < 5000:
+    while len(clear) < R['clearings'] and tries < 8000:
         tries += 1
         x, y = 6 + rng.random() * (W - 12), 5 + rng.random() * (H - 10)
         r = 3.5 + rng.random() * 2
-        if road_d.at(x, y) > 14 or river_d.at(x, y) < r + 2: continue
+        if road_d.at(x, y) > 12 or river_d.at(x, y) < r + 2 or x < 12: continue
         if any(math.hypot(x - c['x'], y - c['y']) < r + c['r'] + 4 for c in clear): continue
-        if x < 12: continue  # leave the entry quiet
         clear.append({'x': round(x, 1), 'y': round(y, 1), 'r': round(r, 1)})
     in_clear = lambda x, y, pad=0: any(math.hypot(x - c['x'], y - c['y']) < c['r'] + pad for c in clear)
 
-    # Exits: where roads reach the edge (the recipe names them).
+    # Exits: where the road or a branch reaches the edge (the recipe names them).
     exits = []
     for ex in R['exits']:
         pts = roads[ex['road']]['pts']
@@ -203,93 +222,151 @@ def compose(name, R, seed):
         else: rect = [x - 1.5, H - 2, 3, 2]
         exits.append({'id': ex['id'], 'x': round(rect[0], 2), 'y': round(rect[1], 2), 'w': rect[2], 'h': rect[3]})
     near_exit = lambda x, y, pad: any(e['x'] - pad < x < e['x'] + e['w'] + pad and e['y'] - pad < y < e['y'] + e['h'] + pad for e in exits)
-
     keep_open = lambda x, y, pad: road_d.at(x, y) < pad or in_clear(x, y, 1.5) or near_exit(x, y, 4)
 
-    # 5. Pools of water or lava (solid floors usually), away from roads and clearings.
+    # 5. Pools of water or lava, away from the road and clearings.
     for code, count, rmin, rmax in R.get('pools', []):
         n = Fbm(rng, W, H, 3, 2)
         made = 0
-        for _ in range(count * 40):
+        for _ in range(count * 60):
             if made >= count: break
             cx, cy, r = 4 + rng.random() * (W - 8), 4 + rng.random() * (H - 8), rmin + rng.random() * (rmax - rmin)
             if road_d.at(cx, cy) < r + 3 or in_clear(cx, cy, r + 2) or river_d.at(cx, cy) < r + 2 or near_exit(cx, cy, r + 4): continue
+            if T[int(cy)][int(cx)] != R['base']: continue  # pools sit on the base floor, with clean edges
             made += 1
             for y in range(max(0, int(cy - r - 2)), min(H, int(cy + r + 3))):
                 for x in range(max(0, int(cx - r - 2)), min(W, int(cx + r + 3))):
                     if math.hypot(x + .5 - cx, y + .5 - cy) < r * (.75 + .5 * n.at(x, y)) and not keep_open(x + .5, y + .5, 2.5):
                         T[y][x] = code
 
-    # 6. Rock walls: along the edges (a ragged depth) and as outcrops inside.
+    # 6. Rock walls along the edges: a ragged depth, then rounded.
     wl = R.get('walls')
     if wl:
-        n, m = Fbm(rng, W, H, wl.get('scale', 7)), Fbm(rng, W, H, 5)
+        n, m = Fbm(rng, W, H, wl.get('scale', 10)), Fbm(rng, W, H, 6)
+        gap = main_w / 2 + wl.get('road_gap', 2)
         for y in range(H):
             for x in range(W):
                 cx, cy = x + .5, y + .5
                 depth = wl['depth'][0] + (wl['depth'][1] - wl['depth'][0]) * n.at(x, y)
                 edge = min([d for side, d in (('n', cy), ('s', H - cy), ('w', cx), ('e', W - cx)) if side in wl['sides']] or [1e9])
-                wall = edge < depth or m.at(x, y) > wl.get('outcrop', 2)
-                if wall and not keep_open(cx, cy, R['roads'][0]['w'] / 2 + wl.get('road_gap', 2)):
-                    T[y][x] = wl['code']
-        # Round the shapes: a few passes where a square becomes wall if most of its neighbours are (and stops being one if few are).
-        for _ in range(wl.get('smooth', 2)):
+                if (edge < depth or m.at(x, y) > wl.get('outcrop', 2)) and not keep_open(cx, cy, gap): T[y][x] = wl['code']
+        for _ in range(wl.get('smooth', 3)):
             old = [row[:] for row in T]
             for y in range(H):
                 for x in range(W):
-                    n = sum(old[yy][xx] == wl['code'] if 0 <= xx < W and 0 <= yy < H else 1
-                            for yy in (y - 1, y, y + 1) for xx in (x - 1, x, x + 1))
-                    if old[y][x] == wl['code'] and n <= 3: T[y][x] = R['base']
-                    elif old[y][x] != wl['code'] and n >= 6 and not keep_open(x + .5, y + .5, R['roads'][0]['w'] / 2 + wl.get('road_gap', 2)): T[y][x] = wl['code']
+                    k = sum(old[yy][xx] == wl['code'] if 0 <= xx < W and 0 <= yy < H else 1 for yy in (y - 1, y, y + 1) for xx in (x - 1, x, x + 1))
+                    if old[y][x] == wl['code'] and k <= 3: T[y][x] = R['base']
+                    elif old[y][x] != wl['code'] and k >= 6 and not keep_open(x + .5, y + .5, gap): T[y][x] = wl['code']
 
-    # 7. Scatter: trees, rocks and plants. Solid ones keep off roads, clearings, exits and each other.
-    placed = []  # solid props: (centre x, centre y, radius)
-    def free(t, x, y):
-        w, h = size_of(t); cx, cy = x + w / 2, y + h / 2
-        if not (0 <= x and x + w <= W and 0 <= y and y + h <= H): return None
-        cells = [T[int(yy)][int(xx)] for yy in (y, y + h - .01) for xx in (x, x + w - .01)]
-        if any(c in SOLID for c in cells): return None
-        if river_d.at(cx, cy) < river_w_max / 2 + .9: return None
-        if t in SOLID_PROPS:
-            if road_d.at(cx, cy) < rd_w_max / 2 + 1.6 or in_clear(cx, cy, 1) or near_exit(cx, cy, 3): return None
-            if river_d.at(cx, cy) < river_w_max / 2 + 1.2: return None
-            if any(math.hypot(cx - px, cy - py) < 1.7 for px, py, _ in placed): return None
-        return cx, cy
-    rd_w_max = max(r['w'] for r in roads)
-    river_w_max = max([r['w'] for r in rivers] or [0])
+    # Remove small floor leftovers: only large zones stay.
+    despeckle(T, W, H, R.get('min_zone', 40), keep=''.join(c for c, *_ in R.get('pools', [])))
+
+    # Where lava and water are, for objects that like to be near them.
+    lava_d, water_d = DistField(W, H), DistField(W, H)
+    for y in range(H):
+        for x in range(W):
+            if T[y][x] in LAVA_FLOORS: lava_d.d[y][x] = 0
+            elif T[y][x] in 'gÍѮ': water_d.d[y][x] = 0
+    for r in rivers: (lava_d if r['st'] == 'lava' else water_d).add(r['pts'], 6)
+    for f in (lava_d, water_d):  # spread the zeros a few squares (cheap chamfer pass)
+        for _ in range(2):
+            for y in range(H):
+                for x in range(W):
+                    for nx, ny, c in ((x - 1, y, 1), (x, y - 1, 1), (x - 1, y - 1, 1.41), (x + 1, y - 1, 1.41)):
+                        if 0 <= nx < W and 0 <= ny < H and f.d[ny][nx] + c < f.d[y][x]: f.d[y][x] = f.d[ny][nx] + c
+            for y in range(H - 1, -1, -1):
+                for x in range(W - 1, -1, -1):
+                    for nx, ny, c in ((x + 1, y, 1), (x, y + 1, 1), (x + 1, y + 1, 1.41), (x - 1, y + 1, 1.41)):
+                        if 0 <= nx < W and 0 <= ny < H and f.d[ny][nx] + c < f.d[y][x]: f.d[y][x] = f.d[ny][nx] + c
+
+    # 7. Objects. Every solid one (tall, low or lava) keeps its circles apart from the others, off the road,
+    # clearings, exits and rivers; decoration keeps off the road and rivers.
+    placed = []  # solid circles (x, y, r)
+    road_max = max(r['w'] for r in roads)
+
+    def place(t, x, y, rot=0, opts=None, size=None, overlap=.1, allow_lava=False):
+        o = {'id': oid(), 'k': 'p', 't': t, 'x': q4(x), 'y': q4(y), 'r': rot}
+        if size: o['w'], o['h'] = size
+        if opts: o.update(opts)
+        w, h = foot(o)
+        if not (0 <= o['x'] and o['x'] + w <= W and 0 <= o['y'] and o['y'] + h <= H): return False
+        cx, cy = o['x'] + w / 2, o['y'] + h / 2
+        cells = {T[int(yy)][int(xx)] for yy in (o['y'] + .1, o['y'] + h - .1, cy) for xx in (o['x'] + .1, o['x'] + w - .1, cx)}
+        if cells & SOLID_FLOORS: return False
+        if cells & LAVA_FLOORS and not allow_lava: return False
+        if river_d.at(cx, cy) < river_w / 2 + max(w, h) / 2 + .3: return False
+        cs = solid_circles(o)
+        if cs:
+            for x0, y0, r0, k in cs:
+                if road_d.at(x0, y0) < road_max / 2 + r0 + .6 or in_clear(x0, y0, r0) or near_exit(x0, y0, 3): return False
+                if any(math.hypot(x0 - px, y0 - py) < r0 + pr - overlap for px, py, pr in placed): return False
+            placed.extend((x0, y0, r0) for x0, y0, r0, _ in cs)
+        elif road_d.at(cx, cy) < road_max / 2 + .2: return False
+        if o.get('w') == foot({'t': t})[0] and o.get('h') == foot({'t': t})[1]: o.pop('w'); o.pop('h')
+        objects.append(o)
+        return True
+
+    def pick(types):
+        t = rng.choices(types, [e[1] for e in types])[0]
+        return t[0], (t[2] if len(t) > 2 else None)
+
+    def mask_ok(grp, x, y, n):
+        if n and n.at(x, y) < grp['thr']: return False
+        if grp.get('on') and T[int(y)][int(x)] not in grp['on']: return False
+        if grp.get('near_lava') and lava_d.at(x, y) > grp['near_lava']: return False
+        if grp.get('near_water') and water_d.at(x, y) > grp['near_water']: return False
+        if grp.get('off_road') and road_d.at(x, y) < grp['off_road']: return False
+        return True
+
+    # Formations first (they need room): a core of big rocks, smaller rocks around, sometimes a rubble pile.
+    for fm in R.get('formations', []):
+        n = Fbm(rng, W, H, fm.get('scale', 10)) if 'thr' in fm else None
+        made = 0
+        for _ in range(fm['count'] * 80):
+            if made >= fm['count']: break
+            x, y = 2 + rng.random() * (W - 4), 2 + rng.random() * (H - 4)
+            if not mask_ok(fm, x, y, n) or road_d.at(x, y) < road_max / 2 + 3 or in_clear(x, y, 3) or near_exit(x, y, 5): continue
+            core = 0
+            for i in range(rng.randint(*fm.get('core_n', (1, 2)))):
+                t, opts = pick(fm['core'])
+                a, d = rng.random() * 6.28, (0 if i == 0 else 1.1 + rng.random() * .5)
+                fw, fh = foot({'t': t})
+                core += place(t, x + math.cos(a) * d - fw / 2, y + math.sin(a) * d - fh / 2, rng.randrange(4), opts, overlap=.3)
+            if not core: continue
+            made += 1
+            for _ in range(rng.randint(*fm.get('ring_n', (3, 6)))):
+                t, opts = pick(fm['ring'])
+                a, d = rng.random() * 6.28, 1.4 + rng.random() * fm.get('spread', 1.4)
+                place(t, x + math.cos(a) * d - .5, y + math.sin(a) * d - .5, rng.randrange(4), opts, overlap=.25)
+            for t, opts, p in fm.get('extra', []):  # e.g. a rubble pile beside the formation
+                if rng.random() < p:
+                    a, d = rng.random() * 6.28, 2 + rng.random()
+                    s = rng.choice([(2, 2), (3, 2), (2, 3), (3, 3)]) if t == 'ckFallRocks' else None
+                    place(t, x + math.cos(a) * d - 1, y + math.sin(a) * d - 1, rng.randrange(4), opts, size=s, overlap=.3)
+
+    # Then scattered objects: groves (with a noise mask), loose rocks, plants and decoration.
     for grp in R['scatter']:
-        types, weights = zip(*grp['types'])
         n = Fbm(rng, W, H, grp.get('scale', 8)) if 'thr' in grp else None
-        floors = grp.get('on')
         target = int(W * H * grp['density'])
         made = 0
-        for _ in range(target * 12):
+        for _ in range(target * 15):
             if made >= target: break
             x, y = rng.random() * W, rng.random() * H
-            if n and n.at(x, y) < grp['thr']: continue
-            if floors and T[int(y)][int(x)] not in floors: continue
-            if grp.get('near_road') and road_d.at(x, y) > grp['near_road']: continue
-            if grp.get('off_road', 0) and road_d.at(x, y) < grp['off_road']: continue
-            if grp.get('near_water') and min(river_d.at(x, y), 99) > grp['near_water'] and T[int(y)][int(x)] not in grp.get('water_floors', ''): continue
-            t = rng.choices(types, weights)[0]
-            x, y = round(x * 2) / 2, round(y * 2) / 2
-            c = free(t, x, y)
-            if not c: continue
-            if t in SOLID_PROPS: placed.append((c[0], c[1], .7))
-            elif grp.get('keep_roads', True) and road_d.at(*c) < rd_w_max / 2 + .3: continue
-            o = {'id': oid(), 'k': 'p', 't': t, 'x': x, 'y': y, 'r': 0}
-            w, h = size_of(t)
-            if (w, h) != (1, 1): o['w'], o['h'] = w, h
-            objects.append(o); made += 1
+            if not mask_ok(grp, x, y, n): continue
+            t, opts = pick(grp['types'])
+            size = None
+            if t in grp.get('sizes', {}): size = rng.choice(grp['sizes'][t])
+            made += place(t, x, y, rng.randrange(4) if grp.get('turn', True) else 0, opts, size, allow_lava=grp.get('in_lava', False))
 
-    # 8. Check every clearing and exit can be reached on foot from the entry (floors, rivers, solid props).
-    block = [[T[y][x] in SOLID for x in range(W)] for y in range(H)]
+    # 8. Check every clearing and exit can be reached on foot from the entry, without wading through lava.
+    block = [[T[y][x] in SOLID_FLOORS or T[y][x] in LAVA_FLOORS for x in range(W)] for y in range(H)]
     br_d = DistField(W, H)
     for b in bridges: br_d.add(b['pts'], 4)
     for y in range(H):
         for x in range(W):
             if river_d.d[y][x] < 1.2 and not br_d.d[y][x] < 1.6: block[y][x] = True
-    for px, py, _ in placed: block[int(py)][int(px)] = True
+    for px, py, pr in placed:
+        if pr > .3: block[int(py)][int(px)] = True
     ex0 = exits[0]
     start = (int(min(W - 1, ex0['x'] + ex0['w'] / 2)), int(ex0['y'] + ex0['h'] / 2))
     seen, todo = {start}, [start]
@@ -304,9 +381,13 @@ def compose(name, R, seed):
     for e in exits:
         if (int(e['x'] + e['w'] / 2), int(e['y'] + e['h'] / 2)) not in seen: print('  WARNING: exit not reachable', e)
 
-    # 9. Write the map, in the Cartographer's own format.
-    for r in rivers: objects.append({'id': oid(), 'k': 'r', 'st': r['st'], 'w': r['w'], 'pts': r['pts'], 'rg': 1, 'sd': rng.randrange(9999)})
-    for r in roads: objects.append({'id': oid(), 'k': 'r', 'st': r['st'], 'w': r['w'], 'pts': r['pts'], 'rg': 1, 'sd': rng.randrange(9999)})
+    # 9. Write the map, in the Cartographer's own format. Rivers first, then the road (one path with branches), bridges on top.
+    for r in rivers: objects.append({'id': oid(), 'k': 'r', 'st': r['st'], 'w': r['w'], 'pts': r['pts'], 'rg': 1, 'sd': rng.randrange(1, 9999)})
+    road = {'id': oid(), 'k': 'r', 'st': R['road'], 'w': main_w, 'pts': roads[0]['pts'], 'rg': 1, 'sd': rng.randrange(1, 9999), 'nsh': 1}
+    if len(roads) > 1:
+        road['br'] = [r['pts'] for r in roads[1:]]
+        road['bw'] = [r['w'] for r in roads[1:]]
+    objects.append(road)
     for b in bridges: objects.append({'id': oid(), 'k': 'r', 'st': b['st'], 'w': b['w'], 'pts': b['pts'], 'sm': 0})
     for e in exits: objects.append({'id': oid(), 'k': 'p', 't': 'exit', 'x': e['x'], 'y': e['y'], 'w': e['w'], 'h': e['h'], 'lbl': e['id'], 'btn': 'Seguir el camino'})
     now = int(time.time() * 1000)
@@ -319,77 +400,105 @@ def compose(name, R, seed):
               'boss': next((c for c in clear if c.get('boss')), None)}
     json.dump(layout, open(f'maps/{name}.layout.json', 'w'), indent=1)
     from collections import Counter
-    print(f'{name}: {W}x{H}, {len(objects)} objects ({len(placed)} solid), {len(roads)} roads, {len(rivers)} rivers, {len(bridges)} bridges, '
-          f'{len(layout["clearings"])} clearings; floors {Counter(doc["terrain"]).most_common(8)}')
+    kinds = Counter(k for o in objects if o['k'] == 'p' for *_, k in solid_circles(o))
+    print(f'{name}: {W}x{H}, {len(objects)} objects (solid circles: {kinds[TALL]} tall, {kinds[LOW]} low, {kinds[LAVA]} lava), '
+          f'{len(roads) - 1} branches, {len(rivers)} rivers, {len(bridges)} bridges, {len(layout["clearings"])} clearings; '
+          f'floors {Counter(doc["terrain"]).most_common(6)}')
 
 
 # ---------------------------------------------------------------- recipes
-# Coordinates are in map squares. Roads: st = path style, w = width, way = waypoints (a branch starts
-# 'at' a fraction along road 'from'). Scatter groups: types with weights, density per square, an
-# optional noise threshold (thr) for groves, and the floors they may stand on.
+# Coordinates are in map squares.
+#   zones: (floor, noise scale, threshold[, (row0, row1)]): large areas of another floor; keep to one or two.
+#   road: the path style of the main road and all its branches. roads: w = width, way = waypoints;
+#     a branch starts 'at' a fraction along road 'from'.
+#   formations: core (big rocks) with a ring of smaller ones; types are (object, weight[, options]).
+#   scatter: types with weights, density per square, optional noise mask (thr, scale), 'on' floors,
+#     near_lava / near_water (squares), sizes for stretchable objects.
+GREY, RED = {'rock': 'grey'}, {'rock': 'red'}
 RECIPES = {
     'cinder': {
         'title': 'Cinder Road', 'w': 100, 'h': 60, 'base': 'S', 'seed': 4101,
-        'patches': [('T', 9, .58), ('l', 7, .68), ('d', 10, .70)],
+        'zones': [('T', 18, .56)],
+        'road': 'dirt',
         'roads': [
-            {'st': 'dirt', 'w': 2.5, 'way': [(0, 30), (20, 35), (42, 26), (64, 32), (82, 27), (100, 29)], 'amp': 3},
-            {'st': 'trail', 'w': 1.5, 'from': 0, 'at': .63, 'way': [(0, 0), (66, 14), (63, 0)], 'amp': 2},
-            {'st': 'trail', 'w': 1.5, 'from': 0, 'at': .38, 'way': [(0, 0), (40, 42), (44, 50)], 'amp': 1.5},
+            {'w': 2.5, 'way': [(0, 30), (20, 35), (42, 26), (64, 32), (82, 27), (100, 29)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .63, 'way': [(0, 0), (66, 14), (63, 0)], 'amp': 2},
+            {'w': 1.5, 'from': 0, 'at': .38, 'way': [(0, 0), (40, 42), (44, 50)], 'amp': 1.5},
         ],
         'rivers': [{'st': 'lava', 'w': 3, 'way': [(33, 0), (31, 22), (27, 40), (30, 60)]},
                    {'st': 'lava', 'w': 2.5, 'way': [(78, 60), (80, 40), (77, 20), (84, 0)]}],
         'bridge': 'bridgeS',
         'fixed': [{'x': 90, 'y': 42, 'r': 7, 'boss': True}],
         'clearings': 16,
-        'pools': [('h', 6, 1.8, 3.5)],
-        'walls': {'code': '9', 'sides': 'ns', 'depth': (1, 6), 'outcrop': 2, 'scale': 12},
+        'pools': [('h', 7, 2, 4)],
+        'walls': {'code': '9', 'sides': 'ns', 'depth': (1, 6), 'scale': 14},
         'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'east', 'road': 0}, {'id': 'forge', 'road': 1}],
+        'formations': [
+            {'count': 42, 'core': [('bigRockA', 3), ('sfBoulder', 3, GREY), ('sfBoulder', 1, RED), ('bigRockB', 2)], 'core_n': (2, 3),
+             'ring': [('rock', 3), ('shGlBoulders', 2), ('sfAlienRock', 2, GREY), ('sfObsidian', 1)], 'ring_n': (4, 8),
+             'extra': [('ckFallRocks', None, .45), ('sfRockSpire', GREY, .3)]},
+            {'count': 12, 'core': [('sfObsidian', 1)], 'core_n': (1, 1), 'ring': [('sfObsidian', 2), ('rock', 1)], 'ring_n': (2, 4), 'spread': .8},
+        ],
         'scatter': [
-            {'types': [('bareTree', 3), ('bareTreeA', 3), ('bareLobed', 2), ('deadShrub', 2)], 'density': .035, 'thr': .55, 'scale': 10},
-            {'types': [('bareTree', 1), ('bareTreeA', 1), ('rockCluster', 2), ('bigRockA', 1), ('bigRockB', 1), ('rockSlab', 1)], 'density': .012},
-            {'types': [('deadShrub', 4), ('bones', 2), ('cairn', 1), ('pebbles', 3), ('dwLavaPit', 1), ('smoke', 1)], 'density': .03},
+            {'types': [('bareTree', 2), ('bareTreeA', 2), ('bareLobed', 1)], 'density': .008, 'thr': .58, 'scale': 12},
+            {'types': [('rock', 3), ('shGlBoulders', 2), ('bigRockB', 1), ('sfBoulder', 1, GREY)], 'density': .006},
+            {'types': [('sfLavaVent', 2), ('embers', 3), ('dwLavaPit', 1)], 'density': .03, 'near_lava': 2.5, 'sizes': {'embers': [(1, 1), (2, 2), (2, 1)]}},
+            {'types': [('sfLavaCrack', 2), ('deadShrub', 2), ('bones', 1), ('pebbles', 2), ('smoke', 1)], 'density': .02},
         ],
     },
     'marsh': {
         'title': 'Saltmarsh', 'w': 100, 'h': 60, 'base': 'P', 'seed': 5207,
-        'patches': [('Ѯ', 9, .52), ('v', 6, .68), ('M', 8, .70), ('e', 6, .78)],
+        'zones': [('Ѯ', 16, .55)],
+        'road': 'logsO',
         'roads': [
-            {'st': 'logsO', 'w': 2, 'way': [(0, 30), (24, 24), (48, 34), (72, 25), (100, 21)], 'amp': 3},
-            {'st': 'mud', 'w': 1.5, 'from': 0, 'at': .56, 'way': [(0, 0), (58, 46), (55, 60)], 'amp': 2},
-            {'st': 'mud', 'w': 1.5, 'from': 0, 'at': .2, 'way': [(0, 0), (22, 10), (30, 6)], 'amp': 1.5},
+            {'w': 2, 'way': [(0, 30), (24, 24), (48, 34), (72, 25), (100, 21)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .56, 'way': [(0, 0), (58, 46), (55, 60)], 'amp': 2},
+            {'w': 1.5, 'from': 0, 'at': .2, 'way': [(0, 0), (22, 10), (30, 6)], 'amp': 1.5},
         ],
         'rivers': [{'st': 'foul', 'w': 3, 'way': [(40, 0), (37, 20), (44, 40), (41, 60)]}],
         'bridge': 'bridgeW',
         'fixed': [{'x': 88, 'y': 42, 'r': 7, 'boss': True}],
         'clearings': 16,
-        'pools': [('g', 8, 2, 4.5)],
+        'pools': [('g', 9, 2, 4.5)],
         'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'east', 'road': 0}, {'id': 'archive', 'road': 1}],
+        'formations': [
+            {'count': 10, 'core': [('bigRockA', 2, {'moss': 'a'}), ('bigRockA', 1, {'moss': 'b'})], 'core_n': (1, 2),
+             'ring': [('stump', 2), ('rock', 1), ('mushroomPatch', 2)], 'ring_n': (2, 4)},
+        ],
         'scatter': [
-            {'types': [('willowTop', 3), ('treeA', 2), ('cursedTree', 1), ('cursedTreeA', 1), ('lobed', 1)], 'density': .03, 'thr': .56, 'scale': 9},
+            {'types': [('willowTop', 3), ('treeA', 2), ('cursedTree', 1), ('cursedTreeA', 1), ('lobed', 1)], 'density': .035, 'thr': .55, 'scale': 10},
             {'types': [('treeA', 1), ('willowTop', 1)], 'density': .004},
-            {'types': [('reeds', 6), ('fern', 1), ('bramble', 1), ('grassDense', 2), ('tallGrass', 2)], 'density': .07},
-            {'types': [('lilyPads', 3), ('swampBubbles', 2), ('swampGas', 1), ('dragonfly', 1), ('frog', 1)], 'density': .02, 'on': 'Ѯ'},
-            {'types': [('mushrooms', 2), ('mushroomPatch', 2), ('stump', 2), ('hollowLog', 1), ('fallenWillow', 1)], 'density': .008},
+            {'types': [('stump', 3), ('hollowLog', 2), ('log', 1), ('fallenWillow', 1)], 'density': .006},
+            {'types': [('reeds', 6), ('fern', 1), ('bramble', 1), ('grassDense', 2), ('tallGrass', 2)], 'density': .07, 'turn': False},
+            {'types': [('reeds', 4), ('lilyPads', 2)], 'density': .03, 'near_water': 1.5, 'turn': False},
+            {'types': [('lilyPads', 3), ('swampBubbles', 2), ('swampGas', 1), ('dragonfly', 1), ('frog', 1)], 'density': .02, 'on': 'Ѯ', 'turn': False},
+            {'types': [('mushrooms', 2), ('mushroomPatch', 2)], 'density': .005},
         ],
     },
     'crag': {
         'title': 'Stormcrag', 'w': 100, 'h': 60, 'base': 'd', 'seed': 6313,
-        'patches': [('q', 8, .60), ('ü', 9, .62), ('Q', 6, .72), ('s', 7, .48, (0, 16))],
+        'zones': [('s', 9, .42, (0, 17))],
+        'road': 'gravel',
         'roads': [
-            {'st': 'gravel', 'w': 2, 'way': [(0, 32), (18, 26), (38, 35), (58, 27), (80, 33), (90, 30)], 'amp': 3},
-            {'st': 'trail', 'w': 1.5, 'from': 0, 'at': .66, 'way': [(0, 0), (62, 46), (66, 60)], 'amp': 2},
-            {'st': 'trail', 'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (32, 16), (26, 10)], 'amp': 1.5},
+            {'w': 2, 'way': [(0, 32), (18, 26), (38, 35), (58, 27), (80, 33), (90, 30)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .66, 'way': [(0, 0), (62, 46), (66, 60)], 'amp': 2},
+            {'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (32, 16), (26, 10)], 'amp': 1.5},
         ],
         'rivers': [{'st': 'chasm', 'w': 1.5, 'way': [(46, 0), (49, 20), (44, 40), (48, 60)], 'amp': 2}],
         'bridge': 'bridgeW',
         'fixed': [{'x': 90, 'y': 30, 'r': 7, 'boss': True}],
         'clearings': 15,
-        'walls': {'code': '9', 'sides': 'nse', 'depth': (3, 12), 'outcrop': .70, 'scale': 9, 'road_gap': 3},
+        'walls': {'code': '9', 'sides': 'nse', 'depth': (3, 12), 'outcrop': .72, 'scale': 12, 'road_gap': 3},
         'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'spire', 'road': 1}],
+        'formations': [
+            {'count': 22, 'core': [('bigRockA', 3), ('bigRockB', 2), ('glMenhir', 1)], 'core_n': (1, 3),
+             'ring': [('rock', 3), ('shGlBoulders', 2), ('snowRock', 1)], 'ring_n': (3, 6), 'extra': [('ckFallRocks', None, .4)]},
+        ],
         'scatter': [
-            {'types': [('pine', 5), ('barePineTop', 2)], 'density': .03, 'thr': .57, 'scale': 9},
-            {'types': [('bigRockA', 3), ('bigRockB', 2), ('rock', 3), ('snowRock', 1), ('glMenhir', 1)], 'density': .014},
-            {'types': [('grassTuft', 4), ('pebbles', 3), ('stump', 1), ('cairn', 1), ('twigs', 1)], 'density': .03},
+            {'types': [('pine', 5), ('barePineTop', 2)], 'density': .035, 'thr': .55, 'scale': 10},
+            {'types': [('pine', 1)], 'density': .003},
+            {'types': [('rock', 3), ('cairn', 1), ('stump', 1)], 'density': .006},
+            {'types': [('grassTuft', 4), ('pebbles', 3), ('twigs', 1)], 'density': .03, 'turn': False},
             {'types': [('snowDrift', 2), ('snowRock', 1)], 'density': .02, 'on': 's'},
         ],
     },

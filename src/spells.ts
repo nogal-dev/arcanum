@@ -4,6 +4,7 @@ import { S, M, merged, modsFor, unlocked, gain, charStat, landmark, slotInfusion
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment, shieldCovers } from './world';
 import { ZONES } from './data/world';
 import { hitEnemy, hitPlayer, dodged, blocked, applyStatus } from './combat';
+import { blocksMagic } from './solids';
 
 export const ZERO: Mods = { dmg: 0, area: 0, cdr: 0, range: 0, speed: 0, crit: 0, mana: 0, statusDur: 0, statusStr: 0, vsStatus: 0, combo: 0 };
 let ballCount = 0, webId = 1;
@@ -360,6 +361,8 @@ export function updateSpells(dt: number): void {
       if (t) { const sp = Math.hypot(p.vx, p.vy), a = Math.atan2(p.vy, p.vx), b = Math.atan2(t.y - p.y, t.x - p.x); let d = b - a; while (d > Math.PI) d -= 2 * Math.PI; while (d < -Math.PI) d += 2 * Math.PI; const na = a + Math.max(-4 * dt, Math.min(4 * dt, d)); p.vx = Math.cos(na) * sp; p.vy = Math.sin(na) * sp; }
     }
     p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
+    // Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
+    if (blocksMagic(p.x, p.y, p.r)) { p.life = 0; if (p.team === 'enemy') p.hit.push(P); ring(p.x, p.y, 14, ELEMENTS[p.el].c, .2); continue; }
     if (p.scatter > 0) {
       p.scatter -= dt;
       if (p.scatter <= 0) {

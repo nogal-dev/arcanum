@@ -3,7 +3,8 @@ import { ELEMENTS , EL_SPEED } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
 import { S, M } from './state';
 import { W, blankEnt, ring, onSegment, txt, shieldFaces } from './world';
-import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal, blocked } from './combat';
+import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal, blocked, lavaBurn } from './combat';
+import { pushOut, badStep, inLava } from './solids';
 
 export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
   const d = ENEMIES[type], hpMul = Math.pow(1.17, lvl) * (tier === 'elite' ? 3 : 1), dmgMul = Math.pow(1.1, lvl) * (tier === 'elite' ? 1.4 : 1);
@@ -125,6 +126,20 @@ function updateOrbs(dt: number): void {
   W.EO = W.EO.filter(o => o.t > 0 && o.owner.hp > 0);
 }
 
+/**
+ * Creatures walk around trees, rocks and lava: if the way ahead is blocked they try turning 35, 70 and 105 degrees,
+ * keeping to the side that worked last time so they don't dither. In lava already (pushed in), they just head out.
+ */
+function steer(e: Enemy, mx: number, my: number): [number, number] {
+  if (inLava(e.x, e.y)) return [mx, my];
+  const L = e.r + 26, side = e.steer || 1;
+  for (const a of [0, .6, -.6, 1.2, -1.2, 1.8, -1.8]) {
+    const t = a * side, c = Math.cos(t), s = Math.sin(t), nx = mx * c - my * s, ny = mx * s + my * c;
+    if (!badStep(e.x + nx * L, e.y + ny * L, e.r)) { if (a < 0) e.steer = -side; return [nx, ny]; }
+  }
+  return [0, 0];
+}
+
 export function updateEnemies(dt: number): void {
   const P = W.P, zone = ZONES[S.zone];
   updateOrbs(dt);
@@ -151,9 +166,12 @@ export function updateEnemies(dt: number): void {
       const hx = e.hx - e.x, hy = e.hy - e.y, hd = Math.hypot(hx, hy);
       if (hd > 20) { mx = hx / hd * .5; my = hy / hd * .5; }
     }
+    if (mx || my) [mx, my] = steer(e, mx, my);
     e.x += mx * e.sp * f * dt + e.kx * dt; e.y += my * e.sp * f * dt + e.ky * dt;
     e.kx *= decay; e.ky *= decay;
+    pushOut(e);
     e.x = Math.max(e.r, Math.min(zone.w - e.r, e.x)); e.y = Math.max(e.r, Math.min(zone.h - e.r, e.y));
+    lavaBurn(e, dt);
   }
   const alive: Enemy[] = [];
   for (const e of W.E) { if (e.hp > 0) alive.push(e); else enemyDied(e); }

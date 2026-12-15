@@ -69,6 +69,8 @@ export interface ZoneDef {
   id: string; name: string; w: number; h: number; ground: string; speck: string; lvl: [number, number]; safe?: boolean;
   spawns: SpawnDef[]; boss?: { x: number; y: number; type: string };
   exits: ExitDef[]; npcs: NpcDef[]; rocks: [number, number, number][];
+  /** Solids of a Cartographer map with their kind (0 tall, 1 low, 2 lava; see src/solids.ts). Used instead of houses and rocks. */
+  solids?: { rects: [number, number, number, number, number?][]; circles: [number, number, number, number?][] };
   houses?: House[]; paths?: [number, number][][]; fences?: [number, number, number, number][]; fountain?: [number, number];
   /** Where you arrive when you wake up or start. */
   spawn?: [number, number];
@@ -104,7 +106,7 @@ const clearOf = (pts: [number, number, number][]) => (x: number, y: number) => p
 type ArtMap = typeof HOLLOWMERE;
 /** Is (x, y) inside anything solid on the map, with a margin? */
 const solidAt = (m: ArtMap, x: number, y: number, pad: number) => m.rects.some(([rx, ry, rw, rh]) => x > rx - pad && x < rx + rw + pad && y > ry - pad && y < ry + rh + pad)
-  || m.circles.some(([cx, cy, cr]) => Math.hypot(x - cx, y - cy) < cr + pad);
+  || m.circles.some(([cx, cy, cr]) => Math.hypot(x - cx, y - cy) < cr + pad);  // lava counts too: nobody should start in it
 /** The nearest free spot to (x, y), searching outwards in rings. */
 function freeSpot(m: ArtMap, x: number, y: number, pad = 60): [number, number] {
   for (let r = 0; r < 600; r += 24) for (let a = 0; a < 16; a++) {
@@ -132,7 +134,7 @@ function composedZone(id: string, name: string, m: ArtMap, ground: string, lvl: 
   const L = m.layout!, from = L.exits.west;
   const cl = [...L.clearings].sort((a, b) => Math.hypot(a[0] - from[0], a[1] - from[1]) - Math.hypot(b[0] - from[0], b[1] - from[1]));
   return {
-    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 2,
+    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 3,
     spawns: cl.map(([x, y], i) => {
       const t = i / Math.max(1, cl.length - 1), [sx, sy] = freeSpot(m, x, y, 70);
       return { x: sx, y: sy, n: 3 + Math.round(t * 2), types: packs[Math.min(packs.length - 1, Math.floor(t * packs.length))] };
@@ -140,7 +142,7 @@ function composedZone(id: string, name: string, m: ArtMap, ground: string, lvl: 
     boss: { type: boss, ...((([x, y]) => ({ x, y }))(freeSpot(m, L.boss![0], L.boss![1], 90))) },
     exits: ways.map(w => ({ ...edge(m, w.id).rect, to: w.to, tx: w.at[0], ty: w.at[1], label: w.label })),
     npcs: [], spawn: arrive(m, 'west'),
-    houses: m.rects.map(([x, y, w, h]) => [x, y, w, h, ''] as House), rocks: m.circles,
+    houses: [], rocks: [], solids: { rects: m.rects, circles: m.circles },
   };
 }
 
@@ -153,8 +155,7 @@ export const ZONES: Record<string, ZoneDef> = {
     spawns: [], spawn: [1500, 1268] as [number, number],
     exits: [{ x: 2888, y: 1106, w: 40, h: 140, to: 'cinder', tx: arrive(CINDER, 'west')[0], ty: arrive(CINDER, 'west')[1], label: 'Cinder Road' },
       { x: 1380, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],
-    houses: HOLLOWMERE.rects.map(([x, y, w, h]) => [x, y, w, h, ''] as House),
-    rocks: HOLLOWMERE.circles,
+    houses: [], rocks: [], solids: { rects: HOLLOWMERE.rects, circles: HOLLOWMERE.circles },
     signs: [[1536, 1380, 'The Quiet Hearth'], [1968, 470, 'Hall of the Seven'], [1056, 518, 'Smithy'], [888, 1382, 'General store'], [312, 1478, 'Farm']],
     npcs: [
       { id: 'tobin', name: 'Warden Tobin', x: 1310, y: 1090, c: '#d8b36a', role: 'Quests' },

@@ -26,6 +26,8 @@ export interface Ent {
   chillN: number;
   /** Layers of soak (water), 0 to 3. */
   soak: number;
+  /** Time until lava burns this body again. */
+  lavaT: number;
   /** Seconds until earth can stun this target again (fixed, separate from how long Staggered lasts). */
   stunCd: number;
   /** Status strength each status was applied with (1 = normal); scales its main number. */
@@ -48,6 +50,8 @@ export interface EnemyDef {
 export interface Enemy extends Ent {
   def: EnemyDef; lvl: number; cd: number; aggro: boolean; hx: number; hy: number;
   tier: 'normal' | 'elite' | 'boss'; name: string; dmg: number; atkIdx: number;
+  /** Which way it turns to get around obstacles (1 or -1). */
+  steer?: number;
 }
 
 export interface Proj {

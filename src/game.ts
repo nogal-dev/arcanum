@@ -4,7 +4,8 @@ import { W, blankEnt, txt, ZOOM, worldView } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
 import { updateEnemies, populate } from './enemies';
-import { speedFactor, tickStatus, tickWorldEffects } from './combat';
+import { speedFactor, tickStatus, tickWorldEffects, lavaBurn } from './combat';
+import { pushOut } from './solids';
 
 export function enterZone(id: string, x: number, y: number): void {
   S.zone = id; S.px = x; S.py = y;
@@ -84,18 +85,11 @@ export function update(dt: number): void {
   const speed = (W.running ? 1.4 + charStat('run') * 1.4 : 1) * 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0) + (holding('channel') && M('channel', 'Fluid') ? .3 : 0) + (holding('aura') && M('aura', 'Swiftness') ? .2 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
   P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
   const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
-  for (const [hx, hy, hw, hh] of z.houses || []) {
-    // Buildings block movement: push out along the shallowest side.
-    if (P.x > hx - P.r && P.x < hx + hw + P.r && P.y > hy - P.r && P.y < hy + hh + P.r) {
-      const opts = [[P.x - (hx - P.r), -1, 0], [hx + hw + P.r - P.x, 1, 0], [P.y - (hy - P.r), 0, -1], [hy + hh + P.r - P.y, 0, 1]].sort((a, b) => a[0] - b[0]);
-      const [d, ox, oy] = opts[0]; P.x += ox * d; P.y += oy * d;
-    }
-  }
-  for (const [rx, ry, rr] of z.rocks) {
-    const dx = P.x - rx, dy = P.y - ry, d = Math.hypot(dx, dy) || 1;
-    if (d < rr + P.r) { P.x = rx + dx / d * (rr + P.r); P.y = ry + dy / d * (rr + P.r); }
-  }
+  pushOut(P);  // trees, rocks, walls, water: see solids.ts
   P.x = Math.max(P.r, Math.min(z.w - P.r, P.x)); P.y = Math.max(P.r, Math.min(z.h - P.r, P.y));
+
+  // Lava burns whoever stands in it (not while dashing over it).
+  lavaBurn(P, dt);
 
   // dash
   P.dashCd = Math.max(0, P.dashCd - dt); P.iframes = Math.max(0, P.iframes - dt); P.speedBuff = Math.max(0, P.speedBuff - dt);

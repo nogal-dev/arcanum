@@ -3,8 +3,7 @@
 Usage: python3 tools/carto/convert.py <map.json> <render.png> <name> [unit] [px_per_square]
 
 Writes src/assets/<name>.webp (the picture, scaled to px_per_square; the game loads it as its own file, maps/<name>.webp) and src/data/maps/<name>.ts:
-the map size in game units, the solid shapes (buildings from their roof outlines; trees, wells and
-statues as circles), the buildings with their Cartographer names, and where roads reach the edge.
+the map size in game units, the solid shapes with their kind (tall, low or lava; see shapes.py), the buildings with their Cartographer names, and where roads reach the edge.
 One Cartographer square is `unit` game units (default 48).
 """
 import json, sys, os
@@ -16,41 +15,26 @@ PX = int(sys.argv[5]) if len(sys.argv) > 5 else 64
 d = json.load(open(src))
 W, H = d['w'], d['h']
 
+sys.path.insert(0, os.path.dirname(__file__))
+from shapes import TALL, LOW, LAVA, TALL_FLOORS, LOW_FLOORS, LAVA_FLOORS, RIVER_KIND, circles as prop_circles
+
+# Solids carry a kind: 0 tall (blocks walking and magic), 1 low (blocks walking), 2 lava (burns). See shapes.py.
 rects, circles, places, ends, exits = [], [], [], [], []
-# Floors you cannot walk on: walls, stone blocks, the abyss, deep water and lava.
-SOLID = set('wKLYZ90αβγδεpgáéÍh')
 
 R = lambda v: round(v * U, 1)
 for o in d['objects']:
     t = o.get('t')
     if t == 'roofPoly':
-        for rx, ry, rw, rh in o['rr']: rects.append([R(o['x'] + rx), R(o['y'] + ry), R(rw), R(rh)])
+        for rx, ry, rw, rh in o['rr']: rects.append([R(o['x'] + rx), R(o['y'] + ry), R(rw), R(rh), TALL])
     elif t and t.startswith('roof'):
-        rects.append([R(o['x']), R(o['y']), R(o.get('w', 1)), R(o.get('h', 1))])
-    elif t == 'tree':
-        circles.append([R(o['x'] + 1), R(o['y'] + 1), R(.7)])
-    elif t in ('bareTree', 'bareTreeA', 'bareLobed', 'pine', 'barePineTop', 'treeA', 'cursedTree', 'cursedTreeA', 'cursedLobed',
-               'palm', 'lobed', 'lobedA', 'ruffle'):
-        circles.append([R(o['x'] + 1), R(o['y'] + 1), R(.7)])
-    elif t == 'willowTop':
-        circles.append([R(o['x'] + 1.5), R(o['y'] + 1.5), R(.8)])
-    elif t in ('glMenhir', 'snowRock'):
-        circles.append([R(o['x'] + .5), R(o['y'] + .5), R(.42)])
-    elif t in ('bigRockA', 'bigRockB', 'rockCluster', 'rockSlab'):
-        circles.append([R(o['x'] + .5 * o.get('w', 1.6)), R(o['y'] + .5 * o.get('h', 1.6)), R(.65)])
-    elif t == 'well':
-        circles.append([R(o['x'] + o.get('w', 2) / 2), R(o['y'] + o.get('h', 2) / 2), R(.9)])
-    elif t == 'statue':
-        circles.append([R(o['x'] + .5), R(o['y'] + .5), R(.45)])
+        rects.append([R(o['x']), R(o['y']), R(o.get('w', 1)), R(o.get('h', 1)), TALL])
     elif t == 'trCoachTeam':  # coach and horses, about 4 by 1.5 squares; r 1 or 3 means it lies along x
         w, h = (4, 1.5) if o.get('r', 0) % 2 else (1.5, 4)
-        rects.append([R(o['x']), R(o['y']), R(w), R(h)])
+        rects.append([R(o['x']), R(o['y']), R(w), R(h), TALL])
     elif t == 'trFarmCart':
-        rects.append([R(o['x'] + .2), R(o['y'] + .2), R(1.3), R(2.2)])
-    elif t == 'trOx':
-        circles.append([R(o['x'] + .5), R(o['y'] + .6), R(.5)])
-    elif t in ('questBoardTop', 'signpost'):
-        circles.append([R(o['x'] + .5), R(o['y'] + .5), R(.35)])
+        rects.append([R(o['x'] + .2), R(o['y'] + .2), R(1.3), R(2.2), TALL])
+    elif o.get('k') == 'p' and prop_circles(o):
+        for x, y, r, k in prop_circles(o): circles.append([R(x), R(y), R(r), k])
     elif t == 'plc' and o.get('w'):
         places.append({'name': o.get('lbl', ''), 'x': R(o['x']), 'y': R(o['y']), 'w': R(o['w']), 'h': R(o['h'])})
     elif o.get('k') == 'r':
@@ -58,23 +42,24 @@ for o in d['objects']:
             for x, y in (line[0], line[-1]):
                 if x <= .5 or y <= .5 or x >= W - .5 or y >= H - .5: ends.append([R(x), R(y)])
 
-# Solid floor cells, merged into rectangles: runs along each row, then identical runs on following rows.
+# Solid floor cells, merged into rectangles: runs along each row, then identical runs on following rows (one kind at a time).
 terrain = d.get('terrain', '')
-runs = {}
-for y in range(H):
-    x = 0
-    while x < W:
-        if terrain[y * W + x] in SOLID:
-            x0 = x
-            while x < W and terrain[y * W + x] in SOLID: x += 1
-            runs.setdefault((x0, x), []).append(y)
-        else: x += 1
-for (x0, x1), ys in runs.items():
-    start = prev = ys[0]
-    for y in ys[1:] + [None]:
-        if y is not None and y == prev + 1: prev = y; continue
-        rects.append([R(x0), R(start), R(x1 - x0), R(prev - start + 1)])
-        if y is not None: start = prev = y
+for kind, floors in ((TALL, TALL_FLOORS), (LOW, LOW_FLOORS), (LAVA, LAVA_FLOORS)):
+    runs = {}
+    for y in range(H):
+        x = 0
+        while x < W:
+            if terrain[y * W + x] in floors:
+                x0 = x
+                while x < W and terrain[y * W + x] in floors: x += 1
+                runs.setdefault((x0, x), []).append(y)
+            else: x += 1
+    for (x0, x1), ys in runs.items():
+        start = prev = ys[0]
+        for y in ys[1:] + [None]:
+            if y is not None and y == prev + 1: prev = y; continue
+            rects.append([R(x0), R(start), R(x1 - x0), R(prev - start + 1), kind])
+            if y is not None: start = prev = y
 
 # Rivers (water, lava...) are solid except where a bridge crosses them: circles along the stroke.
 bridges = [o for o in d['objects'] if str(o.get('t', '')).startswith('bridge')]
@@ -88,13 +73,14 @@ def seg_dist(x, y, a, b):
 on_bridge = lambda x, y: any(b['x'] - .5 <= x <= b['x'] + b.get('w', 1) + .5 and b['y'] - .5 <= y <= b['y'] + b.get('h', 1) + .5 for b in bridges) \
     or any(seg_dist(x, y, p, q) < o.get('w', 3) / 2 + .2 for o in spans for p, q in zip(o['pts'], o['pts'][1:]))
 for o in d['objects']:
-    if o.get('k') == 'r' and o.get('st') in ('river', 'stream', 'lava', 'foul', 'frozen', 'chasm', 'blood', 'ichor'):
-        pts, r = o['pts'], o.get('w', 2) / 2 * .85
-        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
-            n = max(1, int(((bx - ax) ** 2 + (by - ay) ** 2) ** .5 / (r * .8)))
-            for i in range(n):
-                x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
-                if not on_bridge(x, y): circles.append([R(x), R(y), R(r)])
+    if o.get('k') == 'r' and o.get('st') in RIVER_KIND:
+        r, kind = o.get('w', 2) / 2 * .85, RIVER_KIND[o['st']]
+        for pts in [o['pts']] + o.get('br', []):
+            for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                n = max(1, int(((bx - ax) ** 2 + (by - ay) ** 2) ** .5 / (r * .8)))
+                for i in range(n):
+                    x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+                    if not on_bridge(x, y): circles.append([R(x), R(y), R(r), kind])
     if o.get('t') == 'exit':
         exits.append([R(o['x']), R(o['y']), R(o.get('w', 2)), R(o.get('h', 3))])
 
@@ -113,10 +99,10 @@ im.save(f'src/assets/{name}.webp', 'WEBP', quality=80, method=6)
 ts = f'''// Generated by tools/carto/convert.py from maps/{os.path.basename(src)} (Dungeon Cartographer). Do not edit by hand.
 export const MAP = {{
   img: 'map:{name}.webp', w: {R(W)}, h: {R(H)},
-  /** Solid rectangles (buildings, from their roofs): x, y, width, height. */
-  rects: {json.dumps(rects)} as [number, number, number, number][],
-  /** Solid circles (trees, wells, statues): x, y, radius. */
-  circles: {json.dumps(circles)} as [number, number, number][],
+  /** Solid rectangles (buildings, walls, water, lava): x, y, width, height, kind (0 tall, 1 low, 2 lava; see tools/carto/shapes.py). */
+  rects: {json.dumps(rects)} as [number, number, number, number, number?][],
+  /** Solid circles (trees, rocks, logs, rivers): x, y, radius, kind. */
+  circles: {json.dumps(circles)} as [number, number, number, number?][],
   /** Buildings as the Cartographer named them, to give them our own names. */
   places: {json.dumps(places)},
   /** Where roads reach the edge of the map: candidates for exits. */
@@ -128,5 +114,5 @@ export const MAP = {{
 }};
 '''
 open(f'src/data/maps/{name}.ts', 'w').write(ts)
-print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'places', len(places), 'road ends', ends,
+print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'by kind', [sum(1 for c in rects + circles if c[-1] == k) for k in (0, 1, 2)], 'places', len(places), 'road ends', ends,
       'exits', exits, 'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')

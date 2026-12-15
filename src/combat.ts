@@ -4,6 +4,7 @@ import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlock
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 import { SEALS } from './data/world';
+import { inLava } from './solids';
 
 const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5, steam: 3, sand: 3 };
 
@@ -289,6 +290,23 @@ export function dodged(el: El, form: Form | null, perfect = false): void {
   learnByFacing(el, k); if (form) learnByFacing(form, k);
   txt(W.P.x, W.P.y - 22, perfect ? 'Perfect dodge' : 'Dodged', perfect ? '#ffd76a' : '#cfe', perfect);
 }
+
+/**
+ * Lava burns whoever stands in it, player or creature: 8% of their health every half second and a fire burn on top.
+ * Fire creatures and bosses take a quarter of that. Dashing over it is safe. Pushing creatures in (wind, knockback) is fair play.
+ */
+export function lavaBurn(t: Ent, dt: number): void {
+  if (t.hp <= 0 || !inLava(t.x, t.y) || (t.team === 'player' && W.P.iframes > 0)) { t.lavaT = Math.max(0, t.lavaT - dt); return; }
+  t.lavaT -= dt;
+  if (t.lavaT > 0) return;
+  t.lavaT = .5;
+  let k = .08;
+  if (t.team !== 'player') { const e = t as Enemy; if (e.def.attacks.some(a => a.el === 'fire')) k *= .25; if (e.tier === 'boss') k *= .25; }
+  const done = deal(t, t.max * k, ELEMENTS.fire.c, false);
+  if (done > 0) { applyStatus(t, 'fire', done, null, false, t.x, t.y); ring(t.x, t.y, t.r + 10, '#ff7a2a', .25); }
+  if (t.team === 'player' && done > 0 && W.time - lavaWarnAt > 6) { lavaWarnAt = W.time; txt(t.x, t.y - 34, 'Lava!', '#ff7a2a', true); }
+}
+let lavaWarnAt = -99;
 
 // ---------- deaths ----------
 export function enemyDied(e: Enemy): void {
