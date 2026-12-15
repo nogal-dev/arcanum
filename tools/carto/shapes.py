@@ -4,18 +4,20 @@ Three kinds of solid:
   TALL (0): blocks walking and magic (trees, boulders, walls, buildings). Gives cover.
   LOW  (1): blocks walking, magic flies over it (small rocks, stumps, logs, water, chasms).
   LAVA (2): you can walk in it, but it burns (lava floor, lava rivers, lava pits and vents).
+  ICE  (3): you can walk on it, but you slide (ice floors, frozen rivers).
 Anything not listed is decoration you walk over (grass, reeds, pebbles, bones, cracks, ash).
 """
-TALL, LOW, LAVA = 0, 1, 2
+TALL, LOW, LAVA, ICE = 0, 1, 2, 3
 
 # Floors.
 TALL_FLOORS = set('wKLYZ90αβγδε')   # walls and stone blocks
 LOW_FLOORS = set('pgáéÍ')           # the abyss and deep water
 LAVA_FLOORS = set('h')
+ICE_FLOORS = set('tÉπ')             # ice and glacier: slippery
 SOLID_FLOORS = TALL_FLOORS | LOW_FLOORS  # what the composer keeps props off
 
 # Rivers drawn as path strokes.
-RIVER_KIND = {'lava': LAVA, 'river': LOW, 'stream': LOW, 'foul': LOW, 'frozen': LOW, 'chasm': LOW, 'blood': LOW, 'ichor': LOW}
+RIVER_KIND = {'lava': LAVA, 'river': LOW, 'stream': LOW, 'foul': LOW, 'frozen': ICE, 'chasm': LOW, 'blood': LOW, 'ichor': LOW}
 
 # The Cartographer's natural size of each object in squares (w, h); stretchable ones may carry their own w and h.
 FOOT = {
@@ -42,6 +44,7 @@ SHAPE.update({
     'columnFallen': (LOW, 'line', .38), 'fallenWillow': (LOW, 'c', .6), 'fallenPine': (LOW, 'c', .6),
     'questBoardTop': (LOW, 'c', .35), 'signpost': (LOW, 'c', .3), 'trOx': (LOW, 'c', .5),
     'dwLavaPit': (LAVA, 'c', .42), 'sfLavaVent': (LAVA, 'c', .36),
+    'iceBlock': (LOW, 'c', .42), 'iceSpikes': (LOW, 'c', .36), 'iceHole': (LOW, 'c', .4),
 })
 
 

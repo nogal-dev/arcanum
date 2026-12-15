@@ -127,7 +127,9 @@ export function draw(): void {
     const shut = ex.sealed && W.E.length > 0;
     ctx.fillStyle = shut ? '#55505033' : '#b9a8ff22'; ctx.fillRect(ex.x, ex.y, ex.w, ex.h);
     ctx.strokeStyle = shut ? '#6a6460' : '#b9a8ff'; ctx.lineWidth = 2; ctx.strokeRect(ex.x, ex.y, ex.w, ex.h);
-    if (ex.w > ex.h) { ctx.fillStyle = shut ? '#9a948c' : '#e8e2ff'; ctx.font = `14px ${FB}`; ctx.textAlign = 'center'; ctx.fillText(shut ? `${ex.label} · sealed` : ex.label, ex.x + ex.w / 2, ex.y < 50 ? ex.y + ex.h + 18 : ex.y - 8); continue; }
+    if (ex.w > ex.h) { ctx.fillStyle = shut ? '#9a948c' : '#e8e2ff'; ctx.font = `14px ${FB}`; ctx.textAlign = 'center'; // (a label at the top edge sits low enough to clear the zone name plaque)
+      const top = ex.y < 50, t = shut ? `${ex.label} · sealed` : ex.label;
+      ctx.fillText(top ? `↑ ${t}` : `↓ ${t}`, ex.x + ex.w / 2, top ? ex.y + ex.h + 78 : ex.y - 8); continue; }
     ctx.fillStyle = '#e8e2ff'; ctx.font = `14px ${FB}`;
     if (ex.x < 50) { ctx.textAlign = 'left'; ctx.fillText(`← ${ex.label}`, ex.x + ex.w + 8, ex.y + ex.h / 2 + 4); }
     else { ctx.textAlign = 'right'; ctx.fillText(`${ex.label} →`, ex.x - 8, ex.y + ex.h / 2 + 4); }

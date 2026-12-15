@@ -3,6 +3,7 @@ import { MAP as CINDER } from './maps/cinder';
 import { MAP as MARSH } from './maps/marsh';
 import { MAP as CRAG } from './maps/crag';
 import { MAP as QUARRY } from './maps/quarry';
+import { MAP as RIME } from './maps/rime';
 import type { El, EnemyDef, QuestDef, CharNode } from '../types';
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -22,6 +23,11 @@ export const ENEMIES: Record<string, EnemyDef> = {
   shaman: { id: 'shaman', name: 'Storm shaman', c: '#c9b13a', r: 12, sp: 62, hp: 50, dmg: 14, xp: 9, attacks: [{ el: 'lightning', form: 'chain', cd: 2.4, range: 280 }] },
   hawk: { id: 'hawk', name: 'Gale hawk', c: '#cfd8dc', r: 10, sp: 120, hp: 40, dmg: 11, xp: 8, attacks: [{ el: 'wind', form: 'lance', cd: 2, range: 300 }] },
   sentinel: { id: 'sentinel', name: 'Iron sentinel', c: '#7d8a99', r: 17, sp: 45, hp: 110, dmg: 18, xp: 11, attacks: [{ el: 'steel', form: 'wave', cd: 3, range: 300 }] },
+  // Rimewater (frost, the first area of the second ring).
+  rimeling: { id: 'rimeling', name: 'Rimeling', c: '#9fdcf5', r: 10, sp: 80, hp: 40, dmg: 11, xp: 7, attacks: [{ el: 'frost', form: 'ball', cd: 1.9, range: 330 }] },
+  glacier: { id: 'glacier', name: 'Glacial hulk', c: '#6aa8c8', r: 17, sp: 40, hp: 95, dmg: 15, xp: 11, attacks: [{ el: 'frost', form: 'nova', cd: 3, range: 130 }] },
+  rimeheart: { id: 'rimeheart', name: 'The Rimeheart', c: '#bfeaff', r: 27, sp: 52, hp: 650, dmg: 16, xp: 110, attacks: [
+    { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'frost', form: 'trap', cd: 3.4, range: 400 }, { el: 'water', form: 'wave', cd: 3.4, range: 340 }, { el: 'frost', form: 'nova', cd: 3.8, range: 140 }] },
   // Greystone Quarry's guardian, in front of Stoneheart Deep.
   colossus: { id: 'colossus', name: 'Quarry Colossus', c: '#9a8468', r: 27, sp: 46, hp: 600, dmg: 16, xp: 80, attacks: [
     { el: 'earth', form: 'ball', cd: 1.8, range: 340 }, { el: 'earth', form: 'nova', cd: 3.6, range: 140 }, { el: 'earth', form: 'lance', cd: 2.8, range: 360 }, { el: 'earth', form: 'trap', cd: 3.8, range: 380 }] },
@@ -134,18 +140,18 @@ interface Way { id: string; to: string; at: [number, number]; label: string }
  * A zone composed with tools/carto/compose.py: creature groups stand in the map's open clearings (bigger groups and
  * harder mixes further from the village), the boss in its arena in front of the dungeon, and you arrive at the 'hub' exit.
  */
-function composedZone(id: string, name: string, m: ArtMap, ground: string, lvl: [number, number], packs: string[][], boss: string, ways: Way[]): ZoneDef {
-  const L = m.layout!, from = L.exits.hub;
+function composedZone(id: string, name: string, m: ArtMap, ground: string, lvl: [number, number], packs: string[][], boss: string, ways: Way[], entry = 'hub'): ZoneDef {
+  const L = m.layout!, from = L.exits[entry];
   const cl = [...L.clearings].sort((a, b) => Math.hypot(a[0] - from[0], a[1] - from[1]) - Math.hypot(b[0] - from[0], b[1] - from[1]));
   return {
-    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 4,
+    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 5,
     spawns: cl.map(([x, y], i) => {
       const t = i / Math.max(1, cl.length - 1), [sx, sy] = freeSpot(m, x, y, 70);
       return { x: sx, y: sy, n: 3 + Math.round(t * 2), types: packs[Math.min(packs.length - 1, Math.floor(t * packs.length))] };
     }),
     boss: { type: boss, ...((([x, y]) => ({ x, y }))(freeSpot(m, L.boss![0], L.boss![1], 90))) },
     exits: ways.map(w => ({ ...edge(m, w.id).rect, to: w.to, tx: w.at[0], ty: w.at[1], label: w.label })),
-    npcs: [], spawn: arrive(m, 'hub'),
+    npcs: [], spawn: arrive(m, entry),
     houses: [], rocks: [], solids: { rects: m.rects, circles: m.circles },
   };
 }
@@ -187,17 +193,27 @@ export const ZONES: Record<string, ZoneDef> = {
     [['tide'], ['tide', 'wisp'], ['wisp', 'lurker'], ['tide', 'lurker', 'archer']], 'witch', [
       { id: 'hub', to: 'hub', at: [1152, 2214], label: 'Hollowmere' },
       { id: 'archive', to: 'archive1', at: [700, 860], label: 'The Drowned Archive' },
+      { id: 'rime', to: 'rime', at: arrive(RIME, 'marsh'), label: 'Rimewater (frost)' },
     ]),
   crag: composedZone('crag', 'Stormcrag', CRAG, '#3a3026', [1, 5],
     [['hawk'], ['hawk', 'devil'], ['hawk', 'shaman'], ['shaman', 'sentinel', 'hawk']], 'tempest', [
       { id: 'hub', to: 'hub', at: [90, 1128], label: 'Hollowmere' },
       { id: 'spire', to: 'spire1', at: [700, 860], label: 'The Sky Spire' },
+      { id: 'rime', to: 'rime', at: arrive(RIME, 'crag'), label: 'Rimewater (frost)' },
     ]),
   quarry: composedZone('quarry', 'Greystone Quarry', QUARRY, '#5a5530', [1, 5],
     [['pebble'], ['pebble', 'brute'], ['spiker', 'pebble'], ['brute', 'spiker', 'quaker']], 'colossus', [
       { id: 'hub', to: 'hub', at: [1440, 90], label: 'Hollowmere' },
       { id: 'deep', to: 'deep1', at: [700, 860], label: 'Stoneheart Deep' },
     ]),
+  // The second ring: areas for the derived elements, between the two roads of their parents (see the design doc).
+  // Rimewater (frost = water + wind) lies between Stormcrag and the Saltmarsh: a frozen lake you slide on, the
+  // Rimeheart waiting out on the ice. Creature level 6 to 10, plus the world level.
+  rime: composedZone('rime', 'Rimewater', RIME, '#dfe8ee', [6, 10],
+    [['rimeling'], ['rimeling', 'wisp'], ['rimeling', 'archer'], ['glacier', 'rimeling', 'archer']], 'rimeheart', [
+      { id: 'crag', to: 'crag', at: arrive(CRAG, 'rime'), label: 'Stormcrag' },
+      { id: 'marsh', to: 'marsh', at: arrive(MARSH, 'rime'), label: 'Saltmarsh' },
+    ], 'crag'),
 };
 
 // ---------- Dungeons ----------

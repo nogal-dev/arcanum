@@ -4,7 +4,7 @@ import { ENEMIES, ZONES } from './data/world';
 import { S, M, zoneLevels } from './state';
 import { W, blankEnt, ring, onSegment, txt, shieldFaces } from './world';
 import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal, blocked, lavaBurn } from './combat';
-import { pushOut, badStep, inLava } from './solids';
+import { pushOut, badStep, inLava, onIce } from './solids';
 
 export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
   const d = ENEMIES[type], hpMul = Math.pow(1.17, lvl) * (tier === 'elite' ? 3 : 1), dmgMul = Math.pow(1.1, lvl) * (tier === 'elite' ? 1.4 : 1);
@@ -169,7 +169,8 @@ export function updateEnemies(dt: number): void {
     }
     if (mx || my) [mx, my] = steer(e, mx, my);
     e.x += mx * e.sp * f * dt + e.kx * dt; e.y += my * e.sp * f * dt + e.ky * dt;
-    e.kx *= decay; e.ky *= decay;
+    // On ice, a push carries a creature far: blow them across the lake.
+    const d2 = onIce(e.x, e.y) ? Math.exp(-1.3 * dt) : decay; e.kx *= d2; e.ky *= d2;
     pushOut(e);
     e.x = Math.max(e.r, Math.min(zone.w - e.r, e.x)); e.y = Math.max(e.r, Math.min(zone.h - e.r, e.y));
     lavaBurn(e, dt);

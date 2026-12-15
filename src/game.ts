@@ -5,12 +5,12 @@ import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
 import { updateEnemies, populate } from './enemies';
 import { speedFactor, tickStatus, tickWorldEffects, lavaBurn } from './combat';
-import { pushOut } from './solids';
+import { pushOut, onIce } from './solids';
 
 export function enterZone(id: string, x: number, y: number): void {
   S.zone = id; S.px = x; S.py = y;
   const P = W.P;
-  P.x = x; P.y = y; P.kx = 0; P.ky = 0;
+  P.x = x; P.y = y; P.kx = 0; P.ky = 0; W.slide.x = W.slide.y = 0;
   populate(id);
   const z = ZONES[id];
   W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${zoneLevels(id)[0]} to ${zoneLevels(id)[1]}`, t: 3.2 };
@@ -83,8 +83,12 @@ export function update(dt: number): void {
   // Running (hold Shift while moving): 40% faster, more with Long stride; movement bonuses apply to it too. No casting while running.
   W.running = !!k.shift && !!(mx || my);
   const speed = (W.running ? 1.4 + charStat('run') * 1.4 : 1) * 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0) + (holding('channel') && M('channel', 'Fluid') ? .3 : 0) + (holding('aura') && M('aura', 'Swiftness') ? .2 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
-  P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
-  const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
+  // On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
+  const ice = onIce(P.x, P.y), wx = mx / ml * speed, wy = my / ml * speed;
+  if (ice) { const k = Math.min(1, 1.4 * dt); W.slide.x += (wx - W.slide.x) * k; W.slide.y += (wy - W.slide.y) * k; }
+  else { W.slide.x = wx; W.slide.y = wy; }
+  P.x += (W.slide.x + P.kx) * dt; P.y += (W.slide.y + P.ky) * dt;
+  const decay = Math.exp((ice ? -1.6 : -7) * dt); P.kx *= decay; P.ky *= decay;
   pushOut(P);  // trees, rocks, walls, water: see solids.ts
   P.x = Math.max(P.r, Math.min(z.w - P.r, P.x)); P.y = Math.max(P.r, Math.min(z.h - P.r, P.y));
 

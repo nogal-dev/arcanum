@@ -47,6 +47,8 @@ export const W = {
   /** Dungeon hazards: tide state and the current gust. */
   tide: { phase: 0, high: false }, gust: { t: 0, warn: 0, dx: 0, dy: 0 },
   bossDown: {} as Record<string, boolean>,
+  /** Your walking velocity, which lags behind your input on ice. */
+  slide: { x: 0, y: 0 },
   /** Presentation only: zone name banner, fade between zones, screen shake, clickable HUD areas. */
   banner: { name: '', sub: '', t: 0 },
   fade: 0,

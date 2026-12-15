@@ -20,7 +20,7 @@ What blocks what (and how the game sees each object) is in shapes.py.
 """
 import json, math, os, random, sys, time
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from shapes import SOLID_FLOORS, LAVA_FLOORS, TALL, LOW, LAVA, foot, circles as solid_circles
+from shapes import SOLID_FLOORS, LAVA_FLOORS, TALL, LOW, LAVA, ICE, foot, circles as solid_circles
 
 q4 = lambda v: round(v * 4) / 4  # the Cartographer's fine grid: a quarter square
 
@@ -268,8 +268,15 @@ def compose(name, R, seed):
                     if old[y][x] == wl['code'] and k <= 3: T[y][x] = R['base']
                     elif old[y][x] != wl['code'] and k >= 6 and not keep_open(x + .5, y + .5, gap): T[y][x] = wl['code']
 
+    # Painted blobs: a floor laid at a set place, over clearings too (a frozen lake under the guardian's arena).
+    for code, cx, cy, r in R.get('paint', []):
+        n = Fbm(rng, W, H, 4, 2)
+        for y in range(max(0, int(cy - r - 3)), min(H, int(cy + r + 4))):
+            for x in range(max(0, int(cx - r - 3)), min(W, int(cx + r + 4))):
+                if math.hypot(x + .5 - cx, y + .5 - cy) < r * (.8 + .4 * n.at(x, y)) and road_d.at(x + .5, y + .5) > main_w / 2 + .5: T[y][x] = code
+
     # Remove small floor leftovers: only large zones stay.
-    despeckle(T, W, H, R.get('min_zone', 40), keep=''.join(c for c, *_ in R.get('pools', [])))
+    despeckle(T, W, H, R.get('min_zone', 40), keep=''.join(c for c, *_ in R.get('pools', [])) + ''.join(c for c, *_ in R.get('paint', [])))
     if wl: despeckle(T, W, H, 6)  # and stray single wall squares
 
     # Where lava and water are, for objects that like to be near them.
@@ -414,7 +421,7 @@ def compose(name, R, seed):
     json.dump(layout, open(f'maps/{name}.layout.json', 'w'), indent=1)
     from collections import Counter
     kinds = Counter(k for o in objects if o['k'] == 'p' for *_, k in solid_circles(o))
-    print(f'{name}: {W}x{H}, {len(objects)} objects (solid circles: {kinds[TALL]} tall, {kinds[LOW]} low, {kinds[LAVA]} lava), '
+    print(f'{name}: {W}x{H}, {len(objects)} objects (solid circles: {kinds[TALL]} tall, {kinds[LOW]} low, {kinds[LAVA]} lava, {kinds[ICE]} ice), '
           f'{len(roads) - 1} branches, {len(rivers)} rivers, {len(bridges)} bridges, {len(layout["clearings"])} clearings; '
           f'floors {Counter(doc["terrain"]).most_common(6)}')
 
@@ -470,13 +477,14 @@ RECIPES = {
             {'w': 2, 'way': [(14, 0), (20, 16), (40, 28), (62, 22), (80, 38), (100, 44)], 'amp': 3},
             {'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (30, 46), (24, 54)], 'amp': 1.5},
             {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (70, 10), (76, 5)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .14, 'way': [(0, 0), (10, 28), (0, 36)], 'amp': 1.5},  # west to Rimewater
         ],
         'rivers': [{'st': 'foul', 'w': 3, 'way': [(50, 0), (47, 22), (54, 42), (50, 60)]}],
         'bridge': 'bridgeW',
         'fixed': [{'x': 88, 'y': 42, 'r': 6, 'boss': True}],
         'clearings': 15,
         'pools': [('g', 8, 2, 4.5, True), ('g', 2, 1.5, 2.5)],
-        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'archive', 'road': 0}],
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'archive', 'road': 0}, {'id': 'rime', 'road': 3}],
         'formations': [
             {'count': 10, 'core': [('bigRockA', 2, {'moss': 'a'}), ('bigRockA', 1, {'moss': 'b'})], 'core_n': (1, 2),
              'ring': [('stump', 2), ('rock', 1), ('mushroomPatch', 2)], 'ring_n': (2, 4)},
@@ -500,13 +508,14 @@ RECIPES = {
             {'w': 2, 'way': [(100, 30), (82, 26), (62, 35), (42, 27), (22, 33), (0, 30)], 'amp': 3},
             {'w': 1.5, 'from': 0, 'at': .3, 'way': [(0, 0), (68, 46), (64, 54)], 'amp': 1.5},
             {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (40, 14), (36, 8)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .8, 'way': [(0, 0), (17, 46), (14, 60)], 'amp': 1.5},  # down to Rimewater
         ],
         'rivers': [{'st': 'chasm', 'w': 1.5, 'way': [(30, 0), (28, 22), (33, 42), (30, 60)], 'amp': 2}],
         'bridge': 'bridgeW',
         'fixed': [{'x': 11, 'y': 30, 'r': 6, 'boss': True}],
         'clearings': 15,
         'walls': {'code': '9', 'sides': 'ns', 'depth': (2, 10), 'outcrop': .72, 'scale': 12, 'road_gap': 3, 'far': True},
-        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'spire', 'road': 0}],
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'spire', 'road': 0}, {'id': 'rime', 'road': 3}],
         'formations': [
             {'count': 22, 'core': [('bigRockA', 3), ('bigRockB', 2), ('glMenhir', 1)], 'core_n': (1, 3),
              'ring': [('rock', 3), ('shGlBoulders', 2), ('snowRock', 1)], 'ring_n': (3, 6), 'extra': [('ckFallRocks', None, .4)]},
@@ -517,6 +526,35 @@ RECIPES = {
             {'types': [('rock', 3), ('cairn', 1), ('stump', 1)], 'density': .006},
             {'types': [('grassTuft', 4), ('pebbles', 3), ('twigs', 1)], 'density': .03, 'turn': False},
             {'types': [('snowDrift', 2), ('snowRock', 1)], 'density': .02, 'on': 's'},
+        ],
+    },
+    'rime': {  # frost (water + wind), the first area of the second ring: south of Stormcrag, west of the Saltmarsh.
+        # A frozen lake you slide on, with the guardian's arena out on the ice; a frozen river feeding it; ice walls.
+        'title': 'Rimewater', 'w': 100, 'h': 60, 'base': 's', 'seed': 8521, 'far': .5,
+        'zones': [{'code': 'Ü', 'scale': 14, 'thr': .52}],
+        'road': 'trail',
+        'roads': [
+            {'w': 2, 'way': [(30, 0), (34, 16), (52, 26), (72, 22), (88, 34), (100, 38)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (44, 44), (40, 54)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .7, 'way': [(0, 0), (78, 10), (84, 6)], 'amp': 1.5},
+        ],
+        'rivers': [{'st': 'frozen', 'w': 3, 'way': [(0, 12), (10, 24), (16, 34)], 'amp': 2}],
+        'bridge': 'bridgeW',
+        'paint': [('t', 20, 44, 11), ('t', 66, 46, 5), ('t', 86, 14, 4)],
+        'fixed': [{'x': 20, 'y': 44, 'r': 7, 'boss': True}],
+        'clearings': 14,
+        'walls': {'code': '0', 'sides': 'ws', 'depth': (1, 6), 'scale': 12},
+        'exits': [{'id': 'crag', 'road': 0, 'end': False}, {'id': 'marsh', 'road': 0}],
+        'formations': [
+            {'count': 22, 'core': [('iceSpire', 2), ('bigRockA', 1, {'rsnow': 'lots'}), ('snowRock', 1)], 'core_n': (1, 2),
+             'ring': [('iceBlock', 3), ('iceSpikes', 2), ('snowRock', 2), ('iceShard', 2)], 'ring_n': (3, 6)},
+        ],
+        'scatter': [
+            {'types': [('pine', 5, {'rsnow': 'lots'}), ('barePineTop', 2)], 'density': .035, 'thr': .55, 'scale': 10},
+            {'types': [('pine', 1, {'rsnow': 'some'})], 'density': .003},
+            {'types': [('frostedBush', 3), ('snowDrift', 2), ('snowDriftLong', 1), ('snowMound', 2), ('snowPatch', 1)], 'density': .03},
+            {'types': [('iceCrack', 3), ('frozenPuddle', 1)], 'density': .02, 'on': 't'},
+            {'types': [('iceShard', 2), ('snowHare', 1)], 'density': .004},
         ],
     },
     'quarry': {  # earth, north of Hollowmere: dry meadows first, then the old quarry: cracked ground, pits, cliffs and rubble

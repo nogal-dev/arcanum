@@ -2,11 +2,12 @@
 //   0 tall: trees, boulders, walls, buildings. They block walking and magic, so they give cover.
 //   1 low: small rocks, stumps, logs, water, chasms. They block walking; magic flies over them.
 //   2 lava: you can walk into it, but it burns.
+//   3 ice: you can walk on it, but you slide.
 // Shapes are kept in a coarse grid per zone, so each check only looks at the few shapes nearby.
 import { ZONES, ZoneDef } from './data/world';
 import { S } from './state';
 
-export const TALL = 0, LOW = 1, LAVA = 2;
+export const TALL = 0, LOW = 1, LAVA = 2, ICE = 3;
 interface Shape { round: boolean; x: number; y: number; r: number; w: number; h: number; k: number }
 const CELL = 160;
 let builtFor = '', grid = new Map<number, Shape[]>();
@@ -48,7 +49,7 @@ const overlaps = (s: Shape, x: number, y: number, r: number) => s.round ? Math.h
 export function pushOut(b: { x: number; y: number; r: number }): boolean {
   let hit = false;
   for (const s of near(b.x, b.y, b.r + 8)) {
-    if (s.k === LAVA || !overlaps(s, b.x, b.y, b.r)) continue;
+    if (s.k === LAVA || s.k === ICE || !overlaps(s, b.x, b.y, b.r)) continue;
     hit = true;
     if (s.round) {
       const dx = b.x - s.x, dy = b.y - s.y, d = Math.hypot(dx, dy) || 1;
@@ -75,8 +76,14 @@ export function inLava(x: number, y: number): boolean {
   return false;
 }
 
+/** Is (x, y) on ice? */
+export function onIce(x: number, y: number): boolean {
+  for (const s of near(x, y, 8)) if (s.k === ICE && overlaps(s, x, y, 0)) return true;
+  return false;
+}
+
 /** Would a body of radius r at (x, y) walk into something solid or into lava? Enemies use it to steer. */
 export function badStep(x: number, y: number, r: number): boolean {
-  for (const s of near(x, y, r + 8)) if (overlaps(s, x, y, s.k === LAVA ? r * .5 : r)) return true;
+  for (const s of near(x, y, r + 8)) if (s.k !== ICE && overlaps(s, x, y, s.k === LAVA ? r * .5 : r)) return true;
   return false;
 }
