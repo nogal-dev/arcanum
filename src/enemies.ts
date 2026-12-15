@@ -138,7 +138,7 @@ export function updateEnemies(dt: number): void {
       const a = e.def.attacks[e.atkIdx % e.def.attacks.length];
       const want = Math.min(a.range * .6, 220);
       if (d > want) { mx = dx / d; my = dy / d; } else if (d < want * .5) { mx = -dx / d * .5; my = -dy / d * .5; }
-      e.cd -= dt * (f > 0 ? 1 : 0);
+      e.cd -= dt * (f > 0 ? 1 : 0) * (e.st.frost > 0 && M('frost', 'Numb') ? .75 : 1);
       if (e.cd <= 0 && d < a.range + 20 && e.stun <= 0 && e.frozen <= 0) {
         attack(e, a); e.cd = a.cd * (e.tier === 'boss' ? .8 : .9) * (.85 + Math.random() * .3); e.atkIdx++;
       }

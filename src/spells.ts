@@ -26,16 +26,21 @@ export function castSlot(i: number, tx: number, ty: number): void {
   if (!unlocked(el) || !unlocked(form) || HELD.includes(form)) return;
   const mods = modsFor(el, form);
   if (charStat('overflow') > 0 && P.mana >= P.maxMana * .9) mods.dmg += charStat('overflow');
-  const free = charStat('tempo') > 0 && (W.counters.tempoCasts + 1) % 4 === 0;
-  const cost = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana);
+  const surge = el === 'lightning' && M('lightning', 'Surge') && (W.counters.lightningCasts + 1) % 5 === 0;
+  const free = surge || (charStat('tempo') > 0 && (W.counters.tempoCasts + 1) % 4 === 0);
+  const cost = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana) * (el === 'plant' && M('plant', 'Photosynthesis') ? .7 : 1);
   if (!free && P.mana < cost) return;
   W.counters.tempoCasts++;
+  if (el === 'lightning') W.counters.lightningCasts++;
   if (!free) P.mana -= cost;
   W.cds[i] = free ? 0 : cooldownOf(el, form);
   gain(el, 1); gain(form, 1);
   if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
-  if (el === 'sand' && M('sand', 'Dust devil') && ++W.counters.sandCasts % 8 === 0) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'sand', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+  if (el === 'sand' && ++W.counters.sandCasts % 8 === 0) {
+    if (M('sand', 'Dust devil')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'sand', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+    if (M('sand', 'Dune')) { const a = Math.atan2(ty - P.y, tx - P.x); W.WV.push({ team: 'player', x: P.x, y: P.y, dx: Math.cos(a), dy: Math.sin(a), dist: 0, max: 360, w: 70, el: 'sand', dmg: FORM_BASE.wave.dmg, hit: [], mods, grow: false, push: true, crash: false, near: 9e9 }); }
+  }
   if (el === 'wind') {
     if (M('wind', 'Gale')) mods.speed += .25;
     if (M('wind', 'Tailwind')) P.speedBuff = 2;
@@ -67,7 +72,7 @@ const CAST: Partial<Record<Form, Caster>> = {
       W.PR.push({
         team: 'player', x: P.x, y: P.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 520 * (1 + mods.range) / speed,
         el, form: 'ball', dmg: base * each * (meteor ? 3 : 1), r: meteor ? 14 : 7, mods,
-        pierce: (M('ball', 'Pierce') ? 1 : 0) + (el === 'wind' && M('wind', 'Razor') ? 1 : 0),
+        pierce: (M('ball', 'Pierce') ? 1 : 0) + (el === 'wind' && M('wind', 'Razor') ? 1 : 0) + (el === 'steel' && M('steel', 'Piercing') ? 1 : 0),
         hit: [], child: false, bounce, fall, homing: el === 'steel' && M('steel', 'Magnetic'), near: 9e9,
         scatter: M('ball', 'Scatter') ? .22 : -1, splitImpact: M('ball', 'Split'), sr: (meteor ? 60 : 30) * (1 + mods.area),
       });

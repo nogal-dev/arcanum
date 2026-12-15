@@ -9,8 +9,11 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [15, 'Wildfire', 'Burning spreads to a nearby enemy every 2 seconds.', 'Embers', 'When burning ends, it jumps to two nearby enemies.', 'Burning spreads every 2 seconds, and jumps to two enemies when it ends.'],
     [20, 'Searing', 'Burning enemies take 20% more fire damage.', 'Cauterize', 'Fire hits on burning enemies have +25% critical chance.', 'Burning enemies take 20% more fire damage, and fire crits on them 25% more often.']] },
   steel: { id: 'steel', name: 'Steel', c: '#a9bccf', kind: 'derived', parents: ['fire', 'earth'], ang: -45, status: 'Sundered', desc: 'Earth forged in fire. Sundered enemies take 10% more damage from every hit.', miles: [
-    [3, 'Honed', 'Steel hits deal 20% more damage to enemies at full health.'], [6, 'Shrapnel', 'Steel hits also strike a nearby enemy for 30%.'], [10, 'Sunder', 'Sundered enemies take 30% more damage instead of 10%.'],
-    [15, 'Magnetic', 'Steel projectiles curve toward enemies.'], [20, 'Bladestorm', 'A sundered enemy that dies bursts into four blades.']] },
+    [3, 'Honed', 'Steel hits deal 20% more damage to enemies at full health.', 'Keen edge', 'Steel hits have +15% critical chance.', 'Steel hits are 20% stronger on fresh enemies and crit 15% more often.'],
+    [6, 'Shrapnel', 'Steel hits also strike a nearby enemy for 30%.', 'Piercing', 'Steel projectiles pass through one more enemy.', 'Steel pierces one more enemy and throws shrapnel at another.'],
+    [10, 'Sunder', 'Sundered enemies take 30% more damage instead of 10%.', 'Rend', 'Sundered enemies bleed over time.', 'Sundered enemies take 30% more damage and bleed.'],
+    [15, 'Magnetic', 'Steel projectiles curve toward enemies.', 'Lodestone', 'Steel hits pull nearby enemies toward the target.', 'Steel projectiles home in, and their hits pull enemies together.'],
+    [20, 'Bladestorm', 'A sundered enemy that dies bursts into four blades.', 'Guillotine', 'Steel hits finish off enemies below 15% health (not bosses).', 'Steel executes weakened enemies, and sundered ones burst into blades.']] },
   earth: { id: 'earth', name: 'Earth', c: '#c99a66', kind: 'base', ang: 0, status: 'Staggered', desc: 'Hits 30% harder and knocks enemies back.', miles: [
     [3, 'Heavy', 'Knockback is 50% stronger.', 'Anchor', 'Staggered enemies are slowed by 40%.', 'Knockback is 50% stronger, and staggered enemies are slowed by 40%.'],
     [6, 'Aftershock', 'Hitting a staggered enemy hits it again half a second later for 40%.', 'Quake', 'Hitting a staggered enemy shakes the ground around it for 30%.', 'Hitting a staggered enemy shakes the ground around it, then hits it again half a second later.'],
@@ -18,8 +21,11 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [15, 'Fault line', 'A staggered enemy that dies cracks the ground toward the next one.', 'Boulder', 'Every fourth earth hit deals triple damage.', 'Staggered enemies crack the ground when they die, and every fourth earth hit deals triple damage.'],
     [20, 'Petrify', 'Enemies staggered three times in five seconds turn to stone for 2 seconds.', 'Mountain', 'Staggered enemies take 25% more damage from everything.', 'Staggered enemies take 25% more damage, and three staggers in five seconds turn them to stone.']] },
   plant: { id: 'plant', name: 'Plant', c: '#6cc96a', kind: 'derived', parents: ['earth', 'water'], ang: 45, status: 'Rooted', desc: 'Roots enemies in place.', miles: [
-    [3, 'Thorns', 'Rooted enemies take damage over time.'], [6, 'Overgrowth', 'Roots last 50% longer.'], [10, 'Sap', 'Hitting a rooted enemy heals you a little.'],
-    [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.'], [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.']] },
+    [3, 'Thorns', 'Rooted enemies take damage over time.', 'Bramble', 'Rooted enemies take 20% more damage.', 'Rooted enemies take damage over time and 20% more from everything.'],
+    [6, 'Overgrowth', 'Roots last 50% longer.', 'Creep', 'Plant hits also root the nearest other enemy.', 'Roots last 50% longer and spread to the nearest enemy.'],
+    [10, 'Sap', 'Hitting a rooted enemy heals you a little.', 'Bloom', 'A rooted enemy that dies heals you for 4%.', 'Rooted enemies heal you when hit and when they die.'],
+    [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.', 'Photosynthesis', 'Plant spells cost 30% less mana.', 'Plant spells cost 30% less, and rooted enemies spread spores when they die.'],
+    [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.', 'Strangle', 'Plant deals 40% more damage to rooted enemies.', 'Plant crushes rooted enemies, and saplings grow where they fall.']] },
   water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', desc: 'Soaks enemies, which other magic builds on.', miles: [
     [3, 'Drench', 'Soaked lasts twice as long.', 'Splash', 'Water hits also soak enemies next to the target.', 'Soaked lasts twice as long, and water hits soak enemies next to the target.'],
     [6, 'Undertow', 'Soaked enemies move 25% slower.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies move 25% slower, and water hits pull them toward you.'],
@@ -27,8 +33,11 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [15, 'Tidal', 'Every fifth water hit releases a wave around the target.', 'Geyser', 'Every seventh water hit erupts under the target for 150%.', 'Every fifth water hit releases a wave, and every seventh erupts as a geyser.'],
     [20, 'Riptide', 'A soaked enemy that dies soaks everyone nearby.', 'Healing tide', 'Defeating a soaked enemy heals you for 3% of your health.', 'Soaked enemies soak everyone nearby when they die, and heal you for 3%.']] },
   frost: { id: 'frost', name: 'Frost', c: '#8fdcff', kind: 'derived', parents: ['water', 'wind'], ang: 135, status: 'Chilled', desc: 'Chills enemies, slowing them by 25%.', miles: [
-    [3, 'Chill', 'Chilled enemies are slowed by 40% instead.'], [6, 'Brittle', 'Chilled enemies take 25% more earth damage.'], [10, 'Deep freeze', 'Chilling an enemy three times freezes it solid.'],
-    [15, 'Frostbite', 'Frozen enemies take damage over time.'], [20, 'Glacial', 'A frozen enemy that dies shatters into icy shards.']] },
+    [3, 'Chill', 'Chilled enemies are slowed by 40% instead.', 'Numb', 'Chilled enemies attack 25% less often.', 'Chilled enemies are slowed by 40% and attack 25% less often.'],
+    [6, 'Brittle', 'Chilled enemies take 25% more earth damage.', 'Shiver', 'Chilled enemies take 15% more damage from everything.', 'Chilled enemies take 15% more from everything and 25% more from earth.'],
+    [10, 'Deep freeze', 'Chilling an enemy three times freezes it solid.', 'Flash freeze', 'Frost critical hits freeze the target for a second.', 'Three chills or one critical hit freeze an enemy solid.'],
+    [15, 'Frostbite', 'Frozen enemies take damage over time.', 'Permafrost', 'Frozen enemies stay frozen 50% longer.', 'Frozen enemies stay frozen longer and take damage over time.'],
+    [20, 'Glacial', 'A frozen enemy that dies shatters into icy shards.', 'Absolute zero', 'Every tenth frost hit freezes everything near the target.', 'Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.']] },
   wind: { id: 'wind', name: 'Wind', c: '#dfe9ee', kind: 'base', ang: 180, status: 'Swept', desc: 'Pushes enemies away from you.', miles: [
     [3, 'Gust', 'Wind pushes 60% harder.', 'Gale', 'Wind spells fly and spread 25% faster.', 'Wind pushes 60% harder, and wind spells are 25% faster.'],
     [6, 'Tailwind', 'Casting wind gives you 20% movement speed for 2 seconds.', 'Draft', 'Each wind cast speeds up your other spells\' cooldowns by a fifth of a second.', 'Wind casts make you faster and speed up your other cooldowns.'],
@@ -36,14 +45,23 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [15, 'Razor', 'Wind projectiles pierce one more enemy.', 'Shear', 'Wind hits have +20% critical chance.', 'Wind projectiles pierce one more enemy, and wind crits 20% more often.'],
     [20, 'Cyclone', 'Every tenth wind cast leaves a tornado.', 'Tempest', 'Every tenth wind cast releases a gale that hurls everything around you away for 200%.', 'Every tenth wind cast leaves a tornado and releases a gale.']] },
   lightning: { id: 'lightning', name: 'Lightning', c: '#ffe45c', kind: 'derived', parents: ['wind', 'fire'], ang: -135, status: 'Shocked', desc: 'Shocked enemies take 25% more damage.', miles: [
-    [3, 'Spark', 'Lightning hits jump to a nearby enemy for 30%.'], [6, 'Charged', 'Shock lasts 50% longer.'], [10, 'Conduit', 'Shocked enemies take 50% more damage instead of 25%.'],
-    [15, 'Thunderclap', 'Every fifth lightning hit calls a bolt down from the sky.'], [20, 'Storm', 'Shocked enemies near each other zap one another.']] },
+    [3, 'Spark', 'Lightning hits jump to a nearby enemy for 30%.', 'Static', 'Lightning hits have +15% critical chance.', 'Lightning sparks to a nearby enemy and crits 15% more often.'],
+    [6, 'Charged', 'Shock lasts 50% longer.', 'Jolt', 'Shocking an already shocked enemy stuns it briefly.', 'Shock lasts longer, and shocking it again stuns.'],
+    [10, 'Conduit', 'Shocked enemies take 50% more damage instead of 25%.', 'Arc flash', 'Lightning hits on a soaked enemy jump to every soaked enemy nearby.', 'Shocked enemies take 50% more, and lightning races through soaked enemies.'],
+    [15, 'Thunderclap', 'Every fifth lightning hit calls a bolt down from the sky.', 'Surge', 'Every fifth lightning cast is free and starts no cooldown.', 'Every fifth lightning hit calls a bolt, and every fifth cast is free.'],
+    [20, 'Storm', 'Shocked enemies near each other zap one another.', 'Discharge', 'A shocked enemy that dies explodes in lightning.', 'Shocked enemies zap each other and explode when they die.']] },
   steam: { id: 'steam', name: 'Steam', c: '#f2c9c0', kind: 'derived', parents: ['fire', 'water'], ang: 0, status: 'Scalded', desc: 'Scalding vapour. Scalded enemies take damage over time and deal 25% less damage.', miles: [
-    [3, 'Haze', 'Scalding lasts 50% longer.'], [6, 'Blister', 'Scalding deals 40% more damage over time.'], [10, 'Blind', 'A third of scalded enemies\' attacks fizzle.'],
-    [15, 'Cloudburst', 'Every sixth steam hit bursts into a scalding cloud around the target.'], [20, 'Whiteout', 'Steam hits scald every enemy near the target.']] },
+    [3, 'Haze', 'Scalding lasts 50% longer.', 'Humid', 'Scalded enemies are soaked too.', 'Scalding lasts 50% longer and soaks its target.'],
+    [6, 'Blister', 'Scalding deals 40% more damage over time.', 'Searing mist', 'Scalded enemies take 15% more fire and water damage.', 'Scalding burns 40% hotter, and scalded enemies take more fire and water damage.'],
+    [10, 'Blind', 'A third of scalded enemies\' attacks fizzle.', 'Choke', 'Scalded enemies move 25% slower.', 'Scalded enemies are slowed, and a third of their attacks fizzle.'],
+    [15, 'Cloudburst', 'Every sixth steam hit bursts into a scalding cloud around the target.', 'Lingering cloud', 'A scalded enemy that dies scalds everything near it.', 'Steam bursts every sixth hit, and scalded enemies spread it when they die.'],
+    [20, 'Whiteout', 'Steam hits scald every enemy near the target.', 'Superheated', 'Steam deals 30% more damage to scalded enemies.', 'Steam scalds crowds and hits scalded enemies 30% harder.']] },
   sand: { id: 'sand', name: 'Sand', c: '#e0c48a', kind: 'derived', parents: ['earth', 'wind'], ang: 0, status: 'Scoured', desc: 'Abrasive sand. Scoured enemies take 10% more damage and are slowed by 15%.', miles: [
-    [3, 'Grit', 'Scouring lasts 50% longer.'], [6, 'Abrasion', 'Scoured enemies take damage over time.'], [10, 'Quicksand', 'Scoured enemies are slowed by 40% instead.'],
-    [15, 'Dust devil', 'Every eighth sand cast leaves a whirling dust devil.'], [20, 'Erosion', 'Every hit on a scoured enemy makes it take 5% more damage, up to 30%.']] },
+    [3, 'Grit', 'Scouring lasts 50% longer.', 'Dust', 'Sand hits also scour enemies next to the target.', 'Scouring lasts 50% longer and spreads to enemies beside the target.'],
+    [6, 'Abrasion', 'Scoured enemies take damage over time.', 'Sandblast', 'Sand hits have +15% critical chance.', 'Scoured enemies are worn down over time, and sand crits 15% more often.'],
+    [10, 'Quicksand', 'Scoured enemies are slowed by 40% instead.', 'Bury', 'Scouring an already scoured enemy stuns it briefly.', 'Scoured enemies are slowed by 40% and stunned when scoured again.'],
+    [15, 'Dust devil', 'Every eighth sand cast leaves a whirling dust devil.', 'Dune', 'Every eighth sand cast also sends a wave of sand rolling forward.', 'Every eighth sand cast leaves a dust devil and sends a dune rolling.'],
+    [20, 'Erosion', 'Every hit on a scoured enemy makes it take 5% more damage, up to 30%.', 'Sandglass', 'A scoured enemy that dies scours everything near it.', 'Scoured enemies erode with every hit and spread their scouring when they die.']] },
 };
 export const ELS = Object.keys(ELEMENTS) as El[];
 export const BASE_ELS: El[] = ['fire', 'earth', 'water', 'wind'];

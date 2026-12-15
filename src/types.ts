@@ -15,7 +15,7 @@ export interface Ent {
   team: Team; x: number; y: number; r: number; hp: number; max: number; sp: number;
   /** Seconds left on each element's status. */
   st: Record<El, number>;
-  burnDps: number; burnStacks: number; rootDps: number; steamDps: number; sandDps: number;
+  burnDps: number; burnStacks: number; rootDps: number; steamDps: number; sandDps: number; bleedDps: number;
   /** Extra damage taken from Erosion, 0 to 0.3. */
   erode: number;
   stun: number; kx: number; ky: number;

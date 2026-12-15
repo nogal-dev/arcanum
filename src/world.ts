@@ -6,7 +6,7 @@ export type Mode = 'start' | 'play' | 'menu' | 'dead';
 export function blankEnt(): Omit<Ent, 'team' | 'x' | 'y' | 'r' | 'hp' | 'max' | 'sp'> {
   return {
     st: { fire: 0, earth: 0, wind: 0, water: 0, steel: 0, plant: 0, frost: 0, lightning: 0, steam: 0, sand: 0 },
-    burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, frozen: 0, web: 0, webId: 0,
+    burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, bleedDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, frozen: 0, web: 0, webId: 0,
   };
 }
 
@@ -22,7 +22,7 @@ export const W = {
   cam: { x: 0, y: 0 },
   keys: {} as Record<string, boolean>,
   mouse: { x: VW / 2, y: VH / 2, l: false, r: false },
-  counters: { steamHits: 0, sandCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
+  counters: { steamHits: 0, sandCasts: 0, frostHits: 0, lightningCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
   pulseT: 0, orbitA: 0, orbitHit: new Map<Ent, number>(),
   deadT: 0, talkTo: '' as string,
   /** Seconds left in which hits carry an extra element (Convergence). */

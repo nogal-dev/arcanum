@@ -20,6 +20,8 @@ function takenMult(t: Ent, byPlayer: boolean): number {
   if (byPlayer && t.st.earth > 0 && S.seals.includes('stone')) m *= 1.15;
   if (t.st.sand > 0) m *= 1.1 + (byPlayer ? t.erode : 0);
   if (byPlayer && t.st.water > 0 && S.seals.includes('tides')) m *= 1.1;
+  if (byPlayer && t.st.plant > 0 && M('plant', 'Bramble')) m *= 1.2;
+  if (byPlayer && t.st.frost > 0 && M('frost', 'Shiver')) m *= 1.15;
   if (byPlayer && t.st.wind > 0 && S.seals.includes('gales')) m *= 1.15;
   return m;
 }
@@ -51,6 +53,7 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
   if (e.st.sand > 0) f *= 1 - (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15);
+  if (e.st.steam > 0 && byPlayerMilestones && M('steam', 'Choke')) f *= .75;
   return f;
 }
 
@@ -85,16 +88,21 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
   } else if (el === 'frost') {
     if (pm('frost', 'Deep freeze')) {
       t.chillN++;
-      if (t.chillN >= 3) { t.chillN = 0; t.frozen = 1.5; txt(t.x, t.y - 30, 'Frozen', ELEMENTS.frost.c, true); }
+      if (t.chillN >= 3) { t.chillN = 0; t.frozen = 1.5 * (pm('frost', 'Permafrost') ? 1.5 : 1); txt(t.x, t.y - 30, 'Frozen', ELEMENTS.frost.c, true); }
     }
   } else if (el === 'lightning') {
     if (pm('lightning', 'Charged')) dur *= 1.5;
+    if (pm('lightning', 'Jolt') && t.st.lightning > 0) t.stun = Math.max(t.stun, .2);
   } else if (el === 'steam') {
     if (pm('steam', 'Haze')) dur *= 1.5;
+    if (pm('steam', 'Humid')) t.st.water = Math.max(t.st.water, 3);
     t.steamDps = Math.max(t.st.steam > 0 ? t.steamDps : 0, hitDmg * .25 * str * (pm('steam', 'Blister') ? 1.4 : 1));
   } else if (el === 'sand') {
     if (pm('sand', 'Grit')) dur *= 1.5;
+    if (pm('sand', 'Bury') && t.st.sand > 0) t.stun = Math.max(t.stun, .3);
     t.sandDps = pm('sand', 'Abrasion') ? Math.max(t.st.sand > 0 ? t.sandDps : 0, hitDmg * .2 * str) : 0;
+  } else if (el === 'steel') {
+    if (pm('steel', 'Rend')) t.bleedDps = Math.max(t.st.steel > 0 ? t.bleedDps : 0, hitDmg * .25 * str);
   } else if (el === 'plant') {
     if (pm('plant', 'Overgrowth')) dur *= 1.5;
     t.rootDps = pm('plant', 'Thorns') ? hitDmg * .3 * str : 0;
@@ -138,9 +146,13 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (el === 'earth' && (e.stun > 0 || e.frozen > 0) && M('earth', 'Crush')) d *= 1.4;
   if (el === 'earth' && M('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
   if (el === 'water' && e.st.water > 0 && M('water', 'Pressure')) d *= 1.3;
+  if (el === 'plant' && e.st.plant > 0 && M('plant', 'Strangle')) d *= 1.4;
+  if ((el === 'fire' || el === 'water') && e.st.steam > 0 && M('steam', 'Searing mist')) d *= 1.15;
+  if (el === 'steam' && e.st.steam > 0 && M('steam', 'Superheated')) d *= 1.3;
   let critChance = mods.crit;
   if (el === 'fire' && e.st.fire > 0 && M('fire', 'Cauterize')) critChance += .25;
   if (el === 'wind' && M('wind', 'Shear')) critChance += .2;
+  if ((el === 'steel' && M('steel', 'Keen edge')) || (el === 'lightning' && M('lightning', 'Static')) || (el === 'sand' && M('sand', 'Sandblast'))) critChance += .15;
   const crit = Math.random() < critChance;
   if (e.def.armored && !armourOpen(e)) { d *= .25; if (Math.random() < .15) txt(e.x, e.y - e.r - 18, 'Armoured: stagger it', '#c99a66'); }
   if (crit) d *= 1.5;
@@ -182,6 +194,13 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     for (const o of enemiesNear(e.x, e.y, 85)) hitEnemy(o, base * .5, 'water', mods, { noProc: true });
   }
   if (el === 'wind' && M('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
+  if (el === 'frost' && crit && M('frost', 'Flash freeze')) e.frozen = Math.max(e.frozen, M('frost', 'Permafrost') ? 1.5 : 1);
+  if (el === 'frost' && M('frost', 'Absolute zero') && ++W.counters.frostHits % 10 === 0) { ring(e.x, e.y, 90, ELEMENTS.frost.c, .5); for (const o of enemiesNear(e.x, e.y, 90)) o.frozen = Math.max(o.frozen, 1.5); }
+  if (el === 'steel' && M('steel', 'Lodestone')) for (const o of enemiesNear(e.x, e.y, 110)) if (o !== e) { o.kx += (e.x - o.x) * 3; o.ky += (e.y - o.y) * 3; }
+  if (el === 'steel' && M('steel', 'Guillotine') && e.tier !== 'boss' && e.hp > 0 && e.hp < e.max * .15) { e.hp = 0; txt(e.x, e.y - 30, 'Executed', ELEMENTS.steel.c, true); }
+  if (el === 'plant' && M('plant', 'Creep')) { const o = nearestEnemy(e.x, e.y, 110, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.plant.c, 2); o.st.plant = Math.max(o.st.plant, 1.2); } }
+  if (el === 'lightning' && e.st.water > 0 && M('lightning', 'Arc flash')) for (const o of W.E) if (o !== e && o.hp > 0 && o.st.water > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 160) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); deal(o, done * .3, ELEMENTS.lightning.c, true); }
+  if (el === 'sand' && M('sand', 'Dust')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.sand = Math.max(o.st.sand, 2);
   if (el === 'steam' && M('steam', 'Whiteout')) for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) applyStatus(o, 'steam', done * .5, mods, true, W.P.x, W.P.y);
   if (el === 'steam' && M('steam', 'Cloudburst') && ++W.counters.steamHits % 6 === 0) {
     ring(e.x, e.y, 90, ELEMENTS.steam.c, .5);
@@ -239,6 +258,10 @@ export function enemyDied(e: Enemy): void {
     const o = nearestEnemy(e.x, e.y, 260, [e]);
     if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.earth.c, 8, .4); for (const t of W.E) if (t !== e && t.hp > 0 && pointNearLine(t, e, o)) deal(t, ref * 2, ELEMENTS.earth.c, true); }
   }
+  if (e.st.plant > 0 && M('plant', 'Bloom')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .04);
+  if (e.st.steam > 0 && M('steam', 'Lingering cloud')) { ring(e.x, e.y, 80, ELEMENTS.steam.c); for (const o of near(80)) { o.st.steam = Math.max(o.st.steam, 3); o.steamDps = Math.max(o.steamDps, e.steamDps); } }
+  if (e.st.sand > 0 && M('sand', 'Sandglass')) { ring(e.x, e.y, 100, ELEMENTS.sand.c); for (const o of near(100)) o.st.sand = Math.max(o.st.sand, 2); }
+  if (e.st.lightning > 0 && M('lightning', 'Discharge')) { ring(e.x, e.y, 75, ELEMENTS.lightning.c, .4); for (const o of near(75)) deal(o, ref * 2, ELEMENTS.lightning.c, true); }
   if (e.st.water > 0 && M('water', 'Healing tide')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .03);
   if (e.st.water > 0 && M('water', 'Riptide')) { ring(e.x, e.y, 90, ELEMENTS.water.c); for (const o of near(90)) o.st.water = Math.max(o.st.water, 4); }
   if (e.st.plant > 0 && M('plant', 'Spores')) { ring(e.x, e.y, 90, ELEMENTS.plant.c); for (const o of near(90)) o.st.plant = Math.max(o.st.plant, 1.5); }
@@ -268,6 +291,7 @@ export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): voi
   if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) * (byPlayerMilestones && M('fire', 'Flashpoint') ? 1.5 : 1) : 1);
   if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;
   if (t.st.steam > 0) t.hp -= t.steamDps * dt;
+  if (t.st.steel > 0) t.hp -= t.bleedDps * dt; else t.bleedDps = 0;
   if (t.st.sand > 0) t.hp -= t.sandDps * dt; else t.erode = 0;
   if (t.frozen > 0 && byPlayerMilestones && M('frost', 'Frostbite')) t.hp -= Math.max(4, t.max * .03) * dt;
   for (const k in t.st) { const el = k as El; t.st[el] = Math.max(0, t.st[el] - dt); }
