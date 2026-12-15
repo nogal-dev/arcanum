@@ -149,21 +149,21 @@ const CAST: Partial<Record<Form, Caster>> = {
     if (M('chain', 'Return') && prev !== first && first.hp > 0) { line(prev.x, prev.y, first.x, first.y, ELEMENTS[el].c, 3); hitEnemy(first, base * k, el, mods, { form: 'chain', noProc: true }); }
     void cur;
   },
-  rune(el, base, mods, tx, ty) {
+  trap(el, base, mods, tx, ty) {
     const P = W.P, dx = tx - P.x, dy = ty - P.y, d = Math.hypot(dx, dy) || 1, maxD = 380 * (1 + mods.range);
     const x = P.x + dx / d * Math.min(d, maxD), y = P.y + dy / d * Math.min(d, maxD);
-    const trap = M('rune', 'Trap') || M('rune', 'Sigil');
-    const place = (px: number, py: number) => W.RU.push({
-      team: 'player', x: px, y: py, t: trap ? 0 : .9 * (M('rune', 'Quick') ? .6 : 1), trap,
-      life: M('rune', 'Sigil') ? 60 : trap ? 8 : 0, el, dmg: base * k, r: 70 * (1 + mods.area) * (M('rune', 'Wide rune') ? 1.3 : 1),
-      mods: M('rune', 'Imprinted') ? { ...mods, statusDur: mods.statusDur + 1 } : mods,
+    const trap = M('trap', 'Lie in wait') || M('trap', 'Minefield');
+    const place = (px: number, py: number) => W.TR.push({
+      team: 'player', x: px, y: py, t: trap ? 0 : .9 * (M('trap', 'Quick') ? .6 : 1), trap,
+      life: M('trap', 'Minefield') ? 60 : trap ? 8 : 0, el, dmg: base * k, r: 70 * (1 + mods.area) * (M('trap', 'Wide trap') ? 1.3 : 1),
+      mods: M('trap', 'Imprinted') ? { ...mods, statusDur: mods.statusDur + 1 } : mods,
     });
-    // Pair: two runes. Triad: three at 60%. Both: three at full damage.
-    const n = M('rune', 'Triad') ? 3 : M('rune', 'Pair') ? 2 : 1, k = M('rune', 'Triad') && !merged('rune', 14) ? .6 : 1;
+    // Pair: two traps. Triad: three at 60%. Both: three at full damage.
+    const n = M('trap', 'Triad') ? 3 : M('trap', 'Pair') ? 2 : 1, k = M('trap', 'Triad') && !merged('trap', 14) ? .6 : 1;
     if (n === 1) place(x, y);
     else for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n; place(x + Math.cos(a) * 60, y + Math.sin(a) * 60); }
-    if (M('rune', 'Glyph storm') && ++W.counters.runes % 4 === 0) for (const e of W.E.filter(e => e.hp > 0).sort((p, q) => Math.hypot(p.x - P.x, p.y - P.y) - Math.hypot(q.x - P.x, q.y - P.y)).slice(0, 3)) place(e.x, e.y);
-    if (M('rune', 'Sigil')) { const mine = W.RU.filter(r => r.team === 'player' && r.trap); while (mine.length > 5) W.RU.splice(W.RU.indexOf(mine.shift()!), 1); }
+    if (M('trap', 'Trap storm') && ++W.counters.traps % 4 === 0) for (const e of W.E.filter(e => e.hp > 0).sort((p, q) => Math.hypot(p.x - P.x, p.y - P.y) - Math.hypot(q.x - P.x, q.y - P.y)).slice(0, 3)) place(e.x, e.y);
+    if (M('trap', 'Minefield')) { const mine = W.TR.filter(r => r.team === 'player' && r.trap); while (mine.length > 5) W.TR.splice(W.TR.indexOf(mine.shift()!), 1); }
   },
   wave(el, base, mods, tx, ty) {
     const P = W.P, a = Math.atan2(ty - P.y, tx - P.x);
@@ -373,7 +373,7 @@ export function updateSpells(dt: number): void {
   for (const p of W.PR) if (p.team === 'enemy' && p.life <= 0 && !p.hit.includes(P) && p.near < P.r + 34) dodged(p.el, p.form);
   W.PR = W.PR.filter(p => p.life > 0).concat(spawned);
 
-  for (const r of W.RU) {
+  for (const r of W.TR) {
     if (r.trap) {
       r.life -= dt;
       const victim = r.team === 'player' ? W.E.some(e => e.hp > 0 && Math.hypot(e.x - r.x, e.y - r.y) < r.r * .6 + e.r) : false;
@@ -384,7 +384,7 @@ export function updateSpells(dt: number): void {
     r.t -= dt;
     if (r.t <= 0) erupt(r);
   }
-  W.RU = W.RU.filter(r => r.trap || r.t > 0);
+  W.TR = W.TR.filter(r => r.trap || r.t > 0);
 
   const returning: WaveE[] = [];
   for (const w of W.WV) {
@@ -428,13 +428,13 @@ export function updateSpells(dt: number): void {
 function erupt(r: { team: string; x: number; y: number; r: number; el: El; dmg: number; mods: Mods | null; t: number }): void {
   ring(r.x, r.y, r.r, ELEMENTS[r.el].c, .4);
   if (r.team === 'player') {
-    for (const e of enemiesNear(r.x, r.y, r.r)) hitEnemy(e, r.dmg, r.el, r.mods || ZERO, { form: 'rune' });
-    if (M('rune', 'Afterburst') && r.dmg > 0) { const rr = { ...r, dmg: r.dmg * .5 }; after(.45, () => { ring(rr.x, rr.y, rr.r, ELEMENTS[rr.el].c, .3); for (const e of enemiesNear(rr.x, rr.y, rr.r)) hitEnemy(e, rr.dmg, rr.el, rr.mods || ZERO, { form: 'rune', noProc: true }); }); }
-    if (M('rune', 'Chain reaction')) for (const o of W.RU) if (o !== r && o.team === 'player' && Math.hypot(o.x - r.x, o.y - r.y) < 140) { o.trap = false; o.t = Math.min(o.t > 0 ? o.t : .12, .12); }
+    for (const e of enemiesNear(r.x, r.y, r.r)) hitEnemy(e, r.dmg, r.el, r.mods || ZERO, { form: 'trap' });
+    if (M('trap', 'Afterburst') && r.dmg > 0) { const rr = { ...r, dmg: r.dmg * .5 }; after(.45, () => { ring(rr.x, rr.y, rr.r, ELEMENTS[rr.el].c, .3); for (const e of enemiesNear(rr.x, rr.y, rr.r)) hitEnemy(e, rr.dmg, rr.el, rr.mods || ZERO, { form: 'trap', noProc: true }); }); }
+    if (M('trap', 'Chain reaction')) for (const o of W.TR) if (o !== r && o.team === 'player' && Math.hypot(o.x - r.x, o.y - r.y) < 140) { o.trap = false; o.t = Math.min(o.t > 0 ? o.t : .12, .12); }
   } else {
     const d = Math.hypot(W.P.x - r.x, W.P.y - r.y);
-    if (d < r.r + W.P.r) hitPlayer(r.dmg, r.el, 'rune', r);
-    else if (d < r.r + 50) dodged(r.el, 'rune');
+    if (d < r.r + W.P.r) hitPlayer(r.dmg, r.el, 'trap', r);
+    else if (d < r.r + 50) dodged(r.el, 'trap');
   }
 }
 

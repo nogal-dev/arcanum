@@ -120,7 +120,7 @@ export function draw(): void {
     else { ctx.lineWidth = 2; ctx.setLineDash([5, 6]); circle(t.x, t.y, t.r); ctx.stroke(); ctx.setLineDash([]); }
     ctx.globalAlpha = 1;
   }
-  for (const r of W.RU) {
+  for (const r of W.TR) {
     const c = ELEMENTS[r.el].c;
     ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.setLineDash(r.trap ? [3, 7] : [7, 5]); circle(r.x, r.y, r.r); ctx.stroke(); ctx.setLineDash([]);
     ctx.globalAlpha = r.team === 'enemy' ? .25 : .15; ctx.fillStyle = c; circle(r.x, r.y, r.r); ctx.fill(); ctx.globalAlpha = 1;

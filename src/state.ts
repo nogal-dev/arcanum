@@ -43,7 +43,7 @@ export function loadSlot(n: number): void {
   for (const k of Object.keys(S)) delete (S as unknown as Record<string, unknown>)[k];
   Object.assign(S, f, s || {}, { xp: { ...f.xp, ...(s?.xp || {}) } });
   // Saves from before the seen-first rule: anything already partly learned counts as seen.
-  for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'rune', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
+  for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'trap', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
   slot = n;
   resetAnnounced();
 }

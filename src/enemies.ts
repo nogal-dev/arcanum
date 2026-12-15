@@ -17,7 +17,7 @@ export function makeEnemy(type: string, x: number, y: number, lvl: number, tier:
 /** Fill the current zone with its packs and boss. */
 export function populate(zoneId: string): void {
   const z = ZONES[zoneId];
-  W.E = []; W.PR = []; W.RU = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
+  W.E = []; W.PR = []; W.TR = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
   let seed = 1;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   z.spawns.forEach((sp, i) => {
@@ -64,8 +64,8 @@ function attack(e: Enemy, a: Attack): void {
       // The Forgemother: rings of fire circle her for a while.
       for (let k = 0; k < 6; k++) W.EO.push({ owner: e, ang: k * Math.PI / 3, R: 70 + (k % 2) * 60, t: 6, el: a.el, dmg: dmg * .8, x: e.x, y: e.y, hitAt: -9, near: 9e9 });
       break;
-    case 'rune':
-      W.RU.push({ team: 'enemy', x: P.x, y: P.y, t: 1.1, trap: false, life: 0, el: a.el, dmg: dmg * 1.6, r: 62, mods: null });
+    case 'trap':
+      W.TR.push({ team: 'enemy', x: P.x, y: P.y, t: 1.1, trap: false, life: 0, el: a.el, dmg: dmg * 1.6, r: 62, mods: null });
       break;
     case 'beam': {
       // A long ray that warns, then burns along its line.

@@ -5,14 +5,14 @@ export const ENEMIES: Record<string, EnemyDef> = {
   brute: { id: 'brute', name: 'Stone brute', c: '#8a6a4a', r: 16, sp: 48, hp: 70, dmg: 14, xp: 7, attacks: [{ el: 'earth', form: 'nova', cd: 3.2, range: 110 }] },
   devil: { id: 'devil', name: 'Dust devil', c: '#b9b2a0', r: 10, sp: 95, hp: 26, dmg: 9, xp: 5, attacks: [{ el: 'wind', form: 'wave', cd: 2.8, range: 300 }] },
   warden: { id: 'warden', name: 'Cinder Warden', c: '#b3452a', r: 26, sp: 50, hp: 520, dmg: 16, xp: 80, attacks: [
-    { el: 'fire', form: 'lance', cd: 2.4, range: 340 }, { el: 'earth', form: 'nova', cd: 4, range: 140 }, { el: 'fire', form: 'rune', cd: 3.5, range: 380 }] },
+    { el: 'fire', form: 'lance', cd: 2.4, range: 340 }, { el: 'earth', form: 'nova', cd: 4, range: 140 }, { el: 'fire', form: 'trap', cd: 3.5, range: 380 }] },
 
   tide: { id: 'tide', name: 'Tide caller', c: '#3b6fb8', r: 12, sp: 60, hp: 40, dmg: 10, xp: 6, attacks: [{ el: 'water', form: 'chain', cd: 2.6, range: 260 }] },
   wisp: { id: 'wisp', name: 'Mist wisp', c: '#a7c3cf', r: 10, sp: 90, hp: 30, dmg: 9, xp: 6, attacks: [{ el: 'wind', form: 'ball', cd: 1.8, range: 320 }] },
-  lurker: { id: 'lurker', name: 'Bog lurker', c: '#4d7a46', r: 15, sp: 40, hp: 75, dmg: 13, xp: 8, attacks: [{ el: 'plant', form: 'rune', cd: 3.4, range: 340 }] },
+  lurker: { id: 'lurker', name: 'Bog lurker', c: '#4d7a46', r: 15, sp: 40, hp: 75, dmg: 13, xp: 8, attacks: [{ el: 'plant', form: 'trap', cd: 3.4, range: 340 }] },
   archer: { id: 'archer', name: 'Frost archer', c: '#6fb3d6', r: 11, sp: 62, hp: 40, dmg: 13, xp: 8, attacks: [{ el: 'frost', form: 'lance', cd: 2.6, range: 360 }] },
   witch: { id: 'witch', name: 'Rime Witch', c: '#7fc8e8', r: 24, sp: 55, hp: 900, dmg: 18, xp: 160, attacks: [
-    { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'water', form: 'wave', cd: 3.2, range: 320 }, { el: 'frost', form: 'rune', cd: 3, range: 400 }, { el: 'frost', form: 'aura', cd: 6, range: 170 }, { el: 'wind', form: 'nova', cd: 4.5, range: 150 }] },
+    { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'water', form: 'wave', cd: 3.2, range: 320 }, { el: 'frost', form: 'trap', cd: 3, range: 400 }, { el: 'frost', form: 'aura', cd: 6, range: 170 }, { el: 'wind', form: 'nova', cd: 4.5, range: 150 }] },
 
   shaman: { id: 'shaman', name: 'Storm shaman', c: '#c9b13a', r: 12, sp: 62, hp: 50, dmg: 14, xp: 9, attacks: [{ el: 'lightning', form: 'chain', cd: 2.4, range: 280 }] },
   hawk: { id: 'hawk', name: 'Gale hawk', c: '#cfd8dc', r: 10, sp: 120, hp: 40, dmg: 11, xp: 8, attacks: [{ el: 'wind', form: 'lance', cd: 2, range: 300 }] },
@@ -23,8 +23,8 @@ export const ENEMIES: Record<string, EnemyDef> = {
   quaker: { id: 'quaker', name: 'Quaking mound', c: '#6b5a48', r: 16, sp: 42, hp: 80, dmg: 14, xp: 9, attacks: [{ el: 'earth', form: 'nova', cd: 3.2, range: 120 }] },
   golem: { id: 'golem', name: 'Deep golem', c: '#5e5048', r: 19, sp: 40, hp: 140, dmg: 15, xp: 14, attacks: [{ el: 'earth', form: 'ball', cd: 2.2, range: 330 }, { el: 'earth', form: 'lance', cd: 3, range: 340 }] },
   stoneheart: { id: 'stoneheart', name: 'The Stoneheart', c: '#8a7660', r: 32, sp: 38, hp: 1300, dmg: 18, xp: 260, armored: true, attacks: [
-    { el: 'earth', form: 'ball', cd: 1.6, range: 360 }, { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'lance', cd: 2.6, range: 380 },
-    { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'nova', cd: 3.6, range: 150 }] },
+    { el: 'earth', form: 'ball', cd: 1.6, range: 360 }, { el: 'earth', form: 'trap', cd: 3, range: 420 }, { el: 'earth', form: 'lance', cd: 2.6, range: 380 },
+    { el: 'earth', form: 'trap', cd: 3, range: 420 }, { el: 'earth', form: 'nova', cd: 3.6, range: 150 }] },
   // The Ember Forge: fire. Floor 2 adds nova, floor 3 adds lance.
   cinderling: { id: 'cinderling', name: 'Cinderling', c: '#e0703a', r: 10, sp: 80, hp: 34, dmg: 10, xp: 6, attacks: [{ el: 'fire', form: 'ball', cd: 1.9, range: 330 }] },
   flarecaller: { id: 'flarecaller', name: 'Flarecaller', c: '#c4502a', r: 14, sp: 50, hp: 70, dmg: 14, xp: 9, attacks: [{ el: 'fire', form: 'nova', cd: 3, range: 130 }] },

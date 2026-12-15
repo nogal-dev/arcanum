@@ -1,4 +1,4 @@
-import type { El, Ent, Enemy, Fx, Player, Proj, RuneE, Summon, Tele, Txt, WaveE, Form } from './types';
+import type { El, Ent, Enemy, Fx, Player, Proj, TrapE, Summon, Tele, Txt, WaveE, Form } from './types';
 
 export const VW = 960, VH = 600;
 export type Mode = 'start' | 'play' | 'menu' | 'dead';
@@ -15,14 +15,14 @@ export const W = {
   mode: 'start' as Mode,
   time: 0,
   P: { team: 'player', x: 600, y: 420, r: 12, hp: 100, max: 100, sp: 190, mana: 60, maxMana: 60, speedBuff: 0, dashCd: 0, iframes: 0, tempo: 0, ...blankEnt() } as Player,
-  E: [] as Enemy[], PR: [] as Proj[], RU: [] as RuneE[], WV: [] as WaveE[], TE: [] as Tele[],
+  E: [] as Enemy[], PR: [] as Proj[], TR: [] as TrapE[], WV: [] as WaveE[], TE: [] as Tele[],
   SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
   delayed: [] as { t: number; fn: () => void }[],
   cds: [0, 0, 0, 0],
   cam: { x: 0, y: 0 },
   keys: {} as Record<string, boolean>,
   mouse: { x: VW / 2, y: VH / 2, l: false, r: false },
-  counters: { pulses: 0, runes: 0, steamHits: 0, sandCasts: 0, frostHits: 0, lightningCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
+  counters: { pulses: 0, traps: 0, steamHits: 0, sandCasts: 0, frostHits: 0, lightningCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
   pulseT: 0, orbitA: 0, orbitHit: new Map<Ent, number>(),
   deadT: 0, talkTo: '' as string,
   /** Seconds left in which hits carry an extra element (Convergence). */

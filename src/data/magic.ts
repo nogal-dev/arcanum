@@ -122,12 +122,12 @@ export const FORMS: Record<Form, FormDef> = {
     [14, 'Repel', 'Each pulse pushes enemies out.', 'Gravity well', 'Each pulse pulls enemies in.', 'Pulses alternate between pulling enemies in and throwing them out.'],
     [21, 'Ward', 'You take 15% less damage while holding an aura.', 'Swiftness', 'You move 20% faster while holding an aura.', 'While holding an aura you take 15% less damage and move 20% faster.'],
     [30, 'Sanctum', 'Each pulse heals you for 1% of your health.', 'Release', 'Letting go of the aura releases a nova for 300%.', 'Pulses heal you, and letting go releases a great nova.']] },
-  rune: { id: 'rune', name: 'Rune', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
-    [3, 'Quick', 'Runes erupt 40% sooner.', 'Wide rune', 'Runes are 30% larger.', 'Runes erupt sooner and cover 30% more ground.'],
-    [8, 'Trap', 'Runes wait until an enemy steps on them.', 'Afterburst', 'Runes erupt a second time for half damage.', 'Runes wait as traps and erupt twice.'],
-    [14, 'Pair', 'Place two runes per cast.', 'Triad', 'Place three runes around your aim at 60% damage.', 'Place three runes per cast at full damage.'],
-    [21, 'Chain reaction', 'An eruption sets off nearby runes.', 'Imprinted', 'Rune eruptions apply their status twice as long.', 'Eruptions set off nearby runes and leave long-lasting statuses.'],
-    [30, 'Sigil', 'Up to five runes wait as traps for as long as needed.', 'Glyph storm', 'Every fourth rune cast also places runes under up to three enemies.', 'Runes wait forever, and every fourth cast seeds runes under enemies.']] },
+  trap: { id: 'trap', name: 'Trap', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
+    [3, 'Quick', 'Traps erupt 40% sooner.', 'Wide trap', 'Traps are 30% larger.', 'Traps erupt sooner and cover 30% more ground.'],
+    [8, 'Lie in wait', 'Traps wait until an enemy steps on them.', 'Afterburst', 'Traps erupt a second time for half damage.', 'Traps wait for an enemy to step on them, and erupt twice.'],
+    [14, 'Pair', 'Place two traps per cast.', 'Triad', 'Place three traps around your aim at 60% damage.', 'Place three traps per cast at full damage.'],
+    [21, 'Chain reaction', 'An eruption sets off nearby traps.', 'Imprinted', 'Trap eruptions apply their status twice as long.', 'Eruptions set off nearby traps and leave long-lasting statuses.'],
+    [30, 'Minefield', 'Up to five traps wait for enemies for as long as needed.', 'Trap storm', 'Every fourth trap cast also places traps under up to three enemies.', 'Traps wait forever, and every fourth cast seeds traps under enemies.']] },
 };
 export const FORM_IDS = Object.keys(FORMS) as Form[];
 /** Held forms run while you hold the button, draining mana each second instead of having a cooldown. */
@@ -153,9 +153,9 @@ export function choiceLevels(id: MId): number[] {
 /** Using an element or form also teaches these, at SPILL of the rate. */
 export const SPILL = .25;
 export const NEIGH: Record<MId, MId[]> = {
-  ball: ['lance', 'nova', 'chain', 'rune', 'orbit'], lance: ['ball', 'nova', 'chain', 'wave', 'beam'], nova: ['ball', 'lance', 'rune', 'wave', 'aura'],
+  ball: ['lance', 'nova', 'chain', 'trap', 'orbit'], lance: ['ball', 'nova', 'chain', 'wave', 'beam'], nova: ['ball', 'lance', 'trap', 'wave', 'aura'],
   channel: ['orbit', 'beam', 'aura'],
-  chain: ['ball', 'lance'], rune: ['ball', 'nova'], wave: ['lance', 'nova'], orbit: ['ball', 'channel'], beam: ['lance', 'channel'], aura: ['nova', 'channel'],
+  chain: ['ball', 'lance'], trap: ['ball', 'nova'], wave: ['lance', 'nova'], orbit: ['ball', 'channel'], beam: ['lance', 'channel'], aura: ['nova', 'channel'],
   fire: ['steel', 'lightning', 'steam'], earth: ['steel', 'plant', 'sand'], water: ['plant', 'frost', 'steam'], wind: ['frost', 'lightning', 'sand'],
   steel: [], plant: [], frost: [], lightning: [], steam: [], sand: [],
 };
@@ -207,7 +207,7 @@ export const EL_SPEED: Record<El, number> = { wind: .15, fire: 0, water: -.12, e
   lightning: .25, frost: .015, steam: -.06, sand: -.05, steel: -.125, plant: -.185 };
 export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> = {
   ball: { dmg: 14, cd: .5, mana: 4 }, lance: { dmg: 26, cd: 1.6, mana: 8 }, nova: { dmg: 16, cd: 3.5, mana: 10 },
-  chain: { dmg: 13, cd: 1.2, mana: 6 }, rune: { dmg: 34, cd: 4, mana: 12 }, wave: { dmg: 18, cd: 2.2, mana: 8 },
+  chain: { dmg: 13, cd: 1.2, mana: 6 }, trap: { dmg: 34, cd: 4, mana: 12 }, wave: { dmg: 18, cd: 2.2, mana: 8 },
   // Held forms: damage per tick, mana per second.
   channel: { dmg: 5, cd: 0, mana: 10 }, orbit: { dmg: 9, cd: 0, mana: 8 }, beam: { dmg: 7, cd: 0, mana: 13 }, aura: { dmg: 7, cd: 0, mana: 11 },
 };

@@ -15,7 +15,7 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.18)
+## What is in the game (v0.19)
 
 - **Every base element stands on its own:** fire burns: each fire hit adds a stack of burning (3 at first, up to 6 with mastery and 9 with Stoke), and each stack burns for a set amount that does not depend on the hit; earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Magic moves at its element's speed: wind fastest, then fire, water, and earth slowest; derived elements sit between their parents, except lightning, the fastest of all. Enemy elements follow the same rules on you, a little softer: fire burns you, earth hits you 15% harder and staggers you, water soaks you and crashes at 3 layers for 25% more, wind pushes you.
 - **Menus:** a main menu (Continue, New game, Load game, Options) with three save slots. A save from before v0.11 moves into slot 1. Esc pauses the game (Resume, Options, Save and return to main menu). Options: damage numbers, screen shake, interface size, and a list of the controls.
@@ -23,7 +23,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
 - **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Every milestone of all ten elements and ten forms is a two-way choice; once deep mastery opens the skipped option, the two merge into a stronger version.
-- **Magic so far:** four base elements (fire, earth, water, wind) and six fusions (steel, steam, lightning, plant, sand, frost); four base forms (ball, lance, nova, channel) and six fusions (chain, rune, orbit, wave, beam, aura). Channel, Orbit, Beam and Aura are held spells that drain mana while you hold the button.
+- **Magic so far:** four base elements (fire, earth, water, wind) and six fusions (steel, steam, lightning, plant, sand, frost); four base forms (ball, lance, nova, channel) and six fusions (chain, trap, orbit, wave, beam, aura). Channel, Orbit, Beam and Aura are held spells that drain mana while you hold the button.
 - **Spell slots:** four slots, each an element plus a form, set in the spellbook (T or Tab).
 - **Infusion:** once a spell's element reaches mastery 10, its slot can be infused with another element you know. The infused element applies its status (a chance, then always, then at full strength as its mastery grows) and the spell carries one of its chosen milestones per 10 levels of its mastery. An infused spell sets off its own combo only when both elements are at mastery 20.
 - **Arcane insight:** a level for every 5 total mastery, each with a small general reward, plus landmark rewards for breadth. The spellbook only shows magic you have seen and levels you can see ahead.
@@ -34,7 +34,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
   - **The Ember Forge** (fire, off Cinder Road, level 4–7): erupting floor vents; the Forgemother circles herself with orbiting fire (Orbit).
   - **The Drowned Archive** (water, under Saltmarsh, level 7–10): a tide that soaks and slows you off the platforms; the Abyssal Archivist sends rolling waves (Wave).
   - **The Sky Spire** (wind, top of Stormcrag, level 11–14): gusts that push you toward pits; the Gale Sovereign lunges about and fires bolts that ricochet off the walls (Chain).
-- **Stoneheart Deep:** an earth dungeon north of Hollowmere. Floor 1 creatures throw balls, floor 2 adds lances, floor 3 adds novas; each floor is sealed until cleared, and rocks fall from the ceiling. The armoured Stoneheart only takes full damage while staggered, stunned or cracked open, and its runes are your first glimpse of the rune form. The first clear earns the Seal of Stone.
+- **Stoneheart Deep:** an earth dungeon north of Hollowmere. Floor 1 creatures throw balls, floor 2 adds lances, floor 3 adds novas; each floor is sealed until cleared, and rocks fall from the ceiling. The armoured Stoneheart only takes full damage while staggered, stunned or cracked open, and its traps are your first glimpse of the trap form. The first clear earns the Seal of Stone.
 - **Learning derived magic:** a derived element or form must be seen first. Facing it teaches only its first 2 levels; after that it grows from practising its parents, and it opens at 3 levels of its own with both parents at 5.
 - **Away bonus:** every 6 minutes away gives 1 minute of double mastery and experience, up to 30 minutes, spent only while adventuring outside the village.
 - **People:** Warden Tobin gives a chain of four quests; Old Maren teaches the nova and lance forms, and a second element after the Cinder Warden falls.
@@ -45,7 +45,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - `src/data/world.ts`: enemies, zones, quests, character tree.
 - `src/state.ts`: save data, mastery levels and unlocks, choices, character stats.
 - `src/combat.ts`: damage, statuses, combos, and element milestone effects on hit and on death.
-- `src/spells.ts`: the six forms and their milestones; projectiles, runes and waves.
+- `src/spells.ts`: the six forms and their milestones; projectiles, traps and waves.
 - `src/enemies.ts`: spawning, enemy behaviour and telegraphed enemy attacks.
 - `src/game.ts`: the frame update, movement, zones and exits.
 - `src/state.ts` also holds the save slots and the options.

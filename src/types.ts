@@ -1,5 +1,5 @@
 export type El = 'fire' | 'earth' | 'wind' | 'water' | 'steel' | 'plant' | 'frost' | 'lightning' | 'steam' | 'sand';
-export type Form = 'ball' | 'lance' | 'nova' | 'channel' | 'chain' | 'rune' | 'wave' | 'orbit' | 'beam' | 'aura';
+export type Form = 'ball' | 'lance' | 'nova' | 'channel' | 'chain' | 'trap' | 'wave' | 'orbit' | 'beam' | 'aura';
 /** Anything that has a mastery track: an element or a form. */
 export type MId = El | Form;
 export type Team = 'player' | 'enemy';
@@ -55,7 +55,7 @@ export interface Proj {
   /** Times an enemy projectile can still rebound off the walls. */
   wall?: number;
 }
-export interface RuneE {
+export interface TrapE {
   team: Team; x: number; y: number; t: number; trap: boolean; life: number;
   el: El; dmg: number; r: number; mods: Mods | null;
 }
