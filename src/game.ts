@@ -111,7 +111,7 @@ export function update(dt: number): void {
   // casting: left mouse or 1 for slot 1, right mouse or 2 for slot 2, 3 and 4 for the rest
   const unbroken = W.chan.some((c, i) => c.on && S.slots[i].form === 'channel') && M('channel', 'Unbroken') ? 1.3 : 1;
   for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt * unbroken);
-  if (W.running) for (let i = 0; i < 4; i++) release(i);
+  if (W.running || W.shield.t > 0) for (let i = 0; i < 4; i++) release(i);
   else if (!z.safe) {
     const [ax, ay] = aim();
     const pressed = [W.mouse.l || !!k['1'], W.mouse.r || !!k['2'], !!k['3'], !!k['4']];

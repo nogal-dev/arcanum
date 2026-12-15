@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Arcanum v0.26</title>
+<title>Arcanum v0.27</title>
 <meta name="claude:search" content="Arcanum, a top-down incremental ARPG about a wandering mage. Choose a starting element, explore a village and three zones, fight creatures that cast elemental spells, and master elements and spell forms by using magic and by facing or dodging it. Radial spell trees with level-by-level choices, a character tree with free respec, quests, a teacher and elemental combos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -132,7 +132,7 @@ svg.ic.f{background:var(--c);color:#17132e}
 .lm li{opacity:.6}.lm li.got{opacity:1}.lm li.got b{color:var(--gold)}.lm span{font-size:13px}.lm small{color:var(--mut)}
 .hidden{margin:6px 0 0;font-style:italic}
 .gnote{margin:6px 0 8px}
-.grid4{display:grid;grid-template-columns:70px repeat(4,minmax(0,1fr));gap:8px}
+.grid4{display:grid;grid-template-columns:70px repeat(var(--n,4),minmax(0,1fr));gap:8px}
 .gh{font:700 13px var(--ft);align-self:end;text-align:center;padding-bottom:2px}.gh.row{align-self:center;text-align:right;padding-right:4px}
 .gc{position:relative;border:1px solid color-mix(in srgb,var(--c,#3a3666) 40%,var(--line));background:linear-gradient(180deg,color-mix(in srgb,var(--c,#3a3666) 12%,var(--panel2)),var(--panel));border-radius:12px;padding:10px 8px 12px;min-height:118px;display:flex;flex-direction:column;align-items:center;gap:3px;text-align:center}
 button.gc{cursor:pointer;transition:border-color .15s,transform .15s}button.gc:hover{border-color:var(--c);transform:translateY(-1px)}
@@ -146,7 +146,7 @@ button.gc{cursor:pointer;transition:border-color .15s,transform .15s}button.gc:h
 .gc.hidden{border-style:dashed;opacity:.5;justify-content:center;background:transparent}.gc .q{font:700 28px var(--ft);color:var(--dim)}
 .gc.combo{justify-content:center}.gc.combo b{color:var(--c)}.gc.combo .cd{font-size:11px;color:var(--mut)}
 .gc.dim{opacity:.35;border-style:dashed;background:transparent}
-@media(max-width:700px){.grid4{grid-template-columns:44px repeat(4,minmax(0,1fr));gap:4px}.gc{min-height:96px;padding:6px 4px}.gc svg{width:30px;height:30px;padding:5px}.gc b{font-size:12px}.gc .cd{display:none}}
+@media(max-width:700px){.grid4{grid-template-columns:44px repeat(var(--n,4),minmax(0,1fr));gap:4px}.gc{min-height:96px;padding:6px 4px}.gc svg{width:30px;height:30px;padding:5px}.gc b{font-size:12px}.gc .cd{display:none}}
 aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(--arc)) 12%,var(--panel2)),var(--panel));border:1px solid color-mix(in srgb,var(--el,var(--arc)) 45%,var(--line));border-radius:12px;padding:14px;position:sticky;top:0}
 .free{border-left:2px solid var(--el,var(--arc));padding-left:8px}
 .detail h3{font-size:26px}.detail .k{color:var(--mut);font-size:13px;margin:0;text-transform:uppercase;letter-spacing:.08em}.detail p{margin:4px 0 8px}

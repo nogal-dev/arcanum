@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.26</p></div>`;
+    </div><p class="ver">v0.27</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -197,7 +197,7 @@ const ICON = Object.fromEntries(Object.entries(ICON_PATHS).map(([k, d]) => [k, `
 
 /** The two grids: base elements (or forms) on the diagonal, the fusion of each pair above it.
  * Below the diagonal: for elements, the combo between the pair; for forms, room for imprints later. */
-const GRID_BASES: Record<'el' | 'fo', MId[]> = { el: ['fire', 'earth', 'water', 'wind'], fo: ['ball', 'lance', 'nova', 'channel'] };
+const GRID_BASES: Record<'el' | 'fo', MId[]> = { el: ['fire', 'earth', 'water', 'wind'], fo: ['ball', 'lance', 'nova', 'channel', 'shield'] };
 function fusionOf(a: MId, b: MId): MId | undefined {
   return ([...ELS, ...FORM_IDS] as MId[]).find(id => { const d = def(id) as { parents?: MId[] }; return !!d.parents && d.parents.includes(a) && d.parents.includes(b); });
 }
@@ -228,7 +228,7 @@ function grid(): string {
   const note = tree === 'el'
     ? 'Base elements sit on the diagonal. Above it: the element made from each pair. Below it: the combo between them.'
     : 'Base forms sit on the diagonal. Above it: the form made from each pair. Below it: room for form imprints, coming later.';
-  return `<p class="mut gnote">${note} Fusions stay hidden until you have seen them, and open once both parents reach ${DERIVED_NEED} and you understand the fusion itself.</p><div class="grid4">${h}</div>`;
+  return `<p class="mut gnote">${note} Fusions stay hidden until you have seen them, and open once both parents reach ${DERIVED_NEED} and you understand the fusion itself.</p><div class="grid4" style="--n:${bases.length}">${h}</div>`;
 }
 const has = (id: MId, L: number) => unlocked(id) && levelOf(id) >= L;
 

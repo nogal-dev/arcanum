@@ -102,7 +102,8 @@ export const restedMult = (): number => S.rested > 0 ? 2 : 1;
 
 // ---------- mastery levels ----------
 /** Mastery needed to go from level L to L+1. Forms train from every element, so their curve is flatter but longer. */
-const curve = (growth: number): number[] => { const c = [0]; for (let L = 0; L < 60; L++) c.push(c[L] + 25 * Math.pow(growth, L)); return c; };
+// Every level costs at least 60, so the first levels take real time; later the growing curve takes over.
+const curve = (growth: number): number[] => { const c = [0]; for (let L = 0; L < 60; L++) c.push(c[L] + Math.max(60, 25 * Math.pow(growth, L))); return c; };
 const EL_CUM = curve(1.22), FORM_CUM = curve(1.15);
 const cumOf = (id: MId): number[] => isEl(id) ? EL_CUM : FORM_CUM;
 export function levelOf(id: MId): number {

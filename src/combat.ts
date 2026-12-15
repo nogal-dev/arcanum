@@ -35,7 +35,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
     const P = W.P;
     if (P.iframes > 0) return 0;
     if (Math.random() < charStat('dodge')) { txt(P.x, P.y - 18, 'Evaded', '#cfe'); return 0; }
-    v *= 1 - charStat('armor') - (S.seals.includes('stone') ? .1 : 0) - (W.aura.r > 0 && M('aura', 'Ward') ? .15 : 0);
+    v *= 1 - charStat('armor') - (S.seals.includes('stone') ? .1 : 0) - (W.aura.r > 0 && M('aura', 'Ward') ? .15 : 0) - (W.sanct > 0 ? .3 : 0);
     const ms = charStat('manaShield');
     if (ms > 0) { const fromMana = Math.min(P.mana, v * ms); P.mana -= fromMana; v -= fromMana; }
   }
@@ -67,7 +67,7 @@ function push(e: Ent, fx: number, fy: number, force: number): void {
 // ---------- statuses ----------
 /** How many stacks of burning you can keep on an enemy: 3 to start, +1 at fire mastery 10, 20 and 30, +3 with Stoke. */
 export const burnMax = (): number => 3 + [10, 20, 30].filter(L => levelOf('fire') >= L).length + (M('fire', 'Stoke') ? 3 : 0);
-function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number, infused = false): void {
+export function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number, infused = false): void {
   // A status applied through an infusion only gets the milestones the spell carries.
   const pm = (id: El, n: string) => byPlayer && M(id, n) && (!infused || !!mods?.carry?.includes(n));
   let dur = BASE_STATUS[el] * (1 + (mods?.statusDur || 0));
@@ -252,6 +252,16 @@ function learnByFacing(id: El | Form, amount: number): void {
   reveal(id);
   if (def(id).kind === 'derived' && !unlocked(id) && levelOf(id) >= FACING_CAP) return;
   gain(id, amount);
+}
+/** Enemy magic stopped by your shield. A block in the shield's first 0.2 seconds is a perfect block. */
+export function blocked(el: El, form: Form | null): void {
+  const s = W.shield, perfect = s.age <= .2;
+  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn'));
+  learnByFacing(el, k); if (form) learnByFacing(form, k);
+  W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex') + (M('shield', 'Absorb') ? 3 : 0));
+  if (M('shield', 'Retort')) W.retort = true;
+  if (perfect && M('shield', 'Sanctuary')) W.sanct = 3;
+  txt(W.P.x, W.P.y - 26, perfect ? 'Perfect block' : 'Blocked', perfect ? '#ffd76a' : '#cfe', perfect);
 }
 let dashDodgeAt = -1;
 export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: number; y: number }): void {

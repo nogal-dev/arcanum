@@ -2,8 +2,8 @@ import type { Enemy, Attack } from './types';
 import { ELEMENTS , EL_SPEED } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
 import { S, M } from './state';
-import { W, blankEnt, ring, onSegment, txt } from './world';
-import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal } from './combat';
+import { W, blankEnt, ring, onSegment, txt, shieldFaces } from './world';
+import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal, blocked } from './combat';
 
 export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
   const d = ENEMIES[type], hpMul = Math.pow(1.17, lvl) * (tier === 'elite' ? 3 : 1), dmgMul = Math.pow(1.1, lvl) * (tier === 'elite' ? 1.4 : 1);
@@ -90,7 +90,9 @@ function resolveTele(): void {
     if (t.kind === 'line') {
       const hit = onSegment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0;
       W.FX.push({ type: 'line', x: t.x, y: t.y, x2: t.x2, y2: t.y2, r: 0, c, w: t.w, life: .25, t: .25 });
-      if (hit) hitPlayer(t.dmg, t.el, t.form, t);
+      // A line attack coming from in front of your raised shield is blocked.
+      if (hit && shieldFaces(t.x, t.y)) blocked(t.el, t.form);
+      else if (hit) hitPlayer(t.dmg, t.el, t.form, t);
       else if (onSegment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0) dodged(t.el, t.form);
     } else if (t.kind === 'ring') {
       ring(t.x, t.y, t.r, c, .4);
@@ -101,7 +103,8 @@ function resolveTele(): void {
     } else {
       // A chain locks on where you were; step out of its reach to dodge.
       const d = Math.hypot(P.x - t.x, P.y - t.y);
-      if (d < t.r) { W.FX.push({ type: 'line', x: t.x, y: t.y, x2: P.x, y2: P.y, r: 0, c, w: 3, life: .25, t: .25 }); hitPlayer(t.dmg, t.el, t.form, t); }
+      if (d < t.r && shieldFaces(t.x, t.y)) blocked(t.el, t.form);
+      else if (d < t.r) { W.FX.push({ type: 'line', x: t.x, y: t.y, x2: P.x, y2: P.y, r: 0, c, w: 3, life: .25, t: .25 }); hitPlayer(t.dmg, t.el, t.form, t); }
       else dodged(t.el, t.form);
     }
   }

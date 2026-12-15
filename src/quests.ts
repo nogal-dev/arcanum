@@ -46,11 +46,11 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
   }
   // Old Maren teaches forms and, after the Warden falls, a second element.
   const opts: DialogOption[] = [];
-  const lesson = (id: 'nova' | 'lance') => {
+  const lesson = (id: 'nova' | 'lance' | 'shield') => {
     if (unlocked(id) || S.lessons.includes(id) || levelOf('ball') < 5) return;
     opts.push({ label: `Learn the ${FORMS[id].name.toLowerCase()} form`, fn: () => { setLevel(id, 3); S.lessons.push(id); toast(`Maren taught you ${FORMS[id].name}. Put it in a spell slot from the spellbook (T).`, '#b9a8ff'); save(); reopen(); } });
   };
-  lesson('nova'); lesson('lance');
+  lesson('nova'); lesson('lance'); lesson('shield');
   if (S.seals.length && !unlocked('channel') && !S.lessons.includes('channel')) opts.push({ label: 'Learn to channel', fn: () => {
     setLevel('channel', 3); S.lessons.push('channel'); if (!S.seen.includes('channel')) S.seen.push('channel');
     toast('Maren taught you Channel: hold the button and the spell keeps flowing while your mana lasts.', '#b9a8ff'); save(); reopen(); } });

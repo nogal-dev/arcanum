@@ -1,9 +1,9 @@
 import type { El, Form, Mods, Proj, Enemy, Ent, WaveE } from './types';
 import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark, slotInfusion } from './state';
-import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
+import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment, shieldCovers } from './world';
 import { ZONES } from './data/world';
-import { hitEnemy, hitPlayer, dodged } from './combat';
+import { hitEnemy, hitPlayer, dodged, blocked, applyStatus } from './combat';
 
 export const ZERO: Mods = { dmg: 0, area: 0, cdr: 0, range: 0, speed: 0, crit: 0, mana: 0, statusDur: 0, statusStr: 0, vsStatus: 0, combo: 0 };
 let ballCount = 0, webId = 1;
@@ -18,13 +18,15 @@ export function cooldownOf(el: El, form: Form): number {
   const m = modsFor(el, form);
   let cd = FORM_BASE[form].cd / (1 + m.cdr);
   if (form === 'ball' && M('ball', 'Rapid')) cd *= .75;
+  if (form === 'shield' && M('shield', 'Quick')) cd *= .7;
   return cd;
 }
 
 /** Cast the spell in slot i toward (tx, ty) in world space. */
 export function castSlot(i: number, tx: number, ty: number): void {
   const slot = S.slots[i], P = W.P;
-  if (!slot || !slot.el || !slot.form || W.cds[i] > 0 || P.stun > 0 || P.frozen > 0) return;
+  // No casting while your shield is up.
+  if (!slot || !slot.el || !slot.form || W.cds[i] > 0 || P.stun > 0 || P.frozen > 0 || W.shield.t > 0) return;
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form) || HELD.includes(form)) return;
   const mods = modsFor(el, form);
@@ -59,12 +61,20 @@ export function castSlot(i: number, tx: number, ty: number): void {
       for (const e of enemiesNear(P.x, P.y, 170)) { hitEnemy(e, FORM_BASE[form].dmg * 2, 'wind', mods, { noProc: true }); const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * 420; e.ky += dy / d * 420; }
     }
   }
+  if (W.retort && form !== 'shield') { mods.dmg += .3; W.retort = false; }
   const base = FORM_BASE[form].dmg;
   CAST[form]!(el, base, mods, tx, ty);
 }
 
 type Caster = (el: El, base: number, mods: Mods, tx: number, ty: number) => void;
 const CAST: Partial<Record<Form, Caster>> = {
+  shield(el, base, mods, tx, ty) {
+    // A short shield in front of you: blocks enemy magic from the front, then drops by itself.
+    const P = W.P, dur = .6 * (M('shield', 'Lasting') ? 1.5 : 1);
+    W.shield = { t: dur, total: dur, age: 0, ang: Math.atan2(ty - P.y, tx - P.x), half: .95 * (M('shield', 'Wide') ? 1.4 : 1) * (1 + mods.area),
+      R: 44, el, mods, dmg: base * (1 + mods.dmg), touched: new Set() };
+    W.chan.forEach((_, j) => release(j));
+  },
   ball(el, base, mods, tx, ty) {
     const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x);
     const speed = 430 * (1 + mods.speed) * (M('ball', 'Swift') ? 1.3 : 1);
@@ -315,8 +325,27 @@ function nova(el: El, base: number, mods: Mods, k: number, size = 1): void {
 
 // ---------- per-frame updates for spell objects ----------
 const PLAYER_HIT_R = 4;
+function updateShield(dt: number): void {
+  const s = W.shield, P = W.P;
+  W.sanct = Math.max(0, W.sanct - dt);
+  if (s.t <= 0) return;
+  s.t -= dt; s.age += dt;
+  // Enemies touching the shield get its element's status (and its damage with Thorns).
+  for (const e of W.E) if (e.hp > 0 && !s.touched.has(e) && shieldCovers(e.x, e.y, e.r)) {
+    s.touched.add(e);
+    if (M('shield', 'Thorns')) hitEnemy(e, FORM_BASE.shield.dmg, s.el, s.mods!, { form: 'shield', noProc: true });
+    else applyStatus(e, s.el, s.dmg, s.mods, true, P.x, P.y);
+  }
+  if (s.t > 0) return;
+  // The shield drops.
+  const cx = P.x + Math.cos(s.ang) * s.R, cy = P.y + Math.sin(s.ang) * s.R, c = ELEMENTS[s.el].c;
+  if (M('shield', 'Shatter')) { ring(cx, cy, 80, c, .35); for (const e of enemiesNear(cx, cy, 80)) hitEnemy(e, FORM_BASE.shield.dmg * 1.5, s.el, s.mods!, { noProc: true }); }
+  if (M('shield', 'Aegis')) W.WV.push({ team: 'player', x: P.x, y: P.y, dx: Math.cos(s.ang), dy: Math.sin(s.ang), dist: 0, max: 340, w: 60, el: s.el, dmg: FORM_BASE.wave.dmg, hit: [], mods: s.mods, grow: false, push: false, crash: false, near: 9e9 });
+}
+
 export function updateSpells(dt: number): void {
   const P = W.P;
+  updateShield(dt);
   // Pulse: a weak nova on its own every 3 seconds, using the element of your nova slot.
   if (M('nova', 'Pulse')) {
     W.pulseT += dt;
@@ -348,6 +377,13 @@ export function updateSpells(dt: number): void {
       }
       const d = Math.hypot(P.x - p.x, P.y - p.y);
       p.near = Math.min(p.near, d);
+      if (W.shield.t > 0 && !p.hit.includes(P) && shieldCovers(p.x, p.y, p.r)) {
+        // Blocked by your shield; with Reflect it flies back as yours.
+        blocked(p.el, p.form); ring(p.x, p.y, 16, ELEMENTS[W.shield.el].c, .2);
+        if (M('shield', 'Reflect')) { p.team = 'player'; p.vx = -p.vx; p.vy = -p.vy; p.hit = []; p.mods = W.shield.mods; p.life = 1.2; p.child = true; p.wall = 0; }
+        else { p.life = 0; p.hit.push(P); }
+        continue;
+      }
       if (d < P.r + p.r + PLAYER_HIT_R && !p.hit.includes(P)) {
         // Mid-dash it passes through you: a perfect dodge (hitPlayer counts it), and it can't hit you afterwards.
         if (P.iframes > 0) { p.hit.push(P); hitPlayer(p.dmg, p.el, p.form, p); }

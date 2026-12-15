@@ -1,4 +1,4 @@
-import type { El, Ent, Enemy, Fx, Player, Proj, TrapE, Summon, Tele, Txt, WaveE, Form } from './types';
+import type { El, Ent, Enemy, Fx, Mods, Player, Proj, TrapE, Summon, Tele, Txt, WaveE, Form } from './types';
 
 /** The view is always 600 units tall; its width follows the window's shape, so wider screens see more of the world. */
 export const VH = 600;
@@ -46,6 +46,10 @@ export const W = {
   /** Presentation only: zone name banner, fade between zones, screen shake, clickable HUD areas. */
   banner: { name: '', sub: '', t: 0 },
   fade: 0,
+  /** The raised shield (Shield form): seconds left, how long it lasts, facing, half-width of its arc, radius. */
+  shield: { t: 0, total: 0, age: 0, ang: 0, half: 0, R: 44, el: 'fire' as El, mods: null as Mods | null, dmg: 0, touched: new Set<Ent>() },
+  /** Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block. */
+  retort: false, sanct: 0,
   /** Holding Shift while moving: faster, but no casting. */
   running: false,
   shake: 0,
@@ -72,5 +76,21 @@ export function onSegment(px: number, py: number, x: number, y: number, x2: numb
   const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
   const t = (px - x) * ux + (py - y) * uy, d = Math.abs(-(px - x) * uy + (py - y) * ux);
   return t >= 0 && t <= L && d <= hw ? t : -1;
+}
+/** Is the point (with radius r) inside the raised shield's arc in front of you? */
+export function shieldCovers(x: number, y: number, r = 0): boolean {
+  const s = W.shield, P = W.P;
+  if (s.t <= 0) return false;
+  const dx = x - P.x, dy = y - P.y, d = Math.hypot(dx, dy);
+  if (d > s.R + r + 10) return false;
+  let da = Math.atan2(dy, dx) - s.ang; da = Math.atan2(Math.sin(da), Math.cos(da));
+  return Math.abs(da) <= s.half;
+}
+/** Is a source at (x, y) in front of the raised shield (for attacks that come from a distance)? */
+export function shieldFaces(x: number, y: number): boolean {
+  const s = W.shield, P = W.P;
+  if (s.t <= 0) return false;
+  let da = Math.atan2(y - P.y, x - P.x) - s.ang; da = Math.atan2(Math.sin(da), Math.cos(da));
+  return Math.abs(da) <= s.half;
 }
 export type SpellKey = { el: El; form: Form };

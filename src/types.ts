@@ -1,5 +1,5 @@
 export type El = 'fire' | 'earth' | 'wind' | 'water' | 'steel' | 'plant' | 'frost' | 'lightning' | 'steam' | 'sand';
-export type Form = 'ball' | 'lance' | 'nova' | 'channel' | 'chain' | 'trap' | 'wave' | 'orbit' | 'beam' | 'aura';
+export type Form = 'ball' | 'lance' | 'nova' | 'channel' | 'shield' | 'chain' | 'trap' | 'wave' | 'orbit' | 'beam' | 'aura';
 /** Anything that has a mastery track: an element or a form. */
 export type MId = El | Form;
 export type Team = 'player' | 'enemy';

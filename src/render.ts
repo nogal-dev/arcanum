@@ -173,6 +173,15 @@ export function draw(): void {
 
   if (W.aura.r > 0) { const c = ELEMENTS[W.aura.el].c; ctx.globalAlpha = .12 + .05 * Math.sin(W.time * 8); ctx.fillStyle = c; circle(P.x, P.y, W.aura.r); ctx.fill(); ctx.globalAlpha = .6; ctx.strokeStyle = c; ctx.lineWidth = 2; circle(P.x, P.y, W.aura.r); ctx.stroke(); ctx.globalAlpha = 1; }
   for (const o of W.orbs) { const c = ELEMENTS[o.el].c; ctx.globalAlpha = .3; ctx.fillStyle = c; circle(o.x, o.y, o.r + 5); ctx.fill(); ctx.globalAlpha = 1; circle(o.x, o.y, o.r); ctx.fill(); }
+  // the raised shield: an arc in front of you, brightest during the perfect-block moment
+  if (W.shield.t > 0) {
+    const s = W.shield, c = ELEMENTS[s.el].c, perfect = s.age <= .2;
+    ctx.globalAlpha = Math.min(1, s.t / .1) * (perfect ? 1 : .8);
+    ctx.strokeStyle = c; ctx.lineWidth = perfect ? 9 : 6; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.arc(P.x, P.y, s.R, s.ang - s.half, s.ang + s.half); ctx.stroke();
+    ctx.globalAlpha *= .25; ctx.lineWidth = 22; ctx.stroke(); ctx.lineCap = 'butt'; ctx.globalAlpha = 1;
+    if (perfect) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(P.x, P.y, s.R, s.ang - s.half, s.ang + s.half); ctx.stroke(); }
+  }
   // the player (with a short trail while running)
   if (W.running) { trail.push([P.x, P.y]); if (trail.length > 8) trail.shift(); } else if (trail.length) trail.shift();
   trail.forEach(([tx, ty], i) => { ctx.globalAlpha = (i + 1) / trail.length * .25; ctx.fillStyle = '#b9a8ff'; circle(tx, ty, P.r * (.5 + i / trail.length * .5)); ctx.fill(); });
@@ -360,7 +369,8 @@ function hud(): void {
   ctx.fillStyle = '#0d0b1cd0'; rrect(12, 12, 62, 28, 7); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = '#cfc9ef'; ctx.font = `600 12px ${FB}`; inkText('Menu', 43, 26);
   button(12, 12, 62, 28, 'pause');
-  let by = 12, bx = 82;
+  // Badges sit in one row to the right of Menu, with a clear gap.
+  let by = 12, bx = 92;
   const badge = (text: string, act: 'book' | 'char') => {
     ctx.font = `600 13px ${FB}`;
     const w = ctx.measureText(text).width + 38, pulse = .55 + .45 * Math.sin(W.time * 4);
@@ -369,7 +379,7 @@ function hud(): void {
     ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(bx + 14, by + 8); ctx.lineTo(bx + 20, by + 14); ctx.lineTo(bx + 14, by + 20); ctx.lineTo(bx + 8, by + 14); ctx.fill();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const m = ctx.measureText(text);
     ctx.fillText(text, bx + 26, by + 14 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
-    button(bx, by, w, 28, act); by += 34; bx = 12;
+    button(bx, by, w, 28, act); bx += w + 8;
   };
   const pend = totalPending(), pts = pointsFree();
   if (pend) {
@@ -378,7 +388,7 @@ function hud(): void {
     badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
   }
   if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
-  let ny = Math.max(by, 46) + 4;
+  let ny = 50;
   ctx.font = `13px ${FB}`;
   for (const t of toasts) {
     const lines = wrap(t.text, 290).slice(0, 3), h = 12 + lines.length * 16;

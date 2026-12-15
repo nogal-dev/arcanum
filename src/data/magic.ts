@@ -104,6 +104,12 @@ export const FORMS: Record<Form, FormDef> = {
     [14, 'Split stream', 'The stream also strikes a second enemy near the first.', 'Penetrate', 'The stream passes through its first target to the one behind.', 'The stream pierces its target and splits to another nearby.'],
     [21, 'Efficient', 'Channelled spells drain 30% less mana.', 'Fluid', 'You move 30% faster while channelling.', 'Channelling drains 30% less and you move 30% faster.'],
     [30, 'Torrent', 'Every 3 seconds held, the stream surges for 300%.', 'Unbroken', 'While channelling, your other spells recover 30% faster.', 'The stream surges every 3 seconds, and your other spells recover faster.']] },
+  shield: { id: 'shield', name: 'Shield', kind: 'base', ang: 0, desc: 'Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.', miles: [
+    [3, 'Wide', 'The shield is 40% wider.', 'Lasting', 'The shield stays up 50% longer.', 'The shield is 40% wider and stays up 50% longer.'],
+    [8, 'Reflect', 'Blocked projectiles fly back at enemies.', 'Absorb', 'Each block restores 3 mana.', 'Blocked projectiles fly back, and each block restores 3 mana.'],
+    [14, 'Thorns', 'Enemies touching the shield take its damage.', 'Quick', 'The shield recovers 30% faster.', 'The shield hurts enemies touching it and recovers 30% faster.'],
+    [21, 'Retort', 'After a block, your next spell deals 30% more.', 'Shatter', 'When the shield drops, it bursts for damage around it.', 'Blocks empower your next spell, and the shield bursts when it drops.'],
+    [30, 'Aegis', 'When the shield drops, it flies forward as a wave.', 'Sanctuary', 'A perfect block makes you take 30% less damage for 3 seconds.', 'The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.']] },
   orbit: { id: 'orbit', name: 'Orbit', kind: 'derived', parents: ['ball', 'channel'], ang: 0, desc: 'Hold to keep balls circling you; they strike every enemy they touch.', miles: [
     [3, 'Satellite', 'One more ball circles you.', 'Heavy orbit', 'Circling balls hit 30% harder.', 'One more ball, and all of them hit 30% harder.'],
     [8, 'Wide orbit', 'Balls circle 30% further out.', 'Twin rings', 'A second ring of balls circles the other way, closer in.', 'Two rings of balls, the outer one 30% wider.'],
@@ -154,7 +160,7 @@ export function choiceLevels(id: MId): number[] {
 export const SPILL = .25;
 export const NEIGH: Record<MId, MId[]> = {
   ball: ['lance', 'nova', 'chain', 'trap', 'orbit'], lance: ['ball', 'nova', 'chain', 'wave', 'beam'], nova: ['ball', 'lance', 'trap', 'wave', 'aura'],
-  channel: ['orbit', 'beam', 'aura'],
+  channel: ['orbit', 'beam', 'aura'], shield: ['nova', 'channel'],
   chain: ['ball', 'lance'], trap: ['ball', 'nova'], wave: ['lance', 'nova'], orbit: ['ball', 'channel'], beam: ['lance', 'channel'], aura: ['nova', 'channel'],
   fire: ['steel', 'lightning', 'steam'], earth: ['steel', 'plant', 'sand'], water: ['plant', 'frost', 'steam'], wind: ['frost', 'lightning', 'sand'],
   steel: [], plant: [], frost: [], lightning: [], steam: [], sand: [],
@@ -180,8 +186,16 @@ export const FORM_POOL: [Opt, Opt][] = [
   [[-.06, 'mana', '{n} mana cost'], [.10, 'speed', '{n} speed']],
   [[.08, 'crit', '{n} critical chance'], [.08, 'area', '{n} area']],
 ];
+/** The shield only uses what a shield can use: recovery, width, mana, damage (Thorns, Shatter) and the status it leaves. */
+export const SHIELD_POOL: [Opt, Opt][] = [
+  [[.08, 'cdr', '{n} cooldown recovery'], [.10, 'area', '{n} width']],
+  [[-.06, 'mana', '{n} mana cost'], [.10, 'dmg', '{n} damage']],
+  [[.10, 'statusStr', 'strength of the status {n} leaves'], [.15, 'statusDur', 'duration of the status {n} leaves']],
+  [[.06, 'cdr', '{n} cooldown recovery'], [.08, 'area', '{n} width']],
+  [[.08, 'dmg', '{n} damage'], [-.05, 'mana', '{n} mana cost']],
+];
 export function options(id: MId, L: number): { v: number; stat: Stat; label: string }[] {
-  const i = choiceLevels(id).indexOf(L), pool = isEl(id) ? EL_POOL : FORM_POOL;
+  const i = choiceLevels(id).indexOf(L), pool = isEl(id) ? EL_POOL : id === 'shield' ? SHIELD_POOL : FORM_POOL;
   const d = def(id), s = isEl(id) ? ELEMENTS[id].status.toLowerCase() : '';
   return pool[i % pool.length].map(([v, stat, t]) => ({ v, stat, label: `${v > 0 ? '+' : ''}${Math.round(v * 100)}% ${t.replace('{n}', d.name).replace('{s}', s)}` }));
 }
@@ -212,5 +226,7 @@ export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> 
   ball: { dmg: 14, cd: .8, mana: 9 }, lance: { dmg: 26, cd: 1.6, mana: 16 }, nova: { dmg: 16, cd: 3.5, mana: 20 },
   chain: { dmg: 13, cd: 1.2, mana: 12 }, trap: { dmg: 34, cd: 4, mana: 24 }, wave: { dmg: 18, cd: 2.2, mana: 16 },
   // Held forms: damage per tick, mana per second.
+  // Shield: damage is for Thorns and Shatter; it lasts 0.6 s.
+  shield: { dmg: 12, cd: 2, mana: 10 },
   channel: { dmg: 5, cd: 0, mana: 15 }, orbit: { dmg: 9, cd: 0, mana: 12 }, beam: { dmg: 7, cd: 0, mana: 20 }, aura: { dmg: 7, cd: 0, mana: 17 },
 };
