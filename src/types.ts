@@ -8,8 +8,10 @@ export type Team = 'player' | 'enemy';
 export interface Mods {
   dmg: number; area: number; cdr: number; range: number; speed: number; crit: number;
   mana: number; statusDur: number; statusStr: number; vsStatus: number; combo: number;
+  /** The element this spell is infused with, and the infused element's milestones it carries. */
+  inf?: El | null; carry?: string[];
 }
-export type Stat = keyof Mods;
+export type Stat = Exclude<keyof Mods, 'inf' | 'carry'>;
 
 export interface Ent {
   team: Team; x: number; y: number; r: number; hp: number; max: number; sp: number;
@@ -105,7 +107,7 @@ export interface Save {
   picks: Record<string, 0 | 1>;
   off: string[];
   lvl: number; cxp: number; nodes: string[];
-  slots: { el: El | null; form: Form | null }[];
+  slots: { el: El | null; form: Form | null; inf?: El | null; carry?: string[] }[];
   zone: string; px: number; py: number;
   quests: Record<string, { state: 'active' | 'done'; n: number }>;
   found: Record<string, boolean>;

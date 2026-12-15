@@ -1,6 +1,8 @@
 import type { El, Form, MId } from './types';
+import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS } from './data/world';
+import { M, INFUSE_AT, infTier, carryMax, selfCombo } from './state';
 import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
 import { talk, questProgress } from './quests';
@@ -59,7 +61,29 @@ function slotEditor(): string {
       <span>${s.el && s.form ? spellName(s.el, s.form) : 'Empty'}</span></div>
       <div class="chips">${els.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-sel="${e}" aria-pressed="${s.el === e}">${ELEMENTS[e].name}</button>`).join('')}</div>
       <div class="chips">${forms.map(f => `<button class="chip" style="--c:#b9a8ff" data-slot="${i}" data-sfo="${f}" aria-pressed="${s.form === f}">${FORMS[f].name}</button>`).join('')}
-      ${s.el || s.form ? `<button class="chip clear" data-slot="${i}" data-clear>Clear</button>` : ''}</div></div>`).join('')}</div>`;
+      ${s.el || s.form ? `<button class="chip clear" data-slot="${i}" data-clear>Clear</button>` : ''}</div>${infusionEditor(i)}</div>`).join('')}</div>`;
+}
+
+const TIER_TEXT = ['', 'sometimes applies its status, at half strength', 'always applies its status, at half strength', 'always applies its status, at full strength'];
+/** Choose the element a slot's spell is infused with, and which of that element's milestones it carries. */
+function infusionEditor(i: number): string {
+  const s = S.slots[i];
+  if (!s.el) return '';
+  const L = levelOf(s.el);
+  if (L < INFUSE_AT) return `<p class="inf mut">Infusion opens at ${ELEMENTS[s.el].name} mastery ${INFUSE_AT} (now ${L}).</p>`;
+  const options = ELS.filter(e => e !== s.el && unlocked(e));
+  const inf = s.inf && options.includes(s.inf) ? s.inf : null;
+  let carryHtml = '';
+  if (inf) {
+    const max = carryMax(inf), active = ELEMENTS[inf].miles.flatMap(m => mileOpts(m).map(([n, d]) => ({ n, d, L: m[0] }))).filter(o => M(inf, o.n));
+    const chosen = (s.carry || []).filter(n => active.some(o => o.n === n));
+    carryHtml = `<p class="mut">${ELEMENTS[inf].name} ${TIER_TEXT[infTier(inf)]}. Carries ${chosen.length} of ${max} milestone${max === 1 ? '' : 's'} (one per 10 ${ELEMENTS[inf].name.toLowerCase()} mastery).</p>
+      ${active.length ? `<div class="chips">${active.map(o => { const on = chosen.includes(o.n); return `<button class="chip" style="--c:${ELEMENTS[inf].c}" data-slot="${i}" data-carry="${o.n}" aria-pressed="${on}" title="${o.d}" ${!on && chosen.length >= max ? 'disabled' : ''}>${o.n}</button>`; }).join('')}</div>`
+        : `<p class="mut">No ${ELEMENTS[inf].name.toLowerCase()} milestones unlocked to carry yet.</p>`}
+      ${selfCombo(s.el, inf) && comboFor(s.el, inf) ? `<p class="mut gold">Both at 20: this spell sets off ${comboFor(s.el, inf)!.name} on its own.</p>` : ''}`;
+  }
+  return `<div class="inf"><b>Infusion</b><div class="chips"><button class="chip" data-slot="${i}" data-inf="" aria-pressed="${!inf}">None</button>
+    ${options.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-inf="${e}" aria-pressed="${inf === e}">${ELEMENTS[e].name}</button>`).join('')}</div>${carryHtml}</div>`;
 }
 
 const ICON: Record<MId, string> = {
@@ -233,7 +257,9 @@ ov.addEventListener('click', ev => {
     const s = S.slots[+ds.slot];
     if (ds.sel) s.el = ds.sel as El;
     if (ds.sfo) s.form = ds.sfo as Form;
-    if ('clear' in ds) { s.el = null; s.form = null; }
+    if ('clear' in ds) { s.el = null; s.form = null; s.inf = null; s.carry = []; }
+    if (ds.inf !== undefined) { s.inf = (ds.inf || null) as El | null; s.carry = []; }
+    if (ds.carry) { const c = s.carry || []; s.carry = c.includes(ds.carry) ? c.filter(n => n !== ds.carry) : [...c, ds.carry]; }
     save(); render(); return;
   }
   if (ds.o || ds.m) {

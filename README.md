@@ -15,13 +15,14 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.9)
+## What is in the game (v0.10)
 
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
 - **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Every milestone of all ten elements and ten forms is a two-way choice; once deep mastery opens the skipped option, the two merge into a stronger version.
 - **Magic so far:** four base elements (fire, earth, water, wind) and six fusions (steel, steam, lightning, plant, sand, frost); four base forms (ball, lance, nova, channel) and six fusions (chain, rune, orbit, wave, beam, aura). Channel, Orbit, Beam and Aura are held spells that drain mana while you hold the button.
 - **Spell slots:** four slots, each an element plus a form, set in the spellbook (T or Tab).
+- **Infusion:** once a spell's element reaches mastery 10, its slot can be infused with another element you know. The infused element applies its status (a chance, then always, then at full strength as its mastery grows) and the spell carries one of its chosen milestones per 10 levels of its mastery. An infused spell sets off its own combo only when both elements are at mastery 20.
 - **Arcane insight:** a level for every 5 total mastery, each with a small general reward, plus landmark rewards for breadth. The spellbook only shows magic you have seen and levels you can see ahead.
 - **Combos:** hitting an enemy carrying one base element's status with another base element (Steam, Forge, Overload, Entangle, Freeze, Sandstorm).
 - **Character (C):** levels from defeating enemies and quests; a 25-node tree (five branches of five) with free respec.

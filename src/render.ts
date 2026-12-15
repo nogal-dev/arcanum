@@ -1,7 +1,7 @@
 import type { Form } from './types';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked } from './state';
+import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion } from './state';
 import { W, VW, VH } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
@@ -231,7 +231,9 @@ function hud(): void {
     if (ok) {
       const c = ELEMENTS[s.el!].c, cd = W.cds[i] / cooldownOf(s.el!, s.form!);
       glyph(s.form!, x + 16, y0 + 25, 12, c);
+      const inf = slotInfusion(i);
       ctx.fillStyle = '#fff'; ctx.font = '13px Georgia'; ctx.fillText(spellName(s.el!, s.form!), x + 30, y0 + 29);
+      if (inf) { ctx.fillStyle = ELEMENTS[inf.inf].c; circle(x + sw - 10, y0 + 24, 5); ctx.fill(); }
       ctx.fillStyle = '#ffffff99'; ctx.font = '10px Georgia'; ctx.textAlign = 'right'; ctx.fillText(HELD.includes(s.form!) ? `hold · ${FORM_BASE[s.form!].mana} mana/s` : `${Math.round(FORM_BASE[s.form!].mana)} mana`, x + sw - 6, y0 + 12);
       ctx.fillStyle = c; ctx.globalAlpha = cd > 0 ? .4 : 1; ctx.fillRect(x, y0 + 33, sw * (1 - cd), 3); ctx.globalAlpha = 1;
     } else { ctx.fillStyle = '#5b5689'; ctx.font = '12px Georgia'; ctx.fillText('Empty, set in T', x + 30, y0 + 28); }

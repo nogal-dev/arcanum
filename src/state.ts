@@ -205,6 +205,23 @@ export function gain(id: MId, amount: number, spill = true): void {
   }
 }
 
+// ---------- infusion ----------
+/** A spell can be infused once its own element reaches this mastery. */
+export const INFUSE_AT = 10;
+/** Strength tier of an infusion, from the infused element's mastery: 0 none, 1 a chance, 2 always, 3 full strength. */
+export const infTier = (inf: El): number => { const L = unlocked(inf) ? levelOf(inf) : 0; return L >= 15 ? 3 : L >= 5 ? 2 : L >= 1 ? 1 : 0; };
+/** How many of the infused element's milestones a spell can carry: one per 10 levels. */
+export const carryMax = (inf: El): number => Math.floor(levelOf(inf) / 10);
+/** An infused spell sets off its own combo only when both elements are at mastery 20. */
+export const selfCombo = (el: El, inf: El): boolean => levelOf(el) >= 20 && levelOf(inf) >= 20;
+/** The infusion of slot i, if it is valid right now. */
+export function slotInfusion(i: number): { inf: El; carry: string[] } | null {
+  const s = S.slots[i];
+  if (!s?.el || !s.inf || s.inf === s.el || levelOf(s.el) < INFUSE_AT || infTier(s.inf) === 0) return null;
+  const carry = (s.carry || []).filter(n => M(s.inf!, n)).slice(0, carryMax(s.inf));
+  return { inf: s.inf, carry };
+}
+
 /** Every number that modifies a spell of this element and form. */
 export function modsFor(el: El, form: Form): Mods {
   const m: Mods = { dmg: charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg'), area: 0, cdr: insightBonus('cdr') + (landmark('shape') ? .1 : 0), range: 0, speed: 0, crit: .05, mana: 0,

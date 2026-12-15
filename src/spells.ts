@@ -1,12 +1,15 @@
 import type { El, Form, Mods, Proj, Enemy, Ent, WaveE } from './types';
 import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
-import { S, M, merged, modsFor, unlocked, gain, charStat, landmark } from './state';
+import { S, M, merged, modsFor, unlocked, gain, charStat, landmark, slotInfusion } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
 import { ZONES } from './data/world';
 import { hitEnemy, hitPlayer, dodged } from './combat';
 
 export const ZERO: Mods = { dmg: 0, area: 0, cdr: 0, range: 0, speed: 0, crit: 0, mana: 0, statusDur: 0, statusStr: 0, vsStatus: 0, combo: 0 };
 let ballCount = 0, webId = 1;
+
+/** Is element milestone n of x active for a spell of element el, either as its own element or carried by its infusion? */
+export const carried = (el: El, mods: Mods, x: El, n: string): boolean => (el === x && M(x, n)) || (mods.inf === x && !!mods.carry?.includes(n) && M(x, n));
 
 export function spellName(el: El, form: Form): string { return `${ELEMENTS[el].name} ${form[0].toUpperCase() + form.slice(1)}`; }
 
@@ -25,29 +28,33 @@ export function castSlot(i: number, tx: number, ty: number): void {
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form) || HELD.includes(form)) return;
   const mods = modsFor(el, form);
+  const infusion = slotInfusion(i);
+  if (infusion) { mods.inf = infusion.inf; mods.carry = infusion.carry; }
+  // A cast-level milestone runs if it is the spell's own element, or one its infusion carries.
+  const em = (x: El, n: string): boolean => (el === x && M(x, n)) || (mods.inf === x && !!mods.carry?.includes(n) && M(x, n));
   if (charStat('overflow') > 0 && P.mana >= P.maxMana * .9) mods.dmg += charStat('overflow');
-  const surge = el === 'lightning' && M('lightning', 'Surge') && (W.counters.lightningCasts + 1) % 5 === 0;
+  const surge = em('lightning', 'Surge') && (W.counters.lightningCasts + 1) % 5 === 0;
   const free = surge || (charStat('tempo') > 0 && (W.counters.tempoCasts + 1) % 4 === 0);
-  const cost = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana) * (el === 'plant' && M('plant', 'Photosynthesis') ? .7 : 1);
+  const cost = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana) * (em('plant', 'Photosynthesis') ? .7 : 1);
   if (!free && P.mana < cost) return;
   W.counters.tempoCasts++;
-  if (el === 'lightning') W.counters.lightningCasts++;
+  if (el === 'lightning' || mods.inf === 'lightning') W.counters.lightningCasts++;
   if (!free) P.mana -= cost;
   W.cds[i] = free ? 0 : cooldownOf(el, form);
   gain(el, 1); gain(form, 1);
   if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
-  if (el === 'sand' && ++W.counters.sandCasts % 8 === 0) {
-    if (M('sand', 'Dust devil')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'sand', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
-    if (M('sand', 'Dune')) { const a = Math.atan2(ty - P.y, tx - P.x); W.WV.push({ team: 'player', x: P.x, y: P.y, dx: Math.cos(a), dy: Math.sin(a), dist: 0, max: 360, w: 70, el: 'sand', dmg: FORM_BASE.wave.dmg, hit: [], mods, grow: false, push: true, crash: false, near: 9e9 }); }
+  if ((el === 'sand' || mods.inf === 'sand') && ++W.counters.sandCasts % 8 === 0) {
+    if (em('sand', 'Dust devil')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'sand', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+    if (em('sand', 'Dune')) { const a = Math.atan2(ty - P.y, tx - P.x); W.WV.push({ team: 'player', x: P.x, y: P.y, dx: Math.cos(a), dy: Math.sin(a), dist: 0, max: 360, w: 70, el: 'sand', dmg: FORM_BASE.wave.dmg, hit: [], mods, grow: false, push: true, crash: false, near: 9e9 }); }
   }
-  if (el === 'wind') {
-    if (M('wind', 'Gale')) mods.speed += .25;
-    if (M('wind', 'Tailwind')) P.speedBuff = 2;
-    if (M('wind', 'Draft')) W.cds.forEach((c, j) => { if (j !== i) W.cds[j] = Math.max(0, c - .2); });
+  if (el === 'wind' || mods.inf === 'wind') {
+    if (em('wind', 'Gale')) mods.speed += .25;
+    if (em('wind', 'Tailwind')) P.speedBuff = 2;
+    if (em('wind', 'Draft')) W.cds.forEach((c, j) => { if (j !== i) W.cds[j] = Math.max(0, c - .2); });
     const tenth = ++W.counters.windCasts % 10 === 0;
-    if (tenth && M('wind', 'Cyclone')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'wind', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
-    if (tenth && M('wind', 'Tempest')) {
+    if (tenth && em('wind', 'Cyclone')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'wind', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+    if (tenth && em('wind', 'Tempest')) {
       ring(P.x, P.y, 170, ELEMENTS.wind.c, .5);
       for (const e of enemiesNear(P.x, P.y, 170)) { hitEnemy(e, FORM_BASE[form].dmg * 2, 'wind', mods, { noProc: true }); const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * 420; e.ky += dy / d * 420; }
     }
@@ -72,8 +79,8 @@ const CAST: Partial<Record<Form, Caster>> = {
       W.PR.push({
         team: 'player', x: P.x, y: P.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 520 * (1 + mods.range) / speed,
         el, form: 'ball', dmg: base * each * (meteor ? 3 : 1), r: meteor ? 14 : 7, mods,
-        pierce: (M('ball', 'Pierce') ? 1 : 0) + (el === 'wind' && M('wind', 'Razor') ? 1 : 0) + (el === 'steel' && M('steel', 'Piercing') ? 1 : 0),
-        hit: [], child: false, bounce, fall, homing: el === 'steel' && M('steel', 'Magnetic'), near: 9e9,
+        pierce: (M('ball', 'Pierce') ? 1 : 0) + (carried(el, mods, 'wind', 'Razor') ? 1 : 0) + (carried(el, mods, 'steel', 'Piercing') ? 1 : 0),
+        hit: [], child: false, bounce, fall, homing: carried(el, mods, 'steel', 'Magnetic'), near: 9e9,
         scatter: M('ball', 'Scatter') ? .22 : -1, splitImpact: M('ball', 'Split'), sr: (meteor ? 60 : 30) * (1 + mods.area),
       });
     }
@@ -180,6 +187,8 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form)) { ch.on = false; return; }
   const mods = modsFor(el, form);
+  const infusion = slotInfusion(i);
+  if (infusion) { mods.inf = infusion.inf; mods.carry = infusion.carry; }
   const drain = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana) * (M('channel', 'Efficient') ? .7 : 1) * dt;
   if (P.mana < drain) { release(i); return; }
   P.mana -= drain;

@@ -1,6 +1,6 @@
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
 import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def } from './data/magic';
-import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf } from './state';
+import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf, infTier, selfCombo } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 import { SEALS } from './data/world';
@@ -63,8 +63,9 @@ function push(e: Ent, fx: number, fy: number, force: number): void {
 }
 
 // ---------- statuses ----------
-function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number): void {
-  const pm = (id: El, n: string) => byPlayer && M(id, n);
+function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number, infused = false): void {
+  // A status applied through an infusion only gets the milestones the spell carries.
+  const pm = (id: El, n: string) => byPlayer && M(id, n) && (!infused || !!mods?.carry?.includes(n));
   let dur = BASE_STATUS[el] * (1 + (mods?.statusDur || 0));
   const str = 1 + (mods?.statusStr || 0);
   if (el === 'fire') {
@@ -134,25 +135,28 @@ export const armourOpen = (e: Enemy): boolean => e.st.earth > 0 || e.stun > 0 ||
 /** One player spell of element `el` hitting enemy `e` for `base` damage before modifiers. */
 export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOpts = {}): void {
   if (e.hp <= 0) return;
+  // The infusion this hit carries: its element, and which of that element's milestones also run on this spell.
+  const inf = mods.inf && mods.inf !== el ? mods.inf : null, carry = mods.carry || [];
+  const hm = (x: El, n: string): boolean => (el === x && M(x, n)) || (inf === x && carry.includes(n) && M(x, n));
   // Hitting one creature alerts its whole pack.
   if (!e.aggro) for (const o of enemiesNear(e.x, e.y, 260)) o.aggro = true;
   e.aggro = true;
   let d = base * (1 + mods.dmg);
   if (el === 'earth') d *= 1.3;
   if (e.st[el] > 0 || Object.values(e.st).some(v => v > 0)) d *= 1 + mods.vsStatus;
-  if (el === 'fire' && e.st.fire > 0 && M('fire', 'Searing')) d *= 1.2;
-  if (el === 'steel' && e.hp >= e.max && M('steel', 'Honed')) d *= 1.2;
+  if (e.st.fire > 0 && hm('fire', 'Searing')) d *= 1.2;
+  if (e.hp >= e.max && hm('steel', 'Honed')) d *= 1.2;
   if (el === 'earth' && e.st.frost > 0 && M('frost', 'Brittle')) d *= 1.25;
-  if (el === 'earth' && (e.stun > 0 || e.frozen > 0) && M('earth', 'Crush')) d *= 1.4;
-  if (el === 'earth' && M('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
-  if (el === 'water' && e.st.water > 0 && M('water', 'Pressure')) d *= 1.3;
-  if (el === 'plant' && e.st.plant > 0 && M('plant', 'Strangle')) d *= 1.4;
+  if ((e.stun > 0 || e.frozen > 0) && hm('earth', 'Crush')) d *= 1.4;
+  if (hm('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
+  if (e.st.water > 0 && hm('water', 'Pressure')) d *= 1.3;
+  if (e.st.plant > 0 && hm('plant', 'Strangle')) d *= 1.4;
   if ((el === 'fire' || el === 'water') && e.st.steam > 0 && M('steam', 'Searing mist')) d *= 1.15;
-  if (el === 'steam' && e.st.steam > 0 && M('steam', 'Superheated')) d *= 1.3;
+  if (e.st.steam > 0 && hm('steam', 'Superheated')) d *= 1.3;
   let critChance = mods.crit;
-  if (el === 'fire' && e.st.fire > 0 && M('fire', 'Cauterize')) critChance += .25;
-  if (el === 'wind' && M('wind', 'Shear')) critChance += .2;
-  if ((el === 'steel' && M('steel', 'Keen edge')) || (el === 'lightning' && M('lightning', 'Static')) || (el === 'sand' && M('sand', 'Sandblast'))) critChance += .15;
+  if (e.st.fire > 0 && hm('fire', 'Cauterize')) critChance += .25;
+  if (hm('wind', 'Shear')) critChance += .2;
+  if ((hm('steel', 'Keen edge')) || (hm('lightning', 'Static')) || (hm('sand', 'Sandblast'))) critChance += .15;
   const crit = Math.random() < critChance;
   if (e.def.armored && !armourOpen(e)) { d *= .25; if (Math.random() < .15) txt(e.x, e.y - e.r - 18, 'Armoured: stagger it', '#c99a66'); }
   if (crit) d *= 1.5;
@@ -169,40 +173,46 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   let reacted = false;
   if (BASE_ELS.includes(el)) for (const other of BASE_ELS) {
     if (other === el || e.st[other] <= 0) continue;
+    if (other === inf && !selfCombo(el, inf)) continue;
     const cb = comboFor(el, other);
     if (!cb) continue;
     e.st[other] = 0; react(cb, e, done, mods); reacted = true; break;
   }
   if (!reacted) applyStatus(e, el, done, mods, true, W.P.x, W.P.y);
+  if (inf && e.hp > 0) {
+    // The infused element leaves its status: a chance at tier 1, always at tier 2, at full strength at tier 3.
+    const tier = infTier(inf);
+    if (tier >= 2 || Math.random() < .3) applyStatus(e, inf, done * (tier >= 3 ? 1 : .5), mods, true, W.P.x, W.P.y, true);
+  }
   if (opts.noProc) return;
 
   // Milestones that trigger on hit.
-  if (el === 'earth' && wasStaggered && M('earth', 'Quake')) { ring(e.x, e.y, 70, ELEMENTS.earth.c, .3); for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, done * .3, ELEMENTS.earth.c, true); }
-  if (el === 'fire' && wasBurning && M('fire', 'Backdraft') && ++W.counters.backdraft % 5 === 0) explode(e);
-  if (el === 'water' && M('water', 'Splash')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.water = Math.max(o.st.water, 3);
-  if (el === 'water' && M('water', 'Current')) { const dx = W.P.x - e.x, dy = W.P.y - e.y, dd = Math.hypot(dx, dy) || 1; e.kx += dx / dd * 180; e.ky += dy / dd * 180; }
-  if (el === 'water' && M('water', 'Geyser') && ++W.counters.geyser % 7 === 0) { ring(e.x, e.y, 40, ELEMENTS.water.c, .4); line(e.x, e.y + 20, e.x, e.y - 60, ELEMENTS.water.c, 10, .35); deal(e, base * 1.5 * (1 + mods.dmg), ELEMENTS.water.c, true); }
-  if (el === 'earth' && wasStaggered && M('earth', 'Aftershock')) after(.5, () => { if (e.hp > 0) { ring(e.x, e.y, 26, ELEMENTS.earth.c); deal(e, done * .4, ELEMENTS.earth.c, true); } });
-  if (el === 'steel' && M('steel', 'Shrapnel')) { const o = nearestEnemy(e.x, e.y, 90, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.steel.c, 2); hitEnemy(o, base * .3, 'steel', mods, { noProc: true }); } }
-  if (el === 'lightning' && M('lightning', 'Spark')) { const o = nearestEnemy(e.x, e.y, 100, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); hitEnemy(o, base * .3, 'lightning', mods, { noProc: true }); } }
-  if (el === 'lightning' && M('lightning', 'Thunderclap') && ++W.counters.lightningHits % 5 === 0) {
+  if (wasStaggered && hm('earth', 'Quake')) { ring(e.x, e.y, 70, ELEMENTS.earth.c, .3); for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, done * .3, ELEMENTS.earth.c, true); }
+  if (wasBurning && hm('fire', 'Backdraft') && ++W.counters.backdraft % 5 === 0) explode(e);
+  if (hm('water', 'Splash')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.water = Math.max(o.st.water, 3);
+  if (hm('water', 'Current')) { const dx = W.P.x - e.x, dy = W.P.y - e.y, dd = Math.hypot(dx, dy) || 1; e.kx += dx / dd * 180; e.ky += dy / dd * 180; }
+  if (hm('water', 'Geyser') && ++W.counters.geyser % 7 === 0) { ring(e.x, e.y, 40, ELEMENTS.water.c, .4); line(e.x, e.y + 20, e.x, e.y - 60, ELEMENTS.water.c, 10, .35); deal(e, base * 1.5 * (1 + mods.dmg), ELEMENTS.water.c, true); }
+  if (wasStaggered && hm('earth', 'Aftershock')) after(.5, () => { if (e.hp > 0) { ring(e.x, e.y, 26, ELEMENTS.earth.c); deal(e, done * .4, ELEMENTS.earth.c, true); } });
+  if (hm('steel', 'Shrapnel')) { const o = nearestEnemy(e.x, e.y, 90, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.steel.c, 2); hitEnemy(o, base * .3, 'steel', mods, { noProc: true }); } }
+  if (hm('lightning', 'Spark')) { const o = nearestEnemy(e.x, e.y, 100, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); hitEnemy(o, base * .3, 'lightning', mods, { noProc: true }); } }
+  if (hm('lightning', 'Thunderclap') && ++W.counters.lightningHits % 5 === 0) {
     line(e.x, e.y - 260, e.x, e.y, ELEMENTS.lightning.c, 5, .3); ring(e.x, e.y, 50, ELEMENTS.lightning.c);
     for (const o of enemiesNear(e.x, e.y, 50)) hitEnemy(o, base * .8, 'lightning', mods, { noProc: true });
   }
-  if (el === 'water' && M('water', 'Tidal') && ++W.counters.waterHits % 5 === 0) {
+  if (hm('water', 'Tidal') && ++W.counters.waterHits % 5 === 0) {
     ring(e.x, e.y, 85, ELEMENTS.water.c, .45);
     for (const o of enemiesNear(e.x, e.y, 85)) hitEnemy(o, base * .5, 'water', mods, { noProc: true });
   }
-  if (el === 'wind' && M('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
-  if (el === 'frost' && crit && M('frost', 'Flash freeze')) e.frozen = Math.max(e.frozen, M('frost', 'Permafrost') ? 1.5 : 1);
-  if (el === 'frost' && M('frost', 'Absolute zero') && ++W.counters.frostHits % 10 === 0) { ring(e.x, e.y, 90, ELEMENTS.frost.c, .5); for (const o of enemiesNear(e.x, e.y, 90)) o.frozen = Math.max(o.frozen, 1.5); }
-  if (el === 'steel' && M('steel', 'Lodestone')) for (const o of enemiesNear(e.x, e.y, 110)) if (o !== e) { o.kx += (e.x - o.x) * 3; o.ky += (e.y - o.y) * 3; }
-  if (el === 'steel' && M('steel', 'Guillotine') && e.tier !== 'boss' && e.hp > 0 && e.hp < e.max * .15) { e.hp = 0; txt(e.x, e.y - 30, 'Executed', ELEMENTS.steel.c, true); }
-  if (el === 'plant' && M('plant', 'Creep')) { const o = nearestEnemy(e.x, e.y, 110, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.plant.c, 2); o.st.plant = Math.max(o.st.plant, 1.2); } }
-  if (el === 'lightning' && e.st.water > 0 && M('lightning', 'Arc flash')) for (const o of W.E) if (o !== e && o.hp > 0 && o.st.water > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 160) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); deal(o, done * .3, ELEMENTS.lightning.c, true); }
-  if (el === 'sand' && M('sand', 'Dust')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.sand = Math.max(o.st.sand, 2);
-  if (el === 'steam' && M('steam', 'Whiteout')) for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) applyStatus(o, 'steam', done * .5, mods, true, W.P.x, W.P.y);
-  if (el === 'steam' && M('steam', 'Cloudburst') && ++W.counters.steamHits % 6 === 0) {
+  if (hm('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
+  if (crit && hm('frost', 'Flash freeze')) e.frozen = Math.max(e.frozen, M('frost', 'Permafrost') ? 1.5 : 1);
+  if (hm('frost', 'Absolute zero') && ++W.counters.frostHits % 10 === 0) { ring(e.x, e.y, 90, ELEMENTS.frost.c, .5); for (const o of enemiesNear(e.x, e.y, 90)) o.frozen = Math.max(o.frozen, 1.5); }
+  if (hm('steel', 'Lodestone')) for (const o of enemiesNear(e.x, e.y, 110)) if (o !== e) { o.kx += (e.x - o.x) * 3; o.ky += (e.y - o.y) * 3; }
+  if (hm('steel', 'Guillotine') && e.tier !== 'boss' && e.hp > 0 && e.hp < e.max * .15) { e.hp = 0; txt(e.x, e.y - 30, 'Executed', ELEMENTS.steel.c, true); }
+  if (hm('plant', 'Creep')) { const o = nearestEnemy(e.x, e.y, 110, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.plant.c, 2); o.st.plant = Math.max(o.st.plant, 1.2); } }
+  if (e.st.water > 0 && hm('lightning', 'Arc flash')) for (const o of W.E) if (o !== e && o.hp > 0 && o.st.water > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 160) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); deal(o, done * .3, ELEMENTS.lightning.c, true); }
+  if (hm('sand', 'Dust')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.sand = Math.max(o.st.sand, 2);
+  if (hm('steam', 'Whiteout')) for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) applyStatus(o, 'steam', done * .5, mods, true, W.P.x, W.P.y);
+  if (hm('steam', 'Cloudburst') && ++W.counters.steamHits % 6 === 0) {
     ring(e.x, e.y, 90, ELEMENTS.steam.c, .5);
     for (const o of enemiesNear(e.x, e.y, 90)) { deal(o, base * .8 * (1 + mods.dmg), ELEMENTS.steam.c, true); o.st.steam = Math.max(o.st.steam, 3); o.steamDps = Math.max(o.steamDps, e.steamDps); }
   }
