@@ -15,11 +15,11 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.22)
+## What is in the game (v0.23)
 
 - **Every base element stands on its own:** fire burns: each fire hit adds a stack of burning (3 at first, up to 6 with mastery and 9 with Stoke), and each stack burns for a set amount that does not depend on the hit; earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Magic moves at its element's speed: wind fastest, then fire, water, and earth slowest; derived elements sit between their parents, except lightning, the fastest of all. Enemy elements follow the same rules on you, a little softer: fire burns you, earth hits you 15% harder and staggers you, water soaks you and crashes at 3 layers for 25% more, wind pushes you.
 - **Menus:** a main menu (Continue, New game, Load game, Options) with three save slots. A save from before v0.11 moves into slot 1. Esc pauses the game (Resume, Options, Save and return to main menu). Options: damage numbers, screen shake, interface size, and a list of the controls.
-- **Interface:** framed health and mana panel; a spell bar with cooldown sweeps, infusion markers and mouse prompts; boss health bar; zone banner with a fade between zones; a notification column that merges repeats; clickable badges for waiting mastery choices and character points.
+- **Interface:** the game fills the window; wider screens see more of the world. ARPG layout: health and mana at the bottom left (an orb with a mana arc, or bars, chosen in Options), spells at the bottom right, experience as a line along the bottom, boss bar between them, upgrade badges, Menu and notifications at the top left, zone and up to 3 pinned quests at the top right (pin them in the journal).
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
 - **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Every milestone of all ten elements and ten forms is a two-way choice; once deep mastery opens the skipped option, the two merge into a stronger version.
@@ -61,3 +61,7 @@ Element milestones are written as effects that run when a spell of any form hits
 - Element and form icons: Lorc, Delapouite and Carl Olsen, from [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Panel border, runes, cursor, menu icons and mouse prompts: [Kenney](https://kenney.nl), CC0.
 - Fonts: Cinzel and Alegreya Sans, SIL Open Font License.
+
+## Notes for interface work
+
+- Centre text in a circle or frame by its visible ink, not its character box: `inkText` in `src/render.ts` for the canvas, `inkOffset` in `src/ui.ts` for menus.

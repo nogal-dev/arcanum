@@ -36,7 +36,7 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
     if (active) return { name: 'Warden Tobin', text: `${active.desc} Progress: ${questProgress(active.id)}.`, options: [{ label: 'On my way', fn: close }] };
     if (next) return {
       name: 'Warden Tobin', text: `${next.name}. ${next.desc}${next.reward ? ' ' + next.reward : ''}`,
-      options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
+      options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; if (S.pinned.length < 3 && !S.pinned.includes(next.id)) S.pinned.push(next.id); toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
     };
     return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. More roads will open soon.', options: [{ label: 'Farewell', fn: close }] };
   }

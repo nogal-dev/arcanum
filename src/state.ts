@@ -25,7 +25,7 @@ function fresh(): Save {
     xp: Object.fromEntries(ALL_IDS.map(id => [id, 0])) as Record<MId, number>,
     picks: {}, off: [], lvl: 1, cxp: 0, nodes: [],
     slots: [{ el: null, form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }],
-    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0, seals: [], played: 0,
+    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0, seals: [], played: 0, pinned: [],
   };
 }
 const get = (k: string): string | null => { try { return localStorage.getItem(k); } catch (e) { return null; } };
@@ -80,8 +80,8 @@ export function latestSlot(): number {
 }
 
 // ---------- settings (shared by all slots) ----------
-export interface Settings { dmgNumbers: boolean; shake: boolean; hud: 'small' | 'normal' | 'large' }
-export const settings: Settings = { dmgNumbers: true, shake: true, hud: 'normal' };
+export interface Settings { dmgNumbers: boolean; shake: boolean; hud: 'small' | 'normal' | 'large'; health: 'orb' | 'bars' }
+export const settings: Settings = { dmgNumbers: true, shake: true, hud: 'normal', health: 'orb' };
 try { Object.assign(settings, JSON.parse(get('arcanum-settings') || '{}')); } catch (e) { /* keep defaults */ }
 export const saveSettings = (): void => put('arcanum-settings', JSON.stringify(settings));
 export const hudScale = (): number => ({ small: .85, normal: 1, large: 1.2 })[settings.hud] || 1;

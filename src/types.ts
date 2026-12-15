@@ -132,4 +132,6 @@ export interface Save {
   kills: number;
   /** Seconds played in this slot. */
   played: number;
+  /** Quests shown in the tracker, at most 3. */
+  pinned: string[];
 }

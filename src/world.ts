@@ -1,6 +1,9 @@
 import type { El, Ent, Enemy, Fx, Player, Proj, TrapE, Summon, Tele, Txt, WaveE, Form } from './types';
 
-export const VW = 960, VH = 600;
+/** The view is always 600 units tall; its width follows the window's shape, so wider screens see more of the world. */
+export const VH = 600;
+export let VW = 960;
+export function setViewWidth(w: number): void { VW = Math.max(600, Math.min(1800, Math.round(w))); }
 export type Mode = 'start' | 'play' | 'menu' | 'dead';
 
 export function blankEnt(): Omit<Ent, 'team' | 'x' | 'y' | 'r' | 'hp' | 'max' | 'sp'> {

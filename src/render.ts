@@ -3,7 +3,7 @@ import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD, ELS, FORM_IDS, def } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
 import { S, maxHp, charNeed, totalPending, pending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
-import { W, VW, VH } from './world';
+import { W, VW, VH, setViewWidth } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
 import { armourOpen } from './combat';
@@ -25,7 +25,8 @@ export function glyph(id: MId, x: number, y: number, s: number, c: string): void
 
 /** Match the canvas to its on-screen size and pixel density, so it stays sharp. The game still draws in 960x600 units. */
 function fit(): void {
-  const dpr = window.devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), h = Math.round(w * VH / VW);
+  const dpr = window.devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), h = Math.round(cv.clientHeight * dpr);
+  if (w > 0 && h > 0) setViewWidth(VH * cv.clientWidth / cv.clientHeight);
   if (w > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
   ctx.setTransform(cv.width / VW, 0, 0, cv.height / VH, 0, 0);
 }
@@ -231,26 +232,146 @@ function wrap(text: string, maxW: number): string[] {
   return out;
 }
 
+/** Draw text so its visible ink, not its character box, is centred on (cx, cy). */
+function inkText(t: string, cx: number, cy: number): void {
+  ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
+  const m = ctx.measureText(t);
+  ctx.fillText(t, cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+}
+const inside = (x: number, y: number, w: number, h: number): boolean => {
+  const X = ax + x * sc, Y = ay + y * sc;
+  return W.mouse.x >= X && W.mouse.x <= X + w * sc && W.mouse.y >= Y && W.mouse.y <= Y + h * sc;
+};
+
+/** Health and mana as an orb: liquid that drains with your health, mana as an arc on its right side. */
+function orb(cx: number, cy: number, R: number): void {
+  const P = W.P, f = Math.max(0, Math.min(1, P.hp / maxHp())), mf = Math.max(0, Math.min(1, P.mana / P.maxMana));
+  // glass and liquid
+  ctx.fillStyle = '#0a0612'; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.fill();
+  ctx.save(); ctx.beginPath(); ctx.arc(cx, cy, R - 3, 0, TAU); ctx.clip();
+  const top = cy + R - f * 2 * R;
+  const g = ctx.createLinearGradient(0, cy - R, 0, cy + R); g.addColorStop(0, '#ff5d6e'); g.addColorStop(1, '#6e0f22');
+  ctx.fillStyle = g; ctx.beginPath(); ctx.moveTo(cx - R, cy + R);
+  for (let x = -R; x <= R; x += 4) ctx.lineTo(cx + x, top + Math.sin(x / 9 + W.time * 2.4) * (f > .02 && f < .98 ? 2.5 : 0));
+  ctx.lineTo(cx + R, cy + R); ctx.closePath(); ctx.fill();
+  ctx.restore();
+  // shine and rim
+  const sh = ctx.createRadialGradient(cx - R * .35, cy - R * .45, 2, cx - R * .35, cy - R * .45, R * .7);
+  sh.addColorStop(0, '#ffffff40'); sh.addColorStop(1, '#ffffff00'); ctx.fillStyle = sh; ctx.beginPath(); ctx.arc(cx, cy, R - 3, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, cy, R, 0, TAU); ctx.stroke();
+  ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1.5; ctx.beginPath(); ctx.arc(cx, cy, R + 3, 0, TAU); ctx.stroke();
+  // mana arc on the right, filling from the bottom up
+  const a0 = Math.PI * .42, a1 = -Math.PI * .42, MR = R + 12;
+  ctx.lineCap = 'round'; ctx.lineWidth = 8;
+  ctx.strokeStyle = '#141032'; ctx.beginPath(); ctx.arc(cx, cy, MR, a1, a0); ctx.stroke();
+  if (mf > 0) { ctx.strokeStyle = '#6f8cff'; ctx.beginPath(); ctx.arc(cx, cy, MR, a0 - (a0 - a1) * mf, a0); ctx.stroke(); }
+  ctx.lineCap = 'butt';
+  // numbers
+  ctx.fillStyle = '#fff'; ctx.font = `700 15px ${FB}`; inkText(`${Math.ceil(P.hp)}`, cx, cy - 4);
+  ctx.fillStyle = '#ffd3d9'; ctx.font = `12px ${FB}`; inkText(`/ ${maxHp()}`, cx, cy + 13);
+  ctx.fillStyle = '#b9c8ff'; ctx.font = `700 12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(`${Math.floor(P.mana)}`, cx + MR + 8, cy + R * .45);
+  // level medal on top
+  ctx.fillStyle = '#1b1638'; ctx.beginPath(); ctx.arc(cx, cy - R - 2, 15, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#f1ecff'; ctx.font = `700 14px ${FT}`; inkText(String(S.lvl), cx, cy - R - 2);
+}
+
+/** Health and mana as bars, in a framed panel. */
+function bars(x: number, y: number): void {
+  const P = W.P;
+  frame(x, y, 260, 62);
+  ctx.fillStyle = '#1b1638'; ctx.beginPath(); ctx.arc(x + 32, y + 31, 20, 0, TAU); ctx.fill();
+  ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 2; ctx.stroke();
+  ctx.fillStyle = '#f1ecff'; ctx.font = `700 17px ${FT}`; inkText(String(S.lvl), x + 32, y + 31);
+  meter(x + 62, y + 13, 186, 17, P.hp / maxHp(), '#a3283e', '#ff6b81', `${Math.ceil(P.hp)} / ${maxHp()}`);
+  meter(x + 62, y + 35, 186, 13, P.mana / P.maxMana, '#2c47c9', '#7d9bff', `${Math.floor(P.mana)} / ${P.maxMana}`);
+}
+
 function hud(): void {
   const P = W.P, z = ZONES[S.zone];
   W.hudBtns = [];
-  // --- health and mana, top left ---
-  anchor(0, 0);
-  const restH = S.rested > 0 ? 18 : 0;
-  frame(12, 12, 270, 74 + restH);
-  ctx.fillStyle = '#1b1638'; ctx.beginPath(); ctx.arc(44, 46, 23, 0, TAU); ctx.fill();
-  const lf = S.cxp / charNeed(S.lvl);
-  ctx.strokeStyle = '#2d2950'; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(44, 46, 23, 0, TAU); ctx.stroke();
-  ctx.strokeStyle = '#c9a7ff'; ctx.beginPath(); ctx.arc(44, 46, 23, -Math.PI / 2, -Math.PI / 2 + TAU * lf); ctx.stroke();
-  ctx.fillStyle = '#f1ecff'; ctx.textAlign = 'center'; ctx.font = `700 18px ${FT}`; ctx.fillText(String(S.lvl), 44, 52);
-  meter(76, 24, 194, 16, P.hp / maxHp(), '#a3283e', '#ff6b81', `${Math.ceil(P.hp)} / ${maxHp()}`);
-  meter(76, 44, 194, 12, P.mana / P.maxMana, '#2c47c9', '#7d9bff', `${Math.floor(P.mana)} / ${P.maxMana}`);
-  ctx.textAlign = 'left'; ctx.fillStyle = '#e8e2ff'; ctx.font = `700 12px ${FT}`; ctx.fillText(z.name, 76, 74);
-  if (!z.safe) { const w = ctx.measureText(z.name).width; ctx.fillStyle = '#a29dc8'; ctx.font = `12px ${FB}`; ctx.fillText(`level ${z.lvl[0]}–${z.lvl[1]}`, 82 + w, 74); }
-  if (S.rested > 0) { const m = Math.floor(S.rested / 60), sec = Math.floor(S.rested % 60); ctx.fillStyle = '#9fe6b8'; ctx.font = `12px ${FB}`; ctx.fillText(`Rested ×2 · ${m}:${String(sec).padStart(2, '0')}${z.safe ? ' · paused in the village' : ''}`, 24, 92); }
+  const restText = S.rested > 0 ? `Rested ×2 · ${Math.floor(S.rested / 60)}:${String(Math.floor(S.rested % 60)).padStart(2, '0')}${z.safe ? ' · paused in the village' : ''}` : '';
 
-  // --- notifications, a column under the health panel ---
-  let ny = 100 + restH;
+  // --- bottom left: health and mana ---
+  anchor(0, VH);
+  let leftW: number;
+  if (settings.health === 'orb') { orb(82, -86, 58); leftW = 180; }
+  else { bars(12, -84); leftW = 284; }
+  if (restText) { ctx.fillStyle = '#9fe6b8'; ctx.font = `12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(restText, 14, settings.health === 'orb' ? -178 : -94); }
+  const leftEdge = leftW * sc;
+
+  // --- bottom right: spell slots ---
+  anchor(VW, VH);
+  const SZ = 56, GAP = 8, sw = 4 * SZ + 3 * GAP, x0 = -14 - sw, y0 = -22 - SZ;
+  frame(x0 - 10, y0 - 10, sw + 20, SZ + 20);
+  let tip = '';
+  S.slots.forEach((s, i) => {
+    const x = x0 + i * (SZ + GAP), ok = s.el && s.form && unlocked(s.el) && unlocked(s.form);
+    const c = ok ? ELEMENTS[s.el!].c : '#3a3666';
+    ctx.fillStyle = ok ? c + '22' : '#0006'; rrect(x, y0, SZ, SZ, 9); ctx.fill();
+    ctx.strokeStyle = c; ctx.lineWidth = ok ? 2 : 1; ctx.stroke();
+    if (ok) {
+      const held = HELD.includes(s.form!), on = held && W.chan[i].on;
+      const cd = held ? 0 : Math.max(0, Math.min(1, W.cds[i] / cooldownOf(s.el!, s.form!)));
+      const low = P.mana < FORM_BASE[s.form!].mana * (held ? .2 : 1);
+      ctx.globalAlpha = low ? .35 : 1; glyph(s.form!, x + SZ / 2, y0 + SZ / 2, 32, c); ctx.globalAlpha = 1;
+      if (cd > 0) {
+        ctx.save(); rrect(x, y0, SZ, SZ, 9); ctx.clip();
+        ctx.fillStyle = '#05040cb8'; ctx.beginPath(); ctx.moveTo(x + SZ / 2, y0 + SZ / 2);
+        ctx.arc(x + SZ / 2, y0 + SZ / 2, SZ, -Math.PI / 2, -Math.PI / 2 + TAU * cd); ctx.closePath(); ctx.fill(); ctx.restore();
+      }
+      if (on) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.globalAlpha = .5 + .5 * Math.sin(W.time * 10); rrect(x - 3, y0 - 3, SZ + 6, SZ + 6, 11); ctx.stroke(); ctx.globalAlpha = 1; }
+      const inf = slotInfusion(i);
+      if (inf) { ctx.fillStyle = ELEMENTS[inf.inf].c; ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + SZ - 9, y0 + 2); ctx.lineTo(x + SZ - 2, y0 + 9); ctx.lineTo(x + SZ - 9, y0 + 16); ctx.lineTo(x + SZ - 16, y0 + 9); ctx.closePath(); ctx.stroke(); ctx.fill(); }
+      if (held) { ctx.fillStyle = '#ffffffaa'; ctx.font = `600 9px ${FB}`; ctx.textAlign = 'right'; ctx.fillText('HOLD', x + SZ - 5, y0 + SZ - 5); }
+      if (inside(x, y0, SZ, SZ)) tip = `${spellName(s.el!, s.form!)}${inf ? ` · infused with ${ELEMENTS[inf.inf].name}` : ''} · ${held ? `${FORM_BASE[s.form!].mana} mana/s` : `${Math.round(FORM_BASE[s.form!].mana)} mana`}`;
+    } else { ctx.fillStyle = '#5b5689'; ctx.font = `20px ${FT}`; inkText('+', x + SZ / 2, y0 + SZ / 2); }
+    if (i < 2 && MOUSE[i].complete && MOUSE[i].naturalWidth) { ctx.fillStyle = '#0d0b1c'; rrect(x + 3, y0 + 3, 18, 18, 4); ctx.fill(); ctx.drawImage(MOUSE[i], x + 2, y0 + 2, 20, 20); }
+    else { ctx.font = `700 11px ${FB}`; ctx.fillStyle = '#0d0b1c'; rrect(x + 3, y0 + 3, 16, 16, 4); ctx.fill(); ctx.fillStyle = '#cfc9ef'; inkText(['', '', '3', '4'][i], x + 11, y0 + 11); }
+  });
+  if (tip) {
+    ctx.font = `13px ${FB}`; const w = ctx.measureText(tip).width + 20, tx = x0 + sw - w;
+    ctx.fillStyle = '#0d0b1cf0'; rrect(tx, y0 - 46, w, 26, 6); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1; ctx.stroke();
+    ctx.fillStyle = '#ecebf7'; inkText(tip, tx + w / 2, y0 - 33);
+  }
+  const rightEdge = VW - (sw + 34) * sc;
+
+  // --- experience: a thin line along the bottom, joining health and spells ---
+  ctx.setTransform(1, 0, 0, 1, 0, 0); fit();
+  const ex0 = leftEdge + 10, ex1 = rightEdge - 10, lf = Math.min(1, S.cxp / charNeed(S.lvl));
+  if (ex1 > ex0 + 40) {
+    meter(ex0, VH - 12, ex1 - ex0, 5, lf, '#7d55d8', '#c9a7ff');
+    if (W.mouse.y > VH - 22 && W.mouse.x > ex0 && W.mouse.x < ex1) {
+      const t = `Level ${S.lvl} · ${S.cxp} / ${charNeed(S.lvl)} experience`; ctx.font = `13px ${FB}`;
+      const w = ctx.measureText(t).width + 20, tx = Math.min(ex1 - w, Math.max(ex0, W.mouse.x - w / 2));
+      ctx.fillStyle = '#0d0b1cf0'; rrect(tx, VH - 44, w, 26, 6); ctx.fill(); ctx.fillStyle = '#ecebf7'; inkText(t, tx + w / 2, VH - 31);
+    }
+  }
+
+  // --- top left: menu, upgrade badges, notifications ---
+  anchor(0, 0);
+  ctx.fillStyle = '#0d0b1cd0'; rrect(12, 12, 62, 28, 7); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1.5; ctx.stroke();
+  ctx.fillStyle = '#cfc9ef'; ctx.font = `600 12px ${FB}`; inkText('Menu', 43, 26);
+  button(12, 12, 62, 28, 'pause');
+  let by = 12, bx = 82;
+  const badge = (text: string, act: 'book' | 'char') => {
+    ctx.font = `600 13px ${FB}`;
+    const w = ctx.measureText(text).width + 38, pulse = .55 + .45 * Math.sin(W.time * 4);
+    ctx.fillStyle = '#2a2240ee'; rrect(bx, by, w, 28, 14); ctx.fill();
+    ctx.strokeStyle = `rgba(255,215,106,${pulse})`; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(bx + 14, by + 8); ctx.lineTo(bx + 20, by + 14); ctx.lineTo(bx + 14, by + 20); ctx.lineTo(bx + 8, by + 14); ctx.fill();
+    ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const m = ctx.measureText(text);
+    ctx.fillText(text, bx + 26, by + 14 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    button(bx, by, w, 28, act); by += 34; bx = 12;
+  };
+  const pend = totalPending(), pts = pointsFree();
+  if (pend) {
+    // Name what can be upgraded rather than counting choices: at the start Fire and Ball each have one, which reads as one level-up.
+    const ids = ([...ELS, ...FORM_IDS] as MId[]).filter(id => pending(id) > 0), names = ids.slice(0, 3).map(id => def(id).name).join(', ');
+    badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
+  }
+  if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
+  let ny = Math.max(by, 46) + 4;
   ctx.font = `13px ${FB}`;
   for (const t of toasts) {
     const lines = wrap(t.text, 290).slice(0, 3), h = 12 + lines.length * 16;
@@ -263,122 +384,58 @@ function hud(): void {
     ctx.globalAlpha = 1; ny += h + 6;
   }
 
-  // --- quest card and badges, top right ---
+  // --- top right: zone and up to 3 pinned quests ---
   anchor(VW, 0);
-  const q = QUESTS.find(x => S.quests[x.id]?.state === 'active');
-  let ry = 12;
-  if (q) {
+  ctx.textAlign = 'right'; ctx.fillStyle = '#e8e2ff'; ctx.font = `700 13px ${FT}`; ctx.fillText(z.name, -14, 26);
+  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `12px ${FB}`; ctx.fillText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, -14, 42); }
+  let ry = z.safe ? 36 : 52;
+  for (const id of S.pinned.filter(id => S.quests[id]?.state === 'active').slice(0, 3)) {
+    const q = QUESTS.find(x => x.id === id)!;
     ctx.font = `13px ${FB}`;
-    const lines = wrap(q.desc.split('.')[0] + '.', 236).slice(0, 2), h = 46 + lines.length * 16;
+    const lines = wrap(q.desc.split('.')[0] + '.', 236).slice(0, 2), h = 40 + lines.length * 16;
     frame(-272, ry, 260, h);
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffd76a'; ctx.font = `700 13px ${FT}`; ctx.fillText(q.name, -258, ry + 22);
     ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = `700 13px ${FB}`; ctx.fillText(questProgress(q.id), -24, ry + 22);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#cfc9ef'; ctx.font = `13px ${FB}`; lines.forEach((l, i) => ctx.fillText(l, -258, ry + 42 + i * 16));
+    ctx.textAlign = 'left'; ctx.fillStyle = '#cfc9ef'; ctx.font = `13px ${FB}`; lines.forEach((l, i) => ctx.fillText(l, -258, ry + 40 + i * 16));
     ry += h + 8;
   }
-  const badge = (text: string, act: 'book' | 'char') => {
-    ctx.font = `600 13px ${FB}`;
-    const w = ctx.measureText(text).width + 38, x = -12 - w, pulse = .55 + .45 * Math.sin(W.time * 4);
-    ctx.fillStyle = '#2a2240ee'; rrect(x, ry, w, 26, 13); ctx.fill();
-    ctx.strokeStyle = `rgba(255,215,106,${pulse})`; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(x + 14, ry + 7); ctx.lineTo(x + 20, ry + 13); ctx.lineTo(x + 14, ry + 19); ctx.lineTo(x + 8, ry + 13); ctx.fill();
-    ctx.textAlign = 'left'; ctx.fillText(text, x + 26, ry + 17.5);
-    button(x, ry, w, 26, act); ry += 32;
-  };
-  const pend = totalPending(), pts = pointsFree();
-  if (pend) {
-    // Name what can be upgraded rather than counting choices: at the start Fire and Ball each have one, which reads as one level-up.
-    const ids = ([...ELS, ...FORM_IDS] as MId[]).filter(id => pending(id) > 0), names = ids.slice(0, 3).map(id => def(id).name).join(', ');
-    badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
-  }
-  if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
 
-  // --- boss bar, top centre ---
+  // --- boss bar: bottom centre, in the gap between health and spells, just above the experience line ---
   const boss = W.E.find(e => e.tier === 'boss' && e.hp > 0 && e.aggro);
   if (boss) {
-    // Sits just above the spell bar, where your eyes already are, and clear of the corner panels.
-    anchor(VW / 2, VH);
-    const c = ELEMENTS[boss.def.attacks[0].el].c, by = -172;
-    frame(-220, by, 440, 50, c);
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FT}`; ctx.fillText(boss.name, 0, by + 21);
-    meter(-200, by + 29, 400, 11, boss.hp / boss.max, '#8a1f33', '#ff5d73');
-    ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-200 + k * 100, by + 29); ctx.lineTo(-200 + k * 100, by + 40); ctx.stroke(); }
+    ctx.setTransform(1, 0, 0, 1, 0, 0); fit();
+    const gap = ex1 - ex0, bw = Math.min(400 * sc, gap - 20), bx = (ex0 + ex1) / 2;
+    if (bw > 120) {
+      ax = bx; ay = VH; sc = bw / 400; ctx.translate(ax, ay); ctx.scale(sc, sc);
+      const c = ELEMENTS[boss.def.attacks[0].el].c;
+      frame(-200, -84, 400, 50, c);
+      ctx.fillStyle = '#fff'; ctx.font = `700 14px ${FT}`; inkText(boss.name, 0, -68);
+      meter(-180, -55, 360, 11, boss.hp / boss.max, '#8a1f33', '#ff5d73');
+      ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-180 + k * 90, -55); ctx.lineTo(-180 + k * 90, -44); ctx.stroke(); }
+    }
   }
 
-  // --- zone banner ---
+  // --- zone banner, centre ---
   if (W.banner.t > 0) {
     anchor(VW / 2, 0);
     const t = W.banner.t, a = Math.min(1, (3.2 - t) / .4, t / .8);
     ctx.globalAlpha = Math.max(0, a);
-    ctx.fillStyle = '#e8e2ff'; ctx.textAlign = 'center'; ctx.font = `700 34px ${FT}`; ctx.fillText(W.banner.name, 0, 150);
+    ctx.fillStyle = '#e8e2ff'; ctx.font = `700 34px ${FT}`; inkText(W.banner.name, 0, 170);
     const w = ctx.measureText(W.banner.name).width / 2 + 24;
     const g = ctx.createLinearGradient(0, 0, 160, 0); g.addColorStop(0, '#c9a65a'); g.addColorStop(1, '#c9a65a00');
-    ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 1.5;
-    for (const sgn of [-1, 1]) { ctx.save(); ctx.scale(sgn, 1); ctx.strokeStyle = g; ctx.translate(w, 0); ctx.beginPath(); ctx.moveTo(0, 139); ctx.lineTo(160, 139); ctx.stroke(); ctx.restore(); }
-    ctx.fillStyle = '#c9c2ec'; ctx.font = `italic 15px ${FB}`; ctx.fillText(W.banner.sub, 0, 174);
+    ctx.lineWidth = 1.5;
+    for (const sgn of [-1, 1]) { ctx.save(); ctx.scale(sgn, 1); ctx.strokeStyle = g; ctx.translate(w, 0); ctx.beginPath(); ctx.moveTo(0, 170); ctx.lineTo(160, 170); ctx.stroke(); ctx.restore(); }
+    ctx.fillStyle = '#c9c2ec'; ctx.font = `italic 15px ${FB}`; inkText(W.banner.sub, 0, 200);
     ctx.globalAlpha = 1;
   }
-
-  // --- spell bar and experience, bottom centre ---
-  anchor(VW / 2, VH);
-  const SZ = 58, GAP = 10, x0 = -(4 * SZ + 3 * GAP) / 2, y0 = -100;
-  frame(x0 - 12, y0 - 10, 4 * SZ + 3 * GAP + 24, SZ + 52);
-  let tip = '';
-  S.slots.forEach((s, i) => {
-    const x = x0 + i * (SZ + GAP), ok = s.el && s.form && unlocked(s.el) && unlocked(s.form);
-    const c = ok ? ELEMENTS[s.el!].c : '#3a3666';
-    ctx.fillStyle = ok ? c + '22' : '#0006'; rrect(x, y0, SZ, SZ, 9); ctx.fill();
-    ctx.strokeStyle = c; ctx.lineWidth = ok ? 2 : 1; ctx.stroke();
-    if (ok) {
-      const held = HELD.includes(s.form!), on = held && W.chan[i].on;
-      const cd = held ? 0 : Math.max(0, Math.min(1, W.cds[i] / cooldownOf(s.el!, s.form!)));
-      const low = P.mana < FORM_BASE[s.form!].mana * (held ? .2 : 1);
-      ctx.globalAlpha = low ? .35 : 1;
-      glyph(s.form!, x + SZ / 2, y0 + SZ / 2, 34, c);
-      ctx.globalAlpha = 1;
-      if (cd > 0) {
-        ctx.save(); rrect(x, y0, SZ, SZ, 9); ctx.clip();
-        ctx.fillStyle = '#05040cb8'; ctx.beginPath(); ctx.moveTo(x + SZ / 2, y0 + SZ / 2);
-        ctx.arc(x + SZ / 2, y0 + SZ / 2, SZ, -Math.PI / 2, -Math.PI / 2 + TAU * cd); ctx.closePath(); ctx.fill(); ctx.restore();
-      }
-      if (on) { ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.globalAlpha = .5 + .5 * Math.sin(W.time * 10); rrect(x - 3, y0 - 3, SZ + 6, SZ + 6, 11); ctx.stroke(); ctx.globalAlpha = 1; }
-      const inf = slotInfusion(i);
-      if (inf) { const ic = ELEMENTS[inf.inf].c; ctx.fillStyle = ic; ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; ctx.beginPath(); ctx.moveTo(x + SZ - 9, y0 + 2); ctx.lineTo(x + SZ - 2, y0 + 9); ctx.lineTo(x + SZ - 9, y0 + 16); ctx.lineTo(x + SZ - 16, y0 + 9); ctx.closePath(); ctx.stroke(); ctx.fill(); }
-      if (held) { ctx.fillStyle = '#ffffffaa'; ctx.font = `600 9px ${FB}`; ctx.textAlign = 'right'; ctx.fillText('HOLD', x + SZ - 5, y0 + SZ - 5); }
-      if (W.mouse.x >= ax + x * sc && W.mouse.x <= ax + (x + SZ) * sc && W.mouse.y >= ay + y0 * sc && W.mouse.y <= ay + (y0 + SZ) * sc)
-        tip = `${spellName(s.el!, s.form!)}${inf ? ` · infused with ${ELEMENTS[inf.inf].name}` : ''} · ${held ? `${FORM_BASE[s.form!].mana} mana/s` : `${Math.round(FORM_BASE[s.form!].mana)} mana`}`;
-    } else { ctx.fillStyle = '#5b5689'; ctx.font = `20px ${FT}`; ctx.textAlign = 'center'; ctx.fillText('+', x + SZ / 2, y0 + SZ / 2 + 7); }
-    // key label
-    if (i < 2 && MOUSE[i].complete && MOUSE[i].naturalWidth) { ctx.fillStyle = '#0d0b1c'; rrect(x + 3, y0 + 3, 18, 18, 4); ctx.fill(); ctx.drawImage(MOUSE[i], x + 2, y0 + 2, 20, 20); }
-    else {
-      const key = ['LMB', 'RMB', '3', '4'][i];
-      ctx.font = `700 11px ${FB}`; const kw = ctx.measureText(key).width + 8;
-      ctx.fillStyle = '#0d0b1c'; rrect(x + 3, y0 + 3, kw, 15, 4); ctx.fill(); ctx.fillStyle = '#cfc9ef'; ctx.textAlign = 'left'; ctx.fillText(key, x + 7, y0 + 14.5);
-    }
-  });
-  // experience
-  const bw = 4 * SZ + 3 * GAP;
-  meter(x0, y0 + SZ + 12, bw, 6, lf, '#7d55d8', '#c9a7ff');
-  ctx.fillStyle = '#a29dc8'; ctx.font = `11px ${FB}`; ctx.textAlign = 'center'; ctx.fillText(`Level ${S.lvl} · ${S.cxp} / ${charNeed(S.lvl)} experience`, 0, y0 + SZ + 32);
-  if (tip) {
-    ctx.font = `13px ${FB}`; const w = ctx.measureText(tip).width + 20;
-    const ty = boss ? y0 - 112 : y0 - 40;
-    ctx.fillStyle = '#0d0b1cf0'; rrect(-w / 2, ty, w, 26, 6); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1; ctx.stroke();
-    ctx.fillStyle = '#ecebf7'; ctx.fillText(tip, 0, ty + 18);
-  }
-  // menu button, bottom right
-  anchor(VW, VH);
-  ctx.fillStyle = '#0d0b1cd0'; rrect(-74, -40, 62, 28, 7); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1.5; ctx.stroke();
-  ctx.fillStyle = '#cfc9ef'; ctx.font = `600 12px ${FB}`; ctx.textAlign = 'center'; ctx.fillText('Menu', -43, -21.5);
-  button(-74, -40, 62, 28, 'pause');
 
   // --- death ---
   ctx.setTransform(1, 0, 0, 1, 0, 0); fit();
   if (W.mode === 'dead') {
     const g = ctx.createRadialGradient(VW / 2, VH / 2, 80, VW / 2, VH / 2, 620); g.addColorStop(0, '#12060ccc'); g.addColorStop(1, '#3a0712f0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
-    ctx.fillStyle = '#ffd9df'; ctx.textAlign = 'center'; ctx.font = `700 44px ${FT}`; ctx.fillText('You fall', VW / 2, VH / 2 - 10);
-    ctx.fillStyle = '#d8b9c2'; ctx.font = `italic 17px ${FB}`; ctx.fillText('Everything you learned stays with you.', VW / 2, VH / 2 + 24);
-    meter(VW / 2 - 100, VH / 2 + 50, 200, 4, 1 - W.deadT / 2.2, '#8a1f33', '#ff8fa0');
+    ctx.fillStyle = '#ffd9df'; ctx.font = `700 44px ${FT}`; inkText('You fall', VW / 2, VH / 2 - 22);
+    ctx.fillStyle = '#d8b9c2'; ctx.font = `italic 17px ${FB}`; inkText('Everything you learned stays with you.', VW / 2, VH / 2 + 20);
+    meter(VW / 2 - 100, VH / 2 + 46, 200, 4, 1 - W.deadT / 2.2, '#8a1f33', '#ff8fa0');
   }
 }

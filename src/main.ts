@@ -80,5 +80,4 @@ addEventListener('keyup', e => { W.keys[e.key.toLowerCase()] = false; });
 for (const f of ['700 12px Cinzel', '400 12px "Alegreya Sans"', '700 12px "Alegreya Sans"', 'italic 400 12px "Alegreya Sans"']) document.fonts?.load(f).catch(() => {});
 initSlots();
 openTitle();
-document.getElementById('menu')!.addEventListener('click', () => { if (W.mode === 'play') openPause(); });
 requestAnimationFrame(loop);

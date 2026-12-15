@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.22</p></div>`;
+    </div><p class="ver">v0.23</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -127,6 +127,8 @@ function optionsView(): string {
   return `${optionsFrom === 'title' ? `<div class="motes" aria-hidden="true">${MOTES}</div>` : ''}<div class="panel narrow"><h2>Options</h2>
     ${tog('dmgNumbers', 'Damage numbers', 'Show the numbers that pop up when something is hit.')}
     ${tog('shake', 'Screen shake', 'Shake the view a little when you are hit hard.')}
+    <div class="seg"><span><b>Health and mana</b><small>An orb with a mana arc, or two bars.</small></span>
+      <div>${(['orb', 'bars'] as const).map(h => `<button data-health="${h}" aria-pressed="${settings.health === h}">${h === 'orb' ? 'Orb' : 'Bars'}</button>`).join('')}</div></div>
     <div class="seg"><span><b>Interface size</b><small>Size of the health, spells and quest panels.</small></span>
       <div>${(['small', 'normal', 'large'] as const).map(h => `<button data-hud="${h}" aria-pressed="${settings.hud === h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div></div>
     <h3>Controls</h3><dl class="keys">${CONTROLS.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>
@@ -313,7 +315,10 @@ function charView(): string {
 function journalView(): string {
   const t = (id: typeof jtab, label: string) => `<button data-jt="${id}" aria-pressed="${jtab === id}">${label}</button>`;
   let body = '';
-  if (jtab === 'quests') body = `<ul class="jl">${QUESTS.filter(q => S.quests[q.id]).map(q => `<li class="${S.quests[q.id].state}"><b>${q.name}</b> <i>${S.quests[q.id].state === 'done' ? 'complete' : questProgress(q.id)}</i><br><span>${q.desc}</span></li>`).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
+  if (jtab === 'quests') body = `<p class="mut">Pin up to 3 active quests to follow them on screen (${S.pinned.filter(id => S.quests[id]?.state === 'active').length}/3 pinned).</p><ul class="jl">${QUESTS.filter(q => S.quests[q.id]).map(q => {
+    const active = S.quests[q.id].state === 'active', pin = S.pinned.includes(q.id), full = S.pinned.filter(id => S.quests[id]?.state === 'active').length >= 3;
+    return `<li class="${S.quests[q.id].state}">${active ? `<button class="chip pin" data-pin="${q.id}" aria-pressed="${pin}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Pinned' : 'Pin'}</button>` : ''}<b>${q.name}</b> <i>${active ? questProgress(q.id) : 'complete'}</i><br><span>${q.desc}</span></li>`;
+  }).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
   else if (jtab === 'combos') body = `<p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul class="jl">${COMBOS.map(c => S.found[c.id]
     ? `<li><b style="color:${c.c}">${c.name}</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i><br><span>${c.desc}</span></li>`
     : `<li class="mut"><b>Undiscovered</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i></li>`).join('')}</ul>`;
@@ -324,12 +329,23 @@ function journalView(): string {
 }
 
 // ---------- dialogue ----------
+const meas = document.createElement('canvas').getContext('2d')!;
+/** How far to move a letter so its visible ink, not its character box, sits in the middle of its frame. */
+function inkOffset(t: string, font: string): [number, number] {
+  meas.font = font;
+  const m = meas.measureText(t);
+  // A centred line box puts the middle of the box halfway between ascent and descent of the font;
+  // the ink's middle is halfway between its own top and bottom. The difference is the shift.
+  const boxMid = (m.fontBoundingBoxAscent - m.fontBoundingBoxDescent) / 2, inkMid = (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  const dx = (m.actualBoundingBoxLeft - m.actualBoundingBoxRight) / 2 + m.width / 2;
+  return [Math.round(dx * 10) / 10, Math.round((inkMid - boxMid) * 10) / 10];
+}
 let dialogFns: (() => void)[] = [];
 function talkView(): string {
   const dlg = talk(talkTo, closeMenu, render);
   const npc = ZONES[S.zone]?.npcs.find(n => n.id === talkTo);
   dialogFns = dlg.options.map(o => o.fn);
-  return `<div class="talk"><div class="por" style="--c:${npc?.c || '#b9a8ff'}">${dlg.name[0]}</div>
+  return `<div class="talk"><div class="por" style="--c:${npc?.c || '#b9a8ff'}"><span style="display:inline-block;transform:translate(${inkOffset(dlg.name[0], '700 40px Cinzel').join('px,')}px)">${dlg.name[0]}</span></div>
     <div class="tbox"><div class="plate"><b>${dlg.name}</b>${npc && !dlg.name.toLowerCase().includes(npc.role.toLowerCase()) ? `<small>${npc.role}</small>` : ''}</div>
     <p>${dlg.text}</p><div class="opts">${dlg.options.map((o, i) => `<button class="btn" data-dlg="${i}"><kbd>${i + 1}</kbd> ${o.label}</button>`).join('')}</div></div></div>`;
 }
@@ -365,6 +381,8 @@ ov.addEventListener('click', ev => {
   if (ds.del) { deleteSlot(+ds.del); confirm = null; render(); return; }
   if (ds.tog) { const k = ds.tog as 'dmgNumbers' | 'shake'; settings[k] = !settings[k]; saveSettings(); render(); return; }
   if (ds.hud) { settings.hud = ds.hud as typeof settings.hud; saveSettings(); render(); return; }
+  if (ds.health) { settings.health = ds.health as typeof settings.health; saveSettings(); render(); return; }
+  if (ds.pin) { const id = ds.pin; S.pinned = S.pinned.includes(id) ? S.pinned.filter(x => x !== id) : S.pinned.length < 3 ? [...S.pinned, id] : S.pinned; save(); render(); return; }
   if ('quit' in ds) { save(); openTitle(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
