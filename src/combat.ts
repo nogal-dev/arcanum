@@ -15,6 +15,7 @@ function takenMult(t: Ent, byPlayer: boolean): number {
   if (t.st.lightning > 0) m *= 1 + (byPlayer && M('lightning', 'Conduit') ? .5 : .25);
   if (t.st.steel > 0) m *= 1 + (byPlayer && M('steel', 'Sunder') ? .3 : .1);
   if (byPlayer && t.st.water > 0 && M('water', 'Conductive')) m *= 1.15;
+  if (byPlayer && t.st.earth > 0 && M('earth', 'Mountain')) m *= 1.25;
   return m;
 }
 
@@ -43,6 +44,7 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   let f = 1;
   if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
   if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
+  if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
   return f;
 }
 
@@ -59,7 +61,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
   if (el === 'fire') {
     if (pm('fire', 'Kindling')) dur *= 1.5;
     const maxStacks = pm('fire', 'Stoke') ? 3 : 1;
-    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str);
+    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str * (pm('fire', 'Inferno') ? 1.6 : 1));
     t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + 1);
   } else if (el === 'earth') {
     push(t, fromX, fromY, 140 * str * (pm('earth', 'Heavy') ? 1.5 : 1));
@@ -70,6 +72,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     }
   } else if (el === 'wind') {
     push(t, fromX, fromY, 110 * str * (pm('wind', 'Gust') ? 1.6 : 1));
+    if (pm('wind', 'Updraft')) t.stun = Math.max(t.stun, .4);
   } else if (el === 'water') {
     if (pm('water', 'Drench')) dur *= 2;
   } else if (el === 'frost') {
@@ -117,9 +120,15 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (el === 'fire' && e.st.fire > 0 && M('fire', 'Searing')) d *= 1.2;
   if (el === 'steel' && e.hp >= e.max && M('steel', 'Honed')) d *= 1.2;
   if (el === 'earth' && e.st.frost > 0 && M('frost', 'Brittle')) d *= 1.25;
-  const crit = Math.random() < mods.crit;
+  if (el === 'earth' && (e.stun > 0 || e.frozen > 0) && M('earth', 'Crush')) d *= 1.4;
+  if (el === 'earth' && M('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
+  if (el === 'water' && e.st.water > 0 && M('water', 'Pressure')) d *= 1.3;
+  let critChance = mods.crit;
+  if (el === 'fire' && e.st.fire > 0 && M('fire', 'Cauterize')) critChance += .25;
+  if (el === 'wind' && M('wind', 'Shear')) critChance += .2;
+  const crit = Math.random() < critChance;
   if (crit) d *= 1.5;
-  const wasStaggered = e.st.earth > 0;
+  const wasStaggered = e.st.earth > 0, wasBurning = e.st.fire > 0;
   const done = deal(e, d, crit ? '#fff' : ELEMENTS[el].c, true);
   gain(el, .25); if (opts.form) gain(opts.form, .25);
 
@@ -140,6 +149,11 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (opts.noProc) return;
 
   // Milestones that trigger on hit.
+  if (el === 'earth' && wasStaggered && M('earth', 'Quake')) { ring(e.x, e.y, 70, ELEMENTS.earth.c, .3); for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, done * .3, ELEMENTS.earth.c, true); }
+  if (el === 'fire' && wasBurning && M('fire', 'Backdraft') && ++W.counters.backdraft % 5 === 0) explode(e);
+  if (el === 'water' && M('water', 'Splash')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.water = Math.max(o.st.water, 3);
+  if (el === 'water' && M('water', 'Current')) { const dx = W.P.x - e.x, dy = W.P.y - e.y, dd = Math.hypot(dx, dy) || 1; e.kx += dx / dd * 180; e.ky += dy / dd * 180; }
+  if (el === 'water' && M('water', 'Geyser') && ++W.counters.geyser % 7 === 0) { ring(e.x, e.y, 40, ELEMENTS.water.c, .4); line(e.x, e.y + 20, e.x, e.y - 60, ELEMENTS.water.c, 10, .35); deal(e, base * 1.5 * (1 + mods.dmg), ELEMENTS.water.c, true); }
   if (el === 'earth' && wasStaggered && M('earth', 'Aftershock')) after(.5, () => { if (e.hp > 0) { ring(e.x, e.y, 26, ELEMENTS.earth.c); deal(e, done * .4, ELEMENTS.earth.c, true); } });
   if (el === 'steel' && M('steel', 'Shrapnel')) { const o = nearestEnemy(e.x, e.y, 90, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.steel.c, 2); hitEnemy(o, base * .3, 'steel', mods, { noProc: true }); } }
   if (el === 'lightning' && M('lightning', 'Spark')) { const o = nearestEnemy(e.x, e.y, 100, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); hitEnemy(o, base * .3, 'lightning', mods, { noProc: true }); } }
@@ -185,11 +199,12 @@ export function enemyDied(e: Enemy): void {
   if (e.tier === 'boss') W.bossDown[e.def.id] = true;
   const near = (r: number) => enemiesNear(e.x, e.y, r).filter(o => o !== e);
   const ref = Math.max(10, e.max * .08);
-  if (e.st.fire > 0 && M('fire', 'Combustion')) { ring(e.x, e.y, 70, ELEMENTS.fire.c, .4); for (const o of near(70)) deal(o, e.burnDps * 4 + ref, ELEMENTS.fire.c, true); }
+  if (e.st.fire > 0 && M('fire', 'Combustion')) explode(e);
   if (e.st.earth > 0 && M('earth', 'Fault line')) {
     const o = nearestEnemy(e.x, e.y, 260, [e]);
     if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.earth.c, 8, .4); for (const t of W.E) if (t !== e && t.hp > 0 && pointNearLine(t, e, o)) deal(t, ref * 2, ELEMENTS.earth.c, true); }
   }
+  if (e.st.water > 0 && M('water', 'Healing tide')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .03);
   if (e.st.water > 0 && M('water', 'Riptide')) { ring(e.x, e.y, 90, ELEMENTS.water.c); for (const o of near(90)) o.st.water = Math.max(o.st.water, 4); }
   if (e.st.plant > 0 && M('plant', 'Spores')) { ring(e.x, e.y, 90, ELEMENTS.plant.c); for (const o of near(90)) o.st.plant = Math.max(o.st.plant, 1.5); }
   if (e.st.plant > 0 && M('plant', 'Grove')) W.SU.push({ kind: 'sapling', x: e.x, y: e.y, t: 8, el: 'plant', dmg: ref, cd: 0 });
@@ -198,6 +213,12 @@ export function enemyDied(e: Enemy): void {
     const a = i * Math.PI / 2 + Math.PI / 4;
     W.PR.push({ team: 'player', x: e.x, y: e.y, vx: Math.cos(a) * 420, vy: Math.sin(a) * 420, life: .7, el: 'steel', form: 'ball', dmg: ref * 1.5, r: 5, pierce: 1, hit: [e], child: true, bounce: 0, homing: false, mods: null, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 0 });
   }
+}
+/** A burning enemy bursts, burning damage around it. */
+function explode(e: Enemy): void {
+  const ref = Math.max(10, e.max * .08);
+  ring(e.x, e.y, 70, ELEMENTS.fire.c, .4); txt(e.x, e.y - 30, 'Combustion', ELEMENTS.fire.c, true);
+  for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, e.burnDps * 4 + ref, ELEMENTS.fire.c, true);
 }
 function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
   const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
@@ -208,10 +229,16 @@ function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
 // ---------- per-frame status upkeep ----------
 let wildT = 0, stormT = 0;
 export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): void {
-  if (t.st.fire > 0) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) : 1);
+  const burning = t.st.fire > 0;
+  if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) * (byPlayerMilestones && M('fire', 'Flashpoint') ? 1.5 : 1) : 1);
   if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;
   if (t.frozen > 0 && byPlayerMilestones && M('frost', 'Frostbite')) t.hp -= Math.max(4, t.max * .03) * dt;
   for (const k in t.st) { const el = k as El; t.st[el] = Math.max(0, t.st[el] - dt); }
+  if (burning && t.st.fire <= 0 && t.team === 'enemy' && t.hp > 0 && byPlayerMilestones && M('fire', 'Embers')) {
+    // Burning that runs out jumps to two nearby enemies.
+    W.E.filter(o => o !== t && o.hp > 0 && o.st.fire <= 0 && Math.hypot(o.x - t.x, o.y - t.y) < 120).slice(0, 2)
+      .forEach(o => { line(t.x, t.y, o.x, o.y, ELEMENTS.fire.c, 2); o.st.fire = 3; o.burnDps = t.burnDps; o.burnStacks = 1; });
+  }
   if (t.st.fire <= 0) t.burnStacks = 0;
   t.stun = Math.max(0, t.stun - dt); t.frozen = Math.max(0, t.frozen - dt); t.web = Math.max(0, t.web - dt);
 }

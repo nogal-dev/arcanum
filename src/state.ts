@@ -16,7 +16,7 @@ function fresh(): Save {
     xp: Object.fromEntries(ALL_IDS.map(id => [id, 0])) as Record<MId, number>,
     picks: {}, off: [], lvl: 1, cxp: 0, nodes: [],
     slots: [{ el: null, form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }],
-    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [],
+    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0,
   };
 }
 function load(): Save {
@@ -27,7 +27,21 @@ function load(): Save {
   return fresh();
 }
 export const S: Save = load();
-export function save(): void { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+export function save(): void { S.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+
+// ---------- away bonus ----------
+/** Every 6 minutes away gives 1 minute of doubled mastery and experience while you play, up to 30 minutes. */
+export const RESTED_CAP = 30 * 60;
+export function applyAway(): void {
+  if (!S.lastSeen) return;
+  const away = (Date.now() - S.lastSeen) / 1000;
+  if (away < 10 * 60) return;
+  const before = S.rested;
+  S.rested = Math.min(RESTED_CAP, S.rested + away / 6);
+  const got = Math.round((S.rested - before) / 60);
+  if (got > 0) toast(`You return rested: double mastery and experience for ${Math.round(S.rested / 60)} minutes of adventuring.`, '#9fe6b8');
+}
+export const restedMult = (): number => S.rested > 0 ? 2 : 1;
 export function wipe(): void { Object.assign(S, fresh()); save(); }
 
 // ---------- mastery levels ----------
@@ -148,7 +162,7 @@ export const pointsFree = (): number => (S.lvl - 1) - S.nodes.length;
 export const maxHp = (): number => Math.round((100 + 12 * (S.lvl - 1) + charStat('hp')) * (1 + charStat('hpPct')));
 export const maxMana = (): number => 60 + 4 * (S.lvl - 1) + charStat('mana');
 export function gainCharXp(n: number): void {
-  S.cxp += Math.round(n * (1 + charStat('xp')));
+  S.cxp += Math.round(n * (1 + charStat('xp')) * restedMult());
   while (S.cxp >= charNeed(S.lvl)) {
     S.cxp -= charNeed(S.lvl); S.lvl++;
     toast(`Level ${S.lvl}. You have a point to spend in the character tree (C).`, '#ffd76a');
@@ -164,7 +178,7 @@ export function gain(id: MId, amount: number, spill = true): void {
   const before = levelOf(id), wasOpen = unlocked(id);
   const synth = def(id).kind === 'derived' && landmark('synth') ? .25 : 0;
   const insightBefore = insightLevel();
-  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth));
+  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth) * restedMult());
   if (spill) for (const n of NEIGH[id]) gain(n, amount * SPILL, false);
   const after = levelOf(id), d = def(id);
   if (after > before) {

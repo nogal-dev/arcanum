@@ -101,6 +101,10 @@ export interface Save {
   found: Record<string, boolean>;
   /** Elements and forms you have seen in battle, which reveals them in the spellbook. */
   seen: string[];
+  /** Seconds of doubled mastery and experience left, built up while away. */
+  rested: number;
+  /** When the game was last saved (ms since epoch). */
+  lastSeen: number;
   lessons: string[];
   kills: number;
 }

@@ -172,6 +172,7 @@ function hud(): void {
   bar(12, 30, 220, 12, P.mana / P.maxMana, '#5a7dff', `${Math.floor(P.mana)} / ${P.maxMana} mana`);
   ctx.fillStyle = '#ecebf7'; ctx.font = 'bold 14px Georgia'; ctx.textAlign = 'left';
   ctx.fillText(`${z.name}${z.safe ? '' : `  ·  level ${z.lvl[0]}–${z.lvl[1]}`}`, 12, 62);
+  if (S.rested > 0) { const m = Math.floor(S.rested / 60), s = Math.floor(S.rested % 60); ctx.fillStyle = '#9fe6b8'; ctx.font = '13px Georgia'; ctx.fillText(`Rested: double mastery and experience · ${m}:${String(s).padStart(2, '0')}${z.safe ? ' (paused in the village)' : ''}`, 12, 82); }
 
   // quest tracker
   const q = QUESTS.find(x => S.quests[x.id]?.state === 'active');

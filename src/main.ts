@@ -1,4 +1,4 @@
-import { S, save, toasts } from './state';
+import { S, save, toasts, applyAway } from './state';
 import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
@@ -56,6 +56,6 @@ addEventListener('keyup', e => { W.keys[e.key.toLowerCase()] = false; });
 
 // Start: new players choose an element; returning players continue where they were.
 if (!S.started) { W.mode = 'start'; openStart(); }
-else { resetPlayer(); enterZone(S.zone, S.px, S.py); W.mode = 'play'; }
+else { applyAway(); resetPlayer(); enterZone(S.zone, S.px, S.py); W.mode = 'play'; }
 document.getElementById('menu')!.addEventListener('click', () => { if (W.mode === 'play') openBook(); });
 requestAnimationFrame(loop);

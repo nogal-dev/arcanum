@@ -3,26 +3,38 @@ import type { El, Form, MId, ElementDef, FormDef, ComboDef, Stat, Mile } from '.
 // Element tree: base elements on the compass points, derived ones between their parents.
 export const ELEMENTS: Record<El, ElementDef> = {
   fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', desc: 'Sets enemies burning for damage over time.', miles: [
-    [3, 'Kindling', 'Burning lasts 50% longer.'], [6, 'Stoke', 'Burning stacks up to three times.'], [10, 'Combustion', 'Burning enemies explode when they die.'],
-    [15, 'Wildfire', 'Burning spreads to a nearby enemy every 2 seconds.'], [20, 'Searing', 'Burning enemies take 20% more fire damage.']] },
+    [3, 'Kindling', 'Burning lasts 50% longer.', 'Flashpoint', 'Burning deals its damage 50% faster.', 'Burning lasts 50% longer and burns 50% faster.'],
+    [6, 'Stoke', 'Burning stacks up to three times.', 'Inferno', 'Burning is 60% stronger.', 'Burning stacks up to three times, and each stack is 60% stronger.'],
+    [10, 'Combustion', 'Burning enemies explode when they die.', 'Backdraft', 'Every fifth fire hit on a burning enemy makes it explode.', 'Burning enemies explode when they die, and every fifth fire hit on one explodes it too.'],
+    [15, 'Wildfire', 'Burning spreads to a nearby enemy every 2 seconds.', 'Embers', 'When burning ends, it jumps to two nearby enemies.', 'Burning spreads every 2 seconds, and jumps to two enemies when it ends.'],
+    [20, 'Searing', 'Burning enemies take 20% more fire damage.', 'Cauterize', 'Fire hits on burning enemies have +25% critical chance.', 'Burning enemies take 20% more fire damage, and fire crits on them 25% more often.']] },
   steel: { id: 'steel', name: 'Steel', c: '#a9bccf', kind: 'derived', parents: ['fire', 'earth'], ang: -45, status: 'Sundered', desc: 'Earth forged in fire. Sundered enemies take 10% more damage from every hit.', miles: [
     [3, 'Honed', 'Steel hits deal 20% more damage to enemies at full health.'], [6, 'Shrapnel', 'Steel hits also strike a nearby enemy for 30%.'], [10, 'Sunder', 'Sundered enemies take 30% more damage instead of 10%.'],
     [15, 'Magnetic', 'Steel projectiles curve toward enemies.'], [20, 'Bladestorm', 'A sundered enemy that dies bursts into four blades.']] },
   earth: { id: 'earth', name: 'Earth', c: '#c99a66', kind: 'base', ang: 0, status: 'Staggered', desc: 'Hits 30% harder and knocks enemies back.', miles: [
-    [3, 'Heavy', 'Knockback is 50% stronger.'], [6, 'Aftershock', 'Hitting a staggered enemy hits it again half a second later for 40%.'], [10, 'Tremor', 'Earth hits stun for half a second.'],
-    [15, 'Fault line', 'A staggered enemy that dies cracks the ground toward the next one.'], [20, 'Petrify', 'Enemies staggered three times in five seconds turn to stone for 2 seconds.']] },
+    [3, 'Heavy', 'Knockback is 50% stronger.', 'Anchor', 'Staggered enemies are slowed by 40%.', 'Knockback is 50% stronger, and staggered enemies are slowed by 40%.'],
+    [6, 'Aftershock', 'Hitting a staggered enemy hits it again half a second later for 40%.', 'Quake', 'Hitting a staggered enemy shakes the ground around it for 30%.', 'Hitting a staggered enemy shakes the ground around it, then hits it again half a second later.'],
+    [10, 'Tremor', 'Earth hits stun for half a second.', 'Crush', 'Earth deals 40% more damage to stunned and frozen enemies.', 'Earth hits stun, and earth deals 40% more to stunned and frozen enemies.'],
+    [15, 'Fault line', 'A staggered enemy that dies cracks the ground toward the next one.', 'Boulder', 'Every fourth earth hit deals triple damage.', 'Staggered enemies crack the ground when they die, and every fourth earth hit deals triple damage.'],
+    [20, 'Petrify', 'Enemies staggered three times in five seconds turn to stone for 2 seconds.', 'Mountain', 'Staggered enemies take 25% more damage from everything.', 'Staggered enemies take 25% more damage, and three staggers in five seconds turn them to stone.']] },
   plant: { id: 'plant', name: 'Plant', c: '#6cc96a', kind: 'derived', parents: ['earth', 'water'], ang: 45, status: 'Rooted', desc: 'Roots enemies in place.', miles: [
     [3, 'Thorns', 'Rooted enemies take damage over time.'], [6, 'Overgrowth', 'Roots last 50% longer.'], [10, 'Sap', 'Hitting a rooted enemy heals you a little.'],
     [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.'], [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.']] },
   water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', desc: 'Soaks enemies, which other magic builds on.', miles: [
-    [3, 'Drench', 'Soaked lasts twice as long.'], [6, 'Undertow', 'Soaked enemies move 25% slower.'], [10, 'Conductive', 'Soaked enemies take 15% more damage from every element.'],
-    [15, 'Tidal', 'Every fifth water hit releases a wave around the target.'], [20, 'Riptide', 'A soaked enemy that dies soaks everyone nearby.']] },
+    [3, 'Drench', 'Soaked lasts twice as long.', 'Splash', 'Water hits also soak enemies next to the target.', 'Soaked lasts twice as long, and water hits soak enemies next to the target.'],
+    [6, 'Undertow', 'Soaked enemies move 25% slower.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies move 25% slower, and water hits pull them toward you.'],
+    [10, 'Conductive', 'Soaked enemies take 15% more damage from every element.', 'Pressure', 'Water deals 30% more damage to soaked enemies.', 'Soaked enemies take 15% more from everything and 30% more from water.'],
+    [15, 'Tidal', 'Every fifth water hit releases a wave around the target.', 'Geyser', 'Every seventh water hit erupts under the target for 150%.', 'Every fifth water hit releases a wave, and every seventh erupts as a geyser.'],
+    [20, 'Riptide', 'A soaked enemy that dies soaks everyone nearby.', 'Healing tide', 'Defeating a soaked enemy heals you for 3% of your health.', 'Soaked enemies soak everyone nearby when they die, and heal you for 3%.']] },
   frost: { id: 'frost', name: 'Frost', c: '#8fdcff', kind: 'derived', parents: ['water', 'wind'], ang: 135, status: 'Chilled', desc: 'Chills enemies, slowing them by 25%.', miles: [
     [3, 'Chill', 'Chilled enemies are slowed by 40% instead.'], [6, 'Brittle', 'Chilled enemies take 25% more earth damage.'], [10, 'Deep freeze', 'Chilling an enemy three times freezes it solid.'],
     [15, 'Frostbite', 'Frozen enemies take damage over time.'], [20, 'Glacial', 'A frozen enemy that dies shatters into icy shards.']] },
   wind: { id: 'wind', name: 'Wind', c: '#dfe9ee', kind: 'base', ang: 180, status: 'Swept', desc: 'Pushes enemies away from you.', miles: [
-    [3, 'Gust', 'Wind pushes 60% harder.'], [6, 'Tailwind', 'Casting wind gives you 20% movement speed for 2 seconds.'], [10, 'Vortex', 'Wind hits pull nearby enemies toward the impact.'],
-    [15, 'Razor', 'Wind projectiles pierce one more enemy.'], [20, 'Cyclone', 'Every tenth wind cast leaves a tornado.']] },
+    [3, 'Gust', 'Wind pushes 60% harder.', 'Gale', 'Wind spells fly and spread 25% faster.', 'Wind pushes 60% harder, and wind spells are 25% faster.'],
+    [6, 'Tailwind', 'Casting wind gives you 20% movement speed for 2 seconds.', 'Draft', 'Each wind cast speeds up your other spells\' cooldowns by a fifth of a second.', 'Wind casts make you faster and speed up your other cooldowns.'],
+    [10, 'Vortex', 'Wind hits pull nearby enemies toward the impact.', 'Updraft', 'Swept enemies are lifted off their feet, stunned for 0.4 seconds.', 'Wind pulls enemies together and lifts them off their feet.'],
+    [15, 'Razor', 'Wind projectiles pierce one more enemy.', 'Shear', 'Wind hits have +20% critical chance.', 'Wind projectiles pierce one more enemy, and wind crits 20% more often.'],
+    [20, 'Cyclone', 'Every tenth wind cast leaves a tornado.', 'Tempest', 'Every tenth wind cast releases a gale that hurls everything around you away for 200%.', 'Every tenth wind cast leaves a tornado and releases a gale.']] },
   lightning: { id: 'lightning', name: 'Lightning', c: '#ffe45c', kind: 'derived', parents: ['wind', 'fire'], ang: -135, status: 'Shocked', desc: 'Shocked enemies take 25% more damage.', miles: [
     [3, 'Spark', 'Lightning hits jump to a nearby enemy for 30%.'], [6, 'Charged', 'Shock lasts 50% longer.'], [10, 'Conduit', 'Shocked enemies take 50% more damage instead of 25%.'],
     [15, 'Thunderclap', 'Every fifth lightning hit calls a bolt down from the sky.'], [20, 'Storm', 'Shocked enemies near each other zap one another.']] },
@@ -42,14 +54,20 @@ export const FORMS: Record<Form, FormDef> = {
     [3, 'Arc', 'Jumps to one more enemy.'], [8, 'Fork', 'The first jump splits in two.'], [14, 'Return', 'The chain comes back to its first target.'],
     [21, 'Overcharge', 'Each jump hits harder instead of weaker.'], [30, 'Web', 'Chained enemies share 20% of the damage any of them takes.']] },
   lance: { id: 'lance', name: 'Lance', kind: 'base', ang: 30, desc: 'A line toward your aim that pierces everything in its path.', miles: [
-    [3, 'Reach', 'Lances are 30% longer.'], [8, 'Impale', 'The first enemy hit is pinned for a moment.'], [14, 'Twin', 'Fires two parallel lances.'],
-    [21, 'Linger', 'The line hits again after a second.'], [30, 'Sweep', 'Three lances sweep across an arc.']] },
+    [3, 'Reach', 'Lances are 30% longer.', 'Thrust', 'The first enemy hit takes 25% more damage.', 'Lances are 30% longer, and the first enemy hit takes 25% more.'],
+    [8, 'Impale', 'The first enemy hit is pinned for a moment.', 'Skewer', 'Each enemy pierced makes the lance 15% stronger for the next.', 'The first enemy is pinned, and each enemy pierced strengthens the lance.'],
+    [14, 'Twin', 'Fires two parallel lances at 75% damage.', 'Triple', 'Fires three parallel lances at 55% damage.', 'Fires three parallel lances at 75% damage.'],
+    [21, 'Linger', 'The line hits again after a second, at half damage.', 'Recall', 'The lance snaps back along its line, hitting again at 70%.', 'The lance snaps back for 70%, then the line hits again after a second.'],
+    [30, 'Sweep', 'Three lances sweep across an arc.', 'Seeker', 'Two extra lances fly at the nearest other enemies.', 'Three lances sweep across an arc, and two more seek out other enemies.']] },
   wave: { id: 'wave', name: 'Wave', kind: 'derived', parents: ['lance', 'nova'], ang: 90, desc: 'A wide arc that rolls forward from you.', miles: [
     [3, 'Broad', 'Waves are 30% wider.'], [8, 'Momentum', 'Waves carry enemies along with them.'], [14, 'Double', 'A second wave follows the first.'],
     [21, 'Crash', 'Waves burst when they reach the end of their path.'], [30, 'Tsunami', 'Waves grow larger the farther they travel.']] },
   nova: { id: 'nova', name: 'Nova', kind: 'base', ang: 150, desc: 'A ring that hits everything around you.', miles: [
-    [3, 'Wide', 'Radius is 25% larger.'], [8, 'Echo', 'A second, weaker nova follows half a second later.'], [14, 'Implode', 'Pulls enemies inward before it hits.'],
-    [21, 'Ripple', 'Radius is 40% larger again.'], [30, 'Pulse', 'A weak nova pulses around you every 3 seconds on its own.']] },
+    [3, 'Wide', 'Radius is 25% larger.', 'Dense', 'Nova deals 25% more damage.', 'Radius is 25% larger and nova deals 25% more damage.'],
+    [8, 'Echo', 'A second, weaker nova follows half a second later.', 'Recoil', 'Nova throws enemies away from you.', 'Nova throws enemies back, and a second nova follows.'],
+    [14, 'Implode', 'Pulls enemies inward before it hits.', 'Shockwave', 'Nova stuns enemies for 0.4 seconds.', 'Nova pulls enemies in, then stuns them.'],
+    [21, 'Ripple', 'Radius is 40% larger again.', 'Edge', 'Enemies near the edge of the nova take 50% more damage.', 'Radius is 40% larger, and the edge hits 50% harder.'],
+    [30, 'Pulse', 'A weak nova pulses around you every 3 seconds on its own.', 'Supernova', 'Every fourth nova is twice as large and twice as strong.', 'Novas pulse on their own, and every fourth one is a supernova.']] },
   rune: { id: 'rune', name: 'Rune', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
     [3, 'Quick', 'Runes erupt 40% sooner.'], [8, 'Trap', 'Runes wait until an enemy steps on them.'], [14, 'Pair', 'Place two runes per cast.'],
     [21, 'Chain reaction', 'An eruption sets off nearby runes.'], [30, 'Sigil', 'Up to five runes wait as traps for as long as needed.']] },

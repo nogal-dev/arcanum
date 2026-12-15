@@ -15,16 +15,17 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.3)
+## What is in the game (v0.4)
 
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
-- **Two radial trees (T):** elements and forms. Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Ball milestones are already two-way choices that merge into a stronger version once both are open.
+- **Two radial trees (T):** elements and forms. Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Milestones of the four base elements and of ball, lance and nova are two-way choices that merge into a stronger version once both are open; the derived ones still have a single option.
 - **Spell slots:** four slots, each an element plus a form, set in the spellbook (T or Tab).
 - **Arcane insight:** a level for every 5 total mastery, each with a small general reward, plus landmark rewards for breadth. The spellbook only shows magic you have seen and levels you can see ahead.
 - **Combos:** hitting an enemy carrying one base element's status with another base element (Steam, Forge, Overload, Entangle, Freeze, Sandstorm).
 - **Character (C):** levels from defeating enemies and quests; a 25-node tree (five branches of five) with free respec.
 - **World:** Hollowmere, a village with houses, an inn, a farm and villagers to talk to; then Cinder Road, Saltmarsh and Stormcrag, each with a boss. Enemies cast elements and forms, with warnings you can dodge.
+- **Away bonus:** every 6 minutes away gives 1 minute of double mastery and experience, up to 30 minutes, spent only while adventuring outside the village.
 - **People:** Warden Tobin gives a chain of four quests; Old Maren teaches the nova and lance forms, and a second element after the Cinder Warden falls.
 
 ## Code layout

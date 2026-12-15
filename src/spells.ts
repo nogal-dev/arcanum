@@ -35,8 +35,15 @@ export function castSlot(i: number, tx: number, ty: number): void {
   if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
   if (el === 'wind') {
+    if (M('wind', 'Gale')) mods.speed += .25;
     if (M('wind', 'Tailwind')) P.speedBuff = 2;
-    if (M('wind', 'Cyclone') && ++W.counters.windCasts % 10 === 0) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'wind', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+    if (M('wind', 'Draft')) W.cds.forEach((c, j) => { if (j !== i) W.cds[j] = Math.max(0, c - .2); });
+    const tenth = ++W.counters.windCasts % 10 === 0;
+    if (tenth && M('wind', 'Cyclone')) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'wind', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
+    if (tenth && M('wind', 'Tempest')) {
+      ring(P.x, P.y, 170, ELEMENTS.wind.c, .5);
+      for (const e of enemiesNear(P.x, P.y, 170)) { hitEnemy(e, FORM_BASE[form].dmg * 2, 'wind', mods, { noProc: true }); const dx = e.x - P.x, dy = e.y - P.y, d = Math.hypot(dx, dy) || 1; e.kx += dx / d * 420; e.ky += dy / d * 420; }
+    }
   }
   const base = FORM_BASE[form].dmg;
   CAST[form](el, base, mods, tx, ty);
@@ -67,25 +74,41 @@ const CAST: Record<Form, Caster> = {
   lance(el, base, mods, tx, ty) {
     const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x);
     const len = 260 * (1 + mods.range) * (M('lance', 'Reach') ? 1.3 : 1), hw = 14 * (1 + mods.area);
-    const fire = (a: number, off: number, k: number) => {
+    const fire = (a: number, off: number, k: number, L = len) => {
       const ca = Math.cos(a), sa = Math.sin(a), ox = -sa * off, oy = ca * off;
-      const x = P.x + ox, y = P.y + oy, x2 = x + ca * len, y2 = y + sa * len;
+      const x = P.x + ox, y = P.y + oy, x2 = x + ca * L, y2 = y + sa * L;
       line(x, y, x2, y2, ELEMENTS[el].c, hw, .3);
       const hits = W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0)
         .sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y));
-      hits.forEach((e, j) => { hitEnemy(e, base * k, el, mods, { form: 'lance' }); if (j === 0 && M('lance', 'Impale')) e.stun = Math.max(e.stun, .6); });
+      hits.forEach((e, j) => {
+        const m = (j === 0 && M('lance', 'Thrust') ? 1.25 : 1) * (M('lance', 'Skewer') ? 1 + .15 * j : 1);
+        hitEnemy(e, base * k * m, el, mods, { form: 'lance' });
+        if (j === 0 && M('lance', 'Impale')) e.stun = Math.max(e.stun, .6);
+      });
+      if (M('lance', 'Recall')) after(.15, () => {
+        line(x2, y2, x, y, ELEMENTS[el].c, hw * .8, .25);
+        for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0) hitEnemy(e, base * k * .7, el, mods, { form: 'lance', noProc: true });
+      });
       if (M('lance', 'Linger')) after(1, () => {
         line(x, y, x2, y2, ELEMENTS[el].c, hw * .7, .25);
         for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0) hitEnemy(e, base * k * .5, el, mods, { form: 'lance', noProc: true });
       });
     };
     const angles = M('lance', 'Sweep') ? [-.32, 0, .32] : [0];
-    const k = (M('lance', 'Sweep') ? .6 : 1) * (M('lance', 'Twin') ? .75 : 1);
-    angles.forEach((da, j) => after(j * .07, () => {
-      if (M('lance', 'Twin')) { fire(a0 + da, -13, k); fire(a0 + da, 13, k); } else fire(a0 + da, 0, k);
-    }));
+    // Parallel lances: Twin (two at 75%), Triple (three at 55%), both (three at 75%).
+    const offs = M('lance', 'Triple') ? [-18, 0, 18] : M('lance', 'Twin') ? [-13, 13] : [0];
+    const k = (M('lance', 'Sweep') ? .6 : 1) * (merged('lance', 14) ? .75 : M('lance', 'Triple') ? .55 : M('lance', 'Twin') ? .75 : 1);
+    angles.forEach((da, j) => after(j * .07, () => { for (const o of offs) fire(a0 + da, o, k); }));
+    if (M('lance', 'Seeker')) {
+      const near = W.E.filter(e => e.hp > 0).sort((p, q) => Math.hypot(p.x - tx, p.y - ty) - Math.hypot(q.x - tx, q.y - ty)).slice(1, 3);
+      near.forEach((e, j) => after(.1 + j * .08, () => fire(Math.atan2(e.y - P.y, e.x - P.x), 0, .6, Math.hypot(e.x - P.x, e.y - P.y) + 30)));
+    }
   },
-  nova(el, base, mods) { nova(el, base, mods, 1); if (M('nova', 'Echo')) after(.5, () => nova(el, base, mods, .5)); },
+  nova(el, base, mods) {
+    const supernova = M('nova', 'Supernova') && ++W.counters.novas % 4 === 0;
+    nova(el, base, mods, supernova ? 2 : 1, supernova ? 2 : 1);
+    if (M('nova', 'Echo')) after(.5, () => nova(el, base, mods, .5));
+  },
   chain(el, base, mods, tx, ty) {
     const P = W.P;
     let cur: Enemy | null = nearestEnemy(tx, ty, 160) || nearestEnemy(P.x, P.y, 320);
@@ -133,11 +156,18 @@ const CAST: Record<Form, Caster> = {
   },
 };
 
-function nova(el: El, base: number, mods: Mods, k: number): void {
-  const P = W.P, R = 110 * (1 + mods.area) * (M('nova', 'Wide') ? 1.25 : 1) * (M('nova', 'Ripple') ? 1.4 : 1);
+function nova(el: El, base: number, mods: Mods, k: number, size = 1): void {
+  const P = W.P, R = 110 * size * (1 + mods.area) * (M('nova', 'Wide') ? 1.25 : 1) * (M('nova', 'Ripple') ? 1.4 : 1);
   if (M('nova', 'Implode')) for (const e of enemiesNear(P.x, P.y, R * 1.4)) { e.kx += (P.x - e.x) * 3; e.ky += (P.y - e.y) * 3; }
   ring(P.x, P.y, R, ELEMENTS[el].c, .45);
-  for (const e of enemiesNear(P.x, P.y, R)) hitEnemy(e, base * k, el, mods, { form: 'nova', noProc: k < 1 });
+  if (size > 1) ring(P.x, P.y, R * .7, '#ffffff', .5);
+  const dense = M('nova', 'Dense') ? 1.25 : 1;
+  for (const e of enemiesNear(P.x, P.y, R)) {
+    const d = Math.hypot(e.x - P.x, e.y - P.y), edge = M('nova', 'Edge') && d > R * .65 ? 1.5 : 1;
+    hitEnemy(e, base * k * dense * edge, el, mods, { form: 'nova', noProc: k < 1 });
+    if (M('nova', 'Recoil')) { const dd = d || 1; e.kx += (e.x - P.x) / dd * 260; e.ky += (e.y - P.y) / dd * 260; }
+    if (M('nova', 'Shockwave')) e.stun = Math.max(e.stun, .4);
+  }
 }
 
 // ---------- per-frame updates for spell objects ----------

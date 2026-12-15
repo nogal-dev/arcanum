@@ -92,6 +92,8 @@ export function update(dt: number): void {
   if (z.w < VW) W.cam.x = (z.w - VW) / 2;
   if (z.h < VH) W.cam.y = (z.h - VH) / 2;
   S.px = P.x; S.py = P.y;
+  // The away bonus is only spent while adventuring, never in the village.
+  if (!z.safe && S.rested > 0) S.rested = Math.max(0, S.rested - dt);
 }
 
 export function respawn(): void {
