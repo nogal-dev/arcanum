@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.19</p></div>`;
+    </div><p class="ver">v0.20</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -141,7 +141,7 @@ function startView(): string {
   return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>Choose your first element</h2>
     <p class="lead">You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.</p>
     <div class="els">${BASE_ELS.map(e => `<button class="elpick" data-start="${e}" style="--c:${ELEMENTS[e].c}">
-      <svg viewBox="0 0 512 512" aria-hidden="true">${ICON[e]}</svg><b>${ELEMENTS[e].name}</b><em>${ELEMENTS[e].tag}</em><span>${ELEMENTS[e].desc}</span><small>Leaves ${ELEMENTS[e].status}</small></button>`).join('')}</div>
+      <svg viewBox="0 0 512 512" aria-hidden="true">${ICON[e]}</svg><b>${ELEMENTS[e].name}</b><em>${ELEMENTS[e].tag}</em><span>${ELEMENTS[e].desc}</span></button>`).join('')}</div>
     <p class="help">WASD to move, mouse to aim. Left click casts your first spell. T opens the spellbook, C the character, J the journal, E talks, Esc pauses.</p>
     <button class="btn" data-back>Back <kbd>Esc</kbd></button></div>`;
 }
