@@ -1,7 +1,7 @@
 import type { El, Form, MId } from './types';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS } from './data/world';
-import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightRank, INSIGHT } from './state';
+import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
 import { talk, questProgress } from './quests';
 import { spellName } from './spells';
@@ -12,7 +12,7 @@ let onStart: () => void = () => {};
 export function setHandlers(resume: () => void, start: () => void): void { onResume = resume; onStart = start; }
 
 let view: 'start' | 'book' | 'char' | 'journal' | 'talk' | '' = '';
-let tree: 'el' | 'fo' = 'el';
+let tree: 'el' | 'fo' | 'in' = 'el';
 let sel: MId = 'fire';
 export const menuOpen = (): boolean => view !== '';
 
@@ -175,14 +175,24 @@ function detail(): string {
     <div class="ladder">${rows}</div></div>`;
 }
 function insightView(): string {
-  const r = insightRank(), next = INSIGHT[r];
-  const have = next ? ([...ELS, ...FORM_IDS] as MId[]).filter(id => unlocked(id) && levelOf(id) >= next.L).length : 0;
-  return `<span class="insight"><b>Arcane insight ${r}</b> · you see ${sight()} level${sight() > 1 ? 's' : ''} ahead${next ? ` · next rank: ${next.n} masteries at ${next.L} (${Math.min(have, next.n)}/${next.n})` : ''}</span>`;
+  const L = insightLevel(), total = totalMastery(), into = total % INSIGHT_STEP;
+  const pct = (k: string) => Math.round(insightBonus(k) * 100);
+  const upcoming = [1, 2, 3, 4].map(i => L + i).map(n => `<li><b>Insight ${n}</b> · ${insightReward(n).label}</li>`).join('');
+  return `<div class="insight"><h2>Arcane insight ${L}</h2>
+    <p class="mut">Your understanding of magic in general grows with everything you master. Every ${INSIGHT_STEP} levels of mastery, across all your elements and forms, is one level of insight.</p>
+    <div class="bar"><i style="width:${into / INSIGHT_STEP * 100}%;background:var(--gold)"></i></div>
+    <p class="mut">Total mastery ${total} · ${INSIGHT_STEP - into} more for insight ${L + 1}</p>
+    <div class="ins"><section><h3>What insight gives you now</h3><ul>
+      <li>+${pct('dmg')}% damage with all magic</li><li>+${pct('manaRegen')}% mana regeneration</li>
+      <li>+${pct('cdr')}% cooldown recovery</li><li>You see ${sight()} level${sight() > 1 ? 's' : ''} ahead in every tree</li></ul>
+      <h3>Coming next</h3><ul>${upcoming}</ul></section>
+    <section><h3>Landmarks</h3><ul class="lm">${LANDMARKS.map(l => `<li class="${l.test() ? 'got' : ''}"><b>${l.name}</b> ${l.test() ? '· reached' : ''}<br><span>${l.desc}</span><br><small>${l.req}</small></li>`).join('')}</ul></section></div></div>`;
 }
 function bookView(): string {
   return `<div class="book"><div class="bl">${slotEditor()}
-    <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button>${insightView()}</div>
-    ${radial()}</div><aside>${detail()}</aside></div>`;
+    <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button>
+      <button data-tree="in" aria-pressed="${tree === 'in'}">Arcane insight ${insightLevel()}</button></div>
+    ${tree === 'in' ? insightView() : radial()}</div><aside>${detail()}</aside></div>`;
 }
 
 // ---------- character ----------
@@ -228,7 +238,7 @@ ov.addEventListener('click', ev => {
   if (ds.v) { view = ds.v as typeof view; render(); return; }
   if ('close' in ds) { closeMenu(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; onStart(); return; }
-  if (ds.tree) { tree = ds.tree as 'el' | 'fo'; sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
+  if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
   if (ds.id) { sel = ds.id as MId; render(); return; }
   if (ds.slot !== undefined) {
     const s = S.slots[+ds.slot];

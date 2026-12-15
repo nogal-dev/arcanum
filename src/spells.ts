@@ -1,6 +1,6 @@
 import type { El, Form, Mods, Proj, Enemy, Ent } from './types';
 import { ELEMENTS, FORM_BASE, color } from './data/magic';
-import { S, M, merged, modsFor, unlocked, gain, charStat } from './state';
+import { S, M, merged, modsFor, unlocked, gain, charStat, landmark } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
 import { hitEnemy, hitPlayer, dodged } from './combat';
 
@@ -31,6 +31,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
   if (!free) P.mana -= cost;
   W.cds[i] = free ? 0 : cooldownOf(el, form);
   gain(el, 1); gain(form, 1);
+  if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
   if (el === 'wind') {
     if (M('wind', 'Tailwind')) P.speedBuff = 2;

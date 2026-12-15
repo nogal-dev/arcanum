@@ -1,5 +1,5 @@
 import { ZONES } from './data/world';
-import { S, save, maxHp, maxMana, charStat, toast } from './state';
+import { S, save, maxHp, maxMana, charStat, toast, insightBonus } from './state';
 import { W, VW, VH, blankEnt } from './world';
 import { castSlot, updateSpells } from './spells';
 import { updateEnemies, populate } from './enemies';
@@ -45,7 +45,8 @@ export function update(dt: number): void {
   if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2; }
 
   // regeneration
-  P.mana = Math.min(P.maxMana, P.mana + (6 + P.maxMana * .04) * (1 + charStat('manaRegen')) * dt);
+  P.mana = Math.min(P.maxMana, P.mana + (6 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);
+  W.converge = Math.max(0, W.converge - dt);
   P.hp = Math.min(P.max, P.hp + (z.safe ? P.max * .2 : .6 + charStat('hpRegen')) * dt);
   tickStatus(P, dt, false);
 

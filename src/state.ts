@@ -71,11 +71,36 @@ export function reveal(id: MId): void {
   S.seen.push(id);
   if (def(id).kind === 'derived' && !unlocked(id)) toast(`You glimpsed ${def(id).name}. It now appears in your spellbook.`, isEl(id) ? ELEMENTS[id].c : '#b9a8ff');
 }
-/** Arcane insight: general understanding grows with breadth. Each rank lets you see one more level ahead. */
-export const INSIGHT: { n: number; L: number }[] = [{ n: 3, L: 3 }, { n: 3, L: 6 }, { n: 6, L: 10 }, { n: 8, L: 15 }];
-export const insightRank = (): number => INSIGHT.filter(r => ALL_IDS.filter(id => unlocked(id) && levelOf(id) >= r.L).length >= r.n).length;
+// ---------- Arcane insight: general understanding that grows with everything you master ----------
+export const INSIGHT_STEP = 5;
+export const totalMastery = (): number => ALL_IDS.filter(unlocked).reduce((a, id) => a + levelOf(id), 0);
+export const insightLevel = (): number => Math.floor(totalMastery() / INSIGHT_STEP);
+/** The small reward of each insight level, cycling: damage, mana regeneration, cooldown recovery, sight. */
+export const INSIGHT_CYCLE = [
+  { key: 'sight', v: 1, label: '+1 level of sight in every tree' },
+  { key: 'dmg', v: .04, label: '+4% damage with all magic' },
+  { key: 'manaRegen', v: .08, label: '+8% mana regeneration' },
+  { key: 'cdr', v: .03, label: '+3% cooldown recovery' },
+] as const;
+export const insightReward = (n: number) => INSIGHT_CYCLE[n % 4];
+export function insightBonus(key: string): number {
+  let v = 0;
+  for (let n = 1; n <= insightLevel(); n++) { const r = insightReward(n); if (r.key === key) v += r.v; }
+  return v;
+}
+const baseAt = (L: number) => BASE_ELS_.every(e => unlocked(e) && levelOf(e) >= L);
+const BASE_ELS_: MId[] = ['fire', 'earth', 'water', 'wind'];
+/** One-time rewards for breadth of understanding. */
+export const LANDMARKS: { id: string; name: string; desc: string; req: string; test: () => boolean }[] = [
+  { id: 'sense', name: 'Elemental sense', desc: 'Statuses you apply last 25% longer.', req: 'All four base elements at mastery 1', test: () => baseAt(1) },
+  { id: 'shape', name: 'Shapecraft', desc: 'Every spell recovers 10% faster.', req: 'Ball, nova and lance at mastery 10', test: () => (['ball', 'nova', 'lance'] as MId[]).every(f => unlocked(f) && levelOf(f) >= 10) },
+  { id: 'synth', name: 'Synthesis', desc: 'Derived elements and forms are learned 25% faster.', req: 'Open your first derived element', test: () => ALL_IDS.some(id => def(id).kind === 'derived' && isEl(id) && unlocked(id)) },
+  { id: 'harmony', name: 'Harmony', desc: 'Combos deal 30% more damage and give back 5 mana.', req: 'All four base elements at mastery 10', test: () => baseAt(10) },
+  { id: 'converge', name: 'Convergence', desc: 'Every sixth spell also carries a random other base element, so a single spell can set off a combo.', req: 'All four base elements at mastery 20', test: () => baseAt(20) },
+];
+export const landmark = (id: string): boolean => LANDMARKS.find(l => l.id === id)!.test();
 /** How many levels beyond your current mastery you can see. */
-export const sight = (): number => 1 + insightRank() + charStat('sight');
+export const sight = (): number => 1 + insightBonus('sight') + charStat('sight');
 export const seenUpTo = (id: MId): number => levelOf(id) + sight();
 
 // ---------- milestones and choices ----------
@@ -133,9 +158,13 @@ export function gainCharXp(n: number): void {
 // ---------- mastery gain ----------
 /** Derived elements and forms already announced as open. */
 const opened = new Set<MId>(ALL_IDS.filter(id => def(id).kind === 'derived' && unlocked(id)));
+/** Landmarks already announced. */
+const earned = new Set<string>(LANDMARKS.filter(l => l.test()).map(l => l.id));
 export function gain(id: MId, amount: number, spill = true): void {
   const before = levelOf(id), wasOpen = unlocked(id);
-  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn')));
+  const synth = def(id).kind === 'derived' && landmark('synth') ? .25 : 0;
+  const insightBefore = insightLevel();
+  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth));
   if (spill) for (const n of NEIGH[id]) gain(n, amount * SPILL, false);
   const after = levelOf(id), d = def(id);
   if (after > before) {
@@ -146,6 +175,9 @@ export function gain(id: MId, amount: number, spill = true): void {
       else if (after <= baseMax(id) && pending(id)) toast(`${d.name} mastery ${after}. Choose an upgrade in the spellbook (T).`, isEl(id) ? ELEMENTS[id].c : '#b9a8ff');
     }
     // A derived element or form may have just opened because this one reached its threshold.
+    const il = insightLevel();
+    if (il > insightBefore) toast(`Arcane insight ${il}: ${insightReward(il).label}.`, '#ffd76a');
+    for (const l of LANDMARKS) if (!earned.has(l.id) && l.test()) { earned.add(l.id); toast(`Landmark reached: ${l.name}. ${l.desc}`, '#ffd76a'); }
     for (const other of ALL_IDS) {
       if (def(other).kind !== 'derived' || opened.has(other) || !unlocked(other)) continue;
       opened.add(other);
@@ -156,7 +188,8 @@ export function gain(id: MId, amount: number, spill = true): void {
 
 /** Every number that modifies a spell of this element and form. */
 export function modsFor(el: El, form: Form): Mods {
-  const m: Mods = { dmg: charStat('dmg') + .03 * (S.lvl - 1), area: 0, cdr: 0, range: 0, speed: 0, crit: .05, mana: 0, statusDur: 0, statusStr: 0, vsStatus: 0, combo: 0 };
+  const m: Mods = { dmg: charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg'), area: 0, cdr: insightBonus('cdr') + (landmark('shape') ? .1 : 0), range: 0, speed: 0, crit: .05, mana: 0,
+    statusDur: landmark('sense') ? .25 : 0, statusStr: 0, vsStatus: 0, combo: landmark('harmony') ? .3 : 0 };
   for (const id of [el, form] as MId[]) for (const L of choiceLevels(id)) {
     options(id, L).forEach((o, i) => { if (optOn(id, L, i as 0 | 1)) m[o.stat] += o.v; });
   }

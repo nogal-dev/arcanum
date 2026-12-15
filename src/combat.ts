@@ -1,6 +1,6 @@
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
 import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS } from './data/magic';
-import { S, M, gain, toast, charStat, gainCharXp, save, reveal } from './state';
+import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 
@@ -90,6 +90,7 @@ const COMBO_POWER: Record<string, number> = { steam: 1.6, forge: 1.3, overload: 
 function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
   if (!S.found[cb.id]) { S.found[cb.id] = true; toast(`Combo discovered: ${cb.name}. ${cb.desc}`, cb.c); if (COMBO_REVEALS[cb.id]) reveal(COMBO_REVEALS[cb.id]); save(); }
   gain(cb.a, 1.5); gain(cb.b, 1.5);
+  if (landmark('harmony')) W.P.mana = Math.min(W.P.maxMana, W.P.mana + 5);
   const d = hitDmg * COMBO_POWER[cb.id] * (1 + mods.combo);
   txt(e.x, e.y - 34, cb.name + '!', cb.c, true);
   switch (cb.id) {
@@ -119,6 +120,11 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   const done = deal(e, d, crit ? '#fff' : ELEMENTS[el].c, true);
   gain(el, .25); if (opts.form) gain(opts.form, .25);
 
+  // Convergence: this spell also carries a random other base element.
+  if (W.converge > 0 && !opts.noProc && BASE_ELS.includes(el)) {
+    const others = BASE_ELS.filter(b => b !== el), extra = others[Math.floor(Math.random() * others.length)];
+    e.st[extra] = Math.max(e.st[extra], .1);
+  }
   // Combo: a base element hitting an enemy that carries a different base element's status.
   let reacted = false;
   if (BASE_ELS.includes(el)) for (const other of BASE_ELS) {
