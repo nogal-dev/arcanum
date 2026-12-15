@@ -1,8 +1,8 @@
 import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
-import { ELEMENTS, FORM_BASE, HELD, ELS, FORM_IDS, def } from './data/magic';
+import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
+import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
 import { W, VW, VH, setViewWidth } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
@@ -374,21 +374,18 @@ function hud(): void {
   // Badges stack under Menu, leaving the top row clear for the zone name.
   let by = 50, bx = 12;
   const badge = (text: string, act: 'book' | 'char') => {
-    ctx.font = `600 13px ${FB}`;
-    const w = ctx.measureText(text).width + 38, pulse = .55 + .45 * Math.sin(W.time * 4);
-    ctx.fillStyle = '#2a2240ee'; rrect(bx, by, w, 28, 14); ctx.fill();
-    ctx.strokeStyle = `rgba(255,215,106,${pulse})`; ctx.lineWidth = 1.5; ctx.stroke();
-    ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(bx + 14, by + 8); ctx.lineTo(bx + 20, by + 14); ctx.lineTo(bx + 14, by + 20); ctx.lineTo(bx + 8, by + 14); ctx.fill();
+    ctx.font = `600 11px ${FB}`;
+    const w = ctx.measureText(text).width + 30, H = 22, pulse = .55 + .45 * Math.sin(W.time * 4);
+    ctx.fillStyle = '#2a2240ee'; rrect(bx, by, w, H, H / 2); ctx.fill();
+    ctx.strokeStyle = `rgba(255,215,106,${pulse})`; ctx.lineWidth = 1.2; ctx.stroke();
+    ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(bx + 11, by + 6.5); ctx.lineTo(bx + 15.5, by + 11); ctx.lineTo(bx + 11, by + 15.5); ctx.lineTo(bx + 6.5, by + 11); ctx.fill();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const m = ctx.measureText(text);
-    ctx.fillText(text, bx + 26, by + 14 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
-    button(bx, by, w, 28, act); by += 36;
+    ctx.fillText(text, bx + 21, by + H / 2 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+    button(bx, by, w, H, act); by += H + 6;
   };
   const pend = totalPending(), pts = pointsFree();
-  if (pend) {
-    // Name what can be upgraded rather than counting choices: at the start Fire and Ball each have one, which reads as one level-up.
-    const ids = ([...ELS, ...FORM_IDS] as MId[]).filter(id => pending(id) > 0), names = ids.slice(0, 3).map(id => def(id).name).join(', ');
-    badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
-  }
+  // One mastery point per choice waiting (at the start Fire and Ball have one each).
+  if (pend) badge(`${pend} mastery point${pend > 1 ? 's' : ''} · T`, 'book');
   if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
   let ny = by + 2;
   ctx.font = `13px ${FB}`;
@@ -404,9 +401,21 @@ function hud(): void {
   }
 
   // --- top centre: the zone you are in ---
+  // A small title plaque: dark plate with a gold border, gold lines fading out to each side ending in diamonds.
   anchor(VW / 2, 0);
-  ctx.fillStyle = '#e8e2ff'; ctx.font = `700 13px ${FT}`; inkText(z.name, 0, 20);
-  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `12px ${FB}`; inkText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, 0, 37); }
+  ctx.font = `700 13px ${FT}`;
+  const zw = ctx.measureText(z.name).width / 2 + 16;
+  ctx.fillStyle = '#0d0b1cd8'; rrect(-zw, 9, zw * 2, 24, 4); ctx.fill();
+  ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 1.2; ctx.stroke();
+  // The side lines shorten on narrow screens so they never reach the quest cards.
+  const LL = Math.max(0, Math.min(70, (VW / 2) / sc - 284 - zw - 12));
+  if (LL > 12) for (const sgn of [-1, 1]) {
+    const g = ctx.createLinearGradient(sgn * zw, 0, sgn * (zw + LL), 0); g.addColorStop(0, '#c9a65a'); g.addColorStop(1, '#c9a65a00');
+    ctx.strokeStyle = g; ctx.beginPath(); ctx.moveTo(sgn * (zw + 4), 21); ctx.lineTo(sgn * (zw + LL), 21); ctx.stroke();
+    ctx.fillStyle = '#c9a65a'; ctx.beginPath(); ctx.moveTo(sgn * (zw + 4), 17.5); ctx.lineTo(sgn * (zw + 7.5), 21); ctx.lineTo(sgn * (zw + 4), 24.5); ctx.lineTo(sgn * (zw + .5), 21); ctx.fill();
+  }
+  ctx.fillStyle = '#f1ecff'; inkText(z.name, 0, 21);
+  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `11px ${FB}`; inkText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, 0, 44); }
 
   // --- top right: up to 3 pinned quests ---
   anchor(VW, 0);
