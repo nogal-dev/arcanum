@@ -47,6 +47,8 @@ export interface Proj {
   child: boolean; bounce: number; homing: boolean; mods: Mods | null; near: number;
   /** Damage kept per bounce, seconds until a midair split (-1: none), split on impact, splash radius. */
   fall: number; scatter: number; splitImpact: boolean; sr: number;
+  /** Times an enemy projectile can still rebound off the walls. */
+  wall?: number;
 }
 export interface RuneE {
   team: Team; x: number; y: number; t: number; trap: boolean; life: number;

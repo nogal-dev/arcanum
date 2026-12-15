@@ -1,6 +1,6 @@
 import { ZONES } from './data/world';
-import { S, save, maxHp, maxMana, charStat, toast, insightBonus } from './state';
-import { W, VW, VH, blankEnt } from './world';
+import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain } from './state';
+import { W, VW, VH, blankEnt, txt } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
 import { updateEnemies, populate } from './enemies';
@@ -25,15 +25,47 @@ export const aim = (): [number, number] => [W.mouse.x + W.cam.x, W.mouse.y + W.c
 
 let lastSealMsg = -9;
 
-/** The dungeon itself attacks: rocks fall where the ceiling cracks. */
+const onPlatform = (x: number, y: number): boolean => (ZONES[S.zone].platforms || []).some(([px, py, pw, ph]) => x > px && x < px + pw && y > py && y < py + ph);
+export const tideSlows = (): boolean => ZONES[S.zone].hazard === 'tide' && W.tide.high && !onPlatform(W.P.x, W.P.y);
+
+/** The dungeon itself attacks with its element. */
 function hazards(dt: number): void {
-  const z = ZONES[S.zone], P = W.P;
-  if (z.hazard !== 'rockfall') return;
-  W.hazT -= dt;
-  if (W.hazT > 0) return;
-  W.hazT = (z.boss ? 1.7 : 2.4) * (.8 + Math.random() * .4);
-  const a = Math.random() * Math.PI * 2, r = Math.random() * 150;
-  W.TE.push({ kind: 'ring', x: P.x + Math.cos(a) * r, y: P.y + Math.sin(a) * r, x2: 0, y2: 0, r: 55, w: 0, t: 1.1, total: 1.1, el: 'earth', form: 'ball', dmg: 10 * Math.pow(1.12, z.lvl[1]), hazard: true });
+  const z = ZONES[S.zone], P = W.P, dmg = 10 * Math.pow(1.12, z.lvl[1]);
+  const ring = (x: number, y: number, r: number, t: number, el: 'earth' | 'fire') =>
+    W.TE.push({ kind: 'ring', x, y, x2: 0, y2: 0, r, w: 0, t, total: t, el, form: 'ball', dmg, hazard: true });
+  if (z.hazard === 'rockfall' || z.hazard === 'eruption') {
+    W.hazT -= dt;
+    if (W.hazT > 0) return;
+    W.hazT = (z.boss ? 1.7 : 2.4) * (.8 + Math.random() * .4);
+    const a = Math.random() * Math.PI * 2, r = Math.random() * 150, x = P.x + Math.cos(a) * r, y = P.y + Math.sin(a) * r;
+    if (z.hazard === 'rockfall') ring(x, y, 55, 1.1, 'earth');
+    else {
+      // The forge floor erupts in a line of three vents.
+      const b = Math.random() * Math.PI;
+      for (let k = -1; k <= 1; k++) ring(x + Math.cos(b) * k * 120, y + Math.sin(b) * k * 120, 58, 1.2 + (k + 1) * .15, 'fire');
+    }
+  } else if (z.hazard === 'tide') {
+    // The tide rises every 14 seconds for 4: off the platforms you are soaked and slowed.
+    W.tide.phase = (W.tide.phase + dt) % 14;
+    const was = W.tide.high;
+    W.tide.high = W.tide.phase >= 10;
+    if (!was && W.tide.high) toast('The tide rises. Get onto a platform.', '#3f8cff');
+    if (W.tide.high && !onPlatform(P.x, P.y)) { P.st.water = Math.max(P.st.water, .5); gain('water', .5 * dt); }
+  } else if (z.hazard === 'gust') {
+    // Gusts sweep the spire: a warning, then a strong push. The pits are a long way down.
+    const gs = W.gust;
+    gs.t -= dt;
+    if (gs.t <= 0 && gs.warn <= 0) { const a = Math.random() * Math.PI * 2; gs.dx = Math.cos(a); gs.dy = Math.sin(a); gs.warn = 1.2; }
+    if (gs.warn > 0) { gs.warn -= dt; if (gs.warn <= 0) { gs.t = 5 + Math.random() * 2; gain('wind', 1); } }
+    else if (gs.t > 4.2) { P.kx += gs.dx * 1500 * dt; P.ky += gs.dy * 1500 * dt; for (const e of W.E) { e.kx += gs.dx * 1500 * dt; e.ky += gs.dy * 1500 * dt; } }
+    for (const [x, y, r] of z.pits || []) {
+      if (Math.hypot(P.x - x, P.y - y) < r - 4) {
+        P.hp -= P.max * .12; P.x = 700; P.y = 860; P.kx = P.ky = 0;
+        toast('You fell through a gap in the spire floor.', '#dfe9ee');
+      }
+      for (const e of W.E) if (e.tier !== 'boss' && Math.hypot(e.x - x, e.y - y) < r - 4) { e.hp = 0; txt(x, y - 20, 'Fell', '#dfe9ee'); }
+    }
+  }
 }
 
 export function update(dt: number): void {
@@ -45,7 +77,7 @@ export function update(dt: number): void {
   const mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0);
   const my = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
   const ml = Math.hypot(mx, my) || 1;
-  const speed = 190 * (1 + charStat('move')) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false);
+  const speed = 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
   P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
   const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
   for (const [hx, hy, hw, hh] of z.houses || []) {
@@ -99,6 +131,9 @@ export function update(dt: number): void {
   for (const ex of z.exits) {
     const inside = P.x > ex.x - 10 && P.x < ex.x + ex.w + 10 && P.y > ex.y - 10 && P.y < ex.y + ex.h + 10;
     if (!inside) continue;
+    // You only leave by walking into an exit, never by being pushed through it.
+    const toward = ex.w > ex.h ? (ex.y < z.h / 2 ? my < 0 : my > 0) : (ex.x < z.w / 2 ? mx < 0 : mx > 0);
+    if (!toward) { P.y += ex.w > ex.h ? (ex.y < z.h / 2 ? 12 : -12) : 0; P.x += ex.w > ex.h ? 0 : (ex.x < z.w / 2 ? 12 : -12); continue; }
     if (ex.sealed && W.E.length) { if (W.time - lastSealMsg > 3) { lastSealMsg = W.time; toast(`The way is sealed. Defeat every creature on this floor (${W.E.length} left).`, '#c99a66'); } P.y += (ex.y < z.h / 2 ? 1 : -1) * 20; break; }
     enterZone(ex.to, ex.tx, ex.ty); break;
   }

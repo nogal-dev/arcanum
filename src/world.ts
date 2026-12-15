@@ -35,6 +35,10 @@ export const W = {
   /** Orbiting balls to draw, and the aura radius while an aura is held (0 when not). */
   orbs: [] as { x: number; y: number; r: number; el: El }[], aura: { r: 0, el: 'fire' as El },
   beamHits: new Map<Ent, number>(),
+  /** Enemy orbs circling their caster (the Forgemother's Orbit). */
+  EO: [] as { owner: Enemy; ang: number; R: number; t: number; el: El; dmg: number; x: number; y: number; hitAt: number; near: number }[],
+  /** Dungeon hazards: tide state and the current gust. */
+  tide: { phase: 0, high: false }, gust: { t: 0, warn: 0, dx: 0, dy: 0 },
   bossDown: {} as Record<string, boolean>,
 };
 

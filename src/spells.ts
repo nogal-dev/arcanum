@@ -2,6 +2,7 @@ import type { El, Form, Mods, Proj, Enemy, Ent } from './types';
 import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
+import { ZONES } from './data/world';
 import { hitEnemy, hitPlayer, dodged } from './combat';
 
 export const ZERO: Mods = { dmg: 0, area: 0, cdr: 0, range: 0, speed: 0, crit: 0, mana: 0, statusDur: 0, statusStr: 0, vsStatus: 0, combo: 0 };
@@ -292,6 +293,11 @@ export function updateSpells(dt: number): void {
       }
     }
     if (p.team === 'enemy') {
+      if (p.wall) {
+        const z = ZONES[S.zone];
+        if (p.x < p.r || p.x > z.w - p.r) { p.vx = -p.vx; p.wall--; p.x = Math.max(p.r, Math.min(z.w - p.r, p.x)); }
+        if (p.y < p.r || p.y > z.h - p.r) { p.vy = -p.vy; p.wall--; p.y = Math.max(p.r, Math.min(z.h - p.r, p.y)); }
+      }
       const d = Math.hypot(P.x - p.x, P.y - p.y);
       p.near = Math.min(p.near, d);
       if (d < P.r + p.r + PLAYER_HIT_R && P.iframes <= 0) { p.life = 0; p.hit.push(P); hitPlayer(p.dmg, p.el, p.form, p); ring(p.x, p.y, 24, ELEMENTS[p.el].c, .2); }

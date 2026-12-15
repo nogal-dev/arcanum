@@ -15,7 +15,7 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.6)
+## What is in the game (v0.7)
 
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
@@ -26,6 +26,10 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - **Combos:** hitting an enemy carrying one base element's status with another base element (Steam, Forge, Overload, Entangle, Freeze, Sandstorm).
 - **Character (C):** levels from defeating enemies and quests; a 25-node tree (five branches of five) with free respec.
 - **World:** Hollowmere, a village with houses, an inn, a farm and villagers to talk to; then Cinder Road, Saltmarsh and Stormcrag, each with a boss. Enemies cast elements and forms, with warnings you can dodge.
+- **Four dungeons**, one per base element, each with three floors that add lance and nova to the ball one at a time, a hazard, a boss with a signature form you have not learned yet, and a seal for the first clear:
+  - **The Ember Forge** (fire, off Cinder Road, level 4–7): erupting floor vents; the Forgemother circles herself with orbiting fire (Orbit).
+  - **The Drowned Archive** (water, under Saltmarsh, level 7–10): a tide that soaks and slows you off the platforms; the Abyssal Archivist sends rolling waves (Wave).
+  - **The Sky Spire** (wind, top of Stormcrag, level 11–14): gusts that push you toward pits; the Gale Sovereign lunges about and fires bolts that ricochet off the walls (Chain).
 - **Stoneheart Deep:** an earth dungeon north of Hollowmere. Floor 1 creatures throw balls, floor 2 adds lances, floor 3 adds novas; each floor is sealed until cleared, and rocks fall from the ceiling. The armoured Stoneheart only takes full damage while staggered, stunned or cracked open, and its runes are your first glimpse of the rune form. The first clear earns the Seal of Stone.
 - **Learning derived magic:** a derived element or form must be seen first. Facing it teaches only its first 2 levels; after that it grows from practising its parents, and it opens at 3 levels of its own with both parents at 5.
 - **Away bonus:** every 6 minutes away gives 1 minute of double mastery and experience, up to 30 minutes, spent only while adventuring outside the village.

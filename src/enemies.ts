@@ -17,7 +17,7 @@ export function makeEnemy(type: string, x: number, y: number, lvl: number, tier:
 /** Fill the current zone with its packs and boss. */
 export function populate(zoneId: string): void {
   const z = ZONES[zoneId];
-  W.E = []; W.PR = []; W.RU = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = [];
+  W.E = []; W.PR = []; W.RU = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
   let seed = 1;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   z.spawns.forEach((sp, i) => {
@@ -52,7 +52,16 @@ function attack(e: Enemy, a: Attack): void {
       W.TE.push({ kind: 'ring', x: e.x, y: e.y, x2: 0, y2: 0, r: a.range, w: 0, t: .8, total: .8, el: a.el, form: 'nova', dmg: dmg * 1.3 });
       break;
     case 'chain':
-      W.TE.push({ kind: 'chain', x: e.x, y: e.y, x2: P.x, y2: P.y, r: a.range + 30, w: 0, t: .6, total: .6, el: a.el, form: 'chain', dmg });
+      if (e.tier === 'boss') {
+        // The Gale Sovereign: a bolt that ricochets off the walls, while it lunges across the room itself.
+        W.PR.push({ team: 'enemy', x: e.x, y: e.y, vx: ca * 380, vy: sa * 380, life: 4, el: a.el, form: 'chain', dmg: dmg * 1.2, r: 10,
+          pierce: 0, hit: [], child: true, bounce: 0, homing: false, mods: null, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 0, wall: 4 });
+        e.kx += ca * 700; e.ky += sa * 700;
+      } else W.TE.push({ kind: 'chain', x: e.x, y: e.y, x2: P.x, y2: P.y, r: a.range + 30, w: 0, t: .6, total: .6, el: a.el, form: 'chain', dmg });
+      break;
+    case 'orbit':
+      // The Forgemother: rings of fire circle her for a while.
+      for (let k = 0; k < 6; k++) W.EO.push({ owner: e, ang: k * Math.PI / 3, R: 70 + (k % 2) * 60, t: 6, el: a.el, dmg: dmg * .8, x: e.x, y: e.y, hitAt: -9, near: 9e9 });
       break;
     case 'rune':
       W.RU.push({ team: 'enemy', x: P.x, y: P.y, t: 1.1, trap: false, life: 0, el: a.el, dmg: dmg * 1.6, r: 62, mods: null });
@@ -98,8 +107,23 @@ function resolveTele(): void {
   W.TE = W.TE.filter(t => t.t > 0);
 }
 
+function updateOrbs(dt: number): void {
+  const P = W.P;
+  for (const o of W.EO) {
+    o.t -= dt; o.ang += dt * (o.R > 100 ? -1.6 : 2.2);
+    o.x = o.owner.x + Math.cos(o.ang) * o.R; o.y = o.owner.y + Math.sin(o.ang) * o.R;
+    const d = Math.hypot(P.x - o.x, P.y - o.y);
+    o.near = Math.min(o.near, d);
+    if (d < P.r + 11 && W.time - o.hitAt > .8) { o.hitAt = W.time; hitPlayer(o.dmg, o.el, 'orbit', o); }
+  }
+  // An orb that came close and never hit you counts as a dodge when it fades.
+  for (const o of W.EO) if ((o.t <= 0 || o.owner.hp <= 0) && o.hitAt < 0 && o.near < P.r + 40) dodged(o.el, 'orbit');
+  W.EO = W.EO.filter(o => o.t > 0 && o.owner.hp > 0);
+}
+
 export function updateEnemies(dt: number): void {
   const P = W.P, zone = ZONES[S.zone];
+  updateOrbs(dt);
   for (const t of W.TE) t.t -= dt;
   resolveTele();
   const decay = Math.exp(-6 * dt);

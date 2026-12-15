@@ -75,6 +75,19 @@ export function draw(): void {
     if (z.safe) { ctx.fillStyle = '#2f5a38'; circle(rx, ry, rr); ctx.fill(); ctx.fillStyle = '#3c7046'; circle(rx - rr * .25, ry - rr * .25, rr * .6); ctx.fill(); }
     else { ctx.fillStyle = z.speck; circle(rx, ry, rr); ctx.fill(); }
   }
+  for (const [px, py, pw, ph] of z.platforms || []) {
+    ctx.fillStyle = '#00000066'; ctx.fillRect(px + 6, py + 8, pw, ph);
+    ctx.fillStyle = '#3a4a58'; ctx.fillRect(px, py, pw, ph); ctx.strokeStyle = '#6a8aa0'; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph);
+  }
+  for (const [qx, qy, qr] of z.pits || []) {
+    const g = ctx.createRadialGradient(qx, qy, qr * .2, qx, qy, qr); g.addColorStop(0, '#000'); g.addColorStop(.8, '#05060c'); g.addColorStop(1, '#2a3048');
+    ctx.fillStyle = g; circle(qx, qy, qr); ctx.fill();
+  }
+  if (z.hazard === 'tide' && W.tide.phase > 8.5) {
+    // The water rises over everything that is not a platform.
+    ctx.globalAlpha = W.tide.high ? .35 : (W.tide.phase - 8.5) / 1.5 * .2; ctx.fillStyle = '#2a6ab8'; ctx.fillRect(0, 0, z.w, z.h); ctx.globalAlpha = 1;
+    for (const [px, py, pw, ph] of z.platforms || []) { ctx.fillStyle = '#3a4a58'; ctx.fillRect(px, py, pw, ph); ctx.strokeStyle = '#9fc8e8'; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph); }
+  }
   for (const [hx, hy, hw, hh, roof, sign] of z.houses || []) {
     ctx.fillStyle = '#00000066'; ctx.fillRect(hx + 8, hy + 10, hw, hh);
     ctx.fillStyle = '#6b5a44'; ctx.fillRect(hx, hy + hh * .45, hw, hh * .55);
@@ -142,6 +155,7 @@ export function draw(): void {
     ctx.beginPath(); ctx.moveTo(w.x + px * width, w.y + py * width);
     ctx.quadraticCurveTo(w.x + w.dx * 18, w.y + w.dy * 18, w.x - px * width, w.y - py * width); ctx.stroke(); ctx.globalAlpha = 1;
   }
+  for (const o of W.EO) { const c = ELEMENTS[o.el].c; ctx.globalAlpha = .35; ctx.fillStyle = c; circle(o.x, o.y, 16); ctx.fill(); ctx.globalAlpha = 1; circle(o.x, o.y, 9); ctx.fill(); }
   for (const p of W.PR) {
     const c = ELEMENTS[p.el].c;
     ctx.globalAlpha = .3; ctx.fillStyle = c; circle(p.x, p.y, p.r + 5); ctx.fill(); ctx.globalAlpha = 1;
@@ -172,6 +186,14 @@ export function draw(): void {
     const sx = P.x - cx, sy = P.y - cy, g = ctx.createRadialGradient(sx, sy, 160, sx, sy, 520);
     g.addColorStop(0, '#00000000'); g.addColorStop(1, '#000000d0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  }
+  if (z.hazard === 'gust' && W.gust.warn > 0) {
+    // A gust is coming: show which way it will blow.
+    const cxs = VW / 2, cys = 120, dx = W.gust.dx, dy = W.gust.dy;
+    ctx.strokeStyle = '#dfe9ee'; ctx.fillStyle = '#dfe9ee'; ctx.lineWidth = 5; ctx.globalAlpha = .6 + .4 * Math.sin(W.time * 12);
+    ctx.beginPath(); ctx.moveTo(cxs - dx * 50, cys - dy * 50); ctx.lineTo(cxs + dx * 50, cys + dy * 50); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(cxs + dx * 62, cys + dy * 62); ctx.lineTo(cxs + dx * 40 - dy * 14, cys + dy * 40 + dx * 14); ctx.lineTo(cxs + dx * 40 + dy * 14, cys + dy * 40 - dx * 14); ctx.fill();
+    ctx.globalAlpha = 1; ctx.font = 'bold 16px Georgia'; ctx.textAlign = 'center'; ctx.fillText('Gust!', cxs, cys + 78);
   }
   hud();
 }

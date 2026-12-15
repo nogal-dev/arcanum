@@ -19,6 +19,8 @@ function takenMult(t: Ent, byPlayer: boolean): number {
   if (byPlayer && t.st.earth > 0 && M('earth', 'Mountain')) m *= 1.25;
   if (byPlayer && t.st.earth > 0 && S.seals.includes('stone')) m *= 1.15;
   if (t.st.sand > 0) m *= 1.1 + (byPlayer ? t.erode : 0);
+  if (byPlayer && t.st.water > 0 && S.seals.includes('tides')) m *= 1.1;
+  if (byPlayer && t.st.wind > 0 && S.seals.includes('gales')) m *= 1.15;
   return m;
 }
 
@@ -65,7 +67,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
   if (el === 'fire') {
     if (pm('fire', 'Kindling')) dur *= 1.5;
     const maxStacks = pm('fire', 'Stoke') ? 3 : 1;
-    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str * (pm('fire', 'Inferno') ? 1.6 : 1));
+    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str * (pm('fire', 'Inferno') ? 1.6 : 1) * (byPlayer && S.seals.includes('embers') ? 1.2 : 1));
     t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + 1);
   } else if (el === 'earth') {
     push(t, fromX, fromY, 140 * str * (pm('earth', 'Heavy') ? 1.5 : 1));
@@ -79,6 +81,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     if (pm('wind', 'Updraft')) t.stun = Math.max(t.stun, .4);
   } else if (el === 'water') {
     if (pm('water', 'Drench')) dur *= 2;
+    if (byPlayer && S.seals.includes('tides')) dur *= 1.5;
   } else if (el === 'frost') {
     if (pm('frost', 'Deep freeze')) {
       t.chillN++;
@@ -231,6 +234,7 @@ export function enemyDied(e: Enemy): void {
   const near = (r: number) => enemiesNear(e.x, e.y, r).filter(o => o !== e);
   const ref = Math.max(10, e.max * .08);
   if (e.st.fire > 0 && M('fire', 'Combustion')) explode(e);
+  if (e.st.fire > 0 && S.seals.includes('embers')) { const o = nearestEnemy(e.x, e.y, 160, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.fire.c, 2); o.st.fire = Math.max(o.st.fire, 3); o.burnDps = Math.max(o.burnDps, e.burnDps); o.burnStacks = Math.max(1, o.burnStacks); } }
   if (e.st.earth > 0 && M('earth', 'Fault line')) {
     const o = nearestEnemy(e.x, e.y, 260, [e]);
     if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.earth.c, 8, .4); for (const t of W.E) if (t !== e && t.hp > 0 && pointNearLine(t, e, o)) deal(t, ref * 2, ELEMENTS.earth.c, true); }

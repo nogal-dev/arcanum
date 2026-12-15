@@ -1,4 +1,4 @@
-import type { EnemyDef, QuestDef, CharNode } from '../types';
+import type { El, EnemyDef, QuestDef, CharNode } from '../types';
 
 export const ENEMIES: Record<string, EnemyDef> = {
   imp: { id: 'imp', name: 'Ember imp', c: '#d9603a', r: 11, sp: 70, hp: 30, dmg: 8, xp: 4, attacks: [{ el: 'fire', form: 'ball', cd: 2.2, range: 330 }] },
@@ -25,6 +25,30 @@ export const ENEMIES: Record<string, EnemyDef> = {
   stoneheart: { id: 'stoneheart', name: 'The Stoneheart', c: '#8a7660', r: 32, sp: 38, hp: 1300, dmg: 18, xp: 260, armored: true, attacks: [
     { el: 'earth', form: 'ball', cd: 1.6, range: 360 }, { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'lance', cd: 2.6, range: 380 },
     { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'nova', cd: 3.6, range: 150 }] },
+  // The Ember Forge: fire. Floor 2 adds nova, floor 3 adds lance.
+  cinderling: { id: 'cinderling', name: 'Cinderling', c: '#e0703a', r: 10, sp: 80, hp: 34, dmg: 10, xp: 6, attacks: [{ el: 'fire', form: 'ball', cd: 1.9, range: 330 }] },
+  flarecaller: { id: 'flarecaller', name: 'Flarecaller', c: '#c4502a', r: 14, sp: 50, hp: 70, dmg: 14, xp: 9, attacks: [{ el: 'fire', form: 'nova', cd: 3, range: 130 }] },
+  emberlancer: { id: 'emberlancer', name: 'Ember lancer', c: '#d8643a', r: 12, sp: 58, hp: 55, dmg: 15, xp: 9, attacks: [{ el: 'fire', form: 'lance', cd: 2.5, range: 350 }] },
+  forgegolem: { id: 'forgegolem', name: 'Forge golem', c: '#7a3a24', r: 19, sp: 40, hp: 150, dmg: 16, xp: 15, attacks: [{ el: 'fire', form: 'ball', cd: 2, range: 330 }, { el: 'fire', form: 'nova', cd: 3.5, range: 140 }] },
+  forgemother: { id: 'forgemother', name: 'The Forgemother', c: '#ff6a3a', r: 30, sp: 45, hp: 1500, dmg: 19, xp: 320, attacks: [
+    { el: 'fire', form: 'ball', cd: 1.4, range: 360 }, { el: 'fire', form: 'orbit', cd: 7, range: 500 }, { el: 'fire', form: 'nova', cd: 3.2, range: 150 },
+    { el: 'fire', form: 'lance', cd: 2.4, range: 380 }, { el: 'fire', form: 'ball', cd: 1.4, range: 360 }] },
+  // The Drowned Archive: water. Floor 2 adds lance, floor 3 adds nova.
+  droplet: { id: 'droplet', name: 'Droplet', c: '#4a86c8', r: 10, sp: 80, hp: 40, dmg: 11, xp: 7, attacks: [{ el: 'water', form: 'ball', cd: 1.9, range: 330 }] },
+  eelstrike: { id: 'eelstrike', name: 'Eel', c: '#2f6a8a', r: 12, sp: 85, hp: 60, dmg: 16, xp: 10, attacks: [{ el: 'water', form: 'lance', cd: 2.3, range: 360 }] },
+  jelly: { id: 'jelly', name: 'Archive jelly', c: '#7aa8d8', r: 14, sp: 40, hp: 90, dmg: 15, xp: 11, attacks: [{ el: 'water', form: 'nova', cd: 2.8, range: 130 }] },
+  warden2: { id: 'warden2', name: 'Drowned keeper', c: '#30506a', r: 19, sp: 42, hp: 180, dmg: 18, xp: 17, attacks: [{ el: 'water', form: 'ball', cd: 2, range: 330 }, { el: 'water', form: 'lance', cd: 3, range: 360 }] },
+  archivist: { id: 'archivist', name: 'The Abyssal Archivist', c: '#3a7ab8', r: 28, sp: 50, hp: 1900, dmg: 21, xp: 420, attacks: [
+    { el: 'water', form: 'ball', cd: 1.4, range: 360 }, { el: 'water', form: 'wave', cd: 3.2, range: 420 }, { el: 'water', form: 'lance', cd: 2.4, range: 380 },
+    { el: 'water', form: 'nova', cd: 3.2, range: 150 }, { el: 'water', form: 'wave', cd: 3.2, range: 420 }] },
+  // The Sky Spire: wind. Floor 2 adds nova, floor 3 adds lance.
+  zephyr: { id: 'zephyr', name: 'Zephyr', c: '#c8d8e0', r: 10, sp: 110, hp: 44, dmg: 12, xp: 8, attacks: [{ el: 'wind', form: 'ball', cd: 1.7, range: 340 }] },
+  galecaller: { id: 'galecaller', name: 'Galecaller', c: '#9ab0c0', r: 14, sp: 55, hp: 95, dmg: 16, xp: 12, attacks: [{ el: 'wind', form: 'nova', cd: 2.8, range: 140 }] },
+  skylancer: { id: 'skylancer', name: 'Sky lancer', c: '#b0c8d8', r: 12, sp: 75, hp: 70, dmg: 18, xp: 12, attacks: [{ el: 'wind', form: 'lance', cd: 2.2, range: 380 }] },
+  stormsentry: { id: 'stormsentry', name: 'Storm sentry', c: '#7a8aa0', r: 19, sp: 45, hp: 200, dmg: 19, xp: 19, attacks: [{ el: 'wind', form: 'ball', cd: 1.8, range: 340 }, { el: 'wind', form: 'nova', cd: 3.2, range: 150 }] },
+  sovereign: { id: 'sovereign', name: 'The Gale Sovereign', c: '#e8f0f4', r: 26, sp: 70, hp: 2300, dmg: 23, xp: 520, attacks: [
+    { el: 'wind', form: 'chain', cd: 3.4, range: 500 }, { el: 'wind', form: 'ball', cd: 1.3, range: 360 }, { el: 'wind', form: 'nova', cd: 3, range: 150 },
+    { el: 'wind', form: 'chain', cd: 3.4, range: 500 }, { el: 'wind', form: 'lance', cd: 2.2, range: 380 }] },
   tempest: { id: 'tempest', name: 'Tempest Lord', c: '#e6d25a', r: 28, sp: 60, hp: 1500, dmg: 22, xp: 320, attacks: [
     { el: 'lightning', form: 'chain', cd: 2, range: 320 }, { el: 'wind', form: 'wave', cd: 3, range: 340 }, { el: 'fire', form: 'ball', cd: 1.4, range: 380 },
     { el: 'lightning', form: 'nova', cd: 4.5, range: 160 }, { el: 'lightning', form: 'beam', cd: 5, range: 420 }, { el: 'steel', form: 'lance', cd: 3.5, range: 380 }] },
@@ -45,7 +69,11 @@ export interface ZoneDef {
   /** Where you arrive when you wake up or start. */
   spawn?: [number, number];
   /** Dungeon hazard: the place itself attacks you. */
-  hazard?: 'rockfall';
+  hazard?: 'rockfall' | 'eruption' | 'tide' | 'gust';
+  /** Raised ground that stays dry at high tide. */
+  platforms?: [number, number, number, number][];
+  /** Holes you can be blown into: x, y, radius. */
+  pits?: [number, number, number][];
   /** Darker, lit only around you. */
   dark?: boolean;
 }
@@ -102,9 +130,10 @@ export const ZONES: Record<string, ZoneDef> = {
     exits: [
       { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 1500, ty: 560, label: 'Hollowmere' },
       { x: 2560, y: 980, w: 40, h: 140, to: 'marsh', tx: 90, ty: 400, label: 'Saltmarsh' },
+      { x: 1300, y: 0, w: 120, h: 40, to: 'forge1', tx: 700, ty: 860, label: 'The Ember Forge (level 4–7)' },
     ],
     npcs: [],
-    rocks: scatter(11, 40, 2600, 1200, 16, 40, clearOf([[90, 600, 180], [2480, 1050, 180], [2300, 520, 220]])),
+    rocks: scatter(11, 40, 2600, 1200, 16, 40, clearOf([[90, 600, 180], [2480, 1050, 180], [2300, 520, 220], [1360, 60, 150]])),
   },
   marsh: {
     id: 'marsh', name: 'Saltmarsh', w: 2600, h: 1400, ground: '#16242a', speck: '#1f3238', lvl: [4, 8],
@@ -117,9 +146,10 @@ export const ZONES: Record<string, ZoneDef> = {
     exits: [
       { x: 0, y: 330, w: 40, h: 140, to: 'cinder', tx: 2480, ty: 1050, label: 'Cinder Road' },
       { x: 2560, y: 1200, w: 40, h: 140, to: 'crag', tx: 90, ty: 600, label: 'Stormcrag' },
+      { x: 1300, y: 1360, w: 120, h: 40, to: 'archive1', tx: 700, ty: 860, label: 'The Drowned Archive (level 7–10)' },
     ],
     npcs: [],
-    rocks: scatter(23, 44, 2600, 1400, 14, 36, clearOf([[90, 400, 180], [2480, 1270, 180], [2350, 750, 240]])),
+    rocks: scatter(23, 44, 2600, 1400, 14, 36, clearOf([[90, 400, 180], [2480, 1270, 180], [2350, 750, 240], [1360, 1340, 150]])),
   },
   crag: {
     id: 'crag', name: 'Stormcrag', w: 2800, h: 1400, ground: '#1e1d2c', speck: '#2a2840', lvl: [8, 12],
@@ -129,34 +159,68 @@ export const ZONES: Record<string, ZoneDef> = {
       { x: 2100, y: 1100, n: 5, types: ['sentinel', 'shaman'] },
     ],
     boss: { x: 2500, y: 600, type: 'tempest' },
-    exits: [{ x: 0, y: 530, w: 40, h: 140, to: 'marsh', tx: 2480, ty: 1270, label: 'Saltmarsh' }],
+    exits: [{ x: 0, y: 530, w: 40, h: 140, to: 'marsh', tx: 2480, ty: 1270, label: 'Saltmarsh' },
+      { x: 1400, y: 0, w: 120, h: 40, to: 'spire1', tx: 700, ty: 860, label: 'The Sky Spire (level 11–14)' }],
     npcs: [],
-    rocks: scatter(37, 46, 2800, 1400, 16, 44, clearOf([[90, 600, 180], [2500, 600, 260]])),
+    rocks: scatter(37, 46, 2800, 1400, 16, 44, clearOf([[90, 600, 180], [2500, 600, 260], [1460, 60, 150]])),
   },
 };
 
-// ---------- Stoneheart Deep ----------
-function deepFloor(n: number, lvl: [number, number], types: string[][], name: string): ZoneDef {
-  const exits: ExitDef[] = [{ x: 640, y: 960, w: 120, h: 40, to: 'hub', tx: 800, ty: 90, label: 'Leave the mine' }];
-  if (n < 4) exits.push({ x: 640, y: 0, w: 120, h: 40, to: n < 3 ? `deep${n + 1}` : 'deepboss', tx: 700, ty: 860, label: n < 3 ? 'Deeper' : 'The heart of the mine', sealed: true });
-  const spots: [number, number][] = [[400, 720], [1000, 720], [700, 480], [380, 300], [1020, 300]];
-  return {
-    id: n < 4 ? `deep${n}` : 'deepboss', name, w: 1400, h: 1000, ground: '#1a1612', speck: '#2b2219', lvl, hazard: 'rockfall', dark: true,
-    spawns: n < 4 ? spots.slice(0, 3 + n - 1 + (n > 1 ? 0 : 1)).map(([x, y], i) => ({ x, y, n: 3, types: types[i % types.length] })) : [{ x: 520, y: 500, n: 1, types: ['pebble'] }, { x: 880, y: 500, n: 1, types: ['pebble'] }],
-    boss: n === 4 ? { x: 700, y: 380, type: 'stoneheart' } : undefined,
-    exits, npcs: [],
-    rocks: scatter(100 + n, n === 4 ? 10 : 26, 1400, 1000, 18, 46, clearOf([[700, 940, 160], [700, 60, 160], ...spots.map(([x, y]) => [x, y, 90] as [number, number, number]), [700, 400, n === 4 ? 300 : 0]])),
-  };
+// ---------- Dungeons ----------
+// Each base element has a dungeon. Floor 1 creatures only throw balls; floors 2 and 3 add lance and nova
+// (in a different order per dungeon); the boss combines them and shows one form you have not learned yet.
+export interface DungeonDef {
+  key: string; name: string; el: El; ground: string; speck: string; hazard: ZoneDef['hazard'];
+  /** Where the dungeon is left to, and the label of that exit. */
+  out: { zone: string; x: number; y: number; label: string };
+  lvls: [number, number][]; floors: string[][][]; bossRoom: string; boss: string; guards: string;
+  platforms?: [number, number, number, number][]; pits?: [number, number, number][];
 }
-Object.assign(ZONES, {
-  deep1: deepFloor(1, [2, 3], [['pebble']], 'Stoneheart Deep, floor 1'),
-  deep2: deepFloor(2, [3, 4], [['pebble'], ['spiker'], ['pebble', 'spiker']], 'Stoneheart Deep, floor 2'),
-  deep3: deepFloor(3, [4, 5], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']], 'Stoneheart Deep, floor 3'),
-  deepboss: deepFloor(4, [5, 5], [], 'The heart of the mine'),
-});
+function dungeonZones(d: DungeonDef): Record<string, ZoneDef> {
+  const out: Record<string, ZoneDef> = {};
+  const spots: [number, number][] = [[400, 720], [1000, 720], [700, 480], [380, 300], [1020, 300]];
+  for (let n = 1; n <= 4; n++) {
+    const id = n < 4 ? `${d.key}${n}` : `${d.key}boss`;
+    const exits: ExitDef[] = [{ x: 640, y: 960, w: 120, h: 40, to: d.out.zone, tx: d.out.x, ty: d.out.y, label: d.out.label }];
+    if (n < 4) exits.push({ x: 640, y: 0, w: 120, h: 40, to: n < 3 ? `${d.key}${n + 1}` : `${d.key}boss`, tx: 700, ty: 860, label: n < 3 ? 'Onward' : d.bossRoom, sealed: true });
+    const keep = clearOf([[700, 940, 160], [700, 60, 160], ...spots.map(([x, y]) => [x, y, 90] as [number, number, number]), [700, 400, n === 4 ? 300 : 0],
+      ...(d.platforms || []).map(([x, y, w, h]) => [x + w / 2, y + h / 2, Math.max(w, h) / 2 + 40] as [number, number, number]),
+      ...(d.pits || []).map(([x, y, r]) => [x, y, r + 40] as [number, number, number])]);
+    out[id] = {
+      id, name: n < 4 ? `${d.name}, floor ${n}` : d.bossRoom, w: 1400, h: 1000, ground: d.ground, speck: d.speck, lvl: d.lvls[n - 1], hazard: d.hazard, dark: true,
+      spawns: n < 4 ? spots.slice(0, n === 3 ? 5 : 4).map(([x, y], i) => ({ x, y, n: 3, types: d.floors[n - 1][i % d.floors[n - 1].length] }))
+        : [{ x: 520, y: 520, n: 1, types: [d.guards] }, { x: 880, y: 520, n: 1, types: [d.guards] }],
+      boss: n === 4 ? { x: 700, y: 380, type: d.boss } : undefined,
+      exits, npcs: [], platforms: d.platforms, pits: n === 4 ? undefined : d.pits,
+      rocks: scatter(100 + n + d.key.length * 7, n === 4 ? 8 : 22, 1400, 1000, 18, 44, keep),
+    };
+  }
+  return out;
+}
+export const DUNGEONS: DungeonDef[] = [
+  { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'hub', x: 800, y: 90, label: 'Leave the mine' },
+    lvls: [[2, 3], [3, 4], [4, 5], [5, 5]], bossRoom: 'The heart of the mine', boss: 'stoneheart', guards: 'pebble',
+    floors: [[['pebble']], [['pebble'], ['spiker'], ['pebble', 'spiker']], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']]] },
+  { key: 'forge', name: 'The Ember Forge', el: 'fire', ground: '#22140f', speck: '#3a1d14', hazard: 'eruption', out: { zone: 'cinder', x: 1360, y: 90, label: 'Leave the forge' },
+    lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The Forgemother\'s anvil', boss: 'forgemother', guards: 'cinderling',
+    floors: [[['cinderling']], [['cinderling'], ['flarecaller'], ['cinderling', 'flarecaller']], [['cinderling', 'emberlancer'], ['flarecaller', 'emberlancer'], ['forgegolem', 'cinderling']]] },
+  { key: 'archive', name: 'The Drowned Archive', el: 'water', ground: '#0f1a22', speck: '#16283a', hazard: 'tide', out: { zone: 'marsh', x: 1360, y: 1300, label: 'Leave the archive' },
+    lvls: [[7, 8], [8, 9], [9, 10], [10, 10]], bossRoom: 'The flooded reading room', boss: 'archivist', guards: 'droplet',
+    platforms: [[220, 180, 200, 120], [980, 180, 200, 120], [600, 560, 200, 120], [200, 700, 160, 110], [1040, 700, 160, 110]],
+    floors: [[['droplet']], [['droplet'], ['eelstrike'], ['droplet', 'eelstrike']], [['droplet', 'jelly'], ['eelstrike', 'jelly'], ['warden2', 'droplet']]] },
+  { key: 'spire', name: 'The Sky Spire', el: 'wind', ground: '#1a1d2a', speck: '#262b40', hazard: 'gust', out: { zone: 'crag', x: 1460, y: 90, label: 'Climb down' },
+    lvls: [[11, 12], [12, 13], [13, 14], [14, 14]], bossRoom: 'The open summit', boss: 'sovereign', guards: 'zephyr',
+    pits: [[250, 520, 60], [1150, 520, 60], [700, 250, 50], [520, 820, 45], [880, 820, 45]],
+    floors: [[['zephyr']], [['zephyr'], ['galecaller'], ['zephyr', 'galecaller']], [['zephyr', 'skylancer'], ['galecaller', 'skylancer'], ['stormsentry', 'zephyr']]] },
+];
+for (const d of DUNGEONS) Object.assign(ZONES, dungeonZones(d));
+
 /** Permanent rewards for clearing a dungeon the first time. */
 export const SEALS: Record<string, { name: string; desc: string; boss: string; el: string }> = {
   stone: { name: 'Seal of Stone', desc: 'Staggered enemies take 15% more damage from everything, and you take 10% less damage.', boss: 'stoneheart', el: 'earth' },
+  embers: { name: 'Seal of Embers', desc: 'Your burning is 20% stronger, and a burning enemy that dies sets the nearest enemy burning.', boss: 'forgemother', el: 'fire' },
+  tides: { name: 'Seal of Tides', desc: 'Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.', boss: 'archivist', el: 'water' },
+  gales: { name: 'Seal of Gales', desc: 'You move 10% faster, and swept enemies take 15% more damage.', boss: 'sovereign', el: 'wind' },
 };
 
 /** Things the villagers say; one is picked each time you talk. */
