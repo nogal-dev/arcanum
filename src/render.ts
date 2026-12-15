@@ -23,7 +23,15 @@ function glyph(form: Form, x: number, y: number, s: number, c: string): void {
   else { ctx.arc(x, y + s * .5, s * .7, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
 }
 
+/** Match the canvas to its on-screen size and pixel density, so it stays sharp. The game still draws in 960x600 units. */
+function fit(): void {
+  const dpr = window.devicePixelRatio || 1, w = Math.round(cv.clientWidth * dpr), h = Math.round(w * VH / VW);
+  if (w > 0 && (cv.width !== w || cv.height !== h)) { cv.width = w; cv.height = h; }
+  ctx.setTransform(cv.width / VW, 0, 0, cv.height / VH, 0, 0);
+}
+
 export function draw(): void {
+  fit();
   const z = ZONES[S.zone], P = W.P, cx = W.cam.x, cy = W.cam.y;
   ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
   ctx.save(); ctx.translate(-cx, -cy);
