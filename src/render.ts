@@ -308,9 +308,9 @@ function hud(): void {
   // --- bottom left: health and mana ---
   anchor(0, VH);
   let leftW: number;
-  if (settings.health === 'orb') { orb(82, -86, 58); leftW = 180; }
+  if (settings.health === 'orb') { orb(70, -72, 58); leftW = 166; }
   else { bars(12, -84); leftW = 284; }
-  if (restText) { ctx.fillStyle = '#9fe6b8'; ctx.font = `12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(restText, 14, settings.health === 'orb' ? -178 : -94); }
+  if (restText) { ctx.fillStyle = '#9fe6b8'; ctx.font = `12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(restText, 12, settings.health === 'orb' ? -164 : -94); }
   const leftEdge = leftW * sc;
 
   // --- bottom right: spell slots ---
@@ -356,7 +356,9 @@ function hud(): void {
   ctx.setTransform(1, 0, 0, 1, 0, 0); fit();
   const ex0 = leftEdge + 10, ex1 = rightEdge - 10, lf = Math.min(1, S.cxp / charNeed(S.lvl));
   if (ex1 > ex0 + 40) {
-    meter(ex0, VH - 12, ex1 - ex0, 5, lf, '#7d55d8', '#c9a7ff');
+    // Purple experience line in 10 segments, one for each 10% of the level.
+    meter(ex0, VH - 13, ex1 - ex0, 7, lf, '#7d55d8', '#c9a7ff');
+    ctx.fillStyle = '#05040c'; for (let k = 1; k < 10; k++) ctx.fillRect(Math.round(ex0 + (ex1 - ex0) * k / 10) - 1, VH - 13, 2, 7);
     if (W.mouse.y > VH - 22 && W.mouse.x > ex0 && W.mouse.x < ex1) {
       const t = `Level ${S.lvl} · ${S.cxp} / ${charNeed(S.lvl)} experience`; ctx.font = `13px ${FB}`;
       const w = ctx.measureText(t).width + 20, tx = Math.min(ex1 - w, Math.max(ex0, W.mouse.x - w / 2));
@@ -369,8 +371,8 @@ function hud(): void {
   ctx.fillStyle = '#0d0b1cd0'; rrect(12, 12, 62, 28, 7); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1.5; ctx.stroke();
   ctx.fillStyle = '#cfc9ef'; ctx.font = `600 12px ${FB}`; inkText('Menu', 43, 26);
   button(12, 12, 62, 28, 'pause');
-  // Badges sit in one row to the right of Menu, with a clear gap.
-  let by = 12, bx = 92;
+  // Badges stack under Menu, leaving the top row clear for the zone name.
+  let by = 50, bx = 12;
   const badge = (text: string, act: 'book' | 'char') => {
     ctx.font = `600 13px ${FB}`;
     const w = ctx.measureText(text).width + 38, pulse = .55 + .45 * Math.sin(W.time * 4);
@@ -379,7 +381,7 @@ function hud(): void {
     ctx.fillStyle = '#ffd76a'; ctx.beginPath(); ctx.moveTo(bx + 14, by + 8); ctx.lineTo(bx + 20, by + 14); ctx.lineTo(bx + 14, by + 20); ctx.lineTo(bx + 8, by + 14); ctx.fill();
     ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic'; const m = ctx.measureText(text);
     ctx.fillText(text, bx + 26, by + 14 + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
-    button(bx, by, w, 28, act); bx += w + 8;
+    button(bx, by, w, 28, act); by += 36;
   };
   const pend = totalPending(), pts = pointsFree();
   if (pend) {
@@ -388,7 +390,7 @@ function hud(): void {
     badge(`Upgrade ready: ${names}${ids.length > 3 ? ` +${ids.length - 3}` : ''} · T`, 'book');
   }
   if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
-  let ny = 50;
+  let ny = by + 2;
   ctx.font = `13px ${FB}`;
   for (const t of toasts) {
     const lines = wrap(t.text, 290).slice(0, 3), h = 12 + lines.length * 16;
@@ -401,11 +403,14 @@ function hud(): void {
     ctx.globalAlpha = 1; ny += h + 6;
   }
 
-  // --- top right: zone and up to 3 pinned quests ---
+  // --- top centre: the zone you are in ---
+  anchor(VW / 2, 0);
+  ctx.fillStyle = '#e8e2ff'; ctx.font = `700 13px ${FT}`; inkText(z.name, 0, 20);
+  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `12px ${FB}`; inkText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, 0, 37); }
+
+  // --- top right: up to 3 pinned quests ---
   anchor(VW, 0);
-  ctx.textAlign = 'right'; ctx.fillStyle = '#e8e2ff'; ctx.font = `700 13px ${FT}`; ctx.fillText(z.name, -14, 26);
-  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `12px ${FB}`; ctx.fillText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, -14, 42); }
-  let ry = z.safe ? 36 : 52;
+  let ry = 12;
   for (const id of S.pinned.filter(id => S.quests[id]?.state === 'active').slice(0, 3)) {
     const q = QUESTS.find(x => x.id === id)!;
     ctx.font = `13px ${FB}`;
