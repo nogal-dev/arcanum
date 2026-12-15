@@ -26,6 +26,8 @@ export interface Ent {
   chillN: number;
   /** Layers of soak (water), 0 to 3. */
   soak: number;
+  /** Seconds until earth can stun this target again (fixed, separate from how long Staggered lasts). */
+  stunCd: number;
   /** Status strength each status was applied with (1 = normal); scales its main number. */
   mag: Record<El, number>;
   frozen: number;

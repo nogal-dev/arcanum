@@ -6,7 +6,7 @@ export type Mode = 'start' | 'play' | 'menu' | 'dead';
 export function blankEnt(): Omit<Ent, 'team' | 'x' | 'y' | 'r' | 'hp' | 'max' | 'sp'> {
   return {
     st: { fire: 0, earth: 0, wind: 0, water: 0, steel: 0, plant: 0, frost: 0, lightning: 0, steam: 0, sand: 0 },
-    burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, bleedDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, soak: 0, mag: { fire: 1, earth: 1, wind: 1, water: 1, steel: 1, plant: 1, frost: 1, lightning: 1, steam: 1, sand: 1 }, frozen: 0, web: 0, webId: 0,
+    burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, bleedDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, soak: 0, stunCd: 0, mag: { fire: 1, earth: 1, wind: 1, water: 1, steel: 1, plant: 1, frost: 1, lightning: 1, steam: 1, sand: 1 }, frozen: 0, web: 0, webId: 0,
   };
 }
 

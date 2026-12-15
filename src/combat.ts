@@ -84,8 +84,10 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, perStack * str);
     t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + (pm('fire', 'Flashpoint') ? 2 : 1));
   } else if (el === 'earth') {
-    // Earth staggers instead of pushing: a short stun, then the target cannot be staggered again until Staggered wears off.
-    if (t.st.earth <= 0) {
+    // Earth staggers instead of pushing: a short stun, then a fixed 1.5 seconds before earth can stun the same target again.
+    // Status duration only lengthens the Staggered status (combos, staggered milestones, open armour), never this cooldown.
+    if (t.stunCd <= 0) {
+      t.stunCd = 1.5;
       const stun = (t.team === 'player' ? .2 : .4) * str * (pm('earth', 'Heavy') ? 1.5 : 1);
       t.stun = Math.max(t.stun, stun);
       if (pm('earth', 'Tremor')) for (const o of enemiesNear(t.x, t.y, 70)) if (o !== t) o.stun = Math.max(o.stun, stun * .6);
@@ -341,7 +343,7 @@ export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): voi
       .forEach(o => { line(t.x, t.y, o.x, o.y, ELEMENTS.fire.c, 2); o.st.fire = 3; o.burnDps = t.burnDps; o.burnStacks = 1; });
   }
   if (t.st.fire <= 0) t.burnStacks = 0;
-  t.stun = Math.max(0, t.stun - dt); t.frozen = Math.max(0, t.frozen - dt); t.web = Math.max(0, t.web - dt);
+  t.stunCd = Math.max(0, t.stunCd - dt); t.stun = Math.max(0, t.stun - dt); t.frozen = Math.max(0, t.frozen - dt); t.web = Math.max(0, t.web - dt);
 }
 export function tickWorldEffects(dt: number): void {
   wildT += dt; stormT += dt;
