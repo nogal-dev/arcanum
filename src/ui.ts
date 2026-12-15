@@ -8,6 +8,7 @@ import { W, ZOOM, VW, VH } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
 import { talk, questProgress, giverName } from './quests';
 import { spellName } from './spells';
+import { PERSON_SRC } from './render';
 
 const ov = document.getElementById('ov') as HTMLElement;
 let onResume: () => void = () => {};
@@ -126,7 +127,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.39</p></div>`;
+    </div><p class="ver">v0.39.1</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -164,55 +165,76 @@ function optionsView(): string {
     <button class="btn" data-back>Back <kbd>Esc</kbd></button><p class="credit">${ICON_CREDIT}</p></div>`;
 }
 // ---------- the grimoire, closed: the pause menu ----------
-// The cover carries a circle of element runes. Base elements on the compass points (as the roads out of Hollowmere:
-// fire east, water south, wind west, earth north); the elements made from two neighbours on the diagonals between
-// them; the two made from opposites (lightning, plant) at the centre, on the crossing lines of their parents, beside
-// a gem in your robe colour. A rune is dark until you learn its element, lights up the first time (a flare on the
-// next pause), and glows brighter as its mastery grows; past base mastery it pulses. Every player's cover differs.
-const RUNE_AT: Record<El, [number, number, number]> = {
-  fire: [312, 200, 50], water: [200, 312, 50], wind: [88, 200, 50], earth: [200, 88, 50],
-  steel: [310, 90, 40], sand: [90, 90, 40], frost: [90, 310, 40], steam: [310, 310, 40],
-  lightning: [250, 200, 32], plant: [200, 250, 32],
+// The cover carries a magic circle of the elements. An outer ring of eight runes: the base elements on the compass
+// points (as the roads out of Hollowmere: fire east, water south, wind west, earth north) and, between each two
+// neighbours, the element made from them, so each lit arc of the ring links a derived rune to a parent. Inside, around
+// a blue gem, a ring cut at 45 degrees into four arcs: the two elements made from opposites, lightning on the left and
+// right (the fire-wind line) and plant above and below (the earth-water line). A rune or arc is dark until you learn
+// its element, flares the first time you see it lit, and glows brighter as its mastery grows; past base mastery it
+// pulses. Every player's cover is different. The leather takes your robe colour.
+const RING: El[] = ['fire', 'steam', 'water', 'frost', 'wind', 'sand', 'earth', 'steel'];
+const RR = 128, CX = 200, CY = 200;
+const at = (i: number, r = RR): [number, number] => [CX + Math.cos(i / 8 * Math.PI * 2) * r, CY + Math.sin(i / 8 * Math.PI * 2) * r];
+/** An SVG arc path on a circle of radius r around the centre, from angle a0 to a1 (radians, clockwise). */
+const arc = (r: number, a0: number, a1: number) => {
+  const p = (a: number) => `${(CX + Math.cos(a) * r).toFixed(1)} ${(CY + Math.sin(a) * r).toFixed(1)}`;
+  return `M${p(a0)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)}`;
 };
-const RUNE_LINKS: [El, El][] = [['steel', 'fire'], ['steel', 'earth'], ['sand', 'earth'], ['sand', 'wind'], ['frost', 'wind'], ['frost', 'water'], ['steam', 'water'], ['steam', 'fire'], ['wind', 'fire'], ['earth', 'water']];
 function runeCircle(): string {
   const lit = (e: El) => unlocked(e);
-  const fresh = (Object.keys(RUNE_AT) as El[]).filter(e => lit(e) && !(S.cover || []).includes(e));
-  const lines = RUNE_LINKS.map(([a, b]) => {
-    const [x1, y1] = RUNE_AT[a], [x2, y2] = RUNE_AT[b], on = lit(a) && lit(b);
-    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="rl${on ? ' on' : ''}"/>`;
+  const all: El[] = [...RING, 'lightning', 'plant'];
+  const fresh = all.filter(e => lit(e) && !(S.cover || []).includes(e));
+  const glowOf = (e: El) => { const g = Math.min(1, levelOf(e) / deepMax(e)), c = ELEMENTS[e].c; return { g, c, f: `filter:drop-shadow(0 0 ${(2 + 14 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(1 + 4 * g).toFixed(1)}px ${c})` }; };
+  const cls = (base: string, e: El) => `${base}${lit(e) ? ' on' : ''}${lit(e) && levelOf(e) > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}`;
+  // the outer ring: one arc between each two neighbouring runes, lit when both are known
+  const links = RING.map((e, i) => {
+    const n = RING[(i + 1) % 8], on = lit(e) && lit(n), a0 = i / 8 * Math.PI * 2, a1 = (i + 1) / 8 * Math.PI * 2;
+    return `<path d="${arc(RR, a0, a1)}" class="rl${on ? ' on' : ''}"/>`;
   }).join('');
-  const runes = (Object.keys(RUNE_AT) as El[]).map(e => {
-    const [x, y, s] = RUNE_AT[e], on = lit(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = ELEMENTS[e].c;
-    const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}`;
-    const glow = on ? `filter:drop-shadow(0 0 ${(2 + 14 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(1 + 4 * g).toFixed(1)}px ${c})` : '';
-    return `<g class="${cls}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${glow}" transform="translate(${x} ${y})">
-      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${on ? ` · mastery ${L}` : ' · not learned'}</title>
+  const runes = RING.map((e, i) => {
+    const [x, y] = at(i), s = i % 2 ? 36 : 44, { g, c, f } = glowOf(e);
+    return `<g class="${cls('rune', e)}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${lit(e) ? f : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${lit(e) ? ` · mastery ${levelOf(e)}` : ' · not learned'}</title>
       <g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g></g>`;
+  }).join('');
+  // the inner ring: four arcs, cut at 45 degrees; lightning right and left, plant below and above
+  const gap = .16, inner = ([['lightning', 0], ['plant', 1], ['lightning', 2], ['plant', 3]] as [El, number][]).map(([e, q]) => {
+    const mid = q * Math.PI / 2, { g, c, f } = glowOf(e);
+    return `<g class="${cls('arcr', e)}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${lit(e) ? f : ''}"><title>${ELEMENTS[e].name}${lit(e) ? ` · mastery ${levelOf(e)}` : ' · not learned'} (made from opposites)</title>
+      <path d="${arc(58, mid - Math.PI / 4 + gap, mid + Math.PI / 4 - gap)}" class="ab"/><path d="${arc(58, mid - Math.PI / 4 + gap, mid + Math.PI / 4 - gap)}" class="af"/></g>`;
   }).join('');
   // Lit runes have now been seen on the cover: the flare plays once.
   if (fresh.length) { S.cover = [...(S.cover || []), ...fresh]; save(); }
-  const robe = ROBES[S.robe || 'purple'];
   return `<svg class="runes" viewBox="0 0 400 400" aria-label="Runes of the elements you have learned">
-    <circle cx="200" cy="200" r="186" class="ring o"/><circle cx="200" cy="200" r="176" class="ring"/><circle cx="200" cy="200" r="112" class="ring"/>
-    ${Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 180 : 176; return `<line x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * 186}" y2="${200 + Math.sin(a) * 186}" class="tick"/>`; }).join('')}
-    ${lines}
-    <g class="gem" style="--c:${robe}"><path d="M200 182 L214 200 L200 218 L186 200 Z"/><path d="M200 182 L207 200 L200 218" class="gs"/></g>
+    <circle cx="200" cy="200" r="188" class="ring o"/><circle cx="200" cy="200" r="178" class="ring"/>
+    ${Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 182 : 178; return `<line x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * 188}" y2="${200 + Math.sin(a) * 188}" class="tick"/>`; }).join('')}
+    <circle cx="200" cy="200" r="72" class="ring"/><circle cx="200" cy="200" r="44" class="ring"/>
+    ${links}${inner}
+    <g class="gem"><path d="M200 180 L216 200 L200 220 L184 200 Z"/><path d="M200 180 L208 200 L200 220" class="gs"/></g>
     ${runes}</svg>`;
 }
 /** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
 let bookGrow = false;
 function pauseView(): string {
   const grow = bookGrow; bookGrow = false;
-  const learned = (Object.keys(RUNE_AT) as El[]).filter(e => unlocked(e)).length;
-  return `<div class="grim${grow ? ' grow' : ''}"><div class="cover">
+  const learned = ([...RING, 'lightning', 'plant'] as El[]).filter(e => unlocked(e)).length;
+  const leather = ROBES[S.robe || 'purple'];
+  const mark = (v: string, c: string, icon: string, name: string, key: string) =>
+    `<button data-v="${v}" style="--c:${c}"><span class="mi2">${icon}</span><b>${name}</b><kbd>${key}</kbd></button>`;
+  const scroll = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1.5" fill="#efe2bf"/><rect x="4" y="2.5" width="16" height="4" rx="2" fill="#d8c48a"/><rect x="4" y="17.5" width="16" height="4" rx="2" fill="#d8c48a"/><path d="M9 10h6M9 13h6" stroke="#8a6a3a" stroke-width="1.4"/></svg>';
+  return `<div class="grim${grow ? ' grow' : ''}" style="--leather:${leather}">
+    <div class="ribbons">
+      ${mark('book', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}
+      ${mark('char', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}
+      ${mark('journal', '#3f7f50', scroll, 'Journal', 'J')}
+    </div>
+    <div class="cover">
       <i class="cfit tl"></i><i class="cfit tr"></i><i class="cfit bl"></i><i class="cfit br"></i>
       <h2>Grimoire</h2><p class="sub">of a wandering mage · level ${S.lvl} · ${learned} of 10 runes</p>
       ${runeCircle()}
       <div class="cbtns"><button data-close>Resume <kbd>Esc</kbd></button><button data-options>Options</button><button data-quit>Save and return to the title</button></div>
       <p class="saved">Your game also saves on its own every few seconds.</p>
     </div>
-    <div class="ribbons"><button data-v="book" style="--c:#c0563a"><b>Spells</b><kbd>T</kbd></button><button data-v="char" style="--c:#4f80c4"><b>Self</b><kbd>C</kbd></button><button data-v="journal" style="--c:#4f9160"><b>Journal</b><kbd>J</kbd></button></div>
   </div>`;
 }
 /** Close the pause book: it shrinks back into the mage, then the game resumes. */

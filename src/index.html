@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Arcanum v0.39</title>
+<title>Arcanum v0.39.1</title>
 <meta name="claude:search" content="Arcanum, a top-down incremental ARPG about a wandering mage. Choose a starting element, explore a village and three zones, fight creatures that cast elemental spells, and master elements and spell forms by using magic and by facing or dodging it. Radial spell trees with level-by-level choices, a character tree with free respec, quests, a teacher and elemental combos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -208,55 +208,67 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .tbox p{font-size:18px;margin:4px 0 12px}
 .opts{display:flex;flex-wrap:wrap;gap:8px}
 
-/* ---------- the grimoire, closed (pause): purple leather, gold fittings, a circle of element runes ---------- */
+/* ---------- the grimoire, closed (pause): leather in your robe colour, gold fittings, a magic circle of element runes ---------- */
 #ov.see:has(.grim){display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#05040c66,#05040cd0 75%)!important}
-.grim{position:relative;height:min(88vh,760px);aspect-ratio:.76;max-width:calc(100vw - 150px);transform-origin:center}
+.grim{position:relative;height:min(88vh,760px);aspect-ratio:.76;max-width:calc(100vw - 190px);transform-origin:center;--leather:#7d5cc0}
 .grim.grow{animation:bookIn .34s cubic-bezier(.2,.8,.3,1) both}
 .grim.shrink{animation:bookOut .26s cubic-bezier(.6,0,.8,.4) both}
 @keyframes bookIn{from{transform:translate(var(--fx,0),var(--fy,0)) scale(.04) rotate(-12deg);opacity:.2}60%{opacity:1}to{transform:none}}
 @keyframes bookOut{to{transform:translate(var(--fx,0),var(--fy,0)) scale(.04) rotate(10deg);opacity:0}}
 @media(prefers-reduced-motion:reduce){.grim.grow,.grim.shrink{animation:none}}
-.cover{position:absolute;inset:0;border-radius:10px 16px 16px 10px;padding:4% 9% 4% 12%;display:flex;flex-direction:column;align-items:center;
-  background:radial-gradient(circle at 34% 22%,#6a4598,#432a68 45%,#2a1844 85%),#2a1844;
-  box-shadow:inset 18px 0 22px -10px #0009,inset -6px 0 0 #1c1030,inset 0 0 0 2px #1c1030,0 24px 60px #000c,8px 0 0 -2px #e9dcc0,12px 2px 0 -3px #d6c6a2,15px 4px 0 -4px #c4b28a}
+.cover{position:absolute;inset:0;z-index:2;border-radius:10px 16px 16px 10px;padding:4% 9% 4% 12%;display:flex;flex-direction:column;align-items:center;
+  --l1:color-mix(in srgb,var(--leather) 62%,#ffffff 6%);--l2:color-mix(in srgb,var(--leather) 52%,#000);--l3:color-mix(in srgb,var(--leather) 30%,#000);
+  background:radial-gradient(circle at 34% 22%,var(--l1),var(--l2) 45%,var(--l3) 85%),var(--l3);
+  box-shadow:inset 18px 0 22px -10px #0009,inset -6px 0 0 #0006,inset 0 0 0 2px #0007,0 24px 60px #000c}
 .cover::before{content:'';position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:.35;mix-blend-mode:overlay;
   background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E")}
 .cover::after{content:'';position:absolute;left:0;top:0;bottom:0;width:7%;border-radius:10px 0 0 10px;pointer-events:none;
-  background:linear-gradient(90deg,#1a0e2c,#3a2358 70%,#24143a),repeating-linear-gradient(180deg,transparent 0 18%,#c9a65a55 18% 18.6%)}
+  background:repeating-linear-gradient(180deg,transparent 0 18%,#c9a65a55 18% 18.6%),linear-gradient(90deg,color-mix(in srgb,var(--leather) 22%,#000),color-mix(in srgb,var(--leather) 42%,#000) 70%,color-mix(in srgb,var(--leather) 28%,#000))}
+/* the page block: cream edges showing past the cover on the right */
+.grim::before{content:'';position:absolute;z-index:0;top:8px;bottom:8px;right:-15px;width:40px;border-radius:0 6px 6px 0;
+  background:repeating-linear-gradient(90deg,#efe3c6 0 2px,#d9c8a2 2px 3px);box-shadow:0 10px 30px #0008}
 .cover .cfit{position:absolute;width:62px;height:62px;pointer-events:none;border:4px solid #c9a65a;border-radius:3px;filter:drop-shadow(0 1px 0 #6b5020) drop-shadow(0 0 2px #0008)}
 .cover .cfit::after{content:'';position:absolute;width:10px;height:10px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#fff3c4,#c9a65a 60%,#6b5020)}
 .cover .cfit.tl{left:calc(7% + 8px);top:10px;border-right:0;border-bottom:0}.cover .cfit.tl::after{left:6px;top:6px}
 .cover .cfit.tr{right:10px;top:10px;border-left:0;border-bottom:0}.cover .cfit.tr::after{right:6px;top:6px}
 .cover .cfit.bl{left:calc(7% + 8px);bottom:10px;border-right:0;border-top:0}.cover .cfit.bl::after{left:6px;bottom:6px}
 .cover .cfit.br{right:10px;bottom:10px;border-left:0;border-top:0}.cover .cfit.br::after{right:6px;bottom:6px}
-.cover h2{margin:2% 0 0;font:700 clamp(28px,5.2vh,46px) var(--ft,'Cinzel'),serif;letter-spacing:.08em;color:#f0d78f;text-shadow:0 1px 0 #6b5020,0 0 18px #c9a65a66;position:relative}
-.cover .sub{margin:2px 0 0;font-style:italic;color:#d9c8ee;opacity:.85;font-size:clamp(12px,1.8vh,15px);position:relative}
+.cover h2{margin:2% 0 0;font:700 clamp(28px,5.2vh,46px) var(--ft);letter-spacing:.08em;color:#f0d78f;text-shadow:0 1px 0 #6b5020,0 0 18px #c9a65a66;position:relative}
+.cover .sub{margin:2px 0 0;font-style:italic;color:#efe6ff;opacity:.85;font-size:clamp(12px,1.8vh,15px);position:relative;text-shadow:0 1px 2px #0008}
 .runes{width:min(100%,52vh);aspect-ratio:1;margin:1.5vh 0;position:relative;overflow:visible}
-.runes .ring{fill:none;stroke:#c9a65a;stroke-width:1.2;opacity:.55}.runes .ring.o{stroke-width:2.2;opacity:.8}
+.runes .ring{fill:none;stroke:#c9a65a;stroke-width:1.2;opacity:.5}.runes .ring.o{stroke-width:2.2;opacity:.85}
 .runes .tick{stroke:#c9a65a;stroke-width:1.2;opacity:.6}
-.runes .rl{stroke:#120a20;stroke-width:3;opacity:.7}.runes .rl.on{stroke:#e9d49a;stroke-width:1.4;opacity:.55}
-.runes .rd{fill:#1d1130;stroke:#0e0818;stroke-width:3}
+.runes .rl{fill:none;stroke:#0e0818;stroke-width:4;opacity:.55}.runes .rl.on{stroke:#f0d78f;stroke-width:2;opacity:.7}
+.runes .rd{fill:#1a0f2c;stroke:#0b0614;stroke-width:3}
 .runes .rune .rg{color:#3e2b5c}
 .runes .rune.on .rd{stroke:var(--c);stroke-opacity:.55;stroke-width:2}
 .runes .rune.on .rg{color:var(--c);opacity:var(--g)}
-.runes .rune.deep{animation:runePulse 2.4s ease-in-out infinite}
+.runes .arcr .ab{fill:none;stroke:#0b0614;stroke-width:16;stroke-linecap:round}
+.runes .arcr .af{fill:none;stroke:#2e2046;stroke-width:10;stroke-linecap:round}
+.runes .arcr.on .af{stroke:var(--c);opacity:var(--g)}
+.runes .deep{animation:runePulse 2.4s ease-in-out infinite}
 @keyframes runePulse{50%{opacity:.75}}
-.runes .rune.flare .rg{animation:runeFlare 1.6s ease-out .45s both}
+.runes .rune.flare .rg,.runes .arcr.flare .af{animation:runeFlare 1.6s ease-out .45s both}
 @keyframes runeFlare{0%{opacity:0;filter:brightness(3)}25%{opacity:1;filter:brightness(2.4)}100%{filter:none}}
-.runes .gem path{fill:var(--c);stroke:#f0d78f;stroke-width:1.5}.runes .gem .gs{fill:#fff3;stroke:none}
+.runes .gem path{fill:#4aa8e8;stroke:#f0d78f;stroke-width:1.5}.runes .gem .gs{fill:#ffffff44;stroke:none}
 .cbtns{display:flex;flex-direction:column;gap:8px;width:min(64%,320px);margin-top:auto;position:relative}
 .cbtns button{font:600 15px var(--fb);color:#f3e6c4;padding:9px 14px;border-radius:7px;cursor:pointer;border:1px solid #c9a65a;
-  background:linear-gradient(180deg,#4b3170,#2f1d4a);box-shadow:inset 0 1px 0 #ffffff22,0 2px 0 #160c26}
-.cbtns button:hover{background:linear-gradient(180deg,#5c3d88,#3a2458);border-color:#f0d78f}
+  background:linear-gradient(180deg,color-mix(in srgb,var(--leather) 55%,#000),color-mix(in srgb,var(--leather) 35%,#000));box-shadow:inset 0 1px 0 #ffffff22,0 2px 0 #0008}
+.cbtns button:hover{border-color:#f0d78f;filter:brightness(1.2)}
 .cbtns kbd{margin-left:6px;font-size:11px;opacity:.7}
-.cover .saved{color:#cdbbe6;opacity:.6;font-size:12px;margin:8px 0 0;position:relative}
+.cover .saved{color:#efe6ff;opacity:.6;font-size:12px;margin:8px 0 0;position:relative}
 @media(max-height:720px){.runes{width:min(100%,44vh);margin:.5vh 0}.cbtns{gap:6px}.cbtns button{padding:6px 12px;font-size:14px}.cover .saved{display:none}.cover h2{margin-top:0}}
-.ribbons{position:absolute;right:-74px;top:12%;display:flex;flex-direction:column;gap:12px}
-.ribbons button{width:78px;padding:10px 6px 10px 14px;text-align:left;cursor:pointer;border:0;color:#fff;font:600 13px var(--fb);
-  background:linear-gradient(90deg,color-mix(in srgb,var(--c) 70%,#000),var(--c));clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);
-  box-shadow:inset 0 1px 0 #ffffff33;transition:transform .12s}
-.ribbons button:hover{transform:translateX(6px)}
-.ribbons b{display:block}.ribbons kbd{font-size:10px;opacity:.75}
+/* bookmarks: tucked between the pages, coming out past the page edge at uneven heights, lengths and tilts */
+.ribbons{position:absolute;z-index:1;right:-112px;top:0;bottom:0;width:140px}
+.ribbons button{position:absolute;left:0;display:flex;align-items:center;gap:7px;padding:11px 26px 11px 44px;white-space:nowrap;cursor:pointer;border:0;color:#fff;
+  font:600 14px var(--fb);background:linear-gradient(90deg,color-mix(in srgb,var(--c) 55%,#000) 0 30px,var(--c) 48px);
+  clip-path:polygon(0 0,100% 0,88% 50%,100% 100%,0 100%);box-shadow:inset 0 1px 0 #ffffff33;transition:transform .15s;transform-origin:left center}
+.ribbons button:nth-child(1){top:11%;width:148px;transform:rotate(-1.6deg)}
+.ribbons button:nth-child(2){top:24%;width:134px;transform:rotate(1.1deg)}
+.ribbons button:nth-child(3){top:41%;width:156px;transform:rotate(-.6deg)}
+.ribbons button:hover{translate:8px 0}
+.ribbons .mi2{width:20px;height:20px;display:grid;place-items:center}.ribbons .mi2 svg{width:18px;height:18px;color:#fff}.ribbons .mi2 img{width:30px;height:30px;margin:-5px}
+.ribbons b{font-weight:700}.ribbons kbd{font-size:10px;opacity:.75;margin-left:2px}
 </style></head><body>
 <div id="game">
   <canvas id="c" width="960" height="600" aria-label="Game world"></canvas>

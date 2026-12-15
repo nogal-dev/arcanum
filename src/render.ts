@@ -25,7 +25,7 @@ function artImage(src: string): HTMLImageElement {
 }
 const trail: [number, number][] = [];
 // ---------- people: sprites rendered from the Dungeon Cartographer (tools: see README), seen from above, facing up ----------
-const PERSON_SRC: Record<string, string> = {
+export const PERSON_SRC: Record<string, string> = {
   tobin: 'asset:person-tobin.png', maren: 'asset:person-maren.png', ysolde: 'asset:person-ysolde.png', pell: 'asset:person-pell.png',
   harl: 'asset:person-harl.png', bram: 'asset:person-bram.png',
   'mage-purple': 'asset:person-mage-purple.png', 'mage-blue': 'asset:person-mage-blue.png', 'mage-red': 'asset:person-mage-red.png',
