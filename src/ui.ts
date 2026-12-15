@@ -2,7 +2,7 @@ import type { El, Form, MId } from './types';
 import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
-import { M, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
+import { M, ROBES, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
 import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
@@ -32,6 +32,27 @@ let picker: { slot: number; kind: 'el' | 'fo' } | null = null;
 const infOpen = new Set<number>();
 export const menuOpen = (): boolean => view !== '';
 export const inTitle = (): boolean => view === 'title' || view === 'slots' || view === 'start' || (view === 'options' && optionsFrom === 'title');
+
+/**
+ * Levels with a choice waiting glow one after another, top to bottom, like a wave, instead of all at once.
+ * Each level gets its own slot of a loop (0.45 s); its two options glow together.
+ */
+const WAVE = .45, waves = new Set<number>();
+function staggerGlow(root: HTMLElement): void {
+  const steps = [...root.querySelectorAll('.step')].filter(s => s.querySelector('.opt.avail'));
+  const n = steps.length;
+  if (n < 2) return;
+  if (!waves.has(n)) {
+    waves.add(n);
+    const peak = 50 / n, end = 100 / n, off = 'box-shadow:inset 0 0 0 1px #ffd76a33', on = 'box-shadow:inset 0 0 0 1px #ffd76a66,0 0 14px #ffd76a;border-color:#ffe9a8';
+    const st = document.createElement('style');
+    st.textContent = `@keyframes wave${n}{0%{${off}}${peak.toFixed(2)}%{${on}}${end.toFixed(2)}%,100%{${off}}}`;
+    document.head.appendChild(st);
+  }
+  steps.forEach((s, i) => s.querySelectorAll<HTMLElement>('.opt.avail').forEach(o => {
+    o.style.animation = `wave${n} ${(n * WAVE).toFixed(2)}s ease-in-out ${(i * WAVE).toFixed(2)}s infinite`;
+  }));
+}
 
 export function closeMenu(): void { view = ''; picker = null; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onResume(); }
 function open(v: View): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; if (W.mode === 'play') W.mode = 'menu'; render(); }
@@ -65,6 +86,7 @@ export function render(): void {
     : view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'journal' ? journalView() : talkView();
   ov.className = view === 'talk' || view === 'pause' || (view === 'options' && optionsFrom === 'pause') ? 'see' : inTitle() ? 'titlebg' : '';
   ov.innerHTML = tabs + body;
+  staggerGlow(ov);
   // The spellbook takes on the colour of whatever you are looking at.
   const tint = view === 'book' ? (tree === 'in' ? '#ffd76a' : color(sel)) : '';
   ov.style.background = tint ? `radial-gradient(ellipse at 75% -10%, ${tint}30, transparent 60%), radial-gradient(ellipse at 10% 110%, ${tint}1c, transparent 55%), #0b0a16` : '';
@@ -97,7 +119,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.37</p></div>`;
+    </div><p class="ver">v0.38</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -307,6 +329,7 @@ function charView(): string {
   return `<div class="char panel"><div class="chead"><div><h2>Level ${S.lvl}</h2>
       <div class="bar xp"><i style="width:${f * 100}%"></i></div><p class="mut">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies (more from tougher ones) and from quests.</p></div>
     <div class="pts"><b>${pts}</b> point${pts === 1 ? '' : 's'} to spend <button class="btn" data-respec>Take all points back</button></div></div>
+    <div class="robe"><b>Robe</b>${Object.entries(ROBES).map(([k, c]) => `<button class="sw${(S.robe || 'purple') === k ? ' on' : ''}" data-robe="${k}" style="--c:${c}" title="${k[0].toUpperCase() + k.slice(1)}" aria-label="${k} robe" aria-pressed="${(S.robe || 'purple') === k}"></button>`).join('')}<span class="mut">Your staff's gem shines with the element you last cast.</span></div>
     <p class="mut">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p>
     <div class="cols">${BRANCHES.map((b, i) => `<div class="colb"><h3>${b}</h3>${col(i)}</div>`).join('')}</div></div>`;
 }
@@ -389,6 +412,7 @@ ov.addEventListener('click', ev => {
   if (ds.tog) { const k = ds.tog as 'dmgNumbers' | 'shake'; settings[k] = !settings[k]; saveSettings(); render(); return; }
   if (ds.hud) { settings.hud = ds.hud as typeof settings.hud; saveSettings(); render(); return; }
   if (ds.health) { settings.health = ds.health as typeof settings.health; saveSettings(); render(); return; }
+  if (ds.robe) { S.robe = ds.robe; save(); render(); return; }
   if (ds.pin) {
     const id = ds.pin, live = S.pinned.filter(x => ['active', 'ready'].includes(S.quests[x]?.state));
     S.pinned = live.includes(id) ? live.filter(x => x !== id) : live.length < 3 ? [...live, id] : live; save(); render(); return;

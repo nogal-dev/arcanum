@@ -30,6 +30,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
   if (!slot || !slot.el || !slot.form || W.cds[i] > 0 || P.stun > 0 || P.frozen > 0 || W.shield.t > 0) return;
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form) || HELD.includes(form)) return;
+  W.gemEl = el;
   const mods = modsFor(el, form);
   const infusion = slotInfusion(i);
   if (infusion) { mods.inf = infusion.inf; mods.carry = infusion.carry; }
@@ -197,6 +198,7 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
   if (!slot?.el || !slot.form || !HELD.includes(slot.form) || P.stun > 0 || P.frozen > 0) { ch.on = false; return; }
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form)) { ch.on = false; return; }
+  W.gemEl = el;
   const mods = modsFor(el, form);
   const infusion = slotInfusion(i);
   if (infusion) { mods.inf = infusion.inf; mods.carry = infusion.carry; }

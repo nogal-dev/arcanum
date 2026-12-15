@@ -319,3 +319,6 @@ export function zoneLevels(id: string): [number, number] {
   const z = ZONES[id], b = z.safe ? 0 : WORLD_STEP * S.seals.length;
   return [z.lvl[0] + b, z.lvl[1] + b];
 }
+
+/** Robe colours you can choose for your mage (each has its own sprite: src/assets/person-mage-<name>.png). */
+export const ROBES: Record<string, string> = { purple: '#7d5cc0', blue: '#4f80c4', red: '#c04a4a', green: '#4f9160', teal: '#3aa0a0', black: '#3d3548', white: '#e6e0d2', gold: '#c99c4a' };

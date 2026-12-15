@@ -49,6 +49,8 @@ export const W = {
   bossDown: {} as Record<string, boolean>,
   /** Your walking velocity, which lags behind your input on ice. */
   slide: { x: 0, y: 0 },
+  /** The element of the last spell you cast: the mage's staff gem glows with it. */
+  gemEl: null as El | null,
   /** Presentation only: zone name banner, fade between zones, screen shake, clickable HUD areas. */
   banner: { name: '', sub: '', t: 0 },
   fade: 0,

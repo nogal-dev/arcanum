@@ -141,4 +141,6 @@ export interface Save {
   pinned: string[];
   /** Map version of the zone you saved in; a newer map means you start at its spawn. */
   zoneVer?: number;
+  /** Your robe colour (a key of ROBES in render.ts). */
+  robe?: string;
 }

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<title>Arcanum v0.37</title>
+<title>Arcanum v0.38</title>
 <meta name="claude:search" content="Arcanum, a top-down incremental ARPG about a wandering mage. Choose a starting element, explore a village and three zones, fight creatures that cast elemental spells, and master elements and spell forms by using magic and by facing or dodging it. Radial spell trees with level-by-level choices, a character tree with free respec, quests, a teacher and elemental combos.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <style>
@@ -143,6 +143,7 @@ button.gc{cursor:pointer;transition:border-color .15s,transform .15s}button.gc:h
 .gc .pb{width:80%;height:4px;border-radius:2px;background:#26224a;overflow:hidden;margin-top:auto}.gc .pb i{display:block;height:100%;background:var(--c)}
 .gc .pend{position:absolute;top:6px;right:8px;background:var(--gold);color:#17132e;font-weight:bold;font-size:12px;border-radius:999px;min-width:20px;padding:0 5px;animation:glow 1.6s ease-in-out infinite}
 @keyframes glow{50%{box-shadow:0 0 10px var(--gold)}}
+@media(prefers-reduced-motion:reduce){.opt.avail{animation:none!important}}
 .gc.hidden{border-style:dashed;opacity:.5;justify-content:center;background:transparent}.gc .q{font:700 28px var(--ft);color:var(--dim)}
 .gc.combo{justify-content:center}.gc.combo b{color:var(--c)}.gc.combo .cd{font-size:11px;color:var(--mut)}
 .gc.dim{opacity:.35;border-style:dashed;background:transparent}
@@ -190,6 +191,7 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 
 /* journal */
 .journal{max-width:820px}
+.robe{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0 4px}.robe b{margin-right:4px}.robe .sw{width:26px;height:26px;border-radius:50%;background:var(--c);border:2px solid #0d0b1c;box-shadow:0 0 0 1px #5b5689;cursor:pointer;padding:0}.robe .sw.on{box-shadow:0 0 0 2px var(--gold)}.robe .sw:hover{transform:scale(1.1)}.robe .mut{margin-left:8px;font-size:13px}
 .jl{list-style:none;padding:0;margin:8px 0}.jl li{padding:9px 0;border-bottom:1px solid var(--line)}
 .jl .pin{float:right;margin-left:8px}
 .jl li i{font-style:normal;color:var(--mut);font-size:13px;margin-left:6px}

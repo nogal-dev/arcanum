@@ -2,7 +2,7 @@ import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pointsFree, toasts, flights, FLIGHT, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
+import { S, ROBES, maxHp, charNeed, totalPending, pointsFree, toasts, flights, FLIGHT, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
 import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress, questsReady, giverName } from './quests';
@@ -24,6 +24,31 @@ function artImage(src: string): HTMLImageElement {
   return im;
 }
 const trail: [number, number][] = [];
+// ---------- people: sprites rendered from the Dungeon Cartographer (tools: see README), seen from above, facing up ----------
+const PERSON_SRC: Record<string, string> = {
+  tobin: 'asset:person-tobin.png', maren: 'asset:person-maren.png', ysolde: 'asset:person-ysolde.png', pell: 'asset:person-pell.png',
+  harl: 'asset:person-harl.png', bram: 'asset:person-bram.png',
+  'mage-purple': 'asset:person-mage-purple.png', 'mage-blue': 'asset:person-mage-blue.png', 'mage-red': 'asset:person-mage-red.png',
+  'mage-green': 'asset:person-mage-green.png', 'mage-teal': 'asset:person-mage-teal.png', 'mage-black': 'asset:person-mage-black.png',
+  'mage-white': 'asset:person-mage-white.png', 'mage-gold': 'asset:person-mage-gold.png',
+};
+const PIMG = new Map<string, HTMLImageElement>();
+/** Each sprite is 140 px for 2 map squares; the body's centre is at (71, 72) and the staff's gem at (41.4, 41.4). */
+const SPR = 100 / 140;
+/** Draw a person centred on (x, y), turned to face angle a. gem: a colour for the staff's gem (the mage). False if not loaded yet. */
+function person(id: string, x: number, y: number, a: number, gem: string | null = null): boolean {
+  let im = PIMG.get(id);
+  if (!im) { im = new Image(); im.src = PERSON_SRC[id]; PIMG.set(id, im); }
+  if (!im.complete || !im.naturalWidth) return false;
+  ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2); ctx.scale(SPR, SPR);
+  ctx.drawImage(im, -71, -72);
+  if (gem) {
+    ctx.shadowColor = gem; ctx.shadowBlur = 14; ctx.fillStyle = gem; ctx.beginPath(); ctx.arc(41.4 - 71, 41.4 - 72, 4.6, 0, TAU); ctx.fill();
+    ctx.shadowBlur = 0; ctx.fillStyle = '#ffffffaa'; ctx.beginPath(); ctx.arc(40.2 - 71, 40.2 - 72, 1.6, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  return true;
+}
 /** Mouse button prompts (Kenney input prompts) for the first two spell slots. */
 const MOUSE = ['asset:mouse-left.svg', 'asset:mouse-right.svg'].map(src => { const im = new Image(); im.src = src; return im; });
 /** Draw an element or form icon centred on (x, y), s units across. */
@@ -129,20 +154,21 @@ export function draw(): void {
     ctx.strokeStyle = shut ? '#6a6460' : '#b9a8ff'; ctx.lineWidth = 2; ctx.strokeRect(ex.x, ex.y, ex.w, ex.h);
     if (ex.w > ex.h) { ctx.fillStyle = shut ? '#9a948c' : '#e8e2ff'; ctx.font = `14px ${FB}`; ctx.textAlign = 'center'; // (a label at the top edge sits low enough to clear the zone name plaque)
       const top = ex.y < 50, t = shut ? `${ex.label} · sealed` : ex.label;
-      ctx.fillText(top ? `↑ ${t}` : `↓ ${t}`, ex.x + ex.w / 2, top ? ex.y + ex.h + 78 : ex.y - 8); continue; }
+      wtext(top ? `↑ ${t}` : `↓ ${t}`, ex.x + ex.w / 2, top ? ex.y + ex.h + 78 : ex.y - 8); continue; }
     ctx.fillStyle = '#e8e2ff'; ctx.font = `14px ${FB}`;
-    if (ex.x < 50) { ctx.textAlign = 'left'; ctx.fillText(`← ${ex.label}`, ex.x + ex.w + 8, ex.y + ex.h / 2 + 4); }
-    else { ctx.textAlign = 'right'; ctx.fillText(`${ex.label} →`, ex.x - 8, ex.y + ex.h / 2 + 4); }
+    if (ex.x < 50) { ctx.textAlign = 'left'; wtext(`← ${ex.label}`, ex.x + ex.w + 8, ex.y + ex.h / 2 + 4); }
+    else { ctx.textAlign = 'right'; wtext(`${ex.label} →`, ex.x - 8, ex.y + ex.h / 2 + 4); }
   }
   for (const n of z.npcs) {
-    ctx.fillStyle = '#0006'; circle(n.x + 3, n.y + 4, 14); ctx.fill();
-    ctx.fillStyle = n.c; circle(n.x, n.y, 14); ctx.fill();
-    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; ctx.fillText(n.name, n.x, n.y - 24);
-    ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; ctx.fillText(n.role, n.x, n.y + 30);
-    if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; ctx.fillText('Press E to talk', n.x, n.y + 46); }
+    // Villagers are people from the Dungeon Cartographer, seen from above; they turn to face you when you come near.
+    const near = Math.hypot(W.P.x - n.x, W.P.y - n.y) < 260, face = near ? Math.atan2(W.P.y - n.y, W.P.x - n.x) : Math.PI / 2;
+    if (!person(n.id, n.x, n.y, face)) { ctx.fillStyle = '#0006'; circle(n.x + 3, n.y + 4, 14); ctx.fill(); ctx.fillStyle = n.c; circle(n.x, n.y, 14); ctx.fill(); }
+    ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; wtext(n.name, n.x, n.y - 30);
+    ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; wtext(n.role, n.x, n.y + 36);
+    if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; wtext('Press E to talk', n.x, n.y + 52); }
     // A reward waiting with this person: a gold "!" bobbing over their name.
     if (questsReady(n.id).length) {
-      const by = n.y - 52 + Math.sin(W.time * 4) * 3;
+      const by = n.y - 60 + Math.sin(W.time * 4) * 3;
       ctx.fillStyle = '#1b1638'; circle(n.x, by, 11); ctx.fill(); ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 2; ctx.stroke();
       ctx.fillStyle = '#ffd76a'; ctx.font = `700 15px ${FT}`; inkText('!', n.x, by);
     }
@@ -184,7 +210,7 @@ export function draw(): void {
     ctx.fillStyle = '#0009'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2, 4);
     ctx.fillStyle = e.tier === 'boss' ? '#ff5d73' : '#7ee07e'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2 * Math.max(0, e.hp / e.max), 4);
     if (e.def.armored) { const open = armourOpen(e); ctx.strokeStyle = open ? '#ffd76a' : '#5a5048'; ctx.lineWidth = 5; ctx.setLineDash(open ? [] : [10, 6]); circle(e.x, e.y, e.r + 6); ctx.stroke(); ctx.setLineDash([]); }
-    if (e.tier !== 'normal') { ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 13px ${FB}`; ctx.fillText(`${e.name} · ${e.lvl}`, e.x, e.y - e.r - 14); }
+    if (e.tier !== 'normal') { ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 13px ${FB}`; wtext(`${e.name} · ${e.lvl}`, e.x, e.y - e.r - 14); }
   }
 
   for (const w of W.WV) {
@@ -219,11 +245,15 @@ export function draw(): void {
   }
   // the player (with a short trail while running)
   if (W.running) { trail.push([P.x, P.y]); if (trail.length > 8) trail.shift(); } else if (trail.length) trail.shift();
-  trail.forEach(([tx, ty], i) => { ctx.globalAlpha = (i + 1) / trail.length * .25; ctx.fillStyle = '#b9a8ff'; circle(tx, ty, P.r * (.5 + i / trail.length * .5)); ctx.fill(); });
-  ctx.globalAlpha = 1;
-  ctx.fillStyle = '#0006'; circle(P.x + 3, P.y + 4, P.r); ctx.fill();
+  const robe = ROBES[S.robe || 'purple'] || ROBES.purple;
+  trail.forEach(([tx, ty], i) => { ctx.globalAlpha = (i + 1) / trail.length * .25; ctx.fillStyle = robe; circle(tx, ty, P.r * (.5 + i / trail.length * .5)); ctx.fill(); });
   ctx.globalAlpha = P.iframes > 0 ? .5 : 1;
-  ctx.fillStyle = '#b9a8ff'; circle(P.x, P.y, P.r); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  // You: a young mage in your robe colour, turned towards where you aim; the staff's gem glows with your last element.
+  const aimA = Math.atan2(W.mouse.y / ZOOM + W.cam.y - P.y, W.mouse.x / ZOOM + W.cam.x - P.x);
+  if (!person('mage-' + (S.robe || 'purple'), P.x, P.y, aimA, W.gemEl ? ELEMENTS[W.gemEl].c : null)) {
+    ctx.fillStyle = '#0006'; circle(P.x + 3, P.y + 4, P.r); ctx.fill();
+    ctx.fillStyle = robe; circle(P.x, P.y, P.r); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
+  }
   ctx.globalAlpha = 1;
   let si = 0;
   if (P.st.water > 0 && P.soak > 0) for (let k = 0; k < P.soak; k++) { ctx.fillStyle = P.soak >= 3 ? '#9fd0ff' : ELEMENTS.water.c; circle(P.x - 8 + k * 8, P.y - 22, 3); ctx.fill(); }
@@ -231,7 +261,7 @@ export function draw(): void {
 
   ctx.textAlign = 'center';
   for (const t of W.TX) {
-    if (!settings.dmgNumbers && /^\d+$/.test(t.s)) continue; ctx.font = t.big ? `700 19px ${FB}` : `700 14px ${FB}`; ctx.globalAlpha = Math.min(1, t.t * 2); ctx.fillStyle = t.c; ctx.fillText(t.s, t.x, t.y); ctx.globalAlpha = 1; }
+    if (!settings.dmgNumbers && /^\d+$/.test(t.s)) continue; ctx.font = t.big ? `700 19px ${FB}` : `700 14px ${FB}`; ctx.globalAlpha = Math.min(1, t.t * 2); ctx.fillStyle = t.c; wtext(t.s, t.x, t.y, 3.5); ctx.globalAlpha = 1; }
   ctx.restore();
   if (z.dark) {
     // Dungeons are dark: only the area around you is lit.
@@ -281,10 +311,17 @@ function wrap(text: string, maxW: number): string[] {
 }
 
 /** Draw text so its visible ink, not its character box, is centred on (cx, cy). */
-function inkText(t: string, cx: number, cy: number): void {
+function inkText(t: string, cx: number, cy: number, outline = 0): void {
   ctx.textAlign = 'left'; ctx.textBaseline = 'alphabetic';
-  const m = ctx.measureText(t);
-  ctx.fillText(t, cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2);
+  const m = ctx.measureText(t), x = cx - (m.actualBoundingBoxRight - m.actualBoundingBoxLeft) / 2, y = cy + (m.actualBoundingBoxAscent - m.actualBoundingBoxDescent) / 2;
+  if (outline) { ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = outline; ctx.strokeStyle = OUTLINE; ctx.strokeText(t, x, y); ctx.restore(); }
+  ctx.fillText(t, x, y);
+}
+/** Text over the world gets a dark outline so it reads on any ground (snow, sand, lava…). */
+const OUTLINE = 'rgba(6,4,14,.92)';
+function wtext(t: string, x: number, y: number, w = 4): void {
+  ctx.save(); ctx.lineJoin = 'round'; ctx.lineWidth = w; ctx.strokeStyle = OUTLINE; ctx.strokeText(t, x, y); ctx.restore();
+  ctx.fillText(t, x, y);
 }
 const inside = (x: number, y: number, w: number, h: number): boolean => {
   const X = ax + x * sc, Y = ay + y * sc;
@@ -544,12 +581,12 @@ function hud(): void {
     anchor(VW / 2, 0);
     const t = W.banner.t, a = Math.min(1, (3.2 - t) / .4, t / .8);
     ctx.globalAlpha = Math.max(0, a);
-    ctx.fillStyle = '#e8e2ff'; ctx.font = `700 34px ${FT}`; inkText(W.banner.name, 0, 170);
+    ctx.fillStyle = '#e8e2ff'; ctx.font = `700 34px ${FT}`; inkText(W.banner.name, 0, 170, 6);
     const w = ctx.measureText(W.banner.name).width / 2 + 24;
     const g = ctx.createLinearGradient(0, 0, 160, 0); g.addColorStop(0, '#c9a65a'); g.addColorStop(1, '#c9a65a00');
     ctx.lineWidth = 1.5;
     for (const sgn of [-1, 1]) { ctx.save(); ctx.scale(sgn, 1); ctx.strokeStyle = g; ctx.translate(w, 0); ctx.beginPath(); ctx.moveTo(0, 170); ctx.lineTo(160, 170); ctx.stroke(); ctx.restore(); }
-    ctx.fillStyle = '#c9c2ec'; ctx.font = `italic 15px ${FB}`; inkText(W.banner.sub, 0, 200);
+    ctx.fillStyle = '#c9c2ec'; ctx.font = `italic 15px ${FB}`; inkText(W.banner.sub, 0, 200, 4);
     ctx.globalAlpha = 1;
   }
 
