@@ -1,5 +1,5 @@
 import { ZONES } from './data/world';
-import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain } from './state';
+import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M } from './state';
 import { W, VW, VH, blankEnt, txt } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
@@ -77,7 +77,8 @@ export function update(dt: number): void {
   const mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0);
   const my = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
   const ml = Math.hypot(mx, my) || 1;
-  const speed = 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
+  const holding = (f: string) => W.chan.some((c, i) => c.on && S.slots[i].form === f);
+  const speed = 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0) + (holding('channel') && M('channel', 'Fluid') ? .3 : 0) + (holding('aura') && M('aura', 'Swiftness') ? .2 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
   P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
   const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
   for (const [hx, hy, hw, hh] of z.houses || []) {
@@ -104,7 +105,8 @@ export function update(dt: number): void {
   tickStatus(P, dt, false);
 
   // casting: left mouse or 1 for slot 1, right mouse or 2 for slot 2, 3 and 4 for the rest
-  for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt);
+  const unbroken = W.chan.some((c, i) => c.on && S.slots[i].form === 'channel') && M('channel', 'Unbroken') ? 1.3 : 1;
+  for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt * unbroken);
   if (!z.safe) {
     const [ax, ay] = aim();
     const pressed = [W.mouse.l || !!k['1'], W.mouse.r || !!k['2'], !!k['3'], !!k['4']];

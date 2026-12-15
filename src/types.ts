@@ -57,6 +57,8 @@ export interface RuneE {
 export interface WaveE {
   team: Team; x: number; y: number; dx: number; dy: number; dist: number; max: number; w: number;
   el: El; dmg: number; hit: Ent[]; mods: Mods | null; grow: boolean; push: boolean; crash: boolean; near: number;
+  /** A wave rolling back after Rebound; it does not rebound again. */
+  back?: boolean;
 }
 /** An enemy attack that warns before it lands, so it can be dodged. */
 export interface Tele {

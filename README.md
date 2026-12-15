@@ -15,11 +15,11 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.8)
+## What is in the game (v0.9)
 
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
-- **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Milestones of all ten elements and of ball, lance and nova are two-way choices that merge into a stronger version once both are open; the other forms still have a single option.
+- **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Every milestone of all ten elements and ten forms is a two-way choice; once deep mastery opens the skipped option, the two merge into a stronger version.
 - **Magic so far:** four base elements (fire, earth, water, wind) and six fusions (steel, steam, lightning, plant, sand, frost); four base forms (ball, lance, nova, channel) and six fusions (chain, rune, orbit, wave, beam, aura). Channel, Orbit, Beam and Aura are held spells that drain mana while you hold the button.
 - **Spell slots:** four slots, each an element plus a form, set in the spellbook (T or Tab).
 - **Arcane insight:** a level for every 5 total mastery, each with a small general reward, plus landmark rewards for breadth. The spellbook only shows magic you have seen and levels you can see ahead.

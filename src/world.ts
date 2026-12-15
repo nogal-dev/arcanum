@@ -22,7 +22,7 @@ export const W = {
   cam: { x: 0, y: 0 },
   keys: {} as Record<string, boolean>,
   mouse: { x: VW / 2, y: VH / 2, l: false, r: false },
-  counters: { steamHits: 0, sandCasts: 0, frostHits: 0, lightningCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
+  counters: { pulses: 0, runes: 0, steamHits: 0, sandCasts: 0, frostHits: 0, lightningCasts: 0, windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0, convergeCasts: 0, earthHits: 0, backdraft: 0, geyser: 0, novas: 0 },
   pulseT: 0, orbitA: 0, orbitHit: new Map<Ent, number>(),
   deadT: 0, talkTo: '' as string,
   /** Seconds left in which hits carry an extra element (Convergence). */

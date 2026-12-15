@@ -1,4 +1,4 @@
-import type { El, Form, Mods, Proj, Enemy, Ent } from './types';
+import type { El, Form, Mods, Proj, Enemy, Ent, WaveE } from './types';
 import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
@@ -120,13 +120,16 @@ const CAST: Partial<Record<Form, Caster>> = {
     const P = W.P;
     let cur: Enemy | null = nearestEnemy(tx, ty, 160) || nearestEnemy(P.x, P.y, 320);
     if (!cur) return;
-    const jumps = 3 + (M('chain', 'Arc') ? 1 : 0), reach = 160 * (1 + mods.range), step = M('chain', 'Overcharge') ? 1.15 : .85;
+    const jumps = 3 + (M('chain', 'Arc') ? 1 : 0) + (M('chain', 'Storm chain') ? 2 : 0), reach = 160 * (1 + mods.range) * (M('chain', 'Long arc') ? 1.4 : 1), step = M('chain', 'Overcharge') ? 1.15 : .85;
     const done: Ent[] = [], first = cur, id = webId++;
     const strike = (from: { x: number; y: number }, e: Enemy, k: number) => {
       line(from.x, from.y, e.x, e.y, ELEMENTS[el].c, 3); hitEnemy(e, base * k, el, mods, { form: 'chain' }); done.push(e);
       if (M('chain', 'Web')) { e.web = 3; e.webId = id; }
+      if (M('chain', 'Static web')) e.stun = Math.max(e.stun, .3);
+      if (M('chain', 'Leech')) P.mana = Math.min(P.maxMana, P.mana + 1);
     };
     strike(P, cur, 1);
+    if (M('chain', 'Double strike')) after(.12, () => { if (first.hp > 0) { line(P.x, P.y, first.x, first.y, ELEMENTS[el].c, 3); hitEnemy(first, base, el, mods, { form: 'chain', noProc: true }); } });
     let k = 1, prev: Enemy = cur;
     for (let j = 1; j < jumps; j++) {
       k *= step;
@@ -145,19 +148,25 @@ const CAST: Partial<Record<Form, Caster>> = {
     const trap = M('rune', 'Trap') || M('rune', 'Sigil');
     const place = (px: number, py: number) => W.RU.push({
       team: 'player', x: px, y: py, t: trap ? 0 : .9 * (M('rune', 'Quick') ? .6 : 1), trap,
-      life: M('rune', 'Sigil') ? 60 : trap ? 8 : 0, el, dmg: base, r: 70 * (1 + mods.area), mods,
+      life: M('rune', 'Sigil') ? 60 : trap ? 8 : 0, el, dmg: base * k, r: 70 * (1 + mods.area) * (M('rune', 'Wide rune') ? 1.3 : 1),
+      mods: M('rune', 'Imprinted') ? { ...mods, statusDur: mods.statusDur + 1 } : mods,
     });
-    place(x, y);
-    if (M('rune', 'Pair')) place(x - dy / d * 70, y + dx / d * 70);
+    // Pair: two runes. Triad: three at 60%. Both: three at full damage.
+    const n = M('rune', 'Triad') ? 3 : M('rune', 'Pair') ? 2 : 1, k = M('rune', 'Triad') && !merged('rune', 14) ? .6 : 1;
+    if (n === 1) place(x, y);
+    else for (let j = 0; j < n; j++) { const a = j * Math.PI * 2 / n; place(x + Math.cos(a) * 60, y + Math.sin(a) * 60); }
+    if (M('rune', 'Glyph storm') && ++W.counters.runes % 4 === 0) for (const e of W.E.filter(e => e.hp > 0).sort((p, q) => Math.hypot(p.x - P.x, p.y - P.y) - Math.hypot(q.x - P.x, q.y - P.y)).slice(0, 3)) place(e.x, e.y);
     if (M('rune', 'Sigil')) { const mine = W.RU.filter(r => r.team === 'player' && r.trap); while (mine.length > 5) W.RU.splice(W.RU.indexOf(mine.shift()!), 1); }
   },
   wave(el, base, mods, tx, ty) {
     const P = W.P, a = Math.atan2(ty - P.y, tx - P.x);
-    const send = () => W.WV.push({
-      team: 'player', x: P.x, y: P.y, dx: Math.cos(a), dy: Math.sin(a), dist: 0, max: 300 * (1 + mods.range),
-      w: 45 * (1 + mods.area) * (M('wave', 'Broad') ? 1.3 : 1), el, dmg: base, hit: [], mods,
+    const fan = M('wave', 'Fan'), k = fan && !merged('wave', 14) ? .6 : 1;
+    const wm = { ...mods, speed: mods.speed + (M('wave', 'Swift wave') ? .4 : 0), statusDur: mods.statusDur + (M('wave', 'Erode') ? 1 : 0) };
+    const send = () => { for (const da of fan ? [-.5, 0, .5] : [0]) W.WV.push({
+      team: 'player', x: P.x, y: P.y, dx: Math.cos(a + da), dy: Math.sin(a + da), dist: 0, max: 300 * (1 + mods.range),
+      w: 45 * (1 + mods.area) * (M('wave', 'Broad') ? 1.3 : 1), el, dmg: base * k, hit: [], mods: wm,
       grow: M('wave', 'Tsunami'), push: M('wave', 'Momentum'), crash: M('wave', 'Crash'), near: 9e9,
-    });
+    }); };
     send();
     if (M('wave', 'Double')) after(.3, send);
   },
@@ -182,30 +191,41 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
     const range = 220 * (1 + mods.range) * (M('channel', 'Steady') ? 1.2 : 1);
     const hits = W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, P.x, P.y, P.x + ca * range, P.y + sa * range, 14 + e.r) >= 0)
       .sort((p, q) => Math.hypot(p.x - P.x, p.y - P.y) - Math.hypot(q.x - P.x, q.y - P.y));
-    const t = hits[0], ex = t ? t.x : P.x + ca * range, ey = t ? t.y : P.y + sa * range;
+    const t = hits[0], ex = M('channel', 'Penetrate') && hits[1] ? hits[1].x : t ? t.x : P.x + ca * range, ey = M('channel', 'Penetrate') && hits[1] ? hits[1].y : t ? t.y : P.y + sa * range;
     line(P.x, P.y, ex, ey, c, 4 + Math.random() * 3, .06);
     if (t && ch.t <= 0) {
       ch.t = .15 / (1 + mods.cdr);
-      const k = 1 + (M('channel', 'Intensify') ? Math.min(.5, ch.held * .1) : 0);
+      const k = (1 + (M('channel', 'Intensify') ? Math.min(.5, ch.held * .1) : 0)) * (M('channel', 'Focus point') ? 1.2 : 1);
       hitEnemy(t, base * k, el, mods, { form: 'channel', noProc: Math.random() > .3 });
+      if (M('channel', 'Penetrate') && hits[1]) hitEnemy(hits[1], base * k * .7, el, mods, { form: 'channel', noProc: true });
+      if (M('channel', 'Siphon')) P.mana = Math.min(P.maxMana, P.mana + P.maxMana * .02);
       if (M('channel', 'Split stream')) { const o = nearestEnemy(t.x, t.y, 100, [t]); if (o) { line(t.x, t.y, o.x, o.y, c, 3, .08); hitEnemy(o, base * k * .5, el, mods, { form: 'channel', noProc: true }); } }
       if (M('channel', 'Torrent') && Math.floor(ch.held / 3) > Math.floor((ch.held - .15) / 3)) { ring(t.x, t.y, 40, c, .3); hitEnemy(t, base * 3, el, mods, { form: 'channel' }); }
     }
   } else if (form === 'beam') {
-    const len = 380 * (1 + mods.range) * (M('beam', 'Long beam') ? 1.3 : 1), hw = 10 * (1 + mods.area) * (M('beam', 'Sunbeam') ? 3 : 1);
-    const x2 = P.x + ca * len, y2 = P.y + sa * len;
-    line(P.x, P.y, x2, y2, c, hw * 1.6, .06);
-    const ends: [number, number, number, number][] = [[P.x, P.y, x2, y2]];
-    if (M('beam', 'Prism')) for (const da of [-.45, .45]) { const ex = x2 + Math.cos(a + da) * 160, ey = y2 + Math.sin(a + da) * 160; line(x2, y2, ex, ey, c, hw, .06); ends.push([x2, y2, ex, ey]); }
+    const len = 380 * (1 + mods.range) * (M('beam', 'Long beam') ? 1.3 : 1), hw = 10 * (1 + mods.area) * (M('beam', 'Sunbeam') ? 3 : 1) * (M('beam', 'Wide beam') ? 1.5 : 1);
+    if (M('beam', 'Ignite')) mods.statusDur += 1;
+    if (M('beam', 'Lens')) mods.crit += .25;
+    // Twin rays: two parallel rays (60%, or full when merged with Prism); Prism splits each ray at its end.
+    const offs = M('beam', 'Twin rays') ? [-14, 14] : [0], rayK = M('beam', 'Twin rays') && !merged('beam', 14) ? .6 : 1;
+    const ends: [number, number, number, number, number][] = [];
+    for (const o of offs) {
+      const sx = P.x - sa * o, sy = P.y + ca * o, x2 = sx + ca * len, y2 = sy + sa * len;
+      line(sx, sy, x2, y2, c, hw * 1.6, .06); ends.push([sx, sy, x2, y2, rayK]);
+      if (M('beam', 'Prism')) for (const da of [-.45, .45]) { const ex = x2 + Math.cos(a + da) * 160, ey = y2 + Math.sin(a + da) * 160; line(x2, y2, ex, ey, c, hw, .06); ends.push([x2, y2, ex, ey, rayK * .5]); }
+    }
+    if (M('beam', 'Overheat') && Math.floor(ch.held / 2) > Math.floor((ch.held - dt) / 2)) {
+      for (const [x, y, xx, yy] of ends) { line(x, y, xx, yy, '#ffffff', hw * 3, .3); for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, xx, yy, hw * 2 + e.r) >= 0) hitEnemy(e, base * 2, el, mods, { form: 'beam', noProc: true }); }
+    }
     if (ch.t <= 0) {
       ch.t = .2 / (1 + mods.cdr);
       const hit = new Set<Ent>();
-      ends.forEach(([x, y, xx, yy], j) => {
+      ends.forEach(([x, y, xx, yy, rk]) => {
         for (const e of W.E) if (e.hp > 0 && !hit.has(e) && onSegment(e.x, e.y, x, y, xx, yy, hw + e.r) >= 0) {
           hit.add(e);
           const n = (W.beamHits.get(e) || 0) + 1; W.beamHits.set(e, n);
           const burn = M('beam', 'Burn-in') ? Math.min(2, 1 + n * .08) : 1;
-          hitEnemy(e, base * (M('beam', 'Focus') ? 1.2 : 1) * burn * (j ? .5 : 1), el, mods, { form: 'beam', noProc: Math.random() > .3 });
+          hitEnemy(e, base * (M('beam', 'Focus') ? 1.2 : 1) * burn * rk, el, mods, { form: 'beam', noProc: Math.random() > .3 });
         }
       });
       for (const e of [...W.beamHits.keys()]) if (!hit.has(e)) W.beamHits.delete(e);
@@ -214,15 +234,19 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
     const n = 3 + (M('orbit', 'Satellite') ? 1 : 0), R = 62 * (M('orbit', 'Wide orbit') ? 1.3 : 1), big = M('orbit', 'Planetary') ? 2 : 1;
     ch.ang += dt * 3 * (M('orbit', 'Swift orbit') ? 1.4 : 1) * (1 + mods.speed);
     W.orbs = [];
-    for (let k = 0; k < n; k++) {
-      const oa = ch.ang + k * Math.PI * 2 / n, ox = P.x + Math.cos(oa) * R, oy = P.y + Math.sin(oa) * R, r = 8 * big * (1 + mods.area * .5);
+    const rings: [number, number][] = [[R, 1]];
+    if (M('orbit', 'Twin rings')) rings.push([R * .55, -1]);
+    if (M('orbit', 'Gravity')) for (const e of enemiesNear(P.x, P.y, R + 80)) { e.kx += (P.x - e.x) * 2 * dt * 10; e.ky += (P.y - e.y) * 2 * dt * 10; }
+    for (const [RR, dir] of rings) for (let k = 0; k < n; k++) {
+      const oa = dir * ch.ang + k * Math.PI * 2 / n, ox = P.x + Math.cos(oa) * RR, oy = P.y + Math.sin(oa) * RR, r = 8 * big * (1 + mods.area * .5);
+      if (M('orbit', 'Shield')) for (const q of W.PR) if (q.team === 'enemy' && Math.hypot(q.x - ox, q.y - oy) < r + q.r + 4) { q.life = 0; q.hit.push(P); ring(q.x, q.y, 14, c, .2); }
       W.orbs.push({ x: ox, y: oy, r, el });
       for (const e of W.E) {
         if (e.hp <= 0 || Math.hypot(e.x - ox, e.y - oy) > e.r + r) continue;
         const last = W.orbitHit.get(e) || -9;
         if (W.time - last < .4) continue;
         W.orbitHit.set(e, W.time);
-        hitEnemy(e, base * big, el, mods, { form: 'orbit' });
+        hitEnemy(e, base * big * (M('orbit', 'Heavy orbit') ? 1.3 : 1), el, mods, { form: 'orbit' });
       }
     }
   } else {
@@ -231,9 +255,14 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
     if (ch.t <= 0) {
       ch.t = .5 * (M('aura', 'Fast pulse') ? .7 : 1) / (1 + mods.cdr);
       ring(P.x, P.y, R, c, .3);
+      // Repel pushes out, Gravity well pulls in; with both, pulses alternate.
+      const pulseN = ++W.counters.pulses, out = M('aura', 'Repel') && (!M('aura', 'Gravity well') || pulseN % 2 === 0), pull = M('aura', 'Gravity well') && !out;
       for (const e of enemiesNear(P.x, P.y, R)) {
-        hitEnemy(e, base, el, mods, { form: 'aura', noProc: Math.random() > .3 });
-        if (M('aura', 'Repel')) { const d = Math.hypot(e.x - P.x, e.y - P.y) || 1; e.kx += (e.x - P.x) / d * 180; e.ky += (e.y - P.y) / d * 180; }
+        hitEnemy(e, base * (M('aura', 'Potent') ? 1.25 : 1), el, mods, { form: 'aura', noProc: Math.random() > .3 });
+        const d = Math.hypot(e.x - P.x, e.y - P.y) || 1;
+        if (out) { e.kx += (e.x - P.x) / d * 180; e.ky += (e.y - P.y) / d * 180; }
+        if (pull) { e.kx -= (e.x - P.x) / d * 160; e.ky -= (e.y - P.y) / d * 160; }
+        if (M('aura', 'Mana well')) P.mana = Math.min(P.maxMana, P.mana + 1);
       }
       if (M('aura', 'Sanctum')) P.hp = Math.min(P.max, P.hp + P.max * .01);
     }
@@ -251,6 +280,11 @@ export function release(i: number): void {
         pierce: 1, hit: [], child: true, bounce: 0, homing: false, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 20 });
     }
     W.orbs = [];
+  }
+  if (slot?.form === 'orbit' && M('orbit', 'Collapse')) { ring(W.P.x, W.P.y, 220, '#b9a8ff', .3); for (const e of enemiesNear(W.P.x, W.P.y, 220)) { e.kx += (W.P.x - e.x) * 4; e.ky += (W.P.y - e.y) * 4; } }
+  if (slot?.form === 'aura' && slot.el && M('aura', 'Release') && W.aura.r > 0) {
+    const R = W.aura.r * 1.3, el = slot.el, m = modsFor(el, 'aura');
+    ring(W.P.x, W.P.y, R, ELEMENTS[el].c, .5); for (const e of enemiesNear(W.P.x, W.P.y, R)) hitEnemy(e, FORM_BASE.aura.dmg * 3, el, m, { form: 'aura' });
   }
   if (slot?.form === 'aura') W.aura = { r: 0, el: 'fire' };
   if (slot?.form === 'beam') W.beamHits.clear();
@@ -343,6 +377,7 @@ export function updateSpells(dt: number): void {
   }
   W.RU = W.RU.filter(r => r.trap || r.t > 0);
 
+  const returning: WaveE[] = [];
   for (const w of W.WV) {
     const sp = 320 * (1 + (w.mods?.speed || 0)) * dt;
     w.x += w.dx * sp; w.y += w.dy * sp; w.dist += sp;
@@ -362,9 +397,12 @@ export function updateSpells(dt: number): void {
     if (w.dist >= w.max) {
       if (w.team === 'enemy' && !w.hit.length && w.near < 40) dodged(w.el, 'wave');
       if (w.crash && w.team === 'player') { ring(w.x, w.y, 60, c); for (const e of enemiesNear(w.x, w.y, 60)) hitEnemy(e, w.dmg * .5, w.el, w.mods || ZERO, { form: 'wave', noProc: true }); }
+      if (w.team === 'player' && !w.back && M('wave', 'Maelstrom')) W.SU.push({ kind: 'tornado', x: w.x, y: w.y, t: 3, el: w.el, dmg: w.dmg * .3, cd: 0 });
+      // Rebound: the wave rolls back once, hitting again for 60%.
+      if (w.team === 'player' && !w.back && M('wave', 'Rebound')) returning.push({ ...w, dx: -w.dx, dy: -w.dy, dist: 0, dmg: w.dmg * .6, hit: [], crash: false, back: true });
     }
   }
-  W.WV = W.WV.filter(w => w.dist < w.max);
+  W.WV = W.WV.filter(w => w.dist < w.max).concat(returning);
 
   for (const s of W.SU) {
     s.t -= dt; s.cd -= dt;
@@ -382,6 +420,7 @@ function erupt(r: { team: string; x: number; y: number; r: number; el: El; dmg: 
   ring(r.x, r.y, r.r, ELEMENTS[r.el].c, .4);
   if (r.team === 'player') {
     for (const e of enemiesNear(r.x, r.y, r.r)) hitEnemy(e, r.dmg, r.el, r.mods || ZERO, { form: 'rune' });
+    if (M('rune', 'Afterburst') && r.dmg > 0) { const rr = { ...r, dmg: r.dmg * .5 }; after(.45, () => { ring(rr.x, rr.y, rr.r, ELEMENTS[rr.el].c, .3); for (const e of enemiesNear(rr.x, rr.y, rr.r)) hitEnemy(e, rr.dmg, rr.el, rr.mods || ZERO, { form: 'rune', noProc: true }); }); }
     if (M('rune', 'Chain reaction')) for (const o of W.RU) if (o !== r && o.team === 'player' && Math.hypot(o.x - r.x, o.y - r.y) < 140) { o.trap = false; o.t = Math.min(o.t > 0 ? o.t : .12, .12); }
   } else {
     const d = Math.hypot(W.P.x - r.x, W.P.y - r.y);

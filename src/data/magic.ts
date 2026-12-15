@@ -75,8 +75,11 @@ export const FORMS: Record<Form, FormDef> = {
     [21, 'Volley', 'Cast three balls in a fan.', 'Barrage', 'Cast five balls in a fan at 80% damage.', 'Cast six balls in a fan at full damage.'],
     [30, 'Meteor', 'Every sixth ball is huge and hits three times as hard.', 'Rapid', 'Ball cooldown is 25% shorter.', 'Every fourth ball is a meteor, and the cooldown is 25% shorter.']] },
   chain: { id: 'chain', name: 'Chain', kind: 'derived', parents: ['ball', 'lance'], ang: -30, desc: 'Strikes the enemy nearest your aim, then jumps to two more.', miles: [
-    [3, 'Arc', 'Jumps to one more enemy.'], [8, 'Fork', 'The first jump splits in two.'], [14, 'Return', 'The chain comes back to its first target.'],
-    [21, 'Overcharge', 'Each jump hits harder instead of weaker.'], [30, 'Web', 'Chained enemies share 20% of the damage any of them takes.']] },
+    [3, 'Arc', 'Jumps to one more enemy.', 'Long arc', 'Jumps reach 40% further.', 'Jumps to one more enemy and reaches 40% further.'],
+    [8, 'Fork', 'The first jump splits in two.', 'Double strike', 'The chain strikes its first target twice.', 'The first target is struck twice and the first jump splits.'],
+    [14, 'Return', 'The chain comes back to its first target.', 'Leech', 'Each enemy the chain hits gives back 1 mana.', 'The chain returns to its first target and feeds you mana.'],
+    [21, 'Overcharge', 'Each jump hits harder instead of weaker.', 'Storm chain', 'Two more jumps.', 'Two more jumps, each hitting harder than the last.'],
+    [30, 'Web', 'Chained enemies share 20% of the damage any of them takes.', 'Static web', 'Chained enemies are stunned for 0.3 seconds.', 'Chained enemies share damage and are stunned.']] },
   lance: { id: 'lance', name: 'Lance', kind: 'base', ang: 30, desc: 'A line toward your aim that pierces everything in its path.', miles: [
     [3, 'Reach', 'Lances are 30% longer.', 'Thrust', 'The first enemy hit takes 25% more damage.', 'Lances are 30% longer, and the first enemy hit takes 25% more.'],
     [8, 'Impale', 'The first enemy hit is pinned for a moment.', 'Skewer', 'Each enemy pierced makes the lance 15% stronger for the next.', 'The first enemy is pinned, and each enemy pierced strengthens the lance.'],
@@ -84,8 +87,11 @@ export const FORMS: Record<Form, FormDef> = {
     [21, 'Linger', 'The line hits again after a second, at half damage.', 'Recall', 'The lance snaps back along its line, hitting again at 70%.', 'The lance snaps back for 70%, then the line hits again after a second.'],
     [30, 'Sweep', 'Three lances sweep across an arc.', 'Seeker', 'Two extra lances fly at the nearest other enemies.', 'Three lances sweep across an arc, and two more seek out other enemies.']] },
   wave: { id: 'wave', name: 'Wave', kind: 'derived', parents: ['lance', 'nova'], ang: 90, desc: 'A wide arc that rolls forward from you.', miles: [
-    [3, 'Broad', 'Waves are 30% wider.'], [8, 'Momentum', 'Waves carry enemies along with them.'], [14, 'Double', 'A second wave follows the first.'],
-    [21, 'Crash', 'Waves burst when they reach the end of their path.'], [30, 'Tsunami', 'Waves grow larger the farther they travel.']] },
+    [3, 'Broad', 'Waves are 30% wider.', 'Swift wave', 'Waves travel 40% faster.', 'Waves are 30% wider and 40% faster.'],
+    [8, 'Momentum', 'Waves carry enemies along with them.', 'Erode', 'Waves apply their status twice as long.', 'Waves carry enemies and leave long-lasting statuses.'],
+    [14, 'Double', 'A second wave follows the first.', 'Fan', 'Waves roll out in three directions at 60% damage.', 'Three waves roll out, each followed by a second.'],
+    [21, 'Crash', 'Waves burst when they reach the end of their path.', 'Rebound', 'Waves roll back toward you, hitting again for 60%.', 'Waves burst at the end, then roll back.'],
+    [30, 'Tsunami', 'Waves grow larger the farther they travel.', 'Maelstrom', 'Waves leave a whirlpool where they end.', 'Waves grow as they travel and leave a whirlpool.']] },
   nova: { id: 'nova', name: 'Nova', kind: 'base', ang: 150, desc: 'A ring that hits everything around you.', miles: [
     [3, 'Wide', 'Radius is 25% larger.', 'Dense', 'Nova deals 25% more damage.', 'Radius is 25% larger and nova deals 25% more damage.'],
     [8, 'Echo', 'A second, weaker nova follows half a second later.', 'Recoil', 'Nova throws enemies away from you.', 'Nova throws enemies back, and a second nova follows.'],
@@ -93,20 +99,35 @@ export const FORMS: Record<Form, FormDef> = {
     [21, 'Ripple', 'Radius is 40% larger again.', 'Edge', 'Enemies near the edge of the nova take 50% more damage.', 'Radius is 40% larger, and the edge hits 50% harder.'],
     [30, 'Pulse', 'A weak nova pulses around you every 3 seconds on its own.', 'Supernova', 'Every fourth nova is twice as large and twice as strong.', 'Novas pulse on their own, and every fourth one is a supernova.']] },
   channel: { id: 'channel', name: 'Channel', kind: 'base', ang: 0, desc: 'Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.', miles: [
-    [3, 'Steady', 'The stream reaches 20% further.'], [8, 'Intensify', 'The stream grows 10% stronger every second you hold it, up to 50%.'], [14, 'Split stream', 'The stream also strikes a second enemy near the first.'],
-    [21, 'Efficient', 'Channelled spells drain 30% less mana.'], [30, 'Torrent', 'Every 3 seconds held, the stream surges for 300%.']] },
+    [3, 'Steady', 'The stream reaches 20% further.', 'Focus point', 'The stream deals 20% more damage.', 'The stream reaches 20% further and hits 20% harder.'],
+    [8, 'Intensify', 'The stream grows 10% stronger every second you hold it, up to 50%.', 'Siphon', 'Each stream hit gives back 2% of your mana.', 'The stream grows stronger as you hold it and feeds your mana.'],
+    [14, 'Split stream', 'The stream also strikes a second enemy near the first.', 'Penetrate', 'The stream passes through its first target to the one behind.', 'The stream pierces its target and splits to another nearby.'],
+    [21, 'Efficient', 'Channelled spells drain 30% less mana.', 'Fluid', 'You move 30% faster while channelling.', 'Channelling drains 30% less and you move 30% faster.'],
+    [30, 'Torrent', 'Every 3 seconds held, the stream surges for 300%.', 'Unbroken', 'While channelling, your other spells recover 30% faster.', 'The stream surges every 3 seconds, and your other spells recover faster.']] },
   orbit: { id: 'orbit', name: 'Orbit', kind: 'derived', parents: ['ball', 'channel'], ang: 0, desc: 'Hold to keep balls circling you; they strike every enemy they touch.', miles: [
-    [3, 'Satellite', 'One more ball circles you.'], [8, 'Wide orbit', 'Balls circle 30% further out.'], [14, 'Fling', 'Letting go hurls the circling balls outward.'],
-    [21, 'Swift orbit', 'Balls circle 40% faster.'], [30, 'Planetary', 'Circling balls are twice as large and hit twice as hard.']] },
+    [3, 'Satellite', 'One more ball circles you.', 'Heavy orbit', 'Circling balls hit 30% harder.', 'One more ball, and all of them hit 30% harder.'],
+    [8, 'Wide orbit', 'Balls circle 30% further out.', 'Twin rings', 'A second ring of balls circles the other way, closer in.', 'Two rings of balls, the outer one 30% wider.'],
+    [14, 'Fling', 'Letting go hurls the circling balls outward.', 'Collapse', 'Letting go pulls nearby enemies toward you.', 'Letting go pulls enemies in, then hurls the balls at them.'],
+    [21, 'Swift orbit', 'Balls circle 40% faster.', 'Shield', 'Circling balls destroy enemy projectiles they touch.', 'Faster balls that also block enemy projectiles.'],
+    [30, 'Planetary', 'Circling balls are twice as large and hit twice as hard.', 'Gravity', 'Circling balls pull nearby enemies toward you.', 'Huge, heavy balls that pull enemies into their path.']] },
   beam: { id: 'beam', name: 'Beam', kind: 'derived', parents: ['lance', 'channel'], ang: 0, desc: 'Hold to fire a continuous ray toward your aim that pierces everything in its path.', miles: [
-    [3, 'Focus', 'The beam deals 20% more damage.'], [8, 'Long beam', 'The beam is 30% longer.'], [14, 'Prism', 'The beam splits in two at its end.'],
-    [21, 'Burn-in', 'Enemies kept in the beam take more damage the longer they stay, up to double.'], [30, 'Sunbeam', 'The beam is three times as wide.']] },
+    [3, 'Focus', 'The beam deals 20% more damage.', 'Wide beam', 'The beam is 50% wider.', 'The beam is 50% wider and 20% stronger.'],
+    [8, 'Long beam', 'The beam is 30% longer.', 'Ignite', 'The beam applies its status twice as long.', 'A longer beam that leaves long-lasting statuses.'],
+    [14, 'Prism', 'The beam splits in two at its end.', 'Twin rays', 'Two parallel rays at 60% damage.', 'Two parallel rays at full damage, each splitting at its end.'],
+    [21, 'Burn-in', 'Enemies kept in the beam take more damage the longer they stay, up to double.', 'Overheat', 'Every 2 seconds held, the beam flares along its whole line for 200%.', 'The beam builds up on its targets and flares every 2 seconds.'],
+    [30, 'Sunbeam', 'The beam is three times as wide.', 'Lens', 'Beam hits have +25% critical chance.', 'A beam three times as wide that crits 25% more often.']] },
   aura: { id: 'aura', name: 'Aura', kind: 'derived', parents: ['nova', 'channel'], ang: 0, desc: 'Hold to surround yourself with a field that pulses against every enemy inside.', miles: [
-    [3, 'Wider aura', 'The aura is 25% larger.'], [8, 'Fast pulse', 'The aura pulses 30% faster.'], [14, 'Repel', 'Each pulse pushes enemies out.'],
-    [21, 'Ward', 'You take 15% less damage while holding an aura.'], [30, 'Sanctum', 'Each pulse heals you for 1% of your health.']] },
+    [3, 'Wider aura', 'The aura is 25% larger.', 'Potent', 'The aura deals 25% more damage.', 'The aura is 25% larger and 25% stronger.'],
+    [8, 'Fast pulse', 'The aura pulses 30% faster.', 'Mana well', 'Each enemy a pulse hits gives back 1 mana.', 'Faster pulses that feed your mana.'],
+    [14, 'Repel', 'Each pulse pushes enemies out.', 'Gravity well', 'Each pulse pulls enemies in.', 'Pulses alternate between pulling enemies in and throwing them out.'],
+    [21, 'Ward', 'You take 15% less damage while holding an aura.', 'Swiftness', 'You move 20% faster while holding an aura.', 'While holding an aura you take 15% less damage and move 20% faster.'],
+    [30, 'Sanctum', 'Each pulse heals you for 1% of your health.', 'Release', 'Letting go of the aura releases a nova for 300%.', 'Pulses heal you, and letting go releases a great nova.']] },
   rune: { id: 'rune', name: 'Rune', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
-    [3, 'Quick', 'Runes erupt 40% sooner.'], [8, 'Trap', 'Runes wait until an enemy steps on them.'], [14, 'Pair', 'Place two runes per cast.'],
-    [21, 'Chain reaction', 'An eruption sets off nearby runes.'], [30, 'Sigil', 'Up to five runes wait as traps for as long as needed.']] },
+    [3, 'Quick', 'Runes erupt 40% sooner.', 'Wide rune', 'Runes are 30% larger.', 'Runes erupt sooner and cover 30% more ground.'],
+    [8, 'Trap', 'Runes wait until an enemy steps on them.', 'Afterburst', 'Runes erupt a second time for half damage.', 'Runes wait as traps and erupt twice.'],
+    [14, 'Pair', 'Place two runes per cast.', 'Triad', 'Place three runes around your aim at 60% damage.', 'Place three runes per cast at full damage.'],
+    [21, 'Chain reaction', 'An eruption sets off nearby runes.', 'Imprinted', 'Rune eruptions apply their status twice as long.', 'Eruptions set off nearby runes and leave long-lasting statuses.'],
+    [30, 'Sigil', 'Up to five runes wait as traps for as long as needed.', 'Glyph storm', 'Every fourth rune cast also places runes under up to three enemies.', 'Runes wait forever, and every fourth cast seeds runes under enemies.']] },
 };
 export const FORM_IDS = Object.keys(FORMS) as Form[];
 /** Held forms run while you hold the button, draining mana each second instead of having a cooldown. */
