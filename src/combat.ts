@@ -51,7 +51,8 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.stun > 0 || e.frozen > 0 || e.st.plant > 0) return 0;
   let f = 1;
   if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
-  if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
+  // Soaked: slowed 15% (40% with Undertow).
+  if (e.st.water > 0) f *= 1 - (byPlayerMilestones && M('water', 'Undertow') ? .4 : .15);
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
   if (e.st.sand > 0) f *= 1 - (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15);
   if (e.st.steam > 0 && byPlayerMilestones && M('steam', 'Choke')) f *= .75;
@@ -85,6 +86,8 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     push(t, fromX, fromY, 110 * str * (pm('wind', 'Gust') ? 1.6 : 1));
     if (pm('wind', 'Updraft')) t.stun = Math.max(t.stun, .4);
   } else if (el === 'water') {
+    // Each soak on an already soaked target adds a layer, up to 3.
+    t.soak = t.st.water > 0 ? Math.min(3, t.soak + 1) : 1;
     if (pm('water', 'Drench')) dur *= 2;
     if (byPlayer && S.seals.includes('tides')) dur *= 1.5;
   } else if (el === 'frost') {
@@ -150,7 +153,9 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (el === 'earth' && e.st.frost > 0 && M('frost', 'Brittle')) d *= 1.25;
   if ((e.stun > 0 || e.frozen > 0) && hm('earth', 'Crush')) d *= 1.4;
   if (hm('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
-  if (e.st.water > 0 && hm('water', 'Pressure')) d *= 1.3;
+  // Water's own payoff: a water hit on an enemy soaked 3 layers deep (2 with Pressure) crashes for 60% more and splashes.
+  const crash = el === 'water' && e.st.water > 0 && e.soak >= (M('water', 'Pressure') ? 2 : 3);
+  if (crash) { d *= 1.6; e.soak = 0; }
   if (e.st.plant > 0 && hm('plant', 'Strangle')) d *= 1.4;
   if ((el === 'fire' || el === 'water') && e.st.steam > 0 && M('steam', 'Searing mist')) d *= 1.15;
   if (e.st.steam > 0 && hm('steam', 'Superheated')) d *= 1.3;
@@ -163,6 +168,10 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (crit) d *= 1.5;
   const wasStaggered = e.st.earth > 0, wasBurning = e.st.fire > 0;
   const done = deal(e, d, crit ? '#fff' : ELEMENTS[el].c, true);
+  if (crash) {
+    txt(e.x, e.y - 30, 'Crash', ELEMENTS.water.c, true); ring(e.x, e.y, 64, ELEMENTS.water.c, .4);
+    for (const o of enemiesNear(e.x, e.y, 64)) if (o !== e) { deal(o, done * .4, ELEMENTS.water.c, true); o.st.water = Math.max(o.st.water, BASE_STATUS.water); o.soak = Math.max(o.soak, 1); }
+  }
   gain(el, .25); if (opts.form) gain(opts.form, .25);
 
   // Convergence: this spell also carries a random other base element.
@@ -177,7 +186,7 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     if (other === inf && !selfCombo(el, inf)) continue;
     const cb = comboFor(el, other);
     if (!cb) continue;
-    e.st[other] = 0; react(cb, e, done, mods); reacted = true; break;
+    e.st[other] = 0; if (other === 'water') e.soak = 0; react(cb, e, done, mods); reacted = true; break;
   }
   if (!reacted) applyStatus(e, el, done, mods, true, W.P.x, W.P.y);
   if (inf && e.hp > 0) {

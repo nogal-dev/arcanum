@@ -23,7 +23,10 @@ export interface Ent {
   stun: number; kx: number; ky: number;
   /** Times of recent staggers, for Petrify. */
   stagHits: number[];
-  chillN: number; frozen: number;
+  chillN: number;
+  /** Layers of soak (water), 0 to 3. */
+  soak: number;
+  frozen: number;
   web: number; webId: number;
 }
 

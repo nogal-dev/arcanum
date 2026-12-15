@@ -286,6 +286,8 @@ export function modsFor(el: El, form: Form): Mods {
   const m: Mods = { dmg: charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg'), area: 0, cdr: insightBonus('cdr') + (landmark('shape') ? .1 : 0), range: 0, speed: 0, crit: .05, mana: 0,
     statusDur: landmark('sense') ? .25 : 0, statusStr: 0, vsStatus: 0, combo: landmark('harmony') ? .3 : 0 };
   m.mana -= charStat('manaCost'); m.cdr += charStat('cdr');
+  // Wind's own payoff: fast and sharp. Wind spells recover and fly 15% faster and crit 15% more often.
+  if (el === 'wind') { m.cdr += .15; m.speed += .15; m.crit += .15; }
   for (const id of [el, form] as MId[]) for (const L of choiceLevels(id)) {
     options(id, L).forEach((o, i) => { if (optOn(id, L, i as 0 | 1)) m[o.stat] += o.v; });
   }

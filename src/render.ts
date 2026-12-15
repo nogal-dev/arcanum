@@ -140,6 +140,8 @@ export function draw(): void {
     glyph(a.form, e.x, e.y, e.r * 1.25, '#ffffffcc');
     let si = 0;
     for (const k in e.st) if (e.st[k as keyof typeof e.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(e.x - e.r + si * 8, e.y + e.r + 6, 3); ctx.fill(); si++; }
+    // Soak layers: small drops above the health bar; the third means the next water hit crashes.
+    if (e.st.water > 0 && e.soak > 0) for (let k = 0; k < e.soak; k++) { ctx.fillStyle = e.soak >= 3 ? '#9fd0ff' : ELEMENTS.water.c; circle(e.x + e.r - 4 - k * 8, e.y - e.r - 15, 3); ctx.fill(); }
     ctx.fillStyle = '#0009'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2, 4);
     ctx.fillStyle = e.tier === 'boss' ? '#ff5d73' : '#7ee07e'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2 * Math.max(0, e.hp / e.max), 4);
     if (e.def.armored) { const open = armourOpen(e); ctx.strokeStyle = open ? '#ffd76a' : '#5a5048'; ctx.lineWidth = 5; ctx.setLineDash(open ? [] : [10, 6]); circle(e.x, e.y, e.r + 6); ctx.stroke(); ctx.setLineDash([]); }
