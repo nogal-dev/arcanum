@@ -46,6 +46,8 @@ export const W = {
   /** Presentation only: zone name banner, fade between zones, screen shake, clickable HUD areas. */
   banner: { name: '', sub: '', t: 0 },
   fade: 0,
+  /** Holding Shift while moving: faster, but no casting. */
+  running: false,
   shake: 0,
   hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' }[],
 };

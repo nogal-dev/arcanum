@@ -106,7 +106,7 @@ export interface CharNode {
   id: string; name: string; desc: string; branch: number; tier: number; keystone?: boolean;
   fx: Partial<Record<CharStat, number>>;
 }
-export type CharStat = 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 'dmg' | 'dodge' | 'manaShield'
+export type CharStat = 'run' | 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 'dmg' | 'dodge' | 'manaShield'
   | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo' | 'sight'
   | 'secondWind' | 'manaCost' | 'overflow' | 'cdr' | 'dashCd' | 'armor' | 'reflex' | 'xp';
 

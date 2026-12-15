@@ -79,7 +79,9 @@ export function update(dt: number): void {
   const my = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
   const ml = Math.hypot(mx, my) || 1;
   const holding = (f: string) => W.chan.some((c, i) => c.on && S.slots[i].form === f);
-  const speed = 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0) + (holding('channel') && M('channel', 'Fluid') ? .3 : 0) + (holding('aura') && M('aura', 'Swiftness') ? .2 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
+  // Running (hold Shift while moving): 40% faster, more with Long stride; movement bonuses apply to it too. No casting while running.
+  W.running = !!k.shift && !!(mx || my);
+  const speed = (W.running ? 1.4 + charStat('run') * 1.4 : 1) * 190 * (1 + charStat('move') + (S.seals.includes('gales') ? .1 : 0) + (holding('channel') && M('channel', 'Fluid') ? .3 : 0) + (holding('aura') && M('aura', 'Swiftness') ? .2 : 0)) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false) * (tideSlows() ? .6 : 1);
   P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
   const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
   for (const [hx, hy, hw, hh] of z.houses || []) {
@@ -100,7 +102,7 @@ export function update(dt: number): void {
   if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2 * (1 - charStat('dashCd')); }
 
   // regeneration
-  P.mana = Math.min(P.maxMana, P.mana + (6 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);
+  P.mana = Math.min(P.maxMana, P.mana + (3 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);
   W.converge = Math.max(0, W.converge - dt);
   P.hp = Math.min(P.max, P.hp + (z.safe ? P.max * .2 : .6 + charStat('hpRegen')) * dt);
   tickStatus(P, dt, false);
@@ -108,7 +110,8 @@ export function update(dt: number): void {
   // casting: left mouse or 1 for slot 1, right mouse or 2 for slot 2, 3 and 4 for the rest
   const unbroken = W.chan.some((c, i) => c.on && S.slots[i].form === 'channel') && M('channel', 'Unbroken') ? 1.3 : 1;
   for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt * unbroken);
-  if (!z.safe) {
+  if (W.running) for (let i = 0; i < 4; i++) release(i);
+  else if (!z.safe) {
     const [ax, ay] = aim();
     const pressed = [W.mouse.l || !!k['1'], W.mouse.r || !!k['2'], !!k['3'], !!k['4']];
     pressed.forEach((down, i) => {

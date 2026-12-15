@@ -14,6 +14,7 @@ const TAU = Math.PI * 2;
 const circle = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); };
 
 const PATHS = new Map<string, Path2D>();
+const trail: [number, number][] = [];
 /** Mouse button prompts (Kenney input prompts) for the first two spell slots. */
 const MOUSE = ['asset:mouse-left.svg', 'asset:mouse-right.svg'].map(src => { const im = new Image(); im.src = src; return im; });
 /** Draw an element or form icon centred on (x, y), s units across. */
@@ -172,7 +173,10 @@ export function draw(): void {
 
   if (W.aura.r > 0) { const c = ELEMENTS[W.aura.el].c; ctx.globalAlpha = .12 + .05 * Math.sin(W.time * 8); ctx.fillStyle = c; circle(P.x, P.y, W.aura.r); ctx.fill(); ctx.globalAlpha = .6; ctx.strokeStyle = c; ctx.lineWidth = 2; circle(P.x, P.y, W.aura.r); ctx.stroke(); ctx.globalAlpha = 1; }
   for (const o of W.orbs) { const c = ELEMENTS[o.el].c; ctx.globalAlpha = .3; ctx.fillStyle = c; circle(o.x, o.y, o.r + 5); ctx.fill(); ctx.globalAlpha = 1; circle(o.x, o.y, o.r); ctx.fill(); }
-  // the player
+  // the player (with a short trail while running)
+  if (W.running) { trail.push([P.x, P.y]); if (trail.length > 8) trail.shift(); } else if (trail.length) trail.shift();
+  trail.forEach(([tx, ty], i) => { ctx.globalAlpha = (i + 1) / trail.length * .25; ctx.fillStyle = '#b9a8ff'; circle(tx, ty, P.r * (.5 + i / trail.length * .5)); ctx.fill(); });
+  ctx.globalAlpha = 1;
   ctx.fillStyle = '#0006'; circle(P.x + 3, P.y + 4, P.r); ctx.fill();
   ctx.globalAlpha = P.iframes > 0 ? .5 : 1;
   ctx.fillStyle = '#b9a8ff'; circle(P.x, P.y, P.r); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
@@ -305,6 +309,7 @@ function hud(): void {
   const SZ = 56, GAP = 8, sw = 4 * SZ + 3 * GAP, x0 = -14 - sw, y0 = -22 - SZ;
   frame(x0 - 10, y0 - 10, sw + 20, SZ + 20);
   let tip = '';
+  if (W.running) ctx.globalAlpha = .4;
   S.slots.forEach((s, i) => {
     const x = x0 + i * (SZ + GAP), ok = s.el && s.form && unlocked(s.el) && unlocked(s.form);
     const c = ok ? ELEMENTS[s.el!].c : '#3a3666';
@@ -334,6 +339,8 @@ function hud(): void {
     ctx.fillStyle = '#0d0b1cf0'; rrect(tx, y0 - 46, w, 26, 6); ctx.fill(); ctx.strokeStyle = '#3a335f'; ctx.lineWidth = 1; ctx.stroke();
     ctx.fillStyle = '#ecebf7'; inkText(tip, tx + w / 2, y0 - 33);
   }
+  ctx.globalAlpha = 1;
+  if (W.running) { ctx.fillStyle = '#cfc9ef'; ctx.font = `600 12px ${FB}`; inkText('Running: no casting', x0 + sw / 2, y0 - 22); }
   const rightEdge = VW - (sw + 34) * sc;
 
   // --- experience: a thin line along the bottom, joining health and spells ---

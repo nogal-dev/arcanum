@@ -208,8 +208,9 @@ export const comboFor = (a: El, b: El): ComboDef | undefined =>
 export const EL_SPEED: Record<El, number> = { wind: .15, fire: 0, water: -.12, earth: -.25,
   lightning: .25, frost: .015, steam: -.06, sand: -.05, steel: -.125, plant: -.185 };
 export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> = {
-  ball: { dmg: 14, cd: .5, mana: 4 }, lance: { dmg: 26, cd: 1.6, mana: 8 }, nova: { dmg: 16, cd: 3.5, mana: 10 },
-  chain: { dmg: 13, cd: 1.2, mana: 6 }, trap: { dmg: 34, cd: 4, mana: 12 }, wave: { dmg: 18, cd: 2.2, mana: 8 },
+  // You start as a weak mage: firing nonstop empties your mana in about 10 seconds, so mana cost and regen choices matter.
+  ball: { dmg: 14, cd: .8, mana: 9 }, lance: { dmg: 26, cd: 1.6, mana: 16 }, nova: { dmg: 16, cd: 3.5, mana: 20 },
+  chain: { dmg: 13, cd: 1.2, mana: 12 }, trap: { dmg: 34, cd: 4, mana: 24 }, wave: { dmg: 18, cd: 2.2, mana: 16 },
   // Held forms: damage per tick, mana per second.
-  channel: { dmg: 5, cd: 0, mana: 10 }, orbit: { dmg: 9, cd: 0, mana: 8 }, beam: { dmg: 7, cd: 0, mana: 13 }, aura: { dmg: 7, cd: 0, mana: 11 },
+  channel: { dmg: 5, cd: 0, mana: 15 }, orbit: { dmg: 9, cd: 0, mana: 12 }, beam: { dmg: 7, cd: 0, mana: 20 }, aura: { dmg: 7, cd: 0, mana: 17 },
 };
