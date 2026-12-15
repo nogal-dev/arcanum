@@ -175,6 +175,7 @@ export function draw(): void {
   ctx.fillStyle = '#b9a8ff'; circle(P.x, P.y, P.r); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
   ctx.globalAlpha = 1;
   let si = 0;
+  if (P.st.water > 0 && P.soak > 0) for (let k = 0; k < P.soak; k++) { ctx.fillStyle = P.soak >= 3 ? '#9fd0ff' : ELEMENTS.water.c; circle(P.x - 8 + k * 8, P.y - 22, 3); ctx.fill(); }
   for (const k in P.st) if (P.st[k as keyof typeof P.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(P.x - 10 + si * 8, P.y + 20, 3); ctx.fill(); si++; }
 
   ctx.textAlign = 'center';

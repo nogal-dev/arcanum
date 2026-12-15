@@ -15,9 +15,9 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.13)
+## What is in the game (v0.14)
 
-- **Every base element stands on its own:** fire burns (damage over time); earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top.
+- **Every base element stands on its own:** fire burns (damage over time); earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Enemy elements follow the same rules on you: fire burns you, earth hits you 30% harder and staggers you, water soaks you and crashes at 3 layers, wind pushes you.
 - **Menus:** a main menu (Continue, New game, Load game, Options) with three save slots. A save from before v0.11 moves into slot 1. Esc pauses the game (Resume, Options, Save and return to main menu). Options: damage numbers, screen shake, interface size, and a list of the controls.
 - **Interface:** framed health and mana panel; a spell bar with cooldown sweeps, infusion markers and mouse prompts; boss health bar; zone banner with a fade between zones; a notification column that merges repeats; clickable badges for waiting mastery choices and character points.
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
