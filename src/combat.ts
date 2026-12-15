@@ -244,10 +244,11 @@ function learnByFacing(id: El | Form, amount: number): void {
 export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: number; y: number }): void {
   const P = W.P;
   if (P.hp <= 0 || P.iframes > 0) return;
-  // Elements work the same on you: earth hits 30% harder, and water crashes on you at 3 layers of soak.
-  if (el === 'earth') dmg *= 1.3;
+  // Elements work the same on you, but softer, since a dungeon of one element throws it at you from every side:
+  // enemy earth hits 15% harder, and enemy water crashes at 3 layers of soak for 25% more.
+  if (el === 'earth') dmg *= 1.15;
   const crash = el === 'water' && P.st.water > 0 && P.soak >= 3;
-  if (crash) { dmg *= 1.6; P.soak = 0; txt(P.x, P.y - 30, 'Crash', ELEMENTS.water.c, true); ring(P.x, P.y, 40, ELEMENTS.water.c, .35); }
+  if (crash) { dmg *= 1.25; P.soak = 0; txt(P.x, P.y - 30, 'Crash', ELEMENTS.water.c, true); ring(P.x, P.y, 40, ELEMENTS.water.c, .35); }
   const done = deal(P, dmg, ELEMENTS[el].c, false);
   if (done <= 0) return;
   applyStatus(P, el, done, null, false, from.x, from.y);
