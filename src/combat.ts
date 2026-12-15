@@ -40,6 +40,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
   }
   t.hp -= v;
   txt(t.x + Math.random() * 14 - 7, t.y - t.r - 4, String(Math.round(v)), t.team === 'player' ? '#ff8080' : c);
+  if (t.team === 'player') W.shake = Math.max(W.shake, Math.min(.35, .08 + v / t.max));
   if (shareWeb && byPlayer && t.web > 0) {
     for (const o of W.E) if (o !== t && o.web > 0 && o.webId === t.webId) deal(o, v * .2, '#b9a8ff', true, false);
   }

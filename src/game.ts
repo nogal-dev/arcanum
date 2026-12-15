@@ -12,7 +12,8 @@ export function enterZone(id: string, x: number, y: number): void {
   P.x = x; P.y = y; P.kx = 0; P.ky = 0;
   populate(id);
   const z = ZONES[id];
-  toast(z.safe ? `${z.name}. You are safe here.` : `${z.name}, creature level ${z.lvl[0]} to ${z.lvl[1]}.`, '#cfc9ef');
+  W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${z.lvl[0]} to ${z.lvl[1]}`, t: 3.2 };
+  W.fade = 1;
   save();
 }
 

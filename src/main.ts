@@ -1,26 +1,34 @@
-import { S, save, toasts, applyAway } from './state';
+import { S, save, toasts, applyAway, initSlots } from './state';
 import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
-import { ZONES } from './data/world';
-import { setHandlers, openStart, openBook, openChar, openJournal, openTalk, closeMenu, menuOpen } from './ui';
+import { setHandlers, openTitle, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, render } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 
-function resume(): void { W.mode = 'play'; }
-setHandlers(resume, () => { resetPlayer(); enterZone('hub', ...ZONES.hub.spawn!); W.mode = 'play'; });
+function resume(): void { if (W.mode === 'menu') W.mode = 'play'; }
+/** A slot has just been loaded into S: continue it where it was left, or begin a new one in the village. */
+function play(): void {
+  W.bossDown = {};
+  applyAway(); resetPlayer(); enterZone(S.zone, S.px, S.py);
+  W.mode = 'play';
+}
+setHandlers(resume, play);
 
 let last = performance.now(), saveT = 0;
 function loop(now: number): void {
   const dt = Math.min(.05, (now - last) / 1000);
   last = now;
-  if (W.mode === 'play') update(dt);
+  if (W.mode === 'play') { update(dt); S.played = (S.played || 0) + dt; }
   else if (W.mode === 'dead') { W.deadT -= dt; if (W.deadT <= 0) { respawn(); W.mode = 'play'; } }
-  for (const t of toasts) t.t -= dt;
-  while (toasts.length && toasts[0].t <= 0) toasts.shift();
+  if (W.mode !== 'menu') {
+    for (const t of toasts) t.t -= dt;
+    while (toasts.length && toasts[0].t <= 0) toasts.shift();
+    W.banner.t = Math.max(0, W.banner.t - dt); W.fade = Math.max(0, W.fade - dt * 2.5); W.shake = Math.max(0, W.shake - dt);
+  }
   saveT += dt;
   if (saveT > 5 && W.mode === 'play') { saveT = 0; save(); }
-  draw();
+  if (W.mode !== 'start') draw();
   requestAnimationFrame(loop);
 }
 
@@ -29,22 +37,36 @@ function pos(e: PointerEvent): void {
   W.mouse.x = (e.clientX - r.left) * VW / r.width;
   W.mouse.y = (e.clientY - r.top) * VH / r.height;
 }
-cv.addEventListener('pointermove', pos);
-cv.addEventListener('pointerdown', e => { pos(e); if (e.button === 0) W.mouse.l = true; if (e.button === 2) W.mouse.r = true; });
+/** Clicks on the HUD's buttons (pending choices, points, pause) do not cast. */
+function hudClick(): boolean {
+  const b = W.hudBtns.find(h => W.mouse.x >= h.x && W.mouse.x <= h.x + h.w && W.mouse.y >= h.y && W.mouse.y <= h.y + h.h);
+  if (!b || W.mode !== 'play') return false;
+  if (b.act === 'book') openBook(); else if (b.act === 'char') openChar(); else openPause();
+  return true;
+}
+cv.addEventListener('pointermove', e => {
+  pos(e);
+  cv.style.cursor = W.hudBtns.some(h => W.mouse.x >= h.x && W.mouse.x <= h.x + h.w && W.mouse.y >= h.y && W.mouse.y <= h.y + h.h) ? 'pointer' : 'crosshair';
+});
+cv.addEventListener('pointerdown', e => { pos(e); if (e.button === 0 && hudClick()) return; if (e.button === 0) W.mouse.l = true; if (e.button === 2) W.mouse.r = true; });
 addEventListener('pointerup', e => { if (e.button === 0) W.mouse.l = false; if (e.button === 2) W.mouse.r = false; });
 cv.addEventListener('contextmenu', e => e.preventDefault());
 addEventListener('blur', () => { for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; });
+addEventListener('resize', () => render());
 
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
   if (k === 'tab') e.preventDefault();
-  if (W.mode === 'start') return;
   if (menuOpen()) {
-    if (k === 'escape' || k === 'tab') closeMenu();
+    if (k === 'escape') back();
+    else if (W.mode === 'start') return;
+    else if (dialogKey(k)) return;
+    else if (k === 'tab') back();
     else if (k === 't') openBook(); else if (k === 'c') openChar(); else if (k === 'j') openJournal();
     return;
   }
   if (W.mode !== 'play') return;
+  if (k === 'escape') { openPause(); return; }
   if (k === 't' || k === 'tab') { openBook(); return; }
   if (k === 'c') { openChar(); return; }
   if (k === 'j') { openJournal(); return; }
@@ -54,8 +76,9 @@ addEventListener('keydown', e => {
 });
 addEventListener('keyup', e => { W.keys[e.key.toLowerCase()] = false; });
 
-// Start: new players choose an element; returning players continue where they were.
-if (!S.started) { W.mode = 'start'; openStart(); }
-else { applyAway(); resetPlayer(); enterZone(S.zone, S.px, S.py); W.mode = 'play'; }
-document.getElementById('menu')!.addEventListener('click', () => { if (W.mode === 'play') openBook(); });
+// Make sure the canvas can draw with the embedded fonts.
+for (const f of ['700 12px Cinzel', '400 12px "Alegreya Sans"', '700 12px "Alegreya Sans"', 'italic 400 12px "Alegreya Sans"']) document.fonts?.load(f).catch(() => {});
+initSlots();
+openTitle();
+document.getElementById('menu')!.addEventListener('click', () => { if (W.mode === 'play') openPause(); });
 requestAnimationFrame(loop);

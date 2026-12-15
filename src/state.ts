@@ -3,12 +3,21 @@ import { ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choi
 import { CHAR_NODES } from './data/world';
 
 // ---------- notifications (read by the UI) ----------
-export interface Toast { text: string; c: string; t: number }
+export interface Toast { text: string; c: string; t: number; n: number }
 export const toasts: Toast[] = [];
-export function toast(text: string, c = '#ecebf7'): void { toasts.push({ text, c, t: 4 }); if (toasts.length > 5) toasts.shift(); }
+/** Show a notification. The same message twice in a row is merged into one with a count. */
+export function toast(text: string, c = '#ecebf7'): void {
+  const same = toasts.find(t => t.text === text);
+  if (same) { same.n++; same.t = Math.max(same.t, 4); return; }
+  toasts.push({ text, c, t: 4 + Math.min(3, text.length / 40), n: 1 }); if (toasts.length > 5) toasts.shift();
+}
 
-// ---------- save ----------
-const KEY = 'arcanum-v02';
+// ---------- save slots ----------
+/** Three save slots. The save from before slots existed moves into slot 1. */
+export const SLOTS = 3;
+const LEGACY = 'arcanum-v02';
+const slotKey = (n: number) => `arcanum-slot${n}`;
+const metaKey = (n: number) => `arcanum-slot${n}-meta`;
 const ALL_IDS: MId[] = [...ELS, ...FORM_IDS];
 function fresh(): Save {
   return {
@@ -16,20 +25,66 @@ function fresh(): Save {
     xp: Object.fromEntries(ALL_IDS.map(id => [id, 0])) as Record<MId, number>,
     picks: {}, off: [], lvl: 1, cxp: 0, nodes: [],
     slots: [{ el: null, form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }],
-    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0, seals: [],
+    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0, seals: [], played: 0,
   };
 }
-function load(): Save {
-  try {
-    const s = JSON.parse(localStorage.getItem(KEY) || 'null') as Save | null;
-    if (s && s.v === 2) { const f = fresh(); return { ...f, ...s, xp: { ...f.xp, ...s.xp } }; }
-  } catch (e) { /* storage unavailable */ }
-  return fresh();
+const get = (k: string): string | null => { try { return localStorage.getItem(k); } catch (e) { return null; } };
+const put = (k: string, v: string): void => { try { localStorage.setItem(k, v); } catch (e) { /* storage unavailable */ } };
+const del = (k: string): void => { try { localStorage.removeItem(k); } catch (e) { /* storage unavailable */ } };
+function read(n: number): Save | null {
+  try { const s = JSON.parse(get(slotKey(n)) || 'null') as Save | null; return s && s.v === 2 ? s : null; } catch (e) { return null; }
 }
-export const S: Save = load();
-// Saves from before the seen-first rule: anything already partly learned counts as seen.
-for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'rune', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
-export function save(): void { S.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
+export const S: Save = fresh();
+/** The slot being played (1 to 3), or 0 before one is chosen. */
+export let slot = 0;
+/** Load slot n into S, or start it fresh if it is empty. */
+export function loadSlot(n: number): void {
+  const f = fresh(), s = read(n);
+  for (const k of Object.keys(S)) delete (S as unknown as Record<string, unknown>)[k];
+  Object.assign(S, f, s || {}, { xp: { ...f.xp, ...(s?.xp || {}) } });
+  // Saves from before the seen-first rule: anything already partly learned counts as seen.
+  for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'rune', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
+  slot = n;
+  resetAnnounced();
+}
+export interface SlotMeta { el: El | null; lvl: number; zone: string; insight: number; played: number; lastSeen: number }
+export function save(): void {
+  if (!slot) return;
+  S.lastSeen = Date.now();
+  put(slotKey(slot), JSON.stringify(S));
+  writeMeta();
+}
+function writeMeta(): void {
+  const el = (['fire', 'earth', 'water', 'wind'] as El[]).filter(e => S.xp[e] > 0).sort((a, b) => S.xp[b] - S.xp[a])[0] || null;
+  const meta: SlotMeta = { el, lvl: S.lvl, zone: S.zone, insight: insightLevel(), played: S.played, lastSeen: S.lastSeen };
+  put(metaKey(slot), JSON.stringify(meta));
+}
+/** What a slot's card shows, or null if the slot is empty. */
+export function slotMeta(n: number): SlotMeta | null {
+  if (!read(n)?.started) return null;
+  try { return JSON.parse(get(metaKey(n)) || 'null'); } catch (e) { return null; }
+}
+export function deleteSlot(n: number): void { del(slotKey(n)); del(metaKey(n)); if (slot === n) slot = 0; }
+/** Move the old single save into slot 1, and make sure every used slot has a card. */
+export function initSlots(): void {
+  const legacy = get(LEGACY);
+  if (legacy && !get(slotKey(1))) { put(slotKey(1), legacy); del(LEGACY); }
+  for (let n = 1; n <= SLOTS; n++) if (read(n)?.started && !get(metaKey(n))) { loadSlot(n); writeMeta(); }
+  slot = 0;
+}
+/** The most recently played slot that has a game in it. */
+export function latestSlot(): number {
+  let best = 0, t = -1;
+  for (let n = 1; n <= SLOTS; n++) { const m = slotMeta(n); if (m && m.lastSeen > t) { t = m.lastSeen; best = n; } }
+  return best;
+}
+
+// ---------- settings (shared by all slots) ----------
+export interface Settings { dmgNumbers: boolean; shake: boolean; hud: 'small' | 'normal' | 'large' }
+export const settings: Settings = { dmgNumbers: true, shake: true, hud: 'normal' };
+try { Object.assign(settings, JSON.parse(get('arcanum-settings') || '{}')); } catch (e) { /* keep defaults */ }
+export const saveSettings = (): void => put('arcanum-settings', JSON.stringify(settings));
+export const hudScale = (): number => ({ small: .85, normal: 1, large: 1.2 })[settings.hud] || 1;
 
 // ---------- away bonus ----------
 /** Every 6 minutes away gives 1 minute of doubled mastery and experience while you play, up to 30 minutes. */
@@ -44,7 +99,6 @@ export function applyAway(): void {
   if (got > 0) toast(`You return rested: double mastery and experience for ${Math.round(S.rested / 60)} minutes of adventuring.`, '#9fe6b8');
 }
 export const restedMult = (): number => S.rested > 0 ? 2 : 1;
-export function wipe(): void { Object.assign(S, fresh()); save(); }
 
 // ---------- mastery levels ----------
 /** Mastery needed to go from level L to L+1. Forms train from every element, so their curve is flatter but longer. */
@@ -175,9 +229,14 @@ export function gainCharXp(n: number): void {
 
 // ---------- mastery gain ----------
 /** Derived elements and forms already announced as open. */
-const opened = new Set<MId>(ALL_IDS.filter(id => def(id).kind === 'derived' && unlocked(id)));
+const opened = new Set<MId>();
 /** Landmarks already announced. */
-const earned = new Set<string>(LANDMARKS.filter(l => l.test()).map(l => l.id));
+const earned = new Set<string>();
+function resetAnnounced(): void {
+  opened.clear(); earned.clear();
+  for (const id of ALL_IDS) if (def(id).kind === 'derived' && unlocked(id)) opened.add(id);
+  for (const l of LANDMARKS) if (l.test()) earned.add(l.id);
+}
 export function gain(id: MId, amount: number, spill = true): void {
   const before = levelOf(id), wasOpen = unlocked(id);
   const synth = def(id).kind === 'derived' && landmark('synth') ? .25 : 0;

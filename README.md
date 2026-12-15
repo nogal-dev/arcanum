@@ -15,8 +15,10 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.10)
+## What is in the game (v0.11)
 
+- **Menus:** a main menu (Continue, New game, Load game, Options) with three save slots. A save from before v0.11 moves into slot 1. Esc pauses the game (Resume, Options, Save and return to main menu). Options: damage numbers, screen shake, interface size, and a list of the controls.
+- **Interface:** framed health and mana panel; a spell bar with cooldown sweeps, infusion markers and mouse prompts; boss health bar; zone banner with a fade between zones; a notification column that merges repeats; clickable badges for waiting mastery choices and character points.
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
 - **Spellbook grids (T):** a grid for elements and one for forms. Base elements and forms sit on the diagonal; above it, the fusion of each pair; below it, the combo between two elements (and, later, form imprints). Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Every milestone of all ten elements and ten forms is a two-way choice; once deep mastery opens the skipped option, the two merge into a stronger version.
@@ -45,7 +47,16 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - `src/spells.ts`: the six forms and their milestones; projectiles, runes and waves.
 - `src/enemies.ts`: spawning, enemy behaviour and telegraphed enemy attacks.
 - `src/game.ts`: the frame update, movement, zones and exits.
-- `src/render.ts`, `src/ui.ts`: drawing the world and HUD; the spellbook, character, journal, dialogue and start screens.
+- `src/state.ts` also holds the save slots and the options.
+- `src/render.ts`, `src/ui.ts`: drawing the world and HUD; the main menu, pause, options, spellbook, character, journal and dialogue screens.
+- `src/data/icons.ts`: element and form icons.
+- `src/assets/`: small images (panel border, runes, cursor, menu icons, mouse prompts). The build inlines them, and the fonts from `@fontsource`, so `dist/index.html` is one self-contained file.
 - `prototypes/spell-tree/`: the standalone spell tree prototype.
 
 Element milestones are written as effects that run when a spell of any form hits or kills, which is the hook infusion will build on.
+
+## Credits
+
+- Element and form icons: Lorc, Delapouite and Carl Olsen, from [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Panel border, runes, cursor, menu icons and mouse prompts: [Kenney](https://kenney.nl), CC0.
+- Fonts: Cinzel and Alegreya Sans, SIL Open Font License.

@@ -40,6 +40,11 @@ export const W = {
   /** Dungeon hazards: tide state and the current gust. */
   tide: { phase: 0, high: false }, gust: { t: 0, warn: 0, dx: 0, dy: 0 },
   bossDown: {} as Record<string, boolean>,
+  /** Presentation only: zone name banner, fade between zones, screen shake, clickable HUD areas. */
+  banner: { name: '', sub: '', t: 0 },
+  fade: 0,
+  shake: 0,
+  hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' }[],
 };
 
 export function after(t: number, fn: () => void): void { W.delayed.push({ t, fn }); }

@@ -1,42 +1,69 @@
 import type { El, Form, MId } from './types';
 import { comboFor } from './data/magic';
-import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED } from './data/magic';
-import { CHAR_NODES, BRANCHES, QUESTS, SEALS } from './data/world';
-import { M, INFUSE_AT, infTier, carryMax, selfCombo } from './state';
-import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
+import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
+import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
+import { M, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
+import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
+import { ICON_PATHS, ICON_CREDIT } from './data/icons';
 import { talk, questProgress } from './quests';
 import { spellName } from './spells';
 
 const ov = document.getElementById('ov') as HTMLElement;
 let onResume: () => void = () => {};
-let onStart: () => void = () => {};
-export function setHandlers(resume: () => void, start: () => void): void { onResume = resume; onStart = start; }
+let onPlay: () => void = () => {};
+/** resume: back to the world from a menu. play: S holds a loaded slot; start or continue it. */
+export function setHandlers(resume: () => void, play: () => void): void { onResume = resume; onPlay = play; }
 
-let view: 'start' | 'book' | 'char' | 'journal' | 'talk' | '' = '';
+type View = 'title' | 'slots' | 'options' | 'pause' | 'start' | 'book' | 'char' | 'journal' | 'talk' | '';
+let view: View = '';
 let tree: 'el' | 'fo' | 'in' = 'el';
 let sel: MId = 'fire';
+let jtab: 'quests' | 'combos' | 'seals' | 'know' = 'quests';
+/** Slots screen: choosing a slot for a new game, or loading one. */
+let slotsMode: 'new' | 'load' = 'load';
+/** A slot waiting for a second click to confirm overwrite or delete. */
+let confirm: { n: number; act: 'over' | 'del' } | null = null;
+/** Where Options goes back to. */
+let optionsFrom: 'title' | 'pause' = 'title';
+/** The open icon picker in the spellbook, if any. */
+let picker: { slot: number; kind: 'el' | 'fo' } | null = null;
+/** Spell slots whose infusion section is expanded. */
+const infOpen = new Set<number>();
 export const menuOpen = (): boolean => view !== '';
+export const inTitle = (): boolean => view === 'title' || view === 'slots' || view === 'start' || (view === 'options' && optionsFrom === 'title');
 
-export function closeMenu(): void { view = ''; ov.hidden = true; ov.innerHTML = ''; onResume(); }
-function open(v: typeof view): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; W.mode = 'menu'; render(); }
+export function closeMenu(): void { view = ''; picker = null; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onResume(); }
+function open(v: View): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; if (W.mode === 'play') W.mode = 'menu'; render(); }
 let picked = false;
 export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); open('book'); };
 export const openChar = () => open('char');
 export const openJournal = () => open('journal');
-export function openStart(): void { view = 'start'; ov.hidden = false; render(); }
+export const openPause = () => open('pause');
+export function openTitle(): void { view = 'title'; confirm = null; ov.hidden = false; W.mode = 'start'; render(); }
 let talkTo = '';
 export function openTalk(npc: string): void { talkTo = npc; open('talk'); }
+/** Esc: step back one screen. */
+export function back(): void {
+  if (view === 'slots' || view === 'start') { view = 'title'; confirm = null; render(); }
+  else if (view === 'options') { view = optionsFrom; render(); }
+  else if (view === 'title') return;
+  else if (picker) { picker = null; render(); }
+  else closeMenu();
+}
 
 /** Re-render whatever menu is open (called after any change). */
 export function render(): void {
   if (!view) return;
-  const tabs = view === 'start' || view === 'talk' ? '' : `<nav class="mtabs">
+  const inGame = view === 'book' || view === 'char' || view === 'journal';
+  const tabs = !inGame ? '' : `<nav class="mtabs">
     <button data-v="book" aria-pressed="${view === 'book'}">Spellbook <kbd>T</kbd></button>
-    <button data-v="char" aria-pressed="${view === 'char'}">Character <kbd>C</kbd></button>
+    <button data-v="char" aria-pressed="${view === 'char'}">Character <kbd>C</kbd>${pointsFree() > 0 ? `<i class="dot">${pointsFree()}</i>` : ''}</button>
     <button data-v="journal" aria-pressed="${view === 'journal'}">Journal <kbd>J</kbd></button>
     <button data-close class="x">Back to the world <kbd>Esc</kbd></button></nav>`;
-  const body = view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'journal' ? journalView() : talkView();
+  const body = view === 'title' ? titleView() : view === 'slots' ? slotsView() : view === 'options' ? optionsView() : view === 'pause' ? pauseView()
+    : view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'journal' ? journalView() : talkView();
+  ov.className = view === 'talk' || view === 'pause' || (view === 'options' && optionsFrom === 'pause') ? 'see' : inTitle() ? 'titlebg' : '';
   ov.innerHTML = tabs + body;
   // The spellbook takes on the colour of whatever you are looking at.
   const tint = view === 'book' ? (tree === 'in' ? '#ffd76a' : color(sel)) : '';
@@ -44,24 +71,100 @@ export function render(): void {
   ov.style.setProperty('--el', tint || '#b9a8ff');
 }
 
-// ---------- start ----------
+// ---------- main menu ----------
+/** Rune images (Kenney), written out in full so the build can inline them. */
+const RUNES = ['asset:rune0.png', 'asset:rune1.png', 'asset:rune2.png', 'asset:rune3.png', 'asset:rune4.png', 'asset:rune5.png', 'asset:rune6.png', 'asset:rune7.png', 'asset:rune8.png', 'asset:rune9.png', 'asset:rune10.png', 'asset:rune11.png'];
+/** Drifting motes of the four elements behind the title. Fixed positions so re-renders do not jump. */
+const MOTES = Array.from({ length: 34 }, (_, i) => {
+  const r = (k: number) => { const h = Math.sin(i * 12.9898 + k * 78.233) * 43758.5453; return h - Math.floor(h); };
+  return `<i style="left:${(r(1) * 100).toFixed(1)}%;--c:${ELEMENTS[BASE_ELS[i % 4]].c};--s:${(4 + r(2) * 9).toFixed(1)}px;animation-duration:${(9 + r(3) * 12).toFixed(1)}s;animation-delay:-${(r(4) * 20).toFixed(1)}s"></i>`;
+}).join('') + Array.from({ length: 12 }, (_, i) => {
+  // Faint runes floating around the edges (rune images by Kenney).
+  const a = i / 12 * Math.PI * 2, x = 50 + Math.cos(a) * 44, y = 50 + Math.sin(a) * 40;
+  return `<b style="left:${x.toFixed(1)}%;top:${y.toFixed(1)}%;--c:${ELEMENTS[BASE_ELS[i % 4]].c};--m:url(${RUNES[i]});animation-delay:-${i * .7}s"></b>`;
+}).join('');
+function ago(t: number): string {
+  const m = Math.round((Date.now() - t) / 60000);
+  return m < 1 ? 'just now' : m < 60 ? `${m} min ago` : m < 60 * 24 ? `${Math.round(m / 60)} h ago` : `${Math.round(m / 1440)} days ago`;
+}
+const hm = (sec: number) => `${Math.floor(sec / 3600)}h ${String(Math.floor(sec / 60) % 60).padStart(2, '0')}m`;
+function titleView(): string {
+  const last = latestSlot(), m = last ? slotMeta(last) : null;
+  return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="title">
+    <h1>Arcanum</h1><p class="tag">A wandering mage, and every element there is to learn.</p>
+    <div class="tmenu">
+      <button class="tb" data-continue ${m ? '' : 'disabled'}><i class="mi" style="--m:url(asset:ui-forward.png)"></i>Continue${m ? `<small>Slot ${last} · level ${m.lvl} · ${ZONES[m.zone]?.name || ''}</small>` : '<small>No saved game yet</small>'}</button>
+      <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
+      <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
+      <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
+    </div><p class="ver">v0.11</p></div>`;
+}
+function slotCard(n: number): string {
+  const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
+  const ask = confirm && confirm.n === n ? confirm.act : null;
+  const info = m ? `<div class="sc-ic" style="--c:${c}">${m.el ? `<svg viewBox="0 0 512 512">${ICON[m.el]}</svg>` : ''}</div>
+      <div class="sc-t"><b>Slot ${n} · ${m.el ? ELEMENTS[m.el].name + ' mage' : 'Mage'}</b>
+      <span>Level ${m.lvl} · ${ZONES[m.zone]?.name || m.zone} · Arcane insight ${m.insight}</span>
+      <small>${hm(m.played || 0)} played · last played ${ago(m.lastSeen)}</small></div>`
+    : `<div class="sc-ic empty"></div><div class="sc-t"><b>Slot ${n}</b><span class="mut">Empty</span></div>`;
+  let acts = '';
+  if (ask === 'over') acts = `<div class="sc-ask"><span>Overwrite this game? It cannot be undone.</span><button class="btn danger" data-over="${n}">Overwrite</button><button class="btn" data-cancel>Cancel</button></div>`;
+  else if (ask === 'del') acts = `<div class="sc-ask"><span>Delete this game? It cannot be undone.</span><button class="btn danger" data-del="${n}">Delete</button><button class="btn" data-cancel>Cancel</button></div>`;
+  else if (slotsMode === 'new') acts = `<button class="btn" data-pick="${n}">${m ? 'Start over here' : 'Start here'}</button>`;
+  else acts = m ? `<button class="btn primary" data-load="${n}">Load</button><button class="btn" data-askdel="${n}" title="Delete"><i class="mi" style="--m:url(asset:ui-trashcan.png)"></i>Delete</button>` : '';
+  return `<div class="scard${m ? '' : ' none'}${ask ? ' asking' : ''}" style="--c:${c}">${info}<div class="sc-a">${acts}</div></div>`;
+}
+function slotsView(): string {
+  return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="panel narrow"><h2>${slotsMode === 'new' ? 'New game' : 'Load game'}</h2>
+    <p class="mut">${slotsMode === 'new' ? 'Choose a slot for your new mage.' : 'Choose a game to continue.'}</p>
+    <div class="scards">${Array.from({ length: SLOTS }, (_, i) => slotCard(i + 1)).join('')}</div>
+    <button class="btn" data-back>Back <kbd>Esc</kbd></button></div>`;
+}
+const CONTROLS: [string, string][] = [['W A S D', 'Move'], ['Mouse', 'Aim'], ['Left click or 1', 'Cast slot 1'], ['Right click or 2', 'Cast slot 2'], ['3, 4', 'Cast slots 3 and 4'],
+  ['Hold', 'Channel, orbit, beam and aura are held'], ['Space', 'Dash (once learned)'], ['E', 'Talk'], ['T or Tab', 'Spellbook'], ['C', 'Character'], ['J', 'Journal'], ['Esc', 'Pause, or close a menu']];
+function optionsView(): string {
+  const tog = (k: 'dmgNumbers' | 'shake', label: string, sub: string) => `<button class="tog" data-tog="${k}" aria-pressed="${settings[k]}"><span><b>${label}</b><small>${sub}</small></span><i></i></button>`;
+  return `${optionsFrom === 'title' ? `<div class="motes" aria-hidden="true">${MOTES}</div>` : ''}<div class="panel narrow"><h2>Options</h2>
+    ${tog('dmgNumbers', 'Damage numbers', 'Show the numbers that pop up when something is hit.')}
+    ${tog('shake', 'Screen shake', 'Shake the view a little when you are hit hard.')}
+    <div class="seg"><span><b>Interface size</b><small>Size of the health, spells and quest panels.</small></span>
+      <div>${(['small', 'normal', 'large'] as const).map(h => `<button data-hud="${h}" aria-pressed="${settings.hud === h}">${h[0].toUpperCase() + h.slice(1)}</button>`).join('')}</div></div>
+    <h3>Controls</h3><dl class="keys">${CONTROLS.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>
+    <button class="btn" data-back>Back <kbd>Esc</kbd></button><p class="credit">${ICON_CREDIT}</p></div>`;
+}
+function pauseView(): string {
+  return `<div class="panel pause"><h2>Paused</h2>
+    <button class="tb" data-close><i class="mi" style="--m:url(asset:ui-forward.png)"></i>Resume</button><button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button><button class="tb" data-quit><i class="mi" style="--m:url(asset:ui-exitRight.png)"></i>Save and return to main menu</button>
+    <p class="mut">Your game also saves on its own every few seconds.</p></div>`;
+}
 function startView(): string {
-  return `<div class="start"><h1>Arcanum</h1>
+  return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>Choose your first element</h2>
     <p class="lead">You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.</p>
-    <h2>Choose your first element</h2>
     <div class="els">${BASE_ELS.map(e => `<button class="elpick" data-start="${e}" style="--c:${ELEMENTS[e].c}">
-      <b>${ELEMENTS[e].name}</b><span>${ELEMENTS[e].desc}</span><small>Leaves ${ELEMENTS[e].status}</small></button>`).join('')}</div>
-    <p class="help">WASD to move, mouse to aim. Left click casts your first spell. T opens the spellbook, C the character, J the journal, E talks.</p></div>`;
+      <svg viewBox="0 0 512 512" aria-hidden="true">${ICON[e]}</svg><b>${ELEMENTS[e].name}</b><span>${ELEMENTS[e].desc}</span><small>Leaves ${ELEMENTS[e].status}</small></button>`).join('')}</div>
+    <p class="help">WASD to move, mouse to aim. Left click casts your first spell. T opens the spellbook, C the character, J the journal, E talks, Esc pauses.</p>
+    <button class="btn" data-back>Back <kbd>Esc</kbd></button></div>`;
 }
 
 // ---------- spellbook ----------
+const KEYS = ['Left click · 1', 'Right click · 2', 'Key 3', 'Key 4'];
+function icon(id: MId, c: string, filled: boolean): string {
+  return `<svg viewBox="0 0 512 512" aria-hidden="true" class="ic${filled ? ' f' : ''}" style="--c:${c}">${ICON[id]}</svg>`;
+}
 function slotEditor(): string {
-  const els = ELS.filter(unlocked), forms = FORM_IDS.filter(unlocked);
-  return `<div class="slots">${S.slots.map((s, i) => `<div class="slot"><div class="sh"><b>${['Left click / 1', 'Right click / 2', 'Key 3', 'Key 4'][i]}</b>
-      <span>${s.el && s.form ? spellName(s.el, s.form) : 'Empty'}</span></div>
-      <div class="chips">${els.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-sel="${e}" aria-pressed="${s.el === e}">${ELEMENTS[e].name}</button>`).join('')}</div>
-      <div class="chips">${forms.map(f => `<button class="chip" style="--c:#b9a8ff" data-slot="${i}" data-sfo="${f}" aria-pressed="${s.form === f}">${FORMS[f].name}</button>`).join('')}
-      ${s.el || s.form ? `<button class="chip clear" data-slot="${i}" data-clear>Clear</button>` : ''}</div>${infusionEditor(i)}</div>`).join('')}</div>`;
+  return `<div class="slots">${S.slots.map((s, i) => {
+    const c = s.el ? ELEMENTS[s.el].c : '#5b5689', name = s.el && s.form ? spellName(s.el, s.form) : 'Empty';
+    const cost = s.form ? (HELD.includes(s.form) ? `hold · ${FORM_BASE[s.form].mana} mana/s` : `${Math.round(FORM_BASE[s.form].mana)} mana`) : '';
+    const pk = picker && picker.slot === i ? picker.kind : null;
+    const ids: MId[] = pk === 'el' ? ELS.filter(unlocked) : pk === 'fo' ? FORM_IDS.filter(unlocked) : [];
+    const pop = pk ? `<div class="pick" role="listbox">${ids.map(id => { const on = pk === 'el' ? s.el === id : s.form === id;
+      return `<button data-slot="${i}" data-${pk === 'el' ? 'sel' : 'sfo'}="${id}" aria-pressed="${on}" title="${def(id).name}" style="--c:${color(id)}">${icon(id, color(id), on)}<span>${def(id).name}</span></button>`; }).join('')}</div>` : '';
+    return `<div class="slot" style="--c:${c}"><div class="sh"><kbd>${KEYS[i]}</kbd>${s.el || s.form ? `<button class="lnk" data-slot="${i}" data-clear>Clear</button>` : ''}</div>
+      <div class="sbody"><button class="pk${pk === 'el' ? ' on' : ''}" data-pk="${i}:el" title="Choose element">${s.el ? icon(s.el, ELEMENTS[s.el].c, true) : '<span class="ph">?</span>'}<small>${s.el ? ELEMENTS[s.el].name : 'Element'}</small></button>
+        <span class="x">×</span>
+        <button class="pk${pk === 'fo' ? ' on' : ''}" data-pk="${i}:fo" title="Choose form">${s.form ? icon(s.form, c, false) : '<span class="ph">?</span>'}<small>${s.form ? FORMS[s.form].name : 'Form'}</small></button>
+        <div class="sn"><b>${name}</b><small>${cost}</small></div></div>${pop}${infusionEditor(i)}</div>`;
+  }).join('')}</div>`;
 }
 
 const TIER_TEXT = ['', 'sometimes applies its status, at half strength', 'always applies its status, at half strength', 'always applies its status, at full strength'];
@@ -70,9 +173,9 @@ function infusionEditor(i: number): string {
   const s = S.slots[i];
   if (!s.el) return '';
   const L = levelOf(s.el);
-  if (L < INFUSE_AT) return `<p class="inf mut">Infusion opens at ${ELEMENTS[s.el].name} mastery ${INFUSE_AT} (now ${L}).</p>`;
-  const options = ELS.filter(e => e !== s.el && unlocked(e));
-  const inf = s.inf && options.includes(s.inf) ? s.inf : null;
+  if (L < INFUSE_AT) return `<p class="infl mut">Infusion opens at ${ELEMENTS[s.el].name} mastery ${INFUSE_AT} (now ${L}).</p>`;
+  const opts = ELS.filter(e => e !== s.el && unlocked(e));
+  const inf = s.inf && opts.includes(s.inf) ? s.inf : null;
   let carryHtml = '';
   if (inf) {
     const max = carryMax(inf), active = ELEMENTS[inf].miles.flatMap(m => mileOpts(m).map(([n, d]) => ({ n, d, L: m[0] }))).filter(o => M(inf, o.n));
@@ -82,32 +185,13 @@ function infusionEditor(i: number): string {
         : `<p class="mut">No ${ELEMENTS[inf].name.toLowerCase()} milestones unlocked to carry yet.</p>`}
       ${selfCombo(s.el, inf) && comboFor(s.el, inf) ? `<p class="mut gold">Both at 20: this spell sets off ${comboFor(s.el, inf)!.name} on its own.</p>` : ''}`;
   }
-  return `<div class="inf"><b>Infusion</b><div class="chips"><button class="chip" data-slot="${i}" data-inf="" aria-pressed="${!inf}">None</button>
-    ${options.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-inf="${e}" aria-pressed="${inf === e}">${ELEMENTS[e].name}</button>`).join('')}</div>${carryHtml}</div>`;
+  return `<details class="inf" data-infd="${i}" ${infOpen.has(i) ? 'open' : ''}><summary>Infusion <span style="color:${inf ? ELEMENTS[inf].c : 'var(--mut)'}">${inf ? ELEMENTS[inf].name : 'none'}</span></summary>
+    <div class="chips"><button class="chip" data-slot="${i}" data-inf="" aria-pressed="${!inf}">None</button>
+    ${opts.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-inf="${e}" aria-pressed="${inf === e}">${ELEMENTS[e].name}</button>`).join('')}</div>${carryHtml}</details>`;
 }
 
-const ICON: Record<MId, string> = {
-  fire: '<path d="M1,-11 C7,-4 9,2 7,6 A7,7 0 0 1 -7,6 C-9,1 -5,-2 -3,-6 C-2,-2 0,-1 1,-11Z" fill="currentColor"/>',
-  earth: '<polygon points="-10,7 -3,-5 1,1 4,-8 10,7" fill="currentColor"/>',
-  wind: '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M-10,-4 H4 A3.5,3.5 0 1 0 0,-8"/><path d="M-10,1 H8 A3.5,3.5 0 1 1 4,5"/><path d="M-10,6 H-1"/></g>',
-  water: '<path d="M0,-11 C5,-3 8,1 8,4 A8,8 0 0 1 -8,4 C-8,1 -5,-3 0,-11Z" fill="currentColor"/>',
-  frost: '<g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line y1="-10" y2="10"/><line x1="-8.7" y1="-5" x2="8.7" y2="5"/><line x1="-8.7" y1="5" x2="8.7" y2="-5"/></g>',
-  steel: '<path d="M9,-11 L11,-9 L-2,4 L-4,2 Z" fill="currentColor"/><path d="M-7,-1 L1,7 M-8,8 L-4,4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
-  plant: '<path d="M-8,9 C-9,-5 3,-10 10,-10 C10,-1 4,9 -8,9Z" fill="currentColor"/>',
-  lightning: '<polygon points="2,-11 -6,1 -1,1 -3,11 6,-2 1,-2" fill="currentColor"/>',
-  ball: '<circle r="7" fill="currentColor"/>',
-  nova: '<circle r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="2.5" fill="currentColor"/>',
-  chain: '<polyline points="-10,6 -4,-6 2,6 8,-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>',
-  lance: '<line x1="-9" y1="9" x2="7" y2="-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><polygon points="11,-11 2,-8 8,-2" fill="currentColor"/>',
-  rune: '<polygon points="0,-10 8,0 0,10 -8,0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="2.2" fill="currentColor"/>',
-  wave: '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M-10,6 Q0,-12 10,6"/><path d="M-6,9 Q0,-2 6,9"/></g>',
-  steam: '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M-5,9 C-9,4 -1,1 -5,-4 C-8,-8 -4,-10 -4,-10"/><path d="M4,9 C0,4 8,1 4,-4 C1,-8 5,-10 5,-10"/></g>',
-  sand: '<g fill="currentColor"><circle cx="-6" cy="4" r="2.2"/><circle cx="0" cy="-2" r="2.2"/><circle cx="6" cy="5" r="2.2"/><circle cx="-2" cy="8" r="1.6"/><circle cx="5" cy="-7" r="1.6"/><circle cx="-7" cy="-6" r="1.6"/></g>',
-  channel: '<path d="M-11,0 C-6,-6 -2,6 3,0 C6,-4 9,-2 11,0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
-  orbit: '<circle r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" r="3" fill="currentColor"/><circle cx="-5" cy="-5" r="2.4" fill="currentColor"/>',
-  beam: '<path d="M-11,7 L11,-7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="-10" cy="6" r="3" fill="currentColor"/>',
-  aura: '<circle r="10" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="2"/><circle r="3" fill="currentColor"/>',
-};
+/** Icon markup for an element or form (paths from game-icons.net, see data/icons.ts). */
+const ICON = Object.fromEntries(Object.entries(ICON_PATHS).map(([k, d]) => [k, `<path fill="currentColor" d="${d}"/>`])) as Record<MId, string>;
 
 /** The two grids: base elements (or forms) on the diagonal, the fusion of each pair above it.
  * Below the diagonal: for elements, the combo between the pair; for forms, room for imprints later. */
@@ -121,7 +205,7 @@ function cell(id: MId): string {
   const state = open ? `Mastery ${L}` : learned ? `Learning · ${L}` : 'Unknown';
   return `<button class="gc${open ? ' open' : ''}${sel === id ? ' sel' : ''}" data-id="${id}" style="--c:${c}">
     ${pend ? `<span class="pend">${pend}</span>` : ''}
-    <svg viewBox="-12 -12 24 24" aria-hidden="true" style="color:${open ? '#17132e' : c}" class="${open ? 'filled' : ''}">${ICON[id]}</svg>
+    <svg viewBox="0 0 512 512" aria-hidden="true" style="color:${open ? '#17132e' : c}" class="${open ? 'filled' : ''}">${ICON[id]}</svg>
     <b>${def(id).name}</b><small>${state}</small>
     <span class="pb"><i style="width:${Math.round(progressOf(id) * 100)}%"></i></span></button>`;
 }
@@ -210,12 +294,16 @@ function bookView(): string {
 // ---------- character ----------
 function charView(): string {
   const pts = pointsFree();
-  const col = (b: number) => CHAR_NODES.filter(n => n.branch === b).map(n => {
+  const col = (b: number) => CHAR_NODES.filter(n => n.branch === b).sort((x, y) => x.tier - y.tier).map(n => {
     const have = S.nodes.includes(n.id), prev = CHAR_NODES.find(x => x.branch === b && x.tier === n.tier - 1);
     const can = !have && pts > 0 && (!prev || S.nodes.includes(prev.id));
-    return `<button class="cn${have ? ' have' : ''}${n.keystone ? ' key' : ''}" data-node="${n.id}" ${have || can ? '' : 'disabled'}><b>${n.name}</b><span>${n.desc}</span><small>${have ? 'Taken. Click to give back.' : can ? 'Take' : prev && !S.nodes.includes(prev.id) ? `Needs ${prev.name}` : 'No points left'}</small></button>`;
+    const st = have ? 'have' : can ? 'can' : 'no';
+    return `<div class="cnw ${st}${n.keystone ? ' key' : ''}"><button class="cn${have ? ' have' : ''}${n.keystone ? ' key' : ''}" data-node="${n.id}" ${have || can ? '' : 'disabled'}>
+      ${n.keystone ? '<em>Keystone</em>' : ''}<b>${n.name}</b><span>${n.desc}</span><small>${have ? 'Taken · click to give back' : can ? 'Take' : prev && !S.nodes.includes(prev.id) ? `Needs ${prev.name}` : 'No points left'}</small></button></div>`;
   }).join('');
-  return `<div class="char"><div class="chead"><div><h2>Level ${S.lvl}</h2><p class="mut">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies (more from tougher ones) and from quests.</p></div>
+  const f = Math.min(1, S.cxp / charNeed(S.lvl));
+  return `<div class="char panel"><div class="chead"><div><h2>Level ${S.lvl}</h2>
+      <div class="bar xp"><i style="width:${f * 100}%"></i></div><p class="mut">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies (more from tougher ones) and from quests.</p></div>
     <div class="pts"><b>${pts}</b> point${pts === 1 ? '' : 's'} to spend <button class="btn" data-respec>Take all points back</button></div></div>
     <p class="mut">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p>
     <div class="cols">${BRANCHES.map((b, i) => `<div class="colb"><h3>${b}</h3>${col(i)}</div>`).join('')}</div></div>`;
@@ -223,40 +311,71 @@ function charView(): string {
 
 // ---------- journal ----------
 function journalView(): string {
-  const qs = QUESTS.filter(q => S.quests[q.id]).map(q => `<li class="${S.quests[q.id].state}"><b>${q.name}</b> ${S.quests[q.id].state === 'done' ? '· complete' : `· ${questProgress(q.id)}`}<br><span>${q.desc}</span></li>`).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>';
-  const combos = COMBOS.map(c => S.found[c.id]
-    ? `<li><b style="color:${c.c}">${c.name}</b> · ${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}<br><span>${c.desc}</span></li>`
-    : `<li class="mut"><b>Undiscovered</b> · ${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</li>`).join('');
-  const mastery = ([...ELS, ...FORM_IDS] as MId[]).filter(id => S.xp[id] > 0).map(id => `<li><b style="color:${color(id)}">${def(id).name}</b> ${unlocked(id) ? `mastery ${levelOf(id)}` : `learning (${levelOf(id)})`}</li>`).join('');
-  return `<div class="journal"><section><h2>Quests</h2><ul>${qs}</ul></section>
-    <section><h2>Combos</h2><p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul>${combos}</ul></section>
-    <section><h2>Seals</h2><ul>${Object.entries(SEALS).map(([id, x]) => S.seals.includes(id) ? `<li><b class="gold">${x.name}</b><br><span>${x.desc}</span></li>` : `<li class="mut"><b>Unknown seal</b> · clear a dungeon to earn it</li>`).join('')}</ul>
-    <h2>What you know</h2><ul>${mastery}</ul><p class="mut">${S.kills} creatures defeated.</p><button class="btn" data-wipe>Erase all progress</button></section></div>`;
+  const t = (id: typeof jtab, label: string) => `<button data-jt="${id}" aria-pressed="${jtab === id}">${label}</button>`;
+  let body = '';
+  if (jtab === 'quests') body = `<ul class="jl">${QUESTS.filter(q => S.quests[q.id]).map(q => `<li class="${S.quests[q.id].state}"><b>${q.name}</b> <i>${S.quests[q.id].state === 'done' ? 'complete' : questProgress(q.id)}</i><br><span>${q.desc}</span></li>`).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
+  else if (jtab === 'combos') body = `<p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul class="jl">${COMBOS.map(c => S.found[c.id]
+    ? `<li><b style="color:${c.c}">${c.name}</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i><br><span>${c.desc}</span></li>`
+    : `<li class="mut"><b>Undiscovered</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i></li>`).join('')}</ul>`;
+  else if (jtab === 'seals') body = `<p class="mut">The first clear of each dungeon leaves a seal: a lasting reward.</p><ul class="jl">${Object.entries(SEALS).map(([id, x]) => S.seals.includes(id) ? `<li><b class="gold">${x.name}</b><br><span>${x.desc}</span></li>` : `<li class="mut"><b>Unknown seal</b><br><span>Clear a dungeon to earn it.</span></li>`).join('')}</ul>`;
+  else body = `<ul class="jl know">${([...ELS, ...FORM_IDS] as MId[]).filter(id => S.xp[id] > 0).map(id => `<li style="--c:${color(id)}">${icon(id, color(id), unlocked(id))}<b>${def(id).name}</b> <i>${unlocked(id) ? `mastery ${levelOf(id)}` : `learning (${levelOf(id)})`}</i></li>`).join('')}</ul>
+    <p class="mut">${S.kills} creatures defeated · ${hm(S.played || 0)} played.</p>`;
+  return `<div class="journal panel"><div class="ttabs">${t('quests', 'Quests')}${t('combos', 'Combos')}${t('seals', 'Seals')}${t('know', 'Knowledge')}</div>${body}</div>`;
 }
 
 // ---------- dialogue ----------
 let dialogFns: (() => void)[] = [];
 function talkView(): string {
   const dlg = talk(talkTo, closeMenu, render);
+  const npc = ZONES[S.zone]?.npcs.find(n => n.id === talkTo);
   dialogFns = dlg.options.map(o => o.fn);
-  return `<div class="talk"><h2>${dlg.name}</h2><p>${dlg.text}</p><div class="opts">${dlg.options.map((o, i) => `<button class="btn" data-dlg="${i}">${o.label}</button>`).join('')}</div></div>`;
+  return `<div class="talk"><div class="por" style="--c:${npc?.c || '#b9a8ff'}">${dlg.name[0]}</div>
+    <div class="tbox"><div class="plate"><b>${dlg.name}</b>${npc && !dlg.name.toLowerCase().includes(npc.role.toLowerCase()) ? `<small>${npc.role}</small>` : ''}</div>
+    <p>${dlg.text}</p><div class="opts">${dlg.options.map((o, i) => `<button class="btn" data-dlg="${i}"><kbd>${i + 1}</kbd> ${o.label}</button>`).join('')}</div></div></div>`;
+}
+/** Number keys pick dialogue options. */
+export function dialogKey(k: string): boolean {
+  if (view !== 'talk') return false;
+  const i = +k - 1;
+  if (i >= 0 && i < dialogFns.length) { dialogFns[i](); return true; }
+  return false;
 }
 
 // ---------- input ----------
-let wipeArmed = 0;
+ov.addEventListener('toggle', ev => {
+  const d = ev.target as HTMLDetailsElement;
+  if (d.dataset?.infd !== undefined) { if (d.open) infOpen.add(+d.dataset.infd); else infOpen.delete(+d.dataset.infd); }
+}, true);
 ov.addEventListener('click', ev => {
-  const t = (ev.target as Element).closest('button, .n') as HTMLElement | null;
-  if (!t) return;
+  const t = (ev.target as Element).closest('button') as HTMLElement | null;
+  if (!t) { if (picker && !(ev.target as Element).closest('.pick')) { picker = null; render(); } return; }
   const ds = t.dataset;
-  if (ds.v) { view = ds.v as typeof view; render(); return; }
+  if (ds.v) { view = ds.v as View; picker = null; render(); return; }
   if ('close' in ds) { closeMenu(); return; }
-  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; onStart(); return; }
+  if ('back' in ds) { back(); return; }
+  // main menu
+  if ('continue' in ds) { const n = latestSlot(); if (n) { loadSlot(n); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); } return; }
+  if (ds.slots) { slotsMode = ds.slots as 'new' | 'load'; confirm = null; view = 'slots'; render(); return; }
+  if ('options' in ds) { optionsFrom = view === 'pause' ? 'pause' : 'title'; view = 'options'; render(); return; }
+  if ('cancel' in ds) { confirm = null; render(); return; }
+  if (ds.pick) { const n = +ds.pick; if (slotMeta(n)) { confirm = { n, act: 'over' }; render(); } else { loadSlot(n); view = 'start'; render(); } return; }
+  if (ds.over) { const n = +ds.over; deleteSlot(n); loadSlot(n); confirm = null; view = 'start'; render(); return; }
+  if (ds.load) { loadSlot(+ds.load); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
+  if (ds.askdel) { confirm = { n: +ds.askdel, act: 'del' }; render(); return; }
+  if (ds.del) { deleteSlot(+ds.del); confirm = null; render(); return; }
+  if (ds.tog) { const k = ds.tog as 'dmgNumbers' | 'shake'; settings[k] = !settings[k]; saveSettings(); render(); return; }
+  if (ds.hud) { settings.hud = ds.hud as typeof settings.hud; saveSettings(); render(); return; }
+  if ('quit' in ds) { save(); openTitle(); return; }
+  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
+  // spellbook
+  if (ds.jt) { jtab = ds.jt as typeof jtab; render(); return; }
   if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
   if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
+  if (ds.pk) { const [i, k] = ds.pk.split(':'); picker = picker && picker.slot === +i && picker.kind === k ? null : { slot: +i, kind: k as 'el' | 'fo' }; render(); return; }
   if (ds.slot !== undefined) {
     const s = S.slots[+ds.slot];
-    if (ds.sel) s.el = ds.sel as El;
-    if (ds.sfo) s.form = ds.sfo as Form;
+    if (ds.sel) { s.el = ds.sel as El; picker = null; }
+    if (ds.sfo) { s.form = ds.sfo as Form; picker = null; }
     if ('clear' in ds) { s.el = null; s.form = null; s.inf = null; s.carry = []; }
     if (ds.inf !== undefined) { s.inf = (ds.inf || null) as El | null; s.carry = []; }
     if (ds.carry) { const c = s.carry || []; s.carry = c.includes(ds.carry) ? c.filter(n => n !== ds.carry) : [...c, ds.carry]; }
@@ -278,8 +397,4 @@ ov.addEventListener('click', ev => {
   }
   if ('respec' in ds) { S.nodes = []; save(); render(); return; }
   if (ds.dlg !== undefined) { dialogFns[+ds.dlg](); return; }
-  if ('wipe' in ds) {
-    if (Date.now() - wipeArmed < 3000) { wipe(); location.reload(); }
-    else { wipeArmed = Date.now(); t.textContent = 'Click again to erase everything'; }
-  }
 });

@@ -121,4 +121,6 @@ export interface Save {
   seals: string[];
   lessons: string[];
   kills: number;
+  /** Seconds played in this slot. */
+  played: number;
 }
