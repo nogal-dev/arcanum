@@ -1,39 +1,103 @@
-export type El = 'fire' | 'frost' | 'bolt' | 'earth';
-export type Shape = 'ball' | 'nova' | 'chain' | 'lance' | 'rune';
-export type NodeKind = 'core' | 'element' | 'shape' | 'power' | 'spec' | 'passive';
-export type Mode = 'tree' | 'play' | 'dead';
+export type El = 'fire' | 'earth' | 'wind' | 'water' | 'steel' | 'plant' | 'frost' | 'lightning';
+export type Form = 'ball' | 'lance' | 'nova' | 'chain' | 'rune' | 'wave';
+/** Anything that has a mastery track: an element or a form. */
+export type MId = El | Form;
+export type Team = 'player' | 'enemy';
 
-export interface Player { x: number; y: number; hp: number; r: number }
+/** Numbers that modify one spell, summed from mastery choices and the character tree. All are fractions (0.1 = +10%). */
+export interface Mods {
+  dmg: number; area: number; cdr: number; range: number; speed: number; crit: number;
+  mana: number; statusDur: number; statusStr: number; vsStatus: number; combo: number;
+}
+export type Stat = keyof Mods;
 
-export interface Enemy {
-  x: number; y: number; r: number; sp: number;
-  hp: number; max: number; dmg: number; c: string;
-  /** Seconds left on each element's status: burning, chilled, shocked, staggered. */
+export interface Ent {
+  team: Team; x: number; y: number; r: number; hp: number; max: number; sp: number;
+  /** Seconds left on each element's status. */
   st: Record<El, number>;
+  burnDps: number; burnStacks: number; rootDps: number;
   stun: number; kx: number; ky: number;
+  /** Times of recent staggers, for Petrify. */
+  stagHits: number[];
+  chillN: number; frozen: number;
+  web: number; webId: number;
 }
 
-export interface Proj { x: number; y: number; vx: number; vy: number; life: number; el: El; dmg: number }
-export interface Rune { x: number; y: number; t: number; el: El; dmg: number }
+export interface Player extends Ent {
+  mana: number; maxMana: number; speedBuff: number; dashCd: number; iframes: number; tempo: number;
+}
+
+export interface Attack { el: El; form: Form; cd: number; range: number }
+export interface EnemyDef {
+  id: string; name: string; c: string; r: number; sp: number; hp: number; dmg: number; xp: number;
+  attacks: Attack[];
+}
+export interface Enemy extends Ent {
+  def: EnemyDef; lvl: number; cd: number; aggro: boolean; hx: number; hy: number;
+  tier: 'normal' | 'elite' | 'boss'; name: string; dmg: number; atkIdx: number;
+}
+
+export interface Proj {
+  team: Team; x: number; y: number; vx: number; vy: number; life: number;
+  el: El; form: Form; dmg: number; r: number; pierce: number; hit: Ent[];
+  child: boolean; bounce: number; homing: boolean; mods: Mods | null; near: number;
+  /** Damage kept per bounce, seconds until a midair split (-1: none), split on impact, splash radius. */
+  fall: number; scatter: number; splitImpact: boolean; sr: number;
+}
+export interface RuneE {
+  team: Team; x: number; y: number; t: number; trap: boolean; life: number;
+  el: El; dmg: number; r: number; mods: Mods | null;
+}
+export interface WaveE {
+  team: Team; x: number; y: number; dx: number; dy: number; dist: number; max: number; w: number;
+  el: El; dmg: number; hit: Ent[]; mods: Mods | null; grow: boolean; push: boolean; crash: boolean; near: number;
+}
+/** An enemy attack that warns before it lands, so it can be dodged. */
+export interface Tele {
+  kind: 'line' | 'ring' | 'chain'; x: number; y: number; x2: number; y2: number; r: number; w: number;
+  t: number; total: number; el: El; form: Form; dmg: number;
+}
+export interface Summon { kind: 'sapling' | 'tornado'; x: number; y: number; t: number; el: El; dmg: number; cd: number }
 export interface Fx { type: 'ring' | 'line'; x: number; y: number; x2: number; y2: number; r: number; c: string; w: number; life: number; t: number }
 export interface Txt { x: number; y: number; s: string; c: string; t: number; big: boolean }
 
-export interface ElementDef { name: string; c: string; status: string; desc: string }
-export interface ShapeDef { name: string; key: string; cd: number; dmg: number; desc: string }
+export interface ElementDef {
+  id: El; name: string; c: string; kind: 'base' | 'derived'; parents?: [El, El];
+  status: string; desc: string; ang: number;
+  miles: Mile[];
+}
+export interface FormDef {
+  id: Form; name: string; kind: 'start' | 'base' | 'derived'; parents?: [Form, Form]; desc: string; ang: number;
+  miles: Mile[];
+}
+/** A milestone: one variation, or two to choose from plus what they become once both are unlocked. */
+export type Mile = [number, string, string] | [number, string, string, string, string, string];
+
 export interface ComboDef { id: string; name: string; a: El; b: El; c: string; desc: string }
 
-export interface TreeNode {
-  id: string; name: string; desc: string;
-  x: number; y: number;
-  /** Unlocked when any one of these nodes is owned. */
-  req: string[];
-  kind: NodeKind; max: number; base: number; icon: string;
-  el?: El; shape?: Shape;
+export interface QuestDef {
+  id: string; name: string; giver: string; desc: string;
+  goal: { kind: 'kills'; zone: string; n: number } | { kind: 'boss'; enemy: string };
+  xp: number; requires?: string; reward?: string;
 }
 
-export interface SaveData {
-  gold: number; wave: number; best: number; kills: number;
-  nodes: Record<string, number>;
-  loadout: Partial<Record<Shape, El>>;
+export interface CharNode {
+  id: string; name: string; desc: string; branch: number; tier: number; keystone?: boolean;
+  fx: Partial<Record<CharStat, number>>;
+}
+export type CharStat = 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 'dmg' | 'dodge' | 'manaShield'
+  | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo';
+
+export interface Save {
+  v: 2; started: boolean;
+  xp: Record<MId, number>;
+  picks: Record<string, 0 | 1>;
+  off: string[];
+  lvl: number; cxp: number; nodes: string[];
+  slots: { el: El | null; form: Form | null }[];
+  zone: string; px: number; py: number;
+  quests: Record<string, { state: 'active' | 'done'; n: number }>;
   found: Record<string, boolean>;
+  lessons: string[];
+  kills: number;
 }

@@ -1,0 +1,61 @@
+import type { El, Enemy, MId } from './types';
+import { QUESTS } from './data/world';
+import { ELEMENTS, BASE_ELS, FORMS } from './data/magic';
+import { S, toast, gainCharXp, save, unlocked, levelOf, xpForLevel } from './state';
+
+export interface DialogOption { label: string; fn: () => void }
+export interface Dialog { name: string; text: string; options: DialogOption[] }
+
+export function questKill(e: Enemy): void {
+  for (const q of QUESTS) {
+    const st = S.quests[q.id];
+    if (!st || st.state !== 'active') continue;
+    if (q.goal.kind === 'kills' && q.goal.zone === S.zone) st.n++;
+    if (q.goal.kind === 'boss' && q.goal.enemy === e.def.id) st.n = 1;
+    const target = q.goal.kind === 'kills' ? q.goal.n : 1;
+    if (st.n >= target) {
+      st.state = 'done';
+      gainCharXp(q.xp);
+      toast(`Quest complete: ${q.name}. +${q.xp} experience.${q.reward ? ' ' + q.reward : ''}`, '#ffd76a');
+      save();
+    }
+  }
+}
+export const questProgress = (id: string): string => {
+  const q = QUESTS.find(x => x.id === id)!, st = S.quests[id];
+  if (!st) return '';
+  return q.goal.kind === 'kills' ? `${Math.min(st.n, q.goal.n)}/${q.goal.n}` : st.state === 'done' ? 'done' : 'not yet';
+};
+
+function setLevel(id: MId, L: number): void { S.xp[id] = Math.max(S.xp[id], xpForLevel(id, L) + .01); }
+
+export function talk(npc: string, close: () => void, reopen: () => void): Dialog {
+  if (npc === 'tobin') {
+    const active = QUESTS.find(q => S.quests[q.id]?.state === 'active');
+    const next = QUESTS.find(q => !S.quests[q.id] && (!q.requires || S.quests[q.requires]?.state === 'done'));
+    if (active) return { name: 'Warden Tobin', text: `${active.desc} Progress: ${questProgress(active.id)}.`, options: [{ label: 'On my way', fn: close }] };
+    if (next) return {
+      name: 'Warden Tobin', text: `${next.name}. ${next.desc}${next.reward ? ' ' + next.reward : ''}`,
+      options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
+    };
+    return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. More roads will open soon.', options: [{ label: 'Farewell', fn: close }] };
+  }
+  // Old Maren teaches forms and, after the Warden falls, a second element.
+  const opts: DialogOption[] = [];
+  const lesson = (id: 'nova' | 'lance') => {
+    if (unlocked(id) || S.lessons.includes(id) || levelOf('ball') < 5) return;
+    opts.push({ label: `Learn the ${FORMS[id].name.toLowerCase()} form`, fn: () => { setLevel(id, 3); S.lessons.push(id); toast(`Maren taught you ${FORMS[id].name}. Put it in a spell slot from the spellbook (T).`, '#b9a8ff'); save(); reopen(); } });
+  };
+  lesson('nova'); lesson('lance');
+  if (S.quests.q2?.state === 'done' && !S.lessons.includes('element')) {
+    for (const el of BASE_ELS.filter(e => !unlocked(e))) opts.push({
+      label: `Learn ${ELEMENTS[el].name}`, fn: () => { setLevel(el as El, 1); S.lessons.push('element'); toast(`Maren taught you ${ELEMENTS[el].name}.`, ELEMENTS[el].c); save(); reopen(); },
+    });
+  }
+  const text = opts.length
+    ? 'Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?'
+    : levelOf('ball') < 5 && !S.lessons.length
+      ? 'Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.'
+      : 'Go and use what you know. Enemies who use other magic will teach you more than I can.';
+  return { name: 'Old Maren', text, options: [...opts, { label: 'Farewell', fn: close }] };
+}

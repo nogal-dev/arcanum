@@ -1,67 +1,59 @@
-import { world as w, W, H } from './world';
-import { S, ownedEls } from './state';
-import { update, resetRun } from './combat';
+import { S, save, toasts } from './state';
+import { W, VW, VH } from './world';
+import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
-import { openTree, closeTree, setTreeHandlers } from './tree';
-import { updatePanel } from './panel';
+import { setHandlers, openStart, openBook, openChar, openJournal, openTalk, closeMenu, menuOpen } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 
-function go(): void {
-  if (!ownedEls().length) return;
-  closeTree();
-  if (!w.inRun) resetRun(S.wave);
-  w.mode = 'play';
-  updatePanel(true);
-}
-const deathMsg = (): string => `You fell on wave ${w.diedAt}. Spend your gold, then try again from wave ${S.wave}.`;
-setTreeHandlers(go, () => updatePanel(true));
+function resume(): void { W.mode = 'play'; }
+setHandlers(resume, () => { resetPlayer(); enterZone('hub', 600, 420); W.mode = 'play'; });
 
-let last = performance.now();
+let last = performance.now(), saveT = 0;
 function loop(now: number): void {
   const dt = Math.min(.05, (now - last) / 1000);
   last = now;
-  if (w.mode === 'play') update(dt);
-  else if (w.mode === 'dead') {
-    w.deadT -= dt;
-    if (w.deadT <= 0) openTree(deathMsg());
-  }
+  if (W.mode === 'play') update(dt);
+  else if (W.mode === 'dead') { W.deadT -= dt; if (W.deadT <= 0) { respawn(); W.mode = 'play'; } }
+  for (const t of toasts) t.t -= dt;
+  while (toasts.length && toasts[0].t <= 0) toasts.shift();
+  saveT += dt;
+  if (saveT > 5 && W.mode === 'play') { saveT = 0; save(); }
   draw();
   requestAnimationFrame(loop);
 }
 
 function pos(e: PointerEvent): void {
   const r = cv.getBoundingClientRect();
-  w.mouse.x = (e.clientX - r.left) * W / r.width;
-  w.mouse.y = (e.clientY - r.top) * H / r.height;
+  W.mouse.x = (e.clientX - r.left) * VW / r.width;
+  W.mouse.y = (e.clientY - r.top) * VH / r.height;
 }
 cv.addEventListener('pointermove', pos);
-cv.addEventListener('pointerdown', e => {
-  pos(e);
-  if (w.mode === 'dead') openTree(deathMsg());
-  else if (w.mode === 'play') w.mouseDown = true;
-});
-addEventListener('pointerup', () => { w.mouseDown = false; });
-addEventListener('blur', () => { for (const k in w.keys) w.keys[k] = false; w.mouseDown = false; });
+cv.addEventListener('pointerdown', e => { pos(e); if (e.button === 0) W.mouse.l = true; if (e.button === 2) W.mouse.r = true; });
+addEventListener('pointerup', e => { if (e.button === 0) W.mouse.l = false; if (e.button === 2) W.mouse.r = false; });
+cv.addEventListener('contextmenu', e => e.preventDefault());
+addEventListener('blur', () => { for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; });
+
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
-  if (k === 't') {
-    if (w.mode === 'play') openTree();
-    else if (w.mode === 'tree') go();
+  if (W.mode === 'start') return;
+  if (menuOpen()) {
+    if (k === 'escape') closeMenu();
+    else if (k === 't') openBook(); else if (k === 'c') openChar(); else if (k === 'j') openJournal();
     return;
   }
-  if (k === 'escape' && w.mode === 'tree' && w.inRun) { go(); return; }
-  if (w.mode !== 'play') return;
-  w.keys[k] = true;
+  if (W.mode !== 'play') return;
+  if (k === 't') { openBook(); return; }
+  if (k === 'c') { openChar(); return; }
+  if (k === 'j') { openJournal(); return; }
+  if (k === 'e' && W.talkTo) { openTalk(W.talkTo); return; }
+  W.keys[k] = true;
   if (k.startsWith('arrow') || k === ' ') e.preventDefault();
 });
-addEventListener('keyup', e => { w.keys[e.key.toLowerCase()] = false; });
-document.getElementById('open-tree')!.addEventListener('click', () => {
-  if (w.mode === 'play') openTree();
-  else if (w.mode === 'dead') openTree(deathMsg());
-});
+addEventListener('keyup', e => { W.keys[e.key.toLowerCase()] = false; });
 
-updatePanel(true);
-setInterval(() => updatePanel(), 400);
-openTree();
+// Start: new players choose an element; returning players continue where they were.
+if (!S.started) { W.mode = 'start'; openStart(); }
+else { resetPlayer(); enterZone(S.zone, S.px, S.py); W.mode = 'play'; }
+document.getElementById('menu')!.addEventListener('click', () => { if (W.mode === 'play') openBook(); });
 requestAnimationFrame(loop);

@@ -1,14 +1,52 @@
-import type { Enemy, Fx, Mode, Player, Proj, Rune, Shape, Txt } from './types';
+import type { El, Ent, Enemy, Fx, Player, Proj, RuneE, Summon, Tele, Txt, WaveE, Form } from './types';
 
-export const W = 800, H = 500;
+export const VW = 960, VH = 600;
+export type Mode = 'start' | 'play' | 'menu' | 'dead';
 
-/** Everything that lives only for the current run. */
-export const world = {
-  P: { x: W / 2, y: H / 2, hp: 100, r: 12 } as Player,
-  E: [] as Enemy[], PR: [] as Proj[], RU: [] as Rune[], FX: [] as Fx[], TX: [] as Txt[],
-  cds: { ball: 0, nova: 0, chain: 0, lance: 0, rune: 0 } as Record<Shape, number>,
-  spawnLeft: 0, spawnT: 0, delay: 0,
-  mode: 'tree' as Mode, inRun: false, deadT: 0, diedAt: 1,
+export function blankEnt(): Omit<Ent, 'team' | 'x' | 'y' | 'r' | 'hp' | 'max' | 'sp'> {
+  return {
+    st: { fire: 0, earth: 0, wind: 0, water: 0, steel: 0, plant: 0, frost: 0, lightning: 0 },
+    burnDps: 0, burnStacks: 0, rootDps: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, frozen: 0, web: 0, webId: 0,
+  };
+}
+
+/** Everything that lives only while the game runs: the current zone's entities and effects. */
+export const W = {
+  mode: 'start' as Mode,
+  time: 0,
+  P: { team: 'player', x: 600, y: 420, r: 12, hp: 100, max: 100, sp: 190, mana: 60, maxMana: 60, speedBuff: 0, dashCd: 0, iframes: 0, tempo: 0, ...blankEnt() } as Player,
+  E: [] as Enemy[], PR: [] as Proj[], RU: [] as RuneE[], WV: [] as WaveE[], TE: [] as Tele[],
+  SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
+  delayed: [] as { t: number; fn: () => void }[],
+  cds: [0, 0, 0, 0],
+  cam: { x: 0, y: 0 },
   keys: {} as Record<string, boolean>,
-  mouse: { x: W / 2, y: H / 2 }, mouseDown: false,
+  mouse: { x: VW / 2, y: VH / 2, l: false, r: false },
+  counters: { windCasts: 0, waterHits: 0, lightningHits: 0, tempoCasts: 0 },
+  pulseT: 0, orbitA: 0, orbitHit: new Map<Ent, number>(),
+  deadT: 0, talkTo: '' as string,
+  bossDown: {} as Record<string, boolean>,
 };
+
+export function after(t: number, fn: () => void): void { W.delayed.push({ t, fn }); }
+export function ring(x: number, y: number, r: number, c: string, life = .35): void { W.FX.push({ type: 'ring', x, y, x2: 0, y2: 0, r, c, w: 4, life, t: life }); }
+export function line(x: number, y: number, x2: number, y2: number, c: string, w = 3, life = .25): void { W.FX.push({ type: 'line', x, y, x2, y2, r: 0, c, w, life, t: life }); }
+export function txt(x: number, y: number, s: string, c: string, big = false): void { W.TX.push({ x, y, s, c, t: big ? 1.3 : .8, big }); }
+
+export const enemiesNear = (x: number, y: number, r: number): Enemy[] => W.E.filter(e => e.hp > 0 && Math.hypot(e.x - x, e.y - y) < r + e.r);
+export function nearestEnemy(x: number, y: number, r: number, skip: Ent[] = []): Enemy | null {
+  let best: Enemy | null = null, bd = r;
+  for (const e of W.E) {
+    if (e.hp <= 0 || skip.includes(e)) continue;
+    const d = Math.hypot(e.x - x, e.y - y);
+    if (d < bd) { bd = d; best = e; }
+  }
+  return best;
+}
+/** Is the point inside a line segment of half-width hw? Returns distance along it, or -1. */
+export function onSegment(px: number, py: number, x: number, y: number, x2: number, y2: number, hw: number): number {
+  const dx = x2 - x, dy = y2 - y, L = Math.hypot(dx, dy) || 1, ux = dx / L, uy = dy / L;
+  const t = (px - x) * ux + (py - y) * uy, d = Math.abs(-(px - x) * uy + (py - y) * ux);
+  return t >= 0 && t <= L && d <= hw ? t : -1;
+}
+export type SpellKey = { el: El; form: Form };

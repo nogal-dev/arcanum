@@ -2,14 +2,9 @@
 
 An incremental ARPG about a wandering mage who sets out to master every element and every form of magic.
 
-The full design lives in the shared design doc. This repository holds the playable prototype and design prototypes.
+The full design lives in the shared design doc. This repository holds the playable game and design prototypes.
 
-## Layout
-
-- `src/` – the game prototype in TypeScript (arena, spells, combos, skill tree). `src/index.html` is the page template.
-- `prototypes/spell-tree/` – standalone prototype of the element and form trees (mastery, level choices, deep mastery). Open `index.html` in a browser; no build needed.
-
-## Building the game
+## Building
 
 Requires Node.js 18 or newer.
 
@@ -18,8 +13,29 @@ npm install
 npm run build
 ```
 
-This type-checks the code (`npm run check` does only that) and writes a single self-contained page to `dist/index.html`. Open it in a browser to play.
+This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## Current state
+## v0.2: what is in the game
 
-The game in `src/` is the early wave-based prototype: four elements, five shapes, gold and a radial skill tree. The next version replaces waves and gold with mastery, experience and a small world, following the spell tree prototype and the design doc.
+- **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
+- **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
+- **Two radial trees (T):** elements and forms. Every level offers a choice of two small upgrades; the skipped one opens 10 levels later (deep mastery). Milestones give big variations. Ball milestones are already two-way choices that merge into a stronger version once both are open.
+- **Spell slots:** four slots, each an element plus a form, set in the spellbook.
+- **Combos:** hitting an enemy carrying one base element's status with another base element (Steam, Forge, Overload, Entangle, Freeze, Sandstorm).
+- **Character (C):** levels from defeating enemies and quests; a 15-node tree with free respec.
+- **World:** Hollowmere (village), Cinder Road, Saltmarsh and Stormcrag, each with a boss. Enemies cast elements and forms, with warnings you can dodge.
+- **People:** Warden Tobin gives a chain of four quests; Old Maren teaches the nova and lance forms, and a second element after the Cinder Warden falls.
+
+## Code layout
+
+- `src/data/magic.ts`: elements, forms, milestones, level-choice pools, combos, base numbers.
+- `src/data/world.ts`: enemies, zones, quests, character tree.
+- `src/state.ts`: save data, mastery levels and unlocks, choices, character stats.
+- `src/combat.ts`: damage, statuses, combos, and element milestone effects on hit and on death.
+- `src/spells.ts`: the six forms and their milestones; projectiles, runes and waves.
+- `src/enemies.ts`: spawning, enemy behaviour and telegraphed enemy attacks.
+- `src/game.ts`: the frame update, movement, zones and exits.
+- `src/render.ts`, `src/ui.ts`: drawing the world and HUD; the spellbook, character, journal, dialogue and start screens.
+- `prototypes/spell-tree/`: the standalone spell tree prototype.
+
+Element milestones are written as effects that run when a spell of any form hits or kills, which is the hook infusion will build on.

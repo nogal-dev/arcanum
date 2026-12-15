@@ -1,245 +1,225 @@
-import type { ComboDef, El, Enemy, Shape } from './types';
-import { ELEMENTS, ELS, SHAPES, SHAPE_IDS, comboFor } from './data';
-import { S, save, owned, ownedShapes, elDmg, cdm, synergy, maxhp, shockMult, chillSlow } from './state';
-import { world as w, W, H } from './world';
+import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
+import { ELEMENTS, BASE_ELS, comboFor } from './data/magic';
+import { S, M, gain, toast, charStat, gainCharXp, save } from './state';
+import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
+import { questKill } from './quests';
 
-// ---------- effects ----------
-export function ring(x: number, y: number, r: number, c: string, life: number): void {
-  w.FX.push({ type: 'ring', x, y, x2: 0, y2: 0, r, c, w: 4, life, t: life });
-}
-export function line(x: number, y: number, x2: number, y2: number, c: string, width: number, life: number): void {
-  w.FX.push({ type: 'line', x, y, x2, y2, r: 0, c, w: width, life, t: life });
-}
-function txt(x: number, y: number, s: string, c: string, big = false): void {
-  w.TX.push({ x, y, s, c, t: big ? 1.2 : .8, big });
-}
+const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5 };
 
-// ---------- run lifecycle ----------
-export function resetRun(wave: number): void {
-  S.wave = wave;
-  w.P = { x: W / 2, y: H / 2, hp: maxhp(), r: 12 };
-  w.E = []; w.PR = []; w.RU = []; w.FX = []; w.TX = [];
-  w.spawnLeft = 5 + wave * 2; w.spawnT = 0; w.delay = 1.5;
-  for (const s of SHAPE_IDS) w.cds[s] = 0;
-  w.inRun = true;
+/** Optional extra for a hit: skip procs to avoid chains of procs triggering each other. */
+export interface HitOpts { noProc?: boolean; form?: Form }
+
+// ---------- damage ----------
+function takenMult(t: Ent, byPlayer: boolean): number {
+  let m = 1;
+  if (t.st.lightning > 0) m *= 1 + (byPlayer && M('lightning', 'Conduit') ? .5 : .25);
+  if (t.st.steel > 0) m *= 1 + (byPlayer && M('steel', 'Sunder') ? .3 : .1);
+  if (byPlayer && t.st.water > 0 && M('water', 'Conductive')) m *= 1.15;
+  return m;
 }
 
-function spawn(): void {
-  const wave = S.wave, side = Math.floor(Math.random() * 4), r = Math.random();
-  const x = side < 2 ? Math.random() * W : (side === 2 ? -15 : W + 15);
-  const y = side >= 2 ? Math.random() * H : (side === 0 ? -15 : H + 15);
-  let t = { r: 11, sp: 62, hp: 1, dmg: 10, c: '#c9577a' };
-  if (wave >= 3 && r < .25) t = { r: 8, sp: 112, hp: .5, dmg: 7, c: '#e0a14a' };
-  else if (wave >= 5 && r > .85) t = { r: 18, sp: 40, hp: 3.2, dmg: 18, c: '#8a64d8' };
-  const hp = 30 * Math.pow(1.18, wave) * t.hp;
-  w.E.push({ x, y, r: t.r, sp: t.sp, hp, max: hp, dmg: t.dmg * (1 + wave * .05), c: t.c,
-    st: { fire: 0, frost: 0, bolt: 0, earth: 0 }, stun: 0, kx: 0, ky: 0 });
-}
-
-// ---------- damage, statuses, combos ----------
-function deal(e: Enemy, d: number, c: string): void {
-  const v = d * (e.st.bolt > 0 ? shockMult() : 1);
-  e.hp -= v;
-  txt(e.x + Math.random() * 12 - 6, e.y - e.r - 2, String(Math.round(v)), c);
-}
-function around(x: number, y: number, r: number): Enemy[] {
-  return w.E.filter(o => o.hp > 0 && Math.hypot(o.x - x, o.y - y) < r + o.r);
-}
-function nearest(x: number, y: number, r: number, skip: Enemy[] = []): Enemy | null {
-  let best: Enemy | null = null, bd = r;
-  for (const e of w.E) {
-    if (e.hp <= 0 || skip.includes(e)) continue;
-    const d = Math.hypot(e.x - x, e.y - y);
-    if (d < bd) { bd = d; best = e; }
+/** Deal damage to any entity after its vulnerabilities. Returns the damage done. */
+export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, shareWeb = true): number {
+  if (t.hp <= 0) return 0;
+  let v = amount * takenMult(t, byPlayer);
+  if (t.team === 'player') {
+    const P = W.P;
+    if (P.iframes > 0) return 0;
+    if (Math.random() < charStat('dodge')) { txt(P.x, P.y - 18, 'Evaded', '#cfe'); return 0; }
+    const ms = charStat('manaShield');
+    if (ms > 0) { const fromMana = Math.min(P.mana, v * ms); P.mana -= fromMana; v -= fromMana; }
   }
-  return best;
+  t.hp -= v;
+  txt(t.x + Math.random() * 14 - 7, t.y - t.r - 4, String(Math.round(v)), t.team === 'player' ? '#ff8080' : c);
+  if (shareWeb && byPlayer && t.web > 0) {
+    for (const o of W.E) if (o !== t && o.web > 0 && o.webId === t.webId) deal(o, v * .2, '#b9a8ff', true, false);
+  }
+  return v;
 }
-function push(e: Enemy, fromX: number, fromY: number, force: number): void {
-  const dx = e.x - fromX, dy = e.y - fromY, d = Math.hypot(dx, dy) || 1;
+
+export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
+  if (e.stun > 0 || e.frozen > 0 || e.st.plant > 0) return 0;
+  let f = 1;
+  if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
+  if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
+  return f;
+}
+
+function push(e: Ent, fx: number, fy: number, force: number): void {
+  const dx = e.x - fx, dy = e.y - fy, d = Math.hypot(dx, dy) || 1;
   e.kx += dx / d * force; e.ky += dy / d * force;
 }
 
-function applyStatus(e: Enemy, el: El): void {
-  if (el === 'fire') e.st.fire = 4;
-  else if (el === 'frost') e.st.frost = 4;
-  else if (el === 'bolt') e.st.bolt = 3;
-  else {
-    e.st.earth = 2;
-    push(e, w.P.x, w.P.y, 160);
-    if (owned('earth_spec')) e.stun = Math.max(e.stun, .5);
+// ---------- statuses ----------
+function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer: boolean, fromX: number, fromY: number): void {
+  const pm = (id: El, n: string) => byPlayer && M(id, n);
+  let dur = BASE_STATUS[el] * (1 + (mods?.statusDur || 0));
+  const str = 1 + (mods?.statusStr || 0);
+  if (el === 'fire') {
+    if (pm('fire', 'Kindling')) dur *= 1.5;
+    const maxStacks = pm('fire', 'Stoke') ? 3 : 1;
+    t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str);
+    t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + 1);
+  } else if (el === 'earth') {
+    push(t, fromX, fromY, 140 * str * (pm('earth', 'Heavy') ? 1.5 : 1));
+    if (pm('earth', 'Tremor')) t.stun = Math.max(t.stun, .5);
+    if (pm('earth', 'Petrify')) {
+      t.stagHits = t.stagHits.filter(h => W.time - h < 5); t.stagHits.push(W.time);
+      if (t.stagHits.length >= 3) { t.stun = Math.max(t.stun, 2); t.stagHits = []; txt(t.x, t.y - 30, 'Petrified', ELEMENTS.earth.c, true); }
+    }
+  } else if (el === 'wind') {
+    push(t, fromX, fromY, 110 * str * (pm('wind', 'Gust') ? 1.6 : 1));
+  } else if (el === 'water') {
+    if (pm('water', 'Drench')) dur *= 2;
+  } else if (el === 'frost') {
+    if (pm('frost', 'Deep freeze')) {
+      t.chillN++;
+      if (t.chillN >= 3) { t.chillN = 0; t.frozen = 1.5; txt(t.x, t.y - 30, 'Frozen', ELEMENTS.frost.c, true); }
+    }
+  } else if (el === 'lightning') {
+    if (pm('lightning', 'Charged')) dur *= 1.5;
+  } else if (el === 'plant') {
+    if (pm('plant', 'Overgrowth')) dur *= 1.5;
+    t.rootDps = pm('plant', 'Thorns') ? hitDmg * .3 * str : 0;
+  }
+  t.st[el] = Math.max(t.st[el], dur);
+}
+
+// ---------- combos ----------
+const COMBO_POWER: Record<string, number> = { steam: 1.6, forge: 1.3, overload: 1.8, entangle: .8, freeze: 1.2, sandstorm: .7 };
+function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
+  if (!S.found[cb.id]) { S.found[cb.id] = true; toast(`Combo discovered: ${cb.name}. ${cb.desc}`, cb.c); save(); }
+  gain(cb.a, 1.5); gain(cb.b, 1.5);
+  const d = hitDmg * COMBO_POWER[cb.id] * (1 + mods.combo);
+  txt(e.x, e.y - 34, cb.name + '!', cb.c, true);
+  switch (cb.id) {
+    case 'steam': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) deal(o, d, cb.c, true); break;
+    case 'forge': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) { deal(o, d, cb.c, true); o.st.steel = Math.max(o.st.steel, 4); } break;
+    case 'overload': ring(e.x, e.y, 85, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 85)) { deal(o, d, cb.c, true); push(o, e.x, e.y, 320); } break;
+    case 'entangle': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) { deal(o, d, cb.c, true); o.st.plant = Math.max(o.st.plant, 2); } break;
+    case 'freeze': ring(e.x, e.y, 36, cb.c, .45); deal(e, d, cb.c, true); e.frozen = Math.max(e.frozen, 2); break;
+    case 'sandstorm': ring(e.x, e.y, 110, cb.c, .5); for (const o of enemiesNear(e.x, e.y, 110)) { deal(o, d, cb.c, true); o.cd = Math.max(o.cd, 2.5); o.stun = Math.max(o.stun, .4); } break;
   }
 }
 
-/** One element hitting one enemy. If the enemy carries another element's status, they react. */
-export function hit(e: Enemy, base: number, el: El): void {
-  deal(e, base * elDmg(el) * (el === 'earth' ? 1.4 : 1), ELEMENTS[el].c);
-  for (const other of ELS) {
+// ---------- the player's spells hitting enemies ----------
+/** One player spell of element `el` hitting enemy `e` for `base` damage before modifiers. */
+export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOpts = {}): void {
+  if (e.hp <= 0) return;
+  e.aggro = true;
+  let d = base * (1 + mods.dmg);
+  if (el === 'earth') d *= 1.3;
+  if (e.st[el] > 0 || Object.values(e.st).some(v => v > 0)) d *= 1 + mods.vsStatus;
+  if (el === 'fire' && e.st.fire > 0 && M('fire', 'Searing')) d *= 1.2;
+  if (el === 'steel' && e.hp >= e.max && M('steel', 'Honed')) d *= 1.2;
+  if (el === 'earth' && e.st.frost > 0 && M('frost', 'Brittle')) d *= 1.25;
+  const crit = Math.random() < mods.crit;
+  if (crit) d *= 1.5;
+  const wasStaggered = e.st.earth > 0;
+  const done = deal(e, d, crit ? '#fff' : ELEMENTS[el].c, true);
+  gain(el, .25); if (opts.form) gain(opts.form, .25);
+
+  // Combo: a base element hitting an enemy that carries a different base element's status.
+  let reacted = false;
+  if (BASE_ELS.includes(el)) for (const other of BASE_ELS) {
     if (other === el || e.st[other] <= 0) continue;
     const cb = comboFor(el, other);
     if (!cb) continue;
-    e.st[other] = 0; // the reaction consumes the old status
-    react(cb, e);
-    return;
+    e.st[other] = 0; react(cb, e, done, mods); reacted = true; break;
   }
-  applyStatus(e, el);
+  if (!reacted) applyStatus(e, el, done, mods, true, W.P.x, W.P.y);
+  if (opts.noProc) return;
+
+  // Milestones that trigger on hit.
+  if (el === 'earth' && wasStaggered && M('earth', 'Aftershock')) after(.5, () => { if (e.hp > 0) { ring(e.x, e.y, 26, ELEMENTS.earth.c); deal(e, done * .4, ELEMENTS.earth.c, true); } });
+  if (el === 'steel' && M('steel', 'Shrapnel')) { const o = nearestEnemy(e.x, e.y, 90, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.steel.c, 2); hitEnemy(o, base * .3, 'steel', mods, { noProc: true }); } }
+  if (el === 'lightning' && M('lightning', 'Spark')) { const o = nearestEnemy(e.x, e.y, 100, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); hitEnemy(o, base * .3, 'lightning', mods, { noProc: true }); } }
+  if (el === 'lightning' && M('lightning', 'Thunderclap') && ++W.counters.lightningHits % 5 === 0) {
+    line(e.x, e.y - 260, e.x, e.y, ELEMENTS.lightning.c, 5, .3); ring(e.x, e.y, 50, ELEMENTS.lightning.c);
+    for (const o of enemiesNear(e.x, e.y, 50)) hitEnemy(o, base * .8, 'lightning', mods, { noProc: true });
+  }
+  if (el === 'water' && M('water', 'Tidal') && ++W.counters.waterHits % 5 === 0) {
+    ring(e.x, e.y, 85, ELEMENTS.water.c, .45);
+    for (const o of enemiesNear(e.x, e.y, 85)) hitEnemy(o, base * .5, 'water', mods, { noProc: true });
+  }
+  if (el === 'wind' && M('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
+  if (e.st.plant > 0 && M('plant', 'Sap')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .01);
 }
 
-function react(cb: ComboDef, e: Enemy): void {
-  S.found[cb.id] = true;
-  const m = synergy() * (elDmg(cb.a) + elDmg(cb.b)) / 2;
-  txt(e.x, e.y - 30, cb.name + '!', cb.c, true);
-  switch (cb.id) {
-    case 'steam':
-      ring(e.x, e.y, 80, cb.c, .45);
-      for (const o of around(e.x, e.y, 80)) deal(o, 30 * m, cb.c);
-      break;
-    case 'overload':
-      ring(e.x, e.y, 85, cb.c, .45);
-      for (const o of around(e.x, e.y, 85)) { deal(o, 36 * m, cb.c); push(o, e.x, e.y, 300); }
-      break;
-    case 'eruption':
-      ring(e.x, e.y, 70, cb.c, .45);
-      for (const o of around(e.x, e.y, 70)) { deal(o, 28 * m, cb.c); o.st.fire = 4; }
-      break;
-    case 'shatter':
-      ring(e.x, e.y, 38, cb.c, .4);
-      deal(e, 80 * m, cb.c);
-      break;
-    case 'superconduct':
-      ring(e.x, e.y, 110, cb.c, .45);
-      for (const o of around(e.x, e.y, 110)) { deal(o, 16 * m, cb.c); o.st.bolt = 3; }
-      break;
-    case 'magnetize':
-      ring(e.x, e.y, 150, cb.c, .5);
-      for (const o of around(e.x, e.y, 150)) {
-        deal(o, 20 * m, cb.c);
-        if (o !== e) { o.kx += (e.x - o.x) * 5; o.ky += (e.y - o.y) * 5; }
+// ---------- enemy spells hitting the player ----------
+export function hitPlayer(dmg: number, el: El, form: Form, from: { x: number; y: number }): void {
+  const P = W.P;
+  if (P.hp <= 0 || P.iframes > 0) return;
+  const done = deal(P, dmg, ELEMENTS[el].c, false);
+  if (done <= 0) return;
+  applyStatus(P, el, done, null, false, from.x, from.y);
+  // Facing magic teaches it, even magic you cannot cast yet.
+  gain(el, 1.5); gain(form, 1.5);
+}
+/** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
+export function dodged(el: El, form: Form): void {
+  const k = 3 * (1 + charStat('dodgeLearn'));
+  gain(el, k); gain(form, k);
+  txt(W.P.x, W.P.y - 22, 'Dodged', '#cfe');
+}
+
+// ---------- deaths ----------
+export function enemyDied(e: Enemy): void {
+  S.kills++;
+  const diff = S.lvl - e.lvl, scale = diff > 3 ? .3 : diff > 1 ? .7 : 1;
+  gainCharXp(Math.round(e.def.xp * (1 + e.lvl * .35) * scale * (e.tier === 'elite' ? 2.5 : 1)));
+  ring(e.x, e.y, e.r + 8, e.def.c, .3);
+  questKill(e);
+  if (e.tier === 'boss') W.bossDown[e.def.id] = true;
+  const near = (r: number) => enemiesNear(e.x, e.y, r).filter(o => o !== e);
+  const ref = Math.max(10, e.max * .08);
+  if (e.st.fire > 0 && M('fire', 'Combustion')) { ring(e.x, e.y, 70, ELEMENTS.fire.c, .4); for (const o of near(70)) deal(o, e.burnDps * 4 + ref, ELEMENTS.fire.c, true); }
+  if (e.st.earth > 0 && M('earth', 'Fault line')) {
+    const o = nearestEnemy(e.x, e.y, 260, [e]);
+    if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.earth.c, 8, .4); for (const t of W.E) if (t !== e && t.hp > 0 && pointNearLine(t, e, o)) deal(t, ref * 2, ELEMENTS.earth.c, true); }
+  }
+  if (e.st.water > 0 && M('water', 'Riptide')) { ring(e.x, e.y, 90, ELEMENTS.water.c); for (const o of near(90)) o.st.water = Math.max(o.st.water, 4); }
+  if (e.st.plant > 0 && M('plant', 'Spores')) { ring(e.x, e.y, 90, ELEMENTS.plant.c); for (const o of near(90)) o.st.plant = Math.max(o.st.plant, 1.5); }
+  if (e.st.plant > 0 && M('plant', 'Grove')) W.SU.push({ kind: 'sapling', x: e.x, y: e.y, t: 8, el: 'plant', dmg: ref, cd: 0 });
+  if (e.frozen > 0 && M('frost', 'Glacial')) { ring(e.x, e.y, 75, ELEMENTS.frost.c); for (const o of near(75)) deal(o, ref * 2, ELEMENTS.frost.c, true); }
+  if (e.st.steel > 0 && M('steel', 'Bladestorm')) for (let i = 0; i < 4; i++) {
+    const a = i * Math.PI / 2 + Math.PI / 4;
+    W.PR.push({ team: 'player', x: e.x, y: e.y, vx: Math.cos(a) * 420, vy: Math.sin(a) * 420, life: .7, el: 'steel', form: 'ball', dmg: ref * 1.5, r: 5, pierce: 1, hit: [e], child: true, bounce: 0, homing: false, mods: null, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 0 });
+  }
+}
+function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
+  const dx = b.x - a.x, dy = b.y - a.y, L = Math.hypot(dx, dy) || 1;
+  const u = ((t.x - a.x) * dx + (t.y - a.y) * dy) / (L * L), d = Math.abs((t.x - a.x) * dy - (t.y - a.y) * dx) / L;
+  return u >= 0 && u <= 1.1 && d < 22 + t.r;
+}
+
+// ---------- per-frame status upkeep ----------
+let wildT = 0, stormT = 0;
+export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): void {
+  if (t.st.fire > 0) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) : 1);
+  if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;
+  if (t.frozen > 0 && byPlayerMilestones && M('frost', 'Frostbite')) t.hp -= Math.max(4, t.max * .03) * dt;
+  for (const k in t.st) { const el = k as El; t.st[el] = Math.max(0, t.st[el] - dt); }
+  if (t.st.fire <= 0) t.burnStacks = 0;
+  t.stun = Math.max(0, t.stun - dt); t.frozen = Math.max(0, t.frozen - dt); t.web = Math.max(0, t.web - dt);
+}
+export function tickWorldEffects(dt: number): void {
+  wildT += dt; stormT += dt;
+  if (wildT >= 2) {
+    wildT = 0;
+    if (M('fire', 'Wildfire')) for (const e of W.E.filter(e => e.hp > 0 && e.st.fire > 0)) {
+      const o = W.E.find(o => o !== e && o.hp > 0 && o.st.fire <= 0 && Math.hypot(o.x - e.x, o.y - e.y) < 110);
+      if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.fire.c, 2); o.st.fire = 3; o.burnDps = e.burnDps; o.burnStacks = 1; }
+    }
+  }
+  if (stormT >= 1) {
+    stormT = 0;
+    if (M('lightning', 'Storm')) {
+      const sh = W.E.filter(e => e.hp > 0 && e.st.lightning > 0);
+      for (let i = 0; i < sh.length; i++) for (let j = i + 1; j < sh.length; j++) {
+        const a = sh[i], b = sh[j];
+        if (Math.hypot(a.x - b.x, a.y - b.y) < 110) { line(a.x, a.y, b.x, b.y, ELEMENTS.lightning.c, 2); deal(a, Math.max(4, a.max * .03), ELEMENTS.lightning.c, true); deal(b, Math.max(4, b.max * .03), ELEMENTS.lightning.c, true); }
       }
-      break;
-  }
-}
-
-// ---------- casting ----------
-export function cast(s: Shape, tx: number, ty: number): void {
-  const el = S.loadout[s];
-  if (!el || !owned(s) || w.cds[s] > 0) return;
-  const P = w.P, d = SHAPES[s], col = ELEMENTS[el].c;
-  if (s === 'ball') {
-    const a = Math.atan2(ty - P.y, tx - P.x);
-    w.PR.push({ x: P.x, y: P.y, vx: Math.cos(a) * 460, vy: Math.sin(a) * 460, life: 1.6, el, dmg: d.dmg });
-  } else if (s === 'nova') {
-    ring(P.x, P.y, 115, col, .5);
-    for (const e of around(P.x, P.y, 115)) hit(e, d.dmg, el);
-  } else if (s === 'chain') {
-    let cur = nearest(tx, ty, 9999), px = P.x, py = P.y;
-    if (!cur) return;
-    const done: Enemy[] = [];
-    for (let i = 0; i < 3 && cur; i++) {
-      line(px, py, cur.x, cur.y, col, 3, .25);
-      done.push(cur); hit(cur, d.dmg, el);
-      px = cur.x; py = cur.y; cur = nearest(px, py, 160, done);
-    }
-  } else if (s === 'lance') {
-    const a = Math.atan2(ty - P.y, tx - P.x), ca = Math.cos(a), sa = Math.sin(a), L = 300;
-    line(P.x, P.y, P.x + ca * L, P.y + sa * L, col, 14, .4);
-    for (const e of w.E.slice()) {
-      if (e.hp <= 0) continue;
-      const dx = e.x - P.x, dy = e.y - P.y, t = dx * ca + dy * sa, p = Math.abs(-dx * sa + dy * ca);
-      if (t > 0 && t < L && p < 18 + e.r) hit(e, d.dmg, el);
-    }
-  } else {
-    w.RU.push({ x: tx, y: ty, t: .7, el, dmg: d.dmg });
-  }
-  w.cds[s] = d.cd * cdm();
-}
-
-// ---------- frame update ----------
-export function update(dt: number): void {
-  const P = w.P, k = w.keys;
-  const mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0);
-  const my = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
-  const ml = Math.hypot(mx, my) || 1;
-  P.x = Math.max(14, Math.min(W - 14, P.x + mx / ml * 175 * dt));
-  P.y = Math.max(14, Math.min(H - 14, P.y + my / ml * 175 * dt));
-  P.hp = Math.min(maxhp(), P.hp + 1.5 * dt);
-
-  for (const s of SHAPE_IDS) w.cds[s] = Math.max(0, w.cds[s] - dt);
-  const shapes = ownedShapes();
-  if (owned('auto')) {
-    const n = nearest(P.x, P.y, 420);
-    if (n) for (const s of shapes) cast(s, n.x, n.y);
-  }
-  for (const s of shapes) if (k[SHAPES[s].key] || (s === 'ball' && w.mouseDown)) cast(s, w.mouse.x, w.mouse.y);
-
-  for (const p of w.PR) {
-    p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
-    const t = w.E.find(e => e.hp > 0 && Math.hypot(e.x - p.x, e.y - p.y) < e.r + 6);
-    if (t) {
-      p.life = 0;
-      ring(p.x, p.y, 35, ELEMENTS[p.el].c, .25);
-      hit(t, p.dmg, p.el);
-      for (const o of around(p.x, p.y, 35)) if (o !== t) hit(o, p.dmg * .35, p.el);
     }
   }
-  w.PR = w.PR.filter(p => p.life > 0 && p.x > -20 && p.x < W + 20 && p.y > -20 && p.y < H + 20);
-
-  for (const r of w.RU) {
-    r.t -= dt;
-    if (r.t <= 0) {
-      ring(r.x, r.y, 70, ELEMENTS[r.el].c, .4);
-      for (const o of around(r.x, r.y, 70)) hit(o, r.dmg, r.el);
-    }
-  }
-  w.RU = w.RU.filter(r => r.t > 0);
-
-  if (w.spawnLeft > 0) {
-    w.spawnT -= dt;
-    if (w.spawnT <= 0) { spawn(); w.spawnLeft--; w.spawnT = Math.max(.25, 1.1 - S.wave * .04); }
-  }
-
-  const decay = Math.exp(-6 * dt);
-  for (const e of w.E) {
-    if (e.st.fire > 0) e.hp -= 6 * elDmg('fire') * (e.st.bolt > 0 ? shockMult() : 1) * dt;
-    for (const el of ELS) e.st[el] = Math.max(0, e.st[el] - dt);
-    e.stun = Math.max(0, e.stun - dt);
-    const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy) || 1;
-    const sp = e.stun > 0 ? 0 : e.sp * (e.st.frost > 0 ? chillSlow() : 1);
-    e.x += dx / d * sp * dt + e.kx * dt; e.y += dy / d * sp * dt + e.ky * dt;
-    e.kx *= decay; e.ky *= decay;
-    if (d < e.r + P.r) P.hp -= e.dmg * dt;
-  }
-
-  const alive: Enemy[] = [];
-  for (const e of w.E) {
-    if (e.hp > 0) { alive.push(e); continue; }
-    S.gold += Math.ceil(1 + S.wave * .6); S.kills++;
-    ring(e.x, e.y, e.r + 8, e.c, .25);
-    if (owned('fire_spec') && e.st.fire > 0) {
-      ring(e.x, e.y, 75, ELEMENTS.fire.c, .3);
-      for (const o of around(e.x, e.y, 75)) o.st.fire = 4;
-    }
-  }
-  w.E = alive;
-
-  if (P.hp <= 0) {
-    w.mode = 'dead'; w.deadT = 1.6; w.inRun = false; w.diedAt = S.wave;
-    S.wave = Math.max(1, S.wave - 2);
-    save();
-    return;
-  }
-
-  if (!w.spawnLeft && !w.E.length) {
-    w.delay -= dt;
-    if (w.delay <= 0) {
-      S.gold += S.wave * 3; S.wave++; S.best = Math.max(S.best, S.wave);
-      P.hp = Math.min(maxhp(), P.hp + maxhp() * .3);
-      w.spawnLeft = 5 + S.wave * 2; w.delay = 1.5;
-      save();
-    }
-  } else w.delay = 1.5;
-
-  for (const f of w.FX) f.t -= dt;
-  w.FX = w.FX.filter(f => f.t > 0);
-  for (const t of w.TX) { t.t -= dt; t.y -= 22 * dt; }
-  w.TX = w.TX.filter(t => t.t > 0);
 }

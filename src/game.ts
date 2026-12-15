@@ -1,0 +1,91 @@
+import { ZONES } from './data/world';
+import { S, save, maxHp, maxMana, charStat, toast } from './state';
+import { W, VW, VH, blankEnt } from './world';
+import { castSlot, updateSpells } from './spells';
+import { updateEnemies, populate } from './enemies';
+import { speedFactor, tickStatus, tickWorldEffects } from './combat';
+
+export function enterZone(id: string, x: number, y: number): void {
+  S.zone = id; S.px = x; S.py = y;
+  const P = W.P;
+  P.x = x; P.y = y; P.kx = 0; P.ky = 0;
+  populate(id);
+  const z = ZONES[id];
+  toast(z.safe ? `${z.name}. You are safe here.` : `${z.name}, creature level ${z.lvl[0]} to ${z.lvl[1]}.`, '#cfc9ef');
+  save();
+}
+
+export function resetPlayer(): void {
+  Object.assign(W.P, blankEnt(), { hp: maxHp(), max: maxHp(), mana: maxMana(), maxMana: maxMana(), iframes: 0 });
+}
+
+/** Screen-space mouse to world-space. */
+export const aim = (): [number, number] => [W.mouse.x + W.cam.x, W.mouse.y + W.cam.y];
+
+export function update(dt: number): void {
+  W.time += dt;
+  const P = W.P, z = ZONES[S.zone], k = W.keys;
+  P.max = maxHp(); P.maxMana = maxMana();
+
+  // movement
+  const mx = (k.d || k.arrowright ? 1 : 0) - (k.a || k.arrowleft ? 1 : 0);
+  const my = (k.s || k.arrowdown ? 1 : 0) - (k.w || k.arrowup ? 1 : 0);
+  const ml = Math.hypot(mx, my) || 1;
+  const speed = 190 * (1 + charStat('move')) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false);
+  P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
+  const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
+  for (const [rx, ry, rr] of z.rocks) {
+    const dx = P.x - rx, dy = P.y - ry, d = Math.hypot(dx, dy) || 1;
+    if (d < rr + P.r) { P.x = rx + dx / d * (rr + P.r); P.y = ry + dy / d * (rr + P.r); }
+  }
+  P.x = Math.max(P.r, Math.min(z.w - P.r, P.x)); P.y = Math.max(P.r, Math.min(z.h - P.r, P.y));
+
+  // dash
+  P.dashCd = Math.max(0, P.dashCd - dt); P.iframes = Math.max(0, P.iframes - dt); P.speedBuff = Math.max(0, P.speedBuff - dt);
+  if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2; }
+
+  // regeneration
+  P.mana = Math.min(P.maxMana, P.mana + (6 + P.maxMana * .04) * (1 + charStat('manaRegen')) * dt);
+  P.hp = Math.min(P.max, P.hp + (z.safe ? P.max * .2 : .6 + charStat('hpRegen')) * dt);
+  tickStatus(P, dt, false);
+
+  // casting: left mouse or 1 for slot 1, right mouse or 2 for slot 2, 3 and 4 for the rest
+  for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt);
+  if (!z.safe) {
+    const [ax, ay] = aim();
+    if (W.mouse.l || k['1']) castSlot(0, ax, ay);
+    if (W.mouse.r || k['2']) castSlot(1, ax, ay);
+    if (k['3']) castSlot(2, ax, ay);
+    if (k['4']) castSlot(3, ax, ay);
+  }
+
+  updateSpells(dt);
+  updateEnemies(dt);
+  tickWorldEffects(dt);
+  for (const d of W.delayed) d.t -= dt;
+  const due = W.delayed.filter(d => d.t <= 0); W.delayed = W.delayed.filter(d => d.t > 0);
+  for (const d of due) d.fn();
+  for (const f of W.FX) f.t -= dt;
+  W.FX = W.FX.filter(f => f.t > 0);
+  for (const t of W.TX) { t.t -= dt; t.y -= 24 * dt; }
+  W.TX = W.TX.filter(t => t.t > 0);
+
+  // exits and people
+  for (const ex of z.exits) if (P.x > ex.x - 10 && P.x < ex.x + ex.w + 10 && P.y > ex.y && P.y < ex.y + ex.h) { enterZone(ex.to, ex.tx, ex.ty); break; }
+  W.talkTo = '';
+  for (const n of z.npcs) if (Math.hypot(P.x - n.x, P.y - n.y) < 60) W.talkTo = n.id;
+
+  if (P.hp <= 0) { W.mode = 'dead'; W.deadT = 2.2; }
+
+  W.cam.x = Math.max(0, Math.min(z.w - VW, P.x - VW / 2));
+  W.cam.y = Math.max(0, Math.min(z.h - VH, P.y - VH / 2));
+  if (z.w < VW) W.cam.x = (z.w - VW) / 2;
+  if (z.h < VH) W.cam.y = (z.h - VH) / 2;
+  S.px = P.x; S.py = P.y;
+}
+
+export function respawn(): void {
+  resetPlayer();
+  enterZone('hub', 600, 420);
+  toast('You wake up in Hollowmere. Nothing was lost.', '#cfc9ef');
+}

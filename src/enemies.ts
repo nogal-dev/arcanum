@@ -1,0 +1,121 @@
+import type { Enemy, Attack } from './types';
+import { ELEMENTS } from './data/magic';
+import { ENEMIES, ZONES } from './data/world';
+import { S } from './state';
+import { W, blankEnt, ring, onSegment } from './world';
+import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied } from './combat';
+
+export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
+  const d = ENEMIES[type], hpMul = Math.pow(1.17, lvl) * (tier === 'elite' ? 3 : 1), dmgMul = Math.pow(1.1, lvl) * (tier === 'elite' ? 1.4 : 1);
+  return {
+    team: 'enemy', x, y, r: d.r * (tier === 'elite' ? 1.3 : 1), hp: d.hp * hpMul, max: d.hp * hpMul, sp: d.sp,
+    ...blankEnt(), def: d, lvl, cd: 1 + Math.random() * 1.5, aggro: false, hx: x, hy: y, tier,
+    name: tier === 'elite' ? `${d.name} (elite)` : d.name, dmg: d.dmg * dmgMul, atkIdx: 0,
+  };
+}
+
+/** Fill the current zone with its packs and boss. */
+export function populate(zoneId: string): void {
+  const z = ZONES[zoneId];
+  W.E = []; W.PR = []; W.RU = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = [];
+  let seed = 1;
+  const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
+  z.spawns.forEach((sp, i) => {
+    for (let k = 0; k < sp.n; k++) {
+      const a = rnd() * Math.PI * 2, r = 20 + rnd() * 70;
+      const lvl = z.lvl[0] + Math.floor((z.lvl[1] - z.lvl[0]) * (i / Math.max(1, z.spawns.length - 1)) + rnd() * 1.5);
+      const elite = k === 0 && i % 3 === 2;
+      W.E.push(makeEnemy(sp.types[k % sp.types.length], sp.x + Math.cos(a) * r, sp.y + Math.sin(a) * r, Math.min(z.lvl[1], lvl), elite ? 'elite' : 'normal'));
+    }
+  });
+  if (z.boss) W.E.push(makeEnemy(z.boss.type, z.boss.x, z.boss.y, z.lvl[1] + 1, 'boss'));
+}
+
+// ---------- enemy attacks: each warns before it lands, so it can be dodged ----------
+function attack(e: Enemy, a: Attack): void {
+  const P = W.P, dmg = e.dmg * (e.tier === 'boss' ? 1 : 1);
+  const ang = Math.atan2(P.y - e.y, P.x - e.x), ca = Math.cos(ang), sa = Math.sin(ang);
+  switch (a.form) {
+    case 'ball': {
+      const sp = e.def.id === 'hawk' || e.def.id === 'wisp' ? 330 : 260;
+      W.PR.push({ team: 'enemy', x: e.x, y: e.y, vx: ca * sp, vy: sa * sp, life: (a.range + 80) / sp, el: a.el, form: 'ball', dmg, r: 7,
+        pierce: 0, hit: [], child: true, bounce: 0, homing: false, mods: null, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 0 });
+      break;
+    }
+    case 'lance': {
+      const len = a.range + 40;
+      W.TE.push({ kind: 'line', x: e.x, y: e.y, x2: e.x + ca * len, y2: e.y + sa * len, r: 0, w: 16, t: .75, total: .75, el: a.el, form: 'lance', dmg: dmg * 1.4 });
+      break;
+    }
+    case 'nova':
+      W.TE.push({ kind: 'ring', x: e.x, y: e.y, x2: 0, y2: 0, r: a.range, w: 0, t: .8, total: .8, el: a.el, form: 'nova', dmg: dmg * 1.3 });
+      break;
+    case 'chain':
+      W.TE.push({ kind: 'chain', x: e.x, y: e.y, x2: P.x, y2: P.y, r: a.range + 30, w: 0, t: .6, total: .6, el: a.el, form: 'chain', dmg });
+      break;
+    case 'rune':
+      W.RU.push({ team: 'enemy', x: P.x, y: P.y, t: 1.1, trap: false, life: 0, el: a.el, dmg: dmg * 1.6, r: 62, mods: null });
+      break;
+    case 'wave':
+      W.WV.push({ team: 'enemy', x: e.x, y: e.y, dx: ca, dy: sa, dist: 0, max: a.range + 60, w: 50, el: a.el, dmg: dmg * 1.2, hit: [], mods: null, grow: false, push: false, crash: false, near: 9e9 });
+      break;
+  }
+}
+
+function resolveTele(): void {
+  const P = W.P;
+  for (const t of W.TE) {
+    if (t.t > 0) continue;
+    const c = ELEMENTS[t.el].c;
+    if (t.kind === 'line') {
+      const hit = onSegment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0;
+      W.FX.push({ type: 'line', x: t.x, y: t.y, x2: t.x2, y2: t.y2, r: 0, c, w: t.w, life: .25, t: .25 });
+      if (hit) hitPlayer(t.dmg, t.el, t.form, t);
+      else if (onSegment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0) dodged(t.el, t.form);
+    } else if (t.kind === 'ring') {
+      ring(t.x, t.y, t.r, c, .4);
+      const d = Math.hypot(P.x - t.x, P.y - t.y);
+      if (d < t.r + P.r) hitPlayer(t.dmg, t.el, t.form, t); else if (d < t.r + 50) dodged(t.el, t.form);
+    } else {
+      // A chain locks on where you were; step out of its reach to dodge.
+      const d = Math.hypot(P.x - t.x, P.y - t.y);
+      if (d < t.r) { W.FX.push({ type: 'line', x: t.x, y: t.y, x2: P.x, y2: P.y, r: 0, c, w: 3, life: .25, t: .25 }); hitPlayer(t.dmg, t.el, t.form, t); }
+      else dodged(t.el, t.form);
+    }
+  }
+  W.TE = W.TE.filter(t => t.t > 0);
+}
+
+export function updateEnemies(dt: number): void {
+  const P = W.P, zone = ZONES[S.zone];
+  for (const t of W.TE) t.t -= dt;
+  resolveTele();
+  const decay = Math.exp(-6 * dt);
+  for (const e of W.E) {
+    tickStatus(e, dt, true);
+    const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy) || 1;
+    if (!e.aggro && d < (e.tier === 'boss' ? 380 : 300) && P.hp > 0) e.aggro = true;
+    if (e.aggro && d > 900) e.aggro = false;
+    const f = speedFactor(e, true);
+    let mx = 0, my = 0;
+    if (e.aggro && P.hp > 0) {
+      const a = e.def.attacks[e.atkIdx % e.def.attacks.length];
+      const want = Math.min(a.range * .75, 260);
+      if (d > want) { mx = dx / d; my = dy / d; } else if (d < want * .5) { mx = -dx / d * .5; my = -dy / d * .5; }
+      e.cd -= dt * (f > 0 ? 1 : 0);
+      if (e.cd <= 0 && d < a.range + 20 && e.stun <= 0 && e.frozen <= 0) {
+        attack(e, a); e.cd = a.cd * (e.tier === 'boss' ? .9 : 1); e.atkIdx++;
+      }
+    } else {
+      // Drift back home when not fighting.
+      const hx = e.hx - e.x, hy = e.hy - e.y, hd = Math.hypot(hx, hy);
+      if (hd > 20) { mx = hx / hd * .5; my = hy / hd * .5; }
+    }
+    e.x += mx * e.sp * f * dt + e.kx * dt; e.y += my * e.sp * f * dt + e.ky * dt;
+    e.kx *= decay; e.ky *= decay;
+    e.x = Math.max(e.r, Math.min(zone.w - e.r, e.x)); e.y = Math.max(e.r, Math.min(zone.h - e.r, e.y));
+  }
+  const alive: Enemy[] = [];
+  for (const e of W.E) { if (e.hp > 0) alive.push(e); else enemyDied(e); }
+  W.E = alive;
+}
