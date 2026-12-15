@@ -14,9 +14,11 @@ const tmp = path.join(os.tmpdir(), 'carto-clean.json'); fs.writeFileSync(tmp, JS
   await p.goto('file://' + path.resolve(app)); await p.waitForTimeout(3000);
   await p.getByText("I'm the GM").click(); await p.waitForTimeout(800);
   await p.getByText('Each map its own').click(); await p.waitForTimeout(1200);
-  await p.getByText('Create a new map').click(); await p.waitForTimeout(1200);
-  // Opening a file replaces whatever map is open; the editor takes it through its import input.
-  await p.setInputFiles('#import-file', tmp); await p.waitForTimeout(4000);
+  // "Import a map" on the home screen opens a file picker; give it the cleaned map.
+  const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByText('Import a map').click()]);
+  await chooser.setFiles(tmp); await p.waitForTimeout(5000);
+  const pick = p.getByText(/Cartographer|\.json/).filter({ visible: true }); // some versions ask which kind of file it is
+  if (!(await p.locator('#btn-export').isVisible())) { await p.screenshot({ path: path.join(os.tmpdir(), 'carto-stuck.png') }); if (await pick.count()) { await pick.first().click(); await p.waitForTimeout(4000); } }
   const nb = p.getByText('Not now').filter({ visible: true }); if (await nb.count()) await nb.first().click();
   await p.click('#btn-export'); await p.waitForTimeout(300); await p.click('#export-menu [data-act="png-nogrid"]');
   await p.waitForFunction(() => { const i = document.querySelector('#image-out'); return i && i.src && i.src.startsWith('blob:'); });
