@@ -1,12 +1,12 @@
 // Render a Dungeon Cartographer map file (.json) to a clean image, using the Cartographer itself.
 // Usage: node tools/carto/render.cjs <path to cartografo.html> <map.json> <out.png>
-// Labels, the title scroll and NPC tokens are stripped first: the game draws its own names and characters.
+// Labels, the title scroll, exit markers and NPC tokens are stripped first: the game draws its own names, exits and characters.
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path'), os = require('os');
 const [app, input, out] = process.argv.slice(2);
 if (!app || !input || !out) { console.error('Usage: node tools/carto/render.cjs <cartografo.html> <map.json> <out.png>'); process.exit(1); }
 const doc = JSON.parse(fs.readFileSync(input, 'utf8'));
-doc.objects = doc.objects.filter(o => o.k !== 'l' && !String(o.t || '').startsWith('npc'));
+doc.objects = doc.objects.filter(o => o.k !== 'l' && o.t !== 'exit' && !String(o.t || '').startsWith('npc'));
 for (const o of doc.objects) delete o.lbl;
 const tmp = path.join(os.tmpdir(), 'carto-clean.json'); fs.writeFileSync(tmp, JSON.stringify(doc));
 (async () => {

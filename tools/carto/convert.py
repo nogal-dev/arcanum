@@ -16,7 +16,10 @@ PX = int(sys.argv[5]) if len(sys.argv) > 5 else 64
 d = json.load(open(src))
 W, H = d['w'], d['h']
 
-rects, circles, places, ends = [], [], [], []
+rects, circles, places, ends, exits = [], [], [], [], []
+# Floors you cannot walk on: walls, stone blocks, the abyss, deep water and lava.
+SOLID = set('wKLYZ90αβγδεpgáéÍh')
+
 R = lambda v: round(v * U, 1)
 for o in d['objects']:
     t = o.get('t')
@@ -26,6 +29,10 @@ for o in d['objects']:
         rects.append([R(o['x']), R(o['y']), R(o.get('w', 1)), R(o.get('h', 1))])
     elif t == 'tree':
         circles.append([R(o['x'] + 1), R(o['y'] + 1), R(.7)])
+    elif t in ('bareTree', 'pine', 'treeA', 'willowTop', 'cursedTree', 'palm', 'lobed', 'lobedA', 'ruffle'):
+        circles.append([R(o['x'] + 1), R(o['y'] + 1), R(.7)])
+    elif t in ('bigRockA', 'bigRockB', 'rockCluster', 'rockSlab'):
+        circles.append([R(o['x'] + .5 * o.get('w', 1.6)), R(o['y'] + .5 * o.get('h', 1.6)), R(.65)])
     elif t == 'well':
         circles.append([R(o['x'] + o.get('w', 2) / 2), R(o['y'] + o.get('h', 2) / 2), R(.9)])
     elif t == 'statue':
@@ -46,6 +53,38 @@ for o in d['objects']:
             for x, y in (line[0], line[-1]):
                 if x <= .5 or y <= .5 or x >= W - .5 or y >= H - .5: ends.append([R(x), R(y)])
 
+# Solid floor cells, merged into rectangles: runs along each row, then identical runs on following rows.
+terrain = d.get('terrain', '')
+runs = {}
+for y in range(H):
+    x = 0
+    while x < W:
+        if terrain[y * W + x] in SOLID:
+            x0 = x
+            while x < W and terrain[y * W + x] in SOLID: x += 1
+            runs.setdefault((x0, x), []).append(y)
+        else: x += 1
+for (x0, x1), ys in runs.items():
+    start = prev = ys[0]
+    for y in ys[1:] + [None]:
+        if y is not None and y == prev + 1: prev = y; continue
+        rects.append([R(x0), R(start), R(x1 - x0), R(prev - start + 1)])
+        if y is not None: start = prev = y
+
+# Rivers (water, lava...) are solid except where a bridge crosses them: circles along the stroke.
+bridges = [o for o in d['objects'] if str(o.get('t', '')).startswith('bridge')]
+on_bridge = lambda x, y: any(b['x'] - .5 <= x <= b['x'] + b.get('w', 1) + .5 and b['y'] - .5 <= y <= b['y'] + b.get('h', 1) + .5 for b in bridges)
+for o in d['objects']:
+    if o.get('k') == 'r' and o.get('st') in ('river', 'stream', 'lava', 'foul', 'frozen', 'chasm', 'blood', 'ichor'):
+        pts, r = o['pts'], o.get('w', 2) / 2 * .85
+        for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+            n = max(1, int(((bx - ax) ** 2 + (by - ay) ** 2) ** .5 / (r * .8)))
+            for i in range(n):
+                x, y = ax + (bx - ax) * i / n, ay + (by - ay) * i / n
+                if not on_bridge(x, y): circles.append([R(x), R(y), R(r)])
+    if o.get('t') == 'exit':
+        exits.append([R(o['x']), R(o['y']), R(o.get('w', 2)), R(o.get('h', 3))])
+
 os.makedirs('src/data/maps', exist_ok=True)
 im = Image.open(png).convert('RGB').resize((W * PX, H * PX), Image.LANCZOS)
 im.save(f'src/assets/{name}.webp', 'WEBP', quality=80, method=6)
@@ -60,8 +99,10 @@ export const MAP = {{
   places: {json.dumps(places)},
   /** Where roads reach the edge of the map: candidates for exits. */
   roadEnds: {json.dumps(ends)} as [number, number][],
+  /** The map's own exit markers: x, y, width, height. */
+  exits: {json.dumps(exits)} as [number, number, number, number][],
 }};
 '''
 open(f'src/data/maps/{name}.ts', 'w').write(ts)
 print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'places', len(places), 'road ends', ends,
-      'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')
+      'exits', exits, 'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')

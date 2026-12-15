@@ -9,4 +9,6 @@ export const MAP = {
   places: [{"name": "Hobito's Inn", "x": 1392.0, "y": 1392.0, "w": 288.0, "h": 384.0}, {"name": "Old Forge Smithy", "x": 864.0, "y": 528.0, "w": 384.0, "h": 144.0}, {"name": "Temple of the Seven", "x": 1728.0, "y": 480.0, "w": 480.0, "h": 576.0}, {"name": "Square Grocer's", "x": 720.0, "y": 1392.0, "w": 336.0, "h": 288.0}, {"name": "House", "x": 2256.0, "y": 1344.0, "w": 192.0, "h": 336.0}, {"name": "House", "x": 2496.0, "y": 768.0, "w": 144.0, "h": 288.0}, {"name": "House", "x": 720.0, "y": 96.0, "w": 144.0, "h": 240.0}, {"name": "House", "x": 480.0, "y": 1872.0, "w": 144.0, "h": 288.0}, {"name": "House", "x": 336.0, "y": 144.0, "w": 240.0, "h": 240.0}, {"name": "Farm", "x": 144.0, "y": 1488.0, "w": 336.0, "h": 288.0}],
   /** Where roads reach the edge of the map: candidates for exits. */
   roadEnds: [[0.0, 1128.0], [2928.0, 1176.0], [1440.0, 0.0]] as [number, number][],
+  /** The map's own exit markers: x, y, width, height. */
+  exits: [] as [number, number, number, number][],
 };
