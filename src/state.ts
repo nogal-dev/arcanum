@@ -1,5 +1,5 @@
 import type { El, Form, MId, Mods, Save, CharStat } from './types';
-import { ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choiceLevels, options, NEIGH, SPILL, FORM_FIRST, DERIVED_NEED, mileOpts } from './data/magic';
+import { EL_SPEED, ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choiceLevels, options, NEIGH, SPILL, FORM_FIRST, DERIVED_NEED, mileOpts } from './data/magic';
 import { CHAR_NODES } from './data/world';
 
 // ---------- notifications (read by the UI) ----------
@@ -287,7 +287,8 @@ export function modsFor(el: El, form: Form): Mods {
     statusDur: landmark('sense') ? .25 : 0, statusStr: 0, vsStatus: 0, combo: landmark('harmony') ? .3 : 0 };
   m.mana -= charStat('manaCost'); m.cdr += charStat('cdr');
   // Wind's own payoff: fast and sharp. Wind spells recover and fly 15% faster and crit 15% more often.
-  if (el === 'wind') { m.cdr += .15; m.speed += .15; m.crit += .15; }
+  m.speed += EL_SPEED[el];
+  if (el === 'wind') { m.cdr += .15; m.crit += .15; }
   for (const id of [el, form] as MId[]) for (const L of choiceLevels(id)) {
     options(id, L).forEach((o, i) => { if (optOn(id, L, i as 0 | 1)) m[o.stat] += o.v; });
   }

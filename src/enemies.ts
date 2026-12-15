@@ -1,5 +1,5 @@
 import type { Enemy, Attack } from './types';
-import { ELEMENTS } from './data/magic';
+import { ELEMENTS , EL_SPEED } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
 import { S, M } from './state';
 import { W, blankEnt, ring, onSegment, txt } from './world';
@@ -38,7 +38,8 @@ function attack(e: Enemy, a: Attack): void {
   const ang = Math.atan2(P.y - e.y, P.x - e.x), ca = Math.cos(ang), sa = Math.sin(ang);
   switch (a.form) {
     case 'ball': {
-      const sp = e.def.id === 'hawk' || e.def.id === 'wisp' ? 330 : 260;
+      // Enemy magic follows the same element speeds as yours.
+      const sp = (e.def.id === 'hawk' || e.def.id === 'wisp' ? 330 : 260) * (1 + EL_SPEED[a.el]);
       W.PR.push({ team: 'enemy', x: e.x, y: e.y, vx: ca * sp, vy: sa * sp, life: (a.range + 80) / sp, el: a.el, form: 'ball', dmg, r: 7,
         pierce: 0, hit: [], child: true, bounce: 0, homing: false, mods: null, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 0 });
       break;

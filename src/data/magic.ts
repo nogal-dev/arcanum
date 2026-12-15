@@ -199,6 +199,11 @@ export const comboFor = (a: El, b: El): ComboDef | undefined =>
   COMBOS.find(c => (c.a === a && c.b === b) || (c.a === b && c.b === a));
 
 /** Base numbers per form. */
+/** How fast each element's magic moves, as a change to spell speed: heavier elements move more mass and travel slower.
+ * Wind is the fastest, then fire, water, and earth the slowest; each derived element sits between its two parents.
+ * Range stays the same: a slower spell just takes longer to get there. */
+export const EL_SPEED: Record<El, number> = { wind: .15, fire: 0, water: -.12, earth: -.25,
+  lightning: .075, frost: .015, steam: -.06, sand: -.05, steel: -.125, plant: -.185 };
 export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> = {
   ball: { dmg: 14, cd: .5, mana: 4 }, lance: { dmg: 26, cd: 1.6, mana: 8 }, nova: { dmg: 16, cd: 3.5, mana: 10 },
   chain: { dmg: 13, cd: 1.2, mana: 6 }, rune: { dmg: 34, cd: 4, mana: 12 }, wave: { dmg: 18, cd: 2.2, mana: 8 },
