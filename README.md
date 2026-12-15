@@ -1,6 +1,6 @@
 # Arcanum
 
-An incremental ARPG about a wandering mage who sets out to master every element and every form of magic.
+A single-player ARPG about a wandering mage who sets out to master every element and every form of magic. No equipment and no main story: power comes from magic itself, and the endgame is having all of it and combining it freely.
 
 The full design lives in the shared design doc. This repository holds the playable game and design prototypes.
 
