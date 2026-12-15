@@ -26,7 +26,7 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [10, 'Sap', 'Hitting a rooted enemy heals you a little.', 'Bloom', 'A rooted enemy that dies heals you for 4%.', 'Rooted enemies heal you when hit and when they die.'],
     [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.', 'Photosynthesis', 'Plant spells cost 30% less mana.', 'Plant spells cost 30% less, and rooted enemies spread spores when they die.'],
     [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.', 'Strangle', 'Plant deals 40% more damage to rooted enemies.', 'Plant crushes rooted enemies, and saplings grow where they fall.']] },
-  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', tag: 'A tide that builds to a crash', desc: 'Each hit soaks. At 3 soaks, your next hit crashes.', miles: [
+  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', tag: 'A tide that builds to a crash', desc: 'Each hit soaks. At 3 layers, your next hit crashes.', miles: [
     [3, 'Drench', 'Soaked lasts twice as long.', 'Splash', 'Water hits also soak enemies next to the target.', 'Soaked lasts twice as long, and water hits soak enemies next to the target.'],
     [6, 'Undertow', 'Soaked enemies are slowed by 25%.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies are slowed by 25%, and water hits pull them toward you.'],
     [10, 'Conductive', 'Soaked enemies take 15% more damage from every element.', 'Pressure', 'Water crashes at 2 layers of soak instead of 3.', 'Soaked enemies take 15% more from everything, and water crashes at 2 layers.'],
