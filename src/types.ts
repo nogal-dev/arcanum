@@ -143,4 +143,6 @@ export interface Save {
   zoneVer?: number;
   /** Your robe colour (a key of ROBES in render.ts). */
   robe?: string;
+  /** Elements whose rune has already lit up on the grimoire's cover (the first-light flare plays once). */
+  cover?: string[];
 }

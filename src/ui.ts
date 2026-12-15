@@ -4,7 +4,7 @@ import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, bas
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
 import { M, ROBES, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
 import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
-import { W } from './world';
+import { W, ZOOM, VW, VH } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
 import { talk, questProgress, giverName } from './quests';
 import { spellName } from './spells';
@@ -60,7 +60,13 @@ let picked = false;
 export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); open('book'); };
 export const openChar = () => open('char');
 export const openJournal = () => open('journal');
-export const openPause = () => open('pause');
+export function openPause(): void {
+  // Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage.
+  const cv = document.getElementById('c') as HTMLCanvasElement, r = cv.getBoundingClientRect();
+  const px = r.left + (W.P.x - W.cam.x) * ZOOM / VW * r.width, py = r.top + (W.P.y - W.cam.y) * ZOOM / VH * r.height;
+  ov.style.setProperty('--fx', `${Math.round(px - innerWidth / 2)}px`); ov.style.setProperty('--fy', `${Math.round(py - innerHeight / 2)}px`);
+  bookGrow = true; open('pause');
+}
 export function openTitle(): void { view = 'title'; confirm = null; ov.hidden = false; W.mode = 'start'; render(); }
 let talkTo = '';
 export function openTalk(npc: string): void { talkTo = npc; open('talk'); }
@@ -70,6 +76,7 @@ export function back(): void {
   else if (view === 'options') { view = optionsFrom; render(); }
   else if (view === 'title') return;
   else if (picker) { picker = null; render(); }
+  else if (view === 'pause') closeBook();
   else closeMenu();
 }
 
@@ -119,7 +126,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.38</p></div>`;
+    </div><p class="ver">v0.39</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -156,10 +163,64 @@ function optionsView(): string {
     <h3>Controls</h3><dl class="keys">${CONTROLS.map(([k, d]) => `<dt>${k}</dt><dd>${d}</dd>`).join('')}</dl>
     <button class="btn" data-back>Back <kbd>Esc</kbd></button><p class="credit">${ICON_CREDIT}</p></div>`;
 }
+// ---------- the grimoire, closed: the pause menu ----------
+// The cover carries a circle of element runes. Base elements on the compass points (as the roads out of Hollowmere:
+// fire east, water south, wind west, earth north); the elements made from two neighbours on the diagonals between
+// them; the two made from opposites (lightning, plant) at the centre, on the crossing lines of their parents, beside
+// a gem in your robe colour. A rune is dark until you learn its element, lights up the first time (a flare on the
+// next pause), and glows brighter as its mastery grows; past base mastery it pulses. Every player's cover differs.
+const RUNE_AT: Record<El, [number, number, number]> = {
+  fire: [312, 200, 50], water: [200, 312, 50], wind: [88, 200, 50], earth: [200, 88, 50],
+  steel: [310, 90, 40], sand: [90, 90, 40], frost: [90, 310, 40], steam: [310, 310, 40],
+  lightning: [250, 200, 32], plant: [200, 250, 32],
+};
+const RUNE_LINKS: [El, El][] = [['steel', 'fire'], ['steel', 'earth'], ['sand', 'earth'], ['sand', 'wind'], ['frost', 'wind'], ['frost', 'water'], ['steam', 'water'], ['steam', 'fire'], ['wind', 'fire'], ['earth', 'water']];
+function runeCircle(): string {
+  const lit = (e: El) => unlocked(e);
+  const fresh = (Object.keys(RUNE_AT) as El[]).filter(e => lit(e) && !(S.cover || []).includes(e));
+  const lines = RUNE_LINKS.map(([a, b]) => {
+    const [x1, y1] = RUNE_AT[a], [x2, y2] = RUNE_AT[b], on = lit(a) && lit(b);
+    return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" class="rl${on ? ' on' : ''}"/>`;
+  }).join('');
+  const runes = (Object.keys(RUNE_AT) as El[]).map(e => {
+    const [x, y, s] = RUNE_AT[e], on = lit(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = ELEMENTS[e].c;
+    const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}`;
+    const glow = on ? `filter:drop-shadow(0 0 ${(2 + 14 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(1 + 4 * g).toFixed(1)}px ${c})` : '';
+    return `<g class="${cls}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${glow}" transform="translate(${x} ${y})">
+      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${on ? ` · mastery ${L}` : ' · not learned'}</title>
+      <g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g></g>`;
+  }).join('');
+  // Lit runes have now been seen on the cover: the flare plays once.
+  if (fresh.length) { S.cover = [...(S.cover || []), ...fresh]; save(); }
+  const robe = ROBES[S.robe || 'purple'];
+  return `<svg class="runes" viewBox="0 0 400 400" aria-label="Runes of the elements you have learned">
+    <circle cx="200" cy="200" r="186" class="ring o"/><circle cx="200" cy="200" r="176" class="ring"/><circle cx="200" cy="200" r="112" class="ring"/>
+    ${Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 180 : 176; return `<line x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * 186}" y2="${200 + Math.sin(a) * 186}" class="tick"/>`; }).join('')}
+    ${lines}
+    <g class="gem" style="--c:${robe}"><path d="M200 182 L214 200 L200 218 L186 200 Z"/><path d="M200 182 L207 200 L200 218" class="gs"/></g>
+    ${runes}</svg>`;
+}
+/** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
+let bookGrow = false;
 function pauseView(): string {
-  return `<div class="panel pause"><h2>Paused</h2>
-    <button class="tb" data-close><i class="mi" style="--m:url(asset:ui-forward.png)"></i>Resume</button><button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button><button class="tb" data-quit><i class="mi" style="--m:url(asset:ui-exitRight.png)"></i>Save and return to main menu</button>
-    <p class="mut">Your game also saves on its own every few seconds.</p></div>`;
+  const grow = bookGrow; bookGrow = false;
+  const learned = (Object.keys(RUNE_AT) as El[]).filter(e => unlocked(e)).length;
+  return `<div class="grim${grow ? ' grow' : ''}"><div class="cover">
+      <i class="cfit tl"></i><i class="cfit tr"></i><i class="cfit bl"></i><i class="cfit br"></i>
+      <h2>Grimoire</h2><p class="sub">of a wandering mage · level ${S.lvl} · ${learned} of 10 runes</p>
+      ${runeCircle()}
+      <div class="cbtns"><button data-close>Resume <kbd>Esc</kbd></button><button data-options>Options</button><button data-quit>Save and return to the title</button></div>
+      <p class="saved">Your game also saves on its own every few seconds.</p>
+    </div>
+    <div class="ribbons"><button data-v="book" style="--c:#c0563a"><b>Spells</b><kbd>T</kbd></button><button data-v="char" style="--c:#4f80c4"><b>Self</b><kbd>C</kbd></button><button data-v="journal" style="--c:#4f9160"><b>Journal</b><kbd>J</kbd></button></div>
+  </div>`;
+}
+/** Close the pause book: it shrinks back into the mage, then the game resumes. */
+function closeBook(): void {
+  const g = ov.querySelector('.grim');
+  if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) { closeMenu(); return; }
+  g.classList.remove('grow'); g.classList.add('shrink');
+  setTimeout(() => { if (view === 'pause') closeMenu(); }, 260);
 }
 function startView(): string {
   return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>Choose your first element</h2>
@@ -397,7 +458,7 @@ ov.addEventListener('click', ev => {
   if (!t) { if (picker && !(ev.target as Element).closest('.pick')) { picker = null; render(); } return; }
   const ds = t.dataset;
   if (ds.v) { view = ds.v as View; picker = null; render(); return; }
-  if ('close' in ds) { closeMenu(); return; }
+  if ('close' in ds) { if (view === 'pause') closeBook(); else closeMenu(); return; }
   if ('back' in ds) { back(); return; }
   // main menu
   if ('continue' in ds) { const n = latestSlot(); if (n) { loadSlot(n); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); } return; }
