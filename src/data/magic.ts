@@ -115,6 +115,8 @@ export const COMBOS: ComboDef[] = [
   { id: 'freeze', name: 'Freeze', a: 'water', b: 'wind', c: '#8fdcff', desc: 'Freezes the target solid for a moment.' },
   { id: 'sandstorm', name: 'Sandstorm', a: 'earth', b: 'wind', c: '#e0c48a', desc: 'Blinds nearby enemies so they stumble and stop attacking.' },
 ];
+/** Discovering a combo reveals the derived element it hints at. */
+export const COMBO_REVEALS: Record<string, El> = { forge: 'steel', overload: 'lightning', entangle: 'plant', freeze: 'frost' };
 export const comboFor = (a: El, b: El): ComboDef | undefined =>
   COMBOS.find(c => (c.a === a && c.b === b) || (c.a === b && c.b === a));
 

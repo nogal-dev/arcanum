@@ -1,7 +1,7 @@
 import type { El, Form, MId } from './types';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS } from './data/world';
-import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState } from './state';
+import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightRank, INSIGHT } from './state';
 import { W } from './world';
 import { talk, questProgress } from './quests';
 import { spellName } from './spells';
@@ -18,7 +18,7 @@ export const menuOpen = (): boolean => view !== '';
 
 export function closeMenu(): void { view = ''; ov.hidden = true; ov.innerHTML = ''; onResume(); }
 function open(v: typeof view): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; W.mode = 'menu'; render(); }
-export const openBook = () => { if (!unlocked(sel)) sel = S.slots[0].el || 'fire'; open('book'); };
+export const openBook = () => { if (!unlocked(sel)) sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; open('book'); };
 export const openChar = () => open('char');
 export const openJournal = () => open('journal');
 export function openStart(): void { view = 'start'; ov.hidden = false; render(); }
@@ -75,8 +75,9 @@ const ICON: Record<MId, string> = {
 };
 
 function radial(): string {
-  const ids: MId[] = tree === 'el' ? ELS : FORM_IDS;
-  const [HUB, R0, STEP, vb] = tree === 'el' ? [140, 215, 52, 500] : [115, 185, 52, 470];
+  const ids: MId[] = (tree === 'el' ? ELS : FORM_IDS).filter(visible);
+  const [HUB, R0, STEP] = tree === 'el' ? [140, 215, 52] : [115, 185, 52];
+  let reach = HUB + 60;
   const pt = (ang: number, r: number) => [Math.cos(ang * Math.PI / 180) * r, Math.sin(ang * Math.PI / 180) * r];
   const pos: Record<string, number[]> = {};
   for (const id of ids) pos[id] = pt(def(id).ang, HUB);
@@ -90,11 +91,15 @@ function radial(): string {
     };
     const parents = d.kind === 'derived' ? (d as { parents: MId[] }).parents : tree === 'fo' && d.kind === 'base' ? ['ball'] : [null];
     for (const p of parents) { const [px, py] = p ? pos[p] : [0, 0]; lines += `<line x1="${px}" y1="${py}" x2="${pos[id][0]}" y2="${pos[id][1]}" stroke="${open ? c : '#2a2750'}" stroke-opacity="${open ? .55 : 1}" stroke-width="${open ? 3 : 2}"/>`; }
-    const [ex, ey] = pt(d.ang, R0 + STEP * 4);
+    // The spoke only reaches as far as you can see.
+    const far = seenUpTo(id), [ex, ey] = pt(d.ang, rOf(Math.min(far, baseMax(id))));
+    reach = Math.max(reach, rOf(Math.min(far, baseMax(id))) + 40);
     lines += `<line x1="${pos[id][0]}" y1="${pos[id][1]}" x2="${ex}" y2="${ey}" stroke="#26224a" stroke-width="3"/>`;
+    if (far < baseMax(id)) { const [qx, qy] = pt(d.ang, rOf(far) + 22); lines += `<text x="${qx}" y="${qy + 4}" text-anchor="middle" class="mn" style="fill:#4a4578">?</text>`; }
     if (open && L > 0) { const [fx, fy] = pt(d.ang, rOf(Math.min(L, baseMax(id)))); lines += `<line x1="${pos[id][0]}" y1="${pos[id][1]}" x2="${fx}" y2="${fy}" stroke="${c}" stroke-width="3.5"/>`; }
     const a = d.ang * Math.PI / 180, px = -Math.sin(a), py = Math.cos(a);
     for (const lv of choiceLevels(id)) {
+      if (lv > far) continue;
       const [cx, cy] = pt(d.ang, rOf(lv));
       ([0, 1] as const).forEach(i => {
         const s = optState(id, lv, i), on = s === 'pick' || s === 'deep';
@@ -103,6 +108,7 @@ function radial(): string {
     }
     const cos = Math.cos(a), horiz = Math.abs(cos) > .9;
     d.miles.forEach((m, i) => {
+      if (m[0] > far) return;
       const [nx, ny] = pt(d.ang, R0 + STEP * i), on0 = mileState(id, m[0], 0), pair = m.length === 6;
       const s1 = pair ? mileState(id, m[0], 1) : 'locked';
       const active = ['pick', 'deep'].includes(on0) || ['pick', 'deep'].includes(s1), avail = on0 === 'avail';
@@ -123,6 +129,8 @@ function radial(): string {
       <text class="hl${open ? '' : ' off'}" x="${hx}" y="${hy - 36}">${def(id).name}</text>
       <text class="lvt" x="${hx}" y="${hy + 43}">${open ? `Mastery ${levelOf(id)}` : learned ? 'Learning' : 'Unknown'}</text>`;
   }
+  // The view grows with what you can see, so an early tree is not lost in empty space.
+  const vb = Math.max(260, reach + 120);
   return `<svg class="tree" viewBox="${-vb} ${-vb} ${vb * 2} ${vb * 2}">${lines}<circle r="44" fill="#1d1940" stroke="#3a3666" stroke-width="2"/><text class="ctr" y="5">${tree === 'el' ? 'Elements' : 'Forms'}</text>${dots}${nodes}</svg>`;
 }
 const has = (id: MId, L: number) => unlocked(id) && levelOf(id) >= L;
@@ -142,7 +150,8 @@ function detail(): string {
   const type = isEl(id) ? (d.kind === 'derived' ? `Derived element: ${(d as { parents: MId[] }).parents.map(p => def(p).name).join(' + ')}` : 'Base element')
     : d.kind === 'start' ? 'Starting form' : d.kind === 'derived' ? `Derived form: ${(d as { parents: MId[] }).parents.map(p => def(p).name).join(' + ')}` : 'Base form';
   let rows = '';
-  if (open) for (let lv = 1; lv <= baseMax(id); lv++) {
+  const far = Math.min(baseMax(id), seenUpTo(id));
+  for (let lv = 1; lv <= far; lv++) {
     const m = d.miles.find(x => x[0] === lv);
     if (m) {
       const opts = mileOpts(m);
@@ -155,6 +164,7 @@ function detail(): string {
     }
     rows += `<div class="step"><span class="lvn">${lv}</span>${options(id, lv).map((o, i) => optBtn('o', id, lv, i, o.label, optState(id, lv, i as 0 | 1))).join('')}</div>`;
   }
+  if (far < baseMax(id)) rows += `<p class="mut hidden">Levels beyond ${far} are hidden until you understand ${d.name} better. You see ${sight()} level${sight() > 1 ? 's' : ''} ahead.</p>`;
   const teaches = NEIGH[id].length ? `Using it also teaches ${NEIGH[id].map(n => def(n).name).join(', ')}.` : '';
   const pct = Math.round(progressOf(id) * 100);
   return `<div class="detail"><p class="k">${type}</p><h3 style="color:${c}">${d.name}</h3>
@@ -164,9 +174,14 @@ function detail(): string {
     <p class="mut">${open ? `Base mastery ends at ${baseMax(id)}; levels ${baseMax(id) + 1} to ${deepMax(id)} are deep mastery and open what you skipped.` : lockReason(id)} ${teaches}</p>
     <div class="ladder">${rows}</div></div>`;
 }
+function insightView(): string {
+  const r = insightRank(), next = INSIGHT[r];
+  const have = next ? ([...ELS, ...FORM_IDS] as MId[]).filter(id => unlocked(id) && levelOf(id) >= next.L).length : 0;
+  return `<span class="insight"><b>Arcane insight ${r}</b> · you see ${sight()} level${sight() > 1 ? 's' : ''} ahead${next ? ` · next rank: ${next.n} masteries at ${next.L} (${Math.min(have, next.n)}/${next.n})` : ''}</span>`;
+}
 function bookView(): string {
   return `<div class="book"><div class="bl">${slotEditor()}
-    <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button></div>
+    <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button>${insightView()}</div>
     ${radial()}</div><aside>${detail()}</aside></div>`;
 }
 
@@ -212,7 +227,7 @@ ov.addEventListener('click', ev => {
   const ds = t.dataset;
   if (ds.v) { view = ds.v as typeof view; render(); return; }
   if ('close' in ds) { closeMenu(); return; }
-  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; onStart(); return; }
+  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; onStart(); return; }
   if (ds.tree) { tree = ds.tree as 'el' | 'fo'; sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
   if (ds.id) { sel = ds.id as MId; render(); return; }
   if (ds.slot !== undefined) {

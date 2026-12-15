@@ -1,6 +1,6 @@
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
-import { ELEMENTS, BASE_ELS, comboFor } from './data/magic';
-import { S, M, gain, toast, charStat, gainCharXp, save } from './state';
+import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS } from './data/magic';
+import { S, M, gain, toast, charStat, gainCharXp, save, reveal } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 
@@ -88,7 +88,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
 // ---------- combos ----------
 const COMBO_POWER: Record<string, number> = { steam: 1.6, forge: 1.3, overload: 1.8, entangle: .8, freeze: 1.2, sandstorm: .7 };
 function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
-  if (!S.found[cb.id]) { S.found[cb.id] = true; toast(`Combo discovered: ${cb.name}. ${cb.desc}`, cb.c); save(); }
+  if (!S.found[cb.id]) { S.found[cb.id] = true; toast(`Combo discovered: ${cb.name}. ${cb.desc}`, cb.c); if (COMBO_REVEALS[cb.id]) reveal(COMBO_REVEALS[cb.id]); save(); }
   gain(cb.a, 1.5); gain(cb.b, 1.5);
   const d = hitDmg * COMBO_POWER[cb.id] * (1 + mods.combo);
   txt(e.x, e.y - 34, cb.name + '!', cb.c, true);
@@ -153,12 +153,14 @@ export function hitPlayer(dmg: number, el: El, form: Form, from: { x: number; y:
   const done = deal(P, dmg, ELEMENTS[el].c, false);
   if (done <= 0) return;
   applyStatus(P, el, done, null, false, from.x, from.y);
+  reveal(el); reveal(form);
   // Facing magic teaches it, even magic you cannot cast yet.
   gain(el, 1.5); gain(form, 1.5);
 }
 /** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
 export function dodged(el: El, form: Form): void {
   const k = 3 * (1 + charStat('dodgeLearn'));
+  reveal(el); reveal(form);
   gain(el, k); gain(form, k);
   txt(W.P.x, W.P.y - 22, 'Dodged', '#cfe');
 }

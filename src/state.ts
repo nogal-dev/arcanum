@@ -16,7 +16,7 @@ function fresh(): Save {
     xp: Object.fromEntries(ALL_IDS.map(id => [id, 0])) as Record<MId, number>,
     picks: {}, off: [], lvl: 1, cxp: 0, nodes: [],
     slots: [{ el: null, form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }],
-    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0,
+    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [],
   };
 }
 function load(): Save {
@@ -60,6 +60,23 @@ export function unlocked(id: MId): boolean {
   return f.parents!.every(p => unlocked(p) && levelOf(p) >= DERIVED_NEED);
 }
 export const has = (id: MId, L: number): boolean => unlocked(id) && levelOf(id) >= L;
+
+// ---------- what the spellbook shows ----------
+/** Base elements and the starting forms are always shown; derived ones appear once seen or understood. */
+export function visible(id: MId): boolean {
+  return def(id).kind !== 'derived' || unlocked(id) || S.seen.includes(id);
+}
+export function reveal(id: MId): void {
+  if (S.seen.includes(id)) return;
+  S.seen.push(id);
+  if (def(id).kind === 'derived' && !unlocked(id)) toast(`You glimpsed ${def(id).name}. It now appears in your spellbook.`, isEl(id) ? ELEMENTS[id].c : '#b9a8ff');
+}
+/** Arcane insight: general understanding grows with breadth. Each rank lets you see one more level ahead. */
+export const INSIGHT: { n: number; L: number }[] = [{ n: 3, L: 3 }, { n: 3, L: 6 }, { n: 6, L: 10 }, { n: 8, L: 15 }];
+export const insightRank = (): number => INSIGHT.filter(r => ALL_IDS.filter(id => unlocked(id) && levelOf(id) >= r.L).length >= r.n).length;
+/** How many levels beyond your current mastery you can see. */
+export const sight = (): number => 1 + insightRank() + charStat('sight');
+export const seenUpTo = (id: MId): number => levelOf(id) + sight();
 
 // ---------- milestones and choices ----------
 /** Where each milestone option lives: name -> [level, option index]. */

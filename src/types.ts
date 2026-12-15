@@ -86,7 +86,7 @@ export interface CharNode {
   fx: Partial<Record<CharStat, number>>;
 }
 export type CharStat = 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 'dmg' | 'dodge' | 'manaShield'
-  | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo';
+  | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo' | 'sight';
 
 export interface Save {
   v: 2; started: boolean;
@@ -98,6 +98,8 @@ export interface Save {
   zone: string; px: number; py: number;
   quests: Record<string, { state: 'active' | 'done'; n: number }>;
   found: Record<string, boolean>;
+  /** Elements and forms you have seen in battle, which reveals them in the spellbook. */
+  seen: string[];
   lessons: string[];
   kills: number;
 }

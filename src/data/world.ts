@@ -123,5 +123,5 @@ export const CHAR_NODES: CharNode[] = [
   { id: 'shield', name: 'Mana shield', desc: '35% of damage you take is paid from mana instead.', branch: 3, tier: 2, keystone: true, fx: { manaShield: .35 } },
   { id: 'study', name: 'Quick study', desc: '+20% mastery from everything.', branch: 4, tier: 0, fx: { learn: .2 } },
   { id: 'watch', name: 'Watchful', desc: 'Dodging an enemy spell teaches 50% more.', branch: 4, tier: 1, fx: { dodgeLearn: .5 } },
-  { id: 'adept', name: 'Arcane adept', desc: '+15% damage.', branch: 4, tier: 2, keystone: true, fx: { dmg: .15 } },
+  { id: 'foresight', name: 'Foresight', desc: 'See two more levels ahead in every spell tree.', branch: 4, tier: 2, keystone: true, fx: { sight: 2 } },
 ];
