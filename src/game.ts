@@ -1,5 +1,5 @@
 import { ZONES } from './data/world';
-import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M } from './state';
+import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M, zoneLevels } from './state';
 import { W, blankEnt, txt, ZOOM, worldView } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
@@ -13,7 +13,7 @@ export function enterZone(id: string, x: number, y: number): void {
   P.x = x; P.y = y; P.kx = 0; P.ky = 0;
   populate(id);
   const z = ZONES[id];
-  W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${z.lvl[0]} to ${z.lvl[1]}`, t: 3.2 };
+  W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${zoneLevels(id)[0]} to ${zoneLevels(id)[1]}`, t: 3.2 };
   W.fade = 1;
   save();
 }
@@ -32,7 +32,7 @@ export const tideSlows = (): boolean => ZONES[S.zone].hazard === 'tide' && W.tid
 
 /** The dungeon itself attacks with its element. */
 function hazards(dt: number): void {
-  const z = ZONES[S.zone], P = W.P, dmg = 10 * Math.pow(1.12, z.lvl[1]);
+  const z = ZONES[S.zone], P = W.P, dmg = 10 * Math.pow(1.12, zoneLevels(S.zone)[1]);
   const ring = (x: number, y: number, r: number, t: number, el: 'earth' | 'fire') =>
     W.TE.push({ kind: 'ring', x, y, x2: 0, y2: 0, r, w: 0, t, total: t, el, form: 'ball', dmg, hazard: true });
   if (z.hazard === 'rockfall' || z.hazard === 'eruption') {

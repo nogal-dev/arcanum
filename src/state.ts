@@ -296,3 +296,13 @@ export function modsFor(el: El, form: Form): Mods {
   }
   return m;
 }
+
+/**
+ * The world grows with you: every seal (a dungeon conquered) raises the creatures of every area and every dungeon by
+ * WORLD_STEP levels, conquered ones included, so each element keeps something worth fighting at every stage.
+ */
+export const WORLD_STEP = 3;
+export function zoneLevels(id: string): [number, number] {
+  const z = ZONES[id], b = z.safe ? 0 : WORLD_STEP * S.seals.length;
+  return [z.lvl[0] + b, z.lvl[1] + b];
+}

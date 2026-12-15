@@ -2,6 +2,7 @@ import { MAP as HOLLOWMERE } from './maps/hollowmere';
 import { MAP as CINDER } from './maps/cinder';
 import { MAP as MARSH } from './maps/marsh';
 import { MAP as CRAG } from './maps/crag';
+import { MAP as QUARRY } from './maps/quarry';
 import type { El, EnemyDef, QuestDef, CharNode } from '../types';
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -15,12 +16,15 @@ export const ENEMIES: Record<string, EnemyDef> = {
   wisp: { id: 'wisp', name: 'Mist wisp', c: '#a7c3cf', r: 10, sp: 90, hp: 30, dmg: 9, xp: 6, attacks: [{ el: 'wind', form: 'ball', cd: 1.8, range: 320 }] },
   lurker: { id: 'lurker', name: 'Bog lurker', c: '#4d7a46', r: 15, sp: 40, hp: 75, dmg: 13, xp: 8, attacks: [{ el: 'plant', form: 'trap', cd: 3.4, range: 340 }] },
   archer: { id: 'archer', name: 'Frost archer', c: '#6fb3d6', r: 11, sp: 62, hp: 40, dmg: 13, xp: 8, attacks: [{ el: 'frost', form: 'lance', cd: 2.6, range: 360 }] },
-  witch: { id: 'witch', name: 'Rime Witch', c: '#7fc8e8', r: 24, sp: 55, hp: 900, dmg: 18, xp: 160, attacks: [
+  witch: { id: 'witch', name: 'Rime Witch', c: '#7fc8e8', r: 24, sp: 55, hp: 560, dmg: 16, xp: 80, attacks: [
     { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'water', form: 'wave', cd: 3.2, range: 320 }, { el: 'frost', form: 'trap', cd: 3, range: 400 }, { el: 'frost', form: 'aura', cd: 6, range: 170 }, { el: 'wind', form: 'nova', cd: 4.5, range: 150 }] },
 
   shaman: { id: 'shaman', name: 'Storm shaman', c: '#c9b13a', r: 12, sp: 62, hp: 50, dmg: 14, xp: 9, attacks: [{ el: 'lightning', form: 'chain', cd: 2.4, range: 280 }] },
   hawk: { id: 'hawk', name: 'Gale hawk', c: '#cfd8dc', r: 10, sp: 120, hp: 40, dmg: 11, xp: 8, attacks: [{ el: 'wind', form: 'lance', cd: 2, range: 300 }] },
   sentinel: { id: 'sentinel', name: 'Iron sentinel', c: '#7d8a99', r: 17, sp: 45, hp: 110, dmg: 18, xp: 11, attacks: [{ el: 'steel', form: 'wave', cd: 3, range: 300 }] },
+  // Greystone Quarry's guardian, in front of Stoneheart Deep.
+  colossus: { id: 'colossus', name: 'Quarry Colossus', c: '#9a8468', r: 27, sp: 46, hp: 600, dmg: 16, xp: 80, attacks: [
+    { el: 'earth', form: 'ball', cd: 1.8, range: 340 }, { el: 'earth', form: 'nova', cd: 3.6, range: 140 }, { el: 'earth', form: 'lance', cd: 2.8, range: 360 }, { el: 'earth', form: 'trap', cd: 3.8, range: 380 }] },
   // Stoneheart Deep: earth only. Floor 1 throws balls, floor 2 adds lances, floor 3 adds novas.
   pebble: { id: 'pebble', name: 'Pebble sprite', c: '#9a8060', r: 10, sp: 75, hp: 30, dmg: 8, xp: 5, attacks: [{ el: 'earth', form: 'ball', cd: 2, range: 320 }] },
   spiker: { id: 'spiker', name: 'Spire spiker', c: '#7d6a55', r: 12, sp: 55, hp: 45, dmg: 12, xp: 7, attacks: [{ el: 'earth', form: 'lance', cd: 2.6, range: 340 }] },
@@ -42,7 +46,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
   eelstrike: { id: 'eelstrike', name: 'Eel', c: '#2f6a8a', r: 12, sp: 85, hp: 60, dmg: 16, xp: 10, attacks: [{ el: 'water', form: 'lance', cd: 2.3, range: 360 }] },
   jelly: { id: 'jelly', name: 'Archive jelly', c: '#7aa8d8', r: 14, sp: 40, hp: 90, dmg: 15, xp: 11, attacks: [{ el: 'water', form: 'nova', cd: 2.8, range: 130 }] },
   warden2: { id: 'warden2', name: 'Drowned keeper', c: '#30506a', r: 19, sp: 42, hp: 180, dmg: 18, xp: 17, attacks: [{ el: 'water', form: 'ball', cd: 2, range: 330 }, { el: 'water', form: 'lance', cd: 3, range: 360 }] },
-  archivist: { id: 'archivist', name: 'The Abyssal Archivist', c: '#3a7ab8', r: 28, sp: 50, hp: 1900, dmg: 21, xp: 420, attacks: [
+  archivist: { id: 'archivist', name: 'The Abyssal Archivist', c: '#3a7ab8', r: 28, sp: 50, hp: 1500, dmg: 19, xp: 320, attacks: [
     { el: 'water', form: 'ball', cd: 1.4, range: 360 }, { el: 'water', form: 'wave', cd: 3.2, range: 420 }, { el: 'water', form: 'lance', cd: 2.4, range: 380 },
     { el: 'water', form: 'nova', cd: 3.2, range: 150 }, { el: 'water', form: 'wave', cd: 3.2, range: 420 }] },
   // The Sky Spire: wind. Floor 2 adds nova, floor 3 adds lance.
@@ -50,10 +54,10 @@ export const ENEMIES: Record<string, EnemyDef> = {
   galecaller: { id: 'galecaller', name: 'Galecaller', c: '#9ab0c0', r: 14, sp: 55, hp: 95, dmg: 16, xp: 12, attacks: [{ el: 'wind', form: 'nova', cd: 2.8, range: 140 }] },
   skylancer: { id: 'skylancer', name: 'Sky lancer', c: '#b0c8d8', r: 12, sp: 75, hp: 70, dmg: 18, xp: 12, attacks: [{ el: 'wind', form: 'lance', cd: 2.2, range: 380 }] },
   stormsentry: { id: 'stormsentry', name: 'Storm sentry', c: '#7a8aa0', r: 19, sp: 45, hp: 200, dmg: 19, xp: 19, attacks: [{ el: 'wind', form: 'ball', cd: 1.8, range: 340 }, { el: 'wind', form: 'nova', cd: 3.2, range: 150 }] },
-  sovereign: { id: 'sovereign', name: 'The Gale Sovereign', c: '#e8f0f4', r: 26, sp: 70, hp: 2300, dmg: 23, xp: 520, attacks: [
+  sovereign: { id: 'sovereign', name: 'The Gale Sovereign', c: '#e8f0f4', r: 26, sp: 70, hp: 1500, dmg: 19, xp: 320, attacks: [
     { el: 'wind', form: 'chain', cd: 3.4, range: 500 }, { el: 'wind', form: 'ball', cd: 1.3, range: 360 }, { el: 'wind', form: 'nova', cd: 3, range: 150 },
     { el: 'wind', form: 'chain', cd: 3.4, range: 500 }, { el: 'wind', form: 'lance', cd: 2.2, range: 380 }] },
-  tempest: { id: 'tempest', name: 'Tempest Lord', c: '#e6d25a', r: 28, sp: 60, hp: 1500, dmg: 22, xp: 320, attacks: [
+  tempest: { id: 'tempest', name: 'Tempest Lord', c: '#e6d25a', r: 28, sp: 60, hp: 600, dmg: 16, xp: 80, attacks: [
     { el: 'lightning', form: 'chain', cd: 2, range: 320 }, { el: 'wind', form: 'wave', cd: 3, range: 340 }, { el: 'fire', form: 'ball', cd: 1.4, range: 380 },
     { el: 'lightning', form: 'nova', cd: 4.5, range: 160 }, { el: 'lightning', form: 'beam', cd: 5, range: 420 }, { el: 'steel', form: 'lance', cd: 3.5, range: 380 }] },
 };
@@ -128,20 +132,20 @@ const arrive = (m: ArtMap, id: string) => edge(m, id).at;
 interface Way { id: string; to: string; at: [number, number]; label: string }
 /**
  * A zone composed with tools/carto/compose.py: creature groups stand in the map's open clearings (bigger groups and
- * harder mixes further from the entry), the boss in its arena, and you arrive at the west exit.
+ * harder mixes further from the village), the boss in its arena in front of the dungeon, and you arrive at the 'hub' exit.
  */
 function composedZone(id: string, name: string, m: ArtMap, ground: string, lvl: [number, number], packs: string[][], boss: string, ways: Way[]): ZoneDef {
-  const L = m.layout!, from = L.exits.west;
+  const L = m.layout!, from = L.exits.hub;
   const cl = [...L.clearings].sort((a, b) => Math.hypot(a[0] - from[0], a[1] - from[1]) - Math.hypot(b[0] - from[0], b[1] - from[1]));
   return {
-    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 3,
+    id, name, w: m.w, h: m.h, ground, speck: ground, lvl, art: m.img, ver: 4,
     spawns: cl.map(([x, y], i) => {
       const t = i / Math.max(1, cl.length - 1), [sx, sy] = freeSpot(m, x, y, 70);
       return { x: sx, y: sy, n: 3 + Math.round(t * 2), types: packs[Math.min(packs.length - 1, Math.floor(t * packs.length))] };
     }),
     boss: { type: boss, ...((([x, y]) => ({ x, y }))(freeSpot(m, L.boss![0], L.boss![1], 90))) },
     exits: ways.map(w => ({ ...edge(m, w.id).rect, to: w.to, tx: w.at[0], ty: w.at[1], label: w.label })),
-    npcs: [], spawn: arrive(m, 'west'),
+    npcs: [], spawn: arrive(m, 'hub'),
     houses: [], rocks: [], solids: { rects: m.rects, circles: m.circles },
   };
 }
@@ -151,10 +155,14 @@ export const ZONES: Record<string, ZoneDef> = {
   // Its buildings, trees, well and carts are the solids; we add our own names, people and exits.
   hub: {
     id: 'hub', name: 'Hollowmere', w: HOLLOWMERE.w, h: HOLLOWMERE.h, ground: '#2f5a26', speck: '#3a6a30', lvl: [0, 0] as [number, number], safe: true,
-    art: HOLLOWMERE.img, ver: 1,
+    art: HOLLOWMERE.img, ver: 2,
     spawns: [], spawn: [1500, 1268] as [number, number],
-    exits: [{ x: 2888, y: 1106, w: 40, h: 140, to: 'cinder', tx: arrive(CINDER, 'west')[0], ty: arrive(CINDER, 'west')[1], label: 'Cinder Road' },
-      { x: 1380, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],
+    // Four roads, one per base element; every area starts at the same level, so any can come first.
+    exits: [
+      { x: 2888, y: 1106, w: 40, h: 140, to: 'cinder', tx: arrive(CINDER, 'hub')[0], ty: arrive(CINDER, 'hub')[1], label: 'Cinder Road (fire)' },
+      { x: 1080, y: 2264, w: 144, h: 40, to: 'marsh', tx: arrive(MARSH, 'hub')[0], ty: arrive(MARSH, 'hub')[1], label: 'Saltmarsh (water)' },
+      { x: 0, y: 1056, w: 40, h: 144, to: 'crag', tx: arrive(CRAG, 'hub')[0], ty: arrive(CRAG, 'hub')[1], label: 'Stormcrag (wind)' },
+      { x: 1380, y: 0, w: 120, h: 40, to: 'quarry', tx: arrive(QUARRY, 'hub')[0], ty: arrive(QUARRY, 'hub')[1], label: 'Greystone Quarry (earth)' }],
     houses: [], rocks: [], solids: { rects: HOLLOWMERE.rects, circles: HOLLOWMERE.circles },
     signs: [[1536, 1380, 'The Quiet Hearth'], [1968, 470, 'Hall of the Seven'], [1056, 518, 'Smithy'], [888, 1382, 'General store'], [312, 1478, 'Farm']],
     npcs: [
@@ -166,24 +174,29 @@ export const ZONES: Record<string, ZoneDef> = {
       { id: 'bram', name: 'Bram', x: 1560, y: 1250, c: '#f0c060', role: 'Village child' },
     ],
   },
-  // The three outdoor zones are composed by tools/carto/compose.py (maps/<name>.carto.json, drawn by the Dungeon
-  // Cartographer): 100 by 60 squares each. Creature groups fill the open clearings, weakest near the entry.
-  cinder: composedZone('cinder', 'Cinder Road', CINDER, '#3a3434', [1, 4],
-    [['imp'], ['imp', 'devil'], ['imp', 'brute'], ['devil', 'brute'], ['imp', 'devil', 'brute']], 'warden', [
-      { id: 'west', to: 'hub', at: [2830, 1176], label: 'Hollowmere' },
-      { id: 'east', to: 'marsh', at: arrive(MARSH, 'west'), label: 'Saltmarsh' },
-      { id: 'forge', to: 'forge1', at: [700, 860], label: 'The Ember Forge (level 4–7)' },
+  // Four areas, one per base element, composed by tools/carto/compose.py (maps/<name>.carto.json, drawn by the Dungeon
+  // Cartographer): 100 by 60 squares each. All start at creature level 1 near the village and reach 5 in front of their
+  // dungeon, where the element's dangers are (lava, deep water, cliffs and a chasm, quarry pits). Every seal you earn
+  // raises all of them (and the dungeons) by WORLD_STEP levels: see zoneLevels in state.ts.
+  cinder: composedZone('cinder', 'Cinder Road', CINDER, '#3a3434', [1, 5],
+    [['imp'], ['imp', 'devil'], ['imp', 'brute'], ['imp', 'devil', 'brute']], 'warden', [
+      { id: 'hub', to: 'hub', at: [2830, 1176], label: 'Hollowmere' },
+      { id: 'forge', to: 'forge1', at: [700, 860], label: 'The Ember Forge' },
     ]),
-  marsh: composedZone('marsh', 'Saltmarsh', MARSH, '#2a3426', [4, 8],
-    [['tide', 'wisp'], ['wisp', 'lurker'], ['tide', 'archer'], ['lurker', 'archer', 'wisp'], ['tide', 'lurker', 'archer']], 'witch', [
-      { id: 'west', to: 'cinder', at: arrive(CINDER, 'east'), label: 'Cinder Road' },
-      { id: 'east', to: 'crag', at: arrive(CRAG, 'west'), label: 'Stormcrag' },
-      { id: 'archive', to: 'archive1', at: [700, 860], label: 'The Drowned Archive (level 7–10)' },
+  marsh: composedZone('marsh', 'Saltmarsh', MARSH, '#2a3426', [1, 5],
+    [['tide'], ['tide', 'wisp'], ['wisp', 'lurker'], ['tide', 'lurker', 'archer']], 'witch', [
+      { id: 'hub', to: 'hub', at: [1152, 2214], label: 'Hollowmere' },
+      { id: 'archive', to: 'archive1', at: [700, 860], label: 'The Drowned Archive' },
     ]),
-  crag: composedZone('crag', 'Stormcrag', CRAG, '#3a3026', [8, 12],
-    [['shaman', 'hawk'], ['hawk', 'sentinel'], ['shaman', 'sentinel', 'hawk'], ['sentinel', 'shaman']], 'tempest', [
-      { id: 'west', to: 'marsh', at: arrive(MARSH, 'east'), label: 'Saltmarsh' },
-      { id: 'spire', to: 'spire1', at: [700, 860], label: 'The Sky Spire (level 11–14)' },
+  crag: composedZone('crag', 'Stormcrag', CRAG, '#3a3026', [1, 5],
+    [['hawk'], ['hawk', 'devil'], ['hawk', 'shaman'], ['shaman', 'sentinel', 'hawk']], 'tempest', [
+      { id: 'hub', to: 'hub', at: [90, 1128], label: 'Hollowmere' },
+      { id: 'spire', to: 'spire1', at: [700, 860], label: 'The Sky Spire' },
+    ]),
+  quarry: composedZone('quarry', 'Greystone Quarry', QUARRY, '#5a5530', [1, 5],
+    [['pebble'], ['pebble', 'brute'], ['spiker', 'pebble'], ['brute', 'spiker', 'quaker']], 'colossus', [
+      { id: 'hub', to: 'hub', at: [1440, 90], label: 'Hollowmere' },
+      { id: 'deep', to: 'deep1', at: [700, 860], label: 'Stoneheart Deep' },
     ]),
 };
 
@@ -219,18 +232,18 @@ function dungeonZones(d: DungeonDef): Record<string, ZoneDef> {
   return out;
 }
 export const DUNGEONS: DungeonDef[] = [
-  { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'hub', x: 1440, y: 90, label: 'Leave the mine' },
-    lvls: [[2, 3], [3, 4], [4, 5], [5, 5]], bossRoom: 'The heart of the mine', boss: 'stoneheart', guards: 'pebble',
+  { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'quarry', x: arrive(QUARRY, 'deep')[0], y: arrive(QUARRY, 'deep')[1], label: 'Leave the mine' },
+    lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The heart of the mine', boss: 'stoneheart', guards: 'pebble',
     floors: [[['pebble']], [['pebble'], ['spiker'], ['pebble', 'spiker']], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']]] },
   { key: 'forge', name: 'The Ember Forge', el: 'fire', ground: '#22140f', speck: '#3a1d14', hazard: 'eruption', out: { zone: 'cinder', x: arrive(CINDER, 'forge')[0], y: arrive(CINDER, 'forge')[1], label: 'Leave the forge' },
     lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The Forgemother\'s anvil', boss: 'forgemother', guards: 'cinderling',
     floors: [[['cinderling']], [['cinderling'], ['flarecaller'], ['cinderling', 'flarecaller']], [['cinderling', 'emberlancer'], ['flarecaller', 'emberlancer'], ['forgegolem', 'cinderling']]] },
   { key: 'archive', name: 'The Drowned Archive', el: 'water', ground: '#0f1a22', speck: '#16283a', hazard: 'tide', out: { zone: 'marsh', x: arrive(MARSH, 'archive')[0], y: arrive(MARSH, 'archive')[1], label: 'Leave the archive' },
-    lvls: [[7, 8], [8, 9], [9, 10], [10, 10]], bossRoom: 'The flooded reading room', boss: 'archivist', guards: 'droplet',
+    lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The flooded reading room', boss: 'archivist', guards: 'droplet',
     platforms: [[220, 180, 200, 120], [980, 180, 200, 120], [600, 560, 200, 120], [200, 700, 160, 110], [1040, 700, 160, 110]],
     floors: [[['droplet']], [['droplet'], ['eelstrike'], ['droplet', 'eelstrike']], [['droplet', 'jelly'], ['eelstrike', 'jelly'], ['warden2', 'droplet']]] },
   { key: 'spire', name: 'The Sky Spire', el: 'wind', ground: '#1a1d2a', speck: '#262b40', hazard: 'gust', out: { zone: 'crag', x: arrive(CRAG, 'spire')[0], y: arrive(CRAG, 'spire')[1], label: 'Climb down' },
-    lvls: [[11, 12], [12, 13], [13, 14], [14, 14]], bossRoom: 'The open summit', boss: 'sovereign', guards: 'zephyr',
+    lvls: [[4, 5], [5, 6], [6, 7], [7, 7]], bossRoom: 'The open summit', boss: 'sovereign', guards: 'zephyr',
     pits: [[250, 520, 60], [1150, 520, 60], [700, 250, 50], [520, 820, 45], [880, 820, 45]],
     floors: [[['zephyr']], [['zephyr'], ['galecaller'], ['zephyr', 'galecaller']], [['zephyr', 'skylancer'], ['galecaller', 'skylancer'], ['stormsentry', 'zephyr']]] },
 ];
@@ -246,18 +259,19 @@ export const SEALS: Record<string, { name: string; desc: string; boss: string; e
 
 /** Things the villagers say; one is picked each time you talk. */
 export const VILLAGER_LINES: Record<string, string[]> = {
-  ysolde: ['Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.', 'Travellers say the marsh has been colder every night. Strange, this time of year.', 'Maren was a battle mage once, you know. She will not talk about it.'],
+  ysolde: ['Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.', 'Travellers say the marsh south of here has been colder every night. Strange, this time of year.', 'Maren was a battle mage once, you know. She will not talk about it.'],
   pell: ['The imps keep burning my fences. Every season the same.', 'You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.', 'Rain has been strange lately. It falls sideways when the wind comes off the crag.'],
-  harl: ['There is an old mine north of the plaza. Miners came back saying the walls breathe. Nobody goes down any more.', 'Cinder Road is east. Keep your eyes on the imps; they throw fire from further than you think.', 'Something big lives at the end of the road. Tobin calls it the Warden.', 'I do not do magic. I do standing here. It is harder than it looks.'],
+  harl: ['Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Stormcrag, north to the old quarry. Pick one; they are all rough at first.', 'Every road ends at a dungeon, and something big guards each door.', 'The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.', 'Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.'],
   bram: ['Can you do the fire trick again? The big one?', 'Maren says if I practise I can make a ball of water. I made a puddle.', 'I saw a bird made of lightning over the crag! Nobody believes me.'],
 };
 
+const ROADS = ['cinder', 'marsh', 'crag', 'quarry'];
 export const QUESTS: QuestDef[] = [
-  { id: 'q1', name: 'Embers on the road', giver: 'tobin', desc: 'Defeat 12 creatures on the Cinder Road.', goal: { kind: 'kills', zone: 'cinder', n: 12 }, xp: 60 },
-  { id: 'q2', name: 'The Cinder Warden', giver: 'tobin', desc: 'Defeat the Cinder Warden at the end of the road.', goal: { kind: 'boss', enemy: 'warden' }, xp: 160, requires: 'q1',
+  { id: 'q1', name: 'Trouble on the roads', giver: 'tobin', desc: 'Defeat 12 creatures on any of the four roads out of Hollowmere.', goal: { kind: 'kills', zone: ROADS, n: 12 }, xp: 60 },
+  { id: 'q2', name: 'A road guardian', giver: 'tobin', desc: 'Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.', goal: { kind: 'boss', enemy: ['warden', 'witch', 'tempest', 'colossus'] }, xp: 160, requires: 'q1',
     reward: 'Old Maren will teach you a second element.' },
-  { id: 'q3', name: 'Cold in the marsh', giver: 'tobin', desc: 'Something is freezing the Saltmarsh. Defeat the Rime Witch.', goal: { kind: 'boss', enemy: 'witch' }, xp: 360, requires: 'q2' },
-  { id: 'q4', name: 'The storm above', giver: 'tobin', desc: 'Climb Stormcrag and defeat the Tempest Lord.', goal: { kind: 'boss', enemy: 'tempest' }, xp: 700, requires: 'q3' },
+  { id: 'q3', name: 'Beneath the road', giver: 'tobin', desc: 'Go down into any of the four dungeons and defeat the master at the bottom.', goal: { kind: 'boss', enemy: ['forgemother', 'archivist', 'sovereign', 'stoneheart'] }, xp: 360, requires: 'q2' },
+  { id: 'q4', name: 'All four roads', giver: 'tobin', desc: 'Defeat the guardians of all four roads.', goal: { kind: 'boss', enemy: ['warden', 'witch', 'tempest', 'colossus'], n: 4 }, xp: 700, requires: 'q3' },
 ];
 
 // Character tree: five branches of three tiers. Each node is a chunk you notice; the last tier is a keystone.

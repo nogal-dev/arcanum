@@ -149,13 +149,21 @@ def compose(name, R, seed):
         uid[0] += 1
         return f'c{seed % 100000:05d}{uid[0]:05d}'
 
+    # How far along the area a point is: 0 at the entry from the village, 1 at the far end (the dungeon).
+    # Gentle things go near the entry; the element's dangers (lava, deep water, pits) go past `far`.
+    (in_x, in_y), (end_x, end_y) = R['roads'][0]['way'][0], R['roads'][0]['way'][-1]
+    prog = lambda x, y: math.hypot(x - in_x, y - in_y) / (math.hypot(x - in_x, y - in_y) + math.hypot(x - end_x, y - end_y) + 1e-9)
+    FAR = R.get('far', .5)
+
     # 1. Large floor zones, in order: later ones paint over earlier ones.
-    for code, scale, thr, *rest in R.get('zones', []):
+    for zn in R.get('zones', []):
+        code, scale, thr = zn['code'], zn['scale'], zn['thr']
         n = Fbm(rng, W, H, scale, 2)
-        band = rest[0] if rest else None  # optional (y0, y1): only within these rows, thinning towards the band's edge
+        band = zn.get('band')  # optional (y0, y1): only within these rows, thinning towards the band's edge
         for y in range(H):
             for x in range(W):
                 v = n.at(x, y)
+                if zn.get('far'): v -= .3 * max(0, min(1, (FAR + .08 - prog(x, y)) / .16))  # fades in around the halfway mark
                 if band:
                     y0, y1 = band
                     if y < y0 or y > y1: continue
@@ -225,7 +233,7 @@ def compose(name, R, seed):
     keep_open = lambda x, y, pad: road_d.at(x, y) < pad or in_clear(x, y, 1.5) or near_exit(x, y, 4)
 
     # 5. Pools of water or lava, away from the road and clearings.
-    for code, count, rmin, rmax in R.get('pools', []):
+    for code, count, rmin, rmax, *far in R.get('pools', []):
         n = Fbm(rng, W, H, 3, 2)
         made = 0
         for _ in range(count * 60):
@@ -233,6 +241,7 @@ def compose(name, R, seed):
             cx, cy, r = 4 + rng.random() * (W - 8), 4 + rng.random() * (H - 8), rmin + rng.random() * (rmax - rmin)
             if road_d.at(cx, cy) < r + 3 or in_clear(cx, cy, r + 2) or river_d.at(cx, cy) < r + 2 or near_exit(cx, cy, r + 4): continue
             if T[int(cy)][int(cx)] != R['base']: continue  # pools sit on the base floor, with clean edges
+            if far and far[0] and prog(cx, cy) < FAR: continue
             made += 1
             for y in range(max(0, int(cy - r - 2)), min(H, int(cy + r + 3))):
                 for x in range(max(0, int(cx - r - 2)), min(W, int(cx + r + 3))):
@@ -249,7 +258,8 @@ def compose(name, R, seed):
                 cx, cy = x + .5, y + .5
                 depth = wl['depth'][0] + (wl['depth'][1] - wl['depth'][0]) * n.at(x, y)
                 edge = min([d for side, d in (('n', cy), ('s', H - cy), ('w', cx), ('e', W - cx)) if side in wl['sides']] or [1e9])
-                if (edge < depth or m.at(x, y) > wl.get('outcrop', 2)) and not keep_open(cx, cy, gap): T[y][x] = wl['code']
+                outcrop = m.at(x, y) > wl.get('outcrop', 2) and (not wl.get('far') or prog(cx, cy) > FAR)
+                if (edge < depth or outcrop) and not keep_open(cx, cy, gap): T[y][x] = wl['code']
         for _ in range(wl.get('smooth', 3)):
             old = [row[:] for row in T]
             for y in range(H):
@@ -260,6 +270,7 @@ def compose(name, R, seed):
 
     # Remove small floor leftovers: only large zones stay.
     despeckle(T, W, H, R.get('min_zone', 40), keep=''.join(c for c, *_ in R.get('pools', [])))
+    if wl: despeckle(T, W, H, 6)  # and stray single wall squares
 
     # Where lava and water are, for objects that like to be near them.
     lava_d, water_d = DistField(W, H), DistField(W, H)
@@ -316,6 +327,8 @@ def compose(name, R, seed):
         if grp.get('near_lava') and lava_d.at(x, y) > grp['near_lava']: return False
         if grp.get('near_water') and water_d.at(x, y) > grp['near_water']: return False
         if grp.get('off_road') and road_d.at(x, y) < grp['off_road']: return False
+        if grp.get('far') and prog(x, y) < FAR: return False
+        if grp.get('near') and prog(x, y) > FAR: return False
         return True
 
     # Formations first (they need room): a core of big rocks, smaller rocks around, sometimes a rubble pile.
@@ -415,58 +428,62 @@ def compose(name, R, seed):
 #   scatter: types with weights, density per square, optional noise mask (thr, scale), 'on' floors,
 #     near_lava / near_water (squares), sizes for stretchable objects.
 GREY, RED = {'rock': 'grey'}, {'rock': 'red'}
+# Each area starts gentle near the village (its entry) and gets dangerous towards its dungeon (the far end of the
+# main road): lava, deep water, pits and cliffs only appear past `far` (0.5 = halfway).
 RECIPES = {
-    'cinder': {
-        'title': 'Cinder Road', 'w': 100, 'h': 60, 'base': 'S', 'seed': 4101,
-        'zones': [('T', 18, .56)],
+    'cinder': {  # fire, east of Hollowmere: barren ash and dead trees first, lava near the Ember Forge
+        'title': 'Cinder Road', 'w': 100, 'h': 60, 'base': 'S', 'seed': 4101, 'far': .5,
+        'zones': [{'code': 'T', 'scale': 16, 'thr': .55, 'far': True}],
         'road': 'dirt',
         'roads': [
-            {'w': 2.5, 'way': [(0, 30), (20, 35), (42, 26), (64, 32), (82, 27), (100, 29)], 'amp': 3},
-            {'w': 1.5, 'from': 0, 'at': .63, 'way': [(0, 0), (66, 14), (63, 0)], 'amp': 2},
-            {'w': 1.5, 'from': 0, 'at': .38, 'way': [(0, 0), (40, 42), (44, 50)], 'amp': 1.5},
+            {'w': 2.5, 'way': [(0, 30), (18, 36), (38, 27), (58, 33), (78, 28), (100, 31)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .3, 'way': [(0, 0), (30, 46), (38, 52)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .55, 'way': [(0, 0), (56, 14), (50, 6)], 'amp': 1.5},
         ],
-        'rivers': [{'st': 'lava', 'w': 3, 'way': [(33, 0), (31, 22), (27, 40), (30, 60)]},
-                   {'st': 'lava', 'w': 2.5, 'way': [(78, 60), (80, 40), (77, 20), (84, 0)]}],
+        'rivers': [{'st': 'lava', 'w': 3, 'way': [(72, 0), (70, 22), (76, 42), (73, 60)]}],
         'bridge': 'bridgeS',
-        'fixed': [{'x': 90, 'y': 42, 'r': 7, 'boss': True}],
-        'clearings': 16,
-        'pools': [('h', 7, 2, 4)],
+        'fixed': [{'x': 89, 'y': 31, 'r': 6, 'boss': True}],
+        'clearings': 15,
+        'pools': [('h', 7, 2, 4, True)],
         'walls': {'code': '9', 'sides': 'ns', 'depth': (1, 6), 'scale': 14},
-        'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'east', 'road': 0}, {'id': 'forge', 'road': 1}],
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'forge', 'road': 0}],
         'formations': [
-            {'count': 42, 'core': [('bigRockA', 3), ('sfBoulder', 3, GREY), ('sfBoulder', 1, RED), ('bigRockB', 2)], 'core_n': (2, 3),
+            {'count': 40, 'core': [('bigRockA', 3), ('sfBoulder', 3, GREY), ('sfBoulder', 1, RED), ('bigRockB', 2)], 'core_n': (2, 3),
              'ring': [('rock', 3), ('shGlBoulders', 2), ('sfAlienRock', 2, GREY), ('sfObsidian', 1)], 'ring_n': (4, 8),
              'extra': [('ckFallRocks', None, .45), ('sfRockSpire', GREY, .3)]},
-            {'count': 12, 'core': [('sfObsidian', 1)], 'core_n': (1, 1), 'ring': [('sfObsidian', 2), ('rock', 1)], 'ring_n': (2, 4), 'spread': .8},
+            {'count': 10, 'core': [('sfObsidian', 1)], 'core_n': (1, 1), 'ring': [('sfObsidian', 2), ('rock', 1)], 'ring_n': (2, 4), 'spread': .8, 'far': True},
         ],
         'scatter': [
-            {'types': [('bareTree', 2), ('bareTreeA', 2), ('bareLobed', 1)], 'density': .008, 'thr': .58, 'scale': 12},
+            {'types': [('bareTree', 2), ('bareTreeA', 2), ('bareLobed', 1)], 'density': .02, 'thr': .5, 'scale': 12, 'near': True},
+            {'types': [('bareTree', 2), ('bareTreeA', 1)], 'density': .004},
             {'types': [('rock', 3), ('shGlBoulders', 2), ('bigRockB', 1), ('sfBoulder', 1, GREY)], 'density': .006},
             {'types': [('sfLavaVent', 2), ('embers', 3), ('dwLavaPit', 1)], 'density': .03, 'near_lava': 2.5, 'sizes': {'embers': [(1, 1), (2, 2), (2, 1)]}},
-            {'types': [('sfLavaCrack', 2), ('deadShrub', 2), ('bones', 1), ('pebbles', 2), ('smoke', 1)], 'density': .02},
+            {'types': [('deadShrub', 3), ('bones', 1), ('pebbles', 2), ('twigs', 1)], 'density': .02},
+            {'types': [('sfLavaCrack', 2), ('smoke', 1)], 'density': .006, 'far': True},
         ],
     },
-    'marsh': {
-        'title': 'Saltmarsh', 'w': 100, 'h': 60, 'base': 'P', 'seed': 5207,
-        'zones': [('Ѯ', 16, .55)],
+    'marsh': {  # water, south of Hollowmere: meadows and shallow bog first, deep ponds and cursed trees near the Drowned Archive
+        'title': 'Saltmarsh', 'w': 100, 'h': 60, 'base': 'P', 'seed': 5207, 'far': .5,
+        'zones': [{'code': 'Ѯ', 'scale': 16, 'thr': .55}],
         'road': 'logsO',
         'roads': [
-            {'w': 2, 'way': [(0, 30), (24, 24), (48, 34), (72, 25), (100, 21)], 'amp': 3},
-            {'w': 1.5, 'from': 0, 'at': .56, 'way': [(0, 0), (58, 46), (55, 60)], 'amp': 2},
-            {'w': 1.5, 'from': 0, 'at': .2, 'way': [(0, 0), (22, 10), (30, 6)], 'amp': 1.5},
+            {'w': 2, 'way': [(14, 0), (20, 16), (40, 28), (62, 22), (80, 38), (100, 44)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (30, 46), (24, 54)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (70, 10), (76, 5)], 'amp': 1.5},
         ],
-        'rivers': [{'st': 'foul', 'w': 3, 'way': [(40, 0), (37, 20), (44, 40), (41, 60)]}],
+        'rivers': [{'st': 'foul', 'w': 3, 'way': [(50, 0), (47, 22), (54, 42), (50, 60)]}],
         'bridge': 'bridgeW',
-        'fixed': [{'x': 88, 'y': 42, 'r': 7, 'boss': True}],
-        'clearings': 16,
-        'pools': [('g', 9, 2, 4.5)],
-        'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'east', 'road': 0}, {'id': 'archive', 'road': 1}],
+        'fixed': [{'x': 88, 'y': 42, 'r': 6, 'boss': True}],
+        'clearings': 15,
+        'pools': [('g', 8, 2, 4.5, True), ('g', 2, 1.5, 2.5)],
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'archive', 'road': 0}],
         'formations': [
             {'count': 10, 'core': [('bigRockA', 2, {'moss': 'a'}), ('bigRockA', 1, {'moss': 'b'})], 'core_n': (1, 2),
              'ring': [('stump', 2), ('rock', 1), ('mushroomPatch', 2)], 'ring_n': (2, 4)},
         ],
         'scatter': [
-            {'types': [('willowTop', 3), ('treeA', 2), ('cursedTree', 1), ('cursedTreeA', 1), ('lobed', 1)], 'density': .035, 'thr': .55, 'scale': 10},
+            {'types': [('willowTop', 3), ('treeA', 3), ('lobed', 1)], 'density': .03, 'thr': .55, 'scale': 10, 'near': True},
+            {'types': [('willowTop', 2), ('cursedTree', 2), ('cursedTreeA', 2), ('cursedLobed', 1)], 'density': .035, 'thr': .55, 'scale': 10, 'far': True},
             {'types': [('treeA', 1), ('willowTop', 1)], 'density': .004},
             {'types': [('stump', 3), ('hollowLog', 2), ('log', 1), ('fallenWillow', 1)], 'density': .006},
             {'types': [('reeds', 6), ('fern', 1), ('bramble', 1), ('grassDense', 2), ('tallGrass', 2)], 'density': .07, 'turn': False},
@@ -475,21 +492,21 @@ RECIPES = {
             {'types': [('mushrooms', 2), ('mushroomPatch', 2)], 'density': .005},
         ],
     },
-    'crag': {
-        'title': 'Stormcrag', 'w': 100, 'h': 60, 'base': 'd', 'seed': 6313,
-        'zones': [('s', 9, .42, (0, 17))],
+    'crag': {  # wind, west of Hollowmere: open hillside first, cliffs, snow and a chasm near the Sky Spire
+        'title': 'Stormcrag', 'w': 100, 'h': 60, 'base': 'd', 'seed': 6313, 'far': .5,
+        'zones': [{'code': 's', 'scale': 9, 'thr': .42, 'band': (0, 17), 'far': True}],
         'road': 'gravel',
         'roads': [
-            {'w': 2, 'way': [(0, 32), (18, 26), (38, 35), (58, 27), (80, 33), (90, 30)], 'amp': 3},
-            {'w': 1.5, 'from': 0, 'at': .66, 'way': [(0, 0), (62, 46), (66, 60)], 'amp': 2},
-            {'w': 1.5, 'from': 0, 'at': .35, 'way': [(0, 0), (32, 16), (26, 10)], 'amp': 1.5},
+            {'w': 2, 'way': [(100, 30), (82, 26), (62, 35), (42, 27), (22, 33), (0, 30)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .3, 'way': [(0, 0), (68, 46), (64, 54)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (40, 14), (36, 8)], 'amp': 1.5},
         ],
-        'rivers': [{'st': 'chasm', 'w': 1.5, 'way': [(46, 0), (49, 20), (44, 40), (48, 60)], 'amp': 2}],
+        'rivers': [{'st': 'chasm', 'w': 1.5, 'way': [(30, 0), (28, 22), (33, 42), (30, 60)], 'amp': 2}],
         'bridge': 'bridgeW',
-        'fixed': [{'x': 90, 'y': 30, 'r': 7, 'boss': True}],
+        'fixed': [{'x': 11, 'y': 30, 'r': 6, 'boss': True}],
         'clearings': 15,
-        'walls': {'code': '9', 'sides': 'nse', 'depth': (3, 12), 'outcrop': .72, 'scale': 12, 'road_gap': 3},
-        'exits': [{'id': 'west', 'road': 0, 'end': False}, {'id': 'spire', 'road': 1}],
+        'walls': {'code': '9', 'sides': 'ns', 'depth': (2, 10), 'outcrop': .72, 'scale': 12, 'road_gap': 3, 'far': True},
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'spire', 'road': 0}],
         'formations': [
             {'count': 22, 'core': [('bigRockA', 3), ('bigRockB', 2), ('glMenhir', 1)], 'core_n': (1, 3),
              'ring': [('rock', 3), ('shGlBoulders', 2), ('snowRock', 1)], 'ring_n': (3, 6), 'extra': [('ckFallRocks', None, .4)]},
@@ -500,6 +517,32 @@ RECIPES = {
             {'types': [('rock', 3), ('cairn', 1), ('stump', 1)], 'density': .006},
             {'types': [('grassTuft', 4), ('pebbles', 3), ('twigs', 1)], 'density': .03, 'turn': False},
             {'types': [('snowDrift', 2), ('snowRock', 1)], 'density': .02, 'on': 's'},
+        ],
+    },
+    'quarry': {  # earth, north of Hollowmere: dry meadows first, then the old quarry: cracked ground, pits, cliffs and rubble
+        'title': 'Greystone Quarry', 'w': 100, 'h': 60, 'base': 'ü', 'seed': 7411, 'far': .45,
+        'zones': [{'code': 'l', 'scale': 14, 'thr': .45, 'far': True}],
+        'road': 'cobble',
+        'roads': [
+            {'w': 2, 'way': [(80, 60), (76, 44), (58, 36), (40, 40), (22, 30), (0, 26)], 'amp': 3},
+            {'w': 1.5, 'from': 0, 'at': .3, 'way': [(0, 0), (82, 24), (88, 14)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .55, 'way': [(0, 0), (44, 52), (38, 56)], 'amp': 1.5},
+        ],
+        'fixed': [{'x': 11, 'y': 26, 'r': 6, 'boss': True}],
+        'clearings': 15,
+        'pools': [('Í', 6, 2, 4, True)],  # flooded quarry pits
+        'walls': {'code': '9', 'sides': 'nw', 'depth': (1, 7), 'scale': 12, 'road_gap': 3},
+        'exits': [{'id': 'hub', 'road': 0, 'end': False}, {'id': 'deep', 'road': 0}],
+        'formations': [
+            {'count': 34, 'core': [('bigRockA', 3), ('bigRockB', 2), ('rockSlab', 1)], 'core_n': (1, 3),
+             'ring': [('rock', 3), ('shGlBoulders', 3), ('cairn', 1)], 'ring_n': (3, 7), 'extra': [('ckFallRocks', None, .5)]},
+            {'count': 14, 'core': [('ckFallRocks', 1)], 'core_n': (1, 1), 'ring': [('rock', 2), ('shGlBoulders', 2)], 'ring_n': (2, 4), 'far': True},
+        ],
+        'scatter': [
+            {'types': [('treeA', 2), ('lobed', 1), ('bareTreeA', 1)], 'density': .02, 'thr': .55, 'scale': 10, 'near': True},
+            {'types': [('rock', 3), ('shGlBoulders', 2), ('stump', 1)], 'density': .006},
+            {'types': [('grassTuft', 4), ('tallGrass', 2), ('pebbles', 2)], 'density': .04, 'turn': False, 'near': True},
+            {'types': [('pebbles', 3), ('twigs', 1), ('bones', 1)], 'density': .02, 'turn': False, 'far': True},
         ],
     },
 }

@@ -102,7 +102,7 @@ export interface ComboDef { id: string; name: string; a: El; b: El; c: string; d
 
 export interface QuestDef {
   id: string; name: string; giver: string; desc: string;
-  goal: { kind: 'kills'; zone: string; n: number } | { kind: 'boss'; enemy: string };
+  goal: { kind: 'kills'; zone: string | string[]; n: number } | { kind: 'boss'; enemy: string | string[]; n?: number };
   xp: number; requires?: string; reward?: string;
 }
 
@@ -122,7 +122,7 @@ export interface Save {
   lvl: number; cxp: number; nodes: string[];
   slots: { el: El | null; form: Form | null; inf?: El | null; carry?: string[] }[];
   zone: string; px: number; py: number;
-  quests: Record<string, { state: 'active' | 'done'; n: number }>;
+  quests: Record<string, { state: 'active' | 'done'; n: number ; got?: string[] }>;
   found: Record<string, boolean>;
   /** Elements and forms you have seen in battle, which reveals them in the spellbook. */
   seen: string[];

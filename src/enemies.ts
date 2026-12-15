@@ -1,7 +1,7 @@
 import type { Enemy, Attack } from './types';
 import { ELEMENTS , EL_SPEED } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
-import { S, M } from './state';
+import { S, M, zoneLevels } from './state';
 import { W, blankEnt, ring, onSegment, txt, shieldFaces } from './world';
 import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal, blocked, lavaBurn } from './combat';
 import { pushOut, badStep, inLava } from './solids';
@@ -17,19 +17,20 @@ export function makeEnemy(type: string, x: number, y: number, lvl: number, tier:
 
 /** Fill the current zone with its packs and boss. */
 export function populate(zoneId: string): void {
-  const z = ZONES[zoneId];
+  const z = ZONES[zoneId], [lo, hi] = zoneLevels(zoneId);
   W.E = []; W.PR = []; W.TR = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
   let seed = 1;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   z.spawns.forEach((sp, i) => {
     for (let k = 0; k < sp.n; k++) {
       const a = rnd() * Math.PI * 2, r = 20 + rnd() * 70;
-      const lvl = z.lvl[0] + Math.floor((z.lvl[1] - z.lvl[0]) * (i / Math.max(1, z.spawns.length - 1)) + rnd() * 1.5);
+      const lvl = lo + Math.floor((hi - lo) * (i / Math.max(1, z.spawns.length - 1)) + rnd() * 1.5);
       const elite = k === 0 && i % 3 === 2;
-      W.E.push(makeEnemy(sp.types[k % sp.types.length], sp.x + Math.cos(a) * r, sp.y + Math.sin(a) * r, Math.min(z.lvl[1], lvl), elite ? 'elite' : 'normal'));
+      W.E.push(makeEnemy(sp.types[k % sp.types.length], sp.x + Math.cos(a) * r, sp.y + Math.sin(a) * r, Math.min(hi, lvl), elite ? 'elite' : 'normal'));
     }
   });
-  if (z.boss) W.E.push(makeEnemy(z.boss.type, z.boss.x, z.boss.y, z.lvl[1] + 1, 'boss'));
+  // A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
+  if (z.boss && !(z.art && W.bossDown[z.boss.type])) W.E.push(makeEnemy(z.boss.type, z.boss.x, z.boss.y, hi + 1, 'boss'));
 }
 
 // ---------- enemy attacks: each warns before it lands, so it can be dodged ----------

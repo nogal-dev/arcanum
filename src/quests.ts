@@ -10,9 +10,11 @@ export function questKill(e: Enemy): void {
   for (const q of QUESTS) {
     const st = S.quests[q.id];
     if (!st || st.state !== 'active') continue;
-    if (q.goal.kind === 'kills' && q.goal.zone === S.zone) st.n++;
-    if (q.goal.kind === 'boss' && q.goal.enemy === e.def.id) st.n = 1;
-    const target = q.goal.kind === 'kills' ? q.goal.n : 1;
+    const has = (v: string | string[], x: string) => Array.isArray(v) ? v.includes(x) : v === x;
+    if (q.goal.kind === 'kills' && has(q.goal.zone, S.zone)) st.n++;
+    // A boss goal can name several bosses: any one of them, or n different ones.
+    if (q.goal.kind === 'boss' && has(q.goal.enemy, e.def.id)) { st.got = [...new Set([...(st.got || []), e.def.id])]; st.n = st.got.length; }
+    const target = q.goal.kind === 'kills' ? q.goal.n : q.goal.n || 1;
     if (st.n >= target) {
       st.state = 'done';
       gainCharXp(q.xp);
@@ -24,7 +26,9 @@ export function questKill(e: Enemy): void {
 export const questProgress = (id: string): string => {
   const q = QUESTS.find(x => x.id === id)!, st = S.quests[id];
   if (!st) return '';
-  return q.goal.kind === 'kills' ? `${Math.min(st.n, q.goal.n)}/${q.goal.n}` : st.state === 'done' ? 'done' : 'not yet';
+  if (q.goal.kind === 'kills') return `${Math.min(st.n, q.goal.n)}/${q.goal.n}`;
+  if (q.goal.n && q.goal.n > 1) return `${Math.min(st.n, q.goal.n)}/${q.goal.n}`;
+  return st.state === 'done' ? 'done' : 'not yet';
 };
 
 function setLevel(id: MId, L: number): void { S.xp[id] = Math.max(S.xp[id], xpForLevel(id, L) + .01); }
@@ -38,13 +42,13 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
       name: 'Warden Tobin', text: `${next.name}. ${next.desc}${next.reward ? ' ' + next.reward : ''}`,
       options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; if (S.pinned.length < 3 && !S.pinned.includes(next.id)) S.pinned.push(next.id); toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
     };
-    return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. More roads will open soon.', options: [{ label: 'Farewell', fn: close }] };
+    return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care.', options: [{ label: 'Farewell', fn: close }] };
   }
   if (VILLAGER_LINES[npc]) {
     const lines = VILLAGER_LINES[npc], n = ZONES.hub.npcs.find(x => x.id === npc)!;
     return { name: `${n.name}, ${n.role.toLowerCase()}`, text: lines[Math.floor(Math.random() * lines.length)], options: [{ label: 'Farewell', fn: close }] };
   }
-  // Old Maren teaches forms and, after the Warden falls, a second element.
+  // Old Maren teaches forms and, after any road guardian falls (quest 2), a second element.
   const opts: DialogOption[] = [];
   const lesson = (id: 'nova' | 'lance' | 'shield') => {
     if (unlocked(id) || S.lessons.includes(id) || levelOf('ball') < 5) return;

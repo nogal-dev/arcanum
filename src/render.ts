@@ -2,7 +2,7 @@ import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale } from './state';
+import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
 import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
@@ -442,7 +442,7 @@ function hud(): void {
     ctx.fillStyle = '#c9a65a'; ctx.beginPath(); ctx.moveTo(sgn * (zw + 4), 17.5); ctx.lineTo(sgn * (zw + 7.5), 21); ctx.lineTo(sgn * (zw + 4), 24.5); ctx.lineTo(sgn * (zw + .5), 21); ctx.fill();
   }
   ctx.fillStyle = '#f1ecff'; inkText(z.name, 0, 21);
-  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `11px ${FB}`; inkText(`creature level ${z.lvl[0]}–${z.lvl[1]}`, 0, 44); }
+  if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `11px ${FB}`; inkText(`creature level ${zoneLevels(S.zone)[0]}–${zoneLevels(S.zone)[1]}`, 0, 44); }
 
   // --- top right: up to 3 pinned quests ---
   anchor(VW, 0);
