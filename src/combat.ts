@@ -13,12 +13,13 @@ export interface HitOpts { noProc?: boolean; form?: Form }
 // ---------- damage ----------
 function takenMult(t: Ent, byPlayer: boolean): number {
   let m = 1;
-  if (t.st.lightning > 0) m *= 1 + (byPlayer && M('lightning', 'Conduit') ? .5 : .25);
-  if (t.st.steel > 0) m *= 1 + (byPlayer && M('steel', 'Sunder') ? .3 : .1);
+  // Status strength (t.mag) scales each status's main number.
+  if (t.st.lightning > 0) m *= 1 + (byPlayer && M('lightning', 'Conduit') ? .5 : .25) * t.mag.lightning;
+  if (t.st.steel > 0) m *= 1 + (byPlayer && M('steel', 'Sunder') ? .3 : .1) * t.mag.steel;
   if (byPlayer && t.st.water > 0 && M('water', 'Conductive')) m *= 1.15;
   if (byPlayer && t.st.earth > 0 && M('earth', 'Mountain')) m *= 1.25;
   if (byPlayer && t.st.earth > 0 && S.seals.includes('stone')) m *= 1.15;
-  if (t.st.sand > 0) m *= 1.1 + (byPlayer ? t.erode : 0);
+  if (t.st.sand > 0) m *= 1 + .1 * t.mag.sand + (byPlayer ? t.erode : 0);
   if (byPlayer && t.st.water > 0 && S.seals.includes('tides')) m *= 1.1;
   if (byPlayer && t.st.plant > 0 && M('plant', 'Bramble')) m *= 1.2;
   if (byPlayer && t.st.frost > 0 && M('frost', 'Shiver')) m *= 1.15;
@@ -50,10 +51,10 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
 export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.stun > 0 || e.frozen > 0 || e.st.plant > 0) return 0;
   let f = 1;
-  if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
+  if (e.st.frost > 0) f *= 1 - Math.min(.8, (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25) * e.mag.frost);
   if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
-  if (e.st.sand > 0) f *= 1 - (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15);
+  if (e.st.sand > 0) f *= 1 - Math.min(.8, (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15) * e.mag.sand);
   if (e.st.steam > 0 && byPlayerMilestones && M('steam', 'Choke')) f *= .75;
   return f;
 }
@@ -71,6 +72,7 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
   const pm = (id: El, n: string) => byPlayer && M(id, n) && (!infused || !!mods?.carry?.includes(n));
   let dur = BASE_STATUS[el] * (1 + (mods?.statusDur || 0));
   const str = 1 + (mods?.statusStr || 0);
+  t.mag[el] = t.st[el] > 0 ? Math.max(t.mag[el], str) : str;
   if (el === 'fire') {
     // Burning does not depend on how hard the hit was: each fire hit adds stacks, and each stack burns for a set amount
     // that grows with your fire mastery and damage bonuses. Slow heavy spells add no more than fast light ones.
@@ -120,7 +122,8 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     if (pm('steel', 'Rend')) t.bleedDps = Math.max(t.st.steel > 0 ? t.bleedDps : 0, hitDmg * .25 * str);
   } else if (el === 'plant') {
     if (pm('plant', 'Overgrowth')) dur *= 1.5;
-    t.rootDps = pm('plant', 'Thorns') ? hitDmg * .3 * str : 0;
+    // Roots have no number to scale, so status strength makes them hurt: 1 damage per second for every 10% strength.
+    t.rootDps = (pm('plant', 'Thorns') ? hitDmg * .3 * str : 0) + 10 * (str - 1);
   }
   t.st[el] = Math.max(t.st[el], dur);
 }
@@ -165,7 +168,7 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (hm('earth', 'Boulder') && !opts.noProc && ++W.counters.earthHits % 4 === 0) { d *= 3; txt(e.x, e.y - 30, 'Boulder', ELEMENTS.earth.c, true); }
   // Water's own payoff: a water hit on an enemy soaked 3 layers deep (2 with Pressure) crashes for 60% more and splashes.
   const crash = el === 'water' && e.st.water > 0 && e.soak >= (M('water', 'Pressure') ? 2 : 3);
-  if (crash) { d *= 1.6; e.soak = 0; }
+  if (crash) { d *= 1 + .6 * (1 + mods.statusStr); e.soak = 0; }
   if (e.st.plant > 0 && hm('plant', 'Strangle')) d *= 1.4;
   if ((el === 'fire' || el === 'water') && e.st.steam > 0 && M('steam', 'Searing mist')) d *= 1.15;
   if (e.st.steam > 0 && hm('steam', 'Superheated')) d *= 1.3;

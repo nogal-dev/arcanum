@@ -164,19 +164,21 @@ export const FORM_FIRST = 3, DERIVED_NEED = 5;
 
 // Small upgrades offered two at a time at every non-milestone level. Cycled along the track.
 type Opt = [number, Stat, string];
+/** Each level's two options are the same kind of upgrade, so neither is the obvious pick:
+ * raw power, status, how hits land, feel, and synergy. */
 export const EL_POOL: [Opt, Opt][] = [
-  [[.10, 'dmg', '{n} damage'], [.15, 'statusDur', '{s} duration']],
-  [[.10, 'statusStr', '{s} strength'], [.08, 'cdr', 'cooldown recovery with {n}']],
-  [[.08, 'area', '{n} area'], [.10, 'dmg', '{n} damage']],
-  [[-.06, 'mana', '{n} mana cost'], [.10, 'crit', '{n} critical chance']],
+  [[.10, 'dmg', '{n} damage'], [.08, 'cdr', 'cooldown recovery with {n}']],
+  [[.15, 'statusDur', '{s} duration'], [.10, 'statusStr', '{s} strength']],
+  [[.10, 'crit', '{n} critical chance'], [.08, 'area', '{n} area']],
+  [[-.06, 'mana', '{n} mana cost'], [.10, 'speed', '{n} spell speed']],
   [[.15, 'vsStatus', 'damage to {s} enemies'], [.10, 'combo', 'combo damage with {n}']],
 ];
 export const FORM_POOL: [Opt, Opt][] = [
-  [[.10, 'dmg', '{n} damage'], [.10, 'area', '{n} area']],
-  [[.08, 'cdr', '{n} cooldown recovery'], [.10, 'range', '{n} range']],
-  [[.10, 'speed', '{n} speed'], [.10, 'dmg', '{n} damage']],
-  [[-.06, 'mana', '{n} mana cost'], [.10, 'crit', '{n} critical chance']],
-  [[.06, 'cdr', '{n} cooldown recovery'], [.08, 'area', '{n} area']],
+  [[.10, 'dmg', '{n} damage'], [.08, 'cdr', '{n} cooldown recovery']],
+  [[.10, 'area', '{n} area'], [.10, 'range', '{n} range']],
+  [[.10, 'crit', '{n} critical chance'], [.08, 'dmg', '{n} damage']],
+  [[-.06, 'mana', '{n} mana cost'], [.10, 'speed', '{n} speed']],
+  [[.08, 'crit', '{n} critical chance'], [.08, 'area', '{n} area']],
 ];
 export function options(id: MId, L: number): { v: number; stat: Stat; label: string }[] {
   const i = choiceLevels(id).indexOf(L), pool = isEl(id) ? EL_POOL : FORM_POOL;

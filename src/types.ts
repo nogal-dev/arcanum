@@ -26,6 +26,8 @@ export interface Ent {
   chillN: number;
   /** Layers of soak (water), 0 to 3. */
   soak: number;
+  /** Status strength each status was applied with (1 = normal); scales its main number. */
+  mag: Record<El, number>;
   frozen: number;
   web: number; webId: number;
 }
