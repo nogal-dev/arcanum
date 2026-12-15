@@ -259,7 +259,7 @@ export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: num
   if (P.hp <= 0) return;
   // Dashing through enemy magic counts as dodging it.
   // (At most once per 0.2 s, so an aura or beam ticking on you during a dash does not count many times.)
-  if (P.iframes > 0) { if (W.time - dashDodgeAt > .2) { dashDodgeAt = W.time; dodged(el, form); } return; }
+  if (P.iframes > 0) { if (W.time - dashDodgeAt > .2) { dashDodgeAt = W.time; dodged(el, form, true); } return; }
   // Elements work the same on you, but softer, since a dungeon of one element throws it at you from every side:
   // enemy earth hits 15% harder, and enemy water crashes at 3 layers of soak for 25% more.
   if (el === 'earth') dmg *= 1.15;
@@ -272,11 +272,12 @@ export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: num
   learnByFacing(el, 1.5); if (form) learnByFacing(form, 1.5);
 }
 /** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
-export function dodged(el: El, form: Form | null): void {
-  const k = 3 * (1 + charStat('dodgeLearn'));
+/** perfect: you dashed through magic that would have hit you, which teaches 50% more than an ordinary dodge. */
+export function dodged(el: El, form: Form | null, perfect = false): void {
+  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn'));
   W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex'));
   learnByFacing(el, k); if (form) learnByFacing(form, k);
-  txt(W.P.x, W.P.y - 22, 'Dodged', '#cfe');
+  txt(W.P.x, W.P.y - 22, perfect ? 'Perfect dodge' : 'Dodged', perfect ? '#ffd76a' : '#cfe', perfect);
 }
 
 // ---------- deaths ----------

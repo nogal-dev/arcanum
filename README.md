@@ -15,13 +15,13 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
 
-## What is in the game (v0.25)
+## What is in the game (v0.26)
 
 - **Every base element stands on its own:** fire burns: each fire hit adds a stack of burning (3 at first, up to 6 with mastery and 9 with Stoke), and each stack burns for a set amount that does not depend on the hit; earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Magic moves at its element's speed: wind fastest, then fire, water, and earth slowest; derived elements sit between their parents, except lightning, the fastest of all. Enemy elements follow the same rules on you, a little softer: fire burns you, earth hits you 15% harder and staggers you, water soaks you and crashes at 3 layers for 25% more, wind pushes you.
 - **Menus:** a main menu (Continue, New game, Load game, Options) with three save slots. A save from before v0.11 moves into slot 1. Esc pauses the game (Resume, Options, Save and return to main menu). Options: damage numbers, screen shake, interface size, and a list of the controls.
 - **Weak start:** the ball fires about 1.25 times a second and firing nonstop empties your mana in about 10 seconds; every form costs more mana and regeneration is lower, so mana cost, regeneration and cooldown upgrades matter.
 - **Running:** hold Shift to run 40% faster (more with movement bonuses and the Long stride node); you cannot cast while running.
-- **Dash:** Space dashes a short way and makes you briefly untouchable, from the start; dashing through enemy magic counts as dodging it. The Blink node makes the dash go further.
+- **Dash:** Space dashes a short way and makes you briefly untouchable, from the start; dashing through enemy magic that would have hit you is a perfect dodge, which teaches 50% more mastery than an ordinary dodge. The Blink node makes the dash go further.
 - **Interface:** the game fills the window; wider screens see more of the world. ARPG layout: health and mana at the bottom left (an orb with a mana arc, or bars, chosen in Options), spells at the bottom right, experience as a line along the bottom, boss bar between them, upgrade badges, Menu and notifications at the top left, zone and up to 3 pinned quests at the top right (pin them in the journal).
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.

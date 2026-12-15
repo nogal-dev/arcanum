@@ -348,7 +348,11 @@ export function updateSpells(dt: number): void {
       }
       const d = Math.hypot(P.x - p.x, P.y - p.y);
       p.near = Math.min(p.near, d);
-      if (d < P.r + p.r + PLAYER_HIT_R && P.iframes <= 0) { p.life = 0; p.hit.push(P); hitPlayer(p.dmg, p.el, p.form, p); ring(p.x, p.y, 24, ELEMENTS[p.el].c, .2); }
+      if (d < P.r + p.r + PLAYER_HIT_R && !p.hit.includes(P)) {
+        // Mid-dash it passes through you: a perfect dodge (hitPlayer counts it), and it can't hit you afterwards.
+        if (P.iframes > 0) { p.hit.push(P); hitPlayer(p.dmg, p.el, p.form, p); }
+        else { p.life = 0; p.hit.push(P); hitPlayer(p.dmg, p.el, p.form, p); ring(p.x, p.y, 24, ELEMENTS[p.el].c, .2); }
+      }
       continue;
     }
     const t = W.E.find(e => e.hp > 0 && !p.hit.includes(e) && Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r);
