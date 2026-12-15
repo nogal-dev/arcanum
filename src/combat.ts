@@ -26,6 +26,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
     const P = W.P;
     if (P.iframes > 0) return 0;
     if (Math.random() < charStat('dodge')) { txt(P.x, P.y - 18, 'Evaded', '#cfe'); return 0; }
+    v *= 1 - charStat('armor');
     const ms = charStat('manaShield');
     if (ms > 0) { const fromMana = Math.min(P.mana, v * ms); P.mana -= fromMana; v -= fromMana; }
   }
@@ -107,6 +108,8 @@ function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
 /** One player spell of element `el` hitting enemy `e` for `base` damage before modifiers. */
 export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOpts = {}): void {
   if (e.hp <= 0) return;
+  // Hitting one creature alerts its whole pack.
+  if (!e.aggro) for (const o of enemiesNear(e.x, e.y, 260)) o.aggro = true;
   e.aggro = true;
   let d = base * (1 + mods.dmg);
   if (el === 'earth') d *= 1.3;
@@ -166,6 +169,7 @@ export function hitPlayer(dmg: number, el: El, form: Form, from: { x: number; y:
 /** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
 export function dodged(el: El, form: Form): void {
   const k = 3 * (1 + charStat('dodgeLearn'));
+  W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex'));
   reveal(el); reveal(form);
   gain(el, k); gain(form, k);
   txt(W.P.x, W.P.y - 22, 'Dodged', '#cfe');

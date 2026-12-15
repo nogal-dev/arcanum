@@ -1,5 +1,5 @@
 import type { El, Enemy, MId } from './types';
-import { QUESTS } from './data/world';
+import { QUESTS, VILLAGER_LINES, ZONES } from './data/world';
 import { ELEMENTS, BASE_ELS, FORMS } from './data/magic';
 import { S, toast, gainCharXp, save, unlocked, levelOf, xpForLevel } from './state';
 
@@ -39,6 +39,10 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
       options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
     };
     return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. More roads will open soon.', options: [{ label: 'Farewell', fn: close }] };
+  }
+  if (VILLAGER_LINES[npc]) {
+    const lines = VILLAGER_LINES[npc], n = ZONES.hub.npcs.find(x => x.id === npc)!;
+    return { name: `${n.name}, ${n.role.toLowerCase()}`, text: lines[Math.floor(Math.random() * lines.length)], options: [{ label: 'Farewell', fn: close }] };
   }
   // Old Maren teaches forms and, after the Warden falls, a second element.
   const opts: DialogOption[] = [];

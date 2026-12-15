@@ -86,7 +86,8 @@ export interface CharNode {
   fx: Partial<Record<CharStat, number>>;
 }
 export type CharStat = 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 'dmg' | 'dodge' | 'manaShield'
-  | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo' | 'sight';
+  | 'hpRegen' | 'learn' | 'dodgeLearn' | 'dash' | 'tempo' | 'sight'
+  | 'secondWind' | 'manaCost' | 'overflow' | 'cdr' | 'dashCd' | 'armor' | 'reflex' | 'xp';
 
 export interface Save {
   v: 2; started: boolean;

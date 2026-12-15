@@ -43,11 +43,41 @@ export function draw(): void {
     const h = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453, f = h - Math.floor(h);
     if (f < .35) ctx.fillRect(gx + f * 40, gy + (f * 97 % 1) * 40, 3, 3);
   }
-  if (z.safe) { ctx.fillStyle = '#2c3d31'; circle(600, 400, 150); ctx.fill(); ctx.fillStyle = '#3b6fb8'; circle(600, 400, 34); ctx.fill(); ctx.strokeStyle = '#9fb7a8'; ctx.lineWidth = 4; circle(600, 400, 38); ctx.stroke(); }
+  // village: paths, plaza and fountain, fields and fences
+  ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  for (const path of z.paths || []) {
+    ctx.strokeStyle = '#3a3426'; ctx.lineWidth = 40; ctx.beginPath(); path.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+    ctx.strokeStyle = '#4a4230'; ctx.lineWidth = 30; ctx.stroke();
+  }
+  ctx.lineCap = 'butt';
+  if (z.fountain) {
+    const [fx, fy] = z.fountain;
+    ctx.fillStyle = '#4a4230'; circle(fx, fy, 150); ctx.fill();
+    ctx.strokeStyle = '#5a5240'; ctx.lineWidth = 2; for (let r = 40; r < 150; r += 22) { circle(fx, fy, r); ctx.stroke(); }
+    ctx.fillStyle = '#8a8a90'; circle(fx, fy, 42); ctx.fill();
+    ctx.fillStyle = '#3b6fb8'; circle(fx, fy, 34); ctx.fill();
+    ctx.fillStyle = '#9fd0ff'; circle(fx, fy, 6 + Math.sin(W.time * 3) * 2); ctx.fill();
+  }
+  for (const [fx, fy, fw, fh] of z.fences || []) {
+    ctx.fillStyle = '#2e3a20'; ctx.fillRect(fx, fy, fw, fh);
+    ctx.strokeStyle = '#4b5a2a'; ctx.lineWidth = 3; for (let y = fy + 14; y < fy + fh; y += 18) { ctx.beginPath(); ctx.moveTo(fx + 10, y); ctx.lineTo(fx + fw - 10, y); ctx.stroke(); }
+    ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 4; ctx.strokeRect(fx, fy, fw, fh);
+    ctx.fillStyle = '#8a6a44'; for (let x = fx; x <= fx + fw; x += 30) { ctx.fillRect(x - 3, fy - 4, 6, 8); ctx.fillRect(x - 3, fy + fh - 4, 6, 8); }
+  }
   for (const [rx, ry, rr] of z.rocks) {
     if (rx < cx - 60 || rx > cx + VW + 60 || ry < cy - 60 || ry > cy + VH + 60) continue;
-    ctx.fillStyle = z.safe ? '#2f4a35' : '#00000055'; circle(rx + 4, ry + 5, rr); ctx.fill();
-    ctx.fillStyle = z.safe ? '#3f6447' : z.speck; circle(rx, ry, rr); ctx.fill();
+    ctx.fillStyle = '#00000055'; circle(rx + 5, ry + 6, rr); ctx.fill();
+    if (z.safe) { ctx.fillStyle = '#2f5a38'; circle(rx, ry, rr); ctx.fill(); ctx.fillStyle = '#3c7046'; circle(rx - rr * .25, ry - rr * .25, rr * .6); ctx.fill(); }
+    else { ctx.fillStyle = z.speck; circle(rx, ry, rr); ctx.fill(); }
+  }
+  for (const [hx, hy, hw, hh, roof, sign] of z.houses || []) {
+    ctx.fillStyle = '#00000066'; ctx.fillRect(hx + 8, hy + 10, hw, hh);
+    ctx.fillStyle = '#6b5a44'; ctx.fillRect(hx, hy + hh * .45, hw, hh * .55);
+    ctx.fillStyle = '#3a2c20'; ctx.fillRect(hx + hw / 2 - 12, hy + hh - 30, 24, 30);
+    ctx.fillStyle = '#e8c870aa'; ctx.fillRect(hx + 16, hy + hh * .6, 18, 14); ctx.fillRect(hx + hw - 34, hy + hh * .6, 18, 14);
+    ctx.fillStyle = roof; ctx.beginPath(); ctx.moveTo(hx - 10, hy + hh * .5); ctx.lineTo(hx + hw / 2, hy - 6); ctx.lineTo(hx + hw + 10, hy + hh * .5); ctx.closePath(); ctx.fill();
+    ctx.strokeStyle = '#00000044'; ctx.lineWidth = 2; ctx.stroke();
+    if (sign) { ctx.font = 'bold 13px Georgia'; ctx.textAlign = 'center'; ctx.fillStyle = '#000a'; const w = ctx.measureText(sign).width + 14; ctx.fillRect(hx + hw / 2 - w / 2, hy - 34, w, 20); ctx.fillStyle = '#f0e2c0'; ctx.fillText(sign, hx + hw / 2, hy - 19); }
   }
   for (const ex of z.exits) {
     ctx.fillStyle = '#b9a8ff22'; ctx.fillRect(ex.x, ex.y, ex.w, ex.h);

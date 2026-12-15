@@ -18,7 +18,8 @@ export const menuOpen = (): boolean => view !== '';
 
 export function closeMenu(): void { view = ''; ov.hidden = true; ov.innerHTML = ''; onResume(); }
 function open(v: typeof view): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; W.mode = 'menu'; render(); }
-export const openBook = () => { if (!unlocked(sel)) sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; open('book'); };
+let picked = false;
+export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); open('book'); };
 export const openChar = () => open('char');
 export const openJournal = () => open('journal');
 export function openStart(): void { view = 'start'; ov.hidden = false; render(); }
@@ -35,6 +36,10 @@ export function render(): void {
     <button data-close class="x">Back to the world <kbd>Esc</kbd></button></nav>`;
   const body = view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'journal' ? journalView() : talkView();
   ov.innerHTML = tabs + body;
+  // The spellbook takes on the colour of whatever you are looking at.
+  const tint = view === 'book' ? (tree === 'in' ? '#ffd76a' : color(sel)) : '';
+  ov.style.background = tint ? `radial-gradient(ellipse at 75% -10%, ${tint}30, transparent 60%), radial-gradient(ellipse at 10% 110%, ${tint}1c, transparent 55%), #0b0a16` : '';
+  ov.style.setProperty('--el', tint || '#b9a8ff');
 }
 
 // ---------- start ----------
@@ -136,7 +141,7 @@ function radial(): string {
 const has = (id: MId, L: number) => unlocked(id) && levelOf(id) >= L;
 
 function optBtn(kind: 'o' | 'm', id: MId, L: number, i: number, label: string, s: OptState, sub = ''): string {
-  const tip = s === 'later' ? `Also opens at ${L + DEEP}` : s === 'deep' ? 'Opened by deep mastery' : s === 'avail' ? 'Choose' : s === 'locked' ? `Mastery ${L}` : sub;
+  const tip = s === 'later' ? `Also opens at level ${L + DEEP}` : s === 'deep' ? 'Opened by deep mastery' : s === 'avail' ? 'Choose' : s === 'locked' ? `Opens at level ${L}` : sub;
   return `<button class="opt ${s}" data-${kind}="${id}:${L}:${i}" ${s === 'locked' || s === 'deep' ? 'disabled' : ''}>${label}<small>${tip}</small></button>`;
 }
 function lockReason(id: MId): string {
@@ -172,6 +177,7 @@ function detail(): string {
     <p class="big">${open ? `Mastery ${L}` : 'Locked'} <span class="mut">· ${pct}% to ${Math.min(L + 1, deepMax(id))}</span>${pending(id) ? ` · <span class="gold">${pending(id)} to choose</span>` : ''}</p>
     <div class="bar"><i style="width:${Math.min(100, S.xp[id] / xpForLevel(id, deepMax(id)) * 100)}%;background:${c}"></i><em style="left:${xpForLevel(id, baseMax(id)) / xpForLevel(id, deepMax(id)) * 100}%"></em></div>
     <p class="mut">${open ? `Base mastery ends at ${baseMax(id)}; levels ${baseMax(id) + 1} to ${deepMax(id)} are deep mastery and open what you skipped.` : lockReason(id)} ${teaches}</p>
+    ${open ? '<p class="mut free">You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap.</p>' : ''}
     <div class="ladder">${rows}</div></div>`;
 }
 function insightView(): string {
@@ -239,7 +245,7 @@ ov.addEventListener('click', ev => {
   if ('close' in ds) { closeMenu(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; onStart(); return; }
   if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
-  if (ds.id) { sel = ds.id as MId; render(); return; }
+  if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
   if (ds.slot !== undefined) {
     const s = S.slots[+ds.slot];
     if (ds.sel) s.el = ds.sel as El;

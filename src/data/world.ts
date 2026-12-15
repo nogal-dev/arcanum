@@ -25,10 +25,15 @@ export const ENEMIES: Record<string, EnemyDef> = {
 export interface SpawnDef { x: number; y: number; n: number; types: string[] }
 export interface ExitDef { x: number; y: number; w: number; h: number; to: string; tx: number; ty: number; label: string }
 export interface NpcDef { id: string; name: string; x: number; y: number; c: string; role: string }
+/** A building: x, y, width, height, roof colour, sign (optional). Buildings block movement. */
+export type House = [number, number, number, number, string, string?];
 export interface ZoneDef {
   id: string; name: string; w: number; h: number; ground: string; speck: string; lvl: [number, number]; safe?: boolean;
   spawns: SpawnDef[]; boss?: { x: number; y: number; type: string };
   exits: ExitDef[]; npcs: NpcDef[]; rocks: [number, number, number][];
+  houses?: House[]; paths?: [number, number][][]; fences?: [number, number, number, number][]; fountain?: [number, number];
+  /** Where you arrive when you wake up or start. */
+  spawn?: [number, number];
 }
 
 /** Deterministic scatter of rocks and trees so each zone looks the same every visit. */
@@ -45,15 +50,32 @@ function scatter(seed: number, n: number, w: number, h: number, rmin: number, rm
 const clearOf = (pts: [number, number, number][]) => (x: number, y: number) => pts.every(([px, py, pr]) => Math.hypot(x - px, y - py) > pr);
 
 export const ZONES: Record<string, ZoneDef> = {
-  hub: {
-    id: 'hub', name: 'Hollowmere', w: 1200, h: 800, ground: '#1d2a22', speck: '#2a3a2e', lvl: [0, 0], safe: true,
-    spawns: [], exits: [{ x: 1160, y: 330, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' }],
-    npcs: [
-      { id: 'tobin', name: 'Warden Tobin', x: 520, y: 330, c: '#d8b36a', role: 'Quests' },
-      { id: 'maren', name: 'Old Maren', x: 760, y: 470, c: '#b9a8ff', role: 'Teacher' },
-    ],
-    rocks: scatter(7, 14, 1200, 800, 14, 28, clearOf([[600, 400, 330], [1150, 400, 120]])),
-  },
+  hub: (() => {
+    const houses: House[] = [
+      [560, 290, 170, 120, '#7a4a3a', 'Watch house'], [1000, 290, 150, 110, '#5b4a8a', "Maren's cottage"],
+      [460, 700, 210, 130, '#8a5a2a', 'The Quiet Hearth'], [230, 330, 130, 100, '#6a4a3a'], [220, 560, 120, 100, '#704838'],
+      [1190, 760, 140, 100, '#6a4a3a'], [1250, 270, 130, 100, '#7a4a3a'], [830, 830, 140, 100, '#704838'],
+    ];
+    const blocked = (x: number, y: number) => houses.some(([hx, hy, hw, hh]) => x > hx - 50 && x < hx + hw + 50 && y > hy - 50 && y < hy + hh + 60)
+      || Math.hypot(x - 800, y - 560) < 260 || (y > 500 && y < 620 && x > 800) || (x > 200 && x < 470 && y > 830 && y < 1010);
+    return {
+      id: 'hub', name: 'Hollowmere', w: 1600, h: 1100, ground: '#1d2a22', speck: '#2a3a2e', lvl: [0, 0] as [number, number], safe: true,
+      spawns: [], spawn: [800, 650] as [number, number], fountain: [800, 560] as [number, number],
+      exits: [{ x: 1560, y: 490, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' }],
+      houses,
+      paths: [[[800, 560], [1600, 560]], [[800, 560], [645, 430]], [[800, 560], [1075, 420]], [[800, 560], [565, 850]], [[800, 560], [900, 950]], [[645, 430], [295, 450]], [[800, 560], [280, 680]], [[1075, 420], [1315, 390]], [[900, 950], [1260, 880]]],
+      fences: [[200, 850, 270, 160]],
+      npcs: [
+        { id: 'tobin', name: 'Warden Tobin', x: 645, y: 450, c: '#d8b36a', role: 'Quests' },
+        { id: 'maren', name: 'Old Maren', x: 1075, y: 440, c: '#b9a8ff', role: 'Teacher' },
+        { id: 'ysolde', name: 'Ysolde', x: 565, y: 870, c: '#e0a080', role: 'Innkeeper' },
+        { id: 'pell', name: 'Pell', x: 495, y: 930, c: '#a8c070', role: 'Farmer' },
+        { id: 'harl', name: 'Harl', x: 1480, y: 470, c: '#9aa8b8', role: 'Gate guard' },
+        { id: 'bram', name: 'Bram', x: 880, y: 660, c: '#f0c060', role: 'Village child' },
+      ],
+      rocks: scatter(7, 70, 1600, 1100, 16, 30, (x, y) => !blocked(x, y)),
+    };
+  })(),
   cinder: {
     id: 'cinder', name: 'Cinder Road', w: 2600, h: 1200, ground: '#2a1d19', speck: '#3a2620', lvl: [1, 4],
     spawns: [
@@ -63,7 +85,7 @@ export const ZONES: Record<string, ZoneDef> = {
     ],
     boss: { x: 2300, y: 520, type: 'warden' },
     exits: [
-      { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 1100, ty: 400, label: 'Hollowmere' },
+      { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 1500, ty: 560, label: 'Hollowmere' },
       { x: 2560, y: 980, w: 40, h: 140, to: 'marsh', tx: 90, ty: 400, label: 'Saltmarsh' },
     ],
     npcs: [],
@@ -98,6 +120,14 @@ export const ZONES: Record<string, ZoneDef> = {
   },
 };
 
+/** Things the villagers say; one is picked each time you talk. */
+export const VILLAGER_LINES: Record<string, string[]> = {
+  ysolde: ['Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.', 'Travellers say the marsh has been colder every night. Strange, this time of year.', 'Maren was a battle mage once, you know. She will not talk about it.'],
+  pell: ['The imps keep burning my fences. Every season the same.', 'You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.', 'Rain has been strange lately. It falls sideways when the wind comes off the crag.'],
+  harl: ['Cinder Road is east. Keep your eyes on the imps; they throw fire from further than you think.', 'Something big lives at the end of the road. Tobin calls it the Warden.', 'I do not do magic. I do standing here. It is harder than it looks.'],
+  bram: ['Can you do the fire trick again? The big one?', 'Maren says if I practise I can make a ball of water. I made a puddle.', 'I saw a bird made of lightning over the crag! Nobody believes me.'],
+};
+
 export const QUESTS: QuestDef[] = [
   { id: 'q1', name: 'Embers on the road', giver: 'tobin', desc: 'Defeat 12 creatures on the Cinder Road.', goal: { kind: 'kills', zone: 'cinder', n: 12 }, xp: 60 },
   { id: 'q2', name: 'The Cinder Warden', giver: 'tobin', desc: 'Defeat the Cinder Warden at the end of the road.', goal: { kind: 'boss', enemy: 'warden' }, xp: 160, requires: 'q1',
@@ -111,17 +141,31 @@ export const BRANCHES = ['Vitality', 'Arcana', 'Swiftness', 'Warding', 'Insight'
 export const CHAR_NODES: CharNode[] = [
   { id: 'hardy', name: 'Hardy', desc: '+30 maximum health.', branch: 0, tier: 0, fx: { hp: 30 } },
   { id: 'regen', name: 'Regeneration', desc: 'Regenerate 2 health per second.', branch: 0, tier: 1, fx: { hpRegen: 2 } },
-  { id: 'bulwark', name: 'Bulwark', desc: '+60% maximum health, but you move 10% slower.', branch: 0, tier: 2, keystone: true, fx: { hpPct: .6, move: -.1 } },
+  { id: 'stout', name: 'Stout', desc: '+15% maximum health.', branch: 0, tier: 2, fx: { hpPct: .15 } },
+  { id: 'secondwind', name: 'Second wind', desc: 'Falling below 30% health heals you for 25%. Once a minute.', branch: 0, tier: 3, fx: { secondWind: 1 } },
+  { id: 'bulwark', name: 'Bulwark', desc: '+60% maximum health, but you move 10% slower.', branch: 0, tier: 4, keystone: true, fx: { hpPct: .6, move: -.1 } },
+
   { id: 'focus', name: 'Focus', desc: '+30 maximum mana.', branch: 1, tier: 0, fx: { mana: 30 } },
   { id: 'flow', name: 'Flow', desc: 'Mana regenerates 40% faster.', branch: 1, tier: 1, fx: { manaRegen: .4 } },
-  { id: 'glass', name: 'Glass cannon', desc: '+40% damage, but 35% less maximum health.', branch: 1, tier: 2, keystone: true, fx: { dmg: .4, hpPct: -.35 } },
+  { id: 'efficient', name: 'Efficiency', desc: 'Spells cost 15% less mana.', branch: 1, tier: 2, fx: { manaCost: .15 } },
+  { id: 'overflow', name: 'Overflow', desc: 'Spells cast while your mana is nearly full deal 25% more damage.', branch: 1, tier: 3, fx: { overflow: .25 } },
+  { id: 'glass', name: 'Glass cannon', desc: '+40% damage, but 35% less maximum health.', branch: 1, tier: 4, keystone: true, fx: { dmg: .4, hpPct: -.35 } },
+
   { id: 'fleet', name: 'Fleet', desc: '+12% movement speed.', branch: 2, tier: 0, fx: { move: .12 } },
   { id: 'blink', name: 'Blink', desc: 'Press Space to dash a short distance, untouchable while you move.', branch: 2, tier: 1, fx: { dash: 1 } },
-  { id: 'tempo', name: 'Tempo', desc: 'Every fourth spell costs no mana and starts no cooldown.', branch: 2, tier: 2, keystone: true, fx: { tempo: 1 } },
+  { id: 'quick', name: 'Quick hands', desc: '+8% cooldown recovery on every spell.', branch: 2, tier: 2, fx: { cdr: .08 } },
+  { id: 'slip', name: 'Slipstream', desc: 'Blink recovers 40% faster.', branch: 2, tier: 3, fx: { dashCd: .4 } },
+  { id: 'tempo', name: 'Tempo', desc: 'Every fourth spell costs no mana and starts no cooldown.', branch: 2, tier: 4, keystone: true, fx: { tempo: 1 } },
+
   { id: 'evade', name: 'Evasion', desc: '12% chance to avoid a hit entirely.', branch: 3, tier: 0, fx: { dodge: .12 } },
   { id: 'resolve', name: 'Resolve', desc: '+20 maximum health and +20 maximum mana.', branch: 3, tier: 1, fx: { hp: 20, mana: 20 } },
-  { id: 'shield', name: 'Mana shield', desc: '35% of damage you take is paid from mana instead.', branch: 3, tier: 2, keystone: true, fx: { manaShield: .35 } },
+  { id: 'skin', name: 'Thick skin', desc: 'Take 10% less damage.', branch: 3, tier: 2, fx: { armor: .1 } },
+  { id: 'reflex', name: 'Reflex', desc: 'Dodging an enemy spell gives back 8 mana.', branch: 3, tier: 3, fx: { reflex: 8 } },
+  { id: 'shield', name: 'Mana shield', desc: '35% of damage you take is paid from mana instead.', branch: 3, tier: 4, keystone: true, fx: { manaShield: .35 } },
+
   { id: 'study', name: 'Quick study', desc: '+20% mastery from everything.', branch: 4, tier: 0, fx: { learn: .2 } },
   { id: 'watch', name: 'Watchful', desc: 'Dodging an enemy spell teaches 50% more.', branch: 4, tier: 1, fx: { dodgeLearn: .5 } },
-  { id: 'foresight', name: 'Foresight', desc: 'See two more levels ahead in every spell tree.', branch: 4, tier: 2, keystone: true, fx: { sight: 2 } },
+  { id: 'keen', name: 'Keen mind', desc: '+15% experience from everything.', branch: 4, tier: 2, fx: { xp: .15 } },
+  { id: 'scholar', name: 'Scholar', desc: 'See one more level ahead in every spell tree.', branch: 4, tier: 3, fx: { sight: 1 } },
+  { id: 'foresight', name: 'Foresight', desc: 'See two more levels ahead in every spell tree.', branch: 4, tier: 4, keystone: true, fx: { sight: 2 } },
 ];

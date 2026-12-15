@@ -94,17 +94,17 @@ export function updateEnemies(dt: number): void {
   for (const e of W.E) {
     tickStatus(e, dt, true);
     const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy) || 1;
-    if (!e.aggro && d < (e.tier === 'boss' ? 380 : 300) && P.hp > 0) e.aggro = true;
-    if (e.aggro && d > 900) e.aggro = false;
+    if (!e.aggro && d < (e.tier === 'boss' ? 460 : 360) && P.hp > 0) { e.aggro = true; for (const o of W.E) if (Math.hypot(o.x - e.x, o.y - e.y) < 180) o.aggro = true; }
+    if (e.aggro && d > 1300) e.aggro = false;
     const f = speedFactor(e, true);
     let mx = 0, my = 0;
     if (e.aggro && P.hp > 0) {
       const a = e.def.attacks[e.atkIdx % e.def.attacks.length];
-      const want = Math.min(a.range * .75, 260);
+      const want = Math.min(a.range * .6, 220);
       if (d > want) { mx = dx / d; my = dy / d; } else if (d < want * .5) { mx = -dx / d * .5; my = -dy / d * .5; }
       e.cd -= dt * (f > 0 ? 1 : 0);
       if (e.cd <= 0 && d < a.range + 20 && e.stun <= 0 && e.frozen <= 0) {
-        attack(e, a); e.cd = a.cd * (e.tier === 'boss' ? .9 : 1); e.atkIdx++;
+        attack(e, a); e.cd = a.cd * (e.tier === 'boss' ? .8 : .9) * (.85 + Math.random() * .3); e.atkIdx++;
       }
     } else {
       // Drift back home when not fighting.

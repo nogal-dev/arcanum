@@ -2,12 +2,13 @@ import { S, save, toasts } from './state';
 import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
+import { ZONES } from './data/world';
 import { setHandlers, openStart, openBook, openChar, openJournal, openTalk, closeMenu, menuOpen } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 
 function resume(): void { W.mode = 'play'; }
-setHandlers(resume, () => { resetPlayer(); enterZone('hub', 600, 420); W.mode = 'play'; });
+setHandlers(resume, () => { resetPlayer(); enterZone('hub', ...ZONES.hub.spawn!); W.mode = 'play'; });
 
 let last = performance.now(), saveT = 0;
 function loop(now: number): void {
@@ -36,14 +37,15 @@ addEventListener('blur', () => { for (const k in W.keys) W.keys[k] = false; W.mo
 
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
+  if (k === 'tab') e.preventDefault();
   if (W.mode === 'start') return;
   if (menuOpen()) {
-    if (k === 'escape') closeMenu();
+    if (k === 'escape' || k === 'tab') closeMenu();
     else if (k === 't') openBook(); else if (k === 'c') openChar(); else if (k === 'j') openJournal();
     return;
   }
   if (W.mode !== 'play') return;
-  if (k === 't') { openBook(); return; }
+  if (k === 't' || k === 'tab') { openBook(); return; }
   if (k === 'c') { openChar(); return; }
   if (k === 'j') { openJournal(); return; }
   if (k === 'e' && W.talkTo) { openTalk(W.talkTo); return; }

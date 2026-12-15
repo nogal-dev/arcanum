@@ -34,6 +34,13 @@ export function update(dt: number): void {
   const speed = 190 * (1 + charStat('move')) * (P.speedBuff > 0 ? 1.2 : 1) * speedFactor(P, false);
   P.x += (mx / ml * speed + P.kx) * dt; P.y += (my / ml * speed + P.ky) * dt;
   const decay = Math.exp(-7 * dt); P.kx *= decay; P.ky *= decay;
+  for (const [hx, hy, hw, hh] of z.houses || []) {
+    // Buildings block movement: push out along the shallowest side.
+    if (P.x > hx - P.r && P.x < hx + hw + P.r && P.y > hy - P.r && P.y < hy + hh + P.r) {
+      const opts = [[P.x - (hx - P.r), -1, 0], [hx + hw + P.r - P.x, 1, 0], [P.y - (hy - P.r), 0, -1], [hy + hh + P.r - P.y, 0, 1]].sort((a, b) => a[0] - b[0]);
+      const [d, ox, oy] = opts[0]; P.x += ox * d; P.y += oy * d;
+    }
+  }
   for (const [rx, ry, rr] of z.rocks) {
     const dx = P.x - rx, dy = P.y - ry, d = Math.hypot(dx, dy) || 1;
     if (d < rr + P.r) { P.x = rx + dx / d * (rr + P.r); P.y = ry + dy / d * (rr + P.r); }
@@ -42,7 +49,7 @@ export function update(dt: number): void {
 
   // dash
   P.dashCd = Math.max(0, P.dashCd - dt); P.iframes = Math.max(0, P.iframes - dt); P.speedBuff = Math.max(0, P.speedBuff - dt);
-  if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2; }
+  if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2 * (1 - charStat('dashCd')); }
 
   // regeneration
   P.mana = Math.min(P.maxMana, P.mana + (6 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);
@@ -76,6 +83,8 @@ export function update(dt: number): void {
   W.talkTo = '';
   for (const n of z.npcs) if (Math.hypot(P.x - n.x, P.y - n.y) < 60) W.talkTo = n.id;
 
+  W.secondWind = Math.max(0, W.secondWind - dt);
+  if (charStat('secondWind') > 0 && P.hp > 0 && P.hp < P.max * .3 && W.secondWind <= 0) { P.hp += P.max * .25; W.secondWind = 60; toast('Second wind!', '#7ee07e'); }
   if (P.hp <= 0) { W.mode = 'dead'; W.deadT = 2.2; }
 
   W.cam.x = Math.max(0, Math.min(z.w - VW, P.x - VW / 2));
@@ -87,6 +96,6 @@ export function update(dt: number): void {
 
 export function respawn(): void {
   resetPlayer();
-  enterZone('hub', 600, 420);
+  enterZone('hub', ...ZONES.hub.spawn!);
   toast('You wake up in Hollowmere. Nothing was lost.', '#cfc9ef');
 }

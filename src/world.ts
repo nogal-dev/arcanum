@@ -27,6 +27,7 @@ export const W = {
   deadT: 0, talkTo: '' as string,
   /** Seconds left in which hits carry an extra element (Convergence). */
   converge: 0,
+  secondWind: 0,
   bossDown: {} as Record<string, boolean>,
 };
 

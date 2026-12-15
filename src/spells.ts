@@ -24,6 +24,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
   const el = slot.el, form = slot.form;
   if (!unlocked(el) || !unlocked(form)) return;
   const mods = modsFor(el, form);
+  if (charStat('overflow') > 0 && P.mana >= P.maxMana * .9) mods.dmg += charStat('overflow');
   const free = charStat('tempo') > 0 && (W.counters.tempoCasts + 1) % 4 === 0;
   const cost = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana);
   if (!free && P.mana < cost) return;

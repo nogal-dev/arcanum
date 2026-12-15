@@ -32,7 +32,7 @@ export function wipe(): void { Object.assign(S, fresh()); save(); }
 
 // ---------- mastery levels ----------
 /** Mastery needed to go from level L to L+1. Forms train from every element, so their curve is flatter but longer. */
-const curve = (growth: number): number[] => { const c = [0]; for (let L = 0; L < 60; L++) c.push(c[L] + 10 * Math.pow(growth, L)); return c; };
+const curve = (growth: number): number[] => { const c = [0]; for (let L = 0; L < 60; L++) c.push(c[L] + 25 * Math.pow(growth, L)); return c; };
 const EL_CUM = curve(1.22), FORM_CUM = curve(1.15);
 const cumOf = (id: MId): number[] => isEl(id) ? EL_CUM : FORM_CUM;
 export function levelOf(id: MId): number {
@@ -143,12 +143,12 @@ export function charStat(k: CharStat): number {
   for (const n of CHAR_NODES) if (S.nodes.includes(n.id)) v += n.fx[k] || 0;
   return v;
 }
-export const charNeed = (L: number): number => Math.round(30 * Math.pow(1.35, L - 1));
+export const charNeed = (L: number): number => Math.round(60 * Math.pow(1.4, L - 1));
 export const pointsFree = (): number => (S.lvl - 1) - S.nodes.length;
 export const maxHp = (): number => Math.round((100 + 12 * (S.lvl - 1) + charStat('hp')) * (1 + charStat('hpPct')));
 export const maxMana = (): number => 60 + 4 * (S.lvl - 1) + charStat('mana');
 export function gainCharXp(n: number): void {
-  S.cxp += n;
+  S.cxp += Math.round(n * (1 + charStat('xp')));
   while (S.cxp >= charNeed(S.lvl)) {
     S.cxp -= charNeed(S.lvl); S.lvl++;
     toast(`Level ${S.lvl}. You have a point to spend in the character tree (C).`, '#ffd76a');
@@ -190,6 +190,7 @@ export function gain(id: MId, amount: number, spill = true): void {
 export function modsFor(el: El, form: Form): Mods {
   const m: Mods = { dmg: charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg'), area: 0, cdr: insightBonus('cdr') + (landmark('shape') ? .1 : 0), range: 0, speed: 0, crit: .05, mana: 0,
     statusDur: landmark('sense') ? .25 : 0, statusStr: 0, vsStatus: 0, combo: landmark('harmony') ? .3 : 0 };
+  m.mana -= charStat('manaCost'); m.cdr += charStat('cdr');
   for (const id of [el, form] as MId[]) for (const L of choiceLevels(id)) {
     options(id, L).forEach((o, i) => { if (optOn(id, L, i as 0 | 1)) m[o.stat] += o.v; });
   }
