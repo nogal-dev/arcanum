@@ -51,6 +51,9 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
     opts.push({ label: `Learn the ${FORMS[id].name.toLowerCase()} form`, fn: () => { setLevel(id, 3); S.lessons.push(id); toast(`Maren taught you ${FORMS[id].name}. Put it in a spell slot from the spellbook (T).`, '#b9a8ff'); save(); reopen(); } });
   };
   lesson('nova'); lesson('lance');
+  if (S.seals.length && !unlocked('channel') && !S.lessons.includes('channel')) opts.push({ label: 'Learn to channel', fn: () => {
+    setLevel('channel', 3); S.lessons.push('channel'); if (!S.seen.includes('channel')) S.seen.push('channel');
+    toast('Maren taught you Channel: hold the button and the spell keeps flowing while your mana lasts.', '#b9a8ff'); save(); reopen(); } });
   if (S.quests.q2?.state === 'done' && !S.lessons.includes('element')) {
     for (const el of BASE_ELS.filter(e => !unlocked(e))) opts.push({
       label: `Learn ${ELEMENTS[el].name}`, fn: () => { setLevel(el as El, 1); S.lessons.push('element'); toast(`Maren taught you ${ELEMENTS[el].name}.`, ELEMENTS[el].c); save(); reopen(); },

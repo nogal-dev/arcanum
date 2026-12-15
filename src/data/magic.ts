@@ -38,6 +38,12 @@ export const ELEMENTS: Record<El, ElementDef> = {
   lightning: { id: 'lightning', name: 'Lightning', c: '#ffe45c', kind: 'derived', parents: ['wind', 'fire'], ang: -135, status: 'Shocked', desc: 'Shocked enemies take 25% more damage.', miles: [
     [3, 'Spark', 'Lightning hits jump to a nearby enemy for 30%.'], [6, 'Charged', 'Shock lasts 50% longer.'], [10, 'Conduit', 'Shocked enemies take 50% more damage instead of 25%.'],
     [15, 'Thunderclap', 'Every fifth lightning hit calls a bolt down from the sky.'], [20, 'Storm', 'Shocked enemies near each other zap one another.']] },
+  steam: { id: 'steam', name: 'Steam', c: '#f2c9c0', kind: 'derived', parents: ['fire', 'water'], ang: 0, status: 'Scalded', desc: 'Scalding vapour. Scalded enemies take damage over time and deal 25% less damage.', miles: [
+    [3, 'Haze', 'Scalding lasts 50% longer.'], [6, 'Blister', 'Scalding deals 40% more damage over time.'], [10, 'Blind', 'A third of scalded enemies\' attacks fizzle.'],
+    [15, 'Cloudburst', 'Every sixth steam hit bursts into a scalding cloud around the target.'], [20, 'Whiteout', 'Steam hits scald every enemy near the target.']] },
+  sand: { id: 'sand', name: 'Sand', c: '#e0c48a', kind: 'derived', parents: ['earth', 'wind'], ang: 0, status: 'Scoured', desc: 'Abrasive sand. Scoured enemies take 10% more damage and are slowed by 15%.', miles: [
+    [3, 'Grit', 'Scouring lasts 50% longer.'], [6, 'Abrasion', 'Scoured enemies take damage over time.'], [10, 'Quicksand', 'Scoured enemies are slowed by 40% instead.'],
+    [15, 'Dust devil', 'Every eighth sand cast leaves a whirling dust devil.'], [20, 'Erosion', 'Every hit on a scoured enemy makes it take 5% more damage, up to 30%.']] },
 };
 export const ELS = Object.keys(ELEMENTS) as El[];
 export const BASE_ELS: El[] = ['fire', 'earth', 'water', 'wind'];
@@ -68,11 +74,25 @@ export const FORMS: Record<Form, FormDef> = {
     [14, 'Implode', 'Pulls enemies inward before it hits.', 'Shockwave', 'Nova stuns enemies for 0.4 seconds.', 'Nova pulls enemies in, then stuns them.'],
     [21, 'Ripple', 'Radius is 40% larger again.', 'Edge', 'Enemies near the edge of the nova take 50% more damage.', 'Radius is 40% larger, and the edge hits 50% harder.'],
     [30, 'Pulse', 'A weak nova pulses around you every 3 seconds on its own.', 'Supernova', 'Every fourth nova is twice as large and twice as strong.', 'Novas pulse on their own, and every fourth one is a supernova.']] },
+  channel: { id: 'channel', name: 'Channel', kind: 'base', ang: 0, desc: 'Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.', miles: [
+    [3, 'Steady', 'The stream reaches 20% further.'], [8, 'Intensify', 'The stream grows 10% stronger every second you hold it, up to 50%.'], [14, 'Split stream', 'The stream also strikes a second enemy near the first.'],
+    [21, 'Efficient', 'Channelled spells drain 30% less mana.'], [30, 'Torrent', 'Every 3 seconds held, the stream surges for 300%.']] },
+  orbit: { id: 'orbit', name: 'Orbit', kind: 'derived', parents: ['ball', 'channel'], ang: 0, desc: 'Hold to keep balls circling you; they strike every enemy they touch.', miles: [
+    [3, 'Satellite', 'One more ball circles you.'], [8, 'Wide orbit', 'Balls circle 30% further out.'], [14, 'Fling', 'Letting go hurls the circling balls outward.'],
+    [21, 'Swift orbit', 'Balls circle 40% faster.'], [30, 'Planetary', 'Circling balls are twice as large and hit twice as hard.']] },
+  beam: { id: 'beam', name: 'Beam', kind: 'derived', parents: ['lance', 'channel'], ang: 0, desc: 'Hold to fire a continuous ray toward your aim that pierces everything in its path.', miles: [
+    [3, 'Focus', 'The beam deals 20% more damage.'], [8, 'Long beam', 'The beam is 30% longer.'], [14, 'Prism', 'The beam splits in two at its end.'],
+    [21, 'Burn-in', 'Enemies kept in the beam take more damage the longer they stay, up to double.'], [30, 'Sunbeam', 'The beam is three times as wide.']] },
+  aura: { id: 'aura', name: 'Aura', kind: 'derived', parents: ['nova', 'channel'], ang: 0, desc: 'Hold to surround yourself with a field that pulses against every enemy inside.', miles: [
+    [3, 'Wider aura', 'The aura is 25% larger.'], [8, 'Fast pulse', 'The aura pulses 30% faster.'], [14, 'Repel', 'Each pulse pushes enemies out.'],
+    [21, 'Ward', 'You take 15% less damage while holding an aura.'], [30, 'Sanctum', 'Each pulse heals you for 1% of your health.']] },
   rune: { id: 'rune', name: 'Rune', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
     [3, 'Quick', 'Runes erupt 40% sooner.'], [8, 'Trap', 'Runes wait until an enemy steps on them.'], [14, 'Pair', 'Place two runes per cast.'],
     [21, 'Chain reaction', 'An eruption sets off nearby runes.'], [30, 'Sigil', 'Up to five runes wait as traps for as long as needed.']] },
 };
 export const FORM_IDS = Object.keys(FORMS) as Form[];
+/** Held forms run while you hold the button, draining mana each second instead of having a cooldown. */
+export const HELD: Form[] = ['channel', 'orbit', 'beam', 'aura'];
 
 export const isEl = (id: MId): id is El => id in ELEMENTS;
 export const def = (id: MId): ElementDef | FormDef => isEl(id) ? ELEMENTS[id] : FORMS[id as Form];
@@ -94,10 +114,11 @@ export function choiceLevels(id: MId): number[] {
 /** Using an element or form also teaches these, at SPILL of the rate. */
 export const SPILL = .25;
 export const NEIGH: Record<MId, MId[]> = {
-  ball: ['lance', 'nova', 'chain', 'rune'], lance: ['ball', 'nova', 'chain', 'wave'], nova: ['ball', 'lance', 'rune', 'wave'],
-  chain: ['ball', 'lance'], rune: ['ball', 'nova'], wave: ['lance', 'nova'],
-  fire: ['steel', 'lightning'], earth: ['steel', 'plant'], water: ['plant', 'frost'], wind: ['frost', 'lightning'],
-  steel: [], plant: [], frost: [], lightning: [],
+  ball: ['lance', 'nova', 'chain', 'rune', 'orbit'], lance: ['ball', 'nova', 'chain', 'wave', 'beam'], nova: ['ball', 'lance', 'rune', 'wave', 'aura'],
+  channel: ['orbit', 'beam', 'aura'],
+  chain: ['ball', 'lance'], rune: ['ball', 'nova'], wave: ['lance', 'nova'], orbit: ['ball', 'channel'], beam: ['lance', 'channel'], aura: ['nova', 'channel'],
+  fire: ['steel', 'lightning', 'steam'], earth: ['steel', 'plant', 'sand'], water: ['plant', 'frost', 'steam'], wind: ['frost', 'lightning', 'sand'],
+  steel: [], plant: [], frost: [], lightning: [], steam: [], sand: [],
 };
 /** Understanding needed before a base form can be cast; derived ones need both parents at this level. */
 export const FORM_FIRST = 3, DERIVED_NEED = 5;
@@ -126,7 +147,7 @@ export function options(id: MId, L: number): { v: number; stat: Stat; label: str
 
 // Combos between base elements. Where a pair has a derived element, the combo hints at it.
 export const COMBOS: ComboDef[] = [
-  { id: 'steam', name: 'Steam', a: 'fire', b: 'water', c: '#e4f3fb', desc: 'A scalding burst around the target.' },
+  { id: 'steam', name: 'Scald', a: 'fire', b: 'water', c: '#f2c9c0', desc: 'A scalding burst around the target.' },
   { id: 'forge', name: 'Forge', a: 'fire', b: 'earth', c: '#a9bccf', desc: 'Superheated shrapnel bursts out and sunders nearby enemies.' },
   { id: 'overload', name: 'Overload', a: 'fire', b: 'wind', c: '#ffe45c', desc: 'A crackling explosion that hurls enemies away.' },
   { id: 'entangle', name: 'Entangle', a: 'water', b: 'earth', c: '#6cc96a', desc: 'Roots the target and enemies near it.' },
@@ -134,7 +155,7 @@ export const COMBOS: ComboDef[] = [
   { id: 'sandstorm', name: 'Sandstorm', a: 'earth', b: 'wind', c: '#e0c48a', desc: 'Blinds nearby enemies so they stumble and stop attacking.' },
 ];
 /** Discovering a combo reveals the derived element it hints at. */
-export const COMBO_REVEALS: Record<string, El> = { forge: 'steel', overload: 'lightning', entangle: 'plant', freeze: 'frost' };
+export const COMBO_REVEALS: Record<string, El> = { steam: 'steam', forge: 'steel', overload: 'lightning', entangle: 'plant', freeze: 'frost', sandstorm: 'sand' };
 export const comboFor = (a: El, b: El): ComboDef | undefined =>
   COMBOS.find(c => (c.a === a && c.b === b) || (c.a === b && c.b === a));
 
@@ -142,4 +163,6 @@ export const comboFor = (a: El, b: El): ComboDef | undefined =>
 export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> = {
   ball: { dmg: 14, cd: .5, mana: 4 }, lance: { dmg: 26, cd: 1.6, mana: 8 }, nova: { dmg: 16, cd: 3.5, mana: 10 },
   chain: { dmg: 13, cd: 1.2, mana: 6 }, rune: { dmg: 34, cd: 4, mana: 12 }, wave: { dmg: 18, cd: 2.2, mana: 8 },
+  // Held forms: damage per tick, mana per second.
+  channel: { dmg: 5, cd: 0, mana: 10 }, orbit: { dmg: 9, cd: 0, mana: 8 }, beam: { dmg: 7, cd: 0, mana: 13 }, aura: { dmg: 7, cd: 0, mana: 11 },
 };

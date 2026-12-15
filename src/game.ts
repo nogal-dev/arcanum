@@ -1,7 +1,8 @@
 import { ZONES } from './data/world';
 import { S, save, maxHp, maxMana, charStat, toast, insightBonus } from './state';
 import { W, VW, VH, blankEnt } from './world';
-import { castSlot, updateSpells } from './spells';
+import { castSlot, updateSpells, holdSlot, release } from './spells';
+import { HELD } from './data/magic';
 import { updateEnemies, populate } from './enemies';
 import { speedFactor, tickStatus, tickWorldEffects } from './combat';
 
@@ -74,10 +75,12 @@ export function update(dt: number): void {
   for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt);
   if (!z.safe) {
     const [ax, ay] = aim();
-    if (W.mouse.l || k['1']) castSlot(0, ax, ay);
-    if (W.mouse.r || k['2']) castSlot(1, ax, ay);
-    if (k['3']) castSlot(2, ax, ay);
-    if (k['4']) castSlot(3, ax, ay);
+    const pressed = [W.mouse.l || !!k['1'], W.mouse.r || !!k['2'], !!k['3'], !!k['4']];
+    pressed.forEach((down, i) => {
+      const f = S.slots[i].form;
+      if (f && HELD.includes(f)) { if (down) holdSlot(i, dt, ax, ay); else release(i); }
+      else if (down) castSlot(i, ax, ay);
+    });
   }
 
   updateSpells(dt);

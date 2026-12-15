@@ -1,5 +1,5 @@
-export type El = 'fire' | 'earth' | 'wind' | 'water' | 'steel' | 'plant' | 'frost' | 'lightning';
-export type Form = 'ball' | 'lance' | 'nova' | 'chain' | 'rune' | 'wave';
+export type El = 'fire' | 'earth' | 'wind' | 'water' | 'steel' | 'plant' | 'frost' | 'lightning' | 'steam' | 'sand';
+export type Form = 'ball' | 'lance' | 'nova' | 'channel' | 'chain' | 'rune' | 'wave' | 'orbit' | 'beam' | 'aura';
 /** Anything that has a mastery track: an element or a form. */
 export type MId = El | Form;
 export type Team = 'player' | 'enemy';
@@ -15,7 +15,9 @@ export interface Ent {
   team: Team; x: number; y: number; r: number; hp: number; max: number; sp: number;
   /** Seconds left on each element's status. */
   st: Record<El, number>;
-  burnDps: number; burnStacks: number; rootDps: number;
+  burnDps: number; burnStacks: number; rootDps: number; steamDps: number; sandDps: number;
+  /** Extra damage taken from Erosion, 0 to 0.3. */
+  erode: number;
   stun: number; kx: number; ky: number;
   /** Times of recent staggers, for Petrify. */
   stagHits: number[];

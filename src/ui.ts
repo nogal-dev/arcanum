@@ -77,66 +77,48 @@ const ICON: Record<MId, string> = {
   lance: '<line x1="-9" y1="9" x2="7" y2="-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><polygon points="11,-11 2,-8 8,-2" fill="currentColor"/>',
   rune: '<polygon points="0,-10 8,0 0,10 -8,0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="2.2" fill="currentColor"/>',
   wave: '<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M-10,6 Q0,-12 10,6"/><path d="M-6,9 Q0,-2 6,9"/></g>',
+  steam: '<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M-5,9 C-9,4 -1,1 -5,-4 C-8,-8 -4,-10 -4,-10"/><path d="M4,9 C0,4 8,1 4,-4 C1,-8 5,-10 5,-10"/></g>',
+  sand: '<g fill="currentColor"><circle cx="-6" cy="4" r="2.2"/><circle cx="0" cy="-2" r="2.2"/><circle cx="6" cy="5" r="2.2"/><circle cx="-2" cy="8" r="1.6"/><circle cx="5" cy="-7" r="1.6"/><circle cx="-7" cy="-6" r="1.6"/></g>',
+  channel: '<path d="M-11,0 C-6,-6 -2,6 3,0 C6,-4 9,-2 11,0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+  orbit: '<circle r="7" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="7" r="3" fill="currentColor"/><circle cx="-5" cy="-5" r="2.4" fill="currentColor"/>',
+  beam: '<path d="M-11,7 L11,-7" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><circle cx="-10" cy="6" r="3" fill="currentColor"/>',
+  aura: '<circle r="10" fill="currentColor" fill-opacity=".3" stroke="currentColor" stroke-width="2"/><circle r="3" fill="currentColor"/>',
 };
 
-function radial(): string {
-  const ids: MId[] = (tree === 'el' ? ELS : FORM_IDS).filter(visible);
-  const [HUB, R0, STEP] = tree === 'el' ? [140, 215, 52] : [115, 185, 52];
-  let reach = HUB + 60;
-  const pt = (ang: number, r: number) => [Math.cos(ang * Math.PI / 180) * r, Math.sin(ang * Math.PI / 180) * r];
-  const pos: Record<string, number[]> = {};
-  for (const id of ids) pos[id] = pt(def(id).ang, HUB);
-  let lines = '', dots = '', nodes = '';
-  for (const id of ids) {
-    const d = def(id), c = color(id), open = unlocked(id), L = levelOf(id), miles = d.miles.map(m => m[0]);
-    const rOf = (lv: number) => {
-      const pts = [[0, HUB], ...miles.map((m, i) => [m, R0 + STEP * i])];
-      for (let i = 1; i < pts.length; i++) { const [a, ra] = pts[i - 1], [b, rb] = pts[i]; if (lv <= b) return ra + (rb - ra) * (lv - a) / (b - a); }
-      return R0 + STEP * 4;
-    };
-    const parents = d.kind === 'derived' ? (d as { parents: MId[] }).parents : tree === 'fo' && d.kind === 'base' ? ['ball'] : [null];
-    for (const p of parents) { const [px, py] = p ? pos[p] : [0, 0]; lines += `<line x1="${px}" y1="${py}" x2="${pos[id][0]}" y2="${pos[id][1]}" stroke="${open ? c : '#2a2750'}" stroke-opacity="${open ? .55 : 1}" stroke-width="${open ? 3 : 2}"/>`; }
-    // The spoke only reaches as far as you can see.
-    const far = seenUpTo(id), [ex, ey] = pt(d.ang, rOf(Math.min(far, baseMax(id))));
-    reach = Math.max(reach, rOf(Math.min(far, baseMax(id))) + 40);
-    lines += `<line x1="${pos[id][0]}" y1="${pos[id][1]}" x2="${ex}" y2="${ey}" stroke="#26224a" stroke-width="3"/>`;
-    if (far < baseMax(id)) { const [qx, qy] = pt(d.ang, rOf(far) + 22); lines += `<text x="${qx}" y="${qy + 4}" text-anchor="middle" class="mn" style="fill:#4a4578">?</text>`; }
-    if (open && L > 0) { const [fx, fy] = pt(d.ang, rOf(Math.min(L, baseMax(id)))); lines += `<line x1="${pos[id][0]}" y1="${pos[id][1]}" x2="${fx}" y2="${fy}" stroke="${c}" stroke-width="3.5"/>`; }
-    const a = d.ang * Math.PI / 180, px = -Math.sin(a), py = Math.cos(a);
-    for (const lv of choiceLevels(id)) {
-      if (lv > far) continue;
-      const [cx, cy] = pt(d.ang, rOf(lv));
-      ([0, 1] as const).forEach(i => {
-        const s = optState(id, lv, i), on = s === 'pick' || s === 'deep';
-        dots += `<circle cx="${cx + px * (i ? 6 : -6)}" cy="${cy + py * (i ? 6 : -6)}" r="3.5" fill="${on ? c : s === 'avail' ? '#ffd76a' : '#15132a'}" stroke="${s === 'locked' ? '#3a3666' : s === 'avail' ? '#ffd76a' : c}" stroke-width="1.3"/>`;
-      });
-    }
-    const cos = Math.cos(a), horiz = Math.abs(cos) > .9;
-    d.miles.forEach((m, i) => {
-      if (m[0] > far) return;
-      const [nx, ny] = pt(d.ang, R0 + STEP * i), on0 = mileState(id, m[0], 0), pair = m.length === 6;
-      const s1 = pair ? mileState(id, m[0], 1) : 'locked';
-      const active = ['pick', 'deep'].includes(on0) || ['pick', 'deep'].includes(s1), avail = on0 === 'avail';
-      const label = pair ? (merged(id, m[0]) ? `${m[1]} + ${m[3]}` : s1 === 'pick' ? m[3] : on0 === 'pick' ? m[1] : `${m[1]} / ${m[3]}`) : m[1];
-      const [lx, ly, anchor] = horiz ? [nx, i % 2 ? ny + 32 : ny - 22, 'middle'] : [nx + (cos >= -.01 ? 20 : -20), ny + 4, cos >= -.01 ? 'start' : 'end'];
-      nodes += `<g class="n" data-id="${id}"><circle cx="${nx}" cy="${ny}" r="13" fill="${active ? c : '#15132a'}" stroke="${avail ? '#ffd76a' : has(id, m[0]) ? c : '#3a3666'}" stroke-width="2"/>
-        <text x="${nx}" y="${ny + 4}" text-anchor="middle" class="mn" style="fill:${active ? '#17132e' : '#8f8cae'}">${m[0]}</text>
-        <text class="lbl${has(id, m[0]) ? ' on' : ''}" x="${lx}" y="${ly}" text-anchor="${anchor}">${label}</text></g>`;
+/** The two grids: base elements (or forms) on the diagonal, the fusion of each pair above it.
+ * Below the diagonal: for elements, the combo between the pair; for forms, room for imprints later. */
+const GRID_BASES: Record<'el' | 'fo', MId[]> = { el: ['fire', 'earth', 'water', 'wind'], fo: ['ball', 'lance', 'nova', 'channel'] };
+function fusionOf(a: MId, b: MId): MId | undefined {
+  return ([...ELS, ...FORM_IDS] as MId[]).find(id => { const d = def(id) as { parents?: MId[] }; return !!d.parents && d.parents.includes(a) && d.parents.includes(b); });
+}
+function cell(id: MId): string {
+  const c = color(id), open = unlocked(id), seen = visible(id), L = levelOf(id), pend = pending(id), learned = S.xp[id] > 0;
+  if (!seen) return `<div class="gc hidden"><span class="q">?</span><b>Unknown</b><small>Not yet seen</small></div>`;
+  const state = open ? `Mastery ${L}` : learned ? `Learning · ${L}` : 'Unknown';
+  return `<button class="gc${open ? ' open' : ''}${sel === id ? ' sel' : ''}" data-id="${id}" style="--c:${c}">
+    ${pend ? `<span class="pend">${pend}</span>` : ''}
+    <svg viewBox="-12 -12 24 24" aria-hidden="true" style="color:${open ? '#17132e' : c}" class="${open ? 'filled' : ''}">${ICON[id]}</svg>
+    <b>${def(id).name}</b><small>${state}</small>
+    <span class="pb"><i style="width:${Math.round(progressOf(id) * 100)}%"></i></span></button>`;
+}
+function grid(): string {
+  const bases = GRID_BASES[tree === 'fo' ? 'fo' : 'el'];
+  let h = '<div class="gh"></div>' + bases.map(b => `<div class="gh" style="color:${color(b)}">${def(b).name}</div>`).join('');
+  bases.forEach((r, i) => {
+    h += `<div class="gh row" style="color:${color(r)}">${def(r).name}</div>`;
+    bases.forEach((c, j) => {
+      if (i === j) { h += cell(r); return; }
+      if (i < j) { const f = fusionOf(r, c); h += f ? cell(f) : '<div class="gc hidden"><span class="q">?</span></div>'; return; }
+      if (tree === 'el') {
+        const cb = COMBOS.find(x => (x.a === r && x.b === c) || (x.a === c && x.b === r));
+        h += cb && S.found[cb.id] ? `<div class="gc combo" style="--c:${cb.c}"><b>${cb.name}</b><small>Combo</small><span class="cd">${cb.desc}</span></div>` : '<div class="gc combo dim"><b>Combo</b><small>Undiscovered</small></div>';
+      } else h += '<div class="gc combo dim"><b>Imprint</b><small>Later</small></div>';
     });
-  }
-  for (const id of ids) {
-    const [hx, hy] = pos[id], open = unlocked(id), learned = S.xp[id] > 0, c = color(id), pend = pending(id);
-    nodes += `<g class="n hub" data-id="${id}" tabindex="0" role="button" aria-label="${def(id).name}">
-      ${sel === id ? `<circle cx="${hx}" cy="${hy}" r="34" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}
-      <circle cx="${hx}" cy="${hy}" r="26" fill="${open ? c : '#15132a'}" stroke="${open || learned ? c : '#3a3666'}" stroke-width="2.5" ${!open && learned ? 'stroke-dasharray="5 4"' : ''}/>
-      <g transform="translate(${hx},${hy}) scale(1.15)" style="color:${open ? '#17132e' : learned ? c : '#5b5689'}">${ICON[id]}</g>
-      ${pend ? `<circle cx="${hx + 20}" cy="${hy - 20}" r="10" fill="#ffd76a"/><text x="${hx + 20}" y="${hy - 16}" text-anchor="middle" class="mn" style="fill:#17132e;font-weight:700">${pend}</text>` : ''}</g>
-      <text class="hl${open ? '' : ' off'}" x="${hx}" y="${hy - 36}">${def(id).name}</text>
-      <text class="lvt" x="${hx}" y="${hy + 43}">${open ? `Mastery ${levelOf(id)}` : learned ? 'Learning' : 'Unknown'}</text>`;
-  }
-  // The view grows with what you can see, so an early tree is not lost in empty space.
-  const vb = Math.max(260, reach + 120);
-  return `<svg class="tree" viewBox="${-vb} ${-vb} ${vb * 2} ${vb * 2}">${lines}<circle r="44" fill="#1d1940" stroke="#3a3666" stroke-width="2"/><text class="ctr" y="5">${tree === 'el' ? 'Elements' : 'Forms'}</text>${dots}${nodes}</svg>`;
+  });
+  const note = tree === 'el'
+    ? 'Base elements sit on the diagonal. Above it: the element made from each pair. Below it: the combo between them.'
+    : 'Base forms sit on the diagonal. Above it: the form made from each pair. Below it: room for form imprints, coming later.';
+  return `<p class="mut gnote">${note} Fusions stay hidden until you have seen them, and open once both parents reach ${DERIVED_NEED} and you understand the fusion itself.</p><div class="grid4">${h}</div>`;
 }
 const has = (id: MId, L: number) => unlocked(id) && levelOf(id) >= L;
 
@@ -198,7 +180,7 @@ function bookView(): string {
   return `<div class="book"><div class="bl">${slotEditor()}
     <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button>
       <button data-tree="in" aria-pressed="${tree === 'in'}">Arcane insight ${insightLevel()}</button></div>
-    ${tree === 'in' ? insightView() : radial()}</div><aside>${detail()}</aside></div>`;
+    ${tree === 'in' ? insightView() : grid()}</div><aside>${detail()}</aside></div>`;
 }
 
 // ---------- character ----------

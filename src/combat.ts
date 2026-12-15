@@ -5,7 +5,7 @@ import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 import { SEALS } from './data/world';
 
-const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5 };
+const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5, steam: 3, sand: 3 };
 
 /** Optional extra for a hit: skip procs to avoid chains of procs triggering each other. */
 export interface HitOpts { noProc?: boolean; form?: Form }
@@ -18,6 +18,7 @@ function takenMult(t: Ent, byPlayer: boolean): number {
   if (byPlayer && t.st.water > 0 && M('water', 'Conductive')) m *= 1.15;
   if (byPlayer && t.st.earth > 0 && M('earth', 'Mountain')) m *= 1.25;
   if (byPlayer && t.st.earth > 0 && S.seals.includes('stone')) m *= 1.15;
+  if (t.st.sand > 0) m *= 1.1 + (byPlayer ? t.erode : 0);
   return m;
 }
 
@@ -29,7 +30,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
     const P = W.P;
     if (P.iframes > 0) return 0;
     if (Math.random() < charStat('dodge')) { txt(P.x, P.y - 18, 'Evaded', '#cfe'); return 0; }
-    v *= 1 - charStat('armor') - (S.seals.includes('stone') ? .1 : 0);
+    v *= 1 - charStat('armor') - (S.seals.includes('stone') ? .1 : 0) - (W.aura.r > 0 && M('aura', 'Ward') ? .15 : 0);
     const ms = charStat('manaShield');
     if (ms > 0) { const fromMana = Math.min(P.mana, v * ms); P.mana -= fromMana; v -= fromMana; }
   }
@@ -47,6 +48,7 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
   if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
+  if (e.st.sand > 0) f *= 1 - (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15);
   return f;
 }
 
@@ -84,6 +86,12 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     }
   } else if (el === 'lightning') {
     if (pm('lightning', 'Charged')) dur *= 1.5;
+  } else if (el === 'steam') {
+    if (pm('steam', 'Haze')) dur *= 1.5;
+    t.steamDps = Math.max(t.st.steam > 0 ? t.steamDps : 0, hitDmg * .25 * str * (pm('steam', 'Blister') ? 1.4 : 1));
+  } else if (el === 'sand') {
+    if (pm('sand', 'Grit')) dur *= 1.5;
+    t.sandDps = pm('sand', 'Abrasion') ? Math.max(t.st.sand > 0 ? t.sandDps : 0, hitDmg * .2 * str) : 0;
   } else if (el === 'plant') {
     if (pm('plant', 'Overgrowth')) dur *= 1.5;
     t.rootDps = pm('plant', 'Thorns') ? hitDmg * .3 * str : 0;
@@ -171,6 +179,12 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     for (const o of enemiesNear(e.x, e.y, 85)) hitEnemy(o, base * .5, 'water', mods, { noProc: true });
   }
   if (el === 'wind' && M('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
+  if (el === 'steam' && M('steam', 'Whiteout')) for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) applyStatus(o, 'steam', done * .5, mods, true, W.P.x, W.P.y);
+  if (el === 'steam' && M('steam', 'Cloudburst') && ++W.counters.steamHits % 6 === 0) {
+    ring(e.x, e.y, 90, ELEMENTS.steam.c, .5);
+    for (const o of enemiesNear(e.x, e.y, 90)) { deal(o, base * .8 * (1 + mods.dmg), ELEMENTS.steam.c, true); o.st.steam = Math.max(o.st.steam, 3); o.steamDps = Math.max(o.steamDps, e.steamDps); }
+  }
+  if (e.st.sand > 0 && M('sand', 'Erosion')) e.erode = Math.min(.3, e.erode + .05);
   if (e.st.plant > 0 && M('plant', 'Sap')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .01);
 }
 
@@ -249,6 +263,8 @@ export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): voi
   const burning = t.st.fire > 0;
   if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) * (byPlayerMilestones && M('fire', 'Flashpoint') ? 1.5 : 1) : 1);
   if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;
+  if (t.st.steam > 0) t.hp -= t.steamDps * dt;
+  if (t.st.sand > 0) t.hp -= t.sandDps * dt; else t.erode = 0;
   if (t.frozen > 0 && byPlayerMilestones && M('frost', 'Frostbite')) t.hp -= Math.max(4, t.max * .03) * dt;
   for (const k in t.st) { const el = k as El; t.st[el] = Math.max(0, t.st[el] - dt); }
   if (burning && t.st.fire <= 0 && t.team === 'enemy' && t.hp > 0 && byPlayerMilestones && M('fire', 'Embers')) {

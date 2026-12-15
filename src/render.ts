@@ -1,5 +1,5 @@
 import type { Form } from './types';
-import { ELEMENTS, FORM_BASE } from './data/magic';
+import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
 import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked } from './state';
 import { W, VW, VH } from './world';
@@ -21,6 +21,10 @@ function glyph(form: Form, x: number, y: number, s: number, c: string): void {
   else if (form === 'lance') { ctx.moveTo(x - s * .6, y + s * .6); ctx.lineTo(x + s * .6, y - s * .6); ctx.stroke(); }
   else if (form === 'chain') { ctx.moveTo(x - s * .7, y + s * .4); ctx.lineTo(x - s * .25, y - s * .4); ctx.lineTo(x + s * .25, y + s * .4); ctx.lineTo(x + s * .7, y - s * .4); ctx.stroke(); }
   else if (form === 'rune') { ctx.moveTo(x, y - s * .6); ctx.lineTo(x + s * .5, y); ctx.lineTo(x, y + s * .6); ctx.lineTo(x - s * .5, y); ctx.closePath(); ctx.stroke(); }
+  else if (form === 'channel') { ctx.moveTo(x - s * .7, y); ctx.lineTo(x + s * .7, y); ctx.lineWidth = 4; ctx.stroke(); }
+  else if (form === 'beam') { ctx.moveTo(x - s * .7, y + s * .3); ctx.lineTo(x + s * .7, y - s * .3); ctx.lineWidth = 5; ctx.stroke(); }
+  else if (form === 'orbit') { circle(x, y, s * .55); ctx.stroke(); ctx.beginPath(); circle(x + s * .55, y, s * .2); ctx.fill(); }
+  else if (form === 'aura') { ctx.globalAlpha = .4; circle(x, y, s * .7); ctx.fill(); ctx.globalAlpha = 1; circle(x, y, s * .7); ctx.stroke(); }
   else { ctx.arc(x, y + s * .5, s * .7, Math.PI * 1.2, Math.PI * 1.8); ctx.stroke(); }
 }
 
@@ -150,6 +154,8 @@ export function draw(): void {
     ctx.globalAlpha = 1;
   }
 
+  if (W.aura.r > 0) { const c = ELEMENTS[W.aura.el].c; ctx.globalAlpha = .12 + .05 * Math.sin(W.time * 8); ctx.fillStyle = c; circle(P.x, P.y, W.aura.r); ctx.fill(); ctx.globalAlpha = .6; ctx.strokeStyle = c; ctx.lineWidth = 2; circle(P.x, P.y, W.aura.r); ctx.stroke(); ctx.globalAlpha = 1; }
+  for (const o of W.orbs) { const c = ELEMENTS[o.el].c; ctx.globalAlpha = .3; ctx.fillStyle = c; circle(o.x, o.y, o.r + 5); ctx.fill(); ctx.globalAlpha = 1; circle(o.x, o.y, o.r); ctx.fill(); }
   // the player
   ctx.fillStyle = '#0006'; circle(P.x + 3, P.y + 4, P.r); ctx.fill();
   ctx.globalAlpha = P.iframes > 0 ? .5 : 1;
@@ -204,7 +210,7 @@ function hud(): void {
       const c = ELEMENTS[s.el!].c, cd = W.cds[i] / cooldownOf(s.el!, s.form!);
       glyph(s.form!, x + 16, y0 + 25, 12, c);
       ctx.fillStyle = '#fff'; ctx.font = '13px Georgia'; ctx.fillText(spellName(s.el!, s.form!), x + 30, y0 + 29);
-      ctx.fillStyle = '#ffffff99'; ctx.font = '10px Georgia'; ctx.textAlign = 'right'; ctx.fillText(`${Math.round(FORM_BASE[s.form!].mana)} mana`, x + sw - 6, y0 + 12);
+      ctx.fillStyle = '#ffffff99'; ctx.font = '10px Georgia'; ctx.textAlign = 'right'; ctx.fillText(HELD.includes(s.form!) ? `hold · ${FORM_BASE[s.form!].mana} mana/s` : `${Math.round(FORM_BASE[s.form!].mana)} mana`, x + sw - 6, y0 + 12);
       ctx.fillStyle = c; ctx.globalAlpha = cd > 0 ? .4 : 1; ctx.fillRect(x, y0 + 33, sw * (1 - cd), 3); ctx.globalAlpha = 1;
     } else { ctx.fillStyle = '#5b5689'; ctx.font = '12px Georgia'; ctx.fillText('Empty, set in T', x + 30, y0 + 28); }
   });

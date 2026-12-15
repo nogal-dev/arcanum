@@ -1,8 +1,8 @@
 import type { Enemy, Attack } from './types';
 import { ELEMENTS } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
-import { S } from './state';
-import { W, blankEnt, ring, onSegment } from './world';
+import { S, M } from './state';
+import { W, blankEnt, ring, onSegment, txt } from './world';
 import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal } from './combat';
 
 export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
@@ -33,7 +33,8 @@ export function populate(zoneId: string): void {
 
 // ---------- enemy attacks: each warns before it lands, so it can be dodged ----------
 function attack(e: Enemy, a: Attack): void {
-  const P = W.P, dmg = e.dmg * (e.tier === 'boss' ? 1 : 1);
+  const P = W.P, dmg = e.dmg * (e.st.steam > 0 ? .75 : 1);
+  if (e.st.steam > 0 && M('steam', 'Blind') && Math.random() < 1 / 3) { txt(e.x, e.y - e.r - 10, 'Fizzle', ELEMENTS.steam.c); return; }
   const ang = Math.atan2(P.y - e.y, P.x - e.x), ca = Math.cos(ang), sa = Math.sin(ang);
   switch (a.form) {
     case 'ball': {
@@ -55,6 +56,15 @@ function attack(e: Enemy, a: Attack): void {
       break;
     case 'rune':
       W.RU.push({ team: 'enemy', x: P.x, y: P.y, t: 1.1, trap: false, life: 0, el: a.el, dmg: dmg * 1.6, r: 62, mods: null });
+      break;
+    case 'beam': {
+      // A long ray that warns, then burns along its line.
+      const len = a.range + 80;
+      W.TE.push({ kind: 'line', x: e.x, y: e.y, x2: e.x + ca * len, y2: e.y + sa * len, r: 0, w: 12, t: .9, total: .9, el: a.el, form: 'beam', dmg: dmg * 1.6 });
+      break;
+    }
+    case 'aura':
+      W.TE.push({ kind: 'ring', x: e.x, y: e.y, x2: 0, y2: 0, r: a.range, w: 0, t: 1, total: 1, el: a.el, form: 'aura', dmg: dmg * 1.5 });
       break;
     case 'wave':
       W.WV.push({ team: 'enemy', x: e.x, y: e.y, dx: ca, dy: sa, dist: 0, max: a.range + 60, w: 50, el: a.el, dmg: dmg * 1.2, hit: [], mods: null, grow: false, push: false, crash: false, near: 9e9 });

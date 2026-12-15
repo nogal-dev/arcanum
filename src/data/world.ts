@@ -12,7 +12,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
   lurker: { id: 'lurker', name: 'Bog lurker', c: '#4d7a46', r: 15, sp: 40, hp: 75, dmg: 13, xp: 8, attacks: [{ el: 'plant', form: 'rune', cd: 3.4, range: 340 }] },
   archer: { id: 'archer', name: 'Frost archer', c: '#6fb3d6', r: 11, sp: 62, hp: 40, dmg: 13, xp: 8, attacks: [{ el: 'frost', form: 'lance', cd: 2.6, range: 360 }] },
   witch: { id: 'witch', name: 'Rime Witch', c: '#7fc8e8', r: 24, sp: 55, hp: 900, dmg: 18, xp: 160, attacks: [
-    { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'water', form: 'wave', cd: 3.2, range: 320 }, { el: 'frost', form: 'rune', cd: 3, range: 400 }, { el: 'wind', form: 'nova', cd: 4.5, range: 150 }] },
+    { el: 'frost', form: 'lance', cd: 2.2, range: 380 }, { el: 'water', form: 'wave', cd: 3.2, range: 320 }, { el: 'frost', form: 'rune', cd: 3, range: 400 }, { el: 'frost', form: 'aura', cd: 6, range: 170 }, { el: 'wind', form: 'nova', cd: 4.5, range: 150 }] },
 
   shaman: { id: 'shaman', name: 'Storm shaman', c: '#c9b13a', r: 12, sp: 62, hp: 50, dmg: 14, xp: 9, attacks: [{ el: 'lightning', form: 'chain', cd: 2.4, range: 280 }] },
   hawk: { id: 'hawk', name: 'Gale hawk', c: '#cfd8dc', r: 10, sp: 120, hp: 40, dmg: 11, xp: 8, attacks: [{ el: 'wind', form: 'lance', cd: 2, range: 300 }] },
@@ -27,7 +27,7 @@ export const ENEMIES: Record<string, EnemyDef> = {
     { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'nova', cd: 3.6, range: 150 }] },
   tempest: { id: 'tempest', name: 'Tempest Lord', c: '#e6d25a', r: 28, sp: 60, hp: 1500, dmg: 22, xp: 320, attacks: [
     { el: 'lightning', form: 'chain', cd: 2, range: 320 }, { el: 'wind', form: 'wave', cd: 3, range: 340 }, { el: 'fire', form: 'ball', cd: 1.4, range: 380 },
-    { el: 'lightning', form: 'nova', cd: 4.5, range: 160 }, { el: 'steel', form: 'lance', cd: 3.5, range: 380 }] },
+    { el: 'lightning', form: 'nova', cd: 4.5, range: 160 }, { el: 'lightning', form: 'beam', cd: 5, range: 420 }, { el: 'steel', form: 'lance', cd: 3.5, range: 380 }] },
 };
 
 export interface SpawnDef { x: number; y: number; n: number; types: string[] }

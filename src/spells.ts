@@ -1,5 +1,5 @@
 import type { El, Form, Mods, Proj, Enemy, Ent } from './types';
-import { ELEMENTS, FORM_BASE, color } from './data/magic';
+import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment } from './world';
 import { hitEnemy, hitPlayer, dodged } from './combat';
@@ -22,7 +22,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
   const slot = S.slots[i], P = W.P;
   if (!slot || !slot.el || !slot.form || W.cds[i] > 0 || P.stun > 0 || P.frozen > 0) return;
   const el = slot.el, form = slot.form;
-  if (!unlocked(el) || !unlocked(form)) return;
+  if (!unlocked(el) || !unlocked(form) || HELD.includes(form)) return;
   const mods = modsFor(el, form);
   if (charStat('overflow') > 0 && P.mana >= P.maxMana * .9) mods.dmg += charStat('overflow');
   const free = charStat('tempo') > 0 && (W.counters.tempoCasts + 1) % 4 === 0;
@@ -34,6 +34,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
   gain(el, 1); gain(form, 1);
   if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
+  if (el === 'sand' && M('sand', 'Dust devil') && ++W.counters.sandCasts % 8 === 0) W.SU.push({ kind: 'tornado', x: tx, y: ty, t: 4, el: 'sand', dmg: FORM_BASE[form].dmg * .35 * (1 + mods.dmg), cd: 0 });
   if (el === 'wind') {
     if (M('wind', 'Gale')) mods.speed += .25;
     if (M('wind', 'Tailwind')) P.speedBuff = 2;
@@ -46,11 +47,11 @@ export function castSlot(i: number, tx: number, ty: number): void {
     }
   }
   const base = FORM_BASE[form].dmg;
-  CAST[form](el, base, mods, tx, ty);
+  CAST[form]!(el, base, mods, tx, ty);
 }
 
 type Caster = (el: El, base: number, mods: Mods, tx: number, ty: number) => void;
-const CAST: Record<Form, Caster> = {
+const CAST: Partial<Record<Form, Caster>> = {
   ball(el, base, mods, tx, ty) {
     const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x);
     const speed = 430 * (1 + mods.speed) * (M('ball', 'Swift') ? 1.3 : 1);
@@ -156,6 +157,99 @@ const CAST: Record<Form, Caster> = {
   },
 };
 
+// ---------- held spells: Channel, Orbit, Beam, Aura ----------
+/** Called every frame while the button of slot i is held. */
+export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
+  const slot = S.slots[i], P = W.P, ch = W.chan[i];
+  if (!slot?.el || !slot.form || !HELD.includes(slot.form) || P.stun > 0 || P.frozen > 0) { ch.on = false; return; }
+  const el = slot.el, form = slot.form;
+  if (!unlocked(el) || !unlocked(form)) { ch.on = false; return; }
+  const mods = modsFor(el, form);
+  const drain = FORM_BASE[form].mana * Math.max(.2, 1 + mods.mana) * (M('channel', 'Efficient') ? .7 : 1) * dt;
+  if (P.mana < drain) { release(i); return; }
+  P.mana -= drain;
+  if (!ch.on) { ch.on = true; ch.held = 0; ch.t = 0; }
+  ch.held += dt; ch.t -= dt;
+  gain(el, .8 * dt); gain(form, .8 * dt);
+  const base = FORM_BASE[form].dmg, c = ELEMENTS[el].c, a = Math.atan2(ty - P.y, tx - P.x), ca = Math.cos(a), sa = Math.sin(a);
+  if (form === 'channel') {
+    const range = 220 * (1 + mods.range) * (M('channel', 'Steady') ? 1.2 : 1);
+    const hits = W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, P.x, P.y, P.x + ca * range, P.y + sa * range, 14 + e.r) >= 0)
+      .sort((p, q) => Math.hypot(p.x - P.x, p.y - P.y) - Math.hypot(q.x - P.x, q.y - P.y));
+    const t = hits[0], ex = t ? t.x : P.x + ca * range, ey = t ? t.y : P.y + sa * range;
+    line(P.x, P.y, ex, ey, c, 4 + Math.random() * 3, .06);
+    if (t && ch.t <= 0) {
+      ch.t = .15 / (1 + mods.cdr);
+      const k = 1 + (M('channel', 'Intensify') ? Math.min(.5, ch.held * .1) : 0);
+      hitEnemy(t, base * k, el, mods, { form: 'channel', noProc: Math.random() > .3 });
+      if (M('channel', 'Split stream')) { const o = nearestEnemy(t.x, t.y, 100, [t]); if (o) { line(t.x, t.y, o.x, o.y, c, 3, .08); hitEnemy(o, base * k * .5, el, mods, { form: 'channel', noProc: true }); } }
+      if (M('channel', 'Torrent') && Math.floor(ch.held / 3) > Math.floor((ch.held - .15) / 3)) { ring(t.x, t.y, 40, c, .3); hitEnemy(t, base * 3, el, mods, { form: 'channel' }); }
+    }
+  } else if (form === 'beam') {
+    const len = 380 * (1 + mods.range) * (M('beam', 'Long beam') ? 1.3 : 1), hw = 10 * (1 + mods.area) * (M('beam', 'Sunbeam') ? 3 : 1);
+    const x2 = P.x + ca * len, y2 = P.y + sa * len;
+    line(P.x, P.y, x2, y2, c, hw * 1.6, .06);
+    const ends: [number, number, number, number][] = [[P.x, P.y, x2, y2]];
+    if (M('beam', 'Prism')) for (const da of [-.45, .45]) { const ex = x2 + Math.cos(a + da) * 160, ey = y2 + Math.sin(a + da) * 160; line(x2, y2, ex, ey, c, hw, .06); ends.push([x2, y2, ex, ey]); }
+    if (ch.t <= 0) {
+      ch.t = .2 / (1 + mods.cdr);
+      const hit = new Set<Ent>();
+      ends.forEach(([x, y, xx, yy], j) => {
+        for (const e of W.E) if (e.hp > 0 && !hit.has(e) && onSegment(e.x, e.y, x, y, xx, yy, hw + e.r) >= 0) {
+          hit.add(e);
+          const n = (W.beamHits.get(e) || 0) + 1; W.beamHits.set(e, n);
+          const burn = M('beam', 'Burn-in') ? Math.min(2, 1 + n * .08) : 1;
+          hitEnemy(e, base * (M('beam', 'Focus') ? 1.2 : 1) * burn * (j ? .5 : 1), el, mods, { form: 'beam', noProc: Math.random() > .3 });
+        }
+      });
+      for (const e of [...W.beamHits.keys()]) if (!hit.has(e)) W.beamHits.delete(e);
+    }
+  } else if (form === 'orbit') {
+    const n = 3 + (M('orbit', 'Satellite') ? 1 : 0), R = 62 * (M('orbit', 'Wide orbit') ? 1.3 : 1), big = M('orbit', 'Planetary') ? 2 : 1;
+    ch.ang += dt * 3 * (M('orbit', 'Swift orbit') ? 1.4 : 1) * (1 + mods.speed);
+    W.orbs = [];
+    for (let k = 0; k < n; k++) {
+      const oa = ch.ang + k * Math.PI * 2 / n, ox = P.x + Math.cos(oa) * R, oy = P.y + Math.sin(oa) * R, r = 8 * big * (1 + mods.area * .5);
+      W.orbs.push({ x: ox, y: oy, r, el });
+      for (const e of W.E) {
+        if (e.hp <= 0 || Math.hypot(e.x - ox, e.y - oy) > e.r + r) continue;
+        const last = W.orbitHit.get(e) || -9;
+        if (W.time - last < .4) continue;
+        W.orbitHit.set(e, W.time);
+        hitEnemy(e, base * big, el, mods, { form: 'orbit' });
+      }
+    }
+  } else {
+    const R = 100 * (1 + mods.area) * (M('aura', 'Wider aura') ? 1.25 : 1);
+    W.aura = { r: R, el };
+    if (ch.t <= 0) {
+      ch.t = .5 * (M('aura', 'Fast pulse') ? .7 : 1) / (1 + mods.cdr);
+      ring(P.x, P.y, R, c, .3);
+      for (const e of enemiesNear(P.x, P.y, R)) {
+        hitEnemy(e, base, el, mods, { form: 'aura', noProc: Math.random() > .3 });
+        if (M('aura', 'Repel')) { const d = Math.hypot(e.x - P.x, e.y - P.y) || 1; e.kx += (e.x - P.x) / d * 180; e.ky += (e.y - P.y) / d * 180; }
+      }
+      if (M('aura', 'Sanctum')) P.hp = Math.min(P.max, P.hp + P.max * .01);
+    }
+  }
+}
+/** Letting go of a held spell. Orbit with Fling hurls its balls outward. */
+export function release(i: number): void {
+  const ch = W.chan[i], slot = S.slots[i];
+  if (!ch.on) return;
+  ch.on = false;
+  if (slot?.form === 'orbit') {
+    if (slot.el && M('orbit', 'Fling')) for (const o of W.orbs) {
+      const a = Math.atan2(o.y - W.P.y, o.x - W.P.x);
+      W.PR.push({ team: 'player', x: o.x, y: o.y, vx: Math.cos(a) * 480, vy: Math.sin(a) * 480, life: .8, el: o.el, form: 'orbit', dmg: FORM_BASE.orbit.dmg * 2, r: o.r, mods: modsFor(slot.el, 'orbit'),
+        pierce: 1, hit: [], child: true, bounce: 0, homing: false, near: 9e9, fall: 1, scatter: -1, splitImpact: false, sr: 20 });
+    }
+    W.orbs = [];
+  }
+  if (slot?.form === 'aura') W.aura = { r: 0, el: 'fire' };
+  if (slot?.form === 'beam') W.beamHits.clear();
+}
+
 function nova(el: El, base: number, mods: Mods, k: number, size = 1): void {
   const P = W.P, R = 110 * size * (1 + mods.area) * (M('nova', 'Wide') ? 1.25 : 1) * (M('nova', 'Ripple') ? 1.4 : 1);
   if (M('nova', 'Implode')) for (const e of enemiesNear(P.x, P.y, R * 1.4)) { e.kx += (P.x - e.x) * 3; e.ky += (P.y - e.y) * 3; }
@@ -207,7 +301,7 @@ export function updateSpells(dt: number): void {
     if (!t) continue;
     const mods = p.mods || ZERO;
     ring(p.x, p.y, p.sr, ELEMENTS[p.el].c, .22);
-    hitEnemy(t, p.dmg, p.el, mods, { form: 'ball', noProc: p.child && p.mods === null });
+    hitEnemy(t, p.dmg, p.el, mods, { form: p.form, noProc: p.child && p.mods === null });
     for (const o of enemiesNear(p.x, p.y, p.sr)) if (o !== t) hitEnemy(o, p.dmg * .35, p.el, mods, { noProc: true });
     p.hit.push(t);
     if (p.splitImpact && !p.child) {
