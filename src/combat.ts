@@ -253,9 +253,13 @@ function learnByFacing(id: El | Form, amount: number): void {
   if (def(id).kind === 'derived' && !unlocked(id) && levelOf(id) >= FACING_CAP) return;
   gain(id, amount);
 }
+let dashDodgeAt = -1;
 export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: number; y: number }): void {
   const P = W.P;
-  if (P.hp <= 0 || P.iframes > 0) return;
+  if (P.hp <= 0) return;
+  // Dashing through enemy magic counts as dodging it.
+  // (At most once per 0.2 s, so an aura or beam ticking on you during a dash does not count many times.)
+  if (P.iframes > 0) { if (W.time - dashDodgeAt > .2) { dashDodgeAt = W.time; dodged(el, form); } return; }
   // Elements work the same on you, but softer, since a dungeon of one element throws it at you from every side:
   // enemy earth hits 15% harder, and enemy water crashes at 3 layers of soak for 25% more.
   if (el === 'earth') dmg *= 1.15;

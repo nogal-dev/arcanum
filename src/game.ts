@@ -99,7 +99,8 @@ export function update(dt: number): void {
 
   // dash
   P.dashCd = Math.max(0, P.dashCd - dt); P.iframes = Math.max(0, P.iframes - dt); P.speedBuff = Math.max(0, P.speedBuff - dt);
-  if (k[' '] && charStat('dash') > 0 && P.dashCd <= 0 && (mx || my)) { P.kx += mx / ml * 900; P.ky += my / ml * 900; P.iframes = .25; P.dashCd = 1.2 * (1 - charStat('dashCd')); }
+  // Everyone can dash from the start; Blink makes it go further and keeps you untouchable longer.
+  if (k[' '] && P.dashCd <= 0 && (mx || my)) { const f = 900 * (1 + .4 * charStat('dash')); P.kx += mx / ml * f; P.ky += my / ml * f; P.iframes = .25 + .1 * charStat('dash'); P.dashCd = 1.2 * (1 - charStat('dashCd')); }
 
   // regeneration
   P.mana = Math.min(P.maxMana, P.mana + (3 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);

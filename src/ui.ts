@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.24</p></div>`;
+    </div><p class="ver">v0.25</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -121,7 +121,7 @@ function slotsView(): string {
     <button class="btn" data-back>Back <kbd>Esc</kbd></button></div>`;
 }
 const CONTROLS: [string, string][] = [['W A S D', 'Move'], ['Mouse', 'Aim'], ['Left click or 1', 'Cast slot 1'], ['Right click or 2', 'Cast slot 2'], ['3, 4', 'Cast slots 3 and 4'],
-  ['Hold', 'Channel, orbit, beam and aura are held'], ['Shift', 'Run (no casting while running)'], ['Space', 'Dash (once learned)'], ['E', 'Talk'], ['T or Tab', 'Spellbook'], ['C', 'Character'], ['J', 'Journal'], ['Esc', 'Pause, or close a menu']];
+  ['Hold', 'Channel, orbit, beam and aura are held'], ['Shift', 'Run (no casting while running)'], ['Space', 'Dash, briefly untouchable'], ['E', 'Talk'], ['T or Tab', 'Spellbook'], ['C', 'Character'], ['J', 'Journal'], ['Esc', 'Pause, or close a menu']];
 function optionsView(): string {
   const tog = (k: 'dmgNumbers' | 'shake', label: string, sub: string) => `<button class="tog" data-tog="${k}" aria-pressed="${settings[k]}"><span><b>${label}</b><small>${sub}</small></span><i></i></button>`;
   return `${optionsFrom === 'title' ? `<div class="motes" aria-hidden="true">${MOTES}</div>` : ''}<div class="panel narrow"><h2>Options</h2>
