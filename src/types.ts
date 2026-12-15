@@ -31,6 +31,8 @@ export interface Attack { el: El; form: Form; cd: number; range: number }
 export interface EnemyDef {
   id: string; name: string; c: string; r: number; sp: number; hp: number; dmg: number; xp: number;
   attacks: Attack[];
+  /** Takes a quarter damage unless staggered, stunned, frozen or cracked open. */
+  armored?: boolean;
 }
 export interface Enemy extends Ent {
   def: EnemyDef; lvl: number; cd: number; aggro: boolean; hx: number; hy: number;
@@ -56,6 +58,8 @@ export interface WaveE {
 export interface Tele {
   kind: 'line' | 'ring' | 'chain'; x: number; y: number; x2: number; y2: number; r: number; w: number;
   t: number; total: number; el: El; form: Form; dmg: number;
+  /** Set when the dungeon itself attacks: it teaches the element but no form. */
+  hazard?: boolean;
 }
 export interface Summon { kind: 'sapling' | 'tornado'; x: number; y: number; t: number; el: El; dmg: number; cd: number }
 export interface Fx { type: 'ring' | 'line'; x: number; y: number; x2: number; y2: number; r: number; c: string; w: number; life: number; t: number }
@@ -105,6 +109,8 @@ export interface Save {
   rested: number;
   /** When the game was last saved (ms since epoch). */
   lastSeen: number;
+  /** Permanent rewards from first dungeon clears. */
+  seals: string[];
   lessons: string[];
   kills: number;
 }

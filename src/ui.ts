@@ -1,6 +1,6 @@
 import type { El, Form, MId } from './types';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED } from './data/magic';
-import { CHAR_NODES, BRANCHES, QUESTS } from './data/world';
+import { CHAR_NODES, BRANCHES, QUESTS, SEALS } from './data/world';
 import { S, save, wipe, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
 import { talk, questProgress } from './quests';
@@ -146,7 +146,7 @@ function optBtn(kind: 'o' | 'm', id: MId, L: number, i: number, label: string, s
 }
 function lockReason(id: MId): string {
   const d = def(id);
-  if (d.kind === 'derived') return `Opens when ${(d as { parents: MId[] }).parents.map(p => `${def(p).name} reaches ${DERIVED_NEED} (now ${levelOf(p)})`).join(' and ')}.`;
+  if (d.kind === 'derived') return `Opens when ${(d as { parents: MId[] }).parents.map(p => `${def(p).name} reaches ${DERIVED_NEED} (now ${levelOf(p)})`).join(' and ')}, and your own understanding of it reaches 3 (now ${levelOf(id)}). Facing it teaches only the first 2 levels; after that it grows a little whenever you use its parents.`;
   if (isEl(id)) return 'Not learned yet. Be hit by it or dodge it to begin understanding it, or ask a teacher.';
   return `Opens at understanding ${FORM_FIRST} (now ${levelOf(id)}). Use the forms next to it, face it in battle, or ask Old Maren.`;
 }
@@ -224,7 +224,8 @@ function journalView(): string {
   const mastery = ([...ELS, ...FORM_IDS] as MId[]).filter(id => S.xp[id] > 0).map(id => `<li><b style="color:${color(id)}">${def(id).name}</b> ${unlocked(id) ? `mastery ${levelOf(id)}` : `learning (${levelOf(id)})`}</li>`).join('');
   return `<div class="journal"><section><h2>Quests</h2><ul>${qs}</ul></section>
     <section><h2>Combos</h2><p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul>${combos}</ul></section>
-    <section><h2>What you know</h2><ul>${mastery}</ul><p class="mut">${S.kills} creatures defeated.</p><button class="btn" data-wipe>Erase all progress</button></section></div>`;
+    <section><h2>Seals</h2><ul>${Object.entries(SEALS).map(([id, x]) => S.seals.includes(id) ? `<li><b class="gold">${x.name}</b><br><span>${x.desc}</span></li>` : `<li class="mut"><b>Unknown seal</b> · clear a dungeon to earn it</li>`).join('')}</ul>
+    <h2>What you know</h2><ul>${mastery}</ul><p class="mut">${S.kills} creatures defeated.</p><button class="btn" data-wipe>Erase all progress</button></section></div>`;
 }
 
 // ---------- dialogue ----------

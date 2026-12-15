@@ -1,8 +1,9 @@
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
-import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS } from './data/magic';
-import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark } from './state';
+import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def } from './data/magic';
+import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
+import { SEALS } from './data/world';
 
 const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5 };
 
@@ -16,6 +17,7 @@ function takenMult(t: Ent, byPlayer: boolean): number {
   if (t.st.steel > 0) m *= 1 + (byPlayer && M('steel', 'Sunder') ? .3 : .1);
   if (byPlayer && t.st.water > 0 && M('water', 'Conductive')) m *= 1.15;
   if (byPlayer && t.st.earth > 0 && M('earth', 'Mountain')) m *= 1.25;
+  if (byPlayer && t.st.earth > 0 && S.seals.includes('stone')) m *= 1.15;
   return m;
 }
 
@@ -27,7 +29,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
     const P = W.P;
     if (P.iframes > 0) return 0;
     if (Math.random() < charStat('dodge')) { txt(P.x, P.y - 18, 'Evaded', '#cfe'); return 0; }
-    v *= 1 - charStat('armor');
+    v *= 1 - charStat('armor') - (S.seals.includes('stone') ? .1 : 0);
     const ms = charStat('manaShield');
     if (ms > 0) { const fromMana = Math.min(P.mana, v * ms); P.mana -= fromMana; v -= fromMana; }
   }
@@ -108,6 +110,8 @@ function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
 }
 
 // ---------- the player's spells hitting enemies ----------
+/** An armoured boss is open while staggered, stunned or frozen, and for 3 seconds out of every 12 when it cracks by itself. */
+export const armourOpen = (e: Enemy): boolean => e.st.earth > 0 || e.stun > 0 || e.frozen > 0 || W.time % 12 < 3;
 /** One player spell of element `el` hitting enemy `e` for `base` damage before modifiers. */
 export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOpts = {}): void {
   if (e.hp <= 0) return;
@@ -127,6 +131,7 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (el === 'fire' && e.st.fire > 0 && M('fire', 'Cauterize')) critChance += .25;
   if (el === 'wind' && M('wind', 'Shear')) critChance += .2;
   const crit = Math.random() < critChance;
+  if (e.def.armored && !armourOpen(e)) { d *= .25; if (Math.random() < .15) txt(e.x, e.y - e.r - 18, 'Armoured: stagger it', '#c99a66'); }
   if (crit) d *= 1.5;
   const wasStaggered = e.st.earth > 0, wasBurning = e.st.fire > 0;
   const done = deal(e, d, crit ? '#fff' : ELEMENTS[el].c, true);
@@ -170,22 +175,27 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
 }
 
 // ---------- enemy spells hitting the player ----------
-export function hitPlayer(dmg: number, el: El, form: Form, from: { x: number; y: number }): void {
+/** Facing derived magic only teaches the basics: its real growth comes from practice once it is understood. */
+const FACING_CAP = 2;
+function learnByFacing(id: El | Form, amount: number): void {
+  reveal(id);
+  if (def(id).kind === 'derived' && !unlocked(id) && levelOf(id) >= FACING_CAP) return;
+  gain(id, amount);
+}
+export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: number; y: number }): void {
   const P = W.P;
   if (P.hp <= 0 || P.iframes > 0) return;
   const done = deal(P, dmg, ELEMENTS[el].c, false);
   if (done <= 0) return;
   applyStatus(P, el, done, null, false, from.x, from.y);
-  reveal(el); reveal(form);
   // Facing magic teaches it, even magic you cannot cast yet.
-  gain(el, 1.5); gain(form, 1.5);
+  learnByFacing(el, 1.5); if (form) learnByFacing(form, 1.5);
 }
 /** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
-export function dodged(el: El, form: Form): void {
+export function dodged(el: El, form: Form | null): void {
   const k = 3 * (1 + charStat('dodgeLearn'));
   W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex'));
-  reveal(el); reveal(form);
-  gain(el, k); gain(form, k);
+  learnByFacing(el, k); if (form) learnByFacing(form, k);
   txt(W.P.x, W.P.y - 22, 'Dodged', '#cfe');
 }
 
@@ -197,6 +207,13 @@ export function enemyDied(e: Enemy): void {
   ring(e.x, e.y, e.r + 8, e.def.c, .3);
   questKill(e);
   if (e.tier === 'boss') W.bossDown[e.def.id] = true;
+  for (const [id, seal] of Object.entries(SEALS)) if (seal.boss === e.def.id) {
+    if (!S.seals.includes(id)) {
+      S.seals.push(id); gain(seal.el as El, 150);
+      toast(`${seal.name} earned: ${seal.desc}`, '#ffd76a'); toast(`A surge of ${ELEMENTS[seal.el as El].name.toLowerCase()} understanding.`, ELEMENTS[seal.el as El].c);
+    } else gain(seal.el as El, 35);
+    save();
+  }
   const near = (r: number) => enemiesNear(e.x, e.y, r).filter(o => o !== e);
   const ref = Math.max(10, e.max * .08);
   if (e.st.fire > 0 && M('fire', 'Combustion')) explode(e);

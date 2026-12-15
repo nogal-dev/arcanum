@@ -17,13 +17,23 @@ export const ENEMIES: Record<string, EnemyDef> = {
   shaman: { id: 'shaman', name: 'Storm shaman', c: '#c9b13a', r: 12, sp: 62, hp: 50, dmg: 14, xp: 9, attacks: [{ el: 'lightning', form: 'chain', cd: 2.4, range: 280 }] },
   hawk: { id: 'hawk', name: 'Gale hawk', c: '#cfd8dc', r: 10, sp: 120, hp: 40, dmg: 11, xp: 8, attacks: [{ el: 'wind', form: 'lance', cd: 2, range: 300 }] },
   sentinel: { id: 'sentinel', name: 'Iron sentinel', c: '#7d8a99', r: 17, sp: 45, hp: 110, dmg: 18, xp: 11, attacks: [{ el: 'steel', form: 'wave', cd: 3, range: 300 }] },
+  // Stoneheart Deep: earth only. Floor 1 throws balls, floor 2 adds lances, floor 3 adds novas.
+  pebble: { id: 'pebble', name: 'Pebble sprite', c: '#9a8060', r: 10, sp: 75, hp: 30, dmg: 8, xp: 5, attacks: [{ el: 'earth', form: 'ball', cd: 2, range: 320 }] },
+  spiker: { id: 'spiker', name: 'Spire spiker', c: '#7d6a55', r: 12, sp: 55, hp: 45, dmg: 12, xp: 7, attacks: [{ el: 'earth', form: 'lance', cd: 2.6, range: 340 }] },
+  quaker: { id: 'quaker', name: 'Quaking mound', c: '#6b5a48', r: 16, sp: 42, hp: 80, dmg: 14, xp: 9, attacks: [{ el: 'earth', form: 'nova', cd: 3.2, range: 120 }] },
+  golem: { id: 'golem', name: 'Deep golem', c: '#5e5048', r: 19, sp: 40, hp: 140, dmg: 15, xp: 14, attacks: [{ el: 'earth', form: 'ball', cd: 2.2, range: 330 }, { el: 'earth', form: 'lance', cd: 3, range: 340 }] },
+  stoneheart: { id: 'stoneheart', name: 'The Stoneheart', c: '#8a7660', r: 32, sp: 38, hp: 1300, dmg: 18, xp: 260, armored: true, attacks: [
+    { el: 'earth', form: 'ball', cd: 1.6, range: 360 }, { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'lance', cd: 2.6, range: 380 },
+    { el: 'earth', form: 'rune', cd: 3, range: 420 }, { el: 'earth', form: 'nova', cd: 3.6, range: 150 }] },
   tempest: { id: 'tempest', name: 'Tempest Lord', c: '#e6d25a', r: 28, sp: 60, hp: 1500, dmg: 22, xp: 320, attacks: [
     { el: 'lightning', form: 'chain', cd: 2, range: 320 }, { el: 'wind', form: 'wave', cd: 3, range: 340 }, { el: 'fire', form: 'ball', cd: 1.4, range: 380 },
     { el: 'lightning', form: 'nova', cd: 4.5, range: 160 }, { el: 'steel', form: 'lance', cd: 3.5, range: 380 }] },
 };
 
 export interface SpawnDef { x: number; y: number; n: number; types: string[] }
-export interface ExitDef { x: number; y: number; w: number; h: number; to: string; tx: number; ty: number; label: string }
+export interface ExitDef { x: number; y: number; w: number; h: number; to: string; tx: number; ty: number; label: string;
+  /** Opens only once every creature in the zone is defeated. */
+  sealed?: boolean }
 export interface NpcDef { id: string; name: string; x: number; y: number; c: string; role: string }
 /** A building: x, y, width, height, roof colour, sign (optional). Buildings block movement. */
 export type House = [number, number, number, number, string, string?];
@@ -34,6 +44,10 @@ export interface ZoneDef {
   houses?: House[]; paths?: [number, number][][]; fences?: [number, number, number, number][]; fountain?: [number, number];
   /** Where you arrive when you wake up or start. */
   spawn?: [number, number];
+  /** Dungeon hazard: the place itself attacks you. */
+  hazard?: 'rockfall';
+  /** Darker, lit only around you. */
+  dark?: boolean;
 }
 
 /** Deterministic scatter of rocks and trees so each zone looks the same every visit. */
@@ -57,13 +71,14 @@ export const ZONES: Record<string, ZoneDef> = {
       [1190, 760, 140, 100, '#6a4a3a'], [1250, 270, 130, 100, '#7a4a3a'], [830, 830, 140, 100, '#704838'],
     ];
     const blocked = (x: number, y: number) => houses.some(([hx, hy, hw, hh]) => x > hx - 50 && x < hx + hw + 50 && y > hy - 50 && y < hy + hh + 60)
-      || Math.hypot(x - 800, y - 560) < 260 || (y > 500 && y < 620 && x > 800) || (x > 200 && x < 470 && y > 830 && y < 1010);
+      || Math.hypot(x - 800, y - 560) < 260 || (y > 500 && y < 620 && x > 800) || (x > 200 && x < 470 && y > 830 && y < 1010) || (x > 720 && x < 880 && y < 560);
     return {
       id: 'hub', name: 'Hollowmere', w: 1600, h: 1100, ground: '#1d2a22', speck: '#2a3a2e', lvl: [0, 0] as [number, number], safe: true,
       spawns: [], spawn: [800, 650] as [number, number], fountain: [800, 560] as [number, number],
-      exits: [{ x: 1560, y: 490, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' }],
+      exits: [{ x: 1560, y: 490, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' },
+        { x: 740, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],
       houses,
-      paths: [[[800, 560], [1600, 560]], [[800, 560], [645, 430]], [[800, 560], [1075, 420]], [[800, 560], [565, 850]], [[800, 560], [900, 950]], [[645, 430], [295, 450]], [[800, 560], [280, 680]], [[1075, 420], [1315, 390]], [[900, 950], [1260, 880]]],
+      paths: [[[800, 560], [800, 0]], [[800, 560], [1600, 560]], [[800, 560], [645, 430]], [[800, 560], [1075, 420]], [[800, 560], [565, 850]], [[800, 560], [900, 950]], [[645, 430], [295, 450]], [[800, 560], [280, 680]], [[1075, 420], [1315, 390]], [[900, 950], [1260, 880]]],
       fences: [[200, 850, 270, 160]],
       npcs: [
         { id: 'tobin', name: 'Warden Tobin', x: 645, y: 450, c: '#d8b36a', role: 'Quests' },
@@ -120,11 +135,35 @@ export const ZONES: Record<string, ZoneDef> = {
   },
 };
 
+// ---------- Stoneheart Deep ----------
+function deepFloor(n: number, lvl: [number, number], types: string[][], name: string): ZoneDef {
+  const exits: ExitDef[] = [{ x: 640, y: 960, w: 120, h: 40, to: 'hub', tx: 800, ty: 90, label: 'Leave the mine' }];
+  if (n < 4) exits.push({ x: 640, y: 0, w: 120, h: 40, to: n < 3 ? `deep${n + 1}` : 'deepboss', tx: 700, ty: 860, label: n < 3 ? 'Deeper' : 'The heart of the mine', sealed: true });
+  const spots: [number, number][] = [[400, 720], [1000, 720], [700, 480], [380, 300], [1020, 300]];
+  return {
+    id: n < 4 ? `deep${n}` : 'deepboss', name, w: 1400, h: 1000, ground: '#1a1612', speck: '#2b2219', lvl, hazard: 'rockfall', dark: true,
+    spawns: n < 4 ? spots.slice(0, 3 + n - 1 + (n > 1 ? 0 : 1)).map(([x, y], i) => ({ x, y, n: 3, types: types[i % types.length] })) : [{ x: 520, y: 500, n: 1, types: ['pebble'] }, { x: 880, y: 500, n: 1, types: ['pebble'] }],
+    boss: n === 4 ? { x: 700, y: 380, type: 'stoneheart' } : undefined,
+    exits, npcs: [],
+    rocks: scatter(100 + n, n === 4 ? 10 : 26, 1400, 1000, 18, 46, clearOf([[700, 940, 160], [700, 60, 160], ...spots.map(([x, y]) => [x, y, 90] as [number, number, number]), [700, 400, n === 4 ? 300 : 0]])),
+  };
+}
+Object.assign(ZONES, {
+  deep1: deepFloor(1, [2, 3], [['pebble']], 'Stoneheart Deep, floor 1'),
+  deep2: deepFloor(2, [3, 4], [['pebble'], ['spiker'], ['pebble', 'spiker']], 'Stoneheart Deep, floor 2'),
+  deep3: deepFloor(3, [4, 5], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']], 'Stoneheart Deep, floor 3'),
+  deepboss: deepFloor(4, [5, 5], [], 'The heart of the mine'),
+});
+/** Permanent rewards for clearing a dungeon the first time. */
+export const SEALS: Record<string, { name: string; desc: string; boss: string; el: string }> = {
+  stone: { name: 'Seal of Stone', desc: 'Staggered enemies take 15% more damage from everything, and you take 10% less damage.', boss: 'stoneheart', el: 'earth' },
+};
+
 /** Things the villagers say; one is picked each time you talk. */
 export const VILLAGER_LINES: Record<string, string[]> = {
   ysolde: ['Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.', 'Travellers say the marsh has been colder every night. Strange, this time of year.', 'Maren was a battle mage once, you know. She will not talk about it.'],
   pell: ['The imps keep burning my fences. Every season the same.', 'You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.', 'Rain has been strange lately. It falls sideways when the wind comes off the crag.'],
-  harl: ['Cinder Road is east. Keep your eyes on the imps; they throw fire from further than you think.', 'Something big lives at the end of the road. Tobin calls it the Warden.', 'I do not do magic. I do standing here. It is harder than it looks.'],
+  harl: ['There is an old mine north of the plaza. Miners came back saying the walls breathe. Nobody goes down any more.', 'Cinder Road is east. Keep your eyes on the imps; they throw fire from further than you think.', 'Something big lives at the end of the road. Tobin calls it the Warden.', 'I do not do magic. I do standing here. It is harder than it looks.'],
   bram: ['Can you do the fire trick again? The big one?', 'Maren says if I practise I can make a ball of water. I made a puddle.', 'I saw a bird made of lightning over the crag! Nobody believes me.'],
 };
 

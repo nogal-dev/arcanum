@@ -28,6 +28,8 @@ export const W = {
   /** Seconds left in which hits carry an extra element (Convergence). */
   converge: 0,
   secondWind: 0,
+  /** Seconds until the dungeon's next hazard. */
+  hazT: 2,
   bossDown: {} as Record<string, boolean>,
 };
 

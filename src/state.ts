@@ -16,7 +16,7 @@ function fresh(): Save {
     xp: Object.fromEntries(ALL_IDS.map(id => [id, 0])) as Record<MId, number>,
     picks: {}, off: [], lvl: 1, cxp: 0, nodes: [],
     slots: [{ el: null, form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }],
-    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0,
+    zone: 'hub', px: 600, py: 420, quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: 0, seals: [],
   };
 }
 function load(): Save {
@@ -27,6 +27,8 @@ function load(): Save {
   return fresh();
 }
 export const S: Save = load();
+// Saves from before the seen-first rule: anything already partly learned counts as seen.
+for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'rune', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
 export function save(): void { S.lastSeen = Date.now(); try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* ignore */ } }
 
 // ---------- away bonus ----------
@@ -66,13 +68,15 @@ export function unlocked(id: MId): boolean {
   if (isEl(id)) {
     const e = ELEMENTS[id];
     if (e.kind === 'base') return levelOf(id) >= 1;
-    return e.parents!.every(p => unlocked(p) && levelOf(p) >= DERIVED_NEED);
+    return S.seen.includes(id) && levelOf(id) >= DERIVED_OWN && e.parents!.every(p => unlocked(p) && levelOf(p) >= DERIVED_NEED);
   }
   const f = FORMS[id as Form];
   if (f.kind === 'start') return true;
   if (f.kind === 'base') return levelOf(id) >= FORM_FIRST;
-  return f.parents!.every(p => unlocked(p) && levelOf(p) >= DERIVED_NEED);
+  return S.seen.includes(id) && levelOf(id) >= DERIVED_OWN && f.parents!.every(p => unlocked(p) && levelOf(p) >= DERIVED_NEED);
 }
+/** A derived element or form also needs this much understanding of its own: more than a boss alone can teach. */
+export const DERIVED_OWN = 3;
 export const has = (id: MId, L: number): boolean => unlocked(id) && levelOf(id) >= L;
 
 // ---------- what the spellbook shows ----------
@@ -179,7 +183,8 @@ export function gain(id: MId, amount: number, spill = true): void {
   const synth = def(id).kind === 'derived' && landmark('synth') ? .25 : 0;
   const insightBefore = insightLevel();
   S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth) * restedMult());
-  if (spill) for (const n of NEIGH[id]) gain(n, amount * SPILL, false);
+  // Practice only feeds a derived element or form once you have seen it and know what it is made of.
+  if (spill) for (const n of NEIGH[id]) if (def(n).kind !== 'derived' || S.seen.includes(n)) gain(n, amount * SPILL, false);
   const after = levelOf(id), d = def(id);
   if (after > before) {
     if (!wasOpen && unlocked(id)) toast(`You can now cast ${d.name}.`, isEl(id) ? ELEMENTS[id].c : '#b9a8ff');

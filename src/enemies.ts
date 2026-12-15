@@ -3,7 +3,7 @@ import { ELEMENTS } from './data/magic';
 import { ENEMIES, ZONES } from './data/world';
 import { S } from './state';
 import { W, blankEnt, ring, onSegment } from './world';
-import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied } from './combat';
+import { hitPlayer, dodged, speedFactor, tickStatus, enemyDied, deal } from './combat';
 
 export function makeEnemy(type: string, x: number, y: number, lvl: number, tier: Enemy['tier']): Enemy {
   const d = ENEMIES[type], hpMul = Math.pow(1.17, lvl) * (tier === 'elite' ? 3 : 1), dmgMul = Math.pow(1.1, lvl) * (tier === 'elite' ? 1.4 : 1);
@@ -74,8 +74,10 @@ function resolveTele(): void {
       else if (onSegment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0) dodged(t.el, t.form);
     } else if (t.kind === 'ring') {
       ring(t.x, t.y, t.r, c, .4);
-      const d = Math.hypot(P.x - t.x, P.y - t.y);
-      if (d < t.r + P.r) hitPlayer(t.dmg, t.el, t.form, t); else if (d < t.r + 50) dodged(t.el, t.form);
+      const d = Math.hypot(P.x - t.x, P.y - t.y), form = t.hazard ? null : t.form;
+      if (d < t.r + P.r) hitPlayer(t.dmg, t.el, form, t); else if (d < t.r + 50) dodged(t.el, form);
+      // Falling rocks do not care whose side you are on.
+      if (t.hazard) for (const e of W.E) if (Math.hypot(e.x - t.x, e.y - t.y) < t.r + e.r) deal(e, t.dmg * 1.5, c, true);
     } else {
       // A chain locks on where you were; step out of its reach to dodge.
       const d = Math.hypot(P.x - t.x, P.y - t.y);

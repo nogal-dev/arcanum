@@ -5,6 +5,7 @@ import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked } from '
 import { W, VW, VH } from './world';
 import { cooldownOf, spellName } from './spells';
 import { questProgress } from './quests';
+import { armourOpen } from './combat';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 const ctx = cv.getContext('2d')!;
@@ -80,8 +81,10 @@ export function draw(): void {
     if (sign) { ctx.font = 'bold 13px Georgia'; ctx.textAlign = 'center'; ctx.fillStyle = '#000a'; const w = ctx.measureText(sign).width + 14; ctx.fillRect(hx + hw / 2 - w / 2, hy - 34, w, 20); ctx.fillStyle = '#f0e2c0'; ctx.fillText(sign, hx + hw / 2, hy - 19); }
   }
   for (const ex of z.exits) {
-    ctx.fillStyle = '#b9a8ff22'; ctx.fillRect(ex.x, ex.y, ex.w, ex.h);
-    ctx.strokeStyle = '#b9a8ff'; ctx.lineWidth = 2; ctx.strokeRect(ex.x, ex.y, ex.w, ex.h);
+    const shut = ex.sealed && W.E.length > 0;
+    ctx.fillStyle = shut ? '#55505033' : '#b9a8ff22'; ctx.fillRect(ex.x, ex.y, ex.w, ex.h);
+    ctx.strokeStyle = shut ? '#6a6460' : '#b9a8ff'; ctx.lineWidth = 2; ctx.strokeRect(ex.x, ex.y, ex.w, ex.h);
+    if (ex.w > ex.h) { ctx.fillStyle = shut ? '#9a948c' : '#e8e2ff'; ctx.font = '13px Georgia'; ctx.textAlign = 'center'; ctx.fillText(shut ? `${ex.label} · sealed` : ex.label, ex.x + ex.w / 2, ex.y < 50 ? ex.y + ex.h + 18 : ex.y - 8); continue; }
     ctx.fillStyle = '#e8e2ff'; ctx.font = '13px Georgia';
     if (ex.x < 50) { ctx.textAlign = 'left'; ctx.fillText(`← ${ex.label}`, ex.x + ex.w + 8, ex.y + ex.h / 2 + 4); }
     else { ctx.textAlign = 'right'; ctx.fillText(`${ex.label} →`, ex.x - 8, ex.y + ex.h / 2 + 4); }
@@ -125,6 +128,7 @@ export function draw(): void {
     for (const k in e.st) if (e.st[k as keyof typeof e.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(e.x - e.r + si * 8, e.y + e.r + 6, 3); ctx.fill(); si++; }
     ctx.fillStyle = '#0009'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2, 4);
     ctx.fillStyle = e.tier === 'boss' ? '#ff5d73' : '#7ee07e'; ctx.fillRect(e.x - e.r, e.y - e.r - 9, e.r * 2 * Math.max(0, e.hp / e.max), 4);
+    if (e.def.armored) { const open = armourOpen(e); ctx.strokeStyle = open ? '#ffd76a' : '#5a5048'; ctx.lineWidth = 5; ctx.setLineDash(open ? [] : [10, 6]); circle(e.x, e.y, e.r + 6); ctx.stroke(); ctx.setLineDash([]); }
     if (e.tier !== 'normal') { ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = 'bold 12px Georgia'; ctx.fillText(`${e.name} · ${e.lvl}`, e.x, e.y - e.r - 14); }
   }
 
@@ -157,6 +161,12 @@ export function draw(): void {
   ctx.textAlign = 'center';
   for (const t of W.TX) { ctx.font = t.big ? 'bold 18px Georgia' : 'bold 13px Georgia'; ctx.globalAlpha = Math.min(1, t.t * 2); ctx.fillStyle = t.c; ctx.fillText(t.s, t.x, t.y); ctx.globalAlpha = 1; }
   ctx.restore();
+  if (z.dark) {
+    // Dungeons are dark: only the area around you is lit.
+    const sx = P.x - cx, sy = P.y - cy, g = ctx.createRadialGradient(sx, sy, 160, sx, sy, 520);
+    g.addColorStop(0, '#00000000'); g.addColorStop(1, '#000000d0');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
+  }
   hud();
 }
 

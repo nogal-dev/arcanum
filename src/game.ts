@@ -22,6 +22,19 @@ export function resetPlayer(): void {
 /** Screen-space mouse to world-space. */
 export const aim = (): [number, number] => [W.mouse.x + W.cam.x, W.mouse.y + W.cam.y];
 
+let lastSealMsg = -9;
+
+/** The dungeon itself attacks: rocks fall where the ceiling cracks. */
+function hazards(dt: number): void {
+  const z = ZONES[S.zone], P = W.P;
+  if (z.hazard !== 'rockfall') return;
+  W.hazT -= dt;
+  if (W.hazT > 0) return;
+  W.hazT = (z.boss ? 1.7 : 2.4) * (.8 + Math.random() * .4);
+  const a = Math.random() * Math.PI * 2, r = Math.random() * 150;
+  W.TE.push({ kind: 'ring', x: P.x + Math.cos(a) * r, y: P.y + Math.sin(a) * r, x2: 0, y2: 0, r: 55, w: 0, t: 1.1, total: 1.1, el: 'earth', form: 'ball', dmg: 10 * Math.pow(1.12, z.lvl[1]), hazard: true });
+}
+
 export function update(dt: number): void {
   W.time += dt;
   const P = W.P, z = ZONES[S.zone], k = W.keys;
@@ -68,6 +81,7 @@ export function update(dt: number): void {
   }
 
   updateSpells(dt);
+  hazards(dt);
   updateEnemies(dt);
   tickWorldEffects(dt);
   for (const d of W.delayed) d.t -= dt;
@@ -79,7 +93,12 @@ export function update(dt: number): void {
   W.TX = W.TX.filter(t => t.t > 0);
 
   // exits and people
-  for (const ex of z.exits) if (P.x > ex.x - 10 && P.x < ex.x + ex.w + 10 && P.y > ex.y && P.y < ex.y + ex.h) { enterZone(ex.to, ex.tx, ex.ty); break; }
+  for (const ex of z.exits) {
+    const inside = P.x > ex.x - 10 && P.x < ex.x + ex.w + 10 && P.y > ex.y - 10 && P.y < ex.y + ex.h + 10;
+    if (!inside) continue;
+    if (ex.sealed && W.E.length) { if (W.time - lastSealMsg > 3) { lastSealMsg = W.time; toast(`The way is sealed. Defeat every creature on this floor (${W.E.length} left).`, '#c99a66'); } P.y += (ex.y < z.h / 2 ? 1 : -1) * 20; break; }
+    enterZone(ex.to, ex.tx, ex.ty); break;
+  }
   W.talkTo = '';
   for (const n of z.npcs) if (Math.hypot(P.x - n.x, P.y - n.y) < 60) W.talkTo = n.id;
 
