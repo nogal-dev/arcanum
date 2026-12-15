@@ -11,7 +11,7 @@ for (const o of doc.objects) delete o.lbl;
 const tmp = path.join(os.tmpdir(), 'carto-clean.json'); fs.writeFileSync(tmp, JSON.stringify(doc));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.setDefaultTimeout(90000);
-  await p.goto('file://' + path.resolve(app)); await p.waitForTimeout(3000);
+  await p.goto('file://' + path.resolve(app)); await p.getByText("I'm the GM").waitFor({ timeout: 120000 }); await p.waitForTimeout(1500);
   await p.getByText("I'm the GM").click(); await p.waitForTimeout(800);
   await p.getByText('Each map its own').click(); await p.waitForTimeout(1200);
   // "Import a map" on the home screen opens a file picker; give it the cleaned map.
