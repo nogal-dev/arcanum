@@ -2,7 +2,7 @@ import type { El, Form, MId, ElementDef, FormDef, ComboDef, Stat, Mile } from '.
 
 // Element tree: base elements on the compass points, derived ones between their parents.
 export const ELEMENTS: Record<El, ElementDef> = {
-  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', desc: 'Raw damage. Sets enemies burning, so every hit keeps hurting after it lands.', miles: [
+  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', tag: 'Raw, relentless damage', desc: 'Sets enemies burning, so every hit keeps hurting after it lands.', miles: [
     [3, 'Kindling', 'Burning lasts 50% longer.', 'Flashpoint', 'Burning deals its damage 50% faster.', 'Burning lasts 50% longer and burns 50% faster.'],
     [6, 'Stoke', 'Burning stacks up to three times.', 'Inferno', 'Burning is 60% stronger.', 'Burning stacks up to three times, and each stack is 60% stronger.'],
     [10, 'Combustion', 'Burning enemies explode when they die.', 'Backdraft', 'Every fifth fire hit on a burning enemy makes it explode.', 'Burning enemies explode when they die, and every fifth fire hit on one explodes it too.'],
@@ -14,10 +14,10 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [10, 'Sunder', 'Sundered enemies take 30% more damage instead of 10%.', 'Rend', 'Sundered enemies bleed over time.', 'Sundered enemies take 30% more damage and bleed.'],
     [15, 'Magnetic', 'Steel projectiles curve toward enemies.', 'Lodestone', 'Steel hits pull nearby enemies toward the target.', 'Steel projectiles home in, and their hits pull enemies together.'],
     [20, 'Bladestorm', 'A sundered enemy that dies bursts into four blades.', 'Guillotine', 'Steel hits finish off enemies below 15% health (not bosses).', 'Steel executes weakened enemies, and sundered ones burst into blades.']] },
-  earth: { id: 'earth', name: 'Earth', c: '#c99a66', kind: 'base', ang: 0, status: 'Staggered', desc: 'Weight. Hits 30% harder and knocks enemies back.', miles: [
-    [3, 'Heavy', 'Knockback is 50% stronger.', 'Anchor', 'Staggered enemies are slowed by 40%.', 'Knockback is 50% stronger, and staggered enemies are slowed by 40%.'],
+  earth: { id: 'earth', name: 'Earth', c: '#c99a66', kind: 'base', ang: 0, status: 'Staggered', tag: 'Heavy blows that stop enemies cold', desc: 'Hits 30% harder and staggers enemies, stunning them for a moment.', miles: [
+    [3, 'Heavy', 'Staggers stun 50% longer.', 'Anchor', 'Staggered enemies are slowed by 40%.', 'Staggers stun 50% longer, and staggered enemies are slowed by 40%.'],
     [6, 'Aftershock', 'Hitting a staggered enemy hits it again half a second later for 40%.', 'Quake', 'Hitting a staggered enemy shakes the ground around it for 30%.', 'Hitting a staggered enemy shakes the ground around it, then hits it again half a second later.'],
-    [10, 'Tremor', 'Earth hits stun for half a second.', 'Crush', 'Earth deals 40% more damage to stunned and frozen enemies.', 'Earth hits stun, and earth deals 40% more to stunned and frozen enemies.'],
+    [10, 'Tremor', 'Staggering an enemy also stuns the enemies next to it.', 'Crush', 'Earth deals 40% more damage to stunned and frozen enemies.', 'Staggers also stun the enemies around the target, and earth deals 40% more to stunned and frozen enemies.'],
     [15, 'Fault line', 'A staggered enemy that dies cracks the ground toward the next one.', 'Boulder', 'Every fourth earth hit deals triple damage.', 'Staggered enemies crack the ground when they die, and every fourth earth hit deals triple damage.'],
     [20, 'Petrify', 'Enemies staggered three times in five seconds turn to stone for 2 seconds.', 'Mountain', 'Staggered enemies take 25% more damage from everything.', 'Staggered enemies take 25% more damage, and three staggers in five seconds turn them to stone.']] },
   plant: { id: 'plant', name: 'Plant', c: '#6cc96a', kind: 'derived', parents: ['earth', 'water'], ang: 45, status: 'Rooted', desc: 'Roots enemies in place.', miles: [
@@ -26,9 +26,9 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [10, 'Sap', 'Hitting a rooted enemy heals you a little.', 'Bloom', 'A rooted enemy that dies heals you for 4%.', 'Rooted enemies heal you when hit and when they die.'],
     [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.', 'Photosynthesis', 'Plant spells cost 30% less mana.', 'Plant spells cost 30% less, and rooted enemies spread spores when they die.'],
     [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.', 'Strangle', 'Plant deals 40% more damage to rooted enemies.', 'Plant crushes rooted enemies, and saplings grow where they fall.']] },
-  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', desc: 'The tide that builds. Soaked enemies are slowed 15%. Each water hit adds a layer of soak, and at 3 layers your next water hit crashes for 60% more and splashes.', miles: [
+  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', tag: 'A tide that builds to a crash', desc: 'Each water hit soaks deeper, up to 3 layers. At 3 layers your next water hit crashes for 60% more and splashes the enemies around it.', miles: [
     [3, 'Drench', 'Soaked lasts twice as long.', 'Splash', 'Water hits also soak enemies next to the target.', 'Soaked lasts twice as long, and water hits soak enemies next to the target.'],
-    [6, 'Undertow', 'Soaked enemies are slowed by 40% instead of 15%.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies are slowed by 40%, and water hits pull them toward you.'],
+    [6, 'Undertow', 'Soaked enemies are slowed by 25%.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies are slowed by 25%, and water hits pull them toward you.'],
     [10, 'Conductive', 'Soaked enemies take 15% more damage from every element.', 'Pressure', 'Water crashes at 2 layers of soak instead of 3.', 'Soaked enemies take 15% more from everything, and water crashes at 2 layers.'],
     [15, 'Tidal', 'Every fifth water hit releases a wave around the target.', 'Geyser', 'Every seventh water hit erupts under the target for 150%.', 'Every fifth water hit releases a wave, and every seventh erupts as a geyser.'],
     [20, 'Riptide', 'A soaked enemy that dies soaks everyone nearby.', 'Healing tide', 'Defeating a soaked enemy heals you for 3% of your health.', 'Soaked enemies soak everyone nearby when they die, and heal you for 3%.']] },
@@ -38,7 +38,7 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [10, 'Deep freeze', 'Chilling an enemy three times freezes it solid.', 'Flash freeze', 'Frost critical hits freeze the target for a second.', 'Three chills or one critical hit freeze an enemy solid.'],
     [15, 'Frostbite', 'Frozen enemies take damage over time.', 'Permafrost', 'Frozen enemies stay frozen 50% longer.', 'Frozen enemies stay frozen longer and take damage over time.'],
     [20, 'Glacial', 'A frozen enemy that dies shatters into icy shards.', 'Absolute zero', 'Every tenth frost hit freezes everything near the target.', 'Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.']] },
-  wind: { id: 'wind', name: 'Wind', c: '#dfe9ee', kind: 'base', ang: 180, status: 'Swept', desc: 'Speed and precision. Wind spells recover and fly 15% faster and crit 15% more often, and push enemies away.', miles: [
+  wind: { id: 'wind', name: 'Wind', c: '#dfe9ee', kind: 'base', ang: 180, status: 'Swept', tag: 'Fast, sharp and hard to pin down', desc: 'Wind spells recover and fly 15% faster, crit 15% more often, and push enemies away.', miles: [
     [3, 'Gust', 'Wind pushes 60% harder.', 'Gale', 'Wind spells fly and spread 25% faster.', 'Wind pushes 60% harder, and wind spells are 25% faster.'],
     [6, 'Tailwind', 'Casting wind gives you 20% movement speed for 2 seconds.', 'Draft', 'Each wind cast speeds up your other spells\' cooldowns by a fifth of a second.', 'Wind casts make you faster and speed up your other cooldowns.'],
     [10, 'Vortex', 'Wind hits pull nearby enemies toward the impact.', 'Updraft', 'Swept enemies are lifted off their feet, stunned for 0.4 seconds.', 'Wind pulls enemies together and lifts them off their feet.'],

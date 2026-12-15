@@ -51,8 +51,7 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.stun > 0 || e.frozen > 0 || e.st.plant > 0) return 0;
   let f = 1;
   if (e.st.frost > 0) f *= 1 - (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25);
-  // Soaked: slowed 15% (40% with Undertow).
-  if (e.st.water > 0) f *= 1 - (byPlayerMilestones && M('water', 'Undertow') ? .4 : .15);
+  if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
   if (e.st.sand > 0) f *= 1 - (byPlayerMilestones && M('sand', 'Quicksand') ? .4 : .15);
   if (e.st.steam > 0 && byPlayerMilestones && M('steam', 'Choke')) f *= .75;
@@ -76,8 +75,12 @@ function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, byPlayer
     t.burnDps = Math.max(t.st.fire > 0 ? t.burnDps : 0, hitDmg * .35 * str * (pm('fire', 'Inferno') ? 1.6 : 1) * (byPlayer && S.seals.includes('embers') ? 1.2 : 1));
     t.burnStacks = Math.min(maxStacks, (t.st.fire > 0 ? t.burnStacks : 0) + 1);
   } else if (el === 'earth') {
-    push(t, fromX, fromY, 140 * str * (pm('earth', 'Heavy') ? 1.5 : 1));
-    if (pm('earth', 'Tremor')) t.stun = Math.max(t.stun, .5);
+    // Earth staggers instead of pushing: a short stun, then the target cannot be staggered again until Staggered wears off.
+    if (t.st.earth <= 0) {
+      const stun = (t.team === 'player' ? .2 : .4) * str * (pm('earth', 'Heavy') ? 1.5 : 1);
+      t.stun = Math.max(t.stun, stun);
+      if (pm('earth', 'Tremor')) for (const o of enemiesNear(t.x, t.y, 70)) if (o !== t) o.stun = Math.max(o.stun, stun * .6);
+    }
     if (pm('earth', 'Petrify')) {
       t.stagHits = t.stagHits.filter(h => W.time - h < 5); t.stagHits.push(W.time);
       if (t.stagHits.length >= 3) { t.stun = Math.max(t.stun, 2); t.stagHits = []; txt(t.x, t.y - 30, 'Petrified', ELEMENTS.earth.c, true); }

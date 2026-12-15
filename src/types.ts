@@ -79,6 +79,8 @@ export interface Txt { x: number; y: number; s: string; c: string; t: number; bi
 export interface ElementDef {
   id: El; name: string; c: string; kind: 'base' | 'derived'; parents?: [El, El];
   status: string; desc: string; ang: number;
+  /** Base elements: a short line naming the way of playing it, shown above the description. */
+  tag?: string;
   miles: Mile[];
 }
 export interface FormDef {
