@@ -15,7 +15,7 @@ const tmp = path.join(os.tmpdir(), 'carto-clean.json'); fs.writeFileSync(tmp, JS
   await p.getByText("I'm the GM").click(); await p.waitForTimeout(800);
   await p.getByText('Each map its own').click(); await p.waitForTimeout(1200);
   // "Import a map" on the home screen opens a file picker; give it the cleaned map.
-  const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByText('Import a map').click()]);
+  const [chooser] = await Promise.all([p.waitForEvent('filechooser'), p.getByText('Import a map', { exact: true }).click()]);
   await chooser.setFiles(tmp); await p.waitForTimeout(5000);
   const pick = p.getByText(/Cartographer|\.json/).filter({ visible: true }); // some versions ask which kind of file it is
   if (!(await p.locator('#btn-export').isVisible())) { await p.screenshot({ path: path.join(os.tmpdir(), 'carto-stuck.png') }); if (await pick.count()) { await pick.first().click(); await p.waitForTimeout(4000); } }
