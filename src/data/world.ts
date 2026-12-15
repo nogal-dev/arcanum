@@ -1,3 +1,4 @@
+import { MAP as HOLLOWMERE } from './maps/hollowmere';
 import type { El, EnemyDef, QuestDef, CharNode } from '../types';
 
 export const ENEMIES: Record<string, EnemyDef> = {
@@ -76,6 +77,10 @@ export interface ZoneDef {
   pits?: [number, number, number][];
   /** Darker, lit only around you. */
   dark?: boolean;
+  /** A picture drawn as the whole ground (from the Dungeon Cartographer); its houses and rocks are then invisible solids. */
+  art?: string;
+  /** Names drawn over buildings on art maps: x, y, text. */
+  signs?: [number, number, string][];
 }
 
 /** Deterministic scatter of rocks and trees so each zone looks the same every visit. */
@@ -92,33 +97,26 @@ function scatter(seed: number, n: number, w: number, h: number, rmin: number, rm
 const clearOf = (pts: [number, number, number][]) => (x: number, y: number) => pts.every(([px, py, pr]) => Math.hypot(x - px, y - py) > pr);
 
 export const ZONES: Record<string, ZoneDef> = {
-  hub: (() => {
-    const houses: House[] = [
-      [560, 290, 170, 120, '#7a4a3a', 'Watch house'], [1000, 290, 150, 110, '#5b4a8a', "Maren's cottage"],
-      [460, 700, 210, 130, '#8a5a2a', 'The Quiet Hearth'], [230, 330, 130, 100, '#6a4a3a'], [220, 560, 120, 100, '#704838'],
-      [1190, 760, 140, 100, '#6a4a3a'], [1250, 270, 130, 100, '#7a4a3a'], [830, 830, 140, 100, '#704838'],
-    ];
-    const blocked = (x: number, y: number) => houses.some(([hx, hy, hw, hh]) => x > hx - 50 && x < hx + hw + 50 && y > hy - 50 && y < hy + hh + 60)
-      || Math.hypot(x - 800, y - 560) < 260 || (y > 500 && y < 620 && x > 800) || (x > 200 && x < 470 && y > 830 && y < 1010) || (x > 720 && x < 880 && y < 560);
-    return {
-      id: 'hub', name: 'Hollowmere', w: 1600, h: 1100, ground: '#1d2a22', speck: '#2a3a2e', lvl: [0, 0] as [number, number], safe: true,
-      spawns: [], spawn: [800, 650] as [number, number], fountain: [800, 560] as [number, number],
-      exits: [{ x: 1560, y: 490, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' },
-        { x: 740, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],
-      houses,
-      paths: [[[800, 560], [800, 0]], [[800, 560], [1600, 560]], [[800, 560], [645, 430]], [[800, 560], [1075, 420]], [[800, 560], [565, 850]], [[800, 560], [900, 950]], [[645, 430], [295, 450]], [[800, 560], [280, 680]], [[1075, 420], [1315, 390]], [[900, 950], [1260, 880]]],
-      fences: [[200, 850, 270, 160]],
-      npcs: [
-        { id: 'tobin', name: 'Warden Tobin', x: 645, y: 450, c: '#d8b36a', role: 'Quests' },
-        { id: 'maren', name: 'Old Maren', x: 1075, y: 440, c: '#b9a8ff', role: 'Teacher' },
-        { id: 'ysolde', name: 'Ysolde', x: 565, y: 870, c: '#e0a080', role: 'Innkeeper' },
-        { id: 'pell', name: 'Pell', x: 495, y: 930, c: '#a8c070', role: 'Farmer' },
-        { id: 'harl', name: 'Harl', x: 1480, y: 470, c: '#9aa8b8', role: 'Gate guard' },
-        { id: 'bram', name: 'Bram', x: 880, y: 660, c: '#f0c060', role: 'Village child' },
-      ],
-      rocks: scatter(7, 70, 1600, 1100, 16, 30, (x, y) => !blocked(x, y)),
-    };
-  })(),
+  // Hollowmere is drawn from a Dungeon Cartographer map (maps/hollowmere.carto.json): one map square is 48 units.
+  // Its buildings, trees, well and carts are the solids; we add our own names, people and exits.
+  hub: {
+    id: 'hub', name: 'Hollowmere', w: HOLLOWMERE.w, h: HOLLOWMERE.h, ground: '#2f5a26', speck: '#3a6a30', lvl: [0, 0] as [number, number], safe: true,
+    art: HOLLOWMERE.img,
+    spawns: [], spawn: [1500, 1268] as [number, number],
+    exits: [{ x: 2888, y: 1106, w: 40, h: 140, to: 'cinder', tx: 90, ty: 600, label: 'Cinder Road' },
+      { x: 1380, y: 0, w: 120, h: 40, to: 'deep1', tx: 700, ty: 860, label: 'Stoneheart Deep (level 2–6)' }],
+    houses: HOLLOWMERE.rects.map(([x, y, w, h]) => [x, y, w, h, ''] as House),
+    rocks: HOLLOWMERE.circles,
+    signs: [[1536, 1380, 'The Quiet Hearth'], [1968, 470, 'Hall of the Seven'], [1056, 518, 'Smithy'], [888, 1382, 'General store'], [312, 1478, 'Farm']],
+    npcs: [
+      { id: 'tobin', name: 'Warden Tobin', x: 1310, y: 1090, c: '#d8b36a', role: 'Quests' },
+      { id: 'maren', name: 'Old Maren', x: 1968, y: 1100, c: '#b9a8ff', role: 'Teacher' },
+      { id: 'ysolde', name: 'Ysolde', x: 1650, y: 1350, c: '#e0a080', role: 'Innkeeper' },
+      { id: 'pell', name: 'Pell', x: 360, y: 1830, c: '#a8c070', role: 'Farmer' },
+      { id: 'harl', name: 'Harl', x: 2800, y: 1080, c: '#9aa8b8', role: 'Gate guard' },
+      { id: 'bram', name: 'Bram', x: 1560, y: 1250, c: '#f0c060', role: 'Village child' },
+    ],
+  },
   cinder: {
     id: 'cinder', name: 'Cinder Road', w: 2600, h: 1200, ground: '#2a1d19', speck: '#3a2620', lvl: [1, 4],
     spawns: [
@@ -128,7 +126,7 @@ export const ZONES: Record<string, ZoneDef> = {
     ],
     boss: { x: 2300, y: 520, type: 'warden' },
     exits: [
-      { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 1500, ty: 560, label: 'Hollowmere' },
+      { x: 0, y: 530, w: 40, h: 140, to: 'hub', tx: 2830, ty: 1176, label: 'Hollowmere' },
       { x: 2560, y: 980, w: 40, h: 140, to: 'marsh', tx: 90, ty: 400, label: 'Saltmarsh' },
       { x: 1300, y: 0, w: 120, h: 40, to: 'forge1', tx: 700, ty: 860, label: 'The Ember Forge (level 4–7)' },
     ],
@@ -198,7 +196,7 @@ function dungeonZones(d: DungeonDef): Record<string, ZoneDef> {
   return out;
 }
 export const DUNGEONS: DungeonDef[] = [
-  { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'hub', x: 800, y: 90, label: 'Leave the mine' },
+  { key: 'deep', name: 'Stoneheart Deep', el: 'earth', ground: '#1a1612', speck: '#2b2219', hazard: 'rockfall', out: { zone: 'hub', x: 1440, y: 90, label: 'Leave the mine' },
     lvls: [[2, 3], [3, 4], [4, 5], [5, 5]], bossRoom: 'The heart of the mine', boss: 'stoneheart', guards: 'pebble',
     floors: [[['pebble']], [['pebble'], ['spiker'], ['pebble', 'spiker']], [['pebble', 'spiker'], ['quaker', 'pebble'], ['spiker', 'quaker'], ['golem', 'pebble']]] },
   { key: 'forge', name: 'The Ember Forge', el: 'fire', ground: '#22140f', speck: '#3a1d14', hazard: 'eruption', out: { zone: 'cinder', x: 1360, y: 90, label: 'Leave the forge' },

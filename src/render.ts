@@ -14,6 +14,8 @@ const TAU = Math.PI * 2;
 const circle = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x, y, r, 0, TAU); };
 
 const PATHS = new Map<string, Path2D>();
+const ART = new Map<string, HTMLImageElement>();
+function artImage(src: string): HTMLImageElement { let im = ART.get(src); if (!im) { im = new Image(); im.src = src; ART.set(src, im); } return im; }
 const trail: [number, number][] = [];
 /** Mouse button prompts (Kenney input prompts) for the first two spell slots. */
 const MOUSE = ['asset:mouse-left.svg', 'asset:mouse-right.svg'].map(src => { const im = new Image(); im.src = src; return im; });
@@ -40,12 +42,16 @@ export function draw(): void {
   if (W.shake > 0 && settings.shake) { const m = W.shake * 22; ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m); }
   ctx.translate(-cx, -cy);
 
-  // ground with a fixed speckle pattern
+  // ground: a Cartographer picture, or plain ground with a fixed speckle pattern
+  const art = z.art ? artImage(z.art) : null;
+  if (art) { ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h); if (art.complete && art.naturalWidth) ctx.drawImage(art, 0, 0, z.w, z.h); }
+  else {
   ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h);
   ctx.fillStyle = z.speck;
   for (let gx = Math.floor(cx / 48) * 48; gx < cx + VW + 48; gx += 48) for (let gy = Math.floor(cy / 48) * 48; gy < cy + VH + 48; gy += 48) {
     const h = Math.sin(gx * 12.9898 + gy * 78.233) * 43758.5453, f = h - Math.floor(h);
     if (f < .35) ctx.fillRect(gx + f * 40, gy + (f * 97 % 1) * 40, 3, 3);
+  }
   }
   // village: paths, plaza and fountain, fields and fences
   ctx.lineCap = 'round'; ctx.lineJoin = 'round';
@@ -68,7 +74,7 @@ export function draw(): void {
     ctx.strokeStyle = '#8a6a44'; ctx.lineWidth = 4; ctx.strokeRect(fx, fy, fw, fh);
     ctx.fillStyle = '#8a6a44'; for (let x = fx; x <= fx + fw; x += 30) { ctx.fillRect(x - 3, fy - 4, 6, 8); ctx.fillRect(x - 3, fy + fh - 4, 6, 8); }
   }
-  for (const [rx, ry, rr] of z.rocks) {
+  for (const [rx, ry, rr] of art ? [] : z.rocks) {
     if (rx < cx - 60 || rx > cx + VW + 60 || ry < cy - 60 || ry > cy + VH + 60) continue;
     ctx.fillStyle = '#00000055'; circle(rx + 5, ry + 6, rr); ctx.fill();
     if (z.safe) { ctx.fillStyle = '#2f5a38'; circle(rx, ry, rr); ctx.fill(); ctx.fillStyle = '#3c7046'; circle(rx - rr * .25, ry - rr * .25, rr * .6); ctx.fill(); }
@@ -87,7 +93,13 @@ export function draw(): void {
     ctx.globalAlpha = W.tide.high ? .35 : (W.tide.phase - 8.5) / 1.5 * .2; ctx.fillStyle = '#2a6ab8'; ctx.fillRect(0, 0, z.w, z.h); ctx.globalAlpha = 1;
     for (const [px, py, pw, ph] of z.platforms || []) { ctx.fillStyle = '#3a4a58'; ctx.fillRect(px, py, pw, ph); ctx.strokeStyle = '#9fc8e8'; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph); }
   }
-  for (const [hx, hy, hw, hh, roof, sign] of z.houses || []) {
+  for (const [sx, sy, text] of z.signs || []) {
+    // A small plaque over the building.
+    ctx.font = `700 13px ${FT}`; const w = ctx.measureText(text).width / 2 + 10;
+    ctx.fillStyle = '#0d0b1cd0'; ctx.beginPath(); ctx.roundRect(sx - w, sy - 12, w * 2, 24, 4); ctx.fill();
+    ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 1.2; ctx.stroke(); ctx.fillStyle = '#f1e6c8'; inkText(text, sx, sy);
+  }
+  for (const [hx, hy, hw, hh, roof, sign] of art ? [] : z.houses || []) {
     ctx.fillStyle = '#00000066'; ctx.fillRect(hx + 8, hy + 10, hw, hh);
     ctx.fillStyle = '#6b5a44'; ctx.fillRect(hx, hy + hh * .45, hw, hh * .55);
     ctx.fillStyle = '#3a2c20'; ctx.fillRect(hx + hw / 2 - 12, hy + hh - 30, 24, 30);

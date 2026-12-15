@@ -30,6 +30,15 @@ for o in d['objects']:
         circles.append([R(o['x'] + o.get('w', 2) / 2), R(o['y'] + o.get('h', 2) / 2), R(.9)])
     elif t == 'statue':
         circles.append([R(o['x'] + .5), R(o['y'] + .5), R(.45)])
+    elif t == 'trCoachTeam':  # coach and horses, about 4 by 1.5 squares; r 1 or 3 means it lies along x
+        w, h = (4, 1.5) if o.get('r', 0) % 2 else (1.5, 4)
+        rects.append([R(o['x']), R(o['y']), R(w), R(h)])
+    elif t == 'trFarmCart':
+        rects.append([R(o['x'] + .2), R(o['y'] + .2), R(1.3), R(2.2)])
+    elif t == 'trOx':
+        circles.append([R(o['x'] + .5), R(o['y'] + .6), R(.5)])
+    elif t in ('questBoardTop', 'signpost'):
+        circles.append([R(o['x'] + .5), R(o['y'] + .5), R(.35)])
     elif t == 'plc' and o.get('w'):
         places.append({'name': o.get('lbl', ''), 'x': R(o['x']), 'y': R(o['y']), 'w': R(o['w']), 'h': R(o['h'])})
     elif o.get('k') == 'r':
