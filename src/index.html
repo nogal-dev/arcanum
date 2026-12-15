@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arcanum: Elemental Idle ARPG</title>
+<meta name="claude:search" content="A top-down elemental magic arena game with a radial skill tree. Choose a starting element, begin with a ball spell, then unlock new spell shapes (nova, chain, lance, rune) and more elements with gold. Mixing fire, frost, lightning and earth on the same enemy triggers combos like steam, shatter, overload and magnetize. Incremental ARPG with waves and permanent upgrades.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f2f0f7;--panel:#fff;--ink:#1d1b2e;--mut:#6b6885;--line:#d9d5e8;--acc:#6a4cff;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e0d1a;--panel:#181628;--ink:#ecebf7;--mut:#8f8cae;--line:#2d2a47;--acc:#9a85ff;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e0d1a;--panel:#181628;--ink:#ecebf7;--mut:#8f8cae;--line:#2d2a47;--acc:#9a85ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 Georgia,"Times New Roman",serif}
+#app{display:flex;gap:14px;padding:14px;max-width:1180px;margin:0 auto;flex-wrap:wrap}
+#main{flex:1 1 620px;min-width:0}
+canvas{width:100%;display:block;border-radius:10px;background:#12102a;border:1px solid var(--line);cursor:crosshair;touch-action:none}
+#side{flex:1 1 280px;max-width:420px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px}
+h1{font-size:26px;margin:0 0 2px;letter-spacing:.5px}
+h2{font-size:17px;margin:18px 0 6px}
+.sub,.hint{color:var(--mut);font-size:13px;margin:0}
+.hint{margin-top:8px}
+#stats{display:flex;gap:14px;margin:10px 0;font-size:14px;flex-wrap:wrap}
+.btn{font:inherit;border-radius:8px;padding:9px 16px;cursor:pointer;border:1px solid var(--line);background:transparent;color:inherit;min-height:40px}
+.btn.primary{background:#9a85ff;border-color:#9a85ff;color:#14112a;font-weight:bold}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.wide{width:100%}
+.spell{display:flex;align-items:center;gap:8px;padding:6px 0;border-bottom:1px solid var(--line);flex-wrap:wrap}
+.spell .key{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid var(--line);border-radius:5px;font-size:12px}
+.spell .nm{width:46px}
+.chips{display:flex;gap:5px;flex-wrap:wrap}
+.chip{font:inherit;font-size:13px;border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:3px 10px;cursor:pointer;min-height:30px}
+.chip[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#1a1630}
+#combos{list-style:none;padding:0;margin:0}
+#combos li{padding:6px 0;border-bottom:1px solid var(--line);font-size:13px;color:var(--mut)}
+#combos li.on{color:var(--ink)}
+#combos .pair{color:var(--mut)}
+:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+
+#tree{position:fixed;inset:0;z-index:10;background:#0b0a18;color:#ecebf7;display:flex;flex-direction:column;gap:10px;padding:16px 20px;overflow:auto}
+#tree[hidden]{display:none}
+.tree-row{display:flex;gap:16px;max-width:1240px;width:100%;margin:0 auto}
+.tree-head{justify-content:space-between;align-items:flex-end}
+.tree-head h2{font-size:30px;margin:0;line-height:1.1}
+.tree-head p{margin:4px 0 0;color:#a9a4cc;font-size:15px;max-width:66ch}
+.tree-gold{font-size:20px;white-space:nowrap}
+.tree-gold b{color:#ffd76a}
+.tree-body{flex:1;min-height:360px}
+#tree-svg{flex:1;min-width:0;height:100%;max-height:calc(100vh - 170px)}
+#tree-info{width:300px;flex:none;background:#181628;border:1px solid #2d2a47;border-radius:10px;padding:16px;align-self:flex-start}
+#tree-info h3{margin:0 0 2px;font-size:21px}
+#tree-info p{margin:0 0 10px}
+#tree-info .kind,#tree-info .mut{color:#a9a4cc;font-size:13px}
+#tree-info .cost{margin:14px 0 12px}
+.tree-foot{justify-content:space-between}
+#tree .btn{border-color:#3a3660}
+.node{cursor:pointer}
+.node:focus{outline:none}
+.node:focus-visible circle:nth-last-of-type(1){stroke:#fff}
+.nm{fill:#d9d4f5;font:13px Georgia,serif;text-anchor:middle}
+.nm.off{fill:#5b5689}
+.rk{fill:#a9a4cc;font:11px Georgia,serif;text-anchor:middle}
+@media (max-width:760px){.tree-body{flex-direction:column}#tree-info{width:auto;align-self:stretch}#tree-svg{flex:none;height:auto;max-height:none}.tree-head{flex-direction:column;align-items:flex-start}}
+</style></head><body>
+<div id="app">
+  <div id="main">
+    <canvas id="c" width="800" height="500" aria-label="Arena"></canvas>
+    <p class="hint">WASD to move, mouse to aim. Click or press 1 to cast your ball, 2 to 5 for other shapes. Press T for the skill tree.</p>
+  </div>
+  <div id="side">
+    <h1>Arcanum</h1><p class="sub">Survive waves, spend gold, master the elements.</p>
+    <div id="stats"></div>
+    <button class="btn wide" id="open-tree">Open skill tree (T)</button>
+    <h2>Spellbook</h2><p class="sub">Choose which element each shape casts.</p>
+    <div id="book"></div>
+    <h2>Combos</h2><p class="sub">Hit an enemy carrying one element's status with a different element.</p>
+    <ul id="combos"></ul>
+  </div>
+</div>
+
+<div id="tree" hidden role="dialog" aria-labelledby="tree-title">
+  <div class="tree-row tree-head">
+    <div><h2 id="tree-title">Skill tree</h2><p id="tree-sub"></p></div>
+    <div class="tree-gold" id="tree-gold"></div>
+  </div>
+  <div class="tree-row tree-body">
+    <svg id="tree-svg" viewBox="0 10 1000 725" aria-label="Skill tree"></svg>
+    <aside id="tree-info"></aside>
+  </div>
+  <div class="tree-row tree-foot">
+    <button class="btn" id="tree-reset">Reset progress</button>
+    <button class="btn primary" id="tree-go">Start run</button>
+  </div>
+</div>
+<script>
+/*__SCRIPT__*/
+</script>
+</body></html>

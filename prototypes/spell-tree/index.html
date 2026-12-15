@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<title>Arcanum spell tree prototype</title>
+<meta name="claude:search" content="An interactive prototype of the two radial skill trees for Arcanum, an elemental magic incremental ARPG. The element tree has fire, earth, water and wind at the four compass points with derived elements (steel, plant, frost, lightning) between them; the form tree grows from the ball into lance, nova, chain, rune and wave. Every mastery level offers a choice of two upgrades, with the skipped one unlocking later through deep mastery; milestones add big variations. Preview any element and form spell.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#100e22;--panel:#18152f;--line:#2d2950;--ink:#ecebf7;--mut:#a29dc8;--dim:#5b5689;--arc:#b9a8ff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:radial-gradient(ellipse at 30% -10%,#2a1f55 0,transparent 55%),var(--bg);color:var(--ink);font:16px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+header{max-width:1240px;margin:0 auto;padding:26px 18px 6px;display:flex;flex-wrap:wrap;gap:12px 24px;align-items:flex-end;justify-content:space-between}
+h1{font:700 clamp(28px,4vw,42px)/1.05 Cinzel,serif;margin:0;letter-spacing:.5px}
+header p{margin:6px 0 0;color:var(--mut);max-width:70ch}
+.tools{display:flex;gap:8px;flex-wrap:wrap}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:transparent;border:1px solid var(--line);border-radius:8px;padding:8px 14px;min-height:40px}
+.btn:hover{border-color:var(--arc)}
+main{max-width:1240px;margin:0 auto;padding:12px 18px 40px;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:22px;align-items:start}
+@media(max-width:980px){main{grid-template-columns:minmax(0,1fr)}}
+.tabs{display:flex;gap:6px;margin-bottom:8px}
+.tab{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 18px;font:600 16px Cinzel,serif;min-height:40px}
+.tab[aria-selected=true]{background:var(--arc);border-color:var(--arc);color:#17132e}
+.note{color:var(--mut);font-size:14px;margin:0 0 4px;max-width:70ch}
+svg.tree{width:100%;height:auto;display:block;max-height:calc(100vh - 40px)}
+.n{cursor:pointer}
+.n:focus{outline:none}
+.n:focus-visible .ring{stroke:#fff;stroke-width:2}
+.lbl{font:13px "Alegreya Sans",sans-serif;fill:var(--mut)}
+.lbl.on{fill:var(--ink)}
+.hl{font:700 15px "Alegreya Sans",sans-serif;fill:var(--ink);text-anchor:middle}
+.hl.off{fill:var(--dim)}
+.lvt{font:12px "Alegreya Sans",sans-serif;fill:var(--mut);text-anchor:middle}
+.hl,.lvt,.lbl{paint-order:stroke;stroke:#100e22;stroke-width:4px;stroke-linejoin:round}
+.ctr{font:700 14px Cinzel,serif;fill:var(--ink);text-anchor:middle}
+aside{position:sticky;top:14px;display:flex;flex-direction:column;gap:14px}
+@media(max-width:980px){aside{position:static}}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+.card h3{font:700 22px/1.15 Cinzel,serif;margin:0 0 2px}
+.card .k{color:var(--mut);font-size:13px;margin:0 0 8px}
+.card p{margin:0 0 8px}
+.src{font-size:13px;color:var(--mut)}
+.lv{display:flex;gap:6px;margin:8px 0 4px}
+.lv button{flex:1;height:40px;border:1px solid var(--line);background:transparent;border-radius:8px}
+.lv button:hover{border-color:var(--arc)}
+.chips{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 12px;font-size:14px;min-height:34px}
+.chip[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#17132e;font-weight:700}
+.chip:disabled{opacity:.3;cursor:not-allowed}
+.big{font:700 18px/1.2 "Alegreya Sans",sans-serif;margin:6px 0 2px}
+ul.vars{list-style:none;padding:0;margin:6px 0 0}
+ul.vars li{padding:7px 0;border-top:1px solid var(--line);font-size:15px}
+ul.vars li span{color:var(--mut);font-size:13px;display:block}
+ul.vars li.off{opacity:.45}
+.bar{height:6px;border-radius:3px;background:#26224a;margin:6px 0 2px;overflow:hidden}
+.bar i{display:block;height:100%}
+.grid{display:grid;grid-template-columns:62px repeat(6,minmax(0,1fr));gap:3px;font-size:11px}
+.grid .h{color:var(--mut);text-align:center}
+.grid .rh{color:var(--mut);display:flex;align-items:center;font-size:12px}
+.cell{border:1px solid var(--line);background:transparent;border-radius:5px;height:28px;padding:0;position:relative}
+.cell .d{display:block;width:9px;height:9px;border-radius:50%;margin:auto;background:var(--c)}
+.cell.cur{border-color:#fff}
+.cell .st{position:absolute;top:0;right:2px;font-size:10px;color:#ffd76a}
+.cell .st.no{color:var(--dim)}
+.cell:disabled{opacity:.25;cursor:not-allowed}
+.toggle{margin-top:6px;width:100%}
+.bar{position:relative}
+.bar em{position:absolute;top:0;bottom:0;width:2px;background:#fff8}
+#detail{max-height:calc(100vh - 28px);overflow:auto}
+@media(max-width:980px){#detail{max-height:none}}
+.ladder{margin-top:10px;display:flex;flex-direction:column;gap:5px}
+.step{display:grid;grid-template-columns:26px minmax(0,1fr) minmax(0,1fr);gap:5px;align-items:stretch}
+.step.mile{grid-template-columns:26px minmax(0,1fr)}
+.lvn{display:grid;place-items:center;font-size:12px;color:var(--mut);border-radius:6px;background:#1f1b3b}
+.mile .lvn{background:var(--c);color:#17132e;font-weight:700;opacity:.35}
+.mile.open .lvn{opacity:1}
+.opt,.ms{border:1px solid var(--line);background:transparent;border-radius:7px;padding:6px 8px;font-size:13px;text-align:left;line-height:1.25;min-height:40px}
+.opt small,.ms small{display:block;font-size:11px;color:var(--mut);margin-top:2px}
+.ms{border-color:color-mix(in srgb,var(--c) 40%,transparent)}
+.mile:not(.open) .ms{opacity:.45}
+.opt.locked{opacity:.35;cursor:default}
+.opt.avail{border-color:#ffd76a;color:#ffd76a}
+.opt.pick{background:var(--c);border-color:var(--c);color:#17132e;font-weight:700}
+.opt.pick small{color:#17132ecc}
+.opt.deep{border-color:var(--c);border-style:dashed;color:var(--c);opacity:1;cursor:default}
+.opt.later{color:var(--mut)}
+.opt:not(:disabled):hover{border-color:#fff}
+
+:focus-visible{outline:2px solid var(--arc);outline-offset:2px}
+</style></head><body>
+<header>
+  <div>
+    <h1>Arcanum spell trees</h1>
+    <p>Every mastery level gives something. Between the big milestones, each level offers a choice of two upgrades. The one you skip keeps growing and unlocks ten levels later, so early on you choose, and with deep mastery you have everything. Click an element or form to see its path and pick.</p>
+  </div>
+  <div class="tools">
+    <button class="btn" id="start">Fresh start</button>
+    <button class="btn" id="sample">Mid-game sample</button>
+    <button class="btn" id="maxall">Endgame</button>
+  </div>
+</header>
+<main>
+  <section>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" id="t-el" aria-selected="true">Elements</button>
+      <button class="tab" role="tab" id="t-fo" aria-selected="false">Forms</button>
+    </div>
+    <p class="note" id="tnote"></p>
+    <svg class="tree" id="tree" viewBox="-380 -380 760 760" aria-label="Skill tree"></svg>
+  </section>
+  <aside>
+    <div class="card" id="detail"></div>
+    <div class="card" id="preview"></div>
+    <div class="card">
+      <p class="k">Every spell. A star marks a sample fusion, gold when unlocked.</p>
+      <div class="grid" id="grid"></div>
+    </div>
+  </aside>
+</main>
+<script>
+{
+const MAX = 30, SPILL = .25, NEED = 5, FIRST = 3, DEEP = 10;
+const ICON = {
+  fire:'<path d="M1,-11 C7,-4 9,2 7,6 A7,7 0 0 1 -7,6 C-9,1 -5,-2 -3,-6 C-2,-2 0,-1 1,-11Z" fill="currentColor"/>',
+  earth:'<polygon points="-10,7 -3,-5 1,1 4,-8 10,7" fill="currentColor"/>',
+  wind:'<g fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M-10,-4 H4 A3.5,3.5 0 1 0 0,-8"/><path d="M-10,1 H8 A3.5,3.5 0 1 1 4,5"/><path d="M-10,6 H-1"/></g>',
+  water:'<path d="M0,-11 C5,-3 8,1 8,4 A8,8 0 0 1 -8,4 C-8,1 -5,-3 0,-11Z" fill="currentColor"/>',
+  frost:'<g stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><line y1="-10" y2="10"/><line x1="-8.7" y1="-5" x2="8.7" y2="5"/><line x1="-8.7" y1="5" x2="8.7" y2="-5"/></g>',
+  steel:'<path d="M9,-11 L11,-9 L-2,4 L-4,2 Z" fill="currentColor"/><path d="M-7,-1 L1,7 M-8,8 L-4,4" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
+  plant:'<path d="M-8,9 C-9,-5 3,-10 10,-10 C10,-1 4,9 -8,9Z" fill="currentColor"/>',
+  lightning:'<polygon points="2,-11 -6,1 -1,1 -3,11 6,-2 1,-2" fill="currentColor"/>',
+  ball:'<circle r="7" fill="currentColor"/>',
+  nova:'<circle r="9" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="2.5" fill="currentColor"/>',
+  chain:'<polyline points="-10,6 -4,-6 2,6 8,-6" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linejoin="round"/>',
+  lance:'<line x1="-9" y1="9" x2="7" y2="-7" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><polygon points="11,-11 2,-8 8,-2" fill="currentColor"/>',
+  rune:'<polygon points="0,-10 8,0 0,10 -8,0" fill="none" stroke="currentColor" stroke-width="2.5"/><circle r="2.2" fill="currentColor"/>',
+  wave:'<g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M-10,6 Q0,-12 10,6"/><path d="M-6,9 Q0,-2 6,9"/></g>',
+};
+
+// kind: 'base' (learned on its own), 'derived' (needs both parents at NEED). angle in degrees, 0 = east.
+const ELS = [
+  { id:'fire', name:'Fire', c:'#ff7a3d', ang:-90, kind:'base', status:'Burning', desc:'Sets enemies burning for damage over time.', nodes:[
+    [3,'Kindling','Burning lasts 50% longer.'],[6,'Stoke','Burning stacks up to three times.'],[10,'Combustion','Burning enemies explode when they die.'],[15,'Wildfire','Burning spreads to a nearby enemy every 2 seconds.'],[20,'Searing','Burning enemies take 20% more fire damage.']]},
+  { id:'steel', name:'Steel', c:'#a9bccf', ang:-45, kind:'derived', parents:['fire','earth'], status:'Sundered', desc:'Earth forged in fire. Cuts through armour; sundered enemies take more damage from every hit.', nodes:[
+    [3,'Honed','Steel hits deal 20% more damage to enemies at full health.'],[6,'Shrapnel','Steel hits scatter fragments into enemies behind the target.'],[10,'Sunder','Sundered enemies take 30% more damage from every hit.'],[15,'Magnetic','Steel spells curve toward the nearest enemy.'],[20,'Bladestorm','A sundered enemy that dies bursts into blades that fly at nearby enemies.']]},
+  { id:'earth', name:'Earth', c:'#c99a66', ang:0, kind:'base', status:'Staggered', desc:'Hits harder and knocks enemies back.', nodes:[
+    [3,'Heavy','Knockback is 50% stronger.'],[6,'Aftershock','Staggered enemies take a second, smaller hit half a second later.'],[10,'Tremor','Earth hits stun for half a second.'],[15,'Fault line','Killing a staggered enemy cracks the ground toward the next one.'],[20,'Petrify','Enemies staggered three times in five seconds turn to stone.']]},
+  { id:'plant', name:'Plant', c:'#6cc96a', ang:45, kind:'derived', parents:['earth','water'], status:'Rooted', desc:'Roots enemies in place.', nodes:[
+    [3,'Thorns','Rooted enemies take damage when they struggle.'],[6,'Overgrowth','Roots last 50% longer.'],[10,'Sap','Hitting rooted enemies heals you a little.'],[15,'Spores','Rooted enemies that die release spores that root others.'],[20,'Grove','A sapling grows where a rooted enemy dies and fights for you.']]},
+  { id:'water', name:'Water', c:'#3f8cff', ang:90, kind:'base', status:'Soaked', desc:'Soaks enemies, making them easier to affect.', nodes:[
+    [3,'Drench','Soaked lasts twice as long.'],[6,'Undertow','Soaked enemies move 25% slower.'],[10,'Conductive','Soaked enemies take 15% more damage from every element.'],[15,'Tidal','Every fifth water hit releases a wave.'],[20,'Riptide','A soaked enemy that dies splashes soak onto everyone nearby.']]},
+  { id:'frost', name:'Frost', c:'#8fdcff', ang:135, kind:'derived', parents:['water','wind'], status:'Chilled', desc:'Chills enemies, slowing them down.', nodes:[
+    [3,'Chill','Chilled enemies are slowed by 40%.'],[6,'Brittle','Chilled enemies take 25% more earth damage.'],[10,'Deep freeze','Chilling an enemy three times freezes it solid.'],[15,'Frostbite','Frozen enemies take damage over time.'],[20,'Glacial','Frozen enemies shatter into icy shards when they die.']]},
+  { id:'wind', name:'Wind', c:'#dfe9ee', ang:180, kind:'base', status:'Swept', desc:'Pushes and pulls enemies around.', nodes:[
+    [3,'Gust','Wind hits push enemies away from you.'],[6,'Tailwind','Casting wind gives you 20% movement speed for 2 seconds.'],[10,'Vortex','Swept enemies are pulled toward the point of impact.'],[15,'Razor','Wind spells pierce one more enemy.'],[20,'Cyclone','Every tenth wind cast leaves a lingering tornado.']]},
+  { id:'lightning', name:'Lightning', c:'#ffe45c', ang:-135, kind:'derived', parents:['wind','fire'], status:'Shocked', desc:'Shocked enemies take 25% more damage.', nodes:[
+    [3,'Spark','Lightning hits jump to one nearby enemy for small damage.'],[6,'Charged','Shock lasts 50% longer.'],[10,'Conduit','Shocked enemies take 50% more damage instead of 25%.'],[15,'Thunderclap','Every fifth lightning hit calls a bolt down from the sky.'],[20,'Storm','Shocked enemies near each other zap one another.']]},
+];
+const FORMS = [
+  { id:'ball', name:'Ball', ang:-90, kind:'start', desc:'A projectile that bursts on impact. Every mage starts here.', nodes:[
+    [3,'Swift','Balls fly 30% faster.'],[6,'Split','Balls split in two on impact.'],[10,'Ricochet','Balls bounce to another enemy once.'],[15,'Volley','Cast three balls in a fan.'],[20,'Orbit','Two balls circle you between casts.']]},
+  { id:'chain', name:'Chain', ang:-30, kind:'derived', parents:['ball','lance'], desc:'Strikes one enemy, then jumps to the next.', nodes:[
+    [3,'Arc','Jumps to one more enemy.'],[6,'Fork','The first jump splits in two.'],[10,'Return','The chain comes back to its first target.'],[15,'Overcharge','Each jump hits harder instead of weaker.'],[20,'Web','Chained enemies share the damage any of them takes.']]},
+  { id:'lance', name:'Lance', ang:30, kind:'base', desc:'A line that pierces everything in its path.', nodes:[
+    [3,'Reach','Lances are 30% longer.'],[6,'Impale','The first enemy hit is pinned for a moment.'],[10,'Twin','Fires two parallel lances.'],[15,'Linger','The line stays and hits again after a second.'],[20,'Sweep','The lance sweeps across an arc.']]},
+  { id:'wave', name:'Wave', ang:90, kind:'derived', parents:['lance','nova'], desc:'A wide arc that rolls forward from you. Placeholder name and idea.', nodes:[
+    [3,'Broad','Waves are 30% wider.'],[6,'Momentum','Waves carry enemies along with them.'],[10,'Double','A second wave follows the first.'],[15,'Crash','Waves hit again when they reach the end of their path.'],[20,'Tsunami','Waves grow larger the farther they travel.']]},
+  { id:'nova', name:'Nova', ang:150, kind:'base', desc:'A ring that hits everything around you.', nodes:[
+    [3,'Wide','Radius is 25% larger.'],[6,'Echo','A second, smaller nova follows half a second later.'],[10,'Implode','Pulls enemies inward before it hits.'],[15,'Ripple','The nova travels outward as an expanding wave.'],[20,'Pulse','A weak nova pulses around you every 3 seconds on its own.']]},
+  { id:'rune', name:'Rune', ang:210, kind:'derived', parents:['ball','nova'], desc:'Marks the ground; it erupts after a short delay.', nodes:[
+    [3,'Quick','Runes erupt 40% sooner.'],[6,'Trap','Runes wait until an enemy steps on them.'],[10,'Pair','Place two runes per cast.'],[15,'Chain reaction','An eruption sets off nearby runes.'],[20,'Sigil','Runes last until triggered, up to five at once.']]},
+];
+for (const f of FORMS) f.c = '#b9a8ff';
+// Using a form teaches the forms next to it. Using a base element teaches the derived elements beside it.
+const NEIGH = {
+  ball:['lance','nova','chain','rune'], lance:['ball','nova','chain','wave'], nova:['ball','lance','rune','wave'],
+  chain:['ball','lance'], rune:['ball','nova'], wave:['lance','nova'],
+  fire:['steel','lightning'], earth:['steel','plant'], water:['plant','frost'], wind:['frost','lightning'],
+  steel:[], plant:[], frost:[], lightning:[],
+};
+const FUSIONS = {
+  'fire|ball':['Comet','Fire balls leave a trail of flame that burns anything crossing it.'],
+  'fire|nova':['Supernova','A fire nova draws in nearby burning and releases it all at once.'],
+  'earth|lance':['Fissure','An earth lance opens a crack that keeps staggering enemies on it.'],
+  'wind|nova':['Tornado','A wind nova becomes a spinning tornado that follows you.'],
+  'water|chain':['Torrent','A water chain flows between soaked enemies with no range limit.'],
+  'frost|rune':['Glacier','A frost rune leaves ice that freezes enemies who walk on it.'],
+};
+const ALL = [...ELS, ...FORMS];
+const byId = Object.fromEntries(ALL.map(x => [x.id, x]));
+const isEl = id => ELS.includes(byId[id]);
+const MILES = [3, 6, 10, 15, 20];
+const CHOICES = Array.from({ length: 19 }, (_, i) => i + 1).filter(L => !MILES.includes(L));
+
+// Two small upgrades offered at every level between milestones. {el}/{st}/{fo} are filled in per spoke.
+const EL_POOL = [
+  [[10,'{el} damage'],[15,'{st} duration']],
+  [[10,'{st} strength'],[6,'cast speed with {el}']],
+  [[8,'{el} area'],[10,'{el} damage']],
+  [[-6,'{el} mana cost'],[10,'{el} critical chance']],
+  [[15,'damage to {st} enemies'],[10,'combo damage with {el}']],
+];
+const FO_POOL = [
+  [[10,'{fo} damage'],[10,'{fo} area']],
+  [[-8,'{fo} cooldown'],[10,'{fo} range']],
+  [[10,'{fo} speed'],[10,'{fo} damage']],
+  [[-6,'{fo} mana cost'],[10,'{fo} critical chance']],
+  [[6,'{fo} cast speed'],[8,'{fo} area']],
+];
+function opts(x, L){
+  const i = CHOICES.indexOf(L), pool = isEl(x.id) ? EL_POOL : FO_POOL;
+  return pool[i % pool.length].map(([v, t]) => ({ v, t: t.replace('{el}', x.name).replace('{st}', (x.status || '').toLowerCase()).replace('{fo}', x.name) }));
+}
+const fmt = o => `${o.v > 0 ? '+' : ''}${o.v}% ${o.t}`;
+
+const st = { v:{}, pick:{}, off:new Set(), sel:'fire', tree:'el', el:'fire', form:'ball' };
+const lv = id => Math.floor(st.v[id] + 1e-9);
+function unlocked(id){
+  const x = byId[id];
+  if (x.kind === 'start') return true;
+  if (x.kind === 'base') return isEl(id) ? st.v[id] >= 1 : st.v[id] >= FIRST;
+  return x.parents.every(p => unlocked(p) && st.v[p] >= NEED);
+}
+const has = (id, L) => unlocked(id) && st.v[id] >= L;
+// State of option i at level L: locked, avail (reached, not chosen), pick, deep (the skipped one caught up), later.
+function optState(id, L, i){
+  if (!has(id, L)) return 'locked';
+  const p = st.pick[`${id}:${L}`];
+  if (p === undefined) return 'avail';
+  if (p === i) return 'pick';
+  return st.v[id] >= L + DEEP ? 'deep' : 'later';
+}
+const optOn = (id, L, i) => ['pick', 'deep'].includes(optState(id, L, i));
+const pending = id => CHOICES.filter(L => optState(id, L, 0) === 'avail').length;
+const fusionOpen = k => { const [e,f] = k.split('|'); return has(e,10) && has(f,10); };
+const on = key => !st.off.has(key);
+function lockText(id){
+  const x = byId[id];
+  if (x.kind === 'base') return isEl(id)
+    ? 'Not learned yet. Fight enemies that use it, or find a teacher.'
+    : `Understanding ${st.v[id].toFixed(1)} of ${FIRST}. Grows as you use the forms next to it.`;
+  return `Needs ${x.parents.map(p => `${byId[p].name} ${lv(p)}/${NEED}`).join(' and ')}. Understanding so far: ${st.v[id].toFixed(1)}.`;
+}
+
+function setAll(o, autoPick){
+  for (const x of ALL) st.v[x.id] = o[x.id] || 0;
+  st.off.clear(); st.pick = {};
+  if (autoPick) for (const x of ALL) {
+    // pick option 0 for everything reached, except the newest choice, which is left for the player
+    const reached = CHOICES.filter(L => has(x.id, L));
+    (autoPick === 'all' ? reached : reached.slice(0, -1)).forEach((L, i) => { st.pick[`${x.id}:${L}`] = i % 3 === 1 ? 1 : 0; });
+  }
+}
+const PRESETS = {
+  start:{ fire:1, ball:1 },
+  sample:{ fire:12, earth:6, wind:3, water:1, steel:4, lightning:1.5, ball:12, lance:6, nova:3.5, chain:3, rune:1.5, wave:1 },
+};
+function raise(id, d){
+  st.v[id] = Math.max(0, Math.min(MAX, st.v[id] + d));
+  if (d > 0) for (const n of NEIGH[id]) st.v[n] = Math.min(MAX, st.v[n] + d * SPILL);
+}
+
+// ---------- radial tree ----------
+let HUB = 100, R0 = 160;
+const STEP = 52;
+function pt(ang, r){ const a = ang * Math.PI / 180; return [Math.cos(a) * r, Math.sin(a) * r]; }
+function radiusOf(L){
+  const pts = [[0, HUB], ...MILES.map((m, i) => [m, R0 + STEP * i])];
+  for (let i = 1; i < pts.length; i++) {
+    const [a, ra] = pts[i-1], [b, rb] = pts[i];
+    if (L <= b) return ra + (rb - ra) * (L - a) / (b - a);
+  }
+  return R0 + STEP * 4;
+}
+
+function drawTree(){
+  const list = st.tree === 'el' ? ELS : FORMS;
+  [HUB, R0] = st.tree === 'el' ? [140, 215] : [115, 185];
+  const vb = st.tree === 'el' ? 500 : 465;
+  document.getElementById('tree').setAttribute('viewBox', `${-vb} ${-vb} ${vb*2} ${vb*2}`);
+  let lines = '', dots = '', nodes = '';
+  const hubPos = {};
+  for (const x of list) hubPos[x.id] = pt(x.ang, HUB);
+  for (const x of list) {
+    const [hx, hy] = hubPos[x.id], open = unlocked(x.id);
+    const from = x.kind === 'derived' ? x.parents : (st.tree === 'fo' && x.kind === 'base' ? ['ball'] : [null]);
+    for (const p of from) {
+      const [px, py] = p ? hubPos[p] : [0, 0];
+      lines += `<line x1="${px}" y1="${py}" x2="${hx}" y2="${hy}" stroke="${open ? x.c : '#2a2750'}" stroke-opacity="${open ? .55 : 1}" stroke-width="${open ? 3 : 2}"/>`;
+    }
+    const [ex, ey] = pt(x.ang, R0 + STEP * 4);
+    lines += `<line x1="${hx}" y1="${hy}" x2="${ex}" y2="${ey}" stroke="#26224a" stroke-width="3"/>`;
+    if (open && st.v[x.id] > 0) {
+      const [fx, fy] = pt(x.ang, radiusOf(Math.min(st.v[x.id], 20)));
+      lines += `<line x1="${hx}" y1="${hy}" x2="${fx}" y2="${fy}" stroke="${x.c}" stroke-width="3.5"/>`;
+    }
+    // the two-way choices between milestones, drawn as a pair of small dots across the spoke
+    const a = x.ang * Math.PI / 180, px = -Math.sin(a), py = Math.cos(a);
+    for (const L of CHOICES) {
+      const [cx, cy] = pt(x.ang, radiusOf(L));
+      [0, 1].forEach(i => {
+        const s = optState(x.id, L, i), sx = cx + px * (i ? 7 : -7), sy = cy + py * (i ? 7 : -7);
+        const fill = s === 'pick' || s === 'deep' ? x.c : s === 'avail' ? '#ffd76a' : '#15132a';
+        const stroke = s === 'locked' ? '#3a3666' : s === 'avail' ? '#ffd76a' : x.c;
+        dots += `<circle cx="${sx}" cy="${sy}" r="4" fill="${fill}" stroke="${stroke}" stroke-width="1.5" pointer-events="none"/>`;
+      });
+    }
+  }
+  for (const x of list) {
+    const cos = Math.cos(x.ang * Math.PI / 180), horiz = Math.abs(cos) > .9;
+    MILES.forEach((L, i) => {
+      const name = x.nodes[i][1];
+      const [nx, ny] = pt(x.ang, R0 + STEP * i), key = `${x.id}:${L}`, open = has(x.id, L), active = open && on(key);
+      const fill = active ? x.c : '#15132a', stroke = open ? x.c : '#3a3666', ink = active ? '#17132e' : open ? x.c : '#5b5689';
+      let lx, ly, anchor;
+      if (horiz) { lx = nx; ly = i % 2 ? ny + 32 : ny - 22; anchor = 'middle'; }
+      else { lx = nx + (cos >= -0.01 ? 20 : -20); ly = ny + 4; anchor = cos >= -0.01 ? 'start' : 'end'; }
+      nodes += `<g class="n" data-key="${key}" tabindex="0" role="button" aria-label="${name}, ${x.name} ${L}${open ? (active ? ', on' : ', off') : ', locked'}">
+        ${st.sel === key ? `<circle cx="${nx}" cy="${ny}" r="20" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="3 3"/>` : ''}
+        <circle class="ring" cx="${nx}" cy="${ny}" r="13" fill="${fill}" stroke="${stroke}" stroke-width="2"/>
+        <text x="${nx}" y="${ny + 4}" text-anchor="middle" style="font:11px sans-serif;fill:${ink}">${L}</text>
+        <text class="lbl${open ? ' on' : ''}" x="${lx}" y="${ly}" text-anchor="${anchor}">${name}</text></g>`;
+    });
+  }
+  for (const x of list) {
+    const [hx, hy] = hubPos[x.id], open = unlocked(x.id), learned = st.v[x.id] > 0, pend = open ? pending(x.id) : 0;
+    const deep = open && st.v[x.id] > 20;
+    nodes += `<g class="n" data-key="${x.id}" tabindex="0" role="button" aria-label="${x.name}, ${open ? 'mastery ' + lv(x.id) : 'locked'}${pend ? `, ${pend} choices waiting` : ''}">
+      ${st.sel === x.id ? `<circle cx="${hx}" cy="${hy}" r="34" fill="none" stroke="#fff" stroke-width="1.5" stroke-dasharray="4 4"/>` : ''}
+      ${deep ? `<circle cx="${hx}" cy="${hy}" r="30" fill="none" stroke="${x.c}" stroke-width="2" stroke-opacity=".6"/>` : ''}
+      <circle class="ring" cx="${hx}" cy="${hy}" r="26" fill="${open ? x.c : '#15132a'}" stroke="${open || learned ? x.c : '#3a3666'}" stroke-width="2.5" ${!open && learned ? 'stroke-dasharray="5 4"' : ''}/>
+      <g transform="translate(${hx},${hy}) scale(1.15)" style="color:${open ? '#17132e' : learned ? x.c : '#5b5689'}">${ICON[x.id]}</g>
+      ${pend ? `<circle cx="${hx + 20}" cy="${hy - 20}" r="10" fill="#ffd76a"/><text x="${hx + 20}" y="${hy - 16}" text-anchor="middle" style="font:700 12px sans-serif;fill:#17132e">${pend}</text>` : ''}</g>
+      <text class="hl${open ? '' : ' off'}" x="${hx}" y="${hy - 36}">${x.name}</text>
+      <text class="lvt" x="${hx}" y="${hy + 43}">${open ? `Mastery ${lv(x.id)}${deep ? ' · deep' : ''}` : 'Locked'}</text>`;
+  }
+  const centre = `<circle r="44" fill="#1d1940" stroke="#3a3666" stroke-width="2"/><text class="ctr" y="5">${st.tree === 'el' ? 'Elements' : 'Forms'}</text>`;
+  document.getElementById('tree').innerHTML = lines + centre + dots + nodes;
+  document.getElementById('tnote').textContent = st.tree === 'el'
+    ? 'Base elements sit at the compass points; each derived element sits between its two parents and opens once both reach mastery 5. The small dot pairs along each spoke are the level-by-level choices.'
+    : 'Every mage starts with the ball. Using a form teaches the forms next to it. Chain (ball + lance), rune (ball + nova) and wave (lance + nova) open once both parents reach mastery 5. The small dot pairs are the level-by-level choices.';
+}
+
+// ---------- side panel ----------
+function describe(key){
+  if (key.startsWith('fusion:')) {
+    const k = key.slice(7), [e,f] = k.split('|'), [n,d] = FUSIONS[k];
+    return { name:n, src:`Fusion of ${byId[e].name} and ${byId[f].name}`, desc:d, req:`${byId[e].name} 10 and ${byId[f].name} 10`, open:fusionOpen(k), c:'#ffd76a' };
+  }
+  const [id, L] = key.split(':'), x = byId[id], i = MILES.indexOf(+L), node = x.nodes[i];
+  return { name:node[1], src:`${x.name} milestone`, desc:node[2], req:`${x.name} mastery ${L}`, open:has(id, +L), c:x.c };
+}
+
+function ladder(x){
+  let h = '';
+  for (let L = 1; L <= 20; L++) {
+    if (MILES.includes(L)) {
+      const key = `${x.id}:${L}`, open = has(x.id, L), n = x.nodes[MILES.indexOf(L)];
+      h += `<div class="step mile${open ? ' open' : ''}" style="--c:${x.c}"><span class="lvn">${L}</span>
+        <button class="ms" data-key="${key}"><b>${n[1]}</b>${open && !on(key) ? ' (off)' : ''}<small>${n[2]}</small></button></div>`;
+      continue;
+    }
+    const o = opts(x, L);
+    h += `<div class="step" style="--c:${x.c}"><span class="lvn">${L}</span>${o.map((op, i) => {
+      const s = optState(x.id, L, i);
+      const tip = s === 'later' ? `<small>Also unlocks at ${L + DEEP}</small>` : s === 'deep' ? '<small>Unlocked by deep mastery</small>' : s === 'avail' ? '<small>Choose</small>' : '';
+      return `<button class="opt ${s}" data-opt="${x.id}:${L}:${i}" ${s === 'locked' || s === 'deep' ? 'disabled' : ''}>${fmt(op)}${tip}</button>`;
+    }).join('')}</div>`;
+  }
+  return h;
+}
+
+function renderDetail(){
+  const box = document.getElementById('detail');
+  const key = st.sel;
+  if (!key) { box.innerHTML = '<p>Click any circle in the tree.</p>'; return; }
+  if (byId[key]) {
+    const x = byId[key], open = unlocked(key), pend = open ? pending(key) : 0;
+    const type = isEl(key) ? (x.kind === 'derived' ? `Derived element: ${x.parents.map(p => byId[p].name).join(' + ')}` : 'Base element')
+      : x.kind === 'start' ? 'Starting form' : x.kind === 'derived' ? `Derived form: ${x.parents.map(p => byId[p].name).join(' + ')}` : 'Base form';
+    const teaches = NEIGH[key].length ? `Using it also teaches ${NEIGH[key].map(n => byId[n].name).join(', ')} at a quarter of the rate.` : '';
+    box.innerHTML = `<p class="k">${type}</p><h3 style="color:${x.c}">${x.name}</h3><p>${x.desc}${x.status ? ` Leaves ${x.status}.` : ''}</p>
+      <p class="big">${open ? `Mastery ${lv(key)} of ${MAX}` : 'Locked'}${pend ? ` · <span style="color:#ffd76a">${pend} to choose</span>` : ''}</p>
+      <div class="bar"><i style="width:${st.v[key] / MAX * 100}%;background:${x.c}"></i><em style="left:${20 / MAX * 100}%"></em></div>
+      <p class="src">${open ? 'Levels 21 to 30 are deep mastery: they open the options you skipped.' : lockText(key)} ${teaches}</p>
+      <div class="lv"><button data-lv="${key}" data-d="-1">−1</button><button data-lv="${key}" data-d="1">+1</button><button data-lv="${key}" data-d="5">+5</button></div>
+      ${open ? `<div class="ladder">${ladder(x)}</div>` : ''}`;
+    return;
+  }
+  const d = describe(key);
+  box.innerHTML = `<p class="k">${d.src}</p><h3 style="color:${d.c}">${d.name}</h3><p>${d.desc}</p>
+    <p class="src">${d.open ? 'Unlocked' : 'Locked'}. Needs ${d.req}.</p>
+    ${d.open ? `<button class="btn toggle" id="tog">${on(key) ? 'Turn off' : 'Turn on'}</button>` : ''}`;
+  const t = document.getElementById('tog');
+  if (t) t.onclick = () => { st.off.has(key) ? st.off.delete(key) : st.off.add(key); render(); };
+}
+
+function statTotals(id){
+  const x = byId[id], sum = {};
+  for (const L of CHOICES) opts(x, L).forEach((o, i) => { if (optOn(id, L, i)) sum[o.t] = (sum[o.t] || 0) + o.v; });
+  return sum;
+}
+function varList(id){
+  return MILES.filter(L => has(id, L)).map(L => {
+    const key = `${id}:${L}`, n = byId[id].nodes[MILES.indexOf(L)];
+    return `<li class="${on(key) ? '' : 'off'}"><b>${n[1]}</b>${on(key) ? '' : ' (off)'}<span>${n[2]}</span></li>`;
+  });
+}
+
+function renderPreview(){
+  if (!unlocked(st.el)) st.el = ELS.find(e => unlocked(e.id))?.id || 'fire';
+  if (!unlocked(st.form)) st.form = 'ball';
+  const e = byId[st.el], f = byId[st.form];
+  const box = document.getElementById('preview');
+  if (!unlocked(e.id)) { box.innerHTML = '<p class="k">Spell preview</p><p>Learn an element to cast a spell.</p>'; return; }
+  const se = statTotals(e.id), sf = statTotals(f.id);
+  const mult = (1 + (se[`${e.name} damage`] || 0) / 100) * (1 + (sf[`${f.name} damage`] || 0) / 100);
+  const stats = [...Object.entries(se), ...Object.entries(sf)].map(([t, v]) => `${v > 0 ? '+' : ''}${v}% ${t}`);
+  const fk = `${e.id}|${f.id}`, fu = FUSIONS[fk];
+  const items = [...varList(e.id), ...varList(f.id)];
+  if (fu && fusionOpen(fk)) items.unshift(`<li class="${on('fusion:' + fk) ? '' : 'off'}"><b style="color:#ffd76a">${fu[0]} (fusion)</b><span>${fu[1]}</span></li>`);
+  box.innerHTML = `<p class="k">Spell preview</p><h3 style="color:${e.c}">${e.name} ${f.name}</h3>
+    <div class="chips">${ELS.map(x => `<button class="chip" style="--c:${x.c}" data-el="${x.id}" aria-pressed="${x.id === st.el}" ${unlocked(x.id) ? '' : 'disabled'}>${x.name}</button>`).join('')}</div>
+    <div class="chips">${FORMS.map(x => `<button class="chip" style="--c:${x.c}" data-form="${x.id}" aria-pressed="${x.id === st.form}" ${unlocked(x.id) ? '' : 'disabled'}>${x.name}</button>`).join('')}</div>
+    <p class="big">Damage ×${mult.toFixed(2)}</p>
+    <p class="src">${stats.length ? stats.join(' · ') : 'No level upgrades chosen yet.'}</p>
+    <ul class="vars">${items.join('') || '<li>No milestones yet. They open at mastery 3.</li>'}</ul>`;
+}
+
+function renderGrid(){
+  let h = '<span></span>' + FORMS.map(f => `<span class="h">${f.name}</span>`).join('');
+  for (const e of ELS) {
+    h += `<span class="rh">${e.name}</span>`;
+    for (const f of FORMS) {
+      const k = `${e.id}|${f.id}`, ok = unlocked(e.id) && unlocked(f.id);
+      const star = FUSIONS[k] ? `<span class="st${fusionOpen(k) ? '' : ' no'}">★</span>` : '';
+      h += `<button class="cell${e.id === st.el && f.id === st.form ? ' cur' : ''}" style="--c:${e.c}" data-pick="${k}" aria-label="${e.name} ${f.name}" ${ok ? '' : 'disabled'}><span class="d"></span>${star}</button>`;
+    }
+  }
+  document.getElementById('grid').innerHTML = h;
+}
+
+function render(){
+  document.getElementById('t-el').setAttribute('aria-selected', st.tree === 'el');
+  document.getElementById('t-fo').setAttribute('aria-selected', st.tree === 'fo');
+  drawTree(); renderDetail(); renderPreview(); renderGrid();
+}
+
+function selectKey(key){
+  st.sel = key;
+  if (byId[key]) { if (isEl(key) && unlocked(key)) st.el = key; if (!isEl(key) && unlocked(key)) st.form = key; }
+  render();
+  document.querySelector(`#tree [data-key="${CSS.escape(key)}"]`)?.focus();
+}
+const tree = document.getElementById('tree');
+tree.addEventListener('click', ev => { const g = ev.target.closest('[data-key]'); if (g) selectKey(g.dataset.key); });
+tree.addEventListener('keydown', ev => { if (ev.key === 'Enter' || ev.key === ' ') { const g = ev.target.closest('[data-key]'); if (g) { ev.preventDefault(); selectKey(g.dataset.key); } } });
+document.addEventListener('click', ev => {
+  const t = ev.target.closest('button'); if (!t || t.closest('#tree')) return;
+  if (t.dataset.lv) { raise(t.dataset.lv, +t.dataset.d); render(); document.querySelector(`[data-lv="${t.dataset.lv}"][data-d="${t.dataset.d}"]`)?.focus(); }
+  else if (t.dataset.opt) {
+    const [id, L, i] = t.dataset.opt.split(':');
+    st.pick[`${id}:${L}`] = +i; // free to switch: picking the other option swaps the choice
+    render(); document.querySelector(`[data-opt="${t.dataset.opt}"]`)?.focus();
+  }
+  else if (t.classList.contains('ms')) { selectKey(t.dataset.key); }
+  else if (t.dataset.el) { st.el = t.dataset.el; render(); }
+  else if (t.dataset.form) { st.form = t.dataset.form; render(); }
+  else if (t.dataset.pick) { [st.el, st.form] = t.dataset.pick.split('|'); render(); }
+});
+document.getElementById('t-el').onclick = () => { st.tree = 'el'; st.sel = st.el; render(); };
+document.getElementById('t-fo').onclick = () => { st.tree = 'fo'; st.sel = st.form; render(); };
+document.getElementById('start').onclick = () => { setAll(PRESETS.start); st.el = 'fire'; st.form = 'ball'; st.sel = st.tree === 'el' ? 'fire' : 'ball'; render(); };
+document.getElementById('sample').onclick = () => { setAll(PRESETS.sample, true); render(); };
+document.getElementById('maxall').onclick = () => { setAll(Object.fromEntries(ALL.map(x => [x.id, MAX])), 'all'); render(); };
+
+setAll(PRESETS.sample, true);
+render();
+}
+</script>
+</body></html>
