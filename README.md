@@ -13,7 +13,7 @@ npm install
 npm run build
 ```
 
-This type-checks the code (`npm run check` does only that) and writes one self-contained page to `dist/index.html`. Open it in a browser to play.
+This type-checks the code (`npm run check` does only that) and writes the page to `dist/index.html`, with the zone pictures beside it in `dist/maps/`. Open `dist/index.html` in a browser to play (keep the `maps` folder next to it).
 
 ## What is in the game (v0.28)
 
@@ -24,7 +24,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - **Dash:** Space dashes a short way and makes you briefly untouchable, from the start; dashing through enemy magic that would have hit you is a perfect dodge, which teaches 50% more mastery than an ordinary dodge. The Blink node makes the dash go further.
 - **Shield:** a fifth base form taught by Old Maren. Raise a shield in front of you for 0.6 s to block enemy projectiles and line attacks from the front; you can't cast while it is up. A block in its first 0.2 s is a perfect block (more mastery). Enemies touching it get your element's status.
 - **Pacing:** every mastery level costs at least 60, so early levels take real time (about ball 2 after the first quest, 3 with the away bonus).
-- **Maps from the Dungeon Cartographer:** Hollowmere (a generated village) and the three outdoor zones (generated road maps: the Cinder Road is a desert road re-themed with ash and a lava river, the Saltmarsh a swamp, Stormcrag a mountain pass under cliffs). The pictures and their solids (buildings, trees, walls, cliffs, rivers) come from the Cartographer, scaled so one map square is 48 game units.
+- **Maps from the Dungeon Cartographer:** Hollowmere (a generated village) and three large outdoor zones of 100 by 60 squares (4800 by 2880 units), composed by `tools/carto/compose.py` from the Cartographer's own floors, paths and objects: the Cinder Road (ash and volcanic rock, two lava rivers with stone bridges, lava pools, rock walls), the Saltmarsh (swamp and bog water, a log causeway, a foul river, ponds, willows and reeds) and Stormcrag (a basin under cliffs, snow on the high ground, a chasm, pines). Creature groups stand in open clearings, bigger and mixed further from the entry; each zone has 13–15 groups and a boss arena. The pictures and their solids (buildings, trees, walls, cliffs, rivers) come from the Cartographer, scaled so one map square is 48 game units.
 - **Interface:** the game fills the window; wider screens see more of the world. ARPG layout: health and mana at the bottom left (an orb with a mana arc, or bars, chosen in Options), spells at the bottom right, experience as a purple line in 10 segments along the bottom, boss bar between them, Menu with the upgrade badges and notifications under it at the top left, the zone name at the top centre, up to 3 pinned quests at the top right (pin them in the journal).
 - **Start:** choose one of four base elements (fire, earth, water, wind). You begin with that element and the ball form.
 - **Mastery:** every element and form has its own mastery. It grows by casting, by hitting, by being hit by enemy magic and, most of all, by dodging it. Using something also teaches its neighbours in the tree at a quarter of the rate.
@@ -57,7 +57,7 @@ This type-checks the code (`npm run check` does only that) and writes one self-c
 - `src/state.ts` also holds the save slots and the options.
 - `src/render.ts`, `src/ui.ts`: drawing the world and HUD; the main menu, pause, options, spellbook, character, journal and dialogue screens.
 - `src/data/icons.ts`: element and form icons.
-- `src/assets/`: small images (panel border, runes, cursor, menu icons, mouse prompts). The build inlines them, and the fonts from `@fontsource`, so `dist/index.html` is one self-contained file.
+- `src/assets/`: images. Small ones (panel border, runes, cursor, menu icons, mouse prompts), referenced as `asset:name.png`, are inlined by the build with the fonts from `@fontsource`. Zone pictures, referenced as `map:name.webp`, are large, so the build copies them to `dist/maps/` and the game loads them from there (only the last three used stay in memory).
 - `prototypes/spell-tree/`: the standalone spell tree prototype.
 
 Element milestones are written as effects that run when a spell of any form hits or kills, which is the hook infusion will build on.
@@ -76,12 +76,13 @@ Element milestones are written as effects that run when a spell of any form hits
 
 Some zones are drawn from maps made in the Dungeon Cartographer (a separate app, not in this repository).
 
-1. Keep the map file in `maps/<name>.carto.json` (exported from the Cartographer, or generated).
-Generate one with `node tools/carto/generate.cjs <path to cartografo.html> "A stretch of outdoors" "a swamp road" maps/<name>.carto.json`, or export it from the Cartographer.
+1. Keep the map file in `maps/<name>.carto.json` (exported from the Cartographer, composed, or generated).
+   - **Compose** a large area (the outdoor zones): `python3 tools/carto/compose.py <recipe> [seed]` with a recipe from `RECIPES` in the script (size, base floor and patches, roads and branches, rivers and bridges, pools, walls, clearings, exits, scatter lists). It writes the map and `maps/<name>.layout.json` (exits by name, clearings, boss arena). The map opens in the Cartographer like any other, so it can be touched up by hand there.
+   - **Generate** a small one with the Cartographer's road generator: `node tools/carto/generate.cjs <path to cartografo.html> "A stretch of outdoors" "a swamp road" maps/<name>.carto.json`.
 
 2. Render it to a clean image with the Cartographer itself (labels and NPC tokens are stripped):
    `node tools/carto/render.cjs <path to cartografo.html> maps/<name>.carto.json <out.png>`
 3. To re-theme a generated map first (for example desert to burnt land): `python3 tools/carto/remix.py <in.json> <out.json> cinder`.
 4. Turn it into game data: `python3 tools/carto/convert.py maps/<name>.carto.json <out.png> <name> 48 64`.
-   This writes `src/assets/<name>.webp` and `src/data/maps/<name>.ts` (size, solids, building names, road ends).
-5. Use it in a zone with `art`, `houses` from `rects`, `rocks` from `circles`, and add names, people and exits.
+   This writes `src/assets/<name>.webp` and `src/data/maps/<name>.ts` (size, solids, building names, road ends, and the composer's layout if there is one).
+5. Use it in a zone: `composedZone` in `src/data/world.ts` for a composed map (exits, arrival points, creature groups and boss come from its layout), or by hand with `art`, `houses` from `rects`, `rocks` from `circles`, and your own names, people and exits. Bump the zone's `ver` when its map changes, so old saves start at the zone's entry.

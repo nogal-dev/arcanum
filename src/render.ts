@@ -15,7 +15,14 @@ const circle = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x
 
 const PATHS = new Map<string, Path2D>();
 const ART = new Map<string, HTMLImageElement>();
-function artImage(src: string): HTMLImageElement { let im = ART.get(src); if (!im) { im = new Image(); im.src = src; ART.set(src, im); } return im; }
+/** Zone pictures are big, so only the last few used are kept. */
+function artImage(src: string): HTMLImageElement {
+  let im = ART.get(src);
+  if (im) { ART.delete(src); ART.set(src, im); return im; }
+  im = new Image(); im.src = src; ART.set(src, im);
+  while (ART.size > 3) ART.delete(ART.keys().next().value!);
+  return im;
+}
 const trail: [number, number][] = [];
 /** Mouse button prompts (Kenney input prompts) for the first two spell slots. */
 const MOUSE = ['asset:mouse-left.svg', 'asset:mouse-right.svg'].map(src => { const im = new Image(); im.src = src; return im; });
@@ -46,7 +53,13 @@ export function draw(): void {
 
   // ground: a Cartographer picture, or plain ground with a fixed speckle pattern
   const art = z.art ? artImage(z.art) : null;
-  if (art) { ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h); if (art.complete && art.naturalWidth) ctx.drawImage(art, 0, 0, z.w, z.h); }
+  if (art) {
+    ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h);
+    if (art.complete && art.naturalWidth) { // only the part on screen
+      const k = art.naturalWidth / z.w, x0 = Math.max(0, cx - 30), y0 = Math.max(0, cy - 30), x1 = Math.min(z.w, cx + WV + 30), y1 = Math.min(z.h, cy + WH + 30);
+      if (x1 > x0 && y1 > y0) ctx.drawImage(art, x0 * k, y0 * k, (x1 - x0) * k, (y1 - y0) * k, x0, y0, x1 - x0, y1 - y0);
+    }
+  }
   else {
   ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h);
   ctx.fillStyle = z.speck;

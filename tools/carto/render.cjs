@@ -8,7 +8,7 @@ if (!app || !input || !out) { console.error('Usage: node tools/carto/render.cjs 
 const doc = JSON.parse(fs.readFileSync(input, 'utf8'));
 doc.objects = doc.objects.filter(o => o.k !== 'l' && o.t !== 'exit' && !String(o.t || '').startsWith('npc'));
 for (const o of doc.objects) delete o.lbl;
-const tmp = path.join(os.tmpdir(), 'carto-clean.json'); fs.writeFileSync(tmp, JSON.stringify(doc));
+const tmp = path.join(os.tmpdir(), 'carto-clean-' + process.pid + '.json'); fs.writeFileSync(tmp, JSON.stringify(doc));
 (async () => {
   const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.setDefaultTimeout(90000);
   await p.goto('file://' + path.resolve(app)); await p.getByText("I'm the GM").waitFor({ timeout: 120000 }); await p.waitForTimeout(1500);
