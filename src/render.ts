@@ -2,10 +2,10 @@ import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
-import { S, maxHp, charNeed, totalPending, pointsFree, toasts, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
+import { S, maxHp, charNeed, totalPending, pointsFree, toasts, flights, FLIGHT, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
 import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
-import { questProgress } from './quests';
+import { questProgress, questsReady, giverName } from './quests';
 import { armourOpen } from './combat';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
@@ -140,6 +140,12 @@ export function draw(): void {
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; ctx.fillText(n.name, n.x, n.y - 24);
     ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; ctx.fillText(n.role, n.x, n.y + 30);
     if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; ctx.fillText('Press E to talk', n.x, n.y + 46); }
+    // A reward waiting with this person: a gold "!" bobbing over their name.
+    if (questsReady(n.id).length) {
+      const by = n.y - 52 + Math.sin(W.time * 4) * 3;
+      ctx.fillStyle = '#1b1638'; circle(n.x, by, 11); ctx.fill(); ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#ffd76a'; ctx.font = `700 15px ${FT}`; inkText('!', n.x, by);
+    }
   }
 
   // warnings for enemy attacks
@@ -250,7 +256,7 @@ export const FT = '"Cinzel", "Trajan Pro", Georgia, serif', FB = '"Alegreya Sans
 let ax = 0, ay = 0, sc = 1;
 /** Draw the next HUD group anchored at screen point (x, y), scaled by the interface size option. */
 function anchor(x: number, y: number): void { ax = x; ay = y; sc = hudScale(); ctx.setTransform(1, 0, 0, 1, 0, 0); fit(); ctx.translate(x, y); ctx.scale(sc, sc); }
-function button(x: number, y: number, w: number, h: number, act: 'book' | 'char' | 'pause'): void { W.hudBtns.push({ x: ax + x * sc, y: ay + y * sc, w: w * sc, h: h * sc, act }); }
+function button(x: number, y: number, w: number, h: number, act: 'book' | 'char' | 'pause' | 'journal'): void { W.hudBtns.push({ x: ax + x * sc, y: ay + y * sc, w: w * sc, h: h * sc, act }); }
 function rrect(x: number, y: number, w: number, h: number, r: number): void { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 /** A framed panel: dark glass, a thin outer line, a faint gold inner line and small corner gems. */
 function frame(x: number, y: number, w: number, h: number, accent = '#c9a65a'): void {
@@ -327,6 +333,16 @@ function bars(x: number, y: number): void {
   ctx.fillStyle = '#f1ecff'; ctx.font = `700 17px ${FT}`; inkText(String(S.lvl), x + 32, y + 31);
   meter(x + 62, y + 13, 186, 17, P.hp / maxHp(), '#a3283e', '#ff6b81', `${Math.ceil(P.hp)} / ${maxHp()}`);
   meter(x + 62, y + 35, 186, 13, P.mana / P.maxMana, '#2c47c9', '#7d9bff', `${Math.floor(P.mana)} / ${P.maxMana}`);
+}
+
+/** A small rolled parchment, the quests icon. */
+function scrollIcon(x: number, y: number): void {
+  ctx.save(); ctx.translate(x, y);
+  ctx.fillStyle = '#e9d9ab'; ctx.strokeStyle = '#7a5a2a'; ctx.lineWidth = 1.4;
+  rrect(-8, -10, 16, 20, 2); ctx.fill(); ctx.stroke();
+  for (const yy of [-10, 10]) { ctx.fillStyle = '#d3bd84'; rrect(-11, yy - 3, 22, 6, 3); ctx.fill(); ctx.stroke(); }
+  ctx.strokeStyle = '#8a6a3a'; ctx.lineWidth = 1; for (const yy of [-4, 0, 4]) { ctx.beginPath(); ctx.moveTo(-5, yy); ctx.lineTo(5, yy); ctx.stroke(); }
+  ctx.restore();
 }
 
 function hud(): void {
@@ -416,18 +432,6 @@ function hud(): void {
   // One mastery point per choice waiting (at the start Fire and Ball have one each).
   if (pend) badge(`${pend} mastery point${pend > 1 ? 's' : ''} · T`, 'book');
   if (pts > 0) badge(`${pts} character point${pts > 1 ? 's' : ''} · C`, 'char');
-  let ny = by + 2;
-  ctx.font = `13px ${FB}`;
-  for (const t of toasts) {
-    const lines = wrap(t.text, 290).slice(0, 3), h = 12 + lines.length * 16;
-    ctx.globalAlpha = Math.min(1, t.t * 1.5, (7 - t.t) * 4 + .2);
-    ctx.fillStyle = '#0d0b1cd8'; rrect(12, ny, 316, h, 6); ctx.fill();
-    ctx.fillStyle = t.c; rrect(12, ny, 4, h, 2); ctx.fill();
-    ctx.textAlign = 'left'; ctx.fillStyle = t.c;
-    lines.forEach((l, i) => ctx.fillText(l, 24, ny + 19 + i * 16));
-    if (t.n > 1) { ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = `700 12px ${FB}`; ctx.fillText(`×${t.n}`, 322, ny + 19); ctx.font = `13px ${FB}`; }
-    ctx.globalAlpha = 1; ny += h + 6;
-  }
 
   // --- top centre: the zone you are in ---
   // A small title plaque: dark plate with a gold border, gold lines fading out to each side ending in diamonds.
@@ -446,17 +450,45 @@ function hud(): void {
   ctx.fillStyle = '#f1ecff'; inkText(z.name, 0, 21);
   if (!z.safe) { ctx.fillStyle = '#a29dc8'; ctx.font = `11px ${FB}`; inkText(`creature level ${zoneLevels(S.zone)[0]}–${zoneLevels(S.zone)[1]}`, 0, 44); }
 
-  // --- top right: up to 3 pinned quests ---
+  // --- top right: the quests icon (always there; opens the journal), then up to 3 pinned quests ---
   anchor(VW, 0);
-  let ry = 12;
-  for (const id of S.pinned.filter(id => S.quests[id]?.state === 'active').slice(0, 3)) {
+  // Where each flying quest card lands, filled in below, in screen units.
+  const landing: Record<string, [number, number]> = {};
+  // A finished quest still showing at the bottom, or on its way up, hasn't reached its card or the icon yet.
+  const flying = new Set([...flights.map(f => f.quest), ...toasts.filter(t => t.quest).map(t => t.quest!)]);
+  {
+    const ix = -50, iy = 12, IS = 38;
+    ctx.fillStyle = '#0d0b1cd8'; rrect(ix, iy, IS, IS, 8); ctx.fill(); ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 1.5; ctx.stroke();
+    scrollIcon(ix + IS / 2, iy + IS / 2 - 2);
+    ctx.fillStyle = '#0d0b1c'; rrect(ix + IS - 15, iy + IS - 14, 13, 13, 3); ctx.fill();
+    ctx.fillStyle = '#cfc9ef'; ctx.font = `700 9px ${FB}`; inkText('J', ix + IS - 8.5, iy + IS - 7.5);
+    button(ix, iy, IS, IS, 'journal');
+    const waiting = questsReady().filter(q => !flying.has(q.id) && !S.pinned.includes(q.id)).length;
+    if (waiting) {
+      const pulse = 1 + .08 * Math.sin(W.time * 5);
+      ctx.fillStyle = '#ffd76a'; circle(ix + 2, iy + 2, 9 * pulse); ctx.fill(); ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.fillStyle = '#1b1638'; ctx.font = `700 11px ${FB}`; inkText(String(waiting), ix + 2, iy + 2);
+    }
+    if (inside(ix, iy, IS, IS)) {
+      const t = waiting ? `${waiting} quest${waiting > 1 ? 's' : ''} completed: rewards waiting · Journal (J)` : 'Quests · Journal (J)';
+      ctx.font = `13px ${FB}`; const w = ctx.measureText(t).width + 20;
+      ctx.fillStyle = '#0d0b1cf0'; rrect(ix + IS - w, iy + IS + 6, w, 26, 6); ctx.fill(); ctx.fillStyle = '#ecebf7'; inkText(t, ix + IS - w / 2, iy + IS + 19);
+    }
+    landing[''] = [ax + (ix + IS / 2) * sc, ay + (iy + IS / 2) * sc];
+  }
+  let ry = 58;
+  for (const id of S.pinned.filter(id => ['active', 'ready'].includes(S.quests[id]?.state)).slice(0, 3)) {
     const q = QUESTS.find(x => x.id === id)!;
+    // A finished quest's card changes once its notification has flown into it.
+    const ready = S.quests[id].state === 'ready' && !flying.has(id);
     ctx.font = `13px ${FB}`;
-    const lines = wrap(q.desc.split('.')[0] + '.', 236).slice(0, 2), h = 40 + lines.length * 16;
-    frame(-272, ry, 260, h);
+    const text = ready ? `Quest completed! Go to ${giverName(q.giver)} to get your reward.` : q.desc.split('.')[0] + '.';
+    const lines = wrap(text, 236).slice(0, 2), h = 40 + lines.length * 16;
+    frame(-272, ry, 260, h, ready ? '#ffd76a' : undefined);
     ctx.textAlign = 'left'; ctx.fillStyle = '#ffd76a'; ctx.font = `700 13px ${FT}`; ctx.fillText(q.name, -258, ry + 22);
-    ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = `700 13px ${FB}`; ctx.fillText(questProgress(q.id), -24, ry + 22);
-    ctx.textAlign = 'left'; ctx.fillStyle = '#cfc9ef'; ctx.font = `13px ${FB}`; lines.forEach((l, i) => ctx.fillText(l, -258, ry + 40 + i * 16));
+    ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = `700 13px ${FB}`; ctx.fillText(ready ? '✓' : questProgress(q.id), -24, ry + 22);
+    ctx.textAlign = 'left'; ctx.fillStyle = ready ? '#ffe7a3' : '#cfc9ef'; ctx.font = `13px ${FB}`; lines.forEach((l, i) => ctx.fillText(l, -258, ry + 40 + i * 16));
+    landing[id] = [ax + -142 * sc, ay + (ry + h / 2) * sc];
     ry += h + 8;
   }
 
@@ -472,6 +504,38 @@ function hud(): void {
       ctx.fillStyle = '#fff'; ctx.font = `700 14px ${FT}`; inkText(boss.name, 0, -68);
       meter(-180, -55, 360, 11, boss.hp / boss.max, '#8a1f33', '#ff5d73');
       ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-180 + k * 90, -55); ctx.lineTo(-180 + k * 90, -44); ctx.stroke(); }
+    }
+  }
+
+  // --- notifications: bottom centre, above the experience line (and above the boss bar when there is one) ---
+  // Two at most; the newest sits lowest.
+  anchor(VW / 2, VH);
+  {
+    const base = boss ? -98 : -26, TW = 380;
+    ctx.font = `13px ${FB}`;
+    let ny = base;
+    for (const t of [...toasts].reverse()) {
+      const lines = wrap(t.text, TW - 36).slice(0, 3), h = 12 + lines.length * 16;
+      ny -= h;
+      ctx.globalAlpha = Math.max(0, Math.min(1, t.t * 2, (7 - t.t) * 4 + .2));
+      ctx.fillStyle = '#0d0b1ce0'; rrect(-TW / 2, ny, TW, h, 6); ctx.fill();
+      ctx.fillStyle = t.c; rrect(-TW / 2, ny, 4, h, 2); ctx.fill();
+      if (t.quest) { ctx.strokeStyle = '#ffd76a88'; ctx.lineWidth = 1; rrect(-TW / 2, ny, TW, h, 6); ctx.stroke(); }
+      ctx.textAlign = 'left'; ctx.fillStyle = t.c;
+      lines.forEach((l, i) => ctx.fillText(l, -TW / 2 + 14, ny + 19 + i * 16));
+      if (t.n > 1) { ctx.textAlign = 'right'; ctx.fillStyle = '#fff'; ctx.font = `700 12px ${FB}`; ctx.fillText(`×${t.n}`, TW / 2 - 8, ny + 19); ctx.font = `13px ${FB}`; }
+      ctx.globalAlpha = 1; ny -= 6;
+    }
+    // Quest cards flying from here to the top right: into their pinned card, or into the quests icon.
+    const fromX = ax, fromY = ay + (base - 30) * sc;
+    ctx.setTransform(1, 0, 0, 1, 0, 0); fit();
+    for (const f of flights) {
+      const k = Math.min(1, f.age / FLIGHT), e = k * k * (3 - 2 * k), [tx, ty] = landing[f.quest] || landing[''];
+      const x = fromX + (tx - fromX) * e, y = fromY + (ty - fromY) * e - Math.sin(Math.PI * e) * 40, s = 1 - .6 * e;
+      ctx.save(); ctx.translate(x, y); ctx.scale(s * sc, s * sc); ctx.globalAlpha = 1 - .3 * e;
+      ctx.fillStyle = '#1b1638f0'; rrect(-110, -16, 220, 32, 6); ctx.fill(); ctx.strokeStyle = '#ffd76a'; ctx.lineWidth = 1.5; ctx.stroke();
+      ctx.fillStyle = '#ffd76a'; ctx.font = `700 13px ${FT}`; inkText('Quest completed', 0, 0);
+      ctx.restore();
     }
   }
 

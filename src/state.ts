@@ -3,13 +3,26 @@ import { EL_SPEED, ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, 
 import { CHAR_NODES, ZONES } from './data/world';
 
 // ---------- notifications (read by the UI) ----------
-export interface Toast { text: string; c: string; t: number; n: number }
+// Notifications sit above the experience bar, two at most: a third pushes the oldest out.
+// A finished quest's notification doesn't vanish when it leaves: it flies to the top right, into the quest's
+// pinned card (if pinned) or into the quests icon.
+export interface Toast { text: string; c: string; t: number; n: number; quest?: string }
 export const toasts: Toast[] = [];
+export const MAX_TOASTS = 2;
+/** Quest cards on their way from the bottom to the top right: age in seconds (FLIGHT long). */
+export const flights: { quest: string; text: string; age: number }[] = [];
+export const FLIGHT = .6;
 /** Show a notification. The same message twice in a row is merged into one with a count. */
-export function toast(text: string, c = '#ecebf7'): void {
+export function toast(text: string, c = '#ecebf7', quest?: string): void {
   const same = toasts.find(t => t.text === text);
   if (same) { same.n++; same.t = Math.max(same.t, 4); return; }
-  toasts.push({ text, c, t: 4 + Math.min(3, text.length / 40), n: 1 }); if (toasts.length > 5) toasts.shift();
+  toasts.push({ text, c, t: 4 + Math.min(3, text.length / 40), n: 1, quest });
+  while (toasts.length > MAX_TOASTS) dropToast();
+}
+/** Remove the oldest notification; a quest's one takes off for the top right. */
+export function dropToast(): void {
+  const t = toasts.shift();
+  if (t?.quest) flights.push({ quest: t.quest, text: t.text, age: 0 });
 }
 
 // ---------- save slots ----------

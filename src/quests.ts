@@ -16,13 +16,17 @@ export function questKill(e: Enemy): void {
     if (q.goal.kind === 'boss' && has(q.goal.enemy, e.def.id)) { st.got = [...new Set([...(st.got || []), e.def.id])]; st.n = st.got.length; }
     const target = q.goal.kind === 'kills' ? q.goal.n : q.goal.n || 1;
     if (st.n >= target) {
-      st.state = 'done';
-      gainCharXp(q.xp);
-      toast(`Quest complete: ${q.name}. +${q.xp} experience.${q.reward ? ' ' + q.reward : ''}`, '#ffd76a');
+      // Finished: the reward waits with whoever gave the quest.
+      st.state = 'ready';
+      toast(`Quest completed: ${q.name}. Go to ${giverName(q.giver)} to get your reward.`, '#ffd76a', q.id);
       save();
     }
   }
 }
+/** The name of the person who gives a quest (a villager in Hollowmere). */
+export const giverName = (id: string): string => ZONES.hub.npcs.find(n => n.id === id)?.name || id;
+/** Finished quests whose reward is waiting, for one giver or for all. */
+export const questsReady = (giver?: string) => QUESTS.filter(q => S.quests[q.id]?.state === 'ready' && (!giver || q.giver === giver));
 export const questProgress = (id: string): string => {
   const q = QUESTS.find(x => x.id === id)!, st = S.quests[id];
   if (!st) return '';
@@ -35,12 +39,20 @@ function setLevel(id: MId, L: number): void { S.xp[id] = Math.max(S.xp[id], xpFo
 
 export function talk(npc: string, close: () => void, reopen: () => void): Dialog {
   if (npc === 'tobin') {
+    const ready = questsReady('tobin')[0];
+    if (ready) return {
+      name: 'Warden Tobin', text: `${ready.name}: well done. The valley owes you. Here is what I promised.`,
+      options: [{ label: `Take the reward (+${ready.xp} experience)`, fn: () => {
+        S.quests[ready.id].state = 'done'; S.pinned = S.pinned.filter(id => id !== ready.id);
+        gainCharXp(ready.xp); toast(`Reward: +${ready.xp} experience.${ready.reward ? ' ' + ready.reward : ''}`, '#ffd76a'); save(); reopen();
+      } }],
+    };
     const active = QUESTS.find(q => S.quests[q.id]?.state === 'active');
     const next = QUESTS.find(q => !S.quests[q.id] && (!q.requires || S.quests[q.requires]?.state === 'done'));
     if (active) return { name: 'Warden Tobin', text: `${active.desc} Progress: ${questProgress(active.id)}.`, options: [{ label: 'On my way', fn: close }] };
     if (next) return {
       name: 'Warden Tobin', text: `${next.name}. ${next.desc}${next.reward ? ' ' + next.reward : ''}`,
-      options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; if (S.pinned.length < 3 && !S.pinned.includes(next.id)) S.pinned.push(next.id); toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
+      options: [{ label: 'Accept', fn: () => { S.quests[next.id] = { state: 'active', n: 0 }; S.pinned = S.pinned.filter(x => ['active', 'ready'].includes(S.quests[x]?.state)); if (S.pinned.length < 3 && !S.pinned.includes(next.id)) S.pinned.push(next.id); toast(`New quest: ${next.name}.`, '#ffd76a'); save(); close(); } }, { label: 'Not now', fn: close }],
     };
     return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care.', options: [{ label: 'Farewell', fn: close }] };
   }

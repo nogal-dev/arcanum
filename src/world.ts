@@ -59,7 +59,7 @@ export const W = {
   /** Holding Shift while moving: faster, but no casting. */
   running: false,
   shake: 0,
-  hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' }[],
+  hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' | 'journal' }[],
 };
 
 export function after(t: number, fn: () => void): void { W.delayed.push({ t, fn }); }

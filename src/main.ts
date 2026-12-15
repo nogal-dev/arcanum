@@ -1,4 +1,4 @@
-import { S, save, toasts, applyAway, initSlots } from './state';
+import { S, save, toasts, flights, FLIGHT, dropToast, applyAway, initSlots } from './state';
 import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
@@ -29,7 +29,9 @@ function loop(now: number): void {
   else if (W.mode === 'dead') { W.deadT -= dt; if (W.deadT <= 0) { respawn(); W.mode = 'play'; } }
   if (W.mode !== 'menu') {
     for (const t of toasts) t.t -= dt;
-    while (toasts.length && toasts[0].t <= 0) toasts.shift();
+    while (toasts.length && toasts[0].t <= 0) dropToast();
+    for (const f of flights) f.age += dt;
+    while (flights.length && flights[0].age >= FLIGHT) flights.shift();
     W.banner.t = Math.max(0, W.banner.t - dt); W.fade = Math.max(0, W.fade - dt * 2.5); W.shake = Math.max(0, W.shake - dt);
   }
   saveT += dt;
@@ -47,7 +49,7 @@ function pos(e: PointerEvent): void {
 function hudClick(): boolean {
   const b = W.hudBtns.find(h => W.mouse.x >= h.x && W.mouse.x <= h.x + h.w && W.mouse.y >= h.y && W.mouse.y <= h.y + h.h);
   if (!b || W.mode !== 'play') return false;
-  if (b.act === 'book') openBook(); else if (b.act === 'char') openChar(); else openPause();
+  if (b.act === 'book') openBook(); else if (b.act === 'char') openChar(); else if (b.act === 'journal') openJournal(); else openPause();
   return true;
 }
 cv.addEventListener('pointermove', e => {

@@ -6,7 +6,7 @@ import { M, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, 
 import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
-import { talk, questProgress } from './quests';
+import { talk, questProgress, giverName } from './quests';
 import { spellName } from './spells';
 
 const ov = document.getElementById('ov') as HTMLElement;
@@ -97,7 +97,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.36</p></div>`;
+    </div><p class="ver">v0.37</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -315,10 +315,17 @@ function charView(): string {
 function journalView(): string {
   const t = (id: typeof jtab, label: string) => `<button data-jt="${id}" aria-pressed="${jtab === id}">${label}</button>`;
   let body = '';
-  if (jtab === 'quests') body = `<p class="mut">Pin up to 3 active quests to follow them on screen (${S.pinned.filter(id => S.quests[id]?.state === 'active').length}/3 pinned).</p><ul class="jl">${QUESTS.filter(q => S.quests[q.id]).map(q => {
-    const active = S.quests[q.id].state === 'active', pin = S.pinned.includes(q.id), full = S.pinned.filter(id => S.quests[id]?.state === 'active').length >= 3;
-    return `<li class="${S.quests[q.id].state}">${active ? `<button class="chip pin" data-pin="${q.id}" aria-pressed="${pin}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Pinned' : 'Pin'}</button>` : ''}<b>${q.name}</b> <i>${active ? questProgress(q.id) : 'complete'}</i><br><span>${q.desc}</span></li>`;
-  }).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
+  if (jtab === 'quests') {
+    // Finished quests waiting for their reward come first, then those under way, then the ones rewarded.
+    const order = { ready: 0, active: 1, done: 2 } as const, live = (id: string) => ['active', 'ready'].includes(S.quests[id]?.state);
+    const pinnedN = S.pinned.filter(live).length;
+    body = `<p class="mut">Pin up to 3 quests to follow them on screen (${pinnedN}/3 pinned).</p><ul class="jl">${QUESTS.filter(q => S.quests[q.id]).sort((x, y) => order[S.quests[x.id].state] - order[S.quests[y.id].state]).map(q => {
+      const st = S.quests[q.id].state, pin = S.pinned.includes(q.id), full = pinnedN >= 3;
+      const status = st === 'active' ? questProgress(q.id) : st === 'ready' ? 'completed' : 'rewarded';
+      const desc = st === 'ready' ? `<span class="gold">Quest completed! Go to ${giverName(q.giver)} to get your reward.</span>` : `<span>${q.desc}</span>`;
+      return `<li class="${st}">${st !== 'done' ? `<button class="chip pin" data-pin="${q.id}" aria-pressed="${pin}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Pinned' : 'Pin'}</button>` : ''}<b>${q.name}</b> <i>${status}</i><br>${desc}</li>`;
+    }).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
+  }
   else if (jtab === 'combos') body = `<p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul class="jl">${COMBOS.map(c => S.found[c.id]
     ? `<li><b style="color:${c.c}">${c.name}</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i><br><span>${c.desc}</span></li>`
     : `<li class="mut"><b>Undiscovered</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i></li>`).join('')}</ul>`;
@@ -382,7 +389,10 @@ ov.addEventListener('click', ev => {
   if (ds.tog) { const k = ds.tog as 'dmgNumbers' | 'shake'; settings[k] = !settings[k]; saveSettings(); render(); return; }
   if (ds.hud) { settings.hud = ds.hud as typeof settings.hud; saveSettings(); render(); return; }
   if (ds.health) { settings.health = ds.health as typeof settings.health; saveSettings(); render(); return; }
-  if (ds.pin) { const id = ds.pin; S.pinned = S.pinned.includes(id) ? S.pinned.filter(x => x !== id) : S.pinned.length < 3 ? [...S.pinned, id] : S.pinned; save(); render(); return; }
+  if (ds.pin) {
+    const id = ds.pin, live = S.pinned.filter(x => ['active', 'ready'].includes(S.quests[x]?.state));
+    S.pinned = live.includes(id) ? live.filter(x => x !== id) : live.length < 3 ? [...live, id] : live; save(); render(); return;
+  }
   if ('quit' in ds) { save(); openTitle(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
