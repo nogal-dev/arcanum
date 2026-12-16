@@ -1,13 +1,13 @@
 // Open the Dungeon Cartographer in its export mode (v880 or later) and hand back window.CARTO.
 // The export mode has no start screen and saves nothing: open cartografo.html?export&lang=en and wait for CARTO.
 // Full reference: the "Export mode" section of the Cartographer's README (code in src/js/55b-export-api.ts there).
-const { chromium } = require('playwright');
+const { launch } = require('../pw.cjs');  // profiles kept in the repo, no downloads (see tools/pw.cjs)
 const fs = require('fs'), path = require('path');
 
 /** Open the app; returns { page, close, call } where call(fn, ...args) runs fn(CARTO, ...args) in the page. */
 async function openCarto(app) {
   if (!app || !fs.existsSync(app)) throw new Error(`Cartographer not found: ${app}`);
-  const browser = await chromium.launch();
+  const browser = await launch();
   const page = await browser.newPage();
   page.setDefaultTimeout(120000);
   await page.goto('file://' + path.resolve(app) + '?export&lang=en');

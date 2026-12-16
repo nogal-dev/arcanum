@@ -2,10 +2,10 @@
 // Usage: node tools/test/build-test.mjs && node tools/test/example.cjs
 // The page is served from a fake http origin (page.route), not file://: on file:// the map pictures taint the
 // canvas and the deed pictures (canvas snapshots) fail.
-const { chromium } = require('playwright'); const fs = require('fs'), path = require('path');
+const { launch } = require('../pw.cjs'); const fs = require('fs'), path = require('path');  // launch: profiles kept in the repo, no downloads (tools/pw.cjs)
 const DIR = path.resolve('test');
 (async () => {
-  const b = await chromium.launch(); const errs = [];
+  const b = await launch(); const errs = [];
   const p = await b.newPage({ viewport: { width: 1366, height: 820 } }); p.on('pageerror', e => errs.push(e.message));
   await p.route('http://arcanum.test/**', r => { const f = path.join(DIR, new URL(r.request().url()).pathname); r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.html') ? 'text/html' : f.endsWith('.webp') ? 'image/webp' : 'application/octet-stream' }); });
   await p.goto('http://arcanum.test/test.html');

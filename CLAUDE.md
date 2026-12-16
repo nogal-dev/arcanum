@@ -84,7 +84,13 @@ npm run check        # type-check only
 
 ### Testing with Playwright
 
-There is no unit test suite; every change is checked by driving the real game in Chromium. Install Playwright once (`npm i -D playwright && npx playwright install chromium`), then:
+There is no unit test suite; every change is checked by driving the real game in Chromium. Playwright is already a dev dependency and Chromium is already installed on the owner's machine.
+
+**Playwright rule (from the owner, 16 December): never let it fill the disk.** In another project its leftover profiles once reached 280 GB.
+- Start Chromium only through `launch()` in `tools/pw.cjs`, never `chromium.launch()` or `launchPersistentContext` directly. It keeps the profiles in `test/.pw-tmp/` (cleaned on every launch and on exit, even after a kill) and always closes the browser.
+- Never download browsers or dependencies: no `npx playwright install`, no Playwright version bumps that need a new Chromium. `tools/pw.cjs` uses whatever Chromium is installed. If none fits, ask the owner first.
+
+Then:
 
 ```
 node tools/test/build-test.mjs      # test/test.html with window.__t (W, S, castSlot, makeEnemy, gain...) exposed

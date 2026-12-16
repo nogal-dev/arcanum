@@ -2,7 +2,7 @@
 // randomness fixed, compared creature by creature. Godot plays first (tests/parity.gd); it picks the arena and
 // writes the mastery and picks each scenario used, and the browser replays exactly those.
 // Usage: node tools/godot/parity.mjs [filter]   (filter: only scenario ids containing it, e.g. "fire-" or "lance")
-// Needs Playwright (npm i -D playwright && npx playwright install chromium).
+// Uses Playwright through tools/pw.cjs: the Chromium already installed, profiles kept in test/.pw-tmp, nothing downloaded.
 import { spawnSync, execFileSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -33,17 +33,8 @@ const G = JSON.parse(fs.readFileSync('test/parity-godot.json', 'utf8'));
 
 // 2. the browser, on the test build
 execFileSync('node', ['tools/test/build-test.mjs'], { stdio: 'inherit' });
-const { chromium } = require('playwright');
+const { launch } = require('../pw.cjs');  // profiles kept in the repo, no downloads, closed on any exit
 const DIR = path.resolve('test');
-// Playwright's own Chromium, or an older one already installed beside it (no download needed)
-const launch = async () => {
-  try { return await chromium.launch(); } catch (e) {
-    const root = path.join(process.env.LOCALAPPDATA || '', 'ms-playwright');
-    const shell = fs.existsSync(root) && fs.readdirSync(root).filter(d => d.startsWith('chromium_headless_shell-')).sort().pop();
-    if (!shell) throw e;
-    return chromium.launch({ executablePath: path.join(root, shell, 'chrome-headless-shell-win64', 'chrome-headless-shell.exe') });
-  }
-};
 const b = await launch(); const errs = [];
 const p = await b.newPage({ viewport: { width: 1366, height: 820 } }); p.on('pageerror', e => errs.push(e.message));
 await p.route('http://arcanum.test/**', r => { const f = path.join(DIR, new URL(r.request().url()).pathname); r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.html') ? 'text/html' : f.endsWith('.webp') ? 'image/webp' : 'application/octet-stream' }); });

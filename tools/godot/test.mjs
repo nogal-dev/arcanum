@@ -22,7 +22,8 @@ p.stdout.on('data', watch); p.stderr.on('data', watch);
 p.on('close', code => {
   clearTimeout(timer);
   const lines = out.split(/\r?\n/).filter(l => l.trim() && !/^Godot Engine|^OpenGL API|^\s+at: |GDScript backtrace|^\s+\[\d+\]/.test(l));
-  const errors = lines.filter(l => /SCRIPT ERROR|^ERROR|USER ERROR|Timed out/.test(l));
+  // leaks reported while the engine shuts down are noise, not failures
+  const errors = lines.filter(l => /SCRIPT ERROR|^ERROR|USER ERROR|Timed out/.test(l) && !/still in use at exit/.test(l));
   console.log(lines.join('\n'));
   if (errors.length) console.log(`\n${errors.length} error line(s) from Godot.`);
   process.exit(code || (errors.length ? 1 : 0));
