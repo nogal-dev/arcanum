@@ -837,7 +837,18 @@ static func _mirror() -> Array:
 		sw.set_meta("key", "robe:" + k)
 		if robe == k: sw.set_meta("first", true)
 		robes.add_child(sw)
-	var left := page([h2(T("Mirror")), hint(T("How you look out in the world.")), mirror, h3(T("Robe")), robes, hint(T("Your staff's gem shines with the element you last cast."))])
+	# which hand holds your grimoire (the other casts)
+	var sides := Kit.hbox(10)
+	var side: String = Save.d.get("book_side", "right")
+	for k in ["left", "right"]:
+		var b := Kit.button(("● " if side == k else "") + T("Left hand" if k == "left" else "Right hand"), func():
+			Save.d.book_side = k
+			save_and_refresh(), "gbtn")
+		b.set_meta("key", "book_side:" + k)
+		if side == k: b.set_meta("first", true)
+		sides.add_child(b)
+	var left := page([h2(T("Mirror")), hint(T("How you look out in the world.")), mirror, h3(T("Robe")), robes, h3(T("Grimoire in")), sides,
+		hint(T("Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast."))])
 	var leathers := HFlowContainer.new()
 	leathers.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
 	leathers.add_theme_constant_override("v_separation", roundi(Kit.px(12)))
@@ -1278,4 +1289,14 @@ class MirrorMage:
 		var a := sin(_t / 9.0 * TAU) * deg_to_rad(40) - deg_to_rad(20)
 		draw_set_transform(size / 2, a, Vector2.ONE)
 		draw_texture_rect(_tex, Rect2(-size / 2, size), false)
+		# your grimoire over your hand, as in the world (the sprite is 140 px for this control's size)
+		var k := size.x / 140.0
+		draw_set_transform(size / 2 + Vector2(0, -2 * k).rotated(a), a, Vector2.ONE * k)
+		var race: String = Save.d.get("race", "human")
+		var el = Save.d.slots[0].el
+		var col := Color(MagicData.ELEMENTS[el].c) if el != null else Color.WHITE
+		var lit := maxf(0, sin(_t * 1.3))
+		HeldBook.on_mage(self, Vector2.ZERO, Player.SIZE.get(race, 1.0), -1 if Save.d.get("book_side", "right") == "left" else 1, 1.0, "ball", col,
+				lit, HeldBook.growth(), HeldBook.ribbons(), -1.0, 0.0, lit, Color(Rules.ROBES.get(Save.d.get("robe", "purple"), "#7d5cc0")),
+				Color(Player.SKIN.get(race, "#e8b88a")), sin(_t * 2.2) * 1.2)
 		draw_set_transform(Vector2.ZERO)

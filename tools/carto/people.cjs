@@ -2,7 +2,7 @@
 // Usage: node tools/carto/people.cjs <path to cartografo.html> [out dir, default src/assets]
 // Writes person-<name>.png: 140 x 140 px (70 px per square), seen from above, facing up, body centred, with real
 // transparency and its shadow. The mage is the Cartographer's wizard without hat or beard, short dark hair, in each
-// robe colour, for each race you can play; render.ts tints the staff gem (GEM there says where it is for each race).
+// robe colour, for each race you can play; render.ts tints the staff gem (GEM there says where it is for each race). For Godot, run tools/carto/unstaff.py afterwards: the staff is taken out (the grimoire floats over a hand instead).
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets'] = process.argv.slice(2);

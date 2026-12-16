@@ -71,7 +71,7 @@ These are easy to lose because they live in conventions, not in one obvious plac
 - **`W.quiet`:** while the book is open, hide all world text and the HUD.
 - **Control resistance** on elites and bosses (`CONTROL` in `data/magic.ts`), per kind, building up and fading.
 - **Nothing starts instant:** every form travels from the gem at the `TRAVEL` speeds, and spell speed makes them faster.
-- **The staff gem per race** (`GEM` in `render.ts`): the sprites are unchanged, so the numbers hold.
+- **The staff gem per race** (`GEM` in `render.ts`): the sprites are unchanged, so the numbers hold. (v0.54.5: gone in Godot. The staff is taken out of the mage sprites by `tools/carto/unstaff.py`, run after `people.cjs`, until the Cartographer draws a wizard without one; the grimoire floats over a hand instead, drawn by `world/held_book.gd`, with the form glyphs in `ui/form_glyph.gd`. Spells still start from your centre, as before, so parity is untouched; only the lance's description still says "from your gem", kept to match the browser's data.)
 - **Casting teaches mastery only outside the village**, except through Troubles.
 - **Troubles** need two elements known, one of them helpful; the reward card shows each part on its own line; deeds take two pictures; aftermaths stay a while; people remember.
 - **Deed pictures** get easier: `get_viewport().get_texture().get_image()`, crop the area, save as JPEG data in the save (or a file in `user://` named in the save). The checks that the area is at least 85% on screen and that speech bubbles are hidden in the picture stay.

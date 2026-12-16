@@ -72,8 +72,19 @@ var shield := {}
 ## Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block.
 var retort := false
 var sanct := 0.0
-## The element of the last spell you cast: the staff's gem glows with it.
+## The element of the last spell you cast: the page of your grimoire and your casting hand light with it.
 var gem_el = null
+## Your grimoire: the form it is open at, how lit its page is (1 on a cast, fading), a page turning (0..1, or -1).
+var book_form = null
+var book_lit := 0.0
+var book_turn := -1.0
+
+
+## A spell cast (or held): the book turns to its page if it was open at another, and lights up.
+func cast_on_book(form: String) -> void:
+	if book_form != null and book_form != form: book_turn = 0.0
+	book_form = form
+	book_lit = 1.0
 
 ## Tests fix randomness so both versions roll the same: a number from 0 to 1, or -1 for real randomness.
 var fixed_random := -1.0

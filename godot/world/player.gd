@@ -6,8 +6,10 @@ extends Body
 
 ## Every sprite is 140 px for 2 map squares (100 units); the body's centre is at (71, 72).
 const SPR := 100.0 / 140.0
-## Where each race holds the staff's gem in its sprite (x, y, radius), measured from the sprites.
-const GEM := {"human": [41.4, 41.4, 4.6], "elf": [43.1, 40.2, 4.6], "dwarf": [37.5, 44.2, 4.6], "halfling": [47.2, 47.2, 3.7], "orc": [38.1, 40.4, 4.8]}
+## Each race's size in its sprite (half the shoulders' width against a human's), for your arms and grimoire,
+## and its skin for your hands. The sprites have no staff (tools/carto/unstaff.py): your grimoire floats over a hand.
+const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.1}
+const SKIN := {"orc": "#80b25c"}
 const WALK := 190.0
 
 var mana := 60.0
@@ -25,7 +27,8 @@ var move := Vector2.ZERO
 
 var zone: Zone
 var _sprite: Sprite2D
-var _gem: Node2D
+var _book: Node2D
+var _t := 0.0
 var _trail: Array[Vector2] = []
 
 
@@ -46,9 +49,9 @@ func _ready() -> void:
 	_sprite.offset = Vector2(-71, -72)
 	_sprite.scale = Vector2.ONE * SPR
 	add_child(_sprite)
-	_gem = Node2D.new()
-	_gem.draw.connect(_draw_gem)
-	_sprite.add_child(_gem)
+	_book = Node2D.new()
+	_book.draw.connect(_draw_book)
+	_sprite.add_child(_book)
 	refresh_look()
 	Run.P = self
 
@@ -138,8 +141,16 @@ func tide_slows() -> bool:
 	return zone.def.get("hazard") == "tide" and Run.tide.high and not zone.on_platform(position)
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if zone == null: return
+	_t += dt
+	var held := false
+	for c in Run.chan: held = held or c.on
+	if held: Run.book_lit = 1.0
+	else: Run.book_lit = maxf(0, Run.book_lit - dt / .9)
+	if Run.book_turn >= 0:
+		Run.book_turn += dt / .28
+		if Run.book_turn > 1: Run.book_turn = -1.0
 	aim = Controls.aim_point(position, self)
 	_sprite.rotation = (aim - position).angle() + PI / 2
 	modulate.a = .5 if iframes > 0 else 1.0
@@ -149,7 +160,7 @@ func _process(_dt: float) -> void:
 		if _trail.size() > 8: _trail.pop_front()
 	elif not _trail.is_empty(): _trail.pop_front()
 	queue_redraw()
-	_gem.queue_redraw()
+	_book.queue_redraw()
 
 
 func _draw() -> void:
@@ -168,12 +179,21 @@ func _draw() -> void:
 			si += 1
 
 
-## The staff's gem glows with your last element.
-func _draw_gem() -> void:
-	if Run.gem_el == null: return
-	var c := Color(MagicData.ELEMENTS[Run.gem_el].c)
-	var g: Array = GEM.get(Save.d.get("race", "human"), GEM.human)
-	var at := Vector2(g[0] - 71, g[1] - 72)
-	for i in 4: _gem.draw_circle(at, g[2] + 10 - i * 2.5, Color(c, .08 + i * .05))
-	_gem.draw_circle(at, g[2], c)
-	_gem.draw_circle(Vector2(40.2 - 71, 40.2 - 72), 1.6, Color(1, 1, 1, .67))
+## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
+## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
+func _draw_book() -> void:
+	var race: String = Save.d.get("race", "human")
+	var side := -1 if Save.d.get("book_side", "right") == "left" else 1
+	var held := false
+	for c in Run.chan: held = held or c.on
+	var form = Run.book_form
+	if form == null:
+		for sl in Save.d.slots:
+			if sl.form != null:
+				form = sl.form
+				break
+	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
+	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
+	HeldBook.on_mage(_book, Vector2(0, -2), SIZE.get(race, 1.0), side, 0.0 if running else 1.0, str(form if form != null else "ball"), col,
+			Run.book_lit, HeldBook.growth(), HeldBook.ribbons(), Run.book_turn, _t if held else 0.0, Run.book_lit,
+			robe, Color(SKIN.get(race, "#e8b88a")), sin(_t * 2.2) * 1.2)

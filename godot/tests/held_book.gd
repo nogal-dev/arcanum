@@ -1,0 +1,66 @@
+extends RefCounted
+## Your grimoire floating over your hand (v0.54.5): in ink while idle, lit with the element as you cast, turning its
+## page when you change spells, fluttering while you hold a spell, closed while you run, in either hand, on every race.
+## Close-up shots in test/book-*.png, joined into test/book-sheet.png by the test runner's caller.
+
+var t
+var main
+
+
+func run(runner) -> void:
+	t = runner
+	main = t.main
+	await t.from_save("mid", "cinder")
+	await t.step(30)
+	var cam: Camera2D = main.world.camera
+	var zoom := cam.zoom
+	cam.zoom = zoom * 3.5
+	Run.E.clear()
+	await t.step(80)
+	# where you are on screen, for cropping the close-ups (window pixels)
+	var at: Vector2 = t.get_viewport().get_final_transform() * Run.P.get_global_transform_with_canvas().origin
+	FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../test/book-at.txt"), FileAccess.WRITE).store_string("%d %d" % [at.x, at.y])
+	t.check(Run.book_lit == 0.0, "the page is in ink while you don't cast")
+	await t.shot("book-1-idle.png")
+	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
+	await t.step(3)
+	t.check(Run.book_form == "ball" and Run.book_lit > .8, "a cast opens the book at its page and lights it")
+	await t.shot("book-2-cast.png")
+	await t.step(60)
+	t.check(Run.book_lit < .1, "the light fades after the cast")
+	Run.cds[1] = 0
+	Spells.cast_slot(1, Run.P.position.x, Run.P.position.y - 200)
+	await t.step(4)
+	t.check(Run.book_turn >= 0, "changing spell turns the page")
+	await t.shot("book-3-turn.png")
+	await t.step(30)
+	t.check(Run.book_turn < 0, "the page has turned")
+	await t.shot("book-4-lance.png")
+	Run.chan[3].on = true
+	await t.step(6)
+	await t.shot("book-5-held.png")
+	Run.chan[3].on = false
+	t.press("run")
+	t.press("move_up")
+	await t.step(12)
+	t.check(Run.P.running, "running")
+	await t.shot("book-6-run.png")
+	t.release("run")
+	t.release("move_up")
+	await t.step(60)
+	Save.d.book_side = "left"
+	Run.cds[0] = 0
+	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
+	await t.step(3)
+	await t.shot("book-7-left.png")
+	Save.d.book_side = "right"
+	var n := 8
+	for race in ["human", "dwarf", "halfling", "orc"]:
+		Save.d.race = race
+		Run.P.refresh_look()
+		Run.cds[0] = 0
+		Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
+		await t.step(3)
+		await t.shot("book-%d-%s.png" % [n, race])
+		n += 1
+	cam.zoom = zoom
