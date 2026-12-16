@@ -30,7 +30,7 @@ If a number must change because Godot behaves differently, write it down here wi
 | `S`, the save (`state.ts`) | Autoload `Save` (`godot/core/save.gd`): the same fields, stored as JSON in `user://slot1.json` etc. Missing fields get defaults on load, as `loadSlot` does now. Browser saves are not carried over. |
 | Mastery, levels, unlocks, choices, `charStat`, `raceFx`, `zoneLevels` (`state.ts`) | Autoload `Rules` (`godot/core/rules.gd`): pure functions over `Save` and the data. |
 | `W`, the runtime world (`world.ts`) | The running scene: a `World` node holding the zone, the player, and groups `enemies`, `projectiles` and `ground_zones`. Things that are only state (cooldowns, the active trouble, the card being shown) live on an autoload `Run`. |
-| Frame update (`game.ts`), keys and mouse (`main.ts`) | `Player` (`CharacterBody2D`) for movement, dash, ice and lava; an Input Map for keys (rebinding then comes for free later). |
+| Frame update (`game.ts`), keys and mouse (`main.ts`) | `Player` (`CharacterBody2D`) for movement, dash, ice and lava; an Input Map with actions, never raw keys, bound to both keyboard and mouse and a controller (see Controller). |
 | Collisions (`solids.ts`) | Godot physics for walking: each zone's solids become `StaticBody2D` shapes, TALL on layers *walk + magic*, LOW on *walk* only, LAVA and ICE as `Area2D`. The player and creatures are `CharacterBody2D` with `move_and_slide`. Magic asks `blocksMagic` through a raycast or shape query on the *magic* layer. |
 | Casting (`spells.ts`) | `godot/magic/`: one script per form (`ball.gd`, `lance.gd`, ...), with the element signatures read from the data tables as now. Hits keep the browser's own circle and line maths against the enemy list (it is tuned, and it is what makes parity checkable); projectiles are plain `Node2D`s, not physics bodies. |
 | Damage, statuses, combos, control (`combat.ts`) | Autoload `Combat` with the same functions (`hit_enemy`, `deal`, `hit_player`, `apply_status`, `stun_e`, `freeze_e`, `root_e`, `shove`, `control`). The rule that control always goes through these stays. |
@@ -40,6 +40,17 @@ If a number must change because Godot behaves differently, write it down here wi
 | HTML menus and the grimoire (`ui.ts`, `index.html` CSS) | `Control` scenes with one shared `Theme`. This is the largest rewrite (see step 5). |
 | Zone data (`src/data/maps/*.ts`, `*.webp`) | `godot/zones/<name>.json` plus `godot/assets/maps/<name>.webp`, loaded by one generic `Zone` scene. |
 | `asset:`/`map:` strings, `build.mjs`, the two builds | Gone: Godot imports images itself. |
+
+## Controller
+
+The owner decided (16 December) that **playing with a controller is a goal**. It is built into the port from v0.49, not added at the end, because it shapes the input, aiming and menu code:
+
+- **Actions, not keys.** Everything reads Input Map actions (`move_*`, `cast_1`..`cast_4`, `dash`, `interact`, `book`, `book_spells`...), each bound to keyboard and mouse and to a controller. No code checks a key or button directly.
+- **Aim is its own abstraction.** One function gives the aim direction and point: with the mouse, towards the cursor (as now); with a controller, the right stick, falling back to the walking direction when it's idle. Forms that use a target point (nova, trap, aura placement) need a range for stick aim, and probably a light aim assist toward the nearest creature in a narrow cone. Design that with the owner in v0.50, because it changes how spells feel.
+- **The last device used wins.** Track whether the player last used the mouse and keyboard or the controller. It decides the aim mode and which button prompts show (the mouse PNGs today, controller glyphs too). Prompts come from one table keyed by action and device.
+- **Menus work with focus.** Every `Control` in the grimoire, the title screen and dialogue must be reachable with focus navigation (d-pad or stick, confirm, back, shoulder buttons to turn sections). Check it on each menu page in v0.53, not after.
+- **Four slots on a controller:** the face or shoulder buttons map naturally to four spells, and held forms (channel, beam, shield) need buttons that can be held. Agree the default layout with the owner before v0.50.
+- **Tests:** the test hooks can inject actions (`Input.action_press`) and a stick vector, so both devices are checked by the same scripts.
 
 ## Things that must survive the port
 
@@ -84,13 +95,15 @@ Each step is a version, and each step is playable. "Matches" means compared with
 - The pipeline's Godot output, one zone (Greystone Quarry) with its picture and collisions.
 - The mage sprite (race and robe), walking, running, dash, the camera.
 - The minimal HUD: health, mana, an experience line.
+- Input through actions, with walking and dashing on keyboard and controller, and the last-device switch.
 
-Matches: walking speed, dash distance and cooldown, where TALL and LOW block.
+Matches: walking speed, dash distance and cooldown, where TALL and LOW block. The same walk works with a controller.
 
 **v0.50 — Magic.**
 - Four slots, every form (ball, lance, nova, channel, shield, chain, orbit, beam, aura, wave, trap), held forms, infusion.
 - The ball and lance signatures for all ten elements, and the ground zones.
 - Mana, cooldowns, mastery from use, spell speed and area.
+- Aiming with the mouse and with the right stick (with the aim-assist decision agreed first), and the four slots and held forms on a controller.
 - The spell bar in the HUD.
 - Test creatures that only stand and take hits.
 
@@ -117,7 +130,7 @@ Matches: a route through all zones, and every quest turned in.
 - The cover with the magic circle, the book growing out of the mage, the Spells, Self and Journal sections, the character tree with respec, milestones and choices.
 - The rune circles with orbiting mastery points.
 
-This is the largest step and may split in two (cover and Self, then Spells and Journal). Build it as `Control` scenes with a shared Theme; the rune circles and the cover are custom `_draw()` controls. The owner should see screenshots of each page before it is called done.
+This is the largest step and may split in two (cover and Self, then Spells and Journal). Build it as `Control` scenes with a shared Theme; the rune circles and the cover are custom `_draw()` controls. The owner should see screenshots of each page before it is called done. Every page must work with controller focus navigation.
 
 **v0.54 — Troubles.**
 - Pell's fire with every element's reaction, speech bubbles, the reward card, losing.
@@ -143,7 +156,6 @@ Order notes:
 ## Open questions for the owner
 
 - Should the Godot project keep the name Arcanum for now? (It's provisional; renaming a Godot project is cheap, so no hurry.)
-- Is a controller a goal? If so, the Input Map and the aiming code should plan for it from v0.49 even if it's built later.
 - Which Godot 4 version, and which language (GDScript or C#), does the other Godot project use? Match them.
 
 ## Ideas noticed during the port (after parity)
@@ -152,4 +164,5 @@ Add here, one line each, as they come up.
 
 - Sound: the browser version has none; Godot makes it easy.
 - Particles, lights and shaders for spells and aftermaths.
-- Rebindable keys through the Input Map.
+- Rebindable keys and buttons through the Input Map.
+- Controller vibration on hits, dashes and big spells.
