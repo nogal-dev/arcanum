@@ -29,6 +29,7 @@ Exported to `docs/design.md`. From now on that file is the one to keep current: 
 
 ## 3. Pacing, difficulty and length
 
+- **The rework itself is the owner's decision** (told to the Claude Code session): the numbers come from when Arcanum was an incremental game, and it should become longer, with a weak mage at the start.
 - **Targets:** none were ever set. "Long but not 200 hours" is the only number. The doc leaves total length open until the element and form list settles.
 - **The weak start**, by version (all in `docs/design.md`'s versions table and the README):
   - v0.24: slower ball, about 1.25 casts a second, and real mana pressure: firing nonstop empties your mana in about 10 seconds. Running with Shift. The Long stride node.
@@ -182,7 +183,7 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 
 ## 8. Spanish translation and the name
 
-The owner never raised either with me, so nothing is decided: no Spanish terms, no decision on translating names, no candidate titles. (I didn't know "Arcanum" is taken.) Their memory notes are mostly in Spanish, and the game text is English by their choice.
+Decided by the owner (told to the Claude Code session): the game will have English and Spanish built in, and "Arcanum" is a provisional name because it is taken. Nothing more was discussed with me: no Spanish terms, no decision on translating place and person names, no candidate titles. Ask the owner.
 
 ## 9. The Cartographer
 
