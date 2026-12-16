@@ -24,6 +24,9 @@ export const W = {
   P: { team: 'player', x: 600, y: 420, r: 12, hp: 100, max: 100, sp: 190, mana: 60, maxMana: 60, speedBuff: 0, dashCd: 0, iframes: 0, tempo: 0, ...blankEnt() } as Player,
   /** The trouble happening here, if any (troubles.ts). */
   trouble: null as import('./troubles').Trouble | null,
+  /** Someone's words in a speech bubble over them, and the card that sums up a trouble's ending. */
+  bubble: null as { who: string; text: string; t: number } | null,
+  card: null as { title: string; sub: string; rows: import('./troubles').CardRow[]; c: string; good: boolean; big: boolean; t: number; life: number } | null,
   E: [] as Enemy[], PR: [] as Proj[], TR: [] as TrapE[], WV: [] as WaveE[], TE: [] as Tele[],
   SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
   delayed: [] as { t: number; fn: () => void }[],
@@ -65,7 +68,7 @@ export const W = {
   shake: 0,
   /** The grimoire is open: the world is drawn without text or interface. */
   quiet: false,
-  hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' | 'journal' }[],
+  hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' | 'journal' | 'card' }[],
 };
 
 export function after(t: number, fn: () => void): void { W.delayed.push({ t, fn }); }

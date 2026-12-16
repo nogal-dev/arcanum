@@ -192,6 +192,7 @@ export function draw(): void {
     const near = Math.hypot(W.P.x - n.x, W.P.y - n.y) < 260, face = near ? Math.atan2(W.P.y - n.y, W.P.x - n.x) : Math.PI / 2;
     if (!person(n.id, n.x, n.y, face)) { ctx.fillStyle = '#0006'; circle(n.x + 3, n.y + 4, 14); ctx.fill(); ctx.fillStyle = n.c; circle(n.x, n.y, 14); ctx.fill(); }
     if (Q) continue;
+    if (W.bubble && W.bubble.who === n.id) bubble(n.x, n.y - 50, W.bubble.text, Math.min(1, W.bubble.t * 3));
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; wtext(n.name, n.x, n.y - 30);
     ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; wtext(n.role, n.x, n.y + 36);
     if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; wtext('Press E to talk', n.x, n.y + 52); }
@@ -358,12 +359,46 @@ function drawTroubles(zone: string, quiet: boolean): void {
   wtext(danger ? `${t.def.name} is burning down! ${Math.ceil(k.grace - t.down)}s` : `${k.bar} · ${t.def.name}`, t.def.x, by - 8);
 }
 
+/** The card that sums up a trouble: a title, what the person said, and one line per part of the reward. */
+function drawCard(): void {
+  const C = W.card!, big = C.big, w = big ? 520 : 440, rowH = big ? 26 : 23, head = big ? 92 : 74, h = head + C.rows.length * rowH + 22;
+  const fade = Math.min(1, C.t / .3, (C.life - C.t) / .5), pop = 1 + .08 * Math.max(0, 1 - C.t / .25);
+  anchor(VW / 2, VH * .2); ctx.globalAlpha = Math.max(0, fade); ctx.scale(pop, pop);
+  const x = -w / 2, y = 0;
+  frame(x, y, w, h, C.good ? '#ffd76a' : '#c07060');
+  if (C.good && big) { const g = ctx.createRadialGradient(0, 30, 10, 0, 30, w * .55); g.addColorStop(0, C.c + '30'); g.addColorStop(1, C.c + '00'); ctx.fillStyle = g; ctx.fillRect(x, y, w, h); }
+  ctx.textAlign = 'center'; ctx.fillStyle = C.good ? '#ffd76a' : '#e8b0a0'; ctx.font = `700 ${big ? 26 : 21}px ${FT}`; inkText(C.title, 0, y + (big ? 34 : 28), 3);
+  ctx.fillStyle = '#c9c2ec'; ctx.font = `italic ${big ? 15 : 14}px ${FB}`; inkText(C.sub, 0, y + (big ? 64 : 52), 3);
+  ctx.strokeStyle = '#c9a65a44'; ctx.lineWidth = 1; ctx.beginPath(); ctx.moveTo(x + 24, y + head - 10); ctx.lineTo(x + w - 24, y + head - 10); ctx.stroke();
+  C.rows.forEach(([label, val, c], i) => {
+    const ry = y + head + 6 + i * rowH;
+    // each line arrives a moment after the one above it, so the player can follow the sum
+    const a = Math.max(0, Math.min(1, (C.t - .35 - i * .18) / .2)); if (!a) return;
+    ctx.globalAlpha = Math.max(0, fade) * a;
+    ctx.textAlign = 'left'; ctx.fillStyle = '#dcd6ff'; ctx.font = `${big ? 15 : 14}px ${FB}`; ctx.fillText(label, x + 26, ry);
+    ctx.textAlign = 'right'; ctx.fillStyle = c; ctx.font = `700 ${big ? 15 : 14}px ${FB}`; ctx.fillText(val, x + w - 26, ry);
+  });
+  ctx.globalAlpha = 1;
+  button(x, y, w, h, 'card');
+}
+/** A speech bubble over someone, pointing down at them. */
+function bubble(x: number, y: number, text: string, alpha: number): void {
+  ctx.font = `700 14px ${FB}`; const lines = wrap(text, 230), w = Math.max(...lines.map(l => ctx.measureText(l).width)) + 22, h = lines.length * 18 + 12;
+  ctx.globalAlpha = alpha;
+  ctx.fillStyle = '#f6efdc'; ctx.strokeStyle = '#3a2c20'; ctx.lineWidth = 2;
+  ctx.beginPath(); ctx.roundRect(x - w / 2, y - h, w, h, 8); ctx.moveTo(x - 7, y); ctx.lineTo(x, y + 9); ctx.lineTo(x + 7, y); ctx.fill(); ctx.stroke();
+  ctx.fillStyle = '#f6efdc'; ctx.fillRect(x - 6, y - 2, 12, 3);
+  ctx.fillStyle = '#3a2210'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+  lines.forEach((l, i) => ctx.fillText(l, x, y - h + 15 + i * 18)); ctx.textBaseline = 'alphabetic';
+  ctx.globalAlpha = 1;
+}
+
 // ---------- HUD ----------
 export const FT = '"Cinzel", "Trajan Pro", Georgia, serif', FB = '"Alegreya Sans", "Segoe UI", system-ui, sans-serif';
 let ax = 0, ay = 0, sc = 1;
 /** Draw the next HUD group anchored at screen point (x, y), scaled by the interface size option. */
 function anchor(x: number, y: number): void { ax = x; ay = y; sc = hudScale(); ctx.setTransform(1, 0, 0, 1, 0, 0); fit(); ctx.translate(x, y); ctx.scale(sc, sc); }
-function button(x: number, y: number, w: number, h: number, act: 'book' | 'char' | 'pause' | 'journal'): void { W.hudBtns.push({ x: ax + x * sc, y: ay + y * sc, w: w * sc, h: h * sc, act }); }
+function button(x: number, y: number, w: number, h: number, act: 'book' | 'char' | 'pause' | 'journal' | 'card'): void { W.hudBtns.push({ x: ax + x * sc, y: ay + y * sc, w: w * sc, h: h * sc, act }); }
 function rrect(x: number, y: number, w: number, h: number, r: number): void { ctx.beginPath(); ctx.roundRect(x, y, w, h, r); }
 /** A framed panel: dark glass, a thin outer line, a faint gold inner line and small corner gems. */
 function frame(x: number, y: number, w: number, h: number, accent = '#c9a65a'): void {
@@ -670,6 +705,9 @@ function hud(): void {
     ctx.fillStyle = '#c9c2ec'; ctx.font = `italic 15px ${FB}`; inkText(W.banner.sub, 0, 200, 4);
     ctx.globalAlpha = 1;
   }
+
+  // --- a trouble's ending: the card with every part of the reward on its own line ---
+  if (W.card) drawCard();
 
   // --- death ---
   ctx.setTransform(1, 0, 0, 1, 0, 0); fit();

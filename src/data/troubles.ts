@@ -18,6 +18,8 @@ export interface TroubleKind {
   fit: Record<El, Fit>;
   /** What happens, said once the first time each element touches it. */
   line: Record<El, string>;
+  /** What the person in trouble shouts while you work: helping well, helping slowly, making it worse, still making it worse, and when all is nearly lost. */
+  say: { help: string[]; slow: string[]; worse: string[]; angry: string[]; danger: string[] };
 }
 export const KINDS: Record<string, TroubleKind> = {
   fire: {
@@ -28,6 +30,13 @@ export const KINDS: Record<string, TroubleKind> = {
       water: 'Water douses the flames.', sand: 'Sand smothers the fire.', frost: 'Frost chokes the flames.', steam: 'Steam dampens it, a little.',
       earth: 'Earth buries the embers.', fire: 'Fire only feeds it!', wind: 'The wind fans the flames!', plant: 'Plants give it more to burn!',
       lightning: 'Lightning sparks it higher!', steel: 'Steel clangs off. Nothing changes.',
+    },
+    say: {
+      help: ['Yes, that\'s it! Keep going!', 'It\'s working, don\'t stop!', 'You\'re doing great!', 'More, more! It\'s dying down!'],
+      slow: ['It\'s helping... but faster, please!', 'A little better... keep at it!', 'Slowly... it\'s slowly going out!'],
+      worse: ['Stop! You\'re making it worse!', 'No, no, not that!', 'That\'s feeding the fire!'],
+      angry: ['What are you doing?! STOP!', 'You\'re burning my home down!', 'Are you trying to burn it all?!'],
+      danger: ['It\'s going to come down!', 'Hurry! The roof\'s going!', 'Please, it\'s nearly gone!'],
     },
   },
 };
@@ -48,4 +57,14 @@ export const TROUBLES: TroubleDef[] = [
 ];
 /** The fits worth rewarding, best first. */
 export const GOOD_FITS: Fit[] = ['perfect', 'good', 'works'];
-export const REWARD: Record<'perfect' | 'good' | 'works', { mastery: number; xp: number }> = { perfect: { mastery: 40, xp: 60 }, good: { mastery: 28, xp: 40 }, works: { mastery: 18, xp: 25 } };
+/**
+ * Rewards, in parts the player sees one by one: saving it gives the base; the fit adds a bonus on top (perfect doubles
+ * the base, good adds half, works adds nothing); the first time you solve a kind with an element adds the base again;
+ * the form that carried it gets half the base. Finding out what an element does (any element, even one that makes it
+ * worse) teaches a quarter of the base, once.
+ */
+export const BASE = { mastery: 20, xp: 30 };
+export const FIT_BONUS: Record<'perfect' | 'good' | 'works', number> = { perfect: 1, good: .5, works: 0 };
+export const FOUND_OUT = .25;
+/** Troubles wait until you know at least this many elements (and one of them helps). */
+export const MIN_ELEMENTS = 2;

@@ -49,6 +49,7 @@ function pos(e: PointerEvent): void {
 function hudClick(): boolean {
   const b = W.hudBtns.find(h => W.mouse.x >= h.x && W.mouse.x <= h.x + h.w && W.mouse.y >= h.y && W.mouse.y <= h.y + h.h);
   if (!b || W.mode !== 'play') return false;
+  if (b.act === 'card') { W.card = null; return true; }
   if (b.act === 'book') openBook(); else if (b.act === 'char') openChar(); else if (b.act === 'journal') openJournal(); else openPause();
   return true;
 }

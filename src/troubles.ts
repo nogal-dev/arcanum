@@ -1,8 +1,8 @@
 // Troubles in the world, solved with magic (see data/troubles.ts). While one is active it has a stand-in creature in
 // W.E, so every spell form reaches it the way it reaches enemies; hitEnemy hands those hits to troubleHit instead.
 import type { El, Enemy, Form } from './types';
-import { TROUBLES, KINDS, GOOD_FITS, REWARD, FIT_NAME, type TroubleDef } from './data/troubles';
-import { ELEMENTS, ELS } from './data/magic';
+import { TROUBLES, KINDS, GOOD_FITS, BASE, FIT_BONUS, FOUND_OUT, MIN_ELEMENTS, FIT_NAME, type TroubleDef } from './data/troubles';
+import { ELEMENTS, ELS, FORMS } from './data/magic';
 import { ZONES } from './data/world';
 import { S, save, toast, gain, gainCharXp, unlocked } from './state';
 import { W, txt, ring, blankEnt } from './world';
@@ -11,12 +11,19 @@ export interface Trouble {
   def: TroubleDef; v: number; down: number; ent: Enemy;
   /** How much each element helped (positive) or hurt (negative), and which forms carried it. */
   did: Partial<Record<El, number>>; forms: Partial<Record<Form, number>>; touched: El[];
+  /** What you found out this time (element and the mastery it taught). */
+  found: { el: El; n: number }[];
+  /** What your last hits did (decays), the element behind them, how often you made it worse, and when the person speaks next. */
+  recent: number; lastEl: El | null; bad: number; sayT: number; mood: string;
   /** Seconds since it was solved (for the last puffs of steam), or -1. */
   after: number;
 }
+/** A line of rewards on the card: what it was for, how much, and the colour of the number. */
+export type CardRow = [string, string, string];
 const kindOf = (d: TroubleDef) => KINDS[d.kind];
-/** Can you do something useful about it? A trouble waits until you know at least one element that helps. */
-const canHelp = (d: TroubleDef) => ELS.some(e => unlocked(e) && GOOD_FITS.includes(kindOf(d).fit[e]));
+/** A trouble waits until you know a couple of elements, one of which can actually help. */
+const canHelp = (d: TroubleDef) => ELS.filter(unlocked).length >= MIN_ELEMENTS && ELS.some(e => unlocked(e) && GOOD_FITS.includes(kindOf(d).fit[e]));
+const whoOf = (d: TroubleDef) => ZONES[d.zone].npcs.find(n => n.id === d.who);
 function standIn(d: TroubleDef): Enemy {
   return {
     team: 'enemy', x: d.x, y: d.y, r: d.r, hp: 1e9, max: 1e9, sp: 0, ...blankEnt(),
@@ -26,9 +33,14 @@ function standIn(d: TroubleDef): Enemy {
 }
 /** A lost one shows its ruins for a while, until it can happen again. */
 export const ruined = (d: TroubleDef): boolean => { const st = S.troubles?.[d.id]; return !!st && st.state === 'lost' && (S.played || 0) - st.at < d.again; };
+const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
+/** The person in trouble says something (a speech bubble over them). */
+function say(t: Trouble, text: string): void { W.bubble = { who: t.def.who, text, t: 3 }; t.sayT = 3.2; }
 
 /** Every frame: start a trouble when you come near one that is waiting, and run the active one. */
 export function updateTroubles(dt: number): void {
+  if (W.bubble) { W.bubble.t -= dt; if (W.bubble.t <= 0) W.bubble = null; }
+  if (W.card) { W.card.t += dt; if (W.card.t > W.card.life) W.card = null; }
   const t = W.trouble;
   if (!t) {
     for (const d of TROUBLES) {
@@ -37,10 +49,10 @@ export function updateTroubles(dt: number): void {
       if (st?.state === 'done' || ruined(d) || !canHelp(d)) continue;
       if (Math.hypot(W.P.x - d.x, W.P.y - d.y) > 900) continue;
       const ent = standIn(d), k = kindOf(d);
-      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], after: -1 };
+      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], found: [], recent: 0, lastEl: null, bad: 0, sayT: 0, mood: '', after: -1 };
       W.E.push(ent);
-      const who = ZONES[d.zone].npcs.find(n => n.id === d.who);
-      toast(`${who?.name || 'Someone'}: ${d.cry}`, '#ff9a4a');
+      toast(`${whoOf(d)?.name || 'Someone'}: ${d.cry}`, '#ff9a4a');
+      W.bubble = { who: d.who, text: d.cry, t: 4 };
       break;
     }
     return;
@@ -48,8 +60,19 @@ export function updateTroubles(dt: number): void {
   if (t.after >= 0) { t.after += dt; if (t.after > 4) W.trouble = null; return; }
   const k = kindOf(t.def);
   t.v = Math.min(100, t.v + k.grow * dt);
-  if (t.v >= 100) { t.down += dt; if (t.down >= k.grace) lose(t); }
+  if (t.v >= 100) { t.down += dt; if (t.down >= k.grace) { lose(t); return; } }
   else t.down = Math.max(0, t.down - dt * 2);
+  // The person reacts to what you are doing: cheering you on, urging you to hurry, or begging you to stop.
+  t.recent *= Math.exp(-dt / 1.2); t.sayT -= dt;
+  const mood = t.recent < -1.5 ? 'worse' : t.recent > 1.5 ? 'help' : t.v >= 100 ? 'danger' : '';
+  // speak every few seconds, or at once when what you are doing changes from helping to hurting (or back)
+  if (mood && (t.sayT <= 0 || (mood !== t.mood && t.sayT < 2.6))) {
+    const fit = t.lastEl ? k.fit[t.lastEl] : null;
+    if (mood === 'worse') { t.bad++; say(t, pick(t.bad >= 3 ? k.say.angry : k.say.worse)); }
+    else if (mood === 'help') say(t, pick(fit === 'works' ? k.say.slow : k.say.help));
+    else say(t, pick(k.say.danger));
+    t.mood = mood;
+  }
 }
 /** A spell reached the trouble. */
 export function troubleHit(e: Enemy, dmg: number, el: El, form: Form | null): void {
@@ -59,6 +82,9 @@ export function troubleHit(e: Enemy, dmg: number, el: El, form: Form | null): vo
   t.v = Math.max(0, Math.min(100, t.v + dv));
   t.did[el] = (t.did[el] || 0) - dv;
   if (form && dv < 0) t.forms[form] = (t.forms[form] || 0) - dv;
+  // switching from hurting to helping (or back) counts from the switch, so the reaction is immediate
+  if ((dv < 0 && t.recent < 0) || (dv > 0 && t.recent > 0)) t.recent = 0;
+  t.recent -= dv; t.lastEl = el;
   const hx = t.def.x + (Math.random() - .5) * t.def.area[2] * .6, hy = t.def.y + (Math.random() - .5) * t.def.area[3] * .6;
   ring(hx, hy, 26, dv < 0 ? ELEMENTS[el].c : '#ff7a3d', .3);
   if (!t.touched.includes(el)) {
@@ -66,28 +92,43 @@ export function troubleHit(e: Enemy, dmg: number, el: El, form: Form | null): vo
     t.touched.push(el);
     txt(t.def.x, t.def.area[1] - 96, k.line[el], dv < 0 ? ELEMENTS[el].c : '#ff9a7a', true);
     const note = `${k.id}:${el}`;
-    // Finding out what an element does to it teaches a little, even when it makes things worse.
-    if (!(S.notes || []).includes(note)) { S.notes = [...(S.notes || []), note]; gain(el, 4, false); save(); }
+    // Finding out what an element does to it teaches a little, once, even when it makes things worse.
+    if (!(S.notes || []).includes(note)) {
+      const n = Math.round(BASE.mastery * FOUND_OUT);
+      S.notes = [...(S.notes || []), note]; gain(el, n, false); t.found.push({ el, n }); save();
+    }
   }
   if (t.v <= 0) solve(t);
 }
+const foundRows = (t: Trouble): CardRow[] => t.found.map(f => [`Found out: ${KINDS[t.def.kind].line[f.el]}`, `+${f.n} ${ELEMENTS[f.el].name}`, ELEMENTS[f.el].c]);
 function solve(t: Trouble): void {
   const k = kindOf(t.def);
   // The element that did most of the work decides the fit.
   const best = (Object.entries(t.did) as [El, number][]).filter(([, v]) => v > 0).sort((a, b) => b[1] - a[1])[0]?.[0] || 'water';
   const fit = GOOD_FITS.includes(k.fit[best]) ? k.fit[best] as 'perfect' | 'good' | 'works' : 'works';
-  const first = !(S.solved || []).includes(`${k.id}:${best}`);
-  const R = REWARD[fit], mul = first ? 1.5 : 1;
-  gain(best, R.mastery * mul, false);
+  const key = `${k.id}:${best}`, first = !(S.solved || []).includes(key), firstHere = !S.troubles?.[t.def.id] || S.troubles[t.def.id].state !== 'done';
+  const base = BASE.mastery, bonus = Math.round(base * FIT_BONUS[fit]), firstB = first ? base : 0, formB = Math.round(base / 2);
+  const xp = BASE.xp, xpB = Math.round(BASE.xp * FIT_BONUS[fit]);
+  gain(best, base + bonus + firstB, false);
   const form = (Object.entries(t.forms) as [Form, number][]).sort((a, b) => b[1] - a[1])[0]?.[0];
-  if (form) gain(form, R.mastery * .5 * mul, false);
-  gainCharXp(Math.round(R.xp * mul));
-  S.solved = [...new Set([...(S.solved || []), `${k.id}:${best}`])];
+  if (form) gain(form, formB, false);
+  gainCharXp(xp + xpB);
+  S.solved = [...new Set([...(S.solved || []), key])];
   S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'done', at: S.played || 0, el: best, fit } };
   S.thanks = (S.thanks || 0) + 1;
-  const who = ZONES[t.def.zone].npcs.find(n => n.id === t.def.who);
-  toast(`${k.bar} out! ${ELEMENTS[best].name}: ${FIT_NAME[fit].toLowerCase()} fit${first ? ' · first time, more learned' : ''}.`, ELEMENTS[best].c);
-  toast(`${who?.name || 'They'}: ${t.def.thanks}`, '#ffd76a');
+  // The breakdown, one part per line, so the player sees what a better fit earned.
+  const c = ELEMENTS[best].c, El = ELEMENTS[best].name;
+  const rows: CardRow[] = [
+    [`Saved ${t.def.name}`, `+${base} ${El} mastery`, c],
+    [`${FIT_NAME[fit]} fit (${El})`, fit === 'works' ? '+0 · a better fit earns more' : `+${bonus}`, fit === 'works' ? '#a29dc8' : '#ffd76a'],
+    ...(first ? [[`First time with ${El}`, `+${firstB}`, '#ffd76a'] as CardRow] : []),
+    ...(form ? [[`Form: ${FORMS[form].name}`, `+${formB} ${FORMS[form].name} mastery`, '#b9a8ff'] as CardRow] : []),
+    ...foundRows(t),
+    ['Experience', `+${xp}${xpB ? `, ${FIT_NAME[fit].toLowerCase()} fit +${xpB}` : ''}`, '#dcd6ff'],
+  ];
+  W.card = { title: `${t.def.name} saved!`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.thanks}`, rows, c, good: true, big: firstHere, t: 0, life: firstHere ? 8 : 5 };
+  for (const [r, l] of [[60, .5], [120, .8], [200, 1.1]] as [number, number][]) { ring(t.def.x, t.def.y, r, '#ffd76a', l); ring(t.def.x, t.def.y, r * .7, c, l * .8); }
+  say(t, t.def.thanks);
   endTrouble(t); t.after = 0; save();
 }
 function lose(t: Trouble): void {
@@ -96,11 +137,16 @@ function lose(t: Trouble): void {
   const razed = harm > 20 && harm > help;
   if (razed) S.razed = (S.razed || 0) + 1;
   S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'lost', at: S.played || 0, razed } };
-  const who = ZONES[t.def.zone].npcs.find(n => n.id === t.def.who);
-  toast(`${t.def.name} is lost.`, '#c07060');
-  toast(`${who?.name || 'They'}: ${t.def.lost}`, '#c9b8a8');
+  const worst = (Object.entries(t.did) as [El, number][]).filter(([, v]) => v < 0).sort((a, b) => a[1] - b[1])[0]?.[0];
+  const rows: CardRow[] = [
+    ['Saving it', 'nothing: it was lost', '#a29dc8'],
+    ...(worst ? [[`Bad choice: ${ELEMENTS[worst].name}`, FIT_NAME[KINDS[t.def.kind].fit[worst]].toLowerCase(), '#ff9a7a'] as CardRow] : []),
+    ...foundRows(t),
+  ];
+  W.card = { title: razed ? `${t.def.name} burned to the ground` : `${t.def.name} burned down`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.lost}`, rows, c: '#c07060', good: false, big: true, t: 0, life: 7 };
+  W.bubble = { who: t.def.who, text: t.def.lost, t: 4 };
   endTrouble(t); W.trouble = null; save();
 }
 function endTrouble(t: Trouble): void { W.E = W.E.filter(e => e !== t.ent); }
 /** Leaving the place: the trouble waits for you to come back (no one is punished for not noticing it). */
-export function leaveTroubles(): void { W.trouble = null; }
+export function leaveTroubles(): void { W.trouble = null; W.bubble = null; }
