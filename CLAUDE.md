@@ -69,11 +69,13 @@ Requires Node.js 18 or newer.
 
 ```
 npm install
-npm run build        # type-check (tsc) + bundle to dist/index.html, zone pictures to dist/maps/
+npm run build        # type-check (tsc) + dist/index.html with zone pictures in dist/maps/, and dist/arcanum.html (self-contained)
 npm run check        # type-check only
 ```
 
-Open `dist/index.html` in a browser, keeping `maps/` beside it. Opened from `file://`, everything plays, but the deed pictures can't be taken (the browser taints the canvas when it draws map pictures from files); served over http they work.
+- **`dist/arcanum.html`** has everything inside, maps included (about 20 MB). It plays from anywhere, deed pictures too: opened as a file, or in the desktop app's browser pane, which loads local files as `data:` URLs, so relative `maps/` paths can't work there.
+- **`dist/index.html`** needs `maps/` beside it. Opened from `file://` it plays, but the deed pictures can't be taken, because the canvas gets tainted. Served over http they work; `.claude/launch.json` serves `dist/` on port 5180. If the pictures can't be found, the game says so instead of loading forever.
+- **The version** shown in the game comes from `version` in `package.json` only (injected by `build.mjs`; "0.48.0" shows as v0.48). Bump it with each version.
 
 ### Testing with Playwright
 

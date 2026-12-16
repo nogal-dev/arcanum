@@ -2,7 +2,7 @@ import type { El, Form, MId, ElementDef, FormDef, ComboDef, Stat, Mile } from '.
 
 // Element tree: base elements on the compass points, derived ones between their parents.
 export const ELEMENTS: Record<El, ElementDef> = {
-  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', tag: 'Raw, relentless damage', desc: 'Each hit adds a stack of burning, up to 3.', miles: [
+  fire: { id: 'fire', name: 'Fire', c: '#ff7a3d', kind: 'base', ang: -90, status: 'Burning', tag: 'Raw, relentless damage', desc: 'Each hit adds a stack of burning: up to 3 at first, more as fire mastery grows.', miles: [
     [3, 'Kindling', 'Burning lasts 50% longer.', 'Flashpoint', 'Each fire hit adds 2 stacks of burning instead of 1.', 'Burning lasts 50% longer, and each fire hit adds 2 stacks.'],
     [6, 'Stoke', 'Burning stacks 3 more times.', 'Inferno', 'Each stack of burning is 60% stronger.', 'Burning stacks 3 more times, and each stack is 60% stronger.'],
     [10, 'Combustion', 'Burning enemies explode when they die.', 'Backdraft', 'Every fifth fire hit on a burning enemy makes it explode.', 'Burning enemies explode when they die, and every fifth fire hit on one explodes it too.'],
@@ -26,7 +26,7 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [10, 'Sap', 'Hitting a rooted enemy heals you a little.', 'Bloom', 'A rooted enemy that dies heals you for 4%.', 'Rooted enemies heal you when hit and when they die.'],
     [15, 'Spores', 'A rooted enemy that dies roots everyone nearby.', 'Photosynthesis', 'Plant spells cost 30% less mana.', 'Plant spells cost 30% less, and rooted enemies spread spores when they die.'],
     [20, 'Grove', 'A rooted enemy that dies leaves a sapling that fights for you.', 'Strangle', 'Plant deals 40% more damage to rooted enemies.', 'Plant crushes rooted enemies, and saplings grow where they fall.']] },
-  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', tag: 'A tide that builds to a crash', desc: 'Each hit soaks. At 3 layers, your next hit crashes.', miles: [
+  water: { id: 'water', name: 'Water', c: '#3f8cff', kind: 'base', ang: 90, status: 'Soaked', tag: 'A tide that builds to a crash', desc: 'Each hit soaks. At 3 layers, your next water hit crashes.', miles: [
     [3, 'Drench', 'Soaked lasts twice as long.', 'Splash', 'Water hits also soak enemies next to the target.', 'Soaked lasts twice as long, and water hits soak enemies next to the target.'],
     [6, 'Undertow', 'Soaked enemies are slowed by 25%.', 'Current', 'Water hits pull enemies toward you.', 'Soaked enemies are slowed by 25%, and water hits pull them toward you.'],
     [10, 'Conductive', 'Soaked enemies take 15% more damage from every element.', 'Pressure', 'Water crashes at 2 layers of soak instead of 3.', 'Soaked enemies take 15% more from everything, and water crashes at 2 layers.'],
@@ -36,10 +36,10 @@ export const ELEMENTS: Record<El, ElementDef> = {
     [3, 'Chill', 'Chilled enemies are slowed by 40% instead.', 'Numb', 'Chilled enemies attack 25% less often.', 'Chilled enemies are slowed by 40% and attack 25% less often.'],
     [6, 'Brittle', 'Chilled enemies take 25% more earth damage.', 'Shiver', 'Chilled enemies take 15% more damage from everything.', 'Chilled enemies take 15% more from everything and 25% more from earth.'],
     [10, 'Deep freeze', 'Chilling an enemy three times freezes it solid.', 'Flash freeze', 'Frost critical hits freeze the target for a second.', 'Three chills or one critical hit freeze an enemy solid.'],
-    [15, 'Frostbite', 'Frozen enemies take damage over time.', 'Permafrost', 'Frozen enemies stay frozen 50% longer.', 'Frozen enemies stay frozen longer and take damage over time.'],
+    [15, 'Frostbite', 'Frozen enemies take damage over time.', 'Permafrost', 'Deep freeze and Flash freeze last 50% longer.', 'Deep freeze and Flash freeze last longer, and frozen enemies take damage over time.'],
     [20, 'Glacial', 'A frozen enemy that dies shatters into icy shards.', 'Absolute zero', 'Every tenth frost hit freezes everything near the target.', 'Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.']] },
   wind: { id: 'wind', name: 'Wind', c: '#dfe9ee', kind: 'base', ang: 180, status: 'Swept', tag: 'Fast, sharp and hard to pin down', desc: 'Faster, sharper spells that push enemies away.', miles: [
-    [3, 'Gust', 'Wind pushes 60% harder.', 'Gale', 'Wind spells fly and spread 25% faster.', 'Wind pushes 60% harder, and wind spells are 25% faster.'],
+    [3, 'Gust', 'The push of wind\'s status on every hit is 60% stronger.', 'Gale', 'Wind spells fly and spread 25% faster.', 'Wind\'s status pushes 60% harder, and wind spells are 25% faster.'],
     [6, 'Tailwind', 'Casting wind gives you 20% movement speed for 2 seconds.', 'Draft', 'Each wind cast speeds up your other spells\' cooldowns by a fifth of a second.', 'Wind casts make you faster and speed up your other cooldowns.'],
     [10, 'Vortex', 'Wind hits pull nearby enemies toward the impact.', 'Updraft', 'Swept enemies are lifted off their feet, stunned for 0.4 seconds.', 'Wind pulls enemies together and lifts them off their feet.'],
     [15, 'Razor', 'Wind projectiles pierce one more enemy.', 'Shear', 'Wind hits have +20% critical chance.', 'Wind projectiles pierce one more enemy, and wind crits 20% more often.'],
@@ -68,7 +68,7 @@ export const BASE_ELS: El[] = ['fire', 'earth', 'water', 'wind'];
 
 // Form tree: the ball starts everything; derived forms sit between their parents.
 export const FORMS: Record<Form, FormDef> = {
-  ball: { id: 'ball', name: 'Ball', kind: 'start', ang: -90, desc: 'A projectile that bursts on impact.', miles: [
+  ball: { id: 'ball', name: 'Ball', kind: 'start', ang: -90, desc: 'A projectile that strikes the first enemy in its path.', miles: [
     [3, 'Swift', 'Balls fly 30% faster.', 'Pierce', 'Balls pass through one enemy.', 'Fast balls that pass through one enemy.'],
     [8, 'Split', 'Balls split in two on impact.', 'Scatter', 'Balls split into three in midair.', 'Balls split into three in midair, and each piece splits again on impact.'],
     [14, 'Ricochet', 'Balls bounce to another enemy once at full damage.', 'Bounce', 'Balls bounce three times, losing 25% each time.', 'Balls bounce three times at full damage.'],
@@ -85,7 +85,7 @@ export const FORMS: Record<Form, FormDef> = {
     [8, 'Impale', 'The first enemy hit is pinned for a moment.', 'Skewer', 'Each enemy pierced makes the lance 15% stronger for the next.', 'The first enemy is pinned, and each enemy pierced strengthens the lance.'],
     [14, 'Twin', 'Fires two parallel lances at 75% damage.', 'Triple', 'Fires three parallel lances at 55% damage.', 'Fires three parallel lances at 75% damage.'],
     [21, 'Linger', 'The line hits again after a second, at half damage.', 'Recall', 'The lance snaps back along its line, hitting again at 70%.', 'The lance snaps back for 70%, then the line hits again after a second.'],
-    [30, 'Sweep', 'Three lances sweep across an arc.', 'Seeker', 'Two extra lances fly at the nearest other enemies.', 'Three lances sweep across an arc, and two more seek out other enemies.']] },
+    [30, 'Sweep', 'Three lances sweep across an arc, each at 60% damage.', 'Seeker', 'Two extra lances, at 60% damage, fly at the nearest other enemies.', 'Three lances sweep across an arc and two more seek out other enemies, all at 60% damage.']] },
   wave: { id: 'wave', name: 'Wave', kind: 'derived', parents: ['lance', 'nova'], ang: 90, desc: 'A wide arc that rolls forward from you.', miles: [
     [3, 'Broad', 'Waves are 30% wider.', 'Swift wave', 'Waves travel 40% faster.', 'Waves are 30% wider and 40% faster.'],
     [8, 'Momentum', 'Waves carry enemies along with them.', 'Erode', 'Waves apply their status twice as long.', 'Waves carry enemies and leave long-lasting statuses.'],
@@ -130,10 +130,10 @@ export const FORMS: Record<Form, FormDef> = {
     [30, 'Sanctum', 'Each pulse heals you for 1% of your health.', 'Release', 'Letting go of the aura releases a nova for 300%.', 'Pulses heal you, and letting go releases a great nova.']] },
   trap: { id: 'trap', name: 'Trap', kind: 'derived', parents: ['ball', 'nova'], ang: 210, desc: 'Marks the ground at your aim; it erupts after a short delay.', miles: [
     [3, 'Quick', 'Traps erupt 40% sooner.', 'Wide trap', 'Traps are 30% larger.', 'Traps erupt sooner and cover 30% more ground.'],
-    [8, 'Lie in wait', 'Traps wait until an enemy steps on them.', 'Afterburst', 'Traps erupt a second time for half damage.', 'Traps wait for an enemy to step on them, and erupt twice.'],
+    [8, 'Lie in wait', 'Traps wait up to 8 seconds for an enemy to step on them.', 'Afterburst', 'Traps erupt a second time for half damage.', 'Traps wait up to 8 seconds for an enemy to step on them, and erupt twice.'],
     [14, 'Pair', 'Place two traps per cast.', 'Triad', 'Place three traps around your aim at 60% damage.', 'Place three traps per cast at full damage.'],
     [21, 'Chain reaction', 'An eruption sets off nearby traps.', 'Imprinted', 'Trap eruptions apply their status twice as long.', 'Eruptions set off nearby traps and leave long-lasting statuses.'],
-    [30, 'Minefield', 'Up to five traps wait for enemies for as long as needed.', 'Trap storm', 'Every fourth trap cast also places traps under up to three enemies.', 'Traps wait forever, and every fourth cast seeds traps under enemies.']] },
+    [30, 'Minefield', 'Up to five traps wait for enemies, for up to a minute.', 'Trap storm', 'Every fourth trap cast also places traps under up to three enemies.', 'Traps wait up to a minute, and every fourth cast seeds traps under enemies.']] },
 };
 export const FORM_IDS = Object.keys(FORMS) as Form[];
 /** Held forms run while you hold the button, draining mana each second instead of having a cooldown. */
@@ -202,7 +202,7 @@ export function options(id: MId, L: number): { v: number; stat: Stat; label: str
 
 // Combos between base elements. Where a pair has a derived element, the combo hints at it.
 export const COMBOS: ComboDef[] = [
-  { id: 'steam', name: 'Scald', a: 'fire', b: 'water', c: '#f2c9c0', desc: 'A scalding burst around the target.' },
+  { id: 'steam', name: 'Scald', a: 'fire', b: 'water', c: '#f2c9c0', desc: 'A burst of scalding steam that hurts everything around the target.' },
   { id: 'forge', name: 'Forge', a: 'fire', b: 'earth', c: '#a9bccf', desc: 'Superheated shrapnel bursts out and sunders nearby enemies.' },
   { id: 'overload', name: 'Overload', a: 'fire', b: 'wind', c: '#ffe45c', desc: 'A crackling explosion that hurls enemies away.' },
   { id: 'entangle', name: 'Entangle', a: 'water', b: 'earth', c: '#6cc96a', desc: 'Roots the target and enemies near it.' },
@@ -253,14 +253,14 @@ export interface BallSig {
   desc: string;
 }
 export const BALL_SIG: Record<El, BallSig> = {
-  fire: { dmg: 1, speed: 1, r: 7, splash: 70, splashPct: .7, desc: 'Explodes on impact, burning everything around it.' },
+  fire: { dmg: 1, speed: 1, r: 7, splash: 70, splashPct: .7, desc: 'Explodes on impact, hurting everything around it; only the enemy it hits catches fire.' },
   lightning: { dmg: 1.05, speed: 1.15, r: 6, splash: 0, splashPct: 0, chain: .6, desc: 'Strikes, then jumps to the nearest other enemy.' },
   steel: { dmg: 1.35, speed: 1, r: 6, splash: 0, splashPct: 0, pierce: 1, desc: 'A heavy slug: hits hardest, and punches through one enemy.' },
   earth: { dmg: 1.1, speed: .72, r: 10, splash: 0, splashPct: 0, knock: 300, stun: .35, desc: 'Slow and heavy: knocks back and briefly stuns what it hits.' },
-  wind: { dmg: .85, speed: 1.45, r: 6, splash: 20, splashPct: .3, knock: 420, desc: 'Fast, and blasts enemies away.' },
+  wind: { dmg: .85, speed: 1.45, r: 6, splash: 20, splashPct: .3, knock: 420, desc: 'Fast, and blasts the enemy it hits away.' },
   water: { dmg: .9, speed: 1, r: 8, splash: 0, splashPct: .55, cone: 125, desc: 'Splashes on through, hitting enemies in a cone behind its target.' },
   sand: { dmg: .8, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'dust', desc: 'Bursts into a puff of dust that slows enemies inside for a moment.' },
-  frost: { dmg: .85, speed: 1, r: 7, splash: 0, splashPct: 0, chill: 2, desc: 'Chills its target hard: the slow builds much faster.' },
+  frost: { dmg: .85, speed: 1, r: 7, splash: 0, splashPct: 0, chill: 2, desc: 'Chills its target hard: twice the usual slow.' },
   plant: { dmg: .85, speed: 1, r: 7, splash: 0, splashPct: 0, desc: 'Roots the enemy it hits, briefly.' },
   steam: { dmg: .85, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'puff', desc: 'Leaves a small puff of steam that scalds anyone in it for a moment.' },
 };
@@ -272,7 +272,7 @@ export const LANCE_SIG: Record<El, { dmg: number; desc: string }> = {
   earth: { dmg: .95, desc: 'A row of stone spikes bursts up a moment later, stunning whatever they catch.' },
   wind: { dmg: .85, desc: 'A vacuum line that drags the enemies it hits toward you.' },
   lightning: { dmg: 1.05, desc: 'Forks at its tip, jumping to up to two more enemies nearby.' },
-  steel: { dmg: 1.15, desc: 'Transmutation: steel blades burst from the ground along the line, hitting harder for every enemy in it.' },
+  steel: { dmg: 1.15, desc: 'Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.' },
   frost: { dmg: .9, desc: 'An icicle that pins the first enemy in a short freeze, and chills the rest.' },
   plant: { dmg: .85, desc: 'Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.' },
   sand: { dmg: .9, desc: 'A sandblast that scours everything in the line at double strength.' },

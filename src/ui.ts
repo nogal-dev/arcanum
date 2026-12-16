@@ -1,4 +1,6 @@
 import type { El, Form, MId, Deed } from './types';
+/** The game version, injected by build.mjs from package.json. */
+declare const VERSION: string;
 import { comboFor } from './data/magic';
 import { BALL_SIG, LANCE_SIG, ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
@@ -132,7 +134,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.40</p></div>`;
+    </div><p class="ver">v${VERSION}</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -312,7 +314,7 @@ const KEYS = ['Left click · 1', 'Right click · 2', 'Key 3', 'Key 4'];
 function icon(id: MId, c: string, filled: boolean): string {
   return `<svg viewBox="0 0 512 512" aria-hidden="true" class="ic${filled ? ' f' : ''}" style="--c:${c}">${ICON[id]}</svg>`;
 }
-const TIER_TEXT = ['', 'sometimes applies its status, at half strength', 'always applies its status, at half strength', 'always applies its status, at full strength'];
+const TIER_TEXT = ['', 'sometimes (30%) applies its status, with half its damage over time', 'always applies its status, with half its damage over time', 'always applies its status, at full strength'];
 function infusionEditor(i: number): string {
   const s = S.slots[i];
   if (!s.el) return '';
@@ -543,13 +545,21 @@ function syncTree(): void {
   if (tree !== 'in' && (!picked || !unlocked(sel) || isEl(sel) !== (tree === 'el'))) sel = tree === 'el' ? (S.slots[0].el || 'fire') : (S.slots[0].form || 'ball');
 }
 const DIE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg>';
+/** Seconds between the hits of a held form on one enemy, as spells.ts times them (FORM_BASE.dmg is per hit). */
+function heldTick(form: Form, cdr: number): number {
+  if (form === 'orbit') return .4;
+  if (form === 'aura') return .5 * (M('aura', 'Fast pulse') ? .7 : 1) / (1 + cdr);
+  return (form === 'beam' ? .2 : .15) / (1 + cdr);
+}
 const pctTxt = (v: number) => `${v >= 0 ? '+' : ''}${Math.round(v * 100)}%`;
 /** Spells: making your four spells; the circles of elements and forms; arcane insight. */
 function spellPages(): [string, string] {
   if (gtab === 'make') {
     const cards = S.slots.map((s, i) => {
       const c = s.el ? ELEMENTS[s.el].c : '#5b5689', name = s.el && s.form ? spellName(s.el, s.form) : 'Empty';
-      const cost = s.form ? (HELD.includes(s.form) ? `${FORM_BASE[s.form].mana} mana/s` : `${Math.round(FORM_BASE[s.form].mana)} mana`) : 'Choose an element and a form';
+      // the same cost the spell's own page shows, with mana reductions
+      const mana = s.form ? FORM_BASE[s.form].mana * (s.el ? Math.max(.2, 1 + modsFor(s.el, s.form).mana) : 1) : 0;
+      const cost = s.form ? (HELD.includes(s.form) ? `${mana.toFixed(1)} mana/s` : `${Math.round(mana)} mana`) : 'Choose an element and a form';
       const inf = slotInfusion(i);
       return `<button class="scard${slotSel === i ? ' sel' : ''}" data-ss="${i}" style="--c:${c}"><kbd>${KEYS[i]}</kbd>
         <span class="sic">${s.el ? icon(s.el, c, true) : '<span class="ph">?</span>'}<i>×</i>${s.form ? icon(s.form, c, false) : '<span class="ph">?</span>'}</span>
@@ -582,8 +592,8 @@ function slotPage(i: number): string {
     const m = modsFor(s.el, s.form), held = HELD.includes(s.form), b = FORM_BASE[s.form];
     const row = (k: string, v: string) => `<li><span>${k}</span><b>${v}</b></li>`;
     const sig = s.form === 'ball' ? BALL_SIG[s.el] : s.form === 'lance' ? LANCE_SIG[s.el] : null;
-    stats = `<h3>What it does</h3><p>${FORMS[s.form].desc} Hits leave ${ELEMENTS[s.el].status}: ${ELEMENTS[s.el].desc.toLowerCase()}</p>${sig ? `<p class="sigp" style="--c:${ELEMENTS[s.el].c}"><b>${ELEMENTS[s.el].name} ${FORMS[s.form].name.toLowerCase()}:</b> ${sig.desc}</p>` : ''}<ul class="stats">
-      ${row(held ? 'Damage per second' : 'Damage per hit', String(Math.round(b.dmg * (sig ? sig.dmg : 1) * (1 + m.dmg))))}
+    stats = `<h3>What it does</h3><p>${FORMS[s.form].desc} Hits leave ${ELEMENTS[s.el].status}: ${ELEMENTS[s.el].desc[0].toLowerCase() + ELEMENTS[s.el].desc.slice(1)}</p>${sig ? `<p class="sigp" style="--c:${ELEMENTS[s.el].c}"><b>${ELEMENTS[s.el].name} ${FORMS[s.form].name.toLowerCase()}:</b> ${sig.desc}</p>` : ''}<ul class="stats">
+      ${row(held ? 'Damage per second' : 'Damage per hit', String(Math.round(b.dmg * (sig ? sig.dmg : 1) * (1 + m.dmg) * (s.el === 'earth' ? 1.3 : 1) / (held ? heldTick(s.form, m.cdr) : 1))))}
       ${row('Mana', held ? `${(b.mana * Math.max(.2, 1 + m.mana)).toFixed(1)} per second` : String(Math.round(b.mana * Math.max(.2, 1 + m.mana))))}
       ${held ? '' : row('Cooldown', `${cooldownOf(s.el, s.form).toFixed(2)} s`)}
       ${row('Critical chance', `${Math.round(m.crit * 100)}%`)}</ul>`;

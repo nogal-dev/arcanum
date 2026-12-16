@@ -17,11 +17,15 @@ const circle = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x
 
 const PATHS = new Map<string, Path2D>();
 const ART = new Map<string, HTMLImageElement>();
+/** Pictures that could not be found (index.html opened without its maps/ folder beside it). */
+const ART_FAILED = new WeakSet<HTMLImageElement>();
 /** Zone pictures are big, so only the last few used are kept: the zone you are in and the ones next to it. */
 function artImage(src: string): HTMLImageElement {
   let im = ART.get(src);
   if (im) { ART.delete(src); ART.set(src, im); return im; }
-  im = new Image(); im.decoding = 'async'; im.src = src; ART.set(src, im);
+  im = new Image(); im.decoding = 'async'; ART.set(src, im);
+  const me = im; im.onerror = () => ART_FAILED.add(me);
+  im.src = src;
   // decode ahead, so the first frame that draws it does not stall
   im.decode().catch(() => { /* drawn when it can */ });
   while (ART.size > 7) ART.delete(ART.keys().next().value!);
@@ -106,7 +110,12 @@ export function draw(): void {
     // The picture of this place is still on its way: a quiet loading screen, never half a world.
     ctx.restore(); ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
     ctx.fillStyle = '#c9a65a'; ctx.textAlign = 'center'; ctx.font = `700 22px ${FT}`; inkText(z.name, VW / 2, VH / 2 - 14);
-    ctx.fillStyle = '#a29dc8'; ctx.font = `15px ${FB}`; inkText('Loading' + '.'.repeat(1 + Math.floor(W.time * 2.5) % 3), VW / 2, VH / 2 + 16);
+    ctx.fillStyle = '#a29dc8'; ctx.font = `15px ${FB}`;
+    if (ART_FAILED.has(art)) {
+      // Never an endless "Loading...": say what is missing and how to play anyway.
+      inkText('The map pictures could not be found.', VW / 2, VH / 2 + 16);
+      inkText('Keep the maps folder beside index.html, or open arcanum.html, which has them inside.', VW / 2, VH / 2 + 38);
+    } else inkText('Loading' + '.'.repeat(1 + Math.floor(W.time * 2.5) % 3), VW / 2, VH / 2 + 16);
     W.hudBtns = []; return;
   }
   if (art) {

@@ -13,11 +13,16 @@ npm install
 npm run build
 ```
 
-This type-checks the code (`npm run check` does only that) and writes the page to `dist/index.html`, with the zone pictures beside it in `dist/maps/`. Open `dist/index.html` in a browser to play (keep the `maps` folder next to it).
+This type-checks the code (`npm run check` does only that) and writes two pages:
+
+- `dist/arcanum.html`: the whole game in one file, zone pictures included (about 20 MB). Open it in a browser from anywhere and it plays, deed pictures too.
+- `dist/index.html`, with the zone pictures beside it in `dist/maps/`: smaller, for publishing or serving. Keep the `maps` folder next to it; if the pictures can't be found, the game says so instead of loading forever.
+
+The version shown in the game (title and main menu) comes from `version` in `package.json`, the only place to change it ("0.48.0" shows as v0.48).
 
 For checks with Playwright, `node tools/test/build-test.mjs` builds `test/test.html` with the game's state exposed as `window.__t`, and `tools/test/example.cjs` shows how to drive it. `CLAUDE.md` explains the project, the way of working and the tools for an AI assistant (or a new contributor).
 
-## What is in the game (v0.28)
+## What is in the game (v0.47.1)
 
 - **Every base element stands on its own:** fire burns: each fire hit adds a stack of burning (3 at first, up to 6 with mastery and 9 with Stoke), and each stack burns for a set amount that does not depend on the hit; earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Magic moves at its element's speed: wind fastest, then fire, water, and earth slowest; derived elements sit between their parents, except lightning, the fastest of all. Enemy elements follow the same rules on you, a little softer: fire burns you, earth hits you 15% harder and staggers you, water soaks you and crashes at 3 layers for 25% more, wind pushes you.
 - **Races:** chosen once, at the start, like your first element; each changes how your mage looks in the world (Cartographer sprites in every robe colour) and gives one trait that works with every kind of magic. Human, Steady growth: +15% character experience. Elf, Quick to learn: magic you have not opened yet grows 30% faster, 10% less maximum health. Dwarf, Deep roots: past base mastery, mastery comes 20% faster, +15% maximum health, the dash recovers 15% slower. Halfling, Nimble: the dash recovers 25% faster and dodging enemy magic teaches 30% more. Orc, Battle-hardened: being hit by enemy magic teaches 50% more, +10% maximum health, dodging teaches 25% less. All the numbers are in `src/data/races.ts`. Older saves are human.
