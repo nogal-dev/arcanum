@@ -460,11 +460,11 @@ function journalPages(): [string, string] {
     const d = ds.find(x => x.id === deedFull);
     if (d) return deedPages(d);
     if (!gsel || !ds.some(x => x.id === gsel)) gsel = ds[ds.length - 1]?.id || '';
-    const list = [...ds].reverse().map(x => `<button class="li deedli ${x.outcome}${gsel === x.id ? ' sel' : ''}" data-gs="${x.id}">${x.snap.length > 10 ? `<img src="${x.snap}" alt="">` : ''}<span>${x.line}</span></button>`).join('');
+    const list = [...ds].reverse().map(x => `<button class="li deedli ${x.outcome}${gsel === x.id ? ' sel' : ''}" data-gs="${x.id}">${(x.snap2 || x.snap).length > 10 ? `<img src="${x.snap2 || x.snap}" alt="">` : ''}<span>${x.line}</span></button>`).join('');
     const left = `<h2>Deeds</h2><p class="hint">What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.</p>
       <div class="list deeds">${list || '<p class="hint">Nothing written yet.</p>'}</div>`;
     const x = ds.find(y => y.id === gsel);
-    return [left, x ? `${deedPicture(x)}<h2>${x.name}</h2><p>${x.line}</p><button class="gbtn" data-deed="${x.id}">Read the full page</button>` : '<p class="hint big">Your deeds will be written here.</p>'];
+    return [left, x ? `${deedPicture(x, !!x.snap2)}<h2>${x.name}</h2><p>${x.line}</p><button class="gbtn" data-deed="${x.id}">Read the full page</button>` : '<p class="hint big">Your deeds will be written here.</p>'];
   }
   if (gtab === 'notes') {
     // What you have found out about the world's troubles: what each element does to each kind, and how each place ended.
@@ -508,13 +508,13 @@ function journalPages(): [string, string] {
       <p>${(d as { desc?: string }).desc || ''}</p><button class="gbtn" data-gbook="${id}">Open in the spellbook (T)</button>` : '<p class="hint big">Magic you learn will be written here.</p>'];
 }
 /** The picture of a deed, framed like an illustration pasted into the book. */
-const deedPicture = (d: Deed) => d.snap.length > 10 ? `<figure class="dpic ${d.outcome}"><img src="${d.snap}" alt="${d.name}"></figure>` : '';
+const deedPicture = (d: Deed, after = false) => { const src = after ? d.snap2 || '' : d.snap; return src.length > 10 ? `<figure class="dpic ${d.outcome}${after ? ' after' : ''}"><img src="${src}" alt="${d.name}${after ? ', afterwards' : ''}"></figure>` : ''; };
 /** A deed in full: the situation on the left; what you did, and what it earned, on the right. */
 function deedPages(d: Deed): [string, string] {
   const head = d.outcome === 'saved' ? 'Saved' : d.outcome === 'razed' ? 'Razed' : 'Lost';
   const bad = d.outcome !== 'saved' ? ' bad' : '';
   const left = `<div class="deedp${bad}"><p class="k dk">A deed · ${head}</p><h2>${d.name}</h2>${deedPicture(d)}<p class="dtext">${d.before}</p></div>`;
-  const right = `${bad ? '<i class="scorch"></i>' : ''}<div class="deedp${bad}"><h3>What you did</h3><p class="dtext">${d.after}</p>
+  const right = `${bad ? '<i class="scorch"></i>' : ''}<div class="deedp${bad}">${deedPicture(d, true)}<h3>What you did</h3><p class="dtext">${d.after}</p>
     <h3>${d.outcome === 'saved' ? 'What it earned you' : 'What you took from it'}</h3>
     <ul class="ledger">${d.rows.map(([a, b]) => `<li class="${a === 'Total' ? 'tot' : ''}"><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
     <p class="hint dfoot">Written in your book. You can read it again in the journal, under Deeds.</p>

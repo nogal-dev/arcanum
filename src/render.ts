@@ -1,9 +1,9 @@
-import type { MId } from './types';
+import type { MId, El } from './types';
 import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
 import { TROUBLES, KINDS } from './data/troubles';
-import { ruined } from './troubles';
+import { ruined, aftermathLeft } from './troubles';
 import { S, ROBES, maxHp, charNeed, totalPending, pointsFree, toasts, flights, FLIGHT, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
 import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
@@ -92,7 +92,7 @@ export function draw(): void {
   // With the grimoire out, the world stays behind it but without any writing or interface: only the place and its people.
   const Q = W.quiet;
   // On the frame a trouble's picture is taken, speech bubbles are left out of it.
-  const snapping = !!W.trouble && !W.trouble.snap && W.trouble.age > 2 && W.trouble.after < 0 && !Q;
+  const snapping = ((!!W.trouble && !W.trouble.snap && W.trouble.age > 2 && W.trouble.after < 0) || (!!W.snapAfter && W.snapAfter.t <= 0)) && !Q;
   ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
   ctx.save();
   if (W.shake > 0 && settings.shake) { const m = W.shake * 22; ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m); }
@@ -295,6 +295,8 @@ export function draw(): void {
   if (P.st.water > 0 && P.soak > 0) for (let k = 0; k < P.soak; k++) { ctx.fillStyle = P.soak >= 3 ? '#9fd0ff' : ELEMENTS.water.c; circle(P.x - 8 + k * 8, P.y - 22, 3); ctx.fill(); }
   for (const k in P.st) if (P.st[k as keyof typeof P.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(P.x - 10 + si * 8, P.y + 20, 3); ctx.fill(); si++; }
 
+  // the aftermath picture for a deed: after you are drawn, before any floating text
+  if (W.snapAfter && !Q) snapAftermath();
   ctx.textAlign = 'center';
   for (const t of Q ? [] : W.TX) {
     if (!settings.dmgNumbers && /^\d+$/.test(t.s)) continue; ctx.font = t.big ? `700 19px ${FB}` : `700 14px ${FB}`; ctx.globalAlpha = Math.min(1, t.t * 2); ctx.fillStyle = t.c; wtext(t.s, t.x, t.y, 3.5); ctx.globalAlpha = 1; }
@@ -323,12 +325,17 @@ const hash = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.54
 function drawTroubles(zone: string, quiet: boolean): void {
   for (const d of TROUBLES) {
     if (d.zone !== zone) continue;
-    const [ax, ay, aw, ah] = d.area;
+    const [ax, ay, aw, ah] = d.area, st = S.troubles?.[d.id], left = aftermathLeft(d.id);
+    if (st?.state === 'done' && left > 0 && (W.trouble?.def !== d || W.trouble.after >= 0)) aftermath(d, st.el as El, st.scar || 0, left);
     if (ruined(d)) {
       // what is left after a fire: charred, with a few embers still glowing
       ctx.fillStyle = '#16100ecc'; ctx.fillRect(ax, ay, aw, ah);
-      for (let i = 0; i < 7; i++) { const x = ax + hash(i + 1) * aw, y = ay + hash(i + 50) * ah, g = .4 + .3 * Math.sin(W.time * 2 + i);
-        ctx.fillStyle = `rgba(255,110,40,${g.toFixed(2)})`; circle(x, y, 3); ctx.fill(); }
+      const hot = st?.razed && st.by === 'fire' ? 2.2 : 1;
+      for (let i = 0; i < 7 * hot; i++) { const x = ax + hash(i + 1) * aw, y = ay + hash(i + 50) * ah, g = Math.min(1, (.4 + .3 * Math.sin(W.time * 2 + i)) * hot);
+        ctx.fillStyle = `rgba(255,110,40,${g.toFixed(2)})`; circle(x, y, 3 * hot); ctx.fill(); }
+      // razed with wind: ash blown in long streaks across the yard
+      if (st?.razed && st.by === 'wind') for (let i = 0; i < 14; i++) { const x = ax + aw * (.6 + hash(i + 90) * .9), y = ay + ah * hash(i + 120);
+        ctx.fillStyle = 'rgba(40,36,34,.45)'; ctx.beginPath(); ctx.ellipse(x, y, 40 + hash(i) * 70, 5 + hash(i + 3) * 6, -.08, 0, TAU); ctx.fill(); }
     }
   }
   const t = W.trouble; if (!t || t.def.zone !== zone) return;
@@ -364,17 +371,78 @@ function drawTroubles(zone: string, quiet: boolean): void {
   wtext(danger ? `${t.def.name} is burning down! ${Math.ceil(k.grace - t.down)}s` : `${k.bar} · ${t.def.name}`, t.def.x, by - 8);
 }
 
-/** Copy the scene around a trouble from the screen into a small picture (JPEG), if it is fully in view. */
-function snapTrouble(t: NonNullable<typeof W.trouble>): void {
-  const [ax, ay, aw, ah] = t.def.area, m = ctx.getTransform();
-  const x0 = ax - 80, y0 = ay - 70, x1 = ax + aw + 80, y1 = ay + ah + 130;
-  const fx = m.a * x0 + m.e, fy = m.d * y0 + m.f, fw = m.a * (x1 - x0), fh = m.d * (y1 - y0);
-  // keep what is on screen; wait for a better moment if too much of it is cut off
+/** Copy the scene around a trouble from the screen into a small picture (JPEG): '' if too much of it is out of view.
+ * withYou: widen it to include your mage when you are near, so the picture shows you there. */
+function snapArea(area: [number, number, number, number], withYou: boolean): string {
+  const [ax, ay, aw, ah] = area, m = ctx.getTransform();
+  let x0 = ax - 80, y0 = ay - 70, x1 = ax + aw + 80, y1 = ay + ah + 130;
+  const P = W.P;
+  if (withYou && Math.hypot(P.x - (ax + aw / 2), P.y - (ay + ah / 2)) < 700) { x0 = Math.min(x0, P.x - 70); y0 = Math.min(y0, P.y - 70); x1 = Math.max(x1, P.x + 70); y1 = Math.max(y1, P.y + 70); }
+  const box = (a: number, b: number, c: number, d: number) => [m.a * a + m.e, m.d * b + m.f, m.a * (c - a), m.d * (d - b)];
+  // the trouble itself must be mostly in view; the rest is kept as far as the screen goes
+  const [ex, ey, ew, eh] = box(ax, ay, ax + aw, ay + ah);
+  const vis = Math.max(0, Math.min(cv.width, ex + ew) - Math.max(0, ex)) * Math.max(0, Math.min(cv.height, ey + eh) - Math.max(0, ey));
+  if (vis < ew * eh * .85) return '';
+  const [fx, fy, fw, fh] = box(x0, y0, x1, y1);
   const sx = Math.max(0, fx), sy = Math.max(0, fy), sw = Math.min(cv.width, fx + fw) - sx, sh = Math.min(cv.height, fy + fh) - sy;
-  if (sw <= 0 || sh <= 0 || sw * sh < fw * fh * .8) return;
   const W2 = 360, H2 = Math.round(W2 * sh / sw), c2 = document.createElement('canvas'); c2.width = W2; c2.height = H2;
   c2.getContext('2d')!.drawImage(cv, sx, sy, sw, sh, 0, 0, W2, H2);
-  try { t.snap = c2.toDataURL('image/jpeg', .72); } catch (e) { t.snap = ' '; }
+  try { return c2.toDataURL('image/jpeg', .72); } catch (e) { return ' '; }
+}
+function snapTrouble(t: NonNullable<typeof W.trouble>): void { const s = snapArea(t.def.area, false); if (s) t.snap = s; }
+/** The aftermath picture of a deed, once it has settled. */
+function snapAftermath(): void {
+  const A = W.snapAfter!; if (A.t > 0) return;
+  const d = TROUBLES.find(x => x.id === A.trouble), deed = (S.deeds || []).find(x => x.id === A.id);
+  if (!d || !deed) { W.snapAfter = null; return; }
+  const s = snapArea(d.area, true);
+  if (s || ++A.tries > 60) { if (s) deed.snap2 = s; W.snapAfter = null; }
+}
+/** What is left on a building after a fire was put out: the mark of the element that did it, and scorch from a close call. */
+function aftermath(d: (typeof TROUBLES)[number], el: El, scar: number, left: number): void {
+  const [ax, ay, aw, ah] = d.area, age = (S.played || 0) - (S.troubles?.[d.id]?.at || 0);
+  ctx.save(); ctx.globalAlpha = left;
+  // a soft lump: lying nearly flat, lighter in the middle, so heaps read as heaps (not leaves)
+  const blob = (i: number, x: number, y: number, rx: number, ry: number, c: string, rim = 'rgba(0,0,0,.18)') => {
+    const g = ctx.createRadialGradient(x - rx * .25, y - ry * .35, 0, x, y, Math.max(rx, ry)); g.addColorStop(0, c); g.addColorStop(1, c.replace(/[\d.]+\)$/, m => `${(parseFloat(m) * .8).toFixed(2)})`));
+    ctx.fillStyle = g; ctx.beginPath(); ctx.ellipse(x, y, rx, Math.min(ry, rx * .7), (hash(i) - .5) * .5, 0, TAU); ctx.fill(); ctx.strokeStyle = rim; ctx.lineWidth = 1.5; ctx.stroke(); };
+  // scorch marks first: the closer the call, the more of them
+  for (let i = 0; i < Math.round(scar * 9); i++) { const x = ax + aw * (.1 + .8 * hash(i + 200)), y = ay + ah * (.1 + .8 * hash(i + 230)), r = 28 + 34 * hash(i + 260);
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r); g.addColorStop(0, 'rgba(20,12,8,.75)'); g.addColorStop(1, 'rgba(20,12,8,0)'); ctx.fillStyle = g; circle(x, y, r); ctx.fill(); }
+  // around the walls: puddles, drifts, heaps...
+  const edge = (i: number): [number, number] => { const side = Math.floor(hash(i + 300) * 4), f = hash(i + 330);
+    return side === 0 ? [ax + aw * f, ay - 14] : side === 1 ? [ax + aw * f, ay + ah + 14] : side === 2 ? [ax - 14, ay + ah * f] : [ax + aw + 14, ay + ah * f]; };
+  if (el === 'water') {
+    ctx.fillStyle = 'rgba(30,55,90,.32)'; ctx.fillRect(ax, ay, aw, ah);
+    for (let i = 0; i < 12; i++) { const [x, y] = edge(i); const r = 14 + 18 * hash(i + 7); blob(i, x, y, r, r * .62, 'rgba(80,140,210,.5)', 'rgba(200,230,255,.45)'); }
+    // drips off the eaves, and steam that thins out over the first two minutes
+    for (let i = 0; i < 12; i++) { const ph = (W.time * .9 + hash(i + 40)) % 1, x = ax + aw * hash(i + 60); ctx.fillStyle = `rgba(150,200,255,${(.7 * (1 - ph)).toFixed(2)})`; circle(x, ay + ah + ph * 26, 2.4); ctx.fill(); }
+    const steam = Math.max(0, 1 - age / 120);
+    for (let j = 0; j < 8 && steam > 0; j++) { const ph = (W.time * .3 + j / 8) % 1; ctx.fillStyle = `rgba(235,240,245,${((1 - ph) * .3 * steam).toFixed(3)})`; circle(ax + aw * hash(j + 70), ay + ah * .5 - ph * 160, 16 + ph * 26); ctx.fill(); }
+  } else if (el === 'sand') {
+    ctx.fillStyle = 'rgba(214,186,124,.38)'; ctx.fillRect(ax, ay, aw, ah);
+    for (let i = 0; i < 18; i++) blob(i, ax + aw * hash(i + 11), ay + ah * hash(i + 13), 20 + 26 * hash(i + 15), 14 + 14 * hash(i + 17), 'rgba(232,206,150,.85)', 'rgba(150,110,60,.35)');
+    for (let i = 0; i < 16; i++) { const [x, y] = edge(i); blob(i + 5, x, y, 30 + 26 * hash(i + 19), 16 + 10 * hash(i + 21), 'rgba(226,198,138,.92)', 'rgba(150,110,60,.4)'); }
+    ctx.fillStyle = 'rgba(170,130,70,.55)'; for (let i = 0; i < 90; i++) { circle(ax - 20 + (aw + 40) * hash(i + 400), ay - 20 + (ah + 40) * hash(i + 500), 1.6); ctx.fill(); }
+  } else if (el === 'frost') {
+    const melt = Math.max(.25, 1 - age / 400);
+    ctx.fillStyle = `rgba(215,238,255,${(.45 * melt).toFixed(2)})`; ctx.fillRect(ax, ay, aw, ah);
+    ctx.strokeStyle = `rgba(255,255,255,${(.6 * melt).toFixed(2)})`; ctx.lineWidth = 1.5;
+    for (let i = 0; i < 18; i++) { const x = ax + aw * hash(i + 31), y = ay + ah * hash(i + 33), r = 10 + 14 * hash(i + 35); ctx.beginPath(); for (let k = 0; k < 3; k++) { const a = k * Math.PI / 3; ctx.moveTo(x - Math.cos(a) * r, y - Math.sin(a) * r); ctx.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } ctx.stroke(); }
+    ctx.fillStyle = `rgba(225,245,255,${(.9 * melt).toFixed(2)})`;
+    for (let i = 0; i < 16; i++) { const x = ax + aw * (i + .5) / 16, h = (8 + 12 * hash(i + 37)) * melt; ctx.beginPath(); ctx.moveTo(x - 4, ay + ah); ctx.lineTo(x + 4, ay + ah); ctx.lineTo(x, ay + ah + h); ctx.fill(); }
+    for (let i = 0; i < 7; i++) { const [x, y] = edge(i + 3); const r = 14 + 16 * hash(i + 39); blob(i, x, y, r, r * .62, `rgba(200,235,255,${(.7 * melt).toFixed(2)})`, 'rgba(255,255,255,.6)'); }
+  } else if (el === 'steam') {
+    for (let i = 0; i < 12; i++) blob(i, ax + aw * hash(i + 51), ay + ah * hash(i + 53), 26 + 30 * hash(i + 55), 16 + 16 * hash(i + 57), 'rgba(40,40,46,.28)');
+    const haze = Math.max(.3, 1 - age / 300);
+    for (let j = 0; j < 7; j++) { const x = ax + aw * hash(j + 81) + Math.sin(W.time * .3 + j) * 20, y = ay + ah * hash(j + 83);
+      const g = ctx.createRadialGradient(x, y, 0, x, y, 90); g.addColorStop(0, `rgba(240,240,245,${(.32 * haze).toFixed(3)})`); g.addColorStop(1, 'rgba(240,240,245,0)'); ctx.fillStyle = g; circle(x, y, 90); ctx.fill(); }
+  } else if (el === 'earth') {
+    ctx.fillStyle = 'rgba(80,56,34,.3)'; ctx.fillRect(ax, ay, aw, ah);
+    for (let i = 0; i < 20; i++) blob(i, ax + aw * hash(i + 61), ay + ah * hash(i + 63), 12 + 20 * hash(i + 65), 10 + 14 * hash(i + 67), i % 3 ? 'rgba(104,74,46,.92)' : 'rgba(132,98,62,.92)', 'rgba(40,26,14,.5)');
+    for (let i = 0; i < 12; i++) { const [x, y] = edge(i + 7); blob(i + 9, x, y, 26 + 20 * hash(i + 69), 15 + 10 * hash(i + 71), 'rgba(96,66,40,.92)', 'rgba(40,26,14,.5)'); }
+  }
+  ctx.restore();
 }
 /** The card that sums up a trouble: a title, what the person said, and one line per part of the reward. */
 function drawCard(): void {

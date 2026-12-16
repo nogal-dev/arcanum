@@ -121,7 +121,7 @@ export interface Save {
   /** Your mage's name (chosen or rolled when the game starts). */
   name?: string;
   /** Troubles: how each one ended, what each element did to each kind (kind:element), which were solved with what, and how many people you helped. */
-  troubles?: Record<string, { state: 'done' | 'lost'; at: number; el?: El; fit?: string; razed?: boolean }>; notes?: string[]; solved?: string[]; thanks?: number;
+  troubles?: Record<string, { state: 'done' | 'lost'; at: number; el?: El; fit?: string; razed?: boolean; by?: El; scar?: number }>; notes?: string[]; solved?: string[]; thanks?: number;
   /** Troubles you made worse on purpose: the seed of a karma system, later. */
   razed?: number;
   /** Your deeds: the record in your book of each scripted trouble the first time it ended. */
@@ -172,6 +172,6 @@ export interface Deed {
   before: string; after: string;
   /** The reward ledger: what for, how much, colour. */
   rows: [string, string, string][];
-  /** A picture of the scene (a small JPEG), and the play time it happened. */
-  snap: string; at: number;
+  /** Pictures of the scene (small JPEGs): as you found it, and the aftermath of what you did; and the play time it happened. */
+  snap: string; snap2?: string; at: number;
 }

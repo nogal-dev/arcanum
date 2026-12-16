@@ -1,7 +1,7 @@
 // Troubles in the world, solved with magic (see data/troubles.ts). While one is active it has a stand-in creature in
 // W.E, so every spell form reaches it the way it reaches enemies; hitEnemy hands those hits to troubleHit instead.
 import type { El, Enemy, Form, Deed } from './types';
-import { TROUBLES, KINDS, GOOD_FITS, BASE, FIT_BONUS, FOUND_OUT, MIN_ELEMENTS, FIT_NAME, type TroubleDef } from './data/troubles';
+import { TROUBLES, KINDS, GOOD_FITS, BASE, FIT_BONUS, FOUND_OUT, MIN_ELEMENTS, FIT_NAME, AFTERMATH, type TroubleDef } from './data/troubles';
 import { ELEMENTS, ELS, FORMS } from './data/magic';
 import { ZONES } from './data/world';
 import { S, save, toast, gain, gainCharXp, unlocked } from './state';
@@ -19,6 +19,8 @@ export interface Trouble {
   after: number;
   /** Seconds since it began, and a picture of it taken while it burned (render.ts), for your book. */
   age: number; snap: string;
+  /** The strongest it got, and how long it stayed at full strength: a close call leaves scorch marks. */
+  peak: number; fullT: number;
 }
 /** A line of rewards on the card: what it was for, how much, and the colour of the number. */
 export type CardRow = [string, string, string];
@@ -36,6 +38,8 @@ function standIn(d: TroubleDef): Enemy {
 /** A lost one shows its ruins for a while, until it can happen again. */
 export const ruined = (d: TroubleDef): boolean => { const st = S.troubles?.[d.id]; return !!st && st.state === 'lost' && (S.played || 0) - st.at < d.again; };
 const pick = (a: string[]) => a[Math.floor(Math.random() * a.length)];
+/** Troubles whose person has already remarked on it during this visit. */
+const said = new Set<string>();
 /** The person in trouble says something (a speech bubble over them). */
 function say(t: Trouble, text: string): void { W.bubble = { who: t.def.who, text, t: 3 }; t.sayT = 3.2; }
 
@@ -43,15 +47,27 @@ function say(t: Trouble, text: string): void { W.bubble = { who: t.def.who, text
 export function updateTroubles(dt: number): void {
   if (W.bubble) { W.bubble.t -= dt; if (W.bubble.t <= 0) W.bubble = null; }
   if (W.card) { W.card.t += dt; if (W.card.t > W.card.life) W.card = null; }
+  if (W.snapAfter) W.snapAfter.t -= dt;
   const t = W.trouble;
   if (!t) {
+    // People remember: walk past them while the aftermath is still there (or if you burned their home) and they say so.
+    for (const d of TROUBLES) {
+      const st = S.troubles?.[d.id];
+      if (d.zone !== S.zone || !st || said.has(d.id)) continue;
+      const who = whoOf(d); if (!who || Math.hypot(W.P.x - who.x, W.P.y - who.y) > 260) continue;
+      const recent = (S.played || 0) - st.at < AFTERMATH;
+      if (st.razed) W.bubble = { who: d.who, text: pick(d.memory.razed), t: 4 };
+      else if (recent) W.bubble = { who: d.who, text: st.state === 'done' ? d.memory.soon[st.el as El] || d.memory.later.saved : d.memory.soon.lost, t: 5 };
+      else continue;
+      said.add(d.id);
+    }
     for (const d of TROUBLES) {
       if (d.zone !== S.zone) continue;
       const st = S.troubles?.[d.id];
       if (st?.state === 'done' || ruined(d) || !canHelp(d)) continue;
       if (Math.hypot(W.P.x - d.x, W.P.y - d.y) > 900) continue;
       const ent = standIn(d), k = kindOf(d);
-      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], found: [], recent: 0, lastEl: null, bad: 0, sayT: 0, mood: '', after: -1, age: 0, snap: '' };
+      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], found: [], recent: 0, lastEl: null, bad: 0, sayT: 0, mood: '', after: -1, age: 0, snap: '', peak: 0, fullT: 0 };
       W.E.push(ent);
       toast(`${whoOf(d)?.name || 'Someone'}: ${d.cry}`, '#ff9a4a');
       W.bubble = { who: d.who, text: d.cry, t: 4 };
@@ -63,6 +79,7 @@ export function updateTroubles(dt: number): void {
   const k = kindOf(t.def);
   t.age += dt;
   t.v = Math.min(100, t.v + k.grow * dt);
+  t.peak = Math.max(t.peak, t.v); if (t.v >= 100) t.fullT += dt;
   if (t.v >= 100) { t.down += dt; if (t.down >= k.grace) { lose(t); return; } }
   else t.down = Math.max(0, t.down - dt * 2);
   // The person reacts to what you are doing: cheering you on, urging you to hurry, or begging you to stop.
@@ -117,7 +134,9 @@ function solve(t: Trouble): void {
   if (form) gain(form, formB, false);
   gainCharXp(xp + xpB);
   S.solved = [...new Set([...(S.solved || []), key])];
-  S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'done', at: S.played || 0, el: best, fit } };
+  // how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
+  const scar = Math.max(0, Math.min(1, (t.peak - 80) / 20 * .6 + t.fullT / k.grace * .6));
+  S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'done', at: S.played || 0, el: best, fit, scar } };
   S.thanks = (S.thanks || 0) + 1;
   // The breakdown, one part per line, so the player sees what a better fit earned.
   const c = ELEMENTS[best].c, El = ELEMENTS[best].name;
@@ -148,8 +167,8 @@ function lose(t: Trouble): void {
   const vals = Object.values(t.did) as number[], harm = -vals.filter(v => v < 0).reduce((a, b) => a + b, 0), help = vals.filter(v => v > 0).reduce((a, b) => a + b, 0);
   const razed = harm > 20 && harm > help;
   if (razed) S.razed = (S.razed || 0) + 1;
-  S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'lost', at: S.played || 0, razed } };
   const worst = worstOf(t), kd = KINDS[t.def.kind];
+  S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'lost', at: S.played || 0, razed, by: worst } };
   const rows: CardRow[] = [
     ['Saving it', 'nothing: it was lost', '#a29dc8'],
     ...(worst ? [[`Bad choice: ${ELEMENTS[worst].name}`, FIT_NAME[KINDS[t.def.kind].fit[worst]].toLowerCase(), '#ff9a7a'] as CardRow] : []),
@@ -168,8 +187,31 @@ export const deedOf = (id: string): Deed | undefined => (S.deeds || []).find(d =
 function record(t: Trouble, outcome: Deed['outcome'], after: string, line: string, rows: CardRow[]): void {
   const d: Deed = { id: `${t.def.id}-${Math.round(S.played || 0)}`, trouble: t.def.id, name: t.def.name, outcome, line, before: t.def.before, after, rows, snap: t.snap, at: S.played || 0 };
   S.deeds = [...(S.deeds || []), d];
-  W.openDeed = { id: d.id, t: 1.6 };
+  // a second picture once the aftermath has settled (render.ts takes it), then the book opens on the deed
+  W.snapAfter = { id: d.id, trouble: t.def.id, t: outcome === 'saved' ? 2.2 : .9, tries: 0 };
+  W.openDeed = { id: d.id, t: outcome === 'saved' ? 2.9 : 1.7 };
 }
 function endTrouble(t: Trouble): void { W.E = W.E.filter(e => e !== t.ent); }
 /** Leaving the place: the trouble waits for you to come back (no one is punished for not noticing it). */
-export function leaveTroubles(): void { W.trouble = null; W.bubble = null; }
+export function leaveTroubles(): void { W.trouble = null; W.bubble = null; said.clear(); }
+
+/** Talking to someone a trouble touched: they remember what you did (or refuse to talk to you). Null when nothing to say. */
+export function troubleTalk(npc: string): { text: string; refuse: boolean } | null {
+  for (const d of TROUBLES) {
+    const st = S.troubles?.[d.id];
+    if (d.who !== npc || !st) continue;
+    if (st.razed) return { text: pick(d.memory.razed), refuse: true };
+    const recent = (S.played || 0) - st.at < AFTERMATH;
+    if (st.state === 'lost') return { text: recent ? d.memory.soon.lost : d.memory.later.lost, refuse: false };
+    if (recent) return { text: d.memory.soon[st.el as El] || d.memory.later.saved, refuse: false };
+    // long after: half the time they bring it up, with a memory of the element you used
+    if (Math.random() < .5) return { text: `${d.memory.later.saved} ${d.memory.later.by[st.el as El] || ''}`.trim(), refuse: false };
+  }
+  return null;
+}
+/** How much of a trouble's aftermath is still there: 1 at first, fading over the last third, 0 once cleared. */
+export function aftermathLeft(id: string): number {
+  const st = S.troubles?.[id]; if (!st) return 0;
+  const age = (S.played || 0) - st.at; if (age >= AFTERMATH) return 0;
+  return Math.min(1, (AFTERMATH - age) / (AFTERMATH / 3));
+}

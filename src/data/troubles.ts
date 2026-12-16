@@ -58,6 +58,15 @@ export interface TroubleDef {
   who: string; cry: string; thanks: string; lost: string;
   /** For your book: what you found, and how the person is helped (for "You helped Pell save his farmhouse by ..."). */
   before: string; helped: string;
+  /**
+   * What the person says about it afterwards. soon: while the aftermath is still there (by the element that saved it,
+   * or lost). later: long after (thanks, and a memory of the element you used; or lost). razed: they won't talk to you.
+   */
+  memory: {
+    soon: Partial<Record<El, string>> & { lost: string };
+    later: { saved: string; by: Partial<Record<El, string>>; lost: string };
+    razed: string[];
+  };
   /** Seconds of play before a lost one can happen again. */
   again: number;
 }
@@ -65,7 +74,29 @@ export const TROUBLES: TroubleDef[] = [
   { id: 'farmfire', kind: 'fire', zone: 'hub', name: "Pell's farmhouse", x: 313, y: 1632, r: 205, area: [140, 1484, 346, 296],
     who: 'pell', cry: 'Fire! The farmhouse is burning! Somebody help!', thanks: 'You saved my home, mage. I won\'t forget it.',
     lost: 'It\'s gone... We\'ll build it again, somehow.', again: 300,
-    before: 'You found Pell\'s farmhouse in flames, and Pell in the yard shouting for help.', helped: 'helped Pell save his farmhouse' },
+    before: 'You found Pell\'s farmhouse in flames, and Pell in the yard shouting for help.', helped: 'helped Pell save his farmhouse',
+    memory: {
+      soon: {
+        water: 'Everything\'s soaked through, but it\'s standing! Wet is better than ash, any day. Thank you, mage.',
+        sand: 'I\'ll be shovelling sand for a week... but my house is still here. Thank you.',
+        frost: 'Ice on my roof, and the fire gone! Strange magic, but it saved us.',
+        steam: 'The whole place smells of wet smoke and hangs in a fog. Still, it stands. Thank you.',
+        earth: 'Mud everywhere, and half the roof is dirt now. But it\'s still a roof. Thank you.',
+        lost: 'There\'s nothing left... We\'ll start again. You tried, mage.',
+      },
+      later: {
+        saved: 'Thank you again for saving my house that day.',
+        by: {
+          water: 'I still remember how you doused the flames with your water. Like a summer storm out of nowhere.',
+          sand: 'I still find sand in my boots now and then. Worth every grain.',
+          frost: 'My neighbours still talk about the day my roof froze over.',
+          steam: 'That cloud of steam! For a moment I thought the whole farm had turned to fog.',
+          earth: 'Half my garden ended up on the roof that day. I don\'t mind one bit.',
+        },
+        lost: 'The new house is smaller, but it\'s ours. Thank you for trying, that day.',
+      },
+      razed: ['Get away from my home! I know what you did!', 'Don\'t you ever come here again! I\'m calling the guards!', 'You! You burned my house down! Guards! GUARDS!'],
+    } },
 ];
 /** The fits worth rewarding, best first. */
 export const GOOD_FITS: Fit[] = ['perfect', 'good', 'works'];
@@ -80,3 +111,5 @@ export const FIT_BONUS: Record<'perfect' | 'good' | 'works', number> = { perfect
 export const FOUND_OUT = .25;
 /** Troubles wait until you know at least this many elements (and one of them helps). */
 export const MIN_ELEMENTS = 2;
+/** Seconds of play the aftermath stays in the world, before the people clear it up (it fades over the last third). */
+export const AFTERMATH = 600;

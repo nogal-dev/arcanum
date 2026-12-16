@@ -1,3 +1,4 @@
+import { troubleTalk } from './troubles';
 import type { El, Enemy, MId } from './types';
 import { QUESTS, VILLAGER_LINES, ZONES } from './data/world';
 import { ELEMENTS, BASE_ELS, FORMS } from './data/magic';
@@ -56,6 +57,9 @@ export function talk(npc: string, close: () => void, reopen: () => void): Dialog
     };
     return { name: 'Warden Tobin', text: 'You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care.', options: [{ label: 'Farewell', fn: close }] };
   }
+  // People remember the troubles you dealt with: thanks, a memory of how, or a door slammed in your face.
+  const mem = troubleTalk(npc);
+  if (mem) { const n = ZONES.hub.npcs.find(x => x.id === npc); if (n) return { name: mem.refuse ? `${n.name}, shouting from the door` : `${n.name}, ${n.role.toLowerCase()}`, text: mem.text, options: [{ label: mem.refuse ? 'Leave' : 'Farewell', fn: close }] }; }
   if (VILLAGER_LINES[npc]) {
     const lines = VILLAGER_LINES[npc], n = ZONES.hub.npcs.find(x => x.id === npc)!;
     return { name: `${n.name}, ${n.role.toLowerCase()}`, text: lines[Math.floor(Math.random() * lines.length)], options: [{ label: 'Farewell', fn: close }] };
