@@ -1,27 +1,23 @@
-// Generate a map with the Dungeon Cartographer's generator and save its map file (.json).
-// Usage: node tools/carto/generate.cjs <cartografo.html> <generator card text> "<description>" <out.json> [screenshot.png]
-// Example: node tools/carto/generate.cjs cartografo.html "A stretch of outdoors" "a road through burnt land with lava" maps/cinder.carto.json
-const { chromium } = require('playwright');
-const fs = require('fs'), path = require('path');
-const [app, card, desc, out, shot] = process.argv.slice(2);
-if (!app || !card || !desc || !out) { console.error('Usage: node tools/carto/generate.cjs <cartografo.html> <card text> "<description>" <out.json> [shot.png]'); process.exit(1); }
+// Generate a map with the Dungeon Cartographer's own generators (export mode, v880+) and save its map file (.json).
+// Usage: node tools/carto/generate.cjs <cartografo.html> <kind> "<description>" <out.json> [seed]
+//   kind: dungeon, town, tavern, road, ship or camp. The description can be in English or Spanish.
+// Prints what the generator understood and what it could not do, and saves the seed beside the map
+// (<out>.seed) so the same map can be made again: pass that seed to get it back.
+// Example: node tools/carto/generate.cjs cartografo.html road "a swamp road with pools" maps/marsh2.carto.json
+const fs = require('fs');
+const { openCarto } = require('./carto.cjs');
+const [app, kind, describe, out, seedArg] = process.argv.slice(2);
+if (!app || !kind || !describe || !out) { console.error('Usage: node tools/carto/generate.cjs <cartografo.html> <kind> "<description>" <out.json> [seed]'); process.exit(1); }
 (async () => {
-  const b = await chromium.launch(); const p = await b.newPage({ viewport: { width: 1440, height: 900 } }); p.setDefaultTimeout(90000);
-  // The map file export falls back to the clipboard when downloads are not available; keep what it writes.
-  await p.addInitScript(() => { try { Object.defineProperty(navigator, 'clipboard', { value: { writeText: t => { window.__json = t; return Promise.resolve(); } }, configurable: true }); } catch (e) {} });
-  await p.goto('file://' + path.resolve(app)); await p.getByText("I'm the GM").waitFor({ timeout: 120000 }); await p.waitForTimeout(1500);
-  await p.getByText("I'm the GM").click(); await p.waitForTimeout(800);
-  await p.getByText('Each map its own').click(); await p.waitForTimeout(1200);
-  await p.getByText('An adventure, a map or a monster').click(); await p.waitForTimeout(1200);
-  await p.getByText(card).first().click(); await p.waitForTimeout(1200);
-  const box = p.locator('textarea').filter({ visible: true }).first(); if (await box.count()) await box.fill(desc);
-  const cont = p.getByRole('button', { name: /Continue/ }).filter({ visible: true }).first(); if (await cont.count()) { await cont.click(); await p.waitForTimeout(1000); }
-  const now = p.getByRole('button', { name: /Generate now/ }).filter({ visible: true }).first(); if (await now.count()) { await now.click(); await p.waitForTimeout(6000); }
-  const nb = p.getByText('Not now').filter({ visible: true }); if (await nb.count()) await nb.first().click();
-  if (shot) await p.screenshot({ path: shot });
-  await p.click('#btn-export'); await p.waitForTimeout(300); await p.click('#export-menu [data-act="json"]'); await p.waitForTimeout(3000);
-  const json = await p.evaluate(() => window.__json || null);
-  if (!json) { console.error('no map file came out'); process.exit(2); }
-  fs.writeFileSync(out, json); const d = JSON.parse(json); console.log('generated', out, d.name, d.w + 'x' + d.h);
-  await b.close();
+  const c = await openCarto(app);
+  try {
+    const opts = { describe, ...(seedArg !== undefined ? { seed: isNaN(+seedArg) ? seedArg : +seedArg } : {}) };
+    const r = await c.call((C, k, o) => C.generate(k, o), kind, opts);
+    fs.writeFileSync(out, JSON.stringify(r.map));
+    fs.writeFileSync(out + '.seed', String(r.seed) + '\n');
+    console.log('generated', out, `${r.map.w}x${r.map.h}`, 'seed', r.seed);
+    if (r.understood) console.log('understood:', typeof r.understood === 'string' ? r.understood : JSON.stringify(r.understood));
+    if (r.notDone && (r.notDone.length ?? 1)) console.log('not done:', typeof r.notDone === 'string' ? r.notDone : JSON.stringify(r.notDone));
+  } catch (e) { console.error(String(e.message || e)); process.exitCode = 2; }
+  finally { await c.close(); }
 })();

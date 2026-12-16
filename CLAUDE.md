@@ -146,7 +146,7 @@ Each element has a role, and **each element-and-form pair gets its own behaviour
 
 ## Maps and sprites from the Dungeon Cartographer
 
-The Dungeon Cartographer (*Cartógrafo de Mazmorras*) is the owner's own D&D map editor and game table: a single, very large HTML file with map generators (villages, roads, dungeons), floors, paths, objects, people and races. They tweak its generators and models themselves. Arcanum uses it as the art source: zone pictures, collisions and people all come from it. The tools in `tools/carto/` drive the app headlessly with Playwright. They take the path to `cartografo.html` as an argument.
+The Dungeon Cartographer (*Cartógrafo de Mazmorras*) is the owner's own D&D map editor and game table: a single, very large HTML file with map generators (villages, roads, dungeons), floors, paths, objects, people and races. They tweak its generators and models themselves. Arcanum uses it as the art source: zone pictures, collisions and people all come from it. The tools in `tools/carto/` drive the app headlessly with Playwright through its **export mode**: `carto.cjs` opens `cartografo.html?export&lang=en` and waits for `window.CARTO` (`render`, `person`, `people`, `generate`, `options`, `solids`, `name`, `info`). No clicking, no patched copies. **Needs Cartographer v880 or newer**; older copies fail with a clear message. They take the path to `cartografo.html` as an argument (on the owner's machine: `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\cartografo.html`). The owner is still improving export mode, so expect more in later versions (dungeon floors via `generate` + `solids` are the obvious next use; there is no volcanic road yet, so Cinder still goes through `remix.py`).
 
 Pipeline for a zone:
 
@@ -161,10 +161,10 @@ Pipeline for a zone:
      - a gentle-to-dangerous gradient away from the village.
 
      It also writes `maps/<name>.layout.json` (exits by name, clearings, boss), and runs a reachability check.
-   - **Generate** a small one with the app's own generator: `node tools/carto/generate.cjs <cartografo.html> "<card text>" "<description>" maps/<name>.carto.json`.
+   - **Generate** one with the app's own generators: `node tools/carto/generate.cjs <cartografo.html> <kind> "<description>" maps/<name>.carto.json [seed]` (kind is `village`, `road`, `dungeon`...; `CARTO.options(kind)` lists what a description can ask for). It prints what the app understood and what it couldn't do, and saves the seed beside the map.
    - **Re-theme** one: `python3 tools/carto/remix.py <in> <out> cinder`.
    - Or the owner exports a map from the app. Hollowmere is a generated village, with roads added by hand in its JSON.
-2. **Render** it with the app itself: `node tools/carto/render.cjs <cartografo.html> maps/<name>.carto.json <out.png>`. Labels, exit markers and NPC tokens are stripped (`KEEP_NPC=1` keeps people). The app sometimes times out at its start screen ("I'm the GM"); retry.
+2. **Render** it with the app itself: `node tools/carto/render.cjs <cartografo.html> maps/<name>.carto.json <out.png>` (`CARTO.render(doc, {px: 70})`). Labels, exit markers and people are left out (`KEEP_NPC=1` keeps people).
 3. **Convert:** `python3 tools/carto/convert.py maps/<name>.carto.json <out.png> <name> 48 64` writes `src/assets/<name>.webp` and `src/data/maps/<name>.ts`. Solids are rects and circles with a kind; the kinds are shared in `tools/carto/shapes.py`:
    - TALL (blocks walking and magic)
    - LOW (blocks walking)
@@ -174,10 +174,7 @@ Pipeline for a zone:
    `shapes.py` also says which floors and objects count as what.
 4. **Use it** in `src/data/world.ts` with `composedZone(id, name, map, ground, lvl, packs, boss, ways, entry)`; exits and arrival points come from the layout (`edge()`, `arrive()`).
 
-**People** (villagers, the player's mage in every race and robe colour): `python3 tools/carto/people.py <cartografo.html>` writes `src/assets/person-*.png`.
-
-- The app's internals can't be reached from an injected script, so the script makes **patched copies** of the HTML instead: the Mago without hat or beard, and a copy whose empty-map colour is white.
-- It renders each person on both, and takes transparency from the difference.
+**People** (villagers, the player's mage in every race and robe colour): `node tools/carto/people.cjs <cartografo.html>` writes `src/assets/person-*.png`, one `CARTO.person(spec, {px: 70})` call per sprite (transparent PNG). The mage is `npcWizardTop` with `hat: 'off'`, `beard: 'none'`; orcs get green skin. `CARTO.people()` lists the models and their options.
 - Sprites are 140×140 px, with the body centre at (71, 72).
 - The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
 

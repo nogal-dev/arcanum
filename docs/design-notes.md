@@ -189,11 +189,8 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
 
 - **Path:** the owner uploaded `cartografo.html` to my cloud workspace (`/home/claude/carto/cartografo.html`). On their machine it's wherever they keep it, so ask them.
 - **Aftermath art:** the owner said they would ask the Claude session that works on the Cartographer for better aftermath art in its style. I don't know whether that started.
+- **Export mode (v880+, 16 December):** the tools now call `window.CARTO` instead of clicking through the app and patching copies; that removed the start-screen hangs, the temp files and `people.py`. Checked on the switch: all 46 sprites match the old ones (same ink boxes, same gem positions, so `GEM` in `render.ts` holds) and Hollowmere renders the same except the doors, which v880 draws as a thicker panel. The zone pictures in `src/assets` were not re-rendered.
 - **Learned the hard way:**
-  - Renders sometimes hang at the start screen ("I'm the GM"): retry.
-  - Running renders in parallel needs a different temp file per process (done in `render.cjs`).
-  - Injected scripts can't reach the app's globals. `PATCH_JS` in `render.cjs` exists but doesn't work; patch a copy of the HTML instead, as `people.py` does.
-  - `render.cjs` strips people unless `KEEP_NPC=1`, and objects only draw on an empty map with it.
   - Offline, the app's Google Fonts fail to load (harmless).
   - In `compose.py`, a late-bound loop variable once shadowed another (`in_x`/`in_y`).
   - Props must be kept off rivers (there's a clearance check).
