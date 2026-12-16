@@ -240,6 +240,15 @@ export function draw(): void {
       else { ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
         for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + hash(i + 9), L = z.r * (.6 + .4 * hash(i + 2)); ctx.beginPath(); ctx.moveTo(z.x, z.y); ctx.quadraticCurveTo(z.x + Math.cos(a + .5) * L * .5, z.y + Math.sin(a + .5) * L * .5, z.x + Math.cos(a) * L, z.y + Math.sin(a) * L); ctx.stroke(); }
         ctx.lineCap = 'butt'; }
+    } else if (z.kind === 'flame' || z.kind === 'steamwall' || z.kind === 'vines') {
+      // a strip along a lance's line
+      const dx = z.x2! - z.x, dy = z.y2! - z.y, L = Math.hypot(dx, dy) || 1, n = Math.max(3, Math.round(L / 22));
+      for (let i = 0; i <= n; i++) {
+        const f = i / n, x = z.x + dx * f, y = z.y + dy * f;
+        if (z.kind === 'flame') { const fl = .7 + .3 * Math.sin(W.time * 9 + i * 1.7), r = (9 + 6 * hash(i + 1)) * fl; ctx.fillStyle = 'rgba(255,120,40,.55)'; circle(x, y, r * 1.6); ctx.fill(); ctx.fillStyle = 'rgba(255,220,120,.8)'; circle(x, y - r * .3, r * .6); ctx.fill(); }
+        else if (z.kind === 'steamwall') { const ph = (W.time * .6 + hash(i)) % 1; ctx.fillStyle = `rgba(242,214,208,${(.4 * (1 - ph)).toFixed(2)})`; circle(x, y - ph * 24, 12 + 10 * ph); ctx.fill(); }
+        else { ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 3; const px = -dy / L, py = dx / L, wv = Math.sin(i * 1.9) * 9; ctx.beginPath(); ctx.moveTo(x - px * wv, y - py * wv); ctx.lineTo(x + dx / n + px * wv, y + dy / n + py * wv); ctx.stroke(); ctx.fillStyle = '#7fbf5a'; circle(x + px * wv, y + py * wv, 2.5); ctx.fill(); }
+      }
     } else if (z.kind === 'dust') {
       for (let i = 0; i < 6; i++) { const a = i * 1.05 + W.time * 1.2, rr = z.r * (.2 + .4 * hash(i + 3)); ctx.fillStyle = 'rgba(220,198,140,.32)'; circle(z.x + Math.cos(a) * rr, z.y + Math.sin(a) * rr, z.r * (.35 + .25 * z.t / z.life)); ctx.fill(); }
     } else if (z.kind === 'puff' || z.kind === 'steam') {

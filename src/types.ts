@@ -88,7 +88,9 @@ export interface Tele {
   hazard?: boolean;
 }
 /** Something left on the ground by a spell (element signatures): a whirlpool, a cloud, ice, a seed... */
-export interface Zone { kind: import('./data/magic').ZoneKind; x: number; y: number; r: number; t: number; life: number; cd: number; el: El; dmg: number; mods: Mods; sprout?: boolean }
+export interface Zone { kind: import('./data/magic').ZoneKind; x: number; y: number; r: number; t: number; life: number; cd: number; el: El; dmg: number; mods: Mods; sprout?: boolean;
+  /** Line zones (lances): the far end, half-width, and who was already caught (vines root each enemy once). */
+  x2?: number; y2?: number; w?: number; got?: Ent[] }
 export interface Summon { kind: 'sapling' | 'tornado'; x: number; y: number; t: number; el: El; dmg: number; cd: number }
 export interface Fx { type: 'ring' | 'line'; x: number; y: number; x2: number; y2: number; r: number; c: string; w: number; life: number; t: number }
 export interface Txt { x: number; y: number; s: string; c: string; t: number; big: boolean }

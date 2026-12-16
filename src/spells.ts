@@ -1,5 +1,5 @@
 import type { El, Form, Mods, Proj, Enemy, Ent, WaveE } from './types';
-import { BALL_SIG, type ZoneKind, ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
+import { BALL_SIG, LANCE_SIG, type ZoneKind, ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark, slotInfusion } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment, shieldCovers } from './world';
 import { ZONES } from './data/world';
@@ -70,7 +70,7 @@ export function castSlot(i: number, tx: number, ty: number): void {
 }
 
 // ---------- zones left on the ground by element signatures ----------
-const ZONE_SIZE: Record<ZoneKind, [number, number]> = { whirl: [95, 1.4], cloud: [85, 3], ice: [75, 4], seed: [75, 1.8], steam: [80, 3.5], dust: [58, 1.3], puff: [50, 1.5] };
+const ZONE_SIZE: Record<ZoneKind, [number, number]> = { whirl: [95, 1.4], cloud: [85, 3], ice: [75, 4], seed: [75, 1.8], steam: [80, 3.5], dust: [58, 1.3], puff: [50, 1.5], flame: [0, 2], vines: [0, 3], steamwall: [0, 2] };
 function spawnZone(p: Proj, x: number, y: number): void {
   const [r, life] = ZONE_SIZE[p.zone!], mods = p.mods || ZERO;
   W.ZN.push({ kind: p.zone!, x, y, r: r * (1 + mods.area) * (p.big ? 1.5 : 1), t: 0, life, cd: 0, el: p.el, dmg: p.dmg, mods });
@@ -78,8 +78,8 @@ function spawnZone(p: Proj, x: number, y: number): void {
 function updateZones(dt: number): void {
   for (const z of W.ZN) {
     z.t += dt; z.cd -= dt;
-    const inside = enemiesNear(z.x, z.y, z.r), tick = z.cd <= 0;
-    if (tick) z.cd = z.kind === 'ice' ? .25 : .5;
+    const inside = z.x2 === undefined ? enemiesNear(z.x, z.y, z.r) : [], tick = z.cd <= 0;
+    if (tick) z.cd = z.kind === 'ice' ? .25 : z.kind === 'flame' ? .4 : .5;
     if (z.kind === 'whirl') {
       // drags everything toward the middle, and soaks it
       for (const e of inside) { if (e.trouble) continue; const d = Math.hypot(z.x - e.x, z.y - e.y) || 1, k = (e.tier === 'boss' ? .25 : 1) * 520 * dt; e.kx += (z.x - e.x) / d * k * 6; e.ky += (z.y - e.y) / d * k * 6; }
@@ -98,6 +98,11 @@ function updateZones(dt: number): void {
       if (!z.sprout && z.t >= .7) { z.sprout = true; ring(z.x, z.y, z.r, ELEMENTS.plant.c, .4); for (const e of inside) { hitEnemy(e, z.dmg * .3, z.el, z.mods, { noProc: true }); e.st.plant = Math.max(e.st.plant, e.tier === 'boss' ? .5 : 1.8); } }
     } else if (z.kind === 'steam') {
       if (tick) for (const e of inside) hitEnemy(e, z.dmg * .22, z.el, z.mods, { noProc: true });
+    } else if (z.kind === 'flame' || z.kind === 'steamwall' || z.kind === 'vines') {
+      // a strip along a lance's line: who stands on it?
+      const on = W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, z.x, z.y, z.x2!, z.y2!, z.w! + e.r) >= 0);
+      if (z.kind === 'vines') { for (const e of on) if (!z.got!.includes(e)) { z.got!.push(e); if (!e.trouble) e.st.plant = Math.max(e.st.plant, e.tier === 'boss' ? .3 : 1); hitEnemy(e, z.dmg * .15, z.el, z.mods, { noProc: true, noStatus: true }); } }
+      else if (tick) for (const e of on) hitEnemy(e, z.dmg * .15, z.el, z.mods, { noProc: true });
     } else if (z.kind === 'dust') {
       // a light puff: the sand status slows them a little while they stand in it
       if (tick) for (const e of inside) hitEnemy(e, z.dmg * .04, z.el, z.mods, { noProc: true });
@@ -139,19 +144,46 @@ const CAST: Partial<Record<Form, Caster>> = {
     }
   },
   lance(el, base, mods, tx, ty) {
-    const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x);
+    const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x), sd = LANCE_SIG[el].dmg;
     const len = 260 * (1 + mods.range) * (M('lance', 'Reach') ? 1.3 : 1), hw = 14 * (1 + mods.area);
     const fire = (a: number, off: number, k: number, L = len) => {
       const ca = Math.cos(a), sa = Math.sin(a), ox = -sa * off, oy = ca * off;
       const x = P.x + ox, y = P.y + oy, x2 = x + ca * L, y2 = y + sa * L;
-      line(x, y, x2, y2, ELEMENTS[el].c, hw, .3);
-      const hits = W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0)
+      const lineHits = () => W.E.filter(e => e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0)
         .sort((p, q) => Math.hypot(p.x - x, p.y - y) - Math.hypot(q.x - x, q.y - y));
-      hits.forEach((e, j) => {
-        const m = (j === 0 && M('lance', 'Thrust') ? 1.25 : 1) * (M('lance', 'Skewer') ? 1 + .15 * j : 1);
-        hitEnemy(e, base * k * m, el, mods, { form: 'lance' });
+      const strike = (hits: Enemy[], extra: (e: Enemy, j: number) => number = () => 1) => hits.forEach((e, j) => {
+        const m = (j === 0 && M('lance', 'Thrust') ? 1.25 : 1) * (M('lance', 'Skewer') ? 1 + .15 * j : 1) * extra(e, j);
+        hitEnemy(e, base * k * sd * m, el, mods, { form: 'lance' });
         if (j === 0 && M('lance', 'Impale')) e.stun = Math.max(e.stun, .6);
       });
+      const boss = (e: Enemy, v: number, b: number) => e.tier === 'boss' ? b : v;
+      if (el === 'earth') {
+        // cracks run along the ground, and the spikes burst up a moment later: aim where they will be
+        line(x, y, x2, y2, '#7a5a3a', 4, .35);
+        after(.3, () => { line(x, y, x2, y2, ELEMENTS.earth.c, hw * 1.3, .35); const hs = lineHits(); strike(hs); for (const e of hs) if (!e.trouble) e.stun = Math.max(e.stun, boss(e, .5, .2)); });
+      } else {
+        line(x, y, x2, y2, ELEMENTS[el].c, hw, .3);
+        if (el === 'steel') { ring(P.x, P.y, 34, '#e8e4ff', .35); ring(P.x, P.y, 24, ELEMENTS.steel.c, .35); }
+        const hits = lineHits();
+        // steel: the blades hit harder for every enemy in the line
+        strike(hits, (_, j) => el === 'steel' ? 1 + .2 * j : 1);
+        for (const [j, e] of hits.entries()) {
+          if (e.trouble) continue;
+          if (el === 'water') { const tip = Math.max(0, L - Math.hypot(e.x - x, e.y - y)), f = boss(e, 1, .3) * Math.min(520, tip * 3.2); e.kx += ca * f; e.ky += sa * f; }
+          else if (el === 'wind') { const d = Math.max(0, Math.hypot(e.x - P.x, e.y - P.y) - 70), f = boss(e, 1, .25) * Math.min(620, d * 3.2); e.kx -= ca * f; e.ky -= sa * f; }
+          else if (el === 'frost' && j === 0) { e.frozen = Math.max(e.frozen, boss(e, .6, .25)); ring(e.x, e.y, e.r + 8, '#dff4ff', .3); }
+          else if (el === 'sand' && e.st.sand > 0) e.mag.sand = Math.max(e.mag.sand, 2);
+        }
+        if (el === 'lightning') {
+          // forks at the tip, to up to two more enemies nearby
+          let from: Enemy | null = null; const done = [...hits];
+          for (let f = 0; f < 2; f++) { const n = nearestEnemy(x2, y2, 170, done); if (!n) break; line(x2, y2, n.x, n.y, ELEMENTS.lightning.c, 3, .25); hitEnemy(n, base * k * sd * .6, el, mods, { noProc: true, form: 'lance' }); done.push(n); from = n; }
+          void from;
+        }
+        // lines left on the ground
+        const lz = el === 'fire' ? 'flame' : el === 'plant' ? 'vines' : el === 'steam' ? 'steamwall' : null;
+        if (lz) W.ZN.push({ kind: lz, x, y, x2, y2, w: hw + 6, r: L, t: 0, life: lz === 'vines' ? 3 : 2, cd: .2, el, dmg: base * k * sd, mods, got: [] });
+      }
       if (M('lance', 'Recall')) after(.15, () => {
         line(x2, y2, x, y, ELEMENTS[el].c, hw * .8, .25);
         for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0) hitEnemy(e, base * k * .7, el, mods, { form: 'lance', noProc: true });

@@ -237,7 +237,7 @@ export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> 
 // control nothing. The same element does not do the same thing on every form: each pair is designed by hand (ball first).
 // The ball is the simplest expression of each element; the bigger effects come with later forms (the water nova's
 // whirlpool, the sand nova's prison, the plant trap's bursting roots, frost's freezing field, steam's lingering cloud).
-export type ZoneKind = 'whirl' | 'cloud' | 'ice' | 'seed' | 'steam' | 'dust' | 'puff';
+export type ZoneKind = 'whirl' | 'cloud' | 'ice' | 'seed' | 'steam' | 'dust' | 'puff' | 'flame' | 'vines' | 'steamwall';
 export interface BallSig {
   /** Damage and speed against the plain ball; projectile size. */
   dmg: number; speed: number; r: number;
@@ -263,4 +263,18 @@ export const BALL_SIG: Record<El, BallSig> = {
   frost: { dmg: .85, speed: 1, r: 7, splash: 0, splashPct: 0, chill: 2, desc: 'Chills its target hard: the slow builds much faster.' },
   plant: { dmg: .85, speed: 1, r: 7, splash: 0, splashPct: 0, desc: 'Roots the enemy it hits, briefly.' },
   steam: { dmg: .85, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'puff', desc: 'Leaves a small puff of steam that scalds anyone in it for a moment.' },
+};
+
+/** Lances: an instant line that pierces everything; each element plays with that line (along it, at its tip, behind it). */
+export const LANCE_SIG: Record<El, { dmg: number; desc: string }> = {
+  fire: { dmg: 1, desc: 'Leaves a strip of burning ground along its line for a couple of seconds.' },
+  water: { dmg: .85, desc: 'A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.' },
+  earth: { dmg: .95, desc: 'A row of stone spikes bursts up a moment later, stunning whatever they catch.' },
+  wind: { dmg: .85, desc: 'A vacuum line that drags the enemies it hits toward you.' },
+  lightning: { dmg: 1.05, desc: 'Forks at its tip, jumping to up to two more enemies nearby.' },
+  steel: { dmg: 1.15, desc: 'Transmutation: steel blades burst from the ground along the line, hitting harder for every enemy in it.' },
+  frost: { dmg: .9, desc: 'An icicle that pins the first enemy in a short freeze, and chills the rest.' },
+  plant: { dmg: .85, desc: 'Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.' },
+  sand: { dmg: .9, desc: 'A sandblast that scours everything in the line at double strength.' },
+  steam: { dmg: .9, desc: 'Leaves a wall of scalding steam along its line for a couple of seconds.' },
 };

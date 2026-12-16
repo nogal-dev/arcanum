@@ -1,6 +1,6 @@
 import type { El, Form, MId, Deed } from './types';
 import { comboFor } from './data/magic';
-import { BALL_SIG, ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
+import { BALL_SIG, LANCE_SIG, ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
 import { mageName } from './data/names';
 import { KINDS, TROUBLES, FIT_NAME } from './data/troubles';
@@ -581,7 +581,7 @@ function slotPage(i: number): string {
   if (s.el && s.form) {
     const m = modsFor(s.el, s.form), held = HELD.includes(s.form), b = FORM_BASE[s.form];
     const row = (k: string, v: string) => `<li><span>${k}</span><b>${v}</b></li>`;
-    const sig = s.form === 'ball' ? BALL_SIG[s.el] : null;
+    const sig = s.form === 'ball' ? BALL_SIG[s.el] : s.form === 'lance' ? LANCE_SIG[s.el] : null;
     stats = `<h3>What it does</h3><p>${FORMS[s.form].desc} Hits leave ${ELEMENTS[s.el].status}: ${ELEMENTS[s.el].desc.toLowerCase()}</p>${sig ? `<p class="sigp" style="--c:${ELEMENTS[s.el].c}"><b>${ELEMENTS[s.el].name} ${FORMS[s.form].name.toLowerCase()}:</b> ${sig.desc}</p>` : ''}<ul class="stats">
       ${row(held ? 'Damage per second' : 'Damage per hit', String(Math.round(b.dmg * (sig ? sig.dmg : 1) * (1 + m.dmg))))}
       ${row('Mana', held ? `${(b.mana * Math.max(.2, 1 + m.mana)).toFixed(1)} per second` : String(Math.round(b.mana * Math.max(.2, 1 + m.mana))))}
