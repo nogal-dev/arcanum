@@ -15,23 +15,39 @@ const circle = (x: number, y: number, r: number) => { ctx.beginPath(); ctx.arc(x
 
 const PATHS = new Map<string, Path2D>();
 const ART = new Map<string, HTMLImageElement>();
-/** Zone pictures are big, so only the last few used are kept. */
+/** Zone pictures are big, so only the last few used are kept: the zone you are in and the ones next to it. */
 function artImage(src: string): HTMLImageElement {
   let im = ART.get(src);
   if (im) { ART.delete(src); ART.set(src, im); return im; }
-  im = new Image(); im.src = src; ART.set(src, im);
-  while (ART.size > 3) ART.delete(ART.keys().next().value!);
+  im = new Image(); im.decoding = 'async'; im.src = src; ART.set(src, im);
+  // decode ahead, so the first frame that draws it does not stall
+  im.decode().catch(() => { /* drawn when it can */ });
+  while (ART.size > 7) ART.delete(ART.keys().next().value!);
   return im;
 }
+/** Start loading a zone's picture and the pictures of every zone its exits lead to, so walking through is seamless. */
+export function preloadAround(id: string): void {
+  const z = ZONES[id]; if (!z) return;
+  const ids = [id, ...z.exits.map(e => e.to).filter(t => t && ZONES[t])];
+  for (const t of [...new Set(ids)].reverse()) { const a = ZONES[t].art; if (a) artImage(a); }
+  if (z.art) artImage(z.art);
+}
+const artReady = (im: HTMLImageElement): boolean => im.complete && im.naturalWidth > 0;
 const trail: [number, number][] = [];
 // ---------- people: sprites rendered from the Dungeon Cartographer (tools: see README), seen from above, facing up ----------
 export const PERSON_SRC: Record<string, string> = {
   tobin: 'asset:person-tobin.png', maren: 'asset:person-maren.png', ysolde: 'asset:person-ysolde.png', pell: 'asset:person-pell.png',
   harl: 'asset:person-harl.png', bram: 'asset:person-bram.png',
-  'mage-purple': 'asset:person-mage-purple.png', 'mage-blue': 'asset:person-mage-blue.png', 'mage-red': 'asset:person-mage-red.png',
-  'mage-green': 'asset:person-mage-green.png', 'mage-teal': 'asset:person-mage-teal.png', 'mage-black': 'asset:person-mage-black.png',
-  'mage-white': 'asset:person-mage-white.png', 'mage-gold': 'asset:person-mage-gold.png',
+  'mage-purple': 'asset:person-mage-purple.png', 'mage-blue': 'asset:person-mage-blue.png', 'mage-red': 'asset:person-mage-red.png', 'mage-green': 'asset:person-mage-green.png', 'mage-teal': 'asset:person-mage-teal.png', 'mage-black': 'asset:person-mage-black.png', 'mage-white': 'asset:person-mage-white.png', 'mage-gold': 'asset:person-mage-gold.png',
+  'mage-elf-purple': 'asset:person-mage-elf-purple.png', 'mage-elf-blue': 'asset:person-mage-elf-blue.png', 'mage-elf-red': 'asset:person-mage-elf-red.png', 'mage-elf-green': 'asset:person-mage-elf-green.png', 'mage-elf-teal': 'asset:person-mage-elf-teal.png', 'mage-elf-black': 'asset:person-mage-elf-black.png', 'mage-elf-white': 'asset:person-mage-elf-white.png', 'mage-elf-gold': 'asset:person-mage-elf-gold.png',
+  'mage-dwarf-purple': 'asset:person-mage-dwarf-purple.png', 'mage-dwarf-blue': 'asset:person-mage-dwarf-blue.png', 'mage-dwarf-red': 'asset:person-mage-dwarf-red.png', 'mage-dwarf-green': 'asset:person-mage-dwarf-green.png', 'mage-dwarf-teal': 'asset:person-mage-dwarf-teal.png', 'mage-dwarf-black': 'asset:person-mage-dwarf-black.png', 'mage-dwarf-white': 'asset:person-mage-dwarf-white.png', 'mage-dwarf-gold': 'asset:person-mage-dwarf-gold.png',
+  'mage-halfling-purple': 'asset:person-mage-halfling-purple.png', 'mage-halfling-blue': 'asset:person-mage-halfling-blue.png', 'mage-halfling-red': 'asset:person-mage-halfling-red.png', 'mage-halfling-green': 'asset:person-mage-halfling-green.png', 'mage-halfling-teal': 'asset:person-mage-halfling-teal.png', 'mage-halfling-black': 'asset:person-mage-halfling-black.png', 'mage-halfling-white': 'asset:person-mage-halfling-white.png', 'mage-halfling-gold': 'asset:person-mage-halfling-gold.png',
+  'mage-orc-purple': 'asset:person-mage-orc-purple.png', 'mage-orc-blue': 'asset:person-mage-orc-blue.png', 'mage-orc-red': 'asset:person-mage-orc-red.png', 'mage-orc-green': 'asset:person-mage-orc-green.png', 'mage-orc-teal': 'asset:person-mage-orc-teal.png', 'mage-orc-black': 'asset:person-mage-orc-black.png', 'mage-orc-white': 'asset:person-mage-orc-white.png', 'mage-orc-gold': 'asset:person-mage-orc-gold.png',
 };
+/** Your mage's sprite: your race in your robe colour. */
+export const mageSprite = (): string => 'mage-' + (S.race && S.race !== 'human' ? S.race + '-' : '') + (S.robe || 'purple');
+/** Where each race holds the staff's gem in its sprite (x, y, radius): races differ in size and build. */
+const GEM: Record<string, [number, number, number]> = { human: [41.4, 41.4, 4.6], elf: [43.1, 40.2, 4.6], dwarf: [37.5, 44.2, 4.6], halfling: [47.2, 47.2, 3.7], orc: [38.1, 40.4, 4.8] };
 const PIMG = new Map<string, HTMLImageElement>();
 /** Each sprite is 140 px for 2 map squares; the body's centre is at (71, 72) and the staff's gem at (41.4, 41.4). */
 const SPR = 100 / 140;
@@ -43,7 +59,8 @@ function person(id: string, x: number, y: number, a: number, gem: string | null 
   ctx.save(); ctx.translate(x, y); ctx.rotate(a + Math.PI / 2); ctx.scale(SPR, SPR);
   ctx.drawImage(im, -71, -72);
   if (gem) {
-    ctx.shadowColor = gem; ctx.shadowBlur = 14; ctx.fillStyle = gem; ctx.beginPath(); ctx.arc(41.4 - 71, 41.4 - 72, 4.6, 0, TAU); ctx.fill();
+    const [gx, gy, gr] = GEM[S.race || 'human'] || GEM.human;
+    ctx.shadowColor = gem; ctx.shadowBlur = 14; ctx.fillStyle = gem; ctx.beginPath(); ctx.arc(gx - 71, gy - 72, gr, 0, TAU); ctx.fill();
     ctx.shadowBlur = 0; ctx.fillStyle = '#ffffffaa'; ctx.beginPath(); ctx.arc(40.2 - 71, 40.2 - 72, 1.6, 0, TAU); ctx.fill();
   }
   ctx.restore();
@@ -80,6 +97,13 @@ export function draw(): void {
 
   // ground: a Cartographer picture, or plain ground with a fixed speckle pattern
   const art = z.art ? artImage(z.art) : null;
+  if (art && !artReady(art)) {
+    // The picture of this place is still on its way: a quiet loading screen, never half a world.
+    ctx.restore(); ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
+    ctx.fillStyle = '#c9a65a'; ctx.textAlign = 'center'; ctx.font = `700 22px ${FT}`; inkText(z.name, VW / 2, VH / 2 - 14);
+    ctx.fillStyle = '#a29dc8'; ctx.font = `15px ${FB}`; inkText('Loading' + '.'.repeat(1 + Math.floor(W.time * 2.5) % 3), VW / 2, VH / 2 + 16);
+    W.hudBtns = []; return;
+  }
   if (art) {
     ctx.fillStyle = z.ground; ctx.fillRect(0, 0, z.w, z.h);
     if (art.complete && art.naturalWidth) { // only the part on screen
@@ -254,7 +278,7 @@ export function draw(): void {
   ctx.globalAlpha = P.iframes > 0 ? .5 : 1;
   // You: a young mage in your robe colour, turned towards where you aim; the staff's gem glows with your last element.
   const aimA = Math.atan2(W.mouse.y / ZOOM + W.cam.y - P.y, W.mouse.x / ZOOM + W.cam.x - P.x);
-  if (!person('mage-' + (S.robe || 'purple'), P.x, P.y, aimA, W.gemEl ? ELEMENTS[W.gemEl].c : null)) {
+  if (!person(mageSprite(), P.x, P.y, aimA, W.gemEl ? ELEMENTS[W.gemEl].c : null)) {
     ctx.fillStyle = '#0006'; circle(P.x + 3, P.y + 4, P.r); ctx.fill();
     ctx.fillStyle = robe; circle(P.x, P.y, P.r); ctx.fill(); ctx.strokeStyle = '#fff'; ctx.lineWidth = 2; ctx.stroke();
   }
@@ -359,11 +383,15 @@ function orb(cx: number, cy: number, R: number): void {
   // numbers
   ctx.fillStyle = '#fff'; ctx.font = `700 15px ${FB}`; inkText(`${Math.ceil(P.hp)}`, cx, cy - 4);
   ctx.fillStyle = '#ffd3d9'; ctx.font = `12px ${FB}`; inkText(`/ ${maxHp()}`, cx, cy + 13);
-  ctx.fillStyle = '#b9c8ff'; ctx.font = `700 12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(`${Math.floor(P.mana)}`, cx + MR + 8, cy + R * .45);
-  // level medal on top
-  ctx.fillStyle = '#1b1638'; ctx.beginPath(); ctx.arc(cx, cy - R - 2, 15, 0, TAU); ctx.fill();
+  // mana as a bead threaded on the middle of its arc, so the number belongs to the bar
+  { const t = `${Math.floor(P.mana)}`; ctx.font = `700 12px ${FB}`; const w = Math.max(28, ctx.measureText(t).width + 14), bx = cx + MR, by = cy;
+    ctx.fillStyle = '#141032'; rrect(bx - w / 2, by - 10, w, 20, 10); ctx.fill(); ctx.strokeStyle = '#6f8cff'; ctx.lineWidth = 1.5; ctx.stroke();
+    ctx.fillStyle = '#dfe6ff'; ctx.textAlign = 'center'; inkText(t, bx, by); }
+  // level medal at the top left, clear of the mana arc
+  const lx = cx - R * .74, ly = cy - R * .74;
+  ctx.fillStyle = '#1b1638'; ctx.beginPath(); ctx.arc(lx, ly, 15, 0, TAU); ctx.fill();
   ctx.strokeStyle = '#c9a65a'; ctx.lineWidth = 2; ctx.stroke();
-  ctx.fillStyle = '#f1ecff'; ctx.font = `700 14px ${FT}`; inkText(String(S.lvl), cx, cy - R - 2);
+  ctx.fillStyle = '#f1ecff'; ctx.font = `700 14px ${FT}`; inkText(String(S.lvl), lx, ly);
 }
 
 /** Health and mana as bars, in a framed panel. */
@@ -395,7 +423,7 @@ function hud(): void {
   // --- bottom left: health and mana ---
   anchor(0, VH);
   let leftW: number;
-  if (settings.health === 'orb') { orb(70, -72, 58); leftW = 166; }
+  if (settings.health === 'orb') { orb(74, -92, 58); leftW = 170; }
   else { bars(12, -84); leftW = 284; }
   if (restText) { ctx.fillStyle = '#9fe6b8'; ctx.font = `12px ${FB}`; ctx.textAlign = 'left'; ctx.fillText(restText, 12, settings.health === 'orb' ? -164 : -94); }
   const leftEdge = leftW * sc;

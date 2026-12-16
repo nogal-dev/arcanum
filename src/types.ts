@@ -118,6 +118,8 @@ export interface Save {
   v: 2; started: boolean;
   /** Your mage's name (chosen or rolled when the game starts). */
   name?: string;
+  /** Your race, chosen once at the start (older saves: human). */
+  race?: import('./data/races').Race;
   xp: Record<MId, number>;
   picks: Record<string, 0 | 1>;
   off: string[];

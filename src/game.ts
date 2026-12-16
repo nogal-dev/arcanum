@@ -1,5 +1,6 @@
+import { preloadAround } from './render';
 import { ZONES } from './data/world';
-import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M, zoneLevels } from './state';
+import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M, zoneLevels, raceFx } from './state';
 import { W, blankEnt, txt, ZOOM, worldView } from './world';
 import { castSlot, updateSpells, holdSlot, release } from './spells';
 import { HELD } from './data/magic';
@@ -15,6 +16,7 @@ export function enterZone(id: string, x: number, y: number): void {
   const z = ZONES[id];
   W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${zoneLevels(id)[0]} to ${zoneLevels(id)[1]}`, t: 3.2 };
   W.fade = 1;
+  preloadAround(id);
   save();
 }
 
@@ -98,7 +100,7 @@ export function update(dt: number): void {
   // dash
   P.dashCd = Math.max(0, P.dashCd - dt); P.iframes = Math.max(0, P.iframes - dt); P.speedBuff = Math.max(0, P.speedBuff - dt);
   // Everyone can dash from the start; Blink makes it go further and keeps you untouchable longer.
-  if (k[' '] && P.dashCd <= 0 && (mx || my)) { const f = 900 * (1 + .4 * charStat('dash')); P.kx += mx / ml * f; P.ky += my / ml * f; P.iframes = .25 + .1 * charStat('dash'); P.dashCd = 1.2 * (1 - charStat('dashCd')); }
+  if (k[' '] && P.dashCd <= 0 && (mx || my)) { const f = 900 * (1 + .4 * charStat('dash')); P.kx += mx / ml * f; P.ky += my / ml * f; P.iframes = .25 + .1 * charStat('dash'); P.dashCd = 1.2 * (1 - charStat('dashCd')) * (1 + raceFx('dashCd')); }
 
   // regeneration
   P.mana = Math.min(P.maxMana, P.mana + (3 + P.maxMana * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen')) * dt);

@@ -3,13 +3,18 @@ import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
 import { mageName } from './data/names';
-import { M, ROBES, modsFor, maxHp, maxMana, charStat, landmark, slotInfusion, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
+import { RACES, RACE_IDS, type Race } from './data/races';
+/** A name from your race's people (humans: any of the human peoples). */
+const raceName = (): string => { const c = RACES[(S.race || 'human') as Race].names; return mageName(c[Math.floor(Math.random() * c.length)]); };
+/** The new-game name is still the rolled one (so picking another race rolls a fitting name). */
+let nameRolled = true;
+import { M, ROBES, raceFx, modsFor, maxHp, maxMana, charStat, landmark, slotInfusion, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
 import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W, ZOOM, VW, VH } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
 import { talk, questProgress, giverName } from './quests';
 import { spellName, cooldownOf } from './spells';
-import { PERSON_SRC } from './render';
+import { PERSON_SRC, preloadAround, mageSprite } from './render';
 
 const ov = document.getElementById('ov') as HTMLElement;
 let onResume: () => void = () => {};
@@ -69,7 +74,12 @@ function aimAtMage(): void {
   ov.style.setProperty('--fx', `${Math.round(px - innerWidth / 2)}px`); ov.style.setProperty('--fy', `${Math.round(py - innerHeight / 2)}px`);
 }
 export function openPause(): void { if (view !== 'grim') { aimAtMage(); bookGrow = true; } open('pause'); }
-export function openTitle(): void { view = 'title'; confirm = null; ov.hidden = false; W.mode = 'start'; render(); }
+export function openTitle(): void {
+  view = 'title'; confirm = null; ov.hidden = false; W.mode = 'start'; render();
+  // While the menu is up, load the place Continue leads to (and its neighbours), so the game opens at once.
+  const n = latestSlot(), z = n ? slotMeta(n)?.zone : 'hub';
+  preloadAround(z && ZONES[z] ? z : 'hub');
+}
 let talkTo = '';
 export function openTalk(npc: string): void { talkTo = npc; open('talk'); }
 /** Esc: step back one screen. */
@@ -280,10 +290,15 @@ function closeBook(): void {
   setTimeout(() => { if (view === 'pause' || view === 'grim') closeMenu(); }, 260);
 }
 function startView(): string {
-  if (!S.name) S.name = mageName();
+  if (!S.race) S.race = 'human';
+  if (!S.name) { S.name = raceName(); nameRolled = true; }
   return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>A new mage</h2>
     <p class="lead">You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.</p>
     <div class="nmrow"><span>Your name</span><label class="nm"><input data-name value="${S.name.replace(/"/g, '&quot;')}" maxlength="24" aria-label="Your name" spellcheck="false"><button class="dice" data-dice title="Another name" aria-label="Pick a random name">${DIE}</button></label></div>
+    <h3 class="fe">Choose your race</h3>
+    <div class="races">${RACE_IDS.map(r => `<button class="rpick${S.race === r ? ' on' : ''}" data-race="${r}" aria-pressed="${S.race === r}">
+      <img src="${PERSON_SRC['mage-' + (r === 'human' ? '' : r + '-') + 'purple']}" alt=""><b>${RACES[r].name}</b><em>${RACES[r].trait}</em></button>`).join('')}</div>
+    <p class="rdesc"><b>${RACES[S.race as Race].trait}.</b> ${RACES[S.race as Race].desc} Your race is for good: you cannot change it later.</p>
     <h3 class="fe">Choose your first element</h3>
     <div class="els">${BASE_ELS.map(e => `<button class="elpick" data-start="${e}" style="--c:${ELEMENTS[e].c}">
       <svg viewBox="0 0 512 512" aria-hidden="true">${ICON[e]}</svg><b>${ELEMENTS[e].name}</b><em>${ELEMENTS[e].tag}</em><span>${ELEMENTS[e].desc}</span></button>`).join('')}</div>
@@ -401,7 +416,7 @@ const scrollSvg = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height=
 function marks(active: string): string {
   const mark = (v: string, c: string, iconH: string, name: string, key: string) =>
     `<button data-gv="${v}" class="${active === v ? 'on' : ''}" style="--c:${c}"><span class="mi2">${iconH}</span><b>${name}</b><kbd>${key}</kbd></button>`;
-  return `<div class="ribbons">${mark('spells', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
+  return `<div class="ribbons">${mark('spells', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC[mageSprite()]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
 }
 /** Pages written on dark vellum: the ones that hold the game's own cards. */
 const NIGHT = ['make', 'el', 'fo', 'in', 'tree'];
@@ -466,7 +481,7 @@ function mirrorPages(): [string, string] {
   const robe = S.robe || 'purple', lea = S.leather || 'robe';
   const sw = (attr: string, k: string, c: string, on: boolean) => `<button class="sw${on ? ' on' : ''}" data-${attr}="${k}" style="--c:${c}" title="${k[0].toUpperCase() + k.slice(1)}" aria-pressed="${on}"></button>`;
   const left = `<h2>Mirror</h2><p class="hint">How you look out in the world.</p>
-    <div class="mirror"><img src="${PERSON_SRC['mage-' + robe]}" alt="Your mage"></div>
+    <div class="mirror"><img src="${PERSON_SRC[mageSprite()]}" alt="Your mage"></div>
     <h3>Robe</h3><div class="sws">${Object.entries(ROBES).map(([k, c]) => sw('robe', k, c, robe === k)).join('')}</div>
     <p class="hint">Your staff's gem shines with the element you last cast.</p>`;
   const right = `<h2>Your grimoire</h2><p class="hint">The leather of this book.</p>
@@ -553,9 +568,10 @@ function insightPages(): [string, string] {
 function profilePages(): [string, string] {
   const robe = S.robe || 'purple';
   const gl = (id: MId) => `<span class="gly${unlocked(id) ? ' on' : ''}" style="--c:${color(id)}" title="${unlocked(id) ? def(id).name : S.xp[id] > 0 || visible(id) ? `${def(id).name} · not learned yet` : 'Unknown'}">${unlocked(id) || S.xp[id] > 0 || visible(id) ? icon(id, color(id), unlocked(id)) : '<i>?</i>'}</span>`;
-  const left = `<div class="prof"><div class="portrait" style="--c:${ROBES[robe]}"><img src="${PERSON_SRC['mage-' + robe]}" alt="Your mage"></div>
+  const left = `<div class="prof"><div class="portrait" style="--c:${ROBES[robe]}"><img src="${PERSON_SRC[mageSprite()]}" alt="Your mage"></div>
       <div class="pid"><label class="nm"><input data-name value="${(S.name || '').replace(/"/g, '&quot;')}" maxlength="24" aria-label="Your name" spellcheck="false"><button class="dice" data-dice title="Another name" aria-label="Pick a random name">${DIE}</button></label>
-      <p class="meta">Level ${S.lvl} wandering mage · first element ${ELEMENTS[firstElement()].name}</p></div></div>
+      <p class="meta">Level ${S.lvl} ${RACES[(S.race || 'human') as Race].name.toLowerCase()} mage · first element ${ELEMENTS[firstElement()].name}</p>
+      <p class="trait"><b>${RACES[(S.race || 'human') as Race].trait}.</b> ${RACES[(S.race || 'human') as Race].desc}</p></div></div>
     <h3>Elements</h3><div class="glys">${ELS.map(gl).join('')}</div>
     <h3>Forms</h3><div class="glys">${FORM_IDS.map(gl).join('')}</div>
     <h3>Journey</h3><ul class="stats">
@@ -568,13 +584,16 @@ function profilePages(): [string, string] {
     ['Damage', pctTxt(charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg')), true], ['Critical chance', '5% (wind spells 20%)', true],
     ['Cooldown recovery', pctTxt(cdr), true], ['Mana cost', pctTxt(-charStat('manaCost')), charStat('manaCost') !== 0],
     ['Movement speed', pctTxt(charStat('move') + (S.seals.includes('gales') ? .1 : 0)), true],
-    ['Dash cooldown', `${(1.2 * (1 - charStat('dashCd'))).toFixed(2)} s`, true],
+    ['Dash cooldown', `${(1.2 * (1 - charStat('dashCd')) * (1 + raceFx('dashCd'))).toFixed(2)} s`, true],
     ['Chance to avoid a hit', `${Math.round(charStat('dodge') * 100)}%`, charStat('dodge') > 0],
     ['Damage taken', pctTxt(-(charStat('armor') + (S.seals.includes('stone') ? .1 : 0))), true],
     ['Damage paid from mana', `${Math.round(charStat('manaShield') * 100)}%`, charStat('manaShield') > 0],
-    ['Mastery gained', pctTxt(charStat('learn')), charStat('learn') > 0], ['Experience gained', pctTxt(charStat('xp')), charStat('xp') > 0],
+    ['Mastery gained', pctTxt(charStat('learn')), charStat('learn') > 0], ['Experience gained', pctTxt(charStat('xp') + raceFx('charXp')), charStat('xp') + raceFx('charXp') !== 0],
+    ['Learning magic not yet opened', pctTxt(raceFx('learnNew')), raceFx('learnNew') !== 0], ['Mastery past base mastery', pctTxt(raceFx('deep')), raceFx('deep') !== 0],
+    ['Learned from dodging', pctTxt(charStat('dodgeLearn') + raceFx('dodgeLearn')), charStat('dodgeLearn') + raceFx('dodgeLearn') !== 0],
+    ['Learned from being hit', pctTxt(raceFx('hitLearn')), raceFx('hitLearn') !== 0],
   ];
-  const right = `<h2>At a glance</h2><p class="hint">Everything here comes from your level, your character tree, arcane insight and seals.</p>
+  const right = `<h2>At a glance</h2><p class="hint">Everything here comes from your level, your race, your character tree, arcane insight and seals.</p>
     <ul class="stats big">${rows.filter(r => r[2]).map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
   return [left, right];
 }
@@ -637,11 +656,11 @@ export function dialogKey(k: string): boolean {
 // your name, typed in the new-game screen or on the Profile page
 ov.addEventListener('input', ev => {
   const i = ev.target as HTMLInputElement;
-  if (i.dataset?.name !== undefined) { S.name = i.value.slice(0, 24); if (view !== 'start') save(); }
+  if (i.dataset?.name !== undefined) { S.name = i.value.slice(0, 24); nameRolled = false; if (view !== 'start') save(); }
 });
 ov.addEventListener('change', ev => {
   const i = ev.target as HTMLInputElement;
-  if (i.dataset?.name !== undefined && view !== 'start' && !i.value.trim()) { S.name = mageName(); save(); render(); }
+  if (i.dataset?.name !== undefined && view !== 'start' && !i.value.trim()) { S.name = raceName(); save(); render(); }
 });
 ov.addEventListener('toggle', ev => {
   const d = ev.target as HTMLDetailsElement;
@@ -661,7 +680,8 @@ ov.addEventListener('click', ev => {
   if (ds.gs) { gsel = ds.gs; render(); return; }
   if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(tree); return; }
   if (ds.ss) { slotSel = +ds.ss; picker = null; render(); return; }
-  if ('dice' in ds) { S.name = mageName(); if (view !== 'start') save(); render(); return; }
+  if ('dice' in ds) { S.name = raceName(); if (view === 'start') nameRolled = true; else save(); render(); return; }
+  if (ds.race) { S.race = ds.race as Race; if (nameRolled) S.name = raceName(); render(); return; }
   if (ds.leather) { S.leather = ds.leather; save(); render(); return; }
   if ('close' in ds) { if (view === 'pause' || view === 'grim') closeBook(); else closeMenu(); return; }
   if ('back' in ds) { back(); return; }
@@ -684,7 +704,7 @@ ov.addEventListener('click', ev => {
     S.pinned = live.includes(id) ? live.filter(x => x !== id) : live.length < 3 ? [...live, id] : live; save(); render(); return;
   }
   if ('quit' in ds) { save(); openTitle(); return; }
-  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.name = (S.name || '').trim() || mageName(); S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
+  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.name = (S.name || '').trim() || raceName(); S.race = S.race || 'human'; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
   if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
   if (ds.pk) { const [i, k] = ds.pk.split(':'); picker = picker && picker.slot === +i && picker.kind === k ? null : { slot: +i, kind: k as 'el' | 'fo' }; render(); return; }

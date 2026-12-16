@@ -402,6 +402,17 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .start .fe{margin:16px 0 8px;font:700 18px var(--ft);color:var(--gold)}
 .ro{fill:none;stroke:var(--oc);stroke-width:1.4;opacity:.45}.ro.full{stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 3px #ffd76a)}
 .op{fill:var(--oc);stroke:#14102a;stroke-width:1.8}.op.lit{filter:drop-shadow(0 0 3px #ffd76a)}.os{fill:#fff}
+
+/* new game: race */
+.races{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px;margin:6px 0 4px}
+.rpick{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 8px 10px;border-radius:12px;border:2px solid var(--line);background:#0e0c1e;color:var(--ink);cursor:pointer;text-align:center;transition:transform .15s,background .15s}
+.rpick img{width:120px;height:120px;margin:-34px 0 -30px}.rpick b{font:700 17px var(--ft);color:var(--gold)}.rpick em{font-style:italic;font-size:14px;color:#e8d9a8}
+.rpick span{font-size:12px;color:var(--mut);line-height:1.3}
+.rpick:hover{transform:translateY(-2px);background:#17132e}.rpick.on{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 16px #ffd76a33;background:#1b1734}
+.start .els .elpick{min-height:0;padding:12px 12px}.start{margin-top:2vh}
+.prof .trait{margin:4px 0 0;font-size:13px;color:#7a6248;line-height:1.3}.prof .trait b{color:#5a2e1a}
+.rdesc{margin:4px 0 0;font-size:14px;color:var(--mut);min-height:2.6em}.rdesc b{color:#e8d9a8}
+@media(max-height:800px){.start .elpick span{font-size:13px}.start .lead{display:none}.rpick img{width:100px;height:100px;margin:-30px 0 -26px}}
 </style></head><body>
 <div id="game">
   <canvas id="c" width="960" height="600" aria-label="Game world"></canvas>

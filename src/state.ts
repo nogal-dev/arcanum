@@ -1,4 +1,5 @@
 import { mageName } from './data/names';
+import { RACES, type Race } from './data/races';
 import type { El, Form, MId, Mods, Save, CharStat } from './types';
 import { EL_SPEED, ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choiceLevels, options, NEIGH, SPILL, FORM_FIRST, DERIVED_NEED, mileOpts } from './data/magic';
 import { CHAR_NODES, ZONES } from './data/world';
@@ -60,6 +61,7 @@ export function loadSlot(n: number): void {
   for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'trap', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
   // Saves from before names: the mage gets one.
   if (S.started && !S.name) S.name = mageName();
+  if (!S.race || !RACES[S.race]) S.race = 'human';
   slot = n;
   resetAnnounced();
 }
@@ -228,6 +230,8 @@ export const pending = (id: MId): number => !unlocked(id) ? 0
 export const totalPending = (): number => ALL_IDS.reduce((a, id) => a + pending(id), 0);
 
 // ---------- character ----------
+/** Your race's numbers (see data/races.ts). */
+export const raceFx = (k: keyof typeof RACES.human.fx): number => (RACES[(S.race || 'human') as Race] || RACES.human).fx[k] || 0;
 export function charStat(k: CharStat): number {
   let v = 0;
   for (const n of CHAR_NODES) if (S.nodes.includes(n.id)) v += n.fx[k] || 0;
@@ -235,10 +239,10 @@ export function charStat(k: CharStat): number {
 }
 export const charNeed = (L: number): number => Math.round(60 * Math.pow(1.4, L - 1));
 export const pointsFree = (): number => (S.lvl - 1) - S.nodes.length;
-export const maxHp = (): number => Math.round((100 + 12 * (S.lvl - 1) + charStat('hp')) * (1 + charStat('hpPct')));
+export const maxHp = (): number => Math.round((100 + 12 * (S.lvl - 1) + charStat('hp')) * (1 + charStat('hpPct') + raceFx('hpPct')));
 export const maxMana = (): number => 60 + 4 * (S.lvl - 1) + charStat('mana');
 export function gainCharXp(n: number): void {
-  S.cxp += Math.round(n * (1 + charStat('xp')) * restedMult());
+  S.cxp += Math.round(n * (1 + charStat('xp') + raceFx('charXp')) * restedMult());
   while (S.cxp >= charNeed(S.lvl)) {
     S.cxp -= charNeed(S.lvl); S.lvl++;
     toast(`Level ${S.lvl}. You have a point to spend in the character tree (C).`, '#ffd76a');
@@ -259,7 +263,9 @@ export function gain(id: MId, amount: number, spill = true): void {
   const before = levelOf(id), wasOpen = unlocked(id);
   const synth = def(id).kind === 'derived' && landmark('synth') ? .25 : 0;
   const insightBefore = insightLevel();
-  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth) * restedMult());
+  // race: elves open new magic faster; dwarves grow faster in deep mastery
+  const kin = (!wasOpen ? raceFx('learnNew') : 0) + (before >= baseMax(id) ? raceFx('deep') : 0);
+  S.xp[id] = Math.min(cumOf(id)[deepMax(id)], S.xp[id] + amount * (1 + charStat('learn') + synth + kin) * restedMult());
   // Practice only feeds a derived element or form once you have seen it and know what it is made of.
   if (spill) for (const n of NEIGH[id]) if (def(n).kind !== 'derived' || S.seen.includes(n)) gain(n, amount * SPILL, false);
   const after = levelOf(id), d = def(id);

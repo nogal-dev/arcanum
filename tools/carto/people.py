@@ -2,7 +2,7 @@
 
 Usage: python3 tools/carto/people.py <path to cartografo.html>
 Writes src/assets/person-<name>.png: 140 x 140 px (two map squares), seen from above, facing up, body centred at
-(71, 72); the mage's staff gem is at (41.4, 41.4) (render.ts tints it).
+(71, 72); the mage's staff gem is at (41.4, 41.4) for a human (render.ts tints it; other races hold it elsewhere, see GEM in render.ts).
 
 How: the Cartographer draws its people with code, so we place them on an empty map and render it twice with the
 app itself, once on its usual dark background and once on a white one (a patched copy of the app). Comparing the
@@ -18,7 +18,9 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 PEOPLE = [('tobin', 'npcCaptainTop', {'col': 'blue'}), ('maren', 'npcElderWomanTop', {'col': 'blue'}), ('ysolde', 'npcTavernMaidTop', {'col': 'red'}),
           ('pell', 'npcFarmerTop', {}), ('harl', 'npcGuardTop', {'col': 'red'}), ('bram', 'npcBoyTop', {'col': 'ochre'})]
 ROBES = {'purple': '#6b4aa8', 'blue': '#3d6fb0', 'red': '#a83a3a', 'green': '#3d7a4a', 'teal': '#2f8a8a', 'black': '#2e2836', 'white': '#d8d2c4', 'gold': '#b48a3e'}
-PEOPLE += [('mage-' + k, 'npcWizardTop', {'col': v}) for k, v in ROBES.items()]
+# The player's mage: one sprite per robe colour for each race you can play (human keeps the plain names).
+RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc']
+PEOPLE += [('mage-' + (k if r == 'human' else f'{r}-{k}'), 'npcWizardTop', {'col': v, **({} if r == 'human' else {'race': r}), **({'skin': 'green'} if r == 'orc' else {})}) for r in RACES for k, v in ROBES.items()]
 DARK, WHITE = np.array([35, 34, 42.]), np.array([255, 255, 255.])  # the app's empty-map colour, and our replacement
 P = 70  # pixels per square in the app's image export for a small map
 

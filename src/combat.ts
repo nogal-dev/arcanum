@@ -1,6 +1,6 @@
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
 import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def } from './data/magic';
-import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf, infTier, selfCombo } from './state';
+import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf, infTier, selfCombo, raceFx } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
 import { SEALS } from './data/world';
@@ -257,7 +257,7 @@ function learnByFacing(id: El | Form, amount: number): void {
 /** Enemy magic stopped by your shield. A block in the shield's first 0.2 seconds is a perfect block. */
 export function blocked(el: El, form: Form | null): void {
   const s = W.shield, perfect = s.age <= .2;
-  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn'));
+  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn') + raceFx('dodgeLearn'));
   learnByFacing(el, k); if (form) learnByFacing(form, k);
   W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex') + (M('shield', 'Absorb') ? 3 : 0));
   if (M('shield', 'Retort')) W.retort = true;
@@ -280,12 +280,13 @@ export function hitPlayer(dmg: number, el: El, form: Form | null, from: { x: num
   if (done <= 0) return;
   applyStatus(P, el, done, null, false, from.x, from.y);
   // Facing magic teaches it, even magic you cannot cast yet.
-  learnByFacing(el, 1.5); if (form) learnByFacing(form, 1.5);
+  const k = 1.5 * (1 + raceFx('hitLearn'));
+  learnByFacing(el, k); if (form) learnByFacing(form, k);
 }
 /** Called when an enemy spell narrowly misses: dodging teaches more than being hit. */
 /** perfect: you dashed through magic that would have hit you, which teaches 50% more than an ordinary dodge. */
 export function dodged(el: El, form: Form | null, perfect = false): void {
-  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn'));
+  const k = 3 * (perfect ? 1.5 : 1) * (1 + charStat('dodgeLearn') + raceFx('dodgeLearn'));
   W.P.mana = Math.min(W.P.maxMana, W.P.mana + charStat('reflex'));
   learnByFacing(el, k); if (form) learnByFacing(form, k);
   txt(W.P.x, W.P.y - 22, perfect ? 'Perfect dodge' : 'Dodged', perfect ? '#ffd76a' : '#cfe', perfect);
