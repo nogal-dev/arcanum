@@ -1,0 +1,363 @@
+class_name Troubles
+## Troubles in the world, solved with magic (troubles.ts; the tables are in data/troubles_data.gd). While one is
+## active it has a stand-in creature in Run.E, so every spell form reaches it the way it reaches creatures; hit_enemy
+## hands those hits to hit() instead. Its state lives in Run.trouble (a dictionary, empty when there is none).
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+static func cap(s: String) -> String: return s.left(1).to_upper() + s.substr(1) if s != "" else s
+static func el_name(e: String) -> String: return T(MagicData.ELEMENTS[e].name)
+static func form_name(f: String) -> String: return T(MagicData.FORMS[f].name)
+
+## Troubles whose person has already remarked on it during this visit.
+static var said := {}
+
+
+static func kind_of(d: Dictionary) -> Dictionary: return TroubleData.KINDS[d.kind]
+
+
+static func def(id: String) -> Dictionary:
+	for d in TroubleData.TROUBLES:
+		if d.id == id: return d
+	return {}
+
+
+## A trouble waits until you know a couple of elements, one of which can actually help.
+static func can_help(d: Dictionary) -> bool:
+	var known := MagicData.ELS.filter(func(e): return Rules.unlocked(e))
+	return known.size() >= TroubleData.MIN_ELEMENTS and known.any(func(e): return TroubleData.GOOD_FITS.has(kind_of(d).fit[e]))
+
+
+static func who_of(d: Dictionary) -> Dictionary:
+	for n in WorldData.ZONES[d.zone].get("npcs", []):
+		if n.id == d.who: return n
+	return {}
+
+
+static func who_name(d: Dictionary) -> String:
+	var n := who_of(d)
+	return T(n.name) if n else T("Someone")
+
+
+static func state(id: String) -> Variant: return Save.d.get("troubles", {}).get(id)
+
+
+## A lost one shows its ruins for a while, until it can happen again.
+static func ruined(d: Dictionary) -> bool:
+	var st = state(d.id)
+	return st != null and st.state == "lost" and Save.d.played - st.at < d.again
+
+
+static func pick(a: Array) -> String: return T(a[floori(Run.rand() * a.size()) % a.size()])
+
+
+## The person in trouble says something (a speech bubble over them).
+static func say(t: Dictionary, text: String) -> void:
+	Run.bubble = {"who": t.def.who, "text": text, "t": 3.0}
+	t.say_t = 3.2
+
+
+## Every frame: start a trouble when you come near one that is waiting, and run the active one.
+static func update(dt: float) -> void:
+	if not Run.bubble.is_empty():
+		Run.bubble.t -= dt
+		if Run.bubble.t <= 0: Run.bubble = {}
+	if not Run.card.is_empty():
+		Run.card.t += dt
+		if Run.card.t > Run.card.life: Run.card = {}
+	if not Run.snap_after.is_empty():
+		Run.snap_after.t -= dt
+		if Run.snap_after.t <= 0 and not Run.snap_busy and Run.snap_req.is_empty(): _snap_aftermath()
+	var P := Run.P
+	var t: Dictionary = Run.trouble
+	if t.is_empty():
+		# People remember: walk past them while the aftermath is still there (or if you burned their home) and they say so.
+		for d in TroubleData.TROUBLES:
+			var st = state(d.id)
+			if d.zone != Save.d.zone or st == null or said.has(d.id): continue
+			var who := who_of(d)
+			if who.is_empty() or P.position.distance_to(Vector2(who.x, who.y)) > 260: continue
+			var recent: bool = Save.d.played - st.at < TroubleData.AFTERMATH
+			if st.get("razed", false): Run.bubble = {"who": d.who, "text": pick(d.memory.razed), "t": 4.0}
+			elif recent: Run.bubble = {"who": d.who, "text": T(d.memory.soon.get(st.el, d.memory.later.saved)) if st.state == "done" else T(d.memory.soon.lost), "t": 5.0}
+			else: continue
+			said[d.id] = true
+		for d in TroubleData.TROUBLES:
+			if d.zone != Save.d.zone: continue
+			var st = state(d.id)
+			if (st != null and st.state == "done") or ruined(d) or not can_help(d): continue
+			if P.position.distance_to(Vector2(d.x, d.y)) > 900: continue
+			_begin(d)
+			break
+		return
+	if t.after >= 0:
+		t.after += dt
+		if t.after > 4: Run.trouble = {}
+		return
+	var k := kind_of(t.def)
+	t.age += dt
+	t.v = minf(100, t.v + k.grow * dt)
+	t.peak = maxf(t.peak, t.v)
+	if t.v >= 100: t.full_t += dt
+	if t.v >= 100:
+		t.down += dt
+		if t.down >= k.grace:
+			_lose(t)
+			return
+	else: t.down = maxf(0, t.down - dt * 2)
+	# The person reacts to what you are doing: cheering you on, urging you to hurry, or begging you to stop.
+	t.recent *= exp(-dt / 1.2)
+	t.say_t -= dt
+	var mood := "worse" if t.recent < -1.5 else "help" if t.recent > 1.5 else "danger" if t.v >= 100 else ""
+	# speak every few seconds, or at once when what you are doing changes from helping to hurting (or back)
+	if mood != "" and (t.say_t <= 0 or (mood != t.mood and t.say_t < 2.6)):
+		var fit = k.fit[t.last_el] if t.last_el != "" else null
+		if mood == "worse":
+			t.bad += 1
+			say(t, pick(k.say.angry if t.bad >= 3 else k.say.worse))
+		elif mood == "help": say(t, pick(k.say.slow if fit == "works" else k.say.help))
+		else: say(t, pick(k.say.danger))
+		t.mood = mood
+	# a picture for your book, taken once it is well alight
+	if t.snap == "" and t.age > 2 and not Run.snap_busy and Run.snap_req.is_empty():
+		Run.snap_req = {"area": t.def.area, "with_you": false, "fn": func(s: String):
+			if not Run.trouble.is_empty() and s != "": Run.trouble.snap = s}
+
+
+static func _begin(d: Dictionary) -> void:
+	var k := kind_of(d)
+	var e := Enemy.new()
+	e.team = "enemy"
+	e.position = Vector2(d.x, d.y)
+	e.r = d.r
+	e.hp = 1e9
+	e.max = 1e9
+	e.sp = 0
+	e.def = {"id": "trouble", "name": d.name, "c": "#000", "r": d.r, "sp": 0, "hp": 1e9, "dmg": 0, "xp": 0, "attacks": []}
+	e.lvl = 0
+	e.cd = 1e9
+	e.aggro = true
+	e.hx = d.x
+	e.hy = d.y
+	e.ename = d.name
+	e.trouble = d.id
+	e.visible = false
+	Run.P.get_parent().add_creature(e)
+	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
+		"last_el": "", "bad": 0, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0}
+	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
+	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
+
+
+## A spell reached the trouble.
+static func hit(e: Enemy, dmg: float, el: String, form) -> void:
+	var t: Dictionary = Run.trouble
+	if t.is_empty() or t.ent != e or t.after >= 0: return
+	var k := kind_of(t.def)
+	var dv: float = k.react[el] * dmg / 25
+	t.v = clampf(t.v + dv, 0, 100)
+	t.did[el] = t.did.get(el, 0.0) - dv
+	if form != null and dv < 0: t.forms[form] = t.forms.get(form, 0.0) - dv
+	# switching from hurting to helping (or back) counts from the switch, so the reaction is immediate
+	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
+	t.recent -= dv
+	t.last_el = el
+	var a: Array = t.def.area
+	Run.ring(t.def.x + (Run.rand() - .5) * a[2] * .6, t.def.y + (Run.rand() - .5) * a[3] * .6, 26, MagicData.ELEMENTS[el].c if dv < 0 else "#ff7a3d", .3)
+	if not t.touched.has(el):
+		# The first time each element touches it, say what it does: that is how the player learns the world.
+		t.touched.append(el)
+		Run.txt(t.def.x, a[1] - 96, T(k.line[el]), MagicData.ELEMENTS[el].c if dv < 0 else "#ff9a7a", true)
+		var note := "%s:%s" % [k.id, el]
+		# Finding out what an element does to it teaches a little, once, even when it makes things worse.
+		if not Save.d.notes.has(note):
+			var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
+			Save.d.notes.append(note)
+			Rules.gain(el, n, false)
+			t.found.append({"el": el, "n": n})
+			Save.save()
+	if t.v <= 0: _solve(t)
+
+
+static func _found_rows(t: Dictionary) -> Array:
+	return t.found.map(func(f): return [T("Found out: {line}").format({"line": T(kind_of(t.def).line[f.el])}), "+%d %s" % [f.n, el_name(f.el)], MagicData.ELEMENTS[f.el].c])
+
+
+static func _worst(t: Dictionary) -> String:
+	var w := ""
+	for el in t.did:
+		if t.did[el] < 0 and (w == "" or t.did[el] < t.did[w]): w = el
+	return w
+
+
+static func _solve(t: Dictionary) -> void:
+	var k := kind_of(t.def)
+	# The element that did most of the work decides the fit.
+	var best := "water"
+	var top := 0.0
+	for el in t.did:
+		if t.did[el] > top:
+			top = t.did[el]
+			best = el
+	var fit: String = k.fit[best] if TroubleData.GOOD_FITS.has(k.fit[best]) else "works"
+	var key := "%s:%s" % [k.id, best]
+	var first: bool = not Save.d.solved.has(key)
+	var base: int = TroubleData.BASE.mastery
+	var bonus := roundi(base * TroubleData.FIT_BONUS[fit])
+	var first_b := base if first else 0
+	var form_b := roundi(base / 2.0)
+	var xp: int = TroubleData.BASE.xp
+	var xp_b := roundi(xp * TroubleData.FIT_BONUS[fit])
+	Rules.gain(best, base + bonus + first_b, false)
+	var form := ""
+	var ftop := 0.0
+	for f in t.forms:
+		if t.forms[f] > ftop:
+			ftop = t.forms[f]
+			form = f
+	if form != "": Rules.gain(form, form_b, false)
+	Rules.gain_char_xp(xp + xp_b)
+	if first: Save.d.solved.append(key)
+	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
+	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar}
+	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
+	# The breakdown, one part per line, so the player sees what a better fit earned.
+	var c: String = MagicData.ELEMENTS[best].c
+	var en := el_name(best)
+	var fitn := T(TroubleData.FIT_NAME[fit])
+	var rows := [[T("Saved {name}").format({"name": T(t.def.name)}), T("+{n} {el} mastery").format({"n": base, "el": en}), c],
+		[T("{fit} fit ({el})").format({"fit": fitn, "el": en}), T("+0 · a better fit earns more") if fit == "works" else "+%d" % bonus, "#a29dc8" if fit == "works" else "#ffd76a"]]
+	if first: rows.append([T("First time with {el}").format({"el": en}), "+%d" % first_b, "#ffd76a"])
+	if form != "": rows.append([T("Form: {form}").format({"form": form_name(form)}), T("+{n} {form} mastery").format({"n": form_b, "form": form_name(form)}), "#b9a8ff"])
+	rows.append_array(_found_rows(t))
+	rows.append([T("Experience"), "+%d" % xp + (", " + T("{fit} fit +{n}").format({"fit": fitn.to_lower(), "n": xp_b}) if xp_b else ""), "#dcd6ff"])
+	# the sum, per element and form, so the book can close the ledger with a total
+	var tot := {en: base + bonus + first_b}
+	if form != "": tot[form_name(form)] = tot.get(form_name(form), 0) + form_b
+	for f in t.found: tot[el_name(f.el)] = tot.get(el_name(f.el), 0) + f.n
+	var parts := []
+	for n in tot: parts.append("+%d %s" % [tot[n], n])
+	parts.append(T("+{n} experience").format({"n": xp + xp_b}))
+	var total := [T("Total"), " · ".join(parts), "#ffd76a"]
+	# The first time a scripted trouble ends, it is written into your book (which opens on it); later endings get a card.
+	var kd := kind_of(t.def)
+	var worst := _worst(t)
+	if deed_of(t.def.id).is_empty():
+		var how := T("A perfect fit.") if fit == "perfect" else T("A good fit.") if fit == "good" else T("It worked, though slowly.")
+		var after := cap(T("You {did}.").format({"did": T(kd.did[best][0])})) + " " + how
+		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(kd.did[worst][0])}))
+		var rows2 := rows.duplicate()
+		rows2.append(total)
+		_record(t, "saved", after, cap(T("You {helped} by {doing}.").format({"helped": T(t.def.helped), "doing": T(kd.did[best][1])})), rows2)
+	else:
+		Run.card = {"title": cap(T("{name} saved!").format({"name": T(t.def.name)})), "sub": "%s: %s" % [who_name(t.def), T(t.def.thanks)], "rows": rows, "c": c, "good": true, "big": false, "t": 0.0, "life": 5.0}
+	for rl in [[60, .5], [120, .8], [200, 1.1]]:
+		Run.ring(t.def.x, t.def.y, rl[0], "#ffd76a", rl[1])
+		Run.ring(t.def.x, t.def.y, rl[0] * .7, c, rl[1] * .8)
+	say(t, T(t.def.thanks))
+	_end(t)
+	t.after = 0.0
+	Save.save()
+
+
+static func _lose(t: Dictionary) -> void:
+	# Groundwork for karma, later: a trouble you made worse on purpose (more harm than help) counts as razed, not just lost.
+	var harm := 0.0
+	var help := 0.0
+	for el in t.did:
+		if t.did[el] < 0: harm -= t.did[el]
+		else: help += t.did[el]
+	var razed := harm > 20 and harm > help
+	if razed: Save.d.razed = int(Save.d.get("razed", 0)) + 1
+	var worst := _worst(t)
+	var kd := kind_of(t.def)
+	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst}
+	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
+	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
+	rows.append_array(_found_rows(t))
+	var name := T(t.def.name)
+	if deed_of(t.def.id).is_empty():
+		var after: String
+		var line: String
+		if razed:
+			after = cap(T("You {did} until nothing was left.").format({"did": T(kd.did[worst][0])}))
+			line = cap(T("You burned {name} to the ground, {doing}.").format({"name": name, "doing": T(kd.did[worst][1])}))
+		else:
+			after = T("The fire took it before you could put it out.") + (" " + cap(T("You {did}.").format({"did": T(kd.did[worst][0])})) if worst != "" else "")
+			line = cap(T("{name} burned down while you were there.").format({"name": name}))
+		_record(t, "razed" if razed else "lost", after, line, rows)
+	else:
+		Run.card = {"title": cap(T("{name} burned to the ground").format({"name": name}) if razed else T("{name} burned down").format({"name": name})),
+			"sub": "%s: %s" % [who_name(t.def), T(t.def.lost)], "rows": rows, "c": "#c07060", "good": false, "big": true, "t": 0.0, "life": 7.0}
+	Run.bubble = {"who": t.def.who, "text": T(t.def.lost), "t": 4.0}
+	_end(t)
+	Run.trouble = {}
+	Save.save()
+
+
+static func deed_of(id: String) -> Dictionary:
+	for d in Save.d.deeds:
+		if d.trouble == id: return d
+	return {}
+
+
+## Write the deed into your book, and open the book on it a moment later (after the celebration).
+static func _record(t: Dictionary, outcome: String, after: String, line: String, rows: Array) -> void:
+	var d := {"id": "%s-%d" % [t.def.id, roundi(Save.d.played)], "trouble": t.def.id, "name": cap(T(t.def.name)), "outcome": outcome, "line": line,
+		"before": T(t.def.before), "after": after, "rows": rows, "snap": t.snap, "snap2": "", "at": Save.d.played}
+	Save.d.deeds.append(d)
+	# a second picture once the aftermath has settled, then the book opens on the deed
+	Run.snap_after = {"id": d.id, "trouble": t.def.id, "t": 2.2 if outcome == "saved" else .9, "tries": 0}
+	Run.open_deed = {"id": d.id, "t": 2.9 if outcome == "saved" else 1.7}
+
+
+static func _snap_aftermath() -> void:
+	var A: Dictionary = Run.snap_after
+	var d := def(A.trouble)
+	var deed := {}
+	for x in Save.d.deeds:
+		if x.id == A.id: deed = x
+	if d.is_empty() or deed.is_empty():
+		Run.snap_after = {}
+		return
+	Run.snap_req = {"area": d.area, "with_you": true, "fn": func(s: String):
+		A.tries += 1
+		if s != "" or A.tries > 60:
+			if s != "": deed.snap2 = s
+			Run.snap_after = {}}
+
+
+static func _end(t: Dictionary) -> void:
+	var e: Enemy = t.ent
+	Run.E.erase(e)
+	if is_instance_valid(e): e.queue_free()
+
+
+## Leaving the place: the trouble waits for you to come back (no one is punished for not noticing it).
+static func leave() -> void:
+	Run.trouble = {}
+	Run.bubble = {}
+	said.clear()
+
+
+## Talking to someone a trouble touched: they remember what you did (or refuse to talk to you). Empty when nothing to say.
+static func talk(npc: String) -> Dictionary:
+	for d in TroubleData.TROUBLES:
+		var st = state(d.id)
+		if d.who != npc or st == null: continue
+		if st.get("razed", false): return {"text": pick(d.memory.razed), "refuse": true}
+		var recent: bool = Save.d.played - st.at < TroubleData.AFTERMATH
+		if st.state == "lost": return {"text": T(d.memory.soon.lost if recent else d.memory.later.lost), "refuse": false}
+		if recent: return {"text": T(d.memory.soon.get(st.el, d.memory.later.saved)), "refuse": false}
+		# long after: half the time they bring it up, with a memory of the element you used
+		if Run.rand() < .5: return {"text": (T(d.memory.later.saved) + " " + (T(d.memory.later.by[st.el]) if d.memory.later.by.has(st.el) else "")).strip_edges(), "refuse": false}
+	return {}
+
+
+## How much of a trouble's aftermath is still there: 1 at first, fading over the last third, 0 once cleared.
+static func aftermath_left(id: String) -> float:
+	var st = state(id)
+	if st == null: return 0.0
+	var age: float = Save.d.played - st.at
+	if age >= TroubleData.AFTERMATH: return 0.0
+	return minf(1, (TroubleData.AFTERMATH - age) / (TroubleData.AFTERMATH / 3.0))

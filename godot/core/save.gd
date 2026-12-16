@@ -31,6 +31,7 @@ func fresh() -> Dictionary:
 		"slots": [{"el": null, "form": "ball"}, {"el": null, "form": null}, {"el": null, "form": null}, {"el": null, "form": null}],
 		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
+		"troubles": {}, "notes": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
 	}
 
 

@@ -2,7 +2,6 @@ class_name Quests
 ## Quests and what people say (quests.ts in the browser): kills counted toward quests, rewards handed in to their
 ## giver, Warden Tobin's quests, Old Maren's lessons, and the villagers' lines. A dialogue is a dictionary:
 ## {name, role, c, text, options: [{label, fn}]}; the dialogue window (ui/dialog.gd) shows it.
-## (What people remember of the troubles you dealt with comes with the troubles, v0.54.)
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
@@ -104,6 +103,11 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 					close.call()},
 				{"label": T("Not now"), "fn": close}])
 		return _say(n, T("You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care."), [{"label": T("Farewell"), "fn": close}])
+	# People remember the troubles you dealt with: thanks, a memory of how, or a door slammed in your face.
+	var mem := Troubles.talk(npc_id)
+	if not mem.is_empty():
+		var nm := T("{name}, shouting from the door").format({"name": T(n.name)}) if mem.refuse else "%s, %s" % [T(n.name), T(n.role).to_lower()]
+		return _say(n, mem.text, [{"label": T("Leave") if mem.refuse else T("Farewell"), "fn": close}], nm)
 	if WorldData.VILLAGER_LINES.has(npc_id):
 		var lines: Array = WorldData.VILLAGER_LINES[npc_id]
 		return _say(n, T(lines[floori(Run.rand() * lines.size()) % lines.size()]), [{"label": T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])

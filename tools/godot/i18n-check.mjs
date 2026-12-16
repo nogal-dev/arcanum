@@ -74,6 +74,13 @@ for (const m of sb.matchAll(/"name": "([^"]+)"/g)) used.set(m[1], 'book SECS');
 for (const m of sb.matchAll(/\["\w+", "([^"]+)"\]/g)) used.set(m[1], 'book SECS tabs');
 const bp = fs.readFileSync('godot/ui/book_pages.gd', 'utf8');
 for (const m of bp.match(/const KEYS := \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)) used.set(m[1], 'book_pages KEYS');
+// troubles: every text of a kind (bar, lines, what people say, what each element did) and of a place
+const td = fs.readFileSync('godot/data/troubles_data.gd', 'utf8');
+const deep = (v, src) => { if (typeof v === 'string') { if (/[A-Za-z]{2}/.test(v) && !/^#|^[a-z]+$/.test(v)) used.set(v, src); } else if (Array.isArray(v)) v.forEach(x => deep(x, src)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['id', 'kind', 'zone', 'who', 'fit', 'react'].includes(k)) deep(x, src); };
+deep(JSON.parse(td.match(/const KINDS := (\{.*\})\n/)[1]), 'troubles_data KINDS');
+const ti = td.indexOf('const TROUBLES := [');
+for (const line of td.slice(ti, td.indexOf('\n]', ti)).split('\n').slice(1)) if (line.trim()) deep(JSON.parse(line.trim().replace(/,$/, '')), 'troubles_data TROUBLES');
+for (const m of block(td, 'FIT_NAME').matchAll(/: "([^"]+)"/g)) used.set(m[1], 'troubles_data FIT_NAME');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

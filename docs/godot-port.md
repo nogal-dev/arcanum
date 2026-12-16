@@ -191,6 +191,10 @@ Done (16 December), in one step. `ui/menus.gd` (title, slots, options, new mage)
 - Pell's fire with every element's reaction, speech bubbles, the reward card, losing.
 - Deeds with both pictures, the Deeds tab, aftermaths, memories, the razed outcome.
 
+Done (16 December). `world/troubles.gd` (starting, reactions, speech, solving, losing, razing, deeds, memories, aftermath timing), `world/trouble_layer.gd` (fire, smoke, steam, ruins, each element's aftermath, the bar, speech bubbles) and the card in `ui/hud.gd`. The deed pictures are taken by the world (`GameWorld._snap`): one frame is drawn without the interface, world text or bubbles, then the area is cut from the screen and kept in the save as a small JPEG in base64, as the browser kept a data URL; the book shows them as old photographs (a sepia shader, redder for a deed that went wrong). Checked by `godot/tests/troubles.gd` from four test saves (fire, fire-lost, fire-done): put out with water balls thrown at the walls, the deed with both pictures and the book opening on it, burned down with fire (razed, ruins, Pell shouting from the door), burning again after a loss and the card, the aftermath of every element and Pell's memory. Changes from the plan:
+- A helper named `hash` in `world/effects.gd` (since v0.50) and in the new trouble layer was shadowed by Godot's own `hash()`, so every effect that scattered things with it drew them far off screen (parts of the ground zones' look). Renamed `hh`; the logic was never affected.
+- The card cannot be clicked away yet (in the browser it could); it fades by itself after 5 to 7 seconds.
+
 **v0.55 — Parity sign-off.**
 - The owner plays the Godot version through.
 - Fix what's left of the open issues in `CLAUDE.md` that still apply.

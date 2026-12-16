@@ -1168,3 +1168,118 @@ Left click · 1,Left click · 1,Clic izquierdo · 1
 Right click · 2,Right click · 2,Clic derecho · 2
 Key 3,Key 3,Tecla 3
 Key 4,Key 4,Tecla 4
+Read the full page,Read the full page,Leer la página completa
+Saved,Saved,Salvada
+Razed,Razed,Arrasada
+A deed · {how},A deed · {how},Una hazaña · {how}
+What you did,What you did,Lo que hiciste
+What it earned you,What it earned you,Lo que te reportó
+What you took from it,What you took from it,Lo que aprendiste de ello
+Total,Total,Total
+"Written in your book. You can read it again in the journal, under Deeds.","Written in your book. You can read it again in the journal, under Deeds.","Escrita en tu libro. Puedes volver a leerla en el diario, en Hazañas."
+All deeds,All deeds,Todas las hazañas
+"{name}, shouting from the door","{name}, shouting from the door","{name}, gritando desde la puerta"
+Leave,Leave,Irse
+Someone,Someone,Alguien
+Found out: {line},Found out: {line},Te enteraste: {line}
+Saved {name},Saved {name},Salvaste {name}
++{n} {el} mastery,+{n} {el} mastery,+{n} de maestría de {el}
+{fit} fit ({el}),{fit} fit ({el}),Encaje: {fit} ({el})
++0 · a better fit earns more,+0 · a better fit earns more,+0 · un mejor encaje da más
+First time with {el},First time with {el},Primera vez con {el}
+Form: {form},Form: {form},Forma: {form}
++{n} {form} mastery,+{n} {form} mastery,+{n} de maestría de {form}
+Experience,Experience,Experiencia
+{fit} fit +{n},{fit} fit +{n},encaje {fit} +{n}
++{n} experience,+{n} experience,+{n} de experiencia
+A perfect fit.,A perfect fit.,Un encaje perfecto.
+A good fit.,A good fit.,Un buen encaje.
+"It worked, though slowly.","It worked, though slowly.","Funcionó, aunque despacio."
+You {did}.,You {did}.,{did}.
+"Before that, you {did}.","Before that, you {did}.","Antes de eso, {did}."
+You {helped} by {doing}.,You {helped} by {doing}.,{helped} {doing}.
+{name} saved!,{name} saved!,¡Salvaste {name}!
+Saving it,Saving it,Salvándola
+nothing: it was lost,nothing: it was lost,nada: se perdió
+Bad choice: {el},Bad choice: {el},Mala elección: {el}
+You {did} until nothing was left.,You {did} until nothing was left.,{did} hasta que no quedó nada.
+"You burned {name} to the ground, {doing}.","You burned {name} to the ground, {doing}.","Arrasaste {name} hasta los cimientos, {doing}."
+The fire took it before you could put it out.,The fire took it before you could put it out.,El fuego se la llevó antes de que pudieras apagarlo.
+{name} burned down while you were there.,{name} burned down while you were there.,{name} ardió hasta los cimientos mientras estabas allí.
+{name} burned to the ground,{name} burned to the ground,"{name}, reducida a cenizas"
+{name} burned down,{name} burned down,"{name}, quemada"
+{name} is burning down! {n}s,{name} is burning down! {n}s,¡Se quema {name}! {n} s
+A building on fire,A building on fire,Un edificio en llamas
+Water douses the flames.,Water douses the flames.,El agua apaga las llamas.
+Sand smothers the fire.,Sand smothers the fire.,La arena sofoca el fuego.
+Frost chokes the flames.,Frost chokes the flames.,La escarcha ahoga las llamas.
+"Steam dampens it, a little.","Steam dampens it, a little.","El vapor lo amortigua, un poco."
+Earth buries the embers.,Earth buries the embers.,La tierra entierra las brasas.
+Fire only feeds it!,Fire only feeds it!,¡El fuego solo lo alimenta!
+The wind fans the flames!,The wind fans the flames!,¡El viento aviva las llamas!
+Plants give it more to burn!,Plants give it more to burn!,¡Las plantas le dan más que quemar!
+Lightning sparks it higher!,Lightning sparks it higher!,¡El relámpago lo prende más alto!
+Steel clangs off. Nothing changes.,Steel clangs off. Nothing changes.,El acero rebota con estruendo. No cambia nada.
+"Yes, that's it! Keep going!","Yes, that's it! Keep going!","¡Sí, eso es! ¡Sigue!"
+"It's working, don't stop!","It's working, don't stop!","¡Funciona, no pares!"
+You're doing great!,You're doing great!,¡Lo estás haciendo genial!
+"More, more! It's dying down!","More, more! It's dying down!","¡Más, más! ¡Se está apagando!"
+"It's helping... but faster, please!","It's helping... but faster, please!","Ayuda... ¡pero más rápido, por favor!"
+A little better... keep at it!,A little better... keep at it!,Un poco mejor... ¡sigue así!
+Slowly... it's slowly going out!,Slowly... it's slowly going out!,Poco a poco... ¡se va apagando!
+Stop! You're making it worse!,Stop! You're making it worse!,¡Para! ¡Lo estás empeorando!
+"No, no, not that!","No, no, not that!","¡No, no, eso no!"
+That's feeding the fire!,That's feeding the fire!,¡Eso alimenta el fuego!
+What are you doing?! STOP!,What are you doing?! STOP!,¡¿Qué haces?! ¡PARA!
+You're burning my home down!,You're burning my home down!,¡Me estás quemando la casa!
+Are you trying to burn it all?!,Are you trying to burn it all?!,¿¡Es que quieres quemarlo todo!?
+It's going to come down!,It's going to come down!,¡Se va a venir abajo!
+Hurry! The roof's going!,Hurry! The roof's going!,¡Rápido! ¡Se hunde el tejado!
+"Please, it's nearly gone!","Please, it's nearly gone!","¡Por favor, ya casi no queda nada!"
+doused the flames with water,doused the flames with water,apagaste las llamas con agua
+dousing the flames with water,dousing the flames with water,apagando las llamas con agua
+smothered the fire under sand,smothered the fire under sand,sofocaste el fuego bajo la arena
+smothering the fire under sand,smothering the fire under sand,sofocando el fuego bajo la arena
+choked the flames with frost,choked the flames with frost,ahogaste las llamas con escarcha
+choking the flames with frost,choking the flames with frost,ahogando las llamas con escarcha
+damped the fire down with steam,damped the fire down with steam,amortiguaste el fuego con vapor
+damping the fire down with steam,damping the fire down with steam,amortiguando el fuego con vapor
+buried the embers under earth,buried the embers under earth,enterraste las brasas bajo la tierra
+burying the embers under earth,burying the embers under earth,enterrando las brasas bajo la tierra
+fed it more fire,fed it more fire,le diste más fuego
+feeding it more fire,feeding it more fire,dándole más fuego
+fanned the flames with wind,fanned the flames with wind,avivaste las llamas con viento
+fanning the flames with wind,fanning the flames with wind,avivando las llamas con viento
+gave it more to burn,gave it more to burn,le diste más que quemar
+giving it more to burn,giving it more to burn,dándole más que quemar
+sparked it higher with lightning,sparked it higher with lightning,lo prendiste más alto con un relámpago
+sparking it higher with lightning,sparking it higher with lightning,prendiéndolo más alto con un relámpago
+threw steel at it,threw steel at it,le lanzaste acero
+throwing steel at it,throwing steel at it,lanzándole acero
+Pell's farmhouse,Pell's farmhouse,la granja de Pell
+Fire! The farmhouse is burning! Somebody help!,Fire! The farmhouse is burning! Somebody help!,¡Fuego! ¡La granja se quema! ¡Que alguien me ayude!
+"You saved my home, mage. I won't forget it.","You saved my home, mage. I won't forget it.","Salvaste mi casa, mago. No lo olvidaré."
+"It's gone... We'll build it again, somehow.","It's gone... We'll build it again, somehow.","Ya no queda nada... La volveremos a levantar, como sea."
+"You found Pell's farmhouse in flames, and Pell in the yard shouting for help.","You found Pell's farmhouse in flames, and Pell in the yard shouting for help.","Encontraste la granja de Pell en llamas, y a Pell en el patio pidiendo auxilio a gritos."
+helped Pell save his farmhouse,helped Pell save his farmhouse,ayudaste a Pell a salvar su granja
+"Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","¡Todo empapado, pero sigue en pie! Mejor mojada que hecha ceniza, ¡siempre! Gracias, mago."
+I'll be shovelling sand for a week... but my house is still here. Thank you.,I'll be shovelling sand for a week... but my house is still here. Thank you.,Estaré una semana palando arena... pero mi casa sigue aquí. Gracias.
+"Ice on my roof, and the fire gone! Strange magic, but it saved us.","Ice on my roof, and the fire gone! Strange magic, but it saved us.","¡Hielo en el tejado y el fuego apagado! Magia rara, pero nos salvó."
+"The whole place smells of wet smoke and hangs in a fog. Still, it stands. Thank you.","The whole place smells of wet smoke and hangs in a fog. Still, it stands. Thank you.","Todo huele a humo mojado y está envuelto en niebla. Aun así, sigue en pie. Gracias."
+"Mud everywhere, and half the roof is dirt now. But it's still a roof. Thank you.","Mud everywhere, and half the roof is dirt now. But it's still a roof. Thank you.",Barro por todas partes y medio tejado es tierra ahora. Pero sigue siendo un tejado. Gracias.
+"There's nothing left... We'll start again. You tried, mage.","There's nothing left... We'll start again. You tried, mage.","No queda nada... Empezaremos de nuevo. Lo intentaste, mago."
+Thank you again for saving my house that day.,Thank you again for saving my house that day.,Gracias otra vez por salvar mi casa aquel día.
+I still remember how you doused the flames with your water. Like a summer storm out of nowhere.,I still remember how you doused the flames with your water. Like a summer storm out of nowhere.,Aún me acuerdo de cómo apagaste las llamas con tu agua. Como una tormenta de verano de la nada.
+I still find sand in my boots now and then. Worth every grain.,I still find sand in my boots now and then. Worth every grain.,Todavía me encuentro arena en las botas de vez en cuando. Cada grano valió la pena.
+My neighbours still talk about the day my roof froze over.,My neighbours still talk about the day my roof froze over.,Mis vecinos aún hablan del día en que se me congeló el tejado.
+That cloud of steam! For a moment I thought the whole farm had turned to fog.,That cloud of steam! For a moment I thought the whole farm had turned to fog.,¡Aquella nube de vapor! Por un momento creí que toda la granja se había vuelto niebla.
+Half my garden ended up on the roof that day. I don't mind one bit.,Half my garden ended up on the roof that day. I don't mind one bit.,Media huerta acabó en el tejado aquel día. No me importa ni pizca.
+"The new house is smaller, but it's ours. Thank you for trying, that day.","The new house is smaller, but it's ours. Thank you for trying, that day.","La casa nueva es más pequeña, pero es nuestra. Gracias por intentarlo aquel día."
+Get away from my home! I know what you did!,Get away from my home! I know what you did!,¡Lárgate de mi casa! ¡Sé lo que hiciste!
+Don't you ever come here again! I'm calling the guards!,Don't you ever come here again! I'm calling the guards!,¡No vuelvas por aquí jamás! ¡Voy a llamar a los guardias!
+You! You burned my house down! Guards! GUARDS!,You! You burned my house down! Guards! GUARDS!,¡Tú! ¡Quemaste mi casa! ¡Guardias! ¡GUARDIAS!
+Perfect,Perfect,Perfecto
+Good,Good,Bueno
+Works,Works,Aceptable
+Makes it worse,Makes it worse,Lo empeora
+No effect,No effect,Sin efecto

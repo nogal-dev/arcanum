@@ -56,6 +56,16 @@ var tide := {"phase": 0.0, "high": false}
 var gust := {"t": 3.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
 ## The villager you are close enough to talk to ("" for none).
 var talk_to := ""
+## The trouble happening here (world/troubles.gd), someone's words in a bubble over them, the card that sums up a
+## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a
+## picture of the world asked for (taken by the world on the next frame, without the interface).
+var trouble := {}
+var bubble := {}
+var card := {}
+var snap_after := {}
+var open_deed := {}
+var snap_req := {}
+var snap_busy := false
 ## The raised shield: seconds left, total, age, facing, half-width of its arc, radius, element, mods, damage, who touched it.
 var shield := {}
 ## Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block.

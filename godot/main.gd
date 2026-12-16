@@ -44,6 +44,16 @@ func _ready() -> void:
 		test.start(self, args[i + 1] if i + 1 < args.size() else "")
 
 
+## A deed just written: the book opens on it a moment later, after the celebration.
+func _process(dt: float) -> void:
+	if Run.open_deed.is_empty() or Run.mode != "play": return
+	Run.open_deed.t -= dt
+	if Run.open_deed.t <= 0:
+		var id: String = Run.open_deed.id
+		Run.open_deed = {}
+		book.open_deed(id)
+
+
 func _on_play() -> void:
 	menus.hide()
 	Run.mode = "play"

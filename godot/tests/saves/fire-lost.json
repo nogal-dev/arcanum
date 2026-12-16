@@ -1,0 +1,11 @@
+{
+ "name": "Test Mage", "race": "human", "robe": "purple", "first": "water", "zone": "hub", "px": 640, "py": 1640,
+ "lvl": 3, "played": 1000,
+ "levels": {"water": 4, "fire": 3, "wind": 3, "ball": 4},
+ "slots": [{"el": "water", "form": "ball"}, {"el": "fire", "form": "ball"}, {"el": "wind", "form": "ball"}, {"el": null, "form": null}],
+ "notes": ["fire:wind"],
+ "troubles": {"farmfire": {"state": "lost", "at": 100, "razed": false, "by": "wind"}},
+ "deeds": [{"id": "farmfire-100", "trouble": "farmfire", "name": "Pell's farmhouse", "outcome": "lost", "line": "Pell's farmhouse burned down while you were there.",
+  "before": "You found Pell's farmhouse in flames, and Pell in the yard shouting for help.", "after": "The fire took it before you could put it out. You fanned the flames with wind.",
+  "rows": [["Saving it", "nothing: it was lost", "#a29dc8"]], "snap": "", "snap2": "", "at": 100}]
+}

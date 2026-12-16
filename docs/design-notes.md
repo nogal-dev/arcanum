@@ -154,6 +154,16 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 - Plant (earth and water) and lightning (wind and fire) have parents on opposite roads, so they can't sit between them. The plan is to put them beyond the ring and open them with both parent seals.
 - No order and no per-area ideas were agreed.
 
+### A map that you learn (idea, 16 December)
+
+The owner wants a map and a minimap at some point, and an idea for them that ties into the whole game: you start with nothing and come to master everything around you, the world included.
+
+- **What they don't want:** what Path of Exile and many RPGs do, hiding a zone's layout again every time you pass through. Once you know a place, the map knows it too, as in a classic RPG.
+- **What they want:** the map reveals itself gradually. The more time your mage spends in a zone, the more detail it gains. On a first pass you get the general shape. With more visits come the important people, then every trader, and later the relief and terrain. At first everything is a flat view from above.
+- **Why:** the map tells your mage's story: the zones you have been to, the places you spent the most time in.
+
+Status: wanted, for the future. The owner knows it is complex, so it is not designed or planned into a version yet. When it comes up, propose a design: what time in a zone counts, the stages of detail, how the minimap and the full map differ, and how it shows in the grimoire.
+
 ## 7. Look, interface and writing
 
 - **Visual rules:**

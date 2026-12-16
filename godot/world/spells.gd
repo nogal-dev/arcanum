@@ -773,7 +773,10 @@ static func update_spells(dt: float) -> void:
 			p.life = 0.0
 			if p.team == "enemy": p.hit.append(P)
 			Run.ring(p.x, p.y, 14, C(p.el), .2)
-			# (magic thrown at a trouble's walls still reaches it: with the troubles, v0.54)
+			# magic thrown at a trouble's walls still reaches it (a burning house is a building)
+			var tr = Run.trouble.get("ent")
+			if p.team == "player" and tr != null and not p.hit.has(tr) and Vector2(p.x - tr.x, p.y - tr.y).length() < tr.r + 60:
+				Combat.hit_enemy(tr, p.dmg, p.el, p.mods if p.get("mods") != null else Rules.mods_for(p.el, p.form), {"form": p.form})
 			continue
 		if p.scatter > 0:
 			p.scatter -= dt

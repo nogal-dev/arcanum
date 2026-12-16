@@ -9,7 +9,7 @@ enum Layer { GROUND, AIR, TEXT }
 var layer := Layer.GROUND
 
 
-static func hash(n: float) -> float:
+static func hh(n: float) -> float:
 	var v := sin(n * 12.9898) * 43758.5453
 	return v - floorf(v)
 
@@ -64,13 +64,13 @@ func _ground() -> void:
 			"cloud":
 				for i in 9:
 					var a := i * .7 + t_now * .8
-					var rr: float = z.r * (.25 + .5 * hash(i + 3))
+					var rr: float = z.r * (.25 + .5 * hh(i + 3))
 					draw_circle(at + Vector2(cos(a), sin(a)) * rr, z.r * .45, Color(216 / 255.0, 190 / 255.0, 128 / 255.0, .42 * fade))
 			"ice":
 				draw_circle(at, z.r, Color(200 / 255.0, 236 / 255.0, 1, .42 * fade))
 				_ring_line(at, z.r, Color(1, 1, 1, .8 * fade), 2)
 				for i in 6:
-					var a := hash(i + z.x) * TAU
+					var a := hh(i + z.x) * TAU
 					draw_line(at, at + Vector2(cos(a), sin(a)) * z.r * .9, Color(1, 1, 1, .8 * fade), 1.2, true)
 			"seed":
 				if not z.get("sprout", false):
@@ -78,8 +78,8 @@ func _ground() -> void:
 					_ring_line(at, maxf(1, z.r * (z.t / .7)), Color(c, fade), 2)
 				else:
 					for i in 9:
-						var a := i / 9.0 * TAU + hash(i + 9)
-						var L: float = z.r * (.6 + .4 * hash(i + 2))
+						var a := i / 9.0 * TAU + hh(i + 9)
+						var L: float = z.r * (.6 + .4 * hh(i + 2))
 						var mid := at + Vector2(cos(a + .5), sin(a + .5)) * L * .5
 						var end := at + Vector2(cos(a), sin(a)) * L
 						var pts := PackedVector2Array()
@@ -96,11 +96,11 @@ func _ground() -> void:
 					var p := at + d * f
 					if z.kind == "flame":
 						var fl := .7 + .3 * sin(t_now * 9 + i * 1.7)
-						var r := (9 + 6 * hash(i + 1)) * fl
+						var r := (9 + 6 * hh(i + 1)) * fl
 						draw_circle(p, r * 1.6, Color(1, 120 / 255.0, 40 / 255.0, .55 * fade))
 						draw_circle(p - Vector2(0, r * .3), r * .6, Color(1, 220 / 255.0, 120 / 255.0, .8 * fade))
 					elif z.kind == "steamwall":
-						var ph := fmod(t_now * .6 + hash(i), 1.0)
+						var ph := fmod(t_now * .6 + hh(i), 1.0)
 						draw_circle(p - Vector2(0, ph * 24), 12 + 10 * ph, Color(242 / 255.0, 214 / 255.0, 208 / 255.0, .4 * (1 - ph) * fade))
 					else:
 						var nrm := Vector2(-d.y, d.x) / L
@@ -110,13 +110,13 @@ func _ground() -> void:
 			"dust":
 				for i in 6:
 					var a := i * 1.05 + t_now * 1.2
-					var rr: float = z.r * (.2 + .4 * hash(i + 3))
+					var rr: float = z.r * (.2 + .4 * hh(i + 3))
 					draw_circle(at + Vector2(cos(a), sin(a)) * rr, z.r * (.35 + .25 * z.t / z.life), Color(220 / 255.0, 198 / 255.0, 140 / 255.0, .32 * fade))
 			"puff", "steam":
 				for i in 8:
 					var ph := fmod(t_now * .5 + i / 8.0, 1.0)
-					var a := hash(i + 5) * TAU
-					var rr: float = z.r * .6 * hash(i + 7)
+					var a := hh(i + 5) * TAU
+					var rr: float = z.r * .6 * hh(i + 7)
 					draw_circle(at + Vector2(cos(a) * rr, sin(a) * rr - ph * 30), z.r * (.3 + .25 * ph), Color(242 / 255.0, 214 / 255.0, 208 / 255.0, .45 * (1 - ph) * fade))
 	for s in Run.SU:
 		var c := C(s.el)

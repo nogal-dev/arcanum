@@ -30,6 +30,8 @@ var sel_tab := {"spells": "make", "journal": "quests", "self": "profile"}
 var gsel := ""
 var rune := ""
 var slot_sel := 0
+## The deed open in full on the Deeds tab, if any.
+var deed_full := ""
 var _book: Control  # what grows and shrinks
 var _cover: Control
 var _open: Control
@@ -64,9 +66,22 @@ func open_cover() -> void:
 func open_section(s: String, t := "") -> void:
 	var grow := mode == ""
 	if s != sec or t != "": gsel = ""
+	deed_full = ""
 	sec = s
 	tab = t if t != "" else sel_tab[s]
 	sel_tab[s] = tab
+	mode = "open"
+	_enter(grow)
+
+
+## The book open on a deed (just written, or picked from the list).
+func open_deed(id: String) -> void:
+	var grow := mode == ""
+	sec = "journal"
+	tab = "deeds"
+	sel_tab.journal = "deeds"
+	gsel = id
+	deed_full = id
 	mode = "open"
 	_enter(grow)
 
@@ -187,6 +202,7 @@ func set_tab(t: String, d := 1) -> void:
 	tab = t
 	sel_tab[sec] = t
 	gsel = ""
+	deed_full = ""
 	_focus_key = ""
 	_build()
 	for p in _pages: p.turn_in(d)

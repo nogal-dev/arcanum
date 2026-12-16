@@ -253,8 +253,10 @@ static func armour_open(e: Enemy) -> bool: return e.st.earth > 0 or e.stun > 0 o
 ## opts: no_proc (skip on-hit milestones, so procs don't chain), form, no_status.
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
 	if e.hp <= 0: return
-	# not a creature: a trouble in the world, which reacts to the element instead (v0.54)
-	if e.trouble != "": return
+	# not a creature: a trouble in the world, which reacts to the element instead
+	if e.trouble != "":
+		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
+		return
 	var no_proc: bool = opts.get("no_proc", false)
 	var no_status: bool = opts.get("no_status", false)
 	var form = opts.get("form")

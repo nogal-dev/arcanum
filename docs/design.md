@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.53, the grimoire (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54, the Troubles (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -445,6 +445,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.53,
 | v0.51 | Godot creatures: packs and guardians, every creature's behaviour and magic with warnings, learning by facing them, kills, experience, seals, death and waking in Hollowmere, screen shake, the boss bar; all 65 fights (every creature kind) match the browser in damage taken, statuses, mastery learned and attacks |
 | v0.52 | Godot world: the four dungeons (floors sealed until cleared, darkness, hazards, masters and seals), villagers who face you, dialogue, Tobin's quests and Maren's lessons, pinned quests and quest notifications flying into their card; test saves so each test starts right at what it checks |
 | v0.53 | Godot grimoire and menus: title, save slots, options with rebinding and health bars, the new-mage page, the cover growing out of the mage, Spells (slots, rune circles, ladders, insight), Self (profile, character tree, mirror), Journal (quests and pins, deeds, field notes, combos, seals, knowledge), controller navigation, and every grimoire text in Spanish |
+| v0.54 | Godot Troubles: Pell's fire with every element's reaction and Pell's words, magic at the walls reaching it, the reward card line by line, losing and razing, deeds with two pictures from the game and the book opening on them, the Deeds tab, field notes, aftermaths per element, ruins, memories; Spanish for all of it |
 
 Decisions made overnight, to check:
 

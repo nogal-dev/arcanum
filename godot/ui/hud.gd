@@ -12,12 +12,27 @@ var world: GameWorld
 var sc := 1.0
 
 
+var _card_layer: Control
+
+
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	# the trouble card fades as a whole, so it gets its own layer
+	_card_layer = Control.new()
+	_card_layer.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_card_layer.mouse_filter = MOUSE_FILTER_IGNORE
+	_card_layer.draw.connect(_card)
+	add_child(_card_layer)
 
 
-func _process(_dt: float) -> void: queue_redraw()
+func _process(_dt: float) -> void:
+	queue_redraw()
+	var C: Dictionary = Run.card
+	_card_layer.visible = not C.is_empty() and not Run.quiet and Run.mode != "start"
+	if _card_layer.visible:
+		_card_layer.modulate.a = clampf(minf(C.t / .3, (C.life - C.t) / .5), 0, 1)
+		_card_layer.queue_redraw()
 
 
 ## Draw the next group anchored at screen point p, scaled by the interface size option.
@@ -395,6 +410,40 @@ func _bars(p: Vector2) -> void:
 	_meter(Rect2(p + Vector2(62, 35), Vector2(186, 13)), P.mana / P.max_mana, Color("#2c47c9"), Color("#7d9bff"))
 	for m in [[13, 17, "%d / %d" % [ceili(P.hp), mh]], [35, 13, "%d / %d" % [floori(P.mana), roundi(P.max_mana)]]]:
 		draw_string(Look.BODY_BOLD, p + Vector2(62, m[0] + m[1] - 3.5), m[2], HORIZONTAL_ALIGNMENT_CENTER, 186, 11, Color.WHITE)
+
+
+## The card that sums up a trouble: a title, what the person said, and one line per part of the reward, each line
+## arriving a moment after the one above so the player can follow the sum (drawCard in render.ts).
+func _card() -> void:
+	var C: Dictionary = Run.card
+	if C.is_empty(): return
+	var big: bool = C.big
+	var w := 520.0 if big else 440.0
+	var row_h := 26.0 if big else 23.0
+	var head := 92.0 if big else 74.0
+	var h: float = head + C.rows.size() * row_h + 22
+	var fade := 1.0
+	var pop := 1 + .08 * maxf(0, 1 - C.t / .25)
+	var ci := _card_layer
+	ci.draw_set_transform(Vector2(size.x / 2, VH * .2), 0, Vector2.ONE * Save.hud_scale() * pop)
+	var x := -w / 2
+	var accent := Color("#ffd76a") if C.good else Color("#c07060")
+	var r := Rect2(x, 0, w, h)
+	Look.frame(ci, r, accent)
+	if C.good and big:
+		for i in 6: ci.draw_circle(Vector2(0, 30), w * .55 * (1 - i / 6.0), Color(Color(C.c), .03 * fade))
+	Ink.draw(ci, Look.TITLE, 26 if big else 21, C.title, Vector2(0, 34 if big else 28), Color("#ffd76a" if C.good else "#e8b0a0", fade), 3)
+	Ink.draw(ci, Look.BODY_ITALIC, 15 if big else 14, C.sub, Vector2(0, 64 if big else 52), Color("#c9c2ec", fade), 3)
+	ci.draw_line(Vector2(x + 24, head - 10), Vector2(x + w - 24, head - 10), Color("#c9a65a", .27 * fade), 1)
+	var fs := 15 if big else 14
+	for i in C.rows.size():
+		var row: Array = C.rows[i]
+		var a := clampf((C.t - .35 - i * .18) / .2, 0, 1) * fade
+		if a <= 0: continue
+		var ry: float = head + 6 + i * row_h + 10
+		ci.draw_string(Look.BODY, Vector2(x + 26, ry), row[0], HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#dcd6ff", a))
+		ci.draw_string(Look.BODY_BOLD, Vector2(x + 26, ry), row[1], HORIZONTAL_ALIGNMENT_RIGHT, w - 52, fs, Color(Color(row[2]), a))
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 func _meter(r: Rect2, f: float, c: Color, c2: Color) -> void:

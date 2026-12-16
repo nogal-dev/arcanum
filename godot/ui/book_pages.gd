@@ -946,15 +946,188 @@ static func _quests() -> Array:
 
 static func _deeds() -> Array:
 	var ds: Array = Save.d.get("deeds", [])
+	# a deed opened in full: the situation on the left, what you did and what it earned on the right
+	for d in ds:
+		if d.id == book.deed_full: return _deed_pages(d)
 	if book.gsel == "" or not ds.any(func(x): return x.id == book.gsel): book.gsel = ds[-1].id if ds else ""
 	var items := []
-	for i in range(ds.size() - 1, -1, -1): items.append(li(ds[i].id, T(ds[i].line), "", Color("#c9902a") if ds[i].outcome == "saved" else Color("#7a2a1a")))
+	for i in range(ds.size() - 1, -1, -1): items.append(_deed_li(ds[i]))
 	var left := page([h2(T("Deeds")), hint(T("What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.")),
 		list(items) if items else hint(T("Nothing written yet."))])
 	var x = null
 	for y in ds:
 		if y.id == book.gsel: x = y
-	return [left, page([h2(T(x.name)), para(T(x.line))]) if x else page([hint(T("Your deeds will be written here."), 16)])]
+	if x == null: return [left, page([hint(T("Your deeds will be written here."), 16)])]
+	var right := page([_picture(x, x.get("snap2", "").length() > 10), h2(x.name), para(x.line)])
+	right.add_child(gbtn(T("Read the full page"), func():
+		book.deed_full = x.id
+		book.refresh()
+		for pg in book._pages: pg.turn_in(1)))
+	return [left, right]
+
+
+## A deed in the list: its picture and its line, edged green when you saved it and red when you did not.
+static func _deed_li(d: Dictionary) -> Button:
+	var on: bool = book.gsel == d.id
+	var b := li(d.id, "", "", Color("#5a8a2a") if d.outcome == "saved" else Color("#a0301a"))
+	for c in b.get_children(): c.free()
+	b.custom_minimum_size.y = Kit.px(66)
+	var row := Kit.hbox(10)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = Kit.px(13)
+	row.offset_right = -Kit.px(10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var tex := snap_tex(d.get("snap2", "") if d.get("snap2", "").length() > 10 else d.get("snap", ""))
+	if tex:
+		var th := Control.new()
+		th.custom_minimum_size = Vector2(Kit.px(72), Kit.px(50))
+		th.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		th.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		th.material = _sepia(d.outcome != "saved")
+		th.draw.connect(func():
+			th.draw_rect(Rect2(Vector2(0, 1), th.size), Color(.42, .29, .13, .3))
+			th.draw_rect(Rect2(Vector2.ZERO, th.size), Color("#fbf6e8"))
+			th.draw_texture_rect_region(tex, Rect2(Vector2.ONE * 3, th.size - Vector2.ONE * 6), _cover_region(tex, th.size - Vector2.ONE * 6)))
+		row.add_child(th)
+	var l := Kit.label(d.line, 14, Color("#8a2a1a") if d.outcome != "saved" else Kit.PAGE_INK, null, true)
+	l.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_child(l)
+	b.add_child(row)
+	if on: b.set_meta("first", true)
+	return b
+
+
+## A deed's picture as a texture (it is kept in the save as a JPEG in base64).
+static var _tex_cache := {}
+static func snap_tex(b64: String) -> Texture2D:
+	if b64.length() < 10: return null
+	var key := b64.md5_text()
+	if _tex_cache.has(key): return _tex_cache[key]
+	var img := Image.new()
+	if img.load_jpg_from_buffer(Marshalls.base64_to_raw(b64)) != OK: return null
+	var t := ImageTexture.create_from_image(img)
+	_tex_cache[key] = t
+	return t
+
+
+## The part of a picture that fills a box of this shape, centred (object-fit: cover).
+static func _cover_region(tex: Texture2D, box: Vector2) -> Rect2:
+	var ts := tex.get_size()
+	var k := maxf(box.x / ts.x, box.y / ts.y)
+	var vis := box / k
+	return Rect2((ts - vis) / 2, vis)
+
+
+## Old photographs: sepia, and redder and darker for a deed that went wrong.
+static var _sepia_cache := {}
+static func _sepia(bad: bool) -> ShaderMaterial:
+	if _sepia_cache.has(bad): return _sepia_cache[bad]
+	var sh := Shader.new()
+	sh.code = """shader_type canvas_item;
+uniform bool bad = false;
+void fragment() {
+	vec4 c = texture(TEXTURE, UV) * COLOR;
+	vec3 sep = vec3(dot(c.rgb, vec3(.393, .769, .189)), dot(c.rgb, vec3(.349, .686, .168)), dot(c.rgb, vec3(.272, .534, .131)));
+	vec3 o = mix(c.rgb, min(sep, vec3(1.0)), .55);
+	if (bad) o = mix(o, o * vec3(1.15, .78, .7), .6) * .82;
+	COLOR = vec4(o, c.a);
+}"""
+	var m := ShaderMaterial.new()
+	m.shader = sh
+	m.set_shader_parameter("bad", bad)
+	_sepia_cache[bad] = m
+	return m
+
+
+## The picture of a deed, framed like an illustration pasted into the book, with two strips of tape.
+static func _picture(d: Dictionary, after := false) -> Control:
+	var tex := snap_tex(d.get("snap2", "") if after else d.get("snap", ""))
+	if tex == null: return Kit.gap(2)
+	var wrap := CenterContainer.new()
+	var w := Kit.px(380 if not after else 320)
+	var ph := Control.new()
+	var ts := tex.get_size()
+	var ih := minf(w * ts.y / ts.x, Kit.px(250) if after else 9999.0)
+	ph.custom_minimum_size = Vector2(w + Kit.px(16), ih + Kit.px(18))
+	var tilt := deg_to_rad(1.4 if after else -1.2)
+	var img := Control.new()
+	img.material = _sepia(d.outcome != "saved")
+	img.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	img.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	ph.draw.connect(func():
+		ph.draw_set_transform(ph.size / 2, tilt)
+		var r := Rect2(-ph.size / 2, ph.size)
+		ph.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(.42, .29, .13, .33))
+		ph.draw_rect(r, Color("#fbf6e8"))
+		ph.draw_rect(r, Color("#c9b48a"), false, 1))
+	img.draw.connect(func():
+		img.draw_set_transform(img.size / 2, tilt)
+		var inner := Rect2(-img.size / 2 + Vector2(Kit.px(8), Kit.px(8)), img.size - Vector2(Kit.px(16), Kit.px(18)))
+		img.draw_texture_rect_region(tex, inner, _cover_region(tex, inner.size)))
+	var tape := Control.new()
+	tape.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	tape.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	tape.draw.connect(func():
+		for side in [-1, 1]:
+			tape.draw_set_transform(Vector2(tape.size.x / 2 + side * (tape.size.x / 2 - Kit.px(42)), Kit.px(1)), tilt + deg_to_rad(-8 if side < 0 else 7))
+			tape.draw_rect(Rect2(-Kit.px(28), -Kit.px(9), Kit.px(56), Kit.px(18)), Color("#e8dcb8cc")))
+	ph.add_child(img)
+	ph.add_child(tape)
+	wrap.add_child(ph)
+	return wrap
+
+
+## A deed in full: the situation on the left; what you did, and what it earned, on the right.
+static func _deed_pages(d: Dictionary) -> Array:
+	var bad: bool = d.outcome != "saved"
+	var head := T("Saved") if d.outcome == "saved" else T("Razed") if d.outcome == "razed" else T("Lost")
+	var red := Color("#8a2414")
+	var dtext := func(t: String) -> Label: return Kit.label(t, 17, Color("#6a2414") if bad else Color("#4a3420"), Look.BODY_ITALIC, true)
+	var left := page([Kit.label(T("A deed · {how}").format({"how": head}).to_upper(), 12, Color("#a0301a") if bad else Color("#8a5a2a"), Look.BODY_BOLD),
+		h2(d.name, red if bad else null), _picture(d), dtext.call(d.before)])
+	var right := page([_picture(d, true), h3(T("What you did"), red if bad else null), dtext.call(d.after),
+		h3(T("What it earned you") if not bad else T("What you took from it"), red if bad else null)])
+	var ledger := col(0)
+	for r in d.rows:
+		var tot: bool = r[0] == T("Total")
+		var row := Kit.hbox(12)
+		row.custom_minimum_size.y = Kit.px(32)
+		var k := Kit.label(r[0], 15, Kit.PAGE_HEAD if tot else Kit.PAGE_INK, Look.BODY_BOLD if tot else null, true)
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(k)
+		var v := Kit.label(r[1], 15, red if bad else Color("#8a5a10") if tot else Kit.PAGE_HEAD, Look.BODY_BOLD, true)
+		v.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		v.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		v.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		row.add_child(v)
+		row.draw.connect(func():
+			if tot: row.draw_line(Vector2(0, 0), Vector2(row.size.x, 0), Color("#8a6a3a"), 2)
+			else:
+				var x := 0.0
+				while x < row.size.x:
+					row.draw_line(Vector2(x, row.size.y - .5), Vector2(minf(x + 4, row.size.x), row.size.y - .5), Color("#b59a6888"), 1)
+					x += 7)
+		ledger.add_child(row)
+	right.add_child(ledger)
+	right.add_child(Kit.gap(8))
+	right.add_child(hint(T("Written in your book. You can read it again in the journal, under Deeds.")))
+	right.add_child(gbtn(T("All deeds"), func():
+		book.gsel = book.deed_full
+		book.deed_full = ""
+		book.refresh()
+		for pg in book._pages: pg.turn_in(-1), true))
+	if bad:
+		# scorch at the corner of the page
+		var sc := Control.new()
+		sc.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		sc.custom_minimum_size.y = 1
+		sc.draw.connect(func():
+			for i in 8: sc.draw_circle(Vector2(sc.size.x + Kit.px(20), Kit.px(160)), Kit.px(200) * (1 - i / 8.0), Color(.24, .09, .03, .06)))
+		right.add_child(sc)
+	return [left, right]
 
 
 static func _notes() -> Array:
@@ -986,7 +1159,7 @@ static func _notes() -> Array:
 	var rows := []
 	for d in TroubleData.TROUBLES.filter(func(d): return d.kind == k.id):
 		var st = troubles.get(d.id)
-		rows.append([T(d.name), T("Not seen yet") if st == null else T("Saved with {el}").format({"el": T(MagicData.ELEMENTS[st.el].name) if MagicData.ELEMENTS.has(st.get("el", "")) else T("magic")}) if st.state == "done" else T("Burned to the ground") if st.get("razed") else T("Lost")])
+		rows.append([Troubles.cap(T(d.name)), T("Not seen yet") if st == null else T("Saved with {el}").format({"el": T(MagicData.ELEMENTS[st.el].name) if MagicData.ELEMENTS.has(st.get("el", "")) else T("magic")}) if st.state == "done" else T("Burned to the ground") if st.get("razed") else T("Lost")])
 	right.add_child(stats(rows))
 	return [left, right]
 

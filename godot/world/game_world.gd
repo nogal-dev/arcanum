@@ -23,6 +23,9 @@ func _ready() -> void:
 		fx.layer = spec[1]
 		fx.z_index = spec[2]
 		add_child(fx)
+	var tl := TroubleLayer.new()
+	tl.name = "Troubles"
+	add_child(tl)
 	creatures = Node2D.new()
 	creatures.name = "Creatures"
 	creatures.z_index = 2
@@ -58,6 +61,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.d.px = at.x
 	Save.d.py = at.y
 	if zone: zone.queue_free()
+	Troubles.leave()
 	if Run.P:
 		for i in 4: Spells.release(i)
 	Run.clear_zone()
@@ -120,6 +124,7 @@ func _physics_process(dt: float) -> void:
 	Spells.update_spells(dt)
 	_hazards(dt)
 	Creatures.update(dt, zone)
+	Troubles.update(dt)
 	var alive := []
 	for e in Run.E:
 		if e.hp > 0: alive.append(e)
@@ -152,6 +157,7 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
+	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt
 		if Run.dead_t <= 0: respawn()
@@ -252,3 +258,49 @@ func _exits() -> void:
 			break
 		enter_zone(ex.to, Vector2(ex.tx, ex.ty))
 		break
+
+
+## A picture of the world around area (x, y, w, h) for the book: the next frame is drawn without the interface, world
+## text or speech bubbles, then copied, cropped and kept as a small JPEG (base64). The callback gets "" when too much
+## of the area is out of view. with_you widens it to take in your mage when you are near (snapArea in render.ts).
+func _snap(req: Dictionary) -> void:
+	Run.snap_req = {}
+	Run.snap_busy = true
+	var was_quiet := Run.quiet
+	Run.quiet = true
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var s := ""
+	if Run.mode == "play" and not was_quiet: s = _snap_area(req.area, req.with_you)
+	Run.quiet = was_quiet
+	Run.snap_busy = false
+	req.fn.call(s)
+
+
+func _snap_area(area: Array, with_you: bool) -> String:
+	var img := get_viewport().get_texture().get_image()
+	var k := Vector2(img.get_size()) / get_viewport().get_visible_rect().size
+	var xf := get_viewport().get_canvas_transform()
+	var to_px := func(p: Vector2) -> Vector2: return (xf * p) * k
+	var ax: float = area[0]
+	var ay: float = area[1]
+	var aw: float = area[2]
+	var ah: float = area[3]
+	var p0 := Vector2(ax - 80, ay - 70)
+	var p1 := Vector2(ax + aw + 80, ay + ah + 130)
+	var P := player.position
+	if with_you and P.distance_to(Vector2(ax + aw / 2, ay + ah / 2)) < 700:
+		p0 = p0.min(P - Vector2(70, 70))
+		p1 = p1.max(P + Vector2(70, 70))
+	# the trouble itself must be mostly in view; the rest is kept as far as the screen goes
+	var screen := Rect2(Vector2.ZERO, Vector2(img.get_size()))
+	var e0: Vector2 = to_px.call(Vector2(ax, ay))
+	var e1: Vector2 = to_px.call(Vector2(ax + aw, ay + ah))
+	var er := Rect2(e0, e1 - e0)
+	if er.intersection(screen).get_area() < er.get_area() * .85: return ""
+	var f0: Vector2 = to_px.call(p0)
+	var f1: Vector2 = to_px.call(p1)
+	var fr := Rect2(f0, f1 - f0).intersection(screen)
+	var cut := img.get_region(Rect2i(fr))
+	cut.resize(360, maxi(1, roundi(360 * fr.size.y / fr.size.x)), Image.INTERPOLATE_BILINEAR)
+	return Marshalls.raw_to_base64(cut.save_jpg_to_buffer(.72))
