@@ -68,7 +68,7 @@ export interface Proj {
   wall?: number;
   /** Element signature (balls): share of damage to the splash, knockback and stun on a direct hit, a jump to another
    * enemy, what it leaves on the ground (and whether it already did), and a bigger zone for meteors. */
-  spct?: number; knock?: number; stun?: number; chain?: number; zone?: import('./data/magic').ZoneKind; zoned?: boolean; big?: boolean;
+  spct?: number; knock?: number; stun?: number; chain?: number; zone?: import('./data/magic').ZoneKind; zoned?: boolean; big?: boolean; cone?: number; chill?: number;
 }
 export interface TrapE {
   team: Team; x: number; y: number; t: number; trap: boolean; life: number;

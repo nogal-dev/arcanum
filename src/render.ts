@@ -240,7 +240,9 @@ export function draw(): void {
       else { ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
         for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + hash(i + 9), L = z.r * (.6 + .4 * hash(i + 2)); ctx.beginPath(); ctx.moveTo(z.x, z.y); ctx.quadraticCurveTo(z.x + Math.cos(a + .5) * L * .5, z.y + Math.sin(a + .5) * L * .5, z.x + Math.cos(a) * L, z.y + Math.sin(a) * L); ctx.stroke(); }
         ctx.lineCap = 'butt'; }
-    } else if (z.kind === 'steam') {
+    } else if (z.kind === 'dust') {
+      for (let i = 0; i < 6; i++) { const a = i * 1.05 + W.time * 1.2, rr = z.r * (.2 + .4 * hash(i + 3)); ctx.fillStyle = 'rgba(220,198,140,.32)'; circle(z.x + Math.cos(a) * rr, z.y + Math.sin(a) * rr, z.r * (.35 + .25 * z.t / z.life)); ctx.fill(); }
+    } else if (z.kind === 'puff' || z.kind === 'steam') {
       for (let i = 0; i < 8; i++) { const ph = (W.time * .5 + i / 8) % 1, a = hash(i + 5) * TAU, rr = z.r * .6 * hash(i + 7); ctx.fillStyle = `rgba(242,214,208,${(.45 * (1 - ph)).toFixed(2)})`; circle(z.x + Math.cos(a) * rr, z.y + Math.sin(a) * rr - ph * 30, z.r * (.3 + .25 * ph)); ctx.fill(); }
     }
     ctx.restore();
