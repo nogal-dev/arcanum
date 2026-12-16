@@ -69,7 +69,8 @@ function person(id: string, x: number, y: number, a: number, gem: string | null 
   return true;
 }
 /** Mouse button prompts (Kenney input prompts) for the first two spell slots. */
-const MOUSE = ['asset:mouse-left.svg', 'asset:mouse-right.svg'].map(src => { const im = new Image(); im.src = src; return im; });
+// (PNG, not SVG: an SVG drawn on the canvas would stop the game from taking pictures of it for your deeds)
+const MOUSE = ['asset:mouse-left.png', 'asset:mouse-right.png'].map(src => { const im = new Image(); im.src = src; return im; });
 /** Draw an element or form icon centred on (x, y), s units across. */
 export function glyph(id: MId, x: number, y: number, s: number, c: string): void {
   let p = PATHS.get(id);
@@ -90,6 +91,8 @@ export function draw(): void {
   const z = ZONES[S.zone], P = W.P, cx = W.cam.x, cy = W.cam.y;
   // With the grimoire out, the world stays behind it but without any writing or interface: only the place and its people.
   const Q = W.quiet;
+  // On the frame a trouble's picture is taken, speech bubbles are left out of it.
+  const snapping = !!W.trouble && !W.trouble.snap && W.trouble.age > 2 && W.trouble.after < 0 && !Q;
   ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
   ctx.save();
   if (W.shake > 0 && settings.shake) { const m = W.shake * 22; ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m); }
@@ -192,7 +195,7 @@ export function draw(): void {
     const near = Math.hypot(W.P.x - n.x, W.P.y - n.y) < 260, face = near ? Math.atan2(W.P.y - n.y, W.P.x - n.x) : Math.PI / 2;
     if (!person(n.id, n.x, n.y, face)) { ctx.fillStyle = '#0006'; circle(n.x + 3, n.y + 4, 14); ctx.fill(); ctx.fillStyle = n.c; circle(n.x, n.y, 14); ctx.fill(); }
     if (Q) continue;
-    if (W.bubble && W.bubble.who === n.id) bubble(n.x, n.y - 50, W.bubble.text, Math.min(1, W.bubble.t * 3));
+    if (W.bubble && W.bubble.who === n.id && !snapping) bubble(n.x, n.y - 50, W.bubble.text, Math.min(1, W.bubble.t * 3));
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; wtext(n.name, n.x, n.y - 30);
     ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; wtext(n.role, n.x, n.y + 36);
     if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; wtext('Press E to talk', n.x, n.y + 52); }
@@ -350,6 +353,8 @@ function drawTroubles(zone: string, quiet: boolean): void {
     ctx.fillStyle = 'rgba(255,225,130,.8)'; ctx.beginPath(); ctx.ellipse(x, y - r * .1, r * .28, r * .55, 0, 0, TAU); ctx.fill();
   }
   ctx.restore();
+  // a picture for your book, taken once it is well alight (before the bar and the interface are drawn over it)
+  if (!t.snap && t.age > 2 && !quiet) snapTrouble(t);
   if (quiet) return;
   // the bar: how strong it is, and a countdown once it is at full strength
   const bw = 200, bx = t.def.x - bw / 2, by = ay - 56, danger = t.v >= 100;
@@ -359,6 +364,18 @@ function drawTroubles(zone: string, quiet: boolean): void {
   wtext(danger ? `${t.def.name} is burning down! ${Math.ceil(k.grace - t.down)}s` : `${k.bar} · ${t.def.name}`, t.def.x, by - 8);
 }
 
+/** Copy the scene around a trouble from the screen into a small picture (JPEG), if it is fully in view. */
+function snapTrouble(t: NonNullable<typeof W.trouble>): void {
+  const [ax, ay, aw, ah] = t.def.area, m = ctx.getTransform();
+  const x0 = ax - 80, y0 = ay - 70, x1 = ax + aw + 80, y1 = ay + ah + 130;
+  const fx = m.a * x0 + m.e, fy = m.d * y0 + m.f, fw = m.a * (x1 - x0), fh = m.d * (y1 - y0);
+  // keep what is on screen; wait for a better moment if too much of it is cut off
+  const sx = Math.max(0, fx), sy = Math.max(0, fy), sw = Math.min(cv.width, fx + fw) - sx, sh = Math.min(cv.height, fy + fh) - sy;
+  if (sw <= 0 || sh <= 0 || sw * sh < fw * fh * .8) return;
+  const W2 = 360, H2 = Math.round(W2 * sh / sw), c2 = document.createElement('canvas'); c2.width = W2; c2.height = H2;
+  c2.getContext('2d')!.drawImage(cv, sx, sy, sw, sh, 0, 0, W2, H2);
+  try { t.snap = c2.toDataURL('image/jpeg', .72); } catch (e) { t.snap = ' '; }
+}
 /** The card that sums up a trouble: a title, what the person said, and one line per part of the reward. */
 function drawCard(): void {
   const C = W.card!, big = C.big, w = big ? 520 : 440, rowH = big ? 26 : 23, head = big ? 92 : 74, h = head + C.rows.length * rowH + 22;

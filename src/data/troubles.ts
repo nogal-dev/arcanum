@@ -20,6 +20,8 @@ export interface TroubleKind {
   line: Record<El, string>;
   /** What the person in trouble shouts while you work: helping well, helping slowly, making it worse, still making it worse, and when all is nearly lost. */
   say: { help: string[]; slow: string[]; worse: string[]; angry: string[]; danger: string[] };
+  /** What each element did, for the record in your book: as a past verb and as an -ing form. */
+  did: Record<El, [string, string]>;
 }
 export const KINDS: Record<string, TroubleKind> = {
   fire: {
@@ -38,6 +40,13 @@ export const KINDS: Record<string, TroubleKind> = {
       angry: ['What are you doing?! STOP!', 'You\'re burning my home down!', 'Are you trying to burn it all?!'],
       danger: ['It\'s going to come down!', 'Hurry! The roof\'s going!', 'Please, it\'s nearly gone!'],
     },
+    did: {
+      water: ['doused the flames with water', 'dousing the flames with water'], sand: ['smothered the fire under sand', 'smothering the fire under sand'],
+      frost: ['choked the flames with frost', 'choking the flames with frost'], steam: ['damped the fire down with steam', 'damping the fire down with steam'],
+      earth: ['buried the embers under earth', 'burying the embers under earth'], fire: ['fed it more fire', 'feeding it more fire'],
+      wind: ['fanned the flames with wind', 'fanning the flames with wind'], plant: ['gave it more to burn', 'giving it more to burn'],
+      lightning: ['sparked it higher with lightning', 'sparking it higher with lightning'], steel: ['threw steel at it', 'throwing steel at it'],
+    },
   },
 };
 /** One trouble in one place. */
@@ -47,13 +56,16 @@ export interface TroubleDef {
   x: number; y: number; r: number; area: [number, number, number, number];
   /** Who calls for help, what they shout, and what they say after. */
   who: string; cry: string; thanks: string; lost: string;
+  /** For your book: what you found, and how the person is helped (for "You helped Pell save his farmhouse by ..."). */
+  before: string; helped: string;
   /** Seconds of play before a lost one can happen again. */
   again: number;
 }
 export const TROUBLES: TroubleDef[] = [
   { id: 'farmfire', kind: 'fire', zone: 'hub', name: "Pell's farmhouse", x: 313, y: 1632, r: 205, area: [140, 1484, 346, 296],
     who: 'pell', cry: 'Fire! The farmhouse is burning! Somebody help!', thanks: 'You saved my home, mage. I won\'t forget it.',
-    lost: 'It\'s gone... We\'ll build it again, somehow.', again: 300 },
+    lost: 'It\'s gone... We\'ll build it again, somehow.', again: 300,
+    before: 'You found Pell\'s farmhouse in flames, and Pell in the yard shouting for help.', helped: 'helped Pell save his farmhouse' },
 ];
 /** The fits worth rewarding, best first. */
 export const GOOD_FITS: Fit[] = ['perfect', 'good', 'works'];

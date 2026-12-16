@@ -1,4 +1,4 @@
-import type { El, Form, MId } from './types';
+import type { El, Form, MId, Deed } from './types';
 import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
@@ -67,7 +67,7 @@ let picked = false;
 export const openBook = (tab?: string) => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); openGrim('spells', tab); };
 /** C or the character button: the Self pages, at the tree when points are waiting. */
 export const openChar = () => openGrim('self', pointsFree() > 0 ? 'tree' : undefined);
-export const openJournal = () => openGrim('journal');
+export const openJournal = () => { deedFull = ''; openGrim('journal'); };
 /** Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage. */
 function aimAtMage(): void {
   const cv = document.getElementById('c') as HTMLCanvasElement, r = cv.getBoundingClientRect();
@@ -396,10 +396,12 @@ function charCol(b: number): string {
 type Sec = 'spells' | 'journal' | 'self';
 const SECS: Record<Sec, { name: string; tabs: [string, string][] }> = {
   spells: { name: 'Spells', tabs: [['make', 'Spells'], ['el', 'Elements'], ['fo', 'Forms'], ['in', 'Insight']] },
-  journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['notes', 'Field notes'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
+  journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['deeds', 'Deeds'], ['notes', 'Field notes'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
   self: { name: 'Self', tabs: [['profile', 'Profile'], ['tree', 'Character tree'], ['mirror', 'Mirror']] },
 };
 let gsec: Sec = 'journal', gtab = 'quests', gsel = '', gturn = '';
+/** The deed open in full on the Deeds tab, if any. */
+let deedFull = '';
 const selTab: Record<Sec, string> = { spells: 'make', journal: 'quests', self: 'profile' };
 /** The spell slot open on the right page of the Spells tab. */
 let slotSel = 0;
@@ -452,6 +454,18 @@ function journalPages(): [string, string] {
       ${st.state !== 'done' ? `<button class="gbtn" data-pin="${q.id}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Unpin from the screen' : 'Pin to the screen'}</button>` : ''}`;
     return [left, right];
   }
+  if (gtab === 'deeds') {
+    const ds = S.deeds || [];
+    // a deed opened in full: the situation on the left, what you did and what it earned on the right
+    const d = ds.find(x => x.id === deedFull);
+    if (d) return deedPages(d);
+    if (!gsel || !ds.some(x => x.id === gsel)) gsel = ds[ds.length - 1]?.id || '';
+    const list = [...ds].reverse().map(x => `<button class="li deedli ${x.outcome}${gsel === x.id ? ' sel' : ''}" data-gs="${x.id}">${x.snap.length > 10 ? `<img src="${x.snap}" alt="">` : ''}<span>${x.line}</span></button>`).join('');
+    const left = `<h2>Deeds</h2><p class="hint">What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.</p>
+      <div class="list deeds">${list || '<p class="hint">Nothing written yet.</p>'}</div>`;
+    const x = ds.find(y => y.id === gsel);
+    return [left, x ? `${deedPicture(x)}<h2>${x.name}</h2><p>${x.line}</p><button class="gbtn" data-deed="${x.id}">Read the full page</button>` : '<p class="hint big">Your deeds will be written here.</p>'];
+  }
   if (gtab === 'notes') {
     // What you have found out about the world's troubles: what each element does to each kind, and how each place ended.
     const kinds = Object.values(KINDS).filter(k => (S.notes || []).some(n => n.startsWith(k.id + ':')) || TROUBLES.some(d => d.kind === k.id && S.troubles?.[d.id]));
@@ -493,6 +507,22 @@ function journalPages(): [string, string] {
       <p class="meta">${unlocked(id) ? `Mastery ${levelOf(id)} of ${deepMax(id)}` : `Learning: ${levelOf(id)}`}</p><div class="pbar" style="--c:${color(id)}"><i style="width:${Math.min(1, levelOf(id) / deepMax(id)) * 100}%"></i></div>
       <p>${(d as { desc?: string }).desc || ''}</p><button class="gbtn" data-gbook="${id}">Open in the spellbook (T)</button>` : '<p class="hint big">Magic you learn will be written here.</p>'];
 }
+/** The picture of a deed, framed like an illustration pasted into the book. */
+const deedPicture = (d: Deed) => d.snap.length > 10 ? `<figure class="dpic ${d.outcome}"><img src="${d.snap}" alt="${d.name}"></figure>` : '';
+/** A deed in full: the situation on the left; what you did, and what it earned, on the right. */
+function deedPages(d: Deed): [string, string] {
+  const head = d.outcome === 'saved' ? 'Saved' : d.outcome === 'razed' ? 'Razed' : 'Lost';
+  const bad = d.outcome !== 'saved' ? ' bad' : '';
+  const left = `<div class="deedp${bad}"><p class="k dk">A deed · ${head}</p><h2>${d.name}</h2>${deedPicture(d)}<p class="dtext">${d.before}</p></div>`;
+  const right = `${bad ? '<i class="scorch"></i>' : ''}<div class="deedp${bad}"><h3>What you did</h3><p class="dtext">${d.after}</p>
+    <h3>${d.outcome === 'saved' ? 'What it earned you' : 'What you took from it'}</h3>
+    <ul class="ledger">${d.rows.map(([a, b]) => `<li class="${a === 'Total' ? 'tot' : ''}"><span>${a}</span><b>${b}</b></li>`).join('')}</ul>
+    <p class="hint dfoot">Written in your book. You can read it again in the journal, under Deeds.</p>
+    <button class="gbtn sm" data-deedlist>All deeds</button></div>`;
+  return [left, right];
+}
+/** Open the book on a deed (just written, or picked from the list). */
+export function openDeed(id: string): void { deedFull = id; openGrim('journal', 'deeds'); }
 function mirrorPages(): [string, string] {
   const robe = S.robe || 'purple', lea = S.leather || 'robe';
   const sw = (attr: string, k: string, c: string, on: boolean) => `<button class="sw${on ? ' on' : ''}" data-${attr}="${k}" style="--c:${c}" title="${k[0].toUpperCase() + k.slice(1)}" aria-pressed="${on}"></button>`;
@@ -630,7 +660,7 @@ export function grimKey(k: string): boolean {
   const tabs = SECS[gsec].tabs, i = tabs.findIndex(([id]) => id === gtab);
   if (k === 'q' || k === 'e') {
     const n = tabs[(i + (k === 'e' ? 1 : tabs.length - 1)) % tabs.length][0];
-    if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; syncTree(); render(); }
+    if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; deedFull = ''; gturn = k === 'e' ? 'turn' : 'turnback'; syncTree(); render(); }
     return true;
   }
   const sec: Sec | null = k === 't' ? 'spells' : k === 'j' ? 'journal' : k === 'c' ? 'self' : null;
@@ -692,8 +722,10 @@ ov.addEventListener('click', ev => {
   if (ds.v) { if (ds.v === 'journal') openGrim('journal'); else { view = ds.v as View; picker = null; render(); } return; }
   // the grimoire: bookmarks, tabs, a line on the left page, jumping to the spellbook
   if (ds.gv) { if (ds.gv === 'spells') openBook(); else openGrim(ds.gv as Sec); return; }
-  if (ds.gt) { const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; syncTree(); render(); return; }
+  if (ds.gt) { const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; deedFull = ''; syncTree(); render(); return; }
   if (ds.gs) { gsel = ds.gs; render(); return; }
+  if (ds.deed) { deedFull = ds.deed; gturn = 'turn'; render(); return; }
+  if ('deedlist' in ds) { gsel = deedFull; deedFull = ''; gturn = 'turnback'; render(); return; }
   if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(tree); return; }
   if (ds.ss) { slotSel = +ds.ss; picker = null; render(); return; }
   if ('dice' in ds) { S.name = raceName(); if (view === 'start') nameRolled = true; else save(); render(); return; }

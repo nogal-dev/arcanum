@@ -1,6 +1,6 @@
 // Troubles in the world, solved with magic (see data/troubles.ts). While one is active it has a stand-in creature in
 // W.E, so every spell form reaches it the way it reaches enemies; hitEnemy hands those hits to troubleHit instead.
-import type { El, Enemy, Form } from './types';
+import type { El, Enemy, Form, Deed } from './types';
 import { TROUBLES, KINDS, GOOD_FITS, BASE, FIT_BONUS, FOUND_OUT, MIN_ELEMENTS, FIT_NAME, type TroubleDef } from './data/troubles';
 import { ELEMENTS, ELS, FORMS } from './data/magic';
 import { ZONES } from './data/world';
@@ -17,6 +17,8 @@ export interface Trouble {
   recent: number; lastEl: El | null; bad: number; sayT: number; mood: string;
   /** Seconds since it was solved (for the last puffs of steam), or -1. */
   after: number;
+  /** Seconds since it began, and a picture of it taken while it burned (render.ts), for your book. */
+  age: number; snap: string;
 }
 /** A line of rewards on the card: what it was for, how much, and the colour of the number. */
 export type CardRow = [string, string, string];
@@ -49,7 +51,7 @@ export function updateTroubles(dt: number): void {
       if (st?.state === 'done' || ruined(d) || !canHelp(d)) continue;
       if (Math.hypot(W.P.x - d.x, W.P.y - d.y) > 900) continue;
       const ent = standIn(d), k = kindOf(d);
-      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], found: [], recent: 0, lastEl: null, bad: 0, sayT: 0, mood: '', after: -1 };
+      W.trouble = { def: d, v: k.start, down: 0, ent, did: {}, forms: {}, touched: [], found: [], recent: 0, lastEl: null, bad: 0, sayT: 0, mood: '', after: -1, age: 0, snap: '' };
       W.E.push(ent);
       toast(`${whoOf(d)?.name || 'Someone'}: ${d.cry}`, '#ff9a4a');
       W.bubble = { who: d.who, text: d.cry, t: 4 };
@@ -59,6 +61,7 @@ export function updateTroubles(dt: number): void {
   }
   if (t.after >= 0) { t.after += dt; if (t.after > 4) W.trouble = null; return; }
   const k = kindOf(t.def);
+  t.age += dt;
   t.v = Math.min(100, t.v + k.grow * dt);
   if (t.v >= 100) { t.down += dt; if (t.down >= k.grace) { lose(t); return; } }
   else t.down = Math.max(0, t.down - dt * 2);
@@ -126,7 +129,16 @@ function solve(t: Trouble): void {
     ...foundRows(t),
     ['Experience', `+${xp}${xpB ? `, ${FIT_NAME[fit].toLowerCase()} fit +${xpB}` : ''}`, '#dcd6ff'],
   ];
-  W.card = { title: `${t.def.name} saved!`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.thanks}`, rows, c, good: true, big: firstHere, t: 0, life: firstHere ? 8 : 5 };
+  // the sum, per element and form, so the book can close the ledger with a total
+  const tot = new Map<string, number>([[El, base + bonus + firstB]]);
+  if (form) tot.set(FORMS[form].name, (tot.get(FORMS[form].name) || 0) + formB);
+  for (const f of t.found) tot.set(ELEMENTS[f.el].name, (tot.get(ELEMENTS[f.el].name) || 0) + f.n);
+  const total: CardRow = ['Total', [...[...tot].map(([n, v]) => `+${v} ${n}`), `+${xp + xpB} experience`].join(' · '), '#ffd76a'];
+  // The first time a scripted trouble ends, it is written into your book (which opens on it); later endings get a card.
+  const kd = KINDS[t.def.kind], worst = worstOf(t);
+  if (!deedOf(t.def.id)) record(t, 'saved', `You ${kd.did[best][0]}. ${fit === 'perfect' ? 'A perfect fit.' : fit === 'good' ? 'A good fit.' : 'It worked, though slowly.'}${worst ? ` Before that, you ${kd.did[worst][0]}.` : ''}`,
+    `You ${t.def.helped} by ${kd.did[best][1]}.`, [...rows, total]);
+  else W.card = { title: `${t.def.name} saved!`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.thanks}`, rows, c, good: true, big: false, t: 0, life: 5 };
   for (const [r, l] of [[60, .5], [120, .8], [200, 1.1]] as [number, number][]) { ring(t.def.x, t.def.y, r, '#ffd76a', l); ring(t.def.x, t.def.y, r * .7, c, l * .8); }
   say(t, t.def.thanks);
   endTrouble(t); t.after = 0; save();
@@ -137,15 +149,26 @@ function lose(t: Trouble): void {
   const razed = harm > 20 && harm > help;
   if (razed) S.razed = (S.razed || 0) + 1;
   S.troubles = { ...(S.troubles || {}), [t.def.id]: { state: 'lost', at: S.played || 0, razed } };
-  const worst = (Object.entries(t.did) as [El, number][]).filter(([, v]) => v < 0).sort((a, b) => a[1] - b[1])[0]?.[0];
+  const worst = worstOf(t), kd = KINDS[t.def.kind];
   const rows: CardRow[] = [
     ['Saving it', 'nothing: it was lost', '#a29dc8'],
     ...(worst ? [[`Bad choice: ${ELEMENTS[worst].name}`, FIT_NAME[KINDS[t.def.kind].fit[worst]].toLowerCase(), '#ff9a7a'] as CardRow] : []),
     ...foundRows(t),
   ];
-  W.card = { title: razed ? `${t.def.name} burned to the ground` : `${t.def.name} burned down`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.lost}`, rows, c: '#c07060', good: false, big: true, t: 0, life: 7 };
+  if (!deedOf(t.def.id)) record(t, razed ? 'razed' : 'lost',
+    razed ? `You ${kd.did[worst!][0]} until nothing was left.` : `The fire took it before you could put it out.${worst ? ` You ${kd.did[worst][0]}.` : ''}`,
+    razed ? `You burned ${t.def.name} to the ground, ${kd.did[worst!][1]}.` : `${t.def.name} burned down while you were there.`, rows);
+  else W.card = { title: razed ? `${t.def.name} burned to the ground` : `${t.def.name} burned down`, sub: `${whoOf(t.def)?.name || 'They'}: ${t.def.lost}`, rows, c: '#c07060', good: false, big: true, t: 0, life: 7 };
   W.bubble = { who: t.def.who, text: t.def.lost, t: 4 };
   endTrouble(t); W.trouble = null; save();
+}
+const worstOf = (t: Trouble): El | undefined => (Object.entries(t.did) as [El, number][]).filter(([, v]) => v < 0).sort((a, b) => a[1] - b[1])[0]?.[0];
+export const deedOf = (id: string): Deed | undefined => (S.deeds || []).find(d => d.trouble === id);
+/** Write the deed into your book, and open the book on it a moment later (after the celebration). */
+function record(t: Trouble, outcome: Deed['outcome'], after: string, line: string, rows: CardRow[]): void {
+  const d: Deed = { id: `${t.def.id}-${Math.round(S.played || 0)}`, trouble: t.def.id, name: t.def.name, outcome, line, before: t.def.before, after, rows, snap: t.snap, at: S.played || 0 };
+  S.deeds = [...(S.deeds || []), d];
+  W.openDeed = { id: d.id, t: 1.6 };
 }
 function endTrouble(t: Trouble): void { W.E = W.E.filter(e => e !== t.ent); }
 /** Leaving the place: the trouble waits for you to come back (no one is punished for not noticing it). */

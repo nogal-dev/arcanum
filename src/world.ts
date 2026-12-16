@@ -26,6 +26,8 @@ export const W = {
   trouble: null as import('./troubles').Trouble | null,
   /** Someone's words in a speech bubble over them, and the card that sums up a trouble's ending. */
   bubble: null as { who: string; text: string; t: number } | null,
+  /** A deed just written: the book opens on it when the timer runs out (main.ts). */
+  openDeed: null as { id: string; t: number } | null,
   card: null as { title: string; sub: string; rows: import('./troubles').CardRow[]; c: string; good: boolean; big: boolean; t: number; life: number } | null,
   E: [] as Enemy[], PR: [] as Proj[], TR: [] as TrapE[], WV: [] as WaveE[], TE: [] as Tele[],
   SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],

@@ -124,6 +124,8 @@ export interface Save {
   troubles?: Record<string, { state: 'done' | 'lost'; at: number; el?: El; fit?: string; razed?: boolean }>; notes?: string[]; solved?: string[]; thanks?: number;
   /** Troubles you made worse on purpose: the seed of a karma system, later. */
   razed?: number;
+  /** Your deeds: the record in your book of each scripted trouble the first time it ended. */
+  deeds?: Deed[];
   /** Your race, chosen once at the start (older saves: human). */
   race?: import('./data/races').Race;
   xp: Record<MId, number>;
@@ -159,4 +161,17 @@ export interface Save {
   first?: string;
   /** The grimoire's leather: 'robe' (match your robe) or a robe colour name. */
   leather?: string;
+}
+
+/** A page of your book: how a trouble ended, in words, with a picture taken while it happened and what it earned. */
+export interface Deed {
+  id: string; trouble: string; name: string; outcome: 'saved' | 'lost' | 'razed';
+  /** One line for the list ("You helped Pell save his farmhouse by dousing the flames with water."). */
+  line: string;
+  /** The situation as you found it, and what you did. */
+  before: string; after: string;
+  /** The reward ledger: what for, how much, colour. */
+  rows: [string, string, string][];
+  /** A picture of the scene (a small JPEG), and the play time it happened. */
+  snap: string; at: number;
 }

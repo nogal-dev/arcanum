@@ -3,7 +3,7 @@ import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
 import { ZONES } from './data/world';
-import { setHandlers, openTitle, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, grimKey, render } from './ui';
+import { setHandlers, openTitle, openDeed, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, grimKey, render } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 
@@ -26,6 +26,8 @@ function loop(now: number): void {
   const dt = Math.min(.05, (now - last) / 1000);
   last = now;
   if (W.mode === 'play') { update(dt); S.played = (S.played || 0) + dt; }
+  // a deed was just written: after a moment of celebration, the book opens on it
+  if (W.openDeed && W.mode === 'play') { W.openDeed.t -= dt; if (W.openDeed.t <= 0) { const id = W.openDeed.id; W.openDeed = null; openDeed(id); } }
   else if (W.mode === 'dead') { W.deadT -= dt; if (W.deadT <= 0) { respawn(); W.mode = 'play'; } }
   if (W.mode !== 'menu') {
     for (const t of toasts) t.t -= dt;
