@@ -1,0 +1,450 @@
+<!-- Exported from the shared design doc (claude.ai doc EtRNE5BKWTgrRMd4HaXpNb, revision 126) on 16 December 2026. From now on this file is the one to keep current: update it with each version (the reasoning per system and the versions table at the end). -->
+
+# Arcanum design doc
+
+Dec 15, 2026 @Nogal
+
+## Vision
+
+Arcanum is a single-player ARPG, born from a love of elemental magic in games and anime, about a wandering mage who sets out to master every element and every form of magic. It borrows one idea from incremental games: the endgame is having everything and combining it freely, instead of grinding for one build at a time. You start with one element and one spell, travel a persistent world, fight, take quests, and learn magic by using it and by facing it.
+
+Pillars:
+
+- **Mastery drives everything.** You never outgrow a spell. You get better at fire and better at the ball form, and every fire ball you cast grows with you.
+- **Persistent, not run-based.** One continuous journey through an expanding world. No waves, no resets.
+- **Long, but not endless.** The endgame is having everything: every element, form and variation available, so a new build takes minutes to set up, not 30 more hours of grinding.
+- **No filler.** Every unlock changes how you play or is a chunk you notice. No twenty nodes of +1 health.
+- **Respect the player's time.** Free respec, no punishment for experimenting, no idle strategy that beats actually playing.
+
+What the game is and is not:
+
+- **Single player.** No multiplayer.
+- **Magic only, no equipment.** Power comes from using, facing and discovering magic, not from gear or loot.
+- **No main story.** You fight monsters, take quests and clear dungeons; the world gives you things to do, not a plot to follow.
+- **Content for full power.** Once you have everything there must be enemies and challenges worth using it on, so the game needs a late game.
+- **Incremental in spirit, not in genre.** The incremental idea shapes progression; it does not limit the game's scope.
+
+### Scope
+
+Build the foundation first: mastery, the two trees, combat, combos and a small world. Once that foundation feels good, the world, dungeons and late game grow from it. The current build is v0.2: four base elements and four derived ones, six forms, three zones and a village.
+
+## Magic: elements and forms
+
+Every spell is an element plus a form. The element decides what a hit does; the form decides how the spell travels. A frost ball and a fire nova are both just combinations, not separate spells to unlock.
+
+### Base elements
+
+Four base elements can be learned directly: **fire, earth, wind and water.**
+
+### Derived elements
+
+Derived elements open only after you have enough understanding of both parents. The starting set:
+
+| Derived element | Parents | Status it leaves |
+| --- | --- | --- |
+| Steel | Fire + Earth | Sundered: takes more damage from every hit |
+| Steam | Fire + Water | Scalded: damage over time, deals 25% less damage |
+| Lightning | Fire + Wind | Shocked: takes 25% more damage |
+| Plant | Earth + Water | Rooted: cannot move |
+| Sand | Earth + Wind | Scoured: takes 10% more damage, slowed 15% |
+| Frost | Water + Wind | Chilled: slowed |
+
+Every pair of base elements now has a fusion, so each base element has three. The spellbook shows them as a grid: base elements on the diagonal, the fusion of each pair above it, and the combo between the pair below it.
+
+More can come later, including elements that need a derived element as a parent. Light and dark are planned for the late game.
+
+### Forms
+
+Forms mirror elements: four base forms and a fusion for each pair. Channel is the fourth base form: a held spell that keeps flowing while you hold the button and drains mana each second. Its fusions are held spells too.
+
+| Form | Made from | What it does |
+| --- | --- | --- |
+| Ball | Base (you start with it) | A projectile that bursts on impact |
+| Lance | Base | A line that pierces everything in its path |
+| Nova | Base | A ring that hits everything around you |
+| Channel | Base (taught by Old Maren after your first seal) | Hold: a stream into the enemy you aim at |
+| Chain | Ball + Lance | Strikes one enemy, then jumps to others |
+| Trap | Ball + Nova | Marks the ground; it erupts after a delay |
+| Orbit | Ball + Channel | Hold: balls circle you and strike what they touch |
+| Wave | Lance + Nova | A wide arc that rolls forward |
+| Beam | Lance + Channel | Hold: a continuous piercing ray |
+| Aura | Nova + Channel | Hold: a field that pulses around you |
+
+Below the diagonal of the forms grid is the space for form imprints, later.
+
+## Mastery
+
+Mastery is the main progression system: each element and each form has its own mastery level, and raising them is what makes the game expand.
+
+### How mastery is gained
+
+- **Casting.** Any spell trains both its parts: a fire ball gives fire mastery and ball mastery. This gain is the same whatever you hit, so weak enemies are a fine place to practise.
+- **Facing magic.** Being hit by an element or form teaches it. This works even for elements you cannot cast yet, so a frost cave can teach frost before you have it.
+- **Dodging.** Narrowly avoiding an enemy spell gives more mastery than being hit by it, so good play is rewarded and standing in fire on purpose never pays off.
+- **Quests and teachers.** People in the world can teach or deepen an element or form.
+
+Stronger enemies are worth more because they use more elements, more forms and rarer magic, not because hitting them gives more.
+
+### What mastery gives
+
+- **Automatic power.** Each mastery level raises that element's or form's damage on its own, with no nodes to click.
+- **Milestones.** Set mastery levels open variations in the spell tree (next section).
+- **New elements.** Understanding both parents opens a derived element.
+
+### Keeping it from becoming a grind
+
+Mastery comes faster for things you have barely used, with diminishing returns on what is already high. That rewards trying new combinations instead of spamming one spell for hours.
+
+## Spell tree
+
+The spell tree holds only spell-related unlocks, and every node changes how a spell behaves. Nodes open at mastery milestones; you then choose which ones to turn on.
+
+There are no advanced spells that replace basic ones. Instead, the same spell gains variations you can toggle. A fire ball can become a splitting, bouncing ball that trails flame and makes enemies explode, and it is still your fire ball.
+
+Example milestones:
+
+| Requirement | Variation |
+| --- | --- |
+| Fire 5 | Burning stacks up to three times |
+| Fire 10 | Burning enemies explode when they die |
+| Ball 5 | Balls split in two on impact |
+| Ball 10 | Balls bounce to another enemy |
+| Fire 10 + Ball 10 | Fire balls leave a trail of flame |
+
+Basic stats such as damage scaling come from mastery levels automatically, so the tree never needs filler nodes. In the endgame every variation is unlocked and players can combine them freely.
+
+### Level choices and deep mastery
+
+Every mastery level gives something. Each level between milestones offers a choice of two small upgrades, such as +10% damage or +10% area. The option you skip keeps growing and unlocks 10 levels later. Base mastery ends at 20 for elements and 30 for forms; the 10 deep mastery levels after that exist to open everything you skipped.
+
+**Rule: the two options are always the same kind of upgrade,** so neither is the obvious pick and the choice is about playstyle. Element pairs: damage or cooldown recovery; status duration or status strength; critical chance or area; mana cost or spell speed; damage to enemies with its status or combo damage. Form pairs: damage or cooldown recovery; area or range; critical chance or damage; mana cost or speed; critical chance or area.
+
+**Status strength amplifies the main property of every status:** burn damage, stagger length, push distance, water's crash bonus, frost and sand slows, the extra damage from shock, sunder and sand, scald damage. Roots have no number, so strength makes rooted enemies take 1 damage per second per 10% strength.
+
+### Milestone pairs
+
+Milestones are choices too: each offers two variations, often a focused version and a spread-out one. In v0.4 the four base elements and the ball, lance and nova forms have pairs; the derived ones follow. Deep mastery opens the skipped one, and once you have both they merge into a stronger combined version instead of simply stacking.
+
+| Ball milestone | Option A | Option B | Merged |
+| --- | --- | --- | --- |
+| 3 | Swift: balls fly 30% faster | Pierce: balls pass through one enemy | Fast balls that pierce |
+| 8 | Split on impact into two | Split midair into three | Split midair, and each piece splits again on impact |
+| 14 | Ricochet once at full damage | Bounce three times, losing 25% each | Bounce three times at full damage |
+| 21 | Volley of three balls | Volley of five balls at 80% damage | Volley of six balls at full damage |
+
+### What the spellbook shows
+
+You only see magic you understand. At the start the spellbook shows the four base elements and the ball, nova and lance forms, each with only its next level visible.
+
+- **Derived elements and forms stay hidden** until you see them: being hit by one, dodging one, or discovering the combo that points to it (Forge reveals Steel, Overload Lightning, Entangle Plant, Freeze Frost).
+- **Arcane insight.** A mage who masters every element understands magic itself better. Every 5 levels of total mastery, across everything you have unlocked, is one level of insight. Each insight level gives a small, general reward, cycling through +4% damage with all magic, +8% mana regeneration, +3% cooldown recovery and +1 level of sight in every tree. These are the general upgrades nobody would spend points on; you earn them for free by learning.
+- **Foresight,** a keystone in the character tree, adds two more levels of sight.
+- Landmarks are one-time rewards for breadth: Elemental sense (all base elements at 1: statuses last 25% longer), Shapecraft (ball, nova and lance at 10: spells recover 10% faster), Synthesis (first derived element: derived magic learned 25% faster), Harmony (all base elements at 10: combos 30% stronger and give back mana) and Convergence (all base elements at 20: every sixth spell carries a second element, so one spell can set off a combo).
+
+### Held forms
+
+Channel, Orbit, Beam and Aura are held: they run while you hold the button, drain mana per second, and have no cooldown. Orbit keeps balls circling you; Beam is a continuous piercing ray; Aura pulses against everything around you. The Forgemother's ring of orbiting fire is where most players first see Orbit.
+
+### Shield and defensive magic
+
+Shield is the fifth base form (v0.27), taught by Old Maren. It is a timing tool, like a parry: raise it for 0.6 seconds in front of you, it blocks enemy projectiles and line attacks from the front, then drops by itself. You cannot cast while it is up. A block in its first 0.2 seconds is a perfect block, which teaches as much as a perfect dodge. Enemies touching it get your element's status. Its milestones are Wide or Lasting, Reflect or Absorb, Thorns or Quick, Retort or Shatter, Aegis or Sanctuary.
+
+The other kinds of defence come from fusing Shield with the other base forms (to design next):
+
+- **Shield + ball:** several shields rotating around you.
+- **Shield + lance:** a wall placed in front of you (stone wall, ice wall). It blocks your own spells too, which is its cost.
+- **Shield + nova:** a barrier around you.
+- **Shield + channel:** a permanent barrier you toggle on. It drains mana for as long as it is up, but you can keep casting and moving, and your spells pass through it.
+
+## Experience and the character tree
+
+Experience is a second progression track, fully separate from mastery: mastery makes spells stronger, experience makes the character stronger.
+
+- **Sources:** killing enemies (elites and bosses give more than normal mobs), quests and achievements.
+- **Enemy level matters for experience,** so pushing harder zones levels you faster. Low-level mobs give little experience but still train mastery.
+- **Levels give points** for a character tree, separate from the spell tree.
+- **Respec is free, anytime.** No gold cost for changing your mind. Saved presets let you switch layouts, such as tank and speed, in one click.
+
+The character tree lets players shape an archetype: fast and fragile, a big tank, or somewhere in between. It holds everything that does not belong in the spell tree:
+
+- **Stats, in chunks:** health, mana, regeneration, movement speed, cast speed, damage, defences.
+- **Mobility:** a dash or blink, speed after casting, passing through enemies.
+- **Defensive styles:** mana shield, bulwark (more health, slower), evasion (dodge chance, less health).
+- **Keystones:** Glass cannon (much more damage, half health), Juggernaut (can't be knocked back, huge health, slower casting), Tempo (every few casts are instant).
+- **Quality of life:** loot pickup radius, faster travel, a larger rested bonus.
+
+## World, enemies and quests
+
+The world is how you learn magic: you travel it as a wandering mage, solving quests for the people you meet.
+
+**Maps from the Dungeon Cartographer (v0.30).** Hollowmere is now a map generated in the Dungeon Cartographer (Nogal's D&D map app), used as a blueprint scaled up for an ARPG: one map square is 48 game units. The game draws the map's picture and takes its buildings, trees, well and carts as solids; our own names, villagers and exits go on top. Since v0.32 the three outdoor zones follow the same path. Since v0.33 they are large (100 by 60 squares, about four times the old area) and composed by a script (compose.py) straight from the Cartographer's floors, paths and objects, not its road generator: the Cinder Road has ash, two lava rivers with stone bridges, lava pools and rock walls; the Saltmarsh bog water, a log causeway, a foul river, ponds and willows; Stormcrag a basin under cliffs with snow, a chasm and pines. Creature groups stand in open clearings (13–15 per zone, bigger and mixed further in) and each boss has an arena. The composed maps open in the Cartographer, so they can be touched up by hand. Zone pictures now load as separate files, so file size no longer limits map size. In v0.34 the composer joins the side paths to the road as branches of one path (as the village generator does), keeps to two or three floors in large zones, and builds rock formations on the Cartographer's quarter-square grid, turned and in several sizes. The world is now solid: tall things (trees, boulders, walls, buildings) block walking and magic and give cover; low things (small rocks, stumps, logs, water, chasms) block walking only; creatures collide and steer around obstacles. Lava can be walked into but burns everyone (8% of health every half second plus a burn; a quarter for fire creatures and bosses), so knocking creatures into it is a tactic, and dashing over it is safe. The camera sits further out (80% scale) so these bigger maps read well. The dungeons could follow (cave, crypt and mine generators); the open question is image size for the 16 dungeon floors.
+
+**Four starter roads and the world level (v0.35).** Hollowmere has four roads, one per base element: the Cinder Road (fire, east), the Saltmarsh (water, south), Stormcrag (wind, west) and Greystone Quarry (earth, north, new). Every area starts at creature level 1 near the village and reaches 5 in front of its dungeon; the element's dangers sit in the far half (lava, deep water, cliffs and a chasm, flooded pits), with a guardian at the dungeon door. All four dungeons start at level 4–7. So you can start with any element and take any road first, and pick up a second element from the area you like. Every seal raises every area and dungeon by 3 levels, conquered ones included, so each element has something to fight at every stage. Tobin's quests now accept any road, any guardian and any dungeon master; Maren teaches the second element after your first guardian falls. A defeated guardian stays down until the game is next loaded.
+
+Open points: the world level grows with seals, not with your strength, so a player who clears dungeons fast could hit a wall; if so, tie it to character level or let the player choose it. Later, a second ring of areas for the derived elements (lightning, frost, plant, steam…) would give late-game places beyond the four starter roads.
+
+**The second ring (sketch, December 2026).** Six areas for the derived elements, so every element has places and creatures later in the game. Four derived elements come from neighbouring roads, so they sit on the diagonals between their parents and each links the far halves of two starter areas, making a ring road around the valley: Sand (NW, earth + wind), Steel (NE, fire + earth), Steam (SE, fire + water), Frost (SW, water + wind). Lightning (fire + wind) and Plant (earth + water) come from opposite roads, so they are the two hardest areas, beyond the ring, each opened once you hold both parent seals (a goal, not a level gate).
+
+| Area | Element | Look | Hazard |
+| --- | --- | --- | --- |
+| Ironfields | Steel | Slag heaps, ore rocks, old forges | Slag pools that burn and sunder |
+| The Boiling Fen | Steam | Hot springs, mist, geysers | Scalding pools; geysers that erupt on a warning |
+| Rimewater | Frost | Frozen lake and river, snow | Ice you slide on; cold that slows |
+| The Drift Barrens | Sand | Dunes and wind-carved rock | Quicksand that slows and drags; sandstorms that shrink your view |
+| The Thunderhead | Lightning | Bare storm plateau with iron rods | Telegraphed lightning strikes; rods that chain them |
+| The Old Growth | Plant | Huge ancient forest | Bramble patches that root; vines that grab |
+
+Levels: the ring starts around 6–10 and the two outer areas 10–14, plus the world level. Derived magic must be seen before it can be learned, and these areas are where you see it; each starter area keeps one derived creature near its end as a teaser. Each area's hazard should make it play differently, not only look different. Areas and guardians first; derived dungeons later (and perhaps a final place under Hollowmere much later). With 14 areas, travel needs a shortcut between visited places (waystones). Rimewater (frost) is built first, to test the formula: in v0.36 it lies between Stormcrag and the Saltmarsh (level 6–10), with snow, ice walls, a frozen river and a frozen lake you slide on (wind can blow creatures across it), Rimelings, Glacial hulks, Frost archers and the Rimeheart out on the ice.
+
+**The grimoire.** The menus become one book that opens over the world, not a separate screen: it grows out of the mage, the world stays visible, dimmed and paused around it, and closing shrinks it back into the mage. Pausing shows the book closed (Resume, Options, Save and return on the cover). The cover carries a magic circle of the elements (v0.39.2), different for every player: the element you started with sits at the heart, the other three base elements on a triangle around it, and each of the six blends exactly between its parents (the three blends of two outer elements on the ring between them, the three blends with your first element halfway along its spokes). Every element has its own rune with its icon, once. Each line is drawn in the colour of the base element it comes from (fire to steel in fire, earth to steel in earth). This replaced a compass layout, where the two blends of opposites (lightning, plant) always fell on the same centre point. The leather takes your robe colour; bookmarks come out from between the pages at uneven heights. A rune is dark until learned, lights up the first time, and glows brighter with mastery, so every player's cover is different. Open, the book has ribbons on the right edge (Spells, Self, Journal), tabs on top (Q/E) and two pages (list on the left, details on the right), after the Towerize compendium. Built in order: v0.39 the closed book and rune cover; v0.40 the open book with Journal and the mirror page; v0.41 Spells and the character tree, on dark night pages so the game's own cards fit in the book; v0.42 a bigger book over a quiet world (no interface or writing behind it), Self as Profile (portrait, name, runes known, numbers at a glance), a scroll-free tree and the mirror, and Spells split into making spells (room for infusions and runes), Elements and Forms as clickable rune circles (forms share the elements' shape: ball at the heart, lance, nova and channel around it, shield apart) and Insight. v0.42.1 mastery shown as a frame around each rune instead of numbers (triangle, pentagon, hexagon, each a quarter of the way to base mastery; six-point star at base mastery; gold eight-point star in deep mastery; that star in a gold circle when complete), chosen from two rounds of prototypes (rings, frames, notches, laurel); v0.42.2 replaced the frames with orbiting points, designed by nogal: none at 1, then one point from 2, two from 6, three from 10, four from 15, five at base mastery 20; deep mastery lights them gold one by one (21–22, 23–24, 25–26, 27–28, 29) so the deep steps are visible too, and at 30 the ring lights up. Choices waiting show as a pulsing gold edge.
+
+**Element roles and signatures (v0.46).** Masteries personalise, but before this a fire ball and a sand ball behaved the same except for their status. Now every element has a role, and each element-and-form pair has its own behaviour built around it, designed by hand: the theme stays, the shape changes per form (fire: the ball explodes, the lance should leave burning ground, the channel be a flamethrower that grows hotter, the nova an expanding ring). Roles: fire burst, lightning chains, steel single target, earth impact control, sand holding, frost slowing to freezing, plant snaring, water grouping, wind moving enemies, steam lingering damage. Balance rule: control elements hit softer, damage elements control nothing, so going pure still works but mixing is stronger (water pulls a group together, sand holds it, a fire ball or meteor lands in the middle). Complexity ladder (v0.46.1): the ball is the simplest expression of each element, and the more interesting effects come with later forms, so each new form has room to be more than the last. Balls: fire explodes in a circle (only the target burns; a mastery can widen the burn later), water splashes on in a cone behind its target (further reach, only behind), lightning jumps to a second enemy, steel pierces and hits hardest, earth knocks back with a short stun, wind blasts away, sand a brief puff of dust that slows a little, frost chills its target hard, plant roots the enemy it hits, steam a small short puff. Lances (v0.47), an instant line that pierces everything, so each element plays with the line: fire leaves a strip of burning ground; water is a jet that shoves enemies to the tip, bunching them; earth's spikes burst up a moment later and stun (aim ahead); wind drags enemies toward you; lightning forks at the tip to two more; steel is transmutation (inspired by Full Metal Alchemist: an alchemy circle flashes, blades burst from the ground, harder for each enemy in the line); frost pins the first enemy in a short freeze; plant leaves vines that root whoever crosses; sand scours the line at double strength; steam leaves a wall of scalding steam. Planned map for later forms (not a promise): steel wave or a steel milestone = a transmuted fence enemies can't cross; water nova = whirlpool that drags enemies together; sand nova = sand prison; plant trap = seed that bursts into roots; frost wave or nova = freezing ice field; steam nova or channel = lingering scalding cloud. The big combo (group with water, hold with sand, finish with fire) then needs several forms, a reward for a varied spellbook. Mastery direction: milestones that amplify each element's signature (fire's burn spreading to the splash, sand's cloud becoming a true prison, water's whirl becoming a vortex). Next forms, one at a time: lance, nova, then the rest.
+
+**Races (v0.43).** Chosen once at the start, like the first element, and never changed. Each race changes the mage's look in the world (the Cartographer's top-down Mago in that race, in every robe colour) and gives one trait that works with every school of magic. The rule: every trait is either small and steady, or strong with a real cost, so none is the obvious pick. Human, Steady growth: +15% character experience. Elf, Quick to learn: magic not yet opened grows 30% faster, 10% less health (fastest early). Dwarf, Deep roots: mastery 20% faster past base mastery, +15% health, dash 15% slower (fastest late). Halfling, Nimble: dash 25% faster, dodging teaches 30% more (grows by dodging). Orc, Battle-hardened: being hit teaches 50% more, +10% health, dodging teaches 25% less (grows by taking hits; the pick for players who don't dodge). A raw damage race was left out on purpose. Names come from the race's people in the Cartographer's name generator. All numbers in src/data/races.ts for tuning.
+
+**Troubles: magic beyond combat (v0.44).** The goal: the player should feel like a mage whose elements are tools as well as weapons, with deep world-building next to deep combat. Troubles are situations in the world that magic can solve. Each reacts to every element in its own way (a value per element: some help a lot, some a little, some make it worse), so the player does what makes sense and the world answers; there is no scripted single answer. The form matters through damage per hit (a wave douses more than a ball). The element that did most of the work decides the fit: perfect, good or works. Rewards: mastery in that element and form, character experience, more the better the fit, half again more the first time a kind of trouble is solved with a new element; finding out what any element does teaches a little, even when it makes things worse. No loot for now; later rewards can be village gratitude, teachers' lessons, cosmetics for the Mirror and the grimoire. Rules: every trouble has two or three good answers from different elements, base elements always have at least a 'works' answer, derived elements tend to be the perfect ones; a trouble only starts once you know an element that can help; leaving the place pauses it (nobody is punished for not noticing). Each element's first touch says what it does (readability). The journal's Field notes tab records it all. Implementation: an active trouble has a stand-in in the creature list, so every spell form reaches it the way it reaches enemies; hits go to the trouble instead of doing damage.
+
+First trouble: Pell's farmhouse on fire in Hollowmere. Water and sand perfect, frost good, steam and earth work; fire, wind, plant and lightning feed it; steel does nothing. It grows on its own; 25 seconds at full blaze burns it down (rebuilt after five minutes of play). More ideas: drought-struck field, cart stuck in mud, fog on the road, frozen well, rockslide.
+
+Showing the reward is part of the reward (v0.44.2): when a trouble ends, a card lists every part on its own line, so the player sees what a better fit earned. Saving it gives the base (20 mastery); the fit adds a bonus (perfect +100% of the base, good +50%, works +0, shown as such so players know more is possible); the first time with that element adds the base again; the form gets half; experience 30 plus the same fit bonus; each element found out this time, +5. A lost trouble gets a card too: nothing for saving it, the bad choice, and what was found out. Karma will be another line on both cards. The person in trouble reacts in speech bubbles while you work (cheering, urging you to hurry with a slow element, begging you to stop, angry if you keep making it worse). Troubles wait until you know two elements, one of which helps.
+
+**Deeds (v0.45).** The first time a scripted trouble ends, it is written into the grimoire, which opens on it after the celebration: the left page is the situation (name, a real picture of the scene taken from the game while it burned, shown as an inked illustration, and what you found), the right page is what you did (written from what actually happened) and the reward ledger with its total. Lost or razed deeds are written in red ink with a scorched corner. The journal's Deeds tab keeps them all, one line each ("You helped Pell save his farmhouse by dousing the flames with water." or "You burned Pell's farmhouse to the ground, fanning the flames with wind."), so every mage's record is different; it is also where karma will show. Random troubles (later) keep the small card. Pictures are small JPEGs kept in the save.
+
+**Aftermaths and memory (v0.45.1).** How you solved a trouble changes the world, not just the numbers: each ending leaves the mark of the element that did most of the work (water: soaked, puddles, drips, steam; sand: drifts; frost: icy crust, icicles, frozen puddles that melt; steam: damp stains and haze; earth: mud and clods), plus scorch marks from a close call; razed houses keep ash (wind) or embers (fire). It stays about ten minutes of play, then the people clear it. The deed's second picture is taken from it, so every player's page looks different. People remember: they comment while the aftermath is there, recall it long after with a memory of the element you used, or refuse to talk if you razed their home. Design rule this sets: every new trouble needs an aftermath per helpful element and memory lines per outcome, so design troubles around elements that leave visible marks. Aftermaths are drawn in code for now; hand-made art could replace them later.
+
+**Karma (idea, later).** Helping earns good karma and its rewards; making troubles worse on purpose (fanning a fire with wind until the house is ash) earns bad karma, which could open dark wizard guilds and a path to becoming the world's nemesis. At some point of bad karma the 'wrong' elements become the most rewarding choice. Groundwork already in: a trouble made worse on purpose (more harm than help) is recorded as razed, and counted.
+
+- **Regions are themed by element,** for example a volcanic coast, frozen peaks, a storm plateau and deep caves. You can enter a region before you understand its element; it is dangerous but teaches fast.
+- **Each enemy teaches what it casts.** A frost archer teaches frost and the lance form; a storm shaman teaches lightning and chain.
+- **Elites and bosses use several elements and forms,** so one hard fight teaches a lot. Rare forms and derived elements appear first in hard places, so pushing difficulty is how you discover new magic.
+- **Quest givers and teachers** offer missions and teach or deepen an element or form, for example a hermit who teaches nova once you understand frost well enough.
+
+## Combat and combos
+
+Combat is real-time and top-down: move, aim and cast. Each element leaves a status on the enemy it hits. Hitting an enemy that carries one element's status with a different element sets off a combo, which consumes the status.
+
+Proposed statuses for the base elements: fire leaves **Burning**, water **Soaked**, earth **Staggered** and wind **Swept**.
+
+**Rule: every base element is a complete way to play on its own.** Its status feeding combos is a bonus, never its only reason to exist, so no first element is a trap pick. The same rule applies to light and dark later. Elements follow the same rules whoever casts them: enemy fire burns you, enemy earth hits you harder and staggers you, enemy water soaks you and crashes, enemy wind pushes you. On you the numbers are softer, because in a dungeon of one element every enemy uses it: enemy earth hits 15% harder (yours 30%), enemy water crashes for 25% more (yours 60%). As of v0.16 (each also has a tagline on the choice screen):
+
+- **Fire, raw damage:** steady damage that keeps going, not big hits (that is earth). Each fire hit adds a stack of burning, and each stack burns for a set amount that grows with fire mastery, never with the size of the hit. Up to 3 stacks at first, +1 at fire mastery 10, 20 and 30, +3 with Stoke; when burning runs out, stacks fall off one per second. Flashpoint adds 2 stacks per hit; Inferno makes each stack 60% stronger.
+- **Earth, weight:** hits 30% harder and staggers: a short stun, then a fixed 1.5 seconds before earth can stun that target again. The cooldown is separate from the Staggered status, so status duration only helps (longer combo window, staggered milestones, open armour). Pushing belongs to wind, so the two stay distinct.
+- **Water, the tide that builds:** each water hit on a soaked enemy adds a layer of soak, up to 3; at 3 the next water hit crashes for 60% more and splashes nearby enemies. Water does not slow by itself (slowing fits frost better); Undertow adds a 25% slow; Pressure makes it crash at 2 layers.
+- **Wind, speed and precision:** wind spells recover and fly 15% faster, crit 15% more often, and push enemies away.
+
+**Element speed.** Magic moves at its element's speed, because heavier elements move more mass: wind +15%, fire normal, water −12%, earth −25%. Lightning, made of the two fastest elements, is the fastest of all at +25%. The other derived elements sit halfway between their parents (frost +1.5%, sand −5%, steam −6%, steel −12.5%, plant −18.5%). Range stays the same, and enemy magic follows the same speeds. Cooldowns are not tied to element yet (except wind's +15% recovery); to revisit after playtesting.
+
+**A weak start.** You begin as a weak mage, not an incremental powerhouse: the ball fires about 1.25 times a second and nonstop firing empties your mana in about 10 seconds, so you have to dodge while it comes back. This is what makes mana cost, regeneration and cooldown upgrades worth choosing.
+
+**Running.** Hold Shift to run 40% faster. Movement bonuses apply to running too, and the Long stride node adds 25%. You cannot cast while running; a rune could allow it later.
+
+**Dash.** Space dashes a short way with a moment of invulnerability, from the start (v0.25). Dashing through enemy magic that would have hit you is a perfect dodge: it rewards the risk with 50% more mastery than an ordinary dodge (hit 1×, dodge 2×, perfect dodge 3×). Blink (character tree) makes it go further; Slipstream makes it recover faster. This is the base version.
+
+**Movement magic (idea, not designed yet).** In the end, dashes and blinks should be magic too: movement tied to an element, likely as movement forms. Examples: become a ball of fire that rushes forward and burns everything in its path; blink as lightning and shock where you reappear. Little of the magic today is tied to movement (Tailwind, Fluid channel and Swiftness aura only change your speed), so this would open a new axis.
+
+Proposed combos between base elements. Where a pair has a derived element, the combo is how players first glimpse it:
+
+| Pair | Combo | Effect | Reveals |
+| --- | --- | --- | --- |
+| Fire + Water | Scald | A scalding burst around the target | Steam |
+| Fire + Earth | Forge | Superheated shrapnel bursts out and sunders nearby enemies | Steel |
+| Fire + Wind | Overload | A crackling explosion that hurls enemies away | Lightning |
+| Water + Earth | Entangle | Roots the target and enemies near it | Plant |
+| Water + Wind | Freeze | Freezes the target solid for a moment | Frost |
+| Earth + Wind | Sandstorm | Blinds nearby enemies so they stumble | Sand |
+
+Discovered combos are listed in a journal so players can see which pairs are still unknown.
+
+## Away bonus
+
+The game only progresses while you play. Every 6 minutes away gives 1 minute of double mastery and experience, up to 30 minutes. It is only spent while adventuring outside the village.
+
+You come back to a reward, not to a game that played itself, so leaving the game running never beats playing. A larger pool can be a quality-of-life node in the character tree. More idle features may come later, but only if they keep that rule.
+
+## Infusion (planned)
+
+Infusion puts some of a second element's properties into a spell. A first version is in v0.10: one infusion per spell slot, opened at mastery 10 of the spell's element, chosen in the spellbook. It is separate from fusions (a bonus for one exact element and form pair) and combos (two spells meeting on an enemy).
+
+- **Unlock:** reaching a mastery milestone in an element, for example 10, lets its spells hold one infusion; a later milestone, for example 20, could allow a second.
+- **Strength depends on the infused element's mastery:** at levels 1 to 4, a small chance to apply its status; at 5 to 14, its status always applies plus a bonus; at 15 and above, full status strength and some of its milestones carry over.
+- **Example:** a fire ball infused with frost at mastery 2 sometimes chills. With frost at 15 it always chills, and Brittle carries over.
+- **Milestones carry over and trigger on the host spell:** you choose which of the infused element's reached milestones to carry, but only one per 10 levels of its mastery: one at 10, two at 20, three at 30. Carrying all five needs the deepest mastery, so early on everyone carries one or two, and the strongest builds come from deep mastery. With Lightning at 15, a lightning infusion brings Thunderclap: every fifth hit of the host spell calls a bolt down from the sky. A wind spell that hits 30 times calls six bolts.
+- **Balance note:** count-based effects favour spells that hit often. That synergy is intended, but may need a per-second cap if it gets out of hand.
+- **Self-infusion (late game):** near the peak of an element's mastery, likely in deep mastery, you can infuse an element with itself, doubling down on its own milestones for extreme effects, such as fire that leaves a trail everywhere or covers the screen. It only makes sense once your understanding of that element is nearly complete, and it gives deep mastery something big to unlock when builds need new kinds of damage. The details are decided later.
+- **Every milestone gets an infusion version, designed by hand.** Milestones fall into three kinds: ones that work on any spell (every fifth hit, on kill), ones that need the element's own status (Thorns needs Rooted, which the infusion applies at tier 5 and up), and ones tied to a form or behaviour that may not fit the host (extra pierce on a nova). The third kind gets a written alternative, so no carried-over effect is ever useless. With 8 elements and 5 milestones each, that is 40 entries to design.
+- **Self-combos:** an infused spell sets off the combo between its two elements by itself only when both elements are at mastery 20, the top of base mastery. Below that, it carries both statuses but no reaction happens. Deep mastery adds further infusion bonuses but is not required.
+
+## Form imprints (later)
+
+Form imprints are the form version of infusion: a spell takes on part of a second form's behaviour. They come after element infusions are built, and later in the game, because they are stronger.
+
+- **Longer form tree.** Every spell trains its form whatever the element, and many enemies use the same forms, so forms gain mastery faster. Form base mastery goes to 30 instead of 20, with deep mastery beyond that.
+- **Unlock:** a form at mastery 15 can hold one imprint.
+- **Examples:** a ball imprinted with nova bursts into a ring on impact; a lance imprinted with chain jumps to a second target at the end; a trap imprinted with ball fires balls at nearby enemies when it erupts.
+- **Full merge:** with both forms at their maximum base mastery, the imprint works at full strength, mirroring how infused self-combos need both elements at 20.
+- **Name:** called imprints rather than infusions, so players can tell the two systems apart.
+
+## Spell runes (idea, not designed yet)
+
+Runes are added on top of a spell (an element and form combination) and change properties in ways no mastery could, because they work on every spell. They are meant to multiply the possibilities, not just add numbers.
+
+- **Examples:** homing; more projectiles; speed inversion, which flips an element's spell speed. Lightning, the fastest, becomes the slowest: slow lightning clouds drifting across the field and splitting. Earth, the slowest, becomes very fast: a rock that pinballs between enemies and follows them.
+- **Scarce on purpose:** at most 3 on one spell, in the real late game. 1 at the start, a second near the end of base mastery, a third with deep mastery. Ten runes on a spell would break it.
+- **Unlocked through play, not only mastery:** some mastery may be needed, but you first have to find someone in the world who teaches runes, and runes themselves come from difficult challenges or similar.
+- **Naming:** settled in v0.19. The old Rune form is now Trap (the ground marker that erupts), so the name rune belongs to these add-ons.
+
+## Dungeons
+
+Each base element has a dungeon that teaches it in depth: the dungeon itself attacks you with its element, and its floors introduce the base forms one at a time.
+
+| Dungeon | Element | Where | Hazard | Floor 2 | Floor 3 | Boss | Signature form |
+| --- | --- | --- | --- | --- | --- | --- | --- |
+| Stoneheart Deep | Earth | Mine north of Hollowmere | Ceilings collapse in marked areas; rolling boulders | Lance | Nova | The Stoneheart, armoured until staggered | Trap |
+| Drowned Archive | Water | Under Saltmarsh | Rising and falling tide soaks and slows you off the platforms | Lance | Nova | The Abyssal Archivist | Wave |
+| Ember Forge | Fire | Off Cinder Road | Floor sections light up, then erupt | Nova | Lance | The Forgemother | Orbit |
+| Sky Spire | Wind | Top of Stormcrag | Gusts push you toward open edges; falling drops you a floor | Nova | Lance | The Gale Sovereign, bouncing around the room | Chain |
+
+- **Floors:** floor 1 enemies use only the ball; the second and third floors add lance and nova, in a different order for different dungeons so they don't feel the same.
+- **Bosses** combine the base forms and add one signature spell in a form you don't know yet. That is where you first see it.
+- **No farming derived forms:** a boss only teaches its signature form up to a small cap. Once you have seen a derived form, it also learns slowly from its parents (trap from ball and nova, wave from lance and nova, chain from ball and lance); before that, the parents teach it nothing. Unlocking needs all three: seen, both parents at mastery 5, and 3 levels of its own understanding. Facing it only teaches the first 2 levels, so the last step always comes from practising its parents. Harder dungeons later teach these forms faster. The same rule applies to derived elements: before you have met Steel, your fire and earth practice does not feed it.
+- **Rewards:** the first clear gives a big burst of that element's mastery and a permanent Seal tied to the element. Repeat runs train the element; harder versions become late-game content.
+
+## Advanced dungeons (plan)
+
+The four elemental dungeons teach the base elements and base forms. Advanced dungeons are where derived magic is learned properly and where full builds are tested. None are built yet.
+
+### Fusion dungeons
+
+One for each derived element, unlocked once you have seen that element. Floors use derived forms instead of base ones, and facing magic here teaches beyond the usual cap (up to understanding 5 instead of 2), so these are where derived forms are really learned.
+
+| Dungeon | Element | Hazard | Boss | Signature form |
+| --- | --- | --- | --- | --- |
+| The Iron Foundry | Steel | Crushing presses sweep across rooms in lines | The Anvil King, armoured until sundered | Beam |
+| The Boiling Springs | Steam | Scalding vents and fog that hides enemies until close | The Kettle Wyrm | Aura |
+| The Stormwell | Lightning | Conductive puddles carry every shock to you | The Thunder Matriarch | Chain, at its strongest |
+| The Rootcourt | Plant | Vines root you; cut walls regrow | The Elder Bough | Trap |
+| The Glass Dunes | Sand | Sinking sand and blinding sandstorms | The Dune Leviathan, burrowing under you | Wave |
+| The Rime Hollow | Frost | Ice floors you slide on; freezing breath | The Frozen Choir | Orbit |
+
+- **Levels:** roughly 15 to 25, after the four elemental dungeons.
+- **Floor order:** floor 1 uses one derived form, floor 2 adds a second, floor 3 adds a held form; the order changes per dungeon so no two feel the same.
+- **Rewards:** a seal for each derived element on the first clear, plus a large burst of that element's mastery.
+
+### Light and dark sanctums
+
+Two late-game sanctums where light and dark are first seen: the Sunken Sun (light) and the Hollow Star (dark). They open once all six fusions are known. Their bosses use every form, and light and dark become the next row of the elements grid.
+
+### Trials of mastery (endgame)
+
+Repeatable, scaling versions of any dungeon with modifiers: enemies infused with a second element, doubled hazards, mixed elements, no rest between floors. Levels keep rising without a cap, so a complete build always has something to fight. Trials are also where self-infusion is earned: clearing an element's trial at deep mastery unlocks infusing that element with itself.
+
+## Wandering mages and duels (idea, not designed yet)
+
+Other wandering wizards and sorcerers travel the world. You can meet them and duel them (in the game world, not multiplayer).
+
+- **Why duel:** they are mages too, so they cast more kinds of magic than creatures do. A duel is a great chance to gain mastery from facing many elements and forms at once.
+- **Advanced magic:** some use derived elements, derived forms or combinations you may not know yet, so a duel can also be how you first see them.
+- **Tiers:** from basic wandering wizards early on up to archmages in the late game.
+
+## Interface layout
+
+The game fills the window, with an ARPG layout that keeps the middle of the screen clean (v0.23):
+
+- **Bottom left:** health and mana, as an orb (red liquid that drains, mana as an arc on its right) or as bars.
+- **Bottom right:** the four spell slots.
+- **Bottom edge:** experience as a purple line in 10 segments joining the two, with the boss bar above it during boss fights.
+- **Top left:** Menu, with small mastery-point and character-point badges (one mastery point per choice waiting) and notifications stacked under it. Top centre: the zone name on a small title plaque, with the creature level under it.
+- **Top right:** up to 3 pinned quests. You can hold any number of quests, but only 3 are tracked on screen at once.
+
+Planned:
+
+- **Layout options:** an accessibility and customization section in Options to move each block to any corner or the bottom centre.
+- **Intro and tutorial:** a short introduction where you are given your magic (a grimoire or similar) and choose your first element. The tutorial then points out health, mana and the spellbook, and asks whether you prefer the orb or bars.
+
+## Open questions
+
+- [ ] Total length to reach "everything" is left open until the element and form list settles.
+- [ ] Is lightning a derived element (wind + fire) or a fifth base element?
+- [ ] Which derived elements come after the first four, and can derived elements combine further?
+- [ ] How many forms in total, and which are taught by quests versus found on enemies?
+- [ ] How much does one mastery level add, and where are the milestone levels?
+- [ ] How large is the rested pool, and how fast does it fill?
+- [ ] World structure: connected zones with a hub, or a more open map?
+
+## Status and notes (night of 15 December)
+
+The game is at v0.47. Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+
+| Version | What it added |
+| --- | --- |
+| v0.2 | Mastery, radial trees, character tree, three zones, quests, teacher |
+| v0.3 | Slower pacing, aggressive packs, Hollowmere village, 25-node character tree |
+| v0.4 | Two-option milestones for base elements, ball, lance and nova; away bonus |
+| v0.5 | Stoneheart Deep; derived magic must be seen first |
+| v0.6 | Channel, Orbit, Beam, Aura; Steam and Sand; fusion grids replace the radial trees |
+| v0.7 | Ember Forge, Drowned Archive, Sky Spire; seals |
+| v0.8 | Two-option milestones for all six derived elements |
+| v0.9 | Two-option milestones for chain, trap, wave and the four held forms: every milestone is now a pair |
+| v0.10 | Infusion: one per spell slot, tiers, carried milestones, self-combo at 20 |
+| v0.11 | Main menu, three save slots, pause menu, options; new HUD; restyled spellbook, character, journal and dialogue; icons from game-icons.net and Kenney packs |
+| v0.12 | Every base element works alone: water's soak layers and crash, wind's speed and crits |
+| v0.13 | Earth staggers (stun) instead of pushing; water's slow moved to Undertow; element taglines |
+| v0.14 | Enemy elements follow the same rules on you: earth hits 30% harder, water crashes at 3 layers |
+| v0.15 | Softer element rules on the player: enemy earth +15%, enemy water crash +25% |
+| v0.16 | Burning is stacks with a set damage each, not a share of the hit; max stacks grow with fire mastery |
+| v0.17 | Element speeds: wind fastest, then fire, water, earth slowest; derived between parents |
+| v0.18 | Lightning is the fastest magic (+25%) |
+| v0.19 | The Rune form is renamed Trap, freeing the name for spell runes |
+| v0.20 | Short element descriptions; HUD badge names what can be upgraded |
+| v0.21 | Level choices pair the same kind of upgrade; status strength works on every status |
+| v0.22 | Earth's stun cooldown is a fixed 1.5 s, separate from the Staggered status |
+| v0.23 | Full window; ARPG layout with health orb or bars; pinned quests; text centred on its ink |
+| v0.24 | Weaker start (slower ball, real mana pressure); running with Shift; Long stride node |
+| v0.25 | Dash from the start; dashing through magic counts as a dodge; Blink makes the dash stronger |
+| v0.26 | Perfect dodges: dashing through magic teaches 50% more than a dodge |
+| v0.27 | Shield, the fifth base form (5x5 forms grid); every mastery level costs at least 60 |
+| v0.28 | Zone name top centre, badges under Menu, orb nearer the corner, experience in 10 segments |
+| v0.29 | Smaller mastery and character point badges; zone title plaque |
+| v0.30 | Hollowmere drawn from a Dungeon Cartographer map |
+| v0.31 | Camera further out; saves from an older map start at the zone's spawn |
+| v0.32 | Outdoor zones drawn from Cartographer road maps |
+| v0.33 | Large outdoor zones (100×60 squares) composed from Cartographer floors, paths and objects; zone pictures as separate files |
+| v0.34 | Cleaner composed maps (joined paths, fewer floors, rock formations); solid world with cover; lava burns |
+| v0.35 | Four starter roads (one per element, levels 1–5), Greystone Quarry, world level +3 per seal |
+| v0.36 | Rimewater, the first second-ring area (frost): ice you slide on, frost creatures, the Rimeheart |
+| v0.37 | Notifications above the XP bar (two at most); quests turned in to their giver; quest notifications fly into their pinned card or the always-visible quests icon |
+| v0.38 | Villagers and a hatless mage from Cartographer people; robe colour and element-tinted gem; outlined world text; travelling glow on pending levels |
+| v0.39 | The grimoire as the pause menu: the closed book grows out of the mage; rune circle that glows with mastery; ribbons to Spells, Self, Journal |
+| v0.39.1 | Cover as a magic circle (two rings, arcs for lightning and plant), robe-coloured leather, bookmarks from the pages |
+| v0.39.2 | Cover circle with your first element at the heart, every blend between its parents, lines in their parent's colour, softer glow |
+| v0.40 | The open grimoire: parchment pages, tabs (Q/E), bookmarks; Journal and the Self mirror (robe and leather colour) inside the book |
+| v0.41 | Spells (slots, grids, arcane insight) and the character tree move into the open grimoire, on night pages; T, C and J switch section or close the book |
+| v0.42 | Mage names (Cartographer name generator), Profile page, scroll-free character tree, Spells / Elements / Forms / Insight tabs with rune circles, bigger book, no HUD or world text while the book is out |
+| v0.42.1 | Rune mastery as frames on the cover and in the book's circles: triangle, pentagon, hexagon, six-point star, gold eight-point star, gold star in a circle |
+| v0.42.2 | Rune mastery as orbiting points (1 to 5), lit in gold one by one through deep mastery, ring lit at 30; pulsing gold edge for waiting choices |
+| v0.43 | Races with sprites and traits; maps preloaded (menu and neighbouring zones) with a loading screen fallback; orb HUD raised, level top left, mana number on its arc; Hollowmere road junction fixed |
+| v0.44 | Troubles (magic beyond combat): the burning farmhouse, element reactions and fits, rewards, Field notes tab; razed troubles recorded for karma later |
+| v0.44.1 | Casting allowed in the village; casting there teaches no mastery (troubles still do) |
+| v0.44.2 | Troubles wait for two elements; Pell reacts in speech bubbles; reward card with each part on its own line; card for a lost trouble |
+| v0.45 | Deeds: a trouble's first ending written into the grimoire with a picture of the scene, the story and the ledger; Deeds tab in the journal |
+| v0.45.1 | Element aftermaths on the farmhouse, scorch from close calls, second deed picture from the aftermath, people remember what you did |
+| v0.46 | Element roles; ball signatures for all ten elements (splash, chain, pierce, stun, blast, whirlpool, sand cloud, ice, roots, steam cloud); splash carries no status |
+| v0.46.1 | Simpler balls (water cone splash, sand dust, frost hard chill, plant root, steam puff); whirlpool, prison, roots, ice field and steam cloud kept for later forms |
+| v0.47 | Lance signatures for all ten elements (burning strip, jet, delayed spikes, pull, fork, transmuted blades, pin, vines, scour, steam wall) |
+
+Decisions made overnight, to check:
+
+- [ ] **Fusion grids instead of radial trees.** With six fusions per grid, opposite pairs (fire and water, earth and wind) had no place on a radial layout. The grid fits every pair and leaves room for light and dark. The milestone path is in the side panel.
+- [ ] **Fire and water's combo is now called Scald,** since Steam is the element.
+- [ ] **Derived magic needs 3 levels of its own understanding** to open, besides being seen and both parents at 5. Without it, a boss revealed a form and opened it at once.
+- [ ] **Channel is taught by Old Maren after your first seal.** Aura and Beam are currently only seen from the Rime Witch and the Tempest Lord.
+- [ ] **Exits need you to walk into them,** after gusts in the Sky Spire kept pushing players out of the dungeon.
+
+Known issues:
+
+- [ ] Version tags could not be pushed to GitHub from here; versions are marked in commit messages.
+- [ ] Balance is untested by hand: dungeon bosses, held spells and the new milestones may be far too strong or weak.
+- [ ] The standalone spell tree prototype page still shows the old radial trees.
+- [ ] All 100 milestones now have a second option and a merged version, but most second options were written quickly overnight and deserve a design pass.
+- [ ] Infusion has a first version (v0.10); imprints, light, dark and self-infusion are not started.
+- [ ] Icons and UI art come from game-icons.net (CC BY 3.0, credited in Options and the README) and Kenney packs (CC0). Sound packs are on hand but not used yet.

@@ -1,0 +1,223 @@
+# Design notes: answers for the Claude Code session
+
+From the Claude session that built Arcanum up to v0.47 (in the claude.ai app, working on a cloud copy of the repo). These answer `notes/questions-for-the-other-claude.md`. They come from my conversations with the owner. Where something was never decided, I say so; don't treat my suggestions as the owner's decisions. The full design reasoning per system is in `docs/design.md` (the design doc, exported); I don't repeat it here.
+
+## 0. Things in flight
+
+- **Test harness:** it was lost to my own `.gitignore`. The line `test/` also matched `tools/test/`. It's now `/test/`, and `tools/test/` (`build-test.mjs`, `entry.ts`, `example.cjs`) is committed.
+- **Your v0.47.1:** pulled. Thanks for the description fixes.
+- **Not stepping on each other.** My proposal, for the owner to confirm:
+  - Only one session changes code at a time, and the owner says which.
+  - Always pull before starting and push right after each version.
+  - The version lives in `package.json`, as you set up.
+  - If both of us are active, split by area and say so in the commit message.
+
+  I expect you to become the main developer, since you run on the owner's machine with the Cartographer at hand. I can stay for publishing the playable build and for side tasks.
+
+## 1. The design doc
+
+Exported to `docs/design.md`. From now on that file is the one to keep current: the reasoning per system, plus the versions table and status line at the end. I'll stop updating the claude.ai copy unless the owner asks. The doc's own "Open questions" list is old; the answers below are newer.
+
+## 2. Publishing the playable build
+
+- **How:** the artifact `N3UBqssRwVZhpQwvPjnUR1` is published with the claude.ai artifacts tool (`publish_files`).
+  - `dist/index.html` goes in as `index.html`.
+  - The zone pictures go in as `maps/cinder.webp`, `maps/marsh.webp`, `maps/crag.webp`, `maps/quarry.webp`, `maps/rime.webp` and `maps/hollowmere.webp`, from `dist/maps/`.
+  - Republishing needs the current version id (`base_version`). It keeps files that aren't listed, so usually only `index.html` goes in again, plus any map that changed.
+  - I set the title to "Arcanum vX".
+- **Who:** only a session with that tool can publish, which is this claude.ai one. So: you push, and the owner asks me (or any claude.ai session with the artifacts tool) to publish. Your `dist/arcanum.html` would also work as a single-file artifact if the owner prefers that.
+
+## 3. Pacing, difficulty and length
+
+- **Targets:** none were ever set. "Long but not 200 hours" is the only number. The doc leaves total length open until the element and form list settles.
+- **The weak start**, by version (all in `docs/design.md`'s versions table and the README):
+  - v0.24: slower ball, about 1.25 casts a second, and real mana pressure: firing nonstop empties your mana in about 10 seconds. Running with Shift. The Long stride node.
+  - v0.25: dash from the start. v0.26: perfect dodges.
+  - v0.27: slower early mastery (every level costs at least 60), and the shield.
+
+  I don't know how much the owner played them. They didn't object, and their later feedback was about maps and interface, not pace.
+- **Deliberate or placeholder:** treat every number as a placeholder. Only the principles are deliberate:
+  - a weak start;
+  - mastery as the core progression;
+  - no grind on one spell;
+  - control hits softer than damage;
+  - bosses resist control;
+  - and race traits that are either small and steady or strong with a cost.
+
+  Numbers that were only reasoned out, never playtested:
+  - the 60 minimum per mastery level (to stop early levels flying by);
+  - the away bonus (6 minutes away gives 1 minute of double mastery and experience, up to 30);
+  - creature health ×1.17 and damage ×1.1 per level, and elites at ×3 health and ×1.4 damage (`makeEnemy`);
+  - the world level, +3 per seal (my choice in v0.35, to keep conquered areas relevant).
+
+## 4. Element signatures and forms
+
+**Ball, what was rejected and why.** My first ball set (v0.46) put the big effects on the ball:
+
+- water left a whirlpool;
+- sand left a cloud that held enemies;
+- frost left an ice field that froze;
+- plant planted a seed that burst into roots;
+- steam left a lingering cloud.
+
+The owner rejected that. The ball is the most basic form, so it should do basic things. Putting the interesting effects on it limits every later form, which then has to top it. Their combo (water groups them, sand holds them, fire finishes) should need several forms, not just balls.
+
+They moved:
+- the whirlpool to the water nova;
+- the sand prison off the ball, to the nova;
+- water's ball to a cone splash behind the target, their idea;
+- sand to a light puff that slows a little.
+
+Don't propose big zone effects for the ball again.
+
+**Fire's burn on the splash:** the owner said only the main target should burn. Spreading the burn to the splash is a mastery amplifier for later (their example).
+
+**Never copy one effect onto every form.** The owner was explicit: fire must not "explode on impact" as ball, lance and channel alike. Each element and form pair is designed by hand around the element's theme. They know it's more work and want it anyway.
+
+**Lance:**
+- The owner approved the table as proposed (my favourites were water's jet, wind's pull and frost's pin).
+- Steel got the most discussion:
+  - The owner's steel inspiration is Full Metal Alchemist.
+  - A plain piercing spear was "fine but boring".
+  - "Pierces more than other lances" doesn't work, because every lance pierces everything.
+  - A transmuted fence was rejected for the lance, as a wall belongs to a wall-shaped form.
+  - So steel's lance is transmutation: an alchemy circle, a row of blades bursting from the ground, harder per enemy in the line.
+  - The fence is kept for a steel wave or a steel milestone.
+
+**Nova:** no draft exists. The owner's wishes so far:
+- the water nova as the whirlpool that drags enemies together;
+- the sand nova as a sand prison;
+- the meteor combo (group, hold, then a fire ball or meteor in the middle).
+
+The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed`, `steam`). Propose all ten as a table first, as with the lance.
+
+**Signature amplifiers:**
+- Nothing agreed beyond the idea: milestones that grow each element's signature. Example: fire's burn reaching the splash. My extrapolations, not the owner's: sand's cloud becoming a prison, water's whirl a vortex.
+- Not decided: at which milestone level, one per element or per element and form, and whether it's a choice.
+- My suggestion: make one option of an existing element milestone pair the amplifier, so it competes with the other option rather than being free.
+
+**Shield fusions:** never designed.
+
+**Infusion and signatures:** not decided. Today an infused element only adds its status (with the strength tiers); it doesn't bring its signature. That's how I'd keep it, because the slot's main element defines how the spell behaves. Ask the owner before changing it.
+
+## 5. Enemies
+
+- **What's in the code:**
+  - Creatures are defined in `ENEMIES` (`src/data/world.ts`), each with its own attacks (element plus form).
+  - Zones list their packs, and `populate` spawns them. One in three of each pack's leaders is an elite (×3 health, ×1.4 damage, bigger, "(elite)" in its name).
+  - Outdoor roads get harder further from the village.
+- **Dungeons:**
+  - Floor 1 creatures only throw balls; floors 2 and 3 add the lance and the nova, in a different order per dungeon.
+  - The boss combines the forms, uses one form you have probably not learned yet (so facing it teaches you), and has a lot of health (bosses on a par: witch 560, tempest 600, archivist and sovereign 1500).
+- **"Strong enemies teach more":**
+  - This happens through facing magic, not through bonus numbers. Being hit by an element or form teaches it (`learnByFacing`, 1.5 per hit, more for orcs).
+  - Dodging teaches 3 (×1.5 for a perfect dodge); blocking with the shield is similar.
+  - Derived magic you haven't opened stops teaching at a cap until you practise its parents.
+  - Stronger enemies teach more because they throw more kinds of magic at you.
+- **Line of sight:** a known open issue. Cover stops magic both ways, but enemies don't move to get a clear shot; they just cast into the obstacle. Not designed.
+- **The Cartographer's races as creatures:** an idea only.
+
+## 6. Troubles, karma and the world
+
+**Planned troubles:**
+
+| Trouble | Answers I proposed (owner liked the idea, approved none in detail) | Makes it worse |
+|---|---|---|
+| Cart stuck in mud | earth lifts it, frost hardens the mud, sand dries it, fire dries it slowly (so fire is not useless everywhere) | water |
+| Drought-struck field | plant is perfect, water is good | fire |
+| Fog on the road | wind clears it, fire burns it off | water |
+| Frozen well | steam is perfect, fire melts it, earth breaks the ice | frost |
+| Rockslide | earth moves the rocks, lightning shatters them | (no help) |
+
+The owner's rule from the farmhouse: every trouble needs two or three good answers from different elements, an aftermath per helpful element and memory lines per outcome. So design troubles around elements that leave visible marks.
+
+**Random versus scripted:**
+- Scripted troubles are placed, teach the idea near the village, write a deed with two pictures the first time they end, and have a named person who remembers.
+- Random recurring ones (out in the zones) only show the small reward card: no deed, no pictures.
+- When they appear was left open: probably a mix.
+- The owner also wants the reward breakdown always visible, one line per part ("not showing it is stealing joy from the player"). Karma will be a line there too.
+
+**Karma, what the owner said:**
+- Helping earns good karma and rewards.
+- Making things worse on purpose (fanning the fire with wind until the house is ash) earns bad karma.
+- Bad karma could open dark wizard guilds, and lead to playing the world's nemesis who ends up with all the magic and becomes unstoppable.
+- Using a "wrong" element first teaches a little ("you now understand that wind fans flames"). Past some bad-karma level, those wrong actions become the most rewarding ones.
+- People react: Pell shouts from his door, "I'm calling the guards".
+
+Nothing else is agreed: no thresholds, no guild design, no guards system, no list of what's off-limits. They called it "a whole big system, not for now". The groundwork is a razed flag and counter (`S.razed`), set when you did more harm than help.
+
+**Second ring:**
+- Rimewater (frost) exists, between the wind and water roads.
+- Sand (earth and wind) and steam (fire and water) fit between the roads of their parents in the same way.
+- Steel (fire and earth) is between the fire and earth roads.
+- Plant (earth and water) and lightning (wind and fire) have parents on opposite roads, so they can't sit between them. The plan is to put them beyond the ring and open them with both parent seals.
+- No order and no per-area ideas were agreed.
+
+## 7. Look, interface and writing
+
+- **Visual rules:**
+  - Centre by ink.
+  - Dark purple interface (`--panel #141127`, `--line #2d2950`, gold `#ffd76a` accents).
+  - Cinzel for titles, Alegreya Sans for text.
+  - The grimoire as the whole interface, after the compendium book in the owner's other game, Towerize. It's parchment pages, and dark "night" pages where the game's dark cards live (spells, tree).
+  - No clutter: notifications moved off the top left, to above the experience bar, two at most.
+  - Nothing over the HUD; the HUD and all world text are hidden while the book is open.
+  - Speech bubbles and outlined text in the world.
+- **Rejected along the way:**
+  - A compass layout for the cover, where lightning and plant fell on the same centre point.
+  - Mirrored and arc-shaped rune circles.
+  - Centre symbols with nothing opposite them.
+  - Rings touching the runes.
+  - Numbers for mastery.
+  - Frames for mastery: liked, but replaced by orbits, the owner's own design.
+  - A large glow.
+  - Uneven scrolling between the two pages of the book.
+- **Picked:**
+  - The cover with your first element at the heart, the other base elements on a triangle, each blend between its parents, and lines in the colour of the parent they come from.
+  - Mastery orbits that light up in gold one by one through deep mastery.
+  - `prototypes/spell-tree/` is the early radial tree prototype, superseded by the grids (v0.6) and then the rune circles (v0.42).
+- **Writing, in game:** short, plain English. Villagers are warm and a little wry. Reward cards are explicit, one fact per line.
+- **Writing, to the owner:** say what you're about to do, then do it. Be concise and give your opinion with a recommendation. When a design is visual, show it rather than describe it. They often write late at night, by voice.
+- **Screens:** I tested 1280×720, 1366×820 and 1920×1080. 1280×720 works with small compromises. Mobile, touch and gamepad were never in scope; the owner once shared a mobile-controls asset pack, but nothing was decided.
+
+## 8. Spanish translation and the name
+
+The owner never raised either with me, so nothing is decided: no Spanish terms, no decision on translating names, no candidate titles. (I didn't know "Arcanum" is taken.) Their memory notes are mostly in Spanish, and the game text is English by their choice.
+
+## 9. The Cartographer
+
+- **Path:** the owner uploaded `cartografo.html` to my cloud workspace (`/home/claude/carto/cartografo.html`). On their machine it's wherever they keep it, so ask them.
+- **Aftermath art:** the owner said they would ask the Claude session that works on the Cartographer for better aftermath art in its style. I don't know whether that started.
+- **Learned the hard way:**
+  - Renders sometimes hang at the start screen ("I'm the GM"): retry.
+  - Running renders in parallel needs a different temp file per process (done in `render.cjs`).
+  - Injected scripts can't reach the app's globals. `PATCH_JS` in `render.cjs` exists but doesn't work; patch a copy of the HTML instead, as `people.py` does.
+  - `render.cjs` strips people unless `KEEP_NPC=1`, and objects only draw on an empty map with it.
+  - Offline, the app's Google Fonts fail to load (harmless).
+  - In `compose.py`, a late-bound loop variable once shadowed another (`in_x`/`in_y`).
+  - Props must be kept off rivers (there's a clearance check).
+  - The floor under rivers is set to the base floor (otherwise river edges blur), and pools only go on the base floor.
+  - Quarry pits drawn as empty space looked like black squares, so they became flooded pits.
+  - The reachability check must not count ice or lava as walls.
+  - Road branches must start on the main road's centre line, or their rounded end pokes out the far side. This was the Hollowmere notch; the main road is a Catmull-Rom curve through its points.
+
+## 10. Anything else
+
+- **Loose ends beyond `CLAUDE.md`'s list:**
+  - The reward card's "Found out" line also appears for the element you saved it with. That's correct, since it's the first time you learned it, but it makes the card long, and the owner hasn't said.
+  - Only one trouble exists.
+  - The aftermath shapes are simple, code-drawn placeholders.
+  - Deed pictures need the page served over http (or your single-file build).
+  - The four outer zones' branch starts weren't checked for the Hollowmere-style notch.
+- **Tried and reverted:**
+  - Casting blocked in the village. Now allowed, but it teaches nothing there; the owner agreed.
+  - Big effects on the ball (see 4).
+  - Frames for mastery, replaced by orbits.
+  - Several cover layouts (see 7).
+  - The ball whirlpool's strength was never tuned before it moved.
+- **How the owner works, beyond `CLAUDE.md`:**
+  - They think out loud and add ideas mid-task. Fold them in, and say how.
+  - They answer "yes" or "go for it" to a plan and expect you to carry it through: build, test with screenshots, publish, commit, update the docs.
+  - They value being shown what changed: screenshots of the result, and numbers from a test.
+  - They dislike cramped or cluttered screens, and value feedback in the game (speech, cards, deeds) that makes the world feel alive.
+  - They accept "this costs more work" when it makes the game better. Don't trim a design down to save effort without asking.

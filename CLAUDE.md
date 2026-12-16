@@ -19,7 +19,7 @@ Standing rules, from them:
 
 Where things live outside the repo:
 
-- **Design doc:** a shared Claude doc (claude.ai artifact `EtRNE5BKWTgrRMd4HaXpNb`). It records the design reasoning per system and a versions table. You may not be able to open it from Claude Code; this file and the README carry what you need.
+- **Design doc:** `docs/design.md` (exported from the shared Claude doc, artifact `EtRNE5BKWTgrRMd4HaXpNb`, on 16 December). It records the design reasoning per system and the versions table; update it with each version. `docs/design-notes.md` holds the decisions and history from the conversations with the owner that weren't written anywhere else (rejected ideas, pacing, publishing, how to share the work between sessions).
 - **Playable build:** published as a claude.ai artifact (`N3UBqssRwVZhpQwvPjnUR1`) by the other Claude session. From Claude Code, build and open `dist/index.html` instead (see Building).
 - **The Dungeon Cartographer:** the owner's own app (below), a single HTML file on their machine (`cartografo.html`). Ask for its path when you need it.
 
