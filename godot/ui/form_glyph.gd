@@ -12,7 +12,7 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 	var k := r * .55
 	match form:
 		"ball":
-			ci.draw_circle(c, r * .3, col)
+			ci.draw_circle(c, r * .3, col, true, -1.0, true)
 		"lance":
 			var a := c + Vector2(-k, k) * .9
 			var b := c + Vector2(k, -k) * .9
@@ -21,7 +21,7 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 			ci.draw_arc(c, r * .45, 0, TAU, 40, col, w * 1.6, true)
 		"trap":
 			ci.draw_polyline(PackedVector2Array([c + Vector2(0, -k), c + Vector2(k, 0), c + Vector2(0, k), c + Vector2(-k, 0), c + Vector2(0, -k)]), col, w * 1.5, true)
-			ci.draw_circle(c, r * .12, col)
+			ci.draw_circle(c, r * .12, col, true, -1.0, true)
 		"channel":
 			var pts := PackedVector2Array()
 			for i in 25:
@@ -34,15 +34,15 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 			# four points down a lightning bolt, the spell jumping from one to the next
 			var p := PackedVector2Array([c + Vector2(k * .4, -k), c + Vector2(-k * .3, -k * .3), c + Vector2(k * .3, k * .3), c + Vector2(-k * .4, k)])
 			ci.draw_polyline(p, col, w * 1.3, true)
-			for q in p: ci.draw_circle(q, r * .12, col)
+			for q in p: ci.draw_circle(q, r * .12, col, true, -1.0, true)
 		"orbit":
-			ci.draw_circle(c, r * .16, col)
+			ci.draw_circle(c, r * .16, col, true, -1.0, true)
 			ci.draw_arc(c, r * .5, 0, TAU, 40, Color(col, col.a * .6), w, true)
-			for i in 3: ci.draw_circle(c + Vector2(r * .5, 0).rotated(-.8 + i * TAU / 3), r * .12, col)
+			for i in 3: ci.draw_circle(c + Vector2(r * .5, 0).rotated(-.8 + i * TAU / 3), r * .12, col, true, -1.0, true)
 		"beam":
 			for s in [-1, 1]: ci.draw_line(c + Vector2(s * r * .17, k), c + Vector2(s * r * .17, -k), col, w * 2.0, true)
 		"aura":
-			ci.draw_circle(c, r * .17, col)
+			ci.draw_circle(c, r * .17, col, true, -1.0, true)
 			for i in 12: ci.draw_arc(c, r * .55, i * TAU / 12, i * TAU / 12 + TAU / 24, 6, col, w * 1.3, true)
 		"wave":
 			for i in 3: ci.draw_arc(c + Vector2(-r * .35, 0), r * (.25 + .22 * i), -PI * .3, PI * .3, 16, col, w * 1.5, true)

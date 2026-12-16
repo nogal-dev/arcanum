@@ -14,7 +14,9 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 	var w := (18.0 + 8 * growth) * s  # one page
 	var h := (24.0 + 10 * growth) * s
 	var thick := (1.5 + 4.5 * growth) * s
-	var cover := Color("#5a3a26").lerp(Color("#3a2250"), growth)
+	# the cover is your grimoire's leather (the colour chosen on the Mirror page), its edge wider as the book grows
+	var cover := leather()
+	var edge := (2.5 + 3.5 * growth) * s
 	var gold := Color("#d8b25a")
 	var paper := Color("#f1e6c8").lerp(Color("#f7efd8"), growth)
 	# the shadow on the ground below: it floats
@@ -22,41 +24,45 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 	var sr := (w + 4 * s) * (1.0 if open > .5 else .7)
 	var ell := PackedVector2Array()
 	for i in 24: ell.append(c + Vector2(4, 9) * s + Vector2(cos(i * TAU / 24) * sr, sin(i * TAU / 24) * sr * .55))
-	ci.draw_colored_polygon(ell, Color(0, 0, 0, .22))
+	_poly(ci, ell, Color(0, 0, 0, .22))
 	if open < .5:
 		# closed: the cover, with your circle on it
 		var r := Rect2(c - Vector2(w, h) / 2, Vector2(w, h))
-		ci.draw_rect(Rect2(r.position + Vector2(thick, thick) * .5, r.size), cover.darkened(.4))
-		ci.draw_rect(r, cover)
-		ci.draw_rect(r.grow(-2 * s), Color(gold, .25 + .6 * growth), false, maxf(1, s))
+		_box(ci, Rect2(r.position + Vector2(thick, thick) * .5, r.size), cover.darkened(.4))
+		_box(ci, r, cover)
+		_rim(ci, r, cover.darkened(.45), s)
+		_rim(ci, r.grow(-2 * s), Color(gold, .25 + .6 * growth), s)
 		ci.draw_arc(c, w * .32, 0, TAU, 32, Color(gold, .5 + .5 * growth), maxf(1, 1.2 * s), true)
 		ci.draw_arc(c, w * .2, 0, TAU, 24, Color(gold, .4 + .5 * growth), maxf(1, s), true)
 		_ribbons(ci, c + Vector2(0, h / 2), s, ribbons, h)
 		return
 	# open: only a faint halo when lit (the colour is on the page; glow there blurs the glyph's detail)
 	if glow > 0:
-		for i in 3: ci.draw_circle(c, (w * 1.5) * (1 - i / 4.0), Color(col, .03 * glow))
+		for i in 3: ci.draw_circle(c, (w * 1.5) * (1 - i / 4.0), Color(col, .03 * glow), true, -1.0, true)
 	# the covers, a little wider than the pages, and the block of pages (thicker as the book grows)
-	var cw := w + 2 * s
-	ci.draw_rect(Rect2(c + Vector2(-cw, -h / 2 - 2 * s), Vector2(cw * 2, h + 4 * s)), cover)
+	var cw := w + edge
+	var cr := Rect2(c + Vector2(-cw, -h / 2 - edge), Vector2(cw * 2, h + 2 * edge))
+	_box(ci, cr, cover)
+	_rim(ci, cr, cover.darkened(.45), s)
 	if growth > .5:
-		for k in [Vector2(-cw, -h / 2 - 2 * s), Vector2(cw - 5 * s, -h / 2 - 2 * s), Vector2(-cw, h / 2 - 3 * s), Vector2(cw - 5 * s, h / 2 - 3 * s)]:
-			ci.draw_rect(Rect2(c + k, Vector2(5, 5) * s), gold)
+		var g := 5 * s
+		for k in [Vector2(-cw, -h / 2 - edge), Vector2(cw - g, -h / 2 - edge), Vector2(-cw, h / 2 + edge - g), Vector2(cw - g, h / 2 + edge - g)]:
+			_box(ci, Rect2(c + k, Vector2(g, g)), gold)
 	for i in range(int(thick / s), 0, -1):
-		ci.draw_rect(Rect2(c + Vector2(-w, -h / 2 + i * .6 * s), Vector2(w * 2, h)), paper.darkened(.08 + .03 * i))
+		_box(ci, Rect2(c + Vector2(-w, -h / 2 + i * .6 * s), Vector2(w * 2, h)), paper.darkened(.08 + .03 * i))
 	var lp := Rect2(c + Vector2(-w, -h / 2), Vector2(w, h))
 	var rp := Rect2(c + Vector2(0, -h / 2), Vector2(w, h))
-	ci.draw_rect(lp, paper)
-	ci.draw_rect(rp, paper)
-	ci.draw_line(c + Vector2(0, -h / 2), c + Vector2(0, h / 2), paper.darkened(.3), maxf(1, s))
+	_box(ci, lp, paper)
+	_box(ci, rp, paper)
+	ci.draw_line(c + Vector2(0, -h / 2), c + Vector2(0, h / 2), paper.darkened(.3), maxf(1, s), true)
 	# the left page: lines of writing; the right: the glyph, lit
 	for i in 6:
 		var y := -h / 2 + h * (.18 + .12 * i)
-		ci.draw_line(c + Vector2(-w * .85, y), c + Vector2(-w * (.15 + .2 * fmod(i * .37, 1)), y), Color(.35, .28, .2, .45), maxf(1, .8 * s))
+		ci.draw_line(c + Vector2(-w * .85, y), c + Vector2(-w * (.15 + .2 * fmod(i * .37, 1)), y), Color(.35, .28, .2, .45), maxf(1, .8 * s), true)
 	var gc := rp.get_center()
 	# the glyph is written in ink, and takes its element's colour only while the spell is cast
 	var ink := Color("#3b2a20")
-	if glow > 0: ci.draw_circle(gc, w * .44, Color(col, .10 * glow))
+	if glow > 0: ci.draw_circle(gc, w * .44, Color(col, .10 * glow), true, -1.0, true)
 	var lit := on_paper(col)
 	FormGlyph.draw(ci, form, gc, w * .36, Color(ink.lerp(lit, glow), .8 + .2 * glow), maxf(1, 1.2 * s))
 	# a page turning over (changing spells), or pages fluttering (holding a spell)
@@ -65,12 +71,12 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 		var tt := absf(turn)
 		var fx := cos(tt * PI) * (-1 if back else 1)  # forward: right .. left; back: left .. right
 		var tp := PackedVector2Array([c + Vector2(0, -h / 2), c + Vector2(w * fx, -h / 2 - 3 * s * sin(tt * PI)), c + Vector2(w * fx, h / 2 - 3 * s * sin(tt * PI)), c + Vector2(0, h / 2)])
-		ci.draw_colored_polygon(tp, paper.darkened(.05 + .15 * absf(fx)))
+		_poly(ci, tp, paper.darkened(.05 + .15 * absf(fx)))
 	if flutter > 0:
 		for i in 3:
 			var f := sin(flutter * 9 + i * 2.1) * .5 + .5
 			var fx := 1.0 - 2 * f
-			ci.draw_colored_polygon(PackedVector2Array([c + Vector2(0, -h / 2), c + Vector2(w * fx * .9, -h / 2 - 2 * s), c + Vector2(w * fx * .9, h / 2 - 2 * s), c + Vector2(0, h / 2)]), Color(paper.darkened(.1), .7))
+			_poly(ci, PackedVector2Array([c + Vector2(0, -h / 2), c + Vector2(w * fx * .9, -h / 2 - 2 * s), c + Vector2(w * fx * .9, h / 2 - 2 * s), c + Vector2(0, h / 2)]), Color(paper.darkened(.1), .7))
 	_ribbons(ci, c + Vector2(0, h / 2), s, ribbons, h)
 
 
@@ -89,15 +95,41 @@ static func on_mage(ci: CanvasItem, at: Vector2, sc: float, side: int, open: flo
 	var ch := Vector2(-side * 14.0, -25) if cast > 0 else Vector2(-side * 17.0, -10)
 	_arm(ci, P.call(-side * 16.0, -4), P.call(ch.x, ch.y + 2), P.call(ch.x, ch.y), sc, robe, skin, outline)
 	if cast > 0:
-		for k in 5: ci.draw_circle(P.call(ch.x, ch.y - 2), (10 - k * 1.7) * sc, Color(col, .12 * cast))
-		ci.draw_circle(P.call(ch.x, ch.y - 7), 3.8 * sc * (.6 + .4 * cast), Color(col.lerp(Color.WHITE, .4), .95 * cast))
+		for k in 5: ci.draw_circle(P.call(ch.x, ch.y - 2), (10 - k * 1.7) * sc, Color(col, .12 * cast), true, -1.0, true)
+		ci.draw_circle(P.call(ch.x, ch.y - 7), 3.8 * sc * (.6 + .4 * cast), Color(col.lerp(Color.WHITE, .4), .95 * cast), true, -1.0, true)
 
 
 static func _arm(ci: CanvasItem, from: Vector2, to: Vector2, hand: Vector2, sc: float, robe: Color, skin: Color, outline: Color) -> void:
 	ci.draw_line(from, to, outline, 7 * sc, true)
 	ci.draw_line(from, to, robe.darkened(.12), 4.8 * sc, true)
-	ci.draw_circle(hand, 3.9 * sc, outline)
-	ci.draw_circle(hand, 3.0 * sc, skin)
+	ci.draw_circle(hand, 3.9 * sc, outline, true, -1.0, true)
+	ci.draw_circle(hand, 3.0 * sc, skin, true, -1.0, true)
+
+
+## Your grimoire's leather: its own colour, or your robe's.
+static func leather() -> Color:
+	var l: String = Save.d.get("leather", "robe")
+	return Color(Rules.ROBES.get(l if l != "robe" else Save.d.get("robe", "purple"), "#7d5cc0"))
+
+
+## Filled shapes with a thin smoothed outline of the same colour, so their edges don't look jagged when the mage
+## turns (Godot doesn't smooth filled shapes; it smooths lines).
+static func _poly(ci: CanvasItem, pts: PackedVector2Array, col: Color) -> void:
+	ci.draw_colored_polygon(pts, col)
+	if col.a < .95: return  # see-through shapes (the shadow) would show the outline as a ring
+	var loop := pts.duplicate()
+	loop.append(pts[0])
+	ci.draw_polyline(loop, col, 1.0, true)
+
+
+static func _box(ci: CanvasItem, r: Rect2, col: Color) -> void:
+	_poly(ci, PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y)]), col)
+
+
+## A darker line round the cover, so its colour reads against any ground.
+static func _rim(ci: CanvasItem, r: Rect2, col: Color, s: float) -> void:
+	var p := PackedVector2Array([r.position, Vector2(r.end.x, r.position.y), r.end, Vector2(r.position.x, r.end.y), r.position])
+	ci.draw_polyline(p, col, maxf(1, .9 * s), true)
 
 
 ## An element's colour as it shows on the pale page: the light ones (lightning's yellow, wind, steam, sand, frost)

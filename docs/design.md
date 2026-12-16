@@ -452,6 +452,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.54.4 | Godot: each element's mark on a saved building is the Cartographer's cover (v889), shaped to it: a wet roof with drips and puddles, sand at the eaves and against the walls, frost with icicles, mud; over a close call's scorch; the stamps only lie further out; each state fades as a whole |
 | v0.54.5 | Godot: the floating grimoire replaces the staff (the owner's idea): over one hand (left or right, a choice on the Mirror page), open at your spell's page, its form a simple glyph in ink that lights in the element's colour as you cast while the other hand glows; the page turns on a new spell, flutters while held, the book closes while you run; it grows from a notebook to a gilded tome with a ribbon per element at mastery 10 |
 | v0.54.6 | Godot: the grimoire's pages follow your spell bar: changing spells turns forward or back, one page per slot between |
+| v0.54.7 | Godot: the floating grimoire's cover is your chosen leather, its edge wider as it grows; its shapes are drawn with smoothed edges |
 
 Decisions made overnight, to check:
 
