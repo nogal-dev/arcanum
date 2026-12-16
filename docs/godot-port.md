@@ -1,0 +1,155 @@
+# Porting Arcanum to Godot
+
+Decided by the owner on 16 December: Arcanum moves from the browser (TypeScript and canvas) to **Godot 4**, starting now. The port is done in Claude Code. This file is the plan. Update it as steps finish, and record any changes to the plan here.
+
+## Ground rules
+
+- **The browser version is frozen at v0.48.** No new features there, only fixes for bugs that would also mislead the port. It stays in `src/` as the reference: when the Godot version and the browser version disagree, the browser version is right, unless the owner decides otherwise.
+- **Port faithfully first, improve later.** A port step should play the same as the browser version, so any difference can be treated as a bug. Ideas noticed during the port (and there will be many, because Godot makes some things cheap) go into a list at the end of this file and become their own versions after parity. The one exception is when the browser's way only existed to work around the browser (the SVG taint, `file://` maps, the two builds): drop those.
+- **Same repo, new folder.** The Godot project lives in `godot/` (with `project.godot` there). `maps/`, `tools/carto/`, `docs/`, `README.md` and `CLAUDE.md` stay where they are and serve both versions. `src/` is deleted only when the owner signs off parity.
+- **Version numbers continue:** the first Godot version is v0.49. The version shown in the game comes from `application/config/version` in `project.godot`. Commit and push each version as before (`v0.49: ...`).
+- **GDScript, with static types** (`var hp: float`, typed arrays, `class_name`). Simple, the default in Godot, and what Claude handles best there. If the owner's other Godot project uses C#, ask before starting; matching it may be worth more.
+- **Plan first still applies** per step: before each step, say what will be built and how it will be checked, and wait for the owner's okay.
+
+## Keep the same units and numbers
+
+Every number in the data tables (ranges, speeds, radii, `TRAVEL`, `FORM_BASE`, pack sizes, zone sizes) was tuned in game units. Keep them unchanged:
+
+- **One game unit = one Godot pixel.** One Cartographer square is 48 units (`convert.py`'s `unit`); zone pictures are rendered at 64 px per square and drawn scaled by 48/64, as now.
+- **Seconds stay seconds.** The browser clamps a frame to 0.05 s (`main.ts`). Run gameplay in `_physics_process` at 60 Hz; the clamp is no longer needed.
+- **Angles stay in radians, with y pointing down**, which both systems already use.
+- The camera, the visible area ("wider screens see more of the world") and the HUD scale (`hudScale`) are the things to re-match by eye.
+
+If a number must change because Godot behaves differently, write it down here with the reason.
+
+## How the code maps
+
+| Browser | Godot |
+|---|---|
+| `src/data/*.ts` (magic, world, races, names, troubles, icons) | `godot/data/*.gd`: scripts holding `const` dictionaries and arrays, named and shaped like the TS tables, so the two can be compared line by line. Not `.tres` resources: plain text tables are easier to diff, review and edit with Claude. |
+| `S`, the save (`state.ts`) | Autoload `Save` (`godot/core/save.gd`): the same fields, stored as JSON in `user://slot1.json` etc. Missing fields get defaults on load, as `loadSlot` does now. Browser saves are not carried over. |
+| Mastery, levels, unlocks, choices, `charStat`, `raceFx`, `zoneLevels` (`state.ts`) | Autoload `Rules` (`godot/core/rules.gd`): pure functions over `Save` and the data. |
+| `W`, the runtime world (`world.ts`) | The running scene: a `World` node holding the zone, the player, and groups `enemies`, `projectiles` and `ground_zones`. Things that are only state (cooldowns, the active trouble, the card being shown) live on an autoload `Run`. |
+| Frame update (`game.ts`), keys and mouse (`main.ts`) | `Player` (`CharacterBody2D`) for movement, dash, ice and lava; an Input Map for keys (rebinding then comes for free later). |
+| Collisions (`solids.ts`) | Godot physics for walking: each zone's solids become `StaticBody2D` shapes, TALL on layers *walk + magic*, LOW on *walk* only, LAVA and ICE as `Area2D`. The player and creatures are `CharacterBody2D` with `move_and_slide`. Magic asks `blocksMagic` through a raycast or shape query on the *magic* layer. |
+| Casting (`spells.ts`) | `godot/magic/`: one script per form (`ball.gd`, `lance.gd`, ...), with the element signatures read from the data tables as now. Hits keep the browser's own circle and line maths against the enemy list (it is tuned, and it is what makes parity checkable); projectiles are plain `Node2D`s, not physics bodies. |
+| Damage, statuses, combos, control (`combat.ts`) | Autoload `Combat` with the same functions (`hit_enemy`, `deal`, `hit_player`, `apply_status`, `stun_e`, `freeze_e`, `root_e`, `shove`, `control`). The rule that control always goes through these stays. |
+| Creatures (`enemies.ts`) | `Enemy` scene (`CharacterBody2D`), with behaviour and steering ported as-is, and telegraphs as child nodes. |
+| Troubles (`troubles.ts`, `data/troubles.ts`) | `godot/troubles/`. Keep the stand-in creature in the enemy group for parity (every form reaches it for free); `Combat.hit_enemy` hands its hits to `trouble_hit`. |
+| Drawing (`render.ts`) | Per-object `_draw()` on each node. Godot's `draw_*` calls match the canvas ones closely (`draw_circle`, `draw_arc`, `draw_polyline`, `draw_texture_rect`), so most effect code ports almost line by line. Particles, lights and shaders come after parity. |
+| HTML menus and the grimoire (`ui.ts`, `index.html` CSS) | `Control` scenes with one shared `Theme`. This is the largest rewrite (see step 5). |
+| Zone data (`src/data/maps/*.ts`, `*.webp`) | `godot/zones/<name>.json` plus `godot/assets/maps/<name>.webp`, loaded by one generic `Zone` scene. |
+| `asset:`/`map:` strings, `build.mjs`, the two builds | Gone: Godot imports images itself. |
+
+## Things that must survive the port
+
+These are easy to lose because they live in conventions, not in one obvious place:
+
+- **Centre text by its ink** (an owner rule). Godot's `Font.get_string_size` gives the character box, not the ink. Write one helper (`ink_offset(font, size, text)`) that measures the drawn glyph once, rendered to an `Image` and cached, and use it for every glyph in a circle, frame or badge (runes, badges, the HUD level, the orb number).
+- **World text with an outline** (`wtext`): use `draw_string_outline` then `draw_string`, or a `Label` with `outline_size`. HUD text uses the ink helper.
+- **`W.quiet`:** while the book is open, hide all world text and the HUD.
+- **Control resistance** on elites and bosses (`CONTROL` in `data/magic.ts`), per kind, building up and fading.
+- **Nothing starts instant:** every form travels from the gem at the `TRAVEL` speeds, and spell speed makes them faster.
+- **The staff gem per race** (`GEM` in `render.ts`): the sprites are unchanged, so the numbers hold.
+- **Casting teaches mastery only outside the village**, except through Troubles.
+- **Troubles** need two elements known, one of them helpful; the reward card shows each part on its own line; deeds take two pictures; aftermaths stay a while; people remember.
+- **Deed pictures** get easier: `get_viewport().get_texture().get_image()`, crop the area, save as JPEG data in the save (or a file in `user://` named in the save). The checks that the area is at least 85% on screen and that speech bubbles are hidden in the picture stay.
+- **Saves** keep the optional-fields-with-defaults rule, and zones keep `ver` (old saves start at the entry when a zone's map changes).
+
+## The Cartographer pipeline
+
+Steps 1 and 2 (make the map, render it with `CARTO.render`) don't change. Step 3 does:
+
+- `convert.py` gets a Godot output: `godot/zones/<name>.json` (size, solids with their kind, names, road ends, the layout from `compose.py`) and the picture in `godot/assets/maps/`. Keep the TS output until `src/` is retired.
+- Try `CARTO.solids(doc)` from the export mode as the source of the solids, instead of `convert.py` working them out. If it matches `shapes.py`'s kinds, it can replace that part; the owner is still extending export mode.
+- People sprites (`people.cjs`) stay as they are; copy them to `godot/assets/people/`.
+- Dungeon floors from the Cartographer (`generate` and `solids`) were already the next pipeline goal, and fit the port's world step.
+
+## Testing
+
+The browser checks drove the real game through Playwright. The same idea in Godot:
+
+- An autoload `T` (only loaded when the game starts with `--test`) exposes the same hooks as `window.__t`: `make_enemy`, `cast_slot`, `gain`, teleport the player, reset cooldowns, load a save.
+- Test scenes or scripts in `godot/tests/` set up a situation, run frames, print state and take screenshots with `get_viewport().get_texture().get_image().save_png()`. Run them with `godot --path godot -- --test <name>`.
+  - `--headless` is fine for logic, but has no drawing, so screenshots need a window. On the owner's Windows machine that's simply a normal run.
+- **Parity checks:** for each step, take the browser check for the same thing (`tools/test/`) and compare numbers. For example: a fire ball at a test group of five, and the damage, statuses and positions after one second. Positions won't match exactly once physics replaces the old push-out, but damage, statuses, cooldowns and mastery gains should.
+- Collect errors (`push_error`, script errors in the output) and report them, as with `pageerror` now.
+
+## Steps
+
+Each step is a version, and each step is playable. "Matches" means compared with the browser version, side by side, numbers where possible.
+
+**v0.49 — Skeleton.**
+- The Godot project, the autoloads, all data tables ported, saves (new game straight into Greystone Quarry, save, continue).
+- The pipeline's Godot output, one zone (Greystone Quarry) with its picture and collisions.
+- The mage sprite (race and robe), walking, running, dash, the camera.
+- The minimal HUD: health, mana, an experience line.
+
+Matches: walking speed, dash distance and cooldown, where TALL and LOW block.
+
+**v0.50 — Magic.**
+- Four slots, every form (ball, lance, nova, channel, shield, chain, orbit, beam, aura, wave, trap), held forms, infusion.
+- The ball and lance signatures for all ten elements, and the ground zones.
+- Mana, cooldowns, mastery from use, spell speed and area.
+- The spell bar in the HUD.
+- Test creatures that only stand and take hits.
+
+Matches: the v0.46/v0.47/v0.48 checks (each element on a test group).
+
+**v0.51 — Creatures and combat.**
+- Packs and `populate`, every creature behaviour, telegraphed attacks, enemy magic.
+- Statuses, combos, control resistance, perfect dodges and blocks.
+- Being hit teaches mastery, death and respawn, levels and experience.
+- Damage numbers, screen shake, the boss bar.
+
+Matches: a few fights recorded in both versions, with time to kill, damage taken and mastery gained.
+
+**v0.52 — The world.**
+- Every zone: Hollowmere, the four roads, Quarry, Cinder, Saltmarsh, Stormcrag, Rimewater.
+- Exits and arrivals, lava, ice, the world level.
+- Villagers (facing you), quests and dialogue, the four dungeons with floors, bosses and seals.
+- Map preloading (likely unnecessary in Godot; check), notifications, pinned quests, the away bonus.
+
+Matches: a route through all zones, and every quest turned in.
+
+**v0.53 — The grimoire.**
+- The title screen, save slots, options, new game (name generator, race, element).
+- The cover with the magic circle, the book growing out of the mage, the Spells, Self and Journal sections, the character tree with respec, milestones and choices.
+- The rune circles with orbiting mastery points.
+
+This is the largest step and may split in two (cover and Self, then Spells and Journal). Build it as `Control` scenes with a shared Theme; the rune circles and the cover are custom `_draw()` controls. The owner should see screenshots of each page before it is called done.
+
+**v0.54 — Troubles.**
+- Pell's fire with every element's reaction, speech bubbles, the reward card, losing.
+- Deeds with both pictures, the Deeds tab, aftermaths, memories, the razed outcome.
+
+**v0.55 — Parity sign-off.**
+- The owner plays the Godot version through.
+- Fix what's left of the open issues in `CLAUDE.md` that still apply.
+- Update `README.md` and `CLAUDE.md` for Godot, and delete `src/`, `build.mjs` and the browser test tools.
+- From here on, new work (the nova signatures first) is Godot only.
+
+Order notes:
+- Magic comes before creatures on purpose: it is the heart of the game and the most tuned code.
+- The grimoire comes late because the game is playable without it (a debug panel can set slots until then). It will also benefit from everything learned about Godot's UI by then.
+
+## What changes for the owner
+
+- The game stops being playable as an artifact in the Claude app. A Godot web export may or may not work as an artifact; it's not worth chasing before parity.
+- The game runs as a normal Godot project on the owner's machine; desktop exports (Windows first) come whenever they want to share it.
+- Some work can happen in Godot's editor by hand (placing things, tweaking a scene). Scene files are text, so Claude sees those changes in the repo.
+- The claude.ai session can no longer build or play the game, but can still read the repo, design, write docs and work on the Cartographer side.
+
+## Open questions for the owner
+
+- Should the Godot project keep the name Arcanum for now? (It's provisional; renaming a Godot project is cheap, so no hurry.)
+- Is a controller a goal? If so, the Input Map and the aiming code should plan for it from v0.49 even if it's built later.
+- Which Godot 4 version, and which language (GDScript or C#), does the other Godot project use? Match them.
+
+## Ideas noticed during the port (after parity)
+
+Add here, one line each, as they come up.
+
+- Sound: the browser version has none; Godot makes it easy.
+- Particles, lights and shaders for spells and aftermaths.
+- Rebindable keys through the Input Map.

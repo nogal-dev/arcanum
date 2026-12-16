@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The game is at v0.48. Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The game is at v0.48, the last browser version; it is being ported to Godot 4 (plan in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |

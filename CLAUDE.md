@@ -1,5 +1,7 @@
 # Arcanum: notes for Claude
 
+> **The port to Godot is the current work.** The owner decided on 16 December to move Arcanum to Godot 4, starting now. The browser version in `src/` is frozen at v0.48 as the reference. Read `docs/godot-port.md` for the plan, the order of steps and what must survive the port. Sections below describe the browser version until the port reaches parity.
+
 Read this first. It explains what Arcanum is, where it is going, how the owner likes to work, how the code fits together, and how maps and sprites come from the Dungeon Cartographer. `README.md` describes every feature in the game as it stands; this file is the context around it.
 
 ## Working with the owner
