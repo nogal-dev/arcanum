@@ -447,6 +447,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.53 | Godot grimoire and menus: title, save slots, options with rebinding and health bars, the new-mage page, the cover growing out of the mage, Spells (slots, rune circles, ladders, insight), Self (profile, character tree, mirror), Journal (quests and pins, deeds, field notes, combos, seals, knowledge), controller navigation, and every grimoire text in Spanish |
 | v0.54 | Godot Troubles: Pell's fire with every element's reaction and Pell's words, magic at the walls reaching it, the reward card line by line, losing and razing, deeds with two pictures from the game and the book opening on them, the Deeds tab, field notes, aftermaths per element, ruins, memories; Spanish for all of it |
 | v0.54.1 | Godot: a click closes the trouble card and the quests icon opens the journal, without casting; the two tests that failed now and then made steady (a creature reaching the stick walk; the browser's first parity scenario starting from the page's own state) |
+| v0.54.2 | Godot: the Troubles' first real effects (particles for flames, sparks, smoke, steam and embers; the fire's light; heat shimmer; the roof charring under the fire with a burning edge; every element's hit shown; living aftermaths), to tune by eye; the still marks wait for the Cartographer's art |
 
 Decisions made overnight, to check:
 

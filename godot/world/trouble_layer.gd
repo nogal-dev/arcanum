@@ -1,22 +1,17 @@
 class_name TroubleLayer
 extends Node2D
-## How troubles look in the world (drawTroubles, aftermath and bubble in render.ts): the fire on a building with its
-## smoke, the steam once it is put out, the ruins of a lost one, and the marks each element leaves on what it saved.
-## A second layer, over everything, holds the fire's bar and the speech bubbles; a third, additive, the flames.
+## How troubles look in the world: the marks each element leaves on what it saved (still drawn here, until the
+## Cartographer gives us its art), the ash a wind fire leaves; everything that moves (fire, smoke, light, steam, the
+## char on the roof, embers) is TroubleFX, a child. A layer over everything holds the fire's bar and speech bubbles.
 
 var over: Node2D
-var flames: Node2D
+var fx: TroubleFX
 
 
 func _ready() -> void:
 	z_index = 1
-	flames = Node2D.new()
-	var m := CanvasItemMaterial.new()
-	m.blend_mode = CanvasItemMaterial.BLEND_MODE_ADD
-	flames.material = m
-	flames.z_index = 2
-	flames.draw.connect(_flames)
-	add_child(flames)
+	fx = TroubleFX.new()
+	add_child(fx)
 	over = Node2D.new()
 	over.z_index = 5
 	over.draw.connect(_over)
@@ -25,7 +20,6 @@ func _ready() -> void:
 
 func _process(_dt: float) -> void:
 	queue_redraw()
-	flames.queue_redraw()
 	over.queue_redraw()
 
 
@@ -51,32 +45,12 @@ func _draw() -> void:
 		var t: Dictionary = Run.trouble
 		if st != null and st.state == "done" and left > 0 and (t.is_empty() or t.def != d or t.after >= 0): _aftermath(d, st.el, st.get("scar", 0.0), left)
 		if Troubles.ruined(d):
-			# what is left after a fire: charred, with a few embers still glowing
-			draw_rect(Rect2(a[0], a[1], a[2], a[3]), Color("#16100ecc"))
-			var hot := 2.2 if st.get("razed", false) and st.get("by", "") == "fire" else 1.0
-			for i in int(7 * hot):
-				var g := minf(1, (.4 + .3 * sin(Run.time * 2 + i)) * hot)
-				draw_circle(Vector2(a[0] + hh(i + 1) * a[2], a[1] + hh(i + 50) * a[3]), 3 * hot, Color(1, .43, .16, g))
+			# (the char and the embers are TroubleFX)
 			# razed with wind: ash blown in long streaks across the yard
 			if st.get("razed", false) and st.get("by", "") == "wind":
 				for i in 14:
 					var at := Vector2(a[0] + a[2] * (.6 + hh(i + 90) * .9), a[1] + a[3] * hh(i + 120))
 					_ellipse(self, at, 40 + hh(i) * 70, 5 + hh(i + 3) * 6, -.08, Color(.16, .14, .13, .45))
-	var t: Dictionary = Run.trouble
-	if t.is_empty() or t.def.zone != zid: return
-	var a: Array = t.def.area
-	if t.after >= 0:
-		# put out: steam rises for a few seconds
-		for j in 10:
-			var ph := fmod(t.after * .35 + j / 10.0, 1)
-			draw_circle(Vector2(a[0] + hh(j + 7) * a[2], a[1] + a[3] * .6 - ph * 200), 16 + ph * 30, Color(.92, .94, .96, (1 - ph) * .35 * maxf(0, 1 - t.after / 4)))
-		return
-	# smoke, under the flames
-	var f: float = t.v / 100
-	for j in 9:
-		var ph := fmod(Run.time * .22 + j / 9.0, 1)
-		draw_circle(Vector2(a[0] + a[2] * (.2 + .6 * hh(j + 3)) + ph * 40, a[1] + a[3] * .4 - ph * 260), 22 + ph * 46, Color(.16, .14, .16, (1 - ph) * .45 * (.3 + f)))
-
 
 static func _ellipse(ci: CanvasItem, at: Vector2, rx: float, ry: float, rot: float, c: Color) -> void:
 	var pts := PackedVector2Array()
@@ -86,22 +60,7 @@ static func _ellipse(ci: CanvasItem, at: Vector2, rx: float, ry: float, rot: flo
 	ci.draw_colored_polygon(pts, c)
 
 
-## The flames over the roof, brighter as they grow (drawn adding light).
-func _flames() -> void:
-	var t: Dictionary = Run.trouble
-	if t.is_empty() or t.def.zone != Save.d.zone or t.after >= 0: return
-	var a: Array = t.def.area
-	var f: float = t.v / 100
-	for i in roundi(4 + f * 20):
-		var at := Vector2(a[0] + a[2] * (.08 + .84 * hh(i + 11)), a[1] + a[3] * (.12 + .8 * hh(i + 31)))
-		var fl := .75 + .25 * sin(Run.time * (6 + hh(i) * 5) + i * 1.7)
-		var r := (16 + 14 * hh(i + 71)) * (.6 + .6 * f) * fl
-		_glow(flames, at, r * 2.4, Color(1, .45, .12, .2))
-		_ellipse(flames, at - Vector2(0, r * .3), r * .55, r, 0, Color(1, .47, .16, .75))
-		_ellipse(flames, at - Vector2(0, r * .1), r * .28, r * .55, 0, Color(1, .88, .51, .8))
-
-
-## What is left on a building after a fire was put out: the mark of the element that did it, and scorch from a close call.
+## What is left on a building after a fire was put out: the mark of the element that did it (the scorch of a close call is TroubleFX).
 func _aftermath(d: Dictionary, el: String, scar: float, left: float) -> void:
 	var a: Array = d.area
 	var ax: float = a[0]
@@ -121,9 +80,6 @@ func _aftermath(d: Dictionary, el: String, scar: float, left: float) -> void:
 			var an := TAU * k / 24
 			pts.append(Vector2(x, y) + Vector2(cos(an) * rx, sin(an) * ry2).rotated(rot))
 		draw_polyline(pts, Color(rim, rim.a * A), 1.5, true)
-	# scorch marks first: the closer the call, the more of them
-	for i in roundi(scar * 9):
-		_glow(self, Vector2(ax + aw * (.1 + .8 * hh(i + 200)), ay + ah * (.1 + .8 * hh(i + 230))), 28 + 34 * hh(i + 260), Color(.08, .05, .03, .75 * A))
 	# around the walls: puddles, drifts, heaps...
 	var edge := func(i: float) -> Vector2:
 		var side := floori(hh(i + 300) * 4)
@@ -141,15 +97,6 @@ func _aftermath(d: Dictionary, el: String, scar: float, left: float) -> void:
 				var p: Vector2 = edge.call(i)
 				var r := 14 + 18 * hh(i + 7)
 				blob.call(i, p.x, p.y, r, r * .62, Color(.31, .55, .82, .5), Color(.78, .9, 1, .45))
-			# drips off the eaves, and steam that thins out over the first two minutes
-			for i in 12:
-				var ph := fmod(Run.time * .9 + hh(i + 40), 1)
-				draw_circle(Vector2(ax + aw * hh(i + 60), ay + ah + ph * 26), 2.4, Color(.59, .78, 1, .7 * (1 - ph) * A))
-			var steam := maxf(0, 1 - age / 120)
-			if steam > 0:
-				for j in 8:
-					var ph := fmod(Run.time * .3 + j / 8.0, 1)
-					draw_circle(Vector2(ax + aw * hh(j + 70), ay + ah * .5 - ph * 160), 16 + ph * 26, Color(.92, .94, .96, (1 - ph) * .3 * steam * A))
 		"sand":
 			draw_rect(box, Color(.84, .73, .49, .38 * A))
 			for i in 18: blob.call(i, ax + aw * hh(i + 11), ay + ah * hh(i + 13), 20 + 26 * hh(i + 15), 14 + 14 * hh(i + 17), Color(.91, .81, .59, .85), Color(.59, .43, .24, .35))
@@ -176,9 +123,6 @@ func _aftermath(d: Dictionary, el: String, scar: float, left: float) -> void:
 				blob.call(i, p.x, p.y, r, r * .62, Color(.78, .92, 1, .7 * melt), Color(1, 1, 1, .6))
 		"steam":
 			for i in 12: blob.call(i, ax + aw * hh(i + 51), ay + ah * hh(i + 53), 26 + 30 * hh(i + 55), 16 + 16 * hh(i + 57), Color(.16, .16, .18, .28))
-			var haze := maxf(.3, 1 - age / 300)
-			for j in 7:
-				_glow(self, Vector2(ax + aw * hh(j + 81) + sin(Run.time * .3 + j) * 20, ay + ah * hh(j + 83)), 90, Color(.94, .94, .96, .32 * haze * A))
 		"earth":
 			draw_rect(box, Color(.31, .22, .13, .3 * A))
 			for i in 20: blob.call(i, ax + aw * hh(i + 61), ay + ah * hh(i + 63), 12 + 20 * hh(i + 65), 10 + 14 * hh(i + 67), Color(.41, .29, .18, .92) if i % 3 else Color(.52, .38, .24, .92), Color(.16, .1, .05, .5))

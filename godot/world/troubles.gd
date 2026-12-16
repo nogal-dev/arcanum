@@ -143,7 +143,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0}
+		"last_el": "", "bad": 0, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
@@ -162,7 +162,10 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	t.recent -= dv
 	t.last_el = el
 	var a: Array = t.def.area
-	Run.ring(t.def.x + (Run.rand() - .5) * a[2] * .6, t.def.y + (Run.rand() - .5) * a[3] * .6, 26, MagicData.ELEMENTS[el].c if dv < 0 else "#ff7a3d", .3)
+	var at := Vector2(t.def.x + (Run.rand() - .5) * a[2] * .6, t.def.y + (Run.rand() - .5) * a[3] * .6)
+	Run.ring(at.x, at.y, 26, MagicData.ELEMENTS[el].c if dv < 0 else "#ff7a3d", .3)
+	# what the hit did, shown by TroubleFX
+	if t.fx.size() < 8: t.fx.append({"el": el, "help": dv < 0, "at": at})
 	if not t.touched.has(el):
 		# The first time each element touches it, say what it does: that is how the player learns the world.
 		t.touched.append(el)
