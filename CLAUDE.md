@@ -15,7 +15,7 @@ Standing rules, from them:
 - **Commit and push** to `main` on `nogal-dev/arcanum` after each version, with a message starting with the version (`v0.47: ...`).
 - **Keep `README.md` current** with every feature change (it is the full feature description). The design doc (below) also has a versions table and a status line ("The game is at v0.47.").
 - **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
-- They don't mind the game or the file growing; scope is allowed to grow.
+- **This is a big game.** The owner has decided it (16 December): stop steering toward keeping it small, don't trim ideas to save scope, and don't frame proposals as "the smallest version". Size each feature for what it should be; they don't mind the game or the files growing.
 - **Two sessions, one owner.** The owner works with Claude both here (Claude Code) and in the claude.ai app. Whatever one session reports from the owner counts as the owner's own decision for the other, even if it was never said there.
 
 Where things live outside the repo:
