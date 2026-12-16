@@ -57,8 +57,8 @@ function staggerGlow(root: HTMLElement): void {
 export function closeMenu(): void { view = ''; picker = null; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onResume(); }
 function open(v: View): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; if (W.mode === 'play') W.mode = 'menu'; render(); }
 let picked = false;
-export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); open('book'); };
-export const openChar = () => open('char');
+export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); openGrim('spells', tree); };
+export const openChar = () => openGrim('self', 'tree');
 export const openJournal = () => openGrim('journal');
 /** Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage. */
 function aimAtMage(): void {
@@ -395,6 +395,17 @@ function bookView(): string {
 }
 
 // ---------- character ----------
+/** One branch of the character tree, as a column of nodes. */
+function charCol(b: number): string {
+  const pts = pointsFree();
+  return CHAR_NODES.filter(n => n.branch === b).sort((x, y) => x.tier - y.tier).map(n => {
+    const have = S.nodes.includes(n.id), prev = CHAR_NODES.find(x => x.branch === b && x.tier === n.tier - 1);
+    const can = !have && pts > 0 && (!prev || S.nodes.includes(prev.id));
+    const st = have ? 'have' : can ? 'can' : 'no';
+    return `<div class="cnw ${st}${n.keystone ? ' key' : ''}"><button class="cn${have ? ' have' : ''}${n.keystone ? ' key' : ''}" data-node="${n.id}" ${have || can ? '' : 'disabled'}>
+      ${n.keystone ? '<em>Keystone</em>' : ''}<b>${n.name}</b><span>${n.desc}</span><small>${have ? 'Taken · click to give back' : can ? 'Take' : prev && !S.nodes.includes(prev.id) ? `Needs ${prev.name}` : 'No points left'}</small></button></div>`;
+  }).join('');
+}
 function charView(): string {
   const pts = pointsFree();
   const col = (b: number) => CHAR_NODES.filter(n => n.branch === b).sort((x, y) => x.tier - y.tier).map(n => {
@@ -415,19 +426,20 @@ function charView(): string {
 
 // ---------- the grimoire, open: two pages, tabs on top, bookmarks on the right ----------
 // The Journal and the mirror (Self) live in the open book; Spells and the character tree join it next.
-type Sec = 'journal' | 'self';
+type Sec = 'spells' | 'journal' | 'self';
 const SECS: Record<Sec, { name: string; tabs: [string, string][] }> = {
+  spells: { name: 'Spells', tabs: [['el', 'Elements'], ['fo', 'Forms'], ['in', 'Arcane insight']] },
   journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
-  self: { name: 'Self', tabs: [['mirror', 'Mirror'], ['tree', 'Character tree']] },
+  self: { name: 'Self', tabs: [['tree', 'Character tree'], ['mirror', 'Mirror']] },
 };
 let gsec: Sec = 'journal', gtab = 'quests', gsel = '', gturn = '';
-const selTab: Record<Sec, string> = { journal: 'quests', self: 'mirror' };
+const selTab: Record<Sec, string> = { spells: 'el', journal: 'quests', self: 'tree' };
 /** Open the book at a section (from the game it grows out of the mage; from the cover it just opens). */
 function openGrim(sec: Sec, tab?: string): void {
   const from = view === 'pause' || view === 'grim' ? view : '';
   if (gsec !== sec || tab) gturn = 'turn';
   gsec = sec; gtab = tab || selTab[sec]; selTab[sec] = gtab; gsel = '';
-  if (gsec === 'self' && gtab === 'tree') { open('char'); return; }
+  if (sec === 'spells') syncTree();
   if (!from) { aimAtMage(); bookGrow = true; } else if (from === 'pause') gturn = 'opencover';
   open('grim');
 }
@@ -436,17 +448,18 @@ const scrollSvg = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height=
 function marks(active: string): string {
   const mark = (v: string, c: string, iconH: string, name: string, key: string) =>
     `<button data-gv="${v}" class="${active === v ? 'on' : ''}" style="--c:${c}"><span class="mi2">${iconH}</span><b>${name}</b><kbd>${key}</kbd></button>`;
-  return `<div class="ribbons">${mark('book', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
+  return `<div class="ribbons">${mark('spells', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
 }
 function grimView(): string {
   const grow = bookGrow; bookGrow = false; const turn = gturn; gturn = '';
   const tabs = SECS[gsec].tabs.map(([id, label]) => `<button data-gt="${id}" class="${gtab === id ? 'on' : ''}">${label}</button>`).join('');
-  const [left, right] = gsec === 'journal' ? journalPages() : mirrorPages();
+  const [left, right] = gsec === 'journal' ? journalPages() : gsec === 'spells' ? spellPages() : gtab === 'tree' ? treePages() : mirrorPages();
+  const night = gsec === 'spells' || gtab === 'tree';
   return `<div class="gopen${grow ? ' grow' : ''}${turn ? ' ' + turn : ''}" style="--leather:${leatherOf()}">
     <div class="gtabs"><kbd>Q</kbd>${tabs}<kbd>E</kbd></div>
     ${marks(gsec)}
     <div class="gspread">
-      <section class="gpage l">${left}</section><section class="gpage r">${right}<button class="gx" data-close title="Close the book (Esc)">×</button></section>
+      <section class="gpage l${night ? ' night' : ''}">${left}</section><section class="gpage r${night ? ' night' : ''}"${gsec === 'spells' && tree !== 'in' ? ` style="--el:${color(sel)}"` : ''}>${right}<button class="gx" data-close title="Close the book (Esc)">×</button></section>
     </div></div>`;
 }
 const pill = (t: string, cls = '') => `<span class="pill ${cls}">${t}</span>`;
@@ -507,14 +520,39 @@ function mirrorPages(): [string, string] {
     <div class="minicov" style="--leather:${leatherOf()}">${runeCircle()}</div>`;
   return [left, right];
 }
-/** Keys inside the open book: Q and E turn the tabs; J closes the journal, C the mirror. */
+/** The spellbook's tab is its tree: elements, forms or arcane insight. */
+function syncTree(): void {
+  tree = gtab as typeof tree;
+  if (tree !== 'in' && (!picked || !unlocked(sel) || isEl(sel) !== (tree === 'el'))) sel = tree === 'el' ? (S.slots[0].el || 'fire') : (S.slots[0].form || 'ball');
+}
+/** Spells: your spell slots and the grid on the left page, the chosen element or form (or arcane insight) on the right. */
+function spellPages(): [string, string] {
+  const left = `<h2>Spells</h2>${slotEditor()}${tree === 'in' ? '' : grid()}`;
+  const right = tree === 'in' ? `<div class="insight-page">${insightView()}</div>` : `<aside>${detail()}</aside>`;
+  return [left, right];
+}
+/** Self: the character tree across both pages, three branches on the left and two on the right. */
+function treePages(): [string, string] {
+  const pts = pointsFree(), f = Math.min(1, S.cxp / charNeed(S.lvl));
+  const head = `<h2>Level ${S.lvl}</h2><div class="pbar"><i style="width:${f * 100}%"></i></div>
+    <p class="hint">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies and from quests.</p>
+    <p class="pts"><b>${pts}</b> point${pts === 1 ? '' : 's'} to spend <button class="gbtn sm" data-respec>Take all points back</button></p>`;
+  const cols = (bs: number[]) => `<div class="cols t${bs.length}">${bs.map(i => `<div class="colb"><h3>${BRANCHES[i]}</h3>${charCol(i)}</div>`).join('')}</div>`;
+  return [head + cols([0, 1, 2]), `<p class="hint">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p>${cols([3, 4])}`];
+}
+/** Keys inside the open book: Q and E turn the tabs; T, C and J switch section, or close the book if it is already there. */
 export function grimKey(k: string): boolean {
   if (view !== 'grim') return false;
-  const tabs = SECS[gsec].tabs.filter(([id]) => id !== 'tree'), i = tabs.findIndex(([id]) => id === gtab);
-  if (k === 'q' || k === 'e') { const n = tabs[(i + (k === 'e' ? 1 : tabs.length - 1)) % tabs.length][0]; if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; render(); } return true; }
-  if (k === 'j' && gsec === 'journal') { closeBook(); return true; }
-  if (k === 'j') { openGrim('journal'); return true; }
-  return false;
+  const tabs = SECS[gsec].tabs, i = tabs.findIndex(([id]) => id === gtab);
+  if (k === 'q' || k === 'e') {
+    const n = tabs[(i + (k === 'e' ? 1 : tabs.length - 1)) % tabs.length][0];
+    if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; if (gsec === 'spells') syncTree(); render(); }
+    return true;
+  }
+  const sec: Sec | null = k === 't' ? 'spells' : k === 'j' ? 'journal' : k === 'c' ? 'self' : null;
+  if (!sec) return false;
+  if (sec === gsec && (sec !== 'self' || gtab === 'tree')) closeBook(); else openGrim(sec, sec === 'self' ? 'tree' : undefined);
+  return true;
 }
 
 // ---------- dialogue ----------
@@ -557,8 +595,8 @@ ov.addEventListener('click', ev => {
   const ds = t.dataset;
   if (ds.v) { if (ds.v === 'journal') openGrim('journal'); else { view = ds.v as View; picker = null; render(); } return; }
   // the grimoire: bookmarks, tabs, a line on the left page, jumping to the spellbook
-  if (ds.gv) { if (ds.gv === 'book') openBook(); else openGrim(ds.gv as Sec); return; }
-  if (ds.gt) { if (ds.gt === 'tree') { open('char'); return; } const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; render(); return; }
+  if (ds.gv) { if (ds.gv === 'spells') openBook(); else openGrim(ds.gv as Sec); return; }
+  if (ds.gt) { const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; if (gsec === 'spells') syncTree(); render(); return; }
   if (ds.gs) { gsel = ds.gs; render(); return; }
   if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(); return; }
   if (ds.leather) { S.leather = ds.leather; save(); render(); return; }
@@ -585,7 +623,7 @@ ov.addEventListener('click', ev => {
   if ('quit' in ds) { save(); openTitle(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
-  if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
+  if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; if (view === 'grim') { gtab = tree; selTab.spells = tree; } render(); return; }
   if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
   if (ds.pk) { const [i, k] = ds.pk.split(':'); picker = picker && picker.slot === +i && picker.kind === k ? null : { slot: +i, kind: k as 'el' | 'fo' }; render(); return; }
   if (ds.slot !== undefined) {

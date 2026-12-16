@@ -322,6 +322,20 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .minicov{margin-top:14px;padding:16px;border-radius:10px;background:radial-gradient(circle at 34% 22%,color-mix(in srgb,var(--leather) 62%,#fff 6%),color-mix(in srgb,var(--leather) 52%,#000) 45%,color-mix(in srgb,var(--leather) 30%,#000));box-shadow:inset 0 0 0 2px #0007;display:grid;place-items:center}
 .minicov .runes{width:min(100%,300px);margin:0}
 @media(max-height:720px){.gpage{padding:20px 26px}.gpage h2{font-size:22px}.mirror{height:150px}.mirror img{width:150px;height:150px}.minicov .runes{width:220px}}
+/* night pages: the spellbook and the character tree are written on dark vellum, so the game's own cards sit in the book */
+.gpage.night{--panel:#17132a;--panel2:#1f1a38;--line:#3a3360;color:var(--ink);background:radial-gradient(ellipse at 50% 30%,#221c3e,#141024 85%)!important;font-size:15px}
+.gpage.night.l{box-shadow:inset -28px 0 30px -18px #000a,inset 0 0 0 1px #4a3f7a}
+.gpage.night.r{box-shadow:inset 28px 0 30px -18px #000a,inset 0 0 0 1px #4a3f7a}
+.gpage.night::after{border-color:#c9a65a33}
+.gpage.night h2,.gpage.night h3{color:var(--gold)}.gpage.night .hint{color:var(--mut)}
+.gpage.night .slots{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gpage.night .pbar{background:#2d2950}
+.gpage.night aside .detail{position:static;background:none;border:0;padding:0}
+.gpage.night .insight{margin-top:0;background:none;border:0;padding:0}.gpage.night .ins{grid-template-columns:1fr}
+.gpage.night .cols{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.gpage.night .cols.t2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.gpage.night .cn{min-height:84px;padding:8px}.gpage.night .cn span{font-size:12px}
+.gpage .pts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gpage .pts b{color:var(--gold);font-size:20px}
+.gbtn.sm{padding:3px 10px;font-size:13px}
 </style></head><body>
 <div id="game">
   <canvas id="c" width="960" height="600" aria-label="Game world"></canvas>
