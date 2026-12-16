@@ -1,3 +1,4 @@
+import { updateTroubles, leaveTroubles } from './troubles';
 import { preloadAround } from './render';
 import { ZONES } from './data/world';
 import { S, save, maxHp, maxMana, charStat, toast, insightBonus, gain, M, zoneLevels, raceFx } from './state';
@@ -12,6 +13,7 @@ export function enterZone(id: string, x: number, y: number): void {
   S.zone = id; S.px = x; S.py = y;
   const P = W.P;
   P.x = x; P.y = y; P.kx = 0; P.ky = 0; W.slide.x = W.slide.y = 0;
+  leaveTroubles();
   populate(id);
   const z = ZONES[id];
   W.banner = { name: z.name, sub: z.safe ? 'You are safe here' : `Creature level ${zoneLevels(id)[0]} to ${zoneLevels(id)[1]}`, t: 3.2 };
@@ -125,6 +127,7 @@ export function update(dt: number): void {
   updateSpells(dt);
   hazards(dt);
   updateEnemies(dt);
+  updateTroubles(dt);
   tickWorldEffects(dt);
   for (const d of W.delayed) d.t -= dt;
   const due = W.delayed.filter(d => d.t <= 0); W.delayed = W.delayed.filter(d => d.t > 0);

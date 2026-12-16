@@ -148,9 +148,10 @@ export function updateEnemies(dt: number): void {
   resolveTele();
   const decay = Math.exp(-6 * dt);
   for (const e of W.E) {
+    if (e.trouble) continue;
     tickStatus(e, dt, true);
     const dx = P.x - e.x, dy = P.y - e.y, d = Math.hypot(dx, dy) || 1;
-    if (!e.aggro && d < (e.tier === 'boss' ? 460 : 360) && P.hp > 0) { e.aggro = true; for (const o of W.E) if (Math.hypot(o.x - e.x, o.y - e.y) < 180) o.aggro = true; }
+    if (!e.aggro && d < (e.tier === 'boss' ? 460 : 360) && P.hp > 0) { e.aggro = true; for (const o of W.E) if (!o.trouble && Math.hypot(o.x - e.x, o.y - e.y) < 180) o.aggro = true; }
     if (e.aggro && d > 1300) e.aggro = false;
     const f = speedFactor(e, true);
     let mx = 0, my = 0;

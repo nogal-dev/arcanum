@@ -52,6 +52,8 @@ export interface Enemy extends Ent {
   tier: 'normal' | 'elite' | 'boss'; name: string; dmg: number; atkIdx: number;
   /** Which way it turns to get around obstacles (1 or -1). */
   steer?: number;
+  /** The stand-in for a trouble (see troubles.ts): not a creature at all. */
+  trouble?: string;
 }
 
 export interface Proj {
@@ -118,6 +120,10 @@ export interface Save {
   v: 2; started: boolean;
   /** Your mage's name (chosen or rolled when the game starts). */
   name?: string;
+  /** Troubles: how each one ended, what each element did to each kind (kind:element), which were solved with what, and how many people you helped. */
+  troubles?: Record<string, { state: 'done' | 'lost'; at: number; el?: El; fit?: string; razed?: boolean }>; notes?: string[]; solved?: string[]; thanks?: number;
+  /** Troubles you made worse on purpose: the seed of a karma system, later. */
+  razed?: number;
   /** Your race, chosen once at the start (older saves: human). */
   race?: import('./data/races').Race;
   xp: Record<MId, number>;

@@ -2,6 +2,8 @@ import type { MId } from './types';
 import { ICON_PATHS } from './data/icons';
 import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
+import { TROUBLES, KINDS } from './data/troubles';
+import { ruined } from './troubles';
 import { S, ROBES, maxHp, charNeed, totalPending, pointsFree, toasts, flights, FLIGHT, unlocked, slotInfusion, settings, hudScale, zoneLevels } from './state';
 import { W, VW, VH, setViewWidth, ZOOM } from './world';
 import { cooldownOf, spellName } from './spells';
@@ -201,6 +203,7 @@ export function draw(): void {
     }
   }
 
+  drawTroubles(z.id, Q);
   // warnings for enemy attacks
   for (const t of W.TE) {
     const c = ELEMENTS[t.el].c, p = 1 - t.t / t.total;
@@ -222,6 +225,7 @@ export function draw(): void {
   }
 
   for (const e of W.E) {
+    if (e.trouble) continue;
     if (e.x < cx - 80 || e.x > cx + WV + 80 || e.y < cy - 80 || e.y > cy + WH + 80) continue;
     const a = e.def.attacks[e.atkIdx % e.def.attacks.length], ec = ELEMENTS[a.el].c;
     ctx.fillStyle = '#0006'; circle(e.x + 3, e.y + 4, e.r); ctx.fill();
@@ -308,6 +312,50 @@ export function draw(): void {
   if (W.fade > 0) { ctx.fillStyle = `rgba(5,4,12,${Math.min(1, W.fade)})`; ctx.fillRect(0, 0, VW, VH); }
   if (Q) { W.hudBtns = []; return; }
   hud();
+}
+
+// ---------- troubles: a fire on a building (see troubles.ts) ----------
+const hash = (n: number): number => { const v = Math.sin(n * 12.9898) * 43758.5453; return v - Math.floor(v); };
+function drawTroubles(zone: string, quiet: boolean): void {
+  for (const d of TROUBLES) {
+    if (d.zone !== zone) continue;
+    const [ax, ay, aw, ah] = d.area;
+    if (ruined(d)) {
+      // what is left after a fire: charred, with a few embers still glowing
+      ctx.fillStyle = '#16100ecc'; ctx.fillRect(ax, ay, aw, ah);
+      for (let i = 0; i < 7; i++) { const x = ax + hash(i + 1) * aw, y = ay + hash(i + 50) * ah, g = .4 + .3 * Math.sin(W.time * 2 + i);
+        ctx.fillStyle = `rgba(255,110,40,${g.toFixed(2)})`; circle(x, y, 3); ctx.fill(); }
+    }
+  }
+  const t = W.trouble; if (!t || t.def.zone !== zone) return;
+  const [ax, ay, aw, ah] = t.def.area, k = KINDS[t.def.kind];
+  if (t.after >= 0) {
+    // put out: steam rises for a few seconds
+    for (let j = 0; j < 10; j++) { const ph = (t.after * .35 + j / 10) % 1, x = ax + hash(j + 7) * aw, y = ay + ah * .6 - ph * 200;
+      ctx.fillStyle = `rgba(235,240,245,${((1 - ph) * .35 * Math.max(0, 1 - t.after / 4)).toFixed(3)})`; circle(x, y, 16 + ph * 30); ctx.fill(); }
+    return;
+  }
+  const f = t.v / 100, n = Math.round(4 + f * 20);
+  // smoke first, then the flames over the roof, brighter as they grow
+  for (let j = 0; j < 9; j++) { const ph = (W.time * .22 + j / 9) % 1, x = ax + aw * (.2 + .6 * hash(j + 3)) + ph * 40, y = ay + ah * .4 - ph * 260;
+    ctx.fillStyle = `rgba(40,36,40,${((1 - ph) * .45 * (.3 + f)).toFixed(3)})`; circle(x, y, 22 + ph * 46); ctx.fill(); }
+  ctx.save(); ctx.globalCompositeOperation = 'lighter';
+  for (let i = 0; i < n; i++) {
+    const x = ax + aw * (.08 + .84 * hash(i + 11)), y = ay + ah * (.12 + .8 * hash(i + 31)), fl = .75 + .25 * Math.sin(W.time * (6 + hash(i) * 5) + i * 1.7);
+    const r = (16 + 14 * hash(i + 71)) * (.6 + .6 * f) * fl;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r * 2.4); g.addColorStop(0, 'rgba(255,170,60,.55)'); g.addColorStop(1, 'rgba(255,80,20,0)');
+    ctx.fillStyle = g; circle(x, y, r * 2.4); ctx.fill();
+    ctx.fillStyle = 'rgba(255,120,40,.75)'; ctx.beginPath(); ctx.ellipse(x, y - r * .3, r * .55, r, 0, 0, TAU); ctx.fill();
+    ctx.fillStyle = 'rgba(255,225,130,.8)'; ctx.beginPath(); ctx.ellipse(x, y - r * .1, r * .28, r * .55, 0, 0, TAU); ctx.fill();
+  }
+  ctx.restore();
+  if (quiet) return;
+  // the bar: how strong it is, and a countdown once it is at full strength
+  const bw = 200, bx = t.def.x - bw / 2, by = ay - 56, danger = t.v >= 100;
+  ctx.fillStyle = '#000a'; ctx.beginPath(); ctx.roundRect(bx - 2, by - 2, bw + 4, 14, 7); ctx.fill();
+  ctx.fillStyle = danger ? (Math.sin(W.time * 10) > 0 ? '#ff4030' : '#ff9a40') : '#ff8a3a'; ctx.beginPath(); ctx.roundRect(bx, by, bw * f, 10, 5); ctx.fill();
+  ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`;
+  wtext(danger ? `${t.def.name} is burning down! ${Math.ceil(k.grace - t.down)}s` : `${k.bar} · ${t.def.name}`, t.def.x, by - 8);
 }
 
 // ---------- HUD ----------

@@ -1,3 +1,4 @@
+import { troubleHit } from './troubles';
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
 import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def } from './data/magic';
 import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf, infTier, selfCombo, raceFx } from './state';
@@ -30,7 +31,7 @@ function takenMult(t: Ent, byPlayer: boolean): number {
 
 /** Deal damage to any entity after its vulnerabilities. Returns the damage done. */
 export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, shareWeb = true): number {
-  if (t.hp <= 0) return 0;
+  if (t.hp <= 0 || (t as Enemy).trouble) return 0;
   let v = amount * takenMult(t, byPlayer);
   if (t.team === 'player') {
     const P = W.P;
@@ -155,6 +156,8 @@ export const armourOpen = (e: Enemy): boolean => e.st.earth > 0 || e.stun > 0 ||
 /** One player spell of element `el` hitting enemy `e` for `base` damage before modifiers. */
 export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOpts = {}): void {
   if (e.hp <= 0) return;
+  // not a creature: a trouble in the world, which reacts to the element instead
+  if (e.trouble) { troubleHit(e, base * (1 + mods.dmg), el, opts.form || null); return; }
   // The infusion this hit carries: its element, and which of that element's milestones also run on this spell.
   const inf = mods.inf && mods.inf !== el ? mods.inf : null, carry = mods.carry || [];
   const hm = (x: El, n: string): boolean => (el === x && M(x, n)) || (inf === x && carry.includes(n) && M(x, n));

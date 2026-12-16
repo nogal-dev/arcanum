@@ -364,7 +364,13 @@ export function updateSpells(dt: number): void {
     }
     p.x += p.vx * dt; p.y += p.vy * dt; p.life -= dt;
     // Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
-    if (blocksMagic(p.x, p.y, p.r)) { p.life = 0; if (p.team === 'enemy') p.hit.push(P); ring(p.x, p.y, 14, ELEMENTS[p.el].c, .2); continue; }
+    if (blocksMagic(p.x, p.y, p.r)) {
+      p.life = 0; if (p.team === 'enemy') p.hit.push(P); ring(p.x, p.y, 14, ELEMENTS[p.el].c, .2);
+      // magic thrown at a trouble's walls still reaches it (a burning house is a building)
+      const tr = W.trouble?.ent;
+      if (p.team === 'player' && tr && !p.hit.includes(tr) && Math.hypot(p.x - tr.x, p.y - tr.y) < tr.r + 60) hitEnemy(tr, p.dmg, p.el, p.mods || modsFor(p.el, p.form), { form: p.form });
+      continue;
+    }
     if (p.scatter > 0) {
       p.scatter -= dt;
       if (p.scatter <= 0) {

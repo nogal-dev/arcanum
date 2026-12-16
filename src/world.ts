@@ -22,6 +22,8 @@ export const W = {
   mode: 'start' as Mode,
   time: 0,
   P: { team: 'player', x: 600, y: 420, r: 12, hp: 100, max: 100, sp: 190, mana: 60, maxMana: 60, speedBuff: 0, dashCd: 0, iframes: 0, tempo: 0, ...blankEnt() } as Player,
+  /** The trouble happening here, if any (troubles.ts). */
+  trouble: null as import('./troubles').Trouble | null,
   E: [] as Enemy[], PR: [] as Proj[], TR: [] as TrapE[], WV: [] as WaveE[], TE: [] as Tele[],
   SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
   delayed: [] as { t: number; fn: () => void }[],

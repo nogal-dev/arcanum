@@ -3,6 +3,7 @@ import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
 import { mageName } from './data/names';
+import { KINDS, TROUBLES, FIT_NAME } from './data/troubles';
 import { RACES, RACE_IDS, type Race } from './data/races';
 /** A name from your race's people (humans: any of the human peoples). */
 const raceName = (): string => { const c = RACES[(S.race || 'human') as Race].names; return mageName(c[Math.floor(Math.random() * c.length)]); };
@@ -395,7 +396,7 @@ function charCol(b: number): string {
 type Sec = 'spells' | 'journal' | 'self';
 const SECS: Record<Sec, { name: string; tabs: [string, string][] }> = {
   spells: { name: 'Spells', tabs: [['make', 'Spells'], ['el', 'Elements'], ['fo', 'Forms'], ['in', 'Insight']] },
-  journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
+  journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['notes', 'Field notes'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
   self: { name: 'Self', tabs: [['profile', 'Profile'], ['tree', 'Character tree'], ['mirror', 'Mirror']] },
 };
 let gsec: Sec = 'journal', gtab = 'quests', gsel = '', gturn = '';
@@ -450,6 +451,21 @@ function journalPages(): [string, string] {
       ${st.state === 'active' ? `<div class="pbar"><i style="width:${f * 100}%"></i></div><p class="hint">Progress: ${questProgress(q.id)}</p>` : st.state === 'done' ? '<p class="hint">Rewarded.</p>' : ''}
       ${st.state !== 'done' ? `<button class="gbtn" data-pin="${q.id}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Unpin from the screen' : 'Pin to the screen'}</button>` : ''}`;
     return [left, right];
+  }
+  if (gtab === 'notes') {
+    // What you have found out about the world's troubles: what each element does to each kind, and how each place ended.
+    const kinds = Object.values(KINDS).filter(k => (S.notes || []).some(n => n.startsWith(k.id + ':')) || TROUBLES.some(d => d.kind === k.id && S.troubles?.[d.id]));
+    if (!gsel || !kinds.some(k => k.id === gsel)) gsel = kinds[0]?.id || '';
+    const list = kinds.map(k => `<button class="li${gsel === k.id ? ' sel' : ''}" data-gs="${k.id}" style="--c:#ff8a3a"><b>${k.name}</b><i>${ELS.filter(e => (S.notes || []).includes(k.id + ':' + e)).length} of ${ELS.length} elements tried</i></button>`).join('');
+    const left = `<h2>Field notes</h2><p class="hint">Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.</p>
+      <p class="hint">People you have helped: ${S.thanks || 0}.</p><div class="list">${list || '<p class="hint">Nothing yet. Keep your eyes open: someone will need your magic.</p>'}</div>`;
+    const k = KINDS[gsel];
+    if (!k) return [left, '<p class="hint big">What you learn about the world will be written here.</p>'];
+    const rows = ELS.map(e => { const tried = (S.notes || []).includes(k.id + ':' + e), f = k.fit[e];
+      return `<li class="${tried ? 'f-' + f : 'unk'}" style="--c:${ELEMENTS[e].c}">${icon(e, ELEMENTS[e].c, tried)}<b>${ELEMENTS[e].name}</b><span>${tried ? k.line[e] : 'Not tried yet.'}</span><em>${tried ? FIT_NAME[f] : '?'}</em></li>`; }).join('');
+    const places = TROUBLES.filter(d => d.kind === k.id).map(d => { const st = S.troubles?.[d.id];
+      return `<li><span>${d.name}</span><b>${!st ? 'Not seen yet' : st.state === 'done' ? `Saved with ${ELEMENTS[st.el as El]?.name || 'magic'}` : st.razed ? 'Burned to the ground' : 'Lost'}</b></li>`; }).join('');
+    return [left, `<h2>${k.name}</h2><ul class="fn">${rows}</ul><h3>Places</h3><ul class="stats">${places}</ul>`];
   }
   if (gtab === 'combos') {
     if (!gsel || !COMBOS.some(c => c.id === gsel)) gsel = COMBOS[0].id;
