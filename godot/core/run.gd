@@ -65,6 +65,7 @@ var card := {}
 var snap_after := {}
 var open_deed := {}
 var snap_req := {}
+var eat_click := false
 var snap_busy := false
 ## The raised shield: seconds left, total, age, facing, half-width of its arc, radius, element, mods, damage, who touched it.
 var shield := {}

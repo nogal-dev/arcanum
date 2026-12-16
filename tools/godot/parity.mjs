@@ -62,6 +62,14 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
   Math.random = () => .5;
   const FOES = [[90, 0, 'normal'], [130, 30, 'normal'], [170, -30, 'elite'], [120, -80, 'normal']];
   const out = [];
+  // The aim comes from the mouse over the camera, and the camera eases after the player. Let it settle on the arena
+  // first, with the mouse where every scenario puts it: otherwise the first scenario (m5-fire-ball) sometimes missed
+  // in the full run (2 runs in 3), starting from whatever the page had before.
+  W.E = []; W.keys = {}; W.P.x = ax; W.P.y = ay; W.mouse.l = false; W.mouse.r = false;
+  for (let i = 0; i < 240; i++) {
+    W.mouse.x = (ax + 150 - W.cam.x) * .8; W.mouse.y = (ay - W.cam.y) * .8;
+    t.update(1 / 60);
+  }
   scenarios.forEach((sc, n) => {
     const gr = G.results[n];
     S.lvl = sc.lvl; S.cxp = 0; S.nodes = []; S.seals = []; S.found = {};

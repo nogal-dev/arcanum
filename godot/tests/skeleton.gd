@@ -16,6 +16,12 @@ func run(runner) -> void:
 	var start := _open_row(P.position)
 	t.check(start != Vector2.ZERO, "found open ground near the spawn: %s" % start)
 
+	# These checks are about moving, not fighting: without this, a creature from the nearest pack sometimes walked
+	# up and hit you during the half-tilt walk, the last one (it came out 49.62 instead of 63.33).
+	for e in Run.E: e.queue_free()
+	Run.E.clear()
+	await t.step(1)
+
 	# walking: one second to the right
 	await _walk("move_right", 60)
 	t.near(P.position.x - start.x, 190.0, 4.0, "walk 1 s")

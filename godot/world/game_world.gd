@@ -112,7 +112,11 @@ func _physics_process(dt: float) -> void:
 		for i in 4: Spells.release(i)
 	else:
 		# you can cast anywhere, the village included (it only teaches out in the world)
+		if Run.eat_click and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): Run.eat_click = false
 		for i in 4:
+			if Run.eat_click and not t.has("slots"):
+				Spells.release(i)
+				continue
 			var down: bool = t.get("slots", [false, false, false, false])[i] if t.has("slots") else Input.is_action_pressed("cast_%d" % (i + 1))
 			var f = Save.d.slots[i].form
 			var a: Vector2 = t.get("aim", Controls.spell_aim(player.position, player.aim, f if f != null else ""))

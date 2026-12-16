@@ -446,6 +446,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.52 | Godot world: the four dungeons (floors sealed until cleared, darkness, hazards, masters and seals), villagers who face you, dialogue, Tobin's quests and Maren's lessons, pinned quests and quest notifications flying into their card; test saves so each test starts right at what it checks |
 | v0.53 | Godot grimoire and menus: title, save slots, options with rebinding and health bars, the new-mage page, the cover growing out of the mage, Spells (slots, rune circles, ladders, insight), Self (profile, character tree, mirror), Journal (quests and pins, deeds, field notes, combos, seals, knowledge), controller navigation, and every grimoire text in Spanish |
 | v0.54 | Godot Troubles: Pell's fire with every element's reaction and Pell's words, magic at the walls reaching it, the reward card line by line, losing and razing, deeds with two pictures from the game and the book opening on them, the Deeds tab, field notes, aftermaths per element, ruins, memories; Spanish for all of it |
+| v0.54.1 | Godot: a click closes the trouble card and the quests icon opens the journal, without casting; the two tests that failed now and then made steady (a creature reaching the stick walk; the browser's first parity scenario starting from the page's own state) |
 
 Decisions made overnight, to check:
 

@@ -13,6 +13,20 @@ var sc := 1.0
 
 
 var _card_layer: Control
+## What a click on the interface does instead of casting (hudBtns in the browser): [screen rect, action], rebuilt
+## every frame as the interface is drawn.
+var btns: Array = []
+
+
+## The action under a screen point, or "".
+func hit(p: Vector2) -> String:
+	for b in btns:
+		if b[0].has_point(p): return b[1]
+	return ""
+
+
+func _button(r: Rect2, act: String, at: Vector2, scale: float) -> void:
+	btns.append([Rect2(at + r.position * scale, r.size * scale), act])
 
 
 func _ready() -> void:
@@ -30,6 +44,7 @@ func _process(_dt: float) -> void:
 	queue_redraw()
 	var C: Dictionary = Run.card
 	_card_layer.visible = not C.is_empty() and not Run.quiet and Run.mode != "start"
+	if not _card_layer.visible: btns = btns.filter(func(b): return b[1] != "card")
 	if _card_layer.visible:
 		_card_layer.modulate.a = clampf(minf(C.t / .3, (C.life - C.t) / .5), 0, 1)
 		_card_layer.queue_redraw()
@@ -42,6 +57,7 @@ func _anchor(p: Vector2) -> void:
 
 
 func _draw() -> void:
+	btns = []
 	if world == null or world.zone == null or Run.mode == "start": return
 	var ex0 := 0.0
 	var ex1 := 0.0
@@ -160,6 +176,7 @@ func _draw() -> void:
 	Look.rrect(self, ib, 8, Color("#0d0b1cd8"))
 	Look.rrect_line(self, ib, 8, Look.BRASS, 1.5)
 	_scroll_icon(ib.get_center() + Vector2(0, -2))
+	_button(ib, "journal", Vector2(VW, 0), sc)
 	var jk := Controls.prompt("book") if Controls.device == Controls.Device.PAD else "J"
 	var jw := maxf(13, Look.BODY_BOLD.get_string_size(jk, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 5)
 	Look.rrect(self, Rect2(ib.end.x - 2 - jw, ib.end.y - 14, jw, 13), 3, Color("#0d0b1c"))
@@ -430,6 +447,7 @@ func _card() -> void:
 	var accent := Color("#ffd76a") if C.good else Color("#c07060")
 	var r := Rect2(x, 0, w, h)
 	Look.frame(ci, r, accent)
+	_button(r, "card", Vector2(size.x / 2, VH * .2), Save.hud_scale() * pop)
 	if C.good and big:
 		for i in 6: ci.draw_circle(Vector2(0, 30), w * .55 * (1 - i / 6.0), Color(Color(C.c), .03 * fade))
 	Ink.draw(ci, Look.TITLE, 26 if big else 21, C.title, Vector2(0, 34 if big else 28), Color("#ffd76a" if C.good else "#e8b0a0", fade), 3)

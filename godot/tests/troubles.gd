@@ -107,6 +107,32 @@ func _again() -> void:
 	t.check(Save.d.deeds.size() == 1 and not Run.card.is_empty() and Run.card.good, "the deed was already written: a card instead")
 	await t.step(80)
 	await t.shot("v054-card.png")
+	# a click on the card closes it and casts nothing (the left button is slot 1, a water ball)
+	var card: Array = t.main.hud.btns.filter(func(b): return b[1] == "card")
+	t.check(card.size() == 1, "the card can be clicked")
+	if card.size() == 1:
+		await _click(card[0][0].get_center(), 10)
+		t.check(Run.card.is_empty() and Run.cds[0] == 0, "a click on the card closes it without casting")
+	var icon: Array = t.main.hud.btns.filter(func(b): return b[1] == "journal")
+	if icon.size() == 1:
+		await _click(icon[0][0].get_center(), 3)
+		t.check(t.main.book.visible, "a click on the quests icon opens the journal")
+
+
+func _click(at: Vector2, hold: int) -> void:
+	var e := InputEventMouseButton.new()
+	e.button_index = MOUSE_BUTTON_LEFT
+	# events come in window pixels; the interface is laid out in the stretched 960x600 space
+	at = t.get_viewport().get_final_transform() * at
+	e.position = at
+	e.global_position = at
+	e.pressed = true
+	Input.parse_input_event(e)
+	await t.step(hold)
+	var u: InputEventMouseButton = e.duplicate()
+	u.pressed = false
+	Input.parse_input_event(u)
+	await t.step(2)
 
 
 func _after() -> void:
