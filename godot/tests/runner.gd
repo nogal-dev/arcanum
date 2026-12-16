@@ -39,7 +39,8 @@ func new_game(zone := "quarry", at := Vector2.ZERO, race := "human") -> void:
 	Save.d.px = p.x
 	Save.d.py = p.y
 	Save.d.zoneVer = WorldData.ZONES[zone].get("ver", 0)
-	main.title.hide()
+	main.menus.hide()
+	_close_book()
 	Run.mode = "play"
 	main.world.begin()
 	await step(2)
@@ -85,10 +86,28 @@ func from_save(name: String, zone := "", at := Vector2.ZERO, extra := {}) -> voi
 			for m in Magic.def(id).miles: Save.d.picks["%s:m%d" % [id, m[0]]] = int(picks)
 			for L in Magic.choice_levels(id): Save.d.picks["%s:%d" % [id, L]] = int(picks)
 	Rules.invalidate()
-	main.title.hide()
+	main.menus.hide()
+	_close_book()
 	Run.mode = "play"
 	main.world.begin()
 	await step(2)
+
+
+func _close_book() -> void:
+	main.book.mode = ""
+	main.book.hide()
+	Kit.clear(main.book)
+	Run.quiet = false
+
+
+## Press and let go of an action as a real key would: an input event the game's handlers see.
+func tap(action: String) -> void:
+	for down in [true, false]:
+		var e := InputEventAction.new()
+		e.action = action
+		e.pressed = down
+		Input.parse_input_event(e)
+		await step(1)
 
 
 func player() -> Player: return main.world.player

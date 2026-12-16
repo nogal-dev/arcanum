@@ -49,12 +49,14 @@ func _draw() -> void:
 
 	# --- bottom left: health and mana ---
 	_anchor(Vector2(0, VH))
-	_orb(Vector2(74, -92), 58)
-	var left_edge := 170 * sc
+	var orb: bool = Save.settings.get("health", "orb") != "bars"
+	if orb: _orb(Vector2(74, -92), 58)
+	else: _bars(Vector2(12, -84))
+	var left_edge := (170 if orb else 284) * sc
 	if Save.d.rested > 0:
 		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
 		var t := tr("Rested ×2 · {time} · paused in the village" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
-		draw_string(Look.BODY, Vector2(12, -164), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
+		draw_string(Look.BODY, Vector2(12, -164 if orb else -94), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
 
 	# --- bottom right: spell slots ---
 	_anchor(Vector2(VW, VH))
@@ -380,6 +382,21 @@ func _round_arc(c: Vector2, r: float, from: float, to: float, col: Color, w: flo
 
 
 ## A rounded bar filled to f, with a soft top light (meter() in render.ts).
+## Health and mana as bars, in a framed panel (the other choice in the options).
+func _bars(p: Vector2) -> void:
+	var P = world.player
+	Look.frame(self, Rect2(p, Vector2(260, 62)))
+	var lc := p + Vector2(32, 31)
+	draw_circle(lc, 20, Color("#1b1638"))
+	draw_arc(lc, 20, 0, TAU, 32, Color("#c9a65a"), 2, true)
+	Ink.draw(self, Look.BODY_BOLD, 17, str(Save.d.lvl), lc, Color("#f1ecff"))
+	var mh := Rules.max_hp()
+	_meter(Rect2(p + Vector2(62, 13), Vector2(186, 17)), P.hp / mh, Color("#a3283e"), Color("#ff6b81"))
+	_meter(Rect2(p + Vector2(62, 35), Vector2(186, 13)), P.mana / P.max_mana, Color("#2c47c9"), Color("#7d9bff"))
+	for m in [[13, 17, "%d / %d" % [ceili(P.hp), mh]], [35, 13, "%d / %d" % [floori(P.mana), roundi(P.max_mana)]]]:
+		draw_string(Look.BODY_BOLD, p + Vector2(62, m[0] + m[1] - 3.5), m[2], HORIZONTAL_ALIGNMENT_CENTER, 186, 11, Color.WHITE)
+
+
 func _meter(r: Rect2, f: float, c: Color, c2: Color) -> void:
 	Look.rrect(self, r, r.size.y / 2, Color("#05040c"))
 	var fw := r.size.x * clampf(f, 0, 1)

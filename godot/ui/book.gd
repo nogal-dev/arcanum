@@ -1,0 +1,522 @@
+class_name Book
+extends Control
+## The grimoire, the whole interface in the game (pauseView and grimView in the browser's ui.ts). Closed, it is the
+## pause menu: the cover in your leather with the magic circle of the elements you know, and Resume, Options, Save and
+## return to the title. Open, it is two pages with tabs on top and bookmarks on the right: Spells (your four spells,
+## the circles of elements and forms, arcane insight), Self (profile, character tree, mirror) and Journal (quests,
+## deeds, field notes, combos, seals, knowledge). It grows out of the mage and shrinks back into it; the world stays
+## behind it with no interface or text. Keys: Esc closes, T, C and J open or close a section, Q and E turn the tabs.
+## Controller: Start closes, Y changes section, the shoulders turn the tabs, the stick moves the focus.
+
+signal resume
+signal options
+signal quit_to_title
+
+const SECS := {
+	"spells": {"name": "Spells", "c": "#b8452c", "key": "T", "tabs": [["make", "Spells"], ["el", "Elements"], ["fo", "Forms"], ["in", "Insight"]]},
+	"self": {"name": "Self", "c": "#3f6fb0", "key": "C", "tabs": [["profile", "Profile"], ["tree", "Character tree"], ["mirror", "Mirror"]]},
+	"journal": {"name": "Journal", "c": "#3f7f50", "key": "J", "tabs": [["quests", "Quests"], ["deeds", "Deeds"], ["notes", "Field notes"], ["combos", "Combos"], ["seals", "Seals"], ["know", "Knowledge"]]},
+}
+const SEC_ORDER := ["spells", "self", "journal"]
+## Pages written on dark vellum: the ones that hold the game's own cards.
+const NIGHT := ["make", "el", "fo", "in", "tree"]
+
+var world: GameWorld
+var mode := ""  # "", "cover" or "open"
+var sec := "journal"
+var tab := "quests"
+var sel_tab := {"spells": "make", "journal": "quests", "self": "profile"}
+## What is picked on the left page of a tab (a quest, a combo...), and the rune picked in the spell circles.
+var gsel := ""
+var rune := ""
+var slot_sel := 0
+var _book: Control  # what grows and shrinks
+var _cover: Control
+var _open: Control
+var _pages: Array[BookPage] = []
+var _tabs: HBoxContainer
+var _ribbons: Control
+var _tween: Tween
+var _focus_key := ""
+
+
+func _ready() -> void:
+	theme = Look.theme()
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_STOP
+	hide()
+
+
+func leather() -> Color:
+	var l: String = Save.d.get("leather", "robe")
+	return Color(Rules.ROBES.get(l if l != "robe" else Save.d.get("robe", "purple"), "#7d5cc0"))
+
+
+# ---------- opening and closing ----------
+## Esc in the game: the closed book.
+func open_cover() -> void:
+	var grow := mode == ""
+	mode = "cover"
+	_enter(grow)
+
+
+## T, C, J in the game, or a bookmark: the book open at a section (at its last tab, or the one given).
+func open_section(s: String, t := "") -> void:
+	var grow := mode == ""
+	if s != sec or t != "": gsel = ""
+	sec = s
+	tab = t if t != "" else sel_tab[s]
+	sel_tab[s] = tab
+	mode = "open"
+	_enter(grow)
+
+
+func _enter(grow: bool) -> void:
+	Run.mode = "menu"
+	Run.quiet = true
+	for a in Controls.DEFAULTS: Input.action_release(a)
+	show()
+	_build()
+	if grow: _grow()
+
+
+func _grow() -> void:
+	if _tween: _tween.kill()
+	var from := _mage_screen() - size / 2
+	_book.pivot_offset = _book.size / 2
+	_book.scale = Vector2.ONE * .04
+	_book.rotation = deg_to_rad(-12)
+	_book.position = from
+	_book.modulate.a = .2
+	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_OUT)
+	_tween.tween_property(_book, "scale", Vector2.ONE, .34)
+	_tween.tween_property(_book, "rotation", 0.0, .34)
+	_tween.tween_property(_book, "position", Vector2.ZERO, .34)
+	_tween.tween_property(_book, "modulate:a", 1.0, .2)
+
+
+## Where the mage is on the screen, in this control's units.
+func _mage_screen() -> Vector2:
+	if world == null or world.player == null: return size / 2
+	return get_viewport().get_canvas_transform() * world.player.global_position / get_global_transform_with_canvas().get_scale()
+
+
+## Close the book: it shrinks back into the mage, then the game goes on.
+func close() -> void:
+	if mode == "": return
+	mode = ""
+	if _tween: _tween.kill()
+	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
+	_book.pivot_offset = _book.size / 2
+	_tween.tween_property(_book, "scale", Vector2.ONE * .04, .26)
+	_tween.tween_property(_book, "rotation", deg_to_rad(10), .26)
+	_tween.tween_property(_book, "position", _mage_screen() - size / 2, .26)
+	_tween.tween_property(_book, "modulate:a", 0.0, .26)
+	_tween.chain().tween_callback(func():
+		hide()
+		Kit.clear(self)
+		Run.quiet = false
+		Run.mode = "play"
+		Save.save()
+		resume.emit())
+
+
+## Rebuild what is shown (after any change), keeping the focus where it was.
+func refresh() -> void:
+	var f := get_viewport().gui_get_focus_owner()
+	_focus_key = f.get_meta("key", "") if f else ""
+	_build()
+
+
+func _build() -> void:
+	Kit.clear(self)
+	var dim := BookBackdrop.new()
+	dim.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	add_child(dim)
+	_book = Control.new()
+	_book.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_book.mouse_filter = MOUSE_FILTER_IGNORE
+	add_child(_book)
+	if mode == "cover": _build_cover()
+	else: _build_open()
+	_restore_focus.call_deferred()
+
+
+func _restore_focus() -> void:
+	var bs := find_children("*", "Control", true, false).filter(func(c): return c.focus_mode != FOCUS_NONE and c.is_visible_in_tree())
+	if _focus_key != "":
+		for c in bs:
+			if c.get_meta("key", "") == _focus_key:
+				c.grab_focus()
+				return
+	# else the first thing on the right page, or the cover's first button
+	for c in bs:
+		if c.get_meta("first", false):
+			c.grab_focus()
+			return
+	if bs: bs[0].grab_focus()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if mode == "" or not visible: return
+	if e is InputEventKey and get_viewport().gui_get_focus_owner() is LineEdit and not e.is_action_pressed("ui_cancel"): return
+	var done := true
+	if e.is_action_pressed("book") or e.is_action_pressed("ui_cancel"): close()
+	elif e.is_action_pressed("tab_prev") and mode == "open": turn(-1)
+	elif e.is_action_pressed("tab_next") and mode == "open": turn(1)
+	elif e.is_action_pressed("book_section"): open_section(SEC_ORDER[(SEC_ORDER.find(sec) + 1) % 3] if mode == "open" else "spells")
+	else:
+		done = false
+		for s in SEC_ORDER:
+			if e.is_action_pressed("book_" + s):
+				done = true
+				if mode == "open" and sec == s: close()
+				else: open_section(s)
+	if done: accept_event()
+
+
+## Q and E: the tab before or after, turning the page.
+func turn(d: int) -> void:
+	var tabs: Array = SECS[sec].tabs
+	var i := tabs.map(func(x): return x[0]).find(tab)
+	set_tab(tabs[(i + d + tabs.size()) % tabs.size()][0], d)
+
+
+func set_tab(t: String, d := 1) -> void:
+	if t == tab: return
+	tab = t
+	sel_tab[sec] = t
+	gsel = ""
+	_focus_key = ""
+	_build()
+	for p in _pages: p.turn_in(d)
+
+
+# ---------- the cover ----------
+func _build_cover() -> void:
+	var h := minf(size.y * .88, Kit.px(760))
+	var w := h * .76
+	var at := (size - Vector2(w, h)) / 2 + Vector2(-Kit.px(30), 0)
+	var cover := Cover.new()
+	cover.leather = leather()
+	cover.position = at
+	cover.size = Vector2(w, h)
+	_book.add_child(cover)
+	_cover = cover
+	_add_ribbons(Rect2(at, Vector2(w, h)), "")
+	var v := Kit.vbox(0)
+	v.alignment = BoxContainer.ALIGNMENT_BEGIN
+	v.position = Vector2(w * .12, h * .04)
+	v.size = Vector2(w * .79, h * .92)
+	cover.add_child(v)
+	var t := Kit.label(tr("Grimoire"), 46, Color("#f0d78f"), Look.TITLE)
+	t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	t.add_theme_constant_override("outline_size", 0)
+	t.add_theme_color_override("font_shadow_color", Color("#6b5020"))
+	t.add_theme_constant_override("shadow_offset_y", 1)
+	t.add_theme_constant_override("shadow_offset_x", 0)
+	v.add_child(t)
+	var learned := MagicData.ELS.filter(func(e): return Rules.unlocked(e)).size()
+	var sub := Kit.label(tr("of {name} · level {lvl} · {n} of 10 runes").format({"name": Save.d.get("name", tr("a wandering mage")), "lvl": Save.d.lvl, "n": learned}), 15, Color("#efe6ff", .85), Look.BODY_ITALIC)
+	sub.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(sub)
+	var rc := RuneCircle.new("el")
+	rc.custom_minimum_size = Vector2.ONE * minf(w * .79, h * .56)
+	rc.size_flags_horizontal = SIZE_SHRINK_CENTER
+	v.add_child(rc)
+	var fill := Kit.spacer()
+	fill.size_flags_vertical = SIZE_EXPAND_FILL
+	v.add_child(fill)
+	var bb := Kit.vbox(8)
+	bb.custom_minimum_size.x = minf(w * .64, Kit.px(320))
+	bb.size_flags_horizontal = SIZE_SHRINK_CENTER
+	v.add_child(bb)
+	var lt := leather()
+	var b1 := Kit.button(tr("Resume") + "   " + Controls.prompt("book"), close, "cover")
+	Kit.style(b1, "cover", 0, lt)
+	b1.set_meta("first", true)
+	bb.add_child(b1)
+	var b2 := Kit.button(tr("Options"), func(): options.emit(), "cover")
+	Kit.style(b2, "cover", 0, lt)
+	bb.add_child(b2)
+	var b3 := Kit.button(tr("Save and return to the title"), func():
+		mode = ""
+		hide()
+		Kit.clear(self)
+		Run.quiet = false
+		quit_to_title.emit(), "cover")
+	Kit.style(b3, "cover", 0, lt)
+	bb.add_child(b3)
+	var saved := Kit.label(tr("Your game also saves on its own every few seconds."), 12, Color("#efe6ff", .6))
+	saved.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	v.add_child(saved)
+
+
+# ---------- the open book ----------
+func _build_open() -> void:
+	var w := minf(Kit.px(1320), size.x - Kit.px(250))
+	var h := minf(size.y * .9, Kit.px(900)) - Kit.px(30)
+	var at := Vector2((size.x - w) / 2 - Kit.px(55), (size.y - h) / 2 + Kit.px(15))
+	var spread := Spread.new()
+	spread.leather = leather()
+	spread.position = at
+	spread.size = Vector2(w, h)
+	_book.add_child(spread)
+	_add_tabs(at, w)
+	_add_ribbons(Rect2(at, Vector2(w, h)), sec)
+	var night := NIGHT.has(tab)
+	_pages.clear()
+	var inner := Rect2(Vector2(Kit.px(18), Kit.px(16)), Vector2(w - Kit.px(36), h - Kit.px(32)))
+	var built := BookPages.build(self)
+	for i in 2:
+		var p := BookPage.new()
+		p.night = night
+		p.left = i == 0
+		p.position = inner.position + Vector2(inner.size.x / 2 * i, 0)
+		p.size = Vector2(inner.size.x / 2, inner.size.y)
+		spread.add_child(p)
+		p.set_content(built[i])
+		_pages.append(p)
+	var x := Button.new()
+	x.text = "×"
+	x.tooltip_text = tr("Close the book (Esc)")
+	var xs := Kit.box(Color("#efe3c4"), Color("#b59a68"), 16, 1, Vector4(0, 0, 0, 0))
+	x.add_theme_stylebox_override("normal", xs)
+	var xh := xs.duplicate()
+	xh.bg_color = Color("#e3d2a8")
+	x.add_theme_stylebox_override("hover", xh)
+	x.add_theme_stylebox_override("pressed", xh)
+	x.add_theme_color_override("font_color", Kit.PAGE_HEAD)
+	x.add_theme_color_override("font_hover_color", Kit.PAGE_HEAD)
+	x.add_theme_font_size_override("font_size", Kit.fs(20))
+	x.custom_minimum_size = Vector2.ONE * Kit.px(32)
+	x.size = x.custom_minimum_size
+	x.position = Vector2(inner.end.x - Kit.px(12) - x.size.x, inner.position.y + Kit.px(10))
+	x.focus_mode = FOCUS_NONE
+	x.pressed.connect(close)
+	spread.add_child(x)
+
+
+func _add_tabs(at: Vector2, w: float) -> void:
+	_tabs = Kit.hbox(4)
+	_tabs.alignment = BoxContainer.ALIGNMENT_END
+	_tabs.position = at + Vector2(Kit.px(28), -Kit.px(34))
+	_tabs.size = Vector2(w, Kit.px(34))
+	_tabs.alignment = BoxContainer.ALIGNMENT_BEGIN
+	_book.add_child(_tabs)
+	var pad := Controls.device == Controls.Device.PAD
+	_tabs.add_child(_kbd(Controls.prompt("tab_prev") if pad else "Q"))
+	for t in SECS[sec].tabs:
+		var on: bool = t[0] == tab
+		var label := tr(t[1])
+		var b := Kit.button(label, func(): set_tab(t[0], 1 if SECS[sec].tabs.map(func(z): return z[0]).find(t[0]) > SECS[sec].tabs.map(func(z): return z[0]).find(tab) else -1), "tabon" if on else "tab")
+		Kit.style(b, "tabon" if on else "tab", 0, leather())
+		b.size_flags_vertical = SIZE_SHRINK_END
+		b.focus_mode = FOCUS_NONE
+		if t[0] == "tree" and Rules.points_free() > 0:
+			b.text = label + "  "
+			var dot := Kit.label(str(Rules.points_free()), 11, Color("#2a1a08"), Look.BODY_BOLD)
+			dot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+			dot.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			dot.add_theme_stylebox_override("normal", Kit.box(Look.GOLD, Color(0, 0, 0, 0), 9, 0, Vector4(5, 0, 5, 0)))
+			dot.custom_minimum_size = Vector2(Kit.px(18), Kit.px(18))
+			b.add_child(dot)
+			b.resized.connect(func(): dot.position = Vector2(b.size.x - dot.size.x - Kit.px(8), (b.size.y - dot.size.y) / 2 - Kit.px(1)))
+			b.text = label + "      "
+		_tabs.add_child(b)
+	_tabs.add_child(_kbd(Controls.prompt("tab_next") if pad else "E"))
+
+
+func _kbd(t: String) -> Control:
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_bottom", roundi(Kit.px(8)))
+	m.add_theme_constant_override("margin_left", roundi(Kit.px(4)))
+	m.add_theme_constant_override("margin_right", roundi(Kit.px(4)))
+	m.size_flags_vertical = SIZE_SHRINK_END
+	m.add_child(Kit.kbd(t))
+	return m
+
+
+## The three bookmarks, tucked between the pages and coming out past the edge at uneven heights, lengths and tilts.
+func _add_ribbons(r: Rect2, active: String) -> void:
+	var spots := [[.11, 148, -1.6], [.24, 134, 1.1], [.41, 156, -.6]]
+	if mode == "open": spots = [[.11, 148, -1.6], [.24, 134, 1.1], [.36, 156, -.6]]
+	for i in 3:
+		var s: String = SEC_ORDER[i]
+		var rb := Ribbon.new()
+		rb.sec = s
+		rb.on = s == active
+		rb.color = Color(SECS[s].c)
+		rb.text = tr(SECS[s].name)
+		rb.key = Controls.prompt("book_" + s) if Controls.device == Controls.Device.KEYBOARD else ""
+		rb.size = Vector2(Kit.px(spots[i][1]), Kit.px(42))
+		rb.position = Vector2(r.end.x - Kit.px(28), r.position.y + r.size.y * spots[i][0])
+		rb.rotation = deg_to_rad(spots[i][2])
+		rb.pressed.connect(func():
+			if mode == "open" and sec == s: return
+			open_section(s))
+		_book.add_child(rb)
+		_book.move_child(rb, 0)
+
+
+# ---------- drawing ----------
+## The dark wash over the world behind the book.
+class BookBackdrop:
+	extends Control
+	func _ready() -> void: mouse_filter = MOUSE_FILTER_STOP
+	func _draw() -> void:
+		var c := size / 2
+		var R := size.length() * .5
+		draw_rect(Rect2(Vector2.ZERO, size), Color("#05040c", .5))
+		for i in 16:
+			var f := i / 16.0
+			draw_circle(c, R * (1 - f), Color("#05040c", .03 * (1 - f)))
+
+
+## Leather: a radial sheen from the top left, darker to the edges (the browser's --l1, --l2, --l3).
+static func leather_tex(l: Color) -> GradientTexture2D:
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0, .45, .85, 1])
+	var l1 := l.lerp(Color.WHITE, .088)
+	var l2 := l.lerp(Color.BLACK, .48)
+	var l3 := l.lerp(Color.BLACK, .7)
+	g.colors = PackedColorArray([l1, l2, l3, l3])
+	var t := GradientTexture2D.new()
+	t.gradient = g
+	t.fill = GradientTexture2D.FILL_RADIAL
+	t.fill_from = Vector2(.34, .22)
+	t.fill_to = Vector2(1.2, .9)
+	t.width = 256
+	t.height = 256
+	return t
+
+
+class Cover:
+	extends Control
+	var leather := Color("#7d5cc0")
+	var _tex: GradientTexture2D
+
+	func _ready() -> void:
+		_tex = Book.leather_tex(leather)
+		mouse_filter = MOUSE_FILTER_STOP
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		# the page block, cream edges showing past the cover on the right
+		var pb := Rect2(Vector2(size.x - Kit.px(25), Kit.px(8)), Vector2(Kit.px(40), size.y - Kit.px(16)))
+		Look.rrect(self, pb, Kit.px(6), Color("#efe3c6"))
+		var x := pb.position.x + Kit.px(25)
+		while x < pb.end.x - 1:
+			draw_line(Vector2(x, pb.position.y + 2), Vector2(x, pb.end.y - 2), Color("#d9c8a2"), 1)
+			x += Kit.px(3)
+		# shadow and leather
+		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)).grow_side(SIDE_TOP, -Kit.px(16)), Kit.px(16), Color(0, 0, 0, .05))
+		var sb := StyleBoxTexture.new()
+		draw_texture_rect(_tex, r, false)
+		# the spine strip with its brass bands
+		var sp := Rect2(Vector2.ZERO, Vector2(size.x * .07, size.y))
+		draw_rect(sp, leather.lerp(Color.BLACK, .68))
+		draw_rect(Rect2(sp.position + Vector2(sp.size.x * .6, 0), Vector2(sp.size.x * .4, sp.size.y)), leather.lerp(Color.BLACK, .6))
+		for k in range(1, 6): draw_rect(Rect2(0, size.y * k * .186 - 1, sp.size.x, Kit.px(3)), Color("#c9a65a", .33))
+		draw_line(Vector2(sp.size.x, 0), Vector2(sp.size.x, size.y), Color(0, 0, 0, .35), Kit.px(4))
+		# edges
+		Look.rrect_line(self, r, Kit.px(12), Color(0, 0, 0, .45), 2)
+		# brass corner fittings
+		var fit := Kit.px(62)
+		var th := Kit.px(4)
+		var gold := Color("#c9a65a")
+		var l := sp.size.x + Kit.px(8)
+		var t := Kit.px(10)
+		var corners := [[Vector2(l, t), 1, 1], [Vector2(size.x - t, t), -1, 1], [Vector2(l, size.y - t), 1, -1], [Vector2(size.x - t, size.y - t), -1, -1]]
+		for c in corners:
+			var p: Vector2 = c[0]
+			var sx: int = c[1]
+			var sy: int = c[2]
+			draw_line(p, p + Vector2(sx * fit, 0), Color("#6b5020"), th + 1)
+			draw_line(p, p + Vector2(0, sy * fit), Color("#6b5020"), th + 1)
+			draw_line(p, p + Vector2(sx * fit, 0), gold, th)
+			draw_line(p, p + Vector2(0, sy * fit), gold, th)
+			var g := p + Vector2(sx, sy) * Kit.px(11)
+			draw_circle(g, Kit.px(5), Color("#6b5020"))
+			draw_circle(g, Kit.px(4.2), gold)
+			draw_circle(g - Vector2.ONE * Kit.px(1.2), Kit.px(1.8), Color("#fff3c4"))
+
+
+class Spread:
+	extends Control
+	var leather := Color("#7d5cc0")
+	var _tex: GradientTexture2D
+
+	func _ready() -> void:
+		_tex = Book.leather_tex(leather)
+		mouse_filter = MOUSE_FILTER_STOP
+
+	func _draw() -> void:
+		var r := Rect2(Vector2.ZERO, size)
+		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)), Kit.px(18), Color(0, 0, 0, .05))
+		var s := StyleBoxFlat.new()
+		draw_texture_rect(_tex, r, false)
+		Look.rrect_line(self, r, Kit.px(14), Color(0, 0, 0, .45), 2)
+
+
+## A bookmark ribbon: a coloured strip with a notched end, an icon, the section's name and its key.
+class Ribbon:
+	extends Button
+	var sec := ""
+	var on := false
+	var color := Color.RED
+	var key := ""
+	var _hover := false
+
+	func _ready() -> void:
+		flat = true
+		focus_mode = FOCUS_NONE
+		mouse_default_cursor_shape = CURSOR_POINTING_HAND
+		pivot_offset = Vector2(0, size.y / 2)
+		mouse_entered.connect(func(): _hover = true; queue_redraw())
+		mouse_exited.connect(func(): _hover = false; queue_redraw())
+
+	func _draw() -> void:
+		var dx := Kit.px(8) if _hover or on else 0.0
+		var w := size.x + dx
+		var h := size.y
+		var poly := PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w * .88, h / 2), Vector2(w, h), Vector2(0, h)])
+		var dark := color.lerp(Color.BLACK, .45)
+		var cols := PackedColorArray()
+		for p in poly: cols.append(dark.lerp(color, clampf((p.x - Kit.px(30)) / Kit.px(18), 0, 1)))
+		draw_polygon(poly, cols)
+		draw_line(Vector2(0, 1), Vector2(w, 1), Color(1, 1, 1, .2), 1)
+		var f := Look.BODY_BOLD
+		var fs := Kit.fs(14)
+		var x := Kit.px(44) + dx
+		var mid := h / 2
+		_icon(Vector2(x + Kit.px(9), mid))
+		x += Kit.px(26)
+		var t := text
+		draw_string(f, Vector2(x, mid + fs * .36), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color.WHITE)
+		x += f.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + Kit.px(6)
+		if key != "":
+			var ks := Kit.fs(10)
+			var kw := Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, ks).x + Kit.px(8)
+			var kr := Rect2(Vector2(x, mid - Kit.px(8)), Vector2(kw, Kit.px(16)))
+			Look.rrect(self, kr, Kit.px(3), Color(0, 0, 0, .35))
+			Ink.draw(self, Look.BODY_BOLD, ks, key, kr.get_center(), Color(1, 1, 1, .8))
+
+	func _icon(c: Vector2) -> void:
+		match sec:
+			"spells": Icons.draw(self, "ball", c, Kit.px(18), Color.WHITE)
+			"self":
+				var tex: Texture2D = load("res://assets/people/%s.png" % _sprite())
+				var s := Kit.px(30)
+				draw_texture_rect(tex, Rect2(c - Vector2.ONE * s / 2, Vector2.ONE * s), false)
+			"journal":
+				var k := Kit.px(18) / 24.0
+				var o := c - Vector2.ONE * 12 * k
+				draw_rect(Rect2(o + Vector2(6, 4) * k, Vector2(12, 16) * k), Color("#efe2bf"))
+				Look.rrect(self, Rect2(o + Vector2(4, 2.5) * k, Vector2(16, 4) * k), 2 * k, Color("#d8c48a"))
+				Look.rrect(self, Rect2(o + Vector2(4, 17.5) * k, Vector2(16, 4) * k), 2 * k, Color("#d8c48a"))
+				for yy in [10, 13]: draw_line(o + Vector2(9, yy) * k, o + Vector2(15, yy) * k, Color("#8a6a3a"), 1.4 * k)
+
+	static func _sprite() -> String:
+		var race: String = Save.d.get("race", "human")
+		return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple")

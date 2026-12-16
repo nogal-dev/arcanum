@@ -45,11 +45,12 @@ static func options(id: String, L: int) -> Array:
 	var i := choice_levels(id).find(L)
 	var pool: Array = MagicData.EL_POOL if is_el(id) else (MagicData.SHIELD_POOL if id == "shield" else MagicData.FORM_POOL)
 	var dd := def(id)
-	var s: String = MagicData.ELEMENTS[id].status.to_lower() if is_el(id) else ""
+	var s: String = TranslationServer.translate(MagicData.ELEMENTS[id].status).to_lower() if is_el(id) else ""
+	var nm := TranslationServer.translate(dd.name)
 	var out := []
 	for o in pool[i % pool.size()]:
 		var v: float = o[0]
-		var label := "%s%d%% %s" % ["+" if v > 0 else "", roundi(v * 100), String(o[2]).replace("{n}", dd.name).replace("{s}", s)]
+		var label := "%s%d%% %s" % ["+" if v > 0 else "", roundi(v * 100), TranslationServer.translate(String(o[2])).replace("{n}", nm).replace("{s}", s)]
 		out.append({"v": v, "stat": o[1], "label": label})
 	return out
 

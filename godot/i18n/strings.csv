@@ -254,3 +254,917 @@ Maren taught you {el}.,Maren taught you {el}.,Maren te ha enseñado {el}.
 Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,La magia se aprende usándola y enfrentándose a ella. Pero una vieja puede ahorrarte algunos moratones. ¿Qué quieres aprender?
 "Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.","Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.",Vuelve cuando tu bola llegue a maestría 5 y te enseñaré nuevas formas para tu magia. O apréndelas por las malas: deja que te las enseñen las criaturas de ahí fuera.
 Go and use what you know. Enemies who use other magic will teach you more than I can.,Go and use what you know. Enemies who use other magic will teach you more than I can.,Ve y usa lo que sabes. Los enemigos que usan otra magia te enseñarán más que yo.
+Left stick,Left stick,Stick izquierdo
+Right stick,Right stick,Stick derecho
+Grimoire,Grimoire,Grimorio
+of {name} · level {lvl} · {n} of 10 runes,of {name} · level {lvl} · {n} of 10 runes,de {name} · nivel {lvl} · {n} de 10 runas
+a wandering mage,a wandering mage,un mago errante
+Resume,Resume,Continuar
+Options,Options,Opciones
+Save and return to the title,Save and return to the title,Guardar y volver al título
+Your game also saves on its own every few seconds.,Your game also saves on its own every few seconds.,Tu partida también se guarda sola cada pocos segundos.
+Close the book (Esc),Close the book (Esc),Cerrar el libro (Esc)
+Q,Q,Q
+E,E,E
+Choose an element and a form,Choose an element and a form,Elige un elemento y una forma
+Empty,Empty,Vacío
+Spells,Spells,Hechizos
+You carry four spells. Each is an element shaped by a form. Pick one to change it.,You carry four spells. Each is an element shaped by a form. Pick one to change it.,Llevas cuatro hechizos. Cada uno es un elemento moldeado por una forma. Elige uno para cambiarlo.
+Empty spell,Empty spell,Hechizo vacío
+Infusion,Infusion,Infusión
+What it does,What it does,Qué hace
+Hits leave {status}: {desc},Hits leave {status}: {desc},Los golpes dejan {status}: {desc}
+Damage per second,Damage per second,Daño por segundo
+Damage per hit,Damage per hit,Daño por golpe
+Mana,Mana,Maná
+{n} per second,{n} per second,{n} por segundo
+Cooldown,Cooldown,Recarga
+Critical chance,Critical chance,Probabilidad de crítico
+Clear this spell,Clear this spell,Vaciar este hechizo
+Infusion opens at {el} mastery {n} (now {L}).,Infusion opens at {el} mastery {n} (now {L}).,La infusión se abre con maestría {n} de {el} (ahora {L}).
+None,None,Ninguna
+{el} {tier}. Carries {n} of {max} milestones (one per 10 {el} mastery).,{el} {tier}. Carries {n} of {max} milestones (one per 10 {el} mastery).,{el} {tier}. Lleva {n} de {max} hitos (uno por cada 10 de maestría de {el}).
+No {el} milestones unlocked to carry yet.,No {el} milestones unlocked to carry yet.,Aún no has desbloqueado hitos de {el} que llevar.
+Both at 20: this spell sets off {combo} on its own.,Both at 20: this spell sets off {combo} on its own.,Ambos a 20: este hechizo desencadena {combo} por sí solo.
+Elements,Elements,Elementos
+Forms,Forms,Formas
+Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,Tu primer elemento está en el corazón. Cada elemento hecho de otros dos está entre sus padres. Un borde dorado que palpita indica que hay una elección esperando.
+The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,La bola está en el corazón. Cada forma hecha de otras dos está entre sus padres. Un borde dorado que palpita indica que hay una elección esperando.
+The shield is a form of its own: nothing blends from it yet.,The shield is a form of its own: nothing blends from it yet.,El escudo es una forma aparte: aún no se mezcla nada a partir de él.
+Combos with {el},Combos with {el},Combos con {el}
+Undiscovered,Undiscovered,Sin descubrir
+Derived element: {p},Derived element: {p},Elemento derivado: {p}
+Base element,Base element,Elemento base
+Starting form,Starting form,Forma inicial
+Derived form: {p},Derived form: {p},Forma derivada: {p}
+Base form,Base form,Forma base
+Leaves {status}.,Leaves {status}.,Deja {status}.
+Mastery {n},Mastery {n},Maestría {n}
+Locked,Locked,Bloqueado
+{p}% to {n},{p}% to {n},{p}% para {n}
+{n} to choose,{n} to choose,{n} por elegir
+Using it also teaches {list}.,Using it also teaches {list}.,Usarla también enseña {list}.
+Base mastery ends at {b}; levels {b1} to {d} are deep mastery and open what you skipped.,Base mastery ends at {b}; levels {b1} to {d} are deep mastery and open what you skipped.,La maestría base termina en {b}; los niveles {b1} a {d} son maestría profunda y abren lo que te saltaste.
+"You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap.","You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap.","Puedes cambiar entre las dos opciones de cualquier nivel alcanzado cuando quieras, gratis. Pulsa la otra para cambiar."
+{p} reaches {n} (now {L}),{p} reaches {n} (now {L}),{p} llega a {n} (ahora {L})
+"Opens when {parts}, and your own understanding of it reaches 3 (now {L}). Facing it teaches only the first 2 levels; after that it grows a little whenever you use its parents.","Opens when {parts}, and your own understanding of it reaches 3 (now {L}). Facing it teaches only the first 2 levels; after that it grows a little whenever you use its parents.","Se abre cuando {parts}, y tu propia comprensión de ella llega a 3 (ahora {L}). Enfrentarte a ella solo enseña los 2 primeros niveles; después crece un poco cada vez que usas a sus padres."
+ and , and , y 
+"Not learned yet. Be hit by it or dodge it to begin understanding it, or ask a teacher.","Not learned yet. Be hit by it or dodge it to begin understanding it, or ask a teacher.","Aún no la has aprendido. Recibe un golpe suyo o esquívala para empezar a comprenderla, o pregunta a un maestro."
+"Opens at understanding {n} (now {L}). Use the forms next to it, face it in battle, or ask Old Maren.","Opens at understanding {n} (now {L}). Use the forms next to it, face it in battle, or ask Old Maren.","Se abre con comprensión {n} (ahora {L}). Usa las formas que tiene al lado, enfréntate a ella en combate o pregunta a la vieja Maren."
+Unlocked,Unlocked,Desbloqueado
+Chosen,Chosen,Elegido
+Merged: {t},Merged: {t},Fusionado: {t}
+Levels beyond {far} are hidden until you understand {name} better. You see {n} levels ahead.,Levels beyond {far} are hidden until you understand {name} better. You see {n} levels ahead.,Los niveles más allá de {far} están ocultos hasta que comprendas mejor {name}. Ves {n} niveles por delante.
+Also opens at level {n},Also opens at level {n},También se abre en el nivel {n}
+Opened by deep mastery,Opened by deep mastery,Abierto por la maestría profunda
+Choose,Choose,Elegir
+Opens at level {n},Opens at level {n},Se abre en el nivel {n}
+Insight {n},Insight {n},Perspicacia {n}
+Arcane insight {n},Arcane insight {n},Perspicacia arcana {n}
+"Your understanding of magic in general grows with everything you master. Every {n} levels of mastery, across all your elements and forms, is one level of insight.","Your understanding of magic in general grows with everything you master. Every {n} levels of mastery, across all your elements and forms, is one level of insight.","Tu comprensión de la magia en general crece con todo lo que dominas. Cada {n} niveles de maestría, entre todos tus elementos y formas, son un nivel de perspicacia."
+Total mastery {t} · {n} more for insight {L},Total mastery {t} · {n} more for insight {L},Maestría total {t} · {n} más para la perspicacia {L}
+What insight gives you now,What insight gives you now,Lo que te da ahora la perspicacia
+Damage with all magic,Damage with all magic,Daño con toda la magia
+Mana regeneration,Mana regeneration,Regeneración de maná
+Cooldown recovery,Cooldown recovery,Recuperación de recarga
+Levels you see ahead in every tree,Levels you see ahead in every tree,Niveles que ves por delante en cada árbol
+Coming next,Coming next,Lo próximo
+Landmarks,Landmarks,Hitos del camino
+"Rewards for breadth: reach them by learning widely, not deeply.","Rewards for breadth: reach them by learning widely, not deeply.","Recompensas por amplitud: se alcanzan aprendiendo en extensión, no en profundidad."
+reached,reached,alcanzado
+Level {lvl} {race} mage · first element {el},Level {lvl} {race} mage · first element {el},Mago {race} de nivel {lvl} · primer elemento {el}
+Journey,Journey,Viaje
+Seals,Seals,Sellos
+{n} of {m},{n} of {m},{n} de {m}
+Arcane insight,Arcane insight,Perspicacia arcana
+Creatures defeated,Creatures defeated,Criaturas derrotadas
+Time played,Time played,Tiempo jugado
+Health,Health,Salud
+Health regeneration,Health regeneration,Regeneración de salud
+Damage,Damage,Daño
+5% (wind spells 20%),5% (wind spells 20%),5% (hechizos de viento 20%)
+Mana cost,Mana cost,Coste de maná
+Movement speed,Movement speed,Velocidad de movimiento
+Dash cooldown,Dash cooldown,Recarga del impulso
+Chance to avoid a hit,Chance to avoid a hit,Probabilidad de evitar un golpe
+Damage taken,Damage taken,Daño recibido
+Damage paid from mana,Damage paid from mana,Daño pagado con maná
+Mastery gained,Mastery gained,Maestría ganada
+Experience gained,Experience gained,Experiencia ganada
+Learning magic not yet opened,Learning magic not yet opened,Aprendizaje de magia aún sin abrir
+Mastery past base mastery,Mastery past base mastery,Maestría más allá de la base
+Learned from dodging,Learned from dodging,Aprendido al esquivar
+Learned from being hit,Learned from being hit,Aprendido al recibir golpes
+At a glance,At a glance,De un vistazo
+"Everything here comes from your level, your race, your character tree, arcane insight and seals.","Everything here comes from your level, your race, your character tree, arcane insight and seals.","Todo esto viene de tu nivel, tu raza, tu árbol de personaje, la perspicacia arcana y los sellos."
+{name} · not learned yet,{name} · not learned yet,{name} · aún sin aprender
+Unknown,Unknown,Desconocido
+Level {n},Level {n},Nivel {n}
+"{c} / {n} experience, from defeating enemies and from quests.","{c} / {n} experience, from defeating enemies and from quests.","{c} / {n} de experiencia, por derrotar enemigos y por misiones."
+point to spend,point to spend,punto por gastar
+points to spend,points to spend,puntos por gastar
+Take all points back,Take all points back,Recuperar todos los puntos
+"This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.","This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.","Este árbol trata de ti, no de tus hechizos: salud, maná, movimiento y defensa. Cambiar de opinión siempre es gratis."
+Keystone,Keystone,Piedra angular
+Taken · click to give back,Taken · click to give back,Tomado · pulsa para devolver
+Take,Take,Tomar
+Needs {name},Needs {name},Requiere {name}
+No points left,No points left,No quedan puntos
+Mirror,Mirror,Espejo
+How you look out in the world.,How you look out in the world.,Cómo te ves en el mundo.
+Robe,Robe,Túnica
+Your staff's gem shines with the element you last cast.,Your staff's gem shines with the element you last cast.,La gema de tu bastón brilla con el elemento que lanzaste por última vez.
+Match my robe,Match my robe,Igualar mi túnica
+Your grimoire,Your grimoire,Tu grimorio
+The leather of this book.,The leather of this book.,El cuero de este libro.
+Matching your robe.,Matching your robe.,Igual que tu túnica.
+Its own colour.,Its own colour.,Su propio color.
+completed,completed,completada
+rewarded,rewarded,recompensada
+pinned,pinned,fijada
+Pin up to 3 to follow them on screen ({n}/3 pinned).,Pin up to 3 to follow them on screen ({n}/3 pinned).,Fija hasta 3 para seguirlas en pantalla ({n}/3 fijadas).
+No quests yet. Talk to Warden Tobin in Hollowmere.,No quests yet. Talk to Warden Tobin in Hollowmere.,Aún no tienes misiones. Habla con el guardián Tobin en Hollowmere.
+Quests you take will be written here.,Quests you take will be written here.,Las misiones que aceptes se escribirán aquí.
+From {giver} · {xp} experience,From {giver} · {xp} experience,De {giver} · {xp} de experiencia
+Rewarded.,Rewarded.,Recompensada.
+Unpin from the screen,Unpin from the screen,Quitar de la pantalla
+Pin to the screen,Pin to the screen,Fijar en la pantalla
+3 quests are already pinned,3 quests are already pinned,Ya hay 3 misiones fijadas
+Deeds,Deeds,Hazañas
+"What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.","What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.","Lo que has hecho en el mundo, tal como ocurrió: la gente a la que ayudaste y la que fallaste o agraviaste. El registro de cada mago es distinto."
+Nothing written yet.,Nothing written yet.,Aún no hay nada escrito.
+Your deeds will be written here.,Your deeds will be written here.,Tus hazañas se escribirán aquí.
+{n} of {m} elements tried,{n} of {m} elements tried,{n} de {m} elementos probados
+Field notes,Field notes,Notas de campo
+"Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.","Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.","La magia no es solo para pelear. Los problemas del mundo pueden resolverse con ella, y cada elemento hace algo distinto. Cuanto mejor encaje, más enseña, y la primera vez que resuelves uno con un elemento nuevo enseña todavía más."
+People you have helped: {n}.,People you have helped: {n}.,Gente a la que has ayudado: {n}.
+Nothing yet. Keep your eyes open: someone will need your magic.,Nothing yet. Keep your eyes open: someone will need your magic.,Nada todavía. Mantén los ojos abiertos: alguien necesitará tu magia.
+What you learn about the world will be written here.,What you learn about the world will be written here.,Lo que aprendas sobre el mundo se escribirá aquí.
+Not tried yet.,Not tried yet.,Aún sin probar.
+Places,Places,Lugares
+Not seen yet,Not seen yet,Aún sin ver
+Saved with {el},Saved with {el},Salvado con {el}
+magic,magic,magia
+Burned to the ground,Burned to the ground,Reducido a cenizas
+Lost,Lost,Perdido
+Hit an enemy carrying {a} with {b} (or the other way round) to find out.,Hit an enemy carrying {a} with {b} (or the other way round) to find out.,Golpea con {b} a un enemigo con {a} (o al revés) para descubrirlo.
+Combos,Combos,Combos
+Hit an enemy carrying one element's status with a different element.,Hit an enemy carrying one element's status with a different element.,Golpea con un elemento distinto a un enemigo que lleve el estado de otro elemento.
+Unknown seal,Unknown seal,Sello desconocido
+Clear the {el} dungeon to earn it.,Clear the {el} dungeon to earn it.,Completa la mazmorra de {el} para conseguirlo.
+The first clear of each dungeon leaves a seal: a lasting reward. {n} of {m}.,The first clear of each dungeon leaves a seal: a lasting reward. {n} of {m}.,La primera vez que completas cada mazmorra dejas un sello: una recompensa duradera. {n} de {m}.
+mastery {n},mastery {n},maestría {n}
+learning ({n}),learning ({n}),aprendizaje ({n})
+Knowledge,Knowledge,Conocimiento
+{k} creatures defeated · {t} played · arcane insight {i}.,{k} creatures defeated · {t} played · arcane insight {i}.,{k} criaturas derrotadas · {t} jugadas · perspicacia arcana {i}.
+Magic you learn will be written here.,Magic you learn will be written here.,La magia que aprendas se escribirá aquí.
+Mastery {n} of {m},Mastery {n} of {m},Maestría {n} de {m}
+Learning: {n},Learning: {n},Aprendizaje: {n}
+Open in the spellbook (T),Open in the spellbook (T),Abrir en el grimorio (T)
+just now,just now,ahora mismo
+{n} min ago,{n} min ago,hace {n} min
+{n} h ago,{n} h ago,hace {n} h
+{n} days ago,{n} days ago,hace {n} días
+"A wandering mage, and every element there is to learn.","A wandering mage, and every element there is to learn.",Un mago errante y todos los elementos que hay por aprender.
+Slot {n} · level {lvl} · {zone},Slot {n} · level {lvl} · {zone},Ranura {n} · nivel {lvl} · {zone}
+No saved game yet,No saved game yet,Aún no hay partida guardada
+Load game,Load game,Cargar partida
+Choose a slot for your new mage.,Choose a slot for your new mage.,Elige una ranura para tu nuevo mago.
+Choose a game to continue.,Choose a game to continue.,Elige una partida para continuar.
+Back,Back,Atrás
+{el} mage,{el} mage,Mago de {el}
+Mage,Mage,Mago
+Slot {n},Slot {n},Ranura {n}
+Level {lvl} · {zone} · Arcane insight {i},Level {lvl} · {zone} · Arcane insight {i},Nivel {lvl} · {zone} · Perspicacia arcana {i}
+{t} played · last played {ago},{t} played · last played {ago},{t} jugadas · última partida {ago}
+Overwrite this game? It cannot be undone.,Overwrite this game? It cannot be undone.,¿Sobrescribir esta partida? No se puede deshacer.
+Delete this game? It cannot be undone.,Delete this game? It cannot be undone.,¿Borrar esta partida? No se puede deshacer.
+Overwrite,Overwrite,Sobrescribir
+Delete,Delete,Borrar
+Cancel,Cancel,Cancelar
+Start over here,Start over here,Empezar de nuevo aquí
+Start here,Start here,Empezar aquí
+Load,Load,Cargar
+Damage numbers,Damage numbers,Números de daño
+Show the numbers that pop up when something is hit.,Show the numbers that pop up when something is hit.,Muestra los números que aparecen al golpear algo.
+Screen shake,Screen shake,Temblor de pantalla
+Shake the view a little when you are hit hard.,Shake the view a little when you are hit hard.,Sacude un poco la vista cuando te golpean fuerte.
+Health and mana,Health and mana,Salud y maná
+"An orb with a mana arc, or two bars.","An orb with a mana arc, or two bars.","Un orbe con un arco de maná, o dos barras."
+Orb,Orb,Orbe
+Bars,Bars,Barras
+Interface size,Interface size,Tamaño de la interfaz
+"Size of the health, spells and quest panels.","Size of the health, spells and quest panels.","Tamaño de los paneles de salud, hechizos y misiones."
+Small,Small,Pequeña
+Normal,Normal,Normal
+Large,Large,Grande
+"With a controller, spells lean a little toward the creature you aim near.","With a controller, spells lean a little toward the creature you aim near.","Con mando, los hechizos se inclinan un poco hacia la criatura cerca de la que apuntas."
+Language,Language,Idioma
+Every text in the game.,Every text in the game.,Todos los textos del juego.
+Controls,Controls,Controles
+"Click a key to change it, then press the new one. Esc cancels.","Click a key to change it, then press the new one. Esc cancels.",Pulsa una tecla para cambiarla y luego la nueva. Esc cancela.
+Keyboard and mouse,Keyboard and mouse,Teclado y ratón
+Controller,Controller,Mando
+Back to our layout,Back to our layout,Volver a nuestra disposición
+Press a key…,Press a key…,Pulsa una tecla…
+Press a button…,Press a button…,Pulsa un botón…
+A new mage,A new mage,Un nuevo mago
+"You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","Eres un mago errante con casi nada: un elemento y la forma más simple de magia, la bola. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
+Your name,Your name,Tu nombre
+Choose your race,Choose your race,Elige tu raza
+Your race is for good: you cannot change it later.,Your race is for good: you cannot change it later.,Tu raza es para siempre: no podrás cambiarla después.
+Choose your first element,Choose your first element,Elige tu primer elemento
+"Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Muévete con WASD o el stick izquierdo y apunta con el ratón o el stick derecho. Tu primer hechizo está en el clic izquierdo o el gatillo derecho. Esc o Start abre el grimorio; T, C y J abren sus secciones; E habla."
+Another name,Another name,Otro nombre
+not learned yet,not learned yet,aún sin aprender
+Burning,Burning,Ardiendo
+Sundered,Sundered,Fracturado
+Staggered,Staggered,Tambaleado
+Rooted,Rooted,Enraizado
+Soaked,Soaked,Empapado
+Chilled,Chilled,Helado
+Swept,Swept,Arrastrado
+Shocked,Shocked,Electrizado
+Scalded,Scalded,Escaldado
+Scoured,Scoured,Erosionado
+"Raw, relentless damage","Raw, relentless damage",Daño crudo e implacable
+Heavy blows that stop enemies cold,Heavy blows that stop enemies cold,Golpes pesados que paran en seco a los enemigos
+A tide that builds to a crash,A tide that builds to a crash,Una marea que crece hasta romper
+"Fast, sharp and hard to pin down","Fast, sharp and hard to pin down","Rápido, afilado y difícil de atrapar"
+"Each hit adds a stack of burning: up to 3 at first, more as fire mastery grows.","Each hit adds a stack of burning: up to 3 at first, more as fire mastery grows.","Cada golpe añade una acumulación de quemadura: hasta 3 al principio, más a medida que crece la maestría del fuego."
+Enemies take 10% more damage from every hit.,Enemies take 10% more damage from every hit.,Los enemigos reciben un 10% más de daño de cada golpe.
+Hits 30% harder and briefly stuns.,Hits 30% harder and briefly stuns.,Golpea un 30% más fuerte y aturde brevemente.
+Roots enemies in place.,Roots enemies in place.,Enraíza a los enemigos en el sitio.
+"Each hit soaks. At 3 layers, your next water hit crashes.","Each hit soaks. At 3 layers, your next water hit crashes.","Cada golpe empapa. Con 3 capas, tu siguiente golpe de agua rompe como una ola."
+Slows enemies by 25%.,Slows enemies by 25%.,Ralentiza a los enemigos un 25%.
+"Faster, sharper spells that push enemies away.","Faster, sharper spells that push enemies away.",Hechizos más rápidos y afilados que empujan a los enemigos.
+Enemies take 25% more damage.,Enemies take 25% more damage.,Los enemigos reciben un 25% más de daño.
+Burns over time and weakens enemy attacks.,Burns over time and weakens enemy attacks.,Quema con el tiempo y debilita los ataques enemigos.
+Enemies take 10% more damage and slow down.,Enemies take 10% more damage and slow down.,Los enemigos reciben un 10% más de daño y se ralentizan.
+Kindling,Kindling,Yesca
+Burning lasts 50% longer.,Burning lasts 50% longer.,La quemadura dura un 50% más.
+Flashpoint,Flashpoint,Punto de ignición
+Each fire hit adds 2 stacks of burning instead of 1.,Each fire hit adds 2 stacks of burning instead of 1.,Cada golpe de fuego añade 2 acumulaciones de quemadura en vez de 1.
+"Burning lasts 50% longer, and each fire hit adds 2 stacks.","Burning lasts 50% longer, and each fire hit adds 2 stacks.","La quemadura dura un 50% más, y cada golpe de fuego añade 2 acumulaciones."
+Stoke,Stoke,Avivar
+Burning stacks 3 more times.,Burning stacks 3 more times.,La quemadura se acumula 3 veces más.
+Inferno,Inferno,Infierno
+Each stack of burning is 60% stronger.,Each stack of burning is 60% stronger.,Cada acumulación de quemadura es un 60% más fuerte.
+"Burning stacks 3 more times, and each stack is 60% stronger.","Burning stacks 3 more times, and each stack is 60% stronger.","La quemadura se acumula 3 veces más, y cada acumulación es un 60% más fuerte."
+Burning enemies explode when they die.,Burning enemies explode when they die.,Los enemigos en llamas explotan al morir.
+Backdraft,Backdraft,Llamarada
+Every fifth fire hit on a burning enemy makes it explode.,Every fifth fire hit on a burning enemy makes it explode.,Cada quinto golpe de fuego sobre un enemigo en llamas lo hace explotar.
+"Burning enemies explode when they die, and every fifth fire hit on one explodes it too.","Burning enemies explode when they die, and every fifth fire hit on one explodes it too.","Los enemigos en llamas explotan al morir, y cada quinto golpe de fuego sobre uno también lo hace explotar."
+Wildfire,Wildfire,Incendio
+Burning spreads to a nearby enemy every 2 seconds.,Burning spreads to a nearby enemy every 2 seconds.,La quemadura se propaga a un enemigo cercano cada 2 segundos.
+Embers,Embers,Ascuas
+"When burning ends, it jumps to two nearby enemies.","When burning ends, it jumps to two nearby enemies.","Cuando la quemadura termina, salta a dos enemigos cercanos."
+"Burning spreads every 2 seconds, and jumps to two enemies when it ends.","Burning spreads every 2 seconds, and jumps to two enemies when it ends.",La quemadura se propaga cada 2 segundos y salta a dos enemigos cuando termina.
+Searing,Searing,Abrasador
+Burning enemies take 20% more fire damage.,Burning enemies take 20% more fire damage.,Los enemigos en llamas reciben un 20% más de daño de fuego.
+Cauterize,Cauterize,Cauterizar
+Fire hits on burning enemies have +25% critical chance.,Fire hits on burning enemies have +25% critical chance.,Los golpes de fuego sobre enemigos en llamas tienen +25% de probabilidad de crítico.
+"Burning enemies take 20% more fire damage, and fire crits on them 25% more often.","Burning enemies take 20% more fire damage, and fire crits on them 25% more often.","Los enemigos en llamas reciben un 20% más de daño de fuego, y los críticos de fuego sobre ellos ocurren un 25% más a menudo."
+Honed,Honed,Afilado
+Steel hits deal 20% more damage to enemies at full health.,Steel hits deal 20% more damage to enemies at full health.,Los golpes de acero hacen un 20% más de daño a enemigos con la salud completa.
+Keen edge,Keen edge,Filo cortante
+Steel hits have +15% critical chance.,Steel hits have +15% critical chance.,Los golpes de acero tienen +15% de probabilidad de crítico.
+Steel hits are 20% stronger on fresh enemies and crit 15% more often.,Steel hits are 20% stronger on fresh enemies and crit 15% more often.,Los golpes de acero son un 20% más fuertes contra enemigos intactos y son crítico un 15% más a menudo.
+Shrapnel,Shrapnel,Metralla
+Steel hits also strike a nearby enemy for 30%.,Steel hits also strike a nearby enemy for 30%.,Los golpes de acero también alcanzan a un enemigo cercano con un 30%.
+Piercing,Piercing,Perforante
+Steel projectiles pass through one more enemy.,Steel projectiles pass through one more enemy.,Los proyectiles de acero atraviesan a un enemigo más.
+Steel pierces one more enemy and throws shrapnel at another.,Steel pierces one more enemy and throws shrapnel at another.,El acero atraviesa a un enemigo más y lanza metralla a otro.
+Sunder,Sunder,Quebrar
+Sundered enemies take 30% more damage instead of 10%.,Sundered enemies take 30% more damage instead of 10%.,Los enemigos fracturados reciben un 30% más de daño en vez de un 10%.
+Rend,Rend,Desgarrar
+Sundered enemies bleed over time.,Sundered enemies bleed over time.,Los enemigos fracturados sangran con el tiempo.
+Sundered enemies take 30% more damage and bleed.,Sundered enemies take 30% more damage and bleed.,Los enemigos fracturados reciben un 30% más de daño y sangran.
+Magnetic,Magnetic,Magnético
+Steel projectiles curve toward enemies.,Steel projectiles curve toward enemies.,Los proyectiles de acero se curvan hacia los enemigos.
+Lodestone,Lodestone,Piedra imán
+Steel hits pull nearby enemies toward the target.,Steel hits pull nearby enemies toward the target.,Los golpes de acero atraen a los enemigos cercanos hacia el objetivo.
+"Steel projectiles home in, and their hits pull enemies together.","Steel projectiles home in, and their hits pull enemies together.","Los proyectiles de acero buscan su objetivo, y sus golpes juntan a los enemigos."
+Bladestorm,Bladestorm,Tormenta de hojas
+A sundered enemy that dies bursts into four blades.,A sundered enemy that dies bursts into four blades.,Un enemigo fracturado que muere estalla en cuatro cuchillas.
+Guillotine,Guillotine,Guillotina
+Steel hits finish off enemies below 15% health (not bosses).,Steel hits finish off enemies below 15% health (not bosses).,Los golpes de acero rematan a enemigos con menos del 15% de salud (no a jefes).
+"Steel executes weakened enemies, and sundered ones burst into blades.","Steel executes weakened enemies, and sundered ones burst into blades.","El acero ejecuta a los enemigos debilitados, y los fracturados estallan en cuchillas."
+Heavy,Heavy,Pesado
+Staggers stun 50% longer.,Staggers stun 50% longer.,Los tambaleos aturden un 50% más.
+Anchor,Anchor,Ancla
+Staggered enemies are slowed by 40%.,Staggered enemies are slowed by 40%.,Los enemigos tambaleados se ralentizan un 40%.
+"Staggers stun 50% longer, and staggered enemies are slowed by 40%.","Staggers stun 50% longer, and staggered enemies are slowed by 40%.","Los tambaleos aturden un 50% más, y los enemigos tambaleados se ralentizan un 40%."
+Aftershock,Aftershock,Réplica
+Hitting a staggered enemy hits it again half a second later for 40%.,Hitting a staggered enemy hits it again half a second later for 40%.,Golpear a un enemigo tambaleado lo vuelve a golpear medio segundo después con un 40%.
+Quake,Quake,Seísmo
+Hitting a staggered enemy shakes the ground around it for 30%.,Hitting a staggered enemy shakes the ground around it for 30%.,Golpear a un enemigo tambaleado sacude el suelo a su alrededor con un 30%.
+"Hitting a staggered enemy shakes the ground around it, then hits it again half a second later.","Hitting a staggered enemy shakes the ground around it, then hits it again half a second later.",Golpear a un enemigo tambaleado sacude el suelo a su alrededor y lo vuelve a golpear medio segundo después.
+Tremor,Tremor,Temblor
+Staggering an enemy also stuns the enemies next to it.,Staggering an enemy also stuns the enemies next to it.,Hacer tambalear a un enemigo aturde también a los que tiene al lado.
+Crush,Crush,Aplastar
+Earth deals 40% more damage to stunned and frozen enemies.,Earth deals 40% more damage to stunned and frozen enemies.,La tierra hace un 40% más de daño a enemigos aturdidos y congelados.
+"Staggers also stun the enemies around the target, and earth deals 40% more to stunned and frozen enemies.","Staggers also stun the enemies around the target, and earth deals 40% more to stunned and frozen enemies.","Los tambaleos aturden también a los enemigos cercanos al objetivo, y la tierra hace un 40% más de daño a enemigos aturdidos y congelados."
+Fault line,Fault line,Falla
+A staggered enemy that dies cracks the ground toward the next one.,A staggered enemy that dies cracks the ground toward the next one.,Un enemigo tambaleado que muere resquebraja el suelo hacia el siguiente.
+Every fourth earth hit deals triple damage.,Every fourth earth hit deals triple damage.,Cada cuarto golpe de tierra hace triple de daño.
+"Staggered enemies crack the ground when they die, and every fourth earth hit deals triple damage.","Staggered enemies crack the ground when they die, and every fourth earth hit deals triple damage.","Los enemigos tambaleados resquebrajan el suelo al morir, y cada cuarto golpe de tierra hace triple de daño."
+Petrify,Petrify,Petrificar
+Enemies staggered three times in five seconds turn to stone for 2 seconds.,Enemies staggered three times in five seconds turn to stone for 2 seconds.,Los enemigos tambaleados tres veces en cinco segundos se convierten en piedra durante 2 segundos.
+Mountain,Mountain,Montaña
+Staggered enemies take 25% more damage from everything.,Staggered enemies take 25% more damage from everything.,Los enemigos tambaleados reciben un 25% más de daño de todo.
+"Staggered enemies take 25% more damage, and three staggers in five seconds turn them to stone.","Staggered enemies take 25% more damage, and three staggers in five seconds turn them to stone.","Los enemigos tambaleados reciben un 25% más de daño, y tres tambaleos en cinco segundos los convierten en piedra."
+Thorns,Thorns,Espinas
+Rooted enemies take damage over time.,Rooted enemies take damage over time.,Los enemigos enraizados sufren daño con el tiempo.
+Bramble,Bramble,Zarza
+Rooted enemies take 20% more damage.,Rooted enemies take 20% more damage.,Los enemigos enraizados reciben un 20% más de daño.
+Rooted enemies take damage over time and 20% more from everything.,Rooted enemies take damage over time and 20% more from everything.,Los enemigos enraizados sufren daño con el tiempo y reciben un 20% más de todo.
+Overgrowth,Overgrowth,Maleza
+Roots last 50% longer.,Roots last 50% longer.,Las raíces duran un 50% más.
+Creep,Creep,Reptación
+Plant hits also root the nearest other enemy.,Plant hits also root the nearest other enemy.,Los golpes de planta enraízan también al enemigo más cercano.
+Roots last 50% longer and spread to the nearest enemy.,Roots last 50% longer and spread to the nearest enemy.,Las raíces duran un 50% más y se extienden al enemigo más cercano.
+Sap,Sap,Savia
+Hitting a rooted enemy heals you a little.,Hitting a rooted enemy heals you a little.,Golpear a un enemigo enraizado te cura un poco.
+Bloom,Bloom,Floración
+A rooted enemy that dies heals you for 4%.,A rooted enemy that dies heals you for 4%.,Un enemigo enraizado que muere te cura un 4%.
+Rooted enemies heal you when hit and when they die.,Rooted enemies heal you when hit and when they die.,Los enemigos enraizados te curan al ser golpeados y al morir.
+Spores,Spores,Esporas
+A rooted enemy that dies roots everyone nearby.,A rooted enemy that dies roots everyone nearby.,Un enemigo enraizado que muere enraíza a todos los cercanos.
+Photosynthesis,Photosynthesis,Fotosíntesis
+Plant spells cost 30% less mana.,Plant spells cost 30% less mana.,Los hechizos de planta cuestan un 30% menos de maná.
+"Plant spells cost 30% less, and rooted enemies spread spores when they die.","Plant spells cost 30% less, and rooted enemies spread spores when they die.","Los hechizos de planta cuestan un 30% menos, y los enemigos enraizados esparcen esporas al morir."
+Grove,Grove,Arboleda
+A rooted enemy that dies leaves a sapling that fights for you.,A rooted enemy that dies leaves a sapling that fights for you.,Un enemigo enraizado que muere deja un brote que lucha por ti.
+Strangle,Strangle,Estrangular
+Plant deals 40% more damage to rooted enemies.,Plant deals 40% more damage to rooted enemies.,La planta hace un 40% más de daño a enemigos enraizados.
+"Plant crushes rooted enemies, and saplings grow where they fall.","Plant crushes rooted enemies, and saplings grow where they fall.","La planta aplasta a los enemigos enraizados, y brotan retoños donde caen."
+Drench,Drench,Empapar
+Soaked lasts twice as long.,Soaked lasts twice as long.,Empapado dura el doble.
+Splash,Splash,Salpicadura
+Water hits also soak enemies next to the target.,Water hits also soak enemies next to the target.,Los golpes de agua empapan también a los enemigos junto al objetivo.
+"Soaked lasts twice as long, and water hits soak enemies next to the target.","Soaked lasts twice as long, and water hits soak enemies next to the target.","Empapado dura el doble, y los golpes de agua empapan a los enemigos junto al objetivo."
+Undertow,Undertow,Resaca
+Soaked enemies are slowed by 25%.,Soaked enemies are slowed by 25%.,Los enemigos empapados se ralentizan un 25%.
+Current,Current,Corriente
+Water hits pull enemies toward you.,Water hits pull enemies toward you.,Los golpes de agua atraen a los enemigos hacia ti.
+"Soaked enemies are slowed by 25%, and water hits pull them toward you.","Soaked enemies are slowed by 25%, and water hits pull them toward you.","Los enemigos empapados se ralentizan un 25%, y los golpes de agua los atraen hacia ti."
+Conductive,Conductive,Conductor
+Soaked enemies take 15% more damage from every element.,Soaked enemies take 15% more damage from every element.,Los enemigos empapados reciben un 15% más de daño de todos los elementos.
+Pressure,Pressure,Presión
+Water crashes at 2 layers of soak instead of 3.,Water crashes at 2 layers of soak instead of 3.,El agua rompe con 2 capas de empapado en lugar de 3.
+"Soaked enemies take 15% more from everything, and water crashes at 2 layers.","Soaked enemies take 15% more from everything, and water crashes at 2 layers.","Los enemigos empapados reciben un 15% más de todo, y el agua rompe con 2 capas."
+Tidal,Tidal,Mareal
+Every fifth water hit releases a wave around the target.,Every fifth water hit releases a wave around the target.,Cada quinto golpe de agua libera una ola alrededor del objetivo.
+Geyser,Geyser,Géiser
+Every seventh water hit erupts under the target for 150%.,Every seventh water hit erupts under the target for 150%.,Cada séptimo golpe de agua entra en erupción bajo el objetivo con un 150%.
+"Every fifth water hit releases a wave, and every seventh erupts as a geyser.","Every fifth water hit releases a wave, and every seventh erupts as a geyser.","Cada quinto golpe de agua libera una ola, y cada séptimo entra en erupción como un géiser."
+Riptide,Riptide,Contracorriente
+A soaked enemy that dies soaks everyone nearby.,A soaked enemy that dies soaks everyone nearby.,Un enemigo empapado que muere empapa a todos los cercanos.
+Healing tide,Healing tide,Marea sanadora
+Defeating a soaked enemy heals you for 3% of your health.,Defeating a soaked enemy heals you for 3% of your health.,Derrotar a un enemigo empapado te cura un 3% de tu salud.
+"Soaked enemies soak everyone nearby when they die, and heal you for 3%.","Soaked enemies soak everyone nearby when they die, and heal you for 3%.",Los enemigos empapados empapan a todos los cercanos al morir y te curan un 3%.
+Chill,Chill,Escalofrío
+Chilled enemies are slowed by 40% instead.,Chilled enemies are slowed by 40% instead.,Los enemigos helados se ralentizan un 40% en su lugar.
+Numb,Numb,Entumecer
+Chilled enemies attack 25% less often.,Chilled enemies attack 25% less often.,Los enemigos helados atacan un 25% menos a menudo.
+Chilled enemies are slowed by 40% and attack 25% less often.,Chilled enemies are slowed by 40% and attack 25% less often.,Los enemigos helados se ralentizan un 40% y atacan un 25% menos a menudo.
+Brittle,Brittle,Quebradizo
+Chilled enemies take 25% more earth damage.,Chilled enemies take 25% more earth damage.,Los enemigos helados reciben un 25% más de daño de tierra.
+Shiver,Shiver,Temblor de frío
+Chilled enemies take 15% more damage from everything.,Chilled enemies take 15% more damage from everything.,Los enemigos helados reciben un 15% más de daño de todo.
+Chilled enemies take 15% more from everything and 25% more from earth.,Chilled enemies take 15% more from everything and 25% more from earth.,Los enemigos helados reciben un 15% más de todo y un 25% más de tierra.
+Deep freeze,Deep freeze,Congelación profunda
+Chilling an enemy three times freezes it solid.,Chilling an enemy three times freezes it solid.,Enfriar a un enemigo tres veces lo congela por completo.
+Flash freeze,Flash freeze,Congelación súbita
+Frost critical hits freeze the target for a second.,Frost critical hits freeze the target for a second.,Los golpes críticos de escarcha congelan al objetivo durante un segundo.
+Three chills or one critical hit freeze an enemy solid.,Three chills or one critical hit freeze an enemy solid.,Tres enfriamientos o un golpe crítico congelan a un enemigo por completo.
+Frostbite,Frostbite,Mordedura helada
+Frozen enemies take damage over time.,Frozen enemies take damage over time.,Los enemigos congelados sufren daño con el tiempo.
+Permafrost,Permafrost,Permafrost
+Deep freeze and Flash freeze last 50% longer.,Deep freeze and Flash freeze last 50% longer.,Congelación profunda y Congelación súbita duran un 50% más.
+"Deep freeze and Flash freeze last longer, and frozen enemies take damage over time.","Deep freeze and Flash freeze last longer, and frozen enemies take damage over time.","Congelación profunda y Congelación súbita duran más, y los enemigos congelados sufren daño con el tiempo."
+Glacial,Glacial,Glacial
+A frozen enemy that dies shatters into icy shards.,A frozen enemy that dies shatters into icy shards.,Un enemigo congelado que muere estalla en esquirlas de hielo.
+Absolute zero,Absolute zero,Cero absoluto
+Every tenth frost hit freezes everything near the target.,Every tenth frost hit freezes everything near the target.,Cada décimo golpe de escarcha congela todo lo que rodea al objetivo.
+"Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Cada décimo golpe de escarcha congela a un grupo, y los enemigos congelados estallan al morir."
+Gust,Gust,Racha
+The push of wind's status on every hit is 60% stronger.,The push of wind's status on every hit is 60% stronger.,El empuje del estado del viento en cada golpe es un 60% más fuerte.
+Gale,Gale,Vendaval
+Wind spells fly and spread 25% faster.,Wind spells fly and spread 25% faster.,Los hechizos de viento vuelan y se extienden un 25% más rápido.
+"Wind's status pushes 60% harder, and wind spells are 25% faster.","Wind's status pushes 60% harder, and wind spells are 25% faster.","El estado del viento empuja un 60% más fuerte, y los hechizos de viento son un 25% más rápidos."
+Tailwind,Tailwind,Viento de cola
+Casting wind gives you 20% movement speed for 2 seconds.,Casting wind gives you 20% movement speed for 2 seconds.,Lanzar viento te da un 20% de velocidad de movimiento durante 2 segundos.
+Draft,Draft,Corriente de aire
+Each wind cast speeds up your other spells' cooldowns by a fifth of a second.,Each wind cast speeds up your other spells' cooldowns by a fifth of a second.,Cada hechizo de viento acelera la recarga de tus otros hechizos en una quinta parte de segundo.
+Wind casts make you faster and speed up your other cooldowns.,Wind casts make you faster and speed up your other cooldowns.,Los hechizos de viento te hacen más rápido y aceleran tus otras recargas.
+Vortex,Vortex,Vórtice
+Wind hits pull nearby enemies toward the impact.,Wind hits pull nearby enemies toward the impact.,Los golpes de viento atraen a los enemigos cercanos hacia el impacto.
+Updraft,Updraft,Corriente ascendente
+"Swept enemies are lifted off their feet, stunned for 0.4 seconds.","Swept enemies are lifted off their feet, stunned for 0.4 seconds.","Los enemigos arrastrados se elevan del suelo y quedan aturdidos 0,4 segundos."
+Wind pulls enemies together and lifts them off their feet.,Wind pulls enemies together and lifts them off their feet.,El viento junta a los enemigos y los levanta del suelo.
+Razor,Razor,Navaja
+Wind projectiles pierce one more enemy.,Wind projectiles pierce one more enemy.,Los proyectiles de viento atraviesan un enemigo más.
+Shear,Shear,Cizalla
+Wind hits have +20% critical chance.,Wind hits have +20% critical chance.,Los golpes de viento tienen un +20% de probabilidad de crítico.
+"Wind projectiles pierce one more enemy, and wind crits 20% more often.","Wind projectiles pierce one more enemy, and wind crits 20% more often.","Los proyectiles de viento atraviesan un enemigo más, y el viento hace críticos un 20% más a menudo."
+Cyclone,Cyclone,Ciclón
+Every tenth wind cast leaves a tornado.,Every tenth wind cast leaves a tornado.,Cada décimo hechizo de viento deja un tornado.
+Tempest,Tempest,Tempestad
+Every tenth wind cast releases a gale that hurls everything around you away for 200%.,Every tenth wind cast releases a gale that hurls everything around you away for 200%.,Cada décimo hechizo de viento libera un vendaval que lanza lejos todo lo que te rodea con un 200%.
+Every tenth wind cast leaves a tornado and releases a gale.,Every tenth wind cast leaves a tornado and releases a gale.,Cada décimo hechizo de viento deja un tornado y libera un vendaval.
+Spark,Spark,Chispa
+Lightning hits jump to a nearby enemy for 30%.,Lightning hits jump to a nearby enemy for 30%.,Los golpes de relámpago saltan a un enemigo cercano con un 30%.
+Static,Static,Estática
+Lightning hits have +15% critical chance.,Lightning hits have +15% critical chance.,Los golpes de relámpago tienen un +15% de probabilidad de crítico.
+Lightning sparks to a nearby enemy and crits 15% more often.,Lightning sparks to a nearby enemy and crits 15% more often.,El relámpago chispea a un enemigo cercano y hace críticos un 15% más a menudo.
+Charged,Charged,Cargado
+Shock lasts 50% longer.,Shock lasts 50% longer.,La descarga dura un 50% más.
+Jolt,Jolt,Sacudida
+Shocking an already shocked enemy stuns it briefly.,Shocking an already shocked enemy stuns it briefly.,Electrizar a un enemigo ya electrizado lo aturde brevemente.
+"Shock lasts longer, and shocking it again stuns.","Shock lasts longer, and shocking it again stuns.","La descarga dura más, y volver a electrizar aturde."
+Conduit,Conduit,Conducto
+Shocked enemies take 50% more damage instead of 25%.,Shocked enemies take 50% more damage instead of 25%.,Los enemigos electrizados reciben un 50% más de daño en lugar de un 25%.
+Arc flash,Arc flash,Arco voltaico
+Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Los golpes de relámpago sobre un enemigo empapado saltan a todos los enemigos empapados cercanos.
+"Shocked enemies take 50% more, and lightning races through soaked enemies.","Shocked enemies take 50% more, and lightning races through soaked enemies.","Los enemigos electrizados reciben un 50% más, y el relámpago recorre a los enemigos empapados."
+Thunderclap,Thunderclap,Trueno
+Every fifth lightning hit calls a bolt down from the sky.,Every fifth lightning hit calls a bolt down from the sky.,Cada quinto golpe de relámpago hace caer un rayo del cielo.
+Surge,Surge,Oleada
+Every fifth lightning cast is free and starts no cooldown.,Every fifth lightning cast is free and starts no cooldown.,Cada quinto relámpago es gratis y no inicia recarga.
+"Every fifth lightning hit calls a bolt, and every fifth cast is free.","Every fifth lightning hit calls a bolt, and every fifth cast is free.","Cada quinto golpe de relámpago hace caer un rayo, y cada quinto hechizo es gratis."
+Storm,Storm,Tormenta
+Shocked enemies near each other zap one another.,Shocked enemies near each other zap one another.,Los enemigos electrizados cercanos entre sí se descargan unos a otros.
+Discharge,Discharge,Descarga
+A shocked enemy that dies explodes in lightning.,A shocked enemy that dies explodes in lightning.,Un enemigo electrizado que muere explota en relámpagos.
+Shocked enemies zap each other and explode when they die.,Shocked enemies zap each other and explode when they die.,Los enemigos electrizados se descargan entre sí y explotan al morir.
+Haze,Haze,Calima
+Scalding lasts 50% longer.,Scalding lasts 50% longer.,La escaldadura dura un 50% más.
+Humid,Humid,Húmedo
+Scalded enemies are soaked too.,Scalded enemies are soaked too.,Los enemigos escaldados quedan también empapados.
+Scalding lasts 50% longer and soaks its target.,Scalding lasts 50% longer and soaks its target.,La escaldadura dura un 50% más y empapa a su objetivo.
+Blister,Blister,Ampolla
+Scalding deals 40% more damage over time.,Scalding deals 40% more damage over time.,La escaldadura hace un 40% más de daño con el tiempo.
+Searing mist,Searing mist,Niebla abrasadora
+Scalded enemies take 15% more fire and water damage.,Scalded enemies take 15% more fire and water damage.,Los enemigos escaldados reciben un 15% más de daño de fuego y agua.
+"Scalding burns 40% hotter, and scalded enemies take more fire and water damage.","Scalding burns 40% hotter, and scalded enemies take more fire and water damage.","La escaldadura quema un 40% más, y los enemigos escaldados reciben más daño de fuego y agua."
+Blind,Blind,Cegar
+A third of scalded enemies' attacks fizzle.,A third of scalded enemies' attacks fizzle.,Un tercio de los ataques de los enemigos escaldados se apaga.
+Choke,Choke,Asfixia
+Scalded enemies move 25% slower.,Scalded enemies move 25% slower.,Los enemigos escaldados se mueven un 25% más lento.
+"Scalded enemies are slowed, and a third of their attacks fizzle.","Scalded enemies are slowed, and a third of their attacks fizzle.","Los enemigos escaldados se ralentizan, y un tercio de sus ataques se apaga."
+Cloudburst,Cloudburst,Aguacero
+Every sixth steam hit bursts into a scalding cloud around the target.,Every sixth steam hit bursts into a scalding cloud around the target.,Cada sexto golpe de vapor estalla en una nube hirviente alrededor del objetivo.
+Lingering cloud,Lingering cloud,Nube persistente
+A scalded enemy that dies scalds everything near it.,A scalded enemy that dies scalds everything near it.,Un enemigo escaldado que muere escalda todo lo que tiene cerca.
+"Steam bursts every sixth hit, and scalded enemies spread it when they die.","Steam bursts every sixth hit, and scalded enemies spread it when they die.","El vapor estalla cada sexto golpe, y los enemigos escaldados lo propagan al morir."
+Whiteout,Whiteout,Cegamiento blanco
+Steam hits scald every enemy near the target.,Steam hits scald every enemy near the target.,Los golpes de vapor escaldan a todos los enemigos cercanos al objetivo.
+Superheated,Superheated,Sobrecalentado
+Steam deals 30% more damage to scalded enemies.,Steam deals 30% more damage to scalded enemies.,El vapor hace un 30% más de daño a enemigos escaldados.
+Steam scalds crowds and hits scalded enemies 30% harder.,Steam scalds crowds and hits scalded enemies 30% harder.,El vapor escalda a grupos y golpea un 30% más fuerte a los enemigos escaldados.
+Grit,Grit,Arenilla
+Scouring lasts 50% longer.,Scouring lasts 50% longer.,La erosión dura un 50% más.
+Dust,Dust,Polvo
+Sand hits also scour enemies next to the target.,Sand hits also scour enemies next to the target.,Los golpes de arena erosionan también a los enemigos junto al objetivo.
+Scouring lasts 50% longer and spreads to enemies beside the target.,Scouring lasts 50% longer and spreads to enemies beside the target.,La erosión dura un 50% más y se extiende a los enemigos junto al objetivo.
+Abrasion,Abrasion,Abrasión
+Scoured enemies take damage over time.,Scoured enemies take damage over time.,Los enemigos erosionados sufren daño con el tiempo.
+Sandblast,Sandblast,Chorro de arena
+Sand hits have +15% critical chance.,Sand hits have +15% critical chance.,Los golpes de arena tienen un +15% de probabilidad de crítico.
+"Scoured enemies are worn down over time, and sand crits 15% more often.","Scoured enemies are worn down over time, and sand crits 15% more often.","Los enemigos erosionados se desgastan con el tiempo, y la arena hace críticos un 15% más a menudo."
+Quicksand,Quicksand,Arenas movedizas
+Scoured enemies are slowed by 40% instead.,Scoured enemies are slowed by 40% instead.,Los enemigos erosionados se ralentizan un 40% en su lugar.
+Bury,Bury,Enterrar
+Scouring an already scoured enemy stuns it briefly.,Scouring an already scoured enemy stuns it briefly.,Erosionar a un enemigo ya erosionado lo aturde brevemente.
+Scoured enemies are slowed by 40% and stunned when scoured again.,Scoured enemies are slowed by 40% and stunned when scoured again.,Los enemigos erosionados se ralentizan un 40% y quedan aturdidos si se les vuelve a erosionar.
+Every eighth sand cast leaves a whirling dust devil.,Every eighth sand cast leaves a whirling dust devil.,Cada octavo hechizo de arena deja un remolino de polvo.
+Dune,Dune,Duna
+Every eighth sand cast also sends a wave of sand rolling forward.,Every eighth sand cast also sends a wave of sand rolling forward.,Cada octavo hechizo de arena envía además una ola de arena que rueda hacia delante.
+Every eighth sand cast leaves a dust devil and sends a dune rolling.,Every eighth sand cast leaves a dust devil and sends a dune rolling.,Cada octavo hechizo de arena deja un remolino de polvo y envía una duna rodando.
+Erosion,Erosion,Erosión
+"Every hit on a scoured enemy makes it take 5% more damage, up to 30%.","Every hit on a scoured enemy makes it take 5% more damage, up to 30%.","Cada golpe a un enemigo erosionado le hace recibir un 5% más de daño, hasta un 30%."
+Sandglass,Sandglass,Reloj de arena
+A scoured enemy that dies scours everything near it.,A scoured enemy that dies scours everything near it.,Un enemigo erosionado que muere erosiona todo lo que tiene cerca.
+Scoured enemies erode with every hit and spread their scouring when they die.,Scoured enemies erode with every hit and spread their scouring when they die.,Los enemigos erosionados se erosionan con cada golpe y propagan su erosión al morir.
+A projectile that strikes the first enemy in its path.,A projectile that strikes the first enemy in its path.,Un proyectil que golpea al primer enemigo en su camino.
+"Strikes the enemy nearest your aim, then jumps to two more.","Strikes the enemy nearest your aim, then jumps to two more.",Golpea al enemigo más cercano a tu punto de mira y luego salta a otros dos.
+"A line that grows from your gem toward your aim, piercing everything in its path.","A line that grows from your gem toward your aim, piercing everything in its path.",Una línea que crece desde tu gema hacia tu punto de mira y atraviesa todo a su paso.
+A wide arc that rolls forward from you.,A wide arc that rolls forward from you.,Un arco ancho que avanza rodando desde ti.
+"A ring that spreads out from you, hitting everything it reaches.","A ring that spreads out from you, hitting everything it reaches.",Un anillo que se expande desde ti y golpea todo lo que alcanza.
+Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Mantén para verter un chorro continuo de magia sobre el enemigo al que apuntas. Gasta maná mientras lo mantienes.
+Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Alza un escudo ante ti un instante para bloquear lo que viene. Elige bien el momento: no puedes lanzar hechizos mientras está alzado.
+Hold to keep balls circling you; they strike every enemy they touch.,Hold to keep balls circling you; they strike every enemy they touch.,Mantén para que las bolas giren a tu alrededor; golpean a todo enemigo que tocan.
+Hold to fire a continuous ray toward your aim that pierces everything in its path.,Hold to fire a continuous ray toward your aim that pierces everything in its path.,Mantén para disparar un rayo continuo hacia tu punto de mira que atraviesa todo a su paso.
+Hold to surround yourself with a field that pulses against every enemy inside.,Hold to surround yourself with a field that pulses against every enemy inside.,Mantén para rodearte de un campo que pulsa contra todo enemigo en su interior.
+Marks the ground at your aim; it erupts after a short delay.,Marks the ground at your aim; it erupts after a short delay.,Marca el suelo donde apuntas; estalla tras un breve retraso.
+Swift,Swift,Veloz
+Balls fly 30% faster.,Balls fly 30% faster.,Las bolas vuelan un 30% más rápido.
+Pierce,Pierce,Perforar
+Balls pass through one enemy.,Balls pass through one enemy.,Las bolas atraviesan a un enemigo.
+Fast balls that pass through one enemy.,Fast balls that pass through one enemy.,Bolas rápidas que atraviesan a un enemigo.
+Split,Split,Fisión
+Balls split in two on impact.,Balls split in two on impact.,Las bolas se dividen en dos al impactar.
+Scatter,Scatter,Dispersión
+Balls split into three in midair.,Balls split into three in midair.,Las bolas se dividen en tres en el aire.
+"Balls split into three in midair, and each piece splits again on impact.","Balls split into three in midair, and each piece splits again on impact.","Las bolas se dividen en tres en el aire, y cada trozo vuelve a dividirse al impactar."
+Ricochet,Ricochet,Rebote
+Balls bounce to another enemy once at full damage.,Balls bounce to another enemy once at full damage.,Las bolas rebotan una vez a otro enemigo con todo su daño.
+Bounce,Bounce,Bote
+"Balls bounce three times, losing 25% each time.","Balls bounce three times, losing 25% each time.",Las bolas rebotan tres veces y pierden un 25% cada vez.
+Balls bounce three times at full damage.,Balls bounce three times at full damage.,Las bolas rebotan tres veces con todo su daño.
+Volley,Volley,Andanada
+Cast three balls in a fan.,Cast three balls in a fan.,Lanza tres bolas en abanico.
+Barrage,Barrage,Lluvia de bolas
+Cast five balls in a fan at 80% damage.,Cast five balls in a fan at 80% damage.,Lanza cinco bolas en abanico con un 80% de daño.
+Cast six balls in a fan at full damage.,Cast six balls in a fan at full damage.,Lanza seis bolas en abanico con todo su daño.
+Meteor,Meteor,Meteoro
+Every sixth ball is huge and hits three times as hard.,Every sixth ball is huge and hits three times as hard.,Cada sexta bola es enorme y golpea el triple de fuerte.
+Rapid,Rapid,Rápido
+Ball cooldown is 25% shorter.,Ball cooldown is 25% shorter.,La recarga de la bola es un 25% más corta.
+"Every fourth ball is a meteor, and the cooldown is 25% shorter.","Every fourth ball is a meteor, and the cooldown is 25% shorter.","Cada cuarta bola es un meteoro, y la recarga es un 25% más corta."
+Arc,Arc,Arco
+Jumps to one more enemy.,Jumps to one more enemy.,Salta a un enemigo más.
+Long arc,Long arc,Arco largo
+Jumps reach 40% further.,Jumps reach 40% further.,Los saltos llegan un 40% más lejos.
+Jumps to one more enemy and reaches 40% further.,Jumps to one more enemy and reaches 40% further.,Salta a un enemigo más y llega un 40% más lejos.
+Fork,Fork,Bifurcación
+The first jump splits in two.,The first jump splits in two.,El primer salto se divide en dos.
+Double strike,Double strike,Golpe doble
+The chain strikes its first target twice.,The chain strikes its first target twice.,La cadena golpea dos veces a su primer objetivo.
+The first target is struck twice and the first jump splits.,The first target is struck twice and the first jump splits.,El primer objetivo recibe dos golpes y el primer salto se divide.
+Return,Return,Retorno
+The chain comes back to its first target.,The chain comes back to its first target.,La cadena vuelve a su primer objetivo.
+Leech,Leech,Sanguijuela
+Each enemy the chain hits gives back 1 mana.,Each enemy the chain hits gives back 1 mana.,Cada enemigo que golpea la cadena te devuelve 1 de maná.
+The chain returns to its first target and feeds you mana.,The chain returns to its first target and feeds you mana.,La cadena vuelve a su primer objetivo y te alimenta de maná.
+Overcharge,Overcharge,Sobrecarga
+Each jump hits harder instead of weaker.,Each jump hits harder instead of weaker.,Cada salto golpea más fuerte en lugar de más débil.
+Storm chain,Storm chain,Cadena de tormenta
+Two more jumps.,Two more jumps.,Dos saltos más.
+"Two more jumps, each hitting harder than the last.","Two more jumps, each hitting harder than the last.","Dos saltos más, cada uno más fuerte que el anterior."
+Web,Web,Telaraña
+Chained enemies share 20% of the damage any of them takes.,Chained enemies share 20% of the damage any of them takes.,Los enemigos encadenados comparten el 20% del daño que recibe cualquiera de ellos.
+Static web,Static web,Telaraña estática
+Chained enemies are stunned for 0.3 seconds.,Chained enemies are stunned for 0.3 seconds.,"Los enemigos encadenados quedan aturdidos 0,3 segundos."
+Chained enemies share damage and are stunned.,Chained enemies share damage and are stunned.,Los enemigos encadenados comparten el daño y quedan aturdidos.
+Reach,Reach,Alcance
+Lances are 30% longer.,Lances are 30% longer.,Las lanzas son un 30% más largas.
+Thrust,Thrust,Estocada
+The first enemy hit takes 25% more damage.,The first enemy hit takes 25% more damage.,El primer enemigo golpeado recibe un 25% más de daño.
+"Lances are 30% longer, and the first enemy hit takes 25% more.","Lances are 30% longer, and the first enemy hit takes 25% more.","Las lanzas son un 30% más largas, y el primer enemigo golpeado recibe un 25% más."
+Impale,Impale,Empalar
+The first enemy hit is pinned for a moment.,The first enemy hit is pinned for a moment.,El primer enemigo golpeado queda clavado un instante.
+Skewer,Skewer,Ensartar
+Each enemy pierced makes the lance 15% stronger for the next.,Each enemy pierced makes the lance 15% stronger for the next.,Cada enemigo atravesado hace la lanza un 15% más fuerte para el siguiente.
+"The first enemy is pinned, and each enemy pierced strengthens the lance.","The first enemy is pinned, and each enemy pierced strengthens the lance.","El primer enemigo queda clavado, y cada enemigo atravesado refuerza la lanza."
+Twin,Twin,Gemela
+Fires two parallel lances at 75% damage.,Fires two parallel lances at 75% damage.,Dispara dos lanzas paralelas con un 75% de daño.
+Triple,Triple,Triple
+Fires three parallel lances at 55% damage.,Fires three parallel lances at 55% damage.,Dispara tres lanzas paralelas con un 55% de daño.
+Fires three parallel lances at 75% damage.,Fires three parallel lances at 75% damage.,Dispara tres lanzas paralelas con un 75% de daño.
+Linger,Linger,Persistir
+"The line hits again after a second, at half damage.","The line hits again after a second, at half damage.","La línea vuelve a golpear tras un segundo, con la mitad de daño."
+Recall,Recall,Retroceso
+"The lance snaps back along its line, hitting again at 70%.","The lance snaps back along its line, hitting again at 70%.",La lanza retrocede por su línea y golpea de nuevo con un 70%.
+"The lance snaps back for 70%, then the line hits again after a second.","The lance snaps back for 70%, then the line hits again after a second.","La lanza retrocede con un 70%, y la línea vuelve a golpear tras un segundo."
+Sweep,Sweep,Barrido
+"Three lances sweep across an arc, each at 60% damage.","Three lances sweep across an arc, each at 60% damage.","Tres lanzas barren un arco, cada una con un 60% de daño."
+Seeker,Seeker,Rastreadora
+"Two extra lances, at 60% damage, fly at the nearest other enemies.","Two extra lances, at 60% damage, fly at the nearest other enemies.","Dos lanzas extra, con un 60% de daño, vuelan hacia los otros enemigos más cercanos."
+"Three lances sweep across an arc and two more seek out other enemies, all at 60% damage.","Three lances sweep across an arc and two more seek out other enemies, all at 60% damage.","Tres lanzas barren un arco y otras dos buscan a otros enemigos, todas con un 60% de daño."
+Broad,Broad,Ancha
+Waves are 30% wider.,Waves are 30% wider.,Las olas son un 30% más anchas.
+Swift wave,Swift wave,Ola veloz
+Waves travel 40% faster.,Waves travel 40% faster.,Las olas viajan un 40% más rápido.
+Waves are 30% wider and 40% faster.,Waves are 30% wider and 40% faster.,Las olas son un 30% más anchas y un 40% más rápidas.
+Momentum,Momentum,Inercia
+Waves carry enemies along with them.,Waves carry enemies along with them.,Las olas arrastran a los enemigos consigo.
+Erode,Erode,Erosionar
+Waves apply their status twice as long.,Waves apply their status twice as long.,Las olas aplican su estado durante el doble de tiempo.
+Waves carry enemies and leave long-lasting statuses.,Waves carry enemies and leave long-lasting statuses.,Las olas arrastran a los enemigos y dejan estados duraderos.
+Double,Double,Doble
+A second wave follows the first.,A second wave follows the first.,Una segunda ola sigue a la primera.
+Fan,Fan,Abanico
+Waves roll out in three directions at 60% damage.,Waves roll out in three directions at 60% damage.,Las olas avanzan en tres direcciones con un 60% de daño.
+"Three waves roll out, each followed by a second.","Three waves roll out, each followed by a second.","Salen tres olas, cada una seguida de otra."
+Waves burst when they reach the end of their path.,Waves burst when they reach the end of their path.,Las olas estallan al llegar al final de su recorrido.
+Rebound,Rebound,Rebote de ola
+"Waves roll back toward you, hitting again for 60%.","Waves roll back toward you, hitting again for 60%.",Las olas vuelven hacia ti y golpean de nuevo con un 60%.
+"Waves burst at the end, then roll back.","Waves burst at the end, then roll back.",Las olas estallan al final y luego vuelven.
+Tsunami,Tsunami,Tsunami
+Waves grow larger the farther they travel.,Waves grow larger the farther they travel.,Las olas crecen cuanto más lejos viajan.
+Maelstrom,Maelstrom,Remolino
+Waves leave a whirlpool where they end.,Waves leave a whirlpool where they end.,Las olas dejan un remolino donde terminan.
+Waves grow as they travel and leave a whirlpool.,Waves grow as they travel and leave a whirlpool.,Las olas crecen al viajar y dejan un remolino.
+Wide,Wide,Amplio
+Radius is 25% larger.,Radius is 25% larger.,El radio es un 25% mayor.
+Dense,Dense,Denso
+Nova deals 25% more damage.,Nova deals 25% more damage.,La nova hace un 25% más de daño.
+Radius is 25% larger and nova deals 25% more damage.,Radius is 25% larger and nova deals 25% more damage.,El radio es un 25% mayor y la nova hace un 25% más de daño.
+Echo,Echo,Eco
+"A second, weaker nova follows half a second later.","A second, weaker nova follows half a second later.","Una segunda nova, más débil, sigue medio segundo después."
+Recoil,Recoil,Retroceso
+Nova throws enemies away from you.,Nova throws enemies away from you.,La nova lanza a los enemigos lejos de ti.
+"Nova throws enemies back, and a second nova follows.","Nova throws enemies back, and a second nova follows.",La nova lanza a los enemigos hacia atrás y le sigue una segunda nova.
+Implode,Implode,Implosión
+Pulls enemies inward before it hits.,Pulls enemies inward before it hits.,Atrae a los enemigos hacia dentro antes de golpear.
+Shockwave,Shockwave,Onda de choque
+Nova stuns enemies for 0.4 seconds.,Nova stuns enemies for 0.4 seconds.,"La nova aturde a los enemigos durante 0,4 segundos."
+"Nova pulls enemies in, then stuns them.","Nova pulls enemies in, then stuns them.",La nova atrae a los enemigos y luego los aturde.
+Ripple,Ripple,Oleaje
+Radius is 40% larger again.,Radius is 40% larger again.,El radio es otro 40% mayor.
+Edge,Edge,Filo
+Enemies near the edge of the nova take 50% more damage.,Enemies near the edge of the nova take 50% more damage.,Los enemigos cerca del borde de la nova reciben un 50% más de daño.
+"Radius is 40% larger, and the edge hits 50% harder.","Radius is 40% larger, and the edge hits 50% harder.",El radio es un 40% mayor y el borde golpea un 50% más fuerte.
+Pulse,Pulse,Pulso
+A weak nova pulses around you every 3 seconds on its own.,A weak nova pulses around you every 3 seconds on its own.,Una nova débil late a tu alrededor cada 3 segundos por sí sola.
+Supernova,Supernova,Supernova
+Every fourth nova is twice as large and twice as strong.,Every fourth nova is twice as large and twice as strong.,Una de cada cuatro novas es el doble de grande y el doble de fuerte.
+"Novas pulse on their own, and every fourth one is a supernova.","Novas pulse on their own, and every fourth one is a supernova.",Las novas laten por sí solas y una de cada cuatro es una supernova.
+Steady,Steady,Firme
+The stream reaches 20% further.,The stream reaches 20% further.,El flujo llega un 20% más lejos.
+Focus point,Focus point,Punto focal
+The stream deals 20% more damage.,The stream deals 20% more damage.,El flujo hace un 20% más de daño.
+The stream reaches 20% further and hits 20% harder.,The stream reaches 20% further and hits 20% harder.,El flujo llega un 20% más lejos y golpea un 20% más fuerte.
+Intensify,Intensify,Intensificar
+"The stream grows 10% stronger every second you hold it, up to 50%.","The stream grows 10% stronger every second you hold it, up to 50%.","El flujo se hace un 10% más fuerte cada segundo que lo mantienes, hasta un 50%."
+Siphon,Siphon,Sifón
+Each stream hit gives back 2% of your mana.,Each stream hit gives back 2% of your mana.,Cada impacto del flujo te devuelve un 2% de tu maná.
+The stream grows stronger as you hold it and feeds your mana.,The stream grows stronger as you hold it and feeds your mana.,El flujo se hace más fuerte mientras lo mantienes y alimenta tu maná.
+Split stream,Split stream,Flujo dividido
+The stream also strikes a second enemy near the first.,The stream also strikes a second enemy near the first.,El flujo también golpea a un segundo enemigo cercano al primero.
+Penetrate,Penetrate,Penetrar
+The stream passes through its first target to the one behind.,The stream passes through its first target to the one behind.,El flujo atraviesa a su primer objetivo y llega al que está detrás.
+The stream pierces its target and splits to another nearby.,The stream pierces its target and splits to another nearby.,El flujo atraviesa a su objetivo y se divide hacia otro cercano.
+Efficient,Efficient,Eficiente
+"Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Todo hechizo mantenido (canalización, órbita, rayo, aura) gasta un 30% menos de maná."
+Fluid,Fluid,Fluido
+You move 30% faster while channelling.,You move 30% faster while channelling.,Te mueves un 30% más rápido mientras canalizas.
+"Every held spell drains 30% less, and you move 30% faster while channelling.","Every held spell drains 30% less, and you move 30% faster while channelling.",Todo hechizo mantenido gasta un 30% menos y te mueves un 30% más rápido mientras canalizas.
+Torrent,Torrent,Torrente
+"Every 3 seconds held, the stream surges for 300%.","Every 3 seconds held, the stream surges for 300%.","Cada 3 segundos manteniéndolo, el flujo se dispara al 300%."
+Unbroken,Unbroken,Ininterrumpido
+"While channelling, your other spells recover 30% faster.","While channelling, your other spells recover 30% faster.","Mientras canalizas, tus otros hechizos se recargan un 30% más rápido."
+"The stream surges every 3 seconds, and your other spells recover faster.","The stream surges every 3 seconds, and your other spells recover faster.",El flujo se dispara cada 3 segundos y tus otros hechizos se recargan más rápido.
+The shield is 40% wider.,The shield is 40% wider.,El escudo es un 40% más ancho.
+Lasting,Lasting,Duradero
+The shield stays up 50% longer.,The shield stays up 50% longer.,El escudo se mantiene un 50% más de tiempo.
+The shield is 40% wider and stays up 50% longer.,The shield is 40% wider and stays up 50% longer.,El escudo es un 40% más ancho y se mantiene un 50% más de tiempo.
+Reflect,Reflect,Reflejo
+Blocked projectiles fly back at enemies.,Blocked projectiles fly back at enemies.,Los proyectiles bloqueados vuelven volando contra los enemigos.
+Absorb,Absorb,Absorber
+Each block restores 3 mana.,Each block restores 3 mana.,Cada bloqueo restaura 3 de maná.
+"Blocked projectiles fly back, and each block restores 3 mana.","Blocked projectiles fly back, and each block restores 3 mana.",Los proyectiles bloqueados vuelven volando y cada bloqueo restaura 3 de maná.
+Enemies touching the shield take its damage.,Enemies touching the shield take its damage.,Los enemigos que tocan el escudo reciben su daño.
+Quick,Quick,Ágil
+The shield's cooldown is 30% shorter.,The shield's cooldown is 30% shorter.,La recarga del escudo es un 30% más corta.
+The shield hurts enemies touching it and its cooldown is 30% shorter.,The shield hurts enemies touching it and its cooldown is 30% shorter.,El escudo daña a los enemigos que lo tocan y su recarga es un 30% más corta.
+Retort,Retort,Réplica
+"After a block, your next spell deals 30% more.","After a block, your next spell deals 30% more.","Tras un bloqueo, tu siguiente hechizo hace un 30% más de daño."
+Shatter,Shatter,Estallido
+"When the shield drops, it bursts for damage around it.","When the shield drops, it bursts for damage around it.","Cuando el escudo cae, estalla y daña a su alrededor."
+"Blocks empower your next spell, and the shield bursts when it drops.","Blocks empower your next spell, and the shield bursts when it drops.",Los bloqueos potencian tu siguiente hechizo y el escudo estalla al caer.
+Aegis,Aegis,Égida
+"When the shield drops, it flies forward as a wave.","When the shield drops, it flies forward as a wave.","Cuando el escudo cae, sale despedido hacia delante como una ola."
+Sanctuary,Sanctuary,Santuario
+A perfect block makes you take 30% less damage for 3 seconds.,A perfect block makes you take 30% less damage for 3 seconds.,Un bloqueo perfecto te hace recibir un 30% menos de daño durante 3 segundos.
+"The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.","The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.",El escudo sale despedido hacia delante al caer y los bloqueos perfectos te protegen durante 3 segundos.
+Satellite,Satellite,Satélite
+One more ball circles you.,One more ball circles you.,Una bola más gira a tu alrededor.
+Heavy orbit,Heavy orbit,Órbita pesada
+Circling balls hit 30% harder.,Circling balls hit 30% harder.,Las bolas que giran golpean un 30% más fuerte.
+"One more ball, and all of them hit 30% harder.","One more ball, and all of them hit 30% harder.","Una bola más, y todas golpean un 30% más fuerte."
+Wide orbit,Wide orbit,Órbita amplia
+Balls circle 30% further out.,Balls circle 30% further out.,Las bolas giran un 30% más lejos.
+Twin rings,Twin rings,Anillos gemelos
+"A second ring of balls circles the other way, closer in.","A second ring of balls circles the other way, closer in.","Un segundo anillo de bolas gira en sentido contrario, más cerca."
+"Two rings of balls, the outer one 30% wider.","Two rings of balls, the outer one 30% wider.","Dos anillos de bolas, el exterior un 30% más amplio."
+Fling,Fling,Lanzamiento
+Letting go hurls the circling balls outward.,Letting go hurls the circling balls outward.,"Al soltar, las bolas que giran salen disparadas hacia fuera."
+Collapse,Collapse,Colapso
+Letting go pulls nearby enemies toward you.,Letting go pulls nearby enemies toward you.,"Al soltar, atrae hacia ti a los enemigos cercanos."
+"Letting go pulls enemies in, then hurls the balls at them.","Letting go pulls enemies in, then hurls the balls at them.","Al soltar, atrae a los enemigos y luego les lanza las bolas."
+Swift orbit,Swift orbit,Órbita veloz
+Balls circle 40% faster.,Balls circle 40% faster.,Las bolas giran un 40% más rápido.
+Circling balls destroy enemy projectiles they touch.,Circling balls destroy enemy projectiles they touch.,Las bolas que giran destruyen los proyectiles enemigos que tocan.
+Faster balls that also block enemy projectiles.,Faster balls that also block enemy projectiles.,Bolas más rápidas que además bloquean proyectiles enemigos.
+Planetary,Planetary,Planetario
+Circling balls are twice as large and hit twice as hard.,Circling balls are twice as large and hit twice as hard.,Las bolas que giran son el doble de grandes y golpean el doble de fuerte.
+Gravity,Gravity,Gravedad
+Circling balls pull nearby enemies toward you.,Circling balls pull nearby enemies toward you.,Las bolas que giran atraen hacia ti a los enemigos cercanos.
+"Huge, heavy balls that pull enemies into their path.","Huge, heavy balls that pull enemies into their path.",Bolas enormes y pesadas que atraen a los enemigos a su camino.
+Focus,Focus,Enfoque
+The beam deals 20% more damage.,The beam deals 20% more damage.,El rayo hace un 20% más de daño.
+Wide beam,Wide beam,Rayo ancho
+The beam is 50% wider.,The beam is 50% wider.,El rayo es un 50% más ancho.
+The beam is 50% wider and 20% stronger.,The beam is 50% wider and 20% stronger.,El rayo es un 50% más ancho y un 20% más fuerte.
+Long beam,Long beam,Rayo largo
+The beam is 30% longer.,The beam is 30% longer.,El rayo es un 30% más largo.
+Ignite,Ignite,Ignición
+The beam applies its status twice as long.,The beam applies its status twice as long.,El rayo aplica su estado durante el doble de tiempo.
+A longer beam that leaves long-lasting statuses.,A longer beam that leaves long-lasting statuses.,Un rayo más largo que deja estados duraderos.
+Prism,Prism,Prisma
+The beam splits in two at its end.,The beam splits in two at its end.,El rayo se divide en dos al final.
+Twin rays,Twin rays,Rayos gemelos
+Two parallel rays at 60% damage.,Two parallel rays at 60% damage.,Dos rayos paralelos con un 60% de daño.
+"Two parallel rays at full damage, each splitting at its end.","Two parallel rays at full damage, each splitting at its end.","Dos rayos paralelos con todo su daño, cada uno dividiéndose al final."
+Burn-in,Burn-in,Quemadura progresiva
+"Enemies kept in the beam take more damage the longer they stay, up to double.","Enemies kept in the beam take more damage the longer they stay, up to double.","Los enemigos que permanecen en el rayo reciben más daño cuanto más tiempo estén, hasta el doble."
+Overheat,Overheat,Sobrecalentamiento
+"Every 2 seconds held, the beam flares along its whole line for 200%.","Every 2 seconds held, the beam flares along its whole line for 200%.","Cada 2 segundos manteniéndolo, el rayo destella a lo largo de toda su línea al 200%."
+The beam builds up on its targets and flares every 2 seconds.,The beam builds up on its targets and flares every 2 seconds.,El rayo se acumula sobre sus objetivos y destella cada 2 segundos.
+Sunbeam,Sunbeam,Rayo de sol
+The beam is three times as wide.,The beam is three times as wide.,El rayo es tres veces más ancho.
+Lens,Lens,Lente
+Beam hits have +25% critical chance.,Beam hits have +25% critical chance.,Los impactos del rayo tienen un +25% de probabilidad de crítico.
+A beam three times as wide that crits 25% more often.,A beam three times as wide that crits 25% more often.,Un rayo tres veces más ancho que hace crítico un 25% más a menudo.
+Wider aura,Wider aura,Aura amplia
+The aura is 25% larger.,The aura is 25% larger.,El aura es un 25% mayor.
+Potent,Potent,Potente
+The aura deals 25% more damage.,The aura deals 25% more damage.,El aura hace un 25% más de daño.
+The aura is 25% larger and 25% stronger.,The aura is 25% larger and 25% stronger.,El aura es un 25% mayor y un 25% más fuerte.
+Fast pulse,Fast pulse,Pulso rápido
+The time between aura pulses is 30% shorter.,The time between aura pulses is 30% shorter.,El tiempo entre pulsos del aura es un 30% más corto.
+Mana well,Mana well,Pozo de maná
+Each enemy a pulse hits gives back 1 mana.,Each enemy a pulse hits gives back 1 mana.,Cada enemigo que golpea un pulso te devuelve 1 de maná.
+Faster pulses that feed your mana.,Faster pulses that feed your mana.,Pulsos más rápidos que alimentan tu maná.
+Repel,Repel,Repeler
+Each pulse pushes enemies out.,Each pulse pushes enemies out.,Cada pulso empuja a los enemigos hacia fuera.
+Gravity well,Gravity well,Pozo de gravedad
+Each pulse pulls enemies in.,Each pulse pulls enemies in.,Cada pulso atrae a los enemigos hacia dentro.
+Pulses alternate between pulling enemies in and throwing them out.,Pulses alternate between pulling enemies in and throwing them out.,Los pulsos alternan entre atraer a los enemigos y lanzarlos lejos.
+Ward,Ward,Resguardo
+You take 15% less damage while holding an aura.,You take 15% less damage while holding an aura.,Recibes un 15% menos de daño mientras mantienes un aura.
+Swiftness,Swiftness,Presteza
+You move 20% faster while holding an aura.,You move 20% faster while holding an aura.,Te mueves un 20% más rápido mientras mantienes un aura.
+While holding an aura you take 15% less damage and move 20% faster.,While holding an aura you take 15% less damage and move 20% faster.,Mientras mantienes un aura recibes un 15% menos de daño y te mueves un 20% más rápido.
+Sanctum,Sanctum,Sagrario
+Each pulse heals you for 1% of your health.,Each pulse heals you for 1% of your health.,Cada pulso te cura un 1% de tu salud.
+Release,Release,Liberación
+Letting go of the aura releases a nova for 300%.,Letting go of the aura releases a nova for 300%.,Al soltar el aura se libera una nova al 300%.
+"Pulses heal you, and letting go releases a great nova.","Pulses heal you, and letting go releases a great nova.",Los pulsos te curan y al soltar se libera una gran nova.
+Traps erupt 40% sooner.,Traps erupt 40% sooner.,Las trampas estallan un 40% antes.
+Wide trap,Wide trap,Trampa amplia
+Traps are 30% larger.,Traps are 30% larger.,Las trampas son un 30% mayores.
+Traps erupt sooner and cover 30% more ground.,Traps erupt sooner and cover 30% more ground.,Las trampas estallan antes y cubren un 30% más de terreno.
+Lie in wait,Lie in wait,Emboscada
+Traps wait up to 8 seconds for an enemy to step on them.,Traps wait up to 8 seconds for an enemy to step on them.,Las trampas esperan hasta 8 segundos a que un enemigo las pise.
+Afterburst,Afterburst,Segundo estallido
+Traps erupt a second time for half damage.,Traps erupt a second time for half damage.,Las trampas estallan una segunda vez con la mitad de daño.
+"Traps wait up to 8 seconds for an enemy to step on them, and erupt twice.","Traps wait up to 8 seconds for an enemy to step on them, and erupt twice.",Las trampas esperan hasta 8 segundos a que un enemigo las pise y estallan dos veces.
+Pair,Pair,Pareja
+Place two traps per cast.,Place two traps per cast.,Coloca dos trampas por lanzamiento.
+Triad,Triad,Tríada
+Place three traps around your aim at 60% damage.,Place three traps around your aim at 60% damage.,Coloca tres trampas alrededor de donde apuntas con un 60% de daño.
+Place three traps per cast at full damage.,Place three traps per cast at full damage.,Coloca tres trampas por lanzamiento con todo su daño.
+Chain reaction,Chain reaction,Reacción en cadena
+An eruption sets off nearby traps.,An eruption sets off nearby traps.,Una erupción activa las trampas cercanas.
+Imprinted,Imprinted,Grabado
+Trap eruptions apply their status twice as long.,Trap eruptions apply their status twice as long.,Las erupciones de las trampas aplican su estado durante el doble de tiempo.
+Eruptions set off nearby traps and leave long-lasting statuses.,Eruptions set off nearby traps and leave long-lasting statuses.,Las erupciones activan las trampas cercanas y dejan estados duraderos.
+Minefield,Minefield,Campo minado
+"Up to five traps wait for enemies, for up to a minute.","Up to five traps wait for enemies, for up to a minute.","Hasta cinco trampas esperan a los enemigos, hasta un minuto."
+Trap storm,Trap storm,Tormenta de trampas
+Every fourth trap cast also places traps under up to three enemies.,Every fourth trap cast also places traps under up to three enemies.,Cada cuarto lanzamiento de trampa también coloca trampas bajo hasta tres enemigos.
+"Traps wait up to a minute, and every fourth cast seeds traps under enemies.","Traps wait up to a minute, and every fourth cast seeds traps under enemies.",Las trampas esperan hasta un minuto y cada cuarto lanzamiento siembra trampas bajo los enemigos.
+"Explodes on impact, hurting everything around it; only the enemy it hits catches fire.","Explodes on impact, hurting everything around it; only the enemy it hits catches fire.",Explota al impactar y daña todo a su alrededor; solo el enemigo al que golpea prende en llamas.
+"Strikes, then jumps to the nearest other enemy.","Strikes, then jumps to the nearest other enemy.",Golpea y luego salta al enemigo más cercano.
+"A heavy slug: hits hardest, and punches through one enemy.","A heavy slug: hits hardest, and punches through one enemy.",Un proyectil pesado: golpea con más fuerza y atraviesa a un enemigo.
+Slow and heavy: knocks back and briefly stuns what it hits.,Slow and heavy: knocks back and briefly stuns what it hits.,Lenta y pesada: empuja hacia atrás y aturde brevemente a lo que golpea.
+"Fast, and blasts the enemy it hits away.","Fast, and blasts the enemy it hits away.","Rápida, y lanza lejos al enemigo que golpea."
+"Splashes on through, hitting enemies in a cone behind its target.","Splashes on through, hitting enemies in a cone behind its target.",Salpica al atravesar y golpea a los enemigos en un cono tras su objetivo.
+Bursts into a puff of dust that slows enemies inside for a moment.,Bursts into a puff of dust that slows enemies inside for a moment.,Estalla en una nube de polvo que ralentiza un momento a los enemigos que hay dentro.
+Chills its target hard: twice the usual slow.,Chills its target hard: twice the usual slow.,Enfría con fuerza a su objetivo: el doble de ralentización de lo normal.
+"Roots the enemy it hits, briefly.","Roots the enemy it hits, briefly.",Enraíza brevemente al enemigo que golpea.
+Leaves a small puff of steam that scalds anyone in it for a moment.,Leaves a small puff of steam that scalds anyone in it for a moment.,Deja una pequeña nube de vapor que escalda un momento a quien esté dentro.
+Leaves a strip of burning ground along its line for a couple of seconds.,Leaves a strip of burning ground along its line for a couple of seconds.,Deja una franja de suelo en llamas a lo largo de su línea durante un par de segundos.
+"A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.","A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.",Un chorro a alta presión: empuja todo lo que golpea hasta el extremo y lo amontona en la punta.
+"Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch.","Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch.","Grietas recorren el suelo y tras ellas brotan púas de piedra, una tras otra, que aturden todo lo que atrapan."
+A vacuum line that drags the enemies it hits toward you.,A vacuum line that drags the enemies it hits toward you.,Una línea de vacío que arrastra hacia ti a los enemigos que golpea.
+"Forks at its tip, jumping to up to two more enemies nearby.","Forks at its tip, jumping to up to two more enemies nearby.",Se bifurca en la punta y salta hasta a dos enemigos cercanos más.
+"Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutación: hojas de acero brotan del suelo a lo largo de la línea, y cada hoja más lejana golpea un 20% más fuerte que la anterior."
+"An icicle that pins the first enemy in a short freeze, and chills the rest.","An icicle that pins the first enemy in a short freeze, and chills the rest.",Un carámbano que inmoviliza al primer enemigo con una breve congelación y enfría al resto.
+Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Deja una línea de enredaderas con espinas durante unos segundos: quien la cruce queda enraizado un instante.
+A sandblast that scours everything in the line at double strength.,A sandblast that scours everything in the line at double strength.,Una ráfaga de arena que erosiona todo lo que hay en la línea con el doble de fuerza.
+Leaves a wall of scalding steam along its line for a couple of seconds.,Leaves a wall of scalding steam along its line for a couple of seconds.,Deja un muro de vapor hirviente a lo largo de su línea durante un par de segundos.
+{n} damage,{n} damage,daño de {n}
+cooldown recovery with {n},cooldown recovery with {n},recuperación de recarga con {n}
+{s} duration,{s} duration,duración de {s}
+{s} strength,{s} strength,potencia de {s}
+{n} critical chance,{n} critical chance,probabilidad de crítico de {n}
+{n} area,{n} area,área de {n}
+{n} mana cost,{n} mana cost,coste de maná de {n}
+{n} spell speed,{n} spell speed,velocidad de hechizo de {n}
+damage to {s} enemies,damage to {s} enemies,daño a enemigos con {s}
+combo damage with {n},combo damage with {n},daño de combo con {n}
+{n} cooldown recovery,{n} cooldown recovery,recuperación de recarga de {n}
+{n} range,{n} range,alcance de {n}
+{n} speed,{n} speed,velocidad de {n}
+{n} width,{n} width,anchura de {n}
+strength of the status {n} leaves,strength of the status {n} leaves,potencia del estado que deja {n}
+duration of the status {n} leaves,duration of the status {n} leaves,duración del estado que deja {n}
+Human,Human,Humano
+Elf,Elf,Elfo
+Dwarf,Dwarf,Enano
+Halfling,Halfling,Mediano
+Orc,Orc,Orco
+Steady growth,Steady growth,Crecimiento constante
+Quick to learn,Quick to learn,Aprendizaje rápido
+Deep roots,Deep roots,Raíces profundas
+Nimble,Nimble,Ágil
+Battle-hardened,Battle-hardened,Curtido en batalla
++15% character experience.,+15% character experience.,+15% de experiencia del personaje.
+Magic you have not opened yet grows 30% faster. 10% less maximum health.,Magic you have not opened yet grows 30% faster. 10% less maximum health.,La magia que aún no has abierto crece un 30% más rápido. Un 10% menos de salud máxima.
+"Past base mastery, mastery comes 20% faster. +15% maximum health; your dash cooldown is 15% longer.","Past base mastery, mastery comes 20% faster. +15% maximum health; your dash cooldown is 15% longer.","Más allá de la maestría base, la maestría llega un 20% más rápido. +15% de salud máxima; la recarga de tu impulso es un 15% más larga."
+"Your dash cooldown is 25% shorter, and dodging enemy magic teaches 30% more.","Your dash cooldown is 25% shorter, and dodging enemy magic teaches 30% more.",La recarga de tu impulso es un 25% más corta y esquivar magia enemiga enseña un 30% más.
+Being hit by enemy magic teaches 50% more. +10% maximum health; dodging teaches 25% less.,Being hit by enemy magic teaches 50% more. +10% maximum health; dodging teaches 25% less.,Recibir magia enemiga enseña un 50% más. +10% de salud máxima; esquivar enseña un 25% menos.
+Hardy,Hardy,Robusto
+Regeneration,Regeneration,Regeneración
+Stout,Stout,Fornido
+Second wind,Second wind,Segundo aliento
+Bulwark,Bulwark,Baluarte
+Flow,Flow,Flujo
+Efficiency,Efficiency,Eficiencia
+Overflow,Overflow,Desbordamiento
+Glass cannon,Glass cannon,Cañón de cristal
+Fleet,Fleet,Veloz
+Blink,Blink,Parpadeo
+Long stride,Long stride,Zancada larga
+Slipstream,Slipstream,Estela
+Tempo,Tempo,Ritmo
+Evasion,Evasion,Evasión
+Resolve,Resolve,Determinación
+Thick skin,Thick skin,Piel gruesa
+Reflex,Reflex,Reflejos
+Mana shield,Mana shield,Escudo de maná
+Quick study,Quick study,Estudio rápido
+Watchful,Watchful,Vigilante
+Keen mind,Keen mind,Mente aguda
+Scholar,Scholar,Erudito
+Foresight,Foresight,Previsión
++30 maximum health.,+30 maximum health.,+30 de salud máxima.
+Regenerate 2 health per second.,Regenerate 2 health per second.,Regeneras 2 de salud por segundo.
++15% maximum health.,+15% maximum health.,+15% de salud máxima.
+Falling below 30% health heals you for 25%. Once a minute.,Falling below 30% health heals you for 25%. Once a minute.,Caer por debajo del 30% de salud te cura un 25%. Una vez por minuto.
+"+60% maximum health, but you move 10% slower.","+60% maximum health, but you move 10% slower.","+60% de salud máxima, pero te mueves un 10% más lento."
++30 maximum mana.,+30 maximum mana.,+30 de maná máximo.
+Mana regenerates 40% faster.,Mana regenerates 40% faster.,El maná se regenera un 40% más rápido.
+Spells cost 15% less mana.,Spells cost 15% less mana.,Los hechizos cuestan un 15% menos de maná.
+Spells cast while your mana is nearly full deal 25% more damage.,Spells cast while your mana is nearly full deal 25% more damage.,Los hechizos lanzados con el maná casi lleno hacen un 25% más de daño.
+"+40% damage, but 35% less maximum health.","+40% damage, but 35% less maximum health.","+40% de daño, pero un 35% menos de salud máxima."
++12% movement speed.,+12% movement speed.,+12% de velocidad de movimiento.
+Your dash goes 40% further and keeps you untouchable a little longer.,Your dash goes 40% further and keeps you untouchable a little longer.,Tu impulso llega un 40% más lejos y te mantiene intocable un poco más.
+You run 25% faster.,You run 25% faster.,Corres un 25% más rápido.
+Your dash cooldown is 40% shorter.,Your dash cooldown is 40% shorter.,La recarga de tu impulso es un 40% más corta.
+Every fourth spell costs no mana and starts no cooldown.,Every fourth spell costs no mana and starts no cooldown.,Cada cuarto hechizo no cuesta maná ni inicia recarga.
+12% chance to avoid a hit entirely.,12% chance to avoid a hit entirely.,12% de probabilidad de evitar un golpe por completo.
++20 maximum health and +20 maximum mana.,+20 maximum health and +20 maximum mana.,+20 de salud máxima y +20 de maná máximo.
+Take 10% less damage.,Take 10% less damage.,Recibes un 10% menos de daño.
+Dodging an enemy spell gives back 8 mana.,Dodging an enemy spell gives back 8 mana.,Esquivar un hechizo enemigo te devuelve 8 de maná.
+35% of damage you take is paid from mana instead.,35% of damage you take is paid from mana instead.,El 35% del daño que recibes se paga con maná.
++20% mastery from everything.,+20% mastery from everything.,+20% de maestría de todo.
+Dodging an enemy spell teaches 50% more.,Dodging an enemy spell teaches 50% more.,Esquivar un hechizo enemigo enseña un 50% más.
++15% experience from everything.,+15% experience from everything.,+15% de experiencia de todo.
+See one more level ahead in every spell tree.,See one more level ahead in every spell tree.,Ves un nivel más allá en cada árbol de hechizos.
+See two more levels ahead in every spell tree.,See two more levels ahead in every spell tree.,Ves dos niveles más allá en cada árbol de hechizos.
+Vitality,Vitality,Vitalidad
+Arcana,Arcana,Arcana
+Warding,Warding,Protección
+Insight,Insight,Perspicacia
+Elemental sense,Elemental sense,Sentido elemental
+Shapecraft,Shapecraft,Arte de las formas
+Synthesis,Synthesis,Síntesis
+Harmony,Harmony,Armonía
+Convergence,Convergence,Convergencia
+Statuses you apply last 25% longer.,Statuses you apply last 25% longer.,Los estados que aplicas duran un 25% más.
+Every spell recovers 10% faster.,Every spell recovers 10% faster.,Todos los hechizos se recargan un 10% más rápido.
+Derived elements and forms are learned 25% faster.,Derived elements and forms are learned 25% faster.,Los elementos y formas derivados se aprenden un 25% más rápido.
+Combos deal 30% more damage and give back 5 mana.,Combos deal 30% more damage and give back 5 mana.,Los combos hacen un 30% más de daño y devuelven 5 de maná.
+"Every sixth spell also carries a random other base element, so a single spell can set off a combo.","Every sixth spell also carries a random other base element, so a single spell can set off a combo.","Cada sexto hechizo lleva además otro elemento base al azar, así que un solo hechizo puede activar un combo."
+All four base elements at mastery 1,All four base elements at mastery 1,Los cuatro elementos base a maestría 1
+"Ball, nova and lance at mastery 10","Ball, nova and lance at mastery 10","Bola, nova y lanza a maestría 10"
+Open your first derived element,Open your first derived element,Abre tu primer elemento derivado
+All four base elements at mastery 10,All four base elements at mastery 10,Los cuatro elementos base a maestría 10
+All four base elements at mastery 20,All four base elements at mastery 20,Los cuatro elementos base a maestría 20
++1 level of sight in every tree,+1 level of sight in every tree,+1 nivel de visión en cada árbol
++4% damage with all magic,+4% damage with all magic,+4% de daño con toda la magia
++8% mana regeneration,+8% mana regeneration,+8% de regeneración de maná
++3% cooldown recovery,+3% cooldown recovery,+3% de recuperación de recarga
+Purple,Purple,Morado
+Blue,Blue,Azul
+Red,Red,Rojo
+Green,Green,Verde
+Teal,Teal,Turquesa
+Black,Black,Negro
+White,White,Blanco
+Gold,Gold,Dorado
+Self,Self,Yo
+Journal,Journal,Diario
+Profile,Profile,Perfil
+Character tree,Character tree,Árbol del personaje
+Left click · 1,Left click · 1,Clic izquierdo · 1
+Right click · 2,Right click · 2,Clic derecho · 2
+Key 3,Key 3,Tecla 3
+Key 4,Key 4,Tecla 4

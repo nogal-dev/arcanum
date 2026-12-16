@@ -6,9 +6,9 @@ The full design lives in the shared design doc. This repository holds the playab
 
 **The game is moving to Godot 4** (`godot/`, plan in `docs/godot-port.md`). The browser version in `src/` is frozen at v0.48 and stays the reference until the Godot version matches it; everything below describes the browser version until then.
 
-## The Godot version (v0.52)
+## The Godot version (v0.53)
 
-Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. It has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
+Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. It has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's.
 
 And the magic (v0.50), the same as the browser's, number for number: the four spell slots with every element and every form (ball, lance, nova, shield, channel, chain, trap, wave, orbit, beam, aura), held forms, infusion, every milestone and choice, the ball and lance signatures, the ground zones, damage, statuses, combos, control resistance, mana, cooldowns, mastery from casting and from hits, and the spell bar (cooldown sweep, HOLD, infusion diamond, tooltip, the button of each slot on the device you use).
 
@@ -16,8 +16,10 @@ And the creatures (v0.51), the same as the browser's: every zone's packs and gua
 
 And the world (v0.52): the four dungeons with their floors, each way up sealed until the floor is clear, dark, with each dungeon's danger (falling rocks, eruptions, the rising tide and its platforms, the gusts and the gaps in the spire floor) and its master and seal; the villagers of Hollowmere, who turn to you, and talking to them; Warden Tobin's quests and Old Maren's lessons; the quests icon, pinned quests at the top right and finished quests flying up into their card; exits that say where they lead.
 
+And the grimoire and the menus (v0.53), the same as the browser's: the title with Continue, New game, Load game, Options, the language and Quit; three save slots with overwrite and delete; the options (damage numbers, screen shake, health as an orb or as two bars, interface size, aim assist, language, and every control rebindable for keyboard, mouse and controller); the new-mage page (name with the die, race, first element). Esc shows the closed grimoire, with your magic circle, growing out of your mage; T, C and J open it at Spells, Self and Journal. Spells: the four slots and each slot's element, form and infusion, the elements' and forms' rune circles with their ladders of choices and milestones, arcane insight and landmarks. Self: the profile with the name, journey and every number at a glance, the character tree with free respec, and the mirror (robe and the book's leather). Journal: quests to pin, deeds, field notes, combos, seals and knowledge. Everything works with a controller: Q and E (or the bumpers) turn the tabs. Every word in Spanish too.
+
 - **Controller:** twin-stick. The spells are on the triggers and shoulders (RT, LT, RB, LB), dash on A, interact on B, the book on Start, and clicking the left stick runs until you stop. A light aim assist bends the stick's aim onto a creature within 10° of it (a chain starts on it, a trap lands on it); it can be switched off, and never touches the mouse.
-- **Every binding can be changed** (`Controls.rebind`, kept in the settings); the options page to do it comes with the grimoire.
+- **Every binding can be changed** (`Controls.rebind`, kept in the settings); the options page does it.
 - **The test panel** (F1, or Select): any element, form and infusion in each slot, every mastery at one level, every milestone on its first or second option, creatures to practise on (a group, an elite, a boss) that fight back or stand still, and mana that never runs out. It changes the loaded save, so use a slot you don't mind.
 
 - `node tools/godot/test.mjs skeleton` runs a Godot test (`godot/tests/`) and fails on any failed check or script error.

@@ -4,7 +4,8 @@ extends Node
 
 var world: GameWorld
 var hud: Hud
-var title: Title
+var menus: Menus
+var book: Book
 var debug: DebugPanel
 var dialog: DialogBox
 
@@ -19,9 +20,15 @@ func _ready() -> void:
 	hud = Hud.new()
 	hud.world = world
 	layer.add_child(hud)
-	title = Title.new()
-	title.play.connect(_on_play)
-	layer.add_child(title)
+	book = Book.new()
+	book.world = world
+	book.options.connect(_book_options)
+	book.quit_to_title.connect(to_title)
+	layer.add_child(book)
+	menus = Menus.new()
+	menus.play.connect(_on_play)
+	menus.closed.connect(_options_closed)
+	layer.add_child(menus)
 	dialog = DialogBox.new()
 	layer.add_child(dialog)
 	debug = DebugPanel.new()
@@ -38,39 +45,49 @@ func _ready() -> void:
 
 
 func _on_play() -> void:
-	title.hide()
+	menus.hide()
 	Run.mode = "play"
 	world.begin()
 
 
-## Back to the title, saving first. (The book takes over Escape in v0.53.)
+## Back to the title, saving first.
 func to_title() -> void:
 	Save.save()
 	Run.mode = "start"
-	title.show()
-	title.refresh()
+	Run.quiet = false
+	menus.from_book = false
+	menus.view = "title"
+	menus.show()
+	menus.refresh()
+
+
+## Options from the cover: the options page over the world, then back to the cover.
+func _book_options() -> void:
+	book.hide()
+	menus.from_book = true
+	menus.view = "options"
+	menus.show()
+	menus.refresh()
+
+
+func _options_closed() -> void:
+	menus.hide()
+	menus.from_book = false
+	book.show()
+	book.refresh()
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if Run.mode == "play" and e.is_action_pressed("interact") and Run.talk_to != "":
-		dialog.open(Run.talk_to)
-		get_viewport().set_input_as_handled()
-	elif Run.mode == "play" and e.is_action_pressed("debug"):
-		debug.open()
-		get_viewport().set_input_as_handled()
-	elif Run.mode == "play" and e.is_action_pressed("book"):
-		to_title()
-		get_viewport().set_input_as_handled()
-	# Debug, until the new-game pages exist: F2 changes race, F3 the robe colour.
-	elif Run.mode == "play" and e is InputEventKey and e.pressed and not e.echo and e.keycode in [KEY_F2, KEY_F3]:
-		if e.keycode == KEY_F2:
-			var ids: Array = RaceData.RACE_IDS
-			Save.d.race = ids[(ids.find(Save.d.race) + 1) % ids.size()]
-		else:
-			var ids: Array = Rules.ROBES.keys()
-			Save.d.robe = ids[(ids.find(Save.d.get("robe", "purple")) + 1) % ids.size()]
-		world.player.refresh_look()
-		Run.toast("%s, %s robe" % [RaceData.RACES[Save.d.race].name, Save.d.robe])
+	if Run.mode != "play": return
+	var done := true
+	if e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)
+	elif e.is_action_pressed("debug"): debug.open()
+	elif e.is_action_pressed("book"): book.open_cover()
+	elif e.is_action_pressed("book_spells"): book.open_section("spells")
+	elif e.is_action_pressed("book_self"): book.open_section("self", "tree" if Rules.points_free() > 0 else "")
+	elif e.is_action_pressed("book_journal"): book.open_section("journal")
+	else: done = false
+	if done: get_viewport().set_input_as_handled()
 
 
 func _notification(what: int) -> void:

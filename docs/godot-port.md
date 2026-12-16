@@ -182,6 +182,11 @@ Done (16 December). The four dungeons with their four floors each (floors with n
 
 This is the largest step and may split in two (cover and Self, then Spells and Journal). Build it as `Control` scenes with a shared Theme; the rune circles and the cover are custom `_draw()` controls. The owner should see screenshots of each page before it is called done. Every page must work with controller focus navigation.
 
+Done (16 December), in one step. `ui/menus.gd` (title, slots, options, new mage), `ui/book.gd` (cover, the open book, tabs, ribbons, growing out of the mage), `ui/book_pages.gd` (what each page says), `ui/book_page.gd` (parchment and night vellum), `ui/rune_circle.gd` (the circles with orbiting mastery) and `ui/kit.gd` (sizes in the browser's CSS pixels, styles of every button). Pages are built in code from the browser's markup and CSS rather than as scenes: each page is a function, as in `ui.ts`, and a rebuild after every change keeps them honest. Esc opens the cover; T, C and J a section (C goes to the tree when points are waiting); Q and E turn tabs; the controller's Start, bumpers and Y do the same. Checked by `godot/tests/book.gd` from test saves, with a screenshot of every page in `test/v053-*.png` beside the browser's in `test/ref/`. Changes from the plan:
+- The HUD gained the "bars" health mode the options offer (it had only the orb), and the interface size option.
+- Every text the grimoire shows from the data (elements, forms, milestones, level choices, signatures, races, the tree, landmarks) is now translated; `i18n-check.mjs` reads those tables too (1160 strings). New Spanish terms chosen: statuses Ardiendo, Fracturado, Tambaleado, Enraizado, Empapado, Helado, Arrastrado, Electrizado, Escaldado, Erosionado; landmarks are "Hitos del camino" (a milestone is a "hito"); keystone "Piedra angular"; dash "impulso".
+- Deeds and field notes show their empty pages until Troubles arrive (v0.54).
+
 **v0.54 — Troubles.**
 - Pell's fire with every element's reaction, speech bubbles, the reward card, losing.
 - Deeds with both pictures, the Deeds tab, aftermaths, memories, the razed outcome.

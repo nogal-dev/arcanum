@@ -44,6 +44,36 @@ for (const k of ['name', 'desc', 'reward']) for (const m of qb.matchAll(new RegE
 for (const m of block(wd, 'VILLAGER_LINES').matchAll(/"((?:[^"\\]|\\.)+?)"(?=[,\]])/g)) used.set(m[1], 'world_data VILLAGER_LINES');
 const db = wd.slice(wd.indexOf('const DUNGEONS := ['), wd.indexOf('\n]', wd.indexOf('const DUNGEONS := [')));
 for (const k of ['name', 'bossRoom']) for (const m of db.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'world_data DUNGEONS');
+// the grimoire: what elements and forms do, their milestones and level choices, signatures, races, the character
+// tree, landmarks, insight rewards and robe colours
+const strs = (src, from, to) => [...src.slice(from, to).matchAll(/"((?:[^"\\]|\\.)*)"/g)].map(m => m[1]);
+for (const name of ['ELEMENTS', 'FORMS']) {
+  const b = block(data, name);
+  for (const k of ['status', 'tag', 'desc']) for (const m of b.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], `magic_data ${name}`);
+  for (const m of b.matchAll(/"miles":(\[\[.*?\]\])\}/g)) for (const x of JSON.parse(m[1]).flat()) if (typeof x === 'string') used.set(x, `magic_data ${name} miles`);
+}
+for (const name of ['BALL_SIG', 'LANCE_SIG']) for (const m of block(data, name).matchAll(/"desc":"([^"]+)"/g)) used.set(m[1], `magic_data ${name}`);
+for (const name of ['EL_POOL', 'FORM_POOL', 'SHIELD_POOL']) {
+  const i = data.indexOf(`const ${name} := [`);
+  for (const m of data.slice(i, data.indexOf('\n]', i)).matchAll(/"\w+","([^"]+)"\]/g)) used.set(m[1], `magic_data ${name}`);
+}
+const rd = fs.readFileSync('godot/data/races_data.gd', 'utf8');
+for (const k of ['name', 'trait', 'desc']) for (const m of block(rd, 'RACES').matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'races_data RACES');
+const nb = wd.slice(wd.indexOf('const CHAR_NODES := ['), wd.indexOf('\n]', wd.indexOf('const CHAR_NODES := [')));
+for (const k of ['name', 'desc']) for (const m of nb.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'world_data CHAR_NODES');
+for (const m of wd.match(/const BRANCHES := \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)) used.set(m[1], 'world_data BRANCHES');
+const rules = fs.readFileSync('godot/core/rules.gd', 'utf8');
+const lb = rules.slice(rules.indexOf('var LANDMARKS := ['), rules.indexOf('\n]', rules.indexOf('var LANDMARKS := [')));
+for (const k of ['name', 'desc', 'req']) for (const m of lb.matchAll(new RegExp(`"${k}": "([^"]+)"`, 'g'))) used.set(m[1], 'rules LANDMARKS');
+for (const m of rules.matchAll(/"label": "([^"]+)"/g)) used.set(m[1], 'rules INSIGHT_CYCLE');
+for (const m of rules.match(/const ROBES := \{(.*)\}/)[1].matchAll(/"(\w+)": "#/g)) used.set(m[1][0].toUpperCase() + m[1].slice(1), 'rules ROBES');
+// the book's sections and tabs, and the slot keys on the Spells page
+const bk = fs.readFileSync('godot/ui/book.gd', 'utf8');
+const sb = bk.slice(bk.indexOf('const SECS := {'), bk.indexOf('\n}', bk.indexOf('const SECS := {')));
+for (const m of sb.matchAll(/"name": "([^"]+)"/g)) used.set(m[1], 'book SECS');
+for (const m of sb.matchAll(/\["\w+", "([^"]+)"\]/g)) used.set(m[1], 'book SECS tabs');
+const bp = fs.readFileSync('godot/ui/book_pages.gd', 'utf8');
+for (const m of bp.match(/const KEYS := \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)) used.set(m[1], 'book_pages KEYS');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

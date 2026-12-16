@@ -1,0 +1,1108 @@
+class_name BookPages
+## What is written on the two pages of the open book, per section and tab (spellPages, profilePages, treePages,
+## mirrorPages and journalPages in the browser's ui.ts). build() returns the left and the right page as controls;
+## every change to the game made here (a slot, a pick, a node, a pin) saves and rebuilds the book.
+
+static var book: Book
+static var night := false
+
+
+static func build(b: Book) -> Array:
+	book = b
+	night = Book.NIGHT.has(b.tab)
+	match b.sec:
+		"spells":
+			match b.tab:
+				"make": return _spells()
+				"in": return _insight()
+				_: return _circle(b.tab)
+		"self":
+			match b.tab:
+				"tree": return _tree()
+				"mirror": return _mirror()
+				_: return _profile()
+		_:
+			match b.tab:
+				"deeds": return _deeds()
+				"notes": return _notes()
+				"combos": return _combos()
+				"seals": return _seals()
+				"know": return _know()
+				_: return _quests()
+
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+
+
+# ---------- writing on a page ----------
+static func col(gap := 6.0) -> VBoxContainer: return Kit.vbox(gap)
+
+
+static func h2(t: String, c = null) -> Label:
+	var l := Kit.heading(t, 26, (Look.GOLD if night else Kit.PAGE_HEAD) if c == null else c)
+	l.autowrap_mode = TextServer.AUTOWRAP_WORD_SMART
+	l.custom_minimum_size.x = 1
+	return l
+
+
+static func h3(t: String, c = null) -> Control:
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_top", roundi(Kit.px(10)))
+	m.add_child(Kit.heading(t, 17, (Look.GOLD if night else Kit.PAGE_HEAD) if c == null else c))
+	return m
+
+
+static func hint(t: String, size := 14.0) -> Label: return Kit.label(t, size, Look.MUT if night else Kit.PAGE_HINT, null, true)
+static func para(t: String, size := 16.0) -> Label: return Kit.label(t, size, Look.INK if night else Kit.PAGE_INK, null, true)
+static func meta(t: String) -> Label: return Kit.label(t, 14, Look.MUT if night else Color("#7a5a3a"), Look.BODY_ITALIC, true)
+static func rich(bb: String, size := 16.0) -> RichTextLabel: return Kit.rich(bb, size, Look.INK if night else Kit.PAGE_INK)
+
+
+static func pbar(f: float, c = null) -> Control:
+	var bar := Control.new()
+	bar.custom_minimum_size = Vector2(0, Kit.px(8))
+	var fill: Color = c if c != null else Color("#a0662a")
+	bar.draw.connect(func():
+		var r := Rect2(Vector2.ZERO, bar.size)
+		Look.rrect(bar, r, Kit.px(4), Look.LINE if night else Color("#cbb68a"))
+		if f > 0: Look.rrect(bar, Rect2(r.position, Vector2(r.size.x * clampf(f, 0, 1), r.size.y)), Kit.px(4), fill))
+	return bar
+
+
+## Rows of a name and a value, with a line under each.
+static func stats(rows: Array, big := false) -> Control:
+	var v := col(0)
+	for r in rows:
+		var row := Kit.hbox(12)
+		row.custom_minimum_size.y = Kit.px(36 if big else 32)
+		var k := Kit.label(r[0], 16 if big else 15, Look.MUT if night else Kit.PAGE_HINT)
+		k.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		k.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(k)
+		var val := Kit.label(r[1], 16 if big else 15, Look.INK if night else Kit.PAGE_INK, Look.BODY_BOLD)
+		val.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		val.horizontal_alignment = HORIZONTAL_ALIGNMENT_RIGHT
+		row.add_child(val)
+		var ln := Color(1, 1, 1, .07) if night else Color("#b59a68", .33)
+		row.draw.connect(func(): row.draw_line(Vector2(0, row.size.y - .5), Vector2(row.size.x, row.size.y - .5), ln, 1))
+		v.add_child(row)
+	return v
+
+
+static func gbtn(t: String, fn: Callable, small := false) -> Button:
+	var b := Kit.button(t, fn, "gbtn", 13 if small else 14)
+	b.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return b
+
+
+## A line in a list on the left page: a coloured edge, its name and a note at the right; picked, it is shaded.
+static func li(key: String, title: String, note: String, c := Color("#b59a68"), state := "", tag := "", ico := "") -> Button:
+	var on := book.gsel == key
+	var b := Button.new()
+	b.set_meta("key", "li:" + key)
+	if on: b.set_meta("first", true)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.custom_minimum_size.y = Kit.px(36 if ico == "" else 44)
+	var n := Kit.box(Color("#c9b07a55") if on else Color(0, 0, 0, 0), Color(0, 0, 0, 0), 5, 0, Vector4(13, 8, 10, 8))
+	var h := Kit.box(Color("#c9b07a55") if on else Color("#d9c69a55"), Color(0, 0, 0, 0), 5, 0, Vector4(13, 8, 10, 8))
+	for s in [n, h]:
+		s.border_width_left = roundi(Kit.px(3))
+		s.border_color = c
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	var fo := Kit.box(Color(0, 0, 0, 0), Color("#8a5a2a"), 5, 1.5)
+	b.add_theme_stylebox_override("focus", fo)
+	b.pressed.connect(func():
+		book.gsel = key
+		book.refresh())
+	var row := Kit.hbox(8)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = Kit.px(13)
+	row.offset_right = -Kit.px(10)
+	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	if ico != "":
+		var dot := Control.new()
+		dot.custom_minimum_size = Vector2.ONE * Kit.px(26)
+		dot.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		dot.draw.connect(func():
+			var cc := dot.size / 2
+			var on2 := Rules.unlocked(ico)
+			if on2: dot.draw_circle(cc, dot.size.x / 2, c)
+			else: dot.draw_arc(cc, dot.size.x / 2 - 1, 0, TAU, 24, c, 1.5, true)
+			Icons.draw(dot, ico, cc, dot.size.x * .62, Color("#17132e") if on2 else c))
+		row.add_child(dot)
+	var dim := 1.0 if state in ["", "ready", "active"] else .6 if state == "done" else .55
+	var tl := Kit.label(title, 15, (Color("#8a5a10") if state == "ready" else Kit.PAGE_INK), Look.BODY_BOLD)
+	tl.modulate.a = dim
+	tl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+	tl.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tl.clip_text = true
+	row.add_child(tl)
+	if note != "":
+		var nl := Kit.label(note, 13, Kit.PAGE_HINT)
+		nl.modulate.a = dim
+		nl.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(nl)
+	if tag != "":
+		var tg := Kit.label(tag, 11, Color.WHITE, Look.BODY_BOLD)
+		tg.add_theme_stylebox_override("normal", Kit.box(Color("#8a6a3a"), Color(0, 0, 0, 0), 9, 0, Vector4(6, 0, 6, 0)))
+		tg.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(tg)
+	b.add_child(row)
+	return b
+
+
+static func list(items: Array, two := false) -> Control:
+	if two:
+		var g := GridContainer.new()
+		g.columns = 2
+		g.add_theme_constant_override("h_separation", roundi(Kit.px(4)))
+		g.add_theme_constant_override("v_separation", roundi(Kit.px(4)))
+		for i in items:
+			i.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			g.add_child(i)
+		return g
+	var v := col(4)
+	for i in items: v.add_child(i)
+	return v
+
+
+static func page(items: Array) -> VBoxContainer:
+	var v := col(6)
+	for i in items:
+		if i != null: v.add_child(i)
+	return v
+
+
+static func save_and_refresh() -> void:
+	Rules.invalidate()
+	Save.save()
+	book.refresh()
+
+
+# ---------- Spells ----------
+const KEYS := ["Left click · 1", "Right click · 2", "Key 3", "Key 4"]
+const KEYS_PAD := ["RT", "LT", "RB", "LB"]
+
+
+static func _key(i: int) -> String:
+	if Controls.device == Controls.Device.PAD: return Controls.prompt("cast_%d" % (i + 1))
+	return T(KEYS[i])
+
+
+static func _mana_text(s: Dictionary) -> String:
+	if not s.form: return T("Choose an element and a form")
+	var mana: float = MagicData.FORM_BASE[s.form].mana * (maxf(.2, 1 + Rules.mods_for(s.el, s.form).mana) if s.el else 1.0)
+	return T("{n} mana/s").format({"n": "%.1f" % mana}) if MagicData.HELD.has(s.form) else T("{n} mana").format({"n": roundi(mana)})
+
+
+static func _spells() -> Array:
+	var cards := []
+	for i in 4:
+		var s: Dictionary = Save.d.slots[i]
+		var c: Color = Magic.color(s.el) if s.el else Look.DIM
+		var on: bool = book.slot_sel == i
+		var b := Button.new()
+		b.set_meta("key", "slot:%d" % i)
+		if on: b.set_meta("first", true)
+		b.custom_minimum_size.y = Kit.px(120)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var bg := Color("#1f1a38").lerp(c, .12)
+		var n := Kit.box(bg, Look.GOLD if on else Color("#3a3360").lerp(c, .3), 10, 2 if on else 1)
+		var h := Kit.box(bg.lightened(.05), Look.GOLD if on else Look.ARC, 10, 2 if on else 1)
+		b.add_theme_stylebox_override("normal", n)
+		b.add_theme_stylebox_override("hover", h)
+		b.add_theme_stylebox_override("pressed", h)
+		b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 10, 2))
+		b.pressed.connect(func():
+			book.slot_sel = i
+			book.refresh())
+		var inner := Kit.vbox(4)
+		inner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		inner.offset_left = Kit.px(14); inner.offset_top = Kit.px(10); inner.offset_right = -Kit.px(14); inner.offset_bottom = -Kit.px(10)
+		inner.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var k := Kit.kbd(_key(i))
+		k.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+		inner.add_child(k)
+		var row := Kit.hbox(10)
+		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
+		row.add_child(_glyph(s.el, c, true))
+		var x := Kit.label("×", 13, Look.MUT)
+		x.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+		row.add_child(x)
+		row.add_child(_glyph(s.form, c, false))
+		var tv := Kit.vbox(0)
+		tv.alignment = BoxContainer.ALIGNMENT_CENTER
+		tv.add_child(Kit.label(Magic.spell_name(s.el, s.form) if s.el and s.form else T("Empty"), 20, Look.INK, Look.TITLE))
+		var inf = Rules.slot_infusion(i)
+		var sub := _mana_text(s) + (" · " + T("infused with {el}").format({"el": T(Magic.def(inf.inf).name)}) if inf else "")
+		tv.add_child(Kit.label(sub, 13, Look.MUT))
+		row.add_child(tv)
+		for q in row.get_children(): q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		inner.add_child(row)
+		b.add_child(inner)
+		cards.append(b)
+	var left := page([h2(T("Spells")), hint(T("You carry four spells. Each is an element shaped by a form. Pick one to change it.")), list(cards)])
+	return [left, _slot_page(book.slot_sel)]
+
+
+## An element or form in a ring: filled for the element, outlined for the form; "?" when empty.
+static func _glyph(id, c: Color, filled: bool, s := 38.0) -> Control:
+	var g := Control.new()
+	g.custom_minimum_size = Vector2.ONE * Kit.px(s)
+	g.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.draw.connect(func():
+		var cc := g.size / 2
+		var r := g.size.x / 2
+		if id == null or id == "":
+			g.draw_arc(cc, r - 1, 0, TAU, 32, Look.DIM, 1.5, true)
+			Ink.draw(g, Look.TITLE, Kit.fs(s * .45), "?", cc, Look.DIM)
+			return
+		if filled:
+			g.draw_circle(cc, r, c)
+			Icons.draw(g, id, cc, r * 1.25, Color("#17132e"))
+		else:
+			g.draw_circle(cc, r, Color("#17132e"))
+			g.draw_arc(cc, r - 1, 0, TAU, 32, c, 2, true)
+			Icons.draw(g, id, cc, r * 1.25, c))
+	return g
+
+
+static func _held_tick(form: String, cdr: float) -> float:
+	if form == "orbit": return .4
+	if form == "aura": return .5 * (.7 if Rules.mile("aura", "Fast pulse") else 1.0) / (1 + cdr)
+	return (.2 if form == "beam" else .15) / (1 + cdr)
+
+
+static func _slot_page(i: int) -> Control:
+	var s: Dictionary = Save.d.slots[i]
+	var c: Color = Magic.color(s.el) if s.el else Look.ARC
+	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD), h2(Magic.spell_name(s.el, s.form) if s.el and s.form else T("Empty spell"), c)])
+	v.add_child(h3(T("Element")))
+	v.add_child(_pick_row(i, MagicData.ELS.filter(func(e): return Rules.unlocked(e)), "el", s.el))
+	v.add_child(h3(T("Form")))
+	v.add_child(_pick_row(i, MagicData.FORM_IDS.filter(func(f): return Rules.unlocked(f)), "form", s.form))
+	if s.el:
+		v.add_child(h3(T("Infusion")))
+		v.add_child(_infusion(i))
+	if s.el and s.form:
+		var m := Rules.mods_for(s.el, s.form)
+		var held := MagicData.HELD.has(s.form)
+		var base: Dictionary = MagicData.FORM_BASE[s.form]
+		var sig = MagicData.BALL_SIG.get(s.el) if s.form == "ball" else MagicData.LANCE_SIG.get(s.el) if s.form == "lance" else null
+		v.add_child(h3(T("What it does")))
+		var ed: String = T(MagicData.ELEMENTS[s.el].desc)
+		v.add_child(para(T(MagicData.FORMS[s.form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[s.el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
+		if sig:
+			var sp := PanelContainer.new()
+			var st := Kit.box(Color(c, .1), Color(0, 0, 0, 0), 4, 0, Vector4(12, 6, 12, 6))
+			st.border_width_left = roundi(Kit.px(3))
+			st.border_color = c
+			sp.add_theme_stylebox_override("panel", st)
+			sp.add_child(rich("[color=#%s][b]%s:[/b][/color] %s" % [c.to_html(false), Magic.spell_name(s.el, s.form), T(sig.desc)], 15))
+			v.add_child(sp)
+		var dmg: float = base.dmg * (sig.dmg if sig else 1.0) * (1 + m.dmg) * (1.3 if s.el == "earth" else 1.0) / (_held_tick(s.form, m.cdr) if held else 1.0)
+		var rows := [[T("Damage per second") if held else T("Damage per hit"), str(roundi(dmg))],
+			[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
+		if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(s.el, s.form)])
+		rows.append([T("Critical chance"), "%d%%" % roundi(m.crit * 100)])
+		v.add_child(stats(rows))
+	if s.el or s.form:
+		v.add_child(Kit.gap(6))
+		v.add_child(gbtn(T("Clear this spell"), func():
+			Save.d.slots[i] = {"el": null, "form": null, "inf": null, "carry": []}
+			save_and_refresh(), true))
+	return v
+
+
+static func _pick_row(i: int, ids: Array, kind: String, cur) -> Control:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+	f.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+	var first := true
+	for id in ids:
+		var c := Magic.color(id)
+		var on: bool = cur == id
+		var b := Button.new()
+		b.set_meta("key", "pick:%s:%s" % [kind, id])
+		if on and kind == "el": b.set_meta("first", true)
+		b.custom_minimum_size = Vector2(Kit.px(80), Kit.px(72))
+		b.tooltip_text = T(Magic.def(id).name)
+		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+		var n := Kit.box(Color(c, .15) if on else Color("#1f1a38"), c if on else Color("#3a3360"), 8, 1)
+		var h := Kit.box(Color(c, .2), c, 8, 1)
+		b.add_theme_stylebox_override("normal", n)
+		b.add_theme_stylebox_override("hover", h)
+		b.add_theme_stylebox_override("pressed", h)
+		b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 8, 2))
+		var v := Kit.vbox(2)
+		v.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+		v.alignment = BoxContainer.ALIGNMENT_CENTER
+		v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var g := _glyph(id, c, on, 30)
+		g.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+		v.add_child(g)
+		var l := Kit.label(T(Magic.def(id).name), 12, Look.INK)
+		l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		l.mouse_filter = Control.MOUSE_FILTER_IGNORE
+		v.add_child(l)
+		b.add_child(v)
+		b.pressed.connect(func():
+			var s: Dictionary = Save.d.slots[i]
+			s[kind] = id
+			save_and_refresh())
+		f.add_child(b)
+	return f
+
+
+const TIER_TEXT := ["", "sometimes (30%) applies its status, with half its damage over time", "always applies its status, with half its damage over time", "always applies its status, at full strength"]
+
+
+static func _chip(t: String, on: bool, c: Color, fn: Callable, disabled := false, tip := "") -> Button:
+	var b := Button.new()
+	b.text = t
+	b.tooltip_text = tip
+	b.disabled = disabled
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var n := Kit.box(c if on else Color("#1f1a38"), c if on else Color("#3a3360"), 14, 1, Vector4(11, 4, 11, 4))
+	var h := Kit.box(c.lightened(.1) if on else Color("#272048"), c, 14, 1, Vector4(11, 4, 11, 4))
+	b.add_theme_stylebox_override("normal", n)
+	b.add_theme_stylebox_override("hover", h)
+	b.add_theme_stylebox_override("pressed", h)
+	b.add_theme_stylebox_override("disabled", Kit.box(Color("#1f1a38", .5), Color("#3a3360", .5), 14, 1, Vector4(11, 4, 11, 4)))
+	b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 14, 2))
+	b.add_theme_font_size_override("font_size", Kit.fs(13))
+	b.add_theme_font_override("font", Look.BODY_BOLD if on else Look.BODY)
+	for k in ["font_color", "font_hover_color", "font_pressed_color", "font_focus_color"]: b.add_theme_color_override(k, Color("#17132e") if on else Look.INK)
+	b.pressed.connect(fn)
+	return b
+
+
+static func _infusion(i: int) -> Control:
+	var s: Dictionary = Save.d.slots[i]
+	var L := Rules.level_of(s.el)
+	if L < Rules.INFUSE_AT:
+		return hint(T("Infusion opens at {el} mastery {n} (now {L}).").format({"el": T(Magic.def(s.el).name), "n": Rules.INFUSE_AT, "L": L}))
+	var opts := MagicData.ELS.filter(func(e): return e != s.el and Rules.unlocked(e))
+	var inf = s.get("inf") if opts.has(s.get("inf")) else null
+	var v := col(6)
+	var chips := HFlowContainer.new()
+	chips.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+	chips.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+	chips.add_child(_chip(T("None"), inf == null, Look.ARC, func():
+		s.inf = null
+		s.carry = []
+		save_and_refresh()))
+	for e in opts:
+		chips.add_child(_chip(T(Magic.def(e).name), inf == e, Magic.color(e), func():
+			s.inf = e
+			s.carry = []
+			save_and_refresh()))
+	v.add_child(chips)
+	if inf:
+		var mx := Rules.carry_max(inf)
+		var active := []
+		for m in Magic.def(inf).miles:
+			for o in Magic.mile_opts(m):
+				if Rules.mile(inf, o[0]): active.append(o)
+		var chosen: Array = s.get("carry", []).filter(func(n): return active.any(func(o): return o[0] == n))
+		var nm := T(Magic.def(inf).name)
+		v.add_child(hint(T("{el} {tier}. Carries {n} of {max} milestones (one per 10 {el} mastery).").format({"el": nm, "tier": T(TIER_TEXT[Rules.inf_tier(inf)]), "n": chosen.size(), "max": mx})))
+		if active:
+			var cc := HFlowContainer.new()
+			cc.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+			cc.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+			for o in active:
+				var on: bool = chosen.has(o[0])
+				cc.add_child(_chip(T(o[0]), on, Magic.color(inf), func():
+					var cur: Array = s.get("carry", []).duplicate()
+					if cur.has(o[0]): cur.erase(o[0])
+					else: cur.append(o[0])
+					s.carry = cur
+					save_and_refresh(), not on and chosen.size() >= mx, T(o[1])))
+			v.add_child(cc)
+		else:
+			v.add_child(hint(T("No {el} milestones unlocked to carry yet.").format({"el": nm})))
+		var cmb = Magic.combo_for(s.el, inf)
+		if Rules.self_combo(s.el, inf) and cmb:
+			v.add_child(Kit.label(T("Both at 20: this spell sets off {combo} on its own.").format({"combo": T(cmb.name)}), 14, Look.GOLD, null, true))
+	return v
+
+
+## Elements or forms: the circle on the left, the picked one opened up on the right.
+static func _circle(kind: String) -> Array:
+	var is_el := kind == "el"
+	if book.rune == "" or not _known(book.rune) or Magic.is_el(book.rune) != is_el:
+		book.rune = (Save.d.slots[0].el if is_el else Save.d.slots[0].form) if (Save.d.slots[0].el if is_el else Save.d.slots[0].form) else ("fire" if is_el else "ball")
+		if is_el and not Rules.unlocked(book.rune): book.rune = RuneCircle.first_element()
+	var rc := RuneCircle.new(kind, true)
+	rc.selected = book.rune
+	rc.custom_minimum_size = Vector2(0, Kit.px(480))
+	rc.set_meta("key", "circle")
+	rc.set_meta("first", true)
+	rc.picked.connect(func(e):
+		book.rune = e
+		book.refresh())
+	var left := page([h2(T("Elements") if is_el else T("Forms")),
+		hint(T("Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.") if is_el
+			else T("The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.")), rc])
+	if not is_el:
+		var solo := Kit.hbox(10)
+		var sb := Button.new()
+		sb.custom_minimum_size = Vector2.ONE * Kit.px(52)
+		sb.flat = true
+		sb.set_meta("key", "rune:shield")
+		var sh_on := book.rune == "shield"
+		sb.draw.connect(func():
+			var cc := sb.size / 2
+			sb.draw_circle(cc, Kit.px(22), Color("#1a0f2c"))
+			sb.draw_arc(cc, Kit.px(22), 0, TAU, 32, Color.WHITE if sh_on else Magic.color("shield") if Rules.unlocked("shield") else Color("#0b0614"), 2, true)
+			if _known("shield"): Icons.draw(sb, "shield", cc, Kit.px(30), Magic.color("shield") if Rules.unlocked("shield") else Color("#3e2b5c"))
+			else: Ink.draw(sb, Look.TITLE, Kit.fs(20), "?", cc, Color("#8a7bb0")))
+		sb.pressed.connect(func():
+			if _known("shield"):
+				book.rune = "shield"
+				book.refresh())
+		solo.add_child(sb)
+		var t := hint(T("The shield is a form of its own: nothing blends from it yet."))
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		solo.add_child(t)
+		left.add_child(solo)
+	var right := _detail(book.rune)
+	if is_el:
+		var cs := MagicData.COMBOS.filter(func(c): return c.a == book.rune or c.b == book.rune)
+		if cs:
+			right.add_child(h3(T("Combos with {el}").format({"el": T(Magic.def(book.rune).name)})))
+			for c in cs:
+				var names := "%s + %s" % [T(MagicData.ELEMENTS[c.a].name), T(MagicData.ELEMENTS[c.b].name)]
+				if Save.d.found.get(c.id):
+					right.add_child(rich("[color=%s][b]%s[/b][/color] · %s\n[color=#a29dc8]%s[/color]" % [c.c, T(c.name), names, T(c.desc)], 14))
+				else:
+					right.add_child(rich("[color=#a29dc8][b]%s[/b] · %s[/color]" % [T("Undiscovered"), names], 14))
+	return [left, right]
+
+
+static func _known(e: String) -> bool: return Rules.unlocked(e) or Rules.visible(e) or Save.d.xp.get(e, 0) > 0
+
+
+## One element or form opened up: what it is, its mastery, and its ladder of milestones and choices.
+static func _detail(id: String) -> VBoxContainer:
+	var d := Magic.def(id)
+	var c := Magic.color(id)
+	var open := Rules.unlocked(id)
+	var L := Rules.level_of(id)
+	var parents := ", ".join(d.get("parents", []).map(func(p): return T(Magic.def(p).name))).replace(", ", " + ")
+	var type := ""
+	if Magic.is_el(id): type = T("Derived element: {p}").format({"p": parents}) if d.kind == "derived" else T("Base element")
+	else: type = T("Starting form") if d.kind == "start" else T("Derived form: {p}").format({"p": parents}) if d.kind == "derived" else T("Base form")
+	var v := page([Kit.label(type.to_upper(), 12, Look.MUT, Look.BODY_BOLD), Kit.heading(T(d.name), 22, c)])
+	if Magic.is_el(id) and MagicData.ELEMENTS[id].get("tag"): v.add_child(Kit.label(T(MagicData.ELEMENTS[id].tag), 17, c.lerp(Color.WHITE, .25), Look.BODY_ITALIC))
+	v.add_child(para(T(d.desc) + (" " + T("Leaves {status}.").format({"status": T(MagicData.ELEMENTS[id].status)}) if Magic.is_el(id) else ""), 15))
+	var pct := roundi(Rules.progress_of(id) * 100)
+	var line := "[b]%s[/b] [color=#a29dc8]· %s[/color]" % [T("Mastery {n}").format({"n": L}) if open else T("Locked"), T("{p}% to {n}").format({"p": pct, "n": mini(L + 1, Magic.deep_max(id))})]
+	if Rules.pending(id): line += " · [color=#ffd76a][b]%s[/b][/color]" % T("{n} to choose").format({"n": Rules.pending(id)})
+	v.add_child(rich(line, 17))
+	# the bar to deep mastery, with a mark where base mastery ends
+	var bar := Control.new()
+	bar.custom_minimum_size.y = Kit.px(6)
+	var top := Rules.xp_for_level(id, Magic.deep_max(id))
+	bar.draw.connect(func():
+		var r := Rect2(Vector2.ZERO, bar.size)
+		Look.rrect(bar, r, Kit.px(3), Look.LINE)
+		Look.rrect(bar, Rect2(r.position, Vector2(r.size.x * clampf(Save.d.xp[id] / top, 0, 1), r.size.y)), Kit.px(3), c)
+		var bx := r.size.x * Rules.xp_for_level(id, Magic.base_max(id)) / top
+		bar.draw_line(Vector2(bx, -Kit.px(3)), Vector2(bx, r.size.y + Kit.px(3)), Look.MUT, 1.5))
+	v.add_child(bar)
+	var teaches := ""
+	if MagicData.NEIGH[id].size(): teaches = " " + T("Using it also teaches {list}.").format({"list": ", ".join(MagicData.NEIGH[id].map(func(n): return T(Magic.def(n).name)))})
+	v.add_child(hint((T("Base mastery ends at {b}; levels {b1} to {d} are deep mastery and open what you skipped.").format({"b": Magic.base_max(id), "b1": Magic.base_max(id) + 1, "d": Magic.deep_max(id)}) if open else _lock_reason(id)) + teaches))
+	if open:
+		var fr := PanelContainer.new()
+		var st := Kit.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 0, 0, Vector4(10, 2, 4, 2))
+		st.border_width_left = roundi(Kit.px(2))
+		st.border_color = c
+		fr.add_theme_stylebox_override("panel", st)
+		fr.add_child(hint(T("You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap.")))
+		v.add_child(fr)
+	v.add_child(_ladder(id))
+	return v
+
+
+static func _lock_reason(id: String) -> String:
+	var d := Magic.def(id)
+	if d.kind == "derived":
+		var parts: Array = d.parents.map(func(p): return T("{p} reaches {n} (now {L})").format({"p": T(Magic.def(p).name), "n": MagicData.DERIVED_NEED, "L": Rules.level_of(p)}))
+		return T("Opens when {parts}, and your own understanding of it reaches 3 (now {L}). Facing it teaches only the first 2 levels; after that it grows a little whenever you use its parents.").format({"parts": T(" and ").join(parts), "L": Rules.level_of(id)})
+	if Magic.is_el(id): return T("Not learned yet. Be hit by it or dodge it to begin understanding it, or ask a teacher.")
+	return T("Opens at understanding {n} (now {L}). Use the forms next to it, face it in battle, or ask Old Maren.").format({"n": MagicData.FORM_FIRST, "L": Rules.level_of(id)})
+
+
+## The ladder: every level up to what you can see, its two choices or its milestone.
+static func _ladder(id: String) -> Control:
+	var d := Magic.def(id)
+	var c := Magic.color(id)
+	var v := col(6)
+	var far := mini(Magic.base_max(id), floori(Rules.seen_up_to(id)))
+	var wave := 0
+	for lv in range(1, far + 1):
+		var m = null
+		for x in d.miles:
+			if int(x[0]) == lv: m = x
+		var row := Kit.hbox(6)
+		var num := LevelBadge.new()
+		num.level = lv
+		num.mile = m != null
+		num.c = c
+		num.custom_minimum_size = Vector2(Kit.px(26), 0)
+		row.add_child(num)
+		if m != null:
+			var opts := Magic.mile_opts(m)
+			for i in opts.size():
+				var st := Rules.mile_state(id, lv, i)
+				row.add_child(_opt("m", id, lv, i, "[b]%s[/b] %s" % [T(opts[i][0]), T(opts[i][1])], st, T("Unlocked") if opts.size() == 1 else T("Chosen"), wave))
+			if opts.size() == 2 and Rules.pending(id) > 0 and Rules.mile_state(id, lv, 0) == "avail": wave += 1
+			v.add_child(row)
+			if opts.size() == 2 and Rules.merged(id, lv) and m.size() == 6:
+				var mg := PanelContainer.new()
+				mg.add_theme_stylebox_override("panel", Kit.box(Color(c, .12), Color(c, .5), 6, 1, Vector4(10, 5, 10, 5)))
+				mg.add_child(Kit.label(T("Merged: {t}").format({"t": T(m[5])}), 13, c.lerp(Color.WHITE, .4), null, true))
+				v.add_child(mg)
+			continue
+		var os := Magic.options(id, lv)
+		for i in os.size():
+			row.add_child(_opt("o", id, lv, i, os[i].label, Rules.opt_state(id, lv, i), "", wave))
+		if Rules.opt_state(id, lv, 0) == "avail": wave += 1
+		v.add_child(row)
+	if far < Magic.base_max(id):
+		v.add_child(hint(T("Levels beyond {far} are hidden until you understand {name} better. You see {n} levels ahead.").format({"far": far, "name": T(d.name), "n": roundi(Rules.sight())})))
+	return v
+
+
+static func _opt(kind: String, id: String, L: int, i: int, label: String, st: String, sub: String, wave: int) -> Control:
+	var tip := ""
+	match st:
+		"later": tip = T("Also opens at level {n}").format({"n": L + MagicData.DEEP})
+		"deep": tip = T("Opened by deep mastery")
+		"avail": tip = T("Choose")
+		"locked": tip = T("Opens at level {n}").format({"n": L})
+		_: tip = sub
+	var w := OptCard.new()
+	w.state = st
+	w.wave = wave
+	w.id = id
+	w.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	w.custom_minimum_size.y = Kit.px(46)
+	var on := st == "pick" or st == "deep"
+	var gold := st == "avail"
+	var bg := Color("#2a2350") if on else Color("#17132a")
+	var edge := Look.ARC if on else Look.GOLD if gold else Color("#3a3360")
+	w.add_theme_stylebox_override("panel", Kit.box(bg, edge, 6, 1, Vector4(8, 5, 8, 5)))
+	var v := Kit.vbox(0)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var r := Kit.rich(label, 13, Look.INK if st != "locked" else Look.DIM)
+	v.add_child(r)
+	var sl := Kit.label(tip, 11, Look.GOLD if gold else Look.MUT if st != "pick" else Look.ARC)
+	sl.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.add_child(sl)
+	w.add_child(v)
+	var b := _overlay("opt:%s:%d:%d" % [id, L, i], st == "locked" or st == "deep", 6)
+	w.add_child(b)
+	b.pressed.connect(func():
+		Save.d.picks["%s:%d" % [id, L] if kind == "o" else "%s:m%d" % [id, L]] = i
+		save_and_refresh())
+	return w
+
+
+## Arcane insight across both pages: what it gives now on the left, what comes next and the landmarks on the right.
+static func _insight() -> Array:
+	var L := Rules.insight_level()
+	var total := Rules.total_mastery()
+	var into := total % Rules.INSIGHT_STEP
+	var pct := func(k): return "+%d%%" % roundi(Rules.insight_bonus(k) * 100)
+	var next := []
+	for i in range(1, 5): next.append([T("Insight {n}").format({"n": L + i}), T(Rules.insight_reward(L + i).label)])
+	var left := page([h2(T("Arcane insight {n}").format({"n": L})),
+		hint(T("Your understanding of magic in general grows with everything you master. Every {n} levels of mastery, across all your elements and forms, is one level of insight.").format({"n": Rules.INSIGHT_STEP})),
+		pbar(float(into) / Rules.INSIGHT_STEP, Look.GOLD),
+		hint(T("Total mastery {t} · {n} more for insight {L}").format({"t": total, "n": Rules.INSIGHT_STEP - into, "L": L + 1})),
+		h3(T("What insight gives you now")),
+		stats([[T("Damage with all magic"), pct.call("dmg")], [T("Mana regeneration"), pct.call("manaRegen")], [T("Cooldown recovery"), pct.call("cdr")], [T("Levels you see ahead in every tree"), str(roundi(Rules.sight()))]]),
+		h3(T("Coming next")), stats(next)])
+	var right := page([h2(T("Landmarks")), hint(T("Rewards for breadth: reach them by learning widely, not deeply."))])
+	for l in Rules.LANDMARKS:
+		var got: bool = Rules.landmark(l.id)
+		right.add_child(rich("[color=%s][b]%s[/b][/color]%s\n%s\n[color=#a29dc8][font_size=%d]%s[/font_size][/color]" % ["#ffd76a" if got else "#a29dc8", T(l.name), (" · " + T("reached")) if got else "", T(l.desc), Kit.fs(12), T(l.req)], 14))
+	return [left, right]
+
+
+# ---------- Self ----------
+static func _sprite() -> String: return Book.Ribbon._sprite()
+
+
+static func _pct(v: float) -> String: return "%s%d%%" % ["+" if v >= 0 else "", roundi(v * 100)]
+
+
+static func _profile() -> Array:
+	var race: Dictionary = RaceData.RACES[Save.d.get("race", "human")]
+	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), "#7d5cc0"))
+	var top := Kit.hbox(18)
+	var por := Control.new()
+	por.custom_minimum_size = Vector2.ONE * Kit.px(132)
+	por.draw.connect(func():
+		var cc := por.size / 2
+		var r := por.size.x / 2
+		por.draw_circle(cc, r, Color("#e6d6ae"))
+		for i in 10: por.draw_circle(cc, r * (1 - i / 10.0), Color(robe.lerp(Color("#f6edd7"), .7), .1))
+		por.draw_arc(cc, r - 1, 0, TAU, 48, Color("#b59a68"), 2, true))
+	var img := Kit.person(_sprite(), 150)
+	img.position = (Vector2.ONE * Kit.px(132) - Vector2.ONE * Kit.px(150)) / 2
+	por.add_child(img)
+	top.add_child(por)
+	var id := Kit.vbox(4)
+	id.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	id.alignment = BoxContainer.ALIGNMENT_CENTER
+	id.add_child(Menus.name_field(Kit.PAGE_HEAD, Kit.PAGE_LINE, func(): Save.save(), func(): Save.save()))
+	id.add_child(meta(T("Level {lvl} {race} mage · first element {el}").format({"lvl": Save.d.lvl, "race": T(race.name).to_lower(), "el": T(Magic.def(RuneCircle.first_element()).name)})))
+	id.add_child(Kit.rich("[b][color=#5a2e1a]%s.[/color][/b] %s" % [T(race.trait), T(race.desc)], 13, Kit.PAGE_HINT))
+	top.add_child(id)
+	var left := page([top, h3(T("Elements")), _glyphs(MagicData.ELS), h3(T("Forms")), _glyphs(MagicData.FORM_IDS), h3(T("Journey")),
+		stats([[T("Seals"), T("{n} of {m}").format({"n": Save.d.seals.size(), "m": WorldData.SEALS.size()})], [T("Arcane insight"), str(Rules.insight_level())],
+			[T("Creatures defeated"), str(Save.d.kills)], [T("Time played"), Kit.hm(Save.d.get("played", 0))]])])
+	var mx := Rules.max_mana()
+	var cs := Rules.char_stat
+	var rf := Rules.race_fx
+	var cdr: float = Rules.insight_bonus("cdr") + (.1 if Rules.landmark("shape") else 0.0) + cs.call("cdr")
+	var rows := [
+		[T("Health"), str(Rules.max_hp()), true], [T("Health regeneration"), T("{n} per second").format({"n": "%.1f" % (.6 + cs.call("hpRegen"))}), true],
+		[T("Mana"), str(roundi(mx)), true], [T("Mana regeneration"), T("{n} per second").format({"n": "%.1f" % ((3 + mx * .04) * (1 + cs.call("manaRegen") + Rules.insight_bonus("manaRegen")))}), true],
+		[T("Damage"), _pct(cs.call("dmg") + .03 * (Save.d.lvl - 1) + Rules.insight_bonus("dmg")), true], [T("Critical chance"), T("5% (wind spells 20%)"), true],
+		[T("Cooldown recovery"), _pct(cdr), true], [T("Mana cost"), _pct(-cs.call("manaCost")), cs.call("manaCost") != 0],
+		[T("Movement speed"), _pct(cs.call("move") + (.1 if Save.d.seals.has("gales") else 0.0)), true],
+		[T("Dash cooldown"), "%.2f s" % (1.2 * (1 - cs.call("dashCd")) * (1 + rf.call("dashCd"))), true],
+		[T("Chance to avoid a hit"), "%d%%" % roundi(cs.call("dodge") * 100), cs.call("dodge") > 0],
+		[T("Damage taken"), _pct(-(cs.call("armor") + (.1 if Save.d.seals.has("stone") else 0.0))), true],
+		[T("Damage paid from mana"), "%d%%" % roundi(cs.call("manaShield") * 100), cs.call("manaShield") > 0],
+		[T("Mastery gained"), _pct(cs.call("learn")), cs.call("learn") > 0], [T("Experience gained"), _pct(cs.call("xp") + rf.call("charXp")), cs.call("xp") + rf.call("charXp") != 0],
+		[T("Learning magic not yet opened"), _pct(rf.call("learnNew")), rf.call("learnNew") != 0], [T("Mastery past base mastery"), _pct(rf.call("deep")), rf.call("deep") != 0],
+		[T("Learned from dodging"), _pct(cs.call("dodgeLearn") + rf.call("dodgeLearn")), cs.call("dodgeLearn") + rf.call("dodgeLearn") != 0],
+		[T("Learned from being hit"), _pct(rf.call("hitLearn")), rf.call("hitLearn") != 0],
+	]
+	var right := page([h2(T("At a glance")), hint(T("Everything here comes from your level, your race, your character tree, arcane insight and seals.")), stats(rows.filter(func(r): return r[2]).map(func(r): return [r[0], r[1]]), true)])
+	return [left, right]
+
+
+static func _glyphs(ids: Array) -> Control:
+	var f := HFlowContainer.new()
+	f.add_theme_constant_override("h_separation", roundi(Kit.px(4)))
+	f.add_theme_constant_override("v_separation", roundi(Kit.px(4)))
+	for id in ids:
+		var g := Control.new()
+		g.custom_minimum_size = Vector2.ONE * Kit.px(34)
+		var on := Rules.unlocked(id)
+		var known := _known(id)
+		g.tooltip_text = T(Magic.def(id).name) if on else (T("{name} · not learned yet").format({"name": T(Magic.def(id).name)}) if known else T("Unknown"))
+		g.draw.connect(func():
+			var cc := g.size / 2
+			var c := Magic.color(id)
+			if on:
+				for i in 4: g.draw_circle(cc, g.size.x / 2 + Kit.px(2) * (4 - i), Color(c, .08))
+			g.draw_circle(cc, g.size.x / 2, Color("#1a0f2c"))
+			g.draw_arc(cc, g.size.x / 2 - 1, 0, TAU, 32, c if on else Color("#0b0614"), 2, true)
+			if known: Icons.draw(g, id, cc, Kit.px(23), Color(c, 1.0 if on else .35))
+			else: Ink.draw(g, Look.TITLE, Kit.fs(16), "?", cc, Color("#8a7bb0")))
+		f.add_child(g)
+	return f
+
+
+## The character tree across both pages: three branches on the left, two on the right.
+static func _tree() -> Array:
+	var pts := Rules.points_free()
+	var f := minf(1, float(Save.d.cxp) / Rules.char_need(Save.d.lvl))
+	var left := page([h2(T("Level {n}").format({"n": Save.d.lvl})), pbar(f, Color("#c9902a")),
+		hint(T("{c} / {n} experience, from defeating enemies and from quests.").format({"c": Save.d.cxp, "n": Rules.char_need(Save.d.lvl)}), 13), _branches([0, 1, 2])])
+	var head := Kit.hbox(14)
+	head.add_child(Kit.rich("[font_size=%d][color=#ffd76a]%d[/color] %s[/font_size]" % [Kit.fs(26), pts, T("point to spend") if pts == 1 else T("points to spend")], 26, Look.GOLD))
+	head.get_child(0).add_theme_font_override("normal_font", Look.TITLE)
+	head.get_child(0).size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	var rs := gbtn(T("Take all points back"), func():
+		Save.d.nodes = []
+		save_and_refresh(), true)
+	rs.disabled = Save.d.nodes.is_empty()
+	rs.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	head.add_child(rs)
+	var right := page([head, hint(T("This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free."), 13), _branches([3, 4])])
+	return [left, right]
+
+
+static func _branches(bs: Array) -> Control:
+	var g := HBoxContainer.new()
+	g.add_theme_constant_override("separation", roundi(Kit.px(10)))
+	for b in bs:
+		var c := col(14)
+		c.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		var t := Kit.heading(T(WorldData.BRANCHES[b]), 16, Look.BRASS)
+		t.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+		c.add_child(t)
+		var nodes := WorldData.CHAR_NODES.filter(func(n): return n.branch == b)
+		nodes.sort_custom(func(x, y): return x.tier < y.tier)
+		for n in nodes: c.add_child(_node(n))
+		g.add_child(c)
+	var m := MarginContainer.new()
+	m.add_theme_constant_override("margin_top", roundi(Kit.px(14)))
+	m.add_child(g)
+	return m
+
+
+static func _node(n: Dictionary) -> Control:
+	var have: bool = Save.d.nodes.has(n.id)
+	var prev = null
+	for x in WorldData.CHAR_NODES:
+		if x.branch == n.branch and x.tier == n.tier - 1: prev = x
+	var can: bool = not have and Rules.points_free() > 0 and (prev == null or Save.d.nodes.has(prev.id))
+	var key: bool = n.get("keystone", false)
+	var w := TreeNode.new()
+	w.linked = prev != null
+	w.prev_have = prev != null and Save.d.nodes.has(prev.id)
+	var bg := Color("#2e2560") if have else Color("#1f1a38")
+	var edge := (Look.GOLD if have else Look.BRASS) if key else Look.ARC if have else Look.GOLD if can else Color("#3a3360")
+	w.add_theme_stylebox_override("panel", Kit.box(bg, edge, 10, 2 if key else 1, Vector4(8, 8, 8, 8)))
+	w.custom_minimum_size.y = Kit.px(84)
+	var v := Kit.vbox(2)
+	v.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	v.modulate.a = 1.0 if have or can else .45
+	if key: v.add_child(Kit.label(T("Keystone").to_upper(), 10, Look.GOLD, Look.BODY_BOLD))
+	v.add_child(Kit.label(T(n.name), 14, Look.INK, Look.BODY_BOLD))
+	v.add_child(Kit.label(T(n.desc), 12, Look.MUT, null, true))
+	var small := T("Taken · click to give back") if have else T("Take") if can else (T("Needs {name}").format({"name": T(prev.name)}) if prev != null and not Save.d.nodes.has(prev.id) else T("No points left"))
+	v.add_child(Kit.label(small, 12, Look.ARC if have else Look.GOLD, null, true))
+	for q in v.get_children(): q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	w.add_child(v)
+	var b := _overlay("node:" + n.id, not (have or can), 10)
+	w.add_child(b)
+	b.pressed.connect(func():
+		if have:
+			# giving back a node also gives back the nodes after it in that branch
+			Save.d.nodes = Save.d.nodes.filter(func(id):
+				for o in WorldData.CHAR_NODES:
+					if o.id == id: return not (o.branch == n.branch and o.tier >= n.tier)
+				return true)
+		elif Rules.points_free() > 0: Save.d.nodes.append(n.id)
+		save_and_refresh())
+	return w
+
+
+## A see-through button over a card: the card shows, the button takes clicks, hover and focus.
+static func _overlay(key: String, disabled: bool, radius: float) -> Button:
+	var b := Button.new()
+	b.set_meta("key", key)
+	b.disabled = disabled
+	b.mouse_default_cursor_shape = Control.CURSOR_ARROW if disabled else Control.CURSOR_POINTING_HAND
+	var none := StyleBoxEmpty.new()
+	for k in ["normal", "pressed", "disabled"]: b.add_theme_stylebox_override(k, none)
+	var hv := Kit.box(Color(1, 1, 1, .05), Color(0, 0, 0, 0), radius, 0)
+	var f := Kit.box(Color(0, 0, 0, 0), Look.GOLD, radius, 2)
+	for st in [hv, f]: st.set_expand_margin_all(Kit.px(8))
+	b.add_theme_stylebox_override("hover", hv)
+	b.add_theme_stylebox_override("focus", f)
+	return b
+
+
+static func _mirror() -> Array:
+	var robe: String = Save.d.get("robe", "purple")
+	var lea: String = Save.d.get("leather", "robe")
+	var mirror := Control.new()
+	mirror.custom_minimum_size.y = Kit.px(210)
+	mirror.draw.connect(func():
+		var cc := mirror.size / 2
+		var R := Kit.px(170)
+		for i in 12: mirror.draw_circle(cc, R * (1 - i / 12.0), Color("#d9c69a", .12)))
+	var img := MirrorMage.new()
+	img.custom_minimum_size = Vector2.ONE * Kit.px(200)
+	img.set_anchors_and_offsets_preset(Control.PRESET_CENTER)
+	img.position = Vector2(-Kit.px(100), -Kit.px(100))
+	mirror.add_child(img)
+	mirror.resized.connect(func(): img.position = mirror.size / 2 - img.custom_minimum_size / 2)
+	var robes := HFlowContainer.new()
+	robes.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
+	robes.add_theme_constant_override("v_separation", roundi(Kit.px(12)))
+	var first := true
+	for k in Rules.ROBES:
+		var sw := _swatch(Color(Rules.ROBES[k]), robe == k, T(k.capitalize()), func():
+			Save.d.robe = k
+			if book.world and book.world.player: book.world.player.refresh_look()
+			save_and_refresh())
+		sw.set_meta("key", "robe:" + k)
+		if robe == k: sw.set_meta("first", true)
+		robes.add_child(sw)
+	var left := page([h2(T("Mirror")), hint(T("How you look out in the world.")), mirror, h3(T("Robe")), robes, hint(T("Your staff's gem shines with the element you last cast."))])
+	var leathers := HFlowContainer.new()
+	leathers.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
+	leathers.add_theme_constant_override("v_separation", roundi(Kit.px(12)))
+	var m := _swatch(Color(Rules.ROBES[robe]), lea == "robe", T("Match my robe"), func():
+		Save.d.leather = "robe"
+		save_and_refresh(), true)
+	m.set_meta("key", "leather:robe")
+	leathers.add_child(m)
+	for k in Rules.ROBES:
+		var sw := _swatch(Color(Rules.ROBES[k]), lea == k, T(k.capitalize()), func():
+			Save.d.leather = k
+			save_and_refresh())
+		sw.set_meta("key", "leather:" + k)
+		leathers.add_child(sw)
+	var mini := PanelContainer.new()
+	var cov := Book.Cover.new()
+	mini.add_theme_stylebox_override("panel", Kit.box(Color(0, 0, 0, 0), Color(0, 0, 0, 0), 10, 0, Vector4(16, 16, 16, 16)))
+	var bgc := Control.new()
+	bgc.show_behind_parent = true
+	bgc.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	var tex := Book.leather_tex(book.leather())
+	bgc.draw.connect(func():
+		bgc.draw_texture_rect(tex, Rect2(Vector2.ZERO, bgc.size), false)
+		Look.rrect_line(bgc, Rect2(Vector2.ZERO, bgc.size), Kit.px(10), Color(0, 0, 0, .45), 2))
+	mini.add_child(bgc)
+	var rc := RuneCircle.new("el")
+	rc.custom_minimum_size = Vector2.ONE * Kit.px(300)
+	rc.size_flags_horizontal = Control.SIZE_SHRINK_CENTER
+	mini.add_child(rc)
+	cov.queue_free()
+	var right := page([h2(T("Your grimoire")), hint(T("The leather of this book.")), leathers, hint(T("Matching your robe.") if lea == "robe" else T("Its own colour.")), Kit.gap(8), mini])
+	return [left, right]
+
+
+static func _swatch(c: Color, on: bool, tip: String, fn: Callable, match_robe := false) -> Button:
+	var b := Button.new()
+	b.custom_minimum_size = Vector2.ONE * Kit.px(36)
+	b.tooltip_text = tip
+	b.flat = true
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Color("#8a5a2a"), 16, 2))
+	b.draw.connect(func():
+		var cc := b.size / 2
+		var r := b.size.x / 2 - Kit.px(3)
+		if on: b.draw_circle(cc, r + Kit.px(3), Color("#c9902a"))
+		else: b.draw_circle(cc, r + Kit.px(1), Color("#b59a68"))
+		b.draw_circle(cc, r, Color("#3b2a1c"))
+		b.draw_circle(cc, r - Kit.px(2), c)
+		if match_robe:
+			b.draw_arc(cc, r - Kit.px(6), -PI / 2, PI / 2, 16, Color(1, 1, 1, .4), Kit.px(8), true)
+			Ink.draw(b, Look.BODY_BOLD, Kit.fs(16), "≡", cc, Color.WHITE))
+	b.pressed.connect(fn)
+	return b
+
+
+# ---------- Journal ----------
+static func _quests() -> Array:
+	var order := {"ready": 0, "active": 1, "done": 2}
+	var live := func(id): return Save.d.quests.has(id) and Save.d.quests[id].state in ["active", "ready"]
+	var qs := WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id))
+	qs.sort_custom(func(x, y): return order[Save.d.quests[x.id].state] < order[Save.d.quests[y.id].state])
+	if book.gsel == "" or not qs.any(func(q): return q.id == book.gsel): book.gsel = qs[0].id if qs else ""
+	var items := []
+	for q in qs:
+		var st: String = Save.d.quests[q.id].state
+		var note := Quests.progress(q.id) if st == "active" else T("completed") if st == "ready" else T("rewarded")
+		items.append(li(q.id, T(q.name), note, Color("#b59a68") if st != "ready" else Color("#c9902a"), st, T("pinned") if Save.d.pinned.has(q.id) and st != "done" else ""))
+	var pinned: int = Save.d.pinned.filter(live).size()
+	var left := page([h2(T("Quests")), hint(T("Pin up to 3 to follow them on screen ({n}/3 pinned).").format({"n": pinned})), list(items) if items else hint(T("No quests yet. Talk to Warden Tobin in Hollowmere."))])
+	var q = null
+	for x in WorldData.QUESTS:
+		if x.id == book.gsel: q = x
+	if q == null: return [left, page([hint(T("Quests you take will be written here."), 16)])]
+	var st: Dictionary = Save.d.quests[q.id]
+	var pin: bool = Save.d.pinned.has(q.id)
+	var giver := T(Quests.giver_name(q.giver))
+	var right := page([h2(T(q.name)), meta(T("From {giver} · {xp} experience").format({"giver": giver, "xp": q.xp}) + (" · " + T(q.reward) if q.get("reward") else ""))])
+	if st.state == "ready":
+		var dn := PanelContainer.new()
+		var s2 := Kit.box(Color("#ffd76a33"), Color(0, 0, 0, 0), 3, 0, Vector4(10, 6, 10, 6))
+		s2.border_width_left = roundi(Kit.px(3))
+		s2.border_color = Color("#c9902a")
+		dn.add_theme_stylebox_override("panel", s2)
+		dn.add_child(Kit.label(T("Quest completed! Go to {giver} to get your reward.").format({"giver": giver}), 16, Color("#8a5a10"), Look.BODY_BOLD, true))
+		right.add_child(dn)
+	right.add_child(para(T(q.desc)))
+	if st.state == "active":
+		var goal: float = q.goal.get("n", 1)
+		right.add_child(pbar(minf(1, st.get("n", 0) / maxf(1, goal))))
+		right.add_child(hint(T("Progress: {p}.").format({"p": Quests.progress(q.id)}).trim_suffix(".")))
+	elif st.state == "done": right.add_child(hint(T("Rewarded.")))
+	if st.state != "done":
+		var full: bool = Save.d.pinned.filter(live).size() >= 3
+		var b := gbtn(T("Unpin from the screen") if pin else T("Pin to the screen"), func():
+			var cur: Array = Save.d.pinned.filter(live)
+			if cur.has(q.id): cur.erase(q.id)
+			elif cur.size() < 3: cur.append(q.id)
+			Save.d.pinned = cur
+			save_and_refresh())
+		b.disabled = not pin and full
+		if b.disabled: b.tooltip_text = T("3 quests are already pinned")
+		right.add_child(Kit.gap(8))
+		right.add_child(b)
+	return [left, right]
+
+
+static func _deeds() -> Array:
+	var ds: Array = Save.d.get("deeds", [])
+	if book.gsel == "" or not ds.any(func(x): return x.id == book.gsel): book.gsel = ds[-1].id if ds else ""
+	var items := []
+	for i in range(ds.size() - 1, -1, -1): items.append(li(ds[i].id, T(ds[i].line), "", Color("#c9902a") if ds[i].outcome == "saved" else Color("#7a2a1a")))
+	var left := page([h2(T("Deeds")), hint(T("What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different.")),
+		list(items) if items else hint(T("Nothing written yet."))])
+	var x = null
+	for y in ds:
+		if y.id == book.gsel: x = y
+	return [left, page([h2(T(x.name)), para(T(x.line))]) if x else page([hint(T("Your deeds will be written here."), 16)])]
+
+
+static func _notes() -> Array:
+	var notes: Array = Save.d.get("notes", [])
+	var troubles: Dictionary = Save.d.get("troubles", {})
+	var kinds := TroubleData.KINDS.values().filter(func(k): return notes.any(func(n): return n.begins_with(k.id + ":")) or TroubleData.TROUBLES.any(func(d): return d.kind == k.id and troubles.has(d.id)))
+	if book.gsel == "" or not kinds.any(func(k): return k.id == book.gsel): book.gsel = kinds[0].id if kinds else ""
+	var items := []
+	for k in kinds:
+		var tried := MagicData.ELS.filter(func(e): return notes.has(k.id + ":" + e)).size()
+		items.append(li(k.id, T(k.name), T("{n} of {m} elements tried").format({"n": tried, "m": MagicData.ELS.size()}), Color("#ff8a3a")))
+	var left := page([h2(T("Field notes")), hint(T("Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.")),
+		hint(T("People you have helped: {n}.").format({"n": Save.d.get("thanks", 0)})), list(items) if items else hint(T("Nothing yet. Keep your eyes open: someone will need your magic."))])
+	if not TroubleData.KINDS.has(book.gsel): return [left, page([hint(T("What you learn about the world will be written here."), 16)])]
+	var k: Dictionary = TroubleData.KINDS[book.gsel]
+	var right := page([h2(T(k.name))])
+	for e in MagicData.ELS:
+		var tried: bool = notes.has(k.id + ":" + e)
+		var f: String = k.fit[e]
+		var row := Kit.hbox(8)
+		row.add_child(_glyph(e, Magic.color(e), tried, 26))
+		var t := Kit.rich("[b]%s[/b]  %s" % [T(MagicData.ELEMENTS[e].name), T(k.line[e]) if tried else T("Not tried yet.")], 14, Kit.PAGE_INK)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.modulate.a = 1.0 if tried else .55
+		row.add_child(t)
+		row.add_child(Kit.label(T(TroubleData.FIT_NAME[f]) if tried else "?", 12, Kit.PAGE_HINT, Look.BODY_BOLD))
+		right.add_child(row)
+	right.add_child(h3(T("Places")))
+	var rows := []
+	for d in TroubleData.TROUBLES.filter(func(d): return d.kind == k.id):
+		var st = troubles.get(d.id)
+		rows.append([T(d.name), T("Not seen yet") if st == null else T("Saved with {el}").format({"el": T(MagicData.ELEMENTS[st.el].name) if MagicData.ELEMENTS.has(st.get("el", "")) else T("magic")}) if st.state == "done" else T("Burned to the ground") if st.get("razed") else T("Lost")])
+	right.add_child(stats(rows))
+	return [left, right]
+
+
+static func _combos() -> Array:
+	var cs: Array = MagicData.COMBOS
+	if book.gsel == "" or not cs.any(func(c): return c.id == book.gsel): book.gsel = cs[0].id
+	var items := []
+	for c in cs:
+		var f: bool = Save.d.found.get(c.id, false)
+		items.append(li(c.id, T(c.name) if f else T("Undiscovered"), "%s + %s" % [T(MagicData.ELEMENTS[c.a].name), T(MagicData.ELEMENTS[c.b].name)], Color(c.c), "" if f else "unk"))
+	var c: Dictionary = cs.filter(func(x): return x.id == book.gsel)[0]
+	var names := "%s + %s" % [T(MagicData.ELEMENTS[c.a].name), T(MagicData.ELEMENTS[c.b].name)]
+	var right: Control
+	if Save.d.found.get(c.id, false): right = page([h2(T(c.name), Color(c.c)), meta(names), para(T(c.desc))])
+	else: right = page([h2(T("Undiscovered")), meta(names), hint(T("Hit an enemy carrying {a} with {b} (or the other way round) to find out.").format({"a": T(MagicData.ELEMENTS[c.a].name).to_lower(), "b": T(MagicData.ELEMENTS[c.b].name).to_lower()}), 16)])
+	return [page([h2(T("Combos")), hint(T("Hit an enemy carrying one element's status with a different element.")), list(items)]), right]
+
+
+static func _seals() -> Array:
+	var ids: Array = WorldData.SEALS.keys()
+	if not ids.has(book.gsel): book.gsel = ids[0]
+	var items := []
+	for id in ids:
+		var s: Dictionary = WorldData.SEALS[id]
+		var have: bool = Save.d.seals.has(id)
+		items.append(li(id, T(s.name) if have else T("Unknown seal"), T(MagicData.ELEMENTS[s.el].name), Magic.color(s.el), "" if have else "unk"))
+	var x: Dictionary = WorldData.SEALS[book.gsel]
+	var right: Control
+	if Save.d.seals.has(book.gsel): right = page([h2(T(x.name), Magic.color(x.el)), para(T(x.desc))])
+	else: right = page([h2(T("Unknown seal")), hint(T("Clear the {el} dungeon to earn it.").format({"el": T(MagicData.ELEMENTS[x.el].name).to_lower()}), 16)])
+	return [page([h2(T("Seals")), hint(T("The first clear of each dungeon leaves a seal: a lasting reward. {n} of {m}.").format({"n": Save.d.seals.size(), "m": ids.size()})), list(items)]), right]
+
+
+static func _know() -> Array:
+	var known := (MagicData.ELS + MagicData.FORM_IDS).filter(func(id): return Save.d.xp.get(id, 0) > 0)
+	if not known.has(book.gsel): book.gsel = known[0] if known else ""
+	var items := []
+	for id in known:
+		items.append(li(id, T(Magic.def(id).name), T("mastery {n}").format({"n": Rules.level_of(id)}) if Rules.unlocked(id) else T("learning ({n})").format({"n": Rules.level_of(id)}), Magic.color(id), "", "", id))
+	var left := page([h2(T("Knowledge")), hint(T("{k} creatures defeated · {t} played · arcane insight {i}.").format({"k": Save.d.kills, "t": Kit.hm(Save.d.get("played", 0)), "i": Rules.insight_level()})), list(items, true)])
+	if book.gsel == "": return [left, page([hint(T("Magic you learn will be written here."), 16)])]
+	var id := book.gsel
+	var c := Magic.color(id)
+	var big := _glyph(id, c, Rules.unlocked(id), 72)
+	big.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	var right := page([big, h2(T(Magic.def(id).name), c),
+		meta(T("Mastery {n} of {m}").format({"n": Rules.level_of(id), "m": Magic.deep_max(id)}) if Rules.unlocked(id) else T("Learning: {n}").format({"n": Rules.level_of(id)})),
+		pbar(minf(1, float(Rules.level_of(id)) / Magic.deep_max(id)), c), para(T(Magic.def(id).get("desc", "")))])
+	right.add_child(gbtn(T("Open in the spellbook (T)"), func():
+		book.rune = id
+		book.open_section("spells", "el" if Magic.is_el(id) else "fo")))
+	return [left, right]
+
+
+# ---------- small drawn parts ----------
+## A level number at the left of a ladder row; milestones get a coloured gem.
+class LevelBadge:
+	extends Control
+	var level := 1
+	var mile := false
+	var c := Color.WHITE
+	func _draw() -> void:
+		var cc := size / 2
+		if mile:
+			var w := size.x / 2
+			var h := minf(size.y / 2, Kit.px(30))
+			draw_colored_polygon(PackedVector2Array([cc + Vector2(0, -h), cc + Vector2(w, -h * .55), cc + Vector2(w, h * .55), cc + Vector2(0, h), cc + Vector2(-w, h * .55), cc + Vector2(-w, -h * .55)]), c)
+			Ink.draw(self, Look.BODY_BOLD, Kit.fs(12), str(level), cc, Color("#17132e"))
+		else:
+			Look.rrect(self, Rect2(Vector2.ZERO, size), Kit.px(4), Color("#2a2350"))
+			Ink.draw(self, Look.BODY, Kit.fs(11), str(level), cc, Look.MUT)
+
+
+## A choice in the ladder; choices waiting glow one level after another, like a wave down the page.
+class OptCard:
+	extends PanelContainer
+	var state := ""
+	var wave := 0
+	var id := ""
+	func _process(_dt: float) -> void:
+		if state == "avail": queue_redraw()
+	func _draw() -> void:
+		if state != "avail": return
+		var n: int = maxi(2, Rules.pending(id))
+		var period := .45 * n
+		var t := fmod(Time.get_ticks_msec() / 1000.0 - wave * .45, period) / period
+		var k := maxf(0, 1 - absf(t - .5 / n) * 2 * n)
+		if k <= 0: return
+		for i in 4: Look.rrect_line(self, Rect2(Vector2.ZERO, size).grow(Kit.px(1.5) * (i + 1)), Kit.px(6) + i, Color(Look.GOLD, .3 * k * (1 - i / 4.0)), 2)
+
+
+## A node of the character tree, with the joint to the node above it.
+class TreeNode:
+	extends PanelContainer
+	var linked := false
+	var prev_have := false
+	func _draw() -> void:
+		if not linked: return
+		var x := size.x / 2
+		draw_line(Vector2(x, -Kit.px(15)), Vector2(x, 0), Look.ARC if prev_have else Color("#3a3360"), Kit.px(3))
+
+
+## The mage in the mirror, turning slowly from side to side.
+class MirrorMage:
+	extends Control
+	var _tex: Texture2D
+	var _t := 0.0
+	func _ready() -> void:
+		_tex = load("res://assets/people/%s.png" % Book.Ribbon._sprite())
+		mouse_filter = MOUSE_FILTER_IGNORE
+	func _process(dt: float) -> void:
+		_t += dt
+		queue_redraw()
+	func _draw() -> void:
+		var a := sin(_t / 9.0 * TAU) * deg_to_rad(40) - deg_to_rad(20)
+		draw_set_transform(size / 2, a, Vector2.ONE)
+		draw_texture_rect(_tex, Rect2(-size / 2, size), false)
+		draw_set_transform(Vector2.ZERO)

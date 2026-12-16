@@ -27,6 +27,9 @@ const DEFAULTS := {
 	"book_spells": [["T"], []],
 	"book_self": [["C"], []],
 	"debug": [["F1"], ["pad:4"]],                 # Select / Back: the test panel
+	"tab_prev": [["Q"], ["pad:9"]],               # in the book: the page before (LB)
+	"tab_next": [["E"], ["pad:10"]],              # in the book: the page after (RB)
+	"book_section": [[], ["pad:3"]],              # in the book: the next section (Y)
 	"aim_left": [[], ["axis:2:-1"]],
 	"aim_right": [[], ["axis:2:1"]],
 	"aim_up": [[], ["axis:3:-1"]],
@@ -91,13 +94,26 @@ func reset_bindings() -> void:
 	apply_bindings()
 
 
+## How a binding is shown: key names as they are, mouse buttons and controller buttons by name.
+func spec_name(spec: String, pad := false) -> String:
+	if spec.begins_with("mouse:"): return TranslationServer.translate({"mouse:1": "Left click", "mouse:2": "Right click", "mouse:3": "Middle click"}.get(spec, spec))
+	if spec.begins_with("axis:") and not PAD_NAMES.has(spec):
+		var p := spec.split(":")
+		var stick := TranslationServer.translate("Left stick") if int(p[1]) < 2 else TranslationServer.translate("Right stick")
+		var dir: String = ["←", "→", "↑", "↓"][(int(p[1]) % 2) * 2 + (1 if int(p[2]) > 0 else 0)]
+		return "%s %s" % [stick, dir]
+	if spec.begins_with("pad:") and not PAD_NAMES.has(spec):
+		return {"pad:5": "Guide", "pad:11": "D-pad ↑", "pad:12": "D-pad ↓", "pad:13": "D-pad ←", "pad:14": "D-pad →"}.get(spec, spec)
+	return PAD_NAMES.get(spec, spec)
+
+
 ## The name to show for an action's first binding on the current device.
 func prompt(action: String) -> String:
 	var specs: Array = bindings()[action][1 if device == Device.PAD else 0]
 	if specs.is_empty(): return ""
 	var s: String = specs[0]
 	if device == Device.PAD: return PAD_NAMES.get(s, s)
-	return s.replace("mouse:1", "LMB").replace("mouse:2", "RMB")
+	return s.replace("mouse:1", "LMB").replace("mouse:2", "RMB").replace("Escape", "Esc")
 
 
 func _event(spec: String) -> InputEvent:
