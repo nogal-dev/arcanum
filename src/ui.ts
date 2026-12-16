@@ -127,7 +127,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.39.1</p></div>`;
+    </div><p class="ver">v0.39.2</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -165,59 +165,63 @@ function optionsView(): string {
     <button class="btn" data-back>Back <kbd>Esc</kbd></button><p class="credit">${ICON_CREDIT}</p></div>`;
 }
 // ---------- the grimoire, closed: the pause menu ----------
-// The cover carries a magic circle of the elements. An outer ring of eight runes: the base elements on the compass
-// points (as the roads out of Hollowmere: fire east, water south, wind west, earth north) and, between each two
-// neighbours, the element made from them, so each lit arc of the ring links a derived rune to a parent. Inside, around
-// a blue gem, a ring cut at 45 degrees into four arcs: the two elements made from opposites, lightning on the left and
-// right (the fire-wind line) and plant above and below (the earth-water line). A rune or arc is dark until you learn
-// its element, flares the first time you see it lit, and glows brighter as its mastery grows; past base mastery it
-// pulses. Every player's cover is different. The leather takes your robe colour.
-const RING: El[] = ['fire', 'steam', 'water', 'frost', 'wind', 'sand', 'earth', 'steel'];
-const RR = 128, CX = 200, CY = 200;
-const at = (i: number, r = RR): [number, number] => [CX + Math.cos(i / 8 * Math.PI * 2) * r, CY + Math.sin(i / 8 * Math.PI * 2) * r];
-/** An SVG arc path on a circle of radius r around the centre, from angle a0 to a1 (radians, clockwise). */
-const arc = (r: number, a0: number, a1: number) => {
-  const p = (a: number) => `${(CX + Math.cos(a) * r).toFixed(1)} ${(CY + Math.sin(a) * r).toFixed(1)}`;
-  return `M${p(a0)} A${r} ${r} 0 ${a1 - a0 > Math.PI ? 1 : 0} 1 ${p(a1)}`;
-};
+// The cover carries a magic circle of the elements, different for every player: the element you started with sits at
+// the heart, the other three base elements on a triangle around it, and each element made from two others sits
+// exactly between its parents: the three made from two outer elements on the ring between them, the three made with
+// your first element halfway along its spokes. Each line is drawn in the colour of the base element it comes from
+// (the path from fire to steel is fire, from earth to steel is earth). A rune is dark until you learn its element,
+// flares the first time you see it lit, and glows a little brighter as its mastery grows; past base mastery it pulses.
+// The leather takes your robe colour.
+const CX = 200, CY = 200, RR = 140;
+/** The base elements clockwise from the east, as the roads out of Hollowmere. */
+const COMPASS: El[] = ['fire', 'water', 'wind', 'earth'];
+/** The element you started with (older saves: your strongest base element). */
+export function firstElement(): El {
+  if (S.first) return S.first as El;
+  return [...BASE_ELS].sort((a, b) => S.xp[b] - S.xp[a])[0] as El;
+}
+const blendOf = (a: El, b: El): El => (Object.keys(ELEMENTS) as El[]).find(e => { const p = (ELEMENTS[e] as { parents?: El[] }).parents; return !!p && p.includes(a) && p.includes(b); })!;
 function runeCircle(): string {
+  const F = firstElement(), i0 = COMPASS.indexOf(F);
+  // the other three clockwise, starting at the top with the one before your first element
+  const outer = [3, 1, 2].map(k => COMPASS[(i0 + k) % 4]) as El[];
+  const pt = (deg: number, r = RR): [number, number] => [CX + Math.cos(deg * Math.PI / 180) * r, CY + Math.sin(deg * Math.PI / 180) * r];
+  const pos = new Map<El, [number, number]>([[F, [CX, CY]]]);
+  const angs = [-90, 30, 150];
+  outer.forEach((e, k) => pos.set(e, pt(angs[k])));
+  const ringBlends = outer.map((e, k) => { const n = outer[(k + 1) % 3], d = blendOf(e, n); pos.set(d, pt(angs[k] + 60)); return { a: e, b: n, d, ang: angs[k] }; });
+  const spokes = outer.map((e, k) => { const d = blendOf(F, e), [x, y] = pt(angs[k], RR / 2); pos.set(d, [x, y]); return { e, d }; });
   const lit = (e: El) => unlocked(e);
-  const all: El[] = [...RING, 'lightning', 'plant'];
-  const fresh = all.filter(e => lit(e) && !(S.cover || []).includes(e));
-  const glowOf = (e: El) => { const g = Math.min(1, levelOf(e) / deepMax(e)), c = ELEMENTS[e].c; return { g, c, f: `filter:drop-shadow(0 0 ${(2 + 14 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(1 + 4 * g).toFixed(1)}px ${c})` }; };
-  const cls = (base: string, e: El) => `${base}${lit(e) ? ' on' : ''}${lit(e) && levelOf(e) > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}`;
-  // the outer ring: one arc between each two neighbouring runes, lit when both are known
-  const links = RING.map((e, i) => {
-    const n = RING[(i + 1) % 8], on = lit(e) && lit(n), a0 = i / 8 * Math.PI * 2, a1 = (i + 1) / 8 * Math.PI * 2;
-    return `<path d="${arc(RR, a0, a1)}" class="rl${on ? ' on' : ''}"/>`;
-  }).join('');
-  const runes = RING.map((e, i) => {
-    const [x, y] = at(i), s = i % 2 ? 36 : 44, { g, c, f } = glowOf(e);
-    return `<g class="${cls('rune', e)}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${lit(e) ? f : ''}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${lit(e) ? ` · mastery ${levelOf(e)}` : ' · not learned'}</title>
+  const fresh = [...pos.keys()].filter(e => lit(e) && !(S.cover || []).includes(e));
+  // a line from a base element to a blend, in the base element's colour: faint until the base is known, full once both are
+  const seg = (from: El, to: El, d: string) => `<path d="${d}" class="rl${lit(from) ? ' on' : ''}${lit(from) && lit(to) ? ' both' : ''}" style="--c:${ELEMENTS[from].c}"/>`;
+  const P = (e: El) => pos.get(e)!.map(v => v.toFixed(1)).join(' ');
+  const arcTo = (e: El) => { const [x, y] = pos.get(e)!; return `A${RR} ${RR} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`; };
+  const arcBack = (e: El) => { const [x, y] = pos.get(e)!; return `A${RR} ${RR} 0 0 0 ${x.toFixed(1)} ${y.toFixed(1)}`; };
+  let lines = '';
+  for (const r of ringBlends) { lines += seg(r.a, r.d, `M${P(r.a)} ${arcTo(r.d)}`) + seg(r.b, r.d, `M${P(r.b)} ${arcBack(r.d)}`); }
+  for (const sp of spokes) { lines += seg(F, sp.d, `M${P(F)} L${P(sp.d)}`) + seg(sp.e, sp.d, `M${P(sp.e)} L${P(sp.d)}`); }
+  const runes = [...pos.keys()].map(e => {
+    const [x, y] = pos.get(e)!, s = e === F ? 52 : BASE_ELS.includes(e) ? 46 : 38, on = lit(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = ELEMENTS[e].c;
+    const glow = on ? `filter:drop-shadow(0 0 ${(1 + 6 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(.5 + 1.5 * g).toFixed(1)}px ${c})` : '';
+    const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}${e === F ? ' heart' : ''}`;
+    return `<g class="${cls}" style="--c:${c};--g:${(.5 + .5 * g).toFixed(2)};${glow}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
+      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${on ? ` · mastery ${L}` : ' · not learned'}${e === F ? ' · your first element' : ''}</title>
       <g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g></g>`;
-  }).join('');
-  // the inner ring: four arcs, cut at 45 degrees; lightning right and left, plant below and above
-  const gap = .16, inner = ([['lightning', 0], ['plant', 1], ['lightning', 2], ['plant', 3]] as [El, number][]).map(([e, q]) => {
-    const mid = q * Math.PI / 2, { g, c, f } = glowOf(e);
-    return `<g class="${cls('arcr', e)}" style="--c:${c};--g:${(.45 + .55 * g).toFixed(2)};${lit(e) ? f : ''}"><title>${ELEMENTS[e].name}${lit(e) ? ` · mastery ${levelOf(e)}` : ' · not learned'} (made from opposites)</title>
-      <path d="${arc(58, mid - Math.PI / 4 + gap, mid + Math.PI / 4 - gap)}" class="ab"/><path d="${arc(58, mid - Math.PI / 4 + gap, mid + Math.PI / 4 - gap)}" class="af"/></g>`;
   }).join('');
   // Lit runes have now been seen on the cover: the flare plays once.
   if (fresh.length) { S.cover = [...(S.cover || []), ...fresh]; save(); }
   return `<svg class="runes" viewBox="0 0 400 400" aria-label="Runes of the elements you have learned">
     <circle cx="200" cy="200" r="188" class="ring o"/><circle cx="200" cy="200" r="178" class="ring"/>
     ${Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 182 : 178; return `<line x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * 188}" y2="${200 + Math.sin(a) * 188}" class="tick"/>`; }).join('')}
-    <circle cx="200" cy="200" r="72" class="ring"/><circle cx="200" cy="200" r="44" class="ring"/>
-    ${links}${inner}
-    <g class="gem"><path d="M200 180 L216 200 L200 220 L184 200 Z"/><path d="M200 180 L208 200 L200 220" class="gs"/></g>
-    ${runes}</svg>`;
+    <circle cx="200" cy="200" r="${RR}" class="ring"/>
+    ${lines}${runes}</svg>`;
 }
 /** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
 let bookGrow = false;
 function pauseView(): string {
   const grow = bookGrow; bookGrow = false;
-  const learned = ([...RING, 'lightning', 'plant'] as El[]).filter(e => unlocked(e)).length;
+  const learned = (Object.keys(ELEMENTS) as El[]).filter(e => unlocked(e)).length;
   const leather = ROBES[S.robe || 'purple'];
   const mark = (v: string, c: string, icon: string, name: string, key: string) =>
     `<button data-v="${v}" style="--c:${c}"><span class="mi2">${icon}</span><b>${name}</b><kbd>${key}</kbd></button>`;
@@ -501,7 +505,7 @@ ov.addEventListener('click', ev => {
     S.pinned = live.includes(id) ? live.filter(x => x !== id) : live.length < 3 ? [...live, id] : live; save(); render(); return;
   }
   if ('quit' in ds) { save(); openTitle(); return; }
-  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
+  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
   if (ds.jt) { jtab = ds.jt as typeof jtab; render(); return; }
   if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }

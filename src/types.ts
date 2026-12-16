@@ -145,4 +145,6 @@ export interface Save {
   robe?: string;
   /** Elements whose rune has already lit up on the grimoire's cover (the first-light flare plays once). */
   cover?: string[];
+  /** The element you chose at the start: it sits at the heart of your grimoire's cover. */
+  first?: string;
 }
