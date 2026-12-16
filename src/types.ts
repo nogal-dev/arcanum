@@ -56,6 +56,10 @@ export interface Enemy extends Ent {
   steer?: number;
   /** The stand-in for a trouble (see troubles.ts): not a creature at all. */
   trouble?: string;
+  /** Elites and bosses: resistance built up to each kind of control (CONTROL in data/magic.ts). */
+  ccRes?: Record<'stun' | 'freeze' | 'root' | 'move', number>;
+  /** When it last shrugged off control, so "Resists" doesn't flood the screen. */
+  resistTxt?: number;
 }
 
 export interface Proj {

@@ -5,11 +5,12 @@ import { build } from 'esbuild';
 import fs from 'node:fs';
 import path from 'node:path';
 const out = process.argv[2] || 'test/test.html';
-const r = await build({ entryPoints: ['tools/test/entry.ts'], bundle: true, format: 'iife', target: 'es2020', write: false });
+const VERSION = JSON.parse(fs.readFileSync('package.json', 'utf8')).version.replace(/\.0$/, '') + '-test';
+const r = await build({ entryPoints: ['tools/test/entry.ts'], bundle: true, format: 'iife', target: 'es2020', write: false, define: { VERSION: JSON.stringify(VERSION) } });
 const inline = (t) => t
   .replace(/asset:([\w-]+)\.(png|svg|webp)/g, (_, f, x) => `data:image/${x === 'svg' ? 'svg+xml' : x};base64,` + fs.readFileSync(`src/assets/${f}.${x}`).toString('base64'))
   .replace(/font:([\w/.-]+\.woff2)/g, (_, f) => 'data:font/woff2;base64,' + fs.readFileSync('node_modules/@fontsource/' + f).toString('base64'));
 const od = path.dirname(out); fs.mkdirSync(od + '/maps', { recursive: true });
 const maps = (t) => t.replace(/map:([\w-]+)\.webp/g, (_, f) => { fs.copyFileSync(`src/assets/${f}.webp`, `${od}/maps/${f}.webp`); return `maps/${f}.webp`; });
-fs.writeFileSync(out, maps(inline(fs.readFileSync('src/index.html', 'utf8')).replace('/*__SCRIPT__*/', () => inline(r.outputFiles[0].text))));
+fs.writeFileSync(out, maps(inline(fs.readFileSync('src/index.html', 'utf8')).replace('/*__SCRIPT__*/', () => inline(r.outputFiles[0].text)).replaceAll('__VERSION__', VERSION)));
 console.log('wrote', out);

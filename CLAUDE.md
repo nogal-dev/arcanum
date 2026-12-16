@@ -48,7 +48,7 @@ Core principles (from the owner):
 - Maybe: waystones, creatures from the Cartographer's races, loot (the owner said no gear at first but is open to exploring rewards later), a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (v0.47)
+## The game today (v0.48)
 
 Read `README.md` for the full list. In short:
 
@@ -127,7 +127,8 @@ Conventions:
 
 - **Data-driven:** numbers and content go in `src/data/` tables, so tuning is one place. Comments explain why, in plain English.
 - **Saves:** add new save fields as optional, with defaults filled in `loadSlot` (`state.ts`), so old saves keep working. Bump a zone's `ver` when its map changes (old saves then start at its entry).
-- **Bosses:** pulls, pushes, holds, freezes, stuns and roots are always much weaker on bosses (`tier === 'boss'`).
+- **Control:** stuns, freezes, roots, holds, pushes and pulls on creatures always go through `stunE`, `freezeE`, `rootE`, `shove` or `control` in `combat.ts`, never by setting `e.stun`, `e.frozen`, `e.st.plant` or `e.kx` directly. Those apply the elite and boss resistance (`CONTROL` in `data/magic.ts`), which builds up per kind and fades.
+- **Nothing starts instant:** forms travel from the gem at the speeds in `TRAVEL`, and spell speed makes them faster. An instant version is a mastery reward for later.
 - **Troubles** use a stand-in creature in `W.E` (`trouble` field) so every spell form reaches them; `hitEnemy` hands those hits to `troubleHit`. Anything that loops over `W.E` for creature behaviour must skip `e.trouble`.
 - **No SVG images on the canvas.** They would taint it and break the deed pictures; use PNG (the mouse prompts were converted for this reason).
 - **World text** uses `wtext` (outlined), HUD text `inkText`. While the book is open `W.quiet` hides all world text and the HUD.
@@ -137,7 +138,7 @@ Conventions:
 Each element has a role, and **each element-and-form pair gets its own behaviour designed by hand around that role**. The theme stays and the shape changes per form; never copy one effect onto every form. The **ball is the simplest** expression of each element, and the more interesting effects come with later forms. Each new form should be one step richer.
 
 - **Balls** (`BALL_SIG`): fire explodes in a circle (only the target burns); water splashes in a cone behind its target; lightning jumps to a second enemy; steel is a heavy slug that pierces one; earth knocks back with a short stun; wind blasts away; sand leaves a dust puff that slows a little; frost chills hard; plant roots the target; steam leaves a short puff.
-- **Lances** (`LANCE_SIG`, an instant line that pierces everything): fire leaves burning ground; water is a jet that bunches enemies at the tip; earth's spikes burst up a moment later and stun; wind drags enemies toward you; lightning forks at the tip; steel is transmutation (alchemy circle, blades from the ground, harder per enemy in the line); frost pins the first enemy; plant leaves vines that root whoever crosses; sand scours at double strength; steam leaves a wall of steam.
+- **Lances** (`LANCE_SIG`, a line that grows from the gem and pierces everything): fire leaves burning ground; water is a jet that bunches enemies at the tip; earth's spikes burst up behind the crack, one after another, and stun; wind drags enemies toward you; lightning forks at the tip; steel is transmutation (alchemy circle, blades from the ground, harder per enemy in the line); frost pins the first enemy; plant leaves vines that root whoever crosses; sand scours at double strength; steam leaves a wall of steam.
 - **Planned map for later forms** (not promised): water nova = whirlpool that drags enemies together; sand nova = sand prison; plant trap = seed that bursts into roots; frost wave or nova = freezing ice field; steam nova or channel = lingering cloud; steel wave or a steel milestone = a transmuted fence enemies can't cross. The whirlpool, cloud, ice, seed and steam zones already exist in `spells.ts` (`ZONE_SIZE`, `updateZones`), unused by the ball.
 - The owner's example combo, which should need several forms: water nova groups them, sand nova holds them, a fire ball or meteor lands in the middle.
 - **Process:** propose a table of all ten behaviours for a form, mark favourites and doubts, let the owner change them, then build, test each element on a test group, and ship.
@@ -204,3 +205,5 @@ Building dungeon floors from the Cartographer is still to do.
 - v0.43: races, map preloading, HUD fixes.
 - v0.44–v0.45.1: Troubles; the reward card; deeds in the grimoire; aftermaths; memories.
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
+- v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
+- v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.

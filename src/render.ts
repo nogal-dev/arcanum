@@ -1,6 +1,6 @@
 import type { MId, El } from './types';
 import { ICON_PATHS } from './data/icons';
-import { ELEMENTS, FORM_BASE, HELD } from './data/magic';
+import { ELEMENTS, FORM_BASE, HELD, CC_KINDS, CC_EL, CC_NAME, CONTROL } from './data/magic';
 import { ZONES, QUESTS } from './data/world';
 import { TROUBLES, KINDS } from './data/troubles';
 import { ruined, aftermathLeft } from './troubles';
@@ -781,10 +781,20 @@ function hud(): void {
     if (bw > 120) {
       ax = bx; ay = VH; sc = bw / 400; ctx.translate(ax, ay); ctx.scale(sc, sc);
       const c = ELEMENTS[boss.def.attacks[0].el].c;
-      frame(-200, -84, 400, 50, c);
-      ctx.fillStyle = '#fff'; ctx.font = `700 14px ${FT}`; inkText(boss.name, 0, -68);
-      meter(-180, -55, 360, 11, boss.hp / boss.max, '#8a1f33', '#ff5d73');
-      ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-180 + k * 90, -55); ctx.lineTo(-180 + k * 90, -44); ctx.stroke(); }
+      frame(-200, -96, 400, 62, c);
+      ctx.fillStyle = '#fff'; ctx.font = `700 14px ${FT}`; inkText(boss.name, 0, -80);
+      meter(-180, -67, 360, 11, boss.hp / boss.max, '#8a1f33', '#ff5d73');
+      ctx.strokeStyle = '#0d0b1c'; ctx.lineWidth = 2; for (let k = 1; k < 4; k++) { ctx.beginPath(); ctx.moveTo(-180 + k * 90, -67); ctx.lineTo(-180 + k * 90, -56); ctx.stroke(); }
+      // how much it resists each kind of control right now: the fuller the bar, the less of that control lands
+      CC_KINDS.forEach((k, i) => {
+        const v = boss.ccRes?.[k] || 0, x0 = -180 + i * 90, col = ELEMENTS[CC_EL[k]].c;
+        ctx.globalAlpha = v > .01 ? 1 : .35;
+        ctx.textAlign = 'left'; ctx.fillStyle = col; ctx.font = `11px ${FB}`; ctx.fillText(CC_NAME[k], x0 + 2, -42);
+        ctx.fillStyle = '#0d0b1c'; ctx.fillRect(x0 + 40, -48, 44, 5);
+        ctx.fillStyle = col; ctx.fillRect(x0 + 40, -48, 44 * v / CONTROL.boss.cap, 5);
+        ctx.globalAlpha = 1;
+      });
+      ctx.textAlign = 'center';
     }
   }
 
@@ -792,7 +802,7 @@ function hud(): void {
   // Two at most; the newest sits lowest.
   anchor(VW / 2, VH);
   {
-    const base = boss ? -98 : -26, TW = 380;
+    const base = boss ? -110 : -26, TW = 380;
     ctx.font = `13px ${FB}`;
     let ny = base;
     for (const t of [...toasts].reverse()) {

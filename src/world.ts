@@ -47,7 +47,7 @@ export const W = {
   /** Seconds until the dungeon's next hazard. */
   hazT: 2,
   /** Held spells, one per slot: tick timer, seconds held, whether it is running. */
-  chan: [0, 1, 2, 3].map(() => ({ t: 0, held: 0, on: false, ang: 0 })),
+  chan: [0, 1, 2, 3].map(() => ({ t: 0, held: 0, on: false, ang: 0, reach: 0 })),
   /** Orbiting balls to draw, and the aura radius while an aura is held (0 when not). */
   orbs: [] as { x: number; y: number; r: number; el: El }[], aura: { r: 0, el: 'fire' as El },
   beamHits: new Map<Ent, number>(),

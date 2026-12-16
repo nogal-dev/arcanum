@@ -1,6 +1,6 @@
 import { troubleHit } from './troubles';
 import type { El, Ent, Enemy, Form, Mods, ComboDef } from './types';
-import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def } from './data/magic';
+import { ELEMENTS, BASE_ELS, comboFor, COMBO_REVEALS, def, CONTROL, CC_KINDS, type CC } from './data/magic';
 import { S, M, gain, toast, charStat, gainCharXp, save, reveal, landmark, unlocked, levelOf, infTier, selfCombo, raceFx } from './state';
 import { W, ring, line, txt, after, enemiesNear, nearestEnemy } from './world';
 import { questKill } from './quests';
@@ -63,9 +63,32 @@ export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
 }
 
 function push(e: Ent, fx: number, fy: number, force: number): void {
-  const dx = e.x - fx, dy = e.y - fy, d = Math.hypot(dx, dy) || 1;
-  e.kx += dx / d * force; e.ky += dy / d * force;
+  const dx = e.x - fx, dy = e.y - fy, d = Math.hypot(dx, dy) || 1, k = control(e, 'move');
+  e.kx += dx / d * force * k; e.ky += dy / d * force * k;
 }
+
+// ---------- control on strong creatures (CONTROL in data/magic.ts) ----------
+/**
+ * How much of a control effect lands on t: all of it on the player and on normal creatures; less on elites and bosses,
+ * and less each time that kind lands, until it fades. weight: how much this one counts toward the resistance
+ * (1 for a stun or a shove; per-frame pulls pass their dt).
+ */
+export function control(t: Ent, kind: CC, weight = 1): number {
+  if (t.team !== 'enemy') return 1;
+  const e = t as Enemy;
+  if (e.tier === 'normal' || e.trouble) return 1;
+  const c = CONTROL[e.tier], res = e.ccRes ??= { stun: 0, freeze: 0, root: 0, move: 0 };
+  const k = (kind === 'move' ? c.moveTake : c.take) * (1 - res[kind]);
+  res[kind] = Math.min(c.cap, res[kind] + c.step * weight * (kind === 'move' ? .5 : 1));
+  if (kind !== 'move' && weight >= 1 && k < .2 && W.time - (e.resistTxt ?? -9) > 1.5) { e.resistTxt = W.time; txt(e.x, e.y - e.r - 20, 'Resists', '#cfc9ef'); }
+  return k;
+}
+/** Stun, freeze or root an enemy (or the player) for s seconds, after its resistance. */
+export const stunE = (t: Ent, s: number): void => { t.stun = Math.max(t.stun, s * control(t, 'stun')); };
+export const freezeE = (t: Ent, s: number): void => { t.frozen = Math.max(t.frozen, s * control(t, 'freeze')); };
+export const rootE = (t: Ent, s: number): void => { t.st.plant = Math.max(t.st.plant, s * control(t, 'root')); };
+/** Shove t by (fx, fy), after its resistance. */
+export const shove = (t: Ent, fx: number, fy: number, weight = 1): void => { const k = control(t, 'move', weight); t.kx += fx * k; t.ky += fy * k; };
 
 // ---------- statuses ----------
 /** How many stacks of burning you can keep on an enemy: 3 to start, +1 at fire mastery 10, 20 and 30, +3 with Stoke. */
@@ -92,16 +115,16 @@ export function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, b
     if (t.stunCd <= 0) {
       t.stunCd = 1.5;
       const stun = (t.team === 'player' ? .2 : .4) * str * (pm('earth', 'Heavy') ? 1.5 : 1);
-      t.stun = Math.max(t.stun, stun);
-      if (pm('earth', 'Tremor')) for (const o of enemiesNear(t.x, t.y, 70)) if (o !== t) o.stun = Math.max(o.stun, stun * .6);
+      stunE(t, stun);
+      if (pm('earth', 'Tremor')) for (const o of enemiesNear(t.x, t.y, 70)) if (o !== t) stunE(o, stun * .6);
     }
     if (pm('earth', 'Petrify')) {
       t.stagHits = t.stagHits.filter(h => W.time - h < 5); t.stagHits.push(W.time);
-      if (t.stagHits.length >= 3) { t.stun = Math.max(t.stun, 2); t.stagHits = []; txt(t.x, t.y - 30, 'Petrified', ELEMENTS.earth.c, true); }
+      if (t.stagHits.length >= 3) { stunE(t, 2); t.stagHits = []; txt(t.x, t.y - 30, 'Petrified', ELEMENTS.earth.c, true); }
     }
   } else if (el === 'wind') {
     push(t, fromX, fromY, 110 * str * (pm('wind', 'Gust') ? 1.6 : 1));
-    if (pm('wind', 'Updraft')) t.stun = Math.max(t.stun, .4);
+    if (pm('wind', 'Updraft')) stunE(t, .4);
   } else if (el === 'water') {
     // Each soak on an already soaked target adds a layer, up to 3.
     t.soak = t.st.water > 0 ? Math.min(3, t.soak + 1) : 1;
@@ -110,18 +133,18 @@ export function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, b
   } else if (el === 'frost') {
     if (pm('frost', 'Deep freeze')) {
       t.chillN++;
-      if (t.chillN >= 3) { t.chillN = 0; t.frozen = 1.5 * (pm('frost', 'Permafrost') ? 1.5 : 1); txt(t.x, t.y - 30, 'Frozen', ELEMENTS.frost.c, true); }
+      if (t.chillN >= 3) { t.chillN = 0; freezeE(t, 1.5 * (pm('frost', 'Permafrost') ? 1.5 : 1)); txt(t.x, t.y - 30, 'Frozen', ELEMENTS.frost.c, true); }
     }
   } else if (el === 'lightning') {
     if (pm('lightning', 'Charged')) dur *= 1.5;
-    if (pm('lightning', 'Jolt') && t.st.lightning > 0) t.stun = Math.max(t.stun, .2);
+    if (pm('lightning', 'Jolt') && t.st.lightning > 0) stunE(t, .2);
   } else if (el === 'steam') {
     if (pm('steam', 'Haze')) dur *= 1.5;
     if (pm('steam', 'Humid')) t.st.water = Math.max(t.st.water, 3);
     t.steamDps = Math.max(t.st.steam > 0 ? t.steamDps : 0, hitDmg * .25 * str * (pm('steam', 'Blister') ? 1.4 : 1));
   } else if (el === 'sand') {
     if (pm('sand', 'Grit')) dur *= 1.5;
-    if (pm('sand', 'Bury') && t.st.sand > 0) t.stun = Math.max(t.stun, .3);
+    if (pm('sand', 'Bury') && t.st.sand > 0) stunE(t, .3);
     t.sandDps = pm('sand', 'Abrasion') ? Math.max(t.st.sand > 0 ? t.sandDps : 0, hitDmg * .2 * str) : 0;
   } else if (el === 'steel') {
     if (pm('steel', 'Rend')) t.bleedDps = Math.max(t.st.steel > 0 ? t.bleedDps : 0, hitDmg * .25 * str);
@@ -129,6 +152,8 @@ export function applyStatus(t: Ent, el: El, hitDmg: number, mods: Mods | null, b
     if (pm('plant', 'Overgrowth')) dur *= 1.5;
     // Roots have no number to scale, so status strength makes them hurt: 1 damage per second for every 10% strength.
     t.rootDps = (pm('plant', 'Thorns') ? hitDmg * .3 * str : 0) + 10 * (str - 1);
+    // plant's status is a root: strong creatures resist it like any other control
+    dur *= control(t, 'root');
   }
   t.st[el] = Math.max(t.st[el], dur);
 }
@@ -145,9 +170,9 @@ function react(cb: ComboDef, e: Enemy, hitDmg: number, mods: Mods): void {
     case 'steam': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) deal(o, d, cb.c, true); break;
     case 'forge': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) { deal(o, d, cb.c, true); o.st.steel = Math.max(o.st.steel, 4); } break;
     case 'overload': ring(e.x, e.y, 85, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 85)) { deal(o, d, cb.c, true); push(o, e.x, e.y, 320); } break;
-    case 'entangle': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) { deal(o, d, cb.c, true); o.st.plant = Math.max(o.st.plant, 2); } break;
-    case 'freeze': ring(e.x, e.y, 36, cb.c, .45); deal(e, d, cb.c, true); e.frozen = Math.max(e.frozen, 2); break;
-    case 'sandstorm': ring(e.x, e.y, 110, cb.c, .5); for (const o of enemiesNear(e.x, e.y, 110)) { deal(o, d, cb.c, true); o.cd = Math.max(o.cd, 2.5); o.stun = Math.max(o.stun, .4); } break;
+    case 'entangle': ring(e.x, e.y, 80, cb.c, .45); for (const o of enemiesNear(e.x, e.y, 80)) { deal(o, d, cb.c, true); rootE(o, 2); } break;
+    case 'freeze': ring(e.x, e.y, 36, cb.c, .45); deal(e, d, cb.c, true); freezeE(e, 2); break;
+    case 'sandstorm': ring(e.x, e.y, 110, cb.c, .5); for (const o of enemiesNear(e.x, e.y, 110)) { deal(o, d, cb.c, true); o.cd = Math.max(o.cd, 2.5); stunE(o, .4); } break;
   }
 }
 
@@ -167,7 +192,8 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   e.aggro = true;
   let d = base * (1 + mods.dmg);
   if (el === 'earth') d *= 1.3;
-  if (e.st[el] > 0 || Object.values(e.st).some(v => v > 0)) d *= 1 + mods.vsStatus;
+  // "+X% damage to Burning enemies": only the status of this spell's own element
+  if (e.st[el] > 0) d *= 1 + mods.vsStatus;
   if (e.st.fire > 0 && hm('fire', 'Searing')) d *= 1.2;
   if (e.hp >= e.max && hm('steel', 'Honed')) d *= 1.2;
   if (el === 'earth' && e.st.frost > 0 && M('frost', 'Brittle')) d *= 1.25;
@@ -199,9 +225,10 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     const others = BASE_ELS.filter(b => b !== el), extra = others[Math.floor(Math.random() * others.length)];
     e.st[extra] = Math.max(e.st[extra], .1);
   }
-  // Combo: a base element hitting an enemy that carries a different base element's status.
+  // Combo: two base elements' statuses meeting on one enemy. A hit that leaves no status (a ball's splash, a cone)
+  // sets none off; milestones that spread statuses to the splash will (fire's burn on the splash, for example).
   let reacted = false;
-  if (BASE_ELS.includes(el)) for (const other of BASE_ELS) {
+  if (BASE_ELS.includes(el) && !opts.noStatus) for (const other of BASE_ELS) {
     if (other === el || e.st[other] <= 0) continue;
     if (other === inf && !selfCombo(el, inf)) continue;
     const cb = comboFor(el, other);
@@ -220,7 +247,7 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
   if (wasStaggered && hm('earth', 'Quake')) { ring(e.x, e.y, 70, ELEMENTS.earth.c, .3); for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) deal(o, done * .3, ELEMENTS.earth.c, true); }
   if (wasBurning && hm('fire', 'Backdraft') && ++W.counters.backdraft % 5 === 0) explode(e);
   if (hm('water', 'Splash')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.water = Math.max(o.st.water, 3);
-  if (hm('water', 'Current')) { const dx = W.P.x - e.x, dy = W.P.y - e.y, dd = Math.hypot(dx, dy) || 1; e.kx += dx / dd * 180; e.ky += dy / dd * 180; }
+  if (hm('water', 'Current')) { const dx = W.P.x - e.x, dy = W.P.y - e.y, dd = Math.hypot(dx, dy) || 1; shove(e, dx / dd * 180, dy / dd * 180); }
   if (hm('water', 'Geyser') && ++W.counters.geyser % 7 === 0) { ring(e.x, e.y, 40, ELEMENTS.water.c, .4); line(e.x, e.y + 20, e.x, e.y - 60, ELEMENTS.water.c, 10, .35); deal(e, base * 1.5 * (1 + mods.dmg), ELEMENTS.water.c, true); }
   if (wasStaggered && hm('earth', 'Aftershock')) after(.5, () => { if (e.hp > 0) { ring(e.x, e.y, 26, ELEMENTS.earth.c); deal(e, done * .4, ELEMENTS.earth.c, true); } });
   if (hm('steel', 'Shrapnel')) { const o = nearestEnemy(e.x, e.y, 90, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.steel.c, 2); hitEnemy(o, base * .3, 'steel', mods, { noProc: true }); } }
@@ -233,12 +260,12 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     ring(e.x, e.y, 85, ELEMENTS.water.c, .45);
     for (const o of enemiesNear(e.x, e.y, 85)) hitEnemy(o, base * .5, 'water', mods, { noProc: true });
   }
-  if (hm('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) { o.kx += (e.x - o.x) * 4; o.ky += (e.y - o.y) * 4; }
-  if (crit && hm('frost', 'Flash freeze')) e.frozen = Math.max(e.frozen, M('frost', 'Permafrost') ? 1.5 : 1);
-  if (hm('frost', 'Absolute zero') && ++W.counters.frostHits % 10 === 0) { ring(e.x, e.y, 90, ELEMENTS.frost.c, .5); for (const o of enemiesNear(e.x, e.y, 90)) o.frozen = Math.max(o.frozen, 1.5); }
-  if (hm('steel', 'Lodestone')) for (const o of enemiesNear(e.x, e.y, 110)) if (o !== e) { o.kx += (e.x - o.x) * 3; o.ky += (e.y - o.y) * 3; }
+  if (hm('wind', 'Vortex')) for (const o of enemiesNear(e.x, e.y, 100)) if (o !== e) shove(o, (e.x - o.x) * 4, (e.y - o.y) * 4);
+  if (crit && hm('frost', 'Flash freeze')) freezeE(e, M('frost', 'Permafrost') ? 1.5 : 1);
+  if (hm('frost', 'Absolute zero') && ++W.counters.frostHits % 10 === 0) { ring(e.x, e.y, 90, ELEMENTS.frost.c, .5); for (const o of enemiesNear(e.x, e.y, 90)) freezeE(o, 1.5); }
+  if (hm('steel', 'Lodestone')) for (const o of enemiesNear(e.x, e.y, 110)) if (o !== e) shove(o, (e.x - o.x) * 3, (e.y - o.y) * 3);
   if (hm('steel', 'Guillotine') && e.tier !== 'boss' && e.hp > 0 && e.hp < e.max * .15) { e.hp = 0; txt(e.x, e.y - 30, 'Executed', ELEMENTS.steel.c, true); }
-  if (hm('plant', 'Creep')) { const o = nearestEnemy(e.x, e.y, 110, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.plant.c, 2); o.st.plant = Math.max(o.st.plant, 1.2); } }
+  if (hm('plant', 'Creep')) { const o = nearestEnemy(e.x, e.y, 110, [e]); if (o) { line(e.x, e.y, o.x, o.y, ELEMENTS.plant.c, 2); rootE(o, 1.2); } }
   if (e.st.water > 0 && hm('lightning', 'Arc flash')) for (const o of W.E) if (o !== e && o.hp > 0 && o.st.water > 0 && Math.hypot(o.x - e.x, o.y - e.y) < 160) { line(e.x, e.y, o.x, o.y, ELEMENTS.lightning.c, 2); deal(o, done * .3, ELEMENTS.lightning.c, true); }
   if (hm('sand', 'Dust')) for (const o of enemiesNear(e.x, e.y, 60)) if (o !== e) o.st.sand = Math.max(o.st.sand, 2);
   if (hm('steam', 'Whiteout')) for (const o of enemiesNear(e.x, e.y, 70)) if (o !== e) applyStatus(o, 'steam', done * .5, mods, true, W.P.x, W.P.y);
@@ -342,7 +369,7 @@ export function enemyDied(e: Enemy): void {
   if (e.st.lightning > 0 && M('lightning', 'Discharge')) { ring(e.x, e.y, 75, ELEMENTS.lightning.c, .4); for (const o of near(75)) deal(o, ref * 2, ELEMENTS.lightning.c, true); }
   if (e.st.water > 0 && M('water', 'Healing tide')) W.P.hp = Math.min(W.P.max, W.P.hp + W.P.max * .03);
   if (e.st.water > 0 && M('water', 'Riptide')) { ring(e.x, e.y, 90, ELEMENTS.water.c); for (const o of near(90)) o.st.water = Math.max(o.st.water, 4); }
-  if (e.st.plant > 0 && M('plant', 'Spores')) { ring(e.x, e.y, 90, ELEMENTS.plant.c); for (const o of near(90)) o.st.plant = Math.max(o.st.plant, 1.5); }
+  if (e.st.plant > 0 && M('plant', 'Spores')) { ring(e.x, e.y, 90, ELEMENTS.plant.c); for (const o of near(90)) rootE(o, 1.5); }
   if (e.st.plant > 0 && M('plant', 'Grove')) W.SU.push({ kind: 'sapling', x: e.x, y: e.y, t: 8, el: 'plant', dmg: ref, cd: 0 });
   if (e.frozen > 0 && M('frost', 'Glacial')) { ring(e.x, e.y, 75, ELEMENTS.frost.c); for (const o of near(75)) deal(o, ref * 2, ELEMENTS.frost.c, true); }
   if (e.st.steel > 0 && M('steel', 'Bladestorm')) for (let i = 0; i < 4; i++) {
@@ -382,6 +409,8 @@ export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): voi
       .forEach(o => { line(t.x, t.y, o.x, o.y, ELEMENTS.fire.c, 2); o.st.fire = 3; o.burnDps = t.burnDps; o.burnStacks = 1; });
   }
   if (t.st.fire <= 0) t.burnStacks = 0;
+  const cr = (t as Enemy).ccRes;
+  if (cr) { const c = CONTROL[(t as Enemy).tier as 'elite' | 'boss']; for (const k of CC_KINDS) cr[k] = Math.max(0, cr[k] - c.decay * dt); }
   t.stunCd = Math.max(0, t.stunCd - dt); t.stun = Math.max(0, t.stun - dt); t.frozen = Math.max(0, t.frozen - dt); t.web = Math.max(0, t.web - dt);
 }
 export function tickWorldEffects(dt: number): void {

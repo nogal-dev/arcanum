@@ -80,7 +80,7 @@ export const FORMS: Record<Form, FormDef> = {
     [14, 'Return', 'The chain comes back to its first target.', 'Leech', 'Each enemy the chain hits gives back 1 mana.', 'The chain returns to its first target and feeds you mana.'],
     [21, 'Overcharge', 'Each jump hits harder instead of weaker.', 'Storm chain', 'Two more jumps.', 'Two more jumps, each hitting harder than the last.'],
     [30, 'Web', 'Chained enemies share 20% of the damage any of them takes.', 'Static web', 'Chained enemies are stunned for 0.3 seconds.', 'Chained enemies share damage and are stunned.']] },
-  lance: { id: 'lance', name: 'Lance', kind: 'base', ang: 30, desc: 'A line toward your aim that pierces everything in its path.', miles: [
+  lance: { id: 'lance', name: 'Lance', kind: 'base', ang: 30, desc: 'A line that grows from your gem toward your aim, piercing everything in its path.', miles: [
     [3, 'Reach', 'Lances are 30% longer.', 'Thrust', 'The first enemy hit takes 25% more damage.', 'Lances are 30% longer, and the first enemy hit takes 25% more.'],
     [8, 'Impale', 'The first enemy hit is pinned for a moment.', 'Skewer', 'Each enemy pierced makes the lance 15% stronger for the next.', 'The first enemy is pinned, and each enemy pierced strengthens the lance.'],
     [14, 'Twin', 'Fires two parallel lances at 75% damage.', 'Triple', 'Fires three parallel lances at 55% damage.', 'Fires three parallel lances at 75% damage.'],
@@ -92,7 +92,7 @@ export const FORMS: Record<Form, FormDef> = {
     [14, 'Double', 'A second wave follows the first.', 'Fan', 'Waves roll out in three directions at 60% damage.', 'Three waves roll out, each followed by a second.'],
     [21, 'Crash', 'Waves burst when they reach the end of their path.', 'Rebound', 'Waves roll back toward you, hitting again for 60%.', 'Waves burst at the end, then roll back.'],
     [30, 'Tsunami', 'Waves grow larger the farther they travel.', 'Maelstrom', 'Waves leave a whirlpool where they end.', 'Waves grow as they travel and leave a whirlpool.']] },
-  nova: { id: 'nova', name: 'Nova', kind: 'base', ang: 150, desc: 'A ring that hits everything around you.', miles: [
+  nova: { id: 'nova', name: 'Nova', kind: 'base', ang: 150, desc: 'A ring that spreads out from you, hitting everything it reaches.', miles: [
     [3, 'Wide', 'Radius is 25% larger.', 'Dense', 'Nova deals 25% more damage.', 'Radius is 25% larger and nova deals 25% more damage.'],
     [8, 'Echo', 'A second, weaker nova follows half a second later.', 'Recoil', 'Nova throws enemies away from you.', 'Nova throws enemies back, and a second nova follows.'],
     [14, 'Implode', 'Pulls enemies inward before it hits.', 'Shockwave', 'Nova stuns enemies for 0.4 seconds.', 'Nova pulls enemies in, then stuns them.'],
@@ -102,7 +102,7 @@ export const FORMS: Record<Form, FormDef> = {
     [3, 'Steady', 'The stream reaches 20% further.', 'Focus point', 'The stream deals 20% more damage.', 'The stream reaches 20% further and hits 20% harder.'],
     [8, 'Intensify', 'The stream grows 10% stronger every second you hold it, up to 50%.', 'Siphon', 'Each stream hit gives back 2% of your mana.', 'The stream grows stronger as you hold it and feeds your mana.'],
     [14, 'Split stream', 'The stream also strikes a second enemy near the first.', 'Penetrate', 'The stream passes through its first target to the one behind.', 'The stream pierces its target and splits to another nearby.'],
-    [21, 'Efficient', 'Channelled spells drain 30% less mana.', 'Fluid', 'You move 30% faster while channelling.', 'Channelling drains 30% less and you move 30% faster.'],
+    [21, 'Efficient', 'Every held spell (channel, orbit, beam, aura) drains 30% less mana.', 'Fluid', 'You move 30% faster while channelling.', 'Every held spell drains 30% less, and you move 30% faster while channelling.'],
     [30, 'Torrent', 'Every 3 seconds held, the stream surges for 300%.', 'Unbroken', 'While channelling, your other spells recover 30% faster.', 'The stream surges every 3 seconds, and your other spells recover faster.']] },
   shield: { id: 'shield', name: 'Shield', kind: 'base', ang: 0, desc: 'Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.', miles: [
     [3, 'Wide', 'The shield is 40% wider.', 'Lasting', 'The shield stays up 50% longer.', 'The shield is 40% wider and stays up 50% longer.'],
@@ -265,11 +265,11 @@ export const BALL_SIG: Record<El, BallSig> = {
   steam: { dmg: .85, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'puff', desc: 'Leaves a small puff of steam that scalds anyone in it for a moment.' },
 };
 
-/** Lances: an instant line that pierces everything; each element plays with that line (along it, at its tip, behind it). */
+/** Lances: a line that grows from the gem and pierces everything; each element plays with that line (along it, at its tip, behind it). */
 export const LANCE_SIG: Record<El, { dmg: number; desc: string }> = {
   fire: { dmg: 1, desc: 'Leaves a strip of burning ground along its line for a couple of seconds.' },
   water: { dmg: .85, desc: 'A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.' },
-  earth: { dmg: .95, desc: 'A row of stone spikes bursts up a moment later, stunning whatever they catch.' },
+  earth: { dmg: .95, desc: 'Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch.' },
   wind: { dmg: .85, desc: 'A vacuum line that drags the enemies it hits toward you.' },
   lightning: { dmg: 1.05, desc: 'Forks at its tip, jumping to up to two more enemies nearby.' },
   steel: { dmg: 1.15, desc: 'Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.' },
@@ -278,3 +278,30 @@ export const LANCE_SIG: Record<El, { dmg: number; desc: string }> = {
   sand: { dmg: .9, desc: 'A sandblast that scours everything in the line at double strength.' },
   steam: { dmg: .9, desc: 'Leaves a wall of scalding steam along its line for a couple of seconds.' },
 };
+
+// ---------- control on strong creatures ----------
+/**
+ * Kinds of control: stuns (and staggers), freezes, roots and holds, and pushes and pulls.
+ * Elites and bosses take less of each, and resist each kind more every time it lands on them; the resistance fades
+ * when that kind is left alone for a while. So a control mage can keep a boss locked down by mixing kinds (frost,
+ * then roots, then a stun), but not forever with one, and never three enemies at once. Normal creatures take it all.
+ */
+export type CC = 'stun' | 'freeze' | 'root' | 'move';
+export const CC_KINDS: CC[] = ['stun', 'freeze', 'root', 'move'];
+export const CC_NAME: Record<CC, string> = { stun: 'Stun', freeze: 'Freeze', root: 'Root', move: 'Push' };
+export const CC_EL: Record<CC, El> = { stun: 'earth', freeze: 'frost', root: 'plant', move: 'wind' };
+/** take: share of the control that lands when fresh (pushes have their own); step: resistance added by each one that lands;
+ *  cap: the most resistance it can build; decay: resistance lost per second. */
+export const CONTROL: Record<'elite' | 'boss', { take: number; moveTake: number; step: number; cap: number; decay: number }> = {
+  elite: { take: .8, moveTake: .7, step: .12, cap: .6, decay: .1 },
+  boss: { take: .45, moveTake: .3, step: .2, cap: .85, decay: .07 },
+};
+
+// ---------- how fast magic travels from the gem ----------
+/**
+ * Nothing starts out instant: a lance grows from your gem toward your aim, a nova and an aura's pulse spread out from you,
+ * a channel's stream and a beam reach out to their length, a chain jumps from one enemy to the next. Spell speed makes
+ * all of it faster. (An instant lance or nova is something mastery could grant later, not where a spell starts.)
+ * Units per second; chain: seconds between jumps.
+ */
+export const TRAVEL = { lance: 1400, nova: 650, aura: 520, channel: 1100, beam: 1600, chainJump: .07, trapArm: .9 };
