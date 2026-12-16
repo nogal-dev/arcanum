@@ -10,7 +10,7 @@ import { inLava } from './solids';
 const BASE_STATUS: Record<El, number> = { fire: 3, earth: 1.5, wind: 1.5, water: 4, frost: 3, lightning: 3, steel: 4, plant: 1.5, steam: 3, sand: 3 };
 
 /** Optional extra for a hit: skip procs to avoid chains of procs triggering each other. */
-export interface HitOpts { noProc?: boolean; form?: Form }
+export interface HitOpts { noProc?: boolean; form?: Form; noStatus?: boolean }
 
 // ---------- damage ----------
 function takenMult(t: Ent, byPlayer: boolean): number {
@@ -53,6 +53,7 @@ export function deal(t: Ent, amount: number, c: string, byPlayer: boolean, share
 export function speedFactor(e: Ent, byPlayerMilestones: boolean): number {
   if (e.stun > 0 || e.frozen > 0 || e.st.plant > 0) return 0;
   let f = 1;
+  if (e.held > 0) f *= .25;
   if (e.st.frost > 0) f *= 1 - Math.min(.8, (byPlayerMilestones && M('frost', 'Chill') ? .4 : .25) * e.mag.frost);
   if (e.st.water > 0 && byPlayerMilestones && M('water', 'Undertow')) f *= .75;
   if (e.st.earth > 0 && byPlayerMilestones && M('earth', 'Anchor')) f *= .6;
@@ -207,7 +208,7 @@ export function hitEnemy(e: Enemy, base: number, el: El, mods: Mods, opts: HitOp
     if (!cb) continue;
     e.st[other] = 0; if (other === 'water') e.soak = 0; react(cb, e, done, mods); reacted = true; break;
   }
-  if (!reacted) applyStatus(e, el, done, mods, true, W.P.x, W.P.y);
+  if (!reacted && !opts.noStatus) applyStatus(e, el, done, mods, true, W.P.x, W.P.y);
   if (inf && e.hp > 0) {
     // The infused element leaves its status: a chance at tier 1, always at tier 2, at full strength at tier 3.
     const tier = infTier(inf);
@@ -364,6 +365,7 @@ function pointNearLine(t: Ent, a: Ent, b: Ent): boolean {
 // ---------- per-frame status upkeep ----------
 let wildT = 0, stormT = 0;
 export function tickStatus(t: Ent, dt: number, byPlayerMilestones: boolean): void {
+  t.held = Math.max(0, t.held - dt);
   const burning = t.st.fire > 0;
   if (burning) t.hp -= t.burnDps * t.burnStacks * dt * (t.team === 'enemy' ? takenMult(t, true) : 1);
   if (t.st.plant > 0 && t.rootDps > 0) t.hp -= t.rootDps * dt;

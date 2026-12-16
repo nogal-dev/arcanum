@@ -18,7 +18,7 @@ export function makeEnemy(type: string, x: number, y: number, lvl: number, tier:
 /** Fill the current zone with its packs and boss. */
 export function populate(zoneId: string): void {
   const z = ZONES[zoneId], [lo, hi] = zoneLevels(zoneId);
-  W.E = []; W.PR = []; W.TR = []; W.WV = []; W.TE = []; W.SU = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
+  W.E = []; W.PR = []; W.TR = []; W.WV = []; W.TE = []; W.SU = []; W.ZN = []; W.FX = []; W.TX = []; W.delayed = []; W.EO = [];
   let seed = 1;
   const rnd = () => { seed = (seed * 9301 + 49297) % 233280; return seed / 233280; };
   z.spawns.forEach((sp, i) => {

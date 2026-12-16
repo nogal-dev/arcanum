@@ -21,6 +21,8 @@ export interface Ent {
   /** Extra damage taken from Erosion, 0 to 0.3. */
   erode: number;
   stun: number; kx: number; ky: number;
+  /** Held in a sand cloud (seconds): barely able to move. Time spent on ice, toward freezing. */
+  held: number; iceT: number;
   /** Times of recent staggers, for Petrify. */
   stagHits: number[];
   chillN: number;
@@ -64,6 +66,9 @@ export interface Proj {
   fall: number; scatter: number; splitImpact: boolean; sr: number;
   /** Times an enemy projectile can still rebound off the walls. */
   wall?: number;
+  /** Element signature (balls): share of damage to the splash, knockback and stun on a direct hit, a jump to another
+   * enemy, what it leaves on the ground (and whether it already did), and a bigger zone for meteors. */
+  spct?: number; knock?: number; stun?: number; chain?: number; zone?: import('./data/magic').ZoneKind; zoned?: boolean; big?: boolean;
 }
 export interface TrapE {
   team: Team; x: number; y: number; t: number; trap: boolean; life: number;
@@ -82,6 +87,8 @@ export interface Tele {
   /** Set when the dungeon itself attacks: it teaches the element but no form. */
   hazard?: boolean;
 }
+/** Something left on the ground by a spell (element signatures): a whirlpool, a cloud, ice, a seed... */
+export interface Zone { kind: import('./data/magic').ZoneKind; x: number; y: number; r: number; t: number; life: number; cd: number; el: El; dmg: number; mods: Mods; sprout?: boolean }
 export interface Summon { kind: 'sapling' | 'tornado'; x: number; y: number; t: number; el: El; dmg: number; cd: number }
 export interface Fx { type: 'ring' | 'line'; x: number; y: number; x2: number; y2: number; r: number; c: string; w: number; life: number; t: number }
 export interface Txt { x: number; y: number; s: string; c: string; t: number; big: boolean }

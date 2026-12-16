@@ -230,3 +230,33 @@ export const FORM_BASE: Record<Form, { dmg: number; cd: number; mana: number }> 
   shield: { dmg: 12, cd: 2, mana: 10 },
   channel: { dmg: 5, cd: 0, mana: 15 }, orbit: { dmg: 9, cd: 0, mana: 12 }, beam: { dmg: 7, cd: 0, mana: 20 }, aura: { dmg: 7, cd: 0, mana: 17 },
 };
+
+// ---------- element signatures: each element has a role, and each element-form pair its own behaviour around it ----------
+// Roles: fire burst, lightning chains, steel single target, earth impact control, sand holding, frost slowing to freezing,
+// plant snaring, water grouping, wind moving enemies, steam lingering damage. Control elements hit softer; damage elements
+// control nothing. The same element does not do the same thing on every form: each pair is designed by hand (ball first).
+export type ZoneKind = 'whirl' | 'cloud' | 'ice' | 'seed' | 'steam';
+export interface BallSig {
+  /** Damage and speed against the plain ball; projectile size. */
+  dmg: number; speed: number; r: number;
+  /** Splash around the impact: radius (the plain ball is 30) and share of the damage. */
+  splash: number; splashPct: number;
+  /** Extra enemies passed through; knockback and stun on a direct hit; a jump to another enemy (share of the damage). */
+  pierce?: number; knock?: number; stun?: number; chain?: number;
+  /** What it leaves on the ground where it lands (or where it ends its flight). */
+  zone?: ZoneKind;
+  /** For the spellbook. */
+  desc: string;
+}
+export const BALL_SIG: Record<El, BallSig> = {
+  fire: { dmg: 1, speed: 1, r: 7, splash: 70, splashPct: .7, desc: 'Explodes on impact, burning everything around it.' },
+  lightning: { dmg: 1.05, speed: 1.15, r: 6, splash: 0, splashPct: 0, chain: .6, desc: 'Strikes, then jumps to the nearest other enemy.' },
+  steel: { dmg: 1.35, speed: 1, r: 6, splash: 0, splashPct: 0, pierce: 1, desc: 'A heavy slug: hits hardest, and punches through one enemy.' },
+  earth: { dmg: 1.1, speed: .72, r: 10, splash: 0, splashPct: 0, knock: 300, stun: .5, desc: 'Slow and heavy: knocks back and stuns what it hits.' },
+  wind: { dmg: .85, speed: 1.45, r: 6, splash: 20, splashPct: .3, knock: 420, desc: 'Fast, and blasts enemies away.' },
+  water: { dmg: .8, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'whirl', desc: 'Bursts into a whirlpool that drags nearby enemies together.' },
+  sand: { dmg: .75, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'cloud', desc: 'Bursts into a cloud of sand that holds enemies inside, barely able to move.' },
+  frost: { dmg: .8, speed: 1, r: 7, splash: 0, splashPct: 0, zone: 'ice', desc: 'Leaves a patch of ice: enemies on it slow, and freeze if they stay.' },
+  plant: { dmg: .8, speed: 1, r: 7, splash: 0, splashPct: 0, zone: 'seed', desc: 'Plants a seed that bursts into roots a moment later, snaring everything around.' },
+  steam: { dmg: .8, speed: 1, r: 8, splash: 0, splashPct: 0, zone: 'steam', desc: 'Leaves a scalding cloud that keeps burning whatever stands in it.' },
+};

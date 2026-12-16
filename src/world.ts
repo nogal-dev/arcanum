@@ -1,4 +1,4 @@
-import type { El, Ent, Enemy, Fx, Mods, Player, Proj, TrapE, Summon, Tele, Txt, WaveE, Form } from './types';
+import type { El, Ent, Enemy, Fx, Mods, Player, Proj, TrapE, Summon, Zone, Tele, Txt, WaveE, Form } from './types';
 
 /** The view is always 600 units tall; its width follows the window's shape, so wider screens see more of the world. */
 export const VH = 600;
@@ -13,7 +13,7 @@ export type Mode = 'start' | 'play' | 'menu' | 'dead';
 export function blankEnt(): Omit<Ent, 'team' | 'x' | 'y' | 'r' | 'hp' | 'max' | 'sp'> {
   return {
     st: { fire: 0, earth: 0, wind: 0, water: 0, steel: 0, plant: 0, frost: 0, lightning: 0, steam: 0, sand: 0 },
-    burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, bleedDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, soak: 0, lavaT: 0, stunCd: 0, mag: { fire: 1, earth: 1, wind: 1, water: 1, steel: 1, plant: 1, frost: 1, lightning: 1, steam: 1, sand: 1 }, frozen: 0, web: 0, webId: 0,
+    held: 0, iceT: 0, burnDps: 0, burnStacks: 0, rootDps: 0, steamDps: 0, sandDps: 0, bleedDps: 0, erode: 0, stun: 0, kx: 0, ky: 0, stagHits: [], chillN: 0, soak: 0, lavaT: 0, stunCd: 0, mag: { fire: 1, earth: 1, wind: 1, water: 1, steel: 1, plant: 1, frost: 1, lightning: 1, steam: 1, sand: 1 }, frozen: 0, web: 0, webId: 0,
   };
 }
 
@@ -32,7 +32,7 @@ export const W = {
   snapAfter: null as { id: string; trouble: string; t: number; tries: number } | null,
   card: null as { title: string; sub: string; rows: import('./troubles').CardRow[]; c: string; good: boolean; big: boolean; t: number; life: number } | null,
   E: [] as Enemy[], PR: [] as Proj[], TR: [] as TrapE[], WV: [] as WaveE[], TE: [] as Tele[],
-  SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
+  ZN: [] as Zone[], SU: [] as Summon[], FX: [] as Fx[], TX: [] as Txt[],
   delayed: [] as { t: number; fn: () => void }[],
   cds: [0, 0, 0, 0],
   cam: { x: 0, y: 0 },

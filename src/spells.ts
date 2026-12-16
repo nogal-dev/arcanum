@@ -1,5 +1,5 @@
 import type { El, Form, Mods, Proj, Enemy, Ent, WaveE } from './types';
-import { ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
+import { BALL_SIG, type ZoneKind, ELEMENTS, FORM_BASE, HELD, color } from './data/magic';
 import { S, M, merged, modsFor, unlocked, gain, charStat, landmark, slotInfusion } from './state';
 import { W, ring, line, after, enemiesNear, nearestEnemy, onSegment, shieldCovers } from './world';
 import { ZONES } from './data/world';
@@ -69,6 +69,40 @@ export function castSlot(i: number, tx: number, ty: number): void {
   CAST[form]!(el, base, mods, tx, ty);
 }
 
+// ---------- zones left on the ground by element signatures ----------
+const ZONE_SIZE: Record<ZoneKind, [number, number]> = { whirl: [95, 1.4], cloud: [85, 3], ice: [75, 4], seed: [75, 1.8], steam: [80, 3.5] };
+function spawnZone(p: Proj, x: number, y: number): void {
+  const [r, life] = ZONE_SIZE[p.zone!], mods = p.mods || ZERO;
+  W.ZN.push({ kind: p.zone!, x, y, r: r * (1 + mods.area) * (p.big ? 1.5 : 1), t: 0, life, cd: 0, el: p.el, dmg: p.dmg, mods });
+}
+function updateZones(dt: number): void {
+  for (const z of W.ZN) {
+    z.t += dt; z.cd -= dt;
+    const inside = enemiesNear(z.x, z.y, z.r), tick = z.cd <= 0;
+    if (tick) z.cd = z.kind === 'ice' ? .25 : .5;
+    if (z.kind === 'whirl') {
+      // drags everything toward the middle, and soaks it
+      for (const e of inside) { if (e.trouble) continue; const d = Math.hypot(z.x - e.x, z.y - e.y) || 1, k = (e.tier === 'boss' ? .25 : 1) * 520 * dt; e.kx += (z.x - e.x) / d * k * 6; e.ky += (z.y - e.y) / d * k * 6; }
+      if (tick) for (const e of inside) hitEnemy(e, z.dmg * .1, z.el, z.mods, { noProc: true });
+    } else if (z.kind === 'cloud') {
+      for (const e of inside) e.held = Math.max(e.held, e.tier === 'boss' ? .1 : .35);
+      if (tick) for (const e of inside) hitEnemy(e, z.dmg * .06, z.el, z.mods, { noProc: true });
+    } else if (z.kind === 'ice') {
+      if (tick) for (const e of inside) {
+        e.iceT += .25;
+        if (e.iceT >= (e.tier === 'boss' ? 3 : 1.5)) { e.iceT = 0; e.frozen = Math.max(e.frozen, e.tier === 'boss' ? .4 : 1); ring(e.x, e.y, e.r + 8, '#dff4ff', .3); }
+        if (e.iceT % .5 < .01) hitEnemy(e, z.dmg * .05, z.el, z.mods, { noProc: true });
+      }
+    } else if (z.kind === 'seed') {
+      // a moment later, roots burst out and hold everything around
+      if (!z.sprout && z.t >= .7) { z.sprout = true; ring(z.x, z.y, z.r, ELEMENTS.plant.c, .4); for (const e of inside) { hitEnemy(e, z.dmg * .3, z.el, z.mods, { noProc: true }); e.st.plant = Math.max(e.st.plant, e.tier === 'boss' ? .5 : 1.8); } }
+    } else if (z.kind === 'steam') {
+      if (tick) for (const e of inside) hitEnemy(e, z.dmg * .22, z.el, z.mods, { noProc: true });
+    }
+  }
+  W.ZN = W.ZN.filter(z => z.t < z.life);
+}
+
 type Caster = (el: El, base: number, mods: Mods, tx: number, ty: number) => void;
 const CAST: Partial<Record<Form, Caster>> = {
   shield(el, base, mods, tx, ty) {
@@ -79,8 +113,8 @@ const CAST: Partial<Record<Form, Caster>> = {
     W.chan.forEach((_, j) => release(j));
   },
   ball(el, base, mods, tx, ty) {
-    const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x);
-    const speed = 430 * (1 + mods.speed) * (M('ball', 'Swift') ? 1.3 : 1);
+    const P = W.P, a0 = Math.atan2(ty - P.y, tx - P.x), sig = BALL_SIG[el];
+    const speed = 430 * sig.speed * (1 + mods.speed) * (M('ball', 'Swift') ? 1.3 : 1);
     let n = 1, each = 1;
     if (merged('ball', 21)) n = 6; else if (M('ball', 'Barrage')) { n = 5; each = .8; } else if (M('ball', 'Volley')) n = 3;
     const bounce = M('ball', 'Bounce') || M('ball', 'Ricochet') ? (M('ball', 'Bounce') ? 3 : 1) : 0;
@@ -91,10 +125,11 @@ const CAST: Partial<Record<Form, Caster>> = {
       const a = a0 + (k - (n - 1) / 2) * .14;
       W.PR.push({
         team: 'player', x: P.x, y: P.y, vx: Math.cos(a) * speed, vy: Math.sin(a) * speed, life: 520 * (1 + mods.range) / speed,
-        el, form: 'ball', dmg: base * each * (meteor ? 3 : 1), r: meteor ? 14 : 7, mods,
-        pierce: (M('ball', 'Pierce') ? 1 : 0) + (carried(el, mods, 'wind', 'Razor') ? 1 : 0) + (carried(el, mods, 'steel', 'Piercing') ? 1 : 0),
+        el, form: 'ball', dmg: base * sig.dmg * each * (meteor ? 3 : 1), r: (meteor ? 2 : 1) * sig.r, mods,
+        pierce: (sig.pierce || 0) + (M('ball', 'Pierce') ? 1 : 0) + (carried(el, mods, 'wind', 'Razor') ? 1 : 0) + (carried(el, mods, 'steel', 'Piercing') ? 1 : 0),
+        spct: sig.splashPct, knock: sig.knock, stun: sig.stun, chain: sig.chain, zone: sig.zone, big: meteor,
         hit: [], child: false, bounce, fall, homing: carried(el, mods, 'steel', 'Magnetic'), near: 9e9,
-        scatter: M('ball', 'Scatter') ? .22 : -1, splitImpact: M('ball', 'Split'), sr: (meteor ? 60 : 30) * (1 + mods.area),
+        scatter: M('ball', 'Scatter') ? .22 : -1, splitImpact: M('ball', 'Split'), sr: (meteor ? 2 : 1) * sig.splash * (1 + mods.area),
       });
     }
   },
@@ -406,9 +441,16 @@ export function updateSpells(dt: number): void {
     const t = W.E.find(e => e.hp > 0 && !p.hit.includes(e) && Math.hypot(e.x - p.x, e.y - p.y) < e.r + p.r);
     if (!t) continue;
     const mods = p.mods || ZERO;
-    ring(p.x, p.y, p.sr, ELEMENTS[p.el].c, .22);
+    ring(p.x, p.y, Math.max(p.sr, 16), ELEMENTS[p.el].c, .22);
     hitEnemy(t, p.dmg, p.el, mods, { form: p.form, noProc: p.child && p.mods === null });
-    for (const o of enemiesNear(p.x, p.y, p.sr)) if (o !== t) hitEnemy(o, p.dmg * .35, p.el, mods, { noProc: true });
+    const spct = p.spct ?? .35;
+    // the splash hurts, but only the main target gets the element's status (milestones can widen that later)
+    if (p.sr > 0 && spct > 0) for (const o of enemiesNear(p.x, p.y, p.sr)) if (o !== t) hitEnemy(o, p.dmg * spct, p.el, mods, { noProc: true, noStatus: p.form === 'ball' && !!p.spct });
+    // the element's signature on a direct hit: a shove, a stun, a jump to another enemy, something left on the ground
+    if (p.knock && !t.trouble) { const a = Math.atan2(p.vy, p.vx), k = t.tier === 'boss' ? .3 : 1; t.kx += Math.cos(a) * p.knock * k; t.ky += Math.sin(a) * p.knock * k; }
+    if (p.stun && !t.trouble) t.stun = Math.max(t.stun, p.stun * (t.tier === 'boss' ? .4 : 1));
+    if (p.chain) { const n = nearestEnemy(t.x, t.y, 200, [...p.hit, t]); if (n) { line(t.x, t.y, n.x, n.y, ELEMENTS[p.el].c, 3, .25); hitEnemy(n, p.dmg * p.chain, p.el, mods, { noProc: true }); } }
+    if (p.zone && !p.zoned && !p.child) { p.zoned = true; spawnZone(p, p.x, p.y); }
     p.hit.push(t);
     if (p.splitImpact && !p.child) {
       const a = Math.atan2(p.vy, p.vx), sp = Math.hypot(p.vx, p.vy);
@@ -421,6 +463,9 @@ export function updateSpells(dt: number): void {
     }
     p.life = 0;
   }
+  // A ball that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).
+  for (const p of W.PR) if (p.team === 'player' && p.life <= 0 && p.zone && !p.zoned && !p.child) { p.zoned = true; spawnZone(p, p.x, p.y); }
+  updateZones(dt);
   // Enemy projectiles that passed close to you without hitting were dodged.
   for (const p of W.PR) if (p.team === 'enemy' && p.life <= 0 && !p.hit.includes(P) && p.near < P.r + 34) dodged(p.el, p.form);
   W.PR = W.PR.filter(p => p.life > 0).concat(spawned);

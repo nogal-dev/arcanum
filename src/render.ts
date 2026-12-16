@@ -222,6 +222,29 @@ export function draw(): void {
     ctx.strokeStyle = c; ctx.lineWidth = 2; ctx.setLineDash(r.trap ? [3, 7] : [7, 5]); circle(r.x, r.y, r.r); ctx.stroke(); ctx.setLineDash([]);
     ctx.globalAlpha = r.team === 'enemy' ? .25 : .15; ctx.fillStyle = c; circle(r.x, r.y, r.r); ctx.fill(); ctx.globalAlpha = 1;
   }
+  // zones left on the ground by element signatures (under everything that moves)
+  for (const z of W.ZN) {
+    const fade = Math.min(1, z.t / .15, (z.life - z.t) / .4), c = ELEMENTS[z.el].c;
+    ctx.save(); ctx.globalAlpha = Math.max(0, fade);
+    if (z.kind === 'whirl') {
+      ctx.fillStyle = 'rgba(40,110,200,.18)'; circle(z.x, z.y, z.r); ctx.fill();
+      ctx.strokeStyle = c; ctx.lineWidth = 3;
+      for (let i = 0; i < 3; i++) { const a = W.time * 5 + i * 2.1; ctx.beginPath(); ctx.arc(z.x, z.y, z.r * (.35 + i * .22), a, a + 2.2); ctx.stroke(); }
+    } else if (z.kind === 'cloud') {
+      for (let i = 0; i < 9; i++) { const a = i * .7 + W.time * .8, rr = z.r * (.25 + .5 * hash(i + 3)); ctx.fillStyle = 'rgba(216,190,128,.42)'; circle(z.x + Math.cos(a) * rr, z.y + Math.sin(a) * rr, z.r * .45); ctx.fill(); }
+    } else if (z.kind === 'ice') {
+      ctx.fillStyle = 'rgba(200,236,255,.42)'; circle(z.x, z.y, z.r); ctx.fill(); ctx.strokeStyle = 'rgba(255,255,255,.8)'; ctx.lineWidth = 2; ctx.stroke();
+      ctx.lineWidth = 1.2; ctx.beginPath(); for (let i = 0; i < 6; i++) { const a = hash(i + z.x) * TAU; ctx.moveTo(z.x, z.y); ctx.lineTo(z.x + Math.cos(a) * z.r * .9, z.y + Math.sin(a) * z.r * .9); } ctx.stroke();
+    } else if (z.kind === 'seed') {
+      if (!z.sprout) { ctx.fillStyle = c; circle(z.x, z.y, 6); ctx.fill(); ctx.strokeStyle = c; ctx.lineWidth = 2; circle(z.x, z.y, z.r * (z.t / .7)); ctx.stroke(); }
+      else { ctx.strokeStyle = '#3f8a3a'; ctx.lineWidth = 4; ctx.lineCap = 'round';
+        for (let i = 0; i < 9; i++) { const a = i / 9 * TAU + hash(i + 9), L = z.r * (.6 + .4 * hash(i + 2)); ctx.beginPath(); ctx.moveTo(z.x, z.y); ctx.quadraticCurveTo(z.x + Math.cos(a + .5) * L * .5, z.y + Math.sin(a + .5) * L * .5, z.x + Math.cos(a) * L, z.y + Math.sin(a) * L); ctx.stroke(); }
+        ctx.lineCap = 'butt'; }
+    } else if (z.kind === 'steam') {
+      for (let i = 0; i < 8; i++) { const ph = (W.time * .5 + i / 8) % 1, a = hash(i + 5) * TAU, rr = z.r * .6 * hash(i + 7); ctx.fillStyle = `rgba(242,214,208,${(.45 * (1 - ph)).toFixed(2)})`; circle(z.x + Math.cos(a) * rr, z.y + Math.sin(a) * rr - ph * 30, z.r * (.3 + .25 * ph)); ctx.fill(); }
+    }
+    ctx.restore();
+  }
   for (const s of W.SU) {
     const c = ELEMENTS[s.el].c;
     if (s.kind === 'tornado') { ctx.strokeStyle = c; ctx.lineWidth = 2; for (let i = 0; i < 3; i++) { circle(s.x, s.y, 16 + i * 14 + (W.time * 40 % 14)); ctx.stroke(); } }
