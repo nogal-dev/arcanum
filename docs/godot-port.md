@@ -52,6 +52,16 @@ The owner decided (16 December) that **playing with a controller is a goal**. It
 - **Four slots on a controller:** the face or shoulder buttons map naturally to four spells, and held forms (channel, beam, shield) need buttons that can be held. Agree the default layout with the owner before v0.50.
 - **Tests:** the test hooks can inject actions (`Input.action_press`) and a stick vector, so both devices are checked by the same scripts.
 
+## English and Spanish from the first line
+
+The owner decided the game ships in English and Spanish. Godot has translation built in, so it goes in from v0.49, not at the end:
+
+- **Every player-facing string goes through `tr()`** (or a `Label` with auto-translate), keyed by its English text, from the first version. Translations live in `godot/i18n/strings.csv` (key, en, es), which Godot imports. A string that skips `tr()` is a bug, like a key read without an action.
+- **Generated text uses templates, not glued fragments.** Deeds, villager memories, reward cards and "you helped Pell save his farmhouse by dousing the flames with water" are built from pieces today. In Spanish, gender and agreement change the pieces ("la casa quemada", "el granero quemado"), so each sentence is one template with named slots (`{person}`, `{place}`, `{element_did}`), and the slots carry their grammatical gender where it matters.
+- **Spanish terms are agreed with the owner** in a glossary at the end of the CSV's notes (`docs/glossary.md`). Known so far: the channel form is *canalización*, never *canal*.
+- The Spanish column can stay empty until a step is done; the game falls back to English.
+- Fonts: Cinzel and Alegreya Sans both cover Spanish (á, é, í, ó, ú, ñ, ¿, ¡). Check them on the first Spanish screen.
+
 ## Things that must survive the port
 
 These are easy to lose because they live in conventions, not in one obvious place:
@@ -78,6 +88,14 @@ Steps 1 and 2 (make the map, render it with `CARTO.render`) don't change. Step 3
 
 ## Testing
 
+Godot 4.7.2 is installed on the owner's machine at `C:\Tools\Godot` (`godot.cmd`), so Claude Code runs the game and its tests directly.
+
+**Data parity is checked by script, not by eye.** The tables in `src/data/` are many (milestones, pools, creatures, zones), and hand-copying them is where a 0.3 for a 0.35 slips in silently. So:
+
+- `tools/godot/export-data.mjs` bundles the TypeScript data modules with esbuild, imports them in Node and writes them as GDScript `const` tables in `godot/data/`. The first port of the data is generated, so it is exact by construction; after that the GDScript files are the source and are edited by hand.
+- `tools/godot/check-data.mjs` dumps the TS tables to JSON, runs Godot headless to dump its tables to JSON, and compares them key by key. Run it whenever a table changes in either version before parity.
+- Functions that live inside tables (a few zone helpers) are ported by hand and listed in the export's report.
+
 The browser checks drove the real game through Playwright. The same idea in Godot:
 
 - An autoload `T` (only loaded when the game starts with `--test`) exposes the same hooks as `window.__t`: `make_enemy`, `cast_slot`, `gain`, teleport the player, reset cooldowns, load a save.
@@ -91,6 +109,8 @@ The browser checks drove the real game through Playwright. The same idea in Godo
 Each step is a version, and each step is playable. "Matches" means compared with the browser version, side by side, numbers where possible.
 
 **v0.49 — Skeleton.**
+- The shared `Theme` (colours, fonts, panel frames) from the start, even if only the HUD uses it, so the look is settled long before the grimoire.
+- `tr()` and the translation CSV from the first string.
 - The Godot project, the autoloads, all data tables ported, saves (new game straight into Greystone Quarry, save, continue).
 - The pipeline's Godot output, one zone (Greystone Quarry) with its picture and collisions.
 - The mage sprite (race and robe), walking, running, dash, the camera.
@@ -115,7 +135,7 @@ Matches: the v0.46/v0.47/v0.48 checks (each element on a test group).
 - Being hit teaches mastery, death and respawn, levels and experience.
 - Damage numbers, screen shake, the boss bar.
 
-Matches: a few fights recorded in both versions, with time to kill, damage taken and mastery gained.
+Matches: a few fights recorded in both versions, with time to kill, damage taken and mastery gained. Creature steering was written against the browser's push-out collisions; with Godot physics it will move a little differently around obstacles, which is an expected difference, not a bug (tune it, don't chase exact positions).
 
 **v0.52 — The world.**
 - Every zone: Hollowmere, the four roads, Quarry, Cinder, Saltmarsh, Stormcrag, Rimewater.
@@ -148,7 +168,8 @@ Order notes:
 
 ## What changes for the owner
 
-- The game stops being playable as an artifact in the Claude app. A Godot web export may or may not work as an artifact; it's not worth chasing before parity.
+- The game stops being playable as an artifact in the Claude app for now. Godot 4.3 and later have a single-threaded web export that needs no special server headers, so publishing a web build as an artifact is probably possible again; unchecked, and not worth chasing before parity.
+- **The owner plays v0.48 in the browser first**, since it is the reference: its control resistance and travelling forms are new and unplayed, and a wrong number is cheaper to fix before it is ported. (`dist/arcanum.html` plays from a double click.)
 - The game runs as a normal Godot project on the owner's machine; desktop exports (Windows first) come whenever they want to share it.
 - Some work can happen in Godot's editor by hand (placing things, tweaking a scene). Scene files are text, so Claude sees those changes in the repo.
 - The claude.ai session can no longer build or play the game, but can still read the repo, design, write docs and work on the Cartographer side.
