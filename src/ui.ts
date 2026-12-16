@@ -202,7 +202,7 @@ function runeCircle(kind: 'el' | 'fo' = 'el', pick = false): string {
   for (const r of ringBlends) lines += seg(r.a, r.d, `M${P(r.a)} ${arc(r.d, 1)}`) + seg(r.b, r.d, `M${P(r.b)} ${arc(r.d, 0)}`);
   for (const sp of spokes) lines += seg(F, sp.d, `M${P(F)} L${P(sp.d)}`) + seg(sp.e, sp.d, `M${P(sp.e)} L${P(sp.d)}`);
   const runes = [...pos.keys()].map(e => {
-    const [x, y] = pos.get(e)!, s = e === F ? 52 : outer.includes(e) ? 46 : 38;
+    const [x, y] = pos.get(e)!, s = e === F ? 46 : outer.includes(e) ? 41 : 34;
     return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${runeMark(e, s, pick, fresh.includes(e), e === F)}</g>`;
   }).join('');
   if (fresh.length) { S.cover = [...(S.cover || []), ...fresh]; save(); }
@@ -214,6 +214,27 @@ function runeCircle(kind: 'el' | 'fo' = 'el', pick = false): string {
     ${lines}${runes}</svg>`;
 }
 /** One rune, centred on (0, 0). In the book it is a button: unknown magic shows a "?", known magic its mastery. */
+/**
+ * Mastery shown as a frame around the rune, no numbers (tiers measured against the rune's own base mastery):
+ * 1 nothing yet, 2 a triangle, 3 a pentagon, 4 a hexagon, 5 base mastered: a six-point star,
+ * 6 deep mastery: a gold eight-point star, 7 complete: that star inside a gold circle.
+ */
+export function runeTier(e: MId): number {
+  if (!unlocked(e)) return 0;
+  const L = levelOf(e), b = baseMax(e);
+  return L >= deepMax(e) ? 7 : L > b ? 6 : L >= b ? 5 : L >= Math.round(b * .75) ? 4 : L >= Math.round(b * .5) ? 3 : L >= Math.round(b * .25) ? 2 : 1;
+}
+const GOLD = '#ffd76a';
+const ngon = (n: number, r: number, rot = -Math.PI / 2) => Array.from({ length: n }, (_, i) => [Math.cos(rot + i * 2 * Math.PI / n) * r, Math.sin(rot + i * 2 * Math.PI / n) * r].map(v => v.toFixed(1)).join(' ')).join(' ');
+const starPts = (n: number, r1: number, r2: number) => Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? r2 : r1; return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join(' ');
+/** The frame for a tier, drawn for a rune of radius 30 (scaled to fit). */
+function runeFrame(t: number, c: string): string {
+  const R = 30, col = t >= 6 ? GOLD : c;
+  const line = (pts: string) => `<polygon points="${pts}" class="rf" style="--fc:${col}"/>`;
+  const st = (n: number) => `<polygon points="${starPts(n, R + 18, R + 7)}" class="rf st" style="--fc:${col}"/>`;
+  return t === 2 ? line(ngon(3, R + 18)) : t === 3 ? line(ngon(5, R + 13)) : t === 4 ? line(ngon(6, R + 11)) : t === 5 ? st(6) : t === 6 ? st(8)
+    : t === 7 ? `<circle r="${R + 22}" class="rf" style="--fc:${GOLD}"/>${st(8)}` : '';
+}
 function runeMark(e: MId, s: number, pick: boolean, flare: boolean, heart: boolean): string {
   const on = unlocked(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = color(e), known = on || visible(e) || S.xp[e] > 0;
   const glow = on ? `filter:drop-shadow(0 0 ${(1 + 6 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(.5 + 1.5 * g).toFixed(1)}px ${c})` : '';
@@ -223,7 +244,7 @@ function runeMark(e: MId, s: number, pick: boolean, flare: boolean, heart: boole
   const icon = pick && !known ? `<text class="rq" dy=".35em" font-size="${s * .6}">?</text>` : `<g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g>`;
   const dot = pick && pending(e) ? `<circle class="rp" cx="${(r * .74).toFixed(1)}" cy="${(-r * .74).toFixed(1)}" r="6"/>` : '';
   return `<g class="${cls}" style="--c:${c};--g:${(.5 + .5 * g).toFixed(2)};${glow}"${pick && known ? ` data-rid="${e}" tabindex="0" role="button" aria-label="${name}"` : ''}>
-    <circle r="${r}" class="rd"/><title>${name}${on ? ` · mastery ${L}` : known ? ' · not learned yet' : ' · not seen yet'}${heart && !pick ? ' · your first element' : ''}${pending(e) ? ` · ${pending(e)} to choose` : ''}</title>
+    ${runeTier(e) > 1 ? `<g transform="scale(${(r / 30 * .86).toFixed(3)})">${runeFrame(runeTier(e), c)}</g>` : ''}<circle r="${r}" class="rd"/><title>${name}${on ? ` · mastery ${L}` : known ? ' · not learned yet' : ' · not seen yet'}${heart && !pick ? ' · your first element' : ''}${pending(e) ? ` · ${pending(e)} to choose` : ''}</title>
     ${icon}${dot}</g>`;
 }
 /** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
