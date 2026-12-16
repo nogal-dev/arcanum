@@ -268,7 +268,7 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 
 /* ---------- the grimoire, open: two parchment pages in leather, tabs on top, bookmarks on the right ---------- */
 #ov.see:has(.gopen){display:grid;place-items:center;overflow:hidden;background:radial-gradient(ellipse at 50% 50%,#05040c55,#05040cc8 78%)!important}
-.gopen{position:relative;width:min(1120px,calc(100vw - 290px));height:min(86vh,760px);margin:28px 110px 0 0;transform-origin:center;--leather:#7d5cc0}
+.gopen{position:relative;width:min(1320px,calc(100vw - 250px));height:min(90vh,900px);margin:30px 110px 0 0;transform-origin:center;--leather:#7d5cc0}
 .gopen.grow{animation:bookIn .34s cubic-bezier(.2,.8,.3,1) both}
 .gopen.shrink{animation:bookOut .26s cubic-bezier(.6,0,.8,.4) both}
 .gopen.opencover .gspread{animation:coverOpen .32s ease-out both}
@@ -336,6 +336,70 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .gpage.night .cn{min-height:84px;padding:8px}.gpage.night .cn span{font-size:12px}
 .gpage .pts{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.gpage .pts b{color:var(--gold);font-size:20px}
 .gbtn.sm{padding:3px 10px;font-size:13px}
+
+/* v0.42: the book's own pages */
+.gpage.night .ladder{max-height:none;overflow:visible}
+.gtabs .tdot{display:inline-grid;place-items:center;min-width:18px;height:18px;margin-left:6px;border-radius:9px;background:var(--gold);color:#2a1a08;font:700 11px var(--fb)}
+.gpage .k{font:700 11px var(--fb);letter-spacing:.14em;text-transform:uppercase;color:var(--mut);margin:0}
+/* Spells: four cards on the left, the open spell on the right */
+.scards{display:flex;flex-direction:column;gap:10px;margin-top:14px}
+.scard{display:grid;grid-template-columns:auto 1fr;grid-template-rows:auto auto auto;column-gap:14px;text-align:left;padding:12px 14px;border-radius:10px;cursor:pointer;
+  border:1px solid color-mix(in srgb,var(--c) 40%,var(--line));background:linear-gradient(90deg,color-mix(in srgb,var(--c) 14%,var(--panel2)),var(--panel));color:var(--ink)}
+.scard kbd{grid-column:1/3;justify-self:start;font-size:11px;margin-bottom:6px}
+.scard .sic{grid-row:2/4;display:flex;align-items:center;gap:6px}.scard .sic svg{width:38px;height:38px}.scard .sic i{color:var(--mut);font-style:normal}
+.scard .ph{display:inline-grid;place-items:center;width:38px;height:38px;border:1px dashed var(--line);border-radius:50%;color:var(--mut)}
+.scard b{font:700 19px var(--ft);align-self:end}.scard small{color:var(--mut);font-size:13px}
+.scard:hover{border-color:var(--c)}.scard.sel{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold),0 0 18px #ffd76a33}
+.picks{display:grid;grid-template-columns:repeat(auto-fill,minmax(74px,1fr));gap:6px}
+.picks button{display:flex;flex-direction:column;align-items:center;gap:3px;padding:8px 4px;border-radius:9px;border:1px solid var(--line);background:#0b0a1666;color:var(--ink);font-size:12px;cursor:pointer}
+.picks button svg{width:34px;height:34px}.picks button:hover{border-color:var(--c)}
+.picks button[aria-pressed=true]{border-color:var(--c);background:color-mix(in srgb,var(--c) 18%,transparent);box-shadow:0 0 12px color-mix(in srgb,var(--c) 40%,transparent)}
+.gpage .inf{border-top:0;margin-top:0;padding-top:0}.gpage .inf summary{display:none}
+.stats{list-style:none;margin:6px 0 10px;padding:0}.stats li{display:flex;justify-content:space-between;gap:12px;padding:6px 2px;border-bottom:1px solid #ffffff12}
+.stats li span{color:var(--mut)}.stats li b{font-weight:700;text-align:right}.stats.big li{padding:8px 2px;font-size:16px}
+.gpage:not(.night) .stats li{border-color:#b59a6855}.gpage:not(.night) .stats li span{color:#7a6248}
+/* Elements and forms: the circle of runes, clickable */
+.runes.inbook{display:block;width:min(100%,62vh);margin:6px auto 0}
+.runes .rune.btn{cursor:pointer}.runes .rune.btn:hover .rd{stroke:var(--gold);stroke-opacity:1}
+.runes .rune.sel .rd{stroke:var(--gold);stroke-width:3.5;stroke-opacity:1}
+.runes .rune .rq,.solo .rq{fill:#8a7bb0;text-anchor:middle;font-family:var(--ft);font-weight:700}
+.runes .rp{fill:var(--gold);stroke:#1a0f2c;stroke-width:2;animation:glow 1.6s ease-in-out infinite}
+.runes .rune:focus{outline:none}.runes .rune:focus-visible .rd{stroke:#fff;stroke-width:3}
+.solo{display:flex;align-items:center;gap:12px;margin-top:4px}.solo svg{width:70px;height:70px;overflow:visible}.solo span{color:var(--mut);font-size:14px}
+.solo .runes,.solo{--x:0}.solo .rl{display:none}
+.solo .rd{fill:#1a0f2c;stroke:#0b0614;stroke-width:3}.solo .rune .rg{color:#3e2b5c}.solo .rune.on .rd{stroke:var(--c);stroke-opacity:.55;stroke-width:2}.solo .rune.on .rg{color:var(--c)}
+.solo .rune.btn{cursor:pointer}.solo .rune.sel .rd{stroke:var(--gold);stroke-width:3.5;stroke-opacity:1}.solo .rp{fill:var(--gold)}
+.ch{margin-top:18px!important}.combos p{border-left:3px solid var(--c,#5b5689);padding:4px 10px;margin:6px 0}.combos p span{color:var(--mut);font-size:14px}.combos p.unk{opacity:.55}
+/* Self: the profile */
+.prof{display:flex;gap:18px;align-items:center;margin-bottom:6px}
+.portrait{width:132px;height:132px;flex:none;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle,color-mix(in srgb,var(--c) 30%,#f6edd7) 0,#e6d6ae 70%);box-shadow:inset 0 0 0 2px #b59a68,inset 0 0 20px #6b4a2044}
+.portrait img{width:150px;height:150px}
+.pid{min-width:0;flex:1}
+.nm{display:flex;align-items:center;gap:6px}
+.nm input{flex:1;min-width:0;font:700 26px var(--ft);color:#5a2e1a;background:transparent;border:0;border-bottom:1px dashed #b59a68;padding:2px 2px 4px;outline:none}
+.nm input:focus{border-bottom:1px solid #8a5a2a}
+.dice{width:36px;height:36px;flex:none;display:grid;place-items:center;border-radius:8px;border:1px solid #b59a68;background:#e8d8b0;color:#5a2e1a;cursor:pointer}
+.dice svg{width:22px;height:22px}.dice:hover{background:#dcc99a}
+.glys{display:flex;flex-wrap:wrap;gap:4px}
+.gly{width:34px;height:34px;display:grid;place-items:center;border-radius:50%;background:#1a0f2c;box-shadow:0 0 0 2px #0b0614}
+.gly svg{width:23px;height:23px;opacity:.35}.gly i{font:700 16px var(--ft);color:#8a7bb0;font-style:normal}
+.gly.on{box-shadow:0 0 0 2px var(--c),0 0 10px color-mix(in srgb,var(--c) 50%,transparent)}.gly.on svg{opacity:1}
+/* Self: the character tree without scrolling */
+.gpage.t-tree{overflow:hidden;padding:22px 26px 18px}
+.gpage.t-tree{--th:118px}
+.thead{height:var(--th);display:flex;flex-direction:column;justify-content:flex-start;gap:2px}
+.thead h2{margin:0}.thead .pbar{margin:6px 0 2px}.thead .hint{margin:2px 0;font-size:13px}.thead .gbtn{align-self:flex-start;margin-top:4px}
+.ptsn{color:var(--gold)}.tph{display:flex;align-items:center;gap:14px;flex-wrap:wrap}.tph .gbtn{margin-top:0!important}
+.gpage.t-tree .cols{margin-top:0;gap:10px}
+.gpage.t-tree .colb{gap:10px}.gpage.t-tree .colb h3{margin:0;font-size:15px;padding-bottom:4px}
+.gpage.t-tree .cnw+.cnw::before{top:-11px;height:11px}
+.gpage.t-tree .cn{min-height:0;height:calc((min(90vh,900px) - var(--th) - 46px - 40px - 34px - 40px) / 5);padding:6px 8px;gap:1px;overflow:hidden}
+.gpage.t-tree .cn b{font-size:14px}.gpage.t-tree .cn span{font-size:12px;line-height:1.25}.gpage.t-tree .cn small{font-size:11px}.gpage.t-tree .cn em{font-size:9px}
+@media(max-height:780px){.gpage.t-tree{--th:96px;padding-top:16px}.thead h2{font-size:21px}.gpage.t-tree .cn span{font-size:11px;line-height:1.2}.gpage.t-tree .cn b{font-size:13px}.gpage.t-tree .cnw.no .cn small{display:none}}
+/* new game: your name */
+.nmrow{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.nmrow>span{color:var(--mut)}
+.start .nm input{color:var(--ink);border-bottom-color:var(--line);font-size:24px}.start .dice{background:var(--panel2);border-color:var(--line);color:var(--ink)}
+.start .fe{margin:16px 0 8px;font:700 18px var(--ft);color:var(--gold)}
 </style></head><body>
 <div id="game">
   <canvas id="c" width="960" height="600" aria-label="Game world"></canvas>

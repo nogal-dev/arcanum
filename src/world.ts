@@ -61,6 +61,8 @@ export const W = {
   /** Holding Shift while moving: faster, but no casting. */
   running: false,
   shake: 0,
+  /** The grimoire is open: the world is drawn without text or interface. */
+  quiet: false,
   hudBtns: [] as { x: number; y: number; w: number; h: number; act: 'book' | 'char' | 'pause' | 'journal' }[],
 };
 

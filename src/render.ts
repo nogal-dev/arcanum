@@ -69,6 +69,8 @@ function fit(): void {
 export function draw(): void {
   fit();
   const z = ZONES[S.zone], P = W.P, cx = W.cam.x, cy = W.cam.y;
+  // With the grimoire out, the world stays behind it but without any writing or interface: only the place and its people.
+  const Q = W.quiet;
   ctx.fillStyle = '#0b0a16'; ctx.fillRect(0, 0, VW, VH);
   ctx.save();
   if (W.shake > 0 && settings.shake) { const m = W.shake * 22; ctx.translate((Math.random() - .5) * m, (Math.random() - .5) * m); }
@@ -133,7 +135,7 @@ export function draw(): void {
     ctx.globalAlpha = W.tide.high ? .35 : (W.tide.phase - 8.5) / 1.5 * .2; ctx.fillStyle = '#2a6ab8'; ctx.fillRect(0, 0, z.w, z.h); ctx.globalAlpha = 1;
     for (const [px, py, pw, ph] of z.platforms || []) { ctx.fillStyle = '#3a4a58'; ctx.fillRect(px, py, pw, ph); ctx.strokeStyle = '#9fc8e8'; ctx.lineWidth = 2; ctx.strokeRect(px, py, pw, ph); }
   }
-  for (const [sx, sy, text] of z.signs || []) {
+  for (const [sx, sy, text] of Q ? [] : z.signs || []) {
     // A small plaque over the building.
     ctx.font = `700 13px ${FT}`; const w = ctx.measureText(text).width / 2 + 10;
     ctx.fillStyle = '#0d0b1cd0'; ctx.beginPath(); ctx.roundRect(sx - w, sy - 12, w * 2, 24, 4); ctx.fill();
@@ -148,7 +150,7 @@ export function draw(): void {
     ctx.strokeStyle = '#00000044'; ctx.lineWidth = 2; ctx.stroke();
     if (sign) { ctx.font = `700 14px ${FB}`; ctx.textAlign = 'center'; ctx.fillStyle = '#000a'; const w = ctx.measureText(sign).width + 14; ctx.fillRect(hx + hw / 2 - w / 2, hy - 34, w, 20); ctx.fillStyle = '#f0e2c0'; ctx.fillText(sign, hx + hw / 2, hy - 19); }
   }
-  for (const ex of z.exits) {
+  for (const ex of Q ? [] : z.exits) {
     const shut = ex.sealed && W.E.length > 0;
     ctx.fillStyle = shut ? '#55505033' : '#b9a8ff22'; ctx.fillRect(ex.x, ex.y, ex.w, ex.h);
     ctx.strokeStyle = shut ? '#6a6460' : '#b9a8ff'; ctx.lineWidth = 2; ctx.strokeRect(ex.x, ex.y, ex.w, ex.h);
@@ -163,6 +165,7 @@ export function draw(): void {
     // Villagers are people from the Dungeon Cartographer, seen from above; they turn to face you when you come near.
     const near = Math.hypot(W.P.x - n.x, W.P.y - n.y) < 260, face = near ? Math.atan2(W.P.y - n.y, W.P.x - n.x) : Math.PI / 2;
     if (!person(n.id, n.x, n.y, face)) { ctx.fillStyle = '#0006'; circle(n.x + 3, n.y + 4, 14); ctx.fill(); ctx.fillStyle = n.c; circle(n.x, n.y, 14); ctx.fill(); }
+    if (Q) continue;
     ctx.fillStyle = '#fff'; ctx.textAlign = 'center'; ctx.font = `700 14px ${FB}`; wtext(n.name, n.x, n.y - 30);
     ctx.font = `13px ${FB}`; ctx.fillStyle = '#cfc9ef'; wtext(n.role, n.x, n.y + 36);
     if (W.talkTo === n.id) { ctx.fillStyle = '#ffd76a'; wtext('Press E to talk', n.x, n.y + 52); }
@@ -201,6 +204,7 @@ export function draw(): void {
     ctx.fillStyle = e.frozen > 0 ? '#bfe9ff' : e.stun > 0 ? '#9a94b8' : e.def.c; circle(e.x, e.y, e.r); ctx.fill();
     ctx.strokeStyle = ec; ctx.lineWidth = e.tier === 'normal' ? 2 : 4; ctx.stroke();
     glyph(a.form, e.x, e.y, e.r * 1.25, '#ffffffcc');
+    if (Q) continue;
     let si = 0;
     for (const k in e.st) if (e.st[k as keyof typeof e.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(e.x - e.r + si * 8, e.y + e.r + 6, 3); ctx.fill(); si++; }
     // Burning stacks: small embers on the left above the health bar.
@@ -260,7 +264,7 @@ export function draw(): void {
   for (const k in P.st) if (P.st[k as keyof typeof P.st] > 0) { ctx.fillStyle = ELEMENTS[k as keyof typeof ELEMENTS].c; circle(P.x - 10 + si * 8, P.y + 20, 3); ctx.fill(); si++; }
 
   ctx.textAlign = 'center';
-  for (const t of W.TX) {
+  for (const t of Q ? [] : W.TX) {
     if (!settings.dmgNumbers && /^\d+$/.test(t.s)) continue; ctx.font = t.big ? `700 19px ${FB}` : `700 14px ${FB}`; ctx.globalAlpha = Math.min(1, t.t * 2); ctx.fillStyle = t.c; wtext(t.s, t.x, t.y, 3.5); ctx.globalAlpha = 1; }
   ctx.restore();
   if (z.dark) {
@@ -269,7 +273,7 @@ export function draw(): void {
     g.addColorStop(0, '#00000000'); g.addColorStop(1, '#000000d0');
     ctx.fillStyle = g; ctx.fillRect(0, 0, VW, VH);
   }
-  if (z.hazard === 'gust' && W.gust.warn > 0) {
+  if (z.hazard === 'gust' && W.gust.warn > 0 && !Q) {
     // A gust is coming: show which way it will blow.
     const cxs = VW / 2, cys = 120, dx = W.gust.dx, dy = W.gust.dy;
     ctx.strokeStyle = '#dfe9ee'; ctx.fillStyle = '#dfe9ee'; ctx.lineWidth = 5; ctx.globalAlpha = .6 + .4 * Math.sin(W.time * 12);
@@ -278,6 +282,7 @@ export function draw(): void {
     ctx.globalAlpha = 1; ctx.font = `700 17px ${FB}`; ctx.textAlign = 'center'; ctx.fillText('Gust!', cxs, cys + 78);
   }
   if (W.fade > 0) { ctx.fillStyle = `rgba(5,4,12,${Math.min(1, W.fade)})`; ctx.fillRect(0, 0, VW, VH); }
+  if (Q) { W.hudBtns = []; return; }
   hud();
 }
 

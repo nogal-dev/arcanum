@@ -2,12 +2,13 @@ import type { El, Form, MId } from './types';
 import { comboFor } from './data/magic';
 import { ELEMENTS, FORMS, ELS, FORM_IDS, BASE_ELS, COMBOS, isEl, def, color, baseMax, deepMax, choiceLevels, options, mileOpts, DEEP, NEIGH, FORM_FIRST, DERIVED_NEED, HELD, FORM_BASE } from './data/magic';
 import { CHAR_NODES, BRANCHES, QUESTS, SEALS, ZONES } from './data/world';
-import { M, ROBES, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
+import { mageName } from './data/names';
+import { M, ROBES, modsFor, maxHp, maxMana, charStat, landmark, slotInfusion, INFUSE_AT, infTier, carryMax, selfCombo, SLOTS, slotMeta, loadSlot, deleteSlot, latestSlot, settings, saveSettings } from './state';
 import { S, save, levelOf, progressOf, unlocked, optState, mileState, merged, pending, pointsFree, charNeed, xpForLevel, OptState, visible, seenUpTo, sight, insightLevel, insightBonus, insightReward, totalMastery, INSIGHT_STEP, LANDMARKS } from './state';
 import { W, ZOOM, VW, VH } from './world';
 import { ICON_PATHS, ICON_CREDIT } from './data/icons';
 import { talk, questProgress, giverName } from './quests';
-import { spellName } from './spells';
+import { spellName, cooldownOf } from './spells';
 import { PERSON_SRC } from './render';
 
 const ov = document.getElementById('ov') as HTMLElement;
@@ -16,7 +17,7 @@ let onPlay: () => void = () => {};
 /** resume: back to the world from a menu. play: S holds a loaded slot; start or continue it. */
 export function setHandlers(resume: () => void, play: () => void): void { onResume = resume; onPlay = play; }
 
-type View = 'title' | 'slots' | 'options' | 'pause' | 'start' | 'book' | 'char' | 'journal' | 'talk' | 'grim' | '';
+type View = 'title' | 'slots' | 'options' | 'pause' | 'start' | 'talk' | 'grim' | '';
 let view: View = '';
 let tree: 'el' | 'fo' | 'in' = 'el';
 let sel: MId = 'fire';
@@ -54,11 +55,12 @@ function staggerGlow(root: HTMLElement): void {
   }));
 }
 
-export function closeMenu(): void { view = ''; picker = null; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onResume(); }
+export function closeMenu(): void { view = ''; W.quiet = false; picker = null; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onResume(); }
 function open(v: View): void { view = v; ov.hidden = false; for (const k in W.keys) W.keys[k] = false; W.mouse.l = W.mouse.r = false; if (W.mode === 'play') W.mode = 'menu'; render(); }
 let picked = false;
-export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); openGrim('spells', tree); };
-export const openChar = () => openGrim('self', 'tree');
+export const openBook = (tab?: string) => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); openGrim('spells', tab); };
+/** C or the character button: the Self pages, at the tree when points are waiting. */
+export const openChar = () => openGrim('self', pointsFree() > 0 ? 'tree' : undefined);
 export const openJournal = () => openGrim('journal');
 /** Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage. */
 function aimAtMage(): void {
@@ -83,21 +85,14 @@ export function back(): void {
 /** Re-render whatever menu is open (called after any change). */
 export function render(): void {
   if (!view) return;
-  const inGame = view === 'book' || view === 'char' || view === 'journal';
-  const tabs = !inGame ? '' : `<nav class="mtabs">
-    <button data-v="book" aria-pressed="${view === 'book'}">Spellbook <kbd>T</kbd></button>
-    <button data-v="char" aria-pressed="${view === 'char'}">Character <kbd>C</kbd>${pointsFree() > 0 ? `<i class="dot">${pointsFree()}</i>` : ''}</button>
-    <button data-v="journal" aria-pressed="${view === 'journal'}">Journal <kbd>J</kbd></button>
-    <button data-close class="x">Back to the world <kbd>Esc</kbd></button></nav>`;
+  // With the book out, the world behind it is drawn without text or interface.
+  W.quiet = view === 'pause' || view === 'grim' || (view === 'options' && optionsFrom === 'pause');
   const body = view === 'title' ? titleView() : view === 'slots' ? slotsView() : view === 'options' ? optionsView() : view === 'pause' ? pauseView()
-    : view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'grim' ? grimView() : talkView();
+    : view === 'start' ? startView() : view === 'grim' ? grimView() : talkView();
   ov.className = view === 'talk' || view === 'pause' || view === 'grim' || (view === 'options' && optionsFrom === 'pause') ? 'see' : inTitle() ? 'titlebg' : '';
-  ov.innerHTML = tabs + body;
+  ov.innerHTML = body;
   staggerGlow(ov);
-  // The spellbook takes on the colour of whatever you are looking at.
-  const tint = view === 'book' ? (tree === 'in' ? '#ffd76a' : color(sel)) : '';
-  ov.style.background = tint ? `radial-gradient(ellipse at 75% -10%, ${tint}30, transparent 60%), radial-gradient(ellipse at 10% 110%, ${tint}1c, transparent 55%), #0b0a16` : '';
-  ov.style.setProperty('--el', tint || '#b9a8ff');
+  ov.style.background = ''; ov.style.setProperty('--el', '#b9a8ff');
 }
 
 // ---------- main menu ----------
@@ -179,42 +174,57 @@ export function firstElement(): El {
   if (S.first) return S.first as El;
   return [...BASE_ELS].sort((a, b) => S.xp[b] - S.xp[a])[0] as El;
 }
-const blendOf = (a: El, b: El): El => (Object.keys(ELEMENTS) as El[]).find(e => { const p = (ELEMENTS[e] as { parents?: El[] }).parents; return !!p && p.includes(a) && p.includes(b); })!;
-function runeCircle(): string {
-  const F = firstElement(), i0 = COMPASS.indexOf(F);
-  // the other three clockwise, starting at the top with the one before your first element
-  const outer = [3, 1, 2].map(k => COMPASS[(i0 + k) % 4]) as El[];
+/** Forms make the same shape: the ball at the heart, lance, nova and channel around it, every blend between its parents. */
+const FORM_RING: MId[] = ['lance', 'nova', 'channel'];
+const blendIn = (ids: MId[], a: MId, b: MId): MId => ids.find(id => { const p = (def(id) as { parents?: MId[] }).parents; return !!p && p.includes(a) && p.includes(b); })!;
+/**
+ * The circle of runes. kind 'el' is the elements (your first element at the heart), 'fo' the forms (the ball at the heart).
+ * pick: the circle inside the book, where runes are buttons with their mastery and a dot when a choice waits.
+ */
+function runeCircle(kind: 'el' | 'fo' = 'el', pick = false): string {
+  const ids = (kind === 'el' ? ELS : FORM_IDS.filter(f => f !== 'shield')) as MId[];
+  let F: MId, outer: MId[];
+  if (kind === 'el') { const f = firstElement(), i0 = COMPASS.indexOf(f); F = f; outer = [3, 1, 2].map(k => COMPASS[(i0 + k) % 4]); }
+  else { F = 'ball'; outer = FORM_RING; }
   const pt = (deg: number, r = RR): [number, number] => [CX + Math.cos(deg * Math.PI / 180) * r, CY + Math.sin(deg * Math.PI / 180) * r];
-  const pos = new Map<El, [number, number]>([[F, [CX, CY]]]);
+  const pos = new Map<MId, [number, number]>([[F, [CX, CY]]]);
   const angs = [-90, 30, 150];
   outer.forEach((e, k) => pos.set(e, pt(angs[k])));
-  const ringBlends = outer.map((e, k) => { const n = outer[(k + 1) % 3], d = blendOf(e, n); pos.set(d, pt(angs[k] + 60)); return { a: e, b: n, d, ang: angs[k] }; });
-  const spokes = outer.map((e, k) => { const d = blendOf(F, e), [x, y] = pt(angs[k], RR / 2); pos.set(d, [x, y]); return { e, d }; });
-  const lit = (e: El) => unlocked(e);
-  const fresh = [...pos.keys()].filter(e => lit(e) && !(S.cover || []).includes(e));
-  // a line from a base element to a blend, in the base element's colour: faint until the base is known, full once both are
-  const seg = (from: El, to: El, d: string) => `<path d="${d}" class="rl${lit(from) ? ' on' : ''}${lit(from) && lit(to) ? ' both' : ''}" style="--c:${ELEMENTS[from].c}"/>`;
-  const P = (e: El) => pos.get(e)!.map(v => v.toFixed(1)).join(' ');
-  const arcTo = (e: El) => { const [x, y] = pos.get(e)!; return `A${RR} ${RR} 0 0 1 ${x.toFixed(1)} ${y.toFixed(1)}`; };
-  const arcBack = (e: El) => { const [x, y] = pos.get(e)!; return `A${RR} ${RR} 0 0 0 ${x.toFixed(1)} ${y.toFixed(1)}`; };
+  const ringBlends = outer.map((e, k) => { const n = outer[(k + 1) % 3], d = blendIn(ids, e, n); pos.set(d, pt(angs[k] + 60)); return { a: e, b: n, d }; });
+  const spokes = outer.map((e, k) => { const d = blendIn(ids, F, e), [x, y] = pt(angs[k], RR / 2); pos.set(d, [x, y]); return { e, d }; });
+  const lit = (e: MId) => unlocked(e);
+  const fresh = kind === 'el' && !pick ? [...pos.keys()].filter(e => lit(e) && !(S.cover || []).includes(e)) : [];
+  // a line from a parent to a blend, in the parent's colour: faint until the parent is known, full once both are
+  const seg = (from: MId, to: MId, d: string) => `<path d="${d}" class="rl${lit(from) ? ' on' : ''}${lit(from) && lit(to) ? ' both' : ''}" style="--c:${color(from)}"/>`;
+  const P = (e: MId) => pos.get(e)!.map(v => v.toFixed(1)).join(' ');
+  const arc = (e: MId, sweep: 0 | 1) => { const [x, y] = pos.get(e)!; return `A${RR} ${RR} 0 0 ${sweep} ${x.toFixed(1)} ${y.toFixed(1)}`; };
   let lines = '';
-  for (const r of ringBlends) { lines += seg(r.a, r.d, `M${P(r.a)} ${arcTo(r.d)}`) + seg(r.b, r.d, `M${P(r.b)} ${arcBack(r.d)}`); }
-  for (const sp of spokes) { lines += seg(F, sp.d, `M${P(F)} L${P(sp.d)}`) + seg(sp.e, sp.d, `M${P(sp.e)} L${P(sp.d)}`); }
+  for (const r of ringBlends) lines += seg(r.a, r.d, `M${P(r.a)} ${arc(r.d, 1)}`) + seg(r.b, r.d, `M${P(r.b)} ${arc(r.d, 0)}`);
+  for (const sp of spokes) lines += seg(F, sp.d, `M${P(F)} L${P(sp.d)}`) + seg(sp.e, sp.d, `M${P(sp.e)} L${P(sp.d)}`);
   const runes = [...pos.keys()].map(e => {
-    const [x, y] = pos.get(e)!, s = e === F ? 52 : BASE_ELS.includes(e) ? 46 : 38, on = lit(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = ELEMENTS[e].c;
-    const glow = on ? `filter:drop-shadow(0 0 ${(1 + 6 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(.5 + 1.5 * g).toFixed(1)}px ${c})` : '';
-    const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${fresh.includes(e) ? ' flare' : ''}${e === F ? ' heart' : ''}`;
-    return `<g class="${cls}" style="--c:${c};--g:${(.5 + .5 * g).toFixed(2)};${glow}" transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">
-      <circle r="${s / 2 + 5}" class="rd"/><title>${ELEMENTS[e].name}${on ? ` · mastery ${L}` : ' · not learned'}${e === F ? ' · your first element' : ''}</title>
-      <g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g></g>`;
+    const [x, y] = pos.get(e)!, s = e === F ? 52 : outer.includes(e) ? 46 : 38;
+    return `<g transform="translate(${x.toFixed(1)} ${y.toFixed(1)})">${runeMark(e, s, pick, fresh.includes(e), e === F)}</g>`;
   }).join('');
-  // Lit runes have now been seen on the cover: the flare plays once.
   if (fresh.length) { S.cover = [...(S.cover || []), ...fresh]; save(); }
-  return `<svg class="runes" viewBox="0 0 400 400" aria-label="Runes of the elements you have learned">
+  const what = kind === 'el' ? 'elements' : 'forms';
+  return `<svg class="runes${pick ? " inbook" : ""}" viewBox="0 0 400 400" aria-label="Runes of the ${what} you have learned">
     <circle cx="200" cy="200" r="188" class="ring o"/><circle cx="200" cy="200" r="178" class="ring"/>
     ${Array.from({ length: 48 }, (_, i) => { const a = i / 48 * Math.PI * 2, r1 = i % 4 ? 182 : 178; return `<line x1="${200 + Math.cos(a) * r1}" y1="${200 + Math.sin(a) * r1}" x2="${200 + Math.cos(a) * 188}" y2="${200 + Math.sin(a) * 188}" class="tick"/>`; }).join('')}
     <circle cx="200" cy="200" r="${RR}" class="ring"/>
     ${lines}${runes}</svg>`;
+}
+/** One rune, centred on (0, 0). In the book it is a button: unknown magic shows a "?", known magic its mastery. */
+function runeMark(e: MId, s: number, pick: boolean, flare: boolean, heart: boolean): string {
+  const on = unlocked(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = color(e), known = on || visible(e) || S.xp[e] > 0;
+  const glow = on ? `filter:drop-shadow(0 0 ${(1 + 6 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(.5 + 1.5 * g).toFixed(1)}px ${c})` : '';
+  const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${flare ? ' flare' : ''}${heart ? ' heart' : ''}${pick && sel === e ? ' sel' : ''}${pick && known ? ' btn' : ''}`;
+  const name = pick && !known ? 'Unknown' : def(e).name, r = s / 2 + 5;
+  // digits and "?" are as tall as capitals, so a baseline 0.35em below the centre puts their ink in the middle
+  const icon = pick && !known ? `<text class="rq" dy=".35em" font-size="${s * .6}">?</text>` : `<g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g>`;
+  const dot = pick && pending(e) ? `<circle class="rp" cx="${(r * .74).toFixed(1)}" cy="${(-r * .74).toFixed(1)}" r="6"/>` : '';
+  return `<g class="${cls}" style="--c:${c};--g:${(.5 + .5 * g).toFixed(2)};${glow}"${pick && known ? ` data-rid="${e}" tabindex="0" role="button" aria-label="${name}"` : ''}>
+    <circle r="${r}" class="rd"/><title>${name}${on ? ` · mastery ${L}` : known ? ' · not learned yet' : ' · not seen yet'}${heart && !pick ? ' · your first element' : ''}${pending(e) ? ` · ${pending(e)} to choose` : ''}</title>
+    ${icon}${dot}</g>`;
 }
 /** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
 let bookGrow = false;
@@ -226,7 +236,7 @@ function pauseView(): string {
     ${marks('')}
     <div class="cover">
       <i class="cfit tl"></i><i class="cfit tr"></i><i class="cfit bl"></i><i class="cfit br"></i>
-      <h2>Grimoire</h2><p class="sub">of a wandering mage · level ${S.lvl} · ${learned} of 10 runes</p>
+      <h2>Grimoire</h2><p class="sub">of ${S.name || "a wandering mage"} · level ${S.lvl} · ${learned} of 10 runes</p>
       ${runeCircle()}
       <div class="cbtns"><button data-close>Resume <kbd>Esc</kbd></button><button data-options>Options</button><button data-quit>Save and return to the title</button></div>
       <p class="saved">Your game also saves on its own every few seconds.</p>
@@ -241,8 +251,11 @@ function closeBook(): void {
   setTimeout(() => { if (view === 'pause' || view === 'grim') closeMenu(); }, 260);
 }
 function startView(): string {
-  return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>Choose your first element</h2>
+  if (!S.name) S.name = mageName();
+  return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>A new mage</h2>
     <p class="lead">You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.</p>
+    <div class="nmrow"><span>Your name</span><label class="nm"><input data-name value="${S.name.replace(/"/g, '&quot;')}" maxlength="24" aria-label="Your name" spellcheck="false"><button class="dice" data-dice title="Another name" aria-label="Pick a random name">${DIE}</button></label></div>
+    <h3 class="fe">Choose your first element</h3>
     <div class="els">${BASE_ELS.map(e => `<button class="elpick" data-start="${e}" style="--c:${ELEMENTS[e].c}">
       <svg viewBox="0 0 512 512" aria-hidden="true">${ICON[e]}</svg><b>${ELEMENTS[e].name}</b><em>${ELEMENTS[e].tag}</em><span>${ELEMENTS[e].desc}</span></button>`).join('')}</div>
     <p class="help">WASD to move, mouse to aim. Left click casts your first spell. T opens the spellbook, C the character, J the journal, E talks, Esc pauses.</p>
@@ -254,24 +267,7 @@ const KEYS = ['Left click · 1', 'Right click · 2', 'Key 3', 'Key 4'];
 function icon(id: MId, c: string, filled: boolean): string {
   return `<svg viewBox="0 0 512 512" aria-hidden="true" class="ic${filled ? ' f' : ''}" style="--c:${c}">${ICON[id]}</svg>`;
 }
-function slotEditor(): string {
-  return `<div class="slots">${S.slots.map((s, i) => {
-    const c = s.el ? ELEMENTS[s.el].c : '#5b5689', name = s.el && s.form ? spellName(s.el, s.form) : 'Empty';
-    const cost = s.form ? (HELD.includes(s.form) ? `hold · ${FORM_BASE[s.form].mana} mana/s` : `${Math.round(FORM_BASE[s.form].mana)} mana`) : '';
-    const pk = picker && picker.slot === i ? picker.kind : null;
-    const ids: MId[] = pk === 'el' ? ELS.filter(unlocked) : pk === 'fo' ? FORM_IDS.filter(unlocked) : [];
-    const pop = pk ? `<div class="pick" role="listbox">${ids.map(id => { const on = pk === 'el' ? s.el === id : s.form === id;
-      return `<button data-slot="${i}" data-${pk === 'el' ? 'sel' : 'sfo'}="${id}" aria-pressed="${on}" title="${def(id).name}" style="--c:${color(id)}">${icon(id, color(id), on)}<span>${def(id).name}</span></button>`; }).join('')}</div>` : '';
-    return `<div class="slot" style="--c:${c}"><div class="sh"><kbd>${KEYS[i]}</kbd>${s.el || s.form ? `<button class="lnk" data-slot="${i}" data-clear>Clear</button>` : ''}</div>
-      <div class="sbody"><button class="pk${pk === 'el' ? ' on' : ''}" data-pk="${i}:el" title="Choose element">${s.el ? icon(s.el, ELEMENTS[s.el].c, true) : '<span class="ph">?</span>'}<small>${s.el ? ELEMENTS[s.el].name : 'Element'}</small></button>
-        <span class="x">×</span>
-        <button class="pk${pk === 'fo' ? ' on' : ''}" data-pk="${i}:fo" title="Choose form">${s.form ? icon(s.form, c, false) : '<span class="ph">?</span>'}<small>${s.form ? FORMS[s.form].name : 'Form'}</small></button>
-        <div class="sn"><b>${name}</b><small>${cost}</small></div></div>${pop}${infusionEditor(i)}</div>`;
-  }).join('')}</div>`;
-}
-
 const TIER_TEXT = ['', 'sometimes applies its status, at half strength', 'always applies its status, at half strength', 'always applies its status, at full strength'];
-/** Choose the element a slot's spell is infused with, and which of that element's milestones it carries. */
 function infusionEditor(i: number): string {
   const s = S.slots[i];
   if (!s.el) return '';
@@ -288,7 +284,7 @@ function infusionEditor(i: number): string {
         : `<p class="mut">No ${ELEMENTS[inf].name.toLowerCase()} milestones unlocked to carry yet.</p>`}
       ${selfCombo(s.el, inf) && comboFor(s.el, inf) ? `<p class="mut gold">Both at 20: this spell sets off ${comboFor(s.el, inf)!.name} on its own.</p>` : ''}`;
   }
-  return `<details class="inf" data-infd="${i}" ${infOpen.has(i) ? 'open' : ''}><summary>Infusion <span style="color:${inf ? ELEMENTS[inf].c : 'var(--mut)'}">${inf ? ELEMENTS[inf].name : 'none'}</span></summary>
+  return `<details class="inf" data-infd="${i}" open><summary>Infusion <span style="color:${inf ? ELEMENTS[inf].c : 'var(--mut)'}">${inf ? ELEMENTS[inf].name : 'none'}</span></summary>
     <div class="chips"><button class="chip" data-slot="${i}" data-inf="" aria-pressed="${!inf}">None</button>
     ${opts.map(e => `<button class="chip" style="--c:${ELEMENTS[e].c}" data-slot="${i}" data-inf="${e}" aria-pressed="${inf === e}">${ELEMENTS[e].name}</button>`).join('')}</div>${carryHtml}</details>`;
 }
@@ -296,41 +292,6 @@ function infusionEditor(i: number): string {
 /** Icon markup for an element or form (paths from game-icons.net, see data/icons.ts). */
 const ICON = Object.fromEntries(Object.entries(ICON_PATHS).map(([k, d]) => [k, `<path fill="currentColor" d="${d}"/>`])) as Record<MId, string>;
 
-/** The two grids: base elements (or forms) on the diagonal, the fusion of each pair above it.
- * Below the diagonal: for elements, the combo between the pair; for forms, room for imprints later. */
-const GRID_BASES: Record<'el' | 'fo', MId[]> = { el: ['fire', 'earth', 'water', 'wind'], fo: ['ball', 'lance', 'nova', 'channel', 'shield'] };
-function fusionOf(a: MId, b: MId): MId | undefined {
-  return ([...ELS, ...FORM_IDS] as MId[]).find(id => { const d = def(id) as { parents?: MId[] }; return !!d.parents && d.parents.includes(a) && d.parents.includes(b); });
-}
-function cell(id: MId): string {
-  const c = color(id), open = unlocked(id), seen = visible(id), L = levelOf(id), pend = pending(id), learned = S.xp[id] > 0;
-  if (!seen) return `<div class="gc hidden"><span class="q">?</span><b>Unknown</b><small>Not yet seen</small></div>`;
-  const state = open ? `Mastery ${L}` : learned ? `Learning · ${L}` : 'Unknown';
-  return `<button class="gc${open ? ' open' : ''}${sel === id ? ' sel' : ''}" data-id="${id}" style="--c:${c}">
-    ${pend ? `<span class="pend">${pend}</span>` : ''}
-    <svg viewBox="0 0 512 512" aria-hidden="true" style="color:${open ? '#17132e' : c}" class="${open ? 'filled' : ''}">${ICON[id]}</svg>
-    <b>${def(id).name}</b><small>${state}</small>
-    <span class="pb"><i style="width:${Math.round(progressOf(id) * 100)}%"></i></span></button>`;
-}
-function grid(): string {
-  const bases = GRID_BASES[tree === 'fo' ? 'fo' : 'el'];
-  let h = '<div class="gh"></div>' + bases.map(b => `<div class="gh" style="color:${color(b)}">${def(b).name}</div>`).join('');
-  bases.forEach((r, i) => {
-    h += `<div class="gh row" style="color:${color(r)}">${def(r).name}</div>`;
-    bases.forEach((c, j) => {
-      if (i === j) { h += cell(r); return; }
-      if (i < j) { const f = fusionOf(r, c); h += f ? cell(f) : '<div class="gc hidden"><span class="q">?</span></div>'; return; }
-      if (tree === 'el') {
-        const cb = COMBOS.find(x => (x.a === r && x.b === c) || (x.a === c && x.b === r));
-        h += cb && S.found[cb.id] ? `<div class="gc combo" style="--c:${cb.c}"><b>${cb.name}</b><small>Combo</small><span class="cd">${cb.desc}</span></div>` : '<div class="gc combo dim"><b>Combo</b><small>Undiscovered</small></div>';
-      } else h += '<div class="gc combo dim"><b>Imprint</b><small>Later</small></div>';
-    });
-  });
-  const note = tree === 'el'
-    ? 'Base elements sit on the diagonal. Above it: the element made from each pair. Below it: the combo between them.'
-    : 'Base forms sit on the diagonal. Above it: the form made from each pair. Below it: room for form imprints, coming later.';
-  return `<p class="mut gnote">${note} Fusions stay hidden until you have seen them, and open once both parents reach ${DERIVED_NEED} and you understand the fusion itself.</p><div class="grid4" style="--n:${bases.length}">${h}</div>`;
-}
 const has = (id: MId, L: number) => unlocked(id) && levelOf(id) >= L;
 
 function optBtn(kind: 'o' | 'm', id: MId, L: number, i: number, label: string, s: OptState, sub = ''): string {
@@ -373,27 +334,6 @@ function detail(): string {
     ${open ? '<p class="mut free">You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap.</p>' : ''}
     <div class="ladder">${rows}</div></div>`;
 }
-function insightView(): string {
-  const L = insightLevel(), total = totalMastery(), into = total % INSIGHT_STEP;
-  const pct = (k: string) => Math.round(insightBonus(k) * 100);
-  const upcoming = [1, 2, 3, 4].map(i => L + i).map(n => `<li><b>Insight ${n}</b> · ${insightReward(n).label}</li>`).join('');
-  return `<div class="insight"><h2>Arcane insight ${L}</h2>
-    <p class="mut">Your understanding of magic in general grows with everything you master. Every ${INSIGHT_STEP} levels of mastery, across all your elements and forms, is one level of insight.</p>
-    <div class="bar"><i style="width:${into / INSIGHT_STEP * 100}%;background:var(--gold)"></i></div>
-    <p class="mut">Total mastery ${total} · ${INSIGHT_STEP - into} more for insight ${L + 1}</p>
-    <div class="ins"><section><h3>What insight gives you now</h3><ul>
-      <li>+${pct('dmg')}% damage with all magic</li><li>+${pct('manaRegen')}% mana regeneration</li>
-      <li>+${pct('cdr')}% cooldown recovery</li><li>You see ${sight()} level${sight() > 1 ? 's' : ''} ahead in every tree</li></ul>
-      <h3>Coming next</h3><ul>${upcoming}</ul></section>
-    <section><h3>Landmarks</h3><ul class="lm">${LANDMARKS.map(l => `<li class="${l.test() ? 'got' : ''}"><b>${l.name}</b> ${l.test() ? '· reached' : ''}<br><span>${l.desc}</span><br><small>${l.req}</small></li>`).join('')}</ul></section></div></div>`;
-}
-function bookView(): string {
-  return `<div class="book"><div class="bl">${slotEditor()}
-    <div class="ttabs"><button data-tree="el" aria-pressed="${tree === 'el'}">Elements</button><button data-tree="fo" aria-pressed="${tree === 'fo'}">Forms</button>
-      <button data-tree="in" aria-pressed="${tree === 'in'}">Arcane insight ${insightLevel()}</button></div>
-    ${tree === 'in' ? insightView() : grid()}</div><aside>${detail()}</aside></div>`;
-}
-
 // ---------- character ----------
 /** One branch of the character tree, as a column of nodes. */
 function charCol(b: number): string {
@@ -406,34 +346,18 @@ function charCol(b: number): string {
       ${n.keystone ? '<em>Keystone</em>' : ''}<b>${n.name}</b><span>${n.desc}</span><small>${have ? 'Taken · click to give back' : can ? 'Take' : prev && !S.nodes.includes(prev.id) ? `Needs ${prev.name}` : 'No points left'}</small></button></div>`;
   }).join('');
 }
-function charView(): string {
-  const pts = pointsFree();
-  const col = (b: number) => CHAR_NODES.filter(n => n.branch === b).sort((x, y) => x.tier - y.tier).map(n => {
-    const have = S.nodes.includes(n.id), prev = CHAR_NODES.find(x => x.branch === b && x.tier === n.tier - 1);
-    const can = !have && pts > 0 && (!prev || S.nodes.includes(prev.id));
-    const st = have ? 'have' : can ? 'can' : 'no';
-    return `<div class="cnw ${st}${n.keystone ? ' key' : ''}"><button class="cn${have ? ' have' : ''}${n.keystone ? ' key' : ''}" data-node="${n.id}" ${have || can ? '' : 'disabled'}>
-      ${n.keystone ? '<em>Keystone</em>' : ''}<b>${n.name}</b><span>${n.desc}</span><small>${have ? 'Taken · click to give back' : can ? 'Take' : prev && !S.nodes.includes(prev.id) ? `Needs ${prev.name}` : 'No points left'}</small></button></div>`;
-  }).join('');
-  const f = Math.min(1, S.cxp / charNeed(S.lvl));
-  return `<div class="char panel"><div class="chead"><div><h2>Level ${S.lvl}</h2>
-      <div class="bar xp"><i style="width:${f * 100}%"></i></div><p class="mut">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies (more from tougher ones) and from quests.</p></div>
-    <div class="pts"><b>${pts}</b> point${pts === 1 ? '' : 's'} to spend <button class="btn" data-respec>Take all points back</button></div></div>
-    <div class="robe"><b>Robe</b>${Object.entries(ROBES).map(([k, c]) => `<button class="sw${(S.robe || 'purple') === k ? ' on' : ''}" data-robe="${k}" style="--c:${c}" title="${k[0].toUpperCase() + k.slice(1)}" aria-label="${k} robe" aria-pressed="${(S.robe || 'purple') === k}"></button>`).join('')}<span class="mut">Your staff's gem shines with the element you last cast.</span></div>
-    <p class="mut">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p>
-    <div class="cols">${BRANCHES.map((b, i) => `<div class="colb"><h3>${b}</h3>${col(i)}</div>`).join('')}</div></div>`;
-}
-
 // ---------- the grimoire, open: two pages, tabs on top, bookmarks on the right ----------
 // The Journal and the mirror (Self) live in the open book; Spells and the character tree join it next.
 type Sec = 'spells' | 'journal' | 'self';
 const SECS: Record<Sec, { name: string; tabs: [string, string][] }> = {
-  spells: { name: 'Spells', tabs: [['el', 'Elements'], ['fo', 'Forms'], ['in', 'Arcane insight']] },
+  spells: { name: 'Spells', tabs: [['make', 'Spells'], ['el', 'Elements'], ['fo', 'Forms'], ['in', 'Insight']] },
   journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
-  self: { name: 'Self', tabs: [['tree', 'Character tree'], ['mirror', 'Mirror']] },
+  self: { name: 'Self', tabs: [['profile', 'Profile'], ['tree', 'Character tree'], ['mirror', 'Mirror']] },
 };
 let gsec: Sec = 'journal', gtab = 'quests', gsel = '', gturn = '';
-const selTab: Record<Sec, string> = { spells: 'el', journal: 'quests', self: 'tree' };
+const selTab: Record<Sec, string> = { spells: 'make', journal: 'quests', self: 'profile' };
+/** The spell slot open on the right page of the Spells tab. */
+let slotSel = 0;
 /** Open the book at a section (from the game it grows out of the mage; from the cover it just opens). */
 function openGrim(sec: Sec, tab?: string): void {
   const from = view === 'pause' || view === 'grim' ? view : '';
@@ -450,19 +374,21 @@ function marks(active: string): string {
     `<button data-gv="${v}" class="${active === v ? 'on' : ''}" style="--c:${c}"><span class="mi2">${iconH}</span><b>${name}</b><kbd>${key}</kbd></button>`;
   return `<div class="ribbons">${mark('spells', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
 }
+/** Pages written on dark vellum: the ones that hold the game's own cards. */
+const NIGHT = ['make', 'el', 'fo', 'in', 'tree'];
 function grimView(): string {
   const grow = bookGrow; bookGrow = false; const turn = gturn; gturn = '';
-  const tabs = SECS[gsec].tabs.map(([id, label]) => `<button data-gt="${id}" class="${gtab === id ? 'on' : ''}">${label}</button>`).join('');
-  const [left, right] = gsec === 'journal' ? journalPages() : gsec === 'spells' ? spellPages() : gtab === 'tree' ? treePages() : mirrorPages();
-  const night = gsec === 'spells' || gtab === 'tree';
+  const tabs = SECS[gsec].tabs.map(([id, label]) => `<button data-gt="${id}" class="${gtab === id ? 'on' : ''}">${label}${id === 'tree' && pointsFree() > 0 ? `<i class="tdot">${pointsFree()}</i>` : ''}</button>`).join('');
+  const [left, right] = gsec === 'journal' ? journalPages() : gsec === 'spells' ? spellPages() : gtab === 'tree' ? treePages() : gtab === 'profile' ? profilePages() : mirrorPages();
+  const night = gsec !== 'journal' && NIGHT.includes(gtab) ? ' night' : '';
+  const tint = gsec === 'spells' && (gtab === 'el' || gtab === 'fo') ? ` style="--el:${color(sel)}"` : '';
   return `<div class="gopen${grow ? ' grow' : ''}${turn ? ' ' + turn : ''}" style="--leather:${leatherOf()}">
     <div class="gtabs"><kbd>Q</kbd>${tabs}<kbd>E</kbd></div>
     ${marks(gsec)}
     <div class="gspread">
-      <section class="gpage l${night ? ' night' : ''}">${left}</section><section class="gpage r${night ? ' night' : ''}"${gsec === 'spells' && tree !== 'in' ? ` style="--el:${color(sel)}"` : ''}>${right}<button class="gx" data-close title="Close the book (Esc)">×</button></section>
+      <section class="gpage l${night} t-${gtab}">${left}</section><section class="gpage r${night} t-${gtab}"${tint}>${right}<button class="gx" data-close title="Close the book (Esc)">×</button></section>
     </div></div>`;
 }
-const pill = (t: string, cls = '') => `<span class="pill ${cls}">${t}</span>`;
 function journalPages(): [string, string] {
   if (gtab === 'quests') {
     const order = { ready: 0, active: 1, done: 2 } as const, live = (id: string) => ['active', 'ready'].includes(S.quests[id]?.state);
@@ -520,25 +446,119 @@ function mirrorPages(): [string, string] {
     <div class="minicov" style="--leather:${leatherOf()}">${runeCircle()}</div>`;
   return [left, right];
 }
-/** The spellbook's tab is its tree: elements, forms or arcane insight. */
+/** The spellbook's tree follows its tab: elements, forms or arcane insight. */
 function syncTree(): void {
-  tree = gtab as typeof tree;
+  if (gtab !== 'el' && gtab !== 'fo' && gtab !== 'in') return;
+  tree = gtab;
   if (tree !== 'in' && (!picked || !unlocked(sel) || isEl(sel) !== (tree === 'el'))) sel = tree === 'el' ? (S.slots[0].el || 'fire') : (S.slots[0].form || 'ball');
 }
-/** Spells: your spell slots and the grid on the left page, the chosen element or form (or arcane insight) on the right. */
+const DIE = '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="8.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="15.5" cy="15.5" r="1.6" fill="currentColor"/><circle cx="12" cy="12" r="1.6" fill="currentColor"/><circle cx="15.5" cy="8.5" r="1.6" fill="currentColor"/><circle cx="8.5" cy="15.5" r="1.6" fill="currentColor"/></svg>';
+const pctTxt = (v: number) => `${v >= 0 ? '+' : ''}${Math.round(v * 100)}%`;
+/** Spells: making your four spells; the circles of elements and forms; arcane insight. */
 function spellPages(): [string, string] {
-  const left = `<h2>Spells</h2>${slotEditor()}${tree === 'in' ? '' : grid()}`;
-  const right = tree === 'in' ? `<div class="insight-page">${insightView()}</div>` : `<aside>${detail()}</aside>`;
+  if (gtab === 'make') {
+    const cards = S.slots.map((s, i) => {
+      const c = s.el ? ELEMENTS[s.el].c : '#5b5689', name = s.el && s.form ? spellName(s.el, s.form) : 'Empty';
+      const cost = s.form ? (HELD.includes(s.form) ? `${FORM_BASE[s.form].mana} mana/s` : `${Math.round(FORM_BASE[s.form].mana)} mana`) : 'Choose an element and a form';
+      const inf = slotInfusion(i);
+      return `<button class="scard${slotSel === i ? ' sel' : ''}" data-ss="${i}" style="--c:${c}"><kbd>${KEYS[i]}</kbd>
+        <span class="sic">${s.el ? icon(s.el, c, true) : '<span class="ph">?</span>'}<i>×</i>${s.form ? icon(s.form, c, false) : '<span class="ph">?</span>'}</span>
+        <b>${name}</b><small>${cost}${inf ? ` · infused with ${ELEMENTS[inf.inf].name}` : ''}</small></button>`;
+    }).join('');
+    const left = `<h2>Spells</h2><p class="hint">You carry four spells. Each is an element shaped by a form. Pick one to change it.</p><div class="scards">${cards}</div>`;
+    return [left, slotPage(slotSel)];
+  }
+  if (gtab === 'in') return insightPages();
+  const kind = gtab as 'el' | 'fo';
+  const left = kind === 'el'
+    ? `<h2>Elements</h2><p class="hint">Your first element sits at the heart. Every element made from two others sits between its parents. A dot means a choice is waiting.</p>${runeCircle('el', true)}`
+    : `<h2>Forms</h2><p class="hint">The ball sits at the heart. Every form made from two others sits between its parents. A dot means a choice is waiting.</p>${runeCircle('fo', true)}
+      <div class="solo"><svg viewBox="-34 -34 68 68">${runeMark('shield', 34, true, false, false)}</svg><span>The shield is a form of its own: nothing blends from it yet.</span></div>`;
+  let right = `<aside>${detail()}</aside>`;
+  if (kind === 'el') {
+    const cs = COMBOS.filter(c => c.a === sel || c.b === sel);
+    if (cs.length) right += `<h3 class="ch">Combos with ${def(sel).name}</h3><div class="combos">${cs.map(c => S.found[c.id]
+      ? `<p style="--c:${c.c}"><b>${c.name}</b> · ${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}<br><span>${c.desc}</span></p>`
+      : `<p class="unk"><b>Undiscovered</b> · ${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</p>`).join('')}</div>`;
+  }
   return [left, right];
 }
-/** Self: the character tree across both pages, three branches on the left and two on the right. */
+/** The right page of the Spells tab: one spell, opened up. Room for infusions now and runes later. */
+function slotPage(i: number): string {
+  const s = S.slots[i], c = s.el ? ELEMENTS[s.el].c : '#b9a8ff';
+  const pickRow = (ids: MId[], attr: 'sel' | 'sfo', cur: MId | null) => `<div class="picks">${ids.map(id => `<button data-slot="${i}" data-${attr}="${id}" aria-pressed="${cur === id}" title="${def(id).name}" style="--c:${color(id)}">${icon(id, color(id), cur === id)}<span>${def(id).name}</span></button>`).join('')}</div>`;
+  let stats = '';
+  if (s.el && s.form) {
+    const m = modsFor(s.el, s.form), held = HELD.includes(s.form), b = FORM_BASE[s.form];
+    const row = (k: string, v: string) => `<li><span>${k}</span><b>${v}</b></li>`;
+    stats = `<h3>What it does</h3><p>${FORMS[s.form].desc} Hits leave ${ELEMENTS[s.el].status}: ${ELEMENTS[s.el].desc.toLowerCase()}</p><ul class="stats">
+      ${row(held ? 'Damage per second' : 'Damage per hit', String(Math.round(b.dmg * (1 + m.dmg))))}
+      ${row('Mana', held ? `${(b.mana * Math.max(.2, 1 + m.mana)).toFixed(1)} per second` : String(Math.round(b.mana * Math.max(.2, 1 + m.mana))))}
+      ${held ? '' : row('Cooldown', `${cooldownOf(s.el, s.form).toFixed(2)} s`)}
+      ${row('Critical chance', `${Math.round(m.crit * 100)}%`)}</ul>`;
+  }
+  return `<p class="k">${KEYS[i]}</p><h2 style="color:${c}">${s.el && s.form ? spellName(s.el, s.form) : 'Empty spell'}</h2>
+    <h3>Element</h3>${pickRow(ELS.filter(unlocked), 'sel', s.el)}
+    <h3>Form</h3>${pickRow(FORM_IDS.filter(unlocked), 'sfo', s.form)}
+    ${s.el ? `<h3>Infusion</h3>${infusionEditor(i)}` : ''}
+    ${stats}
+    ${s.el || s.form ? `<button class="gbtn sm" data-slot="${i}" data-clear>Clear this spell</button>` : ''}`;
+}
+/** Arcane insight across both pages: what it gives now on the left, what comes next on the right. */
+function insightPages(): [string, string] {
+  const L = insightLevel(), total = totalMastery(), into = total % INSIGHT_STEP;
+  const pct = (k: string) => Math.round(insightBonus(k) * 100);
+  const left = `<h2>Arcane insight ${L}</h2>
+    <p class="hint">Your understanding of magic in general grows with everything you master. Every ${INSIGHT_STEP} levels of mastery, across all your elements and forms, is one level of insight.</p>
+    <div class="pbar" style="--c:var(--gold)"><i style="width:${into / INSIGHT_STEP * 100}%"></i></div>
+    <p class="hint">Total mastery ${total} · ${INSIGHT_STEP - into} more for insight ${L + 1}</p>
+    <h3>What insight gives you now</h3><ul class="stats">
+      <li><span>Damage with all magic</span><b>+${pct('dmg')}%</b></li><li><span>Mana regeneration</span><b>+${pct('manaRegen')}%</b></li>
+      <li><span>Cooldown recovery</span><b>+${pct('cdr')}%</b></li><li><span>Levels you see ahead in every tree</span><b>${sight()}</b></li></ul>
+    <h3>Coming next</h3><ul class="stats">${[1, 2, 3, 4].map(i => L + i).map(n => `<li><span>Insight ${n}</span><b>${insightReward(n).label}</b></li>`).join('')}</ul>`;
+  const right = `<h2>Landmarks</h2><p class="hint">Rewards for breadth: reach them by learning widely, not deeply.</p>
+    <ul class="lm">${LANDMARKS.map(l => `<li class="${l.test() ? 'got' : ''}"><b>${l.name}</b>${l.test() ? ' · reached' : ''}<br><span>${l.desc}</span><br><small>${l.req}</small></li>`).join('')}</ul>`;
+  return [left, right];
+}
+/** Self, first page: who you are, what you have learned, and your numbers at a glance. */
+function profilePages(): [string, string] {
+  const robe = S.robe || 'purple';
+  const gl = (id: MId) => `<span class="gly${unlocked(id) ? ' on' : ''}" style="--c:${color(id)}" title="${unlocked(id) ? def(id).name : S.xp[id] > 0 || visible(id) ? `${def(id).name} · not learned yet` : 'Unknown'}">${unlocked(id) || S.xp[id] > 0 || visible(id) ? icon(id, color(id), unlocked(id)) : '<i>?</i>'}</span>`;
+  const left = `<div class="prof"><div class="portrait" style="--c:${ROBES[robe]}"><img src="${PERSON_SRC['mage-' + robe]}" alt="Your mage"></div>
+      <div class="pid"><label class="nm"><input data-name value="${(S.name || '').replace(/"/g, '&quot;')}" maxlength="24" aria-label="Your name" spellcheck="false"><button class="dice" data-dice title="Another name" aria-label="Pick a random name">${DIE}</button></label>
+      <p class="meta">Level ${S.lvl} wandering mage · first element ${ELEMENTS[firstElement()].name}</p></div></div>
+    <h3>Elements</h3><div class="glys">${ELS.map(gl).join('')}</div>
+    <h3>Forms</h3><div class="glys">${FORM_IDS.map(gl).join('')}</div>
+    <h3>Journey</h3><ul class="stats">
+      <li><span>Seals</span><b>${S.seals.length} of ${Object.keys(SEALS).length}</b></li><li><span>Arcane insight</span><b>${insightLevel()}</b></li>
+      <li><span>Creatures defeated</span><b>${S.kills}</b></li><li><span>Time played</span><b>${hm(S.played || 0)}</b></li></ul>`;
+  const mx = maxMana(), cdr = insightBonus('cdr') + (landmark('shape') ? .1 : 0) + charStat('cdr');
+  const rows: [string, string, boolean][] = [
+    ['Health', String(maxHp()), true], ['Health regeneration', `${(.6 + charStat('hpRegen')).toFixed(1)} per second`, true],
+    ['Mana', String(mx), true], ['Mana regeneration', `${((3 + mx * .04) * (1 + charStat('manaRegen') + insightBonus('manaRegen'))).toFixed(1)} per second`, true],
+    ['Damage', pctTxt(charStat('dmg') + .03 * (S.lvl - 1) + insightBonus('dmg')), true], ['Critical chance', '5% (wind spells 20%)', true],
+    ['Cooldown recovery', pctTxt(cdr), true], ['Mana cost', pctTxt(-charStat('manaCost')), charStat('manaCost') !== 0],
+    ['Movement speed', pctTxt(charStat('move') + (S.seals.includes('gales') ? .1 : 0)), true],
+    ['Dash cooldown', `${(1.2 * (1 - charStat('dashCd'))).toFixed(2)} s`, true],
+    ['Chance to avoid a hit', `${Math.round(charStat('dodge') * 100)}%`, charStat('dodge') > 0],
+    ['Damage taken', pctTxt(-(charStat('armor') + (S.seals.includes('stone') ? .1 : 0))), true],
+    ['Damage paid from mana', `${Math.round(charStat('manaShield') * 100)}%`, charStat('manaShield') > 0],
+    ['Mastery gained', pctTxt(charStat('learn')), charStat('learn') > 0], ['Experience gained', pctTxt(charStat('xp')), charStat('xp') > 0],
+  ];
+  const right = `<h2>At a glance</h2><p class="hint">Everything here comes from your level, your character tree, arcane insight and seals.</p>
+    <ul class="stats big">${rows.filter(r => r[2]).map(([k, v]) => `<li><span>${k}</span><b>${v}</b></li>`).join('')}</ul>`;
+  return [left, right];
+}
+/** Self: the character tree across both pages, three branches on the left and two on the right, without scrolling. */
 function treePages(): [string, string] {
   const pts = pointsFree(), f = Math.min(1, S.cxp / charNeed(S.lvl));
-  const head = `<h2>Level ${S.lvl}</h2><div class="pbar"><i style="width:${f * 100}%"></i></div>
-    <p class="hint">${S.cxp} / ${charNeed(S.lvl)} experience. Levels come from defeating enemies and from quests.</p>
-    <p class="pts"><b>${pts}</b> point${pts === 1 ? '' : 's'} to spend <button class="gbtn sm" data-respec>Take all points back</button></p>`;
   const cols = (bs: number[]) => `<div class="cols t${bs.length}">${bs.map(i => `<div class="colb"><h3>${BRANCHES[i]}</h3>${charCol(i)}</div>`).join('')}</div>`;
-  return [head + cols([0, 1, 2]), `<p class="hint">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p>${cols([3, 4])}`];
+  const left = `<div class="thead"><h2>Level ${S.lvl}</h2><div class="pbar"><i style="width:${f * 100}%"></i></div>
+    <p class="hint">${S.cxp} / ${charNeed(S.lvl)} experience, from defeating enemies and from quests.</p></div>${cols([0, 1, 2])}`;
+  const right = `<div class="thead"><div class="tph"><h2><b class="ptsn">${pts}</b> point${pts === 1 ? '' : 's'} to spend</h2>
+    <button class="gbtn sm" data-respec ${S.nodes.length ? '' : 'disabled'}>Take all points back</button></div>
+    <p class="hint">This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free.</p></div>${cols([3, 4])}`;
+  return [left, right];
 }
 /** Keys inside the open book: Q and E turn the tabs; T, C and J switch section, or close the book if it is already there. */
 export function grimKey(k: string): boolean {
@@ -546,12 +566,12 @@ export function grimKey(k: string): boolean {
   const tabs = SECS[gsec].tabs, i = tabs.findIndex(([id]) => id === gtab);
   if (k === 'q' || k === 'e') {
     const n = tabs[(i + (k === 'e' ? 1 : tabs.length - 1)) % tabs.length][0];
-    if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; if (gsec === 'spells') syncTree(); render(); }
+    if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; syncTree(); render(); }
     return true;
   }
   const sec: Sec | null = k === 't' ? 'spells' : k === 'j' ? 'journal' : k === 'c' ? 'self' : null;
   if (!sec) return false;
-  if (sec === gsec && (sec !== 'self' || gtab === 'tree')) closeBook(); else openGrim(sec, sec === 'self' ? 'tree' : undefined);
+  if (sec === gsec) closeBook(); else openGrim(sec);
   return true;
 }
 
@@ -585,20 +605,34 @@ export function dialogKey(k: string): boolean {
 }
 
 // ---------- input ----------
+// your name, typed in the new-game screen or on the Profile page
+ov.addEventListener('input', ev => {
+  const i = ev.target as HTMLInputElement;
+  if (i.dataset?.name !== undefined) { S.name = i.value.slice(0, 24); if (view !== 'start') save(); }
+});
+ov.addEventListener('change', ev => {
+  const i = ev.target as HTMLInputElement;
+  if (i.dataset?.name !== undefined && view !== 'start' && !i.value.trim()) { S.name = mageName(); save(); render(); }
+});
 ov.addEventListener('toggle', ev => {
   const d = ev.target as HTMLDetailsElement;
   if (d.dataset?.infd !== undefined) { if (d.open) infOpen.add(+d.dataset.infd); else infOpen.delete(+d.dataset.infd); }
 }, true);
 ov.addEventListener('click', ev => {
+  // a rune of the circles in the book
+  const rn = (ev.target as Element).closest('[data-rid]') as SVGElement | null;
+  if (rn) { sel = rn.dataset.rid as MId; picked = true; render(); return; }
   const t = (ev.target as Element).closest('button') as HTMLElement | null;
   if (!t) { if (picker && !(ev.target as Element).closest('.pick')) { picker = null; render(); } return; }
   const ds = t.dataset;
   if (ds.v) { if (ds.v === 'journal') openGrim('journal'); else { view = ds.v as View; picker = null; render(); } return; }
   // the grimoire: bookmarks, tabs, a line on the left page, jumping to the spellbook
   if (ds.gv) { if (ds.gv === 'spells') openBook(); else openGrim(ds.gv as Sec); return; }
-  if (ds.gt) { const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; if (gsec === 'spells') syncTree(); render(); return; }
+  if (ds.gt) { const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; syncTree(); render(); return; }
   if (ds.gs) { gsel = ds.gs; render(); return; }
-  if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(); return; }
+  if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(tree); return; }
+  if (ds.ss) { slotSel = +ds.ss; picker = null; render(); return; }
+  if ('dice' in ds) { S.name = mageName(); if (view !== 'start') save(); render(); return; }
   if (ds.leather) { S.leather = ds.leather; save(); render(); return; }
   if ('close' in ds) { if (view === 'pause' || view === 'grim') closeBook(); else closeMenu(); return; }
   if ('back' in ds) { back(); return; }
@@ -621,9 +655,8 @@ ov.addEventListener('click', ev => {
     S.pinned = live.includes(id) ? live.filter(x => x !== id) : live.length < 3 ? [...live, id] : live; save(); render(); return;
   }
   if ('quit' in ds) { save(); openTitle(); return; }
-  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
+  if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.name = (S.name || '').trim() || mageName(); S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
-  if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; if (view === 'grim') { gtab = tree; selTab.spells = tree; } render(); return; }
   if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
   if (ds.pk) { const [i, k] = ds.pk.split(':'); picker = picker && picker.slot === +i && picker.kind === k ? null : { slot: +i, kind: k as 'el' | 'fo' }; render(); return; }
   if (ds.slot !== undefined) {

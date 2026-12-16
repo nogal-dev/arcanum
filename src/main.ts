@@ -64,6 +64,8 @@ addEventListener('resize', () => render());
 
 addEventListener('keydown', e => {
   const k = e.key.toLowerCase();
+  // typing in a text field (your name) is not a game key
+  if ((e.target as HTMLElement)?.tagName === 'INPUT' && k !== 'escape') { if (k === 'enter') (e.target as HTMLInputElement).blur(); return; }
   if (k === 'tab') e.preventDefault();
   if (menuOpen()) {
     if (k === 'escape') back();

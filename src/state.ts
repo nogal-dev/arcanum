@@ -1,3 +1,4 @@
+import { mageName } from './data/names';
 import type { El, Form, MId, Mods, Save, CharStat } from './types';
 import { EL_SPEED, ELEMENTS, FORMS, ELS, FORM_IDS, isEl, def, baseMax, deepMax, DEEP, choiceLevels, options, NEIGH, SPILL, FORM_FIRST, DERIVED_NEED, mileOpts } from './data/magic';
 import { CHAR_NODES, ZONES } from './data/world';
@@ -57,6 +58,8 @@ export function loadSlot(n: number): void {
   Object.assign(S, f, s || {}, { xp: { ...f.xp, ...(s?.xp || {}) } });
   // Saves from before the seen-first rule: anything already partly learned counts as seen.
   for (const id of ['steel', 'plant', 'frost', 'lightning', 'chain', 'trap', 'wave'] as MId[]) if (S.xp[id] > 0 && !S.seen.includes(id)) S.seen.push(id);
+  // Saves from before names: the mage gets one.
+  if (S.started && !S.name) S.name = mageName();
   slot = n;
   resetAnnounced();
 }

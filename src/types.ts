@@ -116,6 +116,8 @@ export type CharStat = 'run' | 'hp' | 'hpPct' | 'mana' | 'manaRegen' | 'move' | 
 
 export interface Save {
   v: 2; started: boolean;
+  /** Your mage's name (chosen or rolled when the game starts). */
+  name?: string;
   xp: Record<MId, number>;
   picks: Record<string, 0 | 1>;
   off: string[];
