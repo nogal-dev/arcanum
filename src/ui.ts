@@ -215,37 +215,45 @@ function runeCircle(kind: 'el' | 'fo' = 'el', pick = false): string {
 }
 /** One rune, centred on (0, 0). In the book it is a button: unknown magic shows a "?", known magic its mastery. */
 /**
- * Mastery shown as a frame around the rune, no numbers (tiers measured against the rune's own base mastery):
- * 1 nothing yet, 2 a triangle, 3 a pentagon, 4 a hexagon, 5 base mastered: a six-point star,
- * 6 deep mastery: a gold eight-point star, 7 complete: that star inside a gold circle.
+ * Mastery shown as points orbiting the rune, no numbers (steps measured against the rune's own base mastery, so forms,
+ * whose base mastery ends at 30, step later than elements):
+ * 1 no points; 2-5 one point; 6-9 two; 10-14 three; 15-19 four; 20 (base mastered) five.
+ * Deep mastery lights them up in gold one by one: 21-22 one, 23-24 two, 25-26 three, 27-28 four, 29 all five;
+ * at 30 (complete) the ring they sit on lights up too.
  */
-export function runeTier(e: MId): number {
-  if (!unlocked(e)) return 0;
-  const L = levelOf(e), b = baseMax(e);
-  return L >= deepMax(e) ? 7 : L > b ? 6 : L >= b ? 5 : L >= Math.round(b * .75) ? 4 : L >= Math.round(b * .5) ? 3 : L >= Math.round(b * .25) ? 2 : 1;
+export function runeOrbit(e: MId): { n: number; lit: number; full: boolean } {
+  if (!unlocked(e)) return { n: 0, lit: 0, full: false };
+  const L = levelOf(e), b = baseMax(e), d = deepMax(e) - b;
+  if (L >= deepMax(e)) return { n: 5, lit: 5, full: true };
+  if (L > b) { const k = (L - b) * 10 / d; return { n: 5, lit: k >= 9 ? 5 : k >= 7 ? 4 : k >= 5 ? 3 : k >= 3 ? 2 : 1, full: false }; }
+  const f = L / b;
+  return { n: f >= 1 ? 5 : f >= .75 ? 4 : f >= .5 ? 3 : f >= .3 ? 2 : f >= .1 ? 1 : 0, lit: 0, full: false };
 }
 const GOLD = '#ffd76a';
-const ngon = (n: number, r: number, rot = -Math.PI / 2) => Array.from({ length: n }, (_, i) => [Math.cos(rot + i * 2 * Math.PI / n) * r, Math.sin(rot + i * 2 * Math.PI / n) * r].map(v => v.toFixed(1)).join(' ')).join(' ');
-const starPts = (n: number, r1: number, r2: number) => Array.from({ length: n * 2 }, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / n, r = i % 2 ? r2 : r1; return `${(Math.cos(a) * r).toFixed(1)} ${(Math.sin(a) * r).toFixed(1)}`; }).join(' ');
-/** The frame for a tier, drawn for a rune of radius 30 (scaled to fit). */
-function runeFrame(t: number, c: string): string {
-  const R = 30, col = t >= 6 ? GOLD : c;
-  const line = (pts: string) => `<polygon points="${pts}" class="rf" style="--fc:${col}"/>`;
-  const st = (n: number) => `<polygon points="${starPts(n, R + 18, R + 7)}" class="rf st" style="--fc:${col}"/>`;
-  return t === 2 ? line(ngon(3, R + 18)) : t === 3 ? line(ngon(5, R + 13)) : t === 4 ? line(ngon(6, R + 11)) : t === 5 ? st(6) : t === 6 ? st(8)
-    : t === 7 ? `<circle r="${R + 22}" class="rf" style="--fc:${GOLD}"/>${st(8)}` : '';
+/** Where the points sit for each count: one up; up and down; a triangle; a square; five around. */
+const ORBIT_AT: Record<number, number[]> = { 1: [-90], 2: [-90, 90], 3: [-90, 30, 150], 4: [-90, 0, 90, 180], 5: [-90, -18, 54, 126, 198] };
+/** The orbit for a rune of radius 30 (scaled to fit). */
+function runeOrbitSvg(o: { n: number; lit: number; full: boolean }, c: string): string {
+  if (!o.n) return '';
+  const ro = 41;
+  let h = `<circle r="${ro}" class="ro${o.full ? ' full' : ''}" style="--oc:${o.full ? GOLD : c}"/>`;
+  if (o.full) h += `<circle r="${ro + 7}" class="ro full" style="--oc:${GOLD}"/>`;
+  ORBIT_AT[o.n].forEach((deg, i) => {
+    const a = deg * Math.PI / 180, x = (Math.cos(a) * ro).toFixed(1), y = (Math.sin(a) * ro).toFixed(1), lit = i < o.lit;
+    h += `<circle cx="${x}" cy="${y}" r="${lit ? 6.2 : 5.6}" class="op${lit ? ' lit' : ''}" style="--oc:${lit ? GOLD : c}"/>${lit ? `<circle cx="${x}" cy="${y}" r="2.2" class="os"/>` : ''}`;
+  });
+  return h;
 }
 function runeMark(e: MId, s: number, pick: boolean, flare: boolean, heart: boolean): string {
   const on = unlocked(e), L = levelOf(e), g = Math.min(1, L / deepMax(e)), c = color(e), known = on || visible(e) || S.xp[e] > 0;
   const glow = on ? `filter:drop-shadow(0 0 ${(1 + 6 * g).toFixed(1)}px ${c}) drop-shadow(0 0 ${(.5 + 1.5 * g).toFixed(1)}px ${c})` : '';
-  const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${flare ? ' flare' : ''}${heart ? ' heart' : ''}${pick && sel === e ? ' sel' : ''}${pick && known ? ' btn' : ''}`;
+  const cls = `rune${on ? ' on' : ''}${on && L > baseMax(e) ? ' deep' : ''}${flare ? ' flare' : ''}${heart ? ' heart' : ''}${pick && sel === e ? ' sel' : ''}${pick && known ? ' btn' : ''}${pick && pending(e) ? ' pend' : ''}`;
   const name = pick && !known ? 'Unknown' : def(e).name, r = s / 2 + 5;
   // digits and "?" are as tall as capitals, so a baseline 0.35em below the centre puts their ink in the middle
   const icon = pick && !known ? `<text class="rq" dy=".35em" font-size="${s * .6}">?</text>` : `<g transform="translate(${-s / 2} ${-s / 2}) scale(${s / 512})" class="rg">${ICON[e]}</g>`;
-  const dot = pick && pending(e) ? `<circle class="rp" cx="${(r * .74).toFixed(1)}" cy="${(-r * .74).toFixed(1)}" r="6"/>` : '';
   return `<g class="${cls}" style="--c:${c};--g:${(.5 + .5 * g).toFixed(2)};${glow}"${pick && known ? ` data-rid="${e}" tabindex="0" role="button" aria-label="${name}"` : ''}>
-    ${runeTier(e) > 1 ? `<g transform="scale(${(r / 30 * .86).toFixed(3)})">${runeFrame(runeTier(e), c)}</g>` : ''}<circle r="${r}" class="rd"/><title>${name}${on ? ` · mastery ${L}` : known ? ' · not learned yet' : ' · not seen yet'}${heart && !pick ? ' · your first element' : ''}${pending(e) ? ` · ${pending(e)} to choose` : ''}</title>
-    ${icon}${dot}</g>`;
+    ${runeOrbit(e).n ? `<g transform="scale(${(r / 30 * .86).toFixed(3)})">${runeOrbitSvg(runeOrbit(e), c)}</g>` : ''}<circle r="${r}" class="rd"/><title>${name}${on ? ` · mastery ${L}` : known ? ' · not learned yet' : ' · not seen yet'}${heart && !pick ? ' · your first element' : ''}${pending(e) ? ` · ${pending(e)} to choose` : ''}</title>
+    ${icon}</g>`;
 }
 /** Set when the pause book is opened, so it grows out of the mage once (not on every redraw). */
 let bookGrow = false;
@@ -492,8 +500,8 @@ function spellPages(): [string, string] {
   if (gtab === 'in') return insightPages();
   const kind = gtab as 'el' | 'fo';
   const left = kind === 'el'
-    ? `<h2>Elements</h2><p class="hint">Your first element sits at the heart. Every element made from two others sits between its parents. A dot means a choice is waiting.</p>${runeCircle('el', true)}`
-    : `<h2>Forms</h2><p class="hint">The ball sits at the heart. Every form made from two others sits between its parents. A dot means a choice is waiting.</p>${runeCircle('fo', true)}
+    ? `<h2>Elements</h2><p class="hint">Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.</p>${runeCircle('el', true)}`
+    : `<h2>Forms</h2><p class="hint">The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.</p>${runeCircle('fo', true)}
       <div class="solo"><svg viewBox="-34 -34 68 68">${runeMark('shield', 34, true, false, false)}</svg><span>The shield is a form of its own: nothing blends from it yet.</span></div>`;
   let right = `<aside>${detail()}</aside>`;
   if (kind === 'el') {

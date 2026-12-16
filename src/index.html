@@ -363,12 +363,12 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .runes .rune.btn{cursor:pointer}.runes .rune.btn:hover .rd{stroke:var(--gold);stroke-opacity:1}
 .runes .rune.sel .rd{stroke:var(--gold);stroke-width:3.5;stroke-opacity:1}
 .runes .rune .rq,.solo .rq{fill:#8a7bb0;text-anchor:middle;font-family:var(--ft);font-weight:700}
-.runes .rp{fill:var(--gold);stroke:#1a0f2c;stroke-width:2;animation:glow 1.6s ease-in-out infinite}
+.runes .rune.pend .rd,.solo .rune.pend .rd{stroke:var(--gold);stroke-opacity:1;stroke-width:3;animation:pendEdge 1.6s ease-in-out infinite}@keyframes pendEdge{50%{stroke-opacity:.35}}
 .runes .rune:focus{outline:none}.runes .rune:focus-visible .rd{stroke:#fff;stroke-width:3}
 .solo{display:flex;align-items:center;gap:12px;margin-top:4px}.solo svg{width:70px;height:70px;overflow:visible}.solo span{color:var(--mut);font-size:14px}
 .solo .runes,.solo{--x:0}.solo .rl{display:none}
 .solo .rd{fill:#1a0f2c;stroke:#0b0614;stroke-width:3}.solo .rune .rg{color:#3e2b5c}.solo .rune.on .rd{stroke:var(--c);stroke-opacity:.55;stroke-width:2}.solo .rune.on .rg{color:var(--c)}
-.solo .rune.btn{cursor:pointer}.solo .rune.sel .rd{stroke:var(--gold);stroke-width:3.5;stroke-opacity:1}.solo .rp{fill:var(--gold)}
+.solo .rune.btn{cursor:pointer}.solo .rune.sel .rd{stroke:var(--gold);stroke-width:3.5;stroke-opacity:1}
 .ch{margin-top:18px!important}.combos p{border-left:3px solid var(--c,#5b5689);padding:4px 10px;margin:6px 0}.combos p span{color:var(--mut);font-size:14px}.combos p.unk{opacity:.55}
 /* Self: the profile */
 .prof{display:flex;gap:18px;align-items:center;margin-bottom:6px}
@@ -400,7 +400,8 @@ aside .detail{background:linear-gradient(180deg,color-mix(in srgb,var(--el,var(-
 .nmrow{display:flex;align-items:center;gap:14px;margin:12px 0 4px}.nmrow>span{color:var(--mut)}
 .start .nm input{color:var(--ink);border-bottom-color:var(--line);font-size:24px}.start .dice{background:var(--panel2);border-color:var(--line);color:var(--ink)}
 .start .fe{margin:16px 0 8px;font:700 18px var(--ft);color:var(--gold)}
-.runes .rf,.solo .rf{fill:none;stroke:var(--fc);stroke-width:1.9;stroke-linejoin:round}.runes .rf.st,.solo .rf.st{fill:color-mix(in srgb,var(--fc) 14%,transparent)}
+.ro{fill:none;stroke:var(--oc);stroke-width:1.4;opacity:.45}.ro.full{stroke-width:2.4;opacity:1;filter:drop-shadow(0 0 3px #ffd76a)}
+.op{fill:var(--oc);stroke:#14102a;stroke-width:1.8}.op.lit{filter:drop-shadow(0 0 3px #ffd76a)}.os{fill:#fff}
 </style></head><body>
 <div id="game">
   <canvas id="c" width="960" height="600" aria-label="Game world"></canvas>
