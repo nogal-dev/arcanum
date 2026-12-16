@@ -3,7 +3,7 @@ import { W, VW, VH } from './world';
 import { update, enterZone, resetPlayer, respawn } from './game';
 import { draw } from './render';
 import { ZONES } from './data/world';
-import { setHandlers, openTitle, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, render } from './ui';
+import { setHandlers, openTitle, openBook, openChar, openJournal, openTalk, openPause, back, menuOpen, dialogKey, grimKey, render } from './ui';
 
 const cv = document.getElementById('c') as HTMLCanvasElement;
 
@@ -69,6 +69,7 @@ addEventListener('keydown', e => {
     if (k === 'escape') back();
     else if (W.mode === 'start') return;
     else if (dialogKey(k)) return;
+    else if (grimKey(k)) return;
     else if (k === 'tab') back();
     else if (k === 't') openBook(); else if (k === 'c') openChar(); else if (k === 'j') openJournal();
     return;

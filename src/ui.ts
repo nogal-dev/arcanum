@@ -16,11 +16,10 @@ let onPlay: () => void = () => {};
 /** resume: back to the world from a menu. play: S holds a loaded slot; start or continue it. */
 export function setHandlers(resume: () => void, play: () => void): void { onResume = resume; onPlay = play; }
 
-type View = 'title' | 'slots' | 'options' | 'pause' | 'start' | 'book' | 'char' | 'journal' | 'talk' | '';
+type View = 'title' | 'slots' | 'options' | 'pause' | 'start' | 'book' | 'char' | 'journal' | 'talk' | 'grim' | '';
 let view: View = '';
 let tree: 'el' | 'fo' | 'in' = 'el';
 let sel: MId = 'fire';
-let jtab: 'quests' | 'combos' | 'seals' | 'know' = 'quests';
 /** Slots screen: choosing a slot for a new game, or loading one. */
 let slotsMode: 'new' | 'load' = 'load';
 /** A slot waiting for a second click to confirm overwrite or delete. */
@@ -60,14 +59,14 @@ function open(v: View): void { view = v; ov.hidden = false; for (const k in W.ke
 let picked = false;
 export const openBook = () => { if (!picked || !unlocked(sel)) sel = tree === 'fo' ? (S.slots[0].form || 'ball') : (S.slots[0].el || 'fire'); open('book'); };
 export const openChar = () => open('char');
-export const openJournal = () => open('journal');
-export function openPause(): void {
-  // Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage.
+export const openJournal = () => openGrim('journal');
+/** Where the mage is on screen, so the book grows out of (and later shrinks back into) the mage. */
+function aimAtMage(): void {
   const cv = document.getElementById('c') as HTMLCanvasElement, r = cv.getBoundingClientRect();
   const px = r.left + (W.P.x - W.cam.x) * ZOOM / VW * r.width, py = r.top + (W.P.y - W.cam.y) * ZOOM / VH * r.height;
   ov.style.setProperty('--fx', `${Math.round(px - innerWidth / 2)}px`); ov.style.setProperty('--fy', `${Math.round(py - innerHeight / 2)}px`);
-  bookGrow = true; open('pause');
 }
+export function openPause(): void { if (view !== 'grim') { aimAtMage(); bookGrow = true; } open('pause'); }
 export function openTitle(): void { view = 'title'; confirm = null; ov.hidden = false; W.mode = 'start'; render(); }
 let talkTo = '';
 export function openTalk(npc: string): void { talkTo = npc; open('talk'); }
@@ -77,7 +76,7 @@ export function back(): void {
   else if (view === 'options') { view = optionsFrom; render(); }
   else if (view === 'title') return;
   else if (picker) { picker = null; render(); }
-  else if (view === 'pause') closeBook();
+  else if (view === 'pause' || view === 'grim') closeBook();
   else closeMenu();
 }
 
@@ -91,8 +90,8 @@ export function render(): void {
     <button data-v="journal" aria-pressed="${view === 'journal'}">Journal <kbd>J</kbd></button>
     <button data-close class="x">Back to the world <kbd>Esc</kbd></button></nav>`;
   const body = view === 'title' ? titleView() : view === 'slots' ? slotsView() : view === 'options' ? optionsView() : view === 'pause' ? pauseView()
-    : view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'journal' ? journalView() : talkView();
-  ov.className = view === 'talk' || view === 'pause' || (view === 'options' && optionsFrom === 'pause') ? 'see' : inTitle() ? 'titlebg' : '';
+    : view === 'start' ? startView() : view === 'book' ? bookView() : view === 'char' ? charView() : view === 'grim' ? grimView() : talkView();
+  ov.className = view === 'talk' || view === 'pause' || view === 'grim' || (view === 'options' && optionsFrom === 'pause') ? 'see' : inTitle() ? 'titlebg' : '';
   ov.innerHTML = tabs + body;
   staggerGlow(ov);
   // The spellbook takes on the colour of whatever you are looking at.
@@ -127,7 +126,7 @@ function titleView(): string {
       <button class="tb" data-slots="new"><i class="mi" style="--m:url(asset:ui-plus.png)"></i>New game</button>
       <button class="tb" data-slots="load"><i class="mi" style="--m:url(asset:ui-open.png)"></i>Load game</button>
       <button class="tb" data-options><i class="mi" style="--m:url(asset:ui-gear.png)"></i>Options</button>
-    </div><p class="ver">v0.39.2</p></div>`;
+    </div><p class="ver">v0.40</p></div>`;
 }
 function slotCard(n: number): string {
   const m = slotMeta(n), c = m?.el ? ELEMENTS[m.el].c : '#5b5689';
@@ -222,16 +221,9 @@ let bookGrow = false;
 function pauseView(): string {
   const grow = bookGrow; bookGrow = false;
   const learned = (Object.keys(ELEMENTS) as El[]).filter(e => unlocked(e)).length;
-  const leather = ROBES[S.robe || 'purple'];
-  const mark = (v: string, c: string, icon: string, name: string, key: string) =>
-    `<button data-v="${v}" style="--c:${c}"><span class="mi2">${icon}</span><b>${name}</b><kbd>${key}</kbd></button>`;
-  const scroll = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1.5" fill="#efe2bf"/><rect x="4" y="2.5" width="16" height="4" rx="2" fill="#d8c48a"/><rect x="4" y="17.5" width="16" height="4" rx="2" fill="#d8c48a"/><path d="M9 10h6M9 13h6" stroke="#8a6a3a" stroke-width="1.4"/></svg>';
+  const leather = leatherOf();
   return `<div class="grim${grow ? ' grow' : ''}" style="--leather:${leather}">
-    <div class="ribbons">
-      ${mark('book', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}
-      ${mark('char', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}
-      ${mark('journal', '#3f7f50', scroll, 'Journal', 'J')}
-    </div>
+    ${marks('')}
     <div class="cover">
       <i class="cfit tl"></i><i class="cfit tr"></i><i class="cfit bl"></i><i class="cfit br"></i>
       <h2>Grimoire</h2><p class="sub">of a wandering mage · level ${S.lvl} · ${learned} of 10 runes</p>
@@ -243,10 +235,10 @@ function pauseView(): string {
 }
 /** Close the pause book: it shrinks back into the mage, then the game resumes. */
 function closeBook(): void {
-  const g = ov.querySelector('.grim');
+  const g = ov.querySelector('.grim, .gopen');
   if (!g || matchMedia('(prefers-reduced-motion: reduce)').matches) { closeMenu(); return; }
   g.classList.remove('grow'); g.classList.add('shrink');
-  setTimeout(() => { if (view === 'pause') closeMenu(); }, 260);
+  setTimeout(() => { if (view === 'pause' || view === 'grim') closeMenu(); }, 260);
 }
 function startView(): string {
   return `<div class="motes" aria-hidden="true">${MOTES}</div><div class="start panel"><h2>Choose your first element</h2>
@@ -421,28 +413,108 @@ function charView(): string {
     <div class="cols">${BRANCHES.map((b, i) => `<div class="colb"><h3>${b}</h3>${col(i)}</div>`).join('')}</div></div>`;
 }
 
-// ---------- journal ----------
-function journalView(): string {
-  const t = (id: typeof jtab, label: string) => `<button data-jt="${id}" aria-pressed="${jtab === id}">${label}</button>`;
-  let body = '';
-  if (jtab === 'quests') {
-    // Finished quests waiting for their reward come first, then those under way, then the ones rewarded.
+// ---------- the grimoire, open: two pages, tabs on top, bookmarks on the right ----------
+// The Journal and the mirror (Self) live in the open book; Spells and the character tree join it next.
+type Sec = 'journal' | 'self';
+const SECS: Record<Sec, { name: string; tabs: [string, string][] }> = {
+  journal: { name: 'Journal', tabs: [['quests', 'Quests'], ['combos', 'Combos'], ['seals', 'Seals'], ['know', 'Knowledge']] },
+  self: { name: 'Self', tabs: [['mirror', 'Mirror'], ['tree', 'Character tree']] },
+};
+let gsec: Sec = 'journal', gtab = 'quests', gsel = '', gturn = '';
+const selTab: Record<Sec, string> = { journal: 'quests', self: 'mirror' };
+/** Open the book at a section (from the game it grows out of the mage; from the cover it just opens). */
+function openGrim(sec: Sec, tab?: string): void {
+  const from = view === 'pause' || view === 'grim' ? view : '';
+  if (gsec !== sec || tab) gturn = 'turn';
+  gsec = sec; gtab = tab || selTab[sec]; selTab[sec] = gtab; gsel = '';
+  if (gsec === 'self' && gtab === 'tree') { open('char'); return; }
+  if (!from) { aimAtMage(); bookGrow = true; } else if (from === 'pause') gturn = 'opencover';
+  open('grim');
+}
+const leatherOf = () => ROBES[S.leather && S.leather !== 'robe' ? S.leather : S.robe || 'purple'];
+const scrollSvg = '<svg viewBox="0 0 24 24"><rect x="6" y="4" width="12" height="16" rx="1.5" fill="#efe2bf"/><rect x="4" y="2.5" width="16" height="4" rx="2" fill="#d8c48a"/><rect x="4" y="17.5" width="16" height="4" rx="2" fill="#d8c48a"/><path d="M9 10h6M9 13h6" stroke="#8a6a3a" stroke-width="1.4"/></svg>';
+function marks(active: string): string {
+  const mark = (v: string, c: string, iconH: string, name: string, key: string) =>
+    `<button data-gv="${v}" class="${active === v ? 'on' : ''}" style="--c:${c}"><span class="mi2">${iconH}</span><b>${name}</b><kbd>${key}</kbd></button>`;
+  return `<div class="ribbons">${mark('book', '#b8452c', `<svg viewBox="0 0 512 512">${ICON.ball}</svg>`, 'Spells', 'T')}${mark('self', '#3f6fb0', `<img src="${PERSON_SRC['mage-' + (S.robe || 'purple')]}" alt="">`, 'Self', 'C')}${mark('journal', '#3f7f50', scrollSvg, 'Journal', 'J')}</div>`;
+}
+function grimView(): string {
+  const grow = bookGrow; bookGrow = false; const turn = gturn; gturn = '';
+  const tabs = SECS[gsec].tabs.map(([id, label]) => `<button data-gt="${id}" class="${gtab === id ? 'on' : ''}">${label}</button>`).join('');
+  const [left, right] = gsec === 'journal' ? journalPages() : mirrorPages();
+  return `<div class="gopen${grow ? ' grow' : ''}${turn ? ' ' + turn : ''}" style="--leather:${leatherOf()}">
+    <div class="gtabs"><kbd>Q</kbd>${tabs}<kbd>E</kbd></div>
+    ${marks(gsec)}
+    <div class="gspread">
+      <section class="gpage l">${left}</section><section class="gpage r">${right}<button class="gx" data-close title="Close the book (Esc)">×</button></section>
+    </div></div>`;
+}
+const pill = (t: string, cls = '') => `<span class="pill ${cls}">${t}</span>`;
+function journalPages(): [string, string] {
+  if (gtab === 'quests') {
     const order = { ready: 0, active: 1, done: 2 } as const, live = (id: string) => ['active', 'ready'].includes(S.quests[id]?.state);
-    const pinnedN = S.pinned.filter(live).length;
-    body = `<p class="mut">Pin up to 3 quests to follow them on screen (${pinnedN}/3 pinned).</p><ul class="jl">${QUESTS.filter(q => S.quests[q.id]).sort((x, y) => order[S.quests[x.id].state] - order[S.quests[y.id].state]).map(q => {
-      const st = S.quests[q.id].state, pin = S.pinned.includes(q.id), full = pinnedN >= 3;
-      const status = st === 'active' ? questProgress(q.id) : st === 'ready' ? 'completed' : 'rewarded';
-      const desc = st === 'ready' ? `<span class="gold">Quest completed! Go to ${giverName(q.giver)} to get your reward.</span>` : `<span>${q.desc}</span>`;
-      return `<li class="${st}">${st !== 'done' ? `<button class="chip pin" data-pin="${q.id}" aria-pressed="${pin}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Pinned' : 'Pin'}</button>` : ''}<b>${q.name}</b> <i>${status}</i><br>${desc}</li>`;
-    }).join('') || '<li>No quests yet. Talk to Warden Tobin in Hollowmere.</li>'}</ul>`;
+    const qs = QUESTS.filter(q => S.quests[q.id]).sort((x, y) => order[S.quests[x.id].state] - order[S.quests[y.id].state]);
+    if (!gsel || !qs.some(q => q.id === gsel)) gsel = qs[0]?.id || '';
+    const list = qs.map(q => { const st = S.quests[q.id].state; return `<button class="li ${st}${gsel === q.id ? ' sel' : ''}" data-gs="${q.id}"><b>${q.name}</b><i>${st === 'active' ? questProgress(q.id) : st === 'ready' ? 'completed' : 'rewarded'}</i>${S.pinned.includes(q.id) && st !== 'done' ? '<em>pinned</em>' : ''}</button>`; }).join('');
+    const left = `<h2>Quests</h2><p class="hint">Pin up to 3 to follow them on screen (${S.pinned.filter(live).length}/3 pinned).</p><div class="list">${list || '<p class="hint">No quests yet. Talk to Warden Tobin in Hollowmere.</p>'}</div>`;
+    const q = QUESTS.find(x => x.id === gsel);
+    if (!q) return [left, '<p class="hint big">Quests you take will be written here.</p>'];
+    const st = S.quests[q.id], pin = S.pinned.includes(q.id), full = S.pinned.filter(live).length >= 3;
+    const goal = q.goal.kind === 'kills' ? q.goal.n : q.goal.n || 1, f = Math.min(1, st.n / goal);
+    const right = `<h2>${q.name}</h2><p class="meta">From ${giverName(q.giver)} · ${q.xp} experience${q.reward ? ' · ' + q.reward : ''}</p>
+      ${st.state === 'ready' ? `<p class="done">Quest completed! Go to ${giverName(q.giver)} to get your reward.</p>` : ''}
+      <p>${q.desc}</p>
+      ${st.state === 'active' ? `<div class="pbar"><i style="width:${f * 100}%"></i></div><p class="hint">Progress: ${questProgress(q.id)}</p>` : st.state === 'done' ? '<p class="hint">Rewarded.</p>' : ''}
+      ${st.state !== 'done' ? `<button class="gbtn" data-pin="${q.id}" ${!pin && full ? 'disabled title="3 quests are already pinned"' : ''}>${pin ? 'Unpin from the screen' : 'Pin to the screen'}</button>` : ''}`;
+    return [left, right];
   }
-  else if (jtab === 'combos') body = `<p class="mut">Hit an enemy carrying one element's status with a different element.</p><ul class="jl">${COMBOS.map(c => S.found[c.id]
-    ? `<li><b style="color:${c.c}">${c.name}</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i><br><span>${c.desc}</span></li>`
-    : `<li class="mut"><b>Undiscovered</b> <i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i></li>`).join('')}</ul>`;
-  else if (jtab === 'seals') body = `<p class="mut">The first clear of each dungeon leaves a seal: a lasting reward.</p><ul class="jl">${Object.entries(SEALS).map(([id, x]) => S.seals.includes(id) ? `<li><b class="gold">${x.name}</b><br><span>${x.desc}</span></li>` : `<li class="mut"><b>Unknown seal</b><br><span>Clear a dungeon to earn it.</span></li>`).join('')}</ul>`;
-  else body = `<ul class="jl know">${([...ELS, ...FORM_IDS] as MId[]).filter(id => S.xp[id] > 0).map(id => `<li style="--c:${color(id)}">${icon(id, color(id), unlocked(id))}<b>${def(id).name}</b> <i>${unlocked(id) ? `mastery ${levelOf(id)}` : `learning (${levelOf(id)})`}</i></li>`).join('')}</ul>
-    <p class="mut">${S.kills} creatures defeated · ${hm(S.played || 0)} played.</p>`;
-  return `<div class="journal panel"><div class="ttabs">${t('quests', 'Quests')}${t('combos', 'Combos')}${t('seals', 'Seals')}${t('know', 'Knowledge')}</div>${body}</div>`;
+  if (gtab === 'combos') {
+    if (!gsel || !COMBOS.some(c => c.id === gsel)) gsel = COMBOS[0].id;
+    const list = COMBOS.map(c => `<button class="li${S.found[c.id] ? '' : ' unk'}${gsel === c.id ? ' sel' : ''}" data-gs="${c.id}" style="--c:${c.c}"><b>${S.found[c.id] ? c.name : 'Undiscovered'}</b><i>${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</i></button>`).join('');
+    const c = COMBOS.find(x => x.id === gsel)!;
+    return [`<h2>Combos</h2><p class="hint">Hit an enemy carrying one element's status with a different element.</p><div class="list">${list}</div>`,
+      S.found[c.id] ? `<h2 style="color:${c.c}">${c.name}</h2><p class="meta">${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</p><p>${c.desc}</p>`
+        : `<h2>Undiscovered</h2><p class="meta">${ELEMENTS[c.a].name} + ${ELEMENTS[c.b].name}</p><p class="hint big">Hit an enemy carrying ${ELEMENTS[c.a].name.toLowerCase()} with ${ELEMENTS[c.b].name.toLowerCase()} (or the other way round) to find out.</p>`];
+  }
+  if (gtab === 'seals') {
+    const ids = Object.keys(SEALS);
+    if (!gsel || !ids.includes(gsel)) gsel = ids[0];
+    const list = ids.map(id => `<button class="li${S.seals.includes(id) ? '' : ' unk'}${gsel === id ? ' sel' : ''}" data-gs="${id}" style="--c:${ELEMENTS[SEALS[id].el as El].c}"><b>${S.seals.includes(id) ? SEALS[id].name : 'Unknown seal'}</b><i>${ELEMENTS[SEALS[id].el as El].name}</i></button>`).join('');
+    const x = SEALS[gsel], have = S.seals.includes(gsel);
+    return [`<h2>Seals</h2><p class="hint">The first clear of each dungeon leaves a seal: a lasting reward. ${S.seals.length} of ${ids.length}.</p><div class="list">${list}</div>`,
+      have ? `<h2 style="color:${ELEMENTS[x.el as El].c}">${x.name}</h2><p>${x.desc}</p>` : `<h2>Unknown seal</h2><p class="hint big">Clear the ${ELEMENTS[x.el as El].name.toLowerCase()} dungeon to earn it.</p>`];
+  }
+  // knowledge: everything you have touched, and a few numbers about you
+  const known = ([...ELS, ...FORM_IDS] as MId[]).filter(id => S.xp[id] > 0);
+  if (!gsel || !known.includes(gsel as MId)) gsel = known[0] || '';
+  const list = known.map(id => `<button class="li kn${gsel === id ? ' sel' : ''}" data-gs="${id}" style="--c:${color(id)}">${icon(id, color(id), unlocked(id))}<b>${def(id).name}</b><i>${unlocked(id) ? `mastery ${levelOf(id)}` : `learning (${levelOf(id)})`}</i></button>`).join('');
+  const id = gsel as MId, d = gsel ? def(id) : null;
+  return [`<h2>Knowledge</h2><p class="hint">${S.kills} creatures defeated · ${hm(S.played || 0)} played · arcane insight ${insightLevel()}.</p><div class="list two">${list}</div>`,
+    d ? `<div class="kbig" style="--c:${color(id)}">${icon(id, color(id), unlocked(id))}</div><h2 style="color:${color(id)}">${d.name}</h2>
+      <p class="meta">${unlocked(id) ? `Mastery ${levelOf(id)} of ${deepMax(id)}` : `Learning: ${levelOf(id)}`}</p><div class="pbar" style="--c:${color(id)}"><i style="width:${Math.min(1, levelOf(id) / deepMax(id)) * 100}%"></i></div>
+      <p>${(d as { desc?: string }).desc || ''}</p><button class="gbtn" data-gbook="${id}">Open in the spellbook (T)</button>` : '<p class="hint big">Magic you learn will be written here.</p>'];
+}
+function mirrorPages(): [string, string] {
+  const robe = S.robe || 'purple', lea = S.leather || 'robe';
+  const sw = (attr: string, k: string, c: string, on: boolean) => `<button class="sw${on ? ' on' : ''}" data-${attr}="${k}" style="--c:${c}" title="${k[0].toUpperCase() + k.slice(1)}" aria-pressed="${on}"></button>`;
+  const left = `<h2>Mirror</h2><p class="hint">How you look out in the world.</p>
+    <div class="mirror"><img src="${PERSON_SRC['mage-' + robe]}" alt="Your mage"></div>
+    <h3>Robe</h3><div class="sws">${Object.entries(ROBES).map(([k, c]) => sw('robe', k, c, robe === k)).join('')}</div>
+    <p class="hint">Your staff's gem shines with the element you last cast.</p>`;
+  const right = `<h2>Your grimoire</h2><p class="hint">The leather of this book.</p>
+    <div class="sws"><button class="sw match${lea === 'robe' ? ' on' : ''}" data-leather="robe" style="--c:${ROBES[robe]}" title="Match my robe" aria-pressed="${lea === 'robe'}">≡</button>${Object.entries(ROBES).map(([k, c]) => sw('leather', k, c, lea === k)).join('')}</div>
+    <p class="hint">${lea === 'robe' ? 'Matching your robe.' : 'Its own colour.'}</p>
+    <div class="minicov" style="--leather:${leatherOf()}">${runeCircle()}</div>`;
+  return [left, right];
+}
+/** Keys inside the open book: Q and E turn the tabs; J closes the journal, C the mirror. */
+export function grimKey(k: string): boolean {
+  if (view !== 'grim') return false;
+  const tabs = SECS[gsec].tabs.filter(([id]) => id !== 'tree'), i = tabs.findIndex(([id]) => id === gtab);
+  if (k === 'q' || k === 'e') { const n = tabs[(i + (k === 'e' ? 1 : tabs.length - 1)) % tabs.length][0]; if (n !== gtab) { gtab = n; selTab[gsec] = n; gsel = ''; gturn = k === 'e' ? 'turn' : 'turnback'; render(); } return true; }
+  if (k === 'j' && gsec === 'journal') { closeBook(); return true; }
+  if (k === 'j') { openGrim('journal'); return true; }
+  return false;
 }
 
 // ---------- dialogue ----------
@@ -483,8 +555,14 @@ ov.addEventListener('click', ev => {
   const t = (ev.target as Element).closest('button') as HTMLElement | null;
   if (!t) { if (picker && !(ev.target as Element).closest('.pick')) { picker = null; render(); } return; }
   const ds = t.dataset;
-  if (ds.v) { view = ds.v as View; picker = null; render(); return; }
-  if ('close' in ds) { if (view === 'pause') closeBook(); else closeMenu(); return; }
+  if (ds.v) { if (ds.v === 'journal') openGrim('journal'); else { view = ds.v as View; picker = null; render(); } return; }
+  // the grimoire: bookmarks, tabs, a line on the left page, jumping to the spellbook
+  if (ds.gv) { if (ds.gv === 'book') openBook(); else openGrim(ds.gv as Sec); return; }
+  if (ds.gt) { if (ds.gt === 'tree') { open('char'); return; } const old = SECS[gsec].tabs.findIndex(([id]) => id === gtab), nw = SECS[gsec].tabs.findIndex(([id]) => id === ds.gt); gturn = nw < old ? 'turnback' : nw > old ? 'turn' : ''; gtab = ds.gt; selTab[gsec] = gtab; gsel = ''; render(); return; }
+  if (ds.gs) { gsel = ds.gs; render(); return; }
+  if (ds.gbook) { sel = ds.gbook as MId; tree = isEl(sel) ? 'el' : 'fo'; picked = true; openBook(); return; }
+  if (ds.leather) { S.leather = ds.leather; save(); render(); return; }
+  if ('close' in ds) { if (view === 'pause' || view === 'grim') closeBook(); else closeMenu(); return; }
   if ('back' in ds) { back(); return; }
   // main menu
   if ('continue' in ds) { const n = latestSlot(); if (n) { loadSlot(n); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); } return; }
@@ -507,7 +585,6 @@ ov.addEventListener('click', ev => {
   if ('quit' in ds) { save(); openTitle(); return; }
   if (ds.start) { S.xp[ds.start as El] = xpForLevel(ds.start as El, 1) + .01; S.xp.ball = xpForLevel('ball', 1) + .01; S.slots[0] = { el: ds.start as El, form: 'ball' }; S.first = ds.start; S.started = true; [S.px, S.py] = ZONES.hub.spawn!; save(); view = ''; ov.hidden = true; ov.innerHTML = ''; ov.className = ''; onPlay(); return; }
   // spellbook
-  if (ds.jt) { jtab = ds.jt as typeof jtab; render(); return; }
   if (ds.tree) { tree = ds.tree as typeof tree; if (tree !== 'in') sel = tree === 'el' ? (S.slots[0].el || 'fire') : 'ball'; render(); return; }
   if (ds.id) { sel = ds.id as MId; picked = true; render(); return; }
   if (ds.pk) { const [i, k] = ds.pk.split(':'); picker = picker && picker.slot === +i && picker.kind === k ? null : { slot: +i, kind: k as 'el' | 'fo' }; render(); return; }

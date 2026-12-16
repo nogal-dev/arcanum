@@ -147,4 +147,6 @@ export interface Save {
   cover?: string[];
   /** The element you chose at the start: it sits at the heart of your grimoire's cover. */
   first?: string;
+  /** The grimoire's leather: 'robe' (match your robe) or a robe colour name. */
+  leather?: string;
 }
