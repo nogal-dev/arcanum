@@ -107,7 +107,7 @@ export const FORMS: Record<Form, FormDef> = {
   shield: { id: 'shield', name: 'Shield', kind: 'base', ang: 0, desc: 'Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.', miles: [
     [3, 'Wide', 'The shield is 40% wider.', 'Lasting', 'The shield stays up 50% longer.', 'The shield is 40% wider and stays up 50% longer.'],
     [8, 'Reflect', 'Blocked projectiles fly back at enemies.', 'Absorb', 'Each block restores 3 mana.', 'Blocked projectiles fly back, and each block restores 3 mana.'],
-    [14, 'Thorns', 'Enemies touching the shield take its damage.', 'Quick', 'The shield recovers 30% faster.', 'The shield hurts enemies touching it and recovers 30% faster.'],
+    [14, 'Thorns', 'Enemies touching the shield take its damage.', 'Quick', 'The shield\'s cooldown is 30% shorter.', 'The shield hurts enemies touching it and its cooldown is 30% shorter.'],
     [21, 'Retort', 'After a block, your next spell deals 30% more.', 'Shatter', 'When the shield drops, it bursts for damage around it.', 'Blocks empower your next spell, and the shield bursts when it drops.'],
     [30, 'Aegis', 'When the shield drops, it flies forward as a wave.', 'Sanctuary', 'A perfect block makes you take 30% less damage for 3 seconds.', 'The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.']] },
   orbit: { id: 'orbit', name: 'Orbit', kind: 'derived', parents: ['ball', 'channel'], ang: 0, desc: 'Hold to keep balls circling you; they strike every enemy they touch.', miles: [
@@ -124,7 +124,7 @@ export const FORMS: Record<Form, FormDef> = {
     [30, 'Sunbeam', 'The beam is three times as wide.', 'Lens', 'Beam hits have +25% critical chance.', 'A beam three times as wide that crits 25% more often.']] },
   aura: { id: 'aura', name: 'Aura', kind: 'derived', parents: ['nova', 'channel'], ang: 0, desc: 'Hold to surround yourself with a field that pulses against every enemy inside.', miles: [
     [3, 'Wider aura', 'The aura is 25% larger.', 'Potent', 'The aura deals 25% more damage.', 'The aura is 25% larger and 25% stronger.'],
-    [8, 'Fast pulse', 'The aura pulses 30% faster.', 'Mana well', 'Each enemy a pulse hits gives back 1 mana.', 'Faster pulses that feed your mana.'],
+    [8, 'Fast pulse', 'The time between aura pulses is 30% shorter.', 'Mana well', 'Each enemy a pulse hits gives back 1 mana.', 'Faster pulses that feed your mana.'],
     [14, 'Repel', 'Each pulse pushes enemies out.', 'Gravity well', 'Each pulse pulls enemies in.', 'Pulses alternate between pulling enemies in and throwing them out.'],
     [21, 'Ward', 'You take 15% less damage while holding an aura.', 'Swiftness', 'You move 20% faster while holding an aura.', 'While holding an aura you take 15% less damage and move 20% faster.'],
     [30, 'Sanctum', 'Each pulse heals you for 1% of your health.', 'Release', 'Letting go of the aura releases a nova for 300%.', 'Pulses heal you, and letting go releases a great nova.']] },

@@ -308,7 +308,7 @@ export const CHAR_NODES: CharNode[] = [
   { id: 'fleet', name: 'Fleet', desc: '+12% movement speed.', branch: 2, tier: 0, fx: { move: .12 } },
   { id: 'blink', name: 'Blink', desc: 'Your dash goes 40% further and keeps you untouchable a little longer.', branch: 2, tier: 1, fx: { dash: 1 } },
   { id: 'stride', name: 'Long stride', desc: 'You run 25% faster.', branch: 2, tier: 2, fx: { run: .25 } },
-  { id: 'slip', name: 'Slipstream', desc: 'Your dash recovers 40% faster.', branch: 2, tier: 3, fx: { dashCd: .4 } },
+  { id: 'slip', name: 'Slipstream', desc: 'Your dash cooldown is 40% shorter.', branch: 2, tier: 3, fx: { dashCd: .4 } },
   { id: 'tempo', name: 'Tempo', desc: 'Every fourth spell costs no mana and starts no cooldown.', branch: 2, tier: 4, keystone: true, fx: { tempo: 1 } },
 
   { id: 'evade', name: 'Evasion', desc: '12% chance to avoid a hit entirely.', branch: 3, tier: 0, fx: { dodge: .12 } },

@@ -186,11 +186,12 @@ const CAST: Partial<Record<Form, Caster>> = {
       }
       if (M('lance', 'Recall')) after(.15, () => {
         line(x2, y2, x, y, ELEMENTS[el].c, hw * .8, .25);
-        for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0) hitEnemy(e, base * k * .7, el, mods, { form: 'lance', noProc: true });
+        // echoes keep the element's lance damage and steel's harder blades further along the line
+        lineHits().forEach((e, j) => hitEnemy(e, base * k * sd * .7 * (el === 'steel' ? 1 + .2 * j : 1), el, mods, { form: 'lance', noProc: true }));
       });
       if (M('lance', 'Linger')) after(1, () => {
         line(x, y, x2, y2, ELEMENTS[el].c, hw * .7, .25);
-        for (const e of W.E) if (e.hp > 0 && onSegment(e.x, e.y, x, y, x2, y2, hw + e.r) >= 0) hitEnemy(e, base * k * .5, el, mods, { form: 'lance', noProc: true });
+        lineHits().forEach((e, j) => hitEnemy(e, base * k * sd * .5 * (el === 'steel' ? 1 + .2 * j : 1), el, mods, { form: 'lance', noProc: true }));
       });
     };
     const angles = M('lance', 'Sweep') ? [-.32, 0, .32] : [0];
