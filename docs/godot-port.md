@@ -108,7 +108,14 @@ The browser checks drove the real game through Playwright. The same idea in Godo
 
 Each step is a version, and each step is playable. "Matches" means compared with the browser version, side by side, numbers where possible.
 
-**v0.49 — Skeleton.**
+**v0.49 — Skeleton.** Done (16 December). Checked by `godot/tests/skeleton.gd`: walking 190 units a second, running 266, the dash adding 136 units, its 1.2 s cooldown, TALL and LOW solids stopping you at their edge, ice sliding, a stick walking at the same speed, saving and continuing; screenshots of the title in Spanish, the hub with the HUD, and a race and robe change. Changes from the plan:
+- Every zone drawn from the Cartographer is in, not only Greystone Quarry: the Zone scene is generic, so it cost nothing. Exits to dungeons turn you back with a message until v0.52. A new game starts in Hollowmere, as in the browser.
+- Input actions are defined in code (`BINDINGS` in `core/controls.gd`), one table for keyboard, mouse and controller, rather than in project.godot's Input Map, so they are easy to read and to rebind later.
+- Godot rescales the stick past its deadzone (0.25): half tilt walks at a third of full speed. That is how a stick should feel; keys are unchanged.
+- The game follows the system language on first start (Spanish on the owner's machine); the title switches it.
+- Text is centred by its ink with `Ink` (`core/ink.gd`), measured from the glyph outlines (TextServer contours), so nothing has to be rendered first.
+- The Theme and the HUD drawing helpers live in `ui/look.gd`.
+
 - The shared `Theme` (colours, fonts, panel frames) from the start, even if only the HUD uses it, so the look is settled long before the grimoire.
 - `tr()` and the translation CSV from the first string.
 - The Godot project, the autoloads, all data tables ported, saves (new game straight into Greystone Quarry, save, continue).
@@ -186,3 +193,5 @@ Add here, one line each, as they come up.
 - Particles, lights and shaders for spells and aftermaths.
 - Rebindable keys and buttons through the Input Map.
 - Controller vibration on hits, dashes and big spells.
+- Spanish mage names: the Cartographer's name generator has Spanish surnames for every people (`src/data/names.ts` keeps them under the English ones); a Spanish game could roll from those.
+- Zone pictures are imported lossless (about 100 MB of video memory for a large zone, as in the browser); VRAM compression would cut that if it ever matters.

@@ -2,7 +2,7 @@
 
 Usage: python3 tools/carto/convert.py <map.json> <render.png> <name> [unit] [px_per_square]
 
-Writes src/assets/<name>.webp (the picture, scaled to px_per_square; the game loads it as its own file, maps/<name>.webp) and src/data/maps/<name>.ts:
+Writes src/assets/<name>.webp and godot/assets/maps/<name>.webp (the picture, scaled to px_per_square; the game loads it as its own file, maps/<name>.webp) and src/data/maps/<name>.ts (godot/zones/<name>.json for the Godot version):
 the map size in game units, the solid shapes with their kind (tall, low or lava; see shapes.py), the buildings with their Cartographer names, and where roads reach the edge.
 One Cartographer square is `unit` game units (default 48).
 """
@@ -114,5 +114,10 @@ export const MAP = {{
 }};
 '''
 open(f'src/data/maps/{name}.ts', 'w').write(ts)
+# The Godot version reads the same data as JSON, with the picture beside it (see docs/godot-port.md).
+os.makedirs('godot/zones', exist_ok=True); os.makedirs('godot/assets/maps', exist_ok=True)
+json.dump({'name': name, 'img': f'res://assets/maps/{name}.webp', 'w': R(W), 'h': R(H), 'rects': rects, 'circles': circles, 'places': places,
+           'roadEnds': ends, 'exits': exits, 'layout': layout}, open(f'godot/zones/{name}.json', 'w'))
+im.save(f'godot/assets/maps/{name}.webp', 'WEBP', quality=80, method=6)
 print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'by kind', [sum(1 for c in rects + circles if c[-1] == k) for k in (0, 1, 2, 3)], 'places', len(places), 'road ends', ends,
       'exits', exits, 'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')

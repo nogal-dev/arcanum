@@ -1,0 +1,42 @@
+// Compares the data tables of the two versions while both exist (docs/godot-port.md, Testing): the TypeScript tables
+// in src/data/ and the GDScript ones in godot/data/ (and the zone maps in godot/zones/). Prints every difference.
+// Usage: node tools/godot/check-data.mjs [path to the Godot executable]   (default: $GODOT, then a Godot console exe in
+// C:\Tools\Godot, then godot on the PATH)
+import { execFileSync } from 'node:child_process';
+import fs from 'node:fs';
+import os from 'node:os';
+import path from 'node:path';
+import { loadData, MODULES, splitZones } from './data-lib.mjs';
+
+const tools = 'C:/Tools/Godot', exe = fs.existsSync(tools) && fs.readdirSync(tools).find(f => /^Godot.*console\.exe$/.test(f));
+const godot = process.argv[2] || process.env.GODOT || (exe ? `${tools}/${exe}` : 'godot');
+const out = path.join(os.tmpdir(), `arcanum-gd-data-${process.pid}.json`);
+execFileSync(godot, ['--headless', '--path', 'godot', '--script', 'res://tests/dump_data.gd', '--', out], { stdio: ['ignore', 'ignore', 'inherit'] });
+const G = JSON.parse(fs.readFileSync(out, 'utf8'));
+fs.rmSync(out);
+
+const D = await loadData();
+const T = {};
+for (const mod of Object.keys(MODULES)) {
+  T[mod] = {};
+  for (const [k, v] of Object.entries(D[mod])) if (typeof v !== 'function') T[mod][k] = k === 'ZONES' ? splitZones(v) : v;
+}
+T.maps = {};
+for (const [name, m] of Object.entries(D.maps)) { const { img, ...rest } = m; T.maps[name] = { name, img: `res://assets/maps/${name}.webp`, ...rest }; }
+
+const diffs = [];
+function cmp(a, b, p) {
+  if (diffs.length > 200) return;
+  if (typeof a === 'number' && typeof b === 'number') { if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(a))) diffs.push(`${p}: ts ${a}, gd ${b}`); return; }
+  if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') { if (a !== b) diffs.push(`${p}: ts ${JSON.stringify(a)}, gd ${JSON.stringify(b)}`); return; }
+  if (Array.isArray(a) !== Array.isArray(b)) { diffs.push(`${p}: array in one only`); return; }
+  for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
+    if (!(k in a)) diffs.push(`${p}.${k}: only in gd`);
+    else if (!(k in b)) diffs.push(`${p}.${k}: only in ts`);
+    else cmp(a[k], b[k], `${p}.${k}`);
+  }
+}
+// Through JSON, as Godot sees it: keys holding undefined disappear.
+cmp(JSON.parse(JSON.stringify(T)), G, "data");
+if (diffs.length) { console.log(`${diffs.length} difference(s):\n  ` + diffs.join('\n  ')); process.exit(1); }
+console.log(`The data tables match: ${Object.keys(MODULES).length} modules and ${Object.keys(T.maps).length} zone maps.`);

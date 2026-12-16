@@ -1,0 +1,120 @@
+extends Node
+## The save (S in the browser's state.ts): three slots stored as JSON in user://, plus the settings shared by all slots.
+## Fields keep the browser's names so the two can be compared. New fields are optional: anything missing in a slot
+## gets its default when it loads, so old saves keep working. Browser saves are not carried over.
+
+const SLOTS := 3
+
+## The save being played. Read and write its fields directly: Save.d.lvl, Save.d.xp["fire"].
+var d: Dictionary = {}
+## The slot being played (1 to 3), or 0 before one is chosen.
+var slot := 0
+
+## Settings shared by all slots.
+var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": ""}
+
+
+func _ready() -> void:
+	d = fresh()
+	var s = _read_json("user://settings.json")
+	if s is Dictionary: settings.merge(s, true)
+	if settings.lang != "": TranslationServer.set_locale(settings.lang)
+
+
+## A new, empty save.
+func fresh() -> Dictionary:
+	var xp := {}
+	for id in Magic.ALL_IDS: xp[id] = 0.0
+	return {
+		"v": 2, "started": false,
+		"xp": xp, "picks": {}, "off": [], "lvl": 1, "cxp": 0, "nodes": [],
+		"slots": [{"el": null, "form": "ball"}, {"el": null, "form": null}, {"el": null, "form": null}, {"el": null, "form": null}],
+		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
+		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
+	}
+
+
+func _path(n: int) -> String: return "user://slot%d.json" % n
+func _meta_path(n: int) -> String: return "user://slot%d-meta.json" % n
+
+
+func _read_json(path: String) -> Variant:
+	if not FileAccess.file_exists(path): return null
+	return JSON.parse_string(FileAccess.get_file_as_string(path))
+
+
+func _read(n: int) -> Variant:
+	var s = _read_json(_path(n))
+	return s if s is Dictionary and int(s.get("v", 0)) == 2 else null
+
+
+## Load slot n, or start it fresh if it is empty.
+func load_slot(n: int) -> void:
+	var f := fresh()
+	var s = _read(n)
+	if s is Dictionary:
+		var xp: Dictionary = f.xp.duplicate()
+		xp.merge(s.get("xp", {}), true)
+		f.merge(s, true)
+		f.xp = xp
+		# JSON gives every number as a float; the counters that are whole numbers go back to ints.
+		for k in ["lvl", "cxp", "kills", "lastSeen"]: f[k] = int(f[k])
+	d = f
+	if d.started and not d.get("name"): d.name = Names.mage_name()
+	if not d.get("race") or not RaceData.RACES.has(d.race): d.race = "human"
+	slot = n
+	Rules.reset_announced()
+
+
+func save() -> void:
+	if slot == 0: return
+	d.lastSeen = int(Time.get_unix_time_from_system() * 1000)
+	var z: Dictionary = WorldData.ZONES.get(d.zone, {})
+	d.zoneVer = z.get("ver", 0)
+	_write(_path(slot), d)
+	_write(_meta_path(slot), meta_now())
+
+
+func _write(path: String, v: Variant) -> void:
+	var f := FileAccess.open(path, FileAccess.WRITE)
+	if f: f.store_string(JSON.stringify(v))
+
+
+## What a slot's card shows: main element, level, zone, insight, time played, last played.
+func meta_now() -> Dictionary:
+	var best = null
+	for e in MagicData.BASE_ELS:
+		if d.xp[e] > 0 and (best == null or d.xp[e] > d.xp[best]): best = e
+	return {"el": best, "lvl": d.lvl, "zone": d.zone, "insight": Rules.insight_level(), "played": d.played, "lastSeen": d.lastSeen}
+
+
+## A slot's card, or null if the slot is empty.
+func slot_meta(n: int) -> Variant:
+	var s = _read(n)
+	if not (s is Dictionary and s.get("started", false)): return null
+	return _read_json(_meta_path(n))
+
+
+func delete_slot(n: int) -> void:
+	DirAccess.remove_absolute(_path(n))
+	DirAccess.remove_absolute(_meta_path(n))
+	if slot == n: slot = 0
+
+
+## The most recently played slot with a game in it, or 0.
+func latest_slot() -> int:
+	var best := 0
+	var t := -1.0
+	for n in range(1, SLOTS + 1):
+		var m = slot_meta(n)
+		if m is Dictionary and float(m.lastSeen) > t:
+			t = float(m.lastSeen)
+			best = n
+	return best
+
+
+func save_settings() -> void: _write("user://settings.json", settings)
+
+
+## The interface size option.
+func hud_scale() -> float: return {"small": .85, "normal": 1.0, "large": 1.2}.get(settings.hud, 1.0)

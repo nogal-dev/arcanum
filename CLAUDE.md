@@ -68,7 +68,9 @@ Read `README.md` for the full list. In short:
 
 ## Building and running
 
-Requires Node.js 18 or newer.
+**The Godot version** (`godot/`, Godot 4.7.2 standard, installed on the owner's machine at `C:\Tools\Godot`): open `godot/project.godot`, or run `C:\Tools\Godot\Godot_v4.7.2-stable_win64_console.exe --path godot`. After adding files, import once (`--headless --path godot --import`) so new assets and translations exist. Tests: `node tools/godot/test.mjs <name>` runs `godot/tests/<name>.gd` in a window placed off screen (`--show` to watch), with screenshots in `test/`; it fails on any failed check or script error. `node tools/godot/check-data.mjs` compares the data tables of both versions. Godot follows the system language (Spanish on the owner's machine); the title has the switch. All player-facing text goes through `tr()`, with translations in `godot/i18n/strings.csv`.
+
+**The browser version** (frozen at v0.48) requires Node.js 18 or newer.
 
 ```
 npm install

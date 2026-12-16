@@ -1,0 +1,56 @@
+; Arcanum, the Godot version (see docs/godot-port.md). The browser version in ../src is the reference until parity.
+
+config_version=5
+
+[application]
+
+config/name="Arcanum"
+config/description="A wandering mage sets out to master every element and every form of magic."
+config/version="0.49.0"
+run/main_scene="res://main.tscn"
+config/features=PackedStringArray("4.7", "GL Compatibility")
+boot_splash/bg_color=Color(0.0431, 0.0392, 0.0863, 1)
+boot_splash/show_image=false
+
+[autoload]
+
+Save="*res://core/save.gd"
+Rules="*res://core/rules.gd"
+Run="*res://core/run.gd"
+Controls="*res://core/controls.gd"
+
+[display]
+
+window/size/viewport_width=960
+window/size/viewport_height=600
+window/size/window_width_override=1440
+window/size/window_height_override=900
+window/stretch/mode="canvas_items"
+window/stretch/aspect="expand"
+
+[gui]
+
+common/drop_mouse_on_gui_input_disabled=true
+
+[internationalization]
+
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation")
+locale/fallback="en"
+
+[layer_names]
+
+2d_physics/layer_1="walk"
+2d_physics/layer_2="magic"
+2d_physics/layer_3="ice"
+2d_physics/layer_4="lava"
+
+[physics]
+
+common/physics_ticks_per_second=60
+2d/default_gravity=0.0
+
+[rendering]
+
+renderer/rendering_method="gl_compatibility"
+renderer/rendering_method.mobile="gl_compatibility"
+environment/defaults/default_clear_color=Color(0.0431, 0.0392, 0.0863, 1)

@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The game is at v0.48, the last browser version; it is being ported to Godot 4 (plan in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.49, the skeleton (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -440,6 +440,7 @@ The game is at v0.48, the last browser version; it is being ported to Godot 4 (p
 | v0.47.1 | Version from package.json, self-contained dist/arcanum.html, clear message when maps are missing, descriptions that match the code |
 | v0.47.2 | Lance Linger and Recall keep the element's damage; cooldown texts say what they do |
 | v0.48 | Control resistance per kind on elites and bosses (shown on the boss bar); combos only where statuses meet; every form travels from the gem; area makes every ball bigger; status damage bonus only for the element's own status; Efficient covers every held spell |
+| v0.49 | Godot skeleton: all data tables ported (generated, checked by script), saves, every Cartographer zone with its collisions, the mage in every race and robe, walking, running, dash, ice, camera, health orb and experience line, notifications and banner, title in English and Spanish, keyboard and mouse or controller |
 
 Decisions made overnight, to check:
 

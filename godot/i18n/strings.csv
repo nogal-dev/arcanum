@@ -1,0 +1,17 @@
+keys,en,es
+Continue,Continue,Continuar
+New game,New game,Nueva partida
+Quit,Quit,Salir
+English,English,English
+Español,Español,Español
+Arcanum,Arcanum,Arcanum
+A wandering mage sets out to master every element and every form of magic.,A wandering mage sets out to master every element and every form of magic.,Un mago errante parte para dominar todos los elementos y todas las formas de la magia.
+"Level {n} · {xp} / {need} experience","Level {n} · {xp} / {need} experience","Nivel {n} · {xp} / {need} de experiencia"
+You are safe here,You are safe here,Aquí estás a salvo
+Creature level {a} to {b},Creature level {a} to {b},Criaturas de nivel {a} a {b}
+"{place} is not in the Godot version yet.","{place} is not in the Godot version yet.","{place} aún no está en la versión de Godot."
+Saved.,Saved.,Guardado.
+"Version {v}","Version {v}","Versión {v}"
+Running: no casting,Running: no casting,Corriendo: sin hechizos
+"Rested ×2 · {time}","Rested ×2 · {time}","Descansado ×2 · {time}"
+"Rested ×2 · {time} · paused in the village","Rested ×2 · {time} · paused in the village","Descansado ×2 · {time} · en pausa en la aldea"

@@ -1,0 +1,206 @@
+class_name Hud
+extends Control
+## The interface over the world (hud() in render.ts): the health orb, the spell slots, the experience line,
+## notifications, the zone banner and the fade between zones. Drawn in the browser's 600-unit-tall space; each corner
+## group is scaled by the interface size option, as anchor() does. Hidden while the book is open (Run.quiet).
+
+const VH := 600.0
+const TAU_ := TAU
+const MOUSE := [preload("res://assets/ui/mouse-left.png"), preload("res://assets/ui/mouse-right.png")]
+## What each slot's button is called on each device (until controller glyph images arrive).
+const SLOT_KEYS := {Controls.Device.KEYBOARD: ["", "", "3", "4"], Controls.Device.PAD: ["RT", "RB", "X", "Y"]}
+
+var world: GameWorld
+var sc := 1.0
+
+
+func _ready() -> void:
+	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	mouse_filter = MOUSE_FILTER_IGNORE
+
+
+func _process(_dt: float) -> void: queue_redraw()
+
+
+## Draw the next group anchored at screen point p, scaled by the interface size option.
+func _anchor(p: Vector2) -> void:
+	sc = Save.hud_scale()
+	draw_set_transform(p, 0, Vector2.ONE * sc)
+
+
+func _draw() -> void:
+	if world == null or world.zone == null or Run.mode == "start": return
+	var VW := size.x
+	if Run.fade > 0: draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.016, 0.047, minf(1, Run.fade)))
+	if Run.quiet: return
+	var P := world.player
+
+	# --- bottom left: health and mana ---
+	_anchor(Vector2(0, VH))
+	_orb(Vector2(74, -92), 58)
+	var left_edge := 170 * sc
+	if Save.d.rested > 0:
+		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
+		var t := tr("Rested ×2 · {time} · paused in the village" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
+		draw_string(Look.BODY, Vector2(12, -164), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
+
+	# --- bottom right: spell slots (empty until magic comes in v0.50) ---
+	_anchor(Vector2(VW, VH))
+	var SZ := 56.0
+	var GAP := 8.0
+	var sw := 4 * SZ + 3 * GAP
+	var x0 := -14 - sw
+	var y0 := -22 - SZ
+	Look.frame(self, Rect2(x0 - 10, y0 - 10, sw + 20, SZ + 20))
+	var keys: Array = SLOT_KEYS[Controls.device]
+	for i in 4:
+		var x := x0 + i * (SZ + GAP)
+		var box := Rect2(x, y0, SZ, SZ)
+		Look.rrect(self, box, 9, Color(0, 0, 0, .4))
+		Look.rrect_line(self, box, 9, Color("#3a3666"))
+		Ink.draw(self, Look.TITLE, 20, "+", box.get_center(), Color("#5b5689"))
+		if i < 2 and Controls.device == Controls.Device.KEYBOARD:
+			Look.rrect(self, Rect2(x + 3, y0 + 3, 18, 18), 4, Color("#0d0b1c"))
+			draw_texture_rect(MOUSE[i], Rect2(x + 2, y0 + 2, 20, 20), false)
+		else:
+			var w := maxf(16, 8 + Look.BODY_BOLD.get_string_size(keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
+			Look.rrect(self, Rect2(x + 3, y0 + 3, w, 16), 4, Color("#0d0b1c"))
+			Ink.draw(self, Look.BODY_BOLD, 11, keys[i], Vector2(x + 3 + w / 2, y0 + 11), Color("#cfc9ef"))
+	if P.running: Ink.draw(self, Look.BODY_BOLD, 12, tr("Running: no casting"), Vector2(x0 + sw / 2, y0 - 22), Color("#cfc9ef"))
+	var right_edge := VW - (sw + 34) * sc
+
+	# --- experience: a thin line along the bottom, joining health and spells ---
+	draw_set_transform(Vector2.ZERO)
+	var ex0 := left_edge + 10
+	var ex1 := right_edge - 10
+	var lf := minf(1.0, float(Save.d.cxp) / Rules.char_need(Save.d.lvl))
+	if ex1 > ex0 + 40:
+		# Purple experience line in 10 segments, one for each 10% of the level.
+		_meter(Rect2(ex0, VH - 13, ex1 - ex0, 7), lf, Color("#7d55d8"), Color("#c9a7ff"))
+		for kk in range(1, 10): draw_rect(Rect2(roundf(ex0 + (ex1 - ex0) * kk / 10.0) - 1, VH - 13, 2, 7), Color("#05040c"))
+		var m := get_local_mouse_position()
+		if Controls.device == Controls.Device.KEYBOARD and m.y > VH - 22 and m.x > ex0 and m.x < ex1:
+			var t := tr("Level {n} · {xp} / {need} experience").format({"n": Save.d.lvl, "xp": Save.d.cxp, "need": Rules.char_need(Save.d.lvl)})
+			var w := Look.BODY.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
+			var tx := minf(ex1 - w, maxf(ex0, m.x - w / 2))
+			Look.rrect(self, Rect2(tx, VH - 44, w, 26), 6, Color("#0d0b1cf0"))
+			Ink.draw(self, Look.BODY, 13, t, Vector2(tx + w / 2, VH - 31), Look.INK)
+
+	# --- notifications: bottom centre, above the experience line; the newest sits lowest ---
+	_anchor(Vector2(VW / 2, VH))
+	var TW := 380.0
+	var ny := -26.0
+	var list := Run.toasts.duplicate()
+	list.reverse()
+	for t in list:
+		var lines := _wrap(t.text, TW - 36, 13).slice(0, 3)
+		var h := 12.0 + lines.size() * 16
+		ny -= h
+		var a := maxf(0, minf(1, minf(t.t * 2, (7 - t.t) * 4 + .2)))
+		Look.rrect(self, Rect2(-TW / 2, ny, TW, h), 6, Color(Color("#0d0b1ce0"), .88 * a))
+		Look.rrect(self, Rect2(-TW / 2, ny, 4, h), 2, Color(t.c, a))
+		for i in lines.size(): draw_string(Look.BODY, Vector2(-TW / 2 + 14, ny + 19 + i * 16), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(t.c, a))
+		if t.n > 1: draw_string(Look.BODY_BOLD, Vector2(TW / 2 - 8 - 40, ny + 19), "×%d" % t.n, HORIZONTAL_ALIGNMENT_RIGHT, 40, 12, Color(1, 1, 1, a))
+		ny -= 6
+
+	# --- zone banner, centre ---
+	if Run.banner.t > 0:
+		_anchor(Vector2(VW / 2, 0))
+		var t: float = Run.banner.t
+		var a := maxf(0, minf(1, minf((3.2 - t) / .4, t / .8)))
+		Ink.draw(self, Look.TITLE, 34, Run.banner.name, Vector2(0, 170), Color("#e8e2ff", a), 6, Color(Look.OUTLINE, Look.OUTLINE.a * a))
+		var w := Look.TITLE.get_string_size(Run.banner.name, HORIZONTAL_ALIGNMENT_LEFT, -1, 34).x / 2 + 24
+		for sgn in [-1, 1]:
+			var pts := PackedVector2Array([Vector2(sgn * w, 170), Vector2(sgn * (w + 160), 170)])
+			draw_polyline_colors(pts, PackedColorArray([Color(Look.BRASS, a), Color(Look.BRASS, 0)]), 1.5, true)
+		Ink.draw(self, Look.BODY_ITALIC, 15, Run.banner.sub, Vector2(0, 200), Color("#c9c2ec", a), 4, Color(Look.OUTLINE, Look.OUTLINE.a * a))
+	draw_set_transform(Vector2.ZERO)
+
+
+## Health and mana as an orb: liquid that drains with your health, mana as an arc on its right side.
+func _orb(c: Vector2, R: float) -> void:
+	var P := world.player
+	var f := clampf(P.hp / Rules.max_hp(), 0, 1)
+	var mf := clampf(P.mana / P.max_mana, 0, 1)
+	# glass and liquid
+	draw_circle(c, R, Color("#0a0612"))
+	var inner := R - 3
+	var top := c.y + R - f * 2 * R
+	var wave := 2.5 if f > .02 and f < .98 else 0.0
+	var tops := PackedVector2Array()
+	var bottoms := PackedVector2Array()
+	var x := -inner
+	while x <= inner + .01:
+		var half := sqrt(maxf(0, inner * inner - x * x))
+		var y := clampf(top + sin(x / 9 + Run.time * 2.4) * wave, c.y - half, c.y + half)
+		tops.append(Vector2(c.x + x, y))
+		bottoms.append(Vector2(c.x + x, c.y + half))
+		x += 2
+	var poly := PackedVector2Array()
+	var cols := PackedColorArray()
+	for p in tops:
+		poly.append(p)
+		cols.append(_liquid(p.y, c.y, R))
+	for i in range(bottoms.size() - 1, -1, -1):
+		poly.append(bottoms[i])
+		cols.append(_liquid(bottoms[i].y, c.y, R))
+	if f > 0 and Geometry2D.triangulate_polygon(poly).size() > 0: draw_polygon(poly, cols)
+	# shine and rim
+	var sh := c + Vector2(-R * .35, -R * .45)
+	for i in 6: draw_circle(sh, R * .7 * (1 - i / 6.0), Color(1, 1, 1, .045))
+	draw_arc(c, R, 0, TAU, 72, Look.BRASS, 3, true)
+	draw_arc(c, R + 3, 0, TAU, 72, Color("#3a335f"), 1.5, true)
+	# mana arc on the right, filling from the bottom up
+	var a0 := PI * .42
+	var a1 := -PI * .42
+	var MR := R + 12
+	_round_arc(c, MR, a1, a0, Color("#141032"), 8)
+	if mf > 0: _round_arc(c, MR, a0 - (a0 - a1) * mf, a0, Color("#6f8cff"), 8)
+	# numbers
+	Ink.draw(self, Look.BODY_BOLD, 15, str(ceili(P.hp)), c + Vector2(0, -4), Color.WHITE)
+	Ink.draw(self, Look.BODY, 12, "/ %d" % Rules.max_hp(), c + Vector2(0, 13), Color("#ffd3d9"))
+	# mana as a bead threaded on the middle of its arc, so the number belongs to the bar
+	var t := str(floori(P.mana))
+	var w := maxf(28, Look.BODY_BOLD.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x + 14)
+	var b := Vector2(c.x + MR, c.y)
+	Look.rrect(self, Rect2(b.x - w / 2, b.y - 10, w, 20), 10, Color("#141032"))
+	Look.rrect_line(self, Rect2(b.x - w / 2, b.y - 10, w, 20), 10, Color("#6f8cff"), 1.5)
+	Ink.draw(self, Look.BODY_BOLD, 12, t, b, Color("#dfe6ff"))
+	# level medal at the top left, clear of the mana arc
+	var l := c + Vector2(-R * .74, -R * .74)
+	draw_circle(l, 15, Color("#1b1638"))
+	draw_arc(l, 15, 0, TAU, 40, Look.BRASS, 2, true)
+	Ink.draw(self, Look.TITLE, 14, str(Save.d.lvl), l, Color("#f1ecff"))
+
+
+func _liquid(y: float, cy: float, R: float) -> Color:
+	return Color("#ff5d6e").lerp(Color("#6e0f22"), clampf((y - (cy - R)) / (2 * R), 0, 1))
+
+
+## An arc with round ends (canvas lineCap 'round').
+func _round_arc(c: Vector2, r: float, from: float, to: float, col: Color, w: float) -> void:
+	draw_arc(c, r, from, to, 40, col, w, true)
+	for a in [from, to]: draw_circle(c + Vector2.from_angle(a) * r, w / 2, col)
+
+
+## A rounded bar filled to f, with a soft top light (meter() in render.ts).
+func _meter(r: Rect2, f: float, c: Color, c2: Color) -> void:
+	Look.rrect(self, r, r.size.y / 2, Color("#05040c"))
+	var fw := r.size.x * clampf(f, 0, 1)
+	if fw > 1:
+		Look.rrect(self, Rect2(r.position, Vector2(maxf(r.size.y, fw), r.size.y)), r.size.y / 2, c.lerp(c2, .45))
+		draw_rect(Rect2(r.position.x + r.size.y / 2, r.position.y + 1, maxf(0, fw - r.size.y), r.size.y * .3), Color(1, 1, 1, .19))
+	Look.rrect_line(self, r, r.size.y / 2, Color(1, 1, 1, .1))
+
+
+func _wrap(text: String, max_w: float, fs: int) -> Array:
+	var out := []
+	var cur := ""
+	for w in text.split(" "):
+		var t := w if cur == "" else cur + " " + w
+		if Look.BODY.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > max_w and cur != "":
+			out.append(cur)
+			cur = w
+		else: cur = t
+	if cur != "": out.append(cur)
+	return out

@@ -4,6 +4,17 @@ A single-player ARPG about a wandering mage who sets out to master every element
 
 The full design lives in the shared design doc. This repository holds the playable game and design prototypes.
 
+**The game is moving to Godot 4** (`godot/`, plan in `docs/godot-port.md`). The browser version in `src/` is frozen at v0.48 and stays the reference until the Godot version matches it; everything below describes the browser version until then.
+
+## The Godot version (v0.49)
+
+Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. So far it has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater; dungeons come later and turn you back), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
+
+- `node tools/godot/test.mjs skeleton` runs a Godot test (`godot/tests/`) and fails on any failed check or script error.
+- `node tools/godot/check-data.mjs` checks that the GDScript data tables still match the TypeScript ones.
+- `node tools/godot/export-data.mjs` made the first GDScript tables from `src/data/`; it won't overwrite them without `--force`.
+- `tools/carto/convert.py` now writes each zone for both versions.
+
 ## Building
 
 Requires Node.js 18 or newer.
