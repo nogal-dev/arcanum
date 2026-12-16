@@ -271,7 +271,10 @@ func _process(dt: float) -> void:
 	for k in after: after[k].modulate.a = left
 
 	# the char on the roof: as high as the fire got; a close call keeps its scorch; ruins are burnt through
-	if pic != null:
+	if pic != null and TroubleArt.has_building(d.id):
+		# the Cartographer draws its damage states (TroubleLayer): no char painted over the picture
+		pic.material = null
+	elif pic != null:
 		pic.material = burn
 		var b := 0.0
 		var glow := 0.0

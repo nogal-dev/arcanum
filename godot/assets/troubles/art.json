@@ -1,0 +1,212 @@
+{
+ "build": "v888",
+ "px": 70,
+ "buildings": {
+  "farmfire": {
+   "area": [
+    2,
+    30,
+    9,
+    8
+   ],
+   "states": {
+    "intact-base": "farmfire-intact-base.png",
+    "intact-roof": "farmfire-intact-roof.png",
+    "scorch-base": "farmfire-scorch-base.png",
+    "scorch-roof": "farmfire-scorch-roof.png",
+    "burnt-base": "farmfire-burnt-base.png",
+    "burnt-roof": "farmfire-burnt-roof.png",
+    "ruin-base": "farmfire-ruin-base.png",
+    "ruin-roof": "farmfire-ruin-roof.png"
+   }
+  }
+ },
+ "stamps": {
+  "patchWet": [
+   {
+    "file": "stamp-patchWet-1.png",
+    "w": 9,
+    "h": 8
+   }
+  ],
+  "patchWater": [
+   {
+    "file": "stamp-patchWater-1.png",
+    "w": 2,
+    "h": 1.2
+   },
+   {
+    "file": "stamp-patchWater-2.png",
+    "w": 1.5,
+    "h": 1
+   },
+   {
+    "file": "stamp-patchWater-3.png",
+    "w": 2.5,
+    "h": 1.5
+   },
+   {
+    "file": "stamp-patchWater-4.png",
+    "w": 1.2,
+    "h": 0.8
+   }
+  ],
+  "patchSand": [
+   {
+    "file": "stamp-patchSand-1.png",
+    "w": 7,
+    "h": 6
+   },
+   {
+    "file": "stamp-patchSand-2.png",
+    "w": 3,
+    "h": 1.6
+   },
+   {
+    "file": "stamp-patchSand-3.png",
+    "w": 2.4,
+    "h": 1.4
+   },
+   {
+    "file": "stamp-patchSand-4.png",
+    "w": 3.4,
+    "h": 2
+   }
+  ],
+  "patchFrost": [
+   {
+    "file": "stamp-patchFrost-1.png",
+    "w": 8,
+    "h": 7
+   },
+   {
+    "file": "stamp-patchFrost-2.png",
+    "w": 2,
+    "h": 1.4
+   },
+   {
+    "file": "stamp-patchFrost-3.png",
+    "w": 1.6,
+    "h": 1.2
+   }
+  ],
+  "patchMud": [
+   {
+    "file": "stamp-patchMud-1.png",
+    "w": 8,
+    "h": 7
+   },
+   {
+    "file": "stamp-patchMud-2.png",
+    "w": 2.4,
+    "h": 1.4
+   },
+   {
+    "file": "stamp-patchMud-3.png",
+    "w": 2,
+    "h": 1.2
+   },
+   {
+    "file": "stamp-patchMud-4.png",
+    "w": 3,
+    "h": 1.8
+   }
+  ],
+  "patchAsh": [
+   {
+    "file": "stamp-patchAsh-1.png",
+    "w": 9,
+    "h": 8
+   },
+   {
+    "file": "stamp-patchAsh-2.png",
+    "w": 3,
+    "h": 2
+   },
+   {
+    "file": "stamp-patchAsh-3.png",
+    "w": 2,
+    "h": 1.5
+   }
+  ],
+  "charredBeam": [
+   {
+    "file": "stamp-charredBeam-1.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-charredBeam-2.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-charredBeam-3.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "brokenPlanks": [
+   {
+    "file": "stamp-brokenPlanks-1.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-brokenPlanks-2.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "roofBits": [
+   {
+    "file": "stamp-roofBits-1.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-roofBits-2.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "ashPile": [
+   {
+    "file": "stamp-ashPile-1.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-ashPile-2.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "bucketTipped": [
+   {
+    "file": "stamp-bucketTipped-1.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "sandbag": [
+   {
+    "file": "stamp-sandbag-1.png",
+    "w": 0,
+    "h": 0
+   },
+   {
+    "file": "stamp-sandbag-2.png",
+    "w": 0,
+    "h": 0
+   }
+  ],
+  "sandbags": [
+   {
+    "file": "stamp-sandbags-1.png",
+    "w": 0,
+    "h": 0
+   }
+  ]
+ }
+}

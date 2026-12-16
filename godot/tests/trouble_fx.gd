@@ -38,7 +38,8 @@ func _fire() -> void:
 		Run.trouble.v = float(v)
 		await t.shot("fx-fire-%d.png" % v)
 	t.check(fx.spots.filter(func(p): return p.emitting).size() == TroubleFX.SPOTS, "every flame spot burns at full fire")
-	t.check(fx.pic != null and fx.pic.material == fx.burn, "the roof chars under the fire")
+	var house: Array = t.main.world.get_node("Troubles").house
+	t.check(house[0].visible and house[0].texture.resource_path.contains("burnt"), "the farmhouse is burnt through at full fire (the Cartographer's state)")
 	t.check(fx.light.enabled, "the fire lights its surroundings")
 
 
