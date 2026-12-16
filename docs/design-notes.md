@@ -130,6 +130,15 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
 | Frozen well | steam is perfect, fire melts it, earth breaks the ice | frost |
 | Rockslide | earth moves the rocks, lightning shatters them | (no help) |
 
+**All ten elements in every trouble (owner, 16 December).** Every element does something in every trouble, in the logic and in the picture: the Cartographer draws what each element leaves (perfect, good, works, worse or a neutral oddity such as a steel scarecrow in the dry field). Elements also **stack through states**: some leave the scene in a state (frozen, frosted, rooted or bound, scorched) that changes how the next element reacts (frozen rocks can't be moved by earth until fire or steam thaws them; fire on frozen mud makes it worse than before). The agreed tables for the farmhouse, cart, field, well, rockslide and fog, with every element's fit and picture, are in the message sent to the Cartographer (`para-cartografo-troubles-10-elementos.md` beside `cartografo.html`), summarised:
+
+- Cart: earth perfect; frost (frozen state), sand, plant good; steel, fire, wind work; water, steam, lightning worse (lightning heavy = burnt cart).
+- Field: plant perfect; water good; steam, earth, lightning (it feeds the soil) work; steel neutral (a steel scarecrow); fire, frost (frosted state), wind, sand worse.
+- Well: steam perfect; fire good; earth, steel, lightning (heavy = the rim bursts), sand work; water, frost, wind, plant (vined state) worse.
+- Rockslide: earth perfect; lightning, steel good; fire, steam work (both thaw); water (mudslide), frost (frozen state), wind, sand, plant (bound state) worse.
+- Fog: wind perfect; fire good; lightning, steel (a signpost), frost (leaves the road icy) work; plant neutral; water, steam, sand, earth worse.
+- Farmhouse: the five that don't help get their own marks (wind's burnt streak downwind, plant's charred vines, lightning's star on the roof, steel's blades; fire the scorch).
+
 The owner's rule from the farmhouse: every trouble needs two or three good answers from different elements, an aftermath per helpful element and memory lines per outcome. So design troubles around elements that leave visible marks.
 
 **Random versus scripted:**
