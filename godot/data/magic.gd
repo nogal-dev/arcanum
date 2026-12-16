@@ -59,3 +59,8 @@ static func combo_for(a: String, b: String) -> Variant:
 	for c in MagicData.COMBOS:
 		if (c.a == a and c.b == b) or (c.a == b and c.b == a): return c
 	return null
+
+
+## "Fire Ball": the element's name and the form's, in the player's language (spellName in spells.ts).
+static func spell_name(el: String, form: String) -> String:
+	return TranslationServer.translate("{el} {form}").format({"el": TranslationServer.translate(MagicData.ELEMENTS[el].name), "form": TranslationServer.translate(MagicData.FORMS[form].name)})

@@ -7,8 +7,6 @@ extends Control
 const VH := 600.0
 const TAU_ := TAU
 const MOUSE := [preload("res://assets/ui/mouse-left.png"), preload("res://assets/ui/mouse-right.png")]
-## What each slot's button is called on each device (until controller glyph images arrive).
-const SLOT_KEYS := {Controls.Device.KEYBOARD: ["", "", "3", "4"], Controls.Device.PAD: ["RT", "RB", "X", "Y"]}
 
 var world: GameWorld
 var sc := 1.0
@@ -44,7 +42,7 @@ func _draw() -> void:
 		var t := tr("Rested ×2 · {time} · paused in the village" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
 		draw_string(Look.BODY, Vector2(12, -164), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
 
-	# --- bottom right: spell slots (empty until magic comes in v0.50) ---
+	# --- bottom right: spell slots ---
 	_anchor(Vector2(VW, VH))
 	var SZ := 56.0
 	var GAP := 8.0
@@ -52,20 +50,53 @@ func _draw() -> void:
 	var x0 := -14 - sw
 	var y0 := -22 - SZ
 	Look.frame(self, Rect2(x0 - 10, y0 - 10, sw + 20, SZ + 20))
-	var keys: Array = SLOT_KEYS[Controls.device]
+	var tip := ""
+	var dim := .4 if P.running else 1.0
+	var mp := (get_local_mouse_position() - Vector2(VW, VH)) / sc
 	for i in 4:
+		var s: Dictionary = Save.d.slots[i]
 		var x := x0 + i * (SZ + GAP)
 		var box := Rect2(x, y0, SZ, SZ)
-		Look.rrect(self, box, 9, Color(0, 0, 0, .4))
-		Look.rrect_line(self, box, 9, Color("#3a3666"))
-		Ink.draw(self, Look.TITLE, 20, "+", box.get_center(), Color("#5b5689"))
-		if i < 2 and Controls.device == Controls.Device.KEYBOARD:
-			Look.rrect(self, Rect2(x + 3, y0 + 3, 18, 18), 4, Color("#0d0b1c"))
-			draw_texture_rect(MOUSE[i], Rect2(x + 2, y0 + 2, 20, 20), false)
+		var ok: bool = s.el != null and s.form != null and Rules.unlocked(s.el) and Rules.unlocked(s.form)
+		var c := Color(MagicData.ELEMENTS[s.el].c) if ok else Color("#3a3666")
+		Look.rrect(self, box, 9, Color(c, .13 * dim) if ok else Color(0, 0, 0, .4 * dim))
+		Look.rrect_line(self, box, 9, Color(c, dim), 2 if ok else 1)
+		if ok:
+			var held: bool = MagicData.HELD.has(s.form)
+			var on: bool = held and Run.chan[i].on
+			var cd := 0.0 if held else clampf(Run.cds[i] / Spells.cooldown_of(s.el, s.form), 0, 1)
+			var low: bool = P.mana < MagicData.FORM_BASE[s.form].mana * (.2 if held else 1.0)
+			Icons.draw(self, s.form, box.get_center(), 32, Color(c, (.35 if low else 1.0) * dim))
+			if cd > 0: _sweep(box, cd)
+			if on:
+				Look.rrect_line(self, box.grow(3), 11, Color(1, 1, 1, (.5 + .5 * sin(Run.time * 10)) * dim), 2)
+			var inf = Rules.slot_infusion(i)
+			if inf:
+				var d := PackedVector2Array([Vector2(x + SZ - 9, y0 + 2), Vector2(x + SZ - 2, y0 + 9), Vector2(x + SZ - 9, y0 + 16), Vector2(x + SZ - 16, y0 + 9)])
+				draw_colored_polygon(d, Color(MagicData.ELEMENTS[inf.inf].c, dim))
+				draw_polyline(d + PackedVector2Array([d[0]]), Color("#0d0b1c"), 2, true)
+			if held: draw_string(Look.BODY_BOLD, Vector2(x + SZ - 5 - 40, y0 + SZ - 5), tr("HOLD"), HORIZONTAL_ALIGNMENT_RIGHT, 40, 9, Color(1, 1, 1, .67 * dim))
+			if box.has_point(mp) and Controls.device == Controls.Device.KEYBOARD:
+				var mana: int = MagicData.FORM_BASE[s.form].mana
+				tip = Magic.spell_name(s.el, s.form)
+				if inf: tip += " · " + tr("infused with {el}").format({"el": tr(MagicData.ELEMENTS[inf.inf].name)})
+				tip += " · " + (tr("{n} mana/s") if held else tr("{n} mana")).format({"n": mana})
+		else: Ink.draw(self, Look.TITLE, 20, "+", box.get_center(), Color("#5b5689", dim))
+		# the button that casts it, on the device you are using
+		if i < 2 and Controls.device == Controls.Device.KEYBOARD and Controls.prompt("cast_%d" % (i + 1)) in ["LMB", "RMB"]:
+			Look.rrect(self, Rect2(x + 3, y0 + 3, 18, 18), 4, Color("#0d0b1c", dim))
+			draw_texture_rect(MOUSE[0 if Controls.prompt("cast_%d" % (i + 1)) == "LMB" else 1], Rect2(x + 2, y0 + 2, 20, 20), false, Color(1, 1, 1, dim))
 		else:
-			var w := maxf(16, 8 + Look.BODY_BOLD.get_string_size(keys[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
-			Look.rrect(self, Rect2(x + 3, y0 + 3, w, 16), 4, Color("#0d0b1c"))
-			Ink.draw(self, Look.BODY_BOLD, 11, keys[i], Vector2(x + 3 + w / 2, y0 + 11), Color("#cfc9ef"))
+			var key := Controls.prompt("cast_%d" % (i + 1))
+			var w := maxf(16, 8 + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
+			Look.rrect(self, Rect2(x + 3, y0 + 3, w, 16), 4, Color("#0d0b1c", dim))
+			Ink.draw(self, Look.BODY_BOLD, 11, key, Vector2(x + 3 + w / 2, y0 + 11), Color("#cfc9ef", dim))
+	if tip != "":
+		var w := Look.BODY.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
+		var tx := x0 + sw - w
+		Look.rrect(self, Rect2(tx, y0 - 46, w, 26), 6, Color("#0d0b1cf0"))
+		Look.rrect_line(self, Rect2(tx, y0 - 46, w, 26), 6, Color("#3a335f"), 1)
+		Ink.draw(self, Look.BODY, 13, tip, Vector2(tx + w / 2, y0 - 33), Look.INK)
 	if P.running: Ink.draw(self, Look.BODY_BOLD, 12, tr("Running: no casting"), Vector2(x0 + sw / 2, y0 - 22), Color("#cfc9ef"))
 	var right_edge := VW - (sw + 34) * sc
 
@@ -115,6 +146,20 @@ func _draw() -> void:
 			draw_polyline_colors(pts, PackedColorArray([Color(Look.BRASS, a), Color(Look.BRASS, 0)]), 1.5, true)
 		Ink.draw(self, Look.BODY_ITALIC, 15, Run.banner.sub, Vector2(0, 200), Color("#c9c2ec", a), 4, Color(Look.OUTLINE, Look.OUTLINE.a * a))
 	draw_set_transform(Vector2.ZERO)
+
+
+## A cooldown: a dark sweep over the slot, clockwise from the top, for the part still to recover.
+func _sweep(box: Rect2, f: float) -> void:
+	var c := box.get_center()
+	var pts := PackedVector2Array([c])
+	var n := maxi(2, int(48 * f))
+	for k in n + 1:
+		var a := -PI / 2 + TAU * f * k / n
+		var v := Vector2.from_angle(a)
+		# clip the ray to the square (the corners are rounded only slightly)
+		var t := minf(box.size.x / 2 / maxf(absf(v.x), .0001), box.size.y / 2 / maxf(absf(v.y), .0001))
+		pts.append(c + v * t)
+	draw_colored_polygon(pts, Color(0.02, 0.016, 0.047, .72))
 
 
 ## Health and mana as an orb: liquid that drains with your health, mana as an arc on its right side.

@@ -126,7 +126,22 @@ Each step is a version, and each step is playable. "Matches" means compared with
 
 Matches: walking speed, dash distance and cooldown, where TALL and LOW block. The same walk works with a controller.
 
-**v0.50 — Magic.**
+**v0.50 — Magic.** Done (16 December). Checked by `tools/godot/parity.mjs`: 440 scenarios (every element and form at mastery 5, at 30 with either milestone, and infused), played in both versions with randomness fixed, 180 frames each at a group of four with an elite; 424 match to the hundredth in damage, position and every status, and the other 16 differ only after creatures are thrown into walls outside the arena (the browser's push-out slides them along a wall, or lets a fast one tunnel through a thin one; Godot's physics stops them). `godot/tests/magic.gd` casts through the real frame loop, takes screenshots, and checks the aim assist and rebinding. Changes from the plan:
+- One batch, not two: all eleven forms, infusion and carried milestones came at once, since the parity script made checking the derived ones as cheap as the base ones.
+- Spell objects stay plain dictionaries in lists on `Run` (`PR`, `TR`, `WV`, `ZN`...), as in the browser, not nodes: `world/spells.gd` and `world/combat.gd` then read line by line beside `spells.ts` and `combat.ts`, which is what made 424 exact matches possible. Creatures and the player are nodes (`Body`, `Enemy`, `Player`). Drawing is in `world/effects.gd`, on three layers (ground, air, text).
+- `core/rules.gd` remembers its answers until a level, a pick or the save changes (`Rules.tick` each frame, `Rules.invalidate` by hand): `mods_for` was 3.5 ms a call uncached, and a held beam asks it every frame.
+- Module timers (Wildfire, Storm...) reset with each scenario in both versions; the browser test build adds the reset functions at bundle time, the game source untouched.
+- Playwright is now a dev dependency, for the browser half of the parity runs (it uses the Chromium already installed if its own is missing).
+- Creatures still only stand and take hits; the old Godot creatures from v0.49 are gone until v0.51.
+
+Decisions agreed with the owner on 16 December:
+- **Controller layout:** the four spells on the triggers and shoulders (RT, LT, RB, LB), so the right thumb never leaves the aim stick (twin-stick). Dash on A, interact on B, the book on Start, run by clicking the left stick (on while you move, off when you stop).
+- **Every control can be rebound** by the player, keys, mouse buttons and controller alike; ours are only the defaults. The bindings live in the settings from v0.50; the options page to change them comes with the grimoire (v0.53).
+- **Light aim assist on the stick**, on by default and switchable off in the options (some players aim precisely and want it exact): within about 10° either side of the stick, the aim bends to the nearest creature in range; chain starts on it, trap lands on it (or at its maximum range if there is none). Never with the mouse.
+- **The player's side of combat moves here from v0.51:** damage, statuses, combos, control resistance and damage numbers, because the signatures depend on them. v0.51 keeps the creatures (behaviour, their magic, dodges and blocks, death, levels).
+- **A debug panel** (F1 or Select) sets slots, infusion, mastery levels and milestone picks, and spawns test dummies, until the grimoire exists.
+- **Parity scenarios** are described once and run in both versions (the browser through tools/test, Godot through godot/tests), with randomness fixed in both, and a script compares damage, statuses, positions and cooldowns.
+- Built in two batches, both v0.50: first the combat core, the panel, dummies, the base forms (ball, lance, nova, shield, channel) with their signatures and the spell bar; then the derived forms, infusion and the rest of the checks.
 - Four slots, every form (ball, lance, nova, channel, shield, chain, orbit, beam, aura, wave, trap), held forms, infusion.
 - The ball and lance signatures for all ten elements, and the ground zones.
 - Mana, cooldowns, mastery from use, spell speed and area.
@@ -191,7 +206,6 @@ Add here, one line each, as they come up.
 
 - Sound: the browser version has none; Godot makes it easy.
 - Particles, lights and shaders for spells and aftermaths.
-- Rebindable keys and buttons through the Input Map.
 - Controller vibration on hits, dashes and big spells.
 - Spanish mage names: the Cartographer's name generator has Spanish surnames for every people (`src/data/names.ts` keeps them under the English ones); a Spanish game could roll from those.
 - Zone pictures are imported lossless (about 100 MB of video memory for a large zone, as in the browser); VRAM compression would cut that if it ever matters.

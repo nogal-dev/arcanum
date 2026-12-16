@@ -103,14 +103,14 @@ func run(runner) -> void:
 	await t.new_game("hub")
 	Run.toast("A notification, to see how they look.")
 	P = t.player()
-	P.hp = P.max_hp * .62
+	P.hp = P.max * .62
 	P.mana = P.max_mana * .4
 	await t.step(30)
 	await t.shot("v049-hub.png")
 	Save.d.race = "orc"
 	Save.d.robe = "teal"
 	P.refresh_look()
-	P.gem_el = "fire"
+	Run.gem_el = "fire"
 	await t.step(5)
 	await t.shot("v049-orc.png")
 	TranslationServer.set_locale("es")

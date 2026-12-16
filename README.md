@@ -6,12 +6,20 @@ The full design lives in the shared design doc. This repository holds the playab
 
 **The game is moving to Godot 4** (`godot/`, plan in `docs/godot-port.md`). The browser version in `src/` is frozen at v0.48 and stays the reference until the Godot version matches it; everything below describes the browser version until then.
 
-## The Godot version (v0.49)
+## The Godot version (v0.50)
 
-Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. So far it has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater; dungeons come later and turn you back), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
+Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. It has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater; dungeons come later and turn you back), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
+
+And the magic (v0.50), the same as the browser's, number for number: the four spell slots with every element and every form (ball, lance, nova, shield, channel, chain, trap, wave, orbit, beam, aura), held forms, infusion, every milestone and choice, the ball and lance signatures, the ground zones, damage, statuses, combos, control resistance, mana, cooldowns, mastery from casting and from hits, and the spell bar (cooldown sweep, HOLD, infusion diamond, tooltip, the button of each slot on the device you use).
+
+- **Controller:** twin-stick. The spells are on the triggers and shoulders (RT, LT, RB, LB), dash on A, interact on B, the book on Start, and clicking the left stick runs until you stop. A light aim assist bends the stick's aim onto a creature within 10° of it (a chain starts on it, a trap lands on it); it can be switched off, and never touches the mouse.
+- **Every binding can be changed** (`Controls.rebind`, kept in the settings); the options page to do it comes with the grimoire.
+- **The test panel** (F1, or Select): any element, form and infusion in each slot, every mastery at one level, every milestone on its first or second option, creatures to practise on (a group, an elite, a boss), and mana that never runs out. Creatures stand still and take hits until v0.51 brings their behaviour. It changes the loaded save, so use a slot you don't mind.
 
 - `node tools/godot/test.mjs skeleton` runs a Godot test (`godot/tests/`) and fails on any failed check or script error.
 - `node tools/godot/check-data.mjs` checks that the GDScript data tables still match the TypeScript ones.
+- `node tools/godot/parity.mjs [filter]` plays the same 440 spell scenarios in both versions (every element and form, early and at mastery 30 with either milestone, and infused) with randomness fixed, and compares every creature's damage, statuses and position. `--trace N` follows creature N frame by frame and prints where the versions part.
+- `node tools/godot/i18n-check.mjs` lists player-facing strings with no Spanish row in `godot/i18n/strings.csv`.
 - `node tools/godot/export-data.mjs` made the first GDScript tables from `src/data/`; it won't overwrite them without `--force`.
 - `tools/carto/convert.py` now writes each zone for both versions.
 

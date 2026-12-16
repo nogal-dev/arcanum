@@ -38,6 +38,7 @@ func new_game(zone := "quarry", at := Vector2.ZERO, race := "human") -> void:
 		p = Vector2(s[0], s[1])
 	Save.d.px = p.x
 	Save.d.py = p.y
+	Save.d.zoneVer = WorldData.ZONES[zone].get("ver", 0)
 	main.title.hide()
 	Run.mode = "play"
 	main.world.begin()
@@ -55,7 +56,8 @@ func step(n: int) -> void:
 func press(action: String, strength := 1.0) -> void: Input.action_press(action, strength)
 func release(action: String) -> void: Input.action_release(action)
 func release_all() -> void:
-	for a in Controls.BINDINGS: Input.action_release(a)
+	for a in Controls.DEFAULTS: Input.action_release(a)
+	main.world.test_input = {}
 
 
 ## Pretend the last input came from this device.
@@ -64,7 +66,8 @@ func use_device(dev: Controls.Device) -> void: Controls.device = dev
 
 func teleport(p: Vector2) -> void:
 	player().position = p
-	player().k = Vector2.ZERO
+	player().kx = 0
+	player().ky = 0
 	player().slide = Vector2.ZERO
 
 

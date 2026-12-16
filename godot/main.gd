@@ -5,6 +5,7 @@ extends Node
 var world: GameWorld
 var hud: Hud
 var title: Title
+var debug: DebugPanel
 
 
 func _ready() -> void:
@@ -20,6 +21,9 @@ func _ready() -> void:
 	title = Title.new()
 	title.play.connect(_on_play)
 	layer.add_child(title)
+	debug = DebugPanel.new()
+	debug.world = world
+	layer.add_child(debug)
 
 	var args := OS.get_cmdline_user_args()
 	var i := args.find("--test")
@@ -45,7 +49,10 @@ func to_title() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if Run.mode == "play" and e.is_action_pressed("book"):
+	if Run.mode == "play" and e.is_action_pressed("debug"):
+		debug.open()
+		get_viewport().set_input_as_handled()
+	elif Run.mode == "play" and e.is_action_pressed("book"):
 		to_title()
 		get_viewport().set_input_as_handled()
 	# Debug, until the new-game pages exist: F2 changes race, F3 the robe colour.

@@ -1,0 +1,206 @@
+class_name DebugPanel
+extends PanelContainer
+## The test panel (F1, or Select on a controller): set up magic without playing up to it, to try every element and
+## form in the Godot version. Spells in the four slots (with an infusion), every mastery at one level, every
+## milestone on its first or second option, creatures to practise on, and mana that never runs out.
+## It changes the loaded save, so use a slot you don't mind. The game waits while it is open.
+
+signal closed
+
+var world: GameWorld
+var _slot_el: Array[OptionButton] = []
+var _slot_form: Array[OptionButton] = []
+var _slot_inf: Array[OptionButton] = []
+var _level: SpinBox
+var _picks: OptionButton
+var _free_mana: CheckBox
+var _assist: CheckBox
+var _first: Control
+## Free mana only once the panel has been used, never in an ordinary game.
+var _used := false
+
+
+func _ready() -> void:
+	theme = Look.theme()
+	set_anchors_and_offsets_preset(PRESET_CENTER)
+	grow_horizontal = GROW_DIRECTION_BOTH
+	grow_vertical = GROW_DIRECTION_BOTH
+	var box := VBoxContainer.new()
+	box.add_theme_constant_override("separation", 10)
+	add_child(box)
+	var title := Label.new()
+	title.text = tr("Test panel")
+	title.add_theme_font_override("font", Look.TITLE)
+	title.add_theme_font_size_override("font_size", 22)
+	box.add_child(title)
+
+	# the four spell slots
+	var grid := GridContainer.new()
+	grid.columns = 4
+	grid.add_theme_constant_override("h_separation", 8)
+	box.add_child(grid)
+	for h in ["", tr("Element"), tr("Form"), tr("Infused with")]: grid.add_child(_label(h))
+	for i in 4:
+		grid.add_child(_label(Controls.prompt("cast_%d" % (i + 1))))
+		var el := _options([""] + MagicData.ELS, func(id): return tr(MagicData.ELEMENTS[id].name) if id != "" else "—")
+		var form := _options([""] + MagicData.FORM_IDS, func(id): return tr(MagicData.FORMS[id].name) if id != "" else "—")
+		var inf := _options([""] + MagicData.ELS, func(id): return tr(MagicData.ELEMENTS[id].name) if id != "" else "—")
+		grid.add_child(el)
+		grid.add_child(form)
+		grid.add_child(inf)
+		_slot_el.append(el)
+		_slot_form.append(form)
+		_slot_inf.append(inf)
+		if i == 0: _first = el
+
+	# mastery and milestones
+	var row := HBoxContainer.new()
+	row.add_theme_constant_override("separation", 8)
+	box.add_child(row)
+	row.add_child(_label(tr("Every mastery at level")))
+	_level = SpinBox.new()
+	_level.min_value = 0
+	_level.max_value = 30
+	_level.value = 10
+	row.add_child(_level)
+	row.add_child(_label(tr("Milestones")))
+	_picks = _options(["none", "first", "second"], func(id): return {"none": tr("none chosen"), "first": tr("every first option"), "second": tr("every second option")}[id])
+	row.add_child(_picks)
+
+	var row2 := HBoxContainer.new()
+	row2.add_theme_constant_override("separation", 12)
+	box.add_child(row2)
+	_free_mana = CheckBox.new()
+	_free_mana.text = tr("Mana never runs out")
+	_free_mana.button_pressed = true
+	row2.add_child(_free_mana)
+	_assist = CheckBox.new()
+	_assist.text = tr("Aim assist on the stick")
+	_assist.button_pressed = Save.settings.get("aimAssist", true)
+	_assist.toggled.connect(func(on: bool):
+		Save.settings.aimAssist = on
+		Save.save_settings())
+	row2.add_child(_assist)
+
+	var buttons := HBoxContainer.new()
+	buttons.add_theme_constant_override("separation", 8)
+	box.add_child(buttons)
+	buttons.add_child(_button(tr("Apply"), _apply))
+	buttons.add_child(_button(tr("Creatures"), func(): _spawn("normal")))
+	buttons.add_child(_button(tr("Elite"), func(): _spawn("elite")))
+	buttons.add_child(_button(tr("Boss"), func(): _spawn("boss")))
+	buttons.add_child(_button(tr("Clear"), _clear))
+	buttons.add_child(_button(tr("Close"), close))
+	var hint := _label(tr("Creatures stand still and take hits until their behaviour arrives in v0.51."))
+	hint.add_theme_color_override("font_color", Look.MUT)
+	hint.add_theme_font_size_override("font_size", 13)
+	box.add_child(hint)
+	hide()
+
+
+func _label(t: String) -> Label:
+	var l := Label.new()
+	l.text = t
+	return l
+
+
+func _options(ids: Array, name_of: Callable) -> OptionButton:
+	var o := OptionButton.new()
+	for id in ids:
+		o.add_item(name_of.call(id))
+		o.set_item_metadata(o.item_count - 1, id)
+	return o
+
+
+func _button(t: String, f: Callable) -> Button:
+	var b := Button.new()
+	b.text = t
+	b.pressed.connect(f)
+	return b
+
+
+func _pick(o: OptionButton, id) -> void:
+	for k in o.item_count:
+		if o.get_item_metadata(k) == (id if id != null else ""): o.select(k)
+
+
+func open() -> void:
+	for i in 4:
+		var s: Dictionary = Save.d.slots[i]
+		_pick(_slot_el[i], s.el)
+		_pick(_slot_form[i], s.form)
+		_pick(_slot_inf[i], s.get("inf"))
+	_assist.button_pressed = Save.settings.get("aimAssist", true)
+	_used = true
+	show()
+	Run.mode = "menu"
+	_first.grab_focus()
+
+
+func close() -> void:
+	hide()
+	Run.mode = "play"
+	closed.emit()
+
+
+func _unhandled_input(e: InputEvent) -> void:
+	if visible and (e.is_action_pressed("debug") or e.is_action_pressed("ui_cancel")):
+		close()
+		get_viewport().set_input_as_handled()
+
+
+## Mastery, milestones and slots as chosen. Infusions carry the infused element's first milestones that are on.
+func _apply() -> void:
+	var d := Save.d
+	var L := int(_level.value)
+	var pick: String = _picks.get_selected_metadata()
+	for id in Magic.ALL_IDS: d.xp[id] = Rules.xp_for_level(id, mini(L, Magic.deep_max(id))) + 1
+	d.seen = Magic.ALL_IDS.duplicate()
+	d.picks = {}
+	if pick != "none":
+		var i := 0 if pick == "first" else 1
+		for id in Magic.ALL_IDS:
+			for m in Magic.def(id).miles: d.picks["%s:m%d" % [id, m[0]]] = i
+			for lv in Magic.choice_levels(id): d.picks["%s:%d" % [id, lv]] = i
+	Rules.invalidate()
+	for s in 4:
+		var el: String = _slot_el[s].get_selected_metadata()
+		var form: String = _slot_form[s].get_selected_metadata()
+		var inf: String = _slot_inf[s].get_selected_metadata()
+		var slot := {"el": el if el != "" else null, "form": form if form != "" else null}
+		if inf != "" and inf != el:
+			var carry := []
+			for m in Magic.def(inf).miles:
+				for o in Magic.mile_opts(m):
+					if Rules.mile(inf, o[0]) and carry.size() < Rules.carry_max(inf): carry.append(o[0])
+			slot.inf = inf
+			slot.carry = carry
+		d.slots[s] = slot
+		Spells.release(s)
+	Rules.invalidate()
+	Rules.reset_announced()
+	Save.save()
+	Run.toast(tr("Test setup applied."), Look.GOLD)
+
+
+## A group of creatures where you aim, the way the parity tests set them out.
+func _spawn(tier: String) -> void:
+	var P := world.player
+	var dir := (P.aim - P.position).normalized()
+	if dir == Vector2.ZERO: dir = Vector2.RIGHT
+	var at := P.position + dir * 220
+	var lv: int = Rules.zone_levels(world.zone.id)[1]
+	if tier == "boss":
+		world.add_creature(Enemy.make("stoneheart", at, lv, "boss"))
+		return
+	for off in [Vector2(0, 0), Vector2(40, 30), Vector2(80, -30), Vector2(30, -80)]:
+		world.add_creature(Enemy.make("pebble", at + off.rotated(dir.angle()), lv, "elite" if tier == "elite" and off == Vector2.ZERO else "normal"))
+
+
+func _clear() -> void:
+	for e in Run.E: e.queue_free()
+	Run.E = []
+
+
+func _process(_dt: float) -> void:
+	if _used and _free_mana.button_pressed and world and world.player and Run.mode == "play": world.player.mana = world.player.max_mana

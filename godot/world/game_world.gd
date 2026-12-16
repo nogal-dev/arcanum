@@ -1,7 +1,7 @@
 class_name GameWorld
 extends Node2D
-## The running world (W in the browser): the current zone, you, and the camera. Entering a zone swaps the Zone node.
-## Creatures, projectiles and ground zones join it as groups in later steps.
+## The running world: the current zone, you, the creatures, the spell layers and the camera, and one frame of play
+## in the browser's order (update() in game.ts). Entering a zone swaps the Zone node and clears the zone's objects.
 
 ## The world is drawn at this scale, so you see more of it; the interface keeps its size (ZOOM in world.ts).
 const ZOOM := .8
@@ -9,12 +9,27 @@ const ZOOM := .8
 var zone: Zone
 var player: Player
 var camera: Camera2D
+var creatures: Node2D
 var _last_seal_msg := -9.0
+## Tests drive input through these instead of the devices: which slots are held this frame, and the aim point.
+var test_input := {}
 
 
 func _ready() -> void:
+	# drawing order: the zone, the ground layer, creatures, the air layer, you, floating text
+	for spec in [["Ground", Effects.Layer.GROUND, 1], ["Air", Effects.Layer.AIR, 3], ["Text", Effects.Layer.TEXT, 5]]:
+		var fx := Effects.new()
+		fx.name = spec[0]
+		fx.layer = spec[1]
+		fx.z_index = spec[2]
+		add_child(fx)
+	creatures = Node2D.new()
+	creatures.name = "Creatures"
+	creatures.z_index = 2
+	add_child(creatures)
 	player = Player.new()
 	player.name = "Player"
+	player.z_index = 4
 	add_child(player)
 	camera = Camera2D.new()
 	camera.zoom = Vector2.ONE * ZOOM
@@ -41,13 +56,18 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.d.px = at.x
 	Save.d.py = at.y
 	if zone: zone.queue_free()
+	if Run.P:
+		for i in 4: Spells.release(i)
+	Run.clear_zone()
 	zone = Zone.new()
 	zone.setup(id)
 	add_child(zone)
 	move_child(zone, 0)
 	player.zone = zone
+	Run.zone = zone
 	player.position = at
-	player.k = Vector2.ZERO
+	player.kx = 0
+	player.ky = 0
 	player.slide = Vector2.ZERO
 	camera.limit_left = 0
 	camera.limit_top = 0
@@ -60,17 +80,61 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.save()
 
 
-func _physics_process(_dt: float) -> void:
+## A creature joins the zone (tests and the debug panel spawn them; packs come with v0.51).
+func add_creature(e: Enemy) -> Enemy:
+	creatures.add_child(e)
+	Run.E.append(e)
+	return e
+
+
+func _physics_process(dt: float) -> void:
 	if Run.mode != "play" or zone == null: return
-	Run.time += get_physics_process_delta_time()
-	Save.d.played += get_physics_process_delta_time()
+	Rules.tick()
+	Run.time += dt
+	Save.d.played += dt
+	var t := test_input
+	player.move = t.get("move", Controls.move_vector())
+	player.step(dt, t.get("run", Controls.run_down(player.move != Vector2.ZERO)), t.get("dash", Input.is_action_pressed("dash")))
+
+	# casting: one action per slot; held forms run while their button is down
+	var unbroken := 1.0
+	for i in 4:
+		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
+	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
+	if player.running or Run.shield.t > 0:
+		for i in 4: Spells.release(i)
+	else:
+		# you can cast anywhere, the village included (it only teaches out in the world)
+		for i in 4:
+			var down: bool = t.get("slots", [false, false, false, false])[i] if t.has("slots") else Input.is_action_pressed("cast_%d" % (i + 1))
+			var f = Save.d.slots[i].form
+			var a: Vector2 = t.get("aim", Controls.spell_aim(player.position, player.aim, f if f != null else ""))
+			if f != null and MagicData.HELD.has(f):
+				if down: Spells.hold_slot(i, dt, a.x, a.y)
+				else: Spells.release(i)
+			elif down: Spells.cast_slot(i, a.x, a.y)
+
+	Spells.update_spells(dt)
+	for e in Run.E: e.step(dt, zone)
+	var alive := []
+	for e in Run.E:
+		if e.hp > 0: alive.append(e)
+		else:
+			Combat.enemy_died(e)
+			# kept a moment (hidden) so magic still on its way can safely ask about it
+			e.hide()
+			e.process_mode = Node.PROCESS_MODE_DISABLED
+			get_tree().create_timer(3.0).timeout.connect(e.queue_free)
+	Run.E = alive
+	Combat.tick_world_effects(dt)
+	Run.tick_effects(dt)
 	_exits()
 
 
 ## You leave only by walking into an exit, never by being pushed through it.
 func _exits() -> void:
 	var p := player.position
-	var mv := Controls.move_vector()
+	var mv: Vector2 = player.move
 	for ex in zone.def.exits:
 		var inside: bool = p.x > ex.x - 10 and p.x < ex.x + ex.w + 10 and p.y > ex.y - 10 and p.y < ex.y + ex.h + 10
 		if not inside: continue

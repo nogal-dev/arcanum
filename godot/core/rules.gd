@@ -19,10 +19,44 @@ func cum_of(id: String) -> Array: return EL_CUM if Magic.is_el(id) else FORM_CUM
 
 func level_of(id: String) -> int:
 	var xp: float = Save.d.xp[id]
+	var c = _lvl.get(id)
+	if c != null and c[0] == xp: return c[1]
 	var CUM := cum_of(id)
 	var L := 0
 	while L < Magic.deep_max(id) and CUM[L + 1] <= xp: L += 1
+	# a level changed: everything worked out from levels is stale
+	if c == null or c[1] != L: _memo.clear()
+	_lvl[id] = [xp, L]
 	return L
+
+
+# ---------- caches ----------
+## The rules are asked hundreds of times a frame (every hit asks about milestones), so their answers are kept until
+## something they depend on changes: a level (level_of notices; change xp by hand only with invalidate()), or the save's picks, tree, seals, race, slots or
+## seen magic (tick() notices once a frame; reveal() and invalidate() at once).
+var _lvl := {}
+var _memo := {}
+var _sig := []
+var _save = null
+
+
+## Forget every kept answer (after changing the save by hand: tests, loading, choosing in the book).
+func invalidate() -> void:
+	_memo.clear()
+	_lvl.clear()
+
+
+## Once a frame, before anything asks: has the save changed under the kept answers?
+func tick() -> void:
+	var d := Save.d
+	if not is_same(d, _save):
+		_save = d
+		invalidate()
+	var sig := [d.picks.hash(), d.nodes.hash(), d.seals.hash(), d.seen.hash(), d.lvl, d.get("race", ""),
+		d.get("off", []).hash(), d.slots.hash()]
+	if sig != _sig:
+		_sig = sig
+		_memo.clear()
 
 
 ## 0..1 progress toward the next level.
@@ -40,6 +74,15 @@ const DERIVED_OWN := 3
 
 
 func unlocked(id: String) -> bool:
+	var mk := "u:" + id
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_unlocked(id)
+		_memo[mk] = v
+	return v
+
+
+func _raw_unlocked(id: String) -> bool:
 	var dd := Magic.def(id)
 	if Magic.is_el(id):
 		if dd.kind == "base": return level_of(id) >= 1
@@ -63,6 +106,7 @@ func visible(id: String) -> bool:
 func reveal(id: String) -> void:
 	if Save.d.seen.has(id): return
 	Save.d.seen.append(id)
+	_memo.clear()
 	if Magic.def(id).kind == "derived" and not unlocked(id):
 		Run.toast(tr("You glimpsed {name}. It now appears in your spellbook.").format({"name": tr(Magic.def(id).name)}), Magic.color(id))
 
@@ -76,7 +120,16 @@ func total_mastery() -> int:
 	return t
 
 
-func insight_level() -> int: return total_mastery() / INSIGHT_STEP
+func insight_level() -> int:
+	var mk := "insight"
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_insight_level()
+		_memo[mk] = v
+	return v
+
+
+func _raw_insight_level() -> int: return total_mastery() / INSIGHT_STEP
 
 ## The small reward of each insight level, cycling: sight, damage, mana regeneration, cooldown recovery.
 const INSIGHT_CYCLE := [
@@ -90,6 +143,15 @@ func insight_reward(n: int) -> Dictionary: return INSIGHT_CYCLE[n % 4]
 
 
 func insight_bonus(key: String) -> float:
+	var mk := "i:" + key
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_insight_bonus(key)
+		_memo[mk] = v
+	return v
+
+
+func _raw_insight_bonus(key: String) -> float:
 	var v := 0.0
 	for n in range(1, insight_level() + 1):
 		var r := insight_reward(n)
@@ -116,6 +178,15 @@ var LANDMARKS := [
 ]
 
 func landmark(id: String) -> bool:
+	var mk := "l:" + id
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_landmark(id)
+		_memo[mk] = v
+	return v
+
+
+func _raw_landmark(id: String) -> bool:
 	for l in LANDMARKS:
 		if l.id == id: return l.test.call()
 	return false
@@ -162,13 +233,40 @@ func _is_on(s: String) -> bool: return s == "pick" or s == "deep"
 
 ## Is the named milestone option active? When both options of a pair are active they merge. (M() in the browser.)
 func mile(id: String, name: String) -> bool:
+	var mk := "m:" + id + "." + name
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_mile(id, name)
+		_memo[mk] = v
+	return v
+
+
+func _raw_mile(id: String, name: String) -> bool:
 	var at = _mile_at.get("%s.%s" % [id, name])
 	return at != null and _is_on(mile_state(id, at[0], at[1]))
 
 
 ## Are both options of the milestone at level L active (the merged version)?
-func merged(id: String, L: int) -> bool: return _is_on(mile_state(id, L, 0)) and _is_on(mile_state(id, L, 1))
-func opt_on(id: String, L: int, i: int) -> bool: return _is_on(opt_state(id, L, i))
+func merged(id: String, L: int) -> bool:
+	var mk := "g:%s%d" % [id, L]
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_merged(id, L)
+		_memo[mk] = v
+	return v
+
+
+func _raw_merged(id: String, L: int) -> bool: return _is_on(mile_state(id, L, 0)) and _is_on(mile_state(id, L, 1))
+func opt_on(id: String, L: int, i: int) -> bool:
+	var mk := "o:%s%d.%d" % [id, L, i]
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_opt_on(id, L, i)
+		_memo[mk] = v
+	return v
+
+
+func _raw_opt_on(id: String, L: int, i: int) -> bool: return _is_on(opt_state(id, L, i))
 
 
 func pending(id: String) -> int:
@@ -189,11 +287,29 @@ func total_pending() -> int:
 # ---------- character ----------
 ## Your race's numbers (see race_data.gd).
 func race_fx(k: String) -> float:
+	var mk := "r:" + k
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_race_fx(k)
+		_memo[mk] = v
+	return v
+
+
+func _raw_race_fx(k: String) -> float:
 	var r: Dictionary = RaceData.RACES.get(Save.d.get("race", "human"), RaceData.RACES.human)
 	return r.fx.get(k, 0.0)
 
 
 func char_stat(k: String) -> float:
+	var mk := "c:" + k
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_char_stat(k)
+		_memo[mk] = v
+	return v
+
+
+func _raw_char_stat(k: String) -> float:
 	var v := 0.0
 	for n in WorldData.CHAR_NODES:
 		if Save.d.nodes.has(n.id): v += n.fx.get(k, 0.0)
@@ -311,6 +427,15 @@ func slot_infusion(i: int) -> Variant:
 
 ## Every number that modifies a spell of this element and form.
 func mods_for(el: String, form: String) -> Dictionary:
+	var mk := "f:" + el + form
+	var v = _memo.get(mk)
+	if v == null:
+		v = _raw_mods_for(el, form)
+		_memo[mk] = v
+	return v.duplicate()
+
+
+func _raw_mods_for(el: String, form: String) -> Dictionary:
 	var m := {"dmg": char_stat("dmg") + .03 * (Save.d.lvl - 1) + insight_bonus("dmg"), "area": 0.0,
 		"cdr": insight_bonus("cdr") + (.1 if landmark("shape") else 0.0), "range": 0.0, "speed": 0.0, "crit": .05, "mana": 0.0,
 		"statusDur": .25 if landmark("sense") else 0.0, "statusStr": 0.0, "vsStatus": 0.0, "combo": .3 if landmark("harmony") else 0.0}

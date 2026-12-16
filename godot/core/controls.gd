@@ -1,50 +1,103 @@
 extends Node
-## Input: every action the game reads, bound to keyboard and mouse and to a controller, in one table. No other code
-## checks a key or a button directly. Also tracks the last device used (it decides the aim mode and the button prompts)
-## and gives the aim, from the mouse or the right stick.
+## Input: every action the game reads, bound to keyboard and mouse and to a controller. No other code checks a key or
+## a button directly. Every binding can be changed by the player (the owner's rule: our layout is only the default);
+## changes are kept in Save.settings.binds and the options page that edits them comes with v0.53.
+## Also tracks the last device used (it decides the aim mode and the button prompts), gives the aim from the mouse
+## or the right stick, and the light aim assist on the stick, which the player can switch off (settings.aimAssist).
 
 enum Device { KEYBOARD, PAD }
 
-## Action -> [keys and mouse buttons, controller buttons and axes]. Keys are Godot key names; "mouse:1" is the left
-## button, "mouse:2" the right; "pad:N" a controller button; "axis:N:+1" a stick or trigger direction.
-## The controller layout for spells is provisional: it is agreed with the owner in v0.50.
-const BINDINGS := {
+## Action -> [keys and mouse buttons, controller buttons and axes]: the defaults. Keys are Godot key names;
+## "mouse:1" is the left button, "mouse:2" the right; "pad:N" a controller button; "axis:N:+1" a stick or trigger.
+## Controller layout (agreed with the owner, v0.50): twin-stick, spells on the triggers and shoulders.
+const DEFAULTS := {
 	"move_left": [["A", "Left"], ["axis:0:-1"]],
 	"move_right": [["D", "Right"], ["axis:0:1"]],
 	"move_up": [["W", "Up"], ["axis:1:-1"]],
 	"move_down": [["S", "Down"], ["axis:1:1"]],
-	"run": [["Shift"], ["pad:7"]],          # left stick press
-	"dash": [["Space"], ["pad:0"]],         # bottom face button
+	"run": [["Shift"], ["pad:7"]],                # left stick press: switches running on until you stop
+	"dash": [["Space"], ["pad:0"]],               # A
 	"cast_1": [["mouse:1", "1"], ["axis:5:1"]],   # right trigger
-	"cast_2": [["mouse:2", "2"], ["pad:10"]],     # right shoulder
-	"cast_3": [["3"], ["pad:2"]],           # left face button
-	"cast_4": [["4"], ["pad:3"]],           # top face button
-	"interact": [["E"], ["pad:1"]],         # right face button
-	"book": [["Escape"], ["pad:6"]],        # start
+	"cast_2": [["mouse:2", "2"], ["axis:4:1"]],   # left trigger
+	"cast_3": [["3"], ["pad:10"]],                # right shoulder
+	"cast_4": [["4"], ["pad:9"]],                 # left shoulder
+	"interact": [["E"], ["pad:1"]],               # B
+	"book": [["Escape"], ["pad:6"]],              # Start
 	"book_journal": [["J"], []],
 	"book_spells": [["T"], []],
 	"book_self": [["C"], []],
+	"debug": [["F1"], ["pad:4"]],                 # Select / Back: the test panel
 	"aim_left": [[], ["axis:2:-1"]],
 	"aim_right": [[], ["axis:2:1"]],
 	"aim_up": [[], ["axis:3:-1"]],
 	"aim_down": [[], ["axis:3:1"]],
 }
+## Shown on the controller prompts (the HUD's spell slots).
+const PAD_NAMES := {"pad:0": "A", "pad:1": "B", "pad:2": "X", "pad:3": "Y", "pad:4": "Select", "pad:6": "Start", "pad:7": "L3", "pad:8": "R3",
+	"pad:9": "LB", "pad:10": "RB", "axis:4:1": "LT", "axis:5:1": "RT"}
 const DEADZONE := .25
 ## How far ahead of you a stick aim points (world units), for forms that need a target point.
 const STICK_REACH := 260.0
+## The aim assist: how far either side of the stick's direction it looks for a creature, and how far away.
+const ASSIST_ANGLE := deg_to_rad(10)
+const ASSIST_REACH := {"ball": 520.0, "lance": 300.0, "chain": 420.0, "trap": 420.0, "wave": 330.0, "channel": 240.0, "beam": 400.0}
 
 signal device_changed(device: Device)
 
 var device := Device.KEYBOARD
 ## The last direction you walked (and aimed, with a stick): the aim falls back to it when the right stick is idle.
 var last_dir := Vector2.UP
+## Running on the controller: L3 switches it on, and it stays on until you stop moving.
+var _pad_run := false
 
 
 func _ready() -> void:
-	for action in BINDINGS:
+	apply_bindings()
+
+
+## The bindings in use: the defaults with the player's changes on top.
+func bindings() -> Dictionary:
+	var b := DEFAULTS.duplicate(true)
+	var own: Dictionary = Save.settings.get("binds", {})
+	for action in own:
+		if b.has(action): b[action] = own[action]
+	return b
+
+
+## (Re)build the input map from the bindings.
+func apply_bindings() -> void:
+	var b := bindings()
+	for action in b:
 		if InputMap.has_action(action): InputMap.erase_action(action)
 		InputMap.add_action(action, DEADZONE)
-		for spec in BINDINGS[action][0] + BINDINGS[action][1]: InputMap.action_add_event(action, _event(spec))
+		for spec in b[action][0] + b[action][1]: InputMap.action_add_event(action, _event(spec))
+
+
+## Change one action's keys (side 0) or controller buttons (side 1), and keep it.
+func rebind(action: String, side: int, specs: Array) -> void:
+	var own: Dictionary = Save.settings.get("binds", {})
+	var cur: Array = bindings()[action].duplicate(true)
+	cur[side] = specs
+	own[action] = cur
+	Save.settings.binds = own
+	Save.save_settings()
+	apply_bindings()
+
+
+## Back to our layout, for every action.
+func reset_bindings() -> void:
+	Save.settings.binds = {}
+	Save.save_settings()
+	apply_bindings()
+
+
+## The name to show for an action's first binding on the current device.
+func prompt(action: String) -> String:
+	var specs: Array = bindings()[action][1 if device == Device.PAD else 0]
+	if specs.is_empty(): return ""
+	var s: String = specs[0]
+	if device == Device.PAD: return PAD_NAMES.get(s, s)
+	return s.replace("mouse:1", "LMB").replace("mouse:2", "RMB")
 
 
 func _event(spec: String) -> InputEvent:
@@ -85,6 +138,13 @@ func move_vector() -> Vector2:
 	return v
 
 
+## Whether you run this frame: Shift held on the keyboard; on the controller L3 switches it on until you stop.
+func run_down(moving: bool) -> bool:
+	if Input.is_action_just_pressed("run") and device == Device.PAD: _pad_run = not _pad_run
+	if not moving: _pad_run = false
+	return _pad_run or (Input.is_action_pressed("run") and device == Device.KEYBOARD)
+
+
 ## The point you aim at, in world coordinates, from a body at `from`.
 ## Mouse: the cursor. Controller: the right stick, at STICK_REACH; idle, the way you last walked or aimed.
 func aim_point(from: Vector2, world: CanvasItem) -> Vector2:
@@ -92,3 +152,31 @@ func aim_point(from: Vector2, world: CanvasItem) -> Vector2:
 	var s := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
 	if s.length() > DEADZONE: last_dir = s.normalized()
 	return from + last_dir * STICK_REACH
+
+
+## Where a spell of this form goes, from `aim`. With the controller and the assist on, a creature within a few
+## degrees of the stick's direction (and in the form's reach) takes the aim: chain starts on it, trap lands on it.
+## Without a creature, a trap goes as far as it can. Never with the mouse.
+func spell_aim(from: Vector2, aim: Vector2, form: String) -> Vector2:
+	if device != Device.PAD: return aim
+	var dir := (aim - from).normalized()
+	if dir == Vector2.ZERO: dir = last_dir
+	if Save.settings.get("aimAssist", true) and ASSIST_REACH.has(form):
+		var t := assist_target(from, dir, ASSIST_REACH[form])
+		if t: return t.position
+	return from + dir * (2000.0 if form == "trap" else STICK_REACH)
+
+
+## The creature the assist picks: inside the cone, the one closest to the stick's line.
+func assist_target(from: Vector2, dir: Vector2, reach: float) -> Enemy:
+	var best: Enemy = null
+	var best_a := ASSIST_ANGLE
+	for e in Run.E:
+		if e.hp <= 0 or e.trouble != "": continue
+		var v: Vector2 = e.position - from
+		if v.length() > reach + e.r: continue
+		var a := absf(dir.angle_to(v))
+		if a <= best_a:
+			best_a = a
+			best = e
+	return best

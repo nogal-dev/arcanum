@@ -1,7 +1,8 @@
 extends Node
-## What only lives while the game runs and is not a node of its own (part of the browser's W): the mode, the clock,
-## notifications, the zone banner and the fade between zones. The player, the zone and (later) creatures and spells
-## are nodes under the World.
+## Everything that lives only while the game runs (W in the browser's world.ts): the mode and clock, notifications,
+## the creatures and spell objects of the current zone, cooldowns and held spells, effects and floating text.
+## The player (P) and the creatures are nodes; projectiles, traps, waves, ground zones and summons are plain
+## dictionaries, as in the browser, updated by spells.gd and drawn by the world's effects layer.
 
 ## 'start' (title), 'play', 'menu' (the book) or 'dead'.
 var mode := "start"
@@ -12,11 +13,76 @@ var quiet := false
 ## The zone name shown on arrival, and the fade between zones.
 var banner := {"name": "", "sub": "", "t": 0.0}
 var fade := 0.0
+var shake := 0.0
+
+## You, and the creatures of the zone (W.P, W.E).
+var P: Player
+## The zone you are in (its solids, ice and lava).
+var zone: Zone
+var E: Array = []
+## Projectiles, traps, waves, ground zones, summons (tornadoes, saplings), enemy telegraphs.
+var PR: Array = []
+var TR: Array = []
+var WV: Array = []
+var ZN: Array = []
+var SU: Array = []
+var TE: Array = []
+## Effects (rings and lines that fade) and floating text.
+var FX: Array = []
+var TX: Array = []
+## Things to do a moment later: {t, fn}.
+var delayed: Array = []
+var cds := [0.0, 0.0, 0.0, 0.0]
+## Held spells, one per slot: tick timer, seconds held, whether it is running, angle (orbit), reach (channel, beam).
+var chan: Array = []
+var counters := {}
+var pulse_t := 0.0
+var orbs: Array = []
+var aura := {"r": 0.0, "el": "fire"}
+var orbit_hit := {}
+var beam_hits := {}
+## Seconds left in which hits carry an extra element (Convergence).
+var converge := 0.0
+var second_wind := 0.0
+## The raised shield: seconds left, total, age, facing, half-width of its arc, radius, element, mods, damage, who touched it.
+var shield := {}
+## Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block.
+var retort := false
+var sanct := 0.0
+## The element of the last spell you cast: the staff's gem glows with it.
+var gem_el = null
+
+## Tests fix randomness so both versions roll the same: a number from 0 to 1, or -1 for real randomness.
+var fixed_random := -1.0
 
 # ---------- notifications ----------
 ## Notifications sit above the experience bar, two at most: a third pushes the oldest out.
 const MAX_TOASTS := 2
 var toasts: Array[Dictionary] = []
+
+
+func _init() -> void:
+	clear_zone()
+
+
+## Every creature and spell object of a zone gone (on entering a zone, as populate does).
+func clear_zone() -> void:
+	for e in E:
+		if is_instance_valid(e): e.queue_free()
+	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []
+	chan = []
+	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
+	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,
+		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "geyser": 0, "novas": 0}
+	orbs = []
+	aura = {"r": 0.0, "el": "fire"}
+	orbit_hit = {}
+	beam_hits = {}
+	shield = {"t": 0.0, "total": 0.0, "age": 0.0, "ang": 0.0, "half": 0.0, "R": 44.0, "el": "fire", "mods": null, "dmg": 0.0, "touched": {}}
+
+
+## Math.random(), or the fixed number tests use.
+func rand() -> float: return fixed_random if fixed_random >= 0 else randf()
 
 
 ## Show a notification. The same message twice in a row is merged into one with a count.
@@ -30,8 +96,77 @@ func toast(text: String, c := Color("#ecebf7"), quest := "") -> void:
 	while toasts.size() > MAX_TOASTS: toasts.pop_front()
 
 
+# ---------- effects (world.ts) ----------
+func after(t: float, fn: Callable) -> void: delayed.append({"t": t, "fn": fn})
+func ring(x: float, y: float, r: float, c, life := .35) -> void:
+	FX.append({"type": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "c": Color(c), "w": 4.0, "life": life, "t": life})
+func line(x: float, y: float, x2: float, y2: float, c, w := 3.0, life := .25) -> void:
+	FX.append({"type": "line", "x": x, "y": y, "x2": x2, "y2": y2, "r": 0.0, "c": Color(c), "w": w, "life": life, "t": life})
+func txt(x: float, y: float, s: String, c, big := false) -> void:
+	TX.append({"x": x, "y": y, "s": s, "c": Color(c), "t": 1.3 if big else .8, "big": big})
+
+
+## Living creatures within r of (x, y) (touching counts).
+func enemies_near(x: float, y: float, r: float) -> Array:
+	return E.filter(func(e): return e.hp > 0 and Vector2(e.x - x, e.y - y).length() < r + e.r)
+
+
+func nearest_enemy(x: float, y: float, r: float, skip: Array = []) -> Enemy:
+	var best: Enemy = null
+	var bd := r
+	for e in E:
+		if e.hp <= 0 or skip.has(e): continue
+		var d := Vector2(e.x - x, e.y - y).length()
+		if d < bd:
+			bd = d
+			best = e
+	return best
+
+
+## Is the point inside a line segment of half-width hw? Returns distance along it, or -1.
+func on_segment(px: float, py: float, x: float, y: float, x2: float, y2: float, hw: float) -> float:
+	var dx := x2 - x
+	var dy := y2 - y
+	var L := Vector2(dx, dy).length()
+	if L == 0: L = 1
+	var ux := dx / L
+	var uy := dy / L
+	var t := (px - x) * ux + (py - y) * uy
+	var d := absf(-(px - x) * uy + (py - y) * ux)
+	return t if t >= 0 and t <= L and d <= hw else -1.0
+
+
+## Is the point (with radius r) inside the raised shield's arc in front of you?
+func shield_covers(x: float, y: float, r := 0.0) -> bool:
+	if shield.t <= 0: return false
+	var dx := x - P.x
+	var dy := y - P.y
+	if Vector2(dx, dy).length() > shield.R + r + 10: return false
+	return absf(wrapf(atan2(dy, dx) - shield.ang, -PI, PI)) <= shield.half
+
+
+func shield_faces(x: float, y: float) -> bool:
+	if shield.t <= 0: return false
+	return absf(wrapf(atan2(y - P.y, x - P.x) - shield.ang, -PI, PI)) <= shield.half
+
+
+## End of a frame: run what is due, fade effects and text (the end of update() in game.ts).
+func tick_effects(dt: float) -> void:
+	for d in delayed: d.t -= dt
+	var due := delayed.filter(func(d): return d.t <= 0)
+	delayed = delayed.filter(func(d): return d.t > 0)
+	for d in due: d.fn.call()
+	for f in FX: f.t -= dt
+	FX = FX.filter(func(f): return f.t > 0)
+	for t in TX:
+		t.t -= dt
+		t.y -= 24 * dt
+	TX = TX.filter(func(t): return t.t > 0)
+
+
 func _process(dt: float) -> void:
 	for t in toasts: t.t -= dt
 	toasts = toasts.filter(func(t): return t.t > 0)
 	banner.t = maxf(0.0, banner.t - dt)
 	fade = maxf(0.0, fade - dt * 2.5)
+	shake = maxf(0.0, shake - dt)

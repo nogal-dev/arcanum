@@ -15,3 +15,85 @@ Saved.,Saved.,Guardado.
 Running: no casting,Running: no casting,Corriendo: sin hechizos
 "Rested ×2 · {time}","Rested ×2 · {time}","Descansado ×2 · {time}"
 "Rested ×2 · {time} · paused in the village","Rested ×2 · {time} · paused in the village","Descansado ×2 · {time} · en pausa en la aldea"
+You glimpsed {name}. It now appears in your spellbook.,You glimpsed {name}. It now appears in your spellbook.,Has vislumbrado {name}. Ya aparece en tu grimorio.
+Level {n}. You have a point to spend in the character tree (C).,Level {n}. You have a point to spend in the character tree (C).,Nivel {n}. Tienes un punto para gastar en el árbol del personaje (C).
+You return rested: double mastery and experience for {m} minutes of adventuring.,You return rested: double mastery and experience for {m} minutes of adventuring.,Vuelves descansado: maestría y experiencia dobles durante {m} minutos de aventura.
+You can now cast {name}.,You can now cast {name}.,Ya puedes lanzar {name}.
+{name} mastery {n}: choose {a} or {b} in the spellbook (T).,{name} mastery {n}: choose {a} or {b} in the spellbook (T).,Maestría de {name} {n}: elige {a} o {b} en el grimorio (T).
+{name} mastery {n}: {a} unlocked.,{name} mastery {n}: {a} unlocked.,Maestría de {name} {n}: {a} desbloqueado.
+{name} mastery {n}. Choose an upgrade in the spellbook (T).,{name} mastery {n}. Choose an upgrade in the spellbook (T).,Maestría de {name} {n}. Elige una mejora en el grimorio (T).
+Arcane insight {n}: {label}.,Arcane insight {n}: {label}.,Perspicacia arcana {n}: {label}.
+Landmark reached: {name}. {desc},Landmark reached: {name}. {desc},Hito alcanzado: {name}. {desc}
+{name} opened up: you understand both of its parents.,{name} opened up: you understand both of its parents.,Se abre {name}: comprendes sus dos orígenes.
+{el} {form},{el} {form},{form} de {el}
+Test panel,Test panel,Panel de pruebas
+Element,Element,Elemento
+Form,Form,Forma
+Infused with,Infused with,Infusión
+Every mastery at level,Every mastery at level,Toda la maestría a nivel
+Milestones,Milestones,Hitos
+none chosen,none chosen,ninguno elegido
+every first option,every first option,siempre la primera opción
+every second option,every second option,siempre la segunda opción
+Mana never runs out,Mana never runs out,El maná nunca se agota
+Aim assist on the stick,Aim assist on the stick,Ayuda al apuntar con el stick
+Apply,Apply,Aplicar
+Creatures,Creatures,Criaturas
+Elite,Elite,Élite
+Boss,Boss,Jefe
+Clear,Clear,Quitar
+Close,Close,Cerrar
+Creatures stand still and take hits until their behaviour arrives in v0.51.,Creatures stand still and take hits until their behaviour arrives in v0.51.,Las criaturas se quedan quietas y reciben golpes hasta que llegue su comportamiento en la v0.51.
+Test setup applied.,Test setup applied.,Prueba preparada.
+HOLD,HOLD,MANTENER
+infused with {el},infused with {el},con infusión de {el}
+{n} mana/s,{n} mana/s,{n} maná/s
+{n} mana,{n} mana,{n} maná
+Combo discovered: {name}. {desc},Combo discovered: {name}. {desc},Combo descubierto: {name}. {desc}
+Evaded,Evaded,Evitado
+Resists,Resists,Resiste
+Petrified,Petrified,Petrificado
+Frozen,Frozen,Congelado
+Boulder,Boulder,Peñasco
+Armoured: stagger it,Armoured: stagger it,Acorazado: hazle tambalearse
+Crash,Crash,Rompiente
+Executed,Executed,Ejecutado
+Perfect block,Perfect block,Bloqueo perfecto
+Perfect dodge,Perfect dodge,Esquiva perfecta
+Lava!,Lava!,¡Lava!
+Combustion,Combustion,Combustión
+Blocked,Blocked,Bloqueado
+Dodged,Dodged,Esquivado
+Fire,Fire,Fuego
+Steel,Steel,Acero
+Earth,Earth,Tierra
+Plant,Plant,Planta
+Water,Water,Agua
+Frost,Frost,Escarcha
+Wind,Wind,Viento
+Lightning,Lightning,Relámpago
+Steam,Steam,Vapor
+Sand,Sand,Arena
+Ball,Ball,Bola
+Chain,Chain,Cadena
+Lance,Lance,Lanza
+Wave,Wave,Ola
+Nova,Nova,Nova
+Channel,Channel,Canalización
+Shield,Shield,Escudo
+Orbit,Orbit,Órbita
+Beam,Beam,Rayo
+Aura,Aura,Aura
+Trap,Trap,Trampa
+Scald,Scald,Escaldadura
+A burst of scalding steam that hurts everything around the target.,A burst of scalding steam that hurts everything around the target.,Un estallido de vapor hirviente que daña todo lo que rodea al objetivo.
+Forge,Forge,Forja
+Superheated shrapnel bursts out and sunders nearby enemies.,Superheated shrapnel bursts out and sunders nearby enemies.,Metralla al rojo vivo sale despedida y quebranta a los enemigos cercanos.
+Overload,Overload,Sobrecarga
+A crackling explosion that hurls enemies away.,A crackling explosion that hurls enemies away.,Una explosión chisporroteante que lanza lejos a los enemigos.
+Entangle,Entangle,Enredo
+Roots the target and enemies near it.,Roots the target and enemies near it.,Enraíza al objetivo y a los enemigos cercanos.
+Freeze,Freeze,Congelación
+Freezes the target solid for a moment.,Freezes the target solid for a moment.,Congela al objetivo por completo durante un momento.
+Sandstorm,Sandstorm,Tormenta de arena
+Blinds nearby enemies so they stumble and stop attacking.,Blinds nearby enemies so they stumble and stop attacking.,"Ciega a los enemigos cercanos, que tropiezan y dejan de atacar."

@@ -93,3 +93,11 @@ static func _rrect(ci: CanvasItem, r: Rect2, radius: float, c: Color, filled: bo
 
 static func rrect(ci: CanvasItem, r: Rect2, radius: float, c: Color) -> void: _rrect(ci, r, radius, c, true)
 static func rrect_line(ci: CanvasItem, r: Rect2, radius: float, c: Color, width := 1.0) -> void: _rrect(ci, r, radius, c, false, width)
+
+
+## Outlined world text, centred on x at its baseline (wtext in the browser's render.ts).
+static func wtext(ci: CanvasItem, font: Font, size: int, text: String, at: Vector2, color: Color, outline := 4) -> void:
+	var w := font.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, size).x
+	var p := at - Vector2(w / 2, 0)
+	if outline > 0: ci.draw_string_outline(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, outline, Color(OUTLINE, OUTLINE.a * color.a))
+	ci.draw_string(font, p, text, HORIZONTAL_ALIGNMENT_LEFT, -1, size, color)
