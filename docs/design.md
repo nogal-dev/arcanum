@@ -449,6 +449,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.54.1 | Godot: a click closes the trouble card and the quests icon opens the journal, without casting; the two tests that failed now and then made steady (a creature reaching the stick walk; the browser's first parity scenario starting from the page's own state) |
 | v0.54.2 | Godot: the Troubles' first real effects (particles for flames, sparks, smoke, steam and embers; the fire's light; heat shimmer; the roof charring under the fire with a burning edge; every element's hit shown; living aftermaths), to tune by eye; the still marks wait for the Cartographer's art |
 | v0.54.3 | Godot: the Troubles' still art from the Cartographer (v888): Pell's farmhouse fades from intact to scorched to burnt through as the fire grows, ruins when lost; each element's mark made of the Cartographer's stamps (wet ground and puddles, sand and sandbags, frost, mud, ash, charred beams, planks, thatch, a dropped bucket) |
+| v0.54.4 | Godot: each element's mark on a saved building is the Cartographer's cover (v889), shaped to it: a wet roof with drips and puddles, sand at the eaves and against the walls, frost with icicles, mud; over a close call's scorch; the stamps only lie further out; each state fades as a whole |
 
 Decisions made overnight, to check:
 

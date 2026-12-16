@@ -1,5 +1,5 @@
 {
- "build": "v888",
+ "build": "v889",
  "px": 70,
  "buildings": {
   "farmfire": {
@@ -17,7 +17,23 @@
     "burnt-base": "farmfire-burnt-base.png",
     "burnt-roof": "farmfire-burnt-roof.png",
     "ruin-base": "farmfire-ruin-base.png",
-    "ruin-roof": "farmfire-ruin-roof.png"
+    "ruin-roof": "farmfire-ruin-roof.png",
+    "wet-base": "farmfire-wet-base.png",
+    "wet-roof": "farmfire-wet-roof.png",
+    "scorch+wet-base": "farmfire-scorch+wet-base.png",
+    "scorch+wet-roof": "farmfire-scorch+wet-roof.png",
+    "sand-base": "farmfire-sand-base.png",
+    "sand-roof": "farmfire-sand-roof.png",
+    "scorch+sand-base": "farmfire-scorch+sand-base.png",
+    "scorch+sand-roof": "farmfire-scorch+sand-roof.png",
+    "frost-base": "farmfire-frost-base.png",
+    "frost-roof": "farmfire-frost-roof.png",
+    "scorch+frost-base": "farmfire-scorch+frost-base.png",
+    "scorch+frost-roof": "farmfire-scorch+frost-roof.png",
+    "mud-base": "farmfire-mud-base.png",
+    "mud-roof": "farmfire-mud-roof.png",
+    "scorch+mud-base": "farmfire-scorch+mud-base.png",
+    "scorch+mud-roof": "farmfire-scorch+mud-roof.png"
    }
   }
  },

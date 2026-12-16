@@ -1,7 +1,8 @@
-// The art of the Troubles, from the Cartographer's export mode (v888 or later, CARTO.info().api 2):
+// The art of the Troubles, from the Cartographer's export mode (v889 or later, CARTO.info().api 2):
 // - a building's damage states: intact, scorch, burnt, ruin, each as two layers (base: everything but the roofs;
 //   roof: only the roofs, with their soot and holes), cut to the building plus a margin, pixel-aligned with the zone
-//   picture;
+//   picture; and what each element leaves on a saved building, shaped to it (covers: wet, sand, frost, mud), alone
+//   and over a scorch;
 // - the loose stamps the aftermaths are made of: patches (wet ground, puddles, sand, frost, mud, ash) and rubble.
 // Usage: node tools/carto/troubles.cjs <path to cartografo.html>
 // Writes godot/assets/troubles/*.png and godot/assets/troubles/art.json (where each picture goes, in map squares).
@@ -36,7 +37,7 @@ const STAMPS = [
   const c = await openCarto(app);
   try {
     const info = await c.call(C => { const i = C.info(); return { api: i.api, build: i.build }; });
-    if (!(info.api >= 2) || String(info.build) < 'v888') throw new Error(`the Cartographer must be v888 or later (this one is ${info.build})`);
+    if (!(info.api >= 2) || String(info.build) < 'v889') throw new Error(`the Cartographer must be v889 or later (this one is ${info.build})`);
     const art = { build: info.build, px: 70, buildings: {}, stamps: {} };
     for (const b of BUILDINGS) {
       const doc = JSON.parse(fs.readFileSync(b.map, 'utf8'));
@@ -44,8 +45,11 @@ const STAMPS = [
       const x0 = Math.min(...xs) - 1, y0 = Math.min(...ys) - 1;
       const area = { x: x0, y: y0, w: Math.max(...b.rects.map(r => r[0] + r[2])) + 1 - x0, h: Math.max(...b.rects.map(r => r[1] + r[3])) + 1 - y0 };
       art.buildings[b.id] = { area: [area.x, area.y, area.w, area.h], states: {} };
-      for (const state of ['intact', 'scorch', 'burnt', 'ruin']) {
-        const damage = state === 'intact' ? [] : [{ rects: b.rects, state, seed: b.seed }];
+      const states = ['intact', 'scorch', 'burnt', 'ruin'];
+      for (const cover of ['wet', 'sand', 'frost', 'mud']) states.push(cover, 'scorch+' + cover);
+      for (const state of states) {
+        const st = state.includes('+') ? state.split('+') : state;
+        const damage = state === 'intact' ? [] : [{ rects: b.rects, state: st, seed: b.seed }];
         for (const layer of ['base', 'roof']) {
           const png = await c.call((C, d, o) => C.render(d, o), doc, { px: 70, bg: 'none', area, layer, damage });
           const file = `${b.id}-${state}-${layer}.png`;

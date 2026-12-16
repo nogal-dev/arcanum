@@ -8,19 +8,27 @@ extends Node2D
 
 var over: Node2D
 var fx: TroubleFX
+## What each element leaves on a building it saved, as the Cartographer's covers.
+const COVER := {"water": "wet", "steam": "wet", "sand": "sand", "frost": "frost", "earth": "mud"}
+
 var house: Array = []  # the building's state: base and roof of the state below, base and roof of the one fading in
+var groups: Array = []  # each state's base and roof fade together, so the inside never shows through the roof
 
 
 func _ready() -> void:
 	z_index = 1
-	for i in 4:
-		var s := Sprite2D.new()
-		s.centered = false
-		s.scale = Vector2.ONE * TroubleArt.SCALE
-		s.show_behind_parent = true  # under the marks drawn here
-		s.visible = false
-		add_child(s)
-		house.append(s)
+	for g in 2:
+		var cg := CanvasGroup.new()
+		cg.show_behind_parent = true  # under the marks drawn here
+		cg.visible = false
+		add_child(cg)
+		groups.append(cg)
+		for k in 2:
+			var s := Sprite2D.new()
+			s.centered = false
+			s.scale = Vector2.ONE * TroubleArt.SCALE
+			cg.add_child(s)
+			house.append(s)
 	fx = TroubleFX.new()
 	add_child(fx)
 	over = Node2D.new()
@@ -37,7 +45,8 @@ func _process(_dt: float) -> void:
 
 ## The building's damage state, from the Cartographer: the fire chars it as it grows (intact, then scorched, then
 ## burnt through), it keeps what the fire did once it is out, the scorch of a close call stays while the aftermath
-## lasts, and a lost one is ruins.
+## lasts, under what the element that saved it left on it (its cover, shaped to the building), and a lost one is
+## ruins. The saved building fades back to the zone's picture as the aftermath wears off.
 func _house() -> void:
 	var d: Dictionary = {}
 	for x in TroubleData.TROUBLES:
@@ -53,9 +62,14 @@ func _house() -> void:
 			else: show = ["burnt", "burnt", 0.0]
 		elif Troubles.ruined(d): show = ["ruin", "ruin", 0.0]
 		elif st != null and st.state == "done" and Troubles.aftermath_left(d.id) > 0:
-			var scar: float = st.get("scar", 0.0)
-			show = ["intact", "scorch", minf(1, scar * 1.6) * Troubles.aftermath_left(d.id)]
-	for s in house: s.visible = not show.is_empty()
+			var cover: String = COVER.get(st.get("el", ""), "")
+			var base := "intact" if cover == "" else cover
+			if st.get("scar", 0.0) > .35: base = "scorch" if cover == "" else "scorch+" + cover
+			# steam leaves only a damp, fading haze of it; frost melts
+			var A := Troubles.aftermath_left(d.id) * (.6 if st.get("el") == "steam" else 1.0)
+			if st.get("el") == "frost": A *= maxf(.35, 1 - (Save.d.played - st.at) / 400)
+			show = [base, base, 0.0, A]
+	for g in groups: g.visible = not show.is_empty()
 	if show.is_empty(): return
 	var at := TroubleArt.building_rect(d.id).position
 	var layers := ["base", "roof", "base", "roof"]
@@ -63,8 +77,10 @@ func _house() -> void:
 		var s: Sprite2D = house[i]
 		s.position = at
 		s.texture = TroubleArt.building(d.id, show[0 if i < 2 else 1], layers[i])
-		s.modulate.a = 1.0 if i < 2 else clampf(show[2], 0, 1)
-		if i >= 2 and show[2] <= 0: s.visible = false
+	var all: float = show[3] if show.size() > 3 else 1.0
+	groups[0].self_modulate.a = all
+	groups[1].self_modulate.a = clampf(show[2], 0, 1) * all
+	groups[1].visible = show[2] > 0
 
 
 static func hh(n: float) -> float:
@@ -133,28 +149,23 @@ func _aftermath_art(d: Dictionary, el: String, scar: float, left: float) -> void
 	var a: Array = d.area
 	var c := Vector2(a[0] + a[2] / 2.0, a[1] + a[3] / 2.0)
 	var A := left
-	if scar > .05: _stamp("patchAsh", 0, c, A * minf(.8, scar * .9))
+	# (the building and the ground against its walls are the Cartographer's covers, in _house: these lie further out)
 	match el:
 		"water":
-			_stamp("patchWet", 0, c, A * .85)
-			for i in 7: _stamp("patchWater", i, _edge(a, i, 6), A)
-			_stamp("bucketTipped", 0, Vector2(a[0] + a[2] + 22, a[1] + a[3] - 30), A, .5)
+			for i in 3: _stamp("patchWater", i, _edge(a, i, 50), A)
+			_stamp("bucketTipped", 0, Vector2(a[0] + a[2] + 40, a[1] + a[3] - 20), A, .5)
 		"sand":
-			_stamp("patchSand", 0, c, A)
-			for i in 5: _stamp("patchSand", 1 + i % 3, _edge(a, i + 2, 4), A)
-			_stamp("sandbags", 0, Vector2(a[0] + a[2] + 26, a[1] + a[3] * .3), A, 1.57)
-			_stamp("sandbag", 0, Vector2(a[0] + a[2] * .3, a[1] + a[3] + 24), A, .3)
-			_stamp("sandbag", 1, Vector2(a[0] - 22, a[1] + a[3] * .7), A, -.4)
+			_stamp("patchSand", 1, _edge(a, 2, 55), A)
+			_stamp("sandbags", 0, Vector2(a[0] + a[2] + 40, a[1] + a[3] * .3), A, 1.57)
+			_stamp("sandbag", 0, Vector2(a[0] + a[2] * .3, a[1] + a[3] + 44), A, .3)
+			_stamp("sandbag", 1, Vector2(a[0] - 40, a[1] + a[3] * .7), A, -.4)
 		"frost":
 			var melt := maxf(.35, 1 - (Save.d.played - Troubles.state(d.id).at) / 400)
-			_stamp("patchFrost", 0, c, A * melt)
-			for i in 4: _stamp("patchFrost", 1 + i % 2, _edge(a, i + 5, 6), A * melt)
+			for i in 2: _stamp("patchFrost", 1 + i, _edge(a, i + 5, 50), A * melt)
 		"earth":
-			_stamp("patchMud", 0, c, A)
-			for i in 5: _stamp("patchMud", 1 + i % 3, _edge(a, i + 9, 6), A)
+			for i in 3: _stamp("patchMud", 1 + i, _edge(a, i + 9, 55), A)
 		"steam":
-			_stamp("patchWet", 0, c, A * .5)
-			for i in 3: _stamp("patchWater", i + 1, _edge(a, i + 4, 6), A * .8)
+			_stamp("patchWater", 1, _edge(a, 4, 50), A * .7)
 	if scar > .7:
 		# a very close call: some of the roof came down
 		_stamp("charredBeam", 0, _edge(a, 21, 70), A, .4)
