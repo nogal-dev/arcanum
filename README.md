@@ -15,6 +15,8 @@ npm run build
 
 This type-checks the code (`npm run check` does only that) and writes the page to `dist/index.html`, with the zone pictures beside it in `dist/maps/`. Open `dist/index.html` in a browser to play (keep the `maps` folder next to it).
 
+For checks with Playwright, `node tools/test/build-test.mjs` builds `test/test.html` with the game's state exposed as `window.__t`, and `tools/test/example.cjs` shows how to drive it. `CLAUDE.md` explains the project, the way of working and the tools for an AI assistant (or a new contributor).
+
 ## What is in the game (v0.28)
 
 - **Every base element stands on its own:** fire burns: each fire hit adds a stack of burning (3 at first, up to 6 with mastery and 9 with Stoke), and each stack burns for a set amount that does not depend on the hit; earth hits 30% harder and staggers (a short stun); water builds layers of soak, so every third water hit on the same enemy crashes for 60% more and splashes; wind spells recover and fly 15% faster, crit 15% more often and push enemies away. Their statuses still feed combos on top. Magic moves at its element's speed: wind fastest, then fire, water, and earth slowest; derived elements sit between their parents, except lightning, the fastest of all. Enemy elements follow the same rules on you, a little softer: fire burns you, earth hits you 15% harder and staggers you, water soaks you and crashes at 3 layers for 25% more, wind pushes you.
@@ -71,6 +73,8 @@ This type-checks the code (`npm run check` does only that) and writes the page t
 - `src/state.ts` also holds the save slots and the options.
 - `src/solids.ts`: collisions (what blocks walking, what blocks magic, lava).
 - `src/data/names.ts`: the name generator, taken from the Dungeon Cartographer.
+- `src/troubles.ts`, `src/data/troubles.ts`: troubles (situations solved with magic), deeds, aftermaths and what people remember.
+- `src/data/races.ts`: races and their traits.
 - `src/render.ts`, `src/ui.ts`: drawing the world and HUD; the main menu, pause, options, spellbook, character, journal and dialogue screens.
 - `src/data/icons.ts`: element and form icons.
 - `src/assets/`: images. Small ones (panel border, runes, cursor, menu icons, mouse prompts), referenced as `asset:name.png`, are inlined by the build with the fonts from `@fontsource`. Zone pictures, referenced as `map:name.webp`, are large, so the build copies them to `dist/maps/` and the game loads them from there (only the last three used stay in memory).

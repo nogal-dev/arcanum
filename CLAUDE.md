@@ -1,0 +1,204 @@
+# Arcanum: notes for Claude
+
+Read this first. It explains what Arcanum is, where it is going, how the owner likes to work, how the code fits together, and how maps and sprites come from the Dungeon Cartographer. `README.md` describes every feature in the game as it stands; this file is the context around it.
+
+## Working with the owner
+
+The owner is **nogal-dev** (GitHub). They are Spanish and write to you in English, often by voice, so messages can be long and loosely punctuated: read for intent. All game text and code comments are in English.
+
+Standing rules, from them:
+
+- **Plan first.** Before working on something in Arcanum, explain what you understood and your plan, then wait for their okay. Small, explicitly requested fixes ("fix that first") can go straight ahead, but design work, new systems and anything ambiguous get a plan first. When they answer "yes" or "go for it", that is the okay.
+- **Give your own opinion.** They want a collaborator, not an executor: say what is good, suggest improvements, push back when something seems a bad idea, and propose alternatives. When you propose designs, give options with a recommendation and say why.
+- **Centre text by its ink.** In circles, frames and badges, centre a glyph by its visible ink, not its character box (`inkText` in `src/render.ts`, `inkOffset` in `src/ui.ts`).
+- **Show, don't tell.** For visual work they like to see prototypes and screenshots before choosing (rune designs, covers and layouts were all picked from side-by-side sheets).
+- **Commit and push** to `main` on `nogal-dev/arcanum` after each version, with a message starting with the version (`v0.47: ...`).
+- **Keep `README.md` current** with every feature change (it is the full feature description). The design doc (below) also has a versions table and a status line ("The game is at v0.47.").
+- **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
+- They don't mind the game or the file growing; scope is allowed to grow.
+
+Where things live outside the repo:
+
+- **Design doc:** a shared Claude doc (claude.ai artifact `EtRNE5BKWTgrRMd4HaXpNb`). It records the design reasoning per system and a versions table. You may not be able to open it from Claude Code; this file and the README carry what you need.
+- **Playable build:** published as a claude.ai artifact (`N3UBqssRwVZhpQwvPjnUR1`) by the other Claude session. From Claude Code, build and open `dist/index.html` instead (see Building).
+- **The Dungeon Cartographer:** the owner's own app (below), a single HTML file on their machine (`cartografo.html`). Ask for its path when you need it.
+
+## What Arcanum is
+
+A single-player ARPG about a **wandering mage who sets out to master every element and every form of magic**. It was born from a love of elemental magic in games and anime. It is **not** modelled on Path of Exile: never propose something because "PoE does it".
+
+Core principles (from the owner):
+
+- **No equipment, no main story.** Power comes only from magic. The world has quests, creatures, dungeons and people, and a late game where you have everything and can combine it freely.
+- **Incremental in spirit, not in genre.** By the end you have it all; it should be long but not 200 hours. Nothing plays itself (no idle); there is an away bonus that still needs you to play.
+- **Mastery is the core progression.** Every element and every form has its own mastery, earned by using it, by hitting with it, and by facing it (being hit by enemy magic teaches too; strong enemies teach more because they use more kinds of magic). Basic spells are never abandoned for advanced ones.
+- **Experience and levels are separate from mastery.** Levels come from creatures and quests and feed a character tree (health, mana, movement, defence) with free respec at any time. Trees should have few, meaningful nodes: big steps like +20 health, never pages of +1.
+- **Every base element must be attractive on its own** as a first choice, not dependent on combos.
+- **Elements have roles**, without being exclusive: fire bursts, lightning chains, steel hits single targets hard, earth controls by impact, sand holds, frost slows to freezing, plant snares, water groups enemies, wind moves them, steam lingers. Control elements hit softer; damage elements control nothing. Going pure works, mixing is stronger.
+- **Elements are tools, not only weapons.** Deep combat and deep world-building: situations in the world are solved with magic (Troubles), the world shows how you solved them, and people remember.
+- Steel's main inspiration is **Full Metal Alchemist** (transmutation, alchemy circles).
+
+### Where it is going (ideas, not all agreed in detail)
+
+- **More forms with element signatures.** Next is the nova (see Element signatures below). Then the rest, one form at a time, each designed per element and proposed to the owner first.
+- **Mastery milestones that amplify signatures** (fire's burn spreading to the splash, sand's cloud becoming a prison, water's whirl a vortex).
+- **Karma:** helping people earns good karma and rewards; making troubles worse on purpose earns bad karma, which could open dark wizard guilds and a path to becoming the world's nemesis. At some point of bad karma the "wrong" elements become the most rewarding. Groundwork is in (razed troubles are recorded and counted). It needs real consequences (villagers reacting, guards) to be more than two reward tables.
+- **More Troubles:** cart stuck in mud, drought-struck field, fog on the road, frozen well, rockslide. Random recurring ones out in the zones, scripted ones that teach the idea near the village.
+- **Rest of the second ring of areas** (steel, steam, sand, lightning, plant), each between the roads of its two parents.
+- Maybe: waystones, creatures from the Cartographer's races, loot (the owner said no gear at first but is open to exploring rewards later), a camera distance option, shield fusions, dungeon maps from the Cartographer.
+- The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
+
+## The game today (v0.47)
+
+Read `README.md` for the full list. In short:
+
+- **Start:** choose a name (rolled from the Cartographer's name generator for your race), a race and one of four base elements (fire, earth, water, wind). You begin with that element and the ball.
+- **Magic:** 4 base elements and 6 derived ones, each between its two parents: steel (fire, earth), plant (earth, water), frost (water, wind), lightning (wind, fire), steam (fire, water), sand (earth, wind). Forms: ball (start), lance, nova, channel and shield (base), plus chain, orbit, beam, aura, wave, trap (derived, each between two parents). Derived magic must be seen first, then practised through its parents.
+- **Mastery levels** give choices at milestones (two-option milestones, with merged versions); deep mastery goes past base mastery (elements 20, then to 30). Arcane insight is a level for every 5 total mastery. Infusion adds a second element to a spell slot. Combos fire when one base element hits an enemy carrying another's status.
+- **Four spell slots**, each element plus form.
+- **Character:** levels, a 25-node tree (five branches of five), races (Human, Elf, Dwarf, Halfling, Orc; permanent, each with one trait that works with all magic; numbers in `src/data/races.ts`).
+- **World:** Hollowmere (the safe village, drawn from a Cartographer village) with four starter roads, one per base element, levels 1 to 5, dangers near each dungeon. Then Greystone Quarry, Cinder Road, Saltmarsh, Stormcrag, and Rimewater (the first second-ring area, frost, with ice you slide on). Four dungeons (Ember Forge, Drowned Archive, Sky Spire, Stoneheart Deep), each with three floors and a boss that gives a seal. Every seal raises the world level (+3 creature levels everywhere, conquered areas included).
+- **Solid world:** tall objects block walking and magic, low ones only walking; lava burns everyone; ice slides.
+- **Interface:** the grimoire is every menu. Esc shows it closed (cover with your magic circle), J/T/C open it at Journal, Spells or Self. It grows out of the mage, the world stays behind it with no interface or text.
+- **Troubles, deeds, aftermaths:** Pell's farmhouse catches fire; every element reacts differently; the fit (perfect, good, works) sets the reward, shown line by line; the first ending is written into the grimoire as a deed with two pictures from the game; the house keeps the mark of how you saved it for a while; Pell remembers.
+- **Casting** works everywhere, but only teaches mastery out in the world (not in the village), except through Troubles.
+
+## Building and running
+
+Requires Node.js 18 or newer.
+
+```
+npm install
+npm run build        # type-check (tsc) + bundle to dist/index.html, zone pictures to dist/maps/
+npm run check        # type-check only
+```
+
+Open `dist/index.html` in a browser, keeping `maps/` beside it. Opened from `file://`, everything plays, but the deed pictures can't be taken (the browser taints the canvas when it draws map pictures from files); served over http they work.
+
+### Testing with Playwright
+
+There is no unit test suite; every change is checked by driving the real game in Chromium. Install Playwright once (`npm i -D playwright && npx playwright install chromium`), then:
+
+```
+node tools/test/build-test.mjs      # test/test.html with window.__t (W, S, castSlot, makeEnemy, gain...) exposed
+node tools/test/example.cjs         # loads a save, casts a spell at a test group, prints results, screenshot in test/
+```
+
+How checks are usually written:
+
+- Write a save straight into `localStorage` (`arcanum-slot1`), reload, click `[data-continue]`.
+- Use `window.__t` to set up the situation: spawn creatures with `makeEnemy`, teleport `W.P`, reset `W.cds`, call `castSlot`.
+- Read back state, take screenshots and look at them.
+- Serve the page through `page.route` on a fake origin (as `example.cjs` does), not `file://`.
+- Always collect `pageerror` events and report them.
+
+`test/` is git-ignored.
+
+## Code layout
+
+Plain TypeScript, no framework, bundled by esbuild into one page (`build.mjs`). The world is a `<canvas>`; menus are HTML overlays.
+
+| File | What it holds |
+|---|---|
+| `src/main.ts` | Boot, the frame loop, keys and mouse, HUD clicks. |
+| `src/state.ts` | The save (`S`), save slots, options, mastery levels and unlocks, choices, character stats (`charStat`, `maxHp`, `maxMana`), race effects (`raceFx`), world level (`zoneLevels`), toasts. |
+| `src/world.ts` | Everything that lives only while the game runs (`W`): player, creatures `W.E`, projectiles `W.PR`, ground zones `W.ZN`, effects, the active trouble, the HUD's clickable areas. |
+| `src/game.ts` | Frame update: movement, dash, ice sliding, lava, exits, entering zones (`enterZone`). |
+| `src/spells.ts` | Casting: every form (`CAST`), held forms, projectiles and their impacts, traps, waves, ground zones (`spawnZone`, `updateZones`), element signatures for ball and lance. |
+| `src/combat.ts` | Damage (`hitEnemy`, `deal`, `hitPlayer`), statuses (`applyStatus`, `tickStatus`, `speedFactor`), combos, dodges and blocks. |
+| `src/enemies.ts` | Spawning packs (`populate`, `makeEnemy`), creature behaviour and steering, telegraphed attacks. |
+| `src/troubles.ts` | Troubles: starting them, reactions, speech, solving and losing, deeds, aftermath timing, what people say later. |
+| `src/quests.ts` | Quests and dialogue (`talk`), including trouble memories. |
+| `src/render.ts` | Drawing the world, people sprites (`PERSON_SRC`, `mageSprite`), troubles, aftermaths, zones, the HUD, reward cards, speech bubbles. |
+| `src/ui.ts` | All HTML menus: title, slots, new game (name, race, element), options, dialogue, and the grimoire (cover with `runeCircle`; sections Spells, Self, Journal; deeds). |
+| `src/solids.ts` | Collisions: a grid index of rects and circles per zone (`pushOut`, `blocksMagic`, `inLava`, `onIce`). |
+| `src/types.ts` | Shared types (`Save`, `Ent`, `Enemy`, `Proj`, `Zone`, `Deed`...). |
+| `src/data/magic.ts` | Elements, forms, milestones, level-choice pools, combos, base numbers (`FORM_BASE`), element signatures (`BALL_SIG`, `LANCE_SIG`). |
+| `src/data/world.ts` | Creatures, zones (`composedZone`), dungeons, quests, character tree, villagers. |
+| `src/data/troubles.ts` | Trouble kinds (reactions per element, fits, lines, what each element did) and places (who, where, memories), rewards. |
+| `src/data/races.ts`, `names.ts`, `icons.ts` | Races and their numbers; the name generator (ported from the Cartographer); element and form icons. |
+| `src/data/maps/*.ts` | Generated from Cartographer maps by `convert.py` (size, solids, names, layout). Don't edit by hand. |
+| `src/index.html` | The page and all CSS. |
+| `src/assets/` | Images. `asset:name.png` strings are inlined by the build (name must match `[\w-]+`); `map:name.webp` zone pictures are copied to `dist/maps/` and loaded separately. |
+
+Conventions:
+
+- **Data-driven:** numbers and content go in `src/data/` tables, so tuning is one place. Comments explain why, in plain English.
+- **Saves:** add new save fields as optional, with defaults filled in `loadSlot` (`state.ts`), so old saves keep working. Bump a zone's `ver` when its map changes (old saves then start at its entry).
+- **Bosses:** pulls, pushes, holds, freezes, stuns and roots are always much weaker on bosses (`tier === 'boss'`).
+- **Troubles** use a stand-in creature in `W.E` (`trouble` field) so every spell form reaches them; `hitEnemy` hands those hits to `troubleHit`. Anything that loops over `W.E` for creature behaviour must skip `e.trouble`.
+- **No SVG images on the canvas.** They would taint it and break the deed pictures; use PNG (the mouse prompts were converted for this reason).
+- **World text** uses `wtext` (outlined), HUD text `inkText`. While the book is open `W.quiet` hides all world text and the HUD.
+
+## Element signatures (the current design thread)
+
+Each element has a role, and **each element-and-form pair gets its own behaviour designed by hand around that role**. The theme stays and the shape changes per form; never copy one effect onto every form. The **ball is the simplest** expression of each element, and the more interesting effects come with later forms. Each new form should be one step richer.
+
+- **Balls** (`BALL_SIG`): fire explodes in a circle (only the target burns); water splashes in a cone behind its target; lightning jumps to a second enemy; steel is a heavy slug that pierces one; earth knocks back with a short stun; wind blasts away; sand leaves a dust puff that slows a little; frost chills hard; plant roots the target; steam leaves a short puff.
+- **Lances** (`LANCE_SIG`, an instant line that pierces everything): fire leaves burning ground; water is a jet that bunches enemies at the tip; earth's spikes burst up a moment later and stun; wind drags enemies toward you; lightning forks at the tip; steel is transmutation (alchemy circle, blades from the ground, harder per enemy in the line); frost pins the first enemy; plant leaves vines that root whoever crosses; sand scours at double strength; steam leaves a wall of steam.
+- **Planned map for later forms** (not promised): water nova = whirlpool that drags enemies together; sand nova = sand prison; plant trap = seed that bursts into roots; frost wave or nova = freezing ice field; steam nova or channel = lingering cloud; steel wave or a steel milestone = a transmuted fence enemies can't cross. The whirlpool, cloud, ice, seed and steam zones already exist in `spells.ts` (`ZONE_SIZE`, `updateZones`), unused by the ball.
+- The owner's example combo, which should need several forms: water nova groups them, sand nova holds them, a fire ball or meteor lands in the middle.
+- **Process:** propose a table of all ten behaviours for a form, mark favourites and doubts, let the owner change them, then build, test each element on a test group, and ship.
+
+## Maps and sprites from the Dungeon Cartographer
+
+The Dungeon Cartographer (*Cartógrafo de Mazmorras*) is the owner's own D&D map editor and game table: a single, very large HTML file with map generators (villages, roads, dungeons), floors, paths, objects, people and races. They tweak its generators and models themselves. Arcanum uses it as the art source: zone pictures, collisions and people all come from it. The tools in `tools/carto/` drive the app headlessly with Playwright. They take the path to `cartografo.html` as an argument.
+
+Pipeline for a zone:
+
+1. **Make the map file** `maps/<name>.carto.json`:
+   - **Compose** a large outdoor area: `python3 tools/carto/compose.py <recipe> [seed]`. Recipes live in `RECIPES` in the script:
+     - zones of other floors (value noise), keeping 2 or 3 floors per large map;
+     - one road with branches (`br`, widths `bw`) so paths join without seams, the way the app's village generator does it;
+     - rivers (water, lava, chasm, frozen) with bridges where the road crosses;
+     - pools, painted blobs, walls;
+     - clearings for creature packs and a boss arena;
+     - rock formations and scatter on the quarter-square grid, turned and sized;
+     - a gentle-to-dangerous gradient away from the village.
+
+     It also writes `maps/<name>.layout.json` (exits by name, clearings, boss), and runs a reachability check.
+   - **Generate** a small one with the app's own generator: `node tools/carto/generate.cjs <cartografo.html> "<card text>" "<description>" maps/<name>.carto.json`.
+   - **Re-theme** one: `python3 tools/carto/remix.py <in> <out> cinder`.
+   - Or the owner exports a map from the app. Hollowmere is a generated village, with roads added by hand in its JSON.
+2. **Render** it with the app itself: `node tools/carto/render.cjs <cartografo.html> maps/<name>.carto.json <out.png>`. Labels, exit markers and NPC tokens are stripped (`KEEP_NPC=1` keeps people). The app sometimes times out at its start screen ("I'm the GM"); retry.
+3. **Convert:** `python3 tools/carto/convert.py maps/<name>.carto.json <out.png> <name> 48 64` writes `src/assets/<name>.webp` and `src/data/maps/<name>.ts`. Solids are rects and circles with a kind; the kinds are shared in `tools/carto/shapes.py`:
+   - TALL (blocks walking and magic)
+   - LOW (blocks walking)
+   - LAVA
+   - ICE
+
+   `shapes.py` also says which floors and objects count as what.
+4. **Use it** in `src/data/world.ts` with `composedZone(id, name, map, ground, lvl, packs, boss, ways, entry)`; exits and arrival points come from the layout (`edge()`, `arrive()`).
+
+**People** (villagers, the player's mage in every race and robe colour): `python3 tools/carto/people.py <cartografo.html>` writes `src/assets/person-*.png`.
+
+- The app's internals can't be reached from an injected script, so the script makes **patched copies** of the HTML instead: the Mago without hat or beard, and a copy whose empty-map colour is white.
+- It renders each person on both, and takes transparency from the difference.
+- Sprites are 140×140 px, with the body centre at (71, 72).
+- The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
+
+Building dungeon floors from the Cartographer is still to do.
+
+## Open issues to keep in mind
+
+- Stormcrag may be hard at its entrance; lava may hit too hard; Rimewater's levels rise from the Stormcrag side to the Saltmarsh side.
+- Enemies don't look for a line of sight before casting.
+- Hollowmere still uses its older all-tall collisions.
+- At 1280×720 a couple of character-tree cards clip a line.
+- The water ball's whirlpool strength and the zones in general have had no real playtesting yet; the owner should play ball and lance before more forms pile on.
+
+## Version history (short)
+
+- v0.2–v0.10: mastery progression, character tree, Hollowmere, dungeons and seals, derived magic, held forms, two-option milestones, infusion.
+- v0.11–v0.29: menus and saves, base elements standing alone, element rules for enemies, burning stacks, the ARPG HUD, weaker start, running, dash, perfect dodges, the shield.
+- v0.30–v0.33: the map pipeline. Hollowmere and the outdoor zones from the Cartographer; large composed zones.
+- v0.34–v0.36: joined paths and formations; the three collision kinds and lava; the four starter roads and the world level; Rimewater and ice.
+- v0.37–v0.38: notifications; quests turned in to their giver; Cartographer people; robe colour; element-tinted gem.
+- v0.39–v0.42.2: the grimoire as the whole interface:
+  - the cover's magic circle
+  - the open book with Journal, Spells and Self
+  - names and the Profile page
+  - rune circles for elements and forms, with mastery shown as orbiting points that light up in gold
+- v0.43: races, map preloading, HUD fixes.
+- v0.44–v0.45.1: Troubles; the reward card; deeds in the grimoire; aftermaths; memories.
+- v0.46–v0.47: element roles and signatures for the ball and the lance.
