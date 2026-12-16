@@ -36,6 +36,18 @@ func run(runner) -> void:
 	await t.step(30)
 	t.check(Run.book_turn < 0, "the page has turned")
 	await t.shot("book-4-lance.png")
+	# the pages are in the order of your spell bar: 2 → 3 is one page forward, 3 → 1 two pages back
+	Run.cds[2] = 0
+	Spells.cast_slot(2, Run.P.position.x, Run.P.position.y - 200)
+	t.check(Run.book_dir == 1 and Run.book_pages == 1, "from spell 2 to spell 3: a page forward")
+	await t.step(40)
+	Run.cds[0] = 0
+	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
+	t.check(Run.book_dir == -1 and Run.book_pages == 2, "from spell 3 to spell 1: two pages back")
+	await t.step(5)
+	await t.shot("book-4b-back.png")
+	await t.step(40)
+	t.check(Run.book_turn < 0 and Run.book_pages == 0, "both pages turned")
 	Run.chan[3].on = true
 	await t.step(6)
 	await t.shot("book-5-held.png")

@@ -74,15 +74,24 @@ var retort := false
 var sanct := 0.0
 ## The element of the last spell you cast: the page of your grimoire and your casting hand light with it.
 var gem_el = null
-## Your grimoire: the form it is open at, how lit its page is (1 on a cast, fading), a page turning (0..1, or -1).
+## Your grimoire: the form it is open at and its slot (its pages are in the order of your spell bar), how lit its page
+## is (1 on a cast, fading), a page turning (0..1, or -1), how many more pages to turn and which way (1 forward).
 var book_form = null
+var book_slot := -1
 var book_lit := 0.0
 var book_turn := -1.0
+var book_pages := 0
+var book_dir := 1
 
 
-## A spell cast (or held): the book turns to its page if it was open at another, and lights up.
-func cast_on_book(form: String) -> void:
-	if book_form != null and book_form != form: book_turn = 0.0
+## A spell cast (or held) from slot i: the book turns forward or back to its page, one page per slot between
+## (from spell 1 to spell 3, two pages forward; from 4 to 1, three back), and lights up.
+func cast_on_book(form: String, i: int) -> void:
+	if book_slot >= 0 and book_slot != i:
+		book_dir = 1 if i > book_slot else -1
+		book_pages = absi(i - book_slot)
+		book_turn = 0.0
+	book_slot = i
 	book_form = form
 	book_lit = 1.0
 

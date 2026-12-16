@@ -66,7 +66,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var form: String = slot.form
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
 	Run.gem_el = el
-	Run.cast_on_book(form)
+	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
 	# A cast-level milestone runs if it is the spell's own element, or one its infusion carries.
 	var em := func(x: String, n: String) -> bool: return carried(el, mods, x, n)
@@ -496,7 +496,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		ch.on = false
 		return
 	Run.gem_el = el
-	Run.cast_on_book(form)
+	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
 	var drain: float = MagicData.FORM_BASE[form].mana * maxf(.2, 1 + mods.mana) * (.7 if M("channel", "Efficient") else 1.0) * dt
 	if P.mana < drain:

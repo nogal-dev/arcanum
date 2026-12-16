@@ -7,7 +7,8 @@ class_name HeldBook
 
 
 ## Draw the book centred at c. open: 0 closed .. 1 open; turn: a page turning (0..1, or <0 for none);
-## growth: 0 notebook .. 1 tome; ribbons: element colours; glow: how lit the page is.
+## growth: 0 notebook .. 1 tome; ribbons: element colours; glow: how lit the page is. A turn below 0 (but not -1)
+## turns a page back: -0.01 .. -1 from the left page over to the right.
 static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String, col: Color, glow: float,
 		growth: float, ribbons: Array = [], turn := -1.0, flutter := 0.0) -> void:
 	var w := (18.0 + 8 * growth) * s  # one page
@@ -59,9 +60,11 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 	var lit := on_paper(col)
 	FormGlyph.draw(ci, form, gc, w * .36, Color(ink.lerp(lit, glow), .8 + .2 * glow), maxf(1, 1.2 * s))
 	# a page turning over (changing spells), or pages fluttering (holding a spell)
-	if turn >= 0:
-		var fx := cos(turn * PI)  # 1 right .. -1 left
-		var tp := PackedVector2Array([c + Vector2(0, -h / 2), c + Vector2(w * fx, -h / 2 - 3 * s * sin(turn * PI)), c + Vector2(w * fx, h / 2 - 3 * s * sin(turn * PI)), c + Vector2(0, h / 2)])
+	if turn > -1:
+		var back := turn < 0
+		var tt := absf(turn)
+		var fx := cos(tt * PI) * (-1 if back else 1)  # forward: right .. left; back: left .. right
+		var tp := PackedVector2Array([c + Vector2(0, -h / 2), c + Vector2(w * fx, -h / 2 - 3 * s * sin(tt * PI)), c + Vector2(w * fx, h / 2 - 3 * s * sin(tt * PI)), c + Vector2(0, h / 2)])
 		ci.draw_colored_polygon(tp, paper.darkened(.05 + .15 * absf(fx)))
 	if flutter > 0:
 		for i in 3:

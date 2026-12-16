@@ -148,9 +148,12 @@ func _process(dt: float) -> void:
 	for c in Run.chan: held = held or c.on
 	if held: Run.book_lit = 1.0
 	else: Run.book_lit = maxf(0, Run.book_lit - dt / .9)
+	# pages turn one after another, quicker the more there are to turn
 	if Run.book_turn >= 0:
-		Run.book_turn += dt / .28
-		if Run.book_turn > 1: Run.book_turn = -1.0
+		Run.book_turn += dt / (.28 if Run.book_pages <= 1 else .17)
+		if Run.book_turn > 1:
+			Run.book_pages -= 1
+			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
 	_sprite.rotation = (aim - position).angle() + PI / 2
 	modulate.a = .5 if iframes > 0 else 1.0
@@ -195,5 +198,5 @@ func _draw_book() -> void:
 	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
 	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
 	HeldBook.on_mage(_book, Vector2(0, -2), SIZE.get(race, 1.0), side, 0.0 if running else 1.0, str(form if form != null else "ball"), col,
-			Run.book_lit, HeldBook.growth(), HeldBook.ribbons(), Run.book_turn, _t if held else 0.0, Run.book_lit,
+			Run.book_lit, HeldBook.growth(), HeldBook.ribbons(), (Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0, Run.book_lit,
 			robe, Color(SKIN.get(race, "#e8b88a")), sin(_t * 2.2) * 1.2)
