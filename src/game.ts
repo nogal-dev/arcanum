@@ -114,7 +114,8 @@ export function update(dt: number): void {
   const unbroken = W.chan.some((c, i) => c.on && S.slots[i].form === 'channel') && M('channel', 'Unbroken') ? 1.3 : 1;
   for (let i = 0; i < 4; i++) W.cds[i] = Math.max(0, W.cds[i] - dt * unbroken);
   if (W.running || W.shield.t > 0) for (let i = 0; i < 4; i++) release(i);
-  else if (!z.safe) {
+  else {
+    // you can cast anywhere, the village included (it only teaches out in the world)
     const [ax, ay] = aim();
     const pressed = [W.mouse.l || !!k['1'], W.mouse.r || !!k['2'], !!k['3'], !!k['4']];
     pressed.forEach((down, i) => {

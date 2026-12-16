@@ -45,7 +45,8 @@ export function castSlot(i: number, tx: number, ty: number): void {
   if (el === 'lightning' || mods.inf === 'lightning') W.counters.lightningCasts++;
   if (!free) P.mana -= cost;
   W.cds[i] = free ? 0 : cooldownOf(el, form);
-  gain(el, 1); gain(form, 1);
+  // Casting teaches, but not in the safe village (no free practice there; troubles still teach as usual).
+  if (!ZONES[S.zone].safe) { gain(el, 1); gain(form, 1); }
   if (landmark('converge') && ++W.counters.convergeCasts % 6 === 0) W.converge = .6;
 
   if ((el === 'sand' || mods.inf === 'sand') && ++W.counters.sandCasts % 8 === 0) {
@@ -207,7 +208,7 @@ export function holdSlot(i: number, dt: number, tx: number, ty: number): void {
   P.mana -= drain;
   if (!ch.on) { ch.on = true; ch.held = 0; ch.t = 0; }
   ch.held += dt; ch.t -= dt;
-  gain(el, .8 * dt); gain(form, .8 * dt);
+  if (!ZONES[S.zone].safe) { gain(el, .8 * dt); gain(form, .8 * dt); }
   const base = FORM_BASE[form].dmg, c = ELEMENTS[el].c, a = Math.atan2(ty - P.y, tx - P.x), ca = Math.cos(a), sa = Math.sin(a);
   if (form === 'channel') {
     const range = 220 * (1 + mods.range) * (M('channel', 'Steady') ? 1.2 : 1);
