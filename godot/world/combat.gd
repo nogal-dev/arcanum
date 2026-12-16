@@ -514,7 +514,18 @@ static func enemy_died(e: Enemy) -> void:
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)
 	Rules.gain_char_xp(roundi(e.def.xp * (1 + e.lvl * .35) * scale * (2.5 if e.tier == "elite" else 1.0)))
 	Run.ring(e.x, e.y, e.r + 8, e.def.c, .3)
-	# (quest kills, bosses and seals come with v0.52 and v0.53)
+	# (quest kills come with the quests, v0.52)
+	if e.tier == "boss": Run.boss_down[e.def.id] = true
+	for id in WorldData.SEALS:
+		var seal: Dictionary = WorldData.SEALS[id]
+		if seal.boss != e.def.id: continue
+		if not Save.d.seals.has(id):
+			Save.d.seals.append(id)
+			Rules.gain(seal.el, 150)
+			Run.toast(TranslationServer.translate("{name} earned: {desc}").format({"name": TranslationServer.translate(seal.name), "desc": TranslationServer.translate(seal.desc)}), Color("#ffd76a"))
+			Run.toast(TranslationServer.translate("A surge of {el} understanding.").format({"el": TranslationServer.translate(MagicData.ELEMENTS[seal.el].name).to_lower()}), C(seal.el))
+		else: Rules.gain(seal.el, 35)
+		Save.save()
 	var near := func(r: float) -> Array: return Run.enemies_near(e.x, e.y, r).filter(func(o): return o != e)
 	var ref := maxf(10, e.max * .08)
 	if e.st.fire > 0 and M("fire", "Combustion"): explode(e)

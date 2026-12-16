@@ -1,8 +1,7 @@
 class_name Enemy
 extends Body
 ## A creature (Enemy in the browser's types.ts; makeEnemy and the movement part of updateEnemies in enemies.ts).
-## In v0.50 creatures only stand and take hits (test dummies): knockback, ice, lava, statuses and death work;
-## their behaviour and magic come in v0.51.
+## Its mind and magic are in Creatures (creatures.gd); this is the body: movement, drawing.
 
 var def: Dictionary
 var lvl := 1
@@ -21,8 +20,6 @@ var trouble := ""
 ## Elites and bosses: resistance built up to each kind of control.
 var cc_res := {}
 var resist_txt := -9.0
-## Test dummies stand still (until creature behaviour is ported).
-var dummy := true
 
 
 ## A creature of this type and level (makeEnemy).
@@ -60,12 +57,18 @@ func _ready() -> void:
 	add_to_group("enemies")
 
 
-## One frame of a creature (the movement part of updateEnemies): statuses, knockback, ice, solids, lava.
-func step(dt: float, zone: Zone) -> void:
-	if trouble != "": return
-	Combat.tick_status(self, dt, true)
+## A creature that stands still and never attacks (the test panel's dummies, and parity scenarios).
+func make_dummy() -> Enemy:
+	sp = 0
+	def = def.duplicate(true)
+	for a in def.attacks: a.range = -100
+	return self
+
+
+## The moving part of updateEnemies: walking, knockback, ice, solids, the zone's edge, lava.
+func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
-	velocity = Vector2(kx, ky)
+	velocity = walk + Vector2(kx, ky)
 	move_and_slide()
 	# On ice, a push carries a creature far: blow them across the lake.
 	var d2 := exp(-1.3 * dt) if zone.on_ice(position) else decay
@@ -73,6 +76,11 @@ func step(dt: float, zone: Zone) -> void:
 	ky *= d2
 	position = position.clamp(Vector2(r, r), zone.size - Vector2(r, r))
 	Combat.lava_burn(self, dt, zone)
+
+
+## Its name as shown, in the player's language.
+func shown_name() -> String:
+	return tr("{name} (elite)").format({"name": tr(def.name)}) if tier == "elite" else tr(def.name)
 
 
 func _process(_dt: float) -> void: queue_redraw()
@@ -98,4 +106,4 @@ func _draw() -> void:
 		for k in soak: draw_circle(Vector2(r - 4 - k * 8, -r - 15), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
 	draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
 	draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
-	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [tr(ename), lvl], Vector2(0, -r - 14), Color.WHITE)
+	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)

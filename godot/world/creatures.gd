@@ -1,0 +1,185 @@
+class_name Creatures
+## Creatures in a zone (enemies.ts in the browser): packs, behaviour, their magic, and telegraphed attacks.
+## Every attack warns before it lands, so it can be dodged. Line by line with enemies.ts, so parity can compare.
+
+static func M(id: String, n: String) -> bool: return Rules.mile(id, n)
+static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c)
+
+
+## Fill the zone with its packs and boss (populate). Positions are fixed per zone (seeded), as in the browser.
+static func populate(world: GameWorld, zone_id: String) -> void:
+	var z: Dictionary = WorldData.ZONES[zone_id]
+	var lv := Rules.zone_levels(zone_id)
+	var lo: int = lv[0]
+	var hi: int = lv[1]
+	var seed := [1]
+	var rnd := func() -> float:
+		seed[0] = (seed[0] * 9301 + 49297) % 233280
+		return seed[0] / 233280.0
+	var spawns: Array = z.get("spawns", [])
+	for i in spawns.size():
+		var sp: Dictionary = spawns[i]
+		for k in int(sp.n):
+			var a: float = rnd.call() * PI * 2
+			var r: float = 20 + rnd.call() * 70
+			var lvl: int = lo + floori((hi - lo) * (float(i) / maxi(1, spawns.size() - 1)) + rnd.call() * 1.5)
+			var elite := k == 0 and i % 3 == 2
+			var types: Array = sp.types
+			world.add_creature(Enemy.make(types[k % types.size()], Vector2(sp.x + cos(a) * r, sp.y + sin(a) * r), mini(hi, lvl), "elite" if elite else "normal"))
+	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
+	var boss = z.get("boss")
+	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)):
+		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
+
+
+## One attack of a creature, toward you (attack).
+static func attack(e: Enemy, a: Dictionary) -> void:
+	var P := Run.P
+	var dmg: float = e.dmg * (.75 if e.st.steam > 0 else 1.0)
+	if e.st.steam > 0 and M("steam", "Blind") and Run.rand() < 1.0 / 3:
+		Run.txt(e.x, e.y - e.r - 10, "Fizzle", C("steam"))
+		return
+	var ang := atan2(P.y - e.y, P.x - e.x)
+	var ca := cos(ang)
+	var sa := sin(ang)
+	var range_: float = a.range
+	match a.form:
+		"ball":
+			# Enemy magic follows the same element speeds as yours.
+			var sp: float = (330.0 if e.def.id == "hawk" or e.def.id == "wisp" else 260.0) * (1 + MagicData.EL_SPEED[a.el])
+			Run.PR.append(Spells.proj({"team": "enemy", "x": e.x, "y": e.y, "vx": ca * sp, "vy": sa * sp, "life": (range_ + 80) / sp, "el": a.el,
+				"form": "ball", "dmg": dmg, "r": 7.0, "child": true}))
+		"lance":
+			var len := range_ + 40
+			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})
+		"nova":
+			Run.TE.append({"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": range_, "w": 0.0, "t": .8, "total": .8, "el": a.el, "form": "nova", "dmg": dmg * 1.3})
+		"chain":
+			if e.tier == "boss":
+				# The Gale Sovereign: a bolt that ricochets off the walls, while it lunges across the room itself.
+				Run.PR.append(Spells.proj({"team": "enemy", "x": e.x, "y": e.y, "vx": ca * 380, "vy": sa * 380, "life": 4.0, "el": a.el, "form": "chain",
+					"dmg": dmg * 1.2, "r": 10.0, "child": true, "wall": 4}))
+				e.kx += ca * 700
+				e.ky += sa * 700
+			else:
+				Run.TE.append({"kind": "chain", "x": e.x, "y": e.y, "x2": P.x, "y2": P.y, "r": range_ + 30, "w": 0.0, "t": .6, "total": .6, "el": a.el, "form": "chain", "dmg": dmg})
+		"orbit":
+			# The Forgemother: rings of fire circle her for a while.
+			for k in 6:
+				Run.EO.append({"owner": e, "ang": k * PI / 3, "R": 70.0 + (k % 2) * 60, "t": 6.0, "el": a.el, "dmg": dmg * .8, "x": e.x, "y": e.y, "hitAt": -9.0, "near": 9e9})
+		"trap":
+			Run.TR.append({"team": "enemy", "x": P.x, "y": P.y, "t": 1.1, "trap": false, "life": 0.0, "el": a.el, "dmg": dmg * 1.6, "r": 62.0, "mods": null})
+		"beam":
+			# A long ray that warns, then burns along its line.
+			var len := range_ + 80
+			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 12.0, "t": .9, "total": .9, "el": a.el, "form": "beam", "dmg": dmg * 1.6})
+		"aura":
+			Run.TE.append({"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": range_, "w": 0.0, "t": 1.0, "total": 1.0, "el": a.el, "form": "aura", "dmg": dmg * 1.5})
+		"wave":
+			Run.WV.append(Spells.wave({"team": "enemy", "x": e.x, "y": e.y, "dx": ca, "dy": sa, "max": range_ + 60, "w": 50.0, "el": a.el, "dmg": dmg * 1.2}))
+
+
+## Telegraphs whose time is up land (resolveTele).
+static func resolve_tele() -> void:
+	var P := Run.P
+	for t in Run.TE:
+		if t.t > 0: continue
+		var c := C(t.el)
+		if t.kind == "line":
+			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
+			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
+			# A line attack coming from in front of your raised shield is blocked.
+			if hit and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form)
+			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
+			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form)
+		elif t.kind == "ring":
+			Run.ring(t.x, t.y, t.r, c, .4)
+			var d := Vector2(P.x - t.x, P.y - t.y).length()
+			var form = null if t.get("hazard", false) else t.form
+			if d < t.r + P.r: Combat.hit_player(t.dmg, t.el, form, t)
+			elif d < t.r + 50: Combat.dodged(t.el, form)
+			# Falling rocks do not care whose side you are on.
+			if t.get("hazard", false):
+				for e in Run.E:
+					if Vector2(e.x - t.x, e.y - t.y).length() < t.r + e.r: Combat.deal(e, t.dmg * 1.5, c, true)
+		else:
+			# A chain locks on where you were; step out of its reach to dodge.
+			var d := Vector2(P.x - t.x, P.y - t.y).length()
+			if d < t.r and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form)
+			elif d < t.r:
+				Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": P.x, "y2": P.y, "r": 0.0, "c": c, "w": 3.0, "life": .25, "t": .25})
+				Combat.hit_player(t.dmg, t.el, t.form, t)
+			else: Combat.dodged(t.el, t.form)
+	Run.TE = Run.TE.filter(func(t): return t.t > 0)
+
+
+## The Forgemother's circling orbs (updateOrbs).
+static func update_orbs(dt: float) -> void:
+	var P := Run.P
+	for o in Run.EO:
+		o.t -= dt
+		o.ang += dt * (-1.6 if o.R > 100 else 2.2)
+		o.x = o.owner.x + cos(o.ang) * o.R
+		o.y = o.owner.y + sin(o.ang) * o.R
+		var d := Vector2(P.x - o.x, P.y - o.y).length()
+		o.near = minf(o.near, d)
+		if d < P.r + 11 and Run.time - o.hitAt > .8:
+			o.hitAt = Run.time
+			Combat.hit_player(o.dmg, o.el, "orbit", o)
+	# An orb that came close and never hit you counts as a dodge when it fades.
+	for o in Run.EO:
+		if (o.t <= 0 or o.owner.hp <= 0) and o.hitAt < 0 and o.near < P.r + 40: Combat.dodged(o.el, "orbit")
+	Run.EO = Run.EO.filter(func(o): return o.t > 0 and o.owner.hp > 0)
+
+
+## Creatures walk around trees, rocks and lava: if the way ahead is blocked they try turning 35, 70 and 105 degrees,
+## keeping to the side that worked last time so they don't dither. In lava already (pushed in), they just head out.
+static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
+	if zone.in_lava(e.position): return mv
+	var L := e.r + 26
+	var side := e.steer if e.steer != 0 else 1
+	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
+		var n := mv.rotated(a * side)
+		if not zone.bad_step(e.position + n * L, e.r):
+			if a < 0: e.steer = -side
+			return n
+	return Vector2.ZERO
+
+
+## One frame of every creature (updateEnemies): orbs, telegraphs, then each creature's mind and movement.
+## Deaths are handled by the world, which also hides and frees the node.
+static func update(dt: float, zone: Zone) -> void:
+	var P := Run.P
+	update_orbs(dt)
+	for t in Run.TE: t.t -= dt
+	resolve_tele()
+	for e: Enemy in Run.E:
+		if e.trouble != "": continue
+		Combat.tick_status(e, dt, true)
+		var dv := Vector2(P.x - e.x, P.y - e.y)
+		var d := dv.length()
+		if d == 0: d = 1
+		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
+			e.aggro = true
+			for o: Enemy in Run.E:
+				if o.trouble == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
+		if e.aggro and d > 1300: e.aggro = false
+		var f := Combat.speed_factor(e, true)
+		var mv := Vector2.ZERO
+		if e.aggro and P.hp > 0:
+			var atks: Array = e.def.attacks
+			var a: Dictionary = atks[e.atk_idx % atks.size()]
+			var want: float = minf(a.range * .6, 220)
+			if d > want: mv = dv / d
+			elif d < want * .5: mv = -dv / d * .5
+			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
+			if e.cd <= 0 and d < a.range + 20 and e.stun <= 0 and e.frozen <= 0:
+				attack(e, a)
+				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
+				e.atk_idx += 1
+		else:
+			# Drift back home when not fighting.
+			var h := Vector2(e.hx - e.x, e.hy - e.y)
+			if h.length() > 20: mv = h / h.length() * .5
+		if mv != Vector2.ZERO: mv = steer(e, mv, zone)
+		e.move(dt, mv * e.sp * f, zone)

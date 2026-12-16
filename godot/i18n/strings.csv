@@ -43,7 +43,6 @@ Elite,Elite,Élite
 Boss,Boss,Jefe
 Clear,Clear,Quitar
 Close,Close,Cerrar
-Creatures stand still and take hits until their behaviour arrives in v0.51.,Creatures stand still and take hits until their behaviour arrives in v0.51.,Las criaturas se quedan quietas y reciben golpes hasta que llegue su comportamiento en la v0.51.
 Test setup applied.,Test setup applied.,Prueba preparada.
 HOLD,HOLD,MANTENER
 infused with {el},infused with {el},con infusión de {el}
@@ -97,3 +96,60 @@ Freeze,Freeze,Congelación
 Freezes the target solid for a moment.,Freezes the target solid for a moment.,Congela al objetivo por completo durante un momento.
 Sandstorm,Sandstorm,Tormenta de arena
 Blinds nearby enemies so they stumble and stop attacking.,Blinds nearby enemies so they stumble and stop attacking.,"Ciega a los enemigos cercanos, que tropiezan y dejan de atacar."
+Creatures fight back,Creatures fight back,Las criaturas contraatacan
+You fall,You fall,Caes
+Everything you learned stays with you.,Everything you learned stays with you.,Todo lo que aprendiste sigue contigo.
+{name} earned: {desc},{name} earned: {desc},{name} conseguido: {desc}
+A surge of {el} understanding.,A surge of {el} understanding.,Una oleada de comprensión del {el}.
+Fizzle,Fizzle,Se apaga
+{name} (elite),{name} (elite),{name} (élite)
+Second wind!,Second wind!,¡Segundo aliento!
+You wake up in Hollowmere. Nothing was lost.,You wake up in Hollowmere. Nothing was lost.,Despiertas en Hollowmere. No has perdido nada.
+Ember imp,Ember imp,Diablillo de brasa
+Stone brute,Stone brute,Bruto de piedra
+Dust devil,Dust devil,Remolino de polvo
+Cinder Warden,Cinder Warden,Guardián de Ceniza
+Tide caller,Tide caller,Llamamareas
+Mist wisp,Mist wisp,Fuego fatuo de niebla
+Bog lurker,Bog lurker,Acechador del pantano
+Frost archer,Frost archer,Arquero de escarcha
+Rime Witch,Rime Witch,Bruja de la Escarcha
+Storm shaman,Storm shaman,Chamán de la tormenta
+Gale hawk,Gale hawk,Halcón del vendaval
+Iron sentinel,Iron sentinel,Centinela de hierro
+Rimeling,Rimeling,Escarchillo
+Glacial hulk,Glacial hulk,Mole glacial
+The Rimeheart,The Rimeheart,El Corazón de Escarcha
+Quarry Colossus,Quarry Colossus,Coloso de la Cantera
+Pebble sprite,Pebble sprite,Duende de guijarro
+Spire spiker,Spire spiker,Púa de aguja
+Quaking mound,Quaking mound,Montículo temblón
+Deep golem,Deep golem,Gólem de las profundidades
+The Stoneheart,The Stoneheart,El Corazón de Piedra
+Cinderling,Cinderling,Ceniciento
+Flarecaller,Flarecaller,Llamallamas
+Ember lancer,Ember lancer,Lancero de brasa
+Forge golem,Forge golem,Gólem de la forja
+The Forgemother,The Forgemother,La Madre Forja
+Droplet,Droplet,Gotita
+Eel,Eel,Anguila
+Archive jelly,Archive jelly,Medusa del archivo
+Drowned keeper,Drowned keeper,Guardián ahogado
+The Abyssal Archivist,The Abyssal Archivist,El Archivero Abisal
+Zephyr,Zephyr,Céfiro
+Galecaller,Galecaller,Llamavientos
+Sky lancer,Sky lancer,Lancero del cielo
+Storm sentry,Storm sentry,Centinela de la tormenta
+The Gale Sovereign,The Gale Sovereign,El Soberano del Vendaval
+Tempest Lord,Tempest Lord,Señor de la Tempestad
+Seal of Stone,Seal of Stone,Sello de Piedra
+"Staggered enemies take 15% more damage from everything, and you take 10% less damage.","Staggered enemies take 15% more damage from everything, and you take 10% less damage.","Los enemigos tambaleados reciben un 15% más de daño de todo, y tú recibes un 10% menos."
+Seal of Embers,Seal of Embers,Sello de Brasas
+"Your burning is 20% stronger, and a burning enemy that dies sets the nearest enemy burning.","Your burning is 20% stronger, and a burning enemy that dies sets the nearest enemy burning.","Tus quemaduras son un 20% más fuertes, y un enemigo en llamas que muere prende al enemigo más cercano."
+Seal of Tides,Seal of Tides,Sello de Mareas
+"Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.","Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.","Los enemigos empapados reciben un 10% más de daño de todo, y el empapado dura un 50% más."
+Seal of Gales,Seal of Gales,Sello de Vendavales
+"You move 10% faster, and swept enemies take 15% more damage.","You move 10% faster, and swept enemies take 15% more damage.","Te mueves un 10% más rápido, y los enemigos arrastrados reciben un 15% más de daño."
+Stun,Stun,Aturdimiento
+Root,Root,Enraizado
+Push,Push,Empuje

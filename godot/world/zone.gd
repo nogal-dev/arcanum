@@ -113,6 +113,24 @@ func blocks_magic(p: Vector2, r: float) -> bool:
 	return not get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty()
 
 
+## Would a creature of radius r standing at p touch something that stops walking, or lava? (badStep: creatures
+## step around lava, only touching it at half their radius.)
+func bad_step(p: Vector2, r: float) -> bool:
+	var space := get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var s := CircleShape2D.new()
+	s.radius = r
+	q.shape = s
+	q.transform = Transform2D(0, p)
+	q.collision_mask = L_WALK
+	if not space.intersect_shape(q, 1).is_empty(): return true
+	s.radius = maxf(.5, r * .5)
+	q.collision_mask = L_LAVA
+	q.collide_with_bodies = false
+	q.collide_with_areas = true
+	return not space.intersect_shape(q, 1).is_empty()
+
+
 ## Where you arrive when you wake up or start here.
 func spawn_point() -> Vector2:
 	var s = def.get("spawn")

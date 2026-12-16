@@ -44,6 +44,12 @@ var beam_hits := {}
 ## Seconds left in which hits carry an extra element (Convergence).
 var converge := 0.0
 var second_wind := 0.0
+## The Forgemother's circling orbs (W.EO).
+var EO: Array = []
+## Guardians defeated since the game was loaded: they stay down until then (W.bossDown).
+var boss_down := {}
+## Seconds left on the death screen.
+var dead_t := 0.0
 ## The raised shield: seconds left, total, age, facing, half-width of its arc, radius, element, mods, damage, who touched it.
 var shield := {}
 ## Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block.
@@ -69,7 +75,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []
+	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
 	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,

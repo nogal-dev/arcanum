@@ -15,6 +15,7 @@ var _level: SpinBox
 var _picks: OptionButton
 var _free_mana: CheckBox
 var _assist: CheckBox
+var _fight: CheckBox
 var _first: Control
 ## Free mana only once the panel has been used, never in an ordinary game.
 var _used := false
@@ -74,6 +75,10 @@ func _ready() -> void:
 	_free_mana.text = tr("Mana never runs out")
 	_free_mana.button_pressed = true
 	row2.add_child(_free_mana)
+	_fight = CheckBox.new()
+	_fight.text = tr("Creatures fight back")
+	_fight.button_pressed = true
+	row2.add_child(_fight)
 	_assist = CheckBox.new()
 	_assist.text = tr("Aim assist on the stick")
 	_assist.button_pressed = Save.settings.get("aimAssist", true)
@@ -91,10 +96,6 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Boss"), func(): _spawn("boss")))
 	buttons.add_child(_button(tr("Clear"), _clear))
 	buttons.add_child(_button(tr("Close"), close))
-	var hint := _label(tr("Creatures stand still and take hits until their behaviour arrives in v0.51."))
-	hint.add_theme_color_override("font_color", Look.MUT)
-	hint.add_theme_font_size_override("font_size", 13)
-	box.add_child(hint)
 	hide()
 
 
@@ -190,11 +191,14 @@ func _spawn(tier: String) -> void:
 	if dir == Vector2.ZERO: dir = Vector2.RIGHT
 	var at := P.position + dir * 220
 	var lv: int = Rules.zone_levels(world.zone.id)[1]
-	if tier == "boss":
-		world.add_creature(Enemy.make("stoneheart", at, lv, "boss"))
-		return
-	for off in [Vector2(0, 0), Vector2(40, 30), Vector2(80, -30), Vector2(30, -80)]:
-		world.add_creature(Enemy.make("pebble", at + off.rotated(dir.angle()), lv, "elite" if tier == "elite" and off == Vector2.ZERO else "normal"))
+	var made := []
+	if tier == "boss": made.append(Enemy.make("stoneheart", at, lv, "boss"))
+	else:
+		for off in [Vector2(0, 0), Vector2(40, 30), Vector2(80, -30), Vector2(30, -80)]:
+			made.append(Enemy.make("pebble", at + off.rotated(dir.angle()), lv, "elite" if tier == "elite" and off == Vector2.ZERO else "normal"))
+	for e: Enemy in made:
+		if not _fight.button_pressed: e.make_dummy()
+		world.add_creature(e)
 
 
 func _clear() -> void:

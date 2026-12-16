@@ -142,6 +142,11 @@ func _air() -> void:
 			var u := s / 12.0
 			pts.append(a.lerp(ctl, u).lerp(ctl.lerp(b, u), u))
 		draw_polyline(pts, Color(C(w.el), .85), 6, true)
+	# the Forgemother's circling orbs
+	for o in Run.EO:
+		var c := C(o.el)
+		draw_circle(Vector2(o.x, o.y), 16, Color(c, .35))
+		draw_circle(Vector2(o.x, o.y), 9, c)
 	for p in Run.PR:
 		var c := C(p.el)
 		draw_circle(Vector2(p.x, p.y), p.r + 5, Color(c, .3))

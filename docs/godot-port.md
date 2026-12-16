@@ -151,7 +151,11 @@ Decisions agreed with the owner on 16 December:
 
 Matches: the v0.46/v0.47/v0.48 checks (each element on a test group).
 
-**v0.51 — Creatures and combat.**
+**v0.51 — Creatures and combat.** Done (16 December). The player's side of combat had come with v0.50, so this step was the creatures: packs and guardians (`populate`, the same seeded places), noticing you and calling the pack, keeping their distance, walking around solids, every attack of every creature with its warning (balls, lines, rings, chains, traps, waves, the Forgemother's orbs, the Gale Sovereign's ricochet), dodges and blocks of them, learning by facing them, kills and experience, seals from dungeon masters, guardians staying down until the game is loaded, falling and waking in Hollowmere, screen shake and the boss bar with its control resistances. All in `world/creatures.gd` (enemies.ts), the body in `world/enemy.gd`. Checked by `tools/godot/parity.mjs foe-`: every one of the 37 kinds of creature (normal and elite, bosses as bosses) fights you for 10 seconds in both versions; all 65 fights match in damage you take, your statuses, every point of mastery learned, the number of attacks and where the creature stands (within a unit: steering through physics instead of push-out moves them a hair differently). `godot/tests/creatures.gd` plays it in the quarry with screenshots. Changes from the plan:
+- Hazards (rockfall, eruption, tide, gust) belong to dungeon floors, so they move to v0.52 with the dungeons. Quest kills too, with the quests.
+- The health orb shows 0, not a negative number, when you fall (the browser shows e.g. -1147).
+- The test panel can set out creatures that fight back (the default) or stand still.
+
 - Packs and `populate`, every creature behaviour, telegraphed attacks, enemy magic.
 - Statuses, combos, control resistance, perfect dodges and blocks.
 - Being hit teaches mastery, death and respawn, levels and experience.
@@ -203,6 +207,8 @@ Order notes:
 ## Ideas noticed during the port (after parity)
 
 Add here, one line each, as they come up.
+
+- Creatures still cast without line of sight, into trees that block their magic (as in the browser): a sight check before attacking would make them step around cover.
 
 - Sound: the browser version has none; Godot makes it easy.
 - Particles, lights and shaders for spells and aftermaths.

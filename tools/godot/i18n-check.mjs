@@ -27,6 +27,12 @@ for (const block of ['ELEMENTS', 'FORMS']) {
 }
 const cb = data.slice(data.indexOf('const COMBOS := ['));
 for (const m of cb.slice(0, cb.indexOf('\n]')).matchAll(/"name":"([^"]+)".*"desc":"([^"]+)"/g)) { used.set(m[1], 'magic_data COMBOS'); used.set(m[2], 'magic_data COMBOS'); }
+// creature names, kinds of control, seals (shown through tr(variable))
+const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8');
+const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); return src.slice(i, src.indexOf('\n}', i)); };
+for (const m of block(wd, 'ENEMIES').matchAll(/"name":"([^"]+)"/g)) used.set(m[1], 'world_data ENEMIES');
+for (const m of block(wd, 'SEALS').matchAll(/"name":"([^"]+)","desc":"([^"]+)"/g)) { used.set(m[1], 'world_data SEALS'); used.set(m[2], 'world_data SEALS'); }
+for (const m of block(data, 'CC_NAME').matchAll(/: "([^"]+)"/g)) used.set(m[1], 'magic_data CC_NAME');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

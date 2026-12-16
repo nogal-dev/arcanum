@@ -21,6 +21,17 @@ for (const s of SETS) for (const el of ELS) for (const form of FORMS) {
   const id = `${s.tag}-${el}-${form}`;
   if (!filter || id.includes(filter)) scenarios.push({ id, el, form, mastery: s.mastery, pick: s.pick, lvl: s.lvl, inf: !!s.inf, ...(TRACE >= 0 ? { trace: TRACE } : {}) });
 }
+// Fights: one creature of every kind (bosses as bosses) attacks you for 10 seconds while you stand still. Damage you
+// take, your statuses, the mastery facing it teaches, and where it moves are compared.
+{
+  const src = fs.readFileSync('godot/data/world_data.gd', 'utf8'), i = src.indexOf('const ENEMIES := {');
+  const kinds = [...src.slice(i, src.indexOf('\n}', i)).matchAll(/^\t"(\w+)": \{"id"/gm)].map(m => m[1]);
+  const bosses = new Set([...src.matchAll(/"boss":\{"type":"(\w+)"/g), ...src.matchAll(/"boss":"(\w+)"/g)].map(m => m[1]));
+  for (const k of kinds) for (const tier of bosses.has(k) ? ['boss'] : ['normal', 'elite']) {
+    const id = `foe-${k}-${tier}`;
+    if (!filter || id.includes(filter)) scenarios.push({ id, foe: k, tier, el: 'fire', form: 'ball', mastery: 5, pick: -1, lvl: 5, ...(TRACE >= 0 ? { trace: TRACE } : {}) });
+  }
+}
 fs.mkdirSync('test', { recursive: true });
 fs.writeFileSync('test/parity-in.json', JSON.stringify(scenarios));
 console.log(`${scenarios.length} scenarios`);
@@ -64,7 +75,10 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
     const P = W.P; P.x = ax; P.y = ay; P.kx = 0; P.ky = 0; W.slide = { x: 0, y: 0 }; P.iframes = 0;
     for (const k in P.st) { P.st[k] = 0; P.mag[k] = 1; }
     P.maxMana = t.ST.maxMana(); P.mana = P.maxMana; P.max = t.ST.maxHp(); P.hp = P.max;
-    for (const [dx, dy, tier] of FOES) {
+    S.rested = 0;
+    const foe = !!sc.foe, frames = foe ? 600 : 180;
+    for (const [dx, dy, tier] of foe ? [[200, 0, sc.tier]] : FOES) {
+      if (foe) { W.E.push(t.makeEnemy(sc.foe, ax + dx, ay + dy, 3, tier)); continue; }
       const e = t.makeEnemy('pebble', ax + dx, ay + dy, 3, tier);
       e.hp = e.max = 9999; e.sp = 0;
       // stands still and never attacks (the Godot creatures are still test dummies)
@@ -72,18 +86,23 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
       W.E.push(e);
     }
     const held = ['channel', 'orbit', 'beam', 'aura'].includes(sc.form), trace = [];
-    for (let i = 0; i < 180; i++) {
-      W.keys = { '1': held ? i < 120 : i === 0 };
+    const xp0 = { ...S.xp }; let hurt = 0;
+    for (let i = 0; i < frames; i++) {
+      W.keys = foe ? {} : { '1': held ? i < 120 : i === 0 };
       W.mouse.l = false; W.mouse.r = false;
       W.mouse.x = (ax + 150 - W.cam.x) * .8; W.mouse.y = (ay - W.cam.y) * .8;
       t.update(1 / 60);
+      // what you took this frame, then back to full, so you never fall and regeneration never hides a hit
+      if (foe) { hurt += P.max - P.hp; P.hp = P.max; }
       const te = W.E[sc.trace]; if (te) trace.push([Math.round((te.x - ax) * 100) / 100, Math.round((te.y - ay) * 100) / 100, Math.round((te.max - te.hp) * 100) / 100]);
     }
     W.keys = {};
     const r2 = v => Math.round(v * 100) / 100;
-    out.push({ id: sc.id, trace, unlocked: t.ST.unlocked(sc.el) && t.ST.unlocked(sc.form), mana: r2(P.mana), foes: W.E.map(e => {
+    const pst = {}; for (const k in P.st) if (P.st[k] > 0) pst[k] = r2(P.st[k]);
+    const learned = {}; for (const k in S.xp) if (Math.abs(S.xp[k] - (xp0[k] || 0)) > .001) learned[k] = r2(S.xp[k] - (xp0[k] || 0));
+    out.push({ id: sc.id, trace, you: foe ? { hurt: r2(hurt), st: pst, learned } : null, unlocked: t.ST.unlocked(sc.el) && t.ST.unlocked(sc.form), mana: r2(P.mana), foes: W.E.map(e => {
       const st = {}; for (const k in e.st) if (e.st[k] > 0) st[k] = r2(e.st[k]);
-      return { dmg: r2(e.max - e.hp), x: r2(e.x - ax), y: r2(e.y - ay), st, stun: r2(e.stun), frozen: r2(e.frozen), soak: e.soak, burn: e.burnStacks, held: r2(e.held) };
+      return { cd: r2(e.cd), atk: e.atkIdx, aggro: e.aggro, dmg: r2(e.max - e.hp), x: r2(e.x - ax), y: r2(e.y - ay), st, stun: r2(e.stun), frozen: r2(e.frozen), soak: e.soak, burn: e.burnStacks, held: r2(e.held) };
     }) });
   });
   return out;
@@ -103,10 +122,15 @@ scenarios.forEach((sc, n) => {
   if (a.unlocked !== g.unlocked) d.push(`unlocked ${a.unlocked} vs ${g.unlocked}`);
   if (Math.abs(a.mana - g.mana) > .5) d.push(`mana ${a.mana} vs ${g.mana}`);
   if (a.foes.length !== g.foes.length) d.push(`${a.foes.length} vs ${g.foes.length} creatures`);
+  if (a.you) {
+    if (Math.abs(a.you.hurt - g.you.hurt) > .5) d.push(`you took ${a.you.hurt} vs ${g.you.hurt}`);
+    for (const k of new Set([...Object.keys(a.you.st), ...Object.keys(g.you.st)])) if (Math.abs((a.you.st[k] || 0) - (g.you.st[k] || 0)) > TOL.st) d.push(`your ${k} ${a.you.st[k] || 0} vs ${g.you.st[k] || 0}`);
+    for (const k of new Set([...Object.keys(a.you.learned), ...Object.keys(g.you.learned)])) if (Math.abs((a.you.learned[k] || 0) - (g.you.learned[k] || 0)) > .05) d.push(`${k} learned ${a.you.learned[k] || 0} vs ${g.you.learned[k] || 0}`);
+  }
   a.foes.forEach((fa, i) => {
     const fg = g.foes[i]; if (!fg) return;
     for (const k of ['dmg', 'x', 'y', 'stun', 'frozen', 'held']) if (Math.abs(fa[k] - fg[k]) > TOL[k]) d.push(`#${i} ${k} ${fa[k]} vs ${fg[k]}`);
-    for (const k of ['soak', 'burn']) if (fa[k] !== fg[k]) d.push(`#${i} ${k} ${fa[k]} vs ${fg[k]}`);
+    for (const k of ['soak', 'burn', 'atk', 'aggro']) if (fa[k] !== fg[k]) d.push(`#${i} ${k} ${fa[k]} vs ${fg[k]}`);
     for (const k of new Set([...Object.keys(fa.st), ...Object.keys(fg.st)])) if (Math.abs((fa.st[k] || 0) - (fg.st[k] || 0)) > TOL.st) d.push(`#${i} ${k} ${fa.st[k] || 0} vs ${fg.st[k] || 0}`);
   });
   const out = [...a.foes, ...g.foes].some(f => Math.hypot(f.x, f.y) > CLEAR);

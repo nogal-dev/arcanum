@@ -39,6 +39,8 @@ func _ready() -> void:
 
 ## Start playing the loaded save: where it was saved, or the zone's arrival point if that map changed since.
 func begin() -> void:
+	Run.boss_down = {}
+	Run.mode = "play"
 	var id: String = Save.d.zone
 	if not Zone.ready_to_enter(id): id = "hub"
 	var at := Vector2(Save.d.px, Save.d.py)
@@ -65,6 +67,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	move_child(zone, 0)
 	player.zone = zone
 	Run.zone = zone
+	Creatures.populate(self, id)
 	player.position = at
 	player.kx = 0
 	player.ky = 0
@@ -80,7 +83,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.save()
 
 
-## A creature joins the zone (tests and the debug panel spawn them; packs come with v0.51).
+## A creature joins the zone (its packs, and the ones tests and the test panel set out).
 func add_creature(e: Enemy) -> Enemy:
 	creatures.add_child(e)
 	Run.E.append(e)
@@ -115,7 +118,7 @@ func _physics_process(dt: float) -> void:
 			elif down: Spells.cast_slot(i, a.x, a.y)
 
 	Spells.update_spells(dt)
-	for e in Run.E: e.step(dt, zone)
+	Creatures.update(dt, zone)
 	var alive := []
 	for e in Run.E:
 		if e.hp > 0: alive.append(e)
@@ -129,6 +132,33 @@ func _physics_process(dt: float) -> void:
 	Combat.tick_world_effects(dt)
 	Run.tick_effects(dt)
 	_exits()
+
+	Run.second_wind = maxf(0, Run.second_wind - dt)
+	var P := player
+	if Rules.char_stat("secondWind") > 0 and P.hp > 0 and P.hp < P.max * .3 and Run.second_wind <= 0:
+		P.hp += P.max * .25
+		Run.second_wind = 60
+		Run.toast(tr("Second wind!"), Color("#7ee07e"))
+	if P.hp <= 0:
+		Run.mode = "dead"
+		Run.dead_t = 2.2
+
+
+## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
+func _process(dt: float) -> void:
+	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
+	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
+	if Run.mode == "dead":
+		Run.dead_t -= dt
+		if Run.dead_t <= 0: respawn()
+
+
+## You wake up in Hollowmere with nothing lost (respawn).
+func respawn() -> void:
+	Run.mode = "play"
+	player.reset()
+	enter_zone("hub", zone.spawn_point() if zone.id == "hub" else Vector2(WorldData.ZONES.hub.spawn[0], WorldData.ZONES.hub.spawn[1]))
+	Run.toast(tr("You wake up in Hollowmere. Nothing was lost."), Color("#cfc9ef"))
 
 
 ## You leave only by walking into an exit, never by being pushed through it.

@@ -66,27 +66,47 @@ func _play(sc: Dictionary, at: Vector2) -> Dictionary:
 	P.max_mana = Rules.max_mana()
 	P.mana = P.max_mana
 	P.hp = Rules.max_hp()
-	for spec in FOES:
+	Save.d.rested = 0
+	var foe: bool = sc.has("foe")
+	var frames := 600 if foe else FRAMES
+	if foe: world.add_creature(Enemy.make(sc.foe, at + Vector2(200, 0), 3, sc.tier))
+	for spec in ([] if foe else FOES):
 		var e := Enemy.make("pebble", at + Vector2(spec[0], spec[1]), 3, spec[2])
 		e.hp = 9999
 		e.max = 9999
+		e.make_dummy()  # stands still and never attacks, as the browser side sets them
 		world.add_creature(e)
 	var held: bool = MagicData.HELD.has(sc.form)
 	var trace := []
-	for i in FRAMES:
-		var down := (i < HOLD) if held else (i == 0)
+	var xp0: Dictionary = Save.d.xp.duplicate()
+	var hurt := 0.0
+	for i in frames:
+		var down := false if foe else ((i < HOLD) if held else (i == 0))
 		world.test_input = {"slots": [down, false, false, false], "aim": at + AIM, "move": Vector2.ZERO, "run": false, "dash": false}
 		world._physics_process(STEP)
+		# what you took this frame, then back to full, so you never fall and regeneration never hides a hit
+		if foe:
+			hurt += P.max - P.hp
+			P.hp = P.max
 		if sc.has("trace") and Run.E.size() > int(sc.trace): trace.append([snappedf(Run.E[int(sc.trace)].x - at.x, .01), snappedf(Run.E[int(sc.trace)].y - at.y, .01), snappedf(Run.E[int(sc.trace)].max - Run.E[int(sc.trace)].hp, .01)])
 	world.test_input = {}
-	return {"id": sc.id, "xp": _xp0, "picks": _picks0, "slot": Save.d.slots[0].duplicate(true), "trace": trace, "unlocked": Rules.unlocked(sc.el) and Rules.unlocked(sc.form), "mana": snappedf(P.mana, .01), "foes": Run.E.map(func(e): return _read(e, at))}
+	var you = null
+	if foe:
+		var pst := {}
+		for k in P.st:
+			if P.st[k] > 0: pst[k] = snappedf(P.st[k], .01)
+		var learned := {}
+		for k in Save.d.xp:
+			if absf(Save.d.xp[k] - xp0.get(k, 0.0)) > .001: learned[k] = snappedf(Save.d.xp[k] - xp0.get(k, 0.0), .01)
+		you = {"hurt": snappedf(hurt, .01), "st": pst, "learned": learned}
+	return {"id": sc.id, "you": you, "xp": _xp0, "picks": _picks0, "slot": Save.d.slots[0].duplicate(true), "trace": trace, "unlocked": Rules.unlocked(sc.el) and Rules.unlocked(sc.form), "mana": snappedf(P.mana, .01), "foes": Run.E.map(func(e): return _read(e, at))}
 
 
 func _read(e: Enemy, at: Vector2) -> Dictionary:
 	var st := {}
 	for k in e.st:
 		if e.st[k] > 0: st[k] = snappedf(e.st[k], .01)
-	return {"dmg": snappedf(e.max - e.hp, .01), "x": snappedf(e.x - at.x, .01), "y": snappedf(e.y - at.y, .01), "st": st,
+	return {"cd": snappedf(e.cd, .01), "atk": e.atk_idx, "aggro": e.aggro, "dmg": snappedf(e.max - e.hp, .01), "x": snappedf(e.x - at.x, .01), "y": snappedf(e.y - at.y, .01), "st": st,
 		"stun": snappedf(e.stun, .01), "frozen": snappedf(e.frozen, .01), "soak": e.soak, "burn": e.burn_stacks, "held": snappedf(e.held, .01)}
 
 

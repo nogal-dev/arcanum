@@ -19,6 +19,8 @@ func run(runner) -> void:
 	panel.close()
 	var aim := P.position + Vector2(220, 0)
 	P.aim = aim
+	panel._clear()  # the zone's own packs out of the way
+	panel._fight.button_pressed = false
 	panel._spawn("normal")
 	panel._spawn("elite")
 	await t.step(2)
