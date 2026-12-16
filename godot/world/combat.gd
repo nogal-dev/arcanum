@@ -514,7 +514,7 @@ static func enemy_died(e: Enemy) -> void:
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)
 	Rules.gain_char_xp(roundi(e.def.xp * (1 + e.lvl * .35) * scale * (2.5 if e.tier == "elite" else 1.0)))
 	Run.ring(e.x, e.y, e.r + 8, e.def.c, .3)
-	# (quest kills come with the quests, v0.52)
+	Quests.kill(e)
 	if e.tier == "boss": Run.boss_down[e.def.id] = true
 	for id in WorldData.SEALS:
 		var seal: Dictionary = WorldData.SEALS[id]

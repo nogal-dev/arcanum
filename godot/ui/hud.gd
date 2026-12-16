@@ -31,9 +31,21 @@ func _draw() -> void:
 	var ex0 := 0.0
 	var ex1 := 0.0
 	var VW := size.x
+	var P := world.player
+	var z: Dictionary = world.zone.def
+	if z.get("dark", false):
+		# Dungeons are dark: only the area around you is lit.
+		_vignette(get_viewport().get_canvas_transform() * P.global_position, 160 * GameWorld.ZOOM, 520 * GameWorld.ZOOM)
 	if Run.fade > 0: draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.016, 0.047, minf(1, Run.fade)))
 	if Run.quiet: return
-	var P := world.player
+	if z.get("hazard") == "gust" and Run.gust.warn > 0:
+		# A gust is coming: show which way it will blow.
+		var gc := Vector2(VW / 2, 120)
+		var gd := Vector2(Run.gust.dx, Run.gust.dy)
+		var col := Color("#dfe9ee", .6 + .4 * sin(Run.time * 12))
+		draw_line(gc - gd * 50, gc + gd * 50, col, 5)
+		draw_colored_polygon(PackedVector2Array([gc + gd * 62, gc + gd * 40 + gd.orthogonal() * 14, gc + gd * 40 - gd.orthogonal() * 14]), col)
+		Ink.draw(self, Look.BODY_BOLD, 17, tr("Gust!"), gc + Vector2(0, 78), Color("#dfe9ee"))
 
 	# --- bottom left: health and mana ---
 	_anchor(Vector2(0, VH))
@@ -119,6 +131,54 @@ func _draw() -> void:
 			Look.rrect(self, Rect2(tx, VH - 44, w, 26), 6, Color("#0d0b1cf0"))
 			Ink.draw(self, Look.BODY, 13, t, Vector2(tx + w / 2, VH - 31), Look.INK)
 
+	# --- top right: the quests icon (opens the journal) and up to three pinned quests ---
+	_anchor(Vector2(VW, 0))
+	var landing := {}  # where each flying quest card lands, in screen units
+	var flying := {}  # finished quests still showing at the bottom, or on their way up
+	for f in Run.flights: flying[f.quest] = true
+	for t in Run.toasts:
+		if t.get("quest", "") != "": flying[t.quest] = true
+	var IS := 38.0
+	var ib := Rect2(-50, 12, IS, IS)
+	Look.rrect(self, ib, 8, Color("#0d0b1cd8"))
+	Look.rrect_line(self, ib, 8, Look.BRASS, 1.5)
+	_scroll_icon(ib.get_center() + Vector2(0, -2))
+	var jk := Controls.prompt("book") if Controls.device == Controls.Device.PAD else "J"
+	var jw := maxf(13, Look.BODY_BOLD.get_string_size(jk, HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x + 5)
+	Look.rrect(self, Rect2(ib.end.x - 2 - jw, ib.end.y - 14, jw, 13), 3, Color("#0d0b1c"))
+	Ink.draw(self, Look.BODY_BOLD, 9, jk, Vector2(ib.end.x - 2 - jw / 2, ib.end.y - 7.5), Color("#cfc9ef"))
+	var waiting := Quests.ready().filter(func(q): return not flying.has(q.id) and not Save.d.pinned.has(q.id)).size()
+	if waiting:
+		var pulse := 1 + .08 * sin(Run.time * 5)
+		draw_circle(ib.position + Vector2(2, 2), 9 * pulse, Color("#ffd76a"))
+		draw_arc(ib.position + Vector2(2, 2), 9 * pulse, 0, TAU, 20, Color("#0d0b1c"), 2, true)
+		Ink.draw(self, Look.BODY_BOLD, 11, str(waiting), ib.position + Vector2(2, 2), Color("#1b1638"))
+	var mq := (get_local_mouse_position() - Vector2(VW, 0)) / sc
+	if ib.has_point(mq) and Controls.device == Controls.Device.KEYBOARD:
+		var t := (tr("{n} quests completed: rewards waiting · Journal (J)") if waiting > 1 else tr("1 quest completed: reward waiting · Journal (J)")).format({"n": waiting}) if waiting else tr("Quests · Journal (J)")
+		var w := Look.BODY.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
+		Look.rrect(self, Rect2(ib.end.x - w, ib.end.y + 6, w, 26), 6, Color("#0d0b1cf0"))
+		Ink.draw(self, Look.BODY, 13, t, Vector2(ib.end.x - w / 2, ib.end.y + 19), Color("#ecebf7"))
+	landing[""] = Vector2(VW, 0) + ib.get_center() * sc
+	var ry := 58.0
+	var shown := 0
+	for id in Save.d.pinned:
+		var st = Save.d.quests.get(id)
+		if st == null or not st.state in ["active", "ready"] or shown >= 3: continue
+		shown += 1
+		var q := Quests.def(id)
+		# A finished quest's card changes once its notification has flown into it.
+		var rd: bool = st.state == "ready" and not flying.has(id)
+		var text := tr("Quest completed! Go to {giver} to get your reward.").format({"giver": tr(Quests.giver_name(q.giver))}) if rd else tr(q.desc).get_slice(".", 0) + "."
+		var lines := _wrap(text, 236, 13).slice(0, 2)
+		var h := 40.0 + lines.size() * 16
+		Look.frame(self, Rect2(-272, ry, 260, h), Color("#ffd76a") if rd else Look.BRASS)
+		draw_string(Look.TITLE, Vector2(-258, ry + 22), tr(q.name), HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffd76a"))
+		draw_string(Look.BODY_BOLD, Vector2(-24 - 80, ry + 22), "✓" if rd else Quests.progress(id), HORIZONTAL_ALIGNMENT_RIGHT, 80, 13, Color.WHITE)
+		for i in lines.size(): draw_string(Look.BODY, Vector2(-258, ry + 40 + i * 16), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#ffe7a3") if rd else Color("#cfc9ef"))
+		landing[id] = Vector2(VW, 0) + Vector2(-142, ry + h / 2) * sc
+		ry += h + 8
+
 	# --- boss bar: bottom centre, in the gap between health and spells, just above the experience line ---
 	var boss: Enemy = null
 	for e: Enemy in Run.E:
@@ -157,9 +217,26 @@ func _draw() -> void:
 		var a := maxf(0, minf(1, minf(t.t * 2, (7 - t.t) * 4 + .2)))
 		Look.rrect(self, Rect2(-TW / 2, ny, TW, h), 6, Color(Color("#0d0b1ce0"), .88 * a))
 		Look.rrect(self, Rect2(-TW / 2, ny, 4, h), 2, Color(t.c, a))
+		if t.get("quest", "") != "": Look.rrect_line(self, Rect2(-TW / 2, ny, TW, h), 6, Color("#ffd76a", .53 * a), 1)
 		for i in lines.size(): draw_string(Look.BODY, Vector2(-TW / 2 + 14, ny + 19 + i * 16), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(t.c, a))
 		if t.n > 1: draw_string(Look.BODY_BOLD, Vector2(TW / 2 - 8 - 40, ny + 19), "×%d" % t.n, HORIZONTAL_ALIGNMENT_RIGHT, 40, 12, Color(1, 1, 1, a))
 		ny -= 6
+	# Quest cards flying from here to the top right: into their pinned card, or into the quests icon.
+	var from := Vector2(VW / 2, VH) + Vector2(0, (-110.0 if boss else -26.0) - 30) * sc
+	draw_set_transform(Vector2.ZERO)
+	for f in Run.flights:
+		var k := minf(1, f.age / Run.FLIGHT)
+		var e := k * k * (3 - 2 * k)
+		var to: Vector2 = landing.get(f.quest, landing[""])
+		var p := from + (to - from) * e - Vector2(0, sin(PI * e) * 40)
+		var fs := (1 - .6 * e) * sc
+		draw_set_transform(p, 0, Vector2.ONE * fs)
+		var al := 1 - .3 * e
+		Look.rrect(self, Rect2(-110, -16, 220, 32), 6, Color("#1b1638f0", al))
+		Look.rrect_line(self, Rect2(-110, -16, 220, 32), 6, Color("#ffd76a", al), 1.5)
+		Ink.draw(self, Look.TITLE, 13, tr("Quest completed"), Vector2.ZERO, Color("#ffd76a", al))
+	draw_set_transform(Vector2.ZERO)
+	_anchor(Vector2(VW / 2, VH))
 
 	# --- zone banner, centre ---
 	if Run.banner.t > 0:
@@ -184,6 +261,42 @@ func _draw() -> void:
 		Ink.draw(self, Look.TITLE, 44, tr("You fall"), c + Vector2(0, -22), Color("#ffd9df"))
 		Ink.draw(self, Look.BODY_ITALIC, 17, tr("Everything you learned stays with you."), c + Vector2(0, 20), Color("#d8b9c2"))
 		_meter(Rect2(c.x - 100, c.y + 46, 200, 4), 1 - Run.dead_t / 2.2, Color("#8a1f33"), Color("#ff8fa0"))
+
+
+var _dark: GradientTexture2D
+
+
+## Darkness everywhere but a circle of light around p: clear to r0, darkening to r1, dark beyond.
+func _vignette(p: Vector2, r0: float, r1: float) -> void:
+	var edge := Color(0, 0, 0, .816)
+	if _dark == null:
+		var g := Gradient.new()
+		g.offsets = PackedFloat32Array([0, r0 / r1, 1])
+		g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), edge])
+		_dark = GradientTexture2D.new()
+		_dark.gradient = g
+		_dark.fill = GradientTexture2D.FILL_RADIAL
+		_dark.fill_from = Vector2(.5, .5)
+		_dark.fill_to = Vector2(1, .5)
+		_dark.width = 256
+		_dark.height = 256
+	var box := Rect2(p - Vector2.ONE * r1, Vector2.ONE * r1 * 2)
+	draw_texture_rect(_dark, box, false)
+	draw_rect(Rect2(0, 0, size.x, box.position.y), edge)
+	draw_rect(Rect2(0, box.end.y, size.x, size.y - box.end.y), edge)
+	draw_rect(Rect2(0, box.position.y, box.position.x, box.size.y), edge)
+	draw_rect(Rect2(box.end.x, box.position.y, size.x - box.end.x, box.size.y), edge)
+
+
+## The quests icon: a small scroll.
+func _scroll_icon(c: Vector2) -> void:
+	var ink := Color("#7a5a2a")
+	Look.rrect(self, Rect2(c + Vector2(-8, -10), Vector2(16, 20)), 2, Color("#e9d9ab"))
+	Look.rrect_line(self, Rect2(c + Vector2(-8, -10), Vector2(16, 20)), 2, ink, 1.4)
+	for yy in [-10, 10]:
+		Look.rrect(self, Rect2(c + Vector2(-11, yy - 3), Vector2(22, 6)), 3, Color("#d3bd84"))
+		Look.rrect_line(self, Rect2(c + Vector2(-11, yy - 3), Vector2(22, 6)), 3, ink, 1.4)
+	for yy in [-4, 0, 4]: draw_line(c + Vector2(-5, yy), c + Vector2(5, yy), Color("#8a6a3a"), 1)
 
 
 ## A cooldown: a dark sweep over the slot, clockwise from the top, for the part still to recover.

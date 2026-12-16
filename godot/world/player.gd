@@ -94,8 +94,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false)
-	# (Still to come with the dungeons: the tide.)
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (.6 if tide_slows() else 1.0)
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	var ice := zone.on_ice(position)
 	var want := mv * speed
@@ -132,6 +131,11 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	Save.d.py = position.y
 	# The away bonus is only spent while adventuring, never in the village.
 	if not zone.def.get("safe", false) and Save.d.rested > 0: Save.d.rested = maxf(0, Save.d.rested - dt)
+
+
+## Off the platforms while the Archive's tide is high, you wade.
+func tide_slows() -> bool:
+	return zone.def.get("hazard") == "tide" and Run.tide.high and not zone.on_platform(position)
 
 
 func _process(_dt: float) -> void:

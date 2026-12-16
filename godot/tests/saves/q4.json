@@ -1,0 +1,62 @@
+{
+ "name": "Test Mage",
+ "race": "human",
+ "robe": "purple",
+ "first": "fire",
+ "zone": "hub",
+ "lvl": 11,
+ "mastery": 12,
+ "milestones": 0,
+ "seals": [
+  "stone",
+  "embers",
+  "tides",
+  "gales"
+ ],
+ "quests": {
+  "q1": {
+   "state": "done",
+   "n": 12
+  },
+  "q2": {
+   "state": "done",
+   "n": 1,
+   "got": [
+    "colossus"
+   ]
+  },
+  "q3": {
+   "state": "done",
+   "n": 1,
+   "got": [
+    "stoneheart"
+   ]
+  },
+  "q4": {
+   "state": "active",
+   "n": 0
+  }
+ },
+ "pinned": [
+  "q4"
+ ],
+ "kills": 300,
+ "slots": [
+  {
+   "el": "fire",
+   "form": "ball"
+  },
+  {
+   "el": "earth",
+   "form": "lance"
+  },
+  {
+   "el": "water",
+   "form": "nova"
+  },
+  {
+   "el": "wind",
+   "form": "channel"
+  }
+ ]
+}

@@ -50,8 +50,13 @@ func _read(n: int) -> Variant:
 
 ## Load slot n, or start it fresh if it is empty.
 func load_slot(n: int) -> void:
+	use(_read(n), n)
+
+
+## Play this save (a whole one, or only the fields that differ from a fresh game: test saves are written that way),
+## stored in slot n.
+func use(s: Variant, n: int) -> void:
 	var f := fresh()
-	var s = _read(n)
 	if s is Dictionary:
 		var xp: Dictionary = f.xp.duplicate()
 		xp.merge(s.get("xp", {}), true)

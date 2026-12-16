@@ -123,8 +123,11 @@ func run(runner) -> void:
 
 ## Hold a direction for n frames (strength for a stick), then let go.
 func _walk(action: String, n: int, strength := 1.0) -> void:
-	t.press(action, strength)
-	await t.step(n)
+	# Pressed again every frame: Godot lets go of every input when its window loses focus, which happens when
+	# the owner uses the computer while a test runs.
+	for i in n:
+		t.press(action, strength)
+		await t.step(1)
 	t.release(action)
 
 

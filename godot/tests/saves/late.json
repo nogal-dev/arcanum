@@ -1,0 +1,62 @@
+{
+ "name": "Test Mage",
+ "race": "human",
+ "robe": "purple",
+ "first": "fire",
+ "zone": "hub",
+ "lvl": 16,
+ "mastery": 25,
+ "milestones": 0,
+ "seals": [
+  "stone",
+  "embers",
+  "tides",
+  "gales"
+ ],
+ "lessons": [
+  "element",
+  "nova",
+  "lance",
+  "shield",
+  "channel"
+ ],
+ "quests": {
+  "q1": {
+   "state": "done",
+   "n": 1
+  },
+  "q2": {
+   "state": "done",
+   "n": 1
+  },
+  "q3": {
+   "state": "done",
+   "n": 1
+  },
+  "q4": {
+   "state": "done",
+   "n": 1
+  }
+ },
+ "kills": 900,
+ "slots": [
+  {
+   "el": "steel",
+   "form": "lance"
+  },
+  {
+   "el": "frost",
+   "form": "wave"
+  },
+  {
+   "el": "lightning",
+   "form": "chain",
+   "inf": "fire",
+   "carry": []
+  },
+  {
+   "el": "steam",
+   "form": "aura"
+  }
+ ]
+}

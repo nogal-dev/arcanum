@@ -6,13 +6,15 @@ The full design lives in the shared design doc. This repository holds the playab
 
 **The game is moving to Godot 4** (`godot/`, plan in `docs/godot-port.md`). The browser version in `src/` is frozen at v0.48 and stays the reference until the Godot version matches it; everything below describes the browser version until then.
 
-## The Godot version (v0.51)
+## The Godot version (v0.52)
 
-Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. It has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater; dungeons come later and turn you back), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
+Open `godot/project.godot` in Godot 4.7 (standard build) and press Play. It has the skeleton: the title (Continue, New game, English or Spanish, Quit), every zone drawn from the Dungeon Cartographer with its collisions (Hollowmere, the four roads, Rimewater), your mage in every race and robe, walking, running, dashing, sliding on ice, the camera, the health orb, the experience line, notifications and the zone banner. Keyboard and mouse or a controller, whichever you used last. Saves are separate from the browser's. F2 and F3 change race and robe colour until the new-game pages exist.
 
 And the magic (v0.50), the same as the browser's, number for number: the four spell slots with every element and every form (ball, lance, nova, shield, channel, chain, trap, wave, orbit, beam, aura), held forms, infusion, every milestone and choice, the ball and lance signatures, the ground zones, damage, statuses, combos, control resistance, mana, cooldowns, mastery from casting and from hits, and the spell bar (cooldown sweep, HOLD, infusion diamond, tooltip, the button of each slot on the device you use).
 
 And the creatures (v0.51), the same as the browser's: every zone's packs and guardian, creatures that notice you and call their pack, keep their distance and walk around rocks and trees, every creature's magic with its warning, dodging and blocking it, learning from it, kills and experience, seals, the boss bar with how much it resists each control, screen shake, and falling: you wake up in Hollowmere with nothing lost.
+
+And the world (v0.52): the four dungeons with their floors, each way up sealed until the floor is clear, dark, with each dungeon's danger (falling rocks, eruptions, the rising tide and its platforms, the gusts and the gaps in the spire floor) and its master and seal; the villagers of Hollowmere, who turn to you, and talking to them; Warden Tobin's quests and Old Maren's lessons; the quests icon, pinned quests at the top right and finished quests flying up into their card; exits that say where they lead.
 
 - **Controller:** twin-stick. The spells are on the triggers and shoulders (RT, LT, RB, LB), dash on A, interact on B, the book on Start, and clicking the left stick runs until you stop. A light aim assist bends the stick's aim onto a creature within 10° of it (a chain starts on it, a trap lands on it); it can be switched off, and never touches the mouse.
 - **Every binding can be changed** (`Controls.rebind`, kept in the settings); the options page to do it comes with the grimoire.

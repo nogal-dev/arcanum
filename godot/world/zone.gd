@@ -25,17 +25,26 @@ var map: Dictionary
 var size := Vector2.ZERO
 
 
-## Can this zone be entered in the Godot version yet? (Zones drawn from the Cartographer can; dungeons come in v0.52.)
+## Can this zone be entered? (Every zone can since v0.52; an old save could name one that no longer exists.)
 static func ready_to_enter(zone_id: String) -> bool:
-	return WorldData.ZONES.has(zone_id) and WorldData.ZONES[zone_id].has("map")
+	return WorldData.ZONES.has(zone_id)
 
 
 func setup(zone_id: String) -> void:
 	id = zone_id
 	name = "Zone_" + zone_id
 	def = WorldData.ZONES[zone_id]
-	map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
 	size = Vector2(def.w, def.h)
+	var marks := ZoneMarks.new()
+	marks.name = "Marks"
+	marks.zone = self
+	add_child(marks)
+	if def.has("map"): map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
+	else:
+		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
+		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}
+		_add_solids()
+		return
 
 	var pic := Sprite2D.new()
 	pic.name = "Picture"
@@ -44,7 +53,10 @@ func setup(zone_id: String) -> void:
 	pic.scale = Vector2.ONE * (size.x / pic.texture.get_width())
 	pic.z_index = -10
 	add_child(pic)
+	_add_solids()
 
+
+func _add_solids() -> void:
 	var tall := _body("Tall", L_WALK | L_MAGIC)
 	var low := _body("Low", L_WALK)
 	var lava := _area("Lava", L_LAVA)
@@ -129,6 +141,55 @@ func bad_step(p: Vector2, r: float) -> bool:
 	q.collide_with_bodies = false
 	q.collide_with_areas = true
 	return not space.intersect_shape(q, 1).is_empty()
+
+
+## A point on one of the zone's platforms? (The Drowned Archive: the tide doesn't reach them.)
+func on_platform(p: Vector2) -> bool:
+	for q in def.get("platforms", []):
+		if p.x > q[0] and p.x < q[0] + q[2] and p.y > q[1] and p.y < q[1] + q[3]: return true
+	return false
+
+
+## The ground of a zone with no picture (dungeon floors), and what lies on any zone's ground: platforms, pits and
+## the rising tide (the part of drawWorld before exits and people).
+func _draw() -> void:
+	if not def.has("map"):
+		draw_rect(Rect2(Vector2.ZERO, size), Color(def.ground))
+		var speck := Color(def.speck)
+		for gx in range(0, int(size.x) + 48, 48):
+			for gy in range(0, int(size.y) + 48, 48):
+				var h := sin(gx * 12.9898 + gy * 78.233) * 43758.5453
+				var f := h - floorf(h)
+				if f < .35: draw_rect(Rect2(gx + f * 40, gy + fmod(f * 97, 1) * 40, 3, 3), speck)
+		for r in def.get("rocks", []):
+			draw_circle(Vector2(r[0] + 5, r[1] + 6), r[2], Color(0, 0, 0, .33))
+			draw_circle(Vector2(r[0], r[1]), r[2], speck)
+	for q in def.get("platforms", []):
+		draw_rect(Rect2(q[0] + 6, q[1] + 8, q[2], q[3]), Color(0, 0, 0, .4))
+		draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#3a4a58"))
+		draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#6a8aa0"), false, 2)
+	for q in def.get("pits", []):
+		var c := Vector2(q[0], q[1])
+		for k in 10:
+			var f := 1.0 - k / 10.0
+			draw_circle(c, q[2] * f, Color("#2a3048").lerp(Color.BLACK, minf(1, (1 - f) * 1.4)))
+	if def.get("hazard") == "tide" and Run.tide.phase > 8.5:
+		# The water rises over everything that is not a platform.
+		draw_rect(Rect2(Vector2.ZERO, size), Color("#2a6ab8", .35 if Run.tide.high else (Run.tide.phase - 8.5) / 1.5 * .2))
+		for q in def.get("platforms", []):
+			draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#3a4a58"))
+			draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#9fc8e8"), false, 2)
+
+
+func _process(_dt: float) -> void:
+	if def.get("hazard") == "tide": queue_redraw()
+
+
+## A zone's name in the player's language (dungeon floors are "<dungeon>, floor <n>").
+static func shown_name(d: Dictionary) -> String:
+	var m := RegEx.create_from_string("^(.*), floor (\\d)$").search(d.name)
+	if m: return TranslationServer.translate("{name}, floor {n}").format({"name": TranslationServer.translate(m.get_string(1)), "n": m.get_string(2)})
+	return TranslationServer.translate(d.name)
 
 
 ## Where you arrive when you wake up or start here.

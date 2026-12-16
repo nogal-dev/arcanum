@@ -45,6 +45,52 @@ func new_game(zone := "quarry", at := Vector2.ZERO, race := "human") -> void:
 	await step(2)
 
 
+## Begin a test straight from a test save in godot/tests/saves/<name>.json, so a check never has to play its way
+## to the situation it needs. A test save holds only what differs from a new game, plus two shorthands:
+## "mastery": every element and form at that level; "levels": {id: level} for some of them; "milestones": 0 or 1,
+## every milestone and choice on that option.
+## zone and at put you somewhere else than the save says; extra overrides any field.
+func from_save(name: String, zone := "", at := Vector2.ZERO, extra := {}) -> void:
+	var path := "res://tests/saves/%s.json" % name
+	var s = JSON.parse_string(FileAccess.get_file_as_string(path)) if FileAccess.file_exists(path) else null
+	if not s is Dictionary:
+		check(false, "test save %s exists" % name)
+		return
+	s.merge(extra, true)
+	s.started = true
+	if zone != "": s.zone = zone
+	var z: Dictionary = WorldData.ZONES[s.get("zone", "hub")]
+	var p := at
+	if p == Vector2.ZERO and (zone != "" or not s.has("px")): p = Vector2(z.spawn[0], z.spawn[1]) if z.has("spawn") else Vector2(700, 860)
+	if p != Vector2.ZERO:
+		s.px = p.x
+		s.py = p.y
+	s.zoneVer = z.get("ver", 0)
+	var mastery = s.get("mastery")
+	var picks = s.get("milestones")
+	var levels: Dictionary = s.get("levels", {})
+	s.erase("levels")
+	s.erase("mastery")
+	s.erase("milestones")
+	Save.delete_slot(3)
+	Save.use(s, 3)
+	if mastery != null:
+		for id in Magic.ALL_IDS: Save.d.xp[id] = maxf(Save.d.xp[id], Rules.xp_for_level(id, mini(int(mastery), Magic.deep_max(id))) + 1)
+		Save.d.seen = Magic.ALL_IDS.duplicate()
+	for id in levels:
+		Save.d.xp[id] = Rules.xp_for_level(id, int(levels[id])) + 1
+		if not Save.d.seen.has(id): Save.d.seen.append(id)
+	if picks != null:
+		for id in Magic.ALL_IDS:
+			for m in Magic.def(id).miles: Save.d.picks["%s:m%d" % [id, m[0]]] = int(picks)
+			for L in Magic.choice_levels(id): Save.d.picks["%s:%d" % [id, L]] = int(picks)
+	Rules.invalidate()
+	main.title.hide()
+	Run.mode = "play"
+	main.world.begin()
+	await step(2)
+
+
 func player() -> Player: return main.world.player
 
 

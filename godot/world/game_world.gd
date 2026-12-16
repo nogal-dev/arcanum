@@ -78,7 +78,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	camera.limit_bottom = int(zone.size.y)
 	camera.reset_smoothing()
 	var lv := Rules.zone_levels(id)
-	Run.banner = {"name": tr(zone.def.name), "sub": tr("You are safe here") if zone.def.get("safe", false) else tr("Creature level {a} to {b}").format({"a": lv[0], "b": lv[1]}), "t": 3.2}
+	Run.banner = {"name": Zone.shown_name(zone.def), "sub": tr("You are safe here") if zone.def.get("safe", false) else tr("Creature level {a} to {b}").format({"a": lv[0], "b": lv[1]}), "t": 3.2}
 	Run.fade = 1.0
 	Save.save()
 
@@ -118,6 +118,7 @@ func _physics_process(dt: float) -> void:
 			elif down: Spells.cast_slot(i, a.x, a.y)
 
 	Spells.update_spells(dt)
+	_hazards(dt)
 	Creatures.update(dt, zone)
 	var alive := []
 	for e in Run.E:
@@ -132,6 +133,9 @@ func _physics_process(dt: float) -> void:
 	Combat.tick_world_effects(dt)
 	Run.tick_effects(dt)
 	_exits()
+	Run.talk_to = ""
+	for n in zone.def.get("npcs", []):
+		if player.position.distance_to(Vector2(n.x, n.y)) < 60: Run.talk_to = n.id
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player
@@ -161,6 +165,70 @@ func respawn() -> void:
 	Run.toast(tr("You wake up in Hollowmere. Nothing was lost."), Color("#cfc9ef"))
 
 
+## The dungeon itself attacks with its element (hazards in game.ts).
+func _hazards(dt: float) -> void:
+	var z: Dictionary = zone.def
+	var P := player
+	var dmg := 10 * pow(1.12, Rules.zone_levels(zone.id)[1])
+	var ring := func(x: float, y: float, r: float, t: float, el: String) -> void:
+		Run.TE.append({"kind": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": t, "total": t, "el": el, "form": "ball", "dmg": dmg, "hazard": true})
+	var hz = z.get("hazard")
+	if hz == "rockfall" or hz == "eruption":
+		Run.haz_t -= dt
+		if Run.haz_t > 0: return
+		Run.haz_t = (1.7 if z.get("boss") else 2.4) * (.8 + Run.rand() * .4)
+		var a := Run.rand() * PI * 2
+		var r := Run.rand() * 150
+		var x := P.x + cos(a) * r
+		var y := P.y + sin(a) * r
+		if hz == "rockfall": ring.call(x, y, 55, 1.1, "earth")
+		else:
+			# The forge floor erupts in a line of three vents.
+			var b := Run.rand() * PI
+			for k in range(-1, 2): ring.call(x + cos(b) * k * 120, y + sin(b) * k * 120, 58, 1.2 + (k + 1) * .15, "fire")
+	elif hz == "tide":
+		# The tide rises every 14 seconds for 4: off the platforms you are soaked and slowed.
+		Run.tide.phase = fmod(Run.tide.phase + dt, 14)
+		var was: bool = Run.tide.high
+		Run.tide.high = Run.tide.phase >= 10
+		if not was and Run.tide.high: Run.toast(tr("The tide rises. Get onto a platform."), Color("#3f8cff"))
+		if Run.tide.high and not zone.on_platform(P.position):
+			P.st.water = maxf(P.st.water, .5)
+			Rules.gain("water", .5 * dt)
+	elif hz == "gust":
+		# Gusts sweep the spire: a warning, then a strong push. The pits are a long way down.
+		var gs := Run.gust
+		gs.t -= dt
+		if gs.t <= 0 and gs.warn <= 0:
+			var a := Run.rand() * PI * 2
+			gs.dx = cos(a)
+			gs.dy = sin(a)
+			gs.warn = 1.2
+		if gs.warn > 0:
+			gs.warn -= dt
+			if gs.warn <= 0:
+				gs.t = 5 + Run.rand() * 2
+				Rules.gain("wind", 1)
+		elif gs.t > 4.2:
+			P.kx += gs.dx * 1500 * dt
+			P.ky += gs.dy * 1500 * dt
+			for e: Enemy in Run.E:
+				e.kx += gs.dx * 1500 * dt
+				e.ky += gs.dy * 1500 * dt
+		for q in z.get("pits", []):
+			var c := Vector2(q[0], q[1])
+			if P.position.distance_to(c) < q[2] - 4:
+				P.hp -= P.max * .12
+				P.position = Vector2(700, 860)
+				P.kx = 0
+				P.ky = 0
+				Run.toast(tr("You fell through a gap in the spire floor."), Color("#dfe9ee"))
+			for e: Enemy in Run.E:
+				if e.tier != "boss" and e.position.distance_to(c) < q[2] - 4:
+					e.hp = 0
+					Run.txt(c.x, c.y - 20, "Fell", Color("#dfe9ee"))
+
+
 ## You leave only by walking into an exit, never by being pushed through it.
 func _exits() -> void:
 	var p := player.position
@@ -176,13 +244,11 @@ func _exits() -> void:
 			if across: player.position.y += 12 if ex.y < zone.size.y / 2 else -12
 			else: player.position.x += 12 if ex.x < zone.size.x / 2 else -12
 			continue
-		if not Zone.ready_to_enter(ex.to):
-			# Dungeons come with the world step (v0.52): turn back for now.
+		if ex.get("sealed", false) and not Run.E.is_empty():
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time
-				Run.toast(tr("{place} is not in the Godot version yet.").format({"place": ex.label}), Color("#c99a66"))
-			if across: player.position.y += 20 if ex.y < zone.size.y / 2 else -20
-			else: player.position.x += 20 if ex.x < zone.size.x / 2 else -20
+				Run.toast(tr("The way is sealed. Defeat every creature on this floor ({n} left).").format({"n": Run.E.size()}), Color("#c99a66"))
+			player.position.y += 20 if ex.y < zone.size.y / 2 else -20
 			break
 		enter_zone(ex.to, Vector2(ex.tx, ex.ty))
 		break

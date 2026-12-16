@@ -15,7 +15,7 @@ const used = new Map();
 const walk = d => { for (const f of fs.readdirSync(d)) { const p = path.join(d, f); if (fs.statSync(p).isDirectory()) { if (!/\.godot|tests/.test(f)) walk(p); } else if (p.endsWith('.gd') && !/_data\.gd$/.test(p)) scan(p); } };
 const scan = p => {
   const s = fs.readFileSync(p, 'utf8');
-  for (const re of [/\btr\("((?:[^"\\]|\\.)*)"\)/g, /TranslationServer\.translate\("((?:[^"\\]|\\.)*)"\)/g, /Run\.txt\([^,]+,[^,]+,\s*"((?:[^"\\]|\\.)*)"/g, /\bif \w+ else "([A-Z][^"]*)"/g])
+  for (const re of [/\bT\("((?:[^"\\]|\\.)*)"\)/g, /\btr\("((?:[^"\\]|\\.)*)"\)/g, /TranslationServer\.translate\("((?:[^"\\]|\\.)*)"\)/g, /Run\.txt\([^,]+,[^,]+,\s*"((?:[^"\\]|\\.)*)"/g, /\bif \w+ else "([A-Z][^"]*)"/g])
     for (const m of s.matchAll(re)) if (!/^\d*$/.test(m[1])) used.set(m[1], p);
 };
 walk('godot');
@@ -33,6 +33,17 @@ const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); retu
 for (const m of block(wd, 'ENEMIES').matchAll(/"name":"([^"]+)"/g)) used.set(m[1], 'world_data ENEMIES');
 for (const m of block(wd, 'SEALS').matchAll(/"name":"([^"]+)","desc":"([^"]+)"/g)) { used.set(m[1], 'world_data SEALS'); used.set(m[2], 'world_data SEALS'); }
 for (const m of block(data, 'CC_NAME').matchAll(/: "([^"]+)"/g)) used.set(m[1], 'magic_data CC_NAME');
+// the world: zone names (dungeon floors through their "{name}, floor {n}" template), exits, signs, people, quests, lines
+const zb = block(wd, 'ZONES');
+for (const m of zb.matchAll(/"name":"([^"]+)"/g)) { const f = m[1].match(/^(.*), floor \d$/); used.set(f ? f[1] : m[1], 'world_data ZONES'); }
+for (const m of zb.matchAll(/"label":"([^"]+)"/g)) used.set(m[1], 'world_data exits');
+for (const m of zb.matchAll(/\[\d+,\d+,"([^"]+)"\]/g)) used.set(m[1], 'world_data signs');
+for (const m of zb.matchAll(/"role":"([^"]+)"/g)) used.set(m[1], 'world_data npcs');
+const qb = wd.slice(wd.indexOf('const QUESTS := ['), wd.indexOf('\n]', wd.indexOf('const QUESTS := [')));
+for (const k of ['name', 'desc', 'reward']) for (const m of qb.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'world_data QUESTS');
+for (const m of block(wd, 'VILLAGER_LINES').matchAll(/"((?:[^"\\]|\\.)+?)"(?=[,\]])/g)) used.set(m[1], 'world_data VILLAGER_LINES');
+const db = wd.slice(wd.indexOf('const DUNGEONS := ['), wd.indexOf('\n]', wd.indexOf('const DUNGEONS := [')));
+for (const k of ['name', 'bossRoom']) for (const m of db.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'world_data DUNGEONS');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

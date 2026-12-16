@@ -1,0 +1,145 @@
+class_name Quests
+## Quests and what people say (quests.ts in the browser): kills counted toward quests, rewards handed in to their
+## giver, Warden Tobin's quests, Old Maren's lessons, and the villagers' lines. A dialogue is a dictionary:
+## {name, role, c, text, options: [{label, fn}]}; the dialogue window (ui/dialog.gd) shows it.
+## (What people remember of the troubles you dealt with comes with the troubles, v0.54.)
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+
+
+## A creature fell: count it toward active quests (questKill).
+static func kill(e: Enemy) -> void:
+	for q in WorldData.QUESTS:
+		var st = Save.d.quests.get(q.id)
+		if st == null or st.state != "active": continue
+		var has := func(v, x: String) -> bool: return v.has(x) if v is Array else v == x
+		if q.goal.kind == "kills" and has.call(q.goal.zone, Save.d.zone): st.n += 1
+		# A boss goal can name several bosses: any one of them, or n different ones.
+		if q.goal.kind == "boss" and has.call(q.goal.enemy, e.def.id):
+			var got: Array = st.get("got", [])
+			if not got.has(e.def.id): got.append(e.def.id)
+			st.got = got
+			st.n = got.size()
+		var target: int = q.goal.n if q.goal.kind == "kills" else int(q.goal.get("n", 1))
+		if st.n >= target:
+			# Finished: the reward waits with whoever gave the quest.
+			st.state = "ready"
+			Run.toast(T("Quest completed: {name}. Go to {giver} to get your reward.").format({"name": T(q.name), "giver": T(giver_name(q.giver))}), Color("#ffd76a"), q.id)
+			Save.save()
+
+
+static func def(id: String) -> Dictionary:
+	for q in WorldData.QUESTS:
+		if q.id == id: return q
+	return {}
+
+
+## The name of the person who gives a quest (a villager in Hollowmere).
+static func giver_name(id: String) -> String:
+	for n in WorldData.ZONES.hub.npcs:
+		if n.id == id: return n.name
+	return id
+
+
+## Finished quests whose reward is waiting, for one giver or for all.
+static func ready(giver := "") -> Array:
+	return WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id) and Save.d.quests[q.id].state == "ready" and (giver == "" or q.giver == giver))
+
+
+static func progress(id: String) -> String:
+	var q := def(id)
+	var st = Save.d.quests.get(id)
+	if st == null: return ""
+	if q.goal.kind == "kills": return "%d/%d" % [mini(st.n, q.goal.n), q.goal.n]
+	if int(q.goal.get("n", 1)) > 1: return "%d/%d" % [mini(st.n, q.goal.n), q.goal.n]
+	return T("done") if st.state == "done" else T("not yet")
+
+
+static func _set_level(id: String, L: int) -> void:
+	Save.d.xp[id] = maxf(Save.d.xp[id], Rules.xp_for_level(id, L) + .01)
+	Rules.invalidate()
+
+
+static func _npc(id: String) -> Dictionary:
+	for n in WorldData.ZONES.hub.npcs:
+		if n.id == id: return n
+	return {}
+
+
+static func _say(npc: Dictionary, text: String, options: Array, name := "") -> Dictionary:
+	return {"name": name if name != "" else T(npc.name), "role": T(npc.role), "c": npc.c, "text": text, "options": options}
+
+
+## What a villager says, and what you can answer (talk). close() ends the talk, reopen() shows it again.
+static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionary:
+	var n := _npc(npc_id)
+	var d := Save.d
+	if npc_id == "tobin":
+		var rd := ready("tobin")
+		if not rd.is_empty():
+			var q: Dictionary = rd[0]
+			return _say(n, T("{name}: well done. The valley owes you. Here is what I promised.").format({"name": T(q.name)}),
+				[{"label": T("Take the reward (+{xp} experience)").format({"xp": q.xp}), "fn": func():
+					d.quests[q.id].state = "done"
+					d.pinned = d.pinned.filter(func(x): return x != q.id)
+					Rules.gain_char_xp(q.xp)
+					Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}) + (" " + T(q.reward) if q.has("reward") else ""), Color("#ffd76a"))
+					Save.save()
+					reopen.call()}])
+		var active = null
+		var next = null
+		for q in WorldData.QUESTS:
+			var st = d.quests.get(q.id)
+			if active == null and st != null and st.state == "active": active = q
+			if next == null and st == null and (not q.has("requires") or (d.quests.has(q.requires) and d.quests[q.requires].state == "done")): next = q
+		if active: return _say(n, T(active.desc) + " " + T("Progress: {p}.").format({"p": progress(active.id)}), [{"label": T("On my way"), "fn": close}])
+		if next:
+			return _say(n, T(next.name) + ". " + T(next.desc) + (" " + T(next.reward) if next.has("reward") else ""), [
+				{"label": T("Accept"), "fn": func():
+					d.quests[next.id] = {"state": "active", "n": 0}
+					d.pinned = d.pinned.filter(func(x): return d.quests.has(x) and d.quests[x].state in ["active", "ready"])
+					if d.pinned.size() < 3 and not d.pinned.has(next.id): d.pinned.append(next.id)
+					Run.toast(T("New quest: {name}.").format({"name": T(next.name)}), Color("#ffd76a"))
+					Save.save()
+					close.call()},
+				{"label": T("Not now"), "fn": close}])
+		return _say(n, T("You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care."), [{"label": T("Farewell"), "fn": close}])
+	if WorldData.VILLAGER_LINES.has(npc_id):
+		var lines: Array = WorldData.VILLAGER_LINES[npc_id]
+		return _say(n, T(lines[floori(Run.rand() * lines.size()) % lines.size()]), [{"label": T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
+	# Old Maren teaches forms and, after any road guardian falls (quest 2), a second element.
+	var opts := []
+	for id in ["nova", "lance", "shield"]:
+		if Rules.unlocked(id) or d.lessons.has(id) or Rules.level_of("ball") < 5: continue
+		var fname: String = MagicData.FORMS[id].name
+		opts.append({"label": T("Learn the {form} form").format({"form": T(fname).to_lower()}), "fn": func():
+			_set_level(id, 3)
+			d.lessons.append(id)
+			Run.toast(T("Maren taught you {form}. Put it in a spell slot from the spellbook (T).").format({"form": T(fname)}), Color("#b9a8ff"))
+			Save.save()
+			reopen.call()})
+	if not d.seals.is_empty() and not Rules.unlocked("channel") and not d.lessons.has("channel"):
+		opts.append({"label": T("Learn to channel"), "fn": func():
+			_set_level("channel", 3)
+			d.lessons.append("channel")
+			if not d.seen.has("channel"): d.seen.append("channel")
+			Rules.invalidate()
+			Run.toast(T("Maren taught you Channel: hold the button and the spell keeps flowing while your mana lasts."), Color("#b9a8ff"))
+			Save.save()
+			reopen.call()})
+	if d.quests.has("q2") and d.quests.q2.state == "done" and not d.lessons.has("element"):
+		for el in MagicData.BASE_ELS:
+			if Rules.unlocked(el): continue
+			var ename: String = MagicData.ELEMENTS[el].name
+			opts.append({"label": T("Learn {el}").format({"el": T(ename)}), "fn": func():
+				_set_level(el, 1)
+				d.lessons.append("element")
+				Run.toast(T("Maren taught you {el}.").format({"el": T(ename)}), Color(MagicData.ELEMENTS[el].c))
+				Save.save()
+				reopen.call()})
+	var text: String
+	if not opts.is_empty(): text = T("Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?")
+	elif Rules.level_of("ball") < 5 and d.lessons.is_empty(): text = T("Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.")
+	else: text = T("Go and use what you know. Enemies who use other magic will teach you more than I can.")
+	opts.append({"label": T("Farewell"), "fn": close})
+	return _say(n, text, opts)

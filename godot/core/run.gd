@@ -50,6 +50,12 @@ var EO: Array = []
 var boss_down := {}
 ## Seconds left on the death screen.
 var dead_t := 0.0
+## Dungeon hazards: the next rockfall or eruption, the Archive's tide (14 s cycle, high for the last 4), the Spire's gusts.
+var haz_t := 0.0
+var tide := {"phase": 0.0, "high": false}
+var gust := {"t": 3.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
+## The villager you are close enough to talk to ("" for none).
+var talk_to := ""
 ## The raised shield: seconds left, total, age, facing, half-width of its arc, radius, element, mods, damage, who touched it.
 var shield := {}
 ## Retort: the next spell after a block deals more. Sanctuary: seconds of reduced damage after a perfect block.
@@ -99,7 +105,18 @@ func toast(text: String, c := Color("#ecebf7"), quest := "") -> void:
 			t.t = maxf(t.t, 4.0)
 			return
 	toasts.append({"text": text, "c": c, "t": 4.0 + minf(3.0, text.length() / 40.0), "n": 1, "quest": quest})
-	while toasts.size() > MAX_TOASTS: toasts.pop_front()
+	while toasts.size() > MAX_TOASTS: drop_toast()
+
+
+## Quest cards on their way from the bottom to the top right: age in seconds (FLIGHT long).
+var flights: Array = []
+const FLIGHT := .6
+
+
+## Remove the oldest notification; a quest's one takes off for the top right.
+func drop_toast() -> void:
+	var t: Dictionary = toasts.pop_front()
+	if t.get("quest", "") != "": flights.append({"quest": t.quest, "text": t.text, "age": 0.0})
 
 
 # ---------- effects (world.ts) ----------
@@ -172,7 +189,10 @@ func tick_effects(dt: float) -> void:
 
 func _process(dt: float) -> void:
 	for t in toasts: t.t -= dt
+	while not toasts.is_empty() and toasts[0].t <= 0: drop_toast()
 	toasts = toasts.filter(func(t): return t.t > 0)
+	for f in flights: f.age += dt
+	while not flights.is_empty() and flights[0].age >= FLIGHT: flights.pop_front()
 	banner.t = maxf(0.0, banner.t - dt)
 	fade = maxf(0.0, fade - dt * 2.5)
 	shake = maxf(0.0, shake - dt)

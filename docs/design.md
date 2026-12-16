@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.51, creatures (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.52, the world (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -443,6 +443,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.51,
 | v0.49 | Godot skeleton: all data tables ported (generated, checked by script), saves, every Cartographer zone with its collisions, the mage in every race and robe, walking, running, dash, ice, camera, health orb and experience line, notifications and banner, title in English and Spanish, keyboard and mouse or controller |
 | v0.50 | Godot magic: every element and form, held forms, infusion, milestones, signatures, ground zones, damage, statuses, combos and control resistance, matching the browser in 424 of 440 scenarios to the hundredth (the rest differ only after creatures hit walls); twin-stick controller layout on triggers and shoulders, every binding rebindable, a switchable aim assist; the spell bar; the test panel (F1 or Select) |
 | v0.51 | Godot creatures: packs and guardians, every creature's behaviour and magic with warnings, learning by facing them, kills, experience, seals, death and waking in Hollowmere, screen shake, the boss bar; all 65 fights (every creature kind) match the browser in damage taken, statuses, mastery learned and attacks |
+| v0.52 | Godot world: the four dungeons (floors sealed until cleared, darkness, hazards, masters and seals), villagers who face you, dialogue, Tobin's quests and Maren's lessons, pinned quests and quest notifications flying into their card; test saves so each test starts right at what it checks |
 
 Decisions made overnight, to check:
 

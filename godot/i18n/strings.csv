@@ -153,3 +153,104 @@ Seal of Gales,Seal of Gales,Sello de Vendavales
 Stun,Stun,Aturdimiento
 Root,Root,Enraizado
 Push,Push,Empuje
+Save as test start,Save as test start,Guardar como inicio de prueba
+Could not write the test save.,Could not write the test save.,No se pudo escribir la partida de prueba.
+Saved as test start: {name},Saved as test start: {name},Guardado como inicio de prueba: {name}
+Gust!,Gust!,¡Ráfaga!
+{n} quests completed: rewards waiting · Journal (J),{n} quests completed: rewards waiting · Journal (J),{n} misiones completadas: recompensas pendientes · Diario (J)
+1 quest completed: reward waiting · Journal (J),1 quest completed: reward waiting · Journal (J),1 misión completada: recompensa pendiente · Diario (J)
+Quests · Journal (J),Quests · Journal (J),Misiones · Diario (J)
+Quest completed! Go to {giver} to get your reward.,Quest completed! Go to {giver} to get your reward.,¡Misión completada! Ve a ver a {giver} para recibir tu recompensa.
+Quest completed,Quest completed,Misión completada
+The tide rises. Get onto a platform.,The tide rises. Get onto a platform.,Sube la marea. Ponte sobre una plataforma.
+You fell through a gap in the spire floor.,You fell through a gap in the spire floor.,Has caído por un hueco del suelo de la aguja.
+The way is sealed. Defeat every creature on this floor ({n} left).,The way is sealed. Defeat every creature on this floor ({n} left).,El paso está sellado. Derrota a todas las criaturas de esta planta (quedan {n}).
+Fell,Fell,Caída
+{label} · sealed,{label} · sealed,{label} · sellado
+Press {key} to talk,Press {key} to talk,Pulsa {key} para hablar
+"{name}, floor {n}","{name}, floor {n}","{name}, planta {n}"
+Hollowmere,Hollowmere,Hollowmere
+Warden Tobin,Warden Tobin,Guardián Tobin
+Old Maren,Old Maren,La vieja Maren
+Ysolde,Ysolde,Ysolde
+Pell,Pell,Pell
+Harl,Harl,Harl
+Bram,Bram,Bram
+Cinder Road,Cinder Road,Camino de Ceniza
+Saltmarsh,Saltmarsh,Marisma Salada
+Stormcrag,Stormcrag,Risco Tormenta
+Greystone Quarry,Greystone Quarry,Cantera Piedragrís
+Rimewater,Rimewater,Aguaescarcha
+Stoneheart Deep,Stoneheart Deep,Corazón de Piedra
+The heart of the mine,The heart of the mine,El corazón de la mina
+The Ember Forge,The Ember Forge,La Forja de Ascuas
+The Forgemother's anvil,The Forgemother's anvil,El yunque de la Madre Forja
+The Drowned Archive,The Drowned Archive,El Archivo Anegado
+The flooded reading room,The flooded reading room,La sala de lectura inundada
+The Sky Spire,The Sky Spire,La Aguja del Cielo
+The open summit,The open summit,La cumbre abierta
+Cinder Road (fire),Cinder Road (fire),Camino de Ceniza (fuego)
+Saltmarsh (water),Saltmarsh (water),Marisma Salada (agua)
+Stormcrag (wind),Stormcrag (wind),Risco Tormenta (viento)
+Greystone Quarry (earth),Greystone Quarry (earth),Cantera Piedragrís (tierra)
+Rimewater (frost),Rimewater (frost),Aguaescarcha (escarcha)
+Leave the mine,Leave the mine,Salir de la mina
+Onward,Onward,Adelante
+Leave the forge,Leave the forge,Salir de la forja
+Leave the archive,Leave the archive,Salir del archivo
+Climb down,Climb down,Bajar
+The Quiet Hearth,The Quiet Hearth,El Hogar Tranquilo
+Hall of the Seven,Hall of the Seven,Salón de los Siete
+Smithy,Smithy,Herrería
+General store,General store,Tienda
+Farm,Farm,Granja
+Quests,Quests,Misiones
+Teacher,Teacher,Maestra
+Innkeeper,Innkeeper,Posadera
+Farmer,Farmer,Granjero
+Gate guard,Gate guard,Guardia de la puerta
+Village child,Village child,Niño del pueblo
+Trouble on the roads,Trouble on the roads,Problemas en los caminos
+A road guardian,A road guardian,Un guardián del camino
+Beneath the road,Beneath the road,Bajo el camino
+All four roads,All four roads,Los cuatro caminos
+Defeat 12 creatures on any of the four roads out of Hollowmere.,Defeat 12 creatures on any of the four roads out of Hollowmere.,Derrota 12 criaturas en cualquiera de los cuatro caminos que salen de Hollowmere.
+Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.,Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.,Cada camino acaba en una mazmorra con un guardián delante. Derrota a cualquiera de ellos.
+Go down into any of the four dungeons and defeat the master at the bottom.,Go down into any of the four dungeons and defeat the master at the bottom.,Baja a cualquiera de las cuatro mazmorras y derrota al amo del fondo.
+Defeat the guardians of all four roads.,Defeat the guardians of all four roads.,Derrota a los guardianes de los cuatro caminos.
+Old Maren will teach you a second element.,Old Maren will teach you a second element.,La vieja Maren te enseñará un segundo elemento.
+"Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Te damos la bienvenida al Hogar Tranquilo. No nos quedan habitaciones, pero el fuego calienta."
+"Travellers say the marsh south of here has been colder every night. Strange, this time of year.","Travellers say the marsh south of here has been colder every night. Strange, this time of year.","Los viajeros dicen que la marisma del sur está más fría cada noche. Raro, en esta época del año."
+"Maren was a battle mage once, you know. She will not talk about it.","Maren was a battle mage once, you know. She will not talk about it.","Maren fue maga de batalla, ¿sabes? No le gusta hablar de ello."
+The imps keep burning my fences. Every season the same.,The imps keep burning my fences. Every season the same.,Los diablillos me siguen quemando las vallas. Cada temporada lo mismo.
+"You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.","You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.",¿Quieres aprender magia de tierra? Cava un campo un verano entero. Al menos aprenderás paciencia.
+Rain has been strange lately. It falls sideways when the wind comes off the crag.,Rain has been strange lately. It falls sideways when the wind comes off the crag.,La lluvia está rara últimamente. Cae de lado cuando el viento baja del risco.
+"Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Stormcrag, north to the old quarry. Pick one; they are all rough at first.","Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Stormcrag, north to the old quarry. Pick one; they are all rough at first.","Cuatro caminos salen de Hollowmere: al este el Camino de Ceniza, al sur la Marisma Salada, al oeste, subiendo, Risco Tormenta, y al norte la vieja cantera. Elige uno; al principio todos son duros."
+"Every road ends at a dungeon, and something big guards each door.","Every road ends at a dungeon, and something big guards each door.","Cada camino acaba en una mazmorra, y algo grande guarda cada puerta."
+The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,La vieja mina tras la cantera: los mineros volvieron diciendo que las paredes respiran. Ya nadie baja.
+"Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Dicen que cada vez que cae una de esas mazmorras, todo lo de ahí fuera se enfada más. Tenlo en cuenta."
+Can you do the fire trick again? The big one?,Can you do the fire trick again? The big one?,¿Puedes repetir el truco del fuego? ¿El grande?
+Maren says if I practise I can make a ball of water. I made a puddle.,Maren says if I practise I can make a ball of water. I made a puddle.,Maren dice que si practico podré hacer una bola de agua. Hice un charco.
+I saw a bird made of lightning over the crag! Nobody believes me.,I saw a bird made of lightning over the crag! Nobody believes me.,¡Vi un pájaro de rayos sobre el risco! Nadie me cree.
+Quest completed: {name}. Go to {giver} to get your reward.,Quest completed: {name}. Go to {giver} to get your reward.,Misión completada: {name}. Ve a ver a {giver} para recibir tu recompensa.
+done,done,hecho
+not yet,not yet,aún no
+{name}: well done. The valley owes you. Here is what I promised.,{name}: well done. The valley owes you. Here is what I promised.,{name}: bien hecho. El valle te debe una. Aquí tienes lo prometido.
+Take the reward (+{xp} experience),Take the reward (+{xp} experience),Recoger la recompensa (+{xp} de experiencia)
+Reward: +{xp} experience.,Reward: +{xp} experience.,Recompensa: +{xp} de experiencia.
+Progress: {p}.,Progress: {p}.,Progreso: {p}.
+On my way,On my way,Voy para allá
+Accept,Accept,Aceptar
+New quest: {name}.,New quest: {name}.,Nueva misión: {name}.
+Not now,Not now,Ahora no
+"You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care.","You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care.","Has hecho por este valle más de lo que podría pedirte. Ahí fuera, todo se vuelve más salvaje con cada mazmorra que cae; ten cuidado."
+Farewell,Farewell,Adiós
+Learn the {form} form,Learn the {form} form,Aprender la forma {form}
+Maren taught you {form}. Put it in a spell slot from the spellbook (T).,Maren taught you {form}. Put it in a spell slot from the spellbook (T).,Maren te ha enseñado {form}. Ponla en una ranura de hechizo desde el grimorio (T).
+Learn to channel,Learn to channel,Aprender la canalización
+Maren taught you Channel: hold the button and the spell keeps flowing while your mana lasts.,Maren taught you Channel: hold the button and the spell keeps flowing while your mana lasts.,Maren te ha enseñado la canalización: mantén el botón y el hechizo sigue fluyendo mientras te dure el maná.
+Learn {el},Learn {el},Aprender {el}
+Maren taught you {el}.,Maren taught you {el}.,Maren te ha enseñado {el}.
+Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,La magia se aprende usándola y enfrentándose a ella. Pero una vieja puede ahorrarte algunos moratones. ¿Qué quieres aprender?
+"Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.","Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.",Vuelve cuando tu bola llegue a maestría 5 y te enseñaré nuevas formas para tu magia. O apréndelas por las malas: deja que te las enseñen las criaturas de ahí fuera.
+Go and use what you know. Enemies who use other magic will teach you more than I can.,Go and use what you know. Enemies who use other magic will teach you more than I can.,Ve y usa lo que sabes. Los enemigos que usan otra magia te enseñarán más que yo.

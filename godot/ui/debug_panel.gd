@@ -95,6 +95,7 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Elite"), func(): _spawn("elite")))
 	buttons.add_child(_button(tr("Boss"), func(): _spawn("boss")))
 	buttons.add_child(_button(tr("Clear"), _clear))
+	buttons.add_child(_button(tr("Save as test start"), _save_test_start))
 	buttons.add_child(_button(tr("Close"), close))
 	hide()
 
@@ -208,3 +209,20 @@ func _clear() -> void:
 
 func _process(_dt: float) -> void:
 	if _used and _free_mana.button_pressed and world and world.player and Run.mode == "play": world.player.mana = world.player.max_mana
+
+
+## Keep this moment as a test save (godot/tests/saves/), so a test can start right here instead of playing to it.
+func _save_test_start() -> void:
+	var dir := ProjectSettings.globalize_path("res://tests/saves/")
+	DirAccess.make_dir_recursive_absolute(dir)
+	var t := Time.get_datetime_dict_from_system()
+	var name := "here-%04d%02d%02d-%02d%02d%02d" % [t.year, t.month, t.day, t.hour, t.minute, t.second]
+	var f := FileAccess.open(dir + name + ".json", FileAccess.WRITE)
+	if f == null:
+		Run.toast(tr("Could not write the test save."), Color("#ff8f8f"))
+		return
+	var d: Dictionary = Save.d.duplicate(true)
+	d.px = world.player.position.x
+	d.py = world.player.position.y
+	f.store_string(JSON.stringify(d, " "))
+	Run.toast(tr("Saved as test start: {name}").format({"name": name}), Look.GOLD)

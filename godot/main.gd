@@ -6,6 +6,7 @@ var world: GameWorld
 var hud: Hud
 var title: Title
 var debug: DebugPanel
+var dialog: DialogBox
 
 
 func _ready() -> void:
@@ -21,6 +22,8 @@ func _ready() -> void:
 	title = Title.new()
 	title.play.connect(_on_play)
 	layer.add_child(title)
+	dialog = DialogBox.new()
+	layer.add_child(dialog)
 	debug = DebugPanel.new()
 	debug.world = world
 	layer.add_child(debug)
@@ -49,7 +52,10 @@ func to_title() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if Run.mode == "play" and e.is_action_pressed("debug"):
+	if Run.mode == "play" and e.is_action_pressed("interact") and Run.talk_to != "":
+		dialog.open(Run.talk_to)
+		get_viewport().set_input_as_handled()
+	elif Run.mode == "play" and e.is_action_pressed("debug"):
 		debug.open()
 		get_viewport().set_input_as_handled()
 	elif Run.mode == "play" and e.is_action_pressed("book"):
