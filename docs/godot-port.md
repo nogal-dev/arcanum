@@ -1,6 +1,6 @@
 # Porting Arcanum to Godot
 
-Decided by the owner on 16 December: Arcanum moves from the browser (TypeScript and canvas) to **Godot 4**, starting now. The port is done in Claude Code. This file is the plan. Update it as steps finish, and record any changes to the plan here.
+Decided by the owner on 16 December: Arcanum moves from the browser (TypeScript and canvas) to **Godot 4**, starting now. The owner uses **Godot 4.7.2, standard build** (not .NET), so the project targets 4.7 and GDScript. The port is done in Claude Code. This file is the plan. Update it as steps finish, and record any changes to the plan here.
 
 ## Ground rules
 
@@ -8,7 +8,7 @@ Decided by the owner on 16 December: Arcanum moves from the browser (TypeScript 
 - **Port faithfully first, improve later.** A port step should play the same as the browser version, so any difference can be treated as a bug. Ideas noticed during the port (and there will be many, because Godot makes some things cheap) go into a list at the end of this file and become their own versions after parity. The one exception is when the browser's way only existed to work around the browser (the SVG taint, `file://` maps, the two builds): drop those.
 - **Same repo, new folder.** The Godot project lives in `godot/` (with `project.godot` there). `maps/`, `tools/carto/`, `docs/`, `README.md` and `CLAUDE.md` stay where they are and serve both versions. `src/` is deleted only when the owner signs off parity.
 - **Version numbers continue:** the first Godot version is v0.49. The version shown in the game comes from `application/config/version` in `project.godot`. Commit and push each version as before (`v0.49: ...`).
-- **GDScript, with static types** (`var hp: float`, typed arrays, `class_name`). Simple, the default in Godot, and what Claude handles best there. If the owner's other Godot project uses C#, ask before starting; matching it may be worth more.
+- **GDScript, with static types** (`var hp: float`, typed arrays, `class_name`). The owner's Godot is the standard build, which has no C#, so GDScript it is. Godot 4.7 may be newer than what Claude knows well: when unsure about an API, check the 4.7 docs instead of assuming an older 4.x behaviour.
 - **Plan first still applies** per step: before each step, say what will be built and how it will be checked, and wait for the owner's okay.
 
 ## Keep the same units and numbers
@@ -156,7 +156,6 @@ Order notes:
 ## Open questions for the owner
 
 - Should the Godot project keep the name Arcanum for now? (It's provisional; renaming a Godot project is cheap, so no hurry.)
-- Which Godot 4 version, and which language (GDScript or C#), does the other Godot project use? Match them.
 
 ## Ideas noticed during the port (after parity)
 
