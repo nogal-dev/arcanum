@@ -97,7 +97,31 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Clear"), _clear))
 	buttons.add_child(_button(tr("Save as test start"), _save_test_start))
 	buttons.add_child(_button(tr("Close"), close))
+
+	# karma, to try both paths: shift it, or leave word of a deed here
+	var krow := HBoxContainer.new()
+	krow.add_theme_constant_override("separation", 8)
+	box.add_child(krow)
+	krow.add_child(_label(tr("Karma")))
+	krow.add_child(_button(tr("Light +20"), func(): _karma(20)))
+	krow.add_child(_button(tr("Dark −20"), func(): _karma(-20)))
+	krow.add_child(_button(tr("Good word here"), func(): _word("good")))
+	krow.add_child(_button(tr("Bad word here"), func(): _word("bad")))
+	krow.add_child(_button(tr("Forget"), func():
+		Save.d.karma = 0.0
+		Save.d.word = []
+		_karma(0)))
 	hide()
+
+
+func _karma(n: float) -> void:
+	Karma.shift(n)
+	Run.toast(tr("Karma: {band} ({n})").format({"band": tr(Karma.band()[1]), "n": roundi(Karma.value())}), Look.GOLD)
+
+
+func _word(kind: String) -> void:
+	Karma.word(Save.d.zone, kind, 30)
+	Run.toast(tr("Here: {stage}").format({"stage": tr(Karma.stage(Save.d.zone)[2])}), Look.GOLD)
 
 
 func _label(t: String) -> Label:

@@ -143,7 +143,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
@@ -161,6 +161,14 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
 	t.recent -= dv
 	t.last_el = el
+	# Karma weighs intent: harm done when your field notes already say what this element does is a choice.
+	if dv > 0 and Save.d.notes.has("%s:%s" % [k.id, el]):
+		t.knowing[el] = t.knowing.get(el, 0.0) + dv
+		# and darkness teaches from it
+		if Karma.dark() > 0:
+			var n := dv * KarmaData.DARK_HARM * Karma.dark()
+			Rules.gain(el, n, false)
+			t.dark_xp[el] = t.dark_xp.get(el, 0.0) + n
 	var a: Array = t.def.area
 	var at := Vector2(t.def.x + (Run.rand() - .5) * a[2] * .6, t.def.y + (Run.rand() - .5) * a[3] * .6)
 	Run.ring(at.x, at.y, 26, MagicData.ELEMENTS[el].c if dv < 0 else "#ff7a3d", .3)
@@ -183,6 +191,36 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 
 static func _found_rows(t: Dictionary) -> Array:
 	return t.found.map(func(f): return [T("Found out: {line}").format({"line": T(kind_of(t.def).line[f.el])}), "+%d %s" % [f.n, el_name(f.el)], MagicData.ELEMENTS[f.el].c])
+
+
+## The harm you did knowingly, and the element that did most of it.
+static func _knowing(t: Dictionary) -> Array:
+	var sum := 0.0
+	var top := ""
+	for el in t.knowing:
+		sum += t.knowing[el]
+		if top == "" or t.knowing[el] > t.knowing[top]: top = el
+	return [sum, top]
+
+
+## Karma for how it ended: shift it, leave word of it where it happened, and the reward rows that say so.
+static func _karma(t: Dictionary, good: float, razed: bool) -> Array:
+	var rows := []
+	var kn := _knowing(t)
+	var lost := minf(KarmaData.KNOWING_CAP, kn[0] * KarmaData.KNOWING_HARM) + (KarmaData.RAZED if razed else 0.0)
+	var z: String = t.def.zone
+	if good > 0:
+		Karma.shift(good)
+		Karma.word(z, "good", KarmaData.WORD_SOLVE.get(Save.d.troubles[t.def.id].get("fit", "works"), 10.0))
+		rows.append([T("Karma"), "+%d" % roundi(good), "#ffe9a8"])
+	if lost > 0:
+		Karma.shift(-lost)
+		Karma.word(z, "bad", KarmaData.WORD_RAZED if razed else lost * KarmaData.WORD_PER_KARMA)
+		var why := T("you burned it down on purpose") if razed else T("you knew what {el} would do").format({"el": el_name(kn[1]).to_lower()})
+		rows.append([T("Karma: {why}").format({"why": why}), "-%d" % roundi(lost), "#c07060"])
+	for el in t.dark_xp:
+		rows.append([T("Darkness taught you"), T("+{n} {el} mastery").format({"n": roundi(t.dark_xp[el]), "el": el_name(el)}), "#9a6aa8"])
+	return rows
 
 
 static func _worst(t: Dictionary) -> String:
@@ -210,7 +248,9 @@ static func _solve(t: Dictionary) -> void:
 	var form_b := roundi(base / 2.0)
 	var xp: int = TroubleData.BASE.xp
 	var xp_b := roundi(xp * TroubleData.FIT_BONUS[fit])
-	Rules.gain(best, base + bonus + first_b, false)
+	# light teaches the helping
+	var light_b := roundi((base + bonus) * KarmaData.LIGHT_SOLVE * Karma.light())
+	Rules.gain(best, base + bonus + first_b + light_b, false)
 	var form := ""
 	var ftop := 0.0
 	for f in t.forms:
@@ -231,13 +271,16 @@ static func _solve(t: Dictionary) -> void:
 	var rows := [[T("Saved {name}").format({"name": T(t.def.name)}), T("+{n} {el} mastery").format({"n": base, "el": en}), c],
 		[T("{fit} fit ({el})").format({"fit": fitn, "el": en}), T("+0 · a better fit earns more") if fit == "works" else "+%d" % bonus, "#a29dc8" if fit == "works" else "#ffd76a"]]
 	if first: rows.append([T("First time with {el}").format({"el": en}), "+%d" % first_b, "#ffd76a"])
+	if light_b > 0: rows.append([T("Your light"), "+%d" % light_b, "#ffe9a8"])
 	if form != "": rows.append([T("Form: {form}").format({"form": form_name(form)}), T("+{n} {form} mastery").format({"n": form_b, "form": form_name(form)}), "#b9a8ff"])
 	rows.append_array(_found_rows(t))
 	rows.append([T("Experience"), "+%d" % xp + (", " + T("{fit} fit +{n}").format({"fit": fitn.to_lower(), "n": xp_b}) if xp_b else ""), "#dcd6ff"])
 	# the sum, per element and form, so the book can close the ledger with a total
-	var tot := {en: base + bonus + first_b}
+	rows.append_array(_karma(t, KarmaData.SOLVE[fit], false))
+	var tot := {en: base + bonus + first_b + light_b}
 	if form != "": tot[form_name(form)] = tot.get(form_name(form), 0) + form_b
 	for f in t.found: tot[el_name(f.el)] = tot.get(el_name(f.el), 0) + f.n
+	for el in t.dark_xp: tot[el_name(el)] = tot.get(el_name(el), 0) + roundi(t.dark_xp[el])
 	var parts := []
 	for n in tot: parts.append("+%d %s" % [tot[n], n])
 	parts.append(T("+{n} experience").format({"n": xp + xp_b}))
@@ -264,7 +307,7 @@ static func _solve(t: Dictionary) -> void:
 
 
 static func _lose(t: Dictionary) -> void:
-	# Groundwork for karma, later: a trouble you made worse on purpose (more harm than help) counts as razed, not just lost.
+	# A trouble you made worse on purpose (more harm than help) counts as razed, not just lost: the heaviest karma.
 	var harm := 0.0
 	var help := 0.0
 	for el in t.did:
@@ -278,6 +321,7 @@ static func _lose(t: Dictionary) -> void:
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
 	rows.append_array(_found_rows(t))
+	rows.append_array(_karma(t, 0.0, razed))
 	var name := T(t.def.name)
 	if deed_of(t.def.id).is_empty():
 		var after: String

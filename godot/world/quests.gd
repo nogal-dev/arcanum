@@ -92,6 +92,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 			if active == null and st != null and st.state == "active": active = q
 			if next == null and st == null and (not q.has("requires") or (d.quests.has(q.requires) and d.quests[q.requires].state == "done")): next = q
 		if active: return _say(n, T(active.desc) + " " + T("Progress: {p}.").format({"p": progress(active.id)}), [{"label": T("On my way"), "fn": close}])
+		# once bad word has reached the village, no new work for you (what you already finished is still paid)
+		if next and Karma.hostile(d.zone): return _say(n, T(KarmaData.TOBIN_COLD), [{"label": T("Leave"), "fn": close}])
 		if next:
 			return _say(n, T(next.name) + ". " + T(next.desc) + (" " + T(next.reward) if next.has("reward") else ""), [
 				{"label": T("Accept"), "fn": func():
@@ -108,6 +110,12 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not mem.is_empty():
 		var nm := T("{name}, shouting from the door").format({"name": T(n.name)}) if mem.refuse else "%s, %s" % [T(n.name), T(n.role).to_lower()]
 		return _say(n, mem.text, [{"label": T("Leave") if mem.refuse else T("Farewell"), "fn": close}], nm)
+	# What the village has heard of you: cold shoulders, the guard, the alarm; or a warm word.
+	var said := Karma.remark(d.zone, npc_id)
+	var hostile := Karma.hostile(d.zone)
+	if npc_id == "maren" and hostile: return _say(n, T(KarmaData.MAREN_COLD), [{"label": T("Leave"), "fn": close}])
+	if said != "" and (hostile or Run.rand() < .5):
+		return _say(n, said, [{"label": T("Leave") if hostile else T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
 	if WorldData.VILLAGER_LINES.has(npc_id):
 		var lines: Array = WorldData.VILLAGER_LINES[npc_id]
 		return _say(n, T(lines[floori(Run.rand() * lines.size()) % lines.size()]), [{"label": T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])

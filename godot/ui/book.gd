@@ -49,9 +49,8 @@ func _ready() -> void:
 	hide()
 
 
-func leather() -> Color:
-	var l: String = Save.d.get("leather", "robe")
-	return Color(Rules.ROBES.get(l if l != "robe" else Save.d.get("robe", "purple"), "#7d5cc0"))
+## The same leather as the grimoire floating over your hand, darkening with your karma.
+func leather() -> Color: return HeldBook.leather()
 
 
 # ---------- opening and closing ----------

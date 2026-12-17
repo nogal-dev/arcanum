@@ -17,7 +17,8 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 	# the cover is your grimoire's leather (the colour chosen on the Mirror page), its edge wider as the book grows
 	var cover := leather()
 	var edge := (2.5 + 3.5 * growth) * s
-	var gold := Color("#d8b25a")
+	# light brightens the gold
+	var gold := Color("#d8b25a").lerp(Color("#fff0b0"), Karma.light() * .7)
 	var paper := Color("#f1e6c8").lerp(Color("#f7efd8"), growth)
 	# the shadow on the ground below: it floats
 	# (an ellipse drawn as a polygon, so the caller's own transform stays in place)
@@ -61,7 +62,8 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 		ci.draw_line(c + Vector2(-w * .85, y), c + Vector2(-w * (.15 + .2 * fmod(i * .37, 1)), y), Color(.35, .28, .2, .45), maxf(1, .8 * s), true)
 	var gc := rp.get_center()
 	# the glyph is written in ink, and takes its element's colour only while the spell is cast
-	var ink := Color("#3b2a20")
+	# darkness turns the ink to dried blood
+	var ink := Color("#3b2a20").lerp(Color("#7a1620"), Karma.dark())
 	if glow > 0: ci.draw_circle(gc, w * .44, Color(col, .10 * glow), true, -1.0, true)
 	var lit := on_paper(col)
 	FormGlyph.draw(ci, form, gc, w * .36, Color(ink.lerp(lit, glow), .8 + .2 * glow), maxf(1, 1.2 * s))
@@ -106,10 +108,10 @@ static func _arm(ci: CanvasItem, from: Vector2, to: Vector2, hand: Vector2, sc: 
 	ci.draw_circle(hand, 3.0 * sc, skin, true, -1.0, true)
 
 
-## Your grimoire's leather: its own colour, or your robe's.
+## Your grimoire's leather: its own colour, or your robe's, blackening as darkness takes you.
 static func leather() -> Color:
 	var l: String = Save.d.get("leather", "robe")
-	return Color(Rules.ROBES.get(l if l != "robe" else Save.d.get("robe", "purple"), "#7d5cc0"))
+	return Color(Rules.ROBES.get(l if l != "robe" else Save.d.get("robe", "purple"), "#7d5cc0")).lerp(Color("#1a1014"), Karma.dark() * .7)
 
 
 ## Filled shapes with a thin smoothed outline of the same colour, so their edges don't look jagged when the mage

@@ -670,7 +670,8 @@ static func _profile() -> Array:
 	top.add_child(id)
 	var left := page([top, h3(T("Elements")), _glyphs(MagicData.ELS), h3(T("Forms")), _glyphs(MagicData.FORM_IDS), h3(T("Journey")),
 		stats([[T("Seals"), T("{n} of {m}").format({"n": Save.d.seals.size(), "m": WorldData.SEALS.size()})], [T("Arcane insight"), str(Rules.insight_level())],
-			[T("Creatures defeated"), str(Save.d.kills)], [T("Time played"), Kit.hm(Save.d.get("played", 0))]])])
+			[T("Creatures defeated"), str(Save.d.kills)], [T("Time played"), Kit.hm(Save.d.get("played", 0))]]),
+		h3(T("Karma")), _karma()])
 	var mx := Rules.max_mana()
 	var cs := Rules.char_stat
 	var rf := Rules.race_fx
@@ -692,6 +693,18 @@ static func _profile() -> Array:
 	]
 	var right := page([h2(T("At a glance")), hint(T("Everything here comes from your level, your race, your character tree, arcane insight and seals.")), stats(rows.filter(func(r): return r[2]).map(func(r): return [r[0], r[1]]), true)])
 	return [left, right]
+
+
+## What you are (karma), and what the place you are in knows of you (reputation).
+static func _karma() -> Control:
+	var b := Karma.band()
+	var box := Kit.vbox(4)
+	var rows := [[T("You are"), T(b[1])]]
+	var z: Dictionary = WorldData.ZONES.get(Save.d.zone, {})
+	if not z.get("npcs", []).is_empty(): rows.append([T("In {place}").format({"place": T(z.name)}), T(Karma.stage(Save.d.zone)[2])])
+	box.add_child(stats(rows))
+	box.add_child(hint(T(b[2]) + " " + T("Word of what you do spreads from where you did it, along the roads.")))
+	return box
 
 
 static func _glyphs(ids: Array) -> Control:

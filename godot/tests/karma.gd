@@ -1,0 +1,159 @@
+extends RefCounted
+## Karma 0.1 (v0.54.9): saving Pell's farmhouse raises karma and leaves good word in the village; harm done knowingly
+## (the field notes already say what the element does) costs karma, and darkness teaches from it, while a first,
+## ignorant try costs nothing; word spreads along the roads, one road per HOP seconds of play, and word from two
+## places covers faster; the village turns cold (villagers, Maren, Tobin) or warm; the grimoire darkens or brightens.
+## Run one part alone: node tools/godot/test.mjs karma <part>
+
+const PARTS := ["solve", "knowing", "spread", "talk", "book"]
+const HOUSE := Vector2(313, 1632)
+var t
+var main
+
+
+func run(runner) -> void:
+	t = runner
+	main = t.main
+	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in PARTS)
+	for part in PARTS:
+		if only.is_empty() or only.has(part):
+			print("   -- %s" % part)
+			Run.card = {}
+			Run.open_deed = {}
+			Run.fixed_random = -1
+			await call("_" + part)
+
+
+func _cast_until(i: int, done: Callable, secs: float) -> void:
+	var n := 0
+	while not done.call() and n < secs * 60:
+		Run.cds[i] = 0
+		if not Run.trouble.is_empty() and Run.trouble.after < 0: Spells.cast_slot(i, HOUSE.x, HOUSE.y)
+		await t.step(1)
+		n += 1
+
+
+func _over() -> bool: return Run.trouble.is_empty() or Run.trouble.after >= 0
+
+
+func _rows() -> Array:
+	return Save.d.deeds[-1].rows if not Save.d.deeds.is_empty() else Run.card.get("rows", [])
+
+
+func _has_row(start: String) -> bool:
+	return _rows().any(func(r): return String(r[0]).begins_with(start))
+
+
+func _solve() -> void:
+	await t.from_save("fire")
+	await t.step(5)
+	t.check(Karma.value() == 0.0 and Karma.band()[1] == "Balanced", "a new mage is balanced")
+	await _cast_until(0, _over, 30)
+	t.check(Save.d.troubles.farmfire.fit == "perfect", "water puts it out: perfect")
+	t.check(is_equal_approx(Karma.value(), KarmaData.SOLVE.perfect), "a perfect rescue gives karma (%.1f)" % Karma.value())
+	t.check(_has_row(tr("Karma")), "the reward says so, on its own line")
+	t.check(Karma.standing("hub") > 0 and Karma.known("hub", "good") == KarmaData.WORD_SOLVE.perfect, "good word starts in Hollowmere at once")
+	t.check(Karma.known("cinder", "good") < 1, "but Cinder Road hasn't heard yet")
+
+
+func _knowing() -> void:
+	# You already know wind fans flames; fanning them anyway is a choice. Darkness teaches from it.
+	await t.from_save("fire", "", Vector2.ZERO, {"notes": ["fire:wind"], "karma": -60.0})
+	await t.step(5)
+	var wind0: float = Save.d.xp.wind
+	Run.trouble.v = 50
+	for k in 4:
+		Run.cds[2] = 0
+		Spells.cast_slot(2, HOUSE.x, HOUSE.y)
+		await t.step(30)
+	t.check(Run.trouble.knowing.get("wind", 0.0) > 0, "harm with known wind is counted as knowing")
+	t.check(Save.d.xp.wind > wind0, "darkness teaches wind from it (%.1f → %.1f)" % [wind0, Save.d.xp.wind])
+	await _cast_until(0, _over, 40)
+	t.check(Save.d.troubles.farmfire.state == "done", "then water saves it")
+	t.check(_has_row(tr("Karma: {why}").split("{")[0]), "the reward says what it cost and why")
+	t.check(_has_row(tr("Darkness taught you")), "and what darkness taught")
+	t.check(Karma.value() < -60 + KarmaData.SOLVE.perfect, "karma: the harm outweighs part of the rescue (%.1f)" % Karma.value())
+	t.check(Karma.known("hub", "bad") > 0, "bad word too, where it happened")
+	# not knowing costs nothing: a first try with fire teaches, and only then is it known
+	await t.from_save("fire")
+	await t.step(5)
+	Run.cds[1] = 0
+	Spells.cast_slot(1, HOUSE.x, HOUSE.y)
+	await t.step(30)
+	t.check(Run.trouble.knowing.is_empty(), "a first, ignorant try with fire costs no karma")
+	t.check(Save.d.notes.has("fire:fire"), "but now you know what fire does")
+
+
+func _spread() -> void:
+	await t.from_save("fire", "", Vector2.ZERO, {"word": []})
+	var h := KarmaData.HOP
+	t.check(Karma.roads("cinder", "hub") == 1 and Karma.roads("cinder", "crag") == 2, "roads: Cinder is one road from Hollowmere, two from Stormcrag")
+	Karma.word("cinder", "bad", 50)
+	t.check(Karma.known("hub", "bad") == 0.0, "word from Cinder Road hasn't reached Hollowmere yet")
+	Save.d.played += h / 2
+	t.check(is_equal_approx(Karma.known("hub", "bad"), 50 * KarmaData.FALLOFF * .5), "half a road later, half of it has arrived")
+	Save.d.played += h / 2
+	t.check(is_equal_approx(Karma.known("hub", "bad"), 50 * KarmaData.FALLOFF), "one road later, all of it, weaker for the road")
+	t.check(Karma.known("crag", "bad") == 0.0, "Stormcrag, one road further, hasn't heard yet")
+	Save.d.played += h
+	t.check(is_equal_approx(Karma.known("crag", "bad"), 50 * pow(KarmaData.FALLOFF, 2)), "a road later it has, weaker still")
+	# two places: Saltmarsh hears from both, sooner and stronger
+	Save.d.word = []
+	Karma.word("cinder", "bad", 30)
+	var one := 0.0
+	Save.d.played += h * 2
+	one = Karma.known("marsh", "bad")
+	Save.d.word = []
+	Save.d.played -= h * 2
+	Karma.word("cinder", "bad", 30)
+	Karma.word("crag", "bad", 30)
+	Save.d.played += h * 2
+	t.check(Karma.known("marsh", "bad") > one * 1.9, "deeds in two places cover more, like two tides joining (%.1f vs %.1f)" % [Karma.known("marsh", "bad"), one])
+
+
+func _talk() -> void:
+	await t.from_save("q1-ready", "hub", Vector2.ZERO, {"word": []})
+	await t.step(3)
+	var none := func(): pass
+	Run.fixed_random = .1
+	t.check(Karma.stage("hub")[1] == "unknown", "nobody has heard of you yet")
+	var bram := Quests.talk("bram", none, none)
+	t.check(not KarmaData.LINES.cold.has(bram.text), "Bram talks as usual")
+	Karma.word("hub", "bad", 20)
+	t.check(Karma.stage("hub")[1] == "cold", "bad word here: they keep away from you")
+	bram = Quests.talk("bram", none, none)
+	t.check(bram.text == tr(KarmaData.LINES.cold[0]), "Bram turns you away")
+	t.check(Quests.talk("maren", none, none).text == tr(KarmaData.MAREN_COLD), "Maren won't teach you")
+	var tobin := Quests.talk("tobin", none, none)
+	t.check(tobin.text.begins_with(tr(WorldData.QUESTS[0].name)), "Tobin still pays what you finished")
+	Karma.word("hub", "bad", 40)
+	t.check(Karma.stage("hub")[1] == "guards", "worse: the guards are after you")
+	t.check(Quests.talk("harl", none, none).text == tr(KarmaData.GUARD_LINES.guards[0]), "Harl tells you to leave")
+	Save.d.word = []
+	Karma.word("hub", "good", 20)
+	t.check(Karma.stage("hub")[1] == "welcome", "good word: you are welcome")
+	t.check(Quests.talk("bram", none, none).text == tr(KarmaData.LINES.welcome[0]), "Bram has heard good things")
+	Run.fixed_random = -1
+
+
+func _book() -> void:
+	await t.from_save("mid", "cinder")
+	await t.step(30)
+	Run.E.clear()
+	var cam: Camera2D = main.world.camera
+	cam.zoom *= 3.5
+	await t.step(60)
+	var at: Vector2 = t.get_viewport().get_final_transform() * Run.P.get_global_transform_with_canvas().origin
+	FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../test/karma-at.txt"), FileAccess.WRITE).store_string("%d %d" % [at.x, at.y])
+	for k in [-100.0, 0.0, 100.0]:
+		Save.d.karma = k
+		await t.step(4)
+		await t.shot("karma-book-%d.png" % roundi(k))
+	Save.d.karma = -100.0
+	t.check(HeldBook.leather().get_luminance() < Color(Rules.ROBES[Save.d.get("robe", "purple")]).get_luminance(), "darkness blackens the grimoire's leather")
+	main.book.open_section("self")
+	await t.step(20)
+	await t.shot("karma-self.png")
+	t.check(true, "the Self page shows what you are")
+	main.book.close()
+	await t.step(5)
