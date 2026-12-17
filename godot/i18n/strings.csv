@@ -6,15 +6,15 @@ English,English,English
 Español,Español,Español
 Arcanum,Arcanum,Arcanum
 A wandering mage sets out to master every element and every form of magic.,A wandering mage sets out to master every element and every form of magic.,Un mago errante parte para dominar todos los elementos y todas las formas de la magia.
-"Level {n} · {xp} / {need} experience","Level {n} · {xp} / {need} experience","Nivel {n} · {xp} / {need} de experiencia"
+Level {n} · {xp} / {need} experience,Level {n} · {xp} / {need} experience,Nivel {n} · {xp} / {need} de experiencia
 You are safe here,You are safe here,Aquí estás a salvo
 Creature level {a} to {b},Creature level {a} to {b},Criaturas de nivel {a} a {b}
-"{place} is not in the Godot version yet.","{place} is not in the Godot version yet.","{place} aún no está en la versión de Godot."
+{place} is not in the Godot version yet.,{place} is not in the Godot version yet.,{place} aún no está en la versión de Godot.
 Saved.,Saved.,Guardado.
-"Version {v}","Version {v}","Versión {v}"
+Version {v},Version {v},Versión {v}
 Running: no casting,Running: no casting,Corriendo: sin hechizos
-"Rested ×2 · {time}","Rested ×2 · {time}","Descansado ×2 · {time}"
-"Rested ×2 · {time} · paused in the village","Rested ×2 · {time} · paused in the village","Descansado ×2 · {time} · en pausa en la aldea"
+Rested ×2 · {time},Rested ×2 · {time},Descansado ×2 · {time}
+Rested ×2 · {time} · paused in the village,Rested ×2 · {time} · paused in the village,Descansado ×2 · {time} · en pausa en la aldea
 You glimpsed {name}. It now appears in your spellbook.,You glimpsed {name}. It now appears in your spellbook.,Has vislumbrado {name}. Ya aparece en tu grimorio.
 Level {n}. You have a point to spend in the character tree (C).,Level {n}. You have a point to spend in the character tree (C).,Nivel {n}. Tienes un punto para gastar en el árbol del personaje (C).
 You return rested: double mastery and experience for {m} minutes of adventuring.,You return rested: double mastery and experience for {m} minutes of adventuring.,Vuelves descansado: maestría y experiencia dobles durante {m} minutos de aventura.
@@ -326,7 +326,7 @@ Total mastery {t} · {n} more for insight {L},Total mastery {t} · {n} more for 
 What insight gives you now,What insight gives you now,Lo que te da ahora la perspicacia
 Damage with all magic,Damage with all magic,Daño con toda la magia
 Mana regeneration,Mana regeneration,Regeneración de maná
-Cooldown recovery,Cooldown recovery,Recuperación de recarga
+Cooldown recovery,Cooldown recovery,Velocidad de recarga de los hechizos
 Levels you see ahead in every tree,Levels you see ahead in every tree,Niveles que ves por delante en cada árbol
 Coming next,Coming next,Lo próximo
 Landmarks,Landmarks,Hitos del camino
@@ -1050,7 +1050,7 @@ Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly r
 A sandblast that scours everything in the line at double strength.,A sandblast that scours everything in the line at double strength.,Una ráfaga de arena que erosiona todo lo que hay en la línea con el doble de fuerza.
 Leaves a wall of scalding steam along its line for a couple of seconds.,Leaves a wall of scalding steam along its line for a couple of seconds.,Deja un muro de vapor hirviente a lo largo de su línea durante un par de segundos.
 {n} damage,{n} damage,daño de {n}
-cooldown recovery with {n},cooldown recovery with {n},recuperación de recarga con {n}
+cooldown recovery with {n},cooldown recovery with {n},{n} de velocidad de recarga
 {s} duration,{s} duration,duración de {s}
 {s} strength,{s} strength,potencia de {s}
 {n} critical chance,{n} critical chance,probabilidad de crítico de {n}
@@ -1059,7 +1059,7 @@ cooldown recovery with {n},cooldown recovery with {n},recuperación de recarga c
 {n} spell speed,{n} spell speed,velocidad de hechizo de {n}
 damage to {s} enemies,damage to {s} enemies,daño a enemigos con {s}
 combo damage with {n},combo damage with {n},daño de combo con {n}
-{n} cooldown recovery,{n} cooldown recovery,recuperación de recarga de {n}
+{n} cooldown recovery,{n} cooldown recovery,{n} de velocidad de recarga
 {n} range,{n} range,alcance de {n}
 {n} speed,{n} speed,velocidad de {n}
 {n} width,{n} width,anchura de {n}
@@ -1151,7 +1151,7 @@ All four base elements at mastery 20,All four base elements at mastery 20,Los cu
 +1 level of sight in every tree,+1 level of sight in every tree,+1 nivel de visión en cada árbol
 +4% damage with all magic,+4% damage with all magic,+4% de daño con toda la magia
 +8% mana regeneration,+8% mana regeneration,+8% de regeneración de maná
-+3% cooldown recovery,+3% cooldown recovery,+3% de recuperación de recarga
++3% cooldown recovery,+3% cooldown recovery,Los hechizos vuelven a estar listos un 3% antes
 Purple,Purple,Morado
 Blue,Blue,Azul
 Red,Red,Rojo
@@ -1768,7 +1768,7 @@ You made it worse on purpose! We nearly died!,You made it worse on purpose! We n
 Keep away from my caravan!,Keep away from my caravan!,¡Lejos de mi caravana!
 I'll tell every trader on the road what you did!,I'll tell every trader on the road what you did!,¡Le contaré a cada mercader del camino lo que hiciste!
 Not enough mana to conjure.,Not enough mana to conjure.,No tienes maná suficiente para conjurar.
-"{el} is blessed: {name}, {desc} for {m} minutes.","{el} is blessed: {name}, {desc} for {m} minutes.","{el} queda bendecido: {name}, {desc} durante {m} minutos."
+"{name}: {desc}, for {m} minutes.","{name}: {desc}, for {m} minutes.","{name}: {desc}, durante {m} minutos."
 A rain cloud gathers over the roof.,A rain cloud gathers over the roof.,Una nube de lluvia se forma sobre el tejado.
 conjured a rain cloud over the roof,conjured a rain cloud over the roof,conjuraste una nube de lluvia sobre el tejado
 conjuring a rain cloud over the roof,conjuring a rain cloud over the roof,conjurar una nube de lluvia sobre el tejado
@@ -1810,14 +1810,14 @@ Conjuring: create or absorb,Conjuring: create or absorb,Conjurar: crear o absorb
 Wheel up,Wheel up,Rueda arriba
 Wheel down,Wheel down,Rueda abajo
 Might,Might,Poderío
-+40% damage,+40% damage,+40% de daño
 Ease,Ease,Holgura
--40% mana,-40% mana,-40% de maná
 Haste,Haste,Presteza
-+40% cooldown recovery,+40% cooldown recovery,+40% de recuperación
 Flight,Flight,Vuelo
-+40% spell speed,+40% spell speed,+40% de velocidad de los hechizos
 Breadth,Breadth,Amplitud
-+40% area,+40% area,+40% de área
 Hold,Hold,Sujeción
-+40% longer control and statuses,+40% longer control and statuses,+40% de duración del control y los estados
+{el} spells deal 40% more damage,{el} spells deal 40% more damage,Los hechizos de {el} hacen un 40% más de daño
+{el} spells cost 40% less mana,{el} spells cost 40% less mana,Los hechizos de {el} cuestan un 40% menos de maná
+{el} spells are ready again 40% sooner,{el} spells are ready again 40% sooner,Los hechizos de {el} vuelven a estar listos un 40% antes
+{el} spells travel 40% faster,{el} spells travel 40% faster,Los hechizos de {el} viajan un 40% más rápido
+{el} spells cover 40% more ground,{el} spells cover 40% more ground,Los hechizos de {el} abarcan un 40% más de terreno
+"What {el} spells cause (slowing, rooting, stunning, burning...) lasts 40% longer","What {el} spells cause (slowing, rooting, stunning, burning...) lasts 40% longer","Lo que causan los hechizos de {el} (ralentizar, enraizar, aturdir, quemar...) dura un 40% más"

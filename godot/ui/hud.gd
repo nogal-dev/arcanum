@@ -151,7 +151,7 @@ func _draw() -> void:
 		Ink.draw(self, Look.BODY_BOLD, 9, "%d:%02d" % [int(secs / 60), int(fmod(secs, 60))], bc + Vector2(0, 22), Color("#cfc9ef"), 3)
 		if bc.distance_to(mp) < 16 and Controls.device == Controls.Device.KEYBOARD:
 			var bl := Conjure.blessing(b.id)
-			tip = "%s · %s · %s" % [tr(MagicData.ELEMENTS[b.el].name), tr(bl.name), tr(bl.desc)]
+			tip = "%s · %s" % [tr(bl.name), Conjure.describe(bl, b.el)]
 		bx -= 40
 	if tip != "":
 		var w := Look.BODY.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
@@ -319,6 +319,9 @@ var _dark: GradientTexture2D
 ## The raised grimoire for conjuring (Conjure): open over your head on two pages, Create and Absorb, the element's
 ## rune big on the page of the verb in use, its neighbours on the wheel peeking at the edges; or the two blessings
 ## on offer after absorbing. And the circle forming at your feet.
+func offering_now() -> bool: return Conjure.offering()
+
+
 func _conjure_book() -> void:
 	var C: Dictionary = Run.conj
 	var P := world.player
@@ -337,7 +340,7 @@ func _conjure_book() -> void:
 		draw_set_transform(Vector2.ZERO)
 	if not C.open: return
 	var W := 300.0
-	var H := 150.0
+	var H := 196.0 if offering_now() else 150.0
 	var top := feet + Vector2(-W / 2, -H - 92)
 	top.x = clampf(top.x, 8, size.x - W - 8)
 	top.y = maxf(8, top.y)
@@ -356,8 +359,9 @@ func _conjure_book() -> void:
 			var col := Color(MagicData.ELEMENTS[offer.el].c)
 			Icons.draw(self, offer.el, page.position + Vector2(pw / 2, 40), 34, Color(col, 1.0 if on else .45))
 			Ink.draw(self, Look.TITLE, 16, tr(bl.name), page.position + Vector2(pw / 2, 84), Color("#3a2a1a", 1.0 if on else .5))
-			for li in _wrap(tr(bl.desc), pw - 20, 12).size():
-				Ink.draw(self, Look.BODY, 12, _wrap(tr(bl.desc), pw - 20, 12)[li], page.position + Vector2(pw / 2, 106 + li * 14), Color("#5a4630", 1.0 if on else .5))
+			var lines := _wrap(Conjure.describe(bl, offer.el), pw - 18, 12)
+			for li in lines.size():
+				Ink.draw(self, Look.BODY, 12, lines[li], page.position + Vector2(pw / 2, 102 + li * 14), Color("#5a4630", 1.0 if on else .5))
 			if on: Look.rrect_line(self, page.grow(-3), 5, Color(Look.GOLD, .9), 2)
 			continue
 		var el := Conjure.element()

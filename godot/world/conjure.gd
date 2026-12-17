@@ -124,8 +124,7 @@ static func _bless(n: int) -> void:
 	list.append({"el": o.el, "id": bl.id, "stat": bl.stat, "v": bl.v, "src": o.src, "until": Save.d.played + TroubleData.BLESS_TIME})
 	Save.d.blessings = list
 	Save.d.bless_offer = {}
-	var en := T(MagicData.ELEMENTS[o.el].name)
-	Run.toast(T("{el} is blessed: {name}, {desc} for {m} minutes.").format({"el": en, "name": T(bl.name), "desc": T(bl.desc), "m": roundi(TroubleData.BLESS_TIME / 60)}), Color(MagicData.ELEMENTS[o.el].c))
+	Run.toast(T("{name}: {desc}, for {m} minutes.").format({"name": T(bl.name), "desc": describe(bl, o.el), "m": roundi(TroubleData.BLESS_TIME / 60)}), Color(MagicData.ELEMENTS[o.el].c))
 	close()
 	Save.save()
 
@@ -139,3 +138,8 @@ static func blessing(id: String) -> Dictionary:
 	for b in TroubleData.BLESSINGS:
 		if b.id == id: return b
 	return {}
+
+
+## What a blessing does, in plain words, for an element ("Fire spells deal 40% more damage").
+static func describe(bl: Dictionary, el: String) -> String:
+	return T(bl.desc).format({"el": T(MagicData.ELEMENTS[el].name).to_lower()})

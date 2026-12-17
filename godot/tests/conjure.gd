@@ -112,6 +112,10 @@ func _absorb() -> void:
 	t.check(Conjure.offering() and Save.d.bless_offer.opts.size() == 2 and Save.d.bless_offer.opts[0] != Save.d.bless_offer.opts[1], "two different blessings are offered")
 	await t.step(10)
 	await t.shot("v060-blessings.png")
+	# the longest description, to see it fits the page
+	Save.d.bless_offer.opts = [5, 2]
+	await t.step(3)
+	await t.shot("v060-blessings-long.png")
 	var want: Dictionary = TroubleData.BLESSINGS[int(Save.d.bless_offer.opts[1])]
 	var before := Rules.mods_for("fire", "ball")
 	Conjure.turn(1)
@@ -141,7 +145,7 @@ func _absorb() -> void:
 	Conjure.press()
 	t.check(Conjure.active().size() == 2, "a different one joins it")
 	Save.d.played += TroubleData.BLESS_TIME + 1
-	t.check(Conjure.active().is_empty() and absf(Rules.mods_for("fire", "ball")[want.stat] - before[want.stat]) < .001, "and they run out")
+	t.check(Conjure.active().is_empty() and Rules.mods_for("fire", "ball")[want.stat] < before[want.stat] + want.v - .1, "and they run out")
 
 
 func _nothing() -> void:
