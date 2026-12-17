@@ -172,6 +172,21 @@ Today the only way to touch a trouble is to hit it with a spell. The owner wants
 - Steel in the drought-struck field cuts down what little still grows and ruins it (a razing answer); the scarecrow was dropped.
 - Casting must not teach outside a fight: done in Godot v0.54.8 (a creature has noticed you, plus two seconds after the last one).
 
+**Conjuring tables (proposal, 17 December, waiting for the owner).** Fit: P perfect, G good, W works, X worse, N neutral. Rules behind them: every trouble has a perfect conjuring from a *different* element than its perfect spell, so both verbs matter; every base element conjures at least "works" in the farmhouse, so it can teach conjuring as the first trouble; a conjuring never does what the same element's spell already does there; most conjured things stay in the world (post, wall, pump), some fade (ice, ember).
+
+| | Farmhouse fire | Cart in mud | Dry field | Frozen well | Rockslide | Fog on the road |
+|---|---|---|---|---|---|---|
+| Fire | P draws the flames out into your hand | W dries a patch under the wheels | X burns the stubble | P an ember in the shaft keeps it thawed all winter | W heats a boulder until it cracks | G a line of torches along the road |
+| Water | P a rain cloud over the roof | X the mud gets deeper | P a channel from the stream | X more ice | X mudslide | X thicker fog |
+| Earth | G a firebreak trench, smothers the edge | G a firm stone ramp under the wheels | W furrows that hold water | W earth round the rim, it won't refreeze | P a retaining wall: it never slides again | W a kerb along the edge |
+| Wind | G pulls the air away, the fire starves | W a gust lifts the cart a hand | G herds a rain cloud in | X chills it harder | W lifts the small stones off | G a standing breeze keeps a corridor clear |
+| Steel | W braces the roof so it doesn't fall | P a lever under the wheel | G a hand pump on the well | G a bore through the ice | G a winch drags the boulders | P lantern posts along the road |
+| Plant | W a green hedge saves the neighbours | G vines as a rope to a tree | G a deep-rooted cover crop | W roots crack the ice, scar the rim | G roots bind the slope (bound state) | W a hedge lines the road |
+| Frost | G frost on the walls stops the spread | G freezes the mud into a track (frozen state) | G ice blocks that melt into the soil | W carves the water out as ice blocks to carry | W an ice ramp over the rocks (melts) | W freezes the fog onto the grass (icy road) |
+| Lightning | X sparks | X the ox bolts, the cart sinks | W a small storm with a little rain | X the rim cracks | W splits a boulder along its seam | G a lantern of caught lightning |
+| Steam | W a damp cloud slows it | X softens the mud | G a warm mist waters gently | G a steam vent up the shaft | X loosens the slope | X more fog |
+| Sand | G smothers the flames | G dry sand under the wheels | X the field turns to desert | N sand on the ice so nobody slips | G grinds the small rocks into a sandy path | N dust in the fog |
+
 ### A map that you learn (idea, 16 December)
 
 The owner wants a map and a minimap at some point, and an idea for them that ties into the whole game: you start with nothing and come to master everything around you, the world included.
