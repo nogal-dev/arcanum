@@ -108,7 +108,9 @@ func _physics_process(dt: float) -> void:
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
 	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
-	if player.running or Run.shield.t > 0:
+	Conjure.update(dt)
+	if player.running or Run.shield.t > 0 or Conjure.is_open():
+		# (no spells while the book is raised to conjure: its keys turn the wheel)
 		for i in 4: Spells.release(i)
 	else:
 		# you can cast anywhere, the village included (it only teaches out in the world)

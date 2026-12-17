@@ -32,7 +32,7 @@ func fresh() -> Dictionary:
 		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
 		"troubles": {}, "notes": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
-		"karma": 0.0, "word": [],
+		"karma": 0.0, "word": [], "blessings": [], "bless_offer": {},
 	}
 
 

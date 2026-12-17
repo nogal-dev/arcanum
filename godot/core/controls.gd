@@ -30,6 +30,10 @@ const DEFAULTS := {
 	"tab_prev": [["Q"], ["pad:9"]],               # in the book: the page before (LB)
 	"tab_next": [["E"], ["pad:10"]],              # in the book: the page after (RB)
 	"book_section": [[], ["pad:3"]],              # in the book: the next section (Y)
+	"conjure": [["F"], ["pad:2"]],                # raise the book to conjure, and conjure (X)
+	"conjure_prev": [["Q", "mouse:4"], ["pad:9"]], # conjuring: the element before on the wheel (LB, or the mouse wheel)
+	"conjure_next": [["E", "mouse:5"], ["pad:10"]], # conjuring: the element after (RB)
+	"conjure_verb": [["Tab"], ["pad:3"]],         # conjuring: create or absorb, the book's other page (Y)
 	"aim_left": [[], ["axis:2:-1"]],
 	"aim_right": [[], ["axis:2:1"]],
 	"aim_up": [[], ["axis:3:-1"]],
@@ -96,7 +100,7 @@ func reset_bindings() -> void:
 
 ## How a binding is shown: key names as they are, mouse buttons and controller buttons by name.
 func spec_name(spec: String, pad := false) -> String:
-	if spec.begins_with("mouse:"): return TranslationServer.translate({"mouse:1": "Left click", "mouse:2": "Right click", "mouse:3": "Middle click"}.get(spec, spec))
+	if spec.begins_with("mouse:"): return TranslationServer.translate({"mouse:1": "Left click", "mouse:2": "Right click", "mouse:3": "Middle click", "mouse:4": "Wheel up", "mouse:5": "Wheel down"}.get(spec, spec))
 	if spec.begins_with("axis:") and not PAD_NAMES.has(spec):
 		var p := spec.split(":")
 		var stick := TranslationServer.translate("Left stick") if int(p[1]) < 2 else TranslationServer.translate("Right stick")

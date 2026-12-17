@@ -96,6 +96,13 @@ func _unhandled_input(e: InputEvent) -> void:
 		Run.eat_click = true
 		if act == "card": Run.card = {}
 		elif act == "journal": book.open_section("journal")
+	# conjuring: the raised book takes the wheel, the verb, the key and the click while it is up
+	elif e.is_action_pressed("conjure"): Conjure.press()
+	elif Conjure.is_open() and e.is_action_pressed("conjure_prev"): Conjure.turn(-1)
+	elif Conjure.is_open() and e.is_action_pressed("conjure_next"): Conjure.turn(1)
+	elif Conjure.is_open() and e.is_action_pressed("conjure_verb"): Conjure.flip()
+	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.press()
+	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)
 	elif e.is_action_pressed("debug"): debug.open()
 	elif e.is_action_pressed("book"): book.open_cover()

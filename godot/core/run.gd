@@ -60,6 +60,8 @@ var talk_to := ""
 ## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a
 ## picture of the world asked for (taken by the world on the next frame, without the interface).
 var trouble := {}
+## Conjuring (v0.60, Conjure): the raised book, the element on its wheel, the verb, the circle forming at your feet.
+var conj := {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
 var bubble := {}
 var card := {}
 var snap_after := {}

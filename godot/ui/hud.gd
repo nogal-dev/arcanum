@@ -138,13 +138,27 @@ func _draw() -> void:
 			var w := maxf(16, 8 + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
 			Look.rrect(self, Rect2(x + 3, y0 + 3, w, 16), 4, Color("#0d0b1c", dim))
 			Ink.draw(self, Look.BODY_BOLD, 11, key, Vector2(x + 3 + w / 2, y0 + 11), Color("#cfc9ef", dim))
+	# the blessings running, above the spells: each element's rune with its time left
+	var bx := x0 + sw
+	for b in Conjure.active():
+		var bc := Vector2(bx - 16, y0 - 52)
+		var col := Color(MagicData.ELEMENTS[b.el].c)
+		draw_circle(bc, 15, Color("#1a0f2c"))
+		var left: float = (b.until - Save.d.played) / TroubleData.BLESS_TIME
+		draw_arc(bc, 15, -PI / 2, -PI / 2 + TAU * left, 32, col, 2.5, true)
+		Icons.draw(self, b.el, bc, 18, col)
+		var secs: float = b.until - Save.d.played
+		Ink.draw(self, Look.BODY_BOLD, 9, "%d:%02d" % [int(secs / 60), int(fmod(secs, 60))], bc + Vector2(0, 22), Color("#cfc9ef"), 3)
+		if bc.distance_to(mp) < 16 and Controls.device == Controls.Device.KEYBOARD:
+			var bl := Conjure.blessing(b.id)
+			tip = "%s · %s · %s" % [tr(MagicData.ELEMENTS[b.el].name), tr(bl.name), tr(bl.desc)]
+		bx -= 40
 	if tip != "":
 		var w := Look.BODY.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
 		var tx := x0 + sw - w
 		Look.rrect(self, Rect2(tx, y0 - 46, w, 26), 6, Color("#0d0b1cf0"))
 		Look.rrect_line(self, Rect2(tx, y0 - 46, w, 26), 6, Color("#3a335f"), 1)
 		Ink.draw(self, Look.BODY, 13, tip, Vector2(tx + w / 2, y0 - 33), Look.INK)
-	if P.running: Ink.draw(self, Look.BODY_BOLD, 12, tr("Running: no casting"), Vector2(x0 + sw / 2, y0 - 22), Color("#cfc9ef"))
 	var right_edge := VW - (sw + 34) * sc
 
 	# --- experience: a thin line along the bottom, joining health and spells ---
@@ -284,6 +298,7 @@ func _draw() -> void:
 			draw_polyline_colors(pts, PackedColorArray([Color(Look.BRASS, a), Color(Look.BRASS, 0)]), 1.5, true)
 		Ink.draw(self, Look.BODY_ITALIC, 15, Run.banner.sub, Vector2(0, 200), Color("#c9c2ec", a), 4, Color(Look.OUTLINE, Look.OUTLINE.a * a))
 	draw_set_transform(Vector2.ZERO)
+	_conjure_book()
 
 	# --- death ---
 	if Run.mode == "dead":
@@ -301,6 +316,76 @@ var _dark: GradientTexture2D
 
 
 ## Darkness everywhere but a circle of light around p: clear to r0, darkening to r1, dark beyond.
+## The raised grimoire for conjuring (Conjure): open over your head on two pages, Create and Absorb, the element's
+## rune big on the page of the verb in use, its neighbours on the wheel peeking at the edges; or the two blessings
+## on offer after absorbing. And the circle forming at your feet.
+func _conjure_book() -> void:
+	var C: Dictionary = Run.conj
+	var P := world.player
+	var feet := get_viewport().get_canvas_transform() * P.global_position
+	draw_set_transform(Vector2.ZERO)
+	if C.cast >= 0 or C.fizzle > 0:
+		var el := Conjure.element()
+		var f: float = clampf(C.cast / TroubleData.CONJURE.cast, 0, 1) if C.cast >= 0 else 1.0
+		var col := Color(MagicData.ELEMENTS[el].c) if C.cast >= 0 else Color("#8a84b0", C.fizzle)
+		draw_set_transform(feet + Vector2(0, 10), 0, Vector2(1, .5))
+		draw_arc(Vector2.ZERO, 46, -PI / 2, -PI / 2 + TAU * f, 48, col, 3, true)
+		draw_arc(Vector2.ZERO, 36, PI / 2, PI / 2 + TAU * f, 48, Color(col, col.a * .6), 2, true)
+		for k in 6:
+			var g := TAU * k / 6.0 + Run.time * .6
+			if g - (-PI / 2) < TAU * f + TAU: draw_circle(Vector2.from_angle(g) * 41, 2.5, Color(col, col.a * f))
+		draw_set_transform(Vector2.ZERO)
+	if not C.open: return
+	var W := 300.0
+	var H := 150.0
+	var top := feet + Vector2(-W / 2, -H - 92)
+	top.x = clampf(top.x, 8, size.x - W - 8)
+	top.y = maxf(8, top.y)
+	var book := Rect2(top, Vector2(W, H))
+	# the cover behind, the two pages, the spine
+	Look.rrect(self, book.grow(6), 10, Color("#2a1840", .96))
+	Look.rrect_line(self, book.grow(6), 10, Color(Look.BRASS, .8), 1.5)
+	var pw := W / 2
+	var offer: Dictionary = Save.d.get("bless_offer", {})
+	for side in 2:
+		var page := Rect2(top + Vector2(side * pw, 0), Vector2(pw, H))
+		var on: bool = (C.pick == side) if not offer.is_empty() else (["create", "absorb"][side] == C.verb)
+		Look.rrect(self, page, 6, Color("#f6edd7") if on else Color("#d8c9a4"))
+		if not offer.is_empty():
+			var bl: Dictionary = TroubleData.BLESSINGS[int(offer.opts[side])]
+			var col := Color(MagicData.ELEMENTS[offer.el].c)
+			Icons.draw(self, offer.el, page.position + Vector2(pw / 2, 40), 34, Color(col, 1.0 if on else .45))
+			Ink.draw(self, Look.TITLE, 16, tr(bl.name), page.position + Vector2(pw / 2, 84), Color("#3a2a1a", 1.0 if on else .5))
+			for li in _wrap(tr(bl.desc), pw - 20, 12).size():
+				Ink.draw(self, Look.BODY, 12, _wrap(tr(bl.desc), pw - 20, 12)[li], page.position + Vector2(pw / 2, 106 + li * 14), Color("#5a4630", 1.0 if on else .5))
+			if on: Look.rrect_line(self, page.grow(-3), 5, Color(Look.GOLD, .9), 2)
+			continue
+		var el := Conjure.element()
+		var col := Color(MagicData.ELEMENTS[el].c)
+		Ink.draw(self, Look.TITLE, 15, tr(["Create", "Absorb"][side]), page.position + Vector2(pw / 2, 18), Color("#3a2a1a", 1.0 if on else .45))
+		var rc := page.position + Vector2(pw / 2 + C.turn * -24, 82)
+		var a := 1.0 if on else .35
+		# the rune drawn like the cover's: a dark disc, its colour round the edge, the element's sign inside
+		draw_circle(rc, 36, Color("#1a0f2c", a))
+		draw_arc(rc, 35, 0, TAU, 48, Color(col, .7 * a), 2.5, true)
+		if on:
+			for i in 5: draw_circle(rc, 36 + (i + 1) * 2.0, Color(col, .06 * (5 - i) / 5.0))
+		Icons.draw(self, el, rc, 40, Color(col, a))
+		Ink.draw(self, Look.BODY_BOLD, 13, tr(MagicData.ELEMENTS[el].name), page.position + Vector2(pw / 2, 134), Color("#3a2a1a", a))
+		# the neighbours on the wheel peek at the outer edges
+		var w := Conjure.wheel()
+		if w.size() > 1:
+			var n: String = w[posmod(w.find(el) + (-1 if side == 0 else 1), w.size())]
+			var ec := page.position + Vector2(10 if side == 0 else pw - 10, 82)
+			draw_circle(ec, 14, Color("#1a0f2c", .35))
+			Icons.draw(self, n, ec, 16, Color(Color(MagicData.ELEMENTS[n].c), .4))
+	draw_line(top + Vector2(pw, 4), top + Vector2(pw, H - 4), Color("#8a6a3a", .6), 2)
+	# what the keys do, on the device in use
+	var keys := "%s %s · %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"),
+		Controls.prompt("conjure_verb"), Controls.prompt("conjure")] if offer.is_empty() else "%s %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"), Controls.prompt("conjure")]
+	Ink.draw(self, Look.BODY_BOLD, 11, keys, top + Vector2(W / 2, H + 16), Color("#cfc9ef"), 3)
+
+
 func _vignette(p: Vector2, r0: float, r1: float) -> void:
 	var edge := Color(0, 0, 0, .816)
 	if _dark == null:

@@ -1767,3 +1767,57 @@ I take the long way round the crag now.,I take the long way round the crag now.,
 You made it worse on purpose! We nearly died!,You made it worse on purpose! We nearly died!,¡Lo empeoraste a propósito! ¡Casi nos matamos!
 Keep away from my caravan!,Keep away from my caravan!,¡Lejos de mi caravana!
 I'll tell every trader on the road what you did!,I'll tell every trader on the road what you did!,¡Le contaré a cada mercader del camino lo que hiciste!
+Not enough mana to conjure.,Not enough mana to conjure.,No tienes maná suficiente para conjurar.
+"{el} is blessed: {name}, {desc} for {m} minutes.","{el} is blessed: {name}, {desc} for {m} minutes.","{el} queda bendecido: {name}, {desc} durante {m} minutos."
+A rain cloud gathers over the roof.,A rain cloud gathers over the roof.,Una nube de lluvia se forma sobre el tejado.
+conjured a rain cloud over the roof,conjured a rain cloud over the roof,conjuraste una nube de lluvia sobre el tejado
+conjuring a rain cloud over the roof,conjuring a rain cloud over the roof,conjurar una nube de lluvia sobre el tejado
+"A trench opens round the house, and earth smothers the edge.","A trench opens round the house, and earth smothers the edge.",Una zanja se abre alrededor de la casa y la tierra ahoga el borde.
+dug a firebreak round the house,dug a firebreak round the house,abriste un cortafuegos alrededor de la casa
+digging a firebreak round the house,digging a firebreak round the house,abrir un cortafuegos alrededor de la casa
+"The air is pulled away, and the fire starves.","The air is pulled away, and the fire starves.",El aire se retira y el fuego se queda sin aliento.
+pulled the air away from the fire,pulled the air away from the fire,le quitaste el aire al fuego
+pulling the air away from the fire,pulling the air away from the fire,quitarle el aire al fuego
+"Frost creeps over the walls, and the fire stops spreading.","Frost creeps over the walls, and the fire stops spreading.",La escarcha cubre las paredes y el fuego deja de extenderse.
+spread frost over the walls,spread frost over the walls,cubriste las paredes de escarcha
+spreading frost over the walls,spreading frost over the walls,cubrir las paredes de escarcha
+Sand pours over the flames and smothers them.,Sand pours over the flames and smothers them.,La arena cae sobre las llamas y las ahoga.
+smothered the flames in sand,smothered the flames in sand,ahogaste las llamas con arena
+smothering the flames in sand,smothering the flames in sand,ahogar las llamas con arena
+Steel beams brace the roof so it doesn't fall.,Steel beams brace the roof so it doesn't fall.,Vigas de acero apuntalan el tejado para que no caiga.
+braced the roof with steel beams,braced the roof with steel beams,apuntalaste el tejado con vigas de acero
+bracing the roof with steel beams,bracing the roof with steel beams,apuntalar el tejado con vigas de acero
+A damp cloud slows the fire.,A damp cloud slows the fire.,Una nube húmeda frena el fuego.
+wrapped the house in a damp cloud,wrapped the house in a damp cloud,envolviste la casa en una nube húmeda
+wrapping the house in a damp cloud,wrapping the house in a damp cloud,envolver la casa en una nube húmeda
+More fire! The house burns harder!,More fire! The house burns harder!,¡Más fuego! ¡La casa arde con más fuerza!
+conjured more fire into the house,conjured more fire into the house,conjuraste más fuego en la casa
+conjuring more fire into the house,conjuring more fire into the house,conjurar más fuego en la casa
+"A storm cloud keeps striking, and new fires start!","A storm cloud keeps striking, and new fires start!",¡Una nube de tormenta no deja de caer en rayos y prende nuevos fuegos!
+called a storm cloud over the house,called a storm cloud over the house,llamaste a una nube de tormenta sobre la casa
+calling a storm cloud over the house,calling a storm cloud over the house,llamar a una nube de tormenta sobre la casa
+"Dry brambles run from the house to the neighbour's, and the fire runs with them!","Dry brambles run from the house to the neighbour's, and the fire runs with them!","¡Zarzas secas corren de la casa a la del vecino, y el fuego corre con ellas!"
+grew dry brambles to carry the fire,grew dry brambles to carry the fire,hiciste crecer zarzas secas que llevaron el fuego
+growing dry brambles to carry the fire,growing dry brambles to carry the fire,hacer crecer zarzas secas que llevaran el fuego
+The flames pour out of the house and into your hands.,The flames pour out of the house and into your hands.,Las llamas salen de la casa y fluyen a tus manos.
+drew the flames into your hands,drew the flames into your hands,atrajiste las llamas a tus manos
+drawing the flames into your hands,drawing the flames into your hands,atraer las llamas a tus manos
+Create,Create,Crear
+Conjure,Conjure,Conjurar
+Conjuring: element before,Conjuring: element before,Conjurar: elemento anterior
+Conjuring: element after,Conjuring: element after,Conjurar: elemento siguiente
+Conjuring: create or absorb,Conjuring: create or absorb,Conjurar: crear o absorber
+Wheel up,Wheel up,Rueda arriba
+Wheel down,Wheel down,Rueda abajo
+Might,Might,Poderío
++40% damage,+40% damage,+40% de daño
+Ease,Ease,Holgura
+-40% mana,-40% mana,-40% de maná
+Haste,Haste,Presteza
++40% cooldown recovery,+40% cooldown recovery,+40% de recuperación
+Flight,Flight,Vuelo
++40% spell speed,+40% spell speed,+40% de velocidad de los hechizos
+Breadth,Breadth,Amplitud
++40% area,+40% area,+40% de área
+Hold,Hold,Sujeción
++40% longer control and statuses,+40% longer control and statuses,+40% de duración del control y los estados

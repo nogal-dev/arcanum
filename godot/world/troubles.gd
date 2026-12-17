@@ -146,7 +146,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
@@ -214,7 +214,62 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 
 
 static func _found_rows(t: Dictionary) -> Array:
-	return t.found.map(func(f): return [T("Found out: {line}").format({"line": T(kind_of(t.def).line[f.el])}), "+%d %s" % [f.n, el_name(f.el)], MagicData.ELEMENTS[f.el].c])
+	return t.found.map(func(f): return [T("Found out: {line}").format({"line": T(f.get("line", kind_of(t.def).line[f.el]))}), "+%d %s" % [f.n, el_name(f.el)], MagicData.ELEMENTS[f.el].c])
+
+
+## A conjuring reached the trouble (Conjure): what that element does here when created or absorbed, if anything.
+## Returns whether anything answered. A conjuring weighs as much as many spells; a malign one always counts as harm
+## done knowingly (conjuring is deliberate). What it did is kept apart from the spells' work, so the fit and the
+## words at the end can be the conjuring's.
+static func conjure(el: String, verb: String) -> bool:
+	var t: Dictionary = Run.trouble
+	if t.is_empty() or t.after >= 0: return false
+	if Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) > t.def.r + TroubleData.CONJURE.reach: return false
+	var k := kind_of(t.def)
+	var cj: Dictionary = k.get("conjure", {}).get(verb, {}).get(el, {})
+	if cj.is_empty(): return false
+	var dv: float = cj.v
+	t.v = clampf(t.v + dv, 0, 100)
+	var key := "%s:%s" % [verb, el]
+	t.cdid[key] = t.cdid.get(key, 0.0) - dv
+	t.did[el] = t.did.get(el, 0.0) - dv
+	t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + absf(dv) / MARK_FULL)
+	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
+	t.recent -= dv
+	t.last_el = el
+	if dv > 0 and (cj.get("malign", false) or Save.d.notes.has("%s:%s" % [k.id, key])):
+		t.knowing[el] = t.knowing.get(el, 0.0) + dv * (2.0 if cj.get("malign", false) else 1.0)
+	var a: Array = t.def.area
+	Run.txt(t.def.x, a[1] - 96, T(cj.line), MagicData.ELEMENTS[el].c if dv < 0 else "#ff9a7a", true)
+	if t.fx.size() < 8: t.fx.append({"el": el, "help": dv < 0, "at": Vector2(t.def.x, t.def.y)})
+	var note := "%s:%s" % [k.id, key]
+	if not Save.d.notes.has(note):
+		var n := roundi(TroubleData.BASE.mastery * TroubleData.FOUND_OUT)
+		Save.d.notes.append(note)
+		Rules.gain(el, n, false)
+		t.found.append({"el": el, "n": n, "line": cj.line})
+	# absorbing from a trouble blesses that element (once per trouble: one place never gives two)
+	if verb == "absorb" and not t.blessed:
+		t.blessed = true
+		Conjure.offer(el, t.def.id)
+	Save.save()
+	if t.v <= 0: _solve(t)
+	return true
+
+
+## The conjuring of an element that did most of what that element did here (helping or harming), or {}.
+static func _conjured(t: Dictionary, el: String) -> Dictionary:
+	var top := ""
+	for key in t.get("cdid", {}):
+		if key.ends_with(":" + el) and absf(t.cdid[key]) > absf(t.cdid.get(top, 0.0)): top = key
+	if top == "" or absf(t.cdid[top]) * 2 <= absf(t.did.get(el, 0.0)): return {}
+	return kind_of(t.def).conjure[top.get_slice(":", 0)][el]
+
+
+## What an element did here, in words: the conjuring's, if a conjuring did most of it.
+static func _did(t: Dictionary, el: String) -> Array:
+	var cj := _conjured(t, el)
+	return cj.did if not cj.is_empty() else kind_of(t.def).did[el]
 
 
 ## The harm you did knowingly, and the element that did most of it.
@@ -264,6 +319,9 @@ static func _solve(t: Dictionary) -> void:
 			top = t.did[el]
 			best = el
 	var via: Dictionary = k.get("states", {}).get(t.via.get(best, ""), {})
+	# (if a conjuring of that element did most of its work, the conjuring's fit and words are the ones that count)
+	var cj := _conjured(t, best)
+	if not cj.is_empty(): via = {"fit": {best: cj.fit}, "did": {best: cj.did}}
 	var fit_of: String = via.get("fit", {}).get(best, k.fit[best])
 	var fit: String = fit_of if TroubleData.GOOD_FITS.has(fit_of) else "works"
 	var key := "%s:%s" % [k.id, best]
@@ -318,7 +376,7 @@ static func _solve(t: Dictionary) -> void:
 		var how := T("A perfect fit.") if fit == "perfect" else T("A good fit.") if fit == "good" else T("It worked, though slowly.")
 		var did_b: Array = via.get("did", {}).get(best, kd.did[best])
 		var after := cap(T("You {did}.").format({"did": T(did_b[0])})) + " " + how
-		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(kd.did[worst][0])}))
+		if worst != "": after += " " + cap(T("Before that, you {did}.").format({"did": T(_did(t, worst)[0])}))
 		var rows2 := rows.duplicate()
 		rows2.append(total)
 		_record(t, "saved", after, cap(T("You {helped} by {doing}.").format({"helped": T(t.def.helped), "doing": T(did_b[1])})), rows2)
@@ -355,10 +413,10 @@ static func _lose(t: Dictionary) -> void:
 		var after: String
 		var line: String
 		if razed:
-			after = cap(T("You {did} until nothing was left.").format({"did": T(kd.did[worst][0])}))
-			line = cap(T(kd.razed_line).format({"name": name, "doing": T(kd.did[worst][1])}))
+			after = cap(T("You {did} until nothing was left.").format({"did": T(_did(t, worst)[0])}))
+			line = cap(T(kd.razed_line).format({"name": name, "doing": T(_did(t, worst)[1])}))
 		else:
-			after = T(kd.lost_after) + (" " + cap(T("You {did}.").format({"did": T(kd.did[worst][0])})) if worst != "" else "")
+			after = T(kd.lost_after) + (" " + cap(T("You {did}.").format({"did": T(_did(t, worst)[0])})) if worst != "" else "")
 			line = cap(T(kd.lost_line).format({"name": name}))
 		_record(t, "razed" if razed else "lost", after, line, rows)
 	else:

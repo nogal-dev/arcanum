@@ -432,7 +432,11 @@ func mods_for(el: String, form: String) -> Dictionary:
 	if v == null:
 		v = _raw_mods_for(el, form)
 		_memo[mk] = v
-	return v.duplicate()
+	var m: Dictionary = v.duplicate()
+	# blessings from absorbing an element in a trouble, while they last (not memoised: they run out)
+	for b in Save.d.get("blessings", []):
+		if b.el == el and b.until > Save.d.played: m[b.stat] += b.v
+	return m
 
 
 func _raw_mods_for(el: String, form: String) -> Dictionary:
