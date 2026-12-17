@@ -9,14 +9,14 @@ const CONJURE := {"mana": 20, "cast": 1.0, "reach": 320, "move": 60}
 ## The order of the conjuring wheel: round the cover circle, so neighbours are related; after the last, the first.
 const WHEEL := ["fire", "steam", "water", "plant", "frost", "wind", "sand", "earth", "steel", "lightning"]
 ## What absorbing an element in a trouble can bless it with: two are drawn and you pick one; it lasts BLESS_TIME.
-## stat is the spell modifier it raises (Rules.mods_for); one element can hold several, each from a different place.
+## stat is the spell modifier it raises (Rules.mods_for); per words it for each element when the effect differs (each element's own status); one element can hold several, each from a different place.
 const BLESSINGS := [
 	{"id": "might", "stat": "dmg", "v": .4, "name": "Might", "desc": "{el} spells deal 40% more damage"},
 	{"id": "ease", "stat": "mana", "v": -.4, "name": "Ease", "desc": "{el} spells cost 40% less mana"},
-	{"id": "haste", "stat": "cdr", "v": .4, "name": "Haste", "desc": "{el} spells are ready again 40% sooner"},
+	{"id": "haste", "stat": "cdr", "v": .4, "name": "Haste", "desc": "{el} spells recharge 40% faster"},
 	{"id": "flight", "stat": "speed", "v": .4, "name": "Flight", "desc": "{el} spells travel 40% faster"},
-	{"id": "breadth", "stat": "area", "v": .4, "name": "Breadth", "desc": "{el} spells cover 40% more ground"},
-	{"id": "hold", "stat": "statusDur", "v": .4, "name": "Hold", "desc": "What {el} spells cause (slowing, rooting, stunning, burning...) lasts 40% longer"},
+	{"id": "breadth", "stat": "area", "v": .4, "name": "Breadth", "desc": "{el} spells cover 40% more area"},
+	{"id": "linger", "stat": "statusDur", "v": .4, "name": "Lingering", "desc": "", "per": {"fire": "Enemies stay burning 40% longer", "steel": "Enemies stay sundered 40% longer", "earth": "Enemies stay stunned 40% longer", "plant": "Enemies stay rooted 40% longer", "water": "Enemies stay soaked 40% longer", "frost": "Enemies stay chilled 40% longer", "wind": "Wind keeps pushing enemies 40% longer", "lightning": "Enemies stay shocked 40% longer", "steam": "Enemies stay scalded 40% longer", "sand": "Enemies stay scoured 40% longer"}},
 ]
 const BLESS_TIME := 300.0
 

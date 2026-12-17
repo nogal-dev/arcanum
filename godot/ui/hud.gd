@@ -340,7 +340,7 @@ func _conjure_book() -> void:
 		draw_set_transform(Vector2.ZERO)
 	if not C.open: return
 	var W := 300.0
-	var H := 196.0 if offering_now() else 150.0
+	var H := 170.0 if offering_now() else 150.0
 	var top := feet + Vector2(-W / 2, -H - 92)
 	top.x = clampf(top.x, 8, size.x - W - 8)
 	top.y = maxf(8, top.y)

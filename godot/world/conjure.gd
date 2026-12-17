@@ -142,4 +142,5 @@ static func blessing(id: String) -> Dictionary:
 
 ## What a blessing does, in plain words, for an element ("Fire spells deal 40% more damage").
 static func describe(bl: Dictionary, el: String) -> String:
+	if bl.has("per"): return T(bl.per[el])
 	return T(bl.desc).format({"el": T(MagicData.ELEMENTS[el].name).to_lower()})

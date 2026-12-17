@@ -1151,7 +1151,7 @@ All four base elements at mastery 20,All four base elements at mastery 20,Los cu
 +1 level of sight in every tree,+1 level of sight in every tree,+1 nivel de visión en cada árbol
 +4% damage with all magic,+4% damage with all magic,+4% de daño con toda la magia
 +8% mana regeneration,+8% mana regeneration,+8% de regeneración de maná
-+3% cooldown recovery,+3% cooldown recovery,Los hechizos vuelven a estar listos un 3% antes
++3% cooldown recovery,+3% cooldown recovery,Los hechizos se recargan un 3% más rápido
 Purple,Purple,Morado
 Blue,Blue,Azul
 Red,Red,Rojo
@@ -1814,10 +1814,19 @@ Ease,Ease,Holgura
 Haste,Haste,Presteza
 Flight,Flight,Vuelo
 Breadth,Breadth,Amplitud
-Hold,Hold,Sujeción
 {el} spells deal 40% more damage,{el} spells deal 40% more damage,Los hechizos de {el} hacen un 40% más de daño
 {el} spells cost 40% less mana,{el} spells cost 40% less mana,Los hechizos de {el} cuestan un 40% menos de maná
-{el} spells are ready again 40% sooner,{el} spells are ready again 40% sooner,Los hechizos de {el} vuelven a estar listos un 40% antes
 {el} spells travel 40% faster,{el} spells travel 40% faster,Los hechizos de {el} viajan un 40% más rápido
-{el} spells cover 40% more ground,{el} spells cover 40% more ground,Los hechizos de {el} abarcan un 40% más de terreno
-"What {el} spells cause (slowing, rooting, stunning, burning...) lasts 40% longer","What {el} spells cause (slowing, rooting, stunning, burning...) lasts 40% longer","Lo que causan los hechizos de {el} (ralentizar, enraizar, aturdir, quemar...) dura un 40% más"
+{el} spells recharge 40% faster,{el} spells recharge 40% faster,Los hechizos de {el} se recargan un 40% más rápido
+{el} spells cover 40% more area,{el} spells cover 40% more area,Los hechizos de {el} abarcan un 40% más de área
+Enemies stay burning 40% longer,Enemies stay burning 40% longer,Los enemigos siguen ardiendo un 40% más
+Enemies stay sundered 40% longer,Enemies stay sundered 40% longer,Los enemigos siguen fracturados un 40% más
+Enemies stay stunned 40% longer,Enemies stay stunned 40% longer,Los enemigos siguen aturdidos un 40% más
+Enemies stay rooted 40% longer,Enemies stay rooted 40% longer,Los enemigos siguen enraizados un 40% más
+Enemies stay soaked 40% longer,Enemies stay soaked 40% longer,Los enemigos siguen empapados un 40% más
+Enemies stay chilled 40% longer,Enemies stay chilled 40% longer,Los enemigos siguen helados un 40% más
+Wind keeps pushing enemies 40% longer,Wind keeps pushing enemies 40% longer,El viento sigue empujando a los enemigos un 40% más
+Enemies stay shocked 40% longer,Enemies stay shocked 40% longer,Los enemigos siguen electrizados un 40% más
+Enemies stay scalded 40% longer,Enemies stay scalded 40% longer,Los enemigos siguen escaldados un 40% más
+Enemies stay scoured 40% longer,Enemies stay scoured 40% longer,Los enemigos siguen erosionados un 40% más
+Lingering,Lingering,Persistencia
