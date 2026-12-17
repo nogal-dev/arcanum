@@ -457,6 +457,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.54.9 | Godot: karma 0.1. Karma (what you are) weighs intent in troubles; light and darkness teach their own way; reputation (what people know) spreads from each deed along the roads; the village turns warm or cold, then the guard and the alarm (in words for now); the grimoire darkens or brightens; the Self page and the F1 panel |
 | v0.54.10 | Godot: word travels in days (a day and a half per road, faster the graver the deed); good word in stages too: greeted, remembered (with gifts of rest), famous |
 | v0.55 | Godot: the mage without staff, drawn by the Cartographer (v899+): book, cast and run poses with three variants each, the grimoire floating over the book hand and the spell glowing in the other; left-handed is the drawing mirrored |
+| v0.56 | Godot: Pell's farmhouse with the Cartographer's marks for all ten elements (v890), growing with every hit, over every damage state: while it burns, the element that has done most; saved, its saviour; razed, its destroyer. The marks drawn in code are gone |
 
 Decisions made overnight, to check:
 

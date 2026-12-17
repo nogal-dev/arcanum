@@ -2,10 +2,11 @@ extends RefCounted
 ## Troubles in the Godot version: Pell's farmhouse on fire, from test saves. Put out with water balls (thrown at the
 ## walls, which still reach it), with its deed, both pictures, the book opening on it and the aftermath; burned down on
 ## purpose with fire (razed: ruins, and Pell won't talk to you); lost before and burning again, put out (the card);
-## what is left of a sand rescue, and what Pell says about it.
+## what is left of a sand rescue, and what Pell says about it; the marks all ten elements leave on it (v0.56), while it
+## burns, once it is saved and on its ruins.
 ## Run one part alone: node tools/godot/test.mjs troubles <part>
 
-const PARTS := ["saved", "razed", "again", "after"]
+const PARTS := ["saved", "razed", "again", "after", "marks"]
 var t
 var main
 
@@ -149,3 +150,43 @@ func _after() -> void:
 		Save.d.troubles.farmfire.el = el
 		await t.step(3)
 		await t.shot("v054-aftermath-%s.png" % el)
+
+
+func _marks() -> void:
+	_reset()
+	# every element has its marks on the house, over the states the fire leaves (fire itself is the scorch)
+	var missing := []
+	for el in MagicData.ELEMENTS:
+		if el != "fire" and TroubleArt.mark("farmfire", "intact", el, 1, "base", "e") == null: missing.append(el)
+	t.check(missing.is_empty(), "the Cartographer's marks for all ten elements (missing: %s)" % ", ".join(missing))
+	t.check(TroubleArt.mark("farmfire", "scorch", "plant", .5, "base") != TroubleArt.mark("farmfire", "scorch", "plant", 1, "base"), "marks grow with what the element did")
+	await t.from_save("fire")
+	await t.step(5)
+	var hits := 0
+	while Run.trouble.marks.get("plant", 0.0) < .5 and hits < 40:
+		Troubles.hit(Run.trouble.ent, 25, "plant", "ball")
+		hits += 1
+	t.check(Run.trouble.marks.get("plant", 0.0) >= .5 and Run.trouble.marks.get("plant", 0.0) <= 1, "each hit grows the element's marks (%d hits)" % hits)
+	for el in ["plant", "wind", "lightning", "steel"]:
+		Run.trouble.marks = {el: .8}
+		Run.trouble.v = 60.0
+		Run.trouble.wind = "se"
+		await t.step(3)
+		await t.shot("v056-burning-%s.png" % el)
+	Run.trouble.v = 100.0
+	Run.trouble.marks = {"plant": 1.0}
+	await t.step(3)
+	await t.shot("v056-burnt-plant.png")
+	_reset()
+	await t.from_save("fire-done", "", Vector2(540, 1810))
+	await t.step(150)  # the last flames of the burning shots die out
+	for el in MagicData.ELEMENTS:
+		Save.d.troubles.farmfire.el = el
+		Save.d.troubles.farmfire.mark = 1.0
+		Save.d.troubles.farmfire.scar = .2
+		await t.step(3)
+		await t.shot("v056-saved-%s.png" % el)
+	Save.d.troubles.farmfire = {"state": "lost", "at": Save.d.played, "razed": true, "by": "wind", "mark": 1.0, "wind": "e"}
+	await t.step(3)
+	await t.shot("v056-ruin-wind.png")
+	t.check(Troubles.ruined(Troubles.def("farmfire")), "razed with wind: ruins with its streak")

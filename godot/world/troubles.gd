@@ -12,6 +12,9 @@ static func form_name(f: String) -> String: return T(MagicData.FORMS[f].name)
 static var said := {}
 
 
+## How much an element must do to a trouble for its marks to be complete (in units of the bar: two thirds of a fire).
+const MARK_FULL := 45.0
+
 static func kind_of(d: Dictionary) -> Dictionary: return TroubleData.KINDS[d.kind]
 
 
@@ -143,7 +146,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
@@ -156,6 +159,9 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	var dv: float = k.react[el] * dmg / 25
 	t.v = clampf(t.v + dv, 0, 100)
 	t.did[el] = t.did.get(el, 0.0) - dv
+	# what each element leaves on it grows with every hit, helping or not (steel's blades change nothing but stay)
+	if not t.marks.has(el) and el == "wind": t.wind = TroubleArt.dir8(Vector2(t.def.x, t.def.y) - Run.P.position)
+	t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + maxf(absf(k.react[el]), 4.0) * dmg / 25 / MARK_FULL)
 	if form != null and dv < 0: t.forms[form] = t.forms.get(form, 0.0) - dv
 	# switching from hurting to helping (or back) counts from the switch, so the reaction is immediate
 	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
@@ -262,7 +268,7 @@ static func _solve(t: Dictionary) -> void:
 	if first: Save.d.solved.append(key)
 	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
 	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0))}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -317,7 +323,7 @@ static func _lose(t: Dictionary) -> void:
 	if razed: Save.d.razed = int(Save.d.get("razed", 0)) + 1
 	var worst := _worst(t)
 	var kd := kind_of(t.def)
-	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst}
+	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "mark": t.marks.get(worst, 0.0), "wind": t.wind}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
 	rows.append_array(_found_rows(t))

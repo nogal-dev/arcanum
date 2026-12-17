@@ -8,10 +8,7 @@ extends Node2D
 
 var over: Node2D
 var fx: TroubleFX
-## What each element leaves on a building it saved, as the Cartographer's covers.
-const COVER := {"water": "wet", "steam": "wet", "sand": "sand", "frost": "frost", "earth": "mud"}
-
-var house: Array = []  # the building's state: base and roof of the state below, base and roof of the one fading in
+var house: Array = []  # per state (the one below, the one fading in): its base, the element's marks on it, its roof, the marks on the roof
 var groups: Array = []  # each state's base and roof fade together, so the inside never shows through the roof
 
 
@@ -23,7 +20,7 @@ func _ready() -> void:
 		cg.visible = false
 		add_child(cg)
 		groups.append(cg)
-		for k in 2:
+		for k in 4:
 			var s := Sprite2D.new()
 			s.centered = false
 			s.scale = Vector2.ONE * TroubleArt.SCALE
@@ -45,39 +42,60 @@ func _process(_dt: float) -> void:
 
 ## The building's damage state, from the Cartographer: the fire chars it as it grows (intact, then scorched, then
 ## burnt through), it keeps what the fire did once it is out, the scorch of a close call stays while the aftermath
-## lasts, under what the element that saved it left on it (its cover, shaped to the building), and a lost one is
-## ruins. The saved building fades back to the zone's picture as the aftermath wears off.
+## lasts, and a lost one is ruins. Over each state, the marks of the element that has done most to it (Cartographer
+## v890: all ten leave their own: wind's streak downwind, plant's vines, lightning's stars, steel's blades...), as
+## grown as what it did; a saved building wears its saviour's marks, a razed one its destroyer's. The saved building
+## fades back to the zone's picture as the aftermath wears off.
 func _house() -> void:
 	var d: Dictionary = {}
 	for x in TroubleData.TROUBLES:
 		if x.zone == Save.d.zone and TroubleArt.has_building(x.id): d = x
-	var show := []  # [state below, state fading in, how far]
+	var show := []  # [state below, state fading in, how far, alpha of it all]
+	var el := ""
+	var amount := 0.0
+	var dir := "e"
 	if not d.is_empty():
 		var t: Dictionary = Run.trouble
 		var st = Troubles.state(d.id)
 		if not t.is_empty() and t.def == d:
 			var p: float = maxf(t.v if t.after < 0 else 0.0, t.peak) / 100
-			if p < .3: show = ["intact", "scorch", p / .3]
-			elif p < .7: show = ["scorch", "burnt", (p - .3) / .4]
-			else: show = ["burnt", "burnt", 0.0]
-		elif Troubles.ruined(d): show = ["ruin", "ruin", 0.0]
+			if p < .3: show = ["intact", "scorch", p / .3, 1.0]
+			elif p < .7: show = ["scorch", "burnt", (p - .3) / .4, 1.0]
+			else: show = ["burnt", "burnt", 0.0, 1.0]
+			for e in t.marks:
+				if e != "fire" and t.marks[e] > amount:
+					el = e
+					amount = t.marks[e]
+			dir = t.wind
+		elif Troubles.ruined(d):
+			show = ["ruin", "ruin", 0.0, 1.0]
+			if st != null:
+				el = st.get("by", "")
+				amount = st.get("mark", 0.0)
+				dir = st.get("wind", "e")
 		elif st != null and st.state == "done" and Troubles.aftermath_left(d.id) > 0:
-			var cover: String = COVER.get(st.get("el", ""), "")
-			var base := "intact" if cover == "" else cover
-			if st.get("scar", 0.0) > .35: base = "scorch" if cover == "" else "scorch+" + cover
+			var base := "scorch" if st.get("scar", 0.0) > .35 else "intact"
+			el = st.get("el", "")
+			amount = st.get("mark", 1.0)
 			# steam leaves only a damp, fading haze of it; frost melts
-			var A := Troubles.aftermath_left(d.id) * (.6 if st.get("el") == "steam" else 1.0)
-			if st.get("el") == "frost": A *= maxf(.35, 1 - (Save.d.played - st.at) / 400)
+			var A := Troubles.aftermath_left(d.id) * (.6 if el == "steam" else 1.0)
+			if el == "frost": A *= maxf(.35, 1 - (Save.d.played - st.at) / 400)
 			show = [base, base, 0.0, A]
 	for g in groups: g.visible = not show.is_empty()
 	if show.is_empty(): return
 	var at := TroubleArt.building_rect(d.id).position
-	var layers := ["base", "roof", "base", "roof"]
-	for i in 4:
-		var s: Sprite2D = house[i]
-		s.position = at
-		s.texture = TroubleArt.building(d.id, show[0 if i < 2 else 1], layers[i])
-	var all: float = show[3] if show.size() > 3 else 1.0
+	var mat := TroubleArt.marks_rect(d.id).position if el != "" else at
+	var layers := ["base", "roof"]
+	for g in 2:
+		var state: String = show[g]
+		for k in 2:
+			var s: Sprite2D = house[g * 4 + k * 2]
+			s.position = at
+			s.texture = TroubleArt.building(d.id, state, layers[k])
+			var m: Sprite2D = house[g * 4 + k * 2 + 1]
+			m.position = mat
+			m.texture = TroubleArt.mark(d.id, state, el, amount, layers[k], dir) if el != "" else null
+	var all: float = show[3]
 	groups[0].self_modulate.a = all
 	groups[1].self_modulate.a = clampf(show[2], 0, 1) * all
 	groups[1].visible = show[2] > 0
@@ -106,15 +124,7 @@ func _draw() -> void:
 		var art := TroubleArt.has_building(d.id)
 		if st != null and st.state == "done" and left > 0 and (t.is_empty() or t.def != d or t.after >= 0):
 			if art: _aftermath_art(d, st.el, st.get("scar", 0.0), left)
-			else: _aftermath(d, st.el, st.get("scar", 0.0), left)
 		if art and Troubles.ruined(d) and (t.is_empty() or t.def != d): _ruins_art(d)
-		if Troubles.ruined(d):
-			# (the char and the embers are TroubleFX)
-			# razed with wind: ash blown in long streaks across the yard
-			if st.get("razed", false) and st.get("by", "") == "wind":
-				for i in 14:
-					var at := Vector2(a[0] + a[2] * (.6 + hh(i + 90) * .9), a[1] + a[3] * hh(i + 120))
-					_ellipse(self, at, 40 + hh(i) * 70, 5 + hh(i + 3) * 6, -.08, Color(.16, .14, .13, .45))
 
 static func _ellipse(ci: CanvasItem, at: Vector2, rx: float, ry: float, rot: float, c: Color) -> void:
 	var pts := PackedVector2Array()
@@ -181,77 +191,6 @@ func _ruins_art(d: Dictionary) -> void:
 	_stamp("brokenPlanks", 1, _edge(a, 49, 30), 1, -.5)
 	for i in 2: _stamp("roofBits", i, _edge(a, i + 51, 40), 1, hh(i + 3) * 3)
 	_stamp("bucketTipped", 0, Vector2(a[0] + a[2] + 30, a[1] + a[3] - 20), 1, 2.2)
-
-
-## What is left on a building after a fire was put out: the mark of the element that did it (the scorch of a close call is TroubleFX).
-func _aftermath(d: Dictionary, el: String, scar: float, left: float) -> void:
-	var a: Array = d.area
-	var ax: float = a[0]
-	var ay: float = a[1]
-	var aw: float = a[2]
-	var ah: float = a[3]
-	var age: float = Save.d.played - Troubles.state(d.id).at
-	modulate.a = 1
-	var A := left
-	var blob := func(i: float, x: float, y: float, rx: float, ry: float, c: Color, rim := Color(0, 0, 0, .18)):
-		var rot := (hh(i) - .5) * .5
-		var ry2 := minf(ry, rx * .7)
-		_ellipse(self, Vector2(x, y), rx, ry2, rot, Color(c.darkened(.12), c.a * .8 * A))
-		_ellipse(self, Vector2(x - rx * .12, y - ry2 * .18), rx * .7, ry2 * .65, rot, Color(c, c.a * A * .9))
-		var pts := PackedVector2Array()
-		for k in 25:
-			var an := TAU * k / 24
-			pts.append(Vector2(x, y) + Vector2(cos(an) * rx, sin(an) * ry2).rotated(rot))
-		draw_polyline(pts, Color(rim, rim.a * A), 1.5, true)
-	# around the walls: puddles, drifts, heaps...
-	var edge := func(i: float) -> Vector2:
-		var side := floori(hh(i + 300) * 4)
-		var ff := hh(i + 330)
-		match side:
-			0: return Vector2(ax + aw * ff, ay - 14)
-			1: return Vector2(ax + aw * ff, ay + ah + 14)
-			2: return Vector2(ax - 14, ay + ah * ff)
-			_: return Vector2(ax + aw + 14, ay + ah * ff)
-	var box := Rect2(ax, ay, aw, ah)
-	match el:
-		"water":
-			draw_rect(box, Color(.12, .22, .35, .32 * A))
-			for i in 12:
-				var p: Vector2 = edge.call(i)
-				var r := 14 + 18 * hh(i + 7)
-				blob.call(i, p.x, p.y, r, r * .62, Color(.31, .55, .82, .5), Color(.78, .9, 1, .45))
-		"sand":
-			draw_rect(box, Color(.84, .73, .49, .38 * A))
-			for i in 18: blob.call(i, ax + aw * hh(i + 11), ay + ah * hh(i + 13), 20 + 26 * hh(i + 15), 14 + 14 * hh(i + 17), Color(.91, .81, .59, .85), Color(.59, .43, .24, .35))
-			for i in 16:
-				var p: Vector2 = edge.call(i)
-				blob.call(i + 5, p.x, p.y, 30 + 26 * hh(i + 19), 16 + 10 * hh(i + 21), Color(.89, .78, .54, .92), Color(.59, .43, .24, .4))
-			for i in 90: draw_circle(Vector2(ax - 20 + (aw + 40) * hh(i + 400), ay - 20 + (ah + 40) * hh(i + 500)), 1.6, Color(.67, .51, .27, .55 * A))
-		"frost":
-			var melt := maxf(.25, 1 - age / 400)
-			draw_rect(box, Color(.84, .93, 1, .45 * melt * A))
-			for i in 18:
-				var c := Vector2(ax + aw * hh(i + 31), ay + ah * hh(i + 33))
-				var r := 10 + 14 * hh(i + 35)
-				for k in 3:
-					var an := k * PI / 3
-					draw_line(c - Vector2(cos(an), sin(an)) * r, c + Vector2(cos(an), sin(an)) * r, Color(1, 1, 1, .6 * melt * A), 1.5)
-			for i in 16:
-				var x := ax + aw * (i + .5) / 16
-				var h := (8 + 12 * hh(i + 37)) * melt
-				draw_colored_polygon(PackedVector2Array([Vector2(x - 4, ay + ah), Vector2(x + 4, ay + ah), Vector2(x, ay + ah + h)]), Color(.88, .96, 1, .9 * melt * A))
-			for i in 7:
-				var p: Vector2 = edge.call(i + 3)
-				var r := 14 + 16 * hh(i + 39)
-				blob.call(i, p.x, p.y, r, r * .62, Color(.78, .92, 1, .7 * melt), Color(1, 1, 1, .6))
-		"steam":
-			for i in 12: blob.call(i, ax + aw * hh(i + 51), ay + ah * hh(i + 53), 26 + 30 * hh(i + 55), 16 + 16 * hh(i + 57), Color(.16, .16, .18, .28))
-		"earth":
-			draw_rect(box, Color(.31, .22, .13, .3 * A))
-			for i in 20: blob.call(i, ax + aw * hh(i + 61), ay + ah * hh(i + 63), 12 + 20 * hh(i + 65), 10 + 14 * hh(i + 67), Color(.41, .29, .18, .92) if i % 3 else Color(.52, .38, .24, .92), Color(.16, .1, .05, .5))
-			for i in 12:
-				var p: Vector2 = edge.call(i + 7)
-				blob.call(i + 9, p.x, p.y, 26 + 20 * hh(i + 69), 15 + 10 * hh(i + 71), Color(.38, .26, .16, .92), Color(.16, .1, .05, .5))
 
 
 ## Over everything: the fire's bar and countdown, and speech bubbles (left out of the book's pictures).

@@ -1,9 +1,12 @@
 // The art of the Troubles, from the Cartographer's export mode (v889 or later, CARTO.info().api 2):
 // - a building's damage states: intact, scorch, burnt, ruin, each as two layers (base: everything but the roofs;
 //   roof: only the roofs, with their soot and holes), cut to the building plus a margin, pixel-aligned with the zone
-//   picture; and what each element leaves on a saved building, shaped to it (covers: wet, sand, frost, mud), alone
-//   and over a scorch;
+//   picture;
 // - the loose stamps the aftermaths are made of: patches (wet ground, puddles, sand, frost, mud, ash) and rubble.
+// - (Cartographer v890+) the marks each of the ten elements leaves on the building, over each damage state (intact,
+//   scorch, burnt, ruin), at three amounts (a third, two thirds, all), and wind in eight directions: each kept only as
+//   what it adds to that state (the pixels that differ from the plain state), a transparent layer, so 300 of them
+//   stay small. They reach three squares out, past the walls (wind's streak, steel's blades).
 // Usage: node tools/carto/troubles.cjs <path to cartografo.html>
 // Writes godot/assets/troubles/*.png and godot/assets/troubles/art.json (where each picture goes, in map squares).
 const fs = require('fs'), path = require('path');
@@ -11,6 +14,9 @@ const { openCarto, savePng } = require('./carto.cjs');
 const app = process.argv[2];
 if (!app) { console.error('Usage: node tools/carto/troubles.cjs <cartografo.html>'); process.exit(1); }
 const OUT = 'godot/assets/troubles';
+const ELEMENTS = ['fire', 'water', 'earth', 'wind', 'steel', 'plant', 'frost', 'lightning', 'steam', 'sand'];
+const DIRS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
+const MARK_CUTS = [.34, .67, 1];
 
 // The buildings that can be in trouble: the map they are on, and their walls in map squares.
 const BUILDINGS = [
@@ -37,7 +43,7 @@ const STAMPS = [
   const c = await openCarto(app);
   try {
     const info = await c.call(C => { const i = C.info(); return { api: i.api, build: i.build }; });
-    if (!(info.api >= 2) || String(info.build) < 'v889') throw new Error(`the Cartographer must be v889 or later (this one is ${info.build})`);
+    if (!(info.api >= 2) || String(info.build) < 'v890') throw new Error(`the Cartographer must be v890 or later (this one is ${info.build})`);
     const art = { build: info.build, px: 70, buildings: {}, stamps: {} };
     for (const b of BUILDINGS) {
       const doc = JSON.parse(fs.readFileSync(b.map, 'utf8'));
@@ -46,7 +52,6 @@ const STAMPS = [
       const area = { x: x0, y: y0, w: Math.max(...b.rects.map(r => r[0] + r[2])) + 1 - x0, h: Math.max(...b.rects.map(r => r[1] + r[3])) + 1 - y0 };
       art.buildings[b.id] = { area: [area.x, area.y, area.w, area.h], states: {} };
       const states = ['intact', 'scorch', 'burnt', 'ruin'];
-      for (const cover of ['wet', 'sand', 'frost', 'mud']) states.push(cover, 'scorch+' + cover);
       for (const state of states) {
         const st = state.includes('+') ? state.split('+') : state;
         const damage = state === 'intact' ? [] : [{ rects: b.rects, state: st, seed: b.seed }];
@@ -58,6 +63,36 @@ const STAMPS = [
         }
       }
       console.log('building', b.id, area);
+      // the marks: a wider area, then for each state the plain picture and, per element, the difference
+      const m = { x: x0 - 2, y: y0 - 2, w: area.w + 4, h: area.h + 4 };
+      const marks = art.buildings[b.id].marks = { area: [m.x, m.y, m.w, m.h], cuts: MARK_CUTS, files: {} };
+      for (const st of ['intact', 'scorch', 'burnt', 'ruin']) {
+        for (const el of ELEMENTS) for (const dir of el === 'wind' ? DIRS : ['']) for (const amount of MARK_CUTS) for (const layer of ['base', 'roof']) {
+          const plain = st === 'intact' ? [] : [{ rects: b.rects, state: st, seed: b.seed }];
+          const withEl = [{ rects: b.rects, state: st === 'intact' ? el : [st, el], amount, seed: b.seed, ...(dir ? { dir } : {}) }];
+          const png = await c.call(async (C, d, o, p0, p1) => {
+            const a = C.render(d, { ...o, damage: p0 }), z = C.render(d, { ...o, damage: p1 });
+            const load = src => new Promise((ok, no) => { const i = new Image(); i.onload = () => ok(i); i.onerror = no; i.src = src; });
+            const [A, Z] = await Promise.all([load(a), load(z)]);
+            const cv = document.createElement('canvas'); cv.width = Z.width; cv.height = Z.height;
+            const g = cv.getContext('2d'); g.drawImage(A, 0, 0); const pa = g.getImageData(0, 0, cv.width, cv.height);
+            g.clearRect(0, 0, cv.width, cv.height); g.drawImage(Z, 0, 0); const pz = g.getImageData(0, 0, cv.width, cv.height);
+            const da = pa.data, dz = pz.data;
+            let any = false;
+            for (let i = 0; i < dz.length; i += 4)
+              if (Math.abs(da[i] - dz[i]) + Math.abs(da[i + 1] - dz[i + 1]) + Math.abs(da[i + 2] - dz[i + 2]) + Math.abs(da[i + 3] - dz[i + 3]) < 6) dz[i + 3] = 0;
+              else any = true;
+            if (!any) return null;
+            g.putImageData(pz, 0, 0);
+            return cv.toDataURL('image/webp', .82);  // lossy WebP: a fifteenth of the PNG's size, the marks look the same
+          }, doc, { px: 70, bg: 'none', area: m, layer }, plain, withEl);
+          if (!png) continue;  // this element adds nothing to this layer of this state (fire on a scorch, any roof of the ruins)
+          const file = `${b.id}-mark-${st}-${el}${dir ? '-' + dir : ''}-${Math.round(amount * 100)}-${layer}.webp`;
+          savePng(png, path.join(OUT, 'marks', file));
+          marks.files[`${st}-${el}${dir ? '-' + dir : ''}-${Math.round(amount * 100)}-${layer}`] = 'marks/' + file;
+        }
+        console.log('marks', b.id, st);
+      }
     }
     for (const [t, shapes] of STAMPS) {
       art.stamps[t] = [];

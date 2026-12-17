@@ -36,6 +36,32 @@ static func building(id: String, state: String, layer: String) -> Texture2D:
 	return _load(art().buildings[id].states["%s-%s" % [state, layer]])
 
 
+## The marks an element leaves on a building over one of its states (Cartographer v890+): only what the element adds,
+## a transparent layer over a wider area (marks_rect). amount 0..1 picks the drawing for the next amount up (a third,
+## two thirds, all): the Cartographer's pieces only add, so a mark grows by gaining pieces. Wind blows toward dir
+## (n, ne, e...). null when the element adds nothing there (fire over a scorch, any roof of the ruins).
+static func mark(id: String, state: String, el: String, amount: float, layer: String, dir := "e") -> Texture2D:
+	var m: Dictionary = art().buildings[id].get("marks", {})
+	if m.is_empty() or amount <= 0: return null
+	var cut := 1.0
+	for c in m.cuts:
+		if amount <= c + .001:
+			cut = c
+			break
+	var key := "%s-%s%s-%d-%s" % [state, el, "-" + dir if el == "wind" else "", roundi(cut * 100), layer]
+	return _load(m.files[key]) if m.files.has(key) else null
+
+
+static func marks_rect(id: String) -> Rect2:
+	var a: Array = art().buildings[id].marks.area
+	return Rect2(a[0] * TILE, a[1] * TILE, a[2] * TILE, a[3] * TILE)
+
+
+## The eight directions the Cartographer's wind blows toward, from a vector (screen y down: "n" is up).
+static func dir8(v: Vector2) -> String:
+	return ["e", "se", "s", "sw", "w", "nw", "n", "ne"][posmod(roundi(v.angle() / (PI / 4)), 8)]
+
+
 ## A stamp of a kind ("patchSand", "charredBeam"...): its variants cycle with n.
 static func stamp(kind: String, n: int) -> Texture2D:
 	var list: Array = art().get("stamps", {}).get(kind, [])
