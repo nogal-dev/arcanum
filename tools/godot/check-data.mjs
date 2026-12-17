@@ -28,7 +28,8 @@ const diffs = [];
 // What the Godot version has added since the browser froze at v0.48 (v0.57: the scene troubles, Corbin and his cart).
 // Data only in Godot under these paths is expected; anything else that differs still counts.
 const GODOT_ONLY = ['data.world.VILLAGER_LINES.corbin', 'data.world.ZONES.marsh.npcs', 'data.troubles.KINDS.mud', 'data.troubles.TROUBLES.1',
-  'data.troubles.KINDS.drought', 'data.troubles.KINDS.ice', 'data.troubles.TROUBLES.2', 'data.troubles.TROUBLES.3',
+  'data.troubles.KINDS.drought', 'data.troubles.KINDS.ice', 'data.troubles.TROUBLES.2', 'data.troubles.TROUBLES.3', 'data.troubles.KINDS.rocks', 'data.troubles.KINDS.fog', 'data.troubles.TROUBLES.4', 'data.troubles.TROUBLES.5',
+  'data.world.VILLAGER_LINES.dunstan', 'data.world.VILLAGER_LINES.odo', 'data.world.ZONES.quarry.npcs', 'data.world.ZONES.crag.npcs',
   'data.world.VILLAGER_LINES.wenna', 'data.world.VILLAGER_LINES.ilse', 'data.world.ZONES.cinder.npcs', 'data.world.ZONES.rime.npcs',
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
 

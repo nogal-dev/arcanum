@@ -1,0 +1,6 @@
+{
+ "name": "Test Mage", "race": "human", "robe": "purple", "first": "earth", "zone": "quarry", "px": 3640, "py": 2050,
+ "lvl": 4, "played": 1000,
+ "levels": {"earth": 4, "fire": 3, "water": 3, "ball": 4},
+ "slots": [{"el": "earth", "form": "ball"}, {"el": "fire", "form": "ball"}, {"el": "water", "form": "ball"}, {"el": null, "form": null}]
+}

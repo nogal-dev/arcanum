@@ -48,6 +48,10 @@ func _play(sc: Dictionary, at: Vector2) -> Dictionary:
 	_xp0 = Save.d.xp.duplicate()
 	_picks0 = Save.d.picks.duplicate()
 	Run.clear_zone()
+	# no troubles here: the browser has none in the quarry, and the rockslide's stand-in would take hits
+	Save.d.troubles = {}
+	for x in TroubleData.TROUBLES: Save.d.troubles[x.id] = {"state": "done", "at": -1e9, "el": "earth", "fit": "perfect"}
+	Run.trouble = {}
 	Run.cds = [0.0, 0.0, 0.0, 0.0]
 	Run.retort = false
 	Run.sanct = 0.0

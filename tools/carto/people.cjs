@@ -16,6 +16,7 @@ const PEOPLE = [
   ['tobin', { t: 'npcCaptainTop', col: 'blue' }], ['maren', { t: 'npcElderWomanTop', col: 'blue' }], ['ysolde', { t: 'npcTavernMaidTop', col: 'red' }],
   ['pell', { t: 'npcFarmerTop' }], ['harl', { t: 'npcGuardTop', col: 'red' }], ['bram', { t: 'npcBoyTop', col: 'ochre' }],
   ['corbin', { t: 'npcMerchantTop', col: 'ochre' }], ['wenna', { t: 'npcFisherTop', col: 'green' }], ['ilse', { t: 'npcInnkeeperTop', col: 'blue' }],
+  ['dunstan', { t: 'npcSmithTop', col: 'ochre' }], ['odo', { t: 'npcBardTop', col: 'red' }],
 ];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };
 const RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc'];

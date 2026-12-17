@@ -8,6 +8,7 @@ extends Node2D
 
 const FADE := .4
 const TOP := {"winch": 5}
+const BOLT := ["animal"]  # pieces that run off when they leave the scene (the mule); the rest just go (a blasted rock)
 var def: Dictionary
 var _ground: Array[Sprite2D] = []
 var _pieces := {}  # name → Sprite2D
@@ -34,11 +35,75 @@ func setup(d: Dictionary) -> void:
 		s.z_as_relative = false
 		add_child(s)
 		_pieces[p] = s
+	if Troubles.kind_of(d).get("fog", false):
+		_fog = Fog.new()
+		_fog.size = Vector2(TroubleArt.scene(d.id).w, TroubleArt.scene(d.id).h) * TroubleArt.PX
+		add_child(_fog)
 	_update(0.0, true)
+
+
+var _fog: Fog
 
 
 func _process(dt: float) -> void:
 	_update(dt, false)
+	if _fog != null: _fog.want = _fog_want()
+
+
+## How thick the fog is: with the bar while it lasts, thick on a road lost to it, gone once cleared.
+func _fog_want() -> float:
+	var t: Dictionary = Run.trouble
+	var st = Troubles.state(def.id)
+	if not t.is_empty() and t.def == def and t.after < 0: return .25 + t.v / 100.0 * .75
+	if st != null and st.state == "lost" and Troubles.ruined(def): return 1.0
+	if st != null and st.state == "done": return 0.0
+	return .25 + Troubles.kind_of(def).start / 100.0 * .75
+
+
+## The fog: soft white puffs drifting along the road and well past it, over everything, you included.
+class Fog extends Node2D:
+	const PUFFS := 46
+	var size := Vector2.ONE
+	var want := 0.0
+	var now := -1.0
+	var _p := []
+	static var _tex: Texture2D
+
+	func _ready() -> void:
+		z_index = 6
+		z_as_relative = false
+		if _tex == null:
+			var g := Gradient.new()
+			g.set_color(0, Color(1, 1, 1, 1))
+			g.set_color(1, Color(1, 1, 1, 0))
+			var gt := GradientTexture2D.new()
+			gt.gradient = g
+			gt.fill = GradientTexture2D.FILL_RADIAL
+			gt.fill_from = Vector2(.5, .5)
+			gt.fill_to = Vector2(1, .5)
+			gt.width = 128
+			gt.height = 128
+			_tex = gt
+		for i in PUFFS:
+			_p.append({"x": randf_range(-.8, .8), "y": randf_range(-1.1, 1.1), "r": randf_range(.9, 1.7), "v": randf_range(.02, .06), "a": randf_range(.5, 1.0)})
+
+	func _process(dt: float) -> void:
+		now = want if now < 0 else move_toward(now, want, dt / 2.5)
+		for p in _p:
+			p.x += p.v * dt
+			if p.x > .85: p.x -= 1.7
+		visible = now > .01
+		queue_redraw()
+
+	func _draw() -> void:
+		if Run.quiet: return
+		var ext := Vector2(size.x * 1.5, size.y * 2.2)
+		for p in _p:
+			var c := Vector2(p.x * ext.x, p.y * ext.y / 2)
+			# fading at the ends of the strip, so it has no hard edge
+			var edge: float = clampf((.85 - absf(p.x)) / .25, 0, 1)
+			var rad: float = p.r * size.y * .55
+			draw_texture_rect(_tex, Rect2(c - Vector2(rad, rad), Vector2(rad, rad) * 2), false, Color(.9, .93, .96, now * p.a * edge * .7))
 
 
 ## What the scene looks like now: [stage, state, element, amount, pieces there?]. The stages are the kind's, from
@@ -99,7 +164,7 @@ func _update(dt: float, now: bool) -> void:
 		var s: Sprite2D = _pieces[p]
 		var info = parts.get(p)
 		var tex = look.get(p)
-		if info == null and s.visible and s.texture != null and not now and w[4]:
+		if info == null and s.visible and s.texture != null and not now and w[4] and BOLT.has(p):
 			# gone from the scene while you watched (the mule that bolted): it runs off
 			_bolt[p] = _bolt.get(p, 0.0) + dt
 			s.position += Vector2(520, 0) * dt

@@ -28,6 +28,11 @@ const SCENES = [
   { id: 'dryfield', scene: 'dryField', seed: 3, stages: ['dry', 'dead'], pieces: [], states: { frosted: ['fire', 'steam'] } },
   { id: 'frozenwell', scene: 'frozenWell', seed: 4, stages: ['frozen'], pieces: ['winch'], states: { vined: ['fire'] },
     overdone: ['earth', 'lightning'] },
+  // the big rocks are a list of pieces (rock0, rock1...): earth rolls them aside, lightning blasts them (gone)
+  { id: 'rockslide', scene: 'rockslide', seed: 6, stages: ['blocked'], pieces: [], lists: { rock: 'rocks' },
+    states: { frozen: ['fire', 'steam'], bound: ['fire'] } },
+  // the fog itself is drawn by Godot; the scene is the road and what each element leaves on it
+  { id: 'fogroad', scene: 'foggyRoad', seed: 2, stages: ['foggy'], pieces: [] },
 ];
 
 // The buildings that can be in trouble: the map they are on, and their walls in map squares.
@@ -109,7 +114,7 @@ const STAMPS = [
     art.scenes = {};
     for (const sc of SCENES) {
       const info = await c.call((C, k) => C.info().troubles[k], sc.scene);
-      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, pieces: sc.pieces, looks: {} };
+      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, pieces: [...sc.pieces], looks: {} };
       const looks = [];
       for (const stage of sc.stages) {
         looks.push({ stage });
@@ -130,6 +135,16 @@ const STAMPS = [
           return cv.toDataURL('image/webp', .85);
         }, src);
         const look = out.looks[key] = { parts: await c.call((C, k, oo) => C.parts(k, oo), sc.scene, opts) };
+        // a list of pieces becomes one piece per item, named by its index; one that is gone is null
+        const listed = [];
+        for (const [part, list] of Object.entries(sc.lists || {})) {
+          (look.parts[list] || []).forEach((it, n) => {
+            look.parts[part + n] = it.gone ? null : { ...it, rot: 0 };  // (each comes already turned as in the scene)
+            listed.push([part + n, part, n]);
+            if (!out.pieces.includes(part + n)) out.pieces.push(part + n);
+          });
+          delete look.parts[list];
+        }
         const save = async (name, src) => {
           const png = await webp(src); if (!png) return;
           const file = `scenes/${sc.id}-${key}-${name}.webp`; savePng(png, path.join(OUT, file)); look[name] = file;
@@ -138,6 +153,10 @@ const STAMPS = [
         for (const part of sc.pieces) {
           if (look.parts[part] === null) continue;  // gone (the mule that bolted)
           await save(part, await c.call((C, k, oo, p) => C.stamp(k, { ...oo, part: p }), sc.scene, opts, part));
+        }
+        for (const [name, part, n] of listed) {
+          if (look.parts[name] === null) continue;
+          await save(name, await c.call((C, k, oo, p, n) => C.stamp(k, { ...oo, part: p, n }), sc.scene, opts, part, n));
         }
       }
       console.log('scene', sc.id, looks.length, 'looks');

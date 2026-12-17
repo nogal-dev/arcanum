@@ -227,8 +227,10 @@ func _spawn(tier: String) -> void:
 
 
 func _clear() -> void:
-	for e in Run.E: e.queue_free()
-	Run.E = []
+	# (a trouble's stand-in stays: it is how spells reach the trouble, not a creature)
+	for e in Run.E:
+		if not e.trouble: e.queue_free()
+	Run.E = Run.E.filter(func(e): return e.trouble)
 
 
 func _process(_dt: float) -> void:

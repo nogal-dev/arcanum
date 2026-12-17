@@ -7,7 +7,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await t.new_game("quarry", Vector2(3840, 2010))
+	await t.new_game("quarry", Vector2(3840, 1700))  # (away from the rockslide on the road)
 	var world: GameWorld = t.main.world
 	var P: Player = world.player
 	var panel: DebugPanel = t.main.debug
@@ -24,7 +24,8 @@ func run(runner) -> void:
 	panel._spawn("normal")
 	panel._spawn("elite")
 	await t.step(2)
-	t.check(Run.E.size() == 8, "the panel set out 8 creatures: %d" % Run.E.size())
+	var foes := Run.E.filter(func(e): return e.trouble == "")  # (the quarry's rockslide has its stand-in too)
+	t.check(foes.size() == 8, "the panel set out 8 creatures: %d" % foes.size())
 	var hp0: float = Run.E.reduce(func(a, e): return a + e.hp, 0.0)
 	world.test_input = {"slots": [false, true, false, false], "aim": aim}
 	await t.step(1)

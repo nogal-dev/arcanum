@@ -8,7 +8,7 @@ extends RefCounted
 ## sunk with water.
 ## Run one part alone: node tools/godot/test.mjs troubles <part>
 
-const PARTS := ["saved", "razed", "again", "after", "marks", "cart", "cart_frozen", "cart_lost", "field", "field_frost", "well", "well_burst"]
+const PARTS := ["saved", "razed", "again", "after", "marks", "cart", "cart_frozen", "cart_lost", "field", "field_frost", "well", "well_burst", "rocks", "rocks_bound", "fog", "fog_lost"]
 var t
 var main
 
@@ -226,8 +226,12 @@ func _cart_start(save := "cart") -> void:
 	await t.step(5)
 
 
-## The book opens on a new deed; close it and let the world show again.
+## The book opens on a new deed (once its picture is taken); wait for it, close it and let the world show again.
 func _shut(n := 20) -> void:
+	var k := 0
+	while main.book.mode == "" and k < 400:
+		await t.step(5)
+		k += 5
 	main.book.close()
 	await t.step(n)
 
@@ -369,3 +373,66 @@ func _cart_lost() -> void:
 	main.book.close()
 	await t.step(20)
 	await t.shot("v057-cart-sunk.png")
+
+
+func _rocks() -> void:
+	await _cart_start("rocks")
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "rockslide", "a rockslide blocks the quarry road")
+	await t.step(30)
+	await t.shot("v059-rocks-blocked.png")
+	await _cart_hit("earth", func(): return Run.trouble.is_empty() or Run.trouble.marks.get("earth", 0.0) > .6)
+	await t.step(30)
+	await t.shot("v059-rocks-rolling.png")
+	await _cart_cast(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 40)
+	var st = Save.d.troubles.get("rockslide")
+	t.check(st != null and st.state == "done" and st.el == "earth" and st.fit == "perfect", "earth rolls the rocks aside: a perfect fit")
+	await t.step(140)
+	await _shut(60)
+	await t.shot("v059-rocks-cleared.png")
+	t.check(Quests.talk("dunstan", func(): pass, func(): pass).text == tr(Troubles.def("rockslide").memory.soon.earth), "Dunstan remembers the earth")
+
+
+func _rocks_bound() -> void:
+	await _cart_start("rocks")
+	await _cart_hit("plant", func(): return Run.trouble.is_empty() or Run.trouble.state == "bound")
+	t.check(not Run.trouble.is_empty() and Run.trouble.state == "bound", "roots bind the rocks")
+	await t.step(20)
+	await t.shot("v059-rocks-bound.png")
+	var v: float = Run.trouble.v
+	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	t.check(Run.trouble.v > v, "bound rocks don't roll: earth makes it worse")
+	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	t.check(Run.trouble.state == "", "fire burns the roots away")
+	v = Run.trouble.v
+	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	t.check(Run.trouble.v < v, "then earth rolls them again")
+	await _cart_hit("lightning", func(): return Run.trouble.is_empty() or Run.trouble.marks.get("lightning", 0.0) > .5)
+	await t.step(30)
+	await t.shot("v059-rocks-blasted.png")
+
+
+func _fog() -> void:
+	await _cart_start("fog")
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "fogroad", "Odo's caravan is lost in the fog on the Stormcrag road")
+	Run.trouble.v = 85.0
+	await t.step(200)
+	await t.shot("v059-fog-thick.png")
+	Run.trouble.v = 60.0
+	await _cart_cast(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 40)
+	var st = Save.d.troubles.get("fogroad")
+	t.check(st != null and st.state == "done" and st.el == "wind" and st.fit == "perfect", "wind blows the fog away: a perfect fit")
+	await t.step(140)
+	await _shut(120)
+	await t.shot("v059-fog-cleared.png")
+	t.check(Quests.talk("odo", func(): pass, func(): pass).text == tr(Troubles.def("fogroad").memory.soon.wind), "Odo remembers the wind")
+
+
+func _fog_lost() -> void:
+	await _cart_start("fog")
+	Run.trouble.v = 96.0
+	await _cart_cast(2, func(): return Run.trouble.is_empty(), 40)
+	var st = Save.d.troubles.get("fogroad")
+	t.check(st != null and st.state == "lost" and st.by == "water", "water thickens it until the caravan is lost")
+	await t.step(140)
+	await _shut(60)
+	await t.shot("v059-fog-lost.png")

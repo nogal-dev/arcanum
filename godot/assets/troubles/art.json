@@ -2901,6 +2901,2782 @@
      "winch": "scenes/frozenwell-frozen-overdone-lightning-100-winch.webp"
     }
    }
+  },
+  "rockslide": {
+   "scene": "rockslide",
+   "w": 5,
+   "h": 4,
+   "cuts": [
+    0.34,
+    0.67,
+    1
+   ],
+   "pieces": [
+    "rock0",
+    "rock1",
+    "rock2",
+    "rock3",
+    "rock4"
+   ],
+   "looks": {
+    "blocked---": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked----ground.webp",
+     "rock0": "scenes/rockslide-blocked----rock0.webp",
+     "rock1": "scenes/rockslide-blocked----rock1.webp",
+     "rock2": "scenes/rockslide-blocked----rock2.webp",
+     "rock3": "scenes/rockslide-blocked----rock3.webp",
+     "rock4": "scenes/rockslide-blocked----rock4.webp"
+    },
+    "blocked--fire-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--fire-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--fire-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--fire-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--fire-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--fire-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--fire-34-rock4.webp"
+    },
+    "blocked--fire-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--fire-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--fire-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--fire-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--fire-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--fire-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--fire-67-rock4.webp"
+    },
+    "blocked--fire-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--fire-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--fire-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--fire-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--fire-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--fire-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--fire-100-rock4.webp"
+    },
+    "blocked--water-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.6,
+       "y": 0.8,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 2.03,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.29,
+       "y": 1.98,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.45,
+       "y": 2.38,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.99,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--water-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--water-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--water-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--water-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--water-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--water-34-rock4.webp"
+    },
+    "blocked--water-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.86,
+       "y": 0.72,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 2.29,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.56,
+       "y": 2.06,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.71,
+       "y": 2.3,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 4.25,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--water-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--water-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--water-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--water-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--water-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--water-67-rock4.webp"
+    },
+    "blocked--water-100": {
+     "parts": {
+      "rock0": {
+       "x": 4.13,
+       "y": 0.63,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 2.56,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.82,
+       "y": 2.14,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.97,
+       "y": 2.21,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 4.52,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--water-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--water-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--water-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--water-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--water-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--water-100-rock4.webp"
+    },
+    "blocked--earth-34": {
+     "parts": {
+      "rock0": {
+       "x": 0.5,
+       "y": 1.03,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 1.56,
+       "y": 2.99,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--earth-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--earth-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--earth-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--earth-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--earth-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--earth-34-rock4.webp"
+    },
+    "blocked--earth-67": {
+     "parts": {
+      "rock0": {
+       "x": 0.5,
+       "y": 1.03,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 3.76,
+       "y": 1.15,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 1.6,
+       "y": 1.92,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.74,
+       "y": 2.27,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 0.5,
+       "y": 2.97,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--earth-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--earth-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--earth-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--earth-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--earth-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--earth-67-rock4.webp"
+    },
+    "blocked--earth-100": {
+     "parts": {
+      "rock0": {
+       "x": 0.5,
+       "y": 1.03,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 4.5,
+       "y": 1.03,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 0.5,
+       "y": 2,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 4.5,
+       "y": 2,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 0.5,
+       "y": 2.97,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--earth-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--earth-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--earth-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--earth-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--earth-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--earth-100-rock4.webp"
+    },
+    "blocked--wind-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--wind-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--wind-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--wind-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--wind-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--wind-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--wind-34-rock4.webp"
+    },
+    "blocked--wind-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--wind-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--wind-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--wind-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--wind-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--wind-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--wind-67-rock4.webp"
+    },
+    "blocked--wind-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--wind-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--wind-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--wind-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--wind-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--wind-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--wind-100-rock4.webp"
+    },
+    "blocked--steel-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steel-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steel-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steel-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steel-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steel-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steel-34-rock4.webp"
+    },
+    "blocked--steel-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steel-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steel-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steel-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steel-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steel-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steel-67-rock4.webp"
+    },
+    "blocked--steel-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 1,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steel-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steel-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steel-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steel-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steel-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steel-100-rock4.webp"
+    },
+    "blocked--plant-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--plant-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--plant-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--plant-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--plant-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--plant-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--plant-34-rock4.webp"
+    },
+    "blocked--plant-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--plant-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--plant-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--plant-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--plant-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--plant-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--plant-67-rock4.webp"
+    },
+    "blocked--plant-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--plant-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--plant-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--plant-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--plant-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--plant-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--plant-100-rock4.webp"
+    },
+    "blocked--frost-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--frost-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--frost-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--frost-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--frost-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--frost-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--frost-34-rock4.webp"
+    },
+    "blocked--frost-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--frost-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--frost-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--frost-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--frost-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--frost-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--frost-67-rock4.webp"
+    },
+    "blocked--frost-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--frost-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--frost-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--frost-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--frost-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--frost-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--frost-100-rock4.webp"
+    },
+    "blocked--lightning-34": {
+     "parts": {
+      "rock0": null,
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": null
+     },
+     "ground": "scenes/rockslide-blocked--lightning-34-ground.webp",
+     "rock1": "scenes/rockslide-blocked--lightning-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--lightning-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--lightning-34-rock3.webp"
+    },
+    "blocked--lightning-67": {
+     "parts": {
+      "rock0": null,
+      "rock1": null,
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": null
+     },
+     "ground": "scenes/rockslide-blocked--lightning-67-ground.webp",
+     "rock2": "scenes/rockslide-blocked--lightning-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--lightning-67-rock3.webp"
+    },
+    "blocked--lightning-100": {
+     "parts": {
+      "rock0": null,
+      "rock1": null,
+      "rock2": null,
+      "rock3": null,
+      "rock4": null
+     },
+     "ground": "scenes/rockslide-blocked--lightning-100-ground.webp"
+    },
+    "blocked--steam-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steam-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steam-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steam-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steam-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steam-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steam-34-rock4.webp"
+    },
+    "blocked--steam-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steam-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steam-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steam-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steam-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steam-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steam-67-rock4.webp"
+    },
+    "blocked--steam-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steam-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steam-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steam-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steam-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steam-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steam-100-rock4.webp"
+    },
+    "blocked--sand-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--sand-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked--sand-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--sand-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--sand-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--sand-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--sand-34-rock4.webp"
+    },
+    "blocked--sand-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--sand-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked--sand-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--sand-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--sand-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--sand-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--sand-67-rock4.webp"
+    },
+    "blocked--sand-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--sand-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--sand-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--sand-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--sand-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--sand-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--sand-100-rock4.webp"
+    },
+    "blocked-frozen--": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen---ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen---rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen---rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen---rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen---rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen---rock4.webp"
+    },
+    "blocked-frozen-fire-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-fire-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-fire-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-fire-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-fire-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-fire-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-fire-34-rock4.webp"
+    },
+    "blocked-frozen-fire-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-fire-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-fire-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-fire-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-fire-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-fire-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-fire-67-rock4.webp"
+    },
+    "blocked-frozen-fire-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-fire-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-fire-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-fire-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-fire-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-fire-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-fire-100-rock4.webp"
+    },
+    "blocked-frozen-steam-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-steam-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-steam-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-steam-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-steam-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-steam-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-steam-34-rock4.webp"
+    },
+    "blocked-frozen-steam-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-steam-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-steam-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-steam-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-steam-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-steam-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-steam-67-rock4.webp"
+    },
+    "blocked-frozen-steam-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-frozen-steam-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked-frozen-steam-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-frozen-steam-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-frozen-steam-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-frozen-steam-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-frozen-steam-100-rock4.webp"
+    },
+    "blocked-bound--": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-bound---ground.webp",
+     "rock0": "scenes/rockslide-blocked-bound---rock0.webp",
+     "rock1": "scenes/rockslide-blocked-bound---rock1.webp",
+     "rock2": "scenes/rockslide-blocked-bound---rock2.webp",
+     "rock3": "scenes/rockslide-blocked-bound---rock3.webp",
+     "rock4": "scenes/rockslide-blocked-bound---rock4.webp"
+    },
+    "blocked-bound-fire-34": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-bound-fire-34-ground.webp",
+     "rock0": "scenes/rockslide-blocked-bound-fire-34-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-bound-fire-34-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-bound-fire-34-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-bound-fire-34-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-bound-fire-34-rock4.webp"
+    },
+    "blocked-bound-fire-67": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-bound-fire-67-ground.webp",
+     "rock0": "scenes/rockslide-blocked-bound-fire-67-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-bound-fire-67-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-bound-fire-67-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-bound-fire-67-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-bound-fire-67-rock4.webp"
+    },
+    "blocked-bound-fire-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-bound-fire-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked-bound-fire-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-bound-fire-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-bound-fire-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-bound-fire-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-bound-fire-100-rock4.webp"
+    }
+   }
+  },
+  "fogroad": {
+   "scene": "foggyRoad",
+   "w": 8,
+   "h": 3,
+   "cuts": [
+    0.34,
+    0.67,
+    1
+   ],
+   "pieces": [],
+   "looks": {
+    "foggy---": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy----ground.webp"
+    },
+    "foggy--fire-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--fire-34-ground.webp"
+    },
+    "foggy--fire-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--fire-67-ground.webp"
+    },
+    "foggy--fire-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--fire-100-ground.webp"
+    },
+    "foggy--water-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--water-34-ground.webp"
+    },
+    "foggy--water-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--water-67-ground.webp"
+    },
+    "foggy--water-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--water-100-ground.webp"
+    },
+    "foggy--earth-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--earth-34-ground.webp"
+    },
+    "foggy--earth-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--earth-67-ground.webp"
+    },
+    "foggy--earth-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--earth-100-ground.webp"
+    },
+    "foggy--wind-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--wind-34-ground.webp"
+    },
+    "foggy--wind-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--wind-67-ground.webp"
+    },
+    "foggy--wind-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--wind-100-ground.webp"
+    },
+    "foggy--steel-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steel-34-ground.webp"
+    },
+    "foggy--steel-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steel-67-ground.webp"
+    },
+    "foggy--steel-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steel-100-ground.webp"
+    },
+    "foggy--plant-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--plant-34-ground.webp"
+    },
+    "foggy--plant-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--plant-67-ground.webp"
+    },
+    "foggy--plant-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--plant-100-ground.webp"
+    },
+    "foggy--frost-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--frost-34-ground.webp"
+    },
+    "foggy--frost-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--frost-67-ground.webp"
+    },
+    "foggy--frost-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--frost-100-ground.webp"
+    },
+    "foggy--lightning-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--lightning-34-ground.webp"
+    },
+    "foggy--lightning-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--lightning-67-ground.webp"
+    },
+    "foggy--lightning-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--lightning-100-ground.webp"
+    },
+    "foggy--steam-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steam-34-ground.webp"
+    },
+    "foggy--steam-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steam-67-ground.webp"
+    },
+    "foggy--steam-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steam-100-ground.webp"
+    },
+    "foggy--sand-34": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--sand-34-ground.webp"
+    },
+    "foggy--sand-67": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--sand-67-ground.webp"
+    },
+    "foggy--sand-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--sand-100-ground.webp"
+    }
+   }
   }
  }
 }

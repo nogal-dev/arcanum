@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.58, the Troubles as scenes (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.59, the Troubles as scenes (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -460,6 +460,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.58,
 | v0.56 | Godot: Pell's farmhouse with the Cartographer's marks for all ten elements (v890), growing with every hit, over every damage state: while it burns, the element that has done most; saved, its saviour; razed, its destroyer. The marks drawn in code are gone |
 | v0.57 | Godot: the scene engine (Cartographer v891+) and the second trouble, Corbin's cart stuck in the Saltmarsh mud: ground and loose pieces (cart, mule) per stage, state and element; frost freezes the mud and heat thaws it worse; lightning makes the mule bolt and, overdone, burns the cart (razed); solved, the cart drives away |
 | v0.58 | Godot: Wenna's field dying of drought on the Cinder Road and the frozen Rimewater well with Ilse, from the Cartographer's scenes; help through a state (frost thawed into water by fire) keeps that state's fit, words and look; a blow too strong bursts the well |
+| v0.59 | Godot: the rockslide on the quarry road (Dunstan) and the fog on the Stormcrag road (Odo's caravan): rocks as moving pieces, frozen and bound rocks that earth can't roll, a fog drawn over everything as thick as the bar. Each starter road has its trouble |
 
 Decisions made overnight, to check:
 
