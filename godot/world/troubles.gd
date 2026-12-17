@@ -146,7 +146,7 @@ static func _begin(d: Dictionary) -> void:
 	e.visible = false
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
-		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
+		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
 	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
@@ -156,12 +156,26 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	var t: Dictionary = Run.trouble
 	if t.is_empty() or t.ent != e or t.after >= 0: return
 	var k := kind_of(t.def)
-	var dv: float = k.react[el] * dmg / 25
+	# a state (frozen mud...) changes how some elements react, and some of them undo it
+	var st_def: Dictionary = k.get("states", {}).get(t.state, {})
+	var dv: float = st_def.get("react", {}).get(el, k.react[el]) * dmg / 25
+	if st_def.get("clear", []).has(el): t.state = ""
 	t.v = clampf(t.v + dv, 0, 100)
 	t.did[el] = t.did.get(el, 0.0) - dv
 	# what each element leaves on it grows with every hit, helping or not (steel's blades change nothing but stay)
 	if not t.marks.has(el) and el == "wind": t.wind = TroubleArt.dir8(Vector2(t.def.x, t.def.y) - Run.P.position)
 	t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + maxf(absf(k.react[el]), 4.0) * dmg / 25 / MARK_FULL)
+	# an element that has done enough leaves the scene in its state (frost freezes the mud)
+	for s in k.get("states", {}):
+		var sd: Dictionary = k.states[s]
+		if t.state == "" and sd.by == el and t.did.get(el, 0.0) >= sd.at and not sd.clear.has(el):
+			t.state = s
+			Run.txt(t.def.x, t.def.area[1] - 70, T(sd.line), MagicData.ELEMENTS[el].c, true)
+	# and one used too hard ruins it outright (lightning burns the cart to ash)
+	if k.get("overdone", {}).has(el) and t.marks[el] >= k.overdone[el]:
+		t.overdone = el
+		_lose(t)
+		return
 	if form != null and dv < 0: t.forms[form] = t.forms.get(form, 0.0) - dv
 	# switching from hurting to helping (or back) counts from the switch, so the reaction is immediate
 	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
@@ -268,7 +282,7 @@ static func _solve(t: Dictionary) -> void:
 	if first: Save.d.solved.append(key)
 	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
 	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0))}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.state}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -319,11 +333,12 @@ static func _lose(t: Dictionary) -> void:
 	for el in t.did:
 		if t.did[el] < 0: harm -= t.did[el]
 		else: help += t.did[el]
-	var razed := harm > 20 and harm > help
+	var razed: bool = (harm > 20 and harm > help) or t.overdone != ""
 	if razed: Save.d.razed = int(Save.d.get("razed", 0)) + 1
-	var worst := _worst(t)
+	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
-	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "mark": t.marks.get(worst, 0.0), "wind": t.wind}
+	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "mark": t.marks.get(worst, 0.0), "wind": t.wind,
+		"look": "overdone" if t.overdone != "" else t.state}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])
 	rows.append_array(_found_rows(t))
@@ -334,13 +349,13 @@ static func _lose(t: Dictionary) -> void:
 		var line: String
 		if razed:
 			after = cap(T("You {did} until nothing was left.").format({"did": T(kd.did[worst][0])}))
-			line = cap(T("You burned {name} to the ground, {doing}.").format({"name": name, "doing": T(kd.did[worst][1])}))
+			line = cap(T(kd.razed_line).format({"name": name, "doing": T(kd.did[worst][1])}))
 		else:
-			after = T("The fire took it before you could put it out.") + (" " + cap(T("You {did}.").format({"did": T(kd.did[worst][0])})) if worst != "" else "")
-			line = cap(T("{name} burned down while you were there.").format({"name": name}))
+			after = T(kd.lost_after) + (" " + cap(T("You {did}.").format({"did": T(kd.did[worst][0])})) if worst != "" else "")
+			line = cap(T(kd.lost_line).format({"name": name}))
 		_record(t, "razed" if razed else "lost", after, line, rows)
 	else:
-		Run.card = {"title": cap(T("{name} burned to the ground").format({"name": name}) if razed else T("{name} burned down").format({"name": name})),
+		Run.card = {"title": cap(T(kd.razed_title).format({"name": name}) if razed else T(kd.lost_title).format({"name": name})),
 			"sub": "%s: %s" % [who_name(t.def), T(t.def.lost)], "rows": rows, "c": "#c07060", "good": false, "big": true, "t": 0.0, "life": 7.0}
 	Run.bubble = {"who": t.def.who, "text": T(t.def.lost), "t": 4.0}
 	_end(t)

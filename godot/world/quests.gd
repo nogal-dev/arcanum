@@ -59,9 +59,11 @@ static func _set_level(id: String, L: int) -> void:
 	Rules.invalidate()
 
 
+## Someone by id, in any zone (most live in Hollowmere; Corbin waits by his cart in the Saltmarsh).
 static func _npc(id: String) -> Dictionary:
-	for n in WorldData.ZONES.hub.npcs:
-		if n.id == id: return n
+	for z in WorldData.ZONES.values():
+		for n in z.get("npcs", []):
+			if n.id == id: return n
 	return {}
 
 

@@ -3,10 +3,12 @@ extends RefCounted
 ## walls, which still reach it), with its deed, both pictures, the book opening on it and the aftermath; burned down on
 ## purpose with fire (razed: ruins, and Pell won't talk to you); lost before and burning again, put out (the card);
 ## what is left of a sand rescue, and what Pell says about it; the marks all ten elements leave on it (v0.56), while it
-## burns, once it is saved and on its ruins.
+## burns, once it is saved and on its ruins. Corbin's cart stuck in the Saltmarsh mud (v0.57, the first scene):
+## lifted out with earth (it drives off), frozen with frost and thawed worse with fire, burnt to ash with lightning,
+## sunk with water.
 ## Run one part alone: node tools/godot/test.mjs troubles <part>
 
-const PARTS := ["saved", "razed", "again", "after", "marks"]
+const PARTS := ["saved", "razed", "again", "after", "marks", "cart", "cart_frozen", "cart_lost"]
 var t
 var main
 
@@ -190,3 +192,97 @@ func _marks() -> void:
 	await t.step(3)
 	await t.shot("v056-ruin-wind.png")
 	t.check(Troubles.ruined(Troubles.def("farmfire")), "razed with wind: ruins with its streak")
+
+
+const CART := Vector2(1190, 907)
+
+
+## Cast slot i at the cart until done() or the time runs out; creatures out here are sent away so they don't interfere.
+func _cart_cast(i: int, done: Callable, secs: float) -> void:
+	var n := 0
+	while not done.call() and n < secs * 60:
+		for e in Run.E.duplicate():
+			if not e.trouble: e.hp = 0
+		Run.cds[i] = 0
+		Run.P.mana = Run.P.max_mana
+		if not Run.trouble.is_empty() and Run.trouble.after < 0: Spells.cast_slot(i, CART.x, CART.y)
+		await t.step(1)
+		n += 1
+
+
+## One hit of an element every ten frames until done().
+func _cart_hit(el: String, done: Callable) -> void:
+	var n := 0
+	while not done.call() and n < 60:
+		Troubles.hit(Run.trouble.ent, 25, el, "ball")
+		await t.step(10)
+		n += 1
+
+
+func _cart_start() -> void:
+	_reset()
+	await t.from_save("cart")
+	await t.step(5)
+
+
+func _cart() -> void:
+	await _cart_start()
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "cartmud", "Corbin's cart is stuck in the Saltmarsh mud")
+	t.check(not Run.bubble.is_empty() and Run.bubble.who == "corbin", "Corbin shouts for help")
+	await t.step(40)
+	await t.shot("v057-cart-stuck.png")
+	Run.trouble.v = 85.0
+	await t.step(30)
+	await t.shot("v057-cart-sinking.png")
+	Run.trouble.v = 60.0
+	await _cart_cast(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 30)
+	var st = Save.d.troubles.get("cartmud")
+	t.check(st != null and st.state == "done" and st.el == "earth" and st.fit == "perfect", "earth lifts it out: a perfect fit")
+	t.check(Save.d.deeds.size() == 1 and Save.d.deeds[0].outcome == "saved", "written as a deed")
+	await t.step(40)
+	main.book.close()
+	await t.step(5)
+	await t.shot("v057-cart-leaving.png")
+	await t.step(240)
+	main.book.close()
+	await t.step(20)
+	await t.shot("v057-cart-after.png")
+	var said := Quests.talk("corbin", func(): pass, func(): pass)
+	t.check(said.text == tr(Troubles.def("cartmud").memory.soon.earth), "Corbin remembers the earth")
+
+
+func _cart_frozen() -> void:
+	await _cart_start()
+	# (frost and lightning are derived: the test save hasn't unlocked them as spells, so their hits are dealt directly)
+	await _cart_hit("frost", func(): return Run.trouble.is_empty() or Run.trouble.state == "frozen")
+	t.check(not Run.trouble.is_empty() and Run.trouble.state == "frozen", "frost freezes the mud")
+	await t.step(20)
+	await t.shot("v057-cart-frozen.png")
+	var v: float = Run.trouble.v
+	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	t.check(Run.trouble.state == "" and Run.trouble.v > v, "fire on frozen mud thaws it into a worse mess (%.0f → %.0f)" % [v, Run.trouble.v])
+
+
+func _cart_lost() -> void:
+	await _cart_start()
+	await _cart_hit("lightning", func(): return Run.trouble.is_empty() or Run.trouble.marks.get("lightning", 0.0) > .4)
+	await t.step(20)
+	await t.shot("v057-cart-bolted.png")
+	await _cart_hit("lightning", func(): return Run.trouble.is_empty())
+	var st = Save.d.troubles.get("cartmud")
+	t.check(st != null and st.state == "lost" and st.razed and st.look == "overdone", "lightning used too hard burns the cart to ash: razed")
+	await t.step(140)
+	main.book.close()
+	await t.step(20)
+	await t.shot("v057-cart-ash.png")
+	_reset()
+	await t.from_save("cart")
+	await t.step(5)
+	Run.trouble.v = 98.0
+	await _cart_cast(1, func(): return Run.trouble.is_empty(), 40)
+	st = Save.d.troubles.get("cartmud")
+	t.check(st != null and st.state == "lost" and st.by == "water", "water sinks it")
+	await t.step(140)
+	main.book.close()
+	await t.step(20)
+	await t.shot("v057-cart-sunk.png")

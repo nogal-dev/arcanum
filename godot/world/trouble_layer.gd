@@ -38,6 +38,23 @@ func _process(_dt: float) -> void:
 	queue_redraw()
 	over.queue_redraw()
 	_house()
+	_scenes()
+
+
+var _scene_zone := ""
+
+
+## The zone's scene troubles (the cart in the mud...), each its own node, made again when you change zones.
+func _scenes() -> void:
+	if Save.d.zone == _scene_zone: return
+	_scene_zone = Save.d.zone
+	for c in get_children():
+		if c is TroubleScene: c.queue_free()
+	for d in TroubleData.TROUBLES:
+		if d.zone == Save.d.zone and d.has("scene") and TroubleArt.has_scene(d.id):
+			var s := TroubleScene.new()
+			add_child(s)
+			s.setup(d)
 
 
 ## The building's damage state, from the Cartographer: the fire chars it as it grows (intact, then scorched, then
@@ -205,10 +222,10 @@ func _over() -> void:
 		var by: float = a[1] - 56
 		var danger: bool = t.v >= 100
 		Look.rrect(over, Rect2(bx - 2, by - 2, bw + 4, 14), 7, Color(0, 0, 0, .67))
-		var c := (Color("#ff4030") if sin(Run.time * 10) > 0 else Color("#ff9a40")) if danger else Color("#ff8a3a")
+		var c := (Color("#ff4030") if sin(Run.time * 10) > 0 else Color("#ff9a40")) if danger else Color(k.get("color", "#ff8a3a"))
 		if t.v > 0: Look.rrect(over, Rect2(bx, by, maxf(10, bw * t.v / 100), 10), 5, c)
 		var name := Troubles.T(t.def.name)
-		var s := Troubles.cap(Troubles.T("{name} is burning down! {n}s")).format({"name": name, "n": ceili(k.grace - t.down)}) if danger else "%s · %s" % [Troubles.T(k.bar), Troubles.cap(name)]
+		var s := Troubles.cap(Troubles.T(k.danger)).format({"name": name, "n": ceili(k.grace - t.down)}) if danger else "%s · %s" % [Troubles.T(k.bar), Troubles.cap(name)]
 		Look.wtext(over, Look.BODY_BOLD, 14, s, Vector2(t.def.x, by - 8), Color.WHITE)
 	var b: Dictionary = Run.bubble
 	if b.is_empty(): return

@@ -20,7 +20,7 @@ const scan = p => {
 };
 walk('godot');
 // data names shown through tr(variable)
-const data = fs.readFileSync('godot/data/magic_data.gd', 'utf8');
+const data = fs.readFileSync('godot/data/magic_data.gd', 'utf8').replace(/\r\n/g, '\n');
 for (const block of ['ELEMENTS', 'FORMS']) {
   const b = data.slice(data.indexOf(`const ${block} := {`)); const end = b.indexOf('\n}');
   for (const m of b.slice(0, end).matchAll(/^\t"\w+": \{"id":"\w+","name":"([^"]+)"/gm)) used.set(m[1], `magic_data ${block}`);
@@ -28,7 +28,7 @@ for (const block of ['ELEMENTS', 'FORMS']) {
 const cb = data.slice(data.indexOf('const COMBOS := ['));
 for (const m of cb.slice(0, cb.indexOf('\n]')).matchAll(/"name":"([^"]+)".*"desc":"([^"]+)"/g)) { used.set(m[1], 'magic_data COMBOS'); used.set(m[2], 'magic_data COMBOS'); }
 // creature names, kinds of control, seals (shown through tr(variable))
-const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8');
+const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8').replace(/\r\n/g, '\n');
 const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); return src.slice(i, src.indexOf('\n}', i)); };
 for (const m of block(wd, 'ENEMIES').matchAll(/"name":"([^"]+)"/g)) used.set(m[1], 'world_data ENEMIES');
 for (const m of block(wd, 'SEALS').matchAll(/"name":"([^"]+)","desc":"([^"]+)"/g)) { used.set(m[1], 'world_data SEALS'); used.set(m[2], 'world_data SEALS'); }
@@ -57,25 +57,25 @@ for (const name of ['EL_POOL', 'FORM_POOL', 'SHIELD_POOL']) {
   const i = data.indexOf(`const ${name} := [`);
   for (const m of data.slice(i, data.indexOf('\n]', i)).matchAll(/"\w+","([^"]+)"\]/g)) used.set(m[1], `magic_data ${name}`);
 }
-const rd = fs.readFileSync('godot/data/races_data.gd', 'utf8');
+const rd = fs.readFileSync('godot/data/races_data.gd', 'utf8').replace(/\r\n/g, '\n');
 for (const k of ['name', 'trait', 'desc']) for (const m of block(rd, 'RACES').matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'races_data RACES');
 const nb = wd.slice(wd.indexOf('const CHAR_NODES := ['), wd.indexOf('\n]', wd.indexOf('const CHAR_NODES := [')));
 for (const k of ['name', 'desc']) for (const m of nb.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], 'world_data CHAR_NODES');
 for (const m of wd.match(/const BRANCHES := \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)) used.set(m[1], 'world_data BRANCHES');
-const rules = fs.readFileSync('godot/core/rules.gd', 'utf8');
+const rules = fs.readFileSync('godot/core/rules.gd', 'utf8').replace(/\r\n/g, '\n');
 const lb = rules.slice(rules.indexOf('var LANDMARKS := ['), rules.indexOf('\n]', rules.indexOf('var LANDMARKS := [')));
 for (const k of ['name', 'desc', 'req']) for (const m of lb.matchAll(new RegExp(`"${k}": "([^"]+)"`, 'g'))) used.set(m[1], 'rules LANDMARKS');
 for (const m of rules.matchAll(/"label": "([^"]+)"/g)) used.set(m[1], 'rules INSIGHT_CYCLE');
 for (const m of rules.match(/const ROBES := \{(.*)\}/)[1].matchAll(/"(\w+)": "#/g)) used.set(m[1][0].toUpperCase() + m[1].slice(1), 'rules ROBES');
 // the book's sections and tabs, and the slot keys on the Spells page
-const bk = fs.readFileSync('godot/ui/book.gd', 'utf8');
+const bk = fs.readFileSync('godot/ui/book.gd', 'utf8').replace(/\r\n/g, '\n');
 const sb = bk.slice(bk.indexOf('const SECS := {'), bk.indexOf('\n}', bk.indexOf('const SECS := {')));
 for (const m of sb.matchAll(/"name": "([^"]+)"/g)) used.set(m[1], 'book SECS');
 for (const m of sb.matchAll(/\["\w+", "([^"]+)"\]/g)) used.set(m[1], 'book SECS tabs');
-const bp = fs.readFileSync('godot/ui/book_pages.gd', 'utf8');
+const bp = fs.readFileSync('godot/ui/book_pages.gd', 'utf8').replace(/\r\n/g, '\n');
 for (const m of bp.match(/const KEYS := \[(.*)\]/)[1].matchAll(/"([^"]+)"/g)) used.set(m[1], 'book_pages KEYS');
 // troubles: every text of a kind (bar, lines, what people say, what each element did) and of a place
-const td = fs.readFileSync('godot/data/troubles_data.gd', 'utf8');
+const td = fs.readFileSync('godot/data/troubles_data.gd', 'utf8').replace(/\r\n/g, '\n');
 const deep = (v, src) => { if (typeof v === 'string') { if (/[A-Za-z]{2}/.test(v) && !/^#|^[a-z]+$/.test(v)) used.set(v, src); } else if (Array.isArray(v)) v.forEach(x => deep(x, src)); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) if (!['id', 'kind', 'zone', 'who', 'fit', 'react'].includes(k)) deep(x, src); };
 deep(JSON.parse(td.match(/const KINDS := (\{.*\})\n/)[1]), 'troubles_data KINDS');
 const ti = td.indexOf('const TROUBLES := [');

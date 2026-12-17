@@ -7,16 +7,25 @@
 //   scorch, burnt, ruin), at three amounts (a third, two thirds, all), and wind in eight directions: each kept only as
 //   what it adds to that state (the pixels that differ from the plain state), a transparent layer, so 300 of them
 //   stay small. They reach three squares out, past the walls (wind's streak, steel's blades).
-// Usage: node tools/carto/troubles.cjs <path to cartografo.html>
+// Usage: node tools/carto/troubles.cjs <path to cartografo.html> [scenes]
 // Writes godot/assets/troubles/*.png and godot/assets/troubles/art.json (where each picture goes, in map squares).
 const fs = require('fs'), path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const app = process.argv[2];
+const ONLY = process.argv[3];  // 'scenes': render only the scenes, keeping the rest of art.json as it is
 if (!app) { console.error('Usage: node tools/carto/troubles.cjs <cartografo.html>'); process.exit(1); }
 const OUT = 'godot/assets/troubles';
 const ELEMENTS = ['fire', 'water', 'earth', 'wind', 'steel', 'plant', 'frost', 'lightning', 'steam', 'sand'];
 const DIRS = ['n', 'ne', 'e', 'se', 's', 'sw', 'w', 'nw'];
 const MARK_CUTS = [.34, .67, 1];
+// The scenes (Cartographer v891+): troubles that are not a building but a whole little place, drawn as a stamp
+// facing east. Each is rendered per stage (how bad it is), per element at the three amounts, and per state and its
+// combinations, as ground (without its loose pieces) plus each loose piece (the cart, the mule...) and where the
+// pieces go (CARTO.parts). Godot lays the ground and moves the pieces.
+const SCENES = [
+  { id: 'cartmud', scene: 'cartMud', seed: 5, stages: ['stuck', 'sinking'], pieces: ['cart', 'animal'],
+    states: { frozen: ['fire', 'steam', 'water'] }, overdone: ['lightning'] },
+];
 
 // The buildings that can be in trouble: the map they are on, and their walls in map squares.
 const BUILDINGS = [
@@ -44,8 +53,8 @@ const STAMPS = [
   try {
     const info = await c.call(C => { const i = C.info(); return { api: i.api, build: i.build }; });
     if (!(info.api >= 2) || String(info.build) < 'v890') throw new Error(`the Cartographer must be v890 or later (this one is ${info.build})`);
-    const art = { build: info.build, px: 70, buildings: {}, stamps: {} };
-    for (const b of BUILDINGS) {
+    const art = ONLY === 'scenes' ? JSON.parse(fs.readFileSync(path.join(OUT, 'art.json'), 'utf8')) : { build: info.build, px: 70, buildings: {}, stamps: {} };
+    for (const b of ONLY === 'scenes' ? [] : BUILDINGS) {
       const doc = JSON.parse(fs.readFileSync(b.map, 'utf8'));
       const xs = b.rects.map(r => r[0]), ys = b.rects.map(r => r[1]);
       const x0 = Math.min(...xs) - 1, y0 = Math.min(...ys) - 1;
@@ -94,7 +103,43 @@ const STAMPS = [
         console.log('marks', b.id, st);
       }
     }
-    for (const [t, shapes] of STAMPS) {
+    art.scenes = {};
+    for (const sc of SCENES) {
+      const info = await c.call((C, k) => C.info().troubles[k], sc.scene);
+      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, looks: {} };
+      const looks = [];
+      for (const stage of sc.stages) {
+        looks.push({ stage });
+        for (const el of ELEMENTS) for (const amount of MARK_CUTS) looks.push({ stage, element: el, amount });
+        for (const [st, els] of Object.entries(sc.states || {})) {
+          looks.push({ stage, state: st });
+          for (const el of els) for (const amount of MARK_CUTS) looks.push({ stage, state: st, element: el, amount });
+        }
+        for (const el of sc.overdone || []) looks.push({ stage, state: 'overdone', element: el, amount: 1 });
+      }
+      for (const o of looks) {
+        const key = [o.stage, o.state || '', o.element || '', o.amount ? Math.round(o.amount * 100) : ''].join('-');
+        const opts = { px: 70, seed: sc.seed, dir: 'e', ...o };
+        const webp = src => c.call(async (C, src) => {
+          if (!src) return null;
+          const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = src; });
+          const cv = document.createElement('canvas'); cv.width = i.width; cv.height = i.height; cv.getContext('2d').drawImage(i, 0, 0);
+          return cv.toDataURL('image/webp', .85);
+        }, src);
+        const look = out.looks[key] = { parts: await c.call((C, k, oo) => C.parts(k, oo), sc.scene, opts) };
+        const save = async (name, src) => {
+          const png = await webp(src); if (!png) return;
+          const file = `scenes/${sc.id}-${key}-${name}.webp`; savePng(png, path.join(OUT, file)); look[name] = file;
+        };
+        await save('ground', await c.call((C, k, oo) => C.stamp(k, { ...oo, pieces: false }), sc.scene, opts));
+        for (const part of sc.pieces) {
+          if (look.parts[part] === null) continue;  // gone (the mule that bolted)
+          await save(part, await c.call((C, k, oo, p) => C.stamp(k, { ...oo, part: p }), sc.scene, opts, part));
+        }
+      }
+      console.log('scene', sc.id, looks.length, 'looks');
+    }
+    for (const [t, shapes] of ONLY === 'scenes' ? [] : STAMPS) {
       art.stamps[t] = [];
       for (const [w, h, seed] of shapes) {
         const o = { px: 70, seed };

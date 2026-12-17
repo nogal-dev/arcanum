@@ -513,5 +513,1651 @@
     "h": 0
    }
   ]
+ },
+ "scenes": {
+  "cartmud": {
+   "scene": "cartMud",
+   "w": 6,
+   "h": 4,
+   "cuts": [
+    0.34,
+    0.67,
+    1
+   ],
+   "looks": {
+    "stuck---": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck----ground.webp",
+     "cart": "scenes/cartmud-stuck----cart.webp",
+     "animal": "scenes/cartmud-stuck----animal.webp"
+    },
+    "stuck--fire-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.7,
+       "sink": 0.38,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.15
+      }
+     },
+     "ground": "scenes/cartmud-stuck--fire-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--fire-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--fire-34-animal.webp"
+    },
+    "stuck--fire-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.4,
+       "sink": 0.31,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.13
+      }
+     },
+     "ground": "scenes/cartmud-stuck--fire-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--fire-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--fire-67-animal.webp"
+    },
+    "stuck--fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.1,
+       "sink": 0.25,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-stuck--fire-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--fire-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--fire-100-animal.webp"
+    },
+    "stuck--water-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.3,
+       "sink": 0.52,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.21
+      }
+     },
+     "ground": "scenes/cartmud-stuck--water-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--water-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--water-34-animal.webp"
+    },
+    "stuck--water-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.7,
+       "sink": 0.6,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.24
+      }
+     },
+     "ground": "scenes/cartmud-stuck--water-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--water-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--water-67-animal.webp"
+    },
+    "stuck--water-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -3,
+       "sink": 0.67,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.27
+      }
+     },
+     "ground": "scenes/cartmud-stuck--water-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--water-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--water-100-animal.webp"
+    },
+    "stuck--earth-34": {
+     "parts": {
+      "cart": {
+       "x": 2.4189999999999996,
+       "y": 2,
+       "rot": -1.3,
+       "sink": 0.3,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.468999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.12
+      }
+     },
+     "ground": "scenes/cartmud-stuck--earth-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--earth-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--earth-34-animal.webp"
+    },
+    "stuck--earth-67": {
+     "parts": {
+      "cart": {
+       "x": 2.5345,
+       "y": 2,
+       "rot": -0.7,
+       "sink": 0.15,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.584499999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.06
+      }
+     },
+     "ground": "scenes/cartmud-stuck--earth-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--earth-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--earth-67-animal.webp"
+    },
+    "stuck--earth-100": {
+     "parts": {
+      "cart": {
+       "x": 2.65,
+       "y": 2,
+       "rot": 0,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.699999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0
+      }
+     },
+     "ground": "scenes/cartmud-stuck--earth-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--earth-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--earth-100-animal.webp"
+    },
+    "stuck--wind-34": {
+     "parts": {
+      "cart": {
+       "x": 2.4019999999999997,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.452,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--wind-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--wind-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--wind-34-animal.webp"
+    },
+    "stuck--wind-67": {
+     "parts": {
+      "cart": {
+       "x": 2.501,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.550999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--wind-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--wind-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--wind-67-animal.webp"
+    },
+    "stuck--wind-100": {
+     "parts": {
+      "cart": {
+       "x": 2.5999999999999996,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.6499999999999995,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--wind-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--wind-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--wind-100-animal.webp"
+    },
+    "stuck--steel-34": {
+     "parts": {
+      "cart": {
+       "x": 2.351,
+       "y": 2,
+       "rot": -1.3,
+       "sink": 0.3,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.401,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.12
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steel-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--steel-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--steel-34-animal.webp"
+    },
+    "stuck--steel-67": {
+     "parts": {
+      "cart": {
+       "x": 2.4004999999999996,
+       "y": 2,
+       "rot": -0.7,
+       "sink": 0.15,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.4505,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.06
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steel-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--steel-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--steel-67-animal.webp"
+    },
+    "stuck--steel-100": {
+     "parts": {
+      "cart": {
+       "x": 2.4499999999999997,
+       "y": 2,
+       "rot": 0,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.5,
+       "y": 2,
+       "rot": 0,
+       "sink": 0
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steel-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--steel-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--steel-100-animal.webp"
+    },
+    "stuck--plant-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.6,
+       "sink": 0.35,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.14
+      }
+     },
+     "ground": "scenes/cartmud-stuck--plant-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--plant-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--plant-34-animal.webp"
+    },
+    "stuck--plant-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.1,
+       "sink": 0.25,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-stuck--plant-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--plant-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--plant-67-animal.webp"
+    },
+    "stuck--plant-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -0.7,
+       "sink": 0.16,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.06
+      }
+     },
+     "ground": "scenes/cartmud-stuck--plant-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--plant-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--plant-100-animal.webp"
+    },
+    "stuck--frost-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--frost-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--frost-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--frost-34-animal.webp"
+    },
+    "stuck--frost-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--frost-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--frost-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--frost-67-animal.webp"
+    },
+    "stuck--frost-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--frost-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--frost-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--frost-100-animal.webp"
+    },
+    "stuck--lightning-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-stuck--lightning-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--lightning-34-cart.webp"
+    },
+    "stuck--lightning-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-stuck--lightning-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--lightning-67-cart.webp"
+    },
+    "stuck--lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-stuck--lightning-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--lightning-100-cart.webp"
+    },
+    "stuck--steam-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.1,
+       "sink": 0.48,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.19
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steam-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--steam-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--steam-34-animal.webp"
+    },
+    "stuck--steam-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.2,
+       "sink": 0.5,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steam-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--steam-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--steam-67-animal.webp"
+    },
+    "stuck--steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.4,
+       "sink": 0.53,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.21
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steam-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--steam-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--steam-100-animal.webp"
+    },
+    "stuck--sand-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.8,
+       "sink": 0.4,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.16
+      }
+     },
+     "ground": "scenes/cartmud-stuck--sand-34-ground.webp",
+     "cart": "scenes/cartmud-stuck--sand-34-cart.webp",
+     "animal": "scenes/cartmud-stuck--sand-34-animal.webp"
+    },
+    "stuck--sand-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.6,
+       "sink": 0.36,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.14
+      }
+     },
+     "ground": "scenes/cartmud-stuck--sand-67-ground.webp",
+     "cart": "scenes/cartmud-stuck--sand-67-cart.webp",
+     "animal": "scenes/cartmud-stuck--sand-67-animal.webp"
+    },
+    "stuck--sand-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.4,
+       "sink": 0.32,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.13
+      }
+     },
+     "ground": "scenes/cartmud-stuck--sand-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--sand-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--sand-100-animal.webp"
+    },
+    "stuck-frozen--": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen---ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen---cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen---animal.webp"
+    },
+    "stuck-frozen-fire-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.3,
+       "sink": 0.51,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-fire-34-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-fire-34-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-fire-34-animal.webp"
+    },
+    "stuck-frozen-fire-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.5,
+       "sink": 0.57,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.23
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-fire-67-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-fire-67-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-fire-67-animal.webp"
+    },
+    "stuck-frozen-fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.8,
+       "sink": 0.63,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.25
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-fire-100-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-fire-100-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-fire-100-animal.webp"
+    },
+    "stuck-frozen-steam-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.3,
+       "sink": 0.51,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-steam-34-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-steam-34-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-steam-34-animal.webp"
+    },
+    "stuck-frozen-steam-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.5,
+       "sink": 0.57,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.23
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-steam-67-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-steam-67-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-steam-67-animal.webp"
+    },
+    "stuck-frozen-steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.8,
+       "sink": 0.63,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.25
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-steam-100-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-steam-100-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-steam-100-animal.webp"
+    },
+    "stuck-frozen-water-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.3,
+       "sink": 0.51,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-water-34-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-water-34-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-water-34-animal.webp"
+    },
+    "stuck-frozen-water-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.5,
+       "sink": 0.57,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.23
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-water-67-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-water-67-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-water-67-animal.webp"
+    },
+    "stuck-frozen-water-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.8,
+       "sink": 0.63,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.25
+      }
+     },
+     "ground": "scenes/cartmud-stuck-frozen-water-100-ground.webp",
+     "cart": "scenes/cartmud-stuck-frozen-water-100-cart.webp",
+     "animal": "scenes/cartmud-stuck-frozen-water-100-animal.webp"
+    },
+    "stuck-overdone-lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 1
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-stuck-overdone-lightning-100-ground.webp",
+     "cart": "scenes/cartmud-stuck-overdone-lightning-100-cart.webp"
+    },
+    "sinking---": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking----ground.webp",
+     "cart": "scenes/cartmud-sinking----cart.webp",
+     "animal": "scenes/cartmud-sinking----animal.webp"
+    },
+    "sinking--fire-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -5.4,
+       "sink": 0.61,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.24
+      }
+     },
+     "ground": "scenes/cartmud-sinking--fire-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--fire-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--fire-34-animal.webp"
+    },
+    "sinking--fire-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -4.5,
+       "sink": 0.5,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-sinking--fire-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--fire-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--fire-67-animal.webp"
+    },
+    "sinking--fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -3.5,
+       "sink": 0.4,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.16
+      }
+     },
+     "ground": "scenes/cartmud-sinking--fire-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--fire-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--fire-100-animal.webp"
+    },
+    "sinking--water-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.1,
+       "sink": 0.79,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.32
+      }
+     },
+     "ground": "scenes/cartmud-sinking--water-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--water-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--water-34-animal.webp"
+    },
+    "sinking--water-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.7,
+       "sink": 0.87,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.35
+      }
+     },
+     "ground": "scenes/cartmud-sinking--water-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--water-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--water-67-animal.webp"
+    },
+    "sinking--water-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -8.4,
+       "sink": 0.94,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.38
+      }
+     },
+     "ground": "scenes/cartmud-sinking--water-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--water-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--water-100-animal.webp"
+    },
+    "sinking--earth-34": {
+     "parts": {
+      "cart": {
+       "x": 2.4189999999999996,
+       "y": 2,
+       "rot": -4.2,
+       "sink": 0.48,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.468999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.19
+      }
+     },
+     "ground": "scenes/cartmud-sinking--earth-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--earth-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--earth-34-animal.webp"
+    },
+    "sinking--earth-67": {
+     "parts": {
+      "cart": {
+       "x": 2.5345,
+       "y": 2,
+       "rot": -2.1,
+       "sink": 0.24,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.584499999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-sinking--earth-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--earth-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--earth-67-animal.webp"
+    },
+    "sinking--earth-100": {
+     "parts": {
+      "cart": {
+       "x": 2.65,
+       "y": 2,
+       "rot": 0,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.699999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0
+      }
+     },
+     "ground": "scenes/cartmud-sinking--earth-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--earth-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--earth-100-animal.webp"
+    },
+    "sinking--wind-34": {
+     "parts": {
+      "cart": {
+       "x": 2.4019999999999997,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.452,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--wind-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--wind-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--wind-34-animal.webp"
+    },
+    "sinking--wind-67": {
+     "parts": {
+      "cart": {
+       "x": 2.501,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.550999999999999,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--wind-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--wind-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--wind-67-animal.webp"
+    },
+    "sinking--wind-100": {
+     "parts": {
+      "cart": {
+       "x": 2.5999999999999996,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.6499999999999995,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--wind-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--wind-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--wind-100-animal.webp"
+    },
+    "sinking--steel-34": {
+     "parts": {
+      "cart": {
+       "x": 2.351,
+       "y": 2,
+       "rot": -4.2,
+       "sink": 0.48,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.401,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.19
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steel-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--steel-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--steel-34-animal.webp"
+    },
+    "sinking--steel-67": {
+     "parts": {
+      "cart": {
+       "x": 2.4004999999999996,
+       "y": 2,
+       "rot": -2.1,
+       "sink": 0.24,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.4505,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steel-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--steel-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--steel-67-animal.webp"
+    },
+    "sinking--steel-100": {
+     "parts": {
+      "cart": {
+       "x": 2.4499999999999997,
+       "y": 2,
+       "rot": 0,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.5,
+       "y": 2,
+       "rot": 0,
+       "sink": 0
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steel-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--steel-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--steel-100-animal.webp"
+    },
+    "sinking--plant-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -5,
+       "sink": 0.56,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.22
+      }
+     },
+     "ground": "scenes/cartmud-sinking--plant-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--plant-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--plant-34-animal.webp"
+    },
+    "sinking--plant-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -3.6,
+       "sink": 0.41,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.16
+      }
+     },
+     "ground": "scenes/cartmud-sinking--plant-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--plant-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--plant-67-animal.webp"
+    },
+    "sinking--plant-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.2,
+       "sink": 0.25,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-sinking--plant-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--plant-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--plant-100-animal.webp"
+    },
+    "sinking--frost-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--frost-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--frost-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--frost-34-animal.webp"
+    },
+    "sinking--frost-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--frost-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--frost-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--frost-67-animal.webp"
+    },
+    "sinking--frost-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--frost-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--frost-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--frost-100-animal.webp"
+    },
+    "sinking--lightning-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-sinking--lightning-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--lightning-34-cart.webp"
+    },
+    "sinking--lightning-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-sinking--lightning-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--lightning-67-cart.webp"
+    },
+    "sinking--lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-sinking--lightning-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--lightning-100-cart.webp"
+    },
+    "sinking--steam-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.6,
+       "sink": 0.75,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.3
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steam-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--steam-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--steam-34-animal.webp"
+    },
+    "sinking--steam-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.9,
+       "sink": 0.77,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.31
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steam-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--steam-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--steam-67-animal.webp"
+    },
+    "sinking--steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.1,
+       "sink": 0.8,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.32
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steam-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--steam-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--steam-100-animal.webp"
+    },
+    "sinking--sand-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -5.7,
+       "sink": 0.65,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.26
+      }
+     },
+     "ground": "scenes/cartmud-sinking--sand-34-ground.webp",
+     "cart": "scenes/cartmud-sinking--sand-34-cart.webp",
+     "animal": "scenes/cartmud-sinking--sand-34-animal.webp"
+    },
+    "sinking--sand-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -5.1,
+       "sink": 0.58,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.23
+      }
+     },
+     "ground": "scenes/cartmud-sinking--sand-67-ground.webp",
+     "cart": "scenes/cartmud-sinking--sand-67-cart.webp",
+     "animal": "scenes/cartmud-sinking--sand-67-animal.webp"
+    },
+    "sinking--sand-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -4.5,
+       "sink": 0.5,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-sinking--sand-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--sand-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--sand-100-animal.webp"
+    },
+    "sinking-frozen--": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen---ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen---cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen---animal.webp"
+    },
+    "sinking-frozen-fire-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.9,
+       "sink": 0.78,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.31
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-fire-34-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-fire-34-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-fire-34-animal.webp"
+    },
+    "sinking-frozen-fire-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.5,
+       "sink": 0.84,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.34
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-fire-67-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-fire-67-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-fire-67-animal.webp"
+    },
+    "sinking-frozen-fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -8,
+       "sink": 0.9,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.36
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-fire-100-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-fire-100-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-fire-100-animal.webp"
+    },
+    "sinking-frozen-steam-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.9,
+       "sink": 0.78,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.31
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-steam-34-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-steam-34-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-steam-34-animal.webp"
+    },
+    "sinking-frozen-steam-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.5,
+       "sink": 0.84,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.34
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-steam-67-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-steam-67-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-steam-67-animal.webp"
+    },
+    "sinking-frozen-steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -8,
+       "sink": 0.9,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.36
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-steam-100-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-steam-100-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-steam-100-animal.webp"
+    },
+    "sinking-frozen-water-34": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.9,
+       "sink": 0.78,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.31
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-water-34-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-water-34-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-water-34-animal.webp"
+    },
+    "sinking-frozen-water-67": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.5,
+       "sink": 0.84,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.34
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-water-67-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-water-67-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-water-67-animal.webp"
+    },
+    "sinking-frozen-water-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -8,
+       "sink": 0.9,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.36
+      }
+     },
+     "ground": "scenes/cartmud-sinking-frozen-water-100-ground.webp",
+     "cart": "scenes/cartmud-sinking-frozen-water-100-cart.webp",
+     "animal": "scenes/cartmud-sinking-frozen-water-100-animal.webp"
+    },
+    "sinking-overdone-lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 1
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-sinking-overdone-lightning-100-ground.webp",
+     "cart": "scenes/cartmud-sinking-overdone-lightning-100-cart.webp"
+    }
+   }
+  }
  }
 }

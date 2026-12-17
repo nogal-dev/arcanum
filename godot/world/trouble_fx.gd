@@ -230,12 +230,14 @@ func _process(dt: float) -> void:
 	if d.id != cur: _place(d)
 	var t: Dictionary = Run.trouble
 	var mine: bool = not t.is_empty() and t.def == d
-	var burning: bool = mine and t.after < 0
+	# (the fire's flames, smoke, sparks and char are only for a fire; a scene's moving parts are TroubleScene's)
+	var fire: bool = d.kind == "fire"
+	var burning: bool = mine and t.after < 0 and fire
 	var f: float = t.v / 100 if burning else 0.0
 	var st = Troubles.state(d.id)
-	var ruined: bool = Troubles.ruined(d) and not burning
+	var ruined: bool = Troubles.ruined(d) and not burning and fire
 	var left := Troubles.aftermath_left(d.id)
-	var done: bool = st != null and st.state == "done" and left > 0 and not burning and not (mine and t.after < 3)
+	var done: bool = st != null and st.state == "done" and left > 0 and not burning and not (mine and t.after < 3) and fire
 
 	# the fire: more of the roof catches as it grows
 	var lit_spots := roundi(1 + f * (SPOTS - 1)) if burning else 0
@@ -247,7 +249,7 @@ func _process(dt: float) -> void:
 	sparks.modulate.a = clampf(f * 1.4, 0, 1)  # (CPU particles can't thin out without restarting)
 	_on(smoke, burning)
 	smoke.modulate.a = clampf(.35 + f, 0, 1)
-	_on(steam, mine and t.after >= 0 and t.after < 3.5)
+	_on(steam, mine and t.after >= 0 and t.after < 3.5 and fire)
 	var hot := 1.0 if st != null and st.get("razed", false) and st.get("by", "") == "fire" else .6
 	_on(embers, ruined)
 	embers.modulate.a = hot
@@ -271,7 +273,7 @@ func _process(dt: float) -> void:
 	for k in after: after[k].modulate.a = left
 
 	# the char on the roof: as high as the fire got; a close call keeps its scorch; ruins are burnt through
-	if pic != null and TroubleArt.has_building(d.id):
+	if pic != null and (TroubleArt.has_building(d.id) or not fire):
 		# the Cartographer draws its damage states (TroubleLayer): no char painted over the picture
 		pic.material = null
 	elif pic != null:

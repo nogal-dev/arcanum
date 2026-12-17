@@ -25,13 +25,18 @@ T.maps = {};
 for (const [name, m] of Object.entries(D.maps)) { const { img, ...rest } = m; T.maps[name] = { name, img: `res://assets/maps/${name}.webp`, ...rest }; }
 
 const diffs = [];
+// What the Godot version has added since the browser froze at v0.48 (v0.57: the scene troubles, Corbin and his cart).
+// Data only in Godot under these paths is expected; anything else that differs still counts.
+const GODOT_ONLY = ['data.world.VILLAGER_LINES.corbin', 'data.world.ZONES.marsh.npcs', 'data.troubles.KINDS.mud', 'data.troubles.TROUBLES.1',
+  ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];
 function cmp(a, b, p) {
+  if (GODOT_ONLY.some(g => p === g || p.startsWith(g + '.'))) return;
   if (diffs.length > 200) return;
   if (typeof a === 'number' && typeof b === 'number') { if (Math.abs(a - b) > 1e-9 * Math.max(1, Math.abs(a))) diffs.push(`${p}: ts ${a}, gd ${b}`); return; }
   if (a === null || b === null || typeof a !== 'object' || typeof b !== 'object') { if (a !== b) diffs.push(`${p}: ts ${JSON.stringify(a)}, gd ${JSON.stringify(b)}`); return; }
   if (Array.isArray(a) !== Array.isArray(b)) { diffs.push(`${p}: array in one only`); return; }
   for (const k of new Set([...Object.keys(a), ...Object.keys(b)])) {
-    if (!(k in a)) diffs.push(`${p}.${k}: only in gd`);
+    if (!(k in a)) { if (!GODOT_ONLY.some(g => `${p}.${k}` === g || `${p}.${k}`.startsWith(g + '.'))) diffs.push(`${p}.${k}: only in gd`); }
     else if (!(k in b)) diffs.push(`${p}.${k}: only in ts`);
     else cmp(a[k], b[k], `${p}.${k}`);
   }
