@@ -90,7 +90,7 @@ const SEALS := {
 	"stone": {"name":"Seal of Stone","desc":"Staggered enemies take 15% more damage from everything, and you take 10% less damage.","boss":"stoneheart","el":"earth"},
 	"embers": {"name":"Seal of Embers","desc":"Your burning is 20% stronger, and a burning enemy that dies sets the nearest enemy burning.","boss":"forgemother","el":"fire"},
 	"tides": {"name":"Seal of Tides","desc":"Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.","boss":"archivist","el":"water"},
-	"gales": {"name":"Seal of Gales","desc":"You move 10% faster, and swept enemies take 15% more damage.","boss":"sovereign","el":"wind"},
+	"gales": {"name":"Seal of Gales","desc":"You move 10% faster, and eroded enemies take 15% more damage.","boss":"sovereign","el":"wind"},
 }
 
 const VILLAGER_LINES := {

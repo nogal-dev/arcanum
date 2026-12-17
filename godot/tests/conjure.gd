@@ -6,7 +6,7 @@ extends RefCounted
 ## and earth's stun lengthened by status duration.
 ## Run one part alone: node tools/godot/test.mjs conjure <part>
 
-const PARTS := ["book", "create", "absorb", "nothing", "statuses"]
+const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind"]
 var t
 var main
 
@@ -163,7 +163,7 @@ func _nothing() -> void:
 
 func _statuses() -> void:
 	await _start()
-	# wind has no status to lengthen yet, so Lingering is never offered for it
+	# Lingering is offered for every element with a status (wind too since v0.60.4, when it became Eroded)
 	var linger := -1
 	for i in TroubleData.BLESSINGS.size():
 		if TroubleData.BLESSINGS[i].id == "linger": linger = i
@@ -176,7 +176,7 @@ func _statuses() -> void:
 		if Save.d.bless_offer.opts.has(linger): seen_fire = true
 	Save.d.bless_offer = {}
 	Conjure.close()
-	t.check(not seen_wind and seen_fire, "Lingering is offered for fire, never for wind")
+	t.check(seen_wind and seen_fire, "Lingering is offered for fire and for wind")
 	t.check(Conjure.describe(TroubleData.BLESSINGS[linger], "fire") == tr("Burning lasts 40% longer"), "and fire's says what it lengthens")
 	# sand: a 40% slow and nothing else on creatures, 20% on you
 	var e := Enemy.make("pebble", Run.P.position + Vector2(300, 0), 5, "normal")
@@ -196,3 +196,51 @@ func _statuses() -> void:
 	a.free()
 	b.free()
 	e.free()
+
+
+## v0.60.4: wind's status is Eroded, a flat amount more on every hit (rationed for held forms), and a softer push.
+func _wind() -> void:
+	await _start()
+	var mods := Rules.mods_for("wind", "ball").duplicate()
+	mods.crit = -1.0
+	var a := Enemy.make("pebble", Run.P.position + Vector2(300, 0), 5, "normal")
+	var b := Enemy.make("pebble", Run.P.position + Vector2(300, 60), 5, "normal")
+	Combat.apply_status(a, "wind", 10, mods, true, Run.P.position.x, Run.P.position.y)
+	var want: float = 3 * (1 + mods.dmg) * (1 + .03 * Rules.level_of("wind"))
+	t.check(absf(a.wind_dmg - want) < .001, "eroding adds %.2f to every hit (3, grown with damage and wind mastery)" % a.wind_dmg)
+	t.check(a.st.wind >= 2.99, "and lasts 3 seconds: %.1f" % a.st.wind)
+	t.check(a.kx * a.kx + a.ky * a.ky < 60.0 * 60.0, "the push is softer: %.0f" % Vector2(a.kx, a.ky).length())
+	var fm := Rules.mods_for("fire", "ball").duplicate()
+	fm.crit = -1.0
+	var ha: float = a.hp
+	var hb: float = b.hp
+	Combat.hit_enemy(a, 10, "fire", fm, {"form": "ball", "no_status": true, "no_proc": true})
+	Combat.hit_enemy(b, 10, "fire", fm, {"form": "ball", "no_status": true, "no_proc": true})
+	var extra: float = (ha - a.hp) - (hb - b.hp)
+	t.check(absf(extra - a.wind_dmg * Combat.taken_mult(a, true)) < .01, "any element's hit on an eroded creature does %.2f more" % extra)
+	ha = a.hp
+	Combat.hit_enemy(a, 1, "fire", fm, {"form": "channel", "no_status": true, "no_proc": true})
+	var first: float = ha - a.hp
+	ha = a.hp
+	Combat.hit_enemy(a, 1, "fire", fm, {"form": "channel", "no_status": true, "no_proc": true})
+	t.check(first > (ha - a.hp) + 1, "held forms add it at most twice a second: %.2f, then %.2f" % [first, ha - a.hp])
+	# on you, half as much, growing with your health
+	Run.P.st.wind = 0
+	Combat.apply_status(Run.P, "wind", 5, null, false, a.x, a.y)
+	t.check(absf(Run.P.wind_dmg - maxf(.75, Run.P.max * .015)) < .001, "a creature's wind erodes you for %.2f a hit" % Run.P.wind_dmg)
+	Run.P.st.wind = 0
+	# the wind page in the book, in both languages
+	Save.d.xp["wind"] = maxf(Save.d.xp.get("wind", 0.0), 200.0)
+	Rules.invalidate()
+	for lang in ["en", "es"]:
+		TranslationServer.set_locale(lang)
+		main.book.open_section("spells", "el")
+		await t.step(20)
+		main.book.rune = "wind"
+		main.book.refresh()
+		await t.step(10)
+		await t.shot("v0604-wind-%s.png" % lang)
+		main.book.close()
+		await t.step(25)
+	a.free()
+	b.free()

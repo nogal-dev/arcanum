@@ -229,7 +229,7 @@ Showing the reward is part of the reward (v0.44.2): when a trouble ends, a card 
 
 Combat is real-time and top-down: move, aim and cast. Each element leaves a status on the enemy it hits. When two base elements' statuses meet on one enemy, a combo goes off and consumes the older status: that is, a hit that leaves its element's status on an enemy already carrying another's (v0.48). A hit that leaves no status, such as a ball's splash or a water ball's cone, sets none off; a mastery that spreads a status to the splash (fire's burn reaching the splash, say) makes those combos possible.
 
-Proposed statuses for the base elements: fire leaves **Burning**, water **Soaked**, earth **Staggered** and wind **Swept**.
+Proposed statuses for the base elements: fire leaves **Burning**, water **Soaked**, earth **Staggered** and wind **Swept** (in the Godot version wind's status became **Eroded** in v0.60.4: flat extra damage on every hit).
 
 **Rule: every base element is a complete way to play on its own.** Its status feeding combos is a bonus, never its only reason to exist, so no first element is a trap pick. The same rule applies to light and dark later. Elements follow the same rules whoever casts them: enemy fire burns you, enemy earth hits you harder and staggers you, enemy water soaks you and crashes, enemy wind pushes you. On you the numbers are softer, because in a dungeon of one element every enemy uses it: enemy earth hits 15% harder (yours 30%), enemy water crashes for 25% more (yours 60%). As of v0.16 (each also has a tagline on the choice screen):
 
@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.3, conjuring (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.4, conjuring and wind's Eroded (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -463,6 +463,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.
 | v0.59 | Godot: the rockslide on the quarry road (Dunstan) and the fog on the Stormcrag road (Odo's caravan): rocks as moving pieces, frozen and bound rocks that earth can't roll, a fog drawn over everything as thick as the bar. Each starter road has its trouble |
 | v0.60 | Godot: conjuring, step 1. F raises the grimoire on two pages, Create and Absorb, with an endless wheel of your elements (Q/E or the wheel, Tab for the page); a circle at your feet, broken by moving or a hit. The farmhouse's create table and absorbing its fire; absorbing blesses the element (pick one of two from a pool, 5 minutes, shown over the slots) |
 | v0.60.1–v0.60.3 | Godot: blessings and cooldowns say plainly what they change; Lingering reads "{Status} lasts 40% longer" per element and is never offered for wind; fire's status is Quemado in Spanish; status duration lengthens earth's stun; sand's status becomes Mired (Atascado), a 40% slow only (60% with Quicksand, 20% on you) |
+| v0.60.4 | Godot: wind's status becomes Eroded (Erosionado): every hit on an eroded creature does 3 more damage, growing with damage bonuses and wind mastery, at most twice a second for held forms, half on you; lasts 3 s. Softer push (50 per hit, the ball 250); Lingering offered for wind again |
 
 Decisions made overnight, to check:
 

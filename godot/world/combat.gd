@@ -2,7 +2,9 @@ class_name Combat
 ## Damage, statuses, combos, control and deaths: the browser's combat.ts, line by line, with the same names in
 ## snake_case. Every function takes Bodies (you or creatures) and works on Run's lists.
 
-const BASE_STATUS := {"fire": 3.0, "earth": 1.5, "wind": 1.5, "water": 4.0, "frost": 3.0, "lightning": 3.0, "steel": 4.0, "plant": 1.5, "steam": 3.0, "sand": 3.0}
+const BASE_STATUS := {"fire": 3.0, "earth": 1.5, "wind": 3.0, "water": 4.0, "frost": 3.0, "lightning": 3.0, "steel": 4.0, "plant": 1.5, "steam": 3.0, "sand": 3.0}
+## Forms held down: they hit many times a second, so per-hit bonuses such as Eroded are rationed for them.
+const HELD := ["channel", "beam", "orbit", "aura"]
 const COMBO_POWER := {"steam": 1.6, "forge": 1.3, "overload": 1.8, "entangle": .8, "freeze": 1.2, "sandstorm": .7}
 
 static var _dash_dodge_at := -1.0
@@ -166,7 +168,11 @@ static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: b
 					t.stag_hits = []
 					Run.txt(t.x, t.y - 30, "Petrified", C("earth"), true)
 		"wind":
-			push(t, from_x, from_y, 110 * strn * (1.6 if pm.call("wind", "Gust") else 1.0))
+			push(t, from_x, from_y, 50 * strn * (1.6 if pm.call("wind", "Gust") else 1.0))
+			# Eroded: +3 damage to every hit, growing like a burning stack (damage bonuses and wind mastery);
+			# when a creature erodes you, half as much, growing with your health.
+			var wd: float = 3 * (1 + (mods.dmg if mods else 0.0)) * (1 + .03 * Rules.level_of("wind")) if by_player else maxf(.75, t.max * .015)
+			t.wind_dmg = maxf(t.wind_dmg if t.st.wind > 0 else 0.0, wd * strn)
 			if pm.call("wind", "Updraft"): stun_e(t, .4)
 		"water":
 			# Each soak on an already soaked target adds a layer, up to 3.
@@ -296,6 +302,11 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if hm.call("wind", "Shear"): crit_chance += .2
 	if hm.call("steel", "Keen edge") or hm.call("lightning", "Static") or hm.call("sand", "Sandblast"): crit_chance += .15
 	var crit := Run.rand() < crit_chance
+	# Eroded: every hit takes a flat amount more, from any element; held forms add it at most twice a second per enemy.
+	if e.st.wind > 0 and e.wind_dmg > 0:
+		if not (form in HELD) or Run.time - e.wind_t >= .5:
+			d += e.wind_dmg
+			if form in HELD: e.wind_t = Run.time
 	if e.def.get("armored", false) and not armour_open(e):
 		d *= .25
 		if Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, "Armoured: stagger it", "#c99a66")
@@ -470,6 +481,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		P.soak = 0
 		Run.txt(P.x, P.y - 30, "Crash", C("water"), true)
 		Run.ring(P.x, P.y, 40, C("water"), .35)
+	if P.st.wind > 0: dmg += P.wind_dmg
 	var done := deal(P, dmg, C(el), false)
 	if done <= 0: return
 	apply_status(P, el, done, null, false, from.x, from.y)

@@ -19,6 +19,9 @@ var sand_dps := 0.0
 var bleed_dps := 0.0
 ## Extra damage taken from Erosion, 0 to 0.3.
 var erode := 0.0
+## Eroded (wind's status): flat damage added to every hit, and when a held form last added it.
+var wind_dmg := 0.0
+var wind_t := -9.0
 var stun := 0.0
 ## Knockback (and dash) velocity, which fades.
 var kx := 0.0
@@ -55,5 +58,5 @@ func blank() -> void:
 	for e in MagicData.ELS:
 		st[e] = 0.0
 		mag[e] = 1.0
-	held = 0; ice_t = 0; burn_dps = 0; burn_stacks = 0; root_dps = 0; steam_dps = 0; sand_dps = 0; bleed_dps = 0; erode = 0
+	held = 0; ice_t = 0; burn_dps = 0; burn_stacks = 0; root_dps = 0; steam_dps = 0; sand_dps = 0; bleed_dps = 0; erode = 0; wind_dmg = 0; wind_t = -9
 	stun = 0; kx = 0; ky = 0; stag_hits = []; chill_n = 0; soak = 0; lava_t = 0; stun_cd = 0; frozen = 0; web = 0; web_id = 0

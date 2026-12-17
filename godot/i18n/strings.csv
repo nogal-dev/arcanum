@@ -149,7 +149,7 @@ Seal of Embers,Seal of Embers,Sello de Brasas
 Seal of Tides,Seal of Tides,Sello de Mareas
 "Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.","Soaked enemies take 10% more damage from everything, and soaking lasts 50% longer.","Los enemigos empapados reciben un 10% más de daño de todo, y el empapado dura un 50% más."
 Seal of Gales,Seal of Gales,Sello de Vendavales
-"You move 10% faster, and swept enemies take 15% more damage.","You move 10% faster, and swept enemies take 15% more damage.","Te mueves un 10% más rápido, y los enemigos arrastrados reciben un 15% más de daño."
+"You move 10% faster, and eroded enemies take 15% more damage.","You move 10% faster, and eroded enemies take 15% more damage.","Te mueves un 10% más rápido, y los enemigos erosionados reciben un 15% más de daño."
 Stun,Stun,Aturdimiento
 Root,Root,Enraizado
 Push,Push,Empuje
@@ -483,7 +483,7 @@ Staggered,Staggered,Tambaleado
 Rooted,Rooted,Enraizado
 Soaked,Soaked,Empapado
 Chilled,Chilled,Helado
-Swept,Swept,Arrastrado
+Eroded,Eroded,Erosionado
 Shocked,Shocked,Electrizado
 Scalded,Scalded,Escaldado
 Mired,Mired,Atascado
@@ -497,7 +497,7 @@ Hits 30% harder and briefly stuns.,Hits 30% harder and briefly stuns.,Golpea un 
 Roots enemies in place.,Roots enemies in place.,Enraíza a los enemigos en el sitio.
 "Each hit soaks. At 3 layers, your next water hit crashes.","Each hit soaks. At 3 layers, your next water hit crashes.","Cada golpe empapa. Con 3 capas, tu siguiente golpe de agua rompe como una ola."
 Slows enemies by 25%.,Slows enemies by 25%.,Ralentiza a los enemigos un 25%.
-"Faster, sharper spells that push enemies away.","Faster, sharper spells that push enemies away.",Hechizos más rápidos y afilados que empujan a los enemigos.
+"Faster, sharper spells. Eroded enemies take 3 more damage from every hit, more as wind mastery grows.","Faster, sharper spells. Eroded enemies take 3 more damage from every hit, more as wind mastery grows.","Hechizos más rápidos y certeros. Los enemigos erosionados reciben 3 de daño más en cada golpe, y más según crece tu maestría de viento."
 Enemies take 25% more damage.,Enemies take 25% more damage.,Los enemigos reciben un 25% más de daño.
 Burns over time and weakens enemy attacks.,Burns over time and weakens enemy attacks.,Quema con el tiempo y debilita los ataques enemigos.
 Slows enemies by 40%.,Slows enemies by 40%.,Ralentiza a los enemigos un 40%.
@@ -650,10 +650,10 @@ Absolute zero,Absolute zero,Cero absoluto
 Every tenth frost hit freezes everything near the target.,Every tenth frost hit freezes everything near the target.,Cada décimo golpe de escarcha congela todo lo que rodea al objetivo.
 "Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Cada décimo golpe de escarcha congela a un grupo, y los enemigos congelados estallan al morir."
 Gust,Gust,Racha
-The push of wind's status on every hit is 60% stronger.,The push of wind's status on every hit is 60% stronger.,El empuje del estado del viento en cada golpe es un 60% más fuerte.
+Wind hits push 60% harder.,Wind hits push 60% harder.,Los golpes de viento empujan un 60% más fuerte.
 Gale,Gale,Vendaval
 Wind spells fly and spread 25% faster.,Wind spells fly and spread 25% faster.,Los hechizos de viento vuelan y se extienden un 25% más rápido.
-"Wind's status pushes 60% harder, and wind spells are 25% faster.","Wind's status pushes 60% harder, and wind spells are 25% faster.","El estado del viento empuja un 60% más fuerte, y los hechizos de viento son un 25% más rápidos."
+"Wind hits push 60% harder, and wind spells are 25% faster.","Wind hits push 60% harder, and wind spells are 25% faster.","Los golpes de viento empujan un 60% más fuerte, y los hechizos de viento son un 25% más rápidos."
 Tailwind,Tailwind,Viento de cola
 Casting wind gives you 20% movement speed for 2 seconds.,Casting wind gives you 20% movement speed for 2 seconds.,Lanzar viento te da un 20% de velocidad de movimiento durante 2 segundos.
 Draft,Draft,Corriente de aire
@@ -662,7 +662,7 @@ Wind casts make you faster and speed up your other cooldowns.,Wind casts make yo
 Vortex,Vortex,Vórtice
 Wind hits pull nearby enemies toward the impact.,Wind hits pull nearby enemies toward the impact.,Los golpes de viento atraen a los enemigos cercanos hacia el impacto.
 Updraft,Updraft,Corriente ascendente
-"Swept enemies are lifted off their feet, stunned for 0.4 seconds.","Swept enemies are lifted off their feet, stunned for 0.4 seconds.","Los enemigos arrastrados se elevan del suelo y quedan aturdidos 0,4 segundos."
+"Wind hits lift enemies off their feet, stunning them for 0.4 seconds.","Wind hits lift enemies off their feet, stunning them for 0.4 seconds.","Los golpes de viento levantan a los enemigos del suelo y los aturden 0,4 segundos."
 Wind pulls enemies together and lifts them off their feet.,Wind pulls enemies together and lifts them off their feet.,El viento junta a los enemigos y los levanta del suelo.
 Razor,Razor,Navaja
 Wind projectiles pierce one more enemy.,Wind projectiles pierce one more enemy.,Los proyectiles de viento atraviesan un enemigo más.
@@ -1033,7 +1033,7 @@ Every fourth trap cast also places traps under up to three enemies.,Every fourth
 "Strikes, then jumps to the nearest other enemy.","Strikes, then jumps to the nearest other enemy.",Golpea y luego salta al enemigo más cercano.
 "A heavy slug: hits hardest, and punches through one enemy.","A heavy slug: hits hardest, and punches through one enemy.",Un proyectil pesado: golpea con más fuerza y atraviesa a un enemigo.
 Slow and heavy: knocks back and briefly stuns what it hits.,Slow and heavy: knocks back and briefly stuns what it hits.,Lenta y pesada: empuja hacia atrás y aturde brevemente a lo que golpea.
-"Fast, and blasts the enemy it hits away.","Fast, and blasts the enemy it hits away.","Rápida, y lanza lejos al enemigo que golpea."
+"Fast, and knocks the enemy it hits back.","Fast, and knocks the enemy it hits back.","Rápida, y hace retroceder al enemigo que golpea."
 "Splashes on through, hitting enemies in a cone behind its target.","Splashes on through, hitting enemies in a cone behind its target.",Salpica al atravesar y golpea a los enemigos en un cono tras su objetivo.
 Bursts into a puff of dust that slows enemies inside for a moment.,Bursts into a puff of dust that slows enemies inside for a moment.,Estalla en una nube de polvo que ralentiza un momento a los enemigos que hay dentro.
 Chills its target hard: twice the usual slow.,Chills its target hard: twice the usual slow.,Enfría con fuerza a su objetivo: el doble de ralentización de lo normal.
@@ -1825,6 +1825,7 @@ Staggered lasts 40% longer,Staggered lasts 40% longer,Tambaleado dura un 40% má
 Rooted lasts 40% longer,Rooted lasts 40% longer,Enraizado dura un 40% más de tiempo
 Soaked lasts 40% longer,Soaked lasts 40% longer,Empapado dura un 40% más de tiempo
 Chilled lasts 40% longer,Chilled lasts 40% longer,Helado dura un 40% más de tiempo
+Eroded lasts 40% longer,Eroded lasts 40% longer,Erosionado dura un 40% más de tiempo
 Shocked lasts 40% longer,Shocked lasts 40% longer,Electrizado dura un 40% más de tiempo
 Scalded lasts 40% longer,Scalded lasts 40% longer,Escaldado dura un 40% más de tiempo
 Mired lasts 40% longer,Mired lasts 40% longer,Atascado dura un 40% más de tiempo
