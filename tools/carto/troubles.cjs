@@ -25,6 +25,9 @@ const MARK_CUTS = [.34, .67, 1];
 const SCENES = [
   { id: 'cartmud', scene: 'cartMud', seed: 5, stages: ['stuck', 'sinking'], pieces: ['cart', 'animal'],
     states: { frozen: ['fire', 'steam', 'water'] }, overdone: ['lightning'] },
+  { id: 'dryfield', scene: 'dryField', seed: 3, stages: ['dry', 'dead'], pieces: [], states: { frosted: ['fire', 'steam'] } },
+  { id: 'frozenwell', scene: 'frozenWell', seed: 4, stages: ['frozen'], pieces: ['winch'], states: { vined: ['fire'] },
+    overdone: ['earth', 'lightning'] },
 ];
 
 // The buildings that can be in trouble: the map they are on, and their walls in map squares.
@@ -106,7 +109,7 @@ const STAMPS = [
     art.scenes = {};
     for (const sc of SCENES) {
       const info = await c.call((C, k) => C.info().troubles[k], sc.scene);
-      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, looks: {} };
+      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, pieces: sc.pieces, looks: {} };
       const looks = [];
       for (const stage of sc.stages) {
         looks.push({ stage });

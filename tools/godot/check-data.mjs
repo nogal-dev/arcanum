@@ -28,6 +28,10 @@ const diffs = [];
 // What the Godot version has added since the browser froze at v0.48 (v0.57: the scene troubles, Corbin and his cart).
 // Data only in Godot under these paths is expected; anything else that differs still counts.
 const GODOT_ONLY = ['data.world.VILLAGER_LINES.corbin', 'data.world.ZONES.marsh.npcs', 'data.troubles.KINDS.mud', 'data.troubles.TROUBLES.1',
+  'data.troubles.KINDS.drought', 'data.troubles.KINDS.ice', 'data.troubles.TROUBLES.2', 'data.troubles.TROUBLES.3',
+  'data.world.VILLAGER_LINES.wenna', 'data.world.VILLAGER_LINES.ilse', 'data.world.ZONES.cinder.npcs', 'data.world.ZONES.rime.npcs',
+  'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
+
   ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];
 function cmp(a, b, p) {
   if (GODOT_ONLY.some(g => p === g || p.startsWith(g + '.'))) return;

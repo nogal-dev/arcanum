@@ -8,7 +8,7 @@ extends RefCounted
 ## sunk with water.
 ## Run one part alone: node tools/godot/test.mjs troubles <part>
 
-const PARTS := ["saved", "razed", "again", "after", "marks", "cart", "cart_frozen", "cart_lost"]
+const PARTS := ["saved", "razed", "again", "after", "marks", "cart", "cart_frozen", "cart_lost", "field", "field_frost", "well", "well_burst"]
 var t
 var main
 
@@ -197,32 +197,115 @@ func _marks() -> void:
 const CART := Vector2(1190, 907)
 
 
-## Cast slot i at the cart until done() or the time runs out; creatures out here are sent away so they don't interfere.
+## Cast slot i at the trouble until done() or the time runs out; creatures out here are sent away so they don't interfere.
 func _cart_cast(i: int, done: Callable, secs: float) -> void:
+	var at := Vector2(Run.trouble.def.x, Run.trouble.def.y) if not Run.trouble.is_empty() else CART
 	var n := 0
 	while not done.call() and n < secs * 60:
 		for e in Run.E.duplicate():
 			if not e.trouble: e.hp = 0
 		Run.cds[i] = 0
 		Run.P.mana = Run.P.max_mana
-		if not Run.trouble.is_empty() and Run.trouble.after < 0: Spells.cast_slot(i, CART.x, CART.y)
+		if not Run.trouble.is_empty() and Run.trouble.after < 0: Spells.cast_slot(i, at.x, at.y)
 		await t.step(1)
 		n += 1
 
 
 ## One hit of an element every ten frames until done().
-func _cart_hit(el: String, done: Callable) -> void:
+func _cart_hit(el: String, done: Callable, dmg := 25.0) -> void:
 	var n := 0
 	while not done.call() and n < 60:
-		Troubles.hit(Run.trouble.ent, 25, el, "ball")
+		Troubles.hit(Run.trouble.ent, dmg, el, "ball")
 		await t.step(10)
 		n += 1
 
 
-func _cart_start() -> void:
+func _cart_start(save := "cart") -> void:
 	_reset()
-	await t.from_save("cart")
+	await t.from_save(save)
 	await t.step(5)
+
+
+## The book opens on a new deed; close it and let the world show again.
+func _shut(n := 20) -> void:
+	main.book.close()
+	await t.step(n)
+
+
+func _field() -> void:
+	await _cart_start("field")
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "dryfield", "Wenna's field is dying on the Cinder Road")
+	await t.step(30)
+	await t.shot("v058-field-dry.png")
+	Run.trouble.v = 85.0
+	await t.step(30)
+	await t.shot("v058-field-dead.png")
+	Run.trouble.v = 60.0
+	await _cart_cast(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 40)
+	var st = Save.d.troubles.get("dryfield")
+	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "water saves it: a perfect fit")
+	await _shut(60)
+	await t.shot("v058-field-watered.png")
+	t.check(Quests.talk("wenna", func(): pass, func(): pass).text == tr(Troubles.def("dryfield").memory.soon.water), "Wenna remembers the water")
+	Save.d.played += TroubleData.AFTERMATH + 10
+	await t.step(30)
+	await t.shot("v058-field-later.png")
+
+
+func _field_frost() -> void:
+	await _cart_start("field")
+	await _cart_hit("frost", func(): return Run.trouble.is_empty() or Run.trouble.state == "frosted")
+	t.check(not Run.trouble.is_empty() and Run.trouble.state == "frosted", "frost settles on the field")
+	await t.step(20)
+	await t.shot("v058-field-frosted.png")
+	var v: float = Run.trouble.v
+	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	t.check(Run.trouble.v < v, "fire on the frost thaws it into water: it helps (%.0f → %.0f)" % [v, Run.trouble.v])
+	await t.step(20)
+	await t.shot("v058-field-thawed.png")
+	# frost again, and fire to thaw it, until it is saved: the solving fire counts as thawing, a good fit
+	while not Run.trouble.is_empty() and Run.trouble.after < 0:
+		if Run.trouble.state == "": await _cart_hit("frost", func(): return Run.trouble.is_empty() or Run.trouble.state == "frosted" or Run.trouble.after >= 0)
+		if not Run.trouble.is_empty() and Run.trouble.after < 0: Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+		await t.step(5)
+	var st = Save.d.troubles.get("dryfield")
+	t.check(st != null and st.state == "done" and st.el == "fire" and st.fit == "good" and st.look == "frosted", "saved by thawing the frost with fire: a good fit, the thawed look")
+	t.check(Save.d.deeds[0].after.begins_with(Troubles.cap(tr("thawed the frost into water with fire"))) or tr("thawed the frost into water with fire") in Save.d.deeds[0].after, "the deed says the fire thawed the frost")
+	await t.step(140)
+	await _shut()
+	await t.shot("v058-field-saved-thaw.png")
+
+
+func _well() -> void:
+	await _cart_start("well")
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "frozenwell", "the Rimewater well is frozen over")
+	await t.step(30)
+	await t.shot("v058-well-frozen.png")
+	await _cart_cast(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 40)
+	var st = Save.d.troubles.get("frozenwell")
+	t.check(st != null and st.state == "done" and st.el == "fire" and st.fit == "good", "fire melts it: a good fit")
+	await _shut(60)
+	await t.shot("v058-well-melted.png")
+	t.check(Quests.talk("ilse", func(): pass, func(): pass).text == tr(Troubles.def("frozenwell").memory.soon.fire), "Ilse remembers the fire")
+
+
+func _well_burst() -> void:
+	await _cart_start("well")
+	await _cart_hit("plant", func(): return Run.trouble.is_empty() or Run.trouble.state == "vined")
+	t.check(not Run.trouble.is_empty() and Run.trouble.state == "vined", "plant gets caught in the ice")
+	await t.step(20)
+	await t.shot("v058-well-vined.png")
+	var v: float = Run.trouble.v
+	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	t.check(Run.trouble.state == "" and Run.trouble.v >= v, "fire on the vines only burns them out, the ice stays")
+	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	t.check(not Run.trouble.is_empty(), "a normal earth hit cracks the ice")
+	Troubles.hit(Run.trouble.ent, 80, "earth", "ball")
+	var st = Save.d.troubles.get("frozenwell")
+	t.check(st != null and st.state == "lost" and st.razed and st.look == "overdone" and st.by == "earth", "one blow too strong bursts the well: razed")
+	await t.step(140)
+	await _shut()
+	await t.shot("v058-well-burst.png")
 
 
 func _cart() -> void:

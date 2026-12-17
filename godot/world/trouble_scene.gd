@@ -7,6 +7,7 @@ extends Node2D
 ## a solved cart drives away down the road, a mule that bolts runs off. Laid along the road at the trouble's angle.
 
 const FADE := .4
+const TOP := {"winch": 5}
 var def: Dictionary
 var _ground: Array[Sprite2D] = []
 var _pieces := {}  # name → Sprite2D
@@ -27,9 +28,9 @@ func setup(d: Dictionary) -> void:
 		s.z_as_relative = false
 		add_child(s)
 		_ground.append(s)
-	for p in ["cart", "animal"]:
+	for p in TroubleArt.scene(d.id).get("pieces", []):
 		var s := Sprite2D.new()
-		s.z_index = 3  # over the creatures, under you
+		s.z_index = TOP.get(p, 3)  # over the creatures, under you; the well's winch over you too
 		s.z_as_relative = false
 		add_child(s)
 		_pieces[p] = s
@@ -40,10 +41,14 @@ func _process(dt: float) -> void:
 	_update(dt, false)
 
 
-## What the scene looks like now: [stage, state, element, amount, cart there?].
+## What the scene looks like now: [stage, state, element, amount, pieces there?]. The stages are the kind's, from
+## mild to worst (the second once the bar is past 70).
 func _want() -> Array:
 	var t: Dictionary = Run.trouble
 	var st = Troubles.state(def.id)
+	var k := Troubles.kind_of(def)
+	var stages: Array = k.get("stages", ["stuck"])
+	var worst: String = stages[-1]
 	if not t.is_empty() and t.def == def and t.after < 0:
 		var el := ""
 		var amount := 0.0
@@ -51,15 +56,20 @@ func _want() -> Array:
 			if t.marks[e] > amount:
 				el = e
 				amount = t.marks[e]
-		return ["sinking" if t.v >= 70 else "stuck", t.state, el, amount, true]
+		# (help through a state keeps that state's look: the frost thawed into water, not a burnt field)
+		var state: String = t.state if t.state != "" else t.via.get(el, "")
+		return [worst if t.v >= 70 else stages[0], state, el, amount, true]
 	if st != null and st.state == "lost" and Troubles.ruined(def):
-		# razed (burnt to ash): the wreck stays; sunk: only the bog is left
-		if st.get("look", "") == "overdone": return ["sinking", "overdone", st.get("by", ""), 1.0, true]
-		return ["sinking", "", st.get("by", ""), st.get("mark", 0.0), false]
+		# razed outright (the cart burnt to ash, the well burst): the wreck stays; otherwise what it sank or died into
+		if st.get("look", "") == "overdone": return [worst, "overdone", st.get("by", ""), 1.0, true]
+		return [worst, "", st.get("by", ""), st.get("mark", 0.0), not k.get("sinks", false)]
 	if st != null and st.state == "done":
-		if Troubles.aftermath_left(def.id) <= 0: return []
-		return ["stuck", st.get("look", ""), st.get("el", ""), st.get("mark", 1.0), false]
-	return ["stuck", "", "", 0.0, true]
+		# long after, it settles into how it is when all is well (a green field), or, for the cart, is gone
+		if Troubles.aftermath_left(def.id) <= 0:
+			if not k.has("rest"): return []
+			return [stages[0], k.rest[0], k.rest[1], k.rest[2], true]
+		return [stages[0], st.get("look", ""), st.get("el", ""), st.get("mark", 1.0), not k.get("leaves", false)]
+	return [stages[0], "", "", 0.0, true]
 
 
 func _update(dt: float, now: bool) -> void:
@@ -81,7 +91,7 @@ func _update(dt: float, now: bool) -> void:
 	var parts: Dictionary = look.get("parts", {})
 	# solved: the cart and the mule drive off east down the road, then are gone
 	var st = Troubles.state(def.id)
-	var solved: bool = st != null and st.state == "done"
+	var solved: bool = st != null and st.state == "done" and Troubles.kind_of(def).get("leaves", false)
 	if solved and _leave < 0: _leave = 0.0 if not now else 99.0
 	if not solved: _leave = -1.0
 	if _leave >= 0: _leave += dt
