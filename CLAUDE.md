@@ -65,7 +65,7 @@ Read `README.md` for the full list. In short:
 - **Solid world:** tall objects block walking and magic, low ones only walking; lava burns everyone; ice slides.
 - **Interface:** the grimoire is every menu. Esc shows it closed (cover with your magic circle), J/T/C open it at Journal, Spells or Self. It grows out of the mage, the world stays behind it with no interface or text.
 - **Troubles, deeds, aftermaths:** Pell's farmhouse catches fire; every element reacts differently; the fit (perfect, good, works) sets the reward, shown line by line; the first ending is written into the grimoire as a deed with two pictures from the game; the house keeps the mark of how you saved it for a while; Pell remembers.
-- **Casting** works everywhere, but only teaches mastery out in the world (not in the village), except through Troubles.
+- **Casting** works everywhere, but only teaches mastery out in the world (not in the village) and only in a fight (Godot v0.54.8: a creature has noticed you, plus two seconds), except through Troubles.
 
 ## Building and running
 

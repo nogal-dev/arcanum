@@ -80,8 +80,8 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if el == "lightning" or mods.get("inf") == "lightning": Run.counters.lightningCasts += 1
 	if not free: P.mana -= cost
 	Run.cds[i] = 0.0 if free else cooldown_of(el, form)
-	# Casting teaches, but not in the safe village (no free practice there; troubles still teach as usual).
-	if not Run.zone.def.get("safe", false):
+	# Casting teaches only in a fight, and never in the safe village (troubles teach on their own).
+	if Run.fight > 0 and not Run.zone.def.get("safe", false):
 		Rules.gain(el, 1)
 		Rules.gain(form, 1)
 	if Rules.landmark("converge"):
@@ -510,7 +510,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		ch.reach = 0.0
 	ch.held += dt
 	ch.t -= dt
-	if not Run.zone.def.get("safe", false):
+	if Run.fight > 0 and not Run.zone.def.get("safe", false):
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
 	var base: float = MagicData.FORM_BASE[form].dmg

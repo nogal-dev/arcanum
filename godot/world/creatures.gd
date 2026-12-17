@@ -153,8 +153,11 @@ static func update(dt: float, zone: Zone) -> void:
 	update_orbs(dt)
 	for t in Run.TE: t.t -= dt
 	resolve_tele()
+	Run.fight = maxf(0, Run.fight - dt)
 	for e: Enemy in Run.E:
 		if e.trouble != "": continue
+		# A creature that has noticed you keeps the fight on; casting teaches only in a fight.
+		if e.aggro and e.hp > 0: Run.fight = Run.FIGHT_TAIL
 		Combat.tick_status(e, dt, true)
 		var dv := Vector2(P.x - e.x, P.y - e.y)
 		var d := dv.length()

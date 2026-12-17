@@ -163,6 +163,15 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 - Plant (earth and water) and lightning (wind and fire) have parents on opposite roads, so they can't sit between them. The plan is to put them beyond the ring and open them with both parent seals.
 - No order and no per-area ideas were agreed.
 
+### Using an element without a spell (owner, 17 December; the name is still open)
+Today the only way to touch a trouble is to hit it with a spell. The owner wants a second verb: choose an element and it *makes* something that no attack would (steel raises the post in the fog; earth a ramp; frost a bridge; plant vines as a rope; water a channel to the dry field). Decided so far:
+- The first trouble teaches it: its menu, and that you pick the element that fits when an attack would not solve it. What it does depends on the situation, always in the element's own terms.
+- The name is not "Transmute" (that is turning one element into another; here mana becomes an element) and the owner is unsure of "Obrar"/"Works" and "Mould". To be found.
+- Later, anywhere, not only at marked points: a bridge over any river; a stone shelter to spend the night in the open safe from bandits and creatures (once time passes and nights exist); a campfire anywhere with fire, giving a rest bonus.
+- These actions teach mastery too. With more sources than fighting (these, troubles), mastery can grow more calmly; the owner wants that.
+- Steel in the drought-struck field cuts down what little still grows and ruins it (a razing answer); the scarecrow was dropped.
+- Casting must not teach outside a fight: done in Godot v0.54.8 (a creature has noticed you, plus two seconds after the last one).
+
 ### A map that you learn (idea, 16 December)
 
 The owner wants a map and a minimap at some point, and an idea for them that ties into the whole game: you start with nothing and come to master everything around you, the world included.

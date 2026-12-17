@@ -73,6 +73,10 @@ var shield := {}
 var retort := false
 var sanct := 0.0
 ## The element of the last spell you cast: the page of your grimoire and your casting hand light with it.
+## Seconds left of the current fight: refreshed while any creature has noticed you, then runs out.
+## Casting teaches mastery only while it lasts, so shooting at nothing in a cleared corner teaches nothing.
+var fight := 0.0
+const FIGHT_TAIL := 2.0
 var gem_el = null
 ## Your grimoire: the form it is open at and its slot (its pages are in the order of your spell bar), how lit its page
 ## is (1 on a cast, fading), a page turning (0..1, or -1), how many more pages to turn and which way (1 forward).
