@@ -458,6 +458,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.54.10 | Godot: word travels in days (a day and a half per road, faster the graver the deed); good word in stages too: greeted, remembered (with gifts of rest), famous |
 | v0.55 | Godot: the mage without staff, drawn by the Cartographer (v899+): book, cast and run poses with three variants each, the grimoire floating over the book hand and the spell glowing in the other; left-handed is the drawing mirrored |
 | v0.56 | Godot: Pell's farmhouse with the Cartographer's marks for all ten elements (v890), growing with every hit, over every damage state: while it burns, the element that has done most; saved, its saviour; razed, its destroyer. The marks drawn in code are gone |
+| v0.57 | Godot: the scene engine (Cartographer v891+) and the second trouble, Corbin's cart stuck in the Saltmarsh mud: ground and loose pieces (cart, mule) per stage, state and element; frost freezes the mud and heat thaws it worse; lightning makes the mule bolt and, overdone, burns the cart (razed); solved, the cart drives away |
 
 Decisions made overnight, to check:
 
