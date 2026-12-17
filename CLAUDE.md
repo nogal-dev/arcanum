@@ -190,6 +190,7 @@ Pipeline for a zone:
 **People** (villagers, the player's mage in every race and robe colour): `node tools/carto/people.cjs <cartografo.html>` writes `src/assets/person-*.png`, one `CARTO.person(spec, {px: 70})` call per sprite (transparent PNG). The mage is `npcWizardTop` with `hat: 'off'`, `beard: 'none'`; orcs get green skin. `CARTO.people()` lists the models and their options.
 - Sprites are 140×140 px, with the body centre at (71, 72).
 - The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
+- For Godot (`node tools/carto/people.cjs <cartografo.html> godot/assets/people`), the mage has no staff (Cartographer v899+): three poses (book, cast, run) with three variants each, and `palms.json` with where the hands are.
 
 Building dungeon floors from the Cartographer is still to do.
 

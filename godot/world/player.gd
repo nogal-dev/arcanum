@@ -6,10 +6,14 @@ extends Body
 
 ## Every sprite is 140 px for 2 map squares (100 units); the body's centre is at (71, 72).
 const SPR := 100.0 / 140.0
-## Each race's size in its sprite (half the shoulders' width against a human's), for your arms and grimoire,
-## and its skin for your hands. The sprites have no staff (tools/carto/unstaff.py): your grimoire floats over a hand.
+## Each race's size in its sprite (half the shoulders' width against a human's), for your grimoire.
 const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.1}
 const SKIN := {"orc": "#80b25c"}
+## Your mage has no staff (Cartographer v899): three poses, three variants each (tools/carto/people.cjs), the book in
+## the right hand; a left-handed mage is the same sprite mirrored. book: still or walking, the grimoire floating over
+## one hand; cast: the other hand forward, while you cast or hold a spell; run: the hands swinging, the book closed.
+const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts (book pose)
+const STRIDE := .3             # seconds per running stride (the run pose's hands swap)
 const WALK := 190.0
 
 var mana := 60.0
@@ -26,8 +30,16 @@ var aim := Vector2.ZERO
 var move := Vector2.ZERO
 
 var zone: Zone
+var _look: Node2D
 var _sprite: Sprite2D
 var _book: Node2D
+## The pose shown (book, cast or run) and its variant ("1".."3").
+var pose := "book"
+var pose_var := "1"
+var _var_left := 4.0
+var _lit_was := 0.0
+static var _palms := {}
+static var _tex := {}
 var _t := 0.0
 var _trail: Array[Vector2] = []
 
@@ -44,14 +56,17 @@ func _ready() -> void:
 	c.radius = r
 	cs.shape = c
 	add_child(cs)
+	_look = Node2D.new()
+	add_child(_look)
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
 	_sprite.offset = Vector2(-71, -72)
 	_sprite.scale = Vector2.ONE * SPR
-	add_child(_sprite)
+	_look.add_child(_sprite)
 	_book = Node2D.new()
+	_book.scale = Vector2.ONE * SPR
 	_book.draw.connect(_draw_book)
-	_sprite.add_child(_book)
+	_look.add_child(_book)
 	refresh_look()
 	Run.P = self
 
@@ -63,7 +78,24 @@ func sprite_name() -> String:
 
 
 func refresh_look() -> void:
-	_sprite.texture = load("res://assets/people/%s.png" % sprite_name())
+	var tex := "%s-%s%s" % [sprite_name(), pose, pose_var]
+	if not _tex.has(tex): _tex[tex] = load("res://assets/people/%s.png" % tex)
+	_sprite.texture = _tex[tex]
+	# a left-handed mage: the sprite mirrored about the body's centre (x 71), so the book hand is on the left
+	_sprite.scale.x = SPR * hand_side()
+
+
+## 1 when the grimoire floats over your right hand, -1 over your left (chosen on the Mirror page).
+static func hand_side() -> int: return -1 if Save.d.get("book_side", "right") == "left" else 1
+
+
+## Where a hand is in a race's pose ("book1", "cast2"...), which: "book" or "cast"; in sprite pixels from the body's
+## centre, mirrored for a left-handed mage.
+static func palm(race: String, key: String, which: String) -> Vector2:
+	if _palms.is_empty():
+		_palms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/palms.json"))
+	var p: Array = _palms.get(race, _palms.human)[key][which]
+	return Vector2((p[0] - 71) * hand_side(), p[1] - 72)
 
 
 ## Full health and mana, nothing on you (resetPlayer).
@@ -155,7 +187,8 @@ func _process(dt: float) -> void:
 			Run.book_pages -= 1
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
-	_sprite.rotation = (aim - position).angle() + PI / 2
+	_look.rotation = (aim - position).angle() + PI / 2
+	_pick_pose(dt)
 	modulate.a = .5 if iframes > 0 else 1.0
 	# a short trail while running
 	if running:
@@ -164,6 +197,31 @@ func _process(dt: float) -> void:
 	elif not _trail.is_empty(): _trail.pop_front()
 	queue_redraw()
 	_book.queue_redraw()
+
+
+## Which pose to show: running swings the hands stride by stride; a fresh cast puts a hand forward (in one of
+## its three ways, picked anew each time); otherwise the hands rest, shifting a little now and then.
+## Local randomness (randi), never Run.rand(), so the look never changes what the fixed-random tests play.
+func _pick_pose(dt: float) -> void:
+	var want := pose
+	var v := pose_var
+	if running:
+		want = "run"
+		v = "1" if fmod(_t, STRIDE * 2) < STRIDE else "2"
+	elif Run.book_lit > .35:
+		want = "cast"
+		if pose != "cast" or Run.book_lit > _lit_was + .2: v = str(randi() % 3 + 1)
+	else:
+		want = "book"
+		_var_left -= dt
+		if pose != "book" or _var_left <= 0:
+			v = str(randi() % 3 + 1) if pose == "book" else "1"
+			_var_left = randf_range(POSE_HOLD[0], POSE_HOLD[1])
+	_lit_was = Run.book_lit
+	if want != pose or v != pose_var or signf(_sprite.scale.x) != hand_side():
+		pose = want
+		pose_var = v
+		refresh_look()
 
 
 func _draw() -> void:
@@ -186,7 +244,8 @@ func _draw() -> void:
 ## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
-	var side := -1 if Save.d.get("book_side", "right") == "left" else 1
+	var side := hand_side()
+	var key := pose + pose_var
 	var held := false
 	for c in Run.chan: held = held or c.on
 	var form = Run.book_form
@@ -196,7 +255,7 @@ func _draw_book() -> void:
 				form = sl.form
 				break
 	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
-	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
-	HeldBook.on_mage(_book, Vector2(0, -2), SIZE.get(race, 1.0), side, 0.0 if running else 1.0, str(form if form != null else "ball"), col,
-			Run.book_lit, HeldBook.growth(), HeldBook.ribbons(), (Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0, Run.book_lit,
-			robe, Color(SKIN.get(race, "#e8b88a")), sin(_t * 2.2) * 1.2)
+	HeldBook.on_hands(_book, palm(race, key, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, 0.0 if running else 1.0,
+			str(form if form != null else "ball"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
+			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
+			Run.book_lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)

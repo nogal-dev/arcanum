@@ -2,7 +2,11 @@
 // Usage: node tools/carto/people.cjs <path to cartografo.html> [out dir, default src/assets]
 // Writes person-<name>.png: 140 x 140 px (70 px per square), seen from above, facing up, body centred, with real
 // transparency and its shadow. The mage is the Cartographer's wizard without hat or beard, short dark hair, in each
-// robe colour, for each race you can play; render.ts tints the staff gem (GEM there says where it is for each race). For Godot, run tools/carto/unstaff.py afterwards: the staff is taken out (the grimoire floats over a hand instead).
+// robe colour, for each race you can play; render.ts tints the staff gem (GEM there says where it is for each race).
+// For Godot (an out dir under godot/), the mage comes without staff (Cartographer v899+), in three poses with three
+// variants each: book (the grimoire floats over one hand), cast (the other hand forward, where the spell leaves) and
+// run (the hands swinging), as mage-[race-]<robe>-<pose><variant>.png, the book in the right hand (the game mirrors
+// the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets'] = process.argv.slice(2);
@@ -18,9 +22,31 @@ const MAGE = { t: 'npcWizardTop', hat: 'off', beard: 'none', hairs: 'short', hai
 for (const r of RACES) for (const [k, col] of Object.entries(ROBES))
   PEOPLE.push([`mage-${r === 'human' ? '' : r + '-'}${k}`, { ...MAGE, col, ...(r === 'human' ? {} : { race: r }), ...(r === 'orc' ? { skin: 'green' } : {}) }]);
 
+const GODOT = /godot/.test(outDir);
+const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
+
 (async () => {
   const c = await openCarto(app);
   try {
+    if (GODOT) {
+      const fs = require('fs'), palms = {};
+      for (const [name, spec] of PEOPLE.filter(([n]) => !n.startsWith('mage-'))) {
+        const png = await c.call((C, s) => C.person(s, { px: 70 }), spec);
+        savePng(png, path.join(outDir, `${name}.png`)); console.log('wrote', name);
+      }
+      for (const [name, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) {
+        const race = spec0.race || 'human';
+        for (const pose of POSES) for (const v of VARS) {
+          const spec = { ...spec0, staff: 'none', wpose: pose, wvar: v, whand: 'right' };
+          savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(outDir, `${name}-${pose}${v}.png`));
+          if (!palms[race]) palms[race] = {};
+          if (!palms[race][pose + v]) palms[race][pose + v] = await c.call((C, s) => C.palms(s, { px: 70 }), spec);
+        }
+        console.log('wrote', name, 'in', POSES.length * VARS.length, 'poses');
+      }
+      fs.writeFileSync(path.join(outDir, 'palms.json'), JSON.stringify(palms, null, 1));
+      return;
+    }
     for (const [name, spec] of PEOPLE) {
       const png = await c.call((C, s) => C.person(s, { px: 70 }), spec);
       const out = path.join(outDir, `person-${name}.png`); savePng(png, out); console.log('wrote', out);

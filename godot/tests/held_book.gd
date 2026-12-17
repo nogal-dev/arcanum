@@ -21,11 +21,13 @@ func run(runner) -> void:
 	var at: Vector2 = t.get_viewport().get_final_transform() * Run.P.get_global_transform_with_canvas().origin
 	FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../test/book-at.txt"), FileAccess.WRITE).store_string("%d %d" % [at.x, at.y])
 	t.check(Run.book_lit == 0.0, "the page is in ink while you don't cast")
+	t.check(Run.P.pose == "book", "no staff: the grimoire floats over a hand")
 	await t.shot("book-1-idle.png")
 	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
 	await t.step(3)
 	t.check(Run.book_form == "ball" and Run.book_lit > .8, "a cast opens the book at its page and lights it")
 	await t.shot("book-2-cast.png")
+	t.check(Run.P.pose == "cast", "a cast puts the other hand forward")
 	await t.step(60)
 	t.check(Run.book_lit < .1, "the light fades after the cast")
 	Run.cds[1] = 0
@@ -55,7 +57,12 @@ func run(runner) -> void:
 	t.press("run")
 	t.press("move_up")
 	await t.step(12)
-	t.check(Run.P.running, "running")
+	t.check(Run.P.running and Run.P.pose == "run", "running swings the hands")
+	var strides := {}
+	for i in 30:
+		await t.step(1)
+		strides[Run.P.pose_var] = true
+	t.check(strides.size() == 2, "the hands swap stride by stride")
 	await t.shot("book-6-run.png")
 	t.release("run")
 	t.release("move_up")
@@ -65,6 +72,7 @@ func run(runner) -> void:
 	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
 	await t.step(3)
 	await t.shot("book-7-left.png")
+	t.check(Run.P._sprite.scale.x < 0, "a left-handed mage is the sprite mirrored")
 	Save.d.book_side = "right"
 	var n := 8
 	for race in ["human", "dwarf", "halfling", "orc"]:

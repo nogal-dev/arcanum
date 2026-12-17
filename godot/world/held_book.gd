@@ -84,28 +84,16 @@ static func draw(ci: CanvasItem, c: Vector2, s: float, open: float, form: String
 
 ## The book over one hand and the other hand casting, drawn in the mage sprite's space (centre at `at`, facing up).
 ## sc: the race's size; side 1: book in the right hand; cast: the casting hand's glow (0..1).
-static func on_mage(ci: CanvasItem, at: Vector2, sc: float, side: int, open: float, form: String, col: Color, glow: float,
-		growth: float, ribbons: Array, turn: float, flutter: float, cast: float, robe: Color, skin: Color, bob := 0.0) -> void:
-	var P := func(x: float, y: float) -> Vector2: return at + Vector2(x, y) * sc
-	var outline := Color("#1a0f12")
-	# the book hand: forward, palm up, the book floating over it (beside you, closed, while you run)
-	var hand := Vector2(side * 19.0, -19) if open > .5 else Vector2(side * 18.0, -10)
-	_arm(ci, P.call(side * 16.0, -4), P.call(hand.x, hand.y + 2), P.call(hand.x, hand.y), sc, robe, skin, outline)
-	var bc: Vector2 = P.call(side * 21.0, -33 + bob) if open > .5 else P.call(side * 21.0, -17 + bob)
+## The grimoire on your mage, in the sprite's own pixels (origin at the body's centre): floating over the book hand
+## (book), or held closed in it while you run (open 0); the other hand (cast) glows with the element as you cast.
+## The hands themselves are in the sprite (Cartographer v899+); palms.json says where they are in each pose.
+static func on_hands(ci: CanvasItem, book: Vector2, hand: Vector2, sc: float, side: int, open: float, form: String, col: Color,
+		glow: float, growth: float, ribbons: Array, turn: float, flutter: float, cast: float, bob := 0.0) -> void:
+	var bc := book + Vector2(side * 2.0, -14 + bob) * sc if open > .5 else book + Vector2(side * 3.0, -2 + bob * .5) * sc
 	draw(ci, bc, sc * .72, open, form, col, glow, growth, ribbons, turn, flutter)
-	# the casting hand, forward on the other side, glowing with the element as you cast
-	var ch := Vector2(-side * 14.0, -25) if cast > 0 else Vector2(-side * 17.0, -10)
-	_arm(ci, P.call(-side * 16.0, -4), P.call(ch.x, ch.y + 2), P.call(ch.x, ch.y), sc, robe, skin, outline)
 	if cast > 0:
-		for k in 5: ci.draw_circle(P.call(ch.x, ch.y - 2), (10 - k * 1.7) * sc, Color(col, .12 * cast), true, -1.0, true)
-		ci.draw_circle(P.call(ch.x, ch.y - 7), 3.8 * sc * (.6 + .4 * cast), Color(col.lerp(Color.WHITE, .4), .95 * cast), true, -1.0, true)
-
-
-static func _arm(ci: CanvasItem, from: Vector2, to: Vector2, hand: Vector2, sc: float, robe: Color, skin: Color, outline: Color) -> void:
-	ci.draw_line(from, to, outline, 7 * sc, true)
-	ci.draw_line(from, to, robe.darkened(.12), 4.8 * sc, true)
-	ci.draw_circle(hand, 3.9 * sc, outline, true, -1.0, true)
-	ci.draw_circle(hand, 3.0 * sc, skin, true, -1.0, true)
+		for k in 5: ci.draw_circle(hand, (10 - k * 1.7) * sc, Color(col, .12 * cast), true, -1.0, true)
+		ci.draw_circle(hand + Vector2(0, -5) * sc, 3.8 * sc * (.6 + .4 * cast), Color(col.lerp(Color.WHITE, .4), .95 * cast), true, -1.0, true)
 
 
 ## Your grimoire's leather: its own colour, or your robe's, blackening as darkness takes you.

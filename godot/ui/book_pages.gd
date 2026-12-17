@@ -1301,15 +1301,17 @@ class MirrorMage:
 	func _draw() -> void:
 		var a := sin(_t / 9.0 * TAU) * deg_to_rad(40) - deg_to_rad(20)
 		draw_set_transform(size / 2, a, Vector2.ONE)
-		draw_texture_rect(_tex, Rect2(-size / 2, size), false)
-		# your grimoire over your hand, as in the world (the sprite is 140 px for this control's size)
+		# a left-handed mage is the sprite mirrored about the body's centre (x 71 of 140)
+		var side := Player.hand_side()
 		var k := size.x / 140.0
-		draw_set_transform(size / 2 + Vector2(0, -2 * k).rotated(a), a, Vector2.ONE * k)
+		draw_set_transform(size / 2, a, Vector2(side, 1))
+		draw_texture_rect(_tex, Rect2(Vector2(-71, -72) * k, size), false)
+		# your grimoire over your hand, as in the world
+		draw_set_transform(size / 2, a, Vector2.ONE * k)
 		var race: String = Save.d.get("race", "human")
 		var el = Save.d.slots[0].el
 		var col := Color(MagicData.ELEMENTS[el].c) if el != null else Color.WHITE
 		var lit := maxf(0, sin(_t * 1.3))
-		HeldBook.on_mage(self, Vector2.ZERO, Player.SIZE.get(race, 1.0), -1 if Save.d.get("book_side", "right") == "left" else 1, 1.0, "ball", col,
-				lit, HeldBook.growth(), HeldBook.ribbons(), -1.0, 0.0, lit, Color(Rules.ROBES.get(Save.d.get("robe", "purple"), "#7d5cc0")),
-				Color(Player.SKIN.get(race, "#e8b88a")), sin(_t * 2.2) * 1.2)
+		HeldBook.on_hands(self, Player.palm(race, "book1", "book"), Player.palm(race, "book1", "cast"), Player.SIZE.get(race, 1.0), side, 1.0,
+				"ball", col, lit, HeldBook.growth(), HeldBook.ribbons(), -1.0, 0.0, lit, sin(_t * 2.2) * 1.2)
 		draw_set_transform(Vector2.ZERO)
