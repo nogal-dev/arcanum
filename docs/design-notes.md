@@ -156,6 +156,14 @@ The owner's rule from the farmhouse: every trouble needs two or three good answe
 
 Nothing else is agreed: no thresholds, no guild design, no guards system, no list of what's off-limits. They called it "a whole big system, not for now". The groundwork is a razed flag and counter (`S.razed`), set when you did more harm than help.
 
+**Karma plan (owner, 17 December; groundwork for when conjurings arrive).**
+- **Intent, not outcome.** Getting it wrong without knowing gives no bad karma (the first time teaches). Making it worse when the grimoire already records what that element does there is a choice and counts. A malign conjuring always counts, heavily (conjuring is deliberate by nature). Finishing a trouble off into ruin weighs most. Solving well or perfectly gives good karma, more by conjuring than by attacking.
+- **Two layers.** *Karma* is what you are: a single axis from light to dark, moved only by your own acts, shaping your magic and your grimoire. *Reputation* is what people know: held per place, it **spreads from where you did it like a tide**, along the roads, slowly; deeds in several places spread faster, their fronts joining until they cover the continent. Nobody at the far end knows what you did here until the word arrives. Good and bad word spread separately, so a place can know both.
+- **On the map:** the places of your deeds, good and bad, and the tide of your reputation advancing from them. Ties into the map that you learn.
+- **Both paths equally strong and clearly different**, with real advantages and drawbacks that fit each; never two paths that feel the same.
+- **Karma touches every system**, as far as possible, and deforms how you play, not two extra rewards. Each new system gets its karma side designed with it.
+- Proposed, not decided: named bands (Revered, Trusted, Unknown, Distrusted, Feared, Nemesis); dark mastery bonus on worsening outcomes; sabotage contracts from dark guilds; hunters at Nemesis; atonement by rebuilding with conjurings; the grimoire darkening (leather, red ink, cracked cover circle). Open: guards attack or only expel; whether there is a point of no return; whether the mage's own look changes.
+
 **Second ring:**
 - Rimewater (frost) exists, between the wind and water roads.
 - Sand (earth and wind) and steam (fire and water) fit between the roads of their parents in the same way.
