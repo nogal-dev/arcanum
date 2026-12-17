@@ -1050,21 +1050,21 @@ Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly r
 A sandblast that mires everything in the line at double strength.,A sandblast that mires everything in the line at double strength.,Una ráfaga de arena que atasca todo lo que hay en la línea con el doble de fuerza.
 Leaves a wall of scalding steam along its line for a couple of seconds.,Leaves a wall of scalding steam along its line for a couple of seconds.,Deja un muro de vapor hirviente a lo largo de su línea durante un par de segundos.
 {n} damage,{n} damage,daño de {n}
-cooldown recovery with {n},cooldown recovery with {n},{n} de velocidad de recarga
-{s} duration,{s} duration,duración de {s}
-{s} strength,{s} strength,potencia de {s}
+cooldown recovery with {n},cooldown recovery with {n},velocidad de recarga de {n}
+{S} duration,{S} duration,duración de {S}
+{S} strength,{S} strength,potencia de {S}
 {n} critical chance,{n} critical chance,probabilidad de crítico de {n}
 {n} area,{n} area,área de {n}
 {n} mana cost,{n} mana cost,coste de maná de {n}
 {n} spell speed,{n} spell speed,velocidad de hechizo de {n}
-damage to {s} enemies,damage to {s} enemies,daño a enemigos con {s}
+damage to {s} enemies,damage to {s} enemies,daño a enemigos {s}s
 combo damage with {n},combo damage with {n},daño de combo con {n}
-{n} cooldown recovery,{n} cooldown recovery,{n} de velocidad de recarga
+{n} cooldown recovery,{n} cooldown recovery,velocidad de recarga de {n}
 {n} range,{n} range,alcance de {n}
 {n} speed,{n} speed,velocidad de {n}
 {n} width,{n} width,anchura de {n}
-strength of the status {n} leaves,strength of the status {n} leaves,potencia del estado que deja {n}
-duration of the status {n} leaves,duration of the status {n} leaves,duración del estado que deja {n}
+strength of the status {n} leaves,strength of the status {n} leaves,potencia de estado con {n}
+duration of the status {n} leaves,duration of the status {n} leaves,duración de estado con {n}
 Human,Human,Humano
 Elf,Elf,Elfo
 Dwarf,Dwarf,Enano

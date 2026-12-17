@@ -34,6 +34,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
   'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG.sand.desc',  // sand is Mired, a slow only (v0.60.3)
   'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.BALL_SIG.wind', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
+  'data.magic.EL_POOL.1',  // the status by its name in the option texts (v0.60.5)
 
   ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];
 function cmp(a, b, p) {

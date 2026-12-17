@@ -74,7 +74,7 @@ const ELS := ["fire","steel","earth","plant","water","frost","wind","lightning",
 
 const EL_POOL := [
 	[[0.1,"dmg","{n} damage"],[0.08,"cdr","cooldown recovery with {n}"]],
-	[[0.15,"statusDur","{s} duration"],[0.1,"statusStr","{s} strength"]],
+	[[0.15,"statusDur","{S} duration"],[0.1,"statusStr","{S} strength"]],
 	[[0.1,"crit","{n} critical chance"],[0.08,"area","{n} area"]],
 	[[-0.06,"mana","{n} mana cost"],[0.1,"speed","{n} spell speed"]],
 	[[0.15,"vsStatus","damage to {s} enemies"],[0.1,"combo","combo damage with {n}"]],
