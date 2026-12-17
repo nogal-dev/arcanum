@@ -162,7 +162,7 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 - **On the map:** the places of your deeds, good and bad, and the tide of your reputation advancing from them. Ties into the map that you learn.
 - **Both paths equally strong and clearly different**, with real advantages and drawbacks that fit each; never two paths that feel the same.
 - **Karma touches every system**, as far as possible, and deforms how you play, not two extra rewards. Each new system gets its karma side designed with it.
-- Proposed, not decided: named bands (Revered, Trusted, Unknown, Distrusted, Feared, Nemesis); dark mastery bonus on worsening outcomes; sabotage contracts from dark guilds; hunters at Nemesis; atonement by rebuilding with conjurings; the grimoire darkening (leather, red ink, cracked cover circle). Open: guards attack or only expel; whether there is a point of no return; whether the mage's own look changes.
+- Proposed, not decided: named bands (Revered, Trusted, Unknown, Distrusted, Feared, Nemesis); dark mastery bonus on worsening outcomes; sabotage contracts from dark guilds; hunters at Nemesis; building commissions for the light path (people ask you to conjure a bridge, a well, a flood wall; what you conjure where you are loved is kept and improved by the people), the mirror of the dark path's sabotage contracts; atonement by rebuilding what you destroyed, as the way back for anyone who did harm (not a reward of the light path, which destroyed nothing); the grimoire darkening (leather, red ink, cracked cover circle). Open: guards attack or only expel; whether there is a point of no return; whether the mage's own look changes.
 
 **Second ring:**
 - Rimewater (frost) exists, between the wind and water roads.
