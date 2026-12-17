@@ -455,6 +455,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.54,
 | v0.54.7 | Godot: the floating grimoire's cover is your chosen leather, its edge wider as it grows; its shapes are drawn with smoothed edges |
 | v0.54.8 | Godot: casting teaches mastery only in a fight (a creature has noticed you, plus two seconds after), closing endless practice in a cleared corner |
 | v0.54.9 | Godot: karma 0.1. Karma (what you are) weighs intent in troubles; light and darkness teach their own way; reputation (what people know) spreads from each deed along the roads; the village turns warm or cold, then the guard and the alarm (in words for now); the grimoire darkens or brightens; the Self page and the F1 panel |
+| v0.54.10 | Godot: word travels in days (a day and a half per road, faster the graver the deed); good word in stages too: greeted, remembered (with gifts of rest), famous |
 
 Decisions made overnight, to check:
 

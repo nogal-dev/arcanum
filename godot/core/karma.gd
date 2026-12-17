@@ -2,8 +2,9 @@ class_name Karma
 ## Karma and reputation (karma 0.1; the numbers are in data/karma_data.gd).
 ## Karma (Save.d.karma) is what you are, from -100 to +100: it moves the moment you act knowingly, and shapes your magic
 ## and your grimoire. Reputation is what people know, per place: every deed leaves word (Save.d.word) where it happened,
-## which spreads along the roads as you play, one road per KarmaData.HOP seconds, weaker the further it goes. Deeds in
+## which spreads along the roads as you play, taking days per road, weaker the further it goes. Deeds in
 ## several places spread like several tides that join. Nobody far away knows what you did here until the word arrives.
+## Word travels in days, road by road (KarmaData.ROAD_DAYS, or ROADS for a pair), faster the graver the deed.
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
@@ -32,21 +33,44 @@ static func band() -> Array:
 
 
 # ---------- the roads word travels ----------
-static var _dist := {}
+static var _paths := {}
 
-## How many roads from a to b (exits join zones); -1 when b can't be reached.
-static func roads(a: String, b: String) -> int:
-	if not _dist.has(a):
-		var seen := {a: 0}
+## Days along one road.
+static func road_days(a: String, b: String) -> float:
+	return float(KarmaData.ROADS.get(a + ":" + b, KarmaData.ROADS.get(b + ":" + a, KarmaData.ROAD_DAYS)))
+
+
+## From zone a: for every zone word can reach, [roads crossed, days on the way] by the quickest way (exits join zones).
+static func paths(a: String) -> Dictionary:
+	if not _paths.has(a):
+		var best := {a: [0, 0.0]}
 		var q := [a]
 		while not q.is_empty():
+			# the nearest still to settle, in days
+			q.sort_custom(func(x, y): return best[x][1] < best[y][1])
 			var z: String = q.pop_front()
 			for x in WorldData.ZONES.get(z, {}).get("exits", []):
-				if not seen.has(x.to):
-					seen[x.to] = seen[z] + 1
+				var days: float = best[z][1] + road_days(z, x.to)
+				if not best.has(x.to) or days < best[x.to][1]:
+					best[x.to] = [best[z][0] + 1, days]
 					q.append(x.to)
-		_dist[a] = seen
-	return _dist[a].get(b, -1)
+		_paths[a] = best
+	return _paths[a]
+
+
+## How many roads from a to b; -1 when b can't be reached.
+static func roads(a: String, b: String) -> int: return paths(a).get(b, [-1, 0.0])[0]
+
+
+## How fast word of this strength travels (1 = the usual pace).
+static func speed(n: float) -> float: return clampf(n / KarmaData.GRAVE * 2, KarmaData.SPEED[0], KarmaData.SPEED[1])
+
+
+## Seconds of play until word of strength n from zone a is fully known in b; -1 if it never gets there.
+static func arrival(a: String, b: String, n: float) -> float:
+	var p = paths(a).get(b)
+	if p == null: return -1.0
+	return p[1] * KarmaData.DAY / speed(n)
 
 
 ## How much of a kind of word has reached a zone by now.
@@ -54,12 +78,13 @@ static func known(zone: String, kind: String) -> float:
 	var sum := 0.0
 	for w in Save.d.get("word", []):
 		if w.k != kind: continue
-		var d := roads(w.z, zone)
-		if d < 0: continue
+		var p = paths(w.z).get(zone)
+		if p == null: continue
 		var age: float = Save.d.played - w.at
-		# where it happened, at once; one road further, it arrives over the next HOP seconds, and so on
-		var arrived := 1.0 if d == 0 else clampf((age - (d - 1) * KarmaData.HOP) / KarmaData.HOP, 0, 1)
-		sum += w.n * pow(KarmaData.FALLOFF, d) * arrived
+		# where it happened, at once; further away, it trickles in over the last half day before it has fully arrived
+		var ramp := KarmaData.ARRIVING * KarmaData.DAY / speed(w.n)
+		var arrived := 1.0 if p[0] == 0 else clampf((age - (arrival(w.z, zone, w.n) - ramp)) / ramp, 0, 1)
+		sum += w.n * pow(KarmaData.FALLOFF, p[0]) * arrived
 	return sum
 
 

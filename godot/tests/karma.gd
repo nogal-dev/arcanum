@@ -1,8 +1,9 @@
 extends RefCounted
 ## Karma 0.1 (v0.54.9): saving Pell's farmhouse raises karma and leaves good word in the village; harm done knowingly
 ## (the field notes already say what the element does) costs karma, and darkness teaches from it, while a first,
-## ignorant try costs nothing; word spreads along the roads, one road per HOP seconds of play, and word from two
-## places covers faster; the village turns cold (villagers, Maren, Tobin) or warm; the grimoire darkens or brightens.
+## ignorant try costs nothing; word spreads along the roads, days per road, faster the graver the deed, and word from two
+## places covers faster; the village turns cold (villagers, Maren, Tobin), or greets, remembers (with gifts) and
+## celebrates you; the grimoire darkens or brightens.
 ## Run one part alone: node tools/godot/test.mjs karma <part>
 
 const PARTS := ["solve", "knowing", "spread", "talk", "book"]
@@ -86,28 +87,29 @@ func _knowing() -> void:
 
 func _spread() -> void:
 	await t.from_save("fire", "", Vector2.ZERO, {"word": []})
-	var h := KarmaData.HOP
+	var day := KarmaData.DAY
 	t.check(Karma.roads("cinder", "hub") == 1 and Karma.roads("cinder", "crag") == 2, "roads: Cinder is one road from Hollowmere, two from Stormcrag")
-	Karma.word("cinder", "bad", 50)
-	t.check(Karma.known("hub", "bad") == 0.0, "word from Cinder Road hasn't reached Hollowmere yet")
-	Save.d.played += h / 2
-	t.check(is_equal_approx(Karma.known("hub", "bad"), 50 * KarmaData.FALLOFF * .5), "half a road later, half of it has arrived")
-	Save.d.played += h / 2
-	t.check(is_equal_approx(Karma.known("hub", "bad"), 50 * KarmaData.FALLOFF), "one road later, all of it, weaker for the road")
+	Karma.word("cinder", "bad", 20)
+	var at := Karma.arrival("cinder", "hub", 20)
+	t.check(at >= day, "word takes at least a day to cross a road (%.1f days)" % (at / day))
+	Save.d.played += at * .5
+	t.check(Karma.known("hub", "bad") == 0.0, "halfway, Hollowmere hasn't heard")
+	Save.d.played += at * .5
+	t.check(is_equal_approx(Karma.known("hub", "bad"), 20 * KarmaData.FALLOFF), "then it arrives, weaker for the road")
 	t.check(Karma.known("crag", "bad") == 0.0, "Stormcrag, one road further, hasn't heard yet")
-	Save.d.played += h
-	t.check(is_equal_approx(Karma.known("crag", "bad"), 50 * pow(KarmaData.FALLOFF, 2)), "a road later it has, weaker still")
+	Save.d.played += at
+	t.check(is_equal_approx(Karma.known("crag", "bad"), 20 * pow(KarmaData.FALLOFF, 2)), "a road later it has, weaker still")
+	t.check(Karma.arrival("cinder", "hub", 60) < at * .6, "grave deeds travel faster")
 	# two places: Saltmarsh hears from both, sooner and stronger
 	Save.d.word = []
 	Karma.word("cinder", "bad", 30)
-	var one := 0.0
-	Save.d.played += h * 2
-	one = Karma.known("marsh", "bad")
+	Save.d.played += day * 4
+	var one := Karma.known("marsh", "bad")
 	Save.d.word = []
-	Save.d.played -= h * 2
+	Save.d.played -= day * 4
 	Karma.word("cinder", "bad", 30)
 	Karma.word("crag", "bad", 30)
-	Save.d.played += h * 2
+	Save.d.played += day * 4
 	t.check(Karma.known("marsh", "bad") > one * 1.9, "deeds in two places cover more, like two tides joining (%.1f vs %.1f)" % [Karma.known("marsh", "bad"), one])
 
 
@@ -131,8 +133,19 @@ func _talk() -> void:
 	t.check(Quests.talk("harl", none, none).text == tr(KarmaData.GUARD_LINES.guards[0]), "Harl tells you to leave")
 	Save.d.word = []
 	Karma.word("hub", "good", 20)
-	t.check(Karma.stage("hub")[1] == "welcome", "good word: you are welcome")
-	t.check(Quests.talk("bram", none, none).text == tr(KarmaData.LINES.welcome[0]), "Bram has heard good things")
+	t.check(Karma.stage("hub")[1] == "greeted", "good word: they greet you")
+	t.check(Quests.talk("bram", none, none).text == tr(KarmaData.LINES.greeted[0]), "Bram greets and thanks you")
+	Karma.word("hub", "good", 20)
+	t.check(Karma.stage("hub")[1] == "remembered", "more: they remember you")
+	var rest0: float = Save.d.rested
+	t.check(Quests.talk("bram", none, none).text == tr(KarmaData.GIFT_LINES[0]), "and now and then someone gives you something for the road")
+	t.check(Save.d.rested > rest0, "rest: double mastery and experience for a while")
+	t.check(Quests.talk("bram", none, none).text != tr(KarmaData.GIFT_LINES[0]), "but only once a day from each person")
+	# famous: the word gets to places before you do
+	Save.d.word = []
+	Karma.word("cinder", "good", 100)
+	Save.d.played += Karma.arrival("cinder", "hub", 100)
+	t.check(Karma.stage("hub")[1] == "famous", "great deeds elsewhere: you are famous here before you arrive")
 	Run.fixed_random = -1
 
 

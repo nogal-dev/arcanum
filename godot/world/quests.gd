@@ -114,6 +114,15 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	var said := Karma.remark(d.zone, npc_id)
 	var hostile := Karma.hostile(d.zone)
 	if npc_id == "maren" and hostile: return _say(n, T(KarmaData.MAREN_COLD), [{"label": T("Leave"), "fn": close}])
+	# Those who remember you give you something for the road now and then (rest: double mastery and experience for a while).
+	var gifts: Dictionary = d.get("gifts", {})
+	if Karma.stage(d.zone)[1] in ["remembered", "famous"] and Run.rand() < KarmaData.GIFT_CHANCE and d.played - float(gifts.get(npc_id, -1e9)) > KarmaData.DAY:
+		gifts[npc_id] = d.played
+		d.gifts = gifts
+		d.rested = minf(Rules.RESTED_CAP, d.rested + KarmaData.GIFT_REST)
+		Run.toast(T("{name} gives you something for the road: double mastery and experience for {m} minutes.").format({"name": T(n.name), "m": roundi(d.rested / 60)}), Color("#ffe9a8"))
+		var g: Array = KarmaData.GIFT_LINES
+		return _say(n, T(g[floori(Run.rand() * g.size()) % g.size()]), [{"label": T("Thank you"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
 	if said != "" and (hostile or Run.rand() < .5):
 		return _say(n, said, [{"label": T("Leave") if hostile else T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
 	if WorldData.VILLAGER_LINES.has(npc_id):

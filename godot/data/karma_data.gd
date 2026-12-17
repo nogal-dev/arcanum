@@ -22,8 +22,18 @@ const DARK_HARM := .6
 const WORD_SOLVE := {"perfect": 20.0, "good": 15.0, "works": 10.0}
 const WORD_PER_KARMA := 2.0
 const WORD_RAZED := 40.0
-## Seconds of play for word to travel one road (from a zone to the next), and how much of it is left after each road.
-const HOP := 240.0
+## Word travels the roads the way people do, by cart and on foot: days per road, so a rumour takes a night or two,
+## or more, to reach the next place. Until day and night exist, a day is DAY seconds of play.
+const DAY := 1200.0
+## Days for word to cross one road, unless ROADS says otherwise for that pair of zones (either order).
+const ROAD_DAYS := 1.5
+const ROADS := {}
+## The graver the deed, the faster it travels: a deed of GRAVE strength goes twice as fast, a small one a little slower.
+const GRAVE := 40.0
+const SPEED := [.75, 2.0]
+## Word doesn't arrive all at once: the first travellers bring it over this part of a day.
+const ARRIVING := .5
+## How much of it is left after each road.
 const FALLOFF := .7
 
 ## What you are, from light to dark: [lowest karma, name, what it means].
@@ -36,9 +46,12 @@ const BANDS := [
 ]
 
 ## What a place thinks of you, from what it knows: [lowest standing (good word minus bad), id, name].
+## Good word in stages too: they greet and thank you; then they remember you, and now and then someone gives you something
+## for the road; then you are famous, known even in places you have never been, because the word got there first.
 const STAGES := [
-	[45.0, "admired", "They admire you"],
-	[15.0, "welcome", "You are welcome"],
+	[60.0, "famous", "You are famous here"],
+	[30.0, "remembered", "They remember you"],
+	[10.0, "greeted", "They greet you"],
 	[-10.0, "unknown", "They don't know you"],
 	[-35.0, "cold", "They keep away from you"],
 	[-70.0, "guards", "The guards are after you"],
@@ -47,8 +60,9 @@ const STAGES := [
 
 ## What people say once word reaches them (any villager with idle lines).
 const LINES := {
-	"admired": ["You're the mage everyone talks about! It's an honour.", "Folk say you've saved more than one home. Thank you, mage."],
-	"welcome": ["Ah, the helpful mage. Good to see you.", "I've heard good things about you, mage."],
+	"famous": ["You're the mage everyone talks about on the roads! It's an honour.", "The famous mage who goes about helping people! Here, of all places!"],
+	"remembered": ["Folk still talk about what you did for us. Thank you, mage.", "You again! Every time you come by, things go better."],
+	"greeted": ["Ah, the helpful mage. Good to see you.", "Good day, mage. Thank you for your help."],
 	"cold": ["I've heard what you did. Keep walking.", "I've nothing to say to you, mage.", "Go and bother someone else."],
 	"guards": ["Stay away from me! Guards!", "You're not welcome here. Harl! Harl, it's that mage!"],
 	"alarm": ["Get inside, everyone! It's the mage!", "Lock the doors! It's that one!"],
@@ -58,6 +72,11 @@ const GUARD_LINES := {
 	"guards": ["You. Out of this village, now, before I make you.", "I know what you've done. Leave, or I'll call the others."],
 	"alarm": ["That's the one! To arms!", "Ring the bell! The mage is back!"],
 }
+## Once they remember you, now and then someone gives you something for the road: a hot meal, rest at the inn.
+## GIFT_REST seconds of rested time (double mastery and experience), at most once a day from each person.
+const GIFT_CHANCE := .25
+const GIFT_REST := 300.0
+const GIFT_LINES := ["Here, take this for the road. A hot meal, on me.", "You'll eat with us tonight, I insist. You've earned it."]
 const TOBIN_COLD := "I've heard what you've been doing out there. I have no work for the likes of you."
 const MAREN_COLD := "Magic is a gift, and you have been using it to ruin people's lives. Find another teacher."
 const GUARD := "harl"
