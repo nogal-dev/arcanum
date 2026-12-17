@@ -34,7 +34,8 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	if by_player and t.st.water > 0 and M("water", "Conductive"): m *= 1.15
 	if by_player and t.st.earth > 0 and M("earth", "Mountain"): m *= 1.25
 	if by_player and t.st.earth > 0 and _seal("stone"): m *= 1.15
-	if t.st.sand > 0: m *= 1 + .1 * t.mag.sand + (t.erode if by_player else 0.0)
+	# Mired enemies only slow down; the Erosion milestone adds damage taken on top.
+	if t.st.sand > 0 and by_player: m *= 1 + t.erode
 	if by_player and t.st.water > 0 and _seal("tides"): m *= 1.1
 	if by_player and t.st.plant > 0 and M("plant", "Bramble"): m *= 1.2
 	if by_player and t.st.frost > 0 and M("frost", "Shiver"): m *= 1.15
@@ -74,7 +75,8 @@ static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
 	if e.st.water > 0 and by_player_milestones and M("water", "Undertow"): f *= .75
 	if e.st.earth > 0 and by_player_milestones and M("earth", "Anchor"): f *= .6
-	if e.st.sand > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("sand", "Quicksand") else .15) * e.mag.sand)
+	# Sand holds: 40% slower (60% with Quicksand), but only 20% on you, like other statuses that hit you softer.
+	if e.st.sand > 0: f *= 1 - minf(.8, (.2 if e.team == "player" else .6 if by_player_milestones and M("sand", "Quicksand") else .4) * e.mag.sand)
 	if e.st.steam > 0 and by_player_milestones and M("steam", "Choke"): f *= .75
 	return f
 
@@ -151,7 +153,7 @@ static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: b
 			# Earth staggers instead of pushing: a short stun, then a fixed 1.5 seconds before earth can stun again.
 			if t.stun_cd <= 0:
 				t.stun_cd = 1.5
-				var s := (.2 if t.team == "player" else .4) * strn * (1.5 if pm.call("earth", "Heavy") else 1.0)
+				var s: float = (.2 if t.team == "player" else .4) * strn * (1.5 if pm.call("earth", "Heavy") else 1.0) * (1 + (mods.statusDur if mods else 0.0))
 				stun_e(t, s)
 				if pm.call("earth", "Tremor"):
 					for o in Run.enemies_near(t.x, t.y, 70):

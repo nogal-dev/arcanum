@@ -477,7 +477,7 @@ Choose your first element,Choose your first element,Elige tu primer elemento
 "Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Muévete con WASD o el stick izquierdo y apunta con el ratón o el stick derecho. Tu primer hechizo está en el clic izquierdo o el gatillo derecho. Esc o Start abre el grimorio; T, C y J abren sus secciones; E habla."
 Another name,Another name,Otro nombre
 not learned yet,not learned yet,aún sin aprender
-Burning,Burning,Ardiendo
+Burning,Burning,Quemado
 Sundered,Sundered,Fracturado
 Staggered,Staggered,Tambaleado
 Rooted,Rooted,Enraizado
@@ -486,7 +486,7 @@ Chilled,Chilled,Helado
 Swept,Swept,Arrastrado
 Shocked,Shocked,Electrizado
 Scalded,Scalded,Escaldado
-Scoured,Scoured,Erosionado
+Mired,Mired,Atascado
 "Raw, relentless damage","Raw, relentless damage",Daño crudo e implacable
 Heavy blows that stop enemies cold,Heavy blows that stop enemies cold,Golpes pesados que paran en seco a los enemigos
 A tide that builds to a crash,A tide that builds to a crash,Una marea que crece hasta romper
@@ -500,7 +500,7 @@ Slows enemies by 25%.,Slows enemies by 25%.,Ralentiza a los enemigos un 25%.
 "Faster, sharper spells that push enemies away.","Faster, sharper spells that push enemies away.",Hechizos más rápidos y afilados que empujan a los enemigos.
 Enemies take 25% more damage.,Enemies take 25% more damage.,Los enemigos reciben un 25% más de daño.
 Burns over time and weakens enemy attacks.,Burns over time and weakens enemy attacks.,Quema con el tiempo y debilita los ataques enemigos.
-Enemies take 10% more damage and slow down.,Enemies take 10% more damage and slow down.,Los enemigos reciben un 10% más de daño y se ralentizan.
+Slows enemies by 40%.,Slows enemies by 40%.,Ralentiza a los enemigos un 40%.
 Kindling,Kindling,Yesca
 Burning lasts 50% longer.,Burning lasts 50% longer.,La quemadura dura un 50% más.
 Flashpoint,Flashpoint,Punto de ignición
@@ -725,29 +725,29 @@ Superheated,Superheated,Sobrecalentado
 Steam deals 30% more damage to scalded enemies.,Steam deals 30% more damage to scalded enemies.,El vapor hace un 30% más de daño a enemigos escaldados.
 Steam scalds crowds and hits scalded enemies 30% harder.,Steam scalds crowds and hits scalded enemies 30% harder.,El vapor escalda a grupos y golpea un 30% más fuerte a los enemigos escaldados.
 Grit,Grit,Arenilla
-Scouring lasts 50% longer.,Scouring lasts 50% longer.,La erosión dura un 50% más.
+Mired lasts 50% longer.,Mired lasts 50% longer.,Atascado dura un 50% más de tiempo.
 Dust,Dust,Polvo
-Sand hits also scour enemies next to the target.,Sand hits also scour enemies next to the target.,Los golpes de arena erosionan también a los enemigos junto al objetivo.
-Scouring lasts 50% longer and spreads to enemies beside the target.,Scouring lasts 50% longer and spreads to enemies beside the target.,La erosión dura un 50% más y se extiende a los enemigos junto al objetivo.
+Sand hits also mire enemies next to the target.,Sand hits also mire enemies next to the target.,Los golpes de arena atascan también a los enemigos junto al objetivo.
+Mired lasts 50% longer and spreads to enemies beside the target.,Mired lasts 50% longer and spreads to enemies beside the target.,Atascado dura un 50% más de tiempo y se extiende a los enemigos junto al objetivo.
 Abrasion,Abrasion,Abrasión
-Scoured enemies take damage over time.,Scoured enemies take damage over time.,Los enemigos erosionados sufren daño con el tiempo.
+Mired enemies take damage over time.,Mired enemies take damage over time.,Los enemigos atascados sufren daño con el tiempo.
 Sandblast,Sandblast,Chorro de arena
 Sand hits have +15% critical chance.,Sand hits have +15% critical chance.,Los golpes de arena tienen un +15% de probabilidad de crítico.
-"Scoured enemies are worn down over time, and sand crits 15% more often.","Scoured enemies are worn down over time, and sand crits 15% more often.","Los enemigos erosionados se desgastan con el tiempo, y la arena hace críticos un 15% más a menudo."
+"Mired enemies are worn down over time, and sand crits 15% more often.","Mired enemies are worn down over time, and sand crits 15% more often.","Los enemigos atascados se desgastan con el tiempo, y la arena hace críticos un 15% más a menudo."
 Quicksand,Quicksand,Arenas movedizas
-Scoured enemies are slowed by 40% instead.,Scoured enemies are slowed by 40% instead.,Los enemigos erosionados se ralentizan un 40% en su lugar.
+Mired enemies are slowed by 60% instead.,Mired enemies are slowed by 60% instead.,Los enemigos atascados se ralentizan un 60% en su lugar.
 Bury,Bury,Enterrar
-Scouring an already scoured enemy stuns it briefly.,Scouring an already scoured enemy stuns it briefly.,Erosionar a un enemigo ya erosionado lo aturde brevemente.
-Scoured enemies are slowed by 40% and stunned when scoured again.,Scoured enemies are slowed by 40% and stunned when scoured again.,Los enemigos erosionados se ralentizan un 40% y quedan aturdidos si se les vuelve a erosionar.
+Miring an already mired enemy stuns it briefly.,Miring an already mired enemy stuns it briefly.,Atascar a un enemigo ya atascado lo aturde brevemente.
+Mired enemies are slowed by 60% and stunned when mired again.,Mired enemies are slowed by 60% and stunned when mired again.,Los enemigos atascados se ralentizan un 60% y quedan aturdidos si se les vuelve a atascar.
 Every eighth sand cast leaves a whirling dust devil.,Every eighth sand cast leaves a whirling dust devil.,Cada octavo hechizo de arena deja un remolino de polvo.
 Dune,Dune,Duna
 Every eighth sand cast also sends a wave of sand rolling forward.,Every eighth sand cast also sends a wave of sand rolling forward.,Cada octavo hechizo de arena envía además una ola de arena que rueda hacia delante.
 Every eighth sand cast leaves a dust devil and sends a dune rolling.,Every eighth sand cast leaves a dust devil and sends a dune rolling.,Cada octavo hechizo de arena deja un remolino de polvo y envía una duna rodando.
 Erosion,Erosion,Erosión
-"Every hit on a scoured enemy makes it take 5% more damage, up to 30%.","Every hit on a scoured enemy makes it take 5% more damage, up to 30%.","Cada golpe a un enemigo erosionado le hace recibir un 5% más de daño, hasta un 30%."
+"Every hit on a mired enemy makes it take 5% more damage, up to 30%.","Every hit on a mired enemy makes it take 5% more damage, up to 30%.","Cada golpe a un enemigo atascado le hace recibir un 5% más de daño, hasta un 30%."
 Sandglass,Sandglass,Reloj de arena
-A scoured enemy that dies scours everything near it.,A scoured enemy that dies scours everything near it.,Un enemigo erosionado que muere erosiona todo lo que tiene cerca.
-Scoured enemies erode with every hit and spread their scouring when they die.,Scoured enemies erode with every hit and spread their scouring when they die.,Los enemigos erosionados se erosionan con cada golpe y propagan su erosión al morir.
+A mired enemy that dies mires everything near it.,A mired enemy that dies mires everything near it.,Un enemigo atascado que muere atasca todo lo que tiene cerca.
+Mired enemies erode with every hit and mire everything near them when they die.,Mired enemies erode with every hit and mire everything near them when they die.,Los enemigos atascados se erosionan con cada golpe y atascan todo lo que tienen cerca al morir.
 A projectile that strikes the first enemy in its path.,A projectile that strikes the first enemy in its path.,Un proyectil que golpea al primer enemigo en su camino.
 "Strikes the enemy nearest your aim, then jumps to two more.","Strikes the enemy nearest your aim, then jumps to two more.",Golpea al enemigo más cercano a tu punto de mira y luego salta a otros dos.
 "A line that grows from your gem toward your aim, piercing everything in its path.","A line that grows from your gem toward your aim, piercing everything in its path.",Una línea que crece desde tu gema hacia tu punto de mira y atraviesa todo a su paso.
@@ -1047,7 +1047,7 @@ A vacuum line that drags the enemies it hits toward you.,A vacuum line that drag
 "Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutación: hojas de acero brotan del suelo a lo largo de la línea, y cada hoja más lejana golpea un 20% más fuerte que la anterior."
 "An icicle that pins the first enemy in a short freeze, and chills the rest.","An icicle that pins the first enemy in a short freeze, and chills the rest.",Un carámbano que inmoviliza al primer enemigo con una breve congelación y enfría al resto.
 Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Deja una línea de enredaderas con espinas durante unos segundos: quien la cruce queda enraizado un instante.
-A sandblast that scours everything in the line at double strength.,A sandblast that scours everything in the line at double strength.,Una ráfaga de arena que erosiona todo lo que hay en la línea con el doble de fuerza.
+A sandblast that mires everything in the line at double strength.,A sandblast that mires everything in the line at double strength.,Una ráfaga de arena que atasca todo lo que hay en la línea con el doble de fuerza.
 Leaves a wall of scalding steam along its line for a couple of seconds.,Leaves a wall of scalding steam along its line for a couple of seconds.,Deja un muro de vapor hirviente a lo largo de su línea durante un par de segundos.
 {n} damage,{n} damage,daño de {n}
 cooldown recovery with {n},cooldown recovery with {n},{n} de velocidad de recarga
@@ -1819,14 +1819,13 @@ Breadth,Breadth,Amplitud
 {el} spells travel 40% faster,{el} spells travel 40% faster,Los hechizos de {el} viajan un 40% más rápido
 {el} spells recharge 40% faster,{el} spells recharge 40% faster,Los hechizos de {el} se recargan un 40% más rápido
 {el} spells cover 40% more area,{el} spells cover 40% more area,Los hechizos de {el} abarcan un 40% más de área
-Enemies stay burning 40% longer,Enemies stay burning 40% longer,Los enemigos siguen ardiendo un 40% más
-Enemies stay sundered 40% longer,Enemies stay sundered 40% longer,Los enemigos siguen fracturados un 40% más
-Enemies stay stunned 40% longer,Enemies stay stunned 40% longer,Los enemigos siguen aturdidos un 40% más
-Enemies stay rooted 40% longer,Enemies stay rooted 40% longer,Los enemigos siguen enraizados un 40% más
-Enemies stay soaked 40% longer,Enemies stay soaked 40% longer,Los enemigos siguen empapados un 40% más
-Enemies stay chilled 40% longer,Enemies stay chilled 40% longer,Los enemigos siguen helados un 40% más
-Wind keeps pushing enemies 40% longer,Wind keeps pushing enemies 40% longer,El viento sigue empujando a los enemigos un 40% más
-Enemies stay shocked 40% longer,Enemies stay shocked 40% longer,Los enemigos siguen electrizados un 40% más
-Enemies stay scalded 40% longer,Enemies stay scalded 40% longer,Los enemigos siguen escaldados un 40% más
-Enemies stay scoured 40% longer,Enemies stay scoured 40% longer,Los enemigos siguen erosionados un 40% más
+Burning lasts 40% longer,Burning lasts 40% longer,Quemado dura un 40% más de tiempo
+Sundered lasts 40% longer,Sundered lasts 40% longer,Fracturado dura un 40% más de tiempo
+Staggered lasts 40% longer,Staggered lasts 40% longer,Tambaleado dura un 40% más de tiempo
+Rooted lasts 40% longer,Rooted lasts 40% longer,Enraizado dura un 40% más de tiempo
+Soaked lasts 40% longer,Soaked lasts 40% longer,Empapado dura un 40% más de tiempo
+Chilled lasts 40% longer,Chilled lasts 40% longer,Helado dura un 40% más de tiempo
+Shocked lasts 40% longer,Shocked lasts 40% longer,Electrizado dura un 40% más de tiempo
+Scalded lasts 40% longer,Scalded lasts 40% longer,Escaldado dura un 40% más de tiempo
+Mired lasts 40% longer,Mired lasts 40% longer,Atascado dura un 40% más de tiempo
 Lingering,Lingering,Persistencia

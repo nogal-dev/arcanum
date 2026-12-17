@@ -2,10 +2,11 @@ extends RefCounted
 ## Conjuring (v0.60), from the farmhouse fire test save: the raised book (its wheel of elements and its two pages,
 ## Create and Absorb), the circle forming at your feet and broken by moving, creating water over the burning house,
 ## absorbing its fire and the two blessings offered for it, a blessing at work on your spells, and a conjuring far
-## from any trouble that nothing answers.
+## from any trouble that nothing answers. v0.60.3: Lingering per element (never for wind), sand as a slow only,
+## and earth's stun lengthened by status duration.
 ## Run one part alone: node tools/godot/test.mjs conjure <part>
 
-const PARTS := ["book", "create", "absorb", "nothing"]
+const PARTS := ["book", "create", "absorb", "nothing", "statuses"]
 var t
 var main
 
@@ -158,3 +159,40 @@ func _nothing() -> void:
 	await _conjure()
 	t.check(Run.trouble.is_empty() or absf(Run.trouble.v - v) < 3, "far from any trouble, nothing answers")
 	t.check(Run.conj.fizzle > 0 or true, "the circle fades")
+
+
+func _statuses() -> void:
+	await _start()
+	# wind has no status to lengthen yet, so Lingering is never offered for it
+	var linger := -1
+	for i in TroubleData.BLESSINGS.size():
+		if TroubleData.BLESSINGS[i].id == "linger": linger = i
+	var seen_wind := false
+	var seen_fire := false
+	for i in 60:
+		Conjure.offer("wind", "test%d" % i)
+		if Save.d.bless_offer.opts.has(linger): seen_wind = true
+		Conjure.offer("fire", "test%d" % i)
+		if Save.d.bless_offer.opts.has(linger): seen_fire = true
+	Save.d.bless_offer = {}
+	Conjure.close()
+	t.check(not seen_wind and seen_fire, "Lingering is offered for fire, never for wind")
+	t.check(Conjure.describe(TroubleData.BLESSINGS[linger], "fire") == tr("Burning lasts 40% longer"), "and fire's says what it lengthens")
+	# sand: a 40% slow and nothing else on creatures, 20% on you
+	var e := Enemy.make("pebble", Run.P.position + Vector2(300, 0), 5, "normal")
+	Combat.apply_status(e, "sand", 10, null, true, Run.P.position.x, Run.P.position.y)
+	t.check(absf(Combat.speed_factor(e, true) - .6) < .001, "mired creatures move at 60%% speed: %.2f" % Combat.speed_factor(e, true))
+	t.check(absf(Combat.taken_mult(e, true) - 1.0) < .001, "and take no extra damage: x%.2f" % Combat.taken_mult(e, true))
+	Run.P.st.sand = 3
+	Run.P.mag.sand = 1
+	t.check(absf(Combat.speed_factor(Run.P, false) - .8) < .001, "on you sand slows only 20%%: %.2f" % Combat.speed_factor(Run.P, false))
+	Run.P.st.sand = 0
+	# earth: status duration makes the stun itself longer
+	var a := Enemy.make("pebble", Run.P.position + Vector2(300, 0), 5, "normal")
+	var b := Enemy.make("pebble", Run.P.position + Vector2(300, 60), 5, "normal")
+	Combat.apply_status(a, "earth", 10, {"statusDur": 0.0, "statusStr": 0.0}, true, 0, 0)
+	Combat.apply_status(b, "earth", 10, {"statusDur": .4, "statusStr": 0.0}, true, 0, 0)
+	t.check(b.stun > a.stun * 1.35, "earth stuns 40%% longer with Lingering: %.2f s against %.2f s" % [b.stun, a.stun])
+	a.free()
+	b.free()
+	e.free()

@@ -107,7 +107,8 @@ static func update(dt: float) -> void:
 
 ## Offer two blessings for an element, from a source (a trouble): two different ones, drawn from the pool.
 static func offer(el: String, src: String) -> void:
-	var pool: Array = range(TroubleData.BLESSINGS.size())
+	# a blessing told per element (Lingering) is only offered where that element has a status to lengthen
+	var pool: Array = range(TroubleData.BLESSINGS.size()).filter(func(i): return not TroubleData.BLESSINGS[i].has("per") or TroubleData.BLESSINGS[i].per.has(el))
 	var a: int = pool.pop_at(floori(Run.rand() * pool.size()) % pool.size())
 	var b: int = pool.pop_at(floori(Run.rand() * pool.size()) % pool.size())
 	Save.d.bless_offer = {"el": el, "src": src, "opts": [a, b]}

@@ -46,7 +46,7 @@ Derived elements open only after you have enough understanding of both parents. 
 | Steam | Fire + Water | Scalded: damage over time, deals 25% less damage |
 | Lightning | Fire + Wind | Shocked: takes 25% more damage |
 | Plant | Earth + Water | Rooted: cannot move |
-| Sand | Earth + Wind | Scoured: takes 10% more damage, slowed 15% |
+| Sand | Earth + Wind | Mired: slowed 40% (60% with Quicksand; 20% on you). Until v0.60.3 it was Scoured: 10% more damage taken, slowed 15% |
 | Frost | Water + Wind | Chilled: slowed |
 
 Every pair of base elements now has a fusion, so each base element has three. The spellbook shows them as a grid: base elements on the diagonal, the fusion of each pair above it, and the combo between the pair below it.
@@ -119,7 +119,7 @@ Every mastery level gives something. Each level between milestones offers a choi
 
 **Rule: the two options are always the same kind of upgrade,** so neither is the obvious pick and the choice is about playstyle. Element pairs: damage or cooldown recovery; status duration or status strength; critical chance or area; mana cost or spell speed; damage to enemies with its status or combo damage. Form pairs: damage or cooldown recovery; area or range; critical chance or damage; mana cost or speed; critical chance or area.
 
-**Status strength amplifies the main property of every status:** burn damage, stagger length, push distance, water's crash bonus, frost and sand slows, the extra damage from shock, sunder and sand, scald damage. Roots have no number, so strength makes rooted enemies take 1 damage per second per 10% strength.
+**Status strength amplifies the main property of every status:** burn damage, stagger length, push distance, water's crash bonus, frost and sand slows, the extra damage from shock and sunder, scald damage. Roots have no number, so strength makes rooted enemies take 1 damage per second per 10% strength.
 
 ### Milestone pairs
 
@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60, conjuring (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.3, conjuring (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -462,6 +462,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60,
 | v0.58 | Godot: Wenna's field dying of drought on the Cinder Road and the frozen Rimewater well with Ilse, from the Cartographer's scenes; help through a state (frost thawed into water by fire) keeps that state's fit, words and look; a blow too strong bursts the well |
 | v0.59 | Godot: the rockslide on the quarry road (Dunstan) and the fog on the Stormcrag road (Odo's caravan): rocks as moving pieces, frozen and bound rocks that earth can't roll, a fog drawn over everything as thick as the bar. Each starter road has its trouble |
 | v0.60 | Godot: conjuring, step 1. F raises the grimoire on two pages, Create and Absorb, with an endless wheel of your elements (Q/E or the wheel, Tab for the page); a circle at your feet, broken by moving or a hit. The farmhouse's create table and absorbing its fire; absorbing blesses the element (pick one of two from a pool, 5 minutes, shown over the slots) |
+| v0.60.1–v0.60.3 | Godot: blessings and cooldowns say plainly what they change; Lingering reads "{Status} lasts 40% longer" per element and is never offered for wind; fire's status is Quemado in Spanish; status duration lengthens earth's stun; sand's status becomes Mired (Atascado), a 40% slow only (60% with Quicksand, 20% on you) |
 
 Decisions made overnight, to check:
 

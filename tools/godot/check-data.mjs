@@ -32,6 +32,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.world.VILLAGER_LINES.dunstan', 'data.world.VILLAGER_LINES.odo', 'data.world.ZONES.quarry.npcs', 'data.world.ZONES.crag.npcs',
   'data.world.VILLAGER_LINES.wenna', 'data.world.VILLAGER_LINES.ilse', 'data.world.ZONES.cinder.npcs', 'data.world.ZONES.rime.npcs',
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
+  'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG.sand.desc',  // sand is Mired, a slow only (v0.60.3)
 
   ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];
 function cmp(a, b, p) {

@@ -16,7 +16,7 @@ const BLESSINGS := [
 	{"id": "haste", "stat": "cdr", "v": .4, "name": "Haste", "desc": "{el} spells recharge 40% faster"},
 	{"id": "flight", "stat": "speed", "v": .4, "name": "Flight", "desc": "{el} spells travel 40% faster"},
 	{"id": "breadth", "stat": "area", "v": .4, "name": "Breadth", "desc": "{el} spells cover 40% more area"},
-	{"id": "linger", "stat": "statusDur", "v": .4, "name": "Lingering", "desc": "", "per": {"fire": "Enemies stay burning 40% longer", "steel": "Enemies stay sundered 40% longer", "earth": "Enemies stay stunned 40% longer", "plant": "Enemies stay rooted 40% longer", "water": "Enemies stay soaked 40% longer", "frost": "Enemies stay chilled 40% longer", "wind": "Wind keeps pushing enemies 40% longer", "lightning": "Enemies stay shocked 40% longer", "steam": "Enemies stay scalded 40% longer", "sand": "Enemies stay scoured 40% longer"}},
+	{"id": "linger", "stat": "statusDur", "v": .4, "name": "Lingering", "desc": "", "per": {"fire": "Burning lasts 40% longer", "steel": "Sundered lasts 40% longer", "earth": "Staggered lasts 40% longer", "plant": "Rooted lasts 40% longer", "water": "Soaked lasts 40% longer", "frost": "Chilled lasts 40% longer", "lightning": "Shocked lasts 40% longer", "steam": "Scalded lasts 40% longer", "sand": "Mired lasts 40% longer"}},
 ]
 const BLESS_TIME := 300.0
 

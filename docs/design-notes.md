@@ -101,6 +101,14 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
 
 **Infusion and signatures:** not decided. Today an infused element only adds its status (with the strength tiers); it doesn't bring its signature. That's how I'd keep it, because the slot's main element defines how the spell behaves. Ask the owner before changing it.
 
+**Statuses, December 17 (v0.60.3 and what is pending).**
+
+- **Names are one word, two at most**, never a phrase. Fire's is Quemado in Spanish (from "quemadura"), not Ardiendo.
+- **Lingering** (the blessing) reads "{Status} lasts 40% longer". For earth the stun itself lasts longer now, from any source of status duration; bosses keep their control resistance.
+- **Sand is Mired (Atascado):** it only slows, 40% (60% with Quicksand, 20% when an enemy puts it on you), with no damage at first. Sand is a support element, so the slow must be strong enough to be worth it, and later milestones should add damage to make up for the weak start. Its level-20 milestone keeps the name Erosion until the masteries review.
+- **Wind and steel, decided but not built yet (the wind job, next):** wind's status becomes Erosionado (worn down), **flat extra damage per hit**, which suits forms that hit many times; steel's Fracturado stays **a percentage**, which suits big spells. The flat damage must grow with level or wind mastery, and be measured per second for held forms. Wind's base push gets lower, because pushing every enemy far away makes every fight longer and gives nothing back (there is no wall damage). A later milestone could make enemies pushed into a wall take damage. Rejected for wind: Erosionado only wearing down control resistance, because it does nothing to normal enemies and a starting element must stand on its own.
+- **Pending, the masteries review:** some milestones should change what statuses do, so builds can lean on pure damage, statuses or reactions. Elements could also put an extra status of their own, one that has no combo. Example: Zarandeado (shaken), which stays after a combo has used the main status, and may make combos stronger. Don't change milestones until that review.
+
 ## 5. Enemies
 
 - **What's in the code:**
