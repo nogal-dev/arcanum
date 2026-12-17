@@ -185,7 +185,7 @@ Pipeline for a zone:
    `shapes.py` also says which floors and objects count as what.
 4. **Use it** in `src/data/world.ts` with `composedZone(id, name, map, ground, lvl, packs, boss, ways, entry)`; exits and arrival points come from the layout (`edge()`, `arrive()`).
 
-**Troubles' art** (building damage states, the ten elements' marks, aftermath stamps, and scenes such as the cart): `node tools/carto/troubles.cjs <cartografo.html> [scenes]` (Cartographer v891+) writes `godot/assets/troubles/` and `art.json`; see `docs/godot-port.md` after v0.54.
+**Troubles' art** (building damage states, the ten elements' marks, aftermath stamps, and scenes such as the cart): `node tools/carto/troubles.cjs <cartografo.html> [scenes]` (Cartographer v891+) writes `godot/assets/troubles/` and `art.json`; then `node tools/carto/conjures.cjs <cartografo.html>` (v906+) adds the conjurings' art; see `docs/godot-port.md` after v0.54.
 
 **People** (villagers, the player's mage in every race and robe colour): `node tools/carto/people.cjs <cartografo.html>` writes `src/assets/person-*.png`, one `CARTO.person(spec, {px: 70})` call per sprite (transparent PNG). The mage is `npcWizardTop` with `hat: 'off'`, `beard: 'none'`; orcs get green skin. `CARTO.people()` lists the models and their options.
 - Sprites are 140×140 px, with the body centre at (71, 72).

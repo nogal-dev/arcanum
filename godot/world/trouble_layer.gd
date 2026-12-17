@@ -68,6 +68,7 @@ func _house() -> void:
 	for x in TroubleData.TROUBLES:
 		if x.zone == Save.d.zone and TroubleArt.has_building(x.id): d = x
 	var show := []  # [state below, state fading in, how far, alpha of it all]
+	var thorns := ""  # the dry brambles plant ran to the neighbour's house: "dry" while it burns, "charred" after
 	var el := ""
 	var amount := 0.0
 	var dir := "e"
@@ -83,22 +84,26 @@ func _house() -> void:
 				if e != "fire" and t.marks[e] > amount:
 					el = e
 					amount = t.marks[e]
+			el = Troubles.look_el(t, el)
 			dir = t.wind
+			if absf(t.cdid.get("create:plant", 0.0)) > 0: thorns = "dry"
 		elif Troubles.ruined(d):
 			show = ["ruin", "ruin", 0.0, 1.0]
 			if st != null:
-				el = st.get("by", "")
+				el = st.get("show", st.get("by", ""))
+				if el == "c:plant": thorns = "charred"
 				amount = st.get("mark", 0.0)
 				dir = st.get("wind", "e")
 		elif st != null and st.state == "done" and Troubles.aftermath_left(d.id) > 0:
 			var base := "scorch" if st.get("scar", 0.0) > .35 else "intact"
-			el = st.get("el", "")
+			el = st.get("show", st.get("el", ""))
 			amount = st.get("mark", 1.0)
 			# steam leaves only a damp, fading haze of it; frost melts
 			var A := Troubles.aftermath_left(d.id) * (.6 if el == "steam" else 1.0)
 			if el == "frost": A *= maxf(.35, 1 - (Save.d.played - st.at) / 400)
 			show = [base, base, 0.0, A]
 	for g in groups: g.visible = not show.is_empty()
+	_thorns(d, thorns)
 	if show.is_empty(): return
 	var at := TroubleArt.building_rect(d.id).position
 	var mat := TroubleArt.marks_rect(d.id).position if el != "" else at
@@ -264,3 +269,21 @@ static func _wrap(f: Font, text: String, max_w: float) -> Array:
 		else: cur = nx
 	if cur != "": out.append(cur)
 	return out
+
+
+var _thorn: Sprite2D
+
+
+func _thorns(d: Dictionary, state: String) -> void:
+	if _thorn == null:
+		_thorn = Sprite2D.new()
+		_thorn.centered = false
+		_thorn.scale = Vector2.ONE * TroubleArt.SCALE
+		_thorn.z_index = 1
+		_thorn.z_as_relative = false
+		add_child(_thorn)
+	var b := TroubleArt.brambles(d.id, state) if state != "" and not d.is_empty() else []
+	_thorn.visible = not b.is_empty()
+	if b.is_empty(): return
+	_thorn.texture = b[0]
+	_thorn.position = b[1]

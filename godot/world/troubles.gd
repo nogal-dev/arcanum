@@ -233,10 +233,13 @@ static func conjure(el: String, verb: String) -> bool:
 	var key := "%s:%s" % [verb, el]
 	t.cdid[key] = t.cdid.get(key, 0.0) - dv
 	t.did[el] = t.did.get(el, 0.0) - dv
-	t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + absf(dv) / MARK_FULL)
+	# what a creation leaves shows on the scene (an absorbing takes something away and leaves nothing of its own)
+	if verb == "create": t.marks[el] = minf(1.0, t.marks.get(el, 0.0) + maxf(absf(dv), 15.0) / MARK_FULL)
 	if (dv < 0 and t.recent < 0) or (dv > 0 and t.recent > 0): t.recent = 0.0
 	t.recent -= dv
 	t.last_el = el
+	# some conjurings leave the scene in a state, as the spell would (the bog frozen hard, the slope bound by roots)
+	if cj.has("state"): t.state = cj.state
 	if dv > 0 and (cj.get("malign", false) or Save.d.notes.has("%s:%s" % [k.id, key])):
 		t.knowing[el] = t.knowing.get(el, 0.0) + dv * (2.0 if cj.get("malign", false) else 1.0)
 	var a: Array = t.def.area
@@ -264,6 +267,13 @@ static func _conjured(t: Dictionary, el: String) -> Dictionary:
 		if key.ends_with(":" + el) and absf(t.cdid[key]) > absf(t.cdid.get(top, 0.0)): top = key
 	if top == "" or absf(t.cdid[top]) * 2 <= absf(t.did.get(el, 0.0)): return {}
 	return kind_of(t.def).conjure[top.get_slice(":", 0)][el]
+
+
+## The element's look on the scene: "c:fire" when creating with it did most of what it did there, else the element.
+static func look_el(t: Dictionary, el: String) -> String:
+	if el == "": return el
+	var c: float = absf(t.get("cdid", {}).get("create:" + el, 0.0))
+	return "c:" + el if c > 0 and c * 2 > absf(t.did.get(el, 0.0)) else el
 
 
 ## What an element did here, in words: the conjuring's, if a conjuring did most of it.
@@ -346,7 +356,7 @@ static func _solve(t: Dictionary) -> void:
 	if first: Save.d.solved.append(key)
 	# how close it came: a fire that reached full strength, or stayed there, leaves its marks on what you saved
 	var scar := clampf((t.peak - 80) / 20 * .6 + t.full_t / k.grace * .6, 0, 1)
-	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.via.get(best, t.state)}
+	Save.d.troubles[t.def.id] = {"state": "done", "at": Save.d.played, "el": best, "fit": fit, "scar": scar, "mark": maxf(.67, t.marks.get(best, 0.0)), "look": t.via.get(best, t.state), "show": look_el(t, best)}
 	Save.d.thanks = int(Save.d.get("thanks", 0)) + 1
 	# The breakdown, one part per line, so the player sees what a better fit earned.
 	var c: String = MagicData.ELEMENTS[best].c
@@ -402,7 +412,7 @@ static func _lose(t: Dictionary) -> void:
 	if razed: Save.d.razed = int(Save.d.get("razed", 0)) + 1
 	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
-	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "mark": t.marks.get(worst, 0.0), "wind": t.wind,
+	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "show": look_el(t, worst), "mark": t.marks.get(worst, 0.0), "wind": t.wind,
 		"look": "overdone" if t.overdone != "" else t.state}
 	var rows := [[T("Saving it"), T("nothing: it was lost"), "#a29dc8"]]
 	if worst != "": rows.append([T("Bad choice: {el}").format({"el": el_name(worst)}), T(TroubleData.FIT_NAME[kd.fit[worst]]).to_lower(), "#ff9a7a"])

@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.5, conjuring and wind's Eroded (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.61, conjuring in every trouble (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -465,6 +465,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.60.
 | v0.60.1–v0.60.3 | Godot: blessings and cooldowns say plainly what they change; Lingering reads "{Status} lasts 40% longer" per element and is never offered for wind; fire's status is Quemado in Spanish; status duration lengthens earth's stun; sand's status becomes Mired (Atascado), a 40% slow only (60% with Quicksand, 20% on you) |
 | v0.60.4 | Godot: wind's status becomes Eroded (Erosionado): every hit on an eroded creature does 3 more damage, growing with damage bonuses and wind mastery, at most twice a second for held forms, half on you; lasts 3 s. Softer push (50 per hit, the ball 250); Lingering offered for wind again |
 | v0.60.5 | Godot: the level options read plainly in Spanish ("velocidad de recarga de Viento", "duración de Erosionado", "daño a enemigos erosionados", "duración de estado con Bola"); the status is named with its capital in both languages |
+| v0.61 | Godot: conjuring, step 2. The five scenes get their create and absorb tables (approved 17 December; texts approved 17 December), with the Cartographer's conjuring art growing out of the circle; Pell's farmhouse shows its conjurings (trench, flattened grass, steel beams, brambles to the neighbour's) |
 
 Decisions made overnight, to check:
 

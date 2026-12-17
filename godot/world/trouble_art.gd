@@ -43,6 +43,12 @@ static func building(id: String, state: String, layer: String) -> Texture2D:
 static func mark(id: String, state: String, el: String, amount: float, layer: String, dir := "e") -> Texture2D:
 	var m: Dictionary = art().buildings[id].get("marks", {})
 	if m.is_empty() or amount <= 0: return null
+	# a conjuring's own drawing (the trench, the beams), whole; without one, what its element leaves
+	if el.begins_with("c:"):
+		var ck := "%s-%s-100-%s" % [state, el, layer]
+		if m.files.has(ck): return _load(m.files[ck])
+		if layer == "roof" and m.files.has("%s-%s-100-base" % [state, el]): return null
+		el = el.substr(2)
 	var cut := 1.0
 	for c in m.cuts:
 		if amount <= c + .001:
@@ -50,6 +56,13 @@ static func mark(id: String, state: String, el: String, amount: float, layer: St
 			break
 	var key := "%s-%s%s-%d-%s" % [state, el, "-" + dir if el == "wind" else "", roundi(cut * 100), layer]
 	return _load(m.files[key]) if m.files.has(key) else null
+
+
+## Pell's dry brambles to the neighbour's house (plant's malign conjuring): [texture, top-left in world units].
+static func brambles(id: String, state: String) -> Array:
+	var b: Dictionary = art().buildings[id].get("brambles", {}).get(state, {})
+	if b.is_empty(): return []
+	return [_load(b.file), Vector2(b.x, b.y) * TILE]
 
 
 static func marks_rect(id: String) -> Rect2:
@@ -74,13 +87,18 @@ static func scene(id: String) -> Dictionary: return art().scenes[id]
 static func scene_look(id: String, stage: String, state: String, el: String, amount: float) -> Dictionary:
 	var sc := scene(id)
 	var cut := 0
+	# a conjuring is drawn whole, as it was made
+	if el.begins_with("c:"): amount = 1.0
 	if el != "" and amount > 0:
 		cut = 100
 		for c in sc.cuts:
 			if amount <= c + .001:
 				cut = roundi(c * 100)
 				break
-	for k in ["%s-%s-%s-%s" % [stage, state, el, cut if el != "" else ""], "%s-%s--" % [stage, state], "%s--%s-%s" % [stage, el, cut if el != "" else ""], "%s---" % stage]:
+	var keys := ["%s-%s-%s-%s" % [stage, state, el, cut if el != "" else ""], "%s-%s--" % [stage, state], "%s--%s-%s" % [stage, el, cut if el != "" else ""], "%s---" % stage]
+	# a conjuring with no drawing of its own there (only in its state, or nothing) still shows the state
+	if el.begins_with("c:"): keys.insert(1, "%s--%s-100" % [stage, el])
+	for k in keys:
 		if sc.looks.has(k): return sc.looks[k]
 	return {}
 

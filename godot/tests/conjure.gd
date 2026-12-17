@@ -6,7 +6,7 @@ extends RefCounted
 ## and earth's stun lengthened by status duration.
 ## Run one part alone: node tools/godot/test.mjs conjure <part>
 
-const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind"]
+const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind", "tables", "scenes", "farm"]
 var t
 var main
 
@@ -244,3 +244,77 @@ func _wind() -> void:
 		await t.step(25)
 	a.free()
 	b.free()
+
+
+const SCENES := {"cart": "mud", "field": "drought", "well": "ice", "rocks": "rocks", "fog": "fog"}
+
+
+func _at(save: String) -> void:
+	Run.card = {}
+	Run.open_deed = {}
+	Run.conj = {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+	await t.from_save(save)
+	await t.step(5)
+	# stand just below the scene, so it fills the picture
+	if not Run.trouble.is_empty():
+		Run.P.position = Vector2(Run.trouble.def.x, Run.trouble.def.y + 150)
+		await t.step(20)
+	Run.conj.at = Run.P.position
+
+
+## v0.61: every conjuring of the five scenes changes the trouble by its table, and leaves its state where it says.
+func _tables() -> void:
+	for save in SCENES:
+		await _at(save)
+		var k: Dictionary = TroubleData.KINDS[SCENES[save]]
+		var tr_: Dictionary = Run.trouble
+		t.check(not tr_.is_empty(), "%s: the trouble is there" % save)
+		if tr_.is_empty(): continue
+		var bad := []
+		for verb in k.conjure:
+			for el in k.conjure[verb]:
+				var cj: Dictionary = k.conjure[verb][el]
+				tr_.v = 60.0
+				tr_.state = ""
+				tr_.blessed = true
+				Troubles.conjure(el, verb)
+				if absf(tr_.v - (60.0 + cj.v)) > .01 or (cj.has("state") and tr_.state != cj.state): bad.append("%s:%s" % [verb, el])
+		t.check(bad.is_empty(), "%s: all %d conjurings do what their table says %s" % [save, k.conjure.create.size() + k.conjure.get("absorb", {}).size(), bad])
+
+
+## v0.61: what each conjuring leaves, grown out of the circle (its perfect one and others the Cartographer drew).
+func _scenes() -> void:
+	var show := {"cart": ["steel", "earth", "plant", "frost"], "field": ["water", "steel", "earth", "frost", "plant"], "well": ["fire", "steel", "frost"],
+		"rocks": ["earth", "steel", "plant"], "fog": ["steel", "fire", "earth", "plant", "lightning"]}
+	for save in show:
+		for el in show[save]:
+			await _at(save)
+			if Run.trouble.is_empty(): continue
+			Run.trouble.v = 80.0
+			Run.trouble.blessed = true
+			Troubles.conjure(el, "create")
+			await t.step(12)
+			if el == show[save][0]: await t.shot("v061-%s-%s-growing.png" % [save, el])
+			await t.step(60)
+			Run.bubble = {}
+			await t.shot("v061-%s-%s.png" % [save, el])
+			t.check(Troubles.look_el(Run.trouble, el) == "c:" + el, "%s: %s shows as its conjuring" % [save, el])
+	# absorbing the fog draws it away and blesses steam
+	await _at("fog")
+	Troubles.conjure("steam", "absorb")
+	t.check(Conjure.offering() and Save.d.bless_offer.el == "steam", "absorbing the fog offers a blessing on steam")
+	Save.d.bless_offer = {}
+	Conjure.close()
+
+
+## v0.61: Pell's farmhouse shows what its conjurings make (the Cartographer's v905 art): the trench, the flattened
+## grass, the steel beams, and the dry brambles plant runs to the neighbour's house.
+func _farm() -> void:
+	for el in ["earth", "wind", "steel", "plant"]:
+		await _at("fire")
+		Run.trouble.blessed = true
+		Troubles.conjure(el, "create")
+		await t.step(40)
+		Run.bubble = {}
+		await t.shot("v061-farm-%s.png" % el)
+		t.check(Troubles.look_el(Run.trouble, el) == "c:" + el, "the farmhouse shows %s's conjuring" % el)

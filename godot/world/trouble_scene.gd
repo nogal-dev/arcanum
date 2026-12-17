@@ -16,6 +16,8 @@ var _key := ""
 var _fade := 1.0
 var _leave := -1.0  # seconds since the cart drove off (solved), or -1
 var _bolt := {}  # piece name → seconds since it ran off
+var _extras: Array[Sprite2D] = []  # what a conjuring leaves outside the scene's own drawing (the vine rope, the channel)
+var _extras_key := ""
 
 
 func setup(d: Dictionary) -> void:
@@ -123,17 +125,17 @@ func _want() -> Array:
 				amount = t.marks[e]
 		# (help through a state keeps that state's look: the frost thawed into water, not a burnt field)
 		var state: String = t.state if t.state != "" else t.via.get(el, "")
-		return [worst if t.v >= 70 else stages[0], state, el, amount, true]
+		return [worst if t.v >= 70 else stages[0], state, Troubles.look_el(t, el), amount, true]
 	if st != null and st.state == "lost" and Troubles.ruined(def):
 		# razed outright (the cart burnt to ash, the well burst): the wreck stays; otherwise what it sank or died into
 		if st.get("look", "") == "overdone": return [worst, "overdone", st.get("by", ""), 1.0, true]
-		return [worst, "", st.get("by", ""), st.get("mark", 0.0), not k.get("sinks", false)]
+		return [worst, "", st.get("show", st.get("by", "")), st.get("mark", 0.0), not k.get("sinks", false)]
 	if st != null and st.state == "done":
 		# long after, it settles into how it is when all is well (a green field), or, for the cart, is gone
 		if Troubles.aftermath_left(def.id) <= 0:
 			if not k.has("rest"): return []
 			return [stages[0], k.rest[0], k.rest[1], k.rest[2], true]
-		return [stages[0], st.get("look", ""), st.get("el", ""), st.get("mark", 1.0), not k.get("leaves", false)]
+		return [stages[0], st.get("look", ""), st.get("show", st.get("el", "")), st.get("mark", 1.0), not k.get("leaves", false)]
 	return [stages[0], "", "", 0.0, true]
 
 
@@ -143,6 +145,7 @@ func _update(dt: float, now: bool) -> void:
 	if w.is_empty(): return
 	var look := TroubleArt.scene_look(def.id, w[0], w[1], w[2], w[3])
 	var key: String = str(look.get("ground", ""))
+	_set_extras(look.get("extras", []), now)
 	if key != _key:
 		# cross-fade: what was showing goes to the back sprite, the new ground fades in over it
 		_ground[0].texture = _ground[1].texture if _ground[1].texture != null else TroubleArt.tex(look.get("ground"))
@@ -175,10 +178,41 @@ func _update(dt: float, now: bool) -> void:
 		if info == null or tex == null or (not w[4] and _leave < 0) or (_leave > 4.5):
 			s.visible = false
 			continue
-		s.visible = true
-		s.texture = TroubleArt.tex(tex)
 		var to := Vector2(info.x, info.y) * TroubleArt.PX - half
 		if _leave >= 0: to.x += 900 * maxf(0, _leave - .6) * minf(1, _leave)
-		s.position = to if now or not s.visible else s.position.lerp(to, minf(1, dt * 6))
+		# a conjured thing appearing as you watch grows out of the circle at your feet into its place
+		if not s.visible and not now and str(w[2]).begins_with("c:"):
+			s.position = to_local(Run.conj.at) if Run.conj.at != Vector2.ZERO else to
+			s.scale = Vector2.ONE * .15
+		s.visible = true
+		s.texture = TroubleArt.tex(tex)
+		s.position = to if now else s.position.lerp(to, minf(1, dt * 5))
+		s.scale = Vector2.ONE if now else s.scale.lerp(Vector2.ONE, minf(1, dt * 4))
 		s.rotation_degrees = info.rot
 		s.modulate.a = 1.0 if _leave < 0 else clampf(1 - (_leave - 3.0) / 1.5, 0, 1)
+
+
+## What a conjuring leaves beyond the scene's drawing (Cartographer strips and objects, placed in scene squares):
+## a strip by its top-left corner, an object by its centre. They fade in as they are made, and stay with the look.
+func _set_extras(list: Array, now: bool) -> void:
+	var key := str(list)
+	if key == _extras_key: return
+	_extras_key = key
+	for s in _extras: s.queue_free()
+	_extras.clear()
+	var sc := TroubleArt.scene(def.id)
+	var half := Vector2(sc.w, sc.h) * TroubleArt.PX / 2
+	for x in list:
+		var s := Sprite2D.new()
+		s.texture = TroubleArt.tex(x.file)
+		s.z_index = 2
+		s.z_as_relative = false
+		if x.has("cx"): s.position = Vector2(x.cx, x.cy) * TroubleArt.PX - half
+		else:
+			s.centered = false
+			s.position = Vector2(x.x, x.y) * TroubleArt.PX - half
+		if not now:
+			s.modulate.a = 0.0
+			create_tween().tween_property(s, "modulate:a", 1.0, .8)
+		add_child(s)
+		_extras.append(s)

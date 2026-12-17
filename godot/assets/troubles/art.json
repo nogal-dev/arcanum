@@ -321,7 +321,28 @@
      "ruin-steam-100-base": "marks/farmfire-mark-ruin-steam-100-base.webp",
      "ruin-sand-34-base": "marks/farmfire-mark-ruin-sand-34-base.webp",
      "ruin-sand-67-base": "marks/farmfire-mark-ruin-sand-67-base.webp",
-     "ruin-sand-100-base": "marks/farmfire-mark-ruin-sand-100-base.webp"
+     "ruin-sand-100-base": "marks/farmfire-mark-ruin-sand-100-base.webp",
+     "intact-c:earth-100-base": "marks/farmfire-mark-intact-c-earth-100-base.webp",
+     "intact-c:wind-100-base": "marks/farmfire-mark-intact-c-wind-100-base.webp",
+     "intact-c:steel-100-base": "marks/farmfire-mark-intact-c-steel-100-base.webp",
+     "scorch-c:earth-100-base": "marks/farmfire-mark-scorch-c-earth-100-base.webp",
+     "scorch-c:wind-100-base": "marks/farmfire-mark-scorch-c-wind-100-base.webp",
+     "scorch-c:steel-100-base": "marks/farmfire-mark-scorch-c-steel-100-base.webp",
+     "burnt-c:earth-100-base": "marks/farmfire-mark-burnt-c-earth-100-base.webp",
+     "burnt-c:wind-100-base": "marks/farmfire-mark-burnt-c-wind-100-base.webp",
+     "burnt-c:steel-100-base": "marks/farmfire-mark-burnt-c-steel-100-base.webp"
+    }
+   },
+   "brambles": {
+    "dry": {
+     "file": "farmfire-brambles-dry.webp",
+     "x": 8,
+     "y": 36
+    },
+    "charred": {
+     "file": "farmfire-brambles-charred.webp",
+     "x": 8,
+     "y": 36
     }
    }
   }
@@ -526,7 +547,11 @@
    ],
    "pieces": [
     "cart",
-    "animal"
+    "animal",
+    "ramp0",
+    "ramp1",
+    "lever",
+    "fulcrum"
    ],
    "looks": {
     "stuck---": {
@@ -2160,6 +2185,436 @@
      },
      "ground": "scenes/cartmud-sinking-overdone-lightning-100-ground.webp",
      "cart": "scenes/cartmud-sinking-overdone-lightning-100-cart.webp"
+    },
+    "stuck--c:water-100": {
+     "parts": {
+      "cart": {
+       "rot": -4.3,
+       "x": 2.3,
+       "y": 2,
+       "sink": 0.97,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 4.35,
+       "y": 2,
+       "sink": 0.39
+      }
+     },
+     "ground": "scenes/cartmud-stuck-c-water-ground.webp",
+     "cart": "scenes/cartmud-stuck-c-water-cart.webp",
+     "animal": "scenes/cartmud-stuck-c-water-animal.webp"
+    },
+    "stuck--c:earth-100": {
+     "parts": {
+      "cart": {
+       "rot": 0,
+       "x": 3,
+       "y": 2,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 5.05,
+       "y": 2,
+       "sink": 0
+      },
+      "ramp0": {
+       "rot": 0,
+       "x": 3.25,
+       "y": 1.1600000000000001,
+       "w": 2.6,
+       "h": 0.46
+      },
+      "ramp1": {
+       "rot": 0,
+       "x": 3.25,
+       "y": 2.84,
+       "w": 2.6,
+       "h": 0.46
+      }
+     },
+     "ground": "scenes/cartmud-stuck-c-earth-ground.webp",
+     "cart": "scenes/cartmud-stuck-c-earth-cart.webp",
+     "animal": "scenes/cartmud-stuck-c-earth-animal.webp",
+     "ramp0": "scenes/cartmud-stuck-c-earth-ramp0.webp",
+     "ramp1": "scenes/cartmud-stuck-c-earth-ramp1.webp"
+    },
+    "stuck--c:steel-100": {
+     "parts": {
+      "cart": {
+       "rot": 6.5,
+       "x": 2.3,
+       "y": 2,
+       "sink": 0.11,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 4.35,
+       "y": 2,
+       "sink": 0.05
+      },
+      "lever": {
+       "rot": 126,
+       "x": 1.3,
+       "y": 3.45,
+       "len": 1.3
+      },
+      "fulcrum": {
+       "rot": 0,
+       "x": 1.49,
+       "y": 3.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck-c-steel-ground.webp",
+     "cart": "scenes/cartmud-stuck-c-steel-cart.webp",
+     "animal": "scenes/cartmud-stuck-c-steel-animal.webp",
+     "lever": "scenes/cartmud-stuck-c-steel-lever.webp",
+     "fulcrum": "scenes/cartmud-stuck-c-steel-fulcrum.webp"
+    },
+    "stuck--c:fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.1,
+       "sink": 0.25,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.1
+      }
+     },
+     "ground": "scenes/cartmud-stuck--fire-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--fire-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--fire-100-animal.webp"
+    },
+    "stuck--c:wind-100": {
+     "parts": {
+      "cart": {
+       "x": 2.5999999999999996,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.6499999999999995,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck--wind-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--wind-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--wind-100-animal.webp"
+    },
+    "stuck--c:lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-stuck--lightning-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--lightning-100-cart.webp"
+    },
+    "stuck--c:steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2.4,
+       "sink": 0.53,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.21
+      }
+     },
+     "ground": "scenes/cartmud-stuck--steam-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--steam-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--steam-100-animal.webp"
+    },
+    "stuck--c:sand-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -1.4,
+       "sink": 0.32,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.13
+      }
+     },
+     "ground": "scenes/cartmud-stuck--sand-100-ground.webp",
+     "cart": "scenes/cartmud-stuck--sand-100-cart.webp",
+     "animal": "scenes/cartmud-stuck--sand-100-animal.webp"
+    },
+    "sinking--c:water-100": {
+     "parts": {
+      "cart": {
+       "rot": -8.6,
+       "x": 2.3,
+       "y": 2,
+       "sink": 0.97,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 4.35,
+       "y": 2,
+       "sink": 0.39
+      }
+     },
+     "ground": "scenes/cartmud-sinking-c-water-ground.webp",
+     "cart": "scenes/cartmud-sinking-c-water-cart.webp",
+     "animal": "scenes/cartmud-sinking-c-water-animal.webp"
+    },
+    "sinking--c:earth-100": {
+     "parts": {
+      "cart": {
+       "rot": 0,
+       "x": 3,
+       "y": 2,
+       "sink": 0,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 5.05,
+       "y": 2,
+       "sink": 0
+      },
+      "ramp0": {
+       "rot": 0,
+       "x": 3.25,
+       "y": 1.1600000000000001,
+       "w": 2.6,
+       "h": 0.46
+      },
+      "ramp1": {
+       "rot": 0,
+       "x": 3.25,
+       "y": 2.84,
+       "w": 2.6,
+       "h": 0.46
+      }
+     },
+     "ground": "scenes/cartmud-sinking-c-earth-ground.webp",
+     "cart": "scenes/cartmud-sinking-c-earth-cart.webp",
+     "animal": "scenes/cartmud-sinking-c-earth-animal.webp",
+     "ramp0": "scenes/cartmud-sinking-c-earth-ramp0.webp",
+     "ramp1": "scenes/cartmud-sinking-c-earth-ramp1.webp"
+    },
+    "sinking--c:steel-100": {
+     "parts": {
+      "cart": {
+       "rot": 5.4,
+       "x": 2.3,
+       "y": 2,
+       "sink": 0.18,
+       "burnt": 0
+      },
+      "animal": {
+       "rot": 0,
+       "x": 4.35,
+       "y": 2,
+       "sink": 0.07
+      },
+      "lever": {
+       "rot": 126,
+       "x": 1.3,
+       "y": 3.45,
+       "len": 1.3
+      },
+      "fulcrum": {
+       "rot": 0,
+       "x": 1.49,
+       "y": 3.18
+      }
+     },
+     "ground": "scenes/cartmud-sinking-c-steel-ground.webp",
+     "cart": "scenes/cartmud-sinking-c-steel-cart.webp",
+     "animal": "scenes/cartmud-sinking-c-steel-animal.webp",
+     "lever": "scenes/cartmud-sinking-c-steel-lever.webp",
+     "fulcrum": "scenes/cartmud-sinking-c-steel-fulcrum.webp"
+    },
+    "sinking--c:fire-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -3.5,
+       "sink": 0.4,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.16
+      }
+     },
+     "ground": "scenes/cartmud-sinking--fire-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--fire-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--fire-100-animal.webp"
+    },
+    "sinking--c:wind-100": {
+     "parts": {
+      "cart": {
+       "x": 2.5999999999999996,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.6499999999999995,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking--wind-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--wind-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--wind-100-animal.webp"
+    },
+    "sinking--c:lightning-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": null
+     },
+     "ground": "scenes/cartmud-sinking--lightning-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--lightning-100-cart.webp"
+    },
+    "sinking--c:steam-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -7.1,
+       "sink": 0.8,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.32
+      }
+     },
+     "ground": "scenes/cartmud-sinking--steam-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--steam-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--steam-100-animal.webp"
+    },
+    "sinking--c:sand-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -4.5,
+       "sink": 0.5,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.2
+      }
+     },
+     "ground": "scenes/cartmud-sinking--sand-100-ground.webp",
+     "cart": "scenes/cartmud-sinking--sand-100-cart.webp",
+     "animal": "scenes/cartmud-sinking--sand-100-animal.webp"
+    },
+    "stuck--c:plant-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -2,
+       "sink": 0.45,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.18
+      }
+     },
+     "ground": "scenes/cartmud-stuck----ground.webp",
+     "cart": "scenes/cartmud-stuck----cart.webp",
+     "animal": "scenes/cartmud-stuck----animal.webp",
+     "extras": [
+      {
+       "file": "scenes/cartmud-stuck-c-plant-rope.webp",
+       "x": -2,
+       "y": -2
+      },
+      {
+       "file": "scenes/cartmud-c-plant-stump.webp",
+       "cx": -0.30000000000000027,
+       "cy": -0.3999999999999999
+      }
+     ]
+    },
+    "sinking--c:plant-100": {
+     "parts": {
+      "cart": {
+       "x": 2.3,
+       "y": 2,
+       "rot": -6.4,
+       "sink": 0.72,
+       "burnt": 0
+      },
+      "animal": {
+       "x": 4.35,
+       "y": 2,
+       "rot": 0,
+       "sink": 0.29
+      }
+     },
+     "ground": "scenes/cartmud-sinking----ground.webp",
+     "cart": "scenes/cartmud-sinking----cart.webp",
+     "animal": "scenes/cartmud-sinking----animal.webp",
+     "extras": [
+      {
+       "file": "scenes/cartmud-sinking-c-plant-rope.webp",
+       "x": -2,
+       "y": -2
+      },
+      {
+       "file": "scenes/cartmud-c-plant-stump.webp",
+       "cx": -0.30000000000000027,
+       "cy": -0.3999999999999999
+      }
+     ]
     }
    }
   },
@@ -2172,7 +2627,52 @@
     0.67,
     1
    ],
-   "pieces": [],
+   "pieces": [
+    "berm0",
+    "berm1",
+    "berm2",
+    "berm3",
+    "berm4",
+    "berm5",
+    "berm6",
+    "berm7",
+    "berm8",
+    "berm9",
+    "berm10",
+    "berm11",
+    "berm12",
+    "berm13",
+    "berm14",
+    "berm15",
+    "berm16",
+    "berm17",
+    "berm18",
+    "berm19",
+    "berm20",
+    "berm21",
+    "pump",
+    "pipe0",
+    "pipe1",
+    "pipe2",
+    "pipe3",
+    "pipe4",
+    "block0",
+    "block1",
+    "block2",
+    "block3",
+    "block4",
+    "block5",
+    "block6",
+    "block7",
+    "block8",
+    "block9",
+    "block10",
+    "block11",
+    "block12",
+    "block13",
+    "block14",
+    "block15"
+   ],
    "looks": {
     "dry---": {
      "parts": {},
@@ -2477,6 +2977,826 @@
     "dead-frosted-steam-100": {
      "parts": {},
      "ground": "scenes/dryfield-dead-frosted-steam-100-ground.webp"
+    },
+    "dry--c:water-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry-c-water-ground.webp",
+     "path": [
+      [
+       -0.4,
+       2.37
+      ],
+      [
+       6.4,
+       2.37
+      ]
+     ],
+     "extras": [
+      {
+       "file": "scenes/dryfield-dry-c-water-channel.webp",
+       "x": -2,
+       "y": 1
+      }
+     ]
+    },
+    "dry--c:earth-100": {
+     "parts": {
+      "berm0": {
+       "rot": 0,
+       "x": 2.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm1": {
+       "rot": 0,
+       "x": 2.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm2": {
+       "rot": 0,
+       "x": 3.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm3": {
+       "rot": 0,
+       "x": 3.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm4": {
+       "rot": 0,
+       "x": 1.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm5": {
+       "rot": 0,
+       "x": 1.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm6": {
+       "rot": 0,
+       "x": 4.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm7": {
+       "rot": 0,
+       "x": 4.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm8": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 2.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm9": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 2.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm10": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 1.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm11": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 1.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm12": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 3.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm13": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 3.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm14": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 0.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm15": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 0.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm16": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm17": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm18": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 0.12,
+       "w": 0.7599999999999998,
+       "h": 0.34
+      },
+      "berm19": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 4.88,
+       "w": 0.7599999999999998,
+       "h": 0.34
+      },
+      "berm20": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 4.5,
+       "w": 0.34,
+       "h": 0.41999999999999993
+      },
+      "berm21": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 4.5,
+       "w": 0.34,
+       "h": 0.41999999999999993
+      }
+     },
+     "ground": "scenes/dryfield-dry-c-earth-ground.webp",
+     "berm0": "scenes/dryfield-dry-c-earth-berm0.webp",
+     "berm1": "scenes/dryfield-dry-c-earth-berm1.webp",
+     "berm2": "scenes/dryfield-dry-c-earth-berm2.webp",
+     "berm3": "scenes/dryfield-dry-c-earth-berm3.webp",
+     "berm4": "scenes/dryfield-dry-c-earth-berm4.webp",
+     "berm5": "scenes/dryfield-dry-c-earth-berm5.webp",
+     "berm6": "scenes/dryfield-dry-c-earth-berm6.webp",
+     "berm7": "scenes/dryfield-dry-c-earth-berm7.webp",
+     "berm8": "scenes/dryfield-dry-c-earth-berm8.webp",
+     "berm9": "scenes/dryfield-dry-c-earth-berm9.webp",
+     "berm10": "scenes/dryfield-dry-c-earth-berm10.webp",
+     "berm11": "scenes/dryfield-dry-c-earth-berm11.webp",
+     "berm12": "scenes/dryfield-dry-c-earth-berm12.webp",
+     "berm13": "scenes/dryfield-dry-c-earth-berm13.webp",
+     "berm14": "scenes/dryfield-dry-c-earth-berm14.webp",
+     "berm15": "scenes/dryfield-dry-c-earth-berm15.webp",
+     "berm16": "scenes/dryfield-dry-c-earth-berm16.webp",
+     "berm17": "scenes/dryfield-dry-c-earth-berm17.webp",
+     "berm18": "scenes/dryfield-dry-c-earth-berm18.webp",
+     "berm19": "scenes/dryfield-dry-c-earth-berm19.webp",
+     "berm20": "scenes/dryfield-dry-c-earth-berm20.webp",
+     "berm21": "scenes/dryfield-dry-c-earth-berm21.webp"
+    },
+    "dry--c:steel-100": {
+     "parts": {
+      "pump": {
+       "rot": 0,
+       "x": 0.42,
+       "y": 1.67
+      },
+      "pipe0": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 2.22,
+       "w": 0.1,
+       "h": 3.4
+      },
+      "pipe1": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 1.67,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe2": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 0.5700000000000001,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe3": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 2.7700000000000005,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe4": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 3.87,
+       "w": 5.03,
+       "h": 0.1
+      }
+     },
+     "ground": "scenes/dryfield-dry-c-steel-ground.webp",
+     "pump": "scenes/dryfield-dry-c-steel-pump.webp",
+     "pipe0": "scenes/dryfield-dry-c-steel-pipe0.webp",
+     "pipe1": "scenes/dryfield-dry-c-steel-pipe1.webp",
+     "pipe2": "scenes/dryfield-dry-c-steel-pipe2.webp",
+     "pipe3": "scenes/dryfield-dry-c-steel-pipe3.webp",
+     "pipe4": "scenes/dryfield-dry-c-steel-pipe4.webp"
+    },
+    "dry--c:plant-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry-c-plant-ground.webp"
+    },
+    "dry--c:frost-100": {
+     "parts": {
+      "block0": {
+       "rot": 0,
+       "x": 0.8,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block1": {
+       "rot": 0,
+       "x": 2.1,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block2": {
+       "rot": 0,
+       "x": 3.4000000000000004,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block3": {
+       "rot": 0,
+       "x": 4.7,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block4": {
+       "rot": 0,
+       "x": 1.4,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block5": {
+       "rot": 0,
+       "x": 2.7,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block6": {
+       "rot": 0,
+       "x": 4,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block7": {
+       "rot": 0,
+       "x": 5.3,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block8": {
+       "rot": 0,
+       "x": 0.8,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block9": {
+       "rot": 0,
+       "x": 2.1,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block10": {
+       "rot": 0,
+       "x": 3.4000000000000004,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block11": {
+       "rot": 0,
+       "x": 4.7,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block12": {
+       "rot": 0,
+       "x": 1.4,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block13": {
+       "rot": 0,
+       "x": 2.7,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block14": {
+       "rot": 0,
+       "x": 4,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block15": {
+       "rot": 0,
+       "x": 5.3,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      }
+     },
+     "ground": "scenes/dryfield-dry-c-frost-ground.webp",
+     "block0": "scenes/dryfield-dry-c-frost-block0.webp",
+     "block1": "scenes/dryfield-dry-c-frost-block1.webp",
+     "block2": "scenes/dryfield-dry-c-frost-block2.webp",
+     "block3": "scenes/dryfield-dry-c-frost-block3.webp",
+     "block4": "scenes/dryfield-dry-c-frost-block4.webp",
+     "block5": "scenes/dryfield-dry-c-frost-block5.webp",
+     "block6": "scenes/dryfield-dry-c-frost-block6.webp",
+     "block7": "scenes/dryfield-dry-c-frost-block7.webp",
+     "block8": "scenes/dryfield-dry-c-frost-block8.webp",
+     "block9": "scenes/dryfield-dry-c-frost-block9.webp",
+     "block10": "scenes/dryfield-dry-c-frost-block10.webp",
+     "block11": "scenes/dryfield-dry-c-frost-block11.webp",
+     "block12": "scenes/dryfield-dry-c-frost-block12.webp",
+     "block13": "scenes/dryfield-dry-c-frost-block13.webp",
+     "block14": "scenes/dryfield-dry-c-frost-block14.webp",
+     "block15": "scenes/dryfield-dry-c-frost-block15.webp"
+    },
+    "dry--c:fire-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry--fire-100-ground.webp"
+    },
+    "dry--c:wind-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry--water-100-ground.webp"
+    },
+    "dry--c:lightning-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry--lightning-100-ground.webp"
+    },
+    "dry--c:steam-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry--steam-100-ground.webp"
+    },
+    "dry--c:sand-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dry--sand-100-ground.webp"
+    },
+    "dead--c:water-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead-c-water-ground.webp",
+     "path": [
+      [
+       -0.4,
+       2.37
+      ],
+      [
+       6.4,
+       2.37
+      ]
+     ],
+     "extras": [
+      {
+       "file": "scenes/dryfield-dead-c-water-channel.webp",
+       "x": -2,
+       "y": 1
+      }
+     ]
+    },
+    "dead--c:earth-100": {
+     "parts": {
+      "berm0": {
+       "rot": 0,
+       "x": 2.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm1": {
+       "rot": 0,
+       "x": 2.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm2": {
+       "rot": 0,
+       "x": 3.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm3": {
+       "rot": 0,
+       "x": 3.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm4": {
+       "rot": 0,
+       "x": 1.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm5": {
+       "rot": 0,
+       "x": 1.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm6": {
+       "rot": 0,
+       "x": 4.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm7": {
+       "rot": 0,
+       "x": 4.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm8": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 2.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm9": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 2.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm10": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 1.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm11": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 1.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm12": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 3.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm13": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 3.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm14": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 0.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm15": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 0.79,
+       "w": 0.34,
+       "h": 1
+      },
+      "berm16": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 0.12,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm17": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 4.88,
+       "w": 1,
+       "h": 0.34
+      },
+      "berm18": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 0.12,
+       "w": 0.7599999999999998,
+       "h": 0.34
+      },
+      "berm19": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 4.88,
+       "w": 0.7599999999999998,
+       "h": 0.34
+      },
+      "berm20": {
+       "rot": 0,
+       "x": 0.12,
+       "y": 4.5,
+       "w": 0.34,
+       "h": 0.41999999999999993
+      },
+      "berm21": {
+       "rot": 0,
+       "x": 5.88,
+       "y": 4.5,
+       "w": 0.34,
+       "h": 0.41999999999999993
+      }
+     },
+     "ground": "scenes/dryfield-dead-c-earth-ground.webp",
+     "berm0": "scenes/dryfield-dead-c-earth-berm0.webp",
+     "berm1": "scenes/dryfield-dead-c-earth-berm1.webp",
+     "berm2": "scenes/dryfield-dead-c-earth-berm2.webp",
+     "berm3": "scenes/dryfield-dead-c-earth-berm3.webp",
+     "berm4": "scenes/dryfield-dead-c-earth-berm4.webp",
+     "berm5": "scenes/dryfield-dead-c-earth-berm5.webp",
+     "berm6": "scenes/dryfield-dead-c-earth-berm6.webp",
+     "berm7": "scenes/dryfield-dead-c-earth-berm7.webp",
+     "berm8": "scenes/dryfield-dead-c-earth-berm8.webp",
+     "berm9": "scenes/dryfield-dead-c-earth-berm9.webp",
+     "berm10": "scenes/dryfield-dead-c-earth-berm10.webp",
+     "berm11": "scenes/dryfield-dead-c-earth-berm11.webp",
+     "berm12": "scenes/dryfield-dead-c-earth-berm12.webp",
+     "berm13": "scenes/dryfield-dead-c-earth-berm13.webp",
+     "berm14": "scenes/dryfield-dead-c-earth-berm14.webp",
+     "berm15": "scenes/dryfield-dead-c-earth-berm15.webp",
+     "berm16": "scenes/dryfield-dead-c-earth-berm16.webp",
+     "berm17": "scenes/dryfield-dead-c-earth-berm17.webp",
+     "berm18": "scenes/dryfield-dead-c-earth-berm18.webp",
+     "berm19": "scenes/dryfield-dead-c-earth-berm19.webp",
+     "berm20": "scenes/dryfield-dead-c-earth-berm20.webp",
+     "berm21": "scenes/dryfield-dead-c-earth-berm21.webp"
+    },
+    "dead--c:steel-100": {
+     "parts": {
+      "pump": {
+       "rot": 0,
+       "x": 0.42,
+       "y": 1.67
+      },
+      "pipe0": {
+       "rot": 0,
+       "x": 0.62,
+       "y": 2.22,
+       "w": 0.1,
+       "h": 3.4
+      },
+      "pipe1": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 1.67,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe2": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 0.5700000000000001,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe3": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 2.7700000000000005,
+       "w": 5.03,
+       "h": 0.1
+      },
+      "pipe4": {
+       "rot": 0,
+       "x": 3.1350000000000002,
+       "y": 3.87,
+       "w": 5.03,
+       "h": 0.1
+      }
+     },
+     "ground": "scenes/dryfield-dead-c-steel-ground.webp",
+     "pump": "scenes/dryfield-dead-c-steel-pump.webp",
+     "pipe0": "scenes/dryfield-dead-c-steel-pipe0.webp",
+     "pipe1": "scenes/dryfield-dead-c-steel-pipe1.webp",
+     "pipe2": "scenes/dryfield-dead-c-steel-pipe2.webp",
+     "pipe3": "scenes/dryfield-dead-c-steel-pipe3.webp",
+     "pipe4": "scenes/dryfield-dead-c-steel-pipe4.webp"
+    },
+    "dead--c:plant-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead-c-plant-ground.webp"
+    },
+    "dead--c:frost-100": {
+     "parts": {
+      "block0": {
+       "rot": 0,
+       "x": 0.8,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block1": {
+       "rot": 0,
+       "x": 2.1,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block2": {
+       "rot": 0,
+       "x": 3.4000000000000004,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block3": {
+       "rot": 0,
+       "x": 4.7,
+       "y": 0.47000000000000003,
+       "s": 0.13,
+       "z": 0
+      },
+      "block4": {
+       "rot": 0,
+       "x": 1.4,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block5": {
+       "rot": 0,
+       "x": 2.7,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block6": {
+       "rot": 0,
+       "x": 4,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block7": {
+       "rot": 0,
+       "x": 5.3,
+       "y": 1.57,
+       "s": 0.13,
+       "z": 0
+      },
+      "block8": {
+       "rot": 0,
+       "x": 0.8,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block9": {
+       "rot": 0,
+       "x": 2.1,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block10": {
+       "rot": 0,
+       "x": 3.4000000000000004,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block11": {
+       "rot": 0,
+       "x": 4.7,
+       "y": 2.6700000000000004,
+       "s": 0.13,
+       "z": 0
+      },
+      "block12": {
+       "rot": 0,
+       "x": 1.4,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block13": {
+       "rot": 0,
+       "x": 2.7,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block14": {
+       "rot": 0,
+       "x": 4,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      },
+      "block15": {
+       "rot": 0,
+       "x": 5.3,
+       "y": 3.77,
+       "s": 0.13,
+       "z": 0
+      }
+     },
+     "ground": "scenes/dryfield-dead-c-frost-ground.webp",
+     "block0": "scenes/dryfield-dead-c-frost-block0.webp",
+     "block1": "scenes/dryfield-dead-c-frost-block1.webp",
+     "block2": "scenes/dryfield-dead-c-frost-block2.webp",
+     "block3": "scenes/dryfield-dead-c-frost-block3.webp",
+     "block4": "scenes/dryfield-dead-c-frost-block4.webp",
+     "block5": "scenes/dryfield-dead-c-frost-block5.webp",
+     "block6": "scenes/dryfield-dead-c-frost-block6.webp",
+     "block7": "scenes/dryfield-dead-c-frost-block7.webp",
+     "block8": "scenes/dryfield-dead-c-frost-block8.webp",
+     "block9": "scenes/dryfield-dead-c-frost-block9.webp",
+     "block10": "scenes/dryfield-dead-c-frost-block10.webp",
+     "block11": "scenes/dryfield-dead-c-frost-block11.webp",
+     "block12": "scenes/dryfield-dead-c-frost-block12.webp",
+     "block13": "scenes/dryfield-dead-c-frost-block13.webp",
+     "block14": "scenes/dryfield-dead-c-frost-block14.webp",
+     "block15": "scenes/dryfield-dead-c-frost-block15.webp"
+    },
+    "dead--c:fire-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead--fire-100-ground.webp"
+    },
+    "dead--c:wind-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead--water-100-ground.webp"
+    },
+    "dead--c:lightning-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead--lightning-100-ground.webp"
+    },
+    "dead--c:steam-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead--steam-100-ground.webp"
+    },
+    "dead--c:sand-100": {
+     "parts": {},
+     "ground": "scenes/dryfield-dead--sand-100-ground.webp"
     }
    }
   },
@@ -2490,7 +3810,15 @@
     1
    ],
    "pieces": [
-    "winch"
+    "winch",
+    "ember",
+    "auger",
+    "block0",
+    "block1",
+    "block2",
+    "block3",
+    "block4",
+    "block5"
    ],
    "looks": {
     "frozen---": {
@@ -2899,6 +4227,160 @@
      },
      "ground": "scenes/frozenwell-frozen-overdone-lightning-100-ground.webp",
      "winch": "scenes/frozenwell-frozen-overdone-lightning-100-winch.webp"
+    },
+    "frozen--c:fire-100": {
+     "parts": {
+      "winch": {
+       "rot": 0,
+       "x": 3,
+       "y": 3
+      },
+      "ember": {
+       "rot": 0,
+       "x": 2.62,
+       "y": 3.42
+      }
+     },
+     "ground": "scenes/frozenwell-frozen-c-fire-ground.webp",
+     "winch": "scenes/frozenwell-frozen-c-fire-winch.webp",
+     "ember": "scenes/frozenwell-frozen-c-fire-ember.webp"
+    },
+    "frozen--c:earth-100": {
+     "parts": {
+      "winch": {
+       "rot": 0,
+       "x": 3,
+       "y": 3
+      }
+     },
+     "ground": "scenes/frozenwell-frozen-c-earth-ground.webp",
+     "winch": "scenes/frozenwell-frozen-c-earth-winch.webp"
+    },
+    "frozen--c:steel-100": {
+     "parts": {
+      "winch": {
+       "rot": 0,
+       "x": 3,
+       "y": 3
+      },
+      "auger": {
+       "rot": 42,
+       "x": 4.45,
+       "y": 4.35,
+       "len": 1.3
+      }
+     },
+     "ground": "scenes/frozenwell-frozen-c-steel-ground.webp",
+     "winch": "scenes/frozenwell-frozen-c-steel-winch.webp",
+     "auger": "scenes/frozenwell-frozen-c-steel-auger.webp"
+    },
+    "frozen--c:plant-100": {
+     "parts": {
+      "winch": {
+       "rot": 0,
+       "x": 3,
+       "y": 3
+      }
+     },
+     "ground": "scenes/frozenwell-frozen-c-plant-ground.webp",
+     "winch": "scenes/frozenwell-frozen-c-plant-winch.webp"
+    },
+    "frozen--c:frost-100": {
+     "parts": {
+      "winch": {
+       "rot": 0,
+       "x": 3,
+       "y": 3
+      },
+      "block0": {
+       "rot": 0,
+       "x": 1.05,
+       "y": 3.55,
+       "z": 0
+      },
+      "block1": {
+       "rot": 0,
+       "x": 1.5,
+       "y": 3.65,
+       "z": 0
+      },
+      "block2": {
+       "rot": 0,
+       "x": 1,
+       "y": 4.02,
+       "z": 0
+      },
+      "block3": {
+       "rot": 0,
+       "x": 1.45,
+       "y": 4.12,
+       "z": 0
+      },
+      "block4": {
+       "rot": 0,
+       "x": 1.27,
+       "y": 3.78,
+       "z": 1
+      },
+      "block5": {
+       "rot": 0,
+       "x": 1.24,
+       "y": 4,
+       "z": 1
+      }
+     },
+     "ground": "scenes/frozenwell-frozen-c-frost-ground.webp",
+     "winch": "scenes/frozenwell-frozen-c-frost-winch.webp",
+     "block0": "scenes/frozenwell-frozen-c-frost-block0.webp",
+     "block1": "scenes/frozenwell-frozen-c-frost-block1.webp",
+     "block2": "scenes/frozenwell-frozen-c-frost-block2.webp",
+     "block3": "scenes/frozenwell-frozen-c-frost-block3.webp",
+     "block4": "scenes/frozenwell-frozen-c-frost-block4.webp",
+     "block5": "scenes/frozenwell-frozen-c-frost-block5.webp"
+    },
+    "frozen--c:water-100": {
+     "parts": {
+      "winch": {
+       "x": 3,
+       "y": 3,
+       "rot": 0
+      }
+     },
+     "ground": "scenes/frozenwell-frozen--water-100-ground.webp",
+     "winch": "scenes/frozenwell-frozen--water-100-winch.webp"
+    },
+    "frozen--c:wind-100": {
+     "parts": {
+      "winch": {
+       "x": 3,
+       "y": 3,
+       "rot": 0
+      }
+     },
+     "ground": "scenes/frozenwell-frozen--wind-100-ground.webp",
+     "winch": "scenes/frozenwell-frozen--wind-100-winch.webp"
+    },
+    "frozen--c:steam-100": {
+     "parts": {
+      "winch": {
+       "x": 3,
+       "y": 3,
+       "rot": 0
+      }
+     },
+     "ground": "scenes/frozenwell-frozen--steam-100-ground.webp",
+     "winch": "scenes/frozenwell-frozen--steam-100-winch.webp"
+    },
+    "frozen--c:sand-100": {
+     "parts": {
+      "winch": {
+       "x": 3,
+       "y": 3,
+       "rot": 0
+      }
+     },
+     "ground": "scenes/frozenwell-frozen--sand-100-ground.webp",
+     "winch": "scenes/frozenwell-frozen--sand-100-winch.webp"
     }
    }
   },
@@ -2916,7 +4398,17 @@
     "rock1",
     "rock2",
     "rock3",
-    "rock4"
+    "rock4",
+    "wall0",
+    "wall1",
+    "wall2",
+    "wall3",
+    "wall4",
+    "wall5",
+    "wall6",
+    "wall7",
+    "winch",
+    "chain"
    ],
    "looks": {
     "blocked---": {
@@ -5538,6 +7030,671 @@
      "rock2": "scenes/rockslide-blocked-bound-fire-100-rock2.webp",
      "rock3": "scenes/rockslide-blocked-bound-fire-100-rock3.webp",
      "rock4": "scenes/rockslide-blocked-bound-fire-100-rock4.webp"
+    },
+    "blocked--c:earth-100": {
+     "parts": {
+      "rock0": {
+       "rot": 153,
+       "x": 0.5,
+       "y": 1.03,
+       "r": 0.52,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock1": {
+       "rot": 255,
+       "x": 4.5,
+       "y": 1.03,
+       "r": 0.64,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "rot": 201,
+       "x": 0.5,
+       "y": 2,
+       "r": 0.51,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "rot": 224,
+       "x": 4.5,
+       "y": 2,
+       "r": 0.67,
+       "gone": 0,
+       "split": 0,
+       "look": 1,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock4": {
+       "rot": 302,
+       "x": 0.5,
+       "y": 2.97,
+       "r": 0.72,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "wall0": {
+       "rot": 0,
+       "x": 1.12,
+       "y": 1.5,
+       "h": 1
+      },
+      "wall1": {
+       "rot": 0,
+       "x": 1.12,
+       "y": 2.5,
+       "h": 1
+      },
+      "wall2": {
+       "rot": 0,
+       "x": 3.88,
+       "y": 1.5,
+       "h": 1
+      },
+      "wall3": {
+       "rot": 0,
+       "x": 3.88,
+       "y": 2.5,
+       "h": 1
+      },
+      "wall4": {
+       "rot": 0,
+       "x": 1.12,
+       "y": 0.5,
+       "h": 1
+      },
+      "wall5": {
+       "rot": 0,
+       "x": 1.12,
+       "y": 3.5,
+       "h": 1
+      },
+      "wall6": {
+       "rot": 0,
+       "x": 3.88,
+       "y": 0.5,
+       "h": 1
+      },
+      "wall7": {
+       "rot": 0,
+       "x": 3.88,
+       "y": 3.5,
+       "h": 1
+      }
+     },
+     "ground": "scenes/rockslide-blocked-c-earth-ground.webp",
+     "rock0": "scenes/rockslide-blocked-c-earth-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-c-earth-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-c-earth-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-c-earth-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-c-earth-rock4.webp",
+     "wall0": "scenes/rockslide-blocked-c-earth-wall0.webp",
+     "wall1": "scenes/rockslide-blocked-c-earth-wall1.webp",
+     "wall2": "scenes/rockslide-blocked-c-earth-wall2.webp",
+     "wall3": "scenes/rockslide-blocked-c-earth-wall3.webp",
+     "wall4": "scenes/rockslide-blocked-c-earth-wall4.webp",
+     "wall5": "scenes/rockslide-blocked-c-earth-wall5.webp",
+     "wall6": "scenes/rockslide-blocked-c-earth-wall6.webp",
+     "wall7": "scenes/rockslide-blocked-c-earth-wall7.webp"
+    },
+    "blocked--c:steel-100": {
+     "parts": {
+      "rock0": {
+       "rot": 153,
+       "x": 4.55,
+       "y": 3,
+       "r": 0.52,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 1
+      },
+      "rock1": {
+       "rot": 255,
+       "x": 4.55,
+       "y": 2.2,
+       "r": 0.64,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 1,
+       "dragged": 1
+      },
+      "rock2": {
+       "rot": 201,
+       "x": 4.55,
+       "y": 3.4,
+       "r": 0.51,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 1
+      },
+      "rock3": {
+       "rot": 224,
+       "x": 4.55,
+       "y": 2.6,
+       "r": 0.67,
+       "gone": 0,
+       "split": 0,
+       "look": 1,
+       "slab": 1,
+       "dragged": 1
+      },
+      "rock4": {
+       "rot": 302,
+       "x": 4.55,
+       "y": 1.8,
+       "r": 0.72,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 1
+      },
+      "winch": {
+       "rot": 0,
+       "x": 4.58,
+       "y": 0.42
+      },
+      "chain": {
+       "rot": 91,
+       "x": 4.57,
+       "y": 0.86,
+       "len": 0.88,
+       "rock": 4
+      }
+     },
+     "ground": "scenes/rockslide-blocked-c-steel-ground.webp",
+     "rock0": "scenes/rockslide-blocked-c-steel-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-c-steel-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-c-steel-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-c-steel-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-c-steel-rock4.webp",
+     "winch": "scenes/rockslide-blocked-c-steel-winch.webp",
+     "chain": "scenes/rockslide-blocked-c-steel-chain.webp"
+    },
+    "blocked--c:frost-100": {
+     "parts": {
+      "rock0": {
+       "rot": 153,
+       "x": 3.46,
+       "y": 0.8,
+       "r": 0.52,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock1": {
+       "rot": 255,
+       "x": 1.56,
+       "y": 1.29,
+       "r": 0.64,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "rot": 201,
+       "x": 1.96,
+       "y": 1.9,
+       "r": 0.51,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "rot": 224,
+       "x": 3.47,
+       "y": 2.61,
+       "r": 0.67,
+       "gone": 0,
+       "split": 0,
+       "look": 1,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock4": {
+       "rot": 302,
+       "x": 2.17,
+       "y": 3.26,
+       "r": 0.72,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-c-frost-ground.webp",
+     "rock0": "scenes/rockslide-blocked-c-frost-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-c-frost-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-c-frost-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-c-frost-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-c-frost-rock4.webp"
+    },
+    "blocked--c:sand-100": {
+     "parts": {
+      "rock0": {
+       "rot": 153,
+       "x": 3.9,
+       "y": 0.8,
+       "r": 0.52,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock1": {
+       "rot": 255,
+       "x": 1.13,
+       "y": 1.29,
+       "r": 0.64,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "rot": 201,
+       "x": 1.1,
+       "y": 1.9,
+       "r": 0.51,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "rot": 224,
+       "x": 3.87,
+       "y": 2.61,
+       "r": 0.67,
+       "gone": 0,
+       "split": 0,
+       "look": 1,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock4": {
+       "rot": 302,
+       "x": 1.14,
+       "y": 3.26,
+       "r": 0.72,
+       "gone": 0,
+       "split": 0,
+       "look": 2,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked-c-sand-ground.webp",
+     "rock0": "scenes/rockslide-blocked-c-sand-rock0.webp",
+     "rock1": "scenes/rockslide-blocked-c-sand-rock1.webp",
+     "rock2": "scenes/rockslide-blocked-c-sand-rock2.webp",
+     "rock3": "scenes/rockslide-blocked-c-sand-rock3.webp",
+     "rock4": "scenes/rockslide-blocked-c-sand-rock4.webp"
+    },
+    "blocked--c:fire-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--fire-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--fire-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--fire-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--fire-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--fire-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--fire-100-rock4.webp"
+    },
+    "blocked--c:water-100": {
+     "parts": {
+      "rock0": {
+       "x": 4.13,
+       "y": 0.63,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 2.56,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.82,
+       "y": 2.14,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.97,
+       "y": 2.21,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 4.52,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--water-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--water-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--water-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--water-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--water-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--water-100-rock4.webp"
+    },
+    "blocked--c:wind-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--wind-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--wind-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--wind-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--wind-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--wind-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--wind-100-rock4.webp"
+    },
+    "blocked--c:lightning-100": {
+     "parts": {
+      "rock0": null,
+      "rock1": null,
+      "rock2": null,
+      "rock3": null,
+      "rock4": null
+     },
+     "ground": "scenes/rockslide-blocked--lightning-100-ground.webp"
+    },
+    "blocked--c:steam-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--steam-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--steam-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--steam-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--steam-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--steam-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--steam-100-rock4.webp"
+    },
+    "blocked--c:plant-100": {
+     "parts": {
+      "rock0": {
+       "x": 3.33,
+       "y": 0.88,
+       "r": 0.3,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock1": {
+       "x": 1.76,
+       "y": 1.47,
+       "r": 0.45,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 1,
+       "dragged": 0
+      },
+      "rock2": {
+       "x": 2.02,
+       "y": 1.89,
+       "r": 0.47,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 3,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock3": {
+       "x": 3.17,
+       "y": 2.46,
+       "r": 0.69,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      },
+      "rock4": {
+       "x": 3.72,
+       "y": 3.05,
+       "r": 0.52,
+       "rot": 0,
+       "gone": 0,
+       "split": 0,
+       "look": 0,
+       "slab": 0,
+       "dragged": 0
+      }
+     },
+     "ground": "scenes/rockslide-blocked--plant-100-ground.webp",
+     "rock0": "scenes/rockslide-blocked--plant-100-rock0.webp",
+     "rock1": "scenes/rockslide-blocked--plant-100-rock1.webp",
+     "rock2": "scenes/rockslide-blocked--plant-100-rock2.webp",
+     "rock3": "scenes/rockslide-blocked--plant-100-rock3.webp",
+     "rock4": "scenes/rockslide-blocked--plant-100-rock4.webp"
     }
    }
   },
@@ -5550,7 +7707,52 @@
     0.67,
     1
    ],
-   "pieces": [],
+   "pieces": [
+    "torch0",
+    "torch1",
+    "torch2",
+    "torch3",
+    "torch4",
+    "torch5",
+    "torch6",
+    "kerb0",
+    "kerb1",
+    "kerb2",
+    "kerb3",
+    "kerb4",
+    "kerb5",
+    "kerb6",
+    "kerb7",
+    "kerb8",
+    "kerb9",
+    "kerb10",
+    "kerb11",
+    "kerb12",
+    "kerb13",
+    "kerb14",
+    "kerb15",
+    "signpost",
+    "marker0",
+    "marker1",
+    "marker2",
+    "marker3",
+    "marker4",
+    "marker5",
+    "marker6",
+    "marker7",
+    "marker8",
+    "marker9",
+    "marker10",
+    "hedge0",
+    "hedge1",
+    "hedge2",
+    "hedge3",
+    "hedge4",
+    "hedge5",
+    "hedge6",
+    "hedge7",
+    "lantern"
+   ],
    "looks": {
     "foggy---": {
      "parts": {},
@@ -5673,6 +7875,339 @@
      "ground": "scenes/fogroad-foggy--sand-67-ground.webp"
     },
     "foggy--sand-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--sand-100-ground.webp"
+    },
+    "foggy--c:fire-100": {
+     "parts": {
+      "torch0": {
+       "rot": 0,
+       "x": 4,
+       "y": 2.73
+      },
+      "torch1": {
+       "rot": 0,
+       "x": 3,
+       "y": 0.27
+      },
+      "torch2": {
+       "rot": 0,
+       "x": 5,
+       "y": 0.27
+      },
+      "torch3": {
+       "rot": 0,
+       "x": 2,
+       "y": 2.73
+      },
+      "torch4": {
+       "rot": 0,
+       "x": 6,
+       "y": 2.73
+      },
+      "torch5": {
+       "rot": 0,
+       "x": 1,
+       "y": 0.27
+      },
+      "torch6": {
+       "rot": 0,
+       "x": 7,
+       "y": 0.27
+      }
+     },
+     "ground": "scenes/fogroad-foggy-c-fire-ground.webp",
+     "torch0": "scenes/fogroad-foggy-c-fire-torch0.webp",
+     "torch1": "scenes/fogroad-foggy-c-fire-torch1.webp",
+     "torch2": "scenes/fogroad-foggy-c-fire-torch2.webp",
+     "torch3": "scenes/fogroad-foggy-c-fire-torch3.webp",
+     "torch4": "scenes/fogroad-foggy-c-fire-torch4.webp",
+     "torch5": "scenes/fogroad-foggy-c-fire-torch5.webp",
+     "torch6": "scenes/fogroad-foggy-c-fire-torch6.webp"
+    },
+    "foggy--c:earth-100": {
+     "parts": {
+      "kerb0": {
+       "rot": 0,
+       "x": 3.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb1": {
+       "rot": 0,
+       "x": 4.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb2": {
+       "rot": 0,
+       "x": 3.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb3": {
+       "rot": 0,
+       "x": 4.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb4": {
+       "rot": 0,
+       "x": 2.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb5": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb6": {
+       "rot": 0,
+       "x": 2.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb7": {
+       "rot": 0,
+       "x": 5.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb8": {
+       "rot": 0,
+       "x": 1.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb9": {
+       "rot": 0,
+       "x": 6.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb10": {
+       "rot": 0,
+       "x": 1.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb11": {
+       "rot": 0,
+       "x": 6.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb12": {
+       "rot": 0,
+       "x": 0.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb13": {
+       "rot": 0,
+       "x": 7.5,
+       "y": 0.6,
+       "w": 1
+      },
+      "kerb14": {
+       "rot": 0,
+       "x": 0.5,
+       "y": 2.4,
+       "w": 1
+      },
+      "kerb15": {
+       "rot": 0,
+       "x": 7.5,
+       "y": 2.4,
+       "w": 1
+      }
+     },
+     "ground": "scenes/fogroad-foggy-c-earth-ground.webp",
+     "kerb0": "scenes/fogroad-foggy-c-earth-kerb0.webp",
+     "kerb1": "scenes/fogroad-foggy-c-earth-kerb1.webp",
+     "kerb2": "scenes/fogroad-foggy-c-earth-kerb2.webp",
+     "kerb3": "scenes/fogroad-foggy-c-earth-kerb3.webp",
+     "kerb4": "scenes/fogroad-foggy-c-earth-kerb4.webp",
+     "kerb5": "scenes/fogroad-foggy-c-earth-kerb5.webp",
+     "kerb6": "scenes/fogroad-foggy-c-earth-kerb6.webp",
+     "kerb7": "scenes/fogroad-foggy-c-earth-kerb7.webp",
+     "kerb8": "scenes/fogroad-foggy-c-earth-kerb8.webp",
+     "kerb9": "scenes/fogroad-foggy-c-earth-kerb9.webp",
+     "kerb10": "scenes/fogroad-foggy-c-earth-kerb10.webp",
+     "kerb11": "scenes/fogroad-foggy-c-earth-kerb11.webp",
+     "kerb12": "scenes/fogroad-foggy-c-earth-kerb12.webp",
+     "kerb13": "scenes/fogroad-foggy-c-earth-kerb13.webp",
+     "kerb14": "scenes/fogroad-foggy-c-earth-kerb14.webp",
+     "kerb15": "scenes/fogroad-foggy-c-earth-kerb15.webp"
+    },
+    "foggy--c:steel-100": {
+     "parts": {
+      "signpost": {
+       "rot": 0,
+       "x": 4.96,
+       "y": 0.33
+      },
+      "marker0": {
+       "rot": 0,
+       "x": 4,
+       "y": 2.47
+      },
+      "marker1": {
+       "rot": 0,
+       "x": 3,
+       "y": 0.53
+      },
+      "marker2": {
+       "rot": 0,
+       "x": 3,
+       "y": 2.47
+      },
+      "marker3": {
+       "rot": 0,
+       "x": 5,
+       "y": 2.47
+      },
+      "marker4": {
+       "rot": 0,
+       "x": 2,
+       "y": 0.53
+      },
+      "marker5": {
+       "rot": 0,
+       "x": 2,
+       "y": 2.47
+      },
+      "marker6": {
+       "rot": 0,
+       "x": 6,
+       "y": 2.47
+      },
+      "marker7": {
+       "rot": 0,
+       "x": 1,
+       "y": 0.53
+      },
+      "marker8": {
+       "rot": 0,
+       "x": 7,
+       "y": 0.53
+      },
+      "marker9": {
+       "rot": 0,
+       "x": 1,
+       "y": 2.47
+      },
+      "marker10": {
+       "rot": 0,
+       "x": 7,
+       "y": 2.47
+      }
+     },
+     "ground": "scenes/fogroad-foggy-c-steel-ground.webp",
+     "signpost": "scenes/fogroad-foggy-c-steel-signpost.webp",
+     "marker0": "scenes/fogroad-foggy-c-steel-marker0.webp",
+     "marker1": "scenes/fogroad-foggy-c-steel-marker1.webp",
+     "marker2": "scenes/fogroad-foggy-c-steel-marker2.webp",
+     "marker3": "scenes/fogroad-foggy-c-steel-marker3.webp",
+     "marker4": "scenes/fogroad-foggy-c-steel-marker4.webp",
+     "marker5": "scenes/fogroad-foggy-c-steel-marker5.webp",
+     "marker6": "scenes/fogroad-foggy-c-steel-marker6.webp",
+     "marker7": "scenes/fogroad-foggy-c-steel-marker7.webp",
+     "marker8": "scenes/fogroad-foggy-c-steel-marker8.webp",
+     "marker9": "scenes/fogroad-foggy-c-steel-marker9.webp",
+     "marker10": "scenes/fogroad-foggy-c-steel-marker10.webp"
+    },
+    "foggy--c:plant-100": {
+     "parts": {
+      "hedge0": {
+       "rot": 0,
+       "x": 3,
+       "y": 0.17000000000000004,
+       "w": 2
+      },
+      "hedge1": {
+       "rot": 0,
+       "x": 5,
+       "y": 0.17000000000000004,
+       "w": 2
+      },
+      "hedge2": {
+       "rot": 0,
+       "x": 3,
+       "y": 2.83,
+       "w": 2
+      },
+      "hedge3": {
+       "rot": 0,
+       "x": 5,
+       "y": 2.83,
+       "w": 2
+      },
+      "hedge4": {
+       "rot": 0,
+       "x": 1,
+       "y": 0.17000000000000004,
+       "w": 2
+      },
+      "hedge5": {
+       "rot": 0,
+       "x": 7,
+       "y": 0.17000000000000004,
+       "w": 2
+      },
+      "hedge6": {
+       "rot": 0,
+       "x": 1,
+       "y": 2.83,
+       "w": 2
+      },
+      "hedge7": {
+       "rot": 0,
+       "x": 7,
+       "y": 2.83,
+       "w": 2
+      }
+     },
+     "ground": "scenes/fogroad-foggy-c-plant-ground.webp",
+     "hedge0": "scenes/fogroad-foggy-c-plant-hedge0.webp",
+     "hedge1": "scenes/fogroad-foggy-c-plant-hedge1.webp",
+     "hedge2": "scenes/fogroad-foggy-c-plant-hedge2.webp",
+     "hedge3": "scenes/fogroad-foggy-c-plant-hedge3.webp",
+     "hedge4": "scenes/fogroad-foggy-c-plant-hedge4.webp",
+     "hedge5": "scenes/fogroad-foggy-c-plant-hedge5.webp",
+     "hedge6": "scenes/fogroad-foggy-c-plant-hedge6.webp",
+     "hedge7": "scenes/fogroad-foggy-c-plant-hedge7.webp"
+    },
+    "foggy--c:lightning-100": {
+     "parts": {
+      "lantern": {
+       "rot": 0,
+       "x": 4,
+       "y": 0.23000000000000004
+      }
+     },
+     "ground": "scenes/fogroad-foggy-c-lightning-ground.webp",
+     "lantern": "scenes/fogroad-foggy-c-lightning-lantern.webp"
+    },
+    "foggy--c:water-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--water-100-ground.webp"
+    },
+    "foggy--c:wind-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--wind-100-ground.webp"
+    },
+    "foggy--c:frost-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--frost-100-ground.webp"
+    },
+    "foggy--c:steam-100": {
+     "parts": {},
+     "ground": "scenes/fogroad-foggy--steam-100-ground.webp"
+    },
+    "foggy--c:sand-100": {
      "parts": {},
      "ground": "scenes/fogroad-foggy--sand-100-ground.webp"
     }
