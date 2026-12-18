@@ -23,6 +23,13 @@ func _ready() -> void:
 		fx.layer = spec[1]
 		fx.z_index = spec[2]
 		add_child(fx)
+	# conjuring: the circle on the ground under you, the motes and the stream in the air
+	for spec in [["ConjureGround", ConjureFX.Layer.GROUND, 1], ["ConjureAir", ConjureFX.Layer.AIR, 3]]:
+		var cf := ConjureFX.new()
+		cf.name = spec[0]
+		cf.layer = spec[1]
+		cf.z_index = spec[2]
+		add_child(cf)
 	var tl := TroubleLayer.new()
 	tl.name = "Troubles"
 	add_child(tl)
@@ -96,6 +103,10 @@ func add_creature(e: Enemy) -> Enemy:
 
 func _physics_process(dt: float) -> void:
 	if Run.mode != "play" or zone == null: return
+	# a conjuring that takes hold stops the world for a tenth of a second
+	if Run.hitstop > 0:
+		Run.hitstop -= dt
+		return
 	Rules.tick()
 	Run.time += dt
 	Save.d.played += dt

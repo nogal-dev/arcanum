@@ -6,7 +6,7 @@ extends RefCounted
 ## and earth's stun lengthened by status duration.
 ## Run one part alone: node tools/godot/test.mjs conjure <part>
 
-const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind", "tables", "scenes", "farm"]
+const PARTS := ["book", "create", "absorb", "nothing", "statuses", "wind", "tables", "scenes", "farm", "feel"]
 var t
 var main
 
@@ -25,6 +25,7 @@ func _start() -> void:
 	Run.card = {}
 	Run.open_deed = {}
 	Run.conj = {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+	ConjureFX.reset()
 	await t.from_save("fire")
 	await t.step(5)
 	for e in Run.E.duplicate():
@@ -41,7 +42,8 @@ func _to(el: String) -> void:
 func _conjure() -> void:
 	Run.P.mana = Run.P.max_mana
 	Conjure.press()
-	await t.step(int(TroubleData.CONJURE.cast * 60) + 6)
+	# the circle, then the stream to the scene (or back, absorbing) and the short pause where it takes hold
+	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 16)
 
 
 func _book() -> void:
@@ -158,7 +160,7 @@ func _nothing() -> void:
 	var v: float = Run.trouble.v if not Run.trouble.is_empty() else -1.0
 	await _conjure()
 	t.check(Run.trouble.is_empty() or absf(Run.trouble.v - v) < 3, "far from any trouble, nothing answers")
-	t.check(Run.conj.fizzle > 0 or true, "the circle fades")
+	t.check(Run.TX.any(func(x): return x.s == "Nothing here answers."), "nothing answers, and it says so")
 
 
 func _statuses() -> void:
@@ -253,6 +255,7 @@ func _at(save: String) -> void:
 	Run.card = {}
 	Run.open_deed = {}
 	Run.conj = {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+	ConjureFX.reset()
 	await t.from_save(save)
 	await t.step(5)
 	# stand just below the scene, so it fills the picture
@@ -318,3 +321,74 @@ func _farm() -> void:
 		Run.bubble = {}
 		await t.shot("v061-farm-%s.png" % el)
 		t.check(Troubles.look_el(Run.trouble, el) == "c:" + el, "the farmhouse shows %s's conjuring" % el)
+
+
+## v0.62: how conjuring feels. The circle draws itself and the motes gather; the book shrinks and fades; when the
+## circle closes a stream runs to the scene and the conjuring takes hold only where it arrives, with a short pause;
+## absorbing brings the element back to you; nothing answering cracks the circle; moving breaks it into pieces.
+func _feel() -> void:
+	await _start()
+	Run.P.position = Vector2(Run.trouble.def.x + 170, Run.trouble.def.y + 250)
+	await t.step(190)  # (the village's name has gone)
+	Conjure.press()
+	_to("water")
+	Run.P.mana = Run.P.max_mana
+	await t.step(20)
+	Conjure.press()
+	await t.step(22)
+	t.check(Run.cfx.motes.size() > 3, "water drops gather into the circle (%d)" % Run.cfx.motes.size())
+	await t.step(10)
+	t.check(main.hud._book_k < .2, "the book shrinks and fades while the circle forms")
+	await t.shot("v062-charging.png")
+	var v: float = Run.trouble.v
+	await t.step(int(TroubleData.CONJURE.cast * 60) - 32 + 6)
+	t.check(not Run.cfx.stream.is_empty(), "the circle closes and a stream runs to the scene")
+	t.check(Run.trouble.v > v - 1, "the rain has not fallen yet (%.0f → %.0f)" % [v, Run.trouble.v])
+	await t.shot("v062-stream.png")
+	var stops := 0
+	for i in 40:
+		await t.step(1)
+		if Run.hitstop > 0: stops += 1
+	t.check(Run.trouble.v < v - 20, "it takes hold where it arrives (%.0f → %.0f)" % [v, Run.trouble.v])
+	t.check(stops > 0, "with a short pause")
+	await t.step(20)
+	await t.shot("v062-landed.png")
+	await t.step(60)
+	t.check(main.hud._book_k > .9, "and the book comes back")
+	# absorbing: the fire runs from the house to you
+	_to("fire")
+	Conjure.flip()
+	Run.P.mana = Run.P.max_mana
+	Conjure.press()
+	await t.step(int(TroubleData.CONJURE.cast * 60) + 12)
+	t.check(Run.cfx.stream.get("verb", "") == "absorb" and Run.cfx.stream.to == Run.conj.at, "absorbing: the stream runs from the house to you")
+	await t.shot("v062-absorb.png")
+	await t.step(40)
+	t.check(Conjure.offering(), "and the blessings open when it reaches you")
+	Save.d.bless_offer = {}
+	Conjure.close()
+	# nothing answers: the circle cracks and crumbles, and says so
+	await _start()
+	await t.from_save("fire", "hub", Vector2(1500, 900))
+	await t.step(190)
+	Conjure.press()
+	_to("fire")
+	Run.P.mana = Run.P.max_mana
+	Conjure.press()
+	await t.step(int(TroubleData.CONJURE.cast * 60) + 8)
+	t.check(not Run.cfx.crack.is_empty(), "nothing answers: the circle cracks")
+	await t.shot("v062-cracked.png")
+	await t.step(14)
+	t.check(Run.cfx.shards.size() > 5, "and crumbles")
+	await t.shot("v062-crumbles.png")
+	# moved: it breaks into pieces
+	await t.step(60)
+	Run.P.mana = Run.P.max_mana
+	Conjure.press()
+	await t.step(40)
+	Run.P.position += Vector2(100, 0)
+	await t.step(4)
+	t.check(Run.cfx.shards.size() > 5 and Run.conj.cast < 0, "moving breaks the circle into pieces")
+	await t.shot("v062-broken.png")
+	Conjure.close()
+

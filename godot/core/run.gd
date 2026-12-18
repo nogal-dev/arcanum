@@ -62,6 +62,10 @@ var talk_to := ""
 var trouble := {}
 ## Conjuring (v0.60, Conjure): the raised book, the element on its wheel, the verb, the circle forming at your feet.
 var conj := {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+## How conjuring looks (ConjureFX): its motes, the stream to the scene, the pieces of a broken circle.
+var cfx := {}
+## Seconds the world stands still after a conjuring takes hold (a short pause, so it lands with weight).
+var hitstop := 0.0
 var bubble := {}
 var card := {}
 var snap_after := {}
@@ -118,7 +122,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []
+	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
 	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,

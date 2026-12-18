@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.61, conjuring in every trouble (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.62, conjuring in every trouble, and it feels like it (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -466,6 +466,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.61,
 | v0.60.4 | Godot: wind's status becomes Eroded (Erosionado): every hit on an eroded creature does 3 more damage, growing with damage bonuses and wind mastery, at most twice a second for held forms, half on you; lasts 3 s. Softer push (50 per hit, the ball 250); Lingering offered for wind again |
 | v0.60.5 | Godot: the level options read plainly in Spanish ("velocidad de recarga de Viento", "duración de Erosionado", "daño a enemigos erosionados", "duración de estado con Bola"); the status is named with its capital in both languages |
 | v0.61 | Godot: conjuring, step 2. The five scenes get their create and absorb tables (approved 17 December; texts approved 17 December), with the Cartographer's conjuring art growing out of the circle; Pell's farmhouse shows its conjurings (trench, flattened grass, steel beams, brambles to the neighbour's) |
+| v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 
 Decisions made overnight, to check:
 

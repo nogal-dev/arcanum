@@ -217,17 +217,23 @@ static func _found_rows(t: Dictionary) -> Array:
 	return t.found.map(func(f): return [T("Found out: {line}").format({"line": T(f.get("line", kind_of(t.def).line[f.el]))}), "+%d %s" % [f.n, el_name(f.el)], MagicData.ELEMENTS[f.el].c])
 
 
+## What a trouble within reach does when this element is created or absorbed here ({} if nothing answers).
+static func answers(el: String, verb: String) -> Dictionary:
+	var t: Dictionary = Run.trouble
+	if t.is_empty() or t.after >= 0: return {}
+	if Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) > t.def.r + TroubleData.CONJURE.reach: return {}
+	return kind_of(t.def).get("conjure", {}).get(verb, {}).get(el, {})
+
+
 ## A conjuring reached the trouble (Conjure): what that element does here when created or absorbed, if anything.
 ## Returns whether anything answered. A conjuring weighs as much as many spells; a malign one always counts as harm
 ## done knowingly (conjuring is deliberate). What it did is kept apart from the spells' work, so the fit and the
 ## words at the end can be the conjuring's.
 static func conjure(el: String, verb: String) -> bool:
-	var t: Dictionary = Run.trouble
-	if t.is_empty() or t.after >= 0: return false
-	if Run.P.position.distance_to(Vector2(t.def.x, t.def.y)) > t.def.r + TroubleData.CONJURE.reach: return false
-	var k := kind_of(t.def)
-	var cj: Dictionary = k.get("conjure", {}).get(verb, {}).get(el, {})
+	var cj := answers(el, verb)
 	if cj.is_empty(): return false
+	var t: Dictionary = Run.trouble
+	var k := kind_of(t.def)
 	var dv: float = cj.v
 	t.v = clampf(t.v + dv, 0, 100)
 	var key := "%s:%s" % [verb, el]

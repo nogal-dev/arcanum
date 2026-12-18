@@ -13,6 +13,9 @@ var sc := 1.0
 
 
 var _card_layer: Control
+## The raised book for conjuring, on its own layer so it can shrink and fade as a whole.
+var _book_layer: Control
+var _book_k := 1.0
 ## What a click on the interface does instead of casting (hudBtns in the browser): [screen rect, action], rebuilt
 ## every frame as the interface is drawn.
 var btns: Array = []
@@ -32,6 +35,11 @@ func _button(r: Rect2, act: String, at: Vector2, scale: float) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	_book_layer = Control.new()
+	_book_layer.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
+	_book_layer.mouse_filter = MOUSE_FILTER_IGNORE
+	_book_layer.draw.connect(_conjure_book_draw)
+	add_child(_book_layer)
 	# the trouble card fades as a whole, so it gets its own layer
 	_card_layer = Control.new()
 	_card_layer.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
@@ -322,22 +330,25 @@ var _dark: GradientTexture2D
 func offering_now() -> bool: return Conjure.offering()
 
 
+## While a conjuring forms, and for a second after it takes hold, the book shrinks and fades so you can watch the
+## scene answer (v0.62); then it comes back.
 func _conjure_book() -> void:
+	var X: Dictionary = Run.cfx
+	var busy: bool = Run.conj.cast >= 0 or float(X.get("busy_t", 9.0)) < 1.0
+	var dt := get_process_delta_time()
+	_book_k = move_toward(_book_k, 0.0 if busy else 1.0, dt * (5.0 if busy else 3.0))
+	_book_layer.scale = Vector2.ONE * lerpf(.6, 1.0, _book_k)
+	_book_layer.modulate.a = lerpf(.3, 1.0, _book_k)
+	_book_layer.visible = Run.mode != "dead"
+	_book_layer.queue_redraw()
+
+
+func _conjure_book_draw() -> void:
+	var ci := _book_layer
 	var C: Dictionary = Run.conj
 	var P := world.player
 	var feet := get_viewport().get_canvas_transform() * P.global_position
-	draw_set_transform(Vector2.ZERO)
-	if C.cast >= 0 or C.fizzle > 0:
-		var el := Conjure.element()
-		var f: float = clampf(C.cast / TroubleData.CONJURE.cast, 0, 1) if C.cast >= 0 else 1.0
-		var col := Color(MagicData.ELEMENTS[el].c) if C.cast >= 0 else Color("#8a84b0", C.fizzle)
-		draw_set_transform(feet + Vector2(0, 10), 0, Vector2(1, .5))
-		draw_arc(Vector2.ZERO, 46, -PI / 2, -PI / 2 + TAU * f, 48, col, 3, true)
-		draw_arc(Vector2.ZERO, 36, PI / 2, PI / 2 + TAU * f, 48, Color(col, col.a * .6), 2, true)
-		for k in 6:
-			var g := TAU * k / 6.0 + Run.time * .6
-			if g - (-PI / 2) < TAU * f + TAU: draw_circle(Vector2.from_angle(g) * 41, 2.5, Color(col, col.a * f))
-		draw_set_transform(Vector2.ZERO)
+	ci.draw_set_transform(Vector2.ZERO)
 	if not C.open: return
 	var W := 300.0
 	var H := 170.0 if offering_now() else 150.0
@@ -345,49 +356,50 @@ func _conjure_book() -> void:
 	top.x = clampf(top.x, 8, size.x - W - 8)
 	top.y = maxf(8, top.y)
 	var book := Rect2(top, Vector2(W, H))
+	_book_layer.pivot_offset = top + Vector2(W / 2, H)
 	# the cover behind, the two pages, the spine
-	Look.rrect(self, book.grow(6), 10, Color("#2a1840", .96))
-	Look.rrect_line(self, book.grow(6), 10, Color(Look.BRASS, .8), 1.5)
+	Look.rrect(ci, book.grow(6), 10, Color("#2a1840", .96))
+	Look.rrect_line(ci, book.grow(6), 10, Color(Look.BRASS, .8), 1.5)
 	var pw := W / 2
 	var offer: Dictionary = Save.d.get("bless_offer", {})
 	for side in 2:
 		var page := Rect2(top + Vector2(side * pw, 0), Vector2(pw, H))
 		var on: bool = (C.pick == side) if not offer.is_empty() else (["create", "absorb"][side] == C.verb)
-		Look.rrect(self, page, 6, Color("#f6edd7") if on else Color("#d8c9a4"))
+		Look.rrect(ci, page, 6, Color("#f6edd7") if on else Color("#d8c9a4"))
 		if not offer.is_empty():
 			var bl: Dictionary = TroubleData.BLESSINGS[int(offer.opts[side])]
 			var col := Color(MagicData.ELEMENTS[offer.el].c)
-			Icons.draw(self, offer.el, page.position + Vector2(pw / 2, 40), 34, Color(col, 1.0 if on else .45))
-			Ink.draw(self, Look.TITLE, 16, tr(bl.name), page.position + Vector2(pw / 2, 84), Color("#3a2a1a", 1.0 if on else .5))
+			Icons.draw(ci, offer.el, page.position + Vector2(pw / 2, 40), 34, Color(col, 1.0 if on else .45))
+			Ink.draw(ci, Look.TITLE, 16, tr(bl.name), page.position + Vector2(pw / 2, 84), Color("#3a2a1a", 1.0 if on else .5))
 			var lines := _wrap(Conjure.describe(bl, offer.el), pw - 18, 12)
 			for li in lines.size():
-				Ink.draw(self, Look.BODY, 12, lines[li], page.position + Vector2(pw / 2, 102 + li * 14), Color("#5a4630", 1.0 if on else .5))
-			if on: Look.rrect_line(self, page.grow(-3), 5, Color(Look.GOLD, .9), 2)
+				Ink.draw(ci, Look.BODY, 12, lines[li], page.position + Vector2(pw / 2, 102 + li * 14), Color("#5a4630", 1.0 if on else .5))
+			if on: Look.rrect_line(ci, page.grow(-3), 5, Color(Look.GOLD, .9), 2)
 			continue
 		var el := Conjure.element()
 		var col := Color(MagicData.ELEMENTS[el].c)
-		Ink.draw(self, Look.TITLE, 15, tr(["Create", "Absorb"][side]), page.position + Vector2(pw / 2, 18), Color("#3a2a1a", 1.0 if on else .45))
+		Ink.draw(ci, Look.TITLE, 15, tr(["Create", "Absorb"][side]), page.position + Vector2(pw / 2, 18), Color("#3a2a1a", 1.0 if on else .45))
 		var rc := page.position + Vector2(pw / 2 + C.turn * -24, 82)
 		var a := 1.0 if on else .35
 		# the rune drawn like the cover's: a dark disc, its colour round the edge, the element's sign inside
-		draw_circle(rc, 36, Color("#1a0f2c", a))
-		draw_arc(rc, 35, 0, TAU, 48, Color(col, .7 * a), 2.5, true)
+		ci.draw_circle(rc, 36, Color("#1a0f2c", a))
+		ci.draw_arc(rc, 35, 0, TAU, 48, Color(col, .7 * a), 2.5, true)
 		if on:
-			for i in 5: draw_circle(rc, 36 + (i + 1) * 2.0, Color(col, .06 * (5 - i) / 5.0))
-		Icons.draw(self, el, rc, 40, Color(col, a))
-		Ink.draw(self, Look.BODY_BOLD, 13, tr(MagicData.ELEMENTS[el].name), page.position + Vector2(pw / 2, 134), Color("#3a2a1a", a))
+			for i in 5: ci.draw_circle(rc, 36 + (i + 1) * 2.0, Color(col, .06 * (5 - i) / 5.0))
+		Icons.draw(ci, el, rc, 40, Color(col, a))
+		Ink.draw(ci, Look.BODY_BOLD, 13, tr(MagicData.ELEMENTS[el].name), page.position + Vector2(pw / 2, 134), Color("#3a2a1a", a))
 		# the neighbours on the wheel peek at the outer edges
 		var w := Conjure.wheel()
 		if w.size() > 1:
 			var n: String = w[posmod(w.find(el) + (-1 if side == 0 else 1), w.size())]
 			var ec := page.position + Vector2(10 if side == 0 else pw - 10, 82)
-			draw_circle(ec, 14, Color("#1a0f2c", .35))
-			Icons.draw(self, n, ec, 16, Color(Color(MagicData.ELEMENTS[n].c), .4))
-	draw_line(top + Vector2(pw, 4), top + Vector2(pw, H - 4), Color("#8a6a3a", .6), 2)
+			ci.draw_circle(ec, 14, Color("#1a0f2c", .35))
+			Icons.draw(ci, n, ec, 16, Color(Color(MagicData.ELEMENTS[n].c), .4))
+	ci.draw_line(top + Vector2(pw, 4), top + Vector2(pw, H - 4), Color("#8a6a3a", .6), 2)
 	# what the keys do, on the device in use
 	var keys := "%s %s · %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"),
 		Controls.prompt("conjure_verb"), Controls.prompt("conjure")] if offer.is_empty() else "%s %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"), Controls.prompt("conjure")]
-	Ink.draw(self, Look.BODY_BOLD, 11, keys, top + Vector2(W / 2, H + 16), Color("#cfc9ef"), 3)
+	Ink.draw(ci, Look.BODY_BOLD, 11, keys, top + Vector2(W / 2, H + 16), Color("#cfc9ef"), 3)
 
 
 func _vignette(p: Vector2, r0: float, r1: float) -> void:

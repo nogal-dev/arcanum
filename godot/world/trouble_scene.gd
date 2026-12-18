@@ -180,9 +180,10 @@ func _update(dt: float, now: bool) -> void:
 			continue
 		var to := Vector2(info.x, info.y) * TroubleArt.PX - half
 		if _leave >= 0: to.x += 900 * maxf(0, _leave - .6) * minf(1, _leave)
-		# a conjured thing appearing as you watch grows out of the circle at your feet into its place
+		# a conjured thing appearing as you watch grows into its place from where the conjuring's stream arrived
 		if not s.visible and not now and str(w[2]).begins_with("c:"):
-			s.position = to_local(Run.conj.at) if Run.conj.at != Vector2.ZERO else to
+			var land: Vector2 = Run.cfx.get("land", Vector2.ZERO)
+			s.position = to_local(land) if land != Vector2.ZERO else to
 			s.scale = Vector2.ONE * .15
 		s.visible = true
 		s.texture = TroubleArt.tex(tex)

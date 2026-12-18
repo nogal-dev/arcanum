@@ -74,7 +74,7 @@ static func press() -> void:
 	if offering():
 		_bless(int(C.pick))
 		return
-	if C.cast >= 0: return
+	if C.cast >= 0 or not Run.cfx.get("stream", {}).is_empty(): return
 	var P := Run.P
 	if P.mana < TroubleData.CONJURE.mana:
 		Run.toast(T("Not enough mana to conjure."), Color("#a29dc8"))
@@ -92,6 +92,7 @@ static func update(dt: float) -> void:
 	if not C.open or C.cast < 0: return
 	var P := Run.P
 	if P.position.distance_to(C.at) > TroubleData.CONJURE.move or P.hp < C.hp - .01:
+		ConjureFX.broken(element(), C.at, clampf(C.cast / TroubleData.CONJURE.cast, 0, 1))
 		C.cast = -1.0
 		C.fizzle = .6
 		return
@@ -100,9 +101,16 @@ static func update(dt: float) -> void:
 		C.cast = -1.0
 		P.mana -= TroubleData.CONJURE.mana
 		var el := element()
-		var answered := Troubles.conjure(el, C.verb)
-		Run.ring(P.position.x, P.position.y, 60, MagicData.ELEMENTS[el].c, .6)
-		if not answered: C.fizzle = .8
+		var verb: String = C.verb
+		if Troubles.answers(el, verb).is_empty():
+			# nothing here answers: the circle cracks and crumbles
+			C.fizzle = .8
+			ConjureFX.fizzle(el, C.at)
+			Run.txt(P.position.x, P.position.y - 70, "Nothing here answers.", "#b9b3dc")
+		else:
+			# the circle flashes and a stream runs to the scene (or from it, absorbing); it takes hold where it arrives
+			var t: Dictionary = Run.trouble
+			ConjureFX.release(el, verb, C.at, Vector2(t.def.x, t.def.y), func(): Troubles.conjure(el, verb))
 
 
 ## Offer two blessings for an element, from a source (a trouble): two different ones, drawn from the pool.
