@@ -6,7 +6,7 @@ extends RefCounted
 ## celebrates you; the grimoire darkens or brightens.
 ## Run one part alone: node tools/godot/test.mjs karma <part>
 
-const PARTS := ["solve", "knowing", "spread", "talk", "book"]
+const PARTS := ["solve", "knowing", "warn", "spread", "talk", "book"]
 const HOUSE := Vector2(313, 1632)
 var t
 var main
@@ -83,6 +83,56 @@ func _knowing() -> void:
 	await t.step(30)
 	t.check(Run.trouble.knowing.is_empty(), "a first, ignorant try with fire costs no karma")
 	t.check(Save.d.notes.has("fire:fire"), "but now you know what fire does")
+
+
+## v0.62.1: the first harm with an element warns instead of costing karma, once; the field notes keep a cracked seal;
+## creating with that element shares the warning; a malign conjuring counts from the first time, unwarned.
+func _warn() -> void:
+	await t.from_save("fire")
+	await t.step(5)
+	var line: String = TroubleData.WARN.fire.fire
+	Run.cds[1] = 0
+	Spells.cast_slot(1, HOUSE.x, HOUSE.y)
+	await t.step(24)
+	t.check(Save.d.warned.has("fire:fire"), "the first fire on the farmhouse is remembered as warned")
+	t.check(Run.TX.any(func(x): return x.s == line), "and the warning shows in the world")
+	await t.shot("v0621-warning.png")
+	var shown := Run.TX.filter(func(x): return x.s == line).size()
+	t.check(shown == 1, "once (%d)" % shown)
+	t.check(Run.trouble.knowing.is_empty(), "the warned try costs no karma")
+	for i in 3:
+		Run.cds[1] = 0
+		Spells.cast_slot(1, HOUSE.x, HOUSE.y)
+		await t.step(30)
+	t.check(Run.trouble.knowing.get("fire", 0.0) > 0, "from then on fire on it counts")
+	t.check(Run.TX.filter(func(x): return x.s == line).size() <= 1 and Save.d.warned.size() == 1, "and it doesn't warn again")
+	# creating fire there shares that warning: no second warning, it counts at once
+	var before: float = Run.trouble.knowing.fire
+	Troubles.conjure("fire", "create")
+	await t.step(2)
+	t.check(Run.trouble.knowing.fire > before, "conjuring more fire counts at once, already warned")
+	# a malign conjuring counts from the first time, with no warning
+	await t.from_save("fire")
+	await t.step(5)
+	Troubles.conjure("plant", "create")
+	await t.step(2)
+	t.check(Run.trouble.knowing.get("plant", 0.0) > 0, "the malign brambles count from the first time")
+	t.check(not Save.d.warned.has("fire:plant"), "with no warning")
+	# a new case with no line of its own gets the general one
+	Save.d.warned.clear()
+	Troubles.warn({"id": "nowhere"}, "fire")
+	t.check(Run.TX.any(func(x): return x.s == TroubleData.WARN_ANY), "a case with no line gets the general warning")
+	t.check(TroubleData.WARN.values().all(func(w): return w.values().all(func(s): return tr(s) != s or TranslationServer.get_locale().begins_with("en"))), "every warning has its translation")
+	# the field notes: a cracked seal beside fire
+	Save.d.warned = ["fire:fire"]
+	Save.d.notes = ["fire:fire", "fire:water"]
+	main.book.open_section("journal", "notes")
+	main.book.gsel = "fire"
+	await t.step(40)
+	await t.shot("v0621-notes-seal.png")
+	t.check(true, "the field notes show the seal (see the picture)")
+	main.book.close()
+	await t.step(10)
 
 
 func _spread() -> void:

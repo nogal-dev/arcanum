@@ -32,6 +32,19 @@ const FIT_NAME := {
 	"none": "No effect",
 }
 
+## The first time an element makes a trouble worse (spell or non-malign conjuring), no karma: this warning instead,
+## once per trouble and element (absorbing apart), and from then on it counts. Keyed by element, or "absorb:<el>".
+const WARN := {
+	"fire": {"fire": "Fire on a burning house... that won't be forgiven twice.", "wind": "Nobody will thank you for fanning the fire in their home.", "plant": "Giving a fire more to burn is the kind of thing people remember.", "lightning": "Lightning on a burning house is not easily forgotten."},
+	"mud": {"water": "The carter won't be glad to see the cart sink deeper.", "steam": "Softening the mud under a stuck cart: the carter will remember that.", "lightning": "Spooking someone's mule won't win you friends."},
+	"drought": {"frost": "Frosting the shoots of someone going hungry is not forgotten.", "fire": "Nobody will be glad you burned their crop.", "wind": "Blowing away a field's good soil: they will remember that.", "sand": "Burying a field in sand won't make you loved here.", "steel": "Cutting down someone's last shoots is something they won't forget.", "absorb:plant": "Draining the last life from a dying field: word will get around."},
+	"ice": {"water": "Freezing a village's well harder won't be forgiven twice.", "absorb:water": "Draining a village's well dry won't be forgiven.", "frost": "Nobody will be glad you froze their well solid.", "wind": "A freezing wind on the well: people will notice who did it.", "plant": "Choking the well with vines won't make you loved here.", "lightning": "Cracking the rim of someone's well is remembered."},
+	"rocks": {"steam": "Loosening a slope over a road: travellers will remember.", "fire": "Red-hot rocks across the road please nobody.", "frost": "Freezing the rocks in place across the road won't make you loved.", "plant": "Binding the rockslide to the road with roots: they'll know who did it.", "wind": "Bringing more stones down on a road is the kind of thing people remember.", "water": "A mudslide across the road is not easily forgotten."},
+	"fog": {"steel": "Blades hidden in the ditches: someone will get cut, and they'll know who did it.", "earth": "Cracking a road in thick fog won't make you loved.", "frost": "No traveller will be glad of a road both icy and blind.", "water": "Thickening the fog over a road: travellers will remember.", "sand": "Filling the fog with dust pleases nobody on the road.", "steam": "More fog on a road already lost is remembered."},
+}
+## The warning for a case with no line of its own.
+const WARN_ANY := "Do it again, and people will remember."
+
 const FOUND_OUT := 0.25
 
 const GOOD_FITS := ["perfect","good","works"]

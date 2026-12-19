@@ -1177,6 +1177,8 @@ static func _notes() -> Array:
 		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 		t.modulate.a = 1.0 if tried else .55
 		row.add_child(t)
+		# a cracked seal: you have been warned that this element harms it, and now it costs karma
+		if Save.d.warned.has(k.id + ":" + e) or Save.d.warned.has(k.id + ":absorb:" + e): row.add_child(_cracked_seal())
 		row.add_child(Kit.label(T(TroubleData.FIT_NAME[f]) if tried else "?", 12, Kit.PAGE_HINT, Look.BODY_BOLD))
 		right.add_child(row)
 	right.add_child(h3(T("Places")))
@@ -1186,6 +1188,19 @@ static func _notes() -> Array:
 		rows.append([Troubles.cap(T(d.name)), T("Not seen yet") if st == null else T("Saved with {el}").format({"el": T(MagicData.ELEMENTS[st.el].name) if MagicData.ELEMENTS.has(st.get("el", "")) else T("magic")}) if st.state == "done" else T("Burned to the ground") if st.get("razed") else T("Lost")])
 	right.add_child(stats(rows))
 	return [left, right]
+
+
+## A small wax seal with a crack across it, in the colour of lost karma.
+static func _cracked_seal() -> Control:
+	var c := Control.new()
+	c.custom_minimum_size = Vector2(18, 18)
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.draw.connect(func():
+		var o := Vector2(9, 9)
+		c.draw_circle(o, 7.5, Color("#8a3a30"))
+		c.draw_arc(o, 5, 0, TAU, 20, Color("#c07060"), 1.2, true)
+		c.draw_polyline(PackedVector2Array([o + Vector2(-2, -7.5), o + Vector2(0, -2), o + Vector2(-1.5, 1.5), o + Vector2(1.5, 7.5)]), Color("#f3e6c8"), 1.4, true))
+	return c
 
 
 static func _combos() -> Array:

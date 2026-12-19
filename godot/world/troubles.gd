@@ -14,6 +14,8 @@ static var said := {}
 
 ## How much an element must do to a trouble for its marks to be complete (in units of the bar: two thirds of a fire).
 const MARK_FULL := 45.0
+## Seconds the first-harm warning stays up: longer than a reaction line, it is meant to be read.
+const WARN_TIME := 3.5
 
 static func kind_of(d: Dictionary) -> Dictionary: return TroubleData.KINDS[d.kind]
 
@@ -186,7 +188,9 @@ static func hit(e: Enemy, dmg: float, el: String, form) -> void:
 	t.recent -= dv
 	t.last_el = el
 	# Karma weighs intent: harm done when your field notes already say what this element does is a choice.
-	if dv > 0 and Save.d.notes.has("%s:%s" % [k.id, el]):
+	# The first time it costs nothing, and a warning says it will from now on.
+	if dv > 0 and not knows(k, el): warn(k, el)
+	elif dv > 0:
 		t.knowing[el] = t.knowing.get(el, 0.0) + dv
 		# and darkness teaches from it
 		if Karma.dark() > 0:
@@ -225,6 +229,23 @@ static func answers(el: String, verb: String) -> Dictionary:
 	return kind_of(t.def).get("conjure", {}).get(verb, {}).get(el, {})
 
 
+## Whether you already know that this element (or "absorb:<el>") harms this kind of trouble: your field notes say
+## so, or you have been warned. Creating with an element and casting it share one warning.
+static func knows(k: Dictionary, wk: String) -> bool:
+	return Save.d.warned.has("%s:%s" % [k.id, wk]) or (not wk.contains(":") and Save.d.notes.has("%s:%s" % [k.id, wk]))
+
+
+## The first harm with an element: no karma, but a warning over the reaction line (under it is the bar), in the colour of lost karma,
+## that people will remember. Once per trouble kind and element; the field notes keep a cracked seal for it.
+static func warn(k: Dictionary, wk: String) -> void:
+	var id := "%s:%s" % [k.id, wk]
+	if Save.d.warned.has(id): return
+	Save.d.warned.append(id)
+	var t: Dictionary = Run.trouble
+	Run.txt(t.def.x, t.def.area[1] - 126, TroubleData.WARN.get(k.id, {}).get(wk, TroubleData.WARN_ANY), "#c07060", true, WARN_TIME)
+	Save.save()
+
+
 ## A conjuring reached the trouble (Conjure): what that element does here when created or absorbed, if anything.
 ## Returns whether anything answered. A conjuring weighs as much as many spells; a malign one always counts as harm
 ## done knowingly (conjuring is deliberate). What it did is kept apart from the spells' work, so the fit and the
@@ -246,7 +267,10 @@ static func conjure(el: String, verb: String) -> bool:
 	t.last_el = el
 	# some conjurings leave the scene in a state, as the spell would (the bog frozen hard, the slope bound by roots)
 	if cj.has("state"): t.state = cj.state
-	if dv > 0 and (cj.get("malign", false) or Save.d.notes.has("%s:%s" % [k.id, key])):
+	# (a malign one counts from the first time, double: it is sabotage, never a mistake)
+	var wk := el if verb == "create" else key
+	if dv > 0 and not cj.get("malign", false) and not Save.d.notes.has("%s:%s" % [k.id, key]) and not knows(k, wk): warn(k, wk)
+	elif dv > 0:
 		t.knowing[el] = t.knowing.get(el, 0.0) + dv * (2.0 if cj.get("malign", false) else 1.0)
 	var a: Array = t.def.area
 	Run.txt(t.def.x, a[1] - 96, T(cj.line), MagicData.ELEMENTS[el].c if dv < 0 else "#ff9a7a", true)

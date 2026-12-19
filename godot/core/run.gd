@@ -166,8 +166,8 @@ func ring(x: float, y: float, r: float, c, life := .35) -> void:
 	FX.append({"type": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "c": Color(c), "w": 4.0, "life": life, "t": life})
 func line(x: float, y: float, x2: float, y2: float, c, w := 3.0, life := .25) -> void:
 	FX.append({"type": "line", "x": x, "y": y, "x2": x2, "y2": y2, "r": 0.0, "c": Color(c), "w": w, "life": life, "t": life})
-func txt(x: float, y: float, s: String, c, big := false) -> void:
-	TX.append({"x": x, "y": y, "s": s, "c": Color(c), "t": 1.3 if big else .8, "big": big})
+func txt(x: float, y: float, s: String, c, big := false, secs := 0.0) -> void:
+	TX.append({"x": x, "y": y, "s": s, "c": Color(c), "t": secs if secs > 0 else 1.3 if big else .8, "big": big})
 
 
 ## Living creatures within r of (x, y) (touching counts).
