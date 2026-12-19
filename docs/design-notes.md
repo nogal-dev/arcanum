@@ -218,7 +218,7 @@ Today the only way to touch a trouble is to hit it with a spell. The owner wants
 
 ### Conjuring out in the world (owner, 19 December; agreed, not built)
 
-The full per-element tables are a proposal the owner is still reviewing (`test/propuesta-conjurar-mundo.md`, kept out of git). What is decided:
+The full per-element tables were approved by the owner on 20 December: `docs/conjurar-en-el-mundo.md` (in Spanish, as approved), with the plant stalk as a second free conjuring and dark caves as places where light matters, not sites. The art request to the Cartographer is `para-cartografo-conjurar-mundo.md`. What is decided:
 
 - **Sites that answer, not free building.** Conjuring works on places in the world that respond: rivers, lava, brambles closing a path, rockslides, chasms. A site answers as a whole (the whole river, not marked spots), wherever it makes sense (no bridge across a lake or a wide river mouth). The only free conjurings are the campfire and light (below).
 - **Every element reacts at every site,** as in the troubles, so the player experiments: solves well, solves partly, does nothing useful but shows something, or makes it worse. Absorbing works only where the element is present.
