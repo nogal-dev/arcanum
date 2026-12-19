@@ -19,7 +19,9 @@ func _ready() -> void:
 			s.offset = Vector2(-71, -72)
 			s.scale = Vector2.ONE * Player.SPR
 			s.position = Vector2(n.x, n.y)
-			s.z_index = -1  # under the names drawn here
+			# with the creatures (z 2), over the troubles' scenes (z 1, which hid Pell below his farmhouse), and drawn
+			# before this node, so under the names drawn here
+			s.show_behind_parent = true
 			add_child(s)
 			_people[n.id] = s
 
