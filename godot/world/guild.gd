@@ -322,6 +322,8 @@ static func _scene(zone: Zone, node_name: String, tex: String, corner: Vector2, 
 
 ## What a guild's people say (Quests.talk hands them here).
 static func talk(npc_id: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
+	var rt := Runes.talk(npc_id, n, close, reopen)  # a rune you can't read yet (v0.69)
+	if not rt.is_empty(): return rt
 	var id := of(npc_id)
 	var d = D(id)
 	var bye := [{"label": T("Farewell"), "fn": close}]

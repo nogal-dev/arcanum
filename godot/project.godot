@@ -1,4 +1,10 @@
-; Arcanum, the Godot version (see docs/godot-port.md). The browser version in ../src is the reference until parity.
+; Engine configuration file.
+; It's best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   [section] ; section goes between []
+;   param=value ; assign values to parameters
 
 config_version=5
 
@@ -6,7 +12,7 @@ config_version=5
 
 config/name="Arcanum"
 config/description="A wandering mage sets out to master every element and every form of magic."
-config/version="0.68.1"
+config/version="0.69"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.0431, 0.0392, 0.0863, 1)
@@ -35,7 +41,6 @@ common/drop_mouse_on_gui_input_disabled=true
 [internationalization]
 
 locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation")
-locale/fallback="en"
 
 [layer_names]
 
@@ -46,7 +51,6 @@ locale/fallback="en"
 
 [physics]
 
-common/physics_ticks_per_second=60
 2d/default_gravity=0.0
 
 [rendering]

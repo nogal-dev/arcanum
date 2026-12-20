@@ -290,7 +290,17 @@ Form imprints are the form version of infusion: a spell takes on part of a secon
 - **Full merge:** with both forms at their maximum base mastery, the imprint works at full strength, mirroring how infused self-combos need both elements at 20.
 - **Name:** called imprints rather than infusions, so players can tell the two systems apart.
 
-## Spell runes (idea, not designed yet)
+## Spell runes (designed 20 December, building in v0.69)
+
+Decided with the owner (20 December), on top of the idea below:
+
+- **On a spell, not a slot:** a rune is inscribed on one element and form (fire ball), on that spell's page in the grimoire, and goes with it to whatever slot it sits in.
+- **Each rune is unique:** found once, on one spell at a time, moved freely (as the character tree is respecced).
+- **Rune slots per spell, by the form's mastery:** one once you can inscribe, a second at the form's full base mastery (30), a third at its deep mastery (40). Provisional (owner): the game is bigger now, so there may be more slots, or some may open earlier; the numbers live in one table.
+- **Who teaches:** scholars of the guilds, not Old Maren (she is the village teacher of the basics). Artificer Brannoc of the Sunward Order teaches anyone who is not dark (karma above -20), member or not: the tower's hall is open to whoever comes in peace, and he comes down to it. Sorceress Ilsabet of the Circle of Ash teaches the Circle's members. Each guild will also have runes of its own, for members only (light and shadow), later.
+- **The first six runes**, for chests until the dungeons' secrets come: Inversion (the element's speed flipped), Seeking (what travels curves toward the nearest enemy), Distance (forms that start at you start where you aim), Resonance (the spell sounds again a second later at half strength, 50% longer cooldown; first called Echo, renamed because the nova has an Echo milestone), Trail (leaves its element's ground zone where it ends), Step (takes you to where it lands), and Gemini (two at once, each at 60%; asked by the owner, since nothing else cast two together; first called Twin, renamed because the lance has a Twin milestone). Later: Running, Gravity, Charge.
+
+
 
 Runes are added on top of a spell (an element and form combination) and change properties in ways no mastery could, because they work on every spell. They are meant to multiply the possibilities, not just add numbers.
 
@@ -379,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.68.1: outlaws with camps, guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground) (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.69: outlaws with camps, guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), and spell runes (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -469,6 +479,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.68.
 | v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
+| v0.69 | Godot: spell runes. Seven runes (Inversion, Seeking, Distance, Resonance, Trail, Step, Gemini), inscribed on a spell from its page in the grimoire, one slot per spell (more at form mastery 30 and 40); found in seven chests; read once Artificer Brannoc (anyone not dark) or Sorceress Ilsabet (the Circle) teaches you; Old Maren points the way. |
 | v0.68.1 | Godot: diagonals. The Cartographer's half squares count in the game: terrace corners stop you on their diagonal, and diagonal shores of water, chasms, lava and ice block, burn or slide along the line you see. |
 | v0.68 | Godot: heights inside one map. Gallows Crag and the Sunward Rise have terraces from the Cartographer (levels per square, cliffs and slopes, stairs). A cliff stops walking, not magic; at an edge you stop, and pushing on 0.4 s or dashing takes you down; falls hurt (two levels 15%, three 35%); higher ground gives 15% damage and 20% reach per level, to both sides; pushes throw creatures off edges, hurt and stunned; creatures go round by the ramps. |
 | v0.67.2 | Godot: the new-mage screen fits in Spanish: element cards with icon and name on one line, growing with their text; race cards a little taller. |

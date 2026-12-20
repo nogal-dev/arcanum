@@ -196,6 +196,7 @@ func open(npc: String) -> void:
 func close() -> void:
 	hide()
 	_npc = ""
+	Run.brannoc_down = false
 	if _quieted: Run.quiet = false
 	_quieted = false
 	Run.mode = "play"

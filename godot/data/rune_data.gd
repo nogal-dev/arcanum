@@ -1,0 +1,87 @@
+class_name RuneData
+## Spell runes (v0.69), decided with the owner on 20 December. A rune is inscribed on one spell (an element and a form,
+## fire ball), on that spell's page in the grimoire, and goes with it to any slot. Each rune is found once and sits on
+## one spell at a time; moving it is free. It changes how a spell behaves in a way no mastery could, on any spell whose
+## form it fits. Learned from the guilds' scholars: Artificer Brannoc of the Order teaches anyone not dark, Sorceress
+## Ilsabet the Circle's members. Numbers and texts all here.
+
+const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step", "gemini"]
+
+## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
+const RUNES := {
+	"inversion": {"name": "Inversion", "desc": "Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.",
+		"forms": ["ball", "lance", "chain", "wave", "trap", "channel", "beam"]},
+	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
+		"forms": ["ball", "chain", "trap", "orbit", "lance", "beam"]},
+	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
+		"forms": ["nova", "aura", "wave", "orbit"]},
+	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
+		"forms": ["ball", "lance", "nova", "chain", "trap", "wave"]},
+	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
+		"forms": ["ball", "lance", "chain", "nova", "wave", "trap"]},
+	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
+		"forms": ["ball", "lance", "chain", "trap"]},
+	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
+		"forms": ["ball", "lance", "wave", "chain", "trap", "orbit", "beam", "channel"]},
+}
+
+## Rune slots on a spell by its form's mastery: one once you can inscribe, then more. Provisional (owner, 20 December):
+## the game is bigger now, so there may be more, or some may open earlier.
+const SLOTS_AT := [0, 30, 40]
+
+## Inversion: each element's pace (how fast its magic travels, as the game feels it), turned around between the slowest
+## and the fastest: a spell's speed is multiplied by (slowest + fastest - pace) / pace.
+const PACE := {"lightning": 1.6, "wind": 1.45, "fire": 1.1, "steel": 1.0, "frost": 1.0, "steam": .95, "water": .9, "sand": .9, "plant": .85, "earth": .72}
+## Seeking: lances and beams bend toward an enemy within this angle of your aim; chains reach further.
+const SEEK_CONE := .44
+const SEEK_REACH := 1.5
+## Distance: how far away a form may start.
+const FAR := 380.0
+## Resonance: when, how strong, and how much longer the cooldown.
+const ECHO_T := 1.0
+const ECHO_K := .5
+const ECHO_CD := 1.5
+## Trail: what each element leaves on the ground (zones in Spells.ZONE_SIZE).
+const TRAIL := {"fire": "embers", "water": "whirl", "earth": "mud", "wind": "gust", "lightning": "static", "steel": "blades",
+	"plant": "seed", "frost": "ice", "steam": "steam", "sand": "dust"}
+## Step: its own cooldown.
+const STEP_CD := 3.0
+## Gemini: how strong each, and how far apart (radians for a V, units for traps and parallel rays).
+const TWIN_K := .6
+const TWIN_A := .21
+const TWIN_OFF := 55.0
+
+## The provisional chests (until the dungeons get their secrets): one rune each.
+const CHESTS := [
+	{"id": "forge", "zone": "forge3", "x": 1280, "y": 130, "rune": "trail"},
+	{"id": "archive", "zone": "archive3", "x": 1280, "y": 130, "rune": "resonance"},
+	{"id": "spire", "zone": "spire3", "x": 1280, "y": 130, "rune": "step"},
+	{"id": "deep", "zone": "deep3", "x": 1280, "y": 130, "rune": "inversion"},
+	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "rune": "seeking"},
+	{"id": "keep", "zone": "gallows", "x": 1500, "y": 1700, "rune": "gemini"},
+	{"id": "rock", "zone": "rise", "x": 600, "y": 1752, "rune": "distance"},
+]
+
+## Texts.
+const OPEN := "Press {key} to open"
+const FOUND := "A rune: {name}."
+const FOUND_UNREAD := "A stone with a rune on it. You can't read it yet: scholars of magic might."
+const LEARNED := "You can inscribe runes now. Open a spell in the grimoire to inscribe one."
+## Old Maren, when you carry a rune you can't read.
+const MAREN := "A rune? That's beyond an old village teacher. Take it to the Sunward Tower: their artificer, Brannoc, reads such things. Even for those who don't wear their colours."
+## The doorkeeper of the tower, and Brannoc coming down to the hall.
+const PORTER_ASK_SAID := "Welcome to the Sunward Tower. You look like someone carrying a question."
+const PORTER_ASK := "I found a rune I can't read"
+const BRANNOC_TEACH := "(The doorkeeper sends for him, and Brannoc comes down from his workshop, wiping his hands.) Let me see. Old, but sound. A rune is a shape that magic remembers: cut it into a spell and the spell keeps its shape. Here, like this... There. You can inscribe them now, on any spell in your grimoire. Bring me the next one you find."
+const BRANNOC_LEARN := "Learn to inscribe"
+const BRANNOC_DARK := "I don't teach the shapes of magic to those who use it as you do."
+## Sorceress Ilsabet, for the Circle.
+const ILSABET_TEACH := "A rune. They taught you nothing up there, did they? Give me your hand. Blood remembers shapes better than ink... There. Cut them into your spells as you like."
+const ILSABET_LEARN := "Learn to inscribe"
+## The grimoire.
+const H_RUNES := "Runes"
+const NO_SLOT := "Runes fill slots on a spell; this one has {n}. More open with {form} mastery {at}."
+const PICK := "Inscribe a rune"
+const NONE_FIT := "None of your runes fits this form."
+const NOT_YET := "You carry {n} runes you can't read yet."
+const ON_OTHER := "on {spell}"

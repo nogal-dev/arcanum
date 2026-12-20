@@ -55,6 +55,8 @@ var haz_t := 0.0
 var tide := {"phase": 0.0, "high": false}
 var gust := {"t": 3.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
 ## The villager you are close enough to talk to ("" for none).
+## Brannoc came down to the tower's hall to read your rune (v0.69), for this talk.
+var brannoc_down := false
 var talk_to := ""
 ## Where each villager of this zone is now and whether they have gone indoors or fled (world/marks.gd, v0.63.1).
 var people := {}

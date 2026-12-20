@@ -12,9 +12,13 @@ const ZERO := {"dmg": 0.0, "area": 0.0, "cdr": 0.0, "range": 0.0, "speed": 0.0, 
 const STEP := 1.0 / 60
 const PLAYER_HIT_R := 4.0
 ## Zones left on the ground by element signatures: radius and seconds.
-const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [58, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2]}
+const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [58, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2],
+	# left by the Trail rune (v0.69)
+	"embers": [70, 3], "mud": [80, 3.5], "static": [75, 3], "blades": [65, 3]}
 
 static var ball_count := 0
+## The Step rune's own cooldown (v0.69).
+static var step_cd := 0.0
 static var web_id := 1
 
 
@@ -41,7 +45,7 @@ static func proj(o: Dictionary) -> Dictionary:
 ## Cooldown in seconds for a slot's spell, after cooldown recovery.
 static func cooldown_of(el: String, form: String) -> float:
 	var m := Rules.mods_for(el, form)
-	var cd: float = MagicData.FORM_BASE[form].cd / (1 + m.cdr)
+	var cd: float = MagicData.FORM_BASE[form].cd / (1 + m.cdr) * (RuneData.ECHO_CD if Runes.has(el, form, "resonance") else 1.0)
 	if form == "ball" and M("ball", "Rapid"): cd *= .75
 	if form == "shield" and M("shield", "Quick"): cd *= .7
 	return cd
@@ -53,6 +57,9 @@ static func _mods_of_slot(i: int, el: String, form: String) -> Dictionary:
 	if infusion:
 		mods.inf = infusion.inf
 		mods.carry = infusion.carry
+	# the runes inscribed on this spell (v0.69); Inversion turns the element's pace around
+	mods.runes = Runes.on(el, form)
+	if mods.runes.has("inversion"): mods.speed = (1 + mods.speed) * Runes.pace(el) - 1
 	return mods
 
 
@@ -116,6 +123,23 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		mods.dmg += .3
 		Run.retort = false
 	var base: float = fb.dmg
+	var rn: Array = mods.runes
+	# Seeking: a lance bends toward an enemy near your aim (v0.69)
+	if rn.has("seeking") and form == "lance":
+		var a := _seek_aim(P.position, atan2(ty - P.y, tx - P.x), 300 * (1 + mods.range))
+		tx = P.x + cos(a) * 100
+		ty = P.y + sin(a) * 100
+	# Distance: a nova or a wave starts where you aim
+	if rn.has("distance") and form in ["nova", "wave"]: mods.at = far_point(Vector2(tx, ty), mods)
+	var cast := func(b: float):
+		if rn.has("gemini") and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
+		else: _form(form, el, b, mods, tx, ty)
+	cast.call(base)
+	# Resonance: it sounds again a second later, where you aimed, at half strength
+	if rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+
+
+static func _form(form: String, el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
 	match form:
 		"shield": _shield(el, base, mods, tx, ty)
 		"ball": _ball(el, base, mods, tx, ty)
@@ -124,6 +148,82 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		"chain": _chain(el, base, mods, tx, ty)
 		"trap": _trap(el, base, mods, tx, ty)
 		"wave": _wave(el, base, mods, tx, ty)
+
+
+# ---------- runes (v0.69) ----------
+## Gemini: two at once. A V for what flies, two first targets for a chain, two traps side by side.
+static func _twin(form: String, el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
+	var P := Run.P
+	var v := Vector2(tx - P.x, ty - P.y)
+	match form:
+		"chain":
+			var e1 := Run.nearest_enemy(tx, ty, 160)
+			var e2 := Run.nearest_enemy(tx, ty, 320, [e1] if e1 else [])
+			_form(form, el, base, mods, tx, ty)
+			if e2: _form(form, el, base, mods, e2.x, e2.y)
+		"trap":
+			var n := Vector2(-v.y, v.x).normalized() * RuneData.TWIN_OFF
+			_form(form, el, base, mods, tx + n.x, ty + n.y)
+			_form(form, el, base, mods, tx - n.x, ty - n.y)
+		_:
+			for s: float in [-1.0, 1.0]:
+				var w := v.rotated(s * RuneData.TWIN_A)
+				_form(form, el, base, mods, P.x + w.x, P.y + w.y)
+
+
+## Seeking: the angle toward the enemy nearest your aim within the cone, or your aim if none.
+static func _seek_aim(from: Vector2, a: float, reach: float) -> float:
+	var best := a
+	var bd := RuneData.SEEK_CONE
+	for e in Run.E:
+		if e.hp <= 0 or e.trouble != "" or from.distance_to(e.position) > reach: continue
+		var d := absf(wrapf(atan2(e.y - from.y, e.x - from.x) - a, -PI, PI))
+		if d < bd:
+			bd = d
+			best = atan2(e.y - from.y, e.x - from.x)
+	return best
+
+
+## Distance: the point a form starts at, toward your aim and no further than RuneData.FAR.
+static func far_point(aim: Vector2, mods: Dictionary) -> Vector2:
+	var P := Run.P
+	var v := aim - P.position
+	var mx: float = RuneData.FAR * (1 + mods.get("range", 0.0))
+	return P.position + (v.limit_length(mx) if v.length() > 0 else Vector2.ZERO)
+
+
+## Trail: the spell's element left on the ground where it ended.
+static func trail(el: String, mods, x: float, y: float) -> void:
+	if mods == null or not mods.get("runes", []).has("trail"): return
+	var kind: String = RuneData.TRAIL.get(el, "puff")
+	var dmg: float = MagicData.FORM_BASE.ball.dmg * (1 + mods.get("dmg", 0.0))
+	if kind == "gust":
+		Run.SU.append({"kind": "tornado", "x": x, "y": y, "t": 2.5, "el": el, "dmg": dmg * .25, "cd": 0.0})
+		return
+	var sz: Array = ZONE_SIZE[kind]
+	Run.ZN.append({"kind": kind, "x": x, "y": y, "r": sz[0] * (1 + mods.get("area", 0.0)), "t": 0.0, "life": float(sz[1]), "cd": 0.0, "el": el, "dmg": dmg, "mods": mods, "got": []})
+
+
+## Step: you go where the spell landed, if you can stand there (once every RuneData.STEP_CD seconds).
+static func step_to(mods, at: Vector2) -> void:
+	if mods == null or not mods.get("runes", []).has("step") or step_cd > 0: return
+	var P := Run.P
+	var z := Run.zone
+	# where it landed, or the nearest free ground back toward you (a ball stopped by a rock leaves you beside it)
+	var back := (P.position - at).normalized() * 8
+	var ok := false
+	for i in 12:
+		if at.x >= P.r and at.y >= P.r and at.x <= z.size.x - P.r and at.y <= z.size.y - P.r and not z.bad_step(at, P.r):
+			ok = true
+			break
+		at += back
+	if not ok: return
+	step_cd = RuneData.STEP_CD
+	Run.ring(P.x, P.y, 26, "#e8e4ff", .3)
+	P.position = at
+	P.kx = 0
+	P.ky = 0
+	Run.ring(at.x, at.y, 30, "#e8e4ff", .35)
 
 
 # ---------- zones left on the ground by element signatures ----------
@@ -193,6 +293,28 @@ static func update_zones(dt: float) -> void:
 			"puff":
 				if tick:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .12, z.el, z.mods, {"no_proc": true})
+			# left by the Trail rune (v0.69)
+			"embers":
+				if tick:
+					for e in inside: Combat.hit_enemy(e, z.dmg * .12, z.el, z.mods, {"no_proc": true})
+			"mud":
+				# sticky ground: whoever stands in it is held back
+				for e in inside:
+					if e.trouble == "": e.held = maxf(e.held, .2 * Combat.control(e, "root", dt))
+				if tick:
+					for e in inside: Combat.hit_enemy(e, z.dmg * .04, z.el, z.mods, {"no_proc": true, "no_status": true})
+			"static":
+				# a spark jumps to someone inside now and then
+				if tick and not inside.is_empty():
+					var e: Enemy = inside[int(Run.rand() * inside.size()) % inside.size()]
+					Run.line(z.x, z.y, e.x, e.y, C(z.el), 2, .15)
+					Combat.hit_enemy(e, z.dmg * .25, z.el, z.mods, {"no_proc": true})
+			"blades":
+				# blades in the ground: each creature that steps in is cut once
+				for e in inside:
+					if not z.got.has(e):
+						z.got.append(e)
+						Combat.hit_enemy(e, z.dmg * .35, z.el, z.mods, {"no_proc": true})
 	Run.ZN = Run.ZN.filter(func(z): return z.t < z.life)
 
 
@@ -231,7 +353,7 @@ static func _ball(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 			"pierce": int(sig.get("pierce", 0)) + (1 if M("ball", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
 			"spct": sig.splashPct, "knock": sig.get("knock", 0.0), "stun": sig.get("stun", 0.0), "chain": sig.get("chain", 0.0), "zone": sig.get("zone"), "big": meteor,
 			"cone": sig.get("cone", 0.0), "chill": sig.get("chill", 0.0),
-			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic"),
+			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic") or mods.get("runes", []).has("seeking"),
 			"scatter": .22 if M("ball", "Scatter") else -1.0, "splitImpact": M("ball", "Split"), "sr": (2 if meteor else 1) * sig.splash * (1 + mods.area),
 		}))
 
@@ -314,6 +436,8 @@ static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw
 				Run.line(x2, y2, n.x, n.y, C("lightning"), 3, .25)
 				Combat.hit_enemy(n, base * k * sd * .6, el, mods, {"no_proc": true, "form": "lance"})
 				done.append(n)
+		trail(el, mods, x2, y2)
+		step_to(mods, Vector2(x2, y2))
 		# lines left on the ground
 		var lz = "flame" if el == "fire" else ("vines" if el == "plant" else ("steamwall" if el == "steam" else null))
 		if lz: Run.ZN.append({"kind": lz, "x": x, "y": y, "x2": x2, "y2": y2, "w": hw + 6, "r": L, "t": 0.0, "life": 3.0 if lz == "vines" else 2.0, "cd": .2, "el": el, "dmg": base * k * sd, "mods": mods, "got": []})
@@ -372,11 +496,12 @@ static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
 
 static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
 	var P := Run.P
-	var cur := Run.nearest_enemy(tx, ty, 160)
+	var seek: bool = mods.get("runes", []).has("seeking")
+	var cur := Run.nearest_enemy(tx, ty, 240 if seek else 160)
 	if cur == null: cur = Run.nearest_enemy(P.x, P.y, 320)
 	if cur == null: return
 	var jumps := 3 + (1 if M("chain", "Arc") else 0) + (2 if M("chain", "Storm chain") else 0)
-	var reach: float = 160 * (1 + mods.range) * (1.4 if M("chain", "Long arc") else 1.0)
+	var reach: float = 160 * (1 + mods.range) * (1.4 if M("chain", "Long arc") else 1.0) * (RuneData.SEEK_REACH if seek else 1.0)
 	var stp := 1.15 if M("chain", "Overcharge") else .85
 	var first := cur
 	var id := web_id
@@ -404,6 +529,10 @@ static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 		if M("chain", "Return") and prev != first and first.hp > 0:
 			Run.line(prev.x, prev.y, first.x, first.y, C(el), 3)
 			Combat.hit_enemy(first, base * s.k, el, mods, {"form": "chain", "no_proc": true})
+		var last: Enemy = s.prev
+		if is_instance_valid(last):
+			trail(el, mods, last.x, last.y)
+			step_to(mods, last.position + (Run.P.position - last.position).limit_length(last.r + Run.P.r + 6))
 		s.clear()
 	s.jump = func():
 		if s.j >= jumps: return back.call()
@@ -430,6 +559,13 @@ static func _trap(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 	var max_d: float = 380 * (1 + mods.range)
 	var x := P.x + dx / d * minf(d, max_d)
 	var y := P.y + dy / d * minf(d, max_d)
+	# Seeking: it lands by the enemy nearest where you aimed (v0.69)
+	if mods.get("runes", []).has("seeking"):
+		var e := Run.nearest_enemy(x, y, 200)
+		if e:
+			x = e.x
+			y = e.y
+	step_to(mods, Vector2(x, y))
 	var trap: bool = M("trap", "Lie in wait") or M("trap", "Minefield")
 	# Pair: two traps. Triad: three at 60%. Both: three at full damage.
 	var n := 3 if M("trap", "Triad") else (2 if M("trap", "Pair") else 1)
@@ -473,9 +609,10 @@ static func _wave(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 	var wm := mods.duplicate()
 	wm.speed = mods.speed + (.4 if M("wave", "Swift wave") else 0.0)
 	wm.statusDur = mods.statusDur + (1 if M("wave", "Erode") else 0)
+	var o: Vector2 = mods.get("at", P.position)  # where you aimed, with the Distance rune (v0.69)
 	var send := func():
 		for da in ([-.5, 0.0, .5] if fan else [0.0]):
-			Run.WV.append(wave({"x": P.x, "y": P.y, "dx": cos(a + da), "dy": sin(a + da), "max": 300 * (1 + mods.range),
+			Run.WV.append(wave({"x": o.x, "y": o.y, "dx": cos(a + da), "dy": sin(a + da), "max": 300 * (1 + mods.range),
 				"w": 45 * (1 + mods.area) * (1.3 if M("wave", "Broad") else 1.0), "el": el, "dmg": base * k, "mods": wm,
 				"grow": M("wave", "Tsunami"), "push": M("wave", "Momentum"), "crash": M("wave", "Crash")}))
 	send.call()
@@ -510,6 +647,8 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		ch.held = 0.0
 		ch.t = 0.0
 		ch.reach = 0.0
+		# Distance: an aura or an orbit stays where you aimed when you started it (v0.69)
+		ch.at = far_point(Vector2(tx, ty), mods) if mods.runes.has("distance") and form in ["aura", "orbit"] else null
 	ch.held += dt
 	ch.t -= dt
 	if Run.fight > 0 and not Run.zone.def.get("safe", false):
@@ -518,6 +657,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	var base: float = MagicData.FORM_BASE[form].dmg
 	var c := C(el)
 	var a := atan2(ty - P.y, tx - P.x)
+	if form == "beam" and mods.runes.has("seeking"): a = _seek_aim(P.position, a, 420 * (1 + mods.range))
 	var ca := cos(a)
 	var sa := sin(a)
 	match form:
@@ -543,6 +683,13 @@ static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, 
 	if t and ch.t <= 0:
 		ch.t = .15 / (1 + mods.cdr)
 		var k := (1 + (minf(.5, ch.held * .1) if M("channel", "Intensify") else 0.0)) * (1.2 if M("channel", "Focus point") else 1.0)
+		# Gemini: a second stream to the next enemy, each at 60% (v0.69)
+		if mods.runes.has("gemini"):
+			k *= RuneData.TWIN_K
+			var o2 := Run.nearest_enemy(P.x, P.y, range, [t])
+			if o2:
+				Run.line(P.x, P.y, o2.x, o2.y, c, 3 + Run.rand() * 2, .1)
+				Combat.hit_enemy(o2, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3})
 		Combat.hit_enemy(t, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3})
 		if pen: Combat.hit_enemy(hits[1], base * k * .7, el, mods, {"form": "channel", "no_proc": true})
 		if M("channel", "Siphon"): P.mana = minf(P.max_mana, P.mana + P.max_mana * .02)
@@ -568,6 +715,12 @@ static func _beam(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 	# Twin rays: two parallel rays (60%, or full when merged with Prism); Prism splits each ray at its end.
 	var offs := [-14, 14] if M("beam", "Twin rays") else [0]
 	var ray_k := .6 if M("beam", "Twin rays") and not Rules.merged("beam", 14) else 1.0
+	# Gemini: every ray doubled, side by side, each at 60% (v0.69)
+	if mods.runes.has("gemini"):
+		var two := []
+		for o in offs: two.append_array([o - 12, o + 12])
+		offs = two
+		ray_k *= RuneData.TWIN_K
 	var ends := []
 	for o: int in offs:
 		var sx := P.x - sa * o
@@ -607,17 +760,26 @@ static func _orbit(ch: Dictionary, el: String, base: float, mods: Dictionary, c:
 	var n := 3 + (1 if M("orbit", "Satellite") else 0)
 	var R := 62 * (1.3 if M("orbit", "Wide orbit") else 1.0)
 	var big := 2.0 if M("orbit", "Planetary") else 1.0
+	# runes (v0.69): Gemini doubles the orbs at 60%; Distance keeps them where you aimed; Seeking reaches out to an enemy
+	var rk := 1.0
+	if mods.runes.has("gemini"):
+		n *= 2
+		rk = RuneData.TWIN_K
+	var cen: Vector2 = ch.at if ch.get("at") != null else P.position
+	if mods.runes.has("seeking"):
+		var e := Run.nearest_enemy(cen.x, cen.y, R * 2.2)
+		if e: R = clampf(cen.distance_to(e.position), R, R * 2)
 	ch.ang += dt * 3 * (1.4 if M("orbit", "Swift orbit") else 1.0) * (1 + mods.speed)
 	Run.orbs = []
 	var rings := [[R, 1]]
 	if M("orbit", "Twin rings"): rings.append([R * .55, -1])
 	if M("orbit", "Gravity"):
-		for e in Run.enemies_near(P.x, P.y, R + 80): Combat.shove(e, (P.x - e.x) * 20 * dt, (P.y - e.y) * 20 * dt, dt)
+		for e in Run.enemies_near(cen.x, cen.y, R + 80): Combat.shove(e, (cen.x - e.x) * 20 * dt, (cen.y - e.y) * 20 * dt, dt)
 	for rg in rings:
 		for k in n:
 			var oa: float = rg[1] * ch.ang + k * TAU / n
-			var ox: float = P.x + cos(oa) * rg[0]
-			var oy: float = P.y + sin(oa) * rg[0]
+			var ox: float = cen.x + cos(oa) * rg[0]
+			var oy: float = cen.y + sin(oa) * rg[0]
 			var r: float = 8 * big * (1 + mods.area * .5)
 			if M("orbit", "Shield"):
 				for q in Run.PR:
@@ -631,13 +793,14 @@ static func _orbit(ch: Dictionary, el: String, base: float, mods: Dictionary, c:
 				var last: float = Run.orbit_hit.get(e, -9.0)
 				if Run.time - last < .4: continue
 				Run.orbit_hit[e] = Run.time
-				Combat.hit_enemy(e, base * big * (1.3 if M("orbit", "Heavy orbit") else 1.0), el, mods, {"form": "orbit"})
+				Combat.hit_enemy(e, base * big * rk * (1.3 if M("orbit", "Heavy orbit") else 1.0), el, mods, {"form": "orbit"})
 
 
 static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color) -> void:
 	var P := Run.P
 	var R: float = 100 * (1 + mods.area) * (1.25 if M("aura", "Wider aura") else 1.0)
-	Run.aura = {"r": R, "el": el}
+	var cen: Vector2 = ch.at if ch.get("at") != null else P.position  # planted where you aimed, with Distance (v0.69)
+	Run.aura = {"r": R, "el": el, "at": ch.get("at")}
 	if ch.t <= 0:
 		ch.t = .5 * (.7 if M("aura", "Fast pulse") else 1.0) / (1 + mods.cdr)
 		# Repel pushes out, Gravity well pulls in; with both, pulses alternate.
@@ -646,9 +809,9 @@ static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 		var out: bool = M("aura", "Repel") and (not M("aura", "Gravity well") or pulse_n % 2 == 0)
 		var pull: bool = M("aura", "Gravity well") and not out
 		# each pulse spreads out from you, faster with spell speed
-		spread(P.x, P.y, R, MagicData.TRAVEL.aura * (1 + mods.speed), c, .3, func(e: Enemy):
+		spread(cen.x, cen.y, R, MagicData.TRAVEL.aura * (1 + mods.speed), c, .3, func(e: Enemy):
 			Combat.hit_enemy(e, base * (1.25 if M("aura", "Potent") else 1.0), el, mods, {"form": "aura", "no_proc": Run.rand() > .3})
-			var v := Vector2(e.x - Run.P.x, e.y - Run.P.y)
+			var v := Vector2(e.x - cen.x, e.y - cen.y)
 			var d := v.length() if v.length() > 0 else 1.0
 			if out: Combat.shove(e, v.x / d * 180, v.y / d * 180)
 			if pull: Combat.shove(e, -v.x / d * 160, -v.y / d * 160)
@@ -686,11 +849,14 @@ static func release(i: int) -> void:
 static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.0) -> void:
 	var P := Run.P
 	var R: float = 110 * size * (1 + mods.area) * (1.25 if M("nova", "Wide") else 1.0) * (1.4 if M("nova", "Ripple") else 1.0)
-	var cx := P.x
-	var cy := P.y
+	# from you, or where you aimed with the Distance rune (v0.69)
+	var o: Vector2 = mods.get("at", P.position)
+	var cx := o.x
+	var cy := o.y
 	if M("nova", "Implode"):
-		for e in Run.enemies_near(P.x, P.y, R * 1.4): Combat.shove(e, (P.x - e.x) * 3, (P.y - e.y) * 3)
-	if size > 1: Run.ring(P.x, P.y, R * .7, Color.WHITE, .5)
+		for e in Run.enemies_near(cx, cy, R * 1.4): Combat.shove(e, (cx - e.x) * 3, (cy - e.y) * 3)
+	if size > 1: Run.ring(cx, cy, R * .7, Color.WHITE, .5)
+	if k >= .5: trail(el, mods, cx, cy)
 	var dense := 1.25 if M("nova", "Dense") else 1.0
 	# the ring spreads out from you, faster with spell speed, hitting each creature as it reaches them
 	spread(cx, cy, R, MagicData.TRAVEL.nova * (1 + mods.speed), C(el), .45, func(e: Enemy):
@@ -745,6 +911,7 @@ static func update_shield(dt: float) -> void:
 
 static func update_spells(dt: float) -> void:
 	var P := Run.P
+	step_cd = maxf(0, step_cd - dt)
 	update_shield(dt)
 	# Pulse: a weak nova on its own every 3 seconds, using the element of your nova slot.
 	if M("nova", "Pulse"):
@@ -885,6 +1052,11 @@ static func update_spells(dt: float) -> void:
 		p.life = 0.0
 	# A ball that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).
 	for p in Run.PR:
+		# the Trail and Step runes act where a ball ends (v0.69)
+		if p.team == "player" and p.life <= 0 and p.form == "ball" and not p.child and not p.get("ended", false):
+			p.ended = true
+			trail(p.el, p.mods, p.x, p.y)
+			step_to(p.mods, Vector2(p.x, p.y) - Vector2(p.vx, p.vy).normalized() * (Run.P.r + 4))
 		if p.team == "player" and p.life <= 0 and p.zone and not p.zoned and not p.child:
 			p.zoned = true
 			spawn_zone(p, p.x, p.y)
@@ -940,6 +1112,7 @@ static func update_spells(dt: float) -> void:
 				Combat.hit_player(w.dmg, w.el, "wave", w)
 		if w.dist >= w.max:
 			if w.team == "enemy" and w.hit.is_empty() and w.near < 40: Combat.dodged(w.el, "wave")
+			if w.team == "player" and not w.back: trail(w.el, w.mods, w.x, w.y)
 			if w.crash and w.team == "player":
 				Run.ring(w.x, w.y, 60, c)
 				for e in Run.enemies_near(w.x, w.y, 60): Combat.hit_enemy(e, w.dmg * .5, w.el, wm, {"form": "wave", "no_proc": true})
@@ -974,6 +1147,7 @@ static func erupt(r: Dictionary) -> void:
 	var mods: Dictionary = r.mods if r.mods != null else ZERO
 	if r.team == "player":
 		for e in Run.enemies_near(r.x, r.y, r.r): Combat.hit_enemy(e, r.dmg, r.el, mods, {"form": "trap"})
+		if r.dmg > 0: trail(r.el, r.mods, r.x, r.y)
 		if M("trap", "Afterburst") and r.dmg > 0:
 			var rr: Dictionary = r.duplicate()
 			rr.dmg = r.dmg * .5

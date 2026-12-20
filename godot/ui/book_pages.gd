@@ -287,6 +287,9 @@ static func _slot_page(i: int) -> Control:
 	if s.el:
 		v.add_child(h3(T("Infusion")))
 		v.add_child(_infusion(i))
+	if s.el and s.form and (Runes.can() or not Runes.unread().is_empty()):
+		v.add_child(h3(T(RuneData.H_RUNES)))
+		v.add_child(_runes(s.el, s.form))
 	if s.el and s.form:
 		var m := Rules.mods_for(s.el, s.form)
 		var held := MagicData.HELD.has(s.form)
@@ -428,6 +431,53 @@ static func _infusion(i: int) -> Control:
 		var cmb = Magic.combo_for(s.el, inf)
 		if Rules.self_combo(s.el, inf) and cmb:
 			v.add_child(Kit.label(T("Both at 20: this spell sets off {combo} on its own.").format({"combo": T(cmb.name)}), 14, Look.GOLD, null, true))
+	return v
+
+
+## The runes on a spell (v0.69): the ones inscribed (click to take one off), then the ones you can inscribe in a free
+## slot (one on another spell moves here).
+static func _runes(el: String, form: String) -> Control:
+	var v := col(6)
+	if not Runes.can():
+		v.add_child(hint(T(RuneData.NOT_YET).format({"n": Runes.unread().size()})))
+		return v
+	var n := Runes.slots(form)
+	var on := Runes.on(el, form)
+	var nxt := Runes.next_at(form)
+	if nxt > 0: v.add_child(hint(T(RuneData.NO_SLOT).format({"n": n, "form": T(Magic.def(form).name), "at": nxt})))
+	var c := Look.GOLD
+	if not on.is_empty():
+		var row := HFlowContainer.new()
+		row.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+		row.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+		for id in on:
+			row.add_child(_chip(T(RuneData.RUNES[id].name), true, c, func():
+				Runes.remove(el, form, id)
+				save_and_refresh(), false, T(RuneData.RUNES[id].desc)))
+		v.add_child(row)
+		for id in on: v.add_child(rich("[b]%s:[/b] %s" % [T(RuneData.RUNES[id].name), T(RuneData.RUNES[id].desc)], 14))
+	if on.size() >= n: return v
+	var can_put := Runes.have().filter(func(id): return not on.has(id))
+	var fit := can_put.filter(func(id): return Runes.fits(id, form))
+	if fit.is_empty():
+		v.add_child(hint(T(RuneData.NONE_FIT)))
+		return v
+	v.add_child(meta(T(RuneData.PICK)))
+	var row2 := HFlowContainer.new()
+	row2.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+	row2.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+	for id in RuneData.ORDER:
+		if not fit.has(id): continue
+		var w := Runes.where(id)
+		var tip: String = T(RuneData.RUNES[id].desc)
+		var label: String = T(RuneData.RUNES[id].name)
+		if w != "":
+			var p := w.split(":")
+			label += " · " + T(RuneData.ON_OTHER).format({"spell": Magic.spell_name(p[0], p[1])})
+		row2.add_child(_chip(label, false, c, func():
+			Runes.inscribe(el, form, id)
+			save_and_refresh(), false, tip))
+	v.add_child(row2)
 	return v
 
 

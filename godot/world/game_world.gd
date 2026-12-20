@@ -81,6 +81,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Creatures.populate(self, id)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
+	Chests.lay(zone)
 	player.position = at
 	player.kx = 0
 	player.ky = 0
@@ -173,6 +174,9 @@ func _physics_process(dt: float) -> void:
 	for n in zone.def.get("npcs", []):
 		if not ZoneMarks.gone(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
+	if Run.talk_to == "":
+		var ch := Chests.near(zone, player.position)
+		if ch != "": Run.talk_to = "chest:" + ch
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

@@ -112,6 +112,32 @@ func _ground() -> void:
 					var a := i * 1.05 + t_now * 1.2
 					var rr: float = z.r * (.2 + .4 * hh(i + 3))
 					draw_circle(at + Vector2(cos(a), sin(a)) * rr, z.r * (.35 + .25 * z.t / z.life), Color(220 / 255.0, 198 / 255.0, 140 / 255.0, .32 * fade))
+			# left by the Trail rune (v0.69)
+			"embers":
+				draw_circle(at, z.r, Color(1, 110 / 255.0, 40 / 255.0, .16 * fade))
+				for i in 10:
+					var a := hh(i + 11) * TAU
+					var rr: float = z.r * .85 * hh(i + 4)
+					var fl := .6 + .4 * sin(t_now * 7 + i * 2.3)
+					draw_circle(at + Vector2(cos(a), sin(a)) * rr, (5 + 4 * hh(i)) * fl, Color(1, 170 / 255.0, 60 / 255.0, .7 * fade))
+			"mud":
+				draw_circle(at, z.r, Color(92 / 255.0, 66 / 255.0, 40 / 255.0, .5 * fade))
+				for i in 5:
+					var a := hh(i + 21) * TAU
+					draw_circle(at + Vector2(cos(a), sin(a)) * z.r * .55 * hh(i + 2), z.r * .18, Color(120 / 255.0, 90 / 255.0, 56 / 255.0, .6 * fade))
+			"static":
+				_ring_line(at, z.r, Color(c, .35 * fade), 1.5)
+				for i in 4:
+					var a := hh(i + floorf(t_now * 8)) * TAU
+					var p1: Vector2 = at + Vector2(cos(a), sin(a)) * z.r * hh(i + 3)
+					var p2: Vector2 = p1 + Vector2(cos(a + 1.7), sin(a + 1.7)) * 16
+					draw_line(p1, p2, Color(c, fade), 2, true)
+			"blades":
+				for i in 9:
+					var a := hh(i + 31) * TAU
+					var p: Vector2 = at + Vector2(cos(a), sin(a)) * z.r * .85 * hh(i + 6)
+					var d := Vector2(cos(a * 3), sin(a * 3)) * 7
+					draw_colored_polygon(PackedVector2Array([p - d, p + Vector2(-d.y, d.x) * .4, p + d * 1.4]), Color(c.lightened(.2), .85 * fade))
 			"puff", "steam":
 				for i in 8:
 					var ph := fmod(t_now * .5 + i / 8.0, 1.0)
@@ -160,8 +186,9 @@ func _air() -> void:
 	if P == null: return
 	if Run.aura.r > 0:
 		var c := C(Run.aura.el)
-		draw_circle(P.position, Run.aura.r, Color(c, .12 + .05 * sin(Run.time * 8)))
-		_ring_line(P.position, Run.aura.r, Color(c, .6), 2)
+		var ac: Vector2 = Run.aura.at if Run.aura.get("at") != null else P.position
+		draw_circle(ac, Run.aura.r, Color(c, .12 + .05 * sin(Run.time * 8)))
+		_ring_line(ac, Run.aura.r, Color(c, .6), 2)
 	for o in Run.orbs:
 		var c := C(o.el)
 		draw_circle(Vector2(o.x, o.y), o.r + 5, Color(c, .3))

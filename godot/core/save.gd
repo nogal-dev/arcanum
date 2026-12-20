@@ -34,6 +34,7 @@ func fresh() -> Dictionary:
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
 		"troubles": {}, "notes": [], "warned": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
 		"karma": 0.0, "word": [], "blessings": [], "bless_offer": {},
+		"runes": {"can": false, "have": [], "unread": [], "on": {}, "chests": []},
 	}
 
 

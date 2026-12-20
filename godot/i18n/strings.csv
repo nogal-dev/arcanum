@@ -2252,3 +2252,34 @@ Arcane Blade,Arcane Blade,Hoja Arcana
 Dark apprentice,Dark apprentice,Aprendiz oscuro
 A man,A man,Un mago
 A woman,A woman,Una maga
+Inversion,Inversion,Inversión
+"Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.","Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.","Da la vuelta al ritmo del elemento: los elementos más rápidos se vuelven los más lentos, y los más lentos, los más rápidos."
+Seeking,Seeking,Búsqueda
+What it sends out turns toward the nearest enemy.,What it sends out turns toward the nearest enemy.,Lo que lanza se tuerce hacia el enemigo más cercano.
+Distance,Distance,Lejanía
+Forms that start at you start where you aim instead.,Forms that start at you start where you aim instead.,Las formas que nacen de ti nacen donde apuntas.
+Resonance,Resonance,Resonancia
+"The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.","The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.","El hechizo vuelve a sonar un segundo después, donde apuntaste, a media fuerza. Tarda un 50% más en recargar."
+Trail,Trail,Estela
+"Where the spell ends, it leaves its element on the ground for a while.","Where the spell ends, it leaves its element on the ground for a while.","Donde acaba el hechizo, deja su elemento en el suelo un rato."
+Step,Step,Paso
+"Takes you to where the spell lands, if you can stand there. Once every 3 seconds.","Takes you to where the spell lands, if you can stand there. Once every 3 seconds.","Te lleva adonde cae el hechizo, si puedes estar ahí. Una vez cada 3 segundos."
+Gemini,Gemini,Géminis
+"Casts two at once, each at 60%.","Casts two at once, each at 60%.","Lanza dos a la vez, cada uno al 60%."
+Press {key} to open,Press {key} to open,Pulsa {key} para abrir
+A rune: {name}.,A rune: {name}.,Una runa: {name}.
+A stone with a rune on it. You can't read it yet: scholars of magic might.,A stone with a rune on it. You can't read it yet: scholars of magic might.,Una piedra con una runa. Aún no sabes leerla: quizá algún estudioso de la magia sí.
+You can inscribe runes now. Open a spell in the grimoire to inscribe one.,You can inscribe runes now. Open a spell in the grimoire to inscribe one.,Ya sabes inscribir runas. Abre un hechizo en el grimorio para inscribir una.
+"A rune? That's beyond an old village teacher. Take it to the Sunward Tower: their artificer, Brannoc, reads such things. Even for those who don't wear their colours.","A rune? That's beyond an old village teacher. Take it to the Sunward Tower: their artificer, Brannoc, reads such things. Even for those who don't wear their colours.","¿Una runa? Eso le queda grande a una vieja maestra de pueblo. Llévala a la Torre Solana: su artífice, Brannoc, lee esas cosas. Incluso para quien no viste sus colores."
+Welcome to the Sunward Tower. You look like someone carrying a question.,Welcome to the Sunward Tower. You look like someone carrying a question.,[Bienvenido|Bienvenida] a la Torre Solana. Traes cara de venir con una pregunta.
+I found a rune I can't read,I found a rune I can't read,He encontrado una runa que no sé leer
+"(The doorkeeper sends for him, and Brannoc comes down from his workshop, wiping his hands.) Let me see. Old, but sound. A rune is a shape that magic remembers: cut it into a spell and the spell keeps its shape. Here, like this... There. You can inscribe them now, on any spell in your grimoire. Bring me the next one you find.","(The doorkeeper sends for him, and Brannoc comes down from his workshop, wiping his hands.) Let me see. Old, but sound. A rune is a shape that magic remembers: cut it into a spell and the spell keeps its shape. Here, like this... There. You can inscribe them now, on any spell in your grimoire. Bring me the next one you find.","(El portero manda a buscarlo, y Brannoc baja de su taller limpiándose las manos.) A ver. Vieja, pero entera. Una runa es una forma que la magia recuerda: grábala en un hechizo y el hechizo conserva esa forma. Mira, así... Ya está. Ahora sabes inscribirlas, en cualquier hechizo de tu grimorio. Tráeme la próxima que encuentres."
+Learn to inscribe,Learn to inscribe,Aprender a inscribir
+I don't teach the shapes of magic to those who use it as you do.,I don't teach the shapes of magic to those who use it as you do.,No enseño las formas de la magia a quien la usa como tú.
+"A rune. They taught you nothing up there, did they? Give me your hand. Blood remembers shapes better than ink... There. Cut them into your spells as you like.","A rune. They taught you nothing up there, did they? Give me your hand. Blood remembers shapes better than ink... There. Cut them into your spells as you like.","Una runa. Allí arriba no te enseñaron nada, ¿verdad? Dame la mano. La sangre recuerda las formas mejor que la tinta... Ya está. Grábalas en tus hechizos como quieras."
+Runes,Runes,Runas
+Runes fill slots on a spell; this one has {n}. More open with {form} mastery {at}.,Runes fill slots on a spell; this one has {n}. More open with {form} mastery {at}.,Las runas ocupan huecos en un hechizo; este tiene {n}. Se abren más con maestría de {form} {at}.
+Inscribe a rune,Inscribe a rune,Inscribir una runa
+None of your runes fits this form.,None of your runes fits this form.,Ninguna de tus runas encaja en esta forma.
+You carry {n} runes you can't read yet.,You carry {n} runes you can't read yet.,Llevas runas que aún no sabes leer ({n}).
+on {spell},on {spell},en {spell}

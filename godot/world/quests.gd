@@ -119,6 +119,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	# People remember the troubles you dealt with: thanks, a memory of how, or a door slammed in your face.
 	# Old Maren sends a mage who leans toward the light to the Sunward Tower (once).
 	if npc_id == "maren" and not Karma.hostile(d.zone):
+		var rh := Runes.talk(npc_id, n, close, reopen)
+		if not rh.is_empty(): return rh
 		var hint := Guild.maren_hint(n, close, reopen)
 		if not hint.is_empty(): return hint
 	var mem := Troubles.talk(npc_id)
