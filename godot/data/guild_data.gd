@@ -8,6 +8,10 @@ const NAME := "The Sunward Order"
 ## Where the tower stands: the zone and its site in the zone's layout (compose.py's 'sites').
 const ZONE := "rise"
 const SITE := "tower"
+## Light karma counts here (SIGN 1; the Circle of Ash, AshData, counts dark karma).
+const SIGN := 1
+## The sprite ending for its cloaks ("-order1" to "-order3", Cartographer v938).
+const CLOAK_ID := "order"
 ## Karma needed to be taken in (KarmaData's "Bright"). Below this the doorkeeper welcomes you to the hall, no further.
 const JOIN_AT := 20.0
 ## Karma under which the doorkeeper is cold with you (KarmaData's "Shadowed").
@@ -20,6 +24,9 @@ const RANKS := [
 	{"name": "Brother or Sister", "floor": 2, "contracts": 2, "karma": 35.0},
 	{"name": "Master", "floor": 3, "contracts": 3, "karma": 60.0},
 ]
+## Who takes you in, and who greets a new Master the first time.
+const PORTER := "porter"
+const GM := "grandmaster"
 ## Who gives the Order's contracts (WorldData.QUESTS with "contract": true and this giver).
 const GIVER := "master"
 ## Karma for each contract done (helping people), on top of its experience.
@@ -68,6 +75,13 @@ const CLOAK := "The Order's cloak"
 const WEAR := "Wear it"
 const WEAR_NOT := "Leave it off"
 const CLOAK_KEPT := "The Order keeps it while your karma is below +20."
+
+## One guild at a time: what each says to a member of the other, and leaving your own.
+const OTHER := "You wear the Circle's colours. The Order won't have you while you do. Leave them first, for good."
+const LEAVE := "Leave the Order"
+const LEAVE_ASK := "You may leave the Order, if you must. You will give back your rank and your cloak. Are you sure?"
+const LEAVE_YES := "Yes, I'm leaving"
+const LEFT := "You left the Sunward Order."
 
 ## Climbing higher than you may.
 const STAIRS_SHUT := "The doorkeeper bars the stairs: the floors above belong to the Order."

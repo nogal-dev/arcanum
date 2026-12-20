@@ -147,6 +147,7 @@ func _walk_out(n: Dictionary, me: Dictionary) -> void:
 	var P := Run.P
 	var best = null
 	for ex in zone.def.exits:
+		if not Guild.exit_open(ex): continue
 		var c := Vector2(ex.x + ex.w / 2.0, ex.y + ex.h / 2.0)
 		if best == null or P.position.distance_to(c) < P.position.distance_to(best[0]): best = [c, ex]
 	if best == null: return
@@ -231,6 +232,7 @@ func _draw() -> void:
 		Look.rrect_line(self, r, 4, Look.BRASS, 1.2)
 		Ink.draw(self, Look.TITLE, 13, t, Vector2(s[0], s[1]), Color("#f1e6c8"))
 	for ex in zone.def.exits:
+		if not Guild.exit_open(ex): continue
 		var shut: bool = ex.get("sealed", false) and not Run.E.is_empty()
 		var r := Rect2(ex.x, ex.y, ex.w, ex.h)
 		draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))

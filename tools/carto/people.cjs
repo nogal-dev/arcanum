@@ -9,7 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -29,6 +29,12 @@ const GUILD = [
   ['master', { t: 'npcSchoolMasterTop' }], ['apprentice', { t: 'npcGuildApprenticeTop' }], ['artificer', { t: 'npcArtificerTop' }],
   ['grandmaster', { t: 'npcGrandMasterTop' }], ['astronomer', { t: 'npcAstronomerTop' }], ['guardian', { t: 'npcGuardianTop' }],
 ];
+// The dark guild's people (v0.67): the Circle of Ash, in its catacombs under the ruined keep on Gallows Crag.
+const ASH = [
+  ['contact', { t: 'npcGuildContactTop' }], ['dark_apprentice', { t: 'npcDarkApprenticeTop' }], ['necromancer', { t: 'npcNecromancerTop' }],
+  ['warlock', { t: 'npcWarlockTop' }], ['blood_sorcerer', { t: 'npcBloodSorcererTop' }], ['illusionist', { t: 'npcIllusionistTop' }],
+  ['summoner', { t: 'npcSummonerTop' }], ['archmage', { t: 'npcDarkArchmageTop' }], ['blade', { t: 'npcArcaneBladeTop' }],
+];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };
 const RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc'];
 const MAGE = { t: 'npcWizardTop', hat: 'off', beard: 'none', hairs: 'short', hairc: '#4a3020' };
@@ -41,8 +47,8 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
 (async () => {
   const c = await openCarto(app);
   try {
-    if (GODOT && (ONLY === 'foes' || ONLY === 'guild')) {
-      const LIST = ONLY === 'foes' ? FOES : GUILD;
+    if (GODOT && (ONLY === 'foes' || ONLY === 'guild' || ONLY === 'ash')) {
+      const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : GUILD;
       const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
       for (const [name, spec] of LIST) {
@@ -53,11 +59,11 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
       return;
     }
     // The Sunward Order's cloak over the mage (v0.66.1, Cartographer v938): one per rank, in every race, robe and pose,
-    // with its portrait: mage-<race->-<robe>-order<1..3>[-<pose><v>].png.
+    // with its portrait: mage-<race->-<robe>-order<1..3>[-<pose><v>].png. With 'ash' after it, the Circle of Ash's (v941).
     if (GODOT && ONLY === 'cloaks') {
       const pdir = path.join(outDir, 'portraits');
       let n = 0;
-      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) for (const cloak of ['order1', 'order2', 'order3']) {
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) for (const cloak of (process.argv[5] === 'ash' ? ['ash1', 'ash2', 'ash3'] : ['order1', 'order2', 'order3'])) {
         const name = `${name0}-${cloak}`, spec1 = { ...spec0, cloak, staff: 'none' };
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec1, t: spec1.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec1), path.join(outDir, `${name}.png`));

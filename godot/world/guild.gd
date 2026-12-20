@@ -1,26 +1,63 @@
 class_name Guild
-## The guild of light (v0.66): its tower standing on the Sunward Rise, who may climb it, and what its people say.
-## Numbers and lines in GuildData. Your place in it is Save.d.guild = {"id": "sun", "rank": 0} (rank 0 is the first).
+## The guilds (v0.66 the Sunward Order, v0.67 the Circle of Ash): who is in which, ranks, cloaks, stairs, contracts and
+## what their people say. Each guild's numbers and lines are in its data script (GuildData, AshData), with the same
+## names. You are in one at most: Save.d.guild = {"id": "sun" or "ash", "rank": 0, ...} (rank 0 is the first).
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
 
-## In the Order?
-static func member() -> bool: return Save.d.get("guild", {}).get("id", "") == GuildData.ID
+const IDS := ["sun", "ash"]
 
 
-## Your rank in it (0 the first), or -1 outside it.
+static func _data(id: String):
+	return AshData if id == "ash" else GuildData
+
+
+## A guild's data: the one named, or yours (the Order when you are in none).
+static func D(id := ""):
+	if id == "": id = gid()
+	return _data(id)
+
+
+## The guild you are in, or "".
+static func gid() -> String: return Save.d.get("guild", {}).get("id", "")
+
+
+## In this guild (or in any, with no id)?
+static func member(id := "") -> bool: return gid() != "" if id == "" else gid() == id
+
+
+## Whose people is this? "" for nobody's.
+static func of(npc_id: String) -> String:
+	for id in IDS:
+		if _data(id).PEOPLE.has(npc_id): return id
+	return ""
+
+
+## Your rank in your guild (0 the first), or -1 outside it.
 static func rank() -> int: return int(Save.d.guild.get("rank", 0)) if member() else -1
 
 
-static func rank_name() -> String: return T(GuildData.RANKS[maxi(0, rank())].name)
+static func rank_name() -> String: return T(D().RANKS[maxi(0, rank())].name)
 
 
-## The Order's cloak on your mage, as a sprite name's ending ("-order1" to "-order3" by rank), or "" when you are not
-## in the Order, it keeps your cloak, or you chose not to wear it (the Mirror page).
+## How far your karma leans the guild's way (light for the Order, dark for the Circle).
+static func lean(id := "") -> float: return Karma.value() * D(id).SIGN
+
+
+## Is your karma still the guild's? Otherwise it keeps your cloak and shuts its stairs (v0.66.1).
+static func standing(id := "") -> bool: return lean(id) >= D(id).JOIN_AT * D(id).SIGN
+
+
+## Your guild's cloak on your mage, as a sprite name's ending ("-order1", "-ash2"...), or "" when you are in no guild,
+## it keeps your cloak, you chose not to wear it (the Mirror page), or its art has not come yet.
 static func cloak() -> String:
 	if not member() or not standing() or not Save.d.guild.get("wear", true): return ""
-	return "-order%d" % (rank() + 1)
+	return "-%s%d" % [D().CLOAK_ID, rank() + 1] if cloak_art() else ""
+
+
+## Has the Cartographer drawn your guild's cloaks yet?
+static func cloak_art() -> bool: return member() and ResourceLoader.exists("res://assets/people/mage-purple-%s1.png" % D().CLOAK_ID)
 
 
 ## Your look changed (joined, rose in rank, the cloak taken or given back).
@@ -28,21 +65,20 @@ static func _relook() -> void:
 	if Run.P: Run.P.refresh_look()
 
 
-## Is your karma still the Order's? Below it the Order keeps your cloak and shuts its stairs (v0.66.1).
-static func standing() -> bool: return Karma.value() >= GuildData.JOIN_AT
-
-
-## Why you may not go up to this floor, or "" if you may.
-static func stairs_shut(floor: int) -> String:
+## Why you may not go on to this floor of a guild's house, or "" if you may.
+static func stairs_shut(floor: int, id := "sun") -> String:
 	if floor <= 0: return ""
-	if not member(): return T(GuildData.STAIRS_SHUT)
-	if not standing(): return T(GuildData.CLOAK_TAKEN)
-	if floor > int(GuildData.RANKS[rank()].floor): return T(GuildData.STAIRS_RANK)
+	var d = D(id)
+	if not member(id): return T(d.STAIRS_SHUT)
+	if not standing(id): return T(d.CLOAK_TAKEN)
+	if floor > int(d.RANKS[rank()].floor): return T(d.STAIRS_RANK)
 	return ""
 
 
-## The Order's contracts, as quests given by Master Edric.
-static func contracts() -> Array: return WorldData.QUESTS.filter(func(q): return q.get("contract", false))
+## A guild's contracts, as quests given by its giver.
+static func contracts(id := "") -> Array:
+	var giver: String = D(id).GIVER
+	return WorldData.QUESTS.filter(func(q): return q.get("contract", false) and q.giver == giver)
 
 
 static func contract_state(id: String) -> String: return Save.d.quests.get(id, {}).get("state", "")
@@ -51,10 +87,10 @@ static func contract_state(id: String) -> String: return Save.d.quests.get(id, {
 static func contract_on(id: String) -> bool: return contract_state(id) == "active"
 
 
-static func contracts_done() -> int: return contracts().filter(func(q): return contract_state(q.id) == "done").size()
+static func contracts_done(id := "") -> int: return contracts(id).filter(func(q): return contract_state(q.id) == "done").size()
 
 
-## A contract's goal met: its reward waits with Edric (as any quest's with its giver).
+## A contract's goal met: its reward waits with its giver (as any quest's with its giver).
 static func complete(id: String) -> void:
 	if not contract_on(id): return
 	Save.d.quests[id].state = "ready"
@@ -66,21 +102,22 @@ static func complete(id: String) -> void:
 ## The rank your contracts and karma have earned, if higher than yours: the text that tells you, or "".
 static func promote() -> String:
 	if not member() or not standing(): return ""
+	var d = D()
 	var r := rank()
-	while r + 1 < GuildData.RANKS.size():
-		var next: Dictionary = GuildData.RANKS[r + 1]
-		if contracts_done() < int(next.contracts) or Karma.value() < float(next.karma): break
+	while r + 1 < d.RANKS.size():
+		var next: Dictionary = d.RANKS[r + 1]
+		if contracts_done() < int(next.contracts) or lean() < float(next.karma) * d.SIGN: break
 		r += 1
 	if r == rank(): return ""
 	Save.d.guild.rank = r
 	Save.save()
 	_relook()
-	Run.toast(T(GuildData.RANKS[r].name), Color("#ffe08a"))
-	if r == GuildData.RANKS.size() - 1: return T(GuildData.RANK_MASTER)
-	return T(GuildData.RANK_UP).format({"rank": T(GuildData.RANKS[r].name)})
+	Run.toast(T(d.RANKS[r].name), Color("#ffe08a"))
+	if r == d.RANKS.size() - 1: return T(d.RANK_MASTER)
+	return T(d.RANK_UP).format({"rank": T(d.RANKS[r].name)})
 
 
-## The cloak: taken when your karma falls below the Order's, given back when it rises (said by the doorkeeper).
+## The cloak: taken when your karma turns from the guild's, given back when it turns again (said by the doorkeeper).
 static func cloak_word() -> String:
 	if not member(): return ""
 	var off: bool = Save.d.guild.get("cloak_off", false)
@@ -88,13 +125,13 @@ static func cloak_word() -> String:
 		Save.d.guild.cloak_off = true
 		Save.save()
 		_relook()
-		return T(GuildData.CLOAK_TAKEN)
-	if not standing(): return T(GuildData.CLOAK_TAKEN)
+		return T(D().CLOAK_TAKEN)
+	if not standing(): return T(D().CLOAK_TAKEN)
 	if off:
 		Save.d.guild.cloak_off = false
 		Save.save()
 		_relook()
-		Run.toast(T(GuildData.CLOAK_BACK), Color("#ffe08a"))
+		Run.toast(T(D().CLOAK_BACK), Color("#ffe08a"))
 	return ""
 
 
@@ -120,7 +157,10 @@ static func rope_fail() -> void:
 	Run.toast(T(GuildData.WORK_FAIL), Color("#c97060"))
 
 
-static func on_camp_broken() -> void:
+static func on_camp_broken(camp := "") -> void:
+	# the Circle's debt (a_debt): its rival camp broken, with its chief finished by your hand
+	if camp == AshData.DEBT_CAMP and contract_on("a_debt") and Save.d.quests.a_debt.get("chief", false): complete("a_debt")
+	if contract_on("a_debt"): Save.d.quests.a_debt.chief = false
 	if not contract_on("c_rope"): return
 	var st := _rope()
 	if st.get("chief", false) and not st.get("failed", false): complete("c_rope")
@@ -129,6 +169,7 @@ static func on_camp_broken() -> void:
 
 
 static func on_death(e: Enemy) -> void:
+	if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt"): Save.d.quests.a_debt.chief = true
 	if e.def.id == "chief" and e.camp != "" and e.yielded != "tied" and contract_on("c_rope"): rope_fail()
 	if e.contract != "" and contract_on(e.contract):
 		if not Run.E.any(func(o): return o != e and o.contract == e.contract and o.hp > 0): complete(e.contract)
@@ -136,6 +177,8 @@ static func on_death(e: Enemy) -> void:
 
 ## What a contract sets out in the world when you enter its zone: the great beast's pack on the Rise, the lost page.
 static func populate(world: GameWorld, zone_id: String) -> void:
+	fear_check()
+	contact_check(world.zone)
 	if zone_id == "rise" and contract_on("c_pack"):
 		var at: Array = world.zone.map.layout.clearings[GuildData.PACK_AT]
 		var lvl: int = Rules.zone_levels(zone_id)[1] + GuildData.PACK_LVL
@@ -151,42 +194,122 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		world.zone.add_child(p)
 
 
-static func join() -> void:
-	Save.d.guild = {"id": GuildData.ID, "rank": 0, "since": Save.d.played}
-	Run.toast(T(GuildData.JOINED), Color("#ffe08a"))
+static func join(id := "sun") -> void:
+	Save.d.guild = {"id": id, "rank": 0, "since": Save.d.played}
+	Run.toast(T(D(id).JOINED), Color("#ffe08a"))
 	Save.save()
 	_relook()
 
 
-## The tower, from outside: its picture standing on its site, solid where it should be. Its door is an exit of the zone.
+## Leave your guild for good: rank and cloak go, contracts already done stay done.
+static func leave() -> void:
+	var d = D()
+	Save.d.guild = {}
+	Run.toast(T(d.LEFT), Color("#c9b6a0"))
+	Save.save()
+	_relook()
+
+
+## A trouble lost on purpose (razed): the Circle's ashes (a_ashes).
+static func on_trouble_razed() -> void: complete("a_ashes")
+
+
+## A place that fears you (a_fear): checked as you go from place to place and when you speak to the Warlock.
+static func fear_check() -> void:
+	if not contract_on("a_fear"): return
+	for z in WorldData.ZONES:
+		if Karma.stage(z)[1] in AshData.FEAR:
+			complete("a_fear")
+			return
+
+
+## A spared cultist tells you of the hidden way (once).
+static func on_spared(e: Enemy) -> void:
+	if e.def.id != "cultist" or way_known(): return
+	e.say(T(AshData.CULTIST_HINT))
+	know_way()
+
+
+static func way_known() -> bool: return Save.d.get("ways", {}).has(AshData.WAY)
+
+
+static func know_way() -> void:
+	if not Save.d.has("ways"): Save.d.ways = {}
+	Save.d.ways[AshData.WAY] = Save.d.played
+	Run.toast(T(AshData.WAY_FOUND), Color("#b9a0d8"))
+	Save.save()
+	if Run.zone != null and Run.zone.def.id == AshData.REEDS_ZONE: lay_reeds(Run.zone, true)
+
+
+## The Contact finds you out in the world (not in a safe place) once your karma is dark enough and you are in no guild,
+## a few seconds after you arrive. Run.talk_now opens the talk when nothing else is going on.
+static func contact_check(zone: Zone) -> void:
+	if member() or way_known() or zone.def.get("safe", false) or lean("ash") < AshData.JOIN_AT * AshData.SIGN: return
+	Run.talk_now = {"npc": AshData.PORTER, "at": Run.time + 3.0}
+
+
+## An exit hidden until you know it (the way to Gallows Crag): WorldData exits with "hidden": the way's key.
+static func exit_open(ex: Dictionary) -> bool: return not ex.has("hidden") or Save.d.get("ways", {}).has(ex.hidden)
+
+
+## The guilds' houses seen from outside: the tower on the Sunward Rise (v0.66), the ruined keep on Gallows Crag (v0.67,
+## Cartographer v940), each standing on its site and solid where it should be; and the reeds that hide the way south of
+## Saltmarsh. Their doors and stairs are exits of the zone.
 static func lay_tower(zone: Zone) -> void:
-	if zone.def.id != GuildData.ZONE or zone.has_node("Tower"): return
-	var site: Array = zone.map.layout.sites[GuildData.SITE]
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/tower/outside.json"))
-	var at := Vector2(site[0], site[1])
-	var corner := at - Vector2(data.w, data.h) / 2.0 * TroubleArt.TILE
+	if zone.def.id == GuildData.ZONE and not zone.has_node("Tower"):
+		var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/tower/outside.json"))
+		var site: Array = zone.map.layout.sites[GuildData.SITE]
+		_scene(zone, "Tower", "res://assets/tower/tower-outside.png", Vector2(site[0], site[1]) - Vector2(data.w, data.h) / 2.0 * TroubleArt.TILE, data.solids.tower)
+	if zone.def.id == AshData.ZONE and not zone.has_node("Keep"):
+		var keep: Dictionary = _ash().keep
+		var site: Array = zone.map.layout.sites[AshData.SITE]
+		_scene(zone, "Keep", "res://assets/ash/keep.png", Vector2(site[0], site[1]) - Vector2(keep.w, keep.h) / 2.0 * TroubleArt.TILE, keep.solids.ruin)
+	if zone.def.id == AshData.REEDS_ZONE: lay_reeds(zone)
+
+
+static func _ash() -> Dictionary: return JSON.parse_string(FileAccess.get_file_as_string("res://assets/ash/ash.json"))
+
+
+## The reeds on the hidden way: closed (and solid) until you know the way, parted after. Shown parting a moment when you
+## learn it while there.
+static func lay_reeds(zone: Zone, parting := false) -> void:
+	if zone.has_node("Reeds"): zone.get_node("Reeds").free()
+	var stage := "closed" if not way_known() else ("parting" if parting else "open")
+	var r: Dictionary = _ash().reeds[stage]
+	var at := Vector2(AshData.REEDS_AT[0], AshData.REEDS_AT[1])
+	_scene(zone, "Reeds", "res://assets/ash/reeds-%s.png" % stage, at - Vector2(r.w, r.h) / 2.0 * TroubleArt.TILE, r.solids[stage])
+	if parting:
+		var ref: WeakRef = weakref(zone)
+		zone.get_tree().create_timer(.5).timeout.connect(func():
+			var z = ref.get_ref()
+			if z != null and z.is_inside_tree(): lay_reeds(z))
+
+
+## A picture laid on the zone at corner, with its solids (in squares from the corner; tall ones stop magic too).
+static func _scene(zone: Zone, node_name: String, tex: String, corner: Vector2, solids: Array) -> void:
 	var node := Node2D.new()
-	node.name = "Tower"
+	node.name = node_name
 	node.z_index = 1  # over the zone picture, under the people
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/tower/tower-outside.png")
+	s.texture = load(tex)
 	s.centered = false
 	s.scale = Vector2.ONE * TroubleArt.SCALE
-	s.position = corner
+	# the Cartographer's stamps leave half a square of margin around the scene; its solids count from the scene itself
+	s.position = corner - Vector2.ONE * TroubleArt.TILE / 2.0
 	node.add_child(s)
 	for k in ["tall", "low"]:
 		var b := StaticBody2D.new()
 		b.name = k.capitalize()
 		b.collision_layer = Zone.L_WALK | (Zone.L_MAGIC if k == "tall" else 0)
 		b.collision_mask = 0
-		for o in data.solids.tower:
+		for o in solids:
 			if o.kind != k: continue
 			var cs := CollisionShape2D.new()
-			if o.get("shape", "") == "circle":
+			if o.get("shape", "") == "circle" or o.has("r"):
 				var c := CircleShape2D.new()
 				c.radius = o.r * TroubleArt.TILE
 				cs.shape = c
-				cs.position = corner + Vector2(o.cx, o.cy) * TroubleArt.TILE
+				cs.position = corner + Vector2(o.get("cx", o.get("x", 0)), o.get("cy", o.get("y", 0))) * TroubleArt.TILE
 			else:
 				var r := RectangleShape2D.new()
 				r.size = Vector2(o.w, o.h) * TroubleArt.TILE
@@ -197,43 +320,64 @@ static func lay_tower(zone: Zone) -> void:
 	zone.add_child(node)
 
 
-## What the tower's people say (Quests.talk hands them here).
+## What a guild's people say (Quests.talk hands them here).
 static func talk(npc_id: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
+	var id := of(npc_id)
+	var d = D(id)
 	var bye := [{"label": T("Farewell"), "fn": close}]
-	if npc_id == "porter":
+	if npc_id == AshData.PORTER and not member() and not way_known():
+		return Quests._say(n, T(AshData.LETTER), [{"label": T(AshData.LETTER_TAKE), "fn": func():
+			know_way()
+			close.call()}])
+	if npc_id == d.PORTER:
+		if member() and not member(id): return Quests._say(n, T(d.OTHER), [{"label": T("Leave"), "fn": close}])
 		var cloak := cloak_word()
-		if cloak != "": return Quests._say(n, cloak, bye)
+		if cloak != "": return Quests._say(n, cloak, _leave_opt(n, close, reopen) + bye)
 		var up := promote()
 		if up != "": return Quests._say(n, up, bye)
-		if member(): return Quests._say(n, T(GuildData.PORTER_BACK).format({"rank": rank_name()}), bye)
-		if Karma.value() <= GuildData.COLD_AT: return Quests._say(n, T(GuildData.PORTER_COLD), [{"label": T("Leave"), "fn": close}])
-		if Karma.value() >= GuildData.JOIN_AT:
-			return Quests._say(n, T(GuildData.PORTER_ASK), [
-				{"label": T(GuildData.JOIN), "fn": func():
-					join()
+		if member(): return Quests._say(n, T(d.PORTER_BACK).format({"rank": rank_name()}), _leave_opt(n, close, reopen) + bye)
+		if lean(id) <= d.COLD_AT * d.SIGN: return Quests._say(n, T(d.PORTER_COLD), [{"label": T("Leave"), "fn": close}])
+		if standing(id):
+			return Quests._say(n, T(d.PORTER_ASK), [
+				{"label": T(d.JOIN), "fn": func():
+					join(id)
 					reopen.call()},
-				{"label": T(GuildData.NOT_YET), "fn": close}])
-		return Quests._say(n, T(GuildData.PORTER_OPEN), bye)
-	if npc_id == GuildData.GIVER: return _edric(n, close, reopen)
-	if npc_id == "grandmaster" and rank() == GuildData.RANKS.size() - 1 and not Save.d.guild.get("met_gm", false):
+				{"label": T(d.NOT_YET), "fn": close}])
+		return Quests._say(n, T(d.PORTER_OPEN), bye)
+	if npc_id == d.GIVER: return _giver(id, n, close, reopen)
+	if npc_id == d.GM and member(id) and rank() == d.RANKS.size() - 1 and not Save.d.guild.get("met_gm", false):
 		Save.d.guild.met_gm = true
 		Save.save()
-		return Quests._say(n, T(GuildData.GM_FIRST), bye)
-	return Quests._say(n, T(GuildData.LINES.get(npc_id, "")), bye, "%s, %s" % [T(n.name), T(n.role).to_lower()])
+		return Quests._say(n, T(d.GM_FIRST), bye)
+	return Quests._say(n, T(d.LINES.get(npc_id, "")), bye, "%s, %s" % [T(n.name), T(n.role).to_lower()])
 
 
-## Master Edric: rewards for contracts done, the one you are on, or the choice of the next.
-static func _edric(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
+## The doorkeeper lets you leave your guild, after asking once more.
+static func _leave_opt(n: Dictionary, close: Callable, reopen: Callable) -> Array:
+	var d = D()
+	return [{"label": T(d.LEAVE), "fn": func():
+		Run.dialog_next = Quests._say(n, T(d.LEAVE_ASK), [
+			{"label": T(d.LEAVE_YES), "fn": func():
+				leave()
+				close.call()},
+			{"label": T("Not now"), "fn": close}])
+		reopen.call()}]
+
+
+## A guild's giver (Master Edric, the Warlock): rewards for contracts done, the one you are on, or the choice of the next.
+static func _giver(id: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var d := Save.d
-	if not member(): return Quests._say(n, T(GuildData.NOT_MEMBER), [{"label": T("Farewell"), "fn": close}])
-	var rd := Quests.ready(GuildData.GIVER)
+	var g = D(id)
+	if not member(id): return Quests._say(n, T(g.NOT_MEMBER), [{"label": T("Farewell"), "fn": close}])
+	if id == "ash": fear_check()
+	var rd := Quests.ready(g.GIVER)
 	if not rd.is_empty():
 		var q: Dictionary = rd[0]
-		return Quests._say(n, T(GuildData.WORK_DONE), [{"label": T("Take the reward (+{xp} experience)").format({"xp": q.xp}), "fn": func():
+		return Quests._say(n, T(g.WORK_DONE), [{"label": T("Take the reward (+{xp} experience)").format({"xp": q.xp}), "fn": func():
 			d.quests[q.id].state = "done"
 			d.pinned = d.pinned.filter(func(x): return x != q.id)
 			Rules.gain_char_xp(q.xp)
-			Karma.shift(GuildData.CONTRACT_KARMA)
+			Karma.shift(g.CONTRACT_KARMA)
 			Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))
 			Save.save()
 			var up := promote()
@@ -242,12 +386,12 @@ static func _edric(n: Dictionary, close: Callable, reopen: Callable) -> Dictiona
 			reopen.call()}])
 	var up := promote()
 	if up != "": return Quests._say(n, up, [{"label": T("Farewell"), "fn": close}])
-	var on := contracts().filter(func(q): return contract_on(q.id))
+	var on := contracts(id).filter(func(q): return contract_on(q.id))
 	if not on.is_empty():
 		var q: Dictionary = on[0]
 		return Quests._say(n, T(q.desc), [{"label": T("On my way"), "fn": close}])
-	var free := contracts().filter(func(q): return contract_state(q.id) == "")
-	if free.is_empty(): return Quests._say(n, T(GuildData.WORK_NONE), [{"label": T("Farewell"), "fn": close}])
+	var free := contracts(id).filter(func(q): return contract_state(q.id) == "")
+	if free.is_empty(): return Quests._say(n, T(g.WORK_NONE), [{"label": T("Farewell"), "fn": close}])
 	var opts := []
 	for q in free:
 		opts.append({"label": T(q.name), "fn": func():
@@ -258,16 +402,17 @@ static func _edric(n: Dictionary, close: Callable, reopen: Callable) -> Dictiona
 					if d.pinned.size() < 3 and not d.pinned.has(q.id): d.pinned.append(q.id)
 					Run.toast(T("New quest: {name}.").format({"name": T(q.name)}), Color("#ffd76a"))
 					Save.save()
+					if id == "ash": fear_check()
 					close.call()},
 				{"label": T("Not now"), "fn": close}])
 			reopen.call()})
 	opts.append({"label": T("Not now"), "fn": close})
-	return Quests._say(n, T(GuildData.WORK), opts)
+	return Quests._say(n, T(g.WORK), opts)
 
 
 ## Old Maren tells you where the tower is, once, when your karma is bright enough and you are not in the Order.
 static func maren_hint(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
-	if member() or Save.d.get("guild_told", false) or Karma.value() < GuildData.JOIN_AT: return {}
+	if member() or Save.d.get("guild_told", false) or not standing("sun"): return {}
 	return Quests._say(n, T(GuildData.MAREN_HINT), [{"label": T(GuildData.MAREN_THANKS), "fn": func():
 		Save.d.guild_told = true
 		Save.save()

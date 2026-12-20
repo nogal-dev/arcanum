@@ -612,6 +612,30 @@ RECIPES['rise'] = {  # the Sunward Rise (v0.66), north of Stormcrag: high meadow
     ],
 }
 
+RECIPES['gallows'] = {  # Gallows Crag (v0.67), hidden south of Saltmarsh behind the reeds: where the dark guild hides.
+    # Bog at the foot, where the hidden way comes in; a trail climbs between rock walls to the ruined keep on the crag.
+    'title': 'Gallows Crag', 'w': 60, 'h': 50, 'base': 'd', 'seed': 6661, 'far': .5,
+    'zones': [{'code': 'Ѯ', 'scale': 10, 'thr': .45, 'band': (0, 14)}],
+    'road': 'trail',
+    'roads': [
+        {'w': 1.5, 'way': [(24, 0), (28, 12), (22, 22), (32, 30), (30, 36)], 'amp': 2},
+    ],
+    'fixed': [{'x': 30, 'y': 40, 'r': 7, 'site': 'keep'}],
+    'clearings': 7,
+    'walls': {'code': '9', 'sides': 'esw', 'depth': (2, 8), 'outcrop': .7, 'scale': 10, 'road_gap': 3},
+    'exits': [{'id': 'marsh', 'road': 0, 'end': False}],
+    'formations': [
+        {'count': 8, 'core': [('bigRockB', 2), ('bigRockA', 1)], 'core_n': (1, 2),
+         'ring': [('rock', 3), ('bones', 1)], 'ring_n': (2, 4)},
+    ],
+    'scatter': [
+        {'types': [('cursedTree', 2), ('bareTree', 2), ('bareTreeA', 1)], 'density': .02, 'thr': .55, 'scale': 9},
+        {'types': [('deadShrub', 3), ('bones', 1), ('stump', 1)], 'density': .012},
+        {'types': [('reeds', 4), ('swampGas', 1)], 'density': .02, 'band': (0, 12)},
+        {'types': [('pebbles', 2), ('twigs', 1)], 'density': .03, 'turn': False},
+    ],
+}
+
 if __name__ == '__main__':
     name = sys.argv[1]
     R = RECIPES[name]

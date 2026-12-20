@@ -46,6 +46,10 @@ func _ready() -> void:
 
 ## A deed just written: the book opens on it a moment later, after the celebration.
 func _process(dt: float) -> void:
+	if not Run.talk_now.is_empty() and Run.mode == "play" and Run.time >= float(Run.talk_now.at):
+		var who: String = Run.talk_now.npc
+		Run.talk_now = {}
+		dialog.open(who)
 	if Run.open_deed.is_empty() or Run.mode != "play": return
 	Run.open_deed.t -= dt
 	if Run.open_deed.t <= 0:

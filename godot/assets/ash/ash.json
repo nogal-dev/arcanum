@@ -1,0 +1,433 @@
+{
+ "keep": {
+  "w": 10,
+  "h": 10,
+  "parts": {
+   "gate": {
+    "x": 5,
+    "y": 8.7
+   },
+   "stairs": {
+    "x": 3,
+    "y": 4.4,
+    "dir": "down",
+    "to": 0
+   },
+   "guard": {
+    "x": 6.2,
+    "y": 7.35
+   },
+   "courtyard": {
+    "x": 5,
+    "y": 5
+   },
+   "gibbet": {
+    "x": 2.45,
+    "y": 6.55
+   },
+   "cage": {
+    "x": 3.3,
+    "y": 6.55
+   },
+   "ravens": [
+    {
+     "x": 1.45,
+     "y": 3.1
+    },
+    {
+     "x": 5.6,
+     "y": 1.45
+    },
+    {
+     "x": 8.55,
+     "y": 7.2
+    },
+    {
+     "x": 8.05,
+     "y": 1.35
+    }
+   ]
+  },
+  "solids": {
+   "ruin": [
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 1.2,
+     "y": 1.2,
+     "w": 2.5,
+     "h": 0.5
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 4.6,
+     "y": 1.2,
+     "w": 2.7,
+     "h": 0.5
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 1.2,
+     "y": 1.7,
+     "w": 0.5,
+     "h": 7.1
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 1.2,
+     "y": 8.3,
+     "w": 2.1,
+     "h": 0.5
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 6.7,
+     "y": 8.3,
+     "w": 2.1,
+     "h": 0.5
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 8.3,
+     "y": 2.75,
+     "w": 0.5,
+     "h": 1.55
+    },
+    {
+     "what": "wall",
+     "kind": "tall",
+     "x": 8.3,
+     "y": 5.7,
+     "w": 0.5,
+     "h": 2.6
+    },
+    {
+     "what": "gateTower",
+     "kind": "tall",
+     "x": 3.3,
+     "y": 7.9,
+     "w": 1.1,
+     "h": 1.3
+    },
+    {
+     "what": "gateTower",
+     "kind": "tall",
+     "x": 5.6,
+     "y": 7.9,
+     "w": 1.1,
+     "h": 1.3
+    },
+    {
+     "what": "towerStump",
+     "kind": "tall",
+     "shape": "circle",
+     "cx": 8.3,
+     "cy": 1.7,
+     "r": 1.15,
+     "x": 7.15,
+     "y": 0.55,
+     "w": 2.3,
+     "h": 2.3
+    },
+    {
+     "what": "fallenTower",
+     "kind": "tall",
+     "x": 6.6,
+     "y": 2.95,
+     "w": 1.4,
+     "h": 0.95
+    },
+    {
+     "what": "fallenTower",
+     "kind": "tall",
+     "x": 6.7,
+     "y": 4.05,
+     "w": 1.35,
+     "h": 0.85
+    },
+    {
+     "what": "fallenTower",
+     "kind": "tall",
+     "x": 6.8,
+     "y": 5.1,
+     "w": 1.05,
+     "h": 0.65
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 3.6,
+     "y": 0.9,
+     "w": 1.1,
+     "h": 1.1
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 7.95,
+     "y": 4.4,
+     "w": 1.2,
+     "h": 1.2
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 1.95,
+     "y": 3.65,
+     "w": 0.9,
+     "h": 0.9
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 3.2,
+     "y": 4.85,
+     "w": 0.8,
+     "h": 0.8
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 5.8,
+     "y": 5.55,
+     "w": 0.8,
+     "h": 0.8
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 1.8,
+     "y": 7.2,
+     "w": 0.8,
+     "h": 0.8
+    },
+    {
+     "what": "rubble",
+     "kind": "low",
+     "x": 4.9,
+     "y": 2.1,
+     "w": 0.6,
+     "h": 0.6
+    },
+    {
+     "what": "gibbet",
+     "kind": "tall",
+     "x": 2.3,
+     "y": 6.4,
+     "w": 0.3,
+     "h": 0.3
+    },
+    {
+     "what": "cage",
+     "kind": "low",
+     "x": 2.95,
+     "y": 6.2,
+     "w": 0.7,
+     "h": 0.7
+    }
+   ]
+  }
+ },
+ "reeds": {
+  "closed": {
+   "w": 4,
+   "h": 2,
+   "parts": {
+    "stage": "closed",
+    "gap": {
+     "x": 2,
+     "y": 0,
+     "w": 0,
+     "h": 2
+    },
+    "path": {
+     "x": 2,
+     "dir": "north-south"
+    }
+   },
+   "solids": {
+    "closed": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "parting": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.4,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     }
+    ],
+    "open": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.75,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     }
+    ]
+   }
+  },
+  "parting": {
+   "w": 4,
+   "h": 2,
+   "parts": {
+    "stage": "parting",
+    "gap": {
+     "x": 1.6,
+     "y": 0,
+     "w": 0.8,
+     "h": 2
+    },
+    "path": {
+     "x": 2,
+     "dir": "north-south"
+    }
+   },
+   "solids": {
+    "closed": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "parting": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.4,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     }
+    ],
+    "open": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.75,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     }
+    ]
+   }
+  },
+  "open": {
+   "w": 4,
+   "h": 2,
+   "parts": {
+    "stage": "open",
+    "gap": {
+     "x": 1.25,
+     "y": 0,
+     "w": 1.5,
+     "h": 2
+    },
+    "path": {
+     "x": 2,
+     "dir": "north-south"
+    }
+   },
+   "solids": {
+    "closed": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 4,
+      "h": 2
+     }
+    ],
+    "parting": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.4,
+      "y": 0,
+      "w": 1.6,
+      "h": 2
+     }
+    ],
+    "open": [
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 0,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     },
+     {
+      "what": "reeds",
+      "kind": "low",
+      "x": 2.75,
+      "y": 0,
+      "w": 1.25,
+      "h": 2
+     }
+    ]
+   }
+  }
+ }
+}

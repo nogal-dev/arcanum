@@ -222,6 +222,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 		e.yielded = "going"
 		e.fade = 1.0
 		e.say(T(BanditData.SPARE_LINE))
+		Guild.on_spared(e)
 	elif o == BanditData.BIND:
 		e.yielded = "tied"
 		Guild.on_bound(e)
@@ -241,7 +242,7 @@ static func camp_check(gone: Enemy) -> void:
 	if gone.camp == "" or broken(gone.camp): return
 	for o in Run.E:
 		if o != gone and o.camp == gone.camp and o.hp > 0 and o.yielded in ["", "asking"]: return
-	Guild.on_camp_broken()
+	Guild.on_camp_broken(gone.camp)
 	var camps: Dictionary = Save.d.get("camps", {})
 	camps[gone.camp] = Save.d.played
 	Save.d.camps = camps

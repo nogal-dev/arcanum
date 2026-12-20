@@ -439,7 +439,9 @@ static func _lose(t: Dictionary) -> void:
 		if t.did[el] < 0: harm -= t.did[el]
 		else: help += t.did[el]
 	var razed: bool = (harm > 20 and harm > help) or t.overdone != ""
-	if razed: Save.d.razed = int(Save.d.get("razed", 0)) + 1
+	if razed:
+		Save.d.razed = int(Save.d.get("razed", 0)) + 1
+		Guild.on_trouble_razed()
 	var worst: String = t.overdone if t.overdone != "" else _worst(t)
 	var kd := kind_of(t.def)
 	Save.d.troubles[t.def.id] = {"state": "lost", "at": Save.d.played, "razed": razed, "by": worst, "show": look_el(t, worst), "mark": t.marks.get(worst, 0.0), "wind": t.wind,

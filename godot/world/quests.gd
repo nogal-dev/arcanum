@@ -80,7 +80,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 		return next
 	if npc_id == "foe": return Bandits.talk(close)
 	var n := _npc(npc_id)
-	if GuildData.PEOPLE.has(npc_id): return Guild.talk(npc_id, n, close, reopen)
+	if Guild.of(npc_id) != "": return Guild.talk(npc_id, n, close, reopen)
 	var d := Save.d
 	if npc_id == "tobin":
 		var rd := ready("tobin")

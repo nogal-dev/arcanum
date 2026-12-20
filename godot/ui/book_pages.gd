@@ -867,7 +867,7 @@ static func _mirror() -> Array:
 		sides.add_child(b)
 	var parts := [h2(T("Mirror")), hint(T("How you look out in the world.")), mirror, h3(T("Robe")), robes]
 	# the Sunward Order's cloak, for its members: worn or not, as you like (v0.66.1)
-	if Guild.member():
+	if Guild.member() and Guild.cloak_art():
 		var wear := Kit.hbox(10)
 		var on: bool = Save.d.guild.get("wear", true)
 		for k in [true, false]:
@@ -877,8 +877,8 @@ static func _mirror() -> Array:
 				save_and_refresh(), "gbtn")
 			b.set_meta("key", "cloak:%s" % k)
 			wear.add_child(b)
-		parts += [h3(T(GuildData.CLOAK)), wear]
-		if not Guild.standing(): parts.append(hint(T(GuildData.CLOAK_KEPT)))
+		parts += [h3(T(Guild.D().CLOAK)), wear]
+		if not Guild.standing(): parts.append(hint(T(Guild.D().CLOAK_KEPT)))
 	parts += [h3(T("Grimoire in")), sides,
 		hint(T("Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast."))]
 	var left := page(parts)

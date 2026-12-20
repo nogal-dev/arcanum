@@ -63,6 +63,9 @@ var escort := {}
 ## What the next talk shows instead of asking the person again: a dialogue a choice led to (a contract's details, a rank
 ## earned). Used once.
 var dialog_next := {}
+## Someone who comes up to talk to you by themselves ({"npc": id, "at": Run.time}): main opens the talk when it is time
+## and you are free (the Circle's Contact, v0.67).
+var talk_now := {}
 var last_cast := -1e9
 ## The trouble happening here (world/troubles.gd), someone's words in a bubble over them, the card that sums up a
 ## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a

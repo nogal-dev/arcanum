@@ -272,6 +272,7 @@ func _exits() -> void:
 	var p := player.position
 	var mv: Vector2 = player.move
 	for ex in zone.def.exits:
+		if not Guild.exit_open(ex): continue
 		var inside: bool = p.x > ex.x - 10 and p.x < ex.x + ex.w + 10 and p.y > ex.y - 10 and p.y < ex.y + ex.h + 10
 		if not inside: continue
 		# a door or a stair inside the zone: you go through by walking into it the way it faces (dir)
@@ -280,7 +281,7 @@ func _exits() -> void:
 			if mv.dot(dir) <= 0:
 				player.position -= dir * 12
 				continue
-			var shut := Guild.stairs_shut(int(ex.floor)) if ex.has("floor") and ex.floor > zone.def.get("floor", 0) else ""
+			var shut := Guild.stairs_shut(int(ex.floor), zone.def.get("guild", "sun")) if ex.has("floor") and ex.floor > zone.def.get("floor", 0) else ""
 			if shut != "":
 				if Run.time - _last_seal_msg > 3:
 					_last_seal_msg = Run.time
