@@ -76,11 +76,27 @@ func _add_solids() -> void:
 		var s := RectangleShape2D.new()
 		s.size = Vector2(r[2], r[3]) + Vector2.ONE * pad * 2
 		_add(by_kind[k], s, Vector2(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0))
+	_kinds = by_kind
+	for t in map.get("tris", []): add_tri(t)
 	for c in map.circles:
 		var k := int(c[3]) if c.size() > 3 else TALL
 		var s := CircleShape2D.new()
 		s.radius = c[2] - (4.0 if k == LAVA else 0.0)
 		if s.radius > 0: _add(by_kind[k], s, Vector2(c[0], c[1]))
+
+
+var _kinds := {}
+
+## A half square on a diagonal (v0.68.1), from the Cartographer's half squares: [x1, y1, x2, y2, x3, y3, kind].
+func add_tri(t: Array) -> void:
+	var k := int(t[6])
+	var pts := PackedVector2Array([Vector2(t[0], t[1]), Vector2(t[2], t[3]), Vector2(t[4], t[5])])
+	var mid := (pts[0] + pts[1] + pts[2]) / 3.0
+	if k == LAVA:
+		for i in 3: pts[i] = pts[i].move_toward(mid, 5.0)
+	var s := ConvexPolygonShape2D.new()
+	s.points = PackedVector2Array([pts[0] - mid, pts[1] - mid, pts[2] - mid])
+	_add(_kinds[k], s, mid)
 
 
 func _body(n: String, layer: int) -> StaticBody2D:

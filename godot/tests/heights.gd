@@ -4,7 +4,7 @@ extends RefCounted
 ## creatures find the ramp, and a push throws them off; higher ground hits harder and reaches farther.
 ## Run one part alone: node tools/godot/test.mjs heights <part>
 
-const PARTS := ["cliff", "edge", "dash", "ramp", "push", "chase", "high", "maps"]
+const PARTS := ["cliff", "edge", "dash", "ramp", "push", "chase", "high", "diag", "shore", "maps"]
 const W := 30
 const H := 21
 ## the plateau: squares x 8..17, y 4..12 at level 2; the ramp at (12, 14) and (12, 13), going up north
@@ -34,7 +34,7 @@ func _setup() -> void:
 	for y in H:
 		for x in W: cells.append(2 if TOP.has_point(Vector2i(x, y)) else 0)
 	cells[13 * W + 12] = 1
-	main.world.zone.map.heights = {"w": W, "h": H, "cells": cells, "ramps": [[12, 14, 0, -1], [12, 13, 0, -1]]}
+	main.world.zone.map.heights = {"w": W, "h": H, "cells": cells, "ramps": [[12, 14, 0, -1], [12, 13, 0, -1]], "diag": {"8,4": [0, 0]}}
 	P = main.world.player
 	P.hp = P.max
 	main.world.zone.queue_redraw()
@@ -151,3 +151,27 @@ func _maps() -> void:
 	z = main.world.zone
 	t.check(Heights.has(z) and Heights.level(z, Vector2(1632, 720)) >= 2.0, "the Sunward Tower stands on the top of the rise")
 	await t.shot("v068-rise.png")
+
+
+## v0.68.1: a half square on the plateau's north-west corner. Its corner triangle is down below, and you meet the cliff
+## on the diagonal line, not at the edge of the square.
+func _diag() -> void:
+	var z: Zone = main.world.zone
+	t.check(Heights.level(z, _at(8.2, 4.2)) == 0.0 and Heights.level(z, _at(8.8, 4.8)) == 2.0, "a half square: its corner is down, the rest up")
+	P.position = _at(8.15, 4.3)
+	await _walk(Vector2(1, 0), 40)
+	t.check(Heights.level(z, P.position) == 0.0, "walking into the diagonal from below, the cliff stops you")
+	t.check(P.position.x > 8 * 48 + 4, "on the diagonal line, past the square's edge (%.1f squares)" % (P.position.x / 48))
+
+
+## v0.68.1: a diagonal shore (a low triangle, as water): you stop on the line you see.
+func _shore() -> void:
+	var z: Zone = main.world.zone
+	z.map.erase("heights")
+	z.add_tri([600.0, 600.0, 700.0, 600.0, 600.0, 700.0, 1])
+	await t.step(2)
+	P.position = Vector2(690, 690)
+	await _walk(Vector2(-1, -1).normalized(), 60)
+	var s := P.position.x + P.position.y
+	t.check(s > 1300 and s < 1345, "a diagonal shore stops you on its line (x + y = %d)" % s)
+	t.check(P.position.x < 690, "well inside the square it cuts")

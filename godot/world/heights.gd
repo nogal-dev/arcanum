@@ -3,7 +3,9 @@ class_name Heights
 ## The zone's map carries them as "heights": {"w", "h", "cells": [...], "open": "0101...", "ramps": [[x, y, dx, dy], ...]}
 ## in squares of TILE game units (convert.py writes them from the Cartographer's 'el' and 'ck'): "open" marks a high
 ## square whose edge is a step or a slope (walked), every other edge is a cliff; a ramp square (stairs, a ramp, a ladder)
-## is a way up along its line (dx, dy is the way it goes up). Rules and numbers in HeightData:
+## is a way up along its line (dx, dy is the way it goes up). "diag" (v0.68.1) holds the half squares the Cartographer
+## draws on the corners of round terraces: "x,y" -> [corner, level], the corner (0 NW, 1 NE, 2 SE, 3 SW) whose triangle
+## is down at that level, so the edge you meet is the diagonal line you see. Rules and numbers in HeightData:
 ##  - walking: up a cliff never; down one, only by pushing on at the edge for a moment, or by dashing over it;
 ##  - creatures never walk off an edge, but a push can throw them over (and they find their way round by the ramps);
 ##  - a fall hurts by the levels fallen; magic flies over every cliff; higher ground hits harder and reaches farther.
@@ -34,10 +36,37 @@ static func _ramps(zone: Zone) -> Dictionary:
 	return h._by
 
 
-## The level under a point; 0 in a zone without heights.
+## The level under a point; 0 in a zone without heights. In a half square, the corner triangle is the lower level.
 static func level(zone: Zone, p: Vector2) -> float:
 	if not has(zone): return 0.0
-	return float(_lv(zone, _cell(zone, p)))
+	return float(_lv_at(zone, p))
+
+
+static func _lv_at(zone: Zone, p: Vector2) -> int:
+	var c := _cell(zone, p)
+	var dg = _diag(zone).get(c)
+	if dg != null and in_corner(p / TILE - Vector2(c), int(dg[0])): return int(dg[1])
+	return _lv(zone, c)
+
+
+## Is the point u (0..1 inside a square) in the triangle of corner k (0 NW, 1 NE, 2 SE, 3 SW)?
+static func in_corner(u: Vector2, k: int) -> bool:
+	match k:
+		0: return u.x + u.y < 1
+		1: return u.y < u.x
+		2: return u.x + u.y > 1
+		_: return u.x < u.y
+
+
+static func _diag(zone: Zone) -> Dictionary:
+	var h: Dictionary = zone.map.heights
+	if not h.has("_dg"):
+		var by := {}
+		for k in h.get("diag", {}):
+			var xy: PackedStringArray = k.split(",")
+			by[Vector2i(int(xy[0]), int(xy[1]))] = h.diag[k]
+		h._dg = by
+	return h._dg
 
 
 ## Is this high square's edge walked (a step or a slope) rather than a cliff?
@@ -52,12 +81,12 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 	if not has(zone): return 0
 	var ca := _cell(zone, a)
 	var cb := _cell(zone, b)
-	if ca == cb: return 0
-	var la := _lv(zone, ca)
-	var lb := _lv(zone, cb)
+	var la := _lv_at(zone, a)
+	var lb := _lv_at(zone, b)
 	if lb == la: return 0
-	# a step or a slope is walked, up or down
+	# a step or a slope is walked, up or down (the high side's square says which)
 	if _open(zone, ca if la > lb else cb): return 0
+	if ca == cb: return -1 if lb > la else la - lb
 	# stairs, ramps, ladders: a way up and down along their line
 	var R := _ramps(zone)
 	var axis := cb - ca

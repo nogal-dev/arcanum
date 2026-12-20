@@ -42,16 +42,35 @@ for o in d['objects']:
             for x, y in (line[0], line[-1]):
                 if x <= .5 or y <= .5 or x >= W - .5 or y >= H - .5: ends.append([R(x), R(y)])
 
-# Solid floor cells, merged into rectangles: runs along each row, then identical runs on following rows (one kind at a time).
+# Half squares (the Cartographer's 'lk' "d<x>,<y>": {hc, hd}): the corner hd (0 NW, 1 NE, 2 SE, 3 SW) of the square is
+# floor hc, the rest the square's own floor. Such squares leave the rectangles below and become two triangles, each solid
+# by its own floor (v0.68.1), so a diagonal shore blocks, burns or slides along the line you see.
 terrain = d.get('terrain', '')
+CORNERS = lambda x, y: [(x, y), (x + 1, y), (x + 1, y + 1), (x, y + 1)]
+def floor_kind(ch):
+    for kind, floors in ((TALL, TALL_FLOORS), (LOW, LOW_FLOORS), (LAVA, LAVA_FLOORS), (ICE, ICE_FLOORS)):
+        if ch in floors: return kind
+    return None
+diag, tris = {}, []
+for key, v in (d.get('lk') or {}).items():
+    if not key.startswith('d') or not isinstance(v, dict) or 'hd' not in v: continue
+    x, y = (int(n) for n in key[1:].split(','))
+    if not (0 <= x < W and 0 <= y < H): continue
+    k, cs = int(v['hd']) % 4, CORNERS(x, y)
+    diag[(x, y)] = (k, v.get('hc', terrain[y * W + x]))
+    for ch, pts in ((v.get('hc', ''), [cs[(k - 1) % 4], cs[k], cs[(k + 1) % 4]]), (terrain[y * W + x], [cs[(k + 1) % 4], cs[(k + 2) % 4], cs[(k + 3) % 4]])):
+        kind = floor_kind(ch) if ch else None
+        if kind is not None: tris.append([R(c) for p in pts for c in p] + [kind])
+
+# Solid floor cells, merged into rectangles: runs along each row, then identical runs on following rows (one kind at a time).
 for kind, floors in ((TALL, TALL_FLOORS), (LOW, LOW_FLOORS), (LAVA, LAVA_FLOORS), (ICE, ICE_FLOORS)):
     runs = {}
     for y in range(H):
         x = 0
         while x < W:
-            if terrain[y * W + x] in floors:
+            if terrain[y * W + x] in floors and (x, y) not in diag:
                 x0 = x
-                while x < W and terrain[y * W + x] in floors: x += 1
+                while x < W and terrain[y * W + x] in floors and (x, y) not in diag: x += 1
                 runs.setdefault((x0, x), []).append(y)
             else: x += 1
     for (x0, x1), ys in runs.items():
@@ -132,9 +151,17 @@ if d.get('el') and any(ch != '0' for ch in d['el']):
         if o.get('k') != 'p' or not (t in PASS or 'stair' in t.lower() or 'ramp' in t.lower()): continue
         dx, dy = UP.get(int(o.get('r', 0)) % 4, (0, -1))
         for k in range(int(o.get('h', 2))): ramps.append([int(o['x']) - dx * k, int(o['y']) - dy * k, dx, dy])
-    heights = {'w': W, 'h': H, 'cells': [ord(ch) & 3 for ch in d['el']], 'open': ''.join('1' if ch in '04' else '0' for ch in ck), 'ramps': ramps}
+    cells = [ord(ch) & 3 for ch in d['el']]
+    L = lambda x, y: cells[y * W + x] if 0 <= x < W and 0 <= y < H else 0
+    # a half square on a high square: its corner triangle is down at the level of the squares beside that corner
+    hdiag = {}
+    for (x, y), (k, _) in diag.items():
+        dx, dy = [(-1, -1), (1, -1), (1, 1), (-1, 1)][k]
+        low = max(L(x + dx, y), L(x, y + dy))
+        if low < L(x, y): hdiag[f'{x},{y}'] = [k, low]
+    heights = {'w': W, 'h': H, 'cells': cells, 'open': ''.join('1' if ch in '04' else '0' for ch in ck), 'ramps': ramps, 'diag': hdiag}
 json.dump({'name': name, 'img': f'res://assets/maps/{name}.webp', 'w': R(W), 'h': R(H), 'rects': rects, 'circles': circles, 'places': places,
-           'roadEnds': ends, 'exits': exits, 'layout': layout, 'heights': heights}, open(f'godot/zones/{name}.json', 'w'))
+           'roadEnds': ends, 'exits': exits, 'layout': layout, 'heights': heights, 'tris': tris}, open(f'godot/zones/{name}.json', 'w'))
 im.save(f'godot/assets/maps/{name}.webp', 'WEBP', quality=80, method=6)
 print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'by kind', [sum(1 for c in rects + circles if c[-1] == k) for k in (0, 1, 2, 3)], 'places', len(places), 'road ends', ends,
       'exits', exits, 'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')
