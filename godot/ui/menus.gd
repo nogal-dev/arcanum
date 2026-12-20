@@ -215,7 +215,9 @@ func _slot_card(n: int) -> Control:
 	t.alignment = BoxContainer.ALIGNMENT_CENTER
 	row.add_child(t)
 	if m:
+		Gendered.force = m.get("gender", "m")
 		var who := tr("{el} mage").format({"el": tr(Magic.def(m.el).name)}) if m.el else tr("Mage")
+		Gendered.force = ""
 		t.add_child(Kit.label(tr("Slot {n}").format({"n": n}) + " · " + who, 16, Look.INK, Look.TITLE))
 		t.add_child(Kit.label(tr("Level {lvl} · {zone} · Arcane insight {i}").format({"lvl": int(m.lvl), "zone": Zone.shown_name(WorldData.ZONES.get(m.zone, {"name": m.zone})), "i": int(m.insight)}), 14))
 		t.add_child(Kit.label(tr("{t} played · last played {ago}").format({"t": Kit.hm(m.get("played", 0)), "ago": Kit.ago(m.lastSeen)}), 13, Look.MUT))
@@ -264,7 +266,7 @@ func _new_in(n: int) -> void:
 	Save.delete_slot(n)
 	Save.load_slot(n)
 	Save.d.race = "human"
-	Save.d.name = Names.for_race("human")
+	Save.d.name = Names.mine("human")
 	_name_rolled = true
 	show_view("start")
 
@@ -433,7 +435,7 @@ func _start() -> Control:
 	var d := Save.d
 	if not d.get("race"): d.race = "human"
 	if not d.get("name"):
-		d.name = Names.for_race(d.race)
+		d.name = Names.mine(d.race)
 		_name_rolled = true
 	var p := Kit.panel(900)
 	var v := Kit.vbox(6)
@@ -448,6 +450,10 @@ func _start() -> Control:
 	var nm := Kit.hbox(14)
 	nm.add_child(Kit.label(tr("Your name"), 16, Look.MUT))
 	nm.add_child(name_field(Look.INK, Look.LINE, func(): _name_rolled = false, func(): _name_rolled = true))
+	nm.add_child(gender_row(Look.MUT, func():
+		if _name_rolled: Save.d.name = Names.mine(Save.d.race)
+		refresh()
+		_refocus.call_deferred("gender:" + Save.d.get("gender", "m"))))
 	v.add_child(nm)
 	v.add_child(_fe(tr("Choose your race")))
 	var races := GridContainer.new()
@@ -482,6 +488,19 @@ func _fe(t: String) -> Control:
 	return m
 
 
+## Your mage is a man or a woman (v0.67.1): the words people use for you follow it (Gendered). Also on the Profile page.
+static func gender_row(ink: Color, changed: Callable, style := "btn") -> HBoxContainer:
+	var row := Kit.hbox(10)
+	var cur: String = Save.d.get("gender", "m")
+	for g in ["m", "f"]:
+		var b := Kit.button(("● " if cur == g else "") + TranslationServer.translate("A man" if g == "m" else "A woman"), func():
+			Save.d.gender = g
+			changed.call(), style)
+		b.set_meta("key", "gender:" + g)
+		row.add_child(b)
+	return row
+
+
 ## The name: an editable line with a die that rolls another name for your race. Also used on the Profile page.
 static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callable) -> Control:
 	var row := Kit.hbox(6)
@@ -505,7 +524,7 @@ static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callabl
 		typed.call())
 	le.focus_exited.connect(func():
 		if le.text.strip_edges() == "":
-			Save.d.name = Names.for_race(Save.d.race)
+			Save.d.name = Names.mine(Save.d.race)
 			le.text = Save.d.name)
 	row.add_child(le)
 	var die := Button.new()
@@ -524,7 +543,7 @@ static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callabl
 		for q in [Vector2(-.27, -.27), Vector2(.27, .27), Vector2.ZERO, Vector2(.27, -.27), Vector2(-.27, .27)]:
 			die.draw_circle(c + q * s, Kit.px(1.6), ink))
 	die.pressed.connect(func():
-		Save.d.name = Names.for_race(Save.d.race)
+		Save.d.name = Names.mine(Save.d.race)
 		le.text = Save.d.name
 		rolled.call())
 	row.add_child(die)
@@ -557,7 +576,7 @@ func _race_card(r: String) -> Button:
 	b.add_child(v)
 	b.pressed.connect(func():
 		Save.d.race = r
-		if _name_rolled: Save.d.name = Names.for_race(r)
+		if _name_rolled: Save.d.name = Names.mine(r)
 		refresh()
 		_refocus.call_deferred("race:" + r))
 	b.set_meta("key", "race:" + r)
@@ -609,7 +628,7 @@ func _begin(e: String) -> void:
 	d.slots[0] = {"el": e, "form": "ball"}
 	d.first = e
 	d.name = str(d.get("name", "")).strip_edges()
-	if d.name == "": d.name = Names.for_race(d.race)
+	if d.name == "": d.name = Names.mine(d.race)
 	d.started = true
 	var s: Array = WorldData.ZONES.hub.spawn
 	d.zone = "hub"

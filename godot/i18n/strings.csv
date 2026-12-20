@@ -257,7 +257,7 @@ Left stick,Left stick,Stick izquierdo
 Right stick,Right stick,Stick derecho
 Grimoire,Grimoire,Grimorio
 of {name} · level {lvl} · {n} of 10 runes,of {name} · level {lvl} · {n} of 10 runes,de {name} · nivel {lvl} · {n} de 10 runas
-a wandering mage,a wandering mage,un mago errante
+a wandering mage,a wandering mage,[un mago errante|una maga errante]
 Resume,Resume,Continuar
 Options,Options,Opciones
 Save and return to the title,Save and return to the title,Guardar y volver al título
@@ -331,7 +331,7 @@ Coming next,Coming next,Lo próximo
 Landmarks,Landmarks,Hitos del camino
 "Rewards for breadth: reach them by learning widely, not deeply.","Rewards for breadth: reach them by learning widely, not deeply.","Recompensas por amplitud: se alcanzan aprendiendo en extensión, no en profundidad."
 reached,reached,alcanzado
-Level {lvl} {race} mage · first element {el},Level {lvl} {race} mage · first element {el},Mago {race} de nivel {lvl} · primer elemento {el}
+Level {lvl} {race} mage · first element {el},Level {lvl} {race} mage · first element {el},[Mago|Maga] {race} de nivel {lvl} · primer elemento {el}
 Journey,Journey,Viaje
 Seals,Seals,Sellos
 {n} of {m},{n} of {m},{n} de {m}
@@ -357,7 +357,7 @@ Learned from being hit,Learned from being hit,Aprendido al recibir golpes
 At a glance,At a glance,De un vistazo
 "Everything here comes from your level, your race, your character tree, arcane insight and seals.","Everything here comes from your level, your race, your character tree, arcane insight and seals.","Todo esto viene de tu nivel, tu raza, tu árbol de personaje, la perspicacia arcana y los sellos."
 {name} · not learned yet,{name} · not learned yet,{name} · aún sin aprender
-Unknown,Unknown,Desconocido
+Unknown,Unknown,[Desconocido|Desconocida]
 Level {n},Level {n},Nivel {n}
 "{c} / {n} experience, from defeating enemies and from quests.","{c} / {n} experience, from defeating enemies and from quests.","{c} / {n} de experiencia, por derrotar enemigos y por misiones."
 point to spend,point to spend,punto por gastar
@@ -431,8 +431,8 @@ Load game,Load game,Cargar partida
 Choose a slot for your new mage.,Choose a slot for your new mage.,Elige una ranura para tu nuevo mago.
 Choose a game to continue.,Choose a game to continue.,Elige una partida para continuar.
 Back,Back,Atrás
-{el} mage,{el} mage,Mago de {el}
-Mage,Mage,Mago
+{el} mage,{el} mage,[Mago|Maga] de {el}
+Mage,Mage,[Mago|Maga]
 Slot {n},Slot {n},Ranura {n}
 Level {lvl} · {zone} · Arcane insight {i},Level {lvl} · {zone} · Arcane insight {i},Nivel {lvl} · {zone} · Perspicacia arcana {i}
 {t} played · last played {ago},{t} played · last played {ago},{t} jugadas · última partida {ago}
@@ -468,7 +468,7 @@ Back to our layout,Back to our layout,Volver a nuestra disposición
 Press a key…,Press a key…,Pulsa una tecla…
 Press a button…,Press a button…,Pulsa un botón…
 A new mage,A new mage,Un nuevo mago
-"You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","Eres un mago errante con casi nada: un elemento y la forma más simple de magia, la bola. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
+"You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","Eres [un mago errante|una maga errante] con casi nada: un elemento y la forma más simple de magia, la bola. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
 Your name,Your name,Tu nombre
 Choose your race,Choose your race,Elige tu raza
 Your race is for good: you cannot change it later.,Your race is for good: you cannot change it later.,Tu raza es para siempre: no podrás cambiarla después.
@@ -1064,11 +1064,11 @@ combo damage with {n},combo damage with {n},daño de combo con {n}
 {n} width,{n} width,anchura de {n}
 strength of the status {n} leaves,strength of the status {n} leaves,potencia de estado con {n}
 duration of the status {n} leaves,duration of the status {n} leaves,duración de estado con {n}
-Human,Human,Humano
-Elf,Elf,Elfo
-Dwarf,Dwarf,Enano
-Halfling,Halfling,Mediano
-Orc,Orc,Orco
+Human,Human,[Humano|Humana]
+Elf,Elf,[Elfo|Elfa]
+Dwarf,Dwarf,[Enano|Enana]
+Halfling,Halfling,[Mediano|Mediana]
+Orc,Orc,[Orco|Orca]
 Steady growth,Steady growth,Crecimiento constante
 Quick to learn,Quick to learn,Aprendizaje rápido
 Deep roots,Deep roots,Raíces profundas
@@ -1257,16 +1257,16 @@ threw steel at it,threw steel at it,le lanzaste acero
 throwing steel at it,throwing steel at it,lanzándole acero
 Pell's farmhouse,Pell's farmhouse,la granja de Pell
 Fire! The farmhouse is burning! Somebody help!,Fire! The farmhouse is burning! Somebody help!,¡Fuego! ¡La granja se quema! ¡Que alguien me ayude!
-"You saved my home, mage. I won't forget it.","You saved my home, mage. I won't forget it.","Salvaste mi casa, mago. No lo olvidaré."
+"You saved my home, mage. I won't forget it.","You saved my home, mage. I won't forget it.","Salvaste mi casa, [mago|maga]. No lo olvidaré."
 "It's gone... We'll build it again, somehow.","It's gone... We'll build it again, somehow.","Ya no queda nada... La volveremos a levantar, como sea."
 "You found Pell's farmhouse in flames, and Pell in the yard shouting for help.","You found Pell's farmhouse in flames, and Pell in the yard shouting for help.","Encontraste la granja de Pell en llamas, y a Pell en el patio pidiendo auxilio a gritos."
 helped Pell save his farmhouse,helped Pell save his farmhouse,ayudaste a Pell a salvar su granja
-"Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","¡Todo empapado, pero sigue en pie! Mejor mojada que hecha ceniza, ¡siempre! Gracias, mago."
+"Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","Everything's soaked through, but it's standing! Wet is better than ash, any day. Thank you, mage.","¡Todo empapado, pero sigue en pie! Mejor mojada que hecha ceniza, ¡siempre! Gracias, [mago|maga]."
 I'll be shovelling sand for a week... but my house is still here. Thank you.,I'll be shovelling sand for a week... but my house is still here. Thank you.,Estaré una semana palando arena... pero mi casa sigue aquí. Gracias.
 "Ice on my roof, and the fire gone! Strange magic, but it saved us.","Ice on my roof, and the fire gone! Strange magic, but it saved us.","¡Hielo en el tejado y el fuego apagado! Magia rara, pero nos salvó."
 "The whole place smells of wet smoke and hangs in a fog. Still, it stands. Thank you.","The whole place smells of wet smoke and hangs in a fog. Still, it stands. Thank you.","Todo huele a humo mojado y está envuelto en niebla. Aun así, sigue en pie. Gracias."
 "Mud everywhere, and half the roof is dirt now. But it's still a roof. Thank you.","Mud everywhere, and half the roof is dirt now. But it's still a roof. Thank you.",Barro por todas partes y medio tejado es tierra ahora. Pero sigue siendo un tejado. Gracias.
-"There's nothing left... We'll start again. You tried, mage.","There's nothing left... We'll start again. You tried, mage.","No queda nada... Empezaremos de nuevo. Lo intentaste, mago."
+"There's nothing left... We'll start again. You tried, mage.","There's nothing left... We'll start again. You tried, mage.","No queda nada... Empezaremos de nuevo. Lo intentaste, [mago|maga]."
 Thank you again for saving my house that day.,Thank you again for saving my house that day.,Gracias otra vez por salvar mi casa aquel día.
 I still remember how you doused the flames with your water. Like a summer storm out of nowhere.,I still remember how you doused the flames with your water. Like a summer storm out of nowhere.,Aún me acuerdo de cómo apagaste las llamas con tu agua. Como una tormenta de verano de la nada.
 I still find sand in my boots now and then. Worth every grain.,I still find sand in my boots now and then. Worth every grain.,Todavía me encuentro arena en las botas de vez en cuando. Cada grano valió la pena.
@@ -1304,47 +1304,47 @@ Darkness taught you,Darkness taught you,Te enseñó la oscuridad
 Your light,Your light,Tu luz
 Radiant,Radiant,Radiante
 Light runs through your magic. Healing and helping come easily to you.,Light runs through your magic. Healing and helping come easily to you.,La luz corre por tu magia. Ayudar te sale solo.
-Bright,Bright,Luminoso
+Bright,Bright,[Luminoso|Luminosa]
 You lean toward the light. People's thanks follow you.,You lean toward the light. People's thanks follow you.,Te inclinas hacia la luz. La gratitud de la gente te sigue.
 Balanced,Balanced,Neutral
 Neither light nor darkness has claimed you yet.,Neither light nor darkness has claimed you yet.,Ni la luz ni la oscuridad te han reclamado todavía.
-Shadowed,Shadowed,Ensombrecido
+Shadowed,Shadowed,[Ensombrecido|Ensombrecida]
 Darkness has started to answer you. Harm teaches you more than it should.,Darkness has started to answer you. Harm teaches you more than it should.,La oscuridad ha empezado a responderte. El daño te enseña más de lo que debería.
-Dark,Dark,Oscuro
+Dark,Dark,[Oscuro|Oscura]
 "Darkness runs through your magic. What you ruin, you learn from.","Darkness runs through your magic. What you ruin, you learn from.",La oscuridad corre por tu magia. Aprendes de lo que destrozas.
 They admire you,They admire you,Te admiran
-You are welcome,You are welcome,Eres bienvenido
+You are welcome,You are welcome,Eres [bienvenido|bienvenida]
 They don't know you,They don't know you,No te conocen
 They keep away from you,They keep away from you,Te evitan
 The guards are after you,The guards are after you,La guardia va a por ti
 They raise the alarm when you come,They raise the alarm when you come,Dan la alarma cuando llegas
-You're the mage everyone talks about! It's an honour.,You're the mage everyone talks about! It's an honour.,¡Eres el mago del que habla todo el mundo! Es un honor.
-"Folk say you've saved more than one home. Thank you, mage.","Folk say you've saved more than one home. Thank you, mage.","Dicen que has salvado más de una casa. Gracias, mago."
-"Ah, the helpful mage. Good to see you.","Ah, the helpful mage. Good to see you.","Ah, el mago que ayuda. Me alegra verte."
-"I've heard good things about you, mage.","I've heard good things about you, mage.","He oído cosas buenas de ti, mago."
+You're the mage everyone talks about! It's an honour.,You're the mage everyone talks about! It's an honour.,¡Eres [el mago del que|la maga de la que] habla todo el mundo! Es un honor.
+"Folk say you've saved more than one home. Thank you, mage.","Folk say you've saved more than one home. Thank you, mage.","Dicen que has salvado más de una casa. Gracias, [mago|maga]."
+"Ah, the helpful mage. Good to see you.","Ah, the helpful mage. Good to see you.","Ah, [el mago|la maga] que ayuda. Me alegra verte."
+"I've heard good things about you, mage.","I've heard good things about you, mage.","He oído cosas buenas de ti, [mago|maga]."
 I've heard what you did. Keep walking.,I've heard what you did. Keep walking.,Ya sé lo que hiciste. Sigue tu camino.
-"I've nothing to say to you, mage.","I've nothing to say to you, mage.","No tengo nada que hablar contigo, mago."
+"I've nothing to say to you, mage.","I've nothing to say to you, mage.","No tengo nada que hablar contigo, [mago|maga]."
 Go and bother someone else.,Go and bother someone else.,Ve a molestar a otro.
 Stay away from me! Guards!,Stay away from me! Guards!,¡Aléjate de mí! ¡Guardia!
-"You're not welcome here. Harl! Harl, it's that mage!","You're not welcome here. Harl! Harl, it's that mage!","Aquí no eres bienvenido. ¡Harl! ¡Harl, es ese mago!"
-"Get inside, everyone! It's the mage!","Get inside, everyone! It's the mage!",¡Todos dentro! ¡Es el mago!
+"You're not welcome here. Harl! Harl, it's that mage!","You're not welcome here. Harl! Harl, it's that mage!","Aquí no eres [bienvenido|bienvenida]. ¡Harl! ¡Harl, es [ese mago|esa maga]!"
+"Get inside, everyone! It's the mage!","Get inside, everyone! It's the mage!",¡Todos dentro! ¡Es [el mago|la maga]!
 Lock the doors! It's that one!,Lock the doors! It's that one!,¡Cerrad las puertas! ¡Es ese!
-"I'm keeping an eye on you, mage. One step wrong.","I'm keeping an eye on you, mage. One step wrong.","Te estoy vigilando, mago. Un paso en falso y verás."
+"I'm keeping an eye on you, mage. One step wrong.","I'm keeping an eye on you, mage. One step wrong.","Te estoy vigilando, [mago|maga]. Un paso en falso y verás."
 Word's come about you. Behave yourself here.,Word's come about you. Behave yourself here.,Han llegado rumores sobre ti. Aquí pórtate bien.
 "You. Out of this village, now, before I make you.","You. Out of this village, now, before I make you.","Tú. Fuera del pueblo, ya, antes de que te saque yo."
 "I know what you've done. Leave, or I'll call the others.","I know what you've done. Leave, or I'll call the others.","Sé lo que has hecho. Vete, o llamo a los demás."
 That's the one! To arms!,That's the one! To arms!,¡Es ese! ¡A las armas!
-Ring the bell! The mage is back!,Ring the bell! The mage is back!,¡Tocad la campana! ¡El mago ha vuelto!
+Ring the bell! The mage is back!,Ring the bell! The mage is back!,¡Tocad la campana! ¡[El mago|La maga] ha vuelto!
 I've heard what you've been doing out there. I have no work for the likes of you.,I've heard what you've been doing out there. I have no work for the likes of you.,Ya sé lo que has estado haciendo por ahí. No tengo trabajo para gente como tú.
 "Magic is a gift, and you have been using it to ruin people's lives. Find another teacher.","Magic is a gift, and you have been using it to ruin people's lives. Find another teacher.","La magia es un don, y tú la has usado para arruinar la vida de la gente. Búscate otra maestra."
-You are famous here,You are famous here,Aquí eres famoso
+You are famous here,You are famous here,Aquí eres [famoso|famosa]
 They remember you,They remember you,Te recuerdan
 They greet you,They greet you,Te saludan
-You're the mage everyone talks about on the roads! It's an honour.,You're the mage everyone talks about on the roads! It's an honour.,¡Eres el mago del que se habla en todos los caminos! Es un honor.
-"The famous mage who goes about helping people! Here, of all places!","The famous mage who goes about helping people! Here, of all places!","¡El mago famoso que va ayudando a la gente! ¡Aquí, nada menos!"
-"Folk still talk about what you did for us. Thank you, mage.","Folk still talk about what you did for us. Thank you, mage.","La gente aún habla de lo que hiciste por nosotros. Gracias, mago."
+You're the mage everyone talks about on the roads! It's an honour.,You're the mage everyone talks about on the roads! It's an honour.,¡Eres [el mago del que|la maga de la que] se habla en todos los caminos! Es un honor.
+"The famous mage who goes about helping people! Here, of all places!","The famous mage who goes about helping people! Here, of all places!","¡[El mago famoso|La maga famosa] que va ayudando a la gente! ¡Aquí, nada menos!"
+"Folk still talk about what you did for us. Thank you, mage.","Folk still talk about what you did for us. Thank you, mage.","La gente aún habla de lo que hiciste por nosotros. Gracias, [mago|maga]."
 "You again! Every time you come by, things go better.","You again! Every time you come by, things go better.","¡Otra vez tú! Cada vez que pasas, las cosas van mejor."
-"Good day, mage. Thank you for your help.","Good day, mage. Thank you for your help.","Buenos días, mago. Gracias por tu ayuda."
+"Good day, mage. Thank you for your help.","Good day, mage. Thank you for your help.","Buenos días, [mago|maga]. Gracias por tu ayuda."
 "Here, take this for the road. A hot meal, on me.","Here, take this for the road. A hot meal, on me.","Toma, para el camino. Una comida caliente, invito yo."
 "You'll eat with us tonight, I insist. You've earned it.","You'll eat with us tonight, I insist. You've earned it.","Esta noche cenas con nosotros, insisto. Te lo has ganado."
 {name} gives you something for the road: double mastery and experience for {m} minutes.,{name} gives you something for the road: double mastery and experience for {m} minutes.,{name} te da algo para el camino: maestría y experiencia dobles durante {m} minutos.
@@ -1370,7 +1370,7 @@ Lightning spooks the mule!,Lightning spooks the mule!,¡El rayo espanta a la mul
 That's it! It's moving!,That's it! It's moving!,¡Eso es! ¡Se mueve!
 "Keep going, it's coming loose!","Keep going, it's coming loose!","¡Sigue, que se suelta!"
 Yes! The wheels are biting!,Yes! The wheels are biting!,¡Sí! ¡Las ruedas agarran!
-"More of that, mage!","More of that, mage!","¡Más de eso, mago!"
+"More of that, mage!","More of that, mage!","¡Más de eso, [mago|maga]!"
 It's moving... a little. Faster?,It's moving... a little. Faster?,Se mueve... un poco. ¿Más rápido?
 Slowly... it's slowly coming free.,Slowly... it's slowly coming free.,Despacio... poco a poco se va soltando.
 "Something's happening, at least!","Something's happening, at least!",¡Al menos algo pasa!
@@ -1409,7 +1409,7 @@ The mud took it before you could get it out.,The mud took it before you could ge
 The mud is frozen hard.,The mud is frozen hard.,El barro está helado y duro.
 Corbin's cart,Corbin's cart,el carro de Corbin
 "My cart's stuck! It's sinking! Help, anyone!","My cart's stuck! It's sinking! Help, anyone!","¡Mi carro está atascado! ¡Se hunde! ¡Ayuda, quien sea!"
-"It's out! You saved my load, mage. Safe roads to you.","It's out! You saved my load, mage. Safe roads to you.","¡Ha salido! Has salvado mi carga, mago. Buen camino."
+"It's out! You saved my load, mage. Safe roads to you.","It's out! You saved my load, mage. Safe roads to you.","¡Ha salido! Has salvado mi carga, [mago|maga]. Buen camino."
 It's gone under... everything I had was on it.,It's gone under... everything I had was on it.,Se ha hundido... todo lo que tenía iba en él.
 "You found Corbin's cart stuck deep in the marsh mud, and Corbin hauling at the mule.","You found Corbin's cart stuck deep in the marsh mud, and Corbin hauling at the mule.","Encontraste el carro de Corbin hundido en el barro de la marisma, y a Corbin tirando de la mula."
 helped Corbin get his cart out of the mud,helped Corbin get his cart out of the mud,ayudaste a Corbin a sacar su carro del barro
@@ -1420,7 +1420,7 @@ helped Corbin get his cart out of the mud,helped Corbin get his cart out of the 
 "Steel plates out of nowhere! I could sell those, you know. I won't.","Steel plates out of nowhere! I could sell those, you know. I won't.","¡Planchas de acero de la nada! Podría venderlas, ¿sabes? No lo haré."
 "Baked the mud dry, you did. It took a while, but it worked.","Baked the mud dry, you did. It took a while, but it worked.","Secaste el barro a fuego. Costó un rato, pero funcionó."
 Blown free! I didn't know wind could push a cart.,Blown free! I didn't know wind could push a cart.,¡Sacado a soplidos! No sabía que el viento pudiera empujar un carro.
-"It's all gone under the mud... You tried, mage.","It's all gone under the mud... You tried, mage.","Todo se lo ha tragado el barro... Lo intentaste, mago."
+"It's all gone under the mud... You tried, mage.","It's all gone under the mud... You tried, mage.","Todo se lo ha tragado el barro... Lo intentaste, [mago|maga]."
 Thank you again for getting my cart out of the marsh.,Thank you again for getting my cart out of the marsh.,Gracias otra vez por sacar mi carro de la marisma.
 I tell everyone about the ground that rose under my wheels.,I tell everyone about the ground that rose under my wheels.,Le cuento a todo el mundo lo del suelo que se levantó bajo mis ruedas.
 Every winter I think of the day the bog froze for me.,Every winter I think of the day the bog froze for me.,Cada invierno me acuerdo del día en que el cenagal se heló para mí.
@@ -1458,7 +1458,7 @@ Steel slashes through the field!,Steel slashes through the field!,¡El acero raj
 Look at that! They're turning green!,Look at that! They're turning green!,¡Mira eso! ¡Se ponen verdes!
 Yes! Keep it coming!,Yes! Keep it coming!,¡Sí! ¡Sigue así!
 The field is drinking it up!,The field is drinking it up!,¡El campo se lo bebe todo!
-"More, mage, more!","More, mage, more!","¡Más, mago, más!"
+"More, mage, more!","More, mage, more!","¡Más, [mago|maga], más!"
 A little better... maybe?,A little better... maybe?,Un poco mejor... ¿quizá?
 "Something's coming back, slowly.","Something's coming back, slowly.","Algo vuelve, despacio."
 "It helps, I think.","It helps, I think.","Ayuda, creo."
@@ -1557,7 +1557,7 @@ burned the vines out of the ice,burned the vines out of the ice,quemaste las enr
 burning the vines out of the ice,burning the vines out of the ice,quemando las enredaderas del hielo
 Wenna's field,Wenna's field,el campo de Wenna
 "My field! It's dying in this heat! Someone, please!","My field! It's dying in this heat! Someone, please!",¡Mi campo! ¡Se muere con este calor! ¡Que alguien me ayude!
-"Look at it... it's alive again. You've saved our winter, mage.","Look at it... it's alive again. You've saved our winter, mage.","Míralo... vuelve a estar vivo. Nos has salvado el invierno, mago."
+"Look at it... it's alive again. You've saved our winter, mage.","Look at it... it's alive again. You've saved our winter, mage.","Míralo... vuelve a estar vivo. Nos has salvado el invierno, [mago|maga]."
 It's dead. All of it. Not a shoot left.,It's dead. All of it. Not a shoot left.,Está muerto. Todo. No queda ni un brote.
 "You found Wenna's field on the Cinder Road dying of drought, the shoots grey and the earth cracked.","You found Wenna's field on the Cinder Road dying of drought, the shoots grey and the earth cracked.","Encontraste el campo de Wenna en el Camino de Ceniza muriéndose de sequía, los brotes grises y la tierra agrietada."
 helped Wenna save her field from the drought,helped Wenna save her field from the drought,ayudaste a Wenna a salvar su campo de la sequía
@@ -1567,7 +1567,7 @@ You brought the rain all by yourself! The field hasn't looked this good in years
 "Fresh furrows, deep and dark. It's drinking from below now.","Fresh furrows, deep and dark. It's drinking from below now.","Surcos nuevos, hondos y oscuros. Ahora bebe desde abajo."
 "A warm mist over the field, and the shoots came back. Thank you.","A warm mist over the field, and the shoots came back. Thank you.","Una niebla templada sobre el campo, y los brotes volvieron. Gracias."
 Thawing the frost with fire... I'd never have thought of that.,Thawing the frost with fire... I'd never have thought of that.,Deshelar la escarcha con fuego... Nunca se me habría ocurrido.
-"It's all dead... You tried, mage. The heat was too much.","It's all dead... You tried, mage. The heat was too much.","Está todo muerto... Lo intentaste, mago. El calor pudo más."
+"It's all dead... You tried, mage. The heat was too much.","It's all dead... You tried, mage. The heat was too much.","Está todo muerto... Lo intentaste, [mago|maga]. El calor pudo más."
 "The field's still green, thanks to you.","The field's still green, thanks to you.","El campo sigue verde, gracias a ti."
 Every time it rains I think of you.,Every time it rains I think of you.,Cada vez que llueve me acuerdo de ti.
 We had the best harvest on the whole road.,We had the best harvest on the whole road.,Tuvimos la mejor cosecha de todo el camino.
@@ -1581,7 +1581,7 @@ You burned the last of our crop!,You burned the last of our crop!,¡Quemaste lo 
 I'll tell everyone on the road what you did here!,I'll tell everyone on the road what you did here!,¡Le contaré a todo el camino lo que hiciste aquí!
 the Rimewater well,the Rimewater well,el pozo de Aguaescarcha
 The well's frozen over! We've no water! Help!,The well's frozen over! We've no water! Help!,¡El pozo se ha helado! ¡No tenemos agua! ¡Ayuda!
-"Water! Real water! Thank you, mage, from all of us.","Water! Real water! Thank you, mage, from all of us.","¡Agua! ¡Agua de verdad! Gracias, mago, de parte de todos."
+"Water! Real water! Thank you, mage, from all of us.","Water! Real water! Thank you, mage, from all of us.","¡Agua! ¡Agua de verdad! Gracias, [mago|maga], de parte de todos."
 Frozen to the bottom. We'll be melting snow all winter.,Frozen to the bottom. We'll be melting snow all winter.,Helado hasta el fondo. Pasaremos el invierno derritiendo nieve.
 "You found the Rimewater well frozen over, Ilse hacking at the ice with a bucket.","You found the Rimewater well frozen over, Ilse hacking at the ice with a bucket.","Encontraste el pozo de Aguaescarcha helado, con Ilse golpeando el hielo con un cubo."
 helped Ilse open the frozen well,helped Ilse open the frozen well,ayudaste a Ilse a abrir el pozo helado
@@ -1591,7 +1591,7 @@ Cracked it open like an egg! The ice is still floating in there.,Cracked it open
 "A steel spike, right through! I've kept it by the well.","A steel spike, right through! I've kept it by the well.","¡Una púa de acero, de lado a lado! La he guardado junto al pozo."
 "Lightning, into my well! It worked, but I nearly lost my eyebrows.","Lightning, into my well! It worked, but I nearly lost my eyebrows.","¡Rayos, en mi pozo! Funcionó, pero casi me quedo sin cejas."
 "Scoured the ice away with sand! Took a while, but it worked.","Scoured the ice away with sand! Took a while, but it worked.","¡Lijaste el hielo con arena! Costó un rato, pero funcionó."
-"Frozen solid... You tried, mage.","Frozen solid... You tried, mage.","Helado del todo... Lo intentaste, mago."
+"Frozen solid... You tried, mage.","Frozen solid... You tried, mage.","Helado del todo... Lo intentaste, [mago|maga]."
 Thank you again for the well.,Thank you again for the well.,Gracias otra vez por el pozo.
 "Cold mornings, I still think of that warm steam.","Cold mornings, I still think of that warm steam.",Las mañanas frías aún me acuerdo de aquel vapor templado.
 The stones still have the scorch marks. We call them your marks.,The stones still have the scorch marks. We call them your marks.,Las piedras aún tienen las marcas del fuego. Las llamamos tus marcas.
@@ -1629,7 +1629,7 @@ Roots bind the rocks in place!,Roots bind the rocks in place!,¡Las raíces atan
 The wind brings more stones down!,The wind brings more stones down!,¡El viento hace caer más piedras!
 That's it! The road's opening!,That's it! The road's opening!,¡Eso es! ¡El camino se abre!
 Yes! Move them!,Yes! Move them!,¡Sí! ¡Apártalas!
-"Keep going, mage!","Keep going, mage!","¡Sigue, mago!"
+"Keep going, mage!","Keep going, mage!","¡Sigue, [mago|maga]!"
 Ha! Look at it go!,Ha! Look at it go!,¡Ja! ¡Mira cómo se mueve!
 A bit at a time... it'll do.,A bit at a time... it'll do.,Poco a poco... servirá.
 "Slowly, but it's clearing.","Slowly, but it's clearing.","Despacio, pero se va despejando."
@@ -1639,7 +1639,7 @@ Careful! More's coming down!,Careful! More's coming down!,¡Cuidado! ¡Cae más!
 "Stop, the hill's moving!","Stop, the hill's moving!","¡Para, que el monte se mueve!"
 Are you trying to bring the whole hill down?!,Are you trying to bring the whole hill down?!,¿¡Quieres tirar el monte entero!?
 "Stop that, you'll bury us!","Stop that, you'll bury us!","¡Para, que nos vas a enterrar!"
-What kind of mage are you?!,What kind of mage are you?!,¿¡Qué clase de mago eres!?
+What kind of mage are you?!,What kind of mage are you?!,¿¡Qué clase de [mago|maga] eres!?
 The hill's giving way!,The hill's giving way!,¡El monte cede!
 "Get back, it's coming down!","Get back, it's coming down!","¡Atrás, que se viene abajo!"
 "Hurry, before the rest falls!","Hurry, before the rest falls!","¡Deprisa, antes de que caiga el resto!"
@@ -1686,7 +1686,7 @@ Steam only makes more fog!,Steam only makes more fog!,¡El vapor solo hace más 
 I can see the road! Keep going!,I can see the road! Keep going!,¡Veo el camino! ¡Sigue!
 It's lifting!,It's lifting!,¡Se levanta!
 Yes! There's the edge!,Yes! There's the edge!,¡Sí! ¡Ahí está el borde!
-"More, mage!","More, mage!","¡Más, mago!"
+"More, mage!","More, mage!","¡Más, [mago|maga]!"
 A little clearer... I think.,A little clearer... I think.,Un poco más claro... creo.
 Something's shifting.,Something's shifting.,Algo se mueve.
 "Slowly, but it's thinning.","Slowly, but it's thinning.","Despacio, pero se aclara."
@@ -1726,7 +1726,7 @@ The fog swallowed the road before you could clear it.,The fog swallowed the road
 {name} was led astray,{name} was led astray,{name} acabó extraviada
 the quarry road,the quarry road,el camino de la cantera
 The road's blocked! And the hill's still moving! Help!,The road's blocked! And the hill's still moving! Help!,¡El camino está cortado! ¡Y el monte se sigue moviendo! ¡Ayuda!
-"Clear! You've opened the road, mage. The quarry thanks you.","Clear! You've opened the road, mage. The quarry thanks you.","¡Despejado! Has abierto el camino, mago. La cantera te lo agradece."
+"Clear! You've opened the road, mage. The quarry thanks you.","Clear! You've opened the road, mage. The quarry thanks you.","¡Despejado! Has abierto el camino, [mago|maga]. La cantera te lo agradece."
 Buried. It'll be weeks before we dig it out.,Buried. It'll be weeks before we dig it out.,Enterrado. Tardaremos semanas en desenterrarlo.
 "You found the quarry road blocked by a rockslide, and Dunstan staring up at the hill as it kept moving.","You found the quarry road blocked by a rockslide, and Dunstan staring up at the hill as it kept moving.","Encontraste el camino de la cantera cortado por un desprendimiento, y a Dunstan mirando el monte, que seguía moviéndose."
 helped Dunstan clear the rockslide off the quarry road,helped Dunstan clear the rockslide off the quarry road,ayudaste a Dunstan a despejar el desprendimiento del camino de la cantera
@@ -1735,7 +1735,7 @@ Rolled them aside like pebbles! They're still lined up by the road.,Rolled them 
 Blasted to gravel! We've been using it to mend the road.,Blasted to gravel! We've been using it to mend the road.,¡Hechas grava! La estamos usando para arreglar el camino.
 "A river of mud, and the rocks just went with it! Messy, but it worked.","A river of mud, and the rocks just went with it! Messy, but it worked.","¡Un río de barro, y las rocas se fueron con él! Un desastre, pero funcionó."
 A ramp of sand right over them! The carts roll over it now.,A ramp of sand right over them! The carts roll over it now.,¡Una rampa de arena por encima! Ahora los carros pasan por ella.
-"All buried... You tried, mage.","All buried... You tried, mage.","Todo enterrado... Lo intentaste, mago."
+"All buried... You tried, mage.","All buried... You tried, mage.","Todo enterrado... Lo intentaste, [mago|maga]."
 The road's been clear ever since you came by.,The road's been clear ever since you came by.,El camino está despejado desde que pasaste.
 The rocks are still where you lined them up.,The rocks are still where you lined them up.,Las rocas siguen donde las pusiste en fila.
 We kept one of your wedges at the quarry gate.,We kept one of your wedges at the quarry gate.,Guardamos una de tus cuñas en la puerta de la cantera.
@@ -1748,7 +1748,7 @@ Get away from the quarry!,Get away from the quarry!,¡Lejos de la cantera!
 I'll tell everyone on the road what you did!,I'll tell everyone on the road what you did!,¡Le contaré a todo el camino lo que hiciste!
 Odo's caravan,Odo's caravan,la caravana de Odo
 I can't see the road! The cliff's somewhere here! Help us!,I can't see the road! The cliff's somewhere here! Help us!,¡No veo el camino! ¡El precipicio está por aquí! ¡Ayudadnos!
-"The road! I can see the road! Thank you, mage, we'd have gone over.","The road! I can see the road! Thank you, mage, we'd have gone over.","¡El camino! ¡Veo el camino! Gracias, mago, nos habríamos despeñado."
+"The road! I can see the road! Thank you, mage, we'd have gone over.","The road! I can see the road! Thank you, mage, we'd have gone over.","¡El camino! ¡Veo el camino! Gracias, [mago|maga], nos habríamos despeñado."
 We wandered all night. Lost a mule over the edge.,We wandered all night. Lost a mule over the edge.,Anduvimos perdidos toda la noche. Perdimos una mula por el precipicio.
 "You found Odo's caravan lost in a thick fog on the Stormcrag road, a step from the cliffs.","You found Odo's caravan lost in a thick fog on the Stormcrag road, a step from the cliffs.","Encontraste la caravana de Odo perdida en una niebla espesa en el camino de Risco Tormenta, a un paso de los precipicios."
 helped Odo's caravan find the road in the fog,helped Odo's caravan find the road in the fog,ayudaste a la caravana de Odo a encontrar el camino en la niebla
@@ -1756,7 +1756,7 @@ helped Odo's caravan find the road in the fog,helped Odo's caravan find the road
 You burned the fog off like morning sun. Warmest I've been in days.,You burned the fog off like morning sun. Warmest I've been in days.,Disipaste la niebla como el sol de la mañana. Hacía días que no pasaba tanto calor.
 "Every flash showed us the road. Terrifying, but it worked.","Every flash showed us the road. Terrifying, but it worked.","Cada destello nos enseñaba el camino. Aterrador, pero funcionó."
 "The grass drank the fog right out of the air! Strange, and wonderful.","The grass drank the fog right out of the air! Strange, and wonderful.","¡La hierba se bebió la niebla del aire! Extraño, y maravilloso."
-"We were lost all night... You tried, mage.","We were lost all night... You tried, mage.","Estuvimos perdidos toda la noche... Lo intentaste, mago."
+"We were lost all night... You tried, mage.","We were lost all night... You tried, mage.","Estuvimos perdidos toda la noche... Lo intentaste, [mago|maga]."
 We'd have gone over the edge without you.,We'd have gone over the edge without you.,Sin ti nos habríamos despeñado.
 "Whenever the wind picks up on the crag, I think of you.","Whenever the wind picks up on the crag, I think of you.","Cada vez que sopla el viento en el risco, me acuerdo de ti."
 The road still has a scorched patch where you burned the fog off.,The road still has a scorched patch where you burned the fog off.,El camino aún tiene una mancha quemada donde disipaste la niebla.
@@ -2033,29 +2033,29 @@ More fog on a road already lost is remembered.,More fog on a road already lost i
 Fame here,Fame here,Fama aquí
 Opinion,Opinion,Opinión
 In {place}: {stage}.,In {place}: {stage}.,En {place}: {stage}.
-Famous,Famous,Famoso
-Known,Known,Conocido
+Famous,Famous,[Famoso|Famosa]
+Known,Known,[Conocido|Conocida]
 Heard of,Heard of,Te han oído nombrar
-Well liked,Well liked,Querido
+Well liked,Well liked,[Querido|Querida]
 Wary,Wary,Recelo
-Hated,Hated,Odiado
+Hated,Hated,[Odiado|Odiada]
 They eye you warily,They eye you warily,Te miran con recelo
 They keep an eye on you,They keep an eye on you,Te vigilan
 They fear you and need you,They fear you and need you,Te temen y te necesitan
-"So you're the mage. I've heard good things, and bad ones.","So you're the mage. I've heard good things, and bad ones.",Así que tú eres el mago. He oído cosas buenas… y de las otras.
+"So you're the mage. I've heard good things, and bad ones.","So you're the mage. I've heard good things, and bad ones.",Así que tú eres [el mago|la maga]. He oído cosas buenas… y de las otras.
 Pell says you saved him. Others say otherwise.,Pell says you saved him. Others say otherwise.,Pell dice que lo salvaste. Otros dicen otra cosa.
-"We know what you can do, mage. Both ways.","We know what you can do, mage. Both ways.","Sabemos de lo que eres capaz, mago. Para bien y para mal."
+"We know what you can do, mage. Both ways.","We know what you can do, mage. Both ways.","Sabemos de lo que eres capaz, [mago|maga]. Para bien y para mal."
 "Help us or burn us, which is it today?","Help us or burn us, which is it today?",¿Hoy toca ayudarnos o quemarnos?
-"We need you, mage. Gods help us, we need you.","We need you, mage. Gods help us, we need you.","Te necesitamos, mago. Que los dioses nos amparen, te necesitamos."
+"We need you, mage. Gods help us, we need you.","We need you, mage. Gods help us, we need you.","Te necesitamos, [mago|maga]. Que los dioses nos amparen, te necesitamos."
 Everyone knows your name. Nobody knows what you'll do next.,Everyone knows your name. Nobody knows what you'll do next.,Todos conocen tu nombre. Nadie sabe qué harás después.
 I've heard both stories about you. Don't make me pick one.,I've heard both stories about you. Don't make me pick one.,He oído las dos historias sobre ti. No me hagas elegir una.
 I'd rather have you with us than against us. Remember that.,I'd rather have you with us than against us. Remember that.,Prefiero tenerte de nuestro lado que en contra. Recuérdalo.
 "I've work, if you can be trusted with it. Can you?","I've work, if you can be trusted with it. Can you?","Tengo trabajo, si se te puede confiar. ¿Se puede?"
 "Magic can mend or ruin. I'll teach you, and hope you choose well.","Magic can mend or ruin. I'll teach you, and hope you choose well.","La magia puede sanar o arruinar. Te enseñaré, y espero que elijas bien."
 What would you learn?,What would you learn?,¿Qué quieres aprender?
-"Good day, mage!","Good day, mage!","¡Buenos días, mago!"
-It's the mage!,It's the mage!,¡Es el mago!
-"Look, everyone, it's the mage!","Look, everyone, it's the mage!","¡Mirad todos, es el mago!"
+"Good day, mage!","Good day, mage!","¡Buenos días, [mago|maga]!"
+It's the mage!,It's the mage!,¡Es [el mago|la maga]!
+"Look, everyone, it's the mage!","Look, everyone, it's the mage!","¡Mirad todos, es [el mago|la maga]!"
 You came back!,You came back!,¡Has vuelto!
 Hm.,Hm.,Hum.
 Keep an eye on that one.,Keep an eye on that one.,No le quites ojo a ese.
@@ -2067,7 +2067,7 @@ Lock the door!,Lock the door!,¡Cierra la puerta!
 Take it and go!,Take it and go!,¡Tómalo y vete!
 An abandoned bundle,An abandoned bundle,Un paquete abandonado
 {name} left you something so that you go: double mastery and experience for {m} minutes.,{name} left you something so that you go: double mastery and experience for {m} minutes.,{name} te ha dejado algo para que te vayas: doble maestría y experiencia durante {m} minutos.
-"Last warning, mage. Turn round and walk.","Last warning, mage. Turn round and walk.","Último aviso, mago. Date la vuelta y camina."
+"Last warning, mage. Turn round and walk.","Last warning, mage. Turn round and walk.","Último aviso, [mago|maga]. Date la vuelta y camina."
 That's it. You're leaving.,That's it. You're leaving.,Se acabó. Te vas.
 {name} walks you out of {place}. You can't come back until tomorrow.,{name} walks you out of {place}. You can't come back until tomorrow.,{name} te saca de {place}. No puedes volver hasta mañana.
 They won't let you into {place} until tomorrow.,They won't let you into {place} until tomorrow.,No te dejan entrar en {place} hasta mañana.
@@ -2084,10 +2084,10 @@ Cultist,Cultist,Sectario
 The quarry camp,The quarry camp,El campamento de la cantera
 The reed camp,The reed camp,El campamento del juncal
 Enough! I yield!,Enough! I yield!,¡Basta! ¡Me rindo!
-"Mercy, mage, mercy!","Mercy, mage, mercy!","¡Piedad, mago, piedad!"
+"Mercy, mage, mercy!","Mercy, mage, mercy!","¡Piedad, [mago|maga], piedad!"
 Don't kill me! I give up!,Don't kill me! I give up!,¡No me mates! ¡Me rindo!
 "Please... I've got nothing worth dying for. Let me go and you won't see me again. Or hand me in, if you must. Just don't...","Please... I've got nothing worth dying for. Let me go and you won't see me again. Or hand me in, if you must. Just don't...","Por favor... No tengo nada por lo que valga la pena morir. Déjame ir y no me volverás a ver. O entrégame, si tienes que hacerlo. Pero no..."
-"You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","Nos has deshecho. Bien. Haz lo que has venido a hacer, mago, pero sabe que los caminos recuerdan quién tuvo piedad."
+"You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","Nos has deshecho. Bien. Haz lo que has venido a hacer, [mago|maga], pero sabe que los caminos recuerdan quién tuvo piedad."
 Let them go,Let them go,Dejarlo ir
 Tie them up for the guards,Tie them up for the guards,Atarlo para los guardias
 Finish them,Finish them,Acabar con él
@@ -2095,14 +2095,14 @@ Finish them,Finish them,Acabar con él
 "{name} sits tied up, waiting for the guards.","{name} sits tied up, waiting for the guards.","{name} queda atado, esperando a los guardias."
 You killed someone who had given up.,You killed someone who had given up.,Has matado a alguien que se había rendido.
 {camp} is broken.,{camp} is broken.,{camp} queda deshecho.
-"Easy, friend.","Easy, friend.","Tranquilo, amigo."
+"Easy, friend.","Easy, friend.","[Tranquilo, amigo|Tranquila, amiga]."
 One of ours. Go on.,One of ours. Go on.,Es de los nuestros. Pasa.
 The chief speaks well of you.,The chief speaks well of you.,El jefe habla bien de ti.
 Intruder!,Intruder!,¡Intruso!
 "To arms, lads!","To arms, lads!","¡A las armas, chicos!"
 In the camp! Get up!,In the camp! Get up!,¡En el campamento! ¡Arriba!
 There's one! Get him!,There's one! Get him!,¡Ahí va uno! ¡A por él!
-"Your purse, mage!","Your purse, mage!","¡La bolsa, mago!"
+"Your purse, mage!","Your purse, mage!","¡La bolsa, [mago|maga]!"
 "Fresh meat on the road, lads!","Fresh meat on the road, lads!","¡Carne fresca en el camino, chicos!"
 The Sunward Rise,The Sunward Rise,La Loma Solana
 The Sunward Tower,The Sunward Tower,La Torre Solana
@@ -2114,8 +2114,8 @@ The Sunward Tower: the observatory,The Sunward Tower: the observatory,La Torre S
 Upstairs,Upstairs,Arriba
 Downstairs,Downstairs,Abajo
 Apprentice,Apprentice,Aprendiz
-Brother or Sister,Brother or Sister,Hermano o Hermana
-Master,Master,Maestro
+Brother or Sister,[Brother|Sister],[Hermano|Hermana]
+Master,Master,[Maestro|Maestra]
 Doorkeeper Osric,Doorkeeper Osric,Portero Osric
 Doorkeeper,Doorkeeper,Portero
 Sister Liane,Sister Liane,Hermana Liane
@@ -2145,10 +2145,10 @@ The doorkeeper bars the stairs: the floors above belong to the Order.,The doorke
 The higher floors are for those of higher rank in the Order.,The higher floors are for those of higher rank in the Order.,Las plantas más altas son para quienes tienen más rango en la Orden.
 "You lean toward the light, child, and people have noticed. North of Stormcrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","You lean toward the light, child, and people have noticed. North of Stormcrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","Tiras hacia la luz, criatura, y la gente se ha dado cuenta. Al norte de Stormcrag, subiendo por el viejo camino empedrado, está la Torre Solana. Su Orden querrá conocerte."
 I'll go and see,I'll go and see,Iré a verla
-Sit a moment if you are hurt. Light mends what it touches.,Sit a moment if you are hurt. Light mends what it touches.,Siéntate un momento si estás herido. La luz cura lo que toca.
+Sit a moment if you are hurt. Light mends what it touches.,Sit a moment if you are hurt. Light mends what it touches.,Siéntate un momento si estás [herido|herida]. La luz cura lo que toca.
 Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,"Todos los conjuros que la Orden ha escrito alguna vez están en estas estanterías. La mayoría, incluso en orden."
 Magic is learned by using it. I only show you where to point it.,Magic is learned by using it. I only show you where to point it.,La magia se aprende usándola. Yo solo te enseño hacia dónde apuntarla.
-Are you new too? The Master makes us practise the ball until our hands shake.,Are you new too? The Master makes us practise the ball until our hands shake.,¿Tú también eres nuevo? El maestro nos hace practicar la bola hasta que nos tiemblan las manos.
+Are you new too? The Master makes us practise the ball until our hands shake.,Are you new too? The Master makes us practise the ball until our hands shake.,¿Tú también eres [nuevo|nueva]? El maestro nos hace practicar la bola hasta que nos tiemblan las manos.
 Don't touch the targets. Pim set one on fire last week.,Don't touch the targets. Pim set one on fire last week.,No toques las dianas. Pim le prendió fuego a una la semana pasada.
 "Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.","Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.","Cuidado dónde pisas. La mitad de lo que hay en estas mesas está sin acabar, y la otra mitad está sin acabar y es peligrosa."
 "From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","Desde aquí arriba se ve todo el valle. Algún día habrá una ciudad junto a esta loma. Hasta entonces, la torre vigila."
@@ -2169,8 +2169,8 @@ You found Thessaly's page. Take it back to Master Edric.,You found Thessaly's pa
 Thessaly's page,Thessaly's page,La página de Thessaly
 Contracts are for the Order. Speak to the doorkeeper downstairs first.,Contracts are for the Order. Speak to the doorkeeper downstairs first.,"Los contratos son para la Orden. Habla antes con el portero, abajo."
 "The Order has watched you work. From today you are a {rank}. The workshop, upstairs, is open to you.","The Order has watched you work. From today you are a {rank}. The workshop, upstairs, is open to you.","La Orden te ha visto trabajar. Desde hoy eres {rank}. El taller, arriba, está abierto para ti."
-From today you are a Master of the Order. The Grand Master waits for you in the observatory.,From today you are a Master of the Order. The Grand Master waits for you in the observatory.,Desde hoy eres Maestro de la Orden. La gran maestra te espera en el observatorio.
-"So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","Así que eres de quien hablan. La luz no es un don, Maestro. Es trabajo, y tú lo has hecho."
+From today you are a Master of the Order. The Grand Master waits for you in the observatory.,From today you are a Master of the Order. The Grand Master waits for you in the observatory.,Desde hoy eres [Maestro|Maestra] de la Orden. La gran maestra te espera en el observatorio.
+"So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","Así que eres de quien hablan. La luz no es un don, [Maestro|Maestra]. Es trabajo, y tú lo has hecho."
 Your deeds have turned away from the light. Leave the cloak here until they turn back.,Your deeds have turned away from the light. Leave the cloak here until they turn back.,Lo que haces se ha apartado de la luz. Deja aquí la capa hasta que vuelva a ella.
 The Order gives you back your cloak.,The Order gives you back your cloak.,La Orden te devuelve la capa.
 The Order's cloak,The Order's cloak,La capa de la Orden
@@ -2178,9 +2178,9 @@ Wear it,Wear it,Llevarla
 Leave it off,Leave it off,No llevarla
 The Order keeps it while your karma is below +20.,The Order keeps it while your karma is below +20.,La Orden la guarda mientras tu karma esté por debajo de +20.
 The Circle of Ash,The Circle of Ash,El Círculo de Ceniza
-Initiate,Initiate,Iniciado o Iniciada
-Adept,Adept,Adepto o Adepta
-Lord or Lady of Ash,Lord or Lady of Ash,Señor o Señora de Ceniza
+Initiate,Initiate,[Iniciado|Iniciada]
+Adept,Adept,[Adepto|Adepta]
+Lord or Lady of Ash,[Lord|Lady] of Ash,[Señor|Señora] de Ceniza
 "A stranger in a wide hat falls into step beside you. ""People are starting to fear your name. Good. There are others like you. South of Saltmarsh, past the reeds, there is a way only those who know it can see."" A sealed letter is in your hand, and the stranger is gone.","A stranger in a wide hat falls into step beside you. ""People are starting to fear your name. Good. There are others like you. South of Saltmarsh, past the reeds, there is a way only those who know it can see."" A sealed letter is in your hand, and the stranger is gone.","Alguien con un sombrero de ala ancha se pone a tu paso. «La gente empieza a temer tu nombre. Bien. Hay otros como tú. Al sur de Marisma Salada, pasados los juncos, hay un camino que solo ve quien lo conoce.» Tienes una carta sellada en la mano, y ya no hay nadie a tu lado."
 Take the letter,Take the letter,Coger la carta
 You know the hidden way south of Saltmarsh.,You know the hidden way south of Saltmarsh.,Conoces el camino escondido al sur de Marisma Salada.
@@ -2196,7 +2196,7 @@ Nothing for now. Go and make some noise; work finds those who are feared.,Nothin
 "Done, and done well. The Circle remembers who is useful.","Done, and done well. The Circle remembers who is useful.","Hecho, y bien hecho. El Círculo recuerda a quien le es útil."
 I don't give work to strangers. Speak to the Contact first.,I don't give work to strangers. Speak to the Contact first.,No doy trabajo a extraños. Habla antes con el Contacto.
 You've made yourself useful. From today you are an {rank}. The sanctum is open to you.,You've made yourself useful. From today you are an {rank}. The sanctum is open to you.,Te has hecho útil. Desde hoy eres {rank}. El santuario está abierto para ti.
-From today you are a Lord or Lady of Ash. The Archmage will see you in the sanctum.,From today you are a Lord or Lady of Ash. The Archmage will see you in the sanctum.,Desde hoy eres de los Señores de Ceniza. El Archimago te verá en el santuario.
+From today you are a Lord or Lady of Ash. The Archmage will see you in the sanctum.,From today you are a [Lord|Lady] of Ash. The Archmage will see you in the sanctum.,Desde hoy eres [Señor|Señora] de Ceniza. El Archimago te verá en el santuario.
 "So you are what they whisper about. Power is not given, it is taken. You have taken well.","So you are what they whisper about. Power is not given, it is taken. You have taken well.","Así que eres tú de quien susurran. El poder no se da, se toma. Y tú has tomado bien."
 You've gone soft. Leave the cloak here until you remember who you are.,You've gone soft. Leave the cloak here until you remember who you are.,Te has ablandado. Deja aquí la capa hasta que recuerdes quién eres.
 The Circle gives you back your cloak.,The Circle gives you back your cloak.,El Círculo te devuelve la capa.
@@ -2206,12 +2206,12 @@ The Contact bars the stairs: below is for the Circle.,The Contact bars the stair
 The deeper halls are for those of higher rank in the Circle.,The deeper halls are for those of higher rank in the Circle.,Las salas más hondas son para los de rango más alto en el Círculo.
 "You wear the Order's colours. Take them off for good, and then we can talk.","You wear the Order's colours. Take them off for good, and then we can talk.","Llevas los colores de la Orden. Quítatelos para siempre, y luego hablamos."
 Leave the Circle,Leave the Circle,Dejar el Círculo
-"Leave? The Circle lets you go, once. You will lose your rank and your cloak. Are you sure?","Leave? The Circle lets you go, once. You will lose your rank and your cloak. Are you sure?","¿Irte? El Círculo te deja marchar, una vez. Perderás tu rango y tu capa. ¿Seguro?"
+"Leave? The Circle lets you go, once. You will lose your rank and your cloak. Are you sure?","Leave? The Circle lets you go, once. You will lose your rank and your cloak. Are you sure?","¿Irte? El Círculo te deja marchar, una vez. Perderás tu rango y tu capa. ¿[Seguro|Segura]?"
 "Yes, I'm leaving","Yes, I'm leaving","Sí, me voy"
 You left the Circle of Ash.,You left the Circle of Ash.,Has dejado el Círculo de Ceniza.
 "You wear the Circle's colours. The Order won't have you while you do. Leave them first, for good.","You wear the Circle's colours. The Order won't have you while you do. Leave them first, for good.","Llevas los colores del Círculo. La Orden no te acepta mientras los lleves. Déjalos antes, para siempre."
 Leave the Order,Leave the Order,Dejar la Orden
-"You may leave the Order, if you must. You will give back your rank and your cloak. Are you sure?","You may leave the Order, if you must. You will give back your rank and your cloak. Are you sure?","Puedes dejar la Orden, si debes. Devolverás tu rango y tu capa. ¿Seguro?"
+"You may leave the Order, if you must. You will give back your rank and your cloak. Are you sure?","You may leave the Order, if you must. You will give back your rank and your cloak. Are you sure?","Puedes dejar la Orden, si debes. Devolverás tu rango y tu capa. ¿[Seguro|Segura]?"
 You left the Sunward Order.,You left the Sunward Order.,Has dejado la Orden Solana.
 Don't look at me like that. Everyone starts somewhere. I started here.,Don't look at me like that. Everyone starts somewhere. I started here.,No me mires así. Todos empezamos en algún sitio. Yo empecé aquí.
 "The dead are patient. They tell you everything, if you know how to ask.","The dead are patient. They tell you everything, if you know how to ask.","Los muertos son pacientes. Te lo cuentan todo, si sabes preguntar."
@@ -2250,3 +2250,5 @@ Archmage,Archmage,Archimago
 The Arcane Blade,The Arcane Blade,La Hoja Arcana
 Arcane Blade,Arcane Blade,Hoja Arcana
 Dark apprentice,Dark apprentice,Aprendiz oscuro
+A man,A man,Un mago
+A woman,A woman,Una maga

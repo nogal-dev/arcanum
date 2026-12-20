@@ -99,5 +99,9 @@ static func mage_name(cult := "", g := "") -> String:
 
 
 ## A name for a mage of this race, from one of its peoples.
+## A name for your own mage: of your race and your gender (v0.67.1).
+static func mine(race: String) -> String: return for_race(race, Save.d.get("gender", "m"))
+
+
 static func for_race(race: String, g := "") -> String:
 	return mage_name(_pick(RaceData.RACES[race].names), g)

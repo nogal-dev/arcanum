@@ -19,6 +19,7 @@ func _ready() -> void:
 	var s = _read_json("user://settings.json")
 	if s is Dictionary: settings.merge(s, true)
 	if settings.lang != "": TranslationServer.set_locale(settings.lang)
+	Gendered.wrap_all()
 
 
 ## A new, empty save.
@@ -92,7 +93,7 @@ func meta_now() -> Dictionary:
 	var best = null
 	for e in MagicData.BASE_ELS:
 		if d.xp[e] > 0 and (best == null or d.xp[e] > d.xp[best]): best = e
-	return {"el": best, "lvl": d.lvl, "zone": d.zone, "insight": Rules.insight_level(), "played": d.played, "lastSeen": d.lastSeen}
+	return {"el": best, "lvl": d.lvl, "zone": d.zone, "insight": Rules.insight_level(), "played": d.played, "lastSeen": d.lastSeen, "gender": d.get("gender", "m")}
 
 
 ## A slot's card, or null if the slot is empty.

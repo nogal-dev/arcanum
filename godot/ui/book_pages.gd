@@ -665,6 +665,7 @@ static func _profile() -> Array:
 	id.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	id.alignment = BoxContainer.ALIGNMENT_CENTER
 	id.add_child(Menus.name_field(Kit.PAGE_HEAD, Kit.PAGE_LINE, func(): Save.save(), func(): Save.save()))
+	id.add_child(Menus.gender_row(Kit.PAGE_HEAD, func(): save_and_refresh(), "gbtn"))
 	id.add_child(meta(T("Level {lvl} {race} mage · first element {el}").format({"lvl": Save.d.lvl, "race": T(race.name).to_lower(), "el": T(Magic.def(RuneCircle.first_element()).name)})))
 	id.add_child(Kit.rich("[b][color=#5a2e1a]%s.[/color][/b] %s" % [T(race.trait), T(race.desc)], 13, Kit.PAGE_HINT))
 	top.add_child(id)
