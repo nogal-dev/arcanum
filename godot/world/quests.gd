@@ -35,9 +35,8 @@ static func def(id: String) -> Dictionary:
 
 ## The name of the person who gives a quest (a villager in Hollowmere).
 static func giver_name(id: String) -> String:
-	for n in WorldData.ZONES.hub.npcs:
-		if n.id == id: return n.name
-	return id
+	var n := _npc(id)
+	return n.name if not n.is_empty() else id
 
 
 ## Finished quests whose reward is waiting, for one giver or for all.
@@ -75,6 +74,10 @@ static func _say(npc: Dictionary, text: String, options: Array, name := "") -> D
 
 ## What a villager says, and what you can answer (talk). close() ends the talk, reopen() shows it again.
 static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionary:
+	if not Run.dialog_next.is_empty():
+		var next := Run.dialog_next
+		Run.dialog_next = {}
+		return next
 	if npc_id == "foe": return Bandits.talk(close)
 	var n := _npc(npc_id)
 	if GuildData.PEOPLE.has(npc_id): return Guild.talk(npc_id, n, close, reopen)
@@ -94,6 +97,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 		var active = null
 		var next = null
 		for q in WorldData.QUESTS:
+			if q.giver != "tobin": continue
 			var st = d.quests.get(q.id)
 			if active == null and st != null and st.state == "active": active = q
 			if next == null and st == null and (not q.has("requires") or (d.quests.has(q.requires) and d.quests[q.requires].state == "done")): next = q

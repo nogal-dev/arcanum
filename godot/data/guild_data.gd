@@ -13,13 +13,26 @@ const JOIN_AT := 20.0
 ## Karma under which the doorkeeper is cold with you (KarmaData's "Shadowed").
 const COLD_AT := -20.0
 
-## The ranks, and the highest floor each opens (0 the hall, 1 the study, 2 the workshop, 3 the observatory).
-## Only the first is given in v0.66; contracts raise you in v0.66.1.
+## The ranks: the highest floor each opens (0 the hall, 1 the study, 2 the workshop, 3 the observatory), and what it
+## takes to reach it: contracts done and karma (v0.66.1; to raise as the world grows and has more work).
 const RANKS := [
-	{"name": "Apprentice", "floor": 1},
-	{"name": "Brother or Sister", "floor": 2},
-	{"name": "Master", "floor": 3},
+	{"name": "Apprentice", "floor": 1, "contracts": 0, "karma": 20.0},
+	{"name": "Brother or Sister", "floor": 2, "contracts": 2, "karma": 35.0},
+	{"name": "Master", "floor": 3, "contracts": 3, "karma": 60.0},
 ]
+## Who gives the Order's contracts (WorldData.QUESTS with "contract": true and this giver).
+const GIVER := "master"
+## Karma for each contract done (helping people), on top of its experience.
+const CONTRACT_KARMA := 2.0
+## The great beast's pack on the Rise (c_pack): where (one of the Rise's clearings), who, its level over the zone's top.
+const PACK_AT := 1
+const PACK := ["stormsentry", "hawk", "hawk", "hawk"]
+const PACK_LVL := 1
+## The lost page (c_page): where it lies on the Drowned Archive's second floor, and how near you pick it up.
+const PAGE_AT := [1180, 260]
+const PAGE_NEAR := 46.0
+## While c_rope is taken, a camp's chief always yields when beaten (you can't hold a blow; this is the chance).
+const ROPE_CHIEF_YIELD := 1.0
 
 ## Who lives in the tower (the ids are their spots in the Cartographer's layout).
 const PEOPLE := ["porter", "healer", "archivist", "master", "apprentice", "apprentice2", "artificer", "grandmaster", "astronomer", "guardian"]
@@ -32,6 +45,29 @@ const PORTER_BACK := "Welcome back, {rank}. The stairs are yours."
 const JOIN := "Join the Order"
 const NOT_YET := "Not yet"
 const JOINED := "You joined the Sunward Order as an Apprentice. The study, upstairs, is open to you."
+
+## Master Edric and the contracts.
+const WORK := "The Order is more than a tower. Out there, people need what we can do. Here is work, if you want it."
+const WORK_NONE := "There is no more work for now. The world will bring us more soon enough."
+const WORK_DONE := "Well done. The Order will remember it."
+const WORK_FAIL := "You were asked to bring them alive. This one won't count."
+const PAGE_FOUND := "You found Thessaly's page. Take it back to Master Edric."
+const PAGE := "Thessaly's page"
+const NOT_MEMBER := "Contracts are for the Order. Speak to the doorkeeper downstairs first."
+
+## Rising in rank.
+const RANK_UP := "The Order has watched you work. From today you are a {rank}. The workshop, upstairs, is open to you."
+const RANK_MASTER := "From today you are a Master of the Order. The Grand Master waits for you in the observatory."
+const GM_FIRST := "So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it."
+
+## The cloak, taken while your karma has fallen below the Order's (JOIN_AT), given back when it rises again.
+const CLOAK_TAKEN := "Your deeds have turned away from the light. Leave the cloak here until they turn back."
+const CLOAK_BACK := "The Order gives you back your cloak."
+## The Mirror page: wear the cloak or not.
+const CLOAK := "The Order's cloak"
+const WEAR := "Wear it"
+const WEAR_NOT := "Leave it off"
+const CLOAK_KEPT := "The Order keeps it while your karma is below +20."
 
 ## Climbing higher than you may.
 const STAIRS_SHUT := "The doorkeeper bars the stairs: the floors above belong to the Order."

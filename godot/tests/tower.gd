@@ -106,7 +106,9 @@ func _climb() -> void:
 	await t.step(30)
 	await t.shot("v066-observatory.png")
 	var gm := Quests.talk("grandmaster", func(): pass, func(): pass)
-	t.check(gm.text == tr(GuildData.LINES.grandmaster), "the Grand Master speaks")
+	t.check(gm.text == tr(GuildData.GM_FIRST), "the Grand Master greets a new Master")
+	gm = Quests.talk("grandmaster", func(): pass, func(): pass)
+	t.check(gm.text == tr(GuildData.LINES.grandmaster), "and then speaks as usual")
 	Run.P.position = Vector2(730, 504)
 	t.check(await _walk(Vector2.RIGHT) == "tower2", "the stairs go back down")
 

@@ -534,4 +534,4 @@ class Ribbon:
 
 	static func _sprite() -> String:
 		var race: String = Save.d.get("race", "human")
-		return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple")
+		return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple") + Guild.cloak()

@@ -70,6 +70,8 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 			P.mana -= from_mana
 			v -= from_mana
 	t.hp -= v
+	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
+	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
 	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c)
 	if t.team == "player": Run.shake = maxf(Run.shake, minf(.35, .08 + v / t.max))
 	if share_web and by_player and t.web > 0:
@@ -540,6 +542,7 @@ static func enemy_died(e: Enemy) -> void:
 	Rules.gain_char_xp(roundi(e.def.xp * (1 + e.lvl * .35) * scale * (2.5 if e.tier == "elite" else 1.0)))
 	Run.ring(e.x, e.y, e.r + 8, e.def.c, .3)
 	Quests.kill(e)
+	Guild.on_death(e)
 	Bandits.camp_check(e)
 	if e.tier == "boss": Run.boss_down[e.def.id] = true
 	for id in WorldData.SEALS:

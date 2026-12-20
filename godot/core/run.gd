@@ -60,6 +60,9 @@ var talk_to := ""
 var people := {}
 ## A guard walking you out (v0.64.1): {to: the way out}; empty when nobody is. And when you last cast a spell.
 var escort := {}
+## What the next talk shows instead of asking the person again: a dialogue a choice led to (a contract's details, a rank
+## earned). Used once.
+var dialog_next := {}
 var last_cast := -1e9
 ## The trouble happening here (world/troubles.gd), someone's words in a bubble over them, the card that sums up a
 ## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a

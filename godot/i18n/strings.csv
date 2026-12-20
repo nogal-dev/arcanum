@@ -14,7 +14,6 @@ Saved.,Saved.,Guardado.
 Version {v},Version {v},Versión {v}
 Running: no casting,Running: no casting,Corriendo: sin hechizos
 Rested ×2 · {time},Rested ×2 · {time},Descansado ×2 · {time}
-Rested ×2 · {time} · paused in the village,Rested ×2 · {time} · paused in the village,Descansado ×2 · {time} · en pausa en la aldea
 You glimpsed {name}. It now appears in your spellbook.,You glimpsed {name}. It now appears in your spellbook.,Has vislumbrado {name}. Ya aparece en tu grimorio.
 Level {n}. You have a point to spend in the character tree (C).,Level {n}. You have a point to spend in the character tree (C).,Nivel {n}. Tienes un punto para gastar en el árbol del personaje (C).
 You return rested: double mastery and experience for {m} minutes of adventuring.,You return rested: double mastery and experience for {m} minutes of adventuring.,Vuelves descansado: maestría y experiencia dobles durante {m} minutos de aventura.
@@ -2117,28 +2116,28 @@ Downstairs,Downstairs,Abajo
 Apprentice,Apprentice,Aprendiz
 Brother or Sister,Brother or Sister,Hermano o Hermana
 Master,Master,Maestro
-Doorkeeper Osric,Doorkeeper Osric,El portero Osric
+Doorkeeper Osric,Doorkeeper Osric,Portero Osric
 Doorkeeper,Doorkeeper,Portero
-Sister Liane,Sister Liane,La hermana Liane
+Sister Liane,Sister Liane,Hermana Liane
 Healer,Healer,Sanadora
-Archivist Thessaly,Archivist Thessaly,La archivista Thessaly
+Archivist Thessaly,Archivist Thessaly,Archivista Thessaly
 Archivist,Archivist,Archivista
-Master Edric,Master Edric,El maestro Edric
+Master Edric,Master Edric,Maestro Edric
 Master of the school,Master of the school,Maestro de la escuela
 Pim,Pim,Pim
 Tamsin,Tamsin,Tamsin
-Artificer Brannoc,Artificer Brannoc,El artífice Brannoc
+Artificer Brannoc,Artificer Brannoc,Artífice Brannoc
 Artificer,Artificer,Artífice
-Grand Master Solenne,Grand Master Solenne,La gran maestra Solenne
+Grand Master Solenne,Grand Master Solenne,Gran maestra Solenne
 Grand Master,Grand Master,Gran maestra
 Vela,Vela,Vela
 Astronomer,Astronomer,Astrónoma
-Guardian Kael,Guardian Kael,El guardián Kael
+Guardian Kael,Guardian Kael,Guardián Kael
 Guardian,Guardian,Guardián
-"Welcome to the Sunward Tower. The hall is open to anyone who comes in peace. The floors above belong to the Order, and the Order takes only those whose deeds lean toward the light.","Welcome to the Sunward Tower. The hall is open to anyone who comes in peace. The floors above belong to the Order, and the Order takes only those whose deeds lean toward the light.","Bienvenido a la Torre Solana. El vestíbulo está abierto a quien venga en paz. Las plantas de arriba son de la Orden, y la Orden solo acoge a quienes, por lo que hacen, tiran hacia la luz."
+"Welcome to the Sunward Tower. The hall is open to anyone who comes in peace. The floors above belong to the Order, and the Order takes only those whose deeds lean toward the light.","Welcome to the Sunward Tower. The hall is open to anyone who comes in peace. The floors above belong to the Order, and the Order takes only those whose deeds lean toward the light.","Te damos la bienvenida a la Torre Solana. El vestíbulo está abierto a quien venga en paz. Las plantas de arriba son de la Orden, y la Orden solo acoge a quienes, por lo que hacen, tiran hacia la luz."
 "Word of your deeds climbed the hill before you did. The Order would have you, if you will have it. Will you join the Sunward Order?","Word of your deeds climbed the hill before you did. The Order would have you, if you will have it. Will you join the Sunward Order?","Lo que has hecho subió la loma antes que tú. La Orden te acogería, si tú la quieres. ¿Te unes a la Orden Solana?"
 "Your shadow came in before you. Say what you need, and go.","Your shadow came in before you. Say what you need, and go.",Tu sombra ha entrado antes que tú. Di lo que necesites y vete.
-"Welcome back, {rank}. The stairs are yours.","Welcome back, {rank}. The stairs are yours.","Bienvenido de nuevo, {rank}. Las escaleras son tuyas."
+"Welcome back, {rank}. The stairs are yours.","Welcome back, {rank}. The stairs are yours.","Qué bien verte de vuelta, {rank}. Las escaleras son tuyas."
 Join the Order,Join the Order,Unirme a la Orden
 Not yet,Not yet,Todavía no
 "You joined the Sunward Order as an Apprentice. The study, upstairs, is open to you.","You joined the Sunward Order as an Apprentice. The study, upstairs, is open to you.","Te has unido a la Orden Solana como Aprendiz. El estudio, arriba, está abierto para ti."
@@ -2155,3 +2154,26 @@ Don't touch the targets. Pim set one on fire last week.,Don't touch the targets.
 "From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","Desde aquí arriba se ve todo el valle. Algún día habrá una ciudad junto a esta loma. Hasta entonces, la torre vigila."
 The stars don't move for anyone. That's what I like about them.,The stars don't move for anyone. That's what I like about them.,Las estrellas no se mueven por nadie. Eso es lo que me gusta de ellas.
 The Order keeps the roads as safe as it can. Someone has to.,The Order keeps the roads as safe as it can. Someone has to.,La Orden protege los caminos todo lo que puede. Alguien tiene que hacerlo.
+Rested ×2 · {time} · paused while you're safe,Rested ×2 · {time} · paused while you're safe,Descansado ×2 · {time} · en pausa mientras estás a salvo
+The outlaw chief,The outlaw chief,El jefe de los bandidos
+"Outlaws hold a camp on the roads. Break it, and bring its chief in alive: tie them up for the guards. Whoever yields, you don't finish.","Outlaws hold a camp on the roads. Break it, and bring its chief in alive: tie them up for the guards. Whoever yields, you don't finish.","Unos bandidos tienen un campamento en los caminos. Deshazlo y entrega vivo a su jefe: átalo para la guardia. A quien se rinda, no lo remates."
+The pack on the Rise,The pack on the Rise,La manada de la Loma
+A pack led by a great beast has come down on the Sunward Rise and frightens the travellers on the road. Put an end to it.,A pack led by a great beast has come down on the Sunward Rise and frightens the travellers on the road. Put an end to it.,Una manada guiada por una bestia enorme ha bajado a la Loma Solana y asusta a quienes suben por el camino. Acaba con ella.
+The lost page,The lost page,La página perdida
+"Thessaly lent a page of an old grimoire to a scholar who went down into the Drowned Archive and never came back. The page is still down there, on the second floor.","Thessaly lent a page of an old grimoire to a scholar who went down into the Drowned Archive and never came back. The page is still down there, on the second floor.","Thessaly prestó una página de un grimorio antiguo a un erudito que bajó al Archivo Anegado y no volvió. La página sigue ahí abajo, en el segundo piso."
+"The Order is more than a tower. Out there, people need what we can do. Here is work, if you want it.","The Order is more than a tower. Out there, people need what we can do. Here is work, if you want it.","La Orden es más que una torre. Ahí fuera, la gente necesita lo que sabemos hacer. Aquí tienes trabajo, si lo quieres."
+There is no more work for now. The world will bring us more soon enough.,There is no more work for now. The world will bring us more soon enough.,Por ahora no hay más trabajo. El mundo nos traerá más muy pronto.
+Well done. The Order will remember it.,Well done. The Order will remember it.,Bien hecho. La Orden lo recordará.
+You were asked to bring them alive. This one won't count.,You were asked to bring them alive. This one won't count.,Te pedimos que los trajeras vivos. Este no cuenta.
+You found Thessaly's page. Take it back to Master Edric.,You found Thessaly's page. Take it back to Master Edric.,Has encontrado la página de Thessaly. Llévasela al maestro Edric.
+Thessaly's page,Thessaly's page,La página de Thessaly
+Contracts are for the Order. Speak to the doorkeeper downstairs first.,Contracts are for the Order. Speak to the doorkeeper downstairs first.,"Los contratos son para la Orden. Habla antes con el portero, abajo."
+"The Order has watched you work. From today you are a {rank}. The workshop, upstairs, is open to you.","The Order has watched you work. From today you are a {rank}. The workshop, upstairs, is open to you.","La Orden te ha visto trabajar. Desde hoy eres {rank}. El taller, arriba, está abierto para ti."
+From today you are a Master of the Order. The Grand Master waits for you in the observatory.,From today you are a Master of the Order. The Grand Master waits for you in the observatory.,Desde hoy eres Maestro de la Orden. La gran maestra te espera en el observatorio.
+"So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","So you are the one they talk about. Light is not a gift, Master. It is work, and you have done it.","Así que eres de quien hablan. La luz no es un don, Maestro. Es trabajo, y tú lo has hecho."
+Your deeds have turned away from the light. Leave the cloak here until they turn back.,Your deeds have turned away from the light. Leave the cloak here until they turn back.,Lo que haces se ha apartado de la luz. Deja aquí la capa hasta que vuelva a ella.
+The Order gives you back your cloak.,The Order gives you back your cloak.,La Orden te devuelve la capa.
+The Order's cloak,The Order's cloak,La capa de la Orden
+Wear it,Wear it,Llevarla
+Leave it off,Leave it off,No llevarla
+The Order keeps it while your karma is below +20.,The Order keeps it while your karma is below +20.,La Orden la guarda mientras tu karma esté por debajo de +20.

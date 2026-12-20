@@ -84,6 +84,9 @@ const QUESTS := [
 	{"id":"q2","name":"A road guardian","giver":"tobin","desc":"Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.","goal":{"kind":"boss","enemy":["warden","witch","tempest","colossus"]},"xp":160,"requires":"q1","reward":"Old Maren will teach you a second element."},
 	{"id":"q3","name":"Beneath the road","giver":"tobin","desc":"Go down into any of the four dungeons and defeat the master at the bottom.","goal":{"kind":"boss","enemy":["forgemother","archivist","sovereign","stoneheart"]},"xp":360,"requires":"q2"},
 	{"id":"q4","name":"All four roads","giver":"tobin","desc":"Defeat the guardians of all four roads.","goal":{"kind":"boss","enemy":["warden","witch","tempest","colossus"],"n":4},"xp":700,"requires":"q3"},
+	{"id":"c_rope","name":"The outlaw chief","giver":"master","contract":true,"desc":"Outlaws hold a camp on the roads. Break it, and bring its chief in alive: tie them up for the guards. Whoever yields, you don't finish.","goal":{"kind":"camp"},"xp":220},
+	{"id":"c_pack","name":"The pack on the Rise","giver":"master","contract":true,"desc":"A pack led by a great beast has come down on the Sunward Rise and frightens the travellers on the road. Put an end to it.","goal":{"kind":"pack","zone":"rise"},"xp":200},
+	{"id":"c_page","name":"The lost page","giver":"master","contract":true,"desc":"Thessaly lent a page of an old grimoire to a scholar who went down into the Drowned Archive and never came back. The page is still down there, on the second floor.","goal":{"kind":"page","zone":"archive2"},"xp":260},
 ]
 
 const SEALS := {

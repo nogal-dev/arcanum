@@ -24,6 +24,8 @@ var resist_txt := -9.0
 ## struck them, the assassin's hiding, what they say over their heads.
 var camp := ""
 var role := ""
+## The Order's contract this creature belongs to (v0.66.1: the great beast's pack on the Rise), or "".
+var contract := ""
 var yielded := ""
 var yield_rolled := false
 var provoked := false

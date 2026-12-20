@@ -74,7 +74,7 @@ func _ready() -> void:
 ## Your race in your robe colour.
 func sprite_name() -> String:
 	var race: String = Save.d.get("race", "human")
-	return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple")
+	return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple") + Guild.cloak()
 
 
 func refresh_look() -> void:

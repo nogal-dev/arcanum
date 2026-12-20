@@ -94,7 +94,7 @@ func _draw() -> void:
 	var left_edge := (170 if orb else 284) * sc
 	if Save.d.rested > 0:
 		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
-		var t := tr("Rested ×2 · {time} · paused in the village" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
+		var t := tr("Rested ×2 · {time} · paused while you're safe" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
 		draw_string(Look.BODY, Vector2(12, -164 if orb else -94), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
 
 	# --- bottom right: spell slots ---

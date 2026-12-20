@@ -160,7 +160,9 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 	# below a third of their health they may give up (once)
 	if not e.yield_rolled and e.hp < e.max * BanditData.YIELD_AT and e.hp > 0:
 		e.yield_rolled = true
-		if Run.rand() < (BanditData.YIELD_CHIEF if e.def.id == "chief" else BanditData.YIELD_CHANCE):
+		var chance := BanditData.YIELD_CHIEF if e.def.id == "chief" else BanditData.YIELD_CHANCE
+		if e.def.id == "chief" and Guild.contract_on("c_rope"): chance = GuildData.ROPE_CHIEF_YIELD
+		if Run.rand() < chance:
 			e.yielded = "asking"
 			e.aggro = false
 			e.say(T(BanditData.YIELD_LINES[floori(Run.rand() * BanditData.YIELD_LINES.size()) % BanditData.YIELD_LINES.size()]))
@@ -222,6 +224,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 		e.say(T(BanditData.SPARE_LINE))
 	elif o == BanditData.BIND:
 		e.yielded = "tied"
+		Guild.on_bound(e)
 		Combat.enemy_died(e)
 		Run.toast(T(BanditData.BIND_LINE).format({"name": e.shown_name()}), Color("#e8d8c0"))
 		camp_check(e)
@@ -229,6 +232,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 		e.yielded = ""
 		e.hp = 0
 		Run.toast(T(BanditData.FINISH_TOAST), Color("#c97060"))
+		Guild.rope_fail()
 	Save.save()
 
 
@@ -237,6 +241,7 @@ static func camp_check(gone: Enemy) -> void:
 	if gone.camp == "" or broken(gone.camp): return
 	for o in Run.E:
 		if o != gone and o.camp == gone.camp and o.hp > 0 and o.yielded in ["", "asking"]: return
+	Guild.on_camp_broken()
 	var camps: Dictionary = Save.d.get("camps", {})
 	camps[gone.camp] = Save.d.played
 	Save.d.camps = camps

@@ -31,6 +31,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 			var elite := k == 0 and i % 3 == 2
 			var types: Array = sp.types
 			world.add_creature(Enemy.make(types[k % types.size()], Vector2(sp.x + cos(a) * r, sp.y + sin(a) * r), mini(hi, lvl), "elite" if elite else "normal"))
+	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
 	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)):
