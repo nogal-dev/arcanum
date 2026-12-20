@@ -45,22 +45,42 @@ const BANDS := [
 	[-1000.0, "Dark", "Darkness runs through your magic. What you ruin, you learn from."],
 ]
 
-## What a place thinks of you, from what it knows: [lowest standing (good word minus bad), id, name].
-## Good word in stages too: they greet and thank you; then they remember you, and now and then someone gives you something
-## for the road; then you are famous, known even in places you have never been, because the word got there first.
-const STAGES := [
-	[60.0, "famous", "You are famous here"],
-	[30.0, "remembered", "They remember you"],
-	[10.0, "greeted", "They greet you"],
-	[-10.0, "unknown", "They don't know you"],
-	[-35.0, "cold", "They keep away from you"],
-	[-70.0, "guards", "The guards are after you"],
-	[-1e9, "alarm", "They raise the alarm when you come"],
+## Who a deed touched, and whom each place belongs to (a zone's "faction", FOLK when it has none). What a place
+## thinks of a deed depends on whom it was done to: to its own people or friends it counts as it is; to its enemies,
+## harm pleases and help makes it wary; to anyone else it only adds fame. Relations: {faction: {other: weight}},
+## 1 a friend, -1 an enemy, missing 0; a faction is always its own friend. For now there is only the folk of the roads.
+const FOLK := "roads"
+const FACTIONS := {"roads": {}}
+
+## What a place knows of you: fame (how much word has reached it, good and bad together) and opinion (what it thinks
+## of it, from -1 to +1: the good share minus the bad). Good and bad never cancel out: knowing both is being wary.
+const FAME := [
+	[60.0, "famous", "Famous"],
+	[25.0, "known", "Known"],
+	[8.0, "heard", "Heard of"],
+	[0.0, "unknown", "Unknown"],
 ]
+const OPINION := [
+	[.4, "liked", "Well liked"],
+	[-.4, "wary", "Wary"],
+	[-1e9, "hated", "Hated"],
+]
+## What a place does, from both: GRID[fame][opinion] = [id, what it means]; unknown has one answer.
+const UNKNOWN := ["unknown", "They don't know you"]
+const GRID := {
+	"heard": {"liked": ["greeted", "They greet you"], "wary": ["eyed", "They eye you warily"], "hated": ["cold", "They keep away from you"]},
+	"known": {"liked": ["remembered", "They remember you"], "wary": ["watched", "They keep an eye on you"], "hated": ["guards", "The guards are after you"]},
+	"famous": {"liked": ["famous", "You are famous here"], "wary": ["feared", "They fear you and need you"], "hated": ["alarm", "They raise the alarm when you come"]},
+}
+## Places that turn you away.
+const HOSTILE := ["cold", "guards", "alarm"]
 
 ## What people say once word reaches them (any villager with idle lines).
 const LINES := {
 	"famous": ["You're the mage everyone talks about on the roads! It's an honour.", "The famous mage who goes about helping people! Here, of all places!"],
+	"eyed": ["So you're the mage. I've heard good things, and bad ones.", "Pell says you saved him. Others say otherwise."],
+	"watched": ["We know what you can do, mage. Both ways.", "Help us or burn us, which is it today?"],
+	"feared": ["We need you, mage. Gods help us, we need you.", "Everyone knows your name. Nobody knows what you'll do next."],
 	"remembered": ["Folk still talk about what you did for us. Thank you, mage.", "You again! Every time you come by, things go better."],
 	"greeted": ["Ah, the helpful mage. Good to see you.", "Good day, mage. Thank you for your help."],
 	"cold": ["I've heard what you did. Keep walking.", "I've nothing to say to you, mage.", "Go and bother someone else."],
@@ -68,6 +88,9 @@ const LINES := {
 	"alarm": ["Get inside, everyone! It's the mage!", "Lock the doors! It's that one!"],
 }
 const GUARD_LINES := {
+	"eyed": ["I've heard both stories about you. Don't make me pick one."],
+	"watched": ["I've heard both stories about you. Don't make me pick one."],
+	"feared": ["I'd rather have you with us than against us. Remember that."],
 	"cold": ["I'm keeping an eye on you, mage. One step wrong.", "Word's come about you. Behave yourself here."],
 	"guards": ["You. Out of this village, now, before I make you.", "I know what you've done. Leave, or I'll call the others."],
 	"alarm": ["That's the one! To arms!", "Ring the bell! The mage is back!"],
@@ -79,4 +102,7 @@ const GIFT_REST := 300.0
 const GIFT_LINES := ["Here, take this for the road. A hot meal, on me.", "You'll eat with us tonight, I insist. You've earned it."]
 const TOBIN_COLD := "I've heard what you've been doing out there. I have no work for the likes of you."
 const MAREN_COLD := "Magic is a gift, and you have been using it to ruin people's lives. Find another teacher."
+const TOBIN_WARY := "I've work, if you can be trusted with it. Can you?"
+const MAREN_WARY := "Magic can mend or ruin. I'll teach you, and hope you choose well."
+const WARY := ["eyed", "watched", "feared"]
 const GUARD := "harl"

@@ -5,6 +5,8 @@ class_name Karma
 ## which spreads along the roads as you play, taking days per road, weaker the further it goes. Deeds in
 ## several places spread like several tides that join. Nobody far away knows what you did here until the word arrives.
 ## Word travels in days, road by road (KarmaData.ROAD_DAYS, or ROADS for a pair), faster the graver the deed.
+## A place keeps two things (v0.63): fame, how much it knows of you, and opinion, what it thinks of it, as seen by its
+## faction; good and bad never cancel out.
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
@@ -18,11 +20,12 @@ static func shift(n: float) -> void:
 	Save.d.karma = clampf(value() + n, -KarmaData.RANGE, KarmaData.RANGE)
 
 
-## Word of a deed, starting at zone: kind is "good" or "bad".
-static func word(zone: String, kind: String, n: float) -> void:
+## Word of a deed, starting at zone: kind is "good" or "bad"; faction is whom it touched (word saved before v0.63
+## has none: the folk of the roads).
+static func word(zone: String, kind: String, n: float, faction := KarmaData.FOLK) -> void:
 	if n <= 0: return
 	if not Save.d.has("word"): Save.d.word = []
-	Save.d.word.append({"z": zone, "k": kind, "n": snappedf(n, .1), "at": Save.d.played})
+	Save.d.word.append({"z": zone, "k": kind, "n": snappedf(n, .1), "at": Save.d.played, "f": faction})
 
 
 ## Your band: [lowest, name, description].
@@ -73,34 +76,89 @@ static func arrival(a: String, b: String, n: float) -> float:
 	return p[1] * KarmaData.DAY / speed(n)
 
 
-## How much of a kind of word has reached a zone by now.
+## How much of one deed's word has reached a zone by now.
+static func reached(w: Dictionary, zone: String) -> float:
+	var p = paths(w.z).get(zone)
+	if p == null: return 0.0
+	var age: float = Save.d.played - w.at
+	# where it happened, at once; further away, it trickles in over the last half day before it has fully arrived
+	var ramp := KarmaData.ARRIVING * KarmaData.DAY / speed(w.n)
+	var arrived := 1.0 if p[0] == 0 else clampf((age - (arrival(w.z, zone, w.n) - ramp)) / ramp, 0, 1)
+	return w.n * pow(KarmaData.FALLOFF, p[0]) * arrived
+
+
+## How much of a kind of word has reached a zone by now, whoever it touched.
 static func known(zone: String, kind: String) -> float:
 	var sum := 0.0
 	for w in Save.d.get("word", []):
-		if w.k != kind: continue
-		var p = paths(w.z).get(zone)
-		if p == null: continue
-		var age: float = Save.d.played - w.at
-		# where it happened, at once; further away, it trickles in over the last half day before it has fully arrived
-		var ramp := KarmaData.ARRIVING * KarmaData.DAY / speed(w.n)
-		var arrived := 1.0 if p[0] == 0 else clampf((age - (arrival(w.z, zone, w.n) - ramp)) / ramp, 0, 1)
-		sum += w.n * pow(KarmaData.FALLOFF, p[0]) * arrived
+		if w.k == kind: sum += reached(w, zone)
 	return sum
 
 
-## Good word minus bad word, in a zone.
-static func standing(zone: String) -> float: return known(zone, "good") - known(zone, "bad")
+## Whom a zone belongs to.
+static func faction(zone: String) -> String: return WorldData.ZONES.get(zone, {}).get("faction", KarmaData.FOLK)
 
 
-## What a place thinks of you: [lowest, id, name].
+## How a faction takes what was done to another: 1 as its own, -1 the other way round, 0 not its business.
+static func relation(of: String, to: String) -> float:
+	if of == to: return 1.0
+	return float(KarmaData.FACTIONS.get(of, {}).get(to, 0.0))
+
+
+## What a zone knows of you: fame (all the word that has reached it) and the good and bad as it sees them.
+static func tally(zone: String) -> Dictionary:
+	var t := {"fame": 0.0, "good": 0.0, "bad": 0.0}
+	var mine := faction(zone)
+	for w in Save.d.get("word", []):
+		var n := reached(w, zone)
+		if n <= 0: continue
+		t.fame += n
+		var r := relation(mine, w.get("f", KarmaData.FOLK))
+		if r == 0: continue
+		# harm to its enemies pleases it, help to them makes it wary
+		var kind: String = w.k if r > 0 else ("bad" if w.k == "good" else "good")
+		t[kind] += n * absf(r)
+	return t
+
+
+## Good word minus bad word, in a zone, as it sees them.
+static func standing(zone: String) -> float:
+	var t := tally(zone)
+	return t.good - t.bad
+
+
+## What a zone thinks of what it knows, from -1 (only harm) to +1 (only good); 0 when it has no opinion.
+static func opinion(zone: String) -> float:
+	var t := tally(zone)
+	return 0.0 if t.good + t.bad <= 0 else (t.good - t.bad) / (t.good + t.bad)
+
+
+## How known you are in a zone: [lowest, id, name].
+static func fame(zone: String) -> Array:
+	var f: float = tally(zone).fame
+	for st in KarmaData.FAME:
+		if f >= st[0]: return st
+	return KarmaData.FAME[-1]
+
+
+## What a zone thinks of you: [lowest, id, name].
+static func view(zone: String) -> Array:
+	var o := opinion(zone)
+	for st in KarmaData.OPINION:
+		if o >= st[0]: return st
+	return KarmaData.OPINION[-1]
+
+
+## What a place does about you, from its fame and opinion: [fame id, stage id, what it means].
 static func stage(zone: String) -> Array:
-	var s := standing(zone)
-	for st in KarmaData.STAGES:
-		if s >= st[0]: return st
-	return KarmaData.STAGES[-1]
+	var f: String = fame(zone)[1]
+	if f == "unknown": return [f, KarmaData.UNKNOWN[0], KarmaData.UNKNOWN[1]]
+	var g: Array = KarmaData.GRID[f][view(zone)[1]]
+	return [f, g[0], g[1]]
 
 
-static func hostile(zone: String) -> bool: return stage(zone)[1] in ["cold", "guards", "alarm"]
+static func hostile(zone: String) -> bool: return stage(zone)[1] in KarmaData.HOSTILE
+static func wary(zone: String) -> bool: return stage(zone)[1] in KarmaData.WARY
 
 
 ## What someone in this zone says about you, or "" when they have nothing to say about it (unknown).

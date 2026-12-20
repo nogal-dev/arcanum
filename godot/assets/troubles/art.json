@@ -1,5 +1,5 @@
 {
- "build": "v908",
+ "build": "v925",
  "px": 70,
  "buildings": {
   "farmfire": {
@@ -540,6 +540,8 @@
    "scene": "cartMud",
    "w": 6,
    "h": 4,
+   "ground": false,
+   "road": true,
    "cuts": [
     0.34,
     0.67,
@@ -2622,6 +2624,8 @@
    "scene": "dryField",
    "w": 6,
    "h": 5,
+   "ground": true,
+   "road": false,
    "cuts": [
     0.34,
     0.67,
@@ -3804,6 +3808,8 @@
    "scene": "frozenWell",
    "w": 6,
    "h": 6,
+   "ground": true,
+   "road": false,
    "cuts": [
     0.34,
     0.67,
@@ -4388,6 +4394,8 @@
    "scene": "rockslide",
    "w": 5,
    "h": 4,
+   "ground": false,
+   "road": true,
    "cuts": [
     0.34,
     0.67,
@@ -7702,6 +7710,8 @@
    "scene": "foggyRoad",
    "w": 8,
    "h": 3,
+   "ground": false,
+   "road": true,
    "cuts": [
     0.34,
     0.67,

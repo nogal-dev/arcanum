@@ -4,9 +4,10 @@ extends RefCounted
 ## ignorant try costs nothing; word spreads along the roads, days per road, faster the graver the deed, and word from two
 ## places covers faster; the village turns cold (villagers, Maren, Tobin), or greets, remembers (with gifts) and
 ## celebrates you; the grimoire darkens or brightens.
+## v0.63: every place keeps fame and opinion (rep: one test save per cell of the table).
 ## Run one part alone: node tools/godot/test.mjs karma <part>
 
-const PARTS := ["solve", "knowing", "warn", "spread", "talk", "book"]
+const PARTS := ["solve", "knowing", "warn", "spread", "talk", "rep", "book"]
 const HOUSE := Vector2(313, 1632)
 var t
 var main
@@ -178,7 +179,7 @@ func _talk() -> void:
 	t.check(Quests.talk("maren", none, none).text == tr(KarmaData.MAREN_COLD), "Maren won't teach you")
 	var tobin := Quests.talk("tobin", none, none)
 	t.check(tobin.text.begins_with(tr(WorldData.QUESTS[0].name)), "Tobin still pays what you finished")
-	Karma.word("hub", "bad", 40)
+	Karma.word("hub", "bad", 10)
 	t.check(Karma.stage("hub")[1] == "guards", "worse: the guards are after you")
 	t.check(Quests.talk("harl", none, none).text == tr(KarmaData.GUARD_LINES.guards[0]), "Harl tells you to leave")
 	Save.d.word = []
@@ -197,6 +198,51 @@ func _talk() -> void:
 	Save.d.played += Karma.arrival("cinder", "hub", 100)
 	t.check(Karma.stage("hub")[1] == "famous", "great deeds elsewhere: you are famous here before you arrive")
 	Run.fixed_random = -1
+
+
+## Fame and opinion: one test save per cell of the table.
+func _rep() -> void:
+	var none := func(): pass
+	var fames := {"greeted": "heard", "eyed": "heard", "cold": "heard", "remembered": "known", "watched": "known", "guards": "known", "famous": "famous", "feared": "famous", "alarm": "famous"}
+	var views := {"greeted": "liked", "remembered": "liked", "famous": "liked", "eyed": "wary", "watched": "wary", "feared": "wary", "cold": "hated", "guards": "hated", "alarm": "hated"}
+	for cell in fames:
+		await t.from_save("rep-" + cell, "hub", Vector2.ZERO)
+		await t.step(2)
+		Run.fixed_random = .9  # no gift, and the remark comes from the first line
+		var st := Karma.stage("hub")
+		t.check(st[1] == cell and Karma.fame("hub")[1] == fames[cell] and Karma.view("hub")[1] == views[cell], "%s: fame %s, opinion %s (got %s, %s, %s)" % [cell, fames[cell], views[cell], st[1], Karma.fame("hub")[1], Karma.view("hub")[1]])
+		var lines: Array = KarmaData.LINES.get(cell, [])
+		Run.fixed_random = .1
+		var said: String = Quests.talk("bram", none, none).text
+		if cell in ["remembered", "famous"]: t.check(said == tr(KarmaData.GIFT_LINES[0]), "%s: Bram gives you something for the road" % cell)
+		else: t.check(said == tr(lines[0]), "%s: Bram says \"%s\"" % [cell, said])
+		Run.fixed_random = .9  # Maren neither gives a gift nor just chats: she teaches
+		var tobin: String = Quests.talk("tobin", none, none).text
+		var maren: String = Quests.talk("maren", none, none).text
+		if cell in KarmaData.HOSTILE:
+			t.check(tobin == tr(KarmaData.TOBIN_COLD) and maren == tr(KarmaData.MAREN_COLD), "%s: Tobin and Maren turn you away" % cell)
+		elif cell in KarmaData.WARY:
+			t.check(tobin.begins_with(tr(KarmaData.TOBIN_WARY)) and maren.begins_with(tr(KarmaData.MAREN_WARY)), "%s: Tobin and Maren help you, warily" % cell)
+		else:
+			t.check(not tobin.begins_with(tr(KarmaData.TOBIN_WARY)) and maren == tr("Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?"), "%s: Tobin and Maren help you as usual" % cell)
+		if cell == "watched":
+			main.book.open_section("self")
+			await t.step(20)
+			await t.shot("v063-rep-self.png")
+			main.book.close()
+			await t.step(5)
+	Run.fixed_random = -1
+	# good and bad don't cancel out: a lot of both is fame, not oblivion
+	Save.d.word = []
+	Karma.word("hub", "good", 20)
+	Karma.word("hub", "bad", 20)
+	t.check(Karma.standing("hub") == 0.0 and Karma.stage("hub")[1] == "watched", "saving and burning in one place: they know you well, and watch you")
+	# a deed to someone the place has nothing to do with only adds fame
+	Save.d.word = []
+	Karma.word("hub", "good", 20)
+	Karma.word("hub", "bad", 50, "strangers")
+	t.check(Karma.fame("hub")[1] == "famous" and Karma.view("hub")[1] == "liked", "harm to strangers makes you famous here, not hated")
+	t.check(Karma.relation("roads", "roads") == 1.0 and Karma.relation("roads", "strangers") == 0.0, "a faction is its own friend, and others are not its business")
 
 
 func _book() -> void:

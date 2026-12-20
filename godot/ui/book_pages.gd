@@ -701,9 +701,14 @@ static func _karma() -> Control:
 	var box := Kit.vbox(4)
 	var rows := [[T("You are"), T(b[1])]]
 	var z: Dictionary = WorldData.ZONES.get(Save.d.zone, {})
-	if not z.get("npcs", []).is_empty(): rows.append([T("In {place}").format({"place": T(z.name)}), T(Karma.stage(Save.d.zone)[2])])
+	var here := ""
+	if not z.get("npcs", []).is_empty():
+		var st := Karma.stage(Save.d.zone)
+		rows.append([T("Fame here"), T(Karma.fame(Save.d.zone)[2])])
+		if st[0] != "unknown": rows.append([T("Opinion"), T(Karma.view(Save.d.zone)[2])])
+		here = T("In {place}: {stage}.").format({"place": T(z.name), "stage": T(st[2]).to_lower()}) + " "
 	box.add_child(stats(rows))
-	box.add_child(hint(T(b[2]) + " " + T("Word of what you do spreads from where you did it, along the roads.")))
+	box.add_child(hint(here + T(b[2]) + " " + T("Word of what you do spreads from where you did it, along the roads.")))
 	return box
 
 

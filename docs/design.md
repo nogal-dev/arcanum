@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.62.2, conjuring in every trouble, and it feels like it, and a first harm warns before it costs karma (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.63, conjuring in every trouble, and it feels like it, a first harm warns before it costs karma, and every place keeps your fame and its opinion of you (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -469,6 +469,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.62.
 | v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
+| v0.63 | Godot: reputation as fame and opinion. Each place keeps how much it knows of you and what it thinks of it; good and bad no longer cancel out. A three by three table of reactions (greet, eye, keep away; remember, watch, guards; famous, feared, alarm), wary lines for villagers, Harl, Tobin and Maren, the Self page shows both. Deeds carry the faction they touched and places belong to one (only the folk of the roads so far). The troubles' art comes with transparent ground (Cartographer v925): the farmhouse without its grass margin, the cart, rockslide and fog without their own stretch of road. |
 
 Decisions made overnight, to check:
 

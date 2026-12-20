@@ -1,0 +1,48 @@
+{
+ "name": "Test Mage",
+ "race": "human",
+ "robe": "purple",
+ "first": "fire",
+ "zone": "hub",
+ "lvl": 2,
+ "levels": {
+  "fire": 5,
+  "ball": 5
+ },
+ "pinned": [],
+ "kills": 14,
+ "slots": [
+  {
+   "el": "fire",
+   "form": "ball"
+  },
+  {
+   "el": null,
+   "form": null
+  },
+  {
+   "el": null,
+   "form": null
+  },
+  {
+   "el": null,
+   "form": null
+  }
+ ],
+ "word": [
+  {
+   "z": "hub",
+   "k": "good",
+   "n": 40,
+   "at": 0,
+   "f": "roads"
+  },
+  {
+   "z": "hub",
+   "k": "bad",
+   "n": 35,
+   "at": 0,
+   "f": "roads"
+  }
+ ]
+}

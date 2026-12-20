@@ -73,7 +73,7 @@ const STAMPS = [
         const st = state.includes('+') ? state.split('+') : state;
         const damage = state === 'intact' ? [] : [{ rects: b.rects, state: st, seed: b.seed }];
         for (const layer of ['base', 'roof']) {
-          const png = await c.call((C, d, o) => C.render(d, o), doc, { px: 70, bg: 'none', area, layer, damage });
+          const png = await c.call((C, d, o) => C.render(d, o), doc, { px: 70, bg: 'none', area, layer, damage, ...(layer === 'base' ? { ground: 'inside' } : {}) });  // base: only inside the walls, the map gives the ground around (v925); the roof is already bare (asked for inside, it gets a black frame)
           const file = `${b.id}-${state}-${layer}.png`;
           savePng(png, path.join(OUT, file));
           art.buildings[b.id].states[`${state}-${layer}`] = file;
@@ -114,7 +114,8 @@ const STAMPS = [
     art.scenes = {};
     for (const sc of SCENES) {
       const info = await c.call((C, k) => C.info().troubles[k], sc.scene);
-      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, cuts: MARK_CUTS, pieces: [...sc.pieces], looks: {} };
+      // ground: the scene brings its own ground on purpose (the field, the well's frost); road: it lies on a road the map draws (v925)
+      const out = art.scenes[sc.id] = { scene: sc.scene, w: info.w, h: info.h, ground: !!info.ground, road: !!info.road, cuts: MARK_CUTS, pieces: [...sc.pieces], looks: {} };
       const looks = [];
       for (const stage of sc.stages) {
         looks.push({ stage });
