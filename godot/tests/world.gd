@@ -40,12 +40,18 @@ func _village() -> void:
 	_press("interact")
 	await t.step(2)
 	t.check(dlg.visible and Run.mode == "menu", "the dialogue opens and the game waits")
-	await t.shot("v052-dialog.png")
+	t.check(Run.quiet, "the world dims and the HUD hides")
+	t.check(dlg._theirs.texture != null and dlg._mine.texture != null, "Tobin stands at the left and your mage at the right, seen from the front")
+	t.check(dlg._text.visible_ratio < 1 and dlg._opts.get_child(0).disabled, "his words write themselves, and the answers wait")
+	await t.shot("v064-dialog-talking.png")
+	await t.step(90)
+	t.check(dlg._text.visible_ratio >= 1 and not dlg._opts.get_child(0).disabled and dlg._mine.modulate.r > .9, "then it is your turn: your mage lights up")
+	await t.shot("v064-dialog.png")
 	_pick(dlg, 0)  # Accept
 	await t.step(2)
 	t.check(Save.d.quests.has("q1") and Save.d.quests.q1.state == "active", "quest 1 accepted")
 	t.check(Save.d.pinned.has("q1"), "and pinned to the top right")
-	t.check(not dlg.visible and Run.mode == "play", "the dialogue closed")
+	t.check(not dlg.visible and Run.mode == "play" and not Run.quiet, "the dialogue closed, and the HUD is back")
 
 
 ## Quest 1: twelve kills on a road finish it, its card flies up, and Tobin pays.

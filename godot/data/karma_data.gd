@@ -132,5 +132,5 @@ const HOMES := {"tobin": [1968, 482], "maren": [1968, 482], "ysolde": [1656, 139
 ## Infamous where there are no guards: they flee when you come this near and leave a bundle where they stood.
 const FLEE := 400.0
 const FLEE_LINE := "Take it and go!"
-const BUNDLE := "A bundle left at the door"
+const BUNDLE := "An abandoned bundle"
 const BUNDLE_TOAST := "{name} left you something so that you go: double mastery and experience for {m} minutes."

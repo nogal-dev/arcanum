@@ -9,7 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets'] = process.argv.slice(2);
+const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -32,6 +32,16 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
   try {
     if (GODOT) {
       const fs = require('fs'), palms = {};
+      // The dialogue's portraits (v0.64): everyone seen from the front, the same model and clothes as from above, as big
+      // as the Cartographer draws them (px up to 640 since v928); the mage without a staff, in every race and robe.
+      const pdir = path.join(outDir, 'portraits');
+      fs.mkdirSync(pdir, { recursive: true });
+      for (const [name, spec] of PEOPLE) {
+        const front = { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on', ...(name.startsWith('mage-') ? { staff: 'none' } : {}) };
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), front), path.join(pdir, `${name}.png`));
+      }
+      console.log('wrote', PEOPLE.length, 'portraits');
+      if (ONLY === 'portraits') return;
       for (const [name, spec] of PEOPLE.filter(([n]) => !n.startsWith('mage-'))) {
         const png = await c.call((C, s) => C.person(s, { px: 70 }), spec);
         savePng(png, path.join(outDir, `${name}.png`)); console.log('wrote', name);
