@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dmsw82xhv1y6k"
-path="res://.godot/imported/camp-live.png-4861714d0fac0989f7fe8a47f467fec2.ctex"
+uid="uid://dn5kldx05d2sk"
+path="res://.godot/imported/camp-quarry-broken.png-e27e76e93aa015241c7bbfd1f9263bb4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/camp/camp-live.png"
-dest_files=["res://.godot/imported/camp-live.png-4861714d0fac0989f7fe8a47f467fec2.ctex"]
+source_file="res://assets/camp/camp-quarry-broken.png"
+dest_files=["res://.godot/imported/camp-quarry-broken.png-e27e76e93aa015241c7bbfd1f9263bb4.ctex"]
 
 [params]
 

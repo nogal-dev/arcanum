@@ -32,20 +32,31 @@ func _camp() -> void:
 	t.check(c.any(func(e): return e.def.id == "chief" and e.tier == "elite"), "led by its chief")
 	t.check(not Run.E.any(func(e): return e.def.id == "spiker" and e.position.distance_to(CAMP) < 150), "no creatures there")
 	var camp: Node = main.world.zone.get_node_or_null("Camp")
-	t.check(camp != null and camp.get_child(0).texture.resource_path.ends_with("camp-live.png"), "their camp stands there: tents, a fire, stolen crates")
-	t.check(main.world.zone.bad_step(CAMP + Vector2(-3, -3) * TroubleArt.TILE + Vector2(.75 + .7, .8 + .7) * TroubleArt.TILE, 4), "and its tents are solid")
+	t.check(camp != null and camp.get_child(0).texture.resource_path.ends_with("camp-quarry-live.png"), "their camp stands there: tents, a fire, stolen crates")
+	var data := Bandits.scene("quarry")
+	var tent: Dictionary = data.stages.live.solids.filter(func(o): return o.what.contains("tent"))[0]
+	t.check(main.world.zone.bad_step(Bandits.spot(CAMP, data, {"x": tent.x + tent.w / 2, "y": tent.y + tent.h / 2}), 4), "and its tents are solid")
 	var chief: Enemy = c.filter(func(e): return e.def.id == "chief")[0]
 	var sentry: Enemy = c.filter(func(e): return e.role == "watch")[0]
-	t.check(chief.position.distance_to(CAMP) < 80, "the chief sits by the fire")
+	t.check(chief.position.distance_to(CAMP) < 110, "the chief sits by the fire")
 	var entry := Vector2(WorldData.ZONES.quarry.spawn[0], WorldData.ZONES.quarry.spawn[1])
 	t.check(sentry.position.distance_to(CAMP) > 150 and sentry.position.distance_to(entry) < chief.position.distance_to(entry), "a sentry keeps watch at the way in")
 	var far := 0.0
 	for a in c:
 		for b in c: far = maxf(far, a.position.distance_to(b.position))
-	t.check(far > 250, "spread through the camp, not in a heap (%d apart at most)" % far)
-	Run.P.position = CAMP + (entry - CAMP).normalized() * 560
-	await t.step(40)
-	await t.shot("v065-camp.png")
+	t.check(far > 300, "spread through the camp, not in a heap (%d apart at most)" % far)
+	# the whole camp in view (then, as if nobody had noticed)
+	var spots: Array = c.map(func(e): return e.position)
+	Run.P.position = CAMP + Vector2(0, 60)
+	await t.step(12)
+	await t.shot("v0653-camp.png")
+	Run.P.position = CAMP + (entry - CAMP).normalized() * 900
+	for i in c.size():
+		c[i].aggro = false
+		c[i].say_text = ""
+		c[i].position = spots[i]
+	Bandits._alarm.quarry = -1.0
+	await t.step(5)
 	# walk up: the sentry sees you first, then the rest come
 	Run.P.position = sentry.position + (sentry.position - CAMP).normalized() * 300
 	var n := 0
@@ -55,6 +66,8 @@ func _camp() -> void:
 	t.check(sentry.aggro and not chief.aggro, "the sentry sees you first and shouts")
 	await t.step(100)
 	t.check(chief.aggro, "and the whole camp comes")
+	var shout: Array = c.map(func(e): return e.say_text).filter(func(x): return x != "")
+	t.check(shout.size() == 1 and shout[0] in BanditData.AMBUSH_LINES.map(func(l): return tr(l)), "out on the road you are someone to rob, not an intruder (%s)" % [shout])
 
 
 func _fight() -> void:
@@ -126,7 +139,7 @@ func _broken() -> void:
 	await t.step(3)
 	t.check(_camp_people().is_empty(), "it stays empty")
 	await t.step(20)
-	t.check(main.world.zone.get_node("Camp").get_child(0).texture.resource_path.ends_with("camp-broken.png"), "a fallen tent, a cold fire")
+	t.check(main.world.zone.get_node("Camp").get_child(0).texture.resource_path.ends_with("camp-quarry-broken.png"), "a fallen tent, a cold fire")
 	Run.P.position = CAMP + Vector2(0, 150)
 	await t.step(40)
 	await t.shot("v0651-broken.png")

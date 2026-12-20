@@ -29,59 +29,81 @@ static func camp_at(zone_id: String):
 	return Vector2(sp.x, sp.y)
 
 
-## The camp itself (Cartographer v933, tools/carto/camp.cjs): tents, fire, crates and palisade, live or broken, with
-## their solids (tall ones block magic too). Laid in the zone under the people.
+## A camp's scene (Cartographer v934 'campLarge', tools/carto/camp.cjs): its parts per stage, in squares of the scene.
+static func scene(zone_id: String) -> Dictionary:
+	return JSON.parse_string(FileAccess.get_file_as_string("res://assets/camp/%s.json" % zone_id))
+
+
+## A point of the scene (in squares) in the world, the scene centred on the camp.
+static func spot(at: Vector2, data: Dictionary, p) -> Vector2:
+	return at + (Vector2(p.x, p.y) - Vector2(data.w, data.h) / 2.0) * TroubleArt.TILE
+
+
+## The camp itself: tents, fire, the lookout, the cart, the loot, horses, the palisade; live or broken, with their
+## solids (tall ones block magic too). Laid in the zone under the people.
 static func lay_camp(zone: Zone) -> void:
 	var at = camp_at(zone.def.id)
 	if at == null or zone.has_node("Camp"): return
 	var stage := "broken" if broken(zone.def.id) else "live"
-	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/camp/camp.json"))
+	var data := scene(zone.def.id)
 	var node := Node2D.new()
 	node.name = "Camp"
 	node.z_index = 1  # over the zone picture, under the people
 	var s := Sprite2D.new()
-	s.texture = load("res://assets/camp/camp-%s.png" % stage)
+	s.texture = load("res://assets/camp/camp-%s-%s.png" % [zone.def.id, stage])
 	s.scale = Vector2.ONE * TroubleArt.SCALE
 	node.add_child(s)
-	var sq := TroubleArt.TILE
-	var origin: Vector2 = at - Vector2(data.w, data.h) * sq / 2
 	for k in ["tall", "low"]:
 		var b := StaticBody2D.new()
 		b.collision_layer = Zone.L_WALK | (Zone.L_MAGIC if k == "tall" else 0)
 		b.collision_mask = 0
-		for o in data.solids[stage]:
+		for o in data.stages[stage].solids:
 			if o.kind != k: continue
 			var cs := CollisionShape2D.new()
 			var r := RectangleShape2D.new()
-			r.size = Vector2(o.w, o.h) * sq
+			r.size = Vector2(o.w, o.h) * TroubleArt.TILE
 			cs.shape = r
-			cs.position = origin + Vector2(o.x + o.w / 2.0, o.y + o.h / 2.0) * sq - at
+			cs.position = spot(at, data, {"x": o.x + o.w / 2.0, "y": o.y + o.h / 2.0}) - at
 			b.add_child(cs)
 		node.add_child(b)
 	node.position = at
 	zone.add_child(node)
 
 
-## A camp's people where its pack would have been, the chief as its elite.
+## A camp's people where its pack would have been, the chief as its elite, each in their place: the chief by the
+## fire, a sentry in the way in, archers on either side of the clearing, the assassin behind the furthest tent,
+## the cultist by another, the rest around the fire.
 static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -> void:
 	var c: Dictionary = BanditData.CAMPS[zone_id]
 	_camp_bark = -1e9
-	var kinds: Array = c.kinds
 	_alarm[zone_id] = -1.0
-	# the way in faces where you come from (the zone's entry)
-	var entry: Array = WorldData.ZONES[zone_id].spawn
-	var way := (Vector2(entry[0], entry[1]) - at).angle()
+	var data := scene(zone_id)
+	var live: Dictionary = data.stages.live
+	var fire := spot(at, data, live.fire)
+	var gate := spot(at, data, live.entrance)
+	var inward := (fire - gate).normalized()
+	var across := inward.orthogonal()
+	var T_ := TroubleArt.TILE
+	var tents: Array = live.tents.map(func(t): return spot(at, data, t))
+	tents.sort_custom(func(x, y): return x.distance_to(gate) > y.distance_to(gate))
+	var other: Vector2 = tents[mini(1, tents.size() - 1)]
+	var places := {
+		"fire": [fire - inward * T_ * 1.4, fire + across * T_ * 1.5, fire - across * T_ * 1.5],
+		"watch": [gate - inward * T_ * .6],
+		"edge": [fire + across * T_ * 3.6, fire - across * T_ * 3.6],
+		"tents": [tents[0] + (tents[0] - fire).normalized() * T_ * 1.3],
+		"tent": [other + (fire - other).normalized() * T_ * 1.3],
+	}
+	var kinds: Array = c.kinds
 	var watch := false
-	var side := 1.0
 	for k in kinds.size():
 		var role: String = BanditData.ROLE.get(kinds[k], "fire")
 		if role == "fire" and kinds[k] != "chief" and not watch:
 			role = "watch"
 			watch = true
-		var spot: Array = BanditData.SPOTS[role]
-		var a: float = way + spot[1] * (side if role in ["edge", "fire"] else 1.0)
-		if role in ["edge", "fire"]: side = -side
-		var e := Enemy.make(kinds[k], at + Vector2.from_angle(a) * spot[0] * TroubleArt.TILE, lvl, "elite" if kinds[k] == "chief" else "normal")
+		var free: Array = places[role]
+		var where: Vector2 = free.pop_front() if free.size() > 1 else free[0]
+		var e := Enemy.make(kinds[k], where, lvl, "elite" if kinds[k] == "chief" else "normal")
 		e.role = role
 		e.camp = zone_id
 		if kinds[k] == "cultist" and c.has("cult"):
@@ -130,7 +152,9 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 		var raised: float = _alarm.get(e.camp, -1.0)
 		if e.aggro and raised < 0:
 			_alarm[e.camp] = Run.time
-			e.say(T(BanditData.ALARM_LINES[floori(Run.rand() * 3) % 3]))
+			var inside: bool = P.position.distance_to(camp_at(e.camp)) < BanditData.INSIDE * TroubleArt.TILE
+			var lines: Array = BanditData.ALARM_LINES if inside else BanditData.AMBUSH_LINES
+			e.say(T(lines[floori(Run.rand() * lines.size()) % lines.size()]))
 		elif not e.aggro and raised >= 0 and Run.time - raised > BanditData.ALARM_DELAY and P.hp > 0 and d < 1300:
 			e.aggro = true
 	# below a third of their health they may give up (once)

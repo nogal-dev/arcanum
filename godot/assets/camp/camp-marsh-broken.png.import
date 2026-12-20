@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://b1l4hdbk87m1w"
-path="res://.godot/imported/camp-broken.png-4f61883b33e8d95227c417d95d439c24.ctex"
+uid="uid://ded6wh6be21jh"
+path="res://.godot/imported/camp-marsh-broken.png-8c906c5ea46134b8dec7848dad76001f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/camp/camp-broken.png"
-dest_files=["res://.godot/imported/camp-broken.png-4f61883b33e8d95227c417d95d439c24.ctex"]
+source_file="res://assets/camp/camp-marsh-broken.png"
+dest_files=["res://.godot/imported/camp-marsh-broken.png-8c906c5ea46134b8dec7848dad76001f.ctex"]
 
 [params]
 
