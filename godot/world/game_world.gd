@@ -157,7 +157,7 @@ func _physics_process(dt: float) -> void:
 	_exits()
 	Run.talk_to = ""
 	for n in zone.def.get("npcs", []):
-		if player.position.distance_to(Vector2(n.x, n.y)) < 60: Run.talk_to = n.id
+		if not ZoneMarks.gone(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

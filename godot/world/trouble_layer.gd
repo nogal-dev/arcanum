@@ -235,11 +235,14 @@ func _over() -> void:
 	var b: Dictionary = Run.bubble
 	if b.is_empty(): return
 	for n in WorldData.ZONES[Save.d.zone].get("npcs", []):
-		if n.id == b.who: _bubble(Vector2(n.x, n.y - 50), b.text, minf(1, b.t * 3))
+		if n.id == b.who: _bubble(ZoneMarks.where(n) + Vector2(0, -50), b.text, minf(1, b.t * 3))
 
 
 ## A speech bubble over someone, pointing down at them.
-func _bubble(at: Vector2, text: String, alpha: float) -> void:
+func _bubble(at: Vector2, text: String, alpha: float) -> void: bubble_on(over, at, text, alpha)
+
+
+static func bubble_on(over: CanvasItem, at: Vector2, text: String, alpha: float) -> void:
 	var f := Look.BODY_BOLD
 	var lines := _wrap(f, text, 230)
 	var w := 0.0

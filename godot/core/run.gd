@@ -56,6 +56,8 @@ var tide := {"phase": 0.0, "high": false}
 var gust := {"t": 3.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
 ## The villager you are close enough to talk to ("" for none).
 var talk_to := ""
+## Where each villager of this zone is now and whether they have gone indoors or fled (world/marks.gd, v0.63.1).
+var people := {}
 ## The trouble happening here (world/troubles.gd), someone's words in a bubble over them, the card that sums up a
 ## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a
 ## picture of the world asked for (taken by the world on the next frame, without the interface).

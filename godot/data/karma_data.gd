@@ -106,3 +106,31 @@ const TOBIN_WARY := "I've work, if you can be trusted with it. Can you?"
 const MAREN_WARY := "Magic can mend or ruin. I'll teach you, and hope you choose well."
 const WARY := ["eyed", "watched", "feared"]
 const GUARD := "harl"
+
+## How villagers carry themselves, by what their place thinks of you (v0.63.1). They have no walking poses yet, so they
+## slide. Distances in pixels, speeds in pixels a second.
+const NEAR := 260.0  # they notice you
+const WATCH := 500.0  # watching you: they follow you with their eyes from further away
+const STEP := 26.0
+const SLIDE := 70.0
+const RUN := 260.0
+## A short word over their head as you come near, at most once every BARK_GAP seconds each, for BARK_SECS.
+const BARK_GAP := 30.0
+const BARK_SECS := 2.5
+const BARKS := {
+	"liked": ["Good day, mage!", "It's the mage!"],
+	"famous": ["Look, everyone, it's the mage!", "You came back!"],
+	"wary": ["Hm.", "Keep an eye on that one."],
+	"hated": ["Not you again.", "…"],
+}
+## The alarm: the bell rings from the Hall of the Seven and everyone runs indoors, through their own door.
+const ALARM := "The bell rings: everyone indoors!"
+const ALARM_RUN := ["Inside, quick!", "Lock the door!"]
+const BELL := [1968, 620]
+const BELL_AFTER := 2.5
+const HOMES := {"tobin": [1968, 482], "maren": [1968, 482], "ysolde": [1656, 1392], "bram": [1656, 1392], "pell": [485, 1600]}
+## Infamous where there are no guards: they flee when you come this near and leave a bundle where they stood.
+const FLEE := 400.0
+const FLEE_LINE := "Take it and go!"
+const BUNDLE := "A bundle left at the door"
+const BUNDLE_TOAST := "{name} left you something so that you go: double mastery and experience for {m} minutes."
