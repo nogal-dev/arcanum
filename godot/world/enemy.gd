@@ -86,7 +86,16 @@ func make_dummy() -> Enemy:
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
 	velocity = walk + Vector2(kx, ky)
+	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
+	var was := Heights.level(zone, position)
+	velocity = Heights.gate(zone, position, velocity, dt, r, Vector2(kx, ky).length() > 120)[0]
 	move_and_slide()
+	var fell := int(floorf(was - Heights.level(zone, position)))
+	if fell >= 1:
+		var dmg := Heights.fall_damage(fell, max)
+		if dmg > 0: Combat.deal(self, dmg, Color("#e8dcc0"), true)
+		Combat.stun_e(self, HeightData.FALL_STUN)
+		Run.ring(x, y, 24 + 10 * fell, Color("#c8b89a"), .35)
 	# On ice, a push carries a creature far: blow them across the lake.
 	var d2 := exp(-1.3 * dt) if zone.on_ice(position) else decay
 	kx *= d2

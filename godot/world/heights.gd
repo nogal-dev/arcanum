@@ -1,0 +1,157 @@
+class_name Heights
+## Heights inside one zone (v0.68): each square has a level (0 to 3); ramps and stairs join a level to the one above.
+## The zone's map carries them as "heights": {"w", "h", "cells": [...], "open": "0101...", "ramps": [[x, y, dx, dy], ...]}
+## in squares of TILE game units (convert.py writes them from the Cartographer's 'el' and 'ck'): "open" marks a high
+## square whose edge is a step or a slope (walked), every other edge is a cliff; a ramp square (stairs, a ramp, a ladder)
+## is a way up along its line (dx, dy is the way it goes up). Rules and numbers in HeightData:
+##  - walking: up a cliff never; down one, only by pushing on at the edge for a moment, or by dashing over it;
+##  - creatures never walk off an edge, but a push can throw them over (and they find their way round by the ramps);
+##  - a fall hurts by the levels fallen; magic flies over every cliff; higher ground hits harder and reaches farther.
+
+const TILE := 48.0
+
+
+static func has(zone: Zone) -> bool: return zone != null and zone.map.get("heights") != null
+
+
+static func _cell(zone: Zone, p: Vector2) -> Vector2i:
+	var h: Dictionary = zone.map.heights
+	return Vector2i(clampi(int(p.x / TILE), 0, int(h.w) - 1), clampi(int(p.y / TILE), 0, int(h.h) - 1))
+
+
+static func _lv(zone: Zone, c: Vector2i) -> int:
+	var h: Dictionary = zone.map.heights
+	return int(h.cells[c.y * int(h.w) + c.x])
+
+
+## The ramps of a zone by square, built once: Vector2i -> the way up.
+static func _ramps(zone: Zone) -> Dictionary:
+	var h: Dictionary = zone.map.heights
+	if not h.has("_by"):
+		var by := {}
+		for r in h.get("ramps", []): by[Vector2i(int(r[0]), int(r[1]))] = Vector2i(int(r[2]), int(r[3]))
+		h._by = by
+	return h._by
+
+
+## The level under a point; 0 in a zone without heights.
+static func level(zone: Zone, p: Vector2) -> float:
+	if not has(zone): return 0.0
+	return float(_lv(zone, _cell(zone, p)))
+
+
+## Is this high square's edge walked (a step or a slope) rather than a cliff?
+static func _open(zone: Zone, c: Vector2i) -> bool:
+	var o: String = zone.map.heights.get("open", "")
+	var i := c.y * int(zone.map.heights.w) + c.x
+	return i < o.length() and o[i] == "1"
+
+
+## Going from a to b (one step): 0 if you may walk it, -1 if a cliff stops you, or how many levels you would fall.
+static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
+	if not has(zone): return 0
+	var ca := _cell(zone, a)
+	var cb := _cell(zone, b)
+	if ca == cb: return 0
+	var la := _lv(zone, ca)
+	var lb := _lv(zone, cb)
+	if lb == la: return 0
+	# a step or a slope is walked, up or down
+	if _open(zone, ca if la > lb else cb): return 0
+	# stairs, ramps, ladders: a way up and down along their line
+	var R := _ramps(zone)
+	var axis := cb - ca
+	for c in [ca, cb]:
+		if R.has(c) and (R[c] == axis or R[c] == -axis): return 0
+	return -1 if lb > la else la - lb
+
+
+## How far the velocity v may take a body at p this frame: each axis that would cross a cliff is stopped. drop is
+## whether this body may go over an edge now (pushing long enough, dashing, or thrown). Returns [velocity, levels fallen].
+static func gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: bool) -> Array:
+	if not has(zone) or v == Vector2.ZERO: return [v, 0]
+	var out := v
+	var fall := 0
+	for axis in [0, 1]:
+		var d := Vector2(v.x, 0) if axis == 0 else Vector2(0, v.y)
+		if d == Vector2.ZERO: continue
+		# look a body's radius ahead, so it stops at the edge rather than half over it
+		var ahead := p + d * dt + d.normalized() * r
+		var s := step(zone, p, ahead)
+		if s == 0: continue
+		if s > 0 and drop:
+			fall = maxi(fall, s)
+			continue
+		if axis == 0: out.x = 0
+		else: out.y = 0
+	return [out, fall]
+
+
+## Is there an edge you could jump from just ahead of p, the way you are going? (For the push-and-hold.)
+static func at_edge(zone: Zone, p: Vector2, dir: Vector2, r: float) -> bool:
+	if not has(zone) or dir == Vector2.ZERO: return false
+	return step(zone, p, p + dir.normalized() * (r + 6)) > 0
+
+
+## Damage of a fall of n levels for a body with this much maximum health.
+static func fall_damage(n: int, max_hp: float) -> float:
+	return float(HeightData.FALL[clampi(n, 0, HeightData.FALL.size() - 1)]) * max_hp
+
+
+## How much harder a blow from level a lands on level b.
+static func adv(a: float, b: float) -> float:
+	return 1.0 + HeightData.DMG * clampf(floorf(a - b), 0, HeightData.MAX_DIFF)
+
+
+## Extra reach of a spell cast from p toward the aim point t (share, added to the spell's range).
+static func reach(zone: Zone, p: Vector2, t: Vector2) -> float:
+	if not has(zone): return 0.0
+	return HeightData.RANGE * clampf(floorf(level(zone, p) - level(zone, t)), 0, HeightData.MAX_DIFF)
+
+
+## The way round for creatures: a map of how many squares each square is from the player's, walking only where the
+## rules let a creature walk (ramps, same level). Built again when the player moves to another square.
+static var _flow := {}
+static var _flow_from := Vector2i(-1, -1)
+static var _flow_zone: Zone = null
+
+static func toward_player(zone: Zone, e: Vector2) -> Vector2:
+	var P := Run.P
+	if not has(zone) or P == null: return Vector2.ZERO
+	var pc := _cell(zone, P.position)
+	if pc != _flow_from or _flow_zone != zone: _build(zone, pc)
+	var c := _cell(zone, e)
+	if not _flow.has(c): return Vector2.ZERO
+	var best := c
+	var bd: int = _flow[c]
+	# straight steps only: a diagonal could cut the corner of a cliff
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var n: Vector2i = c + d
+		if _flow.has(n) and _flow[n] < bd:
+			best = n
+			bd = _flow[n]
+	if best == c: return Vector2.ZERO
+	return ((Vector2(best) + Vector2(.5, .5)) * TILE - e).normalized()
+
+
+static func _build(zone: Zone, from: Vector2i) -> void:
+	_flow = {from: 0}
+	_flow_from = from
+	_flow_zone = zone
+	var h: Dictionary = zone.map.heights
+	var W := int(h.w)
+	var H := int(h.h)
+	var q := [from]
+	var i := 0
+	while i < q.size():
+		var c: Vector2i = q[i]
+		i += 1
+		var dc: int = _flow[c]
+		if dc > 80: continue
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var n: Vector2i = c + d
+			if n.x < 0 or n.y < 0 or n.x >= W or n.y >= H or _flow.has(n): continue
+			# walked from n toward c: allowed only where a creature may walk (no cliffs, no jumping down)
+			if step(zone, (Vector2(n) + Vector2(.5, .5)) * TILE, (Vector2(c) + Vector2(.5, .5)) * TILE) != 0: continue
+			_flow[n] = dc + 1
+			q.append(n)

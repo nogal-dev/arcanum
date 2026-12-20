@@ -410,10 +410,49 @@ def compose(name, R, seed):
     objects.append(road)
     for b in bridges: objects.append({'id': oid(), 'k': 'r', 'st': b['st'], 'w': b['w'], 'pts': b['pts'], 'sm': 0})
     for e in exits: objects.append({'id': oid(), 'k': 'p', 't': 'exit', 'x': e['x'], 'y': e['y'], 'w': e['w'], 'h': e['h'], 'lbl': e['id'], 'btn': 'Seguir el camino'})
+    # Heights (v0.68, the Cartographer's 'el' and 'ck'): raised ground from blobs, each {x, y, r, lv, ck, stairs}. The edge
+    # of a raised square is a cliff (ck '1' rock, '2' earth) except where the road crosses it, which becomes a slope
+    # ('4'), so the road is always the way up. 'stairs' ('n', 'e', 's' or 'w') cuts stairs into that side of the blob.
+    # Done last, so a map composed again with heights keeps every rock and clearing where it was.
+    EL = [[0] * W for _ in range(H)]
+    CK = [['0'] * W for _ in range(H)]
+    for hb in R.get('heights', []):
+        hn = Fbm(random.Random(seed + hb['lv'] * 7 + int(hb['x'])), W, H, hb.get('scale', 6), 2)
+        for y in range(H):
+            for x in range(W):
+                if math.hypot(x + .5 - hb['x'], y + .5 - hb['y']) < hb['r'] * (.85 + .3 * hn.at(x, y)) and EL[y][x] < hb['lv']:
+                    EL[y][x] = hb['lv']
+                    CK[y][x] = hb.get('ck', '1')
+    for y in range(H):
+        for x in range(W):
+            if EL[y][x] and road_d.at(x + .5, y + .5) < road_max / 2 + 1.2: CK[y][x] = '4'
+    for hb in R.get('heights', []):
+        side = hb.get('stairs')
+        if not side: continue
+        cx, cy = int(hb['x']), int(hb['y'])
+        dx, dy = {'e': (1, 0), 'w': (-1, 0), 's': (0, 1), 'n': (0, -1)}[side]
+        x, y = cx, cy
+        while 0 <= x + dx < W and 0 <= y + dy < H and EL[y + dy][x + dx] >= hb['lv']: x, y = x + dx, y + dy
+        objects.append({'id': oid(), 'k': 'p', 't': 'ckStairs', 'x': x, 'y': y, 'r': {'e': 3, 'w': 1, 's': 0, 'n': 2}[side], 'h': hb['lv'] + 1})
     now = int(time.time() * 1000)
     doc = {'app': 'cartografo-de-mazmorras', 'version': 1, 'name': R['title'], 'w': W, 'h': H, 'terrain': ''.join(''.join(r) for r in T),
            'fog': '', 'objects': objects, 'order': 1, 'combat': {'on': False, 'round': 1, 'turn': None}, 'light': {'dark': False, 'auto': True},
            'floor0': 'Planta baja', 'grid': True, 'amb': {'wind': .7}, 'blend': 1, 'foam': 1, 'createdAt': now, 'updatedAt': 0}
+    if any(any(r) for r in EL):
+        doc['el'] = ''.join(str(v) for r in EL for v in r)
+        doc['ck'] = ''.join(''.join(r) for r in CK)
+        # half squares on the peak of each cliff step (Cartographer v948 'lk'), so round terraces don't come out
+        # stair-stepped. Only drawing: the game still counts the whole square at its level.
+        L = lambda x, y: EL[y][x] if 0 <= x < W and 0 <= y < H else 9
+        lk = {}
+        for y in range(H):
+            for x in range(W):
+                v = EL[y][x]
+                if not v or CK[y][x] not in '123': continue
+                for i, (dx, dy) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)]):
+                    if L(x + dx, y) < v and L(x, y + dy) < v and L(x + dx, y + dy) < v and L(x - dx, y) == v and L(x, y - dy) == v:
+                        lk[f'd{x},{y}'] = {'hc': T[y + dy][x], 'hd': i}
+        if lk: doc['lk'] = lk
     os.makedirs('maps', exist_ok=True)
     json.dump(doc, open(f'maps/{name}.carto.json', 'w'), ensure_ascii=False)
     layout = {'w': W, 'h': H, 'seed': seed, 'exits': exits, 'clearings': [c for c in clear if not c.get('boss') and not c.get('site')],
@@ -598,6 +637,9 @@ RECIPES['rise'] = {  # the Sunward Rise (v0.66), north of Stormcrag: high meadow
         {'w': 1.5, 'from': 0, 'at': .7, 'way': [(0, 0), (46, 26), (52, 24)], 'amp': 1},  # toward the town's ground
     ],
     'fixed': [{'x': 34, 'y': 15, 'r': 7, 'site': 'tower'}, {'x': 56, 'y': 20, 'r': 9, 'site': 'town'}],
+    # the tower stands on the top of the rise (v0.68): two terraces, the paved road climbing them
+    'heights': [{'x': 34, 'y': 15, 'r': 13, 'lv': 1, 'ck': '2'}, {'x': 34, 'y': 15, 'r': 8.5, 'lv': 2, 'ck': '1'},
+                {'x': 12, 'y': 36, 'r': 4, 'lv': 1, 'ck': '1', 'stairs': 'e'}],
     'clearings': 9,
     'walls': {'code': '9', 'sides': 'nw', 'depth': (1, 6), 'scale': 12, 'road_gap': 3},
     'exits': [{'id': 'crag', 'road': 0, 'end': False}],
@@ -621,6 +663,9 @@ RECIPES['gallows'] = {  # Gallows Crag (v0.67), hidden south of Saltmarsh behind
         {'w': 1.5, 'way': [(24, 0), (28, 12), (22, 22), (32, 30), (30, 36)], 'amp': 2},
     ],
     'fixed': [{'x': 30, 'y': 40, 'r': 7, 'site': 'keep'}],
+    # the keep on its crag (v0.68): two rock terraces the trail winds up; a lookout rock with stairs cut into it
+    'heights': [{'x': 30, 'y': 40, 'r': 13, 'lv': 1, 'ck': '1'}, {'x': 30, 'y': 40, 'r': 9, 'lv': 2, 'ck': '1'},
+                {'x': 12, 'y': 22, 'r': 3.5, 'lv': 2, 'ck': '1', 'stairs': 'e'}],
     'clearings': 7,
     'walls': {'code': '9', 'sides': 'esw', 'depth': (2, 8), 'outcrop': .7, 'scale': 10, 'road_gap': 3},
     'exits': [{'id': 'marsh', 'road': 0, 'end': False}],

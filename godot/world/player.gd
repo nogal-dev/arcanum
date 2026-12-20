@@ -24,6 +24,8 @@ var dash_cd := 0.0
 var iframes := 0.0
 var speed_buff := 0.0
 var running := false
+## How long you have been pushing against an edge you could jump from (v0.68, HeightData.EDGE_HOLD).
+var edge_t := 0.0
 ## Where you aim, in world coordinates.
 var aim := Vector2.ZERO
 ## What you want to do this frame (set by the world from the input, or by tests).
@@ -136,7 +138,15 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want
 	velocity = slide + Vector2(kx, ky)
+	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
+	edge_t = edge_t + dt if moving and Heights.at_edge(zone, position, mv, r) else 0.0
+	var thrown := Vector2(kx, ky).length() > 250
+	var g := Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
+	velocity = g[0]
+	var was := Heights.level(zone, position)
 	move_and_slide()
+	var fell := int(floorf(was - Heights.level(zone, position)))
+	if fell >= 1: land(fell)
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
 	ky *= decay
@@ -168,6 +178,17 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	if not zone.def.get("safe", false) and Save.d.rested > 0: Save.d.rested = maxf(0, Save.d.rested - dt)
 
 
+## You came down a cliff: a fall of n levels hurts (HeightData.FALL), dash or not.
+func land(n: int) -> void:
+	edge_t = 0.0
+	var dmg := Heights.fall_damage(n, max)
+	Run.ring(x, y, 26 + 10 * n, Color("#c8b89a"), .35)
+	if dmg <= 0: return
+	hp = maxf(0, hp - dmg)
+	Run.txt(x, y - 18, str(roundi(dmg)), Color("#ff8080"))
+	Run.shake = maxf(Run.shake, 4.0 * n)
+
+
 ## Off the platforms while the Archive's tide is high, you wade.
 func tide_slows() -> bool:
 	return zone.def.get("hazard") == "tide" and Run.tide.high and not zone.on_platform(position)
@@ -188,6 +209,8 @@ func _process(dt: float) -> void:
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
 	_look.rotation = (aim - position).angle() + PI / 2
+	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
+	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
 	_pick_pose(dt)
 	modulate.a = .5 if iframes > 0 else 1.0
 	# a short trail while running

@@ -160,7 +160,7 @@ static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
 	var side := e.steer if e.steer != 0 else 1
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
 		var n := mv.rotated(a * side)
-		if not zone.bad_step(e.position + n * L, e.r):
+		if not zone.bad_step(e.position + n * L, e.r) and Heights.step(zone, e.position, e.position + n * L) == 0:
 			if a < 0: e.steer = -side
 			return n
 	return Vector2.ZERO
@@ -195,12 +195,24 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.aggro and P.hp > 0:
 			var atks: Array = e.def.attacks
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
-			var want: float = minf(a.range * .6, 220)
-			if d > want: mv = dv / d
+			var reach: float = a.range * (1 + Heights.reach(zone, e.position, P.position))
+			var want: float = minf(reach * .6, 220)
+			if d > want:
+				mv = dv / d
+				# on another level, or with a cliff between: the way round, by the ramps (v0.68)
+				if Heights.has(zone) and (absf(Heights.level(zone, e.position) - Heights.level(zone, P.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
+					var way := Heights.toward_player(zone, e.position)
+					if way != Vector2.ZERO: mv = way
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
-			if e.cd <= 0 and d < a.range + 20 and e.stun <= 0 and e.frozen <= 0:
+			if e.cd <= 0 and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
+				var n_te := Run.TE.size()
+				var n_pr := Run.PR.size()
 				attack(e, a)
+				# what they cast remembers how high they stood (higher ground hits harder, v0.68)
+				var lv := Heights.level(zone, e.position)
+				for k in range(n_te, Run.TE.size()): Run.TE[k].lv = lv
+				for k in range(n_pr, Run.PR.size()): Run.PR[k].lv = lv
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
 		else:

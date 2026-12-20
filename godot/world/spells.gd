@@ -68,6 +68,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	Run.gem_el = el
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
+	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68)
 	# A cast-level milestone runs if it is the spell's own element, or one its infusion carries.
 	var em := func(x: String, n: String) -> bool: return carried(el, mods, x, n)
 	if Rules.char_stat("overflow") > 0 and P.mana >= P.max_mana * .9: mods.dmg += Rules.char_stat("overflow")
@@ -498,6 +499,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	Run.gem_el = el
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
+	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68)
 	var drain: float = MagicData.FORM_BASE[form].mana * maxf(.2, 1 + mods.mana) * (.7 if M("channel", "Efficient") else 1.0) * dt
 	if P.mana < drain:
 		release(i)

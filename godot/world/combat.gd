@@ -275,6 +275,8 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.trouble != "":
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return
+	# your magic from higher ground hits harder (v0.68)
+	if Heights.has(Run.zone): base *= Heights.adv(Heights.level(Run.zone, Run.P.position), Heights.level(Run.zone, e.position))
 	var no_proc: bool = opts.get("no_proc", false)
 	var no_status: bool = opts.get("no_status", false)
 	var form = opts.get("form")
@@ -486,6 +488,8 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		return
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
+	# from higher ground, harder (v0.68)
+	if Heights.has(Run.zone): dmg *= Heights.adv(float(from.get("lv", 0.0)), Heights.level(Run.zone, P.position)) if from.has("lv") else 1.0
 	var crash: bool = el == "water" and P.st.water > 0 and P.soak >= 3
 	if crash:
 		dmg *= 1.25

@@ -117,8 +117,24 @@ export const MAP = {{
 open(f'src/data/maps/{name}.ts', 'w').write(ts)
 # The Godot version reads the same data as JSON, with the picture beside it (see docs/godot-port.md).
 os.makedirs('godot/zones', exist_ok=True); os.makedirs('godot/assets/maps', exist_ok=True)
+# Heights (v0.68, Cartographer format): 'el' is each square's level (its two low bits), 'ck' how the HIGH square's edge
+# is (0 a step and 4 a slope: you walk them; 1 rock, 2 earth, 3 ice: cliffs). Stairs, ramps, ladders and ropes are
+# objects that go down from the high square, opposite to r (0 N, 1 E, 2 S, 3 W, the way up), h squares long: every
+# square they cover is a way up along that line. The game gets {w, h, cells, open, ramps: [[x, y, dx, dy]...]}.
+heights = None
+if d.get('el') and any(ch != '0' for ch in d['el']):
+    ck = d.get('ck') if d.get('ck') and len(d['ck']) == W * H else '1' * (W * H)
+    PASS = ('ckStairs', 'ckRamp', 'stairsRock', 'stairsStone', 'ladder', 'rope', 'ckSlopeLong')
+    UP = {0: (0, -1), 1: (1, 0), 2: (0, 1), 3: (-1, 0)}
+    ramps = []
+    for o in d['objects']:
+        t = str(o.get('t', ''))
+        if o.get('k') != 'p' or not (t in PASS or 'stair' in t.lower() or 'ramp' in t.lower()): continue
+        dx, dy = UP.get(int(o.get('r', 0)) % 4, (0, -1))
+        for k in range(int(o.get('h', 2))): ramps.append([int(o['x']) - dx * k, int(o['y']) - dy * k, dx, dy])
+    heights = {'w': W, 'h': H, 'cells': [ord(ch) & 3 for ch in d['el']], 'open': ''.join('1' if ch in '04' else '0' for ch in ck), 'ramps': ramps}
 json.dump({'name': name, 'img': f'res://assets/maps/{name}.webp', 'w': R(W), 'h': R(H), 'rects': rects, 'circles': circles, 'places': places,
-           'roadEnds': ends, 'exits': exits, 'layout': layout}, open(f'godot/zones/{name}.json', 'w'))
+           'roadEnds': ends, 'exits': exits, 'layout': layout, 'heights': heights}, open(f'godot/zones/{name}.json', 'w'))
 im.save(f'godot/assets/maps/{name}.webp', 'WEBP', quality=80, method=6)
 print(name, 'map', R(W), 'x', R(H), 'rects', len(rects), 'circles', len(circles), 'by kind', [sum(1 for c in rects + circles if c[-1] == k) for k in (0, 1, 2, 3)], 'places', len(places), 'road ends', ends,
       'exits', exits, 'image', os.path.getsize(f'src/assets/{name}.webp') // 1024, 'KB')
