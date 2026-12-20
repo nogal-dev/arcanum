@@ -21,6 +21,47 @@ static func broken(zone_id: String) -> bool:
 	return float(Save.d.get("camps", {}).get(zone_id, -1e9)) + BanditData.BROKEN_DAYS * KarmaData.DAY > Save.d.played
 
 
+## Where a zone's camp stands (its pack's place); null when the zone has none.
+static func camp_at(zone_id: String):
+	var c = BanditData.CAMPS.get(zone_id)
+	if c == null: return null
+	var sp: Dictionary = WorldData.ZONES[zone_id].spawns[c.pack]
+	return Vector2(sp.x, sp.y)
+
+
+## The camp itself (Cartographer v933, tools/carto/camp.cjs): tents, fire, crates and palisade, live or broken, with
+## their solids (tall ones block magic too). Laid in the zone under the people.
+static func lay_camp(zone: Zone) -> void:
+	var at = camp_at(zone.def.id)
+	if at == null or zone.has_node("Camp"): return
+	var stage := "broken" if broken(zone.def.id) else "live"
+	var data: Dictionary = JSON.parse_string(FileAccess.get_file_as_string("res://assets/camp/camp.json"))
+	var node := Node2D.new()
+	node.name = "Camp"
+	node.z_index = 1  # over the zone picture, under the people
+	var s := Sprite2D.new()
+	s.texture = load("res://assets/camp/camp-%s.png" % stage)
+	s.scale = Vector2.ONE * TroubleArt.SCALE
+	node.add_child(s)
+	var sq := TroubleArt.TILE
+	var origin: Vector2 = at - Vector2(data.w, data.h) * sq / 2
+	for k in ["tall", "low"]:
+		var b := StaticBody2D.new()
+		b.collision_layer = Zone.L_WALK | (Zone.L_MAGIC if k == "tall" else 0)
+		b.collision_mask = 0
+		for o in data.solids[stage]:
+			if o.kind != k: continue
+			var cs := CollisionShape2D.new()
+			var r := RectangleShape2D.new()
+			r.size = Vector2(o.w, o.h) * sq
+			cs.shape = r
+			cs.position = origin + Vector2(o.x + o.w / 2.0, o.y + o.h / 2.0) * sq - at
+			b.add_child(cs)
+		node.add_child(b)
+	node.position = at
+	zone.add_child(node)
+
+
 ## A camp's people where its pack would have been, the chief as its elite.
 static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -> void:
 	var c: Dictionary = BanditData.CAMPS[zone_id]
@@ -28,7 +69,7 @@ static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -
 	var kinds: Array = c.kinds
 	for k in kinds.size():
 		var a := k * TAU / kinds.size()
-		var e := Enemy.make(kinds[k], at + Vector2(cos(a), sin(a)) * (0.0 if k == 0 else 70.0), lvl, "elite" if kinds[k] == "chief" else "normal")
+		var e := Enemy.make(kinds[k], at + Vector2(cos(a + .4), sin(a + .4)) * BanditData.AROUND_FIRE, lvl, "elite" if kinds[k] == "chief" else "normal")
 		e.camp = zone_id
 		if kinds[k] == "cultist" and c.has("cult"):
 			e.def = e.def.duplicate(true)
@@ -153,5 +194,10 @@ static func camp_check(gone: Enemy) -> void:
 	camps[gone.camp] = Save.d.played
 	Save.d.camps = camps
 	Karma.word(Save.d.zone, "bad", BanditData.CAMP_WORD, BanditData.FACTION)
+	if Run.zone != null and Run.zone.has_node("Camp"):
+		var old: Node = Run.zone.get_node("Camp")
+		old.name = "OldCamp"
+		old.queue_free()
+		lay_camp.call_deferred(Run.zone)
 	Run.toast(T(BanditData.CAMP_TOAST).format({"camp": T(BanditData.CAMPS[gone.camp].name)}), Color("#ffd76a"))
 	Save.save()

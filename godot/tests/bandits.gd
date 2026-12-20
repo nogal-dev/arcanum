@@ -31,6 +31,9 @@ func _camp() -> void:
 	t.check(c.size() == 5, "a camp of five where the quarry's eighth pack was (%d)" % c.size())
 	t.check(c.any(func(e): return e.def.id == "chief" and e.tier == "elite"), "led by its chief")
 	t.check(not Run.E.any(func(e): return e.def.id == "spiker" and e.position.distance_to(CAMP) < 150), "no creatures there")
+	var camp: Node = main.world.zone.get_node_or_null("Camp")
+	t.check(camp != null and camp.get_child(0).texture.resource_path.ends_with("camp-live.png"), "their camp stands there: tents, a fire, stolen crates")
+	t.check(main.world.zone.bad_step(CAMP + Vector2(-3, -3) * TroubleArt.TILE + Vector2(.75 + .7, .8 + .7) * TroubleArt.TILE, 4), "and its tents are solid")
 	await t.step(40)
 	await t.shot("v065-camp.png")
 
@@ -102,6 +105,11 @@ func _broken() -> void:
 	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
 	await t.step(3)
 	t.check(_camp_people().is_empty(), "it stays empty")
+	await t.step(20)
+	t.check(main.world.zone.get_node("Camp").get_child(0).texture.resource_path.ends_with("camp-broken.png"), "a fallen tent, a cold fire")
+	Run.P.position = CAMP + Vector2(0, 150)
+	await t.step(40)
+	await t.shot("v0651-broken.png")
 	Save.d.played += BanditData.BROKEN_DAYS * KarmaData.DAY + 1
 	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
 	await t.step(3)

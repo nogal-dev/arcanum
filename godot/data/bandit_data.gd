@@ -29,6 +29,8 @@ const CAMPS := {
 	"marsh": {"id": "marsh", "name": "The reed camp", "pack": 8, "kinds": ["chief", "bandit", "assassin", "bandit_archer", "cultist"], "cult": "water"},
 }
 const BROKEN_DAYS := 3.0
+## Where the camp's people stand when you arrive: around the fire, this far from its middle.
+const AROUND_FIRE := 70.0
 
 ## Strike: how wide the blow is, and how long it warns. Shot: the arrow's line and warning. Stab: the lunge.
 const STRIKE_W := 22.0

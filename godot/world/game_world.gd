@@ -79,6 +79,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.zone = zone
 	Run.zone = zone
 	Creatures.populate(self, id)
+	Bandits.lay_camp(zone)
 	player.position = at
 	player.kx = 0
 	player.ky = 0
