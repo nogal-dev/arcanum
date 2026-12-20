@@ -22,10 +22,13 @@ static func shift(n: float) -> void:
 
 ## Word of a deed, starting at zone: kind is "good" or "bad"; faction is whom it touched (word saved before v0.63
 ## has none: the folk of the roads).
-static func word(zone: String, kind: String, n: float, faction := KarmaData.FOLK) -> void:
+## all: every faction takes it as done to its own (cruelty nobody welcomes, v0.65).
+static func word(zone: String, kind: String, n: float, faction := KarmaData.FOLK, all := false) -> void:
 	if n <= 0: return
 	if not Save.d.has("word"): Save.d.word = []
-	Save.d.word.append({"z": zone, "k": kind, "n": snappedf(n, .1), "at": Save.d.played, "f": faction})
+	var w := {"z": zone, "k": kind, "n": snappedf(n, .1), "at": Save.d.played, "f": faction}
+	if all: w.a = true
+	Save.d.word.append(w)
 
 
 ## Your band: [lowest, name, description].
@@ -106,14 +109,15 @@ static func relation(of: String, to: String) -> float:
 
 
 ## What a zone knows of you: fame (all the word that has reached it) and the good and bad as it sees them.
-static func tally(zone: String) -> Dictionary:
+## as: seen by another faction than the zone's (the outlaws camped in it, v0.65).
+static func tally(zone: String, as_faction := "") -> Dictionary:
 	var t := {"fame": 0.0, "good": 0.0, "bad": 0.0}
-	var mine := faction(zone)
+	var mine := as_faction if as_faction != "" else faction(zone)
 	for w in Save.d.get("word", []):
 		var n := reached(w, zone)
 		if n <= 0: continue
 		t.fame += n
-		var r := relation(mine, w.get("f", KarmaData.FOLK))
+		var r := 1.0 if w.get("a", false) else relation(mine, w.get("f", KarmaData.FOLK))
 		if r == 0: continue
 		# harm to its enemies pleases it, help to them makes it wary
 		var kind: String = w.k if r > 0 else ("bad" if w.k == "good" else "good")
@@ -128,8 +132,8 @@ static func standing(zone: String) -> float:
 
 
 ## What a zone thinks of what it knows, from -1 (only harm) to +1 (only good); 0 when it has no opinion.
-static func opinion(zone: String) -> float:
-	var t := tally(zone)
+static func opinion(zone: String, as_faction := "") -> float:
+	var t := tally(zone, as_faction)
 	return 0.0 if t.good + t.bad <= 0 else (t.good - t.bad) / (t.good + t.bad)
 
 
@@ -142,8 +146,8 @@ static func fame(zone: String) -> Array:
 
 
 ## What a zone thinks of you: [lowest, id, name].
-static func view(zone: String) -> Array:
-	var o := opinion(zone)
+static func view(zone: String, as_faction := "") -> Array:
+	var o := opinion(zone, as_faction)
 	for st in KarmaData.OPINION:
 		if o >= st[0]: return st
 	return KarmaData.OPINION[-1]

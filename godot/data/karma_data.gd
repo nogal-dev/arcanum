@@ -50,7 +50,7 @@ const BANDS := [
 ## harm pleases and help makes it wary; to anyone else it only adds fame. Relations: {faction: {other: weight}},
 ## 1 a friend, -1 an enemy, missing 0; a faction is always its own friend. For now there is only the folk of the roads.
 const FOLK := "roads"
-const FACTIONS := {"roads": {}}
+const FACTIONS := {"roads": {"outlaws": -.5}, "outlaws": {"roads": -.5}}
 
 ## What a place knows of you: fame (how much word has reached it, good and bad together) and opinion (what it thinks
 ## of it, from -1 to +1: the good share minus the bad). Good and bad never cancel out: knowing both is being wary.

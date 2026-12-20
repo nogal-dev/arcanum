@@ -158,7 +158,7 @@ func _physics_process(dt: float) -> void:
 	for e in Run.E:
 		if e.hp > 0: alive.append(e)
 		else:
-			Combat.enemy_died(e)
+			if not e.no_death: Combat.enemy_died(e)
 			# kept a moment (hidden) so magic still on its way can safely ask about it
 			e.hide()
 			e.process_mode = Node.PROCESS_MODE_DISABLED
@@ -170,6 +170,7 @@ func _physics_process(dt: float) -> void:
 	Run.talk_to = ""
 	for n in zone.def.get("npcs", []):
 		if not ZoneMarks.gone(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
+	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

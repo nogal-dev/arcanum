@@ -3,7 +3,7 @@ class_name Creatures
 ## Every attack warns before it lands, so it can be dodged. Line by line with enemies.ts, so parity can compare.
 
 static func M(id: String, n: String) -> bool: return Rules.mile(id, n)
-static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c)
+static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el != "" else Combat.PLAIN
 
 
 ## Fill the zone with its packs and boss (populate). Positions are fixed per zone (seeded), as in the browser.
@@ -17,8 +17,13 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		seed[0] = (seed[0] * 9301 + 49297) % 233280
 		return seed[0] / 233280.0
 	var spawns: Array = z.get("spawns", [])
+	var camp := Bandits.camp_pack(zone_id)
 	for i in spawns.size():
 		var sp: Dictionary = spawns[i]
+		# a pack that is an outlaw camp (v0.65)
+		if i == camp:
+			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / maxi(1, spawns.size() - 1)) + 1))
+			continue
 		for k in int(sp.n):
 			var a: float = rnd.call() * PI * 2
 			var r: float = 20 + rnd.call() * 70
@@ -44,6 +49,20 @@ static func attack(e: Enemy, a: Dictionary) -> void:
 	var sa := sin(ang)
 	var range_: float = a.range
 	match a.form:
+		"strike":
+			# a blow in front of them, short and quick to warn
+			var len: float = range_ + 10
+			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": a.get("w", BanditData.STRIKE_W), "t": BanditData.STRIKE_T, "total": BanditData.STRIKE_T, "el": "", "form": "strike", "dmg": dmg})
+		"shot":
+			# an arrow: the archer draws along a line, then looses
+			var len: float = range_ + 60
+			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": BanditData.SHOT_W, "t": BanditData.SHOT_T, "total": BanditData.SHOT_T, "el": "", "form": "shot", "dmg": dmg})
+		"stab":
+			# the assassin lunges in, then strikes where you were
+			e.hidden_t = -1.0
+			e.kx += ca * BanditData.STAB_PUSH
+			e.ky += sa * BanditData.STAB_PUSH
+			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": P.x + ca * 30, "y2": P.y + sa * 30, "r": 0.0, "w": BanditData.STRIKE_W, "t": BanditData.STAB_T, "total": BanditData.STAB_T, "el": "", "form": "stab", "dmg": dmg * 1.3})
 		"ball":
 			# Enemy magic follows the same element speeds as yours.
 			var sp: float = (330.0 if e.def.id == "hawk" or e.def.id == "wisp" else 260.0) * (1 + MagicData.EL_SPEED[a.el])
@@ -162,10 +181,12 @@ static func update(dt: float, zone: Zone) -> void:
 		var dv := Vector2(P.x - e.x, P.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
+		# people think for themselves first (yielding, hiding, friendly outlaws)
+		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
-				if o.trouble == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
+				if o.trouble == "" and o.yielded == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
 		if e.aggro and d > 1300: e.aggro = false
 		var f := Combat.speed_factor(e, true)
 		var mv := Vector2.ZERO

@@ -73,6 +73,7 @@ static func _say(npc: Dictionary, text: String, options: Array, name := "") -> D
 
 ## What a villager says, and what you can answer (talk). close() ends the talk, reopen() shows it again.
 static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionary:
+	if npc_id == "foe": return Bandits.talk(close)
 	var n := _npc(npc_id)
 	var d := Save.d
 	if npc_id == "tobin":

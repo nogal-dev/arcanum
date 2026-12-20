@@ -22,7 +22,9 @@ static func reset_module() -> void:
 
 
 static func M(id: String, n: String) -> bool: return Rules.mile(id, n)
-static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c)
+static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el != "" else PLAIN
+## Blows and arrows (el ""): no element, nothing to learn from them.
+const PLAIN := Color("#d8cfc0")
 static func _seal(id: String) -> bool: return Save.d.seals.has(id)
 static func _is_trouble(t: Body) -> bool: return t is Enemy and t.trouble != ""
 
@@ -48,6 +50,12 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 ## Deal damage to any body after its vulnerabilities. Returns the damage done.
 static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web := true) -> float:
 	if t.hp <= 0 or _is_trouble(t): return 0.0
+	if t is Enemy:
+		# someone who yields is not touched by your magic; striking an outlaw makes the camp fight you
+		if t.yielded != "": return 0.0
+		if by_player and t.camp != "" and not t.provoked:
+			for o in Run.E:
+				if o.camp == t.camp: o.provoked = true
 	var v := amount * taken_mult(t, by_player)
 	if t.team == "player":
 		var P: Player = t
@@ -446,6 +454,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 const FACING_CAP := 2
 
 static func learn_by_facing(id: String, amount: float) -> void:
+	if id == "": return
 	Rules.reveal(id)
 	if Magic.def(id).kind == "derived" and not Rules.unlocked(id) and Rules.level_of(id) >= FACING_CAP: return
 	Rules.gain(id, amount)
@@ -483,7 +492,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Run.ring(P.x, P.y, 40, C("water"), .35)
 	if P.st.wind > 0: dmg += P.wind_dmg
 	var done := deal(P, dmg, C(el), false)
-	if done <= 0: return
+	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
 	var k := 1.5 * (1 + Rules.race_fx("hitLearn"))
@@ -531,6 +540,7 @@ static func enemy_died(e: Enemy) -> void:
 	Rules.gain_char_xp(roundi(e.def.xp * (1 + e.lvl * .35) * scale * (2.5 if e.tier == "elite" else 1.0)))
 	Run.ring(e.x, e.y, e.r + 8, e.def.c, .3)
 	Quests.kill(e)
+	Bandits.camp_check(e)
 	if e.tier == "boss": Run.boss_down[e.def.id] = true
 	for id in WorldData.SEALS:
 		var seal: Dictionary = WorldData.SEALS[id]

@@ -2072,3 +2072,30 @@ An abandoned bundle,An abandoned bundle,Un paquete abandonado
 That's it. You're leaving.,That's it. You're leaving.,Se acabó. Te vas.
 {name} walks you out of {place}. You can't come back until tomorrow.,{name} walks you out of {place}. You can't come back until tomorrow.,{name} te saca de {place}. No puedes volver hasta mañana.
 They won't let you into {place} until tomorrow.,They won't let you into {place} until tomorrow.,No te dejan entrar en {place} hasta mañana.
+{name} yields. Go to them to decide what happens.,{name} yields. Go to them to decide what happens.,{name} se rinde. Acércate para decidir qué pasa.
+Outlaw,Outlaw,Forajido
+Yields,Yields,Se rinde
+Press {key} to decide,Press {key} to decide,Pulsa {key} para decidir
+Bandit,Bandit,Bandido
+Thug,Thug,Matón
+Bandit archer,Bandit archer,Arquero bandido
+Assassin,Assassin,Asesino
+Bandit chief,Bandit chief,Jefe bandido
+Cultist,Cultist,Sectario
+The quarry camp,The quarry camp,El campamento de la cantera
+The reed camp,The reed camp,El campamento del juncal
+Enough! I yield!,Enough! I yield!,¡Basta! ¡Me rindo!
+"Mercy, mage, mercy!","Mercy, mage, mercy!","¡Piedad, mago, piedad!"
+Don't kill me! I give up!,Don't kill me! I give up!,¡No me mates! ¡Me rindo!
+"Please... I've got nothing worth dying for. Let me go and you won't see me again. Or hand me in, if you must. Just don't...","Please... I've got nothing worth dying for. Let me go and you won't see me again. Or hand me in, if you must. Just don't...","Por favor... No tengo nada por lo que valga la pena morir. Déjame ir y no me volverás a ver. O entrégame, si tienes que hacerlo. Pero no..."
+"You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","You've broken us. Fine. Do what you came to do, mage, but know the roads remember who was merciful.","Nos has deshecho. Bien. Haz lo que has venido a hacer, mago, pero sabe que los caminos recuerdan quién tuvo piedad."
+Let them go,Let them go,Dejarlo ir
+Tie them up for the guards,Tie them up for the guards,Atarlo para los guardias
+Finish them,Finish them,Acabar con él
+"Thank you... thank you. I'm done with this, I swear.","Thank you... thank you. I'm done with this, I swear.","Gracias... gracias. Lo dejo, lo juro."
+"{name} sits tied up, waiting for the guards.","{name} sits tied up, waiting for the guards.","{name} queda atado, esperando a los guardias."
+You killed someone who had given up.,You killed someone who had given up.,Has matado a alguien que se había rendido.
+{camp} is broken.,{camp} is broken.,{camp} queda deshecho.
+"Easy, friend.","Easy, friend.","Tranquilo, amigo."
+One of ours. Go on.,One of ours. Go on.,Es de los nuestros. Pasa.
+The chief speaks well of you.,The chief speaks well of you.,El jefe habla bien de ti.

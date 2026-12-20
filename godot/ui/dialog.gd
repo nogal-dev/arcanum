@@ -206,7 +206,7 @@ func _show() -> void:
 	if not visible: return
 	_c = Color(d.c)
 	_initial = String(d.name).left(1)
-	_theirs.texture = portrait(_npc)
+	_theirs.texture = portrait(d.get("portrait", _npc))
 	_plate_name.text = d.name
 	_plate_role.text = d.role
 	_plate_role.visible = not String(d.name).to_lower().contains(String(d.role).to_lower())
@@ -236,6 +236,7 @@ func _draw_medal() -> void:
 	var p := _medal
 	var c := p.size / 2
 	var r := p.size.x * .4
+	if r < 4: return  # not laid out yet (a font of size 0 is an error)
 	p.draw_circle(c, r * 1.25, Color(_c, .18))
 	for k in 8:
 		var f := 1.0 - k / 8.0

@@ -1,0 +1,123 @@
+extends RefCounted
+## v0.65: the outlaws. A camp in Greystone Quarry, people who fight with blows and arrows (no magic to learn from them),
+## who may yield; the three answers and what each does to your karma and word; a broken camp stays empty; outlaws who
+## like you leave you alone.
+## Run one part alone: node tools/godot/test.mjs bandits <part>
+
+const PARTS := ["camp", "fight", "yield", "broken", "friend"]
+const CAMP := Vector2(2419, 1301)
+var t
+var main
+
+
+func run(runner) -> void:
+	t = runner
+	main = t.main
+	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in PARTS)
+	for part in PARTS:
+		if only.is_empty() or only.has(part):
+			print("   -- %s" % part)
+			Run.fixed_random = -1
+			await call("_" + part)
+
+
+func _camp_people() -> Array: return Run.E.filter(func(e): return e.camp == "quarry")
+
+
+func _camp() -> void:
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-330, 0))
+	await t.step(5)
+	var c := _camp_people()
+	t.check(c.size() == 5, "a camp of five where the quarry's eighth pack was (%d)" % c.size())
+	t.check(c.any(func(e): return e.def.id == "chief" and e.tier == "elite"), "led by its chief")
+	t.check(not Run.E.any(func(e): return e.def.id == "spiker" and e.position.distance_to(CAMP) < 150), "no creatures there")
+	await t.step(40)
+	await t.shot("v065-camp.png")
+
+
+func _fight() -> void:
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-120, 0))
+	var mx0 := JSON.stringify(Save.d.get("xp", {}))
+	var hp0: float = Run.P.hp
+	var shot := false
+	var n := 0
+	while n < 400 and not shot:
+		shot = Run.TE.any(func(x): return x.form == "shot")
+		await t.step(2)
+		n += 2
+	t.check(shot, "the archer draws along a line before loosing")
+	await t.shot("v065-fight.png")
+	await t.step(200)
+	t.check(Run.P.hp < hp0, "blows and arrows hurt (%d of %d)" % [Run.P.hp, hp0])
+	t.check(JSON.stringify(Save.d.get("xp", {})) == mx0, "and teach no magic")
+
+
+func _yield() -> void:
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-600, 0))
+	Run.fixed_random = .1  # every roll yields
+	var c := _camp_people()
+	var b: Enemy = c.filter(func(e): return e.def.id == "bandit")[0]
+	b.hp = b.max * .2
+	await t.step(3)
+	t.check(b.yielded == "asking", "below a third of their health, a bandit yields")
+	t.check(Combat.deal(b, 50, Color.WHITE, true) == 0, "your magic doesn't touch someone who yields")
+	Run.P.position = b.position + Vector2(-40, 0)
+	await t.step(3)
+	t.check(Run.talk_to == "foe", "go to them to decide")
+	main.dialog.open("foe")
+	await t.step(30)
+	t.check(main.dialog._theirs.texture != null, "they face you in the dialogue, with their portrait")
+	await t.shot("v065-yield.png")
+	main.dialog.close()
+	var k0 := Karma.value()
+	var w0: int = Save.d.get("word", []).size()
+	Bandits.choose(b, BanditData.SPARE)
+	t.check(Karma.value() > k0 and Save.d.word.size() == w0 + 1 and Save.d.word[-1].f == "outlaws", "let go: lighter karma, word among the outlaws")
+	await t.step(120)
+	t.check(not Run.E.has(b), "and they slip away")
+	# hand one in
+	var th: Enemy = c.filter(func(e): return e.def.id == "thug")[0]
+	th.hp = th.max * .2
+	await t.step(3)
+	var kills: int = Save.d.kills
+	Bandits.choose(th, BanditData.BIND)
+	t.check(th.yielded == "tied" and Save.d.kills == kills + 1, "tied up for the guards, and counted")
+	# finish one
+	var ar: Enemy = c.filter(func(e): return e.def.id == "bandit_archer")[0]
+	ar.hp = ar.max * .2
+	await t.step(3)
+	k0 = Karma.value()
+	Bandits.choose(ar, BanditData.FINISH)
+	await t.step(2)
+	t.check(Karma.value() < k0 and Save.d.word[-1].get("a", false), "finish them: darker, and word nobody welcomes")
+	t.check(Karma.tally("quarry").bad > 0, "the folk of the roads take it badly too")
+
+
+func _broken() -> void:
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-600, 0))
+	for e in _camp_people(): e.hp = 0
+	await t.step(3)
+	t.check(Bandits.broken("quarry"), "the camp is broken")
+	t.check(Karma.tally("quarry").good > 0, "and the folk welcome the word of it")
+	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
+	await t.step(3)
+	t.check(_camp_people().is_empty(), "it stays empty")
+	Save.d.played += BanditData.BROKEN_DAYS * KarmaData.DAY + 1
+	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
+	await t.step(3)
+	t.check(_camp_people().size() == 5, "days later, others have moved in")
+
+
+func _friend() -> void:
+	await t.from_save("bandits-friend", "quarry", CAMP + Vector2(-110, 0))
+	var hp0: float = Run.P.hp
+	await t.step(150)
+	t.check(Bandits.friendly("quarry"), "the outlaws here like you")
+	t.check(Run.P.hp == hp0 and not _camp_people().any(func(e): return e.aggro), "they leave you alone")
+	await t.shot("v065-friend.png")
+	Combat.deal(_camp_people()[1], 5, Color.WHITE, true)
+	var n := 0
+	while Run.P.hp >= hp0 and n < 360:
+		await t.step(2)
+		n += 2
+	t.check(Run.P.hp < hp0, "until you strike one")

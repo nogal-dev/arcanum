@@ -14,7 +14,7 @@ static func hh(n: float) -> float:
 	return v - floorf(v)
 
 
-static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c)
+static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el != "" else Combat.PLAIN
 
 
 func _process(_dt: float) -> void: queue_redraw()

@@ -20,11 +20,25 @@ var trouble := ""
 ## Elites and bosses: resistance built up to each kind of control.
 var cc_res := {}
 var resist_txt := -9.0
+## People (v0.65, world/bandits.gd): their camp, surrender ("", "asking", "tied", "going", "gone"), whether you
+## struck them, the assassin's hiding, what they say over their heads.
+var camp := ""
+var yielded := ""
+var yield_rolled := false
+var provoked := false
+var hidden_t := 0.0
+var bark_at := -1e9
+var fade := 1.0
+var no_death := false
+var say_text := ""
+var say_t := 0.0
+var rotation_face := PI / 2
+static var _tex := {}
 
 
 ## A creature of this type and level (makeEnemy).
 static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
-	var d: Dictionary = WorldData.ENEMIES[type]
+	var d: Dictionary = Bandits.kind(type)
 	var e := Enemy.new()
 	var hp_mul := pow(1.17, level) * (3.0 if t == "elite" else 1.0)
 	var dmg_mul := pow(1.1, level) * (1.4 if t == "elite" else 1.0)
@@ -86,7 +100,14 @@ func shown_name() -> String:
 func _process(_dt: float) -> void: queue_redraw()
 
 
+## Words over their head for a few seconds.
+func say(s: String) -> void:
+	say_text = s
+	say_t = BanditData.SAY_SECS
+
+
 func _draw() -> void:
+	if def.has("person"): return _draw_person()
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)
@@ -104,6 +125,43 @@ func _draw() -> void:
 		for k in burn_stacks: draw_circle(Vector2(-r + 3 + k * 6, -r - 15), 2.4, Color(MagicData.ELEMENTS.fire.c))
 	if st.water > 0 and soak > 0:
 		for k in soak: draw_circle(Vector2(r - 4 - k * 8, -r - 15), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
+	draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
+	draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
+	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)
+
+
+## A person, from above (Cartographer sprites, facing up): turned toward you when fighting, toward where they go
+## otherwise. Faint while hiding or slipping away; tied up with a rope ring.
+func _draw_person() -> void:
+	var id: String = def.person
+	if not _tex.has(id): _tex[id] = load("res://assets/people/foes/%s.png" % id)
+	var P := Run.P
+	var face := (P.position - position).angle() if P != null and (aggro or yielded == "asking") else (velocity.angle() if velocity.length() > 5 else rotation_face)
+	rotation_face = face
+	var a := fade
+	if def.get("hidden", false) and hidden_t >= 0: a = .14
+	var s := Player.SPR * (1.3 if tier == "elite" else 1.0)
+	draw_set_transform(Vector2.ZERO, face + PI / 2, Vector2.ONE * s)
+	draw_texture(_tex[id], Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
+	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
+	if yielded == "tied":
+		draw_arc(Vector2.ZERO, r + 2, 0, TAU, 24, Color("#a07a48"), 3, true)
+		draw_arc(Vector2.ZERO, r - 3, 0, TAU, 24, Color("#a07a48"), 2, true)
+	if Run.quiet or a < .5: return
+	if say_t > 0:
+		say_t -= get_process_delta_time()
+		TroubleLayer.bubble_on(self, Vector2(0, -r - 34), say_text, minf(1, say_t * 3) * a)
+	if yielded == "asking":
+		Look.wtext(self, Look.BODY_BOLD, 13, tr("Yields"), Vector2(0, r + 16), Color("#e8d8c0"))
+		if Run.talk_to == "foe" and Bandits.asking_near(Run.P.position) == self:
+			Look.wtext(self, Look.BODY, 13, tr("Press {key} to decide").format({"key": Controls.prompt("interact")}), Vector2(0, r + 32), Color("#ffd76a"))
+		return
+	if yielded != "": return
+	var si := 0
+	for k in st:
+		if st[k] > 0:
+			draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
+			si += 1
 	draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
 	draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
 	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)

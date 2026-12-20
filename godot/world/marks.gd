@@ -48,6 +48,8 @@ func _ready() -> void:
 
 
 func _process(dt: float) -> void:
+	# a zone just left (you died, or walked out) is freed at the end of the frame; its people are no longer in Run
+	if is_queued_for_deletion() or get_parent().is_queued_for_deletion(): return
 	var P := Run.P
 	_stage_t -= dt
 	if _stage_t <= 0:
@@ -218,7 +220,7 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 
 func _draw() -> void:
-	if Run.quiet: return
+	if Run.quiet or is_queued_for_deletion() or get_parent().is_queued_for_deletion(): return
 	var f := Look.BODY
 	for s in zone.def.get("signs", []):
 		# A small plaque over the building.

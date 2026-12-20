@@ -9,7 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits
+const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -17,6 +17,11 @@ const PEOPLE = [
   ['pell', { t: 'npcFarmerTop' }], ['harl', { t: 'npcGuardTop', col: 'red' }], ['bram', { t: 'npcBoyTop', col: 'ochre' }],
   ['corbin', { t: 'npcMerchantTop', col: 'ochre' }], ['wenna', { t: 'npcFisherTop', col: 'green' }], ['ilse', { t: 'npcInnkeeperTop', col: 'blue' }],
   ['dunstan', { t: 'npcSmithTop', col: 'ochre' }], ['odo', { t: 'npcBardTop', col: 'red' }],
+];
+// People you fight (v0.65, Cartographer v931): seen from above and from the front, in foes/.
+const FOES = [
+  ['bandit', { t: 'npcBanditTop' }], ['thug', { t: 'npcThugTop' }], ['archer', { t: 'npcBanditArcherTop' }],
+  ['assassin', { t: 'npcAssassinTop' }], ['chief', { t: 'npcBanditChiefTop' }], ['cultist', { t: 'npcCultistTop' }],
 ];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };
 const RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc'];
@@ -30,6 +35,16 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
 (async () => {
   const c = await openCarto(app);
   try {
+    if (GODOT && ONLY === 'foes') {
+      const fdir = path.join(outDir, 'foes'), pdir = path.join(outDir, 'portraits');
+      require('fs').mkdirSync(fdir, { recursive: true });
+      for (const [name, spec] of FOES) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
+      }
+      console.log('wrote', FOES.length, 'foes');
+      return;
+    }
     if (GODOT) {
       const fs = require('fs'), palms = {};
       // The dialogue's portraits (v0.64): everyone seen from the front, the same model and clothes as from above, as big
