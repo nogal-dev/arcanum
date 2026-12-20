@@ -157,6 +157,10 @@ static func stage(zone: String) -> Array:
 	return [f, g[0], g[1]]
 
 
+## Thrown out of a place by its guards, until the next day (v0.64.1).
+static func barred(zone: String) -> bool: return float(Save.d.get("barred", {}).get(zone, -1.0)) > Save.d.played
+
+
 static func hostile(zone: String) -> bool: return stage(zone)[1] in KarmaData.HOSTILE
 static func wary(zone: String) -> bool: return stage(zone)[1] in KarmaData.WARY
 

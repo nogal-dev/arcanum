@@ -112,7 +112,19 @@ func _physics_process(dt: float) -> void:
 	Save.d.played += dt
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
-	player.step(dt, t.get("run", Controls.run_down(player.move != Vector2.ZERO)), t.get("dash", Input.is_action_pressed("dash")))
+	var walked := not Run.escort.is_empty()
+	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
+	if walked:
+		# along the streets, turn by turn
+		var way: Array = Run.escort.get("way", [])
+		if not way.is_empty() and player.position.distance_to(way[0]) < 30 and way.size() > 1: way.pop_front()
+		Run.escort.to = way[0] if not way.is_empty() else Run.escort.end
+		player.move = (Run.escort.to - player.position).normalized() * .7
+		Run.escort.t = Run.escort.get("t", 0.0) + dt
+		if Run.escort.t > KarmaData.ESCORT_LONG:
+			enter_zone(Run.escort.zone, Run.escort.at)
+			return
+	player.step(dt, false if walked else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked else t.get("dash", Input.is_action_pressed("dash")))
 
 	# casting: one action per slot; held forms run while their button is down
 	var unbroken := 1.0
@@ -120,7 +132,7 @@ func _physics_process(dt: float) -> void:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
 	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
 	Conjure.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open():
+	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked:
 		# (no spells while the book is raised to conjure: its keys turn the wheel)
 		for i in 4: Spells.release(i)
 	else:
@@ -267,6 +279,14 @@ func _exits() -> void:
 			if across: player.position.y += 12 if ex.y < zone.size.y / 2 else -12
 			else: player.position.x += 12 if ex.x < zone.size.x / 2 else -12
 			continue
+		# a village that has thrown you out won't let you back in until the next day
+		if Karma.barred(ex.to):
+			if Run.time - _last_seal_msg > 3:
+				_last_seal_msg = Run.time
+				Run.toast(tr(KarmaData.BARRED).format({"place": tr(WorldData.ZONES[ex.to].name)}), Color("#c97060"))
+			if across: player.position.y += 20 if ex.y < zone.size.y / 2 else -20
+			else: player.position.x += 20 if ex.x < zone.size.x / 2 else -20
+			break
 		if ex.get("sealed", false) and not Run.E.is_empty():
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

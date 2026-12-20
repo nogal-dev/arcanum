@@ -28,6 +28,7 @@ static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", 
 
 func _ready() -> void:
 	Run.people = {}
+	Run.escort = {}
 	for n in zone.def.get("npcs", []): Run.people[n.id] = {"at": Vector2(n.x, n.y), "to": Vector2(n.x, n.y), "gone": false, "bark": -1e9, "near": false, "fled": false, "a": 1.0}
 	z_index = 2  # with the creatures, under the air layer and you
 	for n in zone.def.get("npcs", []):
@@ -71,7 +72,19 @@ func _process(dt: float) -> void:
 		var speed := KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
-		if alarm and n.id != KarmaData.GUARD:
+		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:
+			# the guard comes for you: a warning, then he walks you out
+			speed = KarmaData.RUN * .6
+			look = toward.angle()
+			if not Run.escort.is_empty(): me.to = P.position + toward.orthogonal() * 50
+			elif d > 90: me.to = P.position - toward * 80
+			else: me.to = me.at
+			if d < 110 and not me.has("warned"):
+				me.warned = Run.time
+				_bark(n, me, [KarmaData.GUARD_WARN], true)
+			if me.has("warned") and Run.escort.is_empty() and (Run.time - me.warned > KarmaData.GUARD_GRACE or Run.last_cast > me.warned):
+				_walk_out(n, me)
+		elif alarm and n.id != KarmaData.GUARD:
 			# to their own door, and in
 			var h: Array = KarmaData.HOMES.get(n.id, [n.x, n.y])
 			me.to = Vector2(h[0], h[1])
@@ -125,6 +138,68 @@ func _process(dt: float) -> void:
 			Save.d.rested = minf(Rules.RESTED_CAP, Save.d.rested + KarmaData.GIFT_REST)
 			Run.toast(tr(KarmaData.BUNDLE_TOAST).format({"name": tr(b.name), "m": roundi(Save.d.rested / 60)}), Color("#c9a0a0"))
 	queue_redraw()
+
+
+## The guard takes you to the nearest way out; the place won't have you back until tomorrow.
+func _walk_out(n: Dictionary, me: Dictionary) -> void:
+	var P := Run.P
+	var best = null
+	for ex in zone.def.exits:
+		var c := Vector2(ex.x + ex.w / 2.0, ex.y + ex.h / 2.0)
+		if best == null or P.position.distance_to(c) < P.position.distance_to(best[0]): best = [c, ex]
+	if best == null: return
+	var way := _way(P.position, best[0])
+	Run.escort = {"to": way[0] if not way.is_empty() else best[0], "way": way, "end": best[0], "zone": best[1].to, "at": Vector2(best[1].tx, best[1].ty)}
+	var barred: Dictionary = Save.d.get("barred", {})
+	barred[zone.def.id] = Save.d.played + KarmaData.DAY
+	Save.d.barred = barred
+	_bark(n, me, [KarmaData.GUARD_ESCORT], true)
+	Run.toast(tr(KarmaData.ESCORT_TOAST).format({"name": tr(n.name), "place": tr(zone.def.name)}), Color("#c97060"))
+	Save.save()
+
+
+## The way through the streets from a to b: cells of WAY px where you can stand (asked of the physics), the shortest
+## walk between them, then only the turns. Empty when there is none (he then walks you straight).
+func _way(a: Vector2, b: Vector2) -> Array:
+	const WAY := 48.0
+	var space := get_world_2d().direct_space_state
+	var q := PhysicsShapeQueryParameters2D.new()
+	var c := CircleShape2D.new()
+	c.radius = 18
+	q.shape = c
+	q.collision_mask = Zone.L_WALK
+	var cols := ceili(zone.size.x / WAY)
+	var rows := ceili(zone.size.y / WAY)
+	var free := func(x: int, y: int) -> bool:
+		if x < 0 or y < 0 or x >= cols or y >= rows: return false
+		q.transform = Transform2D(0, Vector2((x + .5) * WAY, (y + .5) * WAY))
+		return space.intersect_shape(q, 1).is_empty()
+	var start := Vector2i(floori(a.x / WAY), floori(a.y / WAY))
+	var goal := Vector2i(clampi(floori(b.x / WAY), 0, cols - 1), clampi(floori(b.y / WAY), 0, rows - 1))
+	var from := {start: start}
+	var open := [start]
+	var seen := {}
+	while not open.is_empty():
+		var at: Vector2i = open.pop_front()
+		if at == goal: break
+		for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+			var nx: Vector2i = at + d
+			if from.has(nx): continue
+			var ok: bool = seen[nx] if seen.has(nx) else free.call(nx.x, nx.y)
+			seen[nx] = ok
+			if not ok and nx != goal: continue
+			from[nx] = at
+			open.append(nx)
+	if not from.has(goal): return []
+	var cells := [goal]
+	while cells[0] != start: cells.push_front(from[cells[0]])
+	var out := []
+	for i in range(1, cells.size()):
+		# keep only the turns, and the end
+		if i == cells.size() - 1 or cells[i] - cells[i - 1] != cells[i + 1] - cells[i]:
+			out.append((Vector2(cells[i]) + Vector2(.5, .5)) * WAY)
+	out.append(b)
+	return out
 
 
 ## liked, wary or hated; "" while unknown.

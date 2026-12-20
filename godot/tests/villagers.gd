@@ -2,9 +2,10 @@ extends RefCounted
 ## v0.63.1: villagers carry themselves by what their place thinks of you. Hated, they turn their backs and step away;
 ## wary, they watch you from afar; famous and liked, they come to meet you; the alarm empties the village; infamous where
 ## there are no guards, they flee and leave a bundle that gives rest once a day.
+## v0.64.1: the guard warns you once, then walks you out, and the village bars you for a day.
 ## Run one part alone: node tools/godot/test.mjs villagers <part>
 
-const PARTS := ["cold", "watched", "famous", "alarm", "fear"]
+const PARTS := ["cold", "watched", "famous", "alarm", "fear", "guard"]
 const BRAM := Vector2(1560, 1250)
 var t
 var main
@@ -99,3 +100,40 @@ func _fear() -> void:
 	Run.P.position = wenna
 	await t.step(5)
 	t.check(Save.d.rested == 0, "but only once a day")
+
+
+func _guard() -> void:
+	await t.from_save("rep-guards", "hub", Vector2(1500, 1268))
+	var n := 0
+	while not Run.people.harl.has("warned") and n < 1200:
+		await t.step(10)
+		n += 10
+	t.check(Run.people.harl.has("warned"), "the guards are after you: Harl comes to you and warns you")
+	t.check(Run.people.harl.get("say", "") == tr(KarmaData.GUARD_WARN), "\"%s\"" % Run.people.harl.get("say", ""))
+	await t.shot("v0641-warned.png")
+	Run.last_cast = Run.time  # a spell, in his village
+	n = 0
+	while Run.escort.is_empty() and n < 60:
+		await t.step(2)
+		n += 2
+	t.check(not Run.escort.is_empty() and Karma.barred("hub"), "you cast: he walks you out, and Hollowmere bars you for a day")
+	await t.step(60)
+	await t.shot("v0641-escort.png")
+	n = 0
+	var took := 0.0
+	while Save.d.zone == "hub" and n < 1800:
+		took = Run.escort.get("t", took)
+		await t.step(10)
+		n += 10
+	t.check(Save.d.zone != "hub" and Run.escort.is_empty(), "out on the road (%s)" % Save.d.zone)
+	t.check(took < KarmaData.ESCORT_LONG - 1, "walked out through the streets, not put out at the end (%.1f s)" % took)
+	# back to the gate: it won't let you in
+	var road: String = Save.d.zone
+	var back = WorldData.ZONES[road].exits.filter(func(e): return e.to == "hub")[0]
+	Run.P.position = Vector2(back.x + back.w / 2.0, back.y + back.h / 2.0)
+	main.world.test_input = {"move": (Run.P.position - Vector2(WorldData.ZONES[road].spawn[0], WorldData.ZONES[road].spawn[1])).normalized()}
+	await t.step(30)
+	main.world.test_input = {}
+	t.check(Save.d.zone == road, "the gate stays shut to you until tomorrow")
+	Save.d.played += KarmaData.DAY
+	t.check(not Karma.barred("hub"), "a day later, it opens again")

@@ -129,6 +129,16 @@ const ALARM_RUN := ["Inside, quick!", "Lock the door!"]
 const BELL := [1968, 620]
 const BELL_AFTER := 2.5
 const HOMES := {"tobin": [1968, 482], "maren": [1968, 482], "ysolde": [1656, 1392], "bram": [1656, 1392], "pell": [485, 1600]}
+## The guards (v0.64.1): where they are after you, the guard comes to you and warns you once; stay GUARD_GRACE
+## seconds more, or cast a spell, and he walks you out by the nearest way, and the place won't let you in for a day.
+## (After ESCORT_LONG seconds on the way he simply puts you out.)
+const GUARD_GRACE := 20.0
+const ESCORT_LONG := 25.0
+const GUARD_WARN := "Last warning, mage. Turn round and walk."
+const GUARD_ESCORT := "That's it. You're leaving."
+const ESCORT_TOAST := "{name} walks you out of {place}. You can't come back until tomorrow."
+const BARRED := "They won't let you into {place} until tomorrow."
+
 ## Infamous where there are no guards: they flee when you come this near and leave a bundle where they stood.
 const FLEE := 400.0
 const FLEE_LINE := "Take it and go!"
