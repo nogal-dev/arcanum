@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.63, conjuring in every trouble, and it feels like it, a first harm warns before it costs karma, and every place keeps your fame and its opinion of you, and its people show it, and talking to them is a scene of two, face to face (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.66: outlaws with camps, guards who act, and the guild of light in its own tower on the Sunward Rise, north of Stormcrag, with floors joined by stairs (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -469,6 +469,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.63,
 | v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
+| v0.66 | Godot: the Sunward Tower. Stormcrag's north branch taken on to the edge (`tools/carto/extend.py`, the rest of the map unchanged); the Sunward Rise, a new zone (compose recipe `rise`, sites for the tower and a future town); the guild tower from the Cartographer v937 (outside as a scene on its site, four floors as zones joined by stairs); its people (v927+); the doorkeeper takes in a mage at karma +20, ranks open floors; Maren points the way. |
 | v0.65.3 | Godot: the larger camp (Cartographer v934 'campLarge', 10×10, a layout per camp with its way in facing the zone's entry); people placed by its parts (chief by the fire, sentry at the way in, archers either side of the clearing, assassin behind the furthest tent); on the road the camp shouts as robbers, not "Intruder!" (the owner's point). |
 | v0.65.2 | Godot: the camp's people spread by role (chief at the fire, sentry at the way in, archers at the edges, assassin among the tents) and a camp alarm instead of everyone noticing at once. A larger camp (about 10×10, with a watch post, a cart, the loot, horses) asked of the Cartographer. |
 | v0.65.1 | Godot: the outlaw camps drawn (Cartographer v933 'camp' scene, live and broken, with tall and low solids). |

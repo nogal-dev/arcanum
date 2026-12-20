@@ -33,7 +33,7 @@ func _ready() -> void:
 	z_index = 2  # with the creatures, under the air layer and you
 	for n in zone.def.get("npcs", []):
 		var s := Sprite2D.new()
-		var path := "res://assets/people/%s.png" % n.id
+		var path := "res://assets/people/%s.png" % n.get("sprite", n.id)
 		if ResourceLoader.exists(path):
 			s.texture = load(path)
 			s.centered = false
@@ -236,6 +236,13 @@ func _draw() -> void:
 		draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
 		draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
 		var label := tr(ex.label)
+		# a door or a stair inside the zone: its name over it
+		if ex.get("inner", false):
+			var dir := Vector2(ex.dir[0], ex.dir[1])
+			var c := r.get_center() - dir * (maxf(ex.w, ex.h) / 2.0 + 22)
+			var arrow: String = {Vector2.UP: "↑ ", Vector2.DOWN: "↓ ", Vector2.LEFT: "← ", Vector2.RIGHT: "→ "}.get(dir, "")
+			Look.wtext(self, f, 14, arrow + label, c + Vector2(0, 5), Color("#e8e2ff"))
+			continue
 		if ex.w > ex.h:
 			var top: bool = ex.y < 50
 			var t := tr("{label} · sealed").format({"label": label}) if shut else label

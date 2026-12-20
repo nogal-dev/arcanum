@@ -9,7 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES
+const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -23,6 +23,12 @@ const FOES = [
   ['bandit', { t: 'npcBanditTop' }], ['thug', { t: 'npcThugTop' }], ['archer', { t: 'npcBanditArcherTop' }],
   ['assassin', { t: 'npcAssassinTop' }], ['chief', { t: 'npcBanditChiefTop' }], ['cultist', { t: 'npcCultistTop' }],
 ];
+// The guild of light in its tower (v0.66, Cartographer v927+): in guild/, portraits beside the others.
+const GUILD = [
+  ['porter', { t: 'npcDoorkeeperTop' }], ['healer', { t: 'npcArcaneHealerTop' }], ['archivist', { t: 'npcArchivistTop' }],
+  ['master', { t: 'npcSchoolMasterTop' }], ['apprentice', { t: 'npcGuildApprenticeTop' }], ['artificer', { t: 'npcArtificerTop' }],
+  ['grandmaster', { t: 'npcGrandMasterTop' }], ['astronomer', { t: 'npcAstronomerTop' }], ['guardian', { t: 'npcGuardianTop' }],
+];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };
 const RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc'];
 const MAGE = { t: 'npcWizardTop', hat: 'off', beard: 'none', hairs: 'short', hairc: '#4a3020' };
@@ -35,14 +41,15 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
 (async () => {
   const c = await openCarto(app);
   try {
-    if (GODOT && ONLY === 'foes') {
-      const fdir = path.join(outDir, 'foes'), pdir = path.join(outDir, 'portraits');
+    if (GODOT && (ONLY === 'foes' || ONLY === 'guild')) {
+      const LIST = ONLY === 'foes' ? FOES : GUILD;
+      const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
-      for (const [name, spec] of FOES) {
+      for (const [name, spec] of LIST) {
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
-      console.log('wrote', FOES.length, 'foes');
+      console.log('wrote', LIST.length, ONLY);
       return;
     }
     if (GODOT) {

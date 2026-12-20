@@ -416,8 +416,11 @@ def compose(name, R, seed):
            'floor0': 'Planta baja', 'grid': True, 'amb': {'wind': .7}, 'blend': 1, 'foam': 1, 'createdAt': now, 'updatedAt': 0}
     os.makedirs('maps', exist_ok=True)
     json.dump(doc, open(f'maps/{name}.carto.json', 'w'), ensure_ascii=False)
-    layout = {'w': W, 'h': H, 'seed': seed, 'exits': exits, 'clearings': [c for c in clear if not c.get('boss')],
+    layout = {'w': W, 'h': H, 'seed': seed, 'exits': exits, 'clearings': [c for c in clear if not c.get('boss') and not c.get('site')],
               'boss': next((c for c in clear if c.get('boss')), None)}
+    # Sites: fixed clearings kept for something the game places (a building from a scene, a future town), by name.
+    sites = {c['site']: c for c in clear if c.get('site')}
+    if sites: layout['sites'] = sites
     json.dump(layout, open(f'maps/{name}.layout.json', 'w'), indent=1)
     from collections import Counter
     kinds = Counter(k for o in objects if o['k'] == 'p' for *_, k in solid_circles(o))
@@ -507,7 +510,7 @@ RECIPES = {
         'roads': [
             {'w': 2, 'way': [(100, 30), (82, 26), (62, 35), (42, 27), (22, 33), (0, 30)], 'amp': 3},
             {'w': 1.5, 'from': 0, 'at': .3, 'way': [(0, 0), (68, 46), (64, 54)], 'amp': 1.5},
-            {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (40, 14), (36, 8)], 'amp': 1.5},
+            {'w': 1.5, 'from': 0, 'at': .6, 'way': [(0, 0), (40, 14), (36, 8)], 'amp': 1.5},  # extend.py takes it on to the Sunward Rise
             {'w': 1.5, 'from': 0, 'at': .8, 'way': [(0, 0), (17, 46), (14, 60)], 'amp': 1.5},  # down to Rimewater
         ],
         'rivers': [{'st': 'chasm', 'w': 1.5, 'way': [(30, 0), (28, 22), (33, 42), (30, 60)], 'amp': 2}],
@@ -583,6 +586,30 @@ RECIPES = {
             {'types': [('pebbles', 3), ('twigs', 1), ('bones', 1)], 'density': .02, 'turn': False, 'far': True},
         ],
     },
+}
+
+RECIPES['rise'] = {  # the Sunward Rise (v0.66), north of Stormcrag: high meadows where the guild of light keeps its tower.
+    # A paved road climbs from Stormcrag to the tower's site; the open ground east of it is kept for the town that comes later.
+    'title': 'The Sunward Rise', 'w': 70, 'h': 50, 'base': 'ü', 'seed': 9137, 'far': .5,
+    'zones': [{'code': 'd', 'scale': 12, 'thr': .5}],
+    'road': 'cobble',
+    'roads': [
+        {'w': 2, 'way': [(37, 50), (34, 40), (38, 30), (34, 22)], 'amp': 2},
+        {'w': 1.5, 'from': 0, 'at': .7, 'way': [(0, 0), (46, 26), (52, 24)], 'amp': 1},  # toward the town's ground
+    ],
+    'fixed': [{'x': 34, 'y': 15, 'r': 7, 'site': 'tower'}, {'x': 56, 'y': 20, 'r': 9, 'site': 'town'}],
+    'clearings': 9,
+    'walls': {'code': '9', 'sides': 'nw', 'depth': (1, 6), 'scale': 12, 'road_gap': 3},
+    'exits': [{'id': 'crag', 'road': 0, 'end': False}],
+    'formations': [
+        {'count': 12, 'core': [('bigRockA', 2), ('glMenhir', 1)], 'core_n': (1, 2),
+         'ring': [('rock', 3), ('shGlBoulders', 2)], 'ring_n': (2, 5)},
+    ],
+    'scatter': [
+        {'types': [('pine', 3), ('treeA', 2)], 'density': .02, 'thr': .58, 'scale': 10},
+        {'types': [('rock', 2), ('cairn', 1)], 'density': .004},
+        {'types': [('grassTuft', 4), ('tallGrass', 3), ('pebbles', 1)], 'density': .05, 'turn': False},
+    ],
 }
 
 if __name__ == '__main__':

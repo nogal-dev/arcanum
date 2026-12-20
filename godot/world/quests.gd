@@ -68,13 +68,16 @@ static func _npc(id: String) -> Dictionary:
 
 
 static func _say(npc: Dictionary, text: String, options: Array, name := "") -> Dictionary:
-	return {"name": name if name != "" else T(npc.name), "role": T(npc.role), "c": npc.c, "text": text, "options": options}
+	var said := {"name": name if name != "" else T(npc.name), "role": T(npc.role), "c": npc.c, "text": text, "options": options}
+	if npc.has("portrait"): said.portrait = npc.portrait
+	return said
 
 
 ## What a villager says, and what you can answer (talk). close() ends the talk, reopen() shows it again.
 static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionary:
 	if npc_id == "foe": return Bandits.talk(close)
 	var n := _npc(npc_id)
+	if GuildData.PEOPLE.has(npc_id): return Guild.talk(npc_id, n, close, reopen)
 	var d := Save.d
 	if npc_id == "tobin":
 		var rd := ready("tobin")
@@ -110,6 +113,10 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 				{"label": T("Not now"), "fn": close}])
 		return _say(n, T("You have done more for this valley than I could ask. Out there, it all grows wilder with every dungeon that falls; take care."), [{"label": T("Farewell"), "fn": close}])
 	# People remember the troubles you dealt with: thanks, a memory of how, or a door slammed in your face.
+	# Old Maren sends a mage who leans toward the light to the Sunward Tower (once).
+	if npc_id == "maren" and not Karma.hostile(d.zone):
+		var hint := Guild.maren_hint(n, close, reopen)
+		if not hint.is_empty(): return hint
 	var mem := Troubles.talk(npc_id)
 	if not mem.is_empty():
 		var nm := T("{name}, shouting from the door").format({"name": T(n.name)}) if mem.refuse else "%s, %s" % [T(n.name), T(n.role).to_lower()]

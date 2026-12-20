@@ -92,6 +92,7 @@ if os.path.exists(lay_path):
     layout = {'exits': {e['id']: [R(e['x']), R(e['y']), R(e['w']), R(e['h'])] for e in L['exits']},
               'clearings': [[R(c['x']), R(c['y']), R(c['r'])] for c in L['clearings']],
               'boss': [R(L['boss']['x']), R(L['boss']['y']), R(L['boss']['r'])] if L.get('boss') else None}
+    if L.get('sites'): layout['sites'] = {k: [R(c['x']), R(c['y']), R(c['r'])] for k, c in L['sites'].items()}
 
 os.makedirs('src/data/maps', exist_ok=True)
 im = Image.open(png).convert('RGB').resize((W * PX, H * PX), Image.LANCZOS)

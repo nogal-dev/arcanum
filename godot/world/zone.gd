@@ -46,6 +46,14 @@ func setup(zone_id: String) -> void:
 		_add_solids()
 		return
 
+	# indoors, around the walls (the picture is clear there): the zone's own dark ground
+	if def.get("indoors", false):
+		var back := ColorRect.new()
+		back.name = "Ground"
+		back.color = Color(def.ground)
+		back.size = size
+		back.z_index = -11
+		add_child(back)
 	var pic := Sprite2D.new()
 	pic.name = "Picture"
 	pic.texture = load(map.img)
