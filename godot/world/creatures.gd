@@ -186,7 +186,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
-				if o.trouble == "" and o.yielded == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
+				# (a camp has its own alarm: world/bandits.gd)
+				if o.trouble == "" and o.yielded == "" and o.camp == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
 		if e.aggro and d > 1300: e.aggro = false
 		var f := Combat.speed_factor(e, true)
 		var mv := Vector2.ZERO

@@ -67,9 +67,22 @@ static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -
 	var c: Dictionary = BanditData.CAMPS[zone_id]
 	_camp_bark = -1e9
 	var kinds: Array = c.kinds
+	_alarm[zone_id] = -1.0
+	# the way in faces where you come from (the zone's entry)
+	var entry: Array = WorldData.ZONES[zone_id].spawn
+	var way := (Vector2(entry[0], entry[1]) - at).angle()
+	var watch := false
+	var side := 1.0
 	for k in kinds.size():
-		var a := k * TAU / kinds.size()
-		var e := Enemy.make(kinds[k], at + Vector2(cos(a + .4), sin(a + .4)) * BanditData.AROUND_FIRE, lvl, "elite" if kinds[k] == "chief" else "normal")
+		var role: String = BanditData.ROLE.get(kinds[k], "fire")
+		if role == "fire" and kinds[k] != "chief" and not watch:
+			role = "watch"
+			watch = true
+		var spot: Array = BanditData.SPOTS[role]
+		var a: float = way + spot[1] * (side if role in ["edge", "fire"] else 1.0)
+		if role in ["edge", "fire"]: side = -side
+		var e := Enemy.make(kinds[k], at + Vector2.from_angle(a) * spot[0] * TroubleArt.TILE, lvl, "elite" if kinds[k] == "chief" else "normal")
+		e.role = role
 		e.camp = zone_id
 		if kinds[k] == "cultist" and c.has("cult"):
 			e.def = e.def.duplicate(true)
@@ -80,6 +93,8 @@ static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -
 ## What outlaws think of you here, as they see it.
 static var _friendly := [-1e9, "", false]
 static var _camp_bark := -1e9
+## When each camp's alarm was raised (-1: not yet).
+static var _alarm := {}
 static func friendly(zone_id: String) -> bool:
 	if Run.time - _friendly[0] < .5 and _friendly[1] == zone_id: return _friendly[2]
 	_friendly = [Run.time, zone_id, _friendly_now(zone_id)]
@@ -110,6 +125,14 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 		e.move(dt, away * e.sp, zone)
 		if e.fade <= 0: _away(e)
 		return true
+	# the camp's alarm: whoever sees you first shouts, and the rest come a moment later
+	if e.camp != "":
+		var raised: float = _alarm.get(e.camp, -1.0)
+		if e.aggro and raised < 0:
+			_alarm[e.camp] = Run.time
+			e.say(T(BanditData.ALARM_LINES[floori(Run.rand() * 3) % 3]))
+		elif not e.aggro and raised >= 0 and Run.time - raised > BanditData.ALARM_DELAY and P.hp > 0 and d < 1300:
+			e.aggro = true
 	# below a third of their health they may give up (once)
 	if not e.yield_rolled and e.hp < e.max * BanditData.YIELD_AT and e.hp > 0:
 		e.yield_rolled = true

@@ -23,6 +23,7 @@ var resist_txt := -9.0
 ## People (v0.65, world/bandits.gd): their camp, surrender ("", "asking", "tied", "going", "gone"), whether you
 ## struck them, the assassin's hiding, what they say over their heads.
 var camp := ""
+var role := ""
 var yielded := ""
 var yield_rolled := false
 var provoked := false

@@ -29,8 +29,14 @@ const CAMPS := {
 	"marsh": {"id": "marsh", "name": "The reed camp", "pack": 8, "kinds": ["chief", "bandit", "assassin", "bandit_archer", "cultist"], "cult": "water"},
 }
 const BROKEN_DAYS := 3.0
-## Where the camp's people stand when you arrive: around the fire, this far from its middle.
-const AROUND_FIRE := 70.0
+## Where each stands when you arrive, by role: [squares from the fire, angle from the way in (the side facing the
+## zone's entry)]. The chief by the fire, a sentry at the way in, archers on the edges, the assassin among the tents
+## at the back, the cultist by a tent. The first bandit or thug keeps watch; others sit by the fire.
+const SPOTS := {"fire": [1.0, 2.0], "watch": [4.2, 0.0], "edge": [3.4, 1.3], "tents": [2.8, 3.6], "tent": [2.4, PI]}
+const ROLE := {"chief": "fire", "bandit_archer": "edge", "assassin": "tents", "cultist": "tent"}
+## The sentry's shout: once one of the camp has seen you, the rest come ALARM_DELAY seconds later.
+const ALARM_DELAY := 1.2
+const ALARM_LINES := ["Intruder!", "To arms, lads!", "Mage on the road!"]
 
 ## Strike: how wide the blow is, and how long it warns. Shot: the arrow's line and warning. Stab: the lunge.
 const STRIKE_W := 22.0

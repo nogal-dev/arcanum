@@ -25,7 +25,7 @@ func _camp_people() -> Array: return Run.E.filter(func(e): return e.camp == "qua
 
 
 func _camp() -> void:
-	await t.from_save("bandits", "quarry", CAMP + Vector2(-330, 0))
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-900, 0))
 	await t.step(5)
 	var c := _camp_people()
 	t.check(c.size() == 5, "a camp of five where the quarry's eighth pack was (%d)" % c.size())
@@ -34,8 +34,27 @@ func _camp() -> void:
 	var camp: Node = main.world.zone.get_node_or_null("Camp")
 	t.check(camp != null and camp.get_child(0).texture.resource_path.ends_with("camp-live.png"), "their camp stands there: tents, a fire, stolen crates")
 	t.check(main.world.zone.bad_step(CAMP + Vector2(-3, -3) * TroubleArt.TILE + Vector2(.75 + .7, .8 + .7) * TroubleArt.TILE, 4), "and its tents are solid")
+	var chief: Enemy = c.filter(func(e): return e.def.id == "chief")[0]
+	var sentry: Enemy = c.filter(func(e): return e.role == "watch")[0]
+	t.check(chief.position.distance_to(CAMP) < 80, "the chief sits by the fire")
+	var entry := Vector2(WorldData.ZONES.quarry.spawn[0], WorldData.ZONES.quarry.spawn[1])
+	t.check(sentry.position.distance_to(CAMP) > 150 and sentry.position.distance_to(entry) < chief.position.distance_to(entry), "a sentry keeps watch at the way in")
+	var far := 0.0
+	for a in c:
+		for b in c: far = maxf(far, a.position.distance_to(b.position))
+	t.check(far > 250, "spread through the camp, not in a heap (%d apart at most)" % far)
+	Run.P.position = CAMP + (entry - CAMP).normalized() * 560
 	await t.step(40)
 	await t.shot("v065-camp.png")
+	# walk up: the sentry sees you first, then the rest come
+	Run.P.position = sentry.position + (sentry.position - CAMP).normalized() * 300
+	var n := 0
+	while not sentry.aggro and n < 200:
+		await t.step(2)
+		n += 2
+	t.check(sentry.aggro and not chief.aggro, "the sentry sees you first and shouts")
+	await t.step(100)
+	t.check(chief.aggro, "and the whole camp comes")
 
 
 func _fight() -> void:
@@ -60,6 +79,7 @@ func _yield() -> void:
 	Run.fixed_random = .1  # every roll yields
 	var c := _camp_people()
 	var b: Enemy = c.filter(func(e): return e.def.id == "bandit")[0]
+	Run.P.position = b.position + Vector2(-250, 0)
 	b.hp = b.max * .2
 	await t.step(3)
 	t.check(b.yielded == "asking", "below a third of their health, a bandit yields")
