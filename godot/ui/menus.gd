@@ -553,7 +553,7 @@ static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callabl
 func _race_card(r: String) -> Button:
 	var on: bool = Save.d.race == r
 	var b := Button.new()
-	b.custom_minimum_size = Vector2(Kit.px(160), Kit.px(124))
+	b.custom_minimum_size = Vector2(Kit.px(160), Kit.px(136))
 	var st := Kit.box(Color("#1b1734") if on else Color("#0e0c1e"), Look.GOLD if on else Look.LINE, 12, 2)
 	var hv := Kit.box(Color("#17132e"), Look.GOLD if on else Look.ARC, 12, 2)
 	for k in ["normal", "pressed", "disabled"]: b.add_theme_stylebox_override(k, st)
@@ -609,13 +609,24 @@ func _el_card(e: String) -> Button:
 	var v := Kit.vbox(6)
 	v.mouse_filter = MOUSE_FILTER_IGNORE
 	m.add_child(v)
-	v.add_child(Kit.icon(e, 44, c))
-	v.add_child(Kit.label(tr(d.name), 22, c, Look.TITLE))
+	# icon and name on one line, so the longer Spanish descriptions fit
+	var head := Kit.hbox(10)
+	head.mouse_filter = MOUSE_FILTER_IGNORE
+	var ic := Kit.icon(e, 36, c)
+	ic.mouse_filter = MOUSE_FILTER_IGNORE
+	head.add_child(ic)
+	var nl := Kit.label(tr(d.name), 22, c, Look.TITLE)
+	nl.size_flags_vertical = SIZE_SHRINK_CENTER
+	nl.mouse_filter = MOUSE_FILTER_IGNORE
+	head.add_child(nl)
+	v.add_child(head)
 	var tag := Kit.label(tr(d.tag), 16, c.lerp(Color.WHITE, .3), Look.BODY_ITALIC, true)
 	v.add_child(tag)
 	v.add_child(Kit.label(tr(d.desc), 15, Look.INK, null, true))
 	for l in v.get_children(): l.mouse_filter = MOUSE_FILTER_IGNORE
 	b.add_child(m)
+	# the card grows to hold its text, whatever the language
+	m.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(Kit.px(180), m.get_combined_minimum_size().y))
 	b.pressed.connect(func(): _begin(e))
 	return b
 

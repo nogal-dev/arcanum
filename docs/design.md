@@ -379,7 +379,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.67.1: outlaws with camps, guards who act, and the guild of light in its own tower on the Sunward Rise, north of Stormcrag, with floors joined by stairs (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.67.2: outlaws with camps, guards who act, and the guild of light in its own tower on the Sunward Rise, north of Stormcrag, with floors joined by stairs (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -469,6 +469,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.67.
 | v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
+| v0.67.2 | Godot: the new-mage screen fits in Spanish: element cards with icon and name on one line, growing with their text; race cards a little taller. |
 | v0.67.1 | Godot: your mage is a man or a woman, chosen beside your name and on the Profile; ranks, greetings, race names, karma and fame words and the lines that call you mage follow it, in both languages. |
 | v0.67 | Godot: the Circle of Ash, the dark guild. Gallows Crag behind a hidden way south of Saltmarsh (the Contact's letter at karma -20, or a spared cultist); the keep, the reeds and the catacombs' three floors (Cartographer v940-v941); the Circle's cloaks; ranks at -20, -35 and -60; the Warlock's contracts (a trouble razed, the quarry camp's chief finished, a place that fears you); one guild at a time, with leaving. Guild code shared by both guilds. |
 | v0.66.1 | Godot: inside the Order. Master Edric's contracts as quests (the outlaw chief brought in alive, the great beast's pack on the Rise, Thessaly's page in the Drowned Archive); ranks by contracts and karma (2 and +35, 3 and +60); the cloak per rank over the robe (Cartographer v938), worn or not from the Mirror; under +20 the Order keeps it and shuts its stairs. |
