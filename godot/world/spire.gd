@@ -91,6 +91,7 @@ static func build(zone: Zone) -> void:
 	var pa: Dictionary = art().floors[str(n)]
 	_solids(pa.ring.parts, SpireData.C, tall, low)
 	for i in pa.turrets.size(): _solids(pa.turrets[i].parts, at(pa.turrets[i].at), tall, low)
+	for br in pa.bridges: _solids({"center": [0, 0], "solids": br.solids}, SpireData.C, tall, low)
 	if f.get("ground", false):
 		for b in f.get("bases", []): tall.append([SpireData.C + dirv(b[0]) * b[1] * Tz, b[2] * Tz])
 		for r in f.get("rocks", []): tall.append([at(r), r[2] * Tz])
@@ -121,6 +122,12 @@ static func _solids(parts: Dictionary, c: Vector2, tall: Array, low: Array) -> v
 		if sd.what == "curb": continue
 		var out := tall if sd.kind == "tall" else low
 		if sd.shape == "circle": out.append([c + (Vector2(sd.cx, sd.cy) - o) * Tz, sd.r * Tz])
+		elif sd.shape == "segment":
+			var p1 := c + (Vector2(sd.x1, sd.y1) - o) * Tz
+			var p2 := c + (Vector2(sd.x2, sd.y2) - o) * Tz
+			var kk: float = sd.thick * Tz / 2.0
+			var nn := maxi(1, int(p1.distance_to(p2) / (kk * 1.2)))
+			for i in nn + 1: out.append([p1.lerp(p2, float(i) / nn), kk])
 		elif sd.shape == "arc":
 			var cc := c + (Vector2(sd.cx, sd.cy) - o) * Tz
 			var R: float = sd.r * Tz
@@ -148,7 +155,7 @@ static func lay_mills(world: GameWorld, zone: Zone) -> void:
 		e.trouble = "mill%d" % i
 		e.visible = false
 		world.add_creature(e)
-		w.mills.append({"e": e, "spin": 0.0, "a": 0.0})
+		w.mills.append({"e": e, "c": 0.0, "held": 0.0, "a": 0.0, "need": float(SpireData.WEIGHT[f.mills[i].get("weight", "light")])})
 
 
 # ---------------------------------------------------------------- the wind
@@ -212,10 +219,20 @@ static func phase() -> Array:
 	return ["warn" if t < SpireData.WARN else ("blow" if t < SpireData.WARN + SpireData.BLOW else ""), key]
 
 
-static func mill_hit(e: Enemy, el: String) -> void:
+static func mill_hit(e: Enemy, el: String, form := "") -> void:
 	if el != "wind": return
 	for m in w.get("mills", []):
-		if m.e == e: m.spin = maxf(m.spin, SpireData.MILL_HIT)
+		if m.e != e: continue
+		if form in SpireData.HELD_FORMS: m.held = .35
+		elif Run.time - float(m.get("last", -9.0)) > SpireData.BLOW_GAP:
+			# one cast is one blow, however many times its splash or blast touches the mill
+			m.last = Run.time
+			m.c = minf(SpireData.MOMENTUM_MAX, m.c + float(SpireData.IMPULSE.get(form, .6)))
+
+
+## Is the mill turning hard enough to work?
+static func turning(m: Dictionary) -> bool:
+	return m.c >= m.need
 
 
 static func turn_vane(i: int) -> void:
@@ -256,13 +273,17 @@ static func update(world: GameWorld, dt: float) -> void:
 			if de != Vector2.ZERO:
 				e.kx += de.x * SpireData.GUST_PUSH * dt
 				e.ky += de.y * SpireData.GUST_PUSH * dt
-	var turning := 0
-	for m in w.mills:
-		if not segs.is_empty() and near_stream(m.e.position, segs, m.e.r) != Vector2.ZERO: m.spin = maxf(m.spin, SpireData.MILL_HOLD)
-		m.spin = maxf(0, m.spin - dt)
-		m.a += dt * (9.0 if m.spin > 0 else 0.0)
-		if m.spin > 0: turning += 1
-	if turning >= int(f.get("need", 1)) and not is_open(n):
+	var going := 0
+	for m: Dictionary in w.mills:
+		if not segs.is_empty() and near_stream(m.e.position, segs, m.e.r) != Vector2.ZERO: m.c = SpireData.MOMENTUM_MAX
+		if m.held > 0:
+			m.held -= dt
+			m.c = minf(SpireData.MOMENTUM_MAX, m.c + SpireData.HELD * dt)
+		m.c = maxf(0, m.c - SpireData.DECAY * dt)
+		# it turns as fast as its momentum allows: a heavy mill a single ball moved turns once, slowly, and stops
+		m.a += dt * 9.0 * minf(1.0, m.c / m.need)
+		if turning(m): going += 1
+	if going >= int(f.get("need", 1)) and not is_open(n):
 		_d().open.append(n)
 		Run.toast(T(SpireData.OPENED), Color("#cfe9ff"))
 		Run.ring(SpireData.C.x, SpireData.C.y, f.shaft * SpireData.T, "#cfe9ff", .6)
@@ -378,50 +399,37 @@ func _draw() -> void:
 	else:
 		# the sea of clouds far below, drifting slower than the tower (it is a long way down)
 		draw_rect(Rect2(Vector2.ZERO, zone.size), SKY)
-		# two layers of the same tile at sizes that never line up, turned apart and drifting apart, so the tile's
-		# repeat doesn't show from far above (until the Cartographer gives a larger field)
-		var cl := _tex(art().clouds)
-		var cs := Vector2(cl.get_width(), cl.get_height())
-		for ly in [[2.0, 0.0, Vector2(10, 4), 1.0], [3.37, .61, Vector2(-6, 7), .55]]:
-			var k: float = Tz / 70.0 * ly[0]
-			var dv: Vector2 = ly[2]
-			var off := Vector2(fmod(Run.time * dv.x, cs.x * k), fmod(Run.time * dv.y, cs.y * k))
-			var big := zone.size.length() / k + cs.x * 2
-			draw_set_transform(zone.size / 2, ly[1], Vector2.ONE * k)
-			draw_texture_rect(cl, Rect2(off / k - Vector2(big, big) / 2 - cs, Vector2(big, big)), true, Color(1, 1, 1, ly[3]))
+		# the Cartographer's field of clouds (v966), as big as the floor and never repeating, swaying a little
+		var cf: Dictionary = art().clouds
+		var cl := _tex(cf.file)
+		var k: float = zone.size.x / cl.get_width() * 1.08
+		var sway := Vector2(sin(Run.time * .05), cos(Run.time * .037)) * Tz * 1.5
+		draw_set_transform(zone.size / 2 + sway, 0, Vector2.ONE * k)
+		draw_texture(cl, -Vector2(cl.get_width(), cl.get_height()) / 2)
 		draw_set_transform(Vector2.ZERO)
 		var shadow := Vector2(28, 40)
 		draw_circle(C + shadow, f.ring.r * Tz, Color(0, 0, 0, .22))
 		for t in f.get("turrets", []): draw_circle(at(t.at) + shadow, t.r * Tz, Color(0, 0, 0, .22))
-		for br in pa.bridges: draw_line(at(br.path[0]) + shadow, at(br.path[1]) + shadow, Color(0, 0, 0, .22), br.w * Tz)
+		for br in pa.bridges: draw_line(at(br.path[0]) + shadow, at(br.path[1]) + shadow, Color(0, 0, 0, .22), float(br.w) * Tz)
 		_pic(pa.ring.file, C)
 		for t in pa.turrets: _pic(t.file, at(t.at))
-		# the bridges over the rings' rims, so they grow out of the wall; the dark edge the rings have, along both sides
-		for br in pa.bridges:
-			var a := at(br.path[0])
-			var b := at(br.path[1])
-			# the 2-wide strip stretched across to the bridge's width, along its own line
-			var ln: Dictionary = br.lanes[0]
-			var lt := _tex(ln.file)
-			# stretched about the bridge's own line (east-west bridges only, until the strip takes a width)
-			var y0: float = br.path[0][1]
-			draw_set_transform(Vector2(C.x + float(ln.x) * Tz, a.y), 0, Vector2(Tz / 70.0, Tz / 70.0 * float(br.w) / 2.0))
-			draw_texture(lt, Vector2(0, (float(ln.y) - y0) * 70.0))
-			draw_set_transform(Vector2.ZERO)
+		# the bridges (v966) over the rings' rims: their decks tuck into the rings, so the curve doesn't cut them
+		for br in pa.bridges: _pic(br.file, C + Vector2(br.x, br.y) * Tz, false)
 	# the shaft: the Cartographer's bronze grille, or the current rising through it
 	_pic(art().grille.open if is_open(n) else art().grille.closed, C)
+	if not is_open(n) and not w.get("mills", []).is_empty():
+		# not open yet: it lifts as far as the mills drive it and falls shut again (one ball on a heavy mill: a creak)
+		var drive := 0.0
+		for m in w.mills: drive += minf(1.0, m.c / m.need)
+		drive /= maxf(1, int(f.get("need", 1)))
+		if drive > .05: draw_texture_rect(_tex(art().grille.open), Rect2(C - Vector2.ONE * f.shaft * Tz - Vector2.ONE * Tz * .5, Vector2.ONE * (f.shaft * 2 + 1) * Tz), false, Color(1, 1, 1, minf(.8, drive * .8)))
 	if is_open(n):
 		for k in 4:
 			var a := Run.time * 2.2 + k * TAU / 4
 			draw_arc(C, f.shaft * Tz * (.35 + .14 * k), a, a + 1.6, 24, Color(1, 1, 1, .35), 3, true)
 	for pl in f.get("pillars", []):
 		var pc := pillar(pl)
-		# a column in the Cartographer's colours, like the arches' pillars, until it draws one
-		draw_circle(pc + Vector2(10, 14), SpireData.PILLAR_R * Tz, Color(0, 0, 0, .28))
-		draw_circle(pc, SpireData.PILLAR_R * Tz, Color("#efe7d6"))
-		draw_arc(pc, SpireData.PILLAR_R * Tz, 0, TAU, 32, Color("#5c544a"), 3, true)
-		draw_arc(pc, SpireData.PILLAR_R * Tz * .62, 0, TAU, 24, Color("#cfc5b2"), 2, true)
-		draw_circle(pc, 6, BRONZE)
+		_pic(art().column.standing, pc)
 	# waystone
 	if f.has("waystone"): _pic(art().waystone.awake if _d().woken.has(zone.id) else art().waystone.dormant, at(f.waystone))
 	# vanes and mills: the Cartographer's bases, with the arrow and the blades turned here

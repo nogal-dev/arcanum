@@ -3,7 +3,7 @@ extends RefCounted
 ## opens), wind magic turning a mill, riding the current up, falling off an arch, the gallery's two mills, the waystone.
 ## Run one part alone: node tools/godot/test.mjs spire <part>
 
-const PARTS := ["hall", "magic", "ride", "fall", "gallery", "waystone", "look"]
+const PARTS := ["hall", "magic", "ride", "fall", "gallery", "heavy", "waystone", "look"]
 var t
 var main
 
@@ -41,7 +41,7 @@ func _hall() -> void:
 	t.check(Spire.vane_dir(1, 0) == 2, "turn the vane twice: it points south, at the mill")
 	_gust(4)
 	await t.step(30)
-	t.check(Spire.w.mills[0].spin > 0, "the gust, sent on by the vane, turns the mill")
+	t.check(Spire.turning(Spire.w.mills[0]), "the gust, sent on by the vane, turns the mill")
 	t.check(Spire.is_open(1), "and the grille slides open")
 	await t.shot("v071-hall.png")
 
@@ -55,13 +55,13 @@ func _magic() -> void:
 	Run.cds[0] = 0
 	Spells.cast_slot(0, m.x, m.y)
 	await t.step(40)
-	t.check(Spire.w.mills[0].spin <= 0, "fire does nothing to a mill")
+	t.check(Spire.w.mills[0].c <= 0, "fire does nothing to a mill")
 	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	Spells.cast_slot(0, m.x, m.y)
 	await t.step(40)
-	t.check(Spire.w.mills[0].spin > 0, "a wind ball turns it straight away")
+	t.check(Spire.w.mills[0].c > 0, "a wind ball turns it straight away (a light mill)")
 	t.check(Spire.is_open(1), "which opens the grille too")
 
 
@@ -111,12 +111,49 @@ func _gallery() -> void:
 	Save.d.spire.vanes["2:1"] = 6
 	_gust(5)
 	await t.step(20)
-	t.check(Spire.w.mills[0].spin > 0, "the ring's mill turns with the gust from the north-east arch")
+	t.check(Spire.turning(Spire.w.mills[0]), "the ring's mill turns with the gust from the north-east arch")
 	t.check(not Spire.is_open(2), "one mill is not enough")
 	_gust(6)
 	await t.step(20)
-	t.check(Spire.w.mills[1].spin > 0 and Spire.is_open(2), "the turret's gust comes next: both turn, and the grille opens")
+	t.check(Spire.turning(Spire.w.mills[1]) and Spire.is_open(2), "the turret's gust comes next: both turn, and the grille opens")
 	await t.shot("v071-gallery.png")
+
+
+## v0.71.2: heavy mills. A wind ball moves one a turn and it stops; a held form for a few seconds keeps it going.
+func _heavy() -> void:
+	await _at("spire2", SpireData.C + Vector2(0, 200))
+	Spire.w.t = SpireData.WARN + SpireData.BLOW + .1
+	Save.d.spire.vanes["2:0"] = 0  # the vanes send the gusts nowhere useful
+	Save.d.spire.vanes["2:1"] = 0
+	var P: Player = main.world.player
+	var m0: Dictionary = Spire.w.mills[0]
+	var e: Enemy = m0.e
+	P.position = e.position + Vector2(0, 160)
+	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Run.cds[0] = 0
+	P.mana = P.max_mana
+	Spells.cast_slot(0, e.x, e.y)
+	await _calm(30)
+	t.check(m0.c > 0 and not Spire.turning(m0), "a wind ball moves a heavy mill, but not enough to work it")
+	await _calm(100)
+	t.check(m0.c <= 0, "and it runs down and stops")
+	# a held form: wind poured into it for a few seconds
+	for i in 260:
+		Spire.mill_hit(e, "wind", "channel")
+		await _calm(1)
+	t.check(Spire.turning(m0), "held wind for a few seconds works a heavy mill")
+	t.check(not Spire.is_open(2), "one of two is still not enough")
+	# the gust for the other, as the puzzle would
+	Spire.w.mills[1].c = SpireData.MOMENTUM_MAX
+	await t.step(2)
+	t.check(Spire.is_open(2), "magic for one, the gust for the other: the grille opens")
+
+
+## Steps with the gusts held between blows, so only magic moves the mills.
+func _calm(n: int) -> void:
+	for i in n:
+		Spire.w.t = SpireData.WARN + SpireData.BLOW + .1
+		await t.step(1)
 
 
 func _waystone() -> void:

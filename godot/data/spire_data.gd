@@ -24,19 +24,19 @@ const FLOORS := {
 		"pillars": [[0, 15.0], [60, 15.0], [120, 15.0], [180, 15.0], [240, 15.0]],
 		"gusts": ["hall:0", "hall:1", "hall:2", "hall:3", "hall:4"],
 		"vanes": [{"at": [11.4, -6.6], "dir": 0}],
-		"mills": [{"at": [11.4, 2.4]}],
+		"mills": [{"at": [11.4, 2.4], "weight": "light"}],
 		"need": 1,
 		"waystone": [3.0, 18.0],
 		"rocks": [[-14, 30, 1.2], [15, 33, 1.0], [-24, 36, .9], [27, 28, 1.3], [-31, 22, 1.1], [33, 14, .9]]},
 	2: {"zone": "spire2", "shaft": 4.0,
 		"ring": {"r": 22.0, "arches": [[30, 2.5], [90, 2.5], [150, 2.5], [210, 2.5], [270, 2.5], [330, 2.5]]},
-		"turrets": [{"at": [38.5, 0.0], "r": 7.0, "arches": [[0, 2.5]], "gaps": [[180, 4.5]]}],
+		"turrets": [{"at": [38.5, 0.0], "r": 7.0, "arches": [[0, 2.5]], "gaps": [[180, 4.0]]}],
 		"bridges": [[[21.0, 0.0], [32.0, 0.0], 4.0]],  # radial: bridges leave a ring along a line through both centres
 		"pillars": [[0, 13.0], [60, 13.0], [120, 13.0], [180, 13.0], [240, 13.0], [300, 13.0]],
-		"ring_gaps": [[0, 4.5]],
+		"ring_gaps": [[0, 4.0]],
 		"gusts": ["ring:0", "ring:1", "ring:2", "ring:3", "ring:4", "ring:5", "turret:0:0"],
 		"vanes": [{"at": [10.5, -6.05], "dir": 2}, {"at": [41.5, 0.0], "dir": 4}],
-		"mills": [{"at": [2.5, -6.05]}, {"at": [41.5, -4.0]}],
+		"mills": [{"at": [2.5, -6.05], "weight": "heavy"}, {"at": [41.5, -4.0], "weight": "heavy"}],
 		"need": 2},
 }
 ## Above the last of our floors, the current still takes you to the old third floor for now (v0.72 builds the rest).
@@ -52,10 +52,22 @@ const GUST_W := 2.0
 const GUST_PUSH := 1500.0
 ## A vane sends a gust on along its arrow, this many squares.
 const VANE_REACH := 9.0
-## A mill turns while a gust touches it and for MILL_HOLD seconds after; wind magic turns it for MILL_HIT.
+## Mechanisms have weight and inertia (owner, 21 December; the rule for every dungeon): magic gives a mechanism
+## momentum, which runs down by DECAY a second, and it works while its momentum is at least its weight. The puzzle's own
+## gust always fills it (MOMENTUM_MAX), so every puzzle can be solved with no magic at all; magic is another way, never
+## the only one. A light mechanism opens to one ball (the first floor, to teach it). A heavy one turns once and stops to
+## a ball: it wants a held form for a few seconds, blows in quick succession, or the gust for one and magic for the
+## other. Great ones (later) want the gust and magic together.
 const MILL_R := 1.0
-const MILL_HOLD := 4.0
-const MILL_HIT := 3.0
+const WEIGHT := {"light": 1.0, "heavy": 4.0, "great": 7.0}
+const MOMENTUM_MAX := 8.0
+const DECAY := 1.0
+## Momentum one blow of wind gives, by form; held forms (channel, beam, aura, orbit) give HELD a second while they touch.
+const IMPULSE := {"ball": 1.2, "lance": 1.6, "chain": 1.0, "nova": .9, "wave": .9, "trap": .9, "shield": .5}
+const HELD := 2.4
+## Hits on one mill closer together than this are one blow (a ball's impact and its blast).
+const BLOW_GAP := .3
+const HELD_FORMS := ["channel", "beam", "aura", "orbit"]
 ## The current: standing still in an open shaft lifts you after RISE seconds; you pause PAUSE at each landing.
 const RISE := 1.2
 const PAUSE := 1.0

@@ -10,9 +10,8 @@ const OUT = 'godot/assets/spire';
 const FLOORS = {
   1: { ring: { r: 24, shaft: 4, arches: [{ a: 90, w: 3.5 }, { a: 30, w: 2 }, { a: 150, w: 2 }, { a: 210, w: 2 }, { a: 270, w: 2 }, { a: 330, w: 2 }] } },
   2: {
-    ring: { r: 22, shaft: 4, arches: [30, 90, 150, 210, 270, 330].map(a => ({ a, w: 2.5 })).concat([{ a: 0, w: 4.5 }]) },
-    turrets: [{ at: [38.5, 0], r: 7, gaps: [{ a: 0, w: 2.5 }, { a: 180, w: 4.5 }] }],
-    // 4 wide: until spireBridge takes a width, one 2-wide strip the game stretches across (and draws the dark edge)
+    ring: { r: 22, shaft: 4, arches: [30, 90, 150, 210, 270, 330].map(a => ({ a, w: 2.5 })).concat([{ a: 0, w: 4 }]) },
+    turrets: [{ at: [38.5, 0], r: 7, gaps: [{ a: 0, w: 2.5 }, { a: 180, w: 4 }] }],
     bridges: [{ path: [[21, 0], [32, 0]], rail: false, w: 4 }],
   },
 };
@@ -37,16 +36,11 @@ const FLOORS = {
         fl.turrets.push({ at: t.at, file: await put(await stamp('spireTurret', o), `turret-${n}-${i}.webp`), parts: await parts('spireTurret', o) });
       }
       for (const [i, b] of (f.bridges || []).entries()) {
-        // the strip's path in squares from the axis, moved so it starts at 0 or more; one lane per 2 squares of width
-        const [[x0, y0], [x1, y1]] = b.path, L = Math.hypot(x1 - x0, y1 - y0), nx = -(y1 - y0) / L, ny = (x1 - x0) / L;
-        const lanes = 1, br = { path: b.path, w: b.w, lanes: [] };
-        for (let k = 0; k < lanes; k++) {
-          const o = (k - (lanes - 1) / 2) * 2;
-          const p = b.path.map(([x, y]) => [x + nx * o + 50, y + ny * o + 50]);
-          const s = await c.call((C, p, rail) => C.strip('spireBridge', { px: 70, path: p, rail }), p, b.rail);
-          br.lanes.push({ file: await put(s.png, `bridge-${n}-${i}-${k}.webp`), x: s.x - 50, y: s.y - 50 });
-        }
-        fl.bridges.push(br);
+        // the strip's path in squares from the axis, moved so it starts at 0 or more (v966: width, abutments tucked
+        // into the rings, and its solids along the path we pass)
+        const s = await c.call((C, p, b) => C.strip('spireBridge', { px: 70, path: p, w: b.w, rail: b.rail, ends: 'abutment' }), b.path.map(([x, y]) => [x + 50, y + 50]), b);
+        const solids = (s.solids || []).map(sd => { const o = { ...sd }; for (const k of ['x', 'x1', 'x2', 'cx']) if (k in o) o[k] -= 50; for (const k of ['y', 'y1', 'y2', 'cy']) if (k in o) o[k] -= 50; return o; });
+        fl.bridges.push({ path: b.path, w: b.w, file: await put(s.png, `bridge-${n}-${i}.webp`), x: s.x - 50, y: s.y - 50, solids });
       }
       console.log('floor', n);
     }
@@ -56,7 +50,10 @@ const FLOORS = {
     for (const st of ['closed', 'open']) out.grille[st] = await put(await stamp('shaftGrille', { r: 4, stage: st }), `grille-${st}.webp`);
     out.waystone = {};
     for (const st of ['dormant', 'awake']) out.waystone[st] = await put(await stamp('waystone', { stage: st }), `waystone-${st}.webp`);
-    out.clouds = await put(await stamp('cloudSea', { w: 8, h: 8, seed: 7 }), 'clouds.webp');
+    // one field of clouds the size of a floor (100 squares, at 60 px: the most cloudField draws), never repeating
+    out.clouds = { file: await put(await c.call(C => C.stamp('cloudField', { w: 100, h: 100, px: 60, seed: 7 })), 'clouds.webp'), px: 60, w: 100 };
+    out.column = {};
+    for (const st of ['standing', 'broken']) out.column[st] = await put(await stamp('spireColumn', { stage: st }), `column-${st}.webp`);
     fs.writeFileSync(path.join(OUT, 'spire.json'), JSON.stringify(out, null, 1));
     console.log('wrote the Sky Spire pieces');
   } catch (e) { console.error(String(e.message || e)); process.exitCode = 2; }

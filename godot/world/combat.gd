@@ -276,7 +276,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		RuneTrial.hit(e)
 		return
 	if e.trouble.begins_with("mill"):
-		Spire.mill_hit(e, el)
+		Spire.mill_hit(e, el, String(opts.get("form", "")))
 		return
 	if e.trouble != "":
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
