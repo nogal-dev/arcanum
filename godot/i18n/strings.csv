@@ -341,7 +341,6 @@ Time played,Time played,Tiempo jugado
 Health,Health,Salud
 Health regeneration,Health regeneration,Regeneración de salud
 Damage,Damage,Daño
-5% (wind spells 20%),5% (wind spells 20%),5% (hechizos de viento 20%)
 Mana cost,Mana cost,Coste de maná
 Movement speed,Movement speed,Velocidad de movimiento
 Dash cooldown,Dash cooldown,Recarga del impulso
@@ -2345,3 +2344,6 @@ Down,Down,Abajo
 Left,Left,Izquierda
 Right,Right,Derecha
 Backspace,Backspace,Retroceso
+Critical chance: {spell},Critical chance: {spell},Probabilidad de crítico: {spell}
+overcrit {n}%,overcrit {n}%,sobrecrítico {n}%
+double overcrit {n}%,double overcrit {n}%,sobrecrítico doble {n}%

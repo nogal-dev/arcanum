@@ -123,6 +123,9 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if Run.retort and form != "shield":
 		mods.dmg += .3
 		Run.retort = false
+	# The critical tier is rolled now, for the whole cast (owner, 21 December): every enemy this cast reaches takes
+	# the same tier, and later the spell itself will show it. Forms that strike many keep less of the chance.
+	mods.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
 	# Seeking: a lance bends toward an enemy near your aim (v0.69)
@@ -202,7 +205,7 @@ static func trail(el: String, mods, x: float, y: float) -> void:
 		Run.SU.append({"kind": "tornado", "x": x, "y": y, "t": 2.5, "el": el, "dmg": dmg * .25, "cd": 0.0})
 		return
 	var sz: Array = ZONE_SIZE[kind]
-	Run.ZN.append({"kind": kind, "x": x, "y": y, "r": sz[0] * (1 + mods.get("area", 0.0)), "t": 0.0, "life": float(sz[1]), "cd": 0.0, "el": el, "dmg": dmg, "mods": mods, "got": []})
+	Run.ZN.append({"kind": kind, "x": x, "y": y, "r": sz[0] * (1 + mods.get("area", 0.0)), "t": 0.0, "life": float(sz[1]), "cd": 0.0, "el": el, "dmg": dmg, "mods": lingering(mods), "got": []})
 
 
 ## Step: you go where the spell landed, if you can stand there (once every RuneData.STEP_CD seconds).
@@ -237,7 +240,15 @@ static func step_to(mods, at: Vector2) -> void:
 static func spawn_zone(p: Dictionary, x: float, y: float) -> void:
 	var sz: Array = ZONE_SIZE[p.zone]
 	var mods: Dictionary = p.mods if p.mods != null else ZERO
-	Run.ZN.append({"kind": p.zone, "x": x, "y": y, "r": sz[0] * (1 + mods.area) * (1.5 if p.big else 1.0), "t": 0.0, "life": float(sz[1]), "cd": 0.0, "el": p.el, "dmg": p.dmg, "mods": mods})
+	Run.ZN.append({"kind": p.zone, "x": x, "y": y, "r": sz[0] * (1 + mods.area) * (1.5 if p.big else 1.0), "t": 0.0, "life": float(sz[1]), "cd": 0.0, "el": p.el, "dmg": p.dmg, "mods": lingering(mods)})
+
+
+## What ground left behind keeps of a cast's mods: not its critical tier, which each tick rolls on its own.
+static func lingering(mods: Dictionary) -> Dictionary:
+	if not mods.has("tier"): return mods
+	var m := mods.duplicate()
+	m.erase("tier")
+	return m
 
 
 static func update_zones(dt: float) -> void:
@@ -447,7 +458,7 @@ static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw
 		if not s.got.is_empty(): step_by(mods, s.got[-1])
 		# lines left on the ground
 		var lz = "flame" if el == "fire" else ("vines" if el == "plant" else ("steamwall" if el == "steam" else null))
-		if lz: Run.ZN.append({"kind": lz, "x": x, "y": y, "x2": x2, "y2": y2, "w": hw + 6, "r": L, "t": 0.0, "life": 3.0 if lz == "vines" else 2.0, "cd": .2, "el": el, "dmg": base * k * sd, "mods": mods, "got": []})
+		if lz: Run.ZN.append({"kind": lz, "x": x, "y": y, "x2": x2, "y2": y2, "w": hw + 6, "r": L, "t": 0.0, "life": 3.0 if lz == "vines" else 2.0, "cd": .2, "el": el, "dmg": base * k * sd, "mods": lingering(mods), "got": []})
 		if M("lance", "Recall"):
 			Run.after(.15, func():
 				Run.line(x2, y2, x, y, C(el), hw * .8, .25)

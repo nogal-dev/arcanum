@@ -206,13 +206,13 @@ PAGES = [
     ]),
     ("Grimorio: portada", [("10-cover", "Portada (Esc)", "")]),
     ("Grimorio: Hechizos", [
-        ("11-spells-make", "Hechizos", "Corregido: «Clic izquierdo · 1» ya tiene su espacio. Sin tocar, para que decidas tú: «Probabilidad de crítico 107%» es real; esta partida coge todas las mejoras de crítico de acero y lanza (once, hasta maestría 25) y suman más del 100%. El Perfil dice 5% porque solo cuenta la base."),
+        ("11-spells-make", "Hechizos", "Corregido: «Clic izquierdo · 1» ya tiene su espacio. Desde v0.74 cada forma se queda con su parte de la probabilidad de crítico (la lanza el 80%), y pasar del 100% da sobrecríticos."),
         ("12-spells-el", "Elementos", ""),
         ("13-spells-fo", "Formas", ""),
         ("14-spells-in", "Perspicacia", ""),
     ]),
     ("Grimorio: Yo", [
-        ("15-self-profile", "Perfil", ""),
+        ("15-self-profile", "Perfil", "Desde v0.74 muestra la probabilidad de crítico de cada uno de tus hechizos, con su forma aplicada, en vez del 5% de base."),
         ("16-self-tree", "Árbol del personaje", "Corregido: la pestaña ya no se corta detrás del círculo de puntos."),
         ("17-self-mirror", "Espejo", "Corregido: el título «Grimorio en la» es ahora «Mano del grimorio» (en inglés, «Grimoire hand»)."),
     ]),

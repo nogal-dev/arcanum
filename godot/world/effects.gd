@@ -207,4 +207,6 @@ func _text() -> void:
 	if Run.quiet: return
 	for t in Run.TX:
 		if not Save.settings.get("dmgNumbers", true) and t.s.is_valid_int(): continue
-		Look.wtext(self, Look.BODY_BOLD, 19 if t.big else 14, tr(t.s), Vector2(t.x, t.y), Color(t.c, minf(1, t.t * 2)), 4)
+		# a critical number a size bigger per tier (critical, overcrit, double overcrit)
+		var size: int = 19 if t.big else 14 + [0, 4, 9, 13][mini(int(t.get("tier", 0)), 3)]
+		Look.wtext(self, Look.BODY_BOLD, size, tr(t.s), Vector2(t.x, t.y), Color(t.c, minf(1, t.t * 2)), 4)

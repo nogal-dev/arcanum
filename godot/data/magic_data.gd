@@ -135,6 +135,14 @@ const FORM_POOL := [
 
 const HELD := ["channel","orbit","beam","aura"]
 
+## How much of your critical chance each form keeps (owner, 21 December): forms that strike many at once crit less
+## often, because when they do, every enemy they reach takes it. Held forms roll on every pulse, each small.
+const CRIT_COEF := {"ball": 1.0, "lance": .8, "chain": .8, "trap": .8, "wave": .7, "nova": .6, "shield": 1.0,
+	"channel": 1.0, "orbit": 1.0, "beam": 1.0, "aura": 1.0}
+## Critical tiers (owner, 21 December): chance past 100% is the chance of an overcrit, past 200% of a double
+## overcrit. Each tier multiplies the hit by this again (1.5, 2.25, 3.4): reaching them takes a late-game build.
+const CRIT_MULT := 1.5
+
 const LANCE_SIG := {
 	"fire": {"dmg":1,"desc":"Leaves a strip of burning ground along its line for a couple of seconds."},
 	"water": {"dmg":0.85,"desc":"A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip."},

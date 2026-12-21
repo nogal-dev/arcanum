@@ -310,7 +310,7 @@ static func _slot_page(i: int) -> Control:
 		var rows := [[T("Damage per second") if held else T("Damage per hit"), str(roundi(dmg))],
 			[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
 		if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(s.el, s.form)])
-		rows.append([T("Critical chance"), "%d%%" % roundi(m.crit * 100)])
+		rows.append([T("Critical chance"), Combat.crit_label(Combat.crit_chance(m, s.form))])
 		v.add_child(stats(rows))
 	if s.el or s.form:
 		v.add_child(Kit.gap(6))
@@ -730,7 +730,7 @@ static func _profile() -> Array:
 	var rows := [
 		[T("Health"), str(Rules.max_hp()), true], [T("Health regeneration"), T("{n} per second").format({"n": "%.1f" % (.6 + cs.call("hpRegen"))}), true],
 		[T("Mana"), str(roundi(mx)), true], [T("Mana regeneration"), T("{n} per second").format({"n": "%.1f" % ((3 + mx * .04) * (1 + cs.call("manaRegen") + Rules.insight_bonus("manaRegen")))}), true],
-		[T("Damage"), _pct(cs.call("dmg") + .03 * (Save.d.lvl - 1) + Rules.insight_bonus("dmg")), true], [T("Critical chance"), T("5% (wind spells 20%)"), true],
+		[T("Damage"), _pct(cs.call("dmg") + .03 * (Save.d.lvl - 1) + Rules.insight_bonus("dmg")), true], 
 		[T("Cooldown recovery"), _pct(cdr), true], [T("Mana cost"), _pct(-cs.call("manaCost")), cs.call("manaCost") != 0],
 		[T("Movement speed"), _pct(cs.call("move") + (.1 if Save.d.seals.has("gales") else 0.0)), true],
 		[T("Dash cooldown"), "%.2f s" % (1.2 * (1 - cs.call("dashCd")) * (1 + rf.call("dashCd"))), true],
@@ -742,6 +742,12 @@ static func _profile() -> Array:
 		[T("Learned from dodging"), _pct(cs.call("dodgeLearn") + rf.call("dodgeLearn")), cs.call("dodgeLearn") + rf.call("dodgeLearn") != 0],
 		[T("Learned from being hit"), _pct(rf.call("hitLearn")), rf.call("hitLearn") != 0],
 	]
+	# each spell's own critical chance, its form's share of it applied (the base alone said too little)
+	var at := 5
+	for s in Save.d.slots:
+		if s.el and s.form and Rules.unlocked(s.el) and Rules.unlocked(s.form):
+			rows.insert(at, [T("Critical chance: {spell}").format({"spell": Magic.spell_name(s.el, s.form)}), Combat.crit_label(Combat.crit_chance(Rules.mods_for(s.el, s.form), s.form)), true])
+			at += 1
 	var right := page([h2(T("At a glance")), hint(T("Everything here comes from your level, your race, your character tree, arcane insight and seals.")), stats(rows.filter(func(r): return r[2]).map(func(r): return [r[0], r[1]]), true)])
 	return [left, right]
 

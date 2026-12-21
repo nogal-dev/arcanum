@@ -22,6 +22,26 @@ static func reset_module() -> void:
 
 
 static func M(id: String, n: String) -> bool: return Rules.mile(id, n)
+
+
+## A spell's chance to crit with this form (its coefficient applied), for the book and for the roll.
+static func crit_chance(mods: Dictionary, form) -> float:
+	return maxf(0.0, mods.crit) * float(MagicData.CRIT_COEF.get(form, 1.0))
+
+
+## Roll a critical tier from a chance: 0 none, 1 critical, 2 overcrit, 3 double overcrit...
+static func crit_tier(chance: float) -> int:
+	var n := floori(maxf(0.0, chance))
+	return n + (1 if Run.rand() < chance - n else 0)
+
+
+## The chance as the book says it: "35%", "107% · overcrit 7%", "215% · double overcrit 15%".
+static func crit_label(chance: float) -> String:
+	var p := roundi(chance * 100)
+	if chance < 1.0: return "%d%%" % p
+	var rest := roundi((chance - floorf(chance)) * 100)
+	var name := "overcrit {n}%" if chance < 2.0 else "double overcrit {n}%"
+	return "%d%% · %s" % [p, TranslationServer.translate(name).format({"n": rest})]
 static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el != "" else PLAIN
 ## Blows and arrows (el ""): no element, nothing to learn from them.
 const PLAIN := Color("#d8cfc0")
@@ -48,7 +68,11 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 
 
 ## Deal damage to any body after its vulnerabilities. Returns the damage done.
-static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web := true) -> float:
+## A critical hit's number: white, an overcrit gold, a double overcrit rose; each a size bigger.
+const TIER_INK := [Color.WHITE, Color.WHITE, Color("#ffd76a"), Color("#ffb3e6")]
+
+
+static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web := true, tier := 0) -> float:
 	if t.hp <= 0 or _is_trouble(t): return 0.0
 	if t is Enemy:
 		# someone who yields is not touched by your magic; striking an outlaw makes the camp fight you
@@ -72,7 +96,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 	t.hp -= v
 	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
 	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
-	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c)
+	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c, false, 0.0, tier)
 	if t.team == "player": Run.shake = maxf(Run.shake, minf(.35, .08 + v / t.max))
 	if share_web and by_player and t.web > 0:
 		for o in Run.E:
@@ -316,11 +340,16 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.st.plant > 0 and hm.call("plant", "Strangle"): d *= 1.4
 	if (el == "fire" or el == "water") and e.st.steam > 0 and M("steam", "Searing mist"): d *= 1.15
 	if e.st.steam > 0 and hm.call("steam", "Superheated"): d *= 1.3
-	var crit_chance: float = mods.crit
-	if e.st.fire > 0 and hm.call("fire", "Cauterize"): crit_chance += .25
-	if hm.call("wind", "Shear"): crit_chance += .2
-	if hm.call("steel", "Keen edge") or hm.call("lightning", "Static") or hm.call("sand", "Sandblast"): crit_chance += .15
-	var crit := Run.rand() < crit_chance
+	# The critical tier: rolled when the spell was cast (the whole cast shares it), or here for held pulses and hits
+	# that come from no cast. Chances that depend on this enemy roll here and can raise it one tier.
+	var coef: float = MagicData.CRIT_COEF.get(form, 1.0)
+	var ct: int = mods.tier if mods.has("tier") else crit_tier(crit_chance(mods, form))
+	var bonus := 0.0
+	if e.st.fire > 0 and hm.call("fire", "Cauterize"): bonus += .25
+	if hm.call("wind", "Shear"): bonus += .2
+	if hm.call("steel", "Keen edge") or hm.call("lightning", "Static") or hm.call("sand", "Sandblast"): bonus += .15
+	if bonus > 0 and Run.rand() < bonus * coef: ct += 1
+	var crit := ct > 0
 	# Eroded: every hit takes a flat amount more, from any element; held forms add it at most twice a second per enemy.
 	if e.st.wind > 0 and e.wind_dmg > 0:
 		if not (form in HELD) or Run.time - e.wind_t >= .5:
@@ -329,10 +358,10 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.def.get("armored", false) and not armour_open(e):
 		d *= .25
 		if Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, "Armoured: stagger it", "#c99a66")
-	if crit: d *= 1.5
+	if crit: d *= pow(MagicData.CRIT_MULT, ct)
 	var was_staggered: bool = e.st.earth > 0
 	var was_burning: bool = e.st.fire > 0
-	var done := deal(e, d, Color.WHITE if crit else C(el), true)
+	var done := deal(e, d, TIER_INK[mini(ct, TIER_INK.size() - 1)] if crit else C(el), true, true, ct)
 	if crash:
 		Run.txt(e.x, e.y - 30, "Crash", C("water"), true)
 		Run.ring(e.x, e.y, 64, C("water"), .4)

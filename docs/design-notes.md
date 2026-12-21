@@ -351,7 +351,9 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
   - No pay-per-use services on an estimate (the Gemini sound check stays on the free tier).
   - For the zones' next render from the Cartographer: the long shadows (v970) go in. The owner leans to the new trees (v971) over the classic ones, but asked for my comparison first.
   - Front views of the mage sprites, one race and one robe colour, are to be checked for designs that make no sense.
-  - Spell crit chance can stack past 100% (all eleven crit choices of steel and lance at mastery 25 give 107%). The owner is to decide: cap it, turn the excess into crit damage, or leave it. The Profile's "5%" counts only the base.
+  - Critical chance past 100% (owner, 21 December): not capped and not turned into crit damage, but **overcrits**: past 100% the excess is the chance of an overcrit, past 200% of a double overcrit. The tiers multiply (×1.5 each: 1.5, 2.25, 3.4), not add +0.5: an overcrit at 103% must feel like a real jump, and it is meant for the late game of a big game, perhaps 30 hours into a crit build. What must stay hard is reaching the chance, not the multiplier, so the crit choices' placement goes with the difficulty pass.
+  - Forms that strike many keep less of the chance (owner's coefficient): ball 1, lance, chain and trap .8, wave .7, nova .6, held forms 1 (they roll every pulse). Rejected: two separate rolls (critical cast plus critical hit), hard to read and swingier.
+  - The critical is rolled when casting, so a later version can draw the spell itself differently: a rim of another shade of its element for a critical, an extra glow for an overcrit, and a sound of its own for the overcrit. That visual pass is next, with screenshots of the ten elements for the owner to pick the shades.
 
 - **Loose ends beyond `CLAUDE.md`'s list:**
   - The reward card's "Found out" line also appears for the element you saved it with. That's correct, since it's the first time you learned it, but it makes the card long, and the owner hasn't said.
