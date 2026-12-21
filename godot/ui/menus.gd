@@ -292,6 +292,9 @@ func _options() -> Control:
 	v.add_child(_seg("health", tr("Health and mana"), tr("An orb with a mana arc, or two bars."), [["orb", tr("Orb")], ["bars", tr("Bars")]]))
 	v.add_child(_seg("hud", tr("Interface size"), tr("Size of the health, spells and quest panels."), [["small", tr("Small")], ["normal", tr("Normal")], ["large", tr("Large")]]))
 	v.add_child(_toggle("aimAssist", tr("Aim assist on the stick"), tr("With a controller, spells lean a little toward the creature you aim near.")))
+	var vols := [["off", tr("Off")], ["low", tr("Low")], ["normal", tr("Normal")], ["high", tr("High")]]
+	v.add_child(_seg("sound", tr("Sound"), tr("Spells, blows, steps and the book."), vols))
+	v.add_child(_seg("ambience", tr("Ambience"), tr("The sound of each place: wind, water, the current."), vols))
 	v.add_child(_seg("lang", tr("Language"), tr("Every text in the game."), [["en", "English"], ["es", "Español"]]))
 	v.add_child(Kit.gap(14))
 	var ch := Kit.heading(tr("Controls"), 16, Look.INK)
@@ -388,6 +391,7 @@ func _seg(key: String, title: String, sub: String, opts: Array) -> Control:
 			Save.settings[key] = o[0]
 			if key == "lang": TranslationServer.set_locale(o[0])
 			Save.save_settings()
+			Sound.apply_volumes()
 			refresh(), "primary" if on else "btn", 14)
 		g.add_child(b)
 	row.add_child(g)

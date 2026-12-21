@@ -11,7 +11,7 @@ var d: Dictionary = {}
 var slot := 0
 
 ## Settings shared by all slots.
-var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": "", "aimAssist": true, "binds": {}}
+var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal"}
 
 
 func _ready() -> void:

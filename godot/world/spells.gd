@@ -88,6 +88,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if el == "lightning" or mods.get("inf") == "lightning": Run.counters.lightningCasts += 1
 	if not free: P.mana -= cost
 	Run.cds[i] = 0.0 if free else cooldown_of(el, form)
+	Sound.play("cast", P.position)
 	# Casting teaches only in a fight, and never in the safe village (troubles teach on their own).
 	if Run.fight > 0 and not Run.zone.def.get("safe", false):
 		Rules.gain(el, 1)

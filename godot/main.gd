@@ -38,6 +38,7 @@ func _ready() -> void:
 	var args := OS.get_cmdline_user_args()
 	var i := args.find("--test")
 	if i >= 0:
+		Sound.mute_all(not args.has("--sound"))
 		var test: Node = load("res://tests/runner.gd").new()
 		test.name = "Test"
 		add_child(test)
@@ -67,6 +68,7 @@ func _on_play() -> void:
 ## Back to the title, saving first.
 func to_title() -> void:
 	Save.save()
+	Sound.quiet_loops()
 	Run.mode = "start"
 	Run.quiet = false
 	menus.from_book = false

@@ -327,6 +327,7 @@ func gain_char_xp(n: float) -> void:
 	while Save.d.cxp >= char_need(Save.d.lvl):
 		Save.d.cxp -= char_need(Save.d.lvl)
 		Save.d.lvl += 1
+		Sound.play("level")
 		Run.toast(tr("Level {n}. You have a point to spend in the character tree (C).").format({"n": Save.d.lvl}), Color("#ffd76a"))
 
 # ---------- away bonus ----------
@@ -376,6 +377,7 @@ func gain(id: String, amount: float, spill := true) -> void:
 	var c := Magic.color(id)
 	var nm: String = tr(dd.name)
 	if not was_open and unlocked(id):
+		Sound.play("learn")
 		Run.toast(tr("You can now cast {name}.").format({"name": nm}), c)
 	elif unlocked(id):
 		var m = null

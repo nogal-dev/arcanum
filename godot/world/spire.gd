@@ -266,6 +266,8 @@ static func strike_rod() -> void:
 	var rp := at(F(n).rod.at)
 	Run.ring(rp.x, rp.y, 60, "#9fd8ff", .5)
 	Run.shake = maxf(Run.shake, 5.0)
+	Sound.play("thunder")
+	Sound.play("rod", rp)
 	Run.toast(T(SpireData.ROD_STRUCK), Color("#9fd8ff"))
 	Save.save()
 
@@ -278,7 +280,9 @@ static func ring_bell(b: int) -> void:
 	if Run.time - bl.last < SpireData.BLOW_GAP: return
 	bl.last = Run.time
 	bl.swing = 1.0
-	if is_open(n): return
+	if is_open(n):
+		ding(b)
+		return
 	var tn: Dictionary = w.tune
 	if tn.play >= 0: tn.play = -1.0  # you play over the tower's own tune: it stops to listen
 	if f.tune[tn.i] == b: tn.i += 1
@@ -287,11 +291,24 @@ static func ring_bell(b: int) -> void:
 		if tn.i > 0: Run.toast(T(SpireData.OUT_OF_TUNE), Color("#c9b98a"))
 		tn.i = 0
 		bl.dull = true
+	ding(b, bl.dull)
 	if tn.i >= f.tune.size():
 		_d().open.append(n)
+		_opened_sound()
 		Run.toast(T(SpireData.TO_SUMMIT), Color("#cfe9ff"))
 		Run.ring(SpireData.C.x, SpireData.C.y, f.shaft * SpireData.T, "#cfe9ff", .6)
 		Save.save()
+
+
+## A bell's note (a wrong one rings dull and a little flat).
+static func ding(b: int, dull := false) -> void:
+	Sound.play("bell", w.bells[b].e.position, -5.0 if dull else 0.0, SoundData.BELL_PITCH[b] * (.94 if dull else 1.0))
+
+
+## The grille sliding open and its latch.
+static func _opened_sound() -> void:
+	Sound.play("grille", SpireData.C)
+	Sound.play("latch", SpireData.C)
 
 
 ## Is the mill turning hard enough to work?
@@ -322,6 +339,7 @@ static func update(world: GameWorld, dt: float) -> void:
 	var P := world.player
 	w.t += dt
 	var ph := phase()
+	_sounds(n, ph)
 	var segs: Array = streams(n, ph[1]) if ph[0] == "blow" else []
 	# the gust pushes whoever stands in it, and turns the mills it reaches
 	# (the shaft is sheltered: in the rising current the gusts don't reach you)
@@ -345,7 +363,9 @@ static func update(world: GameWorld, dt: float) -> void:
 			m.c = minf(SpireData.MOMENTUM_MAX, m.c + SpireData.HELD * dt)
 		m.c = maxf(0, m.c - SpireData.DECAY * dt)
 		# it turns as fast as its momentum allows: a heavy mill a single ball moved turns once, slowly, and stops
+		var a0: float = m.a
 		m.a += dt * 9.0 * minf(1.0, m.c / m.need)
+		if int(m.a / 3.0) != int(a0 / 3.0): Sound.play("creak", m.e.position, 0.0, .8 if m.need > 2 else 1.0)
 		if not turning(m): continue
 		var op: String = m.opens
 		if op.begins_with("draw:"):
@@ -355,12 +375,14 @@ static func update(world: GameWorld, dt: float) -> void:
 				var dp := at(f.draws[di].at)
 				Run.ring(dp.x, dp.y, 80, "#e8dcc0", .5)
 				Run.shake = maxf(Run.shake, 4.0)
+				Sound.play("drawbridge", dp)
 				Run.toast(T(SpireData.DRAW_DOWN), Color("#e8dcc0"))
 				Save.save()
 		else: going += 1
 	if f.has("bells"): _bells(f, segs, dt)
 	if not f.has("tune") and f.has("mills") and going >= int(f.get("need", 1)) and not is_open(n):
 		_d().open.append(n)
+		_opened_sound()
 		Run.toast(T(SpireData.OPENED), Color("#cfe9ff"))
 		Run.ring(SpireData.C.x, SpireData.C.y, f.shaft * SpireData.T, "#cfe9ff", .6)
 		Save.save()
@@ -374,6 +396,7 @@ static func update(world: GameWorld, dt: float) -> void:
 		var way: Dictionary = _d().way
 		if way.get("zone", "") != zone.id or not _d().woken.has(zone.id):
 			if not _d().woken.has(zone.id):
+				Sound.play("waystone", at(f.waystone))
 				Run.toast(T(SpireData.WAYSTONE), Color("#cfe9ff"))
 				_d().woken.append(zone.id)
 			var wp := at(f.waystone) + Vector2(0, SpireData.T)
@@ -414,13 +437,28 @@ static func _bells(f: Dictionary, segs: Array, dt: float) -> void:
 		var k := int(tn.play / SpireData.NOTE)
 		tn.play += dt
 		var k2 := int(tn.play / SpireData.NOTE)
-		if k2 != k and k2 - 1 < f.tune.size(): w.bells[f.tune[k2 - 1]].swing = 1.0
+		if k2 != k and k2 - 1 < f.tune.size():
+			w.bells[f.tune[k2 - 1]].swing = 1.0
+			ding(f.tune[k2 - 1])
 		if k2 > f.tune.size(): tn.play = -1.0
 	else:
 		tn.t -= dt
 		if tn.t <= 0 and tn.i == 0:
 			tn.t = SpireData.TUNE_EVERY
 			tn.play = 0.0
+
+
+## The Spire's sound each frame: the wind always, the current while it carries you, a gust's whistle as it gathers
+## at its arch and its rush as it blows.
+static func _sounds(n: int, ph: Array) -> void:
+	Sound.loop("spire_wind", "wind_loop", true)
+	Sound.loop("spire_current", "current", w.get("ride", 0.0) > .2)
+	var now := "%s|%s" % [ph[0], ph[1]]
+	if now == w.get("heard", ""): return
+	w.heard = now
+	if ph[0] == "": return
+	var g := gust_line(n, ph[1])
+	Sound.play("gust_warn" if ph[0] == "warn" else "gust", g[0])
 
 
 static func _rise(world: GameWorld) -> void:
@@ -452,6 +490,7 @@ static func _fall(world: GameWorld) -> void:
 	Run.txt(P.x, P.y - 18, str(roundi(dmg)), Color("#ff8080"))
 	Run.ring(P.x, P.y, 46, Color("#c8b89a"), .4)
 	Run.shake = maxf(Run.shake, 8.0)
+	Sound.play("fall")
 	Run.toast(T(SpireData.FELL), Color("#dfe9ee"))
 
 

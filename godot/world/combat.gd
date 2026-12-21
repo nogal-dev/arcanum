@@ -294,6 +294,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if not e.aggro:
 		for o in Run.enemies_near(e.x, e.y, 260): o.aggro = true
 	e.aggro = true
+	if el != "": Sound.play("hit_" + el, e.position)
 	var d: float = base * (1 + mods.dmg)
 	if el == "earth": d *= 1.3
 	# "+X% damage to Burning enemies": only the status of this spell's own element
@@ -504,6 +505,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Run.ring(P.x, P.y, 40, C("water"), .35)
 	if P.st.wind > 0: dmg += P.wind_dmg
 	var done := deal(P, dmg, C(el), false)
+	if done > 0: Sound.play("hurt", P.position)
 	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
@@ -547,6 +549,7 @@ static func lava_burn(t: Body, dt: float, zone: Zone) -> void:
 # ---------- deaths ----------
 static func enemy_died(e: Enemy) -> void:
 	Save.d.kills += 1
+	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)
 	Rules.gain_char_xp(roundi(e.def.xp * (1 + e.lvl * .35) * scale * (2.5 if e.tier == "elite" else 1.0)))

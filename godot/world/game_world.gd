@@ -72,6 +72,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	if Run.P:
 		for i in 4: Spells.release(i)
 	Run.clear_zone()
+	Sound.quiet_loops()
 	zone = Zone.new()
 	zone.setup(id)
 	add_child(zone)

@@ -52,6 +52,7 @@ static func open(chest_id: String) -> void:
 	if opened(chest_id): return
 	var c: Dictionary = RuneData.CHESTS.filter(func(x): return x.id == chest_id)[0]
 	Runes._d().chests.append(chest_id)
+	Sound.play("chest", Vector2(c.x, c.y))
 	Runes.give(c.rune)
 	var T := func(s: String) -> String: return TranslationServer.translate(s)
 	if Runes.can(): Run.toast(T.call(RuneData.FOUND).format({"name": T.call(RuneData.RUNES[c.rune].name)}), Color("#b9a8ff"))

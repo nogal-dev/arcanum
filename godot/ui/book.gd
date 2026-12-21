@@ -91,6 +91,7 @@ func _enter(grow: bool) -> void:
 	for a in Controls.DEFAULTS: Input.action_release(a)
 	show()
 	_build()
+	Sound.play("book_open" if grow else "page")
 	if grow: _grow()
 
 
@@ -119,6 +120,7 @@ func _mage_screen() -> Vector2:
 func close() -> void:
 	if mode == "": return
 	mode = ""
+	Sound.play("book_close")
 	if _tween: _tween.kill()
 	_tween = create_tween().set_parallel().set_trans(Tween.TRANS_CUBIC).set_ease(Tween.EASE_IN)
 	_book.pivot_offset = _book.size / 2

@@ -95,6 +95,7 @@ static func learn() -> void:
 	for id in r.unread:
 		if not r.have.has(id): r.have.append(id)
 	r.unread = []
+	Sound.play("learn")
 	Run.toast(TranslationServer.translate(RuneData.LEARNED), Color("#b9a8ff"))
 	Save.save()
 

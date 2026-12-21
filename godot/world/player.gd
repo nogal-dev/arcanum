@@ -21,6 +21,7 @@ var max_mana := 60.0
 ## Your walking velocity, which lags behind your input on ice (W.slide).
 var slide := Vector2.ZERO
 var dash_cd := 0.0
+var _stride := 0.0
 var iframes := 0.0
 var speed_buff := 0.0
 var running := false
@@ -166,6 +167,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 		kx += dir.x * f
 		ky += dir.y * f
 		iframes = .25 + .1 * Rules.char_stat("dash")
+		Sound.play("dash", position)
 		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd"))
 
 	# regeneration
@@ -174,6 +176,13 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	hp = minf(max, hp + (max * .2 if zone.def.get("safe", false) else .6 + Rules.char_stat("hpRegen")) * dt)
 	Combat.tick_status(self, dt, false)
 
+	# footsteps, one every stride you walk (a jump between zones is not a stride)
+	var went := position.distance_to(Vector2(Save.d.px, Save.d.py))
+	if went < 60 and moving:
+		_stride += went
+		if _stride >= SoundData.STEP_EVERY:
+			_stride = 0.0
+			Sound.play("step", position)
 	Save.d.px = position.x
 	Save.d.py = position.y
 	# The away bonus is only spent while adventuring, never in the village.

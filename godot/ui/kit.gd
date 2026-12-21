@@ -95,6 +95,7 @@ static func button(text: String, fn: Callable, kind := "btn", size := 0.0) -> Bu
 	var b := Button.new()
 	b.text = text
 	if fn.is_valid(): b.pressed.connect(fn)
+	b.pressed.connect(func(): Sound.play("ui_click"))
 	style(b, kind, size)
 	return b
 
