@@ -5,6 +5,9 @@ extends Node2D
 
 ## The world is drawn at this scale, so you see more of it; the interface keeps its size (ZOOM in world.ts).
 const ZOOM := .8
+## The visibility layer of words and marks over the world (numbers, names, bars, bubbles, signs, people's marks, the
+## conjuring circle): the book's pictures are taken by a second view of the world that leaves it out (v0.74.1).
+const LABELS := 2
 
 var zone: Zone
 var player: Player
@@ -22,12 +25,14 @@ func _ready() -> void:
 		fx.name = spec[0]
 		fx.layer = spec[1]
 		fx.z_index = spec[2]
+		if spec[1] == Effects.Layer.TEXT: fx.visibility_layer = LABELS
 		add_child(fx)
 	# conjuring: the circle on the ground under you, the motes and the stream in the air
 	for spec in [["ConjureGround", ConjureFX.Layer.GROUND, 1], ["ConjureAir", ConjureFX.Layer.AIR, 3]]:
 		var cf := ConjureFX.new()
 		cf.name = spec[0]
 		cf.layer = spec[1]
+		cf.visibility_layer = LABELS
 		cf.z_index = spec[2]
 		add_child(cf)
 	var tl := TroubleLayer.new()
@@ -342,22 +347,20 @@ func _exits() -> void:
 func _snap(req: Dictionary) -> void:
 	Run.snap_req = {}
 	Run.snap_busy = true
-	var was_quiet := Run.quiet
-	Run.quiet = true
-	await RenderingServer.frame_post_draw
-	await RenderingServer.frame_post_draw
 	var s := ""
-	if Run.mode == "play" and not was_quiet: s = _snap_area(req.area, req.with_you)
-	Run.quiet = was_quiet
+	if Run.mode == "play" and not Run.quiet: s = await _snap_area(req.area, req.with_you)
 	Run.snap_busy = false
 	req.fn.call(s)
 
 
+## The second view the pictures are taken with: the same world, without its words and marks (LABELS) and without
+## the interface (which lives on its own layer), drawn once when a picture is wanted. Nothing on screen is hidden,
+## and the place need not be on screen at all (v0.74.1; before, the screen itself was copied with everything hidden).
+var _snapper: SubViewport
+const SNAP_W := 540  # drawn at this width, kept at 360
+
+
 func _snap_area(area: Array, with_you: bool) -> String:
-	var img := get_viewport().get_texture().get_image()
-	var k := Vector2(img.get_size()) / get_viewport().get_visible_rect().size
-	var xf := get_viewport().get_canvas_transform()
-	var to_px := func(p: Vector2) -> Vector2: return (xf * p) * k
 	var ax: float = area[0]
 	var ay: float = area[1]
 	var aw: float = area[2]
@@ -368,15 +371,22 @@ func _snap_area(area: Array, with_you: bool) -> String:
 	if with_you and P.distance_to(Vector2(ax + aw / 2, ay + ah / 2)) < 700:
 		p0 = p0.min(P - Vector2(70, 70))
 		p1 = p1.max(P + Vector2(70, 70))
-	# the trouble itself must be mostly in view; the rest is kept as far as the screen goes
-	var screen := Rect2(Vector2.ZERO, Vector2(img.get_size()))
-	var e0: Vector2 = to_px.call(Vector2(ax, ay))
-	var e1: Vector2 = to_px.call(Vector2(ax + aw, ay + ah))
-	var er := Rect2(e0, e1 - e0)
-	if er.intersection(screen).get_area() < er.get_area() * .85: return ""
-	var f0: Vector2 = to_px.call(p0)
-	var f1: Vector2 = to_px.call(p1)
-	var fr := Rect2(f0, f1 - f0).intersection(screen)
-	var cut := img.get_region(Rect2i(fr))
-	cut.resize(360, maxi(1, roundi(360 * fr.size.y / fr.size.x)), Image.INTERPOLATE_BILINEAR)
+	# never past the zone's edges
+	p0 = p0.max(Vector2.ZERO)
+	p1 = p1.min(zone.size)
+	if _snapper == null:
+		_snapper = SubViewport.new()
+		_snapper.name = "Snapper"
+		_snapper.world_2d = get_viewport().world_2d
+		_snapper.canvas_cull_mask = 1  # the world, not its labels
+		_snapper.render_target_update_mode = SubViewport.UPDATE_DISABLED
+		add_child(_snapper)
+	var k := SNAP_W / (p1.x - p0.x)
+	_snapper.size = Vector2i(SNAP_W, maxi(1, roundi((p1.y - p0.y) * k)))
+	_snapper.canvas_transform = Transform2D(0.0, Vector2(k, k), 0.0, -p0 * k)
+	_snapper.render_target_update_mode = SubViewport.UPDATE_ONCE
+	await RenderingServer.frame_post_draw
+	await RenderingServer.frame_post_draw
+	var cut := _snapper.get_texture().get_image()
+	cut.resize(360, maxi(1, roundi(360.0 * cut.get_height() / cut.get_width())), Image.INTERPOLATE_BILINEAR)
 	return Marshalls.raw_to_base64(cut.save_jpg_to_buffer(.72))

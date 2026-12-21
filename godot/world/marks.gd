@@ -26,7 +26,15 @@ static func where(n: Dictionary) -> Vector2:
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false)
 
 
+var _labels: Node2D
+
+
 func _ready() -> void:
+	_labels = Node2D.new()
+	_labels.name = "Labels"
+	_labels.visibility_layer = GameWorld.LABELS
+	_labels.draw.connect(_draw_labels)
+	add_child(_labels)
 	Run.people = {}
 	Run.escort = {}
 	for n in zone.def.get("npcs", []): Run.people[n.id] = {"at": Vector2(n.x, n.y), "to": Vector2(n.x, n.y), "gone": false, "bark": -1e9, "near": false, "fled": false, "a": 1.0}
@@ -221,6 +229,12 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 
 func _draw() -> void:
+	_labels.queue_redraw()
+
+
+## Signs, exits, names, bubbles and marks, on their own node so the book's pictures leave them out (LABELS).
+func _draw_labels() -> void:
+	var L := _labels
 	if Run.quiet or is_queued_for_deletion() or get_parent().is_queued_for_deletion(): return
 	var f := Look.BODY
 	for s in zone.def.get("signs", []):
@@ -228,61 +242,61 @@ func _draw() -> void:
 		var t := tr(s[2])
 		var w := Look.TITLE.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x / 2 + 10
 		var r := Rect2(s[0] - w, s[1] - 12, w * 2, 24)
-		Look.rrect(self, r, 4, Color("#0d0b1cd0"))
-		Look.rrect_line(self, r, 4, Look.BRASS, 1.2)
-		Ink.draw(self, Look.TITLE, 13, t, Vector2(s[0], s[1]), Color("#f1e6c8"))
+		Look.rrect(L, r, 4, Color("#0d0b1cd0"))
+		Look.rrect_line(L, r, 4, Look.BRASS, 1.2)
+		Ink.draw(L, Look.TITLE, 13, t, Vector2(s[0], s[1]), Color("#f1e6c8"))
 	for ex in zone.def.exits:
 		if not Guild.exit_open(ex): continue
 		var shut: bool = ex.get("sealed", false) and not Run.E.is_empty()
 		var r := Rect2(ex.x, ex.y, ex.w, ex.h)
-		draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
-		draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
+		L.draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
+		L.draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
 		var label := tr(ex.label)
 		# a door or a stair inside the zone: its name over it
 		if ex.get("inner", false):
 			var dir := Vector2(ex.dir[0], ex.dir[1])
 			var c := r.get_center() - dir * (maxf(ex.w, ex.h) / 2.0 + 22)
 			var arrow: String = {Vector2.UP: "↑ ", Vector2.DOWN: "↓ ", Vector2.LEFT: "← ", Vector2.RIGHT: "→ "}.get(dir, "")
-			Look.wtext(self, f, 14, arrow + label, c + Vector2(0, 5), Color("#e8e2ff"))
+			Look.wtext(L, f, 14, arrow + label, c + Vector2(0, 5), Color("#e8e2ff"))
 			continue
 		if ex.w > ex.h:
 			var top: bool = ex.y < 50
 			var t := tr("{label} · sealed").format({"label": label}) if shut else label
 			t = ("↑ " if top else "↓ ") + t
-			Look.wtext(self, f, 14, t, Vector2(ex.x + ex.w / 2, ex.y + ex.h + 78 if top else ex.y - 8), Color("#9a948c") if shut else Color("#e8e2ff"))
+			Look.wtext(L, f, 14, t, Vector2(ex.x + ex.w / 2, ex.y + ex.h + 78 if top else ex.y - 8), Color("#9a948c") if shut else Color("#e8e2ff"))
 			continue
 		var w := f.get_string_size(label + " →", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
-		if ex.x < 50: Look.wtext(self, f, 14, "← " + label, Vector2(ex.x + ex.w + 8 + w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
-		else: Look.wtext(self, f, 14, label + " →", Vector2(ex.x - 8 - w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
+		if ex.x < 50: Look.wtext(L, f, 14, "← " + label, Vector2(ex.x + ex.w + 8 + w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
+		else: Look.wtext(L, f, 14, label + " →", Vector2(ex.x - 8 - w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
 	# the bell: rings spreading from the Hall of the Seven
 	if _rang >= 0 and Run.time - _rang < 4:
 		var b := Vector2(KarmaData.BELL[0], KarmaData.BELL[1])
 		for i in 3:
 			var k := fmod(Run.time - _rang + i * .5, 1.5) / 1.5
-			draw_arc(b, 40 + k * 260, 0, TAU, 48, Color(1, .75, .4, (1 - k) * .7), 4, true)
+			L.draw_arc(b, 40 + k * 260, 0, TAU, 48, Color(1, .75, .4, (1 - k) * .7), 4, true)
 	for b in _bundles:
-		draw_circle(b.at + Vector2(2, 3), 11, Color(0, 0, 0, .35))
-		draw_circle(b.at, 11, Color("#8a6a44"))
-		draw_arc(b.at, 11, 0, TAU, 20, Color("#3a2a1a"), 2, true)
-		draw_line(b.at + Vector2(-4, -10), b.at + Vector2(4, -14), Color("#3a2a1a"), 2)
-		Look.wtext(self, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
+		L.draw_circle(b.at + Vector2(2, 3), 11, Color(0, 0, 0, .35))
+		L.draw_circle(b.at, 11, Color("#8a6a44"))
+		L.draw_arc(b.at, 11, 0, TAU, 20, Color("#3a2a1a"), 2, true)
+		L.draw_line(b.at + Vector2(-4, -10), b.at + Vector2(4, -14), Color("#3a2a1a"), 2)
+		Look.wtext(L, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
 	for n in zone.def.get("npcs", []):
 		if gone(n.id): continue
 		var me: Dictionary = Run.people[n.id]
 		var at: Vector2 = me.at
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()
-			TroubleLayer.bubble_on(self, at + Vector2(0, -50), me.say, minf(1, me.say_t * 3) * me.a)
+			TroubleLayer.bubble_on(L, at + Vector2(0, -50), me.say, minf(1, me.say_t * 3) * me.a)
 		if not _people.has(n.id):
-			draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
-			draw_circle(at, 14, Color(n.c))
-		Look.wtext(self, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
-		Look.wtext(self, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
+			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
+			L.draw_circle(at, 14, Color(n.c))
+		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
+		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:
-			Look.wtext(self, f, 13, tr("Press {key} to talk").format({"key": Controls.prompt("interact")}), at + Vector2(0, 52), Color("#ffd76a"))
+			Look.wtext(L, f, 13, tr("Press {key} to talk").format({"key": Controls.prompt("interact")}), at + Vector2(0, 52), Color("#ffd76a"))
 		# A reward waiting with this person: a gold "!" bobbing over their name.
 		if not Quests.ready(n.id).is_empty():
 			var by := at + Vector2(0, -60 + sin(Run.time * 4) * 3)
-			draw_circle(by, 11, Color("#1b1638"))
-			draw_arc(by, 11, 0, TAU, 24, Color("#ffd76a"), 2, true)
-			Ink.draw(self, Look.TITLE, 15, "!", by, Color("#ffd76a"))
+			L.draw_circle(by, 11, Color("#1b1638"))
+			L.draw_arc(by, 11, 0, TAU, 24, Color("#ffd76a"), 2, true)
+			Ink.draw(L, Look.TITLE, 15, "!", by, Color("#ffd76a"))

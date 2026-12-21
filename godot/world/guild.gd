@@ -190,6 +190,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	if zone_id == WorldData.QUESTS.filter(func(q): return q.id == "c_page")[0].goal.zone and contract_on("c_page"):
 		var p := GuildPage.new()
 		p.name = "Page"
+		p.visibility_layer = GameWorld.LABELS
 		p.position = Vector2(GuildData.PAGE_AT[0], GuildData.PAGE_AT[1])
 		world.zone.add_child(p)
 

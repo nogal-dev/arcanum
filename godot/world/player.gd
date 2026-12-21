@@ -47,7 +47,14 @@ var _t := 0.0
 var _trail: Array[Vector2] = []
 
 
+var _labels: Node2D
+
+
 func _ready() -> void:
+	_labels = Node2D.new()
+	_labels.visibility_layer = GameWorld.LABELS
+	_labels.draw.connect(_draw_labels)
+	add_child(_labels)
 	team = "player"
 	r = 12
 	sp = WALK
@@ -263,14 +270,17 @@ func _draw() -> void:
 	var n := _trail.size()
 	for i in n:
 		draw_circle(_trail[i] - position, r * (.5 + float(i) / n * .5), Color(robe, float(i + 1) / n * .25))
+	_labels.queue_redraw()
+## Your statuses, on their own node so the book's pictures leave them out (GameWorld.LABELS).
+func _draw_labels() -> void:
 	if Run.quiet: return
 	# your statuses, as dots under you; soak layers above
 	var si := 0
 	if st.water > 0 and soak > 0:
-		for k in soak: draw_circle(Vector2(-8 + k * 8, -22), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
+		for k in soak: _labels.draw_circle(Vector2(-8 + k * 8, -22), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
 	for k in st:
 		if st[k] > 0:
-			draw_circle(Vector2(-10 + si * 8, 20), 3, Color(MagicData.ELEMENTS[k].c))
+			_labels.draw_circle(Vector2(-10 + si * 8, 20), 3, Color(MagicData.ELEMENTS[k].c))
 			si += 1
 
 

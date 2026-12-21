@@ -130,7 +130,10 @@ func _draw() -> void:
 				var d := PackedVector2Array([Vector2(x + SZ - 9, y0 + 2), Vector2(x + SZ - 2, y0 + 9), Vector2(x + SZ - 9, y0 + 16), Vector2(x + SZ - 16, y0 + 9)])
 				draw_colored_polygon(d, Color(MagicData.ELEMENTS[inf.inf].c, dim))
 				draw_polyline(d + PackedVector2Array([d[0]]), Color("#0d0b1c"), 2, true)
-			if held: draw_string(Look.BODY_BOLD, Vector2(x + SZ - 5 - 40, y0 + SZ - 5), tr("HOLD"), HORIZONTAL_ALIGNMENT_RIGHT, 40, 9, Color(1, 1, 1, .67 * dim))
+			if held:
+				# right-aligned by its own width, never clipped ("MANTENER" was cut to "MANTENE")
+				var hw := Look.BODY_BOLD.get_string_size(tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9).x
+				draw_string(Look.BODY_BOLD, Vector2(x + SZ - 5 - hw, y0 + SZ - 5), tr("HOLD"), HORIZONTAL_ALIGNMENT_LEFT, -1, 9, Color(1, 1, 1, .67 * dim))
 			if box.has_point(mp) and Controls.device == Controls.Device.KEYBOARD:
 				var mana: int = MagicData.FORM_BASE[s.form].mana
 				tip = Magic.spell_name(s.el, s.form)
@@ -306,6 +309,8 @@ func _draw() -> void:
 			draw_polyline_colors(pts, PackedColorArray([Color(Look.BRASS, a), Color(Look.BRASS, 0)]), 1.5, true)
 		Ink.draw(self, Look.BODY_ITALIC, 15, Run.banner.sub, Vector2(0, 200), Color("#c9c2ec", a), 4, Color(Look.OUTLINE, Look.OUTLINE.a * a))
 	draw_set_transform(Vector2.ZERO)
+	_call()
+	_beacon()
 	_conjure_book()
 
 	# --- death ---
@@ -400,6 +405,86 @@ func _conjure_book_draw() -> void:
 	var keys := "%s %s · %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"),
 		Controls.prompt("conjure_verb"), Controls.prompt("conjure")] if offer.is_empty() else "%s %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"), Controls.prompt("conjure")]
 	Ink.draw(ci, Look.BODY_BOLD, 11, keys, top + Vector2(W / 2, H + 16), Color("#cfc9ef"), 3)
+
+
+## Where a point in the world is on screen, and the same point pulled onto the screen's edge (inset) if it is off it,
+## along the line from the screen's centre: [on screen?, screen point].
+func _screen_or_edge(at: Vector2, inset: float) -> Array:
+	var p: Vector2 = get_viewport().get_canvas_transform() * at
+	var r := Rect2(Vector2.ZERO, size).grow(-inset)
+	if r.has_point(p): return [true, p]
+	var c := size / 2
+	var d := p - c
+	var k := 1e9
+	if d.x != 0: k = minf(k, (r.size.x / 2) / absf(d.x))
+	if d.y != 0: k = minf(k, (r.size.y / 2) / absf(d.y))
+	return [false, c + d * k]
+
+
+## A call (Run.calls): it flies in from the side of whoever speaks, stays near the top to be read, then goes back
+## to them, shrinking, so the last thing you see is the way to them. A small point on its frame shows where they are.
+func _call() -> void:
+	if Run.calls.is_empty() or Run.banner.t >= .5: return
+	var k: Dictionary = Run.calls[0]
+	var src: Vector2 = _screen_or_edge(k.at, 40)[1]
+	var rest := Vector2(size.x / 2, VH * .25)
+	var t: float = k.t
+	var u := 1.0  # 0 at the speaker, 1 at rest
+	if t < Run.CALL_IN: u = 1 - pow(1 - t / Run.CALL_IN, 3)
+	elif t > Run.CALL_IN + k.hold: u = 1 - pow((t - Run.CALL_IN - k.hold) / Run.CALL_OUT, 2)
+	u = clampf(u, 0, 1)
+	var at := src.lerp(rest, u)
+	var s := sc * lerpf(.25, 1.0, u)
+	var a := clampf(u * 1.6, 0, 1)
+	var c: Color = k.c
+	var lines := _wrap(k.text, 340, 16)
+	var w := 40.0
+	for l in lines: w = maxf(w, Look.BODY_BOLD.get_string_size(l, HORIZONTAL_ALIGNMENT_LEFT, -1, 16).x)
+	w = maxf(w, Look.TITLE.get_string_size(k.who, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x) + 36
+	var h := 38.0 + lines.size() * 20
+	var box := Rect2(-w / 2, -h / 2, w, h)
+	draw_set_transform(at, 0, Vector2.ONE * s)
+	# the point toward the speaker, on the frame's edge
+	var dir := (src - at).normalized() if src.distance_to(at) > 4 else (src - rest).normalized()
+	if dir != Vector2.ZERO:
+		var kx := (w / 2) / maxf(.001, absf(dir.x))
+		var ky := (h / 2) / maxf(.001, absf(dir.y))
+		var edge := dir * minf(kx, ky)
+		_knock(edge, dir, 1.0, Color(c, a))
+	var glass := Color(Look.GLASS, Look.GLASS.a * a)
+	Look.rrect(self, box, 8, glass)
+	Look.rrect_line(self, box, 8, Color(Look.RIM, Look.RIM.a * a), 1.5)
+	Look.rrect_line(self, box.grow(-3.5), 5, Color(c, .45 * a), 1)
+	Ink.draw(self, Look.TITLE, 13, k.who, Vector2(0, box.position.y + 16), Color(c, a))
+	for i in lines.size():
+		Ink.draw(self, Look.BODY_BOLD, 16, lines[i], Vector2(0, box.position.y + 38 + i * 20), Color(Color("#f4efe6"), a))
+	draw_set_transform(Vector2.ZERO)
+
+
+## While a trouble is under way and off screen, a small arrow at the screen's edge points to it (owner, 21 December).
+## It waits while a call is showing, since the call points the way itself.
+func _beacon() -> void:
+	var t: Dictionary = Run.trouble
+	if t.is_empty() or t.after >= 0 or not Run.calls.is_empty(): return
+	var se := _screen_or_edge(Vector2(t.def.x, t.def.y), 26)
+	if se[0]: return
+	var p: Vector2 = se[1]
+	var dir: Vector2 = (p - size / 2).normalized()
+	draw_circle(p - dir * 4 * sc, 15 * sc, Color(Look.GLASS, .6))
+	_knock(p - dir * 10 * sc, dir, sc, Color("#ff9a4a"))
+
+
+## A pointer that knocks toward where it points (owner, 21 December): out quickly, back slowly, again and again,
+## filled with its colour and outlined dark so it reads on any ground.
+func _knock(base: Vector2, dir: Vector2, s: float, c: Color) -> void:
+	var beat := fposmod(Run.time * 1.7, 1.0)
+	var push := (1 - pow(beat, .35)) * 7  # a knock, then easing back
+	var b := base + dir * push * s
+	var side := dir.orthogonal() * 11 * s
+	var pts := PackedVector2Array([b + dir * 17 * s, b + side - dir * 2 * s, b - dir * 2 * s * -1.5, b - side - dir * 2 * s])
+	draw_colored_polygon(pts, c)
+	pts.append(pts[0])
+	draw_polyline(pts, Color(Look.OUTLINE, c.a * Look.OUTLINE.a), 2.0 * s, true)
 
 
 func _vignette(p: Vector2, r0: float, r1: float) -> void:

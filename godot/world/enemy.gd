@@ -62,7 +62,15 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	return e
 
 
+var _labels: Node2D
+
+
 func _ready() -> void:
+	_labels = Node2D.new()
+	_labels.visibility_layer = GameWorld.LABELS
+	_labels.z_index = 1
+	_labels.draw.connect(_draw_labels)
+	add_child(_labels)
 	motion_mode = MOTION_MODE_FLOATING
 	collision_layer = 0
 	collision_mask = Zone.L_WALK
@@ -121,6 +129,7 @@ func say(s: String) -> void:
 
 
 func _draw() -> void:
+	if _labels: _labels.queue_redraw()
 	if def.has("person"): return _draw_person()
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
@@ -129,21 +138,6 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, r, Color("#bfe9ff") if frozen > 0 else (Color("#9a94b8") if stun > 0 else Color(def.c)))
 	draw_arc(Vector2.ZERO, r, 0, TAU, 32, ec, 2.0 if tier == "normal" else 4.0, true)
 	Icons.draw(self, a.form, Vector2.ZERO, r * 1.25, Color(1, 1, 1, .8))
-	if Run.quiet: return
-	var si := 0
-	for k in st:
-		if st[k] > 0:
-			draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
-			si += 1
-	if st.fire > 0:
-		for k in burn_stacks: draw_circle(Vector2(-r + 3 + k * 6, -r - 15), 2.4, Color(MagicData.ELEMENTS.fire.c))
-	if st.water > 0 and soak > 0:
-		for k in soak: draw_circle(Vector2(r - 4 - k * 8, -r - 15), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
-	draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
-	draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
-	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)
-
-
 ## A person, from above (Cartographer sprites, facing up): turned toward you when fighting, toward where they go
 ## otherwise. Faint while hiding or slipping away; tied up with a rope ring.
 func _draw_person() -> void:
@@ -161,21 +155,50 @@ func _draw_person() -> void:
 	if yielded == "tied":
 		draw_arc(Vector2.ZERO, r + 2, 0, TAU, 24, Color("#a07a48"), 3, true)
 		draw_arc(Vector2.ZERO, r - 3, 0, TAU, 24, Color("#a07a48"), 2, true)
-	if Run.quiet or a < .5: return
+
+
+## Bars, statuses, names and words, on their own node so the book's pictures leave them out (GameWorld.LABELS).
+func _draw_labels() -> void:
+	if Run.quiet: return
+	if def.has("person"): _person_labels(_labels)
+	else: _creature_labels(_labels)
+
+
+func _creature_labels(L: Node2D) -> void:
+	var si := 0
+	for k in st:
+		if st[k] > 0:
+			L.draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
+			si += 1
+	if st.fire > 0:
+		for k in burn_stacks: L.draw_circle(Vector2(-r + 3 + k * 6, -r - 15), 2.4, Color(MagicData.ELEMENTS.fire.c))
+	if st.water > 0 and soak > 0:
+		for k in soak: L.draw_circle(Vector2(r - 4 - k * 8, -r - 15), 3, Color("#9fd0ff") if soak >= 3 else Color(MagicData.ELEMENTS.water.c))
+	L.draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
+	L.draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
+	if tier != "normal": Look.wtext(L, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)
+
+
+func _person_labels(L: Node2D) -> void:
+	var a := fade
+	if def.get("hidden", false) and hidden_t >= 0: a = .14
+	if a < .5: return
 	if say_t > 0:
 		say_t -= get_process_delta_time()
-		TroubleLayer.bubble_on(self, Vector2(0, -r - 34), say_text, minf(1, say_t * 3) * a)
+		TroubleLayer.bubble_on(L, Vector2(0, -r - 34), say_text, minf(1, say_t * 3) * a)
 	if yielded == "asking":
-		Look.wtext(self, Look.BODY_BOLD, 13, tr("Yields"), Vector2(0, r + 16), Color("#e8d8c0"))
+		Look.wtext(L, Look.BODY_BOLD, 13, tr("Yields"), Vector2(0, r + 16), Color("#e8d8c0"))
 		if Run.talk_to == "foe" and Bandits.asking_near(Run.P.position) == self:
-			Look.wtext(self, Look.BODY, 13, tr("Press {key} to decide").format({"key": Controls.prompt("interact")}), Vector2(0, r + 32), Color("#ffd76a"))
+			Look.wtext(L, Look.BODY, 13, tr("Press {key} to decide").format({"key": Controls.prompt("interact")}), Vector2(0, r + 32), Color("#ffd76a"))
 		return
 	if yielded != "": return
 	var si := 0
 	for k in st:
 		if st[k] > 0:
-			draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
+			L.draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
 			si += 1
-	draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
-	draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
-	if tier != "normal": Look.wtext(self, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)
+	L.draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
+	L.draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
+	if tier != "normal": Look.wtext(L, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)
+
+

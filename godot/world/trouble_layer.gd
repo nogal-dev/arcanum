@@ -30,6 +30,7 @@ func _ready() -> void:
 	add_child(fx)
 	over = Node2D.new()
 	over.z_index = 5
+	over.visibility_layer = GameWorld.LABELS  # left out of the book's pictures
 	over.draw.connect(_over)
 	add_child(over)
 

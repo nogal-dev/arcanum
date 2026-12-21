@@ -126,6 +126,17 @@ var fixed_random := -1.0
 ## Notifications sit above the experience bar, two at most: a third pushes the oldest out.
 const MAX_TOASTS := 2
 var toasts: Array[Dictionary] = []
+## Calls (v0.74.1): a voice from somewhere in the zone, shown at the top of the screen, coming from the direction of
+## who speaks and going back there, so you know where it came from. One at a time; the rest wait their turn.
+var calls: Array = []
+const CALL_IN := .45
+const CALL_OUT := .55
+
+
+## Someone calls out to you from `at` (a point in the world).
+func call_out(who: String, text: String, at: Vector2, c := Color("#ff9a4a")) -> void:
+	calls.append({"who": who, "text": text, "at": at, "c": c, "t": 0.0,
+		"hold": 3.5 + text.split(" ").size() * .25})
 
 
 func _init() -> void:
@@ -137,6 +148,7 @@ func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
 	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
 	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,
@@ -249,5 +261,10 @@ func _process(dt: float) -> void:
 	for f in flights: f.age += dt
 	while not flights.is_empty() and flights[0].age >= FLIGHT: flights.pop_front()
 	banner.t = maxf(0.0, banner.t - dt)
+	# a call waits for the zone's name to go, and stands still while the book or a menu is open
+	if not calls.is_empty() and mode == "play" and banner.t < .5:
+		var k: Dictionary = calls[0]
+		k.t += dt
+		if k.t > CALL_IN + k.hold + CALL_OUT: calls.pop_front()
 	fade = maxf(0.0, fade - dt * 2.5)
 	shake = maxf(0.0, shake - dt)

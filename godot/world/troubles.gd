@@ -149,7 +149,9 @@ static func _begin(d: Dictionary) -> void:
 	Run.P.get_parent().add_creature(e)
 	Run.trouble = {"def": d, "v": float(k.start), "down": 0.0, "ent": e, "did": {}, "forms": {}, "touched": [], "found": [], "recent": 0.0,
 		"last_el": "", "bad": 0, "marks": {}, "wind": "e", "state": "", "overdone": "", "via": {}, "cdid": {}, "blessed": false, "knowing": {}, "dark_xp": {}, "say_t": 0.0, "mood": "", "after": -1.0, "age": 0.0, "snap": "", "peak": 0.0, "full_t": 0.0, "fx": []}
-	Run.toast("%s: %s" % [who_name(d), T(d.cry)], Color("#ff9a4a"))
+	# the cry comes from where the person is, not from the notifications (owner, 21 December)
+	var who := who_of(d)
+	Run.call_out(who_name(d), T(d.cry), Vector2(who.x, who.y) if who else Vector2(d.x, d.y))
 	Run.bubble = {"who": d.who, "text": T(d.cry), "t": 4.0}
 
 

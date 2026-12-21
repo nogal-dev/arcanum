@@ -113,6 +113,38 @@ def sprite(job: tuple) -> list:
     return spans
 
 
+# The owner's recordings (a pencil on a paper book), made ready by tools/sound/recorded.py into test/libro/, grouped by
+# how they sound (brightness and length measured): variants of one sound must sound alike.
+RECORDED = [
+    ("Golpes claros y cortos: para pulsar los botones del grimorio", "tap", ["02", "05", "07", "10", "11"]),
+    ("Golpes más sordos: para volver atrás o cambiar de pestaña", "tap", ["01", "03", "06", "08", "13"]),
+    ("Golpe grave: quizá para cerrar el libro", "tap", ["04"]),
+    ("Páginas rápidas (0,45 a 0,7 s): para pasar de pestaña", "page", ["02", "03", "05", "07", "08", "10"]),
+    ("Páginas lentas (0,8 a 1 s): para cambiar de sección o abrir el libro", "page", ["01", "04", "06", "09", "11"]),
+]
+
+
+def recorded_section() -> dict:
+    src = os.path.join("test", "libro")
+    if not os.path.isdir(src): return {}
+    s = {"id": "grabaciones", "nombre": "Tus grabaciones", "nota": (
+        "Tus golpes de lápiz en el libro y tus páginas, recortados, sin el zumbido grave y nivelados (los golpes al "
+        "mismo pico, las páginas al mismo volumen medio, que en un roce es lo que se oye). Las páginas 01 y 06 se "
+        "cortaban al final: llevan un desvanecido. Los he agrupado por cómo suenan, medido: cada grupo sería las variantes de un sonido, "
+        "así que deberían parecerse. Marca cada uno, y dime si los grupos o sus usos te encajan."), "grupos": []}
+    for title, kind, ns in RECORDED:
+        gg = {"titulo": title, "usos": []}
+        for n in ns:
+            f = os.path.join(src, f"{kind}_{n}.ogg")
+            if not os.path.exists(f): continue
+            mp3(f, os.path.join(OUT, "audio", f"rec_{kind}_{n}.mp3"))
+            gg["usos"].append({"id": f"rec-{n}" if kind == "tap" else f"rec-{kind}-{n}",
+                               "nombre": f"{'Golpe' if kind == 'tap' else 'Página'} {n}", "nota": "",
+                               "medios": [{"nombre": "Escuchar", "url": f"audio/rec_{kind}_{n}.mp3"}]})
+        s["grupos"].append(gg)
+    return s
+
+
 def library_section() -> tuple:
     """The "Sonidos nuevos" tab from the downloaded packs (tools/review/library.py): one sprite per group."""
     found = library.families()
@@ -268,6 +300,8 @@ def main() -> None:
     os.makedirs(os.path.join(OUT, "audio"))
     shutil.copy(os.path.join("tools", "review", "index.html"), os.path.join(OUT, "index.html"))
     cat = {"secciones": []}
+    rec = recorded_section()
+    if rec: cat["secciones"].append(rec)
     n = 0
     for sec in SECTIONS:
         s = {"id": sec["id"], "nombre": sec["nombre"], "nota": sec.get("nota", ""), "grupos": []}
