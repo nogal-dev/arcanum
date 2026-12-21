@@ -3,7 +3,7 @@ extends RefCounted
 ## pointer), the slots on a spell, and what each of the seven runes does when cast.
 ## Run one part alone: node tools/godot/test.mjs runes <part>
 
-const PARTS := ["chest", "learn", "slots", "inversion", "seeking", "distance", "resonance", "trail", "step", "gemini", "book"]
+const PARTS := ["chest", "learn", "errand", "trial", "slots", "inversion", "seeking", "distance", "resonance", "trail", "step", "gemini", "book"]
 const ALL := {"can": true, "have": ["inversion", "seeking", "distance", "resonance", "trail", "step", "gemini"], "unread": [], "on": {}, "chests": []}
 var t
 var main
@@ -71,17 +71,19 @@ func _learn() -> void:
 	t.check(m.get("text", "") == tr(RuneData.MAREN), "Old Maren sends you to the tower")
 	m.options[0].fn.call()
 	t.check(Runes.talk("maren", {"name": "", "role": "", "c": "#fff"}, none, none).is_empty(), "once")
-	# the tower's doorkeeper sends for Brannoc, who teaches anyone not dark
-	Save.d.karma = 0.0
+	# the tower's doorkeeper sends for Brannoc, who teaches the Order's own at once
+	Save.d.karma = 30.0
+	Save.d.guild = {"id": "sun", "contracts": []}
 	var porter := {"name": "Doorkeeper", "role": "", "c": "#fff"}
 	var p := Runes.talk("porter", porter, none, none)
 	t.check(p.get("options", []).size() == 1, "the doorkeeper hears you out")
 	p.options[0].fn.call()
 	var b := Runes.talk("porter", porter, none, none)
-	t.check(String(b.get("text", "")).contains("Brannoc") or b.get("name", "") == tr("Artificer Brannoc"), "Brannoc comes down to the hall")
+	t.check(b.get("text", "") == tr(RuneData.BRANNOC_TEACH), "Brannoc comes down to the hall and teaches one of the Order")
 	b.options[0].fn.call()
 	Run.brannoc_down = false
 	t.check(Runes.can() and Runes.have() == ["seeking"], "you can inscribe runes, and the one you carried is readable")
+	Save.d.guild = {}
 	# dark mages learn from Ilsabet, in the Circle
 	Save.d.runes = {"can": false, "have": [], "unread": ["step"], "on": {}, "chests": []}
 	Save.d.karma = -40.0
@@ -90,6 +92,66 @@ func _learn() -> void:
 	Save.d.guild = {"id": "ash", "contracts": []}
 	var il := Runes.talk("blood_sorcerer", porter, none, none)
 	t.check(not il.is_empty(), "Ilsabet teaches the Circle's own")
+
+
+## Not in the Order: Brannoc sends you for his chisels first.
+func _errand() -> void:
+	await t.from_save("mid", "hub", Vector2.ZERO, {"karma": 5.0, "runes": {"can": false, "have": [], "unread": ["seeking"], "on": {}, "chests": ["lookout"]}})
+	var none := func(): pass
+	var porter := {"name": "Doorkeeper", "role": "", "c": "#fff"}
+	Runes.talk("porter", porter, none, none).options[0].fn.call()
+	var b := Runes.talk("porter", porter, none, none)
+	t.check(b.get("text", "") == tr(RuneData.BRANNOC_ERRAND), "outside the Order, Brannoc asks for his chisels first")
+	b.options[0].fn.call()
+	Run.brannoc_down = false
+	t.check(Runes._d().errand == "asked" and not Runes.can(), "the errand is open, and you still can't read runes")
+	t.check(Runes.talk("porter", porter, none, none).get("text", "") == tr(RuneData.ERRAND_WAIT), "the doorkeeper reminds you")
+	var at: Vector2 = RuneTrial.chisels_at()
+	await t.from_save("mid", "quarry", at + Vector2(0, 30), {"karma": 5.0, "runes": Save.d.runes.duplicate(true)})
+	for e in Run.E: e.hp = 0
+	await t.step(3)
+	t.check(Run.talk_to == "chisels", "the chisels lie by the quarry camp")
+	await t.shot("v070-chisels.png")
+	RuneTrial.take_chisels()
+	t.check(Runes._d().errand == "found", "you take them")
+
+
+## The three seals: strike them in the order they light.
+func _trial() -> void:
+	await t.from_save("mid", "tower0", Vector2(480, 600), {"karma": 5.0, "runes": {"can": false, "have": [], "unread": ["seeking"], "on": {}, "chests": [], "errand": "found"}})
+	var none := func(): pass
+	var porter := {"name": "Doorkeeper", "role": "", "c": "#fff"}
+	t.check(not Guild.standing("sun"), "at karma 5 the Order would not take you")
+	Runes.talk("porter", porter, none, none).options[0].fn.call()
+	var b := Runes.talk("porter", porter, none, none)
+	t.check(b.get("text", "") == tr(RuneData.BRANNOC_TRIAL), "with the chisels back, Brannoc sets his trial")
+	b.options[0].fn.call()
+	Run.brannoc_down = false
+	await t.step(30)
+	await t.shot("v070-seals.png")
+	var seals: Array = RuneTrial.state.seals
+	var order: Array = RuneTrial.state.order
+	# a wrong seal first ends it
+	await t.step(int(RuneData.SEAL_SHOW * 3.6 * 60))
+	t.check(RuneTrial.state.phase == "go", "after showing the order, it is your turn")
+	Combat.hit_enemy(seals[order[1]], 10, "fire", Rules.mods_for("fire", "ball"), {})
+	t.check(RuneTrial.state.is_empty() and not Runes.can(), "a seal out of order ends the trial")
+	# again, with spells this time
+	RuneTrial.start()
+	seals = RuneTrial.state.seals
+	order = RuneTrial.state.order
+	await t.step(int(RuneData.SEAL_SHOW * 3.6 * 60))
+	var P2: Player = main.world.player
+	Save.d.slots[0] = {"el": "fire", "form": "ball", "inf": null, "carry": []}
+	for i in order:
+		Run.cds[0] = 0
+		P2.mana = P2.max_mana
+		Spells.cast_slot(0, seals[i].x, seals[i].y)
+		await t.step(40)
+	t.check(Runes.can() and Runes.proven(), "struck in order with fire balls: you can inscribe runes, and you are proven")
+	t.check(not Guild.standing("sun"), "karma 5 is still too low, even proven")
+	Save.d.karma = 12.0
+	t.check(Guild.standing("sun"), "proven, the Order takes you at karma 12 (it asks 10 instead of 20)")
 
 
 func _slots() -> void:
@@ -186,9 +248,20 @@ func _step() -> void:
 	await t.step(60)
 	t.check(P.position.distance_to(from) > 180, "Step: you go where the ball landed (%d units)" % P.position.distance_to(from))
 	var at := P.position
+	Spells.step_cd = 0
 	_cast(at + Vector2(0, 250))
 	await t.step(60)
+	t.check(P.position.distance_to(at) < 5, "a ball that hits nothing does not take you")
+	var e2 := _foe(at + Vector2(-250, 0))
+	Spells.step_cd = 1
+	_cast(e2.position)
+	await t.step(60)
 	t.check(P.position.distance_to(at) < 5, "not again within 3 seconds")
+	Spells.step_cd = 0
+	_slot("earth", "trap", ["step"])
+	_cast(e2.position)
+	await t.step(120)
+	t.check(P.position.distance_to(e2.position) < 80, "a trap takes you when it bursts on someone")
 
 
 func _gemini() -> void:

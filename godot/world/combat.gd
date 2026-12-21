@@ -272,6 +272,9 @@ static func armour_open(e: Enemy) -> bool: return e.st.earth > 0 or e.stun > 0 o
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
 	if e.hp <= 0: return
 	# not a creature: a trouble in the world, which reacts to the element instead
+	if e.trouble.begins_with("seal"):
+		RuneTrial.hit(e)
+		return
 	if e.trouble != "":
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return

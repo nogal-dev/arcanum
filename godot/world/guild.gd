@@ -46,7 +46,7 @@ static func lean(id := "") -> float: return Karma.value() * D(id).SIGN
 
 
 ## Is your karma still the guild's? Otherwise it keeps your cloak and shuts its stairs (v0.66.1).
-static func standing(id := "") -> bool: return lean(id) >= D(id).JOIN_AT * D(id).SIGN
+static func standing(id := "") -> bool: return lean(id) >= D(id).JOIN_AT * D(id).SIGN - (RuneData.PROVEN_KARMA if D(id) == GuildData and Runes.proven() else 0.0)
 
 
 ## Your guild's cloak on your mage, as a sprite name's ending ("-order1", "-ash2"...), or "" when you are in no guild,

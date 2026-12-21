@@ -82,6 +82,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Chests.lay(zone)
+	RuneTrial.lay(zone)
 	player.position = at
 	player.kx = 0
 	player.ky = 0
@@ -177,6 +178,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "":
 		var ch := Chests.near(zone, player.position)
 		if ch != "": Run.talk_to = "chest:" + ch
+	if Run.talk_to == "" and RuneTrial.chisels_near(zone, player.position): Run.talk_to = "chisels"
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

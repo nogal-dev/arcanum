@@ -1,8 +1,8 @@
 class_name Chests
 extends Node2D
-## Rune chests (v0.69): one rune in each, placed by RuneData.CHESTS until the dungeons get their own secrets. Drawn in
-## code until the Cartographer's rune chest arrives (asked in para-cartografo-cofre-runa.md). You open one with the
-## talk key when you stand by it; it stays open.
+## Rune chests (v0.69): one rune in each, placed by RuneData.CHESTS until the dungeons get their own secrets. The
+## Cartographer's 'runeChest' (v963, `node tools/carto/runes.cjs <carto>`): a stone reliquary, closed or open and empty.
+## You open one with the talk key when you stand by it; it stays open.
 
 const NEAR := 56.0
 
@@ -25,10 +25,16 @@ static func lay(zone: Zone) -> void:
 		b.collision_mask = 0
 		var cs := CollisionShape2D.new()
 		var r := RectangleShape2D.new()
-		r.size = Vector2(34, 22)
+		r.size = Vector2(.8, .6) * TroubleArt.TILE
 		cs.shape = r
 		b.add_child(cs)
 		n.add_child(b)
+		# the piece is one square with half a square of margin around it
+		var s := Sprite2D.new()
+		s.name = "Pic"
+		s.centered = true
+		s.scale = Vector2.ONE * TroubleArt.SCALE
+		n.add_child(s)
 		zone.add_child(n)
 
 
@@ -54,25 +60,13 @@ static func open(chest_id: String) -> void:
 	Save.save()
 
 
-func _process(_dt: float) -> void: queue_redraw()
+func _process(_dt: float) -> void:
+	var pic: Sprite2D = get_node("Pic")
+	var want := "res://assets/runes/chest-%s.png" % ("open" if opened(id) else "closed")
+	if pic.texture == null or pic.texture.resource_path != want: pic.texture = load(want)
+	queue_redraw()
 
 
 func _draw() -> void:
-	var open := opened(id)
-	var wood := Color("#6b4a2c")
-	var band := Color("#c9a24a")
-	draw_rect(Rect2(-17, -9, 34, 20), Color(0, 0, 0, .35))  # shadow
-	draw_rect(Rect2(-17, -12, 34, 22), wood)
-	draw_rect(Rect2(-17, -12, 34, 22), band, false, 2)
-	draw_rect(Rect2(-6, -12, 4, 22), band)
-	draw_rect(Rect2(2, -12, 4, 22), band)
-	if open:
-		draw_rect(Rect2(-17, -24, 34, 10), wood.darkened(.2))
-		draw_rect(Rect2(-14, -10, 28, 8), Color("#1a1410"))
-	else:
-		# a dim rune on the lid, glowing a little
-		var g := .5 + .3 * sin(Run.time * 2.5)
-		draw_arc(Vector2(0, -2), 6, 0, TAU, 16, Color("#b9a8ff", g), 1.6, true)
-		draw_line(Vector2(0, -8), Vector2(0, 4), Color("#b9a8ff", g), 1.6, true)
 	if Run.talk_to == "chest:" + id:
-		Look.wtext(self, Look.BODY, 13, tr(RuneData.OPEN).format({"key": Controls.prompt("interact")}), Vector2(0, 34), Color("#ffd76a"))
+		Look.wtext(self, Look.BODY, 13, tr(RuneData.OPEN).format({"key": Controls.prompt("interact")}), Vector2(0, -30), Color("#ffd76a"))

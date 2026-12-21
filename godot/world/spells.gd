@@ -205,6 +205,12 @@ static func trail(el: String, mods, x: float, y: float) -> void:
 
 
 ## Step: you go where the spell landed, if you can stand there (once every RuneData.STEP_CD seconds).
+## Step (v0.69, v0.70 only on a target): beside what the spell hit, on your side of it. Walls and spent spells don't count.
+static func step_by(mods, t) -> void:
+	if t == null or not is_instance_valid(t): return
+	step_to(mods, t.position + (Run.P.position - t.position).limit_length(t.r + Run.P.r + 6))
+
+
 static func step_to(mods, at: Vector2) -> void:
 	if mods == null or not mods.get("runes", []).has("step") or step_cd > 0: return
 	var P := Run.P
@@ -437,7 +443,7 @@ static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw
 				Combat.hit_enemy(n, base * k * sd * .6, el, mods, {"no_proc": true, "form": "lance"})
 				done.append(n)
 		trail(el, mods, x2, y2)
-		step_to(mods, Vector2(x2, y2))
+		if not s.got.is_empty(): step_by(mods, s.got[-1])
 		# lines left on the ground
 		var lz = "flame" if el == "fire" else ("vines" if el == "plant" else ("steamwall" if el == "steam" else null))
 		if lz: Run.ZN.append({"kind": lz, "x": x, "y": y, "x2": x2, "y2": y2, "w": hw + 6, "r": L, "t": 0.0, "life": 3.0 if lz == "vines" else 2.0, "cd": .2, "el": el, "dmg": base * k * sd, "mods": mods, "got": []})
@@ -532,7 +538,7 @@ static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 		var last: Enemy = s.prev
 		if is_instance_valid(last):
 			trail(el, mods, last.x, last.y)
-			step_to(mods, last.position + (Run.P.position - last.position).limit_length(last.r + Run.P.r + 6))
+			step_by(mods, last)
 		s.clear()
 	s.jump = func():
 		if s.j >= jumps: return back.call()
@@ -565,7 +571,6 @@ static func _trap(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 		if e:
 			x = e.x
 			y = e.y
-	step_to(mods, Vector2(x, y))
 	var trap: bool = M("trap", "Lie in wait") or M("trap", "Minefield")
 	# Pair: two traps. Triad: three at 60%. Both: three at full damage.
 	var n := 3 if M("trap", "Triad") else (2 if M("trap", "Pair") else 1)
@@ -1025,6 +1030,9 @@ static func update_spells(dt: float) -> void:
 					Run.line(t.x, t.y, n.x, n.y, C(p.el), 3, .25)
 					Combat.hit_enemy(n, p.dmg * p.chain, p.el, mods, {"no_proc": true})
 			p.hit.append(t)
+			if p.team == "player" and not p.child and not p.get("stepped", false):
+				p.stepped = true
+				step_by(p.mods, t)
 		if p.zone and not p.zoned and not p.child:
 			p.zoned = true
 			spawn_zone(p, p.x, p.y)
@@ -1056,7 +1064,6 @@ static func update_spells(dt: float) -> void:
 		if p.team == "player" and p.life <= 0 and p.form == "ball" and not p.child and not p.get("ended", false):
 			p.ended = true
 			trail(p.el, p.mods, p.x, p.y)
-			step_to(p.mods, Vector2(p.x, p.y) - Vector2(p.vx, p.vy).normalized() * (Run.P.r + 4))
 		if p.team == "player" and p.life <= 0 and p.zone and not p.zoned and not p.child:
 			p.zoned = true
 			spawn_zone(p, p.x, p.y)
@@ -1146,8 +1153,10 @@ static func erupt(r: Dictionary) -> void:
 	Run.ring(r.x, r.y, r.r, C(r.el), .4)
 	var mods: Dictionary = r.mods if r.mods != null else ZERO
 	if r.team == "player":
-		for e in Run.enemies_near(r.x, r.y, r.r): Combat.hit_enemy(e, r.dmg, r.el, mods, {"form": "trap"})
+		var got := Run.enemies_near(r.x, r.y, r.r)
+		for e in got: Combat.hit_enemy(e, r.dmg, r.el, mods, {"form": "trap"})
 		if r.dmg > 0: trail(r.el, r.mods, r.x, r.y)
+		if not got.is_empty(): step_by(r.mods, got[0])
 		if M("trap", "Afterburst") and r.dmg > 0:
 			var rr: Dictionary = r.duplicate()
 			rr.dmg = r.dmg * .5

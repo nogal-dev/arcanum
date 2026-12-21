@@ -70,6 +70,28 @@ const LEARNED := "You can inscribe runes now. Open a spell in the grimoire to in
 ## Old Maren, when you carry a rune you can't read.
 const MAREN := "A rune? That's beyond an old village teacher. Take it to the Sunward Tower: their artificer, Brannoc, reads such things. Even for those who don't wear their colours."
 ## The doorkeeper of the tower, and Brannoc coming down to the hall.
+## Brannoc's errand and trial (v0.70), for those not in the Order: his chisels, taken by the quarry bandits (lying by
+## their camp, CHISELS squares from its middle), then three seals in the tower's hall to strike in the order he lights
+## them. Passing makes you proven: the Order asks PROVEN_KARMA less karma of you, to join and to keep its cloak.
+const CHISELS := {"zone": "quarry", "dx": 1.5, "dy": 1.0}
+const SEALS := [[300, 420], [480, 330], [660, 420]]
+const SEAL_R := 26.0
+const SEAL_SHOW := .9
+const SEAL_TIME := 10.0
+const PROVEN_KARMA := 10.0
+
+const BRANNOC_ERRAND := "(The doorkeeper sends for him, and Brannoc comes down from his workshop, wiping his hands.) A rune, and you want it read. You don't wear our colours, so you'll do something for me first. Bandits on the quarry road took my chisels, the ones I cut runes with. Bring them back. Then show me you can aim: runes are no use in a careless hand."
+const ERRAND_OK := "I'll bring them back"
+const ERRAND_WAIT := "Brannoc is still waiting for his chisels. The quarry bandits, he said."
+const CHISELS_TAKE := "Press {key} to take Brannoc's chisels"
+const CHISELS_FOUND := "Brannoc's chisels. Take them back to the Sunward Tower."
+const BRANNOC_TRIAL := "(Brannoc comes down again and turns the chisels over in his hands.) All there. Good. Now: three seals on the floor. I light them in an order; strike them in the same order before they fade. Any element, any form. Ready?"
+const TRIAL_BEGIN := "Begin the trial"
+const TRIAL_WATCH := "Watch the order."
+const TRIAL_GO := "Now!"
+const TRIAL_FAIL := "The seals go dark. Brannoc: \"Again, when you're ready.\""
+const TRIAL_PASS := "Brannoc: \"A steady hand. Here, like this...\" You can inscribe runes now, and the Order counts you as proven."
+
 const PORTER_ASK_SAID := "Welcome to the Sunward Tower. You look like someone carrying a question."
 const PORTER_ASK := "I found a rune I can't read"
 const BRANNOC_TEACH := "(The doorkeeper sends for him, and Brannoc comes down from his workshop, wiping his hands.) Let me see. Old, but sound. A rune is a shape that magic remembers: cut it into a spell and the spell keeps its shape. Here, like this... There. You can inscribe them now, on any spell in your grimoire. Bring me the next one you find."

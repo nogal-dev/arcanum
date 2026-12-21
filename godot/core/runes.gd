@@ -1,7 +1,8 @@
 class_name Runes
 ## Spell runes (v0.69): what you have, where they are, and the questions the spells ask. Numbers and texts in RuneData.
 ## Save.d.runes = {"can": learned to inscribe, "have": [ids], "unread": [ids found before you could read them],
-## "on": {"fire:ball": [ids]}, "chests": [opened ids]}.
+## "on": {"fire:ball": [ids]}, "chests": [opened ids], "errand": "" / "asked" / "found" (Brannoc's chisels, v0.70),
+## "proven": passed Brannoc's trial}.
 
 static func _d() -> Dictionary:
 	if not Save.d.has("runes") or not Save.d.runes is Dictionary: Save.d.runes = {}
@@ -10,7 +11,12 @@ static func _d() -> Dictionary:
 		if not r.has(k): r[k] = []
 	if not r.has("on"): r.on = {}
 	if not r.has("can"): r.can = false
+	if not r.has("errand"): r.errand = ""
+	if not r.has("proven"): r.proven = false
 	return r
+
+
+static func proven() -> bool: return _d().proven
 
 
 static func can() -> bool: return _d().can
@@ -123,7 +129,21 @@ static func talk(npc_id: String, n: Dictionary, close: Callable, reopen: Callabl
 		"porter":
 			# the Order's doorkeeper sends for Brannoc, who comes down to the hall
 			if not brannoc_teaches() or Guild.member("ash"): return {}
-			if Run.brannoc_down: return teach.call(RuneData.BRANNOC_TEACH, RuneData.BRANNOC_LEARN, _npc("tower2", "artificer"))
+			var brannoc := _npc("tower2", "artificer")
+			# the Order's own are taught at once; anyone else does an errand for him and passes his trial (v0.70)
+			if not Guild.member("sun"):
+				match _d().errand:
+					"asked": return Quests._say(n, T.call(RuneData.ERRAND_WAIT), [{"label": T.call("Farewell"), "fn": close}])
+					"found":
+						if Run.brannoc_down: return Quests._say(brannoc, T.call(RuneData.BRANNOC_TRIAL), [{"label": T.call(RuneData.TRIAL_BEGIN), "fn": func():
+							close.call()
+							RuneTrial.start()}])
+					_:
+						if Run.brannoc_down: return Quests._say(brannoc, T.call(RuneData.BRANNOC_ERRAND), [{"label": T.call(RuneData.ERRAND_OK), "fn": func():
+							_d().errand = "asked"
+							Save.save()
+							close.call()}])
+			if Run.brannoc_down: return teach.call(RuneData.BRANNOC_TEACH, RuneData.BRANNOC_LEARN, brannoc)
 			return Quests._say(n, T.call(RuneData.PORTER_ASK_SAID), [{"label": T.call(RuneData.PORTER_ASK), "fn": func():
 				Run.brannoc_down = true
 				reopen.call()}])

@@ -6,3 +6,6 @@ __pycache__/
 
 # Godot: the import cache is rebuilt from the sources
 godot/.godot/
+
+# Godot exports (v0.69: node play / export to build/Arcanum.exe)
+build/
