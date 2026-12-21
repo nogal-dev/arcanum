@@ -930,7 +930,7 @@ static func _mirror() -> Array:
 			wear.add_child(b)
 		parts += [h3(T(Guild.D().CLOAK)), wear]
 		if not Guild.standing(): parts.append(hint(T(Guild.D().CLOAK_KEPT)))
-	parts += [h3(T("Grimoire in")), sides,
+	parts += [h3(T("Grimoire hand")), sides,
 		hint(T("Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast."))]
 	var left := page(parts)
 	var leathers := HFlowContainer.new()

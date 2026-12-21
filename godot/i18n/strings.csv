@@ -1284,7 +1284,6 @@ Makes it worse,Makes it worse,Lo empeora
 No effect,No effect,Sin efecto
 Left hand,Left hand,Mano izquierda
 Right hand,Right hand,Mano derecha
-Grimoire in,Grimoire in,Grimorio en la
 "Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast.","Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast.","Tu grimorio flota sobre una mano, abierto por la página de tu hechizo; la página se ilumina con su elemento al lanzarlo."
 Karma,Karma,Karma
 You are,You are,Eres
@@ -2316,3 +2315,33 @@ Sound,Sound,Sonido
 "Spells, blows, steps and the book.","Spells, blows, steps and the book.","Hechizos, golpes, pasos y el libro."
 Ambience,Ambience,Ambiente
 "The sound of each place: wind, water, the current.","The sound of each place: wind, water, the current.","El sonido de cada lugar: el viento, el agua, la corriente."
+Move up,Move up,Moverse arriba
+Move down,Move down,Moverse abajo
+Move left,Move left,Moverse a la izquierda
+Move right,Move right,Moverse a la derecha
+Aim up,Aim up,Apuntar arriba
+Aim down,Aim down,Apuntar abajo
+Aim left,Aim left,Apuntar a la izquierda
+Aim right,Aim right,Apuntar a la derecha
+Cast slot 1,Cast slot 1,Lanzar el hechizo 1
+Cast slot 2,Cast slot 2,Lanzar el hechizo 2
+Cast slot 3,Cast slot 3,Lanzar el hechizo 3
+Cast slot 4,Cast slot 4,Lanzar el hechizo 4
+Run,Run,Correr
+"Dash, briefly untouchable","Dash, briefly untouchable","Impulso, invulnerable un instante"
+Talk,Talk,Hablar
+"Pause and the grimoire, or close a menu","Pause and the grimoire, or close a menu","Pausa y grimorio, o cerrar un menú"
+Previous page of the book,Previous page of the book,Pestaña anterior del libro
+Next page of the book,Next page of the book,Pestaña siguiente del libro
+Next section of the book,Next section of the book,Sección siguiente del libro
+Grimoire hand,Grimoire hand,Mano del grimorio
+"Icons by Carl Olsen, Delapouite, Lorc from game-icons.net, licensed CC BY 3.0. Borders, runes, cursor, menu icons and mouse prompts by Kenney (kenney.nl), CC0. Sounds by Kenney (kenney.nl), CC0, and from the Sonniss #GameAudioGDC bundle 2026 (344 Audio, Epic Stock Media, InMotionAudio, Alexander Kopeikin, The Noisery, CB Sounddesign). Fonts: Cinzel and Alegreya Sans, SIL Open Font License.","Icons by Carl Olsen, Delapouite, Lorc from game-icons.net, licensed CC BY 3.0. Borders, runes, cursor, menu icons and mouse prompts by Kenney (kenney.nl), CC0. Sounds by Kenney (kenney.nl), CC0, and from the Sonniss #GameAudioGDC bundle 2026 (344 Audio, Epic Stock Media, InMotionAudio, Alexander Kopeikin, The Noisery, CB Sounddesign). Fonts: Cinzel and Alegreya Sans, SIL Open Font License.","Iconos de Carl Olsen, Delapouite y Lorc, de game-icons.net, con licencia CC BY 3.0. Bordes, runas, cursor, iconos de menú e indicaciones del ratón de Kenney (kenney.nl), CC0. Sonidos de Kenney (kenney.nl), CC0, y del lote #GameAudioGDC 2026 de Sonniss (344 Audio, Epic Stock Media, InMotionAudio, Alexander Kopeikin, The Noisery, CB Sounddesign). Fuentes: Cinzel y Alegreya Sans, SIL Open Font License."
+Space,Space,Espacio
+Escape,Escape,Esc
+Shift,Shift,Mayús
+Enter,Enter,Intro
+Up,Up,Arriba
+Down,Down,Abajo
+Left,Left,Izquierda
+Right,Right,Derecha
+Backspace,Backspace,Retroceso

@@ -9,3 +9,6 @@ godot/.godot/
 
 # Godot exports (v0.69: node play / export to build/Arcanum.exe)
 build/
+
+# keys (tools/soundcheck/.env holds the Gemini key)
+.env

@@ -324,7 +324,7 @@ func _options() -> Control:
 		refresh(), "btn"))
 	v.add_child(row)
 	v.add_child(Kit.gap(8))
-	var credit := Kit.label(IconData.ICON_CREDIT, 11, Look.DIM, null, true)
+	var credit := Kit.label(tr(IconData.ICON_CREDIT), 11, Look.DIM, null, true)
 	v.add_child(credit)
 	return p
 

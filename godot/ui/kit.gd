@@ -252,8 +252,16 @@ static func person(sprite: String, s: float) -> TextureRect:
 
 
 ## A key prompt: small dark box with the key's name.
+static var _kbd_font: FontVariation
+
+
 static func kbd(text: String, size := 11.0) -> Label:
-	var l := label(text, size, Color("#f3e6c4"), Look.BODY_BOLD)
+	# At this size Alegreya's space all but vanishes ("Clicizquierdo"): widen it.
+	if not _kbd_font:
+		_kbd_font = FontVariation.new()
+		_kbd_font.base_font = Look.BODY_BOLD
+		_kbd_font.spacing_space = 2
+	var l := label(text, size, Color("#f3e6c4"), _kbd_font)
 	l.add_theme_stylebox_override("normal", box(Color("#00000066"), Color(0, 0, 0, 0), 4, 0, Vector4(6, 1, 6, 1)))
 	l.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
 	return l

@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Arcanum: sala de revisión</title>
+<meta name="claude:search" content="A review room for the game Arcanum: each sound is listed by what it does in the game, with play buttons for its variants. The reviewer marks each one good, so-so or bad and leaves a comment, and can copy every verdict at once. Dark violet and gold, like a grimoire; a sound board or review checklist.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700&family=Alegreya+Sans:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#17132e;--panel:#211b40;--panel2:#2b2353;--line:#3b3170;--ink:#ece6ff;--dim:#a89dd3;
+  --gold:#ffd76a;--good:#7fdca0;--mid:#ffc76a;--bad:#ff8a7a;--ac:#b9a8ff}
+:root[data-theme=light]{color-scheme:light;--bg:#f4f0ff;--panel:#fff;--panel2:#ece6fb;--line:#d6cdf2;--ink:#1d1838;--dim:#5f5689;
+  --gold:#8a6200;--good:#1f7a45;--mid:#9a5f00;--bad:#b03a2a;--ac:#5b3fc0}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Alegreya Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1040px;margin:0 auto;padding:28px 16px 70px}
+h1{font:700 clamp(30px,5vw,46px)/1.05 Cinzel,serif;margin:0;color:var(--gold)}
+.lead{color:var(--dim);margin:10px 0 0;max-width:66ch}
+.bar{display:flex;flex-wrap:wrap;gap:12px 16px;align-items:center;margin:20px 0 6px}
+.meter{flex:1 1 260px;display:grid;gap:6px}
+.meter span{font-size:15px;color:var(--dim)}
+.track{height:8px;border-radius:4px;background:var(--panel2);overflow:hidden;display:flex}
+.track i{display:block;height:100%}
+button{font:inherit;color:inherit;cursor:pointer}
+.btn{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:9px 16px;font-weight:700;min-height:44px}
+.btn:hover{border-color:var(--gold)}
+.status{font-size:14px;color:var(--dim)}.status.warn{color:var(--bad)}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);display:flex;flex-wrap:wrap;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+nav button{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:7px 16px;font-weight:700;min-height:40px}
+nav button[aria-selected=true]{background:var(--gold);border-color:var(--gold);color:#1d1838}
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.filters button{border:1px dashed var(--line);background:none;border-radius:999px;padding:4px 13px;font-size:15px;color:var(--dim)}
+.filters button[aria-pressed=true]{border-style:solid;border-color:var(--ac);color:var(--ink)}
+h2{font:700 19px/1.2 Cinzel,serif;color:var(--ac);margin:34px 0 12px;scroll-margin-top:70px}
+.jump{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.jump button{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:4px 11px;font-size:14px;color:var(--dim)}
+.jump button:hover{border-color:var(--gold);color:var(--ink)}
+.list{display:grid;gap:12px}
+article{background:var(--panel);border:1px solid var(--line);border-left:5px solid var(--line);border-radius:12px;padding:14px 16px;display:grid;gap:10px}
+article.v-bien{border-left-color:var(--good)}article.v-regular{border-left-color:var(--mid)}article.v-mal{border-left-color:var(--bad)}
+.head{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+h3{margin:0;font:700 20px/1.2 "Alegreya Sans",sans-serif}
+.id{font-size:13px;color:var(--dim)}
+.note{margin:0;color:var(--dim);font-size:15px}
+.media{display:flex;flex-wrap:wrap;gap:8px}
+.play{display:inline-flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:999px;padding:5px 14px 5px 6px;min-height:40px;font-size:15px;font-weight:500}
+.play b{width:30px;height:30px;border-radius:50%;background:var(--ac);color:var(--bg);display:grid;place-items:center;font-size:12px}
+.play.on b{background:var(--gold)}
+.play:hover{border-color:var(--ac)}
+.verdict{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{background:none;border:0;padding:7px 15px;min-height:40px;font-weight:700;color:var(--dim)}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true].bien{background:var(--good);color:#10231a}
+.seg button[aria-pressed=true].regular{background:var(--mid);color:#2a1d00}
+.seg button[aria-pressed=true].mal{background:var(--bad);color:#2b0d08}
+.verdict input{flex:1 1 240px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:8px 12px;font:16px "Alegreya Sans",sans-serif;min-height:40px}
+.saved{font-size:13px;color:var(--dim);min-width:6ch}
+.lines{display:grid;gap:8px}
+.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.shot{display:grid;gap:6px;align-content:start;border-left:4px solid var(--line);padding-left:10px}
+.shot.v-bien{border-left-color:var(--good)}.shot.v-regular{border-left-color:var(--mid)}.shot.v-mal{border-left-color:var(--bad)}
+.shot img{width:100%;border-radius:8px;border:1px solid var(--line);cursor:zoom-in;display:block;aspect-ratio:16/10;object-fit:cover;background:var(--panel2)}
+.shot b{font-size:14px;color:var(--dim)}
+.shot .verdict input{flex-basis:140px}
+#big{position:fixed;inset:0;z-index:20;background:rgba(10,8,24,.92);display:none;place-items:center;padding:16px;cursor:zoom-out}
+#big img{max-width:100%;max-height:100%;border-radius:8px}
+.search{flex:1 1 240px;border:1px solid var(--line);border-radius:999px;background:var(--panel);color:var(--ink);padding:5px 14px;font:15px "Alegreya Sans",sans-serif;min-height:36px}
+article.text{gap:8px;padding:12px 16px}
+.tx{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;margin:0}
+.tx dt{font-size:12px;font-weight:700;color:var(--dim);padding-top:3px}
+.tx dd{margin:0;white-space:pre-wrap}
+.tx dd.es{font-weight:500}
+.line{display:flex;flex-wrap:wrap;gap:8px;align-items:center;border-left:4px solid var(--line);padding-left:10px}
+.line.v-bien{border-left-color:var(--good)}.line.v-regular{border-left-color:var(--mid)}.line.v-mal{border-left-color:var(--bad)}
+.line .play{min-width:150px}
+.line input{flex:1 1 220px;border:1px solid var(--line);border-radius:10px;background:var(--panel2);color:var(--ink);padding:8px 12px;font:16px "Alegreya Sans",sans-serif;min-height:40px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Sala de revisión</h1>
+  <p class="lead">Cada fila es algo del juego tal como lo usa. Escúchalo (o míralo), y márcalo como bien, regular o mal; si quieres, dime por qué en el comentario. Cuando hay varias variantes, cada una tiene su propio veredicto. Todo se guarda en esta página y yo lo leo desde aquí.</p>
+  <div class="bar">
+    <div class="meter"><span id="plabel">Cargando…</span><div class="track" id="ptrack"></div></div>
+    <button class="btn" id="copy" type="button">Copiar veredictos</button>
+    <span class="status" id="status" role="status"></span>
+  </div>
+  <nav id="tabs" role="tablist" aria-label="Secciones"></nav>
+  <div class="filters" id="filters"></div>
+  <main id="main"></main>
+</div>
+<script>
+{
+const $ = id => document.getElementById(id);
+const VERDICTS = [["bien", "Bien"], ["regular", "Regular"], ["mal", "Mal"]];
+const FILTERS = [["todo", "Todo"], ["pendiente", "Sin revisar"], ["mal", "Mal o regular"]];
+let cat = { secciones: [] }, v = {}, db = null, tab = "", filter = "todo", cur = null;
+const busy = {}, queued = {};
+
+function el(tag, cls, text) { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; }
+function status(t, warn) { $("status").textContent = t; $("status").classList.toggle("warn", !!warn); }
+function sec() { return cat.secciones.find(s => s.id === tab) || cat.secciones[0]; }
+function uses(s) { return (s ? s.grupos : []).flatMap(g => g.usos); }
+// Every sound gets its own verdict: a row with several variants has one line per variant (they may differ a lot).
+function mid(u, k) { return u.medios.length === 1 ? u.id : u.id + "-" + (k + 1); }
+function items(s) { return uses(s).flatMap(u => u.medios.length ? u.medios.map((m, k) => ({ u, m, id: mid(u, k) })) : [{ u, m: null, id: u.id }]); }
+function vs() { return (sec() && sec().veredictos) || VERDICTS; }
+let query = "";
+const fold = t => t.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+
+// Sounds with a start live in one file per group (a sprite): decoded once, each button plays its own slice.
+let actx = null; const bufs = {};
+function sprite(url) {
+  actx = actx || new AudioContext();
+  return bufs[url] = bufs[url] || fetch(url).then(r => r.arrayBuffer()).then(x => actx.decodeAudioData(x));
+}
+function stop() {
+  if (!cur) return;
+  if (cur.a) cur.a.pause();
+  if (cur.src) try { cur.src.stop(); } catch (e) {}
+  cur.b.classList.remove("on"); cur.b.querySelector("b").textContent = "▶"; cur = null;
+}
+function play(m, b) {
+  const same = cur && cur.b === b; stop(); if (same) return;
+  if (m.start != null) {
+    const me = cur = { b }; b.classList.add("on"); b.querySelector("b").textContent = "…";
+    sprite(m.url).then(buf => {
+      if (cur !== me) return;
+      if (actx.state === "suspended") actx.resume();
+      const src = actx.createBufferSource(); src.buffer = buf; src.playbackRate.value = m.rate || 1;
+      src.connect(actx.destination); src.onended = () => { if (cur === me) stop(); };
+      src.start(0, m.start, Math.min(m.dur, 7)); me.src = src; b.querySelector("b").textContent = "■";
+    }).catch(() => { if (cur === me) stop(); status("No se pudo reproducir.", true); });
+    return;
+  }
+  const a = new Audio(m.url); a.preservesPitch = false; a.playbackRate = m.rate || 1;
+  cur = { a, b }; b.classList.add("on"); b.querySelector("b").textContent = "■";
+  a.addEventListener("ended", () => { if (cur && cur.a === a) stop(); });
+  a.play().catch(() => { stop(); status("No se pudo reproducir.", true); });
+  setTimeout(() => { if (cur && cur.a === a && a.duration > 7) stop(); }, 7000);
+}
+
+function tabs() {
+  const n = $("tabs"); n.replaceChildren();
+  for (const s of cat.secciones) {
+    const b = el("button", null, s.nombre); b.type = "button"; b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", s.id === tab ? "true" : "false");
+    b.onclick = () => { tab = s.id; query = ""; location.hash = s.id; render(); };
+    n.append(b);
+  }
+  const f = $("filters"); f.replaceChildren();
+  const L = Object.fromEntries(vs());
+  for (const [id, name0] of FILTERS) {
+    const name = id === "mal" ? `${L.mal} o ${L.regular.toLowerCase()}` : name0;
+    const b = el("button", null, name); b.type = "button"; b.setAttribute("aria-pressed", filter === id ? "true" : "false");
+    b.onclick = () => { filter = id; render(); };
+    f.append(b);
+  }
+  if (sec() && sec().buscar) {
+    const q = el("input", "search"); q.type = "search"; q.id = "q"; q.placeholder = "Buscar un texto (inglés o español)…"; q.value = query;
+    let t = 0; q.oninput = () => { clearTimeout(t); t = setTimeout(() => { query = fold(q.value.trim()); render(); }, 250); };
+    f.append(q);
+  }
+}
+
+function fits(id) {
+  const x = (v[id] || {}).veredicto;
+  return filter === "todo" || (filter === "pendiente" && !x) || (filter === "mal" && (x === "mal" || x === "regular"));
+}
+function shown(u) {
+  if (query && !(u.textos ? fold(u.textos.en + " " + u.textos.es) : fold(u.nombre)).includes(query)) return false;
+  return u.medios.length ? u.medios.some((m, k) => fits(mid(u, k))) : fits(u.id);
+}
+
+function verdict(id, label) {
+  const mine = v[id] || {}, seg = el("div", "seg");
+  for (const [vid, name] of vs()) {
+    const s = el("button", vid, name); s.type = "button"; s.setAttribute("aria-pressed", mine.veredicto === vid ? "true" : "false");
+    s.setAttribute("aria-label", name + ": " + label);
+    s.onclick = () => set(id, { veredicto: mine.veredicto === vid ? null : vid });
+    seg.append(s);
+  }
+  const c = el("input"); c.type = "text"; c.id = "c-" + id; c.value = mine.comentario || "";
+  c.placeholder = "Comentario";
+  const saved = el("span", "saved");
+  c.onchange = () => { saved.textContent = "Guardando…"; set(id, { comentario: c.value.trim() }, true).then(() => saved.textContent = "Guardado"); };
+  return [seg, c, saved];
+}
+
+function trow(u) {
+  const mine = v[u.id] || {}, a = el("article", "text" + (mine.veredicto ? " v-" + mine.veredicto : ""));
+  const dl = el("dl", "tx");
+  dl.append(el("dt", null, "EN"), el("dd", null, u.textos.en), el("dt", null, "ES"), el("dd", "es", u.textos.es));
+  const line = el("div", "verdict"); line.append(...verdict(u.id, u.textos.es));
+  a.append(dl, line);
+  return a;
+}
+
+function zoom(src) {
+  let b = $("big");
+  if (!b) { b = el("div"); b.id = "big"; b.append(el("img")); b.onclick = () => b.style.display = "none"; document.body.append(b);
+    addEventListener("keydown", e => { if (e.key === "Escape") b.style.display = "none"; }); }
+  b.querySelector("img").src = src; b.style.display = "grid";
+}
+
+function srow(u) {
+  const a = el("article");
+  const head = el("div", "head"); head.append(el("h3", null, u.nombre)); a.append(head);
+  if (u.nota) a.append(el("p", "note", u.nota));
+  const grid = el("div", "shots");
+  u.medios.forEach((m, k) => {
+    const id = mid(u, k), mine = v[id] || {};
+    const box = el("div", "shot" + (mine.veredicto ? " v-" + mine.veredicto : ""));
+    const img = el("img"); img.src = m.img; img.alt = u.nombre + ", " + m.nombre; img.loading = "lazy";
+    img.onclick = () => zoom(m.img);
+    const line = el("div", "verdict"); line.append(...verdict(id, u.nombre + ", " + m.nombre));
+    box.append(el("b", null, m.nombre), img, line); grid.append(box);
+  });
+  a.append(grid);
+  return a;
+}
+
+function row(u) {
+  if (u.textos) return trow(u);
+  if (u.medios.length && u.medios[0].img) return srow(u);
+  const a = el("article");
+  const head = el("div", "head"); head.append(el("h3", null, u.nombre), el("span", "id", u.id)); a.append(head);
+  if (u.nota) a.append(el("p", "note", u.nota));
+  const lines = el("div", "lines");
+  u.medios.forEach((m, k) => {
+    const id = mid(u, k), mine = v[id] || {};
+    const line = el("div", "line" + (mine.veredicto ? " v-" + mine.veredicto : ""));
+    const b = el("button", "play"); b.type = "button"; b.append(el("b", null, "▶"), el("span", null, m.nombre));
+    b.setAttribute("aria-label", "Escuchar " + u.nombre + ", " + m.nombre);
+    b.onclick = () => play(m, b);
+    const seg = el("div", "seg");
+    for (const [vid, name] of vs()) {
+      const s = el("button", vid, name); s.type = "button"; s.setAttribute("aria-pressed", mine.veredicto === vid ? "true" : "false");
+      s.setAttribute("aria-label", name + ": " + u.nombre + ", " + m.nombre);
+      s.onclick = () => set(id, { veredicto: mine.veredicto === vid ? null : vid });
+      seg.append(s);
+    }
+    const c = el("input"); c.type = "text"; c.id = "c-" + id; c.value = mine.comentario || "";
+    c.placeholder = k ? "Comentario" : "Comentario: más corto, más grave, para tal cosa…";
+    const saved = el("span", "saved");
+    c.onchange = () => { saved.textContent = "Guardando…"; set(id, { comentario: c.value.trim() }, true).then(() => saved.textContent = "Guardado"); };
+    line.append(b, seg, c, saved); lines.append(line);
+  });
+  a.append(lines);
+  return a;
+}
+
+function progress() {
+  const all = items(sec()), n = all.length || 1;
+  const k = id => all.filter(x => (v[x.id] || {}).veredicto === id).length;
+  const g = k("bien"), r = k("regular"), m = k("mal"), L = Object.fromEntries(vs());
+  $("plabel").textContent = `${sec() ? sec().nombre : ""}: ${g + r + m} de ${all.length} revisados · ${g} ${L.bien.toLowerCase()} · ${r} ${L.regular.toLowerCase()} · ${m} ${L.mal.toLowerCase()}`;
+  $("ptrack").replaceChildren(...[[g, "var(--good)"], [r, "var(--mid)"], [m, "var(--bad)"]].map(([x, c]) => { const i = el("i"); i.style.width = (x / n * 100) + "%"; i.style.background = c; return i; }));
+}
+
+function render() {
+  stop();
+  const ae = document.activeElement, f = ae && (ae.id.startsWith("c-") || ae.id === "q") ? [ae.id, ae.value] : null;
+  tabs();
+  const main = $("main"); main.replaceChildren();
+  if (sec() && sec().nota) main.append(el("p", "lead", sec().nota));
+  const groups = sec() ? sec().grupos : [], jump = el("div", "jump");
+  if (groups.length > 6) main.append(jump);
+  groups.forEach((g, i) => {
+    const list = g.usos.filter(shown); if (!list.length) return;
+    const s = el("section"); s.id = "g-" + i; s.append(el("h2", null, g.titulo));
+    const j = el("button", null, g.titulo.replace(/ \(.*$/, "")); j.type = "button";
+    j.onclick = () => s.scrollIntoView({ behavior: "smooth" }); jump.append(j);
+    const l = el("div", "list"); list.forEach(u => l.append(row(u))); s.append(l); main.append(s);
+  });
+  if (!main.querySelector("section")) main.append(el("p", "note", "Nada aquí con este filtro."));
+  if (f) { const e = $(f[0]); if (e) { e.value = f[1]; e.focus(); } }
+  progress();
+}
+
+function local() { try { localStorage.setItem("arcanum-revision", JSON.stringify(v)); } catch (e) {} }
+async function set(id, patch, quiet) {
+  v[id] = Object.assign({}, v[id], patch);
+  if (!quiet) render(); else progress();
+  local();
+  if (!db) return;
+  queued[id] = { veredicto: v[id].veredicto || null, comentario: v[id].comentario || "", cuando: new Date().toISOString() };
+  if (busy[id]) return busy[id];
+  busy[id] = (async () => {
+    while (queued[id]) {
+      const body = queued[id]; delete queued[id];
+      try { await db.doc("veredictos/" + id).set(body); status("Guardado en la página."); }
+      catch (e) { status("No se pudo guardar en la página; queda en este navegador.", true); }
+    }
+    delete busy[id];
+  })();
+  return busy[id];
+}
+
+function summary() {
+  const out = [];
+  for (const s of cat.secciones) {
+    out.push("== " + s.nombre);
+    for (const { u, m, id } of items(s)) {
+      const x = v[id] || {};
+      if (!x.veredicto && !x.comentario) continue;
+      const name = u.textos ? `«${u.textos.es}» / «${u.textos.en}»` : u.medios.length > 1 ? `${u.nombre}, ${m.nombre}` : u.nombre;
+      out.push(`${name} (${id}): ${x.veredicto ? x.veredicto : "sin marcar"}${x.comentario ? " — " + x.comentario : ""}`);
+    }
+  }
+  return out.join("\n");
+}
+$("copy").onclick = () => {
+  const t = summary();
+  (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(() => status("Veredictos copiados."), () => status("No se pudo copiar.", true));
+};
+addEventListener("hashchange", () => { const h = location.hash.slice(1); if (h && h !== tab && cat.secciones.some(s => s.id === h)) { tab = h; render(); } });
+
+(async () => {
+  try { cat = await (await fetch("catalogo.json")).json(); } catch (e) { status("No se pudo cargar el catálogo.", true); return; }
+  try { const s = JSON.parse(localStorage.getItem("arcanum-revision") || "{}"); if (s && typeof s === "object") v = s; } catch (e) {}
+  const h = location.hash.slice(1);
+  tab = cat.secciones.some(s => s.id === h) ? h : (cat.secciones[0] || {}).id;
+  render();
+  status("Conectando…");
+  db = window.claude && window.claude.use ? await window.claude.use("db") : null;
+  if (!db) { status("Los veredictos se guardan solo en este navegador: usa «Copiar veredictos» para pasármelos.", true); return; }
+  const timer = setTimeout(() => status("Aún sin conexión con la página; lo que marques se guardará al volver.", true), 10000);
+  db.collection("veredictos").onSnapshot(snap => {
+    for (const d of snap.docs) {
+      const x = d.data();
+      if (x && !busy[d.id] && !queued[d.id]) v[d.id] = { veredicto: x.veredicto || null, comentario: x.comentario || "" };
+    }
+    if (!snap.metadata.fromCache) { clearTimeout(timer); status("Los veredictos se guardan en la página."); }
+    render();
+  }, () => { clearTimeout(timer); db = null; status("Sin conexión con la página: los veredictos quedan en este navegador.", true); });
+})();
+}
+</script>
+</body>
+</html>

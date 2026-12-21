@@ -344,6 +344,15 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
 
 ## 10. Anything else
 
+- **Reviewing without playing (owner, 21 December):**
+  - The review room is where things are approved for good. Texts already have a first approval; each gets a final one there before release.
+  - Sound variants must sound like one sound: the game picks one at random, so three unrelated clicks are three sounds, not variants. Each variant is judged on its own.
+  - Before handing the owner a review, look at it first and fix the clear faults yourself. Bring the owner only what needs their taste or a decision.
+  - No pay-per-use services on an estimate (the Gemini sound check stays on the free tier).
+  - For the zones' next render from the Cartographer: the long shadows (v970) go in. The owner leans to the new trees (v971) over the classic ones, but asked for my comparison first.
+  - Front views of the mage sprites, one race and one robe colour, are to be checked for designs that make no sense.
+  - Spell crit chance can stack past 100% (all eleven crit choices of steel and lance at mastery 25 give 107%). The owner is to decide: cap it, turn the excess into crit damage, or leave it. The Profile's "5%" counts only the base.
+
 - **Loose ends beyond `CLAUDE.md`'s list:**
   - The reward card's "Found out" line also appears for the element you saved it with. That's correct, since it's the first time you learned it, but it makes the card long, and the owner hasn't said.
   - Only one trouble exists.

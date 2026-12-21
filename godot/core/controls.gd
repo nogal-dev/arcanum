@@ -98,7 +98,11 @@ func reset_bindings() -> void:
 	apply_bindings()
 
 
-## How a binding is shown: key names as they are, mouse buttons and controller buttons by name.
+## Keys whose names are words, said in the player's language (the rest are letters and symbols).
+const KEY_WORDS := ["Space", "Escape", "Shift", "Enter", "Up", "Down", "Left", "Right", "Backspace"]
+
+
+## How a binding is shown: key names as they are (words translated), mouse buttons and controller buttons by name.
 func spec_name(spec: String, pad := false) -> String:
 	if spec.begins_with("mouse:"): return TranslationServer.translate({"mouse:1": "Left click", "mouse:2": "Right click", "mouse:3": "Middle click", "mouse:4": "Wheel up", "mouse:5": "Wheel down"}.get(spec, spec))
 	if spec.begins_with("axis:") and not PAD_NAMES.has(spec):
@@ -108,6 +112,7 @@ func spec_name(spec: String, pad := false) -> String:
 		return "%s %s" % [stick, dir]
 	if spec.begins_with("pad:") and not PAD_NAMES.has(spec):
 		return {"pad:5": "Guide", "pad:11": "D-pad ↑", "pad:12": "D-pad ↓", "pad:13": "D-pad ←", "pad:14": "D-pad →"}.get(spec, spec)
+	if spec in KEY_WORDS: return TranslationServer.translate(spec)
 	return PAD_NAMES.get(spec, spec)
 
 

@@ -331,7 +331,6 @@ func _add_tabs(at: Vector2, w: float) -> void:
 		b.size_flags_vertical = SIZE_SHRINK_END
 		b.focus_mode = FOCUS_NONE
 		if t[0] == "tree" and Rules.points_free() > 0:
-			b.text = label + "  "
 			var dot := Kit.label(str(Rules.points_free()), 11, Color("#2a1a08"), Look.BODY_BOLD)
 			dot.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 			dot.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
@@ -339,7 +338,14 @@ func _add_tabs(at: Vector2, w: float) -> void:
 			dot.custom_minimum_size = Vector2(Kit.px(18), Kit.px(18))
 			b.add_child(dot)
 			b.resized.connect(func(): dot.position = Vector2(b.size.x - dot.size.x - Kit.px(8), (b.size.y - dot.size.y) / 2 - Kit.px(1)))
-			b.text = label + "      "
+			# room for the points on the right of the tab, as wide as the number needs (spaces were too few for "15")
+			var room := maxf(dot.get_minimum_size().x, Kit.px(18)) + Kit.px(6)
+			for st in ["normal", "hover", "pressed", "focus", "disabled"]:
+				var sb := b.get_theme_stylebox(st)
+				if sb:
+					sb = sb.duplicate()
+					sb.content_margin_right += room
+					b.add_theme_stylebox_override(st, sb)
 		_tabs.add_child(b)
 	_tabs.add_child(_kbd(Controls.prompt("tab_next") if pad else "E"))
 
