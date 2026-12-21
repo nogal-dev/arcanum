@@ -87,17 +87,13 @@ static func build(zone: Zone) -> void:
 	var tall: Array = []
 	var low: Array = []
 	var Tz := SpireData.T
+	# the Cartographer's parapets (low, open at the arches) and the pillars beside each arch (tall), from CARTO.parts
+	var pa: Dictionary = art().floors[str(n)]
+	_solids(pa.ring.parts, SpireData.C, tall, low)
+	for i in pa.turrets.size(): _solids(pa.turrets[i].parts, at(pa.turrets[i].at), tall, low)
 	if f.get("ground", false):
-		# the hall's wall: tall, open at the door; the windows are low sills the wind blows over
-		var h: Dictionary = f.hall
-		_chain(tall, SpireData.C, h.r * Tz, [h.door] + h.windows, .55)
-		for wd in h.windows: _chain(low, SpireData.C, h.r * Tz, [], .45, wd[0], wd[1])
 		for b in f.get("bases", []): tall.append([SpireData.C + dirv(b[0]) * b[1] * Tz, b[2] * Tz])
 		for r in f.get("rocks", []): tall.append([at(r), r[2] * Tz])
-	else:
-		# the parapet: low, open at the arches and where the bridges leave
-		_chain(low, SpireData.C, (f.ring.r - .3) * Tz, f.ring.arches + f.get("ring_gaps", []), .35)
-		for t in f.get("turrets", []): _chain(low, at(t.at), (t.r - .3) * Tz, t.arches + t.gaps, .35)
 	for pl in f.get("pillars", []): tall.append([pillar(pl), SpireData.PILLAR_R * Tz])
 	for v in f.get("vanes", []): low.append([at(v.at), .35 * Tz])
 	if f.has("waystone"): low.append([at(f.waystone), .4 * Tz])
@@ -109,18 +105,28 @@ static func build(zone: Zone) -> void:
 	zone.add_child(view)
 
 
-## Circles of radius k squares along a circle of radius R at c, leaving out the gaps [[angle, width in squares]];
-## with only (a, width), just that arc.
-static func _chain(out: Array, c: Vector2, R: float, gaps: Array, k: float, only := -1.0, only_w := 0.0) -> void:
-	var step := k * SpireData.T * 1.4
-	var n := maxi(8, int(TAU * R / step))
-	for i in n:
-		var a := i * 360.0 / n
-		var arc := func(g0: float, gw: float) -> bool: return absf(wrapf(a - g0, -180, 180)) * PI / 180 * R < gw * SpireData.T / 2.0
-		if only >= 0:
-			if not arc.call(only, only_w): continue
-		elif gaps.any(func(g): return arc.call(g[0], g[1])): continue
-		out.append([c + dirv(a) * R, k * SpireData.T])
+## The pieces' file (tools/carto/spire.cjs), read once.
+static var _art := {}
+static func art() -> Dictionary:
+	if _art.is_empty(): _art = JSON.parse_string(FileAccess.get_file_as_string("res://assets/spire/spire.json"))
+	return _art
+
+
+## A piece's solids as circles: arcs become a chain of small circles; the shaft's curb is left out (you walk into the
+## current). Piece squares are counted from its top-left corner; c is where its centre stands.
+static func _solids(parts: Dictionary, c: Vector2, tall: Array, low: Array) -> void:
+	var o := Vector2(parts.center[0], parts.center[1])
+	var Tz := SpireData.T
+	for sd in parts.solids:
+		if sd.what == "curb": continue
+		var out := tall if sd.kind == "tall" else low
+		if sd.shape == "circle": out.append([c + (Vector2(sd.cx, sd.cy) - o) * Tz, sd.r * Tz])
+		elif sd.shape == "arc":
+			var cc := c + (Vector2(sd.cx, sd.cy) - o) * Tz
+			var R: float = sd.r * Tz
+			var k: float = sd.thick * Tz / 2.0
+			var steps := maxi(2, int(deg_to_rad(sd.a1 - sd.a0) * R / (k * 1.2)) + 1)
+			for i in steps + 1: out.append([cc + dirv(lerpf(sd.a0, sd.a1, float(i) / steps)) * R, k])
 
 
 static func lay_mills(world: GameWorld, zone: Zone) -> void:
@@ -352,6 +358,7 @@ func _draw() -> void:
 	var f := F(n)
 	var Tz := SpireData.T
 	var C := SpireData.C
+	var pa: Dictionary = art().floors[str(n)]
 	if f.get("ground", false):
 		draw_rect(Rect2(Vector2.ZERO, zone.size), Color("#4a4136"))
 		for gx in range(0, int(zone.size.x), 96):
@@ -362,82 +369,72 @@ func _draw() -> void:
 		for r in f.get("rocks", []):
 			draw_circle(at(r) + Vector2(6, 8), r[2] * Tz, Color(0, 0, 0, .3))
 			draw_circle(at(r), r[2] * Tz, Color("#6f665a"))
-		draw_circle(C, f.hall.r * Tz, STONE)
-		_tiles(C, f.hall.r * Tz)
 		for b in f.bases:
 			var bc: Vector2 = C + dirv(b[0]) * b[1] * Tz
 			draw_circle(bc + Vector2(8, 10), b[2] * Tz, Color(0, 0, 0, .3))
 			draw_circle(bc, b[2] * Tz, STONE_D)
 			draw_arc(bc, b[2] * Tz, 0, TAU, 48, Color("#4f4a42"), 6)
-		_wall(C, f.hall.r * Tz, [f.hall.door] + f.hall.windows, Color("#5d564c"), Tz * .9)
-		for wd in f.hall.windows: _arc_w(C, f.hall.r * Tz, wd[0], wd[1], Color("#8a8274"), Tz * .5)
+		_pic(pa.ring.file, C)
 	else:
+		# the sea of clouds far below, drifting slower than the tower (it is a long way down)
 		draw_rect(Rect2(Vector2.ZERO, zone.size), SKY)
-		# clouds far below, drifting
-		for i in 26:
-			var h := sin(i * 91.7) * 43758.5453
-			var fr := h - floorf(h)
-			var cp := Vector2(fmod(fr * 5000 + Run.time * 12, zone.size.x + 600) - 300, fmod(fr * 7919, zone.size.y))
-			draw_circle(cp, 120 + fr * 160, Color(1, 1, 1, .35))
-			draw_circle(cp + Vector2(110, 30), 90 + fr * 90, Color(1, 1, 1, .3))
+		# two layers of the same tile at sizes that never line up, turned apart and drifting apart, so the tile's
+		# repeat doesn't show from far above (until the Cartographer gives a larger field)
+		var cl := _tex(art().clouds)
+		var cs := Vector2(cl.get_width(), cl.get_height())
+		for ly in [[2.0, 0.0, Vector2(10, 4), 1.0], [3.37, .61, Vector2(-6, 7), .55]]:
+			var k: float = Tz / 70.0 * ly[0]
+			var dv: Vector2 = ly[2]
+			var off := Vector2(fmod(Run.time * dv.x, cs.x * k), fmod(Run.time * dv.y, cs.y * k))
+			var big := zone.size.length() / k + cs.x * 2
+			draw_set_transform(zone.size / 2, ly[1], Vector2.ONE * k)
+			draw_texture_rect(cl, Rect2(off / k - Vector2(big, big) / 2 - cs, Vector2(big, big)), true, Color(1, 1, 1, ly[3]))
+		draw_set_transform(Vector2.ZERO)
 		var shadow := Vector2(28, 40)
-		draw_circle(C + shadow, f.ring.r * Tz, Color(0, 0, 0, .25))
-		for t in f.get("turrets", []): draw_circle(at(t.at) + shadow, t.r * Tz, Color(0, 0, 0, .25))
-		for b in f.get("bridges", []): _bridge(b, shadow, Color(0, 0, 0, .25))
-		draw_circle(C, f.ring.r * Tz, STONE)
-		_tiles(C, f.ring.r * Tz)
-		for t in f.get("turrets", []):
-			draw_circle(at(t.at), t.r * Tz, STONE)
-			_tiles(at(t.at), t.r * Tz)
-		for b in f.get("bridges", []): _bridge(b, Vector2.ZERO, STONE.darkened(.08))
-		_wall(C, (f.ring.r - .3) * Tz, f.ring.arches + f.get("ring_gaps", []), STONE_D, Tz * .45)
-		for t in f.get("turrets", []): _wall(at(t.at), (t.r - .3) * Tz, t.arches + t.gaps, STONE_D, Tz * .45)
-	# the shaft: a bronze grille, or the current rising through it
-	var sr: float = f.shaft * Tz
+		draw_circle(C + shadow, f.ring.r * Tz, Color(0, 0, 0, .22))
+		for t in f.get("turrets", []): draw_circle(at(t.at) + shadow, t.r * Tz, Color(0, 0, 0, .22))
+		for br in pa.bridges: draw_line(at(br.path[0]) + shadow, at(br.path[1]) + shadow, Color(0, 0, 0, .22), br.w * Tz)
+		_pic(pa.ring.file, C)
+		for t in pa.turrets: _pic(t.file, at(t.at))
+		# the bridges over the rings' rims, so they grow out of the wall; the dark edge the rings have, along both sides
+		for br in pa.bridges:
+			var a := at(br.path[0])
+			var b := at(br.path[1])
+			# the 2-wide strip stretched across to the bridge's width, along its own line
+			var ln: Dictionary = br.lanes[0]
+			var lt := _tex(ln.file)
+			# stretched about the bridge's own line (east-west bridges only, until the strip takes a width)
+			var y0: float = br.path[0][1]
+			draw_set_transform(Vector2(C.x + float(ln.x) * Tz, a.y), 0, Vector2(Tz / 70.0, Tz / 70.0 * float(br.w) / 2.0))
+			draw_texture(lt, Vector2(0, (float(ln.y) - y0) * 70.0))
+			draw_set_transform(Vector2.ZERO)
+	# the shaft: the Cartographer's bronze grille, or the current rising through it
+	_pic(art().grille.open if is_open(n) else art().grille.closed, C)
 	if is_open(n):
-		draw_circle(C, sr, AIR)
-		for k in 6:
-			var a := Run.time * 2.2 + k * TAU / 6
-			draw_arc(C, sr * (.3 + .12 * k), a, a + 2.2, 24, Color("#9cc7ef", .8), 3, true)
-	else:
-		draw_circle(C, sr, Color("#2a2620"))
-		for k in range(-4, 5):
-			var o := k * sr / 5.0
-			var hw := sqrt(maxf(0, sr * sr - o * o))
-			draw_line(C + Vector2(o, -hw), C + Vector2(o, hw), BRONZE, 4)
-			draw_line(C + Vector2(-hw, o), C + Vector2(hw, o), BRONZE, 4)
-	draw_arc(C, sr, 0, TAU, 48, Color("#857b6c"), 8)
+		for k in 4:
+			var a := Run.time * 2.2 + k * TAU / 4
+			draw_arc(C, f.shaft * Tz * (.35 + .14 * k), a, a + 1.6, 24, Color(1, 1, 1, .35), 3, true)
 	for pl in f.get("pillars", []):
 		var pc := pillar(pl)
-		draw_circle(pc + Vector2(10, 14), SpireData.PILLAR_R * Tz, Color(0, 0, 0, .3))
-		draw_circle(pc, SpireData.PILLAR_R * Tz, Color("#c8c0b0"))
-		draw_arc(pc, SpireData.PILLAR_R * Tz, 0, TAU, 24, STONE_D, 4)
+		# a column in the Cartographer's colours, like the arches' pillars, until it draws one
+		draw_circle(pc + Vector2(10, 14), SpireData.PILLAR_R * Tz, Color(0, 0, 0, .28))
+		draw_circle(pc, SpireData.PILLAR_R * Tz, Color("#efe7d6"))
+		draw_arc(pc, SpireData.PILLAR_R * Tz, 0, TAU, 32, Color("#5c544a"), 3, true)
+		draw_arc(pc, SpireData.PILLAR_R * Tz * .62, 0, TAU, 24, Color("#cfc5b2"), 2, true)
+		draw_circle(pc, 6, BRONZE)
 	# waystone
-	if f.has("waystone"):
-		var wp := at(f.waystone)
-		var awake: bool = _d().woken.has(zone.id)
-		draw_circle(wp + Vector2(4, 6), 18, Color(0, 0, 0, .3))
-		draw_circle(wp, 18, Color("#c9c3b4"))
-		var g := .55 + .35 * sin(Run.time * 2) if awake else .25
-		draw_arc(wp, 9, -2.6, 1.4, 16, Color("#8fd0ff", g), 3, true)
-		draw_arc(wp + Vector2(3, 2), 5, 0.5, 4.2, 12, Color("#8fd0ff", g), 2, true)
-	# vanes and mills
+	if f.has("waystone"): _pic(art().waystone.awake if _d().woken.has(zone.id) else art().waystone.dormant, at(f.waystone))
+	# vanes and mills: the Cartographer's bases, with the arrow and the blades turned here
 	for i in f.get("vanes", []).size():
 		var vp := at(f.vanes[i].at)
-		draw_circle(vp, 12, BRONZE.darkened(.3))
-		var d := dirv(vane_dir(n, i) * 45.0)
-		draw_line(vp - d * 14, vp + d * 22, BRONZE, 5, true)
-		draw_colored_polygon(PackedVector2Array([vp + d * 30, vp + d * 18 + d.orthogonal() * 8, vp + d * 18 - d.orthogonal() * 8]), BRONZE)
+		_pic(art().vane.base, vp)
+		_pic(art().vane.arrow, vp, true, deg_to_rad(vane_dir(n, i) * 45.0))
 		if Run.talk_to == "vane:%d" % i:
 			Look.wtext(self, Look.BODY, 14, tr(SpireData.VANE_TURN).format({"key": Controls.prompt("interact")}), vp + Vector2(0, -34), Color("#ffd76a"))
 	for m in w.get("mills", []):
 		var mp: Vector2 = m.e.position
-		draw_circle(mp + Vector2(6, 8), SpireData.MILL_R * Tz, Color(0, 0, 0, .3))
-		draw_circle(mp, SpireData.MILL_R * Tz * .8, Color("#8a8070"))
-		for k in 4:
-			var bd := Vector2.from_angle(m.a + k * PI / 2)
-			draw_line(mp, mp + bd * Tz * 1.3, Color("#e9e2d0"), 9, true)
-		draw_circle(mp, 7, BRONZE)
+		_pic(art().mill.base, mp)
+		_pic(art().mill.blades, mp, true, m.a)
 	# the gust: a warning of faint lines, then the wind itself
 	var ph := phase()
 	if ph[0] != "":
@@ -455,30 +452,17 @@ func _draw() -> void:
 					draw_line(a + o + dir * t0, a + o + dir * minf(L, t0 + 140), Color(1, 1, 1, .85), 3, true)
 
 
-func _tiles(c: Vector2, R: float) -> void:
-	for k in range(1, int(R / SpireData.T / 3) + 1):
-		draw_arc(c, k * 3 * SpireData.T, 0, TAU, 64, STONE.darkened(.12), 2)
-	for k in 16:
-		var d := dirv(k * 22.5)
-		draw_line(c + d * 2 * SpireData.T, c + d * R, STONE.darkened(.1), 2)
+static var _texs := {}
+static func _tex(file: String) -> Texture2D:
+	if not _texs.has(file): _texs[file] = load("res://assets/spire/" + file)
+	return _texs[file]
 
 
-func _wall(c: Vector2, R: float, gaps: Array, col: Color, width: float) -> void:
-	var n := 180
-	for i in n:
-		var a0 := i * 360.0 / n
-		var a1 := (i + 1) * 360.0 / n
-		var mid := (a0 + a1) / 2
-		if gaps.any(func(g): return absf(wrapf(mid - g[0], -180, 180)) * PI / 180 * R < g[1] * SpireData.T / 2.0): continue
-		draw_arc(c, R, deg_to_rad(a0), deg_to_rad(a1), 3, col, width)
-
-
-func _arc_w(c: Vector2, R: float, a: float, wsq: float, col: Color, width: float) -> void:
-	var half := wsq * SpireData.T / 2.0 / R
-	draw_arc(c, R, deg_to_rad(a) - half, deg_to_rad(a) + half, 8, col, width)
-
-
-func _bridge(b: Array, off: Vector2, col: Color) -> void:
-	var a := at(b[0]) + off
-	var c := at(b[1]) + off
-	draw_line(a, c, col, b[2] * SpireData.T)
+## A piece's picture at the Cartographer's 70 px a square, scaled to the game's: centred on p, or from its top-left.
+func _pic(file: String, p: Vector2, centred := true, turn := 0.0) -> void:
+	var t := _tex(file)
+	var k := SpireData.T / 70.0
+	var sz := Vector2(t.get_width(), t.get_height())
+	draw_set_transform(p, turn, Vector2.ONE * k)
+	draw_texture(t, -sz / 2 if centred else Vector2.ZERO)
+	draw_set_transform(Vector2.ZERO)

@@ -8,7 +8,7 @@ class_name SpireData
 ## (para-cartografo-aguja-del-cielo.md).
 
 const T := 48.0
-const C := Vector2(2016, 2016)
+const C := Vector2(2400, 2400)
 ## Floors by number: the zone, and how it is built.
 ##   ground: floor 1 stands on the crag (ground everywhere; the hall is a ring of wall with a door and windows).
 ##   ring {r, arches [[angle, width]]}: a floor in the air; a low parapet runs round it, open at each arch.
@@ -30,13 +30,13 @@ const FLOORS := {
 		"rocks": [[-14, 30, 1.2], [15, 33, 1.0], [-24, 36, .9], [27, 28, 1.3], [-31, 22, 1.1], [33, 14, .9]]},
 	2: {"zone": "spire2", "shaft": 4.0,
 		"ring": {"r": 22.0, "arches": [[30, 2.5], [90, 2.5], [150, 2.5], [210, 2.5], [270, 2.5], [330, 2.5]]},
-		"turrets": [{"at": [33.0, 4.0], "r": 7.0, "arches": [[0, 2.5]], "gaps": [[180, 3.0]]}],
-		"bridges": [[[21.0, 4.0], [26.5, 4.0], 2.4]],
+		"turrets": [{"at": [38.5, 0.0], "r": 7.0, "arches": [[0, 2.5]], "gaps": [[180, 4.5]]}],
+		"bridges": [[[21.0, 0.0], [32.0, 0.0], 4.0]],  # radial: bridges leave a ring along a line through both centres
 		"pillars": [[0, 13.0], [60, 13.0], [120, 13.0], [180, 13.0], [240, 13.0], [300, 13.0]],
-		"ring_gaps": [[10.5, 3.0]],
+		"ring_gaps": [[0, 4.5]],
 		"gusts": ["ring:0", "ring:1", "ring:2", "ring:3", "ring:4", "ring:5", "turret:0:0"],
-		"vanes": [{"at": [10.5, -6.05], "dir": 2}, {"at": [36.5, 4.0], "dir": 4}],
-		"mills": [{"at": [2.5, -6.05]}, {"at": [36.5, -.5]}],
+		"vanes": [{"at": [10.5, -6.05], "dir": 2}, {"at": [41.5, 0.0], "dir": 4}],
+		"mills": [{"at": [2.5, -6.05]}, {"at": [41.5, -4.0]}],
 		"need": 2},
 }
 ## Above the last of our floors, the current still takes you to the old third floor for now (v0.72 builds the rest).

@@ -32,7 +32,7 @@ func _gust(k: int) -> void:
 
 
 func _hall() -> void:
-	await _at("spire1", Vector2(2016, 2700))
+	await _at("spire1", Vector2(2400, 3084))
 	t.check(not Spire.is_open(1), "the grille over the shaft is closed")
 	_gust(4)
 	await t.step(30)
@@ -47,7 +47,7 @@ func _hall() -> void:
 
 
 func _magic() -> void:
-	await _at("spire1", Vector2(2300, 2131))
+	await _at("spire1", Vector2(2684, 2515))
 	Spire.w.t = SpireData.WARN + SpireData.BLOW + .1  # between gusts
 	var P: Player = main.world.player
 	var m: Enemy = Spire.w.mills[0].e
@@ -102,7 +102,7 @@ func _fall() -> void:
 
 
 func _gallery() -> void:
-	await _at("spire2", Vector2(2016, 2300))
+	await _at("spire2", Vector2(2400, 2684))
 	var P: Player = main.world.player
 	P.iframes = 99
 	t.check(Spire.near_vane(main.world.zone, Spire.at(SpireData.FLOORS[2].vanes[1].at)) == 1, "the turret's vane, out across the bridge")
@@ -123,17 +123,17 @@ func _waystone() -> void:
 	await _at("spire1", Spire.at(SpireData.FLOORS[1].waystone) + Vector2(0, 40))
 	await t.step(3)
 	t.check(Save.d.spire.way.get("zone", "") == "spire1", "you wake the hall's waystone by passing it")
-	await t.from_save("late", "spire2", Vector2(2016, 2300), {"spire": Save.d.spire.duplicate(true)})
+	await t.from_save("late", "spire2", Vector2(2400, 2684), {"spire": Save.d.spire.duplicate(true)})
 	main.world.player.hp = -100
 	await t.step(200)
 	t.check(main.world.zone.id == "spire1" and main.world.player.position.distance_to(Spire.at(SpireData.FLOORS[1].waystone)) < 120, "falling in a fight up here, you come back at it")
 
 
 func _look() -> void:
-	await t.from_save("late", "spire1", Vector2(2016, 3700), {})
+	await t.from_save("late", "spire1", Vector2(2400, 4084), {})
 	await t.step(60)
 	await t.shot("v071-courtyard.png")
-	await t.from_save("late", "spire2", Vector2(2016 + 21 * 48, 2016 + 4 * 48), {})
+	await t.from_save("late", "spire2", Vector2(2400 + 22 * 48, 2400), {})
 	await t.step(60)
 	await t.shot("v071-bridge.png")
 	# from far above, both floors whole
