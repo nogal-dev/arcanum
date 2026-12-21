@@ -416,6 +416,7 @@ def compose(name, R, seed):
     # Done last, so a map composed again with heights keeps every rock and clearing where it was.
     EL = [[0] * W for _ in range(H)]
     CK = [['0'] * W for _ in range(H)]
+    CUT = [[False] * W for _ in range(H)]
     for hb in R.get('heights', []):
         hn = Fbm(random.Random(seed + hb['lv'] * 7 + int(hb['x'])), W, H, hb.get('scale', 6), 2)
         for y in range(H):
@@ -423,9 +424,12 @@ def compose(name, R, seed):
                 if math.hypot(x + .5 - hb['x'], y + .5 - hb['y']) < hb['r'] * (.85 + .3 * hn.at(x, y)) and EL[y][x] < hb['lv']:
                     EL[y][x] = hb['lv']
                     CK[y][x] = hb.get('ck', '1')
+                    CUT[y][x] = hb.get('cut', False)
     for y in range(H):
         for x in range(W):
-            if EL[y][x] and road_d.at(x + .5, y + .5) < road_max / 2 + 1.2: CK[y][x] = '4'
+            if EL[y][x] and road_d.at(x + .5, y + .5) < road_max / 2 + 1.2:
+                if CUT[y][x]: EL[y][x], CK[y][x] = 0, '0'
+                else: CK[y][x] = '4'
     for hb in R.get('heights', []):
         side = hb.get('stairs')
         if not side: continue
@@ -609,6 +613,11 @@ RECIPES = {
             {'w': 1.5, 'from': 0, 'at': .55, 'way': [(0, 0), (44, 52), (38, 56)], 'amp': 1.5},
         ],
         'fixed': [{'x': 11, 'y': 26, 'r': 6, 'boss': True}],
+        # the cutting (v0.75): the old road runs between two quarried rock walls (ck '5', the Cartographer's quarry face, v972), where the rockslide falls on it
+        # ('cut': the road is cut through the rock instead of climbing it, so the walls stand at its sides)
+        'heights': [{'x': 71, 'y': 47.5, 'r': 3.5, 'lv': 2, 'ck': '5', 'cut': True}, {'x': 71.5, 'y': 52, 'r': 3.5, 'lv': 2, 'ck': '5', 'cut': True},
+                    {'x': 81, 'y': 44, 'r': 3.5, 'lv': 2, 'ck': '5', 'cut': True}, {'x': 81.5, 'y': 48.5, 'r': 3.5, 'lv': 2, 'ck': '5', 'cut': True},
+                    {'x': 82, 'y': 53, 'r': 3, 'lv': 2, 'ck': '5', 'cut': True}],
         'clearings': 15,
         'pools': [('Í', 6, 2, 4, True)],  # flooded quarry pits
         'walls': {'code': '9', 'sides': 'nw', 'depth': (1, 7), 'scale': 12, 'road_gap': 3},

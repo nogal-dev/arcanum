@@ -137,7 +137,7 @@ open(f'src/data/maps/{name}.ts', 'w').write(ts)
 # The Godot version reads the same data as JSON, with the picture beside it (see docs/godot-port.md).
 os.makedirs('godot/zones', exist_ok=True); os.makedirs('godot/assets/maps', exist_ok=True)
 # Heights (v0.68, Cartographer format): 'el' is each square's level (its two low bits), 'ck' how the HIGH square's edge
-# is (0 a step and 4 a slope: you walk them; 1 rock, 2 earth, 3 ice: cliffs). Stairs, ramps, ladders and ropes are
+# is (0 a step and 4 a slope: you walk them; 1 rock, 2 earth, 3 ice, 5 quarry face: cliffs). Stairs, ramps, ladders and ropes are
 # objects that go down from the high square, opposite to r (0 N, 1 E, 2 S, 3 W, the way up), h squares long: every
 # square they cover is a way up along that line. The game gets {w, h, cells, open, ramps: [[x, y, dx, dy]...]}.
 heights = None

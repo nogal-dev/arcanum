@@ -88,6 +88,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Spire.lay_mills(self, zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
+	Settle.lay(zone)
 	Chests.lay(zone)
 	RuneTrial.lay(zone)
 	player.position = at

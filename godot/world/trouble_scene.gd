@@ -25,11 +25,22 @@ func setup(d: Dictionary) -> void:
 	position = Vector2(d.x, d.y)
 	rotation = deg_to_rad(d.get("rot", 0.0))
 	scale = Vector2.ONE * TroubleArt.SCALE
+	# in a zone with heights the ground lies only on the scene's own level: it never climbs a cliff over the map
+	var under: Node2D = self
+	if Heights.has(Run.zone):
+		var clip := GroundClip.new()
+		clip.lv = int(Heights.level(Run.zone, position))
+		clip.z_index = 1
+		clip.z_as_relative = false
+		clip.clip_children = CanvasItem.CLIP_CHILDREN_ONLY
+		add_child(clip)
+		under = clip
 	for i in 2:
 		var s := Sprite2D.new()
-		s.z_index = 1
-		s.z_as_relative = false
-		add_child(s)
+		if under == self:
+			s.z_index = 1
+			s.z_as_relative = false
+		under.add_child(s)
 		_ground.append(s)
 	for p in TroubleArt.scene(d.id).get("pieces", []):
 		var s := Sprite2D.new()
@@ -45,6 +56,23 @@ func setup(d: Dictionary) -> void:
 
 
 var _fog: Fog
+
+
+## The mask for the ground: the squares around the scene at its level, drawn in world units.
+class GroundClip extends Node2D:
+	var lv := 0
+
+	func _draw() -> void:
+		var z: Zone = Run.zone
+		var h: Dictionary = z.map.heights
+		var T := Heights.TILE
+		draw_set_transform_matrix((get_parent() as Node2D).transform.affine_inverse())  # the layer sits at the world's origin
+		var c := (get_parent() as Node2D).position
+		var reach := 8
+		var c0 := Vector2i(int(c.x / T), int(c.y / T))
+		for y in range(maxi(0, c0.y - reach), mini(int(h.h), c0.y + reach + 1)):
+			for x in range(maxi(0, c0.x - reach), mini(int(h.w), c0.x + reach + 1)):
+				if int(h.cells[y * int(h.w) + x]) == lv: draw_rect(Rect2(x * T, y * T, T, T), Color.WHITE)
 
 
 func _process(dt: float) -> void:
