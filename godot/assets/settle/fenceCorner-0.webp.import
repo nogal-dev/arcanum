@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dh7fu7gsry7na"
-path="res://.godot/imported/fenceCorner.webp-f0e206326c4051470adeac196e71c307.ctex"
+uid="uid://deayxnalq21he"
+path="res://.godot/imported/fenceCorner-0.webp-85eb02f563d18fd16f7a2c637320bbf7.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/settle/fenceCorner.webp"
-dest_files=["res://.godot/imported/fenceCorner.webp-f0e206326c4051470adeac196e71c307.ctex"]
+source_file="res://assets/settle/fenceCorner-0.webp"
+dest_files=["res://.godot/imported/fenceCorner-0.webp-85eb02f563d18fd16f7a2c637320bbf7.ctex"]
 
 [params]
 

@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dnsf2p8telwk0"
-path="res://.godot/imported/fenceGate-closed.webp-0ca8a7a1c182b9ffcf2c880c08217d4c.ctex"
+uid="uid://bpywi6wvk8arv"
+path="res://.godot/imported/fenceGate-open-0.webp-dd9e9998308a7a355fbfe0445e4b415c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/settle/fenceGate-closed.webp"
-dest_files=["res://.godot/imported/fenceGate-closed.webp-0ca8a7a1c182b9ffcf2c880c08217d4c.ctex"]
+source_file="res://assets/settle/fenceGate-open-0.webp"
+dest_files=["res://.godot/imported/fenceGate-open-0.webp-dd9e9998308a7a355fbfe0445e4b415c.ctex"]
 
 [params]
 

@@ -35,11 +35,19 @@ const STYLES = ['plain', 'snow', 'ash'];
       }
       console.log(name);
     }
-    for (const name of ['fenceRail', 'fenceCorner']) {
-      const i = await info(name), p = await parts(name, {});
-      out.pieces[name] = { w: i.w, h: i.h, margin: p.margin ?? i.margin, solids: p.solids, base: await add(name, {}, `${name}.webp`) };
+    // fences turned (v973: rot in degrees clockwise, the long shadow drawn for that way): rails and gates both ways, corners all four
+    const hasRot = (await info('fenceRail')).rot;
+    for (const [name, rots, stages] of [['fenceRail', [0, 90], [null]], ['fenceCorner', [0, 90, 180, 270], [null]], ['fenceGate', [0, 90], ['closed', 'open']]]) {
+      const i = await info(name);
+      for (const rot of hasRot ? rots : [0]) for (const stage of stages) {
+        const o = { rot, ...(stage ? { stage } : {}) };
+        if (!hasRot) delete o.rot;
+        const key = [name, stage, rot].filter(x => x !== null && x !== undefined).join('-');
+        const p = await parts(name, o);
+        out.pieces[key] = { w: i.w, h: i.h, margin: p.margin ?? i.margin, solids: p.solids, passage: p.passage, base: await add(name, o, `${key}.webp`) };
+      }
     }
-    for (const [name, stages] of [['fenceGate', ['closed', 'open']], ['quarryCart', ['loaded', 'empty']]]) {
+    for (const [name, stages] of [['quarryCart', ['loaded', 'empty']]]) {
       const i = await info(name);
       for (const stage of stages) {
         const p = await parts(name, { stage });

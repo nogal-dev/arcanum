@@ -634,7 +634,7 @@
    "base": "woodShed-ash-base.webp",
    "roof": "woodShed-ash-roof.webp"
   },
-  "fenceRail": {
+  "fenceRail-0": {
    "w": 1,
    "h": 1,
    "margin": 1,
@@ -648,9 +648,25 @@
      "h": 0.2
     }
    ],
-   "base": "fenceRail.webp"
+   "base": "fenceRail-0.webp"
   },
-  "fenceCorner": {
+  "fenceRail-90": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0.4,
+     "y": 0,
+     "w": 0.2,
+     "h": 1
+    }
+   ],
+   "base": "fenceRail-90.webp"
+  },
+  "fenceCorner-0": {
    "w": 1,
    "h": 1,
    "margin": 1,
@@ -672,9 +688,81 @@
      "h": 0.6
     }
    ],
-   "base": "fenceCorner.webp"
+   "base": "fenceCorner-0.webp"
   },
-  "fenceGate-closed": {
+  "fenceCorner-90": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0.4,
+     "y": 0.4,
+     "w": 0.2,
+     "h": 0.6
+    },
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0,
+     "y": 0.4,
+     "w": 0.6,
+     "h": 0.2
+    }
+   ],
+   "base": "fenceCorner-90.webp"
+  },
+  "fenceCorner-180": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0,
+     "y": 0.4,
+     "w": 0.6,
+     "h": 0.2
+    },
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0.4,
+     "y": 0,
+     "w": 0.2,
+     "h": 0.6
+    }
+   ],
+   "base": "fenceCorner-180.webp"
+  },
+  "fenceCorner-270": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0.4,
+     "y": 0,
+     "w": 0.2,
+     "h": 0.6
+    },
+    {
+     "what": "fence",
+     "kind": "low",
+     "x": 0.4,
+     "y": 0.4,
+     "w": 0.6,
+     "h": 0.2
+    }
+   ],
+   "base": "fenceCorner-270.webp"
+  },
+  "fenceGate-closed-0": {
    "w": 1,
    "h": 1,
    "margin": 1,
@@ -704,9 +792,15 @@
      "h": 0.16
     }
    ],
-   "base": "fenceGate-closed.webp"
+   "passage": {
+    "x": 0.12,
+    "y": 0,
+    "w": 0.76,
+    "h": 1
+   },
+   "base": "fenceGate-closed-0.webp"
   },
-  "fenceGate-open": {
+  "fenceGate-open-0": {
    "w": 1,
    "h": 1,
    "margin": 1,
@@ -728,7 +822,81 @@
      "h": 0.24
     }
    ],
-   "base": "fenceGate-open.webp"
+   "passage": {
+    "x": 0.12,
+    "y": 0,
+    "w": 0.76,
+    "h": 1
+   },
+   "base": "fenceGate-open-0.webp"
+  },
+  "fenceGate-closed-90": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "post",
+     "kind": "low",
+     "x": 0.38,
+     "y": 0,
+     "w": 0.24,
+     "h": 0.12
+    },
+    {
+     "what": "post",
+     "kind": "low",
+     "x": 0.38,
+     "y": 0.88,
+     "w": 0.24,
+     "h": 0.12
+    },
+    {
+     "what": "gate",
+     "kind": "low",
+     "x": 0.42,
+     "y": 0.12,
+     "w": 0.16,
+     "h": 0.76
+    }
+   ],
+   "passage": {
+    "x": 0,
+    "y": 0.12,
+    "w": 1,
+    "h": 0.76
+   },
+   "base": "fenceGate-closed-90.webp"
+  },
+  "fenceGate-open-90": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "post",
+     "kind": "low",
+     "x": 0.38,
+     "y": 0,
+     "w": 0.24,
+     "h": 0.12
+    },
+    {
+     "what": "post",
+     "kind": "low",
+     "x": 0.38,
+     "y": 0.88,
+     "w": 0.24,
+     "h": 0.12
+    }
+   ],
+   "passage": {
+    "x": 0,
+    "y": 0.12,
+    "w": 1,
+    "h": 0.76
+   },
+   "base": "fenceGate-open-90.webp"
   },
   "quarryCart-loaded": {
    "w": 2,

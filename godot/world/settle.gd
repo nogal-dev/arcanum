@@ -22,23 +22,37 @@ static func lay(zone: Zone) -> void:
 	roofs.z_index = 6
 	roofs.z_as_relative = false
 	for it in list:
-		if it.has("fence"):
-			for f in fence_pieces(it): _piece(node, roofs, f.p, Vector2(f.x, f.y))
+		if it.has("pen"):
+			for f in pen_pieces(it): _piece(node, roofs, f.p, Vector2(f.x, f.y))
 		else: _piece(node, roofs, it.p, Vector2(it.x, it.y))
 	node.add_child(roofs)
 	zone.add_child(node)
 
 
-## A fence row along x as rails, one per square, with a gate at the square nearest `gate`.
-static func fence_pieces(it: Dictionary) -> Array:
+## A fenced pen as pieces, one per square around [x0, y0, x1, y1] (whole squares): a corner at each corner, rails
+## between, and an open gate on side `gate` ("n", "e", "s" or "w") at the square nearest `at`.
+static func pen_pieces(it: Dictionary) -> Array:
 	var T := TroubleArt.TILE
+	var r: Array = it.pen
+	var nx := int(round((float(r[2]) - float(r[0])) / T))
+	var ny := int(round((float(r[3]) - float(r[1])) / T))
+	var cx := func(i: int) -> float: return float(r[0]) + (i + .5) * T
+	var cy := func(j: int) -> float: return float(r[1]) + (j + .5) * T
+	var side: String = it.get("gate", "s")
+	var at: float = it.get("at", 0.0)
+	var gi := clampi(int(((at - float(r[0])) if side in ["n", "s"] else (at - float(r[1]))) / T), 1, (nx if side in ["n", "s"] else ny) - 2)
 	var out := []
-	var n := int(round((float(it.to) - float(it.from)) / T))
-	var gi := clampi(int((float(it.gate) - float(it.from)) / T), 0, n - 1) if it.has("gate") else -1
-	for i in n:
-		var c := float(it.from) + (i + .5) * T
-		var p := "fenceGate-closed" if i == gi else "fenceRail"
-		out.append({"p": p, "x": c, "y": float(it.y)})
+	# corners: rot 0 has its bars east and south, 90 south and west, 180 west and north, 270 north and east
+	out.append({"p": "fenceCorner-0", "x": cx.call(0), "y": cy.call(0)})
+	out.append({"p": "fenceCorner-90", "x": cx.call(nx - 1), "y": cy.call(0)})
+	out.append({"p": "fenceCorner-180", "x": cx.call(nx - 1), "y": cy.call(ny - 1)})
+	out.append({"p": "fenceCorner-270", "x": cx.call(0), "y": cy.call(ny - 1)})
+	for i in range(1, nx - 1):
+		for s in ["n", "s"]:
+			out.append({"p": ("fenceGate-open-0" if s == side and i == gi else "fenceRail-0"), "x": cx.call(i), "y": cy.call(0 if s == "n" else ny - 1)})
+	for j in range(1, ny - 1):
+		for s in ["w", "e"]:
+			out.append({"p": ("fenceGate-open-90" if s == side and j == gi else "fenceRail-90"), "x": cx.call(0 if s == "w" else nx - 1), "y": cy.call(j)})
 	return out
 
 
