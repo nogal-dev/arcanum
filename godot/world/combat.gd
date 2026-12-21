@@ -30,7 +30,12 @@ static func crit_chance(mods: Dictionary, form) -> float:
 
 
 ## Roll a critical tier from a chance: 0 none, 1 critical, 2 overcrit, 3 double overcrit...
+## Tests and the review sheets can fix the tier (-1: roll as usual).
+static var force_tier := -1
+
+
 static func crit_tier(chance: float) -> int:
+	if force_tier >= 0: return force_tier
 	var n := floori(maxf(0.0, chance))
 	return n + (1 if Run.rand() < chance - n else 0)
 

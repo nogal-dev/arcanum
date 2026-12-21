@@ -38,6 +38,8 @@ RECIPES = {
     "cast": {"src": [SON + "WINDDsgn_Wind, Rush, Whoosh, Long x5 01*.wav"], "len": .7, "db": -19, "fade": .25},
     "dash": {"src": [SON + "WINDDsgn_Wind, Rush, Whoosh, Long x5 01*.wav"], "len": .5, "db": -18, "fade": .2},
     "hurt": {"src": [K_IMP + "impactPunch_medium_00[0-4].ogg"], "db": -17},
+    # an overcrit as it leaves you (v0.76): a crystal ping, higher for a double overcrit (pitch in Sound.play)
+    "overcrit": {"src": [K_IMP + "impactGlass_light_00[0-4].ogg"], "db": -18},
     "fall": {"src": [K_IMP + "impactWood_heavy_00[0-4].ogg"], "db": -15},
     "level": {"src": [SON + "DSGNStngr_Power Up Bright*.wav"], "db": -17, "fade": .4},
     "learn": {"src": [SON + "MAGAngl_Magic Light Spell*.wav"], "len": 2.6, "db": -18, "fade": .8},

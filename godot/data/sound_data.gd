@@ -17,6 +17,7 @@ const SOUNDS := {
 	"cast": {"db": -3, "pv": .1, "max": 3, "gap": .05, "far": 900},
 	"dash": {"db": 0, "pv": .06, "max": 1, "gap": .1, "far": 900},
 	"hurt": {"db": 0, "pv": .08, "max": 2, "gap": .1, "far": 900},
+	"overcrit": {"db": 0, "pv": .04, "max": 2, "gap": .08, "far": 900},
 	"fall": {"db": 2, "pv": .05, "max": 1, "gap": .3},
 	"level": {"db": 0, "pv": 0, "max": 1, "gap": .5},
 	"learn": {"db": 0, "pv": 0, "max": 1, "gap": .5},

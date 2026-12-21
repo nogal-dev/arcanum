@@ -33,6 +33,18 @@ static func carried(el: String, mods: Dictionary, x: String, n: String) -> bool:
 
 
 ## A projectile with every field filled (the browser's Proj).
+## An overcrit chimes as it leaves you; a double overcrit higher and louder (v0.76).
+static func overcrit_sound(tier: int) -> void:
+	Sound.play("overcrit", Run.P.position, 0.0 if tier < 3 else 3.0, 1.0 if tier < 3 else 1.3)
+
+
+## The look a spell object casts on its rings and lines: its critical tier and element (yours only).
+static func ctx_of(o: Dictionary) -> Dictionary:
+	var m = o.get("mods")
+	if o.get("team", "player") == "enemy" or not (m is Dictionary) or int(m.get("tier", 0)) <= 0: return {}
+	return {"tier": int(m.tier), "el": o.el}
+
+
 static func proj(o: Dictionary) -> Dictionary:
 	var p := {"team": "player", "x": 0.0, "y": 0.0, "vx": 0.0, "vy": 0.0, "life": 1.0, "el": "fire", "form": "ball", "dmg": 0.0, "r": 6.0,
 		"pierce": 0, "hit": [], "child": false, "bounce": 0, "homing": false, "mods": null, "near": 9e9, "fall": 1.0, "scatter": -1.0,
@@ -126,6 +138,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	# The critical tier is rolled now, for the whole cast (owner, 21 December): every enemy this cast reaches takes
 	# the same tier, and later the spell itself will show it. Forms that strike many keep less of the chance.
 	mods.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
+	if mods.tier >= 2: overcrit_sound(mods.tier)
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
 	# Seeking: a lance bends toward an enemy near your aim (v0.69)
@@ -138,9 +151,11 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var cast := func(b: float):
 		if rn.has("gemini") and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
+	Run.fx_ctx = {"tier": mods.tier, "el": el}
 	cast.call(base)
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
+	Run.fx_ctx = {}
 
 
 static func _form(form: String, el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
@@ -668,6 +683,14 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		ch.at = far_point(Vector2(tx, ty), mods) if mods.runes.has("distance") and form in ["aura", "orbit"] else null
 	ch.held += dt
 	ch.t -= dt
+	# a held spell's critical tier lasts a second at a time (v0.76): rolled when you start, again each second
+	ch.crit_t = ch.get("crit_t", 0.0) - dt
+	if not ch.has("tier") or ch.crit_t <= 0 or ch.held <= dt:
+		ch.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
+		ch.crit_t = 1.0
+		if ch.tier >= 2: overcrit_sound(ch.tier)
+	mods.tier = ch.tier
+	Run.fx_ctx = {"tier": ch.tier, "el": el}
 	if Run.fight > 0 and not Run.zone.def.get("safe", false):
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
@@ -682,6 +705,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		"beam": _beam(ch, el, base, mods, c, a, ca, sa, dt)
 		"orbit": _orbit(ch, el, base, mods, c, dt)
 		_: _aura(ch, el, base, mods, c)
+	Run.fx_ctx = {}
 
 
 static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, ca: float, sa: float, dt: float) -> void:
@@ -804,7 +828,7 @@ static func _orbit(ch: Dictionary, el: String, base: float, mods: Dictionary, c:
 						q.life = 0.0
 						q.hit.append(P)
 						Run.ring(q.x, q.y, 14, c, .2)
-			Run.orbs.append({"x": ox, "y": oy, "r": r, "el": el})
+			Run.orbs.append({"x": ox, "y": oy, "r": r, "el": el, "tier": int(mods.get("tier", 0))})
 			for e in Run.E:
 				if e.hp <= 0 or Vector2(e.x - ox, e.y - oy).length() > e.r + r: continue
 				var last: float = Run.orbit_hit.get(e, -9.0)
@@ -817,7 +841,7 @@ static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 	var P := Run.P
 	var R: float = 100 * (1 + mods.area) * (1.25 if M("aura", "Wider aura") else 1.0)
 	var cen: Vector2 = ch.at if ch.get("at") != null else P.position  # planted where you aimed, with Distance (v0.69)
-	Run.aura = {"r": R, "el": el, "at": ch.get("at")}
+	Run.aura = {"r": R, "el": el, "at": ch.get("at"), "tier": int(mods.get("tier", 0))}
 	if ch.t <= 0:
 		ch.t = .5 * (.7 if M("aura", "Fast pulse") else 1.0) / (1 + mods.cdr)
 		# Repel pushes out, Gravity well pulls in; with both, pulses alternate.
@@ -944,6 +968,7 @@ static func update_spells(dt: float) -> void:
 
 	var spawned := []
 	for p in Run.PR:
+		Run.fx_ctx = ctx_of(p)
 		if p.homing:
 			var t := Run.nearest_enemy(p.x, p.y, 220, p.hit)
 			if t:
@@ -1070,6 +1095,7 @@ static func update_spells(dt: float) -> void:
 				p.life = .8
 				continue
 		p.life = 0.0
+	Run.fx_ctx = {}
 	# A ball that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).
 	for p in Run.PR:
 		# the Trail and Step runes act where a ball ends (v0.69)
@@ -1097,11 +1123,14 @@ static func update_spells(dt: float) -> void:
 				r.t = .01
 			continue
 		r.t -= dt
+		Run.fx_ctx = ctx_of(r)
 		if r.t <= 0: erupt(r)
+		Run.fx_ctx = {}
 	Run.TR = Run.TR.filter(func(r): return r.trap or r.t > 0)
 
 	var returning := []
 	for w in Run.WV:
+		Run.fx_ctx = ctx_of(w)
 		var wm: Dictionary = w.mods if w.mods != null else ZERO
 		var sp: float = 320 * (1 + wm.speed) * dt
 		w.x += w.dx * sp
@@ -1143,6 +1172,7 @@ static func update_spells(dt: float) -> void:
 				returning.append(b)
 	Run.WV = Run.WV.filter(func(w): return w.dist < w.max) + returning
 
+	Run.fx_ctx = {}
 	for s in Run.SU:
 		s.t -= dt
 		s.cd -= dt

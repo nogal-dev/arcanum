@@ -80,7 +80,8 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 		b.collision_layer = Zone.L_WALK | (Zone.L_MAGIC if k == "tall" else 0)
 		b.collision_mask = 0
 		for o in d.solids:
-			if o.kind != k: continue
+			# the door lets you in: the houses come furnished, and their roof fades while you are inside
+			if o.kind != k or o.get("what", "") == "door": continue
 			var cs := CollisionShape2D.new()
 			var rs := RectangleShape2D.new()
 			if o.get("shape", "") == "segment":
@@ -107,5 +108,5 @@ class Roofs extends Node2D:
 		if P == null: return
 		for it in rects:
 			var under: bool = (it[1] as Rect2).grow(10).has_point(P.position)
-			var want := .35 if under else 1.0
+			var want := .0 if (it[1] as Rect2).has_point(P.position) else .35 if under else 1.0
 			(it[0] as Sprite2D).modulate.a = move_toward((it[0] as Sprite2D).modulate.a, want, dt * 3)

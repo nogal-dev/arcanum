@@ -187,11 +187,20 @@ func drop_toast() -> void:
 
 
 # ---------- effects (world.ts) ----------
-func after(t: float, fn: Callable) -> void: delayed.append({"t": t, "fn": fn})
+## The cast being drawn (v0.76): its critical tier and element, so the rings and lines it makes wear its look. Set
+## while a cast, a flying spell, a held spell or a trap acts; carried by `after` into what it leaves for later.
+var fx_ctx := {}
+func after(t: float, fn: Callable) -> void: delayed.append({"t": t, "fn": fn, "ctx": fx_ctx})
 func ring(x: float, y: float, r: float, c, life := .35) -> void:
-	FX.append({"type": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "c": Color(c), "w": 4.0, "life": life, "t": life})
+	FX.append(_crit_fx({"type": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "c": Color(c), "w": 4.0, "life": life, "t": life}))
 func line(x: float, y: float, x2: float, y2: float, c, w := 3.0, life := .25) -> void:
-	FX.append({"type": "line", "x": x, "y": y, "x2": x2, "y2": y2, "r": 0.0, "c": Color(c), "w": w, "life": life, "t": life})
+	FX.append(_crit_fx({"type": "line", "x": x, "y": y, "x2": x2, "y2": y2, "r": 0.0, "c": Color(c), "w": w, "life": life, "t": life}))
+## Only what is drawn in the cast's own colour wears it (not the white flash of a freeze, say).
+func _crit_fx(f: Dictionary) -> Dictionary:
+	if int(fx_ctx.get("tier", 0)) > 0 and (f.c as Color).is_equal_approx(Color(MagicData.ELEMENTS[fx_ctx.el].c)):
+		f.tier = fx_ctx.tier
+		f.el = fx_ctx.el
+	return f
 func txt(x: float, y: float, s: String, c, big := false, secs := 0.0, tier := 0) -> void:
 	TX.append({"x": x, "y": y, "s": s, "c": Color(c), "t": secs if secs > 0 else 1.3 if big else .8 + .15 * mini(tier, 3), "big": big, "tier": tier})
 
@@ -245,7 +254,10 @@ func tick_effects(dt: float) -> void:
 	for d in delayed: d.t -= dt
 	var due := delayed.filter(func(d): return d.t <= 0)
 	delayed = delayed.filter(func(d): return d.t > 0)
-	for d in due: d.fn.call()
+	for d in due:
+		fx_ctx = d.get("ctx", {})
+		d.fn.call()
+	fx_ctx = {}
 	for f in FX: f.t -= dt
 	FX = FX.filter(func(f): return f.t > 0)
 	for t in TX:

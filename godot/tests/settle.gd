@@ -12,12 +12,23 @@ func run(runner) -> void:
 	await _look("", "cinder", Vector2(1000, 1400), "settle-cinder.png")
 	var n: Node = Run.zone.get_node_or_null("Settle")
 	t.check(n != null and n.get_child_count() > 10, "Wenna's farm: house, shed and fence")
-	# walls stop you: walk into the house from the south, below its wall but off its door
-	t.player().position = Vector2(820, 1230)
-	for i in 40:
-		t.player().position.y -= 4
-		t.player().move_and_slide() if t.player().has_method("move_and_slide") else null
+	# in through the door: the house (centre 760, 1100; 4 x 3 squares) has its door in the south wall, second square
+	var P: Player = t.player()
+	P.position = Vector2(664 + 48 * 1.5, 1172 + 40)
+	for i in 50:
+		P.velocity = Vector2(0, -160)
+		P.move_and_slide()
 		await t.step(1)
+	t.check(P.position.y < 1150, "you walk in through Wenna's door: y %.0f" % P.position.y)
+	await t.step(30)
+	await t.shot("settle-inside.png")
+	# and the wall beside the door stops you
+	P.position = Vector2(664 + 48 * 3.5, 1172 + 40)
+	for i in 50:
+		P.velocity = Vector2(0, -160)
+		P.move_and_slide()
+		await t.step(1)
+	t.check(P.position.y > 1172, "the wall beside the door stops you: y %.0f" % P.position.y)
 	await _look("", "rime", Vector2(1950, 760), "settle-rime.png")
 	t.check(Run.zone.has_node("Settle"), "the hamlet is laid around the well")
 

@@ -49,6 +49,7 @@ func _ground() -> void:
 	for r in Run.TR:
 		var c := C(r.el)
 		var at := Vector2(r.x, r.y)
+		if r.team == "player" and _tier_of(r) > 0: _dashed_circle(at, r.r, rim(r.el), 4, 3 if r.trap else 7, 7 if r.trap else 5)
 		_dashed_circle(at, r.r, c, 2, 3 if r.trap else 7, 7 if r.trap else 5)
 		draw_circle(at, r.r, Color(c, .25 if r.team == "enemy" else .15))
 	for z in Run.ZN:
@@ -167,40 +168,181 @@ func _air() -> void:
 		for s in 13:
 			var u := s / 12.0
 			pts.append(a.lerp(ctl, u).lerp(ctl.lerp(b, u), u))
+		var wt := _tier_of(w)
+		if wt > 0: draw_polyline(pts, Color(rim(w.el), .9), 11, true)
 		draw_polyline(pts, Color(C(w.el), .85), 6, true)
+		if wt >= 2: _motes_on(pts, w.el, wt, Run.time)
 	# the Forgemother's circling orbs
 	for o in Run.EO:
 		var c := C(o.el)
 		draw_circle(Vector2(o.x, o.y), 16, Color(c, .35))
 		draw_circle(Vector2(o.x, o.y), 9, c)
 	for p in Run.PR:
-		var c := C(p.el)
-		draw_circle(Vector2(p.x, p.y), p.r + 5, Color(c, .3))
-		draw_circle(Vector2(p.x, p.y), p.r, c)
+		var m = p.get("mods")
+		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
+		ball(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01))
 	for f in Run.FX:
 		var a: float = f.t / f.life
 		var c := Color(f.c, f.c.a * a)
-		if f.type == "ring": _ring_line(Vector2(f.x, f.y), maxf(.5, f.r * (1.1 - a * .3)), c, 4)
-		else: draw_line(Vector2(f.x, f.y), Vector2(f.x2, f.y2), c, f.w, true)
+		var ft: int = int(f.get("tier", 0))
+		if f.type == "ring":
+			var rr := maxf(.5, f.r * (1.1 - a * .3))
+			# a ring still spreading is drawn anew each step: its rim stays thin and its sparks wait for the full ring
+			var spreading: bool = f.life <= .1
+			if ft > 0: _ring_line(Vector2(f.x, f.y), rr, Color(rim(f.el), a * (.5 if spreading else 1.0)), 5.0 if spreading else 8.0)
+			_ring_line(Vector2(f.x, f.y), rr, c, 4)
+			if ft >= 2 and rr > 12 and not spreading:
+				var n := clampi(int(rr / 16), 6, 28)
+				var pts := PackedVector2Array()
+				for i in n + 1: pts.append(Vector2(f.x, f.y) + Vector2(cos(i * TAU / n + Run.time * 2), sin(i * TAU / n + Run.time * 2)) * rr)
+				_motes_on(pts, f.el, ft, Run.time, a)
+		else:
+			var p1 := Vector2(f.x, f.y)
+			var p2 := Vector2(f.x2, f.y2)
+			if ft > 0: draw_line(p1, p2, Color(rim(f.el), a), f.w + 5, true)
+			draw_line(p1, p2, c, f.w, true)
+			if ft >= 2: _motes_on(PackedVector2Array([p1, p2]), f.el, ft, Run.time, a)
 	var P := Run.P
 	if P == null: return
 	if Run.aura.r > 0:
 		var c := C(Run.aura.el)
 		var ac: Vector2 = Run.aura.at if Run.aura.get("at") != null else P.position
 		draw_circle(ac, Run.aura.r, Color(c, .12 + .05 * sin(Run.time * 8)))
+		var at_: int = int(Run.aura.get("tier", 0))
+		if at_ > 0: _ring_line(ac, Run.aura.r, Color(rim(Run.aura.el), .8), 5)
 		_ring_line(ac, Run.aura.r, Color(c, .6), 2)
-	for o in Run.orbs:
-		var c := C(o.el)
-		draw_circle(Vector2(o.x, o.y), o.r + 5, Color(c, .3))
-		draw_circle(Vector2(o.x, o.y), o.r, c)
+		if at_ >= 2:
+			var pts := PackedVector2Array()
+			for i in 17: pts.append(ac + Vector2(cos(i * TAU / 16 + Run.time), sin(i * TAU / 16 + Run.time)) * Run.aura.r)
+			_motes_on(pts, Run.aura.el, at_, Run.time)
+	for o in Run.orbs: ball(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01)
 	var s := Run.shield
 	if s.t > 0:
 		var c := C(s.el)
 		var perfect: bool = s.age <= .2
 		var al := minf(1, s.t / .1) * (1.0 if perfect else .8)
 		draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(c, al * .25), 22, true)
+		var st := _tier_of(s)
+		if st > 0: draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(rim(s.el), al), (9 if perfect else 6) + 5, true)
 		draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(c, al), 9 if perfect else 6, true)
 		if perfect: draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color.WHITE, 2, true)
+
+
+## A critical cast looks different from the gem on (v0.76, owner's idea): each element has a second shade, its rim; a
+## critical wears the rim, an overcrit adds a pulsing halo and sparks that circle it, a double overcrit a second ring
+## of sparks turning the other way and a flare behind.
+const RIM := {"fire": "#d0202a", "steel": "#4d6f9e", "earth": "#7a4a20", "plant": "#2c8a3a", "water": "#1640b8",
+	"frost": "#ffffff", "wind": "#7fcfc4", "lightning": "#a87cff", "steam": "#d9707e", "sand": "#b07a2a"}
+
+
+static func rim(el: String) -> Color: return Color(RIM.get(el, "#ffffff"))
+
+
+static func ball(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float) -> void:
+	var c := C(el)
+	if tier <= 0:
+		ci.draw_circle(at, r + 5, Color(c, .3))
+		ci.draw_circle(at, r, c)
+		return
+	var k := rim(el)
+	if tier >= 3:
+		# the flare: four long points behind, turning slowly
+		for i in 4:
+			var a := t * .8 + i * PI / 2
+			var d := Vector2(cos(a), sin(a))
+			var n := d.orthogonal() * r * .35
+			ci.draw_colored_polygon(PackedVector2Array([at + n, at + d * r * 3.2, at - n]), Color(c.lightened(.5), .55))
+	if tier >= 2:
+		var pulse := .5 + .5 * sin(t * 10)
+		ci.draw_circle(at, r * (2.1 + .35 * pulse), Color(k, .18 + .12 * pulse))
+	ci.draw_circle(at, r + 7, Color(c, .38))
+	ci.draw_circle(at, r + 2.5, k)
+	ci.draw_circle(at, r, c)
+	ci.draw_circle(at - Vector2(r, r) * .25, r * .45, Color(c.lightened(.6), .9))
+	if tier >= 2: _sparks(ci, at, r * 1.8, 5, t * 5, k, c, el if motes else "")
+	if tier >= 3: _sparks(ci, at, r * 2.5, 7, -t * 3.5, c.lightened(.4), k, el if motes else "")
+
+
+static func _tier_of(o: Dictionary) -> int:
+	var m = o.get("mods")
+	return int(m.get("tier", 0)) if m is Dictionary and o.get("team", "player") != "enemy" else 0
+
+
+## The element's sparks strung along a path (a lance, a ring, a wave), drifting along it; more for a double overcrit.
+func _motes_on(pts: PackedVector2Array, el: String, tier: int, t: float, a := 1.0) -> void:
+	var L := 0.0
+	for i in pts.size() - 1: L += pts[i].distance_to(pts[i + 1])
+	if L < 1: return
+	var gap := 30.0 if tier >= 3 else 44.0
+	var k := rim(el)
+	var c := C(el)
+	var s := fposmod(t * 40, gap)
+	var j := 0
+	while s < L:
+		var u := s
+		for i in pts.size() - 1:
+			var seg := pts[i].distance_to(pts[i + 1])
+			if u <= seg:
+				var d := (pts[i + 1] - pts[i]) / maxf(seg, .001)
+				var side := d.orthogonal() * (5.0 if j % 2 == 0 else -5.0)
+				_mote(self, pts[i] + d * u + side, side.normalized(), el, Color(k if j % 2 == 0 else c.lightened(.3), a), Color(k, a), j)
+				break
+			u -= seg
+		s += gap
+		j += 1
+
+
+## Sparks in the element's own shape (sheet B) or plain dots (sheet A).
+static var motes := true
+
+
+static func _sparks(ci: CanvasItem, at: Vector2, R: float, n: int, a0: float, fill: Color, edge: Color, el: String) -> void:
+	for i in n:
+		var a := a0 + i * TAU / n
+		var p := at + Vector2(cos(a), sin(a)) * R
+		var d := Vector2(cos(a), sin(a))
+		if el == "": 
+			ci.draw_circle(p, 3.2, edge)
+			ci.draw_circle(p, 2.2, fill)
+		else: _mote(ci, p, d, el, fill, edge, i)
+
+
+## One spark shaped by its element: flames lick outward, drops fall, shards glint, leaves turn, bolts crackle.
+static func _mote(ci: CanvasItem, p: Vector2, d: Vector2, el: String, fill: Color, edge: Color, i: int) -> void:
+	var n := d.orthogonal()
+	var poly := func(pts: Array, col: Color) -> void:
+		var pv := PackedVector2Array(pts)
+		ci.draw_colored_polygon(pv, col)
+		pv.append(pv[0])
+		ci.draw_polyline(pv, Color(edge, .9), 1.0, true)
+	match el:
+		"fire":
+			poly.call([p - n * 2.6, p + d * 6.5, p + n * 2.6, p - d * 2.2], fill)
+		"water":
+			ci.draw_circle(p, 2.6, fill)
+			poly.call([p - n * 2.2 - d * .5, p - d * 5.5, p + n * 2.2 - d * .5], fill)
+		"frost":
+			poly.call([p + d * 5, p + n * 1.8, p - d * 3, p - n * 1.8], fill)
+		"wind":
+			ci.draw_arc(p, 4.5, atan2(d.y, d.x) + .4, atan2(d.y, d.x) + 2.4, 8, fill, 2.0, true)
+		"earth":
+			var pts := []
+			for k in 5: pts.append(p + Vector2(cos(k * 1.26 + i), sin(k * 1.26 + i)) * (2.4 + hh(k + i) * 1.6))
+			poly.call(pts, fill)
+		"steel":
+			poly.call([p + d * 6.5, p + n * 1.3, p - d * 3.5, p - n * 1.3], fill)
+		"plant":
+			poly.call([p + d * 5, p + n * 2.6 + d * 1, p - d * 3, p - n * 2.6 + d * 1], fill)
+		"lightning":
+			ci.draw_polyline(PackedVector2Array([p - d * 4 + n * 2, p + n * -2, p + d * 1 + n * 2, p + d * 5 - n * 1]), fill, 2.0, true)
+		"steam":
+			ci.draw_circle(p, 3.4, Color(fill, .6))
+			ci.draw_circle(p + n * 2.5 + d, 2.4, Color(fill, .6))
+		"sand":
+			for k in 3: ci.draw_circle(p + (n * (k - 1) * 2.4) + d * (k % 2) * 1.5, 1.4, edge)
+		_:
+			ci.draw_circle(p, 3.2, edge)
+			ci.draw_circle(p, 2.2, fill)
 
 
 func _text() -> void:
