@@ -55,7 +55,7 @@ const TWIN_OFF := 55.0
 const CHESTS := [
 	{"id": "forge", "zone": "forge3", "x": 1280, "y": 130, "rune": "trail"},
 	{"id": "archive", "zone": "archive3", "x": 1280, "y": 130, "rune": "resonance"},
-	{"id": "spire", "zone": "spire3", "x": 1280, "y": 130, "rune": "step"},
+	{"id": "spire", "zone": "spire3", "x": 1776, "y": 576, "rune": "step"},  # the hidden room behind the rod (v0.72)
 	{"id": "deep", "zone": "deep3", "x": 1280, "y": 130, "rune": "inversion"},
 	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "rune": "seeking"},
 	{"id": "keep", "zone": "gallows", "x": 1500, "y": 1700, "rune": "gemini"},

@@ -3,7 +3,7 @@ extends RefCounted
 ## opens), wind magic turning a mill, riding the current up, falling off an arch, the gallery's two mills, the waystone.
 ## Run one part alone: node tools/godot/test.mjs spire <part>
 
-const PARTS := ["hall", "magic", "ride", "fall", "gallery", "heavy", "waystone", "look"]
+const PARTS := ["hall", "magic", "ride", "fall", "gallery", "heavy", "waystone", "drawbridge", "rod", "belfry", "summit", "look"]
 var t
 var main
 
@@ -75,7 +75,7 @@ func _ride() -> void:
 	t.check(main.world.zone.id == "spire2", "the gallery's grille is still shut: you stay")
 	Save.d.spire.open.append(2)
 	await t.step(int(SpireData.RISE * 60) + 20)
-	t.check(main.world.zone.id == SpireData.ABOVE.zone, "with it open, on up to the floor above")
+	t.check(main.world.zone.id == "spire3", "with it open, on up to the bridge")
 	main.world.test_input = {}
 
 
@@ -166,6 +166,108 @@ func _waystone() -> void:
 	t.check(main.world.zone.id == "spire1" and main.world.player.position.distance_to(Spire.at(SpireData.FLOORS[1].waystone)) < 120, "falling in a fight up here, you come back at it")
 
 
+## v0.72: the bridge. The drawbridge's mill lowers the span for good; the twin tower's mill opens the grille.
+func _drawbridge() -> void:
+	await _at("spire3", SpireData.C + Vector2(0, 200))
+	var zone: Zone = main.world.zone
+	var mid := Spire.at(SpireData.FLOORS[3].draws[0].at)
+	t.check(not Spire.ground(zone, mid), "the drawbridge is up: open air where it would lie")
+	Save.d.spire.vanes["3:0"] = 4
+	_gust(4)
+	await t.step(30)
+	t.check(Spire.lowered(3, 0) and Spire.ground(zone, mid), "the gust from the north-east arch, sent west by the vane, turns the mill: the drawbridge comes down")
+	t.check(not Spire.is_open(3), "that mill only lowers the drawbridge")
+	Save.d.spire.vanes["3:1"] = 0
+	_gust(5)
+	await t.step(30)
+	t.check(Spire.is_open(3), "in the twin tower, the gust sent east turns its mill: the grille over the shaft opens")
+	# with it raised, the bridge ends in the air
+	await _at("spire3", mid + Vector2(0, 90))
+	main.world.test_input = {"move": Vector2.UP}
+	await t.step(40)
+	main.world.test_input = {}
+	t.check(main.world.zone.id == "spire1", "walking on off the end of a raised drawbridge: down to the foot of the tower")
+
+
+## The lightning rod opens the hidden room, where the Step rune's chest waits.
+func _rod() -> void:
+	await _at("spire3", Spire.at([-4.0, -38.0]), {"draws": ["3:0"]})
+	var zone: Zone = main.world.zone
+	var door := Spire.at(SpireData.FLOORS[3].doors[0].at)
+	var P: Player = main.world.player
+	t.check(Spire.gate(zone, door + Vector2(40, 0), Vector2(-300, 0), .1, P.r, false).x == 0, "the hidden door is a wall")
+	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Run.cds[0] = 0
+	P.mana = P.max_mana
+	var rod := Spire.at(SpireData.FLOORS[3].rod.at)
+	Spells.cast_slot(0, rod.x, rod.y)
+	await t.step(40)
+	t.check(not Spire.door_open(3, 0), "wind does nothing to the rod")
+	Save.d.slots[0] = {"el": "lightning", "form": "ball", "inf": null, "carry": []}
+	Run.cds[0] = 0
+	P.mana = P.max_mana
+	Spells.cast_slot(0, rod.x, rod.y)
+	await t.step(40)
+	t.check(Spire.door_open(3, 0), "lightning on the rod slides the door open")
+	t.check(Spire.gate(zone, door + Vector2(40, 0), Vector2(-300, 0), .1, P.r, false).x != 0, "and you can walk through")
+	var ch: Dictionary = RuneData.CHESTS.filter(func(c): return c.id == "spire")[0]
+	t.check(ch.zone == "spire3" and Spire.ground(zone, Vector2(ch.x, ch.y)), "the Step rune's chest stands in the hidden room")
+	await t.step(20)
+	await t.shot("v072-rod.png")
+
+
+## The belfry: the tower plays its tune; ring it with the gusts (vanes turned so only the right bells sound) or with
+## wind magic; a wrong bell breaks it.
+func _belfry() -> void:
+	await _at("spire4", SpireData.C + Vector2(0, 200))
+	Spire.w.t = 0.6
+	await t.step(int((1.5 + SpireData.NOTE) * 60) + 10)
+	t.check(Spire.w.bells[0].swing > 0, "the tower plays its tune: the first bell swings")
+	# wind magic on a bell rings it
+	var P: Player = main.world.player
+	var b0: Enemy = Spire.w.bells[0].e
+	P.position = b0.position + Vector2(-200, 200)
+	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Run.cds[0] = 0
+	P.mana = P.max_mana
+	Spire.w.tune.play = -1.0
+	Spells.cast_slot(0, b0.x, b0.y)
+	await _calm(30)
+	t.check(Spire.w.tune.i == 1, "a wind ball rings the first bell of the tune")
+	Spire.hit(Spire.w.bells[1].e, "wind", "ball")
+	t.check(Spire.w.tune.i == 0, "a wrong bell: the tune falls apart")
+	# the gusts alone: the vanes of the three bells in the tune turned to them, the fourth away
+	Save.d.spire.vanes["4:0"] = 3
+	Save.d.spire.vanes["4:2"] = 7
+	Save.d.spire.vanes["4:3"] = 1
+	for k in 4:
+		_gust(k)
+		await t.step(40)
+	t.check(Spire.is_open(4), "the gusts ring the tune, bell by bell: the current rises to the summit")
+	await t.shot("v072-belfry.png")
+
+
+## The summit: the current sets you down before the Sovereign; it gives its seal; the current takes you back down.
+func _summit() -> void:
+	await _at("spire4", SpireData.C + Vector2(0, 40), {"open": [1, 2, 3, 4]})
+	main.world.test_input = {"move": Vector2.ZERO}
+	await t.step(int(SpireData.RISE * 60) + 20)
+	t.check(main.world.zone.id == "spireboss", "standing in the open shaft of the belfry, the current lifts you to the summit")
+	var boss: Array = Run.E.filter(func(e): return e.tier == "boss")
+	t.check(boss.size() == 1 and boss[0].def.id == "sovereign", "the Gale Sovereign waits on its dais")
+	await t.step(30)
+	await t.shot("v072-summit.png")
+	Save.d.seals.erase("gales")
+	for e in Run.E:
+		if e.trouble == "": e.hp = 0
+	await t.step(5)
+	t.check(Save.d.seals.has("gales"), "the Sovereign gives its seal")
+	main.world.player.position = Spire.at(SpireData.FLOORS[5].summit.arrive)
+	await t.step(int((SpireData.RISE + 1.0) * 60) + 20)
+	main.world.test_input = {}
+	t.check(main.world.zone.id == "spire1", "standing in the current on the summit, it carries you back down to the hall")
+
+
 func _look() -> void:
 	await t.from_save("late", "spire1", Vector2(2400, 4084), {})
 	await t.step(60)
@@ -174,8 +276,8 @@ func _look() -> void:
 	await t.step(60)
 	await t.shot("v071-bridge.png")
 	# from far above, both floors whole
-	for f in [1, 2]:
-		await t.from_save("late", "spire%d" % f, SpireData.C + Vector2(0, 300), {"spire": {"open": [1] if f == 1 else []}})
+	for f in [1, 2, 3, 4, 5]:
+		await t.from_save("late", SpireData.FLOORS[f].zone, SpireData.C + Vector2(0, 300), {"spire": {"open": [1] if f == 1 else []}})
 		var cam: Camera2D = main.world.camera
 		cam.zoom = Vector2.ONE * .19
 		cam.limit_left = -100000
@@ -185,6 +287,10 @@ func _look() -> void:
 		main.world.player.position = SpireData.C + Vector2(300 if f == 2 else 0, 300)
 		cam.reset_smoothing()
 		Spire.w.t = 4 * (SpireData.WARN + SpireData.BLOW + SpireData.GAP) + SpireData.WARN + .3 if f == 1 else 5 * (SpireData.WARN + SpireData.BLOW + SpireData.GAP) + SpireData.WARN + .3
+		if f == 3:
+			cam.zoom = Vector2.ONE * .15
+			main.world.player.position = SpireData.C + Vector2(0, -700)
+			cam.reset_smoothing()
 		await t.step(30)
-		await t.shot("v071-floor%d.png" % f)
+		await t.shot("v07%d-floor%d.png" % [1 if f <= 2 else 2, f])
 		cam.zoom = Vector2.ONE

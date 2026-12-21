@@ -601,6 +601,1111 @@
      ]
     }
    }
+  },
+  "3": {
+   "turrets": [
+    {
+     "at": [
+      0,
+      -38
+     ],
+     "file": "turret-3-0.webp",
+     "parts": {
+      "r": 9,
+      "center": [
+       9,
+       9
+      ],
+      "openings": [
+       {
+        "a": 270,
+        "w": 2.5,
+        "a0": 261.83,
+        "a1": 278.17
+       },
+       {
+        "a": 90,
+        "w": 4,
+        "a0": 76.93,
+        "a1": 103.07
+       },
+       {
+        "a": 180,
+        "w": 2,
+        "a0": 173.47,
+        "a1": 186.53
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 9,
+        "cy": 9,
+        "r": 8.77,
+        "thick": 0.46,
+        "a0": 103.1,
+        "a1": 173.5
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 9,
+        "cy": 9,
+        "r": 8.77,
+        "thick": 0.46,
+        "a0": 186.5,
+        "a1": 261.8
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 9,
+        "cy": 9,
+        "r": 8.77,
+        "thick": 0.46,
+        "a0": 278.2,
+        "a1": 436.9
+       }
+      ]
+     }
+    },
+    {
+     "at": [
+      -13,
+      -38
+     ],
+     "file": "turret-3-1.webp",
+     "parts": {
+      "r": 4.5,
+      "center": [
+       4.5,
+       4.5
+      ],
+      "openings": [
+       {
+        "a": 0,
+        "w": 2,
+        "a0": -13.42,
+        "a1": 13.42
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 4.5,
+        "cy": 4.5,
+        "r": 4.27,
+        "thick": 0.46,
+        "a0": 13.4,
+        "a1": 346.6
+       }
+      ]
+     }
+    }
+   ],
+   "bridges": [
+    {
+     "path": [
+      [
+       0,
+       -17
+      ],
+      [
+       0,
+       -26
+      ]
+     ],
+     "w": 4,
+     "file": "bridge-3-0.webp",
+     "x": -3,
+     "y": -30,
+     "solids": [
+      {
+       "what": "abutment",
+       "kind": "low",
+       "shape": "segment",
+       "x1": 1.7700000000000031,
+       "y1": -16.4,
+       "x2": 1.7700000000000031,
+       "y2": -17.4,
+       "thick": 0.84
+      },
+      {
+       "what": "abutment",
+       "kind": "low",
+       "shape": "segment",
+       "x1": -1.7700000000000031,
+       "y1": -16.4,
+       "x2": -1.7700000000000031,
+       "y2": -17.4,
+       "thick": 0.84
+      },
+      {
+       "what": "abutment",
+       "kind": "low",
+       "shape": "segment",
+       "x1": 1.7700000000000031,
+       "y1": -26.6,
+       "x2": 1.7700000000000031,
+       "y2": -25.6,
+       "thick": 0.84
+      },
+      {
+       "what": "abutment",
+       "kind": "low",
+       "shape": "segment",
+       "x1": -1.7700000000000031,
+       "y1": -26.6,
+       "x2": -1.7700000000000031,
+       "y2": -25.6,
+       "thick": 0.84
+      }
+     ]
+    }
+   ],
+   "ring": {
+    "file": "ring-3.webp",
+    "parts": {
+     "r": 18,
+     "shaft": 4,
+     "center": [
+      18,
+      18
+     ],
+     "openings": [
+      {
+       "a": 30,
+       "w": 2.5,
+       "a0": 25.97,
+       "a1": 34.03
+      },
+      {
+       "a": 90,
+       "w": 2.5,
+       "a0": 85.97,
+       "a1": 94.03
+      },
+      {
+       "a": 150,
+       "w": 2.5,
+       "a0": 145.97,
+       "a1": 154.03
+      },
+      {
+       "a": 210,
+       "w": 2.5,
+       "a0": 205.97,
+       "a1": 214.03
+      },
+      {
+       "a": 330,
+       "w": 2.5,
+       "a0": 325.97,
+       "a1": 334.03
+      },
+      {
+       "a": 270,
+       "w": 4,
+       "a0": 263.55,
+       "a1": 276.45
+      }
+     ],
+     "solids": [
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 35.1,
+       "a1": 84.9
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 95.1,
+       "a1": 144.9
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 155.1,
+       "a1": 204.9
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 215.1,
+       "a1": 262.5
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 277.5,
+       "a1": 324.9
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 335.1,
+       "a1": 384.9
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 34.08,
+       "cy": 25.45,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 32.49,
+       "cy": 28.2,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 19.58,
+       "cy": 35.65,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 16.42,
+       "cy": 35.65,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 3.51,
+       "cy": 28.2,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 1.92,
+       "cy": 25.45,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 1.92,
+       "cy": 10.55,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 3.51,
+       "cy": 7.8,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 32.49,
+       "cy": 7.8,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 34.08,
+       "cy": 10.55,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 15.67,
+       "cy": 0.43,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 20.33,
+       "cy": 0.43,
+       "r": 0.34
+      },
+      {
+       "what": "curb",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 4.17,
+       "thick": 0.34,
+       "a0": 0,
+       "a1": 360
+      }
+     ]
+    }
+   }
+  },
+  "4": {
+   "turrets": [
+    {
+     "at": [
+      13.79,
+      -13.79
+     ],
+     "file": "turret-4-0.webp",
+     "parts": {
+      "r": 5,
+      "center": [
+       5,
+       5
+      ],
+      "openings": [
+       {
+        "a": 315,
+        "w": 2.5,
+        "a0": 299.99,
+        "a1": 330.01
+       },
+       {
+        "a": 135,
+        "w": 3,
+        "a0": 116.98,
+        "a1": 153.02
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 153,
+        "a1": 300
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 330,
+        "a1": 477
+       }
+      ]
+     }
+    },
+    {
+     "at": [
+      13.79,
+      13.79
+     ],
+     "file": "turret-4-1.webp",
+     "parts": {
+      "r": 5,
+      "center": [
+       5,
+       5
+      ],
+      "openings": [
+       {
+        "a": 45,
+        "w": 2.5,
+        "a0": 29.99,
+        "a1": 60.01
+       },
+       {
+        "a": 225,
+        "w": 3,
+        "a0": 206.98,
+        "a1": 243.02
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 60,
+        "a1": 207
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 243,
+        "a1": 390
+       }
+      ]
+     }
+    },
+    {
+     "at": [
+      -13.79,
+      13.79
+     ],
+     "file": "turret-4-2.webp",
+     "parts": {
+      "r": 5,
+      "center": [
+       5,
+       5
+      ],
+      "openings": [
+       {
+        "a": 135,
+        "w": 2.5,
+        "a0": 119.99,
+        "a1": 150.01
+       },
+       {
+        "a": 315,
+        "w": 3,
+        "a0": 296.98,
+        "a1": 333.02
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 150,
+        "a1": 297
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 333,
+        "a1": 480
+       }
+      ]
+     }
+    },
+    {
+     "at": [
+      -13.79,
+      -13.79
+     ],
+     "file": "turret-4-3.webp",
+     "parts": {
+      "r": 5,
+      "center": [
+       5,
+       5
+      ],
+      "openings": [
+       {
+        "a": 225,
+        "w": 2.5,
+        "a0": 209.99,
+        "a1": 240.01
+       },
+       {
+        "a": 45,
+        "w": 3,
+        "a0": 26.98,
+        "a1": 63.02
+       }
+      ],
+      "solids": [
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 63,
+        "a1": 210
+       },
+       {
+        "what": "parapet",
+        "kind": "low",
+        "shape": "arc",
+        "cx": 5,
+        "cy": 5,
+        "r": 4.77,
+        "thick": 0.46,
+        "a0": 240,
+        "a1": 387
+       }
+      ]
+     }
+    }
+   ],
+   "bridges": [],
+   "ring": {
+    "file": "ring-4.webp",
+    "parts": {
+     "r": 16,
+     "shaft": 4,
+     "center": [
+      16,
+      16
+     ],
+     "openings": [
+      {
+       "a": 0,
+       "w": 2.5,
+       "a0": -4.54,
+       "a1": 4.54
+      },
+      {
+       "a": 90,
+       "w": 2.5,
+       "a0": 85.46,
+       "a1": 94.54
+      },
+      {
+       "a": 180,
+       "w": 2.5,
+       "a0": 175.46,
+       "a1": 184.54
+      },
+      {
+       "a": 270,
+       "w": 2.5,
+       "a0": 265.46,
+       "a1": 274.54
+      },
+      {
+       "a": 315,
+       "w": 3,
+       "a0": 309.55,
+       "a1": 320.45
+      },
+      {
+       "a": 45,
+       "w": 3,
+       "a0": 39.55,
+       "a1": 50.45
+      },
+      {
+       "a": 135,
+       "w": 3,
+       "a0": 129.55,
+       "a1": 140.45
+      },
+      {
+       "a": 225,
+       "w": 3,
+       "a0": 219.55,
+       "a1": 230.45
+      }
+     ],
+     "solids": [
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 51.7,
+       "a1": 84.2
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 95.8,
+       "a1": 128.3
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 141.7,
+       "a1": 174.2
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 185.8,
+       "a1": 218.3
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 231.7,
+       "a1": 264.2
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 275.8,
+       "a1": 308.3
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 321.7,
+       "a1": 354.2
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 15.77,
+       "thick": 0.46,
+       "a0": 5.8,
+       "a1": 38.3
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 31.64,
+       "cy": 14.42,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 31.64,
+       "cy": 17.58,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 17.58,
+       "cy": 31.64,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 14.42,
+       "cy": 31.64,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 0.36,
+       "cy": 17.58,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 0.36,
+       "cy": 14.42,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 14.42,
+       "cy": 0.36,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 17.58,
+       "cy": 0.36,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 25.75,
+       "cy": 3.67,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 28.33,
+       "cy": 6.25,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 28.33,
+       "cy": 25.75,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 25.75,
+       "cy": 28.33,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 6.25,
+       "cy": 28.33,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 3.67,
+       "cy": 25.75,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 3.67,
+       "cy": 6.25,
+       "r": 0.34
+      },
+      {
+       "what": "pillar",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 6.25,
+       "cy": 3.67,
+       "r": 0.34
+      },
+      {
+       "what": "curb",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 16,
+       "cy": 16,
+       "r": 4.17,
+       "thick": 0.34,
+       "a0": 0,
+       "a1": 360
+      }
+     ]
+    }
+   }
+  },
+  "5": {
+   "turrets": [],
+   "bridges": [],
+   "summit": {
+    "file": "summit.webp",
+    "parts": {
+     "r": 18,
+     "center": [
+      18,
+      18
+     ],
+     "seed": 5,
+     "dais": {
+      "cx": 18,
+      "cy": 18,
+      "r": 3
+     },
+     "openings": [
+      {
+       "a": 27.82,
+       "w": 1.9713838267140091,
+       "a0": 24.64,
+       "a1": 31
+      },
+      {
+       "a": 82.43,
+       "w": 1.6213567232247441,
+       "a0": 79.82,
+       "a1": 85.05
+      },
+      {
+       "a": 141.32,
+       "w": 3.272265838785097,
+       "a0": 136.04,
+       "a1": 146.59
+      },
+      {
+       "a": 196.49,
+       "w": 3.7546159005723894,
+       "a0": 190.44,
+       "a1": 202.54
+      },
+      {
+       "a": 248.26,
+       "w": 3.427644877322018,
+       "a0": 242.73,
+       "a1": 253.79
+      },
+      {
+       "a": 326.66,
+       "w": 3.1174561392050233,
+       "a0": 321.64,
+       "a1": 331.69
+      }
+     ],
+     "solids": [
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 31,
+       "a1": 79.8
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 85,
+       "a1": 136
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 146.6,
+       "a1": 190.4
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 202.5,
+       "a1": 242.7
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 253.8,
+       "a1": 321.6
+      },
+      {
+       "what": "parapet",
+       "kind": "low",
+       "shape": "arc",
+       "cx": 18,
+       "cy": 18,
+       "r": 17.77,
+       "thick": 0.46,
+       "a0": 331.7,
+       "a1": 384.6
+      },
+      {
+       "what": "column",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 27.99,
+       "cy": 22.09,
+       "r": 0.8
+      },
+      {
+       "what": "brokenColumn",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 22.37,
+       "cy": 27.88,
+       "r": 0.84
+      },
+      {
+       "what": "column",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 13.4,
+       "cy": 27.77,
+       "r": 0.8
+      },
+      {
+       "what": "base",
+       "kind": "low",
+       "shape": "circle",
+       "cx": 8.13,
+       "cy": 22.39,
+       "r": 0.8
+      },
+      {
+       "what": "fallenColumn",
+       "kind": "low",
+       "shape": "segment",
+       "x1": 7.22,
+       "y1": 22.79,
+       "x2": 4.11,
+       "y2": 24.17,
+       "thick": 1
+      },
+      {
+       "what": "brokenColumn",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 8.15,
+       "cy": 13.56,
+       "r": 0.84
+      },
+      {
+       "what": "column",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 14.14,
+       "cy": 7.91,
+       "r": 0.8
+      },
+      {
+       "what": "base",
+       "kind": "low",
+       "shape": "circle",
+       "cx": 21.84,
+       "cy": 7.9,
+       "r": 0.8
+      },
+      {
+       "what": "fallenColumn",
+       "kind": "low",
+       "shape": "segment",
+       "x1": 22.19,
+       "y1": 6.97,
+       "x2": 23.4,
+       "y2": 3.79,
+       "thick": 1
+      },
+      {
+       "what": "brokenColumn",
+       "kind": "tall",
+       "shape": "circle",
+       "cx": 27.72,
+       "cy": 13.3,
+       "r": 0.84
+      }
+     ]
+    }
+   }
   }
  },
  "mill": {
@@ -623,6 +1728,49 @@
   "file": "clouds.webp",
   "px": 60,
   "w": 100
+ },
+ "draw": {
+  "down": "draw-down.webp",
+  "up": "draw-up.webp"
+ },
+ "door": {
+  "hidden": "door-hidden.webp",
+  "open": "door-open.webp"
+ },
+ "rod": {
+  "dormant": "rod-dormant.webp",
+  "charged": "rod-charged.webp"
+ },
+ "bell": {
+  "frame": "bell-frame.webp",
+  "bell": "bell.webp",
+  "ringing": "bell-ringing.webp",
+  "solids": [
+   {
+    "what": "pillar",
+    "kind": "tall",
+    "x": 0,
+    "y": 0.7,
+    "w": 0.44,
+    "h": 0.6
+   },
+   {
+    "what": "pillar",
+    "kind": "tall",
+    "x": 1.56,
+    "y": 0.7,
+    "w": 0.44,
+    "h": 0.6
+   },
+   {
+    "what": "bell",
+    "kind": "tall",
+    "shape": "circle",
+    "cx": 1,
+    "cy": 1,
+    "r": 0.58
+   }
+  ]
  },
  "column": {
   "standing": "column-standing.webp",

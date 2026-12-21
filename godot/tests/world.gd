@@ -178,8 +178,15 @@ func _dungeon(d: Dictionary) -> void:
 	var key: String = d.key
 	var seals: int = Save.d.seals.size()
 	for n in range(1, 5):
-		# the Sky Spire's own floors (v0.71) have no seals or old gusts: tests/spire.gd plays them
-		if key == "spire" and n <= 2: continue
+		# the Sky Spire is our own since v0.72 (no seals on the floors, no old gusts): tests/spire.gd plays it whole;
+		# here only its master, on the summit
+		if key == "spire":
+			world.enter_zone("spireboss", Spire.at(SpireData.FLOORS[5].summit.arrive))
+			await t.step(2)
+			for e in Run.E:
+				if e.trouble == "": e.hp = 0
+			await t.step(2)
+			break
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
 		world.enter_zone(id, Vector2(700, 860))
 		await t.step(2)
