@@ -178,12 +178,14 @@ func _dungeon(d: Dictionary) -> void:
 	var key: String = d.key
 	var seals: int = Save.d.seals.size()
 	for n in range(1, 5):
+		# the Sky Spire's own floors (v0.71) have no seals or old gusts: tests/spire.gd plays them
+		if key == "spire" and n <= 2: continue
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
 		world.enter_zone(id, Vector2(700, 860))
 		await t.step(2)
 		var z: Dictionary = world.zone.def
 		t.check(z.get("dark", false) and Run.E.size() > 0, "%s: dark, %d creatures" % [Zone.shown_name(z), Run.E.size()])
-		if n == 1: await _hazard(d.hazard)
+		if n == (3 if key == "spire" else 1): await _hazard(d.hazard)
 		if n == 1 and key == "deep":
 			P.hp = P.max
 			await t.shot("v052-dungeon.png")

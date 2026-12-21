@@ -139,10 +139,12 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	else: slide = want
 	velocity = slide + Vector2(kx, ky)
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
-	edge_t = edge_t + dt if moving and Heights.at_edge(zone, position, mv, r) else 0.0
+	edge_t = edge_t + dt if moving and (Heights.at_edge(zone, position, mv, r) or Spire.at_edge(zone, position, mv, r)) else 0.0
 	var thrown := Vector2(kx, ky).length() > 250
 	var g := Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = g[0]
+	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
+	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	var was := Heights.level(zone, position)
 	move_and_slide()
 	var fell := int(floorf(was - Heights.level(zone, position)))

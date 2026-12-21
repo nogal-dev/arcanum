@@ -109,6 +109,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chest:"): Chests.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "chisels": RuneTrial.take_chisels()
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("vane:"): Spire.turn_vane(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)
 	elif e.is_action_pressed("debug"): debug.open()
 	elif e.is_action_pressed("book"): book.open_cover()

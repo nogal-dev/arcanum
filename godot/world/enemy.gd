@@ -89,6 +89,8 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
 	var was := Heights.level(zone, position)
 	velocity = Heights.gate(zone, position, velocity, dt, r, Vector2(kx, ky).length() > 120)[0]
+	# the Sky Spire's edges (v0.71): walkers stop at them unless thrown; flyers cross the air
+	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, Vector2(kx, ky).length() > 120)
 	move_and_slide()
 	var fell := int(floorf(was - Heights.level(zone, position)))
 	if fell >= 1:

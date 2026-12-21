@@ -160,7 +160,8 @@ static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
 	var side := e.steer if e.steer != 0 else 1
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
 		var n := mv.rotated(a * side)
-		if not zone.bad_step(e.position + n * L, e.r) and Heights.step(zone, e.position, e.position + n * L) == 0:
+		if not zone.bad_step(e.position + n * L, e.r) and Heights.step(zone, e.position, e.position + n * L) == 0 \
+				and (Spire.flyer(e) or Spire.ground(zone, e.position + n * L)):
 			if a < 0: e.steer = -side
 			return n
 	return Vector2.ZERO

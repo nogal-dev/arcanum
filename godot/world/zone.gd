@@ -43,6 +43,8 @@ func setup(zone_id: String) -> void:
 	else:
 		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}
+		# the Sky Spire's floors (v0.71) build themselves from SpireData
+		if def.has("spire"): Spire.build(self)
 		_add_solids()
 		return
 
@@ -177,7 +179,7 @@ func on_platform(p: Vector2) -> bool:
 ## The ground of a zone with no picture (dungeon floors), and what lies on any zone's ground: platforms, pits and
 ## the rising tide (the part of drawWorld before exits and people).
 func _draw() -> void:
-	if not def.has("map"):
+	if not def.has("map") and not def.has("spire"):
 		draw_rect(Rect2(Vector2.ZERO, size), Color(def.ground))
 		var speck := Color(def.speck)
 		for gx in range(0, int(size.x) + 48, 48):

@@ -79,6 +79,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.zone = zone
 	Run.zone = zone
 	Creatures.populate(self, id)
+	Spire.lay_mills(self, zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Chests.lay(zone)
@@ -179,6 +180,9 @@ func _physics_process(dt: float) -> void:
 		var ch := Chests.near(zone, player.position)
 		if ch != "": Run.talk_to = "chest:" + ch
 	if Run.talk_to == "" and RuneTrial.chisels_near(zone, player.position): Run.talk_to = "chisels"
+	if Run.talk_to == "" and Spire.on(zone):
+		var vi := Spire.near_vane(zone, player.position)
+		if vi >= 0: Run.talk_to = "vane:%d" % vi
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player
@@ -189,6 +193,9 @@ func _physics_process(dt: float) -> void:
 	if P.hp <= 0:
 		Run.mode = "dead"
 		Run.dead_t = 2.2
+		return
+	# the Sky Spire's wind, current and falls (v0.71); last, since it may take you to another floor
+	Spire.update(self, dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -205,6 +212,12 @@ func _process(dt: float) -> void:
 func respawn() -> void:
 	Run.mode = "play"
 	player.reset()
+	# in the Sky Spire, at the last waystone you woke (v0.71)
+	var way := Spire.waystone_back(zone.id)
+	if not way.is_empty():
+		enter_zone(way.zone, Vector2(way.x, way.y))
+		Run.toast(tr(SpireData.BACK), Color("#cfe9ff"))
+		return
 	enter_zone("hub", zone.spawn_point() if zone.id == "hub" else Vector2(WorldData.ZONES.hub.spawn[0], WorldData.ZONES.hub.spawn[1]))
 	Run.toast(tr("You wake up in Hollowmere. Nothing was lost."), Color("#cfc9ef"))
 
