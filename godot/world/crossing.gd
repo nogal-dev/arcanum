@@ -697,6 +697,8 @@ func _draw_over() -> void:
 					var h := Effects.hh(i * 5.3)
 					_over.draw_circle(f.p + t * (h - .5) * 60 + f.n * (Effects.hh(i * 2.9) - .5) * 26, 5 * (1 - u), Color("#e8dcc0", .8 * (1 - u)))
 	if not Conjure.is_open() or Run.quiet or Conjure.offering(): return
+	# (you chose to conjure right here, not at it)
+	if Run.conj.place == "here" and Run.conj.places.has("crossing"): return
 	# places that answer: clearly within reach, faintly further off; no word of what element
 	var P := Run.P.position
 	var s := _stretch(900)

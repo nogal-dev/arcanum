@@ -51,10 +51,17 @@ const LINES := {
 	"lantern_off": "You let the sparks go.",
 	"lantern_dry": "No mana left: the sparks go out.",
 	"stalk": "A dry stalk grows. It would burn well.",
-	"shrooms": "A dry stalk grows, and mushrooms glow at its foot.",
+	"shrooms": "Mushrooms glow in the dark. They will stay.",
 	"torch": "The stalk catches: a torch that stays lit.",
 	"out": "You take the fire back.",
 }
+## What the wheel calls each one (Conjure.options).
+const NAMES := {
+	"campfire": "Campfire", "wisp": "Will-o'-wisp", "stirred": "Stir the wisp", "lantern": "Spark lantern", "lantern_off": "Let the sparks go",
+	"stalk": "Dry stalk", "shrooms": "Glowing mushrooms", "torch": "Torch",
+}
+## The ones made from nothing, anywhere: your last choice among them is remembered.
+const FREE := ["campfire", "wisp", "stirred", "lantern", "lantern_off", "stalk", "shrooms"]
 const HUNTED := "Not while something hunts you."
 const HOMES := "Not here, among people's homes."
 const NO_ROOM := "No room for it here."

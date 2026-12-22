@@ -178,6 +178,7 @@ const WHISPER_REACH := 300.0
 const WHISPER := 2.8
 
 const BELLOWS := "Press {key} to work the bellows"
+const BROKEN := "The broken channel"
 const COLD := "The metal goes cold on the way."
 const LOCK_OPEN := "The three pieces turn together. The door is open."
 const LOCK_NO := "The pieces don't fit. They drop back into their moulds."

@@ -1,11 +1,11 @@
 class_name Conjure
 extends RefCounted
-## Conjuring (v0.60): using an element without a spell. A key raises the floating grimoire, open on two pages,
-## Create and Absorb, each showing the big rune of one element; Q/E or the mouse wheel turn the wheel of the
-## elements you know (after the last comes the first), and Tab the verb. The key again, or a click, conjures: a
-## circle forms at your feet, and when it is whole the element answers, if anything here answers it. Moving away or
-## being hit breaks the circle. No pause, no screen of its own: the world goes on round you.
-## The verbs are never explained or labelled as helping or harming: the player reasons it out from the words.
+## Conjuring (v0.60): using an element without a spell. A key raises the grimoire: the element's circle opens at your
+## feet, and round you stand the things it can do here (v0.85): what it can create, each apart, and absorbing it, if
+## there is any of it to take. You point at one; Q/E or the mouse wheel turn through the elements you know (after the
+## last comes the first). The key again, or a click, conjures: a circle forms at your feet, and when it is whole the
+## element answers. Moving away or being hit breaks the circle. No pause, no screen of its own: the world goes on.
+## Nothing is ever labelled as helping or harming: the player reasons it out.
 ## Absorbing an element from a trouble offers two blessings; you pick one on the book's pages (Q/E, then the key).
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
@@ -16,117 +16,299 @@ static func wheel() -> Array:
 	return TroubleData.WHEEL.filter(func(e): return Rules.unlocked(e))
 
 
-static func element() -> String:
-	var w := wheel()
-	if w.is_empty(): return ""
-	return w[posmod(int(Run.conj.i), w.size())]
+static func element() -> String: return Run.conj.el
 
 
 static func is_open() -> bool: return Run.conj.open
 
 
+## Conjuring goes by steps, each a ring round you: where (what is near, or right here), with which element, and what to
+## do with it. Where and with what are skipped when there is a single answer; what never is, so you always see what you
+## are about to conjure (the owner's rule), and choosing it conjures.
 static func open() -> void:
 	var C: Dictionary = Run.conj
-	if wheel().is_empty(): return
+	if wheel().is_empty() or not Run.cfx.get("stream", {}).is_empty(): return
 	C.open = true
 	C.cast = -1.0
-	if C.i == 0 and not C.has("started"):
-		# start on the element you began with
-		C.started = true
-		C.i = maxi(0, wheel().find(RuneCircle.first_element()))
 	for i in 4: Spells.release(i)
+	C.place = ""
+	C.el = ""
+	if offering():
+		_stay()
+		return
+	_enter()
 
 
 static func close() -> void:
-	Run.conj.open = false
-	Run.conj.cast = -1.0
+	var C: Dictionary = Run.conj
+	if C.open:
+		# the button that closed it casts nothing until it is let go
+		for i in 4: Run.eat_slots[i] = Input.is_action_pressed("cast_%d" % (i + 1))
+	C.open = false
+	C.cast = -1.0
 
 
-## A blessing waits to be picked: the book shows it instead of the wheel.
+## A blessing waits to be picked: its two cards show instead of the ring.
 static func offering() -> bool: return not Save.d.get("bless_offer", {}).is_empty()
 
 
-## Q/E: turn the wheel (or move between the two blessings on offer).
-static func turn(dir: int) -> void:
+## The step you are on: "where", "element" or "what".
+static func step() -> String:
+	return "where" if Run.conj.place == "" else ("element" if Run.conj.el == "" else "what")
+
+
+## Go into the step, past a place or an element with no other to choose from.
+static func _enter() -> void:
 	var C: Dictionary = Run.conj
-	if not C.open: return
-	if offering():
-		C.pick = posmod(int(C.pick) + dir, 2)
-		return
-	if C.cast >= 0: return
-	C.i = posmod(int(C.i) + dir, maxi(1, wheel().size()))
-	C.turn = float(dir)
+	C.act = ""
+	C.pick_id = ""
+	C.steps += 1
+	refresh()
+	if C.place == "" and C.places.size() == 1: C.place = C.places[0]
+	if C.place != "" and C.el == "" and wheel().size() == 1: C.el = wheel()[0]
+	refresh()
 
 
-## Tab: the other page.
-static func flip() -> void:
+## The circle starts to form at your feet.
+static func _begin() -> void:
 	var C: Dictionary = Run.conj
-	if not C.open or C.cast >= 0 or offering(): return
-	C.verb = "absorb" if C.verb == "create" else "create"
-
-
-## The key (or a click): raise the book, or conjure, or take the blessing chosen.
-static func press() -> void:
-	var C: Dictionary = Run.conj
-	if not C.open:
-		open()
-		return
-	if offering():
-		_bless(int(C.pick))
-		return
-	if C.cast >= 0 or not Run.cfx.get("stream", {}).is_empty(): return
 	var P := Run.P
 	if P.mana < TroubleData.CONJURE.mana:
 		Run.toast(T("Not enough mana to conjure."), Color("#a29dc8"))
+		close()
 		return
 	C.cast = 0.0
 	C.at = P.position
 	C.hp = P.hp
 
 
+## Choose one of the ring (by its id), or one of the two blessings.
+static func choose(id: String) -> void:
+	var C: Dictionary = Run.conj
+	if not C.open or C.cast >= 0: return
+	if offering():
+		if id != "": _bless(int(id))
+		return
+	if not C.items.any(func(o): return o.id == id): return
+	match step():
+		"where": C.place = id
+		"element": C.el = id
+		"what":
+			C.act = id
+			_begin()
+			return
+	_enter()
+
+
+## Back one step (the right button, B): the circle breaks, the element goes back to its ring, the places come back; from
+## the first step, it closes.
+static func back() -> void:
+	var C: Dictionary = Run.conj
+	if not C.open: return
+	if offering() or C.cast >= 0: close()
+	elif C.el != "" and wheel().size() > 1:
+		C.el = ""
+		_stay()
+	elif C.place != "" and C.places.size() > 1:
+		C.el = ""
+		C.place = ""
+		_stay()
+	else: close()
+
+
+static func can_go_back() -> bool:
+	var C: Dictionary = Run.conj
+	return (C.el != "" and wheel().size() > 1) or (C.place != "" and C.places.size() > 1)
+
+
+static func _stay() -> void:
+	Run.conj.pick_id = ""
+	Run.conj.steps += 1
+	refresh()
+
+
+## The key: opens it, takes what you point at, or closes it if you point at nothing.
+static func press() -> void:
+	var C: Dictionary = Run.conj
+	if not C.open: open()
+	elif C.cast >= 0: return
+	elif C.pick_id != "": choose(C.pick_id)
+	else: close()
+
+
+## The click: takes what you point at.
+static func click() -> void:
+	if Run.conj.pick_id != "": choose(Run.conj.pick_id)
+
+
+## Tab: point at the next one, for whoever would rather not use the mouse.
+static func next() -> void:
+	var C: Dictionary = Run.conj
+	if not C.open or C.cast >= 0: return
+	var ids: Array = ["0", "1"] if offering() else C.items.map(func(o): return o.id)
+	if ids.is_empty(): return
+	C.pick_id = ids[(ids.find(C.pick_id) + 1) % ids.size()]
+	C.steps += 1  # (the mouse has to move again to have its say)
+	C.tabbed = true
+
+
+## What the ring shows now. The world goes on while you choose: a place you walk away from leaves, and what was chosen with it.
+static func refresh() -> void:
+	var C: Dictionary = Run.conj
+	C.look_t = .2
+	C.all = {}
+	for el in wheel(): C.all[el] = options(el)
+	var seen := {}
+	for el in C.all:
+		for o in C.all[el]: seen[o.place] = o
+	C.places = PLACES.filter(func(q): return seen.has(q))
+	if C.places.is_empty(): C.places = ["here"]
+	if C.place != "" and C.place != "here" and not seen.has(C.place):
+		C.place = ""
+		C.el = ""
+	C.items = []
+	match step():
+		"where":
+			for q in C.places:
+				C.items.append({"id": q, "name": "Right here", "look": "here"} if q == "here" else {"id": q, "name": seen[q].where, "look": seen[q].look_at})
+		"element":
+			# every element in its own place, always the same, and none marked as useless here: finding out is the player's
+			for el in wheel():
+				var os := here_with(el)
+				C.items.append({"id": el, "name": MagicData.ELEMENTS[el].name, "look": "element",
+					"new": C.place != "here" and os.any(func(o): return not o.known)})
+		"what":
+			for o in here_with(C.el): C.items.append({"id": o.id, "name": o.name, "look": o.look, "new": C.place != "here" and not o.known})
+			# nothing you know of; but you can always try, and that is how a secret is found
+			if C.items.is_empty(): C.items = [{"id": "try", "name": "Try anyway", "look": "try"}]
+	if not offering() and not C.items.any(func(o): return o.id == C.pick_id): C.pick_id = ""
+
+
+## What an element can do in the place chosen.
+static func here_with(el: String) -> Array:
+	return Run.conj.all.get(el, []).filter(func(o): return o.place == Run.conj.place)
+
+
+## Where each one of the ring stands, as angles: an element always in its own place, fire at the top.
+static func angles() -> Array:
+	var C: Dictionary = Run.conj
+	if offering(): return [PI, 0.0]
+	var n: int = C.items.size()
+	match step():
+		"where":
+			var near: int = C.places.size() - (1 if C.places.has("here") else 0)
+			var out := []
+			for q in C.places: out.append(PI if q == "here" else ((out.size() - (C.places.size() - near)) - (near - 1) / 2.0) * PI / 3.5)
+			return out
+		"element": return C.items.map(func(o): return -PI / 2 + TroubleData.WHEEL.find(o.id) * TAU / TroubleData.WHEEL.size())
+	var gap: float = minf(PI / 3, PI * 1.12 / maxf(1, n - 1))
+	return range(n).map(func(i): return -PI / 2 + (i - (n - 1) / 2.0) * gap)
+
+
+## Which of them the pointer is towards (-1: none). at: the pointer from you; moved: how far it has gone since the ring
+## came up. On the ring, where it is counts; far from it, which way you moved it, so a flick up is always fire.
+static func toward(at: Vector2, moved: Vector2, ways: Array) -> int:
+	var d := at
+	if at.length() > RING:
+		if moved.length() < FLICK: return -1
+		d = moved
+	elif at.length() < 34: return -1
+	var best := -1
+	for i in ways.size():
+		var a := absf(angle_difference(d.angle(), ways[i]))
+		if a < PI / 4 and (best < 0 or a < absf(angle_difference(d.angle(), ways[best]))): best = i
+	return best
+
+
+## The things that can be conjured at, in the order they are looked at: a trouble, a broken channel you have found, a
+## river, or simply where you stand (your own fires and stalks count as that).
+const PLACES := ["here", "trouble", "break", "crossing"]
+const RING := 230.0
+const FLICK := 26.0
+
+
+## Everything an element can do where you stand: [{id, place, where, look_at, verb, name, known, look, p, run}], what is
+## near first. Each place has at most one absorbing, its last. A secret is not among them until you have conjured at it once.
+static func options(el: String) -> Array:
+	if el == "" or Run.zone == null or Run.P == null: return []
+	var out := _doing(el, "create")
+	var had := {}
+	for o in _doing(el, "absorb"):
+		if had.has(o.place): continue
+		had[o.place] = true
+		o.merge({"id": "absorb", "name": "Absorb", "look": "absorb"}, true)
+		out.append(o)
+	return out
+
+
+static func _doing(el: String, verb: String) -> Array:
+	var out := []
+	var kin := func(id: String, name: String, known: bool, look: String, p: Vector2, run: Callable) -> void:
+		var near: bool = id in PLACES
+		out.append({"id": id, "place": id if near else "here", "where": name, "look_at": look, "verb": verb, "name": "Create" if near else name, "known": known, "look": look, "p": p, "run": run})
+	if not Troubles.answers(el, verb).is_empty():
+		var t: Dictionary = Run.trouble
+		var k := Troubles.kind_of(t.def)
+		kin.call("trouble", t.def.name, Save.d.notes.has("%s:%s:%s" % [k.id, verb, el]), "trouble", Vector2(t.def.x, t.def.y), func(): Troubles.conjure(el, verb))
+	var br := Forge.answers(el, verb)
+	if br >= 0 and Forge.found(br):
+		kin.call("break", ForgeData.BROKEN, Forge.tried(br, el), "break", _break_at(br), func(): Forge.conjure(el, br))
+	var own := Hearth.offers(el, verb)
+	for a in own: if a["do"] not in HearthData.FREE: _hearth(kin, a)
+	var cr := Crossing.answers(el, verb)
+	if not cr.is_empty():
+		var kind: String = Crossing.live.site.kind
+		var note: String = "%s:%s:%s" % [kind, verb, el] if cr.mix.is_empty() else "mix:%s+%s" % [cr.mix["as"], el]
+		kin.call("crossing", CrossData.HERE[kind], Save.d.notes.has(note), kind, cr.p, func(): Crossing.conjure(el, verb, cr))
+	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
+	return out
+
+
+static func _hearth(kin: Callable, a: Dictionary) -> void:
+	var what: String = a["do"]
+	kin.call(what, HearthData.NAMES.get(what, ""), what in ["lantern_off", "torch_out", "camp_out"] or Save.d.notes.has("hearth:" + what), what, a.p, func(): Hearth.conjure(a))
+
+
+static func _break_at(i: int) -> Vector2: return Forge.at(Forge.F(Forge.num(Run.zone)).breaks[i].at)
+
+
 ## Every frame: the circle forms; moving away or a hit breaks it.
 static func update(dt: float) -> void:
 	var C: Dictionary = Run.conj
-	C.turn = move_toward(float(C.turn), 0.0, dt * 6)
 	C.fizzle = maxf(0, float(C.fizzle) - dt)
+	if C.open and C.cast < 0:
+		C.look_t -= dt
+		if C.look_t <= 0:
+			refresh()
 	if not C.open or C.cast < 0: return
 	var P := Run.P
 	if P.position.distance_to(C.at) > TroubleData.CONJURE.move or P.hp < C.hp - .01:
 		ConjureFX.broken(element(), C.at, clampf(C.cast / TroubleData.CONJURE.cast, 0, 1))
-		C.cast = -1.0
 		C.fizzle = .6
+		close()
 		return
 	C.cast += dt
 	if C.cast >= TroubleData.CONJURE.cast:
-		C.cast = -1.0
-		P.mana -= TroubleData.CONJURE.mana
 		var el := element()
-		var verb: String = C.verb
-		var br := Forge.answers(el, verb)
-		if Troubles.answers(el, verb).is_empty() and br >= 0:
-			# a broken channel in the Ember Forge
-			ConjureFX.release(el, verb, C.at, Forge.at(Forge.F(Forge.num(Run.zone)).breaks[br].at), func(): Forge.conjure(el, br))
-		elif Troubles.answers(el, verb).is_empty() and not Hearth.answers_first(el, verb).is_empty():
-			# a stalk or a fire of yours (v0.82)
-			var ha := Hearth.answers_first(el, verb)
-			ConjureFX.release(el, verb, C.at, ha.p, func(): Hearth.conjure(ha))
-		elif Troubles.answers(el, verb).is_empty() and not Crossing.answers(el, verb).is_empty():
-			# a river, a flow of lava or a chasm (v0.80)
-			var cr := Crossing.answers(el, verb)
-			ConjureFX.release(el, verb, C.at, cr.p, func(): Crossing.conjure(el, verb, cr))
-		elif Troubles.answers(el, verb).is_empty() and Hearth.answers(el, verb).has("do"):
-			# nothing about: a campfire or a light
-			var ha := Hearth.answers(el, verb)
-			ConjureFX.release(el, verb, C.at, ha.p, func(): Hearth.conjure(ha))
-		elif Troubles.answers(el, verb).is_empty():
-			# nothing here answers: the circle cracks and crumbles
+		var o: Array = options(el).filter(func(x): return x.id == C.act and x.place == C.place)
+		# it is done: the ring goes, and your hands are free for spells
+		close()
+		var br := Forge.answers(el, "create")
+		if br >= 0 and not Forge.found(br) and (o.is_empty() or o[0].verb == "create"):
+			# a secret takes the first thing created at it, whatever you meant
+			P.mana -= TroubleData.CONJURE.mana
+			ConjureFX.release(el, "create", C.at, _break_at(br), func(): Forge.conjure(el, br))
+			return
+		if o.is_empty():
+			# nothing here answers: the circle cracks and crumbles, and takes no mana
 			C.fizzle = .8
 			ConjureFX.fizzle(el, C.at)
-			Run.txt(P.position.x, P.position.y - 70, Hearth.answers(el, verb).get("no", "Nothing here answers."), "#b9b3dc")
+			var why := Hearth.why_not(el, "create")
+			Run.txt(P.position.x, P.position.y - 70, why if why != "" else "Nothing here answers.", "#b9b3dc")
 		else:
-			# the circle flashes and a stream runs to the scene (or from it, absorbing); it takes hold where it arrives
-			var t: Dictionary = Run.trouble
-			ConjureFX.release(el, verb, C.at, Vector2(t.def.x, t.def.y), func(): Troubles.conjure(el, verb))
+			P.mana -= TroubleData.CONJURE.mana
+			# the circle flashes and a stream runs to it (or from it, absorbing); it takes hold where it arrives
+			ConjureFX.release(el, o[0].verb, C.at, o[0].p, o[0].run)
 
 
 ## Offer two blessings for an element, from a source (a trouble): two different ones, drawn from the pool.
@@ -136,7 +318,8 @@ static func offer(el: String, src: String) -> void:
 	var a: int = pool.pop_at(floori(Run.rand() * pool.size()) % pool.size())
 	var b: int = pool.pop_at(floori(Run.rand() * pool.size()) % pool.size())
 	Save.d.bless_offer = {"el": el, "src": src, "opts": [a, b]}
-	Run.conj.pick = 0
+	Run.conj.pick_id = ""
+	Run.conj.steps += 1
 	Run.conj.open = true
 
 

@@ -1,7 +1,7 @@
 extends RefCounted
 ## The campfire and light (v0.82), from the late test save. Run one part alone: node tools/godot/test.mjs hearth <part>
 
-const PARTS := ["camp", "gifts", "light", "torches", "dungeon", "book"]
+const PARTS := ["camp", "gifts", "light", "torches", "dungeon", "book", "wheel", "wheelplaces"]
 const OPEN := Vector2(3840, 2010)  # open ground in the quarry
 const DARK := Vector2(1500, 1700)  # the Ember Forge's first floor
 var t
@@ -30,12 +30,9 @@ func _go(zone: String, at: Vector2) -> void:
 	Run.banner.t = 0.0
 
 
-func _cast(el: String, verb := "create") -> void:
-	Conjure.open()
-	Run.conj.verb = verb
-	Run.conj.i = Conjure.wheel().find(el)
+func _cast(el: String, verb := "create", what := "") -> void:
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure(el, verb, what)
 	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 14)
 	Conjure.close()
 
@@ -66,7 +63,7 @@ func _camp() -> void:
 	var rest: float = Hearth.camp.rest
 	await t.step(30)
 	t.check(Hearth.camp.rest == rest, "and then the fire doesn't warm")
-	t.check(Hearth.answers("fire", "create").has("no"), "nor can you light another")
+	t.check(Hearth.why_not("fire", "create") == HearthData.HUNTED, "nor can you light another")
 	e.hp = 0
 	Run.fight = 0.0
 	await t.step(5)
@@ -78,7 +75,7 @@ func _camp() -> void:
 	t.check(Hearth.camp.is_empty(), "absorbing its fire puts it out")
 	# not in the village
 	await _go("hub", Vector2(1500, 1268))
-	t.check(Hearth.answers("fire", "create").get("no", "") == HearthData.HOMES, "no campfires among people's homes")
+	t.check(Hearth.why_not("fire", "create") == HearthData.HOMES, "no campfires among people's homes")
 
 
 func _gifts() -> void:
@@ -124,8 +121,8 @@ func _gifts() -> void:
 func _light() -> void:
 	await _go("forge1", DARK)
 	await t.shot("v082-dark.png")
-	await _cast("fire")
-	t.check(not Hearth.wisp.is_empty() and Hearth.camp.is_empty(), "fire in the dark makes a will-o'-wisp first")
+	await _cast("fire", "create", "wisp")
+	t.check(not Hearth.wisp.is_empty() and Hearth.camp.is_empty(), "fire in the dark, choosing the will-o'-wisp")
 	await t.step(20)
 	await t.shot("v082-wisp.png")
 	Run.P.position += Vector2(200, 0)
@@ -135,8 +132,8 @@ func _light() -> void:
 	t.check(Hearth.wisp.stirred and Hearth.wisp.left > HearthData.WISP_SECS * 1.8, "wind stirs it: twice as long")
 	await t.step(20)
 	await t.shot("v082-stirred.png")
-	await _cast("fire")
-	t.check(not Hearth.camp.is_empty(), "with a wisp already, fire is a campfire")
+	await _cast("fire", "create", "campfire")
+	t.check(not Hearth.camp.is_empty() and Hearth.wisp.left > HearthData.WISP_SECS, "and choosing the campfire, the wisp stays as it was")
 	await t.step(60)
 	await t.shot("v082-camp-dark.png")
 	Hearth.camp = {}
@@ -161,8 +158,10 @@ func _light() -> void:
 
 func _torches() -> void:
 	await _go("forge1", DARK)
-	await _cast("plant")
-	t.check(Hearth.stalks.size() == 1 and Hearth.kept().size() == 1, "plant in the dark: a stalk, and mushrooms that stay")
+	await _cast("plant", "create", "shrooms")
+	t.check(Hearth.stalks.is_empty() and Hearth.kept().size() == 1, "plant in the dark, choosing the mushrooms: only them, and they stay")
+	await _cast("plant", "create", "stalk")
+	t.check(Hearth.stalks.size() == 1 and Hearth.kept().size() == 1, "choosing the stalk: only it")
 	await t.step(50)
 	await t.shot("v082-stalk.png")
 	await _cast("fire")
@@ -213,3 +212,130 @@ func _book() -> void:
 	await t.step(20)
 	t.check(main.book.gsel == "hearth", "the field notes have a page for campfires and light")
 	await t.shot("v082-book.png")
+
+
+func _ids() -> Array: return Run.conj.items.map(func(o): return o.id)
+
+
+## Choosing what to conjure (v0.85): where, with what, and what for; a step with one answer is skipped.
+func _wheel() -> void:
+	await _go("forge1", DARK)
+	Conjure.press()
+	t.check(Conjure.step() == "element" and _ids() == TroubleData.WHEEL, "nothing near: straight to the elements, each in its spot")
+	await t.step(30)
+	await t.shot("v085-elements.png")
+	Conjure.choose("fire")
+	t.check(Conjure.step() == "what" and _ids() == ["wisp", "campfire"], "fire in the dark: %s" % [_ids()])
+	t.check(not Run.conj.items.any(func(o): return o.new), "what you make from nothing hides no question")
+	await t.step(30)
+	await t.shot("v085-fire.png")
+	Conjure.back()
+	Conjure.choose("plant")
+	t.check(_ids() == ["stalk", "shrooms"], "back, and plant: %s" % [_ids()])
+	await t.step(20)
+	await t.shot("v085-plant.png")
+	Conjure.back()
+	t.check(Conjure.step() == "element", "back to the elements")
+	Conjure.back()
+	t.check(not Conjure.is_open(), "and from the first step, back closes it")
+	Hearth.conjure({"do": "stalk", "p": Run.P.position + Vector2(40, 0)})
+	Conjure.press()
+	t.check(Conjure.step() == "element", "a stalk of yours is no place apart")
+	Conjure.choose("fire")
+	t.check(_ids() == ["torch", "wisp", "campfire"], "by a stalk, the torch too: %s" % [_ids()])
+	Conjure.choose("wisp")
+	t.check(Run.conj.cast >= 0, "the last choice conjures, with no other key")
+	Conjure.choose("campfire")
+	t.check(Run.conj.act == "wisp", "not to be changed while the circle forms")
+	await t.step(140)
+	t.check(not Hearth.wisp.is_empty() and Hearth.stalks.size() == 1 and Hearth.camp.is_empty(), "only the one you chose")
+	t.check(not Conjure.is_open(), "and it closes by itself")
+	Hearth.camp = {"p": Run.P.position + Vector2(-90, 0), "left": 90.0, "age": 3.0, "rest": 0.0, "els": [], "near": true}
+	Conjure.press()
+	Conjure.choose("fire")
+	t.check(_ids()[-1] == "absorb", "by a fire of yours, absorbing is one more, the last: %s" % [_ids()])
+	await t.step(20)
+	await t.shot("v085-absorb.png")
+	Hearth.camp = {}
+	Conjure.back()
+	Conjure.choose("steel")
+	t.check(_ids() == ["try"], "one with nothing to do here can still be tried")
+	Conjure.back()
+	Conjure.choose("lightning")
+	t.check(Run.conj.cast < 0 and _ids() == ["lantern"], "an element with one thing to do shows it, and waits")
+	await t.step(20)
+	await t.shot("v085-one.png")
+	Conjure.choose("lantern")
+	t.check(Run.conj.cast >= 0, "until you choose it")
+	Conjure.back()
+	t.check(not Conjure.is_open(), "back breaks the circle")
+	# pointing: the mouse (the engine reads the real one, so only the rule is tried), and the stick for real
+	var two := [-PI * 3 / 4, -PI / 4]
+	var none := Vector2.ZERO
+	t.check([Vector2(-60, -90), Vector2(80, -60), Vector2(10, -20), Vector2(0, 120), Vector2(400, -400)].map(func(d): return Conjure.toward(d, none, two)) == [0, 1, -1, -1, -1], "the mouse on the ring chooses by where it is; over you, below or far away, nothing")
+	t.check(Conjure.toward(Vector2(500, 300), Vector2(-20, -40), two) == 0 and Conjure.toward(Vector2(500, 300), Vector2(3, -9), two) == -1, "far from the ring, by which way it moves")
+	Conjure.press()
+	await t.step(30)
+	var ways := []
+	for x in [Vector2(0, -1), Vector2(1, 0), Vector2(0, 1)]:
+		for ax in 2:
+			var j := InputEventJoypadMotion.new()
+			j.axis = JOY_AXIS_RIGHT_X if ax == 0 else JOY_AXIS_RIGHT_Y
+			j.axis_value = x[ax]
+			Input.parse_input_event(j)
+		await t.step(4)
+		ways.append(Run.conj.pick_id)
+	t.check(ways[0] == "fire" and ways[1] in ["water", "plant"] and ways[2] == "wind", "and the right stick towards it: %s" % [ways])
+	for ax in [JOY_AXIS_RIGHT_X, JOY_AXIS_RIGHT_Y]:
+		var off := InputEventJoypadMotion.new()
+		off.axis = ax
+		Input.parse_input_event(off)
+	await t.step(4)
+	t.check(Run.conj.pick_id == "wind", "let go, it keeps what it pointed at")
+	Controls.device = Controls.Device.KEYBOARD
+	Conjure.close()
+
+
+## What is near is a place of its own.
+func _wheelplaces() -> void:
+	await _go("marsh", Vector2(2050, 743))
+	Conjure.press()
+	t.check(Conjure.step() == "where" and _ids() == ["here", "crossing"], "by the river: right here, or the river")
+	await t.step(40)
+	await t.shot("v085-where.png")
+	Conjure.choose("crossing")
+	t.check(Conjure.step() == "element" and Run.conj.items.all(func(o): return o.new), "in the river, every element answers, none tried yet")
+	await t.step(30)
+	await t.shot("v085-river.png")
+	Conjure.choose("water")
+	t.check(Conjure.step() == "what" and _ids() == ["crossing", "absorb"], "water: into the river, or out of it: %s" % [_ids()])
+	await t.step(20)
+	await t.shot("v085-river-water.png")
+	Conjure.back()
+	Conjure.back()
+	t.check(Conjure.step() == "where", "back, and back: the places")
+	Conjure.choose("here")
+	Conjure.choose("plant")
+	Conjure.choose("stalk")
+	await t.step(150)
+	t.check(Hearth.stalks.size() == 1 and Crossing.live.list.is_empty(), "right here: a stalk on the bank, and no bridge")
+	# walking away from the river takes it off the ring
+	Conjure.press()
+	Conjure.choose("crossing")
+	Run.P.position += Vector2(-900, 0)
+	await t.step(20)
+	t.check(not Run.conj.places.has("crossing") and Run.conj.place != "crossing", "walk away, and the river is no longer a choice")
+	Conjure.close()
+	# a secret stays one until you conjure at it
+	await _go("forge2", Vector2.ZERO + Vector2(28.5, 11) * ForgeData.T)
+	Save.d.forge.tries = {}
+	Conjure.press()
+	t.check(Forge.answers("fire", "create") == 0 and not Run.conj.places.has("break"), "the broken channel is not a choice: %s" % [Run.conj.places])
+	Conjure.close()
+	Run.P.mana = Run.P.max_mana
+	t.conjure("fire")
+	await t.step(150)
+	t.check(Forge.found(0) and Hearth.wisp.is_empty(), "but takes the first conjuring made at it")
+	Conjure.press()
+	t.check(Run.conj.places.has("break"), "and from then on it is")
+	Conjure.close()

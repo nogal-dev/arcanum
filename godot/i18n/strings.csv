@@ -1801,9 +1801,6 @@ drew the flames into your hands,drew the flames into your hands,atrajiste las ll
 drawing the flames into your hands,drawing the flames into your hands,atraer las llamas a tus manos
 Create,Create,Crear
 Conjure,Conjure,Conjurar
-Conjuring: element before,Conjuring: element before,Conjurar: elemento anterior
-Conjuring: element after,Conjuring: element after,Conjurar: elemento siguiente
-Conjuring: create or absorb,Conjuring: create or absorb,Conjurar: crear o absorber
 Wheel up,Wheel up,Rueda arriba
 Wheel down,Wheel down,Rueda abajo
 Might,Might,Poderío
@@ -2443,7 +2440,6 @@ Caught sparks. They shine while your mana feeds them.,Caught sparks. They shine 
 You let the sparks go.,You let the sparks go.,Dejas ir las chispas.
 No mana left: the sparks go out.,No mana left: the sparks go out.,Sin maná: las chispas se apagan.
 A dry stalk grows. It would burn well.,A dry stalk grows. It would burn well.,Crece un tallo seco. Ardería bien.
-"A dry stalk grows, and mushrooms glow at its foot.","A dry stalk grows, and mushrooms glow at its foot.","Crece un tallo seco, y a su pie brillan unas setas."
 The stalk catches: a torch that stays lit.,The stalk catches: a torch that stays lit.,El tallo prende: una antorcha que no se apaga.
 You take the fire back.,You take the fire back.,Recuperas el fuego.
 Not while something hunts you.,Not while something hunts you.,No mientras algo te persigue.
@@ -2473,3 +2469,16 @@ You move 8% faster,You move 8% faster,Te mueves un 8 % más rápido
 Rested by the fire: {what}.,Rested by the fire: {what}.,Has descansado junto al fuego: {what}.
 {n} of {m} found,{n} of {m} found,{n} de {m} encontrados
 Not found yet.,Not found yet.,Sin encontrar todavía.
+Mushrooms glow in the dark. They will stay.,Mushrooms glow in the dark. They will stay.,Unas setas brillan en la oscuridad. Se quedarán.
+Stir the wisp,Stir the wisp,Avivar el fuego fatuo
+Let the sparks go,Let the sparks go,Soltar las chispas
+Torch,Torch,Antorcha
+The river,The river,El río
+The lava,The lava,La lava
+The chasm,The chasm,El abismo
+The broken channel,The broken channel,El canal roto
+Conjuring: next choice,Conjuring: next choice,Conjurar: siguiente opción
+Take it,Take it,Quedártela
+Conjuring: back one step,Conjuring: back one step,Conjurar: volver un paso
+Right here,Right here,Aquí mismo
+Try anyway,Try anyway,Probar igualmente

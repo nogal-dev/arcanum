@@ -73,8 +73,12 @@ var last_cast := -1e9
 ## trouble's ending, the aftermath picture still to take for a deed, the deed the book opens on in a moment, and a
 ## picture of the world asked for (taken by the world on the next frame, without the interface).
 var trouble := {}
-## Conjuring (v0.60, Conjure): the raised book, the element on its wheel, the verb, the circle forming at your feet.
-var conj := {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+## Conjuring (Conjure): where you conjure, with which element and what (each "" until chosen), the ring you choose them
+## from (items) and the one pointed at (pick_id), and the circle forming at your feet (cast, at, hp).
+var conj := {"open": false, "place": "", "el": "", "act": "", "items": [], "places": [], "all": {}, "pick_id": "", "steps": 0, "tabbed": false,
+	"look_t": 0.0, "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "fizzle": 0.0}
+## Spell slots whose button was already down when the conjuring closed: they wait until it is let go.
+var eat_slots := [false, false, false, false]
 ## How conjuring looks (ConjureFX): its motes, the stream to the scene, the pieces of a broken circle.
 var cfx := {}
 ## Seconds the world stands still after a conjuring takes hold (a short pause, so it lands with weight).

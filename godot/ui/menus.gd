@@ -278,7 +278,7 @@ const ACTION_NAMES := {
 	"cast_1": "Cast slot 1", "cast_2": "Cast slot 2", "cast_3": "Cast slot 3", "cast_4": "Cast slot 4",
 	"run": "Run", "dash": "Dash, briefly untouchable", "interact": "Talk",
 	"book": "Pause and the grimoire, or close a menu", "book_spells": "Spells", "book_self": "Self", "book_journal": "Journal",
-	"tab_prev": "Previous page of the book", "tab_next": "Next page of the book", "book_section": "Next section of the book", "conjure": "Conjure", "conjure_prev": "Conjuring: element before", "conjure_next": "Conjuring: element after", "conjure_verb": "Conjuring: create or absorb", "debug": "Test panel",
+	"tab_prev": "Previous page of the book", "tab_next": "Next page of the book", "book_section": "Next section of the book", "conjure": "Conjure", "conjure_back": "Conjuring: back one step", "conjure_verb": "Conjuring: next choice", "debug": "Test panel",
 }
 
 

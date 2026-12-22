@@ -24,7 +24,7 @@ func run(runner) -> void:
 func _start() -> void:
 	Run.card = {}
 	Run.open_deed = {}
-	Run.conj = {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+	Conjure.close()
 	ConjureFX.reset()
 	await t.from_save("fire")
 	await t.step(5)
@@ -32,37 +32,42 @@ func _start() -> void:
 		if not e.trouble: e.hp = 0
 
 
-## Turn the wheel to an element.
-func _to(el: String) -> void:
-	var w := Conjure.wheel()
-	Run.conj.i = w.find(el)
+## The element and what to do with it, for the next _conjure().
+var _el := ""
+var _verb := "create"
+
+
+func _to(el: String, verb := "create") -> void:
+	_el = el
+	_verb = verb
 
 
 ## Conjure and wait for the circle to close.
 func _conjure() -> void:
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure(_el, _verb)
 	# the circle, then the stream to the scene (or back, absorbing) and the short pause where it takes hold
 	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 16)
+
+
+func _ids() -> Array: return Run.conj.items.map(func(o): return o.id)
 
 
 func _book() -> void:
 	await _start()
 	Conjure.press()
-	t.check(Conjure.is_open(), "the key raises the book")
-	t.check(Conjure.element() == "water", "it opens on the element you began with")
-	await t.step(10)
+	t.check(Conjure.is_open() and Conjure.step() == "element" and Run.conj.place == "trouble" and _ids() == Conjure.wheel(), "in the village only the fire answers: straight to the elements you have")
+	await t.step(30)
 	await t.shot("v060-book-create.png")
-	var e0 := Conjure.element()
-	Conjure.turn(1)
-	t.check(Conjure.element() != e0, "Q/E turn the wheel")
-	for i in Conjure.wheel().size() - 1: Conjure.turn(1)
-	t.check(Conjure.element() == e0, "the wheel has no end: after the last comes the first")
-	Conjure.flip()
-	t.check(Run.conj.verb == "absorb", "Tab turns to the other page")
-	await t.step(10)
+	Conjure.choose("fire")
+	t.check(Conjure.step() == "what" and _ids() == ["trouble", "absorb"], "then what: fire can be made or absorbed")
+	Conjure.next()
+	Conjure.next()
+	t.check(Run.conj.pick_id == "absorb", "Tab goes through them")
+	await t.step(20)
 	await t.shot("v060-book-absorb.png")
-	Conjure.flip()
+	Conjure.back()
+	t.check(Conjure.step() == "element", "back: the elements again")
 	# a spell key does nothing while the book is up
 	var mana: float = Run.P.mana
 	Run.cds[1] = 0
@@ -72,20 +77,30 @@ func _book() -> void:
 	t.check(Run.P.mana >= mana - .01, "no spells while the book is raised")
 	# the circle forms, and walking away breaks it
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	Conjure.choose("water")
+	t.check(Run.conj.cast < 0 and _ids() == ["trouble"], "water has one thing to do, and still shows it first")
+	Conjure.choose("trouble")
 	await t.step(25)
-	t.check(Run.conj.cast > 0, "the key again starts the circle at your feet")
+	t.check(Run.conj.cast > 0, "the last choice starts the circle at your feet")
 	await t.shot("v060-circle.png")
 	Run.P.position += Vector2(100, 0)
 	await t.step(2)
 	t.check(Run.conj.cast < 0 and Run.P.mana >= Run.P.max_mana - .01, "walking away breaks it, and costs nothing")
+	t.check(not Conjure.is_open(), "and the ring goes")
+	# with one element there is nothing to choose it from
+	await t.new_game("hub", Vector2(1500, 900))
+	Save.d.first = "water"
+	Save.d.xp.water = Rules.xp_for_level("water", 1) + .01
+	Rules.invalidate()
+	await t.step(5)
+	Run.P.mana = Run.P.max_mana
+	Conjure.press()
+	t.check(Conjure.wheel().size() == 1 and Conjure.step() == "what" and Run.conj.cast < 0, "with a single element, straight to what it can do: %s" % [_ids()])
 	Conjure.close()
-	t.check(not Conjure.is_open(), "Esc lowers the book")
 
 
 func _create() -> void:
 	await _start()
-	Conjure.press()
 	_to("water")
 	var v: float = Run.trouble.v
 	await _conjure()
@@ -106,9 +121,7 @@ func _create() -> void:
 
 func _absorb() -> void:
 	await _start()
-	Conjure.press()
-	_to("fire")
-	Conjure.flip()
+	_to("fire", "absorb")
 	var v: float = Run.trouble.v
 	await _conjure()
 	t.check(Run.trouble.v < v, "absorbing the fire draws the flames out (%.0f → %.0f)" % [v, Run.trouble.v])
@@ -117,19 +130,16 @@ func _absorb() -> void:
 	await t.shot("v060-blessings.png")
 	# the longest description, to see it fits the page
 	Save.d.bless_offer.opts = [5, 2]
-	await t.step(3)
+	await t.step(75)
 	await t.shot("v060-blessings-long.png")
 	var want: Dictionary = TroubleData.BLESSINGS[int(Save.d.bless_offer.opts[1])]
 	var before := Rules.mods_for("fire", "ball")
-	Conjure.turn(1)
-	Conjure.press()
+	Conjure.choose("1")
 	t.check(not Conjure.offering() and Conjure.active().size() == 1 and Conjure.active()[0].id == want.id, "the one picked is taken")
 	var after := Rules.mods_for("fire", "ball")
 	t.check(absf(after[want.stat] - before[want.stat] - want.v) < .001, "and it changes the fire spells (%s %+.2f)" % [want.stat, want.v])
 	t.check(Rules.mods_for("water", "ball")[want.stat] == Rules.mods_for("water", "ball")[want.stat] and absf(Rules.mods_for("water", "ball")[want.stat] - before[want.stat]) < .5, "only fire's")
 	# again from the same place: no second blessing
-	Conjure.press()
-	Conjure.flip() if Run.conj.verb != "absorb" else null
 	await _conjure()
 	t.check(not Conjure.offering(), "one place never gives two blessings")
 	Conjure.close()
@@ -138,14 +148,12 @@ func _absorb() -> void:
 	# the same blessing again only starts its time again; another one from elsewhere joins it
 	Save.d.played += 100
 	Save.d.bless_offer = {"el": "fire", "src": "elsewhere", "opts": [TroubleData.BLESSINGS.find(want), (TroubleData.BLESSINGS.find(want) + 1) % TroubleData.BLESSINGS.size()]}
-	Run.conj.pick = 0
-	Run.conj.open = true
-	Conjure.press()
+	Conjure.open()
+	Conjure.choose("0")
 	t.check(Conjure.active().size() == 1 and Conjure.active()[0].until > Save.d.played + TroubleData.BLESS_TIME - 1, "the same blessing again starts its time again")
 	Save.d.bless_offer = {"el": "fire", "src": "another", "opts": [(TroubleData.BLESSINGS.find(want) + 1) % TroubleData.BLESSINGS.size(), TroubleData.BLESSINGS.find(want)]}
-	Run.conj.pick = 0
-	Run.conj.open = true
-	Conjure.press()
+	Conjure.open()
+	Conjure.choose("0")
 	t.check(Conjure.active().size() == 2, "a different one joins it")
 	Save.d.played += TroubleData.BLESS_TIME + 1
 	t.check(Conjure.active().is_empty() and Rules.mods_for("fire", "ball")[want.stat] < before[want.stat] + want.v - .1, "and they run out")
@@ -155,7 +163,6 @@ func _nothing() -> void:
 	await _start()
 	Run.P.position = Vector2(1500, 900)
 	await t.step(5)
-	Conjure.press()
 	_to("water")
 	var v: float = Run.trouble.v if not Run.trouble.is_empty() else -1.0
 	await _conjure()
@@ -254,7 +261,7 @@ const SCENES := {"cart": "mud", "field": "drought", "well": "ice", "rocks": "roc
 func _at(save: String) -> void:
 	Run.card = {}
 	Run.open_deed = {}
-	Run.conj = {"open": false, "i": 0, "verb": "create", "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "pick": 0, "turn": 0.0, "fizzle": 0.0}
+	Conjure.close()
 	ConjureFX.reset()
 	await t.from_save(save)
 	await t.step(5)
@@ -330,11 +337,8 @@ func _feel() -> void:
 	await _start()
 	Run.P.position = Vector2(Run.trouble.def.x + 170, Run.trouble.def.y + 250)
 	await t.step(190)  # (the village's name has gone)
-	Conjure.press()
-	_to("water")
 	Run.P.mana = Run.P.max_mana
-	await t.step(20)
-	Conjure.press()
+	t.conjure("water")
 	await t.step(22)
 	t.check(Run.cfx.motes.size() > 3, "water drops gather into the circle (%d)" % Run.cfx.motes.size())
 	await t.step(10)
@@ -354,12 +358,10 @@ func _feel() -> void:
 	await t.step(20)
 	await t.shot("v062-landed.png")
 	await t.step(60)
-	t.check(main.hud._book_k > .9, "and the book comes back")
+	t.check(not Conjure.is_open(), "and your hands are free")
 	# absorbing: the fire runs from the house to you
-	_to("fire")
-	Conjure.flip()
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure("fire", "absorb")
 	await t.step(int(TroubleData.CONJURE.cast * 60) + 12)
 	t.check(Run.cfx.stream.get("verb", "") == "absorb" and Run.cfx.stream.to == Run.conj.at, "absorbing: the stream runs from the house to you")
 	await t.shot("v062-absorb.png")
@@ -371,12 +373,11 @@ func _feel() -> void:
 	await _start()
 	await t.from_save("fire", "hub", Vector2(1500, 900))
 	await t.step(190)
-	Conjure.press()
-	_to("fire")
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure("fire")
 	await t.step(int(TroubleData.CONJURE.cast * 60) + 8)
 	t.check(not Run.cfx.crack.is_empty(), "nothing answers: the circle cracks")
+	t.check(Run.P.mana > Run.P.max_mana - 1, "and takes no mana")
 	await t.shot("v062-cracked.png")
 	await t.step(14)
 	t.check(Run.cfx.shards.size() > 5, "and crumbles")
@@ -384,7 +385,7 @@ func _feel() -> void:
 	# moved: it breaks into pieces
 	await t.step(60)
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure("fire")
 	await t.step(40)
 	Run.P.position += Vector2(100, 0)
 	await t.step(4)

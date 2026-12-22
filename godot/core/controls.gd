@@ -31,9 +31,8 @@ const DEFAULTS := {
 	"tab_next": [["E"], ["pad:10"]],              # in the book: the page after (RB)
 	"book_section": [[], ["pad:3"]],              # in the book: the next section (Y)
 	"conjure": [["F"], ["pad:2"]],                # raise the book to conjure, and conjure (X)
-	"conjure_prev": [["Q", "mouse:4"], ["pad:9"]], # conjuring: the element before on the wheel (LB, or the mouse wheel)
-	"conjure_next": [["E", "mouse:5"], ["pad:10"]], # conjuring: the element after (RB)
-	"conjure_verb": [["Tab"], ["pad:3"]],         # conjuring: create or absorb, the book's other page (Y)
+	"conjure_back": [["mouse:2"], ["pad:1"]],      # conjuring: back one step (B)
+	"conjure_verb": [["Tab"], ["pad:3"]],         # conjuring: point at the next choice (Y)
 	"aim_left": [[], ["axis:2:-1"]],
 	"aim_right": [[], ["axis:2:1"]],
 	"aim_up": [[], ["axis:3:-1"]],

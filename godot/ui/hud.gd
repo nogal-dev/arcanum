@@ -339,82 +339,195 @@ func _draw() -> void:
 
 
 
-## The raised grimoire for conjuring (Conjure): open over your head on two pages, Create and Absorb, the element's
-## rune big on the page of the verb in use, its neighbours on the wheel peeking at the edges; or the two blessings
-## on offer after absorbing. And the circle forming at your feet.
+## Conjuring (Conjure): the ring round you to choose where, with which element and what, or the two blessings on offer
+## after absorbing. What is chosen shows on the ground under you (ConjureFX), and all this small, so the place stays in view.
 func offering_now() -> bool: return Conjure.offering()
 
 
-## While a conjuring forms, and for a second after it takes hold, the book shrinks and fades so you can watch the
-## scene answer (v0.62); then it comes back.
+## While a conjuring forms the ring draws in and fades, so you can watch the place answer (v0.62).
 func _conjure_book() -> void:
 	var X: Dictionary = Run.cfx
-	var busy: bool = Run.conj.cast >= 0 or float(X.get("busy_t", 9.0)) < 1.0
+	var busy: bool = Run.conj.cast >= 0 or (offering_now() and float(X.get("busy_t", 9.0)) < 1.0)
 	var dt := get_process_delta_time()
-	_book_k = move_toward(_book_k, 0.0 if busy else 1.0, dt * (5.0 if busy else 3.0))
+	_book_k = move_toward(_book_k, 0.0 if busy else 1.0, dt * (5.0 if busy else 4.0))
 	_book_layer.scale = Vector2.ONE * lerpf(.6, 1.0, _book_k)
-	_book_layer.modulate.a = lerpf(.3, 1.0, _book_k)
+	_book_layer.modulate.a = _book_k
 	_book_layer.visible = Run.mode != "dead"
 	_book_layer.queue_redraw()
+
+
+var _ring_step := -1             # the ring these are for (Run.conj.steps)
+var _ring_from := Vector2.ZERO   # where the mouse was when it came up
+var _ring_age := 0.0
+var _ring_moved := false
 
 
 func _conjure_book_draw() -> void:
 	var ci := _book_layer
 	var C: Dictionary = Run.conj
-	var P := world.player
-	var feet := get_viewport().get_canvas_transform() * P.global_position
-	ci.draw_set_transform(Vector2.ZERO)
-	if not C.open: return
-	var W := 300.0
-	var H := 170.0 if offering_now() else 150.0
-	var top := feet + Vector2(-W / 2, -H - 92)
-	top.x = clampf(top.x, 8, size.x - W - 8)
-	top.y = maxf(8, top.y)
-	var book := Rect2(top, Vector2(W, H))
-	_book_layer.pivot_offset = top + Vector2(W / 2, H)
-	# the cover behind, the two pages, the spine
-	Look.rrect(ci, book.grow(6), 10, Color("#2a1840", .96))
-	Look.rrect_line(ci, book.grow(6), 10, Color(Look.BRASS, .8), 1.5)
-	var pw := W / 2
-	var offer: Dictionary = Save.d.get("bless_offer", {})
+	if not C.open:
+		_ring_step = -1
+		return
+	var c: Vector2 = get_viewport().get_canvas_transform() * world.player.global_position
+	c = c.clamp(Vector2(190, 170), size - Vector2(190, 170))
+	_book_layer.pivot_offset = c
+	if C.cast < 0 and _book_k > .5: _point(ci.get_local_mouse_position(), c)
+	if offering_now(): _blessings(ci, c)
+	else: _ring(ci, c)
+
+
+## What you point at. A ring that has just come up under the mouse waits a moment, so a double click never takes two steps.
+func _point(m: Vector2, c: Vector2) -> void:
+	var C: Dictionary = Run.conj
+	if _ring_step != C.steps:
+		_ring_step = C.steps
+		_ring_from = m
+		_ring_age = -1e9 if C.tabbed else 0.0
+		_ring_moved = false
+		C.tabbed = false
+	_ring_age += get_process_delta_time()
+	var ways := Conjure.angles()
+	var i := -1
+	if Controls.device == Controls.Device.PAD:
+		# (let go, the stick keeps what it pointed at)
+		var s := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+		if s.length() <= .5: return
+		i = Conjure.toward(s.normalized() * 100, Vector2.ZERO, ways)
+		if i < 0: return
+	else:
+		if m.distance_to(_ring_from) > 14: _ring_moved = true
+		if not _ring_moved and _ring_age < .3: return
+		i = Conjure.toward(m - c, m - _ring_from if _ring_moved else Vector2.ZERO, ways)
+	if offering_now(): C.pick_id = str(i) if i >= 0 else ""
+	else: C.pick_id = C.items[i].id if i >= 0 else ""
+
+
+## Two blessings, one at each side of you.
+func _blessings(ci: Control, c: Vector2) -> void:
+	var offer: Dictionary = Save.d.bless_offer
+	var S := Vector2(168, 122)
 	for side in 2:
-		var page := Rect2(top + Vector2(side * pw, 0), Vector2(pw, H))
-		var on: bool = (C.pick == side) if not offer.is_empty() else (["create", "absorb"][side] == C.verb)
-		Look.rrect(ci, page, 6, Color("#f6edd7") if on else Color("#d8c9a4"))
-		if not offer.is_empty():
-			var bl: Dictionary = TroubleData.BLESSINGS[int(offer.opts[side])]
-			var col := Color(MagicData.ELEMENTS[offer.el].c)
-			Icons.draw(ci, offer.el, page.position + Vector2(pw / 2, 40), 34, Color(col, 1.0 if on else .45))
-			Ink.draw(ci, Look.TITLE, 16, tr(bl.name), page.position + Vector2(pw / 2, 84), Color("#3a2a1a", 1.0 if on else .5))
-			var lines := _wrap(Conjure.describe(bl, offer.el), pw - 18, 12)
-			for li in lines.size():
-				Ink.draw(ci, Look.BODY, 12, lines[li], page.position + Vector2(pw / 2, 102 + li * 14), Color("#5a4630", 1.0 if on else .5))
-			if on: Look.rrect_line(ci, page.grow(-3), 5, Color(Look.GOLD, .9), 2)
-			continue
-		var el := Conjure.element()
-		var col := Color(MagicData.ELEMENTS[el].c)
-		Ink.draw(ci, Look.TITLE, 15, tr(["Create", "Absorb"][side]), page.position + Vector2(pw / 2, 18), Color("#3a2a1a", 1.0 if on else .45))
-		var rc := page.position + Vector2(pw / 2 + C.turn * -24, 82)
-		var a := 1.0 if on else .35
-		# the rune drawn like the cover's: a dark disc, its colour round the edge, the element's sign inside
-		ci.draw_circle(rc, 36, Color("#1a0f2c", a))
-		ci.draw_arc(rc, 35, 0, TAU, 48, Color(col, .7 * a), 2.5, true)
-		if on:
-			for i in 5: ci.draw_circle(rc, 36 + (i + 1) * 2.0, Color(col, .06 * (5 - i) / 5.0))
-		Icons.draw(ci, el, rc, 40, Color(col, a))
-		Ink.draw(ci, Look.BODY_BOLD, 13, tr(MagicData.ELEMENTS[el].name), page.position + Vector2(pw / 2, 134), Color("#3a2a1a", a))
-		# the neighbours on the wheel peek at the outer edges
-		var w := Conjure.wheel()
-		if w.size() > 1:
-			var n: String = w[posmod(w.find(el) + (-1 if side == 0 else 1), w.size())]
-			var ec := page.position + Vector2(10 if side == 0 else pw - 10, 82)
-			ci.draw_circle(ec, 14, Color("#1a0f2c", .35))
-			Icons.draw(ci, n, ec, 16, Color(Color(MagicData.ELEMENTS[n].c), .4))
-	ci.draw_line(top + Vector2(pw, 4), top + Vector2(pw, H - 4), Color("#8a6a3a", .6), 2)
-	# what the keys do, on the device in use
-	var keys := "%s %s · %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"),
-		Controls.prompt("conjure_verb"), Controls.prompt("conjure")] if offer.is_empty() else "%s %s · %s" % [Controls.prompt("conjure_prev"), Controls.prompt("conjure_next"), Controls.prompt("conjure")]
-	Ink.draw(ci, Look.BODY_BOLD, 11, keys, top + Vector2(W / 2, H + 16), Color("#cfc9ef"), 3)
+		var on: bool = Run.conj.pick_id == str(side)
+		var card := Rect2(c + Vector2(-S.x - 52 if side == 0 else 52, -S.y / 2 - 8), S)
+		var bl: Dictionary = TroubleData.BLESSINGS[int(offer.opts[side])]
+		Look.rrect(ci, card, 8, Color("#150d24", .95 if on else .88))
+		Look.rrect_line(ci, card, 8, Color(Look.GOLD, 1.0) if on else Color("#8a7a9a", .8), 2.5 if on else 1.0)
+		var mid := card.position + Vector2(S.x / 2, 0)
+		Icons.draw(ci, offer.el, mid + Vector2(0, 26), 28, Color(MagicData.ELEMENTS[offer.el].c, 1.0 if on else .85))
+		Ink.draw(ci, Look.TITLE, 15, tr(bl.name), mid + Vector2(0, 56), Color("#fff0cc", 1.0 if on else .85))
+		var lines := _wrap(Conjure.describe(bl, offer.el), S.x - 16, 12)
+		for li in lines.size(): Ink.draw(ci, Look.BODY, 12, lines[li], mid + Vector2(0, 76 + li * 14), Color("#d8d0f0", 1.0 if on else .85))
+	_ring_hint(ci, c + Vector2(0, 84), "cast_1" if Controls.device == Controls.Device.KEYBOARD else "conjure", tr("Take it"))
+
+
+## A button and what it does, centred at a point.
+func _ring_hint(ci: Control, at: Vector2, action: String, does: String) -> void:
+	var key := Controls.prompt(action)
+	var mouse := Controls.device == Controls.Device.KEYBOARD and key in ["LMB", "RMB"]
+	var kw: float = 18.0 if mouse else Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	var dw: float = Look.BODY_BOLD.get_string_size(does, HORIZONTAL_ALIGNMENT_LEFT, -1, 12).x
+	var x := at.x - (kw + 5 + dw) / 2
+	if mouse: ci.draw_texture_rect(MOUSE[0 if key == "LMB" else 1], Rect2(x, at.y - 9, 18, 18), false)
+	else: Ink.draw(ci, Look.BODY_BOLD, 12, key, Vector2(x + kw / 2, at.y), Color("#efeaff"), 3)
+	Ink.draw(ci, Look.BODY_BOLD, 12, does, Vector2(x + kw + 5 + dw / 2, at.y), Color("#efeaff"), 3)
+
+
+## The ring of this step: the places, the elements (each always in its own spot) or what the element can do. A line joins
+## the one you point at. Places and conjurings say their names; of the elements, only the one you point at.
+func _ring(ci: Control, c: Vector2) -> void:
+	var C: Dictionary = Run.conj
+	var kind := Conjure.step()
+	var ways := Conjure.angles()
+	var out := 122.0 if kind == "element" else 112.0
+	var line := Color(MagicData.ELEMENTS[C.el].c) if C.el != "" else Color("#d8cdf0")
+	for i in C.items.size():
+		var o: Dictionary = C.items[i]
+		var on: bool = o.id == C.pick_id
+		var way := Vector2.from_angle(ways[i])
+		var at := c + way * out
+		var r := 27.0 if on else 23.0
+		ci.draw_line(c + way * 60, at - way * r, Color(Look.GOLD, .95) if on else Color(line, .5), 3.0 if on else 1.5, true)
+		ci.draw_circle(at, r, Color("#150d24", .95 if on else .88))
+		var edge := Color("#a99cc0")
+		if kind == "element": edge = Color(MagicData.ELEMENTS[o.id].c)
+		ci.draw_arc(at, r, 0, TAU, 48, Look.GOLD if on else edge, 3.5 if on else 1.5, true)
+		if kind == "element": Icons.draw(ci, o.id, at, 27, Color(MagicData.ELEMENTS[o.id].c))
+		else: _option_look(ci, o.look, at, C.el)
+		# what this will do there, you have yet to find out
+		if o.get("new", false):
+			var q := at + Vector2(r * .75, -r * .75)
+			ci.draw_circle(q, 8, Color("#5a4888"))
+			Ink.draw(ci, Look.BODY_BOLD, 12, "?", q, Color("#f0eaff"))
+		if on or kind != "element":
+			var words: String = tr(o.name)
+			words = words.left(1).to_upper() + words.substr(1)
+			var wide: float = Look.BODY_BOLD.get_string_size(words, HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
+			var by := Vector2(signf(way.x) * (r + 9 + wide / 2), 0) if absf(way.x) > .3 else Vector2(0, signf(way.y) * (r + 12))
+			Ink.draw(ci, Look.BODY_BOLD, 14, words, at + by, Color("#fff0cc", 1.0 if on else .85), 4)
+	if kind == "what": Ink.draw(ci, Look.TITLE, 17, tr(MagicData.ELEMENTS[C.el].name), c + Vector2(0, 80), line.lerp(Color.WHITE, .35), 4)
+	_ring_hint(ci, c + Vector2(0, 182 if kind == "element" else 102), "conjure_back", tr("Back") if Conjure.can_go_back() else tr("Close"))
+
+
+## A small picture of each thing you can conjure, on its dark disc.
+func _option_look(ci: Control, look: String, c: Vector2, el: String) -> void:
+	var fire := Color("#ff9a3a")
+	var wood := Color("#8a5a30")
+	match look:
+		"try": Ink.draw(ci, Look.TITLE, 24, "?", c, Color("#e6deff"))
+		"here":
+			# you, and the ground about you
+			ci.draw_arc(c, 14, 0, TAU, 32, Color("#ffd76a"), 2, true)
+			ci.draw_circle(c, 6, Color("#ffd76a"))
+		"absorb":
+			# the element, and what is about drawn in to it
+			Icons.draw(ci, el, c, 22, Color(MagicData.ELEMENTS[el].c))
+			for q in 4:
+				var d := Vector2.from_angle(q * PI / 2 + PI / 4)
+				var tip := c + d * 12.5
+				ci.draw_colored_polygon(PackedVector2Array([tip, tip + d * 8 + d.orthogonal() * 5, tip + d * 8 - d.orthogonal() * 5]), Color("#efeaff"))
+		"campfire":
+			ci.draw_line(c + Vector2(-13, 13), c + Vector2(13, 5), wood, 5, true)
+			ci.draw_line(c + Vector2(-13, 5), c + Vector2(13, 13), wood, 5, true)
+			Icons.draw(ci, "fire", c + Vector2(0, -4), 25, fire)
+		"wisp", "stirred":
+			for q in 3: ci.draw_circle(c, 15 - 4 * q, Color(fire.lerp(Color("#fff0c0"), q / 2.0), .3 + .3 * q))
+			if look == "stirred": for q in 2: ci.draw_arc(c, 15 + 4 * q, q * PI + .3, q * PI + 2.3, 16, Color("#c8ffe4"), 2, true)
+		"torch":
+			ci.draw_line(c + Vector2(0, 0), c + Vector2(0, 17), wood, 6, true)
+			Icons.draw(ci, "fire", c + Vector2(0, -7), 21, fire)
+		"lantern", "lantern_off":
+			ci.draw_circle(c, 15, Color("#ffe07a", .22))
+			Icons.draw(ci, "lightning", c, 27, Color("#ffe07a"))
+		"stalk":
+			ci.draw_line(c + Vector2(0, 17), c + Vector2(0, -15), Color("#b09a52"), 4, true)
+			for q in 4: ci.draw_line(c + Vector2(0, 9 - q * 6), c + Vector2(11 * (1 if q % 2 else -1), 1 - q * 6), Color("#a8b45a"), 3.5, true)
+		"shrooms":
+			for q in [[Vector2(-6, 2), 10.0], [Vector2(9, 8), 6.5]]:
+				var p: Vector2 = c + q[0]
+				var r: float = q[1]
+				ci.draw_line(p, p + Vector2(0, r), Color("#d8efe6"), r * .5, true)
+				var cap := PackedVector2Array()
+				for k in 13: cap.append(p + Vector2.from_angle(PI + k * PI / 12) * r)
+				ci.draw_colored_polygon(cap, Color("#7fe6cf"))
+		"river", "lava", "chasm":
+			if look == "chasm":
+				# a crack in the ground, its two edges
+				for sd in [-1, 1]:
+					var edge := PackedVector2Array()
+					for k in 7: edge.append(c + Vector2((4 if k % 2 else -4) + sd * (2 + 5 * sin(PI * k / 6)), -16 + k * 5.4))
+					ci.draw_polyline(edge, Color("#cfc6e6"), 2.5, true)
+			else:
+				# three waves
+				for row in 3:
+					var wave := PackedVector2Array()
+					var half: float = 16.0 if row == 1 else 12.0
+					for k in 17: wave.append(c + Vector2(lerpf(-half, half, k / 16.0), (row - 1) * 10 + 3 * sin(k / 16.0 * half * .55 + row)))
+					ci.draw_polyline(wave, Color(CrossData.KIND_COLORS[look]).lightened(.25 * (1 - absf(row - 1))), 4, true)
+		"break":
+			for sd in [-1, 1]: ci.draw_line(c + Vector2(17 * sd, 0), c + Vector2(6 * sd, 0), Color("#a8a4ae"), 11)
+			for q in 2: ci.draw_line(c + Vector2(-2 + 4 * q, -7), c + Vector2(1 + q, 7), fire, 2, true)
+		"trouble": Ink.draw(ci, Look.TITLE, 28, "!", c, Color("#ffd76a"))
+	if look == "lantern_off": ci.draw_line(c + Vector2(-15, 15), c + Vector2(15, -15), Color("#e8e2ff"), 3, true)
 
 
 ## Where a point in the world is on screen, and the same point pulled onto the screen's edge (inset) if it is off it,
@@ -431,13 +544,18 @@ func _screen_or_edge(at: Vector2, inset: float) -> Array:
 	return [false, c + d * k]
 
 
+var _call_up := 0.0
+
+
 ## A call (Run.calls): it flies in from the side of whoever speaks, stays near the top to be read, then goes back
 ## to them, shrinking, so the last thing you see is the way to them. A small point on its frame shows where they are.
 func _call() -> void:
 	if Run.calls.is_empty() or Run.banner.t >= .5: return
 	var k: Dictionary = Run.calls[0]
 	var src: Vector2 = _screen_or_edge(k.at, 40)[1]
-	var rest := Vector2(size.x / 2, VH * .25)
+	# (it makes room for the ring you conjure from)
+	_call_up = move_toward(_call_up, 1.0 if Conjure.is_open() else 0.0, get_process_delta_time() * 5)
+	var rest := Vector2(size.x / 2, VH * lerpf(.25, .165, _call_up))
 	var t: float = k.t
 	var u := 1.0  # 0 at the speaker, 1 at rest
 	if t < Run.CALL_IN: u = 1 - pow(1 - t / Run.CALL_IN, 3)

@@ -125,6 +125,17 @@ func release_all() -> void:
 	main.world.test_input = {}
 
 
+## Open the ring and choose, step by step as a player does, until the circle starts to form: the first thing this
+## element can do here with this verb (or the one with this id).
+func conjure(el: String, verb := "create", id := "") -> void:
+	Conjure.close()
+	Conjure.open()
+	var can: Array = Run.conj.all.get(el, []).filter(func(o): return o.id == id if id != "" else o.verb == verb)
+	if Conjure.step() == "where": Conjure.choose(can[0].place if can.size() else Run.conj.places[0])
+	if Conjure.step() == "element": Conjure.choose(el)
+	Conjure.choose(can[0].id if can.size() else "try")
+
+
 ## Pretend the last input came from this device.
 func use_device(dev: Controls.Device) -> void: Controls.device = dev
 

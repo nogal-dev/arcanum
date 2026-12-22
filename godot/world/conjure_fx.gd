@@ -176,6 +176,19 @@ func _draw() -> void:
 		if Cj.cast >= 0:
 			var el := Conjure.element()
 			_circle(Cj.at, clampf(Cj.cast / TroubleData.CONJURE.cast, 0, 1), C(el), 1.0, el, 0.0)
+		elif Cj.open and Run.P != null and not Conjure.offering() and X.stream.is_empty():
+			# under you, on the ground, what you have chosen so far (the element, or before it the place): the ring stands round it (hud.gd)
+			var el := Conjure.element()
+			var at := Run.P.position
+			if el == "":
+				draw_circle(at, R, Color("#0d0818", .5))
+				draw_arc(at, R, 0, TAU, 64, Color("#d8cdf0", .85), 2.4, true)
+				draw_arc(at, R - 6, 0, TAU, 64, Color("#d8cdf0", .35), 1.2, true)
+				return
+			draw_circle(at, R, Color("#0d0818", .5))
+			draw_arc(at, R, 0, TAU, 64, Color(C(el), .9), 2.4, true)
+			draw_arc(at, R - 6, 0, TAU, 64, Color(C(el), .4), 1.2, true)
+			Icons.draw(self, el, at, 78, Color(C(el), .55))
 		if not X.done.is_empty():
 			var t: float = X.done.t
 			var flash := clampf(1 - t / .25, 0, 1)

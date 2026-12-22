@@ -151,7 +151,7 @@ func _physics_process(dt: float) -> void:
 	Crossing.update(dt)
 	Hearth.update(dt)
 	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked:
-		# (no spells while the book is raised to conjure: its keys turn the wheel)
+		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4: Spells.release(i)
 	else:
 		# you can cast anywhere, the village included (it only teaches out in the world)
@@ -161,6 +161,9 @@ func _physics_process(dt: float) -> void:
 				Spells.release(i)
 				continue
 			var down: bool = t.get("slots", [false, false, false, false])[i] if t.has("slots") else Input.is_action_pressed("cast_%d" % (i + 1))
+			if Run.eat_slots[i]:
+				if down: continue
+				Run.eat_slots[i] = false
 			var f = Save.d.slots[i].form
 			var a: Vector2 = t.get("aim", Controls.spell_aim(player.position, player.aim, f if f != null else ""))
 			if f != null and MagicData.HELD.has(f):

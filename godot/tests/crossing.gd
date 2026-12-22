@@ -22,7 +22,6 @@ func run(runner) -> void:
 
 func _go(zone: String, at: Vector2, extra := {}) -> Crossing:
 	Conjure.close()
-	Run.conj.verb = "create"
 	main.world.test_input = {}
 	await t.from_save("late", zone, at, {"cross": {}, "notes": [], "warned": []}.merged(extra, true))
 	await t.step(3)
@@ -35,11 +34,8 @@ func _go(zone: String, at: Vector2, extra := {}) -> Crossing:
 
 
 func _cast(el: String, verb := "create") -> void:
-	Conjure.open()
-	Run.conj.verb = verb
-	Run.conj.i = Conjure.wheel().find(el)
 	Run.P.mana = Run.P.max_mana
-	Conjure.press()
+	t.conjure(el, verb)
 	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 14)
 
 
@@ -120,12 +116,8 @@ func _river() -> void:
 
 func _ford() -> void:
 	var c := await _go("marsh", RIVER)
-	Conjure.open()
-	Run.conj.i = 0
 	Run.P.mana = 25
-	Run.conj.verb = "absorb"
-	Run.conj.i = Conjure.wheel().find("water")
-	Conjure.press()
+	t.conjure("water", "absorb")
 	await t.step(110)
 	Conjure.close()
 	t.check(Run.P.mana > Run.P.max_mana * .4, "absorbing the river fills your mana (%.0f of %.0f)" % [Run.P.mana, Run.P.max_mana])

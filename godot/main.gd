@@ -102,12 +102,11 @@ func _unhandled_input(e: InputEvent) -> void:
 		Run.eat_click = true
 		if act == "card": Run.card = {}
 		elif act == "journal": book.open_section("journal")
-	# conjuring: the raised book takes the wheel, the verb, the key and the click while it is up
+	# conjuring: while its ring is up, it takes the key, the click, back and Tab
 	elif e.is_action_pressed("conjure"): Conjure.press()
-	elif Conjure.is_open() and e.is_action_pressed("conjure_prev"): Conjure.turn(-1)
-	elif Conjure.is_open() and e.is_action_pressed("conjure_next"): Conjure.turn(1)
-	elif Conjure.is_open() and e.is_action_pressed("conjure_verb"): Conjure.flip()
-	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.press()
+	elif Conjure.is_open() and e.is_action_pressed("conjure_back"): Conjure.back()
+	elif Conjure.is_open() and e.is_action_pressed("conjure_verb"): Conjure.next()
+	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.click()
 	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chest:"): Chests.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "chisels": RuneTrial.take_chisels()

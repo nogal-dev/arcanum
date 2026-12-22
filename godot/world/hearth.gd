@@ -78,33 +78,42 @@ static func _torch_near(lit: bool) -> Dictionary: return _near(kept().filter(fun
 
 # ---------------------------------------------------------------- conjuring
 
-## Something of yours that takes this element, before the rivers and chasms are asked: fire on a stalk, taking a fire back.
-static func answers_first(el: String, verb: String) -> Dictionary:
-	if el != "fire" or Run.zone == null: return {}
-	if verb == "create":
-		var s := _stalk_near()
-		if not s.is_empty(): return {"do": "torch", "p": s.p}
-		var t := _torch_near(false)
-		return {"do": "torch", "p": _at(t)} if not t.is_empty() else {}
-	if not camp.is_empty() and Run.P.position.distance_to(camp.p) < HearthData.REACH: return {"do": "camp_out", "p": camp.p}
-	var t := _torch_near(true)
-	return {"do": "torch_out", "p": _at(t)} if not t.is_empty() else {}
-
-
-## What conjuring does here with nothing else about: {do, p}, {no: why} or {}.
-static func answers(el: String, verb: String) -> Dictionary:
-	if verb != "create" or Run.zone == null: return {}
+## Everything campfires and lights offer here with this element, each apart, so you choose (v0.85): [{do, p}], the ones
+## that act on something of yours first.
+static func offers(el: String, verb: String) -> Array:
+	var out := []
+	if Run.zone == null: return out
+	var over := Run.P.position + Vector2(0, -40)
+	if verb == "absorb":
+		if el != "fire": return out
+		if not camp.is_empty() and Run.P.position.distance_to(camp.p) < HearthData.REACH: out.append({"do": "camp_out", "p": camp.p})
+		var lit := _torch_near(true)
+		if not lit.is_empty(): out.append({"do": "torch_out", "p": _at(lit)})
+		return out
 	match el:
 		"fire":
-			if is_dark() and (wisp.is_empty() or Run.fight > 0): return {"do": "wisp", "p": Run.P.position + Vector2(0, -40)}
-			if Run.fight > 0: return {"no": HearthData.HUNTED}
-			if Run.zone.def.get("safe", false) or Settle.in_house(Run.zone.id, Run.P.position): return {"no": HearthData.HOMES}
-			return _place("campfire", 30)
-		"plant": return _place("stalk", 14)
+			var s := _stalk_near()
+			var cold := _torch_near(false)
+			if not s.is_empty(): out.append({"do": "torch", "p": s.p})
+			elif not cold.is_empty(): out.append({"do": "torch", "p": _at(cold)})
+			if is_dark(): out.append({"do": "wisp", "p": over})
+			if why_not(el, verb) == "": out.append(_place("campfire", 30))
+		"plant":
+			out.append(_place("stalk", 14))
+			if is_dark(): out.append(_place("shrooms", 14))
 		"wind":
-			if not wisp.is_empty() and not wisp.stirred: return {"do": "stirred", "p": wisp.p}
-		"lightning": return {"do": "lantern_off" if lantern else "lantern", "p": Run.P.position + Vector2(0, -40)}
-	return {}
+			if not wisp.is_empty() and not wisp.stirred: out.append({"do": "stirred", "p": wisp.p})
+		"lightning": out.append({"do": "lantern_off" if lantern else "lantern", "p": over})
+	return out.filter(func(o): return o.has("do"))
+
+
+## Why this element makes nothing of its own here ("" if it could, or never does).
+static func why_not(el: String, verb: String) -> String:
+	if verb != "create" or Run.zone == null or el not in ["fire", "plant"]: return ""
+	if el == "fire":
+		if Run.fight > 0: return HearthData.HUNTED
+		if Run.zone.def.get("safe", false) or Settle.in_house(Run.zone.id, Run.P.position): return HearthData.HOMES
+	return _place("campfire" if el == "fire" else "stalk", 30 if el == "fire" else 14).get("no", "")
 
 
 ## A clear spot in front of you, or round you.
@@ -137,9 +146,9 @@ static func conjure(a: Dictionary) -> void:
 		"stalk":
 			el = "plant"
 			stalks.append({"p": p, "left": HearthData.STALK_SECS, "age": 0.0})
-			if is_dark():
-				_keep({"as": "shrooms", "p": [p.x, p.y + 6], "lit": true})
-				what = "shrooms"
+		"shrooms":
+			el = "plant"
+			_keep({"as": "shrooms", "p": [p.x, p.y], "lit": true})
 		"torch":
 			stalks = stalks.filter(func(s): return s.p != p)
 			var old := kept().filter(func(k): return k["as"] == "torch" and _at(k) == p)
@@ -156,7 +165,6 @@ static func conjure(a: Dictionary) -> void:
 	Run.ring(p.x, p.y, 46, MagicData.ELEMENTS[el].c, .5)
 	Run.txt(p.x, maxf(p.y + 62, Run.P.y + 74), T(HearthData.LINES[what]), MagicData.ELEMENTS[el].c, true, 3.0)
 	_note(what)
-	if what == "shrooms": _note("stalk")
 	Save.save()
 
 

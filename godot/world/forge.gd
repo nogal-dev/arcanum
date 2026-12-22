@@ -273,6 +273,11 @@ static func answers(el: String, verb: String) -> int:
 	return -1
 
 
+## A break you have already conjured at is no secret: from then on it is one more thing to choose (Conjure.options).
+static func found(i: int) -> bool: return not _d().tries.get("%d:%d" % [num(Run.zone), i], []).is_empty()
+static func tried(i: int, el: String) -> bool: return _d().tries.get("%d:%d" % [num(Run.zone), i], []).has(el)
+
+
 static func conjure(el: String, i: int) -> void:
 	var n := num(Run.zone)
 	if not on(Run.zone) or i >= F(n).get("breaks", []).size(): return

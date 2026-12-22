@@ -15,6 +15,7 @@ const SITES := {
 }
 
 const KINDS := {"river": "Rivers", "lava": "Lava", "chasm": "Chasms"}
+const HERE := {"river": "The river", "lava": "The lava", "chasm": "The chasm"}  # on the wheel of what to conjure
 const KIND_COLORS := {"river": "#3f8cff", "lava": "#ff7a2a", "chasm": "#8a84b0"}
 
 ## What each element does. fit: how well it solves the place (perfect, good, works), "none" (something shows, nothing

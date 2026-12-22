@@ -231,13 +231,8 @@ func _waystone() -> void:
 ## Conjure an element at the broken channel, with the real keys.
 func _conjure(el: String) -> void:
 	Run.P.mana = Run.P.max_mana
-	Conjure.open()
-	Run.conj.verb = "create"
-	for i in Conjure.wheel().size():
-		if Conjure.element() == el: break
-		Conjure.turn(1)
-	t.check(Conjure.element() == el, "the book is open at %s" % el)
-	Conjure.press()
+	t.conjure(el)
+	t.check(Conjure.element() == el and Run.conj.cast >= 0, "%s: the circle forms" % el)
 	await t.step(130)
 	Conjure.close()
 
