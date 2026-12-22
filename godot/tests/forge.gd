@@ -461,6 +461,12 @@ func _mother() -> void:
 	Run.P.iframes = 0
 	await t.step(3)
 	t.check(Run.P.hp < Run.P.max, "which burns you")
+	# her hammer goes back over her shoulder as a blow comes, and down with it
+	Run.P.position = e.position + Vector2(-190, 90)
+	await _until(func():
+		Run.P.hp = Run.P.max
+		return e.cd < .2 and e.stun <= 0, 300)
+	await t.shot("v084-raise.png")
 	Run.P.hp = Run.P.max
 	Forge.w.mother.heat = 8.0
 	for i in 6:

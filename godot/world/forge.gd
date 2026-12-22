@@ -735,8 +735,8 @@ static func waystone_back(zone_id: String) -> Dictionary: return _d().way if zon
 
 
 # ---------------------------------------------------------------- drawing
-# The floors, walls, channels, metal, pit, plugs, river and secret room are the Cartographer's (v0.81); the machines,
-# moulds and the Forgemother are still drawn in code until theirs come.
+# Everything is the Cartographer's: the floors and the metal (v0.81), the machines and moulds (v0.83), the Forgemother and
+# her hall (v0.84).
 
 const PX := 56.0  # the pictures' pixels a square
 static var _texs := {}
@@ -1007,60 +1007,42 @@ func _draw_anvil(f: Dictionary) -> void:
 	for i in f.troughs.size():
 		var b := box(f.troughs[i])
 		var full: float = 1.0 - w.troughs[i] / ForgeData.TROUGH_BACK
-		draw_rect(b.grow(9), IRON_D)
-		draw_rect(b.grow(3), Color("#25282e"))
+		pic(self, "pool-dry", b.get_center())
 		if full > .02:
-			var u := b.grow(-b.size.x * .3 * (1 - full))
-			draw_rect(u, Color("#28587c", .35 + .6 * full))
-			for q in 4:
-				var y := u.position.y + u.size.y * (q + .5) / 4 + 4 * sin(Run.time * 1.6 + q * 2)
-				draw_line(Vector2(u.position.x + 12 + 10 * (q % 2), y), Vector2(u.end.x - 18 - 14 * ((q + 1) % 2), y), Color("#8cc4e6", .5 * full), 2, true)
+			pic(self, "pool-full", b.get_center(), 0.0, 1.0, Color(1, 1, 1, full))
+			# rings opening on the water
+			for q in 3:
+				var u := fmod(Run.time * .4 + q * .37, 1.0)
+				var o := Vector2(sin(q * 5.1 + i * 2) * b.size.x * .28, (q - 1.4) * b.size.y * .22)
+				draw_arc(b.get_center() + o, 6 + 26 * u, 0, TAU, 32, Color("#9fd8e6", .35 * (1 - u) * full), 1.5, true)
 	for tr in w.trail:
 		var k: float = clampf(tr.t / ForgeData.TRAIL_SECS, 0, 1)
-		draw_circle(tr.p, ForgeData.TRAIL_R, CRUST.lerp(Color("#e24a14"), k))
-		draw_circle(tr.p + Vector2(3, -2), ForgeData.TRAIL_R * .55, CRUST.lerp(HOT, k))
+		_spill(tr.p, ForgeData.TRAIL_R, k)
 	var a := at(f.anvil)
-	draw_circle(a + Vector2(8, 11), 1.25 * S, Color(0, 0, 0, .35))
-	draw_circle(a, 1.25 * S, Color("#4a3322"))
-	draw_colored_polygon(PackedVector2Array([a + Vector2(-1.5, 0) * S, a + Vector2(-.7, -.5) * S, a + Vector2(1.0, -.5) * S, a + Vector2(1.0, .5) * S, a + Vector2(-.7, .5) * S]), IRON_D)
-	draw_colored_polygon(PackedVector2Array([a + Vector2(-1.35, 0) * S, a + Vector2(-.65, -.38) * S, a + Vector2(.9, -.38) * S, a + Vector2(.9, .38) * S, a + Vector2(-.65, .38) * S]), IRON)
+	pic(self, "anvil", a)
 
 
-## The Forgemother herself, from above (called by Enemy._draw): iron plates that glow with her heat, and her hammer.
+## The Forgemother herself, from above (called by Enemy._draw): cold, red hot or cracked, and her hammer, that goes
+## back over her shoulder as a blow comes and down in front of her with it.
 static func draw_mother(e: Enemy) -> void:
+	var S := ForgeData.T
 	var m: Dictionary = w.mother
 	var R := e.r * 1.35  # (her plates and arms reach past the circle that is struck)
 	var k: float = clampf(m.heat / ForgeData.HEAT_HOT, 0, 1)
-	if m.hot: k = lerpf(.55, 1.0, clampf(m.heat / ForgeData.HEAT_HOT, 0, 1))
-	var plate := glow(k * .85) if m.crack <= 0 else Color("#8b95a3")
-	var face := (Run.P.position - e.position).angle()
-	e.draw_circle(Vector2(6, 9), R * 1.15, Color(0, 0, 0, .4))
-	e.draw_set_transform(Vector2.ZERO, face)
-	# the hammer in her right hand, drawn back a little as a blow comes
-	var back: float = clampf(1.0 - e.cd, 0, 1) * .5
-	e.draw_set_transform(Vector2.ZERO, face - back)
-	e.draw_line(Vector2(R * .2, R * 1.0), Vector2(R * 1.55, R * .75), Color("#4a3322"), 8, true)
-	e.draw_rect(Rect2(R * 1.35, R * .35, R * .6, R * .85), Color("#25242a"))
-	e.draw_rect(Rect2(R * 1.42, R * .42, R * .46, R * .71), glow(k * .6))
-	e.draw_set_transform(Vector2.ZERO, face)
-	# arms, shoulders, the breastplate's ribs, her head
-	for sd in [-1.0, 1.0]:
-		e.draw_circle(Vector2(R * .3, sd * R * .95), R * .34, Color("#1c1a1e"))
-		e.draw_circle(Vector2(R * .3, sd * R * .95), R * .27, plate.darkened(.15))
-		e.draw_circle(Vector2(-R * .05, sd * R * .72), R * .52, Color("#1c1a1e"))
-		e.draw_circle(Vector2(-R * .05, sd * R * .72), R * .45, plate)
-	e.draw_circle(Vector2(-R * .1, 0), R * .8, Color("#1c1a1e"))
-	e.draw_circle(Vector2(-R * .1, 0), R * .72, plate.darkened(.08))
-	for q in 3: e.draw_arc(Vector2(-R * .1, 0), R * (.32 + .15 * q), PI * .62, PI * 1.38, 16, plate.darkened(.4), 3, true)
-	e.draw_circle(Vector2(R * .12, 0), R * .38, Color("#1c1a1e"))
-	e.draw_circle(Vector2(R * .12, 0), R * .31, Color("#4a2c22"))
-	for sd in [-1.0, 1.0]: e.draw_circle(Vector2(R * .34, sd * R * .12), 3, HOT if k > .1 else Color("#c8641e"))
-	if m.crack > 0:
-		for q in 6:
-			var a := q * TAU / 6 + .4
-			var p := Vector2.from_angle(a) * R * .25
-			e.draw_polyline(PackedVector2Array([p, p + Vector2.from_angle(a + .5) * R * .3, p + Vector2.from_angle(a - .2) * R * .75]), Color("#ff9a3a"), 3, true)
-	e.draw_set_transform(Vector2.ZERO)
+	if m.hot: k = lerpf(.55, 1.0, k)
+	var turn := (Run.P.position - e.position).angle() + PI / 2
+	e.draw_circle(Vector2(6, 9), .95 * S, Color(0, 0, 0, .35))
+	# (she draws it back in the last half second, not while stunned)
+	var back: float = smoothstep(.55, .2, e.cd) if m.crack <= 0 and e.stun <= 0 else 0.0
+	var pose := "raise" if back > .5 else "stand"
+	var hand := Vector2(.92, -.12).lerp(Vector2(.66, .42), back)
+	var swing := deg_to_rad(153) * back
+	var grip := hand.rotated(turn) * S
+	for q in [["mother-hammer", grip - Vector2(0, .52).rotated(turn + swing) * S, turn + swing], ["mother-" + pose, Vector2.ZERO, turn]]:
+		if m.crack > 0: pic(e, q[0] + "-cracked", q[1], q[2])
+		else:
+			pic(e, q[0] + "-cold", q[1], q[2])
+			if k > .02: pic(e, q[0] + "-hot", q[1], q[2], 1.0, Color(1.35, 1.2, 1.1, k))
 	# how hot she is, round her
 	e.draw_arc(Vector2.ZERO, R * 1.55, -PI / 2, -PI / 2 + TAU * minf(1, m.heat / ForgeData.HEAT_MAX), 48, Color(glow(maxf(.45, k)), .8), 4, true)
 	if m.quench > 0: e.draw_arc(Vector2.ZERO, R * 1.75, -PI / 2, -PI / 2 + TAU * minf(1, m.quench / ForgeData.QUENCH), 48, Color("#9fd8ff", .9), 3, true)

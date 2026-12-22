@@ -1,4 +1,4 @@
-// The Ember Forge's pieces (Cartographer v982+, instructions/ember-forge.md there). Each floor's still part is baked
+// The Ember Forge's pieces (Cartographer v983+, instructions/ember-forge.md there). Each floor's still part is baked
 // into one picture: slabs, rubble, plates under the hammers, empty channels, pillars, slag and walls. The metal comes
 // apart, in the channels' own frame, so Godot (world/forge.gd) shows as much of it as has run.
 // The floors are read from godot/data/forge_data.gd; only the walls' lines are written here (WALLS), because rects that
@@ -105,6 +105,12 @@ const along = (p, d) => { for (let i = 0; i < p.length - 1; i++) { const L = Mat
       await webp('socketPlate', { shape, stage: 'empty' }, `socket-${shape}.webp`);
     }
     await parts('door', 'tripleDoor', { west: { part: 'west' }, east: { part: 'east' } });
+    // the Forgemother, her hammer apart so the game can swing it, and her hall (phase 3); her shadow is the game's, as she turns
+    const states = o => Object.fromEntries(['cold', 'hot', 'cracked'].map(stage => [stage, { ...o, stage, shadow: false }]));
+    for (const pose of ['stand', 'raise']) await parts(`mother-${pose}`, 'motherForge', states({ pose }));
+    await parts('mother-hammer', 'motherHammer', states({}));
+    await webp('greatAnvil', {}, 'anvil.webp');
+    await parts('pool', 'quenchPool', { full: { stage: 'full' }, dry: { stage: 'dry' } });
     for (const p of ['forgeRock', 'lavaBank', 'slagPit', 'metalSpill']) out[p] = await c.call((C, p) => C.parts(p, p === 'lavaBank' ? { h: 10 } : {}), p);
     fs.writeFileSync(path.join(OUT, 'forge.json'), JSON.stringify(out, null, 1));
     console.log(JSON.stringify([out.forgeRock, out.lavaBank, out.slagPit]));
