@@ -95,6 +95,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
+	Townsfolk.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
 	Chests.lay(zone)

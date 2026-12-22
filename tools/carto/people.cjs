@@ -9,7 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS; 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -35,6 +35,17 @@ const ASH = [
   ['warlock', { t: 'npcWarlockTop' }], ['blood_sorcerer', { t: 'npcBloodSorcererTop' }], ['illusionist', { t: 'npcIllusionistTop' }],
   ['summoner', { t: 'npcSummonerTop' }], ['archmage', { t: 'npcDarkArchmageTop' }], ['blade', { t: 'npcArcaneBladeTop' }],
 ];
+// The capital's people (v0.95): in town/, those you can talk to with a portrait beside the others.
+const TOWN = [
+  ['gate_sergeant', { t: 'npcCommanderTop' }], ['town_guard', { t: 'npcGuardTop', col: 'blue' }], ['innkeep', { t: 'npcInnkeeperTop', col: 'red' }], ['lamplighter', { t: 'npcElderManTop' }],
+  ['town_baker', { t: 'npcBakerTop' }], ['herbalist', { t: 'npcApothecaryTop' }], ['town_smith', { t: 'npcSmithTop' }], ['bookseller', { t: 'npcLibrarianTop' }], ['tailor', { t: 'npcTailorTop' }],
+  ['grocer', { t: 'npcMerchantTop', col: 'green' }], ['weigher', { t: 'npcScribeTop' }], ['bath_keeper', { t: 'npcHealerTop' }], ['carter', { t: 'npcCoachmanTop' }], ['bell_ringer', { t: 'npcMonkTop' }],
+  ['fishwife', { t: 'npcFisherTop', col: 'blue' }], ['butcher', { t: 'npcButcherTop' }], ['juggler', { t: 'npcJesterTop' }], ['urchin', { t: 'npcUrchinTop' }],
+];
+const PASSERS = [
+  ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],
+  ['monk', { t: 'npcMonkTop' }], ['noble', { t: 'npcNobleTop' }], ['sailor', { t: 'npcSailorTop' }], ['girl', { t: 'npcGirlTop' }], ['carpenter', { t: 'npcCarpenterTop' }],
+];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };
 const RACES = ['human', 'elf', 'dwarf', 'halfling', 'orc'];
 const MAGE = { t: 'npcWizardTop', hat: 'off', beard: 'none', hairs: 'short', hairc: '#4a3020' };
@@ -47,12 +58,13 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
 (async () => {
   const c = await openCarto(app);
   try {
-    if (GODOT && (ONLY === 'foes' || ONLY === 'guild' || ONLY === 'ash')) {
-      const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : GUILD;
+    if (GODOT && (ONLY === 'foes' || ONLY === 'guild' || ONLY === 'ash' || ONLY === 'town')) {
+      const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : ONLY === 'town' ? [...TOWN, ...PASSERS] : GUILD;
       const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
       for (const [name, spec] of LIST) {
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
+        if (PASSERS.some(p => p[0] === name)) continue;
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);

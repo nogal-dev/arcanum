@@ -105,7 +105,7 @@ func _process(dt: float) -> void:
 				me.fled = true
 				_bark(n, me, KarmaData.ALARM_RUN, true)
 			if me.at.distance_to(me.to) < 8: me.gone = true
-		elif fear:
+		elif fear and not n.get("guard", false):  # (the capital's guards hold their posts)
 			if not me.fled and d < KarmaData.FLEE:
 				me.fled = true
 				# to their own house if they have one here (and you are not in it), or off across the fields

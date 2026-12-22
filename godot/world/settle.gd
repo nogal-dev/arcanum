@@ -18,7 +18,8 @@ static func data() -> Dictionary:
 static func lay(zone: Zone) -> void:
 	doors = []
 	var list: Array = SettleData.ZONES.get(zone.def.id, [])
-	if list.is_empty() or zone.has_node("Settle"): return
+	var town: Array = zone.map.get("houses", [])  # houses drawn in the zone's own picture (the capital, v0.95)
+	if (list.is_empty() and town.is_empty()) or zone.has_node("Settle"): return
 	var node := Node2D.new()
 	node.name = "Settle"
 	node.z_index = 1  # over the zone picture, under the people
@@ -31,8 +32,31 @@ static func lay(zone: Zone) -> void:
 		else:
 			_piece(node, roofs, it.p, Vector2(it.x, it.y))
 			if data().pieces[it.p].has("doorPiece"): _door(node, it)
+	for h in town: _town_house(node, roofs, h)
 	node.add_child(roofs)
 	zone.add_child(node)
+
+
+## A house of a town drawn whole by our own tools (tools/carto/capital.py): the picture has its floor and furniture and
+## the zone its walls, so only its roof and its doors, which may look any way, are laid here.
+static func _town_house(node: Node2D, roofs: Roofs, h: Dictionary) -> void:
+	var r := Sprite2D.new()
+	r.texture = load(h.roof)
+	r.centered = false
+	r.scale = Vector2.ONE * ((h.w + h.margin * 2) / r.texture.get_width())
+	r.position = Vector2(h.x - h.margin, h.y - h.margin)
+	roofs.add_child(r)
+	var wings: Array = h.wings.map(func(q): return Rect2(q[0], q[1], q[2], q[3]))
+	roofs.rects.append([r, wings])
+	for q in h.doors:
+		var door := Door.new()
+		door.piece = data().pieces["houseDoor-plain"]
+		door.house = Rect2(h.x, h.y, h.w, h.h)
+		door.rotation_degrees = q.rot
+		door.position = Vector2(q.x, q.y) - (Vector2(.5, .5) * TroubleArt.TILE).rotated(door.rotation)
+		door.home = h.id
+		doors.append(door)
+		node.add_child(door)
 
 
 ## Is p inside one of a zone's houses or sheds, or against its walls? (From the table: creatures are placed first.)
@@ -41,6 +65,9 @@ static func in_house(zone_id: String, p: Vector2) -> bool:
 		if it.has("pen") or not data().pieces[it.p].has("roof"): continue
 		var s: Vector2 = Vector2(data().pieces[it.p].w, data().pieces[it.p].h) * TroubleArt.TILE
 		if Rect2(Vector2(it.x, it.y) - s / 2, s).grow(20).has_point(p): return true
+	if Run.zone != null and Run.zone.def.id == zone_id:
+		for h in Run.zone.map.get("houses", []):
+			if h.wings.any(func(q): return Rect2(q[0], q[1], q[2], q[3]).grow(10).has_point(p)): return true
 	return false
 
 
@@ -123,7 +150,7 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 		r.scale = s.scale
 		r.position = s.position
 		roofs.add_child(r)
-		roofs.rects.append([r, Rect2(corner, Vector2(d.w, d.h) * T)])
+		roofs.rects.append([r, [Rect2(corner, Vector2(d.w, d.h) * T)]])
 	for b in solids(d.solids, corner): node.add_child(b)
 
 
@@ -186,17 +213,19 @@ class Door extends Node2D:
 		_label.z_index = 7  # over the roof
 		_label.z_as_relative = false
 		_label.visibility_layer = GameWorld.LABELS
+		_label.position = Vector2(.5, .5) * TroubleArt.TILE
+		_label.rotation = -rotation  # the words stay upright whichever way the door looks
 		_label.draw.connect(_draw_label)
 		add_child(_label)
 
-	func middle() -> Vector2: return position + Vector2(.5, .5) * TroubleArt.TILE
-	func step() -> Vector2: return middle() + Vector2(0, 40)  # where you stand before it
+	func middle() -> Vector2: return transform * (Vector2(.5, .5) * TroubleArt.TILE)
+	func step() -> Vector2: return middle() + Vector2(0, 40).rotated(rotation)  # where you stand before it
 
 	## Nobody stands in the doorway, so it can close.
 	func clear() -> bool:
-		var way := Rect2(position + Vector2(0, .4) * TroubleArt.TILE, Vector2(1, .2) * TroubleArt.TILE)
+		var way := Rect2(Vector2(0, .4) * TroubleArt.TILE, Vector2(1, .2) * TroubleArt.TILE)
 		for e in [Run.P] + Run.E:
-			if e != null and e.hp > 0 and way.grow(e.r).has_point(e.position): return false
+			if e != null and e.hp > 0 and way.grow(e.r).has_point(transform.affine_inverse() * e.position): return false
 		return true
 
 	func turn(to_open: bool) -> void:
@@ -231,7 +260,7 @@ class Door extends Node2D:
 		var text := tr(SettleData.LOCKED) if locked else tr(SettleData.CLOSE if open else RuneData.OPEN).format({"key": Controls.prompt("interact")})
 		# on the far side of the door from you, so it never covers you
 		var off := 40.0 if Run.P != null and Run.P.position.y < middle().y else -34.0
-		Look.wtext(_label, Look.BODY, 13, text, Vector2(.5, .5) * TroubleArt.TILE + Vector2(0, off), Color("#c9b8a0") if locked else Color("#ffd76a"))
+		Look.wtext(_label, Look.BODY, 13, text, Vector2(0, off), Color("#c9b8a0") if locked else Color("#ffd76a"))
 
 
 ## The roofs, over everyone: one fades while you stand under it.
@@ -242,6 +271,6 @@ class Roofs extends Node2D:
 		var P = Run.P
 		if P == null: return
 		for it in rects:
-			var under: bool = (it[1] as Rect2).grow(10).has_point(P.position)
-			var want := .0 if (it[1] as Rect2).has_point(P.position) else .35 if under else 1.0
+			var under: bool = it[1].any(func(q: Rect2): return q.grow(10).has_point(P.position))
+			var want := .0 if it[1].any(func(q: Rect2): return q.has_point(P.position)) else .35 if under else 1.0
 			(it[0] as Sprite2D).modulate.a = move_toward((it[0] as Sprite2D).modulate.a, want, dt * 3)
