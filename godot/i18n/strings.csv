@@ -2265,6 +2265,8 @@ Step,Step,Paso
 Gemini,Gemini,Géminis
 "Casts two at once, each at 60%.","Casts two at once, each at 60%.","Lanza dos a la vez, cada uno al 60%."
 Press {key} to open,Press {key} to open,Pulsa {key} para abrir
+Press {key} to close,Press {key} to close,Pulsa {key} para cerrar
+Locked from inside,Locked from inside,Cerrada por dentro
 A rune: {name}.,A rune: {name}.,Una runa: {name}.
 A stone with a rune on it. You can't read it yet: scholars of magic might.,A stone with a rune on it. You can't read it yet: scholars of magic might.,Una piedra con una runa. Aún no sabes leerla: quizá algún estudioso de la magia sí.
 You can inscribe runes now. Open a spell in the grimoire to inscribe one.,You can inscribe runes now. Open a spell in the grimoire to inscribe one.,Ya sabes inscribir runas. Abre un hechizo en el grimorio para inscribir una.

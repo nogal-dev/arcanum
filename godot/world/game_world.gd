@@ -190,6 +190,9 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Spire.on(zone):
 		var vi := Spire.near_vane(zone, player.position)
 		if vi >= 0: Run.talk_to = "vane:%d" % vi
+	if Run.talk_to == "":
+		var di := Settle.near_door(player.position)
+		if di >= 0: Run.talk_to = "door:%d" % di
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

@@ -44,6 +44,10 @@ RECIPES = {
     "level": {"src": [SON + "DSGNStngr_Power Up Bright*.wav"], "db": -17, "fade": .4},
     "learn": {"src": [SON + "MAGAngl_Magic Light Spell*.wav"], "len": 2.6, "db": -18, "fade": .8},
     "chest": {"src": [K_RPG + "metalLatch.ogg", K_RPG + "doorOpen_1.ogg"], "db": -18},
+    # a house door (v0.76.1)
+    "door_open": {"src": [K_RPG + "doorOpen_[1-2].ogg"], "db": -20},
+    "door_close": {"src": [K_RPG + "doorClose_[1-4].ogg"], "db": -20},
+    "door_locked": {"src": [K_RPG + "metalLatch.ogg"], "db": -20},
     # spells striking, by element
     "hit_fire": {"src": [SON + "EXPLDsgn_Explosion Small*.wav", SON + "FIREWhsh_Whoosh Fire*.wav"], "len": 1.1, "db": -17, "fade": .4},
     "hit_water": {"src": [SON + "WATRMisc_Water, Liquid Impact*.wav", SON + "WATRImpt_Impact Water*.wav"], "len": 1.0, "db": -18, "fade": .35},

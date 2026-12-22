@@ -5,7 +5,8 @@ extends Node2D
 ## come near, with their name, their role, "press to talk", and a gold "!" when a reward waits with them.
 ## Since v0.63.1 they carry themselves by what the place thinks of you (Karma.stage): they greet you and come closer,
 ## watch you from afar, turn their backs and step away; at the alarm the bell rings and they run indoors; infamous where
-## there are no guards, they flee and leave a bundle behind. Where each one is lives in Run.people.
+## there are no guards, they flee and leave a bundle behind; with a house of their own there (v0.76.1), they run home, lock
+## the door and leave the bundle on the step. Where each one is lives in Run.people.
 
 var zone: Zone
 var _people := {}
@@ -107,9 +108,33 @@ func _process(dt: float) -> void:
 		elif fear:
 			if not me.fled and d < KarmaData.FLEE:
 				me.fled = true
-				_bark(n, me, [KarmaData.FLEE_LINE], true)
-				if Save.d.played - float(Save.d.get("gifts", {}).get(n.id, -1e9)) > KarmaData.DAY: _bundles.append({"id": n.id, "name": n.name, "at": home})
-			if me.fled:
+				# to their own house if they have one here (and you are not in it), or off across the fields
+				var door := Settle.home_of(n.id)
+				if door != null and not door.house.has_point(P.position):
+					var way := _way(me.at, door.step())
+					if not way.is_empty():
+						me.door = door
+						me.way = way + door.hide_at
+				if me.has("door"): _bark(n, me, KarmaData.ALARM_RUN, true)
+				else: _leave(n, me, home)
+			if me.has("door") and me.door.house.has_point(P.position):
+				me.erase("door")  # you got in first: anywhere but there
+				_leave(n, me, me.at)
+			if me.has("door"):
+				speed = KarmaData.RUN
+				me.to = me.way[0]
+				look = (me.to - me.at).angle() if me.at.distance_to(me.to) > 1 else look
+				if me.way.size() <= me.door.hide_at.size(): me.door.turn(true)
+				if me.at.distance_to(me.to) < 4:
+					me.way.pop_front()
+					if me.way.is_empty():
+						# in: the door locked behind them, the bundle left on the step
+						me.door.turn(false)
+						me.door.locked = true
+						me.gone = true
+						me.inside = true
+						_leave(n, me, me.door.step())
+			elif me.fled:
 				me.to = me.at - toward * 600
 				speed = KarmaData.RUN
 				look = -toward.angle()
@@ -137,7 +162,7 @@ func _process(dt: float) -> void:
 			_people[n.id].position = me.at
 			_people[n.id].rotation = look + PI / 2
 			_people[n.id].modulate.a = me.a
-			_people[n.id].visible = not me.gone
+			_people[n.id].visible = not me.gone or me.has("inside")
 	# a bundle left behind: walk over it to take it
 	for b in _bundles.duplicate():
 		if P != null and P.position.distance_to(b.at) < 40:
@@ -148,6 +173,12 @@ func _process(dt: float) -> void:
 			Save.d.rested = minf(Rules.RESTED_CAP, Save.d.rested + KarmaData.GIFT_REST)
 			Run.toast(tr(KarmaData.BUNDLE_TOAST).format({"name": tr(b.name), "m": roundi(Save.d.rested / 60)}), Color("#c9a0a0"))
 	queue_redraw()
+
+
+## Something left so that you go (once a day from each person), with a word.
+func _leave(n: Dictionary, me: Dictionary, at: Vector2) -> void:
+	_bark(n, me, [KarmaData.FLEE_LINE], true)
+	if Save.d.played - float(Save.d.get("gifts", {}).get(n.id, -1e9)) > KarmaData.DAY: _bundles.append({"id": n.id, "name": n.name, "at": at})
 
 
 ## The guard takes you to the nearest way out; the place won't have you back until tomorrow.
@@ -281,12 +312,13 @@ func _draw_labels() -> void:
 		L.draw_line(b.at + Vector2(-4, -10), b.at + Vector2(4, -14), Color("#3a2a1a"), 2)
 		Look.wtext(L, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
 	for n in zone.def.get("npcs", []):
-		if gone(n.id): continue
 		var me: Dictionary = Run.people[n.id]
+		if me.gone and not me.has("inside"): continue
 		var at: Vector2 = me.at
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()
 			TroubleLayer.bubble_on(L, at + Vector2(0, -50), me.say, minf(1, me.say_t * 3) * me.a)
+		if me.gone: continue  # shut in at home: only their voice
 		if not _people.has(n.id):
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))

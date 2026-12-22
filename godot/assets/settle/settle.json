@@ -57,14 +57,44 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "fireplace",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 1,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chair",
+     "kind": "low",
+     "x": 3,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 3,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -72,7 +102,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "chimney": {
     "x": 3,
@@ -137,14 +173,44 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "fireplace",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 1,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chair",
+     "kind": "low",
+     "x": 3,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 3,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -152,7 +218,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "chimney": {
     "x": 3,
@@ -217,14 +289,44 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "fireplace",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 2,
+     "h": 1
+    },
+    {
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 1,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chair",
+     "kind": "low",
+     "x": 3,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 3,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -232,7 +334,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "chimney": {
     "x": 3,
@@ -297,14 +405,36 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "stool",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 0,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -312,7 +442,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "base": "cottage-plain-base.webp",
    "roof": "cottage-plain-roof.webp"
@@ -373,14 +509,36 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "stool",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 0,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -388,7 +546,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "base": "cottage-snow-base.webp",
    "roof": "cottage-snow-roof.webp"
@@ -449,14 +613,36 @@
      "thick": 0.2
     },
     {
-     "what": "door",
-     "kind": "tall",
-     "shape": "segment",
-     "x1": 1,
-     "y1": 3,
-     "x2": 2,
-     "y2": 3,
-     "thick": 0.2
+     "what": "bed",
+     "kind": "low",
+     "x": 0,
+     "y": 0,
+     "w": 1,
+     "h": 2
+    },
+    {
+     "what": "tsq",
+     "kind": "low",
+     "x": 2,
+     "y": 0,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "stool",
+     "kind": "low",
+     "x": 2,
+     "y": 1,
+     "w": 1,
+     "h": 1
+    },
+    {
+     "what": "chest",
+     "kind": "low",
+     "x": 0,
+     "y": 2,
+     "w": 1,
+     "h": 1
     }
    ],
    "door": {
@@ -464,7 +650,13 @@
     "y": 2.9,
     "w": 1,
     "h": 0.2,
-    "side": "S"
+    "side": "S",
+    "state": "none"
+   },
+   "doorPiece": {
+    "x": 1,
+    "y": 2.5,
+    "rot": 0
    },
    "base": "cottage-ash-base.webp",
    "roof": "cottage-ash-roof.webp"
@@ -633,6 +825,102 @@
    ],
    "base": "woodShed-ash-base.webp",
    "roof": "woodShed-ash-roof.webp"
+  },
+  "houseDoor-plain": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.4,
+     "w": 1,
+     "h": 0.2
+    }
+   ],
+   "openSolids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.5,
+     "w": 0.1,
+     "h": 0.9
+    }
+   ],
+   "hinge": {
+    "x": 0,
+    "y": 0.5
+   },
+   "swing": "S",
+   "leaf": "houseDoor-plain-leaf.webp",
+   "jambs": "houseDoor-plain-jambs.webp"
+  },
+  "houseDoor-snow": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.4,
+     "w": 1,
+     "h": 0.2
+    }
+   ],
+   "openSolids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.5,
+     "w": 0.1,
+     "h": 0.9
+    }
+   ],
+   "hinge": {
+    "x": 0,
+    "y": 0.5
+   },
+   "swing": "S",
+   "leaf": "houseDoor-snow-leaf.webp",
+   "jambs": "houseDoor-snow-jambs.webp"
+  },
+  "houseDoor-ash": {
+   "w": 1,
+   "h": 1,
+   "margin": 1,
+   "solids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.4,
+     "w": 1,
+     "h": 0.2
+    }
+   ],
+   "openSolids": [
+    {
+     "what": "door",
+     "kind": "tall",
+     "x": 0,
+     "y": 0.5,
+     "w": 0.1,
+     "h": 0.9
+    }
+   ],
+   "hinge": {
+    "x": 0,
+    "y": 0.5
+   },
+   "swing": "S",
+   "leaf": "houseDoor-ash-leaf.webp",
+   "jambs": "houseDoor-ash-jambs.webp"
   },
   "fenceRail-0": {
    "w": 1,

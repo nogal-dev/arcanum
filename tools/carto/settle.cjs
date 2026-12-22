@@ -1,4 +1,5 @@
-// Settlements' pieces (Cartographer v972+, para-arcanum-v972.md there): the rustic houses and cottages, the wood shed
+// Settlements' pieces (Cartographer v976+): the rustic houses and cottages (furnished, their furniture solid, the doorway
+// empty), their door on its own (houseDoor, closed and open), the wood shed
 // (each with a base and a roof that goes over you), the ranch fence and its gate, and the quarryman's cart.
 // Godot places them (world/settle.gd, where from data/settle_data.gd).
 // Writes godot/assets/settle/*.webp and settle.json (each piece's size, margin, solids, door and chimney from CARTO.parts).
@@ -11,7 +12,7 @@ const STYLES = ['plain', 'snow', 'ash'];
   const c = await openCarto(process.argv[2]);
   try {
     const v = await c.call(C => C.info().build);
-    if (!(v >= 'v972')) throw new Error(`needs Cartographer v972 or newer (this is ${v})`);
+    if (!(v >= 'v976')) throw new Error(`needs Cartographer v976 or newer (this is ${v})`);
     fs.mkdirSync(OUT, { recursive: true });
     const webp = src => c.call(async (C, src) => {
       const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = src; });
@@ -29,11 +30,23 @@ const STYLES = ['plain', 'snow', 'ash'];
     for (const name of ['house', 'cottage', 'woodShed']) {
       const i = await info(name);
       for (const style of STYLES) {
-        const p = await parts(name, { style });
-        out.pieces[`${name}-${style}`] = { w: i.w, h: i.h, margin: p.margin ?? i.margin, solids: p.solids, door: p.door, chimney: p.chimney,
-          base: await add(name, { style, layer: 'base' }, `${name}-${style}-base.webp`), roof: await add(name, { style, layer: 'roof' }, `${name}-${style}-roof.webp`) };
+        // the houses without their door: it is a piece of its own, so it can open
+        const gap = i.doors ? { door: 'none' } : {};
+        const p = await parts(name, { style, ...gap });
+        out.pieces[`${name}-${style}`] = { w: i.w, h: i.h, margin: p.margin ?? i.margin, solids: p.solids, door: p.door, doorPiece: p.doorPiece, chimney: p.chimney,
+          base: await add(name, { style, layer: 'base', ...gap }, `${name}-${style}-base.webp`), roof: await add(name, { style, layer: 'roof' }, `${name}-${style}-roof.webp`) };
       }
       console.log(name);
+    }
+    // the door of each style: 1 x 1 squares, the wall along y = .5. The leaf and the jambs apart: Godot turns the closed leaf
+    // on its hinge, under the jambs. openSolids: the leaf standing open
+    const di = await info('houseDoor');
+    for (const style of STYLES) {
+      const p = await parts('houseDoor', { style, stage: 'closed' }), q = await parts('houseDoor', { style, stage: 'open' });
+      if (!p.leafBox) throw new Error('houseDoor has no leafBox: this v976 is older than its final build');
+      const pic = part => add('houseDoor', { style, stage: 'closed', part }, `houseDoor-${style}-${part}.webp`);
+      out.pieces[`houseDoor-${style}`] = { w: di.w, h: di.h, margin: p.margin, solids: p.solids, openSolids: q.solids, hinge: p.hinge, swing: p.swing,
+        leaf: await pic('leaf'), jambs: await pic('jambs') };
     }
     // fences turned (v973: rot in degrees clockwise, the long shadow drawn for that way): rails and gates both ways, corners all four
     const hasRot = (await info('fenceRail')).rot;

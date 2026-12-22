@@ -77,29 +77,56 @@ func _alarm() -> void:
 
 
 func _fear() -> void:
-	var wenna := Vector2(1250, 1320)
+	var n: Dictionary = WorldData.ZONES.cinder.npcs.filter(func(x): return x.id == "wenna")[0]
+	var wenna := Vector2(n.x, n.y)  # wherever the map puts her
 	await t.from_save("rep-alarm", "cinder", wenna + Vector2(600, 0), {"word": [{"z": "cinder", "k": "bad", "n": 70, "at": 0, "f": "roads"}]})
 	await t.step(5)
 	Run.E.clear()
 	Run.P.position = wenna + Vector2(300, 0)
 	await t.step(30)
 	t.check(Run.people.wenna.fled, "no guards here: Wenna flees when you come near")
+	await t.step(45)
+	Run.banner.t = 0.0
+	await t.step(2)
 	await t.shot("v0631-flee.png")
-	await t.step(120)
-	t.check(ZoneMarks.gone("wenna"), "and is gone")
+	# v0.76.1: home, the door locked behind her, the bundle on the step
+	var door: Settle.Door = Settle.home_of("wenna")
+	var opened := false
+	for i in 500:
+		opened = opened or door.open
+		if ZoneMarks.gone("wenna"): break
+		await t.step(1)
+	t.check(opened and ZoneMarks.gone("wenna") and Run.people.wenna.has("inside"), "she runs home and in through her door")
+	t.check(door.locked and not door.open and door.house.has_point(Run.people.wenna.at), "and locks it behind her")
+	Run.P.position = door.step() + Vector2(60, 20)
+	await t.step(20)
+	await t.shot("v0761-locked.png")
+	await t.tap("interact")
+	t.check(not door.open, "you can't open it")
 	var r0: float = Save.d.rested
-	Run.P.position = wenna
+	Run.P.position = door.step()
+	await t.step(30)
+	t.check(Save.d.rested > r0 and Save.d.gifts.has("wenna"), "the bundle on the step gives rest")
+	# you in her house: she runs off across the fields instead
+	await t.from_save("rep-alarm", "cinder", wenna + Vector2(600, 0), {"word": [{"z": "cinder", "k": "bad", "n": 70, "at": 0, "f": "roads"}]})
 	await t.step(5)
-	t.check(Save.d.rested > r0 and Save.d.gifts.has("wenna"), "the bundle she left gives rest")
+	Run.E.clear()
+	Run.P.position = wenna + Vector2(300, 0)
+	await t.step(30)
+	Run.P.position = Settle.home_of("wenna").hide_at[0]
+	await t.step(150)
+	t.check(ZoneMarks.gone("wenna") and not Run.people.wenna.has("inside") and not Settle.home_of("wenna").locked, "you got in first: she flees across the fields and never locks you in")
 	# once a day: come back, she flees again, no bundle
 	await t.from_save("rep-alarm", "cinder", wenna + Vector2(600, 0), {"word": [{"z": "cinder", "k": "bad", "n": 70, "at": 0, "f": "roads"}], "gifts": {"wenna": 0}, "rested": 0})
 	await t.step(5)
 	Run.E.clear()
 	Run.P.position = wenna + Vector2(300, 0)
-	await t.step(150)
-	Run.P.position = wenna
+	for i in 500:
+		if ZoneMarks.gone("wenna"): break
+		await t.step(1)
+	Run.P.position = Settle.home_of("wenna").step()
 	await t.step(5)
-	t.check(Save.d.rested == 0, "but only once a day")
+	t.check(ZoneMarks.gone("wenna") and Save.d.rested == 0, "but only once a day")
 
 
 func _guard() -> void:

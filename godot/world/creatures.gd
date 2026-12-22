@@ -30,7 +30,12 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 			var lvl: int = lo + floori((hi - lo) * (float(i) / maxi(1, spawns.size() - 1)) + rnd.call() * 1.5)
 			var elite := k == 0 and i % 3 == 2
 			var types: Array = sp.types
-			world.add_creature(Enemy.make(types[k % types.size()], Vector2(sp.x + cos(a) * r, sp.y + sin(a) * r), mini(hi, lvl), "elite" if elite else "normal"))
+			var at := Vector2(sp.x + cos(a) * r, sp.y + sin(a) * r)
+			# never inside a house: round the pack's middle to a clear side
+			for turn in 7:
+				if not Settle.in_house(zone_id, at): break
+				at = Vector2(sp.x, sp.y) + (at - Vector2(sp.x, sp.y)).rotated(PI / 4)
+			world.add_creature(Enemy.make(types[k % types.size()], at, mini(hi, lvl), "elite" if elite else "normal"))
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")

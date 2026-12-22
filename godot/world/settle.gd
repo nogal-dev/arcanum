@@ -1,10 +1,13 @@
 class_name Settle
 ## The settlements' pieces laid on a zone (v0.75): each house, shed, fence and cart from the Cartographer, with its
 ## solids (tall walls stop magic too, low ones only walking). Bases lie over the zone's picture and under the people;
-## roofs go over everyone and fade while you are under one.
+## roofs go over everyone and fade while you are under one. The houses come furnished (v0.76.1: their furniture is
+## solid, low), and their doors open and close with the interact button.
 
 const DIR := "res://assets/settle/"
 static var _data = null
+## The doors of the zone you are in; Run.talk_to is "door:<index>" beside one.
+static var doors: Array = []
 
 
 static func data() -> Dictionary:
@@ -13,6 +16,7 @@ static func data() -> Dictionary:
 
 
 static func lay(zone: Zone) -> void:
+	doors = []
 	var list: Array = SettleData.ZONES.get(zone.def.id, [])
 	if list.is_empty() or zone.has_node("Settle"): return
 	var node := Node2D.new()
@@ -24,9 +28,54 @@ static func lay(zone: Zone) -> void:
 	for it in list:
 		if it.has("pen"):
 			for f in pen_pieces(it): _piece(node, roofs, f.p, Vector2(f.x, f.y))
-		else: _piece(node, roofs, it.p, Vector2(it.x, it.y))
+		else:
+			_piece(node, roofs, it.p, Vector2(it.x, it.y))
+			if data().pieces[it.p].has("doorPiece"): _door(node, it)
 	node.add_child(roofs)
 	zone.add_child(node)
+
+
+## Is p inside one of a zone's houses or sheds, or against its walls? (From the table: creatures are placed first.)
+static func in_house(zone_id: String, p: Vector2) -> bool:
+	for it in SettleData.ZONES.get(zone_id, []):
+		if it.has("pen") or not data().pieces[it.p].has("roof"): continue
+		var s: Vector2 = Vector2(data().pieces[it.p].w, data().pieces[it.p].h) * TroubleArt.TILE
+		if Rect2(Vector2(it.x, it.y) - s / 2, s).grow(20).has_point(p): return true
+	return false
+
+
+static func _door(node: Node2D, it: Dictionary) -> void:
+	var d: Dictionary = data().pieces[it.p]
+	var T := TroubleArt.TILE
+	var door := Door.new()
+	door.piece = data().pieces["houseDoor-" + String(it.p).get_slice("-", 1)]
+	door.house = Rect2(Vector2(it.x, it.y) - Vector2(d.w, d.h) / 2.0 * T, Vector2(d.w, d.h) * T)
+	door.position = door.house.position + Vector2(d.doorPiece.x, d.doorPiece.y) * T
+	door.home = it.get("home", "")
+	door.hide_at = it.get("hide", []).map(func(q): return door.house.position + Vector2(q[0], q[1]) * T)
+	doors.append(door)
+	node.add_child(door)
+
+
+## The door you can open or close from p (its index), or -1.
+static func near_door(p: Vector2) -> int:
+	for i in doors.size():
+		if p.distance_to(doors[i].middle()) < Door.NEAR and (not doors[i].open or doors[i].clear()): return i
+	return -1
+
+
+## The interact button at a door.
+static func use_door(i: int) -> void:
+	var d: Door = doors[i]
+	if d.locked: Sound.play("door_locked", d.middle())
+	else: d.turn(not d.open)
+
+
+## The door of the house where this villager lives, if it stands in this zone.
+static func home_of(npc: String) -> Door:
+	for d in doors:
+		if d.home == npc: return d
+	return null
 
 
 ## A fenced pen as pieces, one per square around [x0, y0, x1, y1] (whole squares): a corner at each corner, rails
@@ -75,13 +124,19 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 		r.position = s.position
 		roofs.add_child(r)
 		roofs.rects.append([r, Rect2(corner, Vector2(d.w, d.h) * T)])
+	for b in solids(d.solids, corner): node.add_child(b)
+
+
+## Bodies for a piece's solids (in squares from its corner): one for the tall ones, one for the low ones.
+static func solids(list: Array, corner: Vector2) -> Array:
+	var T := TroubleArt.TILE
+	var out := []
 	for k in ["tall", "low"]:
 		var b := StaticBody2D.new()
 		b.collision_layer = Zone.L_WALK | (Zone.L_MAGIC if k == "tall" else 0)
 		b.collision_mask = 0
-		for o in d.solids:
-			# the door lets you in: the houses come furnished, and their roof fades while you are inside
-			if o.kind != k or o.get("what", "") == "door": continue
+		for o in list:
+			if o.kind != k: continue
 			var cs := CollisionShape2D.new()
 			var rs := RectangleShape2D.new()
 			if o.get("shape", "") == "segment":
@@ -95,8 +150,88 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 				cs.position = corner + Vector2(o.x + o.w / 2.0, o.y + o.h / 2.0) * T
 			cs.shape = rs
 			b.add_child(cs)
-		if b.get_child_count() > 0: node.add_child(b)
+		if b.get_child_count() > 0: out.append(b)
 		else: b.free()
+	return out
+
+
+## A house door (v0.76.1): its leaf turns on its hinge, under the jambs (a picture each, from the Cartographer). Closed it stops walking and magic; open, its leaf stands outside. Locked, it stays shut (breaking doors down
+## is for later).
+class Door extends Node2D:
+	const NEAR := 46.0
+	const SWING := .22  # seconds to open or close
+
+	var piece: Dictionary
+	var house: Rect2  # the house it belongs to
+	var home := ""  # the villager who lives there
+	var hide_at: Array = []  # the way in to where they hide
+	var open := false
+	var locked := false
+	var _k := 0.0  # 0 closed, 1 open
+	var _leaf: Texture2D
+	var _jambs: Texture2D
+	var _shut: StaticBody2D
+	var _wide: StaticBody2D
+	var _label: Node2D
+
+	func _ready() -> void:
+		_leaf = load(Settle.DIR + piece.leaf)
+		_jambs = load(Settle.DIR + piece.jambs)
+		_shut = Settle.solids(piece.solids, Vector2.ZERO)[0]
+		_wide = Settle.solids(piece.openSolids, Vector2.ZERO)[0]
+		add_child(_shut)
+		add_child(_wide)
+		_solid()
+		_label = Node2D.new()
+		_label.z_index = 7  # over the roof
+		_label.z_as_relative = false
+		_label.visibility_layer = GameWorld.LABELS
+		_label.draw.connect(_draw_label)
+		add_child(_label)
+
+	func middle() -> Vector2: return position + Vector2(.5, .5) * TroubleArt.TILE
+	func step() -> Vector2: return middle() + Vector2(0, 40)  # where you stand before it
+
+	## Nobody stands in the doorway, so it can close.
+	func clear() -> bool:
+		var way := Rect2(position + Vector2(0, .4) * TroubleArt.TILE, Vector2(1, .2) * TroubleArt.TILE)
+		for e in [Run.P] + Run.E:
+			if e != null and e.hp > 0 and way.grow(e.r).has_point(e.position): return false
+		return true
+
+	func turn(to_open: bool) -> void:
+		if open == to_open: return
+		open = to_open
+		_solid()
+		Sound.play("door_open" if open else "door_close", middle())
+
+	func _solid() -> void:
+		_shut.collision_layer = 0 if open else Zone.L_WALK | Zone.L_MAGIC
+		_wide.collision_layer = Zone.L_WALK | Zone.L_MAGIC if open else 0
+
+	func _process(dt: float) -> void:
+		var k := move_toward(_k, 1.0 if open else 0.0, dt / SWING)
+		if k != _k:
+			_k = k
+			queue_redraw()
+		_label.queue_redraw()
+
+	func _draw() -> void:
+		var s := Vector2.ONE * TroubleArt.SCALE
+		var hinge := Vector2(piece.hinge.x, piece.hinge.y) * TroubleArt.TILE
+		var corner: Vector2 = -Vector2.ONE * float(piece.margin) * TroubleArt.TILE  # the pictures have a margin round the square
+		draw_set_transform(hinge, smoothstep(0.0, 1.0, _k) * PI / 2, s)
+		draw_texture(_leaf, (corner - hinge) / TroubleArt.SCALE)
+		draw_set_transform(corner, 0, s)
+		draw_texture(_jambs, Vector2.ZERO)
+		draw_set_transform(Vector2.ZERO)
+
+	func _draw_label() -> void:
+		if Run.quiet or not Run.talk_to.begins_with("door:") or Settle.doors.find(self) != int(Run.talk_to.substr(5)): return
+		var text := tr(SettleData.LOCKED) if locked else tr(SettleData.CLOSE if open else RuneData.OPEN).format({"key": Controls.prompt("interact")})
+		# on the far side of the door from you, so it never covers you
+		var off := 40.0 if Run.P != null and Run.P.position.y < middle().y else -34.0
+		Look.wtext(_label, Look.BODY, 13, text, Vector2(.5, .5) * TroubleArt.TILE + Vector2(0, off), Color("#c9b8a0") if locked else Color("#ffd76a"))
 
 
 ## The roofs, over everyone: one fades while you stand under it.
