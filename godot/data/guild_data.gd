@@ -35,8 +35,8 @@ const CONTRACT_KARMA := 2.0
 const PACK_AT := 1
 const PACK := ["stormsentry", "hawk", "hawk", "hawk"]
 const PACK_LVL := 1
-## The lost page (c_page): where it lies on the Drowned Archive's second floor, and how near you pick it up.
-const PAGE_AT := [1180, 260]
+## The lost page (c_page): where it lies on the Drowned Archive's lower floor, on the south high shelf, and how near you pick it up.
+const PAGE_AT := [1484, 2230]
 const PAGE_NEAR := 46.0
 ## While c_rope is taken, a camp's chief always yields when beaten (you can't hold a blow; this is the chance).
 const ROPE_CHIEF_YIELD := 1.0

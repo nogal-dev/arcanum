@@ -460,6 +460,7 @@ func _draw_track() -> void:
 	Deep.draw_rail(self, route(true, true), 0, 999, 1.4)
 	# the blades: the way that is set shines
 	for i in 2:
+		if not Deep.seen(self, at(DeepData.SWITCHES[i]), 500): continue
 		var path: Array = route(sw[0], sw[1]) if i == 0 else route(true, sw[1])
 		for o in [-15, 15]:
 			var pts := PackedVector2Array()
@@ -530,6 +531,7 @@ func _draw_weigh() -> void:
 	var c := at(DeepData.WEIGH)
 	var R: float = DeepData.WEIGH_R * DeepData.T
 	var u: float = g.sink
+	if not Deep.seen(self, c, 1100): return
 	draw_circle(c, R + 14, Color("#0f0b09"))
 	draw_circle(c, R * (1 - .05 * u), Deep.STONE.darkened(.1 + .35 * u))
 	draw_arc(c, R - 16, 0, TAU, 72, Deep.STONE.darkened(.45), 6, true)

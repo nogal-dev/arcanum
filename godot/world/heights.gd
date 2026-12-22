@@ -43,6 +43,8 @@ static func level(zone: Zone, p: Vector2) -> float:
 
 
 static func _lv_at(zone: Zone, p: Vector2) -> int:
+	# (the Drowned Archive's water, rafts and ice have levels of their own, v0.91)
+	if Archive.on(zone): return Archive.lv(zone, p)
 	var c := _cell(zone, p)
 	var dg = _diag(zone).get(c)
 	if dg != null and in_corner(p / TILE - Vector2(c), int(dg[0])): return int(dg[1])

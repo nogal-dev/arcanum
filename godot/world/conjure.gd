@@ -269,7 +269,7 @@ static func toward(at: Vector2, moved: Vector2, ways: Array) -> int:
 
 ## The things that can be conjured at, in the order they are looked at: a trouble, a broken channel you have found, a
 ## river, or simply where you stand (your own fires and stalks count as that).
-const PLACES := ["here", "trouble", "break", "crossing"]
+const PLACES := ["here", "trouble", "break", "crossing", "flood"]
 const RING := 230.0
 const FLICK := 26.0
 
@@ -307,6 +307,9 @@ static func _doing(el: String, verb: String) -> Array:
 		var kind: String = Crossing.live.site.kind
 		var note: String = "%s:%s:%s" % [kind, verb, el] if cr.mix.is_empty() else "mix:%s+%s" % [cr.mix["as"], el]
 		kin.call("crossing", CrossData.HERE[kind], Save.d.notes.has(note), kind, cr.p, func(): Crossing.conjure(el, verb, cr))
+	# a room of the Drowned Archive, by its water (v0.91)
+	var fl := Archive.answers(el, verb)
+	if not fl.is_empty(): kin.call("flood", ArchiveData.ROOM, Save.d.notes.has("archive:" + fl["do"]), "river", fl.p, func(): Archive.conjure(el, fl))
 	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
 	return out
 

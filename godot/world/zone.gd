@@ -68,6 +68,8 @@ func setup(zone_id: String) -> void:
 	# Stoneheart Deep's workings (v0.87), from DeepData
 	if def.has("deep"): Deep.build(self)
 	if def.has("heart"): DeepHeart.build(self)
+	# the Drowned Archive's water and workings (v0.91), from ArchiveData
+	if def.has("flood"): Archive.build(self)
 	_add_solids()
 
 
@@ -141,7 +143,7 @@ func _point(p: Vector2, mask: int, areas: bool) -> bool:
 	return not get_world_2d().direct_space_state.intersect_point(q, 1).is_empty()
 
 
-func on_ice(p: Vector2) -> bool: return _point(p, L_ICE, true)
+func on_ice(p: Vector2) -> bool: return _point(p, L_ICE, true) or Archive.iced(self, p)
 func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true) or Forge.burns(self, p) or Crossing.burns(self, p)
 
 

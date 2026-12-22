@@ -3,11 +3,12 @@
 // (each with a base and a roof that goes over you), the ranch fence and its gate, and the quarryman's cart.
 // Godot places them (world/settle.gd, where from data/settle_data.gd).
 // Writes godot/assets/settle/*.webp and settle.json (each piece's size, margin, solids, door and chimney from CARTO.parts).
-// Usage: node tools/carto/settle.cjs <cartografo.html>
+// Usage: node tools/carto/settle.cjs <cartografo.html> [doors]   (doors: only the houses' doors, the rest kept as it is)
 const fs = require('fs'), path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const OUT = 'godot/assets/settle';
 const STYLES = ['plain', 'snow', 'ash'];
+const DOORS = process.argv[3] === 'doors';
 (async () => {
   const c = await openCarto(process.argv[2]);
   try {
@@ -22,12 +23,12 @@ const STYLES = ['plain', 'snow', 'ash'];
     const stamp = (n, o) => c.call((C, n, o) => C.stamp(n, { px: 70, ...o }), n, o);
     const parts = (n, o) => c.call((C, n, o) => C.parts(n, o), n, o);
     const info = n => c.call((C, n) => C.info().pieces[n], n);
-    const out = { px: 70, pieces: {} };
+    const out = DOORS ? JSON.parse(fs.readFileSync(path.join(OUT, 'settle.json'), 'utf8')) : { px: 70, pieces: {} };
     const add = async (name, o, file) => {
       savePng(await webp(await stamp(name, o)), path.join(OUT, file));
       return file;
     };
-    for (const name of ['house', 'cottage', 'woodShed']) {
+    for (const name of DOORS ? [] : ['house', 'cottage', 'woodShed']) {
       const i = await info(name);
       for (const style of STYLES) {
         // the houses without their door: it is a piece of its own, so it can open
@@ -50,7 +51,7 @@ const STYLES = ['plain', 'snow', 'ash'];
     }
     // fences turned (v973: rot in degrees clockwise, the long shadow drawn for that way): rails and gates both ways, corners all four
     const hasRot = (await info('fenceRail')).rot;
-    for (const [name, rots, stages] of [['fenceRail', [0, 90], [null]], ['fenceCorner', [0, 90, 180, 270], [null]], ['fenceGate', [0, 90], ['closed', 'open']]]) {
+    for (const [name, rots, stages] of DOORS ? [] : [['fenceRail', [0, 90], [null]], ['fenceCorner', [0, 90, 180, 270], [null]], ['fenceGate', [0, 90], ['closed', 'open']]]) {
       const i = await info(name);
       for (const rot of hasRot ? rots : [0]) for (const stage of stages) {
         const o = { rot, ...(stage ? { stage } : {}) };
@@ -60,7 +61,7 @@ const STYLES = ['plain', 'snow', 'ash'];
         out.pieces[key] = { w: i.w, h: i.h, margin: p.margin ?? i.margin, solids: p.solids, passage: p.passage, base: await add(name, o, `${key}.webp`) };
       }
     }
-    for (const [name, stages] of [['quarryCart', ['loaded', 'empty']]]) {
+    for (const [name, stages] of DOORS ? [] : [['quarryCart', ['loaded', 'empty']]]) {
       const i = await info(name);
       for (const stage of stages) {
         const p = await parts(name, { stage });

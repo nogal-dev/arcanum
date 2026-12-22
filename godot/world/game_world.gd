@@ -210,6 +210,7 @@ func _physics_process(dt: float) -> void:
 		if vi >= 0: Run.talk_to = "vane:%d" % vi
 	if Run.talk_to == "" and Forge.on(zone): Run.talk_to = Forge.near(zone, player.position)
 	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
+	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
@@ -231,6 +232,7 @@ func _physics_process(dt: float) -> void:
 	Forge.update(self, dt)
 	Deep.update(self, dt)
 	DeepHeart.update(self, dt)
+	Archive.update(self, dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -252,6 +254,7 @@ func respawn() -> void:
 	var way := Spire.waystone_back(zone.id)
 	if way.is_empty(): way = Forge.waystone_back(zone.id)
 	if way.is_empty(): way = Deep.waystone_back(zone.id)
+	if way.is_empty(): way = Archive.waystone_back(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(SpireData.BACK), Color("#cfe9ff"))

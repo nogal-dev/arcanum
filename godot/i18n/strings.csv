@@ -2292,10 +2292,10 @@ Now!,Now!,¡Ahora!
 "The seals go dark. Brannoc: ""Again, when you're ready.""","The seals go dark. Brannoc: ""Again, when you're ready.""","Los sellos se apagan. Brannoc: «Otra vez, cuando quieras»."
 "Brannoc: ""A steady hand. Here, like this..."" You can inscribe runes now, and the Order counts you as proven.","Brannoc: ""A steady hand. Here, like this..."" You can inscribe runes now, and the Order counts you as proven.","Brannoc: «Buen pulso. Mira, así...». Ya sabes inscribir runas, y la Orden te tiene por [probado|probada]."
 Press {key} to turn the vane,Press {key} to turn the vane,Pulsa {key} para girar la veleta
-"The waystone wakes. If you fall in the Spire, you will come back here.","The waystone wakes. If you fall in the Spire, you will come back here.","La piedra de viento despierta. Si caes en la Aguja, volverás aquí."
+"The waystone wakes. If you fall in the Spire, you will come back here.","The waystone wakes. If you fall in the Spire, you will come back here.","La piedra guía despierta. Si caes en la Aguja, volverás aquí."
 The grille over the shaft slides open. The current rises higher.,The grille over the shaft slides open. The current rises higher.,La rejilla del pozo se abre. La corriente sube más alto.
 You fell to the floor below.,You fell to the floor below.,Has caído a la planta de abajo.
-You come back at the waystone.,You come back at the waystone.,Vuelves en la piedra de viento.
+You come back at the waystone.,You come back at the waystone.,Despiertas junto a la piedra guía.
 The Sky Spire: the hall,The Sky Spire: the hall,La Aguja del Cielo: el salón
 The Sky Spire: the gallery,The Sky Spire: the gallery,La Aguja del Cielo: la galería
 The Sky Spire: the bridge,The Sky Spire: the bridge,La Aguja del Cielo: el puente
@@ -2353,7 +2353,7 @@ Stand still on the lift to go up,Stand still on the lift to go up,Quédate quiet
 The counterweight is cast. The lift is free to go down.,The counterweight is cast. The lift is free to go down.,El contrapeso está fundido. El montacargas ya puede bajar.
 The metal sets hard. You have cast a bridge.,The metal sets hard. You have cast a bridge.,El metal se endurece. Has fundido un puente.
 The slag plug melts away.,The slag plug melts away.,El tapón de escoria se derrite.
-"The waystone wakes. If you fall in the Forge, you will come back here.","The waystone wakes. If you fall in the Forge, you will come back here.","La piedra de camino despierta. Si caes en la Forja, volverás aquí."
+"The waystone wakes. If you fall in the Forge, you will come back here.","The waystone wakes. If you fall in the Forge, you will come back here.","La piedra guía despierta. Si caes en la Forja, volverás aquí."
 The Ember Forge: the slag yard,The Ember Forge: the slag yard,La Forja de Ascuas: el patio de escoria
 The Ember Forge: the foundry,The Ember Forge: the foundry,La Forja de Ascuas: la nave de fundición
 Stone fills the gap.,Stone fills the gap.,La piedra tapa el hueco.
@@ -2549,3 +2549,24 @@ The stones close over it again.,The stones close over it again.,Las piedras vuel
 Too few stones came. It is bare!,Too few stones came. It is bare!,Han llegado pocas piedras. ¡Está al descubierto!
 The beating stops.,The beating stops.,El latido se para.
 Climb back up,Climb back up,Volver a subir
+The Drowned Archive: the scriptorium,The Drowned Archive: the scriptorium,El Archivo Anegado: el escritorio
+The Drowned Archive: the stacks,The Drowned Archive: the stacks,El Archivo Anegado: los depósitos
+Down to the stacks,Down to the stacks,Bajar a los depósitos
+[{key}] Open the sluice,[{key}] Open the sluice,[{key}] Abrir la compuerta
+[{key}] Shut the sluice,[{key}] Shut the sluice,[{key}] Cerrar la compuerta
+[{key}] Ring for the tide,[{key}] Ring for the tide,[{key}] Llamar a la marea
+[{key}] Lift the bar,[{key}] Lift the bar,[{key}] Levantar la tranca
+The sluice shuts. The water stays as it is.,The sluice shuts. The water stays as it is.,La compuerta se cierra. El agua se queda como está.
+The sluice opens. This room follows the tide now.,The sluice opens. This room follows the tide now.,La compuerta se abre. Ahora esta sala sigue la marea.
+"The bell rings, and the tide turns: the water is coming.","The bell rings, and the tide turns: the water is coming.",Suena la campana y cambia la marea: el agua sube.
+"The bell rings, and the tide turns: the water is going.","The bell rings, and the tide turns: the water is going.",Suena la campana y cambia la marea: el agua baja.
+The tide is already turning.,The tide is already turning.,La marea ya está cambiando.
+"The water takes you, and leaves you where you last stood dry.","The water takes you, and leaves you where you last stood dry.",El agua te arrastra y te deja en el último sitio seco que pisaste.
+The way back to the hall is open.,The way back to the hall is open.,El camino de vuelta a la entrada queda abierto.
+The other half of the library. The floor between has sunk.,The other half of the library. The floor between has sunk.,La otra mitad de la biblioteca. El suelo de en medio se hundió.
+"The waystone wakes. If you fall in the Archive, you will wake here.","The waystone wakes. If you fall in the Archive, you will wake here.","La piedra guía despierta. Si caes en el Archivo, volverás aquí."
+The water,The water,El agua
+The water rises to the brim.,The water rises to the brim.,El agua sube hasta el borde.
+You drink the room dry. The floor shines.,You drink the room dry. The floor shines.,Absorbes toda el agua de la sala. El suelo brilla.
+"The water freezes over, thick enough to walk on.","The water freezes over, thick enough to walk on.",El agua se hiela y aguanta tu peso.
+The ice gives way.,The ice gives way.,El hielo se deshace.

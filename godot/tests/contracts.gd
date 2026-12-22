@@ -61,7 +61,7 @@ func _page() -> void:
 	await t.step(10)
 	await t.shot("v0661-page.png")
 	t.teleport(at + Vector2(0, 20))
-	await t.step(4)
+	await t.step(20)
 	t.check(Guild.contract_state("c_page") == "ready", "picked up by walking over it")
 	main.world.enter_zone("tower1", Vector2(480, 640))
 	await t.step(2)

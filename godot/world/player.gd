@@ -139,7 +139,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (.6 if tide_slows() else 1.0) * Grip.slow()
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (ArchiveData.SLOW if tide_slows() else 1.0) * Grip.slow()
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	var ice := zone.on_ice(position)
 	var want := mv * speed
@@ -154,6 +154,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = Deep.gate(zone, position, velocity, dt, r)
+	velocity = Archive.gate(zone, position, velocity, dt, r, thrown)
 	var was := Heights.level(zone, position)
 	move_and_slide()
 	var fell := int(floorf(was - Heights.level(zone, position)))
@@ -212,8 +213,9 @@ func land(n: int) -> void:
 	Run.shake = maxf(Run.shake, 4.0 * n)
 
 
-## Off the platforms while the Archive's tide is high, you wade.
+## In the Archive's water you wade (on its last floors, still the browser's, off the platforms while the tide is high).
 func tide_slows() -> bool:
+	if Archive.on(zone): return Archive.wades(zone, position)
 	return zone.def.get("hazard") == "tide" and Run.tide.high and not zone.on_platform(position)
 
 

@@ -1,0 +1,167 @@
+"""The Drowned Archive's two floors (v0.91), in stand-in art until the Cartographer's pieces come: built from boxes of
+floor at three levels (0 the drowned bottom, 1 a step, 2 dry even at high tide), stairs and bookcases.
+Writes godot/zones/archive1.json and archive2.json (solids, heights) and their pictures, godot/assets/archive/*.webp.
+Positions are in squares and match godot/data/archive_data.gd; docs/drowned-archive.md has the plan.
+
+    python tools/carto/archive.py
+"""
+import json
+import numpy as np
+from PIL import Image
+
+T, PX = 48, 28
+WALL = 3          # rock and bookcases stand above any water
+
+# floors: (x0, y0, x1, y1, level); stairs: (x, y, dx, dy), a square at level 1 that goes up along (dx, dy);
+# cases: bookcases, tall; rails: low, magic crosses them; wells: where stairs lead to the other floor (picture only)
+UPPER = {
+    'w': 100, 'h': 64, 'name': 'archive1', 'seed': 91,
+    'floors': [(15, 60, 21, 64, 2), (6, 44, 30, 60, 2), (15, 40, 21, 44, 2),          # the way in, the hall, the passage
+               (6, 30, 42, 40, 2), (6, 16, 42, 30, 0), (6, 8, 42, 16, 2),             # the scriptorium: shelf, pool, gallery
+               (42, 10, 46, 14, 2), (46, 6, 60, 26, 2),                               # the west stairs
+               (48, 26, 52, 48, 2), (30, 48, 52, 53, 2),                              # the shortcut back to the hall
+               (60, 9, 62, 23, 2), (62, 4, 68, 60, 0), (68, 9, 70, 23, 2),            # the sunken nave between two balconies
+               (70, 6, 84, 26, 2), (84, 14, 90, 18, 2)],                              # the east stairs, and on
+    'stairs': [(9, 30, 0, 1), (10, 30, 0, 1)],
+    'cases': [(6, 44, 13, 45.4), (23, 44, 30, 45.4), (6, 47, 7.4, 58), (24, 56.6, 30, 58), (9.5, 49, 14, 50.4), (9.5, 53, 14, 54.4),
+              (6, 38.6, 14, 40), (30, 38.6, 41, 40), (6, 8, 20, 9.4), (28, 8, 42, 9.4),
+              (46, 6, 49, 7.4), (57, 6, 60, 7.4), (70, 6, 73, 7.4), (81, 6, 84, 7.4), (82.6, 19, 84, 25), (40, 51.6, 46, 53)],
+    'rails': [(61.6, 9, 62, 23), (68, 9, 68.4, 23)],
+    'sunk': [(62, 4, 68, 60)],
+    'wells': [(53, 21, 6, 5, 0, 1), (74, 21, 6, 5, 0, 1)],
+}
+LOWER = {
+    'w': 116, 'h': 60, 'name': 'archive2', 'seed': 92,
+    'floors': [(6, 22, 18, 38, 2), (18, 8, 54, 52, 0), (54, 8, 62, 52, 2), (62, 8, 98, 52, 0), (98, 22, 110, 38, 2),
+               (27, 11, 34, 17, 2), (36, 27, 42, 33, 2), (27, 42, 34, 48, 2)],
+    'stairs': [(17, 29, -1, 0), (17, 30, -1, 0), (54, 29, 1, 0), (54, 30, 1, 0), (61, 29, -1, 0), (61, 30, -1, 0), (98, 29, 1, 0), (98, 30, 1, 0),
+               (27, 13, 1, 0), (27, 14, 1, 0), (33, 13, -1, 0), (33, 14, -1, 0), (27, 44, 1, 0), (27, 45, 1, 0), (33, 44, -1, 0), (33, 45, -1, 0),
+               (36, 29, 1, 0), (36, 30, 1, 0), (41, 29, -1, 0), (41, 30, -1, 0)],
+    'cases': [(22, 20, 32, 21.6), (22, 37.4, 32, 39), (44, 8, 45.6, 22), (44, 38, 45.6, 52), (48.6, 24, 50.2, 36), (20, 8, 25, 9.4), (20, 50.6, 25, 52),
+              (71, 8, 72.8, 43), (83, 17, 84.8, 52), (64, 14, 69, 15.6), (64, 21, 69, 22.6), (66, 36, 71, 37.6), (75, 26, 80, 27.6), (75.6, 36, 83, 37.6),
+              (87, 14, 95, 15.6), (87, 42, 95, 43.6), (88, 21, 89.6, 27), (6, 22, 8.6, 23.4), (6, 36.6, 14, 38), (107.4, 22, 110, 23.4), (102, 36.6, 110, 38), (54, 8, 62, 9.4), (54, 50.6, 62, 52)],
+    'rails': [],
+    'wells': [(9, 22, 6, 5, 0, -1), (101, 22, 6, 5, 0, -1)],
+}
+
+
+def build(m):
+    W, H = m['w'], m['h']
+    lv = np.full((H, W), WALL)
+    for x0, y0, x1, y1, l in m['floors']: lv[y0:y1, x0:x1] = l
+    ramps = []
+    for x, y, dx, dy in m['stairs']:
+        lv[y, x] = 1; ramps.append([x, y, dx, dy])
+    # walls: every square of rock, in boxes (runs in each row, joined with the same run above)
+    rects, live = [], {}
+    for j in range(H + 1):
+        now, i = {}, 0
+        while j < H and i < W:
+            if lv[j, i] != WALL: i += 1; continue
+            k = i
+            while k < W and lv[j, k] == WALL: k += 1
+            now[(i, k)] = live.get((i, k), j); i = k
+        for (a, b), top in live.items():
+            if (a, b) not in now: rects.append([a * T, top * T, (b - a) * T, (j - top) * T, 0])
+        live = now
+    for x0, y0, x1, y1 in m['cases']: rects.append([x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T, 0])
+    for x0, y0, x1, y1 in m['rails']: rects.append([x0 * T, y0 * T, (x1 - x0) * T, (y1 - y0) * T, 1])
+    json.dump({'img': f"res://assets/archive/{m['name']}.webp", 'w': W * T, 'h': H * T, 'rects': rects, 'circles': [],
+               'dry': m['cases'], 'heights': {'w': W, 'h': H, 'cells': lv.flatten().tolist(), 'open': '', 'ramps': ramps, 'diag': {}}},
+              open(f"godot/zones/{m['name']}.json", 'w'), separators=(',', ':'))
+    picture(m, lv)
+    print(m['name'], len(rects), 'solids')
+
+
+def picture(m, lv):
+    W, H = m['w'], m['h']
+    rng = np.random.default_rng(m['seed'])
+
+    def grain(s, k):
+        a = np.random.default_rng(m['seed'] * 10 + k).uniform(-1, 1, (int(H * s) + 1, int(W * s) + 1))
+        return np.asarray(Image.fromarray(a.astype('f4')).resize((W * PX, H * PX), Image.BICUBIC))
+
+    y, x = np.mgrid[0:H * PX, 0:W * PX] / PX
+    L = np.kron(lv, np.ones((PX, PX), int))
+    g = grain(.35, 1) * .5 + grain(2, 2) * .3 + grain(9, 3) * .3
+    base = np.array([[52, 62, 62], [84, 84, 76], [118, 108, 90], [24, 25, 31]], float)[L]
+    img = base * (1 + .15 * g[..., None])
+    # flagstones: courses of uneven height, each cut at its own places, so no pattern shows from afar
+    cut, tone, top = np.zeros(L.shape, bool), np.ones(L.shape), 0
+    while top < H * PX:
+        h = int(rng.integers(20, 40)); left = -int(rng.integers(0, 50))
+        cut[top:top + 1] = True
+        while left < W * PX:
+            w = int(rng.integers(24, 74))
+            tone[top:top + h, max(0, left):left + w] = 1 + rng.normal(0, .045)
+            if left > 0: cut[top:top + h, left:left + 1] = True
+            left += w
+        top += h
+    floor = L < WALL
+    img[floor] *= tone[floor][:, None]
+    img[floor & cut] *= .74
+    # weed and silt on what the water covers
+    weed = floor & (L < 2) & (grain(.8, 5) + .5 * grain(3, 6) > .32)
+    img[weed] = img[weed] * .6 + np.array([34, 58, 46]) * .4
+    # what has sunk for good lies far down, out of the light
+    for x0, y0, x1, y1 in m.get('sunk', []): img[y0 * PX:y1 * PX, x0 * PX:x1 * PX] *= .42
+    # edges: a drop is lit along its rim, shows its face below it, and shades what lies under
+    def box(x0, y0, x1, y1): return slice(max(0, round(y0 * PX)), max(0, round(y1 * PX))), slice(max(0, round(x0 * PX)), max(0, round(x1 * PX)))
+    ramp = {(s[0], s[1]) for s in m['stairs']}
+    for j in range(H):
+        for i in range(W):
+            a = lv[j, i]
+            if a == 0 or (i, j) in ramp: continue
+            for dx, dy in ((0, 1), (0, -1), (1, 0), (-1, 0)):
+                p, q = i + dx, j + dy
+                if not (0 <= p < W and 0 <= q < H) or lv[q, p] >= a or (p, q) in ramp: continue
+                rim = {(0, 1): (i, j + .86, i + 1, j + 1), (0, -1): (i, j, i + 1, j + .1), (1, 0): (i + .88, j, i + 1, j + 1), (-1, 0): (i, j, i + .12, j + 1)}[dx, dy]
+                img[box(*rim)] = np.array([74, 72, 80] if a == WALL else [168, 154, 126])
+                n = (a - lv[q, p]) * .42 if dy == 1 else .16
+                if dy == 1:
+                    s = box(i, q, i + 1, q + n)
+                    img[s] = np.array([46, 45, 52] if a == WALL else [70, 64, 58]) * (1 + .3 * g[s][..., None]) * (1 - .25 * cut[s][..., None])
+                    s = box(i, q + n, i + 1, q + n + .5); img[s] *= .62
+                elif dy == 0:
+                    s = box(p, q, p + .3, q + 1) if dx == 1 else box(p + .7, q, p + 1, q + 1); img[s] *= .66
+    for i, j, dx, dy in m['stairs']:
+        for k in range(5):
+            u = k / 5
+            s = box(i, j + u, i + 1, j + u + .2) if dy else box(i + u, j, i + u + .2, j + 1)
+            up = (k if (dx + dy) > 0 else 4 - k) / 4
+            img[s] = np.array([74, 72, 66]) * (.75 + .75 * up)
+            e = box(i, j + u, i + 1, j + u + .05) if dy else box(i + u, j, i + u + .05, j + 1)
+            img[e] *= .6
+    # bookcases from above: a dark top, and the backs of the books along both long sides
+    for x0, y0, x1, y1 in m['cases']:
+        s = box(x0 + .12, y1, x1 + .3, y1 + .4); img[s] *= .55
+        img[box(x0, y0, x1, y1)] = [66, 46, 31]
+        img[box(x0 + .1, y0 + .1, x1 - .1, y1 - .1)] = [36, 25, 19]
+        wide = x1 - x0 > y1 - y0
+        u, end = .16, (x1 - x0 if wide else y1 - y0) - .16
+        while u < end - .1:
+            t = rng.uniform(.09, .24)
+            for side in (0, 1):
+                if rng.random() < .12: continue
+                c = np.array([[122, 52, 44], [58, 84, 96], [128, 104, 58], [66, 92, 62], [92, 66, 100], [142, 128, 102]][rng.integers(6)]) * rng.uniform(.7, 1.05)
+                d = rng.uniform(.36, .5); o = .12 if side == 0 else (y1 - y0 if wide else x1 - x0) - .12 - d
+                b = (x0 + u, y0 + o, x0 + min(u + t, end), y0 + o + d) if wide else (x0 + o, y0 + u, x0 + o + d, y0 + min(u + t, end))
+                img[box(*b)] = c
+            u += t + .025
+    for x0, y0, x1, y1 in m['rails']:
+        img[box(x0, y0, x1, y1)] = [58, 52, 48]
+        for k in np.arange(y0 + .3, y1, 1.0): img[box(x0 - .12, k, x1 + .12, k + .4)] = [150, 138, 114]
+    # stairs to the other floor: treads going into the dark
+    for wx, wy, w, h, dx, dy in m['wells']:
+        img[box(wx - .3, wy, wx + w + .3, wy + h)] = [150, 138, 114]
+        for k in range(10):
+            u = k / 10 if dy > 0 else 1 - (k + 1) / 10
+            f = 1 - k / 10
+            f = f if m['name'] == 'archive1' else .55 + .45 * k / 10
+            img[box(wx, wy + u * h, wx + w, wy + (u + .1) * h)] = np.array([118, 108, 90]) * f
+            img[box(wx, wy + u * h, wx + w, wy + u * h + .07)] = np.array([60, 54, 48]) * f
+    Image.fromarray(np.clip(img, 0, 255).astype('u1')).save(f"godot/assets/archive/{m['name']}.webp", quality=88)
+
+
+build(UPPER)
+build(LOWER)

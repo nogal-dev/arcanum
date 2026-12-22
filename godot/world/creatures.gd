@@ -226,4 +226,4 @@ static func update(dt: float, zone: Zone) -> void:
 			var h := Vector2(e.hx - e.x, e.hy - e.y)
 			if h.length() > 20: mv = h / h.length() * .5
 		if mv != Vector2.ZERO: mv = steer(e, mv, zone)
-		e.move(dt, mv * e.sp * f, zone)
+		e.move(dt, mv * e.sp * f * Archive.pace(zone, e), zone)

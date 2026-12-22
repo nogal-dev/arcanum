@@ -16,6 +16,21 @@ static func at(v) -> Vector2: return Vector2(v[0], v[1]) * DeepData.T
 static func box(r) -> Rect2: return Rect2(r[0] * DeepData.T, r[1] * DeepData.T, r[2] * DeepData.T, r[3] * DeepData.T)
 
 
+static var _view := Rect2()
+static var _view_f := -1
+
+## What is on the screen, with a margin: the mine is one big floor, and drawing all of it every frame halved the frame
+## rate (until v0.91). For things drawn in the world's own coordinates.
+static func view(ci: CanvasItem) -> Rect2:
+	if _view_f != Engine.get_frames_drawn():
+		_view_f = Engine.get_frames_drawn()
+		_view = (ci.get_viewport().get_canvas_transform().affine_inverse() * ci.get_viewport_rect()).grow(120)
+	return _view
+
+
+static func seen(ci: CanvasItem, p: Vector2, r: float) -> bool: return view(ci).grow(r).has_point(p)
+
+
 ## The mine's part of the save: counterweights down, props gone, where the cart is, the waystone.
 static func _d() -> Dictionary:
 	if not Save.d.get("deep") is Dictionary: Save.d.deep = {}
@@ -573,13 +588,15 @@ func _draw() -> void:
 	_draw_veins()
 	_draw_rails()
 	_draw_balance()
-	_draw_plate()
+	if seen(self, at(DeepData.PLATE), DeepData.CEILING_R * DeepData.T + 100): _draw_plate()
 	_draw_slab()
-	for i in w.props.size(): _draw_prop(i)
-	if w.shut != null: _heap(box(DeepData.SHUT), 5, 1 - .35 * w.rubble.c / DeepData.SHUT_NEED)
+	for i in w.props.size():
+		if seen(self, at(DeepData.PROPS[i]), 60): _draw_prop(i)
+	if w.shut != null and seen(self, box(DeepData.SHUT).get_center(), 200): _heap(box(DeepData.SHUT), 5, 1 - .35 * w.rubble.c / DeepData.SHUT_NEED)
 	for k in w.gates: _draw_gate(k)
 	for l in DeepData.LAMPS:
 		var p := at(l)
+		if not seen(self, p, 0): continue
 		draw_circle(p + Vector2(3, 4), 9, Color(0, 0, 0, .4))
 		draw_circle(p, 9, IRON_D)
 		draw_circle(p, 6, Color("#ffb347"))
@@ -612,6 +629,7 @@ func _vein(i: int) -> PackedVector2Array:
 
 func _draw_veins() -> void:
 	var c := at(DeepData.HEART)
+	var on_screen := view(self)
 	for i in DeepData.VEINS.size():
 		var pts := _vein(i)
 		var d := pts[0].distance_to(c) / DeepData.T
@@ -619,6 +637,7 @@ func _draw_veins() -> void:
 		draw_polyline(pts, Color("#6a2a1c"), 4, true)
 		for k in pts.size() - 1:
 			d += pts[k].distance_to(pts[k + 1]) / DeepData.T
+			if not on_screen.has_point(pts[k]): continue
 			var on_ := pulse(d)
 			if on_ > .03:
 				draw_line(pts[k], pts[k + 1], Color("#ff7a3a", .35 * on_), 16, true)
@@ -629,21 +648,12 @@ func _draw_veins() -> void:
 
 
 func _draw_rails() -> void:
-	var L := _rail()
-	var s := .3
-	while s < L:
-		var a := cart_at(s)
-		var d := rail_dir(s)
-		if not on_platform_way(s): draw_line(a - d.orthogonal() * 27, a + d.orthogonal() * 27, WOOD_D, 9)
-		s += .72
-	for o in [-15, 15]:
-		var pts := PackedVector2Array()
-		s = 0.0
-		while s < L and not on_platform_way(s):
-			pts.append(cart_at(s) + rail_dir(s).orthogonal() * o)
-			s += .3
-		draw_polyline(pts, IRON_D, 7)
-		draw_polyline(pts, IRON, 3)
+	# (as far as the platform, which has its own)
+	if not w.ropes.has("rails"):
+		var end := 0.0
+		while end < _rail() and not on_platform_way(end): end += .1
+		w.ropes.rails = end
+	draw_rail(self, DeepData.RAILS, 0, w.ropes.rails)
 	# the chute and its lever
 	var c := at(DeepData.CHUTE)
 	draw_circle(c + Vector2(5, 7), 46, Color(0, 0, 0, .4))
@@ -686,9 +696,13 @@ static func chain(ci: CanvasItem, a: Vector2, b: Vector2, slack: float, size := 
 	var n := int(a.distance_to(b) * (1 + .12 * slack) / (13 * size))
 	var side := (b - a).normalized().orthogonal()
 	var was := a
+	var on_screen := view(ci)
 	for i in range(1, n + 1):
 		var u := float(i) / n
 		var p := a.lerp(b, u) + side * sin(u * a.distance_to(b) / 26.0) * 20 * slack * sin(u * PI)
+		if not on_screen.has_point(p):
+			was = p
+			continue
 		ci.draw_line(was + Vector2(3, 6), p + Vector2(3, 6), Color(0, 0, 0, .22), 6 * size)
 		if i % 2: ci.draw_line(was, p, IRON.darkened(.12 + .25 * slack), 4 * size)
 		else:
@@ -761,21 +775,37 @@ static func draw_cart(ci: CanvasItem, p: Vector2, d: float, size: float, ore: bo
 
 ## Rails and ties along a path, from and to so many squares along it.
 static func draw_rail(ci: CanvasItem, path: Array, from: float, to: float, short := 0.0) -> void:
-	var L := minf(to, Forge.length(path) - short)
+	var key := [path, from, to, short].hash()
+	if not _laid.has(key): _laid[key] = _lay(path, from, minf(to, Forge.length(path) - short))
+	var on_screen := view(ci)
+	var ties: PackedVector2Array = _laid[key][0]
+	for i in range(0, ties.size(), 2):
+		if on_screen.has_point(ties[i]): ci.draw_line(ties[i], ties[i + 1], WOOD_D, 9)
+	for pts in _laid[key][1]:
+		ci.draw_polyline(pts, IRON_D, 7)
+		ci.draw_polyline(pts, IRON, 3)
+
+
+## Rails already worked out, by path: [ties, two by two; the two rails].
+static var _laid := {}
+
+static func _lay(path: Array, from: float, to: float) -> Array:
+	var ties := PackedVector2Array()
 	var s := from + .3
-	while s < L:
+	while s < to:
 		var a := rail_at(path, s)
 		var o := dir_at(path, s).orthogonal() * 27
-		ci.draw_line(a - o, a + o, WOOD_D, 9)
+		ties.append_array([a - o, a + o])
 		s += .72
+	var both := []
 	for o in [-15, 15]:
 		var pts := PackedVector2Array()
 		s = from
-		while s < L:
+		while s < to:
 			pts.append(rail_at(path, s) + dir_at(path, s).orthogonal() * o)
 			s += .35
-		ci.draw_polyline(pts, IRON_D, 7)
-		ci.draw_polyline(pts, IRON, 3)
+		both.append(pts)
+	return [ties, both]
 
 
 func _draw_plate() -> void:

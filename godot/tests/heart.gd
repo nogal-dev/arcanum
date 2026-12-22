@@ -47,6 +47,7 @@ func _hurt(e: Enemy, el := "wind") -> float:
 	var was := e.hp
 	var mods: Dictionary = Rules.mods_for(el, "ball")
 	mods.crit = 0.0
+	mods.tier = 0
 	Combat.hit_enemy(e, 100.0, el, mods, {"form": "ball", "no_status": true, "no_proc": true})
 	return was - e.hp
 
