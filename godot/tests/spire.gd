@@ -203,6 +203,14 @@ func _rod() -> void:
 	Spells.cast_slot(0, rod.x, rod.y)
 	await t.step(40)
 	t.check(not Spire.door_open(3, 0), "wind does nothing to the rod")
+	var seen := false
+	for i in 220:
+		seen = seen or Run.cfx.motes.any(func(m): return m.el == "lightning")
+		if seen: break
+		await t.step(1)
+	t.check(seen, "near it, sparks climb the rod now and then")
+	await t.step(12)
+	await t.shot("v078-rod.png")
 	Save.d.slots[0] = {"el": "lightning", "form": "ball", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana

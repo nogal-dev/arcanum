@@ -187,8 +187,8 @@ func _dungeon(d: Dictionary) -> void:
 				if e.trouble == "": e.hp = 0
 			await t.step(2)
 			break
-		# the Ember Forge's first two floors are our own since v0.77: tests/forge.gd plays them
-		if key == "forge" and n < 3: continue
+		# the Ember Forge's floors are our own since v0.77: tests/forge.gd plays them, here only the Forgemother
+		if key == "forge" and n < 4: continue
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
 		world.enter_zone(id, Vector2(700, 860))
 		await t.step(2)

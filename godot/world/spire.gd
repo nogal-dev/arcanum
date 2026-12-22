@@ -338,6 +338,12 @@ static func update(world: GameWorld, dt: float) -> void:
 	var f := F(n)
 	var P := world.player
 	w.t += dt
+	# the rod's small sign to whoever comes close: sparks climb it
+	w.whisper = maxf(0, float(w.get("whisper", 0.0)) - dt)
+	if f.has("rod") and w.whisper <= 0 and not door_open(n, f.rod.door) and P.position.distance_to(at(f.rod.at)) < ForgeData.WHISPER_REACH:
+		w.whisper = ForgeData.WHISPER
+		var rp := at(f.rod.at)
+		for sd in [-1, 1]: ConjureFX.whisper("lightning", rp + Vector2(sd * 34, 40), rp)
 	var ph := phase()
 	_sounds(n, ph)
 	var segs: Array = streams(n, ph[1]) if ph[0] == "blow" else []
@@ -601,6 +607,15 @@ func _draw() -> void:
 	for i in f.get("doors", []).size():
 		_pic(art().door.open if door_open(n, i) else art().door.hidden, at(f.doors[i].at), true, deg_to_rad(f.doors[i].turn))
 	if f.has("rod"): _pic(art().rod.charged if door_open(n, f.rod.door) else art().rod.dormant, at(f.rod.at))
+	# its small sign: for a moment, little arcs crackle round it (edged in blue, to be seen on pale stone)
+	var sign: float = float(w.get("whisper", 0.0)) - ForgeData.WHISPER + .9
+	if f.has("rod") and sign > 0 and not door_open(n, f.rod.door):
+		for q in 3:
+			var a := q * TAU / 3 + floorf(Run.time * 14) * 1.3
+			var pts := PackedVector2Array()
+			for k in 5: pts.append(at(f.rod.at) + Vector2.from_angle(a + k * .28) * (20.0 + (7.0 if k % 2 else -3.0)))
+			draw_polyline(pts, Color(Color("#2f6fc4"), minf(1, sign * 2)), 5, true)
+			draw_polyline(pts, Color(Color("#fff9c4"), minf(1, sign * 2)), 2, true)
 	for b in w.get("bells", []):
 		var bp: Vector2 = b.e.position
 		_pic(art().bell.frame, bp)

@@ -1,5 +1,5 @@
 class_name ForgeData
-## The Ember Forge of our own (v0.77, floors 1 and 2; docs/design-notes.md, "Dungeons of our own"). You go down inside
+## The Ember Forge of our own (v0.77, floors 1 to 4 since v0.78; docs/design-notes.md, "Dungeons of our own"). You go down inside
 ## the volcano, in the dark: the molten metal is the light. A furnace beats and sends a pour along channels in the
 ## floor; sluices choose its way; where it ends is a mould with cold metal in it. What counts is heat: the pour brings
 ## it, and so does fire magic straight onto the mould (as wind turns a mill). Drawn in code until the Cartographer's
@@ -21,6 +21,9 @@ const T := 48.0
 ##   moulds [{at, r, weight, makes}]: "lift" (the counterweight that frees the lift) or "bridge:i".
 ##   bridges [[x, y, w, h]]: spans over the river.
 ##   hammers [{at, w, h, off}]: trip hammers, each striking its box in turn (off: its share of the beat).
+##   reach, again, speed, bellows [{at, d}] (floor 3): the metal goes cold after `reach` squares; bellows blowing as it goes
+##     by (at `d` squares) make it good for `again` more, and so does fire on its head.
+##   lock {door, shapes} (floor 4): moulds that make "key:shape" send their piece to the door, which wants those shapes.
 ##   down {at}, up {at}: the lift to the next floor and back. waystone [x, y].
 const FLOORS := {
 	1: {"zone": "forge1", "size": [56, 44],
@@ -62,6 +65,45 @@ const FLOORS := {
 		"hammers": [{"at": [48.5, 13.5], "w": 3, "h": 8, "off": 0.0}, {"at": [52.5, 13.5], "w": 3, "h": 8, "off": .33}, {"at": [56.5, 13.5], "w": 3, "h": 8, "off": .66}],
 		"up": {"at": [8, 22]},
 		"down": {"at": [64, 23]}},
+	3: {"zone": "forge3", "size": [80, 56],
+		"walls": [[0, 0, 80, 2], [0, 54, 80, 2], [0, 2, 2, 52], [78, 2, 2, 52],
+			[24, 38, 12, 1.5], [48, 38, 12, 1.5]],
+		"pillars": [[22, 8], [40, 8], [54, 8], [70, 9], [8, 24], [20, 44], [36, 47], [52, 47], [66, 40], [30, 26], [42, 21], [54, 26], [72, 22]],
+		"heaps": [[5, 5, 1.5], [75, 5, 1.3], [5, 50, 1.4], [30, 50, 1.1], [47, 5, 1.0], [75, 50, 1.5], [18, 22, 1.0], [60, 50, 1.0]],
+		"furnace": {"at": [12, 9], "r": 2.5, "lever": [8, 11]},
+		"channels": [{"pts": [[12, 11.5], [12, 30], [24, 30], [24, 14], [36, 14], [36, 30], [48, 30], [48, 14], [60, 14], [60, 30], [70, 30]], "to": "mould:0"}],
+		"speed": 6.0, "reach": 34.0, "again": 58.0,
+		"bellows": [{"at": [18, 31.7], "d": 24.5}, {"at": [42, 31.7], "d": 80.5}, {"at": [65, 31.7], "d": 135.5}],
+		"moulds": [{"at": [71.4, 30], "r": 1.4, "weight": "great", "makes": "lift"}],
+		"hammers": [{"at": [30, 34.6], "w": 3, "h": 6.8, "off": 0.0}, {"at": [54, 34.6], "w": 3, "h": 6.8, "off": .5}],
+		"up": {"at": [8, 40]},
+		"down": {"at": [72, 42]},
+		"waystone": [13, 43]},
+	4: {"zone": "forge4", "size": [60, 60],
+		"walls": [[0, 0, 60, 2], [0, 58, 60, 2], [0, 2, 2, 56], [58, 2, 2, 56],
+			[20, 2, 1.5, 12], [38.5, 2, 1.5, 12], [20, 14, 8, 1.5], [32, 14, 8, 1.5],
+			[8, 30, 5, 1.5], [47, 30, 5, 1.5]],
+		"pillars": [[24, 22], [36, 22], [22, 44], [38, 44], [8, 12], [52, 12], [8, 42], [52, 42], [22, 53], [38, 53]],
+		"heaps": [[5, 5, 1.4], [55, 5, 1.2], [5, 55, 1.3], [55, 55, 1.5], [14, 8, 1.0], [46, 9, 1.1]],
+		"furnace": {"at": [30, 29], "r": 2.5, "lever": [34, 29.5]},
+		"channels": [
+			{"pts": [[30, 31.5], [30, 38]], "to": "gate:0"},
+			{"pts": [[30, 38], [16, 38]], "to": "gate:1"},
+			{"pts": [[30, 38], [44, 38]], "to": "gate:2"},
+			{"pts": [[30, 38], [30, 45]], "to": "mould:0"},
+			{"pts": [[16, 38], [16, 26]], "to": "mould:1"},
+			{"pts": [[16, 38], [16, 48]], "to": "mould:2"},
+			{"pts": [[44, 38], [44, 26]], "to": "mould:3"},
+			{"pts": [[44, 38], [44, 48]], "to": "mould:4"}],
+		"gates": [{"at": [30, 38], "outs": [3, 1, 2]}, {"at": [16, 38], "outs": [4, 5]}, {"at": [44, 38], "outs": [6, 7]}],
+		"moulds": [{"at": [30, 46.5], "r": 1.5, "weight": "heavy", "makes": "key:star6"},
+			{"at": [16, 24.5], "r": 1.5, "weight": "heavy", "makes": "key:crescent"},
+			{"at": [16, 49.5], "r": 1.5, "weight": "heavy", "makes": "key:star5"},
+			{"at": [44, 24.5], "r": 1.5, "weight": "heavy", "makes": "key:ring"},
+			{"at": [44, 49.5], "r": 1.5, "weight": "heavy", "makes": "key:drop"}],
+		"lock": {"door": [28, 14, 4, 1.5], "shapes": ["star5", "crescent", "drop"]},
+		"up": {"at": [30, 54]},
+		"down": {"at": [30, 7.5]}},
 }
 
 ## The pour: IDLE seconds between one and the next, a warning, then metal running at SPEED squares a second; it keeps
@@ -99,6 +141,26 @@ const GIVES := {"earth": "The stone cracks in the heat and gives way.", "sand": 
 const MENDED := "The channel is whole again."
 const FED := "The old furnace wakes. Close by, stone slides aside."
 
+## Bellows blow BLOW seconds for a push; wind magic works them too (seconds a blow is worth, by its impulse).
+const BLOW := 9.0
+const BLOW_WIND := 2.5
+## Fire on the metal's head: squares it is good for, by the blow's impulse.
+const REHEAT := 9.0
+## Three pieces in the door: a moment, and it opens, or drops them.
+const TRY := 1.4
+## Conjuring that solves a site teaches the element: less for each other element tried there before (agreed 19 December).
+const TRIES := [1.0, .6, .35, .15]
+## What the elements that can't fill the gap do there.
+const NOTHING := {"fire": "The broken lips glow red, and cool again.", "water": "The water runs away through the cracks.", "steam": "Steam hisses out of the gap.",
+	"wind": "Dust lifts off the broken lips.", "lightning": "A spark leaps from lip to lip, looking for metal."}
+## How near a secret must be to show its small sign, and how often it does.
+const WHISPER_REACH := 300.0
+const WHISPER := 2.8
+
+const BELLOWS := "Press {key} to work the bellows"
+const COLD := "The metal goes cold on the way."
+const LOCK_OPEN := "The three pieces turn together. The door is open."
+const LOCK_NO := "The pieces don't fit. They drop back into their moulds."
 const SLUICE := "Press {key} to turn the sluice"
 const LEVER := "Press {key} to call the pour"
 const LIFT_DOWN := "Stand still on the lift to go down"

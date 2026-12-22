@@ -24,14 +24,16 @@ static func box(r) -> Rect2: return Rect2(r[0] * ForgeData.T, r[1] * ForgeData.T
 static func _d() -> Dictionary:
 	if not Save.d.get("forge") is Dictionary: Save.d.forge = {}
 	var s: Dictionary = Save.d.forge
-	for k in ["cast", "plugs", "woken", "mended", "fed"]:
+	for k in ["cast", "plugs", "woken", "mended", "fed", "keys", "locks"]:
 		if not s.has(k): s[k] = []
-	for k in ["gates", "way"]:
+	for k in ["gates", "way", "tries"]:
 		if not s.has(k): s[k] = {}
 	return s
 
 
-static func cast_done(n: int, i: int) -> bool: return _d().cast.has("%d:%d" % [n, i])
+## (a mould of the lock's is done while its piece is in the door)
+static func cast_done(n: int, i: int) -> bool:
+	return _d().cast.has("%d:%d" % [n, i]) or _d().keys.has("%d:%d" % [n, i])
 static func plug_gone(n: int, i: int) -> bool: return _d().plugs.has("%d:%d" % [n, i])
 static func mended(n: int, i: int) -> bool: return _d().mended.has("%d:%d" % [n, i])
 static func fed(n: int, i: int) -> bool: return _d().fed.has("%d:%d" % [n, i])
@@ -53,7 +55,8 @@ static func build(zone: Zone) -> void:
 	var n := num(zone)
 	var f := F(n)
 	w = {"next": 6.0, "pour": {}, "cooling": [], "moulds": [], "plugs": [], "furnace": null, "beat": 0.0, "ride": 0.0, "off_lift": not riding, "banks": [],
-		"feeds": [], "doors": [], "patch": {}, "opening": 0.0}
+		"feeds": [], "doors": [], "patch": {}, "opening": 0.0,
+		"bellows": [], "front": null, "lock": null, "try": -1.0, "whisper": 0.0}
 	riding = false
 	for r in f.walls:
 		var b := box(r)
@@ -71,6 +74,8 @@ static func build(zone: Zone) -> void:
 		var fe: Dictionary = f.feeds[i]
 		zone.map.circles.append([fe.at[0] * ForgeData.T, fe.at[1] * ForgeData.T, fe.r * ForgeData.T, Zone.LOW])
 		w.doors.append(null if fed(n, i) else _shut(zone, box(fe.door)))
+	for b in f.get("bellows", []): zone.map.circles.append([b.at[0] * ForgeData.T, b.at[1] * ForgeData.T, .8 * ForgeData.T, Zone.LOW])
+	if f.has("lock") and not _d().locks.has(n): w.lock = _shut(zone, box(f.lock.door))
 	var view := Forge.new()
 	view.name = "Forge"
 	view.z_index = -10
@@ -139,6 +144,9 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	var n := num(zone)
 	var f := F(n)
 	w.furnace = {"e": Spire._stand_in(world, at(f.furnace.at), f.furnace.r, "furnace0"), "c": 0.0, "held": 0.0, "need": 1.0}
+	for i in f.get("bellows", []).size():
+		w.bellows.append({"e": Spire._stand_in(world, at(f.bellows[i].at), .9, "bellows%d" % i), "t": 0.0, "held": 0.0, "last": -9.0})
+	if f.has("reach"): w.front = {"e": Spire._stand_in(world, at(f.furnace.at), .9, "front0"), "held": 0.0, "last": -9.0}
 	for i in f.get("feeds", []).size():
 		w.feeds.append({"e": Spire._stand_in(world, at(f.feeds[i].at), f.feeds[i].r, "feed%d" % i), "c": 0.0, "held": 0.0, "need": float(SpireData.WEIGHT.light)})
 	for i in f.moulds.size():
@@ -151,7 +159,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 
 
 static func is_stand_in(e: Enemy) -> bool:
-	return e.trouble.begins_with("mould") or e.trouble.begins_with("plug") or e.trouble.begins_with("feed") or e.trouble == "furnace0"
+	return e.trouble.begins_with("mould") or e.trouble.begins_with("plug") or e.trouble.begins_with("feed") or e.trouble.begins_with("bellows") or e.trouble == "front0" or e.trouble == "furnace0"
 
 
 static func _hot_thing(e: Enemy) -> Dictionary:
@@ -162,13 +170,33 @@ static func _hot_thing(e: Enemy) -> Dictionary:
 
 ## Fire on a mould, a plug or the furnace heats it, by the same weights as wind on a mill.
 static func hit(e: Enemy, el: String, form := "") -> void:
+	if e.trouble.begins_with("bellows"):
+		if el != "wind": return
+		var b: Dictionary = w.bellows[int(e.trouble.substr(7))]
+		if form in SpireData.HELD_FORMS: b.held = .35
+		elif Run.time - b.last > SpireData.BLOW_GAP:
+			b.last = Run.time
+			b.t = minf(ForgeData.BLOW, b.t + ForgeData.BLOW_WIND * float(SpireData.IMPULSE.get(form, ForgeData.SPLASH)))
+		return
 	if el != "fire": return
+	if e.trouble == "front0":
+		if w.pour.is_empty(): return
+		if form in SpireData.HELD_FORMS: w.front.held = .35
+		elif Run.time - w.front.last > SpireData.BLOW_GAP:
+			w.front.last = Run.time
+			_warm(ForgeData.REHEAT * float(SpireData.IMPULSE.get(form, ForgeData.SPLASH)))
+		return
 	var m := _hot_thing(e)
 	if m.is_empty(): return
 	if form in SpireData.HELD_FORMS: m.held = .35
 	elif Run.time - float(m.get("last", -9.0)) > SpireData.BLOW_GAP:
 		m.last = Run.time
 		m.c = minf(SpireData.MOMENTUM_MAX, m.c + float(SpireData.IMPULSE.get(form, ForgeData.SPLASH)))
+
+
+## The running metal is good for that many more squares.
+static func _warm(squares: float) -> void:
+	w.pour.life = minf(F(num(Run.zone)).again, w.pour.life + squares)
 
 
 # ---------------------------------------------------------------- channels
@@ -232,9 +260,10 @@ static func spills() -> Array:
 	return out
 
 
-## The break a conjuring here would reach, as its number, or -1. Creating only: steel mends it, a few others fill it.
+## The break a conjuring here would reach, as its number, or -1. Creating only: steel mends it, some fill it for a
+## while, and the rest only show something (every element answers at a site).
 static func answers(el: String, verb: String) -> int:
-	if verb != "create" or not on(Run.zone) or not (el == "steel" or ForgeData.PATCH.has(el)): return -1
+	if verb != "create" or not on(Run.zone): return -1
 	var n := num(Run.zone)
 	var bs: Array = F(n).get("breaks", [])
 	for i in bs.size():
@@ -246,13 +275,24 @@ static func conjure(el: String, i: int) -> void:
 	var n := num(Run.zone)
 	if not on(Run.zone) or i >= F(n).get("breaks", []).size(): return
 	var p := at(F(n).breaks[i].at)
+	var id := "%d:%d" % [n, i]
+	if mended(n, i): return
+	if not _d().tries.has(id): _d().tries[id] = []
+	var tried: Array = _d().tries[id]
 	if el == "steel":
+		var share: float = ForgeData.TRIES[mini(tried.size(), ForgeData.TRIES.size() - 1)]
+		var gained := roundi(TroubleData.BASE.mastery * (1 + TroubleData.FIT_BONUS.perfect) * share)
+		Rules.gain(el, gained)
+		Run.txt(p.x, p.y - 44, T("+{n} {el} mastery").format({"n": gained, "el": T(MagicData.ELEMENTS[el].name)}), "#ffd76a", true)
 		_d().mended.append("%d:%d" % [n, i])
 		w.patch.erase(i)
 		Sound.play("hit_steel", p)
 		Save.save()
-	else: w.patch[i] = el
-	Run.txt(p.x, p.y - 70, T(ForgeData.MENDED if el == "steel" else ForgeData.PATCH[el]), MagicData.ELEMENTS[el].c, true)
+	else:
+		if not tried.has(el): tried.append(el)
+		if ForgeData.PATCH.has(el): w.patch[i] = el
+		Save.save()
+	Run.txt(p.x, p.y - 70, T(ForgeData.MENDED if el == "steel" else ForgeData.PATCH.get(el, ForgeData.NOTHING.get(el, ""))), MagicData.ELEMENTS[el].c, true)
 
 
 static func turn_gate(i: int) -> void:
@@ -274,11 +314,17 @@ static func near(zone: Zone, p: Vector2) -> String:
 	var f := F(num(zone))
 	for i in f.get("gates", []).size():
 		if p.distance_to(at(f.gates[i].at)) < ForgeData.NEAR: return "sluice:%d" % i
+	for i in f.get("bellows", []).size():
+		if p.distance_to(at(f.bellows[i].at)) < ForgeData.NEAR: return "bellows:%d" % i
 	return "lever" if p.distance_to(at(f.furnace.lever)) < ForgeData.NEAR else ""
 
 
 static func use(what: String) -> void:
 	if what == "lever": call_pour()
+	elif what.begins_with("bellows:"):
+		var i := int(what.substr(8))
+		w.bellows[i].t = ForgeData.BLOW
+		Sound.play("creak", w.bellows[i].e.position)
 	else: turn_gate(int(what.substr(7)))
 
 
@@ -298,6 +344,11 @@ static func update(world: GameWorld, dt: float) -> void:
 			if m.e != null and Vector2(p.x, p.y).distance_to(m.e.position) < m.e.r + p.r:
 				p.heated = true
 				hit(m.e, "fire", p.form)
+	for b in w.bellows:
+		b.held = maxf(0, b.held - dt)
+		b.t = minf(ForgeData.BLOW, b.t + dt) if b.held > 0 else maxf(0, b.t - dt)
+	_whisper(n, f, dt)
+	_lock(n, f, dt)
 	_heat(w.furnace, dt)
 	if w.furnace.c >= w.furnace.need: call_pour()
 	for m in w.feeds: _heat(m, dt)
@@ -327,6 +378,56 @@ static func update(world: GameWorld, dt: float) -> void:
 	_lift(world, n, f, dt)
 
 
+## A secret's small sign to whoever comes close: glints of steel run along the channel's missing piece.
+static func _whisper(n: int, f: Dictionary, dt: float) -> void:
+	w.whisper = maxf(0, w.whisper - dt)
+	for i in f.get("breaks", []).size():
+		var b: Dictionary = f.breaks[i]
+		if w.whisper > 0 or mended(n, i) or Run.P.position.distance_to(at(b.at)) > ForgeData.WHISPER_REACH: continue
+		w.whisper = ForgeData.WHISPER
+		var ch: Dictionary = f.channels[int(b.next)]
+		var a := at(ch.pts[0])
+		var z := along(ch.pts, ch.gone) * ForgeData.T
+		var o := (z - a).normalized().orthogonal() * ForgeData.T * .45
+		for sd in [-1, 1]: ConjureFX.whisper("steel", a + o * sd, z + o * sd)
+
+
+## The door that wants three shapes: with three pieces in, they turn; right, it opens for good; wrong, all drop back.
+static func _lock(n: int, f: Dictionary, dt: float) -> void:
+	if not f.has("lock") or _d().locks.has(n): return
+	var here := pieces_in(n)
+	if here.size() < f.lock.shapes.size(): return
+	if w.try < 0: w.try = ForgeData.TRY
+	w.try -= dt
+	if w.try > 0: return
+	w.try = -1.0
+	var c := box(f.lock.door).get_center()
+	Run.shake = maxf(Run.shake, 4.0)
+	if here.all(func(i: int) -> bool: return shape_of(f, i) in f.lock.shapes):
+		_d().locks.append(n)
+		w.opening = ForgeData.OPENING
+		if w.lock != null: w.lock.queue_free()
+		w.lock = null
+		Sound.play("grille", c)
+		Run.toast(T(ForgeData.LOCK_OPEN), Color("#ffd9a8"))
+	else:
+		_d().keys = _d().keys.filter(func(k: String) -> bool: return not k.begins_with("%d:" % n))
+		for m in w.moulds:
+			m.c = 0.0
+			m.set = -1.0
+		Sound.play("hit_steel", c)
+		Run.toast(T(ForgeData.LOCK_NO), Color("#c99a66"))
+	Save.save()
+
+
+static func shape_of(f: Dictionary, i: int) -> String: return String(f.moulds[i].makes).substr(4)
+
+
+## The moulds whose pieces are in the door, in the order they came.
+static func pieces_in(n: int) -> Array:
+	return _d().keys.filter(func(k: String) -> bool: return k.begins_with("%d:" % n)).map(func(k: String) -> int: return int(k.get_slice(":", 1)))
+
+
 static func _heat(m: Dictionary, dt: float) -> void:
 	if m.held > 0:
 		m.held -= dt
@@ -342,17 +443,36 @@ static func _pour(n: int, f: Dictionary, dt: float) -> void:
 	if po.is_empty():
 		w.next -= dt
 		if w.next <= 0:
-			w.pour = {"runs": [{"ch": 0, "d": 0.0, "done": false}], "hold": ForgeData.HOLD}
+			w.pour = {"runs": [{"ch": 0, "d": 0.0, "done": false}], "hold": ForgeData.HOLD, "life": float(f.get("reach", 1e9)), "passed": []}
 			Sound.play("hit_fire", at(f.furnace.at))
 			Run.shake = maxf(Run.shake, 2.0)
 		return
+	if w.front != null:
+		var fr: Dictionary = po.runs[-1]
+		w.front.e.position = along(f.channels[fr.ch].pts, fr.d) * ForgeData.T
+		w.front.held = maxf(0, w.front.held - dt)
+		if w.front.held > 0: _warm(ForgeData.REHEAT * SpireData.HELD * dt)
 	var busy := false
 	for r in po.runs.duplicate():
 		var ch: Dictionary = f.channels[r.ch]
 		var L := length(ch.pts)
 		if not r.done:
 			busy = true
-			var d: float = r.d + ForgeData.SPEED * dt
+			var go: float = f.get("speed", ForgeData.SPEED) * dt
+			var d: float = r.d + go
+			# far from the furnace the metal goes cold, unless bellows blow on it as it goes by
+			po.life -= go
+			for i in w.bellows.size():
+				if po.passed.has(i) or absf(d - f.bellows[i].d) > 2.0 or w.bellows[i].t <= 0: continue
+				po.passed.append(i)
+				po.life = maxf(po.life, f.again)
+				Sound.play("hit_fire", w.bellows[i].e.position)
+				Run.ring(w.bellows[i].e.x, w.bellows[i].e.y - ForgeData.T * 1.7, 60, "#ffc24a", .4)
+			if po.life <= 0:
+				d = r.d
+				r.done = true
+				var cp := along(ch.pts, d) * ForgeData.T
+				Run.txt(cp.x, cp.y - 30, T(ForgeData.COLD), "#c99a66", true)
 			# slag in the way holds it, and is worn by it
 			for i in f.get("plugs", []).size():
 				var p: Dictionary = f.plugs[i]
@@ -418,8 +538,19 @@ static func _mould(zone: Zone, n: int, f: Dictionary, i: int, dt: float) -> void
 		return
 	m.set -= dt
 	if m.set > 0: return
-	_d().cast.append("%d:%d" % [n, i])
 	var mk: String = f.moulds[i].makes
+	if mk.begins_with("key:"):
+		# its piece goes up to the door (no more than the door can hold)
+		if _d().locks.has(n) or pieces_in(n).size() >= f.lock.shapes.size():
+			m.set = -1.0
+			m.c = 0.0
+			return
+		_d().keys.append("%d:%d" % [n, i])
+		m.set = -1.0
+		Sound.play("latch", box(f.lock.door).get_center())
+		Save.save()
+		return
+	_d().cast.append("%d:%d" % [n, i])
 	Run.shake = maxf(Run.shake, 4.0)
 	if mk == "lift":
 		Sound.play("grille", at(f.down.at))
@@ -477,8 +608,8 @@ static func _lift(world: GameWorld, n: int, f: Dictionary, dt: float) -> void:
 	Sound.play("grille", P.position)
 	var to := n + (1 if way == "down" else -1)
 	if F(to).is_empty():
-		# the floors below are still the old ones
-		world.enter_zone("forge3", Vector2(700, 860))
+		# the Forgemother's floor is still the old one
+		world.enter_zone("forgeboss", Vector2(700, 860))
 		return
 	riding = true
 	world.enter_zone(F(to).zone, at(F(to)["up" if way == "down" else "down"].at))
@@ -547,8 +678,12 @@ func _draw() -> void:
 		if c.spill > 0:
 			var b: Dictionary = f.breaks[int(String(f.channels[c.ch].to).substr(6))]
 			_spill(at(b.at), b.r * S, CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
+	# (going cold, it reddens and darkens)
+	var warm: float = clampf(w.pour.get("life", 1e9) / 16.0, 0, 1)
 	for s in running():
-		_metal(s[0], s[1], LAVA, HOT)
+		_metal(s[0], s[1], Color("#7a200c").lerp(LAVA, warm), Color("#c23a14").lerp(HOT, warm))
+	for i in f.get("bellows", []).size(): _draw_bellows(f, i)
+	if f.has("lock"): _draw_lock(n, f)
 	for s in spills(): _spill(s[0], s[1], LAVA, HOT)
 	for r in w.pour.get("runs", []):
 		var ch: Dictionary = f.channels[r.ch]
@@ -697,6 +832,15 @@ func _draw_mould(n: int, f: Dictionary, i: int) -> void:
 	var k: float = 1.0 if m.set >= 0 else clampf(m.c / m.need, 0, 1)
 	if m.set >= 0: k = maxf(.35, m.set / ForgeData.SET)
 	if done: k = clampf(m.c / SpireData.MOMENTUM_MAX, 0, 1) * .8
+	if mk.begins_with("key:"):
+		var kc: Vector2 = m.e.position
+		draw_rect(Rect2(kc - Vector2(1.6, 1.6) * S + Vector2(7, 9), Vector2(3.2, 3.2) * S), Color(0, 0, 0, .35))
+		draw_rect(Rect2(kc - Vector2(1.6, 1.6) * S, Vector2(3.2, 3.2) * S), IRON_D)
+		draw_rect(Rect2(kc - Vector2(1.45, 1.45) * S, Vector2(2.9, 2.9) * S), Color("#48454d"))
+		_shape(mk.substr(4), kc, 1.15 * S, CRUST)
+		# empty once its piece has gone; else cold scrap, or metal taking the shape
+		if not done: _shape(mk.substr(4), kc, 1.0 * S, glow(k) if k > .05 else Color("#605d66"))
+		return
 	if mk == "lift":
 		var c: Vector2 = m.e.position
 		draw_rect(Rect2(c - Vector2(1.5, 1.2) * S + Vector2(7, 9), Vector2(3, 2.4) * S), Color(0, 0, 0, .35))
@@ -723,6 +867,91 @@ func _draw_mould(n: int, f: Dictionary, i: int) -> void:
 		for q in 9:
 			var sp := b.position + Vector2((.5 + .62 * q) * S, (.8 + 1.4 * absf(sin(q * 2.3))) * S)
 			draw_rect(Rect2(sp - Vector2(13, 7), Vector2(26, 14)), glow(k).lightened(.05 * (q % 3)))
+
+
+## The pieces' shapes, as outlines round their middle.
+static func outline(shape: String, r: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	match shape:
+		"star5", "star6":
+			var k := 5 if shape == "star5" else 6
+			for q in k * 2: pts.append(Vector2.from_angle(-PI / 2 + q * PI / k) * r * (1.0 if q % 2 == 0 else (.45 if k == 5 else .58)))
+		"crescent":
+			for q in 21: pts.append(Vector2.from_angle(lerpf(PI * .32, PI * 1.68, q / 20.0)) * r)
+			for q in 21: pts.append(Vector2(r * .38, 0) + Vector2.from_angle(lerpf(PI * 1.62, PI * .38, q / 20.0)) * r * .78)
+		"drop":
+			for q in 21: pts.append(Vector2(0, r * .28) + Vector2.from_angle(lerpf(-PI * .12, PI * 1.12, q / 20.0)) * r * .7)
+			pts.append(Vector2(0, -r))
+		_:
+			for q in 32: pts.append(Vector2.from_angle(q * TAU / 32) * r)
+	return pts
+
+
+func _shape(shape: String, c: Vector2, r: float, col: Color, turn := 0.0) -> void:
+	draw_set_transform(c, turn)
+	if shape == "ring": draw_arc(Vector2.ZERO, r * .72, 0, TAU, 40, col, r * .5, true)
+	else: draw_colored_polygon(outline(shape, r), col)
+	draw_set_transform(Vector2.ZERO)
+
+
+## The door and its three recesses; pieces sit in their own, and a wrong one hangs askew in one that is left.
+func _draw_lock(n: int, f: Dictionary) -> void:
+	var S := ForgeData.T
+	var b := box(f.lock.door)
+	var open: bool = _d().locks.has(n)
+	var slide: float = (1.0 - clampf(w.opening / ForgeData.OPENING, 0, 1)) if open else 0.0
+	for sd in [-1, 1]:
+		var half := Rect2(b.position + Vector2(b.size.x / 2 if sd > 0 else 0.0, 0), Vector2(b.size.x / 2, b.size.y))
+		half.position.x += sd * slide * b.size.x * .46
+		draw_rect(half, IRON_D)
+		draw_rect(half.grow(-5), IRON.darkened(.15))
+	# the plate over the threshold, where you read what it wants
+	var shapes: Array = f.lock.shapes
+	var here := pieces_in(n)
+	var left := range(shapes.size())
+	var seat := {}
+	for i in here:
+		var s: int = shapes.find(shape_of(f, i))
+		if s >= 0:
+			seat[s] = i
+			left.erase(s)
+	for i in here:
+		if not shapes.has(shape_of(f, i)) and not left.is_empty(): seat[left.pop_front()] = i
+	for s in shapes.size():
+		var c := Vector2(b.get_center().x + (s - 1) * 2.3 * S, b.end.y + 1.35 * S)
+		draw_circle(c + Vector2(4, 5), 1.02 * S, Color(0, 0, 0, .35))
+		draw_circle(c, 1.02 * S, IRON_D)
+		draw_circle(c, .9 * S, Color("#57535c"))
+		_shape(shapes[s], c, .68 * S, CRUST)
+		if seat.has(s):
+			var sh := shape_of(f, seat[s])
+			var turn: float = (ForgeData.TRY - w.try) * 3.0 if w.try >= 0 else 0.0
+			var right: bool = sh == shapes[s]
+			_shape(sh, c, .62 * S, Color("#e2b25a") if right else Color("#b0603c"), turn if right else .5)
+
+
+## Bellows: a leather wedge lying by the channel, its nozzle to the metal; it breathes while it blows.
+func _draw_bellows(f: Dictionary, i: int) -> void:
+	var S := ForgeData.T
+	var c := at(f.bellows[i].at)
+	var b: Dictionary = w.bellows[i]
+	var br: float = .5 + .5 * sin(Run.time * 7) if b.t > 0 else .15
+	var half := S * (.62 + .22 * br)
+	var top := c + Vector2(0, -.75 * S)
+	draw_colored_polygon(PackedVector2Array([top + Vector2(6, 8), c + Vector2(half + 6, .85 * S + 8), c + Vector2(-half + 6, .85 * S + 8)]), Color(0, 0, 0, .35))
+	draw_line(top, top + Vector2(0, -.45 * S), IRON, 11)
+	draw_colored_polygon(PackedVector2Array([top + Vector2(-8, 0), top + Vector2(8, 0), c + Vector2(half, .8 * S), c + Vector2(-half, .8 * S)]), Color("#6b4129"))
+	for q in 4:
+		var u := (q + 1) / 5.0
+		draw_line(top.lerp(c + Vector2(-half, .8 * S), u), top.lerp(c + Vector2(half, .8 * S), u), Color("#40261a"), 3)
+	draw_line(c + Vector2(-half - 4, .8 * S), c + Vector2(half + 4, .8 * S), Color("#8a5a38"), 9)
+	draw_line(c + Vector2(0, .8 * S), c + Vector2(0, (1.05 + .2 * br) * S), Color("#8a5a38"), 7)
+	if b.t > 0:
+		for q in 4:
+			var u := fmod(Run.time * 2.2 + q * .25, 1.0)
+			var o := Vector2((q - 1.5) * 7 * (1 + u), -S * (.5 + 1.1 * u))
+			draw_line(top + o, top + o + Vector2(0, -12), Color(1, 1, 1, .5 * (1 - u)), 2, true)
+		draw_arc(c + Vector2(0, .1 * S), 1.15 * S, -PI / 2, -PI / 2 + TAU * b.t / ForgeData.BLOW, 40, Color("#e8fff4", .5), 3, true)
 
 
 func _furnace(f: Dictionary) -> void:
@@ -855,6 +1084,10 @@ void fragment() {
 				out.append([Forge.at(f.feeds[i].at), Forge.at(f.feeds[i].at), 6.0 * S, .7])
 				var rc := Forge.box(f.feeds[i].room).get_center()
 				out.append([rc, rc, 5.0 * S, .5])
+		# a secret's glint shows in the dark, too
+		if Forge.w.whisper > ForgeData.WHISPER - 1.0:
+			for i in f.get("breaks", []).size():
+				if not Forge.mended(Forge.num(Run.zone), i): out.append([Forge.at(f.breaks[i].at), Forge.at(f.breaks[i].at), 3.0 * S, -.45 * sin(PI * (ForgeData.WHISPER - Forge.w.whisper))])
 		for m in Forge.w.moulds + Forge.w.plugs:
 			var k: float = clampf(m.c / m.need, 0, 1)
 			if m.e != null and k > .05: out.append([m.e.position, m.e.position, 6.0 * S, k * .85])
@@ -889,6 +1122,7 @@ class Words extends Node2D:
 		var f := Forge.F(n)
 		var key := {"key": Controls.prompt("interact")}
 		if Run.talk_to.begins_with("sluice:"): _say(tr(ForgeData.SLUICE).format(key), Forge.at(f.gates[int(Run.talk_to.substr(7))].at) + Vector2(0, -56), Color("#ffd76a"))
+		elif Run.talk_to.begins_with("bellows:"): _say(tr(ForgeData.BELLOWS).format(key), Forge.at(f.bellows[int(Run.talk_to.substr(8))].at) + Vector2(0, 86), Color("#ffd76a"))
 		elif Run.talk_to == "lever": _say(tr(ForgeData.LEVER).format(key), Forge.at(f.furnace.lever) + Vector2(0, -44), Color("#ffd76a"))
 		for k in ["down", "up"]:
 			if f.has(k) and (k == "up" or Forge.lift_free(n)) and Run.P.position.distance_to(Forge.at(f[k].at)) < 3.5 * ForgeData.T:

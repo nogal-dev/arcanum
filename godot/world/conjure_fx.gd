@@ -134,6 +134,15 @@ static func _gather_mote(el: String, at: Vector2) -> Dictionary:
 	return {"el": el, "p": p, "v": Vector2.ZERO, "t": 0.0, "life": 1.4, "s": randf(), "to": at + Vector2.from_angle(a + randf_range(-.4, .4)) * R}
 
 
+## A secret that waits for an element shows a small sign to whoever comes close: a few motes of it, from a to b (the
+## same sign for every secret, so it can be learnt; no words, and it never glows when the book is raised).
+static func whisper(el: String, a: Vector2, b: Vector2) -> void:
+	if Run.cfx.is_empty(): reset()
+	for i in 3:
+		var p := a.lerp(b, i * .12)
+		Run.cfx.motes.append({"el": el, "p": p, "v": Vector2.ZERO, "t": -.12 * i, "life": 1.5, "s": randf(), "to": b})
+
+
 ## Where the stream arrives: a burst of the element, a ring, a little shake and a short pause.
 static func _landing(S: Dictionary) -> void:
 	var col := C(S.el)

@@ -3,7 +3,7 @@ extends RefCounted
 ## sluices, the lever, the plug, the river, the hammers, the lift, creatures' fire, the waystone.
 ## Run one part alone: node tools/godot/test.mjs forge <part>
 
-const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "secret", "patches", "look"]
+const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "secret", "patches", "reach", "warm", "lock", "look"]
 var t
 var main
 
@@ -47,9 +47,9 @@ func _fire(at: Vector2, form := "ball") -> void:
 
 ## Packs, arrivals and pieces stand on open floor, and everything can be reached on foot.
 func _layout() -> void:
-	for n in [1, 2]:
+	for n in [1, 2, 3, 4]:
 		var f: Dictionary = Forge.F(n)
-		await t.from_save("late", f.zone, _sq(28, 39) if n == 1 else _sq(8, 25), {"forge": {"cast": ["2:0"]} if n == 2 else {}})
+		await t.from_save("late", f.zone, [_sq(28, 39), _sq(8, 25), _sq(8, 44), _sq(30, 50.5)][n - 1], {"forge": {"cast": ["2:0"], "locks": [4]}})
 		await t.step(2)
 		var z: Zone = Run.zone
 		var bad: Array = Run.E.filter(func(e): return e.trouble == "" and z.bad_step(e.position, e.r))
@@ -66,7 +66,9 @@ func _layout() -> void:
 				if z.bad_step((Vector2(q) + Vector2(.5, .5)) * 24, 12): continue
 				seen[q] = true
 				open.append(q)
-		var spots := {"down": f.down.at, "sluice": f.gates[0].at, "lever": [f.furnace.lever[0], f.furnace.lever[1] + 1]}
+		var spots := {"down": f.down.at, "lever": [f.furnace.lever[0], f.furnace.lever[1] + 1]}
+		for i in f.get("gates", []).size(): spots["sluice %d" % i] = f.gates[i].at
+		for i in f.get("bellows", []).size(): spots["bellows %d" % i] = [f.bellows[i].at[0], f.bellows[i].at[1] + 1.6]
 		for k in spots: t.check(seen.has(Vector2i(Forge.at(spots[k]) / 24)), "floor %d: you can walk to the %s" % [n, k])
 
 
@@ -215,6 +217,7 @@ func _lift() -> void:
 	await t.step(3)
 	Run.P.position = _sq(64, 23)
 	t.check(await _until(func(): return Run.zone.id == "forge3", 200), "the foundry's lift goes on down")
+	t.check(not Run.zone.bad_step(Run.P.position, Run.P.r), "onto open floor")
 
 
 func _waystone() -> void:
@@ -261,7 +264,9 @@ func _secret() -> void:
 		await t.step(24)
 	t.check(Forge.w.feeds[0].c > 1 and not Forge.fed(2, 0), "fire only warms it (heat %.1f)" % Forge.w.feeds[0].c)
 	Run.P.position = _sq(23, 12)
+	var xp: float = Save.d.xp.steel
 	await _conjure("steel")
+	t.check(Save.d.xp.steel >= xp + 40, "mending it teaches steel: +%d" % (Save.d.xp.steel - xp))
 	t.check(Forge.mended(2, 0), "steel conjured at the gap makes the channel whole")
 	await t.shot("v0771-mended.png")
 	Forge.w.next = .1
@@ -294,12 +299,115 @@ func _patches() -> void:
 		Forge.w.next = .1
 		t.check(await _until(func(): return Forge.spills().size() > 0, 900) and Forge.w.patch.is_empty(), "but it doesn't outlast the first pour")
 	await _go("forge2", _sq(23, 12))
-	await _conjure("water")
-	t.check(Forge.w.patch.is_empty() and not Forge.mended(2, 0), "water answers nothing")
+	Forge.w.next = 999.0
+	await _conjure("lightning")
+	t.check(Forge.w.patch.is_empty() and not Forge.mended(2, 0) and Forge._d().tries["2:0"] == ["lightning"], "lightning only shows something, and counts as a try")
+	await _until(func(): return Forge.w.whisper > 2.2 and Forge.w.whisper < 2.5, 300)
+	await t.shot("v078-whisper.png")
+	var xp: float = Save.d.xp.steel
+	await _conjure("steel")
+	var got: float = Save.d.xp.steel - xp
+	t.check(got >= 24 and got < 40, "steel at the second try teaches less: +%d" % got)
+
+
+## Floor 3: the metal goes cold unless the bellows blow; run beside it, or keep its head hot with fire.
+func _reach() -> void:
+	await _go("forge3", _sq(18, 33.2))
+	Forge.w.next = .1
+	t.check(await _until(func(): return not Forge.w.pour.is_empty() and Forge.w.pour.life <= 0, 900), "left alone, the metal goes cold on the way")
+	t.check(Forge.w.pour.runs[0].d < 40, "well short of the mould (%.0f squares)" % Forge.w.pour.runs[0].d)
+	await _until(func(): return Forge.w.pour.is_empty(), 600)
+	# run it for real: from the first bellows, along the corridor, under the hammers
+	Forge.w.next = 2.0
+	await t.step(2)
+	t.check(Run.talk_to == "bellows:0", "by the bellows (%s)" % Run.talk_to)
+	await t.shot("v078-bellows.png")
+	for i in 3:
+		var goal := Forge.at(ForgeData.FLOORS[3].bellows[i].at) + Vector2(0, 1.6 * 48)
+		main.world.test_input = {"move": Vector2.RIGHT, "run": true, "slots": [false, false, false, false], "aim": goal}
+		await _until(func(): return Run.P.position.x >= goal.x - 10, 700)
+		main.world.test_input = {}
+		Run.P.hp = Run.P.max
+		await _until(func(): return Forge.w.pour.is_empty() or Forge.w.pour.runs[0].d > ForgeData.FLOORS[3].bellows[i].d - 20, 900)
+		await t.step(2)
+		await t.tap("interact")
+		if i == 1:
+			await t.step(80)
+			await t.shot("v078-run.png")
+	t.check(await _until(func(): return Forge.lift_free(3), 900), "with the three bellows it gets there and casts the counterweight")
+	await t.shot("v078-floor3.png")
+
+
+func _warm() -> void:
+	await _go("forge3", _sq(20, 27))
+	Forge.w.next = .1
+	await _until(func(): return not Forge.w.pour.is_empty() and Forge.w.pour.runs[0].d > 22, 600)
+	var life: float = Forge.w.pour.life
+	_fire(Forge.w.front.e.position)
+	t.check(await _until(func(): return Forge.w.pour.life > life, 60), "fire on the metal's head keeps it hot")
+	Forge.hit(Forge.w.bellows[1].e, "wind", "ball")
+	t.check(Forge.w.bellows[1].t > 1, "wind works the bellows from afar (%.1f s)" % Forge.w.bellows[1].t)
+	# fire alone, straight on the great mould
+	await _go("forge3", _sq(67, 33))
+	Forge.w.next = 999.0
+	var m: Dictionary = Forge.w.moulds[0]
+	Save.d.slots[0] = {"el": "fire", "form": "beam", "inf": null, "carry": []}
+	Rules.invalidate()
+	main.world.test_input = {"move": Vector2.ZERO, "slots": [true, false, false, false], "aim": m.e.position}
+	var frames := 0
+	while m.set < 0 and frames < 700:
+		Run.P.mana = Run.P.max_mana
+		await t.step(1)
+		frames += 1
+	main.world.test_input = {}
+	t.check(m.set >= 0, "and a beam held on the great mould melts it in %.1f s, with no pour" % (frames / 60.0))
+
+
+## Floor 4: three pieces of five.
+func _cast(i: int) -> void:
+	var m: Dictionary = Forge.w.moulds[i]
+	Run.P.position = m.e.position + Vector2(150, -20)
+	Forge.w.next = 999.0
+	for q in 6:
+		if m.set >= 0: break
+		_fire(m.e.position)
+		await t.step(24)
+	await _until(func(): return m.set < 0, 300)
+
+
+func _lock() -> void:
+	await _go("forge4", _sq(30, 19.5))
+	await t.step(20)
+	await t.shot("v078-door.png")
+	t.check(Run.zone.blocks_magic(_sq(30, 14.7), 5), "the door is shut")
+	# the pour, by two sluices
+	Forge._d().gates = {"4:0": 1, "4:1": 1}
+	Run.P.position = _sq(20, 44)
+	Forge.w.next = .1
+	t.check(await _until(func(): return Forge.pieces_in(4) == [2], 1500), "two sluices send the pour to the five-pointed star's mould, and its piece to the door")
+	await t.shot("v078-mould.png")
+	await _until(func(): return Forge.w.pour.is_empty(), 600)
+	await _cast(0)
+	t.check(Forge.pieces_in(4) == [2, 0], "fire alone casts another")
+	await _cast(1)
+	Run.P.position = _sq(30, 19.5)
+	await t.step(20)
+	await t.shot("v078-wrong.png")
+	t.check(await _until(func(): return Forge.pieces_in(4).is_empty(), 200) and Run.zone.blocks_magic(_sq(30, 14.7), 5), "with a wrong one among the three, all drop back")
+	for i in [2, 1, 4]: await _cast(i)
+	Run.P.position = _sq(30, 19.5)
+	t.check(await _until(func(): return Forge._d().locks.has(4), 300), "the right three open it")
+	await t.step(110)
+	await t.shot("v078-open.png")
+	t.check(not Run.zone.blocks_magic(_sq(30, 14.7), 5), "for good")
+	Run.P.position = _sq(30, 11)
+	await t.step(3)
+	Run.P.position = _sq(30, 7.5)
+	t.check(await _until(func(): return Run.zone.id == "forgeboss", 200), "and the lift behind it goes down to the Forgemother")
 
 
 func _look() -> void:
-	for s in [["forge1", _sq(28, 38), "v077-entry.png"], ["forge1", _sq(17, 12), "v077-furnace.png"], ["forge2", _sq(20, 12), "v077-foundry.png"], ["forge2", _sq(34, 16), "v077-river.png"]]:
+	for s in [["forge1", _sq(28, 38), "v077-entry.png"], ["forge1", _sq(17, 12), "v077-furnace.png"], ["forge2", _sq(20, 12), "v077-foundry.png"], ["forge2", _sq(34, 16), "v077-river.png"], ["forge3", _sq(30, 24), "v078-look3.png"], ["forge4", _sq(30, 35), "v078-look4.png"]]:
 		await t.from_save("late", s[0], s[1])
 		Run.banner.t = 0.0
 		Forge.w.next = .1
