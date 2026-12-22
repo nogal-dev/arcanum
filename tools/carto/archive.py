@@ -1,6 +1,6 @@
-"""The Drowned Archive's three floors (v0.91, v0.93), in stand-in art until the Cartographer's pieces come: built from
+"""The Drowned Archive's floors (v0.91, v0.93) and its master's hall (v0.94), in stand-in art until the Cartographer's pieces come: built from
 boxes of floor at three levels (0 the drowned bottom, 1 a step, 2 dry even at high tide; the third floor has a fourth, 3,
-the quay over the canal), stairs and bookcases. Writes godot/zones/archive1.json to archive3.json (solids, heights) and their pictures, godot/assets/archive/*.webp.
+the quay over the canal), stairs and bookcases. Writes godot/zones/archive1.json to archive3.json and archiveboss.json (solids, heights) and their pictures, godot/assets/archive/*.webp.
 Positions are in squares and match godot/data/archive_data.gd; docs/drowned-archive.md has the plan.
 
     python tools/carto/archive.py
@@ -58,12 +58,25 @@ CANAL = {
     'wells': [],
 }
 
+# the reading room: a ring of low bookcases over a pool, each a dash from the next, between two landings (master_data.gd)
+HALL = {
+    'w': 44, 'h': 38, 'name': 'archiveboss', 'seed': 94,
+    'floors': [(2, 15, 8, 23, 2), (36, 15, 42, 23, 2), (8, 5, 36, 33, 0)],
+    'shelves': [(10, 16, 14, 21), (12, 10, 18, 14), (20, 8, 25, 12), (27, 10, 33, 14), (30, 16, 34, 21), (27, 23, 33, 27), (19, 25, 25, 29), (11, 23, 17, 27)],
+    'stairs': [(7, 21, -1, 0), (7, 22, -1, 0), (36, 21, 1, 0), (36, 22, 1, 0), (13, 18, -1, 0), (13, 19, -1, 0), (16, 13, 0, -1), (17, 13, 0, -1),
+               (20, 11, 0, -1), (21, 11, 0, -1), (27, 13, 0, -1), (28, 13, 0, -1), (30, 18, 1, 0), (30, 19, 1, 0), (28, 23, 0, 1), (29, 23, 0, 1),
+               (23, 25, 0, 1), (24, 25, 0, 1), (15, 23, 0, 1), (16, 23, 0, 1)],
+    'cases': [(9, 5, 17, 6.4), (27, 5, 35, 6.4), (9, 31.6, 16, 33), (28, 31.6, 35, 33)],
+    'rails': [],
+    'wells': [],
+}
+
 
 def build(m):
     W, H = m['w'], m['h']
     WALL = m.get('wall', 3)
     lv = np.full((H, W), WALL)
-    for x0, y0, x1, y1, l in m['floors']: lv[y0:y1, x0:x1] = l
+    for x0, y0, x1, y1, l in m['floors'] + [(*s, 2) for s in m.get('shelves', [])]: lv[y0:y1, x0:x1] = l
     ramps = []
     for x, y, dx, dy, *l in m['stairs']:
         lv[y, x] = l[0] if l else 1; ramps.append([x, y, dx, dy])
@@ -148,6 +161,35 @@ def picture(m, lv):
             img[s] = np.array([74, 72, 66]) * (.75 + .75 * up)
             e = box(i, j + u, i + 1, j + u + .05) if dy else box(i + u, j, i + u + .05, j + 1)
             img[e] *= .6
+    # a low bookcase you can stand on: boards on top, and books all along the side you see
+    steps = {(q[0], q[1]) for q in m['stairs']}
+    for x0, y0, x1, y1 in m.get('shelves', []):
+        for yy in range(y0, y1):
+            for xx in range(x0, x1):
+                if (xx, yy) in steps: continue
+                s = box(xx + (.1 if xx == x0 else 0), yy + (.1 if yy == y0 else 0), xx + (.9 if xx == x1 - 1 else 1), yy + (.86 if yy == y1 - 1 else 1))
+                img[s] = np.array([112, 82, 54]) * (1 + .22 * g[s][..., None])
+        across, u = y1 - y0 < x1 - x0, 0.
+        while u < (y1 - y0 if across else x1 - x0):
+            t, k = rng.uniform(.5, .8), rng.uniform(.86, 1.1)
+            b = (x0, y0 + u, x1, min(y0 + u + t, y1)) if across else (x0 + u, y0, min(x0 + u + t, x1), y1)
+            e = (b[0], b[1], b[2], b[1] + .05) if across else (b[0], b[1], b[0] + .05, b[3])
+            keep = {q: img[box(q[0], q[1], q[0] + 1, q[1] + 1)].copy() for q in steps if x0 <= q[0] < x1 and y0 <= q[1] < y1}
+            img[box(*b)] *= k; img[box(*e)] *= .62
+            for q, was in keep.items(): img[box(q[0], q[1], q[0] + 1, q[1] + 1)] = was
+            u += t
+        for xx in range(x0, x1):
+            if (xx, y1 - 1) in steps: continue
+            img[box(xx, y1, xx + 1, y1 + .84)] = [30, 21, 16]
+            img[box(xx, y1 - .16, xx + 1, y1)] = [134, 98, 64]
+            img[box(xx, y1 + .78, xx + 1, y1 + .84)] = [66, 46, 31]
+            u = xx + .04
+            while u < xx + .9:
+                t = min(rng.uniform(.1, .26), xx + .97 - u)
+                if rng.random() > .1:
+                    c = np.array([[122, 52, 44], [58, 84, 96], [128, 104, 58], [66, 92, 62], [92, 66, 100], [142, 128, 102]][rng.integers(6)]) * rng.uniform(.6, .9)
+                    img[box(u, y1 + rng.uniform(.1, .24), u + t, y1 + .78)] = c
+                u += t + .025
     # bookcases from above: a dark top, and the backs of the books along both long sides
     for x0, y0, x1, y1 in m['cases']:
         s = box(x0 + .12, y1, x1 + .3, y1 + .4); img[s] *= .55
@@ -182,3 +224,4 @@ def picture(m, lv):
 build(UPPER)
 build(LOWER)
 build(CANAL)
+build(HALL)

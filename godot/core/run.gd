@@ -50,9 +50,8 @@ var EO: Array = []
 var boss_down := {}
 ## Seconds left on the death screen.
 var dead_t := 0.0
-## Dungeon hazards: the next rockfall or eruption, the Archive's tide (14 s cycle, high for the last 4), the Spire's gusts.
+## Dungeon hazards: the next rockfall or eruption, the Spire's gusts.
 var haz_t := 0.0
-var tide := {"phase": 0.0, "high": false}
 var gust := {"t": 3.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
 ## The villager you are close enough to talk to ("" for none).
 ## Brannoc came down to the tower's hall to read your rune (v0.69), for this talk.

@@ -191,14 +191,14 @@ func _dungeon(d: Dictionary) -> void:
 		if key == "forge" and n < 4: continue
 		# so is Stoneheart Deep's first since v0.87 (tests/deep.gd); under the slab, the old ones for now
 		if key == "deep" and n == 1: continue
-		# and the Drowned Archive's three since v0.91 and v0.93 (tests/archive.gd)
+		# and the Drowned Archive's three since v0.91 and v0.93 (tests/archive.gd); its master is in tests/master.gd
 		if key == "archive" and n < 4: continue
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
-		world.enter_zone(id, Vector2(700, 860) if key != "forge" else Forge.at(ForgeData.FLOORS[5].up.at) + Vector2(0, -120))
+		world.enter_zone(id, Archive.at(ArchiveData.FLOORS[4].wake) if key == "archive" else Vector2(700, 860) if key != "forge" else Forge.at(ForgeData.FLOORS[5].up.at) + Vector2(0, -120))
 		await t.step(2)
 		var z: Dictionary = world.zone.def
 		t.check(z.get("dark", false) and Run.E.size() > 0, "%s: dark, %d creatures" % [Zone.shown_name(z), Run.E.size()])
-		if n == (3 if key == "spire" else 4 if key == "archive" else 2 if key == "deep" else 1): await _hazard(d.hazard)
+		if n == (3 if key == "spire" else 2 if key == "deep" else 1) and key != "archive": await _hazard(d.hazard)
 		if n == 2 and key == "deep":
 			P.hp = P.max
 			await t.shot("v052-dungeon.png")
@@ -235,17 +235,6 @@ func _hazard(h: String) -> void:
 			Run.haz_t = 0
 			await t.step(2)
 			t.check(Run.TE.any(func(x): return x.get("hazard", false) and x.el == ("earth" if h == "rockfall" else "fire")), "%s: the floor warns where it will strike" % h)
-		"tide":
-			Run.tide.phase = 9.95
-			await t.step(6)
-			t.check(Run.tide.high and P.st.water > 0, "the tide rises and soaks you off the platforms")
-			t.check(P.tide_slows(), "and slows you")
-			await t.shot("v052-tide.png")
-			var q: Array = world.zone.def.platforms[2]
-			t.teleport(Vector2(q[0] + q[2] / 2, q[1] + q[3] / 2))
-			await t.step(2)
-			t.check(not P.tide_slows(), "on a platform you stand dry")
-			Run.tide.phase = 0
 		"gust":
 			Run.gust = {"t": 0.0, "warn": 0.0, "dx": 0.0, "dy": 0.0}
 			await t.step(2)

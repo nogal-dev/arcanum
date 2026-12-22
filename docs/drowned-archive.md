@@ -56,7 +56,7 @@ En reserva: una noria movida por el agua. Se cambió por las esclusas porque se 
 
 1. La primera mitad: el agua, el escritorio, los depósitos, la nave y el atajo. **Hecho en la v0.91**, con arte provisional.
 2. La segunda mitad: las esclusas, los estantes que flotan con su botón, y los baños con el espejo. **Hecho en la v0.93**, con arte provisional.
-3. El Archivista y su sala.
+3. El Archivista y su sala. **Hecho en la v0.94**, con arte provisional.
 4. Pedir las piezas al Cartógrafo.
 
 Decidido al construir, abierto a cambios cuando se juegue:
@@ -69,4 +69,10 @@ Decidido al construir, abierto a cambios cuando se juegue:
 - El canal: la marea solo llega al primer tramo y sube la barca hasta el segundo; el último lo llena un manantial, un nivel por encima de cualquier marea. Una compuerta entre aguas desiguales no abre: el torno deja pasar el agua hasta que se igualan.
 - Si dejas abiertas las esclusas de atrás, el agua del manantial se va al mar y la última nunca se iguala.
 - Los estantes, sueltos y a flote, se vuelcan si los pisas (las balsas del escritorio van atadas). Por eso hay que bajar el agua. Solo encajan de una forma: el largo de atrás no pasa por el lado este.
+- El Archivista: bajo el agua solo le llega el rayo, y a la mitad. Asoma para mandar cada ola, y ahí se le puede dar. Las olas pasan por encima de todo; se esquivan apartándose o con un impulso.
+- Varado recibe un 60 % más. Suelta la rueda si le quitas de golpe una parte de la vida, cada vez mayor, así que acaba abriendo; esa rueda queda atascada 11 segundos.
+- Con las dos compuertas cerradas en marea alta el agua se queda, y él debajo. Absorberla lo deja varado con cualquier marea: es la vía directa del agua.
+- Con el agua helada, rompe el hielo desde abajo y tarda en volver a esconderse.
+- No sube a las estanterías: desde arriba se le ataca con ventaja, pero su magia llega.
+- Por debajo del 35 % de la vida rompe las compuertas, y la marea va casi el doble de rápida.
 - El espejo no sale en la rueda de conjurar hasta que pruebas algo en él, como el canal roto de la Forja. También vale un hechizo de vapor lanzado al cristal.

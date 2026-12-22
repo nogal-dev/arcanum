@@ -3,7 +3,7 @@ extends Node2D
 ## The Drowned Archive (v0.91): its rooms fill and empty with the tide, and a sluice shut in time keeps the water as it
 ## was. Places, numbers and words are in ArchiveData. The static part is the floor's working: the tide, each room's
 ## level, the rafts, the bell and the ways back; this node draws what stands on the floor, and Water the water.
-## The third floor's own things (v0.93) are apart: ArchiveLocks (the canal), ArchiveShelves and ArchiveBaths.
+## The third floor's own things (v0.93) are apart: ArchiveLocks (the canal), ArchiveShelves and ArchiveBaths; and so is its master's fight (v0.94), ArchiveMaster.
 ## Heights asks lv() for the level of a point: in deep water that is the surface, so what swims comes up with it.
 ## The drawings are stand-ins, until the Cartographer's come.
 
@@ -32,13 +32,13 @@ static func _d() -> Dictionary:
 # ---------------------------------------------------------------- building the floor
 
 static func build(zone: Zone) -> void:
-	w = {"n": num(zone), "zone": zone, "rooms": {}, "rafts": [], "bars": {}, "said": {}, "safe": Vector2.ZERO, "sink": 0.0, "moving": 0.0, "bell": 9.0}
+	w = {"n": num(zone), "zone": zone, "rooms": {}, "rafts": [], "bars": {}, "said": {}, "safe": Vector2.ZERO, "sink": 0.0, "moving": 0.0, "bell": 9.0, "rush": 1.0}
 	var f := F()
 	for id in f.rooms:
 		var q: Dictionary = f.rooms[id]
 		var kept: Dictionary = _d().rooms.get(id, {})
 		var open: bool = kept.get("open", false) if q.has("wheels") else true
-		w.rooms[id] = {"id": id, "box": box(q.box), "wheels": q.get("wheels", []), "open": open and not q.has("still"), "still": q.has("still"), "fixed": q.has("fixed"), "top": q.get("top", ArchiveData.HIGH),
+		w.rooms[id] = {"id": id, "box": box(q.box), "wheels": q.get("wheels", []), "open": open and not q.has("still"), "still": q.has("still"), "fixed": q.has("fixed"), "top": q.get("top", ArchiveData.HIGH), "held": q.get("held", ArchiveData.HELD_OFF),
 			"level": tide() if open and not q.has("still") else float(kept.get("level", q.get("start", 0.0))), "flow": Vector2(q.flow[0], q.flow[1]), "run": 0.0, "to": -1.0, "off": 0.0, "ice": 0.0, "turn": 0.0}
 	for q in f.rafts:
 		var u := 1.0 if w.rooms[q.room].open else 0.0
@@ -87,11 +87,14 @@ static func build(zone: Zone) -> void:
 		ArchiveLocks.build(zone)
 		ArchiveShelves.build(zone)
 		ArchiveBaths.build(zone)
+	if w.n == 4: ArchiveMaster.build(zone)
 
 
 ## What your magic can move or mark, once the zone's creatures are in.
 static func lay(world: GameWorld, zone: Zone) -> void:
-	if not on(zone) or w.n != 3: return
+	if not on(zone): return
+	if w.n == 4: ArchiveMaster.lay()
+	if w.n != 3: return
 	ArchiveLocks.lay(world)
 	ArchiveShelves.lay(world)
 	ArchiveBaths.lay(world)
@@ -188,7 +191,7 @@ static func pace(zone: Zone, e: Enemy) -> float:
 static func update(world: GameWorld, dt: float) -> void:
 	if not on(world.zone) or w.get("zone") != world.zone: return
 	var P := world.player
-	phase = fmod(phase + dt, cycle())
+	phase = fmod(phase + dt * w.rush, cycle())
 	w.bell += dt
 	var moving := false
 	for id in w.rooms: moving = _run(w.rooms[id], dt) or moving
@@ -196,6 +199,7 @@ static func update(world: GameWorld, dt: float) -> void:
 		moving = ArchiveLocks.update(P, dt) or moving
 		ArchiveShelves.update(P, dt)
 		ArchiveBaths.update(P, dt)
+	if w.n == 4: ArchiveMaster.update(world, dt)
 	w.moving = move_toward(w.moving, 1.0 if moving else 0.0, dt)
 	for q in w.rafts: _raft(q, P, dt)
 	_wet(world.zone, P, dt)
@@ -226,11 +230,11 @@ static func _run(r: Dictionary, dt: float) -> bool:
 		r.level = move_toward(r.level, r.to, ArchiveData.FILL * dt)
 		if r.level == r.to:
 			r.to = -1.0
-			r.off = ArchiveData.HELD_OFF if r.open else 0.0
+			r.off = r.held if r.open else 0.0
 			_keep(r)
 	elif r.still: pass
 	elif r.off > 0: r.off -= dt
-	elif r.open: r.level = move_toward(r.level, tide(), ArchiveData.RUN * dt)
+	elif r.open: r.level = move_toward(r.level, tide(), ArchiveData.RUN * w.rush * dt)
 	r.run = (r.level - was) / dt
 	# (creatures look for their way again when what they can cross has changed)
 	for k in [ArchiveData.WADE, .5, ArchiveData.DEEP, 1.5]:
@@ -249,11 +253,20 @@ static func _raft(q: Dictionary, P: Player, dt: float) -> void:
 	var r: Dictionary = q.room
 	# (aground, or caught in the ice, they stay where they are)
 	if r.level < .3 or r.ice > 0: return
+	if q.has("ang"):
+		# (the reading room's go round and round)
+		if ArchiveMaster.up(): return
+		q.ang += MasterData.DRIFT.turn * dt
+		_carry(q, ArchiveMaster.drift(q.ang), P)
+		return
 	var pulled: bool = r.open and r.off <= 0 and r.to < 0
 	q.u = move_toward(q.u, 1.0 if pulled else 0.0, ArchiveData.RAFT_SPEED / absf(q.off) * dt)
 	var to: Vector2 = q.home + Vector2(q.off * smoothstep(0, 1, q.u), 0) * ArchiveData.T
+	if to != q.p: _carry(q, to, P)
+
+
+static func _carry(q: Dictionary, to: Vector2, P: Player) -> void:
 	var by: Vector2 = to - q.p
-	if by == Vector2.ZERO: return
 	for e: Body in [P] + Run.E:
 		if Rect2(q.p - q.size / 2, q.size).has_point(e.position): e.position += by
 	q.p = to
@@ -266,7 +279,7 @@ static func _wet(zone: Zone, P: Player, dt: float) -> void:
 		P.st.water = maxf(P.st.water, .5)
 		Rules.gain("water", .3 * dt)
 	for e: Body in [P] + Run.E:
-		if e is Enemy and (e.trouble != "" or e.def.id in ArchiveData.SWIM): continue
+		if e is Enemy and (e.trouble != "" or e.def.id in ArchiveData.SWIM or ArchiveMaster.is_it(e)): continue
 		var r := room_at(e.position)
 		if r.is_empty() or absf(r.run) < .05 or not wades(zone, e.position): continue
 		var way: Vector2 = r.flow * signf(r.run) * ArchiveData.CURRENT * dt
@@ -303,6 +316,7 @@ static func near(zone: Zone, p: Vector2) -> String:
 		for q in w.rooms[id].wheels:
 			if p.distance_to(at(q)) < ArchiveData.NEAR: return "archive:wheel:" + id
 	var f := F()
+	if w.n == 4: return ArchiveMaster.near(p)
 	if p.distance_to(near_bell(p)) < ArchiveData.NEAR: return "archive:bell"
 	if w.n == 3:
 		for part in [ArchiveLocks.near(p), ArchiveShelves.near(p), ArchiveBaths.near(p)]: if part != "": return part
@@ -323,6 +337,7 @@ static func near_bell(p: Vector2) -> Vector2:
 static func use(what: String) -> void:
 	var a := what.split(":")
 	match a[1]:
+		"sluice": ArchiveMaster.use(int(a[2]))
 		"gate": ArchiveLocks.use(int(a[2]))
 		"reset": ArchiveShelves.reset()
 		"book": ArchiveBaths.pull(int(a[2]))
@@ -417,6 +432,7 @@ static func lights() -> Array:
 	for l in F().lamps:
 		var q := at(l)
 		if q.distance_to(P) < 1500: out.append([q, q, ArchiveData.LAMP[0] * (1 + .03 * sin(Run.time * 6 + q.x)), ArchiveData.LAMP[1]])
+	if w.n == 4: out.append_array(ArchiveMaster.lights())
 	# (water holds a little light of its own: its edges are never quite lost)
 	for id in w.rooms:
 		var r: Dictionary = w.rooms[id]
@@ -453,7 +469,9 @@ func _process(_dt: float) -> void:
 func _draw() -> void:
 	if get_parent() != Run.zone or w.get("zone") != get_parent(): return
 	var f := F()
-	for q in w.rafts: _draw_raft(q)
+	for q in w.rafts:
+		if q.has("ang"): _draw_fallen(q)
+		else: _draw_raft(q)
 	for l in f.lamps:
 		var p := at(l)
 		draw_circle(p + Vector2(3, 5), 10, Color(0, 0, 0, .4))
@@ -492,22 +510,56 @@ func _draw_raft(q: Dictionary) -> void:
 		draw_line(c + Vector2(x * s.x, -s.y / 2), c + Vector2(x * s.x, s.y / 2), Color("#8a764e"), 2)
 
 
+## A tall bookcase of the reading room on its back (v0.94): its shelves, empty but for a few books that stuck.
+func _draw_fallen(q: Dictionary) -> void:
+	var r: Dictionary = q.room
+	var wet: bool = r.level > .3 and r.ice <= 0
+	var c: Vector2 = q.p + (Vector2(0, 2.0 * sin(Run.time * 1.5 + q.home.x)) if wet else Vector2.ZERO)
+	var s: Vector2 = q.size
+	var b := Rect2(c - s / 2, s)
+	draw_rect(Rect2(b.position + Vector2(6, 10), s), Color(0, 0, 0, .35))
+	draw_rect(b, WOOD_D)
+	draw_rect(b.grow(-3), WOOD)
+	draw_rect(b.grow(-11), WOOD_D.darkened(.25))
+	var tall := (s.y - 22) / 3
+	for i in 3:
+		var y := b.position.y + 11 + i * tall
+		var x := b.position.x + 14
+		var n := 0
+		while x < b.end.x - 28:
+			var h := Effects.hh(n * 2.7 + i * 5 + q.home.x)
+			if h > .52:
+				var g := Rect2(x, y + tall * .24 + 3 * h, 6 + 7 * h, tall * .74 - 3 * h)
+				draw_rect(g, [Color("#7a4038"), Color("#3f5f70"), Color("#80683c"), Color("#4a6646"), Color("#5e4668")][int(Effects.hh(n * 7 + i) * 4.99)])
+				draw_line(g.position + Vector2(0, 5), g.position + Vector2(g.size.x, 5), Color(1, .95, .8, .3), 1.5)
+			x += 14
+			n += 1
+		if i > 0:
+			draw_rect(Rect2(b.position.x + 5, y - 5, s.x - 10, 9), WOOD_D)
+			draw_rect(Rect2(b.position.x + 5, y - 5, s.x - 10, 6), WOOD.lightened(.1))
+	draw_rect(Rect2(b.position.x + s.x / 2 - 4, b.position.y + 5, 8, s.y - 10), WOOD.lightened(.06))
+	if wet: draw_rect(b.grow(3), Color(.75, .93, 1, .35), false, 2)
+
+
 ## The sluice's wheel, with its gauge: three marks, and how high its own room stands.
-func _draw_wheel(p: Vector2, r: Dictionary) -> void:
-	draw_circle(p + Vector2(4, 7), 27, Color(0, 0, 0, .4))
-	draw_circle(p, 25, IRON_D)
-	draw_arc(p, 21, 0, TAU, 32, IRON, 6, true)
+func _draw_wheel(p: Vector2, r: Dictionary) -> void: _draw_wheel_on(self, p, r)
+
+
+static func _draw_wheel_on(ci: CanvasItem, p: Vector2, r: Dictionary) -> void:
+	ci.draw_circle(p + Vector2(4, 7), 27, Color(0, 0, 0, .4))
+	ci.draw_circle(p, 25, IRON_D)
+	ci.draw_arc(p, 21, 0, TAU, 32, IRON, 6, true)
 	for k in 4:
 		var a: float = k * PI / 2 + smoothstep(0, 1, r.turn) * PI
-		draw_line(p, p + Vector2.from_angle(a) * 28, IRON, 5, true)
-		draw_circle(p + Vector2.from_angle(a) * 28, 5, BRASS)
-	draw_circle(p, 7, BRASS if r.open else IRON_D.lightened(.15))
+		ci.draw_line(p, p + Vector2.from_angle(a) * 28, IRON, 5, true)
+		ci.draw_circle(p + Vector2.from_angle(a) * 28, 5, BRASS)
+	ci.draw_circle(p, 7, BRASS if r.open else IRON_D.lightened(.15))
 	var g := Rect2(p + Vector2(38, -30), Vector2(18, 60))
-	draw_rect(g.grow(4), IRON_D)
-	draw_rect(g, Color("#10191d"))
+	ci.draw_rect(g.grow(4), IRON_D)
+	ci.draw_rect(g, Color("#10191d"))
 	var h: float = g.size.y * clampf(r.level / ArchiveData.HIGH, 0, 1)
-	draw_rect(Rect2(g.position + Vector2(0, g.size.y - h), Vector2(g.size.x, h)), Color("#bfe4f4") if r.ice > 0 else Color("#4fb0d8"))
-	for k in 3: draw_line(g.position + Vector2(-4, g.size.y * k / 2.0), g.position + Vector2(9, g.size.y * k / 2.0), BRASS, 3)
+	ci.draw_rect(Rect2(g.position + Vector2(0, g.size.y - h), Vector2(g.size.x, h)), Color("#bfe4f4") if r.ice > 0 else Color("#4fb0d8"))
+	for k in 3: ci.draw_line(g.position + Vector2(-4, g.size.y * k / 2.0), g.position + Vector2(9, g.size.y * k / 2.0), BRASS, 3)
 
 
 func _draw_bell(p: Vector2) -> void:
@@ -561,6 +613,9 @@ class Words extends Node2D:
 				for q in r.wheels:
 					if Run.P.position.distance_to(Archive.at(q)) < ArchiveData.NEAR: _say(tr(ArchiveData.WHEEL_OPEN if r.open else ArchiveData.WHEEL_SHUT).format(key), Archive.at(q) + Vector2(0, -46))
 			"bell": _say(tr(ArchiveData.BELL_SAY).format(key), Archive.near_bell(Run.P.position) + Vector2(0, -40))
+			"sluice":
+				var s: Dictionary = Archive.w.sluices[int(a[2])]
+				_say(tr(MasterData.JAM_WORD) if s.jam > 0 else tr(ArchiveData.WHEEL_OPEN if s.open else ArchiveData.WHEEL_SHUT).format(key), ArchiveMaster.at(MasterData.SLUICES[int(a[2])].wheel) + Vector2(0, -46))
 			"gate": _say(tr(ArchiveLocks.word(int(a[2]))).format(key), ArchiveLocks.windlass(int(a[2])) + Vector2(0, -46))
 			"reset": _say(tr(ArchiveData.RESET_SAY).format(key), Archive.at(ArchiveData.BUTTON) + Vector2(0, -44))
 			"book": _say(tr(ArchiveData.BOOK_BACK if ArchiveBaths.is_out(int(a[2])) else ArchiveData.BOOK_SAY).format(key), ArchiveBaths.book_at(int(a[2])) + Vector2(0, 78))

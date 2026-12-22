@@ -43,7 +43,7 @@ func _until(cond: Callable, frames: int, keep := true) -> bool:
 	return cond.call()
 
 
-func _hurt(e: Enemy, el := "wind") -> float:
+func _hurt(e: Enemy, el := "frost") -> float:
 	var was := e.hp
 	var mods: Dictionary = Rules.mods_for(el, "ball")
 	mods.crit = 0.0

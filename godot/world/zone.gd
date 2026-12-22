@@ -176,15 +176,7 @@ func bad_step(p: Vector2, r: float) -> bool:
 	return not space.intersect_shape(q, 1).is_empty()
 
 
-## A point on one of the zone's platforms? (The Drowned Archive: the tide doesn't reach them.)
-func on_platform(p: Vector2) -> bool:
-	for q in def.get("platforms", []):
-		if p.x > q[0] and p.x < q[0] + q[2] and p.y > q[1] and p.y < q[1] + q[3]: return true
-	return false
-
-
-## The ground of a zone with no picture (dungeon floors), and what lies on any zone's ground: platforms, pits and
-## the rising tide (the part of drawWorld before exits and people).
+## The ground of a zone with no picture (dungeon floors), and the pits in it (the part of drawWorld before exits and people).
 func _draw() -> void:
 	if not def.has("map") and not def.has("spire") and not def.has("forge"):
 		draw_rect(Rect2(Vector2.ZERO, size), Color(def.ground))
@@ -197,25 +189,11 @@ func _draw() -> void:
 		for r in def.get("rocks", []):
 			draw_circle(Vector2(r[0] + 5, r[1] + 6), r[2], Color(0, 0, 0, .33))
 			draw_circle(Vector2(r[0], r[1]), r[2], speck)
-	for q in def.get("platforms", []):
-		draw_rect(Rect2(q[0] + 6, q[1] + 8, q[2], q[3]), Color(0, 0, 0, .4))
-		draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#3a4a58"))
-		draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#6a8aa0"), false, 2)
 	for q in def.get("pits", []):
 		var c := Vector2(q[0], q[1])
 		for k in 10:
 			var f := 1.0 - k / 10.0
 			draw_circle(c, q[2] * f, Color("#2a3048").lerp(Color.BLACK, minf(1, (1 - f) * 1.4)))
-	if def.get("hazard") == "tide" and Run.tide.phase > 8.5:
-		# The water rises over everything that is not a platform.
-		draw_rect(Rect2(Vector2.ZERO, size), Color("#2a6ab8", .35 if Run.tide.high else (Run.tide.phase - 8.5) / 1.5 * .2))
-		for q in def.get("platforms", []):
-			draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#3a4a58"))
-			draw_rect(Rect2(q[0], q[1], q[2], q[3]), Color("#9fc8e8"), false, 2)
-
-
-func _process(_dt: float) -> void:
-	if def.get("hazard") == "tide": queue_redraw()
 
 
 ## A zone's name in the player's language (dungeon floors are "<dungeon>, floor <n>").

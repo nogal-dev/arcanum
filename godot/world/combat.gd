@@ -60,6 +60,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	# the Forgemother's armour, by how hot she is (v0.79)
 	if Forge.is_mother(t): m *= ForgeData.TAKES[Forge.temper()]
 	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
+	if ArchiveMaster.is_it(t): m *= ArchiveMaster.takes()
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
 	if t.st.steel > 0: m *= 1 + (.3 if by_player and M("steel", "Sunder") else .1) * t.mag.steel
@@ -329,6 +330,8 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.trouble != "":
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return
+	# (the Archivist, under the water, v0.94)
+	if ArchiveMaster.shrugs(e, el): return
 	# your magic from higher ground hits harder (v0.68)
 	if Heights.has(Run.zone): base *= Heights.adv(Heights.level(Run.zone, Run.P.position), Heights.level(Run.zone, e.position))
 	if Forge.is_mother(e): Forge.strike_mother(e, el, opts.get("form"))

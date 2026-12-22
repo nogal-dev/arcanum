@@ -213,10 +213,8 @@ func land(n: int) -> void:
 	Run.shake = maxf(Run.shake, 4.0 * n)
 
 
-## In the Archive's water you wade (on its last floors, still the browser's, off the platforms while the tide is high).
-func tide_slows() -> bool:
-	if Archive.on(zone): return Archive.wades(zone, position)
-	return zone.def.get("hazard") == "tide" and Run.tide.high and not zone.on_platform(position)
+## In the Archive's water you wade.
+func tide_slows() -> bool: return Archive.wades(zone, position)
 
 
 func _process(dt: float) -> void:

@@ -285,15 +285,6 @@ func _hazards(dt: float) -> void:
 			# The forge floor erupts in a line of three vents.
 			var b := Run.rand() * PI
 			for k in range(-1, 2): ring.call(x + cos(b) * k * 120, y + sin(b) * k * 120, 58, 1.2 + (k + 1) * .15, "fire")
-	elif hz == "tide":
-		# The tide rises every 14 seconds for 4: off the platforms you are soaked and slowed.
-		Run.tide.phase = fmod(Run.tide.phase + dt, 14)
-		var was: bool = Run.tide.high
-		Run.tide.high = Run.tide.phase >= 10
-		if not was and Run.tide.high: Run.toast(tr("The tide rises. Get onto a platform."), Color("#3f8cff"))
-		if Run.tide.high and not zone.on_platform(P.position):
-			P.st.water = maxf(P.st.water, .5)
-			Rules.gain("water", .5 * dt)
 	elif hz == "gust":
 		# Gusts sweep the spire: a warning, then a strong push. The pits are a long way down.
 		var gs := Run.gust

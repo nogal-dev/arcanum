@@ -133,6 +133,7 @@ func _draw() -> void:
 	if def.has("person"): return _draw_person()
 	if Forge.is_mother(self): return Forge.draw_mother(self)
 	if DeepHeart.is_it(self): return DeepHeart.draw_it(self)
+	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
@@ -162,7 +163,7 @@ func _draw_person() -> void:
 
 ## Bars, statuses, names and words, on their own node so the book's pictures leave them out (GameWorld.LABELS).
 func _draw_labels() -> void:
-	if Run.quiet: return
+	if Run.quiet or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
 	if def.has("person"): _person_labels(_labels)
 	else: _creature_labels(_labels)
 
