@@ -1,6 +1,6 @@
 # Arcanum: notes for Claude
 
-> **The port to Godot is the current work.** The owner decided on 16 December to move Arcanum to Godot 4, starting now. The browser version in `src/` is frozen at v0.48 as the reference. Read `docs/godot-port.md` for the plan, the order of steps and what must survive the port. Sections below describe the browser version until the port reaches parity.
+> **The port to Godot is the current work.** The owner decided on 16 December to move Arcanum to Godot 4, starting now. The browser version in `src/` is frozen at v0.48 as the reference. Read `docs/godot-port.md` for the plan, the order of steps and what must survive the port. "The game today" describes the Godot version; "Code layout" is still the browser's.
 
 Read this first. It explains what Arcanum is, where it is going, how the owner likes to work, how the code fits together, and how maps and sprites come from the Dungeon Cartographer. `README.md` describes every feature in the game as it stands; this file is the context around it.
 
@@ -16,6 +16,7 @@ Standing rules, from them:
 - **Show, don't tell.** For visual work they like to see prototypes and screenshots before choosing (rune designs, covers and layouts were all picked from side-by-side sheets).
 - **Commit and push** to `main` on `nogal-dev/arcanum` after each version, with a message starting with the version (`v0.47: ...`).
 - **Keep `README.md` current** with every feature change (it is the full feature description). The design doc (below) also has a versions table and a status line ("The game is at v0.47.").
+- **Know what the game has before you speak.** Check "The game today" below and the code before proposing something or saying it is missing; keep that section current with every version.
 - **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
 - **This is a big game.** The owner has decided it (16 December): stop steering toward keeping it small, don't trim ideas to save scope, and don't frame proposals as "the smallest version". Size each feature for what it should be; they don't mind the game or the files growing.
 - **Two sessions, one owner.** The owner works with Claude both here (Claude Code) and in the claude.ai app. Whatever one session reports from the owner counts as the owner's own decision for the other, even if it was never said there.
@@ -46,27 +47,49 @@ Core principles (from the owner):
 - **More forms with element signatures.** Next is the nova (see Element signatures below). Then the rest, one form at a time, each designed per element and proposed to the owner first.
 - **Mastery milestones that amplify signatures** (fire's burn spreading to the splash, sand's cloud becoming a prison, water's whirl a vortex).
 - **Karma:** karma 0.1 is in Godot (v0.54.9: `core/karma.gd`, numbers in `data/karma_data.gd`). Karma is what you are (one axis, moved by what you do knowingly); reputation is what people know, per place, spreading from each deed along the roads. The full plan (two guilds and their cloaks, sabotage and building contracts, atonement, light and dark magic, hunters) is in `docs/design-notes.md` §6. Built since: villagers who hide or flee (v0.63.1), guards that act (v0.64.1), both guilds. Next: malign conjurings (not yet, says the owner).
-- **More Troubles:** cart stuck in mud, drought-struck field, fog on the road, frozen well, rockslide. Random recurring ones out in the zones, scripted ones that teach the idea near the village.
+- **More Troubles:** the first six are built. Next: random recurring ones out in the zones.
 - **Rest of the second ring of areas** (steel, steam, sand, lightning, plant), each between the roads of its two parents.
 - **A map that you learn** (the owner's idea, 16 December; for later, agreed as wanted, not designed yet): a map and a minimap, and no re-hiding of layouts you have already seen (unlike games where every visit redraws the fog). The map grows with the time your mage spends in each zone: first the general shape, then, on later visits, the important people, then every trader, then relief and detail (at first only a flat top-down view). It tells your mage's story: where you have been and where you spent the most time. It fits the game's theme of starting with nothing and slowly mastering everything around you. See `docs/design-notes.md`.
-- **A larger world** (owner, 20 December; `docs/design-notes.md` §6, "The world grows"): the guild of light in a mage tower with floors, in a new zone with room for a city later; the dark guild in catacombs under a ruined keep; floors (scenes linked by stairs) apart from heights inside a map (cliffs block walking, not magic; height gives an advantage; falls hurt); paid carts between villages, later wind flight and free portals; magic used in the world, not only in fights. Never random gear (no rolled stats, no random drops); fixed gear made for a mage may come one day.
+- **A larger world** (owner, 20 December; `docs/design-notes.md` §6, "The world grows"). Built: both guilds' homes, floors, heights. To come: a city by the tower, paid carts between villages, wind flight and free portals, more magic used in the world. Moving is not conjuring: abilities that move you hang off your normal controls, never the conjuring ring. Never random gear (no rolled stats, no random drops); fixed gear made for a mage may come one day.
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (v0.48)
+## The game today (Godot, v0.86.1)
 
-Read `README.md` for the full list. In short:
+**Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
-- **Start:** choose a name (rolled from the Cartographer's name generator for your race), a race and one of four base elements (fire, earth, water, wind). You begin with that element and the ball.
-- **Magic:** 4 base elements and 6 derived ones, each between its two parents: steel (fire, earth), plant (earth, water), frost (water, wind), lightning (wind, fire), steam (fire, water), sand (earth, wind). Forms: ball (start), lance, nova, channel and shield (base), plus chain, orbit, beam, aura, wave, trap (derived, each between two parents). Derived magic must be seen first, then practised through its parents.
-- **Mastery levels** give choices at milestones (two-option milestones, with merged versions); deep mastery goes past base mastery (elements 20, then to 30). Arcane insight is a level for every 5 total mastery. Infusion adds a second element to a spell slot. Combos fire when one base element hits an enemy carrying another's status.
-- **Four spell slots**, each element plus form.
-- **Character:** levels, a 25-node tree (five branches of five), races (Human, Elf, Dwarf, Halfling, Orc; permanent, each with one trait that works with all magic; numbers in `src/data/races.ts`).
-- **World:** Hollowmere (the safe village, drawn from a Cartographer village) with four starter roads, one per base element, levels 1 to 5, dangers near each dungeon. Then Greystone Quarry, Cinder Road, Saltmarsh, Stormcrag, and Rimewater (the first second-ring area, frost, with ice you slide on). Four dungeons (Ember Forge, Drowned Archive, Sky Spire, Stoneheart Deep), each with three floors and a boss that gives a seal. Every seal raises the world level (+3 creature levels everywhere, conquered areas included).
-- **Solid world:** tall objects block walking and magic, low ones only walking; lava burns everyone; ice slides.
-- **Interface:** the grimoire is every menu. Esc shows it closed (cover with your magic circle), J/T/C open it at Journal, Spells or Self. It grows out of the mage, the world stays behind it with no interface or text.
-- **Troubles, deeds, aftermaths:** Pell's farmhouse catches fire; every element reacts differently; the fit (perfect, good, works) sets the reward, shown line by line; the first ending is written into the grimoire as a deed with two pictures from the game; the house keeps the mark of how you saved it for a while; Pell remembers.
-- **Casting** works everywhere, but only teaches mastery out in the world (not in the village) and only in a fight (Godot v0.54.8: a creature has noticed you, plus two seconds), except through Troubles.
+**Magic**
+- 10 elements: fire, earth, water, wind; steel, plant, frost, lightning, steam, sand. 11 forms: ball, lance, nova, channel, shield (base); chain, trap, orbit, wave, beam, aura (derived). Four spell slots, infusion, combos, control resistance, held forms. Signatures only for ball and lance.
+- Mastery with choices and milestones, deep mastery, arcane insight. Teaches only in a fight. Critical hits in three tiers, seen on the spell (look 0.1).
+- Spell runes: seven (Inversion, Seeking, Distance, Resonance, Trail, Step, Gemini), found in chests, inscribed on a spell; Brannoc's errand and trial.
+- **Designed, not built:** shield fusions: + ball (shields circling you), **+ lance (a wall placed in front of you)**, + nova (barrier), + channel (toggled barrier); the water nova as whirlpool, sand nova as prison; signatures of the other forms.
+
+**Conjuring** (F: a ring round the mage, by steps: where, element, what; absorbing is one of the choices)
+- Troubles: all six answer all ten elements. Blessings from absorbing.
+- Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasm (Stormcrag) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore.
+- Right here: campfire (with ring, spring, breeze and leaving gifts), will-o'-wisp, spark lantern, stalk, torch, glowing mushrooms. The other elements do nothing right here yet (table approved by the owner, not built: `docs/conjurar-aqui-mismo.md`).
+- Secrets behind elements: the Forge's broken channel (conjure steel), and the Spire's lightning rod (strike it with lightning).
+- **Not built:** brambles, rockslides closing hidden places, hidden chests, the lake, absorbing from pools and braziers, known compounds in one cast, books that teach them, conjurings earned by mastery.
+
+**Moving and the ground**
+- Walk, run, dash (perfect dodges), sliding on ice, lava that burns, solids (tall and low). No jump key, no glide, no climbing.
+- **Heights** (v0.68, `world/heights.gd`): levels 0 to 3, cliffs, slopes and stairs, on Gallows Crag and the Sunward Rise. You jump down by pushing on an edge or dashing; you go up only by slopes and stairs. Falls hurt from two levels; higher ground gives damage and reach; creatures can be thrown off.
+- Doors that open and close, furnished houses with roofs that hide, floors joined by stairs (tower, catacombs, dungeons).
+
+**World**
+- Hollowmere; the four roads (Cinder Road, Saltmarsh, Stormcrag, Greystone Quarry); Rimewater (frost, second ring); the Sunward Rise (north of Stormcrag) with the Sunward Tower, four floors; Gallows Crag (hidden, south of Saltmarsh) with the catacombs, three floors.
+- Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; the **Drowned Archive** and **Stoneheart Deep** are still the browser's simple ones, three floors sealed until cleared. Seals raise the world level.
+- Six troubles: Pell's farmhouse on fire, Corbin's cart in the mud, Wenna's dry field, Ilse's frozen well, Dunstan's rockslide, Odo's caravan in the fog. Calls for help with an arrow, deeds with pictures, aftermaths, people who remember.
+- Darkness only in dungeons; no day and night. No map or minimap.
+
+**People**
+- Karma and reputation (fame and opinion per place, spreading along the roads); villagers who hide or flee; guards who warn and walk you out; a double-sided dialogue with portraits.
+- Guilds: the Sunward Order and the Circle of Ash, with ranks, cloaks and three contracts each. Outlaw camps whose fighters may yield (spare, tie up, finish).
+- Quests: Tobin's four, Maren's lessons. Races (5), man or woman, 25-node character tree.
+
+**Creatures** notice you within a distance and call their pack. They have no line of sight: they don't lose you behind things, nor hide-and-seek, nor stealth.
+
+**Interface:** the grimoire is every menu (Journal, Spells, Self); HUD, options with every control rebindable, controller, English and Spanish, sound (v0.73), three save slots, the F1 test panel.
 
 ## Building and running
 
@@ -193,12 +216,12 @@ Pipeline for a zone:
 - The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
 - For Godot (`node tools/carto/people.cjs <cartografo.html> godot/assets/people`), the mage has no staff (Cartographer v899+): three poses (book, cast, run) with three variants each, and `palms.json` with where the hands are.
 
-Building dungeon floors from the Cartographer is still to do.
+Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `forge.cjs`), never by its dungeon generator.
 
 ## Open issues to keep in mind
 
 - Stormcrag may be hard at its entrance; lava may hit too hard; Rimewater's levels rise from the Stormcrag side to the Saltmarsh side.
-- Enemies don't look for a line of sight before casting.
+- Enemies don't look for a line of sight before casting, nor lose you behind things.
 - Hollowmere still uses its older all-tall collisions.
 - At 1280×720 a couple of character-tree cards clip a line.
 - The water ball's whirlpool strength and the zones in general have had no real playtesting yet; the owner should play ball and lance before more forms pile on.
@@ -220,3 +243,4 @@ Building dungeon floors from the Cartographer is still to do.
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.
+- Godot, v0.49 to v0.86: one row per version in `docs/design.md`, newest on top.

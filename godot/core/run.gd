@@ -156,7 +156,7 @@ func clear_zone() -> void:
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
 	counters = {"pulses": 0, "traps": 0, "steamHits": 0, "sandCasts": 0, "frostHits": 0, "lightningCasts": 0, "windCasts": 0, "waterHits": 0,
-		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "geyser": 0, "novas": 0}
+		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "upwelling": 0, "novas": 0}
 	orbs = []
 	aura = {"r": 0.0, "el": "fire"}
 	orbit_hit = {}

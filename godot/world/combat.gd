@@ -426,9 +426,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		var v := Vector2(Run.P.x - e.x, Run.P.y - e.y)
 		var dd := v.length() if v.length() > 0 else 1.0
 		shove(e, v.x / dd * 180, v.y / dd * 180)
-	if hm.call("water", "Geyser"):
-		Run.counters.geyser += 1
-		if Run.counters.geyser % 7 == 0:
+	if hm.call("water", "Upwelling"):
+		Run.counters.upwelling += 1
+		if Run.counters.upwelling % 7 == 0:
 			Run.ring(e.x, e.y, 40, C("water"), .4)
 			Run.line(e.x, e.y + 20, e.x, e.y - 60, C("water"), 10, .35)
 			deal(e, base * 1.5 * (1 + mods.dmg), C("water"), true)

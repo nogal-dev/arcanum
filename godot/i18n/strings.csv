@@ -614,9 +614,9 @@ Water crashes at 2 layers of soak instead of 3.,Water crashes at 2 layers of soa
 "Soaked enemies take 15% more from everything, and water crashes at 2 layers.","Soaked enemies take 15% more from everything, and water crashes at 2 layers.","Los enemigos empapados reciben un 15% más de todo, y el agua rompe con 2 capas."
 Tidal,Tidal,Mareal
 Every fifth water hit releases a wave around the target.,Every fifth water hit releases a wave around the target.,Cada quinto golpe de agua libera una ola alrededor del objetivo.
-Geyser,Geyser,Géiser
+Upwelling,Upwelling,Surtidor
 Every seventh water hit erupts under the target for 150%.,Every seventh water hit erupts under the target for 150%.,Cada séptimo golpe de agua entra en erupción bajo el objetivo con un 150%.
-"Every fifth water hit releases a wave, and every seventh erupts as a geyser.","Every fifth water hit releases a wave, and every seventh erupts as a geyser.","Cada quinto golpe de agua libera una ola, y cada séptimo entra en erupción como un géiser."
+"Every fifth water hit releases a wave, and every seventh wells up from the ground.","Every fifth water hit releases a wave, and every seventh wells up from the ground.","Cada quinto golpe de agua libera una ola, y cada séptimo brota como un surtidor."
 Riptide,Riptide,Contracorriente
 A soaked enemy that dies soaks everyone nearby.,A soaked enemy that dies soaks everyone nearby.,Un enemigo empapado que muere empapa a todos los cercanos.
 Healing tide,Healing tide,Marea sanadora

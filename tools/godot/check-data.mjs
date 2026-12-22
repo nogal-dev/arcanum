@@ -11,7 +11,9 @@ import { loadData, MODULES, splitZones } from './data-lib.mjs';
 const tools = 'C:/Tools/Godot', exe = fs.existsSync(tools) && fs.readdirSync(tools).find(f => /^Godot.*console\.exe$/.test(f));
 const godot = process.argv[2] || process.env.GODOT || (exe ? `${tools}/${exe}` : 'godot');
 const out = path.join(os.tmpdir(), `arcanum-gd-data-${process.pid}.json`);
-execFileSync(godot, ['--headless', '--path', 'godot', '--script', 'res://tests/dump_data.gd', '--', out], { stdio: ['ignore', 'ignore', 'inherit'] });
+// (Godot may crash as it shuts down, with the file already written: only a missing file is a failure)
+try { execFileSync(godot, ['--headless', '--path', 'godot', '--script', 'res://tests/dump_data.gd', '--', out], { stdio: ['ignore', 'ignore', 'inherit'] }); }
+catch (e) { if (!fs.existsSync(out)) throw e; }
 const G = JSON.parse(fs.readFileSync(out, 'utf8'));
 fs.rmSync(out);
 
@@ -34,6 +36,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
   'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG.sand.desc',  // sand is Mired, a slow only (v0.60.3)
   'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.BALL_SIG.wind', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
+  'data.magic.ELEMENTS.water.miles.2',  // Geyser is Upwelling, the name kept for steam's conjuring (v0.86.1)
   'data.magic.EL_POOL.1',  // the status by its name in the option texts (v0.60.5)
 
   ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];
