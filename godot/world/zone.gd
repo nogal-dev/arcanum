@@ -45,6 +45,8 @@ func setup(zone_id: String) -> void:
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}
 		# the Sky Spire's floors (v0.71) build themselves from SpireData
 		if def.has("spire"): Spire.build(self)
+		# and so do the Ember Forge's (v0.77), from ForgeData
+		if def.has("forge"): Forge.build(self)
 		_add_solids()
 		return
 
@@ -137,7 +139,7 @@ func _point(p: Vector2, mask: int, areas: bool) -> bool:
 
 
 func on_ice(p: Vector2) -> bool: return _point(p, L_ICE, true)
-func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true)
+func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true) or Forge.burns(self, p)
 
 
 ## Does magic of radius r at p hit something tall? (Checked at 60% of the radius, as in the browser.)
@@ -161,7 +163,7 @@ func bad_step(p: Vector2, r: float) -> bool:
 	q.shape = s
 	q.transform = Transform2D(0, p)
 	q.collision_mask = L_WALK
-	if not space.intersect_shape(q, 1).is_empty(): return true
+	if not space.intersect_shape(q, 1).is_empty() or Forge.burns(self, p): return true
 	s.radius = maxf(.5, r * .5)
 	q.collision_mask = L_LAVA
 	q.collide_with_bodies = false
@@ -179,7 +181,7 @@ func on_platform(p: Vector2) -> bool:
 ## The ground of a zone with no picture (dungeon floors), and what lies on any zone's ground: platforms, pits and
 ## the rising tide (the part of drawWorld before exits and people).
 func _draw() -> void:
-	if not def.has("map") and not def.has("spire"):
+	if not def.has("map") and not def.has("spire") and not def.has("forge"):
 		draw_rect(Rect2(Vector2.ZERO, size), Color(def.ground))
 		var speck := Color(def.speck)
 		for gx in range(0, int(size.x) + 48, 48):

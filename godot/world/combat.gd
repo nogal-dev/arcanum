@@ -304,6 +304,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.trouble.begins_with("seal"):
 		RuneTrial.hit(e)
 		return
+	if Forge.is_stand_in(e):
+		Forge.hit(e, el, String(opts.get("form", "")))
+		return
 	if Spire.is_stand_in(e):
 		Spire.hit(e, el, String(opts.get("form", "")))
 		return

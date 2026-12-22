@@ -72,7 +72,7 @@ func _draw() -> void:
 	var VW := size.x
 	var P := world.player
 	var z: Dictionary = world.zone.def
-	if z.get("dark", false):
+	if z.get("dark", false) and not z.has("forge"):  # (the Forge's darkness is lit by its metal: Forge.Dark)
 		# Dungeons are dark: only the area around you is lit.
 		_vignette(get_viewport().get_canvas_transform() * P.global_position, 160 * GameWorld.ZOOM, 520 * GameWorld.ZOOM)
 	if Run.fade > 0: draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.016, 0.047, minf(1, Run.fade)))

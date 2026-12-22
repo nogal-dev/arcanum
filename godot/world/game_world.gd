@@ -86,6 +86,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Run.zone = zone
 	Creatures.populate(self, id)
 	Spire.lay_mills(self, zone)
+	Forge.lay(self, zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
@@ -190,6 +191,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Spire.on(zone):
 		var vi := Spire.near_vane(zone, player.position)
 		if vi >= 0: Run.talk_to = "vane:%d" % vi
+	if Run.talk_to == "" and Forge.on(zone): Run.talk_to = Forge.near(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
@@ -206,6 +208,7 @@ func _physics_process(dt: float) -> void:
 		return
 	# the Sky Spire's wind, current and falls (v0.71); last, since it may take you to another floor
 	Spire.update(self, dt)
+	Forge.update(self, dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -224,6 +227,7 @@ func respawn() -> void:
 	player.reset()
 	# in the Sky Spire, at the last waystone you woke (v0.71)
 	var way := Spire.waystone_back(zone.id)
+	if way.is_empty(): way = Forge.waystone_back(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(SpireData.BACK), Color("#cfe9ff"))

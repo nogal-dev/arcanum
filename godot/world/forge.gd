@@ -1,0 +1,711 @@
+class_name Forge
+extends Node2D
+## The Ember Forge of our own (v0.77; the floors, numbers and texts are in ForgeData). The static part is the floor's
+## working: the pour running down its channels, sluices, moulds and plugs with their heat, trip hammers, the lift and
+## the waystone. This node draws the floor; Over draws what stands above people, and Dark the darkness, which the
+## molten metal lights. Moulds, plugs and the furnace are stand-ins in Run.E, so fire of every form heats them;
+## Combat.hit_enemy hands their hits to hit().
+
+## What lives while you are on a floor.
+static var w := {}
+## Set when you arrive by the lift, so it doesn't carry you on until you have stepped off.
+static var riding := false
+
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+static func num(zone: Zone) -> int: return int(zone.def.get("forge", 0)) if zone != null else 0
+static func on(zone: Zone) -> bool: return num(zone) > 0
+static func F(n: int) -> Dictionary: return ForgeData.FLOORS.get(n, {})
+static func at(v) -> Vector2: return Vector2(v[0], v[1]) * ForgeData.T
+static func box(r) -> Rect2: return Rect2(r[0] * ForgeData.T, r[1] * ForgeData.T, r[2] * ForgeData.T, r[3] * ForgeData.T)
+
+
+## The Forge's part of the save: moulds cast, plugs melted ("floor:i"), the sluices' turns, waystones.
+static func _d() -> Dictionary:
+	if not Save.d.get("forge") is Dictionary: Save.d.forge = {}
+	var s: Dictionary = Save.d.forge
+	for k in ["cast", "plugs", "woken"]:
+		if not s.has(k): s[k] = []
+	for k in ["gates", "way"]:
+		if not s.has(k): s[k] = {}
+	return s
+
+
+static func cast_done(n: int, i: int) -> bool: return _d().cast.has("%d:%d" % [n, i])
+static func plug_gone(n: int, i: int) -> bool: return _d().plugs.has("%d:%d" % [n, i])
+static func gate_out(n: int, i: int) -> int:
+	return int(_d().gates.get("%d:%d" % [n, i], 0)) % F(n).gates[i].outs.size()
+
+
+## Is what mould i makes there? (what: "lift" or "bridge:i")
+static func made(n: int, what: String) -> bool:
+	var ms: Array = F(n).get("moulds", [])
+	for i in ms.size():
+		if ms[i].makes == what and cast_done(n, i): return true
+	return false
+
+
+# ---------------------------------------------------------------- building a floor
+
+static func build(zone: Zone) -> void:
+	var n := num(zone)
+	var f := F(n)
+	w = {"next": 6.0, "pour": {}, "cooling": [], "moulds": [], "plugs": [], "furnace": null, "beat": 0.0, "ride": 0.0, "off_lift": not riding, "banks": []}
+	riding = false
+	for r in f.walls:
+		var b := box(r)
+		zone.map.rects.append([b.position.x, b.position.y, b.size.x, b.size.y, Zone.TALL])
+	for p in f.get("pillars", []): zone.map.circles.append([p[0] * ForgeData.T, p[1] * ForgeData.T, .8 * ForgeData.T, Zone.TALL])
+	for h in f.get("heaps", []): zone.map.circles.append([h[0] * ForgeData.T, h[1] * ForgeData.T, h[2] * ForgeData.T, Zone.LOW])
+	var fu: Vector2 = at(f.furnace.at)
+	zone.map.circles.append([fu.x, fu.y, f.furnace.r * ForgeData.T, Zone.LOW])
+	var lv: Vector2 = at(f.furnace.lever)
+	zone.map.circles.append([lv.x, lv.y, .3 * ForgeData.T, Zone.LOW])
+	for m in f.moulds:
+		if m.makes == "lift": zone.map.circles.append([m.at[0] * ForgeData.T, m.at[1] * ForgeData.T, 1.1 * ForgeData.T, Zone.LOW])
+	if f.has("waystone"): zone.map.circles.append([f.waystone[0] * ForgeData.T, f.waystone[1] * ForgeData.T, .4 * ForgeData.T, Zone.LOW])
+	var view := Forge.new()
+	view.name = "Forge"
+	view.z_index = -10
+	zone.add_child(view)
+	var over := Over.new()
+	over.z_index = 5
+	zone.add_child(over)
+	var dark := Dark.new()
+	dark.z_index = 6
+	zone.add_child(dark)
+	var words := Words.new()
+	words.z_index = 7
+	words.visibility_layer = GameWorld.LABELS
+	zone.add_child(words)
+	_banks(zone)
+
+
+## The river's solid parts: all of it but the bridges already cast. Low, so magic flies over the lava.
+static func _banks(zone: Zone) -> void:
+	var n := num(zone)
+	var f := F(n)
+	for b in w.banks: b.queue_free()
+	w.banks = []
+	if not f.has("river"): return
+	var river := box(f.river)
+	var y := river.position.y
+	var body := StaticBody2D.new()
+	body.collision_layer = Zone.L_WALK
+	body.collision_mask = 0
+	var spans: Array = []
+	for i in f.bridges.size():
+		if made(n, "bridge:%d" % i): spans.append(box(f.bridges[i]))
+	spans.sort_custom(func(a: Rect2, b: Rect2) -> bool: return a.position.y < b.position.y)
+	spans.append(Rect2(0, river.end.y, 0, 0))
+	for s: Rect2 in spans:
+		if s.position.y > y:
+			var cs := CollisionShape2D.new()
+			var sh := RectangleShape2D.new()
+			sh.size = Vector2(river.size.x, s.position.y - y)
+			cs.shape = sh
+			cs.position = Vector2(river.get_center().x, (y + s.position.y) / 2)
+			body.add_child(cs)
+		y = s.end.y
+	zone.add_child(body)
+	w.banks.append(body)
+
+
+## The things fire can heat, as stand-ins in Run.E.
+static func lay(world: GameWorld, zone: Zone) -> void:
+	if not on(zone): return
+	var n := num(zone)
+	var f := F(n)
+	w.furnace = {"e": Spire._stand_in(world, at(f.furnace.at), f.furnace.r, "furnace0"), "c": 0.0, "held": 0.0, "need": 1.0}
+	for i in f.moulds.size():
+		var m: Dictionary = f.moulds[i]
+		w.moulds.append({"e": Spire._stand_in(world, at(m.at), m.r, "mould%d" % i), "c": 0.0, "held": 0.0, "need": float(SpireData.WEIGHT[m.weight]), "set": -1.0})
+	for i in f.get("plugs", []).size():
+		var p: Dictionary = f.plugs[i]
+		# (one already melted leaves nothing for magic to strike)
+		w.plugs.append({"e": null if plug_gone(n, i) else Spire._stand_in(world, along(f.channels[p.chan].pts, p.at) * ForgeData.T, .8, "plug%d" % i), "c": 0.0, "held": 0.0, "need": float(SpireData.WEIGHT[p.weight]), "pours": 0})
+
+
+static func is_stand_in(e: Enemy) -> bool:
+	return e.trouble.begins_with("mould") or e.trouble.begins_with("plug") or e.trouble == "furnace0"
+
+
+static func _hot_thing(e: Enemy) -> Dictionary:
+	for m in w.get("moulds", []) + w.get("plugs", []) + ([w.furnace] if w.get("furnace") != null else []):
+		if m.e == e: return m
+	return {}
+
+
+## Fire on a mould, a plug or the furnace heats it, by the same weights as wind on a mill.
+static func hit(e: Enemy, el: String, form := "") -> void:
+	if el != "fire": return
+	var m := _hot_thing(e)
+	if m.is_empty(): return
+	if form in SpireData.HELD_FORMS: m.held = .35
+	elif Run.time - float(m.get("last", -9.0)) > SpireData.BLOW_GAP:
+		m.last = Run.time
+		m.c = minf(SpireData.MOMENTUM_MAX, m.c + float(SpireData.IMPULSE.get(form, ForgeData.SPLASH)))
+
+
+# ---------------------------------------------------------------- channels
+
+static func length(pts: Array) -> float:
+	var L := 0.0
+	for i in pts.size() - 1: L += Vector2(pts[i][0], pts[i][1]).distance_to(Vector2(pts[i + 1][0], pts[i + 1][1]))
+	return L
+
+
+## The point d squares along a channel (in squares).
+static func along(pts: Array, d: float) -> Vector2:
+	for i in pts.size() - 1:
+		var a := Vector2(pts[i][0], pts[i][1])
+		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var L := a.distance_to(b)
+		if d <= L: return a.lerp(b, d / L)
+		d -= L
+	return Vector2(pts[-1][0], pts[-1][1])
+
+
+## The straight pieces of a channel's first d squares, in world units: [[a, b], ...].
+static func pieces(pts: Array, d: float) -> Array:
+	var out := []
+	for i in pts.size() - 1:
+		if d <= 0: break
+		var a := Vector2(pts[i][0], pts[i][1])
+		var b := Vector2(pts[i + 1][0], pts[i + 1][1])
+		var L := a.distance_to(b)
+		out.append([a * ForgeData.T, a.lerp(b, minf(1.0, d / L)) * ForgeData.T])
+		d -= L
+	return out
+
+
+## The metal running now, as pieces.
+static func running() -> Array:
+	var out := []
+	var f := F(num(Run.zone))
+	for r in w.get("pour", {}).get("runs", []): out.append_array(pieces(f.channels[r.ch].pts, r.d))
+	return out
+
+
+## Would p burn? (Metal running in a channel; the river can't be reached.)
+static func burns(zone: Zone, p: Vector2) -> bool:
+	if not on(zone) or zone != Run.zone or w.get("pour", {}).is_empty(): return false
+	for s in running():
+		if Geometry2D.get_closest_point_to_segment(p, s[0], s[1]).distance_to(p) < ForgeData.CHANNEL_W * ForgeData.T * .5: return true
+	return false
+
+
+static func turn_gate(i: int) -> void:
+	var n := num(Run.zone)
+	_d().gates["%d:%d" % [n, i]] = (gate_out(n, i) + 1) % F(n).gates[i].outs.size()
+	Sound.play("latch", at(F(n).gates[i].at))
+	Save.save()
+
+
+## The next pour, now (after its warning): the lever, or fire on the furnace.
+static func call_pour() -> void:
+	if w.pour.is_empty() and w.next > ForgeData.WARN:
+		w.next = ForgeData.WARN
+		Sound.play("creak", at(F(num(Run.zone)).furnace.at))
+
+
+## What the interact button would do at p: "sluice:i", "lever" or "".
+static func near(zone: Zone, p: Vector2) -> String:
+	var f := F(num(zone))
+	for i in f.get("gates", []).size():
+		if p.distance_to(at(f.gates[i].at)) < ForgeData.NEAR: return "sluice:%d" % i
+	return "lever" if p.distance_to(at(f.furnace.lever)) < ForgeData.NEAR else ""
+
+
+static func use(what: String) -> void:
+	if what == "lever": call_pour()
+	else: turn_gate(int(what.substr(7)))
+
+
+# ---------------------------------------------------------------- each frame
+
+static func update(world: GameWorld, dt: float) -> void:
+	var zone := world.zone
+	if not on(zone) or w.is_empty() or w.furnace == null: return
+	var n := num(zone)
+	var f := F(n)
+	var P := world.player
+	_pour(n, f, dt)
+	# creatures' fire heats what it touches, too: let one miss you
+	for p in Run.PR:
+		if p.team != "enemy" or p.el != "fire" or p.get("heated", false): continue
+		for m in w.moulds + w.plugs + [w.furnace]:
+			if m.e != null and Vector2(p.x, p.y).distance_to(m.e.position) < m.e.r + p.r:
+				p.heated = true
+				hit(m.e, "fire", p.form)
+	_heat(w.furnace, dt)
+	if w.furnace.c >= w.furnace.need: call_pour()
+	for i in w.moulds.size(): _mould(zone, n, f, i, dt)
+	for i in w.plugs.size():
+		var m: Dictionary = w.plugs[i]
+		if m.e == null: continue
+		_heat(m, dt)
+		if (m.c >= m.need or m.pours >= ForgeData.PLUG_POURS):
+			_d().plugs.append("%d:%d" % [n, i])
+			Run.ring(m.e.x, m.e.y, 50, "#ff9a3a", .5)
+			Run.toast(T(ForgeData.PLUG_GONE), Color("#ffb070"))
+			Save.save()
+			m.e.no_death = true
+			m.e.hp = 0.0
+			m.e = null
+	_hammers(f, dt)
+	if f.has("waystone") and P.position.distance_to(at(f.waystone)) < ForgeData.NEAR * 1.3:
+		if not _d().woken.has(zone.id):
+			Sound.play("waystone", at(f.waystone))
+			Run.toast(T(ForgeData.WAYSTONE), Color("#ffd9a8"))
+			_d().woken.append(zone.id)
+			var wp := at(f.waystone) + Vector2(0, ForgeData.T)
+			_d().way = {"zone": zone.id, "x": wp.x, "y": wp.y}
+			Save.save()
+	_lift(world, n, f, dt)
+
+
+static func _heat(m: Dictionary, dt: float) -> void:
+	if m.held > 0:
+		m.held -= dt
+		m.c = minf(SpireData.MOMENTUM_MAX, m.c + SpireData.HELD * dt)
+	m.c = maxf(0, m.c - SpireData.DECAY * dt)
+
+
+## The furnace's beat, and the metal finding its way.
+static func _pour(n: int, f: Dictionary, dt: float) -> void:
+	for c in w.cooling: c.t -= dt
+	w.cooling = w.cooling.filter(func(c: Dictionary) -> bool: return c.t > 0)
+	var po: Dictionary = w.pour
+	if po.is_empty():
+		w.next -= dt
+		if w.next <= 0:
+			w.pour = {"runs": [{"ch": 0, "d": 0.0, "done": false}], "hold": ForgeData.HOLD}
+			Sound.play("hit_fire", at(f.furnace.at))
+			Run.shake = maxf(Run.shake, 2.0)
+		return
+	var busy := false
+	for r in po.runs.duplicate():
+		var ch: Dictionary = f.channels[r.ch]
+		var L := length(ch.pts)
+		if not r.done:
+			busy = true
+			var d: float = r.d + ForgeData.SPEED * dt
+			# slag in the way holds it, and is worn by it
+			for i in f.get("plugs", []).size():
+				var p: Dictionary = f.plugs[i]
+				if p.chan == r.ch and not plug_gone(n, i) and d >= p.at - .8:
+					d = p.at - .8
+					r.done = true
+					w.plugs[i].pours += 1
+					w.plugs[i].c = maxf(w.plugs[i].c, w.plugs[i].need * .6)
+			r.d = minf(d, L)
+			if r.d >= L:
+				r.done = true
+				var to: String = ch.to
+				if to.begins_with("gate:"): po.runs.append({"ch": int(f.gates[int(to.substr(5))].outs[gate_out(n, int(to.substr(5)))]), "d": 0.0, "done": false})
+		elif r.d >= L and String(ch.to).begins_with("mould:"): w.moulds[int(ch.to.substr(6))].c = SpireData.MOMENTUM_MAX
+	if busy: return
+	po.hold -= dt
+	if po.hold <= 0:
+		for r in po.runs: w.cooling.append({"ch": r.ch, "d": r.d, "t": ForgeData.COOL})
+		w.pour = {}
+		w.next = ForgeData.IDLE
+
+
+## A mould: hot enough, its metal melts and then sets into what it makes.
+static func _mould(zone: Zone, n: int, f: Dictionary, i: int, dt: float) -> void:
+	var m: Dictionary = w.moulds[i]
+	_heat(m, dt)
+	if cast_done(n, i): return
+	if m.set < 0:
+		if m.c >= m.need:
+			m.set = ForgeData.SET
+			Sound.play("hit_steam", m.e.position)
+			Run.ring(m.e.x, m.e.y, m.e.r + 20, "#ffd27a", .4)
+		return
+	m.set -= dt
+	if m.set > 0: return
+	_d().cast.append("%d:%d" % [n, i])
+	var mk: String = f.moulds[i].makes
+	Run.shake = maxf(Run.shake, 4.0)
+	if mk == "lift":
+		Sound.play("grille", at(f.down.at))
+		Run.toast(T(ForgeData.CAST_LIFT), Color("#ffd9a8"))
+	else:
+		Sound.play("drawbridge", m.e.position)
+		_banks(zone)
+		Run.toast(T(ForgeData.CAST_BRIDGE), Color("#ffd9a8"))
+	Save.save()
+
+
+## Where hammer h is in its beat: 0 to 1, striking at 1.
+static func beat(h: Dictionary) -> float: return fmod(w.get("beat", 0.0) / ForgeData.BEAT + 1.0 - float(h.off), 1.0)
+
+
+static func _hammers(f: Dictionary, dt: float) -> void:
+	if not f.has("hammers"): return
+	var before: Array = f.hammers.map(func(h: Dictionary) -> float: return beat(h))
+	w.beat += dt
+	for i in f.hammers.size():
+		var h: Dictionary = f.hammers[i]
+		if beat(h) >= before[i]: continue
+		var c := at(h.at)
+		var r := Rect2(c - Vector2(h.w, h.h) * ForgeData.T / 2, Vector2(h.w, h.h) * ForgeData.T)
+		if Run.P.position.distance_to(c) < 900:
+			Sound.play("hit_steel", c)
+			Run.shake = maxf(Run.shake, 1.5)
+		for e: Body in [Run.P] + Run.E:
+			if e.hp <= 0 or not r.has_point(e.position): continue
+			if e == Run.P:
+				if e.iframes > 0: continue
+				Combat.deal(e, e.max * ForgeData.CRUSH, Color("#c8ccd4"), false)
+			else:
+				if e.trouble != "": continue
+				Combat.deal(e, e.max * ForgeData.CRUSH_FOE * (.2 if e.tier == "boss" else 1.0), Color("#c8ccd4"), false)
+			Combat.stun_e(e, ForgeData.CRUSH_STUN)
+
+
+## The lift: stand still on it to ride. It is free once its counterweight is cast (or, with none on this floor, always).
+static func lift_free(n: int) -> bool:
+	return made(n, "lift") or not F(n).get("moulds", []).any(func(m: Dictionary) -> bool: return m.makes == "lift")
+
+
+static func _lift(world: GameWorld, n: int, f: Dictionary, dt: float) -> void:
+	var P := world.player
+	var way := ""
+	for k in ["down", "up"]:
+		if f.has(k) and P.position.distance_to(at(f[k].at)) < 1.7 * ForgeData.T: way = k
+	if way == "": w.off_lift = true
+	if way == "" or not w.off_lift or P.move != Vector2.ZERO or (way == "down" and not lift_free(n)):
+		w.ride = 0.0
+		return
+	w.ride += dt
+	if w.ride < ForgeData.RIDE: return
+	Sound.play("grille", P.position)
+	var to := n + (1 if way == "down" else -1)
+	if F(to).is_empty():
+		# the floors below are still the old ones
+		world.enter_zone("forge3", Vector2(700, 860))
+		return
+	riding = true
+	world.enter_zone(F(to).zone, at(F(to)["up" if way == "down" else "down"].at))
+
+
+## Where you wake after falling here: the last waystone you woke, if it is in the Forge.
+static func waystone_back(zone_id: String) -> Dictionary: return _d().way if zone_id.begins_with("forge") else {}
+
+
+# ---------------------------------------------------------------- drawing (until the Cartographer's pieces come)
+
+const FLOOR := Color("#4a3c36")
+const FLOOR2 := Color("#443731")
+const WALL := Color("#241b18")
+const WALL_TOP := Color("#372a25")
+const IRON := Color("#6d6a70")
+const IRON_D := Color("#37353b")
+const CRUST := Color("#1d1513")
+const LAVA := Color("#ff6a1e")
+const HOT := Color("#ffc24a")
+
+
+func _process(_dt: float) -> void: queue_redraw()
+
+
+## Cold grey to red to white, by heat 0 to 1.
+static func glow(k: float) -> Color:
+	if k <= .5: return Color("#5a5a62").lerp(Color("#d8401c"), k * 2)
+	return Color("#d8401c").lerp(Color("#ffe6a0"), (k - .5) * 2)
+
+
+func _shade(p: Vector2, s: Vector2) -> void: draw_rect(Rect2(p + Vector2(8, 10), s), Color(0, 0, 0, .35))
+
+
+func _draw() -> void:
+	var zone: Zone = get_parent()
+	if zone != Run.zone or w.get("furnace") == null: return
+	var n := num(zone)
+	var f := F(n)
+	var S := ForgeData.T
+	# flagstones, two by two squares, a little uneven
+	draw_rect(Rect2(Vector2.ZERO, zone.size), FLOOR)
+	for gx in range(0, int(f.size[0]), 2):
+		for gy in range(0, int(f.size[1]), 2):
+			var fr := absf(fmod(sin(gx * 12.9898 + gy * 78.233) * 43758.5453, 1.0))
+			var r := Rect2(gx * S + 1.5, gy * S + 1.5, 2 * S - 3, 2 * S - 3)
+			draw_rect(r, FLOOR.lerp(FLOOR2, fr).darkened(fr * .12))
+			if fr > .7: draw_line(r.position + Vector2(r.size.x * fr * .5, 0), r.position + Vector2(r.size.x * .6, r.size.y * .55), Color("#332824"), 2)
+	if f.has("river"): _river(n, f)
+	# the channels: cut into the floor, dry or cooling, then the metal running
+	for ch in f.channels:
+		for s in pieces(ch.pts, 999.0): _groove(s[0], s[1])
+	for ch in f.channels:
+		if ch.to == "pit":
+			var pp := at(ch.pts[-1])
+			draw_circle(pp, 1.7 * S, Color("#2c211d"))
+			draw_circle(pp, 1.4 * S, CRUST)
+	for c in w.cooling:
+		var k: float = c.t / ForgeData.COOL
+		for s in pieces(f.channels[c.ch].pts, c.d): _metal(s[0], s[1], CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
+	for s in running():
+		_metal(s[0], s[1], LAVA, HOT)
+	for r in w.pour.get("runs", []):
+		var ch: Dictionary = f.channels[r.ch]
+		if ch.to == "pit" and r.done: draw_circle(at(ch.pts[-1]), 1.25 * S, LAVA)
+	for i in f.get("plugs", []).size():
+		if plug_gone(n, i): continue
+		var m: Dictionary = w.plugs[i]
+		var k: float = clampf(m.c / m.need, 0, 1)
+		for q in 5: draw_circle(m.e.position + Vector2.from_angle(q * 1.3) * S * .32, S * (.36 + .05 * (q % 2)), glow(k * .8).darkened(.25 - .05 * q))
+	_furnace(f)
+	for i in f.moulds.size(): _draw_mould(n, f, i)
+	for i in f.get("gates", []).size(): _gate(n, f, i)
+	for k in ["down", "up"]:
+		if f.has(k): _draw_lift(n, f, k)
+	for h in f.get("hammers", []):
+		# the anvil plate it strikes; its edge reddens as the blow comes
+		var hb := Rect2(at(h.at) - Vector2(h.w, h.h) * S / 2, Vector2(h.w, h.h) * S)
+		var left: float = (1.0 - beat(h)) * ForgeData.BEAT
+		draw_rect(hb, IRON_D)
+		draw_rect(hb.grow(-6), Color("#48454d"))
+		if left < ForgeData.BEAT_WARN:
+			draw_rect(hb, Color(0, 0, 0, .5 * (1 - left / ForgeData.BEAT_WARN)))
+			draw_rect(hb, Color("#ff5a3a"), false, 4)
+	if f.has("waystone"):
+		var a := at(f.waystone)
+		var awake: bool = _d().woken.has(zone.id)
+		draw_circle(a + Vector2(5, 7), .5 * S, Color(0, 0, 0, .35))
+		draw_circle(a, .5 * S, Color("#5a5560"))
+		draw_circle(a, .28 * S, Color("#9fe6c8") if awake else Color("#3a3840"))
+	for h in f.get("heaps", []):
+		var c := at(h)
+		draw_circle(c + Vector2(7, 9), h[2] * S, Color(0, 0, 0, .35))
+		for q in 7: draw_circle(c + Vector2.from_angle(q * 2.4) * h[2] * S * .5, h[2] * S * .5, Color("#3b3432").lightened(.03 * q))
+	for r in f.walls:
+		var b := box(r)
+		_shade(b.position, b.size)
+	for r in f.walls:
+		var b := box(r)
+		draw_rect(b, WALL)
+		draw_rect(b.grow(-5), WALL_TOP)
+	for p in f.get("pillars", []):
+		var c := at(p)
+		draw_circle(c + Vector2(9, 12), .85 * S, Color(0, 0, 0, .4))
+		draw_circle(c, .85 * S, WALL)
+		draw_circle(c, .7 * S, WALL_TOP)
+		draw_arc(c, .5 * S, 0, TAU, 24, IRON_D, 5, true)
+
+
+func _groove(a: Vector2, b: Vector2) -> void:
+	var W := ForgeData.CHANNEL_W * ForgeData.T
+	draw_line(a, b, Color("#2c211d"), W + 12)
+	draw_circle(b, (W + 12) / 2, Color("#2c211d"))
+	draw_line(a, b, CRUST, W - 6)
+	draw_circle(b, (W - 6) / 2, CRUST)
+
+
+func _metal(a: Vector2, b: Vector2, c: Color, core: Color) -> void:
+	var W := ForgeData.CHANNEL_W * ForgeData.T - 6
+	draw_line(a, b, c, W)
+	draw_circle(b, W / 2, c)
+	draw_line(a, b, core, W * (.38 + .08 * sin(Run.time * 7 + a.x)))
+
+
+func _river(n: int, f: Dictionary) -> void:
+	var r := box(f.river)
+	draw_rect(r.grow_individual(10, 0, 10, 0), Color("#1d1513"))
+	draw_rect(r, Color("#d9480f"))
+	for i in 46:
+		var fr := absf(fmod(sin(i * 91.7) * 43758.5453, 1.0))
+		var y := r.position.y + fmod(fr * r.size.y + Run.time * (18 + 14 * absf(sin(i * 3.1))), r.size.y)
+		var x := r.position.x + (.08 + .84 * absf(fmod(sin(i * 37.3) * 9311.7, 1.0))) * r.size.x
+		draw_line(Vector2(x, y), Vector2(x + 8 * sin(i), minf(r.end.y, y + 46 + 40 * fr)), Color("#ff9a34") if i % 3 else Color("#8f2a0a"), 9 + 8 * fr)
+
+
+func _draw_mould(n: int, f: Dictionary, i: int) -> void:
+	var S := ForgeData.T
+	var m: Dictionary = w.moulds[i]
+	var mk: String = f.moulds[i].makes
+	var done := cast_done(n, i)
+	var k: float = 1.0 if m.set >= 0 else clampf(m.c / m.need, 0, 1)
+	if m.set >= 0: k = maxf(.35, m.set / ForgeData.SET)
+	if done: k = clampf(m.c / SpireData.MOMENTUM_MAX, 0, 1) * .8
+	if mk == "lift":
+		var c: Vector2 = m.e.position
+		draw_rect(Rect2(c - Vector2(1.5, 1.2) * S + Vector2(7, 9), Vector2(3, 2.4) * S), Color(0, 0, 0, .35))
+		draw_rect(Rect2(c - Vector2(1.5, 1.2) * S, Vector2(3, 2.4) * S), IRON_D)
+		draw_rect(Rect2(c - Vector2(1.25, .95) * S, Vector2(2.5, 1.9) * S), CRUST)
+		draw_circle(c, .85 * S, glow(k))
+		if not done and k < .1:
+			for q in 5: draw_rect(Rect2(c + Vector2.from_angle(q * 1.9) * S * .45 - Vector2(9, 5), Vector2(18, 10)), Color("#77757e"))
+		# the chain from the weight to the lift
+		var to := at(f.down.at)
+		draw_dashed_line(c + Vector2(1.5 * S, 0), to + (c - to).normalized() * 1.9 * S, IRON if done else IRON_D.lightened(.1), 5, 10)
+		return
+	var b := box(f.bridges[int(mk.substr(7))])
+	if done or m.set >= 0:
+		draw_rect(Rect2(b.position + Vector2(0, 8), b.size), Color(0, 0, 0, .4))
+		var col := Color("#75727a").lerp(glow(maxf(.5, k)), k if m.set >= 0 else k * .7)
+		draw_rect(b.grow_individual(8, 0, 8, 0), col.darkened(.3))
+		draw_rect(b.grow_individual(8, -6, 8, -6), col)
+		for q in 6: draw_line(b.position + Vector2((q + .5) * S, 8), b.position + Vector2((q + .5) * S, b.size.y - 8), col.darkened(.2), 3)
+	else:
+		# the mould: an iron trough hung over the lava, old scrap lying in it
+		draw_rect(b, IRON_D, false, 9)
+		for q in 4: draw_line(b.position + Vector2(q * 2 * S, 0), b.position + Vector2(q * 2 * S, b.size.y), IRON_D, 7)
+		for q in 9:
+			var sp := b.position + Vector2((.5 + .62 * q) * S, (.8 + 1.4 * absf(sin(q * 2.3))) * S)
+			draw_rect(Rect2(sp - Vector2(13, 7), Vector2(26, 14)), glow(k).lightened(.05 * (q % 3)))
+
+
+func _furnace(f: Dictionary) -> void:
+	var S := ForgeData.T
+	var c := at(f.furnace.at)
+	var R: float = f.furnace.r * S
+	var hot := 1.0 if not w.pour.is_empty() else clampf(1.0 - w.next / ForgeData.IDLE, .15, .8)
+	if w.pour.is_empty() and w.next < ForgeData.WARN: hot = .7 + .3 * sin(Run.time * 22)
+	draw_circle(c + Vector2(12, 15), R, Color(0, 0, 0, .4))
+	draw_circle(c, R, Color("#3a2e2a"))
+	for q in 12: draw_line(c + Vector2.from_angle(q * TAU / 12) * R * .72, c + Vector2.from_angle(q * TAU / 12) * R, Color("#241b18"), 4)
+	draw_circle(c, R * .7, IRON_D)
+	draw_circle(c, R * .58, Color("#7a200c").lerp(HOT, hot))
+	draw_circle(c, R * .3, Color("#c23a14").lerp(Color("#fff0c0"), hot))
+	var l := at(f.furnace.lever)
+	var down: bool = not w.pour.is_empty() or w.next <= ForgeData.WARN
+	draw_circle(l, .3 * S, IRON_D)
+	draw_line(l, l + Vector2(0, 26) .rotated(-.9 if down else .9), IRON.lightened(.2), 7)
+	draw_circle(l + Vector2(0, 26).rotated(-.9 if down else .9), 7, Color("#c0503a"))
+
+
+func _gate(n: int, f: Dictionary, i: int) -> void:
+	var S := ForgeData.T
+	var g: Dictionary = f.gates[i]
+	var c := at(g.at)
+	draw_circle(c, .95 * S, IRON_D)
+	draw_circle(c, .8 * S, IRON)
+	# open toward the channel it sends the pour down
+	var pts: Array = f.channels[int(g.outs[gate_out(n, i)])].pts
+	var d := (Vector2(pts[1][0], pts[1][1]) - Vector2(pts[0][0], pts[0][1])).normalized()
+	draw_line(c, c + d * .95 * S, CRUST, 20)
+	draw_circle(c, 13, CRUST)
+	var tip := c + d * .72 * S
+	draw_colored_polygon(PackedVector2Array([tip + d * 12, tip - d * 8 + d.orthogonal() * 13, tip - d * 8 - d.orthogonal() * 13]), Color("#ffd27a"))
+
+
+func _draw_lift(n: int, f: Dictionary, k: String) -> void:
+	var S := ForgeData.T
+	var c := at(f[k].at)
+	var free := k == "up" or lift_free(n)
+	draw_circle(c, 2.1 * S, CRUST)
+	draw_circle(c, 1.85 * S, Color("#5a4632") if free else Color("#3a302a"))
+	for q in range(-3, 4): draw_line(c + Vector2(q * .5, -sqrt(maxf(0, 3.2 - q * q * .25))) * S, c + Vector2(q * .5, sqrt(maxf(0, 3.2 - q * q * .25))) * S, Color("#2e231c"), 3)
+	draw_arc(c, 1.85 * S, 0, TAU, 48, IRON if free else IRON_D, 8, true)
+	for q in 4: draw_circle(c + Vector2.from_angle(PI / 4 + q * PI / 2) * 1.85 * S, 9, IRON.lightened(.15))
+	if not free:
+		draw_line(c + Vector2(-1.2, -1.2) * S, c + Vector2(1.2, 1.2) * S, IRON, 9)
+		draw_line(c + Vector2(1.2, -1.2) * S, c + Vector2(-1.2, 1.2) * S, IRON, 9)
+	if w.ride > 0 and Run.P.position.distance_to(c) < 1.7 * S: draw_arc(c, 1.5 * S, -PI / 2, -PI / 2 + TAU * w.ride / ForgeData.RIDE, 40, Color("#ffd27a"), 5, true)
+
+
+## What stands over people: the hammers' heads.
+class Over extends Node2D:
+	func _process(_dt: float) -> void: queue_redraw()
+
+	func _draw() -> void:
+		if get_parent() != Run.zone: return
+		var f := Forge.F(Forge.num(Run.zone))
+		var S := ForgeData.T
+		for h in f.get("hammers", []):
+			var b := Forge.beat(h)
+			# falls in the last tenth of the beat, lifts again slowly
+			var up: float = (1.0 - b) / .06 if b > .94 else minf(1.0, b / .35)
+			var c := Forge.at(h.at) + Vector2(0, -h.h * S * .5 - 10)
+			var head := Vector2(h.w - .5, 1.6) * S
+			# seen from above: its beam reaches out over the plate as it falls
+			var reach: float = lerpf(h.h * S - 30, 20.0, clampf(up, 0, 1))
+			draw_rect(Rect2(c + Vector2(-9, 0), Vector2(18, reach)), Color("#4a3626"))
+			draw_rect(Rect2(c + Vector2(-head.x / 2 + 8, reach - head.y + 12), head), Color(0, 0, 0, .35))
+			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head), Forge.IRON_D)
+			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head).grow(-5), Forge.IRON)
+
+
+## The darkness: black but for what glows. Each light is a stretch of something hot (or a point), brighter near it.
+class Dark extends ColorRect:
+	const MAX := 40
+	const SHADER := "shader_type canvas_item;
+uniform vec4 seg[40]; uniform vec2 lit[40]; uniform int count = 0; uniform vec2 box; uniform float dark = .72;
+void fragment() {
+	vec2 p = UV * box; float l = 0.; float warm = 0.;
+	for (int i = 0; i < count; i++) {
+		vec2 a = seg[i].xy, d = seg[i].zw - a;
+		float t = clamp(dot(p - a, d) / max(dot(d, d), 1.), 0., 1.);
+		float k = (1. - smoothstep(.25, 1., distance(p, a + d * t) / lit[i].x)) * abs(lit[i].y);
+		l = 1. - (1. - l) * (1. - k);
+		if (lit[i].y > 0.) warm = max(warm, k);
+	}
+	float a = dark * (1. - l);
+	COLOR = vec4(mix(vec3(.01, .005, .01), vec3(1., .42, .1), warm * .5), max(a, warm * .13));
+}"
+
+	func _ready() -> void:
+		size = (get_parent() as Zone).size
+		mouse_filter = Control.MOUSE_FILTER_IGNORE
+		var m := ShaderMaterial.new()
+		m.shader = Shader.new()
+		m.shader.code = SHADER
+		m.set_shader_parameter("box", size)
+		material = m
+
+	## [[a, b, reach, strength]]: strength below 0 is a plain light, without the metal's warmth (yours).
+	func lights() -> Array:
+		var f := Forge.F(Forge.num(Run.zone))
+		var S := ForgeData.T
+		var out := [[Run.P.position, Run.P.position, 330.0, -1.0]]
+		var fu := Forge.at(f.furnace.at)
+		out.append([fu, fu, 9.0 * S, .9 if not Forge.w.pour.is_empty() else .6])
+		if f.has("river"):
+			var r := Forge.box(f.river)
+			out.append([Vector2(r.get_center().x, r.position.y), Vector2(r.get_center().x, r.end.y), 9.5 * S, .85])
+		for s in Forge.running(): out.append([s[0], s[1], 6.5 * S, .95])
+		for c in Forge.w.cooling:
+			for s in Forge.pieces(f.channels[c.ch].pts, c.d): out.append([s[0], s[1], 6.0 * S, .8 * c.t / ForgeData.COOL])
+		for m in Forge.w.moulds + Forge.w.plugs:
+			var k: float = clampf(m.c / m.need, 0, 1)
+			if m.e != null and k > .05: out.append([m.e.position, m.e.position, 6.0 * S, k * .85])
+		if f.has("waystone") and Forge._d().woken.has(Run.zone.id): out.append([Forge.at(f.waystone), Forge.at(f.waystone), 4.0 * S, -.7])
+		for p in Run.PR:
+			if p.el in ["fire", "lightning"]: out.append([Vector2(p.x, p.y), Vector2(p.x, p.y), 3.5 * S, .6])
+		return out.slice(0, MAX)
+
+	func _process(_dt: float) -> void:
+		if get_parent() != Run.zone or Run.P == null or Forge.w.get("furnace") == null: return
+		var segs := PackedVector4Array()
+		var lit := PackedVector2Array()
+		for l in lights():
+			segs.append(Vector4(l[0].x, l[0].y, l[1].x, l[1].y))
+			lit.append(Vector2(l[2], l[3]))
+		var n := segs.size()
+		segs.resize(MAX)
+		lit.resize(MAX)
+		var m: ShaderMaterial = material
+		m.set_shader_parameter("seg", segs)
+		m.set_shader_parameter("lit", lit)
+		m.set_shader_parameter("count", n)
+
+
+## The words over the floor's pieces, in the light.
+class Words extends Node2D:
+	func _process(_dt: float) -> void: queue_redraw()
+
+	func _draw() -> void:
+		if get_parent() != Run.zone or Run.quiet or Run.P == null: return
+		var n := Forge.num(Run.zone)
+		var f := Forge.F(n)
+		var key := {"key": Controls.prompt("interact")}
+		if Run.talk_to.begins_with("sluice:"): _say(tr(ForgeData.SLUICE).format(key), Forge.at(f.gates[int(Run.talk_to.substr(7))].at) + Vector2(0, -56), Color("#ffd76a"))
+		elif Run.talk_to == "lever": _say(tr(ForgeData.LEVER).format(key), Forge.at(f.furnace.lever) + Vector2(0, -44), Color("#ffd76a"))
+		for k in ["down", "up"]:
+			if f.has(k) and (k == "up" or Forge.lift_free(n)) and Run.P.position.distance_to(Forge.at(f[k].at)) < 3.5 * ForgeData.T:
+				_say(tr(ForgeData.LIFT_DOWN if k == "down" else ForgeData.LIFT_UP), Forge.at(f[k].at) + Vector2(0, -2.5 * ForgeData.T), Color("#ffd9a8"))
+
+	func _say(s: String, p: Vector2, c: Color) -> void: Look.wtext(self, Look.BODY, 14, s, p, c)

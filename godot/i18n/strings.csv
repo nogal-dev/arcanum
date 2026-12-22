@@ -2349,3 +2349,13 @@ Backspace,Backspace,Retroceso
 Critical chance: {spell},Critical chance: {spell},Probabilidad de crítico: {spell}
 overcrit {n}%,overcrit {n}%,sobrecrítico {n}%
 double overcrit {n}%,double overcrit {n}%,sobrecrítico doble {n}%
+Press {key} to turn the sluice,Press {key} to turn the sluice,Pulsa {key} para girar la compuerta
+Press {key} to call the pour,Press {key} to call the pour,Pulsa {key} para adelantar la colada
+Stand still on the lift to go down,Stand still on the lift to go down,Quédate quieto en el montacargas para bajar
+Stand still on the lift to go up,Stand still on the lift to go up,Quédate quieto en el montacargas para subir
+The counterweight is cast. The lift is free to go down.,The counterweight is cast. The lift is free to go down.,El contrapeso está fundido. El montacargas ya puede bajar.
+The metal sets hard. You have cast a bridge.,The metal sets hard. You have cast a bridge.,El metal se endurece. Has fundido un puente.
+The slag plug melts away.,The slag plug melts away.,El tapón de escoria se derrite.
+"The waystone wakes. If you fall in the Forge, you will come back here.","The waystone wakes. If you fall in the Forge, you will come back here.","La piedra de camino despierta. Si caes en la Forja, volverás aquí."
+The Ember Forge: the slag yard,The Ember Forge: the slag yard,La Forja de Ascuas: el patio de escoria
+The Ember Forge: the foundry,The Ember Forge: the foundry,La Forja de Ascuas: la nave de fundición
