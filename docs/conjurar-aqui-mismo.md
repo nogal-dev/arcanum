@@ -18,7 +18,7 @@ Un conjuro libre entra solo si cumple las tres:
 | Rayo | Farol de chispas (hecho) | Ver a oscuras | |
 | Planta | Tallo seco (hecho) | Antorchas que se quedan | Setas (hecho); matorral donde esconderte |
 | Agua | Charco | Enfriar suelo que quema, apagar brasas, hacer crecer plantas secas | |
-| Tierra | Roca | Un peso que se queda: pisa placas, calza cosas | |
+| Tierra | Roca | Un peso que se queda: pisa placas, calza cosas **(la roca, hecha en la v0.87)** |
 | Viento | Brisa que barre | Aparta hojas, ceniza, polvo o niebla y descubre lo que tapan | |
 | Hielo | Bloque de hielo | Se empuja y se desliza hasta chocar; llega a donde tú no; se derrite | |
 | Acero | Estaca | Lleva la chispa del rayo hasta un mecanismo | Aguja: gira hacia el metal escondido cercano |
@@ -69,3 +69,26 @@ Un conjuro sin nada en el mundo que lo pida se siente inútil. Cada uno se monta
 
 - **Ya existe y se aprovecha:** el pararrayos de la Aguja (rayo abre su sala secreta; la estaca sería otra forma de llevarle el rayo, a decidir), las alturas de Gallows Crag y Sunward Rise, la oscuridad de las mazmorras.
 - **No existe todavía y habría que hacerlo:** placas que se pisan, objetos que se empujan, suelo tapado que se descubre, huellas, metal enterrado, que las criaturas te pierdan de vista.
+
+## Los escondites: escenas, no coordenadas
+
+Una primera propuesta los ponía al final de los caminos que no llevan a nada. El dueño la rechazó (22 de diciembre): elegía el hueco y no miraba qué había alrededor ni cuál era el puzle (un géiser para un cofre a la misma altura, una puerta de mina en medio de un prado). Además, los mapas van a cambiar.
+
+Reglas:
+
+- Primero la escena, después el sitio. Cada una dice qué era ese lugar, qué se estropeó y por qué hace falta justo ese conjuro.
+- La escena lleva consigo el terreno que necesita (el corte, la pared, el lago). Si el mapa no lo tiene, no va ahí.
+- Quitando el conjuro, no se debe poder llegar andando.
+- No se colocan en los mapas de ahora: se colocan cuando se rehagan, contando con ellas.
+
+Borradores, sin aprobar:
+
+| Conjuro | Qué era | Qué se estropeó | Qué hace el conjuro |
+|---|---|---|---|
+| Roca | Una galería excavada en la pared de una cantera, con un portón que se abría con el peso de una vagoneta cargada sobre una placa | La vagoneta está rota y vacía | La roca hace de carga |
+| Bloque de hielo | Un corte de hielo junto a un lago helado: los bloques bajaban por un canal hasta un montacargas | No queda nadie que corte bloques | El bloque baja por el canal y su peso sube la reja del almacén |
+| Géiser | La cueva de un ermitaño en lo alto de un corte | La escalera tallada se derrumbó; quedan los primeros peldaños y los últimos. Al pie, grietas que humean | El géiser te sube al saliente |
+| Estaca | Un taller en la roca que se movía con los rayos: pararrayos arriba, postes, puerta | Falta un poste a mitad de la línea | La estaca ocupa su lugar |
+| Brisa | Un puesto de guardia enterrado por la ceniza de una erupción; asoman la chimenea y una viga | La puerta está debajo | La brisa la descubre |
+| Charco | La carbonera de una casa quemada; por dentro sigue ardiendo | Las ascuas cierran la escalera del sótano | El charco las apaga |
+| Lago (absorber) | Una barca hundida con su carga | Está en el fondo | Bajas mientras falta el agua |

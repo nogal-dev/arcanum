@@ -54,7 +54,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.86.1)
+## The game today (Godot, v0.87)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -67,7 +67,7 @@ Core principles (from the owner):
 **Conjuring** (F: a ring round the mage, by steps: where, element, what; absorbing is one of the choices)
 - Troubles: all six answer all ten elements. Blessings from absorbing.
 - Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasm (Stormcrag) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore.
-- Right here: campfire (with ring, spring, breeze and leaving gifts), will-o'-wisp, spark lantern, stalk, torch, glowing mushrooms. The other elements do nothing right here yet (table approved by the owner, not built: `docs/conjurar-aqui-mismo.md`).
+- Right here: campfire (with ring, spring, breeze and leaving gifts), will-o'-wisp, spark lantern, stalk, torch, glowing mushrooms, a rock (v0.87: a weight that stays, one at a time; it goes where you were looking when the ring came up). The other elements do nothing right here yet (table approved by the owner, not built: `docs/conjurar-aqui-mismo.md`).
 - Secrets behind elements: the Forge's broken channel (conjure steel), and the Spire's lightning rod (strike it with lightning).
 - **Not built:** brambles, rockslides closing hidden places, hidden chests, the lake, absorbing from pools and braziers, known compounds in one cast, books that teach them, conjurings earned by mastery.
 
@@ -78,7 +78,7 @@ Core principles (from the owner):
 
 **World**
 - Hollowmere; the four roads (Cinder Road, Saltmarsh, Stormcrag, Greystone Quarry); Rimewater (frost, second ring); the Sunward Rise (north of Stormcrag) with the Sunward Tower, four floors; Gallows Crag (hidden, south of Saltmarsh) with the catacombs, three floors.
-- Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; the **Drowned Archive** and **Stoneheart Deep** are still the browser's simple ones, three floors sealed until cleared. Seals raise the world level.
+- Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; **Stoneheart Deep** is half ours (v0.87, `docs/stoneheart-deep.md`): one big floor about weight, with the hall (heart, slab, chains, waystone, shortcuts), the balance (cart, ore, platforms) and the props (ceiling, plate), in stand-in art; still to come there: the track, the golems, the sand secret and its master. Under its slab, and in the **Drowned Archive**, the browser's simple floors, sealed until cleared. Seals raise the world level.
 - Six troubles: Pell's farmhouse on fire, Corbin's cart in the mud, Wenna's dry field, Ilse's frozen well, Dunstan's rockslide, Odo's caravan in the fog. Calls for help with an arrow, deeds with pictures, aftermaths, people who remember.
 - Darkness only in dungeons; no day and night. No map or minimap.
 
@@ -216,7 +216,7 @@ Pipeline for a zone:
 - The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
 - For Godot (`node tools/carto/people.cjs <cartografo.html> godot/assets/people`), the mage has no staff (Cartographer v899+): three poses (book, cast, run) with three variants each, and `palms.json` with where the hands are.
 
-Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `forge.cjs`), never by its dungeon generator.
+Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `forge.cjs`), never by its dungeon generator. Stoneheart Deep's ground is carved by `tools/carto/deep.py` (solids, heights and a stand-in picture; positions match `data/deep_data.gd`).
 
 ## Open issues to keep in mind
 
@@ -243,4 +243,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.86: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.87: one row per version in `docs/design.md`, newest on top.

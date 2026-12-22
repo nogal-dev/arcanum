@@ -23,7 +23,7 @@ func run(runner) -> void:
 
 ## A cleared dungeon floor, every magic at mastery 25 with no milestones picked, all seven runes readable.
 func _arena(runes := ALL) -> void:
-	await t.from_save("late", "deep1", Vector2(400, 225), {"milestones": null, "runes": runes.duplicate(true)})
+	await t.from_save("late", "deep2", Vector2(400, 225), {"milestones": null, "runes": runes.duplicate(true)})
 	for e in Run.E: e.hp = 0
 	await t.step(2)
 	P = main.world.player

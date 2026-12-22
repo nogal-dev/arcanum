@@ -191,7 +191,7 @@ func _torches() -> void:
 
 func _dungeon() -> void:
 	# the old dungeons are dark too, and your lights work there
-	await _go("deep1", Vector2(700, 850))
+	await _go("deep2", Vector2(700, 850))
 	await t.step(5)
 	await t.shot("v082-deep.png")
 	Hearth.conjure({"do": "lantern", "p": Run.P.position})

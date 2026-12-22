@@ -65,6 +65,8 @@ func setup(zone_id: String) -> void:
 	pic.scale = Vector2.ONE * (size.x / pic.texture.get_width())
 	pic.z_index = -10
 	add_child(pic)
+	# Stoneheart Deep's workings (v0.87), from DeepData
+	if def.has("deep"): Deep.build(self)
 	_add_solids()
 
 

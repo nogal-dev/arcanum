@@ -1,0 +1,317 @@
+extends RefCounted
+## v0.87: Stoneheart Deep, its hall, the balance and the props. Each gallery can be finished with what the mine has and
+## with earth. Run one part alone: node tools/godot/test.mjs deep <part>
+
+const PARTS := ["layout", "cart", "balance", "rock", "magic", "props", "painted", "ceiling", "slab", "waystone"]
+var t
+var main
+
+
+func run(runner) -> void:
+	t = runner
+	main = t.main
+	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in PARTS)
+	for part in PARTS:
+		if only.is_empty() or only.has(part):
+			print("   -- %s" % part)
+			await call("_" + part)
+			main.world.test_input = {}
+
+
+func _sq(x: float, y: float) -> Vector2: return Vector2(x, y) * DeepData.T
+
+
+func _go(p: Vector2, deep := {}) -> void:
+	main.world.test_input = {}
+	await t.from_save("late", "deep1", p, {"deep": deep.duplicate(true), "lights": {}})
+	for e in Run.E:
+		if e.trouble == "": e.hp = 0
+	await t.step(2)
+	Run.banner.t = 0.0
+
+
+func _until(cond: Callable, frames: int) -> bool:
+	for i in frames:
+		if cond.call(): return true
+		await t.step(1)
+	return cond.call()
+
+
+func _walk(way: Vector2) -> void:
+	main.world.test_input = {"move": way, "slots": [false, false, false, false], "aim": Run.P.position + way * 100}
+
+
+func _cast(el: String, at: Vector2, form := "ball") -> void:
+	Save.d.slots[0] = {"el": el, "form": form, "inf": null, "carry": []}
+	Rules.invalidate()
+	Run.cds[0] = 0
+	Run.P.mana = Run.P.max_mana
+	Spells.cast_slot(0, at.x, at.y)
+
+
+## Everything can be walked to, but the ledge; packs stand on open floor.
+func _layout() -> void:
+	await t.from_save("late", "deep1", _sq(60, 92), {"deep": {}})
+	await t.step(2)
+	var z: Zone = Run.zone
+	var bad: Array = Run.E.filter(func(e): return e.trouble == "" and z.bad_step(e.position, e.r))
+	t.check(bad.is_empty(), "every creature stands on open floor (%s)" % [bad.map(func(e): return e.position / 48)])
+	t.check(not z.bad_step(Run.P.position, Run.P.r), "and you arrive on open floor")
+	var seen := {}
+	var open := [Vector2i(Run.P.position / 24)]
+	seen[open[0]] = true
+	while not open.is_empty():
+		var c: Vector2i = open.pop_back()
+		for d in [Vector2i.UP, Vector2i.DOWN, Vector2i.LEFT, Vector2i.RIGHT]:
+			var q: Vector2i = c + d
+			if seen.has(q) or q.x < 0 or q.y < 0 or q.x >= 240 or q.y >= 192: continue
+			var p := (Vector2(q) + Vector2(.5, .5)) * 24
+			if z.bad_step(p, 12) or Heights.step(z, (Vector2(c) + Vector2(.5, .5)) * 24, p) != 0: continue
+			seen[q] = true
+			open.append(q)
+	var spots := {"lift": [33.5, 17], "load platform": [15.5, 18], "chute lever": [36.5, 32], "plate": [95, 19], "under the slab": DeepData.DOWN.at,
+		"inside of the balance's shortcut": [42.6, 33], "inside of the props' shortcut": [77.4, 33], "hall": [70, 52]}
+	for k in spots: t.check(seen.has(Vector2i(_sq(spots[k][0], spots[k][1]) / 24)), "you can walk to the %s" % k)
+	t.check(not seen.has(Vector2i(_sq(25, 11) / 24)), "but not to the counterweight, up on its ledge")
+	t.check(not seen.has(Vector2i(_sq(46.5, 36.2) / 24)), "nor through a shut shortcut")
+
+
+func _cart() -> void:
+	await _go(_sq(15.5, 27.6))
+	t.check(absf(Deep.w.cart.position.y / 48 - 29.1) < .3, "the cart waits on its rails")
+	await t.step(20)
+	await t.shot("v087-balance.png")
+	_walk(Vector2.DOWN)
+	t.check(await _until(func(): return Save.d.deep.cart < 20.7, 300), "walking against it pushes it to the bend (%.1f)" % Save.d.deep.cart)
+	_walk(Vector2.ZERO)
+	Run.P.position = _sq(13.6, 34)
+	await t.step(2)
+	_walk(Vector2.RIGHT)
+	t.check(await _until(func(): return Save.d.deep.cart < .1, 900), "and along, from its other side, to the chute (%.1f)" % Save.d.deep.cart)
+	_walk(Vector2.ZERO)
+	Run.P.position = _sq(36, 31.6)
+	await t.step(3)
+	t.check(Run.talk_to == "deep:ore", "by the chute's lever (%s)" % Run.talk_to)
+	await t.tap("interact")
+	t.check(Save.d.deep.ore, "the chute fills it")
+	await t.step(10)
+	await t.shot("v087-ore.png")
+	Run.P.position = _sq(37.2, 35.6)
+	await t.step(2)
+	Run.P.position = Deep.w.cart.position + Vector2(56, 0)
+	_walk(Vector2.LEFT)
+	t.check(await _until(func(): return Save.d.deep.cart > 20.2, 900), "full, it goes back to the bend (%.1f)" % Save.d.deep.cart)
+	_walk(Vector2.ZERO)
+	Run.P.position = Deep.w.cart.position + Vector2(0, 56)
+	await t.step(2)
+	_walk(Vector2.UP)
+	t.check(await _until(Deep.on_load, 900), "and up onto the platform (%.1f)" % Save.d.deep.cart)
+
+
+func _balance() -> void:
+	await _go(_sq(33.5, 21))
+	_walk(Vector2.UP)
+	await _until(func(): return Run.P.position.y < 17.5 * 48, 120)
+	_walk(Vector2.ZERO)
+	await t.step(120)
+	t.check(Deep.w.bal == DeepData.SAG, "with nothing on the other end, yours goes down (%.2f)" % Deep.w.bal)
+	await _go(_sq(33.5, 17), {"cart": 34.0})
+	await t.step(90)
+	t.check(Deep.w.bal == 0, "the empty cart weighs what you do")
+	await _go(_sq(33.5, 24), {"cart": 34.0, "ore": true})
+	await t.step(60)
+	t.check(Deep.w.bal == 0, "the brake holds while nobody stands on the platform")
+	Run.P.position = _sq(33.5, 17)
+	await t.step(60)
+	_walk(Vector2.DOWN)
+	await t.step(60)
+	t.check(Run.P.position.y < 20 * 48, "you can't walk off it halfway up")
+	_walk(Vector2.ZERO)
+	await t.step(60)
+	t.check(Deep.w.bal == 1 and Heights.level(Run.zone, Run.P.position) == 1, "the ore lifts you to the ledge")
+	await t.shot("v087-lift.png")
+	_walk(Vector2.UP)
+	await _until(func(): return Run.P.position.y < 11 * 48, 200)
+	_walk(Vector2.LEFT)
+	t.check(await _until(func(): return Run.talk_to == "deep:winch", 400), "and you walk to the counterweight")
+	_walk(Vector2.ZERO)
+	await t.step(20)
+	await t.shot("v087-winch.png")
+	await t.tap("interact")
+	t.check(Deep.done("balance"), "you let it go")
+	await t.step(75)
+	await t.shot("v087-glance.png")
+	t.check(Deep.w.gates.balance == null, "its shortcut opens")
+	await t.step(180)
+	t.check(not Deep.glancing() and Deep.w.lift.balance == 1.0, "a corner of the slab is up, and the view is back")
+	# down by the cliff, and the platform comes back level by itself
+	Run.P.position = _sq(25, 13)
+	await t.step(2)
+	_walk(Vector2.DOWN)
+	await _until(func(): return Run.P.position.y > 16 * 48, 200)
+	_walk(Vector2.ZERO)
+	await t.step(180)
+	t.check(Deep.w.bal == 0 and Heights.level(Run.zone, _sq(33.5, 17)) == 0, "with you down again, the platforms level out")
+
+
+## Earth's way: a rock for the load.
+func _rock() -> void:
+	await _go(_sq(15.5, 22.6))
+	main.world.test_input = {"aim": _sq(15.5, 15), "slots": [false, false, false, false]}
+	await t.step(3)
+	Run.P.aim = _sq(15.5, 15)
+	Conjure.open()
+	if Conjure.step() == "where": Conjure.choose("here")
+	if Conjure.step() == "element": Conjure.choose("earth")
+	Run.conj.pick_id = "rock"
+	Run.conj.steps += 1
+	await t.step(12)
+	await t.shot("v087-ghost.png")
+	Conjure.close()
+	Run.P.aim = _sq(15.5, 15)
+	t.conjure("earth", "create", "rock")
+	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 30)
+	Conjure.close()
+	t.check(not Hearth.rock.is_empty(), "earth raises a rock")
+	if Hearth.rock.is_empty(): return
+	t.check(Deep.box(DeepData.LOAD).has_point(Hearth.rock.p), "on the platform in front of you (%s)" % (Hearth.rock.p / 48))
+	t.check(Save.d.notes.has("hearth:rock"), "and the field notes keep it")
+	await t.shot("v087-rock.png")
+	Run.P.position = _sq(33.5, 17)
+	t.check(await _until(func(): return Deep.w.bal == 1, 200), "it lifts you, with no cart")
+	var was: Vector2 = Hearth.rock.p
+	Hearth.conjure({"do": "rock", "p": _sq(33, 11)})
+	await t.step(5)
+	t.check(Hearth.rock.p != was and Deep.load_on() == 0, "a second rock, and the first is gone")
+	# on the plate, a rock is not enough
+	await _go(_sq(95, 22))
+	Hearth.conjure({"do": "rock", "p": _sq(95, 19)})
+	await t.step(60)
+	t.check(not Deep.done("props"), "on the great plate, a rock is not enough")
+
+
+## Blows roll the cart: wind away from you, its lance toward you.
+func _magic() -> void:
+	await _go(_sq(29, 34), {"cart": 3.5})
+	_cast("wind", Deep.w.cart.position)
+	await t.step(120)
+	t.check(Save.d.deep.cart < 5, "a ball of wind rolls it on (%.1f)" % Save.d.deep.cart)
+	var s: float = Save.d.deep.cart
+	Run.P.position = Deep.w.cart.position - Vector2(190, 0)
+	_cast("wind", Deep.w.cart.position, "lance")
+	await t.step(120)
+	t.check(Save.d.deep.cart > s, "the wind's lance brings it to you (%.1f to %.1f)" % [s, Save.d.deep.cart])
+	s = Save.d.deep.cart
+	_cast("fire", Deep.w.cart.position)
+	await t.step(60)
+	t.check(Save.d.deep.cart == s, "fire does not move it")
+
+
+func _props() -> void:
+	await _go(_sq(95, 24))
+	await t.step(20)
+	await t.shot("v087-props.png")
+	for i in 3:
+		Run.P.position = _sq(95, 14 if i < 2 else 24)
+		_cast("steel", _sq(DeepData.PROPS[i][0], DeepData.PROPS[i][1]))
+		t.check(await _until(func(): return Deep.prop_gone(i), 120), "a ball knocks out prop %d" % i)
+	t.check(Deep.w.fall < 0, "three gone, and the ceiling still holds")
+	Run.P.position = _sq(96, 25)
+	_cast("fire", _sq(DeepData.PROPS[3][0], DeepData.PROPS[3][1]))
+	await t.step(50)
+	t.check(not Deep.prop_gone(3) and Deep.w.props[3].burn > 0, "fire takes a while to burn one through")
+	await t.shot("v087-burn.png")
+	t.check(await _until(func(): return Deep.w.fall >= 0, 200), "the last one, and the ceiling groans")
+	await t.step(100)
+	await t.shot("v087-creak.png")
+	var hp: float = Run.P.hp
+	Run.P.position = _sq(95, 31)
+	t.check(await _until(func(): return Deep.done("props"), 200), "it comes down on the plate")
+	t.check(Run.P.hp >= hp, "and out from under it, you are unhurt")
+	await t.step(280)
+	await t.shot("v087-fallen.png")
+	Run.P.position = _sq(95, 26)
+	await t.step(5)
+	await t.shot("v087-fallen.png")
+	t.check(Deep.w.lift.props == 1.0 and Deep.w.gates.props == null, "the slab's other corner lifts, and the shortcut opens")
+	# staying under it
+	await _go(_sq(95, 22), {"props": [0, 1, 2]})
+	hp = Run.P.hp
+	Deep._knock_out(3)
+	await _until(func(): return Deep.done("props"), 260)
+	t.check(Run.P.hp < hp * .7 and Run.P.hp > 0, "stay under it and it hurts (%d of %d)" % [Run.P.hp, hp])
+
+
+func _painted() -> void:
+	await _go(_sq(95, 31))
+	await t.step(20)
+	await t.shot("v087-painted.png")
+	_cast("steel", _sq(DeepData.PROPS[4][0], DeepData.PROPS[4][1]))
+	t.check(await _until(func(): return Deep.w.shut != null, 120), "a painted prop gone, and the way out comes down")
+	t.check(Run.zone.bad_step(_sq(95, 37.8), 12), "it is shut")
+	t.check(not Deep.done("props") and Deep.w.fall < 0, "the ceiling over the plate still holds")
+	await t.step(30)
+	await t.shot("v087-shut.png")
+	# (this save's balls seek: what the noise brought would draw them away)
+	for e in Run.E:
+		if e.trouble == "": e.hp = 0
+	Run.P.position = _sq(95, 34.4)
+	for i in 8:
+		if Deep.w.shut == null: break
+		_cast("steel", _sq(95, 37.8))
+		await t.step(40)
+	await t.step(3)
+	t.check(Deep.w.shut == null and not Run.zone.bad_step(_sq(95, 37.8), 12), "blows clear it: you are never locked in")
+
+
+func _ceiling() -> void:
+	await _go(_sq(95, 29))
+	_cast("steel", _sq(95, 19))
+	await t.step(60)
+	t.check(Deep.w.ceiling.c == 0, "only earth moves the ceiling")
+	for i in 6:
+		if Deep.w.fall >= 0: break
+		_cast("earth", _sq(95, 19))
+		await t.step(35)
+	t.check(Deep.w.fall >= 0, "blows of earth bring it down from afar, props and all")
+	await _until(func(): return Deep.done("props"), 260)
+	t.check(Deep.done("props") and Deep._held_up() == 0, "and the plate is down")
+
+
+func _slab() -> void:
+	await _go(_sq(60, 62))
+	await t.step(30)
+	await t.shot("v087-hall.png")
+	Run.P.position = _sq(60, 41)
+	await t.step(3)
+	t.check(Run.talk_to == "", "the slab is shut")
+	await _go(_sq(60, 40.6), {"done": ["balance", "props"]})
+	await t.step(30)
+	await t.shot("v087-open.png")
+	t.check(Run.talk_to == "deep:down", "two corners up, and there is room under it (%s)" % Run.talk_to)
+	await t.tap("interact")
+	await t.step(3)
+	t.check(Run.zone.id == "deep2", "down you go")
+	# the beat quickens
+	await _go(_sq(60, 62))
+	var n: int = Deep.w.beats
+	await t.step(600)
+	var slow: int = Deep.w.beats - n
+	Save.d.deep.done = ["balance", "props"]
+	n = Deep.w.beats
+	await t.step(600)
+	t.check(Deep.w.beats - n > slow, "the heart beats faster with each corner lifted (%d and %d in ten seconds)" % [slow, Deep.w.beats - n])
+
+
+func _waystone() -> void:
+	await _go(_sq(60, 70))
+	_walk(Vector2.UP)
+	t.check(await _until(func(): return not Save.d.deep.way.is_empty(), 300), "the waystone wakes as you pass")
+	_walk(Vector2.ZERO)
+	main.world.enter_zone("deep2", Vector2(700, 860))
+	await t.step(2)
+	Run.P.hp = 0
+	await t.step(2)
+	main.world.respawn()
+	await t.step(2)
+	t.check(Run.zone.id == "deep1" and Run.P.position.distance_to(Deep.at(DeepData.WAKE)) < 60, "falling below, you wake beside it")

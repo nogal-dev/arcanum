@@ -310,6 +310,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Forge.is_stand_in(e):
 		Forge.hit(e, el, String(opts.get("form", "")))
 		return
+	if Deep.is_stand_in(e):
+		Deep.hit(e, el, String(opts.get("form", "")))
+		return
 	if Spire.is_stand_in(e):
 		Spire.hit(e, el, String(opts.get("form", "")))
 		return

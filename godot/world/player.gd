@@ -153,6 +153,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	velocity = g[0]
 	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
+	velocity = Deep.gate(zone, position, velocity, dt, r)
 	var was := Heights.level(zone, position)
 	move_and_slide()
 	var fell := int(floorf(was - Heights.level(zone, position)))

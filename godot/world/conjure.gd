@@ -30,6 +30,7 @@ static func open() -> void:
 	if wheel().is_empty() or not Run.cfx.get("stream", {}).is_empty(): return
 	C.open = true
 	C.cast = -1.0
+	C.aim = Run.P.aim - Run.P.position
 	for i in 4: Spells.release(i)
 	C.place = ""
 	C.el = ""

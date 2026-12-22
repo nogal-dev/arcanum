@@ -41,6 +41,8 @@ const CAMP := [520.0, .9]
 const EMBER := [120.0, .4]
 const STALK_SECS := 60.0
 const MOST := 12              # torches and mushrooms a zone keeps; one more, and the oldest goes
+## A rock of your own: a weight that stays where you set it, one at a time.
+const ROCK_R := 29.0
 const DRINK := 8.0            # mana for putting out a fire of yours (less than a conjuring costs)
 
 const LINES := {
@@ -53,15 +55,16 @@ const LINES := {
 	"stalk": "A dry stalk grows. It would burn well.",
 	"shrooms": "Mushrooms glow in the dark. They will stay.",
 	"torch": "The stalk catches: a torch that stays lit.",
+	"rock": "A rock, heavy as two of you. It stays until you raise another.",
 	"out": "You take the fire back.",
 }
 ## What the wheel calls each one (Conjure.options).
 const NAMES := {
 	"campfire": "Campfire", "wisp": "Will-o'-wisp", "stirred": "Stir the wisp", "lantern": "Spark lantern", "lantern_off": "Let the sparks go",
-	"stalk": "Dry stalk", "shrooms": "Glowing mushrooms", "torch": "Torch",
+	"stalk": "Dry stalk", "shrooms": "Glowing mushrooms", "torch": "Torch", "rock": "Rock",
 }
 ## The ones made from nothing, anywhere: your last choice among them is remembered.
-const FREE := ["campfire", "wisp", "stirred", "lantern", "lantern_off", "stalk", "shrooms"]
+const FREE := ["campfire", "wisp", "stirred", "lantern", "lantern_off", "stalk", "shrooms", "rock"]
 const HUNTED := "Not while something hunts you."
 const HOMES := "Not here, among people's homes."
 const NO_ROOM := "No room for it here."
@@ -75,5 +78,6 @@ const NOTES := [
 	{"id": "lantern", "el": "lightning", "name": "Spark lantern", "line": "The brightest light. It drinks your mana until you conjure lightning again."},
 	{"id": "stalk", "el": "plant", "name": "Dry stalk", "line": "Grows anywhere and withers after a minute."},
 	{"id": "shrooms", "el": "plant", "name": "Glowing mushrooms", "line": "Plant, in the dark. A faint light that stays."},
+	{"id": "rock", "el": "earth", "name": "Rock", "line": "A weight that stays where you set it. One at a time: a new one, and the old one crumbles."},
 	{"id": "torch", "el": "fire", "name": "Stalk, then fire", "line": "A torch that stays lit. Absorbing its fire puts it out."},
 ]

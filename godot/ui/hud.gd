@@ -501,6 +501,11 @@ func _option_look(ci: Control, look: String, c: Vector2, el: String) -> void:
 		"stalk":
 			ci.draw_line(c + Vector2(0, 17), c + Vector2(0, -15), Color("#b09a52"), 4, true)
 			for q in 4: ci.draw_line(c + Vector2(0, 9 - q * 6), c + Vector2(11 * (1 if q % 2 else -1), 1 - q * 6), Color("#a8b45a"), 3.5, true)
+		"rock":
+			for q in [[1.0, "#5a4c3e", Vector2.ZERO], [.78, "#85786a", Vector2(-2, -2)], [.42, "#a89a88", Vector2(-5, -6)]]:
+				var pts := PackedVector2Array()
+				for k in 9: pts.append(c + q[2] + Vector2.from_angle(k * TAU / 9 + .2) * 18 * q[0] * (.86 + .22 * Effects.hh(k * 3.3)))
+				ci.draw_colored_polygon(pts, Color(q[1]))
 		"shrooms":
 			for q in [[Vector2(-6, 2), 10.0], [Vector2(9, 8), 6.5]]:
 				var p: Vector2 = c + q[0]

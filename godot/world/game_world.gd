@@ -88,6 +88,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Creatures.populate(self, id)
 	Spire.lay_mills(self, zone)
 	Forge.lay(self, zone)
+	Deep.lay(self, zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
@@ -128,6 +129,9 @@ func _physics_process(dt: float) -> void:
 	Save.d.played += dt
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
+	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
+	var away := Deep.glancing()
+	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
 	if walked:
@@ -140,7 +144,7 @@ func _physics_process(dt: float) -> void:
 		if Run.escort.t > KarmaData.ESCORT_LONG:
 			enter_zone(Run.escort.zone, Run.escort.at)
 			return
-	player.step(dt, false if walked else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked else t.get("dash", Input.is_action_pressed("dash")))
+	player.step(dt, false if walked else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
 
 	# casting: one action per slot; held forms run while their button is down
 	var unbroken := 1.0
@@ -150,7 +154,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked:
+	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away:
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4: Spells.release(i)
 	else:
@@ -200,6 +204,7 @@ func _physics_process(dt: float) -> void:
 		var vi := Spire.near_vane(zone, player.position)
 		if vi >= 0: Run.talk_to = "vane:%d" % vi
 	if Run.talk_to == "" and Forge.on(zone): Run.talk_to = Forge.near(zone, player.position)
+	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
@@ -217,12 +222,14 @@ func _physics_process(dt: float) -> void:
 	# the Sky Spire's wind, current and falls (v0.71); last, since it may take you to another floor
 	Spire.update(self, dt)
 	Forge.update(self, dt)
+	Deep.update(self, dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
 func _process(dt: float) -> void:
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
+	camera.offset += Deep.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt
@@ -236,6 +243,7 @@ func respawn() -> void:
 	# in the Sky Spire, at the last waystone you woke (v0.71)
 	var way := Spire.waystone_back(zone.id)
 	if way.is_empty(): way = Forge.waystone_back(zone.id)
+	if way.is_empty(): way = Deep.waystone_back(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(SpireData.BACK), Color("#cfe9ff"))

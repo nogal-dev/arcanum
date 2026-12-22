@@ -189,13 +189,15 @@ func _dungeon(d: Dictionary) -> void:
 			break
 		# the Ember Forge's floors are our own since v0.77: tests/forge.gd plays them, here only the Forgemother
 		if key == "forge" and n < 4: continue
+		# so is Stoneheart Deep's first since v0.87 (tests/deep.gd); under the slab, the old ones for now
+		if key == "deep" and n == 1: continue
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
 		world.enter_zone(id, Vector2(700, 860) if key != "forge" else Forge.at(ForgeData.FLOORS[5].up.at) + Vector2(0, -120))
 		await t.step(2)
 		var z: Dictionary = world.zone.def
 		t.check(z.get("dark", false) and Run.E.size() > 0, "%s: dark, %d creatures" % [Zone.shown_name(z), Run.E.size()])
-		if n == (3 if key == "spire" else 1): await _hazard(d.hazard)
-		if n == 1 and key == "deep":
+		if n == (3 if key == "spire" else 2 if key == "deep" else 1): await _hazard(d.hazard)
+		if n == 2 and key == "deep":
 			P.hp = P.max
 			await t.shot("v052-dungeon.png")
 		if n < 4:

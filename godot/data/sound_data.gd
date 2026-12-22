@@ -50,6 +50,8 @@ const SOUNDS := {
 	"thunder": {"db": 0, "pv": .04, "max": 1, "gap": 1.0},
 	"waystone": {"db": 0, "pv": 0, "max": 1, "gap": 1.0, "far": 1400},
 	"organ": {"db": 0, "pv": 0, "max": 4, "gap": .05, "far": 2600},
+	# Stoneheart Deep
+	"heart": {"db": 0, "pv": .03, "max": 2, "gap": .4, "far": 2600},
 	# a master's mana bursting out
 	"burst": {"db": 0, "pv": 0, "max": 1, "gap": 2.0},
 	"burst_magic": {"db": 0, "pv": 0, "max": 1, "gap": 2.0},

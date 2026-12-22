@@ -27,7 +27,7 @@ func run(runner) -> void:
 
 
 func _setup() -> void:
-	await t.from_save("mid", "deep1", Vector2(600, 860), {})
+	await t.from_save("mid", "deep2", Vector2(600, 860), {})
 	for e in Run.E: e.hp = 0
 	await t.step(2)
 	var cells := []
