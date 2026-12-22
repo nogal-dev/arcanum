@@ -12,6 +12,10 @@ extends Node2D
 ##   aside   optional: true for what stands free (a column, a block): it also goes to your left and right, still held
 ##   speed   () -> float, units a second
 ##   free    () -> bool, optional: can it be moved now?
+##   half    (way) -> float, optional: how far its edge is that way, for what isn't square; you then take hold anywhere
+##           along that side (long: (way) -> float, how far along)
+##   from    (p) -> bool, optional: can it be held from there?
+##   say     optional, the words of the prompt
 ##   push, pull   optional, both true: a puzzle's piece can go one way only. Pulling one never starts its puzzle again:
 ##           that belongs to the puzzle itself (a button in the floor as you come in, the owner's rule)
 ## rocks: what is carried: {p, r, weighs, body, age, put}; put (Vector2) is called when it is set down.
@@ -78,8 +82,15 @@ static func weight_held() -> int: return int(held.rock.weighs) if carrying() els
 
 # ---------------------------------------------------------------- taking hold
 
-static func _stand(thing: Dictionary, way: Vector2) -> Vector2:
-	return (thing.at.call() as Vector2) - way * (float(thing.r) + Run.P.r + GripData.GAP)
+static func _stand(thing: Dictionary, way: Vector2, along := 0.0) -> Vector2:
+	return (thing.at.call() as Vector2) - way * ((float(thing.half.call(way)) if thing.has("half") else float(thing.r)) + Run.P.r + GripData.GAP) + way.orthogonal() * along
+
+
+## Where along that side you are.
+static func _along(thing: Dictionary, way: Vector2, p: Vector2) -> float:
+	if not thing.has("long"): return 0.0
+	var most: float = thing.long.call(way)
+	return clampf((p - (thing.at.call() as Vector2)).dot(way.orthogonal()), -most, most)
 
 
 static func _free(thing: Dictionary) -> bool: return not thing.has("free") or thing.free.call()
@@ -97,11 +108,12 @@ static func near(P: Player) -> bool:
 	for th in things:
 		if not _free(th): continue
 		for way in th.sides.call():
-			var s := _stand(th, way)
+			var along := _along(th, way, P.position)
+			var s := _stand(th, way, along)
 			var d := P.position.distance_to(s)
-			if d < GripData.REACH and d < best and not Run.zone.bad_step(s, P.r - 2):
+			if d < GripData.REACH and d < best and not Run.zone.bad_step(s, P.r - 2) and (not th.has("from") or th.from.call(s)):
 				best = d
-				target = {"what": "push", "thing": th, "way": way}
+				target = {"what": "push", "thing": th, "way": way, "along": along}
 	return not target.is_empty()
 
 
@@ -192,7 +204,7 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	var m := P.move
 	P.move = Vector2.ZERO
 	P.slide = Vector2.ZERO
-	var s := _stand(th, way)
+	var s := _stand(th, way, held.along)
 	if P.position.distance_to(s) > 2:
 		P.position = P.position.move_toward(s, GripData.STEP_IN * dt)
 		return
@@ -210,7 +222,7 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 		var to: Vector2 = way.orthogonal() * held.side
 		var go: float = th.speed.call() * dt * GripData.PULLS
 		if Run.zone.bad_step(P.position + to * go, P.r - 1) or Heights.step(Run.zone, P.position, P.position + to * (go + P.r)) != 0: return
-		if th.shift.call(to, go): P.position = _stand(th, way)
+		if th.shift.call(to, go): P.position = _stand(th, way, held.along)
 		return
 	var d: float = held.go
 	if d == 0 or not th.get("push" if d > 0 else "pull", true): return
@@ -219,7 +231,7 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	if d < 0 and (Run.zone.bad_step(P.position + way * by, P.r - 1) or Heights.step(Run.zone, P.position, P.position + way * by - way * P.r) != 0): return
 	if not th.shift.call(way, by): return
 	if th.has("turn"): held.way = th.turn.call(way)
-	P.position = _stand(th, held.way)
+	P.position = _stand(th, held.way, held.along)
 
 
 ## A square block's four sides, for the things of zones to come.
@@ -279,6 +291,7 @@ class Words extends Node2D:
 		elif Grip.putting(): _say(GripData.HERE, key, Run.P.position + Vector2(0, 58))
 		elif Grip.carrying(): _say(GripData.PUT, key, Run.P.position + Vector2(0, 58))
 		elif Grip.target.get("what", "") == "carry": _say(GripData.LIFT, key, Grip.target.rock.p + Vector2(0, -Grip.target.rock.r - 22))
+		elif Grip.target.get("what", "") == "push" and Grip.target.thing.has("say"): _say(Grip.target.thing.say, key, Run.P.position + Vector2(0, -46))
 		elif Grip.target.get("what", "") == "push": _say(GripData.TAKE, key, Grip.target.thing.at.call() + Vector2(0, -Grip.target.thing.r - 22))
 
 	func _say(s: String, key: Dictionary, p: Vector2) -> void: Look.wtext(self, Look.BODY, 14, tr(s).format(key), p, Color("#ffd76a"))

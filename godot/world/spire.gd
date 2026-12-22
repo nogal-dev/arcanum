@@ -563,8 +563,10 @@ func _draw() -> void:
 	var pa: Dictionary = art().floors[str(n)]
 	if f.get("ground", false):
 		draw_rect(Rect2(Vector2.ZERO, zone.size), Color("#4a4136"))
-		for gx in range(0, int(zone.size.x), 96):
-			for gy in range(0, int(zone.size.y), 96):
+		# (only the pebbles on the screen: all of them, every frame, took most of the frame)
+		var seen := Deep.view(self).intersection(Rect2(Vector2.ZERO, zone.size))
+		for gx in range(snappedi(int(seen.position.x), 96), int(seen.end.x), 96):
+			for gy in range(snappedi(int(seen.position.y), 96), int(seen.end.y), 96):
 				var h := sin(gx * 12.9898 + gy * 78.233) * 43758.5453
 				var fr := h - floorf(h)
 				if fr < .4: draw_circle(Vector2(gx + fr * 80, gy + fmod(fr * 97, 1) * 80), 3, Color("#5a5044"))

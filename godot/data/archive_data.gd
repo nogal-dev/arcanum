@@ -62,10 +62,75 @@ const FLOORS := {
 		"lamps": [[7, 30], [17, 24], [17, 36], [30.4, 12], [33.2, 47], [39, 32], [55, 12], [61, 20], [55, 27], [61, 41], [55, 48], [99, 24], [99, 36.4], [109, 30]],
 		"page": [30.4, 46.4],
 	},
+	# (the third, v0.93: the quay stands at 3, a level over any tide. still: a stretch the tide doesn't reach; fixed: the
+	# spring's, always full; top: its brim; drop: the wall over the water, whose face shows how low it is)
+	3: {
+		"rooms": {
+			"sea": {"box": [18, 35, 12.5, 4], "flow": [1, 0], "top": 3.0, "drop": 3.0},
+			"lower": {"box": [30.5, 35, 11, 4], "flow": [1, 0], "still": true, "start": 3.0, "top": 3.0, "drop": 3.0},
+			"upper": {"box": [41.5, 35, 11, 4], "flow": [1, 0], "still": true, "start": .6, "top": 3.0, "drop": 3.0},
+			"spring": {"box": [52.5, 35, 13.5, 4], "flow": [0, 0], "still": true, "fixed": true, "start": 3.0, "top": 3.0, "drop": 3.0},
+			"shelves": {"box": [80, 22, 14, 22], "wheels": [[76, 29.2]], "start": 0.0, "flow": [0, 1]},
+		},
+		"rafts": [],
+		"bell": [21.4, 30.8], "bell2": [75.6, 36.8],
+		"bars": {},
+		"waystone": [10.6, 29.6], "wake": [11, 32],
+		"lamps": [[7, 35], [15, 27.4], [17.2, 33.6], [30, 30.6], [38, 27.2], [44, 29.6], [58.6, 30], [67, 29], [71, 30.4], [30, 23.2], [39.6, 14.8], [57, 15.4],
+			[75, 33.8], [79.2, 37.4], [86.2, 29], [86, 23], [95, 27.4], [100.6, 21]],
+	},
 }
 const RAFT_SPEED := 3.4       # squares a second, pulled apart or drifting back
 const LAMP := [300.0, .5]
 const YOUR_LIGHT := 470.0
+
+# ---------------------------------------------------------------- the canal (floor 3)
+
+## The canal's stretches from the sea to the spring, the gates between each two (x), and where each windlass stands.
+const CANAL := ["sea", "lower", "upper", "spring"]
+const CANAL_BOX := [18, 35, 48, 4]
+const GATES := [30.5, 41.5, 52.5]
+const WINDLASS_Y := 32.2
+const EVEN := .08             # two waters this close are level: the gate between them can be opened
+const POUR := 1.8             # how fast the water goes through an open gate (levels a second)
+## The monks' boat: half its size (squares), where it starts, where the chain takes its load, how much water floats it.
+const BOAT := [1.75, .95]
+const BOAT_AT := 22.5
+const DOCK := 62.8
+const FLOATS := .5
+const TOW := 150.0            # units a second, on the rope
+const DRAG := .9              # how fast it loses the way a wave gave it (a second)
+const HOIST := 2.6            # the seconds the chain takes to lift the load, and the great gate with it
+const GREAT_GATE := [68, 30, .9, 4]
+const CRANE := [66.7, 33.2]
+
+# ---------------------------------------------------------------- the shelves that float
+
+## Where each one starts (its centre) and its size, in squares. On the bottom, their backs are a level over the floor.
+const SHELVES := [{"at": [90, 41], "size": [4, 2]}, {"at": [82, 42], "size": [2, 4]}, {"at": [85, 26], "size": [4, 2]}]
+const SHELF_TOP := 2
+const SHELF_FLOATS := .6      # this much water over the floor lifts them
+const SHELF_PUSH := 92.0
+const SHELF_DRAG := 1.5
+const BUTTON := [77, 32.4]
+const RETURN := 1.5           # seconds to go down into the floor and come up where they started
+## What a wave, a jet or a gust does to a boat or a shelf: units a second for a full blow. Earth moves neither: they float.
+const SHOVES := ["water", "wind"]
+const SHOVE := 215.0
+
+# ---------------------------------------------------------------- the baths
+
+const MIRROR := [31, 11.5, 7, 2.35]
+const BOOKCASE := [43, 11.5, 8, 2.5]
+const BOOKS := ["fish", "moon", "key", "tree", "boat", "star", "eye"]
+const HIDDEN_ROOM := [40, 2, 14, 9.5]
+const COVER_FROM := [60, 2]   # plain rock of the same size, to cover it with
+const FOG := 45.0             # seconds the steam stays on the glass
+const WHITE := 30.0
+const BREATH := 2.4           # how near the glass (squares) your own breath shows, how often and for how long (seconds)
+const BREATH_EVERY := 5.0
+const BREATH_T := 2.2
+const SLIDES := 2.4
 
 # ---------------------------------------------------------------- words
 
@@ -87,3 +152,29 @@ const FILL_SAY := "The water rises to the brim."
 const EMPTY_SAY := "You drink the room dry. The floor shines."
 const FREEZE_SAY := "The water freezes over, thick enough to walk on."
 const THAW := "The ice gives way."
+
+const TOW_SAY := "[{key}] Take the tow rope"
+const GATE_SHUT := "[{key}] Let the water through"
+const GATE_STOP := "[{key}] Stop the water"
+const GATE_OPEN := "[{key}] Open the gate"
+const GATE_CLOSE := "[{key}] Shut the gate"
+const UNEVEN := "The water stands higher on one side, and holds the gate shut. It runs through now, until both are level."
+const LEVEL_SAY := "Both sides are level."
+const IN_THE_WAY := "The boat is in the way of the gate."
+const AGROUND := "There isn't enough water to float the boat."
+const ICED_IN := "The boat is caught in the ice."
+const HOISTED := "The chain takes the stones from the boat, and their weight lifts the great gate."
+const RESET_SAY := "[{key}] Press the stone"
+const RESET_DONE := "The shelves go down into the floor, and come up where they were."
+const ROLLS := "Afloat, a single shelf rolls under your feet."
+const SETTLED := "The shelves settle on the bottom."
+const MIRROR_NAME := "The mirror"
+const MIRROR_FOG := "The glass mists over. Someone drew on it with a finger."
+const MIRROR_WET := "The water runs down the glass, and leaves it clean."
+const MIRROR_WHITE := "Frost covers the glass, white from side to side."
+const MIRROR_DRY := "The glass dries. It is very clean."
+const MIRROR_NO := "Nothing stays on the glass."
+const BOOK_SAY := "[{key}] Pull the book"
+const BOOK_BACK := "[{key}] Push it back"
+const BOOKS_NO := "The three books slide back."
+const BOOKS_YES := "Something gives behind the wall. The bookcase moves aside."

@@ -269,7 +269,7 @@ static func toward(at: Vector2, moved: Vector2, ways: Array) -> int:
 
 ## The things that can be conjured at, in the order they are looked at: a trouble, a broken channel you have found, a
 ## river, or simply where you stand (your own fires and stalks count as that).
-const PLACES := ["here", "trouble", "break", "crossing", "flood"]
+const PLACES := ["here", "trouble", "break", "crossing", "flood", "mirror"]
 const RING := 230.0
 const FLICK := 26.0
 
@@ -310,6 +310,8 @@ static func _doing(el: String, verb: String) -> Array:
 	# a room of the Drowned Archive, by its water (v0.91)
 	var fl := Archive.answers(el, verb)
 	if not fl.is_empty(): kin.call("flood", ArchiveData.ROOM, Save.d.notes.has("archive:" + fl["do"]), "river", fl.p, func(): Archive.conjure(el, fl))
+	if ArchiveBaths.answers(verb) and ArchiveBaths.found():
+		kin.call("mirror", ArchiveData.MIRROR_NAME, ArchiveBaths.tried(el), "mirror", ArchiveBaths.glass(), func(): ArchiveBaths.conjure(el))
 	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
 	return out
 
@@ -349,6 +351,10 @@ static func update(dt: float) -> void:
 			# a secret takes the first thing created at it, whatever you meant
 			P.mana -= TroubleData.CONJURE.mana
 			ConjureFX.release(el, "create", C.at, _break_at(br), func(): Forge.conjure(el, br))
+			return
+		if ArchiveBaths.answers("create") and not ArchiveBaths.found() and (o.is_empty() or o[0].verb == "create"):
+			P.mana -= TroubleData.CONJURE.mana
+			ConjureFX.release(el, "create", C.at, ArchiveBaths.glass(), func(): ArchiveBaths.conjure(el))
 			return
 		if o.is_empty():
 			# nothing here answers: the circle cracks and crumbles, and takes no mana

@@ -320,6 +320,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if DeepHeart.is_stand_in(e):
 		DeepHeart.hit(e, el, String(opts.get("form", "")))
 		return
+	if Archive.is_stand_in(e):
+		Archive.hit(e, el, String(opts.get("form", "")))
+		return
 	if Spire.is_stand_in(e):
 		Spire.hit(e, el, String(opts.get("form", "")))
 		return

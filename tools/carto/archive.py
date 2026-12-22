@@ -1,6 +1,6 @@
-"""The Drowned Archive's two floors (v0.91), in stand-in art until the Cartographer's pieces come: built from boxes of
-floor at three levels (0 the drowned bottom, 1 a step, 2 dry even at high tide), stairs and bookcases.
-Writes godot/zones/archive1.json and archive2.json (solids, heights) and their pictures, godot/assets/archive/*.webp.
+"""The Drowned Archive's three floors (v0.91, v0.93), in stand-in art until the Cartographer's pieces come: built from
+boxes of floor at three levels (0 the drowned bottom, 1 a step, 2 dry even at high tide; the third floor has a fourth, 3,
+the quay over the canal), stairs and bookcases. Writes godot/zones/archive1.json to archive3.json (solids, heights) and their pictures, godot/assets/archive/*.webp.
 Positions are in squares and match godot/data/archive_data.gd; docs/drowned-archive.md has the plan.
 
     python tools/carto/archive.py
@@ -10,9 +10,9 @@ import numpy as np
 from PIL import Image
 
 T, PX = 48, 28
-WALL = 3          # rock and bookcases stand above any water
+WALL = 3          # rock and bookcases stand above any water (a floor may have its own)
 
-# floors: (x0, y0, x1, y1, level); stairs: (x, y, dx, dy), a square at level 1 that goes up along (dx, dy);
+# floors: (x0, y0, x1, y1, level); stairs: (x, y, dx, dy[, level]), a square at level 1 (or that one) that goes up along (dx, dy);
 # cases: bookcases, tall; rails: low, magic crosses them; wells: where stairs lead to the other floor (picture only)
 UPPER = {
     'w': 100, 'h': 64, 'name': 'archive1', 'seed': 91,
@@ -43,15 +43,30 @@ LOWER = {
     'rails': [],
     'wells': [(9, 22, 6, 5, 0, -1), (101, 22, 6, 5, 0, -1)],
 }
+# the canal between its quay and the rock, the monks' baths north of it, and the deep room where the shelves float
+CANAL = {
+    'w': 110, 'h': 48, 'name': 'archive3', 'seed': 93, 'wall': 4,
+    'floors': [(2, 30, 6, 34, 3), (6, 26, 16, 38, 3), (16, 28, 68, 35, 3), (18, 35, 66, 39, 0),   # the way in, the hall, the quay, the canal
+               (39, 24, 43, 28, 3), (28, 14, 58, 24, 3), (45, 10, 49, 14, 3), (41, 3, 53, 10, 3),  # the baths, and what is behind them
+               (68, 30, 74, 34, 3), (74, 28, 80, 38, 2),                                           # the great gate, the landing
+               (80, 22, 94, 44, 1), (84, 28, 87, 31, 2), (85, 22, 90, 24, 2),                      # the deep room and its two plinths
+               (94, 20, 102, 30, 2), (102, 22, 106, 26, 2)],                                       # the far ledge, and on
+    'stairs': [(73, y, -1, 0, 2) for y in range(30, 34)] + [(80, 35, -1, 0), (80, 36, -1, 0)],
+    'cases': [(6, 26, 13, 27.4), (6, 36.6, 12, 38), (19, 28, 31, 29.4), (45, 28, 58, 29.4), (28, 14, 29.4, 22), (56.6, 17, 58, 24),
+              (86, 36, 90, 37.4), (90, 31, 91.4, 36), (96, 28.6, 102, 30)],
+    'rails': [(18, 34.6, 66, 35)],
+    'wells': [],
+}
 
 
 def build(m):
     W, H = m['w'], m['h']
+    WALL = m.get('wall', 3)
     lv = np.full((H, W), WALL)
     for x0, y0, x1, y1, l in m['floors']: lv[y0:y1, x0:x1] = l
     ramps = []
-    for x, y, dx, dy in m['stairs']:
-        lv[y, x] = 1; ramps.append([x, y, dx, dy])
+    for x, y, dx, dy, *l in m['stairs']:
+        lv[y, x] = l[0] if l else 1; ramps.append([x, y, dx, dy])
     # walls: every square of rock, in boxes (runs in each row, joined with the same run above)
     rects, live = [], {}
     for j in range(H + 1):
@@ -75,6 +90,7 @@ def build(m):
 
 def picture(m, lv):
     W, H = m['w'], m['h']
+    WALL = m.get('wall', 3)
     rng = np.random.default_rng(m['seed'])
 
     def grain(s, k):
@@ -84,7 +100,7 @@ def picture(m, lv):
     y, x = np.mgrid[0:H * PX, 0:W * PX] / PX
     L = np.kron(lv, np.ones((PX, PX), int))
     g = grain(.35, 1) * .5 + grain(2, 2) * .3 + grain(9, 3) * .3
-    base = np.array([[52, 62, 62], [84, 84, 76], [118, 108, 90], [24, 25, 31]], float)[L]
+    base = np.array([[52, 62, 62], [84, 84, 76], [118, 108, 90]] + [[126, 114, 94]] * (WALL - 3) + [[24, 25, 31]], float)[L]
     img = base * (1 + .15 * g[..., None])
     # flagstones: courses of uneven height, each cut at its own places, so no pattern shows from afar
     cut, tone, top = np.zeros(L.shape, bool), np.ones(L.shape), 0
@@ -124,7 +140,7 @@ def picture(m, lv):
                     s = box(i, q + n, i + 1, q + n + .5); img[s] *= .62
                 elif dy == 0:
                     s = box(p, q, p + .3, q + 1) if dx == 1 else box(p + .7, q, p + 1, q + 1); img[s] *= .66
-    for i, j, dx, dy in m['stairs']:
+    for i, j, dx, dy, *_ in m['stairs']:
         for k in range(5):
             u = k / 5
             s = box(i, j + u, i + 1, j + u + .2) if dy else box(i + u, j, i + u + .2, j + 1)
@@ -165,3 +181,4 @@ def picture(m, lv):
 
 build(UPPER)
 build(LOWER)
+build(CANAL)

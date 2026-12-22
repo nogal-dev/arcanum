@@ -48,14 +48,14 @@ No lleva coraza (ya la llevan la Madre Forja y el Stoneheart): **se esconde en e
 
 La página de Thessaly (contrato de la Orden), en los depósitos, junto a lo que dejó el erudito que no volvió. Las gotas, anguilas y medusas.
 
-Las esclusas del paso 3 se cambiaron justo al aprobarse el diseño: confirmarlas antes de construirlas.
+Las esclusas del paso 3 las confirmó el dueño el 22 de diciembre.
 
-Descartado: una noria movida por la diferencia de agua entre dos salas (se parecía a los molinos de la Aguja).
+En reserva: una noria movida por el agua. Se cambió por las esclusas porque se parecía a los molinos de la Aguja, pero el dueño la ve fácil de entender: sirve para otro sitio con agua que corra.
 
 ## Construcción
 
 1. La primera mitad: el agua, el escritorio, los depósitos, la nave y el atajo. **Hecho en la v0.91**, con arte provisional.
-2. La segunda mitad: las esclusas (por confirmar), los estantes que flotan con su botón, y los baños con el espejo.
+2. La segunda mitad: las esclusas, los estantes que flotan con su botón, y los baños con el espejo. **Hecho en la v0.93**, con arte provisional.
 3. El Archivista y su sala.
 4. Pedir las piezas al Cartógrafo.
 
@@ -66,3 +66,7 @@ Decidido al construir, abierto a cambios cuando se juegue:
 - En lo hondo el agua te devuelve al último sitio seco y quita un 10 % de la vida. No mata.
 - Las criaturas del Archivo nadan: con la marea alta llegan a tu altura, y varadas van despacio.
 - La página de Thessaly está en el estante alto del sur, con lo que dejó el erudito.
+- El canal: la marea solo llega al primer tramo y sube la barca hasta el segundo; el último lo llena un manantial, un nivel por encima de cualquier marea. Una compuerta entre aguas desiguales no abre: el torno deja pasar el agua hasta que se igualan.
+- Si dejas abiertas las esclusas de atrás, el agua del manantial se va al mar y la última nunca se iguala.
+- Los estantes, sueltos y a flote, se vuelcan si los pisas (las balsas del escritorio van atadas). Por eso hay que bajar el agua. Solo encajan de una forma: el largo de atrás no pasa por el lado este.
+- El espejo no sale en la rueda de conjurar hasta que pruebas algo en él, como el canal roto de la Forja. También vale un hechizo de vapor lanzado al cristal.

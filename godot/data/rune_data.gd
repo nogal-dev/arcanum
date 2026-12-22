@@ -54,7 +54,7 @@ const TWIN_OFF := 55.0
 ## The provisional chests (until the dungeons get their secrets): one rune each.
 const CHESTS := [
 	{"id": "forge", "zone": "forge2", "x": 1584, "y": 160, "rune": "trail"},  # the hidden room behind the second furnace (v0.77.1)
-	{"id": "archive", "zone": "archive3", "x": 1280, "y": 130, "rune": "resonance"},
+	{"id": "archive", "zone": "archive3", "x": 2256, "y": 288, "rune": "resonance"},  # behind the bookcase in the monks' baths (v0.93)
 	{"id": "spire", "zone": "spire3", "x": 1776, "y": 576, "rune": "step"},  # the hidden room behind the rod (v0.72)
 	{"id": "deep", "zone": "deep1", "x": 5232, "y": 2304, "rune": "inversion"},  # behind the sand counterweight's door (v0.89)
 	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "rune": "seeking"},

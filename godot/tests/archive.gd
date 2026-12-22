@@ -1,9 +1,11 @@
 extends RefCounted
 ## v0.91: the Drowned Archive's water and its first half. The scriptorium can be crossed by trapping the high tide, by
 ## riding a raft up, with water and with frost; the stacks, by running between tides and trapping the low one.
+## v0.93: its second half. The boat goes up the canal by its gates; the shelves are pushed into place and settle; the mirror.
 ## Run one part alone: node tools/godot/test.mjs archive <part>
 
-const PARTS := ["layout", "tide", "rafts", "ride", "deep", "swim", "shelf", "sluice", "stacks", "magic", "frost", "bar", "stairs", "waystone", "page"]
+const PARTS := ["layout", "tide", "rafts", "ride", "deep", "swim", "shelf", "sluice", "stacks", "magic", "frost", "bar", "stairs", "waystone", "page",
+	"canal", "locks", "gates", "wave", "float", "sokoban", "back", "ice", "mirror", "books"]
 var t
 var main
 
@@ -27,7 +29,7 @@ func _go(n: int, p: Vector2, extra := {}, phase := 0.0) -> void:
 	main.world.test_input = {}
 	Archive.phase = phase
 	await t.from_save("late", "archive%d" % n, p, {"archive": extra.duplicate(true), "lights": {}})
-	for e in Run.E: e.hp = 0
+	for e in Run.E: if e.trouble == "": e.hp = 0
 	await t.step(2)
 	Run.banner.t = 0.0
 
@@ -245,7 +247,7 @@ func _stacks() -> void:
 	t.check(await _path([[78, 17], [86, 16]], 400), "from where the way goes on")
 	_walk(Vector2.RIGHT)
 	await t.step(60)
-	t.check(Run.zone.id == "archive3", "to the floors still to be remade (%s)" % Run.zone.id)
+	t.check(Run.zone.id == "archive3", "to the canal (%s)" % Run.zone.id)
 
 
 ## Water, conjured and absorbed.
@@ -337,3 +339,290 @@ func _page() -> void:
 	t.check(Run.zone.get_node_or_null("Page") != null, "Thessaly's page lies on a high shelf")
 	await t.shot("v091-page.png")
 	t.check(Heights.level(Run.zone, Vector2(GuildData.PAGE_AT[0], GuildData.PAGE_AT[1])) == 2, "dry even at high tide")
+
+
+# ---------------------------------------------------------------- the second half (v0.93)
+
+func _canal() -> void:
+	await t.from_save("late", "archive3", _sq(11, 32), {"archive": {}})
+	await t.step(2)
+	var bad: Array = Run.E.filter(func(e): return e.trouble == "" and Run.zone.bad_step(e.position, e.r))
+	t.check(bad.is_empty() and Run.E.size() > 12, "the canal: %d creatures, all on open floor %s" % [Run.E.size(), bad.map(func(e): return e.position / 48)])
+	await _go(3, _sq(11, 32))
+	var r := _reach(Run.P.position)
+	t.check(_has(r, 60, 31) and _has(r, 50, 20), "the quay and the baths can be walked to")
+	t.check(not _has(r, 30, 37) and not _has(r, 71, 32) and not _has(r, 47, 6), "the water, what is past the great gate, and behind the bookcase, not")
+	await t.shot("v093-canal.png")
+	Run.P.position = _sq(22, 33.9)
+	Archive.phase = 0.0
+	_room("sea").level = 0.0
+	await t.step(3)
+	t.check(Run.talk_to == "grip", "by the boat, its rope (%s)" % Run.talk_to)
+	await t.tap("interact")
+	_walk(Vector2.RIGHT)
+	await t.step(40)
+	t.check(ArchiveLocks._d().x == ArchiveData.BOAT_AT, "aground at low tide, it doesn't move")
+	await t.shot("v093-aground.png")
+
+
+## Pulls the boat east by its rope to this x, in squares.
+func _pull(x: float, frames := 600) -> bool:
+	if not Grip.busy():
+		Run.P.position = Vector2(ArchiveLocks.boat().x, 33.9 * 48)
+		_walk(Vector2.ZERO)
+		await t.step(2)
+		await t.tap("interact")
+	for i in frames:
+		if ArchiveLocks._d().x >= x: break
+		_walk(Vector2.RIGHT)
+		await t.step(1)
+	_walk(Vector2.ZERO)
+	return ArchiveLocks._d().x >= x
+
+
+func _turn(i: int) -> void:
+	if Grip.busy(): await t.tap("interact")
+	Run.P.position = ArchiveLocks.windlass(i) + Vector2(0, -44)
+	await t.step(2)
+	t.check(Run.talk_to == "archive:gate:%d" % i, "by windlass %d (%s)" % [i + 1, Run.talk_to])
+	await t.tap("interact")
+
+
+## The whole way, as anyone would: level, open, through, shut, and the next.
+func _locks() -> void:
+	await _go(3, _sq(21, 32))
+	Archive.phase = ArchiveData.TIDE.low + ArchiveData.TIDE.rise
+	_room("sea").level = 2.0
+	await _turn(0)
+	t.check(ArchiveLocks._d().pour[0] and not ArchiveLocks._d().open[0], "uneven, it lets the water through")
+	await t.step(20)
+	await t.shot("v093-pour.png")
+	await t.step(100)
+	t.check(ArchiveLocks.level_with(0), "until both sides are level (%.2f %.2f)" % [_room("sea").level, _room("lower").level])
+	await _turn(0)
+	t.check(ArchiveLocks._d().open[0], "and then the gate opens")
+	Archive.phase = ArchiveData.TIDE.low + ArchiveData.TIDE.rise
+	t.check(await _pull(33.6), "the boat is towed through (%.1f)" % ArchiveLocks._d().x)
+	await t.shot("v093-tow.png")
+	Archive.phase = ArchiveData.TIDE.low + ArchiveData.TIDE.rise
+	t.check(not await _pull(41, 120), "and stops at the next gate (%.1f)" % ArchiveLocks._d().x)
+	await _turn(0)
+	t.check(not ArchiveLocks._d().open[0], "shut behind it")
+	Archive.phase = 0.0
+	await t.step(120)
+	t.check(_room("lower").level > 1.8, "the tide goes, and the boat's water stays")
+	await _turn(1)
+	await t.step(150)
+	t.check(absf(_room("lower").level - _room("upper").level) < .05 and _room("upper").level > 1, "between two still waters, each gives half (%.2f)" % _room("upper").level)
+	await _turn(1)
+	t.check(await _pull(45), "through the second")
+	await _turn(1)
+	await _turn(2)
+	await t.step(260)
+	t.check(_room("upper").level > 2.9, "the spring lifts it to the top (%.2f)" % _room("upper").level)
+	await _turn(2)
+	t.check(await _pull(62.7), "through the third (%.1f)" % ArchiveLocks._d().x)
+	await _pull(62.9, 20)
+	await t.step(50)
+	t.check(ArchiveLocks._d().done, "the chain takes its load")
+	await t.shot("v093-hoist.png")
+	await t.step(150)
+	t.check(await _path([[66, 30.6], [71, 32], [76, 31]], 500), "and the great gate is open (%s)" % (Run.P.position / 48))
+	main.world.enter_zone("archive3", _sq(66, 31))
+	await t.step(2)
+	t.check(_has(_reach(Run.P.position), 77, 31), "it stays open")
+
+
+## A gate with the boat in it won't shut; and left open behind, the water never gets to the top.
+func _gates() -> void:
+	await _go(3, _sq(30.5, 31), {"locks": {"lv": {"lower": 3.0, "upper": 3.0}, "open": [false, true, false], "pour": [false, false, false], "x": 41.5, "done": false}})
+	await _turn(1)
+	t.check(ArchiveLocks._d().open[1], "the boat is in the way")
+	await _go(3, _sq(30.5, 31), {"locks": {"lv": {"lower": 1.0, "upper": 1.0}, "open": [true, true, false], "pour": [false, false, true], "x": 45.0, "done": false}})
+	Archive.phase = ArchiveData.TIDE.low + ArchiveData.TIDE.rise
+	await t.step(200)
+	t.check(not ArchiveLocks.level_with(2), "with the gates behind it open, the spring runs away to the sea (%.2f)" % _room("upper").level)
+	t.check(ArchiveLocks._d().x == 45.0, "and the boat stays where it is")
+
+
+## With water: fill, and a wave sends it along.
+func _wave() -> void:
+	await _go(3, _sq(26, 33.9), {"locks": {"lv": {"lower": 0.5, "upper": 3.0}, "open": [false, false, false], "pour": [false, false, false], "x": 33.4, "done": false}})
+	Run.P.position = _sq(36, 33.9)
+	await t.conjure("water", "create", "flood")
+	await t.step(260)
+	t.check(_room("lower").level == 3, "conjured, water fills one stretch to its brim (%.2f)" % _room("lower").level)
+	ArchiveLocks._d().open[1] = true
+	Run.P.position = _sq(30, 33.9)
+	var e: Enemy = Archive.w.boat.e
+	Combat.hit_enemy(e, 10, "earth", {}, {"form": "wave"})
+	await t.step(20)
+	t.check(ArchiveLocks._d().x == 33.4, "a stone doesn't move it")
+	for k in 4:
+		Run.P.position = Vector2(e.position.x - 130, 33.9 * 48)
+		Combat.hit_enemy(e, 10, "water", {}, {"form": "wave"})
+		await t.step(60)
+	t.check(ArchiveLocks._d().x > 42, "a wave sends it along (%.1f)" % ArchiveLocks._d().x)
+	var x: float = ArchiveLocks._d().x
+	Run.P.position = _sq(47, 33.9)
+	await t.conjure("frost", "create", "flood")
+	await t.step(200)
+	t.check(not ArchiveLocks.afloat(), "in the ice it is caught (%.1f)" % (ArchiveLocks._d().x - x))
+
+
+func _shelf_room(level: float, at: Array, open := false, kept = null) -> void:
+	var d := {"locks": {"lv": {}, "open": [false, false, false], "pour": [false, false, false], "x": 63.0, "done": true}, "rooms": {"shelves": {"open": open, "level": level}}}
+	if kept != null: d.shelves = kept
+	await _go(3, _sq(at[0], at[1]), d)
+
+
+## They float at high water, and lie on the bottom without it.
+func _float() -> void:
+	await _shelf_room(0.0, [77, 31])
+	t.check(Run.talk_to == "" or not Run.talk_to.begins_with("archive:wheel"), "on the landing")
+	var r := _reach(Run.P.position)
+	t.check(_has(r, 88, 33) and _has(r, 85, 34), "down the steps, the dry floor")
+	t.check(not _has(r, 98, 25) and not _has(r, 85.5, 29.5), "but neither the plinths nor the far ledge")
+	await t.shot("v093-shelves-dry.png")
+	await _shelf_room(2.0, [83.9, 27.6])
+	await t.step(3)
+	t.check(Run.P.tide_slows() and not Archive.deep(Run.zone, Run.P.position), "at high water you wade")
+	t.check(Run.talk_to == "grip", "and a shelf can be taken hold of (%s)" % Run.talk_to)
+	await t.tap("interact")
+	var q: Dictionary = Archive.w.shelves[2]
+	var was: Vector2 = q.p
+	_walk(Vector2.RIGHT)
+	await t.step(60)
+	t.check(q.p.x > was.x + 50 and absf(q.p.y - was.y) < 1 and Grip.pushing(), "sideways (%s)" % ((q.p - was) / 48))
+	await t.shot("v093-shelf-hold.png")
+	_walk(Vector2.UP)
+	await t.step(15)
+	t.check(q.p.y < was.y, "and ahead (%s)" % ((q.p - was) / 48))
+	await t.tap("interact")
+	_walk(Vector2.ZERO)
+	await t.step(40)
+	var c: Vector2 = (q.p - q.size / 2) / 48
+	t.check(c == c.round(), "let go, it comes square with the floor (%s)" % c)
+	# on its back when the water comes
+	await _shelf_room(0.0, [82, 42])
+	Run.P.position = _sq(82, 42)
+	await t.step(2)
+	t.check(Heights.level(Run.zone, Run.P.position) == 2, "on the bottom, its back is a level up")
+	_room("shelves").to = 2.0
+	await t.step(120)
+	t.check(Heights.level(Run.zone, Run.P.position) == 1 and not Run.zone.bad_step(Run.P.position, 10), "when it floats, it rolls you off (%s)" % (Run.P.position / 48))
+
+
+## Moves a shelf through these places (its centre, in squares) by hand, as far as the rules let it.
+func _shove(i: int, pts: Array) -> bool:
+	var q: Dictionary = Archive.w.shelves[i]
+	for p in pts:
+		var to := _sq(p[0], p[1])
+		for k in 600:
+			var d: Vector2 = to - q.p
+			if d.length() < 1: break
+			var way := Vector2(signf(d.x), 0) if absf(d.x) > 1 else Vector2(0, signf(d.y))
+			if not ArchiveShelves._move(q, way * minf(1.6, absf(d.dot(way))), Run.P): return false
+			if k % 40 == 0: await t.step(1)
+	return true
+
+
+## The one way they fit: the near one across to the far side, the two from the far end to the landing and between the plinths.
+func _sokoban() -> void:
+	await _shelf_room(2.0, [81, 33])
+	t.check(not await _shove(0, [[90, 38.6], [88.5, 38.6], [88.5, 30]]), "the long one doesn't pass by the east")
+	await _shelf_room(2.0, [92.6, 40])
+	t.check(await _shove(2, [[92, 26], [92, 23]]), "the near one goes to the far ledge")
+	t.check(await _shove(1, [[82, 38], [84, 38], [84, 33], [88, 33], [88, 26], [86, 26]]), "the tall one goes round, between the plinths %s" % (Archive.w.shelves[1].p / 48))
+	t.check(await _shove(0, [[88, 41], [88, 39], [84, 39], [84, 33], [82, 33], [82, 29]]), "and the long one, to the landing %s" % (Archive.w.shelves[0].p / 48))
+	Run.P.position = _sq(78, 34)
+	await t.step(30)
+	t.check(not _has(_reach(Run.P.position), 98, 25), "afloat, they are no way across")
+	await t.shot("v093-shelves-placed.png")
+	_room("shelves").to = 0.0
+	await t.step(160)
+	t.check(await _path([[78, 29], [85.6, 29], [86, 23], [98, 23]], 900), "settled, you walk over them (%s)" % (Run.P.position / 48))
+	await t.shot("v093-ledge.png")
+	_walk(Vector2.RIGHT)
+	await t.step(120)
+	t.check(Run.zone.id == "archiveboss", "to the reading room (%s)" % Run.zone.id)
+
+
+## The stone in the floor.
+func _back() -> void:
+	await _shelf_room(0.0, [77, 32.5], false, [[90, 41], [88, 33], [92, 23]])
+	await t.step(2)
+	t.check(Archive.w.shelves[2].p == _sq(92, 23), "they are kept where they were left")
+	t.check(Run.talk_to == "archive:reset", "by the stone (%s)" % Run.talk_to)
+	await t.shot("v093-button.png")
+	await t.tap("interact")
+	await t.step(100)
+	t.check(range(3).all(func(i): return Archive.w.shelves[i].p == Archive.at(ArchiveData.SHELVES[i].at)), "pressed, they go back by themselves, dry as it is")
+	t.check(not Archive.w.shelves[2].on and Heights.level(Run.zone, _sq(85, 26)) == 2, "and lie as before")
+
+
+## Frost: straight across. Waves move the shelves.
+func _ice() -> void:
+	await _shelf_room(2.0, [78.4, 33])
+	var q: Dictionary = Archive.w.shelves[2]
+	Run.P.position = _sq(81, 26)
+	Combat.hit_enemy(q.e, 10, "water", {}, {"form": "wave"})
+	await t.step(90)
+	t.check(q.p.x > _sq(86, 0).x, "a wave sends a shelf away from you (%.1f)" % (q.p.x / 48))
+	Run.P.position = _sq(78.4, 33)
+	await t.conjure("frost", "create", "flood")
+	await t.step(200)
+	t.check(_has(_reach(Run.P.position), 98, 25), "frozen, the room is a floor to the far ledge")
+
+
+func _mirror() -> void:
+	await _go(3, _sq(34, 15.4))
+	for k in 240:
+		await t.step(1)
+		if Archive.w.baths.breath > 1.0: break
+	t.check(Archive.w.baths.breath > 1.0, "your breath shows on the glass")
+	await t.shot("v093-breath.png")
+	t.check(not Conjure.options("steam").any(func(o): return o.place == "mirror"), "it isn't offered: it is a secret")
+	await t.conjure("wind")
+	await t.step(200)
+	t.check(ArchiveBaths.found() and Archive.w.baths.fog == 0, "the first try finds it, and wind leaves nothing")
+	await t.conjure("frost", "create", "mirror")
+	await t.step(230)
+	t.check(Archive.w.baths.white > 0, "frost covers it")
+	await t.shot("v093-frosted.png")
+	await t.conjure("steam", "create", "mirror")
+	await t.step(290)
+	t.check(Archive.w.baths.fog > 0 and Archive.w.baths.white == 0, "steam mists it, and there they are")
+	await t.shot("v093-mirror.png")
+	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "ball"})
+	t.check(Archive.w.baths.fog == 0, "a ball of fire dries it")
+	Combat.hit_enemy(Archive.w.baths.e, 10, "steam", {}, {"form": "ball"})
+	t.check(Archive.w.baths.fog > 0, "and one of steam mists it too")
+
+
+func _books() -> void:
+	await _go(3, _sq(46, 15.2))
+	var o := ArchiveBaths.order()
+	t.check(o.size() == 3 and o[0] != o[1] and o[1] != o[2] and o[0] != o[2], "three books, %s" % [o.map(func(i): return ArchiveData.BOOKS[i])])
+	var go := func(i: int) -> void:
+		Run.P.position = Vector2(ArchiveBaths.book_at(i).x, 15.0 * 48)
+		await t.step(2)
+		t.check(Run.talk_to == "archive:book:%d" % i, "by the %s (%s)" % [ArchiveData.BOOKS[i], Run.talk_to])
+		await t.tap("interact")
+	for i in [o[1], o[0], o[2]]: await go.call(i)
+	await t.step(60)
+	t.check(Archive.w.baths.out.is_empty() and not ArchiveBaths.solved(), "in another order they slide back")
+	await go.call(o[0])
+	await go.call(o[1])
+	await t.shot("v093-books.png")
+	await go.call(o[2])
+	t.check(ArchiveBaths.solved(), "in theirs, the bookcase gives")
+	await t.step(170)
+	t.check(await _path([[47, 15], [47, 7.1]], 300), "and there is a way behind it (%s)" % (Run.P.position / 48))
+	Run.P.position = _sq(47, 7.05)
+	await t.step(5)
+	await t.shot("v093-chest.png")
+	t.check(Chests.near(Run.zone, Run.P.position) == "archive", "to the chest")
+	main.world.enter_zone("archive3", _sq(46, 16))
+	await t.step(2)
+	t.check(_has(_reach(Run.P.position), 47, 8), "it stays so")

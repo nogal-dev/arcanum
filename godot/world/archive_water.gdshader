@@ -8,6 +8,7 @@ uniform vec2 whole;    // the floor's size, in squares
 uniform float level = 0.0;
 uniform float ice = 0.0;
 uniform vec2 flow = vec2(0.0);
+uniform float drop = 0.0; // the quay over it: the wall's face, north, shows as far down as the water
 
 float ground(vec2 p) { return texture(heights, p / whole).r * 255.0; }
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
@@ -25,7 +26,8 @@ float gleam(vec2 p) {
 void fragment() {
 	vec2 p = at + UV * box;
 	float depth = level - ground(p);
-	if (depth < .02) discard;
+	float face = max(0.0, drop - level) * .42;
+	if (depth < .02 || p.y - at.y < face) discard;
 	vec2 q = p - flow * TIME * 1.4;
 	float shore = 0.0;
 	for (int k = 0; k < 8; k++) {
@@ -33,6 +35,7 @@ void fragment() {
 		vec2 o = vec2(cos(a), sin(a)) * (.2 + .07 * sin(TIME * 1.3 + p.x * 2.0 + p.y * 1.4));
 		if (ground(p + o) >= level - .02) shore += .25;
 	}
+	if (drop > 0.0) shore += 1.0 - smoothstep(.04, .2, p.y - at.y - face);
 	shore = min(shore, 1.0);
 	vec3 shallow = vec3(.24, .50, .56), deep = vec3(.035, .13, .20);
 	float k = smoothstep(0.0, 2.0, depth);
