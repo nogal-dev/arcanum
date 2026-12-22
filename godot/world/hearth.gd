@@ -13,7 +13,7 @@ static var camp := {}
 static var wisp := {}
 static var lantern := false
 static var stalks: Array = []
-## Your rock (v0.87), one at a time: {p, age, body}. It stays until you conjure another, or leave.
+## Your rock (v0.87), one at a time, among Grip.rocks. It stays until you conjure another, or leave.
 static var rock := {}
 var _over: Node2D
 
@@ -136,15 +136,20 @@ static func _place(what: String, r: float) -> Dictionary:
 
 ## Why it can't go at p ("" if it can): there is no room, or a wall between.
 static func no_spot(what: String, p: Vector2) -> String:
+	if what == "campfire" and Settle.in_house(Run.zone.id, p): return HearthData.HOMES
+	# (your rock makes way for the next one)
+	return clear_at(p, HearthData.PLACED[what], rock.body if what == "rock" and not rock.is_empty() else null)
+
+
+## Is there room at p for something this wide, in sight of you? but: a body that doesn't count.
+static func clear_at(p: Vector2, r: float, but: StaticBody2D = null) -> String:
 	var zone := Run.zone
 	if not Rect2(Vector2.ONE * 30, zone.size - Vector2.ONE * 60).has_point(p): return HearthData.NO_ROOM
-	# (your rock makes way for the next one)
-	var old: bool = what == "rock" and not rock.is_empty()
-	if old: rock.body.collision_layer = 0
-	var full: bool = zone.bad_step(p, HearthData.PLACED[what])
-	if old: rock.body.collision_layer = Zone.L_WALK
+	var was := but.collision_layer if but != null else 0
+	if but != null: but.collision_layer = 0
+	var full: bool = zone.bad_step(p, r)
+	if but != null: but.collision_layer = was
 	if full: return HearthData.NO_ROOM
-	if what == "campfire" and Settle.in_house(zone.id, p): return HearthData.HOMES
 	var q := PhysicsRayQueryParameters2D.create(Run.P.position, p, Zone.L_MAGIC)
 	return "" if zone.get_world_2d().direct_space_state.intersect_ray(q).is_empty() else HearthData.HIDDEN
 
@@ -171,8 +176,8 @@ static func conjure(a: Dictionary) -> void:
 			stalks.append({"p": p, "left": HearthData.STALK_SECS, "age": 0.0})
 		"rock":
 			el = "earth"
-			if not rock.is_empty(): rock.body.queue_free()
-			rock = {"p": p, "age": 0.0, "body": Deep._disc(Run.zone, p, HearthData.ROCK_R, Zone.L_WALK)}
+			if not rock.is_empty(): Grip.drop_rock(rock)
+			rock = Grip.add_rock(p, HearthData.ROCK_R, HearthData.ROCK_WEIGHS)
 			Sound.play("hit_earth", p)
 			Deep.rock_set(p)
 		"shrooms":
@@ -236,7 +241,6 @@ static func update(dt: float) -> void:
 		s.left -= dt
 		s.age += dt
 	stalks = stalks.filter(func(s): return s.left > 0)
-	if not rock.is_empty(): rock.age += dt
 	if not wisp.is_empty():
 		wisp.left -= dt
 		var to: Vector2 = P.position + Vector2(34 * cos(Run.time * .9), -38 + 10 * sin(Run.time * 1.7))
@@ -337,7 +341,6 @@ func _draw() -> void:
 		for q in 5: draw_line(s.p, s.p + Vector2.from_angle(q * TAU / 5 + .4) * 19 * g, c.darkened(.25), 5, true)
 		draw_circle(s.p, 9 * g, c)
 		draw_circle(s.p, 5 * g, c.lightened(.25))
-	if not rock.is_empty(): _draw_rock()
 	if not camp.is_empty(): _draw_camp(lit)
 
 
@@ -346,17 +349,21 @@ func _draw_ghost() -> void:
 	var C: Dictionary = Run.conj
 	if not Conjure.is_open() or C.act not in HearthData.PLACED: return
 	var aiming := Conjure.step() == "spot"
-	var c := Color("#ff5a4a") if aiming and C.spot_no != "" else Color(MagicData.ELEMENTS[C.el].c).lightened(.2)
-	var p: Vector2 = C.spot
-	if aiming:
-		var R := HearthData.PLACE_REACH
-		_over.draw_circle(Run.P.position, R, Color(MagicData.ELEMENTS[C.el].c, .05))
-		for q in 48: _over.draw_arc(Run.P.position, R, q * TAU / 48, (q + .5) * TAU / 48, 4, Color(MagicData.ELEMENTS[C.el].c, .5), 2, true)
-	for s in _shape(C.act):
+	var c := Color(MagicData.ELEMENTS[C.el].c)
+	draw_spot(_over, _shape(C.act), C.spot, c.lightened(.2), aiming and C.spot_no != "", HearthData.PLACE_REACH if aiming else 0.0)
+
+
+## A shape where it would go (red where it can't), and how far you reach.
+static func draw_spot(ci: CanvasItem, shape: Array, p: Vector2, c: Color, no: bool, reach: float) -> void:
+	if reach > 0:
+		ci.draw_circle(Run.P.position, reach, Color(c, .05))
+		for q in 48: ci.draw_arc(Run.P.position, reach, q * TAU / 48, (q + .5) * TAU / 48, 4, Color(c, .5), 2, true)
+	if no: c = Color("#ff5a4a")
+	for s in shape:
 		for i in s.size(): s[i] += p
-		_over.draw_colored_polygon(s, Color(c, .34))
+		ci.draw_colored_polygon(s, Color(c, .34))
 		s.append(s[0])
-		_over.draw_polyline(s, Color(c, .95), 2.5, true)
+		ci.draw_polyline(s, Color(c, .95), 2.5, true)
 
 
 ## Its outline, round (0, 0), in one piece or several.
@@ -376,22 +383,6 @@ static func _rock_ring(R: float) -> PackedVector2Array:
 	var pts := PackedVector2Array()
 	for q in 11: pts.append(Vector2.from_angle(q * TAU / 11) * R * (.88 + .2 * Effects.hh(q * 3.3 + 1)))
 	return pts
-
-
-## It bursts up out of the ground, and settles.
-func _draw_rock() -> void:
-	var u: float = minf(1, rock.age / .35)
-	var k: float = (u * (1.25 - .25 * u)) * Deep.size_at(rock.p)
-	var R := HearthData.ROCK_R * 1.16 * k
-	var p: Vector2 = rock.p
-	for q in 9:
-		var a := q * TAU / 9 + p.x
-		draw_circle(p + Vector2.from_angle(a) * R * (1.02 + .16 * Effects.hh(q + p.y)), 5 * k, Color("#5a4c3e"))
-	for ring in [[1.0, "#4b4036", Vector2(5, 8)], [1.0, "#62564a", Vector2.ZERO], [.76, "#85786a", Vector2(-3, -4)], [.4, "#a09282", Vector2(-7, -9)]]:
-		var pts := _rock_ring(R * ring[0])
-		for q in pts.size(): pts[q] += p + ring[2] * k
-		draw_colored_polygon(pts, Color(ring[1]))
-	draw_polyline(PackedVector2Array([p + Vector2(-16, 8) * k, p + Vector2(-3, 2) * k, p + Vector2(4, 13) * k, p + Vector2(17, 9) * k]), Color("#4b4036"), 2.5, true)
 
 
 func _draw_camp(lit: float) -> void:

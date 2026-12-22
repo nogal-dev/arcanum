@@ -139,7 +139,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (.6 if tide_slows() else 1.0)
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (.6 if tide_slows() else 1.0) * Grip.slow()
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	var ice := zone.on_ice(position)
 	var want := mv * speed
@@ -231,7 +231,7 @@ func _process(dt: float) -> void:
 			Run.book_pages -= 1
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
-	_look.rotation = (aim - position).angle() + PI / 2
+	_look.rotation = (Grip.held.way.angle() if Grip.pushing() else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
 	_pick_pose(dt)
@@ -251,7 +251,11 @@ func _process(dt: float) -> void:
 func _pick_pose(dt: float) -> void:
 	var want := pose
 	var v := pose_var
-	if running:
+	if Grip.busy():
+		# (until the Cartographer draws the hands on something: the arms are drawn over the running pose)
+		want = "run"
+		v = "3"
+	elif running:
 		want = "run"
 		v = "1" if fmod(_t, STRIDE * 2) < STRIDE else "2"
 	elif Run.book_lit > .35:
@@ -289,10 +293,27 @@ func _draw_labels() -> void:
 			si += 1
 
 
+## Both arms out in front, on what you push or carry (the book is put away).
+func _draw_arms(race: String) -> void:
+	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
+	var k: float = SIZE.get(race, 1.0)
+	var out: float = 30.0 if Grip.pushing() else 25.0
+	for side in [-1, 1]:
+		var a := Vector2(side * 25 * k, -2)
+		var b := Vector2(side * 15 * k, -out)
+		_book.draw_line(a, b, robe.darkened(.45), 17 * k, true)
+		_book.draw_line(a, b, robe.darkened(.1), 12 * k, true)
+		_book.draw_circle(b, 7.5 * k, Color("#3a2820"))
+		_book.draw_circle(b, 6 * k, Color(SKIN.get(race, "#e3b48e")))
+
+
 ## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
 ## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
+	if Grip.busy():
+		_draw_arms(race)
+		return
 	var side := hand_side()
 	var key := pose + pose_var
 	var held := false

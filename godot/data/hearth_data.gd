@@ -43,6 +43,7 @@ const STALK_SECS := 60.0
 const MOST := 12              # torches and mushrooms a zone keeps; one more, and the oldest goes
 ## A rock of your own: a weight that stays where you set it, one at a time.
 const ROCK_R := 29.0
+const ROCK_WEIGHS := 2         # against you
 const DRINK := 8.0            # mana for putting out a fire of yours (less than a conjuring costs)
 
 const LINES := {
@@ -55,7 +56,7 @@ const LINES := {
 	"stalk": "A dry stalk grows. It would burn well.",
 	"shrooms": "Mushrooms glow in the dark. They will stay.",
 	"torch": "The stalk catches: a torch that stays lit.",
-	"rock": "A rock, heavy as two of you. It stays until you raise another.",
+	"rock": "A heavy rock. You can carry it, and it stays until you raise another.",
 	"out": "You take the fire back.",
 }
 ## What the wheel calls each one (Conjure.options).

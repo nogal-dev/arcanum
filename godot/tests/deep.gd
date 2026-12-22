@@ -2,7 +2,7 @@ extends RefCounted
 ## v0.87: Stoneheart Deep, its hall, the balance and the props. Each gallery can be finished with what the mine has and
 ## with earth. Run one part alone: node tools/godot/test.mjs deep <part>
 
-const PARTS := ["layout", "cart", "balance", "rock", "magic", "props", "painted", "ceiling", "slab", "waystone"]
+const PARTS := ["layout", "cart", "carry", "oneway", "balance", "rock", "magic", "props", "painted", "ceiling", "slab", "waystone"]
 var t
 var main
 
@@ -30,8 +30,17 @@ func _go(p: Vector2, deep := {}) -> void:
 	Run.banner.t = 0.0
 
 
+## Nobody comes from other rooms to knock you off it.
+func _alone() -> void:
+	for e in Run.E:
+		if e.trouble == "": e.hp = 0
+
+
 func _until(cond: Callable, frames: int) -> bool:
 	for i in frames:
+		_alone()
+		# (rocks come loose beside whoever pushes, never on them)
+		if Run.P.stun > 0 and Grip.pushing(): t.check(false, "nothing falls on you with your hands on it")
 		if cond.call(): return true
 		await t.step(1)
 	return cond.call()
@@ -76,18 +85,49 @@ func _layout() -> void:
 	t.check(not seen.has(Vector2i(_sq(46.5, 36.2) / 24)), "nor through a shut shortcut")
 
 
+## Beside the cart, on the side you would move it from: way is from you into it.
+func _hold(way: Vector2) -> void:
+	_alone()
+	_walk(Vector2.ZERO)
+	Run.P.position = Deep.w.cart.position - way * 66 + way.orthogonal() * 14
+	await t.step(3)
+	t.check(Run.talk_to == "grip", "by the cart, the button takes hold (%s)" % Run.talk_to)
+	await t.tap("interact")
+	t.check(Grip.pushing(), "hands on it (%s, target %s, at %s, cart %s)" % [Grip.held.get("what"), Grip.target.get("what"), Run.P.position / 48, Deep.w.cart.position / 48])
+	_walk(way)
+
+
 func _cart() -> void:
 	await _go(_sq(15.5, 27.6))
 	t.check(absf(Deep.w.cart.position.y / 48 - 29.1) < .3, "the cart waits on its rails")
 	await t.step(20)
 	await t.shot("v087-balance.png")
 	_walk(Vector2.DOWN)
-	t.check(await _until(func(): return Save.d.deep.cart < 20.7, 300), "walking against it pushes it to the bend (%.1f)" % Save.d.deep.cart)
-	_walk(Vector2.ZERO)
-	Run.P.position = _sq(13.6, 34)
-	await t.step(2)
+	await t.step(40)
+	t.check(Save.d.deep.cart == DeepData.CART_AT, "walking into it does not move it")
+	await _hold(Vector2.DOWN)
+	await t.step(20)
+	await t.shot("v088-push.png")
+	t.check(await _until(func(): return Save.d.deep.cart < 20.5, 300), "pushing takes it into the bend")
+	await t.shot("v088-bend.png")
+	t.check(Grip.held.way.angle_to(Vector2(1, 1)) < .1 and absf(Grip.held.way.x) > .4 and absf(Grip.held.way.y) > .4, "it turns, and you behind it (%s)" % Grip.held.way)
+	t.check(absf(Run.P.position.distance_to(Deep.w.cart.position) - DeepData.CART_R * 48 - Run.P.r - GripData.GAP) < 1, "always with your hands on it")
+	t.check(await _until(func(): return Save.d.deep.cart < 15, 300), "and out of it, with the same key held (%.1f)" % Save.d.deep.cart)
+	var on: float = Save.d.deep.cart
 	_walk(Vector2.RIGHT)
-	t.check(await _until(func(): return Save.d.deep.cart < .1, 900), "and along, from its other side, to the chute (%.1f)" % Save.d.deep.cart)
+	await t.step(30)
+	t.check(Save.d.deep.cart < on - .8, "or the way it goes now, which is the same (%.1f)" % Save.d.deep.cart)
+	_walk(Vector2.LEFT)
+	t.check(await _until(func(): return Save.d.deep.cart > 25, 900), "pulling brings it back round (%.1f)" % Save.d.deep.cart)
+	_walk(Vector2.ZERO)
+	await t.tap("interact")
+	t.check(not Grip.busy(), "the button again lets go")
+	await _hold(Vector2.DOWN)
+	t.check(await _until(func(): return Save.d.deep.cart < .1, 1200), "and all the way to the chute (%.1f)" % Save.d.deep.cart)
+	await t.step(3)
+	main.world.test_input = {"move": Vector2.LEFT, "slots": [true, false, false, false], "aim": _sq(30, 30)}
+	await t.step(2)
+	t.check(not Grip.busy(), "casting lets go, to fight")
 	_walk(Vector2.ZERO)
 	Run.P.position = _sq(36, 31.6)
 	await t.step(3)
@@ -96,17 +136,134 @@ func _cart() -> void:
 	t.check(Save.d.deep.ore, "the chute fills it")
 	await t.step(10)
 	await t.shot("v087-ore.png")
-	Run.P.position = _sq(37.2, 35.6)
-	await t.step(2)
-	Run.P.position = Deep.w.cart.position + Vector2(56, 0)
+	# the chute is at its other end: it is pulled out
+	await _hold(Vector2.RIGHT)
 	_walk(Vector2.LEFT)
-	t.check(await _until(func(): return Save.d.deep.cart > 20.2, 900), "full, it goes back to the bend (%.1f)" % Save.d.deep.cart)
+	t.check(await _until(func(): return Save.d.deep.cart > 25, 1500), "full, you pull it round the bend (%.1f)" % Save.d.deep.cart)
+	await t.tap("interact")
+	await _hold(Vector2.UP)
+	t.check(await _until(Deep.on_load, 900), "and push it onto the platform (%.1f)" % Save.d.deep.cart)
 	_walk(Vector2.ZERO)
-	# (a little to one side: you lean in behind it)
-	Run.P.position = Deep.w.cart.position + Vector2(20, 54)
+	await t.tap("interact")
+
+
+## Two loose rocks, by hand, do what the ore does; and what you carry weighs with you.
+func _carry() -> void:
+	await _go(_sq(9.5, 26.2))
+	t.check(Run.talk_to == "grip" and Grip.target.what == "carry", "by a rock, the button lifts it (%s)" % Run.talk_to)
+	await t.tap("interact")
+	t.check(Grip.carrying(), "in your arms")
+	await t.step(20)
+	await t.shot("v088-carry.png")
+	main.world.test_input = {"move": Vector2.RIGHT, "run": true, "slots": [true, false, false, false], "aim": _sq(20, 26)}
+	var x: float = Run.P.x
+	await t.step(30)
+	t.check(not Run.P.running and Run.P.x - x < 190 * .5 * .8 and Run.P.x - x > 40, "you walk slower, and don't run (%d)" % (Run.P.x - x))
+	t.check(Run.PR.is_empty() and Grip.carrying(), "nor cast")
+	_walk(Vector2.ZERO)
+	Run.P.position = _sq(15.5, 23)
+	await t.tap("interact")
+	t.check(Grip.putting(), "the button again: where?")
+	await t.step(5)
+	await t.shot("v088-put.png")
+	Grip.cancel()
+	t.check(Grip.carrying() and not Grip.putting(), "you can think again")
+	Grip._set_down(_sq(15, 21))
+	t.check(not Grip.busy() and Deep.load_on() == 1, "down on the platform, it weighs what you do")
+	t.check(Save.d.deep.loose.has("0"), "and it will be there when you come back")
+	Run.P.position = _sq(40.5, 27.2)
+	await t.step(3)
+	await t.tap("interact")
+	Run.P.position = _sq(33.5, 17)
+	await t.step(120)
+	t.check(Grip.carrying() and Deep.w.bal == DeepData.SAG, "with the second in your arms you weigh double (%.2f)" % Deep.w.bal)
+	Run.P.position = _sq(15.5, 23)
+	await t.step(120)
+	Grip._set_down(_sq(16.5, 21))
+	Run.P.position = _sq(33.5, 17)
+	t.check(await _until(func(): return Deep.w.bal == 1, 300), "both on the other platform: up you go")
+	# a dash drops it; a hard blow, too
+	await _go(_sq(29, 34.9))
+	await t.tap("interact")
+	t.check(Grip.carrying(), "another")
+	main.world.test_input = {"move": Vector2.UP, "dash": true, "slots": [false, false, false, false], "aim": _sq(29, 20)}
 	await t.step(2)
+	t.check(not Grip.busy() and not Run.zone.bad_step(Run.P.position, 8), "a dash drops it beside you")
+	main.world.test_input = {}
+
+
+## With a controller's own buttons: X does, Y conjures, B only cancels.
+func _button(b: JoyButton) -> void:
+	for down in [true, false]:
+		var e := InputEventJoypadButton.new()
+		e.button_index = b
+		e.pressed = down
+		e.pressure = 1.0 if down else 0.0
+		Input.parse_input_event(e)
+		Input.flush_buffered_events()
+		await t.step(1)
+
+
+func _pad() -> void:
+	await _go(_sq(9.5, 26.2))
+	await _button(JOY_BUTTON_B)
+	t.check(not Grip.busy() and not Conjure.is_open(), "B does nothing by itself")
+	await _button(JOY_BUTTON_X)
+	t.check(Grip.carrying(), "X lifts a rock")
+	await _button(JOY_BUTTON_X)
+	t.check(Grip.putting(), "X again: where?")
+	await _button(JOY_BUTTON_B)
+	t.check(Grip.carrying() and not Grip.putting(), "B: not yet")
+	await _button(JOY_BUTTON_Y)
+	t.check(Grip.carrying() and not Conjure.is_open(), "Y conjures nothing with your hands full")
+	await _button(JOY_BUTTON_B)
+	t.check(not Grip.busy(), "B lets go")
+	await _button(JOY_BUTTON_Y)
+	t.check(Conjure.is_open(), "Y raises the ring")
+	Conjure.choose("earth")
+	Conjure.choose("rock")
+	await _button(JOY_BUTTON_X)
+	t.check(Conjure.step() == "spot" and not Grip.busy(), "X does nothing while you choose the spot")
+	await _button(JOY_BUTTON_B)
+	t.check(Conjure.is_open() and Conjure.step() == "what", "B goes back a step")
+	Conjure.close()
+	await t.step(2)
+	Controls.device = Controls.Device.KEYBOARD
+
+
+## What a puzzle's piece may do: go one way only.
+func _oneway() -> void:
+	await _pad()
+	await _go(_sq(25, 30))
+	var o := {"p": _sq(25, 28)}
+	Grip.things = [{"r": 24.0, "at": func() -> Vector2: return o.p, "sides": Grip.four_sides, "speed": func() -> float: return 100.0, "pull": false,
+		"shift": func(way: Vector2, by: float) -> bool:
+			o.p += way * by
+			return true}]
+	Run.P.position = o.p + Vector2(0, 40)
+	await t.step(3)
+	await t.tap("interact")
+	t.check(Grip.pushing() and Grip.held.way == Vector2.UP, "a block is taken by the side you stand at")
+	_walk(Vector2.DOWN)
+	await t.step(60)
+	t.check(o.p == _sq(25, 28), "one that is only pushed does not come back")
 	_walk(Vector2.UP)
-	t.check(await _until(Deep.on_load, 900), "and up onto the platform (%.1f)" % Save.d.deep.cart)
+	await t.step(60)
+	t.check(o.p.y < _sq(25, 28).y - 60, "but goes on (%d)" % (o.p.y - _sq(25, 28).y))
+	var x: float = o.p.x
+	_walk(Vector2.LEFT)
+	await t.step(30)
+	t.check(o.p.x == x, "one that only goes straight does not go aside")
+	Grip.things[0].aside = true
+	_walk(Vector2.ZERO)
+	await t.step(2)
+	for way in [Vector2.LEFT, Vector2.RIGHT]:
+		x = o.p.x
+		_walk(way)
+		await t.step(30)
+		t.check((o.p.x - x) * way.x > 30 and Grip.held.way == Vector2.UP and absf(Run.P.x - o.p.x) < 1, "one that stands free goes %s with you, still held (%d)" % ["left" if way.x < 0 else "right", o.p.x - x])
+	_walk(Vector2.ZERO)
+	await t.tap("interact")
 
 
 func _balance() -> void:

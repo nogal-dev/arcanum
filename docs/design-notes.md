@@ -401,3 +401,13 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
   - They value being shown what changed: screenshots of the result, and numbers from a test.
   - They dislike cramped or cluttered screens, and value feedback in the game (speech, cards, deeds) that makes the world feel alive.
   - They accept "this costs more work" when it makes the game better. Don't trim a design down to save effort without asking.
+
+## Hands on things (owner, 22 December; v0.88)
+
+- Nothing is moved by bumping into it: a button takes hold (cart, block) or lifts (rock), so nothing moves by accident.
+- Pulling is an option of each thing. Some puzzle pieces may only be pushed, or only pulled.
+- Pulling never starts a puzzle again (rejected: it makes no sense). A puzzle that can go wrong has a button in the floor in the middle of the side you come in by. Pressing it sends its pieces back by themselves: they fly as if by magic, or sink into the ground, move along under it and come up at their places.
+- What is too big to grab is for magic, golems and the like.
+- Controller (owner): X interacts, Y conjures (the button of menus), B is kept for cancelling, never for doing.
+- What runs on rails follows its bends, and you turn behind it: holding the same key goes on, and so does steering with the curve. Never having to let go and change sides (owner).
+- What stands free (a column, a block) also goes to the sides while you hold it, without walking round it (owner; ready in `Grip` as `aside`, nothing uses it yet).

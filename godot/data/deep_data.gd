@@ -54,9 +54,10 @@ const GLANCE := 3.4
 
 ## The cart's rails, from the ore chute to the platform that sinks. The cart starts at CART_AT squares along them.
 const RAILS := [[36, 34], [15.5, 34], [15.5, 19.6]]
+const BEND := 3.0              # how wide the bend is, in squares
 const CART_AT := 25.4
 const CART_R := .78
-const PUSH := {"empty": 2.7, "full": 2.1}   # squares a second, walking against it
+const PUSH := {"empty": 2.7, "full": 2.1}   # squares a second, with your hands on it
 ## A blow of these elements shoves it (squares a second for a ball), and it rolls on, slowing by ROLL a second.
 const SHOVES := ["earth", "wind", "water"]
 const SHOVE := {"empty": 5.0, "full": 3.4}
@@ -70,7 +71,10 @@ const PITS := [[12, 16, 1, 6], [18, 16, 1, 6], [13, 16, 5, 1], [30, 14, 1, 6], [
 const WHEELS := [[15.5, 12.6], [33.5, 11.4]]
 const ON_LOAD := 32.6         # the cart is on the platform from here along the rails
 ## What each thing weighs, against you.
-const WEIGHS := {"cart": 1, "ore": 2, "rock": 2, "you": 1}
+const WEIGHS := {"cart": 1, "ore": 2, "you": 1}     # (rocks say their own, Grip.rocks)
+## Loose rocks you can carry, each as heavy as you: two on the platform do what the ore does.
+const LOOSE := [[9.5, 25], [40.5, 26], [29, 36]]
+const LOOSE_R := 22.0
 const SWING := .5             # how fast the platforms move (their whole way in 1 / SWING seconds)
 const SAG := -.4              # how far yours goes down with nothing on the other
 const WINCH := [25, 9.6]
@@ -102,7 +106,7 @@ const PAINTED := "Painted: these two hold up the way out"
 const NO_CART := "There is no cart under the chute."
 const FILLED := "Ore fills the cart to the brim."
 const LIGHTER := "With nothing on the other end, you only sink."
-const EVEN := "The empty cart weighs just what you do."
+const EVEN := "What is on the other end weighs just what you do."
 const PLATE_YOU := "The plate gives a finger's width under you. It wants far more."
 const PLATE_ROCK := "The plate sinks a hand's width. It wants far more."
 const CREAK := "The ceiling groans. Get out from under it!"

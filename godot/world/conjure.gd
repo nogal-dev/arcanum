@@ -40,11 +40,15 @@ static func open() -> void:
 	_enter()
 
 
+## The button that ended this casts nothing until it is let go.
+static func eat() -> void:
+	for i in 4: Run.eat_slots[i] = Input.is_action_pressed("cast_%d" % (i + 1))
+
+
 static func close() -> void:
 	var C: Dictionary = Run.conj
 	if C.open:
-		# the button that closed it casts nothing until it is let go
-		for i in 4: Run.eat_slots[i] = Input.is_action_pressed("cast_%d" % (i + 1))
+		eat()
 	C.open = false
 	C.act = ""
 	C.cast = -1.0
@@ -108,20 +112,23 @@ static func choose(id: String) -> void:
 	_enter()
 
 
-## Where the thing would go: the pointer, brought within reach, and never onto yourself.
-static func _aim() -> void:
-	var C: Dictionary = Run.conj
+## The spot you point at: the pointer, brought within reach, and never onto yourself. keep.stick holds the stick's.
+static func pointed(least: float, reach: float, keep: Dictionary) -> Vector2:
 	var P := Run.P
 	var d := P.aim - P.position
 	if Controls.device == Controls.Device.PAD:
 		# the stick's tilt is how far; let go, it stays where it was
 		var s := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
-		if s.length() > Controls.DEADZONE: C.stick = s.limit_length() * HearthData.PLACE_REACH
-		elif C.stick == Vector2.ZERO: C.stick = Controls.last_dir * HearthData.AHEAD * 1.6
-		d = C.stick
-	var least: float = HearthData.PLACED[C.act] + P.r + 4
+		if s.length() > Controls.DEADZONE: keep.stick = s.limit_length() * reach
+		elif keep.stick == Vector2.ZERO: keep.stick = Controls.last_dir * minf(reach, HearthData.AHEAD * 1.6)
+		d = keep.stick
 	if d.length() < least: d = (d.normalized() if d.length() > 1 else Vector2.DOWN) * least
-	C.spot = P.position + d.limit_length(HearthData.PLACE_REACH)
+	return P.position + d.limit_length(reach)
+
+
+static func _aim() -> void:
+	var C: Dictionary = Run.conj
+	C.spot = pointed(HearthData.PLACED[C.act] + Run.P.r + 4, HearthData.PLACE_REACH, C)
 	C.spot_no = Hearth.no_spot(C.act, C.spot)
 
 

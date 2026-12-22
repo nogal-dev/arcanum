@@ -1,0 +1,284 @@
+class_name Grip
+extends Node2D
+## Taking hold of things (v0.88; numbers and words in GripData), for any zone.
+##
+## things: what is pushed and pulled, one dictionary each, added by its zone when it is laid out:
+##   r       its half width, for where you stand
+##   at      () -> Vector2, where it is
+##   sides   () -> [Vector2], the ways you can face it to take hold (from you into it): two for a cart, four for a block
+##   shift   (way: Vector2, by: float) -> bool, moves it by that many units along way (by below 0: toward you); false if it can't
+##   turn    (way: Vector2) -> Vector2, optional: which way you face once it has moved, for what follows a bend; you
+##           turn with it, and go on with the same key held
+##   aside   optional: true for what stands free (a column, a block): it also goes to your left and right, still held
+##   speed   () -> float, units a second
+##   free    () -> bool, optional: can it be moved now?
+##   push, pull   optional, both true: a puzzle's piece can go one way only. Pulling one never starts its puzzle again:
+##           that belongs to the puzzle itself (a button in the floor as you come in, the owner's rule)
+## rocks: what is carried: {p, r, weighs, body, age, put}; put (Vector2) is called when it is set down.
+
+static var things: Array = []
+static var rocks: Array = []
+## What you have in hand: {} or {what: "push", thing, way, go, side, input} or {what: "carry", rock, from, putting, spot, no, stick}.
+static var held := {}
+## What the button would take hold of now: {what, thing or rock, way}.
+static var target := {}
+static var _full_t := -9.0
+var _over: Node2D
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+static func busy() -> bool: return not held.is_empty()
+static func pushing() -> bool: return busy() and held.what == "push"
+static func carrying() -> bool: return busy() and held.what == "carry"
+static func putting() -> bool: return carrying() and held.putting
+
+
+static func lay(zone: Zone) -> void:
+	things = []
+	rocks = []
+	held = {}
+	target = {}
+	var g := Grip.new()
+	g.name = "Grip"
+	g.z_index = -1
+	zone.add_child(g)
+	g._over = Node2D.new()
+	g._over.z_index = 6
+	g._over.draw.connect(g._draw_over)
+	g.add_child(g._over)
+	var words := Words.new()
+	words.z_index = 8
+	words.visibility_layer = GameWorld.LABELS
+	g.add_child(words)
+
+
+static func add_rock(p: Vector2, r: float, weighs: int, put := Callable()) -> Dictionary:
+	var k := {"p": p, "r": r, "weighs": weighs, "age": 0.0, "body": Deep._disc(Run.zone, p, r, Zone.L_WALK), "put": put}
+	rocks.append(k)
+	return k
+
+
+static func drop_rock(k: Dictionary) -> void:
+	if carrying() and is_same(held.rock, k): held = {}
+	k.body.queue_free()
+	rocks = rocks.filter(func(o: Dictionary) -> bool: return not is_same(o, k))
+
+
+static func in_hand(k: Dictionary) -> bool: return carrying() and is_same(held.rock, k)
+
+
+## What the rocks lying in this box weigh (the one in your arms weighs with you).
+static func weight_in(b: Rect2) -> int:
+	var n := 0
+	for k in rocks: if not in_hand(k) and b.has_point(k.p): n += int(k.weighs)
+	return n
+
+
+static func weight_held() -> int: return int(held.rock.weighs) if carrying() else 0
+
+
+# ---------------------------------------------------------------- taking hold
+
+static func _stand(thing: Dictionary, way: Vector2) -> Vector2:
+	return (thing.at.call() as Vector2) - way * (float(thing.r) + Run.P.r + GripData.GAP)
+
+
+static func _free(thing: Dictionary) -> bool: return not thing.has("free") or thing.free.call()
+
+
+## Looks for what you could take hold of from where you are.
+static func near(P: Player) -> bool:
+	target = {}
+	var best := 1e9
+	for k in rocks:
+		var d: float = P.position.distance_to(k.p) - k.r - P.r
+		if d < GripData.LIFT_REACH and d < best and Heights.step(Run.zone, P.position, k.p) == 0:
+			best = d
+			target = {"what": "carry", "rock": k}
+	for th in things:
+		if not _free(th): continue
+		for way in th.sides.call():
+			var s := _stand(th, way)
+			var d := P.position.distance_to(s)
+			if d < GripData.REACH and d < best and not Run.zone.bad_step(s, P.r - 2):
+				best = d
+				target = {"what": "push", "thing": th, "way": way}
+	return not target.is_empty()
+
+
+## The interact button.
+static func press() -> void:
+	if not busy():
+		if target.is_empty(): return
+		held = target.merged({"go": 0.0, "side": 0.0, "input": Vector2.ZERO, "putting": false, "spot": Vector2.ZERO, "no": "", "stick": Vector2.ZERO, "from": Vector2.ZERO})
+		if held.what == "carry":
+			held.from = held.rock.p
+			held.rock.body.collision_layer = 0
+		Sound.play("latch", Run.P.position)
+	elif pushing(): let_go()
+	elif not held.putting:
+		held.putting = true
+		_aim()
+	elif held.no != "": Run.txt(held.spot.x, held.spot.y - 44, T(held.no), "#ff9a8a")
+	else: _set_down(held.spot)
+
+
+## Not there after all: it stays in your arms.
+static func cancel() -> void:
+	if carrying(): held.putting = false
+
+
+## Let go of whatever it is: a rock falls at the nearest clear spot, or goes back to where it was.
+static func let_go() -> void:
+	if not busy(): return
+	if held.what == "push":
+		held = {}
+		return
+	var P := Run.P
+	var a := (P.aim - P.position).angle()
+	for i in 12:
+		var p: Vector2 = P.position + Vector2.from_angle(a + ceili(i / 2.0) * (1 if i % 2 else -1) * TAU / 12) * (held.rock.r + P.r + 6)
+		if _no(p) == "": return _set_down(p)
+	_set_down(held.from)
+
+
+static func _set_down(p: Vector2) -> void:
+	var k: Dictionary = held.rock
+	k.p = p
+	k.body.position = p
+	k.body.collision_layer = Zone.L_WALK
+	held = {}
+	Conjure.eat()
+	Sound.play("hit_earth", p)
+	if k.put.is_valid(): k.put.call(p)
+	Deep.rock_set(p)
+
+
+static func _no(p: Vector2) -> String:
+	if Heights.level(Run.zone, p) > Heights.level(Run.zone, Run.P.position): return HearthData.HIDDEN
+	return Hearth.clear_at(p, held.rock.r)
+
+
+static func _aim() -> void:
+	held.spot = Conjure.pointed(held.rock.r + Run.P.r + 4, GripData.PUT_REACH, held)
+	held.no = _no(held.spot)
+
+
+## With something in your arms, no magic.
+static func full() -> void:
+	if Run.time - _full_t < 1.5: return
+	_full_t = Run.time
+	Run.txt(Run.P.x, Run.P.y - 60, T(GripData.FULL), "#b9b3dc")
+
+
+# ---------------------------------------------------------------- each frame
+
+## Before you move: with your hands on something, walking moves it, and you with it.
+static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
+	for k in rocks: k.age += dt
+	if not busy(): return
+	if P.stun > 0 or P.frozen > 0 or Vector2(P.kx, P.ky).length() > GripData.KNOCK or P.hp <= 0 or dash:
+		let_go()
+		return
+	if carrying():
+		if cast and not held.putting: full()
+		if held.putting: _aim()
+		return
+	var th: Dictionary = held.thing
+	# (you let go to fight)
+	if cast or not _free(th):
+		let_go()
+		return
+	var way: Vector2 = held.way
+	var m := P.move
+	P.move = Vector2.ZERO
+	P.slide = Vector2.ZERO
+	var s := _stand(th, way)
+	if P.position.distance_to(s) > 2:
+		P.position = P.position.move_toward(s, GripData.STEP_IN * dt)
+		return
+	# what you hold keeps its meaning round a bend; press another way, and it is read again
+	if m.length() < .3:
+		held.go = 0.0
+		held.side = 0.0
+	elif (held.go == 0 and held.side == 0) or m.normalized().dot(held.input) < .7:
+		var k := m.normalized().dot(way)
+		var aside: float = m.normalized().dot(way.orthogonal()) if th.get("aside", false) else 0.0
+		held.go = signf(k) if absf(k) > .4 and absf(k) >= absf(aside) else 0.0
+		held.side = signf(aside) if held.go == 0 and absf(aside) > .4 else 0.0
+		held.input = m.normalized()
+	if held.side != 0:
+		var to: Vector2 = way.orthogonal() * held.side
+		var go: float = th.speed.call() * dt * GripData.PULLS
+		if Run.zone.bad_step(P.position + to * go, P.r - 1) or Heights.step(Run.zone, P.position, P.position + to * (go + P.r)) != 0: return
+		if th.shift.call(to, go): P.position = _stand(th, way)
+		return
+	var d: float = held.go
+	if d == 0 or not th.get("push" if d > 0 else "pull", true): return
+	var by: float = th.speed.call() * dt * (1.0 if d > 0 else -GripData.PULLS)
+	# pulling, there has to be room behind you
+	if d < 0 and (Run.zone.bad_step(P.position + way * by, P.r - 1) or Heights.step(Run.zone, P.position, P.position + way * by - way * P.r) != 0): return
+	if not th.shift.call(way, by): return
+	if th.has("turn"): held.way = th.turn.call(way)
+	P.position = _stand(th, held.way)
+
+
+## A square block's four sides, for the things of zones to come.
+static func four_sides() -> Array: return [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]
+
+
+static func slow() -> float: return GripData.CARRY if carrying() else 1.0
+
+
+# ---------------------------------------------------------------- drawing
+
+func _process(_dt: float) -> void:
+	queue_redraw()
+	_over.queue_redraw()
+
+
+func _draw() -> void:
+	if get_parent() != Run.zone or Run.P == null: return
+	for k in rocks:
+		if in_hand(k): continue
+		var u: float = minf(1, k.age / .35)
+		draw_rock(self, k.p, k.r, (u * (1.25 - .25 * u)) * Deep.size_at(k.p), true)
+
+
+## It bursts up out of the ground, and settles.
+static func draw_rock(ci: CanvasItem, p: Vector2, r: float, k: float, ground: bool) -> void:
+	var R := r * 1.16 * k
+	if ground:
+		for q in 9: ci.draw_circle(p + Vector2.from_angle(q * TAU / 9 + r) * R * (1.02 + .16 * Effects.hh(q + r)), 5 * k * r / 29, Color("#5a4c3e"))
+	for ring in [[1.0, "#4b4036", Vector2(5, 8)], [1.0, "#62564a", Vector2.ZERO], [.76, "#85786a", Vector2(-3, -4)], [.4, "#a09282", Vector2(-7, -9)]]:
+		if not ground and ring[1] == "#4b4036": continue
+		var pts := Hearth._rock_ring(R * ring[0])
+		for q in pts.size(): pts[q] += p + ring[2] * k * r / 29
+		ci.draw_colored_polygon(pts, Color(ring[1]))
+	var z := k * r / 29
+	ci.draw_polyline(PackedVector2Array([p + Vector2(-16, 8) * z, p + Vector2(-3, 2) * z, p + Vector2(4, 13) * z, p + Vector2(17, 9) * z]), Color("#4b4036"), 2.5, true)
+
+
+## What you carry, over you; and where it would go.
+func _draw_over() -> void:
+	if get_parent() != Run.zone or Run.P == null or Run.quiet: return
+	if not carrying(): return
+	var P := Run.P
+	var way := (P.aim - P.position).normalized()
+	var at: Vector2 = P.position + way * (P.r + held.rock.r * .55 + 4)
+	draw_rock(_over, at, held.rock.r, .92, false)
+	if held.putting: Hearth.draw_spot(_over, [Hearth._rock_ring(held.rock.r * 1.16)], held.spot, Color("#e8d9c0"), held.no != "", GripData.PUT_REACH)
+
+
+class Words extends Node2D:
+	func _process(_dt: float) -> void: queue_redraw()
+
+	func _draw() -> void:
+		if get_parent().get_parent() != Run.zone or Run.quiet or Run.P == null or Conjure.is_open() or Run.talk_to != "grip": return
+		var key := {"key": Controls.prompt("interact")}
+		if Grip.pushing(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58 if Grip.held.way.y < .5 else -46))
+		elif Grip.putting(): _say(GripData.HERE, key, Run.P.position + Vector2(0, 58))
+		elif Grip.carrying(): _say(GripData.PUT, key, Run.P.position + Vector2(0, 58))
+		elif Grip.target.get("what", "") == "carry": _say(GripData.LIFT, key, Grip.target.rock.p + Vector2(0, -Grip.target.rock.r - 22))
+		elif Grip.target.get("what", "") == "push": _say(GripData.TAKE, key, Grip.target.thing.at.call() + Vector2(0, -Grip.target.thing.r - 22))
+
+	func _say(s: String, key: Dictionary, p: Vector2) -> void: Look.wtext(self, Look.BODY, 14, tr(s).format(key), p, Color("#ffd76a"))

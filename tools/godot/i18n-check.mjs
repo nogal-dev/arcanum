@@ -28,7 +28,7 @@ for (const block of ['ELEMENTS', 'FORMS']) {
 const cb = data.slice(data.indexOf('const COMBOS := ['));
 for (const m of cb.slice(0, cb.indexOf('\n]')).matchAll(/"name":"([^"]+)".*"desc":"([^"]+)"/g)) { used.set(m[1], 'magic_data COMBOS'); used.set(m[2], 'magic_data COMBOS'); }
 // the words of the dungeons and of what is conjured right here: sentences kept as constants, shown through T(DeepData.X)
-for (const f of ['forge_data', 'deep_data', 'hearth_data']) for (const l of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').split(/\r?\n/)) {
+for (const f of ['forge_data', 'deep_data', 'hearth_data', 'grip_data']) for (const l of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').split(/\r?\n/)) {
   const one = l.match(/^const [A-Z_]+ := "([^"]+)"/), row = l.match(/^\t"\w+": "([^"]+)",?$/);
   if (one || row) used.set((one || row)[1], f);
 }

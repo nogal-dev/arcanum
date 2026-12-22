@@ -2479,7 +2479,6 @@ The chasm,The chasm,El abismo
 The broken channel,The broken channel,El canal roto
 Conjuring: next choice,Conjuring: next choice,Conjurar: siguiente opción
 Take it,Take it,Quedártela
-Conjuring: back one step,Conjuring: back one step,Conjurar: volver un paso
 Right here,Right here,Aquí mismo
 Try anyway,Try anyway,Probar igualmente
 {key}  Open the chute,{key}  Open the chute,{key}  Abrir la tolva
@@ -2489,7 +2488,6 @@ Painted: these two hold up the way out,Painted: these two hold up the way out,Pi
 There is no cart under the chute.,There is no cart under the chute.,No hay ninguna vagoneta bajo la tolva.
 Ore fills the cart to the brim.,Ore fills the cart to the brim.,El mineral llena la vagoneta hasta arriba.
 "With nothing on the other end, you only sink.","With nothing on the other end, you only sink.","Sin nada al otro lado, solo te hundes."
-The empty cart weighs just what you do.,The empty cart weighs just what you do.,La vagoneta vacía pesa justo lo mismo que tú.
 The plate gives a finger's width under you. It wants far more.,The plate gives a finger's width under you. It wants far more.,La placa cede un dedo bajo tus pies. Pide mucho más peso.
 The plate sinks a hand's width. It wants far more.,The plate sinks a hand's width. It wants far more.,La placa baja un palmo. Pide mucho más peso.
 The ceiling groans. Get out from under it!,The ceiling groans. Get out from under it!,El techo cruje. ¡Sal de debajo!
@@ -2500,7 +2498,16 @@ The way out is clear again.,The way out is clear again.,La salida vuelve a estar
 The slab hangs crooked now: there is room to crawl under its north side.,The slab hangs crooked now: there is room to crawl under its north side.,La losa cuelga torcida: por el lado norte ya cabe una persona.
 "The waystone wakes. If you fall in the mine, you will wake here.","The waystone wakes. If you fall in the mine, you will wake here.","La piedra guía despierta. Si caes en la mina, despertarás aquí."
 Rock,Rock,Roca
-"A rock, heavy as two of you. It stays until you raise another.","A rock, heavy as two of you. It stays until you raise another.",Una roca que pesa como dos como tú. Se queda hasta que levantes otra.
 "A weight that stays where you set it. One at a time: a new one, and the old one crumbles.","A weight that stays where you set it. One at a time: a new one, and the old one crumbles.","Un peso que se queda donde lo pones. Solo una a la vez: al levantar otra, la anterior se deshace."
 Put it there,Put it there,Ponerlo ahí
 You can't reach there from here.,You can't reach there from here.,Desde aquí no llegas ahí.
+{key}  Take hold,{key}  Take hold,{key}  Agarrar
+{key}  Pick it up,{key}  Pick it up,{key}  Coger
+{key}  Let go,{key}  Let go,{key}  Soltar
+{key}  Put it down,{key}  Put it down,{key}  Dejar
+{key}  Here,{key}  Here,{key}  Aquí
+Your hands are full.,Your hands are full.,Tienes las manos ocupadas.
+"A heavy rock. You can carry it, and it stays until you raise another.","A heavy rock. You can carry it, and it stays until you raise another.","Una roca pesada. Puedes cargar con ella, y se queda hasta que levantes otra."
+What is on the other end weighs just what you do.,What is on the other end weighs just what you do.,Lo que hay al otro lado pesa justo lo mismo que tú.
+Interact,Interact,Interactuar
+"Cancel: back one step, let go","Cancel: back one step, let go","Cancelar: un paso atrás, soltar"

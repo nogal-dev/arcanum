@@ -234,9 +234,23 @@ func _glow() -> void:
 func _both_shores(c: Crossing, z: String) -> void:
 	main.hud.hide()
 	Run.P.hide()
+	# (five pictures, and the median: what blows across one of them is not the glow)
+	var ims: Array[Image] = []
+	for n in 5:
+		await t.step(9)
+		await RenderingServer.frame_post_draw
+		ims.append(t.get_viewport().get_texture().get_image())
+	# (and one without it, to know where the ground is white already)
+	c._glow.self_modulate.a = 0
+	c._glow.hide()
+	c.set_process(false)
 	await t.step(3)
 	await RenderingServer.frame_post_draw
-	var im: Image = t.get_viewport().get_texture().get_image()
+	var bare: Image = t.get_viewport().get_texture().get_image()
+	c.set_process(true)
+	c._glow.self_modulate.a = 1
+	c._glow.show()
+	var im := ims[0]
 	im.save_png("res://../test/v086-shores-%s.png" % z)
 	main.hud.show()
 	Run.P.show()
@@ -244,21 +258,35 @@ func _both_shores(c: Crossing, z: String) -> void:
 	var k: Vector2 = Vector2(im.get_size()) / c.get_viewport_rect().size
 	var l := c.along(Run.P.position)
 	var worst := 0.0
+	var least := 1.0
 	var said := []
 	for h in range(-160, 161, 40):
 		var q: Array = c.at_length(l + h)
-		var lit := []
-		for side in [-1.0, 1.0]:
-			# the brightest point across this shore
-			var best := 0.0
-			for i in range(20, 130):
-				var p: Vector2 = to * (q[0] + q[1].orthogonal() * side * i) * k
-				if Rect2(Vector2.ZERO, im.get_size()).has_point(p): best = maxf(best, im.get_pixelv(Vector2i(p)).get_luminance())
-			lit.append(best)
-		worst = maxf(worst, absf(lit[0] - lit[1]))
-		said.append("%.2f/%.2f" % lit)
+		# (not where snow lies on a shore: it is white already)
+		var snow := false
+		var white := 0
+		for i in range(-130, 131):
+			var p: Vector2 = to * (q[0] + q[1].orthogonal() * i) * k
+			white = white + 1 if Rect2(Vector2.ZERO, im.get_size()).has_point(p) and bare.get_pixelv(Vector2i(p)).get_luminance() > .85 else 0
+			if white > 6: snow = true
+		if snow: continue
+		var gaps := []
+		for shot in ims:
+			var lit := []
+			for side in [-1.0, 1.0]:
+				# the brightest point across this shore
+				var best := 0.0
+				for i in range(20, 130):
+					var p: Vector2 = to * (q[0] + q[1].orthogonal() * side * i) * k
+					if Rect2(Vector2.ZERO, im.get_size()).has_point(p): best = maxf(best, shot.get_pixelv(Vector2i(p)).get_luminance())
+				lit.append(best)
+				least = minf(least, best)
+			gaps.append(lit[0] - lit[1])
+		gaps.sort()
+		worst = maxf(worst, absf(gaps[2]))
+		said.append("%.2f" % gaps[2])
 	print("      %s, one shore/the other: %s" % [z, said])
-	t.check(worst < .1, "%s: both shores shine alike (at most %.2f apart)" % [z, worst])
+	t.check(said.size() >= 6 and worst < .1 and least > .1, "%s: both shores shine alike (at most %.2f apart, at least %.2f each)" % [z, worst, least])
 
 
 func _mix() -> void:

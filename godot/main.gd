@@ -103,7 +103,14 @@ func _unhandled_input(e: InputEvent) -> void:
 		if act == "card": Run.card = {}
 		elif act == "journal": book.open_section("journal")
 	# conjuring: while its ring is up, it takes the key, the click, back and Tab
-	elif e.is_action_pressed("conjure"): Conjure.press()
+	elif Grip.putting() and e.is_action_pressed("cast_1"): Grip.press()
+	elif Grip.putting() and e.is_action_pressed("conjure_back"): Grip.cancel()
+	# (on the mouse the right button casts, which has its own answer)
+	elif Grip.busy() and e.is_action_pressed("conjure_back") and not e is InputEventMouseButton: Grip.let_go()
+	elif e.is_action_pressed("conjure") and Grip.carrying(): Grip.full()
+	elif e.is_action_pressed("conjure"):
+		Grip.let_go()
+		Conjure.press()
 	elif Conjure.is_open() and e.is_action_pressed("conjure_back"): Conjure.back()
 	elif Conjure.is_open() and e.is_action_pressed("conjure_verb"): Conjure.next()
 	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.click()
@@ -112,6 +119,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to == "chisels": RuneTrial.take_chisels()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("vane:"): Spire.turn_vane(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("sluice:") or Run.talk_to.begins_with("bellows:") or Run.talk_to == "lever"): Forge.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to == "grip": Grip.press()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("deep:"): Deep.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("door:"): Settle.use_door(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)

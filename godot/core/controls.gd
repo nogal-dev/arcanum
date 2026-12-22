@@ -9,7 +9,8 @@ enum Device { KEYBOARD, PAD }
 
 ## Action -> [keys and mouse buttons, controller buttons and axes]: the defaults. Keys are Godot key names;
 ## "mouse:1" is the left button, "mouse:2" the right; "pad:N" a controller button; "axis:N:+1" a stick or trigger.
-## Controller layout (agreed with the owner, v0.50): twin-stick, spells on the triggers and shoulders.
+## Controller layout (agreed with the owner, v0.50): twin-stick, spells on the triggers and shoulders. Since v0.88,
+## X does things (interact), Y raises the ring (conjure), and B only ever cancels.
 const DEFAULTS := {
 	"move_left": [["A", "Left"], ["axis:0:-1"]],
 	"move_right": [["D", "Right"], ["axis:0:1"]],
@@ -21,7 +22,7 @@ const DEFAULTS := {
 	"cast_2": [["mouse:2", "2"], ["axis:4:1"]],   # left trigger
 	"cast_3": [["3"], ["pad:10"]],                # right shoulder
 	"cast_4": [["4"], ["pad:9"]],                 # left shoulder
-	"interact": [["E"], ["pad:1"]],               # B
+	"interact": [["E"], ["pad:2"]],               # X
 	"book": [["Escape"], ["pad:6"]],              # Start
 	"book_journal": [["J"], []],
 	"book_spells": [["T"], []],
@@ -30,9 +31,9 @@ const DEFAULTS := {
 	"tab_prev": [["Q"], ["pad:9"]],               # in the book: the page before (LB)
 	"tab_next": [["E"], ["pad:10"]],              # in the book: the page after (RB)
 	"book_section": [[], ["pad:3"]],              # in the book: the next section (Y)
-	"conjure": [["F"], ["pad:2"]],                # raise the book to conjure, and conjure (X)
-	"conjure_back": [["mouse:2"], ["pad:1"]],      # conjuring: back one step (B)
-	"conjure_verb": [["Tab"], ["pad:3"]],         # conjuring: point at the next choice (Y)
+	"conjure": [["F"], ["pad:3"]],                # raise the book to conjure, and conjure (Y)
+	"conjure_back": [["mouse:2"], ["pad:1"]],      # conjuring: back one step; let go of what you hold (B)
+	"conjure_verb": [["Tab"], ["pad:2"]],         # conjuring: point at the next choice (X)
 	"aim_left": [[], ["axis:2:-1"]],
 	"aim_right": [[], ["axis:2:1"]],
 	"aim_up": [[], ["axis:3:-1"]],

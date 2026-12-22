@@ -22,7 +22,8 @@ static func _d() -> Dictionary:
 	var s: Dictionary = Save.d.deep
 	for k in ["done", "props"]:
 		if not s.has(k): s[k] = []
-	if not s.has("way"): s.way = {}
+	for k in ["way", "loose"]:
+		if not s.has(k): s[k] = {}
 	if not s.has("cart"): s.cart = DeepData.CART_AT
 	if not s.has("ore"): s.ore = false
 	return s
@@ -81,6 +82,15 @@ static func _disc(zone: Zone, p: Vector2, r: float, layer: int) -> StaticBody2D:
 static func lay(world: GameWorld, zone: Zone) -> void:
 	if not on(zone): return
 	w.cart_e = Spire._stand_in(world, w.cart.position, DeepData.CART_R, "cart0")
+	Grip.things.append({"r": DeepData.CART_R * DeepData.T, "at": func() -> Vector2: return cart_at(_d().cart), "sides": _cart_sides, "shift": _cart_shift,
+		"turn": func(way: Vector2) -> Vector2: return rail_dir(_d().cart) * signf(way.dot(rail_dir(_d().cart))),
+		"speed": func() -> float: return float(DeepData.PUSH.full if _d().ore else DeepData.PUSH.empty) * DeepData.T, "free": func() -> bool: return absf(w.bal) < .1})
+	for i in DeepData.LOOSE.size():
+		var where: Array = _d().loose.get(str(i), [DeepData.LOOSE[i][0] * DeepData.T, DeepData.LOOSE[i][1] * DeepData.T])
+		var k := Grip.add_rock(Vector2(where[0], where[1]), DeepData.LOOSE_R, DeepData.WEIGHS.you, func(p: Vector2) -> void:
+			_d().loose[str(i)] = [p.x, p.y]
+			Save.save())
+		k.age = 1.0
 	for i in DeepData.PROPS.size():
 		var gone := prop_gone(i)
 		w.props.append({"e": null if gone else Spire._stand_in(world, at(DeepData.PROPS[i]), DeepData.PROP_R, "prop%d" % i),
@@ -178,6 +188,8 @@ static func _heart(P: Player, dt: float) -> void:
 	if w.beats % DeepData.FALL_EVERY or not w.glance.is_empty() or P.position.distance_to(c) < 13 * DeepData.T: return
 	var a := Run.rand() * TAU
 	var p := P.position + Vector2.from_angle(a) * Run.rand() * DeepData.FALL.spread
+	# (with your hands on something you can't step aside in time: beside you, never on you)
+	if Grip.pushing(): p = P.position + Grip.held.way.orthogonal() * (1 if Run.rand() < .5 else -1) * (DeepData.FALL.r + P.r + 70 + 60 * Run.rand())
 	var warn: float = DeepData.FALL.warn
 	Run.TE.append({"kind": "ring", "x": p.x, "y": p.y, "x2": 0.0, "y2": 0.0, "r": DeepData.FALL.r, "w": 0.0, "t": warn, "total": warn, "el": "earth", "form": "ball",
 		"dmg": 10 * pow(1.12, Rules.zone_levels(Run.zone.id)[1]), "hazard": true})
@@ -185,59 +197,75 @@ static func _heart(P: Player, dt: float) -> void:
 
 # ---------------------------------------------------------------- the cart
 
-static func cart_at(s: float) -> Vector2: return Forge.along(DeepData.RAILS, s) * DeepData.T
+## s squares along the rails, in the world. Bends are quarter circles; s runs as if they were square, so it goes a
+## little slower round them.
+static func cart_at(s: float) -> Vector2:
+	var from := 0.0
+	var R := DeepData.BEND
+	for i in range(1, DeepData.RAILS.size() - 1):
+		var c := Vector2(DeepData.RAILS[i][0], DeepData.RAILS[i][1])
+		var a := (c - Vector2(DeepData.RAILS[i - 1][0], DeepData.RAILS[i - 1][1]))
+		var b := (Vector2(DeepData.RAILS[i + 1][0], DeepData.RAILS[i + 1][1]) - c).normalized()
+		from += a.length()
+		a = a.normalized()
+		if absf(s - from) < R:
+			var u := (s - from + R) / (2 * R) * PI / 2
+			return (c - a * R + b * R - b * R * cos(u) + a * R * sin(u)) * DeepData.T
+	return Forge.along(DeepData.RAILS, s) * DeepData.T
 
 
-## Which way along the rails a push goes: 1 toward the platform, -1 toward the chute, 0 across them. At the bend, either
-## stretch will do.
+## Which way the rails run at s, toward the platform.
+static func rail_dir(s: float) -> Vector2: return (cart_at(minf(_rail(), s + .05)) - cart_at(maxf(0, s - .05))).normalized()
+
+
+## Which way along the rails a push goes: 1 toward the platform, -1 toward the chute, 0 across them.
 static func _way(s: float, push: Vector2) -> float:
-	var best := 0.0
-	var d := push.normalized()
-	for o in [-.35, .35]:
-		var a := cart_at(clampf(s + o - .05, 0, _rail()))
-		var b := cart_at(clampf(s + o + .05, 0, _rail()))
-		var k := d.dot((b - a).normalized())
-		if absf(k) > absf(best): best = k
-	return signf(best) if absf(best) > .55 else 0.0
+	var k := push.normalized().dot(rail_dir(s))
+	return signf(k) if absf(k) > .55 else 0.0
 
 
 static func _rail() -> float: return Forge.length(DeepData.RAILS)
 static func on_load() -> bool: return _d().cart >= DeepData.ON_LOAD
 
 
-static func _cart(P: Player, dt: float) -> void:
-	var d := _d()
+## From which sides hands can move it: before it and behind it, along the rails.
+static func _cart_sides() -> Array: return [rail_dir(_d().cart), -rail_dir(_d().cart)]
+
+
+## Your hands move it along the rails, bends and all.
+static func _cart_shift(way: Vector2, by: float) -> bool:
+	var was: float = _d().cart
+	w.v = 0.0
+	return _roll_to(was + by / DeepData.T * signf(way.dot(rail_dir(was))), false) and _d().cart != was
+
+
+## Moves the cart there, unless you or a rock are in the way.
+static func _roll_to(s: float, you: bool) -> bool:
 	var c: Vector2 = w.cart.position
-	w.push = 0.0
-	if absf(w.bal) < .1:
-		var to := c - P.position
-		if P.move != Vector2.ZERO and to.length() < DeepData.CART_R * DeepData.T + P.r + 7 and P.move.normalized().dot(to.normalized()) > .5:
-			w.push = _way(d.cart, P.move)
-		if w.push != 0:
-			w.v = w.push * float(DeepData.PUSH.full if d.ore else DeepData.PUSH.empty)
-			# you lean in behind its middle, so you don't slide off its side
-			var way := (cart_at(clampf(d.cart + .05, 0, _rail())) - cart_at(clampf(d.cart - .05, 0, _rail()))).normalized()
-			if absf(way.dot(P.move.normalized())) > .7: P.position += (to - way * to.dot(way)) * minf(1, 7 * dt)
-	else: w.v = 0.0
-	if w.v == 0: return
-	var was: float = d.cart
-	d.cart = clampf(d.cart + w.v * dt, 0, _rail())
-	# it stops against you, or against your rock
-	var q := cart_at(d.cart)
-	var least: float = DeepData.CART_R * DeepData.T
+	var q := cart_at(clampf(s, 0, _rail()))
 	var into := (q - c).normalized()
-	if (w.push == 0 and q.distance_to(P.position) < least + P.r and into.dot(P.position - c) > 0) \
-		or (not Hearth.rock.is_empty() and q.distance_to(Hearth.rock.p) < least + HearthData.ROCK_R and into.dot(Hearth.rock.p - c) > 0):
-		d.cart = was
-		w.v = 0.0
-	w.cart.position = cart_at(d.cart)
-	w.cart_e.position = w.cart.position
-	w.roll = float(w.get("roll", 0.0)) + absf(d.cart - was)
+	var least: float = DeepData.CART_R * DeepData.T
+	var stops: Array = Grip.rocks.filter(func(k: Dictionary) -> bool: return not Grip.in_hand(k)).map(func(k: Dictionary) -> Array: return [k.p, k.r])
+	if you: stops.append([Run.P.position, Run.P.r])
+	for k in stops:
+		if q.distance_to(k[0]) < least + k[1] and into.dot(k[0] - c) > 0: return false
+	w.roll = float(w.get("roll", 0.0)) + absf(s - _d().cart)
 	if w.roll > 1.4:
 		w.roll = 0.0
 		Sound.play("creak", c)
-	if w.push == 0: w.v = move_toward(w.v, 0.0, DeepData.ROLL * dt)
-	if d.cart == was: w.v = 0.0
+	_d().cart = clampf(s, 0, _rail())
+	w.cart.position = q
+	w.cart_e.position = q
+	return true
+
+
+## A blow sets it rolling, and it slows.
+static func _cart(_P: Player, dt: float) -> void:
+	if absf(w.bal) >= .1: w.v = 0.0
+	if w.v == 0: return
+	var was: float = _d().cart
+	if not _roll_to(was + w.v * dt, true) or _d().cart == was: w.v = 0.0
+	w.v = move_toward(w.v, 0.0, DeepData.ROLL * dt)
 
 
 # ---------------------------------------------------------------- the balance
@@ -246,8 +274,7 @@ static func _cart(P: Player, dt: float) -> void:
 static func load_on() -> int:
 	var n := 0
 	if on_load(): n += DeepData.WEIGHS.cart + (DeepData.WEIGHS.ore if _d().ore else 0)
-	if not Hearth.rock.is_empty() and box(DeepData.LOAD).has_point(Hearth.rock.p): n += DeepData.WEIGHS.rock
-	return n
+	return n + Grip.weight_in(box(DeepData.LOAD))
 
 
 static func _balance(zone: Zone, P: Player, dt: float) -> void:
@@ -255,8 +282,8 @@ static func _balance(zone: Zone, P: Player, dt: float) -> void:
 	var want := 0.0
 	# a miner's brake: the platforms only run while someone stands on yours, and ease back level after
 	if lift.has_point(P.position):
-		var n: int = load_on() - DeepData.WEIGHS.you
-		if not Hearth.rock.is_empty() and lift.has_point(Hearth.rock.p): n -= DeepData.WEIGHS.rock
+		# (what you carry weighs with you)
+		var n: int = load_on() - DeepData.WEIGHS.you - Grip.weight_held() - Grip.weight_in(lift)
 		want = 1.0 if n > 0 else (DeepData.SAG if n < 0 else 0.0)
 		if n < 0: _once("lighter", DeepData.LIGHTER)
 		elif n == 0: _once("even", DeepData.EVEN)
@@ -426,7 +453,7 @@ static func _puff(p: Vector2, r: float, n: int) -> void:
 		w.dust.append({"p": p + Vector2.from_angle(a) * r * .4 * Run.rand(), "v": Vector2.from_angle(a) * r * .5, "r": r * (.35 + .3 * Run.rand()), "t": 1.6, "total": 1.6})
 
 
-## A conjured rock has been set down here.
+## A rock has been set down here.
 static func rock_set(p: Vector2) -> void:
 	if on(Run.zone) and not done("props") and p.distance_to(at(DeepData.PLATE)) < DeepData.PLATE_R * DeepData.T: Run.toast(T(DeepData.PLATE_ROCK), Color("#e8d9c0"))
 
@@ -595,12 +622,15 @@ func _draw_rails() -> void:
 	var s := .3
 	while s < L:
 		var a := cart_at(s)
-		var d := (cart_at(minf(L, s + .1)) - cart_at(maxf(0, s - .1))).normalized()
+		var d := rail_dir(s)
 		if not on_platform_way(s): draw_line(a - d.orthogonal() * 27, a + d.orthogonal() * 27, WOOD_D, 9)
 		s += .72
 	for o in [-15, 15]:
-		var bend := at(DeepData.RAILS[1])
-		var pts := PackedVector2Array([at(DeepData.RAILS[0]) + Vector2(0, -o), bend + Vector2(-o, -o) + Vector2(0, 0), Vector2(bend.x - o, 22 * DeepData.T)])
+		var pts := PackedVector2Array()
+		s = 0.0
+		while s < L and not on_platform_way(s):
+			pts.append(cart_at(s) + rail_dir(s).orthogonal() * o)
+			s += .3
 		draw_polyline(pts, IRON_D, 7)
 		draw_polyline(pts, IRON, 3)
 	# the chute and its lever
@@ -702,7 +732,7 @@ func _draw_balance() -> void:
 func _draw_cart() -> void:
 	var p: Vector2 = w.cart.position
 	var s: float = _d().cart
-	var d := (cart_at(minf(_rail(), s + .25)) - cart_at(maxf(0, s - .25))).angle()
+	var d := rail_dir(s).angle()
 	draw_set_transform(p + Vector2(5, 8), d, Vector2.ONE * size_at(p))
 	draw_rect(Rect2(-42, -29, 84, 58), Color(0, 0, 0, .4))
 	draw_set_transform(p, d, Vector2.ONE * size_at(p))

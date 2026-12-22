@@ -86,6 +86,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.zone = zone
 	Run.zone = zone
 	Creatures.populate(self, id)
+	Grip.lay(zone)
 	Spire.lay_mills(self, zone)
 	Forge.lay(self, zone)
 	Deep.lay(self, zone)
@@ -144,7 +145,10 @@ func _physics_process(dt: float) -> void:
 		if Run.escort.t > KarmaData.ESCORT_LONG:
 			enter_zone(Run.escort.zone, Run.escort.at)
 			return
-	player.step(dt, false if walked else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
+	var slots: Array = t.get("slots", range(4).map(func(i: int) -> bool: return Input.is_action_pressed("cast_%d" % (i + 1)) and not Run.eat_slots[i]))
+	if walked: Grip.let_go()
+	Grip.drive(player, dt, player.move != Vector2.ZERO and player.dash_cd <= 0 and t.get("dash", Input.is_action_just_pressed("dash")), slots.has(true) and not Run.eat_click)
+	player.step(dt, false if walked or Grip.busy() else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
 
 	# casting: one action per slot; held forms run while their button is down
 	var unbroken := 1.0
@@ -154,7 +158,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away:
+	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy():
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4: Spells.release(i)
 	else:
@@ -208,6 +212,8 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
+	# with your hands on something, the button is for that; otherwise anything else comes first
+	if Grip.busy() or (Run.talk_to == "" and Grip.near(player)): Run.talk_to = "grip"
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

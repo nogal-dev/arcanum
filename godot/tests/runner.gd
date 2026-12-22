@@ -107,6 +107,7 @@ func tap(action: String) -> void:
 		e.action = action
 		e.pressed = down
 		Input.parse_input_event(e)
+		Input.flush_buffered_events()  # (now, not at the next drawn frame, which may come late)
 		await step(1)
 
 
