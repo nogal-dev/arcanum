@@ -245,7 +245,7 @@ func _conjure(el: String) -> void:
 func _secret() -> void:
 	await _go("forge2", _sq(23, 12))
 	var ch: Dictionary = RuneData.CHESTS.filter(func(c): return c.id == "forge")[0]
-	t.check(Run.zone.blocks_magic(_sq(32, 7.7), 5), "the hidden door is a wall")
+	t.check(Run.zone.blocks_magic(_sq(33, 7.7), 5), "the hidden door is a wall")
 	Forge.w.next = .1
 	t.check(await _until(func(): return Forge.spills().size() > 0, 900), "as you find it, the pour spills at the broken channel")
 	await t.step(60)
@@ -272,11 +272,11 @@ func _secret() -> void:
 	Forge.w.next = .1
 	t.check(await _until(func(): return Forge.fed(2, 0), 900), "now the pour gets to the second furnace")
 	await t.step(150)
-	t.check(not Run.zone.blocks_magic(_sq(32, 7.7), 5), "and the hidden door is open")
+	t.check(not Run.zone.blocks_magic(_sq(33, 7.7), 5), "and the hidden door is open")
 	await t.shot("v0771-open.png")
 	await _until(func(): return Forge.w.pour.is_empty(), 600)
-	Run.P.position = _sq(32, 10)
-	main.world.test_input = {"move": Vector2.UP, "slots": [false, false, false, false], "aim": _sq(32, 3)}
+	Run.P.position = _sq(33, 10)
+	main.world.test_input = {"move": Vector2.UP, "slots": [false, false, false, false], "aim": _sq(33, 3)}
 	t.check(await _until(func(): return Run.P.position.y < 5.5 * 48, 200), "you walk into the room")
 	main.world.test_input = {}
 	Run.P.position = Vector2(ch.x, ch.y + 50)
@@ -286,7 +286,7 @@ func _secret() -> void:
 	await t.tap("interact")
 	t.check(Chests.opened("forge"), "which opens")
 	await _go("forge2", _sq(23, 12), {"mended": ["2:0"], "fed": ["2:0"]})
-	t.check(not Run.zone.blocks_magic(_sq(32, 7.7), 5), "coming back, it is still open")
+	t.check(not Run.zone.blocks_magic(_sq(33, 7.7), 5), "coming back, it is still open")
 
 
 func _patches() -> void:

@@ -734,10 +734,33 @@ static func _lift(world: GameWorld, n: int, f: Dictionary, dt: float) -> void:
 static func waystone_back(zone_id: String) -> Dictionary: return _d().way if zone_id.begins_with("forge") else {}
 
 
-# ---------------------------------------------------------------- drawing (until the Cartographer's pieces come)
+# ---------------------------------------------------------------- drawing
+# The floors, walls, channels, metal, pit, plugs, river and secret room are the Cartographer's (v0.81); the machines,
+# moulds and the Forgemother are still drawn in code until theirs come.
 
-const FLOOR := Color("#4a3c36")
-const FLOOR2 := Color("#443731")
+const PX := 56.0  # the pictures' pixels a square
+static var _texs := {}
+static var _info := {}
+
+
+static func tex(file: String) -> Texture2D:
+	if not _texs.has(file): _texs[file] = load("res://assets/forge/" + file + ".webp")
+	return _texs[file]
+
+
+static func info() -> Dictionary:
+	if _info.is_empty(): _info = JSON.parse_string(FileAccess.get_file_as_string("res://assets/forge/forge.json"))
+	return _info
+
+
+## A piece's picture, centred on p.
+static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size := 1.0, col := Color.WHITE) -> void:
+	var t := tex(file)
+	ci.draw_set_transform(p, turn, Vector2.ONE * size * ForgeData.T / PX)
+	ci.draw_texture(t, -t.get_size() / 2, col)
+	ci.draw_set_transform(Vector2.ZERO)
+
+
 const WALL := Color("#241b18")
 const WALL_TOP := Color("#372a25")
 const IRON := Color("#6d6a70")
@@ -756,59 +779,56 @@ static func glow(k: float) -> Color:
 	return Color("#d8401c").lerp(Color("#ffe6a0"), (k - .5) * 2)
 
 
-func _shade(p: Vector2, s: Vector2) -> void: draw_rect(Rect2(p + Vector2(8, 10), s), Color(0, 0, 0, .35))
-
-
 func _draw() -> void:
 	var zone: Zone = get_parent()
 	if zone != Run.zone or w.get("furnace") == null: return
 	var n := num(zone)
 	var f := F(n)
 	var S := ForgeData.T
-	# flagstones, two by two squares, a little uneven
-	draw_rect(Rect2(Vector2.ZERO, zone.size), FLOOR)
-	for gx in range(0, int(f.size[0]), 2):
-		for gy in range(0, int(f.size[1]), 2):
-			var fr := absf(fmod(sin(gx * 12.9898 + gy * 78.233) * 43758.5453, 1.0))
-			var r := Rect2(gx * S + 1.5, gy * S + 1.5, 2 * S - 3, 2 * S - 3)
-			draw_rect(r, FLOOR.lerp(FLOOR2, fr).darkened(fr * .12))
-			if fr > .7: draw_line(r.position + Vector2(r.size.x * fr * .5, 0), r.position + Vector2(r.size.x * .6, r.size.y * .55), Color("#332824"), 2)
+	draw_texture_rect(tex("floor-%d" % n), Rect2(Vector2.ZERO, zone.size), false)
 	if f.has("river"): _river(n, f)
-	# the channels: cut into the floor, dry or cooling, then the metal running
-	for ci in f.channels.size():
-		var ch: Dictionary = f.channels[ci]
-		var skip: float = ch.get("gone", 0.0)
-		if skip <= 0:
-			for s in pieces(ch.pts, 999.0): _groove(s[0], s[1])
-		else: _groove(along(ch.pts, skip) * S, at(ch.pts[-1]))
 	for i in f.get("breaks", []).size(): _break(n, f, i)
-	for ch in f.channels:
-		if ch.to == "pit":
-			var pp := at(ch.pts[-1])
-			draw_circle(pp, 1.7 * S, Color("#2c211d"))
-			draw_circle(pp, 1.4 * S, CRUST)
 	for c in w.cooling:
 		var k: float = c.t / ForgeData.COOL
-		for s in pieces(f.channels[c.ch].pts, c.d): _metal(s[0], s[1], CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
+		for s in pieces(f.channels[c.ch].pts, c.d):
+			_metal(n, s[0], s[1], "cooling", minf(1, k * 2))
+			_metal(n, s[0], s[1], "live", maxf(0, k * 2 - 1))
 		if c.spill > 0:
 			var b: Dictionary = f.breaks[int(String(f.channels[c.ch].to).substr(6))]
-			_spill(at(b.at), b.r * S, CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
+			_spill(at(b.at), b.r * S, k)
 	# (going cold, it reddens and darkens)
 	var warm: float = clampf(w.pour.get("life", 1e9) / 16.0, 0, 1)
 	for s in running():
-		_metal(s[0], s[1], Color("#7a200c").lerp(LAVA, warm), Color("#c23a14").lerp(HOT, warm))
+		if warm < 1: _metal(n, s[0], s[1], "cooling", 1)
+		_metal(n, s[0], s[1], "live", warm)
+	for r in w.pour.get("runs", []):
+		if r.done or r.d <= .1: continue
+		# the metal's round front
+		var last: Array = pieces(f.channels[r.ch].pts, r.d)[-1]
+		var turn: float = (last[1] - last[0]).angle()
+		pic(self, "tip-cooling", last[1], turn)
+		pic(self, "tip-live", last[1], turn, 1.0, Color(1, 1, 1, warm))
 	for i in f.get("bellows", []).size(): _draw_bellows(f, i)
 	if f.has("lock"): _draw_lock(n, f)
 	if f.has("troughs"): _draw_anvil(f)
-	for s in spills(): _spill(s[0], s[1], LAVA, HOT)
-	for r in w.pour.get("runs", []):
-		var ch: Dictionary = f.channels[r.ch]
-		if ch.to == "pit" and r.done: draw_circle(at(ch.pts[-1]), 1.25 * S, LAVA)
+	for s in spills(): _spill(s[0], s[1], 1.0)
+	for ci in f.channels.size():
+		var ch: Dictionary = f.channels[ci]
+		if ch.to != "pit": continue
+		# its inlet to the channel; it fills as the metal comes, and dulls after
+		var pp := at(ch.pts[-1])
+		var turn: float = (pp - at(ch.pts[-2])).angle()
+		var full := 0.0
+		for r in w.pour.get("runs", []): if r.ch == ci and r.done: full = 1.0
+		for c in w.cooling: if c.ch == ci: full = maxf(full, c.t / ForgeData.COOL)
+		pic(self, "pit-empty", pp, turn)
+		if full > 0: pic(self, "pit-full", pp, turn, 1.0, Color(1, 1, 1, full))
 	for i in f.get("plugs", []).size():
 		if plug_gone(n, i): continue
 		var m: Dictionary = w.plugs[i]
 		var k: float = clampf(m.c / m.need, 0, 1)
-		for q in 5: draw_circle(m.e.position + Vector2.from_angle(q * 1.3) * S * .32, S * (.36 + .05 * (q % 2)), glow(k * .8).darkened(.25 - .05 * q))
+		pic(self, "plug-cold", m.e.position)
+		if k > 0: pic(self, "plug-melting", m.e.position, 0.0, 1.0, Color(1, 1, 1, k))
 	_furnace(f)
 	for i in f.get("feeds", []).size(): _draw_feed(n, f, i)
 	for i in f.moulds.size(): _draw_mould(n, f, i)
@@ -816,11 +836,9 @@ func _draw() -> void:
 	for k in ["down", "up", "out"]:
 		if f.has(k): _draw_lift(n, f, k)
 	for h in f.get("hammers", []):
-		# the anvil plate it strikes; its edge reddens as the blow comes
+		# the plates it strikes (in the floor's picture); their edge reddens as the blow comes
 		var hb := Rect2(at(h.at) - Vector2(h.w, h.h) * S / 2, Vector2(h.w, h.h) * S)
 		var left: float = (1.0 - beat(h)) * ForgeData.BEAT
-		draw_rect(hb, IRON_D)
-		draw_rect(hb.grow(-6), Color("#48454d"))
 		if left < ForgeData.BEAT_WARN:
 			draw_rect(hb, Color(0, 0, 0, .5 * (1 - left / ForgeData.BEAT_WARN)))
 			draw_rect(hb, Color("#ff5a3a"), false, 4)
@@ -830,33 +848,12 @@ func _draw() -> void:
 		draw_circle(a + Vector2(5, 7), .5 * S, Color(0, 0, 0, .35))
 		draw_circle(a, .5 * S, Color("#5a5560"))
 		draw_circle(a, .28 * S, Color("#9fe6c8") if awake else Color("#3a3840"))
-	for h in f.get("heaps", []):
-		var c := at(h)
-		draw_circle(c + Vector2(7, 9), h[2] * S, Color(0, 0, 0, .35))
-		for q in 7: draw_circle(c + Vector2.from_angle(q * 2.4) * h[2] * S * .5, h[2] * S * .5, Color("#3b3432").lightened(.03 * q))
-	for r in f.walls:
-		var b := box(r)
-		_shade(b.position, b.size)
-	for r in f.walls:
-		var b := box(r)
-		draw_rect(b, WALL)
-		draw_rect(b.grow(-5), WALL_TOP)
-	for p in f.get("pillars", []):
-		var c := at(p)
-		draw_circle(c + Vector2(9, 12), .85 * S, Color(0, 0, 0, .4))
-		draw_circle(c, .85 * S, WALL)
-		draw_circle(c, .7 * S, WALL_TOP)
-		draw_arc(c, .5 * S, 0, TAU, 24, IRON_D, 5, true)
 
-
-## A puddle of metal, uneven at its edge.
-func _spill(c: Vector2, r: float, col: Color, core: Color) -> void:
-	for ring in [[1.0, col], [.55, core]]:
-		var pts := PackedVector2Array()
-		for q in 28:
-			var a := q * TAU / 28
-			pts.append(c + Vector2.from_angle(a) * r * ring[0] * (.86 + .1 * sin(a * 3 + 1) + .06 * sin(a * 7)))
-		draw_colored_polygon(pts, ring[1])
+## A puddle of metal, r wide, as hot as k (1 running, 0 gone cold).
+func _spill(c: Vector2, r: float, k: float) -> void:
+	var size := r / (1.55 * ForgeData.T)
+	if k < 1: pic(self, "spill-cooling", c, 0, size, Color(1, 1, 1, minf(1, k * 2)))
+	pic(self, "spill-live", c, 0, size, Color(1, 1, 1, maxf(0, k * 2 - 1)))
 
 
 ## The missing piece of a channel: broken lips at both ends and bits of it about, whatever fills it, or steel.
@@ -869,32 +866,18 @@ func _break(n: int, f: Dictionary, i: int) -> void:
 	var d := (z - a).normalized()
 	var o := d.orthogonal()
 	if mended(n, i):
-		_groove(a, z)
-		# the new piece is bright steel, riveted at its ends
-		for sd in [-1, 1]:
-			var e: Vector2 = o * sd * (S * .5 + 3)
-			draw_line(a + e, z + e, Color("#aab4c4"), 9)
-			for q in 4: draw_circle(a.lerp(z, (q + .5) / 4) + e, 3, Color("#5f6878"))
+		pic(self, "channel-steel", (a + z) / 2, d.angle())
 		return
-	# scorched floor from old spills
-	_spill(at(b.at), b.r * S, Color(.1, .06, .05, .55), Color(.08, .04, .03, .4))
+	# old spills gone cold on the floor
+	pic(self, "spill-cold", at(b.at), 0.0, b.r / 1.55, Color(1, 1, 1, .8))
+	pic(self, "channel-broken", (a + z) / 2, d.angle())
 	if w.patch.has(i):
 		var pc := Color(MagicData.ELEMENTS[w.patch[i]].c).darkened(.25)
-		_groove(a, z)
+		draw_line(a, z, CRUST, S * .9)
 		for sd in [-1, 1]:
 			for q in 9: draw_circle(a.lerp(z, q / 8.0) + o * sd * S * (.6 + .05 * (q % 2)), S * (.24 + .05 * ((q * 2 + sd) % 3)), pc.darkened(.3))
 			for q in 9: draw_circle(a.lerp(z, q / 8.0) + o * sd * S * (.58 + .05 * (q % 2)) - Vector2(3, 4), S * (.19 + .05 * ((q * 2 + sd) % 3)), pc.lightened(.04 * (q % 3)))
 		return
-	for e in [[a, d], [z, -d]]:
-		for sd in [-1.0, 0.0, 1.0]:
-			var bp: Vector2 = e[0] + o * sd * S * .4
-			draw_colored_polygon(PackedVector2Array([bp - o * 11, bp + o * 11, bp + e[1] * (14 + 10 * absf(sd)) + o * 4]), Color("#2c211d"))
-	for q in 7:
-		var p := at(b.at) + Vector2.from_angle(q * 2.2 + .6) * S * (.5 + .16 * q)
-		draw_set_transform(p, q * 1.7)
-		draw_rect(Rect2(-11, -6, 22, 12), Color(0, 0, 0, .3))
-		draw_rect(Rect2(-12, -8, 22, 12), Color("#5b4a42").darkened(.05 * (q % 3)))
-		draw_set_transform(Vector2.ZERO)
 
 
 ## The second furnace: small, cold and empty until it is fed; then it burns low for good.
@@ -914,30 +897,33 @@ func _draw_feed(n: int, f: Dictionary, i: int) -> void:
 		draw_circle(c, R * .28, Color("#c23a14").lerp(Color("#fff0c0"), k))
 
 
-func _groove(a: Vector2, b: Vector2) -> void:
-	var W := ForgeData.CHANNEL_W * ForgeData.T
-	draw_line(a, b, Color("#2c211d"), W + 12)
-	draw_circle(b, (W + 12) / 2, Color("#2c211d"))
-	draw_line(a, b, CRUST, W - 6)
-	draw_circle(b, (W - 6) / 2, CRUST)
+## The metal of a channel between two of its points: a cut of the floor's metal picture, half a width past each end so
+## corners join.
+func _metal(n: int, a: Vector2, b: Vector2, state: String, alpha: float) -> void:
+	if alpha <= 0: return
+	var fl: Dictionary = info().floors[str(n)]
+	var S := ForgeData.T
+	var d := (b - a).normalized() * S * .5
+	var from := a - d if a != at(F(n).channels[0].pts[0]) else a
+	var to := b
+	for ch in F(n).channels:
+		for q in ch.pts: if b.distance_to(at(q)) < 1: to = b + d
+	var r := Rect2(from, Vector2.ZERO).expand(to).grow_individual(absf(d.y), absf(d.x), absf(d.y), absf(d.x))
+	var o := Vector2(fl.x, fl.y) * S
+	draw_texture_rect_region(tex("metal-%d-%s" % [n, state]), r, Rect2((r.position - o) * PX / S, r.size * PX / S), Color(1, 1, 1, alpha))
 
 
-func _metal(a: Vector2, b: Vector2, c: Color, core: Color) -> void:
-	var W := ForgeData.CHANNEL_W * ForgeData.T - 6
-	draw_line(a, b, c, W)
-	draw_circle(b, W / 2, c)
-	draw_line(a, b, core, W * (.38 + .08 * sin(Run.time * 7 + a.x)))
-
-
+## The lava, sliding south under its banks.
 func _river(n: int, f: Dictionary) -> void:
 	var r := box(f.river)
-	draw_rect(r.grow_individual(10, 0, 10, 0), Color("#1d1513"))
-	draw_rect(r, Color("#d9480f"))
-	for i in 46:
-		var fr := absf(fmod(sin(i * 91.7) * 43758.5453, 1.0))
-		var y := r.position.y + fmod(fr * r.size.y + Run.time * (18 + 14 * absf(sin(i * 3.1))), r.size.y)
-		var x := r.position.x + (.08 + .84 * absf(fmod(sin(i * 37.3) * 9311.7, 1.0))) * r.size.x
-		draw_line(Vector2(x, y), Vector2(x + 8 * sin(i), minf(r.end.y, y + 46 + 40 * fr)), Color("#ff9a34") if i % 3 else Color("#8f2a0a"), 9 + 8 * fr)
+	var t := tex("river-%d" % n)
+	var y := fmod(Run.time * 26, r.size.y)
+	var k := t.get_height() / r.size.y
+	draw_texture_rect_region(t, Rect2(r.position + Vector2(0, y), Vector2(r.size.x, r.size.y - y)), Rect2(0, 0, t.get_width(), (r.size.y - y) * k))
+	if y > .5: draw_texture_rect_region(t, Rect2(r.position, Vector2(r.size.x, y)), Rect2(0, (r.size.y - y) * k, t.get_width(), y * k))
+	var bw := 1.5 * ForgeData.T
+	draw_texture_rect(tex("bank-%d-w" % n), Rect2(r.position.x - bw * .67, r.position.y, bw, r.size.y), false)
+	draw_texture_rect(tex("bank-%d-e" % n), Rect2(r.end.x - bw * .33, r.position.y, bw, r.size.y), false)
 
 
 func _draw_mould(n: int, f: Dictionary, i: int) -> void:
@@ -1212,11 +1198,11 @@ class Over extends Node2D:
 		var k: float = clampf(Forge.w.opening / ForgeData.OPENING, 0, 1) if open else 1.0
 		if k <= 0: return
 		var b := Forge.box(fe.room)
-		draw_rect(b, Color(Forge.WALL, k))
-		draw_rect(b.grow(-5), Color(Forge.WALL_TOP, k))
-		var d := Forge.box(fe.door)
-		if open: d.position.x += d.size.x * (1 - k)
-		for x in [d.position.x, d.end.x]: draw_line(Vector2(x, d.position.y + 8), Vector2(x, d.end.y - 5), Color(Forge.WALL, k * .8), 2)
+		# (the door slides in behind the rock, whose doorway is cut out)
+		var d := Forge.box(fe.door).get_center()
+		var st := "open" if open else "hidden"
+		Forge.pic(self, "rock-door-" + st, d + Vector2(2 * ForgeData.T * (1 - k), 0), 0.0, 1.0, Color(1, 1, 1, k))
+		Forge.pic(self, "rock-" + st, b.get_center(), 0.0, 1.0, Color(1, 1, 1, k))
 
 
 ## The darkness: black but for what glows. Each light is a stretch of something hot (or a point), brighter near it.

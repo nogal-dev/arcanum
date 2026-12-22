@@ -1,0 +1,145 @@
+{
+ "px": 56,
+ "floors": {
+  "1": {
+   "floor": "floor-1.webp",
+   "x": 11,
+   "y": 9,
+   "live": "metal-1-live.webp",
+   "cooling": "metal-1-cooling.webp"
+  },
+  "2": {
+   "floor": "floor-2.webp",
+   "x": 13,
+   "y": 5,
+   "live": "metal-2-live.webp",
+   "cooling": "metal-2-cooling.webp"
+  },
+  "3": {
+   "floor": "floor-3.webp",
+   "x": 11,
+   "y": 10,
+   "live": "metal-3-live.webp",
+   "cooling": "metal-3-cooling.webp"
+  },
+  "4": {
+   "floor": "floor-4.webp",
+   "x": 15,
+   "y": 25,
+   "live": "metal-4-live.webp",
+   "cooling": "metal-4-cooling.webp"
+  },
+  "5": {
+   "floor": "floor-5.webp",
+   "x": 10,
+   "y": 7,
+   "live": "metal-5-live.webp",
+   "cooling": "metal-5-cooling.webp"
+  }
+ },
+ "forgeRock": {
+  "size": [
+   10,
+   6.5
+  ],
+  "margin": 0.5,
+  "door": {
+   "x": 4,
+   "y": 5,
+   "w": 2,
+   "h": 1.5
+  },
+  "slide": {
+   "dx": 2,
+   "dy": 0
+  },
+  "doorPiece": "forgeRockDoor",
+  "solids": [
+   {
+    "what": "rock",
+    "kind": "tall",
+    "x": 0,
+    "y": 0,
+    "w": 10,
+    "h": 5
+   },
+   {
+    "what": "rock",
+    "kind": "tall",
+    "x": 0,
+    "y": 5,
+    "w": 4,
+    "h": 1.5
+   },
+   {
+    "what": "rock",
+    "kind": "tall",
+    "x": 6,
+    "y": 5,
+    "w": 4,
+    "h": 1.5
+   }
+  ]
+ },
+ "lavaBank": {
+  "size": [
+   1.5,
+   10
+  ],
+  "wrap": {
+   "y": 10
+  },
+  "lava": "e",
+  "solids": []
+ },
+ "slagPit": {
+  "size": [
+   3.4,
+   3.4
+  ],
+  "margin": 0.3,
+  "inlet": {
+   "side": "w",
+   "x": 0,
+   "y": 1.7,
+   "w": 1
+  },
+  "hole": {
+   "what": "pit",
+   "kind": "hole",
+   "shape": "circle",
+   "cx": 1.7,
+   "cy": 1.7,
+   "r": 1.36
+  },
+  "solids": [
+   {
+    "what": "curb",
+    "kind": "low",
+    "shape": "arc",
+    "cx": 1.7,
+    "cy": 1.7,
+    "r": 1.53,
+    "thick": 0.34,
+    "a0": 197,
+    "a1": 523
+   }
+  ]
+ },
+ "metalSpill": {
+  "size": [
+   3.4,
+   3.4
+  ],
+  "margin": 0.3,
+  "area": {
+   "what": "metal",
+   "kind": "hazard",
+   "shape": "circle",
+   "cx": 1.7,
+   "cy": 1.7,
+   "r": 1.5
+  },
+  "solids": []
+ }
+}

@@ -3,7 +3,8 @@ class_name ForgeData
 ## the volcano, in the dark: the molten metal is the light. A furnace beats and sends a pour along channels in the
 ## floor; sluices choose its way; where it ends is a mould with cold metal in it. What counts is heat: the pour brings
 ## it, and so does fire magic straight onto the mould (as wind turns a mill). Drawn in code until the Cartographer's
-## pieces come. Distances are in squares (T units) from the floor's top-left corner.
+## pieces come (the floors, walls and metal are theirs since v0.81, baked by tools/carto/forge.cjs: run it again after
+## moving any of them). Distances are in squares (T units) from the floor's top-left corner.
 
 const T := 48.0
 ## Floors by number:
@@ -46,7 +47,7 @@ const FLOORS := {
 	2: {"zone": "forge2", "size": [72, 48],
 		"walls": [[0, 0, 72, 2], [0, 46, 72, 2], [0, 2, 2, 44], [70, 2, 2, 44],
 			[2, 28, 16, 1.5], [31, 28, 7, 1.5],
-			[28, 2, 1.5, 6.5], [29.5, 7, 1.5, 1.5], [33, 7, 5, 1.5], [36.5, 2, 1.5, 5],
+			[28, 2, 1.5, 6.5], [29.5, 7, 2.5, 1.5], [34, 7, 4, 1.5], [36.5, 2, 1.5, 5],
 			[44, 8, 16, 1.5], [44, 17.5, 16, 1.5]],
 		"pillars": [[8, 14], [20, 22], [33, 22], [10, 36], [20, 40], [32, 42], [64, 12], [64, 34], [52, 42], [52, 26]],
 		"heaps": [[5, 5, 1.5], [6, 42, 1.3], [67, 43, 1.6], [48, 30, 1.0], [67, 5, 1.2], [34, 32, .9]],
@@ -59,7 +60,7 @@ const FLOORS := {
 			{"pts": [[26, 17], [26, 37.5], [38, 37.5]], "to": "mould:1"},
 			{"pts": [[26, 12.5], [26, 6]], "to": "feed:0", "gone": 3.0}],
 		"breaks": [{"at": [26, 11], "r": 1.7, "next": 4}],
-		"feeds": [{"at": [26, 4.5], "r": 1.4, "room": [28, 2, 10, 6.5], "door": [31, 7, 2, 1.5]}],
+		"feeds": [{"at": [26, 4.5], "r": 1.4, "room": [28, 2, 10, 6.5], "door": [32, 7, 2, 1.5]}],
 		"gates": [{"at": [26, 17], "outs": [1, 2, 3]}],
 		"plugs": [{"chan": 3, "at": 27.0, "weight": "heavy"}],
 		"moulds": [{"at": [41, 13.5], "r": 1.6, "weight": "heavy", "makes": "bridge:0"},
