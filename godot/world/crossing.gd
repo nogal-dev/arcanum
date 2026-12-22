@@ -24,6 +24,11 @@ var _solids: Array = []
 var _pieces: Array = []
 var _body: CollisionObject2D
 var _over: Node2D
+## Drawn along its real shore: the light while you conjure, and the water or lava when it rises or falls.
+var _glow: Node2D
+var _level: Node2D
+var _shown := 0.0
+var _hot := 0.0
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
@@ -63,7 +68,64 @@ func _start(zone: Zone) -> void:
 	_over.z_index = 3
 	_over.draw.connect(_draw_over)
 	add_child(_over)
+	var tex: Texture2D = load("res://assets/shores/%s.png" % zone.id)
+	_glow = _shore(tex, zone.size, preload("res://world/shore_glow.gdshader"))
+	_glow.z_index = 3
+	_level = _shore(tex, zone.size, preload("res://world/shore_band.gdshader"))
+	_level.show_behind_parent = true
 	_cut()
+
+
+## A layer over the whole map that knows how far every point is from the shore.
+func _shore(tex: Texture2D, size: Vector2, shader: Shader) -> Node2D:
+	var n := Node2D.new()
+	var m := ShaderMaterial.new()
+	m.shader = shader
+	m.set_shader_parameter("size", size)
+	n.material = m
+	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
+	n.draw.connect(func(): n.draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false))
+	n.visible = false
+	add_child(n)
+	return n
+
+
+func _length() -> float:
+	var l := 0.0
+	for i in pts.size() - 1: l += pts[i].distance_to(pts[i + 1])
+	return l
+
+
+## The layers of water or lava, each [colour, how far out from the shore].
+func _bands(layers: Array) -> void:
+	var cols := PackedColorArray()
+	var outs := PackedFloat32Array()
+	for i in 3:
+		cols.append(layers[i][0] if i < layers.size() else Color(0, 0, 0, 0))
+		outs.append(layers[i][1] if i < layers.size() else 0.0)
+	_level.material.set_shader_parameter("cols", cols)
+	_level.material.set_shader_parameter("outs", outs)
+
+
+## The light along the shore: only while you choose, and not once you chose to conjure right here instead.
+func _light(dt: float) -> void:
+	var C: Dictionary = Run.conj
+	var on: bool = Conjure.is_open() and not Run.quiet and not Conjure.offering() and not (C.place == "here" and C.places.has("crossing"))
+	_shown = move_toward(_shown, 1.0 if on else 0.0, dt * 4)
+	_glow.visible = _shown > 0 and not Run.quiet
+	if not _glow.visible or Run.P == null: return
+	var P := Run.P.position
+	_hot = move_toward(_hot, 1.0 if P.distance_to(nearest(P)) <= site.w / 2 + CrossData.REACH else 0.0, dt * 4)
+	var gaps := PackedVector4Array([Vector4(site.wood[0], site.wood[1], 78, 0)])
+	for c in list:
+		if gaps.size() < 3 and not c.going: gaps.append(Vector4(c.p.x, c.p.y, reach(), 0))
+	while gaps.size() < 3: gaps.append(Vector4.ZERO)
+	var m: ShaderMaterial = _glow.material
+	m.set_shader_parameter("gaps", gaps)
+	m.set_shader_parameter("beside", along(P))
+	m.set_shader_parameter("total", _length())
+	m.set_shader_parameter("hot", _hot)
+	m.set_shader_parameter("shown", _shown)
 
 
 func _keep() -> void:
@@ -402,7 +464,9 @@ func _end_ford() -> void:
 const STONE := Color("#8b8a86")
 const INK := Color("#26221f")
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
+	_light(dt)
+	_level.visible = flood > 0 or ford > 0 or grow > 0
 	queue_redraw()
 	_over.queue_redraw()
 
@@ -424,8 +488,7 @@ func _draw() -> void:
 	if flood > 0:
 		var k := clampf(minf((CrossData.FLOOD_SECS - flood) / 2.5, flood / 4.0), 0, 1)
 		var s := _stretch()
-		_ribbon(self, s, W + CrossData.FLOOD_WIDE * 2 * k, Color("#4a7480", .42 * k), 26)
-		_ribbon(self, s, W + CrossData.FLOOD_WIDE * 1.2 * k, Color("#5f97a8", .3 * k), 18)
+		_bands([[Color("#4a7480", .42 * k), CrossData.FLOOD_WIDE * k], [Color("#5f97a8", .3 * k), CrossData.FLOOD_WIDE * .6 * k]])
 		for i in range(2, s.size() - 2, 3):
 			var h := Effects.hh(s[i].x)
 			var o := (s[i + 1] - s[i - 1]).normalized()
@@ -434,9 +497,7 @@ func _draw() -> void:
 	if ford > 0:
 		var k := clampf(minf((CrossData.FORD_SECS - ford) / 2.0, ford / 3.0), 0, 1)
 		var s := _stretch()
-		_ribbon(self, s, W * .98, Color("#453d2e", .96 * k), 10)
-		_ribbon(self, s, W * .78, Color("#6a5f45", .95 * k), 12)
-		_ribbon(self, s, W * .3, Color("#5c98a8", .5 * k), 12)
+		_bands([[Color("#453d2e", .96 * k), 0.0], [Color("#6a5f45", .95 * k), W * -.1], [Color("#5c98a8", .5 * k), W * -.36]])
 		for i in range(1, s.size() - 1, 1):
 			var o := (s[i + 1] - s[i]).normalized().orthogonal()
 			var h := Effects.hh(s[i].x * .37 + s[i].y)
@@ -445,8 +506,7 @@ func _draw() -> void:
 		var k := _swell()
 		var s := _stretch()
 		var wide := W + CrossData.GROW_WIDE * 2 * k
-		_ribbon(self, s, wide + 18, Color("#3a1710", .9 * k), 16)
-		_ribbon(self, s, wide, Color("#c2461a", k), 16)
+		_bands([[Color("#3a1710", .9 * k), CrossData.GROW_WIDE * k + 9], [Color("#c2461a", k), CrossData.GROW_WIDE * k]])
 		# (crust and bright patches over it, drifting, so it reads as the same lava)
 		for i in range(1, s.size() - 1):
 			var o := (s[i + 1] - s[i - 1]).normalized()
@@ -523,20 +583,6 @@ func _draw_crossing(c: Dictionary) -> void:
 				var u := fmod(Run.time * (.5 + h * .5) + h * 7, 1.0)
 				var o := Vector2(lerpf(-L, L, Effects.hh(sd + i)), (h - .5) * H * 1.8)
 				draw_arc(o, 8 + 22 * u, u * 5 + h * 6, u * 5 + h * 6 + 2.2, 12, Color("#e8fff4", .95 * k * (1 - u) * (1 - .6 * fray)), 3, true)
-
-
-## A band along the middle line, w wide, with uneven edges and no seams.
-static func _ribbon(ci: CanvasItem, s: PackedVector2Array, w: float, col: Color, rough := 0.0) -> void:
-	var l := PackedVector2Array()
-	var r := PackedVector2Array()
-	for i in s.size():
-		# (the direction over a longer stretch, so bends stay smooth)
-		var o := (s[mini(i + 4, s.size() - 1)] - s[maxi(i - 4, 0)]).normalized().orthogonal()
-		var m := s[i].lerp((s[mini(i + 3, s.size() - 1)] + s[maxi(i - 3, 0)]) / 2, .6)
-		l.append(m + o * (w / 2 + rough * sin(m.y * .043 + 1) * sin(m.y * .017)))
-		r.append(m - o * (w / 2 + rough * sin(m.y * .037 + 4) * sin(m.y * .021 + 2)))
-	for i in s.size() - 1:
-		ci.draw_primitive(PackedVector2Array([l[i], l[i + 1], r[i + 1], r[i]]), PackedColorArray([col, col, col, col]), PackedVector2Array())
 
 
 func _rock_soft(p: Vector2, r: float, a: float, c: Color) -> void:
@@ -697,25 +743,10 @@ func _draw_over() -> void:
 					var h := Effects.hh(i * 5.3)
 					_over.draw_circle(f.p + t * (h - .5) * 60 + f.n * (Effects.hh(i * 2.9) - .5) * 26, 5 * (1 - u), Color("#e8dcc0", .8 * (1 - u)))
 	if not Conjure.is_open() or Run.quiet or Conjure.offering(): return
-	# (you chose to conjure right here, not at it)
+	# (the light along the shore is _light's)
 	if Run.conj.place == "here" and Run.conj.places.has("crossing"): return
-	# places that answer: clearly within reach, faintly further off; no word of what element
 	var P := Run.P.position
-	var s := _stretch(900)
 	var pulse := .75 + .25 * sin(Run.time * 3)
-	var lit := PackedVector2Array()
-	for q in s:
-		if P.distance_to(q) < site.w / 2 + CrossData.REACH * 1.25: lit.append(q)
-	if lit.size() > 1:
-		_ribbon(_over, lit, site.w * .96, Color("#fff0b8", .15 * pulse), 8)
-		_ribbon(_over, lit, site.w * .6, Color("#fff0b8", .13 * pulse), 8)
-	_ribbon(_over, s, site.w * .9, Color("#fff0b8", .06 * pulse), 8)
-	for side in [-1.0, 1.0]:
-		for i in s.size() - 1:
-			var o: Vector2 = (s[i + 1] - s[i]).normalized().orthogonal() * side * site.w / 2
-			var near := clampf(1 - (P.distance_to(s[i]) - site.w / 2 - CrossData.REACH * .6) / (CrossData.REACH * .7), .16, .8)
-			_over.draw_line(s[i] + o, s[i + 1] + o, Color("#ffe08a", near * pulse * .4), 15, true)
-			_over.draw_line(s[i] + o, s[i + 1] + o, Color("#fffbe8", near * pulse), 4, true)
 	# a crossing that would take a second conjuring: a circle not quite closed
 	for c in list:
 		if c.going or c.k < 1 or not CrossData.MIX.has(c["as"]): continue

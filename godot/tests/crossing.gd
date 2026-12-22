@@ -2,7 +2,7 @@ extends RefCounted
 ## Conjuring at the world's crossings (v0.80), from the late test save: the river of Saltmarsh, the lava of Cinder Road
 ## and the chasm of Stormcrag. Run one part alone: node tools/godot/test.mjs crossing <part>
 
-const PARTS := ["table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
+const PARTS := ["glow", "table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
 const RIVER := Vector2(2380, 1950)
 const LAVA := Vector2(3440, 1930)
 const CHASM := Vector2(1450, 2010)
@@ -203,6 +203,62 @@ func _chasm() -> void:
 		c = await _go("crag", CHASM)
 		await _cast(el)
 		t.check(c.list.is_empty() and Save.d.notes.has("chasm:create:" + el), "%s falls into the dark" % el)
+
+
+## The light runs along the real shore, only while you conjure, and not if you chose to do it right here.
+func _glow() -> void:
+	for z in {"marsh": RIVER, "cinder": LAVA, "crag": CHASM}:
+		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM}[z])
+		await t.step(20)
+		t.check(not c._glow.visible, "%s: no light while you do nothing" % z)
+		Conjure.open()
+		Conjure.choose("crossing")
+		await t.step(40)
+		t.check(c._glow.visible and c._shown == 1.0 and c._hot == 1.0, "%s: its shore lights up" % z)
+		await t.shot("v086-glow-%s.png" % z)
+		var im: Image = load("res://assets/shores/%s.png" % z).get_image()
+		var k: Vector2 = Vector2(im.get_size()) / Run.zone.size
+		var off := 0
+		for i in range(1, c.pts.size() - 1):
+			if im.get_pixelv(Vector2i(c.pts[i] * k)).r8 <= 128: off += 1
+		t.check(off == 0 and im.get_pixelv(Vector2i(Run.P.position * k)).r8 < 128, "and its outline fits the map: the middle inside, you outside")
+		await _both_shores(c, z)
+		Conjure.back()
+		Conjure.choose("here")
+		await t.step(40)
+		t.check(not c._glow.visible, "%s: dark again if you conjure right here" % z)
+		Conjure.close()
+
+
+## Measured on the picture itself: at each height beside you, the light on one shore and on the other.
+func _both_shores(c: Crossing, z: String) -> void:
+	main.hud.hide()
+	Run.P.hide()
+	await t.step(3)
+	await RenderingServer.frame_post_draw
+	var im: Image = t.get_viewport().get_texture().get_image()
+	im.save_png("res://../test/v086-shores-%s.png" % z)
+	main.hud.show()
+	Run.P.show()
+	var to: Transform2D = c.get_viewport().get_canvas_transform()
+	var k: Vector2 = Vector2(im.get_size()) / c.get_viewport_rect().size
+	var l := c.along(Run.P.position)
+	var worst := 0.0
+	var said := []
+	for h in range(-160, 161, 40):
+		var q: Array = c.at_length(l + h)
+		var lit := []
+		for side in [-1.0, 1.0]:
+			# the brightest point across this shore
+			var best := 0.0
+			for i in range(20, 130):
+				var p: Vector2 = to * (q[0] + q[1].orthogonal() * side * i) * k
+				if Rect2(Vector2.ZERO, im.get_size()).has_point(p): best = maxf(best, im.get_pixelv(Vector2i(p)).get_luminance())
+			lit.append(best)
+		worst = maxf(worst, absf(lit[0] - lit[1]))
+		said.append("%.2f/%.2f" % lit)
+	print("      %s, one shore/the other: %s" % [z, said])
+	t.check(worst < .1, "%s: both shores shine alike (at most %.2f apart)" % [z, worst])
 
 
 func _mix() -> void:
