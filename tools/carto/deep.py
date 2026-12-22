@@ -1,14 +1,17 @@
 """Stoneheart Deep's floor (v0.87): the galleries are carved out of the rock by the shapes below, with uneven edges.
-Writes godot/zones/deep.json (solids, heights) and a stand-in picture, godot/assets/deep/floor.webp, until the
-Cartographer draws it. Positions are in squares and match godot/data/deep_data.gd; docs/stoneheart-deep.md has the plan.
+Writes godot/zones/deep.json (solids, heights) and, with the Cartographer (v987+), the pictures of the two floors:
+its mountain as walls, its picked rock underfoot, rubble along the walls and the worn ways (tools/carto/deep.cjs).
+Positions are in squares and match godot/data/deep_data.gd; docs/stoneheart-deep.md has the plan.
 
-    python tools/carto/deep.py
+    python tools/carto/deep.py [<cartografo.html>]      (without it, the pictures stay as they are)
 """
-import json
+import json, os, subprocess, sys
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image
 
-W, H, T, PX = 120, 96, 48, 28
+W, H, T, PX = 120, 96, 48, 48
+APP = sys.argv[1] if len(sys.argv) > 1 else None
+Image.MAX_IMAGE_PIXELS = None
 rng = np.random.default_rng(87)
 
 # open ground: thick lines (points, half width), circles, boxes with round corners
@@ -73,10 +76,10 @@ def solids():
     return rects
 
 
-def grain(scale, seed):
+def grain(scale, seed, n):
     r = np.random.default_rng(seed)
     a = r.uniform(-1, 1, (int(H * scale), int(W * scale)))
-    return np.asarray(Image.fromarray(a.astype('f4')).resize((W * PX, H * PX), Image.BICUBIC))
+    return np.asarray(Image.fromarray(a.astype('f4')).resize((W * n, H * n), Image.BICUBIC))
 
 
 def gap(x, y):
@@ -102,41 +105,56 @@ def shore():
     Image.fromarray(np.dstack([im, (along * 255).round().astype('u1'), im * 0])).save('godot/assets/shores/deep1.png', optimize=True)
 
 
-def picture(name='floor'):
-    f = field(PX)
-    y, x = np.mgrid[0:H * PX, 0:W * PX] / PX
-    g = grain(1.2, 1) * .5 + grain(4, 2) * .3 + grain(14, 3) * .25
-    floor = np.array([92, 78, 65.]) * (1 + .22 * g[..., None])
-    # broken slabs of rock underfoot: thin dark seams between the cells of a scattering of points
-    seams = np.abs(grain(.7, 4) + .5 * grain(1.6, 5)) < .022
-    floor[seams] *= .87
-    wall = np.array([38, 31, 27.]) * (1 + .3 * g[..., None])
-    # the rock's lip catches the light, and its foot is in shadow
-    lip = np.clip(1 + f / .55, 0, 1) * (f <= 0)
-    wall += lip[..., None] * np.array([52, 44, 36.])
-    foot = np.clip(f / 1.3, 0, 1) * .55 + .45
-    img = np.where((f > 0)[..., None], floor * foot[..., None], wall)
-    # the high ledge: lighter ground, and the face of its cliff below the edge
-    up_ = (f > 0) & (x > LEDGE[0]) & (x < LEDGE[2]) & (y < LEDGE[3])
-    img[up_] *= 1.22
-    edge = LEDGE[3] + .12 * grain(2, 6)
-    here = (f > 0) & (x > LEDGE[0]) & (x < LEDGE[2])
-    face = here & (y >= edge) & (y < edge + .95)
-    img[face] = np.array([46, 37, 31.]) * (1 + .5 * grain(6, 7)[face][:, None])
-    rim = here & (y >= edge - .16) & (y < edge)
-    img[rim] = [158, 138, 112]
-    shade = here & (y >= edge + .95) & (y < edge + 2.2)
-    img[shade] *= (.55 + .45 * np.clip((y - edge - .95) / 1.25, 0, 1))[shade][:, None]
-    # the chasm: broken edges, and the dark
+def outline(name):
+    """The rock's outline for the Cartographer's mountain, in quarters of a square: 0 floor, 1 rock, 2 ledge, 3 chasm."""
+    q = 4
+    f = field(q)
+    y, x = np.mgrid[0:H * q, 0:W * q]
+    x, y = (x + .5) / q, (y + .5) / q
     d, _ = gap(x, y)
-    d = GAP_W / 2 - d + .1 * grain(2.4, 8)
-    inside = (f > 0) & (d > 0)
-    deep_ = np.clip(d / .55, 0, 1)
-    img[inside] = (np.array([58, 47, 39.]) * (1 + .5 * g[..., None]) * (1 - deep_[..., None]) ** 1.4 + np.array([9, 7, 7.]))[inside]
-    lip_ = (f > 0) & (d <= 0) & (d > -.16)
-    img[lip_] = [150, 131, 107]
-    im = Image.fromarray(np.clip(img, 0, 255).astype('u1')).filter(ImageFilter.UnsharpMask(1.2, 60))
-    im.save(f'godot/assets/deep/{name}.webp', quality=88)
+    rock = f <= 0
+    m = np.zeros(f.shape, 'u1')
+    m[(x > LEDGE[0]) & (x < LEDGE[2]) & (y < LEDGE[3] + .3 * grain(.45, 6, q))] = 2     # (broken edges: they are rock)
+    m[d < GAP_W / 2 + .3 * grain(.6, 8, q)] = 3
+    m[rock] = 1
+    # a whole square is the mountain only if the ring of quarters round it is rock too (its softened outline would leave a black tooth)
+    r = np.pad(rock, 1, constant_values=True)
+    full = [''.join('9' if r[j * q:j * q + q + 2, i * q:i * q + q + 2].all() else ',' for i in range(W)) for j in range(H)]
+    json.dump({'app': 'cartografo-de-mazmorras', 'version': 1, 'name': name, 'w': W, 'h': H, 'terrain': ''.join(full), 'objects': [], 'nols': 1,
+               'mtn': 1, 'mtnDark': 1, 'mtnPal': 'brown', 'mtnFine': {'q': q, 'cells': ''.join(map(str, m.ravel()))}}, open(f'test/deep/{name}.json', 'w'))
+
+
+def mask(a): return Image.fromarray((np.clip(a, 0, 1) * 255).astype('u1')).resize((W * PX, H * PX), Image.BICUBIC)
+
+
+def picture(name, worn):
+    """Floors under walls: rubble thick against the rock and thinning out, the worn ways along the lines feet and rails took."""
+    os.makedirs('test/deep', exist_ok=True)
+    outline(name)
+    subprocess.run(['node', 'tools/carto/deep.cjs', APP, str(PX), name], check=True, timeout=170)
+    pic = lambda k: Image.open(f'test/deep/{name}-{k}.png').convert('RGBA')
+    im = pic('rock')
+    n = 8
+    f = field(n)
+    near = 1.15 + .9 * grain(.35, 11, n) + .35 * grain(1.3, 12, n)     # how far from the rock the rubble reaches, here
+    rubble = pic('rubble')
+    rubble.putalpha(Image.composite(rubble.getchannel('A'), Image.new('L', rubble.size, 0), mask((near - f) / .5)))
+    im.alpha_composite(rubble)
+    y, x = np.mgrid[0:H * n, 0:W * n]
+    x, y = (x + .5) / n, (y + .5) / n
+    for k in 'hv':
+        m = np.zeros(f.shape)
+        for pts, hw in worn:
+            for (ax, ay), (bx, by) in zip(pts, pts[1:]):
+                dx, dy = bx - ax, by - ay
+                if (abs(dx) >= abs(dy)) != (k == 'h'): continue
+                t = np.clip(((x - ax) * dx + (y - ay) * dy) / (dx * dx + dy * dy), 0, 1)
+                m = np.maximum(m, (hw + .5 * grain(.5, 13, n) - np.hypot(x - ax - t * dx, y - ay - t * dy)) / .8)
+        way = pic('worn' + k)
+        way.putalpha(Image.composite(way.getchannel('A'), Image.new('L', way.size, 0), mask(np.minimum(m, 1) * .85)))
+        im.alpha_composite(way)
+    im.alpha_composite(pic('walls'))
+    im.convert('RGB').save(f'godot/assets/deep/{name}.webp', quality=88)
 
 
 rects = solids()
@@ -144,7 +162,7 @@ cells = [1 if LEDGE[0] <= x < LEDGE[2] and y < LEDGE[3] else 0 for y in range(H)
 json.dump({'img': 'res://assets/deep/floor.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': [],
            'heights': {'w': W, 'h': H, 'cells': cells, 'open': '', 'ramps': [], 'diag': {}}},
           open('godot/zones/deep.json', 'w'), separators=(',', ':'))
-picture()
+if APP: picture('floor', [(p, w * .45) for p, w in LINES] + [([(9, 59.8), (41, 59.8)], 1.2), ([(75, 48), (75, 59)], 1.0)])
 shore()
 print(len(rects), 'boxes of rock')
 
@@ -156,5 +174,5 @@ BOXES, STEADY, LEDGE, GAP = [], [], (0, 0, 0, 0), [(-90, 0), (-90, 9)]
 NOISE = [rng.uniform(-1, 1, (H // 3, W // 3)), rng.uniform(-1, 1, (H, W))]
 rects = solids()
 json.dump({'img': 'res://assets/deep/heart.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': []}, open('godot/zones/deepboss.json', 'w'), separators=(',', ':'))
-picture('heart')
+if APP: picture('heart', [([(23, 47), (23, 34)], 1.3)])
 print(len(rects), 'boxes of rock in the hall')

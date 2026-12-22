@@ -47,6 +47,7 @@ const LAMPS := [[56.4, 70], [63.6, 77], [55.6, 83], [48.2, 50.6], [33, 51.6], [2
 	[80.4, 57.6], [75, 76], [90.6, 86.4], [98.4, 70.6], [107, 82], [112, 60], [20.8, 57.6], [39.6, 66.8], [10, 68.6], [10, 86], [44.6, 78], [110, 44.8]]
 const LAMP := [250.0, .75]
 const HEART_LIGHT := [560.0, .85]
+const GLOOM := .64   # how dark it is out of any light (1 is black): the rock's layers must still show
 const YOUR_LIGHT := 430.0
 ## Seconds the view goes to the slab when a corner lifts.
 const GLANCE := 3.4

@@ -1172,7 +1172,7 @@ void fragment() {
 		m.shader = Shader.new()
 		m.shader.code = SHADER
 		m.set_shader_parameter("box", size)
-		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72) if Forge.on(get_parent()) else .82)
+		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72) if Forge.on(get_parent()) else DeepData.GLOOM if Deep.on(get_parent()) or DeepHeart.on(get_parent()) else .82)
 		material = m
 
 	## [[a, b, reach, strength]]: strength below 0 is a plain light, without the metal's warmth (yours).

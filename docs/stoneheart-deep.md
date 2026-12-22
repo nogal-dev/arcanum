@@ -55,3 +55,5 @@ La losa se abre y bajas. Cuelga sobre la sala, sujeta por las cuatro cadenas que
 La sala secreta de después del jefe, más adelante, como en las otras.
 
 Piezas nuevas que luego sirven fuera: la roca conjurada, las placas, las vagonetas y los objetos que se empujan.
+
+Paredes y suelos del Cartógrafo (v987): **montados en la v0.92.** Faltan los mecanismos, el gólem, el Stoneheart y las posturas de empujar y llevar.
