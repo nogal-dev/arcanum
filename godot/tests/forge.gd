@@ -3,7 +3,7 @@ extends RefCounted
 ## sluices, the lever, the plug, the river, the hammers, the lift, creatures' fire, the waystone.
 ## Run one part alone: node tools/godot/test.mjs forge <part>
 
-const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "secret", "patches", "reach", "warm", "lock", "look"]
+const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "secret", "patches", "reach", "warm", "lock", "mother", "trough", "fury", "look"]
 var t
 var main
 
@@ -47,9 +47,9 @@ func _fire(at: Vector2, form := "ball") -> void:
 
 ## Packs, arrivals and pieces stand on open floor, and everything can be reached on foot.
 func _layout() -> void:
-	for n in [1, 2, 3, 4]:
+	for n in [1, 2, 3, 4, 5]:
 		var f: Dictionary = Forge.F(n)
-		await t.from_save("late", f.zone, [_sq(28, 39), _sq(8, 25), _sq(8, 44), _sq(30, 50.5)][n - 1], {"forge": {"cast": ["2:0"], "locks": [4]}})
+		await t.from_save("late", f.zone, [_sq(28, 39), _sq(8, 25), _sq(8, 44), _sq(30, 50.5), _sq(22, 34.5)][n - 1], {"forge": {"cast": ["2:0"], "locks": [4]}})
 		await t.step(2)
 		var z: Zone = Run.zone
 		var bad: Array = Run.E.filter(func(e): return e.trouble == "" and z.bad_step(e.position, e.r))
@@ -66,7 +66,7 @@ func _layout() -> void:
 				if z.bad_step((Vector2(q) + Vector2(.5, .5)) * 24, 12): continue
 				seen[q] = true
 				open.append(q)
-		var spots := {"down": f.down.at, "lever": [f.furnace.lever[0], f.furnace.lever[1] + 1]}
+		var spots := {"lift": f.get("down", f.get("out", {})).at, "lever": [f.furnace.lever[0], f.furnace.lever[1] + 1]}
 		for i in f.get("gates", []).size(): spots["sluice %d" % i] = f.gates[i].at
 		for i in f.get("bellows", []).size(): spots["bellows %d" % i] = [f.bellows[i].at[0], f.bellows[i].at[1] + 1.6]
 		for k in spots: t.check(seen.has(Vector2i(Forge.at(spots[k]) / 24)), "floor %d: you can walk to the %s" % [n, k])
@@ -404,6 +404,113 @@ func _lock() -> void:
 	await t.step(3)
 	Run.P.position = _sq(30, 7.5)
 	t.check(await _until(func(): return Run.zone.id == "forgeboss", 200), "and the lift behind it goes down to the Forgemother")
+	t.check(not Run.zone.bad_step(Run.P.position, Run.P.r), "onto open floor")
+
+
+## The Forgemother, brought to a stand near p, with you out of her reach unless said.
+func _face(boss: Vector2, you: Vector2) -> Enemy:
+	await t.from_save("late", "forgeboss", you, {"forge": {}})
+	await t.step(3)
+	Run.banner.t = 0.0
+	var e: Enemy = null
+	for o in Run.E:
+		if o.tier == "boss": e = o
+		elif o.trouble == "": o.hp = 0
+	e.position = boss
+	e.aggro = true
+	Forge.w.next = 999.0
+	Run.P.hp = Run.P.max
+	return e
+
+
+func _hurt(e: Enemy, el: String) -> float:
+	e.cd = 9.0
+	for k in e.st: e.st[k] = 0.0
+	var hp := e.hp
+	Combat.hit_enemy(e, 100.0, el, Rules.mods_for(el, "nova").merged({"tier": 0}, true), {"no_proc": true, "no_status": true, "form": "nova"})
+	return hp - e.hp
+
+
+func _mother() -> void:
+	var e: Enemy = await _face(_sq(22, 26), _sq(22, 33))
+	t.check(e != null and Forge.is_mother(e), "the Forgemother waits by her anvil")
+	var cold := await _hurt(e, "wind")
+	await t.step(10)
+	await t.shot("v079-cold.png")
+	for i in 5:
+		_fire(e.position)
+		await t.step(26)
+		if Forge.temper() == "hot": break
+	t.check(Forge.temper() == "hot", "fire makes her red hot (heat %.1f)" % Forge.w.mother.heat)
+	await t.step(3)
+	var hot := await _hurt(e, "wind")
+	t.check(hot > cold * 3, "cold her armour turns your magic, red hot it doesn't: %.0f, then %.0f" % [cold, hot])
+	t.check(e.sp > ForgeData.PACE.cold, "and she is quicker")
+	Run.P.hp = Run.P.max
+	Run.P.position = _sq(8, 26)
+	await _until(func(): return Forge.w.trail.size() > 2, 400)
+	t.check(Forge.w.trail.size() > 2, "she leaves burning metal behind her")
+	await t.shot("v079-hot.png")
+	Run.P.position = Forge.w.trail[-1].p
+	Run.P.hp = Run.P.max
+	Run.P.iframes = 0
+	await t.step(3)
+	t.check(Run.P.hp < Run.P.max, "which burns you")
+	Run.P.hp = Run.P.max
+	Forge.w.mother.heat = 8.0
+	for i in 6:
+		if Forge.temper() == "cracked": break
+		await _hurt(e, "water")
+		await t.step(22)
+	Run.P.hp = Run.P.max
+	t.check(Forge.temper() == "cracked" and e.stun > 1, "water while she is red hot cracks her armour and stuns her (%.1f s)" % e.stun)
+	await t.shot("v079-cracked.png")
+	var cracked := await _hurt(e, "wind")
+	t.check(cracked > hot * 1.3, "the time to strike: %.0f" % cracked)
+	t.check(await _until(func(): return Forge.temper() == "cold", 500), "then she is cold iron again")
+
+
+## Without fire or water: the pour heats her, and she walks into a trough after you.
+func _trough() -> void:
+	var e: Enemy = await _face(_sq(13.2, 19), _sq(8.6, 22))
+	Forge._d().gates = {"5:0": 0}
+	Forge.w.next = .1
+	t.check(await _until(func():
+		Run.P.hp = Run.P.max
+		return Forge.temper() == "hot", 900), "near the running metal she heats up on her own")
+	Run.P.position = _sq(20, 26.5)
+	await t.step(60)
+	var ok: bool = await _until(func():
+		Run.P.hp = Run.P.max
+		return Forge.temper() == "cracked", 900)
+	t.check(ok, "and coming after you through the trough she cracks (she is at %s)" % (e.position / 48).snappedf(.1))
+	await t.step(8)
+	await t.shot("v079-trough.png")
+	t.check(Forge.w.troughs[0] > 15, "which boils dry for a while")
+
+
+func _fury() -> void:
+	var e: Enemy = await _face(_sq(22, 26), _sq(22, 34))
+	e.hp = e.max * .45
+	await t.step(2)
+	Run.P.position = _sq(22, 34.5)
+	t.check(await _until(func():
+		Run.P.hp = Run.P.max
+		return Forge.w.pour.get("runs", []).size() == 3, 600), "under half her health the metal runs down both sides")
+	t.check(not Forge.way_free(5, "out"), "the way out is held while she stands")
+	await t.step(100)
+	Run.P.hp = Run.P.max
+	await t.shot("v079-fury.png")
+	Combat.deal(e, 1e9, Color.WHITE, true)
+	await t.step(5)
+	t.check(Save.d.seals.has("embers"), "she falls, and leaves her seal")
+	Run.P.position = _sq(22, 34)
+	await t.step(3)
+	Run.P.position = _sq(22, 30.5)
+	await t.step(20)
+	await t.shot("v079-out.png")
+	t.check(await _until(func(): return Run.zone.id == "cinder", 200), "and the lift takes you up to the road")
+	t.check(not Run.zone.bad_step(Run.P.position, Run.P.r), "onto open ground")
 
 
 func _look() -> void:

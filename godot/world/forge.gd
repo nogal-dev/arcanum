@@ -56,7 +56,8 @@ static func build(zone: Zone) -> void:
 	var f := F(n)
 	w = {"next": 6.0, "pour": {}, "cooling": [], "moulds": [], "plugs": [], "furnace": null, "beat": 0.0, "ride": 0.0, "off_lift": not riding, "banks": [],
 		"feeds": [], "doors": [], "patch": {}, "opening": 0.0,
-		"bellows": [], "front": null, "lock": null, "try": -1.0, "whisper": 0.0}
+		"bellows": [], "front": null, "lock": null, "try": -1.0, "whisper": 0.0,
+		"mother": {}, "troughs": f.get("troughs", []).map(func(_t: Array) -> float: return 0.0), "trail": []}
 	riding = false
 	for r in f.walls:
 		var b := box(r)
@@ -75,6 +76,7 @@ static func build(zone: Zone) -> void:
 		zone.map.circles.append([fe.at[0] * ForgeData.T, fe.at[1] * ForgeData.T, fe.r * ForgeData.T, Zone.LOW])
 		w.doors.append(null if fed(n, i) else _shut(zone, box(fe.door)))
 	for b in f.get("bellows", []): zone.map.circles.append([b.at[0] * ForgeData.T, b.at[1] * ForgeData.T, .8 * ForgeData.T, Zone.LOW])
+	if f.has("anvil"): zone.map.circles.append([f.anvil[0] * ForgeData.T, f.anvil[1] * ForgeData.T, 1.1 * ForgeData.T, Zone.LOW])
 	if f.has("lock") and not _d().locks.has(n): w.lock = _shut(zone, box(f.lock.door))
 	var view := Forge.new()
 	view.name = "Forge"
@@ -348,6 +350,7 @@ static func update(world: GameWorld, dt: float) -> void:
 		b.held = maxf(0, b.held - dt)
 		b.t = minf(ForgeData.BLOW, b.t + dt) if b.held > 0 else maxf(0, b.t - dt)
 	_whisper(n, f, dt)
+	_mother(f, dt)
 	_lock(n, f, dt)
 	_heat(w.furnace, dt)
 	if w.furnace.c >= w.furnace.need: call_pour()
@@ -376,6 +379,110 @@ static func update(world: GameWorld, dt: float) -> void:
 			_d().way = {"zone": zone.id, "x": wp.x, "y": wp.y}
 			Save.save()
 	_lift(world, n, f, dt)
+
+
+# ---------------------------------------------------------------- the Forgemother
+
+## "cold", "hot" or "cracked".
+static func temper() -> String:
+	var m: Dictionary = w.get("mother", {})
+	if m.get("crack", 0.0) > 0: return "cracked"
+	return "hot" if m.get("hot", false) else "cold"
+
+
+static func is_mother(e: Body) -> bool:
+	return e is Enemy and (e as Enemy).def.id == "forgemother" and w.get("mother", {}).get("e") == e
+
+
+## Your magic on her: fire heats her, water and frost quench her while she is hot (Combat.hit_enemy).
+static func strike_mother(e: Enemy, el: String, form) -> void:
+	var m: Dictionary = w.mother
+	var held: bool = form in SpireData.HELD_FORMS
+	if el == "fire" or el == "water" or el == "frost":
+		var kind := "heat" if el == "fire" else "quench"
+		if held: m[kind + "_held"] = .35
+		elif Run.time - m.get(kind + "_last", -9.0) > SpireData.BLOW_GAP:
+			m[kind + "_last"] = Run.time
+			_temper_by(kind, float(SpireData.IMPULSE.get(form, ForgeData.SPLASH)))
+	if temper() == "cold" and Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, T(ForgeData.COLD_IRON), "#a9b0c0")
+
+
+static func _temper_by(kind: String, v: float) -> void:
+	var m: Dictionary = w.mother
+	if m.crack > 0: return
+	if kind == "heat": m.heat = minf(ForgeData.HEAT_MAX, m.heat + v)
+	elif m.hot:
+		m.quench += v
+		if m.quench >= ForgeData.QUENCH: _crack()
+
+
+static func _crack() -> void:
+	var m: Dictionary = w.mother
+	var e: Enemy = m.e
+	m.merge({"crack": ForgeData.CRACK_SECS, "heat": 0.0, "quench": 0.0, "hot": false}, true)
+	# (the stun is the fight's own reward: her resistance doesn't shorten it)
+	e.stun = maxf(e.stun, ForgeData.CRACK_STUN)
+	Sound.play("hit_steam", e.position)
+	Sound.play("hit_steel", e.position)
+	Run.shake = maxf(Run.shake, 5.0)
+	Run.txt(e.x, e.y - e.r - 26, T(ForgeData.CRACKED), "#cfe9ff", true)
+	for q in 3: Run.ring(e.x, e.y, 60 + 40 * q, "#e8f2f8", .5 + .15 * q)
+
+
+static func _mother(f: Dictionary, dt: float) -> void:
+	if not f.has("troughs"): return
+	var m: Dictionary = w.mother
+	if m.is_empty():
+		for e: Enemy in Run.E:
+			if e.def.id == "forgemother": m.merge({"e": e, "heat": 0.0, "quench": 0.0, "hot": false, "crack": 0.0, "fury": false, "dmg": e.dmg})
+		if m.is_empty(): return
+	for i in w.troughs.size(): w.troughs[i] = maxf(0, w.troughs[i] - dt)
+	# the metal she leaves burns you, not her or hers
+	for tr in w.trail: tr.t -= dt
+	w.trail = w.trail.filter(func(tr: Dictionary) -> bool: return tr.t > 0)
+	m.hurt = maxf(0, m.get("hurt", 0.0) - dt)
+	if m.hurt <= 0 and Run.P.iframes <= 0 and w.trail.any(func(tr: Dictionary) -> bool: return Run.P.position.distance_to(tr.p) < ForgeData.TRAIL_R + Run.P.r * .5):
+		m.hurt = .5
+		Combat.deal(Run.P, Run.P.max * ForgeData.TRAIL_HURT, Combat.C("fire"), false)
+	if not is_instance_valid(m.e) or m.e.hp <= 0: return
+	var e: Enemy = m.e
+	var was := temper()
+	m.crack = maxf(0, m.crack - dt)
+	for s in running():
+		if m.crack <= 0 and Geometry2D.get_closest_point_to_segment(e.position, s[0], s[1]).distance_to(e.position) < ForgeData.HEAT_NEAR * ForgeData.T:
+			_temper_by("heat", ForgeData.HEAT_POUR * dt)
+			break
+	for kind in ["heat", "quench"]:
+		if m.get(kind + "_held", 0.0) > 0:
+			m[kind + "_held"] -= dt
+			_temper_by(kind, SpireData.HELD * dt)
+	m.heat = maxf(0, m.heat - ForgeData.HEAT_DECAY * dt)
+	m.quench = maxf(0, m.quench - ForgeData.HEAT_DECAY * dt)
+	if not m.hot and m.crack <= 0 and m.heat >= ForgeData.HEAT_HOT:
+		m.merge({"hot": true, "quench": 0.0, "at": e.position}, true)
+		Sound.play("hit_fire", e.position)
+		Run.ring(e.x, e.y, 90, "#ff7a2a", .5)
+		Run.txt(e.x, e.y - e.r - 26, T(ForgeData.RED_HOT), "#ffb070", true)
+	elif m.hot and m.heat < ForgeData.HEAT_COLD: m.hot = false
+	if m.hot:
+		if e.position.distance_to(m.at) > ForgeData.TRAIL_GAP:
+			w.trail.append({"p": m.at, "t": ForgeData.TRAIL_SECS})
+			m.at = e.position
+		for i in f.troughs.size():
+			if w.troughs[i] <= 0 and box(f.troughs[i]).grow(e.r * .4).has_point(e.position):
+				w.troughs[i] = ForgeData.TROUGH_BACK
+				_crack()
+				break
+	var now := temper()
+	e.sp = ForgeData.PACE[now]
+	e.dmg = m.dmg * ForgeData.HITS[now]
+	if e.aggro: e.cd -= dt * (ForgeData.CLOCK[now] - 1.0)
+	if not m.fury and e.hp < e.max * ForgeData.FURY:
+		m.fury = true
+		w.next = minf(w.next, 2.0)
+		Sound.play("thunder")
+		Run.shake = maxf(Run.shake, 5.0)
+		Run.toast(T(ForgeData.FURY_LINE), Color("#ffb070"))
 
 
 ## A secret's small sign to whoever comes close: glints of steel run along the channel's missing piece.
@@ -485,7 +592,10 @@ static func _pour(n: int, f: Dictionary, dt: float) -> void:
 			if r.d >= L:
 				r.done = true
 				var to: String = ch.to
-				if to.begins_with("gate:"): po.runs.append({"ch": int(f.gates[int(to.substr(5))].outs[gate_out(n, int(to.substr(5)))]), "d": 0.0, "done": false})
+				if to.begins_with("gate:"):
+					var gi := int(to.substr(5))
+					for o in f.gates[gi].outs:
+						if w.mother.get("fury", false) or int(o) == int(f.gates[gi].outs[gate_out(n, gi)]): po.runs.append({"ch": int(o), "d": 0.0, "done": false})
 				elif to.begins_with("break:"):
 					var bi := int(to.substr(6))
 					if mended(n, bi): po.runs.append({"ch": int(f.breaks[bi].next), "d": 0.0, "done": false})
@@ -506,7 +616,7 @@ static func _pour(n: int, f: Dictionary, dt: float) -> void:
 	if po.hold <= 0:
 		for r in po.runs: w.cooling.append({"ch": r.ch, "d": r.d, "t": ForgeData.COOL, "spill": r.get("spill", 0.0)})
 		w.pour = {}
-		w.next = ForgeData.IDLE
+		w.next = ForgeData.FURY_IDLE if w.mother.get("fury", false) else ForgeData.IDLE
 
 
 ## Metal in the empty furnace: it wakes, and the hidden door slides open for good.
@@ -594,23 +704,28 @@ static func lift_free(n: int) -> bool:
 	return made(n, "lift") or not F(n).get("moulds", []).any(func(m: Dictionary) -> bool: return m.makes == "lift")
 
 
+static func way_free(n: int, way: String) -> bool:
+	if way == "out": return not Run.E.any(func(e: Enemy) -> bool: return e.tier == "boss" and e.hp > 0)
+	return way == "up" or lift_free(n)
+
+
 static func _lift(world: GameWorld, n: int, f: Dictionary, dt: float) -> void:
 	var P := world.player
 	var way := ""
-	for k in ["down", "up"]:
+	for k in ["down", "up", "out"]:
 		if f.has(k) and P.position.distance_to(at(f[k].at)) < 1.7 * ForgeData.T: way = k
 	if way == "": w.off_lift = true
-	if way == "" or not w.off_lift or P.move != Vector2.ZERO or (way == "down" and not lift_free(n)):
+	if way == "" or not w.off_lift or P.move != Vector2.ZERO or not way_free(n, way):
 		w.ride = 0.0
 		return
 	w.ride += dt
 	if w.ride < ForgeData.RIDE: return
 	Sound.play("grille", P.position)
-	var to := n + (1 if way == "down" else -1)
-	if F(to).is_empty():
-		# the Forgemother's floor is still the old one
-		world.enter_zone("forgeboss", Vector2(700, 860))
+	if way == "out":
+		var out: Dictionary = WorldData.DUNGEONS.filter(func(x: Dictionary) -> bool: return x.key == "forge")[0].out
+		world.enter_zone(out.zone, Vector2(out.x, out.y))
 		return
+	var to := n + (1 if way == "down" else -1)
 	riding = true
 	world.enter_zone(F(to).zone, at(F(to)["up" if way == "down" else "down"].at))
 
@@ -684,6 +799,7 @@ func _draw() -> void:
 		_metal(s[0], s[1], Color("#7a200c").lerp(LAVA, warm), Color("#c23a14").lerp(HOT, warm))
 	for i in f.get("bellows", []).size(): _draw_bellows(f, i)
 	if f.has("lock"): _draw_lock(n, f)
+	if f.has("troughs"): _draw_anvil(f)
 	for s in spills(): _spill(s[0], s[1], LAVA, HOT)
 	for r in w.pour.get("runs", []):
 		var ch: Dictionary = f.channels[r.ch]
@@ -697,7 +813,7 @@ func _draw() -> void:
 	for i in f.get("feeds", []).size(): _draw_feed(n, f, i)
 	for i in f.moulds.size(): _draw_mould(n, f, i)
 	for i in f.get("gates", []).size(): _gate(n, f, i)
-	for k in ["down", "up"]:
+	for k in ["down", "up", "out"]:
 		if f.has(k): _draw_lift(n, f, k)
 	for h in f.get("hammers", []):
 		# the anvil plate it strikes; its edge reddens as the blow comes
@@ -930,6 +1046,71 @@ func _draw_lock(n: int, f: Dictionary) -> void:
 			_shape(sh, c, .62 * S, Color("#e2b25a") if right else Color("#b0603c"), turn if right else .5)
 
 
+## The Forgemother's floor: her quenching pools, her anvil, and the metal she leaves behind her.
+func _draw_anvil(f: Dictionary) -> void:
+	var S := ForgeData.T
+	for i in f.troughs.size():
+		var b := box(f.troughs[i])
+		var full: float = 1.0 - w.troughs[i] / ForgeData.TROUGH_BACK
+		draw_rect(b.grow(9), IRON_D)
+		draw_rect(b.grow(3), Color("#25282e"))
+		if full > .02:
+			var u := b.grow(-b.size.x * .3 * (1 - full))
+			draw_rect(u, Color("#28587c", .35 + .6 * full))
+			for q in 4:
+				var y := u.position.y + u.size.y * (q + .5) / 4 + 4 * sin(Run.time * 1.6 + q * 2)
+				draw_line(Vector2(u.position.x + 12 + 10 * (q % 2), y), Vector2(u.end.x - 18 - 14 * ((q + 1) % 2), y), Color("#8cc4e6", .5 * full), 2, true)
+	for tr in w.trail:
+		var k: float = clampf(tr.t / ForgeData.TRAIL_SECS, 0, 1)
+		draw_circle(tr.p, ForgeData.TRAIL_R, CRUST.lerp(Color("#e24a14"), k))
+		draw_circle(tr.p + Vector2(3, -2), ForgeData.TRAIL_R * .55, CRUST.lerp(HOT, k))
+	var a := at(f.anvil)
+	draw_circle(a + Vector2(8, 11), 1.25 * S, Color(0, 0, 0, .35))
+	draw_circle(a, 1.25 * S, Color("#4a3322"))
+	draw_colored_polygon(PackedVector2Array([a + Vector2(-1.5, 0) * S, a + Vector2(-.7, -.5) * S, a + Vector2(1.0, -.5) * S, a + Vector2(1.0, .5) * S, a + Vector2(-.7, .5) * S]), IRON_D)
+	draw_colored_polygon(PackedVector2Array([a + Vector2(-1.35, 0) * S, a + Vector2(-.65, -.38) * S, a + Vector2(.9, -.38) * S, a + Vector2(.9, .38) * S, a + Vector2(-.65, .38) * S]), IRON)
+
+
+## The Forgemother herself, from above (called by Enemy._draw): iron plates that glow with her heat, and her hammer.
+static func draw_mother(e: Enemy) -> void:
+	var m: Dictionary = w.mother
+	var R := e.r * 1.35  # (her plates and arms reach past the circle that is struck)
+	var k: float = clampf(m.heat / ForgeData.HEAT_HOT, 0, 1)
+	if m.hot: k = lerpf(.55, 1.0, clampf(m.heat / ForgeData.HEAT_HOT, 0, 1))
+	var plate := glow(k * .85) if m.crack <= 0 else Color("#8b95a3")
+	var face := (Run.P.position - e.position).angle()
+	e.draw_circle(Vector2(6, 9), R * 1.15, Color(0, 0, 0, .4))
+	e.draw_set_transform(Vector2.ZERO, face)
+	# the hammer in her right hand, drawn back a little as a blow comes
+	var back: float = clampf(1.0 - e.cd, 0, 1) * .5
+	e.draw_set_transform(Vector2.ZERO, face - back)
+	e.draw_line(Vector2(R * .2, R * 1.0), Vector2(R * 1.55, R * .75), Color("#4a3322"), 8, true)
+	e.draw_rect(Rect2(R * 1.35, R * .35, R * .6, R * .85), Color("#25242a"))
+	e.draw_rect(Rect2(R * 1.42, R * .42, R * .46, R * .71), glow(k * .6))
+	e.draw_set_transform(Vector2.ZERO, face)
+	# arms, shoulders, the breastplate's ribs, her head
+	for sd in [-1.0, 1.0]:
+		e.draw_circle(Vector2(R * .3, sd * R * .95), R * .34, Color("#1c1a1e"))
+		e.draw_circle(Vector2(R * .3, sd * R * .95), R * .27, plate.darkened(.15))
+		e.draw_circle(Vector2(-R * .05, sd * R * .72), R * .52, Color("#1c1a1e"))
+		e.draw_circle(Vector2(-R * .05, sd * R * .72), R * .45, plate)
+	e.draw_circle(Vector2(-R * .1, 0), R * .8, Color("#1c1a1e"))
+	e.draw_circle(Vector2(-R * .1, 0), R * .72, plate.darkened(.08))
+	for q in 3: e.draw_arc(Vector2(-R * .1, 0), R * (.32 + .15 * q), PI * .62, PI * 1.38, 16, plate.darkened(.4), 3, true)
+	e.draw_circle(Vector2(R * .12, 0), R * .38, Color("#1c1a1e"))
+	e.draw_circle(Vector2(R * .12, 0), R * .31, Color("#4a2c22"))
+	for sd in [-1.0, 1.0]: e.draw_circle(Vector2(R * .34, sd * R * .12), 3, HOT if k > .1 else Color("#c8641e"))
+	if m.crack > 0:
+		for q in 6:
+			var a := q * TAU / 6 + .4
+			var p := Vector2.from_angle(a) * R * .25
+			e.draw_polyline(PackedVector2Array([p, p + Vector2.from_angle(a + .5) * R * .3, p + Vector2.from_angle(a - .2) * R * .75]), Color("#ff9a3a"), 3, true)
+	e.draw_set_transform(Vector2.ZERO)
+	# how hot she is, round her
+	e.draw_arc(Vector2.ZERO, R * 1.55, -PI / 2, -PI / 2 + TAU * minf(1, m.heat / ForgeData.HEAT_MAX), 48, Color(glow(maxf(.45, k)), .8), 4, true)
+	if m.quench > 0: e.draw_arc(Vector2.ZERO, R * 1.75, -PI / 2, -PI / 2 + TAU * minf(1, m.quench / ForgeData.QUENCH), 48, Color("#9fd8ff", .9), 3, true)
+
+
 ## Bellows: a leather wedge lying by the channel, its nozzle to the metal; it breathes while it blows.
 func _draw_bellows(f: Dictionary, i: int) -> void:
 	var S := ForgeData.T
@@ -991,7 +1172,7 @@ func _gate(n: int, f: Dictionary, i: int) -> void:
 func _draw_lift(n: int, f: Dictionary, k: String) -> void:
 	var S := ForgeData.T
 	var c := at(f[k].at)
-	var free := k == "up" or lift_free(n)
+	var free := way_free(n, k)
 	draw_circle(c, 2.1 * S, CRUST)
 	draw_circle(c, 1.85 * S, Color("#5a4632") if free else Color("#3a302a"))
 	for q in range(-3, 4): draw_line(c + Vector2(q * .5, -sqrt(maxf(0, 3.2 - q * q * .25))) * S, c + Vector2(q * .5, sqrt(maxf(0, 3.2 - q * q * .25))) * S, Color("#2e231c"), 3)
@@ -1063,6 +1244,7 @@ void fragment() {
 		m.shader = Shader.new()
 		m.shader.code = SHADER
 		m.set_shader_parameter("box", size)
+		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72))
 		material = m
 
 	## [[a, b, reach, strength]]: strength below 0 is a plain light, without the metal's warmth (yours).
@@ -1084,6 +1266,10 @@ void fragment() {
 				out.append([Forge.at(f.feeds[i].at), Forge.at(f.feeds[i].at), 6.0 * S, .7])
 				var rc := Forge.box(f.feeds[i].room).get_center()
 				out.append([rc, rc, 5.0 * S, .5])
+		var mo: Dictionary = Forge.w.mother
+		if mo.has("e") and is_instance_valid(mo.e) and mo.e.hp > 0: out.append([mo.e.position, mo.e.position, 6.0 * S, .35 + .55 * minf(1, mo.heat / ForgeData.HEAT_HOT)])
+		if f.has("out") and Forge.way_free(Forge.num(Run.zone), "out"): out.append([Forge.at(f.out.at), Forge.at(f.out.at), 7.0 * S, -.8])
+		for t in Forge.w.trail.slice(-6): out.append([t.p, t.p, 3.0 * S, .7 * t.t / ForgeData.TRAIL_SECS])
 		# a secret's glint shows in the dark, too
 		if Forge.w.whisper > ForgeData.WHISPER - 1.0:
 			for i in f.get("breaks", []).size():
@@ -1124,8 +1310,8 @@ class Words extends Node2D:
 		if Run.talk_to.begins_with("sluice:"): _say(tr(ForgeData.SLUICE).format(key), Forge.at(f.gates[int(Run.talk_to.substr(7))].at) + Vector2(0, -56), Color("#ffd76a"))
 		elif Run.talk_to.begins_with("bellows:"): _say(tr(ForgeData.BELLOWS).format(key), Forge.at(f.bellows[int(Run.talk_to.substr(8))].at) + Vector2(0, 86), Color("#ffd76a"))
 		elif Run.talk_to == "lever": _say(tr(ForgeData.LEVER).format(key), Forge.at(f.furnace.lever) + Vector2(0, -44), Color("#ffd76a"))
-		for k in ["down", "up"]:
-			if f.has(k) and (k == "up" or Forge.lift_free(n)) and Run.P.position.distance_to(Forge.at(f[k].at)) < 3.5 * ForgeData.T:
-				_say(tr(ForgeData.LIFT_DOWN if k == "down" else ForgeData.LIFT_UP), Forge.at(f[k].at) + Vector2(0, -2.5 * ForgeData.T), Color("#ffd9a8"))
+		for k in ["down", "up", "out"]:
+			if f.has(k) and Forge.way_free(n, k) and Run.P.position.distance_to(Forge.at(f[k].at)) < 3.5 * ForgeData.T:
+				_say(tr({"down": ForgeData.LIFT_DOWN, "up": ForgeData.LIFT_UP, "out": ForgeData.LIFT_OUT}[k]), Forge.at(f[k].at) + Vector2(0, -2.5 * ForgeData.T), Color("#ffd9a8"))
 
 	func _say(s: String, p: Vector2, c: Color) -> void: Look.wtext(self, Look.BODY, 14, s, p, c)

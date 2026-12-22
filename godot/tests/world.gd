@@ -190,7 +190,7 @@ func _dungeon(d: Dictionary) -> void:
 		# the Ember Forge's floors are our own since v0.77: tests/forge.gd plays them, here only the Forgemother
 		if key == "forge" and n < 4: continue
 		var id := "%s%d" % [key, n] if n < 4 else key + "boss"
-		world.enter_zone(id, Vector2(700, 860))
+		world.enter_zone(id, Vector2(700, 860) if key != "forge" else Forge.at(ForgeData.FLOORS[5].up.at) + Vector2(0, -120))
 		await t.step(2)
 		var z: Dictionary = world.zone.def
 		t.check(z.get("dark", false) and Run.E.size() > 0, "%s: dark, %d creatures" % [Zone.shown_name(z), Run.E.size()])

@@ -131,6 +131,7 @@ func say(s: String) -> void:
 func _draw() -> void:
 	if _labels: _labels.queue_redraw()
 	if def.has("person"): return _draw_person()
+	if Forge.is_mother(self): return Forge.draw_mother(self)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)

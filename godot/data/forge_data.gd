@@ -1,5 +1,5 @@
 class_name ForgeData
-## The Ember Forge of our own (v0.77, floors 1 to 4 since v0.78; docs/design-notes.md, "Dungeons of our own"). You go down inside
+## The Ember Forge of our own (v0.77, whole since v0.79; docs/design-notes.md, "Dungeons of our own"). You go down inside
 ## the volcano, in the dark: the molten metal is the light. A furnace beats and sends a pour along channels in the
 ## floor; sluices choose its way; where it ends is a mould with cold metal in it. What counts is heat: the pour brings
 ## it, and so does fire magic straight onto the mould (as wind turns a mill). Drawn in code until the Cartographer's
@@ -24,6 +24,9 @@ const T := 48.0
 ##   reach, again, speed, bellows [{at, d}] (floor 3): the metal goes cold after `reach` squares; bellows blowing as it goes
 ##     by (at `d` squares) make it good for `again` more, and so does fire on its head.
 ##   lock {door, shapes} (floor 4): moulds that make "key:shape" send their piece to the door, which wants those shapes.
+##   troughs [[x, y, w, h]], anvil (floor 5): the Forgemother's quenching pools, that anyone can walk through.
+##   out {at}: the lift to the road, free once she has fallen.
+##   dark: how black the dark is (.72 unless said).
 ##   down {at}, up {at}: the lift to the next floor and back. waystone [x, y].
 const FLOORS := {
 	1: {"zone": "forge1", "size": [56, 44],
@@ -104,6 +107,22 @@ const FLOORS := {
 		"lock": {"door": [28, 14, 4, 1.5], "shapes": ["star5", "crescent", "drop"]},
 		"up": {"at": [30, 54]},
 		"down": {"at": [30, 7.5]}},
+	5: {"zone": "forgeboss", "size": [44, 44], "dark": .42,
+		"walls": [[0, 0, 44, 2], [0, 42, 44, 2], [0, 2, 2, 40], [42, 2, 2, 40],
+			[2, 2, 6, 3], [2, 5, 3, 3], [36, 2, 6, 3], [39, 5, 3, 3], [2, 39, 6, 3], [2, 36, 3, 3], [36, 39, 6, 3], [39, 36, 3, 3]],
+		"pillars": [[6, 14], [38, 14], [6, 30], [38, 30], [14, 37], [30, 37]],
+		"heaps": [[11, 5, 1.0], [33, 5, 1.0]],
+		"furnace": {"at": [22, 5.5], "r": 2.5, "lever": [26, 6]},
+		"channels": [
+			{"pts": [[22, 8], [22, 13]], "to": "gate:0"},
+			{"pts": [[22, 13], [11, 13], [11, 33]], "to": "pit"},
+			{"pts": [[22, 13], [33, 13], [33, 33]], "to": "pit"}],
+		"gates": [{"at": [22, 13], "outs": [1, 2]}],
+		"moulds": [],
+		"troughs": [[14.5, 22, 4, 5], [25.5, 22, 4, 5]],
+		"anvil": [22, 20],
+		"up": {"at": [22, 38]},
+		"out": {"at": [22, 30.5]}},
 }
 
 ## The pour: IDLE seconds between one and the next, a warning, then metal running at SPEED squares a second; it keeps
@@ -161,6 +180,38 @@ const BELLOWS := "Press {key} to work the bellows"
 const COLD := "The metal goes cold on the way."
 const LOCK_OPEN := "The three pieces turn together. The door is open."
 const LOCK_NO := "The pieces don't fit. They drop back into their moulds."
+## The Forgemother. Cold she is armoured and slow, and hits hard; red hot she takes your magic but is quick and furious,
+## and leaves burning metal where she goes; quenched while hot, her armour cracks and she stands stunned.
+## Heat: fire (by SpireData.IMPULSE and HELD) or running metal within HEAT_NEAR squares of her; past HEAT_HOT she is red hot
+## until it falls under HEAT_COLD. Quenching: water or frost (the same impulses) up to QUENCH, or a trough at once.
+const HEAT_MAX := 8.0
+const HEAT_HOT := 4.0
+const HEAT_COLD := 1.0
+const HEAT_NEAR := 2.7
+const HEAT_POUR := 3.5
+const HEAT_DECAY := .35
+const QUENCH := 3.0
+const CRACK_SECS := 6.0
+const CRACK_STUN := 3.0
+const TROUGH_BACK := 22.0
+const TAKES := {"cold": .3, "hot": 1.25, "cracked": 1.8}
+## How fast she walks and how her attacks' clock runs, and how hard she hits.
+const PACE := {"cold": 42.0, "hot": 78.0, "cracked": 30.0}
+const CLOCK := {"cold": .7, "hot": 1.5, "cracked": .6}
+const HITS := {"cold": 1.35, "hot": .9, "cracked": .8}
+const TRAIL_GAP := 46.0
+const TRAIL_SECS := 3.0
+const TRAIL_R := 24.0
+const TRAIL_HURT := .045
+## Under this share of her health the furnace pours both ways at once, and sooner.
+const FURY := .5
+const FURY_IDLE := 7.0
+
+const COLD_IRON := "Cold iron turns your magic"
+const RED_HOT := "Red hot"
+const CRACKED := "Her armour cracks!"
+const FURY_LINE := "The furnace roars: metal runs down both sides."
+const LIFT_OUT := "Stand still on the lift to go up to the road"
 const SLUICE := "Press {key} to turn the sluice"
 const LEVER := "Press {key} to call the pour"
 const LIFT_DOWN := "Stand still on the lift to go down"
