@@ -1,6 +1,6 @@
 class_name Deep
 extends Node2D
-## Stoneheart Deep (v0.87): the mine under Greystone Quarry, one big floor round a heart that beats. Places, numbers
+## Stoneheart Deep (v0.87; its south side and the sand door are in deep_south.gd): the mine under Greystone Quarry, one big floor round a heart that beats. Places, numbers
 ## and words are in DeepData. The static part is the floor's working: the slab and its chains, the balance and its
 ## cart, the props and their ceiling; this node draws the floor and Over what stands above people. Props, the cart and
 ## the ceiling are stand-ins in Run.E; Combat.hit_enemy hands their hits to hit().
@@ -26,6 +26,8 @@ static func _d() -> Dictionary:
 		if not s.has(k): s[k] = {}
 	if not s.has("cart"): s.cart = DeepData.CART_AT
 	if not s.has("ore"): s.ore = false
+	if not s.has("sw"): s.sw = [false, false]
+	if not s.has("sand"): s.sand = false
 	return s
 
 
@@ -52,6 +54,7 @@ static func build(zone: Zone) -> void:
 	for k in DeepData.SHORTCUTS:
 		w.gates[k] = null if done(k) else _disc(zone, at(DeepData.SHORTCUTS[k]), DeepData.SHORTCUT_R * S, Zone.L_WALK | Zone.L_MAGIC)
 	w.cart = _disc(zone, cart_at(_d().cart), DeepData.CART_R * S, Zone.L_WALK)
+	DeepSouth.build(zone)
 	var view := Deep.new()
 	view.name = "Deep"
 	view.z_index = -9
@@ -82,6 +85,7 @@ static func _disc(zone: Zone, p: Vector2, r: float, layer: int) -> StaticBody2D:
 static func lay(world: GameWorld, zone: Zone) -> void:
 	if not on(zone): return
 	w.cart_e = Spire._stand_in(world, w.cart.position, DeepData.CART_R, "cart0")
+	DeepSouth.lay(world, zone)
 	Grip.things.append({"r": DeepData.CART_R * DeepData.T, "at": func() -> Vector2: return cart_at(_d().cart), "sides": _cart_sides, "shift": _cart_shift,
 		"turn": func(way: Vector2) -> Vector2: return rail_dir(_d().cart) * signf(way.dot(rail_dir(_d().cart))),
 		"speed": func() -> float: return float(DeepData.PUSH.full if _d().ore else DeepData.PUSH.empty) * DeepData.T, "free": func() -> bool: return absf(w.bal) < .1})
@@ -91,6 +95,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 			_d().loose[str(i)] = [p.x, p.y]
 			Save.save())
 		k.age = 1.0
+		k.i = i
 	for i in DeepData.PROPS.size():
 		var gone := prop_gone(i)
 		w.props.append({"e": null if gone else Spire._stand_in(world, at(DeepData.PROPS[i]), DeepData.PROP_R, "prop%d" % i),
@@ -101,13 +106,14 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 
 
 static func is_stand_in(e: Enemy) -> bool:
-	return e.trouble == "cart0" or e.trouble.begins_with("prop") or e.trouble == "ceiling0" or e.trouble == "rubble0"
+	return e.trouble == "cart0" or e.trouble.begins_with("prop") or e.trouble == "ceiling0" or e.trouble == "rubble0" or DeepSouth.is_stand_in(e.trouble)
 
 
 ## Your magic (or a creature's, that missed you) on the mine's things.
 static func hit(e: Enemy, el: String, form := "") -> void:
 	var held: bool = form in SpireData.HELD_FORMS
 	var force: float = SpireData.IMPULSE.get(form, .6)
+	if DeepSouth.is_stand_in(e.trouble): return DeepSouth.hit(e, el, held, force)
 	match e.trouble:
 		"cart0":
 			if el not in DeepData.SHOVES or absf(w.bal) > .1: return
@@ -150,6 +156,7 @@ static func update(world: GameWorld, dt: float) -> void:
 	_cart(P, dt)
 	_balance(world.zone, P, dt)
 	_props(world, P, dt)
+	DeepSouth.update(world, P, dt)
 	for k in w.lift: w.lift[k] = move_toward(w.lift[k], 1.0 if done(k) else 0.0, dt / 1.8) if w.glance.is_empty() or w.glance.t > .7 else w.lift[k]
 	for d in w.dust: d.t -= dt
 	w.dust = w.dust.filter(func(d: Dictionary) -> bool: return d.t > 0)
@@ -199,23 +206,25 @@ static func _heart(P: Player, dt: float) -> void:
 
 ## s squares along the rails, in the world. Bends are quarter circles; s runs as if they were square, so it goes a
 ## little slower round them.
-static func cart_at(s: float) -> Vector2:
+static func cart_at(s: float) -> Vector2: return rail_at(DeepData.RAILS, s)
+static func rail_at(path: Array, s: float) -> Vector2:
 	var from := 0.0
 	var R := DeepData.BEND
-	for i in range(1, DeepData.RAILS.size() - 1):
-		var c := Vector2(DeepData.RAILS[i][0], DeepData.RAILS[i][1])
-		var a := (c - Vector2(DeepData.RAILS[i - 1][0], DeepData.RAILS[i - 1][1]))
-		var b := (Vector2(DeepData.RAILS[i + 1][0], DeepData.RAILS[i + 1][1]) - c).normalized()
+	for i in range(1, path.size() - 1):
+		var c := Vector2(path[i][0], path[i][1])
+		var a := c - Vector2(path[i - 1][0], path[i - 1][1])
+		var b := (Vector2(path[i + 1][0], path[i + 1][1]) - c).normalized()
 		from += a.length()
 		a = a.normalized()
 		if absf(s - from) < R:
 			var u := (s - from + R) / (2 * R) * PI / 2
 			return (c - a * R + b * R - b * R * cos(u) + a * R * sin(u)) * DeepData.T
-	return Forge.along(DeepData.RAILS, s) * DeepData.T
+	return Forge.along(path, s) * DeepData.T
 
 
 ## Which way the rails run at s, toward the platform.
-static func rail_dir(s: float) -> Vector2: return (cart_at(minf(_rail(), s + .05)) - cart_at(maxf(0, s - .05))).normalized()
+static func rail_dir(s: float) -> Vector2: return dir_at(DeepData.RAILS, s)
+static func dir_at(path: Array, s: float) -> Vector2: return (rail_at(path, minf(Forge.length(path), s + .05)) - rail_at(path, maxf(0, minf(Forge.length(path), s) - .05))).normalized()
 
 
 ## Which way along the rails a push goes: 1 toward the platform, -1 toward the chute, 0 across them.
@@ -489,6 +498,8 @@ static func near(zone: Zone, p: Vector2) -> String:
 	if not on(zone): return ""
 	if p.distance_to(at(DeepData.CHUTE_LEVER)) < DeepData.NEAR and not _d().ore: return "deep:ore"
 	if p.distance_to(at(DeepData.WINCH)) < DeepData.NEAR and not done("balance") and Heights.level(zone, p) >= 1: return "deep:winch"
+	var south := DeepSouth.near(p)
+	if south != "": return south
 	if open() and p.distance_to(at(DeepData.DOWN.at)) < DeepData.NEAR: return "deep:down"
 	return ""
 
@@ -504,6 +515,7 @@ static func use(what: String) -> void:
 				Run.toast(T(DeepData.FILLED), Color("#e8d9c0"))
 				Save.save()
 		"deep:winch": _solve("balance")
+		"deep:ride", "deep:haul", "deep:jump": DeepSouth.use(what)
 		"deep:down": (Run.zone.get_parent() as GameWorld).enter_zone(DeepData.DOWN.zone, Vector2(DeepData.DOWN.x, DeepData.DOWN.y))
 
 
@@ -563,9 +575,6 @@ func _draw() -> void:
 	_draw_slab()
 	for i in w.props.size(): _draw_prop(i)
 	if w.shut != null: _heap(box(DeepData.SHUT), 5, 1 - .35 * w.rubble.c / DeepData.SHUT_NEED)
-	# the two galleries still to be dug out, caved in
-	_heap(box([22.4, 51.4, 5.2, 4]), 6, 1.0)
-	_heap(box([80.4, 51.4, 5.2, 4]), 6, 1.0)
 	for k in w.gates: _draw_gate(k)
 	for l in DeepData.LAMPS:
 		var p := at(l)
@@ -650,12 +659,15 @@ const ORE := Color("#a07c4c")
 static func on_platform_way(s: float) -> bool: return cart_at(s).y < 22 * DeepData.T
 
 
-func _stone(p: Vector2, r: float, c: Color) -> void:
+func _stone(p: Vector2, r: float, c: Color) -> void: stone(self, p, r, c)
+
+
+static func stone(ci: CanvasItem, p: Vector2, r: float, c: Color) -> void:
 	var pts := PackedVector2Array()
 	for q in 7: pts.append(p + Vector2.from_angle(q * TAU / 7 + p.x) * r * (.78 + .3 * Effects.hh(p.x + p.y + q)))
-	draw_colored_polygon(pts, c.darkened(.35))
+	ci.draw_colored_polygon(pts, c.darkened(.35))
 	for q in 7: pts[q] = p + (pts[q] - p) * .72 - Vector2(r, r) * .12
-	draw_colored_polygon(pts, c)
+	ci.draw_colored_polygon(pts, c)
 
 
 func _heap(b: Rect2, n: int, k: float) -> void:
@@ -729,20 +741,39 @@ func _draw_balance() -> void:
 	draw_circle(c, 10, IRON_D)
 
 
-func _draw_cart() -> void:
-	var p: Vector2 = w.cart.position
-	var s: float = _d().cart
-	var d := rail_dir(s).angle()
-	draw_set_transform(p + Vector2(5, 8), d, Vector2.ONE * size_at(p))
-	draw_rect(Rect2(-42, -29, 84, 58), Color(0, 0, 0, .4))
-	draw_set_transform(p, d, Vector2.ONE * size_at(p))
-	draw_rect(Rect2(-42, -29, 84, 58), IRON_D)
-	draw_rect(Rect2(-37, -24, 74, 48), WOOD)
-	draw_rect(Rect2(-31, -18, 62, 36), Color("#241a12"))
-	for x in [-24, 24]: draw_rect(Rect2(x - 3, -29, 6, 58), IRON)
-	if _d().ore:
-		for q in 12: _stone(Vector2(-24 + 16 * (q % 4), -12 + 12 * floorf(q / 4.0)), 11, ORE.lightened(.1 * (q % 3)))
-	draw_set_transform(Vector2.ZERO)
+func _draw_cart() -> void: draw_cart(self, w.cart.position, rail_dir(_d().cart).angle(), size_at(w.cart.position), _d().ore)
+
+
+static func draw_cart(ci: CanvasItem, p: Vector2, d: float, size: float, ore: bool) -> void:
+	ci.draw_set_transform(p + Vector2(5, 8), d, Vector2.ONE * size)
+	ci.draw_rect(Rect2(-42, -29, 84, 58), Color(0, 0, 0, .4))
+	ci.draw_set_transform(p, d, Vector2.ONE * size)
+	ci.draw_rect(Rect2(-42, -29, 84, 58), IRON_D)
+	ci.draw_rect(Rect2(-37, -24, 74, 48), WOOD)
+	ci.draw_rect(Rect2(-31, -18, 62, 36), Color("#241a12"))
+	for x in [-24, 24]: ci.draw_rect(Rect2(x - 3, -29, 6, 58), IRON)
+	if ore:
+		for q in 12: stone(ci, Vector2(-24 + 16 * (q % 4), -12 + 12 * floorf(q / 4.0)), 11, ORE.lightened(.1 * (q % 3)))
+	ci.draw_set_transform(Vector2.ZERO)
+
+
+## Rails and ties along a path, from and to so many squares along it.
+static func draw_rail(ci: CanvasItem, path: Array, from: float, to: float, short := 0.0) -> void:
+	var L := minf(to, Forge.length(path) - short)
+	var s := from + .3
+	while s < L:
+		var a := rail_at(path, s)
+		var o := dir_at(path, s).orthogonal() * 27
+		ci.draw_line(a - o, a + o, WOOD_D, 9)
+		s += .72
+	for o in [-15, 15]:
+		var pts := PackedVector2Array()
+		s = from
+		while s < L:
+			pts.append(rail_at(path, s) + dir_at(path, s).orthogonal() * o)
+			s += .35
+		ci.draw_polyline(pts, IRON_D, 7)
+		ci.draw_polyline(pts, IRON, 3)
 
 
 func _draw_plate() -> void:

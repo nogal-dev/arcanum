@@ -2495,7 +2495,6 @@ The way out comes down!,The way out comes down!,¡Se derrumba la salida!
 The way out is clear again.,The way out is clear again.,La salida vuelve a estar libre.
 "The counterweight drops. Far off, a corner of the slab lifts.","The counterweight drops. Far off, a corner of the slab lifts.","El contrapeso cae. A lo lejos, se levanta una esquina de la losa."
 "The ceiling drives the plate down. Far off, a corner of the slab lifts.","The ceiling drives the plate down. Far off, a corner of the slab lifts.","El techo hunde la placa. A lo lejos, se levanta una esquina de la losa."
-The slab hangs crooked now: there is room to crawl under its north side.,The slab hangs crooked now: there is room to crawl under its north side.,La losa cuelga torcida: por el lado norte ya cabe una persona.
 "The waystone wakes. If you fall in the mine, you will wake here.","The waystone wakes. If you fall in the mine, you will wake here.","La piedra guía despierta. Si caes en la mina, despertarás aquí."
 Rock,Rock,Roca
 "A weight that stays where you set it. One at a time: a new one, and the old one crumbles.","A weight that stays where you set it. One at a time: a new one, and the old one crumbles.","Un peso que se queda donde lo pones. Solo una a la vez: al levantar otra, la anterior se deshace."
@@ -2511,3 +2510,30 @@ Your hands are full.,Your hands are full.,Tienes las manos ocupadas.
 What is on the other end weighs just what you do.,What is on the other end weighs just what you do.,Lo que hay al otro lado pesa justo lo mismo que tú.
 Interact,Interact,Interactuar
 "Cancel: back one step, let go","Cancel: back one step, let go","Cancelar: un paso atrás, soltar"
+Mine golem,Mine golem,Gólem de la mina
+"The basket plunges into the pit. Far off, a corner of the slab lifts.","The basket plunges into the pit. Far off, a corner of the slab lifts.",La cesta se hunde en el pozo. A lo lejos se levanta una esquina de la losa.
+"The plate goes down under the weight. Far off, a corner of the slab lifts.","The plate goes down under the weight. Far off, a corner of the slab lifts.",La placa baja bajo el peso. A lo lejos se levanta una esquina de la losa.
+The slab hangs free from its four chains. The way down is open.,The slab hangs free from its four chains. The way down is open.,La losa cuelga libre de sus cuatro cadenas. El camino de bajada está abierto.
+{key}  Climb in,{key}  Climb in,{key}  Subir
+{key}  Climb in and be hauled back,{key}  Climb in and be hauled back,{key}  Subir y volver
+{key}  Jump out,{key}  Jump out,{key}  Saltar
+It is all downhill. The switches ahead turn if you hit them.,It is all downhill. The switches ahead turn if you hit them.,Es todo cuesta abajo. Las agujas de delante giran si les das.
+A dead end. The chain hauls the cart back up.,A dead end. The chain hauls the cart back up.,Vía muerta. La cadena vuelve a subir la vagoneta.
+"A dead end. Climb in, and the chain will haul you back.","A dead end. Climb in, and the chain will haul you back.",Vía muerta. Súbete y la cadena te llevará de vuelta.
+"You went down with it, and climbed out just in time.","You went down with it, and climbed out just in time.",Has caído con ella y has salido justo a tiempo.
+"The basket gives a little under you. It wants more, and to keep it.","The basket gives a little under you. It wants more, and to keep it.","La cesta cede un poco bajo tu peso. Quiere más, y quedárselo."
+Its chain drags a gangway of iron across the chasm.,Its chain drags a gangway of iron across the chasm.,Su cadena arrastra una pasarela de hierro sobre la sima.
+The rock holds it.,The rock holds it.,La roca la frena.
+The mine's golems still guard it.,The mine's golems still guard it.,Los gólems de la mina aún la guardan.
+The plate barely stirs under you.,The plate barely stirs under you.,La placa apenas se mueve bajo tu peso.
+It is heavy enough! But on its feet it only shakes the plate.,It is heavy enough! But on its feet it only shakes the plate.,¡Pesa lo bastante! Pero de pie solo hace temblar la placa.
+It crumbles where it fell. Another one stirs.,It crumbles where it fell. Another one stirs.,Se queda donde ha caído. Otro se despierta.
+"The sand's weight pulls the chain, and the stone door slides up.","The sand's weight pulls the chain, and the stone door slides up.",El peso de la arena tira de la cadena y la puerta de piedra sube.
+The water runs out through the seams.,The water runs out through the seams.,El agua se escapa por las juntas.
+The stones jam in its narrow mouth.,The stones jam in its narrow mouth.,Las piedras se atascan en la boca estrecha.
+The ice jams in its narrow mouth.,The ice jams in its narrow mouth.,El hielo se atasca en la boca estrecha.
+"It swings on its chain, empty.","It swings on its chain, empty.","Se balancea en su cadena, vacío."
+The steam drifts out again.,The steam drifts out again.,El vapor vuelve a salir.
+Iron and old wood. It only gets warm.,Iron and old wood. It only gets warm.,Hierro y madera vieja. Solo se calienta.
+"A root feels its way in, and out again.","A root feels its way in, and out again.",Una raíz entra tanteando y vuelve a salir.
+It rings hollow.,It rings hollow.,Suena a hueco.

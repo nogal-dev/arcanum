@@ -62,7 +62,7 @@ func _table() -> void:
 		for d in CrossData.DOES[k].create.values() + CrossData.DOES[k].absorb.values():
 			if d.has("as"): t.check(CrossData.LOOKS.has(d["as"]), "%s has a look" % d["as"])
 	for z in CrossData.SITES:
-		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM}[z])
+		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM, "deep1": Vector2(4368, 3264)}[z])
 		t.check(c != null and c._solids.size() > 30, "%s: its solids are found (%d)" % [z, c._solids.size()])
 
 
@@ -208,7 +208,7 @@ func _chasm() -> void:
 ## The light runs along the real shore, only while you conjure, and not if you chose to do it right here.
 func _glow() -> void:
 	for z in {"marsh": RIVER, "cinder": LAVA, "crag": CHASM}:
-		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM}[z])
+		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM, "deep1": Vector2(4368, 3264)}[z])
 		await t.step(20)
 		t.check(not c._glow.visible, "%s: no light while you do nothing" % z)
 		Conjure.open()

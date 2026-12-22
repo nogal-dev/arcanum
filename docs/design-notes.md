@@ -402,6 +402,10 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
   - They dislike cramped or cluttered screens, and value feedback in the game (speech, cards, deeds) that makes the world feel alive.
   - They accept "this costs more work" when it makes the game better. Don't trim a design down to save effort without asking.
 
+## Stoneheart Deep, second part (v0.89)
+
+Choices made while building, open to change once played: climbing in is the interact button; a switch turns with any hit; the cart that falls leaves a gangway so nobody is stuck across; the sand tank does not leak; golems never run out, so the plate can always be solved. A dungeon's secret opens with a derived element: Forge steel, Spire lightning, Stoneheart sand; frost, steam or plant are left for the Archive.
+
 ## Hands on things (owner, 22 December; v0.88)
 
 - Nothing is moved by bumping into it: a button takes hold (cart, block) or lifts (rock), so nothing moves by accident.

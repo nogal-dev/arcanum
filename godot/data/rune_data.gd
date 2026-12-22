@@ -56,7 +56,7 @@ const CHESTS := [
 	{"id": "forge", "zone": "forge2", "x": 1584, "y": 160, "rune": "trail"},  # the hidden room behind the second furnace (v0.77.1)
 	{"id": "archive", "zone": "archive3", "x": 1280, "y": 130, "rune": "resonance"},
 	{"id": "spire", "zone": "spire3", "x": 1776, "y": 576, "rune": "step"},  # the hidden room behind the rod (v0.72)
-	{"id": "deep", "zone": "deep3", "x": 1280, "y": 130, "rune": "inversion"},
+	{"id": "deep", "zone": "deep1", "x": 5232, "y": 2304, "rune": "inversion"},  # behind the sand counterweight's door (v0.89)
 	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "rune": "seeking"},
 	{"id": "keep", "zone": "gallows", "x": 1500, "y": 1700, "rune": "gemini"},
 	{"id": "rock", "zone": "rise", "x": 600, "y": 1752, "rune": "distance"},

@@ -15,12 +15,17 @@ rng = np.random.default_rng(87)
 LINES = [([(60, 50), (60, 97)], 2.9),                       # the way in
          ([(50, 48), (22, 48)], 2.7), ([(70, 48), (98, 48)], 2.7),   # west and east
          ([(25, 47), (25, 34)], 2.7), ([(95, 47), (95, 32)], 2.7),   # to the balance and to the props
-         ([(25, 49), (25, 55)], 2.5), ([(83, 49), (83, 55)], 2.5),   # caved in: the golems and the track, later
+         ([(25, 49), (25, 60)], 2.5), ([(83, 49), (83, 58)], 2.5),   # to the golems and to the track
+         ([(45, 69.5), (53, 55.5)], 1.9), ([(75, 69.5), (67, 55.5)], 1.9),   # and their shortcuts
+         ([(98, 48), (105, 48)], 1.6),                              # behind the sand counterweight
          ([(40, 30.5), (53, 42)], 1.9), ([(80, 30.5), (67, 42)], 1.9)]   # shortcuts
-CIRCLES = [(60, 48, 13), (60, 80, 6.5), (36, 48, 5.5), (84, 47, 5), (95, 20, 13.5), (85, 24, 9), (105, 25, 9)]
-BOXES = [(6, 6, 44, 38, 5)]
+CIRCLES = [(60, 48, 13), (60, 80, 6.5), (36, 48, 5.5), (84, 47, 5), (95, 20, 13.5), (85, 24, 9), (105, 25, 9), (97, 47.6, 3.9), (109, 48, 4.6)]
+BOXES = [(6, 6, 44, 38, 5),
+         (7, 57.1, 42.6, 62.5, 1), (30, 54.2, 32.8, 58, .8), (35.4, 54.2, 38.2, 58, .8), (14, 54.2, 16.8, 58, .8),   # the boulder's corridor, its niches
+         (35, 61, 39.6, 67, .8), (7, 65.6, 47, 90, 4), (72.4, 56, 114, 90.4, 3)]                               # the golems, the track
 LEDGE = (4, 4, 46, 14)     # the balance's high side, one level up
-STEADY = [(10, 14, 42, 38), (90, 36, 100, 42)]   # where edges must not wander
+STEADY = [(10, 14, 42, 38), (90, 36, 100, 42), (6, 53, 45, 67), (74, 58, 113, 89), (95, 44, 107, 52)]
+GAP = [(94, 54.6), (93.7, 58), (94.2, 63.5), (94, 70), (94, 78), (94.4, 84), (93.8, 94)]; GAP_W = 3   # as in cross_data.gd   # where edges must not wander
 
 
 def field(n):
@@ -74,6 +79,29 @@ def grain(scale, seed):
     return np.asarray(Image.fromarray(a.astype('f4')).resize((W * PX, H * PX), Image.BICUBIC))
 
 
+def gap(x, y):
+    """Distance to the chasm's middle line, and how far along it (0 to 1)."""
+    best, out, run = np.full(x.shape, 1e9), np.zeros(x.shape), 0
+    for (ax, ay), (bx, by) in zip(GAP, GAP[1:]):
+        dx, dy = bx - ax, by - ay
+        L = np.hypot(dx, dy)
+        t = np.clip(((x - ax) * dx + (y - ay) * dy) / L ** 2, 0, 1)
+        q = np.hypot(x - ax - t * dx, y - ay - t * dy)
+        near = q < best
+        best[near] = q[near]; out[near] = (run + t * L)[near]; run += L
+    return best, out / run
+
+
+def shore():
+    """Distances to the chasm's edge for the glow while you conjure, as tools/carto/shores.py makes for the outdoor maps."""
+    y, x = np.mgrid[0:H * 16, 0:W * 16]
+    d, along = gap((x + .5) / 16, (y + .5) / 16)
+    # (it ends where the floor does)
+    s = np.minimum(GAP_W / 2 - d, up(field(4), 16)) * T
+    im = np.clip(128 + s / 160 * 127, 0, 255).round().astype('u1')
+    Image.fromarray(np.dstack([im, (along * 255).round().astype('u1'), im * 0])).save('godot/assets/shores/deep1.png', optimize=True)
+
+
 def picture():
     f = field(PX)
     y, x = np.mgrid[0:H * PX, 0:W * PX] / PX
@@ -99,6 +127,14 @@ def picture():
     img[rim] = [158, 138, 112]
     shade = here & (y >= edge + .95) & (y < edge + 2.2)
     img[shade] *= (.55 + .45 * np.clip((y - edge - .95) / 1.25, 0, 1))[shade][:, None]
+    # the chasm: broken edges, and the dark
+    d, _ = gap(x, y)
+    d = GAP_W / 2 - d + .1 * grain(2.4, 8)
+    inside = (f > 0) & (d > 0)
+    deep_ = np.clip(d / .55, 0, 1)
+    img[inside] = (np.array([58, 47, 39.]) * (1 + .5 * g[..., None]) * (1 - deep_[..., None]) ** 1.4 + np.array([9, 7, 7.]))[inside]
+    lip_ = (f > 0) & (d <= 0) & (d > -.16)
+    img[lip_] = [150, 131, 107]
     im = Image.fromarray(np.clip(img, 0, 255).astype('u1')).filter(ImageFilter.UnsharpMask(1.2, 60))
     im.save('godot/assets/deep/floor.webp', quality=88)
 
@@ -109,4 +145,5 @@ json.dump({'img': 'res://assets/deep/floor.webp', 'w': W * T, 'h': H * T, 'rects
            'heights': {'w': W, 'h': H, 'cells': cells, 'open': '', 'ramps': [], 'diag': {}}},
           open('godot/zones/deep.json', 'w'), separators=(',', ':'))
 picture()
+shore()
 print(len(rects), 'boxes of rock')

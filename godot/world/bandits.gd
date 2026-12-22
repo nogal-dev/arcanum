@@ -7,6 +7,7 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 
 ## The kind of creature, creatures and people alike.
 static func kind(type: String) -> Dictionary:
+	if DeepData.FOES.has(type): return DeepData.FOES[type]
 	return BanditData.KINDS[type] if BanditData.KINDS.has(type) else WorldData.ENEMIES[type]
 
 
