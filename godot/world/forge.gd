@@ -761,8 +761,6 @@ static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size := 1
 	ci.draw_set_transform(Vector2.ZERO)
 
 
-const WALL := Color("#241b18")
-const WALL_TOP := Color("#372a25")
 const IRON := Color("#6d6a70")
 const IRON_D := Color("#37353b")
 const CRUST := Color("#1d1513")
@@ -788,6 +786,8 @@ func _draw() -> void:
 	draw_texture_rect(tex("floor-%d" % n), Rect2(Vector2.ZERO, zone.size), false)
 	if f.has("river"): _river(n, f)
 	for i in f.get("breaks", []).size(): _break(n, f, i)
+	# (the sluices' wells lie under the metal, their wheels over it)
+	for g in f.get("gates", []): pic(self, "gate-base", at(g.at))
 	for c in w.cooling:
 		var k: float = c.t / ForgeData.COOL
 		for s in pieces(f.channels[c.ch].pts, c.d):
@@ -843,11 +843,8 @@ func _draw() -> void:
 			draw_rect(hb, Color(0, 0, 0, .5 * (1 - left / ForgeData.BEAT_WARN)))
 			draw_rect(hb, Color("#ff5a3a"), false, 4)
 	if f.has("waystone"):
-		var a := at(f.waystone)
-		var awake: bool = _d().woken.has(zone.id)
-		draw_circle(a + Vector2(5, 7), .5 * S, Color(0, 0, 0, .35))
-		draw_circle(a, .5 * S, Color("#5a5560"))
-		draw_circle(a, .28 * S, Color("#9fe6c8") if awake else Color("#3a3840"))
+		pic(self, "waystone-awake" if _d().woken.has(zone.id) else "waystone-dormant", at(f.waystone))
+
 
 ## A puddle of metal, r wide, as hot as k (1 running, 0 gone cold).
 func _spill(c: Vector2, r: float, k: float) -> void:
@@ -882,19 +879,12 @@ func _break(n: int, f: Dictionary, i: int) -> void:
 
 ## The second furnace: small, cold and empty until it is fed; then it burns low for good.
 func _draw_feed(n: int, f: Dictionary, i: int) -> void:
-	var S := ForgeData.T
 	var c := at(f.feeds[i].at)
-	var R: float = f.feeds[i].r * S
 	var m: Dictionary = w.feeds[i]
-	draw_circle(c + Vector2(9, 12), R, Color(0, 0, 0, .4))
-	draw_circle(c, R, Color("#3a2e2a"))
-	for q in 10: draw_line(c + Vector2.from_angle(q * TAU / 10) * R * .72, c + Vector2.from_angle(q * TAU / 10) * R, Color("#241b18"), 4)
-	draw_circle(c, R * .7, IRON_D.lerp(glow(.5), clampf(m.c / m.need, 0, 1) * .6))
-	draw_circle(c, R * .54, Color("#141010"))
-	if fed(n, i):
-		var k: float = maxf(.35 + .05 * sin(Run.time * 5), m.c / SpireData.MOMENTUM_MAX)
-		draw_circle(c, R * .54, Color("#7a200c").lerp(HOT, k))
-		draw_circle(c, R * .28, Color("#c23a14").lerp(Color("#fff0c0"), k))
+	pic(self, "feed-body", c)
+	pic(self, "feed-empty", c)
+	if fed(n, i): pic(self, "feed-fed", c, 0.0, 1.0, Color(1, 1, 1, .8 + .12 * sin(Run.time * 5)))
+	elif m.c > 0: pic(self, "feed-fed", c, 0.0, 1.0, Color(1, .6, .5, clampf(m.c / m.need, 0, 1) * .4))
 
 
 ## The metal of a channel between two of its points: a cut of the floor's metal picture, half a width past each end so
@@ -926,74 +916,54 @@ func _river(n: int, f: Dictionary) -> void:
 	draw_texture_rect(tex("bank-%d-e" % n), Rect2(r.end.x - bw * .33, r.position.y, bw, r.size.y), false)
 
 
+## What lies in a mould, by heat (0 to 1): cold scrap, red, white.
+func _hot_metal(file: String, p: Vector2, k: float, turn := 0.0) -> void:
+	pic(self, file + "-scrap", p, turn)
+	if k > .04: pic(self, file + "-red", p, turn, 1.0, Color(1, 1, 1, clampf(k * 2, 0, 1)))
+	if k > .5: pic(self, file + "-white", p, turn, 1.0, Color(1, 1, 1, clampf(k * 2 - 1, 0, 1)))
+
+
 func _draw_mould(n: int, f: Dictionary, i: int) -> void:
-	var S := ForgeData.T
 	var m: Dictionary = w.moulds[i]
 	var mk: String = f.moulds[i].makes
 	var done := cast_done(n, i)
-	var k: float = 1.0 if m.set >= 0 else clampf(m.c / m.need, 0, 1)
-	if m.set >= 0: k = maxf(.35, m.set / ForgeData.SET)
-	if done: k = clampf(m.c / SpireData.MOMENTUM_MAX, 0, 1) * .8
+	var c: Vector2 = m.e.position
+	var k: float = clampf(m.c / m.need, 0, 1)
+	# setting: white, then cold in its shape. Cast already, fire still warms it for a while.
+	var setting: float = clampf(m.set / ForgeData.SET, 0, 1) if m.set >= 0 else 0.0
+	var warm: float = clampf(m.c / SpireData.MOMENTUM_MAX, 0, 1) * .8
 	if mk.begins_with("key:"):
-		var kc: Vector2 = m.e.position
-		draw_rect(Rect2(kc - Vector2(1.6, 1.6) * S + Vector2(7, 9), Vector2(3.2, 3.2) * S), Color(0, 0, 0, .35))
-		draw_rect(Rect2(kc - Vector2(1.6, 1.6) * S, Vector2(3.2, 3.2) * S), IRON_D)
-		draw_rect(Rect2(kc - Vector2(1.45, 1.45) * S, Vector2(2.9, 2.9) * S), Color("#48454d"))
-		_shape(mk.substr(4), kc, 1.15 * S, CRUST)
-		# empty once its piece has gone; else cold scrap, or metal taking the shape
-		if not done: _shape(mk.substr(4), kc, 1.0 * S, glow(k) if k > .05 else Color("#605d66"))
+		var file := "shape-" + piece(mk.substr(4))
+		pic(self, file + "-mould", c)
+		# (empty once its piece has gone)
+		if m.set >= 0:
+			pic(self, file + "-solid", c)
+			pic(self, file + "-white", c, 0.0, 1.0, Color(1, 1, 1, setting))
+		elif not done: _hot_metal(file, c, k)
 		return
 	if mk == "lift":
-		var c: Vector2 = m.e.position
-		draw_rect(Rect2(c - Vector2(1.5, 1.2) * S + Vector2(7, 9), Vector2(3, 2.4) * S), Color(0, 0, 0, .35))
-		draw_rect(Rect2(c - Vector2(1.5, 1.2) * S, Vector2(3, 2.4) * S), IRON_D)
-		draw_rect(Rect2(c - Vector2(1.25, .95) * S, Vector2(2.5, 1.9) * S), CRUST)
-		draw_circle(c, .85 * S, glow(k))
-		if not done and k < .1:
-			for q in 5: draw_rect(Rect2(c + Vector2.from_angle(q * 1.9) * S * .45 - Vector2(9, 5), Vector2(18, 10)), Color("#77757e"))
-		# the chain from the weight to the lift
-		var to := at(f.down.at)
-		draw_dashed_line(c + Vector2(1.5 * S, 0), to + (c - to).normalized() * 1.9 * S, IRON if done else IRON_D.lightened(.1), 5, 10)
+		# its lip to the channel that feeds it
+		var turn := 0.0
+		for ch in f.channels: if ch.to == "mould:%d" % i: turn = (at(ch.pts[-2]) - at(ch.pts[-1])).angle() + PI / 2
+		pic(self, "weight-mould", c, turn)
+		if done or m.set >= 0:
+			pic(self, "weight-solid", c, turn)
+			pic(self, "weight-white", c, turn, 1.0, Color(1, 1, 1, setting))
+			if done and warm > 0: pic(self, "weight-red", c, turn, 1.0, Color(1, 1, 1, warm))
+		else: _hot_metal("weight", c, k, turn)
 		return
-	var b := box(f.bridges[int(mk.substr(7))])
+	var b := box(f.bridges[int(mk.substr(7))]).get_center()
 	if done or m.set >= 0:
-		draw_rect(Rect2(b.position + Vector2(0, 8), b.size), Color(0, 0, 0, .4))
-		var col := Color("#75727a").lerp(glow(maxf(.5, k)), k if m.set >= 0 else k * .7)
-		draw_rect(b.grow_individual(8, 0, 8, 0), col.darkened(.3))
-		draw_rect(b.grow_individual(8, -6, 8, -6), col)
-		for q in 6: draw_line(b.position + Vector2((q + .5) * S, 8), b.position + Vector2((q + .5) * S, b.size.y - 8), col.darkened(.2), 3)
+		draw_rect(Rect2(b - Vector2(2.9, .95) * ForgeData.T, Vector2(5.8, 2.3) * ForgeData.T), Color(0, 0, 0, .35))
+		pic(self, "bridge-cast", b, 0.0, 1.0, Color.WHITE.lerp(Color(1.9, .85, .55), warm if done else 0.0))
+		if setting > 0: pic(self, "bridge-white", b, 0.0, 1.0, Color(1, 1, 1, setting))
 	else:
-		# the mould: an iron trough hung over the lava, old scrap lying in it
-		draw_rect(b, IRON_D, false, 9)
-		for q in 4: draw_line(b.position + Vector2(q * 2 * S, 0), b.position + Vector2(q * 2 * S, b.size.y), IRON_D, 7)
-		for q in 9:
-			var sp := b.position + Vector2((.5 + .62 * q) * S, (.8 + 1.4 * absf(sin(q * 2.3))) * S)
-			draw_rect(Rect2(sp - Vector2(13, 7), Vector2(26, 14)), glow(k).lightened(.05 * (q % 3)))
+		pic(self, "bridge-mould", b)
+		_hot_metal("bridge", b, k)
 
 
-## The pieces' shapes, as outlines round their middle.
-static func outline(shape: String, r: float) -> PackedVector2Array:
-	var pts := PackedVector2Array()
-	match shape:
-		"star5", "star6":
-			var k := 5 if shape == "star5" else 6
-			for q in k * 2: pts.append(Vector2.from_angle(-PI / 2 + q * PI / k) * r * (1.0 if q % 2 == 0 else (.45 if k == 5 else .58)))
-		"crescent":
-			for q in 21: pts.append(Vector2.from_angle(lerpf(PI * .32, PI * 1.68, q / 20.0)) * r)
-			for q in 21: pts.append(Vector2(r * .38, 0) + Vector2.from_angle(lerpf(PI * 1.62, PI * .38, q / 20.0)) * r * .78)
-		"drop":
-			for q in 21: pts.append(Vector2(0, r * .28) + Vector2.from_angle(lerpf(-PI * .12, PI * 1.12, q / 20.0)) * r * .7)
-			pts.append(Vector2(0, -r))
-		_:
-			for q in 32: pts.append(Vector2.from_angle(q * TAU / 32) * r)
-	return pts
-
-
-func _shape(shape: String, c: Vector2, r: float, col: Color, turn := 0.0) -> void:
-	draw_set_transform(c, turn)
-	if shape == "ring": draw_arc(Vector2.ZERO, r * .72, 0, TAU, 40, col, r * .5, true)
-	else: draw_colored_polygon(outline(shape, r), col)
-	draw_set_transform(Vector2.ZERO)
+## The Cartographer's name for a shape.
+static func piece(shape: String) -> String: return "moon" if shape == "crescent" else shape
 
 
 ## The door and its three recesses; pieces sit in their own, and a wrong one hangs askew in one that is left.
@@ -1002,11 +972,13 @@ func _draw_lock(n: int, f: Dictionary) -> void:
 	var b := box(f.lock.door)
 	var open: bool = _d().locks.has(n)
 	var slide: float = (1.0 - clampf(w.opening / ForgeData.OPENING, 0, 1)) if open else 0.0
-	for sd in [-1, 1]:
-		var half := Rect2(b.position + Vector2(b.size.x / 2 if sd > 0 else 0.0, 0), Vector2(b.size.x / 2, b.size.y))
-		half.position.x += sd * slide * b.size.x * .46
-		draw_rect(half, IRON_D)
-		draw_rect(half.grow(-5), IRON.darkened(.15))
+	# (its leaves go into the walls: only what is still in the doorway shows)
+	for sd in ["west", "east"]:
+		var dir := -1.0 if sd == "west" else 1.0
+		var whole := Rect2(b.position - Vector2(.5, .5) * S, Vector2(5, 2.5) * S)
+		whole.position.x += dir * slide * 1.9 * S
+		var part := whole.intersection(Rect2(b.position.x, whole.position.y, b.size.x, whole.size.y))
+		if part.size.x > 1: draw_texture_rect_region(tex("door-" + sd), part, Rect2((part.position - whole.position) * PX / S, part.size * PX / S))
 	# the plate over the threshold, where you read what it wants
 	var shapes: Array = f.lock.shapes
 	var here := pieces_in(n)
@@ -1021,15 +993,12 @@ func _draw_lock(n: int, f: Dictionary) -> void:
 		if not shapes.has(shape_of(f, i)) and not left.is_empty(): seat[left.pop_front()] = i
 	for s in shapes.size():
 		var c := Vector2(b.get_center().x + (s - 1) * 2.3 * S, b.end.y + 1.35 * S)
-		draw_circle(c + Vector2(4, 5), 1.02 * S, Color(0, 0, 0, .35))
-		draw_circle(c, 1.02 * S, IRON_D)
-		draw_circle(c, .9 * S, Color("#57535c"))
-		_shape(shapes[s], c, .68 * S, CRUST)
+		pic(self, "socket-" + piece(shapes[s]), c)
 		if seat.has(s):
 			var sh := shape_of(f, seat[s])
 			var turn: float = (ForgeData.TRY - w.try) * 3.0 if w.try >= 0 else 0.0
 			var right: bool = sh == shapes[s]
-			_shape(sh, c, .62 * S, Color("#e2b25a") if right else Color("#b0603c"), turn if right else .5)
+			pic(self, "piece-" + piece(sh), c, turn if right else .5, 1.0, Color.WHITE if right else Color(.85, .55, .5))
 
 
 ## The Forgemother's floor: her quenching pools, her anvil, and the metal she leaves behind her.
@@ -1102,17 +1071,9 @@ func _draw_bellows(f: Dictionary, i: int) -> void:
 	var S := ForgeData.T
 	var c := at(f.bellows[i].at)
 	var b: Dictionary = w.bellows[i]
-	var br: float = .5 + .5 * sin(Run.time * 7) if b.t > 0 else .15
-	var half := S * (.62 + .22 * br)
+	var br: float = .5 + .5 * sin(Run.time * 7) if b.t > 0 else 1.0
 	var top := c + Vector2(0, -.75 * S)
-	draw_colored_polygon(PackedVector2Array([top + Vector2(6, 8), c + Vector2(half + 6, .85 * S + 8), c + Vector2(-half + 6, .85 * S + 8)]), Color(0, 0, 0, .35))
-	draw_line(top, top + Vector2(0, -.45 * S), IRON, 11)
-	draw_colored_polygon(PackedVector2Array([top + Vector2(-8, 0), top + Vector2(8, 0), c + Vector2(half, .8 * S), c + Vector2(-half, .8 * S)]), Color("#6b4129"))
-	for q in 4:
-		var u := (q + 1) / 5.0
-		draw_line(top.lerp(c + Vector2(-half, .8 * S), u), top.lerp(c + Vector2(half, .8 * S), u), Color("#40261a"), 3)
-	draw_line(c + Vector2(-half - 4, .8 * S), c + Vector2(half + 4, .8 * S), Color("#8a5a38"), 9)
-	draw_line(c + Vector2(0, .8 * S), c + Vector2(0, (1.05 + .2 * br) * S), Color("#8a5a38"), 7)
+	pic(self, "bellows-open" if br > .66 else "bellows-half" if br > .33 else "bellows-closed", c)
 	if b.t > 0:
 		for q in 4:
 			var u := fmod(Run.time * 2.2 + q * .25, 1.0)
@@ -1124,49 +1085,44 @@ func _draw_bellows(f: Dictionary, i: int) -> void:
 func _furnace(f: Dictionary) -> void:
 	var S := ForgeData.T
 	var c := at(f.furnace.at)
-	var R: float = f.furnace.r * S
 	var hot := 1.0 if not w.pour.is_empty() else clampf(1.0 - w.next / ForgeData.IDLE, .15, .8)
 	if w.pour.is_empty() and w.next < ForgeData.WARN: hot = .7 + .3 * sin(Run.time * 22)
-	draw_circle(c + Vector2(12, 15), R, Color(0, 0, 0, .4))
-	draw_circle(c, R, Color("#3a2e2a"))
-	for q in 12: draw_line(c + Vector2.from_angle(q * TAU / 12) * R * .72, c + Vector2.from_angle(q * TAU / 12) * R, Color("#241b18"), 4)
-	draw_circle(c, R * .7, IRON_D)
-	draw_circle(c, R * .58, Color("#7a200c").lerp(HOT, hot))
-	draw_circle(c, R * .3, Color("#c23a14").lerp(Color("#fff0c0"), hot))
+	pic(self, "furnace-body", c)
+	pic(self, "furnace-dormant", c)
+	pic(self, "furnace-hot", c, 0.0, 1.0, Color(1, 1, 1, clampf(hot * 1.6, 0, 1)))
+	if not w.pour.is_empty(): pic(self, "furnace-pouring", c)
+	elif hot > .6: pic(self, "furnace-hot", c, 0.0, 1.0, Color(1.4, 1.2, 1, (hot - .6) * 2))
 	var l := at(f.furnace.lever)
 	var down: bool = not w.pour.is_empty() or w.next <= ForgeData.WARN
-	draw_circle(l, .3 * S, IRON_D)
-	draw_line(l, l + Vector2(0, 26) .rotated(-.9 if down else .9), IRON.lightened(.2), 7)
-	draw_circle(l + Vector2(0, 26).rotated(-.9 if down else .9), 7, Color("#c0503a"))
+	pic(self, "lever-base", l)
+	pic(self, "lever-arm", l, .8 if down else -.8)
 
 
 func _gate(n: int, f: Dictionary, i: int) -> void:
 	var S := ForgeData.T
 	var g: Dictionary = f.gates[i]
 	var c := at(g.at)
-	draw_circle(c, .95 * S, IRON_D)
-	draw_circle(c, .8 * S, IRON)
 	# open toward the channel it sends the pour down
 	var pts: Array = f.channels[int(g.outs[gate_out(n, i)])].pts
 	var d := (Vector2(pts[1][0], pts[1][1]) - Vector2(pts[0][0], pts[0][1])).normalized()
-	draw_line(c, c + d * .95 * S, CRUST, 20)
-	draw_circle(c, 13, CRUST)
-	var tip := c + d * .72 * S
-	draw_colored_polygon(PackedVector2Array([tip + d * 12, tip - d * 8 + d.orthogonal() * 13, tip - d * 8 - d.orthogonal() * 13]), Color("#ffd27a"))
+	pic(self, "gate-wheel", c, d.angle())
+	# metal going through it shows in its groove
+	var hot := running().any(func(s: Array) -> bool: return s[0].distance_to(c) < 1 and s[1].distance_to(c) > 8)
+	if hot:
+		draw_line(c, c + d * .9 * S, LAVA, .5 * S)
+		draw_circle(c, .25 * S, LAVA)
+		draw_line(c, c + d * .9 * S, HOT, .22 * S)
+	var tip := c - d * .55 * S
+	draw_colored_polygon(PackedVector2Array([tip + d * 10, tip - d * 7 + d.orthogonal() * 10, tip - d * 7 - d.orthogonal() * 10]), Color("#ffd27a"))
 
 
 func _draw_lift(n: int, f: Dictionary, k: String) -> void:
 	var S := ForgeData.T
 	var c := at(f[k].at)
 	var free := way_free(n, k)
-	draw_circle(c, 2.1 * S, CRUST)
-	draw_circle(c, 1.85 * S, Color("#5a4632") if free else Color("#3a302a"))
-	for q in range(-3, 4): draw_line(c + Vector2(q * .5, -sqrt(maxf(0, 3.2 - q * q * .25))) * S, c + Vector2(q * .5, sqrt(maxf(0, 3.2 - q * q * .25))) * S, Color("#2e231c"), 3)
-	draw_arc(c, 1.85 * S, 0, TAU, 48, IRON if free else IRON_D, 8, true)
-	for q in 4: draw_circle(c + Vector2.from_angle(PI / 4 + q * PI / 2) * 1.85 * S, 9, IRON.lightened(.15))
-	if not free:
-		draw_line(c + Vector2(-1.2, -1.2) * S, c + Vector2(1.2, 1.2) * S, IRON, 9)
-		draw_line(c + Vector2(1.2, -1.2) * S, c + Vector2(-1.2, 1.2) * S, IRON, 9)
+	pic(self, "hoist-pit", c)
+	pic(self, "hoist-platform", c)
+	pic(self, "hoist-free" if free else "hoist-held", c)
 	if w.ride > 0 and Run.P.position.distance_to(c) < 1.7 * S: draw_arc(c, 1.5 * S, -PI / 2, -PI / 2 + TAU * w.ride / ForgeData.RIDE, 40, Color("#ffd27a"), 5, true)
 
 
@@ -1183,14 +1139,13 @@ class Over extends Node2D:
 			var b := Forge.beat(h)
 			# falls in the last tenth of the beat, lifts again slowly
 			var up: float = (1.0 - b) / .06 if b > .94 else minf(1.0, b / .35)
-			var c := Forge.at(h.at) + Vector2(0, -h.h * S * .5 - 10)
-			var head := Vector2(h.w - .5, 1.6) * S
-			# seen from above: its beam reaches out over the plate as it falls
-			var reach: float = lerpf(h.h * S - 30, 20.0, clampf(up, 0, 1))
-			draw_rect(Rect2(c + Vector2(-9, 0), Vector2(18, reach)), Color("#4a3626"))
-			draw_rect(Rect2(c + Vector2(-head.x / 2 + 8, reach - head.y + 12), head), Color(0, 0, 0, .35))
-			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head), Forge.IRON_D)
-			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head).grow(-5), Forge.IRON)
+			# seen from above: the beam turns on its axle at the south end, and the head comes nearer as it rises
+			var c := Forge.at(h.at)
+			var strike := c + Vector2(0, (2.2 - h.h / 2) * S)
+			Forge.pic(self, "hammer-beam-%d" % roundi(h.h * 10), c)
+			var size := Vector2(2.5, 1.6) * S
+			draw_rect(Rect2(strike - size / 2 + Vector2(10, 16) * up, size), Color(0, 0, 0, .18 + .2 * (1 - up)))
+			Forge.pic(self, "hammer-head", strike - Vector2(0, 10 * up), 0.0, 1.0 + .2 * up)
 
 
 	## Solid rock over the room, with no more than a hair of a seam where the door is; it fades as the door slides aside.

@@ -1,4 +1,4 @@
-// The Ember Forge's pieces (Cartographer v981+, instructions/ember-forge.md there). Each floor's still part is baked
+// The Ember Forge's pieces (Cartographer v982+, instructions/ember-forge.md there). Each floor's still part is baked
 // into one picture: slabs, rubble, plates under the hammers, empty channels, pillars, slag and walls. The metal comes
 // apart, in the channels' own frame, so Godot (world/forge.gd) shows as much of it as has run.
 // The floors are read from godot/data/forge_data.gd; only the walls' lines are written here (WALLS), because rects that
@@ -54,7 +54,9 @@ const along = (p, d) => { for (let i = 0; i < p.length - 1; i++) { const L = Mat
         const rough = (f.heaps || []).map(([x, y, r]) => [x, y, Math.round(r * 5 + 3), Math.round(r * 4 + 3)]);
         for (let x = 9, k = 0; x < W - 8; x += 17, k++) rough.push([x + (k * 5 % 7), k % 2 ? 3.5 : H - 3.5, 10, 6]);
         for (const [i, [x, y, w, h]] of rough.entries()) g.drawImage(await stamp('forgeRubble', { w, h, seed: n * 40 + i, fade: 'nesw' }), Math.round((x - w / 2) * px), Math.round((y - h / 2) * px));
-        for (const [i, h] of (f.hammers || []).entries()) g.drawImage(await stamp('forgePlates', { w: h.w, h: h.h, seed: n * 7 + i }), (h.at[0] - h.w / 2) * px, (h.at[1] - h.h / 2) * px);
+        for (const [i, h] of (f.hammers || []).entries()) mid(await stamp('tripHammer', { part: 'plate', h: h.h, seed: n * 7 + i }), h.at[0], h.at[1]);
+        // the chain from a lift's counterweight to its platform
+        for (const m of f.moulds) if (m.makes === 'lift') { const s = await C.strip('forgeChain', { px, path: [m.at, f.down.at] }); g.drawImage(await load(s.png), s.x * px, s.y * px); }
         const opt = { px, path: lines[0], branches: lines.slice(1), seed: n };
         const ch = await C.strip('forgeChannel', { ...opt, state: 'empty', part: 'channel' });
         g.drawImage(await load(ch.png), ch.x * px, ch.y * px);
@@ -82,6 +84,27 @@ const along = (p, d) => { for (let i = 0; i < p.length - 1; i++) { const L = Mat
     await webp('brokenChannel', {}, 'channel-broken.webp');
     await webp('steelChannel', {}, 'channel-steel.webp');
     for (const s of ['hidden', 'open']) { await webp('forgeRock', { stage: s }, `rock-${s}.webp`); await webp('forgeRockDoor', { stage: s }, `rock-door-${s}.webp`); }
+    // the machines, each moving part in its base's own frame (phase 2)
+    const parts = async (file, piece, list) => { for (const [k, o] of Object.entries(list)) await webp(piece, o, `${file}-${k}.webp`); };
+    await parts('furnace', 'forgeFurnace', { body: { part: 'body' }, dormant: { part: 'mouth', stage: 'dormant' }, hot: { part: 'mouth', stage: 'hot' }, pouring: { part: 'mouth', stage: 'pouring' } });
+    await parts('feed', 'smallFurnace', { body: { part: 'body' }, empty: { part: 'mouth', stage: 'empty' }, fed: { part: 'mouth', stage: 'fed' } });
+    await parts('lever', 'forgeLever', { base: { part: 'base' }, arm: { part: 'arm' } });
+    await parts('gate', 'forgeGate', { base: { part: 'base' }, wheel: { part: 'wheel' } });
+    await parts('bellows', 'forgeBellows', { open: { stage: 'open' }, half: { stage: 'half' }, closed: { stage: 'closed' } });
+    await parts('hammer', 'tripHammer', { head: { part: 'head' } });
+    for (const h of new Set(Object.values(FLOORS).flatMap(f => (f.hammers || []).map(h => h.h)))) await webp('tripHammer', { part: 'beam', h }, `hammer-beam-${Math.round(h * 10)}.webp`);
+    await parts('hoist', 'forgeHoist', { pit: { part: 'pit' }, platform: { part: 'platform' }, held: { part: 'dogs', stage: 'held' }, free: { part: 'dogs', stage: 'free' } });
+    await parts('waystone', 'forgeWaystone', { dormant: { stage: 'dormant' }, awake: { stage: 'awake' } });
+    const metal = { mould: { part: 'mould' }, scrap: { part: 'metal', stage: 'scrap' }, red: { part: 'metal', stage: 'red' }, white: { part: 'metal', stage: 'white' }, solid: { part: 'metal', stage: 'solid' } };
+    await parts('weight', 'weightMould', metal);
+    await parts('bridge', 'bridgeMould', metal);
+    await webp('castBridge', {}, 'bridge-cast.webp');
+    for (const shape of ['star5', 'star6', 'moon', 'ring', 'drop']) {
+      await parts(`shape-${shape}`, 'shapeMould', Object.fromEntries(Object.entries(metal).map(([k, o]) => [k, { ...o, shape }])));
+      await webp('castShape', { shape }, `piece-${shape}.webp`);
+      await webp('socketPlate', { shape, stage: 'empty' }, `socket-${shape}.webp`);
+    }
+    await parts('door', 'tripleDoor', { west: { part: 'west' }, east: { part: 'east' } });
     for (const p of ['forgeRock', 'lavaBank', 'slagPit', 'metalSpill']) out[p] = await c.call((C, p) => C.parts(p, p === 'lavaBank' ? { h: 10 } : {}), p);
     fs.writeFileSync(path.join(OUT, 'forge.json'), JSON.stringify(out, null, 1));
     console.log(JSON.stringify([out.forgeRock, out.lavaBank, out.slagPit]));

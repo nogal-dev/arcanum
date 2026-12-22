@@ -426,9 +426,14 @@ func _face(boss: Vector2, you: Vector2) -> Enemy:
 func _hurt(e: Enemy, el: String) -> float:
 	e.cd = 9.0
 	for k in e.st: e.st[k] = 0.0
-	var hp := e.hp
-	Combat.hit_enemy(e, 100.0, el, Rules.mods_for(el, "nova").merged({"tier": 0}, true), {"no_proc": true, "no_status": true, "form": "nova"})
-	return hp - e.hp
+	# (the least of six: any of them may be a critical hit)
+	var least := 1e9
+	for i in 6:
+		var hp := e.hp
+		Combat.hit_enemy(e, 100.0, el, Rules.mods_for(el, "nova").merged({"tier": 0}, true), {"no_proc": true, "no_status": true, "form": "nova"})
+		least = minf(least, hp - e.hp)
+		e.hp = hp
+	return least
 
 
 func _mother() -> void:
