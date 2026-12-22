@@ -10,7 +10,12 @@ const T := 48.0
 ##   size, walls [[x, y, w, h]] (tall), pillars [[x, y]], heaps [[x, y, r]] (slag, low).
 ##   river {x, y, w, h}: lava too deep to wade; nothing crosses but a cast bridge.
 ##   furnace {at, r, lever}: where the pour starts, and the lever that calls the next one early.
-##   channels [{pts, to}]: the first starts at the furnace. to: "gate:i", "mould:i" or "pit" (the slag pit, a dead end).
+##   channels [{pts, to}]: the first starts at the furnace. to: "gate:i", "mould:i", "pit" (the slag pit, a dead end),
+##     "break:i" (broken there) or "feed:i" (a second furnace).
+##   breaks [{at, r, next}]: a channel's missing piece: the pour spills there, unless steel conjured at it makes it whole;
+##     then it goes on down channel `next`, which starts at the break (`gone` squares of it are the missing piece).
+##   feeds [{at, r, room, door}]: an empty furnace; fed with metal, it opens `door` (a piece of wall) into `room`, hidden
+##     under rock until then. Fire only warms it: it wants metal, not heat.
 ##   gates [{at, outs}]: a sluice sends the pour down one of its channels; the first is how you find it.
 ##   plugs [{chan, at, weight}]: slag shutting a channel; `at` is squares along it. Melts to fire, or to PLUG_POURS pours.
 ##   moulds [{at, r, weight, makes}]: "lift" (the counterweight that frees the lift) or "bridge:i".
@@ -35,16 +40,20 @@ const FLOORS := {
 	2: {"zone": "forge2", "size": [72, 48],
 		"walls": [[0, 0, 72, 2], [0, 46, 72, 2], [0, 2, 2, 44], [70, 2, 2, 44],
 			[2, 28, 16, 1.5], [31, 28, 7, 1.5],
+			[28, 2, 1.5, 6.5], [29.5, 7, 1.5, 1.5], [33, 7, 5, 1.5], [36.5, 2, 1.5, 5],
 			[44, 8, 16, 1.5], [44, 17.5, 16, 1.5]],
 		"pillars": [[8, 14], [20, 22], [33, 22], [10, 36], [20, 40], [32, 42], [64, 12], [64, 34], [52, 42], [52, 26]],
-		"heaps": [[5, 5, 1.5], [6, 42, 1.3], [35, 5, 1.1], [67, 43, 1.6], [48, 30, 1.0], [67, 5, 1.2], [34, 32, .9]],
+		"heaps": [[5, 5, 1.5], [6, 42, 1.3], [67, 43, 1.6], [48, 30, 1.0], [67, 5, 1.2], [34, 32, .9]],
 		"river": [38, 2, 6, 44],
 		"furnace": {"at": [14, 7], "r": 2.5, "lever": [18, 7.5]},
 		"channels": [
 			{"pts": [[14, 9.5], [14, 17], [26, 17]], "to": "gate:0"},
-			{"pts": [[26, 17], [26, 8]], "to": "pit"},
+			{"pts": [[26, 17], [26, 12.5]], "to": "break:0"},
 			{"pts": [[26, 17], [31, 17], [31, 13.5], [38, 13.5]], "to": "mould:0"},
-			{"pts": [[26, 17], [26, 37.5], [38, 37.5]], "to": "mould:1"}],
+			{"pts": [[26, 17], [26, 37.5], [38, 37.5]], "to": "mould:1"},
+			{"pts": [[26, 12.5], [26, 6]], "to": "feed:0", "gone": 3.0}],
+		"breaks": [{"at": [26, 11], "r": 1.7, "next": 4}],
+		"feeds": [{"at": [26, 4.5], "r": 1.4, "room": [28, 2, 10, 6.5], "door": [31, 7, 2, 1.5]}],
 		"gates": [{"at": [26, 17], "outs": [1, 2, 3]}],
 		"plugs": [{"chan": 3, "at": 27.0, "weight": "heavy"}],
 		"moulds": [{"at": [41, 13.5], "r": 1.6, "weight": "heavy", "makes": "bridge:0"},
@@ -79,6 +88,16 @@ const CRUSH_STUN := .8
 
 const RIDE := 1.2
 const NEAR := 84.0  # far enough to stand clear of the metal
+
+## How near you must be to conjure at a break; seconds the spill takes to spread and the hidden door to open.
+const MEND_REACH := 220.0
+const SPREAD := .8
+const OPENING := 1.6
+## What conjuring at a break does. Steel is the channel made whole; these fill the gap until the first pour.
+const PATCH := {"earth": "Stone fills the gap.", "sand": "Sand fills the gap.", "frost": "Ice fills the gap.", "plant": "Roots fill the gap."}
+const GIVES := {"earth": "The stone cracks in the heat and gives way.", "sand": "The metal washes the sand away.", "frost": "The ice melts at once.", "plant": "The roots burn away."}
+const MENDED := "The channel is whole again."
+const FED := "The old furnace wakes. Close by, stone slides aside."
 
 const SLUICE := "Press {key} to turn the sluice"
 const LEVER := "Press {key} to call the pour"

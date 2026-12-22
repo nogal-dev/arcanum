@@ -3,7 +3,7 @@ extends RefCounted
 ## sluices, the lever, the plug, the river, the hammers, the lift, creatures' fire, the waystone.
 ## Run one part alone: node tools/godot/test.mjs forge <part>
 
-const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "look"]
+const PARTS := ["layout", "pour", "light", "bridge", "heavy", "plug", "hammers", "foe", "lift", "waystone", "secret", "patches", "look"]
 var t
 var main
 
@@ -223,6 +223,79 @@ func _waystone() -> void:
 	t.check(Forge._d().way.get("zone", "") == "forge1", "the waystone wakes")
 	Run.P.hp = 0
 	t.check(await _until(func(): return Run.mode == "play" and Run.P.hp > 0, 400) and Run.zone.id == "forge1", "falling, you come back to it")
+
+
+## Conjure an element at the broken channel, with the real keys.
+func _conjure(el: String) -> void:
+	Run.P.mana = Run.P.max_mana
+	Conjure.open()
+	Run.conj.verb = "create"
+	for i in Conjure.wheel().size():
+		if Conjure.element() == el: break
+		Conjure.turn(1)
+	t.check(Conjure.element() == el, "the book is open at %s" % el)
+	Conjure.press()
+	await t.step(130)
+	Conjure.close()
+
+
+func _secret() -> void:
+	await _go("forge2", _sq(23, 12))
+	var ch: Dictionary = RuneData.CHESTS.filter(func(c): return c.id == "forge")[0]
+	t.check(Run.zone.blocks_magic(_sq(32, 7.7), 5), "the hidden door is a wall")
+	Forge.w.next = .1
+	t.check(await _until(func(): return Forge.spills().size() > 0, 900), "as you find it, the pour spills at the broken channel")
+	await t.step(60)
+	await t.shot("v0771-spill.png")
+	Run.P.hp = Run.P.max
+	Run.P.position = _sq(26, 11)
+	await t.step(5)
+	t.check(Run.P.hp < Run.P.max, "the spilt metal burns you")
+	Run.P.position = _sq(23, 12)
+	await _until(func(): return Forge.w.pour.is_empty(), 600)
+	t.check(not Forge.fed(2, 0), "and the furnace beyond stays empty")
+	Forge.w.next = 999.0
+	Run.P.position = _sq(22.5, 5)
+	for i in 6:
+		_fire(Forge.w.feeds[0].e.position)
+		await t.step(24)
+	t.check(Forge.w.feeds[0].c > 1 and not Forge.fed(2, 0), "fire only warms it (heat %.1f)" % Forge.w.feeds[0].c)
+	Run.P.position = _sq(23, 12)
+	await _conjure("steel")
+	t.check(Forge.mended(2, 0), "steel conjured at the gap makes the channel whole")
+	await t.shot("v0771-mended.png")
+	Forge.w.next = .1
+	t.check(await _until(func(): return Forge.fed(2, 0), 900), "now the pour gets to the second furnace")
+	await t.step(150)
+	t.check(not Run.zone.blocks_magic(_sq(32, 7.7), 5), "and the hidden door is open")
+	await t.shot("v0771-open.png")
+	await _until(func(): return Forge.w.pour.is_empty(), 600)
+	Run.P.position = _sq(32, 10)
+	main.world.test_input = {"move": Vector2.UP, "slots": [false, false, false, false], "aim": _sq(32, 3)}
+	t.check(await _until(func(): return Run.P.position.y < 5.5 * 48, 200), "you walk into the room")
+	main.world.test_input = {}
+	Run.P.position = Vector2(ch.x, ch.y + 50)
+	await t.step(3)
+	t.check(Run.talk_to == "chest:forge", "to its chest (%s)" % Run.talk_to)
+	await t.shot("v0771-room.png")
+	await t.tap("interact")
+	t.check(Chests.opened("forge"), "which opens")
+	await _go("forge2", _sq(23, 12), {"mended": ["2:0"], "fed": ["2:0"]})
+	t.check(not Run.zone.blocks_magic(_sq(32, 7.7), 5), "coming back, it is still open")
+
+
+func _patches() -> void:
+	for el in ["earth", "frost"]:
+		await _go("forge2", _sq(23, 12))
+		Forge.w.next = 999.0
+		await _conjure(el)
+		t.check(Forge.w.patch.get(0, "") == el and not Forge.mended(2, 0), "%s fills the gap" % el)
+		await t.shot("v0771-patch-%s.png" % el)
+		Forge.w.next = .1
+		t.check(await _until(func(): return Forge.spills().size() > 0, 900) and Forge.w.patch.is_empty(), "but it doesn't outlast the first pour")
+	await _go("forge2", _sq(23, 12))
+	await _conjure("water")
+	t.check(Forge.w.patch.is_empty() and not Forge.mended(2, 0), "water answers nothing")
 
 
 func _look() -> void:

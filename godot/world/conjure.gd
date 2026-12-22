@@ -102,7 +102,11 @@ static func update(dt: float) -> void:
 		P.mana -= TroubleData.CONJURE.mana
 		var el := element()
 		var verb: String = C.verb
-		if Troubles.answers(el, verb).is_empty():
+		var br := Forge.answers(el, verb)
+		if Troubles.answers(el, verb).is_empty() and br >= 0:
+			# a broken channel in the Ember Forge: the first conjuring that works on the world itself
+			ConjureFX.release(el, verb, C.at, Forge.at(Forge.F(Forge.num(Run.zone)).breaks[br].at), func(): Forge.conjure(el, br))
+		elif Troubles.answers(el, verb).is_empty():
 			# nothing here answers: the circle cracks and crumbles
 			C.fizzle = .8
 			ConjureFX.fizzle(el, C.at)

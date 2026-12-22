@@ -24,7 +24,7 @@ static func box(r) -> Rect2: return Rect2(r[0] * ForgeData.T, r[1] * ForgeData.T
 static func _d() -> Dictionary:
 	if not Save.d.get("forge") is Dictionary: Save.d.forge = {}
 	var s: Dictionary = Save.d.forge
-	for k in ["cast", "plugs", "woken"]:
+	for k in ["cast", "plugs", "woken", "mended", "fed"]:
 		if not s.has(k): s[k] = []
 	for k in ["gates", "way"]:
 		if not s.has(k): s[k] = {}
@@ -33,6 +33,8 @@ static func _d() -> Dictionary:
 
 static func cast_done(n: int, i: int) -> bool: return _d().cast.has("%d:%d" % [n, i])
 static func plug_gone(n: int, i: int) -> bool: return _d().plugs.has("%d:%d" % [n, i])
+static func mended(n: int, i: int) -> bool: return _d().mended.has("%d:%d" % [n, i])
+static func fed(n: int, i: int) -> bool: return _d().fed.has("%d:%d" % [n, i])
 static func gate_out(n: int, i: int) -> int:
 	return int(_d().gates.get("%d:%d" % [n, i], 0)) % F(n).gates[i].outs.size()
 
@@ -50,7 +52,8 @@ static func made(n: int, what: String) -> bool:
 static func build(zone: Zone) -> void:
 	var n := num(zone)
 	var f := F(n)
-	w = {"next": 6.0, "pour": {}, "cooling": [], "moulds": [], "plugs": [], "furnace": null, "beat": 0.0, "ride": 0.0, "off_lift": not riding, "banks": []}
+	w = {"next": 6.0, "pour": {}, "cooling": [], "moulds": [], "plugs": [], "furnace": null, "beat": 0.0, "ride": 0.0, "off_lift": not riding, "banks": [],
+		"feeds": [], "doors": [], "patch": {}, "opening": 0.0}
 	riding = false
 	for r in f.walls:
 		var b := box(r)
@@ -64,6 +67,10 @@ static func build(zone: Zone) -> void:
 	for m in f.moulds:
 		if m.makes == "lift": zone.map.circles.append([m.at[0] * ForgeData.T, m.at[1] * ForgeData.T, 1.1 * ForgeData.T, Zone.LOW])
 	if f.has("waystone"): zone.map.circles.append([f.waystone[0] * ForgeData.T, f.waystone[1] * ForgeData.T, .4 * ForgeData.T, Zone.LOW])
+	for i in f.get("feeds", []).size():
+		var fe: Dictionary = f.feeds[i]
+		zone.map.circles.append([fe.at[0] * ForgeData.T, fe.at[1] * ForgeData.T, fe.r * ForgeData.T, Zone.LOW])
+		w.doors.append(null if fed(n, i) else _shut(zone, box(fe.door)))
 	var view := Forge.new()
 	view.name = "Forge"
 	view.z_index = -10
@@ -79,6 +86,21 @@ static func build(zone: Zone) -> void:
 	words.visibility_layer = GameWorld.LABELS
 	zone.add_child(words)
 	_banks(zone)
+
+
+## A piece of wall that can go away: the hidden door.
+static func _shut(zone: Zone, b: Rect2) -> StaticBody2D:
+	var body := StaticBody2D.new()
+	body.collision_layer = Zone.L_WALK | Zone.L_MAGIC
+	body.collision_mask = 0
+	var cs := CollisionShape2D.new()
+	var sh := RectangleShape2D.new()
+	sh.size = b.size
+	cs.shape = sh
+	cs.position = b.get_center()
+	body.add_child(cs)
+	zone.add_child(body)
+	return body
 
 
 ## The river's solid parts: all of it but the bridges already cast. Low, so magic flies over the lava.
@@ -117,6 +139,8 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	var n := num(zone)
 	var f := F(n)
 	w.furnace = {"e": Spire._stand_in(world, at(f.furnace.at), f.furnace.r, "furnace0"), "c": 0.0, "held": 0.0, "need": 1.0}
+	for i in f.get("feeds", []).size():
+		w.feeds.append({"e": Spire._stand_in(world, at(f.feeds[i].at), f.feeds[i].r, "feed%d" % i), "c": 0.0, "held": 0.0, "need": float(SpireData.WEIGHT.light)})
 	for i in f.moulds.size():
 		var m: Dictionary = f.moulds[i]
 		w.moulds.append({"e": Spire._stand_in(world, at(m.at), m.r, "mould%d" % i), "c": 0.0, "held": 0.0, "need": float(SpireData.WEIGHT[m.weight]), "set": -1.0})
@@ -127,11 +151,11 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 
 
 static func is_stand_in(e: Enemy) -> bool:
-	return e.trouble.begins_with("mould") or e.trouble.begins_with("plug") or e.trouble == "furnace0"
+	return e.trouble.begins_with("mould") or e.trouble.begins_with("plug") or e.trouble.begins_with("feed") or e.trouble == "furnace0"
 
 
 static func _hot_thing(e: Enemy) -> Dictionary:
-	for m in w.get("moulds", []) + w.get("plugs", []) + ([w.furnace] if w.get("furnace") != null else []):
+	for m in w.get("moulds", []) + w.get("plugs", []) + w.get("feeds", []) + ([w.furnace] if w.get("furnace") != null else []):
 		if m.e == e: return m
 	return {}
 
@@ -192,7 +216,43 @@ static func burns(zone: Zone, p: Vector2) -> bool:
 	if not on(zone) or zone != Run.zone or w.get("pour", {}).is_empty(): return false
 	for s in running():
 		if Geometry2D.get_closest_point_to_segment(p, s[0], s[1]).distance_to(p) < ForgeData.CHANNEL_W * ForgeData.T * .5: return true
+	for s in spills():
+		if p.distance_to(s[0]) < s[1] * .9: return true
 	return false
+
+
+## The metal lying spilt at a break now, as [centre, radius].
+static func spills() -> Array:
+	var out := []
+	var f := F(num(Run.zone))
+	for r in w.get("pour", {}).get("runs", []):
+		if float(r.get("spill", 0.0)) <= 0: continue
+		var b: Dictionary = f.breaks[int(String(f.channels[r.ch].to).substr(6))]
+		out.append([at(b.at), b.r * ForgeData.T * sqrt(minf(1.0, r.spill / ForgeData.SPREAD))])
+	return out
+
+
+## The break a conjuring here would reach, as its number, or -1. Creating only: steel mends it, a few others fill it.
+static func answers(el: String, verb: String) -> int:
+	if verb != "create" or not on(Run.zone) or not (el == "steel" or ForgeData.PATCH.has(el)): return -1
+	var n := num(Run.zone)
+	var bs: Array = F(n).get("breaks", [])
+	for i in bs.size():
+		if not mended(n, i) and Run.P.position.distance_to(at(bs[i].at)) < ForgeData.MEND_REACH: return i
+	return -1
+
+
+static func conjure(el: String, i: int) -> void:
+	var n := num(Run.zone)
+	if not on(Run.zone) or i >= F(n).get("breaks", []).size(): return
+	var p := at(F(n).breaks[i].at)
+	if el == "steel":
+		_d().mended.append("%d:%d" % [n, i])
+		w.patch.erase(i)
+		Sound.play("hit_steel", p)
+		Save.save()
+	else: w.patch[i] = el
+	Run.txt(p.x, p.y - 70, T(ForgeData.MENDED if el == "steel" else ForgeData.PATCH[el]), MagicData.ELEMENTS[el].c, true)
 
 
 static func turn_gate(i: int) -> void:
@@ -234,12 +294,14 @@ static func update(world: GameWorld, dt: float) -> void:
 	# creatures' fire heats what it touches, too: let one miss you
 	for p in Run.PR:
 		if p.team != "enemy" or p.el != "fire" or p.get("heated", false): continue
-		for m in w.moulds + w.plugs + [w.furnace]:
+		for m in w.moulds + w.plugs + w.feeds + [w.furnace]:
 			if m.e != null and Vector2(p.x, p.y).distance_to(m.e.position) < m.e.r + p.r:
 				p.heated = true
 				hit(m.e, "fire", p.form)
 	_heat(w.furnace, dt)
 	if w.furnace.c >= w.furnace.need: call_pour()
+	for m in w.feeds: _heat(m, dt)
+	w.opening = maxf(0, w.opening - dt)
 	for i in w.moulds.size(): _mould(zone, n, f, i, dt)
 	for i in w.plugs.size():
 		var m: Dictionary = w.plugs[i]
@@ -304,13 +366,43 @@ static func _pour(n: int, f: Dictionary, dt: float) -> void:
 				r.done = true
 				var to: String = ch.to
 				if to.begins_with("gate:"): po.runs.append({"ch": int(f.gates[int(to.substr(5))].outs[gate_out(n, int(to.substr(5)))]), "d": 0.0, "done": false})
+				elif to.begins_with("break:"):
+					var bi := int(to.substr(6))
+					if mended(n, bi): po.runs.append({"ch": int(f.breaks[bi].next), "d": 0.0, "done": false})
+					else:
+						r.spill = .01
+						if w.patch.has(bi):
+							var bp := at(f.breaks[bi].at)
+							var el: String = w.patch[bi]
+							w.patch.erase(bi)
+							Sound.play("hit_steam" if el == "frost" else "hit_fire", bp)
+							Run.ring(bp.x, bp.y, 70, MagicData.ELEMENTS[el].c, .5)
+							Run.txt(bp.x, bp.y - 70, T(ForgeData.GIVES[el]), MagicData.ELEMENTS[el].c, true)
+				elif to.begins_with("feed:"): _feed(n, f, int(to.substr(5)))
+		elif r.has("spill"): r.spill += dt
 		elif r.d >= L and String(ch.to).begins_with("mould:"): w.moulds[int(ch.to.substr(6))].c = SpireData.MOMENTUM_MAX
 	if busy: return
 	po.hold -= dt
 	if po.hold <= 0:
-		for r in po.runs: w.cooling.append({"ch": r.ch, "d": r.d, "t": ForgeData.COOL})
+		for r in po.runs: w.cooling.append({"ch": r.ch, "d": r.d, "t": ForgeData.COOL, "spill": r.get("spill", 0.0)})
 		w.pour = {}
 		w.next = ForgeData.IDLE
+
+
+## Metal in the empty furnace: it wakes, and the hidden door slides open for good.
+static func _feed(n: int, f: Dictionary, i: int) -> void:
+	w.feeds[i].c = SpireData.MOMENTUM_MAX
+	if fed(n, i): return
+	_d().fed.append("%d:%d" % [n, i])
+	var c := at(f.feeds[i].at)
+	Run.ring(c.x, c.y, 90, "#ffc24a", .7)
+	Run.shake = maxf(Run.shake, 5.0)
+	Sound.play("grille", box(f.feeds[i].door).get_center())
+	Run.toast(T(ForgeData.FED), Color("#ffd9a8"))
+	w.opening = ForgeData.OPENING
+	if w.doors[i] != null: w.doors[i].queue_free()
+	w.doors[i] = null
+	Save.save()
 
 
 ## A mould: hot enough, its metal melts and then sets into what it makes.
@@ -437,8 +529,13 @@ func _draw() -> void:
 			if fr > .7: draw_line(r.position + Vector2(r.size.x * fr * .5, 0), r.position + Vector2(r.size.x * .6, r.size.y * .55), Color("#332824"), 2)
 	if f.has("river"): _river(n, f)
 	# the channels: cut into the floor, dry or cooling, then the metal running
-	for ch in f.channels:
-		for s in pieces(ch.pts, 999.0): _groove(s[0], s[1])
+	for ci in f.channels.size():
+		var ch: Dictionary = f.channels[ci]
+		var skip: float = ch.get("gone", 0.0)
+		if skip <= 0:
+			for s in pieces(ch.pts, 999.0): _groove(s[0], s[1])
+		else: _groove(along(ch.pts, skip) * S, at(ch.pts[-1]))
+	for i in f.get("breaks", []).size(): _break(n, f, i)
 	for ch in f.channels:
 		if ch.to == "pit":
 			var pp := at(ch.pts[-1])
@@ -447,8 +544,12 @@ func _draw() -> void:
 	for c in w.cooling:
 		var k: float = c.t / ForgeData.COOL
 		for s in pieces(f.channels[c.ch].pts, c.d): _metal(s[0], s[1], CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
+		if c.spill > 0:
+			var b: Dictionary = f.breaks[int(String(f.channels[c.ch].to).substr(6))]
+			_spill(at(b.at), b.r * S, CRUST.lerp(Color("#c23a14"), k), Color(1, .5, .2, k * .4))
 	for s in running():
 		_metal(s[0], s[1], LAVA, HOT)
+	for s in spills(): _spill(s[0], s[1], LAVA, HOT)
 	for r in w.pour.get("runs", []):
 		var ch: Dictionary = f.channels[r.ch]
 		if ch.to == "pit" and r.done: draw_circle(at(ch.pts[-1]), 1.25 * S, LAVA)
@@ -458,6 +559,7 @@ func _draw() -> void:
 		var k: float = clampf(m.c / m.need, 0, 1)
 		for q in 5: draw_circle(m.e.position + Vector2.from_angle(q * 1.3) * S * .32, S * (.36 + .05 * (q % 2)), glow(k * .8).darkened(.25 - .05 * q))
 	_furnace(f)
+	for i in f.get("feeds", []).size(): _draw_feed(n, f, i)
 	for i in f.moulds.size(): _draw_mould(n, f, i)
 	for i in f.get("gates", []).size(): _gate(n, f, i)
 	for k in ["down", "up"]:
@@ -494,6 +596,71 @@ func _draw() -> void:
 		draw_circle(c, .85 * S, WALL)
 		draw_circle(c, .7 * S, WALL_TOP)
 		draw_arc(c, .5 * S, 0, TAU, 24, IRON_D, 5, true)
+
+
+## A puddle of metal, uneven at its edge.
+func _spill(c: Vector2, r: float, col: Color, core: Color) -> void:
+	for ring in [[1.0, col], [.55, core]]:
+		var pts := PackedVector2Array()
+		for q in 28:
+			var a := q * TAU / 28
+			pts.append(c + Vector2.from_angle(a) * r * ring[0] * (.86 + .1 * sin(a * 3 + 1) + .06 * sin(a * 7)))
+		draw_colored_polygon(pts, ring[1])
+
+
+## The missing piece of a channel: broken lips at both ends and bits of it about, whatever fills it, or steel.
+func _break(n: int, f: Dictionary, i: int) -> void:
+	var S := ForgeData.T
+	var b: Dictionary = f.breaks[i]
+	var ch: Dictionary = f.channels[int(b.next)]
+	var a := at(ch.pts[0])
+	var z := along(ch.pts, ch.gone) * S
+	var d := (z - a).normalized()
+	var o := d.orthogonal()
+	if mended(n, i):
+		_groove(a, z)
+		# the new piece is bright steel, riveted at its ends
+		for sd in [-1, 1]:
+			var e: Vector2 = o * sd * (S * .5 + 3)
+			draw_line(a + e, z + e, Color("#aab4c4"), 9)
+			for q in 4: draw_circle(a.lerp(z, (q + .5) / 4) + e, 3, Color("#5f6878"))
+		return
+	# scorched floor from old spills
+	_spill(at(b.at), b.r * S, Color(.1, .06, .05, .55), Color(.08, .04, .03, .4))
+	if w.patch.has(i):
+		var pc := Color(MagicData.ELEMENTS[w.patch[i]].c).darkened(.25)
+		_groove(a, z)
+		for sd in [-1, 1]:
+			for q in 9: draw_circle(a.lerp(z, q / 8.0) + o * sd * S * (.6 + .05 * (q % 2)), S * (.24 + .05 * ((q * 2 + sd) % 3)), pc.darkened(.3))
+			for q in 9: draw_circle(a.lerp(z, q / 8.0) + o * sd * S * (.58 + .05 * (q % 2)) - Vector2(3, 4), S * (.19 + .05 * ((q * 2 + sd) % 3)), pc.lightened(.04 * (q % 3)))
+		return
+	for e in [[a, d], [z, -d]]:
+		for sd in [-1.0, 0.0, 1.0]:
+			var bp: Vector2 = e[0] + o * sd * S * .4
+			draw_colored_polygon(PackedVector2Array([bp - o * 11, bp + o * 11, bp + e[1] * (14 + 10 * absf(sd)) + o * 4]), Color("#2c211d"))
+	for q in 7:
+		var p := at(b.at) + Vector2.from_angle(q * 2.2 + .6) * S * (.5 + .16 * q)
+		draw_set_transform(p, q * 1.7)
+		draw_rect(Rect2(-11, -6, 22, 12), Color(0, 0, 0, .3))
+		draw_rect(Rect2(-12, -8, 22, 12), Color("#5b4a42").darkened(.05 * (q % 3)))
+		draw_set_transform(Vector2.ZERO)
+
+
+## The second furnace: small, cold and empty until it is fed; then it burns low for good.
+func _draw_feed(n: int, f: Dictionary, i: int) -> void:
+	var S := ForgeData.T
+	var c := at(f.feeds[i].at)
+	var R: float = f.feeds[i].r * S
+	var m: Dictionary = w.feeds[i]
+	draw_circle(c + Vector2(9, 12), R, Color(0, 0, 0, .4))
+	draw_circle(c, R, Color("#3a2e2a"))
+	for q in 10: draw_line(c + Vector2.from_angle(q * TAU / 10) * R * .72, c + Vector2.from_angle(q * TAU / 10) * R, Color("#241b18"), 4)
+	draw_circle(c, R * .7, IRON_D.lerp(glow(.5), clampf(m.c / m.need, 0, 1) * .6))
+	draw_circle(c, R * .54, Color("#141010"))
+	if fed(n, i):
+		var k: float = maxf(.35 + .05 * sin(Run.time * 5), m.c / SpireData.MOMENTUM_MAX)
+		draw_circle(c, R * .54, Color("#7a200c").lerp(HOT, k))
+		draw_circle(c, R * .28, Color("#c23a14").lerp(Color("#fff0c0"), k))
 
 
 func _groove(a: Vector2, b: Vector2) -> void:
@@ -607,7 +774,7 @@ func _draw_lift(n: int, f: Dictionary, k: String) -> void:
 	if w.ride > 0 and Run.P.position.distance_to(c) < 1.7 * S: draw_arc(c, 1.5 * S, -PI / 2, -PI / 2 + TAU * w.ride / ForgeData.RIDE, 40, Color("#ffd27a"), 5, true)
 
 
-## What stands over people: the hammers' heads.
+## What stands over people: the hammers' heads, and the rock that hides a secret room.
 class Over extends Node2D:
 	func _process(_dt: float) -> void: queue_redraw()
 
@@ -615,6 +782,7 @@ class Over extends Node2D:
 		if get_parent() != Run.zone: return
 		var f := Forge.F(Forge.num(Run.zone))
 		var S := ForgeData.T
+		for i in f.get("feeds", []).size(): _rock(f.feeds[i], Forge.fed(Forge.num(Run.zone), i))
 		for h in f.get("hammers", []):
 			var b := Forge.beat(h)
 			# falls in the last tenth of the beat, lifts again slowly
@@ -627,6 +795,18 @@ class Over extends Node2D:
 			draw_rect(Rect2(c + Vector2(-head.x / 2 + 8, reach - head.y + 12), head), Color(0, 0, 0, .35))
 			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head), Forge.IRON_D)
 			draw_rect(Rect2(c + Vector2(-head.x / 2, reach - head.y), head).grow(-5), Forge.IRON)
+
+
+	## Solid rock over the room, with no more than a hair of a seam where the door is; it fades as the door slides aside.
+	func _rock(fe: Dictionary, open: bool) -> void:
+		var k: float = clampf(Forge.w.opening / ForgeData.OPENING, 0, 1) if open else 1.0
+		if k <= 0: return
+		var b := Forge.box(fe.room)
+		draw_rect(b, Color(Forge.WALL, k))
+		draw_rect(b.grow(-5), Color(Forge.WALL_TOP, k))
+		var d := Forge.box(fe.door)
+		if open: d.position.x += d.size.x * (1 - k)
+		for x in [d.position.x, d.end.x]: draw_line(Vector2(x, d.position.y + 8), Vector2(x, d.end.y - 5), Color(Forge.WALL, k * .8), 2)
 
 
 ## The darkness: black but for what glows. Each light is a stretch of something hot (or a point), brighter near it.
@@ -669,6 +849,12 @@ void fragment() {
 		for s in Forge.running(): out.append([s[0], s[1], 6.5 * S, .95])
 		for c in Forge.w.cooling:
 			for s in Forge.pieces(f.channels[c.ch].pts, c.d): out.append([s[0], s[1], 6.0 * S, .8 * c.t / ForgeData.COOL])
+		for s in Forge.spills(): out.append([s[0], s[0], 6.5 * S, .9])
+		for i in f.get("feeds", []).size():
+			if Forge.fed(Forge.num(Run.zone), i):
+				out.append([Forge.at(f.feeds[i].at), Forge.at(f.feeds[i].at), 6.0 * S, .7])
+				var rc := Forge.box(f.feeds[i].room).get_center()
+				out.append([rc, rc, 5.0 * S, .5])
 		for m in Forge.w.moulds + Forge.w.plugs:
 			var k: float = clampf(m.c / m.need, 0, 1)
 			if m.e != null and k > .05: out.append([m.e.position, m.e.position, 6.0 * S, k * .85])
