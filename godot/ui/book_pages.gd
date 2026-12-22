@@ -1235,7 +1235,7 @@ static func _notes() -> Array:
 	var notes: Array = Save.d.get("notes", [])
 	var troubles: Dictionary = Save.d.get("troubles", {})
 	var kinds := TroubleData.KINDS.values().filter(func(k): return notes.any(func(n): return n.begins_with(k.id + ":")) or TroubleData.TROUBLES.any(func(d): return d.kind == k.id and troubles.has(d.id)))
-	if book.gsel == "" or not (kinds.any(func(k): return k.id == book.gsel) or CrossData.KINDS.has(book.gsel)): book.gsel = kinds[0].id if kinds else ""
+	if book.gsel == "" or not (kinds.any(func(k): return k.id == book.gsel) or CrossData.KINDS.has(book.gsel) or book.gsel == "hearth"): book.gsel = kinds[0].id if kinds else ""
 	var items := []
 	for k in kinds:
 		var tried := MagicData.ELS.filter(func(e): return notes.has(k.id + ":" + e)).size()
@@ -1245,9 +1245,14 @@ static func _notes() -> Array:
 	for id in places:
 		var tried := MagicData.ELS.filter(func(e): return notes.has("%s:create:%s" % [id, e])).size()
 		items.append(li(id, T(CrossData.KINDS[id]), T("{n} of {m} elements tried").format({"n": tried, "m": MagicData.ELS.size()}), Color(CrossData.KIND_COLORS[id])))
+	# the campfire and light (v0.82)
+	var fires := HearthData.NOTES.filter(func(n): return notes.has("hearth:" + n.id)).size()
+	if fires: items.append(li("hearth", T(HearthData.NAME), T("{n} of {m} found").format({"n": fires, "m": HearthData.NOTES.size()}), Color("#ffb14a")))
 	if book.gsel == "" and places: book.gsel = places[0]
+	if book.gsel == "" and fires: book.gsel = "hearth"
 	var left := page([h2(T("Field notes")), hint(T("Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.")),
 		hint(T("People you have helped: {n}.").format({"n": Save.d.get("thanks", 0)})), list(items) if items else hint(T("Nothing yet. Keep your eyes open: someone will need your magic."))])
+	if book.gsel == "hearth": return [left, _hearth_notes()]
 	if CrossData.KINDS.has(book.gsel): return [left, _place_notes(book.gsel)]
 	if not TroubleData.KINDS.has(book.gsel): return [left, page([hint(T("What you learn about the world will be written here."), 16)])]
 	var k: Dictionary = TroubleData.KINDS[book.gsel]
@@ -1301,6 +1306,21 @@ static func _place_notes(id: String) -> Control:
 		for e in CrossData.MIX.get(base, {}):
 			var note := "mix:%s+%s" % [base, e]
 			if Save.d.notes.has(note): row.call(e, T(CrossData.MIX_NAMES["%s+%s" % [base, e]]), T(CrossData.MIX[base][e].line), true, CrossData.MIX[base][e].fit, note)
+	return right
+
+
+## What you know of campfires and light: what you have found, and how many are left to find.
+static func _hearth_notes() -> Control:
+	var right := page([h2(T(HearthData.NAME))])
+	for n in HearthData.NOTES:
+		var found: bool = Save.d.notes.has("hearth:" + n.id)
+		var r := Kit.hbox(8)
+		r.add_child(_glyph(n.el, Magic.color(n.el), found, 26))
+		var t := Kit.rich("[b]%s[/b]  %s" % [T(n.name), T(n.line)] if found else T("Not found yet."), 14, Kit.PAGE_INK)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.modulate.a = 1.0 if found else .55
+		r.add_child(t)
+		right.add_child(r)
 	return right
 
 

@@ -94,7 +94,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 		if Run.rand() < Rules.char_stat("dodge"):
 			Run.txt(P.x, P.y - 18, "Evaded", "#cfe")
 			return 0.0
-		v *= 1 - Rules.char_stat("armor") - (.1 if _seal("stone") else 0.0) - (.15 if Run.aura.r > 0 and M("aura", "Ward") else 0.0) - (.3 if Run.sanct > 0 else 0.0)
+		v *= 1 - Rules.char_stat("armor") - (.1 if _seal("stone") else 0.0) - (.15 if Run.aura.r > 0 and M("aura", "Ward") else 0.0) - (.3 if Run.sanct > 0 else 0.0) - (HearthData.SETTLED if Hearth.gift("earth") else 0.0)
 		var ms := Rules.char_stat("manaShield")
 		if ms > 0:
 			var from_mana := minf(P.mana, v * ms)
@@ -685,7 +685,8 @@ static func tick_status(t: Body, dt: float, by_player_milestones: bool) -> void:
 	if t.st.sand > 0: t.hp -= t.sand_dps * dt
 	else: t.erode = 0
 	if t.frozen > 0 and by_player_milestones and M("frost", "Frostbite"): t.hp -= maxf(4, t.max * .03) * dt
-	for k in t.st: t.st[k] = maxf(0, t.st[k] - dt)
+	var quick: float = HearthData.FRESH if t.team == "player" and Hearth.gift("water") else 1.0
+	for k in t.st: t.st[k] = maxf(0, t.st[k] - dt * quick)
 	# When burning runs out, stacks fall off one per second instead of all at once.
 	if burning and t.st.fire <= 0 and t.burn_stacks > 1:
 		t.burn_stacks -= 1

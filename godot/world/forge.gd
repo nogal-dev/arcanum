@@ -1230,14 +1230,17 @@ void fragment() {
 		m.shader = Shader.new()
 		m.shader.code = SHADER
 		m.set_shader_parameter("box", size)
-		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72))
+		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72) if Forge.on(get_parent()) else .82)
 		material = m
 
 	## [[a, b, reach, strength]]: strength below 0 is a plain light, without the metal's warmth (yours).
 	func lights() -> Array:
+		if not Forge.on(Run.zone):
+			# a dark place that isn't the Forge: your own light, and those you make
+			return ([[Run.P.position, Run.P.position, 520.0, -1.0]] + Hearth.lights()).slice(0, MAX)
 		var f := Forge.F(Forge.num(Run.zone))
 		var S := ForgeData.T
-		var out := [[Run.P.position, Run.P.position, 330.0, -1.0]]
+		var out: Array = [[Run.P.position, Run.P.position, 330.0, -1.0]] + Hearth.lights()
 		var fu := Forge.at(f.furnace.at)
 		out.append([fu, fu, 9.0 * S, .9 if not Forge.w.pour.is_empty() else .6])
 		if f.has("river"):
@@ -1269,7 +1272,7 @@ void fragment() {
 		return out.slice(0, MAX)
 
 	func _process(_dt: float) -> void:
-		if get_parent() != Run.zone or Run.P == null or Forge.w.get("furnace") == null: return
+		if get_parent() != Run.zone or Run.P == null or (Forge.on(Run.zone) and Forge.w.get("furnace") == null): return
 		var segs := PackedVector4Array()
 		var lit := PackedVector2Array()
 		for l in lights():

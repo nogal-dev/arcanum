@@ -72,9 +72,6 @@ func _draw() -> void:
 	var VW := size.x
 	var P := world.player
 	var z: Dictionary = world.zone.def
-	if z.get("dark", false) and not z.has("forge"):  # (the Forge's darkness is lit by its metal: Forge.Dark)
-		# Dungeons are dark: only the area around you is lit.
-		_vignette(get_viewport().get_canvas_transform() * P.global_position, 160 * GameWorld.ZOOM, 520 * GameWorld.ZOOM)
 	if Run.fade > 0: draw_rect(Rect2(Vector2.ZERO, size), Color(0.02, 0.016, 0.047, minf(1, Run.fade)))
 	if Run.quiet: return
 	if z.get("hazard") == "gust" and Run.gust.warn > 0:
@@ -163,6 +160,21 @@ func _draw() -> void:
 		if bc.distance_to(mp) < 16 and Controls.device == Controls.Device.KEYBOARD:
 			var bl := Conjure.blessing(b.id)
 			tip = "%s · %s" % [tr(bl.name), Conjure.describe(bl, b.el)]
+		bx -= 40
+	# what the last campfire gave you (v0.82), and the wisp's time and the lantern
+	var glow := []
+	for e in HearthData.GIFTS:
+		if Hearth.gift(e): glow.append([e, Save.d.hearth.until - Save.d.played, HearthData.GIFT_SECS, "%s · %s" % [tr(HearthData.GIFTS[e].name), tr(HearthData.GIFTS[e].desc)]])
+	if not Hearth.wisp.is_empty(): glow.append(["fire", Hearth.wisp.left, Hearth.wisp.total, tr("Will-o'-wisp")])
+	if Hearth.lantern: glow.append(["lightning", 0.0, 1.0, tr("Spark lantern")])
+	for g in glow:
+		var gc := Vector2(bx - 16, y0 - 52)
+		var gcol := Color(MagicData.ELEMENTS[g[0]].c)
+		draw_circle(gc, 13, Color("#2a1c12"))
+		draw_arc(gc, 13, -PI / 2, -PI / 2 + TAU * (g[1] / g[2] if g[1] > 0 else 1.0), 32, Color("#ffd9a8"), 2, true)
+		Icons.draw(self, g[0], gc, 15, gcol)
+		if g[1] > 0: Ink.draw(self, Look.BODY_BOLD, 9, "%d:%02d" % [int(g[1] / 60), int(fmod(g[1], 60))], gc + Vector2(0, 22), Color("#cfc9ef"), 3)
+		if gc.distance_to(mp) < 16 and Controls.device == Controls.Device.KEYBOARD: tip = g[3]
 		bx -= 40
 	if tip != "":
 		var w := Look.BODY.get_string_size(tip, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x + 20
@@ -325,10 +337,8 @@ func _draw() -> void:
 		_meter(Rect2(c.x - 100, c.y + 46, 200, 4), 1 - Run.dead_t / 2.2, Color("#8a1f33"), Color("#ff8fa0"))
 
 
-var _dark: GradientTexture2D
 
 
-## Darkness everywhere but a circle of light around p: clear to r0, darkening to r1, dark beyond.
 ## The raised grimoire for conjuring (Conjure): open over your head on two pages, Create and Absorb, the element's
 ## rune big on the page of the verb in use, its neighbours on the wheel peeking at the edges; or the two blessings
 ## on offer after absorbing. And the circle forming at your feet.
@@ -485,27 +495,6 @@ func _knock(base: Vector2, dir: Vector2, s: float, c: Color) -> void:
 	draw_colored_polygon(pts, c)
 	pts.append(pts[0])
 	draw_polyline(pts, Color(Look.OUTLINE, c.a * Look.OUTLINE.a), 2.0 * s, true)
-
-
-func _vignette(p: Vector2, r0: float, r1: float) -> void:
-	var edge := Color(0, 0, 0, .816)
-	if _dark == null:
-		var g := Gradient.new()
-		g.offsets = PackedFloat32Array([0, r0 / r1, 1])
-		g.colors = PackedColorArray([Color(0, 0, 0, 0), Color(0, 0, 0, 0), edge])
-		_dark = GradientTexture2D.new()
-		_dark.gradient = g
-		_dark.fill = GradientTexture2D.FILL_RADIAL
-		_dark.fill_from = Vector2(.5, .5)
-		_dark.fill_to = Vector2(1, .5)
-		_dark.width = 256
-		_dark.height = 256
-	var box := Rect2(p - Vector2.ONE * r1, Vector2.ONE * r1 * 2)
-	draw_texture_rect(_dark, box, false)
-	draw_rect(Rect2(0, 0, size.x, box.position.y), edge)
-	draw_rect(Rect2(0, box.end.y, size.x, size.y - box.end.y), edge)
-	draw_rect(Rect2(0, box.position.y, box.position.x, box.size.y), edge)
-	draw_rect(Rect2(box.end.x, box.position.y, size.x - box.end.x, box.size.y), edge)
 
 
 ## The quests icon: a small scroll.

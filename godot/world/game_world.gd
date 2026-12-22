@@ -55,6 +55,7 @@ func _ready() -> void:
 ## Start playing the loaded save: where it was saved, or the zone's arrival point if that map changed since.
 func begin() -> void:
 	Run.boss_down = {}
+	Hearth.fresh()
 	Run.mode = "play"
 	var id: String = Save.d.zone
 	if not Zone.ready_to_enter(id): id = "hub"
@@ -91,6 +92,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
 	Crossing.lay(zone)
+	Hearth.lay(zone)
 	Chests.lay(zone)
 	RuneTrial.lay(zone)
 	player.position = at
@@ -147,6 +149,7 @@ func _physics_process(dt: float) -> void:
 	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
 	Conjure.update(dt)
 	Crossing.update(dt)
+	Hearth.update(dt)
 	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked:
 		# (no spells while the book is raised to conjure: its keys turn the wheel)
 		for i in 4: Spells.release(i)

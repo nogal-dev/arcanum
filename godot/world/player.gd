@@ -139,7 +139,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var speed := (1.4 + Rules.char_stat("run") * 1.4 if running else 1.0) * WALK \
 		* (1 + Rules.char_stat("move") + (.1 if seals.has("gales") else 0.0) + (.3 if holding("channel") and Rules.mile("channel", "Fluid") else 0.0)
 			+ (.2 if holding("aura") and Rules.mile("aura", "Swiftness") else 0.0)) \
-		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (.6 if tide_slows() else 1.0)
+		* (1.2 if speed_buff > 0 else 1.0) * Combat.speed_factor(self, false) * (1 + HearthData.TAILWIND if Hearth.gift("wind") else 1.0) * (.6 if tide_slows() else 1.0)
 	# On ice you keep sliding: your speed only slowly follows where you want to go, and pushes (and dashes) carry far.
 	var ice := zone.on_ice(position)
 	var want := mv * speed
@@ -178,7 +178,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 		dash_cd = 1.2 * (1 - Rules.char_stat("dashCd")) * (1 + Rules.race_fx("dashCd"))
 
 	# regeneration
-	mana = minf(max_mana, mana + (3 + max_mana * .04) * (1 + Rules.char_stat("manaRegen") + Rules.insight_bonus("manaRegen")) * dt)
+	mana = minf(max_mana, mana + mana_back() * dt)
 	Run.converge = maxf(0, Run.converge - dt)
 	hp = minf(max, hp + (max * .2 if zone.def.get("safe", false) else .6 + Rules.char_stat("hpRegen")) * dt)
 	Combat.tick_status(self, dt, false)
@@ -194,6 +194,10 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	Save.d.py = position.y
 	# The away bonus is only spent while adventuring, never in the village.
 	if not zone.def.get("safe", false) and Save.d.rested > 0: Save.d.rested = maxf(0, Save.d.rested - dt)
+
+
+## The mana you recover a second.
+func mana_back() -> float: return (3 + max_mana * .04) * (1 + Rules.char_stat("manaRegen") + Rules.insight_bonus("manaRegen"))
 
 
 ## You came down a cliff: a fall of n levels hurts (HeightData.FALL), dash or not.

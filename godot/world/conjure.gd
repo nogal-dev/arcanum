@@ -106,15 +106,23 @@ static func update(dt: float) -> void:
 		if Troubles.answers(el, verb).is_empty() and br >= 0:
 			# a broken channel in the Ember Forge
 			ConjureFX.release(el, verb, C.at, Forge.at(Forge.F(Forge.num(Run.zone)).breaks[br].at), func(): Forge.conjure(el, br))
+		elif Troubles.answers(el, verb).is_empty() and not Hearth.answers_first(el, verb).is_empty():
+			# a stalk or a fire of yours (v0.82)
+			var ha := Hearth.answers_first(el, verb)
+			ConjureFX.release(el, verb, C.at, ha.p, func(): Hearth.conjure(ha))
 		elif Troubles.answers(el, verb).is_empty() and not Crossing.answers(el, verb).is_empty():
 			# a river, a flow of lava or a chasm (v0.80)
 			var cr := Crossing.answers(el, verb)
 			ConjureFX.release(el, verb, C.at, cr.p, func(): Crossing.conjure(el, verb, cr))
+		elif Troubles.answers(el, verb).is_empty() and Hearth.answers(el, verb).has("do"):
+			# nothing about: a campfire or a light
+			var ha := Hearth.answers(el, verb)
+			ConjureFX.release(el, verb, C.at, ha.p, func(): Hearth.conjure(ha))
 		elif Troubles.answers(el, verb).is_empty():
 			# nothing here answers: the circle cracks and crumbles
 			C.fizzle = .8
 			ConjureFX.fizzle(el, C.at)
-			Run.txt(P.position.x, P.position.y - 70, "Nothing here answers.", "#b9b3dc")
+			Run.txt(P.position.x, P.position.y - 70, Hearth.answers(el, verb).get("no", "Nothing here answers."), "#b9b3dc")
 		else:
 			# the circle flashes and a stream runs to the scene (or from it, absorbing); it takes hold where it arrives
 			var t: Dictionary = Run.trouble
