@@ -13,8 +13,12 @@ func run(runner) -> void:
 	var P: Player = world.player
 	var z: Dictionary = WorldData.ZONES.quarry
 	var packs := 0
-	for sp in z.spawns: packs += int(sp.n)
-	t.check(Run.E.size() == packs + 1, "the quarry has its packs and its guardian: %d creatures (%d + 1)" % [Run.E.size(), packs])
+	# (one of its packs is an outlaw camp, with its own numbers)
+	var camp := Bandits.camp_pack("quarry")
+	for i in z.spawns.size(): packs += int(z.spawns[i].n) if i != camp else BanditData.CAMPS.quarry.kinds.size()
+	# (a trouble's stand-in, like the rockslide's, is not a creature)
+	var living: int = Run.E.filter(func(e): return not e.trouble).size()
+	t.check(living == packs + 1, "the quarry has its packs and its guardian: %d creatures (%d + 1)" % [living, packs])
 	var boss: Enemy = Run.E.filter(func(e): return e.tier == "boss")[0]
 	t.check(boss.def.id == "colossus" and boss.lvl == Rules.zone_levels("quarry")[1] + 1, "the guardian is the %s at level %d" % [boss.def.id, boss.lvl])
 	var elites := Run.E.filter(func(e): return e.tier == "elite").size()

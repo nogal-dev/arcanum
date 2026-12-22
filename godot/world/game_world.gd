@@ -90,6 +90,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
+	Crossing.lay(zone)
 	Chests.lay(zone)
 	RuneTrial.lay(zone)
 	player.position = at
@@ -145,6 +146,7 @@ func _physics_process(dt: float) -> void:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
 	for i in 4: Run.cds[i] = maxf(0, Run.cds[i] - dt * unbroken)
 	Conjure.update(dt)
+	Crossing.update(dt)
 	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked:
 		# (no spells while the book is raised to conjure: its keys turn the wheel)
 		for i in 4: Spells.release(i)

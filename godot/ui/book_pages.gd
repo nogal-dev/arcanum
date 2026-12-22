@@ -1235,13 +1235,20 @@ static func _notes() -> Array:
 	var notes: Array = Save.d.get("notes", [])
 	var troubles: Dictionary = Save.d.get("troubles", {})
 	var kinds := TroubleData.KINDS.values().filter(func(k): return notes.any(func(n): return n.begins_with(k.id + ":")) or TroubleData.TROUBLES.any(func(d): return d.kind == k.id and troubles.has(d.id)))
-	if book.gsel == "" or not kinds.any(func(k): return k.id == book.gsel): book.gsel = kinds[0].id if kinds else ""
+	if book.gsel == "" or not (kinds.any(func(k): return k.id == book.gsel) or CrossData.KINDS.has(book.gsel)): book.gsel = kinds[0].id if kinds else ""
 	var items := []
 	for k in kinds:
 		var tried := MagicData.ELS.filter(func(e): return notes.has(k.id + ":" + e)).size()
 		items.append(li(k.id, T(k.name), T("{n} of {m} elements tried").format({"n": tried, "m": MagicData.ELS.size()}), Color("#ff8a3a")))
+	# places in the world that answer conjuring (v0.80)
+	var places := CrossData.KINDS.keys().filter(func(id): return notes.any(func(n): return n.begins_with(id + ":")))
+	for id in places:
+		var tried := MagicData.ELS.filter(func(e): return notes.has("%s:create:%s" % [id, e])).size()
+		items.append(li(id, T(CrossData.KINDS[id]), T("{n} of {m} elements tried").format({"n": tried, "m": MagicData.ELS.size()}), Color(CrossData.KIND_COLORS[id])))
+	if book.gsel == "" and places: book.gsel = places[0]
 	var left := page([h2(T("Field notes")), hint(T("Magic is not only for fighting. Troubles in the world can be solved with it, and each element does something different. Better fits teach more, and the first time you solve one with a new element teaches more still.")),
 		hint(T("People you have helped: {n}.").format({"n": Save.d.get("thanks", 0)})), list(items) if items else hint(T("Nothing yet. Keep your eyes open: someone will need your magic."))])
+	if CrossData.KINDS.has(book.gsel): return [left, _place_notes(book.gsel)]
 	if not TroubleData.KINDS.has(book.gsel): return [left, page([hint(T("What you learn about the world will be written here."), 16)])]
 	var k: Dictionary = TroubleData.KINDS[book.gsel]
 	var right := page([h2(T(k.name))])
@@ -1265,6 +1272,36 @@ static func _notes() -> Array:
 		rows.append([Troubles.cap(T(d.name)), T("Not seen yet") if st == null else T("Saved with {el}").format({"el": T(MagicData.ELEMENTS[st.el].name) if MagicData.ELEMENTS.has(st.get("el", "")) else T("magic")}) if st.state == "done" else T("Burned to the ground") if st.get("razed") else T("Lost")])
 	right.add_child(stats(rows))
 	return [left, right]
+
+
+## What you know of a kind of place that answers conjuring: each element created there, what absorbing did, and the
+## compound conjurings you have found on it.
+static func _place_notes(id: String) -> Control:
+	var right := page([h2(T(CrossData.KINDS[id]))])
+	var row := func(e: String, title: String, text: String, tried: bool, fit: String, note: String) -> void:
+		var r := Kit.hbox(8)
+		r.add_child(_glyph(e, Magic.color(e), tried, 26))
+		var t := Kit.rich("[b]%s[/b]  %s" % [title, text], 14, Kit.PAGE_INK)
+		t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+		t.modulate.a = 1.0 if tried else .55
+		r.add_child(t)
+		if Save.d.warned.has(note): r.add_child(_cracked_seal())
+		r.add_child(Kit.label(T(TroubleData.FIT_NAME[fit]) if tried else "?", 12, Kit.PAGE_HINT, Look.BODY_BOLD))
+		right.add_child(r)
+	var does: Dictionary = CrossData.DOES[id]
+	for e in MagicData.ELS:
+		var note := "%s:create:%s" % [id, e]
+		var tried: bool = Save.d.notes.has(note)
+		row.call(e, T(MagicData.ELEMENTS[e].name), T(does.create[e].line) if tried else T("Not tried yet."), tried, does.create[e].fit, note)
+	for e in does.absorb:
+		var note := "%s:absorb:%s" % [id, e]
+		if Save.d.notes.has(note): row.call(e, T("Absorbing {el}").format({"el": T(MagicData.ELEMENTS[e].name).to_lower()}), T(does.absorb[e].line), true, does.absorb[e].fit, note)
+	var made: Array = does.create.values().filter(func(x): return x.has("as")).map(func(x): return x["as"])
+	for base in made:
+		for e in CrossData.MIX.get(base, {}):
+			var note := "mix:%s+%s" % [base, e]
+			if Save.d.notes.has(note): row.call(e, T(CrossData.MIX_NAMES["%s+%s" % [base, e]]), T(CrossData.MIX[base][e].line), true, CrossData.MIX[base][e].fit, note)
+	return right
 
 
 ## A small wax seal with a crack across it, in the colour of lost karma.

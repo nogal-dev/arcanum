@@ -104,8 +104,12 @@ static func update(dt: float) -> void:
 		var verb: String = C.verb
 		var br := Forge.answers(el, verb)
 		if Troubles.answers(el, verb).is_empty() and br >= 0:
-			# a broken channel in the Ember Forge: the first conjuring that works on the world itself
+			# a broken channel in the Ember Forge
 			ConjureFX.release(el, verb, C.at, Forge.at(Forge.F(Forge.num(Run.zone)).breaks[br].at), func(): Forge.conjure(el, br))
+		elif Troubles.answers(el, verb).is_empty() and not Crossing.answers(el, verb).is_empty():
+			# a river, a flow of lava or a chasm (v0.80)
+			var cr := Crossing.answers(el, verb)
+			ConjureFX.release(el, verb, C.at, cr.p, func(): Crossing.conjure(el, verb, cr))
 		elif Troubles.answers(el, verb).is_empty():
 			# nothing here answers: the circle cracks and crumbles
 			C.fizzle = .8
