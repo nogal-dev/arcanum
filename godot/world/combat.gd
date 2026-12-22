@@ -59,6 +59,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	var m := 1.0
 	# the Forgemother's armour, by how hot she is (v0.79)
 	if Forge.is_mother(t): m *= ForgeData.TAKES[Forge.temper()]
+	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
 	if t.st.steel > 0: m *= 1 + (.3 if by_player and M("steel", "Sunder") else .1) * t.mag.steel
@@ -296,7 +297,10 @@ static func react(cb: Dictionary, e: Enemy, hit_dmg: float, mods: Dictionary) ->
 
 # ---------- your spells hitting creatures ----------
 ## An armoured boss is open while staggered, stunned or frozen, and for 3 seconds out of every 12 by itself.
-static func armour_open(e: Enemy) -> bool: return e.st.earth > 0 or e.stun > 0 or e.frozen > 0 or fmod(Run.time, 12) < 3
+static func armour_open(e: Enemy) -> bool:
+	# (the Stoneheart, in its own hall, never opens by itself, v0.90)
+	if DeepHeart.is_it(e): return DeepHeart.open(e)
+	return e.st.earth > 0 or e.stun > 0 or e.frozen > 0 or fmod(Run.time, 12) < 3
 
 
 ## One of your spells, of element el, hitting creature e for base damage before modifiers.
@@ -312,6 +316,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if Deep.is_stand_in(e):
 		Deep.hit(e, el, String(opts.get("form", "")))
+		return
+	if DeepHeart.is_stand_in(e):
+		DeepHeart.hit(e, el, String(opts.get("form", "")))
 		return
 	if Spire.is_stand_in(e):
 		Spire.hit(e, el, String(opts.get("form", "")))
@@ -372,7 +379,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 			if form in HELD: e.wind_t = Run.time
 	if e.def.get("armored", false) and not armour_open(e):
 		d *= .25
-		if Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, "Armoured: stagger it", "#c99a66")
+		if Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, HeartData.SHUT if DeepHeart.is_it(e) else "Armoured: stagger it", "#c99a66")
 	if crit: d *= pow(MagicData.CRIT_MULT, ct)
 	var was_staggered: bool = e.st.earth > 0
 	var was_burning: bool = e.st.fire > 0

@@ -67,6 +67,7 @@ func setup(zone_id: String) -> void:
 	add_child(pic)
 	# Stoneheart Deep's workings (v0.87), from DeepData
 	if def.has("deep"): Deep.build(self)
+	if def.has("heart"): DeepHeart.build(self)
 	_add_solids()
 
 

@@ -446,7 +446,7 @@ func _slab() -> void:
 	t.check(Run.talk_to == "deep:down", "four corners up, and there is room under it (%s)" % Run.talk_to)
 	await t.tap("interact")
 	await t.step(3)
-	t.check(Run.zone.id == "deep2", "down you go")
+	t.check(Run.zone.id == "deepboss" and not Run.zone.bad_step(Run.P.position, 10), "down you go, to its hall")
 	# the beat quickens
 	await _go(_sq(60, 62))
 	var n: int = Deep.w.beats
@@ -463,7 +463,7 @@ func _waystone() -> void:
 	_walk(Vector2.UP)
 	t.check(await _until(func(): return not Save.d.deep.way.is_empty(), 300), "the waystone wakes as you pass")
 	_walk(Vector2.ZERO)
-	main.world.enter_zone("deep2", Vector2(700, 860))
+	main.world.enter_zone("deepboss", Vector2(1104, 2064))
 	await t.step(2)
 	Run.P.hp = 0
 	await t.step(2)

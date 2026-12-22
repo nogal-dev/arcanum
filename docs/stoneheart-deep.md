@@ -49,7 +49,7 @@ La losa se abre y bajas. Cuelga sobre la sala, sujeta por las cuatro cadenas que
 
 1. La sala central, la balanza y los puntales, con dibujos provisionales. **Hecho en la v0.87.** Hasta que estén las otras dos galerías, sus entradas están derrumbadas, y con las dos esquinas del norte levantadas se baja a las plantas antiguas. La balanza tiene un freno: solo se mueve con alguien subido en tu plataforma, para que cargarla antes no te deje abajo.
 2. La vía, los gólems y el secreto. **Hecho en la v0.89.** Se baja con las cuatro esquinas levantadas. Al caer la vagoneta queda una pasarela de hierro sobre la sima, para volver andando. A un gólem también vale sujetarlo quieto encima (aturdido, congelado o enraizado).
-3. El Stoneheart.
+3. El Stoneheart. **Hecho en la v0.90.** La coraza ya no se abre sola cada cierto tiempo, como en el navegador. La losa también corta la llamada de las piedras si le cae encima.
 4. Pedir las piezas al Cartógrafo.
 
 La sala secreta de después del jefe, más adelante, como en las otras.

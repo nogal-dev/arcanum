@@ -90,6 +90,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Spire.lay_mills(self, zone)
 	Forge.lay(self, zone)
 	Deep.lay(self, zone)
+	DeepHeart.lay(self, zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
@@ -229,6 +230,7 @@ func _physics_process(dt: float) -> void:
 	Spire.update(self, dt)
 	Forge.update(self, dt)
 	Deep.update(self, dt)
+	DeepHeart.update(self, dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.

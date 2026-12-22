@@ -185,6 +185,8 @@ static func _once(what: String, line: String, c := Color("#e8d9c0")) -> void:
 ## The heart beats faster with each corner lifted. The light leaves it at every beat; now and then a rock comes loose.
 static func _heart(P: Player, dt: float) -> void:
 	w.age += dt
+	# (its master is down: nothing beats under the slab, until you next load the game)
+	if Run.boss_down.get("stoneheart", false): return
 	w.beat -= dt
 	if w.beat > 0: return
 	w.beat = DeepData.BEAT[mini(_d().done.size(), DeepData.BEAT.size() - 1)]

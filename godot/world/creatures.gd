@@ -202,7 +202,7 @@ static func update(dt: float, zone: Zone) -> void:
 			var atks: Array = e.def.attacks
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
 			var reach: float = a.range * (1 + Heights.reach(zone, e.position, P.position))
-			var want: float = minf(reach * .6, 220)
+			var want: float = a.get("keep", minf(reach * .6, 220))
 			if d > want:
 				mv = dv / d
 				# on another level, or with a cliff between: the way round, by the ramps (v0.68)

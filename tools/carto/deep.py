@@ -102,7 +102,7 @@ def shore():
     Image.fromarray(np.dstack([im, (along * 255).round().astype('u1'), im * 0])).save('godot/assets/shores/deep1.png', optimize=True)
 
 
-def picture():
+def picture(name='floor'):
     f = field(PX)
     y, x = np.mgrid[0:H * PX, 0:W * PX] / PX
     g = grain(1.2, 1) * .5 + grain(4, 2) * .3 + grain(14, 3) * .25
@@ -136,7 +136,7 @@ def picture():
     lip_ = (f > 0) & (d <= 0) & (d > -.16)
     img[lip_] = [150, 131, 107]
     im = Image.fromarray(np.clip(img, 0, 255).astype('u1')).filter(ImageFilter.UnsharpMask(1.2, 60))
-    im.save('godot/assets/deep/floor.webp', quality=88)
+    im.save(f'godot/assets/deep/{name}.webp', quality=88)
 
 
 rects = solids()
@@ -147,3 +147,14 @@ json.dump({'img': 'res://assets/deep/floor.webp', 'w': W * T, 'h': H * T, 'rects
 picture()
 shore()
 print(len(rects), 'boxes of rock')
+
+# the Stoneheart's hall, under the slab (data/heart_data.gd)
+W, H = 46, 48
+LINES = [([(23, 38), (23, 49)], 2.8)]
+CIRCLES = [(23, 23, 17.4), (9, 14, 4), (38, 31, 4), (34, 8, 3.4)]
+BOXES, STEADY, LEDGE, GAP = [], [], (0, 0, 0, 0), [(-90, 0), (-90, 9)]
+NOISE = [rng.uniform(-1, 1, (H // 3, W // 3)), rng.uniform(-1, 1, (H, W))]
+rects = solids()
+json.dump({'img': 'res://assets/deep/heart.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': []}, open('godot/zones/deepboss.json', 'w'), separators=(',', ':'))
+picture('heart')
+print(len(rects), 'boxes of rock in the hall')

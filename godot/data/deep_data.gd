@@ -2,7 +2,7 @@ class_name DeepData
 ## Stoneheart Deep (v0.87; docs/stoneheart-deep.md): a mine whose workings are all about weight. Miners dug to something
 ## that beats, covered it with a great slab, and hung what holds it shut from four counterweights, one in each gallery.
 ## Positions are in squares; the ground itself is carved by tools/carto/deep.py, whose shapes match these.
-## Built: the hall, its four galleries and the sand counterweight. To come: the master.
+## The hall, its four galleries and the sand counterweight; its master is in HeartData.
 
 const T := 48.0
 const NEAR := 100.0           # how near a lever or a winch answers
@@ -20,7 +20,7 @@ const CORNERS := {
 }
 ## What opens the way down: all four.
 const OPENS := ["balance", "props", "track", "golems"]
-const DOWN := {"at": [60, 41.8], "zone": "deep2", "x": 700, "y": 860}
+const DOWN := {"at": [60, 41.8], "zone": "deepboss", "x": 1104, "y": 2064}   # (deep2 and deep3, the browser's floors, are no longer on the way)
 const WAYSTONE := [57.6, 61.5]
 const WAKE := [60, 62]        # where you wake
 ## The ways from a finished gallery straight to the hall.

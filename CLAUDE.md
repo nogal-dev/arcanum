@@ -54,7 +54,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.89)
+## The game today (Godot, v0.90)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -79,7 +79,7 @@ Core principles (from the owner):
 
 **World**
 - Hollowmere; the four roads (Cinder Road, Saltmarsh, Stormcrag, Greystone Quarry); Rimewater (frost, second ring); the Sunward Rise (north of Stormcrag) with the Sunward Tower, four floors; Gallows Crag (hidden, south of Saltmarsh) with the catacombs, three floors.
-- Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; **Stoneheart Deep** is ours but for its master (v0.87 to v0.89, `docs/stoneheart-deep.md`), in stand-in art: one big floor about weight, with the hall (heart, slab, chains, waystone, shortcuts), the balance (cart, ore, platforms), the props (ceiling, plate), the track (a cart you ride over a chasm, switches you shoot), the golems (a rolling boulder, a plate only a golem brings down) and the sand secret (a hanging tank, the Inversion chest). All four galleries open the slab. Still to come there: its master. Under its slab, and in the **Drowned Archive**, the browser's simple floors, sealed until cleared. Seals raise the world level.
+- Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; **Stoneheart Deep** is our own as well (v0.87 to v0.90, `docs/stoneheart-deep.md`), in stand-in art: one big floor about weight, with the hall (heart, slab, chains, waystone, shortcuts), the balance (cart, ore, platforms), the props (ceiling, plate), the track (a cart you ride over a chasm, switches you shoot), the golems (a rolling boulder, a plate only a golem brings down) and the sand secret (a hanging tank, the Inversion chest). All four galleries open the slab, and under it is the Stoneheart (`world/deep_heart.gd`): armour that only a stun, the roof its stomps crack or the slab itself opens, and stones it calls near the end. Its art is still to be asked of the Cartographer. Only the **Drowned Archive** still has the browser's simple floors, sealed until cleared. Seals raise the world level.
 - Six troubles: Pell's farmhouse on fire, Corbin's cart in the mud, Wenna's dry field, Ilse's frozen well, Dunstan's rockslide, Odo's caravan in the fog. Calls for help with an arrow, deeds with pictures, aftermaths, people who remember.
 - Darkness only in dungeons; no day and night. No map or minimap.
 
@@ -244,4 +244,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.89: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.90: one row per version in `docs/design.md`, newest on top.
