@@ -1,7 +1,7 @@
 extends RefCounted
 ## The campfire and light (v0.82), from the late test save. Run one part alone: node tools/godot/test.mjs hearth <part>
 
-const PARTS := ["camp", "gifts", "light", "torches", "dungeon", "book", "wheel", "wheelplaces"]
+const PARTS := ["camp", "gifts", "light", "torches", "dungeon", "book", "wheel", "wheelplaces", "spot"]
 const OPEN := Vector2(3840, 2010)  # open ground in the quarry
 const DARK := Vector2(1500, 1700)  # the Ember Forge's first floor
 var t
@@ -317,6 +317,8 @@ func _wheelplaces() -> void:
 	Conjure.choose("here")
 	Conjure.choose("plant")
 	Conjure.choose("stalk")
+	t.check(Conjure.step() == "spot" and Run.conj.cast < 0, "what stays put asks for its spot")
+	Conjure.put(Hearth._place("stalk", 14).get("p", Run.P.position + Vector2(-60, 0)))
 	await t.step(150)
 	t.check(Hearth.stalks.size() == 1 and Crossing.live.list.is_empty(), "right here: a stalk on the bank, and no bridge")
 	# walking away from the river takes it off the ring
@@ -338,4 +340,63 @@ func _wheelplaces() -> void:
 	t.check(Forge.found(0) and Hearth.wisp.is_empty(), "but takes the first conjuring made at it")
 	Conjure.press()
 	t.check(Run.conj.places.has("break"), "and from then on it is")
+	Conjure.close()
+
+
+## Choosing the spot (v0.87.1): it follows the pointer within reach, never through walls nor onto things.
+func _spot() -> void:
+	await _go("deep1", Vector2(95, 24) * 48)
+	var P := Run.P
+	Controls.device = Controls.Device.PAD
+	Conjure.open()
+	Conjure.choose("earth")
+	Conjure.choose("rock")
+	t.check(Conjure.step() == "spot" and Run.conj.cast < 0, "a rock asks where")
+	Input.action_press("aim_up", 1.0)
+	await t.step(5)
+	t.check(absf(P.position.distance_to(Run.conj.spot) - HearthData.PLACE_REACH) < 2 and Run.conj.spot.y < P.position.y, "the stick full up: as far as you reach")
+	t.check(Run.conj.spot_no == "", "there is room")
+	await t.shot("v088-spot.png")
+	Input.action_press("aim_up", .6)
+	await t.step(5)
+	var d: float = P.position.distance_to(Run.conj.spot)
+	t.check(d > 90 and d < HearthData.PLACE_REACH - 30, "half way, nearer (%d)" % d)
+	Input.action_release("aim_up")
+	await t.step(5)
+	t.check(absf(P.position.distance_to(Run.conj.spot) - d) < 2, "let go, it stays there")
+	Conjure.press()
+	t.check(Run.conj.cast >= 0, "the key puts it there")
+	var want: Vector2 = Run.conj.spot
+	await t.step(150)
+	t.check(not Hearth.rock.is_empty() and Hearth.rock.p.distance_to(want) < 1, "and there it is, on the plate from outside it")
+	t.check(want.distance_to(Vector2(95, 19) * 48) < DeepData.PLATE_R * 48, "(it is on the plate)")
+	# by a wall: no room in the rock, nothing beyond it
+	Run.P.position = Vector2(60, 70) * 48
+	Conjure.open()
+	Conjure.choose("earth")
+	Conjure.choose("rock")
+	Input.action_press("aim_left", 1.0)
+	await t.step(5)
+	t.check(Run.conj.spot_no != "", "not inside the wall (%s)" % Run.conj.spot_no)
+	await t.shot("v088-spot-no.png")
+	var mana: float = P.mana
+	Conjure.press()
+	await t.step(2)
+	t.check(Run.conj.cast < 0 and Conjure.step() == "spot" and P.mana >= mana, "pressing there does nothing, and costs nothing")
+	Input.action_release("aim_left")
+	t.check(Hearth.no_spot("rock", Vector2(60, 66) * 48) == "", "there is room up the corridor")
+	Run.P.position = Vector2(46.8, 48) * 48
+	await t.step(2)
+	t.check(Hearth.no_spot("rock", Vector2(47.6, 40.6) * 48) in [HearthData.HIDDEN, HearthData.NO_ROOM], "nor past a wall")
+	Conjure.back()
+	t.check(Conjure.step() == "what", "back: what to conjure")
+	Conjure.close()
+	Controls.device = Controls.Device.KEYBOARD
+	# with the mouse, wherever it is, never on top of you nor out of reach
+	Conjure.open()
+	Conjure.choose("earth")
+	Conjure.choose("rock")
+	await t.step(3)
+	d = P.position.distance_to(Run.conj.spot)
+	t.check(d > HearthData.ROCK_R + P.r and d <= HearthData.PLACE_REACH + 1, "with the mouse, within the same reach (%d)" % d)
 	Conjure.close()

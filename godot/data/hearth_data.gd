@@ -65,9 +65,13 @@ const NAMES := {
 }
 ## The ones made from nothing, anywhere: your last choice among them is remembered.
 const FREE := ["campfire", "wisp", "stirred", "lantern", "lantern_off", "stalk", "shrooms", "rock"]
+## Those you put somewhere: you choose the spot, up to PLACE_REACH from you. How much room each takes.
+const PLACED := {"campfire": 30.0, "stalk": 14.0, "shrooms": 14.0, "rock": ROCK_R}
+const PLACE_REACH := 240.0
 const HUNTED := "Not while something hunts you."
 const HOMES := "Not here, among people's homes."
 const NO_ROOM := "No room for it here."
+const HIDDEN := "You can't reach there from here."
 
 ## The field notes: what you have found, in order. absorb: found by the other verb.
 const NAME := "Campfire and light"

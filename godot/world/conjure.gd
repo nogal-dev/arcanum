@@ -24,13 +24,13 @@ static func is_open() -> bool: return Run.conj.open
 
 ## Conjuring goes by steps, each a ring round you: where (what is near, or right here), with which element, and what to
 ## do with it. Where and with what are skipped when there is a single answer; what never is, so you always see what you
-## are about to conjure (the owner's rule), and choosing it conjures.
+## are about to conjure (the owner's rule). Choosing it conjures; but what stays where you put it (HearthData.PLACED) asks
+## for its spot first (v0.87.1): the ring goes, and its shape follows the pointer, as far as HearthData.PLACE_REACH.
 static func open() -> void:
 	var C: Dictionary = Run.conj
 	if wheel().is_empty() or not Run.cfx.get("stream", {}).is_empty(): return
 	C.open = true
 	C.cast = -1.0
-	C.aim = Run.P.aim - Run.P.position
 	for i in 4: Spells.release(i)
 	C.place = ""
 	C.el = ""
@@ -46,6 +46,7 @@ static func close() -> void:
 		# the button that closed it casts nothing until it is let go
 		for i in 4: Run.eat_slots[i] = Input.is_action_pressed("cast_%d" % (i + 1))
 	C.open = false
+	C.act = ""
 	C.cast = -1.0
 
 
@@ -53,8 +54,9 @@ static func close() -> void:
 static func offering() -> bool: return not Save.d.get("bless_offer", {}).is_empty()
 
 
-## The step you are on: "where", "element" or "what".
+## The step you are on: "where", "element", "what" or, for what is put somewhere, "spot".
 static func step() -> String:
+	if Run.conj.act in HearthData.PLACED and Run.conj.cast < 0: return "spot"
 	return "where" if Run.conj.place == "" else ("element" if Run.conj.el == "" else "what")
 
 
@@ -96,9 +98,41 @@ static func choose(id: String) -> void:
 		"element": C.el = id
 		"what":
 			C.act = id
-			_begin()
+			if id not in HearthData.PLACED:
+				_begin()
+				return
+			C.stick = Vector2.ZERO
+			_stay()
+			_aim()
 			return
 	_enter()
+
+
+## Where the thing would go: the pointer, brought within reach, and never onto yourself.
+static func _aim() -> void:
+	var C: Dictionary = Run.conj
+	var P := Run.P
+	var d := P.aim - P.position
+	if Controls.device == Controls.Device.PAD:
+		# the stick's tilt is how far; let go, it stays where it was
+		var s := Input.get_vector("aim_left", "aim_right", "aim_up", "aim_down")
+		if s.length() > Controls.DEADZONE: C.stick = s.limit_length() * HearthData.PLACE_REACH
+		elif C.stick == Vector2.ZERO: C.stick = Controls.last_dir * HearthData.AHEAD * 1.6
+		d = C.stick
+	var least: float = HearthData.PLACED[C.act] + P.r + 4
+	if d.length() < least: d = (d.normalized() if d.length() > 1 else Vector2.DOWN) * least
+	C.spot = P.position + d.limit_length(HearthData.PLACE_REACH)
+	C.spot_no = Hearth.no_spot(C.act, C.spot)
+
+
+## Put it there. at: a spot of its own (tests); otherwise, where its shape is.
+static func put(at = null) -> void:
+	var C: Dictionary = Run.conj
+	if at != null:
+		C.spot = at
+		C.spot_no = Hearth.no_spot(C.act, at)
+	if C.spot_no != "": Run.txt(C.spot.x, C.spot.y - 44, T(C.spot_no), "#ff9a8a")
+	else: _begin()
 
 
 ## Back one step (the right button, B): the circle breaks, the element goes back to its ring, the places come back; from
@@ -107,6 +141,9 @@ static func back() -> void:
 	var C: Dictionary = Run.conj
 	if not C.open: return
 	if offering() or C.cast >= 0: close()
+	elif step() == "spot":
+		C.act = ""
+		_stay()
 	elif C.el != "" and wheel().size() > 1:
 		C.el = ""
 		_stay()
@@ -119,7 +156,7 @@ static func back() -> void:
 
 static func can_go_back() -> bool:
 	var C: Dictionary = Run.conj
-	return (C.el != "" and wheel().size() > 1) or (C.place != "" and C.places.size() > 1)
+	return step() == "spot" or (C.el != "" and wheel().size() > 1) or (C.place != "" and C.places.size() > 1)
 
 
 static func _stay() -> void:
@@ -133,13 +170,15 @@ static func press() -> void:
 	var C: Dictionary = Run.conj
 	if not C.open: open()
 	elif C.cast >= 0: return
+	elif step() == "spot": put()
 	elif C.pick_id != "": choose(C.pick_id)
 	else: close()
 
 
 ## The click: takes what you point at.
 static func click() -> void:
-	if Run.conj.pick_id != "": choose(Run.conj.pick_id)
+	if step() == "spot": put()
+	elif Run.conj.pick_id != "": choose(Run.conj.pick_id)
 
 
 ## Tab: point at the next one, for whoever would rather not use the mouse.
@@ -281,6 +320,7 @@ static func update(dt: float) -> void:
 		C.look_t -= dt
 		if C.look_t <= 0:
 			refresh()
+		if step() == "spot": _aim()
 	if not C.open or C.cast < 0: return
 	var P := Run.P
 	if P.position.distance_to(C.at) > TroubleData.CONJURE.move or P.hp < C.hp - .01:

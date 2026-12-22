@@ -75,7 +75,7 @@ var last_cast := -1e9
 var trouble := {}
 ## Conjuring (Conjure): where you conjure, with which element and what (each "" until chosen), the ring you choose them
 ## from (items) and the one pointed at (pick_id), and the circle forming at your feet (cast, at, hp).
-var conj := {"open": false, "place": "", "el": "", "act": "", "items": [], "places": [], "all": {}, "pick_id": "", "steps": 0, "tabbed": false,
+var conj := {"open": false, "place": "", "el": "", "act": "", "spot": Vector2.ZERO, "spot_no": "", "stick": Vector2.ZERO, "items": [], "places": [], "all": {}, "pick_id": "", "steps": 0, "tabbed": false,
 	"look_t": 0.0, "cast": -1.0, "at": Vector2.ZERO, "hp": 0.0, "fizzle": 0.0}
 ## Spell slots whose button was already down when the conjuring closed: they wait until it is let go.
 var eat_slots := [false, false, false, false]

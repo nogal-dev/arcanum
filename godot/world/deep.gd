@@ -213,7 +213,11 @@ static func _cart(P: Player, dt: float) -> void:
 		var to := c - P.position
 		if P.move != Vector2.ZERO and to.length() < DeepData.CART_R * DeepData.T + P.r + 7 and P.move.normalized().dot(to.normalized()) > .5:
 			w.push = _way(d.cart, P.move)
-		if w.push != 0: w.v = w.push * float(DeepData.PUSH.full if d.ore else DeepData.PUSH.empty)
+		if w.push != 0:
+			w.v = w.push * float(DeepData.PUSH.full if d.ore else DeepData.PUSH.empty)
+			# you lean in behind its middle, so you don't slide off its side
+			var way := (cart_at(clampf(d.cart + .05, 0, _rail())) - cart_at(clampf(d.cart - .05, 0, _rail()))).normalized()
+			if absf(way.dot(P.move.normalized())) > .7: P.position += (to - way * to.dot(way)) * minf(1, 7 * dt)
 	else: w.v = 0.0
 	if w.v == 0: return
 	var was: float = d.cart

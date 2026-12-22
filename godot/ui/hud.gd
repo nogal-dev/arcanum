@@ -373,6 +373,9 @@ func _conjure_book_draw() -> void:
 	_book_layer.pivot_offset = c
 	if C.cast < 0 and _book_k > .5: _point(ci.get_local_mouse_position(), c)
 	if offering_now(): _blessings(ci, c)
+	elif Conjure.step() == "spot":
+		_ring_hint(ci, c + Vector2(0, 84), "cast_1" if Controls.device == Controls.Device.KEYBOARD else "conjure", tr("Put it there"))
+		_ring_hint(ci, c + Vector2(0, 106), "conjure_back", tr("Back"))
 	else: _ring(ci, c)
 
 

@@ -102,7 +102,8 @@ func _cart() -> void:
 	_walk(Vector2.LEFT)
 	t.check(await _until(func(): return Save.d.deep.cart > 20.2, 900), "full, it goes back to the bend (%.1f)" % Save.d.deep.cart)
 	_walk(Vector2.ZERO)
-	Run.P.position = Deep.w.cart.position + Vector2(0, 56)
+	# (a little to one side: you lean in behind it)
+	Run.P.position = Deep.w.cart.position + Vector2(20, 54)
 	await t.step(2)
 	_walk(Vector2.UP)
 	t.check(await _until(Deep.on_load, 900), "and up onto the platform (%.1f)" % Save.d.deep.cart)
@@ -159,15 +160,6 @@ func _rock() -> void:
 	await _go(_sq(15.5, 22.6))
 	main.world.test_input = {"aim": _sq(15.5, 15), "slots": [false, false, false, false]}
 	await t.step(3)
-	Run.P.aim = _sq(15.5, 15)
-	Conjure.open()
-	if Conjure.step() == "where": Conjure.choose("here")
-	if Conjure.step() == "element": Conjure.choose("earth")
-	Run.conj.pick_id = "rock"
-	Run.conj.steps += 1
-	await t.step(12)
-	await t.shot("v087-ghost.png")
-	Conjure.close()
 	Run.P.aim = _sq(15.5, 15)
 	t.conjure("earth", "create", "rock")
 	await t.step(int((TroubleData.CONJURE.cast + ConjureFX.STREAM.absorb) * 60) + 30)

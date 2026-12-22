@@ -134,6 +134,7 @@ func conjure(el: String, verb := "create", id := "") -> void:
 	if Conjure.step() == "where": Conjure.choose(can[0].place if can.size() else Run.conj.places[0])
 	if Conjure.step() == "element": Conjure.choose(el)
 	Conjure.choose(can[0].id if can.size() else "try")
+	if Conjure.step() == "spot": Conjure.put(can[0].p)
 
 
 ## Pretend the last input came from this device.

@@ -122,15 +122,31 @@ static func why_not(el: String, verb: String) -> String:
 	return _place(what[0], what[1]).get("no", "")
 
 
-## A clear spot in front of you, or round you. In front is where you were looking when the ring came up: choosing in it
-## moves the pointer.
+## The spot you have chosen for it; until you choose one, a clear one in front of you, or round you.
 static func _place(what: String, r: float) -> Dictionary:
 	var P := Run.P
-	var a := ((Run.conj.get("aim", P.aim - P.position) if Conjure.is_open() else P.aim - P.position) as Vector2).angle()
+	var C: Dictionary = Run.conj
+	if Conjure.is_open() and C.act == what: return {"do": what, "p": C.spot} if no_spot(what, C.spot) == "" else {"no": HearthData.NO_ROOM}
+	var a := (P.aim - P.position).angle()
 	for i in 12:
 		var p := P.position + Vector2.from_angle(a + ceili(i / 2.0) * (1 if i % 2 else -1) * TAU / 12) * HearthData.AHEAD
-		if Rect2(Vector2.ONE * 30, Run.zone.size - Vector2.ONE * 60).has_point(p) and not Run.zone.bad_step(p, r): return {"do": what, "p": p}
+		if no_spot(what, p) == "": return {"do": what, "p": p}
 	return {"no": HearthData.NO_ROOM}
+
+
+## Why it can't go at p ("" if it can): there is no room, or a wall between.
+static func no_spot(what: String, p: Vector2) -> String:
+	var zone := Run.zone
+	if not Rect2(Vector2.ONE * 30, zone.size - Vector2.ONE * 60).has_point(p): return HearthData.NO_ROOM
+	# (your rock makes way for the next one)
+	var old: bool = what == "rock" and not rock.is_empty()
+	if old: rock.body.collision_layer = 0
+	var full: bool = zone.bad_step(p, HearthData.PLACED[what])
+	if old: rock.body.collision_layer = Zone.L_WALK
+	if full: return HearthData.NO_ROOM
+	if what == "campfire" and Settle.in_house(zone.id, p): return HearthData.HOMES
+	var q := PhysicsRayQueryParameters2D.create(Run.P.position, p, Zone.L_MAGIC)
+	return "" if zone.get_world_2d().direct_space_state.intersect_ray(q).is_empty() else HearthData.HIDDEN
 
 
 static func conjure(a: Dictionary) -> void:
@@ -322,19 +338,44 @@ func _draw() -> void:
 		draw_circle(s.p, 9 * g, c)
 		draw_circle(s.p, 5 * g, c.lightened(.25))
 	if not rock.is_empty(): _draw_rock()
-	_draw_ghost()
 	if not camp.is_empty(): _draw_camp(lit)
 
 
-## Where what you point at in the ring would go.
+## The shape of what you are about to put down, where it would go, and how far you reach: red where it can't be.
 func _draw_ghost() -> void:
 	var C: Dictionary = Run.conj
-	if not Conjure.is_open(): return
-	for o in C.get("all", {}).get(C.el, []):
-		if o.id != C.pick_id or o.id not in ["rock", "campfire", "stalk", "shrooms"]: continue
-		var r: float = {"rock": HearthData.ROCK_R + 5, "campfire": 34.0}.get(o.id, 20.0)
-		draw_circle(o.p, r, Color(MagicData.ELEMENTS[C.el].c, .16))
-		for q in 8: draw_arc(o.p, r, q * TAU / 8 + Run.time * .6, q * TAU / 8 + Run.time * .6 + .5, 8, Color(MagicData.ELEMENTS[C.el].c, .85), 2.5, true)
+	if not Conjure.is_open() or C.act not in HearthData.PLACED: return
+	var aiming := Conjure.step() == "spot"
+	var c := Color("#ff5a4a") if aiming and C.spot_no != "" else Color(MagicData.ELEMENTS[C.el].c).lightened(.2)
+	var p: Vector2 = C.spot
+	if aiming:
+		var R := HearthData.PLACE_REACH
+		_over.draw_circle(Run.P.position, R, Color(MagicData.ELEMENTS[C.el].c, .05))
+		for q in 48: _over.draw_arc(Run.P.position, R, q * TAU / 48, (q + .5) * TAU / 48, 4, Color(MagicData.ELEMENTS[C.el].c, .5), 2, true)
+	for s in _shape(C.act):
+		for i in s.size(): s[i] += p
+		_over.draw_colored_polygon(s, Color(c, .34))
+		s.append(s[0])
+		_over.draw_polyline(s, Color(c, .95), 2.5, true)
+
+
+## Its outline, round (0, 0), in one piece or several.
+static func _shape(what: String) -> Array:
+	var blob := func(at: Vector2, r: float, n: int, out: Callable) -> PackedVector2Array:
+		var pts := PackedVector2Array()
+		for q in n: pts.append(at + Vector2.from_angle(q * TAU / n) * r * out.call(q))
+		return pts
+	match what:
+		"rock": return [_rock_ring(HearthData.ROCK_R * 1.16)]
+		"campfire": return [blob.call(Vector2.ZERO, 27.0, 54, func(q: int) -> float: return 1 + .11 * absf(sin(q * TAU / 12)))]
+		"stalk": return [blob.call(Vector2.ZERO, 13.0, 30, func(q: int) -> float: return 1 + .5 * maxf(0, cos(q * TAU / 6)))]
+	return range(5).map(func(q: int) -> PackedVector2Array: return blob.call(Vector2.from_angle(q * 2.4) * (13 + 4.5 * q), 8.0, 14, func(_i: int) -> float: return 1.0))
+
+
+static func _rock_ring(R: float) -> PackedVector2Array:
+	var pts := PackedVector2Array()
+	for q in 11: pts.append(Vector2.from_angle(q * TAU / 11) * R * (.88 + .2 * Effects.hh(q * 3.3 + 1)))
+	return pts
 
 
 ## It bursts up out of the ground, and settles.
@@ -347,8 +388,8 @@ func _draw_rock() -> void:
 		var a := q * TAU / 9 + p.x
 		draw_circle(p + Vector2.from_angle(a) * R * (1.02 + .16 * Effects.hh(q + p.y)), 5 * k, Color("#5a4c3e"))
 	for ring in [[1.0, "#4b4036", Vector2(5, 8)], [1.0, "#62564a", Vector2.ZERO], [.76, "#85786a", Vector2(-3, -4)], [.4, "#a09282", Vector2(-7, -9)]]:
-		var pts := PackedVector2Array()
-		for q in 11: pts.append(p + ring[2] * k + Vector2.from_angle(q * TAU / 11) * R * ring[0] * (.88 + .2 * Effects.hh(q * 3.3 + 1)))
+		var pts := _rock_ring(R * ring[0])
+		for q in pts.size(): pts[q] += p + ring[2] * k
 		draw_colored_polygon(pts, Color(ring[1]))
 	draw_polyline(PackedVector2Array([p + Vector2(-16, 8) * k, p + Vector2(-3, 2) * k, p + Vector2(4, 13) * k, p + Vector2(17, 9) * k]), Color("#4b4036"), 2.5, true)
 
@@ -390,6 +431,7 @@ func _draw_camp(lit: float) -> void:
 ## Over people: sparks, the wisp and the lantern.
 func _draw_over() -> void:
 	if get_parent() != Run.zone or Run.P == null or Run.quiet: return
+	_draw_ghost()
 	if not camp.is_empty():
 		for q in 6:
 			var u := fmod(Run.time * .55 + q * .167, 1.0)
