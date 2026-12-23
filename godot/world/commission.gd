@@ -12,17 +12,20 @@ static func now(id: String) -> String:
 		ProofData.QUEST: return Proving.now()
 		WireData.QUEST: return Wireworks.now()
 		KilnData.QUEST: return Kilns.now()
+		HushData.QUEST: return Hush.now()
 	return Foundry.now()
 
 
 ## Where someone stands while there is work, and which way they look at it; null when they are at their usual place.
 static func home(id: String) -> Variant:
-	var at = Glassworks.home(id)
+	var at = Hush.home(id)      # (the whole quarter's quest comes before anyone's work)
+	if at == null: at = Glassworks.home(id)
 	if at == null: at = Proving.home(id)
 	if at == null: at = Wireworks.home(id)
 	return at if at != null else Kilns.home(id)
 static func facing(id: String) -> Variant:
-	var a = Glassworks.facing(id)
+	var a = Hush.facing(id)
+	if a == null: a = Glassworks.facing(id)
 	if a == null: a = Proving.facing(id)
 	if a == null: a = Wireworks.facing(id)
 	return a if a != null else Kilns.facing(id)

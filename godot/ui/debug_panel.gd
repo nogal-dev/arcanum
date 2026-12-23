@@ -67,6 +67,7 @@ func _ready() -> void:
 	row.add_child(_label(tr("Milestones")))
 	_picks = _options(["none", "first", "second"], func(id): return {"none": tr("none chosen"), "first": tr("every first option"), "second": tr("every second option")}[id])
 	row.add_child(_picks)
+	row.add_child(_button(tr("Save as test start"), _save_test_start))
 
 	var row2 := HBoxContainer.new()
 	row2.add_theme_constant_override("separation", 12)
@@ -95,7 +96,6 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Elite"), func(): _spawn("elite")))
 	buttons.add_child(_button(tr("Boss"), func(): _spawn("boss")))
 	buttons.add_child(_button(tr("Clear"), _clear))
-	buttons.add_child(_button(tr("Save as test start"), _save_test_start))
 	buttons.add_child(_button(tr("Close"), close))
 
 	# karma, to try both paths: shift it, or leave word of a deed here
@@ -111,7 +111,21 @@ func _ready() -> void:
 		Save.d.karma = 0.0
 		Save.d.word = []
 		_karma(0)))
+	# the workshops' silence (v0.111), to hear it: from the top key, the last turn of the low one, the cellar or the yard
+	var hrow := HBoxContainer.new()
+	hrow.add_theme_constant_override("separation", 8)
+	box.add_child(hrow)
+	hrow.add_child(_label(tr("The workshops' silence")))
+	hrow.add_child(_button(tr("From the first key"), func(): _hush("keys")))
+	hrow.add_child(_button(tr("From the last turn"), func(): _hush("last")))
+	hrow.add_child(_button(tr("The cellar"), func(): _hush("cellar")))
+	hrow.add_child(_button(tr("The yard"), func(): _hush("yard")))
 	hide()
+
+
+func _hush(what: String) -> void:
+	close()
+	Hush.rehearse(world, what)
 
 
 func _karma(n: float) -> void:

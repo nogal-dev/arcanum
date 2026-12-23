@@ -195,6 +195,7 @@ class Door extends Node2D:
 	var hide_at: Array = []  # the way in to where they hide
 	var open := false
 	var locked := false
+	var say := SettleData.LOCKED  # what it says while locked
 	var _k := 0.0  # 0 closed, 1 open
 	var _leaf: Texture2D
 	var _jambs: Texture2D
@@ -258,7 +259,7 @@ class Door extends Node2D:
 
 	func _draw_label() -> void:
 		if Run.quiet or not Run.talk_to.begins_with("door:") or Settle.doors.find(self) != int(Run.talk_to.substr(5)): return
-		var text := tr(SettleData.LOCKED) if locked else tr(SettleData.CLOSE if open else RuneData.OPEN).format({"key": Controls.prompt("interact")})
+		var text := tr(say) if locked else tr(SettleData.CLOSE if open else RuneData.OPEN).format({"key": Controls.prompt("interact")})
 		# on the far side of the door from you, so it never covers you
 		var off := 40.0 if Run.P != null and Run.P.position.y < middle().y else -34.0
 		Look.wtext(_label, Look.BODY, 13, text, Vector2(0, off), Color("#c9b8a0") if locked else Color("#ffd76a"))

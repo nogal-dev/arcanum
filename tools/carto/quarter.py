@@ -345,11 +345,27 @@ def write_zone(name, doc, rects, circles, walks, houses, **more):
               open(f'godot/zones/{name}.json', 'w'))
     print('solids:', len(rects), 'rects', len(circles), 'circles; houses you can enter:', [(h['id'], round(h['x'] / T), round(h['y'] / T)) for h in houses])
 
-def pictures(doc, name, prefix, app, only_roofs=False, arch=None, more={}):
+def open_houses():
+    """The houses you can enter, in the order of their roofs' pictures; a house opened later (late) goes last, so the others keep theirs."""
+    return sorted((h for h in HOUSES if h.get('trade')), key=lambda h: h.get('late', 0))
+def patch(name, prefix):
+    """Only the houses opened later, laid on the picture there was: their floor and walls out of the new one, and their roofs. The rest
+    of the quarter stays as it is until it is all drawn again."""
+    from PIL import Image
+    Image.MAX_IMAGE_PIXELS = None
+    DIR = f'test/capital/{name}'; path = f'godot/assets/maps/{name}.webp'; im = Image.open(path).convert('RGB'); new = Image.new('RGB', im.size)
+    for i in range(4): new.paste(Image.open(f'{DIR}/base{i}.png').convert('RGB'), (i % 2 * (W // 2) * PX, i // 2 * (H // 2) * PX))
+    for i, h in enumerate(open_houses()):
+        if not h.get('late'): continue
+        m = .16; b = [round(v * PX) for v in (h['x'] + OX - m, h['y'] - m, h['x'] + OX + h['w'] + m, h['y'] + h['h'] + m)]
+        im.paste(new.crop(b), b[:2]); Image.open(f'{DIR}/roof{i}.png').save(f'godot/assets/capital/{prefix}-roof{i}.webp', 'WEBP', quality=88, method=4); print('patched', h['trade'], b)
+    im.save(path, 'WEBP', quality=88, method=4)
+
+def pictures(doc, name, prefix, app, only_roofs=False, arch=None, more={}, save=True):
     """The base (closed houses with their roofs on) in four parts, and each open house's roof by itself."""
     from PIL import Image
     DIR = f'test/capital/{name}'; os.makedirs(DIR, exist_ok=True); os.makedirs('godot/assets/capital', exist_ok=True)
-    opened = [h for h in HOUSES if h.get('trade')]
+    opened = open_houses()
     tops = {(h['x'] + OX, h['y'], h['w'], h['h']) for h in opened}
     mine = lambda o: str(o.get('t', '')).startswith('roof') and (o['x'], o['y'], o.get('w'), o.get('h')) in tops
     base = dict(doc, objects=[o for o in doc['objects'] if not mine(o)])
@@ -360,6 +376,7 @@ def pictures(doc, name, prefix, app, only_roofs=False, arch=None, more={}):
         roofs.append(dict(app=doc['app'], version=1, name='roof', w=w, h=d, terrain='e' * (w * d), wh='.' * (w * (d + 1)), wv='.' * ((w + 1) * d), objects=[dict(o, x=1, y=1)], order=1, light=doc['light'], floor0='Ground', grid=True, blend=1, foam=1))
     json.dump(dict(base=base, roofs=roofs, arch=arch, px=PX, **more), open(f'{DIR}/job.json', 'w', encoding='utf8'), ensure_ascii=False)
     subprocess.run(['node', 'tools/carto/capital.cjs', app, DIR] + (['roofs'] if only_roofs else []), check=True, timeout=600)
+    if not save: return
     if not only_roofs:
         im = Image.new('RGB', (W * PX, H * PX))
         for i in range(4): im.paste(Image.open(f'{DIR}/base{i}.png').convert('RGB'), (i % 2 * (W // 2) * PX, i // 2 * (H // 2) * PX))

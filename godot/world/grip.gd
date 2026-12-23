@@ -16,6 +16,9 @@ extends Node2D
 ##           along that side (long: (way) -> float, how far along)
 ##   from    (p) -> bool, optional: can it be held from there?
 ##   say     optional, the words of the prompt
+##   spin    (by: float) -> bool, for a beam you walk round (v0.111): turns it by that many radians, false if it won't go.
+##           With bar () -> float, the angle it lies at; ring, how far from the middle you walk; off, how far behind it, in
+##           radians. It goes clockwise; you go on round with the same key held, or turning the stick
 ##   push, pull   optional, both true: a puzzle's piece can go one way only. Pulling one never starts its puzzle again:
 ##           that belongs to the puzzle itself (a button in the floor as you come in, the owner's rule)
 ## rocks: what is carried: {p, r, weighs, body, age, put}; put (Vector2) is called when it is set down. Something of its
@@ -96,6 +99,11 @@ static func _along(thing: Dictionary, way: Vector2, p: Vector2) -> float:
 	return clampf((p - (thing.at.call() as Vector2)).dot(way.orthogonal()), -most, most)
 
 
+## Behind the beam you walk round, and which way that is.
+static func _behind(thing: Dictionary) -> Vector2: return (thing.at.call() as Vector2) + Vector2.from_angle(float(thing.bar.call()) - float(thing.off)) * float(thing.ring)
+static func _round(thing: Dictionary) -> Vector2: return Vector2.from_angle(float(thing.bar.call()) - float(thing.off) + PI / 2)
+
+
 static func _free(thing: Dictionary) -> bool: return not thing.has("free") or thing.free.call()
 
 
@@ -110,6 +118,12 @@ static func near(P: Player) -> bool:
 			target = {"what": "carry", "rock": k}
 	for th in things:
 		if not _free(th): continue
+		if th.has("spin"):
+			var b := P.position.distance_to(_behind(th))
+			if b < GripData.SPIN_REACH and b < best:
+				best = b
+				target = {"what": "push", "thing": th, "way": _round(th), "along": 0.0}
+			continue
 		for way in th.sides.call():
 			var along := _along(th, way, P.position)
 			var s := _stand(th, way, along)
@@ -118,6 +132,10 @@ static func near(P: Player) -> bool:
 				best = d
 				target = {"what": "push", "thing": th, "way": way, "along": along}
 	return not target.is_empty()
+
+
+## Is the beam you could take nearer than that?
+static func nearer(p: Vector2, than: Vector2) -> bool: return target.what == "push" and target.thing.has("spin") and p.distance_to(_behind(target.thing)) < p.distance_to(than)
 
 
 ## The interact button.
@@ -213,6 +231,7 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	var m := P.move
 	P.move = Vector2.ZERO
 	P.slide = Vector2.ZERO
+	if th.has("spin"): return _walk_round(P, th, m, dt)
 	var s := _stand(th, way, held.along)
 	if P.position.distance_to(s) > 2:
 		P.position = P.position.move_toward(s, GripData.STEP_IN * dt)
@@ -241,6 +260,24 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	if not th.shift.call(way, by): return
 	if th.has("turn"): held.way = th.turn.call(way)
 	P.position = _stand(th, held.way, held.along)
+
+
+## Round a beam: you stay behind it wherever it goes, even when it takes you back.
+static func _walk_round(P: Player, th: Dictionary, m: Vector2, dt: float) -> void:
+	held.way = _round(th)
+	if not held.get("there", false):
+		P.position = P.position.move_toward(_behind(th), GripData.STEP_IN * dt)
+		held.there = P.position.distance_to(_behind(th)) < 2
+		return
+	if m.length() < .3: held.go = 0.0
+	elif held.go == 0 or m.normalized().dot(held.input) < .7:
+		held.go = 1.0 if m.normalized().dot(held.way) > .3 else 0.0
+		held.input = m.normalized()
+	if held.go > 0: th.spin.call(float(th.speed.call()) * dt / float(th.ring))
+	# (it may have been let go as it shut)
+	if pushing():
+		P.position = _behind(th)
+		held.way = _round(th)
 
 
 ## A square block's four sides, for the things of zones to come.
@@ -311,13 +348,15 @@ class Words extends Node2D:
 	func _draw() -> void:
 		if get_parent().get_parent() != Run.zone or Run.quiet or Run.P == null or Conjure.is_open() or Run.talk_to != "grip": return
 		var key := {"key": Controls.prompt("interact")}
-		if Grip.pushing(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58 if Grip.held.way.y < .5 else -46))
+		if Grip.pushing() and Grip.held.thing.has("spin"): _say(GripData.LET_GO, key, Grip.held.thing.at.call() + Vector2(0, 108))
+		elif Grip.pushing(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58 if Grip.held.way.y < .5 else -46))
 		elif Grip.putting(): _say(GripData.HERE, key, Run.P.position + Vector2(0, 58))
 		elif Grip.carrying() and Grip.held.rock.has("prompt"):
 			var s: String = Grip.held.rock.prompt.call()
 			if s != "": _say(s, key, Run.P.position + Vector2(0, 58))
 		elif Grip.carrying(): _say(GripData.PUT, key, Run.P.position + Vector2(0, 58))
 		elif Grip.target.get("what", "") == "carry": _say(GripData.LIFT, key, Grip.target.rock.p + Vector2(0, -Grip.target.rock.r - 22))
+		elif Grip.target.get("what", "") == "push" and Grip.target.thing.has("spin"): _say(Grip.target.thing.say, key, Grip.target.thing.at.call() + Vector2(0, 108))
 		elif Grip.target.get("what", "") == "push" and Grip.target.thing.has("say"): _say(Grip.target.thing.say, key, Run.P.position + Vector2(0, -46))
 		elif Grip.target.get("what", "") == "push": _say(GripData.TAKE, key, Grip.target.thing.at.call() + Vector2(0, -Grip.target.thing.r - 22))
 

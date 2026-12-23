@@ -53,6 +53,12 @@ static func facts() -> Array:
 		out.append(["gate_sergeant", "vouch", {}])
 	elif nit in ["free", "held", "accused"]: out.append(["urchin", "nit:" + nit, {}])
 	if l.get("told", false): out.append(["gate_sergeant", "stamp", {}])
+	var h: Dictionary = d.get("hush", {}) if d.get("hush") is Dictionary else {}
+	if h.get("seal", "") == "aldith": out.append(["gate_sergeant", "seal:asked", {}])
+	if h.get("met", false): out.append(["osanna", "mill", {}])
+	if h.get("end", "") != "":
+		if h.get("seal", "") == "me": out.append(["gate_sergeant", "seal:me", {}])
+		for id in ["wheel_master", "osanna"]: out.append([id, "hush:" + h.end, {}])
 	return out
 
 

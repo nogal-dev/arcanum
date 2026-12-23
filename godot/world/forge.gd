@@ -1172,7 +1172,7 @@ void fragment() {
 		m.shader = Shader.new()
 		m.shader.code = SHADER
 		m.set_shader_parameter("box", size)
-		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72) if Forge.on(get_parent()) else DeepData.GLOOM if Deep.on(get_parent()) or DeepHeart.on(get_parent()) else .82)
+		m.set_shader_parameter("dark", Forge.F(Forge.num(get_parent())).get("dark", .72) if Forge.on(get_parent()) else DeepData.GLOOM if Deep.on(get_parent()) or DeepHeart.on(get_parent()) else CellarData.GLOOM if get_parent().id == CellarData.ZONE else .82)
 		material = m
 
 	## [[a, b, reach, strength]]: strength below 0 is a plain light, without the metal's warmth (yours).
@@ -1180,6 +1180,7 @@ void fragment() {
 		if Deep.on(Run.zone): return Deep.lights().slice(0, MAX)
 		if DeepHeart.on(Run.zone): return DeepHeart.lights().slice(0, MAX)
 		if Archive.on(Run.zone): return Archive.lights().slice(0, MAX)
+		if Cellar.on(Run.zone): return Cellar.lights().slice(0, MAX)
 		if not Forge.on(Run.zone):
 			# a dark place that isn't the Forge: your own light, and those you make
 			return ([[Run.P.position, Run.P.position, 520.0, -1.0]] + Hearth.lights()).slice(0, MAX)

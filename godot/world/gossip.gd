@@ -109,6 +109,7 @@ func _process(dt: float) -> void:
 	var P := Run.P.position
 	for q in _pairs: q.rest = maxf(0, q.rest - dt)
 	if not _sitting.is_empty(): _sit(dt)
+	elif Hush.silent(): _talk = {}
 	elif _talk.is_empty(): _begin(P)
 	if not _talk.is_empty(): _go_on(dt, P)
 	for q in _pairs: for s in q.who: _face(s, P, dt)

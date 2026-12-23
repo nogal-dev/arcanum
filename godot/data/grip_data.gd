@@ -4,6 +4,7 @@ class_name GripData
 ## Too big for either: that is what magic and golems are for.
 
 const REACH := 30.0           # how near the spot where you would stand, to take hold
+const SPIN_REACH := 44.0      # the same, for a beam you walk round
 const LIFT_REACH := 26.0      # how near a rock's edge, to lift it
 const GAP := 3.0              # between you and what you push
 const STEP_IN := 420.0        # how fast you take your place behind it

@@ -80,6 +80,22 @@ HALLS = {
             ('smithBench', 23, 3, {}), ('shieldRack', 25.4, 3, {}), ('shieldRack', 26, 4.2, {}), ('weaponCrate', 26, 9.6, {}), ('desk', 22, 6, dict(r=3)), ('chest', 22, 3, {}), ('armorStand', 26, 6.6, {}), ('crate', 22, 9.8, {}),
             ('crate', 26, 19, {}), ('barrel', 24.9, 19, {}), ('armorStand', 22.2, 19, {}), ('shieldRack', 23.5, 19, dict(r=2)), ('barrel', 26, 11.1, {}),
         ]),
+    # The cellar under the shut mill (docs/capital-silencio.md): where Osanna shares out the water. The pump, the pipes, the
+    # basins and the crack are Godot's (world/cellar.gd); their places match data/cellar_data.gd.
+    'mill': dict(
+        size=(28, 22),
+        rooms=[(4, 4, 20, 14, 'a')], gaps=[], blind=True,
+        solid=[(6.0, 16.1, .95)],
+        things=[
+            ('forgePillar', 9, 7.6, {}), ('forgePillar', 18, 7.6, {}), ('forgePillar', 9, 13, {}), ('forgePillar', 18, 13, {}),
+            # what fell in with the floor of the mill
+            ('ruRubbleBig', 5, 15.1, {}), ('plankStack', 7.5, 16.6, dict(r=0)), ('rubble', 8.2, 15.2, {}), ('ladder', 4, 13.4, dict(r=3)), ('tableBroken', 7.7, 13.6, dict(r=1)),
+            # what a mill keeps in its cellar
+            ('barrel', 4, 4, {}), ('barrel', 5, 4, {}), ('barrel', 4, 5, {}), ('sacks', 9.6, 4, {}), ('sacks', 10.6, 4, {}), ('crate', 16.4, 4, {}), ('crate', 17.4, 4, {}), ('grainSacksPile', 22, 4, {}), ('barrel', 23, 6.2, {}),
+            ('gnGears', 4, 7.0, dict(w=2, h=2)), ('sacks', 9.8, 17, {}), ('barrel', 11, 17, {}), ('crate', 17.2, 17, {}),
+            # and where Osanna has been living
+            ('monkCot', 22.9, 15, dict(h=2)), ('desk', 19.4, 17, dict(r=2)), ('chair', 20, 15.8, {}), ('chest', 22.9, 13.4, dict(r=1)), ('candles', 21.8, 17, {}), ('jug', 18.5, 17, {}),
+        ]),
 }
 
 
@@ -97,10 +113,10 @@ def compose(name, h):
     at = lambda x, y: room[y][x] if 0 <= x < W and 0 <= y < H else -1
     for y in range(H + 1):
         for x in range(W):
-            if at(x, y) != at(x, y - 1): wh[y][x] = 'W' if -1 in (at(x, y), at(x, y - 1)) and x % 4 == 1 else 'p'
+            if at(x, y) != at(x, y - 1): wh[y][x] = 'W' if not h.get('blind') and -1 in (at(x, y), at(x, y - 1)) and x % 4 == 1 else 'p'
     for y in range(H):
         for x in range(W + 1):
-            if at(x, y) != at(x - 1, y): wv[y][x] = 'W' if -1 in (at(x, y), at(x - 1, y)) and y % 4 == 1 else 'p'
+            if at(x, y) != at(x - 1, y): wv[y][x] = 'W' if not h.get('blind') and -1 in (at(x, y), at(x - 1, y)) and y % 4 == 1 else 'p'
     for x, y, n_, way in h['gaps']:
         for i in range(n_):
             if way == 'h': wh[y][x + i] = '.'

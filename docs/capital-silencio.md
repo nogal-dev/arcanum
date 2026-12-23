@@ -1,6 +1,14 @@
 # El barrio que se calla (la misión de los talleres)
 
-**Propuesta del 23 de diciembre, sin construir.** Baja a detalle la misión de `capital-talleres.md` y sigue a la de las farolas (`capital-farolas.md`): una tubería del manantial cortada con herramienta, y un sello de taller.
+**Hecha en la v0.111** (23 de diciembre). El código está en `world/hush.gd` (por dónde va y lo que pasa en el barrio), `hush_talk.gd` (quién dice qué), `cellar.gd` (el sótano) y `ui/front_ledger.gd` (el libro); los números, en `data/hush_data.gd` y `cellar_data.gd`, y los textos, en `hush_words.gd`. Desde el panel F1 se empieza en la primera llave, la última vuelta, el sótano o la plaza. Lo que sigue es la propuesta, con lo que cambió al construirla:
+
+- **Orsola te espera en la puerta de la última llave** cuando ya llevas dos, sea cual sea, y habla ella primero: así el aviso de la tercera respuesta no se te puede pasar.
+- **Fenn sujeta la rueda de en medio** solo si no tienes ningún elemento que la sujete. Aguanta nueve segundos cada vez, y luego hay que volver a empezar donde estaba.
+- **Los que están en la plaza se quedan** mientras los veas, y puedes hablarles uno por uno nada más contestar. Vuelven a lo suyo cuando te vas.
+- **Las farolas nuevas** están en la calle del muro del barrio oeste: cuatro.
+- **Pendiente:** el arte final del sótano, del libro y de las llaves es provisional; el sonido, el ritmo y la dificultad de los sorbos están sin juzgar por el dueño.
+
+Propuesta del 23 de diciembre. Baja a detalle la misión de `capital-talleres.md` y sigue a la de las farolas (`capital-farolas.md`): una tubería del manantial cortada con herramienta, y un sello de taller.
 
 ![La misión, a escala sobre el mapa del juego](capital/hush-plan.jpg)
 

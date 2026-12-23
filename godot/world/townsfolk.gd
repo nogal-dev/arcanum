@@ -43,14 +43,27 @@ func _process(dt: float) -> void:
 	# few are out the night the lamps die
 	var night := Lamps.night()
 	for k in _all.size(): _all[k].spr.visible = not night or k % 4 == 0
+	# the quarter is silent: they stop where they are, and listen
+	var hush := Hush.silent()
+	var crowd := Hush.gathered()
 	for w in _all:
 		var look: float = w.spr.rotation - PI / 2
 		if P != null and P.position.distance_to(w.pos) < ASIDE: look = (P.position - w.pos).angle()
+		elif hush:
+			look = (Hush.sq(HushData.MILL) - w.pos).angle()
+			# whoever was going by where the quarter now waits for you, further along (as the place loads: none is seen to jump)
+			if crowd and (Hush.crowded(w.pos) or _all.any(func(o): return o != w and o.pos.distance_to(w.pos) < 40)):
+				w.i = (w.i + 1) % w.pts.size()
+				w.pos = w.pts[w.i]
 		elif w.wait > 0: w.wait -= dt
 		else:
 			if w.i + w.dir < 0 or w.i + w.dir >= w.pts.size():
 				w.dir = -w.dir
 				w.wait = randf_range(1, 4)
+				continue
+			if crowd and Hush.crowded(w.pts[w.i + w.dir]):   # (they don't push through the crowd: back the way they came)
+				w.dir = -w.dir
+				w.wait = randf_range(1, 3)
 				continue
 			var a: Vector2 = w.pts[w.i]
 			var b: Vector2 = w.pts[w.i + w.dir]
@@ -61,4 +74,4 @@ func _process(dt: float) -> void:
 				w.i += w.dir
 				if randf() < .06: w.wait = randf_range(1.5, 5)
 		w.spr.position = w.pos
-		w.spr.rotation = lerp_angle(w.spr.rotation, look + PI / 2, minf(1, dt * 8))
+		w.spr.rotation = lerp_angle(w.spr.rotation, look + PI / 2, minf(1, dt * (2 if hush else 8)))

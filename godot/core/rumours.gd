@@ -52,6 +52,8 @@ static func _one(c: String) -> bool:
 		"errand": return d.runes.get("errand", "") != "" or d.runes.get("can", false)
 		"runes": return d.runes.get("can", false)
 		"workshops": return Workshops.open()
+		"mill": return Hush.state() in ["down", "calm", "yard", "done"]
+		"end": return Hush.end() == x
 	return false
 
 

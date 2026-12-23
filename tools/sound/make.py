@@ -78,6 +78,8 @@ RECIPES = {
     "mallet": {"src": [K_IMP + "impactWood_light_00[0-4].ogg"], "db": -21},
     "furnace": {"src": [SON + "FIRECrkl_Fire Crackling, Popping, Witch*.wav"], "start": 4, "len": 11, "loop": True, "db": -25},
     "canal": {"src": [SON + "WATRLap_Summer Tennessee Lake Dock*.wav"], "start": 5, "len": 12, "loop": True, "db": -27},
+    # the quarter that goes quiet (v0.111): a pipe that groans as its water is shut; the rest of it is made here, below
+    "groan": {"src": [SON + "METLFric_Large Metal Box, Drag*.wav"], "start": 3, "len": 2.6, "db": -23, "fade": 1.2},
     "burst": {"src": [SON + "DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32*.wav"], "len": 6, "db": -15, "fade": 2.0},
     "burst_magic": {"src": [SON + "magic, energy flow, astonishment*.wav"], "len": 5, "db": -18, "fade": 2.0},
 }
@@ -184,6 +186,79 @@ def falls() -> None:
     encode(level(x, -25), os.path.join(OUT, "falls_0.ogg"))
 
 
+def _find(lib: str, pat: str) -> np.ndarray:
+    return decode(sorted(glob.glob(os.path.join(lib, pat), recursive=True))[0])
+
+
+def _noise(n: int, lo: float, hi: float, seed: int) -> np.ndarray:
+    """Noise between two frequencies, made whole."""
+    f = np.fft.rfftfreq(n, 1 / SR)
+    shape = 1 / (1 + (lo / np.maximum(f, 1)) ** 6) / (1 + (f / hi) ** 6)
+    x = np.fft.irfft(np.fft.rfft(np.random.default_rng(seed).standard_normal(n)) * shape, n)
+    return x / np.max(np.abs(x))
+
+
+def _lay(out: np.ndarray, x: np.ndarray, at: float, k: float) -> None:
+    i = int(at * SR); n = min(len(x), len(out) - i)
+    out[i:i + n] += x[:n] * k
+
+
+def pump(lib: str) -> None:
+    """The thief's pump, the one thing left sounding: the piston comes down on its iron (a thud, and a low note that sinks), the
+    water goes through with a gulp, and the beam comes back on its wood. Always the same: a machine, not a heart."""
+    thud = trim(_find(lib, SON + "DSGNImpt_Metal Hit Thud Thump Low Ring Geofon 1*.wav"))[:int(SR * 1.6)]
+    beam = trim(_find(lib, K_IMP + "impactWood_heavy_002.ogg"))
+    x = np.zeros(int(SR * 2.4)); t = np.arange(int(SR * .9)) / SR
+    low = np.sin(2 * np.pi * (58 * t - 14 * t * t)) * np.exp(-t * 5.5) * np.minimum(1, t / .004)
+    _lay(x, low, 0, .9); _lay(x, thud / np.max(np.abs(thud)), 0, .8)
+    n = int(SR * .5); u = np.arange(n) / n
+    _lay(x, _noise(n, 180, 900, 3) * np.sin(np.pi * u) ** 2 * (1 + .6 * np.sin(2 * np.pi * 15 * u * u)), .16, .22)
+    _lay(x, beam / np.max(np.abs(beam)), .72, .34)
+    encode(level(fade(x, .001, .7), -13), os.path.join(OUT, "pump_0.ogg"))
+
+
+def saw() -> None:
+    """A hand saw: a long stroke that bites and a short one back, its teeth going by faster in the middle of each."""
+    for k in range(3):
+        rng = np.random.default_rng(40 + k); x = np.zeros(int(SR * .95))
+        for at, long, loud in ((0, .42, 1.0), (.48, .34, .5)):
+            n = int(SR * long * rng.uniform(.94, 1.06)); u = np.arange(n) / n
+            teeth = np.cumsum(70 + 95 * np.sin(np.pi * u)) / SR
+            _lay(x, _noise(n, 700, 4200, 50 + k) * (.45 + .55 * np.maximum(0, np.sin(2 * np.pi * teeth)) ** 2) * np.sin(np.pi * u) ** .7, at, loud)
+        encode(level(fade(x, .004, .05), -25), os.path.join(OUT, f"saw_{k}.ogg"))
+
+
+def loom(lib: str) -> None:
+    """A loom: the shuttle knocks across, and the beater comes home on the cloth, twice."""
+    knock = trim(_find(lib, K_IMP + "impactWood_light_001.ogg")); home = trim(_find(lib, K_IMP + "impactWood_medium_002.ogg"))
+    knock /= np.max(np.abs(knock)); home /= np.max(np.abs(home))
+    x = np.zeros(int(SR * 1.1))
+    for at, w, k in ((0, knock, .4), (.17, home, .9), (.33, home, .55)): _lay(x, w, at, k)
+    encode(level(fade(x, .001, .2), -23), os.path.join(OUT, "loom_0.ogg"))
+
+
+def millstone() -> None:
+    """The mill grinding: a heavy stone going round on another, a low growl that comes and goes once a turn, with grit in it. As long
+    as a turn, so one follows the other."""
+    n = int(SR * 2.7); t = np.arange(n) / SR
+    turn = .62 + .38 * np.sin(2 * np.pi * t / 2.35 - 1.2)
+    x = _noise(n, 45, 190, 61) * turn + _noise(n, 260, 900, 62) * .34 * turn ** 2 + _noise(n, 1500, 3600, 63) * .07 * turn ** 3
+    x *= 1 + .22 * np.sin(2 * np.pi * 9.5 * t)
+    encode(level(fade(x, .35, .35), -25), os.path.join(OUT, "millstone_0.ogg"))
+
+
+def drain() -> None:
+    """Water that stops coming: a rush that thins and sinks, and a last few drops."""
+    n = int(SR * 2.8); u = np.arange(n) / n; x = np.zeros(n)
+    for lo, hi, a, b, s in ((900, 4000, 0, .45, 5), (350, 1500, .1, .7, 6), (140, 520, .2, .9, 7)):
+        env = np.clip((u - a) / .06, 0, 1) * np.clip((b - u) / (b - a), 0, 1) ** 1.6
+        x += _noise(n, lo, hi, s) * env
+    for at, f0 in ((1.9, 900), (2.16, 760), (2.5, 980)):
+        m = int(SR * .07); v = np.arange(m) / SR
+        _lay(x, np.sin(2 * np.pi * (f0 * v + 2600 * v * v)) * np.exp(-v * 60), at, .3)
+    encode(level(fade(x, .01, .1), -23), os.path.join(OUT, "drain_0.ogg"))
+
+
 def main() -> None:
     lib = sys.argv[1]
     only = set(sys.argv[2:])
@@ -196,6 +271,10 @@ def main() -> None:
         organ(sid, f0)
         print(f"{sid}: made")
     if not only or "falls" in only: falls()
+    for sid, f in (("pump", lambda: pump(lib)), ("saw", saw), ("loom", lambda: loom(lib)), ("drain", drain), ("millstone", millstone)):
+        if not only or sid in only:
+            f()
+            print(f"{sid}: made")
 
 
 if __name__ == "__main__":

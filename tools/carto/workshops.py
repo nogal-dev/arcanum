@@ -15,6 +15,7 @@ from quarter import *
 
 APP = sys.argv[1] if len(sys.argv) > 1 else None
 ROOFS = 'roofs' in sys.argv
+PATCH = 'patch' in sys.argv           # only what was opened later, over the picture there is (quarter.patch)
 A0, A1, CAN = 29, 90, 60              # the two avenues and the canal
 WIDE, HIGH_W = 5.2, 3.8               # the canals, down the hill and along the terrace
 LOW_R, HIGH_R, LANE = 111.5, 79.5, 106.8
@@ -90,7 +91,7 @@ shop('rueda', 62, 46, 12, 8, 's', door=(68, 53), things=FURN(('mineWheel', 5, 3)
 shop('dyers', 95, 58, 8, 4, 'n', things=FURN(('washtub', 0, 1, {'r': 0}), ('washtub', 2, 1, {'r': 0}), ('washtub', 4, 1, {'r': 0}), ('fabricBolts', 7, 1), ('fabricBolts', 7, 2), ('shelf', 5, 3, {'w': 2, 'r': 2}), ('fireplace', 0, 3, {'r': 2})))
 shop('mill', 90, 43, 6, 6, 's')
 for x, y in rect(90, 43, 6, 6): LV[x, y] = 1
-for x, y in ((86, 85), (47, 33), (101, 32)): house(x, y, 4, 4, 'valve')
+for x, y in ((86, 85), (47, 33), (101, 32)): house(x, y, 4, 4, 'valve')      # the key houses: each shuts the water of its terrace
 shop('proof', 104, 79, 11, 6, 'e', door=(114, 81))      # (over the yard where it used to shoot at targets: the rams want a roof)
 put('plaza', [c for c in rect(61, 54, 14, 6) if rad(*c) > 71 and rad(*c) < 88]); put('yard', rect(48, 69, 11, 9)); put('yard', rect(103, 79, 8, 6)); put('yard', rect(45, 64, 4, 5))
 
@@ -152,6 +153,11 @@ for kind, x, y in (('potter', 45, 74), ('cutler', 24, 66), ('canteen', 80, 64), 
     h['trade'] = kind
 for h in HOUSES:
     if h.get('things') is not None: h['trade'] = h['kind']
+# opened for the quarter's quest (v0.111, docs/capital-silencio.md): the key houses, their wheel laid by Godot in the middle, and the mill
+KEYS = {(86, 85): ('keylow', [('barrel', 0, 0), ('vessel', 3, 0)]), (47, 33): ('keymid', [('vessel', 0, 0), ('barrel', 3, 3)]), (101, 32): ('keytop', [('barrel', 3, 0), ('vessel', 0, 3)])}
+for h in HOUSES:
+    if h['kind'] == 'valve': h['trade'], h['things'] = KEYS[h['x'], h['y']]; h['late'] = 1 + list(KEYS).index((h['x'], h['y']))
+    if h['kind'] == 'mill': h['trade'], h['late'] = 'mill', 9; h['things'] = [('millstone', 0, 0), ('mineWheel', 0, 3), ('flourBin', 2, 0), ('sacks', 3, 0), ('sacks', 4, 0), ('desk', 4, 4), ('chair', 4, 3), ('hatchCellar', 3, 2)]
 
 # ---- the Cartographer's map
 FLOOR.update({'water': 'd', 'quay': 'a', 'bridge': 'a', 'garden': 'e', 'gstreet': 'd', 'firewall': 'd'})
@@ -314,7 +320,7 @@ def round_dock(pts):
 def data(sol):
     """godot/zones/workshops.json. sol: what CARTO.solids says of the map (walls, windows, furniture)."""
     shut = {c for h in HOUSES if not h.get('trade') for c in h['cells']}
-    opened = [h for h in HOUSES if h.get('trade')]
+    opened = open_houses()
     inside = set().union(*(h['cells'] for h in opened))
     rects = [box(*q, 0) for q in merge(shut)] + [box(*q, 1) for q in merge({c for c in CELLS if G[c] in ('farst', 'far', 'crown', 'garden', 'gstreet')})] + [box(*t, 0) for t in TOWERS]
     circles = [[U(x), U(y), U(1.5), 0] for x, y in arcs(WALL - 1, 29, 95, .5)]
@@ -349,6 +355,7 @@ if __name__ == '__main__':
         # what goes over the water, by itself, and a piece of the Cartographer's own water for its grain
         over = dict(DOC, terrain=',' * (W * H), wh='.' * (W * (H + 1)), wv='.' * ((W + 1) * H), el='0' * (W * H), ck='0' * (W * H), lk={}, objects=[o for o in OBJ if o['k'] == 'r' and o['st'] == 'bridgeS' and o['w'] not in (3, 1.7)])
         tex = dict(DOC, w=34, h=34, terrain='g' * 1156, wh='.' * 1190, wv='.' * 1190, el='0' * 1156, ck='0' * 1156, lk={}, objects=[])
-        pictures(DOC, 'workshops', 'work', APP, ROOFS, more=dict(over=over, tex=tex))
-        if not ROOFS: wet()
+        pictures(DOC, 'workshops', 'work', APP, ROOFS, more=dict(over=over, tex=tex), save=not PATCH)
+        if PATCH: patch('workshops', 'work')
+        elif not ROOFS: wet()
     if os.path.exists('test/capital/workshops/solids.json'): data(json.load(open('test/capital/workshops/solids.json', encoding='utf8')))

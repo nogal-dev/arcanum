@@ -466,6 +466,7 @@ static func _lit_yard() -> Array: return w.lit.keys().filter(func(i): return of_
 
 ## A frame of one of them, when a light draws it (true); otherwise it hunts you like any creature (Creatures.update).
 static func mind(e: Enemy, dt: float, zone: Zone) -> bool:
+	if Cellar.on(zone): return Cellar.mind(e, dt, zone)
 	e.aggro = true
 	e.fade = minf(1, e.fade + dt * 1.6)
 	e.drinking = -1
@@ -830,8 +831,8 @@ static func draw_sip(e: Enemy) -> void:
 			var a := q * TAU / 26
 			pts.append(Vector2.from_angle(a) * s * k * (1 + wob * (.6 * sin(a * 3 + t) + .4 * sin(a * 5 - t * 1.3))))
 		return pts
-	if e.drinking >= 0 and w.lit.has(e.drinking):
-		var to: Vector2 = w.at[e.drinking] + Vector2(0, 5) - e.position
+	if e.drinking >= 0 and (Cellar.on(Run.zone) or w.lit.has(e.drinking)):
+		var to: Vector2 = (Cellar.mouth(e.drinking, e) if Cellar.on(Run.zone) else w.at[e.drinking] + Vector2(0, 5)) - e.position
 		var line := PackedVector2Array()
 		for q in 9: line.append(to * q / 8.0 + to.orthogonal().normalized() * 4 * sin(q * 1.4 - Run.time * 14) * sin(PI * q / 8.0))
 		e.draw_polyline(line, Color(c, .9), 5 if e.r < 20 else 10, true)

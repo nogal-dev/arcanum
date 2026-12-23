@@ -49,7 +49,7 @@ Las tres primeras son del dueño. Las otras dos las añado yo: la posada hace de
 - **La posada** cuenta una novedad cada ocho minutos de juego. Luego hablan de sus cosas y vuelven a la sopa.
 - **Mudos la noche de las farolas,** y donde te tienen miedo de verdad no hay nadie en la calle.
 - **Por ahora no hay parejas en los caminos.** Los forajidos perdonados y los papeles cubren esa parte.
-- **El molino parado y los ahorros junto al río** esperan a la misión del barrio y al dinero.
+- **El molino parado** se cuenta desde la v0.111. **Los ahorros junto al río** esperan al dinero.
 
 ## Los primeros
 

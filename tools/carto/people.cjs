@@ -12,7 +12,7 @@
 // With 'rest' (v0.107): only the mage with nothing in hand (the wizard's plain pose), as ...-rest1.png.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS; 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -55,6 +55,8 @@ const TOWN = [
   ['glass_girl', { t: 'npcGirlTop', col: 'blue' }],
   // the proving house's (v0.103)
   ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
+  // the shut mill's (v0.111)
+  ['osanna', { t: 'npcDairyTop', col: 'green' }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],
@@ -77,7 +79,7 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : ONLY === 'town' ? [...TOWN, ...PASSERS] : GUILD;
       const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
-      for (const [name, spec] of LIST) {
+      for (const [name, spec] of LIST.filter(p => !NAME || p[0] === NAME)) {
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
         if (PASSERS.some(p => p[0] === name)) continue;
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));

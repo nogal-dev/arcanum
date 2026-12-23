@@ -138,7 +138,10 @@ func _stuck(p: Vector2) -> bool: return Run.zone.bad_step(p, 10)
 
 func _doors() -> void:
 	await _in(Vector2(45, 38))
-	t.check(Settle.doors.size() == 13, "thirteen houses open (%d)" % Settle.doors.size())
+	t.check(Settle.doors.size() == 17, "seventeen houses with a door (%d)" % Settle.doors.size())
+	var shut := Settle.doors.filter(func(d): return d.locked)
+	t.check(shut.size() == 4, "the key houses and the mill among them, locked (%d)" % shut.size())
+	for d in shut: d.locked = false                 # (to see that you could walk in)
 	for d in Settle.doors: await _door(d)
 	for n in Run.zone.def.npcs: t.check(not _stuck(Vector2(n.x, n.y)), "%s has room to stand" % n.id)
 	# everyone answers, with a portrait
@@ -173,6 +176,7 @@ func _life() -> void:
 	t.check(Sound.looping("furnace"), "and its fire")
 	var lvl: int = w._noises[0].lvl
 	for l in 4: Workshops.hushed[l] = true
+	await t.step(120)
 	Sound.played.erase("hammer")
 	await t.step(300)
 	t.check(int(Sound.played.get("hammer", 0)) == 0 and not Sound.looping("furnace"), "and nothing once its terrace is hushed (%d)" % lvl)

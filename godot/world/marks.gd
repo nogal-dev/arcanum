@@ -27,7 +27,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -264,7 +264,7 @@ func _tier() -> String:
 
 
 func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
-	if not now and Run.time - me.bark < KarmaData.BARK_GAP: return
+	if Hush.silent() or (not now and Run.time - me.bark < KarmaData.BARK_GAP): return
 	me.bark = Run.time
 	me.say = tr(lines[floori(Run.rand() * lines.size()) % lines.size()])
 	me.say_t = KarmaData.BARK_SECS
@@ -349,7 +349,7 @@ func _draw_labels() -> void:
 		if not _people.has(n.id):
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))
-		if Commission.facing(n.id) != null and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
+		if (Commission.facing(n.id) != null or Hush.in_crowd(n.id)) and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
 		if _roofs != null and _roofs.hides(at) and Run.talk_to != n.id: continue      # (it would only peep out from under the edge)
 		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
 		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))

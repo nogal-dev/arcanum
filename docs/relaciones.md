@@ -2,7 +2,7 @@
 
 **Hecho en la v0.101**, a partir de la idea del dueño (23 de diciembre). Los textos están en `godot/data/people_data.gd`, cómo se apunta en `core/people.gd` y las páginas en `ui/people_pages.gd`. Lo que sigue es la propuesta, con lo que cambió al construirla:
 
-- **Son 21 personas y no 18.** La regla metió a tres más: Osric, que te abre la Orden y te quita la capa; Ilsabet, que te enseña las runas en el Círculo; y Ottar, el de la campana (v0.100). Con el soplador son 22: Ilvo (v0.102). Con la casa de pruebas, 23: Stane (v0.103). Con la casa del alambre, 24: Yorre (v0.106). Con los hornos, 25: Madda (v0.108). A Nit se le apunta dónde trabaja, cuando lo ves.
+- **Son 21 personas y no 18.** La regla metió a tres más: Osric, que te abre la Orden y te quita la capa; Ilsabet, que te enseña las runas en el Círculo; y Ottar, el de la campana (v0.100). Con el soplador son 22: Ilvo (v0.102). Con la casa de pruebas, 23: Stane (v0.103). Con la casa del alambre, 24: Yorre (v0.106). Con los hornos, 25: Madda (v0.108). Con la misión del barrio, 27: Orsola y Osanna (v0.111). A Nit se le apunta dónde trabaja, cuando lo ves.
 - **El Contacto** sale bajo «Gente desconocida» hasta que entras en el Círculo, para no descubrirlo antes de tiempo.
 - **«Nos conocemos desde»** dice la hora de viaje. En lo que viene de una partida anterior no se dice, porque no se sabe.
 - **Lo que cuentan** se apunta cuando lo oyes de verdad, aunque esa persona aún no tenga página. Lo que alguien te dice de sí mismo va en «Quién es».

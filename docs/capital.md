@@ -79,7 +79,7 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 ## Orden
 
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
-2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Faltan los cinco encargos, la misión y la primera parte de la cloaca (`capital-talleres.md`).
+2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-talleres.md`).
 3. Barrio de los pueblos.
 4. Barrio viejo, con la base escondida.
 5. Muelles.
@@ -131,3 +131,16 @@ Propuesto por Claude, sin su visto bueno:
 
 - Abrir más de 400 casas amuebladas es mucho trabajo y memoria. Propuesta: en cada barrio se abren las que tienen algo dentro (unas 15 o 20); las demás, con la puerta cerrada, y algunas se podrán forzar cuando exista eso.
 - Cada barrio necesita casas que no se repitan: hacen falta bastantes modelos del Cartógrafo, pensados para ir pegados unos a otros.
+
+## Cuando se redibuje la capital
+
+Lo que el Cartógrafo ya tiene hecho para ella, y que solo entra al volver a sacar los mapas (el barrio oeste y los talleres, de una vez; de paso Hollowmere, la cantera, la Subida y el segundo piso de las catacumbas, que usan los mismos suelos):
+
+- **v1012 y v1013:** muros vestidos y escaleras en cualquier dirección. Antes hay que enseñar a `world/heights.gd` bordes curvos y rampas giradas, y la regla del pretil.
+- **v1014, v1015, v1017 y v1019:** los suelos de plaza y de ciudad, sin repetirse (nota suya: `para-arcanum-v1019.md`).
+- **v1016:** los tejados planos.
+- **v1018:** grúa, farola (`fireLampPost`), barcazas y barca. Las nuestras (`work-crane`, `work-barge`, `work-barge-iron`, `work-rowboat`) enseñan aún el dibujo viejo: volver a pasar `tools/carto/workshops.cjs`.
+- **v1020:** el porche de madera (`porchWood`: recto o en esquina, de 1 a 3 casillas, con tejadillo, barandilla y adornos) y la entrada de piedra (`stoneStoop`). `CARTO.roof(porche)` da el tejadillo, la tarima, los peldaños y los postes, para que el tejadillo se quite contigo debajo, y `CARTO.solids` ya los cuenta.
+- **v1021:** último grupo de suelos y muros macizos redibujados, con los mismos códigos y casillas: roca maciza, muro de hielo, pantano y aguas, maderas y serrín. Entra solo al volver a pintar cada mapa (cinder, crag, gallows, quarry, rise, rime, marsh, capgate, hollowmere y workshops). Detalle en `para-arcanum-v1021.md`, en su carpeta.
+- **v1022 y v1023:** las mujeres de frente, con pelo largo, y las enanas sin barba (para las magas). Y el porche con «Terraza» en vez de tejado: suelo de tablas a 2,7 m con barandilla, que es un suelo de nivel 1 al que se sube por una escala al lado. `CARTO.roof(o, doc)` da `roof: 'terrace'` y `terrace: {level, height, floor, squares, rails}`; hay que pasarle el doc para que la barandilla salga con sus huecos, y esa barandilla no va en `CARTO.solids` porque está arriba.
+- **Por llegar:** una terraza encima del porche y las casas en hilera.

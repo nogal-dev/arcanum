@@ -107,12 +107,14 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Townsfolk.lay(zone)
 	Gossip.lay(zone)
 	Lamps.lay(self, zone)
+	Hush.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
 	Glassworks.lay(self, zone)
 	Proving.lay(self, zone)
 	Wireworks.lay(self, zone)
 	Kilns.lay(self, zone)
+	Cellar.lay(self, zone)
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
@@ -219,7 +221,7 @@ func _physics_process(dt: float) -> void:
 	_exits()
 	Run.talk_to = ""
 	for n in zone.def.get("npcs", []):
-		if not ZoneMarks.gone(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
+		if not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
 	if Run.talk_to == "":
 		var ch := Chests.near(zone, player.position)
@@ -234,12 +236,16 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
+	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
-	# with your hands on something, the button is for that; otherwise anything else comes first
+	# with your hands on something, the button is for that; otherwise anything else comes first (but not a door behind you,
+	# when the beam of a key is nearer)
 	if Grip.busy() or (Run.talk_to == "" and Grip.near(player)): Run.talk_to = "grip"
+	elif Run.talk_to.begins_with("door:") and Grip.near(player) and Grip.nearer(player.position, Settle.doors[int(Run.talk_to.substr(5))].middle()): Run.talk_to = "grip"
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player
@@ -264,6 +270,8 @@ func _physics_process(dt: float) -> void:
 	Proving.update(dt)
 	Wireworks.update(dt)
 	Kilns.update(dt)
+	Hush.update(dt)
+	Cellar.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -287,6 +295,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Deep.waystone_back(zone.id)
 	if way.is_empty(): way = Archive.waystone_back(zone.id)
 	if way.is_empty(): way = Lamps.wake_at(zone.id)
+	if way.is_empty(): way = Hush.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))

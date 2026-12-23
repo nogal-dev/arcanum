@@ -89,7 +89,7 @@ func play(id: String, at = null, db := 0.0, pitch := 0.0) -> void:
 		var p2 := AudioStreamPlayer2D.new()
 		p2.position = at
 		p2.max_distance = far
-		p2.attenuation = 1.4
+		p2.attenuation = float(d.get("att", 1.4))
 		p2.panning_strength = .6
 		world.add_child(p2)
 		p = p2

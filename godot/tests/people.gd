@@ -24,7 +24,7 @@ func _keys(id: String) -> Array: return People.entries(id).map(func(e): return e
 ## Every line the game's scripts can say, to check that what we listen for is really said.
 func _all_words() -> String:
 	var out := ""
-	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data", "glass_data", "proof_data", "wire_data", "kiln_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
+	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data", "glass_data", "proof_data", "wire_data", "kiln_data", "hush_words"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
 	return out
 
 

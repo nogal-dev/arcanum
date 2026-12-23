@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -43,6 +43,8 @@ const WHERE := {
 	"prover": "the capital, the proving house",
 	"wiredrawer": "the capital, the wire house",
 	"potter": "the capital, the kilns' yard",
+	"wheel_master": "the capital, the Wheel",
+	"osanna": "the capital, the shut mill",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -73,6 +75,8 @@ const WHO := {
 	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"wiredrawer": [["", "Pulls wire in the longest house of the workshops. Thirty years at it, and he still listens to every length."]],
 	"potter": [["", "Fires the tiles of half the city in three wood kilns, and talks to them as if they were mules."]],
+	"wheel_master": [["", "Runs the Wheel, the guild of those who make things. Every tool in the city has its stamp on it."], ["hush:fix", "Says there is a chair for me in her house whenever I want it."]],
+	"osanna": [["", "The miller of a mill that had stopped. For a year she gave water to six workshops from under its floor."], ["hush:osanna", "The guard has her. She hasn't given another name."], ["hush:fix", "Her mill turns again, and she grinds wheat."]],
 	"gate_sergeant": [["", "Commands the guard at the capital's west gate."]],
 }
 
@@ -115,6 +119,12 @@ const HEARD := {
 	"madda_roofs": {"about": "potter", "from": "potter", "line": "Red tiles, blue tiles, brown tiles. Look up in any street of this city: that's me.", "say": "Look up in any street of the capital, she says: that's her."},
 	"madda_soup": {"about": "potter", "from": "canteen_cook", "line": "Madda swears the tiles are nearly done. She's been swearing since autumn.", "say": "She has been swearing since autumn that the canteen's tiles are nearly done."},
 	"madda_listen": {"about": "potter", "from": "potter", "line": "They still breathe together. Some nights I stand in the middle, just to listen.", "say": "Some nights she stands in the middle of the three kilns, just to listen to them."},
+	"orsola_flour": {"about": "wheel_master", "from": "wheel_master", "line": "Listen to that mill. Years since we had flour of our own.", "say": "She likes to stand and listen to the mill."},
+	"orsola_twelve": {"about": "wheel_master", "from": "wheel_master", "line": "I have a paper with twelve names on it, and you gave them one. Your work is still welcome here. You'll understand if the rest isn't.", "say": "She has a paper with twelve names on it, and she knows that I gave one."},
+	"osanna_sundays": {"about": "osanna", "from": "weaver", "line": "She used to come up on Sundays, when nobody was looking, and listen to me weave.", "say": "On Sundays she came up, when nobody was looking, to listen to the loom."},
+	"osanna_saw": {"about": "osanna", "from": "founder", "line": "Osanna. My mother taught her to use that saw.", "say": "His mother taught her to use the saw."},
+	"osanna_bowl": {"about": "osanna", "from": "canteen_cook", "line": "Osanna eats here now, at noon, like everyone. I'd been leaving her bowl at the mill for years.", "say": "She eats at the canteen now. For years he left her bowl at the mill's door."},
+	"osanna_green": {"about": "osanna", "from": "dyer", "line": "I've dyed a cloth for Osanna. Green. She only wears green.", "say": "She only wears green."},
 	"nit_marbles": {"about": "urchin", "from": "urchin", "line": "Ilvo pays me in marbles. And in coppers.", "say": "Ilvo pays him in marbles, and in coppers."},
 	"aldith_roofs": {"about": "gate_sergeant", "from": "gate_sergeant", "line": "Welcome to the capital. Keep your magic off the roofs and we'll get along.", "say": "As long as my magic stays off the roofs, we'll get along."},
 }
@@ -136,6 +146,7 @@ const QUESTS := {
 	"ram": ["He tests shields with a ram, and had never had one like mine to hit.", "The Grandmother's head stands by the gate, with my shield's mark in the iron."],
 	"wire": ["He needs three holes that look at each other, and has never got them.", "The boatmen's lunch goes over the canal on a wire that ran through my three holes."],
 	"kilns": ["Her three kilns breathe each at its own pace, and need one breath for all three.", "They still breathe together. Tiles with my element's sheen keep the rain out of the canteen's soup."],
+	"hush": ["Somebody takes water from the spring without the keys. I have to shut the three of them, and listen.", "It was the shut mill, and all of them knew."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
 const QUEST_READY := "It's done. I have to go back and say so."
@@ -189,6 +200,12 @@ const LOG := {
 	"ground": ["She taught me to choose my ground", "First the place, and then the breath."],
 	"nit:glass": ["He works for Ilvo now", "He turns the pipe until the lamps need lighting."],
 	"nit:sweeps": ["He sweeps the foundry now", "He doesn't look up when I come in."],
+	"mill": ["I found her under the mill", "She was pumping for her life, and couldn't stop."],
+	"seal:asked": ["She broke her own seal for me", "I had only asked."],
+	"seal:me": ["The seal I broke", "She found it on the ground. She said so in front of everyone."],
+	"hush:truth": ["I told the whole truth", "In front of the whole quarter. There is a fine for every name on the paper."],
+	"hush:osanna": ["I gave one name", "Hers. Everybody heard me, and nobody said a word."],
+	"hush:fix": ["I said a pipe had burst", "And the Wheel paid for a new one. Everyone in that yard knew it wasn't true."],
 	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
 }
 ## The chisels, step by step.

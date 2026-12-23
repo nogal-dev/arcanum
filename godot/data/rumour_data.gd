@@ -8,7 +8,7 @@ class_name RumourData
 ##
 ## A condition is one or several of these with "|" between them (any will do): "q:<quest>" taken, "done:<quest>",
 ## "chest:<rune chest>" opened, "zone:<id>" been there, "seal:<id>", "beast:<id>" met, "member:<guild>", "way:<id>" known,
-## "errand" (Brannoc's), "runes" (you can set them), "workshops" open.
+## "errand" (Brannoc's), "runes" (you can set them), "workshops" open, "mill" (you know who is under it), "end:<how it ended>".
 
 const T := 48.0
 
@@ -93,6 +93,15 @@ const RUMOURS := [
 		"talk": {"workshops": {"key": 1, "lines": ["Soup with rain again?", "The canteen has been waiting for tiles since autumn. Madda has three kilns, and each one breathes when it likes."]}},
 		"say": {"canteen_cook": "Madda swears the tiles are nearly done. She's been swearing since autumn."},
 		"truth": [["q:kilns", "True. Three kilns, each breathing at its own pace, and the tiles crack."], ["done:kilns", "True. They breathe together now, and the soup is only soup."]]},
+	{"id": "mill", "title": "Nobody talks about the mill", "place": "The workshops", "quest": "hush", "when": "workshops",
+		"note": "In the workshops there is a mill that stopped, and nobody wants to talk about it.",
+		"look": "It's by the canal, above the bridge. Its wheel is still, with all that water going by.",
+		"talk": {
+			"workshops": {"key": 1, "lines": ["Why don't they start that mill again? With all that water.", "Which mill? I don't know of any mill. Have you seen how blue the canal is today?"]},
+			"capgate": {"key": 1, "lines": ["I asked in the workshops for a sack of flour from the mill by the canal.", "And they changed the subject. They always do. I've never got one of them to say a word about that mill."]}},
+		"say": {"bargemaster": "I set my course by the wheels. The one at the mill doesn't turn. I don't ask, and nobody tells me."}, "first": ["bargemaster"],
+		"truth": [["q:hush", "Orsola didn't change the subject. Somebody takes water, and it isn't through the keys."], ["mill", "True. It had stopped on the outside. Inside, somebody was pumping."],
+			["end:truth", "True. They had all signed not to say it, and I said it."], ["end:osanna", "True. They still don't talk about it. Not to me."], ["end:fix", "True. Now they talk about nothing else: it grinds again."]]},
 	{"id": "books", "title": "The monk who came back dry", "place": "The Drowned Archive",
 		"note": "A monk went down to the Archive's baths every night, and came back dry.",
 		"look": "Somewhere in the Archive there are baths. With books in them.",
@@ -149,6 +158,9 @@ const AFTER := {
 		["done:bell", ["Hear that? That's the new bell.", "Nine days in its clay, and a mage got it out by throwing magic at it. My husband still tells it."]],
 		["done:glass", ["What was Ilvo singing about this morning?", "A pane of glass that didn't break. He's told the whole street."]]],
 	"workshops": [
+		["end:fix", ["Is that bread? From here?", "From the mill by the canal. Flour from thirty steps away. I'd forgotten what warm bread weighs."]],
+		["end:truth", ["The loom has been quiet for days.", "And it will be. Ask at the gate what a bucket of water costs."]],
+		["end:osanna", ["Lower your voice.", "I wasn't saying anything."]],
 		["done:kilns", ["No cloth on the canteen roof today.", "Tiles. Real ones. I miss the rain in the soup, a little."]],
 		["done:wire", ["Look up. There goes lunch.", "It crosses the water by itself now. The gulls have noticed too."]],
 		["done:ram", ["They've stood the Grandmother's head by the gate.", "Split down the middle. I walked round it twice."]]],

@@ -57,6 +57,13 @@ const SOUNDS := {
 	"furnace": {"db": 0, "bus": "amb"},
 	"canal": {"db": 0, "bus": "amb"},
 	"falls": {"db": 0, "bus": "amb"},
+	# the quarter that goes quiet (v0.111). att: how fast it fades with distance (1.4 if it doesn't say)
+	"pump": {"db": 2, "pv": 0, "max": 2, "gap": .5, "far": 9000, "att": .55},
+	"groan": {"db": -2, "pv": .05, "max": 1, "gap": .8, "far": 1600},
+	"drain": {"db": -2, "pv": .06, "max": 3, "gap": .2, "far": 1500, "bus": "amb"},
+	"saw": {"db": -3, "pv": .05, "max": 3, "gap": .05, "far": 1300, "bus": "amb"},
+	"loom": {"db": -3, "pv": .03, "max": 3, "gap": .05, "far": 1100, "bus": "amb"},
+	"millstone": {"db": -2, "pv": 0, "max": 3, "gap": .05, "far": 1300, "bus": "amb"},
 	"heart": {"db": 0, "pv": .03, "max": 2, "gap": .4, "far": 2600},
 	# a master's mana bursting out
 	"burst": {"db": 0, "pv": 0, "max": 1, "gap": 2.0},
