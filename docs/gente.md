@@ -1,0 +1,77 @@
+# Gente: las personas del Diario
+
+Propuesta (23 de diciembre), a partir de la idea del dueño. **Nada construido: es para que la corrija.** Los nombres de este documento son los que ya tiene el juego en español.
+
+![Guardián Tobin, con una misión pendiente](gente/tobin.jpg)
+
+## La idea
+
+Una pestaña nueva en el Diario, **Gente**, al lado de Misiones. Cada persona con peso en la partida tiene su página: quién es, qué habéis hecho y qué tenéis entre manos. El juego será largo, y si alguien te manda con Wick dentro de diez horas, aquí recuerdas quién era.
+
+## El Diario, por dentro
+
+El Diario ya existe: es la cinta verde del libro (tecla J), con Misiones, Hazañas, Notas de campo, Bestiario, Combos, Sellos y Conocimiento. Hace de contenedor, así que Gente es una sección más. Con ella son ocho, y caben.
+
+Las ordenaría así: primero lo que te pasa (Misiones, Gente, Hazañas) y después lo que sabes (Notas de campo, Bestiario, Combos, Sellos, Conocimiento). Es casi el orden de hoy.
+
+Lo que no existe es un diario en el sentido de contar tu historia por orden. Podría ser otra sección más adelante, hecha con lo mismo que aquí se guarda.
+
+## Quién tiene página
+
+Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una misión, te enseña, le ayudas (o le fallas) o te juzga. Hablar no basta.
+
+| Dónde | Hoy tendrían página | Por qué |
+|---|---|---|
+| Hollowmere | Tobin, Maren, Pell | misiones; te enseña; su granja en llamas |
+| Los caminos | Corbin, Wenna, Odo, Dunstan, Ilse | el apuro de cada uno |
+| La Orden Solana | Edric, Brannoc, Thessaly, Solenne | encargos; runas; la página perdida; la Gran maestra |
+| El Círculo de Ceniza | el Contacto, Morrow, Noctis | te lleva allí; encargos; el Archimago |
+| La capital | Wick, Nit, Aldith | las farolas |
+
+- Son 18. Panaderos, sastres y guardias se quedan fuera hasta que tengan algo contigo. Entonces entran solos.
+- **Sin huecos con «?» ni contador**, al revés que en el Bestiario. La gente no es una colección, y un hueco te diría que falta alguien por conocer.
+- **Los forajidos con nombre irían aquí**, y no en el Bestiario como habíamos pensado: tienen historia, y lo que hiciste con ellos (asesinado, perdonado, entregado) es justo lo que guarda esta página. En el Bestiario se quedan los comunes.
+
+## Qué dice una página
+
+![La vieja Maren, con lo que ya hay en el juego](gente/maren.jpg)
+
+- **Arriba:** su retrato, su oficio, dónde encontrarle y desde cuándo os conocéis. Los retratos ya existen.
+- **Quién es:** lo que tu mago sabe, escrito de su mano. Empieza con una frase y crece con lo que vivís.
+- **Lo que cuentan:** lo que otros dicen de esa persona. Ysolde ya te cuenta que Maren fue maga de batalla, y hoy esa frase se pierde. Así hablar con la gente sirve de algo.
+- **Entre nosotros:** el hilo de todo lo que habéis hecho, por orden: misiones, apuros, lo que te enseñó. Lo que tienes pendiente va marcado, con un botón a la misión.
+
+En la lista, un «!» señala a quien tiene algo pendiente contigo. Y desde Misiones, el nombre de quien te la dio abre su página.
+
+## Cadenas de misiones
+
+Cada misión de una cadena es un punto más del hilo. No diría cuántas quedan: solo lo hecho y lo que te pide ahora. Tobin ya tiene una cadena de cuatro, así que se puede ver desde el primer día.
+
+## La relación, cuando llegue
+
+![Cómo podría verse más adelante: las misiones marcadas como EJEMPLO son inventadas](gente/futuro.jpg)
+
+- **Con palabras y no con una barra:** por ejemplo, *os conocéis*, *hay confianza*, *amistad*, y hacia el otro lado *distancia* y *no quiere verte*. Una barra convierte a las personas en un número que rellenar; pocos pasos grandes encajan mejor con el resto del juego.
+- **Sube por lo que hacéis juntos**, no por hablar muchas veces ni por regalos.
+- **Es distinta de la reputación**, que es lo que piensa un sitio entero. Un pueblo puede temerte y Wick seguir de tu lado.
+- **Cada paso debería traer algo:** una confidencia, una misión, un favor. Sin eso no la pondría, y por eso no saldría en la página hasta que exista.
+
+## Qué prepararía ya
+
+Lo importante es **empezar a apuntar desde ahora** lo que pasa con cada persona: cuándo la conociste, qué hicisteis y cómo acabó. Cuando llegue la relación, saldrá de ese historial, y las partidas de hoy no empezarán de cero.
+
+- **Primera versión:** la pestaña, las 18 páginas, el hilo, lo que cuentan los demás y los enlaces con Misiones.
+- **Partidas guardadas:** casi todo se puede reconstruir (misiones, apuros, lo que te enseñaron, el gremio, las farolas). Lo que no se sabe es cuándo pasó; en esos casos no se diría.
+- **Más adelante:** la relación, los forajidos con nombre y el diario por orden.
+
+## Lo que me preocupa
+
+1. **Son textos que hay que mantener.** Cada personaje nuevo con peso necesita los suyos. Haría que el juego avise en las pruebas si falta alguno.
+2. **No debe repetir Misiones.** Allí está qué hacer ahora; aquí, quién te lo pidió y qué hicisteis. El hilo se queda en una línea por misión.
+3. **Los secretos.** Una página nunca puede contar algo que no hayas visto u oído.
+
+## Lo que tienes que decidir tú
+
+- **¿El nombre?** Recomiendo «Gente»: es corto y suena a diario. «Personajes» suena a menú.
+- **¿Los forajidos con nombre aquí o en el Bestiario?** Recomiendo aquí.
+- **¿La relación con palabras o con un nivel que se vea subir?** Recomiendo palabras. No hace falta decidirlo todavía.
