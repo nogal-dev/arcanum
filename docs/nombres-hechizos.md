@@ -28,7 +28,7 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado. Con nombre: los or
 |---|---|---|
 | Fuego | Bola ígnea | Fireball |
 | Agua | Perla marina | Sea Pearl |
-| Tierra | Pedrusco, o Mole pétrea (por confirmar) | Hurled Rock |
+| Tierra | Pedrusco | Hurled Rock |
 | Viento | Bala eólica | Wind Bullet |
 | Relámpago | Centella | Ball Lightning |
 | Acero | Cuchilla voladora | Flying Blade |

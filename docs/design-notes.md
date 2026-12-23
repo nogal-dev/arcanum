@@ -112,6 +112,7 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
 ### Later: a cone form, and names for spells (owner, 23 December)
 
 - **A cone** (idea for later; the owner doesn't want more forms for now). No form is one: the only cone is the water orb's splash behind its target. The channel is a narrow stream at one enemy and the wave an arc that travels. It would be the breath: short, wide, held or in one puff.
+- **Special forms, and summoning** (owner's idea; for later, not designed). Some forms could come from outside the grid: born of no others, taught by nobody but one mage or a secret order, after a chain of side missions, and found nowhere else. The first would be summoning, so secret that hardly anyone practises it, so you can't pick it up from the world by facing it. To settle when it is designed (my notes): your elements still decide what comes (ten creatures or one that changes), what you do while it fights, since nothing plays itself, and how its mastery grows with no one to learn it from. The Circle of Ash already has a summoner in its hall, who only talks ("most of them were never born"): a thread to pull.
 - **Names for spells:** each spell its own name, found by casting it, that you can change; the bestiary uses yours. Effects first, names after: only the orb and the lance, which have their effects, have their names; the rest keep the plain one until their form is designed (`docs/nombres-hechizos.md`). Not built.
 
 ## 5. Enemies
