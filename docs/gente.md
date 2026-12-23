@@ -18,7 +18,7 @@ Lo que no existe es un diario en el sentido de contar tu historia por orden. Pod
 
 ## Quién tiene página
 
-Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una misión, te enseña, le ayudas (o le fallas) o te juzga. Hablar no basta.
+Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una misión, te enseña, le ayudas (o le fallas) o te juzga. Hablar no basta, y pelear tampoco.
 
 | Dónde | Hoy tendrían página | Por qué |
 |---|---|---|
@@ -30,7 +30,7 @@ Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una 
 
 - Son 18. Panaderos, sastres y guardias se quedan fuera hasta que tengan algo contigo. Entonces entran solos.
 - **Sin huecos con «?» ni contador**, al revés que en el Bestiario. La gente no es una colección, y un hueco te diría que falta alguien por conocer.
-- **Los forajidos con nombre irían aquí**, y no en el Bestiario como habíamos pensado: tienen historia, y lo que hiciste con ellos (asesinado, perdonado, entregado) es justo lo que guarda esta página. En el Bestiario se quedan los comunes.
+- **Los forajidos con nombre van en el Bestiario** (dueño, 23 de diciembre): si solo los atrapas, los entregas o acabas con ellos, son enemigos. Uno entra en Gente el día que haya trato con él: lo sueltan, te lo encuentras y te pide algo, por ejemplo. Entonces su página empieza por lo que pasó entre vosotros, y la del Bestiario se queda como está.
 
 ## Qué dice una página
 
@@ -62,7 +62,7 @@ Lo importante es **empezar a apuntar desde ahora** lo que pasa con cada persona:
 
 - **Primera versión:** la pestaña, las 18 páginas, el hilo, lo que cuentan los demás y los enlaces con Misiones.
 - **Partidas guardadas:** casi todo se puede reconstruir (misiones, apuros, lo que te enseñaron, el gremio, las farolas). Lo que no se sabe es cuándo pasó; en esos casos no se diría.
-- **Más adelante:** la relación, los forajidos con nombre y el diario por orden.
+- **Más adelante:** la relación, algún forajido que vuelva y el diario por orden.
 
 ## Lo que me preocupa
 
@@ -73,5 +73,4 @@ Lo importante es **empezar a apuntar desde ahora** lo que pasa con cada persona:
 ## Lo que tienes que decidir tú
 
 - **¿El nombre?** Recomiendo «Gente»: es corto y suena a diario. «Personajes» suena a menú.
-- **¿Los forajidos con nombre aquí o en el Bestiario?** Recomiendo aquí.
 - **¿La relación con palabras o con un nivel que se vea subir?** Recomiendo palabras. No hace falta decidirlo todavía.
