@@ -12,6 +12,10 @@ const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.
 ## the right hand; a left-handed mage is the same sprite mirrored. book: still or walking, the grimoire floating over
 ## one hand; cast: the other hand forward, while you cast or hold a spell; run: the hands swinging, the book closed.
 const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts (book pose)
+const PUT_AWAY := 4.0        # seconds with nothing going on before your grimoire goes back to your belt
+const TAKE := .34            # seconds it flies to your hand (a cast makes it twice as fast; no spell waits for it)
+const RETURN := .55          # and back to your belt
+const LEAF := .2             # seconds it takes to open or shut
 const STRIDE := .3             # seconds per running stride (the run pose's hands swap)
 const WALK := 190.0
 
@@ -35,7 +39,11 @@ var zone: Zone
 var _look: Node2D
 var _sprite: Sprite2D
 var _book: Node2D
-## The pose shown (book, cast or run) and its variant ("1".."3").
+var _belt: Node2D   # the grimoire while it hangs from your belt, under your robe's edge
+## Where your grimoire is: 0 on your belt, 1 shut in your hand, 2 open in it. It moves from one to the next by itself.
+var book_at := 0.0
+var _busy := 0.0    # seconds until you put it away
+## The pose shown (rest, book, cast or run) and its variant ("1".."3").
 var pose := "book"
 var pose_var := "1"
 var _var_left := 4.0
@@ -69,6 +77,10 @@ func _ready() -> void:
 	add_child(cs)
 	_look = Node2D.new()
 	add_child(_look)
+	_belt = Node2D.new()
+	_belt.scale = Vector2.ONE * SPR
+	_belt.draw.connect(_draw_belt)
+	_look.add_child(_belt)
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
 	_sprite.offset = Vector2(-71, -72)
@@ -235,6 +247,7 @@ func _process(dt: float) -> void:
 	_look.rotation = (Grip.held.way.angle() if Grip.pushing() else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
+	_carry_book(dt, held)
 	_pick_pose(dt)
 	modulate.a = .5 if iframes > 0 else 1.0
 	# a short trail while running
@@ -244,6 +257,26 @@ func _process(dt: float) -> void:
 	elif not _trail.is_empty(): _trail.pop_front()
 	queue_redraw()
 	_book.queue_redraw()
+	_belt.queue_redraw()
+
+
+## Do you need your grimoire in hand? While you cast, hold a spell or conjure, and while a creature has noticed you
+## (so the book tells you before you see it), and a few seconds more. With both hands on something, never.
+func needs_book(held := false) -> bool:
+	return not Grip.busy() and (held or Run.book_lit > 0 or Run.fight > 0 or Run.conj.open or Run.conj.cast >= 0)
+
+
+## Your grimoire between your belt and your hand: it flies over shut, and opens once it is there.
+func _carry_book(dt: float, held: bool) -> void:
+	_busy = PUT_AWAY if needs_book(held) else 0.0 if Grip.busy() else maxf(0, _busy - dt)
+	var to := 0.0 if _busy <= 0 else 1.0 if running else 2.0
+	var was := book_at
+	var quick := 2.0 if Run.book_lit > .5 else 1.0
+	# one leg at a time, so it never opens on the way
+	if to > book_at: book_at = minf(1.0, book_at + dt * quick / TAKE) if book_at < 1 else minf(to, book_at + dt * quick / LEAF)
+	elif to < book_at: book_at = maxf(maxf(1.0, to), book_at - dt / LEAF) if book_at > 1 else maxf(to, book_at - dt / RETURN)
+	if was < 1 and book_at >= 1 and to > 1: Sound.play("page", position, -6)
+	elif was > 0 and book_at <= 0: Sound.play("book_close", position, -10)
 
 
 ## Which pose to show: running swings the hands stride by stride; a fresh cast puts a hand forward (in one of
@@ -265,6 +298,9 @@ func _pick_pose(dt: float) -> void:
 	elif Run.book_lit > .35:
 		want = "cast"
 		if pose != "cast" or Run.book_lit > _lit_was + .2: v = str(randi() % 3 + 1)
+	elif book_at < .5 and _busy <= 0:
+		want = "rest"
+		v = "1"
 	else:
 		want = "book"
 		_var_left -= dt
@@ -297,12 +333,18 @@ func _draw_labels() -> void:
 			si += 1
 
 
+## Your grimoire on your belt (the strap and its sway as you walk), under your robe's edge.
+func _draw_belt() -> void:
+	if book_at > .08: return
+	var sway := sin(_t * TAU / (STRIDE * 2.4)) * .09 if velocity.length() > 20 else 0.0
+	HeldBook.hung(_belt, SIZE.get(Save.d.get("race", "human"), 1.0), hand_side(), HeldBook.growth(), HeldBook.ribbons(), sway)
+
+
 ## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
 ## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
-	# (put away while your hands are on something)
-	if Grip.busy(): return
+	if book_at <= .08: return
 	var side := hand_side()
 	var key := pose + pose_var
 	var held := false
@@ -314,7 +356,14 @@ func _draw_book() -> void:
 				form = sl.form
 				break
 	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
-	HeldBook.on_hands(_book, palm(race, key, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, 0.0 if running else 1.0,
+	if book_at < 1:
+		var sc: float = SIZE.get(race, 1.0)
+		var hand := palm(race, "book1" if pose == "rest" or Grip.busy() else key, "book")
+		HeldBook.flying(_book, HeldBook.palm_spot(hand, sc, side, 0.0), sc, side, smoothstep(0.0, 1.0, book_at), col if Run.gem_el != null else Color("#ffe2a0"),
+				HeldBook.growth(), HeldBook.ribbons())
+		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, Run.book_lit)
+		return
+	HeldBook.on_hands(_book, palm(race, key, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, book_at - 1,
 			str(form if form != null else "orb"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
 			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
 			Run.book_lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)

@@ -9,6 +9,7 @@
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
 // With 'hands' after the out dir (v0.98, Cartographer v997+): only the poses with both hands on something, push (three
 // variants) and carry (two), in every race, robe and cloak, added to what is there.
+// With 'rest' (v0.107): only the mage with nothing in hand (the wizard's plain pose), as ...-rest1.png.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS; 'cloaks': only the mage in the Order's cloaks
@@ -82,6 +83,16 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);
+      return;
+    }
+    // The mage with nothing in hand, arms by the sides (v0.107): the wizard's plain pose, in every race, robe and cloak.
+    if (GODOT && ONLY === 'rest') {
+      let n = 0;
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) for (const cloak of ['', 'order1', 'order2', 'order3', 'ash1', 'ash2', 'ash3']) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec0, staff: 'none', ...(cloak ? { cloak } : {}) }), path.join(outDir, `${name0}${cloak ? '-' + cloak : ''}-rest1.png`));
+        n++;
+      }
+      console.log('wrote', n, 'mages with free hands');
       return;
     }
     if (GODOT && ONLY === 'hands') {

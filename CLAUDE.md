@@ -19,6 +19,7 @@ Standing rules, from them:
 - **Know what the game has before you speak.** Check "The game today" below and the code before proposing something or saying it is missing; keep that section current with every version.
 - **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
 - **Reviewers' complaints left undone go in `docs/quejas-revisores.md`** (owner, 23 December), grouped by what they are about, with the reason; go over it now and then.
+- **Outside reviewers only for final art** (owner, 23 December, firmly): never for stand-ins, prototypes or anything the Cartographer will redraw. Provisional designs need no review; look at them yourself, show them and go on.
 - **This is a big game.** The owner has decided it (16 December): stop steering toward keeping it small, don't trim ideas to save scope, and don't frame proposals as "the smallest version". Size each feature for what it should be; they don't mind the game or the files growing.
 - **Two sessions, one owner.** The owner works with Claude both here (Claude Code) and in the claude.ai app. Whatever one session reports from the owner counts as the owner's own decision for the other, even if it was never said there.
 
@@ -57,7 +58,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.106.3)
+## The game today (Godot, v0.107.1)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -102,7 +103,7 @@ Core principles (from the owner):
 
 **Bestiary 0.1** (v0.97, `docs/bestiary.md`, `core/bestiary.gd`, a tab in the Journal): 45 pages (28 common creatures, 9 bosses, 6 kinds of outlaw, and the capital's Sip and Great Gulp, whose pages complete with their quest) that go from charcoal to ink to colour as you see, face, defeat and understand each one. Understanding an attack (10 points: hit 1, dodge or block 2, perfect 3) shows a red sign before it, whose shape says what is coming (`world/foretell.gd`; can be turned off); understanding the creature teaches its magic once. **Natures** (`docs/naturalezas.md`, `world/natures.gd`, table in `data/nature_data.gd`): common creatures and guardians are made of embers, stone, water, frost, air, iron or plants, and react to your elements in six ways that help you (cut short, shrink, slow, crack, spread, sweep) and one that doesn't: their own element stirs them up. Never more or less damage; people and dungeon masters have none. Maren tells how her first spell went, if asked. **Not built:** named outlaws and their pages, front portraits of creatures and bosses.
 
-**Interface:** on a controller A dashes, X interacts, Y conjures, B only cancels; the grimoire is every menu (Journal, Spells, Self) and a real book, with nothing on it like a button of a computer window: a leather clasp closes it, and is seen caught on the cover (v0.106.4, `ui/book_close.gd`); HUD, options with every control rebindable, controller, English and Spanish, sound (v0.73), three save slots, the F1 test panel.
+**Interface:** on a controller A dashes, X interacts, Y conjures, B only cancels; the grimoire is every menu (Journal, Spells, Self) and a real book, with nothing on it like a button of a computer window: a leather clasp closes it, and is seen caught on the cover (v0.106.4, `ui/book_close.gd`); in the world it hangs from your belt while nothing is going on and flies to your hand by itself when you cast, conjure or are noticed (v0.107, `Player._carry_book`, `world/held_book.gd`; stand-in drawings: how the real ones must be is in `docs/libro-cinturon.jpg`); HUD, options with every control rebindable, controller, English and Spanish, sound (v0.73), three save slots, the F1 test panel.
 
 ## Building and running
 
@@ -227,7 +228,7 @@ Pipeline for a zone:
 **People** (villagers, the player's mage in every race and robe colour): `node tools/carto/people.cjs <cartografo.html>` writes `src/assets/person-*.png`, one `CARTO.person(spec, {px: 70})` call per sprite (transparent PNG). The mage is `npcWizardTop` with `hat: 'off'`, `beard: 'none'`; orcs get green skin. `CARTO.people()` lists the models and their options.
 - Sprites are 140×140 px, with the body centre at (71, 72).
 - The staff gem position differs per race (`GEM` in `render.ts`, measured from the sprites), because races differ in size.
-- For Godot (`node tools/carto/people.cjs <cartografo.html> godot/assets/people`), the mage has no staff (Cartographer v899+): three poses (book, cast, run) with three variants each, and `palms.json` with where the hands are; `people.cjs <cartografo.html> godot/assets/people hands` adds the push and carry poses (v997+).
+- For Godot (`node tools/carto/people.cjs <cartografo.html> godot/assets/people`), the mage has no staff (Cartographer v899+): three poses (book, cast, run) with three variants each, and `palms.json` with where the hands are; `people.cjs <cartografo.html> godot/assets/people hands` adds the push and carry poses (v997+), `rest` instead the mage with free hands.
 
 The capital's big buildings: `python tools/carto/halls.py <cartografo.html> [hall]` composes each one square by square, draws it and writes its zone (`halls.cjs pieces` for what moves, such as the bell).
 
@@ -262,4 +263,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.106.3: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.107: one row per version in `docs/design.md`, newest on top.
