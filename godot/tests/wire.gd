@@ -4,7 +4,7 @@ extends RefCounted
 
 var t
 const T := 48.0
-const PARTS := ["ask", "carts", "rules", "rounds", "elements", "better", "after", "sights"]
+const PARTS := ["ask", "carts", "rules", "rounds", "copper", "elements", "better", "after", "sights"]
 
 
 func run(runner) -> void:
@@ -205,8 +205,40 @@ func _rounds() -> void:
 	t.check(W.pull >= 0, "all three in one go: the copper")
 	await t.step(80)
 	await _shot("wire-copper.png")
-	t.check(await _until(func(): return Wireworks.state() == "ready", 600), "and the wire is drawn")
-	t.check(Wireworks._d().el == "water" and Wireworks._d().at.size() == 3, "your element and your plates are kept")
+	t.check(await _until(func(): return Wireworks.state() == "ready", 900), "and the wire is drawn")
+	t.check(Wireworks._d().el == "water" and Wireworks._d().at.size() == 3 and not Wireworks._d().has("run"), "your element and your plates are kept")
+
+
+## The copper as it is drawn, moment by moment, and what is left of it for those who go before it ends.
+func _copper() -> void:
+	await _in({"state": "on", "round": 2})
+	var W: Dictionary = Wireworks.w
+	var b := Wireworks.bead()
+	var q := _cart(0)
+	W.ring = b.y + (q.p.y - b.y) * (b.x - Wireworks.ring().x) / (b.x - q.p.x) + 5
+	W.slid = true
+	await t.step(3)
+	_on(1, 106.9)
+	_on(2, 110.4)
+	await t.step(20)
+	Run.P.position = Wireworks.ring() + Vector2(-24, 4)
+	for c in W.carts: c.hole = "water"
+	Wireworks._through({"a": Wireworks.ring(), "u": Vector2.RIGHT, "el": "water", "n": 3, "d": 900.0, "stops": [], "b": b, "over": -1.0})
+	var p := WireData.PULL
+	var start := Wireworks._pulled(0.0)
+	var end := Wireworks._pulled(1e6)
+	t.check(start.left == 1.0 and start.u == 0.0 and end.left == 0.0 and end.u == 1.0, "the thick wheel empties and the small one fills")
+	t.check(Wireworks._d().get("run") == true and Wireworks._d().at.size() == 3, "it is kept from the first moment")
+	for k in 7:
+		var when: float = [1.5, p.through + .3, 4.6, 6.4, 8.2, 9.3, 10.9][k]
+		await _until(func(): return W.pull >= when, 700)
+		await t.shot("wire-pull%d.png" % k)
+	t.check(await _until(func(): return Wireworks.state() == "ready", 300), "and then it is done")
+	await t.step(30)
+	await t.shot("wire-pull7.png")
+	# leaving while it runs doesn't lose it
+	await _in({"state": "on", "round": 2, "run": true, "el": "fire", "ring": 91.18 * T, "at": [[102.2, 90.9], [106.9, 90.55], [110.4, 90.3]]}, Vector2(103.4, 91.0))
+	t.check(Wireworks.state() == "ready" and Save.d.quests.wire.state == "ready", "whoever left while it ran finds it done")
 
 
 func _elements() -> void:

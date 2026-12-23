@@ -46,6 +46,10 @@ static func lay(_world: GameWorld, zone: Zone) -> void:
 	w = {}
 	if zone.id != "workshops": return
 	w = {"carts": [], "ring": WireData.RING.first * WireData.T, "practice": false, "shot": {}, "bits": [], "wait": 0.0, "then": "", "said": -9.0, "away": 0.0, "bead": -9.0, "warm": -9.0, "dark": 0.0, "pull": -1.0, "turn": 0.0, "look": Vector2.ZERO, "slid": false, "fog": []}
+	if _d().has("run"):
+		_d().erase("run")
+		_d().state = "ready"
+		Commission.ready(WireData.QUEST)
 	if state() in ["ready", "done"] and _d().ring > 0: w.ring = float(_d().ring)
 	for i in 3: w.carts.append(_cart(zone, i))
 	_set_out(false)
@@ -328,12 +332,24 @@ static func _through(s: Dictionary) -> void:
 		_shout("done", true)
 		w.pull = 0.0
 		w.pull_el = s.el
-		w.wait = 5.0
+		w.wait = 0.0
+		for v in WireData.PULL.values(): w.wait += v
+		if not w.practice:                                    # (kept already: whoever leaves while it runs has done it all the same)
+			_keep()
+			Save.save()
 		w.then = "copper"
 	else:
 		_shout("good", true)
 		w.wait = 2.2
 		w.then = "round"
+
+
+static func _keep() -> void:
+	var d := _d()
+	d.run = true
+	d.el = w.pull_el
+	d.ring = w.ring
+	d.at = w.carts.map(func(q): return [q.p.x / WireData.T, q.p.y / WireData.T])
 
 
 ## What comes after a shot.
@@ -353,10 +369,9 @@ static func _next() -> void:
 				w.pull = -1.0
 				for q in w.carts: q.hole = ""
 			else:
+				d.erase("run")
 				d.state = "ready"
-				d.el = w.pull_el
-				d.ring = w.ring
-				d.at = w.carts.map(func(q): return [q.p.x / WireData.T, q.p.y / WireData.T])
+				w.pull = -1.0
 				Commission.ready(WireData.QUEST)
 	w.then = ""
 
@@ -392,10 +407,11 @@ static func update(dt: float) -> void:
 			Run.txt(q.p.x, q.p.y - 40, T(WireData.HOT), "#ff9a6a")
 	w.dark = maxf(0, w.dark - dt)
 	if w.pull >= 0:
-		w.pull = minf(1, w.pull + dt / 3.2)
+		_draws(dt)
 		var o: Vector2 = Run.P.position - ring()             # (out of the way of the copper)
-		if w.pull < .5 and o.x < 14 and o.x > -110 and absf(o.y) < 40: Run.P.position.y = move_toward(Run.P.position.y, w.ring + (-41 if w.ring > 89.4 * WireData.T else 41), 190 * dt)
-	w.look = (w.look as Vector2).lerp(LOOK if working() and Run.P.position.distance_to(ring()) < 230 else Vector2.ZERO, 1 - exp(-2.5 * dt))
+		if w.pull < 1.8 and o.x < 14 and o.x > -110 and absf(o.y) < 40: Run.P.position.y = move_toward(Run.P.position.y, w.ring + (-41 if w.ring > 89.4 * WireData.T else 41), 190 * dt)
+	var far: Vector2 = house().get_center() - Run.P.position          # (both wheels in sight while the copper runs)
+	w.look = (w.look as Vector2).lerp(far if w.pull >= 0 and house().grow(150).has_point(Run.P.position) else LOOK if working() and Run.P.position.distance_to(ring()) < 230 else Vector2.ZERO, 1 - exp(-2.5 * dt))
 	if not w.shot.is_empty(): _fly(dt)
 	elif w.wait > 0:
 		w.wait -= dt
@@ -406,13 +422,77 @@ static func update(dt: float) -> void:
 	_settle(dt)
 	# gone from the house for a while, everything goes back to where the round began
 	w.away = 0.0 if house().grow(60).has_point(Run.P.position) else w.away + dt
-	if w.away > 1.5 and w.shot.is_empty():
+	if w.away > 1.5 and w.shot.is_empty() and w.pull < 0:
 		w.away = -1e9
 		w.practice = false
 		w.wait = 0.0
 		w.then = ""
 		w.pull = -1.0
 		_set_out(false)
+
+
+## The copper as it runs: its end rings at each plate, the wheels are heard to turn, and the bar's skin comes off in flakes.
+static func _draws(dt: float) -> void:
+	var p := WireData.PULL
+	var was := _pulled(w.pull)
+	var t0: float = w.pull
+	w.pull += dt
+	var is_ := _pulled(w.pull)
+	var plates := _by_x()
+	var far := 0.0
+	for i in plates.size() + 1:
+		far += is_.pts[i].distance_to(is_.pts[i + 1])
+		if i == 0: continue
+		var q: Dictionary = plates[i - 1]
+		var at: Vector2 = q.p + Vector2(PLATE_X, 0)
+		if was.hi < far and is_.hi >= far:
+			q.flash = .6
+			Sound.play("latch", at, -1, 1.1 + .25 * i)
+			_spray(at, Vector2.RIGHT, 5, COPPER, .7)
+		if is_.u > 0 and is_.lo < far and randf() < dt * WireData.FLAKES[q.size] * .5:
+			var side := 1 if randf() < .5 else -1
+			w.bits.append({"p": at + Vector2(-5, side * 4), "v": Vector2(randf_range(-50, 25), side * randf_range(70, 130)), "a": randf() * TAU, "s": randf_range(-12, 12), "t": .55, "c": SKIN.lerp(COPPER, randf() * .7), "r": randf_range(1.4, 2.8)})
+	var end := sq(DRUMS[1])
+	var over: float = p.through + p.hook + p.wind + p.tail
+	if t0 < p.through and w.pull >= p.through: Sound.play("latch", end, 1, 1.0)
+	if int(was.left * WireData.TURNS[0] * 2 + .01) != int(is_.left * WireData.TURNS[0] * 2 + .01): Sound.play("creak", sq(DRUMS[0]), -8, .8)
+	if int(was.u * WireData.TURNS[1]) != int(is_.u * WireData.TURNS[1]): Sound.play("latch", end, -11, 2.1)
+	if t0 < over and w.pull >= over: Sound.play("bell", end, -5, 1.7)
+
+
+## Soft at both ends, even in between.
+static func _even(x: float) -> float:
+	var a := .14
+	if x < a: return x * x / (2 * a * (1 - a))
+	if x > 1 - a: return 1 - (1 - x) * (1 - x) / (2 * a * (1 - a))
+	return (x - a / 2) / (1 - a)
+
+
+## Where a line from `to` touches a wheel wound as far as r.
+static func _touch(c: Vector2, to: Vector2, r: float, side: int) -> Vector2:
+	return c + Vector2.from_angle((to - c).angle() + side * acos(minf(1, r / c.distance_to(to)))) * r
+
+
+## The copper t seconds after it is hooked: the points it goes by, from which (lo) to which (hi) of its way there is any,
+## how much is left on the thick wheel and how much the small one has taken up (u), and how far out each is wound.
+static func _pulled(t: float) -> Dictionary:
+	var p := WireData.PULL
+	var wind: float = p.wind + p.tail
+	var u := _even(clampf((t - p.through - p.hook) / wind, 0, 1))
+	var spent := _even(p.wind / wind)
+	var out := {"u": u, "left": 1 - minf(1, u / spent)}
+	out.ra = 12 + 10 * WireData.TURNS[0] * out.left
+	out.rb = 11 + 2.9 * WireData.TURNS[1] * u
+	var end := sq(WireData.ROUNDS[2].bead)
+	out.pts = [_touch(sq(DRUMS[0]), ring(), out.ra, 1), ring()]
+	for q in _by_x(): out.pts.append(q.p + Vector2(PLATE_X, 0))
+	out.pts.append(end)
+	out.pts.append(_touch(sq(DRUMS[1]), end, out.rb, -1))
+	var long := 0.0
+	for i in out.pts.size() - 1: long += out.pts[i].distance_to(out.pts[i + 1])
+	out.hi = 14 + (long - 14) * _even(clampf(t / p.through, 0, 1))
+	out.lo = long * maxf(0, u - spent) / (1 - spent)
+	return out
 
 
 static func _shout(what: String, now := false) -> void:
@@ -492,6 +572,7 @@ static func practise() -> void:
 const INK := Color("#18141a")
 const BRASS := Color("#d9a441")
 const COPPER := Color("#d07f45")
+const SKIN := Color("#8a5136")                  # the bar's skin, before the first plate
 const LOOK := Vector2(150, 0)
 const DRUMS := [[96.0, 90.0], [114.0, 90.0]]     # the two wheels of the house's picture
 const DRUM := 40.0                              # and what turns of them
@@ -537,7 +618,10 @@ func _draw() -> void:
 		for k in s.n: _circle(s.stops[k].q.p, 38, a)
 	for q in W.carts: if q.here: _bed(q)
 	if Wireworks.working(): _stand()
-	if W.pull >= 0 or Wireworks.state() == "ready": _copper(1.0 if W.pull < 0 else W.pull)
+	var mine: bool = Wireworks.state() in ["ready", "done"] and not W.practice
+	var run := Wireworks._pulled(1e6 if Wireworks.state() == "ready" else W.pull)
+	for q in W.carts: if q.here: _flakes(q, 1.0 if mine else minf(1, run.u * 1.25))
+	_copper(run, mine)
 	if not s.is_empty() and s.el != "earth": _lance(s)
 	for q in W.carts: if q.here: _funnel(q)
 	if Wireworks.working(): _string(W)
@@ -545,13 +629,16 @@ func _draw() -> void:
 	var u := Vector2.from_angle(Wireworks.slant())
 	if not s.is_empty(): if s.el not in ["earth", "plant"] and s.d > 24: _mouth(s)
 	if s.is_empty() and W.pull < 0 and Wireworks.working(): _thread(Wireworks.ring() + u * 11, Wireworks.ring() + u * 24)
-	if W.pull > .2 or Wireworks.state() == "ready": for v in [u, (Wireworks.ring() - _leaves(Wireworks.sq(DRUMS[0]))).normalized() * -1]:
+	var to_ring: float = run.pts[0].distance_to(run.pts[1])
+	if W.pull >= 0 and run.hi > to_ring + 26 and run.lo < to_ring - 26: for v in [(run.pts[2] - run.pts[1]).normalized(), (run.pts[0] - run.pts[1]).normalized()]:
 		_bar(Wireworks.ring() + v * 11, Wireworks.ring() + v * 23, 8.8, true)
-		_bar(Wireworks.ring() + v * 11, Wireworks.ring() + v * 26, 8.8, false)
+		_bar(Wireworks.ring() + v * 11, Wireworks.ring() + v * 26, 8.8, false, SKIN)
 	for b in W.bits:
 		var pts := PackedVector2Array()
-		for k in 4: pts.append(b.p + Vector2.from_angle(b.a + k * TAU / 4) * b.r * (1.0 if k % 2 else .55))
+		for k in 4: pts.append(Vector2.from_angle(k * TAU / 4) * b.r * (1.0 if k % 2 else .55))
+		draw_set_transform(b.p, b.a)                             # (so small and so far from the map's corner, it can't be cut into triangles in place)
 		draw_colored_polygon(pts, Color(b.c, minf(1, b.t * 3)))
+	draw_set_transform(Vector2.ZERO)
 	for f in W.fog: for k in 3: draw_circle(f.p, (10 + 34 * (1 - f.t)) * (1 - k * .28), Color(.93, .95, .96, .2 * minf(1, f.t * 2)))
 
 
@@ -931,79 +1018,116 @@ func _circle(p: Vector2, r: float, a: float) -> void:
 	for k in 3: draw_line(p + Vector2.from_angle(k * TAU / 3 + Run.time) * r * .78, p + Vector2.from_angle((k + 1) * TAU / 3 + Run.time) * r * .78, c, 1, true)
 
 
-## The copper: off one wheel, through the ring and the three holes, and onto the other, finer after each.
-func _copper(k: float) -> void:
+## The copper: off the thick wheel, through the ring and the three holes, finer and brighter after each, and onto the small one.
+func _copper(run: Dictionary, mine: bool) -> void:
 	var W := Wireworks.w
-	var ea := Wireworks.sq(DRUMS[0])
-	var eb := Wireworks.sq(DRUMS[1])
-	var ring := Wireworks.ring()
-	var last := Wireworks.sq(WireData.ROUNDS[2].bead)
-	var spin := smoothstep(.45, 1, k) * 9.0
-	_drum(ea, spin)
-	_drum(eb, spin)
-	var pts: Array = [_leaves(ea), ring]
-	for q in Wireworks._by_x(): pts.append(q.p + Vector2(PLATE_X, 0))
-	pts.append(last)
-	pts.append(eb + Vector2(-36, -2))
-	var long := 0.0
-	for i in pts.size() - 1: long += pts[i].distance_to(pts[i + 1])
-	var left := long * smoothstep(0, .45, k)
-	var parts := []                                        # [from, to, width]
+	var a := Wireworks.sq(DRUMS[0])
+	var b := Wireworks.sq(DRUMS[1])
+	var pts: Array = run.pts
+	var going: bool = W.pull >= 0
+	var left: float = run.left
+	var full: float = 1.0 if mine else run.u
+	_drum(a, -(1 - left) * WireData.TURNS[0] * TAU)
+	_drum(b, -full * WireData.TURNS[1] * TAU)
+	var fine: float = HOLE[2] * 2 - .8
+	var wide := [8.8, 8.8, HOLE[0] * 2 - .8, HOLE[1] * 2 - .8, fine, fine]
+	var tone := [SKIN, SKIN, SKIN.lerp(COPPER, .75), COPPER, COPPER.lightened(.16), COPPER.lightened(.16)]
+	var quick := [1.0, 1.0, 2.0, 3.6, 7.0, 7.0]             # (what is squeezed comes out longer, so it goes faster)
+	var parts := []                                        # [from, to, width, colour, how fast, where it begins]
+	var far := 0.0
 	for i in pts.size() - 1:
 		var d: float = pts[i].distance_to(pts[i + 1])
-		if left > 0: parts.append([pts[i], pts[i].lerp(pts[i + 1], minf(1, left / d)), [8.8, 8.8, HOLE[0] * 2 - .8, HOLE[1] * 2 - .8, HOLE[2] * 2 - .8, HOLE[2] * 2 - .8][mini(i, 5)]])
-		left -= d
+		var from: float = maxf(run.lo - far, 0)
+		var to: float = minf(run.hi - far, d)
+		if to > from and (going or (i == 0 and left > 0)): parts.append([pts[i].lerp(pts[i + 1], from / d), pts[i].lerp(pts[i + 1], to / d), wide[mini(i, 5)], tone[mini(i, 5)], quick[mini(i, 5)], i])
+		far += d
 	for r in parts: draw_line(r[0] + Vector2(2, 4), r[1] + Vector2(2, 4), Color(0, 0, 0, .22), r[2])
-	if parts.is_empty(): parts.append([pts[0], pts[0] + (ring - pts[0]).normalized() * 2, 8.8])
-	_coil(ea, 34.0, 1.95 * (1 - .48 * smoothstep(.5, 1, k)), 11.0, 8.8, (pts[0] - ea).angle(), parts[0][1])
-	for ink in [true, false]: for i in range(1, parts.size()): _bar(parts[i][0], parts[i][1], parts[i][2], ink)
-	if W.pull >= 0 and k > .45: for i in parts.size(): for g in 3:      # (it runs)
-		var r: Array = parts[i]
-		var h := fmod(Run.time * 2.2 + g / 3.0 + i * .3, 1.0)
-		draw_line(r[0].lerp(r[1], h * .92), r[0].lerp(r[1], minf(1, h * .92 + .09)), Color(1, .89, .75, .55), r[2] * .26, true)
-	if k > .5: _coil(eb, 35.0, 3.4 * smoothstep(.5, 1, k), 4.8, HOLE[2] * 2 - .8, PI)      # what the other wheel has taken up
+	if left > 0: _coil(a, run.ra, WireData.TURNS[0] * left, 10.0, 8.8, (pts[0] - a).angle(), parts[0][1], 1, SKIN)
+	for ink in [true, false]:
+		for r in parts: if r[5] > 0 or left <= 0: _bar(r[0], r[1], r[2], ink, r[3])
+		if going and not parts.is_empty():                   # (both its ends are round)
+			for e in ([parts[-1][1]] if run.hi < far - 1 else []) + ([parts[0][0]] if run.lo > 0 else []):
+				var r: Array = parts[-1] if e == parts[-1][1] else parts[0]
+				draw_circle(e, r[2] / 2 + (1.1 if ink else 0.0), INK if ink else r[3], true, -1, true)
+	if going and run.u > 0 and run.u < 1: for r in parts:       # (it runs)
+		var d: float = r[0].distance_to(r[1])
+		var s := fmod(run.u * 330 * r[4], 46.0)
+		while s < d:
+			var e: float = minf(d, s + 12 + r[4] * 1.8)
+			draw_polyline_colors(PackedVector2Array([r[0].lerp(r[1], s / d), r[0].lerp(r[1], (s + e) / 2 / d), r[0].lerp(r[1], e / d)]), PackedColorArray([Color(1, .9, .76, 0), Color(1, .9, .76, .55), Color(1, .9, .76, 0)]), r[2] * .42, true)
+			s += 46
+	if full > 0: _wound(b, 11 + 2.9 * WireData.TURNS[1] * full, WireData.TURNS[1] * full, (pts[-1] - b).angle(), fine)
+	if going:                                               # at the end a light of your element goes once round the reel
+		var k: float = 1 - W.wait / WireData.PULL.rest
+		if k > 0 and k < 1:
+			var col := Color(MagicData.ELEMENTS[W.pull_el].c).lightened(.45)
+			for i in 12: draw_arc(b, (run.rb + 11) / 2, -k * TAU * 1.2 - 1.0 + i * .08, -k * TAU * 1.2 + 1.0 - i * .08, 24, Color(col, .075 * sin(k * PI)), run.rb - 11, true)
 
 
-## Where the bar leaves the wheel for the ring: just where it touches it.
-static func _leaves(c: Vector2) -> Vector2:
-	var to := ring() - c
-	return c + Vector2.from_angle(to.angle() + acos(34.0 / to.length())) * 34
+## The wire as the small wheel takes it up, from its hub outward: many turns, one beside the other.
+func _wound(c: Vector2, r: float, turns: float, from: float, thick: float) -> void:
+	var pts := PackedVector2Array()
+	var n := maxi(2, int(turns * 40))
+	for i in n + 1: pts.append(c + Vector2.from_angle(from - i / 40.0 * TAU) * (r - i / 40.0 * 2.9))
+	draw_circle(c + Vector2(1.5, 2.5), r + 2, Color(0, 0, 0, .25), true, -1, true)
+	draw_polyline(pts, INK, thick + 1.8, true)
+	draw_polyline(pts, COPPER.lightened(.06), thick - .5, true)
+	if turns > 1: for k in 9:                               # the light, always from the same side
+		draw_arc(c, (r + 11) / 2, -2.2 - .8 + k * .085, -2.2 + .8 - k * .085, 16, Color(1, .92, .78, .055), r - 11, true)
+		draw_arc(c, (r + 11) / 2, .95 - .6 + k * .06, .95 + .6 - k * .06, 16, Color(1, .92, .78, .03), r - 11, true)
+
+
+## What came off the bar at a plate, on the floor on both sides of it: little curls of dark skin and a few of copper.
+func _flakes(q: Dictionary, k: float) -> void:
+	var n := int(WireData.FLAKES[q.size] * k)
+	for i in n:
+		var h: float = i + q.size * 41.7 + 1.3
+		var side := -1.0 if i % 2 else 1.0
+		var out: float = Effects.hh(h * 3.1)
+		var p: Vector2 = q.p + Vector2(PLATE_X - 5 + (Effects.hh(h * 5.7) - .5) * (30 - out * 8), side * (27 + out * out * 15))
+		var a: float = Effects.hh(h * 9.3) * TAU
+		var r: float = 1.7 + Effects.hh(h * 2.3) * 1.9
+		var col := SKIN.lerp(COPPER.lightened(.15), [0.0, .25, .5, 1.0][i % 4])
+		draw_arc(p + Vector2(.8, 1.3), r, a, a + 2.6, 7, Color(0, 0, 0, .3), 1.7, true)
+		draw_arc(p, r, a, a + 2.6, 7, INK, 2.1, true)
+		draw_arc(p, r, a, a + 2.6, 7, col, 1.2, true)
 
 
 ## A length of copper: its outline, or the metal with its light.
-func _bar(a: Vector2, b: Vector2, w: float, ink: bool) -> void:
+func _bar(a: Vector2, b: Vector2, w: float, ink: bool, col := COPPER) -> void:
 	if ink: return draw_line(a, b, INK, w + 2.2, true)
-	draw_line(a, b, COPPER, w, true)
-	draw_line(a - Vector2(0, w * .22), b - Vector2(0, w * .22), COPPER.lightened(.45), w * .3, true)
+	draw_line(a, b, col, w, true)
+	draw_line(a - Vector2(0, w * .22), b - Vector2(0, w * .22), col.lightened(.45 if col != SKIN else .28), w * .3, true)
 
 
 ## Wire wound on a wheel, from its rim inward: so many turns, so far apart, so thick. to: where it goes when it leaves
 ## the wheel.
-func _coil(c: Vector2, r: float, turns: float, apart: float, thick: float, from: float, to := Vector2.INF) -> void:
+func _coil(c: Vector2, r: float, turns: float, apart: float, thick: float, from: float, to := Vector2.INF, dir := 1, col := COPPER) -> void:
+	var shine_c := col.lightened(.45 if col != SKIN else .28)
 	var pts := PackedVector2Array()
 	if to != Vector2.INF: pts.append(to)
 	var n := maxi(2, int(turns * 44))
-	for i in n + 1: pts.append(c + Vector2.from_angle(from + i / 44.0 * TAU) * (r - i / 44.0 * apart))
+	for i in n + 1: pts.append(c + Vector2.from_angle(from + dir * i / 44.0 * TAU) * (r - i / 44.0 * apart))
 	draw_polyline(pts, INK, thick + 2.2, true)
 	draw_circle(pts[-1], thick / 2 + .9, INK, true, -1, true)
-	draw_circle(pts[-1], thick / 2, COPPER, true, -1, true)
-	draw_polyline(pts, COPPER, thick, true)
+	draw_circle(pts[-1], thick / 2, col, true, -1, true)
+	draw_polyline(pts, col, thick, true)
 	var shine := PackedVector2Array()                        # (the light comes from one side)
 	for i in n + 1:
-		var u := Vector2.from_angle(from + i / 44.0 * TAU)
+		var u := Vector2.from_angle(from + dir * i / 44.0 * TAU)
 		if u.dot(Vector2(-.6, -.8)) > .45: shine.append(c + u * (r - i / 44.0 * apart + thick * .16))
 		else:
-			if shine.size() > 1: draw_polyline(shine, COPPER.lightened(.45), thick * .3, true)
+			if shine.size() > 1: draw_polyline(shine, shine_c, thick * .3, true)
 			shine = PackedVector2Array()
-	if shine.size() > 1: draw_polyline(shine, COPPER.lightened(.45), thick * .3, true)
+	if shine.size() > 1: draw_polyline(shine, shine_c, thick * .3, true)
 	if to != Vector2.INF:                                    # (and on the straight it comes up little by little)
 		var up := Vector2(0, thick * .22)
-		draw_polyline_colors(PackedVector2Array([pts[1] - up, pts[1].lerp(pts[0], .45) - up, pts[0] - up]), PackedColorArray([Color(COPPER.lightened(.45), 0), COPPER.lightened(.45), COPPER.lightened(.45)]), thick * .3, true)
+		draw_polyline_colors(PackedVector2Array([pts[1] - up, pts[1].lerp(pts[0], .45) - up, pts[0] - up]), PackedColorArray([Color(shine_c, 0), shine_c, shine_c]), thick * .3, true)
 
 
 ## One of the house's own wheels, turned: the picture's, cut out in a circle.
 func _drum(c: Vector2, turn: float) -> void:
-	if turn <= 0: return
+	if turn == 0: return
 	if _pic == null:
 		for n in Run.zone.get_children(): if n is Sprite2D and _pic == null: _pic = n.texture
 	var size: Vector2 = Run.zone.size

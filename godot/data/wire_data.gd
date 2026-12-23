@@ -34,6 +34,13 @@ const PARKED := [[0, 100.4, 91.35], [1, 101.5, 91.35], [2, 108.6, 91.35]]
 
 ## Your lance as it goes through: how wide at first and after each plate.
 const WIDE := [21.0, 11.0, 7.0, 4.0]
+## The copper's way once the three are pierced, in seconds: its end goes through, hooks on the small wheel, the thick wheel
+## empties onto it, the tail of the bar comes after, and it rests.
+const PULL := {"through": 2.4, "hook": .5, "wind": 5.6, "tail": 1.5, "rest": 1.7}
+const TURNS := [2.2, 8.5]                        # of bar on the thick wheel, and of wire on the small one
+## A plate doesn't file the copper down: it squeezes it, and it comes out longer. What does come off is the bar's dark
+## skin, in flakes, nearly all at the first plate: how many lie by each in the end.
+const FLAKES := [34, 15, 4]
 const REACH := 260.0                             # the lance's own (Spells._lance)
 const PACE := 1250.0
 const SQUEEZE := .17                             # how long each plate holds it
