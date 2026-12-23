@@ -1126,7 +1126,7 @@ static func _mirror() -> Array:
 	mirror.add_child(img)
 	mirror.resized.connect(func(): img.position = mirror.size / 2 - img.custom_minimum_size / 2)
 	var robes := HFlowContainer.new()
-	robes.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
+	robes.add_theme_constant_override("h_separation", roundi(Kit.px(5)))
 	robes.add_theme_constant_override("v_separation", roundi(Kit.px(12)))
 	var first := true
 	for k in Rules.ROBES:
@@ -1164,9 +1164,10 @@ static func _mirror() -> Array:
 	parts += [h3(T("Grimoire hand")), sides,
 		hint(T("Your grimoire floats over one hand, open at your spell's page; the page lights up with its element as you cast."))]
 	var left := page(parts)
-	var leathers := HFlowContainer.new()
-	leathers.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
-	leathers.add_theme_constant_override("v_separation", roundi(Kit.px(12)))
+	var leathers := GridContainer.new()
+	leathers.columns = 5
+	leathers.add_theme_constant_override("h_separation", roundi(Kit.px(5)))
+	leathers.add_theme_constant_override("v_separation", roundi(Kit.px(20)))
 	var m := _swatch(Color(Rules.ROBES[robe]), lea == "robe", T("Match my robe"), func():
 		Save.d.leather = "robe"
 		save_and_refresh(), true)

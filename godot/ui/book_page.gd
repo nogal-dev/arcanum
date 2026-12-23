@@ -14,8 +14,8 @@ func _ready() -> void:
 	clip_contents = true
 	var m := MarginContainer.new()
 	m.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	m.add_theme_constant_override("margin_left", roundi(Kit.px(34)))
-	m.add_theme_constant_override("margin_right", roundi(Kit.px(22)))
+	m.add_theme_constant_override("margin_left", roundi(Kit.px(24)))
+	m.add_theme_constant_override("margin_right", roundi(Kit.px(18)))
 	m.add_theme_constant_override("margin_top", roundi(Kit.px(28)))
 	m.add_theme_constant_override("margin_bottom", roundi(Kit.px(20)))
 	add_child(m)
@@ -29,7 +29,7 @@ func _ready() -> void:
 func set_content(c: Control) -> void:
 	# a gap on the right keeps the scroll bar off the numbers at the page's edge
 	var pad := MarginContainer.new()
-	pad.add_theme_constant_override("margin_right", roundi(Kit.px(14)))
+	pad.add_theme_constant_override("margin_right", roundi(Kit.px(10)))
 	pad.size_flags_horizontal = SIZE_EXPAND_FILL
 	c.size_flags_horizontal = SIZE_EXPAND_FILL
 	pad.add_child(c)

@@ -94,8 +94,11 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 ## El grimorio: broche, cantoneras y lomo (dos revisiones, 23 de diciembre)
 
-- Con el libro abierto, las cintas de Hechizos, Yo y Diario salen de debajo del cuero; en un libro saldrían de entre las hojas, por encima del borde. *Es así desde el navegador; cambiarlo es decisión del dueño.*
 - La correa abierta es muy recta: podría caer del libro al suelo con una curva. *Se le ha separado la sombra; con curva, el texto iría torcido.*
 - Las puntadas de la correa cerrada no se curvan al llegar al canto. *Menor.*
 - El brazo de las cantoneras ocupa casi todo el ancho del cuero. *Más finas no se verían; no tocan la página.*
 - La correa morada sobre algo azul del mapa se distingue algo peor.
+- Cada cinta gira entera, como una tablilla: la tela cambiaría algo de dirección al doblar en el borde. *Con el quiebro, el texto iría en otra línea que la cinta.*
+- Con el Diario abierto, Hechizos y Yo siguen a la derecha, aunque sus hojas ya se habrían pasado. *A propósito: son botones, y así no cambian de sitio.*
+- Los iconos de las cintas son de estilos distintos (el de Hechizos, una silueta blanca; los otros dos, a color).
+- Con el libro cerrado, la distinta profundidad de las cintas casi no se ve. *No hay más canto de hojas a la vista: la tapa las cubre.*

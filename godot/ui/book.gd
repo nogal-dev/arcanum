@@ -258,18 +258,19 @@ func _build_cover() -> void:
 	clasp.place(cover.size)
 	clasp.pressed.connect(func(): open_section(sec))
 	cover.add_child(clasp)
-	_add_ribbons(Rect2(at, Vector2(w, h)), "")
 	# the back cover, a little past the pages and under the ribbons
 	var back := Control.new()
 	back.mouse_filter = MOUSE_FILTER_IGNORE
 	back.position = at
 	var lb := leather()
 	back.draw.connect(func():
-		var r := Rect2(Vector2(w / 2, 0), Vector2(w / 2 + Kit.px(10), h))
+		var r := Rect2(Vector2(w / 2, 0), Vector2(w / 2 + Kit.px(12), h))
 		for i in 4: Look.rrect(back, r.grow(Kit.px(4) * (4 - i)), Kit.px(14), Color(0, 0, 0, .07))
 		Look.rrect(back, r, Kit.px(12), lb.lerp(Color.BLACK, .62))
 		Look.rrect_line(back, r, Kit.px(12), Color(0, 0, 0, .5), 2))
 	_book.add_child(back)
+	back.size = Vector2(w, h)
+	_add_leaves(back, w - Kit.px(1), Kit.px(5), h - Kit.px(10), w + Kit.px(12), "", LEAF_SHUT)
 	_book.move_child(back, 0)
 	var v := Kit.vbox(0)
 	v.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -335,11 +336,20 @@ func _build_open() -> void:
 	spread.size = Vector2(w, h)
 	_book.add_child(spread)
 	_add_tabs(at, w)
-	_add_ribbons(Rect2(at, Vector2(w, h)), sec)
 	var night := NIGHT.has(tab)
 	_pages.clear()
 	var inner := Rect2(Vector2(Kit.px(28), Kit.px(26)), Vector2(w - Kit.px(56), h - Kit.px(52)))
 	var built := BookPages.build(self)
+	var stack := Kit.px(LEAF * 3)
+	for k in [3, 2, 1]:
+		var leaf := Leaf.new()
+		leaf.deep = k
+		leaf.left = true
+		leaf.position = Vector2(inner.position.x + stack - Kit.px(LEAF * k), inner.position.y)
+		leaf.size = Vector2(Kit.px(40), inner.size.y)
+		spread.add_child(leaf)
+	_add_leaves(spread, inner.end.x - stack, inner.position.y, inner.size.y, w, sec)
+	inner = inner.grow_individual(-stack, 0, -stack, 0)
 	for i in 2:
 		var p := BookPage.new()
 		p.night = night
@@ -409,26 +419,57 @@ func _kbd(t: String) -> Control:
 	return m
 
 
-## The three bookmarks, tucked between the pages and coming out past the edge at uneven heights, lengths and tilts.
-func _add_ribbons(r: Rect2, active: String) -> void:
-	var spots := [[.11, 148, -1.6], [.24, 134, 1.1], [.41, 156, -.6]]
-	if mode == "open": spots = [[.11, 148, -1.6], [.24, 134, 1.1], [.36, 156, -.6]]
-	for i in 3:
-		var s: String = SEC_ORDER[i]
-		var rb := Ribbon.new()
-		rb.sec = s
-		rb.on = s == active
-		rb.color = Color(SECS[s].c)
-		rb.text = tr(SECS[s].name)
-		rb.key = Controls.prompt("book_" + s) if Controls.device == Controls.Device.KEYBOARD else ""
-		rb.size = Vector2(Kit.px(spots[i][1]), Kit.px(42))
-		rb.position = Vector2(r.end.x - Kit.px(28), r.position.y + r.size.y * spots[i][0])
-		rb.rotation = deg_to_rad(spots[i][2])
-		rb.pressed.connect(func():
-			if mode == "open" and sec == s: return
-			open_section(s))
-		_book.add_child(rb)
-		_book.move_child(rb, 0)
+## The leaves of the book under the page you see, with the three bookmarks coming out from between them, each from its
+## own depth: the open section's from right under the page, the others from further down. On `on`, whose leather ends
+## at `edge`; the page (or the cover) ends at `from` and each leaf shows a little past the one above it.
+const LEAF := 7.5
+const LEAF_SHUT := 3.0
+
+func _add_leaves(on: Control, from: float, top: float, h: float, edge: float, active: String, step := LEAF) -> void:
+	var order := SEC_ORDER.duplicate()
+	if active != "":
+		order.erase(active)
+		order.push_front(active)
+	for k in [3, 2, 1]:
+		var leaf := Leaf.new()
+		leaf.deep = k
+		leaf.position = Vector2(from - Kit.px(40), top)
+		leaf.size = Vector2(Kit.px(40 + step * k), h)
+		leaf.step = step
+		on.add_child(leaf)
+		var x := from + Kit.px(step * (k - 1))
+		_add_ribbon(on, order[k - 1], x, edge, active, from + Kit.px(step * 3))
+		# the shade of what lies on it, on the ribbon and on the leaf alike
+		var shade := Control.new()
+		shade.mouse_filter = MOUSE_FILTER_IGNORE
+		shade.position = Vector2(x, top)
+		shade.draw.connect(func():
+			var d := Kit.px(step + 3)
+			shade.draw_polygon(PackedVector2Array([Vector2.ZERO, Vector2(d, 0), Vector2(d, h), Vector2(0, h)]),
+				PackedColorArray([Color(.1, .05, 0, .55), Color(.1, .05, 0, 0), Color(.1, .05, 0, 0), Color(.1, .05, 0, .55)])))
+		on.add_child(shade)
+
+
+func _add_ribbon(on: Control, s: String, from: float, edge: float, active: String, leaves: float) -> void:
+	# (how far down the book, how much longer than its words need, how tilted)
+	var spot: Array = {"spells": [.115, 8, -1.6], "self": [.235, 0, 1.3], "journal": [.385, 14, -.7]}[s]
+	var rb := Ribbon.new()
+	rb.sec = s
+	rb.on = s == active
+	rb.color = Color(SECS[s].c)
+	rb.text = tr(SECS[s].name)
+	rb.key = Controls.prompt("book_" + s) if Controls.device == Controls.Device.KEYBOARD else ""
+	# (it starts well under the leaf above it, so that its tilt never shows its end)
+	rb.tucked = Kit.px(12)
+	rb.lip = edge - from + rb.tucked
+	rb.drop = leaves - from + rb.tucked
+	rb.size = Vector2(rb.long() + Kit.px(spot[1]), Kit.px(42))
+	rb.position = Vector2(from - rb.tucked, on.size.y * spot[0])
+	rb.rotation = deg_to_rad(spot[2])
+	rb.pressed.connect(func():
+		if mode == "open" and sec == s: return
+		open_section(s))
+	on.add_child(rb)
 
 
 # ---------- drawing ----------
@@ -475,13 +516,6 @@ class Cover:
 
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
-		# the page block, cream edges showing past the cover on the right
-		var pb := Rect2(Vector2(size.x - Kit.px(25), Kit.px(5)), Vector2(Kit.px(31), size.y - Kit.px(10)))
-		Look.rrect(self, pb, Kit.px(6), Color("#efe3c6"))
-		var x := pb.position.x + Kit.px(26)
-		while x < pb.end.x - 1:
-			draw_line(Vector2(x, pb.position.y + 2), Vector2(x, pb.end.y - 2), Color("#d9c8a2"), 1)
-			x += Kit.px(2)
 		# shadow and leather
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)).grow_side(SIDE_TOP, -Kit.px(16)), Kit.px(16), Color(0, 0, 0, .05))
 		Look.rrect_tex(self, r, Kit.px(12), _tex, leather.lerp(Color.BLACK, .5))
@@ -540,9 +574,36 @@ class Spread:
 				draw_rect(Rect2(x, size.y - edge - 1, Kit.px(1.6), edge), c)
 
 
+## The edge of some leaves, seen past the page (or the leaves) on top of them.
+class Leaf:
+	extends Control
+	var deep := 1
+	var step := Book.LEAF
+	var left := false
+
+	func _ready() -> void: mouse_filter = MOUSE_FILTER_IGNORE
+
+	func _draw() -> void:
+		var c := Color("#eadcb8").darkened(.07 * (deep - 1))
+		draw_rect(Rect2(Vector2.ZERO, size), c)
+		var x := 0.0 if left else size.x
+		var way := 1 if left else -1
+		draw_line(Vector2(x + way * .5, 0), Vector2(x + way * .5, size.y), Color("#7a5f34", .8), 1)
+		if step > 5: draw_line(Vector2(x + way * (Kit.px(step * .5) + .5), 0), Vector2(x + way * (Kit.px(step * .5) + .5), size.y), Color("#7a5f34", .55), 1)
+		if not left: return
+		# the shade of what lies on it
+		var sh := x + way * Kit.px(step)
+		for k in 3: draw_rect(Rect2(sh - way * k - 1, 0, 1, size.y), Color(.25, .16, .05, .4 - .13 * k))
+
+
 ## A bookmark ribbon: a coloured strip with a notched end, an icon, the section's name and its key.
 class Ribbon:
 	extends Button
+	## Where it comes out from under the leaf above it, where the leaves end under it, and where the book does.
+	var tucked := 0.0
+	var drop := 0.0
+	var lip := 28.0
+	const NOTCH := 16.0
 	var sec := ""
 	var on := false
 	var color := Color.RED
@@ -553,6 +614,7 @@ class Ribbon:
 
 	func _ready() -> void:
 		flat = true
+		texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		focus_mode = FOCUS_NONE
 		mouse_default_cursor_shape = CURSOR_POINTING_HAND
 		pivot_offset = Vector2(0, size.y / 2)
@@ -560,18 +622,36 @@ class Ribbon:
 		mouse_exited.connect(func(): _hover = false; queue_redraw())
 
 	func _draw() -> void:
-		var dx := Kit.px(8) if _hover or on else 0.0
+		var dx := Kit.px((14 if on else 0) + (6 if _hover else 0))
 		var w := size.x + dx
 		var h := size.y
-		var poly := PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w * .88, h / 2), Vector2(w, h), Vector2(0, h)])
-		var dark := color.lerp(Color.BLACK, .45)
-		var cols := PackedColorArray()
-		for p in poly: cols.append(dark.lerp(color, clampf((p.x - Kit.px(30)) / Kit.px(18), 0, 1)))
-		draw_polygon(poly, cols)
-		draw_line(Vector2(0, 1), Vector2(w, 1), Color(1, 1, 1, .2), 1)
+		var s := Kit.px(1)
+		var poly := PackedVector2Array([Vector2(0, 0), Vector2(w, 0), Vector2(w - NOTCH * s, h / 2), Vector2(w, h), Vector2(0, h)])
+		# its shadow: close on the book, further off and softer on the ground
+		draw_colored_polygon(PackedVector2Array([Vector2(tucked, h), Vector2(lip, h), Vector2(lip, h + 3 * s), Vector2(tucked, h + 3 * s)]), Color(0, 0, 0, .3))
+		for k in 6:
+			var o := Vector2(2 + k * .5, 3 + k * 2) * s
+			draw_colored_polygon(PackedVector2Array([Vector2(lip, 0), poly[1] + o, poly[2] + o, poly[3] + o, Vector2(lip, h) + Vector2(0, o.y)]), Color(0, 0, 0, .085))
+		var c := color.lightened(.08) if _hover else color
+		draw_colored_polygon(poly, c)
+		# cloth: its threads, a hem woven tighter along each side, and two soft folds
+		for k in range(1, 14): draw_line(Vector2(0, k * h / 14), Vector2(w - NOTCH * s * (1 - absf(k / 7.0 - 1)) - 1.5 * s, k * h / 14), Color(0, 0, 0, .07) if k % 2 else Color(1, 1, 1, .045), 1, true)
+		for y in [4.5 * s, h - 4.5 * s]: draw_line(Vector2(0, y), Vector2(w - 5 * s, y), Color(c.darkened(.4), .55), 1, true)
+		for q in [[.52, .1], [.8, .08]]:
+			var fx: float = lip + (w - lip) * q[0]
+			_shade(fx - 9 * s, fx, 0, q[1])
+			_shade(fx, fx + 5 * s, q[1], 0)
+		# where it drops from the leaves to the leather, and from the leather to the ground
+		if drop > tucked + 2 * s:
+			_shade(drop - 3 * s, drop + 1 * s, 0, .26)
+			_shade(drop + 1 * s, drop + 7 * s, .26, 0)
+		_shade(lip - 5 * s, lip + 1 * s, 0, .38)
+		_shade(lip + 1 * s, lip + 14 * s, .38, 0)
+		poly.append(poly[0])
+		draw_polyline(poly, c.darkened(.32), 1.3, true)
 		var f := Look.BODY_BOLD
 		var fs := Kit.fs(14)
-		var x := Kit.px(44) + dx
+		var x := lip + Kit.px(14) + dx * .5
 		var mid := h / 2
 		_icon(Vector2(x + Kit.px(9), mid))
 		x += Kit.px(26)
@@ -584,6 +664,16 @@ class Ribbon:
 			var kr := Rect2(Vector2(x, mid - Kit.px(8)), Vector2(kw, Kit.px(16)))
 			Look.rrect(self, kr, Kit.px(3), Color(0, 0, 0, .35))
 			Ink.draw(self, Look.BODY_BOLD, ks, key, kr.get_center(), Color(1, 1, 1, .8))
+
+	## How long it has to be for its words, with some room before the notch.
+	func long() -> float:
+		var l := lip + Kit.px(14 + 26 + 10 + NOTCH) + Look.BODY_BOLD.get_string_size(text, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(14)).x
+		if key != "": l += Kit.px(14) + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(10)).x
+		return l
+
+	func _shade(a: float, b: float, da: float, db: float) -> void:
+		draw_polygon(PackedVector2Array([Vector2(a, 0), Vector2(b, 0), Vector2(b, size.y), Vector2(a, size.y)]),
+			PackedColorArray([Color(0, 0, 0, da), Color(0, 0, 0, db), Color(0, 0, 0, db), Color(0, 0, 0, da)]))
 
 	func _icon(c: Vector2) -> void:
 		match sec:

@@ -12,6 +12,7 @@ static func texture(id: String) -> Texture2D:
 	var svg := '<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512"><path fill="#fff" d="%s"/></svg>' % IconData.ICON_PATHS[id]
 	var img := Image.new()
 	img.load_svg_from_string(svg, PX / 512.0)
+	img.generate_mipmaps()  # (for what draws them small and asks for them, such as the bookmarks)
 	var t := ImageTexture.create_from_image(img)
 	_tex[id] = t
 	return t
