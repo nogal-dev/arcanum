@@ -15,6 +15,7 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 
 - **El nombre suena a lo que ves salir** (dueño): un orbe es algo que se lanza, no una zona ni un soplo; un virote es lanza, nunca orbe.
 - Se entiende sin explicación, y no promete un efecto que el hechizo no hace.
+- Mejor un adjetivo con sabor («ígnea», «eólica») que «de fuego» o «de viento», cuando suene natural (dueño).
 - Ninguno se repite, ni se llama como una mejora de maestría o un combo.
 
 ## Los 110
@@ -23,10 +24,10 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Bola de fuego | Fireball |
+| Fuego | Bola ígnea | Fireball |
 | Agua | Perla marina | Sea Pearl |
 | Tierra | Pedrusco | Hurled Rock |
-| Viento | Bala de viento | Wind Bullet |
+| Viento | Bala eólica | Wind Bullet |
 | Relámpago | Centella | Ball Lightning |
 | Acero | Cuchilla voladora | Flying Blade |
 | Planta | Semilla de zarza | Bramble Seed |
