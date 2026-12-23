@@ -107,7 +107,7 @@ static func hit(e: Enemy, el: String, form: String) -> void:
 	if w.get("n", 0) != 3: return
 	match e.trouble:
 		"ark-boat": ArchiveLocks.hit(el, form)
-		"ark-mirror": ArchiveBaths.mark(el)
+		"ark-mirror": ArchiveBaths.told(ArchiveBaths.mark(el), el)
 		_: ArchiveShelves.hit(int(e.trouble.substr(9)), el, form)
 
 
@@ -340,7 +340,6 @@ static func use(what: String) -> void:
 		"sluice": ArchiveMaster.use(int(a[2]))
 		"gate": ArchiveLocks.use(int(a[2]))
 		"reset": ArchiveShelves.reset()
-		"book": ArchiveBaths.pull(int(a[2]))
 		"wheel":
 			var r: Dictionary = w.rooms[a[2]]
 			r.open = not r.open
@@ -618,7 +617,7 @@ class Words extends Node2D:
 				_say(tr(MasterData.JAM_WORD) if s.jam > 0 else tr(ArchiveData.WHEEL_OPEN if s.open else ArchiveData.WHEEL_SHUT).format(key), ArchiveMaster.at(MasterData.SLUICES[int(a[2])].wheel) + Vector2(0, -46))
 			"gate": _say(tr(ArchiveLocks.word(int(a[2]))).format(key), ArchiveLocks.windlass(int(a[2])) + Vector2(0, -46))
 			"reset": _say(tr(ArchiveData.RESET_SAY).format(key), Archive.at(ArchiveData.BUTTON) + Vector2(0, -44))
-			"book": _say(tr(ArchiveData.BOOK_BACK if ArchiveBaths.is_out(int(a[2])) else ArchiveData.BOOK_SAY).format(key), ArchiveBaths.book_at(int(a[2])) + Vector2(0, 78))
+			"look": _say(tr(ArchiveData.MIRROR_LOOK if a[2] == "mirror" else ArchiveData.BOOKS_LOOK).format(key), Vector2(Run.P.position.x, Archive.at(ArchiveData.MIRROR).y) + Vector2(0, -34))
 			"bar": _say(tr(ArchiveData.BAR_SAY).format(key), Archive.at(Archive.F().bars[a[2]].from) + Vector2(0, -34))
 
 	func _say(s: String, p: Vector2) -> void: Look.wtext(self, Look.BODY, 14, s, p, Color("#ffd76a"))

@@ -575,53 +575,182 @@ func _ice() -> void:
 	t.check(_has(_reach(Run.P.position), 98, 25), "frozen, the room is a floor to the far ledge")
 
 
+## Look at one of the two from the front: walk up, and the button.
+func _look(what: String) -> FrontView:
+	t.check(Run.talk_to == "archive:look:" + what, "by it (%s)" % Run.talk_to)
+	await t.tap("interact")
+	await t.step(30)
+	var f: FrontView = main.front
+	t.check(f.visible and f.scene != null and Run.mode == "menu", "it fills the screen, and the world waits")
+	return f
+
+
+## The mouse, moved to a point of the interface, and clicked.
+func _mouse(p: Vector2, click := false) -> void:
+	var at: Vector2 = main.get_viewport().get_final_transform() * p
+	var m := InputEventMouseMotion.new()
+	m.position = at
+	m.global_position = at
+	Input.parse_input_event(m)
+	Input.flush_buffered_events()
+	await t.step(4)
+	if not click: return
+	for down in [true, false]:
+		var b := InputEventMouseButton.new()
+		b.button_index = MOUSE_BUTTON_LEFT
+		b.position = at
+		b.global_position = at
+		b.pressed = down
+		Input.parse_input_event(b)
+		Input.flush_buffered_events()
+		await t.step(3)
+
+
+## Conjure an element there: the book up, the element, and wait for it to land.
+func _cast(f: FrontView, el: String) -> void:
+	await t.tap("conjure")
+	await t.step(24)
+	f.choose(el)
+	await t.step(70)
+
+
 func _mirror() -> void:
-	await _go(3, _sq(34, 15.4))
-	for k in 240:
+	await _go(3, _sq(34.5, 15.5))
+	await t.step(20)
+	await t.shot("v104-room.png")
+	# the signs: two of one family and one of each other, their numbers never in a row
+	for n in 200:
+		Archive._d().erase("glass")
+		var g := ArchiveBaths.glass_signs()
+		var kin := ArchiveData.SIGNS.map(func(k): return g.filter(func(q): return k.has(q[0])).size())
+		kin.sort()
+		var nums := g.map(func(q): return q[1])
+		if kin != [1, 1, 2] or nums == [1, 2, 3, 4] or nums == [4, 3, 2, 1] or ArchiveBaths.order().size() != 4: t.check(false, "four signs: %s" % [g])
+	Archive._d().glass = [["moon", 4], ["forkbar", 2], ["moonback", 1], ["horns", 3]]
+	t.check(ArchiveBaths.order() == ["moonback", "forkbar", "horns", "moon"], "the dots say the order")
+	var f := await _look("mirror")
+	for k in 300:
 		await t.step(1)
-		if Archive.w.baths.breath > 1.0: break
-	t.check(Archive.w.baths.breath > 1.0, "your breath shows on the glass")
-	await t.shot("v093-breath.png")
-	t.check(not Conjure.options("steam").any(func(o): return o.place == "mirror"), "it isn't offered: it is a secret")
-	await t.conjure("wind")
-	await t.step(200)
-	t.check(ArchiveBaths.found() and Archive.w.baths.fog == 0, "the first try finds it, and wind leaves nothing")
-	await t.conjure("frost", "create", "mirror")
-	await t.step(230)
+		if f.scene.breath() > .95: break
+	t.check(f.scene.breath() > .95 and Archive.w.baths.fog == 0, "your breath shows by itself")
+	await t.shot("v104-breath.png")
+	await t.tap("conjure")
+	await t.step(30)
+	t.check(f.raised, "your book comes up")
+	f.pick = "steam"
+	await t.step(2)
+	await t.shot("v104-conjure.png")
+	t.use_device(Controls.Device.PAD)
+	await t.step(2)
+	await t.shot("v104-conjure-pad.png")
+	t.use_device(Controls.Device.KEYBOARD)
+	await t.tap("conjure_back")
+	t.check(not f.raised and f.visible, "back lowers the book, not the mirror")
+	var mana: float = Run.P.mana
+	await t.tap("conjure")
+	await t.step(30)
+	await _mouse(Vector2(20, 20))
+	await _mouse(f.spots()[FrontView.elements().find("wind")])
+	t.check(f.pick == "wind", "the mouse points at an element (%s)" % f.pick)
+	await _mouse(f.spots()[FrontView.elements().find("wind")], true)
+	t.check(f.cast >= 0, "and a click conjures it")
+	await t.step(66)
+	t.check(ArchiveBaths.found() and Archive.w.baths.fog == 0 and Run.P.mana < mana, "wind leaves nothing on the glass")
+	await t.shot("v104-wind.png")
+	await _cast(f, "frost")
+	await t.step(20)
 	t.check(Archive.w.baths.white > 0, "frost covers it")
-	await t.shot("v093-frosted.png")
-	await t.conjure("steam", "create", "mirror")
-	await t.step(290)
-	t.check(Archive.w.baths.fog > 0 and Archive.w.baths.white == 0, "steam mists it, and there they are")
-	await t.shot("v093-mirror.png")
-	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "orb"})
-	t.check(Archive.w.baths.fog == 0, "an orb of fire dries it")
+	await t.shot("v104-frost.png")
+	await t.step(30)
+	await _cast(f, "steam")
+	t.check(Archive.w.baths.fog > 13 and Archive.w.baths.white == 0, "steam mists it")
+	await t.step(70)
+	await t.shot("v104-mist.png")
+	await t.step(490)
+	await t.shot("v104-fading.png")
+	t.check(Archive.w.baths.fog > 0 and Archive.w.baths.fog < 6, "it goes away while you look (%.1f)" % Archive.w.baths.fog)
+	await _cast(f, "water")
+	t.check(Archive.w.baths.fog == 0 and Archive.w.baths.wet > 0, "water washes it")
+	await t.shot("v104-wet.png")
+	await t.step(30)
+	await t.tap("conjure_back")
+	t.check(not f.visible and Run.mode == "play" and not Run.quiet, "and you step back")
+	await t.step(5)
+	t.check(Conjure.options("steam").any(func(o): return o.place == "mirror"), "from the room it can be conjured at too, now")
 	Combat.hit_enemy(Archive.w.baths.e, 10, "steam", {}, {"form": "orb"})
-	t.check(Archive.w.baths.fog > 0, "and one of steam mists it too")
+	t.check(Archive.w.baths.fog > 0, "an orb of steam mists it")
+	await t.step(40)
+	await t.shot("v104-room-mist.png")
+	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "orb"})
+	t.check(Archive.w.baths.fog == 0, "and one of fire dries it")
 
 
 func _books() -> void:
-	await _go(3, _sq(46, 15.2))
+	await _go(3, _sq(47, 16.2), {"books": [0, 3, 5]})
+	t.check(not Archive._d().has("books") and ArchiveBaths.order().size() == 4, "an older game gets its four signs")
 	var o := ArchiveBaths.order()
-	t.check(o.size() == 3 and o[0] != o[1] and o[1] != o[2] and o[0] != o[2], "three books, %s" % [o.map(func(i): return ArchiveData.BOOKS[i])])
-	var go := func(i: int) -> void:
-		Run.P.position = Vector2(ArchiveBaths.book_at(i).x, 15.0 * 48)
-		await t.step(2)
-		t.check(Run.talk_to == "archive:book:%d" % i, "by the %s (%s)" % [ArchiveData.BOOKS[i], Run.talk_to])
+	var f := await _look("books")
+	await t.shot("v104-shelf.png")
+	# other screens: the scene covers them, and what matters stays whole
+	for z in [Vector2i(1600, 900), Vector2i(1200, 900), Vector2i(2100, 900)]:
+		main.get_window().size = z
+		await t.step(15)
+		var a := f.on_screen(FrontScene.SIZE / 2 - FrontView.SAFE / 2)
+		var b := f.on_screen(FrontScene.SIZE / 2 + FrontView.SAFE / 2)
+		t.check(a.x > -1 and a.y > -1 and b.x < f.size.x + 1 and b.y < f.size.y + 1, "it fits %s (%s, %s in %s)" % [z, a, b, f.size])
+		await t.shot("v104-screen-%d.png" % z.x)
+	main.get_window().size = Vector2i(1440, 900)
+	await t.step(15)
+	# every marked book can be got to with a stick
+	var seen := {}
+	var open := [FrontShelf.next("", Vector2.RIGHT)]
+	while not open.is_empty():
+		var id: String = open.pop_back()
+		if seen.has(id): continue
+		seen[id] = true
+		for way in [Vector2.LEFT, Vector2.RIGHT, Vector2.UP, Vector2.DOWN]: open.append(FrontShelf.next(id, way))
+	t.check(seen.size() == 9, "the nine can be reached with a stick (%d)" % seen.size())
+	var there := f.on_screen(FrontShelf.spot("goblet").get_center())
+	await _mouse(there - Vector2(0, 300))
+	await _mouse(there, true)
+	t.check(f.scene.at == "goblet" and ArchiveBaths.is_out("goblet"), "the mouse points at a book, and a click pulls it (%s)" % f.scene.at)
+	await _mouse(there, true)
+	t.check(not ArchiveBaths.is_out("goblet"), "and pushes it back")
+	await _mouse(Vector2(20, 20))
+	await t.press("move_right")
+	await t.step(3)
+	t.release_all()
+	t.check(f.scene.at != "", "and the keys find one from none")
+	var pull := func(id: String) -> void:
+		f.scene.at = id
 		await t.tap("interact")
-	for i in [o[1], o[0], o[2]]: await go.call(i)
+		await t.step(12)
+	for id in [o[1], o[0]]: await pull.call(id)
+	f.scene.at = o[2]
+	await t.step(2)
+	await t.shot("v104-pull.png")
+	await pull.call(o[0])
+	t.check(Archive.w.baths.out == [o[1]], "one can be pushed back")
+	for id in [o[0], o[2], o[3]]: await pull.call(id)
 	await t.step(60)
-	t.check(Archive.w.baths.out.is_empty() and not ArchiveBaths.solved(), "in another order they slide back")
-	await go.call(o[0])
-	await go.call(o[1])
-	await t.shot("v093-books.png")
-	await go.call(o[2])
+	t.check(Archive.w.baths.out.is_empty() and not ArchiveBaths.solved() and f.visible, "in another order they slide back")
+	await t.shot("v104-wrong.png")
+	for id in o: await pull.call(id)
 	t.check(ArchiveBaths.solved(), "in theirs, the bookcase gives")
-	await t.step(170)
-	t.check(await _path([[47, 15], [47, 7.1]], 300), "and there is a way behind it (%s)" % (Run.P.position / 48))
+	Run.P.position = _sq(52, 14.9)
+	await t.step(80)
+	t.check(not f.visible and Run.mode == "play", "you step back to see it")
+	await t.step(40)
+	await t.shot("v104-slide.png")
+	await t.step(130)
+	t.check(Run.P.position.y > 15.1 * 48, "and it doesn't run you over (%s)" % (Run.P.position / 48))
+	await t.shot("v104-open.png")
+	Run.P.position = _sq(46, 16)
+	await t.step(5)
+	t.check(Run.talk_to == "", "there is nothing left to look at")
+	t.check(await _path([[47, 15.6], [47, 7.1]], 300), "there is a way behind it (%s)" % (Run.P.position / 48))
 	Run.P.position = _sq(47, 7.05)
 	await t.step(5)
-	await t.shot("v093-chest.png")
 	t.check(Chests.near(Run.zone, Run.P.position) == "archive", "to the chest")
 	main.world.enter_zone("archive3", _sq(46, 16))
 	await t.step(2)

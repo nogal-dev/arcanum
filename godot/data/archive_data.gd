@@ -127,16 +127,21 @@ const SHOVE := 215.0
 
 # ---------------------------------------------------------------- the baths
 
-const MIRROR := [31, 11.5, 7, 2.35]
-const BOOKCASE := [43, 11.5, 8, 2.5]
-const BOOKS := ["fish", "moon", "key", "tree", "boat", "star", "eye"]
+const MIRROR := [31.3, 13.95, 6.4, .9]       # in the room both are seen from above; from the front, FrontMirror and FrontShelf
+const MIRROR_SHELF := [31.4, 14.11, 6.2, .44]
+const BOOKCASE := [43, 13.95, 8, 1.2]
+const BATH := [31.4, 18.6, 4.4, 2.25]
+## The signs, on the glass and on the books' spines: three families that look alike, so that they have to be remembered well.
+## Four are drawn: two of one family and one of each other.
+const SIGNS := [["cup", "horns", "goblet"], ["moon", "moonback", "moondot"], ["fork", "forkbar", "forkdown"]]
 const HIDDEN_ROOM := [40, 2, 14, 9.5]
 const COVER_FROM := [60, 2]   # plain rock of the same size, to cover it with
-const FOG := 45.0             # seconds the steam stays on the glass
+const FOG := 15.0             # seconds the steam stays on the glass; it goes away before your eyes, looking or not
 const WHITE := 30.0
-const BREATH := 2.4           # how near the glass (squares) your own breath shows, how often and for how long (seconds)
-const BREATH_EVERY := 5.0
-const BREATH_T := 2.2
+const BREATH_EVERY := 5.0     # how often your own breath shows, and for how long (seconds)
+const BREATH_T := 2.4
+const LOOK := 1.5             # from how far off (squares) you can look into it, or at the books
+const BACK := .7              # seconds four wrong books stay out
 const SLIDES := 2.4
 
 # ---------------------------------------------------------------- words
@@ -176,12 +181,14 @@ const RESET_DONE := "The shelves go down into the floor, and come up where they 
 const ROLLS := "Afloat, a single shelf rolls under your feet."
 const SETTLED := "The shelves settle on the bottom."
 const MIRROR_NAME := "The mirror"
+const MIRROR_LOOK := "[{key}] Look in the mirror"
 const MIRROR_FOG := "The glass mists over. Someone drew on it with a finger."
 const MIRROR_WET := "The water runs down the glass, and leaves it clean."
 const MIRROR_WHITE := "Frost covers the glass, white from side to side."
 const MIRROR_DRY := "The glass dries. It is very clean."
 const MIRROR_NO := "Nothing stays on the glass."
-const BOOK_SAY := "[{key}] Pull the book"
-const BOOK_BACK := "[{key}] Push it back"
-const BOOKS_NO := "The three books slide back."
+const BOOKS_LOOK := "[{key}] Look at the books"
+const BOOK_SAY := "Pull the book"
+const BOOK_BACK := "Push it back"
+const BOOKS_NO := "The four books slide back."
 const BOOKS_YES := "Something gives behind the wall. The bookcase moves aside."

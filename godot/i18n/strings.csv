@@ -2588,14 +2588,18 @@ The boat is caught in the ice.,The boat is caught in the ice.,La barca está atr
 "Afloat, a single shelf rolls under your feet.","Afloat, a single shelf rolls under your feet.","Flotando, una estantería suelta se vuelca bajo tus pies."
 The shelves settle on the bottom.,The shelves settle on the bottom.,Las estanterías se posan en el fondo.
 The mirror,The mirror,El espejo
+[{key}] Look in the mirror,[{key}] Look in the mirror,[{key}] Mirarte en el espejo
+[{key}] Look at the books,[{key}] Look at the books,[{key}] Mirar los libros
+Step back,Step back,Apartarte
+Lower the book,Lower the book,Bajar el libro
 The glass mists over. Someone drew on it with a finger.,The glass mists over. Someone drew on it with a finger.,El cristal se empaña. Alguien dibujó en él con el dedo.
 "The water runs down the glass, and leaves it clean.","The water runs down the glass, and leaves it clean.",El agua resbala por el cristal y lo deja limpio.
 "Frost covers the glass, white from side to side.","Frost covers the glass, white from side to side.","La escarcha cubre el cristal, blanco de lado a lado."
 The glass dries. It is very clean.,The glass dries. It is very clean.,El cristal se seca. Está muy limpio.
 Nothing stays on the glass.,Nothing stays on the glass.,En el cristal no queda nada.
-[{key}] Pull the book,[{key}] Pull the book,[{key}] Tirar del libro
-[{key}] Push it back,[{key}] Push it back,[{key}] Volver a meterlo
-The three books slide back.,The three books slide back.,Los tres libros vuelven a su sitio.
+Pull the book,Pull the book,Sacar el libro
+Push it back,Push it back,Volver a meterlo
+The four books slide back.,The four books slide back.,Los cuatro libros vuelven a su sitio.
 Something gives behind the wall. The bookcase moves aside.,Something gives behind the wall. The bookcase moves aside.,Algo cede tras la pared. La estantería se aparta.
 He lifts his eyes from the book. He hides in the water: look for him when it goes.,He lifts his eyes from the book. He hides in the water: look for him when it goes.,Levanta los ojos del libro. Se esconde en el agua: búscalo cuando se vaya.
 The water is coming back. Get up on a bookcase!,The water is coming back. Get up on a bookcase!,El agua vuelve. ¡Súbete a una estantería!

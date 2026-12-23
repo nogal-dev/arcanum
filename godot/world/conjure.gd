@@ -311,7 +311,7 @@ static func _doing(el: String, verb: String) -> Array:
 	var fl := Archive.answers(el, verb)
 	if not fl.is_empty(): kin.call("flood", ArchiveData.ROOM, Save.d.notes.has("archive:" + fl["do"]), "river", fl.p, func(): Archive.conjure(el, fl))
 	if ArchiveBaths.answers(verb) and ArchiveBaths.found():
-		kin.call("mirror", ArchiveData.MIRROR_NAME, ArchiveBaths.tried(el), "mirror", ArchiveBaths.glass(), func(): ArchiveBaths.conjure(el))
+		kin.call("mirror", ArchiveData.MIRROR_NAME, ArchiveBaths.tried(el), "mirror", ArchiveBaths.glass(), func(): ArchiveBaths.told(ArchiveBaths.conjure(el), el))
 	# a street lamp of the capital (v0.96)
 	var la := Lamps.answers(el, verb)
 	if not la.is_empty(): kin.call("lamp", LampData.LAMP, Save.d.notes.has("lamp:" + el), "lamp", la.p, func(): Lamps.conjure(el, verb, la.i))
@@ -357,7 +357,7 @@ static func update(dt: float) -> void:
 			return
 		if ArchiveBaths.answers("create") and not ArchiveBaths.found() and (o.is_empty() or o[0].verb == "create"):
 			P.mana -= TroubleData.CONJURE.mana
-			ConjureFX.release(el, "create", C.at, ArchiveBaths.glass(), func(): ArchiveBaths.conjure(el))
+			ConjureFX.release(el, "create", C.at, ArchiveBaths.glass(), func(): ArchiveBaths.told(ArchiveBaths.conjure(el), el))
 			return
 		if o.is_empty():
 			# nothing here answers: the circle cracks and crumbles, and takes no mana
