@@ -483,7 +483,7 @@ func _roll() -> void:
 
 ## A mage from the front: the Cartographer's portrait, every race at its own size.
 static func front(race: String, robe: String) -> Texture2D:
-	var id := "mage-%s%s" % ["" if race == "human" else race + "-", robe]
+	var id := Player.art(race, robe)
 	if not _fronts.has(id):
 		var img: Image = load("res://assets/people/portraits/%s.png" % id).get_image().get_region(FRAME)
 		img.generate_mipmaps()

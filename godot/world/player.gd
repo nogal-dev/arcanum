@@ -94,10 +94,13 @@ func _ready() -> void:
 	Run.P = self
 
 
-## Your race in your robe colour.
-func sprite_name() -> String:
-	var race: String = Save.d.get("race", "human")
-	return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple") + Guild.cloak()
+## Your race in your robe colour, a man or a woman, in your guild's cloak.
+static func sprite_name() -> String: return art(Save.d.get("race", "human"), Save.d.get("robe", "purple")) + Guild.cloak()
+
+
+## The name of a mage's pictures, a man or a woman as yours is: "mage-red", "mage-elf-red", "mage-f-elf-red"...
+static func art(race: String, robe: String) -> String:
+	return "mage-" + ("f-" if Save.d.get("gender", "m") == "f" else "") + ("" if race == "human" else race + "-") + robe
 
 
 func refresh_look() -> void:

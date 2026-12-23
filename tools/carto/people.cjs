@@ -10,6 +10,8 @@
 // With 'hands' after the out dir (v0.98, Cartographer v997+): only the poses with both hands on something, push (three
 // variants) and carry (two), in every race, robe and cloak, added to what is there.
 // With 'rest' (v0.107): only the mage with nothing in hand (the wizard's plain pose), as ...-rest1.png.
+// With 'women' (v0.110.1): the mage as a woman, everything there is of the man (portraits, poses, hands, rest, cloaks),
+// as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS; 'cloaks': only the mage in the Order's cloaks
@@ -66,6 +68,10 @@ const MAGE = { t: 'npcWizardTop', hat: 'off', beard: 'none', hairs: 'short', hai
 for (const r of RACES) for (const [k, col] of Object.entries(ROBES))
   PEOPLE.push([`mage-${r === 'human' ? '' : r + '-'}${k}`, { ...MAGE, col, ...(r === 'human' ? {} : { race: r }), ...(r === 'orc' ? { skin: 'green' } : {}) }]);
 
+// How the mage wears her hair, by race.
+const HER = { human: 'long', elf: 'long', dwarf: 'long', halfling: 'long', orc: 'bun' };
+const CLOAKS = ['', 'order1', 'order2', 'order3', 'ash1', 'ash2', 'ash3'];
+
 const GODOT = /godot/.test(outDir);
 const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
 const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['carry', '2']];
@@ -83,6 +89,25 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);
+      return;
+    }
+    if (GODOT && ONLY === 'women') {
+      const only = process.argv[5], pdir = path.join(outDir, 'portraits');
+      let n = 0;
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) {
+        const race = spec0.race || 'human';
+        if (only && only !== race) continue;
+        for (const cloak of CLOAKS) {
+          const name = `${name0.replace('mage-', 'mage-f-')}${cloak ? '-' + cloak : ''}`;
+          const spec = { ...spec0, sex: 'f', hairs: HER[race], staff: 'none', ...(cloak ? { cloak } : {}) };
+          savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
+          for (const end of ['', '-rest1']) savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(outDir, `${name}${end}.png`));
+          for (const [pose, v] of [...POSES.flatMap(p => VARS.map(v => [p, v])), ...HANDS])
+            savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, wpose: pose, wvar: v, whand: 'right' }), path.join(outDir, `${name}-${pose}${v}.png`));
+          n++;
+        }
+      }
+      console.log('wrote', n, 'women', only || '');
       return;
     }
     // The mage with nothing in hand, arms by the sides (v0.107): the wizard's plain pose, in every race, robe and cloak.
