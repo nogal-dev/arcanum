@@ -495,6 +495,8 @@ class Ribbon:
 	var on := false
 	var color := Color.RED
 	var key := ""
+	# kept here: a texture only _draw holds is freed before it is shown, and leaves a white square
+	var _tex: Texture2D
 	var _hover := false
 
 	func _ready() -> void:
@@ -535,9 +537,10 @@ class Ribbon:
 		match sec:
 			"spells": Icons.draw(self, "ball", c, Kit.px(18), Color.WHITE)
 			"self":
-				var tex: Texture2D = load("res://assets/people/%s.png" % _sprite())
+				_tex = load("res://assets/people/%s.png" % _sprite())
 				var s := Kit.px(30)
-				draw_texture_rect(tex, Rect2(c - Vector2.ONE * s / 2, Vector2.ONE * s), false)
+				# (the mage alone, without the empty margin of the picture: their middle is at (71, 72))
+				draw_texture_rect_region(_tex, Rect2(c - Vector2.ONE * s / 2, Vector2.ONE * s), Rect2(25, 26, 92, 92))
 			"journal":
 				var k := Kit.px(18) / 24.0
 				var o := c - Vector2.ONE * 12 * k
