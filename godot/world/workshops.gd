@@ -1,0 +1,339 @@
+class_name Workshops
+extends Node2D
+## The workshops' life (v0.99): the canals run and fall, three waterwheels turn, the dyers' colours go down the high canal,
+## chimneys smoke, boats rock, the crane swings, and every trade has its noise. Numbers in data/work_data.gd; the canals,
+## falls, bridges and chimneys come with the zone (tools/carto/workshops.py).
+##
+## Everything belongs to a terrace (the ground's level where it stands), so that shutting a terrace's water one day can
+## hush it: hushed[level] = true stops its wheels, noises and smoke.
+
+const T := WorkData.T
+const SEEN := 1150.0  # farther than this from you, nothing is drawn
+
+static var live: Workshops
+static var hushed := {}
+
+var _runs: Array = []  # the canals: {c: Curve2D, len, w, n}
+var _bridges: Array = []  # [a, b, half width]
+var _falls: Array = []  # [middle, width, way the water goes]
+var _wheels: Array = []  # {p, rot, lvl}
+var _smoke: Array = []  # {p, lvl, s}
+var _noises: Array = []
+var _dock := Vector2.ZERO
+var _boats: Array = []
+var _crane: Sprite2D
+var _t := 0.0
+var _over: Node2D
+var _puff: GradientTexture2D  # one soft puff of smoke
+
+
+static func on(zone: Zone) -> bool: return zone != null and zone.map.has("flow")
+
+## The avenue is open once the lamps burn again.
+static func open() -> bool: return Lamps.state() == "done"
+static func shut(ex: Dictionary) -> bool: return ex.get("needs", "") == "avenue" and not open()
+
+
+static func lay(zone: Zone) -> void:
+	hushed = {}
+	live = null
+	# the stakes across the avenue, on the market's side
+	if not open():
+		for ex in zone.def.exits:
+			if ex.get("needs", "") == "avenue": _stakes(zone, ex)
+	if not on(zone): return
+	live = Workshops.new()
+	live.name = "Workshops"
+	live.z_index = -5  # over the picture, under the roofs and the people
+	live._build(zone)
+	zone.add_child(live)
+
+
+## The lamps burn again: the stakes go.
+static func clear() -> void:
+	if Run.zone == null: return
+	for c in Run.zone.get_children():
+		if String(c.name).begins_with("Stakes"): c.queue_free()
+
+
+static func _stakes(zone: Zone, ex: Dictionary) -> void:
+	var tex: Texture2D = load("res://assets/capital/work-stakes.png")
+	var n := ceili(ex.w / 84.0)
+	for i in n:
+		var s := Sprite2D.new()
+		s.name = "Stakes%d_%d" % [int(ex.y), i]
+		s.texture = tex
+		s.scale = Vector2.ONE * .75
+		s.position = Vector2(ex.x + ex.w * (i + .5) / n, ex.y + 34 + 5 * (i % 2))
+		s.rotation = [-.06, .05, -.02][i % 3]
+		s.z_index = 1
+		zone.add_child(s)
+
+
+func _build(zone: Zone) -> void:
+	var f: Dictionary = zone.map.flow
+	for q in f.canals:
+		var c := Curve2D.new()
+		c.bake_interval = 24.0
+		for p in q.pts: c.add_point(Vector2(p[0], p[1]))
+		var ln := c.get_baked_length()
+		_runs.append({"c": c, "len": ln, "w": float(q.w), "n": int(ln * float(q.w) / 5200.0)})
+	for q in f.bridges: _bridges.append([Vector2(q[0][0], q[0][1]), Vector2(q[1][0], q[1][1]), float(q[2]) / 2 + 5])
+	var way := (_at(0, 400) - _at(0, 300)).normalized()
+	for q in f.falls: _falls.append([Vector2(q[0], q[1]), float(q[2]), way])
+	_dock = Vector2(f.dock[0], f.dock[1])
+	for q in WorkData.WHEELS:
+		var fall: Array = _falls[q.fall]
+		var bank: Vector2 = way.orthogonal() * q.side
+		var p: Vector2 = _from_wall(fall[0] + bank * (_runs[0].w / 2 - 46), way) + way * WorkData.WHEEL_DOWN
+		_wheels.append({"p": p, "rot": way.angle(), "flip": 1.0 if bank.dot(way.orthogonal()) > 0 else -1.0, "lvl": int(Heights.level(zone, fall[0] + way * 160 + bank * 190)), "next": 0.0, "still": q.get("still", false)})
+	for q in zone.map.get("smoke", []):
+		var p := Vector2(q[0], q[1])
+		_smoke.append({"p": p, "lvl": int(Heights.level(zone, p)), "s": fmod(p.x * .37 + p.y * .61, 10.0)})
+	for q in WorkData.NOISES:
+		var p := Vector2(q.at[0], q.at[1]) * T
+		_noises.append({"d": q, "p": p, "lvl": int(Heights.level(zone, p)), "left": int(q.n), "t": randf() * float(q.rest)})
+	for q in WorkData.BOATS:
+		var s := Sprite2D.new()
+		s.texture = load("res://assets/capital/work-%s.png" % q[0])
+		s.scale = Vector2.ONE * T / 64.0
+		s.position = Vector2(q[1], q[2]) * T
+		s.rotation = deg_to_rad(q[3])
+		add_child(s)
+		_boats.append([s, s.position, s.rotation])
+	_crane = Sprite2D.new()
+	_crane.texture = load("res://assets/capital/work-crane.png")
+	_crane.centered = false
+	_crane.offset = -Vector2(164, 286)  # its foot in the picture
+	_crane.scale = Vector2.ONE * T / 64.0
+	_crane.position = Vector2(f.crane[0], f.crane[1])
+	_crane.z_as_relative = false
+	_crane.z_index = 5
+	add_child(_crane)
+	_puff = GradientTexture2D.new()
+	_puff.gradient = Gradient.new()
+	_puff.gradient.offsets = PackedFloat32Array([0, .45, 1])
+	_puff.gradient.colors = PackedColorArray([Color(1, 1, 1, .9), Color(1, 1, 1, .55), Color(1, 1, 1, 0)])
+	_puff.fill = GradientTexture2D.FILL_RADIAL
+	_puff.fill_from = Vector2(.5, .5)
+	_puff.fill_to = Vector2(1, .5)
+	_over = Node2D.new()
+	_over.z_as_relative = false
+	_over.z_index = 7  # over the roofs
+	_over.draw.connect(_draw_smoke)
+	add_child(_over)
+
+
+func stopped(wheel: Dictionary) -> bool: return wheel.still or hushed.has(wheel.lvl)
+
+
+func _at(i: int, d: float) -> Vector2: return _runs[i].c.sample_baked(d)
+
+
+func _on_bridge(p: Vector2) -> bool:
+	for b in _bridges:
+		var u: Vector2 = b[1] - b[0]
+		var k: float = (p - b[0]).dot(u) / u.length_squared()
+		if k > -.05 and k < 1.05 and absf((p - b[0]).cross(u.normalized())) < b[2]: return true
+	return false
+
+
+func _process(dt: float) -> void:
+	if Run.mode != "play" or Run.P == null or is_queued_for_deletion() or get_parent().is_queued_for_deletion(): return
+	_t += dt
+	for i in _boats.size():
+		var b: Array = _boats[i]
+		b[0].position = b[1] + Vector2(sin(_t * .7 + i * 2.1), cos(_t * .5 + i)) * 2.5
+		b[0].rotation = b[2] + sin(_t * .6 + i * 1.7) * .025
+	# the crane: swing, wait, swing back
+	var k := pingpong(_t / 9.0, 1.0)
+	k = smoothstep(.2, .8, k)
+	_crane.rotation = deg_to_rad(lerpf(WorkData.CRANE_ARC[0], WorkData.CRANE_ARC[1], k) + 42.0)  # (its arm points 42 degrees up in the picture)
+	_sounds(dt)
+	queue_redraw()
+	_over.queue_redraw()
+
+
+func _sounds(dt: float) -> void:
+	var P: Vector2 = Run.P.position
+	for n in _noises:
+		if hushed.has(n.lvl): continue
+		n.t -= dt
+		if n.t > 0: continue
+		n.left -= 1
+		n.t = float(n.d.beat)
+		if n.left <= 0:
+			n.left = int(n.d.n) + randi_range(-1, 2)
+			n.t = float(n.d.rest) * randf_range(.7, 1.3)
+		if P.distance_to(n.p) < 1300: Sound.play(n.d.id, n.p, float(n.d.db), float(n.d.pitch) * randf_range(.97, 1.03))
+	for w in _wheels:
+		if stopped(w): continue
+		w.next -= dt
+		if w.next > 0: continue
+		w.next = randf_range(2.4, 3.4)
+		if P.distance_to(w.p) < 800: Sound.play("creak", w.p, -6, .7)
+	var water := 1e9
+	for r in _runs: water = minf(water, P.distance_to(r.c.get_closest_point(P)))
+	_loop("canal", water, WorkData.WATER_FAR)
+	var fall := 1e9
+	for q in _falls: fall = minf(fall, P.distance_to(q[0]))
+	_loop("falls", fall, WorkData.FALL_FAR)
+	var fire := 1e9
+	for q in WorkData.FIRES:
+		var p := Vector2(q[0], q[1]) * T
+		if not hushed.has(int(Heights.level(get_parent(), p))): fire = minf(fire, P.distance_to(p))
+	_loop("furnace", fire, WorkData.FIRE_FAR)
+
+
+## A steady sound that grows as you come near.
+func _loop(id: String, d: float, far: float) -> void:
+	if d < far or Sound.looping(id): Sound.loop(id, id, d < far, -26.0 * pow(clampf(d / far, 0, 1), 1.2))
+
+
+func _near(p: Vector2, more := 0.0) -> bool: return Run.P == null or p.distance_to(Run.P.position) < SEEN + more
+
+
+func _draw() -> void:
+	_dyes()
+	for i in _runs.size(): _streaks(i)
+	for f in _falls:
+		if _near(f[0], 200): _fall(f)
+	for w in _wheels:
+		if _near(w.p, 200): _wheel(w)
+	draw_set_transform(Vector2.ZERO)
+
+
+## Light on the current: short strokes that go down with it.
+func _streaks(i: int) -> void:
+	var r: Dictionary = _runs[i]
+	for k in r.n:
+		var h := fmod(k * .61803, 1.0)
+		var d := fmod(h * r.len + _t * (46.0 + 22.0 * fmod(k * .37, 1.0)), r.len)
+		var p: Vector2 = r.c.sample_baked(d)
+		if not _near(p): continue
+		var q: Vector2 = r.c.sample_baked(minf(d + 12, r.len))
+		if p == q: continue
+		var u := (q - p).normalized()
+		p += u.orthogonal() * (fmod(k * .7548, 1.0) - .5) * (r.w - 34)
+		var ln := 12.0 + 16.0 * fmod(k * .27, 1.0)
+		if _on_bridge(p) or _on_bridge(p + u * ln): continue
+		var a := .3 * sin(PI * fmod(d / 210.0 + h, 1.0)) * minf(1, minf(d, r.len - d) / 60.0)
+		if a > .02: draw_line(p, p + u * ln, Color(.86, .95, 1, a), 2.0, true)
+
+
+## The dyers' colours, side by side at first and mixing as they go.
+func _dyes() -> void:
+	var r: Dictionary = _runs[1]
+	var from := 0.0
+	while from < r.len and _at(1, from).x < WorkData.DYE_FROM * T: from += 24
+	for dye in WorkData.DYES:
+		var col := Color(dye[0])
+		var pts := PackedVector2Array()
+		var cols := PackedColorArray()
+		var d := from
+		while d <= r.len:
+			var p := _at(1, d)
+			var u := (_at(1, minf(d + 8, r.len)) - _at(1, maxf(d - 8, 0))).normalized()
+			p += u.orthogonal() * (float(dye[1]) * (r.w / 2 - 26) + sin(d / 46.0 - _t * 1.6 + float(dye[1]) * 5) * 7)
+			if _on_bridge(p):
+				_ribbon(pts, cols)
+				pts = PackedVector2Array()
+				cols = PackedColorArray()
+			elif _near(p, 60):
+				pts.append(p)
+				cols.append(Color(col, .5 * smoothstep(0, 120, d - from)))
+			d += 16
+		_ribbon(pts, cols)
+
+
+func _ribbon(pts: PackedVector2Array, cols: PackedColorArray) -> void:
+	if pts.size() < 2: return
+	for k in 3:
+		var c := cols.duplicate()
+		for i in c.size(): c[i].a *= [.35, .5, .6][k]
+		draw_polyline_colors(pts, c, [46.0, 30.0, 14.0][k], true)
+
+
+## A fall: the water breaks white over the terrace's edge and foams below.
+func _fall(f: Array) -> void:
+	var u: Vector2 = f[2]
+	var w: float = f[1] - 16
+	var n := int(w / 9)
+	for i in n:
+		var x := (i + .5) / n - .5
+		var a := _from_wall(f[0] + Vector2(x * w, 0), u)
+		var long := 50.0 + 12.0 * sin(i * 2.3)
+		draw_line(a - u * 7, a + u * long, Color(.8, .92, 1, .30), 9.0)
+		for k in 2:
+			var h := fmod(_t * 1.5 + i * .37 + k * .5, 1.0)
+			var b := a + u * (h * long)
+			draw_line(b, b + u * 15, Color(1, 1, 1, .62 * sin(PI * h)), 3.0, true)
+	var crest := PackedVector2Array()
+	for i in 13: crest.append(_from_wall(f[0] + Vector2((i / 12.0 - .5) * w, 0), u) - u * 7)
+	draw_polyline(crest, Color(1, 1, 1, .5), 2.5, true)
+	for i in n * 2:
+		var h := fmod(_t * .55 + i * .618, 1.0)
+		var a := _from_wall(f[0] + Vector2((fmod(i * .7548, 1.0) - .5) * w, 0), u) + u * (50 + h * 62)
+		draw_circle(a, 4.0 + 7.0 * h, Color(1, 1, 1, .42 * (1 - h)))
+
+
+## Down the water (u) from a, past the Crown's wall when it stands over it.
+func _from_wall(a: Vector2, u: Vector2) -> Vector2:
+	var c := Vector2(WorkData.CROWN[0], WorkData.CROWN[1]) * T
+	for i in 60:
+		if a.distance_to(c) >= WorkData.CROWN[2] * T: break
+		a += u * 6
+	return a
+
+
+## A waterwheel from above, after the Cartographer's own (dwWaterWheel): the paddles go with the water, and a gear on the bank
+## turns with the axle.
+func _wheel(w: Dictionary) -> void:
+	var a := 0.0 if stopped(w) else _t * WorkData.WHEEL_SPEED
+	var ink := Color("#15131a")
+	const R := 1.08
+	const HW := .34
+	var px := 1.0 / WorkData.WHEEL_SIZE
+	draw_set_transform(w.p, w.rot, Vector2(1, w.flip) * WorkData.WHEEL_SIZE)
+	draw_rect(Rect2(-R + .07, -HW + .08, R * 2, HW * 2 + .1), Color(0, 0, 0, .28))
+	draw_rect(Rect2(-R, -HW, R * 2, HW * 2), Color(.08, .2, .32, .75))
+	for k in 30:
+		var t := k / 30.0 * TAU - a
+		var up := sin(t)
+		if up < 0: continue
+		var wide := .04 + .12 * up
+		var r := Rect2(R * cos(t) - wide / 2, -HW, wide, HW * 2)
+		draw_rect(r, Color("#a07448") if up > .6 else Color("#7a5634"))
+		draw_rect(r, ink, false, 1.2 * px)
+	for s in [-1, 1]:
+		draw_rect(Rect2(-R, s * HW - .055, R * 2, .11), Color("#6a4a2a"))
+		draw_rect(Rect2(-R, s * HW - .055, R * 2, .11), ink, false, 1.6 * px)
+	# foam where the paddles go in and come out
+	for i in 0 if stopped(w) else 14:
+		var h := fmod(_t * .9 + i * .618, 1.0)
+		var sx := 1.0 if i % 2 == 0 else -1.0
+		draw_circle(Vector2(sx * R + h * .3, (fmod(i * .7548, 1.0) - .5) * HW * 2), .03 + .035 * h, Color(1, 1, 1, .6 * (1 - h)))
+	draw_line(Vector2(0, -1.15), Vector2(0, .62), ink, .13)
+	draw_line(Vector2(0, -1.15), Vector2(0, .62), Color("#7a808a"), .08)
+	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), Color("#4a4c54"))
+	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), ink, false, 1.6 * px)
+	var g := Vector2(0, -1.15)
+	for k in 12:
+		var t := k / 12.0 * TAU + a * .6
+		draw_line(g + Vector2.from_angle(t) * .18, g + Vector2.from_angle(t) * .3, ink, .11)
+		draw_line(g + Vector2.from_angle(t) * .18, g + Vector2.from_angle(t) * .28, Color("#9a9ca8"), .07)
+	draw_circle(g, .235, ink)
+	draw_circle(g, .21, Color("#7a808a"))
+	draw_circle(g, .1, Color("#4a4c54"))
+	draw_circle(g, .04, Color("#c8c8d0"))
+
+
+## Smoke from every chimney at work, carried off to the north-east.
+func _draw_smoke() -> void:
+	for s in _smoke:
+		if hushed.has(s.lvl) or not _near(s.p, 160): continue
+		for k in 9:
+			var h := fmod(_t * .09 + s.s + k / 9.0, 1.0)
+			var p: Vector2 = s.p + Vector2(h * 150 + sin(h * 7 + s.s) * 10, -h * 112 + sin(h * 5 + s.s * 2) * 8)
+			var r := 13 + 46 * h
+			_over.draw_texture_rect(_puff, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color(Color("#5c5860").lerp(Color("#d8d4d0"), minf(1, h * 1.6)), .85 * smoothstep(0, .06, h) * pow(1 - h, 1.1)))

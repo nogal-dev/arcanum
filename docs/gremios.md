@@ -1,0 +1,111 @@
+# Dos gremios más: aventureros y artificieros
+
+Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en propuesta y sin construir.**
+
+## Decidido por el dueño
+
+- Dos gremios que **no dependen del karma**, para dar más tareas y más líneas de progresión, y un mundo más vivo. La magia no es solo de los magos.
+- **Aventureros:** como en el anime. Gente de distintas clases, edificio de un par de pisos, tablón con misiones (cazar una bestia que ha aparecido, recolección que sea interesante y no «tráeme diez plantas»), rangos y recompensas propios. Lo ve en el mercado, junto a la taberna; si no, en los muelles.
+- **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no es de daño**: cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
+- Nada de equipo al azar, como ya estaba decidido.
+
+## La idea que los ordena (propuesta)
+
+Cada gremio responde a una pregunta distinta, y así no se pisan:
+
+| Gremio | Pregunta | Se mueve con |
+|---|---|---|
+| Alba y Ceniza | Qué eres | Karma |
+| Aventureros | Qué haces ahí fuera | Rango, por encargos |
+| Artificieros | Qué sabes hacer con las manos | Recetas |
+
+- Se puede estar en los dos nuevos a la vez, y en uno de magia. Tu fama en la ciudad sí cuenta: te hablan distinto, pero no te cierran la puerta.
+- **Se alimentan:** los aventureros te mandan a sitios de donde sale el material raro, los artificieros hacen con él una herramienta, y la herramienta te deja llegar a otros sitios.
+
+## Gremio de aventureros
+
+![El sitio](capital/adventurers-site.jpg)
+
+**Dónde:** en el mercado, en lo alto de la escalinata de la puerta, con la posada a la espalda. Ocupa el sitio de dos casas (una de ellas se abre hoy). Que el barrio esté hecho no es problema: el plano es nuestro y se vuelve a sacar. En los muelles, más adelante, un segundo tablón para lo que venga por el río.
+
+**El edificio:** abajo, la sala con el tablón, el mostrador y las mesas; arriba, la sala de los rangos altos y la pared de trofeos, con las bestias que has cazado tú.
+
+**Tres clases de encargo**
+- **Cacerías.** Una bestia con nombre, que no es una criatura con más vida: tiene una rareza. Primero sigues su rastro y ves qué deja (hierba quemada, un charco helado en pleno verano), y con eso sabes de qué está hecha y qué hechizos llevar. Usa el bestiario y las naturalezas; cada una tiene su página.
+- **Traer algo difícil de traer.** Lo interesante es el camino, no la cantidad: una brasa que se apaga si corres, un cristal que se derrite y hay que mantener frío, una flor que solo se abre donde ha caído un rayo.
+- **Gente.** Escoltar, buscar a un grupo que no volvió, trazar el mapa de un sitio (es el gremio al que más le va el mapa que se aprende).
+
+**El tablón** mezcla encargos diseñados, que salen una vez, con otros que se renuevan al volver de una salida. Pocos a la vez, para que elegir importe.
+
+**Rangos** con una chapa que se lleva a la vista. No se sube solo por cantidad: cada rango tiene su examen, una cacería especial.
+
+**Los otros aventureros** son un reparto fijo, no figurantes: una guerrera, un arquero, una sanadora, un pícaro. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío.
+
+**El dinero entra con este gremio:** es donde tiene sentido cobrar. Se gasta en materiales, carros y posada.
+
+## Artificieros: es la Rueda
+
+El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) pasa a ser este. No hace falta otro edificio ni otro barrio.
+
+**Los cinco encargos de los talleres enseñan los cinco gestos** con los que luego se fabrica todo:
+
+| Taller | Gesto | Forma |
+|---|---|---|
+| Fundición | Golpear | Bola |
+| Trefilería | Perforar, estirar | Lanza |
+| Hornos | Cocer por igual | Nova |
+| Soplador | Mantener el calor | Canalización |
+| Casa de pruebas | Probar que aguanta | Escudo |
+
+**Fabricar** es una serie corta de esos gestos en tu banco, con tus propios hechizos. Hacerlo bien ahorra material y deja un acabado más bonito; **nunca da una herramienta mejor o peor**, para que no vuelva el azar por la puerta de atrás.
+
+**Una receta** son un cuerpo y un corazón. El cuerpo es fijo (el farol pide acero). El corazón lo pones tú, con un elemento que domines, y cambia cómo se comporta: con fuego la luz es cálida y amplia; con rayo parpadea y hace brillar el metal; con planta es tenue y las criaturas no la notan.
+
+**Tres reglas para que no se coman la magia**
+1. Una herramienta hace algo cómodo o algo nuevo. Nunca sube el daño ni un porcentaje.
+2. Conjurar siempre es más fuerte. El farol alumbra menos que tu fuego fatuo.
+3. Pocas y con nombre: unas quince o veinte en todo el juego, y un cinturón con tres ganchos. Elegir qué llevas es parte de la gracia.
+
+**Ideas de herramientas**
+- **Farol de cinturón:** luz siempre encendida.
+- **Frasco de esencia:** guarda un elemento que absorbes y te deja conjurarlo una vez, aunque no lo domines.
+- **Garfio:** sube un escalón donde haya una argolla. Hoy solo se sube por cuestas y escaleras.
+- **Lente:** muestra de qué está hecha una criatura antes de pelear.
+- **Caja fría:** lleva lo que se derrite o se apaga.
+- **Señuelo de cuerda:** hace ruido y atrae a las criaturas hacia él.
+- **Suelas de clavos:** no resbalas en el hielo.
+
+### Los turnos en la forja (idea del dueño, 23 de diciembre)
+
+**Decidido por el dueño:** trabajos del gremio que se juegan, no solo ir a por materiales. Te bajan a una sala de forja y antes te dicen qué hace falta («un hechizo de fuego y uno de agua»). Los hornos van pidiendo: más fuego aquí, enfriad ese metal allí. Llegas corriendo, lanzas el hechizo que toca y hay poco tiempo. En medio hay mesas y trastos, para que no se pueda ir recto y haya que pensar la ruta. Más adelante, gente que se te cruza. Y otros trabajos del mismo estilo.
+
+**Cómo lo haría (propuesta):**
+- **Dónde:** la sala de forja está debajo de la Rueda. Es siempre el mismo sitio y cada trabajo la coloca de otra manera.
+- **Se lee sin texto:** cada puesto se pone del color de lo que pide y se le ve ir a peor (el metal que se apaga, la caldera que tiembla). Nada de barras sobre la cabeza.
+- **Cualquier hechizo del elemento vale, y la forma es tu ventaja:** una bola llega desde lejos por encima de una mesa, una lanza da a dos hornos en fila, una nova a los de alrededor, y una zona que se queda mantiene caliente un puesto mientras vas a otro.
+- **Si fallas no se pierde el trabajo:** la pieza sale peor pagada y puedes repetir. Con prisa, pero sin castigo.
+- **Sube por partes:** primero dos puestos y dos elementos; luego más puestos, piezas que hay que llevar en las manos de uno a otro (ya se puede coger y empujar), un derivado que hace falta (vapor, acero) y gente cruzándose.
+- **Otros trabajos del mismo estilo:** mantener la presión de unas calderas con agua y fuego; sujetar una campana con viento mientras la bajan; apagar los incendios de un taller sin mojar la pólvora.
+- El primer trabajo, con fuego y agua, sería la prueba para entrar en el gremio, después de los encargos.
+
+**Rangos:** aprendiz, oficial y maestro. A maestro se llega con una obra propia.
+
+## Qué cambia en los talleres
+
+- La casa de la Rueda tiene dos pisos y un banco para ti.
+- **Ninguna decisión de la misión te echa del gremio.** Cambia quién te enseña y cómo te tratan, no si puedes seguir.
+- **El primer farol se hace ahí mismo:** tras los encargos, un maestro pone el acero y tú el corazón, con el elemento que tengas. Bajas con él a la cloaca. Así se prueba el sistema con una sola herramienta antes de hacerlo entero.
+
+## Orden
+
+1. El barrio de los talleres y los cinco encargos.
+2. Su misión, con el primer farol, y la cloaca.
+3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos.
+4. La Rueda entera: la sala de forja con sus turnos, banco, recetas, cinturón y más herramientas, ya con materiales que traer.
+
+## Cuidado con
+
+- **La recolección en cantidad.** Si cada receta pide muchas cosas, se vuelve una lista de la compra. Uno o dos materiales por herramienta, cada uno con su historia.
+- **Los botones.** Un cinturón con tres ganchos necesita uno más, y en el mando quedan pocos.
+- **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
+- **La guarda de los gremios** en la partida admite uno solo hoy; hará falta que admita varios.

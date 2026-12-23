@@ -285,7 +285,8 @@ func _draw_labels() -> void:
 		Ink.draw(L, Look.TITLE, 13, t, Vector2(s[0], s[1]), Color("#f1e6c8"))
 	for ex in zone.def.exits:
 		if not Guild.exit_open(ex): continue
-		var shut: bool = ex.get("sealed", false) and not Run.E.is_empty()
+		var closed := Workshops.shut(ex)
+		var shut: bool = closed or (ex.get("sealed", false) and not Run.E.is_empty())
 		var r := Rect2(ex.x, ex.y, ex.w, ex.h)
 		L.draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
 		L.draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
@@ -298,10 +299,10 @@ func _draw_labels() -> void:
 			Look.wtext(L, f, 14, arrow + label, c + Vector2(0, 5), Color("#e8e2ff"))
 			continue
 		if ex.w > ex.h:
-			var top: bool = ex.y < 50
-			var t := tr("{label} · sealed").format({"label": label}) if shut else label
+			var top: bool = ex.y < zone.size.y / 2
+			var t := tr("{label} · closed" if closed else "{label} · sealed").format({"label": label}) if shut else label
 			t = ("↑ " if top else "↓ ") + t
-			Look.wtext(L, f, 14, t, Vector2(ex.x + ex.w / 2, ex.y + ex.h + 78 if top else ex.y - 8), Color("#9a948c") if shut else Color("#e8e2ff"))
+			Look.wtext(L, f, 14, t, Vector2(ex.x + ex.w / 2, ex.y + ex.h + 78 if ex.y < 50 else ex.y - 8), Color("#9a948c") if shut else Color("#e8e2ff"))
 			continue
 		var w := f.get_string_size(label + " →", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		if ex.x < 50: Look.wtext(L, f, 14, "← " + label, Vector2(ex.x + ex.w + 8 + w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))

@@ -289,6 +289,10 @@ The owner spent the weekend thinking about where the game goes; almost every ide
 
 - **Up on the roofs** (owner, 23 December; after the lamps mission): houses with roof terraces and gardens asked of the Cartographer (villages get at most one or two, or a small vegetable patch), and later a city you can cross over its roofs: chests on terraces, a way onto the battlements, jumping from a high quarter onto the roofs of the one below, and houses a dark mage can break into from above. Details and my notes in `docs/capital.md`.
 
+### Two guilds outside karma (owner, 23 December; decided, not built)
+
+Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed.
+
 ### Dungeons of our own (owner, 20 December)
 
 - **Not the Cartographer's generators.** Its dungeons are made for D&D tables; ours must play with their element. Each dungeon is composed by our own tools from a recipe (shape, heights, hazards, element paths), and the Cartographer gives only pieces (floors, objects, strips), as it does for the outdoor zones.
@@ -324,7 +328,7 @@ The owner spent the weekend thinking about where the game goes; almost every ide
   - **Carts,** with carters in villages and towns. You pay. At first a cart only takes you to neighbouring villages (directly connected). Once you know a farther village, any cart can take you there, still paying. So money will come (there is none yet).
   - **Later, magic:** wind, from some point, lets you fly between nearby places for free, never across half the map.
   - **Later, portals:** free, at places that aren't villages (a dungeon's entrance and the like). Carts are for villages, which are safe; portals leave you at the interesting places outside them.
-- **Gear:** what the owner does not want is random gear: no random stats rolled better or worse, no random loot drops. Fixed, designed gear made for a mage may come one day. Never swords or the like: your class is being a mage, and the game is about magic, even though some enemies (outlaws) fight with blades and bows.
+- **Gear** (since 23 December, tools for sure: an artificers' guild with recipes, `gremios.md`): what the owner does not want is random gear: no random stats rolled better or worse, no random loot drops. Fixed, designed gear made for a mage may come one day. Never swords or the like: your class is being a mage, and the game is about magic, even though some enemies (outlaws) fight with blades and bows.
 
 ### A map that you learn (idea, 16 December)
 

@@ -317,6 +317,8 @@ static func reward() -> void:
 	Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))
 	if Bestiary.complete_once(): Run.toast(T("In your bestiary, the pages of the Sip and the Great Gulp are complete."), BestiaryData.GOLD)
 	daybreak("done")
+	Workshops.clear()
+	Run.toast(T(WorkData.OPENED), Color("#ffd76a"))
 
 
 static func near(p: Vector2) -> String:

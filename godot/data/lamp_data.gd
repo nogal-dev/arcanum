@@ -136,7 +136,7 @@ const SERGEANT_HELD := "The boy stays in the barracks until somebody tells me wh
 const SERGEANT_VOUCH := "The Order vouches for him"
 const SERGEANT_PROOF := "Tell her about the trails"
 const SERGEANT_FREED := "All right. He goes home. And you, find me what is really doing this."
-const SERGEANT_STAMP := "A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} When the captain opens the workshops' avenue, you go through first."
+const SERGEANT_STAMP := "A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} The captain is taking the stakes off the workshops' avenue. You go through first."
 const SERGEANT_NIT := {
 	"": "", "free": "At least you spoke up for him.", "held": "The boy is home already. You could have said something.",
 	"accused": "The boy is home already. He asked me why you said it was him.",
@@ -166,6 +166,7 @@ const NIGHT_LINES := {
 	"bell_ringer": ["Listen. No, lower. The grate behind the tower, it hums. It hums louder every time a lamp dies."],
 }
 const AFTER_LINES := {
+	"tguard_s": ["The stakes are gone. Straight on for the workshops, and mind the carts.", "You can hear the hammers from here, if the market keeps quiet. It never does."],
 	"tguard_n": ["I can see both ends of the avenue. You have no idea how good that is."],
 	"innkeep": ["They stay out late again. I've sold more beer in a night than in the whole month."],
 	"bell_ringer": ["Not a hum. I slept through my own bell this morning."],

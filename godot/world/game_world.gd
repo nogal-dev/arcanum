@@ -99,6 +99,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Settle.lay(zone)
 	Townsfolk.lay(zone)
 	Lamps.lay(self, zone)
+	Workshops.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
 	Chests.lay(zone)
@@ -358,6 +359,13 @@ func _exits() -> void:
 			if across: player.position.y += 12 if ex.y < zone.size.y / 2 else -12
 			else: player.position.x += 12 if ex.x < zone.size.x / 2 else -12
 			continue
+		# a way still closed (the capital's avenue, until the lamps burn again)
+		if Workshops.shut(ex):
+			if Run.time - _last_seal_msg > 3:
+				_last_seal_msg = Run.time
+				Run.toast(tr(WorkData.SHUT), Color("#c99a66"))
+			player.position.y += 20 if ex.y < zone.size.y / 2 else -20
+			break
 		# a village that has thrown you out won't let you back in until the next day
 		if Karma.barred(ex.to):
 			if Run.time - _last_seal_msg > 3:

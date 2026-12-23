@@ -18,6 +18,7 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
 - **Los barrios se cambian de sitio.** Desde la puerta (oeste), en el sentido de las agujas: barrio de los pueblos (noroeste), barrio viejo (noreste), muelles (este), jardines y academia (sureste), talleres (suroeste). Los pueblos y los talleres quedan junto al mercado, del que viven; los dos barrios de gente van juntos; la academia y los talleres se necesitan.
 - **Los canales giran** 30 grados en el sentido de las agujas: uno baja por el centro de los muelles, otro cruza los talleres y otro el barrio de los pueblos. Todos los límites entre barrios pasan a ser avenidas.
 - **Un canal alto** sale del de los talleres, cruza los jardines y la academia por la terraza de en medio y se une al de los muelles.
+- **Otro canal alto en el norte** (dueño, 23 de diciembre): sale del canal del barrio de los pueblos, por la misma terraza de en medio. Va pegado a las casas, con escalones y pequeños embarcaderos donde los vecinos lavan la ropa. El de los jardines es el bonito y cuidado; este, el que se usa.
 - **Los muelles tienen agua:** su terraza más baja es ya puerto, con salida a un río o un lago y tráfico de barcos.
 - **El agua nace en un manantial** en lo alto de la colina, en la Corona, y de él salen los tres canales. Sin acueducto: visto desde arriba parece un río que cruza por encima de las casas. Los acueductos se guardan para la ciudad del agua.
 - **Magos oscuros infiltrados** en el barrio viejo, con una base escondida: una casa, una trampilla y salas debajo. No es una mazmorra.
@@ -29,6 +30,11 @@ Propuesto por Claude sobre eso; el dueño dijo «dale caña» después de leerlo
 - El manantial tiene magia: la ciudad se fundó alrededor de él y las farolas se encienden con su agua. Lo que las apaga está justo debajo, en el corazón de la cloaca. La fuente del mercado y los baños se llenan por tuberías bajo tierra.
 - La base es la casa de la funeraria: a nadie le extraña la ceniza, y los ataúdes llegan en barca sin pasar por la puerta. Es la casa del Círculo de Ceniza en la capital: para sus miembros, refugio y encargos; para el Alba, algo que descubrir y denunciar.
 - En la misión de las farolas todos culpan al Círculo, y no es él.
+
+Propuesto por Claude sobre el canal alto del norte (falta su visto bueno):
+
+- Sigue por el barrio viejo, estrecho y entre casas, y se une al de los muelles. El agua que los pueblos usan para lavar llega ya sucia al barrio viejo, que la bebe: un motivo de roce entre los dos barrios y un sitio donde un encargo de agua tiene sentido.
+- Con los dos canales altos, el agua dibuja casi un anillo entero. Solo falta el tramo del mercado, y ahí va bajo tierra, por la tubería que llena la fuente. Es la pista más clara del círculo secreto: está cerrado, pero no se ve.
 
 Lo de abajo es el plan anterior; donde choque con esto, vale esto.
 
@@ -48,8 +54,8 @@ Lo de abajo es el plan anterior; donde choque con esto, vale esto.
 - **Callejear:** casas de paso (entras por una terraza y sales en la de arriba), pasadizos bajo las casas, patios escondidos. La escalinata nunca está enfrente de la puerta, para que haya que callejear.
 - **El secreto:** las calles y los canales dibujan un círculo de transmutación. A pie no se nota; se descubre en una maqueta, en el observatorio de la torre o en el mapa que se aprende. Debe tener historia propia, no la de Full Metal Alchemist.
 - **La misión que une todo:** las farolas se apagan una a una, porque algo se bebe su magia desde abajo.
-- **La cloaca:** se baja desde todos los barrios y sirve de atajo. Cada barrio tira los restos de un elemento; donde se juntan dos corrientes sale el derivado (fuego y agua, vapor que levanta una compuerta). También puedes echar tú el que falta. El reto es qué mezclas, no por dónde va, para no repetir la Forja. El corazón está justo debajo de la Corona; el jefe, una masa de restos que cambia de elemento según de qué charca bebe.
-- **Dinero:** entra con los carros. Se gana con encargos y se gasta en carros, posada y libros de conjuros compuestos. Nunca equipo.
+- **La cloaca:** tiene la forma de la ciudad, en anillos y radios, y baja hacia el centro mientras la ciudad sube (`capital/sewer.png`). Se baja desde todos los barrios y sirve de atajo. Cada barrio tira los restos de un elemento; donde se juntan dos corrientes sale el derivado (fuego y agua, vapor que levanta una compuerta). También puedes echar tú el que falta. El reto es qué mezclas, no por dónde va, para no repetir la Forja. El corazón está justo debajo de la Corona; el jefe, una masa de restos que cambia de elemento según de qué charca bebe.
+- **Dinero:** entra con los carros. Se gana con encargos y se gasta en carros, posada y libros de conjuros compuestos. Nunca equipo al azar ni de daño. **Cambio (23 de diciembre):** el dinero entra con el gremio de aventureros (`gremios.md`).
 - **En duda:** una licencia para usar magia en la calle (la da el Alba; la falsifica la Ceniza).
 
 ## El primer barrio: la puerta y el mercado
@@ -66,10 +72,14 @@ Un mapa de 116 por 134 casillas (12 son el campo de fuera); la parte jugable es 
 
 **Pendiente de arte (Cartógrafo v994):** el tablón, el soporte de armas y el cartel tienen dibujo nuevo, visto desde arriba. Volver a sacar este mapa con el próximo cambio del barrio, y Hollowmere cuando le toque su repaso (volver a dibujarlo cambia también sombras y árboles).
 
+## Dos gremios más (dueño, 23 de diciembre; sin construir)
+
+Aventureros, en este primer barrio, y artificieros, que son la Rueda de los talleres. Ninguno depende del karma. Todo está en `gremios.md`.
+
 ## Orden
 
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
-2. Talleres y la primera parte de la cloaca.
+2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Faltan los cinco encargos, la misión y la primera parte de la cloaca (`capital-talleres.md`).
 3. Barrio de los pueblos.
 4. Barrio viejo, con la base escondida.
 5. Muelles.

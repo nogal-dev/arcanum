@@ -73,6 +73,11 @@ RECIPES = {
     "thunder": {"src": [SON + "THUN_Interior Thunder Rumble*.wav"], "pick": "loudest", "len": 4.0, "db": -16, "fade": 1.5},
     "waystone": {"src": [SON + "UIMisc_Kalimba 3 Up*.wav"], "db": -19, "fade": .4},
     "current": {"src": [SON + "magic, energy flow, astral travel*.wav"], "start": 10, "len": 9, "loop": True, "db": -25},
+    # the capital's workshops (v0.99); the falls are made here, below
+    "hammer": {"src": [K_IMP + "impactMetal_medium_00[0-4].ogg"], "db": -21},
+    "mallet": {"src": [K_IMP + "impactWood_light_00[0-4].ogg"], "db": -21},
+    "furnace": {"src": [SON + "FIRECrkl_Fire Crackling, Popping, Witch*.wav"], "start": 4, "len": 11, "loop": True, "db": -25},
+    "canal": {"src": [SON + "WATRLap_Summer Tennessee Lake Dock*.wav"], "start": 5, "len": 12, "loop": True, "db": -27},
     "burst": {"src": [SON + "DSGNBram____Cinematic Horn Braam, Epic, Cinematic, Dark, Instrument, Huge-32*.wav"], "len": 6, "db": -15, "fade": 2.0},
     "burst_magic": {"src": [SON + "magic, energy flow, astonishment*.wav"], "len": 5, "db": -18, "fade": 2.0},
 }
@@ -170,6 +175,15 @@ def organ(sid: str, f0: float) -> None:
     encode(level(x * env, -17), os.path.join(OUT, f"{sid}_0.ogg"))
 
 
+def falls() -> None:
+    """Water falling, steadily: soft noise, more of it low than high, that swells a little."""
+    n = SR * 8; rng = np.random.default_rng(7)
+    f = np.fft.rfftfreq(n, 1 / SR); shape = np.where(f > 60, 1 / np.sqrt(np.maximum(f, 60)), 0) / (1 + (f / 3200) ** 2)
+    x = np.fft.irfft(np.fft.rfft(rng.standard_normal(n)) * shape, n)          # (made whole in frequency, so its end meets its start)
+    x *= 1 + .16 * np.sin(2 * np.pi * np.arange(n) / n * 3) + .1 * np.sin(2 * np.pi * np.arange(n) / n * 7 + 1)
+    encode(level(x, -25), os.path.join(OUT, "falls_0.ogg"))
+
+
 def main() -> None:
     lib = sys.argv[1]
     only = set(sys.argv[2:])
@@ -181,6 +195,7 @@ def main() -> None:
         if only and sid not in only: continue
         organ(sid, f0)
         print(f"{sid}: made")
+    if not only or "falls" in only: falls()
 
 
 if __name__ == "__main__":

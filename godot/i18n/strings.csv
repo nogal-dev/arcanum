@@ -2762,7 +2762,7 @@ The boy stays in the barracks until somebody tells me why every lamp he stands b
 The Order vouches for him,The Order vouches for him,La Orden responde por él
 Tell her about the trails,Tell her about the trails,Contarle lo de los rastros
 "All right. He goes home. And you, find me what is really doing this.","All right. He goes home. And you, find me what is really doing this.",De acuerdo. Se va a casa. Y tú encuéntrame lo que hace esto de verdad.
-"A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} When the captain opens the workshops' avenue, you go through first.","A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} When the captain opens the workshops' avenue, you go through first.","La marca de un taller. Hemos culpado a los magos oscuros, a la gente del otro lado de la avenida y a un niño. Y era uno de los nuestros, por ahorrarse el agua. {nit} Cuando el capitán abra la avenida de los talleres, serás quien pase primero."
+"A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} The captain is taking the stakes off the workshops' avenue. You go through first.","A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} The captain is taking the stakes off the workshops' avenue. You go through first.","La marca de un taller. Hemos culpado a los magos oscuros, a la gente del otro lado de la avenida y a un niño. Y era uno de los nuestros, por ahorrarse el agua. {nit} El capitán está quitando las estacas de la avenida de los talleres. Tú pasas primero."
 At least you spoke up for him.,At least you spoke up for him.,Al menos tú diste la cara por él.
 The boy is home already. You could have said something.,The boy is home already. You could have said something.,El chico ya está en casa. Podrías haber dicho algo.
 The boy is home already. He asked me why you said it was him.,The boy is home already. He asked me why you said it was him.,El chico ya está en casa. Me ha preguntado por qué dijiste que había sido él.
@@ -2793,3 +2793,72 @@ I start before dawn. You've no idea what a lit street is worth at that hour.,I s
 So it was somebody with a saw and a bill to pay! And we were all so sure it was mages.,So it was somebody with a saw and a bill to pay! And we were all so sure it was mages.,¡Así que era alguien con una sierra y una factura por pagar! Y todos tan seguros de que eran los magos.
 Someone in the workshops owes the spring a great deal of water. I am doing the sum.,Someone in the workshops owes the spring a great deal of water. I am doing the sum.,Alguien de los talleres le debe mucha agua al manantial. Estoy echando la cuenta.
 Tell Old Wick what was under the grate.,Tell Old Wick what was under the grate.,Cuéntale al viejo Wick lo que había bajo la reja.
+The Capital: the workshops,The Capital: the workshops,La Capital: los talleres
+{label} · closed,{label} · closed,{label} · cerrado
+The workshops are closed until the lamps burn again.,The workshops are closed until the lamps burn again.,Los talleres están cerrados hasta que las farolas vuelvan a arder.
+The avenue to the workshops is open.,The avenue to the workshops is open.,La avenida de los talleres está abierta.
+"The stakes are gone. Straight on for the workshops, and mind the carts.","The stakes are gone. Straight on for the workshops, and mind the carts.","Ya no hay estacas. Todo recto a los talleres, y cuidado con los carros."
+Master founder,Master founder,Maestro fundidor
+Wire drawer,Wire drawer,Trefilero
+Kiln mistress,Kiln mistress,Maestra alfarera
+Glassblower,Glassblower,Vidriero
+Keeper of the proving house,Keeper of the proving house,Guardián de la casa de pruebas
+Master of the Wheel,Master of the Wheel,Maestra de la Rueda
+Apprentice of the Wheel,Apprentice of the Wheel,Aprendiz de la Rueda
+Bargemaster,Bargemaster,Patrón de barcazas
+Dyer,Dyer,Tintorera
+Weaver,Weaver,Tejedora
+Joiner,Joiner,Carpintero
+Tanner,Tanner,Curtidor
+Tool seller,Tool seller,Vendedor de herramientas
+Cook of the canteen,Cook of the canteen,Cocinero de la cantina
+Cutler,Cutler,Cuchillero
+"Bronze waits for nobody. When it pours, you pour with it, or you start the whole bell again.","Bronze waits for nobody. When it pours, you pour with it, or you start the whole bell again.","El bronce no espera a nadie. Cuando corre, corres con él, o empiezas la campana desde el principio."
+The furnaces haven't gone cold in eleven years. My mother lit them.,The furnaces haven't gone cold in eleven years. My mother lit them.,Los hornos llevan once años sin enfriarse. Los encendió mi madre.
+"That wheel out there works my bellows. When the water sulks, so do I.","That wheel out there works my bellows. When the water sulks, so do I.","Esa noria de ahí fuera mueve mis fuelles. Cuando el agua se enfurruña, yo también."
+"A bar goes in at that end, a hair comes out at this one. In between, eighty paces and a lot of swearing.","A bar goes in at that end, a hair comes out at this one. In between, eighty paces and a lot of swearing.","Por aquella punta entra una barra y por esta sale un pelo. En medio, ochenta pasos y muchas palabrotas."
+Why is the house so long? You try drawing a straight wire round a corner.,Why is the house so long? You try drawing a straight wire round a corner.,¿Que por qué es tan larga la nave? Intenta tú estirar un alambre recto doblando una esquina.
+"Three kilns, one breath. If they don't all burn alike, half my tiles crack.","Three kilns, one breath. If they don't all burn alike, half my tiles crack.","Tres hornos, un solo aliento. Si no arden los tres igual, se me raja la mitad de las tejas."
+"Red tiles, blue tiles, brown tiles. Look up in any street of this city: that's me.","Red tiles, blue tiles, brown tiles. Look up in any street of this city: that's me.","Tejas rojas, tejas azules, tejas pardas. Mira hacia arriba en cualquier calle de esta ciudad: esa soy yo."
+Too hot and it runs. Too cold and it breaks. There is about a heartbeat in the middle.,Too hot and it runs. Too cold and it breaks. There is about a heartbeat in the middle.,"Demasiado caliente, se escurre. Demasiado frío, se rompe. En medio cabe un latido, más o menos."
+Every lamp in the market has a pane of mine in it. I was sorry to see them dark.,Every lamp in the market has a pane of mine in it. I was sorry to see them dark.,Todas las farolas del mercado llevan un cristal mío. Me dio pena verlas apagadas.
+Nothing leaves this quarter with a stamp on it until I have hit it. Hard.,Nothing leaves this quarter with a stamp on it until I have hit it. Hard.,De este barrio no sale nada con sello hasta que yo le he dado un golpe. Fuerte.
+I've broken four hundred shields and one toe. The toe was the shield's fault.,I've broken four hundred shields and one toe. The toe was the shield's fault.,He roto cuatrocientos escudos y un dedo del pie. Lo del dedo fue culpa del escudo.
+"This is the Wheel, the guild of every workshop you can see and a few you can't. We make things that work. Nothing else is allowed out of the door.","This is the Wheel, the guild of every workshop you can see and a few you can't. We make things that work. Nothing else is allowed out of the door.","Esto es la Rueda, el gremio de todos los talleres que ves y de alguno que no. Hacemos cosas que funcionan. Por esa puerta no sale nada más."
+Magic is a tool like any other. The sad part is how many people only ever learn to throw it.,Magic is a tool like any other. The sad part is how many people only ever learn to throw it.,La magia es una herramienta como otra cualquiera. Lo triste es cuánta gente solo aprende a lanzarla.
+"That stamp, the hammer in the wheel? Every tool in the quarter carries it. It tells you where a thing was made. It never tells you who held it.","That stamp, the hammer in the wheel? Every tool in the quarter carries it. It tells you where a thing was made. It never tells you who held it.","¿Ese sello, el martillo dentro de la rueda? Lo llevan todas las herramientas del barrio. Te dice dónde se hizo una cosa. Nunca te dice quién la empuñaba."
+"There's a hatch in the hall. That's where the forge is, the real one. Apprentices go down when they stop dropping things.","There's a hatch in the hall. That's where the forge is, the real one. Apprentices go down when they stop dropping things.","En la sala hay una trampilla. Ahí abajo está la forja, la de verdad. Los aprendices bajamos cuando dejan de caérsenos las cosas."
+I've swept this yard every day for a year. Orsola says it teaches me to look at the floor.,I've swept this yard every day for a year. Orsola says it teaches me to look at the floor.,Llevo un año barriendo este patio todos los días. Orsola dice que así aprendo a mirar el suelo.
+"Ore comes up, tiles go down. The crane does the lifting and I do the shouting.","Ore comes up, tiles go down. The crane does the lifting and I do the shouting.","Sube mineral, bajan tejas. La grúa levanta y yo grito."
+The low canal goes on round the whole city. Take it far enough and you'd smell the docks.,The low canal goes on round the whole city. Take it far enough and you'd smell the docks.,El canal bajo da la vuelta a toda la ciudad. Síguelo lo bastante y acabarás oliendo los muelles.
+The canal runs three colours after my door. The gardens complain. I tell them it's the only thing down there with any taste.,The canal runs three colours after my door. The gardens complain. I tell them it's the only thing down there with any taste.,"Pasada mi puerta, el canal corre de tres colores. En los jardines se quejan. Yo les digo que es lo único que tienen allí con gusto."
+"Look at my hands. That's Tuesday's blue, and that's last winter's red.","Look at my hands. That's Tuesday's blue, and that's last winter's red.","Mírame las manos. Este azul es del martes, y este rojo, del invierno pasado."
+I weave to the sound of the wheels. Stop them and I'd lose count.,I weave to the sound of the wheels. Stop them and I'd lose count.,"Tejo al son de las norias. Si se paran, pierdo la cuenta."
+"Vessa dyes it, I weave it, Ines in the market sells it for three times the price. That's how a robe is made.","Vessa dyes it, I weave it, Ines in the market sells it for three times the price. That's how a robe is made.","Vessa lo tiñe, yo lo tejo e Ines lo vende en el mercado al triple. Así se hace una túnica."
+"Paddles, shafts, sluice gates. Water eats them all in the end. That's why I still have work.","Paddles, shafts, sluice gates. Water eats them all in the end. That's why I still have work.","Palas, ejes, compuertas. Al final el agua se lo come todo. Por eso sigo teniendo trabajo."
+"The mill by the second fall? Shut for years, they say. Nobody has ever ordered a new paddle for it, that's all I know.","The mill by the second fall? Shut for years, they say. Nobody has ever ordered a new paddle for it, that's all I know.","¿El molino del segundo salto? Lleva años cerrado, dicen. A mí nunca me han encargado una pala nueva para él, es lo único que sé."
+You get used to the smell. Your friends don't.,You get used to the smell. Your friends don't.,"Al olor te acostumbras. Tus amigos, no."
+"Aprons, bellows, belts. If it touches fire in this quarter, there's my leather in between.","Aprons, bellows, belts. If it touches fire in this quarter, there's my leather in between.","Delantales, fuelles, cinturones. Si algo toca el fuego en este barrio, en medio hay cuero mío."
+"Tongs, files, chisels, a hammer for every temper. No, I don't sell wands.","Tongs, files, chisels, a hammer for every temper. No, I don't sell wands.","Tenazas, limas, cinceles, un martillo para cada genio. No, varitas no vendo."
+"The Crown raised the price of the spring again. Water, of all things. You'd think they made it themselves.","The Crown raised the price of the spring again. Water, of all things. You'd think they made it themselves.","La Corona ha vuelto a subir el precio del manantial. El agua, nada menos. Ni que la hicieran ellos."
+"Six bells, two hundred bowls. They come in black to the eyebrows and they leave a clean plate.","Six bells, two hundred bowls. They come in black to the eyebrows and they leave a clean plate.","A las seis, doscientos cuencos. Entran negros hasta las cejas y dejan el plato limpio."
+Two shops shut this year. Two tables I don't lay any more.,Two shops shut this year. Two tables I don't lay any more.,Este año han cerrado dos talleres. Dos mesas que ya no pongo.
+A good edge is mostly patience. A bad one is mostly customers.,A good edge is mostly patience. A bad one is mostly customers.,"Un buen filo es casi todo paciencia. Uno malo, casi todo clientes."
+I hear the wall on one side and the forges on the other. It's a good place to be let alone.,I hear the wall on one side and the forges on the other. It's a good place to be let alone.,A un lado tengo la muralla y al otro las forjas. Buen sitio para que te dejen en paz.
+"Workshops, all the way down to the wall. If it's on fire here, it's probably meant to be.","Workshops, all the way down to the wall. If it's on fire here, it's probably meant to be.","Talleres, hasta la misma muralla. Si aquí algo está ardiendo, seguramente es a propósito."
+The garden side is closed. They're very particular about boots over there.,The garden side is closed. They're very particular about boots over there.,El lado de los jardines está cerrado. Allí son muy mirados con las botas.
+Ottar,Ottar,Ottar
+Yorre,Yorre,Yorre
+Madda,Madda,Madda
+Ilvo,Ilvo,Ilvo
+Stane,Stane,Stane
+Orsola,Orsola,Orsola
+Fenn,Fenn,Fenn
+Keel,Keel,Keel
+Vessa,Vessa,Vessa
+Corm,Corm,Corm
+Rolf,Rolf,Rolf
+Jessup,Jessup,Jessup
+Hollis,Hollis,Hollis
+Sorrel,Sorrel,Sorrel
+Old Linnet,Old Linnet,La vieja Linnet
