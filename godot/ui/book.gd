@@ -305,6 +305,11 @@ func _build_open() -> void:
 	var w := minf(Kit.px(1320), size.x - Kit.px(250))
 	var h := minf(size.y * .9, Kit.px(900)) - Kit.px(30)
 	var at := Vector2((size.x - w) / 2 - Kit.px(55), (size.y - h) / 2 + Kit.px(15))
+	# the leather shows all round the pages, wide enough for the seal that closes the book
+	var more := Kit.px(10)
+	at -= Vector2.ONE * more
+	w += more * 2
+	h += more * 2
 	var spread := Spread.new()
 	spread.leather = leather()
 	spread.position = at
@@ -314,7 +319,7 @@ func _build_open() -> void:
 	_add_ribbons(Rect2(at, Vector2(w, h)), sec)
 	var night := NIGHT.has(tab)
 	_pages.clear()
-	var inner := Rect2(Vector2(Kit.px(18), Kit.px(16)), Vector2(w - Kit.px(36), h - Kit.px(32)))
+	var inner := Rect2(Vector2(Kit.px(28), Kit.px(26)), Vector2(w - Kit.px(56), h - Kit.px(52)))
 	var built := BookPages.build(self)
 	for i in 2:
 		var p := BookPage.new()
@@ -327,17 +332,21 @@ func _build_open() -> void:
 		_pages.append(p)
 	var x := Button.new()
 	x.tooltip_text = tr("Close the book (Esc)")
-	var xs := Kit.box(Color("#efe3c4"), Color("#b59a68"), 16, 1, Vector4(0, 0, 0, 0))
-	x.add_theme_stylebox_override("normal", xs)
-	var xh := xs.duplicate()
-	xh.bg_color = Color("#e3d2a8")
-	x.add_theme_stylebox_override("hover", xh)
-	x.add_theme_stylebox_override("pressed", xh)
-	for k in ["focus", "disabled", "hover_pressed"]: x.add_theme_stylebox_override(k, xs)
-	x.draw.connect(func(): Ink.draw(x, Look.BODY_BOLD, Kit.fs(24), "×", x.size / 2, Kit.PAGE_HEAD))  # (as its text, its line made the button an oval)
-	x.custom_minimum_size = Vector2.ONE * Kit.px(32)
+	# a red seal on the corner of the leather, off the pages: the same on light ones and dark ones
+	var xs := StyleBoxEmpty.new()
+	for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]: x.add_theme_stylebox_override(k, xs)
+	x.draw.connect(func():
+		var c := x.size / 2
+		var r := x.size.x / 2 - 1
+		x.draw_circle(c + Vector2(0, Kit.px(2)), r, Color(0, 0, 0, .35), true, -1, true)
+		x.draw_circle(c, r, Color("#d2432f") if x.is_hovered() else Color("#a92c22"), true, -1, true)
+		x.draw_arc(c, r, 0, TAU, 48, Color("#e2bd6c"), 1.5, true)
+		var a := r * .36
+		for k in [Vector2(1, 1), Vector2(1, -1)]: x.draw_line(c - k * a, c + k * a, Color("#fff1d2"), Kit.px(3.6), true))
+	x.custom_minimum_size = Vector2.ONE * Kit.px(36)
 	x.size = x.custom_minimum_size
-	x.position = Vector2(inner.end.x - Kit.px(12) - x.size.x, inner.position.y + Kit.px(10))
+	x.position = Vector2(w - Kit.px(10), Kit.px(10)) - x.size / 2
+	x.mouse_default_cursor_shape = CURSOR_POINTING_HAND
 	x.focus_mode = FOCUS_NONE
 	x.pressed.connect(close)
 	spread.add_child(x)
