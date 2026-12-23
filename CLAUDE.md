@@ -54,7 +54,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.97)
+## The game today (Godot, v0.97.1)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -92,7 +92,7 @@ Core principles (from the owner):
 
 **Creatures** notice you within a distance and call their pack. They have no line of sight: they don't lose you behind things, nor hide-and-seek, nor stealth.
 
-**Bestiary 0.1** (v0.97, `docs/bestiary.md`, `core/bestiary.gd`, a tab in the Journal): 43 pages (28 common creatures, 9 bosses, 6 kinds of outlaw) that go from charcoal to ink to colour as you see, face, defeat and understand each one. Understanding an attack (10 points: hit 1, dodge or block 2, perfect 3) shows a red sign before it, whose shape says what is coming (`world/foretell.gd`; can be turned off); understanding the creature teaches its magic once. **Natures** (`docs/naturalezas.md`, `world/natures.gd`, table in `data/nature_data.gd`): common creatures and guardians are made of embers, stone, water, frost, air, iron or plants, and react to your elements in six ways that help you (cut short, shrink, slow, crack, spread, sweep) and one that doesn't: their own element stirs them up. Never more or less damage; people and dungeon masters have none. Maren tells how her first spell went, if asked. **Not built:** pages for the sips and the Great Gulp, named outlaws and their pages, front portraits of creatures and bosses.
+**Bestiary 0.1** (v0.97, `docs/bestiary.md`, `core/bestiary.gd`, a tab in the Journal): 45 pages (28 common creatures, 9 bosses, 6 kinds of outlaw, and the capital's Sip and Great Gulp, whose pages complete with their quest) that go from charcoal to ink to colour as you see, face, defeat and understand each one. Understanding an attack (10 points: hit 1, dodge or block 2, perfect 3) shows a red sign before it, whose shape says what is coming (`world/foretell.gd`; can be turned off); understanding the creature teaches its magic once. **Natures** (`docs/naturalezas.md`, `world/natures.gd`, table in `data/nature_data.gd`): common creatures and guardians are made of embers, stone, water, frost, air, iron or plants, and react to your elements in six ways that help you (cut short, shrink, slow, crack, spread, sweep) and one that doesn't: their own element stirs them up. Never more or less damage; people and dungeon masters have none. Maren tells how her first spell went, if asked. **Not built:** named outlaws and their pages, front portraits of creatures and bosses.
 
 **Interface:** on a controller A dashes, X interacts, Y conjures, B only cancels; the grimoire is every menu (Journal, Spells, Self); HUD, options with every control rebindable, controller, English and Spanish, sound (v0.73), three save slots, the F1 test panel.
 
@@ -248,4 +248,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.97: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.97.1: one row per version in `docs/design.md`, newest on top.

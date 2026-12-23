@@ -128,6 +128,7 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 	var r := minf(box.size.x, box.size.y) / 2 * remap(clampf(d.r, 10, 26), 10, 26, .66, .92)
 	var g := RandomNumberGenerator.new()
 	g.seed = hash(id)
+	if d.get("sip", false) and k != Bestiary.GLIMPSED: return _puddle(c, at, r, Color(d.c), k == Bestiary.UNDERSTOOD, 1.0 if id == "gulp" else 0.0)
 	if k == Bestiary.GLIMPSED:
 		# charcoal: a loose dark shape, hatched
 		for i in 26:
@@ -147,6 +148,23 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 		pts.append(pts[0])
 		c.draw_polyline(pts, Color(INKC, .85 - t * .45), 1.4, true)
 	Icons.draw(c, Bestiary.attacks(id)[0].form, at, r * 1.25, Color(1, 1, 1, .92) if k == Bestiary.UNDERSTOOD else Color(INKC, .8))
+
+
+## A sip as it looks in the world: a dark puddle that is all mouth (Lamps.draw_sip).
+static func _puddle(c: CanvasItem, at: Vector2, r: float, tint: Color, colour: bool, turn: float) -> void:
+	var blob := func(k: float, wob: float) -> PackedVector2Array:
+		var pts := PackedVector2Array()
+		for q in 48:
+			var a := q * TAU / 48
+			pts.append(at + Vector2.from_angle(a) * r * k * (1 + wob * (.6 * sin(a * 3 + 1 + turn) + .4 * sin(a * 5 - 2 - turn))))
+		return pts
+	var rim: PackedVector2Array = blob.call(.86, .14)
+	c.draw_colored_polygon(rim, tint.darkened(.35) if colour else Color(INKC, .2))
+	c.draw_colored_polygon(blob.call(.66, .12), tint.darkened(.6) if colour else Color(INKC, .3))
+	c.draw_circle(at, r * .42, tint.lightened(.25) if colour else Color(INKC, .5), true, -1, true)
+	c.draw_circle(at, r * .33, Color("#0b0710") if colour else Color(INKC, .9), true, -1, true)
+	rim.append(rim[0])
+	c.draw_polyline(rim, Color(INKC, .85), 1.4, true)
 
 
 static var _pictures := {}
@@ -203,6 +221,7 @@ static func _beast_page(id: String) -> Control:
 	var k := Bestiary.stage(id)
 	var tier := Bestiary.tier(id)
 	var person := d.has("person")
+	var once := BestiaryData.ONCE.has(id)
 	var v := BookPages.page([_head(id, k)])
 
 	# what it does to you
@@ -242,14 +261,14 @@ static func _beast_page(id: String) -> Control:
 	v.add_child(BookPages.h3(T("What it is like")))
 	if k == Bestiary.GLIMPSED: v.add_child(_unknown(T("You will know once you face it.")))
 	else:
-		if tier != "boss" and not person: v.add_child(_fact(T("Notices you"), T("Some {n} paces away, and calls those near it.").format({"n": roundi(360 / SQ)})))
+		if tier != "boss" and not person and not once: v.add_child(_fact(T("Notices you"), T("Some {n} paces away, and calls those near it.").format({"n": roundi(360 / SQ)})))
 		if d.get("hidden", false): v.add_child(_fact(T("Hides"), T("You hardly see it until you are close.")))
 		v.add_child(_fact(T("How close"), _distance(all)))
 		if SpireData.FLYERS.has(id): v.add_child(_fact(T("Flies"), T("It crosses the open air.")))
 		if person: v.add_child(_fact(T("In its camp"), T("If one sees you, the rest come a moment later.")))
 		if person and id != "cultist": v.add_child(_fact(T("Giving up"), T("Badly hurt, it may drop its weapon.")))
 		if id == "cultist": v.add_child(_fact(T("Its magic"), T("The magic of its camp: it changes from one to another.")))
-		if tier == "boss" or all.any(func(a): return a.el == "fire"): v.add_child(_fact(T("Lava"), T("Does it a quarter of the harm.")))
+		if (tier == "boss" and not once) or all.any(func(a): return a.el == "fire"): v.add_child(_fact(T("Lava"), T("Does it a quarter of the harm.")))
 		if tier != "normal": v.add_child(_fact(T("Control"), T("Stuns, freezes, roots and shoves work less on it each time, for a while.")))
 		elif int(r.elite) > 0: v.add_child(_fact(T("Elite"), T("Three times the health, blows 40% harder, and it resists being stunned, frozen, rooted or shoved.")))
 
@@ -258,7 +277,8 @@ static func _beast_page(id: String) -> Control:
 	if k == Bestiary.UNDERSTOOD:
 		v.add_child(Kit.gap(2))
 		var got := Bestiary.lessons(id)
-		if got.is_empty() or Bestiary.gain_of(id) <= 0: v.add_child(BookPages.hint(T("Now you see its attacks coming.")))
+		if once: v.add_child(BookPages.hint(T("The lamps burn again, and none have come up since.")))
+		elif got.is_empty() or Bestiary.gain_of(id) <= 0: v.add_child(BookPages.hint(T("Now you see its attacks coming.")))
 		else: v.add_child(BookPages.hint(T("It taught you {what}, and now you see its attacks coming.").format({"what": Bestiary.names_of(got)})))
 	return v
 
@@ -298,6 +318,7 @@ static func _where(id: String) -> String:
 	var names := ", ".join(ps.map(Bestiary.place_name))
 	if BestiaryData.MASTERS.has(id): return names + " · " + T("master of the dungeon")
 	if BestiaryData.GUARDIANS.has(id): return names + " · " + T("guards the way")
+	if BestiaryData.ONCE.has(id): return T("Came up one night: {places}").format({"places": names})
 	return T("Lives in {places}").format({"places": names})
 
 

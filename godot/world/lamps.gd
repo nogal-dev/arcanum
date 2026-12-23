@@ -315,6 +315,7 @@ static func reward() -> void:
 	Karma.word(LampData.ZONE, "good", LampData.WORD.done)
 	if d.nit == "accused": Karma.word(LampData.ZONE, "bad", LampData.WORD.truth)
 	Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))
+	if Bestiary.complete_once(): Run.toast(T("In your bestiary, the pages of the Sip and the Great Gulp are complete."), BestiaryData.GOLD)
 	daybreak("done")
 
 
@@ -485,6 +486,7 @@ static func mind(e: Enemy, dt: float, zone: Zone) -> bool:
 		e.move(dt, Vector2.ZERO, zone)
 		if e.stun <= 0 and e.frozen <= 0:
 			e.drinking = best
+			if e.def.id == "sip": Bestiary._fact(e, "light")
 			w.lit[best].left -= LampData.FUEL[e.def.id] * dt
 	return true
 
@@ -555,9 +557,10 @@ static func update(dt: float) -> void:
 		for e in w.fight.get("all", []):
 			if not is_instance_valid(e) or e.drinking != i: continue
 			_soak(e, el)
+			Bestiary._fact(e, "burst" if e.def.id == "gulp" else "colour")
 			if e.def.id == "gulp":
 				var b: Array = LampData.BELCH
-				Run.TE.append({"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": b[0], "w": 0.0, "t": b[1], "total": b[1], "el": el, "form": "nova", "dmg": e.dmg * b[2], "sip": true})
+				Run.TE.append({"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": b[0], "w": 0.0, "t": b[1], "total": b[1], "el": el, "form": "nova", "dmg": e.dmg * b[2], "sip": true, "who": "gulp"})
 	for r in w.runs:
 		if r.done: continue
 		r.d += LampData.PACE[r.el] * dt

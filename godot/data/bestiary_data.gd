@@ -19,7 +19,11 @@ const MASTERS := ["stoneheart", "forgemother", "archivist", "sovereign"]
 const OUTLAWS := "outlaws"
 ## Zones no road leads to any more, and creatures a place's own rooms set out.
 const CLOSED := ["deep2", "deep3"]
-const ALSO := {"deep": ["minegolem"]}
+const ALSO := {"deep": ["minegolem"], "capgate": ["sip", "gulp"]}
+## Creatures of a single night (the capital's lamps): ending their quest completes their pages, and nothing more is taught.
+const ONCE := ["sip", "gulp"]
+## Creatures whose element changes: in their pages only the form of an attack counts.
+const CHANGING := ["cultist", "sip", "gulp"]
 
 const GOLD := Color("#ffd76a")
 const INK := Color("#e8d8b0")
@@ -110,6 +114,10 @@ const NOTES := {
 		"One lunge, and all the shadow is spent."],
 	"chief": ["The others look at the chief before they move.",
 		"Close, the blade. Far, the bow. The chief didn't get there by shouting."],
+	"sip": ["They came up through the grate for the light, not for me.",
+		"What leaked from the cut pipe grew hungry. There was no malice in it, only thirst."],
+	"gulp": ["The bars bent to let it through.",
+		"It never knew when to stop drinking. That is how I beat it."],
 	"cultist": ["Among the thieves, one who prays.",
 		"Real magic, badly learned. It could have been me."],
 }
@@ -148,5 +156,15 @@ const FACTS := {
 		["under", "Under the water", "No magic of yours reaches him there, or almost none.", "Where does he go when the tide rises?"],
 		["conducts", "Lightning", "Water carries it: it is the one thing that reaches him below.", "What does water let through?"],
 		["stranded", "Stranded", "With both sluices shut at low tide he has no water left, and takes much more damage.", "What would he do without his water?"],
+	],
+	"sip": [
+		["light", "The light", "It leaves you for any lamp that burns.", "What does it come up for?"],
+		["drinking", "While it drinks", "It takes twice the damage.", "What if I strike while it drinks?"],
+		["colour", "What it drinks", "Its magic takes the element of the last light it drank.", "Where does its magic come from?"],
+	],
+	"gulp": [
+		["shut", "When it isn't drinking", "It takes half the damage.", "Why does my magic do so little to it?"],
+		["drinking", "While it drinks", "It takes twice the damage.", "What if I strike while it drinks?"],
+		["burst", "Too full", "When it drinks a lamp dry, it bursts all around with that element.", "What happens when it finishes a lamp?"],
 	],
 }

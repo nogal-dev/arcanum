@@ -19,7 +19,7 @@ static func rec(id: String) -> Dictionary: return Save.d.beasts.get(id, {})
 
 ## "boss" for the masters and guardians, "elite" for a camp's chief (always one), else "normal".
 static func tier(id: String) -> String:
-	return "boss" if BestiaryData.GUARDIANS.has(id) or BestiaryData.MASTERS.has(id) else "elite" if id == "chief" else "normal"
+	return "boss" if BestiaryData.GUARDIANS.has(id) or BestiaryData.MASTERS.has(id) or id == "gulp" else "elite" if id == "chief" else "normal"
 
 
 # ---------- places ----------
@@ -86,6 +86,25 @@ static func adopt() -> void:
 		var p := home(id)
 		_open(id, p).n = 1
 		if not Save.d.been.has(p): Save.d.been.append(p)
+	# (the lamps' quest, ended before its creatures had pages)
+	if Save.d.get("lamps", {}).get("state", "") == "done": complete_once()
+
+
+## The quest of the creatures of a single night is over: their pages are complete. True when there was something to add.
+static func complete_once() -> bool:
+	var any := false
+	for id in BestiaryData.ONCE:
+		if rec(id).get("done", false): continue
+		any = true
+		var r: Dictionary = rec(id) if Save.d.beasts.has(id) else _open(id, home(id))
+		if r.n < 1: r.n = 1 if id == "gulp" else LampData.WAVES[0] + LampData.WAVES[1]
+		if r.lv < 1: r.lv = Lamps.foe_level(id == "gulp")
+		for a in attacks(id): r.atk[key(id, a.el, a.form)] = BestiaryData.NEED
+		r.facts = BestiaryData.FACTS[id].map(func(f): return f[0])
+		r.done = true
+		r.new = true
+		if not Save.d.been.has(r.at): Save.d.been.append(r.at)
+	return any
 
 
 # ---------- what a page knows ----------
@@ -99,8 +118,8 @@ static func attacks(id: String) -> Array:
 	return out
 
 
-## An attack's name in a page. A cultist's magic changes with its camp, so only its form counts.
-static func key(id: String, el: String, form: String) -> String: return ("" if id == "cultist" else el) + ":" + form
+## An attack's name in a page. A cultist's magic changes with its camp and a sip's with its light: only the form counts.
+static func key(id: String, el: String, form: String) -> String: return ("" if BestiaryData.CHANGING.has(id) else el) + ":" + form
 static func points(id: String, el: String, form: String) -> int: return int(rec(id).get("atk", {}).get(key(id, el, form), 0))
 static func reads(id: String, el: String, form: String) -> bool: return points(id, el, form) >= BestiaryData.NEED
 static func beaten(id: String) -> int: return int(rec(id).get("n", 0))
@@ -135,7 +154,7 @@ static func faced(id: String, el: String, form, pts: int) -> void:
 	var r := met(id)
 	var k := key(id, el, String(form))
 	if not attacks(id).any(func(a): return key(id, a.el, a.form) == k): return
-	if id == "cultist": r.el = el
+	if BestiaryData.CHANGING.has(id): r.el = el
 	var was := int(r.atk.get(k, 0))
 	if was >= BestiaryData.NEED: return
 	r.atk[k] = mini(BestiaryData.NEED, was + pts)
@@ -172,6 +191,9 @@ static func struck(e: Enemy, el: String) -> void:
 	elif ArchiveMaster.is_it(e):
 		if ArchiveMaster.hidden(): _fact(e, "conducts" if el == "lightning" and ArchiveMaster.hall().ice <= 0 else "under")
 		elif ArchiveMaster.stranded(): _fact(e, "stranded")
+	elif Lamps.is_sip(e):
+		if e.drinking >= 0: _fact(e, "drinking")
+		elif e.def.id == "gulp": _fact(e, "shut")
 
 
 static func _fact(e: Enemy, f: String) -> void:
@@ -216,7 +238,7 @@ static func names_of(ids: Array) -> String:
 
 
 static func gain_of(id: String) -> float:
-	return 0.0 if BestiaryData.MASTERS.has(id) else BestiaryData.GAIN_GUARDIAN if BestiaryData.GUARDIANS.has(id) else BestiaryData.GAIN
+	return 0.0 if BestiaryData.MASTERS.has(id) or BestiaryData.ONCE.has(id) else BestiaryData.GAIN_GUARDIAN if BestiaryData.GUARDIANS.has(id) else BestiaryData.GAIN
 
 
 ## Derived magic you haven't opened stops at the same level as when you face it (Combat.learn_by_facing).

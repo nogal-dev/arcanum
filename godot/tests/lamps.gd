@@ -230,6 +230,7 @@ func _gulp() -> void:
 	await t.step(400)
 	t.check(Save.d.quests.lamps.state == "ready" and range(Lamps.w.at.size()).all(func(i): return Lamps.burns(i) != ""), "the pipe found, every lamp burns again")
 	t.check(Lamps.burns(_i(Vector2(59.5, 46.5))) != "", "Wick's too")
+	t.check(Save.d.beasts.has("gulp") and Save.d.beasts.gulp.facts.has("burst") and Bestiary.beaten("gulp") == 1 and Bestiary.stage("gulp") == Bestiary.FACED, "the Great Gulp has its page, half written (%s)" % [Save.d.beasts.get("gulp", {}).get("facts")])
 	t.teleport(Vector2(61.5, 47.5) * T)
 	await t.step(30)
 	t.main.dialog.open("lamplighter")
@@ -239,6 +240,20 @@ func _gulp() -> void:
 	t.main.dialog.close()
 	await t.step(5)
 	t.check(Save.d.lamps.state == "done" and Save.d.quests.lamps.state == "done" and not Lamps.night() and Save.d.cxp + Save.d.lvl * 100000 > xp, "the reward, and morning")
+	for id in BestiaryData.ONCE:
+		t.check(Bestiary.stage(id) == Bestiary.UNDERSTOOD and Bestiary.rec(id).facts.size() == BestiaryData.FACTS[id].size(), "%s: its page is complete with the quest" % id)
+	t.check(not Bestiary.complete_once(), "once")
+	# a save that ended it before there were pages
+	for id in BestiaryData.ONCE: Save.d.beasts.erase(id)
+	Bestiary.adopt()
+	t.check(Bestiary.stage("sip") == Bestiary.UNDERSTOOD and Bestiary.beaten("sip") == 9 and Bestiary.rec("gulp").at == "capgate", "an older save finds them complete")
+	t.main.book.open_section("journal", "beasts")
+	await t.step(20)
+	for id in BestiaryData.ONCE:
+		for b in t.main.book.find_children("*", "Button", true, false).filter(func(x): return x.get_meta("key", "") == "beast:" + id): b.pressed.emit()
+		await t.step(20)
+		await t.shot("lamps-page-%s.png" % id)
+	t.main.book.close()
 
 
 func _after() -> void:
