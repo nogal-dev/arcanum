@@ -109,6 +109,11 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
 - **Wind and steel (wind built in v0.60.4):** wind's status becomes Erosionado (worn down), **flat extra damage per hit**, which suits forms that hit many times; steel's Fracturado stays **a percentage**, which suits big spells. The flat damage must grow with level or wind mastery, and be measured per second for held forms. Wind's base push gets lower, because pushing every enemy far away makes every fight longer and gives nothing back (there is no wall damage). A later milestone could make enemies pushed into a wall take damage. Rejected for wind: Erosionado only wearing down control resistance, because it does nothing to normal enemies and a starting element must stand on its own.
 - **Pending, the masteries review:** some milestones should change what statuses do, so builds can lean on pure damage, statuses or reactions. Elements could also put an extra status of their own, one that has no combo. Example: Zarandeado (shaken), which stays after a combo has used the main status, and may make combos stronger. Don't change milestones until that review.
 
+### Later: a cone form, and names for spells (owner, 23 December)
+
+- **A cone** (idea for later; the owner doesn't want more forms for now). No form is one: the only cone is the water orb's splash behind its target. The channel is a narrow stream at one enemy and the wave an arc that travels. It would be the breath: short, wide, held or in one puff.
+- **Names for spells:** each spell its own name, found by casting it, that you can change; the bestiary uses yours. Names to review in `docs/nombres-hechizos.md`; not built.
+
 ## 5. Enemies
 
 - **What's in the code:**

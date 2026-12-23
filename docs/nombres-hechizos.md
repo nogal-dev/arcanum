@@ -1,0 +1,189 @@
+# Los nombres de los hechizos
+
+Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por revisar. Nada construido.**
+
+## Cómo funciona
+
+- **Cada hechizo tiene su nombre propio**, y se descubre al lanzarlo por primera vez. Hasta entonces el grimorio dice el elemento y la forma, sin nombre.
+- **El aviso no corta el combate:** una tarjeta con «Has aprendido: Esquirla helada» y «Renombrar» debajo.
+- **Renombrar**, cuando quieras, en la página del hechizo, con «Volver al nombre original».
+- **El elemento y la forma siguen a la vista**, en pequeño: las mejoras hablan de «orbes» y «lanzas».
+- **El bestiario son tus notas:** los ataques de las criaturas llevan el nombre que les diste tú, y el general si aún no has lanzado ese hechizo.
+- **Con mando**, un teclado en pantalla, que servirá también para el nombre del mago.
+
+## Cómo se eligen
+
+- **El nombre suena a lo que ves salir** (dueño): un orbe es algo que se lanza, no una zona ni un soplo; un virote es lanza, nunca orbe.
+- Se entiende sin explicación, y no promete un efecto que el hechizo no hace.
+- Ninguno se repite, ni se llama como una mejora de maestría o un combo.
+
+## Los 110
+
+### Orbe: un proyectil
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Bola de fuego | Fireball |
+| Agua | Perla marina | Sea Pearl |
+| Tierra | Pedrusco | Hurled Rock |
+| Viento | Bala de viento | Wind Bullet |
+| Relámpago | Centella | Ball Lightning |
+| Acero | Cuchilla voladora | Flying Blade |
+| Planta | Semilla de zarza | Bramble Seed |
+| Escarcha | Esquirla helada | Ice Shard |
+| Arena | Rosa del desierto | Desert Rose |
+| Vapor | Burbuja hirviente | Boiling Bubble |
+
+### Lanza: una línea que lo atraviesa todo
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Senda ardiente | Burning Path |
+| Agua | Espolón de marea | Tidal Ram |
+| Tierra | Colmillos de la tierra | Fangs of the Earth |
+| Viento | Garfio de viento | Wind Hook |
+| Relámpago | Relámpago bífido | Forked Lightning |
+| Acero | Filo transmutado | Transmuted Edge |
+| Planta | Látigo de espinas | Thorn Whip |
+| Escarcha | Carámbano | Icicle |
+| Arena | Azote del desierto | Desert Scourge |
+| Vapor | Cortina de vapor | Steam Curtain |
+
+### Nova: un anillo que se abre desde ti
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Estallido solar | Solar Burst |
+| Agua | Pleamar | High Tide |
+| Tierra | Terremoto | Earthquake |
+| Viento | Cuatro vientos | Four Winds |
+| Relámpago | Retumbo | Rolling Thunder |
+| Acero | Mil filos | Thousand Edges |
+| Planta | Primavera súbita | Sudden Spring |
+| Escarcha | Helada negra | Black Frost |
+| Arena | Anillo de dunas | Ring of Dunes |
+| Vapor | Estallido de caldera | Boiler Burst |
+
+### Canalización: un chorro continuo hacia un enemigo
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Lengua de fuego | Tongue of Fire |
+| Agua | Río bravo | Wild River |
+| Tierra | Río de piedra | River of Stone |
+| Viento | Viento incesante | Relentless Wind |
+| Relámpago | Corriente viva | Live Current |
+| Acero | Hilo de acero | Steel Thread |
+| Planta | Enredadera | Creeping Vine |
+| Escarcha | Cierzo | North Wind |
+| Arena | Arena del tiempo | Sands of Time |
+| Vapor | Chorro abrasador | Scalding Jet |
+
+### Escudo: se alza delante de ti
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Égida ardiente | Blazing Aegis |
+| Agua | Cascada | Waterfall |
+| Tierra | Parapeto | Parapet |
+| Viento | Viento en contra | Headwind |
+| Relámpago | Broquel de tormenta | Storm Buckler |
+| Acero | Guardia de acero | Steel Guard |
+| Planta | Seto vivo | Living Hedge |
+| Escarcha | Cristal de invierno | Winter Glass |
+| Arena | Duna alzada | Raised Dune |
+| Vapor | Velo de bruma | Veil of Mist |
+
+### Cadena: salta de un enemigo a otro
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Reguero de pólvora | Powder Trail |
+| Agua | Vasos comunicantes | Communicating Vessels |
+| Tierra | Canto rodado | Rolling Stone |
+| Viento | Viento errante | Wandering Wind |
+| Relámpago | Relámpago en cadena | Chain Lightning |
+| Acero | Eslabones de acero | Steel Links |
+| Planta | Raíz viajera | Travelling Root |
+| Escarcha | Frío contagioso | Catching Cold |
+| Arena | Espejismo | Mirage |
+| Vapor | Fuga de vapor | Steam Leak |
+
+### Trampa: marca el suelo y revienta al poco
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Volcán dormido | Sleeping Volcano |
+| Agua | Géiser | Geyser |
+| Tierra | Socavón | Sinkhole |
+| Viento | Columna de viento | Pillar of Wind |
+| Relámpago | Calma tensa | Uneasy Calm |
+| Acero | Fauces de acero | Steel Jaws |
+| Planta | Atrapamoscas | Flytrap |
+| Escarcha | Hielo fino | Thin Ice |
+| Arena | Boca del desierto | Desert Maw |
+| Vapor | Fumarola | Fumarole |
+
+### Órbita: orbes que giran a tu alrededor
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Danza de brasas | Dance of Embers |
+| Agua | Corona de rocío | Crown of Dew |
+| Tierra | Lunas de piedra | Stone Moons |
+| Viento | Torbellino | Whirlwind |
+| Relámpago | Luciérnagas de tormenta | Storm Fireflies |
+| Acero | Vals de cuchillas | Waltz of Blades |
+| Planta | Ronda de pétalos | Ring of Petals |
+| Escarcha | Carrusel de nieve | Snow Carousel |
+| Arena | Tolvanera | Sand Twister |
+| Vapor | Séquito de nubes | Retinue of Clouds |
+
+### Ola: un arco ancho que avanza
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Marea de fuego | Tide of Fire |
+| Agua | Maremoto | Tidal Wave |
+| Tierra | Corrimiento de tierras | Landslide |
+| Viento | Galerna | Squall |
+| Relámpago | Frente de tormenta | Storm Front |
+| Acero | Gran guadaña | Great Scythe |
+| Planta | Bosque en marcha | Marching Wood |
+| Escarcha | Avalancha | Avalanche |
+| Arena | Simún | Simoom |
+| Vapor | Banco de niebla | Fog Bank |
+
+### Rayo: una línea continua hacia donde apuntas
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Mirada del sol | Gaze of the Sun |
+| Agua | Filo de agua | Waterblade |
+| Tierra | Cincel de roca | Stone Chisel |
+| Viento | Aguja de viento | Needle of Wind |
+| Relámpago | Relámpago sin fin | Endless Lightning |
+| Acero | Acero candente | White-hot Steel |
+| Planta | Rayo verde | Green Flash |
+| Escarcha | Hielo azul | Blue Ice |
+| Arena | Aguijón del desierto | Desert Sting |
+| Vapor | Soplete de vapor | Steam Torch |
+
+### Aura: un campo a tu alrededor que late
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Corazón de hoguera | Heart of the Bonfire |
+| Agua | Aguas profundas | Deep Water |
+| Tierra | Latido de la tierra | Heartbeat of the Earth |
+| Viento | Ojo del huracán | Eye of the Storm |
+| Relámpago | Aire cargado | Charged Air |
+| Acero | Campo magnético | Magnetic Field |
+| Planta | Jardín salvaje | Wild Garden |
+| Escarcha | Invierno a cuestas | Winter in Tow |
+| Arena | Siroco | Sirocco |
+| Vapor | Bochorno | Swelter |
+
+## Para el aspecto, cuando toque
+
+- **El orbe de acero, una cuchilla pequeña** (dueño), como las que deja el acero en el suelo en los problemas. Hoy todos los orbes se ven parecidos.
