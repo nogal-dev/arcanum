@@ -292,6 +292,7 @@ func _options() -> Control:
 	v.add_child(_seg("health", tr("Health and mana"), tr("An orb with a mana arc, or two bars."), [["orb", tr("Orb")], ["bars", tr("Bars")]]))
 	v.add_child(_seg("hud", tr("Interface size"), tr("Size of the health, spells and quest panels."), [["small", tr("Small")], ["normal", tr("Normal")], ["large", tr("Large")]]))
 	v.add_child(_toggle("aimAssist", tr("Aim assist on the stick"), tr("With a controller, spells lean a little toward the creature you aim near.")))
+	v.add_child(_toggle("foretell", tr("Warnings you have learned"), tr("A red sign just before a creature uses an attack you understand.")))
 	var vols := [["off", tr("Off")], ["low", tr("Low")], ["normal", tr("Normal")], ["high", tr("High")]]
 	v.add_child(_seg("sound", tr("Sound"), tr("Spells, blows, steps and the book."), vols))
 	v.add_child(_seg("ambience", tr("Ambience"), tr("The sound of each place: wind, water, the current."), vols))

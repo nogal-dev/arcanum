@@ -55,6 +55,7 @@ func _ready() -> void:
 ## Start playing the loaded save: where it was saved, or the zone's arrival point if that map changed since.
 func begin() -> void:
 	Run.boss_down = {}
+	Bestiary.adopt()
 	Hearth.fresh()
 	Run.mode = "play"
 	var id: String = Save.d.zone
@@ -85,6 +86,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	move_child(zone, 0)
 	player.zone = zone
 	Run.zone = zone
+	Bestiary.enter(id)
 	Creatures.populate(self, id)
 	Grip.lay(zone)
 	Spire.lay_mills(self, zone)
@@ -227,6 +229,7 @@ func _physics_process(dt: float) -> void:
 		Run.toast(tr("Second wind!"), Color("#7ee07e"))
 	if P.hp <= 0:
 		Run.mode = "dead"
+		Bestiary.lost()
 		Run.dead_t = 2.2
 		return
 	# the Sky Spire's wind, current and falls (v0.71); last, since it may take you to another floor

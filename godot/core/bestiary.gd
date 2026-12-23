@@ -1,0 +1,226 @@
+class_name Bestiary
+## What your mage knows of each creature (docs/bestiary.md). A page fills in by living it: seeing the creature, taking
+## its magic, dodging or blocking it, defeating it. Each of its attacks is read little by little; once you understand
+## one, you see it coming (world/foretell.gd), and understanding the whole creature teaches its magic, once.
+## Kept in Save.d.beasts by the creature's id: {at: place you met it, n: defeated, elite, lv: highest level defeated,
+## atk: {"fire:ball": points}, facts: [], lost: times it beat you, new: something unread, done: understood}.
+
+enum { UNKNOWN, GLIMPSED, FACED, UNDERSTOOD }
+
+## The last creature whose magic hurt you, for "it has beaten you".
+static var last_foe := ""
+
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+static func has(id: String) -> bool: return BestiaryData.NOTES.has(id)
+static func def_of(id: String) -> Dictionary: return Bandits.kind(id)
+static func rec(id: String) -> Dictionary: return Save.d.beasts.get(id, {})
+
+
+## "boss" for the masters and guardians, "elite" for a camp's chief (always one), else "normal".
+static func tier(id: String) -> String:
+	return "boss" if BestiaryData.GUARDIANS.has(id) or BestiaryData.MASTERS.has(id) else "elite" if id == "chief" else "normal"
+
+
+# ---------- places ----------
+## A zone's place in the book: a dungeon's floors are one place.
+static func place_of(zone: String) -> String:
+	for d in WorldData.DUNGEONS:
+		if zone.begins_with(d.key): return d.key
+	return zone
+
+
+static func place_name(p: String) -> String:
+	if p == BestiaryData.OUTLAWS: return T("Outlaws")
+	for d in WorldData.DUNGEONS:
+		if d.key == p: return T(d.name)
+	return T(WorldData.ZONES[p].name)
+
+
+static var _natives := {}
+## Every creature that lives in a place, in the order you come to them, its boss last.
+static func natives(p: String) -> Array:
+	if _natives.has(p): return _natives[p]
+	var out := []
+	var bosses := []
+	if p == BestiaryData.OUTLAWS: out = BanditData.KINDS.keys()
+	else:
+		for z in WorldData.ZONES:
+			if place_of(z) != p or BestiaryData.CLOSED.has(z): continue
+			var def: Dictionary = WorldData.ZONES[z]
+			var sp: Array = def.get("spawns", [])
+			for i in sp.size():
+				# (a pack that is an outlaw camp)
+				if BanditData.CAMPS.has(z) and BanditData.CAMPS[z].pack == i: continue
+				for t in sp[i].types:
+					if not out.has(t): out.append(t)
+			if def.get("boss"): bosses.append(def.boss.type)
+		out += BestiaryData.ALSO.get(p, []) + bosses
+	_natives[p] = out
+	return out
+
+
+## Where a creature's page goes when nothing says where you met it.
+static func home(id: String) -> String:
+	if BanditData.KINDS.has(id): return BestiaryData.OUTLAWS
+	for z in WorldData.ZONES:
+		if natives(place_of(z)).has(id): return place_of(z)
+	return "hub"
+
+
+static func enter(zone: String) -> void:
+	last_foe = ""
+	var p := place_of(zone)
+	if not natives(p).is_empty() and not Save.d.been.has(p): Save.d.been.append(p)
+
+
+## Saves from before the bestiary: the masters whose seal you have and the guardians your quests remember.
+static func adopt() -> void:
+	var ids := []
+	for s in Save.d.seals:
+		if WorldData.SEALS.has(s): ids.append(WorldData.SEALS[s].boss)
+	for q in Save.d.quests.values():
+		if q is Dictionary: ids += q.get("got", [])
+	for id in ids:
+		if not has(id) or Save.d.beasts.has(id): continue
+		var p := home(id)
+		_open(id, p).n = 1
+		if not Save.d.been.has(p): Save.d.been.append(p)
+
+
+# ---------- what a page knows ----------
+## Its attacks, each once (a boss repeats some to use them more often).
+static func attacks(id: String) -> Array:
+	var out := []
+	# (the Archivist and the Stoneheart fight their own way in their halls; the Stoneheart's stomps are a nova)
+	var all: Array = MasterData.ATTACKS if id == "archivist" else HeartData.ATTACKS + [{"el": "earth", "form": "nova", "range": 150}] if id == "stoneheart" else def_of(id).attacks
+	for a in all:
+		if not out.any(func(o): return key(id, o.el, o.form) == key(id, a.el, a.form)): out.append(a)
+	return out
+
+
+## An attack's name in a page. A cultist's magic changes with its camp, so only its form counts.
+static func key(id: String, el: String, form: String) -> String: return ("" if id == "cultist" else el) + ":" + form
+static func points(id: String, el: String, form: String) -> int: return int(rec(id).get("atk", {}).get(key(id, el, form), 0))
+static func reads(id: String, el: String, form: String) -> bool: return points(id, el, form) >= BestiaryData.NEED
+static func beaten(id: String) -> int: return int(rec(id).get("n", 0))
+
+
+static func stage(id: String) -> int:
+	var r := rec(id)
+	if r.is_empty(): return UNKNOWN
+	if r.done: return UNDERSTOOD
+	return FACED if r.n > 0 or not r.atk.is_empty() else GLIMPSED
+
+
+static func unread() -> int: return Save.d.beasts.values().filter(func(r): return r.new).size()
+
+
+static func _open(id: String, place: String) -> Dictionary:
+	Save.d.beasts[id] = {"at": place, "n": 0, "elite": 0, "lv": 0, "atk": {}, "facts": [], "lost": 0, "new": true, "done": false}
+	return Save.d.beasts[id]
+
+
+# ---------- living it ----------
+## You have it in sight.
+static func met(id: String, at := Vector2.INF) -> Dictionary:
+	if Save.d.beasts.has(id): return Save.d.beasts[id]
+	if at != Vector2.INF: Run.txt(at.x, at.y - 34, "New page", BestiaryData.INK)
+	return _open(id, BestiaryData.OUTLAWS if BanditData.KINDS.has(id) else place_of(Save.d.zone))
+
+
+## One of its attacks reached you, or you dodged or blocked it: pts toward understanding it.
+static func faced(id: String, el: String, form, pts: int) -> void:
+	if form == null or not has(id): return
+	var r := met(id)
+	var k := key(id, el, String(form))
+	if not attacks(id).any(func(a): return key(id, a.el, a.form) == k): return
+	if id == "cultist": r.el = el
+	var was := int(r.atk.get(k, 0))
+	if was >= BestiaryData.NEED: return
+	r.atk[k] = mini(BestiaryData.NEED, was + pts)
+	if was == 0: r.new = true
+	if r.atk[k] >= BestiaryData.NEED:
+		r.new = true
+		Run.txt(Run.P.x, Run.P.y - 44, "Attack understood", BestiaryData.GOLD, true)
+		_check(id)
+
+
+static func fell(e: Enemy) -> void:
+	var id: String = e.def.id
+	if not has(id): return
+	var r := met(id)
+	r.n = int(r.n) + 1
+	if r.n == 1: r.new = true
+	if e.tier == "elite" and tier(id) == "normal":
+		r.elite = int(r.elite) + 1
+		if r.elite == 1: r.new = true
+	r.lv = maxi(int(r.lv), e.lvl)
+	_check(id)
+
+
+## You fell: whoever hurt you last is remembered for it.
+static func lost() -> void:
+	if Save.d.beasts.has(last_foe): Save.d.beasts[last_foe].lost = int(Save.d.beasts[last_foe].lost) + 1
+	last_foe = ""
+
+
+## Your magic on one of the dungeon masters: what it shows about them is written down (BestiaryData.FACTS).
+static func struck(e: Enemy, el: String) -> void:
+	if Forge.is_mother(e): _fact(e, Forge.temper())
+	elif DeepHeart.is_it(e): _fact(e, "wide" if DeepHeart.w.wide > 0 else "open" if DeepHeart.open(e) else "shut")
+	elif ArchiveMaster.is_it(e):
+		if ArchiveMaster.hidden(): _fact(e, "conducts" if el == "lightning" and ArchiveMaster.hall().ice <= 0 else "under")
+		elif ArchiveMaster.stranded(): _fact(e, "stranded")
+
+
+static func _fact(e: Enemy, f: String) -> void:
+	var r := met(e.def.id)
+	if r.facts.has(f): return
+	r.facts.append(f)
+	r.new = true
+
+
+## Every attack understood and defeated once: the creature is understood, and its magic teaches you, once.
+static func _check(id: String) -> void:
+	var r := rec(id)
+	if r.done or r.n < 1 or attacks(id).any(func(a): return not reads(id, a.el, a.form)): return
+	r.done = true
+	r.new = true
+	Sound.play("learn")
+	var got := lessons(id)
+	var name := T(def_of(id).name)
+	if got.is_empty() or gain_of(id) <= 0: Run.toast(T("You understand {name}.").format({"name": name}), BestiaryData.GOLD)
+	else: Run.toast(T("You understand {name}, and its magic: {what}.").format({"name": name, "what": names_of(got)}), BestiaryData.GOLD)
+	for kind in [true, false]:
+		var ids := got.filter(func(x): return Magic.is_el(x) == kind)
+		for x in ids: _teach(x, gain_of(id) / ids.size())
+	Save.save()
+
+
+## The elements and forms its magic is made of.
+static func lessons(id: String) -> Array:
+	var out := []
+	for a in attacks(id):
+		if a.el == "": continue
+		for x in [rec(id).get("el", a.el), a.form]:
+			if not out.has(x): out.append(x)
+	return out
+
+
+## "fire, earth and ball"
+static func names_of(ids: Array) -> String:
+	var ns := ids.map(func(x): return T(Magic.def(x).name).to_lower())
+	var last: String = ns.pop_back()
+	return last if ns.is_empty() else T("{a} and {b}").format({"a": ", ".join(ns), "b": last})
+
+
+static func gain_of(id: String) -> float:
+	return 0.0 if BestiaryData.MASTERS.has(id) else BestiaryData.GAIN_GUARDIAN if BestiaryData.GUARDIANS.has(id) else BestiaryData.GAIN
+
+
+## Derived magic you haven't opened stops at the same level as when you face it (Combat.learn_by_facing).
+static func _teach(id: String, n: float) -> void:
+	Rules.reveal(id)
+	if Magic.def(id).kind == "derived" and not Rules.unlocked(id): n = minf(n, Rules.xp_for_level(id, Combat.FACING_CAP) - Save.d.xp[id])
+	if n > 0: Rules.gain(id, n)

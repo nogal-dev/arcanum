@@ -25,6 +25,7 @@ static func build(b: Book) -> Array:
 			match b.tab:
 				"deeds": return _deeds()
 				"notes": return _notes()
+				"beasts": return BestiaryPages.build(b)
 				"combos": return _combos()
 				"seals": return _seals()
 				"know": return _know()

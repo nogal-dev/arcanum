@@ -330,6 +330,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if e.trouble != "":
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return
+	Bestiary.struck(e, el)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return
 	# your magic from higher ground hits harder (v0.68)
@@ -522,16 +523,18 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 const FACING_CAP := 2
 
 static func learn_by_facing(id: String, amount: float) -> void:
-	if id == "": return
+	# (blows and arrows have no element, and their forms are no magic)
+	if not Magic.ALL_IDS.has(id): return
 	Rules.reveal(id)
 	if Magic.def(id).kind == "derived" and not Rules.unlocked(id) and Rules.level_of(id) >= FACING_CAP: return
 	Rules.gain(id, amount)
 
 
-## Creature magic stopped by your shield. A block in the shield's first 0.2 seconds is a perfect block.
-static func blocked(el: String, form) -> void:
+## Creature magic stopped by your shield (who: the creature's id, for the bestiary; also below). A block in the shield's first 0.2 seconds is a perfect block.
+static func blocked(el: String, form, who := "") -> void:
 	var s := Run.shield
 	var perfect: bool = s.age <= .2
+	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	learn_by_facing(el, k)
 	if form: learn_by_facing(form, k)
@@ -548,7 +551,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	if P.iframes > 0:
 		if Run.time - _dash_dodge_at > .2:
 			_dash_dodge_at = Run.time
-			dodged(el, form, true)
+			dodged(el, form, true, from.get("who", ""))
 		return
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
@@ -562,7 +565,10 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Run.ring(P.x, P.y, 40, C("water"), .35)
 	if P.st.wind > 0: dmg += P.wind_dmg
 	var done := deal(P, dmg, C(el), false)
-	if done > 0: Sound.play("hurt", P.position)
+	if done > 0:
+		Sound.play("hurt", P.position)
+		Bestiary.last_foe = from.get("who", "")
+		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
 	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
@@ -572,7 +578,8 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 
 
 ## Creature magic that narrowly missed: dodging teaches more than being hit. Perfect: dashed through it (50% more).
-static func dodged(el: String, form, perfect := false) -> void:
+static func dodged(el: String, form, perfect := false, who := "") -> void:
+	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex"))
 	learn_by_facing(el, k)
@@ -606,6 +613,7 @@ static func lava_burn(t: Body, dt: float, zone: Zone) -> void:
 # ---------- deaths ----------
 static func enemy_died(e: Enemy) -> void:
 	Save.d.kills += 1
+	Bestiary.fell(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

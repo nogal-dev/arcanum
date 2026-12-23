@@ -1,0 +1,152 @@
+class_name BestiaryData
+## The bestiary's words and numbers (docs/bestiary.md). Everything else on a page comes from the creature itself.
+
+## Points to understand an attack, and what each meeting with it gives: the same proportion as the mastery it teaches.
+const NEED := 10
+const HIT := 1
+const DODGE := 2
+const PERFECT := 3
+## How near a creature is when its page opens.
+const SIGHT := 420.0
+## Mastery for understanding a creature: this much shared by its elements, and as much by its forms. A master gives its
+## seal instead.
+const GAIN := 20.0
+const GAIN_GUARDIAN := 60.0
+const GUARDIANS := ["warden", "witch", "tempest", "colossus", "rimeheart"]
+const MASTERS := ["stoneheart", "forgemother", "archivist", "sovereign"]
+
+## The outlaws' own chapter: people, wherever you meet them.
+const OUTLAWS := "outlaws"
+## Zones no road leads to any more, and creatures a place's own rooms set out.
+const CLOSED := ["deep2", "deep3"]
+const ALSO := {"deep": ["minegolem"]}
+
+const GOLD := Color("#ffd76a")
+const INK := Color("#e8d8b0")
+
+## In your own hand: when you first see it, and once you understand it.
+const NOTES := {
+	"imp": ["The first thing that burned me on the road out of Hollowmere.",
+		"It doesn't lead its aim: it throws at where I am. Not standing still is enough."],
+	"devil": ["A knot of dust that turns on itself and looks for company.",
+		"Its wave is wide but not long. Two steps to the side, never back."],
+	"brute": ["A rock that decided to get up. It did not wake in a good mood.",
+		"All its strength is in the ground around it. From afar it is only a slow stone."],
+	"warden": ["It stands before the volcano as if someone had asked it to.",
+		"Line, circle, mark on the ground. Once I could tell them apart, it had nothing left to teach me."],
+	"tide": ["It moves its hands and the marsh answers.",
+		"Its water doesn't fly at me: it reaches me. If I'm far enough, there is nobody to reach."],
+	"wisp": ["A light in the mist. It wasn't somebody with a lantern.",
+		"Quick, and so are its shots. I move before it throws, not after."],
+	"lurker": ["I took it for a bush until the bush looked at me.",
+		"It never aims at me, but at the ground I stand on. I leave it the ground."],
+	"archer": ["It draws a bow of ice and takes its time. It has plenty.",
+		"The line shows before the arrow. Whoever crosses it, instead of running along it, gets away."],
+	"witch": ["The cold in the marsh has a face, and it is hers.",
+		"She has five ways to hurt me and uses them always in the same order. I learned the order."],
+	"shaman": ["It talks to the storm. Worse, the storm listens.",
+		"Its lightning looks for whoever is close. I count to one and step out of its reach."],
+	"hawk": ["Nothing on the crag is as fast, not even the wind it rides.",
+		"It marks its line and strikes. The moment after is mine."],
+	"sentinel": ["Armour with no one inside. I looked.",
+		"It pushes a front of steel ahead of it. It is heavy, it is slow, and it has two sides."],
+	"rimeling": ["Small, white and in a bad temper. There are always more.",
+		"Alone it is a snowball. In a group, the ice under my feet is what beats me."],
+	"glacier": ["I thought it was part of the lake.",
+		"The cold comes out of it in a circle. I let it reach me with my magic, never with my feet."],
+	"rimeheart": ["In the middle of the lake something beats, very slowly.",
+		"It is not cruel. It is winter, and winter also ends."],
+	"colossus": ["They dug the quarry for years without knowing whose it was.",
+		"Everything it does is earth, but no two blows alike. It taught me more than any book."],
+	"pebble": ["A handful of gravel with ideas of its own.",
+		"It throws what it is made of. It never seems to run out."],
+	"spiker": ["The ground around it is full of holes. Now I know why.",
+		"The crack opens first and the spikes come after. I only have to not be there."],
+	"quaker": ["A mound that breathes.",
+		"When it gathers itself, I step back. When it drops, I step in."],
+	"minegolem": ["The miners' work, still walking with no miners left.",
+		"It follows me wherever I go, and it weighs a great deal. That can be useful."],
+	"stoneheart": ["They dug down until something beat back.",
+		"It wore the whole mountain, and under it there was only a heart."],
+	"cinderling": ["What jumps out of the furnace when nobody is watching it.",
+		"They burn out sooner than they learn. One step, one answer."],
+	"flarecaller": ["There was something bigger among the cinderlings.",
+		"It calls the fire around itself, and the fire comes. I wait outside the circle."],
+	"emberlancer": ["Red iron with a good eye.",
+		"Its lance goes through everything in the line, except whoever has left the line."],
+	"forgegolem": ["Somebody cast it to work. Nobody told it to stop.",
+		"Far away it throws, close up it bursts. The middle is the safest place there is."],
+	"forgemother": ["She doesn't tire. Striking her cold is striking an anvil.",
+		"Hot, then quenched, like any other piece. She must have known."],
+	"droplet": ["The archive's damp, with a will.",
+		"One wets me. Three, one after another, are what hurts."],
+	"eelstrike": ["A shadow between two shelves, much too long.",
+		"It comes straight or it doesn't come. It doesn't know how to turn."],
+	"jelly": ["It floats among the books as if it were reading.",
+		"It only minds whoever comes close. I read it from a distance."],
+	"warden2": ["It still guards the shelves. The books drowned long ago.",
+		"It throws, then it thrusts. Between one and the other there is time for a spell of mine."],
+	"archivist": ["He knows the whole archive by heart. I am not in it.",
+		"Without his water he was an old man with too many books."],
+	"zephyr": ["A breath of air that didn't want to go by.",
+		"It goes where there is no floor. I wait for it where there is."],
+	"galecaller": ["The wind goes round it before it goes anywhere else.",
+		"Its circle doesn't only hurt: it is how one falls from a tower."],
+	"skylancer": ["It aims from the open air, where I can't follow.",
+		"It chooses the line, I choose the moment."],
+	"stormsentry": ["It was put here to stop someone. I'd say me.",
+		"It shoots so that I come close, and it bursts when I do. I don't take the bait."],
+	"sovereign": ["At the top there was no treasure. There was someone.",
+		"Its bolt comes back from every wall. I stopped looking at the bolt and looked at the walls."],
+	"tempest": ["Lightning, wind, fire, steel. The crag gave it everything it had.",
+		"Six blows and none like the one before. I didn't win by being stronger, but by having seen them all."],
+	"bandit": ["They ask for the purse first. Then they stop asking.",
+		"They need to be at arm's length. I don't."],
+	"thug": ["Big, slow, and sure of himself.",
+		"He lifts the club so slowly that there is time to think. The mistake is to stay and watch."],
+	"bandit_archer": ["Stays at the edge of the camp, where the light doesn't reach.",
+		"Draws, holds, looses. I move on the second."],
+	"assassin": ["I didn't see anyone. That was the warning.",
+		"One lunge, and all the shadow is spent."],
+	"chief": ["The others look at the chief before they move.",
+		"Close, the blade. Far, the bow. The chief didn't get there by shouting."],
+	"cultist": ["Among the thieves, one who prays.",
+		"Real magic, badly learned. It could have been me."],
+}
+
+## What each form does when a creature uses it. BOUNCE: the Gale Sovereign's chain.
+const FORMS := {
+	"ball": "Flies straight at where you are, with no warning.",
+	"lance": "Marks a line, then runs through everything on it.",
+	"nova": "Marks a circle around it, then bursts. Get out of the circle.",
+	"wave": "Rolls forward in a wide front, with no warning. Step aside.",
+	"chain": "Reaches you if you are close when it lets go. Get out of its reach.",
+	"trap": "Marks the ground where you stand, and it bursts a second later.",
+	"orbit": "Circles it for a while and burns whoever comes close.",
+	"beam": "Marks a long, thin line, then fires along it.",
+	"aura": "Marks a circle around it that takes longer to burst, and hits harder.",
+	"strike": "A blow in front, from up close.",
+	"shot": "An arrow along the line it marks.",
+	"stab": "Lunges at you, then strikes where you were.",
+}
+const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
+const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
+
+## What there is to find out about the masters (Bestiary.struck): its id, its name, what it is, and what to ask until then.
+const FACTS := {
+	"forgemother": [
+		["cold", "Cold", "Her iron hardly lets your magic through.", "What is her iron like when it is cold?"],
+		["hot", "Red-hot", "Fire heats her, and then she takes more damage.", "What happens to cold iron near the fire?"],
+		["cracked", "Quenched", "Water or frost on red-hot iron cracks it, and she takes much more damage.", "What happens to red-hot iron?"],
+	],
+	"stoneheart": [
+		["shut", "Armoured", "The stone it wears stops most of your magic.", "What is it wearing?"],
+		["open", "Stunned", "Stunned, staggered or frozen, its armour opens.", "Does the armour ever open?"],
+		["wide", "Broken open", "The roof it cracks can fall on it, and so can its own slab. It breaks wide open.", "What hangs over its head?"],
+	],
+	"archivist": [
+		["under", "Under the water", "No magic of yours reaches him there, or almost none.", "Where does he go when the tide rises?"],
+		["conducts", "Lightning", "Water carries it: it is the one thing that reaches him below.", "What does water let through?"],
+		["stranded", "Stranded", "With both sluices shut at low tide he has no water left, and takes much more damage.", "What would he do without his water?"],
+	],
+}

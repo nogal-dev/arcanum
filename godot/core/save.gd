@@ -11,7 +11,7 @@ var d: Dictionary = {}
 var slot := 0
 
 ## Settings shared by all slots.
-var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal"}
+var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
 
 
 func _ready() -> void:
@@ -33,6 +33,7 @@ func fresh() -> Dictionary:
 		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
 		"troubles": {}, "notes": [], "warned": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
+		"beasts": {}, "been": [],
 		"karma": 0.0, "word": [], "blessings": [], "bless_offer": {},
 		"runes": {"can": false, "have": [], "unread": [], "on": {}, "chests": []},
 	}

@@ -135,7 +135,7 @@ static func _wide(secs: float) -> void:
 
 
 static func _quake(r: float, warn: float, dmg: float) -> void:
-	Run.TE.append({"kind": "ring", "x": w.e.x, "y": w.e.y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": warn, "total": warn, "el": "earth", "form": "nova", "dmg": w.e.dmg * dmg, "heart": true})
+	Run.TE.append({"kind": "ring", "x": w.e.x, "y": w.e.y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": warn, "total": warn, "el": "earth", "form": "nova", "dmg": w.e.dmg * dmg, "heart": true, "who": "stoneheart"})
 
 
 static func _stomp(P: Player, dt: float) -> void:

@@ -1016,7 +1016,7 @@ static func update_spells(dt: float) -> void:
 			p.near = minf(p.near, d)
 			if Run.shield.t > 0 and not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
 				# Blocked by your shield; with Reflect it flies back as yours.
-				Combat.blocked(p.el, p.form)
+				Combat.blocked(p.el, p.form, p.get("who", ""))
 				Run.ring(p.x, p.y, 16, C(Run.shield.el), .2)
 				if M("shield", "Reflect"):
 					p.merge({"team": "player", "vx": -p.vx, "vy": -p.vy, "hit": [], "mods": Run.shield.mods, "life": 1.2, "child": true, "wall": 0}, true)
@@ -1108,7 +1108,7 @@ static func update_spells(dt: float) -> void:
 	update_zones(dt)
 	# Creature projectiles that passed close to you without hitting were dodged.
 	for p in Run.PR:
-		if p.team == "enemy" and p.life <= 0 and not p.hit.has(P) and p.near < P.r + 34: Combat.dodged(p.el, p.form)
+		if p.team == "enemy" and p.life <= 0 and not p.hit.has(P) and p.near < P.r + 34: Combat.dodged(p.el, p.form, false, p.get("who", ""))
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
 	for r in Run.TR:
@@ -1159,7 +1159,7 @@ static func update_spells(dt: float) -> void:
 				w.hit.append(P)
 				Combat.hit_player(w.dmg, w.el, "wave", w)
 		if w.dist >= w.max:
-			if w.team == "enemy" and w.hit.is_empty() and w.near < 40: Combat.dodged(w.el, "wave")
+			if w.team == "enemy" and w.hit.is_empty() and w.near < 40: Combat.dodged(w.el, "wave", false, w.get("who", ""))
 			if w.team == "player" and not w.back: trail(w.el, w.mods, w.x, w.y)
 			if w.crash and w.team == "player":
 				Run.ring(w.x, w.y, 60, c)
@@ -1213,4 +1213,4 @@ static func erupt(r: Dictionary) -> void:
 	else:
 		var d := Vector2(Run.P.x - r.x, Run.P.y - r.y).length()
 		if d < r.r + Run.P.r: Combat.hit_player(r.dmg, r.el, "trap", r)
-		elif d < r.r + 50: Combat.dodged(r.el, "trap")
+		elif d < r.r + 50: Combat.dodged(r.el, "trap", false, r.get("who", ""))

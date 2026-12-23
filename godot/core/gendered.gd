@@ -11,9 +11,9 @@ static var _re := RegEx.create_from_string("\\[([^\\[\\]|]*)\\|([^\\[\\]|]*)\\]"
 
 
 static func wrap_all() -> void:
-	for loc in TranslationServer.get_loaded_locales():
-		var t := TranslationServer.get_translation_object(loc)
-		if t == null or t is Gendered: continue
+	# (there is more than one table for each language: the bestiary has its own)
+	for t: Translation in TranslationServer.get_translations():
+		if t is Gendered: continue
 		var g := Gendered.new()
 		g.base = t
 		g.locale = t.locale

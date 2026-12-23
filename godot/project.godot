@@ -41,7 +41,7 @@ common/drop_mouse_on_gui_input_disabled=true
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation")
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation", "res://i18n/bestiary.en.translation", "res://i18n/bestiary.es.translation")
 
 [layer_names]
 

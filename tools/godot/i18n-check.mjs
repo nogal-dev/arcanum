@@ -1,12 +1,11 @@
-// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv: every literal
+// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv or bestiary.csv: every literal
 // passed to tr(), TranslationServer.translate() or Run.txt(), plus the data names shown through tr(variable)
 // (elements, forms, combos). Usage: node tools/godot/i18n-check.mjs   (exit 1 when something is missing)
 import fs from 'node:fs';
 import path from 'node:path';
 
-const csv = fs.readFileSync('godot/i18n/strings.csv', 'utf8').replace(/\r\n/g, '\n');
 const keys = new Set();
-for (const line of csv.split('\n').slice(1)) {
+for (const line of ['strings', 'bestiary'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));
@@ -19,6 +18,8 @@ const scan = p => {
     for (const m of s.matchAll(re)) if (!/^\d*$/.test(m[1])) used.set(m[1], p);
 };
 walk('godot');
+// the bestiary's notes, lines and questions: every text in its table with a space or a capital in it
+for (const m of fs.readFileSync('godot/data/bestiary_data.gd', 'utf8').matchAll(/^(?!const \w+ := Color).*$/gm)) if (!m[0].startsWith('##')) for (const q of m[0].matchAll(/"((?:[^"\\]|\\.)*)"/g)) if (/^[A-Z]/.test(q[1])) used.set(q[1], 'bestiary_data');
 // data names shown through tr(variable)
 const data = fs.readFileSync('godot/data/magic_data.gd', 'utf8').replace(/\r\n/g, '\n');
 for (const block of ['ELEMENTS', 'FORMS']) {

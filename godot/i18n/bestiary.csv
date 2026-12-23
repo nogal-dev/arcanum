@@ -1,0 +1,191 @@
+keys,en,es
+Bestiary,Bestiary,Bestiario
+Outlaws,Outlaws,Forajidos
+"What you know of each creature, written by facing it. {a} seen · {b} understood.","What you know of each creature, written by facing it. {a} seen · {b} understood.","Lo que sabes de cada criatura, escrito al enfrentarte a ella. {a} vistas · {b} comprendidas."
+Nothing yet. The first creature you see will have its page here.,Nothing yet. The first creature you see will have its page here.,Aún no hay nada. La primera criatura que veas tendrá aquí su página.
+Pick a creature to read its page.,Pick a creature to read its page.,Elige una criatura para leer su página.
+in charcoal: glimpsed,in charcoal: glimpsed,a carboncillo: vislumbrada
+in ink: faced,in ink: faced,a tinta: enfrentada
+in colour: understood,in colour: understood,a color: comprendida
+in charcoal: glimpsed~p,in charcoal: glimpsed,a carboncillo: vislumbrado
+in ink: faced~p,in ink: faced,a tinta: enfrentado
+in colour: understood~p,in colour: understood,a color: comprendido
+{a} and {b},{a} and {b},{a} y {b}
+Its magic,Its magic,Su magia
+How it fights,How it fights,Cómo pelea
+What it is like,What it is like,Cómo es
+What you have found out,What you have found out,Lo que has descubierto
+In your own hand,In your own hand,De tu puño y letra
+Your victories,Your victories,Tus victorias
+{n} · {e} over elites,{n} · {e} over elites,{n} · {e} contra élites
+Has beaten you,Has beaten you,Te ha vencido
+once,once,una vez
+{n} times,{n} times,{n} veces
+"Health, at level {n}","Health, at level {n}","Salud, a nivel {n}"
+"Damage, at level {n}","Damage, at level {n}","Daño, a nivel {n}"
+Pace,Pace,Paso
+slow,slow,lento
+steady,steady,tranquilo
+quick,quick,ligero
+very quick,very quick,muy rápido
+Lives in {places},Lives in {places},Vive en {places}
+Camps on the roads,Camps on the roads,Campamentos de los caminos
+master of the dungeon,master of the dungeon,domina la mazmorra
+guards the way,guards the way,guarda el paso
+The magic of its camp: it changes from one to another.,The magic of its camp: it changes from one to another.,La magia de su campamento: cambia de uno a otro.
+Blow,Blow,Golpe
+Arrow,Arrow,Flecha
+Lunge,Lunge,Embestida
+Seen,Seen,Visto
+Almost,Almost,Casi
+Understood attack,Understood,Comprendido
+It hasn't used anything on you yet. What it uses will be written here.,It hasn't used anything on you yet. What it uses will be written here.,Aún no ha usado nada contra ti. Lo que use se escribirá aquí.
+It has something else it hasn't shown you.,It has something else it hasn't shown you.,Tiene algo más que no te ha enseñado.
+You will know once you face it.,You will know once you face it.,Lo sabrás cuando peleéis.
+Notices you,Notices you,Te ve
+"Some {n} paces away, and calls those near it.","Some {n} paces away, and calls those near it.","A unos {n} pasos, y avisa a los que tiene cerca."
+How close,How close,Distancia
+Comes right up to you.,Comes right up to you.,Se te echa encima.
+Stays some {n} paces away.,Stays some {n} paces away.,Se queda a unos {n} pasos.
+Flies,Flies,Vuela
+It crosses the open air.,It crosses the open air.,"Cruza por el aire, sin suelo."
+Does it a quarter of the harm.,Does it a quarter of the harm.,Le hace la cuarta parte de daño.
+Control,Control,Control
+"Stuns, freezes, roots and shoves work less on it each time, for a while.","Stuns, freezes, roots and shoves work less on it each time, for a while.","Aturdir, congelar, enraizar y empujar le hacen menos cada vez, durante un rato."
+"Three times the health, blows 40% harder, and it resists being stunned, frozen, rooted or shoved.","Three times the health, blows 40% harder, and it resists being stunned, frozen, rooted or shoved.","El triple de vida, golpes un 40% más fuertes, y resiste que la aturdan, congelen, enraícen o empujen."
+In its camp,In its camp,En su campamento
+"If one sees you, the rest come a moment later.","If one sees you, the rest come a moment later.","Si uno te ve, los demás llegan un momento después."
+Hides,Hides,Se esconde
+You hardly see it until you are close.,You hardly see it until you are close.,Apenas se ve hasta que estás cerca.
+Giving up,Giving up,Rendirse
+"Badly hurt, it may drop its weapon.","Badly hurt, it may drop its weapon.","Con heridas graves, puede tirar el arma."
+"It taught you {what}, and now you see its attacks coming.","It taught you {what}, and now you see its attacks coming.","Te enseñó {what}, y ahora ves venir sus ataques."
+Now you see its attacks coming.,Now you see its attacks coming.,Ahora ves venir sus ataques.
+New page,New page,Página nueva
+Attack understood,Attack understood,Ataque comprendido
+You understand {name}.,You understand {name}.,Comprendes a {name}.
+"You understand {name}, and its magic: {what}.","You understand {name}, and its magic: {what}.","Comprendes a {name}, y su magia: {what}."
+Warnings you have learned,Warnings you have learned,Avisos que has aprendido
+A red sign just before a creature uses an attack you understand.,A red sign just before a creature uses an attack you understand.,Una señal roja justo antes de que una criatura use un ataque que comprendes.
+The first thing that burned me on the road out of Hollowmere.,The first thing that burned me on the road out of Hollowmere.,Lo primero que me quemó al salir de Hollowmere.
+It doesn't lead its aim: it throws at where I am. Not standing still is enough.,It doesn't lead its aim: it throws at where I am. Not standing still is enough.,No calcula: tira a donde estoy. Basta con no quedarse quieto.
+A knot of dust that turns on itself and looks for company.,A knot of dust that turns on itself and looks for company.,Un nudo de polvo que gira sobre sí mismo y busca compañía.
+"Its wave is wide but not long. Two steps to the side, never back.","Its wave is wide but not long. Two steps to the side, never back.","Su ola es ancha, pero no larga. Dos pasos a un lado, nunca hacia atrás."
+A rock that decided to get up. It did not wake in a good mood.,A rock that decided to get up. It did not wake in a good mood.,Una roca que decidió levantarse. No despertó de buen humor.
+All its strength is in the ground around it. From afar it is only a slow stone.,All its strength is in the ground around it. From afar it is only a slow stone.,Toda su fuerza está en el suelo que la rodea. De lejos no es más que una piedra lenta.
+It stands before the volcano as if someone had asked it to.,It stands before the volcano as if someone had asked it to.,Está plantado ante el volcán como si alguien se lo hubiera pedido.
+"Line, circle, mark on the ground. Once I could tell them apart, it had nothing left to teach me.","Line, circle, mark on the ground. Once I could tell them apart, it had nothing left to teach me.","Línea, círculo, marca en el suelo. En cuanto supe distinguirlas, no le quedó nada que enseñarme."
+It moves its hands and the marsh answers.,It moves its hands and the marsh answers.,Mueve las manos y la marisma le contesta.
+"Its water doesn't fly at me: it reaches me. If I'm far enough, there is nobody to reach.","Its water doesn't fly at me: it reaches me. If I'm far enough, there is nobody to reach.","Su agua no vuela hacia mí: me alcanza. Si estoy lejos, no hay a quien alcanzar."
+A light in the mist. It wasn't somebody with a lantern.,A light in the mist. It wasn't somebody with a lantern.,Una luz en la niebla. No era alguien con un farol.
+"Quick, and so are its shots. I move before it throws, not after.","Quick, and so are its shots. I move before it throws, not after.","Es veloz, y sus disparos también. Me muevo antes de que tire, no después."
+I took it for a bush until the bush looked at me.,I took it for a bush until the bush looked at me.,La tomé por un matorral hasta que el matorral me miró.
+"It never aims at me, but at the ground I stand on. I leave it the ground.","It never aims at me, but at the ground I stand on. I leave it the ground.","Nunca me apunta a mí, sino al suelo que piso. Le dejo el suelo."
+It draws a bow of ice and takes its time. It has plenty.,It draws a bow of ice and takes its time. It has plenty.,Tensa un arco de hielo y se toma su tiempo. Le sobra.
+"The line shows before the arrow. Whoever crosses it, instead of running along it, gets away.","The line shows before the arrow. Whoever crosses it, instead of running along it, gets away.","La línea se ve antes que la flecha. Se libra quien la cruza, no quien corre por ella."
+"The cold in the marsh has a face, and it is hers.","The cold in the marsh has a face, and it is hers.","El frío de la marisma tiene cara, y es la suya."
+She has five ways to hurt me and uses them always in the same order. I learned the order.,She has five ways to hurt me and uses them always in the same order. I learned the order.,Tiene cinco maneras de hacerme daño y las usa siempre en el mismo orden. Me aprendí el orden.
+"It talks to the storm. Worse, the storm listens.","It talks to the storm. Worse, the storm listens.",Habla con la tormenta. Lo malo es que la tormenta escucha.
+Its lightning looks for whoever is close. I count to one and step out of its reach.,Its lightning looks for whoever is close. I count to one and step out of its reach.,Su rayo busca a quien tiene cerca. Cuento hasta uno y salgo de su alcance.
+"Nothing on the crag is as fast, not even the wind it rides.","Nothing on the crag is as fast, not even the wind it rides.","Nada en el risco corre tanto, ni el viento que monta."
+It marks its line and strikes. The moment after is mine.,It marks its line and strikes. The moment after is mine.,Marca su línea y golpea. El momento de después es mío.
+Armour with no one inside. I looked.,Armour with no one inside. I looked.,Una armadura sin nadie dentro. Lo miré.
+"It pushes a front of steel ahead of it. It is heavy, it is slow, and it has two sides.","It pushes a front of steel ahead of it. It is heavy, it is slow, and it has two sides.","Empuja por delante un frente de acero. Es pesado, es lento y tiene dos lados."
+"Small, white and in a bad temper. There are always more.","Small, white and in a bad temper. There are always more.","Pequeño, blanco y con mal genio. Siempre hay más."
+"Alone it is a snowball. In a group, the ice under my feet is what beats me.","Alone it is a snowball. In a group, the ice under my feet is what beats me.","Solo es una bola de nieve. En grupo, lo que me vence es el hielo que piso."
+I thought it was part of the lake.,I thought it was part of the lake.,Creí que era parte del lago.
+"The cold comes out of it in a circle. I let it reach me with my magic, never with my feet.","The cold comes out of it in a circle. I let it reach me with my magic, never with my feet.","El frío le sale en círculo. Me acerco con la magia, nunca con los pies."
+"In the middle of the lake something beats, very slowly.","In the middle of the lake something beats, very slowly.","En medio del lago late algo, muy despacio."
+"It is not cruel. It is winter, and winter also ends.","It is not cruel. It is winter, and winter also ends.","No es cruel. Es el invierno, y el invierno también se acaba."
+They dug the quarry for years without knowing whose it was.,They dug the quarry for years without knowing whose it was.,Cavaron la cantera durante años sin saber de quién era.
+"Everything it does is earth, but no two blows alike. It taught me more than any book.","Everything it does is earth, but no two blows alike. It taught me more than any book.","Todo lo que hace es tierra, pero no hay dos golpes iguales. Me enseñó más que ningún libro."
+A handful of gravel with ideas of its own.,A handful of gravel with ideas of its own.,Un puñado de grava con ideas propias.
+It throws what it is made of. It never seems to run out.,It throws what it is made of. It never seems to run out.,Lanza aquello de lo que está hecho. Nunca parece acabársele.
+The ground around it is full of holes. Now I know why.,The ground around it is full of holes. Now I know why.,El suelo a su alrededor está lleno de agujeros. Ya sé por qué.
+The crack opens first and the spikes come after. I only have to not be there.,The crack opens first and the spikes come after. I only have to not be there.,Primero se abre la grieta y luego salen las púas. Solo tengo que no estar ahí.
+A mound that breathes.,A mound that breathes.,Un montículo que respira.
+"When it gathers itself, I step back. When it drops, I step in.","When it gathers itself, I step back. When it drops, I step in.","Cuando se encoge, me aparto. Cuando se deja caer, entro."
+"The miners' work, still walking with no miners left.","The miners' work, still walking with no miners left.","Obra de los mineros, que sigue andando sin mineros."
+"It follows me wherever I go, and it weighs a great deal. That can be useful.","It follows me wherever I go, and it weighs a great deal. That can be useful.",Me sigue a donde vaya y pesa muchísimo. Eso puede servir de algo.
+They dug down until something beat back.,They dug down until something beat back.,Cavaron hasta que algo les devolvió el latido.
+"It wore the whole mountain, and under it there was only a heart.","It wore the whole mountain, and under it there was only a heart.","Llevaba puesta la montaña entera, y debajo solo había un corazón."
+What jumps out of the furnace when nobody is watching it.,What jumps out of the furnace when nobody is watching it.,Lo que salta del horno cuando nadie lo vigila.
+"They burn out sooner than they learn. One step, one answer.","They burn out sooner than they learn. One step, one answer.","Se apagan antes de aprender. Un paso, una respuesta."
+There was something bigger among the cinderlings.,There was something bigger among the cinderlings.,Había algo más grande entre los cenicientos.
+"It calls the fire around itself, and the fire comes. I wait outside the circle.","It calls the fire around itself, and the fire comes. I wait outside the circle.","Llama al fuego a su alrededor, y el fuego acude. Yo espero fuera del círculo."
+Red iron with a good eye.,Red iron with a good eye.,Hierro al rojo con buena puntería.
+"Its lance goes through everything in the line, except whoever has left the line.","Its lance goes through everything in the line, except whoever has left the line.","Su lanza atraviesa todo lo que hay en la línea, menos a quien ya no está en ella."
+Somebody cast it to work. Nobody told it to stop.,Somebody cast it to work. Nobody told it to stop.,Alguien lo fundió para trabajar. Nadie le dijo que parara.
+"Far away it throws, close up it bursts. The middle is the safest place there is.","Far away it throws, close up it bursts. The middle is the safest place there is.",De lejos lanza y de cerca estalla. A media distancia es donde mejor se está.
+She doesn't tire. Striking her cold is striking an anvil.,She doesn't tire. Striking her cold is striking an anvil.,No se cansa. Golpearla fría es golpear un yunque.
+"Hot, then quenched, like any other piece. She must have known.","Hot, then quenched, like any other piece. She must have known.","Al rojo y luego al agua, como cualquier otra pieza. Ella tenía que saberlo."
+"The archive's damp, with a will.","The archive's damp, with a will.","La humedad del archivo, con voluntad."
+"One wets me. Three, one after another, are what hurts.","One wets me. Three, one after another, are what hurts.",Una me moja. Tres seguidas son las que duelen.
+"A shadow between two shelves, much too long.","A shadow between two shelves, much too long.","Una sombra entre dos estantes, demasiado larga."
+It comes straight or it doesn't come. It doesn't know how to turn.,It comes straight or it doesn't come. It doesn't know how to turn.,Viene recta o no viene. No sabe girar.
+It floats among the books as if it were reading.,It floats among the books as if it were reading.,Flota entre los libros como si leyera.
+It only minds whoever comes close. I read it from a distance.,It only minds whoever comes close. I read it from a distance.,Solo le molesta quien se acerca. La leo a distancia.
+It still guards the shelves. The books drowned long ago.,It still guards the shelves. The books drowned long ago.,Sigue guardando los estantes. Los libros se ahogaron hace mucho.
+"It throws, then it thrusts. Between one and the other there is time for a spell of mine.","It throws, then it thrusts. Between one and the other there is time for a spell of mine.",Primero lanza y luego embiste. Entre una cosa y otra cabe un hechizo mío.
+He knows the whole archive by heart. I am not in it.,He knows the whole archive by heart. I am not in it.,Se sabe el archivo entero de memoria. Yo no estoy en él.
+Without his water he was an old man with too many books.,Without his water he was an old man with too many books.,Sin su agua era un viejo con demasiados libros.
+A breath of air that didn't want to go by.,A breath of air that didn't want to go by.,Un soplo de aire que no quiso pasar de largo.
+It goes where there is no floor. I wait for it where there is.,It goes where there is no floor. I wait for it where there is.,Va por donde no hay suelo. Yo lo espero donde lo hay.
+The wind goes round it before it goes anywhere else.,The wind goes round it before it goes anywhere else.,El viento le da la vuelta antes de ir a ningún sitio.
+Its circle doesn't only hurt: it is how one falls from a tower.,Its circle doesn't only hurt: it is how one falls from a tower.,Su círculo no solo duele: es como se cae uno de una torre.
+"It aims from the open air, where I can't follow.","It aims from the open air, where I can't follow.","Apunta desde el vacío, donde no puedo seguirlo."
+"It chooses the line, I choose the moment.","It chooses the line, I choose the moment.","La línea la elige él. El momento, yo."
+It was put here to stop someone. I'd say me.,It was put here to stop someone. I'd say me.,Lo pusieron aquí para detener a alguien. Diría que a mí.
+"It shoots so that I come close, and it bursts when I do. I don't take the bait.","It shoots so that I come close, and it bursts when I do. I don't take the bait.",Dispara para que me acerque y estalla cuando lo hago. No pico.
+At the top there was no treasure. There was someone.,At the top there was no treasure. There was someone.,Arriba no había ningún tesoro. Había alguien.
+Its bolt comes back from every wall. I stopped looking at the bolt and looked at the walls.,Its bolt comes back from every wall. I stopped looking at the bolt and looked at the walls.,Su rayo vuelve de cada pared. Dejé de mirar el rayo y miré las paredes.
+"Lightning, wind, fire, steel. The crag gave it everything it had.","Lightning, wind, fire, steel. The crag gave it everything it had.","Rayo, viento, fuego, acero. El risco le dio todo lo que tenía."
+"Six blows and none like the one before. I didn't win by being stronger, but by having seen them all.","Six blows and none like the one before. I didn't win by being stronger, but by having seen them all.","Seis golpes y ninguno como el anterior. No gané por fuerza, sino por haberlos visto todos."
+They ask for the purse first. Then they stop asking.,They ask for the purse first. Then they stop asking.,Primero piden la bolsa. Luego dejan de pedir.
+They need to be at arm's length. I don't.,They need to be at arm's length. I don't.,"Necesitan tenerme al alcance del brazo. Yo a ellos, no."
+"Big, slow, and sure of himself.","Big, slow, and sure of himself.","Grande, lento y seguro de sí mismo."
+He lifts the club so slowly that there is time to think. The mistake is to stay and watch.,He lifts the club so slowly that there is time to think. The mistake is to stay and watch.,Levanta la maza tan despacio que da tiempo a pensar. El error es quedarse a mirar.
+"Stays at the edge of the camp, where the light doesn't reach.","Stays at the edge of the camp, where the light doesn't reach.","Se queda al borde del campamento, donde no llega la luz."
+"Draws, holds, looses. I move on the second.","Draws, holds, looses. I move on the second.","Tensa, aguanta, suelta. Yo me muevo en lo segundo."
+I didn't see anyone. That was the warning.,I didn't see anyone. That was the warning.,No vi a nadie. Ese era el aviso.
+"One lunge, and all the shadow is spent.","One lunge, and all the shadow is spent.",Una embestida y se le acaba la sombra.
+The others look at the chief before they move.,The others look at the chief before they move.,Los demás miran al jefe antes de moverse.
+"Close, the blade. Far, the bow. The chief didn't get there by shouting.","Close, the blade. Far, the bow. The chief didn't get there by shouting.","De cerca, la hoja. De lejos, el arco. No llegó a jefe por gritar."
+"Among the thieves, one who prays.","Among the thieves, one who prays.","Entre los ladrones, uno que reza."
+"Real magic, badly learned. It could have been me.","Real magic, badly learned. It could have been me.","Magia de verdad, mal aprendida. Podría haber sido yo."
+"Flies straight at where you are, with no warning.","Flies straight at where you are, with no warning.","Vuela recta hacia donde estás, sin avisar."
+"Marks a line, then runs through everything on it.","Marks a line, then runs through everything on it.",Marca una línea y atraviesa todo lo que hay en ella.
+"Marks a circle around it, then bursts. Get out of the circle.","Marks a circle around it, then bursts. Get out of the circle.",Marca un círculo a su alrededor y estalla. Sal del círculo.
+"Rolls forward in a wide front, with no warning. Step aside.","Rolls forward in a wide front, with no warning. Step aside.","Avanza en un frente ancho, sin avisar. Apártate a un lado."
+Reaches you if you are close when it lets go. Get out of its reach.,Reaches you if you are close when it lets go. Get out of its reach.,Te alcanza si estás cerca cuando la suelta. Sal de su alcance.
+"Marks the ground where you stand, and it bursts a second later.","Marks the ground where you stand, and it bursts a second later.",Marca el suelo que pisas y estalla un segundo después.
+Circles it for a while and burns whoever comes close.,Circles it for a while and burns whoever comes close.,Gira a su alrededor un rato y alcanza a quien se acerca.
+"Marks a long, thin line, then fires along it.","Marks a long, thin line, then fires along it.","Marca una línea larga y fina, y dispara por ella."
+"Marks a circle around it that takes longer to burst, and hits harder.","Marks a circle around it that takes longer to burst, and hits harder.",Marca un círculo a su alrededor que tarda más en estallar y pega más fuerte.
+"A blow in front, from up close.","A blow in front, from up close.","Un golpe al frente, de cerca."
+An arrow along the line it marks.,An arrow along the line it marks.,Una flecha por la línea que marca.
+"Lunges at you, then strikes where you were.","Lunges at you, then strikes where you were.",Se lanza hacia ti y golpea donde estabas.
+"Bounces off the walls several times, while it lunges across the room.","Bounces off the walls several times, while it lunges across the room.","Rebota varias veces en las paredes, mientras cruza la sala de una embestida."
+Cold,Cold,Fría
+Her iron hardly lets your magic through.,Her iron hardly lets your magic through.,Su hierro casi no deja pasar tu magia.
+What is her iron like when it is cold?,What is her iron like when it is cold?,¿Cómo es su hierro cuando está frío?
+Red-hot,Red-hot,Al rojo
+"Fire heats her, and then she takes more damage.","Fire heats her, and then she takes more damage.","El fuego la calienta, y entonces recibe más daño."
+What happens to cold iron near the fire?,What happens to cold iron near the fire?,¿Qué le pasa al hierro frío junto al fuego?
+Quenched,Quenched,Templada
+"Water or frost on red-hot iron cracks it, and she takes much more damage.","Water or frost on red-hot iron cracks it, and she takes much more damage.","El agua o la escarcha sobre el hierro al rojo lo agrietan, y recibe mucho más daño."
+What happens to red-hot iron?,What happens to red-hot iron?,¿Qué le pasa al hierro al rojo?
+Armoured,Armoured,Acorazado
+The stone it wears stops most of your magic.,The stone it wears stops most of your magic.,La piedra que lleva puesta detiene casi toda tu magia.
+What is it wearing?,What is it wearing?,¿Qué lleva puesto?
+Stunned,Stunned,Aturdido
+"Stunned, staggered or frozen, its armour opens.","Stunned, staggered or frozen, its armour opens.","Aturdido, zarandeado o congelado, la coraza se abre."
+Does the armour ever open?,Does the armour ever open?,¿Se abre alguna vez la coraza?
+"The roof it cracks can fall on it, and so can its own slab. It breaks wide open.","The roof it cracks can fall on it, and so can its own slab. It breaks wide open.","El techo que agrieta puede caerle encima, y su propia losa también. Se parte del todo."
+What hangs over its head?,What hangs over its head?,¿Qué tiene sobre la cabeza?
+"No magic of yours reaches him there, or almost none.","No magic of yours reaches him there, or almost none.","Allí no lo alcanza tu magia, o casi ninguna."
+Where does he go when the tide rises?,Where does he go when the tide rises?,¿Adónde va cuando sube la marea?
+Water carries it: it is the one thing that reaches him below.,Water carries it: it is the one thing that reaches him below.,El agua lo lleva: es lo único que lo alcanza ahí abajo.
+What does water let through?,What does water let through?,¿Qué deja pasar el agua?
+"With both sluices shut at low tide he has no water left, and takes much more damage.","With both sluices shut at low tide he has no water left, and takes much more damage.","Con las dos esclusas cerradas en marea baja se queda sin agua, y recibe mucho más daño."
+What would he do without his water?,What would he do without his water?,¿Qué haría sin su agua?

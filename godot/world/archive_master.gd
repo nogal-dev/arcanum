@@ -257,7 +257,7 @@ static func _below(e: Enemy, P: Player, dt: float) -> void:
 
 ## Up from below, where the ring closes.
 static func _strike(p: Vector2, r: float, warn: float, dmg: float) -> void:
-	Run.TE.append({"kind": "ring", "x": p.x, "y": p.y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": warn, "total": warn, "el": "water", "form": "nova", "dmg": dmg, "abyss": true})
+	Run.TE.append({"kind": "ring", "x": p.x, "y": p.y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": warn, "total": warn, "el": "water", "form": "nova", "dmg": dmg, "abyss": true, "who": "archivist"})
 
 
 static func _send(e: Enemy, way: Vector2) -> void:
@@ -279,14 +279,14 @@ static func _waves(P: Player, dt: float) -> void:
 		if absf(along) < 20 + P.r and side < W.half + P.r * .5:
 			v.hit = true
 			var from: Vector2 = P.position - v.way * 60
-			if Run.shield_faces(from.x, from.y): Combat.blocked("water", "wave")
+			if Run.shield_faces(from.x, from.y): Combat.blocked("water", "wave", "archivist")
 			else:
 				var free: bool = P.iframes > 0
-				Combat.hit_player(v.dmg, "water", "wave", {"x": from.x, "y": from.y})
+				Combat.hit_player(v.dmg, "water", "wave", {"x": from.x, "y": from.y, "who": "archivist"})
 				if not free: Combat.shove(P, v.way.x * W.push, v.way.y * W.push)
 		elif along < -20 - P.r and not v.near:
 			v.near = true
-			if side < W.half + 70: Combat.dodged("water", "wave")
+			if side < W.half + 70: Combat.dodged("water", "wave", false, "archivist")
 	_w().waves = _w().waves.filter(func(v: Dictionary) -> bool: return v.gone < W.far)
 
 

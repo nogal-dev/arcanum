@@ -4,7 +4,7 @@ extends Control
 ## pause menu: the cover in your leather with the magic circle of the elements you know, and Resume, Options, Save and
 ## return to the title. Open, it is two pages with tabs on top and bookmarks on the right: Spells (your four spells,
 ## the circles of elements and forms, arcane insight), Self (profile, character tree, mirror) and Journal (quests,
-## deeds, field notes, combos, seals, knowledge). It grows out of the mage and shrinks back into it; the world stays
+## deeds, field notes, bestiary, combos, seals, knowledge). It grows out of the mage and shrinks back into it; the world stays
 ## behind it with no interface or text. Keys: Esc closes, T, C and J open or close a section, Q and E turn the tabs.
 ## Controller: Start closes, Y changes section, the shoulders turn the tabs, the stick moves the focus.
 
@@ -15,7 +15,7 @@ signal quit_to_title
 const SECS := {
 	"spells": {"name": "Spells", "c": "#b8452c", "key": "T", "tabs": [["make", "Spells"], ["el", "Elements"], ["fo", "Forms"], ["in", "Insight"]]},
 	"self": {"name": "Self", "c": "#3f6fb0", "key": "C", "tabs": [["profile", "Profile"], ["tree", "Character tree"], ["mirror", "Mirror"]]},
-	"journal": {"name": "Journal", "c": "#3f7f50", "key": "J", "tabs": [["quests", "Quests"], ["deeds", "Deeds"], ["notes", "Field notes"], ["combos", "Combos"], ["seals", "Seals"], ["know", "Knowledge"]]},
+	"journal": {"name": "Journal", "c": "#3f7f50", "key": "J", "tabs": [["quests", "Quests"], ["deeds", "Deeds"], ["notes", "Field notes"], ["beasts", "Bestiary"], ["combos", "Combos"], ["seals", "Seals"], ["know", "Knowledge"]]},
 }
 const SEC_ORDER := ["spells", "self", "journal"]
 ## Pages written on dark vellum: the ones that hold the game's own cards.
@@ -346,6 +346,12 @@ func _add_tabs(at: Vector2, w: float) -> void:
 					sb = sb.duplicate()
 					sb.content_margin_right += room
 					b.add_theme_stylebox_override(st, sb)
+		if t[0] == "beasts" and Bestiary.unread() > 0:
+			# something unread in the bestiary: a small gold dot on the tab
+			var mark := Control.new()
+			mark.mouse_filter = MOUSE_FILTER_IGNORE
+			mark.draw.connect(func(): mark.draw_circle(Vector2(b.size.x - Kit.px(9), Kit.px(10)), Kit.px(4), Look.GOLD, true, -1, true))
+			b.add_child(mark)
 		_tabs.add_child(b)
 	_tabs.add_child(_kbd(Controls.prompt("tab_next") if pad else "E"))
 

@@ -91,6 +91,8 @@ Core principles (from the owner):
 
 **Creatures** notice you within a distance and call their pack. They have no line of sight: they don't lose you behind things, nor hide-and-seek, nor stealth.
 
+**Bestiary 0.1** (`docs/bestiary.md`, `core/bestiary.gd`, a tab in the Journal): 43 pages (28 common creatures, 9 bosses, 6 kinds of outlaw) that go from charcoal to ink to colour as you see, face, defeat and understand each one. Understanding an attack (10 points: hit 1, dodge or block 2, perfect 3) shows a red sign before it, whose shape says what is coming (`world/foretell.gd`; can be turned off); understanding the creature teaches its magic once. Common creatures have no weaknesses to elements. **Not built:** named outlaws and their pages, reactions by a creature's nature, front portraits of creatures and bosses.
+
 **Interface:** on a controller A dashes, X interacts, Y conjures, B only cancels; the grimoire is every menu (Journal, Spells, Self); HUD, options with every control rebindable, controller, English and Spanish, sound (v0.73), three save slots, the F1 test panel.
 
 ## Building and running

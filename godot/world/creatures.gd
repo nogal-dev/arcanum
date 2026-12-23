@@ -114,15 +114,15 @@ static func resolve_tele() -> void:
 			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
 			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
 			# A line attack coming from in front of your raised shield is blocked.
-			if hit and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form)
+			if hit and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""))
 			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
-			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form)
+			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 		elif t.kind == "ring":
 			Run.ring(t.x, t.y, t.r, c, .4)
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
 			var form = null if t.get("hazard", false) else t.form
 			if d < t.r + P.r: Combat.hit_player(t.dmg, t.el, form, t)
-			elif d < t.r + 50: Combat.dodged(t.el, form)
+			elif d < t.r + 50: Combat.dodged(t.el, form, false, t.get("who", ""))
 			# Falling rocks do not care whose side you are on.
 			if t.get("hazard", false):
 				for e in Run.E:
@@ -130,11 +130,11 @@ static func resolve_tele() -> void:
 		else:
 			# A chain locks on where you were; step out of its reach to dodge.
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
-			if d < t.r and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form)
+			if d < t.r and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""))
 			elif d < t.r:
 				Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": P.x, "y2": P.y, "r": 0.0, "c": c, "w": 3.0, "life": .25, "t": .25})
 				Combat.hit_player(t.dmg, t.el, t.form, t)
-			else: Combat.dodged(t.el, t.form)
+			else: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 	Run.TE = Run.TE.filter(func(t): return t.t > 0)
 
 
@@ -153,7 +153,7 @@ static func update_orbs(dt: float) -> void:
 			Combat.hit_player(o.dmg, o.el, "orbit", o)
 	# An orb that came close and never hit you counts as a dodge when it fades.
 	for o in Run.EO:
-		if (o.t <= 0 or o.owner.hp <= 0) and o.hitAt < 0 and o.near < P.r + 40: Combat.dodged(o.el, "orbit")
+		if (o.t <= 0 or o.owner.hp <= 0) and o.hitAt < 0 and o.near < P.r + 40: Combat.dodged(o.el, "orbit", false, o.get("who", ""))
 	Run.EO = Run.EO.filter(func(o): return o.t > 0 and o.owner.hp > 0)
 
 
@@ -188,6 +188,8 @@ static func update(dt: float, zone: Zone) -> void:
 		var dv := Vector2(P.x - e.x, P.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
+		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
+		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
 		# people think for themselves first (yielding, hiding, friendly outlaws)
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
@@ -212,13 +214,16 @@ static func update(dt: float, zone: Zone) -> void:
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			if e.cd <= 0 and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
-				var n_te := Run.TE.size()
-				var n_pr := Run.PR.size()
+				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
+				var had := lists.map(func(l): return l.size())
 				attack(e, a)
-				# what they cast remembers how high they stood (higher ground hits harder, v0.68)
+				# what they cast remembers who cast it (the bestiary) and, for its bolts and marks, how high they stood
+				# (higher ground hits harder, v0.68)
 				var lv := Heights.level(zone, e.position)
-				for k in range(n_te, Run.TE.size()): Run.TE[k].lv = lv
-				for k in range(n_pr, Run.PR.size()): Run.PR[k].lv = lv
+				for i in lists.size():
+					for k in range(had[i], lists[i].size()):
+						lists[i][k].who = e.def.id
+						if i < 2: lists[i][k].lv = lv
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
 		else:
