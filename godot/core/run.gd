@@ -193,6 +193,12 @@ func drop_toast() -> void:
 	if t.get("quest", "") != "": flights.append({"quest": t.quest, "text": t.text, "age": 0.0})
 
 
+## Slips of paper with something just heard (rumours): {head, text, t: seconds shown}; one at a time, then into your book.
+var slips: Array = []
+const SLIP := 4.2
+const SLIP_GO := .55
+
+
 # ---------- effects (world.ts) ----------
 ## The cast being drawn (v0.76): its critical tier and element, so the rings and lines it makes wear its look. Set
 ## while a cast, a flying spell, a held spell or a trap acts; carried by `after` into what it leaves for later.

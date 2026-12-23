@@ -9,6 +9,7 @@ var book: Book
 var debug: DebugPanel
 var dialog: DialogBox
 var front: FrontView
+var paper: PaperView
 var birth: SpellBirth
 
 
@@ -35,6 +36,8 @@ func _ready() -> void:
 	layer.add_child(dialog)
 	front = FrontView.new()
 	layer.add_child(front)
+	paper = PaperView.new()
+	layer.add_child(paper)
 	birth = SpellBirth.new()
 	layer.add_child(birth)
 	book.birth = birth
@@ -132,6 +135,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("deep:"): Deep.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:look:"): front.open(Run.talk_to.get_slice(":", 2))
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:"): Archive.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("paper:"): paper.open(Run.talk_to.substr(6))
+	elif e.is_action_pressed("interact") and Run.talk_to == "fire": Gossip.sit()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("lamps:"): dialog.open(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("enter:"): Portals.enter(world, int(Run.talk_to.substr(6)))
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("door:"): Settle.use_door(int(Run.talk_to.substr(5)))

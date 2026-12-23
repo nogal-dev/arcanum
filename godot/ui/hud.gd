@@ -58,6 +58,36 @@ func _process(_dt: float) -> void:
 		_card_layer.queue_redraw()
 
 
+## A slip of paper with what you have just heard, over the notifications; then it goes into the book on your belt.
+func _slip(top: float) -> void:
+	if Run.slips.is_empty() or Run.mode != "play": return
+	var s: Dictionary = Run.slips[0]
+	if s.t == 0.0: Sound.play("page")
+	s.t += get_process_delta_time()
+	var go := clampf((s.t - Run.SLIP) / Run.SLIP_GO, 0, 1)
+	if go >= 1:
+		Run.slips.pop_front()
+		return
+	var lines := _wrap(s.text, 352, 15)
+	var w := 388.0
+	var h := 42.0 + lines.size() * 19
+	var here := Vector2(size.x / 2, size.y) + Vector2(0, top - 10 - h / 2) * sc
+	var belt := here
+	if world.player != null: belt = world.player.get_global_transform_with_canvas().origin
+	var k := go * go * (3 - 2 * go)
+	var came := clampf(s.t / .22, 0, 1)
+	draw_set_transform(here.lerp(belt, k) - Vector2(0, sin(PI * k) * 46) + Vector2(0, (1 - came) * 16), -.25 * k, Vector2.ONE * sc * lerpf(1, .06, k))
+	var a := came * (1 - maxf(0, go - .8) * 5)
+	var r := Rect2(-w / 2, -h / 2, w, h)
+	draw_rect(Rect2(r.position + Vector2(2, 5), r.size), Color(0, 0, 0, .4 * a))
+	draw_rect(r, Color("#efe3c2", a))
+	draw_rect(Rect2(r.position, Vector2(5, h)), Color("#3f7f50", a))
+	draw_rect(r, Color("#8a6a3a", a), false, 1.5)
+	draw_string(Look.TITLE, r.position + Vector2(20, 25), s.head, HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#6a2a1a", a))
+	for i in lines.size(): draw_string(Look.BODY, r.position + Vector2(20, 46 + i * 19), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 15, Color("#3a2618", a))
+	draw_set_transform(Vector2.ZERO)
+
+
 ## Draw the next group anchored at screen point p, scaled by the interface size option.
 func _anchor(p: Vector2) -> void:
 	sc = Save.hud_scale()
@@ -292,6 +322,7 @@ func _draw() -> void:
 		for i in lines.size(): draw_string(Look.BODY, Vector2(-TW / 2 + 14, ny + 19 + i * 16), lines[i], HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color(t.c, a))
 		if t.n > 1: draw_string(Look.BODY_BOLD, Vector2(TW / 2 - 8 - 40, ny + 19), "×%d" % t.n, HORIZONTAL_ALIGNMENT_RIGHT, 40, 12, Color(1, 1, 1, a))
 		ny -= 6
+	_slip(ny)
 	# Quest cards flying from here to the top right: into their pinned card, or into the quests icon.
 	var from := Vector2(VW / 2, VH) + Vector2(0, (-110.0 if boss else -26.0) - 30) * sc
 	draw_set_transform(Vector2.ZERO)

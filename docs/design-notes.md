@@ -453,3 +453,11 @@ Choices made while building, open to change once played: climbing in is the inte
 - **How the real drawings must be** (`docs/libro-cinturon.jpg`; the stand-ins lean the book, which is wrong seen from above). It hangs with its spine up and its pages down, so only the spine is seen. It comes out straight ahead like that, then lies down on your hand turning counterclockwise as you see it from behind: the spine ends on the left, the pages on the right, and it opens as any book does. Never drawn leaning. The request for the Cartographer is `para-cartografo-grimorio-cintura.md`, in its folder (sent on 23 December).
 - The book in your hand is the menus' grimoire made small (`docs/libro-piezas.jpg`): the slim spine with its gold ribs, brass corners with rivets, the clasp of its own leather, the edges of the leaves at the sides, the gold circle, the spine showing in the middle when open; its pages stay blank. The texts, buttons and the three section ribbons belong to the menus only. **When the menus' book changes, this one follows.**
 - Also asked for: a calm walk with the hands free (at first the still pose is used for walking too).
+
+## Rumours (owner, 23 December, v0.109)
+
+- **Asked for by the owner** when we saw that a quest could only be found by talking to everyone: you hear it in the street, read it on a paper or are told it, a slip says so, and it is kept beside the quests, quests on one side and rumours on the other. They point at quests, and at secrets that would never be one.
+- **Nothing over anyone's head.** A mark would solve it too, and would turn the city into a list of errands. A rumour names a place and you go and look.
+- **All of them lead to something real.** They may exaggerate, never lie: one false rumour and you stop trusting the rest. No counter either; it would become a collection.
+- **Heard walking by.** Nobody should have to stand still to be told things, so they start from afar and the line that matters comes soon.
+- **Waiting:** the savings hidden up the river (the owner's own example) until there is money, and the still mill's, which belongs to the mission of the workshops.

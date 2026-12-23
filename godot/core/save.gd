@@ -94,6 +94,7 @@ func _orbs(v: Variant) -> Variant:
 func save() -> void:
 	if slot == 0: return
 	People.sync()
+	Rumours.sync()
 	d.lastSeen = int(Time.get_unix_time_from_system() * 1000)
 	var z: Dictionary = WorldData.ZONES.get(d.zone, {})
 	d.zoneVer = z.get("ver", 0)

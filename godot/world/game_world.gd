@@ -58,6 +58,7 @@ func begin() -> void:
 	Bestiary.adopt()
 	People.sync()
 	Hearth.fresh()
+	Run.slips.clear()
 	Run.mode = "play"
 	var id: String = Save.d.zone
 	if not Zone.ready_to_enter(id): id = "hub"
@@ -92,6 +93,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.zone = zone
 	Run.zone = zone
 	Bestiary.enter(id)
+	Rumours.enter(id)
 	Creatures.populate(self, id)
 	Grip.lay(zone)
 	Spire.lay_mills(self, zone)
@@ -103,6 +105,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
 	Townsfolk.lay(zone)
+	Gossip.lay(zone)
 	Lamps.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
@@ -221,6 +224,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "":
 		var ch := Chests.near(zone, player.position)
 		if ch != "": Run.talk_to = "chest:" + ch
+	if Run.talk_to == "": Run.talk_to = Gossip.near(zone, player.position)
 	if Run.talk_to == "" and RuneTrial.chisels_near(zone, player.position): Run.talk_to = "chisels"
 	if Run.talk_to == "" and Spire.on(zone):
 		var vi := Spire.near_vane(zone, player.position)
@@ -266,7 +270,7 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt

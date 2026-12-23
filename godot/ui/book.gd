@@ -28,6 +28,8 @@ var tab := "quests"
 var sel_tab := {"spells": "make", "journal": "quests", "self": "profile"}
 ## What is picked on the left page of a tab (a quest, a combo...), and the rune picked in the spell circles.
 var gsel := ""
+## The Journal's first tab has two lists, the quests and the rumours: on the second?
+var rumours := false
 var rune := ""
 var slot_sel := 0
 ## The right page of Spells: "info" (the one picked), "swap" (another for its key), "make", or "put" (which key a new
@@ -399,7 +401,7 @@ func _add_tabs(at: Vector2, w: float) -> void:
 					sb = sb.duplicate()
 					sb.content_margin_right += room
 					b.add_theme_stylebox_override(st, sb)
-		if (t[0] == "beasts" and Bestiary.unread() > 0) or (t[0] == "people" and People.unread() > 0):
+		if (t[0] == "beasts" and Bestiary.unread() > 0) or (t[0] == "people" and People.unread() > 0) or (t[0] == "quests" and Rumours.unread() > 0):
 			# something unread there: a small gold dot on the tab
 			var mark := Control.new()
 			mark.mouse_filter = MOUSE_FILTER_IGNORE

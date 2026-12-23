@@ -1,11 +1,11 @@
-// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv, bestiary.csv or people.csv: every literal
+// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv, bestiary.csv, people.csv or rumours.csv: every literal
 // passed to tr(), TranslationServer.translate() or Run.txt(), plus the data names shown through tr(variable)
 // (elements, forms, combos). Usage: node tools/godot/i18n-check.mjs   (exit 1 when something is missing)
 import fs from 'node:fs';
 import path from 'node:path';
 
 const keys = new Set();
-for (const line of ['strings', 'bestiary', 'people'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
+for (const line of ['strings', 'bestiary', 'people', 'rumours'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));

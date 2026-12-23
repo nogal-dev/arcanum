@@ -34,6 +34,8 @@ Cada taller necesita **una forma**, y los elementos que pide su oficio (dueño, 
 
 ## La misión: el barrio que se calla
 
+**El plan detallado está en `capital-silencio.md`** (propuesta). Cambia dos cosas de aquí: las llaves se cierran de arriba abajo, y decides qué se cuenta al salir del molino, antes de bajar a la cloaca.
+
 1. **La avenida se abre.** Aldith quita las estacas y te deja pasar primero. Enseñas el sello y nadie se sorprende: es el de **la Rueda**, el gremio de todos los talleres. Lo llevan todas las herramientas del barrio. No señala a nadie, y a un extraño no le van a contar más.
 2. **Trabajas para que te hablen.** Con dos encargos, los que quieras, los maestros te tratan como a uno más. Te cuentan que el manantial llega a cada terraza por una casa de llaves.
 3. **Cierras el agua y escuchas.** Quien roba del manantial no usa las llaves. Cierras las tres casas, una por terraza, y el barrio se va apagando por partes: paran los martillos, se acaba el humo, baja la luz. Con la tercera, silencio. **Y un golpe que sigue sonando.** También se ve: una sola chimenea con humo y una sola noria girando, para quien juegue sin sonido.

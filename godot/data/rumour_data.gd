@@ -1,0 +1,197 @@
+class_name RumourData
+## Rumours (v0.109, docs/rumores.md): what you overhear, are told or read that is worth going to look at. This table
+## holds every rumour, the talk of nameless people in the streets and at the inn, and the papers lying about. How they are
+## learned and settled is in core/rumours.gd; where people stand and talk, in world/gossip.gd. Translations: i18n/rumours.csv.
+##
+## The rules: a rumour never marks anything (it names a place, and you go and look); it may exaggerate but it is never a
+## lie; there is always something real behind it; and once you know what there was, nobody tells it as news.
+##
+## A condition is one or several of these with "|" between them (any will do): "q:<quest>" taken, "done:<quest>",
+## "chest:<rune chest>" opened, "zone:<id>" been there, "seal:<id>", "beast:<id>" met, "member:<guild>", "way:<id>" known,
+## "errand" (Brannoc's), "runes" (you can set them), "workshops" open.
+
+const T := 48.0
+
+## title: in the list. place: where it points. note: the slip on the screen. look: your mage's own words on where to begin.
+## when: what must be true before anyone tells it. truth: [[condition, what there was], ...], the last that holds is shown.
+## quest: the quest it leads to. talk: what two nameless people say of it, by zone ("inn": by the fire of the Lit Lamp; a
+## rumour with any talk is told there too), and which line has the news. say: what someone with a name says of it.
+## first: of those, the ones who only say it because it is news (their line is nowhere else, so it is said first).
+## foe: what an outlaw you let go tells you.
+const RUMOURS := [
+	{"id": "lamps", "title": "The lamps to the north", "place": "The capital", "quest": "lamps",
+		"note": "In the capital, the lamps north of the market die by themselves.",
+		"look": "Somebody has to light them. I'd ask for that person in the market.",
+		"talk": {
+			"hub": {"key": 1, "lines": ["You're back early. Weren't you staying the night in the capital?", "With those lamps? North of the market they die by themselves, one after another. By dark nobody is out."]},
+			"capgate": {"key": 1, "lines": ["Mind the north street on your way home.", "I know. The lamps up there die by themselves, every night. Old Wick lights them, and they die again."]}},
+		"say": {"bell_ringer": "Through the next house there is a yard nobody uses. The grating there hums at night."},
+		"truth": [["q:lamps", "True. The old lamplighter wants me to stay till dark and see it for myself."], ["done:lamps", "True, but they weren't dying. Something down below was drinking their light."]]},
+	{"id": "order", "title": "The tower that teaches", "place": "The Sunward Rise",
+		"note": "On the Sunward Rise there is a tower where they teach magic.",
+		"look": "North of Stormcrag, where the road climbs.",
+		"talk": {"hub": {"key": 1, "lines": ["My niece has set her sleeves on fire again.", "Send her to the tower on the Sunward Rise. They take in people with the gift, and teach them not to."]}},
+		"truth": [["zone:tower0|member:order", "True. The Sunward Order keeps a school there, and a doorkeeper who looks at you twice."]]},
+	{"id": "cold", "title": "Winter past the marsh", "place": "Past the Saltmarsh",
+		"note": "West of the Saltmarsh it is winter all year round.",
+		"look": "The Saltmarsh road, and then west.",
+		"talk": {"hub": {"key": 1, "lines": ["Is that snow on your cart? At this time of year?", "From past the marsh. Take the west road out of it, and by evening it's winter."]}},
+		"say": {"ysolde": "Travellers say the marsh south of here has been colder every night. Strange, this time of year."},
+		"truth": [["zone:rime", "True. It's called Rimewater, and the water there has forgotten how to move."]]},
+	{"id": "mine", "title": "The mine that breathes", "place": "Greystone Quarry",
+		"note": "In the old mine past the quarry, the walls breathe.",
+		"look": "The mine is at the far end of Greystone Quarry.",
+		"say": {"harl": "The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more."},
+		"foe": "There's a mine past the quarry. We slept in there one night. One. The walls breathe, mage.",
+		"truth": [["zone:deep1|seal:stone", "Walls don't breathe. But the stone down there gets up and walks."], ["seal:stone", "It was a heart, under all that stone, and it was beating. Not any more."]]},
+	{"id": "bird", "title": "A bird made of lightning", "place": "Stormcrag",
+		"note": "Bram saw a bird made of lightning over Stormcrag.",
+		"look": "Nobody believes him. I'd like to see it before I say the same.",
+		"say": {"bram": "I saw a bird made of lightning over the crag! Nobody believes me."},
+		"truth": [["beast:hawk", "Half true. It's a hawk, and what it's made of is wind. It bites all the same."]]},
+	{"id": "runes", "title": "The one who reads stones", "place": "The Sunward Rise",
+		"note": "Someone in the Sunward Tower can read marked stones.",
+		"look": "If I ever find a stone with marks on it, I know where to take it.",
+		"talk": {"hub": {"key": 1, "lines": ["What became of that scratched stone you dug up?", "They aren't scratches. There's a man in the Sunward Tower who reads them. He asked me three times where I'd found it."]}},
+		"truth": [["errand", "True. He is called Brannoc, and he wants his chisels back before he reads me anything."], ["runes", "True. The marks are runes, and now I can set them in a spell myself."]]},
+	{"id": "rock", "title": "What was left on the rock", "place": "The Sunward Rise",
+		"note": "Something was left on the flat rock of the Sunward Rise.",
+		"look": "West of the road. A big flat rock, with steps cut into it.",
+		"foe": "On the Sunward Rise, west of the road, there's a flat rock with steps cut into it. Somebody left a chest up there. None of us dared open it.",
+		"truth": [["chest:rock", "True. A stone chest, and inside it a rune."]]},
+	{"id": "lookout", "title": "What hums on the crag", "place": "Gallows Crag", "when": "way:gallows",
+		"note": "In the old lookout on Gallows Crag, something hums at night.",
+		"look": "Up on the crag. I'd go by day.",
+		"foe": "The old lookout on Gallows Crag. We don't climb up there any more. There's something in it that hums at night.",
+		"truth": [["chest:lookout", "True. It was a rune, alone in its stone chest."]]},
+	{"id": "bell", "title": "Nine days with a bell", "place": "The workshops", "quest": "bell", "when": "workshops",
+		"note": "At the foundry they can't get a bell out of its clay.",
+		"look": "The foundry is in the workshops, south of the market, across the avenue.",
+		"talk": {"capgate": {"key": 1, "lines": ["And your husband? You never see him at the market now.", "At the foundry. Nine days they've been with a bell, and nobody can get the clay off it."]}},
+		"say": {"town_smith": "Ottar has a bell stuck in its clay, down at the foundry. If you can hit a thing without breaking it, go and tell him."}, "first": ["town_smith"],
+		"truth": [["q:bell", "True. Ottar, the master founder, was shouting at a bell."], ["done:bell", "True. The bell is out of its clay, and hangs over the market."]]},
+	{"id": "glass", "title": "A hand that knows when to stop", "place": "The workshops", "quest": "glass", "when": "workshops",
+		"note": "Ilvo the glassblower needs a hand that knows when to stop.",
+		"look": "The glassworks is in the workshops, up by the avenue.",
+		"talk": {"workshops": {"key": 1, "lines": ["Another one broken?", "I heard it from here. Ilvo blows them perfect, and then they crack. He says he needs a hand that knows when to stop."]}},
+		"say": {"innkeep": "I ordered a lantern from Ilvo in the spring, down in the workshops. He says the glass wants a hand that knows when to stop. I don't even know what that means."}, "first": ["innkeep"],
+		"truth": [["q:glass", "True. Ilvo blows, and his furnace gives him too much or nothing."], ["done:glass", "True. The glass came out whole, and it keeps my light."]]},
+	{"id": "ram", "title": "Bring a shield", "place": "The workshops", "quest": "ram", "when": "workshops",
+		"note": "At the proving house they'll hit any shield you bring.",
+		"look": "The proving house is in the workshops, by the east wall.",
+		"say": {"tguard_s": "See this dent? The proving house. Stane says every shield in the city has met his ram, and that he's bored."}, "first": ["tguard_s"],
+		"truth": [["q:ram", "True. Stane's rams had never met a shield made of magic."], ["done:ram", "True. I stopped the Grandmother, and she split in two."]]},
+	{"id": "wire", "title": "Three holes in a line", "place": "The workshops", "quest": "wire", "when": "workshops",
+		"note": "Yorre the wire drawer can't get three holes to look at each other.",
+		"look": "The wire house is the long one, at the bottom of the workshops.",
+		"talk": {"workshops": {"key": 1, "lines": ["What is that scraping, all day long?", "Yorre, the wire drawer. He has three plates, and the holes won't look at each other. By now he'd try anything."]}},
+		"say": {"bargemaster": "If Yorre ever gets his three holes in a line, I'll ask him for a cable. My lads are tired of climbing up for their lunch."}, "first": ["bargemaster"],
+		"truth": [["q:wire", "True. Thirty years drilling holes, and they still won't look at each other."], ["done:wire", "True. The wire runs straight now, and the boatmen's lunch runs along it."]]},
+	{"id": "kilns", "title": "The tiles that never come", "place": "The workshops", "quest": "kilns", "when": "workshops",
+		"note": "Madda's tiles never come, and it rains in the canteen's soup.",
+		"look": "Her kilns are in the yard, down in the workshops.",
+		"talk": {"workshops": {"key": 1, "lines": ["Soup with rain again?", "The canteen has been waiting for tiles since autumn. Madda has three kilns, and each one breathes when it likes."]}},
+		"say": {"canteen_cook": "Madda swears the tiles are nearly done. She's been swearing since autumn."},
+		"truth": [["q:kilns", "True. Three kilns, each breathing at its own pace, and the tiles crack."], ["done:kilns", "True. They breathe together now, and the soup is only soup."]]},
+	{"id": "books", "title": "The monk who came back dry", "place": "The Drowned Archive",
+		"note": "A monk went down to the Archive's baths every night, and came back dry.",
+		"look": "Somewhere in the Archive there are baths. With books in them.",
+		"truth": [["chest:archive", "True. The way was behind the books, and the mirror knew it."]]},
+	{"id": "channel", "title": "The channel he broke", "place": "The Ember Forge",
+		"note": "In the Forge, the foreman broke a channel on purpose before he left.",
+		"look": "On the floor of the foundry, where the metal pours.",
+		"truth": [["chest:forge", "True. Past the broken channel there was a room nobody was meant to find."]]},
+	{"id": "rod", "title": "Where the lightning goes", "place": "The Sky Spire",
+		"note": "In the Spire, lightning always strikes the same rod, and goes into a wall.",
+		"look": "High up in the Spire, by the bridge.",
+		"truth": [["chest:spire", "True. There was something behind that wall."]]},
+	{"id": "tank", "title": "The foreman's joke", "place": "Stoneheart Deep",
+		"note": "In the mine, an empty tank hangs over a small door that only weight opens.",
+		"look": "Not water, and not stones. Then what?",
+		"truth": [["chest:deep", "True. It opened with the right weight, and the joke was on him."]]},
+]
+
+## The papers: note (lying on the ground) or notice (nailed up). text is what they say; quote, the part that matters.
+const PAPERS := [
+	{"id": "sister", "rumour": "rock", "zone": "rise", "at": [40.2, 44.6], "kind": "note", "turn": -.35, "from": "A letter on the ground, on the Sunward Rise",
+		"text": "Brother,\n\nIf you find this, I've gone on to the tower. What we dug up was too heavy to carry and too strange to sell, so I left it on the flat rock west of the road, the one with steps cut into it. Nobody ever climbs up there.\n\nBring dry boots.\n\nYour sister"},
+	{"id": "novice", "rumour": "books", "zone": "archive1", "at": [22.4, 47.6], "kind": "note", "turn": .3, "from": "A page from a diary, in the Drowned Archive",
+		"text": "Eleventh day.\n\nBrother Anselm went down to the baths again after the last bell, with a lamp and no towel. An hour later he was back, with his hair dry.\n\nI have carried books down to those shelves myself. There is no need for so many books where people wash.\n\nI asked him. He said a mirror is for those who know how to look."},
+	{"id": "furnace", "rumour": "channel", "zone": "forge1", "at": [18.4, 37.6], "kind": "note", "turn": -.2, "from": "A note on the ground, in the Ember Forge",
+		"text": "To whoever takes over the second furnace:\n\nDon't bother with the old channel. It's cut halfway, and the metal ends up all over the floor. It isn't worn out. I saw the foreman break it himself, with a sledgehammer, the night before he left.\n\nNobody breaks what leads nowhere."},
+	{"id": "fortieth", "rumour": "rod", "zone": "spire1", "at": [42.5, 69.6], "kind": "note", "turn": .15, "from": "A page from a diary, in the Sky Spire",
+		"text": "Fortieth storm.\n\nForty times the lightning has struck the same rod, up by the bridge. Never the tower. Never the bell.\n\nA rod takes the lightning somewhere. I followed it as far as the parapet, and there it goes into the wall.\n\nThere is nothing behind that wall. Three different people have told me so, without my asking."},
+	{"id": "shift", "rumour": "tank", "zone": "deep1", "at": [56.4, 78.6], "kind": "note", "turn": -.3, "from": "A page from the shift book, in Stoneheart Deep",
+		"text": "Night shift.\n\nThe foreman had us hang the tank again, over the small door. Empty. He says the door opens for anyone who can fill it, and he says it laughing: water runs out through the seams, and stones don't fit through the mouth.\n\nI don't like that man's jokes."},
+	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [115.35, 84.0], "kind": "notice", "from": "A notice, by the gate of the proving house",
+		"text": "WANTED\n\nShields that nobody has broken yet.\nAny make, any size.\nBring your own arm.\n\nStane, the proving house"},
+	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [90.4, 77.2], "kind": "notice", "from": "A notice, on the wall of the canteen",
+		"text": "TODAY: soup.\nTOMORROW: soup.\n\nIf it rains, more soup.\n\nComplaints about the roof: to Madda, at the kilns. Tell her I'm still waiting.\n\nHollis"},
+]
+
+## Where two people stand talking in each zone, in squares, and which way they face each other; off the walkers' routes.
+const SPOTS := {
+	"hub": [[28.2, 26.9, .15], [47.4, 24.2, 2.6]],
+	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [72.2, 88.9, -.5], [64.6, 48.0, 1.78]],
+	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [91.8, 75.0, 1.57]],
+}
+const LOOKS := {
+	"hub": ["villager", "elder", "villager_f", "carpenter"],
+	"capgate": ["villager_f", "mother", "courier", "elder", "noble", "girl", "monk", "villager"],
+	"workshops": ["carpenter", "villager", "sailor", "villager_f", "elder", "mother"],
+}
+
+## What they talk about when there is no news for you: what you have changed, [condition, lines], and nothing in particular.
+const AFTER := {
+	"hub": [["done:q1", ["The roads are quieter. Have you noticed?", "Somebody has been busy out there."]]],
+	"capgate": [
+		["done:lamps", ["I came home by the north street last night.", "So did I. All lit. I'd forgotten what the doors look like."]],
+		["done:bell", ["Hear that? That's the new bell.", "Nine days in its clay, and a mage got it out by throwing magic at it. My husband still tells it."]],
+		["done:glass", ["What was Ilvo singing about this morning?", "A pane of glass that didn't break. He's told the whole street."]]],
+	"workshops": [
+		["done:kilns", ["No cloth on the canteen roof today.", "Tiles. Real ones. I miss the rain in the soup, a little."]],
+		["done:wire", ["Look up. There goes lunch.", "It crosses the water by itself now. The gulls have noticed too."]],
+		["done:ram", ["They've stood the Grandmother's head by the gate.", "Split down the middle. I walked round it twice."]]],
+}
+const SMALL := {
+	"hub": [["Rain before evening?", "Ask my knee. It has never been wrong."], ["The well water is good this year.", "It's good every year. You forget."]],
+	"capgate": [["How much is a loaf now?", "I've stopped asking. I just hold out my hand."], ["He said he'd be by the fountain.", "They always say the fountain."], ["Have you been up to the high terrace lately?", "With these legs? I've been meaning to since spring."]],
+	"workshops": [["What did you say?", "I said that after a year you don't hear the hammers!"], ["New apron?", "Old apron. New burns."]],
+	"inn": [["Is that your third bowl?", "It's a long road. I'm starting early."], ["I'll pay you tomorrow.", "That's what you said tomorrow."], ["They say this city was drawn before it was built.", "Then whoever drew it never carried a barrel uphill."]],
+}
+## Where they don't trust you, they stop as you come near; where they like you, they turn and tell you.
+const HUSH := ["Shh. Look who's coming.", "Later. Not in front of the mage."]
+const TELL := "Look who it is. Go on, tell them."
+
+## The Lit Lamp: the fire you sit by, and who is at the tables ([look, square, the way they look]); they talk in pairs.
+const FIRE := {"zone": "capgate", "at": [43.75, 56.1], "see": [43.4, 53.0]}
+const TABLES := [["courier", [41.35, 50.65], .9], ["elder", [42.65, 49.35], -2.3], ["noble", [44.35, 51.65], .8], ["sailor", [45.65, 50.35], -2.4], ["monk", [39.0, 52.75], -1.57]]
+const PAIRS := [[0, 1], [2, 3]]
+const SIT := "Press {key} to sit by the fire and listen"
+const UP := "Move to get up"
+const SOUP := "The tables have gone back to their soup. They'll have more to say another time."
+const QUIET := "The tables have gone quiet since you came in."
+## Between one piece of news at the inn and the next, seconds played.
+const INN_REST := 480.0
+
+## They start as you come this near, you hear them this near, and they give up on you this far (world units).
+const START := 520.0
+const HEAR := 380.0
+const LOSE := 620.0
+## Between one piece of news in the street and the next; between two talks of the same people.
+const NEWS_REST := 75.0
+const TALK_REST := 16.0
+
+## The words of the slip, the page and the papers.
+const NEW := "A new rumour"
+const SETTLED := "A rumour settled"
+const READ := "Press {key} to read"
+const KEEP := "Keep it"
+const SAID := "“{words}”"
+const VOICE := {
+	"talk:hub": "Heard in Hollowmere, from two people talking",
+	"talk:capgate": "Heard in the capital's west quarter, from two people talking",
+	"talk:workshops": "Heard in the workshops, from two people talking",
+	"talk:inn": "Heard by the fire of the Lit Lamp",
+	"foe": "Told by an outlaw I let go",
+}

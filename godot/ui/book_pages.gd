@@ -1221,7 +1221,88 @@ static func _swatch(c: Color, on: bool, tip: String, fn: Callable, match_robe :=
 
 
 # ---------- Journal ----------
+## The two lists of the first tab: what people have asked of you, and what you have only heard (v0.109).
+static func _sides(on_rumours: bool) -> Control:
+	var h := Kit.hbox(20)
+	for side in [false, true]:
+		var on: bool = side == on_rumours
+		var b := Button.new()
+		var name := T("Rumours") if side else T("Quests")
+		var tw := Look.TITLE.get_string_size(name, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(26)).x
+		b.custom_minimum_size = Vector2(tw, Kit.px(38))
+		b.set_meta("key", "side:%s" % side)
+		b.mouse_default_cursor_shape = Control.CURSOR_ARROW if on else Control.CURSOR_POINTING_HAND
+		for s in ["normal", "hover", "pressed", "focus"]: b.add_theme_stylebox_override(s, StyleBoxEmpty.new())
+		b.pressed.connect(func():
+			if on: return
+			book.rumours = side
+			book.gsel = ""
+			Sound.play("page")
+			book.refresh()
+			for pg in book._pages: pg.turn_in(1 if side else -1))
+		for s in [b.mouse_entered, b.mouse_exited, b.focus_entered, b.focus_exited]: s.connect(b.queue_redraw)
+		var unread: bool = side and not on and Rumours.unread() > 0
+		b.draw.connect(func():
+			var lit: bool = on or b.is_hovered() or b.has_focus()
+			b.draw_string(Look.TITLE, Vector2(0, Kit.px(28)), name, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(26), Kit.PAGE_HEAD if on else Color("#8a6a44") if lit else Color("#b39b72"))
+			if on: b.draw_line(Vector2(0, Kit.px(36)), Vector2(tw, Kit.px(36)), Color("#8a5a2a"), Kit.px(2), true)
+			elif b.has_focus(): b.draw_line(Vector2(0, Kit.px(36)), Vector2(tw, Kit.px(36)), Color("#b39b72"), Kit.px(1.5), true)
+			if unread: b.draw_circle(Vector2(tw + Kit.px(7), Kit.px(9)), Kit.px(4), Color("#c0442a"), true, -1, true))
+		h.add_child(b)
+	return h
+
+
+## The rumours: those still to look into, and what came of the others. Never a count, a mark or a prize.
+static func _rumours() -> Array:
+	var open := Rumours.open_ones()
+	var past := Rumours.past()
+	var all := open + past
+	var id := book.gsel.trim_prefix("r:")
+	if not all.has(id): id = all[0] if all else ""
+	book.gsel = "r:" + id if id != "" else ""
+	var line := func(x: String, done: bool) -> Control:
+		var fresh: bool = Rumours.rec(x).get("new", false) and x != id
+		return li("r:" + x, T(Rumours.def(x).title), T(Rumours.def(x).place), Color("#c0442a") if fresh else Color("#b59a68"), "done" if done else "", T("new") if fresh else "")
+	var left := [_sides(true), hint(T("What you have heard about. Nobody has asked anything of you."))]
+	if open: left.append(list(open.map(func(x): return line.call(x, false))))
+	if past:
+		left.append(h3(T("Now I know")))
+		left.append(list(past.map(func(x): return line.call(x, true))))
+	if id == "":
+		left.append(Kit.gap(6))
+		left.append(para(T("Nothing yet. People talk in the streets, by the fire of an inn, and on papers nobody picks up.")))
+		return [page(left), page([hint(T("What you hear will be written here."), 16)])]
+	var r := Rumours.def(id)
+	var rec := Rumours.rec(id)
+	rec.new = false
+	var right := page([h2(T(r.title))])
+	for i in rec.v.size():
+		var said := Rumours.voice(id, rec.v[i])
+		if i == 1: right.add_child(h3(T("They also say")))
+		var hour := Rumours.since(id) if i == 0 else ""
+		right.add_child(meta(said[0] + (" · " + hour if hour != "" else "")))
+		var m := MarginContainer.new()
+		m.add_theme_constant_override("margin_left", roundi(Kit.px(14)))
+		m.add_theme_constant_override("margin_bottom", roundi(Kit.px(6)))
+		m.add_child(Kit.label(T(RumourData.SAID).format({"words": said[1]}), 17, Kit.PAGE_INK, Look.BODY_ITALIC, true))
+		right.add_child(m)
+	var truth := Rumours.truth(id)
+	if truth == "":
+		right.add_child(Kit.gap(4))
+		right.add_child(para(T(r.look)))
+	else:
+		right.add_child(h3(T("What there was")))
+		right.add_child(para(T(truth)))
+	if Save.d.quests.has(r.get("quest", "")):
+		right.add_child(Kit.gap(8))
+		right.add_child(gbtn(T("See the quest"), func(): book.go("quests", r.quest)))
+	return [page(left), right]
+
+
 static func _quests() -> Array:
+	# (opened by a link, the page picked says which list it is in)
+	if book.gsel != "": book.rumours = book.gsel.begins_with("r:")
+	if book.rumours: return _rumours()
 	var order := {"ready": 0, "active": 1, "done": 2}
 	var live := func(id): return Save.d.quests.has(id) and Save.d.quests[id].state in ["active", "ready"]
 	var qs := WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id))
@@ -1233,7 +1314,7 @@ static func _quests() -> Array:
 		var note := Quests.progress(q.id) if st == "active" else T("completed") if st == "ready" else T("rewarded")
 		items.append(li(q.id, T(q.name), note, Color("#b59a68") if st != "ready" else Color("#c9902a"), st, T("pinned") if Save.d.pinned.has(q.id) and st != "done" else ""))
 	var pinned: int = Save.d.pinned.filter(live).size()
-	var left := page([h2(T("Quests")), hint(T("Pin up to 3 to follow them on screen ({n}/3 pinned).").format({"n": pinned})), list(items) if items else hint(T("No quests yet. Talk to Warden Tobin in Hollowmere."))])
+	var left := page([_sides(false), hint(T("Pin up to 3 to follow them on screen ({n}/3 pinned).").format({"n": pinned})), list(items) if items else hint(T("No quests yet. Talk to Warden Tobin in Hollowmere."))])
 	var q = null
 	for x in WorldData.QUESTS:
 		if x.id == book.gsel: q = x
@@ -1271,6 +1352,8 @@ static func _quests() -> Array:
 		links.add_child(b)
 	# who asked for it, for when you no longer remember
 	if People.listed(q.giver): links.add_child(gbtn(T("Who gave it"), func(): book.go("people", q.giver)))
+	var heard := Rumours.of_quest(q.id)
+	if heard != "": links.add_child(gbtn(T("How I heard of it"), func(): book.go("quests", "r:" + heard)))
 	right.add_child(Kit.gap(8))
 	right.add_child(links)
 	return [left, right]

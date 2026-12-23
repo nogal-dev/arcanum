@@ -151,6 +151,9 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 		Run.toast(T("{name} gives you something for the road: double mastery and experience for {m} minutes.").format({"name": T(n.name), "m": roundi(d.rested / 60)}), Color("#ffe9a8"))
 		var g: Array = KarmaData.GIFT_LINES
 		return _say(n, T(g[floori(Run.rand() * g.size()) % g.size()]), [{"label": T("Thank you"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
+	# news worth going to look at comes before small talk (docs/rumores.md)
+	var news := "" if hostile else Rumours.line_from(npc_id)
+	if news != "": return _say(n, T(news), [{"label": T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
 	if said != "" and (hostile or Run.rand() < .5):
 		return _say(n, said, [{"label": T("Leave") if hostile else T("Farewell"), "fn": close}], "%s, %s" % [T(n.name), T(n.role).to_lower()])
 	if WorldData.VILLAGER_LINES.has(npc_id):

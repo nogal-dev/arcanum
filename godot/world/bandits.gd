@@ -223,7 +223,9 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 	if o == BanditData.SPARE:
 		e.yielded = "going"
 		e.fade = 1.0
-		e.say(T(BanditData.SPARE_LINE))
+		# (what they know of the roads, for letting them go)
+		var news := Rumours.from_foe() if e.def.id != "cultist" else ""
+		e.say(news if news != "" else T(BanditData.SPARE_LINE))
 		Guild.on_spared(e)
 	elif o == BanditData.BIND:
 		e.yielded = "tied"

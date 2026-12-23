@@ -129,7 +129,10 @@ static func where(id: String) -> String: return T(PeopleData.WHERE_UNKNOWN if _s
 
 ## When you first had dealings, or "" when it was before this was kept.
 static func since(id: String) -> String:
-	var at := float(entries(id)[0].at)
+	return hour(float(entries(id)[0].at))
+
+
+static func hour(at: float) -> String:
 	if at < 0: return ""
 	var h := int(at / 3600) + 1
 	return T("my first hour") if h == 1 else T("hour {n} of my journey").format({"n": h})
