@@ -251,6 +251,13 @@ func _build_cover() -> void:
 	cover.size = Vector2(w, h)
 	_book.add_child(cover)
 	_cover = cover
+	var clasp := BookClose.new()
+	clasp.shut = true
+	clasp.leather = leather()
+	clasp.tooltip_text = tr("Open the book")
+	clasp.place(cover.size)
+	clasp.pressed.connect(func(): open_section(sec))
+	cover.add_child(clasp)
 	_add_ribbons(Rect2(at, Vector2(w, h)), "")
 	var v := Kit.vbox(0)
 	v.alignment = BoxContainer.ALIGNMENT_BEGIN
@@ -305,7 +312,7 @@ func _build_open() -> void:
 	var w := minf(Kit.px(1320), size.x - Kit.px(250))
 	var h := minf(size.y * .9, Kit.px(900)) - Kit.px(30)
 	var at := Vector2((size.x - w) / 2 - Kit.px(55), (size.y - h) / 2 + Kit.px(15))
-	# the leather shows all round the pages, wide enough for the seal that closes the book
+	# the leather shows all round the pages, wide enough for its brass corners and its clasp
 	var more := Kit.px(10)
 	at -= Vector2.ONE * more
 	w += more * 2
@@ -330,24 +337,10 @@ func _build_open() -> void:
 		spread.add_child(p)
 		p.set_content(built[i])
 		_pages.append(p)
-	var x := Button.new()
+	var x := BookClose.new()
 	x.tooltip_text = tr("Close the book (Esc)")
-	# a red seal on the corner of the leather, off the pages: the same on light ones and dark ones
-	var xs := StyleBoxEmpty.new()
-	for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]: x.add_theme_stylebox_override(k, xs)
-	x.draw.connect(func():
-		var c := x.size / 2
-		var r := x.size.x / 2 - 1
-		x.draw_circle(c + Vector2(0, Kit.px(2)), r, Color(0, 0, 0, .35), true, -1, true)
-		x.draw_circle(c, r, Color("#d2432f") if x.is_hovered() else Color("#a92c22"), true, -1, true)
-		x.draw_arc(c, r, 0, TAU, 48, Color("#e2bd6c"), 1.5, true)
-		var a := r * .36
-		for k in [Vector2(1, 1), Vector2(1, -1)]: x.draw_line(c - k * a, c + k * a, Color("#fff1d2"), Kit.px(3.6), true))
-	x.custom_minimum_size = Vector2.ONE * Kit.px(36)
-	x.size = x.custom_minimum_size
-	x.position = Vector2(w - Kit.px(10), Kit.px(10)) - x.size / 2
-	x.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	x.focus_mode = FOCUS_NONE
+	x.leather = leather()
+	x.place(spread.size)
 	x.pressed.connect(close)
 	spread.add_child(x)
 
@@ -355,7 +348,7 @@ func _build_open() -> void:
 func _add_tabs(at: Vector2, w: float) -> void:
 	_tabs = Kit.hbox(4)
 	_tabs.alignment = BoxContainer.ALIGNMENT_END
-	_tabs.position = at + Vector2(Kit.px(28), -Kit.px(34))
+	_tabs.position = at + Vector2(Kit.px(44), -Kit.px(34))
 	_tabs.size = Vector2(w, Kit.px(34))
 	_tabs.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_book.add_child(_tabs)
@@ -462,6 +455,7 @@ class Cover:
 	extends Control
 	var leather := Color("#7d5cc0")
 	var _tex: GradientTexture2D
+	var _brass := BookClose.brass_tex()
 
 	func _ready() -> void:
 		_tex = Book.leather_tex(leather)
@@ -479,43 +473,44 @@ class Cover:
 		# shadow and leather
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)).grow_side(SIDE_TOP, -Kit.px(16)), Kit.px(16), Color(0, 0, 0, .05))
 		Look.rrect_tex(self, r, Kit.px(12), _tex, leather.lerp(Color.BLACK, .5))
-		# the spine strip with its brass bands
-		var sp := Rect2(Vector2.ZERO, Vector2(size.x * .07, size.y))
-		var sb := StyleBoxFlat.new()
-		sb.bg_color = leather.lerp(Color.BLACK, .68)
-		sb.corner_radius_top_left = int(Kit.px(12))
-		sb.corner_radius_bottom_left = int(Kit.px(12))
-		draw_style_box(sb, sp)
-		draw_rect(Rect2(sp.position + Vector2(sp.size.x * .6, 0), Vector2(sp.size.x * .4, sp.size.y)), leather.lerp(Color.BLACK, .6))
-		for k in range(1, 6): draw_rect(Rect2(0, size.y * k * .186 - 1, sp.size.x, Kit.px(3)), Color("#c9a65a", .33))
-		draw_line(Vector2(sp.size.x, 0), Vector2(sp.size.x, size.y), Color(0, 0, 0, .35), Kit.px(4))
+		# the spine, seen from above: only a strip where the leather turns down, the groove it folds along, and the
+		# ends of its bands coming onto the cover
+		var sp := Kit.px(15)
+		var rad := Kit.px(12)
+		for k in 15:
+			var x0 := sp * k / 15.0
+			var up := rad - sqrt(maxf(0, rad * rad - pow(rad - minf(x0 + sp / 15.0, rad), 2)))
+			draw_rect(Rect2(x0, up, sp / 15.0, size.y - up * 2), Color(0, 0, 0, .55 * pow(1 - k / 15.0, 1.3)))
+		var gx := sp + Kit.px(5)
+		for k in 5: draw_rect(Rect2(gx + (k - 2) * Kit.px(1.6), 1, Kit.px(1.6), size.y - 2), Color(0, 0, 0, [.08, .2, .3, .16, .05][k]))
+		draw_rect(Rect2(gx + Kit.px(4.5), 1, Kit.px(1.4), size.y - 2), Color(1, .85, .8, .1))
+		for k in range(1, 6):
+			var y := size.y * k * .1667
+			var hb := Kit.px(3.5)
+			var end := gx + Kit.px(9)
+			var band := PackedVector2Array([Vector2(1, y - hb), Vector2(sp, y - hb)])
+			var cols := PackedColorArray([Color("#5a4319"), Color("#c9a65a")])
+			for q in 7:
+				var a := -PI / 2 + q * PI / 6
+				band.append(Vector2(end + cos(a) * hb, y + sin(a) * hb))
+				cols.append(Color("#e2c47c").lerp(Color("#94733a"), q / 6.0))
+			band.append_array([Vector2(sp, y + hb), Vector2(1, y + hb)])
+			cols.append_array([Color("#94733a"), Color("#4a3614")])
+			var sh := PackedVector2Array()
+			for q in band: sh.append(q + Vector2(Kit.px(.5), Kit.px(2)))
+			draw_colored_polygon(sh, Color(0, 0, 0, .35))
+			draw_polygon(band, cols)
 		# edges
-		Look.rrect_line(self, r, Kit.px(12), Color(0, 0, 0, .45), 2)
-		# brass corner fittings
-		var fit := Kit.px(62)
-		var th := Kit.px(4)
-		var gold := Color("#c9a65a")
-		var l := sp.size.x + Kit.px(8)
-		var t := Kit.px(10)
-		var corners := [[Vector2(l, t), 1, 1], [Vector2(size.x - t, t), -1, 1], [Vector2(l, size.y - t), 1, -1], [Vector2(size.x - t, size.y - t), -1, -1]]
-		for c in corners:
-			var p: Vector2 = c[0]
-			var sx: int = c[1]
-			var sy: int = c[2]
-			draw_line(p, p + Vector2(sx * fit, 0), Color("#6b5020"), th + 1)
-			draw_line(p, p + Vector2(0, sy * fit), Color("#6b5020"), th + 1)
-			draw_line(p, p + Vector2(sx * fit, 0), gold, th)
-			draw_line(p, p + Vector2(0, sy * fit), gold, th)
-			var g := p + Vector2(sx, sy) * Kit.px(11)
-			draw_circle(g, Kit.px(5), Color("#6b5020"))
-			draw_circle(g, Kit.px(4.2), gold)
-			draw_circle(g - Vector2.ONE * Kit.px(1.2), Kit.px(1.8), Color("#fff3c4"))
+		Look.rrect_line(self, r, rad, Color(0, 0, 0, .45), 2)
+		# its brass corners, only where it opens (the other two you see open are the back cover's)
+		BookClose.corners(self, r, _brass, false)
 
 
 class Spread:
 	extends Control
 	var leather := Color("#7d5cc0")
 	var _tex: GradientTexture2D
+	var _brass := BookClose.brass_tex()
 
 	func _ready() -> void:
 		_tex = Book.leather_tex(leather)
@@ -526,6 +521,8 @@ class Spread:
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)), Kit.px(18), Color(0, 0, 0, .05))
 		Look.rrect_tex(self, r, Kit.px(14), _tex, leather.lerp(Color.BLACK, .5))
 		Look.rrect_line(self, r, Kit.px(14), Color(0, 0, 0, .45), 2)
+		BookClose.corners(self, r, _brass)
+		BookClose.plate(self, Vector2(0, size.y * BookClose.DOWN + Kit.px(27)), _brass)
 
 
 ## A bookmark ribbon: a coloured strip with a notched end, an icon, the section's name and its key.

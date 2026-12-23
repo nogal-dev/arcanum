@@ -4,7 +4,7 @@ extends RefCounted
 ## new game, rebinding a key, turning tabs, changing a spell, taking a tree node, pinning a quest, changing the robe.
 ## Run one part alone: node tools/godot/test.mjs book <part>
 
-const PARTS := ["menus", "newgame", "cover", "spells", "self", "journal", "keys", "make", "rename", "first"]
+const PARTS := ["menus", "newgame", "cover", "spells", "self", "journal", "keys", "make", "rename", "first", "close"]
 var t
 var main
 
@@ -403,3 +403,38 @@ func _click(key: String) -> void:
 			c.pressed.emit()
 			return
 	t.check(false, "found %s on the page" % key)
+
+
+## The clasp: caught on the cover and loose with the book open, in light pages, dark ones and another leather.
+func _clasp_of() -> BookClose: return _book().find_children("*", "BookClose", true, false)[0]
+
+
+func _close() -> void:
+	await t.from_save("mid")
+	_book().sec = "self"
+	_book().open_cover()
+	await t.step(40)
+	t.check(_clasp_of().shut, "closed, the clasp is caught on the cover")
+	await t.shot("close-cover.png")
+	_clasp_of().pressed.emit()
+	await t.step(5)
+	t.check(_book().mode == "open" and _book().sec == "self", "undoing it opens the book where you left it")
+	for s in ["journal", "spells"]:
+		_book().open_section(s)
+		await t.step(5)
+		await t.shot("close-%s.png" % s)
+	_clasp_of()._hover = true
+	_clasp_of().queue_redraw()
+	await t.step(2)
+	await t.shot("close-hover.png")
+	Save.d.robe = "purple"
+	_book().open_section("journal")
+	await t.step(5)
+	await t.shot("close-purple.png")
+	_book().open_cover()
+	await t.step(5)
+	await t.shot("close-purple-cover.png")
+	_book().open_section("journal")
+	_clasp_of().pressed.emit()
+	await t.step(60)
+	t.check(_book().mode == "" and Run.mode == "play", "and the clasp closes it")
