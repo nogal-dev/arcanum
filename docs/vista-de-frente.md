@@ -23,3 +23,5 @@ El juego se ve desde arriba, y hay cosas que solo se entienden de frente: un esp
 Escrito el 23 de diciembre: `para-cartografo-vista-de-frente.md`, en su carpeta. Pide las dos escenas a pantalla completa, los nueve signos, tu libro con tus manos y, para la sala, el espejo y la estantería vistos desde arriba.
 
 De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. El espejo y el mueble de siete libros se pidieron para verse pequeños en la sala, y no valen para esto.
+
+**Cómo va (23 de diciembre):** el espejo (6,4 × 0,9) y la estantería (8 × 1,2) de la sala ya se ven desde arriba, en el Cartógrafo v1007. Las escenas de frente no entran en el Cartógrafo: su sesión las hará aparte, como imágenes sueltas de 2880×1800 con cada parte que cambia por separado y un JSON con los sitios. Lo mismo los nueve signos, el libro abierto y el libro del mago con sus manos.
