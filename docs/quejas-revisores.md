@@ -91,3 +91,11 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Los sacos, las vasijas y el cubo se ven algo de lado; la librería enseña los lomos cortados por la pared. *Sin pedir.*
 - La luz de vidriera es opaca y con contorno: parece una alfombra. *Sin pedir.*
 - El fuelle de la Forja recuerda a una ballesta, y el horno de vidriero está dibujado de frente (no lo usamos). *Sin pedir.*
+
+## El grimorio: broche, cantoneras y lomo (dos revisiones, 23 de diciembre)
+
+- Con el libro abierto, las cintas de Hechizos, Yo y Diario salen de debajo del cuero; en un libro saldrían de entre las hojas, por encima del borde. *Es así desde el navegador; cambiarlo es decisión del dueño.*
+- La correa abierta es muy recta: podría caer del libro al suelo con una curva. *Se le ha separado la sombra; con curva, el texto iría torcido.*
+- Las puntadas de la correa cerrada no se curvan al llegar al canto. *Menor.*
+- El brazo de las cantoneras ocupa casi todo el ancho del cuero. *Más finas no se verían; no tocan la página.*
+- La correa morada sobre algo azul del mapa se distingue algo peor.

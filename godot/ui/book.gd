@@ -259,6 +259,18 @@ func _build_cover() -> void:
 	clasp.pressed.connect(func(): open_section(sec))
 	cover.add_child(clasp)
 	_add_ribbons(Rect2(at, Vector2(w, h)), "")
+	# the back cover, a little past the pages and under the ribbons
+	var back := Control.new()
+	back.mouse_filter = MOUSE_FILTER_IGNORE
+	back.position = at
+	var lb := leather()
+	back.draw.connect(func():
+		var r := Rect2(Vector2(w / 2, 0), Vector2(w / 2 + Kit.px(10), h))
+		for i in 4: Look.rrect(back, r.grow(Kit.px(4) * (4 - i)), Kit.px(14), Color(0, 0, 0, .07))
+		Look.rrect(back, r, Kit.px(12), lb.lerp(Color.BLACK, .62))
+		Look.rrect_line(back, r, Kit.px(12), Color(0, 0, 0, .5), 2))
+	_book.add_child(back)
+	_book.move_child(back, 0)
 	var v := Kit.vbox(0)
 	v.alignment = BoxContainer.ALIGNMENT_BEGIN
 	v.position = Vector2(w * .12, h * .04)
@@ -348,7 +360,7 @@ func _build_open() -> void:
 func _add_tabs(at: Vector2, w: float) -> void:
 	_tabs = Kit.hbox(4)
 	_tabs.alignment = BoxContainer.ALIGNMENT_END
-	_tabs.position = at + Vector2(Kit.px(44), -Kit.px(34))
+	_tabs.position = at + Vector2(Kit.px(62), -Kit.px(34))
 	_tabs.size = Vector2(w, Kit.px(34))
 	_tabs.alignment = BoxContainer.ALIGNMENT_BEGIN
 	_book.add_child(_tabs)
@@ -464,12 +476,12 @@ class Cover:
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		# the page block, cream edges showing past the cover on the right
-		var pb := Rect2(Vector2(size.x - Kit.px(25), Kit.px(8)), Vector2(Kit.px(40), size.y - Kit.px(16)))
+		var pb := Rect2(Vector2(size.x - Kit.px(25), Kit.px(5)), Vector2(Kit.px(31), size.y - Kit.px(10)))
 		Look.rrect(self, pb, Kit.px(6), Color("#efe3c6"))
-		var x := pb.position.x + Kit.px(25)
+		var x := pb.position.x + Kit.px(26)
 		while x < pb.end.x - 1:
 			draw_line(Vector2(x, pb.position.y + 2), Vector2(x, pb.end.y - 2), Color("#d9c8a2"), 1)
-			x += Kit.px(3)
+			x += Kit.px(2)
 		# shadow and leather
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)).grow_side(SIDE_TOP, -Kit.px(16)), Kit.px(16), Color(0, 0, 0, .05))
 		Look.rrect_tex(self, r, Kit.px(12), _tex, leather.lerp(Color.BLACK, .5))
@@ -486,20 +498,16 @@ class Cover:
 		draw_rect(Rect2(gx + Kit.px(4.5), 1, Kit.px(1.4), size.y - 2), Color(1, .85, .8, .1))
 		for k in range(1, 6):
 			var y := size.y * k * .1667
+			# (raised: lit along the top, and gone into the groove at one end and round the edge at the other)
 			var hb := Kit.px(3.5)
-			var end := gx + Kit.px(9)
-			var band := PackedVector2Array([Vector2(1, y - hb), Vector2(sp, y - hb)])
-			var cols := PackedColorArray([Color("#5a4319"), Color("#c9a65a")])
-			for q in 7:
-				var a := -PI / 2 + q * PI / 6
-				band.append(Vector2(end + cos(a) * hb, y + sin(a) * hb))
-				cols.append(Color("#e2c47c").lerp(Color("#94733a"), q / 6.0))
-			band.append_array([Vector2(sp, y + hb), Vector2(1, y + hb)])
-			cols.append_array([Color("#94733a"), Color("#4a3614")])
-			var sh := PackedVector2Array()
-			for q in band: sh.append(q + Vector2(Kit.px(.5), Kit.px(2)))
-			draw_colored_polygon(sh, Color(0, 0, 0, .35))
-			draw_polygon(band, cols)
+			var xs := [1.0, sp * .45, sp, gx]
+			draw_rect(Rect2(1, y + hb, gx - 1, Kit.px(2.5)), Color(0, 0, 0, .35))
+			for q in 3:
+				for e in [[-hb, 0.0, Color("#e2c47c"), Color("#c09a50")], [0.0, hb, Color("#c09a50"), Color("#6b5020")]]:
+					var d0: float = [.72, .22, 0.0, .6][q]
+					var d1: float = [.72, .22, 0.0, .6][q + 1]
+					draw_polygon(PackedVector2Array([Vector2(xs[q], y + e[0]), Vector2(xs[q + 1], y + e[0]), Vector2(xs[q + 1], y + e[1]), Vector2(xs[q], y + e[1])]),
+						PackedColorArray([e[2].darkened(d0), e[2].darkened(d1), e[3].darkened(d1), e[3].darkened(d0)]))
 		# edges
 		Look.rrect_line(self, r, rad, Color(0, 0, 0, .45), 2)
 		# its brass corners, only where it opens (the other two you see open are the back cover's)
@@ -522,7 +530,14 @@ class Spread:
 		Look.rrect_tex(self, r, Kit.px(14), _tex, leather.lerp(Color.BLACK, .5))
 		Look.rrect_line(self, r, Kit.px(14), Color(0, 0, 0, .45), 2)
 		BookClose.corners(self, r, _brass)
-		BookClose.plate(self, Vector2(0, size.y * BookClose.DOWN + Kit.px(27)), _brass)
+		# the spine under the pages: the two grooves it folds along, where the leather shows
+		var edge := Kit.px(26)
+		for side in [-1, 1]:
+			for q in 5:
+				var x: float = size.x / 2 + side * Kit.px(15) + (q - 2) * Kit.px(1.6)
+				var c := Color(0, 0, 0, [.08, .2, .32, .2, .08][q])
+				draw_rect(Rect2(x, 1, Kit.px(1.6), edge), c)
+				draw_rect(Rect2(x, size.y - edge - 1, Kit.px(1.6), edge), c)
 
 
 ## A bookmark ribbon: a coloured strip with a notched end, an icon, the section's name and its key.

@@ -13,6 +13,7 @@ var shut := false
 var leather := Color.RED
 var _hover := false
 var _brass: Texture2D
+var _skin: GradientTexture2D
 
 
 func _ready() -> void:
@@ -27,13 +28,26 @@ func _ready() -> void:
 
 ## Where it goes on a book of this size, before it is added to it.
 func place(book: Vector2) -> void:
-	size = Vector2(Kit.px(136 if shut else 178), Kit.px(54))
-	position = Vector2(book.x + Kit.px(20) - size.x if shut else book.x - Kit.px(25), book.y * DOWN)
+	size = Vector2(Kit.px(130 if shut else 178), Kit.px(54))
+	position = Vector2(book.x + Kit.px(14) - size.x if shut else book.x - Kit.px(25), book.y * DOWN)
 
 
 func _draw() -> void:
 	if shut: _caught()
 	else: _loose()
+
+
+## The leather of the strap, a little rounded: lit along the top and darker below. Kept, or it is freed before it is shown.
+func _hide_tex() -> GradientTexture2D:
+	var l := leather.lerp(Color.BLACK, .16 if _hover else .28)
+	var g := Gradient.new()
+	g.offsets = PackedFloat32Array([0, .3, 1])
+	g.colors = PackedColorArray([l.lerp(Color.WHITE, .1), l, l.lerp(Color.BLACK, .34)])
+	_skin = GradientTexture2D.new()
+	_skin.gradient = g
+	_skin.fill_from = Vector2.ZERO
+	_skin.fill_to = Vector2(0, 1)
+	return _skin
 
 
 static func brass_tex() -> GradientTexture2D:
@@ -119,6 +133,8 @@ func _loose() -> void:
 	_curve(tip, tip[-1], Vector2(1 * s, y1), Vector2(1 * s, y1 - 6 * s), 5)
 	tip.append(Vector2(1 * s, y0 + 6 * s))
 	_curve(tip, tip[-1], Vector2(1 * s, y0), Vector2(6 * s, y0), 5)
+	# (past the book it lies lower, and its shadow falls further off)
+	for k in 4: draw_rect(Rect2(30 * s, y0 + (4 + k * 2) * s, x0 - 26 * s, y1 - y0), Color(0, 0, 0, .1))
 	for k in [[Vector2(1, 5), .22], [Vector2(.5, 3), .3]]:
 		var sh := PackedVector2Array()
 		for p in tip: sh.append(p + k[0] * s)
@@ -127,7 +143,7 @@ func _loose() -> void:
 	var under := PackedVector2Array()
 	for p in tip: under.append(p + Vector2(0, 2 * s))
 	draw_colored_polygon(under, leather.lerp(Color.BLACK, .78))
-	draw_colored_polygon(tip, leather.lerp(Color.BLACK, .2 if _hover else .32))
+	_tex_poly(self, tip, _hide_tex())
 	_loop(self, tip, leather.lerp(Color.BLACK, .8), 1.4 * s)
 	draw_line(Vector2(6 * s, y0 + 1.6 * s), Vector2(x0, y0 + 1.6 * s), Color(1, .9, .8, .35), 1.4 * s, true)
 	for y in [y0 + 6 * s, y1 - 6 * s]:
@@ -140,7 +156,7 @@ func _loose() -> void:
 	var fs := Kit.fs(16)
 	var t := tr("Close")
 	var x := 33 * s
-	draw_string(Look.BODY_BOLD, Vector2(x, h / 2 + fs * .34), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#fff3d6"))
+	draw_string(Look.BODY_BOLD, Vector2(x, h / 2 + fs * .34), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f6dc98"))
 	x += Look.BODY_BOLD.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 7 * s
 	var key := Controls.prompt("book")
 	var kr := Rect2(Vector2(x, h / 2 - 8 * s), Vector2(Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(10)).x + 10 * s, 16 * s))
@@ -198,7 +214,7 @@ func _caught() -> void:
 	var under := PackedVector2Array()
 	for p in face: under.append(p + Vector2(0, 2 * s))
 	draw_colored_polygon(under, leather.lerp(Color.BLACK, .78))
-	draw_colored_polygon(face, leather.lerp(Color.BLACK, .2 if _hover else .32))
+	_tex_poly(self, face, _hide_tex())
 	for i in 12: draw_rect(Rect2(x1 - (i + 1) * 2 * s - 1 * s, y0 + 1 * s, 2 * s, y1 - y0 - 2 * s), Color(0, 0, 0, .5 * pow(1 - i / 12.0, 1.6)))
 	_loop(self, face, leather.lerp(Color.BLACK, .8), 1.4 * s)
 	draw_line(Vector2(x0, y0 + 1.6 * s), Vector2(x1 - 14 * s, y0 + 1.6 * s), Color(1, .9, .8, .35), 1.4 * s, true)
@@ -208,19 +224,3 @@ func _caught() -> void:
 			draw_line(Vector2(x, y), Vector2(x + 5 * s, y), Color("#ecd9a6", .85), 1.5 * s, true)
 			x += 9 * s
 	_end(Vector2(x0, h / 2), -1)
-
-
-## The plate of the pin, folded over the edge of the front cover: all that is seen of it with the book open.
-static func plate(ci: CanvasItem, at: Vector2, tex: Texture2D) -> void:
-	var s := Kit.px(1)
-	var q := PackedVector2Array([at + Vector2(-3, -20) * s, at + Vector2(10, -20) * s])
-	_curve(q, q[-1], at + Vector2(12, -9) * s, at + Vector2(19, -8) * s)
-	_curve(q, q[-1], at + Vector2(22, 0) * s, at + Vector2(19, 8) * s)
-	_curve(q, q[-1], at + Vector2(12, 9) * s, at + Vector2(10, 20) * s)
-	q.append(at + Vector2(-3, 20) * s)
-	var sh := PackedVector2Array()
-	for p in q: sh.append(p + Vector2(1, 2.5) * s)
-	ci.draw_colored_polygon(sh, Color(0, 0, 0, .4))
-	_tex_poly(ci, q, tex)
-	_loop(ci, q, EDGE, 1.6 * s)
-	for y in [-12, 12]: _stud(ci, at + Vector2(4.5, y) * s, 2.8 * s)
