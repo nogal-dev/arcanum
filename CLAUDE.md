@@ -35,7 +35,7 @@ A single-player ARPG about a **wandering mage who sets out to master every eleme
 Core principles (from the owner):
 
 - **No equipment for damage, no main story.** Power comes only from magic. Tools are coming (owner, 23 December): fixed, useful, made by hand, never random and never more damage. The world has quests, creatures, dungeons and people, and a late game where you have everything and can combine it freely.
-- **Incremental in spirit, not in genre.** By the end you have it all; it should be long but not 200 hours. Nothing plays itself (no idle); there is an away bonus that still needs you to play.
+- **Incremental in spirit, not in genre.** By the end you have it all; it should be long but not 200 hours. No idle progress (this rule is from when the game was going to be a Survivors; it says nothing against allies, such as a summoned creature that fights beside you: owner, 23 December); there is an away bonus that still needs you to play.
 - **Mastery is the core progression.** Every element and every form has its own mastery, earned by using it, by hitting with it, and by facing it (being hit by enemy magic teaches too; strong enemies teach more because they use more kinds of magic). Basic spells are never abandoned for advanced ones.
 - **Experience and levels are separate from mastery.** Levels come from creatures and quests and feed a character tree (health, mana, movement, defence) with free respec at any time. Trees should have few, meaningful nodes: big steps like +20 health, never pages of +1.
 - **Every base element must be attractive on its own** as a first choice, not dependent on combos.
