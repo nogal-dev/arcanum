@@ -106,3 +106,5 @@ El juego solo guarda un total de derrotados, sin decir de qué, y ese reparto no
 **Forajidos con nombre** (idea del dueño, 23 de diciembre). Rendirse y decidir (soltar, entregar, rematar) ya existe: quien se rinde y sueltas promete que lo deja. Con el tiempo debería acabar siendo cosa de ciertos jefes con nombre, los que el juego te pida capturar o matar, y no de cada bandido. Es un cambio en los campamentos y los encargos, aparte del bestiario. Por decidir: si los comunes dejan de rendirse del todo, y qué pasa entonces con su karma.
 
 La academia de la capital, si se hace, podría pedirte copias de tus páginas.
+
+**Los sorbos y el Gran Trago** (la capital, v0.96) no tienen página todavía. Su magia cambia según la luz que beben y solo salen una noche, así que podría quedarse a medias para siempre. Propuesta, sin decidir: que se complete al terminar la misión, sin comprender cada ataque.
