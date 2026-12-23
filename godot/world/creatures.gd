@@ -192,6 +192,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
 		# people think for themselves first (yielding, hiding, friendly outlaws)
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
+		# a light draws the sips away from you (v0.96)
+		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
 		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:

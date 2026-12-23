@@ -182,7 +182,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	# regeneration
 	mana = minf(max_mana, mana + mana_back() * dt)
 	Run.converge = maxf(0, Run.converge - dt)
-	hp = minf(max, hp + (max * .2 if zone.def.get("safe", false) else .6 + Rules.char_stat("hpRegen")) * dt)
+	hp = minf(max, hp + (max * .2 if Run.safe() else .6 + Rules.char_stat("hpRegen")) * dt)
 	Combat.tick_status(self, dt, false)
 
 	# footsteps, one every stride you walk (a jump between zones is not a stride)

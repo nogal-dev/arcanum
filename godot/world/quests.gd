@@ -10,7 +10,7 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 static func kill(e: Enemy) -> void:
 	for q in WorldData.QUESTS:
 		var st = Save.d.quests.get(q.id)
-		if st == null or st.state != "active": continue
+		if st == null or st.state != "active" or q.goal.kind not in ["kills", "boss"]: continue
 		var has := func(v, x: String) -> bool: return v.has(x) if v is Array else v == x
 		if q.goal.kind == "kills" and has.call(q.goal.zone, Save.d.zone): st.n += 1
 		# A boss goal can name several bosses: any one of them, or n different ones.
@@ -42,6 +42,11 @@ static func giver_name(id: String) -> String:
 ## Finished quests whose reward is waiting, for one giver or for all.
 static func ready(giver := "") -> Array:
 	return WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id) and Save.d.quests[q.id].state == "ready" and (giver == "" or q.giver == giver))
+
+
+## What a quest asks of you now: a quest with steps says the one you are on (v0.96).
+static func asks(q: Dictionary) -> String:
+	return Lamps.now() if q.goal.kind == "lamps" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"] else q.desc
 
 
 static func progress(id: String) -> String:
@@ -79,7 +84,10 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 		Run.dialog_next = {}
 		return next
 	if npc_id == "foe": return Bandits.talk(close)
+	if npc_id == "lamps:grate": return Lamps.under(close)
 	var n := _npc(npc_id)
+	var lamp := Lamps.talk(npc_id, n, close, reopen)
+	if not lamp.is_empty(): return lamp
 	if Guild.of(npc_id) != "": return Guild.talk(npc_id, n, close, reopen)
 	var d := Save.d
 	if npc_id == "tobin":

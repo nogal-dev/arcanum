@@ -1026,6 +1026,7 @@ static func _quests() -> Array:
 		dn.add_child(Kit.label(T("Quest completed! Go to {giver} to get your reward.").format({"giver": giver}), 16, Color("#8a5a10"), Look.BODY_BOLD, true))
 		right.add_child(dn)
 	right.add_child(para(T(q.desc)))
+	if Quests.asks(q) != q.desc: right.add_child(para(T(Quests.asks(q))))
 	if st.state == "active":
 		var goal: float = q.goal.get("n", 1)
 		right.add_child(pbar(minf(1, st.get("n", 0) / maxf(1, goal))))

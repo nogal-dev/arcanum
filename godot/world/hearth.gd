@@ -50,7 +50,8 @@ static func lay(zone: Zone) -> void:
 		zone.add_child(dark)
 
 
-static func is_dark() -> bool: return Run.zone != null and Run.zone.def.get("dark", false)
+## (the capital, too, the night its lamps go out)
+static func is_dark() -> bool: return Run.zone != null and (Run.zone.def.get("dark", false) or Lamps.night())
 
 
 ## The torches and mushrooms this zone keeps.

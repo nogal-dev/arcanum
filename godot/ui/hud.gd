@@ -240,7 +240,7 @@ func _draw() -> void:
 		var q := Quests.def(id)
 		# A finished quest's card changes once its notification has flown into it.
 		var rd: bool = st.state == "ready" and not flying.has(id)
-		var text := tr("Quest completed! Go to {giver} to get your reward.").format({"giver": tr(Quests.giver_name(q.giver))}) if rd else tr(q.desc).get_slice(".", 0) + "."
+		var text := tr("Quest completed! Go to {giver} to get your reward.").format({"giver": tr(Quests.giver_name(q.giver))}) if rd else tr(Quests.asks(q)).get_slice(".", 0) + "."
 		var lines := _wrap(text, 236, 13).slice(0, 2)
 		var h := 40.0 + lines.size() * 16
 		Look.frame(self, Rect2(-272, ry, 260, h), Color("#ffd76a") if rd else Look.BRASS)
@@ -534,6 +534,11 @@ func _option_look(ci: Control, look: String, c: Vector2, el: String) -> void:
 		"break":
 			for sd in [-1, 1]: ci.draw_line(c + Vector2(17 * sd, 0), c + Vector2(6 * sd, 0), Color("#a8a4ae"), 11)
 			for q in 2: ci.draw_line(c + Vector2(-2 + 4 * q, -7), c + Vector2(1 + q, 7), fire, 2, true)
+		"lamp":
+			ci.draw_line(c + Vector2(0, 18), c + Vector2(0, -3), Color("#8a7a68"), 4, true)
+			ci.draw_line(c + Vector2(-7, 18), c + Vector2(7, 18), Color("#8a7a68"), 4, true)
+			ci.draw_circle(c + Vector2(0, -8), 10, Color("#ffc47a", .3))
+			ci.draw_circle(c + Vector2(0, -8), 5.5, Color("#ffe0a8"))
 		"mirror":
 			ci.draw_rect(Rect2(c - Vector2(11, 16), Vector2(22, 32)), Color("#c9a45a"), false, 4)
 			for q in 2: ci.draw_line(c + Vector2(-6 + 5 * q, 7), c + Vector2(1 + 5 * q, -8), Color("#dff4ff"), 2, true)

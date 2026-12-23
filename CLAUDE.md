@@ -54,7 +54,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.95)
+## The game today (Godot, v0.96)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -79,15 +79,16 @@ Core principles (from the owner):
 
 **World**
 - Hollowmere; the four roads (Cinder Road, Saltmarsh, Stormcrag, Greystone Quarry); Rimewater (frost, second ring); the Sunward Rise (north of Stormcrag) with the Sunward Tower, four floors; Gallows Crag (hidden, south of Saltmarsh) with the catacombs, three floors.
-- **The capital's west quarter** (v0.95, zone `capgate`, `docs/capital.md`), east of the Sunward Rise: a hill in terraces drawn by `tools/carto/capital.py` (the plan is in that file). Gate, market along the terrace, inn, baths, exchange, shops, a house you pass through up the hill, a hidden court with a grating; 72 houses, 17 open; 19 people to talk to and others who walk about (`world/townsfolk.gd`). Safe. **Not built:** missions (the lamps that go out), money, carts, the sewer, the other quarters (their bridges and streets are staked off), guards who act there.
+- **The capital's west quarter** (v0.95, zone `capgate`, `docs/capital.md`), east of the Sunward Rise: a hill in terraces drawn by `tools/carto/capital.py` (the plan is in that file). Gate, market along the terrace, inn, baths, exchange, shops, a house you pass through up the hill, a hidden court with a grating; 72 houses, 17 open; 19 people to talk to and others who walk about (`world/townsfolk.gd`). Safe. **Not built:** other missions, money, carts, the sewer, the other quarters (their streets are staked off), guards who act there.
+- **The lamps that go out** (v0.96, `world/lamps.gd`, `docs/capital-farolas.md`), the capital's first quest, with steps: one night of its own, dead lamps lit with any element (conjured or thrown) whose light runs off along the ground, Nit and the guard (three answers), a fight in the hidden court (sips that go to any light, the Great Gulp), lamps that keep your colours, a free bed at the inn, absorbing a lamp. The sips are drawn by code, as stand-ins.
 - Dungeons: the **Sky Spire** (v0.71+) and the **Ember Forge** (v0.77 to v0.84) are our own, with puzzles, waystones and secrets; **Stoneheart Deep** is our own as well (v0.87 to v0.92, `docs/stoneheart-deep.md`), its walls and floors in the Cartographer's art since v0.92, its mechanisms and creatures still stand-ins: one big floor about weight, with the hall (heart, slab, chains, waystone, shortcuts), the balance (cart, ore, platforms), the props (ceiling, plate), the track (a cart you ride over a chasm, switches you shoot), the golems (a rolling boulder, a plate only a golem brings down) and the sand secret (a hanging tank, the Inversion chest). All four galleries open the slab, and under it is the Stoneheart (`world/deep_heart.gd`): armour that only a stun, the roof its stomps crack or the slab itself opens, and stones it calls near the end. The Cartographer is making the art of its mechanisms, golem and Stoneheart. The **Drowned Archive** is our own and complete (v0.91 to v0.94, `docs/drowned-archive.md`, `world/archive.gd`), in stand-in art: rooms whose water follows the tide unless their sluice is shut, water and frost conjured on them, floating rafts, currents, a bell that calls the tide; the scriptorium and the stacks; the canal (`archive_locks.gd`: gates that open only between level waters, the monks' boat on a tow rope whose load lifts the great gate), the floating shelves (`archive_shelves.gd`: pushed by hand or waves at high water, they settle as a way across, with a reset stone in the floor) and the baths (`archive_baths.gd`: the misted mirror, the three books, the Resonance chest). Its master, the **Abyssal Archivist** (`world/archive_master.gd`), hides under the water at high tide and is on the floor with you at low; with both sluices shut at low water he is stranded and takes much more; at the end he breaks them, and the bookcases float round as rafts. **Not built:** the Cartographer's art. Seals raise the world level.
 - Six troubles: Pell's farmhouse on fire, Corbin's cart in the mud, Wenna's dry field, Ilse's frozen well, Dunstan's rockslide, Odo's caravan in the fog. Calls for help with an arrow, deeds with pictures, aftermaths, people who remember.
-- Darkness only in dungeons; no day and night. No map or minimap.
+- Darkness only in dungeons and in the lamps quest's one night; no day and night. No map or minimap.
 
 **People**
 - Karma and reputation (fame and opinion per place, spreading along the roads); villagers who hide or flee; guards who warn and walk you out; a double-sided dialogue with portraits.
 - Guilds: the Sunward Order and the Circle of Ash, with ranks, cloaks and three contracts each. Outlaw camps whose fighters may yield (spare, tie up, finish).
-- Quests: Tobin's four, Maren's lessons. Races (5), man or woman, 25-node character tree.
+- Quests: Tobin's four, Maren's lessons, the lamps of the capital. Races (5), man or woman, 25-node character tree.
 
 **Creatures** notice you within a distance and call their pack. They have no line of sight: they don't lose you behind things, nor hide-and-seek, nor stealth.
 
@@ -247,4 +248,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the ball and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every ball bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.95: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.96: one row per version in `docs/design.md`, newest on top.

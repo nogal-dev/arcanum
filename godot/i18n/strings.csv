@@ -2617,8 +2617,8 @@ Back to the canal,Back to the canal,Volver al canal
 Welcome to the capital. Keep your magic off the roofs and we'll get along.,Welcome to the capital. Keep your magic off the roofs and we'll get along.,Bienvenido a la capital. Mantén tu magia lejos de los tejados y nos llevaremos bien.
 Up the wide stairs is the market. Everything in this city starts or ends there.,Up the wide stairs is the market. Everything in this city starts or ends there.,Subiendo la escalera ancha está el mercado. En esta ciudad todo empieza o acaba allí.
 The other quarters are shut until we know why the lamps go out. Captain's orders.,The other quarters are shut until we know why the lamps go out. Captain's orders.,Los demás barrios están cerrados hasta que sepamos por qué se apagan los faroles. Órdenes del capitán.
-The bridge is closed. Nobody crosses to the old quarter after what happened to the lamps.,The bridge is closed. Nobody crosses to the old quarter after what happened to the lamps.,El puente está cerrado. Nadie cruza al barrio viejo después de lo de los faroles.
-The far bridge fell last winter. Nobody has come to mend it.,The far bridge fell last winter. Nobody has come to mend it.,El puente de más arriba se cayó el invierno pasado. Nadie ha venido a arreglarlo.
+The avenue is closed. Nobody crosses to the peoples' quarter until the lamps burn again.,The avenue is closed. Nobody crosses to the peoples' quarter until the lamps burn again.,La avenida está cerrada. Nadie cruza al barrio de los pueblos hasta que vuelvan a arder los faroles.
+"Dwarves, elves, lake folk: every city in the world has a street over there. They say the dark comes from our side.","Dwarves, elves, lake folk: every city in the world has a street over there. They say the dark comes from our side.","Enanos, elfos, gente del lago: todas las ciudades del mundo tienen allí una calle. Dicen que la oscuridad viene de nuestro lado."
 "The workshops are past the avenue. Closed, for now. Yes, even for you.","The workshops are past the avenue. Closed, for now. Yes, even for you.","Los talleres están al otro lado de la avenida. Cerrados, por ahora. Sí, también para ti."
 "You can hear the hammers from here, if the market keeps quiet. It never does.","You can hear the hammers from here, if the market keeps quiet. It never does.","Desde aquí se oyen los martillos, si el mercado se calla. Nunca se calla."
 Welcome to the Lit Lamp. Sit anywhere the fire reaches.,Welcome to the Lit Lamp. Sit anywhere the fire reaches.,Te doy la bienvenida al Farol Encendido. Siéntate donde llegue el fuego.
@@ -2630,13 +2630,13 @@ Whatever puts them out comes closer to the market every week.,Whatever puts them
 The first loaves come out before the bells. After that there is a queue to the fountain.,The first loaves come out before the bells. After that there is a queue to the fountain.,Las primeras hogazas salen antes que las campanas. Después hay cola hasta la fuente.
 A mage once offered to bake them with a fireball. Once.,A mage once offered to bake them with a fireball. Once.,Un mago se ofreció una vez a hornearlas con una bola de fuego. Una vez.
 "Marsh mint, crag thistle, ash root. If it grows by a road, somebody sells it to me.","Marsh mint, crag thistle, ash root. If it grows by a road, somebody sells it to me.","Menta de la marisma, cardo del risco, raíz de ceniza. Si crece junto a un camino, alguien me lo vende."
-The river water has a taste lately. I boil it twice.,The river water has a taste lately. I boil it twice.,El agua del río sabe a algo últimamente. La hiervo dos veces.
+The fountain water has a taste lately. I boil it twice.,The fountain water has a taste lately. I boil it twice.,El agua de la fuente sabe a algo últimamente. La hiervo dos veces.
 "Hinges, nails, lamp hooks. A city eats iron.","Hinges, nails, lamp hooks. A city eats iron.","Bisagras, clavos, ganchos de farol. Una ciudad come hierro."
 "The big forges are in the workshops, past the avenue. I just keep the market standing.","The big forges are in the workshops, past the avenue. I just keep the market standing.","Las forjas grandes están en los talleres, pasada la avenida. Yo solo mantengo el mercado en pie."
 "Maps are on the left, lies on the right. Sometimes they swap places.","Maps are on the left, lies on the right. Sometimes they swap places.","Los mapas a la izquierda, las mentiras a la derecha. A veces se cambian de sitio."
 "They say the city was drawn before it was built, circle by circle. Look at the streets and tell me it isn't true.","They say the city was drawn before it was built, circle by circle. Look at the streets and tell me it isn't true.","Dicen que la ciudad se dibujó antes de construirse, círculo a círculo. Mira las calles y dime que no es verdad."
 A good robe has deep pockets and no loose sleeves near the fire. You'd be surprised.,A good robe has deep pockets and no loose sleeves near the fire. You'd be surprised.,Una buena túnica tiene bolsillos hondos y ninguna manga suelta cerca del fuego. Te sorprendería.
-"Blue dye comes from the coast. When the canal is closed, everybody wears brown.","Blue dye comes from the coast. When the canal is closed, everybody wears brown.","El tinte azul viene de la costa. Cuando el canal se cierra, todo el mundo viste de marrón."
+"Blue dye comes from the coast. When the boats are late, everybody wears brown.","Blue dye comes from the coast. When the boats are late, everybody wears brown.","El tinte azul viene de la costa. Cuando los barcos se retrasan, todo el mundo viste de marrón."
 "Salt, rope, candles. Lots of candles, this month.","Salt, rope, candles. Lots of candles, this month.","Sal, cuerda, velas. Muchas velas, este mes."
 "If it isn't here, it's out in the square under a striped awning.","If it isn't here, it's out in the square under a striped awning.","Si no está aquí, está fuera en la plaza, bajo un toldo de rayas."
 Everything sold in the market is weighed here first. Everything. Even promises.,Everything sold in the market is weighed here first. Everything. Even promises.,Todo lo que se vende en el mercado se pesa aquí primero. Todo. Hasta las promesas.
@@ -2658,7 +2658,6 @@ Wick gives me a copper if I hold the ladder.,Wick gives me a copper if I hold th
 The Capital: the west quarter,The Capital: the west quarter,La Capital: el barrio oeste
 The Capital,The Capital,La Capital
 Sergeant Aldith,Sergeant Aldith,Sargento Aldith
-Bridge guard,Bridge guard,Guardia del puente
 Avenue guard,Avenue guard,Guardia de la avenida
 Old Wick,Old Wick,El viejo Wick
 Brother Aum,Brother Aum,Hermano Aum
@@ -2693,3 +2692,104 @@ Dorrit,Dorrit,Dorrit
 Hask,Hask,Hask
 Pip,Pip,Pip
 Nit,Nit,Nit
+The lamps that go out,The lamps that go out,Las farolas que se apagan
+"In the capital's west quarter the lamps to the north die every night, and the dark comes closer to the market. Find out what drinks their light.","In the capital's west quarter the lamps to the north die every night, and the dark comes closer to the market. Find out what drinks their light.","En el barrio oeste de la capital, las farolas del norte se apagan cada noche y la oscuridad se acerca al mercado. Averigua qué se bebe su luz."
+A hooded figure,A hooded figure,Una figura encapuchada
+Of the Circle,Of the Circle,Del Círculo
+Lamp,Lamp,Farola
+Sip,Sip,Sorbo
+The Great Gulp,The Great Gulp,El Gran Trago
+Press {key} to look under the grate,Press {key} to look under the grate,Pulsa {key} para mirar bajo la reja
+Light the dead lamp beside Old Wick. Conjure at it: any element will do.,Light the dead lamp beside Old Wick. Conjure at it: any element will do.,Enciende la farola apagada junto al viejo Wick. Conjura sobre ella: vale cualquier elemento.
+"Light more dead lamps, and see which way their light goes. There is one down on the wall street, and one on the high terrace.","Light more dead lamps, and see which way their light goes. There is one down on the wall street, and one on the high terrace.","Enciende más farolas apagadas y mira hacia dónde se va su luz. Hay una abajo, en la calle de la muralla, y otra en la terraza alta."
+All the trails run straight. Find the place where they cross.,All the trails run straight. Find the place where they cross.,Todos los rastros van rectos. Busca el sitio donde se cruzan.
+"Nit's way into the court: the house by the bell tower, and out of its back door.","Nit's way into the court: the house by the bell tower, and out of its back door.","El camino de Nit al patio: la casa junto a la torre de la campana y su puerta trasera."
+"Light a lamp in the court, and strike them while they drink its light.","Light a lamp in the court, and strike them while they drink its light.","Enciende una farola del patio y ataca mientras se beben su luz."
+Look under the broken grate.,Look under the broken grate.,Mira bajo la reja rota.
+Old Wick will wait for you at his lamp. Tell him when you want to try again.,Old Wick will wait for you at his lamp. Tell him when you want to try again.,El viejo Wick te espera junto a su farola. Dile cuándo quieres volver a intentarlo.
+The light slips down into the ground. In the dark you might see where it goes.,The light slips down into the ground. In the dark you might see where it goes.,La luz se escurre hacia el suelo. A oscuras quizá verías adónde va.
+Something drank it. Did you see where it went?,Something drank it. Did you see where it went?,Algo se la ha bebido. ¿Has visto por dónde se ha ido?
+The grate hums. Something below has smelled your magic.,The grate hums. Something below has smelled your magic.,La reja zumba. Algo ahí abajo ha olido tu magia.
+They come up for the light.,They come up for the light.,Suben a por la luz.
+They leave you for the light. Strike while they drink!,They leave you for the light. Strike while they drink!,Te dejan para ir a por la luz. ¡Ataca mientras beben!
+The bars bend. Something big is coming up.,The bars bend. Something big is coming up.,Los barrotes se doblan. Sube algo grande.
+They sink back under the grate.,They sink back under the grate.,Vuelven a hundirse bajo la reja.
+The humming stops.,The humming stops.,El zumbido se apaga.
+You wake up at the inn. Somebody carried you there.,You wake up at the inn. Somebody carried you there.,Te despiertas en la posada. Alguien te ha traído hasta aquí.
+You drink the lamp's light. It will never burn again.,You drink the lamp's light. It will never burn again.,Te bebes la luz de la farola. No volverá a arder nunca.
+"See that? Out again. No wind, no rain, and out. Stay with me till dark, mage, and watch it happen. Your kind of fire may know something mine doesn't.","See that? Out again. No wind, no rain, and out. Stay with me till dark, mage, and watch it happen. Your kind of fire may know something mine doesn't.","¿Has visto? Apagada otra vez. Ni viento ni lluvia, y apagada. Quédate conmigo hasta que oscurezca y lo verás. Puede que tu magia sepa algo que mi mecha no sabe."
+Shall we try again? It'll be dark soon enough.,Shall we try again? It'll be dark soon enough.,¿Lo intentamos otra vez? Enseguida se hace de noche.
+I'll stay till dark,I'll stay till dark,Me quedo hasta la noche
+"Go on. Any magic you like, they're made to take it.","Go on. Any magic you like, they're made to take it.",Adelante. La magia que quieras: están hechas para eso.
+"This one, right here beside me. Conjure at it, whatever you know best. The lamps take any magic: it's how they were made.","This one, right here beside me. Conjure at it, whatever you know best. The lamps take any magic: it's how they were made.","Esta de aquí, a mi lado. Conjura sobre ella lo que mejor se te dé. Las farolas aceptan cualquier magia: se hicieron así."
+"It went off under the street, straight as a rope. There's a dead lamp on the wall street, down the stairs, and another up on the high terrace. Light them, and watch which way it pulls.","It went off under the street, straight as a rope. There's a dead lamp on the wall street, down the stairs, and another up on the high terrace. Light them, and watch which way it pulls.","Se ha ido por debajo de la calle, recta como una cuerda. Hay una farola muerta en la calle de la muralla, bajando las escaleras, y otra arriba, en la terraza alta. Enciéndelas y fíjate hacia dónde tira."
+"It all pulls to the same place, then. I never thought to look down. Forty years looking up.","It all pulls to the same place, then. I never thought to look down. Forty years looking up.",Así que todo tira hacia el mismo sitio. Nunca se me ocurrió mirar abajo. Cuarenta años mirando arriba.
+Leave it for another night,Leave it for another night,Dejarlo para otra noche
+"They're burning! The whole north side, all by themselves! What was down there?","They're burning! The whole north side, all by themselves! What was down there?","¡Arden! ¡Todo el lado norte, ellas solas! ¿Qué había ahí abajo?"
+Show him the pipe collar,Show him the pipe collar,Enseñarle la abrazadera de la tubería
+"That was no beast. That's a pipe cutter's work, and that's a workshop's stamp. Somebody tapped the spring to save a few coins, and what leaked out grew hungry. Show it to the sergeant. And thank you, mage.","That was no beast. That's a pipe cutter's work, and that's a workshop's stamp. Somebody tapped the spring to save a few coins, and what leaked out grew hungry. Show it to the sergeant. And thank you, mage.","Esto no lo ha hecho una bestia. Esto es un cortatubos, y eso es la marca de un taller. Alguien pinchó el manantial para ahorrarse unas monedas, y lo que se escapó cogió hambre. Enséñaselo a la sargento. Y gracias, de corazón."
+My lamp burns like it did when I was young. Red as a forge.,My lamp burns like it did when I was young. Red as a forge.,Mi farola arde como cuando yo era joven. Roja como una fragua.
+My lamp burns blue now. People stop under it to cool their eyes.,My lamp burns blue now. People stop under it to cool their eyes.,Mi farola ahora arde azul. La gente se para debajo a descansar la vista.
+My lamp burns the colour of bread. It hasn't so much as flickered.,My lamp burns the colour of bread. It hasn't so much as flickered.,Mi farola arde del color del pan. No ha parpadeado ni una vez.
+My lamp never holds still now. The children say it's dancing.,My lamp never holds still now. The children say it's dancing.,Mi farola ya no se está quieta. Los niños dicen que baila.
+My lamp burns white and hard. You could shave by it.,My lamp burns white and hard. You could shave by it.,Mi farola arde blanca y dura. Te podrías afeitar con ella.
+"My lamp burns green, and there's moss on the post. I've decided to like it.","My lamp burns green, and there's moss on the post. I've decided to like it.","Mi farola arde verde, y al poste le ha salido musgo. He decidido que me gusta."
+"My lamp burns cold now. There's ice on the ladder, but what a light!","My lamp burns cold now. There's ice on the ladder, but what a light!","Mi farola ahora arde fría. Hay hielo en la escalera, ¡pero qué luz!"
+My lamp crackles. I light my pipe from three steps away.,My lamp crackles. I light my pipe from three steps away.,Mi farola chisporrotea. Enciendo la pipa a tres pasos de ella.
+"My lamp burns with a halo round it, like a saint.","My lamp burns with a halo round it, like a saint.","Mi farola arde con un halo alrededor, como los santos."
+My lamp burns gold. A merchant offered me money for it.,My lamp burns gold. A merchant offered me money for it.,Mi farola arde dorada. Un mercader me ofreció dinero por ella.
+"There's a lamp that won't take any light now, not even mine. Something drank it to the bottom. You wouldn't know about that, would you?","There's a lamp that won't take any light now, not even mine. Something drank it to the bottom. You wouldn't know about that, would you?","Hay una farola que ya no coge ninguna luz, ni la mía. Algo se la ha bebido hasta el fondo. Tú no sabrás nada de eso, ¿verdad?"
+I hold the ladder. Wick says it's the most important job.,I hold the ladder. Wick says it's the most important job.,Yo sujeto la escalera. Wick dice que es el trabajo más importante.
+I don't like the dark. That's why I stay near the lamps. And then they go out.,I don't like the dark. That's why I stay near the lamps. And then they go out.,No me gusta la oscuridad. Por eso me quedo cerca de las farolas. Y luego se apagan.
+You there! Mage!,You there! Mage!,"¡Eh, tú! ¡[El|La] de la magia!"
+This boy has stood by every lamp that has died tonight. Every single one. Give me one good reason not to lock him up.,This boy has stood by every lamp that has died tonight. Every single one. Give me one good reason not to lock him up.,Este chico estaba junto a todas las farolas que se han apagado esta noche. A todas. Dame una buena razón para no encerrarlo.
+He holds the ladder. Look at where the light goes.,He holds the ladder. Look at where the light goes.,Sujeta la escalera. Mira adónde va la luz.
+Say nothing,Say nothing,No decir nada
+It was him,It was him,Ha sido él
+"Under the street? Hm. Fine. But if another one goes out with him beside it, I'm coming back.","Under the street? Hm. Fine. But if another one goes out with him beside it, I'm coming back.","¿Por debajo de la calle? Hm. Está bien. Pero si se apaga otra con él al lado, vuelvo."
+"Nothing to say? Then he sleeps in the barracks tonight. Come along, boy.","Nothing to say? Then he sleeps in the barracks tonight. Come along, boy.","¿Nada que decir? Pues esta noche duerme en el cuartel. Andando, chico."
+"I knew it. The quarter will sleep better tonight. Come along, boy.","I knew it. The quarter will sleep better tonight. Come along, boy.","Lo sabía. El barrio dormirá mejor esta noche. Andando, chico."
+"You stuck up for me! Nobody does that. Listen: there's a yard behind the bell tower with a grate that hums. You get in through the house beside the tower, out of the back door. Don't tell Wick I go there.","You stuck up for me! Nobody does that. Listen: there's a yard behind the bell tower with a grate that hums. You get in through the house beside the tower, out of the back door. Don't tell Wick I go there.","¡Me has defendido! Eso no lo hace nadie. Escucha: detrás de la torre de la campana hay un patio con una reja que zumba. Se entra por la casa de al lado de la torre, saliendo por la puerta de atrás. No le digas a Wick que voy por allí."
+"What is it, Nit?","What is it, Nit?","¿Qué pasa, Nit?"
+"It wasn't me. I only hold the ladder. There's no lamp in here, did you see?","It wasn't me. I only hold the ladder. There's no lamp in here, did you see?","Yo no he sido. Yo solo sujeto la escalera. Aquí dentro no hay farola, ¿lo has visto?"
+Why did you say it was me?,Why did you say it was me?,¿Por qué has dicho que he sido yo?
+I walked home last night. In the middle of the street!,I walked home last night. In the middle of the street!,Anoche volví a casa andando. ¡Por el medio de la calle!
+Wick lets me go up the ladder now. Three steps.,Wick lets me go up the ladder now. Three steps.,Wick ya me deja subir a la escalera. Tres peldaños.
+They let me out. The bed was all right. The dark wasn't.,They let me out. The bed was all right. The dark wasn't.,Me soltaron. La cama estaba bien. La oscuridad no.
+You said it was me.,You said it was me.,Dijiste que había sido yo.
+Go away.,Go away.,Vete.
+The boy stays in the barracks until somebody tells me why every lamp he stands by goes out.,The boy stays in the barracks until somebody tells me why every lamp he stands by goes out.,El chico se queda en el cuartel hasta que alguien me explique por qué se apagan todas las farolas a las que se arrima.
+The Order vouches for him,The Order vouches for him,La Orden responde por él
+Tell her about the trails,Tell her about the trails,Contarle lo de los rastros
+"All right. He goes home. And you, find me what is really doing this.","All right. He goes home. And you, find me what is really doing this.",De acuerdo. Se va a casa. Y tú encuéntrame lo que hace esto de verdad.
+"A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} When the captain opens the workshops' avenue, you go through first.","A workshop's stamp. We blamed the dark mages, and the folk across the avenue, and a child. And it was one of us, saving on water. {nit} When the captain opens the workshops' avenue, you go through first.","La marca de un taller. Hemos culpado a los magos oscuros, a la gente del otro lado de la avenida y a un niño. Y era uno de los nuestros, por ahorrarse el agua. {nit} Cuando el capitán abra la avenida de los talleres, serás quien pase primero."
+At least you spoke up for him.,At least you spoke up for him.,Al menos tú diste la cara por él.
+The boy is home already. You could have said something.,The boy is home already. You could have said something.,El chico ya está en casa. Podrías haber dicho algo.
+The boy is home already. He asked me why you said it was him.,The boy is home already. He asked me why you said it was him.,El chico ya está en casa. Me ha preguntado por qué dijiste que había sido él.
+I'll be ready,I'll be ready,Allí estaré
+"The mage who gave us back the night! There's a bed at the back with your name on it, and it will never cost you a coin.","The mage who gave us back the night! There's a bed at the back with your name on it, and it will never cost you a coin.","¡Quien nos ha devuelto la noche! Al fondo hay una cama con tu nombre, y nunca te costará una moneda."
+Sleep until morning,Sleep until morning,Dormir hasta mañana
+"You've only just got up! Eat something, at least.","You've only just got up! Eat something, at least.",¡Pero si te acabas de levantar! Por lo menos come algo.
+You slept well: double mastery and experience for {m} minutes.,You slept well: double mastery and experience for {m} minutes.,Has dormido bien: el doble de maestría y experiencia durante {m} minutos.
+"Easy. We didn't do this. We like the dark, but ours, not this one: our own lamps are going dry down there as well. End it, and look hard at what it came out of. The Circle wants the name before the guard has it.","Easy. We didn't do this. We like the dark, but ours, not this one: our own lamps are going dry down there as well. End it, and look hard at what it came out of. The Circle wants the name before the guard has it.","Tranquilidad. Esto no es cosa nuestra. Nos gusta la oscuridad, pero la nuestra, no esta: ahí abajo también se nos están secando las farolas. Acaba con ello y mira bien de dónde ha salido. El Círculo quiere el nombre antes que la guardia."
+"Cut with a tool, then. Not us, and not the ones across the avenue. The Circle will remember who told it first.","Cut with a tool, then. Not us, and not the ones across the avenue. The Circle will remember who told it first.","Así que cortada con herramienta. Ni nosotros, ni los del otro lado de la avenida. El Círculo recordará quién se lo contó primero."
+Down there?,Down there?,¿Ahí abajo?
+Did I say down there? Forget it. For now.,Did I say down there? Forget it. For now.,¿He dicho ahí abajo? Olvídalo. De momento.
+The broken grate,The broken grate,La reja rota
+"The bars are bent from below. Under them runs a pipe as thick as your arm, still dripping light. It didn't burst: it was cut, clean, with a tool. There is a stamp on its collar, a hammer inside a wheel.","The bars are bent from below. Under them runs a pipe as thick as your arm, still dripping light. It didn't burst: it was cut, clean, with a tool. There is a stamp on its collar, a hammer inside a wheel.","Los barrotes están doblados desde abajo. Por debajo pasa una tubería gruesa como tu brazo, que todavía gotea luz. No ha reventado: la han cortado, limpiamente, con una herramienta. En la abrazadera hay una marca: un martillo dentro de una rueda."
+Take the collar,Take the collar,Coger la abrazadera
+"Stay where there's light, mage. I can't be everywhere.","Stay where there's light, mage. I can't be everywhere.",Quédate donde haya luz. No puedo estar en todas partes.
+Half my guard is walking the north streets with torches. The other half wishes it wasn't on that list.,Half my guard is walking the north streets with torches. The other half wishes it wasn't on that list.,Media guardia recorre las calles del norte con antorchas. La otra media reza para no estar en la lista.
+All quiet on this side. It's the north you want to worry about.,All quiet on this side. It's the north you want to worry about.,"Por este lado, todo tranquilo. Lo preocupante está al norte."
+"I can hear the avenue, but I can't see it. I don't like that.","I can hear the avenue, but I can't see it. I don't like that.","Oigo la avenida, pero no la veo. No me gusta."
+Nobody goes home alone tonight. They'd rather sleep on my tables.,Nobody goes home alone tonight. They'd rather sleep on my tables.,Esta noche nadie vuelve a casa solo. Prefieren dormir en mis mesas.
+"If you're going up there, take a light with you.","If you're going up there, take a light with you.","Si vas a subir, llévate una luz."
+"Listen. No, lower. The grate behind the tower, it hums. It hums louder every time a lamp dies.","Listen. No, lower. The grate behind the tower, it hums. It hums louder every time a lamp dies.","Escucha. No, más abajo. La reja de detrás de la torre zumba. Y zumba más fuerte cada vez que se muere una farola."
+I can see both ends of the avenue. You have no idea how good that is.,I can see both ends of the avenue. You have no idea how good that is.,Veo los dos extremos de la avenida. No sabes lo bien que sienta.
+They stay out late again. I've sold more beer in a night than in the whole month.,They stay out late again. I've sold more beer in a night than in the whole month.,La gente vuelve a quedarse hasta tarde. He vendido más cerveza en una noche que en todo el mes.
+Not a hum. I slept through my own bell this morning.,Not a hum. I slept through my own bell this morning.,Ni un zumbido. Esta mañana me quedé dormido con mi propia campana.
+I start before dawn. You've no idea what a lit street is worth at that hour.,I start before dawn. You've no idea what a lit street is worth at that hour.,Yo empiezo antes del alba. No sabes lo que vale una calle iluminada a esas horas.
+"People have begun to read outdoors, under the coloured lamps. I may put a bench there.","People have begun to read outdoors, under the coloured lamps. I may put a bench there.","La gente ha empezado a leer en la calle, bajo las farolas de colores. Igual pongo un banco."
+So it was somebody with a saw and a bill to pay! And we were all so sure it was mages.,So it was somebody with a saw and a bill to pay! And we were all so sure it was mages.,¡Así que era alguien con una sierra y una factura por pagar! Y todos tan seguros de que eran los magos.
+Someone in the workshops owes the spring a great deal of water. I am doing the sum.,Someone in the workshops owes the spring a great deal of water. I am doing the sum.,Alguien de los talleres le debe mucha agua al manantial. Estoy echando la cuenta.
+Tell Old Wick what was under the grate.,Tell Old Wick what was under the grate.,Cuéntale al viejo Wick lo que había bajo la reja.

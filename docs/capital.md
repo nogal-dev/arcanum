@@ -11,6 +11,27 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
 - **Grande de verdad:** un mapa grande en el que también se juega, con muchas casas, misiones y cosas que hacer. Se hace por secciones.
 - Misiones, secundarias, secretos y una mazmorra de alcantarillado debajo.
 
+## Cambios del dueño (23 de diciembre, sin construir)
+
+![El plano con los cambios](capital/districts.png)
+
+- **Los barrios se cambian de sitio.** Desde la puerta (oeste), en el sentido de las agujas: barrio de los pueblos (noroeste), barrio viejo (noreste), muelles (este), jardines y academia (sureste), talleres (suroeste). Los pueblos y los talleres quedan junto al mercado, del que viven; los dos barrios de gente van juntos; la academia y los talleres se necesitan.
+- **Los canales giran** 30 grados en el sentido de las agujas: uno baja por el centro de los muelles, otro cruza los talleres y otro el barrio de los pueblos. Todos los límites entre barrios pasan a ser avenidas.
+- **Un canal alto** sale del de los talleres, cruza los jardines y la academia por la terraza de en medio y se une al de los muelles.
+- **Los muelles tienen agua:** su terraza más baja es ya puerto, con salida a un río o un lago y tráfico de barcos.
+- **El agua nace en un manantial** en lo alto de la colina, en la Corona, y de él salen los tres canales. Sin acueducto: visto desde arriba parece un río que cruza por encima de las casas. Los acueductos se guardan para la ciudad del agua.
+- **Magos oscuros infiltrados** en el barrio viejo, con una base escondida: una casa, una trampilla y salas debajo. No es una mazmorra.
+
+Propuesto por Claude sobre eso; el dueño dijo «dale caña» después de leerlo:
+
+- Los dos canales laterales no salen de la ciudad: abajo giran y la rodean por dentro hasta el puerto. Así las barcazas llegan a los talleres y a los pueblos.
+- Fuera, un río ancho, no un lago: el lago se guarda para la ciudad del agua, río abajo.
+- El manantial tiene magia: la ciudad se fundó alrededor de él y las farolas se encienden con su agua. Lo que las apaga está justo debajo, en el corazón de la cloaca. La fuente del mercado y los baños se llenan por tuberías bajo tierra.
+- La base es la casa de la funeraria: a nadie le extraña la ceniza, y los ataúdes llegan en barca sin pasar por la puerta. Es la casa del Círculo de Ceniza en la capital: para sus miembros, refugio y encargos; para el Alba, algo que descubrir y denunciar.
+- En la misión de las farolas todos culpan al Círculo, y no es él.
+
+Lo de abajo es el plan anterior; donde choque con esto, vale esto.
+
 ## Propuesto (falta su visto bueno)
 
 - **Tamaño:** unas 260 casillas de lado a lado (un minuto andando en línea recta, bastante más por las calles) y unas 75 casas por barrio, más de 400 en total.
@@ -21,8 +42,8 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
   4. **Muelles** (este): el lago y las barcas.
   5. **Barrio de los pueblos** (sureste): gente venida de las ciudades de los elementos, cada una con su manera de construir. Anuncia esas ciudades antes de que existan.
   6. **Talleres** (suroeste): la magia como oficio.
-  7. **La Corona**: la plaza alta, el concejo y el gran depósito de agua.
-- **El agua es la columna de la ciudad.** Viene de la montaña de la torre por un acueducto, llega a la Corona y baja por tres canales, terraza a terraza. Abajo lleva los restos de magia de toda la ciudad, y eso acaba en la cloaca.
+  7. **La Corona**: la plaza alta, el concejo y el manantial.
+- **El agua es la columna de la ciudad.** Nace en el manantial de la Corona y baja por tres canales, terraza a terraza. Abajo lleva los restos de magia de toda la ciudad, y eso acaba en la cloaca.
 - **Alturas:** cada mapa usa tres terrazas (0 a 2); la Corona va por encima. Se sube por escaleras, se baja también saltando, y los canales se cruzan por puentes o conjurando.
 - **Callejear:** casas de paso (entras por una terraza y sales en la de arriba), pasadizos bajo las casas, patios escondidos. La escalinata nunca está enfrente de la puerta, para que haya que callejear.
 - **El secreto:** las calles y los canales dibujan un círculo de transmutación. A pie no se nota; se descubre en una maqueta, en el observatorio de la torre o en el mapa que se aprende. Debe tener historia propia, no la de Full Metal Alchemist.
@@ -39,16 +60,38 @@ Un mapa de 116 por 134 casillas (12 son el campo de fuera); la parte jugable es 
 
 **Hecho (v0.95):** 72 casas, 17 con interior y puerta (la posada, los establos, el cuartel, la torre de la campana, la lonja, los baños, cinco tiendas, tres viviendas, la casa de paso del mercado al patio escondido y la que sube la terraza por dentro). Muralla con torres, tres terrazas, gente que pasea y 19 vecinos con quienes hablar. Se entra por el camino del este del Alto. Lo dibuja `tools/carto/capital.py`, y el plano entero está en ese archivo: cambiarlo y volver a sacarlo lleva un minuto.
 
-**Falta aquí:** la misión de las farolas (las del norte ya están apagadas y el farolero lo cuenta), los encargos, los carros de pago, el acueducto por encima de las calles, bajar por la reja del patio, y guardias que actúen contra ti como en Hollowmere. Los puentes y la avenida están cerrados con estacas hasta que haya otro barrio al otro lado.
+**Falta aquí:** los encargos, los carros de pago, bajar por la reja del patio, y guardias que actúen contra ti como en Hollowmere. Las dos avenidas están cerradas con estacas hasta que haya otro barrio al otro lado.
+
+**Hecho después (v0.96):** la misión de las farolas (`capital-farolas.md`). Además, el lado norte ya no es un canal sino una avenida con árboles, bancos y farolas entre dos calles, y un seto al fondo. El patio de la reja está vallado de verdad: solo se entra por la casa junto a la torre de la campana.
+
+**Pendiente de arte (Cartógrafo v994):** el tablón, el soporte de armas y el cartel tienen dibujo nuevo, visto desde arriba. Volver a sacar este mapa con el próximo cambio del barrio, y Hollowmere cuando le toque su repaso (volver a dibujarlo cambia también sombras y árboles).
 
 ## Orden
 
-1. Puerta y mercado, con el principio de las farolas.
+1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
 2. Talleres y la primera parte de la cloaca.
-3. Barrio viejo.
-4. Muelles y barrio de los pueblos.
-5. Jardines y academia.
-6. La Corona y el corazón de la cloaca.
+3. Barrio de los pueblos.
+4. Barrio viejo, con la base escondida.
+5. Muelles.
+6. Jardines y academia.
+7. La Corona y el corazón de la cloaca.
+
+## Pendiente: tejados, terrazas y jardines (dueño, 23 de diciembre; después de las farolas)
+
+Idea del dueño:
+
+- **Casas con terraza arriba y casas con jardín**, pedidas al Cartógrafo. En los pueblos, alguna terraza suelta o un mini huerto; en la ciudad, bastantes más.
+- **Andar por los tejados**, más adelante: cofres en terrazas y partes altas, llegar a las almenas desde algún tejado, tirarse desde un barrio alto a los tejados del de abajo.
+- **Robar:** un mago oscuro puede colarse por arriba en algunas casas y llevarse algo.
+
+Propuesto por Claude, sin su visto bueno:
+
+- Un tejado es una altura más: la casa de una terraza queda al nivel de la calle de la terraza siguiente. Desde arriba se pasa a él andando o saltando, con las alturas que ya hay.
+- **Se anda por lo plano** (terrazas, azoteas, almenas). Los tejados inclinados resbalan hacia el alero, como el hielo; se cruzan, pero no se está en ellos.
+- Se sube por escaleras de mano, por dentro de algunas casas, desde la terraza de arriba o con un conjuro (el géiser). Los huecos entre casas se cruzan con un impulso, un tendedero no: se ve cuáles están a tiro.
+- El robo es daño a sabiendas, con karma y reputación solo si alguien te ve. Lo robado no es equipo: dinero, libros, runas.
+- Difícil: en las casas que se abren, el tejado y el interior ocupan el mismo sitio, y hay que saber si estás encima o dentro. Las cerradas (56 de 73 en el primer barrio) no tienen ese problema: se empieza por ellas.
+- El Cartógrafo ya tiene azotea almenada, pérgola con parra, tendedero, valla y banco de jardín. Falta pedir: azotea habitable sin almenas (con pretil, trampilla y escalera de mano), casa con media planta en terraza, tejado con buhardilla o tragaluz por el que colarse, jardín delantero y patio trasero con tapia, y huerto pequeño de casa. Todo pensado para ir pegado a otras casas y con el tejado aparte.
 
 ## Riesgos
 

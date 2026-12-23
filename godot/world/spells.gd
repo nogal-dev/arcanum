@@ -102,7 +102,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	Run.cds[i] = 0.0 if free else cooldown_of(el, form)
 	Sound.play("cast", P.position)
 	# Casting teaches only in a fight, and never in the safe village (troubles teach on their own).
-	if Run.fight > 0 and not Run.zone.def.get("safe", false):
+	if Run.fight > 0 and not Run.safe():
 		Rules.gain(el, 1)
 		Rules.gain(form, 1)
 	if Rules.landmark("converge"):
@@ -691,7 +691,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		if ch.tier >= 2: overcrit_sound(ch.tier)
 	mods.tier = ch.tier
 	Run.fx_ctx = {"tier": ch.tier, "el": el}
-	if Run.fight > 0 and not Run.zone.def.get("safe", false):
+	if Run.fight > 0 and not Run.safe():
 		Rules.gain(el, .8 * dt)
 		Rules.gain(form, .8 * dt)
 	var base: float = MagicData.FORM_BASE[form].dmg
