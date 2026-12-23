@@ -1,6 +1,6 @@
 # La casa del alambre (cuarto encargo de los talleres): la lanza
 
-**Construido en la v0.106.** La primera propuesta estiraba la magia como si fuera el alambre, y al dueño no le cuadraba qué tenía que ver una lanza de magia con un alambre. La segunda la usaba de aguja para pasar el alambre, y tampoco: a una lanza de fuego o de agua no se le engancha nada. Lo que vale, y vale para los demás encargos, es que **la magia es la herramienta del oficio, nunca el material**. Aquí la lanza taladra.
+**Construido en la v0.106 (el cobre que se estira, en la v0.106.3).** La primera propuesta estiraba la magia como si fuera el alambre, y al dueño no le cuadraba qué tenía que ver una lanza de magia con un alambre. La segunda la usaba de aguja para pasar el alambre, y tampoco: a una lanza de fuego o de agua no se le engancha nada. Lo que vale, y vale para los demás encargos, es que **la magia es la herramienta del oficio, nunca el material**. Aquí la lanza taladra.
 
 Los textos y los números están en `godot/data/wire_data.gd`; el juego, en `godot/world/wireworks.gd`; las pruebas, en `godot/tests/wire.gd`; los dibujos, en `tools/carto/wire.py`.
 
@@ -29,7 +29,12 @@ No hay tiempo límite ni nada que romper: se piensa, se coloca y se tira. Yorre 
 2. Dos, que están donde han caído y en el orden equivocado.
 3. Las tres, de punta a punta. La ancha está atornillada al suelo: es la cuerda la que tiene que ir a buscarla, moviendo el anillo.
 
-Al acertar la tercera, Yorre pasa el cobre por los tres agujeros y se ve cómo sale más fino de cada uno, de una rueda a la otra.
+![El cobre, de una rueda a la otra](capital/wire-pull.gif)
+
+**El cobre se estira de una rueda a la otra** (dueño, v0.106.3). Al acertar la tercera, la cámara enseña la nave entera, con las dos ruedas. La punta de la barra pasa por los tres agujeros y se engancha en la rueda pequeña; la gorda se vacía y la pequeña se llena de hilo fino. El rabo pasa el último, y una luz de tu elemento da una vuelta al carrete. Dura unos once segundos, y si te vas a medias cuenta igual.
+
+- **No se lija: se estruja.** En una trefilería el agujero aprieta el cobre y lo estira, casi sin perder metal, así que sale más largo. Por eso corre más deprisa después de cada placa y da tanto hilo.
+- **Lo que cae es la costra** oscura de la barra, en escamas: muchas en la primera placa, menos en la segunda y casi ninguna en la tercera. El cobre sale cada vez más brillante, y las escamas se quedan en el suelo.
 
 Un botón de Yorre devuelve los carros a su sitio, y también vuelven solos si te vas de la casa.
 
@@ -56,7 +61,7 @@ No atraviesan, y cada una se ve: la **tierra** pasa por debajo, el **viento** so
 ## Lo que queda después
 
 - **Un cable de tu cobre cruza el canal**, de la casa a la otra orilla, y por él va y viene una cesta con el almuerzo de los barqueros. Recuerda el elemento que abrió los agujeros: gotas, ascuas, granos, chispas o un brillo.
-- **Tus tres placas**, con el cobre puesto, se quedan en la nave.
+- **Tus tres placas** se quedan en la nave, con sus escamas al lado, y **el carrete lleno** en su rueda.
 - **Un carrete** para tu farol, cuando llegue.
 - Un nivel de maestría de lanza, una vez, y 220 de experiencia.
 - Puedes volver a tirar cuando quieras, sin más maestría.
