@@ -91,6 +91,22 @@ static func _rrect(ci: CanvasItem, r: Rect2, radius: float, c: Color, filled: bo
 	ci.draw_style_box(s, r)
 
 
+## A picture filling a rectangle with rounded corners. under: a plain colour like it, for the soft edge.
+static func rrect_tex(ci: CanvasItem, r: Rect2, radius: float, tex: Texture2D, under: Color) -> void:
+	radius = int(radius)
+	rrect(ci, r, radius, under)
+	var q := r.grow(-.5)
+	var pts := PackedVector2Array()
+	var uvs := PackedVector2Array()
+	var mids := [q.position + Vector2(radius, radius), Vector2(q.end.x - radius, q.position.y + radius), q.end - Vector2(radius, radius), Vector2(q.position.x + radius, q.end.y - radius)]
+	for k in 4:
+		for i in 9:
+			var p: Vector2 = mids[k] + Vector2.from_angle(PI + k * PI / 2 + i * PI / 16) * radius
+			pts.append(p)
+			uvs.append((p - r.position) / r.size)
+	ci.draw_colored_polygon(pts, Color.WHITE, uvs, tex)
+
+
 static func rrect(ci: CanvasItem, r: Rect2, radius: float, c: Color) -> void: _rrect(ci, r, radius, c, true)
 static func rrect_line(ci: CanvasItem, r: Rect2, radius: float, c: Color, width := 1.0) -> void: _rrect(ci, r, radius, c, false, width)
 

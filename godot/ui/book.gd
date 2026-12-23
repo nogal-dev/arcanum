@@ -326,7 +326,6 @@ func _build_open() -> void:
 		p.set_content(built[i])
 		_pages.append(p)
 	var x := Button.new()
-	x.text = "×"
 	x.tooltip_text = tr("Close the book (Esc)")
 	var xs := Kit.box(Color("#efe3c4"), Color("#b59a68"), 16, 1, Vector4(0, 0, 0, 0))
 	x.add_theme_stylebox_override("normal", xs)
@@ -334,9 +333,8 @@ func _build_open() -> void:
 	xh.bg_color = Color("#e3d2a8")
 	x.add_theme_stylebox_override("hover", xh)
 	x.add_theme_stylebox_override("pressed", xh)
-	x.add_theme_color_override("font_color", Kit.PAGE_HEAD)
-	x.add_theme_color_override("font_hover_color", Kit.PAGE_HEAD)
-	x.add_theme_font_size_override("font_size", Kit.fs(20))
+	for k in ["focus", "disabled", "hover_pressed"]: x.add_theme_stylebox_override(k, xs)
+	x.draw.connect(func(): Ink.draw(x, Look.BODY_BOLD, Kit.fs(24), "×", x.size / 2, Kit.PAGE_HEAD))  # (as its text, its line made the button an oval)
 	x.custom_minimum_size = Vector2.ONE * Kit.px(32)
 	x.size = x.custom_minimum_size
 	x.position = Vector2(inner.end.x - Kit.px(12) - x.size.x, inner.position.y + Kit.px(10))
@@ -471,11 +469,14 @@ class Cover:
 			x += Kit.px(3)
 		# shadow and leather
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)).grow_side(SIDE_TOP, -Kit.px(16)), Kit.px(16), Color(0, 0, 0, .05))
-		var sb := StyleBoxTexture.new()
-		draw_texture_rect(_tex, r, false)
+		Look.rrect_tex(self, r, Kit.px(12), _tex, leather.lerp(Color.BLACK, .5))
 		# the spine strip with its brass bands
 		var sp := Rect2(Vector2.ZERO, Vector2(size.x * .07, size.y))
-		draw_rect(sp, leather.lerp(Color.BLACK, .68))
+		var sb := StyleBoxFlat.new()
+		sb.bg_color = leather.lerp(Color.BLACK, .68)
+		sb.corner_radius_top_left = int(Kit.px(12))
+		sb.corner_radius_bottom_left = int(Kit.px(12))
+		draw_style_box(sb, sp)
 		draw_rect(Rect2(sp.position + Vector2(sp.size.x * .6, 0), Vector2(sp.size.x * .4, sp.size.y)), leather.lerp(Color.BLACK, .6))
 		for k in range(1, 6): draw_rect(Rect2(0, size.y * k * .186 - 1, sp.size.x, Kit.px(3)), Color("#c9a65a", .33))
 		draw_line(Vector2(sp.size.x, 0), Vector2(sp.size.x, size.y), Color(0, 0, 0, .35), Kit.px(4))
@@ -514,8 +515,7 @@ class Spread:
 	func _draw() -> void:
 		var r := Rect2(Vector2.ZERO, size)
 		for i in 6: Look.rrect(self, r.grow(Kit.px(4) * (6 - i)), Kit.px(18), Color(0, 0, 0, .05))
-		var s := StyleBoxFlat.new()
-		draw_texture_rect(_tex, r, false)
+		Look.rrect_tex(self, r, Kit.px(14), _tex, leather.lerp(Color.BLACK, .5))
 		Look.rrect_line(self, r, Kit.px(14), Color(0, 0, 0, .45), 2)
 
 
