@@ -1,8 +1,13 @@
 # Relaciones: las personas del Diario
 
-Propuesta (23 de diciembre), a partir de la idea del dueño. **Nada construido: es para que la corrija.** Los nombres de este documento son los que ya tiene el juego en español.
+**Hecho en la v0.101**, a partir de la idea del dueño (23 de diciembre). Los textos están en `godot/data/people_data.gd`, cómo se apunta en `core/people.gd` y las páginas en `ui/people_pages.gd`. Lo que sigue es la propuesta, con lo que cambió al construirla:
 
-![Guardián Tobin, con una misión pendiente](relaciones/tobin.jpg)
+- **Son 21 personas y no 18.** La regla metió a tres más: Osric, que te abre la Orden y te quita la capa; Ilsabet, que te enseña las runas en el Círculo; y Ottar, el de la campana (v0.100).
+- **El Contacto** sale bajo «Gente desconocida» hasta que entras en el Círculo, para no descubrirlo antes de tiempo.
+- **«Nos conocemos desde»** dice la hora de viaje. En lo que viene de una partida anterior no se dice, porque no se sabe.
+- **Lo que cuentan** se apunta cuando lo oyes de verdad, aunque esa persona aún no tenga página. Lo que alguien te dice de sí mismo va en «Quién es».
+
+![Guardián Tobin, con una misión pendiente (en el juego)](relaciones/tobin.jpg)
 
 ## La idea
 
@@ -72,5 +77,5 @@ Lo importante es **empezar a apuntar desde ahora** lo que pasa con cada persona:
 
 ## Lo que tienes que decidir tú
 
-- **¿El nombre?** El dueño prefiere «Relaciones» a «Gente», que suena poco a juego (23 de diciembre). Otra opción: «Vínculos». En las páginas de ejemplo aún pone «Gente».
+- **El nombre: «Relaciones»** (decidido). «Vínculos» se descartó: un vínculo puede ser con cualquier cosa, no solo con personas.
 - **¿La relación con palabras o con un nivel que se vea subir?** Recomiendo palabras. No hace falta decidirlo todavía.

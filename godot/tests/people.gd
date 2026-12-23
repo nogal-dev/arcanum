@@ -3,7 +3,7 @@ extends RefCounted
 ## dealings and not by talking, what is heard is written down, old saves are read whole, and the pages and their links.
 ## Run one part alone: node tools/godot/test.mjs people <part>
 
-const PARTS := ["data", "live", "guilds", "lamps", "old", "pages"]
+const PARTS := ["data", "live", "guilds", "lamps", "bell", "old", "pages"]
 var t
 var main
 
@@ -24,7 +24,7 @@ func _keys(id: String) -> Array: return People.entries(id).map(func(e): return e
 ## Every line the game's scripts can say, to check that what we listen for is really said.
 func _all_words() -> String:
 	var out := ""
-	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
+	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
 	return out
 
 
@@ -112,7 +112,8 @@ func _guilds() -> void:
 	# the stranger's letter, before you know of the Circle
 	await t.from_save("new", "", Vector2.ZERO, {"karma": -45.0})
 	People.sync()
-	People.add("contact", "letter")
+	Quests.talk("contact", func(): pass, func(): pass).options[0].fn.call()
+	t.check(_keys("contact") == ["letter"], "the stranger's letter opens their page")
 	t.check(People.groups() == [[PeopleData.STRANGERS, ["contact"]]] and People.where("contact") == People.T(PeopleData.WHERE_UNKNOWN), "the Contact doesn't give the Circle away")
 	Guild.join("ash")
 	t.check(People.groups()[0][0] == "The Circle of Ash" and People.where("contact") != People.T(PeopleData.WHERE_UNKNOWN), "until you are one of them")
@@ -132,6 +133,17 @@ func _lamps() -> void:
 	t.check(_keys("urchin") == ["nit:held", "nit:freed"] and _keys("gate_sergeant") == ["vouch"], "getting him out is another thing, on his page and on the sergeant's")
 	People.hear(People.T(LampData.SERGEANT_STAMP).format({"nit": People.T(LampData.SERGEANT_NIT.accused)}))
 	t.check(People.told("urchin").size() == 1, "what is said inside a longer speech is heard too")
+
+
+## The commissions of the capital's workshops: the first is Ottar's bell.
+func _bell() -> void:
+	await t.from_save("mid")
+	Save.d.quests.bell = {"state": "active", "n": 0}
+	Save.save()
+	t.check(_keys("founder") == ["q:bell"] and People.pending("founder").size() == 1, "Ottar's commission opens his page")
+	Save.d.quests.bell.state = "done"
+	Save.save()
+	t.check(_keys("founder") == ["q:bell", "throw"] and People.taught("founder").size() == 1, "and he teaches you to throw")
 
 
 func _old() -> void:
