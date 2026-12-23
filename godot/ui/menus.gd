@@ -4,7 +4,7 @@ extends Control
 ## ui.ts): the title with Continue, New game, Load game, Options and the language; the three save slots, for a new
 ## game or to load one, with overwrite and delete asked twice; the options (damage numbers, screen shake, health as
 ## a sphere or bars, interface size, aim assist, language, and every control rebindable on keyboard and controller);
-## and the new mage: name (rolled for your race), race and first element. Drifting motes and runes behind.
+## and the new mage (NewMage). Drifting motes and runes behind.
 ## Every screen works with the mouse, the keys and a controller (focus moves between buttons).
 
 signal play
@@ -14,10 +14,9 @@ var view := "title"
 var slots_mode := "load"
 var confirm := {}  # {"n": slot, "act": "over" or "del"}
 var from_book := false
-var birth: SpellBirth  # who shows a spell being made
 var _center: CenterContainer
-var _bg: Control
-var _name_rolled := true
+var _bg: TitleBackground
+var new_mage: NewMage
 var _listen := {}  # waiting for a key: {"action", "side", "button"}
 
 
@@ -41,6 +40,10 @@ func _ready() -> void:
 	ver.grow_horizontal = GROW_DIRECTION_BEGIN
 	ver.grow_vertical = GROW_DIRECTION_BEGIN
 	add_child(ver)
+	new_mage = NewMage.new()
+	add_child(new_mage)
+	new_mage.begun.connect(_begin)
+	new_mage.left.connect(func(): show_view("slots"))
 	refresh()
 
 
@@ -56,11 +59,13 @@ func refresh() -> void:
 	Kit.clear(_center)
 	_bg.visible = not from_book
 	get_node("Version").visible = view == "title"
+	new_mage.hide()
+	_bg.runes = view != "start"  # (there they have a circle of their own)
+	if view == "start": return new_mage.open()
 	var root: Control
 	match view:
 		"slots": root = _slots()
 		"options": root = _options()
-		"start": root = _start()
 		_: root = _title()
 	_center.add_child(root)
 	_focus_first.call_deferred(root)
@@ -85,7 +90,7 @@ func back() -> void:
 
 
 func _unhandled_input(e: InputEvent) -> void:
-	if not visible: return
+	if not visible or view == "start": return
 	if not _listen.is_empty():
 		return
 	if e.is_action_pressed("ui_cancel") or e.is_action_pressed("book"):
@@ -235,7 +240,7 @@ func _slot_card(n: int) -> Control:
 		var bb := Kit.hbox(6)
 		bb.alignment = BoxContainer.ALIGNMENT_END
 		bb.add_child(Kit.button(tr("Overwrite") if ask == "over" else tr("Delete"), func():
-			Save.delete_slot(n)
+			if ask == "del": Save.delete_slot(n)
 			confirm = {}
 			if ask == "over": _new_in(n)
 			else: refresh(), "danger"))
@@ -262,13 +267,9 @@ func _slot_card(n: int) -> Control:
 	return card
 
 
-## A new game in slot n: the new-mage page.
+## A new game in slot n: your new mage. What was in the slot is kept until the game begins.
 func _new_in(n: int) -> void:
-	Save.delete_slot(n)
-	Save.load_slot(n)
-	Save.d.race = "human"
-	Save.d.name = Names.mine("human")
-	_name_rolled = true
+	Save.use(null, n)
 	show_view("start")
 
 
@@ -436,64 +437,6 @@ func _input(e: InputEvent) -> void:
 	refresh.call_deferred()
 
 
-# ---------- the new mage ----------
-func _start() -> Control:
-	var d := Save.d
-	if not d.get("race"): d.race = "human"
-	if not d.get("name"):
-		d.name = Names.mine(d.race)
-		_name_rolled = true
-	var p := Kit.panel(900)
-	var v := Kit.vbox(6)
-	p.add_child(v)
-	v.add_child(Kit.panel_title(tr("A new mage")))
-	var lead := Kit.label(tr("You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it."), 17, Look.MUT, null, true)
-	lead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	lead.custom_minimum_size.x = Kit.px(560)
-	lead.size_flags_horizontal = SIZE_SHRINK_CENTER
-	v.add_child(lead)
-	v.add_child(Kit.gap(6))
-	var nm := Kit.hbox(14)
-	nm.add_child(Kit.label(tr("Your name"), 16, Look.MUT))
-	nm.add_child(name_field(Look.INK, Look.LINE, func(): _name_rolled = false, func(): _name_rolled = true))
-	nm.add_child(gender_row(Look.MUT, func():
-		if _name_rolled: Save.d.name = Names.mine(Save.d.race)
-		refresh()
-		_refocus.call_deferred("gender:" + Save.d.get("gender", "m"))))
-	v.add_child(nm)
-	v.add_child(_fe(tr("Choose your race")))
-	var races := GridContainer.new()
-	races.columns = 5
-	races.add_theme_constant_override("h_separation", roundi(Kit.px(8)))
-	for r in RaceData.RACE_IDS: races.add_child(_race_card(r))
-	v.add_child(races)
-	var rd: Dictionary = RaceData.RACES[d.race]
-	var desc := Kit.rich("[center][b][color=#e8d9a8]%s.[/color][/b] %s %s[/center]" % [tr(rd.trait), tr(rd.desc), tr("Your race is for good: you cannot change it later.")], 14, Look.MUT)
-	v.add_child(desc)
-	v.add_child(_fe(tr("Choose your first element")))
-	var els := GridContainer.new()
-	els.columns = 4
-	els.add_theme_constant_override("h_separation", roundi(Kit.px(12)))
-	for e in MagicData.BASE_ELS: els.add_child(_el_card(e))
-	v.add_child(els)
-	var help := Kit.label(tr("Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks."), 14, Look.MUT, null, true)
-	help.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(help)
-	var back := Kit.button(tr("Back"), back, "btn")
-	back.size_flags_horizontal = SIZE_SHRINK_CENTER
-	v.add_child(back)
-	return p
-
-
-func _fe(t: String) -> Control:
-	var l := Kit.heading(t, 18, Look.GOLD)
-	l.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	var m := MarginContainer.new()
-	m.add_theme_constant_override("margin_top", roundi(Kit.px(14)))
-	m.add_child(l)
-	return m
-
-
 ## Your mage is a man or a woman (v0.67.1): the words people use for you follow it (Gendered). Also on the Profile page.
 static func gender_row(ink: Color, changed: Callable, style := "btn") -> HBoxContainer:
 	var row := Kit.hbox(10)
@@ -566,90 +509,12 @@ static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callabl
 	return row
 
 
-func _race_card(r: String) -> Button:
-	var on: bool = Save.d.race == r
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(Kit.px(160), Kit.px(136))
-	var st := Kit.box(Color("#1b1734") if on else Color("#0e0c1e"), Look.GOLD if on else Look.LINE, 12, 2)
-	var hv := Kit.box(Color("#17132e"), Look.GOLD if on else Look.ARC, 12, 2)
-	for k in ["normal", "pressed", "disabled"]: b.add_theme_stylebox_override(k, st)
-	b.add_theme_stylebox_override("hover", hv)
-	b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 12, 2))
-	b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	var v := Kit.vbox(0)
-	v.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	v.alignment = BoxContainer.ALIGNMENT_CENTER
-	v.mouse_filter = MOUSE_FILTER_IGNORE
-	var img := Kit.person("mage-" + ("" if r == "human" else r + "-") + "purple", 92)
-	img.size_flags_horizontal = SIZE_SHRINK_CENTER
-	v.add_child(img)
-	var n := Kit.label(tr(RaceData.RACES[r].name), 17, Look.GOLD, Look.TITLE)
-	n.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(n)
-	var tt := Kit.label(tr(RaceData.RACES[r].trait), 14, Color("#e8d9a8"), Look.BODY_ITALIC)
-	tt.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	v.add_child(tt)
-	b.add_child(v)
-	b.pressed.connect(func():
-		Save.d.race = r
-		if _name_rolled: Save.d.name = Names.mine(r)
-		refresh()
-		_refocus.call_deferred("race:" + r))
-	b.set_meta("key", "race:" + r)
-	return b
-
-
-func _refocus(key: String) -> void:
-	for c in _center.find_children("*", "Button", true, false):
-		if c.get_meta("key", "") == key:
-			c.grab_focus()
-			return
-
-
-func _el_card(e: String) -> Button:
-	var d: Dictionary = MagicData.ELEMENTS[e]
-	var c := Color(d.c)
-	var b := Button.new()
-	b.custom_minimum_size = Vector2(Kit.px(200), Kit.px(200))
-	var st := Kit.box(Color("#0e0c1e").lerp(c, .09), Color(c, .7), 12, 2, Vector4(14, 16, 14, 16))
-	var hv := Kit.box(Color("#0e0c1e").lerp(c, .2), c, 12, 2, Vector4(14, 16, 14, 16))
-	for k in ["normal", "pressed", "disabled"]: b.add_theme_stylebox_override(k, st)
-	b.add_theme_stylebox_override("hover", hv)
-	b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 12, 2))
-	b.mouse_default_cursor_shape = CURSOR_POINTING_HAND
-	var m := MarginContainer.new()
-	m.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
-	for k in ["margin_left", "margin_right"]: m.add_theme_constant_override(k, roundi(Kit.px(14)))
-	for k in ["margin_top", "margin_bottom"]: m.add_theme_constant_override(k, roundi(Kit.px(16)))
-	m.mouse_filter = MOUSE_FILTER_IGNORE
-	var v := Kit.vbox(6)
-	v.mouse_filter = MOUSE_FILTER_IGNORE
-	m.add_child(v)
-	# icon and name on one line, so the longer Spanish descriptions fit
-	var head := Kit.hbox(10)
-	head.mouse_filter = MOUSE_FILTER_IGNORE
-	var ic := Kit.icon(e, 36, c)
-	ic.mouse_filter = MOUSE_FILTER_IGNORE
-	head.add_child(ic)
-	var nl := Kit.label(tr(d.name), 22, c, Look.TITLE)
-	nl.size_flags_vertical = SIZE_SHRINK_CENTER
-	nl.mouse_filter = MOUSE_FILTER_IGNORE
-	head.add_child(nl)
-	v.add_child(head)
-	var tag := Kit.label(tr(d.tag), 16, c.lerp(Color.WHITE, .3), Look.BODY_ITALIC, true)
-	v.add_child(tag)
-	v.add_child(Kit.label(tr(d.desc), 15, Look.INK, null, true))
-	for l in v.get_children(): l.mouse_filter = MOUSE_FILTER_IGNORE
-	b.add_child(m)
-	# the card grows to hold its text, whatever the language
-	m.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(Kit.px(180), m.get_combined_minimum_size().y))
-	b.set_meta("key", "first:" + e)
-	b.pressed.connect(_begin.bind(e))
-	return b
-
-
+# ---------- the new mage (ui/new_mage.gd) ----------
 ## Start the new game with this first element.
 func _begin(e: String) -> void:
+	var n := Save.slot
+	Save.delete_slot(n)
+	Save.slot = n
 	var d := Save.d
 	d.xp[e] = Rules.xp_for_level(e, 1) + .01
 	d.xp.orb = Rules.xp_for_level("orb", 1) + .01
@@ -718,6 +583,7 @@ class TitleBackground:
 	extends Control
 	var _motes := []
 	var _runes := []
+	var runes := true
 	var _t := 0.0
 
 	func _ready() -> void:
@@ -751,7 +617,7 @@ class TitleBackground:
 			var s: float = Kit.px(m.s) / 2
 			for g in 4: draw_circle(p, s + Kit.px(3) * (4 - g), Color(m.c, a * .06))
 			draw_circle(p, s, Color(m.c, a))
-		for rn in _runes:
+		for rn in _runes if runes else []:
 			var bob := sin((_t + rn.off) / 9.0 * TAU) * Kit.px(8)
 			var sz := Vector2(Kit.px(44), Kit.px(50))
 			var at := Vector2(rn.x * size.x, rn.y * size.y + bob) - sz / 2

@@ -41,7 +41,6 @@ func _ready() -> void:
 	birth = SpellBirth.new()
 	layer.add_child(birth)
 	book.birth = birth
-	menus.birth = birth
 	layer.add_child(NamePad.new())
 	debug = DebugPanel.new()
 	debug.world = world

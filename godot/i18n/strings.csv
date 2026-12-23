@@ -466,12 +466,9 @@ Back to our layout,Back to our layout,Volver a nuestra disposición
 Press a key…,Press a key…,Pulsa una tecla…
 Press a button…,Press a button…,Pulsa un botón…
 A new mage,A new mage,Un nuevo mago
-"You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it.","Eres [un mago errante|una maga errante] con casi nada: un elemento y la forma más simple de magia, el orbe. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
 Your name,Your name,Tu nombre
 Choose your race,Choose your race,Elige tu raza
 Your race is for good: you cannot change it later.,Your race is for good: you cannot change it later.,Tu raza es para siempre: no podrás cambiarla después.
-Choose your first element,Choose your first element,Elige tu primer elemento
-"Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Move with WASD or the left stick and aim with the mouse or the right stick. Your first spell is on the left click or the right trigger. Esc or Start opens the grimoire; T, C and J open its sections; E talks.","Muévete con WASD o el stick izquierdo y apunta con el ratón o el stick derecho. Tu primer hechizo está en el clic izquierdo o el gatillo derecho. Esc o Start abre el grimorio; T, C y J abren sus secciones; E habla."
 Another name,Another name,Otro nombre
 not learned yet,not learned yet,aún sin aprender
 Burning,Burning,Quemado
@@ -3199,3 +3196,38 @@ Not a drop in the soup since the new tiles went up. Some of the regulars say it 
 One breath,One breath,Un solo aliento
 "Madda, the kiln mistress of the capital's workshops, has three kilns that breathe each at its own pace.","Madda, the kiln mistress of the capital's workshops, has three kilns that breathe each at its own pace.","Madda, la maestra alfarera de los talleres de la capital, tiene tres hornos que respiran cada uno a su aire."
 A tile is only mud that the fire has had words with.,A tile is only mud that the fire has had words with.,Una teja no es más que barro al que el fuego le ha cantado las cuarenta.
+Looks,Looks,Aspecto
+Name,Name,Nombre
+"They live everywhere and turn their hand to everything. Nothing comes easy to them, and nothing is beyond them.","They live everywhere and turn their hand to everything. Nothing comes easy to them, and nothing is beyond them.","Viven en todas partes y se atreven con todo. Nada les sale regalado, pero nada les queda grande."
++15% character experience,+15% character experience,+15% de experiencia de personaje
+"They live so long that they never stop learning new things, and they are quick at it. Sturdy they are not.","They live so long that they never stop learning new things, and they are quick at it. Sturdy they are not.","Viven tanto que nunca dejan de aprender cosas nuevas, y las aprenden rápido. Resistentes no son."
+Magic you have not opened yet grows 30% faster,Magic you have not opened yet grows 30% faster,La magia que aún no has abierto crece un 30% más rápido
+10% less maximum health,10% less maximum health,10% menos de salud máxima
+They go deep. What a dwarf takes up is never left half learned.,They go deep. What a dwarf takes up is never left half learned.,Van al fondo de las cosas. Lo que un enano empieza a aprender no se queda a medias.
+"Past base mastery, mastery comes 20% faster","Past base mastery, mastery comes 20% faster","Más allá de la maestría base, la maestría llega un 20% más rápido"
++15% maximum health,+15% maximum health,+15% de salud máxima
+Your dash takes 15% longer to come back,Your dash takes 15% longer to come back,Tu impulso tarda un 15% más en recargarse
+Small and light on their feet. They learn from a blow by watching it go past.,Small and light on their feet. They learn from a blow by watching it go past.,Pequeños y ligeros de pies. De un golpe aprenden viéndolo pasar de largo.
+Your dash comes back 25% sooner,Your dash comes back 25% sooner,Tu impulso se recarga un 25% antes
+Dodging enemy magic teaches 30% more,Dodging enemy magic teaches 30% more,Esquivar magia enemiga enseña un 30% más
+"They learn the hard way: whatever has hit them once, they know.","They learn the hard way: whatever has hit them once, they know.","Aprenden por las malas: lo que les ha dado una vez, ya se lo saben."
+Being hit by enemy magic teaches 50% more,Being hit by enemy magic teaches 50% more,Recibir magia enemiga enseña un 50% más
++10% maximum health,+10% maximum health,+10% de salud máxima
+Dodging teaches 25% less,Dodging teaches 25% less,Esquivar enseña un 25% menos
+"You can change all of this later, on the Mirror page of your grimoire.","You can change all of this later, on the Mirror page of your grimoire.","Todo esto lo puedes cambiar más adelante, en la página Espejo de tu grimorio."
+This is how you will look in the world,This is how you will look in the world,Así te verás en el mundo
+Your first element,Your first element,Tu primer elemento
+"You are a wandering mage with almost nothing: one element, and the simplest form of magic, the orb. The rest you will learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element, and the simplest form of magic, the orb. The rest you will learn by using magic and by facing it.","Eres [un mago|una maga] errante con casi nada: un elemento y la forma más simple de la magia, el orbe. Lo demás lo aprenderás usando la magia y enfrentándote a ella."
+Touch the four runes to see what each one does. You will come to master them all; choose the one you begin with.,Touch the four runes to see what each one does. You will come to master them all; choose the one you begin with.,Toca las cuatro runas para ver qué hace cada una. Llegarás a dominarlas todas; elige con cuál empiezas.
+Your first spell,Your first spell,Tu primer hechizo
+Choose an element to go on,Choose an element to go on,Elige un elemento
+Ready to go,Ready to go,Todo a punto
+The controls,The controls,Los controles
+Next,Next,Siguiente
+Begin,Begin,Empezar
+Walk,Walk,Andar
+Aim,Aim,Apuntar
+Mouse,Mouse,Ratón
+Dash,Dash,Impulso
+Race,Race,Raza
+Left click,Left click,Clic izquierdo

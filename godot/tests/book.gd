@@ -53,7 +53,8 @@ func _newgame() -> void:
 	await t.step(5)
 	t.check(main.menus.view == "start", "the new-mage page")
 	var before: String = Save.d.name
-	main.menus._race_card("dwarf").pressed.emit()
+	for b in main.menus.new_mage._side.find_children("*", "Button", true, false):
+		if b.get_meta("key", "") == "race:dwarf": b.pressed.emit()
 	await t.step(3)
 	t.check(Save.d.race == "dwarf" and Save.d.name != before, "picking a race rolls a name of that race: %s" % Save.d.name)
 	await t.shot("v053-newgame.png")
@@ -356,14 +357,13 @@ func _rename() -> void:
 func _first() -> void:
 	main.to_title()
 	await t.step(2)
-	Save.d = Save.fresh()
-	Save.slot = 3
-	main.menus.view = "start"
-	main.menus.refresh()
+	main.menus._new_in(3)
+	main.menus.new_mage.el = "water"
+	main.menus.new_mage.go("name")
 	await t.step(5)
 	# your own name, with a controller
 	t.use_device(Controls.Device.PAD)
-	var le: LineEdit = main.menus._center.find_children("*", "LineEdit", true, false)[0]
+	var le: LineEdit = main.menus.new_mage._side.find_children("*", "LineEdit", true, false)[0]
 	le.grab_focus()
 	await _pad(JOY_BUTTON_A)
 	t.check(NamePad.me.visible and NamePad.me._first == "", "A on your name brings up the keys")
@@ -375,10 +375,9 @@ func _first() -> void:
 	t.check(Save.d.name.to_lower() == "qw" and le.text == Save.d.name, "and you are called what you write (%s)" % Save.d.name)
 	await _pad(JOY_BUTTON_A)
 	await _pad(JOY_BUTTON_B)
-	t.check(not NamePad.me.visible and main.menus.view == "start" and le.has_focus(), "B leaves the keys and nothing else")
+	t.check(not NamePad.me.visible and main.menus.new_mage.step == "name" and le.has_focus(), "B leaves the keys and nothing else")
 	t.use_device(Controls.Device.KEYBOARD)
-	for b in main.menus._center.find_children("*", "Button", true, false):
-		if b.get_meta("key", "") == "first:water": b.pressed.emit()
+	main.menus.new_mage.next()
 	await t.step(20)
 	t.check(not main.birth.visible and Run.mode == "play" and Save.d.slots[0].el == "water" and Spellbook.made("water", "orb"), "the game begins with your first spell already yours")
 	await t.shot("v109-first.png")
