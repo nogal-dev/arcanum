@@ -18,7 +18,7 @@ func _ready() -> void:
 	d = fresh()
 	var s = _read_json("user://settings.json")
 	if s is Dictionary: settings.merge(s, true)
-	if settings.health == "orb": settings.health = "sphere"      # (its name up to v0.100)
+	if settings.health == "orb": settings.health = "sphere"      # (its name up to v0.101)
 	if settings.lang != "": TranslationServer.set_locale(settings.lang)
 	Gendered.wrap_all()
 
@@ -78,7 +78,7 @@ func use(s: Variant, n: int) -> void:
 	Rules.reset_announced()
 
 
-## The orb was called ball up to v0.100: wherever an older save names it ("ball", "fire:ball"), it is read as the orb.
+## The orb was called ball up to v0.101: wherever an older save names it ("ball", "fire:ball"), it is read as the orb.
 func _orbs(v: Variant) -> Variant:
 	if v is Dictionary:
 		var out := {}
@@ -92,6 +92,7 @@ func _orbs(v: Variant) -> Variant:
 
 func save() -> void:
 	if slot == 0: return
+	People.sync()
 	d.lastSeen = int(Time.get_unix_time_from_system() * 1000)
 	var z: Dictionary = WorldData.ZONES.get(d.zone, {})
 	d.zoneVer = z.get("ver", 0)

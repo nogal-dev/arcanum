@@ -42,7 +42,7 @@ const gout = g.stdout + g.stderr;
 // (Godot may crash as it shuts down, with everything played: that is no failure)
 if (g.status !== 0 && !/ 0 failed/.test(gout)) { console.log(gout); process.exit(1); }
 const G = JSON.parse(fs.readFileSync('test/parity-godot.json', 'utf8'));
-// The browser calls the orb a ball: what goes to it and what comes back is renamed on the way (v0.100.1).
+// The browser calls the orb a ball: what goes to it and what comes back is renamed on the way (v0.101.1).
 const swap = (v, from, to) => JSON.parse(JSON.stringify(v).replace(new RegExp(`"${from}(?=[":])`, 'g'), `"${to}`));
 
 // 2. the browser, on the test build

@@ -52,7 +52,7 @@ function cmp(a, b, p) {
     else cmp(a[k], b[k], `${p}.${k}`);
   }
 }
-// Through JSON, as Godot sees it: keys holding undefined disappear. The browser's ball is Godot's orb (v0.100.1).
+// Through JSON, as Godot sees it: keys holding undefined disappear. The browser's ball is Godot's orb (v0.101.1).
 const orbs = t => t.replace(/\b([Aa]) ball\b/g, (_, a) => `${a}n orb`).replace(/\bBALL_SIG\b/g, 'ORB_SIG').replace(/\bball(s?)\b/g, 'orb$1').replace(/\bBall(s?)\b/g, 'Orb$1');
 cmp(JSON.parse(orbs(JSON.stringify(T))), G, "data");
 if (diffs.length) { console.log(`${diffs.length} difference(s):\n  ` + diffs.join('\n  ')); process.exit(1); }

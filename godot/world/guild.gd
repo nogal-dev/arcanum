@@ -330,6 +330,7 @@ static func talk(npc_id: String, n: Dictionary, close: Callable, reopen: Callabl
 	var bye := [{"label": T("Farewell"), "fn": close}]
 	if npc_id == AshData.PORTER and not member() and not way_known():
 		return Quests._say(n, T(AshData.LETTER), [{"label": T(AshData.LETTER_TAKE), "fn": func():
+			People.add(AshData.PORTER, "letter")
 			know_way()
 			close.call()}])
 	if npc_id == d.PORTER:

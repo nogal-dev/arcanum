@@ -1,5 +1,5 @@
 extends RefCounted
-## A save from before v0.100.1, when the orb was called ball, loads with nothing lost.
+## A save from before v0.101.1, when the orb was called ball, loads with nothing lost.
 
 var t
 

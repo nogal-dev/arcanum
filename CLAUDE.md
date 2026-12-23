@@ -56,12 +56,12 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.100.1)
+## The game today (Godot, v0.101.1)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
 **Magic**
-- 10 elements: fire, earth, water, wind; steel, plant, frost, lightning, steam, sand. 11 forms: orb (the **ball** up to v0.100, and still in the browser's `src/`; the owner found "bola" took the magic out of it), lance, nova, channel, shield (base); chain, trap, orbit, wave, beam, aura (derived). Four spell slots, infusion, combos, control resistance, held forms. Signatures only for orb and lance.
+- 10 elements: fire, earth, water, wind; steel, plant, frost, lightning, steam, sand. 11 forms: orb (the **ball** up to v0.101, and still in the browser's `src/`; the owner found "bola" took the magic out of it), lance, nova, channel, shield (base); chain, trap, orbit, wave, beam, aura (derived). Four spell slots, infusion, combos, control resistance, held forms. Signatures only for orb and lance.
 - Mastery with choices and milestones, deep mastery, arcane insight. Teaches only in a fight. Critical hits in three tiers, seen on the spell (look 0.1).
 - Spell runes: seven (Inversion, Seeking, Distance, Resonance, Trail, Step, Gemini), found in chests, inscribed on a spell; Brannoc's errand and trial.
 - **Designed, not built:** shield fusions: + orb (shields circling you), **+ lance (a wall placed in front of you)**, + nova (barrier), + channel (toggled barrier); the water nova as whirlpool, sand nova as prison; signatures of the other forms.
@@ -92,6 +92,7 @@ Core principles (from the owner):
 **People**
 - Karma and reputation (fame and opinion per place, spreading along the roads); villagers who hide or flee; guards who warn and walk you out; a double-sided dialogue with portraits.
 - Guilds: the Sunward Order and the Circle of Ash, with ranks, cloaks and three contracts each. Outlaw camps whose fighters may yield (spare, tie up, finish).
+- **Relationships** (v0.101, `docs/relaciones.md`, `core/people.gd`, texts in `data/people_data.gd`): a tab in the Journal with a page for each of the 21 people you have dealings with (a quest, a lesson, a trouble, a guild, a judgement; talking is not enough, and enemies stay in the bestiary, named outlaws too, unless one comes back as someone you deal with). Who they are, what others say of them (written down when you hear it) and the thread of all you have been through, with what is still to do. Everything is noted in `Save.d.people` with its moment. **A new person with a quest, a lesson or a trouble needs their texts there** (the `people` test fails without them). **Not built:** the relationship itself (in words, not a bar; each step should bring something), a diary in order.
 - Quests: Tobin's four, Maren's lessons, the lamps of the capital, Ottar's bell. Races (5), man or woman, 25-node character tree.
 
 **Creatures** notice you within a distance and call their pack. They have no line of sight: they don't lose you behind things, nor hide-and-seek, nor stealth.
@@ -256,4 +257,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.100.1: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.101.1: one row per version in `docs/design.md`, newest on top.

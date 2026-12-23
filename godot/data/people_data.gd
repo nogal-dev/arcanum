@@ -1,0 +1,174 @@
+class_name PeopleData
+## The people who matter in your mage's life (v0.101, docs/relaciones.md): who has a page in the Journal's Relationships
+## tab, and every line written there, in your mage's own hand. How things are noted is in core/people.gd. Its
+## translations are in i18n/people.csv.
+##
+## A page can only say what you have lived or heard. Conditions ("need") are the name of something noted on that page
+## ("tale", "join:ash"...), "done:<quest>", or "" for from the start.
+
+## Where they stand in the book, in order. Someone in none of these has no page.
+const GROUPS := [
+	["Hollowmere", ["tobin", "maren", "pell"]],
+	["The roads", ["wenna", "corbin", "odo", "dunstan", "ilse"]],
+	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
+	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder"]],
+]
+## The Circle's name is not written until you have been taken in.
+const STRANGERS := "Strangers"
+
+const WHERE := {
+	"tobin": "Hollowmere",
+	"maren": "Hollowmere",
+	"pell": "Hollowmere, on the farm",
+	"wenna": "Cinder Road, by the field",
+	"corbin": "Saltmarsh, by the cart",
+	"odo": "Stormcrag, with the caravan",
+	"dunstan": "Greystone Quarry",
+	"ilse": "Rimewater, near the well",
+	"porter": "Sunward Tower, at the door",
+	"master": "Sunward Tower, first floor up",
+	"artificer": "Sunward Tower, the workshop",
+	"archivist": "Sunward Tower, among the books",
+	"grandmaster": "Sunward Tower, the observatory",
+	"contact": "Gallows Crag, the ossuary",
+	"warlock": "Gallows Crag, the hall of rites",
+	"blood_sorcerer": "Gallows Crag, the catacombs",
+	"archmage": "Gallows Crag, the sanctum",
+	"lamplighter": "the capital, west quarter",
+	"urchin": "the capital, near the lamps",
+	"gate_sergeant": "the capital, west gate",
+	"founder": "the capital, the foundry",
+}
+## The Contact, before you know the Circle.
+const WHERE_UNKNOWN := "who knows"
+
+## Who they are: [need, text].
+const WHO := {
+	"tobin": [["", "Looks after the valley's roads. When something goes wrong out there, I'm the one who gets asked."], ["done:q4", "Says I have done more for this valley than anyone could ask. Still tells me to take care."]],
+	"maren": [["", "Hollowmere's old teacher. Shows you what she knows and sends you out to learn the rest."], ["tale", "Her first spell was the same as mine. It went badly for her too."]],
+	"pell": [["", "Has a farm in Hollowmere. We met the day the house caught fire."]],
+	"wenna": [["", "Works a field beside the Cinder Road, where nobody else would sow."]],
+	"corbin": [["", "A carter. Crosses the Saltmarsh with a mule and whatever the cart will hold."]],
+	"odo": [["", "A pedlar who takes a caravan over Stormcrag, fog or no fog."]],
+	"dunstan": [["", "A quarryman from Greystone. Keeps one eye on the hill."]],
+	"ilse": [["", "Fetches the water at Rimewater. That well is the whole hamlet's."]],
+	"porter": [["", "Keeps the door of the Sunward Tower, and says who climbs the stairs."]],
+	"master": [["", "Hands out the Order's work: people out there who need what we can do."]],
+	"artificer": [["", "The Order's artificer. Reads runes and knows how to cut them into a spell."]],
+	"archivist": [["", "Keeps the Order's books. Lent a page to a scholar who never came back, and I went down for it."]],
+	"grandmaster": [["", "Leads the Sunward Order. Told me that light is not a gift, but work."]],
+	"contact": [["letter", "A stranger in a wide hat who fell into step beside me on the road and was gone a moment later."], ["join:ash", "Guards the way into the Circle of Ash, and knew what I had done before I said a word."]],
+	"warlock": [["", "Hands out the Circle's work. Pays for results, not for prayers."]],
+	"blood_sorcerer": [["", "Reads runes for the Circle, down in the catacombs."]],
+	"archmage": [["", "Leads the Circle of Ash. Told me that power is not given, but taken."]],
+	"lamplighter": [["", "Lights the lamps of the west quarter, one by one, with a ladder and a lot of patience."], ["done:lamps", "The lamp beside him has burned with my magic since that night."]],
+	"urchin": [["", "The boy who holds Old Wick's ladder. Everybody saw him by the lamps, and nobody asked him."]],
+	"founder": [["", "Casts bells in the capital's workshops, and shouts at whoever goes near one."]],
+	"gate_sergeant": [["", "Commands the guard at the capital's west gate."]],
+}
+
+## What you have heard. "line" is what is said in the game (word for word: that is how it is recognised), "say" how your
+## mage writes it down. Told by the person the page is about, it goes under who they are; by anyone else, under what
+## people say.
+const HEARD := {
+	"maren_mage": {"about": "maren", "from": "ysolde", "line": "Maren was a battle mage once, you know. She will not talk about it.", "say": "She was a battle mage once. She will not talk about it."},
+	"maren_bram": {"about": "maren", "from": "bram", "line": "Maren says if I practise I can make an orb of water. I made a puddle.", "say": "She told me I could make an orb of water if I practised. I made a puddle."},
+	"pell_fences": {"about": "pell", "from": "pell", "line": "The imps keep burning my fences. Every season the same.", "say": "The imps burn the fences every season. Up they go again, every season."},
+	"pell_field": {"about": "pell", "from": "pell", "line": "You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.", "say": "Thinks the best way to learn earth magic is to dig a field for a whole summer."},
+	"wenna_gran": {"about": "wenna", "from": "wenna", "line": "My grandmother farmed this road before the fires. Stubborn, like me.", "say": "Her grandmother farmed that road before the fires came. Stubbornness runs in the family."},
+	"corbin_monks": {"about": "corbin", "from": "corbin", "line": "I carry salt to Hollowmere and fish to the Archive monks. They never pay on time.", "say": "Carries salt to Hollowmere, and fish to the monks of the Archive, who never pay on time."},
+	"odo_wares": {"about": "odo", "from": "odo", "line": "Pins, ribbons, salt, lamp oil. Anything you need, I carry it.", "say": "Pins, ribbons, salt, lamp oil: if it fits in the caravan, it's for sale."},
+	"odo_hawks": {"about": "odo", "from": "odo", "line": "The hawks go for the shiny things. I've lost three mirrors this month.", "say": "The hawks have taken three mirrors in a month. They like shiny things."},
+	"dunstan_years": {"about": "dunstan", "from": "dunstan", "line": "Forty years cutting stone. The hill always wins in the end.", "say": "Forty years cutting stone, and the hill always wins in the end."},
+	"ilse_arms": {"about": "ilse", "from": "ilse", "line": "I carry water to the whole hamlet. My arms are stronger than any guard's.", "say": "Claims to have stronger arms than any guard, from carrying water to the whole hamlet."},
+	"edric_pim": {"about": "master", "from": "apprentice", "line": "Are you new too? The Master makes us practise the orb until our hands shake.", "say": "He makes us practise the orb until our hands shake."},
+	"brannoc_tables": {"about": "artificer", "from": "artificer", "line": "Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.", "say": "Half of what lies on those tables is unfinished. The other half is unfinished and dangerous."},
+	"thessaly_shelves": {"about": "archivist", "from": "archivist", "line": "Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.", "say": "Swears that every spell the Order ever wrote down is on those shelves, and most of them in order."},
+	"solenne_town": {"about": "grandmaster", "from": "grandmaster", "line": "From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.", "say": "Believes a town will stand beside the hill one day. Until then, the tower keeps watch."},
+	"ilsabet_price": {"about": "blood_sorcerer", "from": "blood_sorcerer", "line": "Every spell costs something. I just choose who pays.", "say": "Says every spell costs something, and it's only a matter of choosing who pays."},
+	"noctis_burn": {"about": "archmage", "from": "archmage", "line": "Light and dark both burn. Only one of them admits it.", "say": "Says light and dark both burn, and that only one of them admits it."},
+	"wick_years": {"about": "lamplighter", "from": "lamplighter", "line": "Forty years with this ladder, and I never had to light the same lamp twice in one night.", "say": "Forty years with the same ladder."},
+	"wick_drunk": {"about": "lamplighter", "from": "lamplighter", "line": "There's a lamp that won't take any light now, not even mine. Something drank it to the bottom. You wouldn't know about that, would you?", "say": "Asked me about a lamp that won't take any light now. I said nothing."},
+	"wick_copper": {"about": "lamplighter", "from": "urchin", "line": "Wick gives me a copper if I hold the ladder.", "say": "He gives me a copper if I hold the ladder."},
+	"wick_job": {"about": "lamplighter", "from": "urchin", "line": "I hold the ladder. Wick says it's the most important job.", "say": "He says holding the ladder is the most important job."},
+	"wick_steps": {"about": "lamplighter", "from": "urchin", "line": "Wick lets me go up the ladder now. Three steps.", "say": "He lets me go up the ladder now. Three steps."},
+	"nit_dark": {"about": "urchin", "from": "urchin", "line": "I don't like the dark. That's why I stay near the lamps. And then they go out.", "say": "Doesn't like the dark. That's why you always find him near a lamp."},
+	"nit_guard": {"about": "urchin", "from": "tguard_n", "line": "This boy has stood by every lamp that has died tonight. Every single one. Give me one good reason not to lock him up.", "say": "He stood by every lamp that died that night. Every single one."},
+	"nit_why": {"about": "urchin", "from": "gate_sergeant", "line": "The boy is home already. He asked me why you said it was him.", "say": "He asked me why you said it was him."},
+	"ottar_mother": {"about": "founder", "from": "founder", "line": "The furnaces haven't gone cold in eleven years. My mother lit them.", "say": "The furnaces haven't gone cold in eleven years. His mother lit them."},
+	"ottar_credit": {"about": "founder", "from": "patternmaker", "line": "First I draw it, then I carve it in wood, then he buries it in clay and takes the credit.", "say": "I draw it and carve it in wood, and he buries it in clay and takes the credit."},
+	"aldith_roofs": {"about": "gate_sergeant", "from": "gate_sergeant", "line": "Welcome to the capital. Keep your magic off the roofs and we'll get along.", "say": "As long as my magic stays off the roofs, we'll get along."},
+}
+
+## A quest in the thread: [while it lasts, once done]. {who} is who fell.
+const QUESTS := {
+	"q1": ["Twelve creatures have to go from the roads out of Hollowmere.", "Twelve creatures fewer. The roads are a little quieter."],
+	"q2": ["One of the four guardians at the ends of the roads has to fall.", "{who} fell."],
+	"q3": ["Down into a dungeon, to face whoever rules it.", "{who} fell, at the bottom of it all."],
+	"q4": ["The guardians of all four roads have to fall.", "All four fell. The valley's roads are open."],
+	"c_rope": ["The chief of an outlaw camp, alive.", "Brought in alive, tied up and in a foul temper."],
+	"c_pack": ["A great beast has come down on the Rise with its pack.", "The road up the Rise is safe again."],
+	"c_page": ["Thessaly's page is down in the Drowned Archive.", "I brought the page up, a little damp."],
+	"a_ashes": ["Something has to fall, by my own hand.", "It fell, and it was my doing."],
+	"a_debt": ["The outlaws of the quarry owe the Circle.", "The debt is settled. Their chief won't owe anyone again."],
+	"a_fear": ["Somewhere has to learn to be afraid of me.", "They bar their doors when they see me coming."],
+	"lamps": ["Every night the lamps go out, and their light runs off under the street.", "Somebody had cut the pipe under the court. The lamps burn again."],
+	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
+}
+const QUEST_READY := "It's done. I have to go back and say so."
+const SOMEONE := "The guardian"
+
+## A trouble in the thread, by how it ended: {el} is the element that did it, {said} what they told you.
+const TROUBLE := {
+	"done": "I helped with {el}. \"{said}\"",
+	"lost": "I tried, and it wasn't enough. \"{said}\"",
+	"razed": "I brought it down myself. \"{said}\"",
+}
+
+## Everything else in the thread: [title, line].
+const LOG := {
+	"l:nova": ["She taught me the nova", "Once my orb had reached mastery 5."],
+	"l:lance": ["She taught me the lance", "Once my orb had reached mastery 5."],
+	"l:shield": ["She taught me the shield", "Once my orb had reached mastery 5."],
+	"l:element": ["She taught me a second element", "Once the first guardian had fallen."],
+	"l:channel": ["She taught me to channel", "Once I came back with my first seal."],
+	"tale": ["She told me about her first spell", "I had to ask."],
+	"hint": ["She told me about the Sunward Tower", "She thinks the Order will want to meet me."],
+	"rune": ["I showed her a rune", "She couldn't read it. She sent me to Brannoc, at the Sunward Tower."],
+	"join:sun": ["I joined the Order", "The stairs of the tower are open to me."],
+	"left:sun": ["I left the Order", "I gave back my rank and my cloak."],
+	"off:sun": ["The Order kept my cloak", "Until my deeds turn back to the light."],
+	"on:sun": ["The Order gave me back my cloak", "My deeds had turned back to the light."],
+	"rank:sun:1": ["I rose in the Order", "The workshop is open to me now."],
+	"rank:sun:2": ["I rose to the top of the Order", "All the tower is open to me now."],
+	"gm:sun": ["I was received in the observatory", "They had heard of me up there."],
+	"page": ["I brought back the lost page", "From the bottom of the Drowned Archive."],
+	"errand": ["The stolen chisels", ""],
+	"trial": ["The three seals", "I struck them in the order they lit up."],
+	"runes": ["I learned to inscribe runes", "A rune is a shape that magic remembers."],
+	"letter": ["A sealed letter", "It speaks of others like me, and of a way past the reeds, south of Saltmarsh."],
+	"join:ash": ["I joined the Circle", "The hall of rites is open to me."],
+	"left:ash": ["I left the Circle", "They let you go only once."],
+	"off:ash": ["The Circle kept my cloak", "They say I have gone soft."],
+	"on:ash": ["The Circle gave me back my cloak", "They say I remembered who I am."],
+	"rank:ash:1": ["I rose in the Circle", "The sanctum is open to me now."],
+	"rank:ash:2": ["I rose to the top of the Circle", "Now they lower their eyes when I pass."],
+	"gm:ash": ["I was received in the sanctum", "They had heard whispers about me."],
+	"nit:free": ["I spoke up for him", "The guard let him go."],
+	"nit:held": ["I kept quiet", "The guard took him to the barracks for the night."],
+	"nit:accused": ["I said it was him", "The guard took him away. It wasn't him."],
+	"nit:freed": ["I got him out of the barracks", "The sergeant sent him home that same night."],
+	"vouch": ["I spoke up for Nit", "The boy went home, and I was left with the job of finding what was really behind it."],
+	"throw": ["He taught me to throw", "I was doing it from the shoulder, it seems."],
+	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
+}
+## The chisels, step by step.
+const ERRAND := {
+	"asked": "The quarry bandits have them. No chisels, no rune.",
+	"found": "I have them. They're wanted back at the tower.",
+	"done": "I took them back to the tower.",
+}
+
+## What someone has taught you, for the top of the page: noted thing -> its name (or a form's).
+const TAUGHT := {"l:nova": "Nova", "l:lance": "Lance", "l:shield": "Shield", "l:channel": "Channel", "l:element": "a second element", "runes": "runes", "throw": "to throw"}

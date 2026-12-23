@@ -25,6 +25,7 @@ static func build(b: Book) -> Array:
 			match b.tab:
 				"deeds": return _deeds()
 				"notes": return _notes()
+				"people": return PeoplePages.build(b)
 				"beasts": return BestiaryPages.build(b)
 				"combos": return _combos()
 				"seals": return _seals()
@@ -1032,6 +1033,7 @@ static func _quests() -> Array:
 		right.add_child(pbar(minf(1, st.get("n", 0) / maxf(1, goal))))
 		right.add_child(hint(T("Progress: {p}.").format({"p": Quests.progress(q.id)}).trim_suffix(".")))
 	elif st.state == "done": right.add_child(hint(T("Rewarded.")))
+	var links := Kit.hbox(8)
 	if st.state != "done":
 		var full: bool = Save.d.pinned.filter(live).size() >= 3
 		var b := gbtn(T("Unpin from the screen") if pin else T("Pin to the screen"), func():
@@ -1042,8 +1044,11 @@ static func _quests() -> Array:
 			save_and_refresh())
 		b.disabled = not pin and full
 		if b.disabled: b.tooltip_text = T("3 quests are already pinned")
-		right.add_child(Kit.gap(8))
-		right.add_child(b)
+		links.add_child(b)
+	# who asked for it, for when you no longer remember
+	if People.listed(q.giver): links.add_child(gbtn(T("Who gave it"), func(): book.go("people", q.giver)))
+	right.add_child(Kit.gap(8))
+	right.add_child(links)
 	return [left, right]
 
 

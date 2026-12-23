@@ -56,6 +56,7 @@ func _ready() -> void:
 func begin() -> void:
 	Run.boss_down = {}
 	Bestiary.adopt()
+	People.sync()
 	Hearth.fresh()
 	Run.mode = "play"
 	var id: String = Save.d.zone
