@@ -96,6 +96,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
 	Townsfolk.lay(zone)
+	Lamps.lay(self, zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
 	Chests.lay(zone)
@@ -213,6 +214,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Forge.on(zone): Run.talk_to = Forge.near(zone, player.position)
 	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
+	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
@@ -235,6 +237,7 @@ func _physics_process(dt: float) -> void:
 	Deep.update(self, dt)
 	DeepHeart.update(self, dt)
 	Archive.update(self, dt)
+	Lamps.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -257,9 +260,10 @@ func respawn() -> void:
 	if way.is_empty(): way = Forge.waystone_back(zone.id)
 	if way.is_empty(): way = Deep.waystone_back(zone.id)
 	if way.is_empty(): way = Archive.waystone_back(zone.id)
+	if way.is_empty(): way = Lamps.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
-		Run.toast(tr(SpireData.BACK), Color("#cfe9ff"))
+		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))
 		return
 	enter_zone("hub", zone.spawn_point() if zone.id == "hub" else Vector2(WorldData.ZONES.hub.spawn[0], WorldData.ZONES.hub.spawn[1]))
 	Run.toast(tr("You wake up in Hollowmere. Nothing was lost."), Color("#cfc9ef"))

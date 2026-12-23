@@ -40,6 +40,9 @@ func _process(dt: float) -> void:
 	visible = not (Karma.stage(get_parent().def.id)[1] in ["guards", "alarm"])
 	if not visible: return
 	var P := Run.P
+	# few are out the night the lamps die
+	var night := Lamps.night()
+	for k in _all.size(): _all[k].spr.visible = not night or k % 4 == 0
 	for w in _all:
 		var look: float = w.spr.rotation - PI / 2
 		if P != null and P.position.distance_to(w.pos) < ASIDE: look = (P.position - w.pos).angle()

@@ -38,11 +38,15 @@ func _visit() -> void:
 	# every open house: stand on its step, open, go in, its roof gone
 	for d in Settle.doors: await _door(d)
 	# the court behind the bell tower
-	t.check(not Run.zone.bad_step(Vector2(75.5, 33.5) * T, 14), "the hidden court is open ground")
+	t.check(not Run.zone.bad_step(Vector2(73.5, 37) * T, 14), "the hidden court is open ground")
+	await _walk(Vector2(66, 36) * T, Vector2(200, 0), 50)
+	t.check(P.position.x < 69.5 * T, "and fenced off from the street (%.1f)" % (P.position.x / T))
+	await _walk(Vector2(78, 34) * T, Vector2(0, 200), 60)
+	t.check(P.position.y < 38 * T and not (P.position.x < 79 * T and P.position.y > 36.5 * T), "and from the avenue (%s)" % (P.position / T))
 	# the borders
-	await _walk(Vector2(68.5, 30) * T, Vector2(0, -190), 60)
-	t.check(P.position.y > 25 * T, "the bridge is closed (%.1f)" % (P.position.y / T))
-	await t.shot("capital-bridge.png")
+	await _walk(Vector2(68.5, 28) * T, Vector2(0, -190), 120)
+	t.check(P.position.y > 18 * T, "the north avenue is closed at its far side (%.1f)" % (P.position.y / T))
+	await t.shot("capital-avenue.png")
 	for n in Run.zone.def.npcs: t.check(not _stuck(Vector2(n.x, n.y)), "%s has room to stand" % n.id)
 	await _sights()
 	t.check(Run.zone.has_node("Townsfolk") and Run.zone.get_node("Townsfolk")._all.size() > 20, "people come and go")
@@ -89,7 +93,7 @@ func _door(d) -> void:
 	t.check((P.position - d.middle()).dot(out) < -20, "%s: and you walk in" % d.home)
 
 
-## What it looks like: an inn with you in it, the way through the house on the cliff, the court, the canal.
+## What it looks like: an inn with you in it, the way through the house on the cliff, the court, the gate.
 func _sights() -> void:
 	t.teleport(Vector2(41, 52) * T)
 	await t.step(40)
@@ -102,7 +106,7 @@ func _sights() -> void:
 	t.teleport(Vector2(51, 53.5) * T)
 	await t.step(40)
 	await t.shot("capital-cross.png")
-	t.teleport(Vector2(75.5, 33.5) * T)
+	t.teleport(Vector2(73.5, 37) * T)
 	await t.step(40)
 	await t.shot("capital-court.png")
 	t.teleport(Vector2(38, 85) * T)

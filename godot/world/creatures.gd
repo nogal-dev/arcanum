@@ -190,6 +190,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if d == 0: d = 1
 		# people think for themselves first (yielding, hiding, friendly outlaws)
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
+		# a light draws the sips away from you (v0.96)
+		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
 		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:

@@ -61,6 +61,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	if Forge.is_mother(t): m *= ForgeData.TAKES[Forge.temper()]
 	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
 	if ArchiveMaster.is_it(t): m *= ArchiveMaster.takes()
+	if Lamps.is_sip(t): m *= Lamps.takes(t)
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
 	if t.st.steel > 0: m *= 1 + (.3 if by_player and M("steel", "Sunder") else .1) * t.mag.steel
@@ -323,6 +324,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if Archive.is_stand_in(e):
 		Archive.hit(e, el, String(opts.get("form", "")))
+		return
+	if Lamps.is_stand_in(e):
+		Lamps.hit(e, el)
 		return
 	if Spire.is_stand_in(e):
 		Spire.hit(e, el, String(opts.get("form", "")))

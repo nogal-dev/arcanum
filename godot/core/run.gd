@@ -164,6 +164,10 @@ func clear_zone() -> void:
 
 
 ## Math.random(), or the fixed number tests use.
+## Is this a safe place now? (The capital is, but not the court while something comes up through its grate, v0.96.)
+func safe() -> bool: return zone != null and zone.def.get("safe", false) and not Lamps.fighting()
+
+
 func rand() -> float: return fixed_random if fixed_random >= 0 else randf()
 
 

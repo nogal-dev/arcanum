@@ -37,13 +37,12 @@ for c in CELLS:
     LV[c] = 0 if r > L1 else 1 if r > L2 else 2 if r > L3 else 3
     n, s = side(*c, SIDE), side(*c, -SIDE)
     G[c] = 'out' if r > WALL else 'wall' if r > WALL - 2 else 'ground'
-    if r <= WALL:
-        if abs(n) < 2.8: G[c] = 'canal'
+    if r <= WALL - 2:                 # north, an avenue with trees down its middle; south, a plain one
+        if abs(n) < 2.8: G[c] = 'green'
         elif n <= -2.8: G[c] = 'farst' if n > -5.2 else 'far'
-        elif s >= 2.4 and r <= WALL - 2: G[c] = 'far'
-        elif r <= WALL - 2 and (n < 5.4 or abs(s) < 2.4): G[c] = 'street'
+        elif s >= 2.4: G[c] = 'far'
+        elif n < 5.4 or abs(s) < 2.4: G[c] = 'street'
         elif r <= L3: G[c] = 'crown'
-    elif abs(n) < 2.8: G[c] = 'canal'
 
 def put(kind, cells, over=('ground',)):
     for c in cells:
@@ -54,9 +53,9 @@ put('street', rect(-OX, 65, OX + 7, 4), ('out',)); put('gate', rect(5, 64, 4, 6)
 put('yard', rect(24, 79, 12, 16)); put('yard', rect(22, 54, 8, 5))
 for r, w in ((117, 4.4), (88, 4), (69, 3.4), (53, 3.4)): put('street', ring(r, w)); put('farst', ring(r, w), ('far',))
 put('street', ring(106.3, 2, 9, 24)); put('street', ring(106.3, 2, -19, -14)); put('street', ring(44.4, 1.6))
-put('plaza', [c for c in CELLS if 68.6 < rad(*c) < 89.4 and 43 <= c[1] <= 95], ('ground', 'street'))
+put('plaza', [c for c in CELLS if 68.6 < rad(*c) < 89.4 and 47 <= c[1] <= 95], ('ground', 'street'))
 put('plaza', rect(57, 108, 8, 7), ('ground', 'street'))
-put('view', rect(77, 69, 6, 8)); put('court', rect(56, 27, 14, 10))
+put('view', rect(77, 69, 6, 8)); put('court', [c for c in rect(56, 24, 12, 17) if rad(*c) < 84.8 and side(*c, SIDE) > 6.6])    # fenced off: the only way in is through the house beside the bell tower
 put('street', rect(41, 52, 8, 3)); put('street', rect(31, 46, 8, 2)); put('street', rect(37, 48, 2, 2))    # by the house you pass through, up to the market
 
 # ---- stairs up the hill: x, y, how long, how wide. The last square of each is up; the rest is cut into the terrace
@@ -82,7 +81,7 @@ def house(x, y, w, h, kind, **k):
     for c in cells: G[c] = 'house'
     HOUSES.append(dict(x=x, y=y, w=w, h=h, kind=kind, rr=rr, cells=cells, **k))
 house(24, 48, 12, 11, 'inn', side='s', rr=[[0, 0, 12, 6], [6, 0, 6, 11]]); house(36, 88, 4, 7, 'stable', side='w'); house(10, 53, 7, 9, 'barracks', side='e')
-house(63, 37, 5, 6, 'bell', side='s'); house(57, 36, 6, 7, 'pass', side='s'); house(57, 96, 11, 6, 'hall', side='n')
+house(63, 41, 5, 6, 'bell', side='s'); house(57, 40, 6, 7, 'pass', side='s'); house(57, 96, 11, 6, 'hall', side='n')
 house(36, 50, 5, 7, 'cross', side='n', door=(38, 50)); house(32, 104, 9, 9, 'baths', side='w')
 for x, y in rect(36, 50, 5, 7): LV[x, y] = 0 if x < 39 else 1
 
@@ -113,7 +112,7 @@ for kind, over in (('home', 'ground'), ('far', 'far')):     # and small ones whe
                and any(G.get(c) in ('street', 'farst', 'house', 'yard') for c in rect(x - 1, y - 1, w + 2, h + 2)): house(x, y, w, h, kind)
 
 # ---- which way each door looks: onto the widest open ground beside the house; the ones nobody opens too
-OPEN = ('street', 'plaza', 'yard', 'ground', 'court')
+OPEN = ('street', 'plaza', 'yard', 'ground', 'court', 'green')
 walk = lambda c: G.get(c) in OPEN + ('stair', 'view', 'gate')
 start = (10, 66)
 def reach():
@@ -122,7 +121,7 @@ def reach():
         x, y = q.pop()
         for d in ((1, 0), (-1, 0), (0, 1), (0, -1)):
             c = (x + d[0], y + d[1])
-            if c in seen or not walk(c): continue
+            if c in seen or not walk(c) or (G[c] == 'court') != (G.get((x, y)) == 'court'): continue
             if LV[c] != LV[x, y] and RAMP.get(c, RAMP.get((x, y))) not in (d, (-d[0], -d[1])): continue
             seen.add(c); q.append(c)
     return seen
@@ -145,7 +144,7 @@ for h in HOUSES:
     if best: h['side'], h['door'] = best[1], best[2]
     else: h['kind'] = 'shut'
 by = lambda k: next(h for h in HOUSES if h['kind'] == k)
-by('cross')['door2'] = ((40, 53), 'e'); by('pass')['door2'] = ((60, 36), 'n')
+by('cross')['door2'] = ((40, 53), 'e'); by('pass')['door2'] = ((60, 40), 'n')
 
 # ---- the Cartographer's map: floors, streets as strokes that follow the curve, walls, roofs, things
 W = W0 + OX
@@ -167,7 +166,11 @@ def arc(r, a0, a1, step=2.0):
     return [at(r, a0 + (a1 - a0) * i / n) for i in range(n + 1)]
 off = lambda deg, d, r0, r1: [(CX - r * math.cos(math.radians(deg)) + d * math.sin(math.radians(deg)), CY - r * math.sin(math.radians(deg)) - d * math.cos(math.radians(deg))) for r in (r0, r1)]
 
-FLOOR = {'out': 'e', 'wall': 'd', 'canal': 'g', 'street': 'd', 'farst': 'd', 'far': 'd', 'ground': 'd', 'crown': 'a', 'gate': 'm', 'plaza': 'n', 'yard': 'q',
+# the fence round the hidden court: along the street, then along the avenue, down to the bell tower
+_a = next(a / 10 for a in range(100, 300) if side(at(85.3, a / 10)[0] - .5, at(85.3, a / 10)[1] - .5, SIDE) < 6.1)
+_b = next(r / 10 for r in range(853, 600, -1) if off(SIDE, -6.1, r / 10, 1)[0][0] > 68.2 or off(SIDE, -6.1, r / 10, 1)[0][1] > 41)
+FENCE = [(57, 40.1)] + [at(85.3, a) for a in range(math.ceil(math.degrees(math.asin((CY - 40) / 85.3))), int(_a) + 1, 2)] + [at(85.3, _a), off(SIDE, -6.1, _b, 1)[0], (68.2, 41.1)]
+FLOOR = {'out': 'e', 'wall': 'd', 'green': 'e', 'street': 'd', 'farst': 'd', 'far': 'd', 'ground': 'd', 'crown': 'a', 'gate': 'm', 'plaza': 'n', 'yard': 'q',
          'view': 'a', 'court': 'a', 'stair': 'm', 'house': 'b'}
 MAT = {'inn': 'z', 'stable': 'm', 'barracks': 'p', 'bell': 'p', 'pass': 'z', 'hall': 'p', 'cross': 'p', 'baths': 'p'}
 ROOF = {'inn': 'tile', 'stable': 'thatch', 'barracks': 'slate', 'bell': 'slate', 'pass': 'tile', 'hall': 'slate', 'cross': 'slate', 'baths': 'slate'}
@@ -183,22 +186,28 @@ def compose():
             if sum(n) == 2 and n[0] != n[2]:
                 hd = (1 if n[1] else 0) if n[0] else (2 if n[1] else 3)
                 lk[f'd{x + OX},{y}'] = {'hc': floor, 'hd': hd}
-    corner(('plaza',), 'n', ('ground', 'street'), (44, 94)); corner(('canal',), 'g')
+    corner(('plaza',), 'n', ('ground', 'street'), (48, 94)); corner(('green',), 'e')
+    for c in CELLS:                      # what the streets cut off from the market is no longer paved
+        if G[c] == 'plaza' and c[1] > 104: t[c] = 'd'
     for c in CELLS:                      # grass in the yards, in patches
         if G[c] == 'out' and math.sin(c[1] * .31) * 1.5 + math.sin(c[1] * .13 + 2) * 2 + rng.random() > c[0] + 6: t[c] = 'ü' if math.sin(c[1] * .21 + 1) > -.2 else 'd'    # (the Rise's dry grass, by its road)
         elif t[c] == 'd' and G[c] != 'wall' and math.sin(c[0] * .55 + 1) + math.sin(c[1] * .47 + c[0] * .2) + rng.random() * .7 > .75: t[c] = 'e'
     # streets: the ring ones, the alleys, the ways up, the road outside
-    for r, w in ((117, 4.4), (88, 4)): stroke('cobble', w, arc(r, 75, -75), sm=1)
-    for a, b in ((SIDE - 3.6, -75), (75, SIDE + 3.6)): stroke('cobble', 3.4, arc(69, a, b), sm=1); stroke('cobble', 3.4, arc(53, a - (a < 60) * 1.1, b + (b > 0) * 1.1), sm=1)
-    stroke('cobble', 2, arc(106.3, 12.5, 25.5)); stroke('cobble', 1.6, arc(44.4, 23.5, -29))
+    for r, w in ((117, 4.4), (88, 4), (53, 3.4)): stroke('cobble', w, arc(r, 75, -75), sm=1)
+    for a, b in ((SIDE - 4.2, -75), (75, SIDE + 4.2)): stroke('cobble', 3.4, arc(69, a, b), sm=1)
+    stroke('cobble', 2, arc(106.3, 10.85, 26.7)); stroke('cobble', 1.6, arc(44.4, 23.5, -29))
     stroke('cobble', 4.6, off(-SIDE, 0, 30, 128)); stroke('cobble', 2.4, off(SIDE, 4.1, 34, 128)); stroke('cobble', 2.4, off(SIDE, -4.1, 34, 128))
-    stroke('dirt', 4, [(-OX, 67), (4, 67)]); stroke('cobble', 6, [(4, 67), (20, 67)]); stroke('cobble', 6, [(19, 73.9), (45, 73.9)]); stroke('cobble', 4, [(69, 65), (103, 65)])
-    for a, b, y in ((21, 53, 38), (71, 88, 47), (21, 55, 101), (73, 88, 93)): stroke('cobble', 2, [(a, y), (b, y)])
-    stroke('cobble', 3, [(42.6, 53.5), (48, 53.5)]); stroke('cobble', 2, [(31, 47), (38, 47), (38, 48.8)], sm=0)
-    for r, w in ((117, 4.6), (88, 4.2)): stroke('bridgeS', w, arc(r, SIDE - 3.4 * 57.3 / r, SIDE + 3.4 * 57.3 / r, .5))
-    stroke('bridgeS', 3.6, arc(53, SIDE - 3.8, SIDE + 3.8, .5), brk=2)
+    stroke('dirt', 4, [(-OX, 67), (4, 67)]); stroke('cobble', 6, [(7, 67), (18, 67)]); stroke('cobble', 6, [(20.3, 73.9), (47, 73.9)]); stroke('cobble', 4, [(69, 65), (110, 65)])
+    for a, b, y in ((22.2, 53, 38), (71, 87, 47), (23.5, 55, 101), (73, 88, 93)): stroke('cobble', 2, [(a, y), (b, y)])
+    stroke('cobble', 3, [(42.6, 53.5), (48, 53.5)]); stroke('cobble', 2, [(31.6, 47), (38, 47), (38, 48.8)], sm=0)
+    # a street's end is round: against a house, thin ones side by side square it off
+    row_ = lambda a, b, n: [a + (b - a) * i / (n - 1) for i in range(n)]
+    for y in row_(52.15, 54.85, 10): stroke('cobble', .3, [(41.2, y), (44, y)])
+    for x in row_(37.15, 38.85, 7): stroke('cobble', .3, [(x, 47.5), (x, 49.75)])
+    for y in row_(64.2, 69.8, 15): stroke('cobble', .4, [(4.2, y), (10, y)])    # (and under the gate, where the dirt road comes in)
+    stroke('palisadeL', .6, FENCE, sm=0)
     # the city wall: a walk between two parapets that follows the curve, with a tower every so often
-    for a, b in ((-31.5, -1.4), (1.4, 27.2), (30.8, 34)): stroke('bridgeS', 3, arc(WALL - 1, a, b, 1), nsh=0)
+    for a, b in ((-31.5, -1.4), (1.4, 34)): stroke('bridgeS', 3, arc(WALL - 1, a, b, 1), nsh=0)
     for a in (-26, -19.5, -13, -6.5, 6.5, 13, 19.5, 26.4, 32.8):
         x, y = at(WALL, a); x, y = round(x) - 2, round(y) - 2; add('roofKeep', x, y, 4, 4); TOWERS.append((x, y, 4, 4)); BUSY.update(rect(x - 1, y - 1, 6, 6))
     for y in (59, 70): add('roofKeep', 4, y, 5, 5); TOWERS.append((4, y, 5, 5)); BUSY.update(rect(3, y - 1, 7, 7))
@@ -236,8 +245,6 @@ def compose():
             lk[f'd{x + OX},{y}'] = {'hc': t[o], 'hd': (1 if low[1] else 0) if low[0] else (2 if low[1] else 3)}
     for h in HOUSES:
         for c in h['cells']: ck[c] = 0
-    for c in CELLS:
-        if G[c] == 'canal': ck[c] = 0
     for x, y, n, w in STAIRS: add('stairsStone', x, y, w, n, r=1, dir='up')
     outdoors()
     for h in HOUSES:
@@ -246,6 +253,27 @@ def compose():
     return dict(app='cartografo-de-mazmorras', version=1, name='Capital: gate and market', w=W, h=H, terrain=row(t, H, W, 'e'), lk=lk,
                 wh=row(wh, H + 1, W, '.'), wv=row(wv, H, W + 1, '.'), el=row(LV, H, W, 0), ck=row(ck, H, W, 0), fog='', objects=OBJ, order=1,
                 combat={'on': False, 'round': 1, 'turn': None}, light={'dark': False, 'auto': True}, floor0='Ground', grid=True, amb={}, blend=1, foam=1, createdAt=0, updatedAt=0)
+
+def ends(doc):
+    """Streets whose round end shows past the street, paving or house it meets: it bites into the ground there."""
+    roads = [o for o in doc['objects'] if o['k'] == 'r' and o['st'] in ('cobble', 'dirt', 'bridgeS')]
+    over = [(o['x'], o['y'], o['w'], o['h']) if o['t'] != 'stairsStone' else (o['x'], o['y'], o['h'], o['w']) for o in doc['objects']
+            if o['k'] == 'p' and o.get('w') and o.get('h') and (o['t'].startswith('roof') or o['t'] == 'stairsStone')]
+    def far(p, a, b):
+        dx, dy = b[0] - a[0], b[1] - a[1]; u = max(0, min(1, ((p[0] - a[0]) * dx + (p[1] - a[1]) * dy) / ((dx * dx + dy * dy) or 1)))
+        return math.hypot(p[0] - a[0] - u * dx, p[1] - a[1] - u * dy)
+    def hidden(p, me):
+        if not (0 <= p[0] < W and 0 <= p[1] < H) or doc['terrain'][int(p[1]) * W + int(p[0])] not in 'deü': return True
+        return any(x <= p[0] <= x + w and y <= p[1] <= y + h for x, y, w, h in over) or \
+            any(o is not me and any(far(p, a, b) <= o['w'] / 2 + .05 for a, b in zip(o['pts'], o['pts'][1:])) for o in roads)
+    out = []
+    for o in roads:
+        if o['w'] < 1 or o['st'] == 'bridgeS': continue
+        for e, q in ((o['pts'][0], o['pts'][1]), (o['pts'][-1], o['pts'][-2])):
+            a, r = math.atan2(e[1] - q[1], e[0] - q[0]), o['w'] / 2 - .1
+            n = sum(not hidden((e[0] + r * math.cos(a + math.radians(k)), e[1] + r * math.sin(a + math.radians(k))), o) for k in range(-80, 81, 5))
+            if n > 1: out.append((o['id'], round(e[0] - OX, 1), round(e[1], 1), n))
+    return out
 
 def free(x, y, w, h, kinds, gap=0):
     cs = rect(math.floor(x) - gap, math.floor(y) - gap, math.ceil(w) + 2 * gap, math.ceil(h) + 2 * gap)
@@ -269,18 +297,34 @@ def outdoors():
     add('questBoardTop', 52, 60, 3, 1); BUSY.update(rect(52, 59, 3, 3))
     for t, x, y, w, h, r in (('trCoachTeam', 25, 81, 2, 5, 0), ('trFarmCart', 29, 80, 2, 3, 0), ('trBarrelWagon', 32, 80, 2, 3, 0), ('haybale', 34, 85, 1, 1, 0), ('haybale', 34, 86, 1, 1, 0),
                              ('trough', 28, 93, 2, 1, 0), ('woodpile', 25, 93, 1, 1, 0), ('wheelbarrow', 31, 88, 1, 1, 0), ('crate', 33, 92, 1, 1, 0), ('crate', 32, 93, 1, 1, 0), ('barrel', 33, 93, 1, 1, 0),
-                             ('trHorseCart', 50, 86, 2, 5, 0), ('hatchIron', 63, 32, 1, 1, 0), ('crate', 60, 30, 1, 1, 0), ('barrel', 65, 34, 1, 1, 0), ('statue', 60, 111, 1, 1, 0),
+                             ('trHorseCart', 50, 86, 2, 5, 0), ('hatchIron', 62, 35, 1, 1, 0), ('crate', 58, 38, 1, 1, 0), ('barrel', 66, 39, 1, 1, 0), ('fireLampPost', 59, 34, 1, 1, 1), ('fireLampPost', 65, 37, 1, 1, 1), ('statue', 60, 111, 1, 1, 0),
                              ('gardenBench', 82, 71, 1, 2, 3), ('gardenBench', 82, 74, 1, 2, 3), ('tableBenches', 25, 55, 2, 2, 0), ('tableBenches', 27, 57, 2, 2, 0)):
         if all(c not in BUSY and G.get(c) in OPEN + ('view',) for c in rect(x, y, w, h)):
-            add(t, x, y, w if t == 'tableBenches' else None, r=r); BUSY.update(rect(x, y, w, h))
+            add(t, x, y, w if t == 'tableBenches' else None, r=r, **({'off': 1} if t == 'fireLampPost' else {})); BUSY.update(rect(x, y, w, h))
         else: print('no room for', t, x, y)
     for t, x, y, r in BARS: add('barricade', x, y, r=r); BUSY.update(rect(x, y, 2, 2))
+    # the north avenue: a hedge along its far side with a gap at each street, trees, benches and lamps between the two lanes
+    cross = lambda r: min(abs(r - q) for q in (117, 88, 53))
+    for i in range(int((127 - 37) / .8)):
+        r = 37 + i * .8; x, y = off(SIDE, 2.5, r, r)[0]
+        c = (math.floor(x), math.floor(y))
+        if c in LV and cross(r) > 2.6 and all(LV.get((c[0] + a, c[1] + b)) == LV[c] for a, b in ((1, 0), (-1, 0), (0, 1), (0, -1))): add('bush', x - .5, y - .5, r=i % 4); BUSY.add(c)
+    for i, r in enumerate(range(40, 127, 4)):
+        x, y = off(SIDE, -.4, r, r)[0]; x, y = round(x), round(y)
+        if cross(r) < 4: continue
+        t, w, h = (('tree', 2, 2), ('gardenBench', 2, 1), ('treeA', 2, 2), ('fireLampPost', 1, 1))[i % 4]
+        if free(x, y, w, h, ("green",)) and len({LV.get(q) for q in rect(x - 1, y - 1, w + 2, h + 2)}) == 1: add(t, x, y, **({'off': 1} if t == 'fireLampPost' else {})); BUSY.update(rect(x, y, w, h))
+    BUSY.update((math.floor(ax + (bx - ax) * i / 40) + d, math.floor(ay + (by_ - ay) * i / 40)) for (ax, ay), (bx, by_) in zip(FENCE, FENCE[1:]) for i in range(41) for d in (0, 1))
     lamp = 0
     for r, half in ((117, 2.7), (88, 2.5), (69, 2.2), (53, 2.2)):
         for k, a in enumerate(range(-27, 28, max(5, round(700 / r)))):
             x, y = at(r + half * (1 if k % 2 else -1), a); x, y = math.floor(x), math.floor(y)
             if G.get((x, y)) in ('ground', 'street', 'plaza') and (x, y) not in BUSY:
                 add('fireLampPost', x, y, r=1, **({'off': 1} if a > 8 else {})); BUSY.add((x, y)); lamp += 1    # toward the north they have gone out
+    for h in HOUSES:                                 # nothing grows in front of a door
+        for (x, y), s in ([(h['door'], h['side'])] if h.get('door') else []) + ([h['door2']] if h.get('door2') else []):
+            dx, dy = {'n': (0, -1), 's': (0, 1), 'w': (-1, 0), 'e': (1, 0)}[s]
+            BUSY.update((x + dx * i + dy * j, y + dy * i + dx * j) for i in (1, 2) for j in (-1, 0, 1))
     for c in CELLS:                                  # trees where the houses leave a gap, and the country outside
         x, y = c
         if G[c] == 'ground' and rng.random() < .16 and free(x, y, 2, 2, ('ground',)) and len({LV.get(q) for q in rect(x - 1, y - 1, 4, 4)}) == 1:
@@ -348,8 +392,8 @@ for h, k in zip(_row, ('baker', 'herbs', 'smith', 'books', 'home', 'cloth', 'sho
 
 # the borders, closed for now: stakes across each street (x, y, r) on the near side
 BARS = []
-for r, a in ((117, SIDE), (88, SIDE)):
-    x, y = at(r, a - 3.7 * 57.3 / r); BARS += [('bar', round(x) - 1 + i * 2, round(y + i * 1.1), 0) for i in (-1, 0, 1)]
+for r in (117, 88, 53):
+    x, y = at(r, SIDE + 2.3 * 57.3 / r); BARS += [('bar', round(x) - 1 + i * 2, round(y + i * 1.1), 0) for i in (-1, 0, 1)]
 for r in (117, 88, 69, 53):
     x, y = at(r, -SIDE - 3.1 * 57.3 / r); BARS += [('bar', round(x) - 1 + i * 2, round(y - i * 1.1), 0) for i in (-1, 0, 1)]
 
@@ -378,12 +422,15 @@ def data(sol):
     shut = {c for h in HOUSES if not h.get('trade') for c in h['cells']}
     opened = [h for h in HOUSES if h.get('trade')]
     inside = set().union(*(h['cells'] for h in opened))
-    rects = [box(*q, 0) for q in merge(shut)] + [box(*q, 1) for q in merge({c for c in CELLS if G[c] in ('canal', 'farst', 'far', 'crown')})]
+    rects = [box(*q, 0) for q in merge(shut)] + [box(*q, 1) for q in merge({c for c in CELLS if G[c] in ('farst', 'far', 'crown')})]
     rects += [box(*t, 0) for t in TOWERS]
     circles = []
     for a in [v / 2 for v in range(-63, 69)]:
         x, y = at(WALL - 1, a)
-        if not (64 <= y <= 70) and side(x - .5, y - .5, SIDE) > 2.6: circles.append([U(x + OX), U(y), U(1.5), 0])
+        if not (64 <= y <= 70): circles.append([U(x + OX), U(y), U(1.5), 0])
+    for (ax, ay), (bx, by_) in zip(FENCE, FENCE[1:]):
+        n = max(1, math.ceil(math.hypot(bx - ax, by_ - ay) / .4))
+        circles += [[U(ax + (bx - ax) * i / n + OX), U(ay + (by_ - ay) * i / n), U(.3), 0] for i in range(n + 1)]
     near = lambda x, y: (math.floor(x) - OX, math.floor(y)) in inside
     for x1, y1, x2, y2, k in sol['edges']:
         mx, my = (x1 + x2) / 2, (y1 + y2) / 2
@@ -415,7 +462,9 @@ def data(sol):
                            wings=[[U(h['x'] + a + OX), U(h['y'] + b), U(w), U(d)] for a, b, w, d in h['rr']],
                            doors=[dict(x=U(c[0] + OX + .5 + IN[s][0] * -.5), y=U(c[1] + .5 + IN[s][1] * -.5), rot=ROT[s]) for c, s in doors]))
     houses.append(dict(id='gate', roof='res://assets/capital/gate-arch.webp', x=U(4 + OX), y=U(63), w=U(5), h=U(8), margin=U(1), wings=[[U(4 + OX), U(64), U(5), U(6)]], doors=[]))
-    json.dump(dict(name='capgate', img='res://assets/maps/capgate.webp', w=W * T, h=H * T, walks=walks, rects=rects, circles=circles, places=[], roadEnds=[], exits=[], layout=None, heights=heights, tris=[], houses=houses),
+    json.dump(dict(name='capgate', img='res://assets/maps/capgate.webp', w=W * T, h=H * T, walks=walks, rects=rects, circles=circles, places=[], roadEnds=[], exits=[], layout=None, heights=heights, tris=[], houses=houses,
+                   lamps=[[U(o['x'] + .5), U(o['y'] + .5), o.get('off', 0)] for o in OBJ if o.get('t') == 'fireLampPost'],
+                   shut=[[U(h['x'] + a + OX), U(h['y'] + b), U(w), U(d)] for h in HOUSES if not h.get('trade') for a, b, w, d in h['rr']]),
               open('godot/zones/capgate.json', 'w'))
     print('solids:', len(rects), 'rects', len(circles), 'circles; houses you can enter:', [(h['id'], round(h['x'] / T), round(h['y'] / T)) for h in houses])
 
@@ -449,6 +498,7 @@ if __name__ == '__main__':
     lost = [c for c in CELLS if walk(c) and G[c] not in ('ground', 'court') and c not in SEEN and c[0] >= 0]
     print(len([h for h in HOUSES if h['kind'] != 'far']), 'houses; no door:', len([h for h in HOUSES if h['kind'] == 'shut']), '; streets nobody reaches:', len(lost))
     DOC = compose()
+    print('street ends that show:', ends(DOC) or 'none')
     json.dump(DOC, open('maps/capgate.carto.json', 'w', encoding='utf8'), ensure_ascii=False)
     if APP: pictures()
     if os.path.exists('test/capital/solids.json'): data(json.load(open('test/capital/solids.json', encoding='utf8')))

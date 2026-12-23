@@ -32,6 +32,9 @@ var provoked := false
 var hidden_t := 0.0
 var bark_at := -1e9
 var fade := 1.0
+## The sips of the capital (v0.96, world/lamps.gd): the element they last drank, and the lamp they are drinking (-1: none).
+var drank := ""
+var drinking := -1
 var no_death := false
 var say_text := ""
 var say_t := 0.0
@@ -135,6 +138,7 @@ func _draw() -> void:
 	if DeepHeart.is_it(self): return DeepHeart.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
+	if Lamps.is_sip(self): return Lamps.draw_sip(self)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)

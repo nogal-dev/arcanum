@@ -269,7 +269,7 @@ static func toward(at: Vector2, moved: Vector2, ways: Array) -> int:
 
 ## The things that can be conjured at, in the order they are looked at: a trouble, a broken channel you have found, a
 ## river, or simply where you stand (your own fires and stalks count as that).
-const PLACES := ["here", "trouble", "break", "crossing", "flood", "mirror"]
+const PLACES := ["here", "trouble", "break", "crossing", "flood", "mirror", "lamp"]
 const RING := 230.0
 const FLICK := 26.0
 
@@ -312,6 +312,9 @@ static func _doing(el: String, verb: String) -> Array:
 	if not fl.is_empty(): kin.call("flood", ArchiveData.ROOM, Save.d.notes.has("archive:" + fl["do"]), "river", fl.p, func(): Archive.conjure(el, fl))
 	if ArchiveBaths.answers(verb) and ArchiveBaths.found():
 		kin.call("mirror", ArchiveData.MIRROR_NAME, ArchiveBaths.tried(el), "mirror", ArchiveBaths.glass(), func(): ArchiveBaths.conjure(el))
+	# a street lamp of the capital (v0.96)
+	var la := Lamps.answers(el, verb)
+	if not la.is_empty(): kin.call("lamp", LampData.LAMP, Save.d.notes.has("lamp:" + el), "lamp", la.p, func(): Lamps.conjure(el, verb, la.i))
 	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
 	return out
 

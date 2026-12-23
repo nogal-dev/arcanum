@@ -122,6 +122,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to == "grip": Grip.press()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("deep:"): Deep.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:"): Archive.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("lamps:"): dialog.open(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("door:"): Settle.use_door(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)
 	elif e.is_action_pressed("debug"): debug.open()

@@ -24,7 +24,7 @@ static func where(n: Dictionary) -> Vector2:
 
 
 ## Gone indoors or fled: nobody to talk to.
-static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false)
+static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or Lamps.absent(id)
 
 
 var _labels: Node2D
@@ -76,11 +76,16 @@ func _process(dt: float) -> void:
 	for n in zone.def.get("npcs", []):
 		var me: Dictionary = Run.people[n.id]
 		if me.gone: continue
-		var home := Vector2(n.x, n.y)
+		# in bed, the night the capital's lamps die; those who are up may stand elsewhere (v0.96)
+		if Lamps.absent(n.id):
+			if _people.has(n.id): _people[n.id].visible = false
+			continue
+		var moved = Lamps.home(n.id)
+		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
-		var speed := KarmaData.SLIDE
+		var speed := 210.0 if Lamps.hurry(n.id) else KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
 		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:
@@ -260,6 +265,8 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 
 func _draw() -> void:
+	# (over the dark of the capital's night, v0.96)
+	_labels.z_index = 5 if Lamps.night(zone) else 0
 	_labels.queue_redraw()
 
 
@@ -313,7 +320,7 @@ func _draw_labels() -> void:
 		Look.wtext(L, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
 	for n in zone.def.get("npcs", []):
 		var me: Dictionary = Run.people[n.id]
-		if me.gone and not me.has("inside"): continue
+		if (me.gone and not me.has("inside")) or Lamps.absent(n.id): continue
 		var at: Vector2 = me.at
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()
