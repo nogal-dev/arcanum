@@ -1,18 +1,18 @@
-# Gente: las personas del Diario
+# Relaciones: las personas del Diario
 
 Propuesta (23 de diciembre), a partir de la idea del dueño. **Nada construido: es para que la corrija.** Los nombres de este documento son los que ya tiene el juego en español.
 
-![Guardián Tobin, con una misión pendiente](gente/tobin.jpg)
+![Guardián Tobin, con una misión pendiente](relaciones/tobin.jpg)
 
 ## La idea
 
-Una pestaña nueva en el Diario, **Gente**, al lado de Misiones. Cada persona con peso en la partida tiene su página: quién es, qué habéis hecho y qué tenéis entre manos. El juego será largo, y si alguien te manda con Wick dentro de diez horas, aquí recuerdas quién era.
+Una pestaña nueva en el Diario, **Relaciones**, al lado de Misiones. Cada persona con peso en la partida tiene su página: quién es, qué habéis hecho y qué tenéis entre manos. El juego será largo, y si alguien te manda con Wick dentro de diez horas, aquí recuerdas quién era.
 
 ## El Diario, por dentro
 
-El Diario ya existe: es la cinta verde del libro (tecla J), con Misiones, Hazañas, Notas de campo, Bestiario, Combos, Sellos y Conocimiento. Hace de contenedor, así que Gente es una sección más. Con ella son ocho, y caben.
+El Diario ya existe: es la cinta verde del libro (tecla J), con Misiones, Hazañas, Notas de campo, Bestiario, Combos, Sellos y Conocimiento. Hace de contenedor, así que Relaciones es una sección más. Con ella son ocho, y caben.
 
-Las ordenaría así: primero lo que te pasa (Misiones, Gente, Hazañas) y después lo que sabes (Notas de campo, Bestiario, Combos, Sellos, Conocimiento). Es casi el orden de hoy.
+Las ordenaría así: primero lo que te pasa (Misiones, Relaciones, Hazañas) y después lo que sabes (Notas de campo, Bestiario, Combos, Sellos, Conocimiento). Es casi el orden de hoy.
 
 Lo que no existe es un diario en el sentido de contar tu historia por orden. Podría ser otra sección más adelante, hecha con lo mismo que aquí se guarda.
 
@@ -30,11 +30,11 @@ Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una 
 
 - Son 18. Panaderos, sastres y guardias se quedan fuera hasta que tengan algo contigo. Entonces entran solos.
 - **Sin huecos con «?» ni contador**, al revés que en el Bestiario. La gente no es una colección, y un hueco te diría que falta alguien por conocer.
-- **Los forajidos con nombre van en el Bestiario** (dueño, 23 de diciembre): si solo los atrapas, los entregas o acabas con ellos, son enemigos. Uno entra en Gente el día que haya trato con él: lo sueltan, te lo encuentras y te pide algo, por ejemplo. Entonces su página empieza por lo que pasó entre vosotros, y la del Bestiario se queda como está.
+- **Los forajidos con nombre van en el Bestiario** (dueño, 23 de diciembre): si solo los atrapas, los entregas o acabas con ellos, son enemigos. Uno entra en Relaciones el día que haya trato con él: lo sueltan, te lo encuentras y te pide algo, por ejemplo. Entonces su página empieza por lo que pasó entre vosotros, y la del Bestiario se queda como está.
 
 ## Qué dice una página
 
-![La vieja Maren, con lo que ya hay en el juego](gente/maren.jpg)
+![La vieja Maren, con lo que ya hay en el juego](relaciones/maren.jpg)
 
 - **Arriba:** su retrato, su oficio, dónde encontrarle y desde cuándo os conocéis. Los retratos ya existen.
 - **Quién es:** lo que tu mago sabe, escrito de su mano. Empieza con una frase y crece con lo que vivís.
@@ -49,7 +49,7 @@ Cada misión de una cadena es un punto más del hilo. No diría cuántas quedan:
 
 ## La relación, cuando llegue
 
-![Cómo podría verse más adelante: las misiones marcadas como EJEMPLO son inventadas](gente/futuro.jpg)
+![Cómo podría verse más adelante: las misiones marcadas como EJEMPLO son inventadas](relaciones/futuro.jpg)
 
 - **Con palabras y no con una barra:** por ejemplo, *os conocéis*, *hay confianza*, *amistad*, y hacia el otro lado *distancia* y *no quiere verte*. Una barra convierte a las personas en un número que rellenar; pocos pasos grandes encajan mejor con el resto del juego.
 - **Sube por lo que hacéis juntos**, no por hablar muchas veces ni por regalos.
@@ -72,5 +72,5 @@ Lo importante es **empezar a apuntar desde ahora** lo que pasa con cada persona:
 
 ## Lo que tienes que decidir tú
 
-- **¿El nombre?** Recomiendo «Gente»: es corto y suena a diario. «Personajes» suena a menú.
+- **¿El nombre?** El dueño prefiere «Relaciones» a «Gente», que suena poco a juego (23 de diciembre). Otra opción: «Vínculos». En las páginas de ejemplo aún pone «Gente».
 - **¿La relación con palabras o con un nivel que se vea subir?** Recomiendo palabras. No hace falta decidirlo todavía.
