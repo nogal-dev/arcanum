@@ -6,9 +6,6 @@ extends Button
 
 const BRASS := [Color("#f0d48c"), Color("#c9a65a"), Color("#8a6930")]
 const EDGE := Color("#3d2a0e")
-## How far down the book it is, open and closed.
-const DOWN := .64
-
 var shut := false
 var leather := Color.RED
 var _hover := false
@@ -26,10 +23,16 @@ func _ready() -> void:
 	_brass = brass_tex()
 
 
-## Where it goes on a book of this size, before it is added to it.
+## Halfway down a book of this size, as they are on real ones. (Closed, it stops short of the circle of runes.)
 func place(book: Vector2) -> void:
-	size = Vector2(Kit.px(130 if shut else 178), Kit.px(54))
-	position = Vector2(book.x + Kit.px(14) - size.x if shut else book.x - Kit.px(25), book.y * DOWN)
+	size = Vector2(Kit.px(96) if shut else _long(), Kit.px(54))
+	position = Vector2(book.x + Kit.px(14) - size.x if shut else book.x - Kit.px(25), (book.y - size.y) / 2)
+
+
+## Open, no longer than its words need.
+func _long() -> float:
+	var f := Look.BODY_BOLD
+	return Kit.px(26 + 7 + 10 + 8 + 40) + f.get_string_size(tr("Close"), HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(16)).x + f.get_string_size(Controls.prompt("book"), HORIZONTAL_ALIGNMENT_LEFT, -1, Kit.fs(10)).x
 
 
 func _draw() -> void:
@@ -147,7 +150,7 @@ func _loose() -> void:
 	_loop(self, tip, leather.lerp(Color.BLACK, .8), 1.4 * s)
 	draw_line(Vector2(6 * s, y0 + 1.6 * s), Vector2(x0, y0 + 1.6 * s), Color(1, .9, .8, .35), 1.4 * s, true)
 	for y in [y0 + 6 * s, y1 - 6 * s]:
-		var x := 30 * s
+		var x := 25 * s
 		while x < x0 - 6 * s:
 			draw_line(Vector2(x, y), Vector2(x + 5 * s, y), Color("#ecd9a6", .85), 1.5 * s, true)
 			x += 9 * s
@@ -155,7 +158,7 @@ func _loose() -> void:
 	_end(Vector2(x0, h / 2), 1)
 	var fs := Kit.fs(16)
 	var t := tr("Close")
-	var x := 33 * s
+	var x := 26 * s
 	draw_string(Look.BODY_BOLD, Vector2(x, h / 2 + fs * .34), t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color("#f6dc98"))
 	x += Look.BODY_BOLD.get_string_size(t, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x + 7 * s
 	var key := Controls.prompt("book")

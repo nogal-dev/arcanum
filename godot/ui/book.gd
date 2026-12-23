@@ -452,7 +452,7 @@ func _add_leaves(on: Control, from: float, top: float, h: float, edge: float, ac
 
 func _add_ribbon(on: Control, s: String, from: float, edge: float, active: String, leaves: float) -> void:
 	# (how far down the book, how much longer than its words need, how tilted)
-	var spot: Array = {"spells": [.115, 8, -1.6], "self": [.235, 0, 1.3], "journal": [.385, 14, -.7]}[s]
+	var spot: Array = {"spells": [.115, 8, -1.6], "self": [.21, 0, 1.3], "journal": [.33, 14, -.7]}[s]
 	var rb := Ribbon.new()
 	rb.sec = s
 	rb.on = s == active
@@ -463,7 +463,7 @@ func _add_ribbon(on: Control, s: String, from: float, edge: float, active: Strin
 	rb.tucked = Kit.px(12)
 	rb.lip = edge - from + rb.tucked
 	rb.drop = leaves - from + rb.tucked
-	rb.size = Vector2(rb.long() + Kit.px(spot[1]), Kit.px(42))
+	rb.size = Vector2(rb.long() + Kit.px(spot[1]), Kit.px(38))
 	rb.position = Vector2(from - rb.tucked, on.size.y * spot[0])
 	rb.rotation = deg_to_rad(spot[2])
 	rb.pressed.connect(func():
@@ -603,7 +603,7 @@ class Ribbon:
 	var tucked := 0.0
 	var drop := 0.0
 	var lip := 28.0
-	const NOTCH := 16.0
+	const NOTCH := 14.0
 	var sec := ""
 	var on := false
 	var color := Color.RED
@@ -614,6 +614,9 @@ class Ribbon:
 
 	func _ready() -> void:
 		flat = true
+		# (the theme's margins and letters would make it taller than asked)
+		for k in ["normal", "hover", "pressed", "focus", "disabled", "hover_pressed"]: add_theme_stylebox_override(k, StyleBoxEmpty.new())
+		add_theme_font_size_override("font_size", 1)
 		texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		focus_mode = FOCUS_NONE
 		mouse_default_cursor_shape = CURSOR_POINTING_HAND
@@ -635,8 +638,8 @@ class Ribbon:
 		var c := color.lightened(.08) if _hover else color
 		draw_colored_polygon(poly, c)
 		# cloth: its threads, a hem woven tighter along each side, and two soft folds
-		for k in range(1, 14): draw_line(Vector2(0, k * h / 14), Vector2(w - NOTCH * s * (1 - absf(k / 7.0 - 1)) - 1.5 * s, k * h / 14), Color(0, 0, 0, .07) if k % 2 else Color(1, 1, 1, .045), 1, true)
-		for y in [4.5 * s, h - 4.5 * s]: draw_line(Vector2(0, y), Vector2(w - 5 * s, y), Color(c.darkened(.4), .55), 1, true)
+		for k in range(1, 10): draw_line(Vector2(0, k * h / 10), Vector2(w - NOTCH * s * (1 - absf(k / 5.0 - 1)) - 1.5 * s, k * h / 10), Color(0, 0, 0, .07) if k % 2 else Color(1, 1, 1, .045), 1, true)
+		for y in [3.5 * s, h - 3.5 * s]: draw_line(Vector2(0, y), Vector2(w - 5 * s, y), Color(c.darkened(.4), .55), 1, true)
 		for q in [[.52, .1], [.8, .08]]:
 			var fx: float = lip + (w - lip) * q[0]
 			_shade(fx - 9 * s, fx, 0, q[1])
@@ -680,7 +683,7 @@ class Ribbon:
 			"spells": Icons.draw(self, "orb", c, Kit.px(18), Color.WHITE)
 			"self":
 				_tex = load("res://assets/people/%s.png" % _sprite())
-				var s := Kit.px(30)
+				var s := Kit.px(28)
 				# (the mage alone, without the empty margin of the picture: their middle is at (71, 72))
 				draw_texture_rect_region(_tex, Rect2(c - Vector2.ONE * s / 2, Vector2.ONE * s), Rect2(25, 26, 92, 92))
 			"journal":
