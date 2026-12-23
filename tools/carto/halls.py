@@ -9,7 +9,7 @@ Squares are 48 units. Positions that matter in play match godot/data/hall_data.g
 """
 import json, os, random, subprocess, sys
 T, PX = 48, 64
-SOLID = {'potionRack': (2, 1), 'quenchTub': (1, 1), 'plankStack': (2, 1), 'dwOreHeap': (1, 1), 'coal': (1, 1), 'amphorae': (1, 1), 'wheelbarrow': (1, 1)}
+SOLID = {'potionRack': (2, 1), 'quenchTub': (1, 1), 'plankStack': (2, 1), 'dwOreHeap': (1, 1), 'coal': (1, 1), 'amphorae': (1, 1), 'wheelbarrow': (1, 1), 'haybale': (1, 1), 'mineWinch': (2, 2), 'shieldRack': (1, 1), 'armorStand': (1, 1), 'weaponCrate': (1, 1)}
 HALLS = {
     'foundry': dict(
         size=(34, 25),
@@ -62,6 +62,23 @@ HALLS = {
             ('potionRack', 3, 7.4, dict(r=1)), ('potionRack', 3, 10, dict(r=1)), ('potionRack', 3, 12.6, dict(r=1)), ('potionRack', 16, 7.4, dict(r=3)), ('potionRack', 16, 10, dict(r=3)),
             ('potionRack', 4.4, 17, dict(r=2)), ('potionRack', 7.4, 17, dict(r=2)), ('potionRack', 10.4, 17, dict(r=2)), ('potionRack', 13.4, 17, dict(r=2)),
             ('crate', 16, 17, {}), ('stairsWoodRail', 22.6, 12.4, dict(w=2, h=4, r=2, dir='down')), ('potionRack', 18, 11, {}), ('desk', 18.2, 17, dict(r=2)), ('barrel', 17.1, 17, {}),
+        ]),
+    # The proving house: one long hall for the rams, with a stone to stand on, straw behind it both ways, and Stane's office.
+    # The rams, their chains and the brass lines are Godot's (world/proving.gd); their places match data/proof_data.gd.
+    'proof': dict(
+        size=(30, 23),
+        rooms=[(3, 3, 19, 17, 'a'), (22, 3, 5, 8, 'b'), (22, 11, 5, 9, 'a')],
+        gaps=[(27, 14, 2, 'v'), (22, 13, 4, 'v'), (24, 11, 1, 'h')], step=(27, 14, 1, 2),
+        things=[
+            ('mineWinch', 3.2, 7.2, {}), ('mineWinch', 16.2, 3.2, {}),
+            ('haybale', 17.69, 9.51, dict(r=0)), ('haybale', 17.71, 10.22, dict(r=0)), ('haybale', 17.68, 10.94, dict(r=0)), ('haybale', 17.76, 11.68, dict(r=0)), ('haybale', 17.75, 12.32, dict(r=0)), ('haybale', 17.72, 13.03, dict(r=0)), ('haybale', 17.69, 13.71, dict(r=0)), ('haybale', 18.54, 9.91, dict(r=0)), ('haybale', 18.60, 10.60, dict(r=0)), ('haybale', 18.60, 11.24, dict(r=0)), ('haybale', 18.55, 11.98, dict(r=0)), ('haybale', 18.59, 12.71, dict(r=0)), ('haybale', 18.61, 13.33, dict(r=0)), ('haybale', 18.58, 14.09, dict(r=0)), ('haybale', 11.55, 15.87, dict(r=1)), ('haybale', 12.25, 15.86, dict(r=1)), ('haybale', 12.99, 15.94, dict(r=1)), ('haybale', 13.65, 15.88, dict(r=1)), ('haybale', 14.39, 15.91, dict(r=1)), ('haybale', 15.09, 15.93, dict(r=1)), ('haybale', 15.75, 15.89, dict(r=1)), ('haybale', 11.88, 16.74, dict(r=1)), ('haybale', 12.54, 16.73, dict(r=1)), ('haybale', 13.30, 16.70, dict(r=1)), ('haybale', 13.92, 16.76, dict(r=1)), ('haybale', 14.65, 16.75, dict(r=1)), ('haybale', 15.37, 16.73, dict(r=1)), ('haybale', 16.12, 16.72, dict(r=1)), ('haybale', 19.5, 10.4, dict(r=1)), ('haybale', 17.0, 17.5, dict(r=0)),
+            ('hay', 16.4, 14.7, {}), ('hay', 17.2, 8.5, dict(r=1)), ('hay', 11, 16.4, dict(r=2)), ('hay', 16.3, 16, dict(r=3)), ('hay', 19.8, 12.4, dict(r=1)),
+            ('shieldRack', 3, 3, {}), ('shieldRack', 4.1, 3, {}), ('shieldRack', 5.2, 3, dict(r=1)), ('armorStand', 7, 3, {}), ('armorStand', 8.4, 3, {}), ('shieldRack', 19, 3, dict(r=1)), ('shieldRack', 20.2, 3, {}), ('armorStand', 21, 4.4, dict(r=1)),
+            ('crate', 3, 19, {}), ('barrel', 4.1, 19, {}), ('crate', 5.3, 19, {}), ('plankStack', 6.8, 19, dict(r=2)), ('plankStack', 9.2, 19, dict(r=2)), ('barrel', 3, 17.9, {}), ('scorch', 7.4, 15.4, {}), ('scorch', 9.6, 5, dict(r=1)),
+            ('crate', 20.9, 19, {}), ('crate', 19.8, 19, {}), ('barrel', 18.7, 19, {}),
+            # the office: what didn't stand, and the stamp
+            ('smithBench', 23, 3, {}), ('shieldRack', 25.4, 3, {}), ('shieldRack', 26, 4.2, {}), ('weaponCrate', 26, 9.6, {}), ('desk', 22, 6, dict(r=3)), ('chest', 22, 3, {}), ('armorStand', 26, 6.6, {}), ('crate', 22, 9.8, {}),
+            ('crate', 26, 19, {}), ('barrel', 24.9, 19, {}), ('armorStand', 22.2, 19, {}), ('shieldRack', 23.5, 19, dict(r=2)), ('barrel', 26, 11.1, {}),
         ]),
 }
 

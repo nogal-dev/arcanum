@@ -55,6 +55,18 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Los trozos rotos son triángulos muy iguales.
 - El tejado cubre una esquina que a la planta alta le falta.
 
+## Capital: la casa de pruebas (tres revisiones, 23 de diciembre)
+
+- El ariete pequeño del norte retrocede algo menos de lo que avanza. *No cabe más: detrás está la pared.*
+- Los fardos van todos rectos y con huecos: recuerdan a cajas. *Nuestra herramienta solo coloca piezas en ángulo recto.*
+- Al caer en la paja, los fardos no se mueven ni se rompen, y el mago no se tumba. *Van pintados en el suelo, y no hay dibujo del mago tumbado.*
+- Las mitades de la Abuela enseñan astillas grandes, como dientes.
+- La cabeza de la Abuela crece un poco al romperse, y en la calle es más pequeña que en la nave.
+- Con el ariete adelantado se amontonan las cadenas.
+- El pedestal queda cerca del pilar del portón. *Media casilla más allá pasa la gente de la avenida.*
+- El torno enseña una cadena gruesa de frente que no va a ninguna parte. *Pieza del Cartógrafo. Sin pedir.*
+- Las hojas del portón quedan flotando sobre los escalones. *Pasa en todos los portones.*
+
 ## Piezas del Cartógrafo
 
 - La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *Está por todo el juego. Sin pedir.*

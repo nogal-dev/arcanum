@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -40,6 +40,7 @@ const WHERE := {
 	"gate_sergeant": "the capital, west gate",
 	"founder": "the capital, the foundry",
 	"glassblower": "the capital, the glassworks",
+	"prover": "the capital, the proving house",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -67,6 +68,7 @@ const WHO := {
 	"urchin": [["", "The boy who holds Old Wick's ladder. Everybody saw him by the lamps, and nobody asked him."]],
 	"founder": [["", "Casts bells in the capital's workshops, and shouts at whoever goes near one."]],
 	"glassblower": [["", "Blows glass in the capital's workshops, and always two of everything."]],
+	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"gate_sergeant": [["", "Commands the guard at the capital's west gate."]],
 }
 
@@ -102,6 +104,8 @@ const HEARD := {
 	"ottar_credit": {"about": "founder", "from": "patternmaker", "line": "First I draw it, then I carve it in wood, then he buries it in clay and takes the credit.", "say": "I draw it and carve it in wood, and he buries it in clay and takes the credit."},
 	"ilvo_lamps": {"about": "glassblower", "from": "glassblower", "line": "Every lamp in the market has a pane of mine in it. I was sorry to see them dark.", "say": "There is a pane of his in every lamp of the market."},
 	"ilvo_sings": {"about": "glassblower", "from": "glass_girl", "line": "He sings while it cools. He thinks nobody hears.", "say": "He sings while the glass cools, and thinks nobody hears."},
+	"stane_toe": {"about": "prover", "from": "prover", "line": "I've broken four hundred shields and one toe. The toe was the shield's fault.", "say": "He has broken four hundred shields and one toe. He blames the shield."},
+	"stane_breaks": {"about": "prover", "from": "proof_hand", "line": "He says you learn more from the ones that break. He says it every time one breaks.", "say": "He says you learn more from the ones that break. He says it every time one breaks."},
 	"nit_marbles": {"about": "urchin", "from": "urchin", "line": "Ilvo pays me in marbles. And in coppers.", "say": "Ilvo pays him in marbles, and in coppers."},
 	"aldith_roofs": {"about": "gate_sergeant", "from": "gate_sergeant", "line": "Welcome to the capital. Keep your magic off the roofs and we'll get along.", "say": "As long as my magic stays off the roofs, we'll get along."},
 }
@@ -120,6 +124,7 @@ const QUESTS := {
 	"a_fear": ["Somewhere has to learn to be afraid of me.", "They bar their doors when they see me coming."],
 	"lamps": ["Every night the lamps go out, and their light runs off under the street.", "Somebody had cut the pipe under the court. The lamps burn again."],
 	"glass": ["He is blowing the glass of a lantern, and needs my breath to keep it at its point.", "It waits in the window upstairs, with my element in it."],
+	"ram": ["He tests shields with a ram, and had never had one like mine to hit.", "The Grandmother's head stands by the gate, with my shield's mark in the iron."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
 const QUEST_READY := "It's done. I have to go back and say so."
@@ -168,6 +173,7 @@ const LOG := {
 	"vouch": ["I spoke up for Nit", "The boy went home, and I was left with the job of finding what was really behind it."],
 	"throw": ["He taught me to throw", "I was doing it from the shoulder, it seems."],
 	"breath": ["He taught me to hold and to let go", "Mostly to let go."],
+	"stand": ["He taught me to stand", "With my feet, not with my arm."],
 	"nit:glass": ["He works for Ilvo now", "He turns the pipe until the lamps need lighting."],
 	"nit:sweeps": ["He sweeps the foundry now", "He doesn't look up when I come in."],
 	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
@@ -180,4 +186,4 @@ const ERRAND := {
 }
 
 ## What someone has taught you, for the top of the page: noted thing -> its name (or a form's).
-const TAUGHT := {"l:nova": "Nova", "l:lance": "Lance", "l:shield": "Shield", "l:channel": "Channel", "l:element": "a second element", "runes": "runes", "throw": "to throw", "breath": "to hold and let go"}
+const TAUGHT := {"l:nova": "Nova", "l:lance": "Lance", "l:shield": "Shield", "l:channel": "Channel", "l:element": "a second element", "runes": "runes", "throw": "to throw", "breath": "to hold and let go", "stand": "to stand firm"}

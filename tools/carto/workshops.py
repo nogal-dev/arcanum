@@ -91,7 +91,7 @@ shop('dyers', 95, 58, 8, 4, 'n', things=FURN(('washtub', 0, 1, {'r': 0}), ('wash
 shop('mill', 90, 43, 6, 6, 's')
 for x, y in rect(90, 43, 6, 6): LV[x, y] = 1
 for x, y in ((86, 85), (47, 33), (101, 32)): house(x, y, 4, 4, 'valve')
-shop('proof', 111, 80, 4, 4, 'w', things=FURN(('weaponRack', 1, 0), ('shieldRack', 0, 3, {'r': 2}), ('armorStand', 3, 0), ('chest', 3, 3), ('smithBench', 3, 1, {'r': 1})))
+shop('proof', 104, 79, 11, 6, 'e', door=(114, 81))      # (over the yard where it used to shoot at targets: the rams want a roof)
 put('plaza', [c for c in rect(61, 54, 14, 6) if rad(*c) > 71 and rad(*c) < 88]); put('yard', rect(48, 69, 11, 9)); put('yard', rect(103, 79, 8, 6)); put('yard', rect(45, 64, 4, 5))
 
 def fits(x, y, w, h, over):
@@ -216,8 +216,6 @@ def outdoors():
         ('churchBell', 34, 63, 1, 1, 0),
         # the kilns' yard
         ('smallFurnace', 49, 70, 3, 3, 0), ('smallFurnace', 53, 70, 3, 3, 0), ('smallFurnace', 51, 74, 3, 3, 0), ('amphorae', 55, 74, 1, 1, 0), ('amphorae', 55, 75, 1, 1, 1), ('vessel', 49, 76, 1, 1, 0), ('coal', 49, 74, 1, 1, 0), ('coal', 48, 75, 1, 1, 0), ('woodpile', 48, 74, 1, 1, 0),
-        # the proving yard
-        ('elTarget', 104, 79, 1, 1, 0), ('elTarget', 106, 79, 1, 1, 0), ('elTarget', 108, 79, 1, 1, 0), ('armorStand', 103, 83, 1, 1, 0), ('shieldRack', 103, 84, 1, 1, 0), ('weaponCrate', 109, 84, 1, 1, 0),
         # the square: ore for sale, a finished anvil on show, carts
         ('greatAnvil', 58, 65, 3, 3, 0), ('dwOreStall', 51, 56, 3, 2, 0), ('trDwWagon', 54, 59, 2, 3, 0), ('plankStack', 62, 60, 2, 1, 0), ('gardenBench', 57, 61, 2, 1, 0), ('gardenBench', 62, 66, 2, 1, 0), ('dwOreCart', 50, 58, 1, 1, 0),
         # the dock
@@ -330,7 +328,7 @@ def data(sol):
     for (x, y), f in BENCHES:
         a = math.radians(CAN + f); circles += [[U(x + math.sin(a) * d), U(y + math.cos(a) * d), U(.4), 1] for d in (-.65, 0, .65)]
     tris = [[U(v) for v in q] + [1] for q in water()]
-    walks = [line(round_dock(arcs(r, 29 + 7 * 57.3 / r, 88, 1 if r > 110 else 3))) for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [line(q) for q in ([(28, 51), (57, 51)], [(29, 64), (57, 64)], [(93, 55), (93, 102)], [(CX - 1, 30), (CX - 1, 112)], [(CX + 1, 112), (CX + 1, 30)], [(106, 44), (106, 74)])]
+    walks = [line(round_dock(arcs(r, 29 + 7 * 57.3 / r, 88, 1 if r > 110 else 3))) for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [line(q) for q in ([(28, 51), (57, 51)], [(29, 64), (57, 64)], [(93, 55), (93, 102)], [(CX - .1, 30), (CX - .1, 112)], [(CX + 1.4, 112), (CX + 1.4, 30)], [(106, 44), (106, 74)])]
     houses = town_houses(opened, 'work')
     smoke = [[U(o['x'] + o['chx'] + .5), U(o['y'] + o['chy'] + .5)] for o in OBJ if o.get('chim') and not str(o['id']).startswith('w')]
     flow = dict(canals=[dict(pts=line([P(r, CAN) for r in range(35, 105, 2)]), w=U(WIDE)), dict(pts=line(arcs(HIGH_R, CAN + 1.6, 97, 2)), w=U(HIGH_W)), dict(pts=line(arcs(LOW_R, 64, 97, 2)), w=U(WIDE))], dock=[U(DOCK[0]), U(DOCK[1]), U(DOCK_R)], crane=[U(CRANE[0]), U(CRANE[1])], benches=[[U(x), U(y), round(math.degrees(math.atan2(math.cos(math.radians(CAN + f)), math.sin(math.radians(CAN + f)))), 1)] for (x, y), f in BENCHES],
