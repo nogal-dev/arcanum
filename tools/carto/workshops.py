@@ -211,11 +211,12 @@ def outdoors():
             BUSY.update((x + dx * i + dy * j, y + dy * i + dx * j) for i in (1, 2) for j in (-1, 0, 1))
     dx, dy = round(DOCK[0]), round(DOCK[1])
     for (x, y), _ in BENCHES + [(CRANE, 0)]: BUSY.update(rect(round(x) - 1, round(y) - 1, 2, 2))      # (the benches and the crane are laid in Godot: they stand at any angle, and it turns)
+    BUSY.update(c for q in ((49, 70, 3, 3), (53, 70, 3, 3), (51, 74, 3, 3), (55, 74, 1, 2), (49, 76, 1, 1), (49, 74, 1, 1), (48, 74, 1, 1)) for c in rect(*q))      # the kilns' yard stays clear: Godot lays the three kilns (tools/carto/kilns.py)
     spots = [  # t, x, y, w, h, r
         # the foundry's gate: a bell on show (Godot draws the gate)
         ('churchBell', 34, 63, 1, 1, 0),
         # the kilns' yard
-        ('smallFurnace', 49, 70, 3, 3, 0), ('smallFurnace', 53, 70, 3, 3, 0), ('smallFurnace', 51, 74, 3, 3, 0), ('amphorae', 55, 74, 1, 1, 0), ('amphorae', 55, 75, 1, 1, 1), ('vessel', 49, 76, 1, 1, 0), ('coal', 49, 74, 1, 1, 0), ('coal', 48, 75, 1, 1, 0), ('woodpile', 48, 74, 1, 1, 0),
+        ('amphorae', 57, 73, 1, 1, 0), ('amphorae', 58, 73, 1, 1, 1), ('vessel', 52, 77, 1, 1, 0), ('coal', 48, 75, 1, 1, 0),
         # the square: ore for sale, a finished anvil on show, carts
         ('greatAnvil', 58, 65, 3, 3, 0), ('dwOreStall', 51, 56, 3, 2, 0), ('trDwWagon', 54, 59, 2, 3, 0), ('plankStack', 62, 60, 2, 1, 0), ('gardenBench', 57, 61, 2, 1, 0), ('gardenBench', 62, 66, 2, 1, 0), ('dwOreCart', 50, 58, 1, 1, 0),
         # the dock
@@ -223,7 +224,7 @@ def outdoors():
         # the dyers' cloth by the high canal
         ('clothesline', 99, 63, 3, 1, 0), ('clothesline', 88, 60, 3, 1, 0), ('washtub', 103, 59, 1, 2, 0)]
     for t, x, y, w, h, r in spots:
-        if all(c not in BUSY and G.get(c) in OPEN for c in rect(x, y, w, h)): add(t, x, y, w if t == 'clothesline' else None, r=r, **({'efe': 'fed'} if t == 'smallFurnace' else {})); BUSY.update(rect(x, y, w, h))
+        if all(c not in BUSY and G.get(c) in OPEN for c in rect(x, y, w, h)): add(t, x, y, w if t == 'clothesline' else None, r=r); BUSY.update(rect(x, y, w, h))
         else: print('no room for', t, x, y, [G.get(c) for c in rect(x, y, w, h)][:4])
     for r, w in list(RINGS) + [(LANE, 2.4)]:        # the gardens are closed yet
         x, y = CX + 4, CY + math.sqrt(r * r - 16); n = round(w / 2 + .4)

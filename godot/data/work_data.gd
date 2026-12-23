@@ -19,7 +19,7 @@ const NOISES := [
 	{"at": [72, 34], "id": "mallet", "beat": .4, "n": 3, "rest": 9.0, "db": -4, "pitch": 1.1},
 ]
 ## Fires that roar: the foundry, the kilns, the glass furnaces.
-const FIRES := [[37.5, 57], [52, 73], [57.5, 37.5]]
+const FIRES := [[37.5, 57], [51, 73.5], [57.5, 37.5]]
 ## How far a fire, a canal and a fall carry, in units.
 const FIRE_FAR := 620.0
 const WATER_FAR := 520.0

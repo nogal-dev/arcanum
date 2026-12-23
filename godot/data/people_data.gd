@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -42,6 +42,7 @@ const WHERE := {
 	"glassblower": "the capital, the glassworks",
 	"prover": "the capital, the proving house",
 	"wiredrawer": "the capital, the wire house",
+	"potter": "the capital, the kilns' yard",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -71,6 +72,7 @@ const WHO := {
 	"glassblower": [["", "Blows glass in the capital's workshops, and always two of everything."]],
 	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"wiredrawer": [["", "Pulls wire in the longest house of the workshops. Thirty years at it, and he still listens to every length."]],
+	"potter": [["", "Fires the tiles of half the city in three wood kilns, and talks to them as if they were mules."]],
 	"gate_sergeant": [["", "Commands the guard at the capital's west gate."]],
 }
 
@@ -110,6 +112,9 @@ const HEARD := {
 	"stane_breaks": {"about": "prover", "from": "proof_hand", "line": "He says you learn more from the ones that break. He says it every time one breaks.", "say": "He says you learn more from the ones that break. He says it every time one breaks."},
 	"yorre_house": {"about": "wiredrawer", "from": "wiredrawer", "line": "Why is the house so long? You try drawing a straight wire round a corner.", "say": "The house is that long because a wire can't be drawn straight round a corner."},
 	"yorre_plates": {"about": "wiredrawer", "from": "wiredrawer", "line": "I kept your three plates. I polish them on Sundays.", "say": "He keeps my three plates, and polishes them on Sundays."},
+	"madda_roofs": {"about": "potter", "from": "potter", "line": "Red tiles, blue tiles, brown tiles. Look up in any street of this city: that's me.", "say": "Look up in any street of the capital, she says: that's her."},
+	"madda_soup": {"about": "potter", "from": "canteen_cook", "line": "Madda swears the tiles are nearly done. She's been swearing since autumn.", "say": "She has been swearing since autumn that the canteen's tiles are nearly done."},
+	"madda_listen": {"about": "potter", "from": "potter", "line": "They still breathe together. Some nights I stand in the middle, just to listen.", "say": "Some nights she stands in the middle of the three kilns, just to listen to them."},
 	"nit_marbles": {"about": "urchin", "from": "urchin", "line": "Ilvo pays me in marbles. And in coppers.", "say": "Ilvo pays him in marbles, and in coppers."},
 	"aldith_roofs": {"about": "gate_sergeant", "from": "gate_sergeant", "line": "Welcome to the capital. Keep your magic off the roofs and we'll get along.", "say": "As long as my magic stays off the roofs, we'll get along."},
 }
@@ -130,6 +135,7 @@ const QUESTS := {
 	"glass": ["He is blowing the glass of a lantern, and needs my breath to keep it at its point.", "It waits in the window upstairs, with my element in it."],
 	"ram": ["He tests shields with a ram, and had never had one like mine to hit.", "The Grandmother's head stands by the gate, with my shield's mark in the iron."],
 	"wire": ["He needs three holes that look at each other, and has never got them.", "The boatmen's lunch goes over the canal on a wire that ran through my three holes."],
+	"kilns": ["Her three kilns breathe each at its own pace, and need one breath for all three.", "They still breathe together. Tiles with my element's sheen keep the rain out of the canteen's soup."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
 const QUEST_READY := "It's done. I have to go back and say so."
@@ -180,6 +186,7 @@ const LOG := {
 	"breath": ["He taught me to hold and to let go", "Mostly to let go."],
 	"stand": ["He taught me to stand", "With my feet, not with my arm."],
 	"past": ["He taught me to look past what I hit", "To what is behind it."],
+	"ground": ["She taught me to choose my ground", "First the place, and then the breath."],
 	"nit:glass": ["He works for Ilvo now", "He turns the pipe until the lamps need lighting."],
 	"nit:sweeps": ["He sweeps the foundry now", "He doesn't look up when I come in."],
 	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
@@ -192,4 +199,4 @@ const ERRAND := {
 }
 
 ## What someone has taught you, for the top of the page: noted thing -> its name (or a form's).
-const TAUGHT := {"l:nova": "Nova", "l:lance": "Lance", "l:shield": "Shield", "l:channel": "Channel", "l:element": "a second element", "runes": "runes", "throw": "to throw", "breath": "to hold and let go", "stand": "to stand firm", "past": "to look past what you hit"}
+const TAUGHT := {"l:nova": "Nova", "l:lance": "Lance", "l:shield": "Shield", "l:channel": "Channel", "l:element": "a second element", "runes": "runes", "throw": "to throw", "breath": "to hold and let go", "stand": "to stand firm", "past": "to look past what you hit", "ground": "to choose your ground"}

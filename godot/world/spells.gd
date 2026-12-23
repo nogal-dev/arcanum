@@ -525,6 +525,7 @@ static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
 		Run.counters.novas += 1
 		supernova = Run.counters.novas % 4 == 0
 	nova(el, base, mods, 2.0 if supernova else 1.0, 2.0 if supernova else 1.0)
+	Kilns.gust(el, mods)
 	if M("nova", "Echo"): Run.after(.5, func(): nova(el, base, mods, .5))
 
 
@@ -897,6 +898,7 @@ static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.
 	var R: float = 110 * size * (1 + mods.area) * (1.25 if M("nova", "Wide") else 1.0) * (1.4 if M("nova", "Ripple") else 1.0)
 	# from you, or where you aimed with the Distance rune (v0.69)
 	var o: Vector2 = mods.get("at", P.position)
+	R = minf(R, Kilns.flame(o))
 	var cx := o.x
 	var cy := o.y
 	if M("nova", "Implode"):
