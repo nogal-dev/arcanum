@@ -1,0 +1,112 @@
+# Naturalezas de las criaturas
+
+Propuesta (23 de diciembre), sobre el Bestiario 0.1. **Nada construido: es una tabla para que el dueño la corrija.** Los números son bases para probar.
+
+## La idea
+
+Hoy ninguna criatura común reacciona distinto a un elemento que a otro. Con esto, cada una está hecha de algo, y tu magia lo nota: el agua le corta el hechizo a una de brasa, el fuego se contagia entre las de planta.
+
+Reglas:
+
+- **Una reacción es algo que pasa, no más daño.** Sin porcentajes, sin inmunidades y sin elementos que curen o enfaden a nadie. Si una casilla está vacía, tu hechizo hace lo de siempre, con su estado y sus combos.
+- **Ir con un solo elemento no castiga.** El fuego, la tierra y el viento sirven contra seis de las siete naturalezas; el agua, contra cuatro.
+- **La provoca el golpe que deja estado**, como los combos. La salpicadura de una bola no la provoca.
+- **Una vez cada 6 segundos** por criatura y reacción, para que nadie se quede clavado sin fin.
+
+## Las seis reacciones
+
+Son pocas a propósito, para reconocerlas en plena pelea.
+
+| Reacción | Qué hace |
+|---|---|
+| **Corta** | Si la pillas justo antes de atacar, pierde ese ataque y vuelve a empezar la espera |
+| **Encoge** | Su siguiente ataque llega a la mitad de distancia |
+| **Frena** | Se mueve un 40% más despacio durante 3 segundos |
+| **Agrieta** | Durante 3 segundos, el siguiente golpe que reciba la aturde 0,8 segundos |
+| **Contagia** | El estado que le has dejado salta a dos criaturas cercanas |
+| **Arrastra** | El empujón la lleva el doble de lejos |
+
+**Corta** es mi favorita, porque da otro uso a las señales rojas del Bestiario: comprendes un ataque, lo ves venir y puedes pararlo. Fuera de ese momento (0,6 segundos) no hace nada especial.
+
+## La tabla
+
+| | Brasa | Piedra | Agua | Escarcha | Aire | Hierro | Planta |
+|---|---|---|---|---|---|---|---|
+| **Fuego** | | Agrieta ¹ | Encoge | Corta | Contagia | Encoge | Contagia |
+| **Agua** | Corta | Frena | | | Encoge | Agrieta ² | |
+| **Tierra** | Encoge | Agrieta | Frena | Agrieta | Frena | Agrieta | |
+| **Viento** | Arrastra | Encoge | Arrastra | Arrastra | Corta | | Encoge |
+| **Acero** | | Agrieta | | Agrieta | | | Corta |
+| **Planta** | | Frena | Encoge | | | | |
+| **Escarcha** | Frena | | Frena | | | Agrieta ² | Frena |
+| **Relámpago** | | | Contagia | | | Contagia | |
+| **Vapor** | | | | Encoge | | Frena | |
+| **Arena** | Encoge | | | | Frena | | |
+
+¹ Con tres cargas de Quemado: calentar la roca hasta que se raja, como hacían los mineros.
+² Solo si antes la has calentado con fuego (está Quemada): al rojo y luego al agua, igual que la Madre Forja.
+
+El porqué de cada una:
+
+- **Brasa:** el agua la apaga un momento, la tierra y la arena la cubren, la escarcha la entumece y el viento se la lleva como una chispa.
+- **Piedra:** se parte a golpes de tierra y acero, el agua la vuelve pesada, el viento la desgasta y las raíces se le meten en las grietas.
+- **Agua:** el fuego la hierve y mengua, la tierra la hace barro, el viento la dispersa, la escarcha la espesa, la planta se la bebe y el rayo pasa de una a otra.
+- **Escarcha:** el fuego deshace lo que preparaba, los golpes la rajan, el viento la hace resbalar y el vapor la derrite.
+- **Aire:** el agua, la tierra y la arena le pesan, otro viento le deshace el giro y la llama viaja con él.
+- **Hierro:** el fuego lo ablanda, la tierra lo abolla, el rayo salta de uno a otro y el vapor lo oxida.
+- **Planta:** arde y contagia, el viento la deshoja, el acero la poda y la escarcha la adormece.
+
+## Quién es de qué
+
+| Naturaleza | Criaturas comunes |
+|---|---|
+| Brasa (4) | Diablillo de brasa, Ceniciento, Llamallamas, Lancero de brasa |
+| Piedra (5) | Bruto de piedra, Duende de guijarro, Púa de aguja, Montículo temblón, Gólem de la mina |
+| Agua (4) | Gotita, Anguila, Medusa del archivo, Guardián ahogado |
+| Escarcha (3) | Arquero de escarcha, Escarchillo, Mole glacial |
+| Aire (6) | Remolino de polvo, Fuego fatuo de niebla, Halcón del vendaval, Céfiro, Llamavientos, Lancero del cielo |
+| Hierro (3) | Centinela de hierro, Gólem de la forja, Centinela de la tormenta |
+| Planta (1) | Acechador del pantano |
+| De carne y hueso (2) | Llamamareas, Chamán de la tormenta |
+
+- **De carne y hueso:** sin reacciones propias, igual que los forajidos. Son gente que usa magia, no magia que anda.
+- **Los cinco guardianes** sí tienen naturaleza: brasa el Guardián de Ceniza, piedra el Coloso, escarcha la Bruja y el Corazón de Escarcha, aire el Señor de la Tempestad. En ellos y en los élites, las reacciones respetan la resistencia al control, y en los guardianes salen cada 12 segundos.
+- **Los cuatro señores de mazmorra** se quedan como están: ya tienen sus propias reglas.
+
+## Cuánto sirve cada elemento
+
+| Elemento | Naturalezas | Criaturas comunes, de 28 |
+|---|---|---|
+| Fuego | 6 | 22 |
+| Agua | 4 | 18 (15 sin ayuda del fuego) |
+| Tierra | 6 | 25 |
+| Viento | 6 | 23 |
+| Acero | 3 | 9 |
+| Planta | 2 | 9 |
+| Escarcha | 4 | 12 (9 sin ayuda del fuego) |
+| Relámpago | 2 | 7 |
+| Vapor | 2 | 6 |
+| Arena | 2 | 10 |
+
+Comprobado zona por zona: los cuatro elementos base tienen alguna reacción en todos los caminos y mazmorras, menos el fuego en la Forja (salvo contra sus gólems) y el agua en el Archivo. Ese hueco lo dejaría: son las mazmorras de su propio elemento.
+
+## Cómo se aprende
+
+- La primera vez que pasa, sale la palabra sobre la criatura («Agrieta») y se escribe en su página, en **Lo que has descubierto**, como ya se hace con los señores.
+- Mientras falte alguna, la página deja una sola pregunta («¿Qué le hará el agua?»), nunca la respuesta.
+- Lo que descubres vale para toda la naturaleza: si sabes que el agua corta a un diablillo, lo sabes también de un ceniciento.
+- **No hace falta para comprender la criatura.** Si no, habría que probar elementos que aún no tienes.
+- Se tiene que ver, no solo leer: una grieta clara, vapor, la llama saltando de una a otra.
+
+## Lo que me preocupa
+
+1. **El juego se hace más fácil.** Todas las reacciones te ayudan, y ya es fácil. Por eso duran poco y Corta exige acertar el momento. Lo compensaría en el arreglo de la dificultad que tienes pendiente, no aquí.
+2. **Puede ser mucho a la vez:** estados, combos, firmas y ahora reacciones. Seis palabras es lo máximo que metería.
+3. **Agrieta es control.** Con tierra, que ya aturde, puede ser demasiado contra piedra. Es lo primero que probaría.
+
+## Lo que tienes que decidir tú
+
+- **¿Corta con momento justo, o siempre que toque?** Recomiendo el momento justo.
+- **¿El Halcón es de aire o de carne?** Lo he puesto de aire para que en el Risco haya más donde elegir.
+- **¿Las de carne y hueso sin nada?** Recomiendo que sí: hacen de descanso y separan a la gente de los elementales.
+- **Planta solo tiene una criatura.** La dejaría igualmente: servirá cuando haya un bosque.
