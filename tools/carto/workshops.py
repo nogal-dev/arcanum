@@ -83,7 +83,7 @@ for x, y, n, w, *up in STAIRS:
 big = {}
 def shop(kind, x, y, w, h, side, **k): house(x, y, w, h, kind, side=side, **k); big[kind] = HOUSES[-1]
 FURN = lambda *q: list(q)
-shop('foundry', 31, 54, 13, 9, 's', things=FURN(('forgeFurnace', 0, 0, {'efo': 'hot'}), ('forgeFurnace', 8, 0, {'efo': 'hot'}), ('shapeMould', 5, 0), ('forgeBellows', 6, 3, {'r': 2}), ('greatAnvil', 2, 6), ('dwCrucible', 6, 5), ('quenchTub', 9, 6), ('coal', 0, 6), ('coal', 0, 7), ('dwOreHeap', 0, 8), ('smithBench', 11, 6, {'r': 1}), ('ingots', 12, 8), ('dwOreCart', 10, 8)))
+shop('foundry', 31, 54, 13, 9, 's')            # (its inside is a map of its own: halls.py)
 shop('glass', 55, 36, 10, 8, 'e', things=FURN(('glassFurnace', 0, 0), ('glassFurnace', 3, 0), ('shelf', 6, 0, {'w': 3}), ('coal', 2, 0), ('carpenterBench', 0, 4, {'r': 1}), ('amphorae', 0, 7), ('potionRack', 3, 7, {'r': 2}), ('potionRack', 6, 7, {'r': 2}), ('quenchTub', 4, 4), ('bottleScatter', 5, 4), ('crate', 9, 0), ('barrel', 9, 1)))
 shop('wire', 95, 88, 20, 4, 's', things=FURN(('mineWheel', 0, 1), ('mineWheel', 18, 1), ('ingots', 0, 0), ('ingots', 1, 0), ('smithBench', 4, 0), ('smithBench', 12, 0), ('grindstoneWheel', 8, 0), ('crate', 16, 0), ('barrel', 19, 0), ('forge', 9, 0)))
 shop('rueda', 62, 46, 12, 8, 's', door=(68, 53), things=FURN(('mineWheel', 5, 3), ('innCounter', 1, 1, {'w': 3}), ('pigeonholes', 0, 0), ('desk', 2, 0), ('carpenterBench', 8, 0), ('smithBench', 10, 0), ('shelf', 5, 0, {'w': 2}), ('hatchCellar', 0, 6), ('carpenterBench', 11, 3, {'r': 1}), ('weaponRack', 11, 5, {'r': 1}), ('coal', 11, 7), ('chest', 0, 3), ('roundTableStools', 2, 5), ('bookPile', 0, 4)))
@@ -207,6 +207,8 @@ def outdoors():
     dx, dy = round(DOCK[0]), round(DOCK[1])
     for (x, y), _ in BENCHES + [(CRANE, 0)]: BUSY.update(rect(round(x) - 1, round(y) - 1, 2, 2))      # (the benches and the crane are laid in Godot: they stand at any angle, and it turns)
     spots = [  # t, x, y, w, h, r
+        # the foundry's gate: a bell on show (Godot draws the gate)
+        ('churchBell', 34, 63, 1, 1, 0),
         # the kilns' yard
         ('smallFurnace', 49, 70, 3, 3, 0), ('smallFurnace', 53, 70, 3, 3, 0), ('smallFurnace', 51, 74, 3, 3, 0), ('amphorae', 55, 74, 1, 1, 0), ('amphorae', 55, 75, 1, 1, 1), ('vessel', 49, 76, 1, 1, 0), ('coal', 49, 74, 1, 1, 0), ('coal', 48, 75, 1, 1, 0), ('woodpile', 48, 74, 1, 1, 0),
         # the proving yard

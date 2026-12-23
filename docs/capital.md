@@ -86,6 +86,10 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 6. Jardines y academia.
 7. La Corona y el corazón de la cloaca.
 
+## Pendiente: muros de contención (dueño, 23 de diciembre)
+
+Dentro de la ciudad, los escalones de la colina serán muros de piedra labrada, no riscos. Va en el mismo borrador del pedido que las escaleras. Los edificios grandes, en su propio mapa: `capital-edificios.md`.
+
 ## Pendiente: escaleras en diagonal (dueño, 23 de diciembre)
 
 Las escaleras del Cartógrafo solo giran de cuarto en cuarto, y junto a un canal o una avenida en diagonal quedan como una caja recta (`capital/stairs-diagonal.jpg`). Está en el borrador del pedido, `para-cartografo-capital-escaleras-y-casas.md` (en la carpeta del Cartógrafo, sin enviar), con las casas con terraza y jardín. Cuando lleguen, `world/heights.gd` tiene que admitir rampas en cualquier dirección: hoy solo conoce cuatro.

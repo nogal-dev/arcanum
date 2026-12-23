@@ -325,6 +325,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Archive.is_stand_in(e):
 		Archive.hit(e, el, String(opts.get("form", "")))
 		return
+	if Foundry.is_stand_in(e):
+		Foundry.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))
+		return
 	if Lamps.is_stand_in(e):
 		Lamps.hit(e, el)
 		return

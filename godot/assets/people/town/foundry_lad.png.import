@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bg1v5hr0tkbho"
-path="res://.godot/imported/work-roof15.webp-69be34bcc8a7bf6e6dd4d2c32d9f862c.ctex"
+uid="uid://c0fd61e7vvj4"
+path="res://.godot/imported/foundry_lad.png-3d45533efd6b0a59193170f1a2756d32.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/capital/work-roof15.webp"
-dest_files=["res://.godot/imported/work-roof15.webp-69be34bcc8a7bf6e6dd4d2c32d9f862c.ctex"]
+source_file="res://assets/people/town/foundry_lad.png"
+dest_files=["res://.godot/imported/foundry_lad.png-3d45533efd6b0a59193170f1a2756d32.ctex"]
 
 [params]
 

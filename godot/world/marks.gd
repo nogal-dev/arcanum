@@ -288,9 +288,20 @@ func _draw_labels() -> void:
 		var closed := Workshops.shut(ex)
 		var shut: bool = closed or (ex.get("sealed", false) and not Run.E.is_empty())
 		var r := Rect2(ex.x, ex.y, ex.w, ex.h)
-		L.draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
-		L.draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
+		if not (ex.get("ask", false) or ex.get("gate", false)): L.draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
+		if not (ex.get("ask", false) or ex.get("gate", false)): L.draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
 		var label := tr(ex.label)
+		# the gate of a big building: its name on a plaque over it, and the button that takes you in
+		if ex.get("ask", false):
+			var c := r.get_center()
+			var hw := Look.TITLE.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x / 2 + 10
+			var pl := Rect2(c.x - hw, c.y - 62, hw * 2, 24)
+			Look.rrect(L, pl, 4, Color("#0d0b1cd0"))
+			Look.rrect_line(L, pl, 4, Look.BRASS, 1.2)
+			Ink.draw(L, Look.TITLE, 13, label, pl.get_center(), Color("#f1e6c8"))
+			if Run.talk_to == "enter:%d" % zone.def.exits.find(ex):
+				Look.wtext(L, f, 13, tr(HallData.ENTER).format({"key": Controls.prompt("interact"), "place": label}), c + Vector2(0, -74), Color("#ffd76a"))
+			continue
 		# a door or a stair inside the zone: its name over it
 		if ex.get("inner", false):
 			var dir := Vector2(ex.dir[0], ex.dir[1])

@@ -1041,7 +1041,7 @@ static func update_spells(dt: float) -> void:
 		for t in ts:
 			var mods: Dictionary = p.mods if p.mods != null else ZERO
 			Run.ring(t.x, t.y, maxf(p.sr, 16), C(p.el), .22)
-			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null})
+			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y)})
 			var spct: float = p.spct if p.spct != null else .35
 			# the splash hurts, but only the main target gets the element's status
 			if p.sr > 0 and spct > 0:
