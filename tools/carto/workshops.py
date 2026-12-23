@@ -22,7 +22,11 @@ P = lambda r, a, d=0: (CX - r * math.cos(math.radians(a)) + d * math.sin(math.ra
 sang = lambda x, y: -ang(x, y)
 aside = lambda x, y, a: side(x, y, -a)       # south and east of the line at a: positive
 arcs = lambda r, a0, a1, step=2.0: [P(r, a0 + (a1 - a0) * i / max(2, int(abs(a1 - a0) / step))) for i in range(max(2, int(abs(a1 - a0) / step)) + 1)]
-DOCK, DOCK_R = P(108.5, 62.5), 8.2
+DOCK, DOCK_R, QUAY = P(LOW_R, CAN), 6.8, 3.6      # a round basin where the canal meets the low one, both through its middle (owner, 23 December)
+by_dock = lambda f, r: (DOCK[0] - r * math.cos(math.radians(CAN + f)), DOCK[1] + r * math.sin(math.radians(CAN + f)))      # round it: f 0 is away from the hill, 90 down the low canal, 180 the canal that comes
+BENCHES = [(by_dock(f, 9.45), f) for f in (-32, -12, 18, -100, -128, -154)]      # (none before a door)
+POSTS = [by_dock(f, 9.7) for f in (-22, 46, -114, -141)] + [by_dock(f, 10.5) for f in (-46, -75)]      # its lamps, between the benches and where the street comes in
+CRANE = by_dock(132, 7.9)
 
 # ---- the ground
 for c in CELLS:
@@ -40,17 +44,18 @@ ring = lambda r0, w, a0=A0, a1=100: [c for c in CELLS if abs(rad(*c) - r0) < w /
 strip = lambda a, d, w, r0, r1: [c for c in CELLS if abs(aside(*c, a) - d) < w / 2 and r0 < rad(*c) < r1]
 near = lambda p, r: [c for c in CELLS if math.hypot(c[0] + .5 - p[0], c[1] + .5 - p[1]) < r]
 put('water', strip(CAN, 0, WIDE, 30, 112), ('ground', 'crown')); put('water', ring(LOW_R, WIDE, CAN), ('ground', 'street', 'garden'))
-put('water', [c for c in near(DOCK, DOCK_R) if rad(*c) < 114], ('ground',)); put('water', ring(HIGH_R, HIGH_W, CAN), ('ground', 'street', 'garden'))
+put('water', near(DOCK, DOCK_R), ('ground',)); put('water', ring(HIGH_R, HIGH_W, CAN), ('ground', 'street', 'garden'))
 RINGS = ((117, 4.4), (88, 4), (69, 3.4), (53, 3.4))
 for r, w in RINGS: put('street', ring(r, w)); put('gstreet', ring(r, w), ('garden',))
-put('street', ring(LANE, 2.4, 67.5)); put('gstreet', ring(LANE, 2.4), ('garden',))
-put('quay', strip(CAN, -4, 2.8, 37, 104)); put('quay', strip(CAN, 4, 2.8, 37, 102)); put('quay', [c for c in near(DOCK, DOCK_R + 3.6) if rad(*c) < 114.8])
+put('street', ring(LANE, 2.4, 65)); put('gstreet', ring(LANE, 2.4), ('garden',))
+put('quay', strip(CAN, -4, 2.8, 37, 104)); put('quay', strip(CAN, 4, 2.8, 37, 102)); put('quay', near(DOCK, DOCK_R + QUAY))
 put('plaza', [c for c in CELLS if 86 < rad(*c) < 97 and 43 < sang(*c) < 57])
 ALLEYS = [(18, 50, 40, 2), (40, 30, 45, 2), (28, 63, 28, 2), (83, 69, 2, 22), (92, 53, 2, 50), (105, 40, 2, 36)]    # x, y, w, h
 for q in ALLEYS: put('street', rect(*q))
 # bridges: where they cross, how long, how wide, and which way they run
 BRIDGES = [(P(r, CAN), P(r, CAN, -4.1), P(r, CAN, 4.1), w) for r, w in ((88, 4), (69, 3.4), (53, 3.4))]
 def over_ring(x, r, w, half): y = CY + math.sqrt(r * r - (x - CX) ** 2); return ((x, y), (x, y - half), (x, y + half), w)
+BRIDGES += [(P(104.4, CAN), P(104.4, CAN, -3.8), P(104.4, CAN, 3.8), 1.8), (P(LOW_R, 64.6), P(LOW_R - 3.8, 64.6), P(LOW_R + 3.8, 64.6), 1.8)]      # one over each mouth of the basin, to walk all round it
 BRIDGES += [over_ring(x, HIGH_R, w, 3) for x, w in ((93, 2.4), (106, 2.4), (CX, 5.6))] + [over_ring(x, LOW_R, w, 3.7) for x, w in ((93, 2.4), (CX, 5.6))]
 def on_bridge(x, y, grow=0.0):
     for _, a, b, w in BRIDGES:
@@ -106,6 +111,8 @@ def fill_south(rout, rin, least, over='ground', kind='home'):
                 if b - a >= least and fits(x, a, w, b - a, over): house(x, a, w, b - a, kind); done = True; break
             if done: x += w + (rng.random() < .18) * 2; break
         if not done: x += 1
+RIM = [c for c in near(DOCK, DOCK_R + QUAY + .8) if G[c] == 'ground']      # no house on the basin's kerb
+for c in RIM: G[c] = 'rim'
 ROWS = [(127.5, 119.6, 4), (114.4, 107.6, 4), (114.4, 99.3, 4), (105, 99.3, 4), (97, 90.4, 4), (85.6, 81.9, 3), (76.8, 71, 4), (85.6, 71, 4), (67, 61, 4), (59.5, 55, 3), (51, 44, 4), (45, 37.5, 4)]
 WALLED = [c for c in CELLS if G[c] == 'ground' and aside(*c, A0) < 5.2]       # the fire wall, along the avenue
 for c in WALLED: G[c] = 'firewall'
@@ -119,8 +126,9 @@ for q in ROWS: fill_south(*q)
 for c in west: G[c] = 'ground'
 for w, h in ((7, 6), (6, 7), (6, 5), (5, 6), (5, 5), (4, 5), (5, 4), (4, 4)):     # and small ones where the rows left a gap
     for x, y in CELLS:
-        if x + w <= W0 and y + h <= H and fits(x, y, w, h, 'ground') and any(G.get(c) in ('street', 'house', 'yard', 'plaza', 'quay') for c in rect(x - 1, y - 1, w + 2, h + 2)): house(x, y, w, h, 'home')
-hang((60, 88))
+        if x + w <= W0 and y + h <= H and fits(x, y, w, h, 'ground') and any(G.get(c) in ('street', 'house', 'yard', 'plaza', 'quay', 'rim') for c in rect(x - 1, y - 1, w + 2, h + 2)): house(x, y, w, h, 'home')
+for c in RIM: G[c] = 'ground'
+hang((45, 38))
 for c in CELLS:                       # a scrap of quay nobody can reach
     if G[c] == 'quay' and c not in SEEN: G[c] = 'ground'
 
@@ -166,16 +174,16 @@ def compose():
         if G[c] in ('street', 'stair') and any(G.get((c[0] + a, c[1] + b)) == 'plaza' for a in (-1, 0, 1) for b in (-1, 0, 1)): t[c] = 'n'
     OBJ.extend(roads)
     # streets: the ring ones, the lanes, the avenue
+    hoop = lambda r: [(DOCK[0] + r * math.cos(i / 40 * math.tau), DOCK[1] + r * math.sin(i / 40 * math.tau)) for i in range(41)]
+    stroke('paved', 1, hoop(DOCK_R + QUAY - .1), sm=1)      # the basin's outer kerb: under the streets, so they open onto it
     for r, w in RINGS[1:]: stroke('cobble', w, arcs(r, 27, 101), sm=1)
-    stroke('cobble', 2.4, arcs(LANE, 67.5, 101), sm=1)
+    stroke('cobble', 3, arcs(LANE, 64, 101), sm=1)
     for x, y, w, h in ALLEYS: stroke('cobble', min(w, h), [(x + 1, y + 1), (x + w - 1, y + 1)] if w > h else [(x + 1, y + 1), (x + 1, y + h - 1)])
     stroke('cobble', 5.6, [(CX, CY + 36), (CX, CY + 126)])
     # the canals' banks: the quays and a kerb of stone (the water itself is wet()'s)
-    hoop = lambda r: [(DOCK[0] + r * math.cos(i / 40 * math.tau), DOCK[1] + r * math.sin(i / 40 * math.tau)) for i in range(41)]
-    stroke('cobble', 3.2, hoop(DOCK_R + 1.2), sm=1); stroke('cobble', WIDE + 5.8, [P(36, CAN), P(103, CAN)], sm=0)
-    stroke('paved', 1.6, hoop(DOCK_R - .1), sm=1); stroke('paved', WIDE + 1.4, [P(36, CAN), P(103, CAN)], sm=0)
-    stroke('paved', HIGH_W + 1.4, arcs(HIGH_R, CAN, 101), sm=1); stroke('paved', WIDE + 1.4, arcs(LOW_R, 60.5, 101), sm=1)
-    stroke('cobble', 4.4, arcs(117, 27, 101), sm=1)
+    stroke('cobble', 4.4, arcs(117, 27, 101), sm=1); stroke('cobble', WIDE + 5.8, [P(36, CAN), P(106, CAN)], sm=0)
+    stroke('cobble', QUAY - .3, hoop(DOCK_R + QUAY / 2 - .3), sm=1); stroke('paved', 1.7, hoop(DOCK_R), sm=1); stroke('paved', WIDE + 1.4, [P(36, CAN), P(106, CAN)], sm=0)
+    stroke('paved', HIGH_W + 1.4, arcs(HIGH_R, CAN, 101), sm=1); stroke('paved', WIDE + 1.4, arcs(LOW_R, 61.5, 101), sm=1)
     # walls: the city's, the crown's, the fire wall
     stroke('bridgeS', 3, arcs(WALL - 1, 31.5, 97, 1), nsh=0)
     for a in (38, 45, 52, 59, 66, 73, 80, 86.5):
@@ -196,16 +204,17 @@ def outdoors():
         if h.get('door'):
             (x, y), s = h['door'], h['side']; dx, dy = {'n': (0, -1), 's': (0, 1), 'w': (-1, 0), 'e': (1, 0)}[s]
             BUSY.update((x + dx * i + dy * j, y + dy * i + dx * j) for i in (1, 2) for j in (-1, 0, 1))
-    dx, dy = round(DOCK[0]), round(DOCK[1]); BUSY.update(rect(dx + 7, dy - 4, 4, 3))      # (the crane's: it turns, in Godot)      # its arm over the water
+    dx, dy = round(DOCK[0]), round(DOCK[1])
+    for (x, y), _ in BENCHES + [(CRANE, 0)]: BUSY.update(rect(round(x) - 1, round(y) - 1, 2, 2))      # (the benches and the crane are laid in Godot: they stand at any angle, and it turns)
     spots = [  # t, x, y, w, h, r
         # the kilns' yard
-        ('smallFurnace', 49, 70, 3, 3, 0), ('smallFurnace', 53, 70, 3, 3, 0), ('smallFurnace', 51, 74, 3, 3, 0), ('amphorae', 55, 74, 1, 1, 0), ('amphorae', 55, 75, 1, 1, 1), ('vessel', 49, 76, 1, 1, 0), ('coal', 57, 74, 1, 1, 0), ('coal', 57, 75, 1, 1, 0), ('woodpile', 57, 76, 1, 1, 0),
+        ('smallFurnace', 49, 70, 3, 3, 0), ('smallFurnace', 53, 70, 3, 3, 0), ('smallFurnace', 51, 74, 3, 3, 0), ('amphorae', 55, 74, 1, 1, 0), ('amphorae', 55, 75, 1, 1, 1), ('vessel', 49, 76, 1, 1, 0), ('coal', 49, 74, 1, 1, 0), ('coal', 48, 75, 1, 1, 0), ('woodpile', 48, 74, 1, 1, 0),
         # the proving yard
         ('elTarget', 104, 79, 1, 1, 0), ('elTarget', 106, 79, 1, 1, 0), ('elTarget', 108, 79, 1, 1, 0), ('armorStand', 103, 83, 1, 1, 0), ('shieldRack', 103, 84, 1, 1, 0), ('weaponCrate', 109, 84, 1, 1, 0),
         # the square: ore for sale, a finished anvil on show, carts
         ('greatAnvil', 58, 65, 3, 3, 0), ('dwOreStall', 51, 56, 3, 2, 0), ('trDwWagon', 54, 59, 2, 3, 0), ('plankStack', 62, 60, 2, 1, 0), ('gardenBench', 57, 61, 2, 1, 0), ('gardenBench', 62, 66, 2, 1, 0), ('dwOreCart', 50, 58, 1, 1, 0),
         # the dock
-        ('ptBarrelsRope', dx + 3, dy - 11, 2, 1, 0), ('ptCapstan', dx + 6, dy - 8, 1, 1, 0), ('ptRopeCoil', dx + 9, dy - 1, 1, 1, 0), ('crate', dx + 10, dy + 1, 1, 1, 0), ('crate', dx + 11, dy, 1, 1, 0), ('crate', dx + 10, dy, 1, 1, 0), ('sacks', dx + 9, dy + 3, 1, 1, 0), ('barrel', dx - 10, dy - 1, 1, 1, 0), ('crate', dx - 10, dy + 1, 1, 1, 0),
+        ('ptRopeCoil', dx + 10, dy - 5, 1, 1, 0), ('crate', dx + 10, dy - 4, 1, 1, 0), ('crate', dx + 10, dy - 3, 1, 1, 0), ('sacks', dx + 10, dy - 2, 1, 1, 0),
         # the dyers' cloth by the high canal
         ('clothesline', 99, 63, 3, 1, 0), ('clothesline', 88, 60, 3, 1, 0), ('washtub', 103, 59, 1, 2, 0)]
     for t, x, y, w, h, r in spots:
@@ -221,17 +230,18 @@ def outdoors():
         x, y = c
         if G[c] == 'garden' and x > CX + 4 and rng.random() < .07 and free(x, y, 2, 2, ('garden',)): add(rng.choice(['tree', 'treeA', 'tree', 'flowers']), x, y); BUSY.update(rect(x, y, 2, 2))
         if G[c] == 'out' and rng.random() < .025 and free(x, y, 3, 3, ('out',)) and rad(x + 1, y + 1) > WALL + 3: add(rng.choice(['tree', 'treeA', 'tree', 'pine']), x, y, 3); BUSY.update(rect(x, y, 3, 3))
+    for x, y in POSTS: add('fireLampPost', x - .5, y - .5, r=1); BUSY.update(rect(round(x) - 1, round(y) - 1, 2, 2))
     for r, half in ((117, 2.7), (88, 2.5), (69, 2.2), (53, 2.2), (LANE, -1.8)):
         for k, a in enumerate(range(32, 90, max(5, round(700 / r)))):
             x, y = P(r + half * (1 if k % 2 or half < 0 else -1), a); x, y = math.floor(x), math.floor(y)
-            if G.get((x, y)) in ('ground', 'street', 'plaza', 'quay') and (x, y) not in BUSY: add('fireLampPost', x, y, r=1); BUSY.add((x, y))
+            if G.get((x, y)) in ('ground', 'street', 'plaza', 'quay') and (x, y) not in BUSY and math.hypot(x - DOCK[0], y - DOCK[1]) > DOCK_R + QUAY + .8: add('fireLampPost', x, y, r=1); BUSY.add((x, y))
     work = ['crate', 'barrel', 'coal', 'plankStack', 'sacks', 'woodpile', 'dwOreHeap', 'amphorae', 'barrel', 'crate', 'wheelbarrow', 'dwOreCart']
     for h in HOUSES:                                 # each workshop's things, against its walls
         r = random.Random(h['x'] * 11 + h['y'] * 5)
         for s in 'nswe':
             for i, o in edge(h, s):
                 t = r.choice(work); w = 2 if t == 'plankStack' else 1
-                if r.random() < .13 and all(c not in BUSY and G.get(c) == 'ground' and LV[c] == LV[i] for c in rect(*o, w, 1)): add(t, *o, r=0 if w == 2 else r.randrange(4)); BUSY.update(rect(*o, w, 1))
+                if r.random() < .13 and math.hypot(o[0] + .5 - DOCK[0], o[1] + .5 - DOCK[1]) > DOCK_R + QUAY + 1.2 and all(c not in BUSY and G.get(c) == 'ground' and LV[c] == LV[i] for c in rect(*o, w, 1)): add(t, *o, r=0 if w == 2 else r.randrange(4)); BUSY.update(rect(*o, w, 1))
     for c in CELLS:                                  # and a tree where there is room
         if G[c] == 'ground' and rng.random() < .05 and free(*c, 2, 2, ('ground',)) and len({LV.get(q) for q in rect(c[0] - 1, c[1] - 1, 4, 4)}) == 1: add(rng.choice(['tree', 'treeA', 'bush']), *c); BUSY.update(rect(*c, 2, 2))
 
@@ -249,9 +259,9 @@ def wet():
     shade = np.asarray(over.getchannel('A').filter(ImageFilter.GaussianBlur(8)), np.float32) / 255
     cv, sv = math.cos(math.radians(CAN)), math.sin(math.radians(CAN)); rows = 512; k = int(.4 * PX)
     def deep(x, y):                                  # how far inside the water, in squares
-        dx, dy = x - CX, y - CY; r = np.hypot(dx, dy); a = dx * sv + dy * cv; a64 = dx * math.sin(math.radians(64)) + dy * math.cos(math.radians(64))
-        main = np.minimum(np.minimum(WIDE / 2 - abs(a), r - 34.9), 108 - r); high = np.minimum(HIGH_W / 2 - abs(r - HIGH_R), a); low = np.minimum(WIDE / 2 - abs(r - LOW_R), a64)
-        return np.maximum(np.maximum(main, high), np.maximum(low, np.minimum(DOCK_R - np.hypot(x - DOCK[0], y - DOCK[1]), LOW_R + WIDE / 2 - r)))
+        dx, dy = x - CX, y - CY; r = np.hypot(dx, dy); a = dx * sv + dy * cv; a61 = dx * math.sin(math.radians(61)) + dy * math.cos(math.radians(61))
+        main = np.minimum(np.minimum(WIDE / 2 - abs(a), r - 34.9), 108 - r); high = np.minimum(HIGH_W / 2 - abs(r - HIGH_R), a); low = np.minimum(WIDE / 2 - abs(r - LOW_R), a61)
+        return np.maximum(np.maximum(main, high), np.maximum(low, DOCK_R - np.hypot(x - DOCK[0], y - DOCK[1])))
     out = np.asarray(im).copy(); xs = (np.arange(W * PX, dtype=np.float32) + .5) / PX
     for y0 in range(0, H * PX, rows):
         ys = (np.arange(y0, min(H * PX, y0 + rows), dtype=np.float32) + .5) / PX; x, y = np.meshgrid(xs, ys); d = deep(x, y)
@@ -286,10 +296,15 @@ def water():
                 if len(run) > 1: out.extend(quads(run, w))
                 run = []
             else: run.append(p)
-    band([P(r / 4, CAN) for r in range(36 * 4, 106 * 4)], WIDE); band(arcs(HIGH_R, CAN, 95, .25), HIGH_W); band(arcs(LOW_R, 64, 95, .2), WIDE)
+    band([P(r / 4, CAN) for r in range(36 * 4, 108 * 4)], WIDE); band(arcs(HIGH_R, CAN, 95, .25), HIGH_W); band(arcs(LOW_R, 62, 95, .2), WIDE)
     rim = [(DOCK[0] + DOCK_R * math.cos(i / 24 * math.tau), DOCK[1] + DOCK_R * math.sin(i / 24 * math.tau)) for i in range(25)]
-    lim = lambda p: p if math.hypot(p[0] - CX, p[1] - CY) < 114.4 else P(114.4, math.degrees(math.atan2(p[1] - CY, CX - p[0])))
-    return out + [[*DOCK, *lim(a), *lim(b)] for a, b in zip(rim, rim[1:])]
+    return out + [[*DOCK, *a, *b] for a, b in zip(rim, rim[1:])]
+def round_dock(pts):
+    """The street along the wall goes round the basin, on its quay."""
+    out = []
+    for x, y in pts:
+        dx, dy = x - DOCK[0], y - DOCK[1]; d = math.hypot(dx, dy); k = max(1, (DOCK_R + 1.5) / d); out.append((DOCK[0] + dx * k, DOCK[1] + dy * k))
+    return out
 def data(sol):
     """godot/zones/workshops.json. sol: what CARTO.solids says of the map (walls, windows, furniture)."""
     shut = {c for h in HOUSES if not h.get('trade') for c in h['cells']}
@@ -304,12 +319,14 @@ def data(sol):
     mine = set(id(o) for o in OBJ if not str(o['id']).startswith('w'))
     solids(sol, inside, rects, circles)
     circles[:] = [c for c in circles if c[0] < W * T]
-    circles.append([U(DOCK[0] + 9.2), U(DOCK[1] - 2.4), U(.7), 0])          # the crane's foot
+    circles.append([U(CRANE[0]), U(CRANE[1]), U(.7), 0])          # the crane's foot, and the benches
+    for (x, y), f in BENCHES:
+        a = math.radians(CAN + f); circles += [[U(x + math.sin(a) * d), U(y + math.cos(a) * d), U(.4), 1] for d in (-.65, 0, .65)]
     tris = [[U(v) for v in q] + [1] for q in water()]
-    walks = [line(arcs(r, 29 + 7 * 57.3 / r, 88, 3)) for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [line(q) for q in ([(28, 51), (57, 51)], [(29, 64), (57, 64)], [(93, 55), (93, 102)], [(CX - 1, 30), (CX - 1, 112)], [(CX + 1, 112), (CX + 1, 30)], [(106, 44), (106, 74)])]
+    walks = [line(round_dock(arcs(r, 29 + 7 * 57.3 / r, 88, 1 if r > 110 else 3))) for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [line(q) for q in ([(28, 51), (57, 51)], [(29, 64), (57, 64)], [(93, 55), (93, 102)], [(CX - 1, 30), (CX - 1, 112)], [(CX + 1, 112), (CX + 1, 30)], [(106, 44), (106, 74)])]
     houses = town_houses(opened, 'work')
     smoke = [[U(o['x'] + o['chx'] + .5), U(o['y'] + o['chy'] + .5)] for o in OBJ if o.get('chim') and not str(o['id']).startswith('w')]
-    flow = dict(canals=[dict(pts=line([P(r, CAN) for r in range(35, 104, 2)]), w=U(WIDE)), dict(pts=line(arcs(HIGH_R, CAN + 1.6, 97, 2)), w=U(HIGH_W)), dict(pts=line(arcs(LOW_R, 68, 97, 2)), w=U(WIDE))], dock=[U(DOCK[0]), U(DOCK[1]), U(DOCK_R)], crane=[U(DOCK[0] + 9.2), U(DOCK[1] - 2.4)],
+    flow = dict(canals=[dict(pts=line([P(r, CAN) for r in range(35, 105, 2)]), w=U(WIDE)), dict(pts=line(arcs(HIGH_R, CAN + 1.6, 97, 2)), w=U(HIGH_W)), dict(pts=line(arcs(LOW_R, 64, 97, 2)), w=U(WIDE))], dock=[U(DOCK[0]), U(DOCK[1]), U(DOCK_R)], crane=[U(CRANE[0]), U(CRANE[1])], benches=[[U(x), U(y), round(math.degrees(math.atan2(math.cos(math.radians(CAN + f)), math.sin(math.radians(CAN + f)))), 1)] for (x, y), f in BENCHES],
                 falls=[[U(CX - (round(CY + L * math.sin(math.radians(CAN))) - CY) / math.tan(math.radians(CAN))), U(round(CY + L * math.sin(math.radians(CAN)))), U(WIDE / math.sin(math.radians(CAN)))] for L in (L1, L2, L3)],
                 bridges=[line([a, b]) + [U(w)] for _, a, b, w in BRIDGES])
     write_zone('workshops', DOC, rects, circles, walks, houses, tris=tris, smoke=smoke, flow=flow)

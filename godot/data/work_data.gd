@@ -39,7 +39,12 @@ const DYE_FROM := 97.0
 const DYES := [["#d8a13a", -.62], ["#b8485e", -.12], ["#5a4fb0", .42]]
 
 ## Boats: [picture, x, y, turned (degrees)].
-const BOATS := [["barge", 65.0, 86.6, 14], ["barge-iron", 71.5, 90.5, 70], ["rowboat", 63.4, 80.6, 32], ["rowboat", 104.0, 100.2, 86], ["barge", 84.5, 97.0, -70]]
+const BOATS := [["barge", 66.6, 84.7, 4], ["barge-iron", 78.2, 93.1, 111], ["rowboat", 57.8, 87.2, 14], ["rowboat", 104.0, 100.2, 86], ["barge", 84.5, 97.0, -70]]
 
 ## Where the crane may point, in degrees: over the dock, and back over the quay's edge.
-const CRANE_ARC := [172.0, 262.0]
+## The ropes of the barge under the crane: from its side to a post on the quay.
+const MOORED := [[67.92, 82.65, 69.05, 82.5], [67.62, 86.9, 69.75, 85.0]]
+const CRANE_ARC := [150.0, 250.0]
+## The fountain in the middle of the basin: how much larger than the Cartographer's, and how far its jets reach (units).
+const FOUNTAIN := 1.35
+const JET := 50.0

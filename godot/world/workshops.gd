@@ -22,6 +22,8 @@ var _noises: Array = []
 var _dock := Vector2.ZERO
 var _boats: Array = []
 var _crane: Sprite2D
+var _jets: Node2D
+var _bowl: Texture2D = load("res://assets/capital/work-fountain.png")      # (kept: a picture let go before it is drawn comes out white)
 var _t := 0.0
 var _over: Node2D
 var _puff: GradientTexture2D  # one soft puff of smoke
@@ -93,6 +95,10 @@ func _build(zone: Zone) -> void:
 	for q in WorkData.NOISES:
 		var p := Vector2(q.at[0], q.at[1]) * T
 		_noises.append({"d": q, "p": p, "lvl": int(Heights.level(zone, p)), "left": int(q.n), "t": randf() * float(q.rest)})
+	_jets = Node2D.new()
+	_jets.position = _dock
+	_jets.draw.connect(_fountain)
+	add_child(_jets)
 	for q in WorkData.BOATS:
 		var s := Sprite2D.new()
 		s.texture = load("res://assets/capital/work-%s.png" % q[0])
@@ -101,6 +107,26 @@ func _build(zone: Zone) -> void:
 		s.rotation = deg_to_rad(q[3])
 		add_child(s)
 		_boats.append([s, s.position, s.rotation])
+	var ropes := Node2D.new()
+	ropes.draw.connect(func():
+		for q in WorkData.MOORED:
+			var a := Vector2(q[0], q[1]) * T
+			var b := Vector2(q[2], q[3]) * T
+			var pts := PackedVector2Array()
+			for i in 9: pts.append(a.lerp(b, i / 8.0) + Vector2(0, 6 * sin(i / 8.0 * PI)))
+			ropes.draw_polyline(pts, Color("#1a1612"), 5.5, true)
+			ropes.draw_polyline(pts, Color("#b79a68"), 3.0, true)
+			ropes.draw_circle(b, 9, Color("#15131a"))
+			ropes.draw_circle(b, 7, Color("#5c5f68"))
+			ropes.draw_circle(b - Vector2(1.5, 1.5), 3.2, Color("#8b8f9a")))
+	add_child(ropes)
+	for q in f.benches:
+		var s := Sprite2D.new()
+		s.texture = load("res://assets/capital/work-bench.png")
+		s.scale = Vector2.ONE * T / 64.0
+		s.position = Vector2(q[0], q[1])
+		s.rotation = deg_to_rad(q[2])
+		add_child(s)
 	_crane = Sprite2D.new()
 	_crane.texture = load("res://assets/capital/work-crane.png")
 	_crane.centered = false
@@ -152,6 +178,7 @@ func _process(dt: float) -> void:
 	_sounds(dt)
 	queue_redraw()
 	_over.queue_redraw()
+	_jets.queue_redraw()
 
 
 func _sounds(dt: float) -> void:
@@ -317,15 +344,40 @@ func _wheel(w: Dictionary) -> void:
 	draw_line(Vector2(0, -1.15), Vector2(0, .62), Color("#7a808a"), .08)
 	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), Color("#4a4c54"))
 	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), ink, false, 1.6 * px)
-	var g := Vector2(0, -1.15)
-	for k in 12:
-		var t := k / 12.0 * TAU + a * .6
-		draw_line(g + Vector2.from_angle(t) * .18, g + Vector2.from_angle(t) * .3, ink, .11)
-		draw_line(g + Vector2.from_angle(t) * .18, g + Vector2.from_angle(t) * .28, Color("#9a9ca8"), .07)
-	draw_circle(g, .235, ink)
-	draw_circle(g, .21, Color("#7a808a"))
-	draw_circle(g, .1, Color("#4a4c54"))
-	draw_circle(g, .04, Color("#c8c8d0"))
+	# its gear, on the same axle: seen from above it is on edge, and its teeth go by
+	draw_rect(Rect2(-.29, -1.17, .64, .24), Color(0, 0, 0, .28))
+	draw_rect(Rect2(-.32, -1.24, .64, .2), Color("#7a808a"))
+	for k in 16:
+		var t := k / 16.0 * TAU - a
+		if sin(t) < .1: continue
+		var wide := .015 + .05 * sin(t)
+		draw_rect(Rect2(.31 * cos(t) - wide / 2, -1.28, wide, .28), Color("#b4b7c2"))
+		draw_rect(Rect2(.31 * cos(t) - wide / 2, -1.28, wide, .28), ink, false, .8 * px)
+	draw_rect(Rect2(-.32, -1.24, .64, .2), ink, false, 1.6 * px)
+
+
+## The fountain in the basin, fed by the spring: rings on the water, its bowl, and eight jets. Hushed with the lowest terrace.
+func _fountain() -> void:
+	if not _near(_dock, 200): return
+	var run := not hushed.has(0)
+	if run:
+		for i in 3:
+			var h := fmod(_t * .22 + i / 3.0, 1.0)
+			_jets.draw_arc(Vector2.ZERO, 60 + h * 90, 0, TAU, 72, Color(.88, .96, 1, .34 * (1 - h) * smoothstep(0, .15, h)), 2.5, true)
+	var tex := _bowl
+	var size := tex.get_size() * T / 64.0 * WorkData.FOUNTAIN
+	_jets.draw_texture_rect(tex, Rect2(-size / 2, size), false)
+	if not run: return
+	for i in 8:
+		var u := Vector2.from_angle(i / 8.0 * TAU + .2)
+		var n := u.orthogonal()
+		_jets.draw_colored_polygon(PackedVector2Array([u * 9 + n * 1.2, u * WorkData.JET * .8 + n * 3.6, u * WorkData.JET, u * WorkData.JET * .8 - n * 3.6, u * 9 - n * 1.2]), Color(.9, .97, 1, .55))
+		for k in 3:                                                    # brighter where the water bunches up
+			var h := fmod(_t * 1.1 + k / 3.0 + i * .13, 1.0)
+			var r := 10 + h * (WorkData.JET - 20)
+			_jets.draw_line(u * r, u * (r + 9), Color(1, 1, 1, .85 * sin(PI * h)), 1.6 + 3 * h, true)
+		var s := fmod(_t * 1.6 + i * .37, 1.0)
+		_jets.draw_arc(u * WorkData.JET, 3 + s * 10, 0, TAU, 14, Color(1, 1, 1, .5 * (1 - s)), 1.6, true)
 
 
 ## Smoke from every chimney at work, carried off to the north-east.

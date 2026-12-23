@@ -187,10 +187,17 @@ func _life() -> void:
 
 func _sights() -> void:
 	await _in(Vector2(45, 38))
-	for q in [["avenue", 45, 38], ["foundry", 37.5, 61], ["kilns", 55, 77], ["plaza", 58, 58], ["dock", 79, 87], ["fall-low", 64, 75], ["fall-mid", 84, 44], ["fall-top", 95, 23], ["dyers", 100, 62.8], ["wire", 100, 91.5], ["wheel", 66, 52.5], ["glass", 61, 42], ["gardens", 116, 70], ["canteen", 88, 79], ["proving", 104, 82], ["low", 104, 104.5]]:
+	for q in [["avenue", 45, 38], ["foundry", 37.5, 61], ["kilns", 55, 77], ["plaza", 58, 58], ["dock", 58.6, 92.2], ["dock-east", 70.2, 81.2], ["dock-street", 54.5, 80.5], ["fall-low", 64, 75], ["fall-mid", 84, 44], ["fall-top", 95, 23], ["dyers", 100, 62.8], ["wire", 100, 91.5], ["wheel", 66, 52.5], ["glass", 61, 42], ["gardens", 116, 70], ["canteen", 88, 79], ["proving", 104, 82], ["low", 104, 104.5]]:
 		t.teleport(Vector2(q[1], q[2]) * T)
 		await t.step(50)
 		await t.shot("workshops-%s.png" % q[0])
+	var cam: Camera2D = t.main.world.camera
+	var z := cam.zoom
+	cam.zoom = z * .55
+	t.teleport(Vector2(61, 94.2) * T)
+	await t.step(60)
+	await t.shot("workshops-basin.png")
+	cam.zoom = z
 
 
 func _speed() -> void:

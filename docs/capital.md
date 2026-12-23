@@ -86,6 +86,14 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 6. Jardines y academia.
 7. La Corona y el corazón de la cloaca.
 
+## Pendiente: escaleras en diagonal (dueño, 23 de diciembre)
+
+Las escaleras del Cartógrafo solo giran de cuarto en cuarto, y junto a un canal o una avenida en diagonal quedan como una caja recta (`capital/stairs-diagonal.jpg`). Está en el borrador del pedido, `para-cartografo-capital-escaleras-y-casas.md` (en la carpeta del Cartógrafo, sin enviar), con las casas con terraza y jardín. Cuando lleguen, `world/heights.gd` tiene que admitir rampas en cualquier dirección: hoy solo conoce cuatro.
+
+## Dársenas redondas (dueño, 23 de diciembre)
+
+Donde un canal llega al anillo de fuera hay una **dársena redonda**: los canales entran por su mitad, con un muelle alrededor, bancos, farolas y un puentecito en cada boca para dar la vuelta entera. La de los talleres está hecha (v0.99.1). Propuesto: repetirla en el barrio de los pueblos, simétrica a esta, y que la cloaca tenga un círculo igual debajo de cada una, en su anillo de fuera, como los nudos de un círculo de transmutación. Cada una con lo suyo en el centro: la de los talleres, fuente y barcazas; la de los pueblos, lavaderos.
+
 ## Pendiente: tejados, terrazas y jardines (dueño, 23 de diciembre; después de las farolas)
 
 Idea del dueño:

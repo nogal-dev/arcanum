@@ -13,7 +13,7 @@
 **La magia como oficio.** Aquí nadie pelea con ella: la usan para trabajar. El mercado es una plaza con casas alrededor; esto son naves, patios, chimeneas y un canal que baja a saltos moviendo norias. Se oye antes de verse.
 
 - **Tres terrazas.** Abajo, junto a la muralla, los fuegos (fundición y hornos), lejos de las casas. En medio, los oficios y la casa del gremio. Arriba, las casas de los maestros.
-- **El canal** lo parte en dos y baja tres saltos, cada uno con su noria. Al pie, la dársena con su grúa, donde llegan las barcazas. El canal alto sale hacia los jardines, y pasados los tintoreros corre de colores.
+- **El canal** lo parte en dos y baja tres saltos, cada uno con su noria. Al pie, la dársena, redonda, con una fuente en medio, bancos alrededor, un puentecito en cada boca y la grúa donde descargan las barcazas. El canal alto sale hacia los jardines, y pasados los tintoreros corre de colores.
 - **Tamaño** como el primer barrio: unas 70 casas y naves, 15 o 20 que se abren.
 
 ## Los encargos: cada forma es una herramienta
