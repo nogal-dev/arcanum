@@ -62,7 +62,7 @@ Aviso: quieres un comienzo más duro más adelante. El signo tira un poco hacia 
 
 ## Dónde va en el libro
 
-**Pestaña propia en el Diario, entre Notas de campo y Combos (recomendada).** Cabe: las siete se ven en las imágenes. Meterlo en Notas de campo mezclaría sitios donde ayudas con criaturas con las que peleas, y son 43 páginas.
+**Pestaña propia en el Diario, entre Notas de campo y Combos (recomendada).** Cabe: las siete se ven en las imágenes. Meterlo en Notas de campo mezclaría sitios donde ayudas con criaturas con las que peleas, y hoy ya son 43 páginas.
 
 A la izquierda, estampas ordenadas por el sitio donde conociste a cada una; las mazmorras cuentan como un solo sitio. Lo prefiero a una lista por elemento porque cuenta tu viaje y los huecos dicen dónde queda algo por ver. A la derecha, la página. Al escribirse algo sale un aviso corto, y la pestaña marca las páginas nuevas.
 
@@ -70,10 +70,13 @@ A la izquierda, estampas ordenadas por el sitio donde conociste a cada una; las 
 
 - **28 criaturas comunes**, contando el gólem de la mina. El gólem de las profundidades queda fuera: su piso ya no se usa.
 - **9 jefes:** cinco guardianes y cuatro señores de mazmorra.
-- **6 tipos de forajidos**, en un apartado propio, «Gente que te ha atacado». Son personas, así que su página no cuenta solo caídos: también cuántos se rindieron y qué hiciste con ellos (soltar, entregar o rematar, esto último en tinta roja). Así el libro recuerda tu karma. Sus golpes no son magia: se pueden leer, pero no dan maestría.
+- **Forajidos comunes**, en su propio apartado: bandido, matón, arquero, asesino y sectario. Una página por tipo, igual que las criaturas: cómo pelean y un solo número de derrotados. **No se apunta a quién soltaste, entregaste o remataste** (dueño, 23 de diciembre): el juego será muy grande y habrá muchísimos. Los golpes y las flechas se leen, pero no dan maestría; la magia del sectario sí.
+- **Forajidos con nombre**, cada uno con su página: aquí sí se escribe quién lo buscaba, si lo querían vivo o muerto, y qué hiciste con él. **Todavía no existen.** Hasta entonces, el jefe bandido de los campamentos es un tipo común más.
 - **Fuera:** vecinos, guardias y gente de los gremios. No se pelea con ellos. Si un día se pelea, entran en ese apartado.
 
-![Un forajido](bestiary/people.jpg)
+![Un forajido común](bestiary/people.jpg)
+
+![Un forajido con nombre; «Rufo el Tuerto» es un ejemplo inventado](bestiary/named.jpg)
 
 ## Partidas guardadas
 
@@ -92,5 +95,7 @@ El juego solo guarda un total de derrotados, sin decir de qué, y ese reparto no
 - Pruebas desde partidas de prueba: cada etapa, la lectura, los premios y una partida antigua.
 
 ## Más adelante
+
+**Forajidos con nombre** (idea del dueño, 23 de diciembre). Rendirse y decidir (soltar, entregar, rematar) debería acabar siendo cosa de ciertos jefes con nombre, los que el juego te pida capturar o matar, y no de cada bandido. Es un cambio en los campamentos y los encargos, aparte del bestiario. Por decidir: si los comunes dejan de rendirse del todo, y qué pasa entonces con su karma.
 
 La academia de la capital, si se hace, podría pedirte copias de tus páginas.
