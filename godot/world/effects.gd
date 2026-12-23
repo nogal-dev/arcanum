@@ -156,6 +156,7 @@ func _ground() -> void:
 
 
 func _air() -> void:
+	Natures.draw(self)
 	Foretell.draw(self)
 	for w in Run.WV:
 		var width: float = w.w * (1 + w.dist / 300 if w.grow else 1.0)

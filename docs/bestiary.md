@@ -39,11 +39,7 @@ Los señores de las mazmorras sí tienen reacciones: el fuego pone al rojo a la 
 
 ![Un señor de mazmorra a medio conocer](bestiary/boss.jpg)
 
-**Propuesto para después, sin decidir: naturalezas** (la tabla, en [naturalezas.md](naturalezas.md)). Que las criaturas comunes también reaccionen según de qué están hechas (brasa, piedra, agua, escarcha, aire, hierro, planta), con dos o tres reacciones cada una: el agua apaga a una de brasa y le corta el hechizo que preparaba; la escarcha deja quieta a una de agua.
-
-- Nunca serían inmunidades ni porcentajes de daño. Quien va solo con fuego no pierde nada: las reacciones se suman, no castigan.
-- Cada elemento base tendría que servir contra varias naturalezas.
-- Cambia todos los combates, así que va aparte y con su tabla para que la corrijas, como las firmas de cada forma. La página ya deja sitio.
+**Las naturalezas** ([naturalezas.md](naturalezas.md)) lo cambiaron el mismo día: las criaturas comunes y los guardianes reaccionan según de qué están hechos, y cada reacción se escribe aquí la primera vez que la ves.
 
 ## Qué da saber
 

@@ -1,6 +1,6 @@
 # Naturalezas de las criaturas
 
-Propuesta (23 de diciembre), sobre el Bestiario 0.1. **Nada construido: es una tabla para que el dueño la corrija.** Los números son bases para probar.
+Sobre el Bestiario 0.1. **Construidas el 23 de diciembre** con la tabla corregida por el dueño. Los números son bases para probar: están en `godot/data/nature_data.gd`, las reglas en `godot/world/natures.gd` y las pruebas en `node tools/godot/test.mjs natures`.
 
 ## La idea
 
@@ -101,7 +101,7 @@ Con un solo elemento base, no tienes ninguna reacción buena aquí:
 
 El resto de caminos y mazmorras tiene algo para los cuatro. En la Loma y en la Horca (niveles 4 a 7) ya puedes llevar otro elemento.
 
-**Hay que avisar al que empieza.** Hoy los cuatro caminos son de nivel 1 a 5, y Tobin te manda a cualquiera. Le pondría una frase según tu primer elemento, por ejemplo: «Con fuego, yo no empezaría por el Camino de Ceniza».
+**Quién te avisa.** El dueño no quiere que te lo diga Tobin: da misiones, no es mago. De momento, si le preguntas a Maren por su primer hechizo, te cuenta que era del mismo elemento que el tuyo y lo mal que le fue contra una criatura hecha de él. No te da la regla: la sacas tú. Con el tiempo se aprenderá en el principio del juego (`docs/design-notes.md`, «The beginning of the game»).
 
 ## Cómo se aprende
 
@@ -118,9 +118,9 @@ El resto de caminos y mazmorras tiene algo para los cuatro. En la Loma y en la H
 2. **Puede ser mucho a la vez:** estados, combos, firmas y ahora reacciones. Siete palabras es lo máximo que metería.
 3. **Agrieta es control.** Con tierra, que ya aturde, puede ser demasiado contra escarcha y hierro. Es lo primero que probaría.
 
-## Lo que tienes que decidir tú
+## Decidido por mí, a falta de que lo juegues
 
-- **¿Corta con momento justo, o siempre que toque?** Recomiendo el momento justo.
-- **¿El Halcón es de aire o de carne?** Lo he puesto de aire: así el Risco Tormenta es de verdad la zona del viento.
-- **¿Las de carne y hueso sin nada?** Recomiendo que sí: hacen de descanso y separan a la gente de los elementales.
-- **Planta solo tiene una criatura.** La dejaría igualmente: servirá cuando haya un bosque.
+- **Corta** solo funciona en el momento justo, no siempre que toque.
+- **El Halcón es de aire**, no de carne.
+- **Las de carne y hueso no tienen nada:** hacen de descanso y separan a la gente de los elementales.
+- **Planta** solo tiene una criatura, por ahora. Servirá cuando haya un bosque.

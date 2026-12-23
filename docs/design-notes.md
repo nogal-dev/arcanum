@@ -272,6 +272,14 @@ The owner spent the weekend thinking about where the game goes; almost every ide
   - **Settled with the owner (20 December):** almost everything gated is optional, but a few points later in the game may expect a mastery you must go and get before going on (never with signs). The first element you chose must never leave you stuck.
   - **Moving is not conjuring** (owner, 20 December). Abilities that move you (gliding, rising up a cliff) don't go through the conjuring menu: doing that 200 times would tire anyone. They hang off the controls you already use, as passives you learn: for example, dashing off a cliff and holding the key lets you glide a little. My proposal for the split: conjuring changes the world and stays (a bridge, a torch); moving changes you, at once, with your own keys. Open: whether there will be a jump key (there is none yet, and with heights it makes more sense), and whether these abilities come from mastery milestones (my proposal: reaching a level in wind teaches the glide, so mastery gives you places as well as power).
 
+### The beginning of the game (owner, 23 December; for later, not designed)
+
+- Today the game drops you in the village already a mage. When the game is bigger, the start has to make more sense and explain things as part of the story.
+- **The owner's idea:** you don't start as the mage you are now. Perhaps you are a child learning magic, in the village or with a mage who arrives there, befriends you and tells you how magic is used.
+- **What the player learns there should feel learned**, with its own logic: that fire does little good against a creature of fire, for instance. Better found out by yourself than told; if someone says it, it has to be someone who would know, and it has to fit the story. Never the person who hands out quests: Tobin is no mage.
+- **For now:** Old Maren, once a battle mage, tells how her first spell went if you ask her (`NatureData.TALES`). It can move into that beginning.
+- It takes the place of the short introduction planned in `docs/design.md` ("Intro and tutorial"), and gives the weak start its reason.
+
 ### The capital and the cities of the elements (owner, 23 December)
 
 - **The second ring waits** until the owner has gone over the first ring's zones with the Cartographer. Whether the world is a ring at all is open: six derived zones, plus one of light and one of darkness, may not sit well round four. My suggestion, not decided: think in centres with their roads (Hollowmere, the capital) instead of rings.

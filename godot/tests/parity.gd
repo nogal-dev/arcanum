@@ -28,6 +28,8 @@ func run(runner) -> void:
 	await t.new_game("quarry")
 	var at := _arena()
 	t.check(at != Vector2.ZERO, "found an open arena in the quarry: %s" % at)
+	# the browser's creatures are made of nothing in particular
+	Natures.on = false
 	Run.fixed_random = .5
 	var out := {"arena": [at.x, at.y], "results": []}
 	for sc in scenarios:

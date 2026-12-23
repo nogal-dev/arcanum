@@ -407,6 +407,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		var others := MagicData.BASE_ELS.filter(func(b): return b != el)
 		var extra: String = others[int(Run.rand() * others.size()) % others.size()]
 		e.st[extra] = maxf(e.st[extra], .1)
+	# what it is made of (a hit that leaves no status only finds the cracks of another)
+	Natures.found_crack(e)
+	if not no_status: Natures.react(e, el, done, mods)
 	# Combo: two base elements' statuses meeting on one enemy. A hit that leaves no status (a ball's splash, a cone)
 	# sets none off.
 	var reacted := false
@@ -425,7 +428,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if inf != null and e.hp > 0:
 		# The infused element leaves its status: a chance at tier 1, always at tier 2, at full strength at tier 3.
 		var tier := Rules.inf_tier(inf)
-		if tier >= 2 or Run.rand() < .3: apply_status(e, inf, done * (1.0 if tier >= 3 else .5), mods, true, Run.P.x, Run.P.y, true)
+		if tier >= 2 or Run.rand() < .3:
+			Natures.react(e, inf, done * .5, mods)
+			apply_status(e, inf, done * (1.0 if tier >= 3 else .5), mods, true, Run.P.x, Run.P.y, true)
 	if no_proc: return
 
 	# Milestones that trigger on hit.

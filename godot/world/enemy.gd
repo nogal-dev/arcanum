@@ -33,6 +33,10 @@ var hidden_t := 0.0
 var bark_at := -1e9
 var fade := 1.0
 var no_death := false
+## What it is made of, reacting (world/natures.gd): when each element can do it again, and until when it is cracked,
+## slowed, shrunk (its next attack), swept or stirred up; "cut" only for the drawing.
+var nat_again := {}
+var nat := {"crack": -9.0, "slow": -9.0, "shrink": -9.0, "sweep": -9.0, "stir": -9.0, "cut": -9.0}
 var say_text := ""
 var say_t := 0.0
 var rotation_face := PI / 2
@@ -93,12 +97,13 @@ func make_dummy() -> Enemy:
 ## The moving part of updateEnemies: walking, knockback, ice, solids, the zone's edge, lava.
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
-	velocity = walk + Vector2(kx, ky)
+	var shove := Vector2(kx, ky) * Natures.swept(self)
+	velocity = walk + shove
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
 	var was := Heights.level(zone, position)
-	velocity = Heights.gate(zone, position, velocity, dt, r, Vector2(kx, ky).length() > 120)[0]
+	velocity = Heights.gate(zone, position, velocity, dt, r, shove.length() > 120)[0]
 	# the Sky Spire's edges (v0.71): walkers stop at them unless thrown; flyers cross the air
-	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, Vector2(kx, ky).length() > 120)
+	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, shove.length() > 120)
 	move_and_slide()
 	var fell := int(floorf(was - Heights.level(zone, position)))
 	if fell >= 1:

@@ -11,10 +11,16 @@ const LEAD := .6        # seconds before it casts
 
 ## How near a creature is to an attack you understand: 0 (nothing to show) to 1 (now).
 static func near(e: Enemy) -> float:
-	if not Save.settings.get("foretell", true) or e.trouble != "" or e.yielded != "" or not e.aggro or e.hp <= 0 or e.stun > 0 or e.frozen > 0: return 0.0
-	if e.cd > LEAD or Run.P.hp <= 0 or e.def.attacks.is_empty() or ArchiveMaster.is_it(e) and ArchiveMaster.hidden(): return 0.0
+	if not Save.settings.get("foretell", true): return 0.0
+	var k := coming(e)
+	return k if k > 0 and Bestiary.reads(e.def.id, next(e).el, next(e).form) else 0.0
+
+
+## The same, whether you understand it or not.
+static func coming(e: Enemy) -> float:
+	if e.def.attacks.is_empty() or e.trouble != "" or e.yielded != "" or not e.aggro or e.hp <= 0 or e.stun > 0 or e.frozen > 0: return 0.0
+	if e.cd > LEAD or Run.P.hp <= 0 or ArchiveMaster.is_it(e) and ArchiveMaster.hidden(): return 0.0
 	var a := next(e)
-	if not Bestiary.reads(e.def.id, a.el, a.form): return 0.0
 	# (ready, and waiting for you to come within reach: the sign shows as you get close)
 	var reach: float = a.range * (1 + Heights.reach(Run.zone, e.position, Run.P.position)) + 20
 	if e.position.distance_to(Run.P.position) > reach + 60: return 0.0

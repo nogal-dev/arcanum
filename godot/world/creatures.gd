@@ -224,6 +224,8 @@ static func update(dt: float, zone: Zone) -> void:
 					for k in range(had[i], lists[i].size()):
 						lists[i][k].who = e.def.id
 						if i < 2: lists[i][k].lv = lv
+						Natures.shorten(e, lists[i][k])
+				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
 		else:
@@ -231,4 +233,4 @@ static func update(dt: float, zone: Zone) -> void:
 			var h := Vector2(e.hx - e.x, e.hy - e.y)
 			if h.length() > 20: mv = h / h.length() * .5
 		if mv != Vector2.ZERO: mv = steer(e, mv, zone)
-		e.move(dt, mv * e.sp * f * Archive.pace(zone, e), zone)
+		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)
