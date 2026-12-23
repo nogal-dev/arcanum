@@ -528,7 +528,10 @@ func _draw() -> void:
 
 
 ## In a crossing's own axes: x from your bank (-L) to the other (L), y across it (-H to H). k: how formed.
+var _drawn := {}
+
 func _draw_crossing(c: Dictionary) -> void:
+	_drawn = c
 	var L := reach()
 	var H := half(c)
 	draw_set_transform(c.p, c.n.angle())
@@ -613,6 +616,12 @@ func _stones(L: float, H: float, k: float, sd: float, col: Color, size := 1.0) -
 
 
 func _steel(L: float, H: float, k: float) -> void:
+	# (the mine's own gangway, dragged over by its chain)
+	if site.id == "deepgap" and _drawn.p.distance_to(Deep.at(DeepData.GANGWAY)) < 4:
+		var t := MineArt.tex("gangway")
+		var s := Vector2(L * 2 / (3.5 * MineArt.PX), MineArt.K)
+		draw_texture_rect(t, Rect2(-t.get_size() * s / 2 + Vector2(-L * 1.4 * (1 - k), 0), t.get_size() * s), false, Color(1, 1, 1, minf(1, k * 2)))
+		return
 	var n := maxi(3, int(L * 2 / 30))
 	for i in n:
 		var f := clampf(k * (n + 1) - i, 0, 1)

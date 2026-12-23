@@ -253,7 +253,20 @@ func _draw() -> void:
 	for k in rocks:
 		if in_hand(k): continue
 		var u: float = minf(1, k.age / .35)
-		draw_rock(self, k.p, k.r, (u * (1.25 - .25 * u)) * Deep.size_at(k.p), true)
+		_rock(self, k, k.p, (u * (1.25 - .25 * u)) * Deep.size_at(k.p), true)
+
+
+## The mine's loose rocks have their pictures; the one you raise is drawn.
+static func _rock(ci: CanvasItem, k: Dictionary, p: Vector2, size: float, ground: bool) -> void:
+	if k.has("i"): MineArt.rock(ci, k.i, p, k.r, size, ground)
+	else: draw_rock(ci, p, k.r, size, ground)
+
+
+static func _outline(k: Dictionary) -> PackedVector2Array:
+	if not k.has("i"): return Hearth._rock_ring(k.r * 1.16)
+	var pts := MineArt.outline("rock-%d" % (int(k.i) % 3 + 1)).duplicate()
+	for q in pts.size(): pts[q] *= MineArt.rock_size(k.r)
+	return pts
 
 
 ## It bursts up out of the ground, and settles.
@@ -276,9 +289,10 @@ func _draw_over() -> void:
 	if not carrying(): return
 	var P := Run.P
 	var way := (P.aim - P.position).normalized()
-	var at: Vector2 = P.position + way * (P.r + held.rock.r * .55 + 4)
-	draw_rock(_over, at, held.rock.r, .92, false)
-	if held.putting: Hearth.draw_spot(_over, [Hearth._rock_ring(held.rock.r * 1.16)], held.spot, Color("#e8d9c0"), held.no != "", GripData.PUT_REACH)
+	# (between your hands: Cartographer v997 draws them round a rock this far ahead)
+	var at: Vector2 = P.position + way * (23 * Player.SIZE.get(Save.d.get("race", "human"), 1.0) + maxf(0, held.rock.r - 22) * .6)
+	_rock(_over, held.rock, at, .84, false)
+	if held.putting: Hearth.draw_spot(_over, [_outline(held.rock)], held.spot, Color("#e8d9c0"), held.no != "", GripData.PUT_REACH)
 
 
 class Words extends Node2D:

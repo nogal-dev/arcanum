@@ -231,7 +231,7 @@ func _pages() -> void:
 	await t.shot("bestiary-empty.png")
 	await t.from_save("mid")
 	Save.d.beasts = {}
-	Save.d.been = ["cinder", "forge", "marsh"]
+	Save.d.been = ["cinder", "forge", "marsh", "deep"]
 	for id in ["imp", "devil", "brute", "warden"]: _write(id, "cinder", 12 if id != "brute" else 7, 41 if id == "imp" else 3)
 	_write("cinderling", "forge", 12, 9)
 	_write("flarecaller", "forge", 0, 0)
@@ -241,6 +241,8 @@ func _pages() -> void:
 	Save.d.beasts.forgemother.atk.erase("fire:lance")
 	Save.d.beasts.imp.elite = 3
 	_write("wisp", "marsh", 4, 2)
+	_write("minegolem", "deep", 12, 5)
+	_write("stoneheart", "deep", 12, 1)
 	_write("bandit", BestiaryData.OUTLAWS, 12, 14)
 	_write("thug", BestiaryData.OUTLAWS, 7, 4)
 	_write("chief", BestiaryData.OUTLAWS, 12, 1)
@@ -248,7 +250,7 @@ func _pages() -> void:
 	_write("cultist", BestiaryData.OUTLAWS, 3, 1)
 	main.book.open_section("journal", "beasts")
 	await t.step(25)
-	for id in ["imp", "flarecaller", "forgemother", "thug", "chief", "cultist", "warden"]:
+	for id in ["imp", "flarecaller", "forgemother", "minegolem", "stoneheart", "thug", "chief", "cultist", "warden"]:
 		var b = main.book.find_children("*", "Button", true, false).filter(func(x): return x.get_meta("key", "") == "beast:" + id)
 		t.check(b.size() == 1, "%s has its card" % id)
 		if b.is_empty(): continue

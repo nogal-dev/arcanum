@@ -4,7 +4,7 @@ extends Node2D
 ## and words are in DeepData. The static part is the floor's working: the slab and its chains, the balance and its
 ## cart, the props and their ceiling; this node draws the floor and Over what stands above people. Props, the cart and
 ## the ceiling are stand-ins in Run.E; Combat.hit_enemy hands their hits to hit().
-## The drawings are stand-ins, until the Cartographer's come.
+## The drawings are the Cartographer's (v0.98, MineArt); the veins' light, the dust and the shortcuts' bars are drawn here.
 
 ## What lives while you are in the mine.
 static var w := {}
@@ -55,7 +55,7 @@ static func prop_gone(i: int) -> bool: return _d().props.any(func(k) -> bool: re
 
 static func build(zone: Zone) -> void:
 	w = {"beat": 0.0, "beats": 0, "age": 9.0, "lift": {}, "glance": {}, "gates": {}, "cart": null, "cart_e": null, "v": 0.0, "bal": 0.0, "said": {},
-		"props": [], "ceiling": null, "fall": -1.0, "shut": null, "rubble": null, "dust": [], "ropes": {}}
+		"props": [], "ceiling": null, "fall": -1.0, "shut": null, "rubble": null, "dust": []}
 	for k in DeepData.CORNERS: w.lift[k] = 1.0 if done(k) else 0.0
 	var S := DeepData.T
 	var low := func(b: Rect2) -> void: zone.map.rects.append([b.position.x, b.position.y, b.size.x, b.size.y, Zone.LOW])
@@ -73,6 +73,7 @@ static func build(zone: Zone) -> void:
 	var view := Deep.new()
 	view.name = "Deep"
 	view.z_index = -9
+	MineArt.lay_veins(view, DeepData.VEINS)
 	zone.add_child(view)
 	var over := Over.new()
 	over.z_index = 5
@@ -570,14 +571,10 @@ static func lights() -> Array:
 	return out
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
+# ---------------------------------------------------------------- drawing
 
-const WOOD := Color("#7a5a38")
-const WOOD_D := Color("#4a3420")
 const IRON := Color("#8b8780")
 const IRON_D := Color("#3a3734")
-const STONE := Color("#8a8176")
-const ROCK := Color("#6f6256")
 
 
 func _process(_dt: float) -> void: queue_redraw()
@@ -592,258 +589,104 @@ func _draw() -> void:
 	_draw_slab()
 	for i in w.props.size():
 		if seen(self, at(DeepData.PROPS[i]), 60): _draw_prop(i)
-	if w.shut != null and seen(self, box(DeepData.SHUT).get_center(), 200): _heap(box(DeepData.SHUT), 5, 1 - .35 * w.rubble.c / DeepData.SHUT_NEED)
+	if w.shut != null and seen(self, box(DeepData.SHUT).get_center(), 200):
+		# (it settles as you wear it down)
+		var b := box(DeepData.SHUT)
+		for i in 5: MineArt.pic(self, "heap-%d" % (i % 3 + 1), b.position + Vector2((i + .5) / 5 * b.size.x, b.size.y * (.38 + .24 * (i % 2))), i * 1.7, .72 - .16 * w.rubble.c / DeepData.SHUT_NEED)
 	for k in w.gates: _draw_gate(k)
 	for l in DeepData.LAMPS:
 		var p := at(l)
-		if not seen(self, p, 0): continue
-		draw_circle(p + Vector2(3, 4), 9, Color(0, 0, 0, .4))
-		draw_circle(p, 9, IRON_D)
-		draw_circle(p, 6, Color("#ffb347"))
-		draw_circle(p, 3, Color("#fff0c0"))
-	var p := at(DeepData.WAYSTONE)
-	var awake: bool = not _d().way.is_empty()
-	draw_circle(p + Vector2(4, 6), 24, Color(0, 0, 0, .4))
-	draw_circle(p, 24, STONE.darkened(.35))
-	draw_circle(p, 18, STONE)
-	draw_arc(p, 11, 0, TAU, 24, Color("#bfe4ff") if awake else IRON_D, 3, true)
-	draw_circle(p, 4, Color("#e8f8ff") if awake else IRON_D)
+		if seen(self, p, 0): MineArt.pic(self, "lamp-lit", p, 0.0, 1.0 + .02 * sin(Run.time * 7 + p.x))
+	MineArt.pic(self, "waystone-dormant" if _d().way.is_empty() else "waystone-awake", at(DeepData.WAYSTONE))
 	_draw_cart()
-
-
-## A wavering line through points, always the same for the same points.
-static func crooked(pts: PackedVector2Array, by: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for i in pts.size() - 1:
-		var n := maxi(1, int(pts[i].distance_to(pts[i + 1]) / 26))
-		var side := (pts[i + 1] - pts[i]).normalized().orthogonal()
-		for k in n: out.append(pts[i].lerp(pts[i + 1], float(k) / n) + side * (Effects.hh(pts[i].x + k * 13.7 + i) - .5) * 2 * by)
-	out.append(pts[-1])
-	return out
-
-
-func _vein(i: int) -> PackedVector2Array:
-	if not w.ropes.has(i): w.ropes[i] = crooked(PackedVector2Array(DeepData.VEINS[i].map(func(v: Array) -> Vector2: return at(v))), 11)
-	return w.ropes[i]
 
 
 func _draw_veins() -> void:
 	var c := at(DeepData.HEART)
-	var on_screen := view(self)
-	for i in DeepData.VEINS.size():
-		var pts := _vein(i)
-		var d := pts[0].distance_to(c) / DeepData.T
-		draw_polyline(pts, Color("#2a1814"), 9, true)
-		draw_polyline(pts, Color("#6a2a1c"), 4, true)
-		for k in pts.size() - 1:
-			d += pts[k].distance_to(pts[k + 1]) / DeepData.T
-			if not on_screen.has_point(pts[k]): continue
-			var on_ := pulse(d)
-			if on_ > .03:
-				draw_line(pts[k], pts[k + 1], Color("#ff7a3a", .35 * on_), 16, true)
-				draw_line(pts[k], pts[k + 1], Color("#ff9a4a").lerp(Color("#fff0c8"), on_ * .7) * Color(1, 1, 1, minf(1, on_ * 1.4)), 5, true)
-			if k % 5 == 2:
-				var side := (pts[k + 1] - pts[k]).normalized().rotated(.9 if k % 2 else -.9) * (16 + 18 * Effects.hh(pts[k].x))
-				draw_line(pts[k], pts[k] + side, Color("#6a2a1c").lerp(Color("#ff9a4a"), on_), 2.5, true)
+	for v in DeepData.VEINS: MineArt.beat(self, v, at(v[0]).distance_to(c) / DeepData.T, pulse)
 
 
 func _draw_rails() -> void:
 	# (as far as the platform, which has its own)
-	if not w.ropes.has("rails"):
-		var end := 0.0
-		while end < _rail() and not on_platform_way(end): end += .1
-		w.ropes.rails = end
-	draw_rail(self, DeepData.RAILS, 0, w.ropes.rails)
+	MineArt.rails(self, "rail-balance")
 	# the chute and its lever
-	var c := at(DeepData.CHUTE)
-	draw_circle(c + Vector2(5, 7), 46, Color(0, 0, 0, .4))
-	draw_colored_polygon(PackedVector2Array([c + Vector2(-34, -30), c + Vector2(44, -44), c + Vector2(44, 44), c + Vector2(-34, 30)]), WOOD_D)
-	draw_colored_polygon(PackedVector2Array([c + Vector2(-28, -22), c + Vector2(38, -36), c + Vector2(38, 36), c + Vector2(-28, 22)]), WOOD)
-	for q in 9: _stone(c + Vector2(4 + 24 * (Effects.hh(q * 3.1) - .3), 50 * (Effects.hh(q * 7.7) - .5)), 10, ORE)
-	var lv := at(DeepData.CHUTE_LEVER)
-	draw_circle(lv, 11, IRON_D)
-	draw_line(lv, lv + Vector2(-20, 12) if _d().ore else lv + Vector2(20, -12), IRON, 6, true)
-	draw_circle(lv + (Vector2(-20, 12) if _d().ore else Vector2(20, -12)), 6, Color("#c0503a"))
-
-
-const ORE := Color("#a07c4c")
-
-static func on_platform_way(s: float) -> bool: return cart_at(s).y < 22 * DeepData.T
-
-
-func _stone(p: Vector2, r: float, c: Color) -> void: stone(self, p, r, c)
-
-
-static func stone(ci: CanvasItem, p: Vector2, r: float, c: Color) -> void:
-	var pts := PackedVector2Array()
-	for q in 7: pts.append(p + Vector2.from_angle(q * TAU / 7 + p.x) * r * (.78 + .3 * Effects.hh(p.x + p.y + q)))
-	ci.draw_colored_polygon(pts, c.darkened(.35))
-	for q in 7: pts[q] = p + (pts[q] - p) * .72 - Vector2(r, r) * .12
-	ci.draw_colored_polygon(pts, c)
-
-
-func _heap(b: Rect2, n: int, k: float) -> void:
-	draw_rect(b.grow(-6), Color(0, 0, 0, .35))
-	for y in n:
-		for x in int(n * b.size.x / b.size.y) + 1:
-			var h := Effects.hh(x * 7.3 + y * 3.1 + b.position.x)
-			if h > k + .02: continue
-			_stone(b.position + Vector2((x + .5 * (y % 2)) / int(n * b.size.x / b.size.y), (y + .5) / n) * b.size, 20 + 16 * h, ROCK.lightened(.12 * h))
+	var ore: bool = _d().ore
+	MineArt.pic(self, "hopper-open" if ore else "hopper-closed", at(DeepData.CHUTE))
+	MineArt.pic(self, "lever-base", at(DeepData.CHUTE_LEVER), 0.0, 1.0, Color.WHITE, Vector2(3, 5))
+	MineArt.pic(self, "lever-arm", at(DeepData.CHUTE_LEVER), -.75 if ore else .75, 1.0, Color.WHITE, Vector2(4, 7))
 
 
 ## A chain from a to b: taut, or lying slack in loops.
 static func chain(ci: CanvasItem, a: Vector2, b: Vector2, slack: float, size := 1.0) -> void:
-	var n := int(a.distance_to(b) * (1 + .12 * slack) / (13 * size))
-	var side := (b - a).normalized().orthogonal()
-	var was := a
-	var on_screen := view(ci)
-	for i in range(1, n + 1):
-		var u := float(i) / n
-		var p := a.lerp(b, u) + side * sin(u * a.distance_to(b) / 26.0) * 20 * slack * sin(u * PI)
-		if not on_screen.has_point(p):
-			was = p
-			continue
-		ci.draw_line(was + Vector2(3, 6), p + Vector2(3, 6), Color(0, 0, 0, .22), 6 * size)
-		if i % 2: ci.draw_line(was, p, IRON.darkened(.12 + .25 * slack), 4 * size)
-		else:
-			ci.draw_line(was, p, IRON_D, 9 * size)
-			ci.draw_line(was, p, IRON.lightened(.15 - .3 * slack), 5 * size)
-		was = p
+	var pts := PackedVector2Array([a])
+	if slack > .02:
+		var side := (b - a).normalized().orthogonal()
+		var n := int(a.distance_to(b) / 12)
+		for i in range(1, n):
+			var u := float(i) / n
+			pts.append(a.lerp(b, u) + side * sin(u * a.distance_to(b) / 26.0) * 20 * slack * sin(u * PI))
+	pts.append(b)
+	MineArt.chain(ci, pts, size)
 
 
-func _platform(q: Array, size: float) -> void:
+## A platform in its shaft, nearer to you or farther as it goes up or down.
+func _platform(q: Array, piece: String, size: float) -> void:
 	var b := box(q)
 	var hole := box([q[0] - 1, q[1] - (1 if q == DeepData.LOAD else 0), q[2] + 2, q[3] + (1 if q == DeepData.LOAD else 0)])
 	draw_rect(hole, Color("#0b0807"))
 	draw_rect(hole, Color("#2a211b"), false, 5)
-	var c := b.get_center()
-	var s := b.size * size
-	if size > 1: draw_rect(Rect2(c - s / 2 + Vector2(14, 20) * (size - 1) * 9, s), Color(0, 0, 0, .45))
-	var dim := minf(0, size - 1) * 4.5
-	var n := 6
-	for i in n:
-		var r := Rect2(c + Vector2(-s.x / 2, -s.y / 2 + s.y * i / n), Vector2(s.x, s.y / n - 2))
-		draw_rect(r, WOOD.lightened(.06 * (i % 2)).darkened(-dim))
-	draw_rect(Rect2(c - s / 2, s), IRON_D.lightened(.1), false, 7 * size)
-	for k in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]: draw_circle(c + k * (s / 2 - Vector2(8, 8)), 7, IRON)
+	# (its shadow falls down the shaft, never on the floor round it)
+	var shade := Rect2(b.position + Vector2(12, 18), b.size).intersection(hole)
+	draw_rect(shade, Color(0, 0, 0, .4))
+	MineArt.pic(self, piece, b.get_center(), 0.0, size, Color.WHITE.darkened(maxf(0, 1 - size) * 4.5))
 
 
 func _draw_balance() -> void:
-	_platform(DeepData.LOAD, 1 - .11 * w.bal)
-	_platform(DeepData.LIFT, 1 + .11 * w.bal)
-	var b := box(DeepData.LOAD)
 	var z: float = 1 - .11 * w.bal
-	for o in [-15, 15]:
-		draw_line(b.get_center() + Vector2(o, b.size.y / 2) * z, b.get_center() + Vector2(o, -40) * z, IRON_D, 7)
-		draw_line(b.get_center() + Vector2(o, b.size.y / 2) * z, b.get_center() + Vector2(o, -40) * z, IRON, 3)
-	# the winch, with the counterweight it holds over its shaft
+	_platform(DeepData.LOAD, "load", z)
+	_platform(DeepData.LIFT, "lift", 1 + .11 * w.bal)
+	MineArt.rails(self, "rail-load", box(DeepData.LOAD).get_center(), z)
+	# the winch, and the stone it holds over its shaft: the counterweight
 	var c := at(DeepData.WINCH)
 	var gone := done("balance")
-	var shaft := c + Vector2(96, 0)
-	draw_circle(shaft, 40, Color("#0b0807"))
-	draw_arc(shaft, 40, 0, TAU, 32, Color("#4a3c30"), 7, true)
+	var shaft := c + Vector2(100, 0)
+	MineArt.pic(self, "basket-pit", shaft, 0.0, .46)
 	if not gone:
-		draw_circle(shaft + Vector2(6, 9), 33, Color(0, 0, 0, .4))
-		draw_circle(shaft, 32, IRON_D)
-		draw_circle(shaft, 26, IRON.darkened(.3))
-		draw_circle(shaft, 7, IRON)
-	chain(self, c, shaft, 0.0 if not gone else .3)
-	chain(self, c + Vector2(0, 22), at([43.5, 12.6]), 0.0 if gone else 1.0)
-	draw_circle(c + Vector2(4, 7), 38, Color(0, 0, 0, .4))
-	draw_rect(Rect2(c - Vector2(36, 26), Vector2(72, 52)), WOOD_D)
-	draw_rect(Rect2(c - Vector2(28, 18), Vector2(56, 36)), WOOD)
-	var turn := .5 if not gone else 2.2
-	for q in 4: draw_line(c, c + Vector2.from_angle(q * PI / 2 + turn) * 34, IRON, 6, true)
-	draw_circle(c, 10, IRON_D)
+		MineArt.pic(self, "boulder-0", shaft, 0.0, .3, Color.WHITE, Vector2(5, 8))
+		chain(self, c + Vector2(40, 0), shaft, 0.0, .8)
+	chain(self, c + Vector2(0, 30), at([43.5, 12.6]), 0.0 if gone else 1.0)
+	MineArt.pic(self, "winch-free" if gone else "winch-held", c, PI / 2, 1.0, Color.WHITE, Vector2(5, 8))
 
 
-func _draw_cart() -> void: draw_cart(self, w.cart.position, rail_dir(_d().cart).angle(), size_at(w.cart.position), _d().ore)
-
-
-static func draw_cart(ci: CanvasItem, p: Vector2, d: float, size: float, ore: bool) -> void:
-	ci.draw_set_transform(p + Vector2(5, 8), d, Vector2.ONE * size)
-	ci.draw_rect(Rect2(-42, -29, 84, 58), Color(0, 0, 0, .4))
-	ci.draw_set_transform(p, d, Vector2.ONE * size)
-	ci.draw_rect(Rect2(-42, -29, 84, 58), IRON_D)
-	ci.draw_rect(Rect2(-37, -24, 74, 48), WOOD)
-	ci.draw_rect(Rect2(-31, -18, 62, 36), Color("#241a12"))
-	for x in [-24, 24]: ci.draw_rect(Rect2(x - 3, -29, 6, 58), IRON)
-	if ore:
-		for q in 12: stone(ci, Vector2(-24 + 16 * (q % 4), -12 + 12 * floorf(q / 4.0)), 11, ORE.lightened(.1 * (q % 3)))
-	ci.draw_set_transform(Vector2.ZERO)
-
-
-## Rails and ties along a path, from and to so many squares along it.
-static func draw_rail(ci: CanvasItem, path: Array, from: float, to: float, short := 0.0) -> void:
-	var key := [path, from, to, short].hash()
-	if not _laid.has(key): _laid[key] = _lay(path, from, minf(to, Forge.length(path) - short))
-	var on_screen := view(ci)
-	var ties: PackedVector2Array = _laid[key][0]
-	for i in range(0, ties.size(), 2):
-		if on_screen.has_point(ties[i]): ci.draw_line(ties[i], ties[i + 1], WOOD_D, 9)
-	for pts in _laid[key][1]:
-		ci.draw_polyline(pts, IRON_D, 7)
-		ci.draw_polyline(pts, IRON, 3)
-
-
-## Rails already worked out, by path: [ties, two by two; the two rails].
-static var _laid := {}
-
-static func _lay(path: Array, from: float, to: float) -> Array:
-	var ties := PackedVector2Array()
-	var s := from + .3
-	while s < to:
-		var a := rail_at(path, s)
-		var o := dir_at(path, s).orthogonal() * 27
-		ties.append_array([a - o, a + o])
-		s += .72
-	var both := []
-	for o in [-15, 15]:
-		var pts := PackedVector2Array()
-		s = from
-		while s < to:
-			pts.append(rail_at(path, s) + dir_at(path, s).orthogonal() * o)
-			s += .35
-		both.append(pts)
-	return [ties, both]
+func _draw_cart() -> void: MineArt.cart(self, w.cart.position, rail_dir(_d().cart).angle(), size_at(w.cart.position), _d().ore)
 
 
 func _draw_plate() -> void:
 	var c := at(DeepData.PLATE)
-	var r := DeepData.PLATE_R * DeepData.T
-	var S := DeepData.T
 	var fell := done("props")
-	draw_circle(c, r + 12, Color("#0f0b09"))
-	draw_circle(c, r, STONE.darkened(.45 if fell else .15))
-	draw_arc(c, r - 12, 0, TAU, 64, STONE.darkened(.45), 5, true)
-	for q in 8: draw_line(c + Vector2.from_angle(q * TAU / 8) * r * .3, c + Vector2.from_angle(q * TAU / 8) * (r - 14), STONE.darkened(.4), 4, true)
-	draw_circle(c, r * .3, STONE.darkened(.3))
-	chain(self, c + Vector2(-r - 6, 10), at([83.4, 22.6]), 0.0 if fell else 1.0)
-	if fell:
-		for q in 46:
-			var h := Effects.hh(q * 5.3)
-			_stone(c + Vector2.from_angle(q * 2.4) * DeepData.CEILING_R * .86 * S * sqrt(q / 46.0), 24 + 30 * h * (1 - q / 60.0), ROCK.lightened(.15 * h))
+	MineArt.pic(self, "plate-down" if fell else "plate-up", c)
+	chain(self, c + Vector2(-DeepData.PLATE_R * DeepData.T - 6, 10), at([83.4, 22.6]), 0.0 if fell else 1.0)
+	if not fell: return
+	for i in 5: MineArt.pic(self, "heap-%d" % (i % 3 + 1), c + Vector2.from_angle(i * TAU / 5 + .6) * 3.9 * DeepData.T, i * 2.1, 1.05)
+	MineArt.pic(self, "ceiling-fallen", c)
+	MineArt.pic(self, "heap-2", c + Vector2(-14, 20), .8, 1.25)
 
 
 func _draw_prop(i: int) -> void:
 	var p: Dictionary = w.props[i]
 	var c := at(DeepData.PROPS[i])
+	var kind := "painted-" if i >= DeepData.HOLDING else "prop-"
 	if p.e == null:
 		# what is left: the post lying in two
-		if i < DeepData.HOLDING and done("props"): return
-		var a := Effects.hh(c.x) * TAU
-		for k in [0.0, 1.9]: draw_line(c + Vector2.from_angle(a + k) * 8, c + Vector2.from_angle(a + k) * 46, WOOD_D.lightened(.06), 13)
+		if i >= DeepData.HOLDING or not done("props"): MineArt.pic(self, kind + "broken", c)
 		return
-	draw_circle(c + Vector2(6, 9), 24, Color(0, 0, 0, .4))
-	draw_circle(c, 22, WOOD_D)
-	draw_circle(c, 18, WOOD)
-	for k in 3: draw_arc(c, 5 + 5 * k, 0, TAU, 20, WOOD_D, 1.5, true)
-	if i >= DeepData.HOLDING:
-		draw_arc(c, 21, 0, TAU, 28, Color("#e0452e"), 7, true)
-		for q in [Vector2(1, 1), Vector2(1, -1)]: draw_line(c - q * 10, c + q * 10, Color("#e0452e"), 6, true)
+	if p.burn >= 0:
+		MineArt.pic(self, kind + "burning", c)
+		Hearth._flame(self, c, 14 + 9 * (1 - p.burn / DeepData.BURNS), c.x)
+		return
+	# (it shakes in its place as it is worn down)
 	var hurt: float = clampf(p.c / DeepData.PROP_NEED, 0, 1)
-	if hurt > 0: draw_line(c + Vector2(-14, -8), c + Vector2(12, 10), Color("#1a100a"), 5 * hurt, true)
-	if p.burn >= 0: Hearth._flame(self, c, 16 + 9 * (1 - p.burn / DeepData.BURNS), c.x)
+	MineArt.pic(self, kind + "whole", c, .05 * hurt * sin(Run.time * 50))
 
 
 func _draw_gate(k: String) -> void:
@@ -864,9 +707,8 @@ func _draw_slab() -> void:
 	var c := b.get_center()
 	var beat := pulse(0)
 	# the shaft under it, lit by the heart
-	draw_rect(b.grow(10), Color("#1a0d08"))
-	for q in 7: draw_rect(b.grow(-14.0 * q), Color("#ff6a2a", .07 + .09 * beat))
-	draw_rect(b.grow(10), Color("#3a2c22"), false, 8)
+	MineArt.pic(self, "pit", c)
+	for q in 3: draw_rect(b.grow(-14.0 - 14 * q), Color("#ff6a2a", .05 + .1 * beat))
 	var pts := PackedVector2Array()
 	var low := PackedVector2Array()
 	for k in ["balance", "props", "track", "golems"]:
@@ -875,34 +717,16 @@ func _draw_slab() -> void:
 		# (it swings back from the edge as it rises)
 		pts.append(c + (q - c) * (1 + .03 * up) + Vector2(0, 62 * up))
 		low.append(q + Vector2(14, 20 + 40 * up))
-	draw_colored_polygon(low, Color(0, 0, 0, .45))
-	draw_colored_polygon(pts, STONE.darkened(.12))
-	var rim := pts.duplicate()
-	rim.append(pts[0])
-	draw_polyline(rim, STONE.lightened(.25), 7, true)
-	# carved rings, and cracks the beat shines through
-	var on_face := func(u: float, v: float) -> Vector2: return pts[0].lerp(pts[1], u).lerp(pts[3].lerp(pts[2], u), v)
-	for r in [.4, .3]:
-		var ring := PackedVector2Array()
-		for q in 41: ring.append(on_face.call(.5 + r * cos(q * TAU / 40), .5 + r * sin(q * TAU / 40)))
-		draw_polyline(ring, STONE.darkened(.45), 6, true)
-	for q in 7:
-		var a := q * TAU / 7 + .3
-		var line := PackedVector2Array()
-		for k in 5:
-			var r := .03 + .075 * k
-			line.append(on_face.call(.5 + r * cos(a + .25 * (Effects.hh(q * 5 + k) - .5)), .5 + r * sin(a + .5 * (Effects.hh(q * 3 + k * 7) - .5))))
-		draw_polyline(line, Color("#1a0d08"), 8, true)
-		draw_polyline(line, Color("#ff8a3a", .35 + .65 * beat), 4, true)
+	MineArt.quad(self, "slab-top", low, 11 / 12.2, Color(0, 0, 0, .45))
+	MineArt.quad(self, "slab-top", pts, 11 / 12.2)
+	# its cracks, with the beat shining through
+	MineArt.quad(self, "slab-glow", pts, 11 / 12.2, Color(1, 1, 1, .3 + .7 * beat))
 	var i := 0
 	for k in ["balance", "props", "track", "golems"]:
-		draw_circle(pts[i], 17, IRON_D)
-		draw_arc(pts[i], 11, 0, TAU, 20, IRON, 5, true)
+		var ring := pts[i] + (pts[(i + 2) % 4] - pts[i]) * .75 / 11
 		var from := at(DeepData.CORNERS[k].from)
-		chain(self, from, pts[i], 1.0 - w.lift[k], 1.25)
-		draw_circle(from, 22, IRON_D)
-		draw_circle(from, 14, IRON)
-		draw_circle(from, 5, IRON_D)
+		chain(self, from, ring, 1.0 - w.lift[k], 1.25)
+		MineArt.pic(self, "hook-whole", from, 0.0, .8)
 		i += 1
 
 
@@ -916,32 +740,21 @@ class Over extends Node2D:
 		# the chain both platforms hang from, over its two wheels
 		var a := Deep.at(DeepData.WHEELS[0])
 		var b := Deep.at(DeepData.WHEELS[1])
-		Deep.chain(self, a, b, 0, .9)
+		Deep.chain(self, a + Vector2(0, -40), b + Vector2(0, -40), 0, .7)
 		for q in [[DeepData.LOAD, a], [DeepData.LIFT, b]]:
 			var r := Deep.box(q[0])
 			var z := Deep.size_at(r.get_center())
-			for x in [-1, 1]: draw_line(r.get_center() + Vector2(x * (r.size.x / 2 - 8), -r.size.y / 2 + 8) * z, q[1], Color(Deep.IRON, .8), 4, true)
-			draw_circle(q[1] + Vector2(4, 7), 24, Color(0, 0, 0, .35))
-			draw_circle(q[1], 24, Deep.IRON_D)
-			draw_circle(q[1], 17, Deep.IRON)
-			for k in 4: draw_line(q[1], q[1] + Vector2.from_angle(k * PI / 2 + Deep.w.bal * 3) * 17, Deep.IRON_D, 4, true)
+			for x in [-1, 1]: Deep.chain(self, r.get_center() + Vector2(x * (r.size.x / 2 - 19), -r.size.y / 2 + 19) * z, q[1] + Vector2(x * 40, 0), 0, .6)
+			MineArt.pic(self, "wheel-base", q[1])
+			MineArt.pic(self, "wheel-wheel", q[1], Deep.w.bal * 3, 1.0, Color.WHITE, Vector2(5, 9))
+			MineArt.pic(self, "wheel-chain", q[1])
 		var c := Deep.at(DeepData.PLATE)
 		var R := DeepData.CEILING_R * S
 		if not Deep.done("props"):
-			# beams from prop to prop, while both stand
-			for k in [[0, 1], [2, 3], [0, 2], [1, 3], [4, 5]]:
-				if Deep.w.props[k[0]].e == null or Deep.w.props[k[1]].e == null: continue
-				var p := Deep.at(DeepData.PROPS[k[0]])
-				var q := Deep.at(DeepData.PROPS[k[1]])
-				draw_line(p + Vector2(8, 12), q + Vector2(8, 12), Color(0, 0, 0, .22), 16)
-				draw_line(p, q, Color(Deep.WOOD_D, .82), 16)
-				draw_line(p, q, Color(Deep.WOOD, .82), 9)
+			# its cracks, worse with every prop that goes
 			var bad: float = 1.0 - Deep._held_up() / float(DeepData.HOLDING)
 			if Deep.w.ceiling != null: bad = maxf(bad, Deep.w.ceiling.c / DeepData.CEILING_NEED)
-			for q in 9:
-				var pts := PackedVector2Array()
-				for k in 6: pts.append(c + Vector2.from_angle(q * TAU / 9 + .5 * (Effects.hh(q * 4 + k) - .5)) * R * (.12 + .15 * k))
-				draw_polyline(pts, Color(0, 0, 0, .3 + .4 * bad), 4 + 6 * bad, true)
+			MineArt.pic(self, "ceiling-%d" % (3 if bad >= .75 or Deep.w.fall >= 0 else 2 if bad >= .25 else 1), c)
 			# its dust, always sifting down
 			for q in 14:
 				var u := fmod(Run.time * (.35 + .5 * bad) + Effects.hh(q) * 3, 1.0)

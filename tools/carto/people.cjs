@@ -7,6 +7,8 @@
 // variants each: book (the grimoire floats over one hand), cast (the other hand forward, where the spell leaves) and
 // run (the hands swinging), as mage-[race-]<robe>-<pose><variant>.png, the book in the right hand (the game mirrors
 // the sprite for a left-handed mage). palms.json says where both hands are in each race's poses, in sprite pixels.
+// With 'hands' after the out dir (v0.98, Cartographer v997+): only the poses with both hands on something, push (three
+// variants) and carry (two), in every race, robe and cloak, added to what is there.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets', ONLY] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS; 'cloaks': only the mage in the Order's cloaks
@@ -54,6 +56,7 @@ for (const r of RACES) for (const [k, col] of Object.entries(ROBES))
 
 const GODOT = /godot/.test(outDir);
 const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
+const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['carry', '2']];
 
 (async () => {
   const c = await openCarto(app);
@@ -68,6 +71,20 @@ const POSES = ['book', 'cast', 'run'], VARS = ['1', '2', '3'];
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);
+      return;
+    }
+    if (GODOT && ONLY === 'hands') {
+      const fs = require('fs'), file = path.join(outDir, 'palms.json'), palms = JSON.parse(fs.readFileSync(file, 'utf8'));
+      let n = 0;
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) for (const cloak of ['', 'order1', 'order2', 'order3', 'ash1', 'ash2', 'ash3']) for (const [pose, v] of HANDS) {
+        const spec = { ...spec0, staff: 'none', wpose: pose, wvar: v, whand: 'right', ...(cloak ? { cloak } : {}) };
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(outDir, `${name0}${cloak ? '-' + cloak : ''}-${pose}${v}.png`));
+        const mine = palms[spec0.race || 'human'];
+        if (!mine[pose + v]) mine[pose + v] = await c.call((C, s) => C.palms(s, { px: 70 }), spec);
+        n++;
+      }
+      fs.writeFileSync(file, JSON.stringify(palms, null, 1));
+      console.log('wrote', n, 'mages with their hands on something');
       return;
     }
     // The Sunward Order's cloak over the mage (v0.66.1, Cartographer v938): one per rank, in every race, robe and pose,

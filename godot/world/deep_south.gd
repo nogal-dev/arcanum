@@ -432,7 +432,7 @@ static func use(what: String) -> void:
 		"deep:jump": _off(Run.P)
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
+# ---------------------------------------------------------------- drawing (MineArt)
 
 func _process(_dt: float) -> void: queue_redraw()
 
@@ -446,71 +446,46 @@ func _draw() -> void:
 
 
 func _draw_track() -> void:
-	var S := DeepData.T
-	# the trestle over the drop: beams, nothing to walk on
-	var y: float = DeepData.TRACK[3][1] * S
-	var half: float = CrossData.SITES.deep1.w / 2
-	for x in range(-3, 4):
-		var p := Vector2(gap() + x * half / 3, y)
-		draw_line(p + Vector2(0, -46), p + Vector2(0, 46), Deep.WOOD_D.darkened(.25), 12)
-	for o in [-40, 40]: draw_line(Vector2(gap() - half - 30, y + o), Vector2(gap() + half + 30, y + o), Deep.WOOD_D, 11)
+	# the rails and their two dead ends, and the trestle that carries them over the drop: nothing to walk on
+	MineArt.rails(self, "rail-track")
+	MineArt.pic(self, "trestle", Vector2(gap(), DeepData.TRACK[3][1] * DeepData.T))
 	var sw: Array = Deep._d().sw
-	Deep.draw_rail(self, route(false, false), DeepData.LOCKS[0], 999)
-	Deep.draw_rail(self, route(true, false), DeepData.LOCKS[1], 999)
-	Deep.draw_rail(self, route(true, true), 0, 999, 1.4)
 	# the blades: the way that is set shines
 	for i in 2:
 		if not Deep.seen(self, at(DeepData.SWITCHES[i]), 500): continue
 		var path: Array = route(sw[0], sw[1]) if i == 0 else route(true, sw[1])
-		for o in [-15, 15]:
+		for o in [-16.8, 16.8]:
 			var pts := PackedVector2Array()
 			for k in 9:
 				var s: float = DeepData.LOCKS[i] + k * .55
 				pts.append(Deep.rail_at(path, s) + Deep.dir_at(path, s).orthogonal() * o)
-			draw_polyline(pts, Color("#e8dcc0"), 5, true)
+			draw_polyline(pts, Color("#f4e8c8", .85), 3.5, true)
 		_draw_switch(i)
 	# buffers at the dead ends
-	for i in 2:
-		var p := at(DeepData.DEAD[i]) + Vector2(0, 46)
-		draw_line(p + Vector2(-44, 4), p + Vector2(44, 4), Color(0, 0, 0, .4), 20)
-		draw_line(p + Vector2(-44, 0), p + Vector2(44, 0), Deep.WOOD, 18)
-		draw_line(p + Vector2(-44, 0), p + Vector2(44, 0), Color("#b8432e"), 5)
+	for i in 2: MineArt.pic(self, "buffer", at(DeepData.DEAD[i]) + Vector2(0, 1.12) * DeepData.T, PI)
 	_draw_pit()
 	var r: Dictionary = Deep.w.ride
 	if r.mode == "gone": return
 	# the chain that hauls it up
 	if r.mode == "back": Deep.chain(self, at(DeepData.TRACK[0]) + Vector2(0, -70), cart_at(), .1, .8)
-	Deep.draw_cart(self, cart_at(), Deep.dir_at(_path(), r.s).angle(), 1.0, true)
+	MineArt.cart(self, cart_at(), Deep.dir_at(_path(), r.s).angle(), 1.0, true)
 
 
 ## A target on a post, its arrow turned the way the rails are set.
 func _draw_switch(i: int) -> void:
 	var c := at(DeepData.SWITCHES[i])
-	var u: float = Deep.w.sw[i].turn
-	draw_circle(c + Vector2(5, 8), 30, Color(0, 0, 0, .4))
-	draw_circle(c, 30, Deep.IRON_D)
-	draw_circle(c, 25, Color("#a03a28"))
-	draw_circle(c, 17, Color("#e8dcc0"))
 	# (i 0: down or up the page; i 1: down or on)
-	var a := lerp_angle(PI / 2, -PI / 2 + .01 if i == 0 else 0.0, u)
-	var d := Vector2.from_angle(a)
-	draw_line(c - d * 13, c + d * 9, Color("#3a1f18"), 6, true)
-	draw_colored_polygon(PackedVector2Array([c + d * 17, c + d * 4 + d.orthogonal() * 9, c + d * 4 - d.orthogonal() * 9]), Color("#3a1f18"))
+	var a := lerp_angle(PI / 2, -PI / 2 + .01 if i == 0 else 0.0, Deep.w.sw[i].turn)
+	MineArt.pic(self, "switch-post", c, 0.0, 1.0, Color.WHITE, Vector2(5, 8))
+	MineArt.pic(self, "switch-arrow", c, a + PI / 2, 1.0, Color.WHITE, Vector2(2, 3))
 
 
 func _draw_pit() -> void:
 	var c := at(DeepData.PIT)
 	var R: float = DeepData.PIT_R * DeepData.T
 	var u: float = Deep.w.basket
-	draw_circle(c, R + 9, Color("#4a3c30"))
-	draw_circle(c, R, Color("#0b0807"))
-	var k := 1 - .75 * u
-	if u < .99:
-		var h: float = DeepData.BASKET[2] * DeepData.T / 2 * k
-		draw_rect(Rect2(c - Vector2(h, h), Vector2(h, h) * 2), Deep.WOOD.darkened(.8 * u))
-		for q in 5: draw_line(c + Vector2(-h, -h + (q + .5) * h * .4), c + Vector2(h, -h + (q + .5) * h * .4), Deep.WOOD_D.darkened(.8 * u), 3)
-		draw_rect(Rect2(c - Vector2(h, h), Vector2(h, h) * 2), Deep.IRON_D, false, 7 * k)
-		for q in 4: draw_line(c + Vector2.from_angle(PI / 4 + q * PI / 2) * h * 1.3, c + Vector2.from_angle(PI / 4 + q * PI / 2) * R, Color(Deep.IRON, 1 - u), 4, true)
+	MineArt.pic(self, "basket-pit", c)
+	if u < .99: MineArt.pic(self, "basket-basket", c, 0.0, 1 - .75 * u, Color.WHITE.darkened(.8 * u), Vector2(9, 14) * (1 - u))
 	Deep.chain(self, c + Vector2(0, -R - 6), c + Vector2(-150, -R - 60), 0.0 if done("track") else 1.0)
 
 
@@ -521,9 +496,8 @@ func _draw_corridor() -> void:
 	# the groove it has worn, and the two holes: out of one, into the other
 	for o in [-1.0, 1.0]: draw_line(Vector2(R.from * S, y + o * 40), Vector2(R.to * S, y + o * 40), Color("#1a120d", .35), 7)
 	draw_line(Vector2(R.from * S, y), Vector2(R.to * S, y), Color("#1a120d", .22), 84)
-	for x in [R.from, R.to]:
-		draw_circle(Vector2(x * S + (40 if x == R.to else -30), y), R.r * S + 10, Color("#0b0807"))
-		draw_arc(Vector2(x * S + (40 if x == R.to else -30), y), R.r * S + 10, 0, TAU, 40, Color("#4a3c30"), 6, true)
+	MineArt.pic(self, "mouth", Vector2(R.from * S - 30, y))
+	MineArt.pic(self, "mouth", Vector2(R.to * S + 40, y), PI)
 
 
 func _draw_weigh() -> void:
@@ -532,57 +506,27 @@ func _draw_weigh() -> void:
 	var R: float = DeepData.WEIGH_R * DeepData.T
 	var u: float = g.sink
 	if not Deep.seen(self, c, 1100): return
-	draw_circle(c, R + 14, Color("#0f0b09"))
-	draw_circle(c, R * (1 - .05 * u), Deep.STONE.darkened(.1 + .35 * u))
-	draw_arc(c, R - 16, 0, TAU, 72, Deep.STONE.darkened(.45), 6, true)
-	for q in 12: draw_line(c + Vector2.from_angle(q * TAU / 12) * R * .5, c + Vector2.from_angle(q * TAU / 12) * (R - 20), Deep.STONE.darkened(.4), 5, true)
-	# a golem carved in the middle: arms, shoulders and head
-	draw_circle(c, R * .42, Deep.STONE.darkened(.32 + .2 * u))
-	golem(self, c, 38, PI / 2, Deep.STONE.darkened(.12 + .3 * u), 0.0, false)
+	# (it sinks: the raised plate fades into the sunk one)
+	MineArt.pic(self, "weigh-down", c)
+	if u < 1: MineArt.pic(self, "weigh-up", c, 0.0, 1 - .02 * u, Color(1, 1, 1, 1 - smoothstep(.55, 1.0, u)))
 	Deep.chain(self, c + Vector2(R + 6, -20), at([46.4, 69.5]), 0.0 if done("golems") else 1.0)
 	# asleep by the walls, and what is left of the ones that fell
 	for i in DeepData.GOLEMS.size():
 		if (g.e != null and g.i == i) or g.bodies.any(func(b: Dictionary) -> bool: return b.i == i): continue
 		var p := at(DeepData.GOLEMS[i])
-		draw_circle(p + Vector2(4, 8), 54, Color(0, 0, 0, .4))
-		golem(self, p, 42, (at(DeepData.WEIGH) - p).angle(), Color("#8a7a6c").darkened(.2), 0.0, false)
-	for b in g.bodies:
-		var k: float = minf(1, b.age / .3)
-		draw_circle(b.p + Vector2(4, 6), 60 * k, Color(0, 0, 0, .35))
-		golem(self, b.p, 42, .7 + b.i * 2.1, Color("#5e5048").darkened(.2), .5 * k, false)
-		for q in 7: Deep.stone(self, b.p + Vector2.from_angle(q * .9 + b.i) * (48 + 20 * Effects.hh(q * 3.7)) * k, 7 + 6 * Effects.hh(q * 5.1), Color("#5e5048"))
+		MineArt.golem(self, p, (at(DeepData.WEIGH) - p).angle(), "sleep")
+	for b in g.bodies: MineArt.golem(self, b.p, .7 + b.i * 2.1, "broken", Color.WHITE, lerpf(.6, 1.0, minf(1, b.age / .3)))
 
 
-## A golem from above: two great arms, shoulders, a small head, the glow in its chest. fallen: how far its parts lie apart.
-static func golem(ci: CanvasItem, p: Vector2, r: float, a: float, c: Color, fallen: float, awake: bool, swing := 0.0) -> void:
-	ci.draw_set_transform(p, a)
-	for s in [-1.0, 1.0]:
-		var arm := Vector2(r * (.45 + .28 * swing * s + .5 * fallen), s * r * (.98 + .55 * fallen))
-		ci.draw_circle(arm, r * .46, c.darkened(.4))
-		ci.draw_circle(arm, r * .39, c.darkened(.08))
-		ci.draw_circle(arm + Vector2(r * .38, 0), r * .27, c.darkened(.4))
-		ci.draw_circle(arm + Vector2(r * .38, 0), r * .21, c.lightened(.08))
-	var body := PackedVector2Array()
-	for q in 9: body.append(Vector2.from_angle(q * TAU / 9 + .2) * Vector2(r * .72, r * .98) * (.92 + .16 * Effects.hh(q * 2.3)))
-	ci.draw_colored_polygon(body, c.darkened(.42))
-	for q in 9: body[q] *= .87
-	ci.draw_colored_polygon(body, c)
-	ci.draw_line(Vector2(-r * .4, -r * .5), Vector2(-r * .1, r * .1), c.darkened(.4), 3, true)
-	ci.draw_line(Vector2(-r * .1, r * .1), Vector2(-r * .35, r * .55), c.darkened(.4), 3, true)
-	ci.draw_circle(Vector2(r * (.34 + .8 * fallen), r * .3 * fallen), r * .34, c.darkened(.45))
-	ci.draw_circle(Vector2(r * (.34 + .8 * fallen), r * .3 * fallen), r * .28, c.lightened(.14))
-	if awake:
-		var beat := Deep.pulse(20)
-		for s in [-1.0, 1.0]: ci.draw_circle(Vector2(r * .5, s * r * .11), r * .07, Color("#ffb060"))
-		ci.draw_circle(Vector2(-r * .2, 0), r * .2, Color("#ff7a3a", .5 + .5 * beat))
-	ci.draw_set_transform(Vector2.ZERO)
-
-
-## The mine's own creature, awake (Enemy._draw).
+## The mine's own creature, awake (Enemy._draw). It strikes for a moment with each attack.
 static func draw_golem(e: Enemy) -> void:
-	e.draw_circle(Vector2(5, 9), e.r * 1.2, Color(0, 0, 0, .4))
-	var c := Color("#bfe9ff") if e.frozen > 0 else (Color("#8f88a0") if e.stun > 0 else Color("#8a7a6c"))
-	golem(e, Vector2.ZERO, e.r, (Run.P.position - e.position).angle() if Run.P != null else 0.0, c, 0.0, e.stun <= 0, sin(Run.time * 5) if e.stun <= 0 and e.frozen <= 0 else 0.0)
+	if e.get_meta("struck", [0, 0.0])[0] != e.atk_idx: e.set_meta("struck", [e.atk_idx, Run.time])
+	var still: bool = e.stun > 0 or e.frozen > 0
+	var pose := "strike" if not still and e.atk_idx > 0 and Run.time - float(e.get_meta("struck")[1]) < .45 else "stand"
+	if Run.P != null and not still: e.set_meta("way", (Run.P.position - e.position).angle())
+	var tint := Color("#a8dcf4") if e.frozen > 0 else (Color("#b0a6c8") if e.stun > 0 else Color.WHITE)
+	var walk := .05 * sin(Run.time * 6) if not still and e.velocity.length() > 5 else 0.0
+	MineArt.golem(e, Vector2.ZERO, float(e.get_meta("way", PI / 2)) + walk, pose, tint, e.r / 42.0, 0.0 if still else .5 + .5 * Deep.pulse(20))
 
 
 func _draw_sand() -> void:
@@ -591,21 +535,17 @@ func _draw_sand() -> void:
 	var u: float = m.k
 	# the door: a slab in the rock, without a handle
 	var b := Deep.box(DeepData.DOOR)
+	MineArt.pic(self, "door-frame", b.get_center())
 	if u < 1:
-		var up := Rect2(b.position, Vector2(b.size.x, b.size.y * (1 - u)))
-		draw_rect(up.grow(5), Color("#17110d"))
-		draw_rect(up, Deep.STONE.darkened(.25))
-		draw_rect(up.grow(-7), Deep.STONE.darkened(.12))
-		if up.size.y > 40: draw_arc(up.get_center(), 16, 0, TAU, 24, Deep.STONE.darkened(.45), 4, true)
-	else:
-		draw_rect(Rect2(b.position, Vector2(b.size.x, 9)), Deep.STONE.darkened(.4))
+		# (it slides up into the rock: only what is left of it shows)
+		var t := MineArt.tex("door-leaf")
+		var o := b.get_center() - t.get_size() * MineArt.K / 2
+		var top := b.position.y + .45 * S
+		var gone := (top - o.y) / MineArt.K + 2.7 * MineArt.PX * u
+		draw_texture_rect_region(t, Rect2(o.x, top, t.get_width() * MineArt.K, (t.get_height() - gone) * MineArt.K), Rect2(0, gone, t.get_width(), t.get_height() - gone))
 	# under the tank: a torn sack, and the little sand it left
 	var sack := at(DeepData.SACK)
-	for q in 9: draw_circle(sack + Vector2(22 + 26 * Effects.hh(q * 1.7), 30 * (Effects.hh(q * 4.1) - .4)), 5 + 7 * Effects.hh(q * 2.9), Color("#c8a868", .75))
-	var pts := PackedVector2Array()
-	for q in 10: pts.append(sack + Vector2.from_angle(q * TAU / 10) * Vector2(24, 17) * (.82 + .3 * Effects.hh(q * 6.1)))
-	draw_colored_polygon(pts, Color("#6a5436"))
-	draw_line(sack + Vector2(6, -10), sack + Vector2(20, 8), Color("#2e2418"), 5, true)
+	MineArt.pic(self, "sack", sack)
 	# (the usual small sign, when you are near)
 	var near_ := clampf(1 - (Run.P.position.distance_to(at(DeepData.TANK)) - 3 * S) / (3 * S), 0, 1)
 	if near_ > 0 and u == 0:
@@ -627,37 +567,24 @@ class Over extends Node2D:
 			var c := Vector2(r.x, R.y) * S
 			var k: float = minf(1, minf((r.x - R.from) / 1.6 + .2, (R.to - r.x) / 1.2 + .25))
 			var big: float = R.r * S * k
-			draw_circle(c + Vector2(12, 18), big, Color(0, 0, 0, .45))
-			draw_circle(c, big, Color("#3e352d"))
-			draw_circle(c, big * .94, Color("#75695c"))
-			draw_circle(c + Vector2(-.2, -.24) * big, big * .62, Color("#877a6b"))
-			# its cracks turn with it
-			for q in 7:
-				var a := q * 1.9
-				var turn: float = fposmod(r.x / R.r + q * .9, TAU)
-				if cos(turn) < -.15: continue
-				var p := c + Vector2(sin(turn), sin(a) * .8 * maxf(0, cos(turn) + .2)) * big * .84
-				draw_line(p, p + Vector2.from_angle(a) * big * .3 * maxf(0, cos(turn)), Color("#3e352d"), 6, true)
+			MineArt.boulder(self, c, r.x, k)
 			if not r.still:
 				for q in 6: draw_circle(c + Vector2(-big * (.9 + .35 * q), (Effects.hh(floorf(Run.time * 8) + q) - .5) * big * 1.6), 9 + 5 * q, Color("#b8a88e", .16))
 		var m: Dictionary = Deep.w.tank
 		var u: float = m.k
-		var c := Deep.at(DeepData.TANK) + Vector2(sin(Run.time * 5) * 14 * m.sway, 46 * u)
+		var hook := Deep.at(DeepData.TANK) + Vector2(0, -16)
+		var c := hook + Vector2(sin(Run.time * 5) * 14 * m.sway, 16 + 46 * u)
 		var post := Deep.at(DeepData.TANK_POST)
 		var door := Deep.box(DeepData.DOOR)
-		draw_line(post, Deep.at(DeepData.TANK) + Vector2(0, -16), Deep.WOOD_D, 13, true)
-		draw_line(post, Deep.at(DeepData.TANK) + Vector2(0, -16), Deep.WOOD, 6, true)
-		draw_circle(post, 14, Deep.WOOD_D)
-		Deep.chain(self, Deep.at(DeepData.TANK) + Vector2(0, -16), door.position + Vector2(door.size.x / 2, 0), .35 * (1 - u), .8)
-		draw_line(Deep.at(DeepData.TANK) + Vector2(0, -16), c, Deep.IRON_D, 5, true)
-		draw_circle(c + Vector2(9, 14), 40, Color(0, 0, 0, .35))
-		draw_circle(c, 40, Deep.IRON_D)
-		draw_circle(c, 35, Deep.WOOD)
-		for q in [35, 22]: draw_arc(c, q, 0, TAU, 40, Deep.IRON_D, 4, true)
+		Deep.chain(self, hook, door.position + Vector2(door.size.x / 2, 0), .35 * (1 - u), .7)
 		# its narrow mouth, and what is in it
 		var full := maxf(u, clampf(m.c / DeepData.TANK_NEED, 0, 1))
-		draw_circle(c, 15, Color("#14100c"))
-		if full > 0: draw_circle(c, 15 * sqrt(full), Color("#d8b870"))
+		MineArt.pic(self, "tank-full" if full >= .95 else "tank-half" if full > .1 else "tank-empty", c, 0.0, 1.0, Color.WHITE, Vector2(11, 17))
+		if u > .1: Deep.chain(self, hook, c, 0, .5)
+		# the arm it hangs from: its post, and its hook over the tank
+		var arm := hook - post
+		var p := post + arm.normalized() * (1.6 - .4) * S
+		MineArt.pic(self, "arm", p, arm.angle())
 
 
 class Words extends Node2D:

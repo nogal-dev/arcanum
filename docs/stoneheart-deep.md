@@ -56,4 +56,4 @@ La sala secreta de después del jefe, más adelante, como en las otras.
 
 Piezas nuevas que luego sirven fuera: la roca conjurada, las placas, las vagonetas y los objetos que se empujan.
 
-Paredes y suelos del Cartógrafo (v987): **montados en la v0.92.** Faltan los mecanismos, el gólem, el Stoneheart y las posturas de empujar y llevar.
+Paredes y suelos del Cartógrafo (v987): **montados en la v0.92.** Mecanismos, gólem, Stoneheart y posturas de empujar y llevar (v989 a v997): **montados en la v0.98.** Falta una reja en pie para los atajos: la entregada (`mineGrate`) es una tapa sobre un pozo, porque la petición decía «redondo», y en el juego cierra un pasillo.

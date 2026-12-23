@@ -7,6 +7,7 @@ extends Node2D
 
 ## The fight: e (the Stoneheart), wide, stomp, marks, piles, hooks, drop, call, stones...
 static var w := {}
+var _veins: MineArt.Veins
 
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
@@ -22,11 +23,12 @@ static func open(e: Enemy) -> bool: return w.wide > 0 or e.stun > 0 or e.frozen 
 
 static func build(zone: Zone) -> void:
 	w = {"e": null, "wide": 0.0, "stomp": 5.0, "raise": 0.0, "marks": [], "piles": [], "hooks": [], "left": 4, "drop": -1.0, "fell": false, "lean": 0.0, "call": {}, "rest": 0.0,
-		"stones": [], "fury": false, "dead": false, "beat": 0.0, "age": 9.0, "said": {}, "dust": []}
+		"stones": [], "fury": false, "dead": false, "beat": 0.0, "age": 9.0, "said": {}, "dust": [], "struck": -9.0, "lies": Vector2.INF, "faced": PI / 2}
 	for p in HeartData.HOOKS: zone.map.circles.append([p[0] * HeartData.T, p[1] * HeartData.T, .5 * HeartData.T, Zone.LOW])
 	var view := DeepHeart.new()
 	view.name = "DeepHeart"
 	view.z_index = -9
+	view._veins = MineArt.lay_veins(view, HeartData.VEINS)
 	zone.add_child(view)
 	var over := Over.new()
 	over.z_index = 5
@@ -97,6 +99,7 @@ static func update(world: GameWorld, dt: float) -> void:
 		Run.toast(T(HeartData.STILL), Color("#ffb070"))
 		return
 	var e: Enemy = w.e
+	w.lies = e.position
 	w.beat -= dt
 	if w.beat <= 0:
 		w.beat = HeartData.BEAT[1 if w.fury else 0]
@@ -152,6 +155,7 @@ static func _stomp(P: Player, dt: float) -> void:
 		Sound.play("hit_earth", e.position)
 		Run.shake = maxf(Run.shake, .6)
 		_puff(e.position, 110, 7)
+		w.struck = Run.time
 		# the roof cracks on the way from it to you; furious, over you as well
 		var to := P.position - e.position
 		var n := to.normalized()
@@ -321,7 +325,7 @@ static func lights() -> Array:
 	return out
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
+# ---------------------------------------------------------------- drawing (MineArt)
 
 func _process(_dt: float) -> void: queue_redraw()
 
@@ -329,22 +333,8 @@ func _process(_dt: float) -> void: queue_redraw()
 func _draw() -> void:
 	if get_parent() != Run.zone or w.hooks.is_empty(): return
 	var S := HeartData.T
-	for v in HeartData.VEINS:
-		var run := 0.0
-		for i in v.size() - 1:
-			var a := at(v[i])
-			var b := at(v[i + 1])
-			var n := 5
-			for k in n:
-				var p := a.lerp(b, float(k) / n)
-				var q := a.lerp(b, float(k + 1) / n)
-				var side := (b - a).normalized().orthogonal() * 9
-				p += side * sin((i * n + k) * 1.9) * (0.0 if k == 0 else 1.0)
-				q += side * sin((i * n + k + 1) * 1.9) * (0.0 if k == n - 1 else 1.0)
-				var u := pulse(run)
-				draw_line(p, q, Color("#2a120c"), 9)
-				draw_line(p, q, Color("#4a2a20") if w.dead else Color("#7a2a1a").lerp(Color("#ff8a3a"), u), 4 + 2 * u)
-				run += a.distance_to(b) / n / S
+	for v in HeartData.VEINS: MineArt.beat(self, v, 0.0, pulse)
+	_veins.cold = w.dead
 	# the slab's shadow, over the middle; it leans as its hooks go
 	var b := slab()
 	var c := b.get_center()
@@ -354,35 +344,23 @@ func _draw() -> void:
 		for q in 4: draw_colored_polygon(_square(c + sway * (1 - u), b.size.x / 2 + 14 - 10 * q, .1 * w.lean * (1 - u)), Color(0, 0, 0, .1 + .11 * u))
 	else:
 		# in pieces
-		for q in 9:
-			var p := b.position + Vector2((q % 3 + .5) / 3.0, (int(q / 3.0) + .5) / 3.0) * b.size + Vector2(Effects.hh(q * 3.1) - .5, Effects.hh(q * 5.7) - .5) * 40
-			var pts := PackedVector2Array()
-			for k in 6: pts.append(p + Vector2.from_angle((k + .75 * Effects.hh(q * 11 + k * 5.1)) * TAU / 6 + q) * (44 + 52 * Effects.hh(q * 7 + k * 2.3)))
-			var sh := pts.duplicate()
-			for k in 6: sh[k] += Vector2(5, 8)
-			draw_colored_polygon(sh, Color(0, 0, 0, .3))
-			draw_colored_polygon(pts, Deep.STONE.darkened(.32 + .1 * Effects.hh(q)))
-			pts.append(pts[0])
-			draw_polyline(pts, Deep.STONE.darkened(.1), 3, true)
-	for l in w.piles: _pile(l.p, l.seed)
+		MineArt.pic(self, "broken", c)
+	for l in w.piles: MineArt.pic(self, "heap-%d" % (int(l.seed) % 3 + 1), l.p, l.seed)
 	for m in w.marks: _draw_mark(m)
 	for i in 4:
 		var h: Dictionary = w.hooks[i]
 		var p := at(HeartData.HOOKS[i]) + Vector2(sin(Run.time * 60) * 4 * h.shake, 0)
-		draw_circle(p + Vector2(4, 7), 30, Color(0, 0, 0, .4))
-		draw_circle(p, 29, Deep.STONE.darkened(.35))
-		draw_circle(p, 21, Deep.IRON_D)
-		if h.e != null:
-			draw_arc(p, 12, 0, TAU, 28, Deep.IRON.lightened(.25), 7, true)
-			if h.c > 0: draw_arc(p, 27, -PI / 2, -PI / 2 + TAU * minf(1, h.c / HeartData.HOOK_NEED), 32, Color("#ffd9a8", .8), 4, true)
-		else: draw_line(p - Vector2(12, 5), p + Vector2(9, 8), Deep.IRON, 6, true)
+		MineArt.pic(self, "hook-whole" if h.e != null else "hook-broken", p)
+		if h.e != null and h.c > 0: draw_arc(p, 32, -PI / 2, -PI / 2 + TAU * minf(1, h.c / HeartData.HOOK_NEED), 32, Color("#ffd9a8", .8), 4, true)
 	for s in w.stones:
 		var p: Vector2 = s.e.position
 		var up: float = minf(1, s.age / .6)
-		draw_circle(p + Vector2(6, 12) * up, 27, Color(0, 0, 0, .35))
 		if s.age > .6: draw_line(p, p.move_toward(w.e.position, 70), Color("#ff8a3a", .28), 5, true)
-		Deep.stone(self, p - Vector2(0, 8 * up), 30, Color("#8a7a6c"))
-		draw_arc(p - Vector2(0, 8 * up), 32, 0, TAU, 28, Color("#ff9a4a", .5 + .4 * pulse(0)), 3, true)
+		# (it glows from its cracks, and turns a little as it comes)
+		draw_circle(p - Vector2(0, 8 * up), 31, Color("#ff8a3a", .16 + .16 * pulse(0)), true, -1, true)
+		MineArt.pic(self, "called-%d" % (int(s.seed) % 3 + 1), p - Vector2(0, 8 * up), s.seed + s.age * .5, .6 + .4 * up, Color.WHITE, Vector2(5, 11) * up)
+	# what is left of it
+	if w.dead and w.lies != Vector2.INF: MineArt.pic(self, "heart-broken-body", w.lies, w.faced + PI / 2, 1.0, Color.WHITE, Vector2(2, 3))
 	for d in w.dust:
 		var k: float = d.t / d.total
 		draw_circle(d.p + d.v * (1 - k), d.r * (1.4 - .4 * k), Color("#b8a88e", .3 * k))
@@ -392,12 +370,6 @@ static func _square(c: Vector2, r: float, turn: float) -> PackedVector2Array:
 	var out := PackedVector2Array()
 	for q in 4: out.append(c + Vector2.from_angle(PI / 4 + q * PI / 2 + turn) * r * sqrt(2))
 	return out
-
-
-func _pile(p: Vector2, s: float) -> void:
-	for q in 13:
-		var a := q * 2.4 + s
-		Deep.stone(self, p + Vector2.from_angle(a) * 86 * sqrt(Effects.hh(q * 3.3 + s)), 9 + 15 * Effects.hh(q * 1.7 + s), Color("#75695c").darkened(.15 * Effects.hh(q + s)))
 
 
 ## Where the roof is about to fall: a shadow that closes, its cracks, and grit coming down.
@@ -420,35 +392,32 @@ func _draw_mark(m: Dictionary) -> void:
 		draw_circle(p + Vector2(0, -60 * (1 - t)), 2 + 2 * u, Color("#d8c8ac", .7 * t))
 
 
-## The Stoneheart from above (Enemy._draw): a golem of the mine's own rock, plated, its heart in its chest.
+## The Stoneheart from above (Enemy._draw): its body, its armour whole or in stumps, and its heart, bare when it is open.
 static func draw_it(e: Enemy) -> void:
-	var r := e.r * 1.25
-	var a := (Run.P.position - e.position).angle() if Run.P != null else 0.0
-	var wide: bool = w.wide > 0
 	var down: bool = e.stun > 0 or e.frozen > 0
-	var c := Color("#bfe9ff") if e.frozen > 0 else (Color("#7a6a88") if e.stun > 0 else Color("#7d6b58"))
-	var calls: bool = w.call.get("there", false)
-	e.draw_circle(Vector2(8, 13), r * 1.25, Color(0, 0, 0, .42))
+	var bare := open(e)
+	var pose := "stand"
+	if w.wide > 0 and e.stun > 0: pose = "fallen"
+	elif w.call.get("there", false): pose = "call"
+	elif w.raise > 0: pose = "raise"
+	elif Run.time - w.struck < .5: pose = "strike"
+	if Run.P != null and not down: w.faced = (Run.P.position - e.position).angle()
+	var a: float = w.faced + PI / 2 + (.04 * sin(Run.time * 5) if pose == "stand" and not down and e.velocity.length() > 5 else 0.0)
+	# (it rears up before it stomps)
 	var lift: float = 1 - clampf(w.raise / HeartData.STOMP.warn, 0, 1) if w.raise > 0 else 0.0
-	DeepSouth.golem(e, Vector2.ZERO, r * (1 + .07 * sin(lift * PI)), a, c.darkened(.12 if wide else 0.0), .22 if wide else 0.0, false, 0.0 if down or calls else (lift * .9 if lift > 0 else sin(Run.time * 4) * .7))
-	e.draw_set_transform(Vector2.ZERO, a)
-	# its plates: whole, or gone but for stumps
-	if not wide:
-		for q in 6:
-			var g := q * TAU / 6 + .52
-			var pts := PackedVector2Array()
-			for k in 4: pts.append(Vector2.from_angle(g + [-.42, .42, .34, -.34][k]) * r * [1.04, 1.04, .62, .62][k])
-			e.draw_colored_polygon(pts, c.darkened(.5))
-			for k in 4: pts[k] = pts[k].lerp((pts[0] + pts[1] + pts[2] + pts[3]) / 4, .16)
-			e.draw_colored_polygon(pts, c.lightened(.16 if q % 2 else .06))
+	var size := 1 + .07 * sin(lift * PI)
+	var tint := Color("#a8dcf4") if e.frozen > 0 else (Color("#b0a6c8") if e.stun > 0 and w.wide <= 0 else Color.WHITE)
 	var u := pulse(0)
-	var big := r * (.42 if wide else .24) * (1 + .16 * u)
-	e.draw_circle(Vector2(-r * .08, 0), big * 1.35, Color("#1a0a06"))
-	e.draw_circle(Vector2(-r * .08, 0), big, Color("#c23a1a").lerp(Color("#ffb060"), u))
-	e.draw_circle(Vector2(-r * .08, 0), big * .55, Color("#ffd9a0", .35 + .6 * u))
-	for s in [-1.0, 1.0]: e.draw_circle(Vector2(r * .44, s * r * .13), r * .06, Color("#ffb060", .3 if down else 1.0))
-	e.draw_set_transform(Vector2.ZERO)
-	if wide: e.draw_arc(Vector2.ZERO, r * 1.5, -PI / 2, -PI / 2 + TAU * minf(1, w.wide / 9.0), 56, Color("#ffb060", .85), 4, true)
+	MineArt.pic(e, "heart-%s-body" % pose, Vector2.ZERO, a, size, tint, Vector2(7, 11) * (1 + .6 * sin(lift * PI)))
+	var at_ := (Vector2(0, .14) * HeartData.T * size).rotated(a)
+	if bare:
+		e.draw_circle(at_, (24 + 10 * u) * size, Color("#ff7a2a", .22 + .3 * u), true, -1, true)
+		# (the heart is drawn round its own middle, a little behind the body's)
+		var big := size * (1 + .16 * u)
+		MineArt.pic(e, "heart-%s-heart" % pose, at_ * (1 - big / size), a, big)
+	MineArt.pic(e, "heart-%s-%s" % [pose, "open" if bare else "closed"], Vector2.ZERO, a, size, tint)
+	if not bare and u > .02: e.draw_circle(at_, 26 * size, Color("#ff8a3a", .22 * u), true, -1, true)
+	if w.wide > 0: e.draw_arc(Vector2.ZERO, e.r * 1.9, -PI / 2, -PI / 2 + TAU * minf(1, w.wide / 9.0), 56, Color("#ffb060", .85), 4, true)
 
 
 ## Above people: the chains up to the slab, and the slab itself as it comes down.
@@ -465,12 +434,15 @@ class Over extends Node2D:
 		var pts := DeepHeart._square(c + sway, b.size.x / 2 * (1.3 - .3 * u), .1 * W.lean * (1 - u))
 		# (order of the hooks: from the top left, clockwise; _square starts at the bottom right)
 		for i in 4:
-			var q: Vector2 = pts[(i + 2) % 4]
+			var q: Vector2 = pts[(i + 2) % 4] + (pts[i] - pts[(i + 2) % 4]) * .75 / 11
 			if W.hooks[i].e != null: Deep.chain(self, DeepHeart.at(HeartData.HOOKS[i]), q, 0.0, .9)
 			elif W.drop < 0: Deep.chain(self, q, q + (q - c).normalized() * 40 + Vector2(sin(Run.time * 2 + i) * 14, 40), .5, .8)
 		# its edge up there, faint, so that it hides nothing; solid only as it falls
 		var k: float = smoothstep(.45, 1.0, u)
-		draw_colored_polygon(pts, Color(Deep.STONE.darkened(.25), .06 + .9 * k))
+		# (_square starts at the bottom right; the picture at its top left)
+		var face := PackedVector2Array([pts[2], pts[3], pts[0], pts[1]])
+		MineArt.quad(self, "slab-under", face, 11 / 12.2, Color(1, 1, 1, .1 + .9 * k))
+		MineArt.quad(self, "slab-under-glow", face, 11 / 12.2, Color(1, 1, 1, .05 + .6 * k))
 		var rim := pts.duplicate()
 		rim.append(pts[0])
-		draw_polyline(rim, Color(Deep.STONE.lightened(.2), .3 + .7 * k), 6, true)
+		draw_polyline(rim, Color("#a89e90", .3 * (1 - k)), 4, true)

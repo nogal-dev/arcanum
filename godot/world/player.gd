@@ -8,7 +8,6 @@ extends Body
 const SPR := 100.0 / 140.0
 ## Each race's size in its sprite (half the shoulders' width against a human's), for your grimoire.
 const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.1}
-const SKIN := {"orc": "#80b25c"}
 ## Your mage has no staff (Cartographer v899): three poses, three variants each (tools/carto/people.cjs), the book in
 ## the right hand; a left-handed mage is the same sprite mirrored. book: still or walking, the grimoire floating over
 ## one hand; cast: the other hand forward, while you cast or hold a spell; run: the hands swinging, the book closed.
@@ -42,6 +41,8 @@ var pose_var := "1"
 var _var_left := 4.0
 var _lit_was := 0.0
 static var _palms := {}
+var _hand_at := Vector2.ZERO
+var _hand_step := 0.0
 static var _tex := {}
 var _t := 0.0
 var _trail: Array[Vector2] = []
@@ -252,9 +253,12 @@ func _pick_pose(dt: float) -> void:
 	var want := pose
 	var v := pose_var
 	if Grip.busy():
-		# (until the Cartographer draws the hands on something: the arms are drawn over the running pose)
-		want = "run"
-		v = "3"
+		# both hands on it (Cartographer v997), one and then the other a little ahead as you step
+		want = "push" if Grip.pushing() else "carry"
+		_hand_step = 0.0 if position.distance_to(_hand_at) < .2 else _hand_step + dt
+		_hand_at = position
+		var second := fmod(_hand_step, STRIDE * 2) >= STRIDE
+		v = ("3" if second else "2") if want == "push" and _hand_step > 0 else "2" if want == "carry" and second else "1"
 	elif running:
 		want = "run"
 		v = "1" if fmod(_t, STRIDE * 2) < STRIDE else "2"
@@ -293,27 +297,12 @@ func _draw_labels() -> void:
 			si += 1
 
 
-## Both arms out in front, on what you push or carry (the book is put away).
-func _draw_arms(race: String) -> void:
-	var robe := Color(Rules.ROBES.get(Save.d.get("robe", "purple"), Rules.ROBES.purple))
-	var k: float = SIZE.get(race, 1.0)
-	var out: float = 30.0 if Grip.pushing() else 25.0
-	for side in [-1, 1]:
-		var a := Vector2(side * 25 * k, -2)
-		var b := Vector2(side * 15 * k, -out)
-		_book.draw_line(a, b, robe.darkened(.45), 17 * k, true)
-		_book.draw_line(a, b, robe.darkened(.1), 12 * k, true)
-		_book.draw_circle(b, 7.5 * k, Color("#3a2820"))
-		_book.draw_circle(b, 6 * k, Color(SKIN.get(race, "#e3b48e")))
-
-
 ## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
 ## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
-	if Grip.busy():
-		_draw_arms(race)
-		return
+	# (put away while your hands are on something)
+	if Grip.busy(): return
 	var side := hand_side()
 	var key := pose + pose_var
 	var held := false

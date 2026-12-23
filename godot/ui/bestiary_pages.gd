@@ -114,7 +114,7 @@ static func _seal(c: Control, at: Vector2) -> void:
 
 
 # ---------- the drawings ----------
-## The creature inside a box, whole, never cut: people and the Forgemother from their pictures, the rest as they look in
+## The creature inside a box, whole, never cut: people, and creatures the Cartographer has drawn, from their pictures, the rest as they look in
 ## the world today (until the Cartographer draws them).
 static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 	var tex := _picture(id, k)
@@ -167,14 +167,16 @@ static func _puddle(c: CanvasItem, at: Vector2, r: float, tint: Color, colour: b
 	c.draw_polyline(rim, Color(INKC, .85), 1.4, true)
 
 
+## Creatures the Cartographer has drawn from above.
+const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole"}
 static var _pictures := {}
 ## A picture cut to what is drawn in it; without colour until the creature is understood. Null when it has none.
 static func _picture(id: String, k: int) -> Texture2D:
 	var d := Bestiary.def_of(id)
-	var path := "res://assets/people/portraits/%s.png" % d.person if d.has("person") else "res://assets/forge/mother-stand-hot.webp" if id == "forgemother" else ""
+	var path: String = "res://assets/people/portraits/%s.png" % d.person if d.has("person") else "res://assets/" + PICTURES[id] + ".webp" if PICTURES.has(id) else ""
 	if path == "" or not ResourceLoader.exists(path): return null
 	var grey := k != Bestiary.UNDERSTOOD
-	var key := path + str(grey)
+	var key: String = path + str(grey)
 	if not _pictures.has(key):
 		var im: Image = load(path).get_image()
 		if im.is_compressed(): im.decompress()

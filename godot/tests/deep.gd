@@ -2,7 +2,7 @@ extends RefCounted
 ## v0.87: Stoneheart Deep, its hall, the balance and the props. Each gallery can be finished with what the mine has and
 ## with earth. Run one part alone: node tools/godot/test.mjs deep <part>
 
-const PARTS := ["layout", "ride", "wrong", "pit", "boulder", "golem", "hold_still", "sand", "cart", "carry", "oneway", "balance", "rock", "magic", "props", "painted", "ceiling", "slab", "waystone"]
+const PARTS := ["layout", "ride", "wrong", "pit", "boulder", "golem", "hold_still", "sand", "cart", "carry", "oneway", "balance", "rock", "magic", "props", "painted", "ceiling", "slab", "waystone", "art", "speed"]
 var t
 var main
 
@@ -698,3 +698,49 @@ func _sand() -> void:
 	var d: Dictionary = Save.d.deep.duplicate(true)
 	await _go(_sq(98, 48), d)
 	t.check(Deep.w.door == null and Deep.w.tank.e == null, "it stays open")
+
+
+## v0.98: the Cartographer's pieces fit the places the game gives them, and your hands are on what you hold.
+func _art() -> void:
+	await _go(_sq(15.5, 25))
+	var r: Dictionary = MineArt.info().rails
+	var off := 0.0
+	for q in r["rail-balance"].lines[0]:
+		var best := 1e9
+		for k in 240: best = minf(best, Deep.rail_at(DeepData.RAILS, k * .15).distance_to(Vector2(q[0], q[1]) * DeepData.T))
+		off = maxf(off, best)
+	t.check(off < 6, "the balance's rails run where the cart does (%.1f)" % off)
+	off = 0.0
+	for i in 3:
+		var path: Array = DeepSouth.route(i != 1, i != 2)
+		for q in r["rail-track"].lines[i]:
+			var best := 1e9
+			for k in 500: best = minf(best, Deep.rail_at(path, k * .15).distance_to(Vector2(q[0], q[1]) * DeepData.T))
+			if q[1] < (99 if i == 0 else DeepData.DEAD[i - 1][1]): off = maxf(off, best)
+	t.check(off < 6, "and the track's, dead ends and all (%.1f)" % off)
+	t.check(MineArt.outline("rock-1").size() > 5, "a rock's mark is traced from its picture")
+	for race in ["human", "elf", "dwarf", "halfling", "orc"]:
+		for v in ["push1", "push2", "push3", "carry1", "carry2"]:
+			if Player.palm(race, v, "right").y > -20 or not ResourceLoader.exists("res://assets/people/mage-%sred-ash2-%s.png" % ["" if race == "human" else race + "-", v]): t.check(false, "%s has no %s" % [race, v])
+	Grip.press()
+	await t.step(4)
+	if not Grip.pushing():
+		Run.P.position = Deep.cart_at(Deep._d().cart) - Deep.rail_dir(Deep._d().cart) * 58
+		await t.step(4)
+		Grip.press()
+		await t.step(4)
+	t.check(Grip.pushing() and Run.P.pose == "push", "both hands on the cart (%s)" % Run.P.pose)
+
+
+func _speed() -> void:
+	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)
+	for q in [[60, 58], [15.5, 25], [27, 74], [88, 78]]:
+		await _go(_sq(q[0], q[1]))
+		await t.step(60)
+		var n := 0
+		var a := Time.get_ticks_usec()
+		while Time.get_ticks_usec() - a < 2000000:
+			await t.get_tree().process_frame
+			n += 1
+		print("    %s: %.0f frames a second" % [q, n / 2.0])
+		t.check(n / 2.0 > 100, "it runs fast enough")
