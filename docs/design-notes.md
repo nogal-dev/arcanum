@@ -112,7 +112,7 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
 ### Later: a cone form, and names for spells (owner, 23 December)
 
 - **A cone** (idea for later; the owner doesn't want more forms for now). No form is one: the only cone is the water orb's splash behind its target. The channel is a narrow stream at one enemy and the wave an arc that travels. It would be the breath: short, wide, held or in one puff.
-- **Names for spells:** each spell its own name, found by casting it, that you can change; the bestiary uses yours. Names to review in `docs/nombres-hechizos.md`; not built.
+- **Names for spells:** each spell its own name, found by casting it, that you can change; the bestiary uses yours. Effects first, names after: only the orb and the lance, which have their effects, have their names; the rest keep the plain one until their form is designed (`docs/nombres-hechizos.md`). Not built.
 
 ## 5. Enemies
 

@@ -1,6 +1,6 @@
 # Los nombres de los hechizos
 
-Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por revisar. Nada construido.**
+Idea del dueño, 23 de diciembre. **El sistema está hablado. Con nombre: los orbes y las lanzas, que ya tienen su efecto. Nada construido.**
 
 ## Cómo funciona
 
@@ -13,12 +13,14 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 
 ## Cómo se eligen
 
+- **Primero el efecto, luego el nombre** (dueño). El efecto se diseña para que sea bueno, y el nombre sale de él, nunca al revés. Una forma recibe sus nombres cuando se diseñan sus diez efectos.
+- **Mientras tanto**, las otras nueve formas se llaman como hasta ahora («Nova de fuego»), y también se pueden renombrar.
 - **El nombre suena a lo que ves salir** (dueño): un orbe es algo que se lanza, no una zona ni un soplo; un virote es lanza, nunca orbe.
 - Se entiende sin explicación, y no promete un efecto que el hechizo no hace.
 - Mejor un adjetivo con sabor («ígnea», «eólica») que «de fuego» o «de viento», cuando suene natural (dueño).
 - Ninguno se repite, ni se llama como una mejora de maestría o un combo.
 
-## Los 110
+## Los nombres
 
 ### Orbe: un proyectil
 
@@ -26,7 +28,7 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 |---|---|---|
 | Fuego | Bola ígnea | Fireball |
 | Agua | Perla marina | Sea Pearl |
-| Tierra | Pedrusco | Hurled Rock |
+| Tierra | Pedrusco, o Mole pétrea (por confirmar) | Hurled Rock |
 | Viento | Bala eólica | Wind Bullet |
 | Relámpago | Centella | Ball Lightning |
 | Acero | Cuchilla voladora | Flying Blade |
@@ -41,14 +43,18 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 |---|---|---|
 | Fuego | Senda ardiente | Burning Path |
 | Agua | Espolón de marea | Tidal Ram |
-| Tierra | Colmillos de la tierra | Fangs of the Earth |
+| Tierra | Colmillos de tierra | Earthen Fangs |
 | Viento | Garfio de viento | Wind Hook |
 | Relámpago | Relámpago bífido | Forked Lightning |
 | Acero | Filo transmutado | Transmuted Edge |
 | Planta | Látigo de espinas | Thorn Whip |
 | Escarcha | Carámbano | Icicle |
 | Arena | Azote del desierto | Desert Scourge |
-| Vapor | Cortina de vapor | Steam Curtain |
+| Vapor | Estela abrasadora (por confirmar) | Scalding Wake |
+
+## Ideas para las demás formas
+
+**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
 
 ### Nova: un anillo que se abre desde ti
 
@@ -89,18 +95,18 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 | Tierra | Parapeto | Parapet |
 | Viento | Viento en contra | Headwind |
 | Relámpago | Broquel de tormenta | Storm Buckler |
-| Acero | Guardia de acero | Steel Guard |
+| Acero | Guardia férrea | Iron Guard |
 | Planta | Seto vivo | Living Hedge |
 | Escarcha | Cristal de invierno | Winter Glass |
 | Arena | Duna alzada | Raised Dune |
-| Vapor | Velo de bruma | Veil of Mist |
+| Vapor | Cortina de vapor (la prefiere el dueño), Velo de bruma | Steam Curtain, Veil of Mist |
 
 ### Cadena: salta de un enemigo a otro
 
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Reguero de pólvora | Powder Trail |
-| Agua | Vasos comunicantes | Communicating Vessels |
+| Agua | Salto de agua, Vasos comunicantes | Leaping Water, Communicating Vessels |
 | Tierra | Canto rodado | Rolling Stone |
 | Viento | Viento errante | Wandering Wind |
 | Relámpago | Relámpago en cadena | Chain Lightning |
@@ -168,7 +174,7 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado; los nombres, por r
 | Planta | Rayo verde | Green Flash |
 | Escarcha | Hielo azul | Blue Ice |
 | Arena | Aguijón del desierto | Desert Sting |
-| Vapor | Soplete de vapor | Steam Torch |
+| Vapor | Presión máxima, Soplete de vapor | Full Pressure, Steam Torch |
 
 ### Aura: un campo a tu alrededor que late
 
