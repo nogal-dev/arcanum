@@ -35,6 +35,8 @@ for (const f of ['forge_data', 'deep_data', 'hearth_data', 'grip_data', 'archive
 }
 // what creatures are made of (world/natures.gd): every sentence or word that starts with a capital
 for (const m of fs.readFileSync('godot/data/nature_data.gd', 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], 'nature_data');
+// the big buildings and their commissions: every sentence that starts with a capital
+for (const m of fs.readFileSync('godot/data/hall_data.gd', 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], 'hall_data');
 // creature names, kinds of control, seals (shown through tr(variable))
 const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8').replace(/\r\n/g, '\n');
 const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); return src.slice(i, src.indexOf('\n}', i)); };

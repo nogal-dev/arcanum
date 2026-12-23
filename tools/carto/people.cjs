@@ -48,6 +48,8 @@ const TOWN = [
   ['prover', { t: 'npcMercenaryTop' }], ['wheel_master', { t: 'npcArtificerTop' }], ['wheel_apprentice', { t: 'npcGuildApprenticeTop' }], ['bargemaster', { t: 'npcShipCaptainTop' }],
   ['dyer', { t: 'npcVillagerFTop', col: 'blue' }], ['weaver', { t: 'npcElderWomanTop' }], ['joiner', { t: 'npcCarpenterTop' }], ['tanner', { t: 'npcCobblerTop' }],
   ['toolseller', { t: 'npcMerchantTop', col: 'red' }], ['canteen_cook', { t: 'npcCookTop' }], ['cutler', { t: 'npcVillagerTop', col: 'blue' }],
+  // the foundry's (v0.100)
+  ['foundry_lad', { t: 'npcBoyTop', col: 'red' }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],

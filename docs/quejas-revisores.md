@@ -1,0 +1,55 @@
+# Quejas de revisores que se han quedado sin atender
+
+Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco importante, por gusto o porque depende de otro (dueño, 23 de diciembre). De vez en cuando se repasa, por si algo merece una segunda vuelta.
+
+**Reglas:** cada revisión añade aquí lo que se deje, agrupado por lo que toca, con la fecha y el porqué. Lo que se arregle se quita. Lo que sea del Cartógrafo se marca, y cuando va en un pedido se dice en cuál.
+
+**Pendiente (24 de diciembre):** buscar en las conversaciones anteriores las revisiones que se hicieron antes de abrir este archivo. De momento solo tiene las de la dársena y la fundición.
+
+## Capital: los talleres (dos revisiones de la dársena, 23 de diciembre)
+
+**El agua**
+- La cascada cae recta en un canal que baja en diagonal, y su espuma son bolas en fila. *El escalón del terreno va por casillas; se puede volver a mirar con los muros de contención.*
+- Las ondas de la fuente son círculos perfectos, como un radar. *Menor.*
+- Las bocas de los canales hacen pico al entrar en el círculo. *Los puentes lo disimulan.*
+
+**La noria**
+- El eje acaba en el agua, sin soporte, y el engranaje no mueve nada: falta una caja de máquina.
+- Los bordes de la noria y del engranaje se ven dentados. *Lo dibuja el código, sin suavizado.*
+
+**El muelle**
+- Los puentes no tienen apoyos en la orilla y parecen tablones puestos encima.
+- Los puentes son bajos y planos, y una barcaza no pasaría. Propone uno levadizo.
+- Junto a la grúa se va justo: algo más de una casilla, con Keel en medio.
+- El bordillo exterior acaba en punta donde entra la calle, y al este desaparece junto a los cajones.
+- La casa roja pequeña del sur roza el bordillo.
+- La escalera del este desemboca entre losa y tierra, sin camino. *Irá con las escaleras en diagonal.*
+- La barca de remos no tiene amarra, remos ni sombra.
+- El adoquín del anillo va en hileras rectas, no en círculo. *Cuestión de gusto.*
+- Los bancos son todos iguales. *Cuestión de gusto.*
+
+## Capital: la fundición (dos revisiones, 23 de diciembre)
+
+- El barro entero todavía recuerda a una chapa de botella, por los gajos y los aros. *Se hizo irregular y con grosor; el siguiente paso sería arte del Cartógrafo.*
+- Los puntos verdosos de la campana confunden con muescas. *Son de la pieza del Cartógrafo.*
+- Los cascotes se quedan un momento sobre el aro del foso en vez de caer dentro.
+- El molde redondo negro, junto al cabrestante, no se explica.
+- Los pilares de hierro parecen barriles. *Pieza de la Forja de Brasas; en piedra encajarían mejor con los muros.*
+- Las sombras no concuerdan: la del carro es muy larga, y los hornos y el crisol casi no tienen. *Las pone el Cartógrafo.*
+- Las losas de ceniza se ven como cuadrados pegados. *Con los bordes nuevos de la v1001 mejorarían.*
+- Los muros muerden un poco los hornos y la librería por arriba.
+- Las hojas de la puerta son cortas para cerrar el vano.
+- La sala es algo simétrica, y las puntas de bronce de los canales parecen flechas. *Cuestión de gusto.*
+- El interior mide unas 2,2 veces la fachada. *Se arregla al dar más solar a los edificios grandes.*
+- El aviso de la puerta y «Aquí estás a salvo» se pisan al llegar a la zona. *Dura un segundo.*
+
+## Piezas del Cartógrafo
+
+- La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *Está por todo el juego. Sin pedir.*
+- Los muretes de piedra enseñan la cara lateral. *Son los riscos de los escalones; el pedido de la capital los cambia por muros.*
+- Las escaleras parecen chapa ondulada. *En el pedido de la capital.*
+- La red de la grúa tapa la punta del brazo. *En el pedido de la capital.*
+- El halo claro alrededor de las barcas parece una selección. *Sin pedir.*
+- Los asientos de la barca de remos asoman por la borda. *Sin pedir.*
+- Las casas enseñan muros, puertas y ventanas alrededor del tejado. *Es la convención de todo el juego: así se ve por dónde se entra.*
+- Los sacos, las vasijas y el cubo se ven algo de lado; la librería enseña los lomos cortados por la pared. *Sin pedir.*

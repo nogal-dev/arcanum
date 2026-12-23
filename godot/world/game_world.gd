@@ -74,6 +74,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.d.zone = id
 	Save.d.px = at.x
 	Save.d.py = at.y
+	Portals.change(zone, id)
 	if zone: zone.queue_free()
 	Troubles.leave()
 	if Run.P:
@@ -100,6 +101,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Townsfolk.lay(zone)
 	Lamps.lay(self, zone)
 	Workshops.lay(zone)
+	Foundry.lay(self, zone)
+	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
 	Chests.lay(zone)
@@ -218,6 +221,8 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
+	Portals.update(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
 		if di >= 0: Run.talk_to = "door:%d" % di
@@ -242,6 +247,7 @@ func _physics_process(dt: float) -> void:
 	DeepHeart.update(self, dt)
 	Archive.update(self, dt)
 	Lamps.update(dt)
+	Foundry.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -333,7 +339,7 @@ func _exits() -> void:
 	var p := player.position
 	var mv: Vector2 = player.move
 	for ex in zone.def.exits:
-		if not Guild.exit_open(ex): continue
+		if not Guild.exit_open(ex) or ex.get("ask", false): continue      # (a gate that asks is world/portals.gd's)
 		var inside: bool = p.x > ex.x - 10 and p.x < ex.x + ex.w + 10 and p.y > ex.y - 10 and p.y < ex.y + ex.h + 10
 		if not inside: continue
 		# a door or a stair inside the zone: you go through by walking into it the way it faces (dir)
