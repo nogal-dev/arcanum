@@ -7,14 +7,14 @@
  "lvl": 4,
  "levels": {
   "fire": 5,
-  "ball": 5
+  "orb": 5
  },
  "pinned": [],
  "kills": 14,
  "slots": [
   {
    "el": "fire",
-   "form": "ball"
+   "form": "orb"
   },
   {
    "el": null,

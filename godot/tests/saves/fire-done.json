@@ -1,7 +1,7 @@
 {
  "name": "Test Mage", "race": "human", "robe": "purple", "first": "water", "zone": "hub", "px": 640, "py": 1640,
  "lvl": 3, "played": 1000,
- "levels": {"water": 4, "fire": 3, "sand": 3, "ball": 4},
+ "levels": {"water": 4, "fire": 3, "sand": 3, "orb": 4},
  "notes": ["fire:sand", "fire:fire"], "solved": ["fire:sand"], "thanks": 1,
  "troubles": {"farmfire": {"state": "done", "at": 990, "el": "sand", "fit": "perfect", "scar": 0.6}},
  "deeds": [{"id": "farmfire-990", "trouble": "farmfire", "name": "Pell's farmhouse", "outcome": "saved", "line": "You helped Pell save his farmhouse by smothering the fire under sand.",

@@ -1,5 +1,5 @@
 extends RefCounted
-## The critical tiers on every element's ball (v0.76): a sheet to choose from, then the real thing in play.
+## The critical tiers on every element's orb (v0.76): a sheet to choose from, then the real thing in play.
 
 var t
 
@@ -26,12 +26,12 @@ class Sheet extends Node2D:
 		for i in els.size():
 			var y := 90 + i * 100
 			Look.wtext(self, Look.BODY_BOLD, 13, els[i], Vector2(50, y), Color.WHITE, 3)
-			# twice the size seen in play (a ball is about 9 units at the game's zoom), and at play size beside it
+			# twice the size seen in play (an orb is about 9 units at the game's zoom), and at play size beside it
 			for j in 4:
 				draw_set_transform(Vector2(170 + j * 200, y), 0, Vector2.ONE * 2)
-				Effects.ball(self, Vector2.ZERO, 9.0, els[i], j, Run.time + i)
+				Effects.orb(self, Vector2.ZERO, 9.0, els[i], j, Run.time + i)
 				draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
-				Effects.ball(self, Vector2(250 + j * 200, y), 7.2, els[i], j, Run.time + i)
+				Effects.orb(self, Vector2(250 + j * 200, y), 7.2, els[i], j, Run.time + i)
 
 
 func run(runner) -> void:

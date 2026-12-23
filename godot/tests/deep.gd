@@ -50,7 +50,7 @@ func _walk(way: Vector2) -> void:
 	main.world.test_input = {"move": way, "slots": [false, false, false, false], "aim": Run.P.position + way * 100}
 
 
-func _cast(el: String, at: Vector2, form := "ball") -> void:
+func _cast(el: String, at: Vector2, form := "orb") -> void:
 	Save.d.slots[0] = {"el": el, "form": form, "inf": null, "carry": []}
 	Rules.invalidate()
 	Run.cds[0] = 0
@@ -347,7 +347,7 @@ func _magic() -> void:
 	await _go(_sq(29, 34), {"cart": 3.5})
 	_cast("wind", Deep.w.cart.position)
 	await t.step(120)
-	t.check(Save.d.deep.cart < 5, "a ball of wind rolls it on (%.1f)" % Save.d.deep.cart)
+	t.check(Save.d.deep.cart < 5, "an orb of wind rolls it on (%.1f)" % Save.d.deep.cart)
 	var s: float = Save.d.deep.cart
 	Run.P.position = Deep.w.cart.position - Vector2(190, 0)
 	_cast("wind", Deep.w.cart.position, "lance")
@@ -366,7 +366,7 @@ func _props() -> void:
 	for i in 3:
 		Run.P.position = _sq(95, 14 if i < 2 else 24)
 		_cast("steel", _sq(DeepData.PROPS[i][0], DeepData.PROPS[i][1]))
-		t.check(await _until(func(): return Deep.prop_gone(i), 120), "a ball knocks out prop %d" % i)
+		t.check(await _until(func(): return Deep.prop_gone(i), 120), "an orb knocks out prop %d" % i)
 	t.check(Deep.w.fall < 0, "three gone, and the ceiling still holds")
 	Run.P.position = _sq(96, 25)
 	_cast("fire", _sq(DeepData.PROPS[3][0], DeepData.PROPS[3][1]))
@@ -404,7 +404,7 @@ func _painted() -> void:
 	t.check(not Deep.done("props") and Deep.w.fall < 0, "the ceiling over the plate still holds")
 	await t.step(30)
 	await t.shot("v087-shut.png")
-	# (this save's balls seek: what the noise brought would draw them away)
+	# (this save's orbs seek: what the noise brought would draw them away)
 	for e in Run.E:
 		if e.trouble == "": e.hp = 0
 	Run.P.position = _sq(95, 34.4)
@@ -489,7 +489,7 @@ func _ride() -> void:
 	await t.tap("interact")
 	t.check(DeepSouth.riding(), "nobody jumps over the drop")
 	await _cast("fire", Deep.at(DeepData.SWITCHES[1]))
-	t.check(await _until(func(): return Save.d.deep.sw[1], 60), "a ball throws the switch")
+	t.check(await _until(func(): return Save.d.deep.sw[1], 60), "an orb throws the switch")
 	t.check(await _until(func(): return Deep.w.ride.s > 62, 300), "over")
 	await t.tap("interact")
 	t.check(not DeepSouth.riding() and not Run.zone.bad_step(Run.P.position, 10), "and you jump out")

@@ -1,7 +1,7 @@
 class_name Foundry
 extends Node2D
-## Ottar's foundry and its commission, the ball's (v0.100, docs/capital-talleres.md; numbers and words in HallData). A bell
-## sits in the casting pit inside its clay. Where the clay has cracked it glows, and a ball there brings that piece down;
+## Ottar's foundry and its commission, the orb's (v0.100, docs/capital-talleres.md; numbers and words in HallData). A bell
+## sits in the casting pit inside its clay. Where the clay has cracked it glows, and an orb there brings that piece down;
 ## on bare bronze it leaves a nick, and three spoil the bell. The table stands still, then turns, then turns both ways.
 ## At the end you strike the bell itself, once: it keeps the element's voice, and hangs in the market's belfry.
 ##
@@ -58,13 +58,13 @@ static func angle_of(i: int) -> float: return w.rot + PI / 2 + i * TAU / HallDat
 static func hit(_e: Enemy, el: String, form: String, at: Vector2) -> void:
 	var d := _d()
 	if form == "" or w.ring >= 0 or (d.state == "sing" and w.lift < 1): return
-	if form != "ball":
+	if form != "orb":
 		_shout("shape")
 		return
 	if d.state == "": _shout("early")
 	elif d.state == "sing": _strike(el)
 	elif d.state == "on" and Run.time - w.hit > HallData.ONE_BLOW:
-		# a throw is one blow, however many balls yours has become by now: the best of them counts (update settles it)
+		# a throw is one blow, however many orbs yours has become by now: the best of them counts (update settles it)
 		w.blow.append({"i": piece_at(at), "at": at, "el": el})
 		if w.blow.size() == 1: w.settle = HallData.SETTLE
 
@@ -210,12 +210,12 @@ static func reward() -> void:
 	Save.d.quests[HallData.QUEST].state = "done"
 	Save.d.pinned = Save.d.pinned.filter(func(x): return x != HallData.QUEST)
 	Rules.gain_char_xp(q.xp)
-	# one more level of the ball, whatever level it has (a workshop teaches once)
-	var lv := Rules.level_of("ball")
-	var top := Rules.cum_of("ball").size() - 1
+	# one more level of the orb, whatever level it has (a workshop teaches once)
+	var lv := Rules.level_of("orb")
+	var top := Rules.cum_of("orb").size() - 1
 	if lv < top:
-		Save.d.xp.ball = maxf(Save.d.xp.ball, Rules.cum_of("ball")[mini(lv + int(HallData.LEVELS), top)] - .01)
-		Rules.gain("ball", .02, false)
+		Save.d.xp.orb = maxf(Save.d.xp.orb, Rules.cum_of("orb")[mini(lv + int(HallData.LEVELS), top)] - .01)
+		Rules.gain("orb", .02, false)
 	Karma.word("workshops", "good", LampData.WORD.done)
 	Run.toast(T(HallData.LEARNED), Color("#ffd76a"))
 	Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))

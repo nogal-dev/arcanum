@@ -51,17 +51,17 @@ func _magic() -> void:
 	Spire.w.t = SpireData.WARN + SpireData.BLOW + .1  # between gusts
 	var P: Player = main.world.player
 	var m: Enemy = Spire.w.mills[0].e
-	Save.d.slots[0] = {"el": "fire", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "fire", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	Spells.cast_slot(0, m.x, m.y)
 	await t.step(40)
 	t.check(Spire.w.mills[0].c <= 0, "fire does nothing to a mill")
-	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "wind", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	Spells.cast_slot(0, m.x, m.y)
 	await t.step(40)
-	t.check(Spire.w.mills[0].c > 0, "a wind ball turns it straight away (a light mill)")
+	t.check(Spire.w.mills[0].c > 0, "a wind orb turns it straight away (a light mill)")
 	t.check(Spire.is_open(1), "which opens the grille too")
 
 
@@ -119,7 +119,7 @@ func _gallery() -> void:
 	await t.shot("v071-gallery.png")
 
 
-## v0.71.2: heavy mills. A wind ball moves one a turn and it stops; a held form for a few seconds keeps it going.
+## v0.71.2: heavy mills. A wind orb moves one a turn and it stops; a held form for a few seconds keeps it going.
 func _heavy() -> void:
 	await _at("spire2", SpireData.C + Vector2(0, 200))
 	Spire.w.t = SpireData.WARN + SpireData.BLOW + .1
@@ -129,12 +129,12 @@ func _heavy() -> void:
 	var m0: Dictionary = Spire.w.mills[0]
 	var e: Enemy = m0.e
 	P.position = e.position + Vector2(0, 160)
-	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "wind", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	Spells.cast_slot(0, e.x, e.y)
 	await _calm(30)
-	t.check(m0.c > 0 and not Spire.turning(m0), "a wind ball moves a heavy mill, but not enough to work it")
+	t.check(m0.c > 0 and not Spire.turning(m0), "a wind orb moves a heavy mill, but not enough to work it")
 	await _calm(100)
 	t.check(m0.c <= 0, "and it runs down and stops")
 	# a held form: wind poured into it for a few seconds
@@ -196,7 +196,7 @@ func _rod() -> void:
 	var door := Spire.at(SpireData.FLOORS[3].doors[0].at)
 	var P: Player = main.world.player
 	t.check(Spire.gate(zone, door + Vector2(40, 0), Vector2(-300, 0), .1, P.r, false).x == 0, "the hidden door is a wall")
-	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "wind", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	var rod := Spire.at(SpireData.FLOORS[3].rod.at)
@@ -211,7 +211,7 @@ func _rod() -> void:
 	t.check(seen, "near it, sparks climb the rod now and then")
 	await t.step(12)
 	await t.shot("v078-rod.png")
-	Save.d.slots[0] = {"el": "lightning", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "lightning", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	Spells.cast_slot(0, rod.x, rod.y)
@@ -235,14 +235,14 @@ func _belfry() -> void:
 	var P: Player = main.world.player
 	var b0: Enemy = Spire.w.bells[0].e
 	P.position = b0.position + Vector2(-200, 200)
-	Save.d.slots[0] = {"el": "wind", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "wind", "form": "orb", "inf": null, "carry": []}
 	Run.cds[0] = 0
 	P.mana = P.max_mana
 	Spire.w.tune.play = -1.0
 	Spells.cast_slot(0, b0.x, b0.y)
 	await _calm(30)
-	t.check(Spire.w.tune.i == 1, "a wind ball rings the first bell of the tune")
-	Spire.hit(Spire.w.bells[1].e, "wind", "ball")
+	t.check(Spire.w.tune.i == 1, "a wind orb rings the first bell of the tune")
+	Spire.hit(Spire.w.bells[1].e, "wind", "orb")
 	t.check(Spire.w.tune.i == 0, "a wrong bell: the tune falls apart")
 	# the gusts alone: the vanes of the three bells in the tune turned to them, the fourth away
 	Save.d.spire.vanes["4:0"] = 3

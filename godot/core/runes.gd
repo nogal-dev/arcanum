@@ -1,7 +1,7 @@
 class_name Runes
 ## Spell runes (v0.69): what you have, where they are, and the questions the spells ask. Numbers and texts in RuneData.
 ## Save.d.runes = {"can": learned to inscribe, "have": [ids], "unread": [ids found before you could read them],
-## "on": {"fire:ball": [ids]}, "chests": [opened ids], "errand": "" / "asked" / "found" (Brannoc's chisels, v0.70),
+## "on": {"fire:orb": [ids]}, "chests": [opened ids], "errand": "" / "asked" / "found" (Brannoc's chisels, v0.70),
 ## "proven": passed Brannoc's trial}.
 
 static func _d() -> Dictionary:

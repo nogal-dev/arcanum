@@ -124,7 +124,7 @@ const NOTES := {
 
 ## What each form does when a creature uses it. BOUNCE: the Gale Sovereign's chain.
 const FORMS := {
-	"ball": "Flies straight at where you are, with no warning.",
+	"orb": "Flies straight at where you are, with no warning.",
 	"lance": "Marks a line, then runs through everything on it.",
 	"nova": "Marks a circle around it, then bursts. Get out of the circle.",
 	"wave": "Rolls forward in a wide front, with no warning. Step aside.",

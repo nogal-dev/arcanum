@@ -45,10 +45,10 @@ func _until(cond: Callable, frames: int, keep := true) -> bool:
 
 func _hurt(e: Enemy, el := "frost") -> float:
 	var was := e.hp
-	var mods: Dictionary = Rules.mods_for(el, "ball")
+	var mods: Dictionary = Rules.mods_for(el, "orb")
 	mods.crit = 0.0
 	mods.tier = 0
-	Combat.hit_enemy(e, 100.0, el, mods, {"form": "ball", "no_status": true, "no_proc": true})
+	Combat.hit_enemy(e, 100.0, el, mods, {"form": "orb", "no_status": true, "no_proc": true})
 	return was - e.hp
 
 
@@ -128,7 +128,7 @@ func _slab() -> void:
 		Run.P.position = _sq(HeartData.HOOKS[i][0], HeartData.HOOKS[i][1]) + Vector2(0, 120)
 		for k in 6:
 			if DeepHeart.w.hooks[i].e == null: break
-			Combat.hit_enemy(DeepHeart.w.hooks[i].e, 10, "fire", Rules.mods_for("fire", "ball"), {"form": "ball"})
+			Combat.hit_enemy(DeepHeart.w.hooks[i].e, 10, "fire", Rules.mods_for("fire", "orb"), {"form": "orb"})
 			await t.step(40)
 			Run.P.hp = Run.P.max
 	t.check(DeepHeart.w.left == 1, "three hooks off, two blows each (%d left)" % DeepHeart.w.left)
@@ -174,7 +174,7 @@ func _call() -> void:
 		if DeepHeart.w.call.is_empty(): break
 		Run.P.hp = Run.P.max
 		if k % 20 == 0 and not DeepHeart.w.stones.is_empty():
-			Combat.hit_enemy(DeepHeart.w.stones[0].e, 10, "fire", Rules.mods_for("fire", "ball"), {"form": "ball"})
+			Combat.hit_enemy(DeepHeart.w.stones[0].e, 10, "fire", Rules.mods_for("fire", "orb"), {"form": "orb"})
 			broke += 1
 		await t.step(1)
 	t.check(broke >= 6 and DeepHeart.w.wide > 5, "broken in time, it is bare (%d)" % broke)

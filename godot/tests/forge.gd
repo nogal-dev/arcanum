@@ -37,7 +37,7 @@ func _until(cond: Callable, frames: int) -> bool:
 	return cond.call()
 
 
-func _fire(at: Vector2, form := "ball") -> void:
+func _fire(at: Vector2, form := "orb") -> void:
 	Save.d.slots[0] = {"el": "fire", "form": form, "inf": null, "carry": []}
 	Rules.invalidate()
 	Run.cds[0] = 0
@@ -107,10 +107,10 @@ func _light() -> void:
 	await _go("forge1", _sq(40, 15))
 	Forge.w.next = 999.0
 	_fire(Forge.w.moulds[0].e.position)
-	t.check(await _until(func(): return Forge.lift_free(1), 300), "one ball of fire on the light mould frees the lift, with no pour at all")
+	t.check(await _until(func(): return Forge.lift_free(1), 300), "one orb of fire on the light mould frees the lift, with no pour at all")
 	await _go("forge1", _sq(40, 15))
 	Forge.w.next = 999.0
-	Save.d.slots[0] = {"el": "water", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "water", "form": "orb", "inf": null, "carry": []}
 	Rules.invalidate()
 	Run.cds[0] = 0
 	Spells.cast_slot(0, Forge.w.moulds[0].e.x, Forge.w.moulds[0].e.y)
@@ -124,7 +124,7 @@ func _heavy() -> void:
 	var m: Dictionary = Forge.w.moulds[0]
 	_fire(m.e.position)
 	await t.step(60)
-	t.check(not Forge.cast_done(2, 0) and m.set < 0, "one ball on the bridge's mould only reddens it (heat %.1f)" % m.c)
+	t.check(not Forge.cast_done(2, 0) and m.set < 0, "one orb on the bridge's mould only reddens it (heat %.1f)" % m.c)
 	await t.step(120)
 	t.check(m.c <= .01, "and it goes cold again")
 	Save.d.slots[0] = {"el": "fire", "form": "beam", "inf": null, "carry": []}
@@ -194,7 +194,7 @@ func _hammers() -> void:
 func _foe() -> void:
 	await _go("forge1", _sq(40, 14))
 	Forge.w.next = 999.0
-	Run.PR.append(Spells.proj({"team": "enemy", "x": 40 * 48.0, "y": 13 * 48.0, "vx": 0.0, "vy": -300.0, "life": 1.0, "el": "fire", "form": "ball", "dmg": 1.0, "r": 7.0, "child": true}))
+	Run.PR.append(Spells.proj({"team": "enemy", "x": 40 * 48.0, "y": 13 * 48.0, "vx": 0.0, "vy": -300.0, "life": 1.0, "el": "fire", "form": "orb", "dmg": 1.0, "r": 7.0, "child": true}))
 	t.check(await _until(func(): return Forge.lift_free(1), 300), "a creature's fire that misses you casts the light mould")
 
 
@@ -340,7 +340,7 @@ func _warm() -> void:
 	var life: float = Forge.w.pour.life
 	_fire(Forge.w.front.e.position)
 	t.check(await _until(func(): return Forge.w.pour.life > life, 60), "fire on the metal's head keeps it hot")
-	Forge.hit(Forge.w.bellows[1].e, "wind", "ball")
+	Forge.hit(Forge.w.bellows[1].e, "wind", "orb")
 	t.check(Forge.w.bellows[1].t > 1, "wind works the bellows from afar (%.1f s)" % Forge.w.bellows[1].t)
 	# fire alone, straight on the great mould
 	await _go("forge3", _sq(67, 33))

@@ -98,7 +98,7 @@ func _elements() -> void:
 		t.check(left > 0, "%s: its light has run (%d frames)" % [el, 700 - left])
 	# a spell does it as well
 	await _go(P + Vector2(-3, 1), {"state": "night", "nit": "free"})
-	Save.d.slots[0] = {"el": "lightning", "form": "ball"}
+	Save.d.slots[0] = {"el": "lightning", "form": "orb"}
 	t.main.world.test_input = {"slots": [true, false, false, false], "aim": P * T}
 	await t.step(5)
 	t.main.world.test_input = {}

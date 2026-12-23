@@ -60,7 +60,7 @@ const BEND := 3.0              # how wide the bend is, in squares
 const CART_AT := 25.4
 const CART_R := .78
 const PUSH := {"empty": 2.7, "full": 2.1}   # squares a second, with your hands on it
-## A blow of these elements shoves it (squares a second for a ball), and it rolls on, slowing by ROLL a second.
+## A blow of these elements shoves it (squares a second for an orb), and it rolls on, slowing by ROLL a second.
 const SHOVES := ["earth", "wind", "water"]
 const SHOVE := {"empty": 5.0, "full": 3.4}
 const ROLL := 3.0
@@ -90,7 +90,7 @@ const CEILING_R := 7.6
 const PROPS := [[88.6, 14.2], [101.4, 14.2], [88.6, 23.8], [101.4, 23.8], [92.7, 33.4], [97.3, 33.4]]
 const HOLDING := 4            # how many of them, from the first, hold the ceiling
 const PROP_R := .55
-const PROP_NEED := 1.0        # one ball
+const PROP_NEED := 1.0        # one orb
 const BURNS := 2.2            # fire doesn't break one, it burns through
 const COLLAPSE := 2.6         # seconds from the last prop to the ceiling on the floor
 const CRUSH := .55            # share of your health, if you are still under it
@@ -131,7 +131,7 @@ const GOLEMS := [[14, 72], [40.5, 73], [38, 86.4]]
 const NEXT_GOLEM := 3.0
 ## The mine's golem (Bandits.kind): slow, close, and heavy enough.
 const FOES := {"minegolem": {"id": "minegolem", "name": "Mine golem", "c": "#8a7a6c", "r": 42, "sp": 62, "hp": 150, "dmg": 15, "xp": 14,
-	"attacks": [{"el": "earth", "form": "nova", "cd": 3.0, "range": 135}, {"el": "earth", "form": "ball", "cd": 2.6, "range": 300}]}}
+	"attacks": [{"el": "earth", "form": "nova", "cd": 3.0, "range": 135}, {"el": "earth", "form": "orb", "cd": 2.6, "range": 300}]}}
 
 # ---------------------------------------------------------------- the sand counterweight
 
@@ -139,7 +139,7 @@ const DOOR := [101.4, 46.2, 1.2, 3.6]
 const TANK := [99, 45.2]
 const TANK_POST := [96.6, 44.0]
 const SACK := [98.2, 46.9]
-const TANK_NEED := 2.4        # two balls of sand
+const TANK_NEED := 2.4        # two orbs of sand
 const TANK_SAYS := {
 	"water": "The water runs out through the seams.", "earth": "The stones jam in its narrow mouth.", "frost": "The ice jams in its narrow mouth.",
 	"wind": "It swings on its chain, empty.", "steam": "The steam drifts out again.", "fire": "Iron and old wood. It only gets warm.",

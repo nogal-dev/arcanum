@@ -216,7 +216,7 @@ static func _heart(P: Player, dt: float) -> void:
 	# (with your hands on something you can't step aside in time: beside you, never on you)
 	if Grip.pushing(): p = P.position + Grip.held.way.orthogonal() * (1 if Run.rand() < .5 else -1) * (DeepData.FALL.r + P.r + 70 + 60 * Run.rand())
 	var warn: float = DeepData.FALL.warn
-	Run.TE.append({"kind": "ring", "x": p.x, "y": p.y, "x2": 0.0, "y2": 0.0, "r": DeepData.FALL.r, "w": 0.0, "t": warn, "total": warn, "el": "earth", "form": "ball",
+	Run.TE.append({"kind": "ring", "x": p.x, "y": p.y, "x2": 0.0, "y2": 0.0, "r": DeepData.FALL.r, "w": 0.0, "t": warn, "total": warn, "el": "earth", "form": "orb",
 		"dmg": 10 * pow(1.12, Rules.zone_levels(Run.zone.id)[1]), "hazard": true})
 
 

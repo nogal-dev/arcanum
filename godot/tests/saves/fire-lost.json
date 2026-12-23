@@ -1,8 +1,8 @@
 {
  "name": "Test Mage", "race": "human", "robe": "purple", "first": "water", "zone": "hub", "px": 640, "py": 1640,
  "lvl": 3, "played": 1000,
- "levels": {"water": 4, "fire": 3, "wind": 3, "ball": 4},
- "slots": [{"el": "water", "form": "ball"}, {"el": "fire", "form": "ball"}, {"el": "wind", "form": "ball"}, {"el": null, "form": null}],
+ "levels": {"water": 4, "fire": 3, "wind": 3, "orb": 4},
+ "slots": [{"el": "water", "form": "orb"}, {"el": "fire", "form": "orb"}, {"el": "wind", "form": "orb"}, {"el": null, "form": null}],
  "notes": ["fire:wind"],
  "troubles": {"farmfire": {"state": "lost", "at": 100, "razed": false, "by": "wind"}},
  "deeds": [{"id": "farmfire-100", "trouble": "farmfire", "name": "Pell's farmhouse", "outcome": "lost", "line": "Pell's farmhouse burned down while you were there.",

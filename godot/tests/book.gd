@@ -43,7 +43,7 @@ func _menus() -> void:
 	Save.settings.health = "bars"
 	await t.step(5)
 	await t.shot("v053-bars.png")
-	Save.settings.health = "orb"
+	Save.settings.health = "sphere"
 
 
 ## A new game: the new-mage page, a race, a rolled name, an element, and into Hollowmere.

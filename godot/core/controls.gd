@@ -47,7 +47,7 @@ const DEADZONE := .25
 const STICK_REACH := 260.0
 ## The aim assist: how far either side of the stick's direction it looks for a creature, and how far away.
 const ASSIST_ANGLE := deg_to_rad(10)
-const ASSIST_REACH := {"ball": 520.0, "lance": 300.0, "chain": 420.0, "trap": 420.0, "wave": 330.0, "channel": 240.0, "beam": 400.0}
+const ASSIST_REACH := {"orb": 520.0, "lance": 300.0, "chain": 420.0, "trap": 420.0, "wave": 330.0, "channel": 240.0, "beam": 400.0}
 
 signal device_changed(device: Device)
 

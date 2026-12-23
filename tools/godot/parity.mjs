@@ -13,7 +13,7 @@ const filter = process.argv[2] || '';
 // --trace N: also record creature N's position and damage every frame, and print where the two versions part
 const ti = process.argv.indexOf('--trace'), TRACE = ti > 0 ? +process.argv[ti + 1] : -1;
 const ELS = ['fire', 'earth', 'water', 'wind', 'steel', 'plant', 'frost', 'lightning', 'steam', 'sand'];
-const FORMS = ['ball', 'lance', 'nova', 'shield', 'channel', 'chain', 'trap', 'wave', 'orbit', 'beam', 'aura'];
+const FORMS = ['orb', 'lance', 'nova', 'shield', 'channel', 'chain', 'trap', 'wave', 'orbit', 'beam', 'aura'];
 // three sets: early (mastery 5, no milestones), and mastery 30 with every first option, then every second option
 const SETS = [{ tag: 'm5', mastery: 5, pick: -1, lvl: 5 }, { tag: 'a30', mastery: 30, pick: 0, lvl: 12 }, { tag: 'b30', mastery: 30, pick: 1, lvl: 12 }, { tag: 'inf', mastery: 30, pick: 0, lvl: 12, inf: true }];
 const scenarios = [];
@@ -29,7 +29,7 @@ for (const s of SETS) for (const el of ELS) for (const form of FORMS) {
   const bosses = new Set([...src.matchAll(/"boss":\{"type":"(\w+)"/g), ...src.matchAll(/"boss":"(\w+)"/g)].map(m => m[1]));
   for (const k of kinds) for (const tier of bosses.has(k) ? ['boss'] : ['normal', 'elite']) {
     const id = `foe-${k}-${tier}`;
-    if (!filter || id.includes(filter)) scenarios.push({ id, foe: k, tier, el: 'fire', form: 'ball', mastery: 5, pick: -1, lvl: 5, ...(TRACE >= 0 ? { trace: TRACE } : {}) });
+    if (!filter || id.includes(filter)) scenarios.push({ id, foe: k, tier, el: 'fire', form: 'orb', mastery: 5, pick: -1, lvl: 5, ...(TRACE >= 0 ? { trace: TRACE } : {}) });
   }
 }
 fs.mkdirSync('test', { recursive: true });
@@ -39,8 +39,11 @@ console.log(`${scenarios.length} scenarios`);
 // 1. Godot
 const g = spawnSync('node', ['tools/godot/test.mjs', 'parity'], { encoding: 'utf8' });
 const gout = g.stdout + g.stderr;
-if (g.status !== 0) { console.log(gout); process.exit(1); }
+// (Godot may crash as it shuts down, with everything played: that is no failure)
+if (g.status !== 0 && !/ 0 failed/.test(gout)) { console.log(gout); process.exit(1); }
 const G = JSON.parse(fs.readFileSync('test/parity-godot.json', 'utf8'));
+// The browser calls the orb a ball: what goes to it and what comes back is renamed on the way (v0.100.1).
+const swap = (v, from, to) => JSON.parse(JSON.stringify(v).replace(new RegExp(`"${from}(?=[":])`, 'g'), `"${to}`));
 
 // 2. the browser, on the test build
 execFileSync('node', ['tools/test/build-test.mjs'], { stdio: 'inherit' });
@@ -63,7 +66,7 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
   const FOES = [[90, 0, 'normal'], [130, 30, 'normal'], [170, -30, 'elite'], [120, -80, 'normal']];
   const out = [];
   // The aim comes from the mouse over the camera, and the camera eases after the player. Let it settle on the arena
-  // first, with the mouse where every scenario puts it: otherwise the first scenario (m5-fire-ball) sometimes missed
+  // first, with the mouse where every scenario puts it: otherwise the first scenario (m5-fire-orb) sometimes missed
   // in the full run (2 runs in 3), starting from whatever the page had before.
   W.E = []; W.keys = {}; W.P.x = ax; W.P.y = ay; W.mouse.l = false; W.mouse.r = false;
   for (let i = 0; i < 240; i++) {
@@ -114,7 +117,7 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
     }) });
   });
   return out;
-}, { scenarios, G, ax, ay });
+}, { scenarios: swap(scenarios, 'orb', 'ball'), G: swap(G, 'orb', 'ball'), ax, ay }).then(r => swap(r, 'ball', 'orb'));
 await b.close();
 fs.writeFileSync('test/parity-browser.json', JSON.stringify(B));
 

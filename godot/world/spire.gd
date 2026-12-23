@@ -368,7 +368,7 @@ static func update(world: GameWorld, dt: float) -> void:
 			m.held -= dt
 			m.c = minf(SpireData.MOMENTUM_MAX, m.c + SpireData.HELD * dt)
 		m.c = maxf(0, m.c - SpireData.DECAY * dt)
-		# it turns as fast as its momentum allows: a heavy mill a single ball moved turns once, slowly, and stops
+		# it turns as fast as its momentum allows: a heavy mill a single orb moved turns once, slowly, and stops
 		var a0: float = m.a
 		m.a += dt * 9.0 * minf(1.0, m.c / m.need)
 		if int(m.a / 3.0) != int(a0 / 3.0): Sound.play("creak", m.e.position, 0.0, .8 if m.need > 2 else 1.0)
@@ -645,7 +645,7 @@ func _shaft(n: int, f: Dictionary) -> void:
 	_pic(art().grille.open if is_open(n) else art().grille.closed, C)
 	var ms: Array = w.get("mills", []).filter(func(m: Dictionary) -> bool: return m.opens == "")
 	if not is_open(n) and not ms.is_empty():
-		# not open yet: it lifts as far as the mills drive it and falls shut again (one ball on a heavy mill: a creak)
+		# not open yet: it lifts as far as the mills drive it and falls shut again (one orb on a heavy mill: a creak)
 		var drive := 0.0
 		for m in ms: drive += minf(1.0, m.c / m.need)
 		drive /= maxf(1, int(f.get("need", 1)))

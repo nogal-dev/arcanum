@@ -61,7 +61,7 @@ func _play(sc: Dictionary, at: Vector2) -> Dictionary:
 	Run.pulse_t = 0.0
 	Run.time = 100.0
 	Combat.reset_module()
-	Spells.ball_count = 0
+	Spells.orb_count = 0
 	Spells.web_id = 1
 	P.position = at
 	P.blank()

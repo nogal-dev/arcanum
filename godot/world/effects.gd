@@ -182,7 +182,7 @@ func _air() -> void:
 	for p in Run.PR:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
-		ball(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01))
+		orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01))
 	for f in Run.FX:
 		var a: float = f.t / f.life
 		var c := Color(f.c, f.c.a * a)
@@ -217,7 +217,7 @@ func _air() -> void:
 			var pts := PackedVector2Array()
 			for i in 17: pts.append(ac + Vector2(cos(i * TAU / 16 + Run.time), sin(i * TAU / 16 + Run.time)) * Run.aura.r)
 			_motes_on(pts, Run.aura.el, at_, Run.time)
-	for o in Run.orbs: ball(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01)
+	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01)
 	var s := Run.shield
 	if s.t > 0:
 		var c := C(s.el)
@@ -240,7 +240,7 @@ const RIM := {"fire": "#d0202a", "steel": "#4d6f9e", "earth": "#7a4a20", "plant"
 static func rim(el: String) -> Color: return Color(RIM.get(el, "#ffffff"))
 
 
-static func ball(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float) -> void:
+static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float) -> void:
 	var c := C(el)
 	if tier <= 0:
 		ci.draw_circle(at, r + 5, Color(c, .3))

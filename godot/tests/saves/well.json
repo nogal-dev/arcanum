@@ -1,6 +1,6 @@
 {
  "name": "Test Mage", "race": "human", "robe": "purple", "first": "fire", "zone": "rime", "px": 1700, "py": 470,
  "lvl": 8, "played": 1000,
- "levels": {"fire": 6, "earth": 5, "water": 4, "ball": 5},
- "slots": [{"el": "fire", "form": "ball"}, {"el": "earth", "form": "ball"}, {"el": "water", "form": "ball"}, {"el": null, "form": null}]
+ "levels": {"fire": 6, "earth": 5, "water": 4, "orb": 5},
+ "slots": [{"el": "fire", "form": "orb"}, {"el": "earth", "form": "orb"}, {"el": "water", "form": "orb"}, {"el": null, "form": null}]
 }

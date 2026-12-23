@@ -22,7 +22,7 @@ En las farolas valía cualquier elemento. Aquí también, y lo que cambia es **l
 
 | Taller | Forma | Lo que haces |
 |---|---|---|
-| Fundición | Bola | Romper el molde de barro por sus puntos débiles sin tocar la campana que hay dentro |
+| Fundición | Orbe | Romper el molde de barro por sus puntos débiles sin tocar la campana que hay dentro |
 | Trefilería | Lanza | Colocar a mano tres carros con aros y atravesarlos todos de un solo tiro, a lo largo de la nave |
 | Hornos de barro | Nova | Ponerte donde un solo estallido alcance las bocas de los tres hornos a la vez |
 | Soplador | Canalización | Mantener el chorro sobre el vidrio mientras gira, sin quemarlo ni dejar que se enfríe |

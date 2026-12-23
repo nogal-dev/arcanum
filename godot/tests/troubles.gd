@@ -1,5 +1,5 @@
 extends RefCounted
-## Troubles in the Godot version: Pell's farmhouse on fire, from test saves. Put out with water balls (thrown at the
+## Troubles in the Godot version: Pell's farmhouse on fire, from test saves. Put out with water orbs (thrown at the
 ## walls, which still reach it), with its deed, both pictures, the book opening on it and the aftermath; burned down on
 ## purpose with fire (razed: ruins, and Pell won't talk to you); lost before and burning again, put out (the card);
 ## what is left of a sand rescue, and what Pell says about it; the marks all ten elements leave on it (v0.56), while it
@@ -56,7 +56,7 @@ func _saved() -> void:
 	var xp0: float = Save.d.xp.water
 	await _cast_until(0, func(): return Run.trouble.is_empty() or Run.trouble.after >= 0, 30)
 	var st = Save.d.troubles.get("farmfire")
-	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "water balls put it out: a perfect fit")
+	t.check(st != null and st.state == "done" and st.el == "water" and st.fit == "perfect", "water orbs put it out: a perfect fit")
 	t.check(Save.d.xp.water > xp0 + 40, "water mastery rewarded (%.0f → %.0f)" % [xp0, Save.d.xp.water])
 	t.check(Save.d.notes.has("fire:water"), "the field notes learn what water does")
 	t.check(Save.d.deeds.size() == 1 and Save.d.deeds[0].outcome == "saved", "the rescue is written as a deed")
@@ -110,7 +110,7 @@ func _again() -> void:
 	t.check(Save.d.deeds.size() == 1 and not Run.card.is_empty() and Run.card.good, "the deed was already written: a card instead")
 	await t.step(80)
 	await t.shot("v054-card.png")
-	# a click on the card closes it and casts nothing (the left button is slot 1, a water ball)
+	# a click on the card closes it and casts nothing (the left button is slot 1, a water orb)
 	var card: Array = t.main.hud.btns.filter(func(b): return b[1] == "card")
 	t.check(card.size() == 1, "the card can be clicked")
 	if card.size() == 1:
@@ -166,7 +166,7 @@ func _marks() -> void:
 	await t.step(5)
 	var hits := 0
 	while Run.trouble.marks.get("plant", 0.0) < .5 and hits < 40:
-		Troubles.hit(Run.trouble.ent, 25, "plant", "ball")
+		Troubles.hit(Run.trouble.ent, 25, "plant", "orb")
 		hits += 1
 	t.check(Run.trouble.marks.get("plant", 0.0) >= .5 and Run.trouble.marks.get("plant", 0.0) <= 1, "each hit grows the element's marks (%d hits)" % hits)
 	for el in ["plant", "wind", "lightning", "steel"]:
@@ -215,7 +215,7 @@ func _cart_cast(i: int, done: Callable, secs: float) -> void:
 func _cart_hit(el: String, done: Callable, dmg := 25.0) -> void:
 	var n := 0
 	while not done.call() and n < 60:
-		Troubles.hit(Run.trouble.ent, dmg, el, "ball")
+		Troubles.hit(Run.trouble.ent, dmg, el, "orb")
 		await t.step(10)
 		n += 1
 
@@ -263,14 +263,14 @@ func _field_frost() -> void:
 	await t.step(20)
 	await t.shot("v058-field-frosted.png")
 	var v: float = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
 	t.check(Run.trouble.v < v, "fire on the frost thaws it into water: it helps (%.0f → %.0f)" % [v, Run.trouble.v])
 	await t.step(20)
 	await t.shot("v058-field-thawed.png")
 	# frost again, and fire to thaw it, until it is saved: the solving fire counts as thawing, a good fit
 	while not Run.trouble.is_empty() and Run.trouble.after < 0:
 		if Run.trouble.state == "": await _cart_hit("frost", func(): return Run.trouble.is_empty() or Run.trouble.state == "frosted" or Run.trouble.after >= 0)
-		if not Run.trouble.is_empty() and Run.trouble.after < 0: Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+		if not Run.trouble.is_empty() and Run.trouble.after < 0: Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
 		await t.step(5)
 	var st = Save.d.troubles.get("dryfield")
 	t.check(st != null and st.state == "done" and st.el == "fire" and st.fit == "good" and st.look == "frosted", "saved by thawing the frost with fire: a good fit, the thawed look")
@@ -300,11 +300,11 @@ func _well_burst() -> void:
 	await t.step(20)
 	await t.shot("v058-well-vined.png")
 	var v: float = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
 	t.check(Run.trouble.state == "" and Run.trouble.v >= v, "fire on the vines only burns them out, the ice stays")
-	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "earth", "orb")
 	t.check(not Run.trouble.is_empty(), "a normal earth hit cracks the ice")
-	Troubles.hit(Run.trouble.ent, 80, "earth", "ball")
+	Troubles.hit(Run.trouble.ent, 80, "earth", "orb")
 	var st = Save.d.troubles.get("frozenwell")
 	t.check(st != null and st.state == "lost" and st.razed and st.look == "overdone" and st.by == "earth", "one blow too strong bursts the well: razed")
 	await t.step(140)
@@ -346,7 +346,7 @@ func _cart_frozen() -> void:
 	await t.step(20)
 	await t.shot("v057-cart-frozen.png")
 	var v: float = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
 	t.check(Run.trouble.state == "" and Run.trouble.v > v, "fire on frozen mud thaws it into a worse mess (%.0f → %.0f)" % [v, Run.trouble.v])
 
 
@@ -399,12 +399,12 @@ func _rocks_bound() -> void:
 	await t.step(20)
 	await t.shot("v059-rocks-bound.png")
 	var v: float = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "earth", "orb")
 	t.check(Run.trouble.v > v, "bound rocks don't roll: earth makes it worse")
-	Troubles.hit(Run.trouble.ent, 25, "fire", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "fire", "orb")
 	t.check(Run.trouble.state == "", "fire burns the roots away")
 	v = Run.trouble.v
-	Troubles.hit(Run.trouble.ent, 25, "earth", "ball")
+	Troubles.hit(Run.trouble.ent, 25, "earth", "orb")
 	t.check(Run.trouble.v < v, "then earth rolls them again")
 	await _cart_hit("lightning", func(): return Run.trouble.is_empty() or Run.trouble.marks.get("lightning", 0.0) > .5)
 	await t.step(30)

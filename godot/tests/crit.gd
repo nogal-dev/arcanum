@@ -13,7 +13,7 @@ func run(runner) -> void:
 
 	# the form's share of the chance
 	var m := {"crit": .5}
-	t.near(Combat.crit_chance(m, "ball"), .5, .001, "a ball keeps all of 50%")
+	t.near(Combat.crit_chance(m, "orb"), .5, .001, "an orb keeps all of 50%")
 	t.near(Combat.crit_chance(m, "lance"), .4, .001, "a lance keeps 80% of it")
 	t.near(Combat.crit_chance(m, "wave"), .35, .001, "a wave keeps 70% of it")
 	t.near(Combat.crit_chance(m, "nova"), .3, .001, "a nova keeps 60% of it")
@@ -52,10 +52,10 @@ func run(runner) -> void:
 		var e: Enemy = Run.E.filter(func(x): return x.trouble == "")[0]
 		e.max = 99999.0
 		e.hp = 99999.0
-		var mods := Rules.mods_for("water", "ball")
+		var mods := Rules.mods_for("water", "orb")
 		mods.crit = 0.0
 		mods.tier = tier
-		Combat.hit_enemy(e, 20.0, "water", mods, {"form": "ball"})
+		Combat.hit_enemy(e, 20.0, "water", mods, {"form": "orb"})
 		dealt.append(99999.0 - e.hp)
 	t.check(dealt[0] > 0, "a plain hit lands: %.1f" % dealt[0])
 	for k in [1, 2, 3]:
@@ -93,11 +93,11 @@ func run(runner) -> void:
 	var P: Player = t.player()
 	for i in foes.size():
 		foes[i].position = P.position + Vector2(-240 + i * 160, 150)
-		var mm := Rules.mods_for("fire", "ball")
+		var mm := Rules.mods_for("fire", "orb")
 		mm.tier = i
 		foes[i].max = 99999.0
 		foes[i].hp = 99999.0
-		Combat.hit_enemy(foes[i], 40.0, "fire", mm, {"form": "ball"})
+		Combat.hit_enemy(foes[i], 40.0, "fire", mm, {"form": "orb"})
 	await t.step(2)
 	await t.shot("crit-numbers.png")
 	panel._clear()

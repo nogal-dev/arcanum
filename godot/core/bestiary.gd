@@ -3,7 +3,7 @@ class_name Bestiary
 ## its magic, dodging or blocking it, defeating it. Each of its attacks is read little by little; once you understand
 ## one, you see it coming (world/foretell.gd), and understanding the whole creature teaches its magic, once.
 ## Kept in Save.d.beasts by the creature's id: {at: place you met it, n: defeated, elite, lv: highest level defeated,
-## atk: {"fire:ball": points}, facts: [], lost: times it beat you, new: something unread, done: understood}.
+## atk: {"fire:orb": points}, facts: [], lost: times it beat you, new: something unread, done: understood}.
 
 enum { UNKNOWN, GLIMPSED, FACED, UNDERSTOOD }
 
@@ -230,7 +230,7 @@ static func lessons(id: String) -> Array:
 	return out
 
 
-## "fire, earth and ball"
+## "fire, earth and orb"
 static func names_of(ids: Array) -> String:
 	var ns := ids.map(func(x): return T(Magic.def(x).name).to_lower())
 	var last: String = ns.pop_back()

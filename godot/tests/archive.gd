@@ -594,9 +594,9 @@ func _mirror() -> void:
 	await t.step(290)
 	t.check(Archive.w.baths.fog > 0 and Archive.w.baths.white == 0, "steam mists it, and there they are")
 	await t.shot("v093-mirror.png")
-	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "ball"})
-	t.check(Archive.w.baths.fog == 0, "a ball of fire dries it")
-	Combat.hit_enemy(Archive.w.baths.e, 10, "steam", {}, {"form": "ball"})
+	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "orb"})
+	t.check(Archive.w.baths.fog == 0, "an orb of fire dries it")
+	Combat.hit_enemy(Archive.w.baths.e, 10, "steam", {}, {"form": "orb"})
 	t.check(Archive.w.baths.fog > 0, "and one of steam mists it too")
 
 

@@ -11,7 +11,7 @@ Reglas:
 - **Su propio elemento la aviva** (dueño, 23 de diciembre). Lo mejor es siempre pegarle con otra cosa. Es la única reacción mala, y es la misma para todas.
 - **Una reacción es algo que pasa, no más daño ni menos.** Sin porcentajes, sin inmunidades y sin curarlas. Si una casilla está vacía, tu hechizo hace lo de siempre, con su estado y sus combos.
 - **Con un solo elemento se puede ganar en cualquier sitio.** En la zona de tu elemento cuesta algo más, y lo lógico es empezar por otro camino.
-- **La provoca el golpe que deja estado**, como los combos. La salpicadura de una bola no la provoca.
+- **La provoca el golpe que deja estado**, como los combos. La salpicadura de un orbe no la provoca.
 - **Una vez cada 6 segundos** por criatura y reacción, para que nadie se quede clavado sin fin. Aviva, una vez cada 10, para que quien empieza con un solo elemento no lo pague en cada golpe.
 
 ## Las reacciones: seis buenas y una mala

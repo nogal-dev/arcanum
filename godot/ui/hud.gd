@@ -1,6 +1,6 @@
 class_name Hud
 extends Control
-## The interface over the world (hud() in render.ts): the health orb, the spell slots, the experience line,
+## The interface over the world (hud() in render.ts): the health sphere, the spell slots, the experience line,
 ## notifications, the zone banner and the fade between zones. Drawn in the browser's 600-unit-tall space; each corner
 ## group is scaled by the interface size option, as anchor() does. Hidden while the book is open (Run.quiet).
 
@@ -85,14 +85,14 @@ func _draw() -> void:
 
 	# --- bottom left: health and mana ---
 	_anchor(Vector2(0, VH))
-	var orb: bool = Save.settings.get("health", "orb") != "bars"
-	if orb: _orb(Vector2(74, -92), 58)
+	var sphere: bool = Save.settings.get("health", "sphere") != "bars"
+	if sphere: _sphere(Vector2(74, -92), 58)
 	else: _bars(Vector2(12, -84))
-	var left_edge := (170 if orb else 284) * sc
+	var left_edge := (170 if sphere else 284) * sc
 	if Save.d.rested > 0:
 		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
 		var t := tr("Rested ×2 · {time} · paused while you're safe" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
-		draw_string(Look.BODY, Vector2(12, -164 if orb else -94), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
+		draw_string(Look.BODY, Vector2(12, -164 if sphere else -94), t, HORIZONTAL_ALIGNMENT_LEFT, -1, 12, Color("#9fe6b8"))
 
 	# --- bottom right: spell slots ---
 	_anchor(Vector2(VW, VH))
@@ -656,8 +656,8 @@ func _sweep(box: Rect2, f: float) -> void:
 	draw_colored_polygon(pts, Color(0.02, 0.016, 0.047, .72))
 
 
-## Health and mana as an orb: liquid that drains with your health, mana as an arc on its right side.
-func _orb(c: Vector2, R: float) -> void:
+## Health and mana as a sphere: liquid that drains with your health, mana as an arc on its right side.
+func _sphere(c: Vector2, R: float) -> void:
 	var P := world.player
 	var f := clampf(P.hp / Rules.max_hp(), 0, 1)
 	var mf := clampf(P.mana / P.max_mana, 0, 1)

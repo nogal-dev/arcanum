@@ -168,8 +168,8 @@ func _base_at(L: int) -> bool:
 ## One-time rewards for breadth of understanding.
 var LANDMARKS := [
 	{"id": "sense", "name": "Elemental sense", "desc": "Statuses you apply last 25% longer.", "req": "All four base elements at mastery 1", "test": func(): return _base_at(1)},
-	{"id": "shape", "name": "Shapecraft", "desc": "Every spell recovers 10% faster.", "req": "Ball, nova and lance at mastery 10",
-		"test": func(): return ["ball", "nova", "lance"].all(func(f): return unlocked(f) and level_of(f) >= 10)},
+	{"id": "shape", "name": "Shapecraft", "desc": "Every spell recovers 10% faster.", "req": "Orb, nova and lance at mastery 10",
+		"test": func(): return ["orb", "nova", "lance"].all(func(f): return unlocked(f) and level_of(f) >= 10)},
 	{"id": "synth", "name": "Synthesis", "desc": "Derived elements and forms are learned 25% faster.", "req": "Open your first derived element",
 		"test": func(): return MagicData.ELS.any(func(e): return Magic.def(e).kind == "derived" and unlocked(e))},
 	{"id": "harmony", "name": "Harmony", "desc": "Combos deal 30% more damage and give back 5 mana.", "req": "All four base elements at mastery 10", "test": func(): return _base_at(10)},

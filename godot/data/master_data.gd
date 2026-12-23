@@ -11,7 +11,7 @@ const SWIMS := [15.2, 14.8, 13.6, 7.6]
 ## Out of the water. keep: how near he comes.
 const PACE := 66.0
 const KEEP := 130.0
-const ATTACKS := [{"el": "water", "form": "ball", "cd": 1.4, "range": 360, "keep": KEEP}, {"el": "water", "form": "wave", "cd": 2.8, "range": 420, "keep": KEEP},
+const ATTACKS := [{"el": "water", "form": "orb", "cd": 1.4, "range": 360, "keep": KEEP}, {"el": "water", "form": "wave", "cd": 2.8, "range": 420, "keep": KEEP},
 	{"el": "water", "form": "lance", "cd": 2.4, "range": 380, "keep": KEEP}, {"el": "water", "form": "nova", "cd": 3.0, "range": 150, "keep": KEEP}]
 
 ## Under it, no magic reaches him but lightning, at this share. dive, rise: the water over the floor that takes him in and

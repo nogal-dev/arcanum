@@ -1,7 +1,7 @@
 class_name FormGlyph
 ## A spell form as one simple shape inside a circle, in its element's colour (the owner's idea): the shape says the
 ## form, the colour the element, so a page of the grimoire (or anything small) reads at a glance.
-## ball: a fat dot · lance: a line · nova: a ring · trap: a diamond with a dot · channel: a wavy line ·
+## orb: a fat dot · lance: a line · nova: a ring · trap: a diamond with a dot · channel: a wavy line ·
 ## shield: a thick arc · chain: four dots down a lightning bolt · orbit: a dot with three circling it ·
 ## beam: two thick parallel lines · aura: a dot in a dashed ring · wave: three arcs rolling outward.
 
@@ -11,7 +11,7 @@ static func draw(ci: CanvasItem, form: String, c: Vector2, r: float, col: Color,
 	if ring: ci.draw_arc(c, r, 0, TAU, 56, col, w, true)
 	var k := r * .55
 	match form:
-		"ball":
+		"orb":
 			ci.draw_circle(c, r * .3, col, true, -1.0, true)
 		"lance":
 			var a := c + Vector2(-k, k) * .9

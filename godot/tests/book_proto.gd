@@ -6,7 +6,7 @@ extends RefCounted
 var t
 var mage: Texture2D
 const EL := ["fire", "water", "earth", "wind", "lightning", "frost", "plant", "steel", "sand", "steam"]
-const FORMS := ["ball", "lance", "nova", "channel", "shield", "chain", "orbit", "beam", "aura", "wave", "trap"]
+const FORMS := ["orb", "lance", "nova", "channel", "shield", "chain", "orbit", "beam", "aura", "wave", "trap"]
 
 
 func run(runner) -> void:
@@ -47,9 +47,9 @@ func _sheet(ci: Control) -> void:
 		for k in 4: ci.draw_circle(at, 30 - k * 4, Color(col, .04))
 		FormGlyph.draw(ci, FORMS[i], at, 22, col, 2.0)
 		_label(ci, FORMS[i], at + Vector2(0, 38))
-	# the ball and the lance in every element, small
+	# the orb and the lance in every element, small
 	for i in EL.size():
-		FormGlyph.draw(ci, "ball", Vector2(W / 2 + (i - 4.5) * 34, 118), 11, _col(EL[i]), 1.4)
+		FormGlyph.draw(ci, "orb", Vector2(W / 2 + (i - 4.5) * 34, 118), 11, _col(EL[i]), 1.4)
 	# on the page: each element as the book shows it lit (paper behind)
 	ci.draw_rect(Rect2(W / 2 - 5 * 34 - 4, 133, 10 * 34 + 8, 30), Color("#f7efd8"))
 	for i in EL.size():
@@ -58,11 +58,11 @@ func _sheet(ci: Control) -> void:
 	_label(ci, "The grimoire over the hand (large)", Vector2(W / 2, 182), 11, Color("#ffd76a"))
 	var row := [
 		["idle: written in ink", 1, 1.0, "chain", "lightning", 0.0, .6, -1.0, 0.0, false],
-		["book right · fire ball", 1, 1.0, "ball", "fire", 1.0, .6, -1.0, 0.0, true],
+		["book right · fire orb", 1, 1.0, "orb", "fire", 1.0, .6, -1.0, 0.0, true],
 		["book left · water lance", -1, 1.0, "lance", "water", 1.0, .6, -1.0, 0.0, true],
 		["held: lightning beam", 1, 1.0, "beam", "lightning", 1.0, .6, -1.0, 1.3, true],
 		["changing spell", 1, 1.0, "nova", "frost", .4, .6, .45, 0.0, false],
-		["running: closed", 1, 0.0, "ball", "fire", 0.0, .6, -1.0, 0.0, false],
+		["running: closed", 1, 0.0, "orb", "fire", 0.0, .6, -1.0, 0.0, false],
 	]
 	for i in row.size():
 		var r: Array = row[i]
@@ -76,12 +76,12 @@ func _sheet(ci: Control) -> void:
 	for i in 3:
 		var g := i / 2.0
 		var at := Vector2(110 + i * 120, 520)
-		_mage(ci, at, 1.0, 1, 1.0, "ball", _col("earth"), .6, g, -1.0, 0.0, false, all.slice(0, i * 3))
+		_mage(ci, at, 1.0, 1, 1.0, "orb", _col("earth"), .6, g, -1.0, 0.0, false, all.slice(0, i * 3))
 		_label(ci, ["notebook", "halfway", "tome"][i], at + Vector2(0, 62), 10)
 	for i in 4:
 		var at := Vector2(560 + i * 90, 515)
 		var e: String = ["fire", "water", "lightning", "sand"][i]
-		_mage(ci, at, .57, 1 if i % 2 == 0 else -1, 1.0, ["ball", "lance", "chain", "trap"][i], _col(e), [1.0, 0.0, 1.0, 0.0][i], i / 3.0, -1.0, 0.0, true, all.slice(0, i * 2))
+		_mage(ci, at, .57, 1 if i % 2 == 0 else -1, 1.0, ["orb", "lance", "chain", "trap"][i], _col(e), [1.0, 0.0, 1.0, 0.0][i], i / 3.0, -1.0, 0.0, true, all.slice(0, i * 2))
 	_label(ci, "(in game: the mage is about 80 px tall)", Vector2(695, 580), 9)
 
 

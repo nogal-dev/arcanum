@@ -315,6 +315,6 @@ func _draw_book() -> void:
 				break
 	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
 	HeldBook.on_hands(_book, palm(race, key, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, 0.0 if running else 1.0,
-			str(form if form != null else "ball"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
+			str(form if form != null else "orb"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
 			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
 			Run.book_lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)

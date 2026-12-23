@@ -32,7 +32,7 @@ Exported to `docs/design.md`. From now on that file is the one to keep current: 
 - **The rework itself is the owner's decision** (told to the Claude Code session): the numbers come from when Arcanum was an incremental game, and it should become longer, with a weak mage at the start.
 - **Targets:** none were ever set. "Long but not 200 hours" is the only number. The doc leaves total length open until the element and form list settles.
 - **The weak start**, by version (all in `docs/design.md`'s versions table and the README):
-  - v0.24: slower ball, about 1.25 casts a second, and real mana pressure: firing nonstop empties your mana in about 10 seconds. Running with Shift. The Long stride node.
+  - v0.24: slower orb, about 1.25 casts a second, and real mana pressure: firing nonstop empties your mana in about 10 seconds. Running with Shift. The Long stride node.
   - v0.25: dash from the start. v0.26: perfect dodges.
   - v0.27: slower early mastery (every level costs at least 60), and the shield.
 
@@ -53,7 +53,7 @@ Exported to `docs/design.md`. From now on that file is the one to keep current: 
 
 ## 4. Element signatures and forms
 
-**Ball, what was rejected and why.** My first ball set (v0.46) put the big effects on the ball:
+**Orb, what was rejected and why.** My first orb set (v0.46) put the big effects on the orb:
 
 - water left a whirlpool;
 - sand left a cloud that held enemies;
@@ -61,19 +61,19 @@ Exported to `docs/design.md`. From now on that file is the one to keep current: 
 - plant planted a seed that burst into roots;
 - steam left a lingering cloud.
 
-The owner rejected that. The ball is the most basic form, so it should do basic things. Putting the interesting effects on it limits every later form, which then has to top it. Their combo (water groups them, sand holds them, fire finishes) should need several forms, not just balls.
+The owner rejected that. The orb is the most basic form, so it should do basic things. Putting the interesting effects on it limits every later form, which then has to top it. Their combo (water groups them, sand holds them, fire finishes) should need several forms, not just orbs.
 
 They moved:
 - the whirlpool to the water nova;
-- the sand prison off the ball, to the nova;
-- water's ball to a cone splash behind the target, their idea;
+- the sand prison off the orb, to the nova;
+- water's orb to a cone splash behind the target, their idea;
 - sand to a light puff that slows a little.
 
-Don't propose big zone effects for the ball again.
+Don't propose big zone effects for the orb again.
 
 **Fire's burn on the splash:** the owner said only the main target should burn. Spreading the burn to the splash is a mastery amplifier for later (their example).
 
-**Never copy one effect onto every form.** The owner was explicit: fire must not "explode on impact" as ball, lance and channel alike. Each element and form pair is designed by hand around the element's theme. They know it's more work and want it anyway.
+**Never copy one effect onto every form.** The owner was explicit: fire must not "explode on impact" as orb, lance and channel alike. Each element and form pair is designed by hand around the element's theme. They know it's more work and want it anyway.
 
 **Lance:**
 - The owner approved the table as proposed (my favourites were water's jet, wind's pull and frost's pin).
@@ -88,7 +88,7 @@ Don't propose big zone effects for the ball again.
 **Nova:** no draft exists. The owner's wishes so far:
 - the water nova as the whirlpool that drags enemies together;
 - the sand nova as a sand prison;
-- the meteor combo (group, hold, then a fire ball or meteor in the middle).
+- the meteor combo (group, hold, then a fire orb or meteor in the middle).
 
 The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed`, `steam`). Propose all ten as a table first, as with the lance.
 
@@ -116,7 +116,7 @@ The zones for these already exist in `spells.ts` (`whirl`, `cloud`, `ice`, `seed
   - Zones list their packs, and `populate` spawns them. One in three of each pack's leaders is an elite (×3 health, ×1.4 damage, bigger, "(elite)" in its name).
   - Outdoor roads get harder further from the village.
 - **Dungeons:**
-  - Floor 1 creatures only throw balls; floors 2 and 3 add the lance and the nova, in a different order per dungeon.
+  - Floor 1 creatures only throw orbs; floors 2 and 3 add the lance and the nova, in a different order per dungeon.
   - The boss combines the forms, uses one form you have probably not learned yet (so facing it teaches you), and has a lot of health (bosses on a par: witch 560, tempest 600, archivist and sovereign 1500).
 - **"Strong enemies teach more":**
   - This happens through facing magic, not through bonus numbers. Being hit by an element or form teaches it (`learnByFacing`, 1.5 per hit, more for orcs).
@@ -304,7 +304,7 @@ Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart
 - **The Sky Spire first** (agreed): a round tower open to the sky, narrowing as it rises, with a central shaft; four floors and the open summit (the hall, the gallery, the bridge, the belfry, then the Sovereign). Falling off an edge or down the shaft drops you to the floor below, where you fell, with fall damage (from floor 1, out onto Stormcrag); pushed creatures fall too. Gusts come in through the open arches as the wind turns around the tower; pillars give shelter. Updraft grilles lift you to the landing above. Flying creatures cross gaps. Not dark: the dungeon of light and sky.
   - **Size and shape (owner, 21 December):** not one cylinder repeated. A main tower narrowing as it rises, with turrets beside it joined by bridges in the open air: floor 1 the hall (64x64 squares: a courtyard at the foot, the big ring, two low turrets), floor 2 the gallery (60x56, a turret out on a skybridge), floor 3 the bridge (72x48, across the open air to a twin tower, the lightning rod's hidden room there), floor 4 the belfry (50x50, bells on balconies), the summit (40x40, open ruins, the Sovereign). About 15,000 squares, eight times the old Spire; 6 to 10 minutes a floor.
   - **The central updraft (owner, 21 December):** the shaft is a rising current, the tower's spine. Each floor's puzzle opens the round grille over its shaft and the current climbs one floor higher; the belfry's opens the last and the current reaches the summit, the way to the boss. No stairs between floors. Riding it from the courtyard lifts you through every floor you have opened, pausing at each landing; move to step off. Falls happen off outer edges and bridges: to the floor below where there is floor under you, else down to the courtyard, with more damage.
-  - **Mechanisms have weight (owner, 21 December; the rule for every dungeon):** every puzzle can be solved with the dungeon's own mechanics alone (here the gusts and vanes); magic of the dungeon's element is another way, never the only one, for whoever has it and wants to go faster. It must be clever, not a key: a mechanism has a weight and magic gives it momentum, which runs down. Light ones (the first floor, to teach the idea) open to one ball. A heavy one turns once to a ball and falls shut (you see the grille lift and drop): it wants a held form for a few seconds (channel, beam, aura, orbit), blows in quick succession, or the puzzle for one part and magic for the other. Great ones want the puzzle and magic together. Holding a form costs mana and leaves you standing in a fight, which is the price.
+  - **Mechanisms have weight (owner, 21 December; the rule for every dungeon):** every puzzle can be solved with the dungeon's own mechanics alone (here the gusts and vanes); magic of the dungeon's element is another way, never the only one, for whoever has it and wants to go faster. It must be clever, not a key: a mechanism has a weight and magic gives it momentum, which runs down. Light ones (the first floor, to teach the idea) open to one orb. A heavy one turns once to an orb and falls shut (you see the grille lift and drop): it wants a held form for a few seconds (channel, beam, aura, orbit), blows in quick succession, or the puzzle for one part and magic for the other. Great ones want the puzzle and magic together. Holding a form costs mana and leaves you standing in a fight, which is the price.
   - **A secret chamber in every dungeon (owner, 21 December; for later):** opened only once the boss is beaten (a key it leaves, a mechanism that wakes). A harder puzzle on the dungeon's theme that asks for both its mechanics and advanced magic: held forms kept up long enough that early mana won't last. A strong reward. Optional and after the boss, so it never blocks anyone; you come back when your forms are ready. In the Sky Spire, a tower you can't reach until the Sovereign falls.
   - **Bridges (owner, 21 December):** they leave a tower radially, along the line through both centres, at 0°, 45° or 90°; never off to one side of a ring. They are wide enough (4 squares) that a stray dash doesn't throw you off, so falling comes from pushes and gusts, and long enough (about 11 squares) that the towers stand well apart.
   - **Built in v0.72:** the bridge (a drawbridge a heavy mill lowers, a twin tower whose mill opens the grille, the lightning rod and its hidden room with the Step rune), the belfry (the tower plays its tune, three of four bells; ring it with wind on the bells, or let the gusts ring it by turning the three right vanes inward and the fourth away, since the wind goes round the balconies in turn), the summit (the Cartographer's ruined top; the current takes you back down afterwards).
@@ -314,7 +314,7 @@ Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart
     - **One big floor with a heart:** all on one level, its puzzles in zones. A central puzzle needs the zones around it (four, say), each with its own puzzle on the dungeon's mechanic, done in any order; their solutions run to the centre and open the way on.
     - Proposed: the one big floor for the Stoneheart Deep (a mine with galleries round its heart; whole design in `docs/stoneheart-deep.md`, 22 December, liked by the owner), the split floor for the Drowned Archive (halves joined through a flooded level). Its whole design is in `docs/drowned-archive.md` (22 December, approved by the owner).
   - **The Ember Forge (proposed and accepted, 22 December; floors 1 and 2 first, with stand-in art):** you go down inside the volcano, in the dark; the molten metal is the light. A furnace beats and sends a pour along channels in the floor; you turn sluices to choose its way. Where it ends is a mould with cold metal in it, and **what counts is heat**: a pour brings it, and so does your fire, straight onto the mould (the owner's correction: with fire you must be able to work the mechanism itself, as wind turns a mill). Heat runs down like a mill's momentum. A lever at the furnace brings the next pour early. Slag plugs only shut shortcuts.
-    - Floor 1, the slag yard: a light mould (one ball, or one sluice) casts the counterweight that lowers the lift. Floor 2, the foundry: a heavy mould casts your bridge over a river of lava; trip hammers beyond it crush anyone. Floor 3, the bellows: three furnaces alight at once (the weakest idea so far, too like the Spire's mills), a secret room behind a lava tube that water or frost puts out. Floor 4, the moulds: a door with three shaped recesses, five moulds, a pour that fills three; in the dark you see a mould's shape only when it is lit. Floor 5, the Forgemother: cold she is armoured, red hot softer but furious, quenched while hot (water, frost, or the quenching trough) her armour cracks and she is stunned.
+    - Floor 1, the slag yard: a light mould (one orb, or one sluice) casts the counterweight that lowers the lift. Floor 2, the foundry: a heavy mould casts your bridge over a river of lava; trip hammers beyond it crush anyone. Floor 3, the bellows: three furnaces alight at once (the weakest idea so far, too like the Spire's mills), a secret room behind a lava tube that water or frost puts out. Floor 4, the moulds: a door with three shaped recesses, five moulds, a pour that fills three; in the dark you see a mould's shape only when it is lit. Floor 5, the Forgemother: cold she is armoured, red hot softer but furious, quenched while hot (water, frost, or the quenching trough) her armour cracks and she is stunned.
     - Built in v0.78: floor 3 became a race instead of three furnaces alight (that was too like the Spire's mills). The metal goes cold along a winding channel unless each bellows is blowing as it goes by; two trip hammers stand in the way you run. Floor 4: each mould is filled one at a time through two sluices, and three wrong pieces drop back.
     - Built in v0.79: the Forgemother as designed, with two quenching pools you both can walk through: she follows you, so you lead her along the running metal and then through a pool. Neither fire nor water is needed. Still to come: the Cartographer's pieces for the whole Forge, and the chamber after the boss.
     - **The Forge's secret room (owner, 22 December):** a sluice can send the pour down a channel that is broken: the metal spills out over the floor at the gap and stops, and a little further on you can see the channel start again. At first it just looks ruined. Come back with steel, conjure it at the gap, and the channel is whole: the pour reaches a second furnace at its end, which seemed to do nothing, and feeding it opens a secret door to a room with a chest. (It replaces the lava tube of floor 3.)
@@ -396,7 +396,7 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
   - For the zones' next render from the Cartographer: the long shadows (v970) go in. The owner leans to the new trees (v971) over the classic ones, but asked for my comparison first.
   - Front views of the mage sprites, one race and one robe colour, are to be checked for designs that make no sense.
   - Critical chance past 100% (owner, 21 December): not capped and not turned into crit damage, but **overcrits**: past 100% the excess is the chance of an overcrit, past 200% of a double overcrit. The tiers multiply (×1.5 each: 1.5, 2.25, 3.4), not add +0.5: an overcrit at 103% must feel like a real jump, and it is meant for the late game of a big game, perhaps 30 hours into a crit build. What must stay hard is reaching the chance, not the multiplier, so the crit choices' placement goes with the difficulty pass.
-  - Forms that strike many keep less of the chance (owner's coefficient): ball 1, lance, chain and trap .8, wave .7, nova .6, held forms 1 (they roll every pulse). Rejected: two separate rolls (critical cast plus critical hit), hard to read and swingier.
+  - Forms that strike many keep less of the chance (owner's coefficient): orb 1, lance, chain and trap .8, wave .7, nova .6, held forms 1 (they roll every pulse). Rejected: two separate rolls (critical cast plus critical hit), hard to read and swingier.
   - Critical looks are design 0.1 (owner, 22 December): the rims, halos and element-shaped sparks are good enough to ship as a way of doing it; some effects may be a little big, and a colour or a shape may change. Give them another layer of care later, when several designs are reviewed together.
   - Order of the next work (owner, 22 December): the three dungeons still as the browser left them (Ember Forge, Drowned Archive, Stoneheart Deep) remade like the Sky Spire, then the second ring of zones, then their dungeons. Houses from the Cartographer come furnished (v0.76): the roof goes while you are inside. Since v0.76.1 their doors open and close with the interact button and their furniture is solid: what you can't cross walking from the floor is solid (a bed, a table), a rug isn't. Later: doors that are locked and that you may have to break down to get in. The Cartographer's pending pieces are finished before the dungeons start.
   - Where a trouble goes (owner, 21 December): a trouble must make sense where it stands. Three rules: the obstacle has a visible cause (a rockslide falls from a slope or a quarry wall, never onto an open plain); the person has a reason not to go around it (a cart or a caravan that cannot leave the road, or the trouble is their own home, field or well); what belongs to someone stands by whoever uses it (a field or a well beside a house or a hamlet). Today the rockslide (open plain, Dunstan on foot), the dry field (alone on grey rock) and the frozen well (alone on a plain) break them; the cart, the fog and Pell's farmhouse keep them. Placed again in v0.75: the rockslide in a quarry cutting with Dunstan's loaded cart, the field beside Wenna's farm, the well in a hamlet. Art from the Cartographer is built from what the app already has; when asking for it, say what each piece must look like for its place (a farmhouse in open country wants a rustic roof, not the town's tiles), so it can tell what is reused, recycled or new before making anything.
@@ -412,10 +412,10 @@ Decided by the owner (told to the Claude Code session): the game will have Engli
   - The four outer zones' branch starts weren't checked for the Hollowmere-style notch.
 - **Tried and reverted:**
   - Casting blocked in the village. Now allowed, but it teaches nothing there; the owner agreed.
-  - Big effects on the ball (see 4).
+  - Big effects on the orb (see 4).
   - Frames for mastery, replaced by orbits.
   - Several cover layouts (see 7).
-  - The ball whirlpool's strength was never tuned before it moved.
+  - The orb whirlpool's strength was never tuned before it moved.
 - **How the owner works, beyond `CLAUDE.md`:**
   - They think out loud and add ideas mid-task. Fold them in, and say how.
   - They answer "yes" or "go for it" to a plan and expect you to carry it through: build, test with screenshots, publish, commit, update the docs.

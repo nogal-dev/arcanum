@@ -96,7 +96,7 @@ const LINES := {
 	"healer": "Sit a moment if you are hurt. Light mends what it touches.",
 	"archivist": "Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.",
 	"master": "Magic is learned by using it. I only show you where to point it.",
-	"apprentice": "Are you new too? The Master makes us practise the ball until our hands shake.",
+	"apprentice": "Are you new too? The Master makes us practise the orb until our hands shake.",
 	"apprentice2": "Don't touch the targets. Pim set one on fire last week.",
 	"artificer": "Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.",
 	"grandmaster": "From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.",

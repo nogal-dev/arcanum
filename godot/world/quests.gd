@@ -159,7 +159,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	# Old Maren teaches forms and, after any road guardian falls (quest 2), a second element.
 	var opts := []
 	for id in ["nova", "lance", "shield"]:
-		if Rules.unlocked(id) or d.lessons.has(id) or Rules.level_of("ball") < 5: continue
+		if Rules.unlocked(id) or d.lessons.has(id) or Rules.level_of("orb") < 5: continue
 		var fname: String = MagicData.FORMS[id].name
 		opts.append({"label": T("Learn the {form} form").format({"form": T(fname).to_lower()}), "fn": func():
 			_set_level(id, 3)
@@ -189,7 +189,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	var text: String
 	if not opts.is_empty() and Karma.wary(d.zone): text = T(KarmaData.MAREN_WARY) + " " + T("What would you learn?")
 	elif not opts.is_empty(): text = T("Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?")
-	elif Rules.level_of("ball") < 5 and d.lessons.is_empty(): text = T("Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.")
+	elif Rules.level_of("orb") < 5 and d.lessons.is_empty(): text = T("Come back when your orb reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.")
 	else: text = T("Go and use what you know. Enemies who use other magic will teach you more than I can.")
 	# her own first lesson, if you ask: what your element does to a creature made of it (docs/naturalezas.md)
 	if NatureData.TALES.has(d.get("first", "")): opts.append({"label": T(NatureData.ASK_MAREN), "fn": func():

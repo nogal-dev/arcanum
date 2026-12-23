@@ -19,7 +19,7 @@ const KINDS := {
 	"chief": {"id": "chief", "name": "Bandit chief", "c": "#7a3a2a", "r": 16, "sp": 82, "hp": 80, "dmg": 12, "xp": 16, "person": "chief", "faction": FACTION,
 		"attacks": [{"el": "", "form": "strike", "cd": 1.4, "range": 66}, {"el": "", "form": "shot", "cd": 1.8, "range": 360}]},
 	"cultist": {"id": "cultist", "name": "Cultist", "c": "#7a2a3a", "r": 12, "sp": 70, "hp": 34, "dmg": 10, "xp": 8, "person": "cultist", "faction": FACTION,
-		"attacks": [{"el": "water", "form": "ball", "cd": 2.0, "range": 330}, {"el": "water", "form": "lance", "cd": 2.6, "range": 300}]},
+		"attacks": [{"el": "water", "form": "orb", "cd": 2.0, "range": 330}, {"el": "water", "form": "lance", "cd": 2.6, "range": 300}]},
 }
 
 ## Camps: in a zone, one of its packs (by index) becomes a camp of people; the chief is its elite. A camp you break

@@ -132,7 +132,7 @@ func _high() -> void:
 
 
 func _mods() -> Dictionary:
-	var m := Rules.mods_for("fire", "ball")
+	var m := Rules.mods_for("fire", "orb")
 	m.crit = -10.0
 	return m
 

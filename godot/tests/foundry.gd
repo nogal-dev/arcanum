@@ -1,5 +1,5 @@
 extends RefCounted
-## Ottar's foundry (v0.100, docs/capital-edificios.md): its gate and how fast it opens, and the commission of the bell, played with real balls.
+## Ottar's foundry (v0.100, docs/capital-edificios.md): its gate and how fast it opens, and the commission of the bell, played with real orbs.
 
 var t
 const T := 48.0
@@ -21,7 +21,7 @@ func _in(bell := {}, at := Vector2(13.5, 19)) -> void:
 	await t.step(6)
 	Run.banner.t = 0.0
 	Run.fade = 0.0
-	for i in 4: Save.d.slots[i] = {"el": ["fire", "water", "frost", "earth"][i], "form": "ball" if i < 3 else "lance"}
+	for i in 4: Save.d.slots[i] = {"el": ["fire", "water", "frost", "earth"][i], "form": "orb" if i < 3 else "lance"}
 
 
 func _choose(k: int) -> void:
@@ -122,13 +122,13 @@ func _play() -> void:
 	t.check(Foundry.state() == "ready" and Save.d.bell.el == "frost", "the bell sings with what strikes it")
 	await t.shot("foundry-sings.png")
 	await t.step(260)
-	var xp: float = Save.d.xp.ball
-	var lv: int = Rules.level_of("ball")
+	var xp: float = Save.d.xp.orb
+	var lv: int = Rules.level_of("orb")
 	t.main.dialog.open("founder")
 	await t.step(5)
 	await t.shot("foundry-thanks.png")
 	await _choose(0)
-	t.check(Save.d.quests.bell.state == "done" and Rules.level_of("ball") == lv + 1 and Save.d.xp.ball > xp, "and Ottar teaches you a level of the ball (%d to %d)" % [lv, Rules.level_of("ball")])
+	t.check(Save.d.quests.bell.state == "done" and Rules.level_of("orb") == lv + 1 and Save.d.xp.orb > xp, "and Ottar teaches you a level of the orb (%d to %d)" % [lv, Rules.level_of("orb")])
 	t.main.world.enter_zone("foundry", Vector2(13.5, 19) * T)
 	await t.step(20)
 	t.check(not Foundry.w.has("aim"), "the pit is empty when you come back")

@@ -1,6 +1,6 @@
 class_name RuneData
 ## Spell runes (v0.69), decided with the owner on 20 December. A rune is inscribed on one spell (an element and a form,
-## fire ball), on that spell's page in the grimoire, and goes with it to any slot. Each rune is found once and sits on
+## fire orb), on that spell's page in the grimoire, and goes with it to any slot. Each rune is found once and sits on
 ## one spell at a time; moving it is free. It changes how a spell behaves in a way no mastery could, on any spell whose
 ## form it fits. Learned from the guilds' scholars: Artificer Brannoc of the Order teaches anyone not dark, Sorceress
 ## Ilsabet the Circle's members. Numbers and texts all here.
@@ -10,19 +10,19 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
 	"inversion": {"name": "Inversion", "desc": "Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.",
-		"forms": ["ball", "lance", "chain", "wave", "trap", "channel", "beam"]},
+		"forms": ["orb", "lance", "chain", "wave", "trap", "channel", "beam"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
-		"forms": ["ball", "chain", "trap", "orbit", "lance", "beam"]},
+		"forms": ["orb", "chain", "trap", "orbit", "lance", "beam"]},
 	"distance": {"name": "Distance", "desc": "Forms that start at you start where you aim instead.",
 		"forms": ["nova", "aura", "wave", "orbit"]},
 	"resonance": {"name": "Resonance", "desc": "The spell sounds again a second later, where you aimed, at half strength. Its cooldown is 50% longer.",
-		"forms": ["ball", "lance", "nova", "chain", "trap", "wave"]},
+		"forms": ["orb", "lance", "nova", "chain", "trap", "wave"]},
 	"trail": {"name": "Trail", "desc": "Where the spell ends, it leaves its element on the ground for a while.",
-		"forms": ["ball", "lance", "chain", "nova", "wave", "trap"]},
+		"forms": ["orb", "lance", "chain", "nova", "wave", "trap"]},
 	"step": {"name": "Step", "desc": "Takes you to where the spell lands, if you can stand there. Once every 3 seconds.",
-		"forms": ["ball", "lance", "chain", "trap"]},
+		"forms": ["orb", "lance", "chain", "trap"]},
 	"gemini": {"name": "Gemini", "desc": "Casts two at once, each at 60%.",
-		"forms": ["ball", "lance", "wave", "chain", "trap", "orbit", "beam", "channel"]},
+		"forms": ["orb", "lance", "wave", "chain", "trap", "orbit", "beam", "channel"]},
 }
 
 ## Rune slots on a spell by its form's mastery: one once you can inscribe, then more. Provisional (owner, 20 December):

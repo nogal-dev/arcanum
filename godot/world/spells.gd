@@ -16,7 +16,7 @@ const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed"
 	# left by the Trail rune (v0.69)
 	"embers": [70, 3], "mud": [80, 3.5], "static": [75, 3], "blades": [65, 3]}
 
-static var ball_count := 0
+static var orb_count := 0
 ## The Step rune's own cooldown (v0.69).
 static var step_cd := 0.0
 static var web_id := 1
@@ -46,7 +46,7 @@ static func ctx_of(o: Dictionary) -> Dictionary:
 
 
 static func proj(o: Dictionary) -> Dictionary:
-	var p := {"team": "player", "x": 0.0, "y": 0.0, "vx": 0.0, "vy": 0.0, "life": 1.0, "el": "fire", "form": "ball", "dmg": 0.0, "r": 6.0,
+	var p := {"team": "player", "x": 0.0, "y": 0.0, "vx": 0.0, "vy": 0.0, "life": 1.0, "el": "fire", "form": "orb", "dmg": 0.0, "r": 6.0,
 		"pierce": 0, "hit": [], "child": false, "bounce": 0, "homing": false, "mods": null, "near": 9e9, "fall": 1.0, "scatter": -1.0,
 		"splitImpact": false, "sr": 0.0, "wall": 0, "spct": null, "knock": 0.0, "stun": 0.0, "chain": 0.0, "zone": null, "zoned": false,
 		"big": false, "cone": 0.0, "chill": 0.0}
@@ -58,7 +58,7 @@ static func proj(o: Dictionary) -> Dictionary:
 static func cooldown_of(el: String, form: String) -> float:
 	var m := Rules.mods_for(el, form)
 	var cd: float = MagicData.FORM_BASE[form].cd / (1 + m.cdr) * (RuneData.ECHO_CD if Runes.has(el, form, "resonance") else 1.0)
-	if form == "ball" and M("ball", "Rapid"): cd *= .75
+	if form == "orb" and M("orb", "Rapid"): cd *= .75
 	if form == "shield" and M("shield", "Quick"): cd *= .7
 	return cd
 
@@ -161,7 +161,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 static func _form(form: String, el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
 	match form:
 		"shield": _shield(el, base, mods, tx, ty)
-		"ball": _ball(el, base, mods, tx, ty)
+		"orb": _orb(el, base, mods, tx, ty)
 		"lance": _lance(el, base, mods, tx, ty)
 		"nova": _nova_cast(el, base, mods)
 		"chain": _chain(el, base, mods, tx, ty)
@@ -215,7 +215,7 @@ static func far_point(aim: Vector2, mods: Dictionary) -> Vector2:
 static func trail(el: String, mods, x: float, y: float) -> void:
 	if mods == null or not mods.get("runes", []).has("trail"): return
 	var kind: String = RuneData.TRAIL.get(el, "puff")
-	var dmg: float = MagicData.FORM_BASE.ball.dmg * (1 + mods.get("dmg", 0.0))
+	var dmg: float = MagicData.FORM_BASE.orb.dmg * (1 + mods.get("dmg", 0.0))
 	if kind == "gust":
 		Run.SU.append({"kind": "tornado", "x": x, "y": y, "t": 2.5, "el": el, "dmg": dmg * .25, "cd": 0.0})
 		return
@@ -234,7 +234,7 @@ static func step_to(mods, at: Vector2) -> void:
 	if mods == null or not mods.get("runes", []).has("step") or step_cd > 0: return
 	var P := Run.P
 	var z := Run.zone
-	# where it landed, or the nearest free ground back toward you (a ball stopped by a rock leaves you beside it)
+	# where it landed, or the nearest free ground back toward you (an orb stopped by a rock leaves you beside it)
 	var back := (P.position - at).normalized() * 8
 	var ok := false
 	for i in 12:
@@ -361,33 +361,33 @@ static func _shield(el: String, base: float, mods: Dictionary, tx: float, ty: fl
 	for j in 4: release(j)
 
 
-static func _ball(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
+static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
 	var P := Run.P
 	var a0 := atan2(ty - P.y, tx - P.x)
-	var sig: Dictionary = MagicData.BALL_SIG[el]
-	var speed: float = 430 * sig.speed * (1 + mods.speed) * (1.3 if M("ball", "Swift") else 1.0)
+	var sig: Dictionary = MagicData.ORB_SIG[el]
+	var speed: float = 430 * sig.speed * (1 + mods.speed) * (1.3 if M("orb", "Swift") else 1.0)
 	var n := 1
 	var each := 1.0
-	if Rules.merged("ball", 21): n = 6
-	elif M("ball", "Barrage"):
+	if Rules.merged("orb", 21): n = 6
+	elif M("orb", "Barrage"):
 		n = 5
 		each = .8
-	elif M("ball", "Volley"): n = 3
-	var bounce := (3 if M("ball", "Bounce") else 1) if M("ball", "Bounce") or M("ball", "Ricochet") else 0
-	var fall := .75 if M("ball", "Bounce") and not Rules.merged("ball", 14) else 1.0
-	ball_count += 1
-	var meteor_every := 4 if Rules.merged("ball", 30) else 6
-	var meteor: bool = M("ball", "Meteor") and ball_count % meteor_every == 0
+	elif M("orb", "Volley"): n = 3
+	var bounce := (3 if M("orb", "Bounce") else 1) if M("orb", "Bounce") or M("orb", "Ricochet") else 0
+	var fall := .75 if M("orb", "Bounce") and not Rules.merged("orb", 14) else 1.0
+	orb_count += 1
+	var meteor_every := 4 if Rules.merged("orb", 30) else 6
+	var meteor: bool = M("orb", "Meteor") and orb_count % meteor_every == 0
 	for k in n:
 		var a := a0 + (k - (n - 1) / 2.0) * .14
 		Run.PR.append(proj({
 			"x": P.x, "y": P.y, "vx": cos(a) * speed, "vy": sin(a) * speed, "life": 520 * (1 + mods.range) / speed,
-			"el": el, "form": "ball", "dmg": base * sig.dmg * each * (3 if meteor else 1), "r": (2 if meteor else 1) * sig.r * (1 + mods.area), "mods": mods,
-			"pierce": int(sig.get("pierce", 0)) + (1 if M("ball", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
+			"el": el, "form": "orb", "dmg": base * sig.dmg * each * (3 if meteor else 1), "r": (2 if meteor else 1) * sig.r * (1 + mods.area), "mods": mods,
+			"pierce": int(sig.get("pierce", 0)) + (1 if M("orb", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
 			"spct": sig.splashPct, "knock": sig.get("knock", 0.0), "stun": sig.get("stun", 0.0), "chain": sig.get("chain", 0.0), "zone": sig.get("zone"), "big": meteor,
 			"cone": sig.get("cone", 0.0), "chill": sig.get("chill", 0.0),
 			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic") or mods.get("runes", []).has("seeking"),
-			"scatter": .22 if M("ball", "Scatter") else -1.0, "splitImpact": M("ball", "Split"), "sr": (2 if meteor else 1) * sig.splash * (1 + mods.area),
+			"scatter": .22 if M("orb", "Scatter") else -1.0, "splitImpact": M("orb", "Split"), "sr": (2 if meteor else 1) * sig.splash * (1 + mods.area),
 		}))
 
 
@@ -860,7 +860,7 @@ static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 		if M("aura", "Sanctum"): P.hp = minf(P.max, P.hp + P.max * .01)
 
 
-## Letting go of a held spell. Orbit with Fling hurls its balls outward.
+## Letting go of a held spell. Orbit with Fling hurls its orbs outward.
 static func release(i: int) -> void:
 	var ch: Dictionary = Run.chan[i]
 	var slot: Dictionary = Save.d.slots[i]
@@ -999,7 +999,7 @@ static func update_spells(dt: float) -> void:
 				var sp := Vector2(p.vx, p.vy).length()
 				for da in [-.3, 0.0, .3]:
 					var q: Dictionary = p.duplicate()
-					q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .8, "dmg": p.dmg * .5, "scatter": -1.0, "child": not Rules.merged("ball", 8), "hit": p.hit.duplicate()}, true)
+					q.merge({"vx": cos(a + da) * sp, "vy": sin(a + da) * sp, "life": .8, "dmg": p.dmg * .5, "scatter": -1.0, "child": not Rules.merged("orb", 8), "hit": p.hit.duplicate()}, true)
 					spawned.append(q)
 				continue
 		if p.team == "enemy":
@@ -1035,7 +1035,7 @@ static func update_spells(dt: float) -> void:
 					Combat.hit_player(p.dmg, p.el, p.form, p)
 					Run.ring(p.x, p.y, 24, C(p.el), .2)
 			continue
-		# every creature the ball touches: a ball made bigger by area can strike two close together, each with its own burst
+		# every creature the orb touches: an orb made bigger by area can strike two close together, each with its own burst
 		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Vector2(e.x - p.x, e.y - p.y).length() < e.r + p.r)
 		if ts.is_empty(): continue
 		for t in ts:
@@ -1046,14 +1046,14 @@ static func update_spells(dt: float) -> void:
 			# the splash hurts, but only the main target gets the element's status
 			if p.sr > 0 and spct > 0:
 				for o in Run.enemies_near(t.x, t.y, p.sr):
-					if not ts.has(o): Combat.hit_enemy(o, p.dmg * spct, p.el, mods, {"no_proc": true, "no_status": p.form == "ball" and p.spct != null and p.spct != 0})
+					if not ts.has(o): Combat.hit_enemy(o, p.dmg * spct, p.el, mods, {"no_proc": true, "no_status": p.form == "orb" and p.spct != null and p.spct != 0})
 			# the element's signature on a direct hit: a shove, a stun, a jump to another creature, something left on the ground
 			if p.knock and t.trouble == "":
 				var a := atan2(p.vy, p.vx)
 				Combat.shove(t, cos(a) * p.knock, sin(a) * p.knock)
 			if p.stun and t.trouble == "": Combat.stun_e(t, p.stun)
 			if p.cone:
-				# a splash that carries on behind the target, in a cone along the ball's path
+				# a splash that carries on behind the target, in a cone along the orb's path
 				var a := atan2(p.vy, p.vx)
 				var L: float = p.cone * (1 + mods.area) * (1.6 if p.big else 1.0)
 				for da in [-.45, 0.0, .45]: Run.line(t.x, t.y, t.x + cos(a + da) * L, t.y + sin(a + da) * L, C(p.el), 3, .2)
@@ -1096,10 +1096,10 @@ static func update_spells(dt: float) -> void:
 				continue
 		p.life = 0.0
 	Run.fx_ctx = {}
-	# A ball that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).
+	# An orb that ends its flight without hitting anything still leaves its zone where it stopped (so you can place them).
 	for p in Run.PR:
-		# the Trail and Step runes act where a ball ends (v0.69)
-		if p.team == "player" and p.life <= 0 and p.form == "ball" and not p.child and not p.get("ended", false):
+		# the Trail and Step runes act where an orb ends (v0.69)
+		if p.team == "player" and p.life <= 0 and p.form == "orb" and not p.child and not p.get("ended", false):
 			p.ended = true
 			trail(p.el, p.mods, p.x, p.y)
 		if p.team == "player" and p.life <= 0 and p.zone and not p.zoned and not p.child:

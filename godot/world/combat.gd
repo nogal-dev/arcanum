@@ -417,7 +417,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	# what it is made of (a hit that leaves no status only finds the cracks of another)
 	Natures.found_crack(e)
 	if not no_status: Natures.react(e, el, done, mods)
-	# Combo: two base elements' statuses meeting on one enemy. A hit that leaves no status (a ball's splash, a cone)
+	# Combo: two base elements' statuses meeting on one enemy. A hit that leaves no status (an orb's splash, a cone)
 	# sets none off.
 	var reacted := false
 	if MagicData.BASE_ELS.has(el) and not no_status:
@@ -687,7 +687,7 @@ static func enemy_died(e: Enemy) -> void:
 	if e.st.steel > 0 and M("steel", "Bladestorm"):
 		for i in 4:
 			var a := i * PI / 2 + PI / 4
-			Run.PR.append(Spells.proj({"x": e.x, "y": e.y, "vx": cos(a) * 420, "vy": sin(a) * 420, "life": .7, "el": "steel", "form": "ball", "dmg": ref * 1.5, "r": 5.0, "pierce": 1, "hit": [e], "child": true}))
+			Run.PR.append(Spells.proj({"x": e.x, "y": e.y, "vx": cos(a) * 420, "vy": sin(a) * 420, "life": .7, "el": "steel", "form": "orb", "dmg": ref * 1.5, "r": 5.0, "pierce": 1, "hit": [e], "child": true}))
 
 
 ## A burning creature bursts, burning damage around it.

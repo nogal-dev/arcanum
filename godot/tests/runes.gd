@@ -134,7 +134,7 @@ func _trial() -> void:
 	# a wrong seal first ends it
 	await t.step(int(RuneData.SEAL_SHOW * 3.6 * 60))
 	t.check(RuneTrial.state.phase == "go", "after showing the order, it is your turn")
-	Combat.hit_enemy(seals[order[1]], 10, "fire", Rules.mods_for("fire", "ball"), {})
+	Combat.hit_enemy(seals[order[1]], 10, "fire", Rules.mods_for("fire", "orb"), {})
 	t.check(RuneTrial.state.is_empty() and not Runes.can(), "a seal out of order ends the trial")
 	# again, with spells this time
 	RuneTrial.start()
@@ -142,13 +142,13 @@ func _trial() -> void:
 	order = RuneTrial.state.order
 	await t.step(int(RuneData.SEAL_SHOW * 3.6 * 60))
 	var P2: Player = main.world.player
-	Save.d.slots[0] = {"el": "fire", "form": "ball", "inf": null, "carry": []}
+	Save.d.slots[0] = {"el": "fire", "form": "orb", "inf": null, "carry": []}
 	for i in order:
 		Run.cds[0] = 0
 		P2.mana = P2.max_mana
 		Spells.cast_slot(0, seals[i].x, seals[i].y)
 		await t.step(40)
-	t.check(Runes.can() and Runes.proven(), "struck in order with fire balls: you can inscribe runes, and you are proven")
+	t.check(Runes.can() and Runes.proven(), "struck in order with fire orbs: you can inscribe runes, and you are proven")
 	t.check(not Guild.standing("sun"), "karma 5 is still too low, even proven")
 	Save.d.karma = 12.0
 	t.check(Guild.standing("sun"), "proven, the Order takes you at karma 12 (it asks 10 instead of 20)")
@@ -156,32 +156,32 @@ func _trial() -> void:
 
 func _slots() -> void:
 	await _arena()
-	t.check(Runes.slots("ball") == 1, "one rune slot on a spell at form mastery 25")
-	t.check(Runes.inscribe("fire", "ball", "seeking"), "inscribe Seeking on the fire ball")
-	t.check(not Runes.inscribe("fire", "ball", "trail"), "a second needs a second slot")
+	t.check(Runes.slots("orb") == 1, "one rune slot on a spell at form mastery 25")
+	t.check(Runes.inscribe("fire", "orb", "seeking"), "inscribe Seeking on the fire orb")
+	t.check(not Runes.inscribe("fire", "orb", "trail"), "a second needs a second slot")
 	t.check(not Runes.fits("step", "nova"), "Step does not fit a nova")
-	t.check(Runes.inscribe("water", "chain", "seeking") and Runes.on("fire", "ball").is_empty(), "a rune moves from one spell to another")
-	Save.d.xp.ball = Rules.xp_for_level("ball", 30) + 1
+	t.check(Runes.inscribe("water", "chain", "seeking") and Runes.on("fire", "orb").is_empty(), "a rune moves from one spell to another")
+	Save.d.xp.orb = Rules.xp_for_level("orb", 30) + 1
 	Rules.invalidate()
-	t.check(Runes.slots("ball") == 2, "a second slot at form mastery 30")
+	t.check(Runes.slots("orb") == 2, "a second slot at form mastery 30")
 
 
 func _inversion() -> void:
 	await _arena()
-	_slot("lightning", "ball", [])
+	_slot("lightning", "orb", [])
 	_cast(P.position + Vector2(300, 0))
 	var fast: float = absf(Run.PR[-1].vx)
 	Run.PR.clear()
-	_slot("lightning", "ball", ["inversion"])
+	_slot("lightning", "orb", ["inversion"])
 	_cast(P.position + Vector2(300, 0))
 	var slow: float = absf(Run.PR[-1].vx)
 	t.check(slow < fast * .6, "Inversion: lightning becomes slow (%d from %d)" % [slow, fast])
 	Run.PR.clear()
-	_slot("earth", "ball", [])
+	_slot("earth", "orb", [])
 	_cast(P.position + Vector2(300, 0))
 	var heavy: float = absf(Run.PR[-1].vx)
 	Run.PR.clear()
-	_slot("earth", "ball", ["inversion"])
+	_slot("earth", "orb", ["inversion"])
 	_cast(P.position + Vector2(300, 0))
 	t.check(absf(Run.PR[-1].vx) > heavy * 1.8, "and earth very fast")
 
@@ -193,11 +193,11 @@ func _seeking() -> void:
 	_cast(P.position + Vector2(300, 0))
 	await t.step(30)
 	t.check(e.hp < e.max, "Seeking: a lance aimed beside an enemy bends to it")
-	_slot("fire", "ball", ["seeking"])
+	_slot("fire", "orb", ["seeking"])
 	e.hp = e.max
 	_cast(P.position + Vector2(300, -120))
 	await t.step(60)
-	t.check(e.hp < e.max, "and a ball turns toward it")
+	t.check(e.hp < e.max, "and an orb turns toward it")
 
 
 func _distance() -> void:
@@ -228,10 +228,10 @@ func _resonance() -> void:
 func _trail() -> void:
 	await _arena()
 	_foe(P.position + Vector2(220, 0))
-	_slot("fire", "ball", ["trail"])
+	_slot("fire", "orb", ["trail"])
 	_cast(P.position + Vector2(220, 0))
 	await t.step(40)
-	t.check(Run.ZN.any(func(z): return z.kind == "embers"), "Trail: a fire ball leaves embers where it lands")
+	t.check(Run.ZN.any(func(z): return z.kind == "embers"), "Trail: a fire orb leaves embers where it lands")
 	await t.shot("v069-trail.png")
 	_slot("earth", "lance", ["trail"])
 	_cast(P.position + Vector2(0, 200))
@@ -243,15 +243,15 @@ func _step() -> void:
 	await _arena()
 	var from := P.position
 	var e := _foe(from + Vector2(260, 0))
-	_slot("wind", "ball", ["step"])
+	_slot("wind", "orb", ["step"])
 	_cast(e.position)
 	await t.step(60)
-	t.check(P.position.distance_to(from) > 180, "Step: you go where the ball landed (%d units)" % P.position.distance_to(from))
+	t.check(P.position.distance_to(from) > 180, "Step: you go where the orb landed (%d units)" % P.position.distance_to(from))
 	var at := P.position
 	Spells.step_cd = 0
 	_cast(at + Vector2(0, 250))
 	await t.step(60)
-	t.check(P.position.distance_to(at) < 5, "a ball that hits nothing does not take you")
+	t.check(P.position.distance_to(at) < 5, "an orb that hits nothing does not take you")
 	var e2 := _foe(at + Vector2(-250, 0))
 	Spells.step_cd = 1
 	_cast(e2.position)
@@ -266,9 +266,9 @@ func _step() -> void:
 
 func _gemini() -> void:
 	await _arena()
-	_slot("fire", "ball", ["gemini"])
+	_slot("fire", "orb", ["gemini"])
 	_cast(P.position + Vector2(300, 0))
-	t.check(Run.PR.filter(func(p): return p.team == "player").size() == 2, "Gemini: two balls at once")
+	t.check(Run.PR.filter(func(p): return p.team == "player").size() == 2, "Gemini: two orbs at once")
 	t.check(absf(Run.PR[0].vy - Run.PR[1].vy) > 50, "in a V")
 	Run.PR.clear()
 	_slot("fire", "trap", ["gemini"])
@@ -279,10 +279,10 @@ func _gemini() -> void:
 
 func _book() -> void:
 	await _arena()
-	_slot("fire", "ball", ["seeking"])
-	Save.d.xp.ball = Rules.xp_for_level("ball", 30) + 1
+	_slot("fire", "orb", ["seeking"])
+	Save.d.xp.orb = Rules.xp_for_level("orb", 30) + 1
 	Rules.invalidate()
-	Runes.inscribe("fire", "ball", "trail")
+	Runes.inscribe("fire", "orb", "trail")
 	main.book.open_section("spells")
 	await t.step(10)
 	for sc in main.book.find_children("*", "ScrollContainer", true, false): sc.scroll_vertical = 100000

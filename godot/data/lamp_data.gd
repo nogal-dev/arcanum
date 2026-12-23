@@ -40,8 +40,8 @@ const NIT_HELD := [25.5, 57.5]
 ## The sips and the Great Gulp: hunger with no body of its own, made of what leaked from the pipes. They take the
 ## element of the last light they drank.
 const FOES := {
-	"sip": {"id": "sip", "name": "Sip", "c": "#6a5a8a", "r": 14, "sp": 66, "hp": 34, "dmg": 9, "xp": 6, "sip": true, "attacks": [{"el": "water", "form": "nova", "cd": 2.6, "range": 72}, {"el": "water", "form": "ball", "cd": 2.6, "range": 240}]},
-	"gulp": {"id": "gulp", "name": "The Great Gulp", "c": "#4a3a6a", "r": 34, "sp": 46, "hp": 420, "dmg": 13, "xp": 70, "sip": true, "attacks": [{"el": "water", "form": "ball", "cd": 1.7, "range": 340}, {"el": "water", "form": "nova", "cd": 3.0, "range": 140}, {"el": "water", "form": "trap", "cd": 2.6, "range": 380}]},
+	"sip": {"id": "sip", "name": "Sip", "c": "#6a5a8a", "r": 14, "sp": 66, "hp": 34, "dmg": 9, "xp": 6, "sip": true, "attacks": [{"el": "water", "form": "nova", "cd": 2.6, "range": 72}, {"el": "water", "form": "orb", "cd": 2.6, "range": 240}]},
+	"gulp": {"id": "gulp", "name": "The Great Gulp", "c": "#4a3a6a", "r": 34, "sp": 46, "hp": 420, "dmg": 13, "xp": 70, "sip": true, "attacks": [{"el": "water", "form": "orb", "cd": 1.7, "range": 340}, {"el": "water", "form": "nova", "cd": 3.0, "range": 140}, {"el": "water", "form": "trap", "cd": 2.6, "range": 380}]},
 }
 const WAKES := 3.4            # squares from the grate: nearer, they come up
 const WAVES := [4, 5]

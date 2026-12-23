@@ -97,7 +97,7 @@ static func sign_of(ci: CanvasItem, form: String, at: Vector2, r: float, to: Vec
 			_arc(ci, at, r + 12 + 6 * k, ang - .75, ang + .75, 4, al)
 			if form == "stab": _head(ci, from + dir * (20 + 14 * k), dir, 9, al)
 		_:
-			# a ball: a spark gathering on the side it will leave from, and which way
+			# an orb: a spark gathering on the side it will leave from, and which way
 			var c := from + dir * 4
 			ci.draw_circle(c, 9 - 3 * k, Color(C, al * .35), true, -1, true)
 			ci.draw_circle(c, 2 + 3.5 * k, Color(C, al), true, -1, true)

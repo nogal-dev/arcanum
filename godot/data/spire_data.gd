@@ -93,17 +93,17 @@ const VANE_REACH := 9.0
 ## Mechanisms have weight and inertia (owner, 21 December; the rule for every dungeon): magic gives a mechanism
 ## momentum, which runs down by DECAY a second, and it works while its momentum is at least its weight. The puzzle's own
 ## gust always fills it (MOMENTUM_MAX), so every puzzle can be solved with no magic at all; magic is another way, never
-## the only one. A light mechanism opens to one ball (the first floor, to teach it). A heavy one turns once and stops to
-## a ball: it wants a held form for a few seconds, blows in quick succession, or the gust for one and magic for the
+## the only one. A light mechanism opens to one orb (the first floor, to teach it). A heavy one turns once and stops to
+## an orb: it wants a held form for a few seconds, blows in quick succession, or the gust for one and magic for the
 ## other. Great ones (later) want the gust and magic together.
 const MILL_R := 1.0
 const WEIGHT := {"light": 1.0, "heavy": 4.0, "great": 7.0}
 const MOMENTUM_MAX := 8.0
 const DECAY := 1.0
 ## Momentum one blow of wind gives, by form; held forms (channel, beam, aura, orbit) give HELD a second while they touch.
-const IMPULSE := {"ball": 1.2, "lance": 1.6, "chain": 1.0, "nova": .9, "wave": .9, "trap": .9, "shield": .5}
+const IMPULSE := {"orb": 1.2, "lance": 1.6, "chain": 1.0, "nova": .9, "wave": .9, "trap": .9, "shield": .5}
 const HELD := 2.4
-## Hits on one mill closer together than this are one blow (a ball's impact and its blast).
+## Hits on one mill closer together than this are one blow (an orb's impact and its blast).
 const BLOW_GAP := .3
 const HELD_FORMS := ["channel", "beam", "aura", "orbit"]
 ## The current: standing still in an open shaft lifts you after RISE seconds; you pause PAUSE at each landing.

@@ -69,11 +69,11 @@ static func attack(e: Enemy, a: Dictionary) -> void:
 			e.kx += ca * BanditData.STAB_PUSH
 			e.ky += sa * BanditData.STAB_PUSH
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": P.x + ca * 30, "y2": P.y + sa * 30, "r": 0.0, "w": BanditData.STRIKE_W, "t": BanditData.STAB_T, "total": BanditData.STAB_T, "el": "", "form": "stab", "dmg": dmg * 1.3})
-		"ball":
+		"orb":
 			# Enemy magic follows the same element speeds as yours.
 			var sp: float = (330.0 if e.def.id == "hawk" or e.def.id == "wisp" else 260.0) * (1 + MagicData.EL_SPEED[a.el])
 			Run.PR.append(Spells.proj({"team": "enemy", "x": e.x, "y": e.y, "vx": ca * sp, "vy": sa * sp, "life": (range_ + 80) / sp, "el": a.el,
-				"form": "ball", "dmg": dmg, "r": 7.0, "child": true}))
+				"form": "orb", "dmg": dmg, "r": 7.0, "child": true}))
 		"lance":
 			var len := range_ + 40
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})

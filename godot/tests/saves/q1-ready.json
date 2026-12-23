@@ -7,7 +7,7 @@
  "lvl": 2,
  "levels": {
   "fire": 3,
-  "ball": 3
+  "orb": 3
  },
  "quests": {
   "q1": {
@@ -22,7 +22,7 @@
  "slots": [
   {
    "el": "fire",
-   "form": "ball"
+   "form": "orb"
   },
   {
    "el": null,

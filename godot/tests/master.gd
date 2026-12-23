@@ -52,10 +52,10 @@ func _until(cond: Callable, frames: int) -> bool:
 
 func _hurt(e: Enemy, el := "frost", much := 100.0) -> float:
 	var was := e.hp
-	var mods: Dictionary = Rules.mods_for(el, "ball")
+	var mods: Dictionary = Rules.mods_for(el, "orb")
 	mods.crit = 0.0
 	mods.tier = 0
-	Combat.hit_enemy(e, much, el, mods, {"form": "ball", "no_status": true, "no_proc": true})
+	Combat.hit_enemy(e, much, el, mods, {"form": "orb", "no_status": true, "no_proc": true})
 	return was - e.hp
 
 

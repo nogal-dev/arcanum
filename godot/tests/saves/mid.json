@@ -1,10 +1,10 @@
 {
  "name": "Tess Emberlyn", "race": "elf", "robe": "red", "first": "fire", "zone": "hub", "px": 1310, "py": 1140,
- "levels": {"fire": 14, "earth": 9, "steel": 6, "lightning": 3, "ball": 15, "lance": 10, "nova": 7, "shield": 5, "channel": 4, "chain": 3},
- "seen": ["fire", "earth", "steel", "lightning", "ball", "lance", "nova", "shield", "channel", "chain", "frost"],
- "picks": {"fire:3": 0, "ball:5": 1, "fire:6": 1},
+ "levels": {"fire": 14, "earth": 9, "steel": 6, "lightning": 3, "orb": 15, "lance": 10, "nova": 7, "shield": 5, "channel": 4, "chain": 3},
+ "seen": ["fire", "earth", "steel", "lightning", "orb", "lance", "nova", "shield", "channel", "chain", "frost"],
+ "picks": {"fire:3": 0, "orb:5": 1, "fire:6": 1},
  "lvl": 9, "cxp": 120, "nodes": ["hardy", "focus"],
- "slots": [{"el": "fire", "form": "ball"}, {"el": "earth", "form": "lance", "inf": "fire"}, {"el": "steel", "form": "nova"}, {"el": "fire", "form": "shield"}],
+ "slots": [{"el": "fire", "form": "orb"}, {"el": "earth", "form": "lance", "inf": "fire"}, {"el": "steel", "form": "nova"}, {"el": "fire", "form": "shield"}],
  "quests": {"q1": {"state": "done", "n": 12}, "q2": {"state": "done", "n": 1}, "q3": {"state": "active", "n": 0}}, "pinned": ["q3"],
  "lessons": ["element", "nova", "lance", "shield", "channel"], "kills": 210, "seals": ["stone"], "played": 7300,
  "found": {"magma": true}

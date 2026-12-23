@@ -295,7 +295,7 @@ static func _slot_page(i: int) -> Control:
 		var m := Rules.mods_for(s.el, s.form)
 		var held := MagicData.HELD.has(s.form)
 		var base: Dictionary = MagicData.FORM_BASE[s.form]
-		var sig = MagicData.BALL_SIG.get(s.el) if s.form == "ball" else MagicData.LANCE_SIG.get(s.el) if s.form == "lance" else null
+		var sig = MagicData.ORB_SIG.get(s.el) if s.form == "orb" else MagicData.LANCE_SIG.get(s.el) if s.form == "lance" else null
 		v.add_child(h3(T("What it does")))
 		var ed: String = T(MagicData.ELEMENTS[s.el].desc)
 		v.add_child(para(T(MagicData.FORMS[s.form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[s.el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
@@ -486,7 +486,7 @@ static func _runes(el: String, form: String) -> Control:
 static func _circle(kind: String) -> Array:
 	var is_el := kind == "el"
 	if book.rune == "" or not _known(book.rune) or Magic.is_el(book.rune) != is_el:
-		book.rune = (Save.d.slots[0].el if is_el else Save.d.slots[0].form) if (Save.d.slots[0].el if is_el else Save.d.slots[0].form) else ("fire" if is_el else "ball")
+		book.rune = (Save.d.slots[0].el if is_el else Save.d.slots[0].form) if (Save.d.slots[0].el if is_el else Save.d.slots[0].form) else ("fire" if is_el else "orb")
 		if is_el and not Rules.unlocked(book.rune): book.rune = RuneCircle.first_element()
 	var rc := RuneCircle.new(kind, true)
 	rc.selected = book.rune
@@ -498,7 +498,7 @@ static func _circle(kind: String) -> Array:
 		book.refresh())
 	var left := page([h2(T("Elements") if is_el else T("Forms")),
 		hint(T("Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.") if is_el
-			else T("The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.")), rc])
+			else T("The orb sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.")), rc])
 	if not is_el:
 		var solo := Kit.hbox(10)
 		var sb := Button.new()
@@ -1464,5 +1464,5 @@ class MirrorMage:
 		var col := Color(MagicData.ELEMENTS[el].c) if el != null else Color.WHITE
 		var lit := maxf(0, sin(_t * 1.3))
 		HeldBook.on_hands(self, Player.palm(race, "book1", "book"), Player.palm(race, "book1", "cast"), Player.SIZE.get(race, 1.0), side, 1.0,
-				"ball", col, lit, HeldBook.growth(), HeldBook.ribbons(), -1.0, 0.0, lit, sin(_t * 2.2) * 1.2)
+				"orb", col, lit, HeldBook.growth(), HeldBook.ribbons(), -1.0, 0.0, lit, sin(_t * 2.2) * 1.2)
 		draw_set_transform(Vector2.ZERO)

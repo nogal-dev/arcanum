@@ -11,7 +11,7 @@ const R := 44.0
 const KEEP := 105.0
 const PACE := 62.0
 const PACE_FURY := 74.0
-const ATTACKS := [{"el": "earth", "form": "ball", "cd": 1.7, "range": 360, "keep": KEEP}, {"el": "earth", "form": "trap", "cd": 3.0, "range": 420, "keep": KEEP},
+const ATTACKS := [{"el": "earth", "form": "orb", "cd": 1.7, "range": 360, "keep": KEEP}, {"el": "earth", "form": "trap", "cd": 3.0, "range": 420, "keep": KEEP},
 	{"el": "earth", "form": "lance", "cd": 2.6, "range": 380, "keep": KEEP}]
 ## Broken wide open it takes this many times the damage (shut, a quarter: Combat), and lies stunned at first.
 const WIDE := 1.5
@@ -25,7 +25,7 @@ const ROOF := {"r": 105.0, "secs": 4.4, "ahead": 170.0, "aside": 60.0, "hurt": .
 ## The slab that covered it hangs over the middle from four hooks.
 const SLAB := [17.5, 17.5, 11, 11]
 const HOOKS := [[12.4, 12.4], [33.6, 12.4], [33.6, 33.6], [12.4, 33.6]]
-const HOOK_NEED := 1.6        # two balls
+const HOOK_NEED := 1.6        # two orbs
 const DROP := {"secs": 1.5, "hurt": .2, "open": 9.0, "you": .55, "foe": 1.0}
 
 ## Below this share of its health it stands in the middle and calls stones to it.

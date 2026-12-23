@@ -36,7 +36,7 @@ func _add(id: String, off := Vector2(150, 0), tier := "normal") -> Enemy:
 	return e
 
 
-func _hit(e: Enemy, el: String, opts := {}) -> void: Combat.hit_enemy(e, 1.0, el, Rules.mods_for(el, "ball"), opts)
+func _hit(e: Enemy, el: String, opts := {}) -> void: Combat.hit_enemy(e, 1.0, el, Rules.mods_for(el, "orb"), opts)
 func _said(word: String) -> bool: return Run.TX.any(func(x): return x.s == NatureData.WORDS[word])
 
 
@@ -213,7 +213,7 @@ func _pages() -> void:
 	Save.d.beasts = {}
 	Save.d.natures = {}
 	var e := _add("imp")
-	Bestiary.faced("imp", "fire", "ball", 1)
+	Bestiary.faced("imp", "fire", "orb", 1)
 	_hit(e, "fire")
 	t.check(Natures.known("ember", "fire") and Save.d.beasts.imp.new, "the first time, it is written down")
 	_hit(e, "earth")

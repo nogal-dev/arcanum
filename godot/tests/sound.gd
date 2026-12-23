@@ -79,7 +79,7 @@ func _spire() -> void:
 	await t.step(int((SpireData.WARN + .3) * 60))
 	t.check(Sound.played.get("gust_warn", 0) >= 1 and Sound.played.get("gust", 0) >= 1, "a gust whistles as it gathers, then rushes")
 	Spire.w.tune.play = -1.0
-	Spire.hit(Spire.w.bells[0].e, "wind", "ball")
+	Spire.hit(Spire.w.bells[0].e, "wind", "orb")
 	t.check(Sound.played.get("bell", 0) >= 1, "a bell rung by wind sounds")
 	await t.from_save("late", "quarry", Vector2(3840, 1700))
 	await t.step(80)

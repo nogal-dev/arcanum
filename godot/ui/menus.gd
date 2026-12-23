@@ -3,7 +3,7 @@ extends Control
 ## The screens before the game and around it (titleView, slotsView, optionsView and startView in the browser's
 ## ui.ts): the title with Continue, New game, Load game, Options and the language; the three save slots, for a new
 ## game or to load one, with overwrite and delete asked twice; the options (damage numbers, screen shake, health as
-## an orb or bars, interface size, aim assist, language, and every control rebindable on keyboard and controller);
+## a sphere or bars, interface size, aim assist, language, and every control rebindable on keyboard and controller);
 ## and the new mage: name (rolled for your race), race and first element. Drifting motes and runes behind.
 ## Every screen works with the mouse, the keys and a controller (focus moves between buttons).
 
@@ -289,7 +289,7 @@ func _options() -> Control:
 	v.add_child(Kit.panel_title(tr("Options")))
 	v.add_child(_toggle("dmgNumbers", tr("Damage numbers"), tr("Show the numbers that pop up when something is hit.")))
 	v.add_child(_toggle("shake", tr("Screen shake"), tr("Shake the view a little when you are hit hard.")))
-	v.add_child(_seg("health", tr("Health and mana"), tr("An orb with a mana arc, or two bars."), [["orb", tr("Orb")], ["bars", tr("Bars")]]))
+	v.add_child(_seg("health", tr("Health and mana"), tr("A sphere with a mana arc, or two bars."), [["sphere", tr("Sphere")], ["bars", tr("Bars")]]))
 	v.add_child(_seg("hud", tr("Interface size"), tr("Size of the health, spells and quest panels."), [["small", tr("Small")], ["normal", tr("Normal")], ["large", tr("Large")]]))
 	v.add_child(_toggle("aimAssist", tr("Aim assist on the stick"), tr("With a controller, spells lean a little toward the creature you aim near.")))
 	v.add_child(_toggle("foretell", tr("Warnings you have learned"), tr("A red sign just before a creature uses an attack you understand.")))
@@ -446,7 +446,7 @@ func _start() -> Control:
 	var v := Kit.vbox(6)
 	p.add_child(v)
 	v.add_child(Kit.panel_title(tr("A new mage")))
-	var lead := Kit.label(tr("You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it."), 17, Look.MUT, null, true)
+	var lead := Kit.label(tr("You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it."), 17, Look.MUT, null, true)
 	lead.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	lead.custom_minimum_size.x = Kit.px(560)
 	lead.size_flags_horizontal = SIZE_SHRINK_CENTER
@@ -640,8 +640,8 @@ func _el_card(e: String) -> Button:
 func _begin(e: String) -> void:
 	var d := Save.d
 	d.xp[e] = Rules.xp_for_level(e, 1) + .01
-	d.xp.ball = Rules.xp_for_level("ball", 1) + .01
-	d.slots[0] = {"el": e, "form": "ball"}
+	d.xp.orb = Rules.xp_for_level("orb", 1) + .01
+	d.slots[0] = {"el": e, "form": "orb"}
 	d.first = e
 	d.name = str(d.get("name", "")).strip_edges()
 	if d.name == "": d.name = Names.mine(d.race)

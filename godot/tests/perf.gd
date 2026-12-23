@@ -11,7 +11,7 @@ func run(t) -> void:
 		"level_of": func(): Rules.level_of("fire"),
 		"unlocked": func(): Rules.unlocked("steam"),
 		"mile": func(): Rules.mile("fire", "Inferno"),
-		"merged": func(): Rules.merged("ball", 14),
+		"merged": func(): Rules.merged("orb", 14),
 		"char_stat": func(): Rules.char_stat("dmg"),
 		"mods_for": func(): Rules.mods_for("fire", "channel"),
 		"slot_infusion": func(): Rules.slot_infusion(0),

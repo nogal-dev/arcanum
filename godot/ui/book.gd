@@ -535,7 +535,7 @@ class Ribbon:
 
 	func _icon(c: Vector2) -> void:
 		match sec:
-			"spells": Icons.draw(self, "ball", c, Kit.px(18), Color.WHITE)
+			"spells": Icons.draw(self, "orb", c, Kit.px(18), Color.WHITE)
 			"self":
 				_tex = load("res://assets/people/%s.png" % _sprite())
 				var s := Kit.px(30)

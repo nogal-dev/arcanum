@@ -72,7 +72,7 @@ Wind,Wind,Viento
 Lightning,Lightning,Relámpago
 Steam,Steam,Vapor
 Sand,Sand,Arena
-Ball,Ball,Bola
+Orb,Orb,Orbe
 Chain,Chain,Cadena
 Lance,Lance,Lanza
 Wave,Wave,Ola
@@ -229,7 +229,7 @@ Rain has been strange lately. It falls sideways when the wind comes off the crag
 The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,La vieja mina tras la cantera: los mineros volvieron diciendo que las paredes respiran. Ya nadie baja.
 "Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Dicen que cada vez que cae una de esas mazmorras, todo lo de ahí fuera se enfada más. Tenlo en cuenta."
 Can you do the fire trick again? The big one?,Can you do the fire trick again? The big one?,¿Puedes repetir el truco del fuego? ¿El grande?
-Maren says if I practise I can make a ball of water. I made a puddle.,Maren says if I practise I can make a ball of water. I made a puddle.,Maren dice que si practico podré hacer una bola de agua. Hice un charco.
+Maren says if I practise I can make an orb of water. I made a puddle.,Maren says if I practise I can make an orb of water. I made a puddle.,Maren dice que si practico podré hacer un orbe de agua. Hice un charco.
 I saw a bird made of lightning over the crag! Nobody believes me.,I saw a bird made of lightning over the crag! Nobody believes me.,¡Vi un pájaro de rayos sobre el risco! Nadie me cree.
 Quest completed: {name}. Go to {giver} to get your reward.,Quest completed: {name}. Go to {giver} to get your reward.,Misión completada: {name}. Ve a ver a {giver} para recibir tu recompensa.
 done,done,hecho
@@ -251,7 +251,7 @@ Maren taught you Channel: hold the button and the spell keeps flowing while your
 Learn {el},Learn {el},Aprender {el}
 Maren taught you {el}.,Maren taught you {el}.,Maren te ha enseñado {el}.
 Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,Magic is learned by using it and by facing it. But an old woman can save you some bruises. What would you learn?,La magia se aprende usándola y enfrentándose a ella. Pero una vieja puede ahorrarte algunos moratones. ¿Qué quieres aprender?
-"Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.","Come back when your ball reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.",Vuelve cuando tu bola llegue a maestría 5 y te enseñaré nuevas formas para tu magia. O apréndelas por las malas: deja que te las enseñen las criaturas de ahí fuera.
+"Come back when your orb reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.","Come back when your orb reaches mastery 5, and I will show you new shapes for your magic. Or learn them the hard way: let the creatures out there show you.",Vuelve cuando tu orbe llegue a maestría 5 y te enseñaré nuevas formas para tu magia. O apréndelas por las malas: deja que te las enseñen las criaturas de ahí fuera.
 Go and use what you know. Enemies who use other magic will teach you more than I can.,Go and use what you know. Enemies who use other magic will teach you more than I can.,Ve y usa lo que sabes. Los enemigos que usan otra magia te enseñarán más que yo.
 Left stick,Left stick,Stick izquierdo
 Right stick,Right stick,Stick derecho
@@ -288,7 +288,7 @@ Both at 20: this spell sets off {combo} on its own.,Both at 20: this spell sets 
 Elements,Elements,Elementos
 Forms,Forms,Formas
 Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,Your first element sits at the heart. Every element made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,Tu primer elemento está en el corazón. Cada elemento hecho de otros dos está entre sus padres. Un borde dorado que palpita indica que hay una elección esperando.
-The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,The ball sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,La bola está en el corazón. Cada forma hecha de otras dos está entre sus padres. Un borde dorado que palpita indica que hay una elección esperando.
+The orb sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,The orb sits at the heart. Every form made from two others sits between its parents. A pulsing gold edge means a choice is waiting.,El orbe está en el corazón. Cada forma hecha de otras dos está entre sus padres. Un borde dorado que palpita indica que hay una elección esperando.
 The shield is a form of its own: nothing blends from it yet.,The shield is a form of its own: nothing blends from it yet.,El escudo es una forma aparte: aún no se mezcla nada a partir de él.
 Combos with {el},Combos with {el},Combos con {el}
 Undiscovered,Undiscovered,Sin descubrir
@@ -448,8 +448,8 @@ Show the numbers that pop up when something is hit.,Show the numbers that pop up
 Screen shake,Screen shake,Temblor de pantalla
 Shake the view a little when you are hit hard.,Shake the view a little when you are hit hard.,Sacude un poco la vista cuando te golpean fuerte.
 Health and mana,Health and mana,Salud y maná
-"An orb with a mana arc, or two bars.","An orb with a mana arc, or two bars.","Un orbe con un arco de maná, o dos barras."
-Orb,Orb,Orbe
+"A sphere with a mana arc, or two bars.","A sphere with a mana arc, or two bars.","Una esfera con un arco de maná, o dos barras."
+Sphere,Sphere,Esfera
 Bars,Bars,Barras
 Interface size,Interface size,Tamaño de la interfaz
 "Size of the health, spells and quest panels.","Size of the health, spells and quest panels.","Tamaño de los paneles de salud, hechizos y misiones."
@@ -467,7 +467,7 @@ Back to our layout,Back to our layout,Volver a nuestra disposición
 Press a key…,Press a key…,Pulsa una tecla…
 Press a button…,Press a button…,Pulsa un botón…
 A new mage,A new mage,Un nuevo mago
-"You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the ball. Everything else you learn by using magic and by facing it.","Eres [un mago errante|una maga errante] con casi nada: un elemento y la forma más simple de magia, la bola. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
+"You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it.","You are a wandering mage with almost nothing: one element and the simplest form of magic, the orb. Everything else you learn by using magic and by facing it.","Eres [un mago errante|una maga errante] con casi nada: un elemento y la forma más simple de magia, el orbe. Todo lo demás lo aprendes usando la magia y enfrentándote a ella."
 Your name,Your name,Tu nombre
 Choose your race,Choose your race,Elige tu raza
 Your race is for good: you cannot change it later.,Your race is for good: you cannot change it later.,Tu raza es para siempre: no podrás cambiarla después.
@@ -753,35 +753,35 @@ A wide arc that rolls forward from you.,A wide arc that rolls forward from you.,
 "A ring that spreads out from you, hitting everything it reaches.","A ring that spreads out from you, hitting everything it reaches.",Un anillo que se expande desde ti y golpea todo lo que alcanza.
 Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Mantén para verter un chorro continuo de magia sobre el enemigo al que apuntas. Gasta maná mientras lo mantienes.
 Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Alza un escudo ante ti un instante para bloquear lo que viene. Elige bien el momento: no puedes lanzar hechizos mientras está alzado.
-Hold to keep balls circling you; they strike every enemy they touch.,Hold to keep balls circling you; they strike every enemy they touch.,Mantén para que las bolas giren a tu alrededor; golpean a todo enemigo que tocan.
+Hold to keep orbs circling you; they strike every enemy they touch.,Hold to keep orbs circling you; they strike every enemy they touch.,Mantén para que los orbes giren a tu alrededor; golpean a todo enemigo que tocan.
 Hold to fire a continuous ray toward your aim that pierces everything in its path.,Hold to fire a continuous ray toward your aim that pierces everything in its path.,Mantén para disparar un rayo continuo hacia tu punto de mira que atraviesa todo a su paso.
 Hold to surround yourself with a field that pulses against every enemy inside.,Hold to surround yourself with a field that pulses against every enemy inside.,Mantén para rodearte de un campo que pulsa contra todo enemigo en su interior.
 Marks the ground at your aim; it erupts after a short delay.,Marks the ground at your aim; it erupts after a short delay.,Marca el suelo donde apuntas; estalla tras un breve retraso.
 Swift,Swift,Veloz
-Balls fly 30% faster.,Balls fly 30% faster.,Las bolas vuelan un 30% más rápido.
+Orbs fly 30% faster.,Orbs fly 30% faster.,Los orbes vuelan un 30% más rápido.
 Pierce,Pierce,Perforar
-Balls pass through one enemy.,Balls pass through one enemy.,Las bolas atraviesan a un enemigo.
-Fast balls that pass through one enemy.,Fast balls that pass through one enemy.,Bolas rápidas que atraviesan a un enemigo.
+Orbs pass through one enemy.,Orbs pass through one enemy.,Los orbes atraviesan a un enemigo.
+Fast orbs that pass through one enemy.,Fast orbs that pass through one enemy.,Orbes rápidos que atraviesan a un enemigo.
 Split,Split,Fisión
-Balls split in two on impact.,Balls split in two on impact.,Las bolas se dividen en dos al impactar.
+Orbs split in two on impact.,Orbs split in two on impact.,Los orbes se dividen en dos al impactar.
 Scatter,Scatter,Dispersión
-Balls split into three in midair.,Balls split into three in midair.,Las bolas se dividen en tres en el aire.
-"Balls split into three in midair, and each piece splits again on impact.","Balls split into three in midair, and each piece splits again on impact.","Las bolas se dividen en tres en el aire, y cada trozo vuelve a dividirse al impactar."
+Orbs split into three in midair.,Orbs split into three in midair.,Los orbes se dividen en tres en el aire.
+"Orbs split into three in midair, and each piece splits again on impact.","Orbs split into three in midair, and each piece splits again on impact.","Los orbes se dividen en tres en el aire, y cada trozo vuelve a dividirse al impactar."
 Ricochet,Ricochet,Rebote
-Balls bounce to another enemy once at full damage.,Balls bounce to another enemy once at full damage.,Las bolas rebotan una vez a otro enemigo con todo su daño.
+Orbs bounce to another enemy once at full damage.,Orbs bounce to another enemy once at full damage.,Los orbes rebotan una vez a otro enemigo con todo su daño.
 Bounce,Bounce,Bote
-"Balls bounce three times, losing 25% each time.","Balls bounce three times, losing 25% each time.",Las bolas rebotan tres veces y pierden un 25% cada vez.
-Balls bounce three times at full damage.,Balls bounce three times at full damage.,Las bolas rebotan tres veces con todo su daño.
+"Orbs bounce three times, losing 25% each time.","Orbs bounce three times, losing 25% each time.",Los orbes rebotan tres veces y pierden un 25% cada vez.
+Orbs bounce three times at full damage.,Orbs bounce three times at full damage.,Los orbes rebotan tres veces con todo su daño.
 Volley,Volley,Andanada
-Cast three balls in a fan.,Cast three balls in a fan.,Lanza tres bolas en abanico.
+Cast three orbs in a fan.,Cast three orbs in a fan.,Lanza tres orbes en abanico.
 Barrage,Barrage,Lluvia de bolas
-Cast five balls in a fan at 80% damage.,Cast five balls in a fan at 80% damage.,Lanza cinco bolas en abanico con un 80% de daño.
-Cast six balls in a fan at full damage.,Cast six balls in a fan at full damage.,Lanza seis bolas en abanico con todo su daño.
+Cast five orbs in a fan at 80% damage.,Cast five orbs in a fan at 80% damage.,Lanza cinco orbes en abanico con un 80% de daño.
+Cast six orbs in a fan at full damage.,Cast six orbs in a fan at full damage.,Lanza seis orbes en abanico con todo su daño.
 Meteor,Meteor,Meteoro
-Every sixth ball is huge and hits three times as hard.,Every sixth ball is huge and hits three times as hard.,Cada sexta bola es enorme y golpea el triple de fuerte.
+Every sixth orb is huge and hits three times as hard.,Every sixth orb is huge and hits three times as hard.,Uno de cada seis orbes es enorme y golpea el triple de fuerte.
 Rapid,Rapid,Rápido
-Ball cooldown is 25% shorter.,Ball cooldown is 25% shorter.,La recarga de la bola es un 25% más corta.
-"Every fourth ball is a meteor, and the cooldown is 25% shorter.","Every fourth ball is a meteor, and the cooldown is 25% shorter.","Cada cuarta bola es un meteoro, y la recarga es un 25% más corta."
+Orb cooldown is 25% shorter.,Orb cooldown is 25% shorter.,La recarga del orbe es un 25% más corta.
+"Every fourth orb is a meteor, and the cooldown is 25% shorter.","Every fourth orb is a meteor, and the cooldown is 25% shorter.","Uno de cada cuatro orbes es un meteoro, y la recarga es un 25% más corta."
 Arc,Arc,Arco
 Jumps to one more enemy.,Jumps to one more enemy.,Salta a un enemigo más.
 Long arc,Long arc,Arco largo
@@ -930,29 +930,29 @@ Sanctuary,Sanctuary,Santuario
 A perfect block makes you take 30% less damage for 3 seconds.,A perfect block makes you take 30% less damage for 3 seconds.,Un bloqueo perfecto te hace recibir un 30% menos de daño durante 3 segundos.
 "The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.","The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.",El escudo sale despedido hacia delante al caer y los bloqueos perfectos te protegen durante 3 segundos.
 Satellite,Satellite,Satélite
-One more ball circles you.,One more ball circles you.,Una bola más gira a tu alrededor.
+One more orb circles you.,One more orb circles you.,Un orbe más gira a tu alrededor.
 Heavy orbit,Heavy orbit,Órbita pesada
-Circling balls hit 30% harder.,Circling balls hit 30% harder.,Las bolas que giran golpean un 30% más fuerte.
-"One more ball, and all of them hit 30% harder.","One more ball, and all of them hit 30% harder.","Una bola más, y todas golpean un 30% más fuerte."
+Circling orbs hit 30% harder.,Circling orbs hit 30% harder.,Los orbes que giran golpean un 30% más fuerte.
+"One more orb, and all of them hit 30% harder.","One more orb, and all of them hit 30% harder.","Un orbe más, y todos golpean un 30% más fuerte."
 Wide orbit,Wide orbit,Órbita amplia
-Balls circle 30% further out.,Balls circle 30% further out.,Las bolas giran un 30% más lejos.
+Orbs circle 30% further out.,Orbs circle 30% further out.,Los orbes giran un 30% más lejos.
 Twin rings,Twin rings,Anillos gemelos
-"A second ring of balls circles the other way, closer in.","A second ring of balls circles the other way, closer in.","Un segundo anillo de bolas gira en sentido contrario, más cerca."
-"Two rings of balls, the outer one 30% wider.","Two rings of balls, the outer one 30% wider.","Dos anillos de bolas, el exterior un 30% más amplio."
+"A second ring of orbs circles the other way, closer in.","A second ring of orbs circles the other way, closer in.","Un segundo anillo de orbes gira en sentido contrario, más cerca."
+"Two rings of orbs, the outer one 30% wider.","Two rings of orbs, the outer one 30% wider.","Dos anillos de orbes, el exterior un 30% más amplio."
 Fling,Fling,Lanzamiento
-Letting go hurls the circling balls outward.,Letting go hurls the circling balls outward.,"Al soltar, las bolas que giran salen disparadas hacia fuera."
+Letting go hurls the circling orbs outward.,Letting go hurls the circling orbs outward.,"Al soltar, los orbes que giran salen disparados hacia fuera."
 Collapse,Collapse,Colapso
 Letting go pulls nearby enemies toward you.,Letting go pulls nearby enemies toward you.,"Al soltar, atrae hacia ti a los enemigos cercanos."
-"Letting go pulls enemies in, then hurls the balls at them.","Letting go pulls enemies in, then hurls the balls at them.","Al soltar, atrae a los enemigos y luego les lanza las bolas."
+"Letting go pulls enemies in, then hurls the orbs at them.","Letting go pulls enemies in, then hurls the orbs at them.","Al soltar, atrae a los enemigos y luego les lanza los orbes."
 Swift orbit,Swift orbit,Órbita veloz
-Balls circle 40% faster.,Balls circle 40% faster.,Las bolas giran un 40% más rápido.
-Circling balls destroy enemy projectiles they touch.,Circling balls destroy enemy projectiles they touch.,Las bolas que giran destruyen los proyectiles enemigos que tocan.
-Faster balls that also block enemy projectiles.,Faster balls that also block enemy projectiles.,Bolas más rápidas que además bloquean proyectiles enemigos.
+Orbs circle 40% faster.,Orbs circle 40% faster.,Los orbes giran un 40% más rápido.
+Circling orbs destroy enemy projectiles they touch.,Circling orbs destroy enemy projectiles they touch.,Los orbes que giran destruyen los proyectiles enemigos que tocan.
+Faster orbs that also block enemy projectiles.,Faster orbs that also block enemy projectiles.,Orbes más rápidos que además bloquean proyectiles enemigos.
 Planetary,Planetary,Planetario
-Circling balls are twice as large and hit twice as hard.,Circling balls are twice as large and hit twice as hard.,Las bolas que giran son el doble de grandes y golpean el doble de fuerte.
+Circling orbs are twice as large and hit twice as hard.,Circling orbs are twice as large and hit twice as hard.,Los orbes que giran son el doble de grandes y golpean el doble de fuerte.
 Gravity,Gravity,Gravedad
-Circling balls pull nearby enemies toward you.,Circling balls pull nearby enemies toward you.,Las bolas que giran atraen hacia ti a los enemigos cercanos.
-"Huge, heavy balls that pull enemies into their path.","Huge, heavy balls that pull enemies into their path.",Bolas enormes y pesadas que atraen a los enemigos a su camino.
+Circling orbs pull nearby enemies toward you.,Circling orbs pull nearby enemies toward you.,Los orbes que giran atraen hacia ti a los enemigos cercanos.
+"Huge, heavy orbs that pull enemies into their path.","Huge, heavy orbs that pull enemies into their path.",Orbes enormes y pesados que atraen a los enemigos a su camino.
 Focus,Focus,Enfoque
 The beam deals 20% more damage.,The beam deals 20% more damage.,El rayo hace un 20% más de daño.
 Wide beam,Wide beam,Rayo ancho
@@ -1142,7 +1142,7 @@ Derived elements and forms are learned 25% faster.,Derived elements and forms ar
 Combos deal 30% more damage and give back 5 mana.,Combos deal 30% more damage and give back 5 mana.,Los combos hacen un 30% más de daño y devuelven 5 de maná.
 "Every sixth spell also carries a random other base element, so a single spell can set off a combo.","Every sixth spell also carries a random other base element, so a single spell can set off a combo.","Cada sexto hechizo lleva además otro elemento base al azar, así que un solo hechizo puede activar un combo."
 All four base elements at mastery 1,All four base elements at mastery 1,Los cuatro elementos base a maestría 1
-"Ball, nova and lance at mastery 10","Ball, nova and lance at mastery 10","Bola, nova y lanza a maestría 10"
+"Orb, nova and lance at mastery 10","Orb, nova and lance at mastery 10","Orbe, nova y lanza a maestría 10"
 Open your first derived element,Open your first derived element,Abre tu primer elemento derivado
 All four base elements at mastery 10,All four base elements at mastery 10,Los cuatro elementos base a maestría 10
 All four base elements at mastery 20,All four base elements at mastery 20,Los cuatro elementos base a maestría 20
@@ -2143,7 +2143,7 @@ I'll go and see,I'll go and see,Iré a verla
 Sit a moment if you are hurt. Light mends what it touches.,Sit a moment if you are hurt. Light mends what it touches.,Siéntate un momento si estás [herido|herida]. La luz cura lo que toca.
 Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,"Todos los conjuros que la Orden ha escrito alguna vez están en estas estanterías. La mayoría, incluso en orden."
 Magic is learned by using it. I only show you where to point it.,Magic is learned by using it. I only show you where to point it.,La magia se aprende usándola. Yo solo te enseño hacia dónde apuntarla.
-Are you new too? The Master makes us practise the ball until our hands shake.,Are you new too? The Master makes us practise the ball until our hands shake.,¿Tú también eres [nuevo|nueva]? El maestro nos hace practicar la bola hasta que nos tiemblan las manos.
+Are you new too? The Master makes us practise the orb until our hands shake.,Are you new too? The Master makes us practise the orb until our hands shake.,¿Tú también eres [nuevo|nueva]? El maestro nos hace practicar el orbe hasta que nos tiemblan las manos.
 Don't touch the targets. Pim set one on fire last week.,Don't touch the targets. Pim set one on fire last week.,No toques las dianas. Pim le prendió fuego a una la semana pasada.
 "Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.","Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.","Cuidado dónde pisas. La mitad de lo que hay en estas mesas está sin acabar, y la otra mitad está sin acabar y es peligrosa."
 "From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","From up here you can see the whole valley. One day a town will stand beside this hill. Until then, the tower keeps watch.","Desde aquí arriba se ve todo el valle. Algún día habrá una ciudad junto a esta loma. Hasta entonces, la torre vigila."
@@ -2703,8 +2703,8 @@ Press {key} to look under the grate,Press {key} to look under the grate,Pulsa {k
 Light the dead lamp beside Old Wick. Conjure at it: any element will do.,Light the dead lamp beside Old Wick. Conjure at it: any element will do.,Enciende la farola apagada junto al viejo Wick. Conjura sobre ella: vale cualquier elemento.
 "Light more dead lamps, and see which way their light goes. There is one down on the wall street, and one on the high terrace.","Light more dead lamps, and see which way their light goes. There is one down on the wall street, and one on the high terrace.","Enciende más farolas apagadas y mira hacia dónde se va su luz. Hay una abajo, en la calle de la muralla, y otra en la terraza alta."
 All the trails run straight. Find the place where they cross.,All the trails run straight. Find the place where they cross.,Todos los rastros van rectos. Busca el sitio donde se cruzan.
-"Nit's way into the court: the house by the bell tower, and out of its back door.","Nit's way into the court: the house by the bell tower, and out of its back door.","El camino de Nit al patio: la casa junto a la torre de la campana y su puerta trasera."
-"Light a lamp in the court, and strike them while they drink its light.","Light a lamp in the court, and strike them while they drink its light.","Enciende una farola del patio y ataca mientras se beben su luz."
+"Nit's way into the court: the house by the bell tower, and out of its back door.","Nit's way into the court: the house by the bell tower, and out of its back door.",El camino de Nit al patio: la casa junto a la torre de la campana y su puerta trasera.
+"Light a lamp in the court, and strike them while they drink its light.","Light a lamp in the court, and strike them while they drink its light.",Enciende una farola del patio y ataca mientras se beben su luz.
 Look under the broken grate.,Look under the broken grate.,Mira bajo la reja rota.
 Old Wick will wait for you at his lamp. Tell him when you want to try again.,Old Wick will wait for you at his lamp. Tell him when you want to try again.,El viejo Wick te espera junto a su farola. Dile cuándo quieres volver a intentarlo.
 The light slips down into the ground. In the dark you might see where it goes.,The light slips down into the ground. In the dark you might see where it goes.,La luz se escurre hacia el suelo. A oscuras quizá verías adónde va.
@@ -2876,17 +2876,17 @@ The bell in the clay,The bell in the clay,La campana en el barro
 A bell is a sound you have to draw. That is the whole difficulty.,A bell is a sound you have to draw. That is the whole difficulty.,Una campana es un sonido que hay que dibujar. Ahí está toda la dificultad.
 See this curve? A finger wider and it would sing like a goose.,See this curve? A finger wider and it would sing like a goose.,¿Ves esta curva? Un dedo más ancha y cantaría como una oca.
 Press {key} to enter: {place},Press {key} to enter: {place},Pulsa {key} para entrar: {place}
-"You throw magic? Then look down there. A bell, nine days cooling, and its clay won't come off. With hammers we lose one in three. But a ball strikes one place, once, and leaves the rest alone. That is all this trade asks of a hand.","You throw magic? Then look down there. A bell, nine days cooling, and its clay won't come off. With hammers we lose one in three. But a ball strikes one place, once, and leaves the rest alone. That is all this trade asks of a hand.","¿Tú lanzas magia? Pues mira ahí abajo. Una campana, nueve días enfriándose, y el barro no se suelta. A martillazos perdemos una de cada tres. Pero una bola da en un sitio, una vez, y deja en paz lo demás. Este oficio no le pide más a una mano."
+"You throw magic? Then look down there. A bell, nine days cooling, and its clay won't come off. With hammers we lose one in three. But an orb strikes one place, once, and leaves the rest alone. That is all this trade asks of a hand.","You throw magic? Then look down there. A bell, nine days cooling, and its clay won't come off. With hammers we lose one in three. But an orb strikes one place, once, and leaves the rest alone. That is all this trade asks of a hand.","¿Tú lanzas magia? Pues mira ahí abajo. Una campana, nueve días enfriándose, y el barro no se suelta. A martillazos perdemos una de cada tres. Pero un orbe da en un sitio, una vez, y deja en paz lo demás. Este oficio no le pide más a una mano."
 I'll free it,I'll free it,Yo la saco
 How is it done?,How is it done?,¿Cómo se hace?
 "Where the clay has cracked, it glows: the bronze under it is still hot. Strike there and the piece falls. Strike sound clay and you waste your breath. Strike bare bronze and you nick my bell; three nicks and it goes back to the fire. Any element will do. Not any shape.","Where the clay has cracked, it glows: the bronze under it is still hot. Strike there and the piece falls. Strike sound clay and you waste your breath. Strike bare bronze and you nick my bell; three nicks and it goes back to the fire. Any element will do. Not any shape.","Donde el barro se ha agrietado, brilla: el bronce de debajo sigue caliente. Da ahí y el trozo cae. Si das en barro sano, no haces nada. Si das en el bronce desnudo, me dejas una muesca; con tres, la campana vuelve al fuego. Sirve cualquier elemento. Cualquier forma, no."
 "Walk round it, take your time. Tam won't turn the table until you have the knack.","Walk round it, take your time. Tam won't turn the table until you have the knack.","Dale la vuelta, sin prisa. Tam no girará la mesa hasta que le cojas el truco."
 "The glowing cracks, and nothing else. Mind the bronze.","The glowing cracks, and nothing else. Mind the bronze.",Las grietas que brillan y nada más. Cuidado con el bronce.
-"There she is. Now do what I've been shouting at you not to do. One ball, on the bronze, of the element you like best. It keeps the voice of the first thing that strikes it.","There she is. Now do what I've been shouting at you not to do. One ball, on the bronze, of the element you like best. It keeps the voice of the first thing that strikes it.","Ahí la tienes. Ahora haz lo que te he estado gritando que no hicieras. Una bola, en el bronce, del elemento que más te guste. Se queda con la voz de lo primero que la golpea."
+"There she is. Now do what I've been shouting at you not to do. One orb, on the bronze, of the element you like best. It keeps the voice of the first thing that strikes it.","There she is. Now do what I've been shouting at you not to do. One orb, on the bronze, of the element you like best. It keeps the voice of the first thing that strikes it.","Ahí la tienes. Ahora haz lo que te he estado gritando que no hicieras. Un orbe, en el bronce, del elemento que más te guste. Se queda con la voz de lo primero que la golpea."
 "Hear that? That one will outlive us both. Come, give me your hand. You throw well, but you throw with your shoulder. Look: it starts here.","Hear that? That one will outlive us both. Come, give me your hand. You throw well, but you throw with your shoulder. Look: it starts here.","¿Oyes eso? Esa nos va a enterrar a los dos. Ven, dame la mano. Lanzas bien, pero lanzas con el hombro. Mira: empieza aquí."
 "Not one nick. My mother nicked her first four. Come, give me your hand. You throw well, but you throw with your shoulder. Look: it starts here.","Not one nick. My mother nicked her first four. Come, give me your hand. You throw well, but you throw with your shoulder. Look: it starts here.","Ni una muesca. Mi madre les hizo muescas a las cuatro primeras. Ven, dame la mano. Lanzas bien, pero lanzas con el hombro. Mira: empieza aquí."
-"Learn from him (ball mastery, +{xp} experience)","Learn from him (ball mastery, +{xp} experience)","Aprender de él (maestría de bola, +{xp} de experiencia)"
-Ottar taught you to throw: your ball has grown.,Ottar taught you to throw: your ball has grown.,Ottar te ha enseñado a lanzar: tu bola ha crecido.
+"Learn from him (orb mastery, +{xp} experience)","Learn from him (orb mastery, +{xp} experience)","Aprender de él (maestría de orbe, +{xp} de experiencia)"
+Ottar taught you to throw: your orb has grown.,Ottar taught you to throw: your orb has grown.,Ottar te ha enseñado a lanzar: tu orbe ha crecido.
 "They hung it in the belfry by the market. When it rings I stop the hammers, so I can hear it.","They hung it in the belfry by the market. When it rings I stop the hammers, so I can hear it.","La han colgado en el campanario, junto al mercado. Cuando suena, paro los martillos para oírla."
 "You have a founder's hand. If magic ever bores you, there's a leather apron on that hook.","You have a founder's hand. If magic ever bores you, there's a leather apron on that hook.","Tienes mano de fundidor. Si algún día te aburre la magia, en ese gancho hay un delantal de cuero."
 I've heard what you do with that magic of yours. Not near my bells.,I've heard what you do with that magic of yours. Not near my bells.,"Ya me han contado lo que haces con esa magia tuya. Cerca de mis campanas, no."
@@ -2902,7 +2902,7 @@ It hums after. As if it were still breathing.,It hums after. As if it were still
 "Dry, and very far away. I like it. I don't know why, but I like it.","Dry, and very far away. I like it. I don't know why, but I like it.","Seca, y muy lejana. Me gusta. No sé por qué, pero me gusta."
 That's it! It falls by itself!,That's it! It falls by itself!,¡Eso es! ¡Cae sola!
 That clay is sound. Look for the glow!,That clay is sound. Look for the glow!,Ese barro está sano. ¡Busca el brillo!
-"Not like that! A ball: one blow, one place!","Not like that! A ball: one blow, one place!","¡Así no! Una bola: ¡un golpe, un sitio!"
+"Not like that! An orb: one blow, one place!","Not like that! An orb: one blow, one place!","¡Así no! Un orbe: ¡un golpe, un sitio!"
 My bell!,My bell!,¡Mi campana!
 "The clay! The clay, not the bronze!","The clay! The clay, not the bronze!","¡Al barro! ¡Al barro, no al bronce!"
 One more like that and it goes back to the fire!,One more like that and it goes back to the fire!,¡Otra como esa y vuelve al fuego!
@@ -2914,6 +2914,6 @@ Not a scratch!,Not a scratch!,¡Ni un rasguño!
 Other way!,Other way!,¡Al revés!
 And back!,And back!,¡Y vuelta!
 The new bell? It rings by itself now and then. I haven't told Ottar. I think it likes the view.,The new bell? It rings by itself now and then. I haven't told Ottar. I think it likes the view.,¿La campana nueva? De vez en cuando suena sola. A Ottar no se lo he dicho. Creo que le gustan las vistas.
-"A ball at each crack that glows, and none on the bare bronze.","A ball at each crack that glows, and none on the bare bronze.",Una bola en cada grieta que brille y ninguna en el bronce.
-"The bell is out. Throw one ball at it, of the element you like, and let it ring.","The bell is out. Throw one ball at it, of the element you like, and let it ring.","La campana ya está fuera. Lánzale una bola, del elemento que quieras, y deja que suene."
+"An orb at each crack that glows, and none on the bare bronze.","An orb at each crack that glows, and none on the bare bronze.",Un orbe en cada grieta que brille y ninguno en el bronce.
+"The bell is out. Throw one orb at it, of the element you like, and let it ring.","The bell is out. Throw one orb at it, of the element you like, and let it ring.","La campana ya está fuera. Lánzale un orbe, del elemento que quieras, y deja que suene."
 The bell has a voice. Talk to Ottar in the foundry.,The bell has a voice. Talk to Ottar in the foundry.,La campana ya tiene voz. Habla con Ottar en la fundición.

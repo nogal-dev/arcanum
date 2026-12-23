@@ -285,7 +285,7 @@ func _hazards(dt: float) -> void:
 	var P := player
 	var dmg := 10 * pow(1.12, Rules.zone_levels(zone.id)[1])
 	var ring := func(x: float, y: float, r: float, t: float, el: String) -> void:
-		Run.TE.append({"kind": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": t, "total": t, "el": el, "form": "ball", "dmg": dmg, "hazard": true})
+		Run.TE.append({"kind": "ring", "x": x, "y": y, "x2": 0.0, "y2": 0.0, "r": r, "w": 0.0, "t": t, "total": t, "el": el, "form": "orb", "dmg": dmg, "hazard": true})
 	var hz = z.get("hazard")
 	if hz == "rockfall" or hz == "eruption":
 		Run.haz_t -= dt

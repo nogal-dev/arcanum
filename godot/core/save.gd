@@ -11,13 +11,14 @@ var d: Dictionary = {}
 var slot := 0
 
 ## Settings shared by all slots.
-var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "orb", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
+var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "sphere", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
 
 
 func _ready() -> void:
 	d = fresh()
 	var s = _read_json("user://settings.json")
 	if s is Dictionary: settings.merge(s, true)
+	if settings.health == "orb": settings.health = "sphere"      # (its name up to v0.100)
 	if settings.lang != "": TranslationServer.set_locale(settings.lang)
 	Gendered.wrap_all()
 
@@ -29,7 +30,7 @@ func fresh() -> Dictionary:
 	return {
 		"v": 2, "started": false,
 		"xp": xp, "picks": {}, "off": [], "lvl": 1, "cxp": 0, "nodes": [],
-		"slots": [{"el": null, "form": "ball"}, {"el": null, "form": null}, {"el": null, "form": null}, {"el": null, "form": null}],
+		"slots": [{"el": null, "form": "orb"}, {"el": null, "form": null}, {"el": null, "form": null}, {"el": null, "form": null}],
 		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
 		"troubles": {}, "notes": [], "warned": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
@@ -63,6 +64,7 @@ func load_slot(n: int) -> void:
 func use(s: Variant, n: int) -> void:
 	var f := fresh()
 	if s is Dictionary:
+		s = _orbs(s)
 		var xp: Dictionary = f.xp.duplicate()
 		xp.merge(s.get("xp", {}), true)
 		f.merge(s, true)
@@ -74,6 +76,18 @@ func use(s: Variant, n: int) -> void:
 	if not d.get("race") or not RaceData.RACES.has(d.race): d.race = "human"
 	slot = n
 	Rules.reset_announced()
+
+
+## The orb was called ball up to v0.100: wherever an older save names it ("ball", "fire:ball"), it is read as the orb.
+func _orbs(v: Variant) -> Variant:
+	if v is Dictionary:
+		var out := {}
+		for k in v: out[_orbs(k)] = v[k] if k == "name" else _orbs(v[k])
+		return out
+	if v is Array: return v.map(_orbs)
+	if (v is String or v is StringName) and v.contains("ball") and not v.contains(" "):
+		return ":".join(Array(v.split(":")).map(func(p): return "orb" if p == "ball" else p))
+	return v
 
 
 func save() -> void:

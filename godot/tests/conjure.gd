@@ -133,12 +133,12 @@ func _absorb() -> void:
 	await t.step(75)
 	await t.shot("v060-blessings-long.png")
 	var want: Dictionary = TroubleData.BLESSINGS[int(Save.d.bless_offer.opts[1])]
-	var before := Rules.mods_for("fire", "ball")
+	var before := Rules.mods_for("fire", "orb")
 	Conjure.choose("1")
 	t.check(not Conjure.offering() and Conjure.active().size() == 1 and Conjure.active()[0].id == want.id, "the one picked is taken")
-	var after := Rules.mods_for("fire", "ball")
+	var after := Rules.mods_for("fire", "orb")
 	t.check(absf(after[want.stat] - before[want.stat] - want.v) < .001, "and it changes the fire spells (%s %+.2f)" % [want.stat, want.v])
-	t.check(Rules.mods_for("water", "ball")[want.stat] == Rules.mods_for("water", "ball")[want.stat] and absf(Rules.mods_for("water", "ball")[want.stat] - before[want.stat]) < .5, "only fire's")
+	t.check(Rules.mods_for("water", "orb")[want.stat] == Rules.mods_for("water", "orb")[want.stat] and absf(Rules.mods_for("water", "orb")[want.stat] - before[want.stat]) < .5, "only fire's")
 	# again from the same place: no second blessing
 	await _conjure()
 	t.check(not Conjure.offering(), "one place never gives two blessings")
@@ -156,7 +156,7 @@ func _absorb() -> void:
 	Conjure.choose("0")
 	t.check(Conjure.active().size() == 2, "a different one joins it")
 	Save.d.played += TroubleData.BLESS_TIME + 1
-	t.check(Conjure.active().is_empty() and Rules.mods_for("fire", "ball")[want.stat] < before[want.stat] + want.v - .1, "and they run out")
+	t.check(Conjure.active().is_empty() and Rules.mods_for("fire", "orb")[want.stat] < before[want.stat] + want.v - .1, "and they run out")
 
 
 func _nothing() -> void:
@@ -210,7 +210,7 @@ func _statuses() -> void:
 ## v0.60.4: wind's status is Eroded, a flat amount more on every hit (rationed for held forms), and a softer push.
 func _wind() -> void:
 	await _start()
-	var mods := Rules.mods_for("wind", "ball").duplicate()
+	var mods := Rules.mods_for("wind", "orb").duplicate()
 	mods.crit = -1.0
 	var a := Enemy.make("pebble", Run.P.position + Vector2(300, 0), 5, "normal")
 	var b := Enemy.make("pebble", Run.P.position + Vector2(300, 60), 5, "normal")
@@ -219,12 +219,12 @@ func _wind() -> void:
 	t.check(absf(a.wind_dmg - want) < .001, "eroding adds %.2f to every hit (3, grown with damage and wind mastery)" % a.wind_dmg)
 	t.check(a.st.wind >= 2.99, "and lasts 3 seconds: %.1f" % a.st.wind)
 	t.check(a.kx * a.kx + a.ky * a.ky < 60.0 * 60.0, "the push is softer: %.0f" % Vector2(a.kx, a.ky).length())
-	var fm := Rules.mods_for("fire", "ball").duplicate()
+	var fm := Rules.mods_for("fire", "orb").duplicate()
 	fm.crit = -1.0
 	var ha: float = a.hp
 	var hb: float = b.hp
-	Combat.hit_enemy(a, 10, "fire", fm, {"form": "ball", "no_status": true, "no_proc": true})
-	Combat.hit_enemy(b, 10, "fire", fm, {"form": "ball", "no_status": true, "no_proc": true})
+	Combat.hit_enemy(a, 10, "fire", fm, {"form": "orb", "no_status": true, "no_proc": true})
+	Combat.hit_enemy(b, 10, "fire", fm, {"form": "orb", "no_status": true, "no_proc": true})
 	var extra: float = (ha - a.hp) - (hb - b.hp)
 	t.check(absf(extra - a.wind_dmg * Combat.taken_mult(a, true)) < .01, "any element's hit on an eroded creature does %.2f more" % extra)
 	ha = a.hp

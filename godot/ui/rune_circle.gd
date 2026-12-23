@@ -3,7 +3,7 @@ extends Control
 ## The circle of runes (runeCircle in the browser's ui.ts), drawn on a 400×400 square scaled to fit.
 ## kind "el": the elements, your first element at the heart, the other three base elements on a triangle around it,
 ## each element made from two others exactly between its parents (the three made from two outer elements on the ring,
-## the three made with your first element halfway along its spokes). kind "fo": the forms, the ball at the heart.
+## the three made with your first element halfway along its spokes). kind "fo": the forms, the orb at the heart.
 ## Each line is drawn in the colour of the parent it comes from. A rune is dark until you learn it, flares the first
 ## time it is seen lit on the cover, glows brighter as its mastery grows, and pulses past base mastery. Mastery shows
 ## as points orbiting the rune (runeOrbit). pick: inside the book, runes are buttons (unknown ones show "?"), the
@@ -82,7 +82,7 @@ func layout() -> void:
 		var i0 := COMPASS.find(_heart)
 		_outer = [3, 1, 2].map(func(k): return COMPASS[(i0 + k) % 4])
 	else:
-		_heart = "ball"
+		_heart = "orb"
 		_outer = FORM_RING.duplicate()
 	_pos[_heart] = Vector2(CX, CY)
 	var angs := [-90.0, 30.0, 150.0]

@@ -13,7 +13,7 @@ func run(runner) -> void:
 	var panel: DebugPanel = t.main.debug
 	panel.open()
 	await t.step(2)
-	_setup(panel, [["fire", "ball", ""], ["earth", "lance", ""], ["water", "nova", ""], ["lightning", "chain", "frost"]], 12, "first")
+	_setup(panel, [["fire", "orb", ""], ["earth", "lance", ""], ["water", "nova", ""], ["lightning", "chain", "frost"]], 12, "first")
 	await t.shot("v050-panel.png")
 	panel._apply()
 	panel.close()
@@ -33,7 +33,7 @@ func run(runner) -> void:
 	await t.step(1)
 	world.test_input = {"slots": [false, false, false, false], "aim": aim}
 	await t.step(9)
-	await t.shot("v050-ball-lance-chain.png")
+	await t.shot("v050-orb-lance-chain.png")
 	var hp1: float = Run.E.reduce(func(a, e): return a + e.hp, 0.0)
 	t.check(hp1 < hp0, "the spells hurt the creatures: %.0f damage" % (hp0 - hp1))
 	t.check(Run.cds[0] > 0 and Run.cds[1] > 0, "the slots are cooling down")
@@ -64,12 +64,12 @@ func run(runner) -> void:
 	await t.step(2)
 	t.use_device(Controls.Device.PAD)
 	var dir: Vector2 = (e.position - P.position).normalized()
-	var near := Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(6)) * 260, "ball")
+	var near := Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(6)) * 260, "orb")
 	t.check(near.distance_to(e.position) < 1, "aim assist takes a stick 6° off onto the creature")
-	var far := Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(25)) * 260, "ball")
+	var far := Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(25)) * 260, "orb")
 	t.check(far.distance_to(e.position) > 30, "but not one 25° off")
 	Save.settings.aimAssist = false
-	near = Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(6)) * 260, "ball")
+	near = Controls.spell_aim(P.position, P.position + dir.rotated(deg_to_rad(6)) * 260, "orb")
 	t.check(near.distance_to(e.position) > 10, "switched off, the stick aims exactly")
 	Save.settings.aimAssist = true
 	var trap := Controls.spell_aim(P.position, P.position + Vector2.UP * 260, "trap")

@@ -35,7 +35,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.world.VILLAGER_LINES.wenna', 'data.world.VILLAGER_LINES.ilse', 'data.world.ZONES.cinder.npcs', 'data.world.ZONES.rime.npcs',
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
   'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG.sand.desc',  // sand is Mired, a slow only (v0.60.3)
-  'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.BALL_SIG.wind', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
+  'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.ORB_SIG.wind', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
   'data.magic.ELEMENTS.water.miles.3',  // Geyser is Upwelling, the name kept for steam's conjuring (v0.86.1)
   'data.magic.EL_POOL.1',  // the status by its name in the option texts (v0.60.5)
 
@@ -52,7 +52,8 @@ function cmp(a, b, p) {
     else cmp(a[k], b[k], `${p}.${k}`);
   }
 }
-// Through JSON, as Godot sees it: keys holding undefined disappear.
-cmp(JSON.parse(JSON.stringify(T)), G, "data");
+// Through JSON, as Godot sees it: keys holding undefined disappear. The browser's ball is Godot's orb (v0.100.1).
+const orbs = t => t.replace(/\b([Aa]) ball\b/g, (_, a) => `${a}n orb`).replace(/\bBALL_SIG\b/g, 'ORB_SIG').replace(/\bball(s?)\b/g, 'orb$1').replace(/\bBall(s?)\b/g, 'Orb$1');
+cmp(JSON.parse(orbs(JSON.stringify(T))), G, "data");
 if (diffs.length) { console.log(`${diffs.length} difference(s):\n  ` + diffs.join('\n  ')); process.exit(1); }
 console.log(`The data tables match: ${Object.keys(MODULES).length} modules and ${Object.keys(T.maps).length} zone maps.`);

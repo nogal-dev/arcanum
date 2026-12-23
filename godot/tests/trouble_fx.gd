@@ -49,7 +49,7 @@ func _hits() -> void:
 		Run.trouble.v = 50.0
 		Run.TX.clear()
 		for i in 14:
-			if i % 3 == 0: Troubles.hit(Run.trouble.ent, .001, el, "ball")
+			if i % 3 == 0: Troubles.hit(Run.trouble.ent, .001, el, "orb")
 			await t.step(1)
 		await t.shot("fx-hit-%s.png" % el)
 
@@ -60,7 +60,7 @@ func _out() -> void:
 	Run.trouble.peak = 60.0
 	await t.step(60)
 	Run.trouble.v = 1.0
-	Troubles.hit(Run.trouble.ent, 100, "water", "ball")
+	Troubles.hit(Run.trouble.ent, 100, "water", "orb")
 	Run.open_deed = {}
 	Run.card = {}
 	t.check(Save.d.troubles.farmfire.state == "done", "put out")

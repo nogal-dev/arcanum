@@ -58,7 +58,7 @@ func _data() -> void:
 	TranslationServer.set_locale(was if was != "" else "es")
 
 
-## In the game: seeing it opens its page; its ball, taken, writes down that attack; the count goes up when it falls.
+## In the game: seeing it opens its page; its orb, taken, writes down that attack; the count goes up when it falls.
 func _live() -> void:
 	await t.from_save("mid", "quarry")
 	Save.d.beasts = {}
@@ -72,10 +72,10 @@ func _live() -> void:
 	for i in 40:
 		await t.step(10)
 		t.player().hp = 100
-		if Bestiary.points("imp", "fire", "ball") > 0: break
-	t.check(Bestiary.points("imp", "fire", "ball") >= 1 and Bestiary.stage("imp") == Bestiary.FACED, "its ball reached you: faced (%d points)" % Bestiary.points("imp", "fire", "ball"))
+		if Bestiary.points("imp", "fire", "orb") > 0: break
+	t.check(Bestiary.points("imp", "fire", "orb") >= 1 and Bestiary.stage("imp") == Bestiary.FACED, "its orb reached you: faced (%d points)" % Bestiary.points("imp", "fire", "orb"))
 	e.hp = 1
-	Combat.hit_enemy(e, 50, "water", Rules.mods_for("water", "ball"))
+	Combat.hit_enemy(e, 50, "water", Rules.mods_for("water", "orb"))
 	await t.step(3)
 	t.check(Bestiary.beaten("imp") == 1 and int(Bestiary.rec("imp").lv) == 3, "defeated once, at level 3")
 	# each kind of attack remembers who cast it
@@ -95,22 +95,22 @@ func _live() -> void:
 
 ## Points: a hit 1, a dodge or a block 2, a perfect one 3; understanding all and defeating it once teaches its magic, once.
 func _learn() -> void:
-	await t.from_save("new", "quarry", Vector2.ZERO, {"levels": {"fire": 2, "ball": 2}})
+	await t.from_save("new", "quarry", Vector2.ZERO, {"levels": {"fire": 2, "orb": 2}})
 	Save.d.beasts = {}
-	Bestiary.faced("imp", "fire", "ball", BestiaryData.HIT)
-	Combat.dodged("fire", "ball", false, "imp")
-	Combat.dodged("fire", "ball", true, "imp")
-	t.check(Bestiary.points("imp", "fire", "ball") == 6, "a hit, a dodge and a perfect dodge: 1 + 2 + 3 = %d" % Bestiary.points("imp", "fire", "ball"))
-	Bestiary.faced("imp", "frost", "ball", 5)
+	Bestiary.faced("imp", "fire", "orb", BestiaryData.HIT)
+	Combat.dodged("fire", "orb", false, "imp")
+	Combat.dodged("fire", "orb", true, "imp")
+	t.check(Bestiary.points("imp", "fire", "orb") == 6, "a hit, a dodge and a perfect dodge: 1 + 2 + 3 = %d" % Bestiary.points("imp", "fire", "orb"))
+	Bestiary.faced("imp", "frost", "orb", 5)
 	t.check(Bestiary.rec("imp").atk.size() == 1, "an attack it doesn't have is not written")
-	Combat.dodged("fire", "ball", true, "imp")
-	Combat.dodged("fire", "ball", true, "imp")
-	t.check(Bestiary.reads("imp", "fire", "ball") and Bestiary.stage("imp") == Bestiary.FACED, "its attack understood, but it hasn't been defeated")
+	Combat.dodged("fire", "orb", true, "imp")
+	Combat.dodged("fire", "orb", true, "imp")
+	t.check(Bestiary.reads("imp", "fire", "orb") and Bestiary.stage("imp") == Bestiary.FACED, "its attack understood, but it hasn't been defeated")
 	var f0: float = Save.d.xp.fire
-	var b0: float = Save.d.xp.ball
+	var b0: float = Save.d.xp.orb
 	Bestiary.fell(Enemy.make("imp", Vector2.ZERO, 4))
 	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD, "defeated: understood")
-	t.check(Save.d.xp.fire - f0 >= BestiaryData.GAIN and Save.d.xp.ball - b0 >= BestiaryData.GAIN, "it taught fire (+%.0f) and ball (+%.0f)" % [Save.d.xp.fire - f0, Save.d.xp.ball - b0])
+	t.check(Save.d.xp.fire - f0 >= BestiaryData.GAIN and Save.d.xp.orb - b0 >= BestiaryData.GAIN, "it taught fire (+%.0f) and orb (+%.0f)" % [Save.d.xp.fire - f0, Save.d.xp.orb - b0])
 	f0 = Save.d.xp.fire
 	Bestiary.fell(Enemy.make("imp", Vector2.ZERO, 5, "elite"))
 	t.check(Save.d.xp.fire == f0 and Bestiary.rec("imp").elite == 1 and Bestiary.beaten("imp") == 2, "only once; the elite is counted apart")
@@ -121,7 +121,7 @@ func _learn() -> void:
 	t.check(Bestiary.stage("thug") == Bestiary.UNDERSTOOD and is_equal_approx(x0, Save.d.xp.values().reduce(func(a, b): return a + b, 0.0)), "a thug understood teaches no magic")
 	f0 = Save.d.xp.fire
 	for i in 4:
-		Bestiary.faced("cultist", "fire", "ball", 3)
+		Bestiary.faced("cultist", "fire", "orb", 3)
 		Bestiary.faced("cultist", "fire", "lance", 3)
 	Bestiary.fell(Enemy.make("cultist", Vector2.ZERO, 4))
 	t.check(Bestiary.stage("cultist") == Bestiary.UNDERSTOOD and Save.d.xp.fire > f0, "a cultist of fire teaches fire")
@@ -134,7 +134,7 @@ func _learn() -> void:
 	Save.save()
 	Save.load_slot(3)
 	Rules.invalidate()
-	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.reads("imp", "fire", "ball") and Bestiary.beaten("imp") == 2, "the pages are in the save")
+	t.check(Bestiary.stage("imp") == Bestiary.UNDERSTOOD and Bestiary.reads("imp", "fire", "orb") and Bestiary.beaten("imp") == 2, "the pages are in the save")
 
 
 ## The masters' own mechanics are written down when your magic shows them; dying to one counts.
@@ -163,7 +163,7 @@ func _signs() -> void:
 	e.aggro = true
 	e.cd = .3
 	t.check(Foretell.near(e) == 0, "no sign for an attack you don't understand")
-	for i in 4: Bestiary.faced("imp", "fire", "ball", 3)
+	for i in 4: Bestiary.faced("imp", "fire", "orb", 3)
 	t.check(Foretell.near(e) > .3, "once understood, its sign comes before the attack (%.2f)" % Foretell.near(e))
 	e.cd = 1.5
 	t.check(Foretell.near(e) == 0, "not too soon")
@@ -174,7 +174,7 @@ func _signs() -> void:
 	Save.settings.foretell = false
 	t.check(Foretell.near(e) == 0, "nor with the option off")
 	Save.settings.foretell = true
-	# seen in the world: a nova, a ball, a wave and a lance about to come
+	# seen in the world: a nova, an orb, a wave and a lance about to come
 	for q in [["brute", Vector2(120, -10)], ["imp", Vector2(200, 0)], ["devil", Vector2(190, 0)], ["archer", Vector2(210, 0)]]:
 		var b := _lone(q[0], q[1])
 		await t.step(2)

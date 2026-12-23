@@ -25,7 +25,7 @@ func run(runner) -> void:
 	await t.shot("book-1-idle.png")
 	Spells.cast_slot(0, Run.P.position.x, Run.P.position.y - 200)
 	await t.step(3)
-	t.check(Run.book_form == "ball" and Run.book_lit > .8, "a cast opens the book at its page and lights it")
+	t.check(Run.book_form == "orb" and Run.book_lit > .8, "a cast opens the book at its page and lights it")
 	await t.shot("book-2-cast.png")
 	t.check(Run.P.pose == "cast", "a cast puts the other hand forward")
 	await t.step(60)

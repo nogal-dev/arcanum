@@ -6,12 +6,12 @@
  "zone": "hub",
  "levels": {
   "fire": 1,
-  "ball": 1
+  "orb": 1
  },
  "slots": [
   {
    "el": "fire",
-   "form": "ball"
+   "form": "orb"
   },
   {
    "el": null,

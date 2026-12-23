@@ -62,7 +62,7 @@ for (const name of ['ELEMENTS', 'FORMS']) {
   for (const k of ['status', 'tag', 'desc']) for (const m of b.matchAll(new RegExp(`"${k}":"([^"]+)"`, 'g'))) used.set(m[1], `magic_data ${name}`);
   for (const m of b.matchAll(/"miles":(\[\[.*?\]\])\}/g)) for (const x of JSON.parse(m[1]).flat()) if (typeof x === 'string') used.set(x, `magic_data ${name} miles`);
 }
-for (const name of ['BALL_SIG', 'LANCE_SIG']) for (const m of block(data, name).matchAll(/"desc":"([^"]+)"/g)) used.set(m[1], `magic_data ${name}`);
+for (const name of ['ORB_SIG', 'LANCE_SIG']) for (const m of block(data, name).matchAll(/"desc":"([^"]+)"/g)) used.set(m[1], `magic_data ${name}`);
 for (const name of ['EL_POOL', 'FORM_POOL', 'SHIELD_POOL']) {
   const i = data.indexOf(`const ${name} := [`);
   for (const m of data.slice(i, data.indexOf('\n]', i)).matchAll(/"\w+","([^"]+)"\]/g)) used.set(m[1], `magic_data ${name}`);

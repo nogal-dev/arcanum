@@ -51,7 +51,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 
 | Taller | Gesto | Forma |
 |---|---|---|
-| Fundición | Golpear | Bola |
+| Fundición | Golpear | Orbe |
 | Trefilería | Perforar, estirar | Lanza |
 | Hornos | Cocer por igual | Nova |
 | Soplador | Mantener el calor | Canalización |
@@ -82,7 +82,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 **Cómo lo haría (propuesta):**
 - **Dónde:** la sala de forja está debajo de la Rueda. Es siempre el mismo sitio y cada trabajo la coloca de otra manera.
 - **Se lee sin texto:** cada puesto se pone del color de lo que pide y se le ve ir a peor (el metal que se apaga, la caldera que tiembla). Nada de barras sobre la cabeza.
-- **Cualquier hechizo del elemento vale, y la forma es tu ventaja:** una bola llega desde lejos por encima de una mesa, una lanza da a dos hornos en fila, una nova a los de alrededor, y una zona que se queda mantiene caliente un puesto mientras vas a otro.
+- **Cualquier hechizo del elemento vale, y la forma es tu ventaja:** un orbe llega desde lejos por encima de una mesa, una lanza da a dos hornos en fila, una nova a los de alrededor, y una zona que se queda mantiene caliente un puesto mientras vas a otro.
 - **Si fallas no se pierde el trabajo:** la pieza sale peor pagada y puedes repetir. Con prisa, pero sin castigo.
 - **Sube por partes:** primero dos puestos y dos elementos; luego más puestos, piezas que hay que llevar en las manos de uno a otro (ya se puede coger y empujar), un derivado que hace falta (vapor, acero) y gente cruzándose.
 - **Otros trabajos del mismo estilo:** mantener la presión de unas calderas con agua y fuego; sujetar una campana con viento mientras la bajan; apagar los incendios de un taller sin mojar la pólvora.
