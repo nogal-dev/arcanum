@@ -8,12 +8,13 @@ Hoy ninguna criatura común reacciona distinto a un elemento que a otro. Con est
 
 Reglas:
 
-- **Una reacción es algo que pasa, no más daño.** Sin porcentajes, sin inmunidades y sin elementos que curen o enfaden a nadie. Si una casilla está vacía, tu hechizo hace lo de siempre, con su estado y sus combos.
-- **Ir con un solo elemento no castiga.** El fuego, la tierra y el viento sirven contra seis de las siete naturalezas; el agua, contra cuatro.
+- **Su propio elemento la aviva** (dueño, 23 de diciembre). Lo mejor es siempre pegarle con otra cosa. Es la única reacción mala, y es la misma para todas.
+- **Una reacción es algo que pasa, no más daño ni menos.** Sin porcentajes, sin inmunidades y sin curarlas. Si una casilla está vacía, tu hechizo hace lo de siempre, con su estado y sus combos.
+- **Con un solo elemento se puede ganar en cualquier sitio.** En la zona de tu elemento cuesta algo más, y lo lógico es empezar por otro camino.
 - **La provoca el golpe que deja estado**, como los combos. La salpicadura de una bola no la provoca.
-- **Una vez cada 6 segundos** por criatura y reacción, para que nadie se quede clavado sin fin.
+- **Una vez cada 6 segundos** por criatura y reacción, para que nadie se quede clavado sin fin. Aviva, una vez cada 10, para que quien empieza con un solo elemento no lo pague en cada golpe.
 
-## Las seis reacciones
+## Las reacciones: seis buenas y una mala
 
 Son pocas a propósito, para reconocerlas en plena pelea.
 
@@ -25,20 +26,23 @@ Son pocas a propósito, para reconocerlas en plena pelea.
 | **Agrieta** | Durante 3 segundos, el siguiente golpe que reciba la aturde 0,8 segundos |
 | **Contagia** | El estado que le has dejado salta a dos criaturas cercanas |
 | **Arrastra** | El empujón la lleva el doble de lejos |
+| **Aviva** (la mala) | Su siguiente ataque llega en la mitad de tiempo |
 
 **Corta** es mi favorita, porque da otro uso a las señales rojas del Bestiario: comprendes un ataque, lo ves venir y puedes pararlo. Fuera de ese momento (0,6 segundos) no hace nada especial.
+
+**Aviva** se nota sin ser cruel: una criatura que ataca cada 2 segundos gana un segundo cada 10, más o menos un ataque más de cada diez. No pega más fuerte, y ese ataque se esquiva como cualquier otro.
 
 ## La tabla
 
 | | Brasa | Piedra | Agua | Escarcha | Aire | Hierro | Planta |
 |---|---|---|---|---|---|---|---|
-| **Fuego** | | Agrieta ¹ | Encoge | Corta | Contagia | Encoge | Contagia |
-| **Agua** | Corta | Frena | | | Encoge | Agrieta ² | |
-| **Tierra** | Encoge | Agrieta | Frena | Agrieta | Frena | Agrieta | |
-| **Viento** | Arrastra | Encoge | Arrastra | Arrastra | Corta | | Encoge |
-| **Acero** | | Agrieta | | Agrieta | | | Corta |
-| **Planta** | | Frena | Encoge | | | | |
-| **Escarcha** | Frena | | Frena | | | Agrieta ² | Frena |
+| **Fuego** | *Aviva* | Agrieta ¹ | Encoge | Corta | Contagia | Encoge | Contagia |
+| **Agua** | Corta | Frena | *Aviva* | | Encoge | Agrieta ² | |
+| **Tierra** | Encoge | *Aviva* | Frena | Agrieta | Frena | Agrieta | |
+| **Viento** | Arrastra | Encoge | Arrastra | Arrastra | *Aviva* | | Encoge |
+| **Acero** | | Agrieta | | Agrieta | | *Aviva* | Corta |
+| **Planta** | | Frena | Encoge | | | | *Aviva* |
+| **Escarcha** | Frena | | Frena | *Aviva* | | Agrieta ² | Frena |
 | **Relámpago** | | | Contagia | | | Contagia | |
 | **Vapor** | | | | Encoge | | Frena | |
 | **Arena** | Encoge | | | | Frena | | |
@@ -49,10 +53,10 @@ Son pocas a propósito, para reconocerlas en plena pelea.
 El porqué de cada una:
 
 - **Brasa:** el agua la apaga un momento, la tierra y la arena la cubren, la escarcha la entumece y el viento se la lleva como una chispa.
-- **Piedra:** se parte a golpes de tierra y acero, el agua la vuelve pesada, el viento la desgasta y las raíces se le meten en las grietas.
+- **Piedra:** se parte a golpes de acero o si la calientas mucho, el agua la vuelve pesada, el viento la desgasta y las raíces se le meten en las grietas.
 - **Agua:** el fuego la hierve y mengua, la tierra la hace barro, el viento la dispersa, la escarcha la espesa, la planta se la bebe y el rayo pasa de una a otra.
 - **Escarcha:** el fuego deshace lo que preparaba, los golpes la rajan, el viento la hace resbalar y el vapor la derrite.
-- **Aire:** el agua, la tierra y la arena le pesan, otro viento le deshace el giro y la llama viaja con él.
+- **Aire:** el agua, la tierra y la arena le pesan y la llama viaja con él.
 - **Hierro:** el fuego lo ablanda, la tierra lo abolla, el rayo salta de uno a otro y el vapor lo oxida.
 - **Planta:** arde y contagia, el viento la deshoja, el acero la poda y la escarcha la adormece.
 
@@ -75,24 +79,34 @@ El porqué de cada una:
 
 ## Cuánto sirve cada elemento
 
-| Elemento | Naturalezas | Criaturas comunes, de 28 |
-|---|---|---|
-| Fuego | 6 | 22 |
-| Agua | 4 | 18 (15 sin ayuda del fuego) |
-| Tierra | 6 | 25 |
-| Viento | 6 | 23 |
-| Acero | 3 | 9 |
-| Planta | 2 | 9 |
-| Escarcha | 4 | 12 (9 sin ayuda del fuego) |
-| Relámpago | 2 | 7 |
-| Vapor | 2 | 6 |
-| Arena | 2 | 10 |
+| Elemento | Naturalezas | Criaturas comunes, de 28 | Aviva a |
+|---|---|---|---|
+| Fuego | 6 | 22 | Brasa (4) |
+| Agua | 4 | 18 (15 sin ayuda del fuego) | Agua (4) |
+| Tierra | 5 | 20 | Piedra (5) |
+| Viento | 5 | 17 | Aire (6) |
+| Acero | 3 | 9 | Hierro (3) |
+| Planta | 2 | 9 | Planta (1) |
+| Escarcha | 4 | 12 (9 sin ayuda del fuego) | Escarcha (3) |
+| Relámpago | 2 | 7 | — |
+| Vapor | 2 | 6 | — |
+| Arena | 2 | 10 | — |
 
-Comprobado zona por zona: los cuatro elementos base tienen alguna reacción en todos los caminos y mazmorras, menos el fuego en la Forja (salvo contra sus gólems) y el agua en el Archivo. Ese hueco lo dejaría: son las mazmorras de su propio elemento.
+Con un solo elemento base, no tienes ninguna reacción buena aquí:
+
+- **Fuego:** la Forja de Ascuas, menos contra sus gólems.
+- **Agua:** el Archivo Anegado. En la Marisma Salada sí tiene, y allí nada se aviva con agua.
+- **Tierra:** la Cantera Piedragrís y las profundidades del Corazón de Piedra.
+- **Viento:** el Risco Tormenta, la Loma Solana, el Risco de la Horca y la Aguja del Cielo. Es el más perjudicado, porque hay muchas criaturas de aire.
+
+El resto de caminos y mazmorras tiene algo para los cuatro. En la Loma y en la Horca (niveles 4 a 7) ya puedes llevar otro elemento.
+
+**Hay que avisar al que empieza.** Hoy los cuatro caminos son de nivel 1 a 5, y Tobin te manda a cualquiera. Le pondría una frase según tu primer elemento, por ejemplo: «Con fuego, yo no empezaría por el Camino de Ceniza».
 
 ## Cómo se aprende
 
 - La primera vez que pasa, sale la palabra sobre la criatura («Agrieta») y se escribe en su página, en **Lo que has descubierto**, como ya se hace con los señores.
+- Aviva se ve distinta: la criatura se enciende en su color y su página lo escribe como aviso.
 - Mientras falte alguna, la página deja una sola pregunta («¿Qué le hará el agua?»), nunca la respuesta.
 - Lo que descubres vale para toda la naturaleza: si sabes que el agua corta a un diablillo, lo sabes también de un ceniciento.
 - **No hace falta para comprender la criatura.** Si no, habría que probar elementos que aún no tienes.
@@ -100,13 +114,13 @@ Comprobado zona por zona: los cuatro elementos base tienen alguna reacción en t
 
 ## Lo que me preocupa
 
-1. **El juego se hace más fácil.** Todas las reacciones te ayudan, y ya es fácil. Por eso duran poco y Corta exige acertar el momento. Lo compensaría en el arreglo de la dificultad que tienes pendiente, no aquí.
-2. **Puede ser mucho a la vez:** estados, combos, firmas y ahora reacciones. Seis palabras es lo máximo que metería.
-3. **Agrieta es control.** Con tierra, que ya aturde, puede ser demasiado contra piedra. Es lo primero que probaría.
+1. **El juego se hace más fácil.** Casi todas las reacciones te ayudan, y ya es fácil. Aviva empuja un poco hacia el otro lado. Las buenas duran poco y Corta exige acertar el momento. Lo compensaría en el arreglo de la dificultad que tienes pendiente, no aquí.
+2. **Puede ser mucho a la vez:** estados, combos, firmas y ahora reacciones. Siete palabras es lo máximo que metería.
+3. **Agrieta es control.** Con tierra, que ya aturde, puede ser demasiado contra escarcha y hierro. Es lo primero que probaría.
 
 ## Lo que tienes que decidir tú
 
 - **¿Corta con momento justo, o siempre que toque?** Recomiendo el momento justo.
-- **¿El Halcón es de aire o de carne?** Lo he puesto de aire para que en el Risco haya más donde elegir.
+- **¿El Halcón es de aire o de carne?** Lo he puesto de aire: así el Risco Tormenta es de verdad la zona del viento.
 - **¿Las de carne y hueso sin nada?** Recomiendo que sí: hacen de descanso y separan a la gente de los elementales.
 - **Planta solo tiene una criatura.** La dejaría igualmente: servirá cuando haya un bosque.
