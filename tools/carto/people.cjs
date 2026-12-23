@@ -52,6 +52,8 @@ const TOWN = [
   ['foundry_lad', { t: 'npcBoyTop', col: 'red' }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
   // the glassworks' (v0.102)
   ['glass_girl', { t: 'npcGirlTop', col: 'blue' }],
+  // the proving house's (v0.103)
+  ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],

@@ -83,12 +83,12 @@ func _process(dt: float) -> void:
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
-		if moved == null: moved = Glassworks.home(n.id)
+		if moved == null: moved = Commission.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
-		var speed := 210.0 if Lamps.hurry(n.id) or Glassworks.home(n.id) != null else KarmaData.SLIDE
+		var speed := 210.0 if Lamps.hurry(n.id) or Commission.home(n.id) != null else KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
 		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:
@@ -160,7 +160,7 @@ func _process(dt: float) -> void:
 			look = toward.angle()
 			if _stage == "remembered": me.to = home + toward * KarmaData.STEP
 			elif _stage == "famous": me.to = home + toward * KarmaData.STEP * 2
-		var busy = Glassworks.facing(n.id)
+		var busy = Commission.facing(n.id)
 		if busy != null and me.at.distance_to(home) < 6 and Run.talk_to != n.id: look = busy
 		# a word as you come near
 		var near: bool = d < KarmaData.NEAR
@@ -347,13 +347,13 @@ func _draw_labels() -> void:
 		if not _people.has(n.id):
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))
-		if Glassworks.facing(n.id) != null and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
+		if Commission.facing(n.id) != null and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
 		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
 		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:
 			Look.wtext(L, f, 13, tr("Press {key} to talk").format({"key": Controls.prompt("interact")}), at + Vector2(0, 52), Color("#ffd76a"))
 		# A reward waiting with this person: a gold "!" bobbing over their name.
-		if not Quests.ready(n.id).is_empty():
+		if not Quests.ready(n.id).is_empty() and me.get("say_t", 0.0) <= 0:      # (not over what they are saying)
 			var by := at + Vector2(0, -60 + sin(Run.time * 4) * 3)
 			L.draw_circle(by, 11, Color("#1b1638"))
 			L.draw_arc(by, 11, 0, TAU, 24, Color("#ffd76a"), 2, true)

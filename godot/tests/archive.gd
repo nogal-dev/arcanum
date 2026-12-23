@@ -683,6 +683,16 @@ func _mirror() -> void:
 	await t.shot("v104-room-mist.png")
 	Combat.hit_enemy(Archive.w.baths.e, 10, "fire", {}, {"form": "orb"})
 	t.check(Archive.w.baths.fog == 0, "and one of fire dries it")
+	# whoever you are, that is who you see
+	for who in [["dwarf", "red"], ["orc", "green"]]:
+		Save.d.race = who[0]
+		Save.d.robe = who[1]
+		f = await _look("mirror")
+		await t.tap("conjure")
+		await t.step(30)
+		await t.shot("v104-mirror-%s.png" % who[0])
+		for i in 2: await t.tap("ui_cancel")
+		await t.step(3)
 
 
 func _books() -> void:

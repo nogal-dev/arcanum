@@ -27,10 +27,10 @@ Escarcha, en cualquier sala: hiela el agua y se anda por encima (movimiento gene
 
 ## El secreto: el espejo empañado (vapor; aprobado por el dueño el 22 de diciembre)
 
-En los baños de los monjes hay un espejo grande, una bañera vacía y las tuberías rotas: ya no sale agua caliente. **Vapor** lo empaña y aparece lo que alguien dibujó con el dedo, como en el espejo de un cuarto de baño: tres libros, en orden. En la estantería de al lado, los libros llevan esos dibujos en el lomo. Tirar de los tres en ese orden la aparta, y detrás está el cofre que ya tiene esta mazmorra (Resonancia). El orden cambia en cada partida.
+En los baños de los monjes hay un espejo grande, una bañera vacía y las tuberías rotas: ya no sale agua caliente. **Vapor** lo empaña y aparece lo que alguien dibujó con el dedo, como en el espejo de un cuarto de baño: cuatro signos, con puntos que dicen el orden. En la estantería de al lado, nueve libros llevan signos así en el lomo. Tirar de los cuatro en ese orden la aparta, y detrás está el cofre que ya tiene esta mazmorra (Resonancia). Los signos y el orden cambian en cada partida. **Desde la v0.104 los dos se miran de frente, a pantalla completa** (`vista-de-frente.md`).
 
 - **Los demás** enseñan algo: el agua resbala, la escarcha lo cubre entero de blanco y no se lee, el fuego lo seca.
-- Indicio de siempre: al acercarte, tu aliento empaña un trocito, asoma un trazo y se borra.
+- Indicio de siempre: tu aliento empaña un trocito, abajo en el medio, y asoma un libro abierto dibujado con el dedo. Ningún trozo de signo.
 
 Descartado: un libro con las páginas pegadas que el vapor despegaba (el dueño no lo conocía: una solución que hay que saber de antes no sirve).
 
@@ -57,7 +57,7 @@ En reserva: una noria movida por el agua. Se cambió por las esclusas porque se 
 1. La primera mitad: el agua, el escritorio, los depósitos, la nave y el atajo. **Hecho en la v0.91**, con arte provisional.
 2. La segunda mitad: las esclusas, los estantes que flotan con su botón, y los baños con el espejo. **Hecho en la v0.93**, con arte provisional.
 3. El Archivista y su sala. **Hecho en la v0.94**, con arte provisional.
-4. Pedir las piezas al Cartógrafo. **Listas, sin montar en el juego:** suelos, muros y niveles (v1000), estanterías (v1003) y mecanismos (v1005). Falta el canal. Las instrucciones están en su carpeta, `instructions/drowned-archive.md`.
+4. Pedir las piezas al Cartógrafo. **Listas, sin montar en el juego:** suelos, muros y niveles (v1000), estanterías (v1003), mecanismos (v1005), el canal (v1006) y los baños (v1007; el espejo, la estantería y la bañera, desde arriba, **ya puestos en la v0.104**). Las escenas de frente (espejo, estantería, signos y libro) llegarán como archivos sueltos. Su rastrillo (`archivePortcullis`, 4,8 de ancho) quizá sirva también para los atajos de la mina, que esperan una reja en pie. Las instrucciones están en su carpeta, `instructions/drowned-archive.md`.
 
 Decidido al construir, abierto a cambios cuando se juegue:
 

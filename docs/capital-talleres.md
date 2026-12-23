@@ -72,7 +72,7 @@ Al cerrar, las tuberías siguen temblando, hacia la Corona. Esto solo era una fu
 ## Orden
 
 1. **Hecho (v0.99).** El barrio, para recorrerlo, con sus ruidos, sus norias y su gente. La avenida se abre al acabar la misión de las farolas. La noria del molino cerrado está parada: la misión puede hacerla girar.
-2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`).
+2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`). **Hecho (v0.103): la casa de pruebas** (`capital-pruebas.md`).
 3. La misión hasta el molino.
 4. La cloaca y la decisión.
 

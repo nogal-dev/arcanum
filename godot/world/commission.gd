@@ -6,12 +6,22 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 
 
 ## What each asks of you now, for the Journal and the pinned card.
-static func now(id: String) -> String: return Glassworks.now() if id == GlassData.QUEST else Foundry.now()
+static func now(id: String) -> String: return Glassworks.now() if id == GlassData.QUEST else Proving.now() if id == ProofData.QUEST else Foundry.now()
+
+
+## Where someone stands while there is work, and which way they look at it; null when they are at their usual place.
+static func home(id: String) -> Variant:
+	var at = Glassworks.home(id)
+	return at if at != null else Proving.home(id)
+static func facing(id: String) -> Variant:
+	var a = Glassworks.facing(id)
+	return a if a != null else Proving.facing(id)
 
 
 static func talk(npc: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var said := Foundry.talk(npc, n, close, reopen)
-	return said if not said.is_empty() else Glassworks.talk(npc, n, close, reopen)
+	if said.is_empty(): said = Glassworks.talk(npc, n, close, reopen)
+	return said if not said.is_empty() else Proving.talk(npc, n, close, reopen)
 
 
 static func start(id: String) -> void:
