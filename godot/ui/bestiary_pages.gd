@@ -53,9 +53,9 @@ static var _at := 0
 ## The page is built again with every card you pick: the list stays where it was, with the picked card in view. (Once laid
 ## out: until then its height isn't known, and following the focus would throw it to the end.)
 static func _keep_place(left: Control) -> void:
-	await left.get_tree().process_frame
-	await left.get_tree().process_frame
-	if not is_instance_valid(left): return
+	for i in 2:
+		await left.get_tree().process_frame
+		if not is_instance_valid(left): return  # (another page took its place meanwhile)
 	var sc: ScrollContainer = left.get_parent().get_parent()
 	sc.scroll_vertical = _at
 	for c in left.find_children("*", "Button", true, false):

@@ -190,6 +190,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	else: text = T("Go and use what you know. Enemies who use other magic will teach you more than I can.")
 	# her own first lesson, if you ask: what your element does to a creature made of it (docs/naturalezas.md)
 	if NatureData.TALES.has(d.get("first", "")): opts.append({"label": T(NatureData.ASK_MAREN), "fn": func():
+		People.add("maren", "tale")
 		Run.dialog_next = _say(n, T(NatureData.TALES[d.first]), [{"label": T("Farewell"), "fn": close}])
 		reopen.call()})
 	opts.append({"label": T("Farewell"), "fn": close})

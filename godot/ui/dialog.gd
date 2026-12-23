@@ -205,6 +205,7 @@ func close() -> void:
 func _show() -> void:
 	var d := Quests.talk(_npc, close, _show)
 	if not visible: return
+	People.hear(d.text)
 	_c = Color(d.c)
 	_initial = String(d.name).left(1)
 	_theirs.texture = portrait(d.get("portrait", _npc))

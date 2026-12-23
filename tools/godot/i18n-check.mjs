@@ -1,11 +1,11 @@
-// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv or bestiary.csv: every literal
+// Lists the player-facing strings of the Godot version that have no row in godot/i18n/strings.csv, bestiary.csv or people.csv: every literal
 // passed to tr(), TranslationServer.translate() or Run.txt(), plus the data names shown through tr(variable)
 // (elements, forms, combos). Usage: node tools/godot/i18n-check.mjs   (exit 1 when something is missing)
 import fs from 'node:fs';
 import path from 'node:path';
 
 const keys = new Set();
-for (const line of ['strings', 'bestiary'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
+for (const line of ['strings', 'bestiary', 'people'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));
@@ -33,6 +33,8 @@ for (const f of ['forge_data', 'deep_data', 'hearth_data', 'grip_data', 'archive
   const one = l.match(/^const [A-Z_]+ := "([^"]+)"/), row = l.match(/^\t"\w+": "([^"]+)",?$/);
   if (one || row) used.set((one || row)[1], f);
 }
+// the people of the Journal: every text of theirs that is a sentence or a name ("line" is said elsewhere)
+for (const m of fs.readFileSync('godot/data/people_data.gd', 'utf8').matchAll(/^(?!##).*$/gm)) for (const w of m[0].matchAll(/"((?:[^"\\]|\\.)*)"/g)) if (/[ A-Z]/.test(w[1])) used.set(w[1].replace(/\\"/g, '"'), 'people_data');
 // what creatures are made of (world/natures.gd): every sentence or word that starts with a capital
 for (const m of fs.readFileSync('godot/data/nature_data.gd', 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], 'nature_data');
 // creature names, kinds of control, seals (shown through tr(variable))
