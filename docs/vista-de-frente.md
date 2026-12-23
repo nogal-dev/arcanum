@@ -12,7 +12,7 @@ El juego se ve desde arriba, y hay cosas que solo se entienden de frente: un esp
 
 ## Los baños del Archivo Anegado
 
-**El espejo.** Te ves con tu raza, tu túnica y tu capa (los retratos ya existen). Tu aliento sale solo, en el medio, delante de tu boca, y **no enseña ningún trozo de signo**: solo un par de los puntos de debajo, que son iguales en todas las partidas. Avisa de que el espejo se empaña y esconde algo, pero no se puede resolver con él. El vapor lo empaña y salen cuatro, con uno, dos, tres y cuatro puntos. El vaho dura unos **15 segundos** (ahora 45) y se va delante de ti; se puede empañar otra vez. No se para mientras miras.
+**El espejo.** Te ves con tu raza, tu túnica y tu capa (los retratos ya existen). Tu aliento sale solo, abajo en el medio, y descubre **un libro abierto dibujado con el dedo** (idea del dueño): dice que el espejo se empaña y que esto va de libros, sin enseñar ningún trozo de signo. No se puede resolver con él. El vapor lo empaña y salen cuatro, con uno, dos, tres y cuatro puntos. El vaho dura unos **15 segundos** (ahora 45) y se va delante de ti; se puede empañar otra vez. No se para mientras miras.
 
 **Los signos.** Fuera el pez, la luna y la llave: eran tan distintos que no había nada que recordar. En su lugar, nueve signos en tres familias que se parecen: cuencos, lunas y tridentes. Salen **cuatro**, distintos en cada partida: siempre dos de una misma familia y uno de cada una de las otras dos (idea del dueño). Así no basta con recordar «dos lunas»: hay que saber cuál iba antes. No más de cuatro: es memoria y orden, no una locura.
 
