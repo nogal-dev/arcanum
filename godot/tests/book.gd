@@ -158,6 +158,18 @@ func _keys() -> void:
 	await t.tap("book_journal")
 	await t.step(30)
 	t.check(not _book().visible and Run.mode == "play", "J again closes the book")
+	# the real key: the buttons of a page would take it for themselves
+	await _key(KEY_TAB)
+	await t.step(20)
+	t.check(_book().visible and _book().mode == "open" and _book().sec == "journal", "Tab opens the book where you left it")
+	await _key(KEY_TAB)
+	await t.step(30)
+	t.check(not _book().visible and Run.mode == "play", "and shuts it")
+	await _key(KEY_ESCAPE)
+	await t.step(20)
+	await _key(KEY_TAB)
+	await t.step(20)
+	t.check(_book().mode == "open", "from the cover, it opens it")
 	await _open("spells", "make")
 	await _pad(JOY_BUTTON_B)
 	await t.step(30)
@@ -215,7 +227,8 @@ func _make() -> void:
 	await t.step(3)
 	_click("made:fire:orb")
 	await t.step(2)
-	t.check(Save.d.slots[3].el == "fire" and Save.d.slots[0].el == "frost", "one on another key changes places with it")
+	t.check(Save.d.slots[3].el == "fire" and Save.d.slots[0].el == "fire", "the same one can be on two keys")
+	Save.d.slots[0].el = "frost"
 	# a pair already made isn't made again
 	_click("create")
 	await t.step(2)
@@ -223,7 +236,8 @@ func _make() -> void:
 	await t.step(2)
 	_click("pick:form:orb")
 	await t.step(2)
-	t.check(not _has("make"), "you can't make it twice")
+	t.check(_has("make") and not main.birth.visible, "it isn't made twice, only carried")
+	await t.shot("v109-already.png")
 	_click("pick:el:lightning")
 	await t.step(2)
 	Save.d.slots[2] = {"el": null, "form": null, "inf": null, "carry": []}
@@ -366,18 +380,34 @@ func _first() -> void:
 	for b in main.menus._center.find_children("*", "Button", true, false):
 		if b.get_meta("key", "") == "first:water": b.pressed.emit()
 	await t.step(20)
-	t.check(main.birth.visible and not Save.d.started, "choosing water makes your first spell")
-	await _until(func(): return main.birth.ready_now())
-	await t.step(30)
-	await t.shot("v105-first.png")
-	main.birth.close()
-	await t.step(10)
-	t.check(Run.mode == "play" and Save.d.slots[0].el == "water" and Spellbook.made("water", "orb"), "and then the game begins")
+	t.check(not main.birth.visible and Run.mode == "play" and Save.d.slots[0].el == "water" and Spellbook.made("water", "orb"), "the game begins with your first spell already yours")
+	await t.shot("v109-first.png")
+	# four of the same, from the first minute
+	await _open("spells", "make")
+	await t.shot("v109-spells.png")
+	for i in [1, 2, 3]:
+		_click("change:%d" % i)
+		await t.step(2)
+		if i == 1: await t.shot("v109-choose.png")
+		_click("made:water:orb")
+		await t.step(2)
+	t.check(Save.d.slots.all(func(s): return s.el == "water" and s.form == "orb"), "the same spell on your four keys")
+	await t.shot("v109-four.png")
 
 
 ## Drawn frames (t.step counts physics steps, and several can go by in one of these).
 func _frames(n: int) -> void:
 	for i in n: await main.get_tree().process_frame
+
+
+func _key(k: Key) -> void:
+	for down in [true, false]:
+		var e := InputEventKey.new()
+		e.keycode = k
+		e.physical_keycode = k
+		e.pressed = down
+		Input.parse_input_event(e)
+		await _frames(3)
 
 
 func _pad(b: JoyButton) -> void:

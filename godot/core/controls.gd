@@ -24,6 +24,7 @@ const DEFAULTS := {
 	"cast_4": [["4"], ["pad:9"]],                 # left shoulder
 	"interact": [["E"], ["pad:2"]],               # X
 	"book": [["Escape"], ["pad:6"]],              # Start
+	"book_open": [["Tab"], []],                   # the book open where you left it, and shut again
 	"book_journal": [["J"], []],
 	"book_spells": [["T"], []],
 	"book_self": [["C"], []],
@@ -103,7 +104,7 @@ func reset_bindings() -> void:
 
 
 ## Keys whose names are words, said in the player's language (the rest are letters and symbols).
-const KEY_WORDS := ["Space", "Escape", "Shift", "Enter", "Up", "Down", "Left", "Right", "Backspace"]
+const KEY_WORDS := ["Space", "Escape", "Shift", "Enter", "Up", "Down", "Left", "Right", "Backspace", "Tab"]
 
 
 ## How a binding is shown: key names as they are (words translated), mouse buttons and controller buttons by name.

@@ -28,7 +28,8 @@ const CARRY := "Carry it"
 const CHANGE := "Change"
 const CHOOSE := "Choose"
 const CHANGE_H := "Change spell"
-const CHANGE_HINT := "The spells you have made. One you carry on another key changes places with this one."
+const CHOOSE_H := "Choose a spell"
+const CHANGE_HINT := "The spells you have made. You can carry the same one on several keys."
 const MANY := {"": "All of them", "orb": "Orbs", "chain": "Chains", "lance": "Lances", "wave": "Waves", "nova": "Novas", "channel": "Streams",
 	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps"}
 const NO_KEY := "On no key"

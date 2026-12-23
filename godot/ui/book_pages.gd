@@ -264,7 +264,7 @@ static func _change_button(i: int, full: bool) -> Button:
 	var b := Kit.button(T(SpellData.CHANGE if full else SpellData.CHOOSE), func():
 		book.slot_sel = i
 		var s: Dictionary = Save.d.slots[i]
-		book.show_page("swap", "made:%s:%s" % [s.el, s.form] if full else "new"), "btn", 14)
+		book.show_page("swap", "made:%s:%s" % [s.el, s.form] if full else _first_made()), "btn", 14)
 	b.name = "change"
 	b.set_meta("key", "change:%d" % i)
 	b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
@@ -382,10 +382,9 @@ static func _make_page() -> Control:
 		var l := Kit.label(T(SpellData.ALREADY).format({"name": Spellbook.title(el, form)}), 15, Look.MUT, Look.BODY_ITALIC)
 		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
 		row.add_child(l)
-		if not Save.d.slots.any(func(s): return s.el == el and s.form == form):
-			var tk := Kit.button(T(SpellData.CARRY), func(): _place(el, form), "btn", 15)
-			tk.set_meta("key", "make")
-			row.add_child(tk)
+		var tk := Kit.button(T(SpellData.CARRY), func(): _place(el, form), "btn", 15)
+		tk.set_meta("key", "make")
+		row.add_child(tk)
 	else:
 		var mk := Kit.button(T(SpellData.JOIN), func(): book.birth.open(el, form, func(): _place(el, form)), "primary", 18)
 		mk.set_meta("key", "make")
@@ -405,20 +404,20 @@ static func _place(el: String, form: String) -> void:
 	book.show_page("put", "put:0")
 
 
+## Where the hand goes when a key is empty: the first of the spells you have made.
+static func _first_made() -> String:
+	for form in MagicData.FORM_IDS:
+		for e in MagicData.ELS:
+			if Spellbook.made(e, form) and Rules.unlocked(e) and Rules.unlocked(form): return "made:%s:%s" % [e, form]
+	return "new"
+
+
+## On this key, whatever the others carry: the same spell can be on all four (owner, 23 December).
 static func _put(i: int, el: String, form: String) -> void:
-	var there := -1
-	for j in 4:
-		if j != i and Save.d.slots[j].el == el and Save.d.slots[j].form == form: there = j
-	if there >= 0:
-		# you carry it on another key: the two change places, each with its infusion
-		var a: Dictionary = Save.d.slots[i]
-		Save.d.slots[i] = Save.d.slots[there]
-		Save.d.slots[there] = a
-	else:
-		var s: Dictionary = Save.d.slots[i]
-		if s.el and s.form: Spellbook.make(s.el, s.form)
-		s.el = el
-		s.form = form
+	var s: Dictionary = Save.d.slots[i]
+	if s.el and s.form: Spellbook.make(s.el, s.form)
+	s.el = el
+	s.form = form
 	Rules.invalidate()
 	Save.save()
 	book.slot_sel = i
@@ -447,7 +446,7 @@ static func _put_page() -> Control:
 ## Changing the spell on a key: the ones you have made, or a new one.
 static func _swap_page(i: int) -> Control:
 	var s: Dictionary = Save.d.slots[i]
-	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD), h2(T(SpellData.CHANGE_H)), hint(T(SpellData.CHANGE_HINT))])
+	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD), h2(T(SpellData.CHANGE_H if s.el and s.form else SpellData.CHOOSE_H)), hint(T(SpellData.CHANGE_HINT))])
 	var nb := Kit.button("+  " + T(SpellData.MAKE), func():
 		book.into = i
 		book.draft = {}
@@ -479,10 +478,8 @@ static func _swap_page(i: int) -> Control:
 		g.add_theme_constant_override("h_separation", roundi(Kit.px(8)))
 		g.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
 		for el in by[form]:
-			var at := -1
-			for j in 4:
-				if Save.d.slots[j].el == el and Save.d.slots[j].form == form: at = j
-			var b := _spell_row(el, form, _key(at) if at >= 0 else "", at == i, func(): _put(i, el, form), true)
+			var at := range(4).filter(func(j): return Save.d.slots[j].el == el and Save.d.slots[j].form == form)
+			var b := _spell_row(el, form, " · ".join(at.map(_key)), i in at, func(): _put(i, el, form), true)
 			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 			b.set_meta("key", "made:%s:%s" % [el, form])
 			g.add_child(b)

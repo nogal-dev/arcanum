@@ -14,7 +14,7 @@ const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.
 const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts (book pose)
 const PUT_AWAY := 4.0        # seconds with nothing going on before your grimoire goes back to your belt
 const TAKE := .34            # seconds it flies to your hand (a cast makes it twice as fast; no spell waits for it)
-const RETURN := .55          # and back to your belt
+const RETURN := .55          # and back to your belt (.3 when you break into a run)
 const LEAF := .2             # seconds it takes to open or shut
 const STRIDE := .3             # seconds per running stride (the run pose's hands swap)
 const WALK := 190.0
@@ -269,12 +269,13 @@ func needs_book(held := false) -> bool:
 ## Your grimoire between your belt and your hand: it flies over shut, and opens once it is there.
 func _carry_book(dt: float, held: bool) -> void:
 	_busy = PUT_AWAY if needs_book(held) else 0.0 if Grip.busy() else maxf(0, _busy - dt)
-	var to := 0.0 if _busy <= 0 else 1.0 if running else 2.0
+	# you run with both hands free (nothing is cast while running): in a hand that swings it would go back and forth
+	var to := 0.0 if _busy <= 0 or running else 2.0
 	var was := book_at
 	var quick := 2.0 if Run.book_lit > .5 else 1.0
 	# one leg at a time, so it never opens on the way
 	if to > book_at: book_at = minf(1.0, book_at + dt * quick / TAKE) if book_at < 1 else minf(to, book_at + dt * quick / LEAF)
-	elif to < book_at: book_at = maxf(maxf(1.0, to), book_at - dt / LEAF) if book_at > 1 else maxf(to, book_at - dt / RETURN)
+	elif to < book_at: book_at = maxf(maxf(1.0, to), book_at - dt / LEAF) if book_at > 1 else maxf(to, book_at - dt / (.3 if running else RETURN))
 	if was < 1 and book_at >= 1 and to > 1: Sound.play("page", position, -6)
 	elif was > 0 and book_at <= 0: Sound.play("book_close", position, -10)
 
@@ -341,12 +342,13 @@ func _draw_belt() -> void:
 
 
 ## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
-## its page when you change spells, fluttering while you hold one, closed while you run; your other hand casts.
+## its page when you change spells, fluttering while you hold one, on its way to your belt when you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
 	if book_at <= .08: return
 	var side := hand_side()
 	var key := pose + pose_var
+	var in_hand := "book1" if pose in ["rest", "run"] or Grip.busy() else key  # steady, though your hands swing as you run
 	var held := false
 	for c in Run.chan: held = held or c.on
 	var form = Run.book_form
@@ -358,12 +360,12 @@ func _draw_book() -> void:
 	var col := Color(MagicData.ELEMENTS[Run.gem_el].c) if Run.gem_el != null else Color.WHITE
 	if book_at < 1:
 		var sc: float = SIZE.get(race, 1.0)
-		var hand := palm(race, "book1" if pose == "rest" or Grip.busy() else key, "book")
+		var hand := palm(race, in_hand, "book")
 		HeldBook.flying(_book, HeldBook.palm_spot(hand, sc, side, 0.0), sc, side, smoothstep(0.0, 1.0, book_at), col if Run.gem_el != null else Color("#ffe2a0"),
 				HeldBook.growth(), HeldBook.ribbons())
 		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, Run.book_lit)
 		return
-	HeldBook.on_hands(_book, palm(race, key, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, book_at - 1,
+	HeldBook.on_hands(_book, palm(race, in_hand, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, book_at - 1,
 			str(form if form != null else "orb"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
 			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
 			Run.book_lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)

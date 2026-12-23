@@ -278,7 +278,7 @@ const ACTION_NAMES := {
 	"aim_up": "Aim up", "aim_down": "Aim down", "aim_left": "Aim left", "aim_right": "Aim right",
 	"cast_1": "Cast slot 1", "cast_2": "Cast slot 2", "cast_3": "Cast slot 3", "cast_4": "Cast slot 4",
 	"run": "Run", "dash": "Dash, briefly untouchable", "interact": "Interact",
-	"book": "Pause and the grimoire, or close a menu", "book_spells": "Spells", "book_self": "Self", "book_journal": "Journal",
+	"book": "Pause and the grimoire, or close a menu", "book_open": "Open the grimoire where you left it", "book_spells": "Spells", "book_self": "Self", "book_journal": "Journal",
 	"tab_prev": "Previous page of the book", "tab_next": "Next page of the book", "book_section": "Next section of the book", "conjure": "Conjure", "conjure_back": "Cancel: back one step, let go", "conjure_verb": "Conjuring: next choice", "debug": "Test panel",
 }
 
@@ -644,7 +644,7 @@ func _el_card(e: String) -> Button:
 	# the card grows to hold its text, whatever the language
 	m.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(Kit.px(180), m.get_combined_minimum_size().y))
 	b.set_meta("key", "first:" + e)
-	b.pressed.connect(func(): birth.open(e, "orb", _begin.bind(e)))  # your first spell
+	b.pressed.connect(_begin.bind(e))
 	return b
 
 

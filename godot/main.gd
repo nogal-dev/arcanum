@@ -143,6 +143,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)
 	elif e.is_action_pressed("debug"): debug.open()
 	elif e.is_action_pressed("book"): book.open_cover()
+	elif e.is_action_pressed("book_open"): book.open_section(book.sec)
 	elif e.is_action_pressed("book_spells"): book.open_section("spells")
 	elif e.is_action_pressed("book_self"): book.open_section("self", "tree" if Rules.points_free() > 0 else "")
 	elif e.is_action_pressed("book_journal"): book.open_section("journal")

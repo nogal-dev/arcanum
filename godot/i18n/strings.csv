@@ -3115,7 +3115,10 @@ You have already made it: {name}.,You have already made it: {name}.,Ya lo has cr
 Carry it,Carry it,Llevarlo
 Change,Change,Cambiar
 Change spell,Change spell,Cambiar hechizo
-The spells you have made. One you carry on another key changes places with this one.,The spells you have made. One you carry on another key changes places with this one.,"Los hechizos que has creado. Si uno ya está en otra tecla, cambia de sitio con este."
+The spells you have made. You can carry the same one on several keys.,The spells you have made. You can carry the same one on several keys.,Los hechizos que has creado. Puedes llevar el mismo en varias teclas.
+Choose a spell,Choose a spell,Elegir hechizo
+Open the grimoire where you left it,Open the grimoire where you left it,Abrir el grimorio por donde lo dejaste
+Tab,Tab,Tabulador
 Which one does it replace?,Which one does it replace?,¿A cuál sustituye?
 None for now,None for now,"A ninguno, de momento"
 All of them,All of them,Todos

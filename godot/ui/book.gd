@@ -186,6 +186,15 @@ func _restore_focus() -> void:
 	if bs: bs[0].grab_focus()
 
 
+## Tab shuts the book (from the cover, opens it): taken here, before it goes round the buttons.
+func _input(e: InputEvent) -> void:
+	if mode == "" or not visible or not e.is_action_pressed("book_open") or e.is_echo(): return
+	if birth.visible or NamePad.me.visible or get_viewport().gui_get_focus_owner() is LineEdit: return
+	if mode == "cover": open_section(sec)
+	else: close()
+	get_viewport().set_input_as_handled()
+
+
 func _unhandled_input(e: InputEvent) -> void:
 	if mode == "" or not visible: return
 	if e is InputEventKey and get_viewport().gui_get_focus_owner() is LineEdit and not e.is_action_pressed("ui_cancel"): return

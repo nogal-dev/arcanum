@@ -58,9 +58,23 @@ func part_ways() -> void:
 	t.check(P.book_at == 2, "it comes out when a creature notices you")
 	t.press("run")
 	t.press("move_right")
-	Run.fight = 2.0
-	await t.step(20)
-	t.check(P.book_at == 1 and P.pose == "run", "shut in your hand while you run from it")
+	for i in 12:
+		Run.fight = 2.0
+		await t.step(3)
+	t.check(P.book_at == 0 and P.pose == "run", "on your belt as soon as you run, even from it (%.2f)" % P.book_at)
+	t.release("run")
+	t.release("move_right")
+	await t.step(40)
+	t.check(P.book_at == 2, "and back in your hand when you stop")
+	# you cast and run at once: it is gone in half a second, not swinging with your hand until it is time to put it away
+	Run.fight = 0
+	Run.cds[0] = 0
+	Spells.cast_slot(0, P.position.x + 200, P.position.y)
+	await t.step(10)
+	t.press("run")
+	t.press("move_right")
+	took = await _until(func() -> bool: return P.book_at <= 0)
+	t.check(took <= 32, "cast and run: on your belt in half a second (%d frames)" % took)
 	t.release("run")
 	t.release("move_right")
 	await _until(func() -> bool: return P.book_at <= 0)
