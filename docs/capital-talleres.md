@@ -18,12 +18,12 @@
 
 ## Los encargos: cada forma es una herramienta
 
-Cada taller necesita **una forma**, y los elementos que pide su oficio (dueño, 23 de diciembre: no todo tiene que funcionar con todo). La campana es un golpe, y golpear puede cualquiera; el vidrio pide calor, y los hornos de barro también. Los demás, al diseñarlos.
+Cada taller necesita **una forma**, y los elementos que pide su oficio (dueño, 23 de diciembre: no todo tiene que funcionar con todo). La campana es un golpe, y golpear puede cualquiera; el vidrio pide calor, y los hornos de barro también. El ariete, un escudo con cuerpo; la placa, algo que atraviese el acero. **La magia es la herramienta del oficio, nunca el material** (se aprendió con la lanza).
 
 | Taller | Forma | Lo que haces |
 |---|---|---|
 | Fundición | Orbe | Romper el molde de barro por sus puntos débiles sin tocar la campana que hay dentro |
-| Trefilería | Lanza | Colocar a mano tres carros con aros y atravesarlos todos de un solo tiro, a lo largo de la nave |
+| Trefilería | Lanza | Colocar a mano tres carros con placas de acero y agujerearlas todas de un solo tiro, para que el cobre pase recto (`capital-trefileria.md`) |
 | Hornos de barro | Nova | Ponerte donde un solo estallido alcance las bocas de los tres hornos a la vez |
 | Soplador | Canalización | Mantener el chorro sobre el vidrio mientras gira, sin quemarlo ni dejar que se enfríe |
 | Casa de pruebas | Escudo | Aguantar el ariete que prueba los escudos, parándolo en su momento |
@@ -72,7 +72,7 @@ Al cerrar, las tuberías siguen temblando, hacia la Corona. Esto solo era una fu
 ## Orden
 
 1. **Hecho (v0.99).** El barrio, para recorrerlo, con sus ruidos, sus norias y su gente. La avenida se abre al acabar la misión de las farolas. La noria del molino cerrado está parada: la misión puede hacerla girar.
-2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`). **Hecho (v0.103): la casa de pruebas** (`capital-pruebas.md`).
+2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`). **Hecho (v0.103): la casa de pruebas** (`capital-pruebas.md`). **Hecho (v0.106): la casa del alambre** (`capital-trefileria.md`). Queda la nova, en los hornos.
 3. La misión hasta el molino.
 4. La cloaca y la decisión.
 

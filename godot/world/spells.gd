@@ -404,6 +404,7 @@ static func _line_hits(x: float, y: float, x2: float, y2: float, hw: float, d0 :
 
 
 static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
+	if Wireworks.takes(el, mods, Vector2(tx, ty)): return      # (through Yorre's ring, in the wire house)
 	var P := Run.P
 	var a0 := atan2(ty - P.y, tx - P.x)
 	var sd: float = MagicData.LANCE_SIG[el].dmg

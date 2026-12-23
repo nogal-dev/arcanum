@@ -88,11 +88,23 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 
 ## Pendiente: muros de contención (dueño, 23 de diciembre)
 
-Dentro de la ciudad, los escalones de la colina serán muros de piedra labrada, no riscos. Va en el mismo borrador del pedido que las escaleras. Los edificios grandes, en su propio mapa: `capital-edificios.md`.
+Dentro de la ciudad, los escalones de la colina serán muros de piedra labrada, no riscos. Va en el mismo pedido que las escaleras (comparación en `capital/walls.jpg`). Los edificios grandes, en su propio mapa: `capital-edificios.md`.
+
+**Hoy hay caídas que no se ven:** el Cartógrafo cambia el muro por una cuesta donde pasa una calle, y el juego sigue tratándolo como borde. Son unos 165 tramos de una casilla entre los dos barrios. Se arregla al redibujar, con el muro como trazo que sigue el círculo de la terraza; `world/heights.gd` tendrá que entender bordes en curva.
+
+**Piezas que ya están (Cartógrafo v1012):** el muro de terraza, `CARTO.strip('terraceWall', {path, branches, levels: 1|2, parapet, look: 'neat'|'rough', seed, px, shadow})`. El trazo es el borde de la caída, con el lado alto a la izquierda; devuelve lo que ocupan el remate y la cara, los machones, los contrafuertes y los sólidos (el pretil, bajo; los contrafuertes, altos). Las alturas siguen siendo nuestras. La boca de canal es `CARTO.stamp('terraceSpout', {w: 3.8–5.2, levels, look})`, con el lecho seco. Falta la escalera como trazo (v1013).
+
+**Pretiles** (dueño, 23 de diciembre): donde el muro tenga pretil no se puede saltar; donde no lo tenga, sí. Pretil solo en miradores y zonas ricas, para no quitar atajos. Hoy se salta desde cualquier borde.
 
 ## Pendiente: escaleras en diagonal (dueño, 23 de diciembre)
 
-Las escaleras del Cartógrafo solo giran de cuarto en cuarto, y junto a un canal o una avenida en diagonal quedan como una caja recta (`capital/stairs-diagonal.jpg`). Está en el borrador del pedido, `para-cartografo-capital-escaleras-y-casas.md` (en la carpeta del Cartógrafo, sin enviar), con las casas con terraza y jardín. Cuando lleguen, `world/heights.gd` tiene que admitir rampas en cualquier dirección: hoy solo conoce cuatro.
+Las escaleras del Cartógrafo solo giran de cuarto en cuarto, y junto a un canal o una avenida en diagonal quedan como una caja recta (`capital/stairs-diagonal.jpg`). Está en el pedido `para-cartografo-capital-escaleras-y-casas.md` (en la carpeta del Cartógrafo, enviado el 23 de diciembre), con la azotea de ciudad. Los jardines y las casas con media terraza ya salen con piezas que existen (`capital/gardens.jpg`). Cuando lleguen, `world/heights.gd` tiene que admitir rampas en cualquier dirección: hoy solo conoce cuatro.
+
+## Pendiente: casas con porche y casas en hilera (dueño, 23 de diciembre)
+
+- **Porche de madera:** algunas casas no tendrán la puerta a ras de la calle, sino sobre una tarima con techo y uno o dos peldaños. En los muelles, el barrio viejo, los pueblos y las aldeas; en los barrios ricos, peldaños y rellano de piedra.
+- **Casas que enganchan entre sí:** juntas de tejado, alturas distintas, casa de esquina, pasos por debajo y plantas que vuelan sobre la calle.
+- Están en el punto 5 del mismo pedido, añadido el 23 de diciembre. El porche ocupa calle: se deja sitio al redibujar.
 
 ## Dársenas redondas (dueño, 23 de diciembre)
 
