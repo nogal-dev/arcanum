@@ -44,12 +44,14 @@ const TOWN = [
   ['grocer', { t: 'npcMerchantTop', col: 'green' }], ['weigher', { t: 'npcScribeTop' }], ['bath_keeper', { t: 'npcHealerTop' }], ['carter', { t: 'npcCoachmanTop' }], ['bell_ringer', { t: 'npcMonkTop' }],
   ['fishwife', { t: 'npcFisherTop', col: 'blue' }], ['butcher', { t: 'npcButcherTop' }], ['juggler', { t: 'npcJesterTop' }], ['urchin', { t: 'npcUrchinTop' }],
   // the workshops' (v0.99)
-  ['founder', { t: 'npcSmithTop', race: 'dwarf' }], ['wiredrawer', { t: 'npcMinerTop' }], ['potter', { t: 'npcVillagerFTop', col: 'red' }], ['glassblower', { t: 'npcAlchemistTop' }],
+  ['founder', { t: 'npcSmithTop', race: 'dwarf' }], ['wiredrawer', { t: 'npcMinerTop' }], ['potter', { t: 'npcVillagerFTop', col: 'red' }], ['glassblower', { t: 'npcSmithTop', race: 'elf' }],
   ['prover', { t: 'npcMercenaryTop' }], ['wheel_master', { t: 'npcArtificerTop' }], ['wheel_apprentice', { t: 'npcGuildApprenticeTop' }], ['bargemaster', { t: 'npcShipCaptainTop' }],
   ['dyer', { t: 'npcVillagerFTop', col: 'blue' }], ['weaver', { t: 'npcElderWomanTop' }], ['joiner', { t: 'npcCarpenterTop' }], ['tanner', { t: 'npcCobblerTop' }],
   ['toolseller', { t: 'npcMerchantTop', col: 'red' }], ['canteen_cook', { t: 'npcCookTop' }], ['cutler', { t: 'npcVillagerTop', col: 'blue' }],
   // the foundry's (v0.100)
   ['foundry_lad', { t: 'npcBoyTop', col: 'red' }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
+  // the glassworks' (v0.102)
+  ['glass_girl', { t: 'npcGirlTop', col: 'blue' }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],

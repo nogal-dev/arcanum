@@ -18,7 +18,9 @@ extends Node2D
 ##   say     optional, the words of the prompt
 ##   push, pull   optional, both true: a puzzle's piece can go one way only. Pulling one never starts its puzzle again:
 ##           that belongs to the puzzle itself (a button in the floor as you come in, the owner's rule)
-## rocks: what is carried: {p, r, weighs, body, age, put}; put (Vector2) is called when it is set down.
+## rocks: what is carried: {p, r, weighs, body, age, put}; put (Vector2) is called when it is set down. Something of its
+## own (Ilvo's glass, v0.102) may add: draw (ci, p, size); place, called by the button instead of choosing a spot; prompt,
+## what the button would do now; dropped, called when a dash or a blow makes you drop it; delicate, so you may run with it.
 
 static var things: Array = []
 static var rocks: Array = []
@@ -33,6 +35,7 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 static func busy() -> bool: return not held.is_empty()
 static func pushing() -> bool: return busy() and held.what == "push"
 static func carrying() -> bool: return busy() and held.what == "carry"
+static func delicate() -> bool: return carrying() and held.rock.get("delicate", false)
 static func putting() -> bool: return carrying() and held.putting
 
 
@@ -127,6 +130,7 @@ static func press() -> void:
 			held.rock.body.collision_layer = 0
 		Sound.play("latch", Run.P.position)
 	elif pushing(): let_go()
+	elif held.rock.has("place"): held.rock.place.call()
 	elif not held.putting:
 		held.putting = true
 		_aim()
@@ -145,6 +149,7 @@ static func let_go() -> void:
 	if held.what == "push":
 		held = {}
 		return
+	if held.rock.has("place"): return
 	var P := Run.P
 	var a := (P.aim - P.position).angle()
 	for i in 12:
@@ -189,6 +194,10 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	for k in rocks: k.age += dt
 	if not busy(): return
 	if P.stun > 0 or P.frozen > 0 or Vector2(P.kx, P.ky).length() > GripData.KNOCK or P.hp <= 0 or dash:
+		if carrying() and held.rock.has("dropped"):
+			var k: Dictionary = held.rock
+			drop_rock(k)
+			k.dropped.call()
 		let_go()
 		return
 	if carrying():
@@ -258,7 +267,8 @@ func _draw() -> void:
 
 ## The mine's loose rocks have their pictures; the one you raise is drawn.
 static func _rock(ci: CanvasItem, k: Dictionary, p: Vector2, size: float, ground: bool) -> void:
-	if k.has("i"): MineArt.rock(ci, k.i, p, k.r, size, ground)
+	if k.has("draw"): k.draw.call(ci, p, size)
+	elif k.has("i"): MineArt.rock(ci, k.i, p, k.r, size, ground)
 	else: draw_rock(ci, p, k.r, size, ground)
 
 
@@ -303,6 +313,9 @@ class Words extends Node2D:
 		var key := {"key": Controls.prompt("interact")}
 		if Grip.pushing(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58 if Grip.held.way.y < .5 else -46))
 		elif Grip.putting(): _say(GripData.HERE, key, Run.P.position + Vector2(0, 58))
+		elif Grip.carrying() and Grip.held.rock.has("prompt"):
+			var s: String = Grip.held.rock.prompt.call()
+			if s != "": _say(s, key, Run.P.position + Vector2(0, 58))
 		elif Grip.carrying(): _say(GripData.PUT, key, Run.P.position + Vector2(0, 58))
 		elif Grip.target.get("what", "") == "carry": _say(GripData.LIFT, key, Grip.target.rock.p + Vector2(0, -Grip.target.rock.r - 22))
 		elif Grip.target.get("what", "") == "push" and Grip.target.thing.has("say"): _say(Grip.target.thing.say, key, Run.P.position + Vector2(0, -46))

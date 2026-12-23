@@ -1,0 +1,63 @@
+class_name Commission
+## What the workshops' commissions share (docs/capital-talleres.md): each is a quest of the kind "work", given by its
+## master, and at the end the master teaches you one level of its form, once.
+
+static func T(s: String) -> String: return TranslationServer.translate(s)
+
+
+## What each asks of you now, for the Journal and the pinned card.
+static func now(id: String) -> String: return Glassworks.now() if id == GlassData.QUEST else Foundry.now()
+
+
+static func talk(npc: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
+	var said := Foundry.talk(npc, n, close, reopen)
+	return said if not said.is_empty() else Glassworks.talk(npc, n, close, reopen)
+
+
+static func start(id: String) -> void:
+	Save.d.quests[id] = {"state": "active", "n": 0}
+	var pins: Array = Save.d.pinned.filter(func(x): return Save.d.quests.has(x) and Save.d.quests[x].state in ["active", "ready"])
+	if pins.size() < 3 and not pins.has(id): pins.append(id)
+	Save.d.pinned = pins
+	Run.toast(T("New quest: {name}.").format({"name": T(Quests.def(id).name)}), Color("#ffd76a"))
+	Save.save()
+
+
+## The work is done: its reward waits with whoever asked for it.
+static func ready(id: String) -> void:
+	Save.d.quests[id].state = "ready"
+	Run.toast(T("Quest completed: {name}. Go to {giver} to get your reward.").format({"name": T(Quests.def(id).name), "giver": T(Quests.giver_name(Quests.def(id).giver))}), Color("#ffd76a"), id)
+	Save.save()
+
+
+static func finish(id: String, form: String, said: String) -> void:
+	var q := Quests.def(id)
+	Save.d.quests[id].state = "done"
+	Save.d.pinned = Save.d.pinned.filter(func(x): return x != id)
+	Rules.gain_char_xp(q.xp)
+	# one more level of the form, whatever level it has (a workshop teaches once)
+	var lv := Rules.level_of(form)
+	var top := Rules.cum_of(form).size() - 1
+	if lv < top:
+		Save.d.xp[form] = maxf(Save.d.xp[form], Rules.cum_of(form)[mini(lv + 1, top)] - .01)
+		Rules.gain(form, .02, false)
+	Karma.word("workshops", "good", LampData.WORD.done)
+	Run.toast(T(said), Color("#ffd76a"))
+	Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))
+	Save.save()
+
+
+## Someone says a line where they stand.
+static func say(id: String, line: String) -> void:
+	if not Run.people.has(id): return
+	Run.people[id].bark = Run.time
+	Run.people[id].say = T(line)
+	Run.people[id].say_t = KarmaData.BARK_SECS
+
+
+## Nit, the boy of the lamps, works in the quarter afterwards: with Ilvo if you spoke up for him, sweeping for Ottar if you
+## said it was him, and nowhere if you kept quiet. Is he away from this place?
+static func absent(npc: String, zone: Zone) -> bool:
+	var nit: String = Lamps._d().nit if Lamps.state() == "done" else ""
+	if zone.id == "glass": return nit != "free" if npc == "urchin" else nit == "free" if npc == "glass_girl" else false
+	return zone.id == "foundry" and npc == "urchin" and nit != "accused"

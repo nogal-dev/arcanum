@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://chglydm01624i"
-path="res://.godot/imported/work-roof14.webp-733cf8fc078848d6e5586c14c426cb63.ctex"
+uid="uid://sjyf8sjrbjqm"
+path="res://.godot/imported/glass_girl.png-685a0e29545b0ba4b552601961854647.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/capital/work-roof14.webp"
-dest_files=["res://.godot/imported/work-roof14.webp-733cf8fc078848d6e5586c14c426cb63.ctex"]
+source_file="res://assets/people/town/glass_girl.png"
+dest_files=["res://.godot/imported/glass_girl.png-685a0e29545b0ba4b552601961854647.ctex"]
 
 [params]
 

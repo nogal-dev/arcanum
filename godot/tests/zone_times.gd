@@ -5,7 +5,7 @@ func run(runner) -> void:
 	t = runner
 	await t.from_save("rocks", "tower0", Vector2(480, 700), {})
 	await t.step(5)
-	for z in ["tower1", "ash0", "hub", "rise", "capgate", "workshops", "capgate", "workshops", "tower1"]:
+	for z in ["tower1", "ash0", "hub", "rise", "capgate", "workshops", "capgate", "workshops", "glass", "glassup", "foundry", "tower1"]:
 		var a := Time.get_ticks_usec()
 		t.main.world.enter_zone(z, Vector2(480, 700))
 		t.check(Time.get_ticks_usec() - a < 500000, "%s loads in under half a second" % z)

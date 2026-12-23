@@ -5,7 +5,7 @@ class_name HallData
 const T := 48.0
 
 ## How near a gate offers you its building, and from how far its map begins to load behind the scenes (units).
-const NEAR := 62.0
+const NEAR := 78.0
 const LOAD_AT := 620.0
 const ENTER := "Press {key} to enter: {place}"
 
@@ -30,8 +30,6 @@ const ONE_BLOW := .3   # seconds in which whatever else arrives is the same thro
 const HOIST := 1.8     # seconds to lift it out
 const RINGS := 4.5     # seconds it sings
 const PITCH := .62
-## It teaches once: this many of the orb's levels, and experience.
-const LEVELS := 1.0
 const TOLL := [70.0, 110.0]   # seconds between one toll and the next, once it hangs in the belfry
 
 const FIRES := [[6.5, 5.5], [20.5, 5.5]]

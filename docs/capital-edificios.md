@@ -1,6 +1,6 @@
 # Los edificios grandes, en su propio mapa
 
-**Idea del dueño (23 de diciembre):** los gremios y los edificios importantes van aparte, como la Torre del Alba, con varias plantas, habitaciones, sótanos grandes y arriba la sala del maestre. En la puerta, el juego te ofrece entrar. El dueño dio el visto bueno para empezar por la fundición, que está **hecha (v0.100)**. Los demás, por hacer.
+**Idea del dueño (23 de diciembre):** los gremios y los edificios importantes van aparte, como la Torre del Alba, con varias plantas, habitaciones, sótanos grandes y arriba la sala del maestre. En la puerta, el juego te ofrece entrar. El dueño dio el visto bueno para empezar por la fundición, que está **hecha (v0.100)**. El soplador, también (v0.102, `capital-soplador.md`). Los demás, por hacer.
 
 ![La fundición por dentro](capital/foundry.jpg)
 

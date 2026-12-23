@@ -84,7 +84,7 @@ big = {}
 def shop(kind, x, y, w, h, side, **k): house(x, y, w, h, kind, side=side, **k); big[kind] = HOUSES[-1]
 FURN = lambda *q: list(q)
 shop('foundry', 31, 54, 13, 9, 's')            # (its inside is a map of its own: halls.py)
-shop('glass', 55, 36, 10, 8, 'e', things=FURN(('glassFurnace', 0, 0), ('glassFurnace', 3, 0), ('shelf', 6, 0, {'w': 3}), ('coal', 2, 0), ('carpenterBench', 0, 4, {'r': 1}), ('amphorae', 0, 7), ('potionRack', 3, 7, {'r': 2}), ('potionRack', 6, 7, {'r': 2}), ('quenchTub', 4, 4), ('bottleScatter', 5, 4), ('crate', 9, 0), ('barrel', 9, 1)))
+shop('glass', 55, 36, 10, 8, 'e', door=(64, 39))
 shop('wire', 95, 88, 20, 4, 's', things=FURN(('mineWheel', 0, 1), ('mineWheel', 18, 1), ('ingots', 0, 0), ('ingots', 1, 0), ('smithBench', 4, 0), ('smithBench', 12, 0), ('grindstoneWheel', 8, 0), ('crate', 16, 0), ('barrel', 19, 0), ('forge', 9, 0)))
 shop('rueda', 62, 46, 12, 8, 's', door=(68, 53), things=FURN(('mineWheel', 5, 3), ('innCounter', 1, 1, {'w': 3}), ('pigeonholes', 0, 0), ('desk', 2, 0), ('carpenterBench', 8, 0), ('smithBench', 10, 0), ('shelf', 5, 0, {'w': 2}), ('hatchCellar', 0, 6), ('carpenterBench', 11, 3, {'r': 1}), ('weaponRack', 11, 5, {'r': 1}), ('coal', 11, 7), ('chest', 0, 3), ('roundTableStools', 2, 5), ('bookPile', 0, 4)))
 shop('dyers', 95, 58, 8, 4, 'n', things=FURN(('washtub', 0, 1, {'r': 0}), ('washtub', 2, 1, {'r': 0}), ('washtub', 4, 1, {'r': 0}), ('fabricBolts', 7, 1), ('fabricBolts', 7, 2), ('shelf', 5, 3, {'w': 2, 'r': 2}), ('fireplace', 0, 3, {'r': 2})))
@@ -128,6 +128,11 @@ for w, h in ((7, 6), (6, 7), (6, 5), (5, 6), (5, 5), (4, 5), (5, 4), (4, 4)):   
     for x, y in CELLS:
         if x + w <= W0 and y + h <= H and fits(x, y, w, h, 'ground') and any(G.get(c) in ('street', 'house', 'yard', 'plaza', 'quay', 'rim') for c in rect(x - 1, y - 1, w + 2, h + 2)): house(x, y, w, h, 'home')
 for c in RIM: G[c] = 'ground'
+# a yard before the glassworks' gate, open to the street: the row had shut it in with a house
+for h in [h for h in HOUSES if (66, 41) in h['cells']]:
+    HOUSES.remove(h)
+    for c in h['cells']: G[c] = 'ground'
+put('yard', rect(65, 36, 4, 8))
 hang((45, 38))
 for c in CELLS:                       # a scrap of quay nobody can reach
     if G[c] == 'quay' and c not in SEEN: G[c] = 'ground'

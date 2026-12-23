@@ -46,7 +46,7 @@ static func ready(giver := "") -> Array:
 
 ## What a quest asks of you now: a quest with steps says the one you are on (v0.96).
 static func asks(q: Dictionary) -> String:
-	if q.goal.kind == "work" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"]: return Foundry.now()
+	if q.goal.kind == "work" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"]: return Commission.now(q.id)
 	return Lamps.now() if q.goal.kind == "lamps" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"] else q.desc
 
 
@@ -89,7 +89,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	var n := _npc(npc_id)
 	var lamp := Lamps.talk(npc_id, n, close, reopen)
 	if not lamp.is_empty(): return lamp
-	var work := Foundry.talk(npc_id, n, close, reopen)
+	var work := Commission.talk(npc_id, n, close, reopen)
 	if not work.is_empty(): return work
 	if Guild.of(npc_id) != "": return Guild.talk(npc_id, n, close, reopen)
 	var d := Save.d

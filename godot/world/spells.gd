@@ -720,6 +720,10 @@ static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, 
 	var pen: bool = M("channel", "Penetrate") and hits.size() > 1
 	var ex: float = hits[1].x if pen else (t.x if t else P.x + ca * range)
 	var ey: float = hits[1].y if pen else (t.y if t else P.y + sa * range)
+	if t and Glassworks.is_stand_in(t):      # (a long thing, not a creature with a middle)
+		var q := Glassworks.where(Vector2(ca, sa), t.position)
+		ex = q.x
+		ey = q.y
 	Run.line(P.x, P.y, ex, ey, c, 4 + Run.rand() * 3, .06)
 	if t and ch.t <= 0:
 		ch.t = .15 / (1 + mods.cdr)
@@ -731,12 +735,12 @@ static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, 
 			if o2:
 				Run.line(P.x, P.y, o2.x, o2.y, c, 3 + Run.rand() * 2, .1)
 				Combat.hit_enemy(o2, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3})
-		Combat.hit_enemy(t, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3})
+		Combat.hit_enemy(t, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3, "way": Vector2(ca, sa)})
 		if pen: Combat.hit_enemy(hits[1], base * k * .7, el, mods, {"form": "channel", "no_proc": true})
 		if M("channel", "Siphon"): P.mana = minf(P.max_mana, P.mana + P.max_mana * .02)
 		if M("channel", "Split stream"):
 			var o := Run.nearest_enemy(t.x, t.y, 100, [t])
-			if o:
+			if o and not Glassworks.is_stand_in(t):
 				Run.line(t.x, t.y, o.x, o.y, c, 3, .08)
 				Combat.hit_enemy(o, base * k * .5, el, mods, {"form": "channel", "no_proc": true})
 		if M("channel", "Torrent") and floori(ch.held / 3) > floori((ch.held - .15) / 3):

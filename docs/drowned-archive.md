@@ -57,7 +57,7 @@ En reserva: una noria movida por el agua. Se cambió por las esclusas porque se 
 1. La primera mitad: el agua, el escritorio, los depósitos, la nave y el atajo. **Hecho en la v0.91**, con arte provisional.
 2. La segunda mitad: las esclusas, los estantes que flotan con su botón, y los baños con el espejo. **Hecho en la v0.93**, con arte provisional.
 3. El Archivista y su sala. **Hecho en la v0.94**, con arte provisional.
-4. Pedir las piezas al Cartógrafo.
+4. Pedir las piezas al Cartógrafo. **Listas, sin montar en el juego:** suelos, muros y niveles (v1000), estanterías (v1003) y mecanismos (v1005). Falta el canal. Las instrucciones están en su carpeta, `instructions/drowned-archive.md`.
 
 Decidido al construir, abierto a cambios cuando se juegue:
 

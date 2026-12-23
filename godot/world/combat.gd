@@ -325,6 +325,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Archive.is_stand_in(e):
 		Archive.hit(e, el, String(opts.get("form", "")))
 		return
+	if Glassworks.is_stand_in(e):
+		Glassworks.hit(e, el, String(opts.get("form", "")), opts.get("way", Vector2.ZERO))
+		return
 	if Foundry.is_stand_in(e):
 		Foundry.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))
 		return

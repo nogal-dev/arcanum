@@ -24,7 +24,7 @@ func _keys(id: String) -> Array: return People.entries(id).map(func(e): return e
 ## Every line the game's scripts can say, to check that what we listen for is really said.
 func _all_words() -> String:
 	var out := ""
-	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
+	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data", "glass_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
 	return out
 
 
@@ -144,6 +144,9 @@ func _bell() -> void:
 	Save.d.quests.bell.state = "done"
 	Save.save()
 	t.check(_keys("founder") == ["q:bell", "throw"] and People.taught("founder").size() == 1, "and he teaches you to throw")
+	Save.d.quests.glass = {"state": "done", "n": 0}
+	Save.save()
+	t.check(_keys("glassblower") == ["q:glass", "breath"] and People.taught("glassblower").size() == 1, "Ilvo, to hold and to let go")
 
 
 func _old() -> void:

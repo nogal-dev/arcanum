@@ -132,7 +132,7 @@ static func _strike(el: String) -> void:
 	d.state = "ready"
 	w.ring = 0.0
 	w.tolls = 0
-	Save.d.quests[HallData.QUEST].state = "ready"
+	Save.d.quests[HallData.QUEST].state = "ready"      # (said once it has rung)
 	if w.has("aim") and is_instance_valid(w.aim): w.aim.hp = 0; w.aim.no_death = true
 	w.erase("aim")
 	Save.save()
@@ -151,11 +151,7 @@ static func _shout(what: String, now := false) -> void:
 	w.said = Run.time
 	_say("founder", HallData.BARKS[what][randi() % HallData.BARKS[what].size()])
 static func _lad(line: String) -> void: _say("foundry_lad", line)
-static func _say(id: String, line: String) -> void:
-	if not Run.people.has(id): return
-	Run.people[id].bark = Run.time
-	Run.people[id].say = T(line)
-	Run.people[id].say_t = KarmaData.BARK_SECS
+static func _say(id: String, line: String) -> void: Commission.say(id, line)
 
 
 # ---------------------------------------------------------------- the talk
@@ -192,34 +188,14 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 
 
 static func begin() -> void:
-	var d := _d()
-	d.state = "on"
-	Save.d.quests[HallData.QUEST] = {"state": "active", "n": 0}
-	var pins: Array = Save.d.pinned.filter(func(x): return Save.d.quests.has(x) and Save.d.quests[x].state in ["active", "ready"])
-	if pins.size() < 3 and not pins.has(HallData.QUEST): pins.append(HallData.QUEST)
-	Save.d.pinned = pins
-	Run.toast(T("New quest: {name}.").format({"name": T(Quests.def(HallData.QUEST).name)}), Color("#ffd76a"))
+	_d().state = "on"
+	Commission.start(HallData.QUEST)
 	_say("founder", HallData.GO)
-	Save.save()
 
 
 static func reward() -> void:
-	var d := _d()
-	var q := Quests.def(HallData.QUEST)
-	d.state = "done"
-	Save.d.quests[HallData.QUEST].state = "done"
-	Save.d.pinned = Save.d.pinned.filter(func(x): return x != HallData.QUEST)
-	Rules.gain_char_xp(q.xp)
-	# one more level of the orb, whatever level it has (a workshop teaches once)
-	var lv := Rules.level_of("orb")
-	var top := Rules.cum_of("orb").size() - 1
-	if lv < top:
-		Save.d.xp.orb = maxf(Save.d.xp.orb, Rules.cum_of("orb")[mini(lv + int(HallData.LEVELS), top)] - .01)
-		Rules.gain("orb", .02, false)
-	Karma.word("workshops", "good", LampData.WORD.done)
-	Run.toast(T(HallData.LEARNED), Color("#ffd76a"))
-	Run.toast(T("Reward: +{xp} experience.").format({"xp": q.xp}), Color("#ffd76a"))
-	Save.save()
+	_d().state = "done"
+	Commission.finish(HallData.QUEST, "orb", HallData.LEARNED)
 
 
 # ---------------------------------------------------------------- its time
@@ -250,7 +226,7 @@ static func update(dt: float) -> void:
 			Sound.play("bell", pit(), 2, HallData.PITCH)
 			Sound.play("hit_" + d.el, pit(), -10)
 			Run.shake = maxf(Run.shake, .2)
-			if w.tolls == 3: Run.toast(T("Quest completed: {name}. Go to {giver} to get your reward.").format({"name": T(Quests.def(HallData.QUEST).name), "giver": T(Quests.giver_name("founder"))}), Color("#ffd76a"), HallData.QUEST)
+			if w.tolls == 3: Commission.ready(HallData.QUEST)
 		if w.ring > HallData.RINGS: w.ring = -1.0
 	for b in w.bits:
 		b.p += b.v * dt

@@ -4,7 +4,7 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 **Reglas:** cada revisión añade aquí lo que se deje, agrupado por lo que toca, con la fecha y el porqué. Lo que se arregle se quita. Lo que sea del Cartógrafo se marca, y cuando va en un pedido se dice en cuál.
 
-**Pendiente (24 de diciembre):** buscar en las conversaciones anteriores las revisiones que se hicieron antes de abrir este archivo. De momento solo tiene las de la dársena y la fundición.
+**Pendiente (24 de diciembre):** buscar en las conversaciones anteriores las revisiones que se hicieron antes de abrir este archivo. De momento solo tiene las de la dársena, la fundición y el soplador.
 
 ## Capital: los talleres (dos revisiones de la dársena, 23 de diciembre)
 
@@ -43,6 +43,18 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - El interior mide unas 2,2 veces la fachada. *Se arregla al dar más solar a los edificios grandes.*
 - El aviso de la puerta y «Aquí estás a salvo» se pisan al llegar a la zona. *Dura un segundo.*
 
+## Capital: el soplador (dos revisiones, 23 de diciembre)
+
+- El vidrio caliente aún recuerda a una cebolla naranja, aunque ya se ve la pared de la burbuja. *El siguiente paso sería arte del Cartógrafo.*
+- El viento deja burbujas y puede parecer agua. *A propósito: Ilvo dice que cada burbuja es un aliento tuyo.*
+- Tierra y arena tienen casi el mismo color; las distingue el dibujo.
+- La sala de arriba repite estanterías, y las mesitas van en cuadrícula. *Cuestión de gusto: es su galería.*
+- El centro del taller queda vacío. *Hace falta sitio para moverse alrededor del vidrio.*
+- La luz de las ventanas cae recta al sur y las sombras del mapa van al sureste.
+- Las hojas de la puerta parecen palos partidos, por los herrajes.
+- Los trozos rotos son triángulos muy iguales.
+- El tejado cubre una esquina que a la planta alta le falta.
+
 ## Piezas del Cartógrafo
 
 - La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *Está por todo el juego. Sin pedir.*
@@ -53,3 +65,5 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Los asientos de la barca de remos asoman por la borda. *Sin pedir.*
 - Las casas enseñan muros, puertas y ventanas alrededor del tejado. *Es la convención de todo el juego: así se ve por dónde se entra.*
 - Los sacos, las vasijas y el cubo se ven algo de lado; la librería enseña los lomos cortados por la pared. *Sin pedir.*
+- La luz de vidriera es opaca y con contorno: parece una alfombra. *Sin pedir.*
+- El fuelle de la Forja recuerda a una ballesta, y el horno de vidriero está dibujado de frente (no lo usamos). *Sin pedir.*

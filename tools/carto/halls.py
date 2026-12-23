@@ -9,11 +9,11 @@ Squares are 48 units. Positions that matter in play match godot/data/hall_data.g
 """
 import json, os, random, subprocess, sys
 T, PX = 48, 64
+SOLID = {'potionRack': (2, 1), 'quenchTub': (1, 1), 'plankStack': (2, 1), 'dwOreHeap': (1, 1), 'coal': (1, 1), 'amphorae': (1, 1), 'wheelbarrow': (1, 1)}
 HALLS = {
     'foundry': dict(
         size=(34, 25),
         rooms=[(3, 3, 21, 18, 'a'), (24, 3, 7, 8, 'b'), (24, 11, 7, 10, 'a')],
-        worn=[(4, 7, 5, 3), (18, 7, 5, 3), (3, 12, 3, 5), (20, 14, 4, 4), (9, 8, 9, 1), (8, 11, 2, 1), (17, 11, 2, 1), (9, 17, 9, 1), (12, 18, 3, 3)],                 # cinders trodden into the floor
         gaps=[(12, 21, 3, 'h'), (24, 8, 2, 'v'), (24, 14, 3, 'v')], step=(12, 21, 3, 1),
         solid=[(13.5, 13, 3.0), (26, 12.5, .95), (28.5, 12.5, .95), (30.25, 14.45, .6), (30.2, 15.9, .45), (13.5, 4, 1.0), (21.5, 15.5, 1.35), (18.1, 15.1, .6), (4, 14.4, .9)],      # (what the Cartographer lets you walk over, and the pit)
         channels=[[[6.5, 8], [6.5, 13], [10.3, 13]], [[20.5, 8], [20.5, 13], [16.7, 13]]],
@@ -30,6 +30,38 @@ HALLS = {
             # the bells that wait for their cart
             ('churchBell', 25, 11.5, dict(w=2, h=2)), ('churchBell', 27.5, 11.5, dict(w=2, h=2)), ('churchBell', 29.6, 13.8, dict(w=1.3, h=1.3)), ('churchBell', 29.7, 15.4, {}),
             ('trDwWagon', 26, 16, {}), ('plankStack', 28, 20, {}), ('crate', 25, 20, {}), ('crate', 30, 20, {}), ('crate', 30, 19, {}), ('chainsFloor', 29, 18, {}), ('barrel', 30, 12, {}),
+        ]),
+    # Ilvo's glassworks: the hot shop, with room for a blowpipe that slides between the floor and the furnace's mouth; the
+    # shop on the street; the stairs. Above, the room where he keeps one of everything.
+    'glass': dict(
+        size=(28, 21),
+        rooms=[(3, 3, 14, 15, 'a'), (17, 3, 8, 8, 'b'), (17, 11, 8, 7, 'a')],
+        gaps=[(25, 6, 2, 'v'), (17, 6, 2, 'v'), (17, 13, 2, 'v')], step=(25, 6, 1, 2),
+        bars=[(22.5, 12.4, .14, 4), (24.5, 12.4, .14, 4), (22.5, 12.3, 2.1, .2), (12.8, 11.2, 1.8, 1.4)],       # (the stairs' rails, and the tray)
+        things=[
+            # (scorched floor, where the work is)
+            ('scorch', 10.7, 7.9, dict(r=1)), ('scorch', 8.4, 9.4, dict(r=2)), ('scorch', 11.6, 10.2, dict(r=3)), ('scorch', 4.4, 17, dict(r=1)),
+            ('smallFurnace', 8, 3, dict(w=4, h=4, efo='hot', efe='fed')), ('smallFurnace', 3, 14.6, dict(efo='hot', efe='fed')), ('forgeBellows', 6.2, 4, dict(r=1)),
+            ('coal', 12.6, 3, {}), ('coal', 13.6, 3, {}), ('barrel', 14.8, 3, {}), ('barrel', 16, 3, {}), ('crate', 16, 4.1, {}), ('crate', 3, 3, {}), ('crate', 4.1, 3, {}), ('barrel', 3, 4.1, {}),
+            ('quenchTub', 14, 8.6, {}), ('smithBench', 16, 9.4, dict(r=1)), ('smithBench', 7, 17, dict(r=2)), ('crate', 10, 17, {}), ('potionRack', 13, 17, dict(r=2)), ('barrel', 16, 17, {}), ('crate', 16, 16, {}),
+            # the shop: glass on every wall, and more on the counter
+            ('innCounter', 19.6, 8, dict(w=3)), ('flasks', 20.6, 8, {}), ('crystalBall', 21.5, 8, {}), ('potionRack', 17.6, 3, {}), ('potionRack', 20, 3, {}), ('potionRack', 22.4, 3, {}), ('potionRack', 24, 9, dict(r=1)),
+            ('tround', 18.6, 5.4, {}), ('flasks', 18.6, 5.4, {}), ('tround', 22.4, 5.2, {}), ('jug', 22.4, 5.2, {}), ('desk', 17.6, 10, dict(r=2)),
+            # and the way up
+            ('stairsWoodRail', 22.6, 12.4, dict(w=2, h=4)), ('crate', 17.2, 16.9, {}), ('crate', 18.3, 16.9, {}), ('barrel', 19.4, 16.9, {}), ('plankStack', 18, 11, {}),
+        ]),
+    'glassup': dict(
+        size=(28, 21),
+        rooms=[(3, 3, 14, 15, 'b'), (17, 11, 8, 7, 'b')], gaps=[(17, 13, 2, 'v')],
+        solid=[(9.5, 4.1, .55)], bars=[(22.5, 12.4, .14, 4), (24.5, 12.4, .14, 4), (22.5, 16.3, 2.1, .2)],
+        things=[
+            # (the light of two old windows, as it falls: the arch away from the wall)
+            ('stainedGlass', 5, 4.2, dict(h=3, r=2)), ('stainedGlass', 13, 4.2, dict(h=3, r=2)),
+            # his gallery, a table for each thing on both sides of the way to the window
+            ('tround', 6.2, 8.4, {}), ('crystalBall', 6.2, 8.4, {}), ('tround', 12.8, 8.4, {}), ('flasks', 12.8, 8.4, {}), ('tround', 6.2, 11.0, {}), ('jug', 6.2, 11.0, {}), ('tround', 12.8, 11.0, {}), ('jarCandle', 12.8, 11.0, {}), ('tround', 6.2, 13.6, {}), ('wineSet', 6.2, 13.6, {}), ('tround', 12.8, 13.6, {}), ('pitcher', 12.8, 13.6, {}),
+            ('potionRack', 3, 7.4, dict(r=1)), ('potionRack', 3, 10, dict(r=1)), ('potionRack', 3, 12.6, dict(r=1)), ('potionRack', 16, 7.4, dict(r=3)), ('potionRack', 16, 10, dict(r=3)),
+            ('potionRack', 4.4, 17, dict(r=2)), ('potionRack', 7.4, 17, dict(r=2)), ('potionRack', 10.4, 17, dict(r=2)), ('potionRack', 13.4, 17, dict(r=2)),
+            ('crate', 16, 17, {}), ('stairsWoodRail', 22.6, 12.4, dict(w=2, h=4, r=2, dir='down')), ('potionRack', 18, 11, {}), ('desk', 18.2, 17, dict(r=2)), ('barrel', 17.1, 17, {}),
         ]),
 }
 
@@ -56,7 +88,7 @@ def compose(name, h):
         for i in range(n_):
             if way == 'h': wh[y][x + i] = '.'
             else: wv[y + i][x] = '.'
-    x, y, w, d = h['step']                       # a piece of the street before the gate
+    x, y, w, d = h.get('step', (0, 0, 0, 0))     # a piece of the street before the gate
     for b in range(y, y + d):
         for a in range(x, x + w): t[b][a] = 'm'
     objs = []
@@ -78,12 +110,15 @@ if __name__ == '__main__':
         from PIL import Image
         im = Image.open(DIR + 'floor.png').convert('RGBA'); im.save(f'godot/assets/halls/{name}.webp', 'WEBP', quality=88, method=4)
         sol = json.load(open(DIR + 'solids.json')); U = lambda v: round(v * T, 1); rects, circles = [], []
+        for t, x, y, o in h['things']:                  # what the Cartographer lets you walk over, and here you shouldn't
+            if t in SOLID: a, b = SOLID[t][::-1 if o.get('r', 0) % 2 else 1]; rects.append([U(x + .06), U(y + .06), U(a - .12), U(b - .12), 1])
+        rects += [[U(v) for v in q] + [1] for q in h.get('bars', [])]
         for x1, y1, x2, y2, k in sol['edges']: rects.append([U(x1 - .12), U(y1 - .12), U(x2 - x1 + .24), U(y2 - y1 + .24), 1 if k == 'low' else 0])
         for o in sol['objects']:
             k = 0 if o['kind'] == 'tall' else 1
             if o.get('shape') == 'circle': circles.append([U(o['cx']), U(o['cy']), U(o['r']), k])
             elif 'w' in o: rects.append([U(o['x']), U(o['y']), U(o['w']), U(o['h']), k])
-        circles += [[U(x), U(y), U(r), 1] for x, y, r in h.get('solid', [])]
+        circles += [[U(x), U(y), U(r), 1] for x, y, r in h.get('solid', []) if r > .01]
         W, H = h['size']
         json.dump(dict(name=name, img=f'res://assets/halls/{name}.webp', w=W * T, h=H * T, rects=rects, circles=circles, places=[], roadEnds=[], exits=[], layout=None), open(f'godot/zones/{name}.json', 'w'))
         print(name, len(rects), 'rects', len(circles), 'circles', sorted({o['what'] for o in sol['objects']}))

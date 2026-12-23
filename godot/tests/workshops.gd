@@ -138,7 +138,7 @@ func _stuck(p: Vector2) -> bool: return Run.zone.bad_step(p, 10)
 
 func _doors() -> void:
 	await _in(Vector2(45, 38))
-	t.check(Settle.doors.size() == 15, "fifteen houses open (%d)" % Settle.doors.size())
+	t.check(Settle.doors.size() == 14, "fourteen houses open (%d)" % Settle.doors.size())
 	for d in Settle.doors: await _door(d)
 	for n in Run.zone.def.npcs: t.check(not _stuck(Vector2(n.x, n.y)), "%s has room to stand" % n.id)
 	# everyone answers, with a portrait

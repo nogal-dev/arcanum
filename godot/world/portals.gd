@@ -54,12 +54,16 @@ static func _joined(a: Dictionary, id: String) -> bool:
 	return a.exits.any(func(ex): return ex.to == id and ex.get("ask", false)) or WorldData.ZONES[id].exits.any(func(ex): return ex.to == a.id and ex.get("ask", false))
 
 
-## The gates to draw in a zone: [the middle of the opening, half its width], outside and inside of the same wall.
+## The gates to draw in a zone: [where, looking which way, half its width], outside and inside of the same wall. A gate looks
+## south unless its exit says "side": "e"; from inside, it looks the way you go out.
 static func _gates(zone: Zone) -> Array:
 	var out := []
 	for ex in zone.def.exits:
-		if ex.get("ask", false): out.append([Vector2(ex.x + ex.w / 2.0, ex.y + 8.0), 62.0])
-		elif ex.get("inner", false) and WorldData.ZONES[ex.to].exits.any(func(q): return q.to == zone.id and q.get("ask", false)): out.append([Vector2(ex.x + ex.w / 2.0, ex.y + 8.0), ex.w / 2.0])
+		var back: bool = ex.get("inner", false) and WorldData.ZONES[ex.to].exits.any(func(q): return q.to == zone.id and q.get("ask", false))
+		if not ex.get("ask", false) and not back: continue
+		var east: bool = ex.get("side", "") == "e" or (back and ex.dir[0] > 0)
+		var at := Vector2(ex.x + 8.0, ex.y + ex.h / 2.0) if east else Vector2(ex.x + ex.w / 2.0, ex.y + 8.0)
+		out.append([Transform2D(-PI / 2 if east else 0.0, at), 62.0 if not back else (ex.h if east else ex.w) / 2.0])
 	return out
 
 
@@ -85,7 +89,9 @@ func _process(_dt: float) -> void: queue_redraw()
 func _draw() -> void:
 	var ink := Color("#15131a")
 	for g in _at:
-		var c: Vector2 = g[0]
+		var base: Transform2D = g[0]
+		draw_set_transform_matrix(base)
+		var c := Vector2.ZERO
 		var W: float = g[1]
 		var glow := .55 + .1 * sin(Run.time * 5.3) + .07 * sin(Run.time * 13.1)
 		for i in 3:                                    # the steps, the widest lowest
@@ -100,12 +106,12 @@ func _draw() -> void:
 			for k in 4: draw_colored_polygon(PackedVector2Array([c + Vector2(-W, -4), c + Vector2(W, -4), c + Vector2(W + 6 + k * 5, 16 + k * 13), c + Vector2(-W - 6 - k * 5, 16 + k * 13)]), Color(1, .56, .2, .075 * glow))
 		for s in [-1, 1]:
 			# a leaf, on its hinge at the pillar
-			draw_set_transform(c + Vector2(s * W, 2), PI / 2 - s * .32, Vector2.ONE)
-			draw_rect(Rect2(3, 1, W * .92, 9), Color(0, 0, 0, .3))
-			draw_rect(Rect2(-2, -5, W * .92 + 4, 10), ink)
-			draw_rect(Rect2(0, -3, W * .92, 6), Color("#8a5a32"))
-			for k in [.12, .5, .88]: draw_rect(Rect2(W * .92 * k - 4, -5, 8, 10), Color("#5a5c66"))
-			draw_set_transform(Vector2.ZERO)
+			draw_set_transform_matrix(base * Transform2D(PI / 2 - s * .32, Vector2(s * W, 2)))
+			draw_rect(Rect2(3, 1, W, 9), Color(0, 0, 0, .3))
+			draw_rect(Rect2(-2, -5, W + 4, 10), ink)
+			draw_rect(Rect2(0, -3, W, 6), Color("#8a5a32"))
+			for k in [.12, .5, .88]: draw_rect(Rect2(W * k - 4, -5, 8, 10), Color("#5a5c66"))
+			draw_set_transform_matrix(base)
 			var p := Rect2(c.x + s * (W + 18) - 20, c.y - 27, 40, 40)
 			draw_rect(Rect2(p.position + Vector2(7, 9), p.size), Color(0, 0, 0, .32))
 			draw_rect(p.grow(2.6), ink)
@@ -119,6 +125,7 @@ func _draw() -> void:
 			draw_circle(m + Vector2(sin(Run.time * 7 + s), cos(Run.time * 9)) * 1.4, 5 + sin(Run.time * 11 + s * 2) * .7, Color("#ffb347"))
 			draw_circle(m, 2.4, Color("#fff2c4"))
 			for k in 3: draw_circle(m, 26 + k * 13, Color(1, .6, .2, .05 * glow))
+	draw_set_transform(Vector2.ZERO)
 
 
 static func enter(world: GameWorld, i: int) -> void:

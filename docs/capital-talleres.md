@@ -18,7 +18,7 @@
 
 ## Los encargos: cada forma es una herramienta
 
-En las farolas valía cualquier elemento. Aquí también, y lo que cambia es **la forma**: cada taller necesita una.
+Cada taller necesita **una forma**, y los elementos que pide su oficio (dueño, 23 de diciembre: no todo tiene que funcionar con todo). La campana es un golpe, y golpear puede cualquiera; el vidrio pide calor, y los hornos de barro también. Los demás, al diseñarlos.
 
 | Taller | Forma | Lo que haces |
 |---|---|---|
@@ -28,7 +28,7 @@ En las farolas valía cualquier elemento. Aquí también, y lo que cambia es **l
 | Soplador | Canalización | Mantener el chorro sobre el vidrio mientras gira, sin quemarlo ni dejar que se enfríe |
 | Casa de pruebas | Escudo | Aguantar el ariete que prueba los escudos, parándolo en su momento |
 
-- **Lo que haces se queda en el barrio, con tu elemento:** la campana suena en la torre, el vidrio va en la ventana del gremio, las tejas en un tejado.
+- **Lo que haces se queda en el barrio, con tu elemento:** la campana suena en la torre, el vidrio espera en la ventana del soplador para ser el cristal de tu farol, las tejas en un tejado.
 - **Cada maestro enseña:** una sola vez, maestría en su forma. Es una excepción a que solo se aprende peleando; al ser una vez, no sirve para practicar sin fin.
 - Las seis formas derivadas podrán tener su taller más adelante.
 
@@ -72,7 +72,7 @@ Al cerrar, las tuberías siguen temblando, hacia la Corona. Esto solo era una fu
 ## Orden
 
 1. **Hecho (v0.99).** El barrio, para recorrerlo, con sus ruidos, sus norias y su gente. La avenida se abre al acabar la misión de las farolas. La noria del molino cerrado está parada: la misión puede hacerla girar.
-2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado.
+2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`).
 3. La misión hasta el molino.
 4. La cloaca y la decisión.
 

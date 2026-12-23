@@ -76,7 +76,10 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.d.px = at.x
 	Save.d.py = at.y
 	Portals.change(zone, id)
-	if zone: zone.queue_free()
+	if zone:
+		# (out of the world at once: for one step its walls would still push you about in the new one)
+		remove_child(zone)
+		zone.queue_free()
 	Troubles.leave()
 	if Run.P:
 		for i in 4: Spells.release(i)
@@ -103,6 +106,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Lamps.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
+	Glassworks.lay(self, zone)
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
@@ -159,7 +163,7 @@ func _physics_process(dt: float) -> void:
 	var slots: Array = t.get("slots", range(4).map(func(i: int) -> bool: return Input.is_action_pressed("cast_%d" % (i + 1)) and not Run.eat_slots[i]))
 	if walked: Grip.let_go()
 	Grip.drive(player, dt, player.move != Vector2.ZERO and player.dash_cd <= 0 and t.get("dash", Input.is_action_just_pressed("dash")), slots.has(true) and not Run.eat_click)
-	player.step(dt, false if walked or Grip.busy() else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
+	player.step(dt, false if walked or (Grip.busy() and not Grip.delicate()) else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
 
 	# casting: one action per slot; held forms run while their button is down
 	var unbroken := 1.0
@@ -249,6 +253,7 @@ func _physics_process(dt: float) -> void:
 	Archive.update(self, dt)
 	Lamps.update(dt)
 	Foundry.update(dt)
+	Glassworks.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.

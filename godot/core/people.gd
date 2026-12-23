@@ -36,6 +36,7 @@ static func facts() -> Array:
 		out.append(["blood_sorcerer" if Guild.member("ash") and not r.get("proven", false) else "artificer", "runes", {}])
 	if d.quests.get("c_page", {}).get("state", "") == "done": out.append(["archivist", "page", {}])
 	if d.quests.get("bell", {}).get("state", "") == "done": out.append(["founder", "throw", {}])
+	if d.quests.get("glass", {}).get("state", "") == "done": out.append(["glassblower", "breath", {}])
 	var g: Dictionary = d.get("guild", {})
 	for id in Guild.IDS:
 		var data = Guild.D(id)

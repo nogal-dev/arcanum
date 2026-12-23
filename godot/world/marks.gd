@@ -24,7 +24,9 @@ static func where(n: Dictionary) -> Vector2:
 
 
 ## Gone indoors or fled: nobody to talk to.
-static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or Lamps.absent(id)
+static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
+## Not here at all just now: in bed, or at another trade.
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -77,15 +79,16 @@ func _process(dt: float) -> void:
 		var me: Dictionary = Run.people[n.id]
 		if me.gone: continue
 		# in bed, the night the capital's lamps die; those who are up may stand elsewhere (v0.96)
-		if Lamps.absent(n.id):
+		if away(n.id):
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
+		if moved == null: moved = Glassworks.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
-		var speed := 210.0 if Lamps.hurry(n.id) else KarmaData.SLIDE
+		var speed := 210.0 if Lamps.hurry(n.id) or Glassworks.home(n.id) != null else KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
 		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:
@@ -157,6 +160,8 @@ func _process(dt: float) -> void:
 			look = toward.angle()
 			if _stage == "remembered": me.to = home + toward * KarmaData.STEP
 			elif _stage == "famous": me.to = home + toward * KarmaData.STEP * 2
+		var busy = Glassworks.facing(n.id)
+		if busy != null and me.at.distance_to(home) < 6 and Run.talk_to != n.id: look = busy
 		# a word as you come near
 		var near: bool = d < KarmaData.NEAR
 		if near and not me.near and tier != "" and not alarm and not fear:
@@ -295,12 +300,13 @@ func _draw_labels() -> void:
 		if ex.get("ask", false):
 			var c := r.get_center()
 			var hw := Look.TITLE.get_string_size(label, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x / 2 + 10
-			var pl := Rect2(c.x - hw, c.y - 62, hw * 2, 24)
+			var up := 134.0 if ex.get("side", "") == "e" else 62.0      # (over the pillar, when the gate looks aside)
+			var pl := Rect2(c.x - hw, c.y - up, hw * 2, 24)
 			Look.rrect(L, pl, 4, Color("#0d0b1cd0"))
 			Look.rrect_line(L, pl, 4, Look.BRASS, 1.2)
 			Ink.draw(L, Look.TITLE, 13, label, pl.get_center(), Color("#f1e6c8"))
 			if Run.talk_to == "enter:%d" % zone.def.exits.find(ex):
-				Look.wtext(L, f, 13, tr(HallData.ENTER).format({"key": Controls.prompt("interact"), "place": label}), c + Vector2(0, -74), Color("#ffd76a"))
+				Look.wtext(L, f, 13, tr(HallData.ENTER).format({"key": Controls.prompt("interact"), "place": label}), c + Vector2(0, -up - 12), Color("#ffd76a"))
 			continue
 		# a door or a stair inside the zone: its name over it
 		if ex.get("inner", false):
@@ -332,7 +338,7 @@ func _draw_labels() -> void:
 		Look.wtext(L, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
 	for n in zone.def.get("npcs", []):
 		var me: Dictionary = Run.people[n.id]
-		if (me.gone and not me.has("inside")) or Lamps.absent(n.id): continue
+		if (me.gone and not me.has("inside")) or away(n.id): continue
 		var at: Vector2 = me.at
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()
@@ -341,6 +347,7 @@ func _draw_labels() -> void:
 		if not _people.has(n.id):
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))
+		if Glassworks.facing(n.id) != null and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
 		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
 		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:
