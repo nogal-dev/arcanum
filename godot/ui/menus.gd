@@ -14,6 +14,7 @@ var view := "title"
 var slots_mode := "load"
 var confirm := {}  # {"n": slot, "act": "over" or "del"}
 var from_book := false
+var birth: SpellBirth  # who shows a spell being made
 var _center: CenterContainer
 var _bg: Control
 var _name_rolled := true
@@ -531,6 +532,16 @@ static func name_field(ink: Color, line: Color, typed: Callable, rolled: Callabl
 		if le.text.strip_edges() == "":
 			Save.d.name = Names.mine(Save.d.race)
 			le.text = Save.d.name)
+	# with a controller, the keys on the screen
+	le.gui_input.connect(func(ev):
+		if not (ev is InputEventJoypadButton and ev.is_action_pressed("ui_accept")): return
+		le.accept_event()
+		NamePad.me.ask(SpellData.ASK_YOU, le.text, "", func(s):
+			if s != null and s.strip_edges() != "":
+				le.text = s.strip_edges()
+				Save.d.name = le.text
+				typed.call()
+			le.grab_focus()))
 	row.add_child(le)
 	var die := Button.new()
 	die.custom_minimum_size = Vector2.ONE * Kit.px(36)
@@ -632,7 +643,8 @@ func _el_card(e: String) -> Button:
 	b.add_child(m)
 	# the card grows to hold its text, whatever the language
 	m.minimum_size_changed.connect(func(): b.custom_minimum_size.y = maxf(Kit.px(180), m.get_combined_minimum_size().y))
-	b.pressed.connect(func(): _begin(e))
+	b.set_meta("key", "first:" + e)
+	b.pressed.connect(func(): birth.open(e, "orb", _begin.bind(e)))  # your first spell
 	return b
 
 
@@ -642,6 +654,7 @@ func _begin(e: String) -> void:
 	d.xp[e] = Rules.xp_for_level(e, 1) + .01
 	d.xp.orb = Rules.xp_for_level("orb", 1) + .01
 	d.slots[0] = {"el": e, "form": "orb"}
+	Spellbook.make(e, "orb")
 	d.first = e
 	d.name = str(d.get("name", "")).strip_edges()
 	if d.name == "": d.name = Names.mine(d.race)

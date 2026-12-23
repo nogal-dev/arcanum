@@ -204,9 +204,10 @@ static func _spells() -> Array:
 	for i in 4:
 		var s: Dictionary = Save.d.slots[i]
 		var c: Color = Magic.color(s.el) if s.el else Look.DIM
-		var on: bool = book.slot_sel == i
+		var on: bool = book.slot_sel == i and book.page in ["info", "swap"]
 		var b := Button.new()
 		b.set_meta("key", "slot:%d" % i)
+		b.name = "slot%d" % i
 		if on: b.set_meta("first", true)
 		b.custom_minimum_size.y = Kit.px(120)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -219,7 +220,7 @@ static func _spells() -> Array:
 		b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 10, 2))
 		b.pressed.connect(func():
 			book.slot_sel = i
-			book.refresh())
+			book.show_page("info", "slot:%d" % i))
 		var inner := Kit.vbox(4)
 		inner.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 		inner.offset_left = Kit.px(14); inner.offset_top = Kit.px(10); inner.offset_right = -Kit.px(14); inner.offset_bottom = -Kit.px(10)
@@ -238,15 +239,44 @@ static func _spells() -> Array:
 		tv.alignment = BoxContainer.ALIGNMENT_CENTER
 		tv.add_child(Kit.label(Magic.spell_name(s.el, s.form) if s.el and s.form else T("Empty"), 20, Look.INK, Look.TITLE))
 		var inf = Rules.slot_infusion(i)
-		var sub := _mana_text(s) + (" · " + T("infused with {el}").format({"el": T(Magic.def(inf.inf).name)}) if inf else "")
+		var made_of := Spellbook.plain(s.el, s.form) if s.el and s.form else ""
+		var sub := (made_of + " · " if made_of != "" and made_of != Spellbook.title(s.el, s.form) else "") + _mana_text(s) + (" · " + T("infused with {el}").format({"el": T(Magic.def(inf.inf).name)}) if inf else "")
 		tv.add_child(Kit.label(sub, 13, Look.MUT))
 		row.add_child(tv)
 		for q in row.get_children(): q.mouse_filter = Control.MOUSE_FILTER_IGNORE
 		inner.add_child(row)
 		b.add_child(inner)
+		b.add_child(_change_button(i, bool(s.el and s.form)))
 		cards.append(b)
-	var left := page([h2(T("Spells")), hint(T("You carry four spells. Each is an element shaped by a form. Pick one to change it.")), list(cards)])
-	return [left, _slot_page(book.slot_sel)]
+	var mk := Kit.button("+  " + T(SpellData.MAKE), func():
+		book.into = -1
+		book.draft = {}
+		book.show_page("make", "pick:el:" + MagicData.ELS.filter(func(e): return Rules.unlocked(e))[0]), "primary" if book.page == "make" else "btn", 18)
+	mk.set_meta("key", "create")
+	mk.name = "create"
+	mk.custom_minimum_size.y = Kit.px(54)
+	var left := page([h2(T("Spells")), hint(T(SpellData.CARRIED)), list(cards), Kit.gap(2), mk])
+	return [left, _spell_page()]
+
+
+## On each card, at its right: another spell for that key. To its right with a controller, too.
+static func _change_button(i: int, full: bool) -> Button:
+	var b := Kit.button(T(SpellData.CHANGE if full else SpellData.CHOOSE), func():
+		book.slot_sel = i
+		var s: Dictionary = Save.d.slots[i]
+		book.show_page("swap", "made:%s:%s" % [s.el, s.form] if full else "new"), "btn", 14)
+	b.name = "change"
+	b.set_meta("key", "change:%d" % i)
+	b.set_anchors_and_offsets_preset(Control.PRESET_CENTER_RIGHT)
+	b.grow_horizontal = Control.GROW_DIRECTION_BEGIN
+	b.grow_vertical = Control.GROW_DIRECTION_BOTH
+	b.offset_right = -Kit.px(14)
+	b.offset_left = b.offset_right
+	b.focus_neighbor_left = NodePath("..")
+	if i > 0: b.focus_neighbor_top = NodePath("../../slot%d/change" % (i - 1))
+	b.focus_neighbor_bottom = NodePath("../../slot%d/change" % (i + 1) if i < 3 else "../../../create")
+	b.ready.connect(func(): b.get_parent().focus_neighbor_right = NodePath("change"))
+	return b
 
 
 ## An element or form in a ring: filled for the element, outlined for the form; "?" when empty.
@@ -278,61 +308,234 @@ static func _held_tick(form: String, cdr: float) -> float:
 	return (.2 if form == "beam" else .15) / (1 + cdr)
 
 
-static func _slot_page(i: int) -> Control:
+# ---------- the right page of Spells: one thing at a time (owner): what a spell is, changing one, or making one ----------
+static func _spell_page() -> Control:
+	match book.page:
+		"make": return _make_page()
+		"swap": return _swap_page(book.slot_sel)
+		"put": return _put_page()
+	return _info_page(book.slot_sel)
+
+
+## The spell you carry there: its name and everything about it.
+static func _info_page(i: int) -> Control:
 	var s: Dictionary = Save.d.slots[i]
-	var c: Color = Magic.color(s.el) if s.el else Look.ARC
-	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD), h2(Magic.spell_name(s.el, s.form) if s.el and s.form else T("Empty spell"), c)])
-	v.add_child(h3(T("Element")))
-	v.add_child(_pick_row(i, MagicData.ELS.filter(func(e): return Rules.unlocked(e)), "el", s.el))
-	v.add_child(h3(T("Form")))
-	v.add_child(_pick_row(i, MagicData.FORM_IDS.filter(func(f): return Rules.unlocked(f)), "form", s.form))
-	if s.el:
-		v.add_child(h3(T("Infusion")))
-		v.add_child(_infusion(i))
-	if s.el and s.form and (Runes.can() or not Runes.unread().is_empty()):
+	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD)])
+	if not (s.el and s.form):
+		v.add_child(h2(T("Empty spell"), Look.ARC))
+		v.add_child(hint(T(SpellData.EMPTY)))
+		return v
+	Spellbook.make(s.el, s.form)
+	_named(v, s.el, s.form, Magic.color(s.el))
+	_does(v, s.el, s.form)
+	v.add_child(h3(T("Infusion")))
+	v.add_child(_infusion(i))
+	if Runes.can() or not Runes.unread().is_empty():
 		v.add_child(h3(T(RuneData.H_RUNES)))
 		v.add_child(_runes(s.el, s.form))
-	if s.el and s.form:
-		var m := Rules.mods_for(s.el, s.form)
-		var held := MagicData.HELD.has(s.form)
-		var base: Dictionary = MagicData.FORM_BASE[s.form]
-		var sig = MagicData.ORB_SIG.get(s.el) if s.form == "orb" else MagicData.LANCE_SIG.get(s.el) if s.form == "lance" else null
-		v.add_child(h3(T("What it does")))
-		var ed: String = T(MagicData.ELEMENTS[s.el].desc)
-		v.add_child(para(T(MagicData.FORMS[s.form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[s.el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
-		if sig:
-			var sp := PanelContainer.new()
-			var st := Kit.box(Color(c, .1), Color(0, 0, 0, 0), 4, 0, Vector4(12, 6, 12, 6))
-			st.border_width_left = roundi(Kit.px(3))
-			st.border_color = c
-			sp.add_theme_stylebox_override("panel", st)
-			sp.add_child(rich("[color=#%s][b]%s:[/b][/color] %s" % [c.to_html(false), Magic.spell_name(s.el, s.form), T(sig.desc)], 15))
-			v.add_child(sp)
-		var dmg: float = base.dmg * (sig.dmg if sig else 1.0) * (1 + m.dmg) * (1.3 if s.el == "earth" else 1.0) / (_held_tick(s.form, m.cdr) if held else 1.0)
-		var rows := [[T("Damage per second") if held else T("Damage per hit"), str(roundi(dmg))],
-			[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
-		if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(s.el, s.form)])
-		rows.append([T("Critical chance"), Combat.crit_label(Combat.crit_chance(m, s.form))])
-		v.add_child(stats(rows))
-	if s.el or s.form:
-		v.add_child(Kit.gap(6))
-		v.add_child(gbtn(T("Clear this spell"), func():
-			Save.d.slots[i] = {"el": null, "form": null, "inf": null, "carry": []}
-			save_and_refresh(), true))
+	v.add_child(Kit.gap(6))
+	v.add_child(gbtn(T("Clear this spell"), func():
+		Save.d.slots[i] = {"el": null, "form": null, "inf": null, "carry": []}
+		save_and_refresh(), true))
 	return v
 
 
-static func _pick_row(i: int, ids: Array, kind: String, cur) -> Control:
+static func _does(v: VBoxContainer, el: String, form: String) -> void:
+	var c := Magic.color(el)
+	var m := Rules.mods_for(el, form)
+	var held := MagicData.HELD.has(form)
+	var base: Dictionary = MagicData.FORM_BASE[form]
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else MagicData.LANCE_SIG.get(el) if form == "lance" else null
+	v.add_child(h3(T("What it does")))
+	var ed: String = T(MagicData.ELEMENTS[el].desc)
+	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
+	if sig:
+		var sp := PanelContainer.new()
+		var st := Kit.box(Color(c, .1), Color(0, 0, 0, 0), 4, 0, Vector4(12, 6, 12, 6))
+		st.border_width_left = roundi(Kit.px(3))
+		st.border_color = c
+		sp.add_theme_stylebox_override("panel", st)
+		sp.add_child(rich(T(sig.desc), 15))
+		v.add_child(sp)
+	var dmg: float = base.dmg * (sig.dmg if sig else 1.0) * (1 + m.dmg) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)
+	var rows := [[T("Damage per second") if held else T("Damage per hit"), str(roundi(dmg))],
+		[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
+	if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(el, form)])
+	rows.append([T("Critical chance"), Combat.crit_label(Combat.crit_chance(m, form))])
+	v.add_child(stats(rows))
+
+
+## Making one: an element, a form, and what would come of them.
+static func _make_page() -> Control:
+	var el: String = book.draft.get("el", "")
+	var form: String = book.draft.get("form", "")
+	var v := page([h2(T(SpellData.MAKE)), h3(T("Element")), _pick_row(MagicData.ELS.filter(func(e): return Rules.unlocked(e)), "el", el),
+		h3(T("Form")), _pick_row(MagicData.FORM_IDS.filter(func(f): return Rules.unlocked(f)), "form", form)])
+	v.add_child(Kit.gap(4))
+	if el == "" or form == "":
+		v.add_child(hint(T("Choose an element and a form")))
+		return v
+	var row := Kit.hbox(12)
+	row.alignment = BoxContainer.ALIGNMENT_CENTER
+	v.add_child(row)
+	if Spellbook.made(el, form):
+		var l := Kit.label(T(SpellData.ALREADY).format({"name": Spellbook.title(el, form)}), 15, Look.MUT, Look.BODY_ITALIC)
+		l.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(l)
+		if not Save.d.slots.any(func(s): return s.el == el and s.form == form):
+			var tk := Kit.button(T(SpellData.CARRY), func(): _place(el, form), "btn", 15)
+			tk.set_meta("key", "make")
+			row.add_child(tk)
+	else:
+		var mk := Kit.button(T(SpellData.JOIN), func(): book.birth.open(el, form, func(): _place(el, form)), "primary", 18)
+		mk.set_meta("key", "make")
+		row.add_child(mk)
+	_does(v, el, form)
+	return v
+
+
+## A spell that is ready to be carried: into the slot it was meant for, or an empty one, or you say where.
+static func _place(el: String, form: String) -> void:
+	var to: int = book.into
+	if to < 0:
+		for i in 4:
+			if to < 0 and not (Save.d.slots[i].el and Save.d.slots[i].form): to = i
+	if to >= 0: return _put(to, el, form)
+	book.draft = {"el": el, "form": form}
+	book.show_page("put", "put:0")
+
+
+static func _put(i: int, el: String, form: String) -> void:
+	var there := -1
+	for j in 4:
+		if j != i and Save.d.slots[j].el == el and Save.d.slots[j].form == form: there = j
+	if there >= 0:
+		# you carry it on another key: the two change places, each with its infusion
+		var a: Dictionary = Save.d.slots[i]
+		Save.d.slots[i] = Save.d.slots[there]
+		Save.d.slots[there] = a
+	else:
+		var s: Dictionary = Save.d.slots[i]
+		if s.el and s.form: Spellbook.make(s.el, s.form)
+		s.el = el
+		s.form = form
+	Rules.invalidate()
+	Save.save()
+	book.slot_sel = i
+	book.show_page("info", "slot:%d" % i)
+
+
+## Your four are full: which one gives way.
+static func _put_page() -> Control:
+	var el: String = book.draft.el
+	var form: String = book.draft.form
+	var v := page([Kit.label(T(SpellData.NO_KEY).to_upper(), 12, Look.MUT, Look.BODY_BOLD)])
+	_named(v, el, form, Magic.color(el))
+	v.add_child(h3(T(SpellData.WHERE)))
+	for i in 4:
+		var s: Dictionary = Save.d.slots[i]
+		var b := _spell_row(s.el, s.form, _key(i), false, func(): _put(i, el, form))
+		b.set_meta("key", "put:%d" % i)
+		v.add_child(b)
+	var no := gbtn(T(SpellData.KEEP), func(): book.show_page("info", "slot:%d" % book.slot_sel), true)
+	no.set_meta("key", "keep")
+	v.add_child(Kit.gap(4))
+	v.add_child(no)
+	return v
+
+
+## Changing the spell on a key: the ones you have made, or a new one.
+static func _swap_page(i: int) -> Control:
+	var s: Dictionary = Save.d.slots[i]
+	var v := page([Kit.label(_key(i).to_upper(), 12, Look.MUT, Look.BODY_BOLD), h2(T(SpellData.CHANGE_H)), hint(T(SpellData.CHANGE_HINT))])
+	var nb := Kit.button("+  " + T(SpellData.MAKE), func():
+		book.into = i
+		book.draft = {}
+		book.show_page("make", "pick:el:" + MagicData.ELS.filter(func(e): return Rules.unlocked(e))[0]), "btn", 15)
+	nb.set_meta("key", "new")
+	nb.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	# by form, with the way straight to one of them once there are several
+	var by := {}
+	for form in MagicData.FORM_IDS:
+		var els := MagicData.ELS.filter(func(e): return Spellbook.made(e, form) and Rules.unlocked(e) and Rules.unlocked(form))
+		if els: by[form] = els
+	if not by.has(book.only): book.only = ""
+	if by.size() > 1:
+		var chips := HFlowContainer.new()
+		chips.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
+		chips.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+		for form in [""] + by.keys():
+			var ch := _chip(T(SpellData.MANY[form]), book.only == form, Look.ARC, func():
+				book.only = form
+				book.refresh())
+			ch.set_meta("key", "only:" + form)
+			chips.add_child(ch)
+		v.add_child(chips)
+	for form in by:
+		if book.only != "" and book.only != form: continue
+		v.add_child(h3(T(SpellData.MANY[form])))
+		var g := GridContainer.new()
+		g.columns = 2
+		g.add_theme_constant_override("h_separation", roundi(Kit.px(8)))
+		g.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
+		for el in by[form]:
+			var at := -1
+			for j in 4:
+				if Save.d.slots[j].el == el and Save.d.slots[j].form == form: at = j
+			var b := _spell_row(el, form, _key(at) if at >= 0 else "", at == i, func(): _put(i, el, form), true)
+			b.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+			b.set_meta("key", "made:%s:%s" % [el, form])
+			g.add_child(b)
+		v.add_child(g)
+	v.add_child(Kit.gap(4))
+	v.add_child(nb)
+	return v
+
+
+## A spell on a line: its two runes, its name, what it is made of, and the key it is on. small: under its form already.
+static func _spell_row(el, form, on_key: String, here: bool, fn: Callable, small := false) -> Button:
+	var c: Color = Magic.color(el) if el else Look.DIM
+	var b := Button.new()
+	b.custom_minimum_size.y = Kit.px(50 if small else 58)
+	b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	var bg := Color("#1f1a38").lerp(c, .1)
+	b.add_theme_stylebox_override("normal", Kit.box(bg, Look.GOLD if here else Color("#3a3360").lerp(c, .3), 8, 1))
+	for k in ["hover", "pressed"]: b.add_theme_stylebox_override(k, Kit.box(bg.lightened(.06), c, 8, 1))
+	b.add_theme_stylebox_override("focus", Kit.box(Color(0, 0, 0, 0), Look.GOLD, 8, 2))
+	b.pressed.connect(fn)
+	b.pressed.connect(func(): Sound.play("ui_click"))
+	var row := Kit.hbox(8)
+	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
+	row.offset_left = Kit.px(12)
+	row.offset_right = -Kit.px(12)
+	row.add_child(_glyph(el, c, true, 30))
+	if not small: row.add_child(_glyph(form, c, false, 30))
+	var tv := Kit.vbox(0)
+	tv.alignment = BoxContainer.ALIGNMENT_CENTER
+	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	tv.add_child(Kit.label(Spellbook.title(el, form) if el and form else T("Empty"), 15 if small else 17, Look.INK, Look.TITLE))
+	if small:
+		if on_key != "": tv.add_child(Kit.label(on_key, 12, Look.GOLD if here else Look.MUT))
+	elif el and form and Spellbook.title(el, form) != Spellbook.plain(el, form): tv.add_child(Kit.label(Spellbook.plain(el, form), 12, Look.MUT))
+	row.add_child(tv)
+	if on_key != "" and not small:
+		var k := Kit.kbd(on_key)
+		k.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+		row.add_child(k)
+	for q in [row] + row.get_children() + tv.get_children(): q.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	b.add_child(row)
+	return b
+
+
+static func _pick_row(ids: Array, kind: String, cur: String) -> Control:
 	var f := HFlowContainer.new()
 	f.add_theme_constant_override("h_separation", roundi(Kit.px(6)))
 	f.add_theme_constant_override("v_separation", roundi(Kit.px(6)))
-	var first := true
 	for id in ids:
 		var c := Magic.color(id)
 		var on: bool = cur == id
 		var b := Button.new()
 		b.set_meta("key", "pick:%s:%s" % [kind, id])
-		if on and kind == "el": b.set_meta("first", true)
 		b.custom_minimum_size = Vector2(Kit.px(80), Kit.px(72))
 		b.tooltip_text = T(Magic.def(id).name)
 		b.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
@@ -355,11 +558,31 @@ static func _pick_row(i: int, ids: Array, kind: String, cur) -> Control:
 		v.add_child(l)
 		b.add_child(v)
 		b.pressed.connect(func():
-			var s: Dictionary = Save.d.slots[i]
-			s[kind] = id
-			save_and_refresh())
+			book.draft[kind] = id
+			book.refresh())
 		f.add_child(b)
 	return f
+
+
+## Its name, with what it is made of under it, and the way to change it.
+static func _named(v: VBoxContainer, el: String, form: String, c: Color) -> void:
+	var row := Kit.hbox(12)
+	var t := h2(Spellbook.title(el, form), c)
+	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	row.add_child(t)
+	var b := _chip(T(SpellData.RENAME), false, c, func():
+		NamePad.me.ask(SpellData.ASK, Spellbook.title(el, form), Spellbook.first(el, form), func(to):
+			if to == null: return
+			Spellbook.rename(el, form, to)
+			save_and_refresh()))
+	b.set_meta("key", "rename")
+	b.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	row.add_child(b)
+	v.add_child(row)
+	var under := []
+	if Spellbook.title(el, form) != Spellbook.plain(el, form): under.append(Spellbook.plain(el, form))
+	if Spellbook.yours(el, form) != "" and SpellData.NAMES.has(form): under.append(T(SpellData.FIRST_NAME).format({"name": Spellbook.first(el, form)}))
+	if under: v.add_child(meta(" · ".join(under)))
 
 
 const TIER_TEXT := ["", "sometimes (30%) applies its status, with half its damage over time", "always applies its status, with half its damage over time", "always applies its status, at full strength"]

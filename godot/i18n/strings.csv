@@ -268,7 +268,6 @@ E,E,E
 Choose an element and a form,Choose an element and a form,Elige un elemento y una forma
 Empty,Empty,Vacío
 Spells,Spells,Hechizos
-You carry four spells. Each is an element shaped by a form. Pick one to change it.,You carry four spells. Each is an element shaped by a form. Pick one to change it.,Llevas cuatro hechizos. Cada uno es un elemento moldeado por una forma. Elige uno para cambiarlo.
 Empty spell,Empty spell,Hechizo vacío
 Infusion,Infusion,Infusión
 What it does,What it does,Qué hace
@@ -3036,3 +3035,54 @@ As many as you like. Off the stone when you've had enough.,As many as you like. 
 {n} in a row,{n} in a row,{n} seguidos
 "On the stone of the proving house, raise your shield as the ram's head crosses the brass line.","On the stone of the proving house, raise your shield as the ram's head crosses the brass line.","En la losa de la casa de pruebas, levanta el escudo cuando la cabeza del ariete cruce la raya de latón."
 The Grandmother is split. Talk to Stane in the proving house.,The Grandmother is split. Talk to Stane in the proving house.,La Abuela está partida. Habla con Stane en la casa de pruebas.
+Fireball,Fireball,Bola ígnea
+Sea Pearl,Sea Pearl,Perla marina
+Hurled Rock,Hurled Rock,Pedrusco
+Wind Bullet,Wind Bullet,Bala eólica
+Ball Lightning,Ball Lightning,Centella
+Flying Blade,Flying Blade,Cuchilla voladora
+Bramble Seed,Bramble Seed,Semilla de zarza
+Ice Shard,Ice Shard,Esquirla helada
+Desert Rose,Desert Rose,Rosa del desierto
+Boiling Bubble,Boiling Bubble,Burbuja hirviente
+Burning Path,Burning Path,Senda ardiente
+Tidal Ram,Tidal Ram,Espolón de marea
+Earthen Fangs,Earthen Fangs,Colmillos de tierra
+Wind Hook,Wind Hook,Garfio de viento
+Forked Lightning,Forked Lightning,Relámpago bífido
+Transmuted Edge,Transmuted Edge,Filo transmutado
+Thorn Whip,Thorn Whip,Látigo de espinas
+Icicle,Icicle,Carámbano
+Desert Scourge,Desert Scourge,Azote del desierto
+Scalding Wake,Scalding Wake,Estela abrasadora
+You have learned,You have learned,Has aprendido
+Rename,Rename,Renombrar
+Its first name: {name},Its first name: {name},Nombre original: {name}
+What do you call this spell?,What do you call this spell?,¿Cómo llamas a este hechizo?
+What is your name?,What is your name?,¿Cómo te llamas?
+First name,First name,Nombre original
+Save,Save,Guardar
+You carry four spells. Pick one to see what it does.,You carry four spells. Pick one to see what it does.,Llevas cuatro hechizos. Elige uno para ver qué hace.
+"Choose one of the spells you have made, or make a new one.","Choose one of the spells you have made, or make a new one.","Elige uno de los hechizos que has creado, o crea uno nuevo."
+Make a spell,Make a spell,Crear hechizo
+Join them,Join them,Unir las runas
+You have already made it: {name}.,You have already made it: {name}.,Ya lo has creado: {name}.
+Carry it,Carry it,Llevarlo
+Change,Change,Cambiar
+Change spell,Change spell,Cambiar hechizo
+The spells you have made. One you carry on another key changes places with this one.,The spells you have made. One you carry on another key changes places with this one.,"Los hechizos que has creado. Si uno ya está en otra tecla, cambia de sitio con este."
+Which one does it replace?,Which one does it replace?,¿A cuál sustituye?
+None for now,None for now,"A ninguno, de momento"
+All of them,All of them,Todos
+Orbs,Orbs,Orbes
+Chains,Chains,Cadenas
+Lances,Lances,Lanzas
+Waves,Waves,Olas
+Novas,Novas,Novas
+Streams,Streams,Canalizaciones
+Shields,Shields,Escudos
+Orbits,Orbits,Órbitas
+Beams,Beams,Rayos
+Auras,Auras,Auras
+Traps,Traps,Trampas
+On no key,On no key,Sin tecla

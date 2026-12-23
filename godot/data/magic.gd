@@ -64,6 +64,5 @@ static func combo_for(a: String, b: String) -> Variant:
 	return null
 
 
-## "Fire Orb": the element's name and the form's, in the player's language (spellName in spells.ts).
-static func spell_name(el: String, form: String) -> String:
-	return TranslationServer.translate("{el} {form}").format({"el": TranslationServer.translate(MagicData.ELEMENTS[el].name), "form": TranslationServer.translate(MagicData.FORMS[form].name)})
+## What a spell is called: the name you gave it, or its first one (Spellbook).
+static func spell_name(el: String, form: String) -> String: return Spellbook.title(el, form)

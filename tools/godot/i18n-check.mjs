@@ -93,6 +93,11 @@ deep(JSON.parse(td.match(/const KINDS := (\{.*\})\n/)[1]), 'troubles_data KINDS'
 const ti = td.indexOf('const TROUBLES := [');
 for (const line of td.slice(ti, td.indexOf('\n]', ti)).split('\n').slice(1)) if (line.trim()) deep(JSON.parse(line.trim().replace(/,$/, '')), 'troubles_data TROUBLES');
 for (const m of block(td, 'FIT_NAME').matchAll(/: "([^"]+)"/g)) used.set(m[1], 'troubles_data FIT_NAME');
+// the names of the spells, and what is said when you make one
+const spd = fs.readFileSync('godot/data/spell_data.gd', 'utf8').replace(/\r\n/g, '\n');
+for (const m of block(spd, 'NAMES').matchAll(/"\w+": "([^"]+)"/g)) used.set(m[1], 'spell_data NAMES');
+for (const m of spd.slice(spd.indexOf('const MANY'), spd.indexOf('}', spd.indexOf('const MANY'))).matchAll(/: "([^"]+)"/g)) used.set(m[1], 'spell_data MANY');
+for (const m of spd.matchAll(/^const [A-Z_]+ := "([^"]+)"/gm)) used.set(m[1], 'spell_data');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

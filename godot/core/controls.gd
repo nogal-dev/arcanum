@@ -78,6 +78,10 @@ func apply_bindings() -> void:
 		if InputMap.has_action(action): InputMap.erase_action(action)
 		InputMap.add_action(action, DEADZONE)
 		for spec in b[action][0] + b[action][1]: InputMap.action_add_event(action, _event(spec))
+	# In every menu A presses and B goes back: Godot gives a controller neither.
+	for ui in ["ui_accept", "ui_cancel"]:
+		var e := _event("pad:0" if ui == "ui_accept" else "pad:1")
+		if not InputMap.action_has_event(ui, e): InputMap.action_add_event(ui, e)
 
 
 ## Change one action's keys (side 0) or controller buttons (side 1), and keep it.

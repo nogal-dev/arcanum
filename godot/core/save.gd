@@ -33,7 +33,7 @@ func fresh() -> Dictionary:
 		"slots": [{"el": null, "form": "orb"}, {"el": null, "form": null}, {"el": null, "form": null}, {"el": null, "form": null}],
 		"zone": "hub", "px": 600.0, "py": 420.0, "quests": {}, "found": {}, "lessons": [], "kills": 0, "seen": [], "rested": 0.0,
 		"lastSeen": 0, "seals": [], "played": 0.0, "pinned": [],
-		"troubles": {}, "notes": [], "warned": [], "solved": [], "thanks": 0, "razed": 0, "deeds": [],
+		"troubles": {}, "notes": [], "warned": [], "spells": {}, "solved": [], "thanks": 0, "razed": 0, "deeds": [],
 		"beasts": {}, "been": [], "natures": {},
 		"karma": 0.0, "word": [], "blessings": [], "bless_offer": {},
 		"runes": {"can": false, "have": [], "unread": [], "on": {}, "chests": []},
@@ -71,6 +71,7 @@ func use(s: Variant, n: int) -> void:
 		f.xp = xp
 		# JSON gives every number as a float; the counters that are whole numbers go back to ints.
 		for k in ["lvl", "cxp", "kills", "lastSeen"]: f[k] = int(f[k])
+		if not s.has("spells"): f.spells = Spellbook.from_before(f)
 	d = f
 	if d.started and not d.get("name"): d.name = Names.mage_name()
 	if not d.get("race") or not RaceData.RACES.has(d.race): d.race = "human"

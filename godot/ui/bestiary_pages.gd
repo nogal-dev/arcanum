@@ -337,10 +337,10 @@ static func _attack(id: String, a: Dictionary) -> Control:
 	var f := Bestiary.points(id, a.el, a.form) / float(BestiaryData.NEED)
 	var row := Kit.hbox(10)
 	row.add_child(BookPages._glyph(a.form, Magic.color(el), true, 34) if el != "" else _blade(a.form, 34))
-	var title: String = T(BestiaryData.BLOWS[a.form]) if el == "" else T("{el} {form}").format({"el": T(MagicData.ELEMENTS[el].name), "form": T(MagicData.FORMS[a.form].name)})
-	if el != "": title = title.left(1).to_upper() + title.substr(1).to_lower()
+	var title: String = T(BestiaryData.BLOWS[a.form]) if el == "" else Spellbook.noted(el, a.form)
+	if el != "" and title == Spellbook.plain(el, a.form): title = title.left(1).to_upper() + title.substr(1).to_lower()
 	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FORMS[a.form]
-	var t := Kit.rich("[b]%s[/b]  %s" % [title, T(says)], 14, Kit.PAGE_INK)
+	var t := Kit.rich("[b]%s[/b]  %s" % [Spellbook.bb(title), T(says)], 14, Kit.PAGE_INK)
 	var bar := BookPages.pbar(f, SEAL if f >= 1 else null)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	bar.size_flags_vertical = Control.SIZE_SHRINK_CENTER

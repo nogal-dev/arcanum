@@ -30,6 +30,14 @@ var sel_tab := {"spells": "make", "journal": "quests", "self": "profile"}
 var gsel := ""
 var rune := ""
 var slot_sel := 0
+## The right page of Spells: "info" (the one picked), "swap" (another for its key), "make", or "put" (which key a new
+## one goes to). The spell you are putting together there, {el, form}; the key it is for (-1: any); who shows it made.
+var page := "info"
+var draft := {}
+var into := -1
+## Changing a spell: only those of this form ("" for all).
+var only := ""
+var birth: SpellBirth
 ## The deed open in full on the Deeds tab, if any.
 var deed_full := ""
 var _book: Control  # what grows and shrinks
@@ -146,6 +154,9 @@ func refresh() -> void:
 
 func _build() -> void:
 	Kit.clear(self)
+	if tab != "make" or mode != "open":
+		page = "info"
+		draft = {}
 	var dim := BookBackdrop.new()
 	dim.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	add_child(dim)
@@ -177,7 +188,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	if mode == "" or not visible: return
 	if e is InputEventKey and get_viewport().gui_get_focus_owner() is LineEdit and not e.is_action_pressed("ui_cancel"): return
 	var done := true
-	if e.is_action_pressed("book") or e.is_action_pressed("ui_cancel"): close()
+	if e.is_action_pressed("ui_cancel") and mode == "open" and tab == "make" and page != "info": show_page("info", "slot:%d" % slot_sel)
+	elif e.is_action_pressed("book") or e.is_action_pressed("ui_cancel"): close()
 	elif e.is_action_pressed("tab_prev") and mode == "open": turn(-1)
 	elif e.is_action_pressed("tab_next") and mode == "open": turn(1)
 	elif e.is_action_pressed("book_section"): open_section(SEC_ORDER[(SEC_ORDER.find(sec) + 1) % 3] if mode == "open" else "spells")
@@ -189,6 +201,13 @@ func _unhandled_input(e: InputEvent) -> void:
 				if mode == "open" and sec == s: close()
 				else: open_section(s)
 	if done: accept_event()
+
+
+## Another right page in Spells, with the focus on what it is for.
+func show_page(p: String, focus: String) -> void:
+	page = p
+	_focus_key = focus
+	_build()
 
 
 ## Q and E: the tab before or after, turning the page.

@@ -9,6 +9,7 @@ var book: Book
 var debug: DebugPanel
 var dialog: DialogBox
 var front: FrontView
+var birth: SpellBirth
 
 
 func _ready() -> void:
@@ -34,6 +35,11 @@ func _ready() -> void:
 	layer.add_child(dialog)
 	front = FrontView.new()
 	layer.add_child(front)
+	birth = SpellBirth.new()
+	layer.add_child(birth)
+	book.birth = birth
+	menus.birth = birth
+	layer.add_child(NamePad.new())
 	debug = DebugPanel.new()
 	debug.world = world
 	layer.add_child(debug)

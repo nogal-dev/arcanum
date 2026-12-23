@@ -1,0 +1,46 @@
+class_name SpellData
+## The names of the spells and what is said when you make one (v0.105, docs/nombres-hechizos.md). A form gets its names
+## when its ten effects are designed, and not before (owner): until then its spells are called by their element and form.
+
+const NAMES := {
+	"orb": {"fire": "Fireball", "water": "Sea Pearl", "earth": "Hurled Rock", "wind": "Wind Bullet", "lightning": "Ball Lightning",
+		"steel": "Flying Blade", "plant": "Bramble Seed", "frost": "Ice Shard", "sand": "Desert Rose", "steam": "Boiling Bubble"},
+	"lance": {"fire": "Burning Path", "water": "Tidal Ram", "earth": "Earthen Fangs", "wind": "Wind Hook", "lightning": "Forked Lightning",
+		"steel": "Transmuted Edge", "plant": "Thorn Whip", "frost": "Icicle", "sand": "Desert Scourge", "steam": "Scalding Wake"},
+}
+const MAX := 24          # letters in a name of yours
+
+## Making one: the two runes come up, hang in the air, and meet (seconds).
+const COME := .7
+const HANG := .7
+const MEET := .75
+const POP := .4
+
+const LEARNED := "You have learned"
+const RENAME := "Rename"
+const GO_ON := "Continue"
+const CARRIED := "You carry four spells. Pick one to see what it does."
+const EMPTY := "Choose one of the spells you have made, or make a new one."
+const MAKE := "Make a spell"
+const JOIN := "Join them"
+const ALREADY := "You have already made it: {name}."
+const CARRY := "Carry it"
+const CHANGE := "Change"
+const CHOOSE := "Choose"
+const CHANGE_H := "Change spell"
+const CHANGE_HINT := "The spells you have made. One you carry on another key changes places with this one."
+const MANY := {"": "All of them", "orb": "Orbs", "chain": "Chains", "lance": "Lances", "wave": "Waves", "nova": "Novas", "channel": "Streams",
+	"shield": "Shields", "orbit": "Orbits", "beam": "Beams", "aura": "Auras", "trap": "Traps"}
+const NO_KEY := "On no key"
+const WHERE := "Which one does it replace?"
+const KEEP := "None for now"
+const FIRST_NAME := "Its first name: {name}"
+const ASK := "What do you call this spell?"
+const ASK_YOU := "What is your name?"
+const ORIGINAL := "First name"
+const SAVE := "Save"
+const CANCEL := "Cancel"
+const SPACE := "Space"
+
+## The keys on the screen, for those who play with a controller.
+const KEYS := ["1234567890", "qwertyuiop", "asdfghjklñ", "zxcvbnm'-ç", "áéíóúüàèêô"]

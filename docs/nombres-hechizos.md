@@ -1,15 +1,16 @@
 # Los nombres de los hechizos
 
-Idea del dueño, 23 de diciembre. **El sistema está hablado. Con nombre: los orbes y las lanzas, que ya tienen su efecto. Nada construido.**
+Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes y las lanzas, que ya tienen su efecto.
 
 ## Cómo funciona
 
-- **Cada hechizo tiene su nombre propio**, y se descubre al lanzarlo por primera vez. Hasta entonces el grimorio dice el elemento y la forma, sin nombre.
-- **El aviso no corta el combate:** una tarjeta con «Has aprendido: Esquirla helada» y «Renombrar» debajo.
-- **Renombrar**, cuando quieras, en la página del hechizo, con «Volver al nombre original».
+- **Se descubre al crearlo**, no al lanzarlo (dueño), así nunca corta un combate. Al juntar por primera vez un elemento y una forma, sus dos runas brillan en el aire, giran, se unen y sale el hechizo: «Has aprendido: Esquirla helada», con «Renombrar» debajo. Cualquier botón lo acelera. El primero se crea al elegir tu elemento.
+- **En el grimorio, una cosa cada vez** (dueño). A la izquierda, tus cuatro hechizos, cada uno con «Cambiar», y debajo «Crear hechizo». A la derecha, según lo que elijas: qué hace el hechizo, la lista de los que has creado (por formas, para ponerlo de un clic) o el elemento y la forma del nuevo.
+- **Renombrar**, cuando quieras, en su página, con «Nombre original» para volver.
 - **El elemento y la forma siguen a la vista**, en pequeño: las mejoras hablan de «orbes» y «lanzas».
-- **El bestiario son tus notas:** los ataques de las criaturas llevan el nombre que les diste tú, y el general si aún no has lanzado ese hechizo.
-- **Con mando**, un teclado en pantalla, que servirá también para el nombre del mago.
+- **El bestiario son tus notas:** los ataques de las criaturas llevan el nombre que les diste tú, y el general si aún no has creado ese hechizo.
+- **Con mando**, un teclado en pantalla, que sirve también para el nombre del mago.
+- **Partidas de antes:** los hechizos que llevas puestos se dan por creados.
 
 ## Cómo se eligen
 
@@ -193,4 +194,5 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado. Con nombre: los or
 
 ## Para el aspecto, cuando toque
 
+- **Un icono propio para cada hechizo** (dueño). Hoy sale el de la forma, en el color del elemento.
 - **El orbe de acero, una cuchilla pequeña** (dueño), como las que deja el acero en el suelo en los problemas. Hoy todos los orbes se ven parecidos.
