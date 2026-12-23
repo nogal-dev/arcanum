@@ -32,6 +32,7 @@ func run(runner) -> void:
 					Run.P._look.rotation = 0
 					Run.book_lit = 1.0 if pose == "cast" else 0.0
 					Run.P.running = pose == "run"
+					Run.P.book_at = 1.0 if pose == "run" else 2.0
 					Run.P._book.queue_redraw()
 					await t.shot("mage-%s-%s-%s%s.png" % [race, side, pose, v])
 					Run.P.set_process(true)

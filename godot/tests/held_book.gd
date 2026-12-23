@@ -20,6 +20,9 @@ func run(runner) -> void:
 	# where you are on screen, for cropping the close-ups (window pixels)
 	var at: Vector2 = t.get_viewport().get_final_transform() * Run.P.get_global_transform_with_canvas().origin
 	FileAccess.open(ProjectSettings.globalize_path("res://").path_join("../test/book-at.txt"), FileAccess.WRITE).store_string("%d %d" % [at.x, at.y])
+	# in hand, as when something has noticed you (on your belt otherwise: the test book_belt)
+	Run.fight = 9999
+	await t.step(50)
 	t.check(Run.book_lit == 0.0, "the page is in ink while you don't cast")
 	t.check(Run.P.pose == "book", "no staff: the grimoire floats over a hand")
 	await t.shot("book-1-idle.png")

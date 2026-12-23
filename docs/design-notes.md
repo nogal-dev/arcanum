@@ -446,3 +446,9 @@ Choices made while building, open to change once played: climbing in is the inte
 - Controller (owner): X interacts, Y conjures (the button of menus), B is kept for cancelling, never for doing.
 - What runs on rails follows its bends, and you turn behind it: holding the same key goes on, and so does steering with the curve. Never having to let go and change sides (owner).
 - What stands free (a column, a block) also goes to the sides while you hold it, without walking round it (owner; ready in `Grip` as `aside`, nothing uses it yet).
+
+## The grimoire on your belt (owner, 23 December, v0.107)
+
+- Nobody walks about with a book open in one hand all their life: it hangs from the belt by a leather strap, flies to your hand as if by magic when it is needed, opens there, and goes back the same way.
+- **How the real drawings must be** (`docs/libro-cinturon.jpg`; the stand-ins lean the book, which is wrong seen from above). It hangs with its spine up and its pages down, so only the spine is seen. It comes out straight ahead like that, then lies down on your hand turning counterclockwise as you see it from behind: the spine ends on the left, the pages on the right, and it opens as any book does. Never drawn leaning. The request for the Cartographer is `para-cartografo-grimorio-cintura.md`, in its folder.
+- Also asked for: a calm walk with the hands free (at first the still pose is used for walking too).
