@@ -1,6 +1,21 @@
 # Los hornos de Madda (quinto encargo de los talleres): la nova
 
-**Propuesta del 23 de diciembre, sin construir.** Es el último de los cinco encargos de `capital-talleres.md`.
+**Hecho en la v0.108.** Es el último de los cinco encargos de `capital-talleres.md`. El código está en `godot/world/kilns.gd`, los números y los textos en `godot/data/kiln_data.gd`, y los dibujos salen de `tools/carto/kilns.py` (provisionales).
+
+![Los tres hornos, primero cada uno a su aire y luego juntos](capital/kilns.webp)
+
+![El soplo que va por el suelo, el fuego grande, y el tejado de la cantina antes y después](capital/kilns.jpg)
+
+**Lo que cambió al construirlo:**
+
+- **Las tres bocas miran al mismo punto, y ese punto es la respuesta** de la segunda ronda. Así las lenguas de la tercera se cruzan de verdad donde estás, y quien se fije en hacia dónde miran los hornos tiene una pista sin que nadie se la dé. El hueco que vale mide algo más de un cuadro.
+- **Madda da una pista** cada cinco fallos con los tres hornos: el doble de cerca de la boca del viejo que de las otras dos.
+- **El aro de una nova crecida se recorta** en el patio mientras hay trabajo, para que no tape el soplo, que es lo que hay que mirar. Fuera del patio no cambia nada.
+- **La hojarasca de la planta arde justo antes de cada boca**, y con agua o escarcha Madda va de horno en horno a encenderlos otra vez.
+- **Si sales del patio** a media ronda, la ronda empieza de nuevo al volver.
+- **Se puede repetir** cuando quieras, pidiéndoselo a Madda, como en los otros encargos.
+
+Lo que sigue es la propuesta, tal como se aprobó.
 
 ![El patio y las tres rondas, a escala sobre el mapa del juego](capital/kilns-plan.jpg)
 

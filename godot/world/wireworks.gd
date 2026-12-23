@@ -544,7 +544,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 			Commission.finish(WireData.QUEST, "lance", WireData.LEARNED)
 			_hang(Run.zone)
 			close.call()}])
-		"done": return Quests._say(n, T(WireData.AFTER[randi() % WireData.AFTER.size()]), [{"label": T(WireData.PRACTISE), "fn": func():
+		"done": return Quests._say(n, Commission.chat(id, WireData.AFTER), [{"label": T(WireData.PRACTISE), "fn": func():
 			practise()
 			close.call()}] + bye)
 	return {}

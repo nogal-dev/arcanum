@@ -401,7 +401,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 			d.state = "done"
 			Commission.finish(GlassData.QUEST, "channel", GlassData.LEARNED)
 			close.call()}])
-		"done": return Quests._say(n, T(GlassData.AFTER[floori(Run.rand() * 2) % 2]), bye)
+		"done": return Quests._say(n, Commission.chat(id, GlassData.AFTER), bye)
 	return {}
 
 

@@ -11,6 +11,7 @@ static func now(id: String) -> String:
 		GlassData.QUEST: return Glassworks.now()
 		ProofData.QUEST: return Proving.now()
 		WireData.QUEST: return Wireworks.now()
+		KilnData.QUEST: return Kilns.now()
 	return Foundry.now()
 
 
@@ -18,18 +19,27 @@ static func now(id: String) -> String:
 static func home(id: String) -> Variant:
 	var at = Glassworks.home(id)
 	if at == null: at = Proving.home(id)
-	return at if at != null else Wireworks.home(id)
+	if at == null: at = Wireworks.home(id)
+	return at if at != null else Kilns.home(id)
 static func facing(id: String) -> Variant:
 	var a = Glassworks.facing(id)
 	if a == null: a = Proving.facing(id)
-	return a if a != null else Wireworks.facing(id)
+	if a == null: a = Wireworks.facing(id)
+	return a if a != null else Kilns.facing(id)
 
 
 static func talk(npc: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var said := Foundry.talk(npc, n, close, reopen)
 	if said.is_empty(): said = Glassworks.talk(npc, n, close, reopen)
 	if said.is_empty(): said = Proving.talk(npc, n, close, reopen)
-	return said if not said.is_empty() else Wireworks.talk(npc, n, close, reopen)
+	if said.is_empty(): said = Wireworks.talk(npc, n, close, reopen)
+	return said if not said.is_empty() else Kilns.talk(npc, n, close, reopen)
+
+
+## What they say once the work is done: what came of it, or something of their own.
+static func chat(npc: String, after: Array) -> String:
+	var lines: Array = after + WorldData.VILLAGER_LINES.get(npc, []).filter(func(x): return not after.has(x))
+	return T(lines[floori(Run.rand() * lines.size()) % lines.size()])
 
 
 static func start(id: String) -> void:

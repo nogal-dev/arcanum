@@ -109,6 +109,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Glassworks.lay(self, zone)
 	Proving.lay(self, zone)
 	Wireworks.lay(self, zone)
+	Kilns.lay(self, zone)
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
@@ -258,13 +259,14 @@ func _physics_process(dt: float) -> void:
 	Glassworks.update(dt)
 	Proving.update(dt)
 	Wireworks.update(dt)
+	Kilns.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
 func _process(dt: float) -> void:
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt

@@ -183,7 +183,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 			return Quests._say(n, T(HallData.VOICE[d.el]) + " " + T(HallData.DONE_ASK if d.nicks > 0 or d.spoiled > 0 else HallData.DONE_CLEAN), [{"label": T(HallData.LEARN).format({"xp": xp}), "fn": func():
 				reward()
 				close.call()}])
-		"done": return Quests._say(n, T(HallData.AFTER[floori(Run.rand() * 2) % 2]), bye)
+		"done": return Quests._say(n, Commission.chat(id, HallData.AFTER), bye)
 	return {}
 
 

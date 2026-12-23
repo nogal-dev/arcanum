@@ -39,6 +39,7 @@ static func facts() -> Array:
 	if d.quests.get("glass", {}).get("state", "") == "done": out.append(["glassblower", "breath", {}])
 	if d.quests.get("ram", {}).get("state", "") == "done": out.append(["prover", "stand", {}])
 	if d.quests.get("wire", {}).get("state", "") == "done": out.append(["wiredrawer", "past", {}])
+	if d.quests.get("kilns", {}).get("state", "") == "done": out.append(["potter", "ground", {}])
 	var g: Dictionary = d.get("guild", {})
 	for id in Guild.IDS:
 		var data = Guild.D(id)

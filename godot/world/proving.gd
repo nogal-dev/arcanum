@@ -356,7 +356,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 			d.state = "done"
 			Commission.finish(ProofData.QUEST, "shield", ProofData.LEARNED)
 			close.call()}])
-		"done": return Quests._say(n, T(ProofData.AFTER[randi() % ProofData.AFTER.size()]), [{"label": T(ProofData.PRACTISE), "fn": func():
+		"done": return Quests._say(n, Commission.chat(id, ProofData.AFTER), [{"label": T(ProofData.PRACTISE), "fn": func():
 			practise()
 			close.call()}] + bye)
 	return {}
