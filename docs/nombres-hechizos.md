@@ -50,7 +50,7 @@ Idea del dueño, 23 de diciembre. **El sistema está hablado. Con nombre: los or
 | Planta | Látigo de espinas | Thorn Whip |
 | Escarcha | Carámbano | Icicle |
 | Arena | Azote del desierto | Desert Scourge |
-| Vapor | Estela abrasadora (por confirmar) | Scalding Wake |
+| Vapor | Estela abrasadora | Scalding Wake |
 
 ## Ideas para las demás formas
 
