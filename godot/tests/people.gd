@@ -24,7 +24,7 @@ func _keys(id: String) -> Array: return People.entries(id).map(func(e): return e
 ## Every line the game's scripts can say, to check that what we listen for is really said.
 func _all_words() -> String:
 	var out := ""
-	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data", "glass_data", "proof_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
+	for f in ["world_data", "lamp_data", "guild_data", "guild_ash_data", "hall_data", "glass_data", "proof_data", "wire_data"]: out += FileAccess.get_file_as_string("res://data/%s.gd" % f)
 	return out
 
 
@@ -149,6 +149,9 @@ func _bell() -> void:
 	Save.save()
 	t.check(_keys("glassblower") == ["q:glass", "breath"] and People.taught("glassblower").size() == 1, "Ilvo, to hold and to let go")
 	t.check(_keys("prover") == ["q:ram", "stand"] and People.taught("prover").size() == 1, "Stane, to stand firm")
+	Save.d.quests.wire = {"state": "done", "n": 0}
+	Save.save()
+	t.check(_keys("wiredrawer") == ["q:wire", "past"] and People.taught("wiredrawer").size() == 1, "Yorre, to look past what you hit")
 
 
 func _old() -> void:

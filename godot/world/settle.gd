@@ -24,6 +24,7 @@ static func lay(zone: Zone) -> void:
 	node.name = "Settle"
 	node.z_index = 1  # over the zone picture, under the people
 	var roofs := Roofs.new()
+	roofs.name = "Roofs"
 	roofs.z_index = 6
 	roofs.z_as_relative = false
 	for it in list:
@@ -266,6 +267,9 @@ class Door extends Node2D:
 ## The roofs, over everyone: one fades while you stand under it.
 class Roofs extends Node2D:
 	var rects: Array = []
+
+	## Someone under a closed roof: their name would only peep out from under its edge.
+	func hides(p: Vector2) -> bool: return rects.any(func(it): return (it[0] as Sprite2D).modulate.a > .6 and it[1].any(func(q: Rect2): return q.has_point(p)))
 
 	func _process(dt: float) -> void:
 		var P = Run.P

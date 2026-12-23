@@ -10,6 +10,7 @@ extends Node2D
 
 var zone: Zone
 var _people := {}
+var _roofs: Settle.Roofs = null  # (found once: names under a closed roof aren't drawn)
 var _stage := ""
 var _stage_t := 0.0
 var _rang := -1.0
@@ -338,6 +339,7 @@ func _draw_labels() -> void:
 		Look.wtext(L, f, 13, tr(KarmaData.BUNDLE), b.at + Vector2(0, 30), Color("#e8d8c0"))
 	for n in zone.def.get("npcs", []):
 		var me: Dictionary = Run.people[n.id]
+		if _roofs == null: _roofs = zone.find_child("Roofs", true, false)
 		if (me.gone and not me.has("inside")) or away(n.id): continue
 		var at: Vector2 = me.at
 		if me.get("say_t", 0.0) > 0:
@@ -348,6 +350,7 @@ func _draw_labels() -> void:
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))
 		if Commission.facing(n.id) != null and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
+		if _roofs != null and _roofs.hides(at) and Run.talk_to != n.id: continue      # (it would only peep out from under the edge)
 		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
 		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:

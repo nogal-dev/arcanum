@@ -67,6 +67,18 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - El torno enseña una cadena gruesa de frente que no va a ninguna parte. *Pieza del Cartógrafo. Sin pedir.*
 - Las hojas del portón quedan flotando sobre los escalones. *Pasa en todos los portones.*
 
+## Capital: la casa del alambre (cinco revisiones, 23 de diciembre)
+
+- El aviso «Pulsa E…» se pierde sobre la madera de la tarima: letras doradas sobre dorado. *Es el estilo de los avisos en todo el juego. Merece un fondo oscuro, pero en todos a la vez.*
+- La placa, con la mira de latón cruzada encima, aún recuerda a un pestillo en los carros mediano y fino. *Ya va de lado a lado del carro, con sombra y con la mira más corta.*
+- La primera, atornillada al suelo, no parece un carro. *No lo es: Yorre dice que está atornillada, y por eso hay que mover el anillo.*
+- El rayo y el acero se ensanchan nada más pasar la placa.
+- El soporte de la bola, en la última ronda, da un leve aire de péndulo.
+- El soporte del cable en la pared queda medio tapado por el alero.
+- El acero de los carros es algo azulado y liso al lado de la fragua.
+- Los marcadores de colores del libro del mago parecen píxeles sueltos en las fotos ampliadas. *Son del libro de siempre, en todo el juego.*
+- El mago dispara a la derecha con el libro hacia arriba a la izquierda. *Es su postura al lanzar, en todo el juego.*
+
 ## Piezas del Cartógrafo
 
 - La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *Está por todo el juego. Sin pedir.*

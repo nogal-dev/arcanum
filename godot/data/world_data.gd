@@ -92,6 +92,7 @@ const QUESTS := [
 	{"id":"lamps","name":"The lamps that go out","giver":"lamplighter","desc":"In the capital's west quarter the lamps to the north die every night, and the dark comes closer to the market. Find out what drinks their light.","goal":{"kind":"lamps","n":3},"xp":260},
 	{"id":"glass","name":"The glass of a lantern","giver":"glassblower","desc":"Ilvo, the glassblower of the capital's workshops, needs a hand that knows when to stop.","goal":{"kind":"work"},"xp":200},
 	{"id":"ram","name":"The blow of a ram","giver":"prover","desc":"Stane, who tests every shield made in the capital's workshops, has never been able to test one made of magic.","goal":{"kind":"work"},"xp":220},
+	{"id":"wire","name":"Three holes in a line","giver":"wiredrawer","desc":"Yorre, the wire drawer of the capital's workshops, has never got three holes to look at each other.","goal":{"kind":"work"},"xp":220},
 	{"id":"bell","name":"The bell in the clay","giver":"founder","desc":"Ottar, the founder of the capital's workshops, has a bell he can't get out of its clay without spoiling it.","goal":{"kind":"work"},"xp":180},
 	{"id":"a_fear","name":"A name to fear","giver":"warlock","contract":true,"desc":"Fear opens more doors than any key. Make one place afraid of you.","goal":{"kind":"fear"},"xp":240},
 ]
