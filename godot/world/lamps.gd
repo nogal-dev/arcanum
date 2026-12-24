@@ -39,6 +39,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	var list: Array = zone.map.get("lamps", [])
 	w = {"world": world, "at": list.map(func(q): return Vector2(q[0], q[1])), "off": list.map(func(q): return int(q[2]) == 1), "lit": {}, "cold": {}, "runs": [], "seen": {},
 		"aim": {}, "spots": {}, "came": 0.0, "fight": {}, "wave": 1e9, "said": {}, "hum": 0.0}
+	if not _d().has("plan"): _moved()
 	var view := Lamps.new()
 	view.name = "Lamps"
 	view.z_index = -1
@@ -56,6 +57,23 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	words.visibility_layer = GameWorld.LABELS
 	zone.add_child(words)
 	if night(zone): _dusk()
+
+
+## A game from before the houses were turned to their streets (v0.112) knows its lamps by where they stood then: each of yours
+## passes to the nearest that stands now.
+static func _moved() -> void:
+	var d := _d()
+	var now := {}
+	for i in d.trails.keys().map(func(k): return int(k)) + d.drunk.map(func(k): return int(k)):
+		if now.has(i) or i >= LampData.STOOD.size(): continue
+		var free := range(w.at.size()).filter(func(k): return not k in now.values())
+		free.sort_custom(func(a, b): return w.at[a].distance_to(sq(LampData.STOOD[i])) < w.at[b].distance_to(sq(LampData.STOOD[i])))
+		now[i] = free[0]
+	var trails := {}
+	for i in d.trails: if now.has(int(i)): trails[str(now[int(i)])] = d.trails[i]
+	d.trails = trails
+	d.drunk = d.drunk.filter(func(i): return now.has(int(i))).map(func(i): return now[int(i)])
+	d.plan = 2
 
 
 ## The dead lamps can be struck by your spells: each has a stand-in, set aside while it can't take light.
@@ -597,7 +615,9 @@ static func update(dt: float) -> void:
 ## Fallen in the court: you wake at the inn, still the same night (GameWorld.respawn).
 static func wake_at(zone_id: String) -> Dictionary:
 	if zone_id != LampData.ZONE or not night(): return {}
-	return {"zone": zone_id, "x": 41.5 * LampData.T, "y": 55.6 * LampData.T, "say": LampData.WAKE_INN}
+	var door: Dictionary = Settle.town_house(zone_id, "inn").doors[0]
+	var at := Vector2(door.x, door.y) + Vector2(0, 1.4 * LampData.T).rotated(deg_to_rad(door.rot))
+	return {"zone": zone_id, "x": at.x, "y": at.y, "say": LampData.WAKE_INN}
 
 
 # ---------------------------------------------------------------- drawing
@@ -621,11 +641,11 @@ static func path(i: int) -> Array:
 		var out := []
 		var a: Vector2 = w.at[i]
 		var way := a.direction_to(grate())
-		var shut: Array = Run.zone.map.get("shut", []).map(func(q): return Rect2(q[0], q[1], q[2], q[3]).grow(6))
+		var shut := Settle.shut_boxes(Run.zone.map, 6)
 		var d := 10.0
 		while d < trail_length(i):
 			var p := a + way * d
-			if not Settle.in_house(Run.zone.id, p) and not shut.any(func(r): return r.has_point(p)): out.append([d, p])
+			if not Settle.in_house(Run.zone.id, p) and not Settle.in_boxes(shut, p): out.append([d, p])
 			d += 12
 		w.seen[i] = out
 	return w.seen[i]

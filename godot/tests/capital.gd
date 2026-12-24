@@ -4,7 +4,7 @@ extends RefCounted
 
 var t
 const T := 48.0
-const PARTS := ["visit", "speed"]
+const PARTS := ["visit", "walls", "speed"]
 
 
 func run(runner) -> void:
@@ -26,23 +26,23 @@ func _visit() -> void:
 	var P: Player = t.player()
 	t.check(Run.zone.def.get("safe", false) and Run.E.is_empty(), "safe, and no creatures")
 	# up the grand stair, walking
-	t.check(await _go([[23, 67.5], [31, 68.5], [32.5, 74]]), "in by the gate to the foot of the stairs")
+	t.check(await _go([[23, 67], [31, 70], [40, 74.2]]), "in by the gate to the foot of the stairs")
 	await t.shot("capital-stairs.png")
 	t.check(Heights.level(Run.zone, P.position) == 0, "the gate is on the lowest terrace")
-	t.check(await _go([[58, 74], [66, 74], [70, 70]]), "up the grand stair to the market")
+	t.check(await _go([[45, 74.2], [52, 73.7], [60.2, 73.1]]), "up the grand stair to the market")
 	t.check(Heights.level(Run.zone, P.position) == 1, "one terrace up")
 	await t.step(20)
 	await t.shot("capital-market.png")
-	t.check(await _go([[80, 69], [81.5, 65], [93, 65], [96, 65]]), "and on up to the crown's gate")
+	t.check(await _go(Run.zone.map.walks.filter(func(q): return q[0] == Run.zone.map.walks[6][-1])[0].map(func(q): return [q[0] / T, q[1] / T])), "and on up to the crown's gate")
 	t.check(Heights.level(Run.zone, P.position) == 2, "two terraces up")
 	# every open house: stand on its step, open, go in, its roof gone
 	for d in Settle.doors: await _door(d)
 	# the court behind the bell tower
-	t.check(not Run.zone.bad_step(Vector2(73.5, 37) * T, 14), "the hidden court is open ground")
-	await _walk(Vector2(66, 36) * T, Vector2(200, 0), 50)
-	t.check(P.position.x < 69.5 * T, "and fenced off from the street (%.1f)" % (P.position.x / T))
-	await _walk(Vector2(78, 34) * T, Vector2(0, 200), 60)
-	t.check(P.position.y < 38 * T and not (P.position.x < 79 * T and P.position.y > 36.5 * T), "and from the avenue (%s)" % (P.position / T))
+	t.check(not Run.zone.bad_step(Vector2(75, 38.3) * T, 14), "the hidden court is open ground")
+	await _walk(Vector2(66, 36.6) * T, Vector2(200, 60), 60)
+	t.check(not Lamps.in_yard(P.position), "and fenced off from the street (%s)" % (P.position / T))
+	await _walk(Vector2(78, 27.5) * T, Vector2(-60, 200), 70)
+	t.check(not Lamps.in_yard(P.position), "and from the avenue (%s)" % (P.position / T))
 	# the borders
 	await _walk(Vector2(68.5, 28) * T, Vector2(0, -190), 120)
 	t.check(P.position.y > 18 * T, "the north avenue is closed at its far side (%.1f)" % (P.position.y / T))
@@ -50,6 +50,37 @@ func _visit() -> void:
 	for n in Run.zone.def.npcs: t.check(not _stuck(Vector2(n.x, n.y)), "%s has room to stand" % n.id)
 	await _sights()
 	t.check(Run.zone.has_node("Townsfolk") and Run.zone.get_node("Townsfolk")._all.size() > 20, "people come and go")
+
+
+## Houses at every angle: whichever way you push from inside, their walls hold and stop magic; and what is indoors turns with them.
+func _walls() -> void:
+	for q in [["capgate", "baker"], ["capgate", "home1"], ["capgate", "books"], ["workshops", "weaver"], ["workshops", "potter"]]:
+		await t.from_save("rocks", q[0], Vector2(3438, 5250) if q[0] == "capgate" else Vector2(2150, 1950), {"lamps": {"state": "done"}})
+		await t.step(4)
+		var h: Dictionary = Run.zone.map.houses.filter(func(e): return e.id == q[1])[0]
+		var size := Vector2(h.w, h.h) / T
+		var there := func(p: Vector2) -> Vector2: return Settle.spot(q[0], q[1], p.x, p.y)
+		var mid := Vector2.ZERO
+		for k in 200:                                         # (the clearest place to start from: they are furnished)
+			var c := Vector2(.6 + (size.x - 1.2) * fmod(k * .618, 1.0), .6 + (size.y - 1.2) * (k / 200.0))
+			if not Run.zone.bad_step(there.call(c), 22) and (mid == Vector2.ZERO or c.distance_to(size / 2) < mid.distance_to(size / 2)): mid = c
+		t.check(mid != Vector2.ZERO, "%s has room to stand in" % q[1])
+		var bad := []
+		for k in 12:
+			Run.P.position = there.call(mid)
+			await t.step(1)
+			for n in 55:
+				t.main.world.test_input = {"move": Vector2.from_angle(TAU * k / 12.0), "run": true}
+				await t.step(1)
+			if not Settle.in_house(q[0], Run.P.position): bad.append(k * 30)
+		t.main.world.test_input = {}
+		t.check(bad.is_empty(), "%s, turned %d degrees: its walls hold whichever way you push%s" % [q[1], roundi(h.turn), "" if bad.is_empty() else " (not towards %s)" % str(bad)])
+		var open := []
+		for side in [[Vector2(0, 0), Vector2(size.x, 0)], [Vector2(size.x, 0), size], [Vector2(0, size.y), size], [Vector2.ZERO, Vector2(0, size.y)]]:
+			for k in 9:
+				var p: Vector2 = side[0].lerp(side[1], (k + 1) / 10.0)
+				if not Run.zone.blocks_magic(there.call(p), 6): open.append(p)
+		t.check(open.is_empty(), "and stop magic all the way round %s" % str(open))
 
 
 func _stuck(p: Vector2) -> bool: return Run.zone.bad_step(p, 10)
@@ -95,18 +126,18 @@ func _door(d) -> void:
 
 ## What it looks like: an inn with you in it, the way through the house on the cliff, the court, the gate.
 func _sights() -> void:
-	t.teleport(Vector2(41, 52) * T)
+	t.teleport(Vector2(41.49, 53.17) * T)
 	await t.step(40)
 	await t.shot("capital-inn.png")
 	# in at the bottom of the hill, out at the top
 	for d in Settle.doors: if d.home == "cross" and not d.open: d.turn(true)
-	t.teleport(Vector2(50.5, 48.8) * T)
-	t.check(await _go([[50.5, 51.5], [49.5, 53.5], [52, 53.5], [55, 53.5]]), "through the house on the cliff, up its stairs")
+	t.teleport(Vector2(46.9, 40.5) * T)
+	t.check(await _go([[48.2, 40.8], [49.5, 41.5], [49.0, 44.0], [52.9, 44.9], [54.0, 43.3], [54.3, 42.3], [55.0, 42.4], [56.4, 42.75]]), "through the house on the cliff, up its stairs")
 	t.check(Heights.level(Run.zone, t.player().position) == 1, "and out on the terrace above")
-	t.teleport(Vector2(51, 53.5) * T)
+	t.teleport(Vector2(50.25, 42.81) * T)
 	await t.step(40)
 	await t.shot("capital-cross.png")
-	t.teleport(Vector2(73.5, 37) * T)
+	t.teleport(Vector2(75, 38.3) * T)
 	await t.step(40)
 	await t.shot("capital-court.png")
 	t.teleport(Vector2(38, 85) * T)

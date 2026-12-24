@@ -6,13 +6,22 @@ extends Node2D
 ## Each funnel squeezes the lance: it comes out thinner and flies as far again. The wide plate goes first.
 ##
 ## The save: Save.d.wire = {state: "" | "on" | "ready" | "done", round, el, ring, at: [[x, y], ...]} (where your three
-## plates stayed). The house stands in the quarter: all of this lives in the workshops' zone.
+## plates stayed). The house stands in the quarter, turned to its street: all in here is reckoned on its floor, as if it stood
+## straight (WireData's squares), and there and here go between that and the zone.
 
 static var w := {}
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 static func sq(q: Array) -> Vector2: return Vector2(q[0], q[1]) * WireData.T
 static func state() -> String: return _d().state
+
+static var _way := Transform2D.IDENTITY
+static func there(p: Vector2) -> Vector2: return _way * p
+static func here(p: Vector2) -> Vector2: return _way.affine_inverse() * p
+static func me() -> Vector2: return here(Run.P.position)
+static func lean() -> float: return _way.get_rotation()
+## Where the wire goes over the canal: from the house to its post.
+static func cable() -> Array: return [there(sq(WireData.CABLE[0])), sq(WireData.CABLE[1])]
 
 
 static func _d() -> Dictionary:
@@ -25,7 +34,7 @@ static func _d() -> Dictionary:
 static func on() -> bool: return not w.is_empty() and Run.zone != null and Run.zone.id == "workshops"
 static func working() -> bool: return not w.is_empty() and (state() == "on" or w.practice)
 static func house() -> Rect2: return Rect2(sq(WireData.HOUSE), Vector2(WireData.HOUSE[2], WireData.HOUSE[3]) * WireData.T)
-static func inside() -> bool: return house().has_point(Run.P.position)
+static func inside() -> bool: return house().has_point(me())
 static func round_() -> Dictionary: return WireData.ROUNDS[2 if w.practice or state() != "on" else mini(_d().round, 2)]
 static func ring() -> Vector2: return Vector2(WireData.RING.x * WireData.T, w.ring)
 static func bead() -> Vector2: return sq(round_().bead)
@@ -45,6 +54,8 @@ static func on_string(q: Dictionary, tol := WireData.TOL) -> bool:
 static func lay(_world: GameWorld, zone: Zone) -> void:
 	w = {}
 	if zone.id != "workshops": return
+	var h := Settle.town_house("workshops", "wire")
+	_way = Settle.way(h) * Transform2D(0, Vector2(h.x, h.y) - sq(WireData.HOUSE))
 	w = {"carts": [], "ring": WireData.RING.first * WireData.T, "practice": false, "shot": {}, "bits": [], "wait": 0.0, "then": "", "said": -9.0, "away": 0.0, "bead": -9.0, "warm": -9.0, "dark": 0.0, "pull": -1.0, "turn": 0.0, "look": Vector2.ZERO, "slid": false, "fog": []}
 	if _d().has("run"):
 		_d().erase("run")
@@ -53,14 +64,15 @@ static func lay(_world: GameWorld, zone: Zone) -> void:
 	if state() in ["ready", "done"] and _d().ring > 0: w.ring = float(_d().ring)
 	for i in 3: w.carts.append(_cart(zone, i))
 	_set_out(false)
-	Grip.things.append({"r": 8.0, "at": ring, "aside": true, "push": false, "pull": false, "say": WireData.RING_SAY,
-		"sides": func() -> Array: return [Vector2.RIGHT],
+	Grip.things.append({"r": 8.0, "at": func() -> Vector2: return there(ring()), "aside": true, "push": false, "pull": false, "say": WireData.RING_SAY,
+		"sides": func() -> Array: return [Vector2.RIGHT.rotated(lean())],
 		"shift": _slide_ring, "speed": func() -> float: return WireData.RING_PUSH,
 		"free": func() -> bool: return working() and _still()})
-	for q in DRUMS: Deep._disc(zone, sq(q), 44.0, Zone.L_WALK)      # (the wheels were only drawn)
+	for q in DRUMS: Deep._disc(zone, there(sq(q)), 44.0, Zone.L_WALK)      # (the wheels were only drawn)
 	var view := Wireworks.new()
 	view.name = "Wireworks"
 	view.z_index = 1
+	view.transform = _way
 	zone.add_child(view)
 	if state() == "done": _hang(zone)
 
@@ -71,7 +83,7 @@ static func _hang(zone: Zone) -> void:
 	c.name = "WireCable"
 	c.z_index = 5
 	zone.add_child(c)
-	Deep._disc(zone, sq(WireData.CABLE[1]), 11.0, Zone.L_WALK)
+	Deep._disc(zone, cable()[1], 11.0, Zone.L_WALK)
 
 
 static func _cart(zone: Zone, i: int) -> Dictionary:
@@ -83,11 +95,12 @@ static func _cart(zone: Zone, i: int) -> Dictionary:
 	sh.size = Vector2.ONE * WireData.CART
 	cs.shape = sh
 	b.add_child(cs)
+	b.rotation = lean()
 	zone.add_child(b)
 	var q := {"i": i, "size": i, "p": Vector2.ZERO, "to": Vector2.ZERO, "u": 1.0, "body": b, "bolted": false, "here": true, "hole": "", "hot": 0.0, "hop": 0.0, "lit": 0.0, "ice": 0.0, "vines": 0.0, "flash": 0.0, "scuff": 0.0, "from": Vector2.ZERO, "held": false, "way": 0.0, "roll": 0.0}
-	Grip.things.append({"r": WireData.CART / 2, "at": func() -> Vector2: return q.p, "aside": true, "sides": Grip.four_sides,
+	Grip.things.append({"r": WireData.CART / 2, "at": func() -> Vector2: return there(q.p), "aside": true, "sides": func() -> Array: return Grip.four_sides().map(func(u): return u.rotated(lean())),
 		"half": func(_way: Vector2) -> float: return WireData.CART / 2, "long": func(_way: Vector2) -> float: return WireData.CART / 2 - 12,
-		"shift": func(way: Vector2, by: float) -> bool: return _move(q, way * by),
+		"shift": func(way: Vector2, by: float) -> bool: return _move(q, (way * by).rotated(-lean())),
 		"speed": func() -> float: return WireData.PUSH,
 		"free": func() -> bool: return working() and _still() and q.here and not q.bolted and q.hot <= 0 and q.u >= 1})
 	return q
@@ -119,7 +132,7 @@ static func _set_out(glide: bool) -> void:
 
 static func _put(q: Dictionary, p: Vector2) -> void:
 	q.p = p
-	q.body.position = p
+	q.body.position = there(p)
 
 
 # ---------------------------------------------------------------- moving things
@@ -134,7 +147,7 @@ static func _clear(q: Dictionary, p: Vector2) -> bool:
 	sh.size = h * 2 - Vector2.ONE
 	var k := PhysicsShapeQueryParameters2D.new()
 	k.shape = sh
-	k.transform = Transform2D(0, p)
+	k.transform = Transform2D(lean(), there(p))
 	k.collision_mask = Zone.L_WALK
 	k.exclude = [q.body.get_rid()]
 	return Run.zone.get_world_2d().direct_space_state.intersect_shape(k, 1).is_empty()
@@ -149,7 +162,7 @@ static func _move(q: Dictionary, by: Vector2) -> bool:
 
 
 static func _slide_ring(way: Vector2, by: float) -> bool:
-	var y: float = w.ring + way.y * by
+	var y: float = w.ring + way.rotated(-lean()).y * by
 	if y < WireData.RING.from * WireData.T or y > WireData.RING.to * WireData.T: return false
 	w.ring = y
 	w.slid = true
@@ -161,23 +174,23 @@ static func _settle(dt: float) -> void:
 	var hand: Dictionary = Grip.held.thing if Grip.pushing() else {}
 	for q in w.carts:
 		if not q.here: continue
-		if q.held and (hand.is_empty() or hand.at.call() != q.p):
+		if q.held and (hand.is_empty() or hand.at.call() != there(q.p)):
 			var y := due(q)
 			if not on_string(q) or q.bolted: q.held = false
 			elif absf(y - q.p.y) < .6:
 				q.held = false
-				Sound.play("latch", q.p, 0, 1.5)
+				Sound.play("latch", there(q.p), 0, 1.5)
 			elif not _clear(q, Vector2(q.p.x, move_toward(q.p.y, y, 40 * dt))): q.held = false
 			else: _put(q, Vector2(q.p.x, move_toward(q.p.y, y, 40 * dt)))
 		q.lit = move_toward(q.lit, 1.0 if working() and on_string(q) and q.u >= 1 and w.dark <= 0 else 0.0, dt * 5)
-	if w.slid and (hand.is_empty() or hand.at.call() != ring()):
+	if w.slid and (hand.is_empty() or hand.at.call() != there(ring())):
 		w.slid = false
 		for q in w.carts:
 			if q.here and q.bolted and on_string(q):
 				var a := ring()
 				var b := bead()
 				w.ring = clampf(b.y + (q.p.y - b.y) * (b.x - a.x) / (b.x - q.p.x - PLATE_X), WireData.RING.from * WireData.T, WireData.RING.to * WireData.T)
-				Sound.play("latch", ring(), 0, 1.5)
+				Sound.play("latch", there(ring()), 0, 1.5)
 
 
 # ---------------------------------------------------------------- the shot
@@ -185,18 +198,18 @@ static func _settle(dt: float) -> void:
 ## A lance is thrown (Spells._lance): true if it goes through the ring, and then it is ours.
 static func takes(el: String, mods: Dictionary, to: Vector2) -> bool:
 	if not on() or not working() or not inside(): return false
-	var P := Run.P
+	var p := me()
 	var u := (bead() - ring()).normalized()
-	if P.position.distance_to(ring()) > WireData.NEAR or P.position.x > ring().x + 4 or absf(u.angle_to(to - P.position)) > WireData.AIM:
+	if p.distance_to(ring()) > WireData.NEAR or p.x > ring().x + 4 or absf(u.angle_to(here(to) - p)) > WireData.AIM:
 		_shout("ring")
 		return false
 	if not _still(): return true
-	P.position = Vector2(minf(P.position.x, ring().x - 22), lerpf(P.position.y, w.ring, .8))
+	Run.P.position = there(Vector2(minf(p.x, ring().x - 22), lerpf(p.y, w.ring, .8)))
 	w.shot = _aim(el, 260.0 / WireData.REACH * (1 + mods.get("range", 0.0)) * (1.3 if Spells.M("lance", "Reach") else 1.0))
 	w.fog = []
 	for q in w.carts: for k in ["ice", "vines", "scuff"]: q[k] = 0.0      # (nothing left of the last one)
 	w.shot.side = [-18, 0, 18] if Spells.M("lance", "Triple") else ([-13, 13] if Spells.M("lance", "Twin") else [0])
-	Sound.play("hit_" + el, ring(), -5, 1.2)
+	Sound.play("hit_" + el, there(ring()), -5, 1.2)
 	return true
 
 
@@ -264,7 +277,7 @@ static func _fly(dt: float) -> void:
 	if s.d < next: return
 	if s.n < s.stops.size():
 		s.hold = WireData.SQUEEZE
-		Sound.play("creak", _tip(s), -2, 1.5 + .25 * s.n)
+		Sound.play("creak", there(_tip(s)), -2, 1.5 + .25 * s.n)
 	else: _arrives(s)
 
 
@@ -276,8 +289,8 @@ static func _out(s: Dictionary) -> void:
 	q.flash = 1.0
 	s.n += 1
 	Run.shake = maxf(Run.shake, .14 + .05 * s.n)
-	Sound.play("hammer", q.p, -2, 1.1 + .25 * s.n)
-	Sound.play("hit_" + s.el, q.p, -3, .9 + .15 * s.n)
+	Sound.play("hammer", there(q.p), -2, 1.1 + .25 * s.n)
+	Sound.play("hit_" + s.el, there(q.p), -3, .9 + .15 * s.n)
 	_spray(q.p + s.u * 20, s.u, 12, Color(MagicData.ELEMENTS[s.el].c).lightened(.25), .5)
 	for k in 3: _spray(q.p + s.u * 20, s.u, 4, [Color("#d3d8e2"), Color("#9aa2b2"), Color("#ffd98a")][k], .7)      # (steel, and a few sparks)
 
@@ -289,12 +302,12 @@ static func _arrives(s: Dictionary) -> void:
 	match s.why:
 		"bead", "missed":
 			w.bead = Run.time
-			Sound.play("bell", p, 0, 2.0)
+			Sound.play("bell", there(p), 0, 2.0)
 			if s.why == "bead": return _through(s)
 		"short": _spray(p, s.u, 10, col, 1.2)
 		"under":
 			for q in w.carts: if q.here and absf(due(q) - q.p.y) < WireData.CART * .8 and q.p.x < p.x: q.hop = 1.0
-			Sound.play("hit_earth", p)
+			Sound.play("hit_earth", there(p))
 		"drag":
 			var q: Dictionary = s.get("first", {})
 			if not q.is_empty() and not q.bolted:
@@ -303,22 +316,22 @@ static func _arrives(s: Dictionary) -> void:
 				for i in 13: if _clear(q, q.p - s.u * i * 2): q.to = q.p - s.u * i * 2
 				q.u = 0.0
 				q.scuff = 2.4
-			Sound.play("gust", p)
+			Sound.play("gust", there(p))
 		"shatter":
 			_spray(p, -s.u, 22, Color("#cdefff"), 1.4)
 			if s.has("first"): s.first.ice = 1.0
-			Sound.play("hit_frost", p)
+			Sound.play("hit_frost", there(p))
 		"cling":
 			if s.has("first"): s.first.vines = 1.0
-			Sound.play("hit_plant", p)
+			Sound.play("hit_plant", there(p))
 		"fog":
 			for i in 9: w.fog.append({"p": p + Vector2.from_angle(randf() * TAU) * randf() * 16, "v": Vector2.from_angle(randf() * TAU) * randf_range(6, 26), "t": 1.0})
-			Sound.play("hit_steam", p)
+			Sound.play("hit_steam", there(p))
 		_:
 			_spray(p, -s.u, 22, col.lightened(.2), 1.3)
 			_spray(p, -s.u, 8, Color("#ffd98a"), 1.1)
 			Run.shake = maxf(Run.shake, .2)
-			Sound.play("hammer", p, 0, .8)
+			Sound.play("hammer", there(p), 0, .8)
 	w.dark = .7                           # (a plate that is well placed goes out for a moment: that one didn't do)
 	_shout({"under": "earth", "drag": "wind", "shatter": "frost", "cling": "plant", "fog": "steam"}.get(s.why, s.why), true)
 	w.wait = 1.1
@@ -402,16 +415,16 @@ static func update(dt: float) -> void:
 			q.u = minf(1, q.u + dt * 1.1)
 			if q.p.distance_to(q.to) > 2: q.way = (q.to - q.p).angle()
 			_put(q, (q.from as Vector2).lerp(q.to, smoothstep(0, 1, q.u)))
-		if q.here and q.hot > 0 and working() and Run.P.position.distance_to(q.p) < 52 and Run.time - w.warm > 2.5:
+		if q.here and q.hot > 0 and working() and me().distance_to(q.p) < 52 and Run.time - w.warm > 2.5:
 			w.warm = Run.time
-			Run.txt(q.p.x, q.p.y - 40, T(WireData.HOT), "#ff9a6a")
+			Run.txt(there(q.p).x, there(q.p).y - 40, T(WireData.HOT), "#ff9a6a")
 	w.dark = maxf(0, w.dark - dt)
 	if w.pull >= 0:
 		_draws(dt)
-		var o: Vector2 = Run.P.position - ring()             # (out of the way of the copper)
-		if w.pull < 1.8 and o.x < 14 and o.x > -110 and absf(o.y) < 40: Run.P.position.y = move_toward(Run.P.position.y, w.ring + (-41 if w.ring > 89.4 * WireData.T else 41), 190 * dt)
-	var far: Vector2 = house().get_center() - Run.P.position          # (both wheels in sight while the copper runs)
-	w.look = (w.look as Vector2).lerp(far if w.pull >= 0 and house().grow(150).has_point(Run.P.position) else LOOK if working() and Run.P.position.distance_to(ring()) < 230 else Vector2.ZERO, 1 - exp(-2.5 * dt))
+		var o := me() - ring()             # (out of the way of the copper)
+		if w.pull < 1.8 and o.x < 14 and o.x > -110 and absf(o.y) < 40: Run.P.position = there(Vector2(me().x, move_toward(me().y, w.ring + (-41 if w.ring > 89.4 * WireData.T else 41), 190 * dt)))
+	var far := (house().get_center() - me()).rotated(lean())          # (both wheels in sight while the copper runs)
+	w.look = (w.look as Vector2).lerp(far if w.pull >= 0 and house().grow(150).has_point(me()) else LOOK.rotated(lean()) if working() and me().distance_to(ring()) < 230 else Vector2.ZERO, 1 - exp(-2.5 * dt))
 	if not w.shot.is_empty(): _fly(dt)
 	elif w.wait > 0:
 		w.wait -= dt
@@ -421,7 +434,7 @@ static func update(dt: float) -> void:
 		return
 	_settle(dt)
 	# gone from the house for a while, everything goes back to where the round began
-	w.away = 0.0 if house().grow(60).has_point(Run.P.position) else w.away + dt
+	w.away = 0.0 if house().grow(60).has_point(me()) else w.away + dt
 	if w.away > 1.5 and w.shot.is_empty() and w.pull < 0:
 		w.away = -1e9
 		w.practice = false
@@ -447,17 +460,17 @@ static func _draws(dt: float) -> void:
 		var at: Vector2 = q.p + Vector2(PLATE_X, 0)
 		if was.hi < far and is_.hi >= far:
 			q.flash = .6
-			Sound.play("latch", at, -1, 1.1 + .25 * i)
+			Sound.play("latch", there(at), -1, 1.1 + .25 * i)
 			_spray(at, Vector2.RIGHT, 5, COPPER, .7)
 		if is_.u > 0 and is_.lo < far and randf() < dt * WireData.FLAKES[q.size] * .5:
 			var side := 1 if randf() < .5 else -1
 			w.bits.append({"p": at + Vector2(-5, side * 4), "v": Vector2(randf_range(-50, 25), side * randf_range(70, 130)), "a": randf() * TAU, "s": randf_range(-12, 12), "t": .55, "c": SKIN.lerp(COPPER, randf() * .7), "r": randf_range(1.4, 2.8)})
 	var end := sq(DRUMS[1])
 	var over: float = p.through + p.hook + p.wind + p.tail
-	if t0 < p.through and w.pull >= p.through: Sound.play("latch", end, 1, 1.0)
-	if int(was.left * WireData.TURNS[0] * 2 + .01) != int(is_.left * WireData.TURNS[0] * 2 + .01): Sound.play("creak", sq(DRUMS[0]), -8, .8)
-	if int(was.u * WireData.TURNS[1]) != int(is_.u * WireData.TURNS[1]): Sound.play("latch", end, -11, 2.1)
-	if t0 < over and w.pull >= over: Sound.play("bell", end, -5, 1.7)
+	if t0 < p.through and w.pull >= p.through: Sound.play("latch", there(end), 1, 1.0)
+	if int(was.left * WireData.TURNS[0] * 2 + .01) != int(is_.left * WireData.TURNS[0] * 2 + .01): Sound.play("creak", there(sq(DRUMS[0])), -8, .8)
+	if int(was.u * WireData.TURNS[1]) != int(is_.u * WireData.TURNS[1]): Sound.play("latch", there(end), -11, 2.1)
+	if t0 < over and w.pull >= over: Sound.play("bell", there(end), -5, 1.7)
 
 
 ## Soft at both ends, even in between.
@@ -511,10 +524,10 @@ static func _spray(p: Vector2, u: Vector2, n: int, c: Color, wide := 1.1) -> voi
 # ---------------------------------------------------------------- the talk
 
 static func now() -> String: return WireData.NOW.get(state(), Quests.def(WireData.QUEST).desc)
-static func home(id: String) -> Variant: return sq(WireData.YORRE) if id == "wiredrawer" and working() else null
+static func home(id: String) -> Variant: return there(sq(WireData.YORRE)) if id == "wiredrawer" and working() else null
 static func facing(id: String) -> Variant:
 	if id != "wiredrawer" or not working(): return null
-	return ((_tip(w.shot) if not w.shot.is_empty() else ring()) - sq(WireData.YORRE)).angle()
+	return ((_tip(w.shot) if not w.shot.is_empty() else ring()) - sq(WireData.YORRE)).angle() + lean()
 
 
 static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
@@ -605,7 +618,7 @@ func _process(_dt: float) -> void: queue_redraw()
 
 
 func _draw() -> void:
-	if not Wireworks.on() or get_parent().is_queued_for_deletion() or Run.P == null or not Wireworks.house().grow(700).has_point(Run.P.position): return
+	if not Wireworks.on() or get_parent().is_queued_for_deletion() or Run.P == null or not Wireworks.house().grow(700).has_point(Wireworks.me()): return
 	var W := Wireworks.w
 	var s: Dictionary = W.shot
 	Wireworks.pic(self, "boards", Wireworks.sq([WireData.BOARDS[0], WireData.BOARDS[1]]))
@@ -1143,7 +1156,7 @@ func _drum(c: Vector2, turn: float) -> void:
 	for i in 40:
 		var u := Vector2.from_angle(i * TAU / 40)
 		pts.append(c + u.rotated(turn) * DRUM)
-		uvs.append((c + u * DRUM) / size)
+		uvs.append(Wireworks.there(c + u * DRUM) / size)
 	draw_colored_polygon(pts, Color.WHITE, uvs, _pic)
 
 
@@ -1161,7 +1174,7 @@ class Cable extends Node2D:
 	var _drops: Array = []
 
 	func _process(dt: float) -> void:
-		if Run.P == null or Run.P.position.distance_to(Wireworks.sq(WireData.CABLE[0])) > 1300: return
+		if Run.P == null or Run.P.position.distance_to(Wireworks.cable()[0]) > 1300: return
 		_t += dt
 		var go: float = WireData.BASKET.go
 		var wait: float = WireData.BASKET.wait
@@ -1176,7 +1189,7 @@ class Cable extends Node2D:
 		queue_redraw()
 
 	## Along the wire, which hangs a little: from above, it bows toward its shadow.
-	func at(k: float) -> Vector2: return Wireworks.sq(WireData.CABLE[0]).lerp(Wireworks.sq(WireData.CABLE[1]), k) + Vector2(3, 0) * sin(k * PI)
+	func at(k: float) -> Vector2: return (Wireworks.cable()[0] as Vector2).lerp(Wireworks.cable()[1], k) + Vector2(3, 0) * sin(k * PI)
 	func shade(k: float) -> Vector2: return at(k) + Vector2(20, 29) * (1 - .22 * sin(k * PI))
 
 	func _ready() -> void: texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
@@ -1184,8 +1197,8 @@ class Cable extends Node2D:
 	func _draw() -> void:
 		if Run.zone == null or Run.zone.id != "workshops": return
 		var el := String(Wireworks._d().el)
-		var a := Wireworks.sq(WireData.CABLE[0])
-		var b := Wireworks.sq(WireData.CABLE[1])
+		var a: Vector2 = Wireworks.cable()[0]
+		var b: Vector2 = Wireworks.cable()[1]
 		var line := PackedVector2Array()
 		var dark := PackedVector2Array()
 		for i in 25:

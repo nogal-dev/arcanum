@@ -64,13 +64,13 @@ Lo de abajo es el plan anterior; donde choque con esto, vale esto.
 
 Un mapa de 116 por 134 casillas (12 son el campo de fuera); la parte jugable es un tercio mayor que Stormcrag. Cambio del dueño sobre el primer plano: **el mercado va atravesado**, a lo largo de la terraza, y lo rodea una sola fila de casas.
 
-**Hecho (v0.95):** 72 casas, 17 con interior y puerta (la posada, los establos, el cuartel, la torre de la campana, la lonja, los baños, cinco tiendas, tres viviendas, la casa de paso del mercado al patio escondido y la que sube la terraza por dentro). Muralla con torres, tres terrazas, gente que pasea y 19 vecinos con quienes hablar. Se entra por el camino del este del Alto. Lo dibuja `tools/carto/capital.py`, y el plano entero está en ese archivo: cambiarlo y volver a sacarlo lleva un minuto.
+**Hecho (v0.95):** 72 casas, 17 con interior y puerta (la posada, los establos, el cuartel, la torre de la campana, la lonja, los baños, cinco tiendas, tres viviendas, la casa de paso del mercado al patio escondido y la que sube la terraza por dentro). Muralla con torres, tres terrazas, gente que pasea y 19 vecinos con quienes hablar. Se entra por el camino del este del Alto. **Desde la v0.112 lo dibuja `tools/carto/city.py`**, que tiene el plano de toda la colina: cada barrio es una ventana de ese plano, y las casas miran a su calle (`capital-acabado.md`). Volver a sacar un barrio lleva unos dos minutos. Con las parcelas nuevas son unas 125 casas, las mismas 17 abiertas.
 
 **Falta aquí:** los encargos, los carros de pago, bajar por la reja del patio, y guardias que actúen contra ti como en Hollowmere. Las dos avenidas están cerradas con estacas hasta que haya otro barrio al otro lado.
 
 **Hecho después (v0.96):** la misión de las farolas (`capital-farolas.md`). Además, el lado norte ya no es un canal sino una avenida con árboles, bancos y farolas entre dos calles, y un seto al fondo. El patio de la reja está vallado de verdad: solo se entra por la casa junto a la torre de la campana.
 
-**Pendiente de arte (Cartógrafo v994):** el tablón, el soporte de armas y el cartel tienen dibujo nuevo, visto desde arriba. Volver a sacar este mapa con el próximo cambio del barrio, y Hollowmere cuando le toque su repaso (volver a dibujarlo cambia también sombras y árboles).
+**Pendiente de arte:** Hollowmere sigue con el tablón, el soporte de armas y el cartel de antes; se cambian cuando le toque su repaso (volver a dibujarlo cambia también sombras y árboles).
 
 ## Dos gremios más (dueño, 23 de diciembre; sin construir)
 
@@ -79,7 +79,8 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 ## Orden
 
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
-2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-talleres.md`).
+2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-cloaca.md`).
+   - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112).
 3. Barrio de los pueblos.
 4. Barrio viejo, con la base escondida.
 5. Muelles.

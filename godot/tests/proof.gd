@@ -72,7 +72,7 @@ func _blow(slot: int, before: float) -> Dictionary:
 
 
 func _gate() -> void:
-	await _in({}, "workshops", Vector2(116.4, 82))
+	await _in({}, "workshops", Vector2(110.04, 77.9))
 	t.check(Run.talk_to.begins_with("enter:"), "beside the gate on the avenue, the button goes in (%s)" % Run.talk_to)
 	await _shot("proof-street.png")
 	Portals.enter(t.main.world, int(Run.talk_to.substr(6)))
@@ -84,7 +84,7 @@ func _gate() -> void:
 	t.check(Run.people.has("prover") and Run.people.has("proof_hand"), "Stane and Dag are at work")
 	await _shot("proof-in.png")
 	for q in [[24, 13], [23, 15.4], [21, 15], [16, 15], [14, 12], [24.5, 9], [8, 16]]: t.check(not Run.zone.bad_step(Vector2(q[0], q[1]) * T, Run.P.r), "you can stand at %s" % str(q))
-	await _in({}, "workshops", Vector2(116.0, 86.0))
+	await _in({}, "workshops", Vector2(111.5, 77.6))
 	t.check(Run.zone.get_node_or_null("RamHead") == null, "no head by the gate yet")
 
 
@@ -215,7 +215,7 @@ func _after() -> void:
 	Run.P.position = Vector2(20, 15) * T
 	t.check(await _until(func(): return not Proving.w.practice, 700), "off the stone, they stop")
 	for el in ["earth", "steel", "sand", "frost", "plant"]:
-		await _in({"state": "done", "round": 3, "el": el}, "workshops", Vector2(117.6, 83.4))
+		await _in({"state": "done", "round": 3, "el": el}, "workshops", Vector2(112.6, 77.3))
 		t.check(Run.zone.get_node_or_null("RamHead") != null, "her head by the gate (%s)" % el)
 		await _shot("proof-head-%s.png" % el)
 

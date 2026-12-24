@@ -11,7 +11,7 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 ## Capital: los talleres (dos revisiones de la dársena, 23 de diciembre)
 
 **El agua**
-- La cascada cae recta en un canal que baja en diagonal, y su espuma son bolas en fila. *El escalón del terreno va por casillas; se puede volver a mirar con los muros de contención.*
+- La espuma de la cascada son bolas en fila. *La cascada ya cae a escuadra con su canal (v0.112).*
 - Las bocas de los canales hacen pico al entrar en el círculo. *Los puentes lo disimulan.*
 
 **La noria**
@@ -23,10 +23,9 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Los puentes son bajos y planos, y una barcaza no pasaría. Propone uno levadizo.
 - Junto a la grúa se va justo: algo más de una casilla, con Keel en medio.
 - En la esquina del puente norte se amontonan la red de la grúa, la proa de la barcaza, el noray y el puente.
-- El bordillo exterior acaba en punta donde entra la calle, y al este desaparece junto a los cajones.
-- La casa roja pequeña del sur roza el bordillo.
-- La escalera del este desemboca entre losa y tierra, sin camino. *Irá con las escaleras en diagonal.*
-- La barca de remos no tiene amarra, remos ni sombra.
+- El bordillo exterior acaba en punta donde entra la calle.
+- Una esquina de las casas del sur roza el bordillo. *Sigue pasando con las casas giradas.*
+- La barca de remos no está amarrada a nada ni lleva remos. *Ya tiene cabo y sombra (v0.112).*
 - El adoquín del anillo va en hileras rectas, no en círculo. *Cuestión de gusto.*
 - Los bancos son todos iguales. *Cuestión de gusto.*
 - Una fuente en medio de una dársena de trabajo. *Cuestión de gusto: se quiso así, para que se lea como una plaza.*
@@ -97,14 +96,10 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 ## Piezas del Cartógrafo
 
-**Ya redibujadas en su app.** En el juego se ve todavía el dibujo viejo; el nuevo entra al redibujar la capital (`docs/capital.md`). Entonces, comprobarlas y quitarlas de aquí.
+**Ya redibujadas en su app.** En la capital está puesto el dibujo nuevo (v0.112). Fuera de ella se ve todavía el viejo; entra al volver a sacar cada mapa.
 
-- La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *v1018. Está por todo el juego, no solo en la capital.*
-- La red de la grúa tapa la punta del brazo. *v1018.*
-- El halo claro alrededor de las barcas parece una selección. *v1018.*
-- Los asientos de la barca de remos asoman por la borda. *v1018, que también le pone amarra y sombra.*
-- Los muretes de piedra enseñan la cara lateral. *Son los riscos de los escalones: los cambia el muro de terraza, v1012.*
-- Las escaleras parecen chapa ondulada. *Escalera en trazo, v1013. En interiores, en el pedido de pisos y escaleras del 24 de diciembre.*
+- La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *v1018. Queda en Hollowmere y en los demás mapas.*
+- Las escaleras parecen chapa ondulada. *Quedan las de interiores, en el pedido de pisos y escaleras del 24 de diciembre.*
 
 **Siguen igual**
 

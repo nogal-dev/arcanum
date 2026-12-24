@@ -25,7 +25,9 @@ func _shut() -> void:
 	await t.step(20)
 	t.check(not Workshops.open(), "the avenue is shut before the lamps' quest")
 	await t.shot("workshops-shut.png")
-	await _walk(Vector2(3560, 5380), Vector2(0, 200), 90)
+	var ex: Dictionary = WorldData.ZONES.capgate.exits[2]
+	await _walk(Portals.middle(ex) - Portals.outward(ex, Run.zone.size) * 120, Portals.outward(ex, Run.zone.size), 90)
+	await t.shot("workshops-stakes.png")
 	t.check(Run.zone.def.id == "capgate", "and the stakes keep you in the market's quarter")
 	t.check(Run.zone.get_children().any(func(c): return String(c.name).begins_with("Stakes")), "you can see them")
 	Workshops.clear()
@@ -41,13 +43,17 @@ func _ways() -> void:
 	for ex in WorldData.ZONES.capgate.exits.filter(func(e): return e.to == "workshops"):
 		if Run.zone.def.id != "capgate": t.main.world.enter_zone("capgate", Vector2(3438, 5250))
 		await t.step(4)
-		await _walk(Vector2(ex.x + ex.w / 2, ex.y - 30), Vector2(0, 200), 40)
+		var out := Portals.outward(ex, Run.zone.size)
+		await _walk(Portals.middle(ex) - out * 70, out, 40)
 		t.check(Run.zone.def.id == "workshops", "down the street at %d you reach the workshops" % ex.x)
 		await t.step(4)
 		t.check(not _stuck(t.player().position), "on open ground")
-		var back: Dictionary = Run.zone.def.exits.filter(func(e): return absf(e.tx - ex.x - ex.w / 2) < 200)[0]
-		t.check(await _go([[(back.x + back.w / 2) / T, (back.y + 90) / T]]), "from there to its way back")
-		await _walk(t.player().position, Vector2(0, -200), 60)
+		var at: Vector2 = t.player().position
+		var back: Dictionary = Run.zone.def.exits.filter(func(e): return e.to == "capgate" and Portals.middle(e).distance_to(at) < 260)[0]
+		out = Portals.outward(back, Run.zone.size)
+		var to := (Portals.middle(back) - out * 60) / T
+		t.check(await _go([[to.x, to.y]]), "from there to its way back")
+		await _walk(t.player().position, out, 60)
 		t.check(Run.zone.def.id == "capgate", "and up it to the market's quarter")
 		t.check(not _stuck(t.player().position), "on open ground too")
 
@@ -63,10 +69,11 @@ func _walk(from: Vector2, v: Vector2, frames: int) -> void:
 ## The straight streets, on foot: down the hill by their stairs and over their bridges.
 func _streets() -> void:
 	await _in(Vector2(45, 38))
-	for pts in [[[93, 55], [93, 102]], [[117, 30], [117, 112]], [[106, 44], [106, 74]], [[28, 51], [57, 51]], [[29, 64], [57, 64]]]:
+	for w in [7, 8, 10, 11]:
+		var pts: Array = Run.zone.map.walks[w].map(func(q): return [q[0] / T, q[1] / T])
 		t.teleport(Vector2(pts[0][0], pts[0][1]) * T)
 		await t.step(2)
-		t.check(await _go(pts), "you can walk from %s to %s" % pts)
+		t.check(await _go(pts), "you can walk from %s to %s" % [Vector2(pts[0][0], pts[0][1]).round(), Vector2(pts[-1][0], pts[-1][1]).round()])
 
 
 ## Round the quarter: terraces, stairs, bridges, and the water in between.
@@ -191,7 +198,7 @@ func _life() -> void:
 
 func _sights() -> void:
 	await _in(Vector2(45, 38))
-	for q in [["avenue", 45, 38], ["foundry", 37.5, 61], ["kilns", 55, 77], ["plaza", 58, 58], ["dock", 58.6, 92.2], ["dock-east", 70.2, 81.2], ["dock-street", 54.5, 80.5], ["fall-low", 64, 75], ["fall-mid", 84, 44], ["fall-top", 95, 23], ["dyers", 100, 62.8], ["wire", 100, 91.5], ["wheel", 66, 52.5], ["glass", 61, 42], ["gardens", 116, 70], ["canteen", 88, 79], ["proving", 104, 82], ["low", 104, 104.5]]:
+	for q in [["avenue", 45, 38], ["foundry", 26.4, 60.5], ["kilns", 51.8, 74.8], ["plaza", 64, 56.5], ["dock", 58.6, 92.2], ["dock-east", 70.2, 81.2], ["dock-street", 54.5, 80.5], ["fall-low", 62, 76], ["fall-mid", 84, 44], ["fall-top", 95, 23], ["dyers", 102, 61.6], ["wire", 98.6, 91.3], ["wheel", 66.9, 50.6], ["glass", 51, 46], ["gardens", 113, 70], ["canteen", 97, 76.3], ["proving", 110.4, 76.6], ["low", 104, 104.5]]:
 		t.teleport(Vector2(q[1], q[2]) * T)
 		await t.step(50)
 		await t.shot("workshops-%s.png" % q[0])

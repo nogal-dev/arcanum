@@ -39,13 +39,17 @@ static func lay(zone: Zone) -> void:
 
 
 ## A house of a town drawn whole by our own tools (tools/carto/capital.py): the picture has its floor and furniture and
-## the zone its walls, so only its roof and its doors, which may look any way, are laid here.
+## the zone its walls, so only its roof and its doors, which may look any way, are laid here. With `turn` (degrees) the house
+## stands at an angle, to face its street: x, y, w, h and wings are as if it stood straight, and all of it turns round its
+## middle; the doors come already in their place.
 static func _town_house(node: Node2D, roofs: Roofs, h: Dictionary) -> void:
 	var r := Sprite2D.new()
 	r.texture = load(h.roof)
 	r.centered = false
 	r.scale = Vector2.ONE * ((h.w + h.margin * 2) / r.texture.get_width())
-	r.position = Vector2(h.x - h.margin, h.y - h.margin)
+	var turn := way(h)
+	r.position = turn * Vector2(h.x - h.margin, h.y - h.margin)
+	r.rotation = turn.get_rotation()
 	roofs.add_child(r)
 	var wings: Array = h.wings.map(func(q): return Rect2(q[0], q[1], q[2], q[3]))
 	roofs.rects.append([r, wings, h])
@@ -53,12 +57,35 @@ static func _town_house(node: Node2D, roofs: Roofs, h: Dictionary) -> void:
 		var door := Door.new()
 		door.piece = data().pieces["houseDoor-plain"]
 		door.house = Rect2(h.x, h.y, h.w, h.h)
+		door.way = turn
 		door.rotation_degrees = q.rot
 		door.position = Vector2(q.x, q.y) - (Vector2(.5, .5) * TroubleArt.TILE).rotated(door.rotation)
 		door.home = h.id
 		door.storey = int(q.get("lv", 0))
 		doors.append(door)
 		node.add_child(door)
+
+
+## How a house of a town is turned from standing straight.
+static func way(h: Dictionary) -> Transform2D:
+	var mid := Vector2(h.x + h.w / 2.0, h.y + h.h / 2.0)
+	return Transform2D(deg_to_rad(h.get("turn", 0.0)), mid) * Transform2D(0, -mid)
+
+
+## A town's house by its name, from the zone you are in or, if you aren't there yet, from its file.
+static var _towns := {}
+static func town_house(zone_id: String, id: String) -> Dictionary:
+	if not _towns.has(zone_id):
+		var map: Dictionary = Run.zone.map if Run.zone != null and Run.zone.id == zone_id else JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % WorldData.ZONES[zone_id].map))
+		_towns[zone_id] = {}
+		for h in map.get("houses", []): _towns[zone_id][h.id] = h
+	return _towns[zone_id][id]
+## Where a place in one of those houses is: in squares from its north-west corner, as if it stood straight. So what happens in
+## a house goes with it, however it is turned and wherever its quarter is drawn again. lean: how far it is turned, in radians.
+static func spot(zone_id: String, id: String, x: float, y: float) -> Vector2:
+	var h := town_house(zone_id, id)
+	return way(h) * (Vector2(h.x, h.y) + Vector2(x, y) * 48.0)
+static func lean(zone_id: String, id: String) -> float: return deg_to_rad(town_house(zone_id, id).get("turn", 0.0))
 
 
 ## Is p inside one of a zone's houses or sheds, or against its walls? (From the table: creatures are placed first.)
@@ -69,8 +96,16 @@ static func in_house(zone_id: String, p: Vector2) -> bool:
 		if Rect2(Vector2(it.x, it.y) - s / 2, s).grow(20).has_point(p): return true
 	if Run.zone != null and Run.zone.def.id == zone_id:
 		for h in Run.zone.map.get("houses", []):
-			if h.wings.any(func(q): return Rect2(q[0], q[1], q[2], q[3]).grow(10).has_point(p)): return true
+			var o := way(h).affine_inverse() * p
+			if h.wings.any(func(q): return Rect2(q[0], q[1], q[2], q[3]).grow(10).has_point(o)): return true
 	return false
+
+
+## A town's closed houses, which are part of its picture (map.shut: [middle x, y, wide, long, turned], in degrees), each as a
+## transform and the box it turns, `more` units larger.
+static func shut_boxes(map: Dictionary, more := 0.0) -> Array:
+	return map.get("shut", []).map(func(q): return [Transform2D(deg_to_rad(q[4]), Vector2(q[0], q[1])).affine_inverse(), Rect2(-q[2] / 2.0, -q[3] / 2.0, q[2], q[3]).grow(more)])
+static func in_boxes(boxes: Array, p: Vector2) -> bool: return boxes.any(func(b): return b[1].has_point(b[0] * p))
 
 
 static func _door(node: Node2D, it: Dictionary) -> void:
@@ -192,7 +227,8 @@ class Door extends Node2D:
 	const SWING := .22  # seconds to open or close
 
 	var piece: Dictionary
-	var house: Rect2  # the house it belongs to
+	var house: Rect2  # the house it belongs to, as if it stood straight
+	var way := Transform2D.IDENTITY  # and how it is turned
 	var home := ""  # the villager who lives there
 	var hide_at: Array = []  # the way in to where they hide
 	var open := false
@@ -223,6 +259,7 @@ class Door extends Node2D:
 		_label.draw.connect(_draw_label)
 		add_child(_label)
 
+	func indoors(p: Vector2) -> bool: return house.has_point(way.affine_inverse() * p)
 	func middle() -> Vector2: return transform * (Vector2(.5, .5) * TroubleArt.TILE)
 	func step() -> Vector2: return middle() + Vector2(0, 40).rotated(rotation)  # where you stand before it
 
@@ -272,15 +309,23 @@ class Door extends Node2D:
 class Roofs extends Node2D:
 	var rects: Array = []
 
+	## p, as the house of this roof would see it if it stood straight.
+	func _straight(it: Array, p: Vector2) -> Vector2: return Settle.way(it[2]).affine_inverse() * p if it.size() > 2 and it[2].get("turn", 0.0) != 0 else p
+
 	## Someone under a closed roof: their name would only peep out from under its edge.
-	func hides(p: Vector2) -> bool: return rects.any(func(it): return (it[0] as Sprite2D).modulate.a > .6 and it[1].any(func(q: Rect2): return q.has_point(p)))
+	func hides(p: Vector2) -> bool:
+		return rects.any(func(it):
+			if (it[0] as Sprite2D).modulate.a <= .6: return false
+			var o := _straight(it, p)
+			return it[1].any(func(q: Rect2): return q.has_point(o)))
 
 	func _process(dt: float) -> void:
 		var P = Run.P
 		if P == null: return
 		for it in rects:
-			var under: bool = it[1].any(func(q: Rect2): return q.grow(10).has_point(P.position))
-			var want := .0 if it[1].any(func(q: Rect2): return q.has_point(P.position)) else .35 if under else 1.0
+			var at := _straight(it, P.position)
+			var under: bool = it[1].any(func(q: Rect2): return q.grow(10).has_point(at))
+			var want := .0 if it[1].any(func(q: Rect2): return q.has_point(at)) else .35 if under else 1.0
 			# a house with floors over the ground: on by what you are inside of, not by where you stand (its terrace is outside)
 			if it.size() > 2 and it[2].has("floors"): want = 0.0 if Storeys.inside(it[2]) else .35 if P.storey == 0 and P.stair.is_empty() and under else 1.0
 			(it[0] as Sprite2D).modulate.a = move_toward((it[0] as Sprite2D).modulate.a, want, dt * 3)

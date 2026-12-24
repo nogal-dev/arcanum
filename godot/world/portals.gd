@@ -18,6 +18,12 @@ static func _picture(id: String) -> String:
 
 
 static func middle(ex: Dictionary) -> Vector2: return Vector2(ex.x + ex.w / 2.0, ex.y + ex.h / 2.0)
+## A way out may lie across a street that runs at an angle: its rectangle turns about its middle ("turn", degrees).
+static func frame(ex: Dictionary) -> Transform2D: return Transform2D(deg_to_rad(ex.get("turn", 0.0)), middle(ex))
+## Which way you go to leave by it: across its long side, towards the edge of the zone it is nearest to.
+static func outward(ex: Dictionary, size: Vector2) -> Vector2:
+	var u := Vector2(0, -1 if ex.y < size.y / 2 else 1) if ex.w > ex.h else Vector2(-1 if ex.x < size.x / 2 else 1, 0)
+	return u.rotated(deg_to_rad(ex.get("turn", 0.0)))
 
 
 static func near(zone: Zone, p: Vector2) -> String:
@@ -56,13 +62,16 @@ static func _joined(a: Dictionary, id: String) -> bool:
 
 
 ## The gates to draw in a zone: [where, looking which way, half its width], outside and inside of the same wall. A gate looks
-## south unless its exit says "side": "e"; from inside, it looks the way you go out.
+## south, turned by its exit's "turn" (degrees; the house stands at an angle); from inside, it looks the way you go out.
 static func _gates(zone: Zone) -> Array:
 	var out := []
 	for ex in zone.def.exits:
 		var back: bool = ex.get("inner", false) and WorldData.ZONES[ex.to].exits.any(func(q): return q.to == zone.id and q.get("ask", false))
 		if not ex.get("ask", false) and not back: continue
-		var east: bool = ex.get("side", "") == "e" or (back and ex.dir[0] > 0)
+		if ex.has("turn"):
+			out.append([Transform2D(deg_to_rad(ex.turn), middle(ex)), 62.0])
+			continue
+		var east: bool = back and ex.dir[0] > 0
 		var at := Vector2(ex.x + 8.0, ex.y + ex.h / 2.0) if east else Vector2(ex.x + ex.w / 2.0, ex.y + 8.0)
 		out.append([Transform2D(-PI / 2 if east else 0.0, at), 62.0 if not back else (ex.h if east else ex.w) / 2.0])
 	return out

@@ -52,21 +52,21 @@ func _walk(on := true) -> void:
 
 
 func _shut() -> void:
-	await _in({}, Vector2(87.5, 90))
+	await _in({}, Vector2(85.53, 90.75))
 	t.check(Settle.home_of("keylow").locked and Settle.home_of("mill").locked, "before the quest, the key houses and the mill are locked")
 	t.check(Settle.home_of("keylow").say == HushData.LOCKED, "and the key house says what it is")
 	t.check(Hush.pressure(0, .5) == 1 and Hush.depth() == 0, "and everything runs")
-	await _in({"state": "keys"}, Vector2(87.5, 90))
+	await _in({"state": "keys"}, Vector2(85.53, 90.75))
 	t.check(not Settle.home_of("keylow").locked and not Settle.home_of("keymid").locked and not Settle.home_of("keytop").locked and Settle.home_of("mill").locked, "with the quest the three open, and not the mill")
 	for q in HushData.KEYS:
 		var th: Dictionary = Grip.things.filter(func(g): return g.get("key", "") == q.id)[0]
 		for i in 24:
-			var p: Vector2 = Hush.sq(q.at) + Vector2.from_angle(i * TAU / 24) * HushData.RING
+			var p: Vector2 = Hush.key_at(q.id) + Vector2.from_angle(i * TAU / 24) * HushData.RING
 			t.check(not Run.zone.bad_step(p, 12) or absf(angle_difference(i * TAU / 24, th.bar.call())) < .3, "%s: there is room all round (%d)" % [q.id, i])
 
 
 func _top() -> void:
-	await _in({"state": "keys"}, Vector2(102.5, 35))
+	await _in({"state": "keys"}, Vector2(101.95, 36.46))
 	await _hold("top")
 	var P: Player = t.player()
 	_walk()
@@ -91,7 +91,7 @@ func _top() -> void:
 
 
 func _mid() -> void:
-	await _in({"state": "keys", "shut": ["top"]}, Vector2(48.5, 36))
+	await _in({"state": "keys", "shut": ["top"]}, Vector2(48.21, 37.18))
 	await _hold("mid")
 	_walk()
 	await _until(func(): return K("mid").turns >= 1)
@@ -103,7 +103,7 @@ func _mid() -> void:
 	t.check(K("mid").turns < .05, "let go, it unwinds (%.2f)" % K("mid").turns)
 	# running for the bolt is no use
 	K("mid").turns = 3.0
-	t.teleport(Hush.sq(HushData.BOLT) + Vector2(-20, 0))
+	t.teleport((Settle.spot("workshops", "keymid", HushData.BOLT[0] - .45, HushData.BOLT[1])))
 	await t.step(2)
 	t.check(Run.talk_to == "hush:bolt", "the bolt is there while the wheel is far enough")
 	await t.step(60)
@@ -131,7 +131,7 @@ func _mid() -> void:
 	t.check(K("mid").jam > 0 and K("mid").turns > HushData.CATCH, "a frost orb thrown as you let go holds it in time (%.2f)" % K("mid").turns)
 	await t.step(20)
 	await t.shot("hush-mid.png")
-	var room := [Vector2(48.0, 33.75), Vector2(49.2, 33.62), Vector2(50.35, 34.6)]
+	var room := [[1.0, .75], [2.2, .62], [3.35, 1.6]].map(func(q): return Settle.spot("workshops", "keymid", q[0], q[1]) / T)
 	for p in room:
 		var most := 120
 		while Run.P.position.distance_to(p * T) > 6 and most > 0:
@@ -146,7 +146,7 @@ func _mid() -> void:
 
 
 func _low() -> void:
-	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(87.5, 88))
+	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(86.26, 88.46))
 	K("low").turns = 1.0
 	await _hold("low")
 	Hush.w.clock = 3.0
@@ -182,7 +182,7 @@ func _low() -> void:
 
 
 func _terrace() -> void:
-	await _in({"state": "keys"}, Vector2(102.5, 35))
+	await _in({"state": "keys"}, Vector2(101.95, 36.46))
 	var w := Workshops.live
 	for l in 3:
 		var ranks: Array = w._works.filter(func(q): return clampi(q.lvl, 0, 2) == l).map(func(q): return q.rank)
@@ -198,7 +198,7 @@ func _terrace() -> void:
 
 
 func _silence() -> void:
-	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(87.5, 88))
+	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(86.26, 88.46))
 	await t.step(5)
 	Sound.played.clear()
 	Hush._shut(K("low"))
@@ -224,7 +224,7 @@ func _silence() -> void:
 
 
 func _knock() -> void:
-	await _in({"state": "silent", "shut": ["low", "mid", "top"]}, Vector2(92.5, 49.6))
+	await _in({"state": "silent", "shut": ["low", "mid", "top"]}, Vector2(89.31, 49.8))
 	await _until(func(): return Hush.w.n > 0)
 	await t.step(3)
 	t.check(Run.talk_to == "hush:knock", "at the mill you can knock (%s)" % Run.talk_to)
@@ -241,11 +241,11 @@ func _knock() -> void:
 	await _until(func(): return Hush.w.burst > HushData.GUSH + .2)
 	await _until(func(): return Hush.w.since < .3)
 	t.check(Hush.w.since < .3, "and the pump goes on, under it")
-	t.teleport(Hush.sq(HushData.HOLE) + Vector2(-30, 78))
+	t.teleport(Hush.mill(HushData.HOLE) + Vector2(-30, 78).rotated(Settle.lean("workshops", "mill")))
 	await t.step(20)
 	await t.shot("hush-hole.png")
 	t.check(not Run.zone.bad_step(Run.P.position, Run.P.r - 2), "there is room beside the hole")
-	t.teleport(Hush.sq(HushData.HOLE) + Vector2(-20, 58))
+	t.teleport(Hush.mill(HushData.HOLE) + Vector2(-20, 58).rotated(Settle.lean("workshops", "mill")))
 	await t.step(3)
 	t.check(Run.talk_to == "hush:down", "you can go down (%s)" % Run.talk_to)
 	await t.tap("interact")
@@ -270,7 +270,7 @@ func _jobs(n: int) -> void:
 
 
 func _orsola() -> void:
-	await _in({"seal": "", "warned": false}, Vector2(76, 60))
+	await _in({"seal": "", "warned": false}, Vector2(67.25, 55.75))
 	_jobs(1)
 	t.check(HushTalk.jobs() == 1, "one job done")
 	await _talk("wheel_master")
@@ -287,9 +287,9 @@ func _orsola() -> void:
 	t.check(Commission.now("hush") == HushWords.STEPS.top, "the Journal says the top key")
 	t.check(Settle.home_of("keytop").locked and not Settle.home_of("keylow").locked, "the top one is sealed")
 	# before the last key she stops you
-	await _in({"state": "keys", "shut": ["top", "mid"], "seal": "aldith", "warned": false}, Vector2(80, 88))
+	await _in({"state": "keys", "shut": ["top", "mid"], "seal": "aldith", "warned": false}, Vector2(80, 90))
 	_jobs(2)
-	t.teleport(Hush.sq(HushData.KEYS[0].at) + Vector2(-200, 160))
+	t.teleport(Hush.key_at(HushData.KEYS[0].id) + Vector2(-200, 160))
 	var seen := await _until(func(): return _open(), 60)
 	if not seen:
 		t.teleport(Hush.home("wheel_master") + Vector2(60, 60))
@@ -303,7 +303,7 @@ func _orsola() -> void:
 
 
 func _seal() -> void:
-	await _in({"state": "keys", "seal": ""}, Vector2(100, 40))
+	await _in({"state": "keys", "seal": ""}, Vector2(101.18, 38.73))
 	var d := Settle.home_of("keytop")
 	t.teleport(d.step())
 	await t.step(4)
@@ -323,7 +323,7 @@ func _seal() -> void:
 	t.check(Save.d.hush.seal == "asked" and Run.people.has("gate_sergeant"), "the guard sends for Aldith")
 	await t.step(10)
 	d = Settle.home_of("keytop")
-	t.teleport(d.step() + Vector2(0, 50))
+	t.teleport(d.step() + Vector2(0, 50).rotated(d.rotation))
 	await t.step(10)
 	t.check(Run.people.gate_sergeant.at.distance_to(d.step()) < 120, "she is at the door (%.0f)" % Run.people.gate_sergeant.at.distance_to(d.step()))
 	await t.shot("hush-aldith.png")
@@ -336,7 +336,7 @@ func _seal() -> void:
 
 
 func _fenn() -> void:
-	await _in({"state": "keys", "shut": ["top"], "seal": "me"}, Vector2(50, 40))
+	await _in({"state": "keys", "shut": ["top"], "seal": "me"}, Vector2(46.24, 38.54))
 	for el in HushData.HOLDS: Save.d.xp[el] = 0.0
 	Save.d.unlocked = Save.d.get("unlocked", [])
 	Rules.invalidate()
@@ -350,8 +350,8 @@ func _fenn() -> void:
 		await _choose(0)
 	Save.d.hush.fenn = true
 	t.check(await _until(func(): return Hush.w.stay.has("wheel_apprentice"), 60), "he is there before you")
-	var at := Hush.sq(HushData.FENN_AT)
-	t.check(at.distance_to(K("mid").c) > HushData.BEAM + 14 and Run.zone.map.houses.any(func(h): return h.id == "keymid" and Rect2(h.x, h.y, h.w, h.h).grow(-16).has_point(at)), "inside, and clear of the beam")
+	var at := Hush.key_at("mid", HushData.FENN_AT)
+	t.check(at.distance_to(K("mid").c) > HushData.BEAM + 14 and Run.zone.map.houses.any(func(h): return h.id == "keymid" and Rect2(h.x, h.y, h.w, h.h).grow(-16).has_point(Settle.way(h).affine_inverse() * at)), "inside, and clear of the beam")
 	await _hold("mid")
 	_walk()
 	await _until(func(): return K("mid").turns > .7)
@@ -505,7 +505,7 @@ func _end(what: String, says: int) -> void:
 
 
 func _at_yard(jobs: int, seal: String) -> void:
-	await _in({"state": "yard", "shut": ["top", "mid", "low"], "seal": seal, "met": true, "read": true}, Vector2(76, 64.6))
+	await _in({"state": "yard", "shut": ["top", "mid", "low"], "seal": seal, "met": true, "read": true}, Vector2(66.5, 60.5))
 	_jobs(jobs)
 	await t.step(20)
 
@@ -528,29 +528,29 @@ func _ends() -> void:
 
 func _after() -> void:
 	var done := func(e: String): return {"state": "done", "end": e, "shut": ["top", "mid", "low"], "seal": "aldith"}
-	await _in(done.call("truth"), Vector2(92.5, 50))
+	await _in(done.call("truth"), Vector2(88.91, 50.49))
 	await t.step(10)
 	await t.shot("after-truth-mill.png")
 	t.check(Settle.home_of("mill").locked and Settle.home_of("cutler").locked and Settle.home_of("weaver").locked, "truth: the mill, Sorrel and Linnet are shut")
 	t.check(Hush.absent("cutler", Run.zone) and not Hush.absent("weaver", Run.zone), "Sorrel has gone")
 	var d := Settle.home_of("weaver")
-	t.teleport(d.step() + Vector2(0, 40))
+	t.teleport(d.step() + Vector2(0, 40).rotated(d.rotation))
 	await t.step(30)
 	await t.shot("after-truth-loom.png")
 	t.check(Run.people.weaver.at.distance_to(d.step()) < 80, "Linnet stands at her door")
-	await _in(done.call("osanna"), Vector2(23, 68))
+	await _in(done.call("osanna"), Vector2(23.5, 68.36))
 	var near: Array = Workshops.live._noises.filter(func(n): return n.d.id == "hammer" and n.p.distance_to(Run.P.position) < HushData.SHUN)
 	var was: Array = near.map(func(n): return n.left)
 	await t.step(400)
 	t.check(not near.is_empty() and near.map(func(n): return n.left) == was, "one name: the hammers stop as you pass")
 	t.check(Workshops.live._noises.any(func(n): return n.d.id in WorkData.HANDS and not Hush.shunned(n.p)), "and go on farther off")
-	await _in(done.call("fix"), Vector2(92.5, 49.8))
+	await _in(done.call("fix"), Vector2(89.01, 50.32))
 	Sound.played.clear()
 	await t.step(180)
 	await t.shot("after-fix-mill.png")
 	t.check(Sound.played.has("millstone"), "fix: the mill grinds")
 	t.check(not Settle.home_of("mill").locked and not Hush.absent("osanna", Run.zone), "and Osanna is in it")
-	t.teleport(Hush.sq(HushData.HOLE) + Vector2(-30, 78))
+	t.teleport(Hush.mill(HushData.HOLE) + Vector2(-30, 78).rotated(Settle.lean("workshops", "mill")))
 	await t.step(30)
 	await t.shot("after-fix-in.png")
 	t.check(Run.talk_to != "hush:down", "its floor is mended")
@@ -561,7 +561,7 @@ func _after() -> void:
 
 
 func _journal() -> void:
-	await t.from_save("late", "workshops", Vector2(76, 64.6) * T, {"quests": {"hush": {"state": "done", "n": 0}}, "hush": {"state": "done", "end": "truth", "seal": "me", "met": true, "read": true}, "people": {}, "heard": ["osanna_sundays", "osanna_saw"]})
+	await t.from_save("late", "workshops", Vector2(66.5, 60.5) * T, {"quests": {"hush": {"state": "done", "n": 0}}, "hush": {"state": "done", "end": "truth", "seal": "me", "met": true, "read": true}, "people": {}, "heard": ["osanna_sundays", "osanna_saw"]})
 	for id in ["osanna", "wheel_master"]:
 		t.main.book.open_section("journal", "people")
 		t.main.book.go("people", id)
@@ -569,7 +569,7 @@ func _journal() -> void:
 		await t.shot("hush-page-%s.png" % id)
 		t.check(t.main.book.gsel == id, "%s has a page" % id)
 	t.main.book.close()
-	await t.from_save("late", "workshops", Vector2(76, 64.6) * T, {"quests": {"hush": {"state": "active", "n": 0}}, "hush": {"state": "keys", "seal": "me", "shut": ["top"]}})
+	await t.from_save("late", "workshops", Vector2(66.5, 60.5) * T, {"quests": {"hush": {"state": "active", "n": 0}}, "hush": {"state": "keys", "seal": "me", "shut": ["top"]}})
 	t.main.book.open_section("journal", "quests")
 	t.main.book.go("quests", "hush")
 	await t.step(40)
@@ -579,14 +579,14 @@ func _journal() -> void:
 
 func _panel() -> void:
 	for what in ["cellar", "yard"]:
-		await _in({}, Vector2(87.5, 90))
+		await _in({}, Vector2(85.53, 90.75))
 		Hush.rehearse(t.main.world, what)
 		await t.step(10)
 		t.check(Run.zone.id == ("mill" if what == "cellar" else "workshops") and Run.mode == "play" and not Run.zone.bad_step(Run.P.position, Run.P.r - 2), "%s, from the panel" % what)
 
 
 func _saved() -> void:
-	await _in({"state": "silent", "shut": ["low", "mid", "top"]}, Vector2(92.5, 49.6))
+	await _in({"state": "silent", "shut": ["low", "mid", "top"]}, Vector2(89.31, 49.8))
 	t.check(Workshops.live._works.all(func(q): return q.run == 0) and Kilns.w.k.all(func(k): return k.asleep), "loaded in the silence, it is silent at once")
 	await _until(func(): return Hush.w.n > 0, 200)
 	t.check(Hush.w.n > 0, "and the thump is there")
@@ -602,7 +602,7 @@ func _rehearse() -> void:
 	b[0].pressed.emit()
 	await t.step(10)
 	t.check(Run.mode == "play" and Run.zone.id == "workshops" and Hush.state() == "keys", "the panel's button takes you there (%s, %s)" % [Run.mode, Run.zone.id])
-	await _in({}, Vector2(87.5, 90))
+	await _in({}, Vector2(85.53, 90.75))
 	Hush.rehearse(t.main.world, "last")
 	await t.step(10)
 	t.check(not Run.zone.bad_step(Run.P.position, Run.P.r - 2) and Hush.w.keys[0].turns > 2, "the last turn: you stand in the low house, clear of everything")
@@ -615,7 +615,7 @@ func _rehearse() -> void:
 
 
 func _film() -> void:
-	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(84.4, 88.6))
+	await _in({"state": "keys", "shut": ["top", "mid"]}, Vector2(82.02, 88.58))
 	await t.step(30)
 	await t.shot("hush-0.png")
 	Hush._shut(K("low"))
@@ -626,11 +626,11 @@ func _film() -> void:
 	await t.shot("hush-2.png")
 	await t.step(26)
 	await t.shot("hush-3.png")
-	t.teleport(Vector2(92.5, 51) * T)
+	t.teleport(Vector2(88.41, 51.36) * T)
 	await _until(func(): return Hush.w.since < .1)
 	await t.step(60)
 	await t.shot("hush-4.png")
-	t.teleport(Vector2(74, 58) * T)
+	t.teleport(Vector2(66, 57) * T)
 	await _until(func(): return Hush.w.since < .1)
 	await t.step(40)
 	await t.shot("hush-5.png")

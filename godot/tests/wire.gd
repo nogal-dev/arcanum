@@ -55,14 +55,14 @@ func _throw(slot := 0, el := "") -> String:
 	var W: Dictionary = Wireworks.w
 	if el != "": Save.d.slots[slot] = {"el": el, "form": "lance"}
 	await _until(func(): return Wireworks._still())
-	Run.P.position = Wireworks.ring() + Vector2(-24, 4)
+	Run.P.position = Wireworks.there(Wireworks.ring() + Vector2(-24, 4))
 	Run.P.mana = Run.P.max_mana
 	for i in 4: Run.cds[i] = 0.0
 	var s := [false, false, false, false]
 	s[slot] = true
-	t.main.world.test_input = {"slots": s, "aim": Wireworks.bead()}
+	t.main.world.test_input = {"slots": s, "aim": Wireworks.there(Wireworks.bead())}
 	await t.step(1)
-	t.main.world.test_input = {"aim": Wireworks.bead()}
+	t.main.world.test_input = {"aim": Wireworks.there(Wireworks.bead())}
 	if W.shot.is_empty(): return "none"
 	var why: String = W.shot.why
 	await _until(func(): return W.shot.is_empty() or W.shot.over >= 0)
@@ -87,16 +87,16 @@ func _ask() -> void:
 func _carts() -> void:
 	await _in({"state": "on", "round": 0})
 	# the ring slides along the boards, and nowhere else
-	Run.P.position = Wireworks.ring() + Vector2(-26, 0)
+	Run.P.position = Wireworks.there(Wireworks.ring() + Vector2(-26, 0))
 	await t.step(4)
 	t.check(Run.talk_to == "grip", "beside the ring, you can take hold of it (%s)" % Run.talk_to)
 	Grip.press()
 	var y: float = Wireworks.w.ring
 	for i in 30:
-		t.main.world.test_input = {"move": Vector2(0, 1)}
+		t.main.world.test_input = {"move": Vector2(0, 1).rotated(Wireworks.lean())}
 		await t.step(1)
 	t.check(Wireworks.w.ring > y + 20, "it slides down (%.0f)" % (Wireworks.w.ring - y))
-	t.main.world.test_input = {"move": Vector2(0, 1)}
+	t.main.world.test_input = {"move": Vector2(0, 1).rotated(Wireworks.lean())}
 	await t.step(200)
 	t.check(Wireworks.w.ring <= WireData.RING.to * T + 1, "and stops at the end of its rail")
 	Grip.let_go()
@@ -104,12 +104,12 @@ func _carts() -> void:
 	# a cart goes the four ways, and finds the string when you let go near it
 	Wireworks.w.ring = 90.1 * T
 	var q := _cart(0)
-	Run.P.position = q.p - Vector2(0, 40)
+	Run.P.position = Wireworks.there(q.p - Vector2(0, 40))
 	await t.step(4)
 	t.check(Run.talk_to == "grip", "you can take hold of a cart")
 	Grip.press()
 	await _until(func():
-		t.main.world.test_input = {"move": Vector2(0, -1)}      # (you pull it up to you)
+		t.main.world.test_input = {"move": Vector2(0, -1).rotated(Wireworks.lean())}      # (you pull it up to you)
 		return absf(Wireworks.due(q) - q.p.y) < 7, 200)
 	Grip.let_go()
 	t.main.world.test_input = {}
@@ -120,7 +120,7 @@ func _carts() -> void:
 	for p in [[105, 91.0], [100.5, 89.7], [108, 90.5]]: t.check(Wireworks._clear(q, Vector2(p[0], p[1]) * T), "a cart fits at %s" % str(p))
 	# leaving puts it all back
 	var was: Vector2 = Wireworks.sq([101.1, 91.2])
-	Run.P.position = Vector2(97, 95) * T
+	Run.P.position = Wireworks.there(Vector2(97, 95) * T)
 	await t.step(140)
 	t.check(q.p.distance_to(was) < 1, "gone for a while, it is back where it was")
 
@@ -136,8 +136,8 @@ func _rules() -> void:
 	_on(0, 103.2)
 	t.check(Wireworks._aim("fire", 1.0).why == "bead", "through it, it gets there (%s)" % Wireworks._aim("fire", 1.0).why)
 	# from anywhere else in the house, a lance is only a lance
-	Run.P.position = Vector2(107, 91) * T
-	t.check(not Wireworks.takes("fire", {}, Run.P.position + Vector2(50, 0)), "not from there")
+	Run.P.position = Wireworks.there(Vector2(107, 91) * T)
+	t.check(not Wireworks.takes("fire", {}, Wireworks.there(Vector2(107, 91) * T + Vector2(50, 0))), "not from there")
 	# two, in the wrong order
 	await _in({"state": "on", "round": 1})
 	Wireworks.w.ring = 91.0 * T
@@ -194,12 +194,12 @@ func _rounds() -> void:
 	var W: Dictionary = Wireworks.w
 	Save.d.slots[1] = {"el": "water", "form": "lance"}
 	await _until(func(): return Wireworks._still())
-	Run.P.position = Wireworks.ring() + Vector2(-24, 4)
+	Run.P.position = Wireworks.there(Wireworks.ring() + Vector2(-24, 4))
 	Run.P.mana = Run.P.max_mana
 	for i in 4: Run.cds[i] = 0.0
-	t.main.world.test_input = {"slots": [false, true, false, false], "aim": Wireworks.bead()}
+	t.main.world.test_input = {"slots": [false, true, false, false], "aim": Wireworks.there(Wireworks.bead())}
 	await t.step(1)
-	t.main.world.test_input = {"aim": Wireworks.bead()}
+	t.main.world.test_input = {"aim": Wireworks.there(Wireworks.bead())}
 	await _until(func(): return W.shot.get("over", 0) >= 0)
 	await _shot("wire-r3.png")
 	t.check(W.pull >= 0, "all three in one go: the copper")
@@ -221,7 +221,7 @@ func _copper() -> void:
 	_on(1, 106.9)
 	_on(2, 110.4)
 	await t.step(20)
-	Run.P.position = Wireworks.ring() + Vector2(-24, 4)
+	Run.P.position = Wireworks.there(Wireworks.ring() + Vector2(-24, 4))
 	for c in W.carts: c.hole = "water"
 	Wireworks._through({"a": Wireworks.ring(), "u": Vector2.RIGHT, "el": "water", "n": 3, "d": 900.0, "stops": [], "b": b, "over": -1.0})
 	var p := WireData.PULL
@@ -287,17 +287,17 @@ func _after() -> void:
 	t.check(Wireworks.state() == "done" and Save.d.quests.wire.state == "done", "done")
 	t.check(Rules.level_of("lance") == lv + 1 or lv >= Rules.cum_of("lance").size() - 1, "one level of the lance (%d to %d)" % [lv, Rules.level_of("lance")])
 	t.check(Run.zone.has_node("WireCable"), "a wire over the canal")
-	Run.P.position = Vector2(103.5, 95.5) * T
+	Run.P.position = Wireworks.there(Vector2(103.5, 95.5) * T)
 	await t.step(200)
 	await _shot("wire-cable.png")
-	Run.P.position = Vector2(102.6, 104.4) * T
+	Run.P.position = Wireworks.there(Vector2(102.6, 104.4) * T)
 	await t.step(260)
 	await _shot("wire-post.png")
-	Run.P.position = Vector2(98.2, 90.8) * T
+	Run.P.position = Wireworks.there(Vector2(98.2, 90.8) * T)
 	Wireworks.practise()
 	await t.step(90)
 	t.check(Wireworks.working() and _cart(0).hole == "", "new plates, to shoot again")
-	Run.P.position = Vector2(97, 96) * T
+	Run.P.position = Wireworks.there(Vector2(97, 96) * T)
 	await t.step(140)
 	t.check(not Wireworks.working() and _cart(1).p.distance_to(Vector2(106.9, 90.55) * T) < 1, "you leave, and yours are back")
 
@@ -313,12 +313,12 @@ func _sights() -> void:
 		_on(2, 109.9)
 		await t.step(20)
 		Save.d.slots[0] = {"el": el, "form": "lance"}
-		Run.P.position = Wireworks.ring() + Vector2(-24, 4)
+		Run.P.position = Wireworks.there(Wireworks.ring() + Vector2(-24, 4))
 		Run.P.mana = Run.P.max_mana
 		Run.cds[0] = 0.0
-		t.main.world.test_input = {"slots": [true, false, false, false], "aim": Wireworks.bead()}
+		t.main.world.test_input = {"slots": [true, false, false, false], "aim": Wireworks.there(Wireworks.bead())}
 		await t.step(1)
-		t.main.world.test_input = {"aim": Wireworks.bead()}
+		t.main.world.test_input = {"aim": Wireworks.there(Wireworks.bead())}
 		await _until(func(): return Wireworks.w.shot.get("n", 3) == 3)
 		await t.step(3)
 		await _shot("wire-shot-%s.png" % el)

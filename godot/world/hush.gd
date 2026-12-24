@@ -25,6 +25,9 @@ var _ways: Array = []
 
 static func T(s: String) -> String: return TranslationServer.translate(s)
 static func sq(q: Array) -> Vector2: return Vector2(q[0], q[1]) * HushData.T
+## Places in the mill and in a key house, in squares of its floor (the middle of the key if you don't say).
+static func mill(q: Array) -> Vector2: return Settle.spot("workshops", "mill", q[0], q[1])
+static func key_at(id: String, q := [2, 2]) -> Vector2: return Settle.spot("workshops", "key" + id, q[0], q[1])
 static func state() -> String: return _d().state
 static func end() -> String: return _d().end if state() == "done" else ""
 ## The keys are shut and nobody works.
@@ -73,7 +76,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	if zone.id != "workshops": return
 	w = {"world": world, "keys": [], "t": -1.0, "since": 99.0, "n": 0, "knock": -1.0, "wake": -1.0, "clock": 0.0, "out": [], "nudge": 0.0, "burst": 99.0, "stay": {}, "asked": false, "called": false, "extras": state() == "yard"}
 	for q in HushData.KEYS:
-		var k := {"id": q.id, "lvl": q.lvl, "c": sq(q.at), "a": deg_to_rad(q.a), "turns": 0.0, "shut": state() != "done" and _d().shut.has(q.id), "vel": 0.0, "back": 0.0, "jam": 0.0, "el": "", "shake": 0.0, "creak": 0.0, "click": 0, "whole": 0, "bolt": 0.0}
+		var k := {"id": q.id, "lvl": q.lvl, "c": key_at(q.id), "a": deg_to_rad(q.a) + Settle.lean("workshops", "key" + String(q.id)), "turns": 0.0, "shut": state() != "done" and _d().shut.has(q.id), "vel": 0.0, "back": 0.0, "jam": 0.0, "el": "", "shake": 0.0, "creak": 0.0, "click": 0, "whole": 0, "bolt": 0.0}
 		if k.shut:
 			k.turns = float(HushData.TURNS)
 			k.bolt = 1.0
@@ -287,9 +290,9 @@ static func hit(_e: Enemy, el: String) -> void:
 static func near(p: Vector2) -> String:
 	if not on(): return ""
 	var k: Dictionary = w.keys[1]
-	if state() == "keys" and not k.shut and k.turns >= HushData.CATCH and not _held(k) and p.distance_to(sq(HushData.BOLT)) < HushData.BOLT_NEAR: return "hush:bolt"
-	if state() == "silent" and w.t > HushData.FIRST and w.knock < 0 and p.distance_to(sq(HushData.MILL_DOOR)) < 58: return "hush:knock"
-	if state() in ["down", "calm", "yard"] and w.burst > HushData.GUSH and p.distance_to(sq(HushData.HOLE)) < 70: return "hush:down"
+	if state() == "keys" and not k.shut and k.turns >= HushData.CATCH and not _held(k) and p.distance_to(key_at("mid", HushData.BOLT)) < HushData.BOLT_NEAR: return "hush:bolt"
+	if state() == "silent" and w.t > HushData.FIRST and w.knock < 0 and p.distance_to(mill(HushData.MILL_DOOR)) < 58: return "hush:knock"
+	if state() in ["down", "calm", "yard"] and w.burst > HushData.GUSH and p.distance_to(mill(HushData.HOLE)) < 70: return "hush:down"
 	if state() == "keys" and _d().seal in ["", "asked"]:
 		var d := door("keytop")
 		if d != null and p.distance_to(d.step()) < 52 and _d().seal == "": return "hush:seal"
@@ -299,13 +302,13 @@ static func near(p: Vector2) -> String:
 static func use(what: String) -> void:
 	match what:
 		"hush:bolt":
-			Sound.play("latch", sq(HushData.BOLT), 2, .7)
+			Sound.play("latch", key_at("mid", HushData.BOLT), 2, .7)
 			_shut(w.keys[1])
 		"hush:knock":
 			w.knock = 0.0
 			w.knocks = 0
 		"hush:down":
-			Sound.play("hit_water", sq(HushData.HOLE))
+			Sound.play("hit_water", mill(HushData.HOLE))
 			w.world.enter_zone(CellarData.ZONE, Cellar.sq(CellarData.LAND))
 
 
@@ -358,7 +361,7 @@ static func heard_out() -> void:
 ## Up the ladder, into the mill.
 static func climb(world: GameWorld) -> void:
 	Sound.play("creak", Run.P.position, -4, 1.2)
-	world.enter_zone("workshops", sq(HushData.HOLE) + Vector2(-30, 78))
+	world.enter_zone("workshops", mill(HushData.LADDER))
 	if state() == "yard": Run.toast(T(HushWords.OUT_THERE), Color("#cfe9ff"))
 
 
@@ -405,7 +408,7 @@ static func home(id: String) -> Variant:
 
 static func _unseen(id: String, p: Vector2) -> bool:
 	var d: Vector2 = (Run.P.position - p).abs()
-	if id == "wheel_apprentice" and p == sq(HushData.FENN_AT): return d.length() > 190      # (under the key house's roof)
+	if id == "wheel_apprentice" and p == key_at("mid", HushData.FENN_AT): return d.length() > 190      # (under the key house's roof)
 	return d.x > 780 or d.y > 510
 
 
@@ -415,7 +418,7 @@ static func _wants(id: String) -> Variant:
 	match id:
 		"gate_sergeant": if d.state == "keys" and d.seal == "asked": return _beside("keytop", 1)
 		"wheel_master": if d.state == "keys" and d.shut.size() == 2: return _beside(last_door(), -1)
-		"wheel_apprentice": if helping(id): return sq(HushData.FENN_AT)
+		"wheel_apprentice": if helping(id): return key_at("mid", HushData.FENN_AT)
 		"weaver": if end() == "truth" and w.wake < 0: return _beside("weaver", 1)
 	return null
 
@@ -445,7 +448,7 @@ static func facing(id: String) -> Variant:
 	if Cellar.on(Run.zone) and id == "osanna" and Cellar.fighting(): return (Cellar.sq(CellarData.PUMP) - Cellar.sq(CellarData.STAND)).angle()
 	if not on(): return null
 	if state() == "yard" and HushData.CROWD.has(id): return (Run.P.position - sq(HushData.CROWD[id])).angle()
-	if helping(id) and w.stay.has(id): return (w.keys[1].c - sq(HushData.FENN_AT)).angle()
+	if helping(id) and w.stay.has(id): return (w.keys[1].c - key_at("mid", HushData.FENN_AT)).angle()
 	return null
 
 
@@ -471,7 +474,7 @@ static func shunned(p: Vector2) -> bool: return end() == "osanna" and on() and w
 ## Fallen in the cellar: you wake outside, and it is all still to be done.
 static func wake_at(zone_id: String) -> Dictionary:
 	if zone_id != CellarData.ZONE: return {}
-	return {"zone": "workshops", "x": HushData.MILL_DOOR[0] * HushData.T + 10, "y": HushData.MILL_DOOR[1] * HushData.T + 70, "say": HushWords.BACK_IN}
+	return {"zone": "workshops", "x": mill([2.7, 7]).x, "y": mill([2.7, 7]).y, "say": HushWords.BACK_IN}
 
 
 static func _new_lamps(zone: Zone) -> void:
@@ -540,8 +543,8 @@ static func _thump() -> void:
 	w.n = int((w.t - HushData.FIRST) / HushData.BEAT) + 1
 	w.since = 0.0
 	w.nudge = .55
-	var d := Run.P.position.distance_to(sq(HushData.MILL))
-	Sound.play("pump", sq(HushData.MILL), 0, 1.0)
+	var d := Run.P.position.distance_to(mill(HushData.MILL))
+	Sound.play("pump", mill(HushData.MILL), 0, 1.0)
 	Run.shake = maxf(Run.shake, lerpf(.2, .05, clampf(d / 1800, 0, 1)))
 
 
@@ -551,7 +554,7 @@ static func _come_out(home: String, at_once := false) -> void:
 		if d.home != home: continue
 		var out: Vector2 = (d.step() - d.middle()).normalized()
 		if not d.open: d.turn(true)
-		w.out.append({"p": d.middle() + out * 10, "tex": load(Townsfolk.DIR + HushData.LOOKS[home] + ".png"), "a": 1.0 if at_once else 0.0, "turn": (sq(HushData.MILL) - d.middle()).angle()})
+		w.out.append({"p": d.middle() + out * 10, "tex": load(Townsfolk.DIR + HushData.LOOKS[home] + ".png"), "a": 1.0 if at_once else 0.0, "turn": (mill(HushData.MILL) - d.middle()).angle()})
 		return
 
 
@@ -560,11 +563,11 @@ static func _answer(dt: float) -> void:
 	w.knock += dt
 	if w.knocks < 3 and w.knock > w.knocks * .3:
 		w.knocks += 1
-		Sound.play("mallet", sq(HushData.MILL_DOOR), 6, .62)
+		Sound.play("mallet", mill(HushData.MILL_DOOR), 6, .62)
 	if w.knock < .9 + HushData.HEAR_NOTHING: return
-	Sound.play("drain", sq(HushData.MILL), 4, .5)
-	Sound.play("groan", sq(HushData.MILL), 4, .6)
-	Sound.play("grille", sq(HushData.MILL), 2, .5)
+	Sound.play("drain", mill(HushData.MILL), 4, .5)
+	Sound.play("groan", mill(HushData.MILL), 4, .6)
+	Sound.play("grille", mill(HushData.MILL), 2, .5)
 	Run.shake = maxf(Run.shake, .9)
 	w.knock = -1.0
 	w.burst = 0.0
@@ -575,8 +578,10 @@ static func _answer(dt: float) -> void:
 		w.mill.open = true
 		w.mill._solid()
 	Run.toast(T(HushWords.BURST), Color("#cfe9ff"))
-	var out := Vector2(0, 1)
-	if Run.P.position.distance_to(sq(HushData.MILL_DOOR)) < 90: Run.P.ky += 420 * out.y
+	var out := Vector2(0, 1).rotated(Settle.lean("workshops", "mill"))
+	if Run.P.position.distance_to(mill(HushData.MILL_DOOR)) < 90:
+		Run.P.kx += 420 * out.x
+		Run.P.ky += 420 * out.y
 
 
 ## The quarter starts again from top to bottom.
@@ -613,11 +618,11 @@ static func rehearse(world: GameWorld, what := "keys") -> void:
 	Save.d.hush = {"state": at[what], "shut": [] if what == "keys" else ["top", "mid"] if what == "last" else ["top", "mid", "low"], "seal": "aldith", "warned": true, "met": what == "yard", "read": what == "yard"}
 	Save.d.quests[HushData.QUEST] = {"state": "active", "n": 0}
 	if what == "cellar": return world.enter_zone(CellarData.ZONE, Cellar.sq(CellarData.LAND))
-	if what == "yard": return world.enter_zone("workshops", sq(HushData.HOLE) + Vector2(-30, 78))
+	if what == "yard": return world.enter_zone("workshops", mill(HushData.LADDER))
 	var last := what == "last"
 	if not last: Save.d.hush.seal = ""
 	var k: Dictionary = HushData.KEYS[0 if last else 2]
-	world.enter_zone("workshops", sq(k.at) + Vector2(-24, 118 if not last else 58))
+	world.enter_zone("workshops", key_at(k.id, [1.5, 4.5 if not last else 3.2]))
 	if last: w.keys[0].merge({"turns": 2.25, "whole": 2}, true)
 	else: Run.P.position = door("keytop").step()
 
@@ -684,7 +689,7 @@ const INK := Color("#15131a")
 ## and the fine nailed to the doors of those who closed.
 func _mill() -> void:
 	var s := Hush.state()
-	var h := Hush.sq(HushData.HOLE)
+	var h := Hush.mill(HushData.HOLE)
 	if _seen(h, 1300):
 		if s in ["down", "calm", "yard"]: _hole(h)
 		elif Hush.end() == "fix": _boards(h)
@@ -703,7 +708,9 @@ func _mill() -> void:
 			if d != null and _seen(d.middle()): _fine(d)
 
 
-func _hole(h: Vector2) -> void:
+func _hole(at: Vector2) -> void:
+	draw_set_transform(at, Settle.lean("workshops", "mill"))
+	var h := Vector2.ZERO
 	var pts := PackedVector2Array()
 	for i in 22:
 		var a := i * TAU / 22
@@ -734,23 +741,31 @@ func _hole(h: Vector2) -> void:
 		draw_line(p, p + u * q[3], INK, 13.0)
 		draw_line(p + u * 1.6, p + u * (q[3] - 1.6), Color("#8a5f36"), 9.6)
 		draw_line(p + u * 5 + u.orthogonal() * 2, p + u * (q[3] - 8) + u.orthogonal() * 2, Color("#a97a48"), 1.8)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## The Wheel's new floor over it.
-func _boards(h: Vector2) -> void:
+func _boards(at: Vector2) -> void:
+	draw_set_transform(at, Settle.lean("workshops", "mill"))
+	var h := Vector2.ZERO
 	draw_rect(Rect2(h - Vector2(60, 45), Vector2(120, 90)), INK)
 	for i in 5:
 		var r := Rect2(h + Vector2(-58, -43 + i * 17.4), Vector2(116, 16))
 		draw_rect(r, Color("#b98a54").darkened(.06 * ((i * 3) % 4)))
 		draw_line(r.position + Vector2(6, 5), r.position + Vector2(110, 6), Color(0, 0, 0, .1), 1.2)
 		for x in [5.0, 111.0]: draw_circle(r.position + Vector2(x, 8), 1.8, Color("#3a2a1c"))
+	draw_set_transform(Vector2.ZERO)
 
 
 ## The water that came out: a gush at first, and then what it has left in the house and on the street.
 func _gush() -> void:
-	var door := Hush.door("mill")
-	var d := door.middle()
-	var t: float = Hush.w.burst
+	draw_set_transform(Hush.door("mill").middle(), Settle.lean("workshops", "mill"))
+	_flood(Hush.w.burst)
+	draw_set_transform(Vector2.ZERO)
+
+
+func _flood(t: float) -> void:
+	var d := Vector2.ZERO
 	var k := smoothstep(0, 1.4, t)
 	if k > .15: for side in 2:                      # (the wall is between the two)
 		var pts := PackedVector2Array()
@@ -775,7 +790,8 @@ func _gush() -> void:
 
 ## Two boards across the mill's door, and the Crown's seal on them.
 func _barred(door: Settle.Door) -> void:
-	var d: Vector2 = door.middle() + (door.step() - door.middle()).normalized() * 10
+	draw_set_transform(door.middle(), Settle.lean("workshops", "mill"))
+	var d := Vector2(0, 10)
 	for s in [-1, 1]:
 		var a: Vector2 = d + Vector2(-40, 12 * s + 4)
 		var b: Vector2 = d + Vector2(40, -12 * s + 4)
@@ -783,6 +799,7 @@ func _barred(door: Settle.Door) -> void:
 		draw_line(a, b, INK, 14.0)
 		draw_line(a + (b - a).normalized() * 1.6, b - (b - a).normalized() * 1.6, Color("#9a6c3e"), 10.6)
 	_lead(d + Vector2(0, 4), 9)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## A lead seal with a tower on it.
@@ -861,11 +878,12 @@ func _key(k: Dictionary) -> void:
 
 ## The middle key's bolt: a lever on the wall, and the rod it drops into the wheel's teeth.
 func _bolt(k: Dictionary) -> void:
-	var b := Hush.sq(HushData.BOLT)
-	var u: Vector2 = (k.c - b).normalized()
+	draw_set_transform(k.c, Settle.lean("workshops", "keymid"))
+	var b := Vector2(HushData.BOLT[0] - 2, HushData.BOLT[1] - 2) * HushData.T
+	var u := -b.normalized()
 	var ready: bool = k.turns >= HushData.CATCH and not k.shut
 	var from: Vector2 = b + u * (4 + 13 * float(k.bolt))
-	draw_line(b, k.c, Color(0, 0, 0, .28), 9.0)
+	draw_line(b, Vector2.ZERO, Color(0, 0, 0, .28), 9.0)
 	draw_line(from, from + u * 32, INK, 8.0)
 	draw_line(from, from + u * 32, Color("#8b8f9b"), 5.0)
 	draw_rect(Rect2(b - Vector2(9, 14), Vector2(18, 28)), INK)
@@ -876,6 +894,7 @@ func _bolt(k: Dictionary) -> void:
 	draw_circle(b + h, 5, INK)
 	draw_circle(b + h, 3.6, Color("#e8806c"))
 	if ready: draw_arc(b, 19 + 2 * sin(Run.time * 6), 0, TAU, 32, Color(1, .85, .45, .8), 2.4, true)
+	draw_set_transform(Vector2.ZERO)
 
 
 ## What holds the wheel: each element in its own way.
@@ -929,27 +948,26 @@ func _draw_glow() -> void:
 		_halo(_glow, p + Vector2(0, 8), 118, Color(HushData.LIGHT, .55 * k * lit))
 		_halo(_glow, p + Vector2(0, 8), 30, Color(1, .9, .66, .8 * k * lit))
 	# where it all goes: the mill takes it in, and shows through its door and windows
-	var m := Hush.sq(HushData.MILL)
+	var m := Hush.mill(HushData.MILL)
 	var g := smoothstep(.5, 1.1, Hush.w.since) * (1 - smoothstep(1.3, 3.2, Hush.w.since))
 	if g > 0 and _seen(m, 1300):
 		_halo(_glow, m, 300, Color(HushData.LIGHT, .30 * g * k))
-		_halo(_glow, Hush.sq(HushData.MILL_DOOR), 70, Color(1, .82, .5, .75 * g * k))
+		_halo(_glow, Hush.mill(HushData.MILL_DOOR), 70, Color(1, .82, .5, .75 * g * k))
 
 
 ## The way of each lamp's light, once: where it starts, which way, how far, and every 8 units whether it goes under a house,
 ## where it isn't seen (the closed ones are part of the zone's picture).
 func _lines() -> Array:
 	if not _ways.is_empty(): return _ways
-	var m := Hush.sq(HushData.MILL)
-	var roofs := []
-	for q in get_parent().map.get("shut", []): roofs.append(Rect2(q[0], q[1], q[2], q[3]).grow(7))
-	for h in get_parent().map.get("houses", []): roofs.append(Rect2(h.x, h.y, h.w, h.h).grow(7))
+	var m := Hush.mill(HushData.MILL)
+	var roofs := Settle.shut_boxes(get_parent().map, 7)
+	for h in get_parent().map.get("houses", []): roofs.append([Settle.way(h).affine_inverse(), Rect2(h.x, h.y, h.w, h.h).grow(7)])
 	for l in get_parent().map.get("lamps", []):
 		var p := Vector2(l[0], l[1])
 		var u := p.direction_to(m)
 		var run := minf(p.distance_to(m), 560.0)
 		var under := []
-		for i in int(run / 8) + 2: under.append(roofs.any(func(r): return r.has_point(p + u * i * 8)))
+		for i in int(run / 8) + 2: under.append(Settle.in_boxes(roofs, p + u * i * 8))
 		_ways.append({"p": p, "u": u, "run": run, "under": under})
 	return _ways
 
@@ -986,16 +1004,16 @@ func _draw_words() -> void:
 	var s := ""
 	match Run.talk_to:
 		"hush:bolt":
-			at = Hush.sq(HushData.BOLT) + Vector2(0, -34)
+			at = Hush.key_at("mid", HushData.BOLT) + Vector2(0, -34)
 			s = HushData.DROP
 		"hush:knock":
-			at = Hush.sq(HushData.MILL_DOOR) + Vector2(0, -46)
+			at = Hush.mill(HushData.MILL_DOOR) + Vector2(0, -46)
 			s = HushData.KNOCK
 		"hush:down":
-			at = Hush.sq(HushData.HOLE) + Vector2(0, -58)
+			at = Hush.mill(HushData.HOLE) + Vector2(0, -58)
 			s = HushWords.DOWN
 		"hush:seal":
 			at = Hush.door("keytop").middle() + Vector2(0, -40)
 			s = HushWords.SEAL
-	if s == "" and Hush.end() == "fix" and Hush.w.wake < 0 and Run.P.position.distance_to(Hush.sq(HushData.HOLE)) < 90: Look.wtext(_words, Look.BODY, 13, tr(HushWords.FLOODED), Hush.sq(HushData.HOLE) + Vector2(0, -60), Color("#cfe9ff"))
+	if s == "" and Hush.end() == "fix" and Hush.w.wake < 0 and Run.P.position.distance_to(Hush.mill(HushData.HOLE)) < 90: Look.wtext(_words, Look.BODY, 13, tr(HushWords.FLOODED), Hush.mill(HushData.HOLE) + Vector2(0, -60), Color("#cfe9ff"))
 	if s != "": Look.wtext(_words, Look.BODY, 14, tr(s).format({"key": Controls.prompt("interact")}), at, Color("#ffd76a"))

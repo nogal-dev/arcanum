@@ -9,6 +9,7 @@ extends Node2D
 ## whole terrace at once.
 
 const T := WorkData.T
+const STEP := 6.0      # the canals are walked in stretches of this
 const SEEN := 1150.0  # farther than this from you, nothing is drawn
 
 static var live: Workshops
@@ -75,8 +76,8 @@ static func _stakes(zone: Zone, ex: Dictionary) -> void:
 		s.name = "Stakes%d_%d" % [int(ex.y), i]
 		s.texture = tex
 		s.scale = Vector2.ONE * .75
-		s.position = Vector2(ex.x + ex.w * (i + .5) / n, ex.y + 34 + 5 * (i % 2))
-		s.rotation = [-.06, .05, -.02][i % 3]
+		s.position = Portals.frame(ex) * Vector2(ex.w * ((i + .5) / n - .5), 6 + 5 * (i % 2))
+		s.rotation = deg_to_rad(ex.get("turn", 0.0)) + [-.06, .05, -.02][i % 3]
 		s.z_index = 1
 		zone.add_child(s)
 
@@ -90,6 +91,17 @@ func _build(zone: Zone) -> void:
 		var ln := c.get_baked_length()
 		_runs.append({"c": c, "len": ln, "w": float(q.w), "n": int(ln * float(q.w) / 5200.0)})
 	for q in f.bridges: _bridges.append([Vector2(q[0][0], q[0][1]), Vector2(q[1][0], q[1][1]), float(q[2]) / 2 + 5])
+	for i in _runs.size():                                   # (along each, every STEP units: where, which way, and whether a bridge covers it)
+		var r: Dictionary = _runs[i]
+		r.p = PackedVector2Array()
+		r.u = PackedVector2Array()
+		r.dry = PackedByteArray()
+		for k in ceili(r.len / STEP) + 1:
+			var p := _at(i, minf(k * STEP, r.len))
+			var u := (_at(i, minf(k * STEP + 8, r.len)) - _at(i, minf(k * STEP, r.len) - 8)).normalized()
+			r.p.append(p)
+			r.u.append(u)
+			r.dry.append(1 if [-.5, 0, .5].any(func(q): return _on_bridge(p + u.orthogonal() * q * (r.w - 34))) else 0)
 	var way := (_at(0, 400) - _at(0, 300)).normalized()
 	for q in f.falls: _falls.append([Vector2(q[0], q[1]), float(q[2]), way])
 	_dock = Vector2(f.dock[0], f.dock[1])
@@ -107,7 +119,7 @@ func _build(zone: Zone) -> void:
 	for q in WorkData.FIRES: _fires.append({"p": Vector2(q[0], q[1]) * T, "lvl": int(Heights.level(zone, Vector2(q[0], q[1]) * T)), "secs": 2.5})
 	_spring = {"p": _dock, "lvl": 0, "secs": 2.6}
 	_hoist = {"p": Vector2(f.crane[0], f.crane[1]), "lvl": 0, "secs": 2.0}
-	_dyers = {"p": Vector2(WorkData.DYE_FROM, 58) * T, "lvl": 1, "secs": 5.0}
+	_dyers = {"p": Settle.spot("workshops", "dyers", 4, 2), "lvl": 1, "secs": 5.0}
 	_ranks()
 	_jets = Node2D.new()
 	_jets.position = _dock
@@ -169,7 +181,7 @@ func _ranks() -> void:
 	_works = _wheels + _smoke + _noises + _fires + [_spring, _hoist, _dyers]
 	for l in 3:
 		var here := _works.filter(func(q): return clampi(q.lvl, 0, 2) == l)
-		var key := Hush.sq(HushData.KEYS[l].at)
+		var key := Hush.key_at(HushData.KEYS[l].id)
 		here.sort_custom(func(a, b): return key.distance_squared_to(a.p) > key.distance_squared_to(b.p))
 		for i in here.size(): here[i].rank = (i + .5) / here.size()
 	for q in _works:
@@ -184,11 +196,11 @@ func stopped(wheel: Dictionary) -> bool: return (wheel.still and not Hush.millin
 func _at(i: int, d: float) -> Vector2: return _runs[i].c.sample_baked(d)
 
 
-func _on_bridge(p: Vector2) -> bool:
+func _on_bridge(p: Vector2, less := 0.0) -> bool:
 	for b in _bridges:
 		var u: Vector2 = b[1] - b[0]
 		var k: float = (p - b[0]).dot(u) / u.length_squared()
-		if k > -.05 and k < 1.05 and absf((p - b[0]).cross(u.normalized())) < b[2]: return true
+		if k > -.05 and k < 1.05 and absf((p - b[0]).cross(u.normalized())) < b[2] - less: return true
 	return false
 
 
@@ -287,53 +299,63 @@ func _draw() -> void:
 ## Light on the current: short strokes that go down with it.
 func _streaks(i: int) -> void:
 	var r: Dictionary = _runs[i]
+	var pts: PackedVector2Array = r.p
+	var ways: PackedVector2Array = r.u
+	var dry: PackedByteArray = r.dry
+	var me: Vector2 = Run.P.position if Run.P != null else Vector2.ZERO
 	for k in r.n:
 		var h := fmod(k * .61803, 1.0)
 		var d := fmod(h * r.len + _t * (46.0 + 22.0 * fmod(k * .37, 1.0)), r.len)
-		var p: Vector2 = r.c.sample_baked(d)
-		if not _near(p): continue
-		var q: Vector2 = r.c.sample_baked(minf(d + 12, r.len))
-		if p == q: continue
-		var u := (q - p).normalized()
-		p += u.orthogonal() * (fmod(k * .7548, 1.0) - .5) * (r.w - 34)
+		var j := int(d / STEP)
+		var p: Vector2 = pts[j]
+		if absf(p.x - me.x) > SEEN or absf(p.y - me.y) > SEEN or dry[j] or dry[mini(j + 3, dry.size() - 1)]: continue
+		var u: Vector2 = ways[j]
+		p += u * (d - j * STEP) + u.orthogonal() * (fmod(k * .7548, 1.0) - .5) * (r.w - 34)
 		var ln := 12.0 + 16.0 * fmod(k * .27, 1.0)
-		if _on_bridge(p) or _on_bridge(p + u * ln): continue
 		var a := .3 * sin(PI * fmod(d / 210.0 + h, 1.0)) * minf(1, minf(d, r.len - d) / 60.0)
 		if a > .02: draw_line(p, p + u * ln, Color(.86, .95, 1, a), 2.0, true)
 
 
-## The dyers' colours, side by side at first and mixing as they go.
+## The dyers' colours, side by side at first and mixing as they go. Each stretch between two bridges is a ribbon for each
+## colour, up to the bridges' parapets; only what is near you is worked out.
 func _dyes() -> void:
 	if _dyers.run <= 0: return
 	var r: Dictionary = _runs[1]
-	var from := 0.0
-	while from < r.len and _at(1, from).x < WorkData.DYE_FROM * T: from += 24
-	for dye in WorkData.DYES:
-		var col := Color(dye[0])
-		var pts := PackedVector2Array()
-		var cols := PackedColorArray()
-		var d := from
-		while d <= r.len:
-			var p := _at(1, d)
-			var u := (_at(1, minf(d + 8, r.len)) - _at(1, maxf(d - 8, 0))).normalized()
-			p += u.orthogonal() * (float(dye[1]) * (r.w / 2 - 26) + sin(d / 46.0 - _t * 1.6 + float(dye[1]) * 5) * 7)
-			if _on_bridge(p):
-				_ribbon(pts, cols)
-				pts = PackedVector2Array()
-				cols = PackedColorArray()
-			elif _near(p, 60):
-				pts.append(p)
-				cols.append(Color(col, .5 * _dyers.run * smoothstep(0, 120, d - from)))
-			d += 16
-		_ribbon(pts, cols)
-
-
-func _ribbon(pts: PackedVector2Array, cols: PackedColorArray) -> void:
-	if pts.size() < 2: return
-	for k in 3:
-		var c := cols.duplicate()
-		for i in c.size(): c[i].a *= [.35, .5, .6][k]
-		draw_polyline_colors(pts, c, [46.0, 30.0, 14.0][k], true)
+	var pts: PackedVector2Array = r.p
+	var ways: PackedVector2Array = r.u
+	if not r.has("dyed"):
+		r.dyed = []
+		var from := 0
+		while from < pts.size() and pts[from].x < WorkData.DYE_FROM * T: from += 1
+		var a := -1
+		for j in range(from, pts.size() + 1):
+			var open: bool = j < pts.size() and not _on_bridge(pts[j], 6)
+			if open and a < 0: a = j
+			elif not open and a >= 0:
+				if j - 1 > a: r.dyed.append([a, j - 1, from])
+				a = -1
+	for q in r.dyed:
+		var lo: int = q[0]
+		var hi: int = q[1]
+		while lo < hi and not _near(pts[lo], 60): lo += 6
+		while hi > lo and not _near(pts[hi], 60): hi -= 6
+		if lo >= hi: continue
+		for dye in WorkData.DYES:
+			var hue := Color(dye[0])
+			var line := PackedVector2Array()
+			var fades := PackedFloat32Array()
+			var side: float = float(dye[1]) * (r.w / 2 - 26)
+			var late: float = float(dye[1]) * 5 - _t * 1.6
+			var j := lo
+			while true:
+				line.append(pts[j] + ways[j].orthogonal() * (side + sin(j * STEP / 46.0 + late) * 7))
+				fades.append(.5 * _dyers.run * smoothstep(0, 120, (j - q[2]) * STEP))
+				if j == hi: break
+				j = mini(j + 3, hi)
+			for k in 3:
+				var cols := PackedColorArray()
+				for f in fades: cols.append(Color(hue, f * [.35, .5, .6][k]))
+				draw_polyline_colors(line, cols, [46.0, 30.0, 14.0][k], true)
 
 
 ## A fall: the water breaks white over the terrace's edge and foams below.
@@ -343,7 +365,7 @@ func _fall(f: Array) -> void:
 	var n := int(w / 9)
 	for i in n:
 		var x := (i + .5) / n - .5
-		var a := _from_wall(f[0] + Vector2(x * w, 0), u)
+		var a := _from_wall(f[0] + u.orthogonal() * x * w, u)
 		var long := 50.0 + 12.0 * sin(i * 2.3)
 		draw_line(a - u * 7, a + u * long, Color(.8, .92, 1, .30), 9.0)
 		for k in 2:
@@ -351,11 +373,11 @@ func _fall(f: Array) -> void:
 			var b := a + u * (h * long)
 			draw_line(b, b + u * 15, Color(1, 1, 1, .62 * sin(PI * h)), 3.0, true)
 	var crest := PackedVector2Array()
-	for i in 13: crest.append(_from_wall(f[0] + Vector2((i / 12.0 - .5) * w, 0), u) - u * 7)
+	for i in 13: crest.append(_from_wall(f[0] + u.orthogonal() * (i / 12.0 - .5) * w, u) - u * 7)
 	draw_polyline(crest, Color(1, 1, 1, .5), 2.5, true)
 	for i in n * 2:
 		var h := fmod(_t * .55 + i * .618, 1.0)
-		var a := _from_wall(f[0] + Vector2((fmod(i * .7548, 1.0) - .5) * w, 0), u) + u * (50 + h * 62)
+		var a := _from_wall(f[0] + u.orthogonal() * (fmod(i * .7548, 1.0) - .5) * w, u) + u * (50 + h * 62)
 		draw_circle(a, 4.0 + 7.0 * h, Color(1, 1, 1, .42 * (1 - h)))
 
 

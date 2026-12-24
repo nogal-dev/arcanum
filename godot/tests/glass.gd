@@ -85,10 +85,10 @@ func _walk(pts: Array) -> bool:
 
 
 func _gate() -> void:
-	await t.from_save("rocks", "workshops", Vector2(69, 40) * T, {"lamps": {"state": "done", "out": true, "nit": "free", "told": true, "trails": {}, "drunk": []}})
+	await t.from_save("rocks", "workshops", Vector2(49.4, 47.1) * T, {"lamps": {"state": "done", "out": true, "nit": "free", "told": true, "trails": {}, "drunk": []}})
 	await t.step(20)
 	t.check(Portals._asked.size() > 0, "near the yard its map begins to load")
-	t.check(await _walk([[66.9, 40]]), "you walk up to the gate from the street")
+	t.check(await _walk([[52.0, 44.9]]), "you walk up to the gate from the street")
 	await t.step(5)
 	t.check(Run.talk_to.begins_with("enter:"), "and the button takes you in (%s)" % Run.talk_to)
 	Run.banner.t = 0.0
@@ -271,7 +271,7 @@ func _carry() -> void:
 	# it doesn't leave the house in your hands
 	await _in({"state": "carry", "round": 3, "el": "frost", "spoiled": 0, "broken": 0})
 	t.check(Grip.carrying(), "you load the game with it in your hands")
-	t.main.world.enter_zone("workshops", Vector2(66.9, 40) * T)
+	t.main.world.enter_zone("workshops", Vector2(51.78, 45.12) * T)
 	await t.step(3)
 	t.check(not Grip.busy() and Save.d.glass.state == "lift", "out in the street, you left it on the tray")
 

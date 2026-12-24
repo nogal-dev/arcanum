@@ -6,26 +6,25 @@ class_name KilnData
 const T := 48.0
 const QUEST := "kilns"
 
-const YARD := [43.8, 65.0, 15.0, 17.2]          # where a nova sends its gust, and where the camera takes in the three
-const MIDDLE := [50.9, 73.7]
+const YARD := [41.8, 61.2, 16.0, 18.4]          # where a nova sends its gust, and where the camera takes in the three
+const MIDDLE := [49.8, 70.6]
 const RADIUS := 1.65                             # a dome's
 ## The three: the dome, its mouth, and how far the gust still has to go from the mouth to the fire (the old one's long
 ## throat). go: where Madda stands to light it again. The three mouths look at the same place, and it is the one to find:
 ## as far from one dome as from the others.
 const KILNS := [
-	{"at": [46.4, 68.2], "mouth": [47.497, 69.69], "in": .2, "go": [48.71, 69.6]},
-	{"at": [55.7, 70.8], "mouth": [53.989, 71.505], "in": .2, "go": [54.3, 72.95]},
-	{"at": [50.9, 79.2], "mouth": [50.328, 75.191], "in": 2.4, "go": [51.75, 74.95]},
+	{"at": [49.268, 63.514], "mouth": [49.312, 65.363], "in": .2, "go": [50.358, 65.985]},
+	{"at": [55.395, 70.978], "mouth": [53.589, 70.574], "in": .2, "go": [53.015, 71.936]},
+	{"at": [46.645, 75.105], "mouth": [48.476, 71.493], "in": 2.4, "go": [49.779, 72.111]},
 ]
 const HOLE := 15.0                               # of the crown, in units; and half a mouth, and how deep it is seen
 const HALF := 15.5
 const DEEP := 17.0
 const GRATES := [32.0, 54.0, 80.0, 102.0]        # the old one's throat has grates: how far they are from its mouth
-const MADDA := [54.8, 76.2]
-const RACKS := [["rack0", 57.4, 74.55], ["rack1", 45.1, 75.98]]
-const PALLET := [53.7, 77.5]
-## The closed houses round the yard (they are part of the map's picture): the gust doesn't go through them.
-const WALLS := [[36.0, 60.0, 8.1, 10.9], [36.0, 70.85, 12.1, 4.3], [48.85, 60.0, 7.3, 9.15], [58.85, 69.8, 11.2, 4.35]]
+const MADDA := [51.561, 74.885]
+const RACKS := [["rack0", 54.637, 75.025], ["rack1", 43.741, 69.141]]
+const PALLET := [49.914, 75.319]
+const LEAN := -43.0                              # how the yard lies, and with it the racks and the pallet, in degrees
 
 ## The gust: how fast it goes along the ground (units a second), how far, and how much later than the first the last kiln may
 ## get it and still breathe with the others (seconds).

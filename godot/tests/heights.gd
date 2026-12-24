@@ -4,7 +4,7 @@ extends RefCounted
 ## creatures find the ramp, and a push throws them off; higher ground hits harder and reaches farther.
 ## Run one part alone: node tools/godot/test.mjs heights <part>
 
-const PARTS := ["cliff", "edge", "dash", "ramp", "push", "chase", "high", "diag", "shore", "maps"]
+const PARTS := ["cliff", "edge", "dash", "ramp", "push", "chase", "high", "diag", "shore", "round", "maps"]
 const W := 30
 const H := 21
 ## the plateau: squares x 8..17, y 4..12 at level 2; the ramp at (12, 14) and (12, 13), going up north
@@ -175,3 +175,25 @@ func _shore() -> void:
 	var s := P.position.x + P.position.y
 	t.check(s > 1300 and s < 1345, "a diagonal shore stops you on its line (x + y = %d)" % s)
 	t.check(P.position.x < 690, "well inside the square it cuts")
+
+
+## A round hill, as the capital's: its middle at square (18, 9), a level inside 7 squares and another inside 3; stairs come up at an angle.
+func _round() -> void:
+	var z: Zone = main.world.zone
+	var c := _at(18, 9)
+	var way := Vector2.from_angle(deg_to_rad(150))
+	z.map.heights = {"w": W, "h": H, "c": [c.x, c.y], "rings": [7 * 48.0, 3 * 48.0], "ways": [[c.x + way.x * 10 * 48, c.y + way.y * 10 * 48, c.x + way.x * 7 * 48, c.y + way.y * 7 * 48, 110.0]]}
+	P.position = c + Vector2(-9.0 * 48, 0)
+	await _walk(Vector2.RIGHT, 60)
+	t.check(Heights.level(z, P.position) == 0.0 and absf(P.position.distance_to(c) - 7 * 48 - P.r) < 6, "a round wall stops you from below, right at its foot")
+	var was := P.position
+	await _walk(Vector2(.6, .8), 40)
+	t.check(Heights.level(z, P.position) == 0.0 and P.position.distance_to(was) > 60 and absf(P.position.distance_to(c) - 7 * 48 - P.r) < 8, "and you slide along it (%d units)" % P.position.distance_to(was))
+	P.position = c + way * 11 * 48
+	await _walk(-way, 100)
+	t.check(Heights.level(z, P.position) == 1.0, "its stairs take you up at any angle")
+	P.position = c + Vector2(-5 * 48, 0)
+	await _walk(Vector2.LEFT, 20)
+	t.check(Heights.level(z, P.position) == 1.0, "at the edge above, you stop")
+	await _walk(Vector2.LEFT, 60)
+	t.check(Heights.level(z, P.position) == 0.0, "and pushing on, you jump down")

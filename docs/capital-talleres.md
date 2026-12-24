@@ -1,6 +1,6 @@
 # Los talleres (segundo barrio de la capital) y la primera cloaca
 
-**El barrio está construido (v0.99) y se puede recorrer.** Los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`) también. La cloaca sigue siendo la propuesta del 23 de diciembre. Sigue donde acaba `capital-farolas.md`: una tubería del manantial cortada con herramienta y un sello, un martillo dentro de una rueda.
+**El barrio está construido (v0.99) y se puede recorrer.** Los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`) también. La cloaca y el primer farol tienen su plan en `capital-cloaca.md` (propuesta, 24 de diciembre), y van después de dejar bien la ciudad (`capital-acabado.md`). Sigue donde acaba `capital-farolas.md`: una tubería del manantial cortada con herramienta y un sello, un martillo dentro de una rueda.
 
 ![El barrio, como está en el juego (con los tejados que se quitan al entrar)](capital/workshops.jpg)
 
@@ -76,7 +76,7 @@ Al cerrar, las tuberías siguen temblando, hacia la Corona. Esto solo era una fu
 1. **Hecho (v0.99).** El barrio, para recorrerlo, con sus ruidos, sus norias y su gente. La avenida se abre al acabar la misión de las farolas. La noria del molino cerrado está parada: la misión puede hacerla girar.
 2. Los cinco encargos. **Hecho (v0.100): la fundición**, en su propio mapa (`capital-edificios.md`). La campana suena en el campanario del mercado. **Hecho (v0.102): el soplador**, con dos plantas (`capital-soplador.md`). **Hecho (v0.103): la casa de pruebas** (`capital-pruebas.md`). **Hecho (v0.106): la casa del alambre** (`capital-trefileria.md`). **Hecho (v0.108): los hornos de Madda** (`capital-hornos.md`). Los cinco están.
 3. **Hecho (v0.111).** La misión hasta el molino, su sótano y lo que cuentas en la plaza.
-4. La cloaca y la decisión.
+4. La cloaca, con el primer farol (`capital-cloaca.md`).
 
 ## Piezas del Cartógrafo
 

@@ -86,6 +86,10 @@ func _add_solids() -> void:
 		s.size = Vector2(r[2], r[3]) + Vector2.ONE * pad * 2
 		_add(by_kind[k], s, Vector2(r[0] + r[2] / 2.0, r[1] + r[3] / 2.0))
 	_kinds = by_kind
+	for q in map.get("turned", []):  # what stands at an angle (the houses of a curved street): [middle x, y, w, h, degrees, kind]
+		var s := RectangleShape2D.new()
+		s.size = Vector2(q[2], q[3])
+		_add(by_kind[int(q[5])], s, Vector2(q[0], q[1]), deg_to_rad(q[4]))
 	for t in map.get("tris", []): add_tri(t)
 	for c in map.circles:
 		var k := int(c[3]) if c.size() > 3 else TALL
@@ -127,10 +131,11 @@ func _area(n: String, layer: int) -> Area2D:
 	return a
 
 
-func _add(owner_node: CollisionObject2D, shape: Shape2D, at: Vector2) -> void:
+func _add(owner_node: CollisionObject2D, shape: Shape2D, at: Vector2, turn := 0.0) -> void:
 	var cs := CollisionShape2D.new()
 	cs.shape = shape
 	cs.position = at
+	cs.rotation = turn
 	owner_node.add_child(cs)
 
 

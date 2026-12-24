@@ -8,6 +8,8 @@ extends Node2D
 ## there are no guards, they flee and leave a bundle behind; with a house of their own there (v0.76.1), they run home, lock
 ## the door and leave the bundle on the step. Where each one is lives in Run.people.
 
+const FAR := 1700.0          # nobody's name is written farther than this from you
+
 var zone: Zone
 var _people := {}
 var _roofs: Settle.Roofs = null  # (found once: names under a closed roof aren't drawn)
@@ -119,14 +121,14 @@ func _process(dt: float) -> void:
 				me.fled = true
 				# to their own house if they have one here (and you are not in it), or off across the fields
 				var door := Settle.home_of(n.id)
-				if door != null and not door.house.has_point(P.position):
+				if door != null and not door.indoors(P.position):
 					var way := _way(me.at, door.step())
 					if not way.is_empty():
 						me.door = door
 						me.way = way + door.hide_at
 				if me.has("door"): _bark(n, me, KarmaData.ALARM_RUN, true)
 				else: _leave(n, me, home)
-			if me.has("door") and me.door.house.has_point(P.position):
+			if me.has("door") and me.door.indoors(P.position):
 				me.erase("door")  # you got in first: anywhere but there
 				_leave(n, me, me.at)
 			if me.has("door"):
@@ -300,8 +302,12 @@ func _draw_labels() -> void:
 		var closed := Workshops.shut(ex)
 		var shut: bool = closed or (ex.get("sealed", false) and not Run.E.is_empty())
 		var r := Rect2(ex.x, ex.y, ex.w, ex.h)
-		if not (ex.get("ask", false) or ex.get("gate", false)): L.draw_rect(r, Color("#55505033") if shut else Color("#b9a8ff22"))
-		if not (ex.get("ask", false) or ex.get("gate", false)): L.draw_rect(r, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
+		if not (ex.get("ask", false) or ex.get("gate", false)):
+			var lies := Rect2(-r.size / 2, r.size)
+			L.draw_set_transform_matrix(Portals.frame(ex))
+			L.draw_rect(lies, Color("#55505033") if shut else Color("#b9a8ff22"))
+			L.draw_rect(lies, Color("#6a6460") if shut else Color("#b9a8ff"), false, 2)
+			L.draw_set_transform(Vector2.ZERO)
 		var label := tr(ex.label)
 		# the gate of a big building: its name on a plaque over it, and the button that takes you in
 		if ex.get("ask", false):
@@ -326,6 +332,9 @@ func _draw_labels() -> void:
 			var top: bool = ex.y < zone.size.y / 2
 			var t := tr("{label} · closed" if closed else "{label} · sealed").format({"label": label}) if shut else label
 			t = ("↑ " if top else "↓ ") + t
+			if ex.has("turn"):                                    # (across a street at an angle: its name on your side of it)
+				Look.wtext(L, f, 14, t, Portals.middle(ex) - Portals.outward(ex, zone.size) * 62, Color("#9a948c") if shut else Color("#e8e2ff"))
+				continue
 			Look.wtext(L, f, 14, t, Vector2(ex.x + ex.w / 2, ex.y + ex.h + 78 if ex.y < 50 else ex.y - 8), Color("#9a948c") if shut else Color("#e8e2ff"))
 			continue
 		var w := f.get_string_size(label + " →", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
@@ -348,6 +357,7 @@ func _draw_labels() -> void:
 		if _roofs == null: _roofs = zone.find_child("Roofs", true, false)
 		if (me.gone and not me.has("inside")) or away(n.id): continue
 		var at: Vector2 = me.at
+		if Run.P != null and at.distance_squared_to(Run.P.position) > FAR * FAR: continue      # (well off the screen)
 		if Storeys.on() and not Storeys.seen(int(n.get("storey", 0)), at): continue
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()

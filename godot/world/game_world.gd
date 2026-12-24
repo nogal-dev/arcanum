@@ -370,7 +370,8 @@ func _exits() -> void:
 	var mv: Vector2 = player.move
 	for ex in zone.def.exits:
 		if not Guild.exit_open(ex) or ex.get("ask", false): continue      # (a gate that asks is world/portals.gd's)
-		var inside: bool = p.x > ex.x - 10 and p.x < ex.x + ex.w + 10 and p.y > ex.y - 10 and p.y < ex.y + ex.h + 10
+		var q := (Portals.frame(ex).affine_inverse() * p).abs()
+		var inside: bool = q.x < ex.w / 2.0 + 10 and q.y < ex.h / 2.0 + 10
 		if not inside: continue
 		# a door or a stair inside the zone: you go through by walking into it the way it faces (dir)
 		if ex.get("inner", false):
@@ -387,28 +388,23 @@ func _exits() -> void:
 				break
 			enter_zone(ex.to, Vector2(ex.tx, ex.ty))
 			break
-		var across: bool = ex.w > ex.h
-		var toward: bool
-		if across: toward = mv.y < 0 if ex.y < zone.size.y / 2 else mv.y > 0
-		else: toward = mv.x < 0 if ex.x < zone.size.x / 2 else mv.x > 0
-		if not toward:
-			if across: player.position.y += 12 if ex.y < zone.size.y / 2 else -12
-			else: player.position.x += 12 if ex.x < zone.size.x / 2 else -12
+		var out := Portals.outward(ex, zone.size)
+		if mv.dot(out) <= 0:
+			player.position -= out * 12
 			continue
 		# a way still closed (the capital's avenue, until the lamps burn again)
 		if Workshops.shut(ex):
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time
 				Run.toast(tr(WorkData.SHUT), Color("#c99a66"))
-			player.position.y += 20 if ex.y < zone.size.y / 2 else -20
+			player.position -= out * 20
 			break
 		# a village that has thrown you out won't let you back in until the next day
 		if Karma.barred(ex.to):
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time
 				Run.toast(tr(KarmaData.BARRED).format({"place": tr(WorldData.ZONES[ex.to].name)}), Color("#c97060"))
-			if across: player.position.y += 20 if ex.y < zone.size.y / 2 else -20
-			else: player.position.x += 20 if ex.x < zone.size.x / 2 else -20
+			player.position -= out * 20
 			break
 		if ex.get("sealed", false) and not Run.E.is_empty():
 			if Run.time - _last_seal_msg > 3:

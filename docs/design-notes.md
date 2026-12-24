@@ -461,3 +461,11 @@ Choices made while building, open to change once played: climbing in is the inte
 - **All of them lead to something real.** They may exaggerate, never lie: one false rumour and you stop trusting the rest. No counter either; it would become a collection.
 - **Heard walking by.** Nobody should have to stand still to be told things, so they start from afar and the line that matters comes soon.
 - **Waiting:** the savings hidden up the river (the owner's own example) until there is money, and the still mill's, which belongs to the mission of the workshops.
+
+## The capital, looking right first (owner, 24 December)
+
+- The owner has not played the capital's missions calmly and doesn't want to yet: with stand-ins and unfinished houses it would have to be played twice, and what looks wrong gets in the way of judging the rest.
+- **Roofs tell things** (owner): a colour rules each quarter, some roofs are poorer or richer versions of it, and one of another colour altogether means there is something there, and there always is.
+- **Houses face their street** (the owner saw doors set across the curved streets). Tried first in a trial street; approved for the first two quarters. The fronts keep the circle, no house stands over another, and the houses of a row are about as deep as each other.
+- Wanted before that: the houses done well and what is missing from the Cartographer. Not every quarter.
+- Proposed order in `docs/capital-acabado.md`: the ground (walls, stairs, floors), the houses, their upper floors, the missions' pieces, and then one version to play with one list of what to look at.

@@ -132,17 +132,17 @@ const PAPERS := [
 		"text": "Fortieth storm.\n\nForty times the lightning has struck the same rod, up by the bridge. Never the tower. Never the bell.\n\nA rod takes the lightning somewhere. I followed it as far as the parapet, and there it goes into the wall.\n\nThere is nothing behind that wall. Three different people have told me so, without my asking."},
 	{"id": "shift", "rumour": "tank", "zone": "deep1", "at": [56.4, 78.6], "kind": "note", "turn": -.3, "from": "A page from the shift book, in Stoneheart Deep",
 		"text": "Night shift.\n\nThe foreman had us hang the tank again, over the small door. Empty. He says the door opens for anyone who can fill it, and he says it laughing: water runs out through the seams, and stones don't fit through the mouth.\n\nI don't like that man's jokes."},
-	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [115.35, 84.0], "kind": "notice", "from": "A notice, by the gate of the proving house",
+	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [111.66, 79.29], "kind": "notice", "turn": 0.09, "from": "A notice, by the gate of the proving house",
 		"text": "WANTED\n\nShields that nobody has broken yet.\nAny make, any size.\nBring your own arm.\n\nStane, the proving house"},
-	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [90.4, 77.2], "kind": "notice", "from": "A notice, on the wall of the canteen",
+	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [98.96, 77.44], "kind": "notice", "turn": 0.2, "from": "A notice, on the wall of the canteen",
 		"text": "TODAY: soup.\nTOMORROW: soup.\n\nIf it rains, more soup.\n\nComplaints about the roof: to Madda, at the kilns. Tell her I'm still waiting.\n\nHollis"},
 ]
 
 ## Where two people stand talking in each zone, in squares, and which way they face each other; off the walkers' routes.
 const SPOTS := {
 	"hub": [[28.2, 26.9, .15], [47.4, 24.2, 2.6]],
-	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [72.2, 88.9, -.5], [64.6, 48.0, 1.78]],
-	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [91.8, 75.0, 1.57]],
+	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78]],
+	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [89.0, 71.9, .4]],
 }
 const LOOKS := {
 	"hub": ["villager", "elder", "villager_f", "carpenter"],
@@ -176,8 +176,8 @@ const HUSH := ["Shh. Look who's coming.", "Later. Not in front of the mage."]
 const TELL := "Look who it is. Go on, tell them."
 
 ## The Lit Lamp: the fire you sit by, and who is at the tables ([look, square, the way they look]); they talk in pairs.
-const FIRE := {"zone": "capgate", "at": [43.75, 56.1], "see": [43.4, 53.0]}
-const TABLES := [["courier", [41.35, 50.65], .9], ["elder", [42.65, 49.35], -2.3], ["noble", [44.35, 51.65], .8], ["sailor", [45.65, 50.35], -2.4], ["monk", [39.0, 52.75], -1.57]]
+const FIRE := {"zone": "capgate", "at": [42.89, 55.97], "see": [42.95, 52.85]}
+const TABLES := [["courier", [41.22, 50.26], 1.03], ["elder", [42.67, 49.13], -2.17], ["noble", [44.06, 51.63], 0.93], ["sailor", [45.52, 50.51], -2.27], ["monk", [38.62, 52.04], -1.44]]
 const PAIRS := [[0, 1], [2, 3]]
 const SIT := "Press {key} to sit by the fire and listen"
 const UP := "Move to get up"

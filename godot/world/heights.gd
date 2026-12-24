@@ -9,6 +9,9 @@ class_name Heights
 ##  - walking: up a cliff never; down one, only by pushing on at the edge for a moment, or by dashing over it;
 ##  - creatures never walk off an edge, but a push can throw them over (and they find their way round by the ramps);
 ##  - a fall hurts by the levels fallen; magic flies over every cliff; higher ground hits harder and reaches farther.
+## The capital's hill is round (v0.112), so its zones give no squares but circles: {"w", "h", "c": [x, y], "rings": [r, ...],
+## "ways": [[x, y, x, y, wide], ...]}, in game units: a level more inside each ring, and stairs at any angle, from foot to top.
+## You slide along a round wall; where it has a parapet, the parapet itself (a low solid) keeps you from jumping.
 
 const TILE := 48.0
 
@@ -36,6 +39,21 @@ static func _ramps(zone: Zone) -> Dictionary:
 	return h._by
 
 
+static func round_(zone: Zone) -> bool: return zone.map.heights.has("rings")
+
+
+## Which stairs of a round hill this point is on, their foot and head included; -1 if none.
+static func way_at(zone: Zone, p: Vector2) -> int:
+	var ways: Array = zone.map.heights.get("ways", [])
+	for i in ways.size():
+		var q: Array = ways[i]
+		var foot := Vector2(q[0], q[1])
+		var up := (Vector2(q[2], q[3]) - foot)
+		var u := (p - foot).dot(up.normalized())
+		if u > -TILE and u < up.length() + TILE * 1.5 and absf((p - foot).cross(up.normalized())) < float(q[4]) / 2: return i
+	return -1
+
+
 ## The level under a point; 0 in a zone without heights. In a half square, the corner triangle is the lower level.
 static func level(zone: Zone, p: Vector2) -> float:
 	if not has(zone): return 0.0
@@ -45,6 +63,12 @@ static func level(zone: Zone, p: Vector2) -> float:
 static func _lv_at(zone: Zone, p: Vector2) -> int:
 	# (the Drowned Archive's water, rafts and ice have levels of their own, v0.91)
 	if Archive.on(zone): return Archive.lv(zone, p)
+	if round_(zone):
+		var h: Dictionary = zone.map.heights
+		var d := p.distance_to(Vector2(h.c[0], h.c[1]))
+		var n := 0
+		for R in h.rings: if d < float(R): n += 1
+		return n
 	var c := _cell(zone, p)
 	var dg = _diag(zone).get(c)
 	if dg != null and in_corner(p / TILE - Vector2(c), int(dg[0])): return int(dg[1])
@@ -86,6 +110,9 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 	var la := _lv_at(zone, a)
 	var lb := _lv_at(zone, b)
 	if lb == la: return 0
+	if round_(zone):
+		var way := way_at(zone, a)
+		return 0 if way >= 0 and way == way_at(zone, b) else -1 if lb > la else la - lb
 	# a step or a slope is walked, up or down (the high side's square says which)
 	if _open(zone, ca if la > lb else cb): return 0
 	if ca == cb: return -1 if lb > la else la - lb
@@ -101,6 +128,7 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 ## whether this body may go over an edge now (pushing long enough, dashing, or thrown). Returns [velocity, levels fallen].
 static func gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: bool) -> Array:
 	if not has(zone) or v == Vector2.ZERO: return [v, 0]
+	if round_(zone): return _round_gate(zone, p, v, dt, r, drop)
 	var out := v
 	var fall := 0
 	for axis in [0, 1]:
@@ -116,6 +144,28 @@ static func gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: 
 		if axis == 0: out.x = 0
 		else: out.y = 0
 	return [out, fall]
+
+
+## The same on a round hill: only what goes in or out through a ring is stopped, so you slide along its wall.
+static func _round_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: bool) -> Array:
+	var h: Dictionary = zone.map.heights
+	var c := Vector2(h.c[0], h.c[1])
+	var out := p.direction_to(c) * -1
+	var d := p.distance_to(c)
+	var fall := 0
+	for ring in h.rings:
+		var R := float(ring)
+		var vn := v.dot(out)
+		if absf(d - R) > r + absf(vn) * dt + 1 or (d < R) != (vn > 0) or vn == 0: continue
+		if way_at(zone, c + out * R) >= 0: continue
+		if d < R:
+			if d + vn * dt + r <= R: continue
+			if drop:
+				fall = 1
+				continue
+			v -= out * (vn - maxf(0, (R - r - d) / dt))
+		elif d + vn * dt - r < R: v -= out * (vn + maxf(0, (d - r - R) / dt))
+	return [v, fall]
 
 
 ## Is there an edge you could jump from just ahead of p, the way you are going? (For the push-and-hold.)

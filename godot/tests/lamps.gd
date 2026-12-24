@@ -4,8 +4,10 @@ extends RefCounted
 
 const T := 48.0
 const PARTS := ["night", "elements", "boy", "court", "gulp", "after", "speed"]
-const WALL := Vector2(41.5, 26.5)
-const HIGH := Vector2(101.5, 45.5)
+const WALL := Vector2(39.56, 30.72)
+const HIGH := Vector2(100.61, 48.43)
+const WICKS := Vector2(60.12, 45.58)
+const IN_COURT := Vector2(74.6, 38.4)                  # near enough to the grate to call them up
 var t
 
 
@@ -47,10 +49,10 @@ func _light(at: Vector2, el: String) -> void:
 func _night() -> void:
 	await _go(Vector2(61, 47.5))
 	t.check(not Lamps.night(), "by day there is light")
-	await _light(Vector2(59.5, 46.5), "fire")
-	t.check(Lamps.burns(_i(Vector2(59.5, 46.5))) == "fire", "a dead lamp takes light by day, too")
+	await _light(WICKS, "fire")
+	t.check(Lamps.burns(_i(WICKS)) == "fire", "a dead lamp takes light by day, too")
 	await t.step(220)
-	t.check(Lamps.burns(_i(Vector2(59.5, 46.5))) == "" and Save.d.lamps.trails.is_empty(), "and loses it, with no trail to see")
+	t.check(Lamps.burns(_i(WICKS)) == "" and Save.d.lamps.trails.is_empty(), "and loses it, with no trail to see")
 	t.main.dialog.open("lamplighter")
 	await _choose(0)
 	await t.step(30)
@@ -61,13 +63,13 @@ func _night() -> void:
 	t.teleport(Vector2(61.5, 48) * T)
 	await t.step(300)
 	await t.shot("lamps-night.png")
-	await _light(Vector2(59.5, 46.5), "fire")
+	await _light(WICKS, "fire")
 	await t.shot("lamps-lit.png")
 	await t.step(150)
 	await t.shot("lamps-run.png")
 	await t.step(200)
 	t.check(Lamps.trails().size() == 1 and Lamps.step() == "more" and Save.d.quests.lamps.n == 1, "its light runs off, and the trail counts")
-	t.check(not Lamps.path(_i(Vector2(59.5, 46.5))).is_empty(), "it is seen between the houses (%d points)" % Lamps.path(_i(Vector2(59.5, 46.5))).size())
+	t.check(not Lamps.path(_i(WICKS)).is_empty(), "it is seen between the houses (%d points)" % Lamps.path(_i(WICKS)).size())
 	t.main.dialog.open("lamplighter")
 	await _choose(1)
 	await t.step(5)
@@ -80,9 +82,9 @@ func _night() -> void:
 
 func _elements() -> void:
 	# the ten of them, each with its own way of running
-	var P := Vector2(41.5, 26.5)
+	var P := WALL
 	for el in TroubleData.WHEEL:
-		await _go(P + Vector2(2.5, 1.5), {"state": "night", "nit": "free"})
+		await _go(P + Vector2(-2.5, 1.5), {"state": "night", "nit": "free"})
 		await _light(P, el)
 		var i := _i(P)
 		t.check(Lamps.burns(i) == el, "%s lights it" % el)
@@ -92,7 +94,7 @@ func _elements() -> void:
 			await t.step(1)
 			if Lamps.w.runs.size() and Lamps.w.runs[0].d > 330 and not Lamps.w.said.has("shot"):
 				Lamps.w.said.shot = true
-				t.teleport(P * T + Vector2(430, 0))
+				t.teleport(P * T + Vector2(-150, 120))
 				await t.step(1)
 				await t.shot("lamps-el-%s.png" % el)
 		t.check(left > 0, "%s: its light has run (%d frames)" % [el, 700 - left])
@@ -131,7 +133,7 @@ func _boy() -> void:
 		t.main.dialog.close()
 		await t.step(640)
 		var where := ZoneMarks.where(Quests._npc("urchin")) / T
-		t.check((where.distance_to(Vector2(25.5, 57.5)) < 3) == (what != "free"), "%s: he is at %s" % [what, where])
+		t.check((where.distance_to(Vector2(25.02, 58.16)) < 3) == (what != "free"), "%s: he is at %s" % [what, where])
 		t.check(not Run.zone.bad_step(where * T, 8), "with room to stand")
 	Save.d.guild = {"id": "sun", "rank": 0}
 	Save.d.lamps.nit = "held"
@@ -141,16 +143,16 @@ func _boy() -> void:
 const TRAILS := {"15": "fire", "10": "frost", "26": "plant"}
 
 func _court() -> void:
-	await _go(Vector2(74, 48.5), {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"})
+	await _go(Vector2(69.87, 48.57), {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"})
 	t.check(Lamps.step() == "door", "the boy has told you of the door")
 	# in through the house, out of the back door
 	for d in Settle.doors: if d.home == "pass" and not d.open: d.turn(true)
-	t.teleport(Vector2(72.5, 39) * T)
+	t.teleport(Settle.doors.filter(func(d): return d.home == "pass")[1].step())
 	await t.step(20)
 	t.check(Lamps.w.said.has("hum") and not Lamps.fighting(), "the grate hums as you come into the court")
 	await t.shot("lamps-court.png")
 	t.check(Run.safe(), "it is still safe")
-	t.teleport(Vector2(74.5, 38) * T)
+	t.teleport(IN_COURT * T)
 	await t.step(5)
 	t.check(Lamps.fighting() and not Run.safe(), "nearer, they come up")
 	await t.step(330)
@@ -158,7 +160,7 @@ func _court() -> void:
 	Run.P.hp = Run.P.max
 	Run.P.iframes = 60.0
 	await t.shot("lamps-sips.png")
-	var i := _i(Vector2(77.5, 37.5))
+	var i := _i(Vector2(79.48, 40.7))
 	Lamps.light(i, "frost")
 	await t.step(170)
 	var drink: Array = Lamps.w.fight.all.filter(func(e): return e.drinking == i)
@@ -174,11 +176,11 @@ func _court() -> void:
 	t.check(LampData.FOES.sip.attacks[0].el == "water", "(the table is untouched)")
 	t.check(not Lamps._takes(i), "it takes no light while it is cold")
 	# leaving sends them down
-	t.teleport(Vector2(74, 50) * T)
+	t.teleport(Vector2(69.61, 49.54) * T)
 	await t.step(400)
 	t.check(not Lamps.fighting() and Run.E.all(func(e): return e.trouble != ""), "leave the court, and they sink back")
 	# falling there
-	t.teleport(Vector2(74.5, 38) * T)
+	t.teleport(IN_COURT * T)
 	await t.step(20)
 	Run.P.iframes = 0.0
 	Run.P.hp = -50
@@ -186,12 +188,12 @@ func _court() -> void:
 	t.check(Run.mode == "dead", "you fall")
 	while Run.mode == "dead" and Run.dead_t > -5: await t.step(1)
 	await t.step(5)
-	t.check(Run.zone.id == "capgate" and Run.P.position.distance_to(Vector2(41.5, 55.6) * T) < 60 and Lamps.night(), "if you fall, you wake at the inn, the same night")
+	t.check(Run.zone.id == "capgate" and Run.P.position.distance_to(Settle.home_of("inn").step()) < 60 and Lamps.night(), "if you fall, you wake at the inn, the same night")
 	t.check(not Run.zone.bad_step(Run.P.position, 12), "on your feet")
 
 
 func _gulp() -> void:
-	await _go(Vector2(74.5, 38), {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"}, {"guild": {"id": "ash", "rank": 0}})
+	await _go(IN_COURT, {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"}, {"guild": {"id": "ash", "rank": 0}})
 	Run.P.iframes = 600.0
 	t.check(not ZoneMarks.gone("lamp_ash"), "one of the Circle waits there for its own")
 	var left := 4000
@@ -205,7 +207,7 @@ func _gulp() -> void:
 			elif big == null:
 				big = e
 				t.near(Combat.taken_mult(e, true), LampData.GULP_SHUT, .01, "the Great Gulp takes half")
-				Lamps.light(_i(Vector2(71.5, 34.5)), "lightning")
+				Lamps.light(_i(Vector2(71.84, 37.15)), "lightning")
 				await t.step(200)
 				await t.shot("lamps-gulp.png")
 				var rings := 0
@@ -217,7 +219,7 @@ func _gulp() -> void:
 				t.check(rings == 1 and big.drank == "lightning", "it drinks the lamp, and bursts with it")
 				big.hp = 0
 	t.check(Save.d.lamps.out and Lamps.step() == "look", "all down: look under the grate")
-	t.teleport(Vector2(74.5, 36.6) * T)
+	t.teleport(Lamps.grate() + Vector2(0, 50))
 	await t.step(5)
 	t.check(Run.talk_to == "lamps:grate", "the button is for the grate")
 	await t.tap("interact")
@@ -229,9 +231,9 @@ func _gulp() -> void:
 	await t.shot("lamps-wave.png")
 	await t.step(400)
 	t.check(Save.d.quests.lamps.state == "ready" and range(Lamps.w.at.size()).all(func(i): return Lamps.burns(i) != ""), "the pipe found, every lamp burns again")
-	t.check(Lamps.burns(_i(Vector2(59.5, 46.5))) != "", "Wick's too")
+	t.check(Lamps.burns(_i(WICKS)) != "", "Wick's too")
 	t.check(Save.d.beasts.has("gulp") and Save.d.beasts.gulp.facts.has("burst") and Bestiary.beaten("gulp") == 1 and Bestiary.stage("gulp") == Bestiary.FACED, "the Great Gulp has its page, half written (%s)" % [Save.d.beasts.get("gulp", {}).get("facts")])
-	t.teleport(Vector2(61.5, 47.5) * T)
+	t.teleport(Vector2(61.6, 46.9) * T)
 	await t.step(30)
 	t.main.dialog.open("lamplighter")
 	await _choose(0)
@@ -257,9 +259,9 @@ func _gulp() -> void:
 
 
 func _after() -> void:
-	var at := _i(Vector2(59.5, 46.5)) if not Lamps.w.is_empty() else 0
+	var at := _i(WICKS) if not Lamps.w.is_empty() else 0
 	await _go(Vector2(61.5, 48), {"state": "done", "nit": "accused", "out": true, "trails": {}})
-	at = _i(Vector2(59.5, 46.5))
+	at = _i(WICKS)
 	Save.d.lamps.trails[str(at)] = "plant"
 	await t.step(20)
 	await t.shot("lamps-after.png")
@@ -282,7 +284,7 @@ func _after() -> void:
 
 
 func _speed() -> void:
-	await _go(Vector2(74.5, 38), {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"})
+	await _go(IN_COURT, {"state": "night", "trails": TRAILS.duplicate(), "nit": "free"})
 	Run.P.iframes = 600.0
 	await t.step(300)
 	DisplayServer.window_set_vsync_mode(DisplayServer.VSYNC_DISABLED)

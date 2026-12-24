@@ -26,6 +26,8 @@ static func on() -> bool: return not w.is_empty() and Run.zone != null and Run.z
 static func working() -> bool: return not w.is_empty() and (state() == "on" or w.practice)
 static func round_n() -> int: return 2 if w.practice else mini(int(_d().round), 2)
 static func yard() -> Rect2: return Rect2(sq(KilnData.YARD), Vector2(KilnData.YARD[2], KilnData.YARD[3]) * KilnData.T)
+## In the yard, and not on the terrace over it.
+static func in_yard(p: Vector2) -> bool: return yard().has_point(p) and Heights.level(Run.zone, p) < .5
 ## The big fire: the last round, or practising it.
 static func big() -> bool: return working() and round_n() == 2
 ## The kilns that count now.
@@ -50,7 +52,10 @@ static func lay(_world: GameWorld, zone: Zone) -> void:
 		Deep._disc(zone, c, KilnData.RADIUS * KilnData.T, Zone.L_WALK | Zone.L_MAGIC)
 	# the old one's throat, and what stands about
 	_block(zone, (w.k[2].m + w.k[2].c) / 2, Vector2(w.k[2].m.distance_to(w.k[2].c), 50), w.k[2].u.angle())
-	for r in KilnData.RACKS: _block(zone, sq([r[1], r[2]]), Vector2(115 if r[0] == "rack0" else 91, 52 if r[0] == "rack0" else 45))
+	for r in KilnData.RACKS: _block(zone, sq([r[1], r[2]]), Vector2(115 if r[0] == "rack0" else 91, 52 if r[0] == "rack0" else 45), deg_to_rad(KilnData.LEAN))
+	w.walls = Settle.shut_boxes(zone.map)                     # (the closed houses are part of the picture: the gust doesn't go through them)
+	for h in zone.map.houses: w.walls.append([Settle.way(h).affine_inverse(), Rect2(h.x, h.y, h.w, h.h)])
+	w.walls = w.walls.filter(func(b): return (b[0].affine_inverse() * b[1].get_center()).distance_to(sq(KilnData.MIDDLE)) < 1100)
 	if state() in ["ready", "done"]: _together()
 	if state() == "on": _begin_round()
 	var view := Kilns.new()
@@ -124,7 +129,7 @@ static func _begin_round() -> void:
 static func gust(el: String, mods: Dictionary) -> void:
 	if not on(): return
 	var at: Vector2 = mods.get("at", Run.P.position)
-	if not yard().has_point(at) or not w.gust.is_empty() or w.fin >= 0: return
+	if not in_yard(at) or not w.gust.is_empty() or w.fin >= 0: return
 	var g := {"el": el, "at": at, "r": 0.0, "t": 0.0, "hue": _hue(el), "got": {}, "far": [], "hits": [], "said": false, "judge": working() and w.wait <= 0, "a": 1.0}
 	for k in w.k: g.hits.append(at.distance_to(k.m))
 	# how far it gets each way: to a wall, or to the terrace's edge
@@ -145,12 +150,11 @@ static func gust(el: String, mods: Dictionary) -> void:
 
 
 ## How far your nova's own ring goes from there.
-static func flame(at: Vector2) -> float: return KilnData.FLAME if on() and working() and yard().has_point(at) else INF
+static func flame(at: Vector2) -> float: return KilnData.FLAME if on() and working() and in_yard(at) else INF
 
 
 static func _walled(p: Vector2, lv: float) -> bool:
-	for q in KilnData.WALLS: if Rect2(sq([q[0], q[1]]), Vector2(q[2], q[3]) * KilnData.T).has_point(p): return true
-	return not is_equal_approx(Heights.level(Run.zone, p), lv)
+	return Settle.in_boxes(w.walls, p) or not is_equal_approx(Heights.level(Run.zone, p), lv)
 
 
 ## When the gust gets to each kiln's fire, in seconds from the first of them: the number everything hangs on.
@@ -600,9 +604,11 @@ func _draw() -> void:
 	Kilns.pic(self, "ash", Vector2.ZERO, Color.WHITE, 1.0)
 	for q in W.tried: _patch(q)
 	if not W.gust.is_empty(): _ring(W.gust)
-	for r in KilnData.RACKS: Kilns.pic(self, r[0], Kilns.sq([r[1], r[2]]))
-	Kilns.pic(self, "pallet", Kilns.sq(KilnData.PALLET))
-	if Kilns.state() == "ready": Kilns.pic(self, "fired", Kilns.sq(KilnData.PALLET), Kilns.glaze(Kilns._d().el))
+	var lying := ["pallet", "fired"] if Kilns.state() == "ready" else ["pallet"]
+	for r in KilnData.RACKS + lying.map(func(n): return [n, KilnData.PALLET[0], KilnData.PALLET[1]]):
+		draw_set_transform(Kilns.sq([r[1], r[2]]), deg_to_rad(KilnData.LEAN))
+		Kilns.pic(self, r[0], Vector2.ZERO, Kilns.glaze(Kilns._d().el) if r[0] == "fired" else Color.WHITE)
+	draw_set_transform(Vector2.ZERO)
 	for k in W.k: _drawn_in(k)
 	for k in W.k: _tongue(k)
 	for k in W.k:

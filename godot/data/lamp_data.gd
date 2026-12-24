@@ -6,12 +6,12 @@ const T := 48.0
 const ZONE := "capgate"
 const QUEST := "lamps"
 
-const GRATE := [74.5, 35.5]
+const GRATE := [75.33, 37.05]
 ## The two dead lamps of the hidden court, Old Wick's, by their place on the map.
-const COURT := [[71.5, 34.5], [77.5, 37.5]]
-const WICKS := [59.5, 46.5]
+const COURT := [[71.84, 37.15], [79.48, 40.7]]
+const WICKS := [60.12, 45.58]
 ## The fenced court, as a shape.
-const YARD := [[70.9, 31.2], [81, 36.9], [81, 41], [69, 41], [69, 35.1]]
+const YARD := [[71.91, 28.23], [77.81, 31.85], [83.65, 36.3], [80.75, 43.32], [80.41, 43.07], [75.57, 41.8], [75.54, 40.75], [69.73, 39.23], [67.96, 46], [65.36, 45.47], [67.75, 37.79]]
 
 const REACH := 150.0          # how near a lamp answers a conjuring
 const BURN := 3.2             # seconds a dead lamp burns before its light is drunk
@@ -28,14 +28,16 @@ const WARM := Color("#ffc47a")
 const LAMP_REACH := 336.0
 const YOURS := [250.0, .3]
 ## Lit windows: [x, y] squares.
-const WINDOWS := [[41.5, 55], [30, 57.5], [16, 65.5], [73, 48.2], [72.5, 39.3]]
+const WINDOWS := [[40.8, 54.59], [29.51, 58.38], [16, 65.5], [70.56, 47.92], [73.3, 39.44]]
+## Where the lamps stood up to v0.111, in the order they had, for games from then (Lamps._moved).
+const STOOD := [[71.5, 34.5], [77.5, 37.5], [88.5, 34.5], [74.5, 27.5], [60.5, 19.5], [36.5, 109.5], [37.5, 96.5], [33.5, 72.5], [35.5, 49.5], [32.5, 36.5], [41.5, 26.5], [41.5, 12.5], [71.5, 105.5], [62.5, 96.5], [57.5, 71.5], [59.5, 46.5], [88.5, 97.5], [79.5, 87.5], [81.5, 75.5], [76.5, 63.5], [82.5, 51.5], [82.5, 39.5], [102.5, 90.5], [94.5, 80.5], [97.5, 67.5], [94.5, 55.5], [101.5, 45.5], [51.5, 127.5], [78.5, 125.5], [90.5, 130.5], [95.5, 114.5], [108.5, 106.5]]
 ## Who is still out at night; the rest are in bed.
 const AWAKE := ["gate_sergeant", "tguard_n", "tguard_s", "innkeep", "lamplighter", "bell_ringer", "urchin"]
 const ASH := "lamp_ash"
 ## Where Nit stands: holding Wick's ladder, beside the house you pass through, locked up.
-const NIT_WICK := [58.6, 47.9]
-const NIT_FREE := [73.2, 48.3]
-const NIT_HELD := [25.5, 57.5]
+const NIT_WICK := [60.72, 47.17]
+const NIT_FREE := [71.62, 48.2]
+const NIT_HELD := [25.02, 58.16]
 
 ## The sips and the Great Gulp: hunger with no body of its own, made of what leaked from the pipes. They take the
 ## element of the last light they drank.
@@ -43,7 +45,7 @@ const FOES := {
 	"sip": {"id": "sip", "name": "Sip", "c": "#6a5a8a", "r": 14, "sp": 66, "hp": 34, "dmg": 9, "xp": 6, "sip": true, "attacks": [{"el": "water", "form": "nova", "cd": 2.6, "range": 72}, {"el": "water", "form": "orb", "cd": 2.6, "range": 240}]},
 	"gulp": {"id": "gulp", "name": "The Great Gulp", "c": "#4a3a6a", "r": 34, "sp": 46, "hp": 420, "dmg": 13, "xp": 70, "sip": true, "attacks": [{"el": "water", "form": "orb", "cd": 1.7, "range": 340}, {"el": "water", "form": "nova", "cd": 3.0, "range": 140}, {"el": "water", "form": "trap", "cd": 2.6, "range": 380}]},
 }
-const WAKES := 3.4            # squares from the grate: nearer, they come up
+const WAKES := 2.6            # squares from the grate: nearer, they come up
 const WAVES := [4, 5]
 const HURRY := 1.7            # how much faster they go to a light than after you
 const DRINKING := 2.0         # what they take while they drink

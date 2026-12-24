@@ -11,7 +11,7 @@ from draw import *
 import numpy as np
 out('godot/assets/kilns')
 T=48; R=1.65*T; HOLE=15.0; HALF=15.5; DEEP=17.0                       # a kiln's radius, its crown's hole, half its mouth, how deep the mouth is seen
-KILNS=[((46.4,68.2),(47.497,69.69),0),((55.7,70.8),(53.989,71.505),0),((50.9,79.2),(50.328,75.191),2.4*T)]
+KILNS=[((49.268, 63.514),(49.312, 65.363),0),((55.395, 70.978),(53.589, 70.574),0),((46.645, 75.105),(48.476, 71.493),2.4*T)]
 GRATES=(32,54,80,102)                                                  # of the long throat, from its mouth
 NW=math.radians(225)
 def tone(c,k): return tuple(max(0,min(255,int(v*k))) for v in c)
@@ -107,7 +107,7 @@ for i in range(4):
 p.save('fired')
 
 # ---- the yard's ash: a pale film, thicker by the kilns, with nothing even about it. One pixel a unit
-X0,Y0,X1,Y1=43.9,64.8,59.4,82.2; w,h=int((X1-X0)*T),int((Y1-Y0)*T); rg=np.random.default_rng(12)
+X0,Y0,X1,Y1=39.6,60.4,58,80.6; w,h=int((X1-X0)*T),int((Y1-Y0)*T); rg=np.random.default_rng(12)
 def noise(cell):
     a=rg.random((h//cell+3,w//cell+3)); return np.asarray(Image.fromarray((a*255).astype('uint8')).resize((w+cell,h+cell),Image.BICUBIC),dtype=float)[:h,:w]/255
 n=.5*noise(90)+.3*noise(34)+.2*noise(11); yy,xx=np.mgrid[0:h,0:w]; far=np.full((h,w),1e9)
@@ -115,6 +115,10 @@ for (c,m,t) in KILNS:
     far=np.minimum(far,np.hypot(xx-(m[0]-X0)*T,yy-(m[1]-Y0)*T)); far=np.minimum(far,np.maximum(0,np.hypot(xx-(c[0]-X0)*T,yy-(c[1]-Y0)*T)-R)*1.5)
 k=np.clip(1.15-far/330,0,1)*np.clip((n-.3)*2.6,0,1); fleck=(rg.random((h,w))>.982)*np.clip(1.3-far/330,0,1)*.55
 k=np.clip(k*.34+np.asarray(Image.fromarray((fleck*255).astype('uint8')).filter(ImageFilter.GaussianBlur(.7)),dtype=float)/255*1.3,0,1)
+# nothing of it outside the gravel: the yard's own shape (its sides, in squares), faded a little inwards; and the basin's round street
+YARD=[(57.6,71),(55.4,76),(52.2,80.4),(39.6,69.7),(47.6,60.8)]
+def edge(p,q): return ((xx/T+X0-p[0])*(q[1]-p[1])-(yy/T+Y0-p[1])*(q[0]-p[0]))/math.hypot(q[0]-p[0],q[1]-p[1])
+k*=np.clip(np.minimum.reduce([-edge(p,q) for p,q in zip(YARD,YARD[1:]+YARD[:1])])/.9,0,1)
 im=np.zeros((h,w,4),'uint8'); im[...,:3]=(206,200,192); im[...,3]=(k*255).astype('uint8'); im=Image.fromarray(im)
 im.save('godot/assets/kilns/ash.webp',quality=88); art['ash']=[X0*T,Y0*T]
 # ---- and the soot before each mouth, which stays whatever you do
@@ -128,7 +132,7 @@ im.putalpha(mk.filter(ImageFilter.GaussianBlur(4))); im.save('godot/assets/kilns
 
 # ---- the canteen's roof, on the picture the Cartographer gave (work-roof9): a waxed cloth over the holes, and later your tiles
 from PIL import Image as I2
-roof=I2.open('godot/assets/capital/work-roof9.webp').convert('RGBA'); rw,rh=roof.size
+roof=I2.open('godot/assets/capital/work-roof-canteen.webp').convert('RGBA'); rw,rh=roof.size
 PATCH=[(150,264,300,350),(392,94,506,166)]                           # the two leaks, in pixels of that picture
 def over(): return I2.new('RGBA',(rw*3,rh*3),(0,0,0,0))
 G=random.Random(4); im=over(); d=ImageDraw.Draw(im)

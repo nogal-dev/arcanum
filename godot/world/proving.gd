@@ -850,7 +850,10 @@ class Over extends Node2D:
 
 ## By the gate, on the avenue: the Grandmother's head on a block of stone, with your mark.
 class Trophy extends Node2D:
-	static func at() -> Vector2: return Vector2(116.4, 84.92) * ProofData.T
+	## Beside the gate, against the same wall (the gate's exit says where, and which way it looks).
+	static func at() -> Vector2:
+		for ex in WorldData.ZONES.workshops.exits: if ex.to == "proof": return Portals.middle(ex) + (Vector2(-2.9, .82) * ProofData.T).rotated(deg_to_rad(ex.turn))
+		return Vector2.ZERO
 	func _process(_dt: float) -> void: if Proving._d().el == "plant": queue_redraw()
 
 	func _draw() -> void:

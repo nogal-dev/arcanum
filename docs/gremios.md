@@ -106,6 +106,6 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 ## Cuidado con
 
 - **La recolección en cantidad.** Si cada receta pide muchas cosas, se vuelve una lista de la compra. Uno o dos materiales por herramienta, cada uno con su historia.
-- **Los botones.** Un cinturón con tres ganchos necesita uno más, y en el mando quedan pocos.
+- **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho.
 - **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
 - **La guarda de los gremios** en la partida admite uno solo hoy; hará falta que admita varios.

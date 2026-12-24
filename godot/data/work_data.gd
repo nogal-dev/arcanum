@@ -1,6 +1,6 @@
 class_name WorkData
 ## The capital's second quarter, the workshops (v0.99): what moves and sounds there. Where the canals, falls, bridges and
-## chimneys are comes with the zone (tools/carto/workshops.py); here is what is added by hand. Places are in squares (48 units).
+## chimneys are comes with the zone (tools/carto/city.py); here is what is added by hand. Places are in squares (48 units).
 
 const T := 48.0
 ## The capital's avenue opens when the lamps burn again (the lamps' quest): until then stakes shut it.
@@ -10,25 +10,25 @@ const OPENED := "The avenue to the workshops is open."
 ## What sounds: where, which sound, seconds between one beat and the next, how many beats before it rests, loudness and pitch.
 ## Each belongs to the terrace it stands on (Workshops.hushed silences them terrace by terrace).
 const NOISES := [
-	{"at": [38, 58], "id": "hammer", "beat": .62, "n": 7, "rest": 4.0, "db": 0, "pitch": .72},
-	{"at": [104, 90], "id": "hammer", "beat": .34, "n": 9, "rest": 6.5, "db": -5, "pitch": 1.25},
-	{"at": [68, 49], "id": "hammer", "beat": .5, "n": 4, "rest": 7.0, "db": -4, "pitch": 1.0},
-	{"at": [22, 66], "id": "hammer", "beat": .28, "n": 6, "rest": 8.0, "db": -7, "pitch": 1.45, "who": "cutler"},
-	{"at": [98, 80], "id": "mallet", "beat": .45, "n": 5, "rest": 5.0, "db": -2, "pitch": .9},
-	{"at": [90, 58], "id": "loom", "beat": 1.0, "n": 9, "rest": 2.6, "db": 0, "pitch": 1.0, "who": "weaver"},
-	{"at": [72, 34], "id": "mallet", "beat": .4, "n": 3, "rest": 9.0, "db": -4, "pitch": 1.1},
+	{"at": [31.4, 56.4], "id": "hammer", "beat": .62, "n": 7, "rest": 4.0, "db": 0, "pitch": .72},
+	{"at": [103.67, 91], "id": "hammer", "beat": .34, "n": 9, "rest": 6.5, "db": -5, "pitch": 1.25},
+	{"at": [68.6, 49.36], "id": "hammer", "beat": .5, "n": 4, "rest": 7.0, "db": -4, "pitch": 1.0},
+	{"at": [23.9, 67.89], "id": "hammer", "beat": .28, "n": 6, "rest": 8.0, "db": -7, "pitch": 1.45, "who": "cutler"},
+	{"at": [89.54, 78.17], "id": "mallet", "beat": .45, "n": 5, "rest": 5.0, "db": -2, "pitch": .9},
+	{"at": [91.49, 56.49], "id": "loom", "beat": 1.0, "n": 9, "rest": 2.6, "db": 0, "pitch": 1.0, "who": "weaver"},
+	{"at": [77.04, 38.43], "id": "mallet", "beat": .4, "n": 3, "rest": 9.0, "db": -4, "pitch": 1.1},
 	# the masters' saws, on the top terrace
-	{"at": [110, 38], "id": "saw", "beat": 1.0, "n": 7, "rest": 4.0, "db": 0, "pitch": .95},
-	{"at": [106, 28], "id": "saw", "beat": .85, "n": 5, "rest": 5.5, "db": -4, "pitch": 1.15},
-	{"at": [84, 33], "id": "saw", "beat": 1.1, "n": 6, "rest": 6.0, "db": -2, "pitch": .85},
+	{"at": [109, 36], "id": "saw", "beat": 1.0, "n": 7, "rest": 4.0, "db": 0, "pitch": .95},
+	{"at": [89, 17.6], "id": "saw", "beat": .85, "n": 5, "rest": 5.5, "db": -4, "pitch": 1.15},
+	{"at": [86.7, 25.4], "id": "saw", "beat": 1.1, "n": 6, "rest": 6.0, "db": -2, "pitch": .85},
 	# the shut mill's stones, if it grinds again (v0.111)
-	{"at": [91.4, 45], "id": "millstone", "beat": 2.35, "n": 40, "rest": 2.35, "db": 0, "pitch": 1.0, "who": "mill"},
+	{"at": [90.81, 44.2], "id": "millstone", "beat": 2.35, "n": 40, "rest": 2.35, "db": 0, "pitch": 1.0, "who": "mill"},
 ]
 ## Those that a hand makes, and can stop when you go by; and how long they wait once you have.
 const HANDS := ["hammer", "mallet", "saw", "loom"]
 const SHUN_REST := 1.6
 ## Fires that roar: the foundry, the kilns, the glass furnaces.
-const FIRES := [[37.5, 57], [51, 73.5], [57.5, 37.5]]
+const FIRES := [[31.4, 56.4], [49.8, 70.6], [55.6, 41.3]]
 ## How far a fire, a canal and a fall carry, in units.
 const FIRE_FAR := 620.0
 const WATER_FAR := 520.0

@@ -48,11 +48,11 @@ func _shot(file: String) -> void:
 
 
 func _gate() -> void:
-	await t.from_save("rocks", "workshops", Vector2(37.5, 68) * T, {"lamps": {"state": "done", "out": true, "nit": "free", "told": true, "trails": {}, "drunk": []}})
+	await t.from_save("rocks", "workshops", Vector2(25.11, 61.27) * T, {"lamps": {"state": "done", "out": true, "nit": "free", "told": true, "trails": {}, "drunk": []}})
 	await t.step(30)
 	t.check(not Portals._asked.is_empty(), "near the gate its map begins to load")
 	t.check(Run.talk_to == "", "but it isn't offered yet")
-	t.teleport(Vector2(37.5, 64.4) * T)
+	t.teleport(Vector2(26.76, 59.98) * T)
 	await t.step(20)
 	t.check(Run.talk_to.begins_with("enter:"), "at the gate the button takes you in (%s)" % Run.talk_to)
 	await t.shot("foundry-gate.png")
@@ -157,7 +157,7 @@ func _wrong() -> void:
 	t.check(Save.d.bell.off.is_empty() and Save.d.bell.nicks == 0 and Save.d.bell.spoiled == 1, "three, and it is cast again")
 	# left half done, it waits as you left it
 	await _throw()
-	t.main.world.enter_zone("workshops", Vector2(37.5, 64.4) * T)
+	t.main.world.enter_zone("workshops", Vector2(26.76, 59.98) * T)
 	await t.step(5)
 	t.main.world.enter_zone("foundry", Vector2(13.5, 19) * T)
 	await t.step(5)
@@ -183,7 +183,7 @@ func _toll() -> void:
 	await _in({"state": "done", "off": [], "nicks": 0, "spoiled": 0, "el": "fire"})
 	Save.d.quests.bell.state = "done"
 	for z in ["capgate", "workshops"]:
-		t.main.world.enter_zone(z, Vector2(75, 48) * T if z == "capgate" else Vector2(37.5, 66) * T)
+		t.main.world.enter_zone(z, Vector2(75, 48) * T if z == "capgate" else Vector2(25.9, 60.6) * T)
 		await t.step(10)
 		Run.banner.t = 0.0
 		var b = Run.zone.get_node_or_null("Belfry")

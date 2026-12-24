@@ -5,7 +5,7 @@ extends RefCounted
 var t
 const T := 48.0
 const PARTS := ["ask", "lags", "rounds", "flames", "elements", "better", "after", "sights", "film"]
-const SPOT := Vector2(50.03, 73.13)
+const SPOT := Vector2(49.41, 69.63)
 
 
 func run(runner) -> void:
@@ -65,10 +65,10 @@ func _in_breath() -> void: await _until(func(): return K(0).ph > .98 or K(0).ph 
 
 
 func _ask() -> void:
-	await _in({}, Vector2(53.7, 74.9))
+	await _in({}, Vector2(51.41, 73.19))
 	t.check(Run.people.has("potter") and (Run.people.potter.at as Vector2).distance_to(Kilns.sq(KilnData.MADDA)) < 40, "Madda is in her yard")
 	t.check(_apart() > .05, "the three breathe each at its own pace")
-	await _in({}, Vector2(53.7, 74.9))
+	await _in({}, Vector2(51.41, 73.19))
 	t.main.dialog.open("potter")
 	await t.step(3)
 	await _choose(0)
@@ -81,11 +81,11 @@ func _lags() -> void:
 	await _in({"state": "on", "round": 1, "el": ""})
 	var l := Kilns.lags(SPOT * T)
 	t.check(l.values().max() < .03, "from the place, the three at once (%.3f s)" % l.values().max())
-	t.check(Kilns.lags(Vector2(50.9, 72.0) * T).values().max() > KilnData.TOL, "the middle of the three mouths is not it")
+	t.check(Kilns.lags(Vector2(50.78, 69.21) * T).values().max() > KilnData.TOL, "the middle of the three mouths is not it")
 	var n := 0
 	var free := true
-	for x in range(480, 520, 2):
-		for y in range(715, 750, 2):
+	for x in range(470, 520, 2):
+		for y in range(680, 725, 2):
 			var p := Vector2(x, y) / 10.0
 			if Kilns.lags(p * T).values().max() > KilnData.TOL: continue
 			n += 1
@@ -104,14 +104,14 @@ func _lags() -> void:
 
 func _rounds() -> void:
 	await _in({"state": "on", "round": 0, "el": ""})
-	await _blow(Vector2(48.6, 71.2))
+	await _blow(Vector2(49.35, 67.23))
 	t.check(Save.d.kilns.round == 0 and Kilns.w.then == "" and Run.people.potter.say == Kilns.T(KilnData.BARKS.late[0]).format({"kiln": Kilns.T(KilnData.NAMES[1])}), "closer to the left one, the right one gets it late, and she says so")
 	t.check(Kilns.w.tried.size() == 1, "the yard remembers where")
-	await _blow(Vector2(50.6, 72.0))
+	await _blow(Vector2(50.53, 69.04))
 	t.check(Kilns.w.then == "round" and is_equal_approx(K(0).ph, K(1).ph), "as far from one as from the other, the two breathe together")
 	await _until(func(): return Save.d.kilns.round == 1)
 	t.check(Save.d.kilns.round == 1 and not K(2).asleep, "the old one wakes")
-	await _blow(Vector2(50.9, 71.2))
+	await _blow(Vector2(51.23, 68.55))
 	t.check(Kilns.w.then == "", "from the middle it doesn't do")
 	t.check(Run.people.potter.say.contains(Kilns.T(KilnData.NAMES[2])), "the old one gets it late (%s)" % Run.people.potter.say)
 	await _blow(SPOT)
@@ -119,7 +119,7 @@ func _rounds() -> void:
 	await _until(func(): return Save.d.kilns.round == 2)
 	# the big fire
 	await _until(func(): return K(0).ph > .5 and K(0).ph < .55)
-	Run.P.position = Vector2(52.3, 74.7) * T
+	Run.P.position = Vector2(50.37, 72.22) * T
 	Run.P.iframes = 9.0
 	await _blow(SPOT)
 	t.check(Kilns.w.lv == 0, "blown as they let it out, nothing")
@@ -128,7 +128,7 @@ func _rounds() -> void:
 		Run.P.iframes = 3.0
 		await _blow(SPOT, ["fire", "wind", "lightning"][k])
 		t.check(Kilns.w.lv == k + 1, "as they draw in, the fire goes up a colour (%d)" % Kilns.w.lv)
-		Run.P.position = Vector2(52.4, 74.9) * T
+		Run.P.position = Vector2(50.34, 72.44) * T
 	t.check(Kilns.w.fin >= 0 and Save.d.kilns.has("run"), "white, and kept already")
 	await _until(func(): return Kilns.state() == "ready")
 	t.check(Kilns.state() == "ready" and Save.d.kilns.el == "lightning" and Save.d.quests.kilns.state == "ready", "the tiles are out, with the last gust's element")
@@ -151,7 +151,7 @@ func _flames() -> void:
 	t.check(Run.P.position.distance_to(SPOT * T) > 25 and Run.P.hp >= hp, "they throw you back, and cost no health (%.0f)" % Run.P.position.distance_to(SPOT * T))
 	Kilns.w.lv = 2
 	Kilns.w.sing = -9.0
-	Run.P.position = Vector2(52.4, 74.9) * T
+	Run.P.position = Vector2(50.34, 72.44) * T
 	await _in_breath()
 	await _until(func(): return K(0).ph > .95)
 	t.check(Kilns.w.sing < 0 and Kilns.w.lv == 2, "there is a gap to step into, between two of them")
@@ -199,13 +199,13 @@ func _better() -> void:
 	# from where you aim, with the rune of distance
 	await _in({"state": "on", "round": 1, "el": ""})
 	Kilns.gust("fire", {"at": SPOT * T})
-	Run.P.position = Vector2(55, 76) * T
+	Run.P.position = Vector2(51.84, 74.84) * T
 	await _until(func(): return Kilns.w.gust.is_empty())
 	t.check(Kilns.w.then == "round", "blown from where you aim, it counts from there")
 	# walls stop it
-	await _in({}, Vector2(52.5, 70.0))
-	await _blow(Vector2(52.5, 70.0), "fire", false)
-	t.check(Kilns.w.gust.far[72] < 60 and Kilns.w.gust.far[24] > 150, "it doesn't go through the smithy (%d, %d)" % [Kilns.w.gust.far[72], Kilns.w.gust.far[24]])
+	await _in({}, Vector2(42.3, 65.45))
+	await _blow(Vector2(42.3, 65.45), "fire", false)
+	t.check(Kilns.w.gust.far[61] < 60 and Kilns.w.gust.far[13] > 150, "it doesn't go through her house (%d, %d)" % [Kilns.w.gust.far[61], Kilns.w.gust.far[13]])
 
 
 func _after() -> void:
@@ -247,7 +247,7 @@ func _sights() -> void:
 	await _shot("kilns-throat.png")
 	await _until(func(): return K(0).ph > .6 and K(0).ph < .65 and _apart() < .01)
 	await _shot("kilns-together.png")
-	await _in({"state": "on", "round": 2, "el": ""}, Vector2(52.4, 74.9))
+	await _in({"state": "on", "round": 2, "el": ""}, Vector2(50.34, 72.44))
 	for lv in [1, 2, 3]:
 		Kilns.w.lv = lv
 		Kilns.w.hot = float(lv)

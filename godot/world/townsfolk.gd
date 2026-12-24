@@ -50,7 +50,7 @@ func _process(dt: float) -> void:
 		var look: float = w.spr.rotation - PI / 2
 		if P != null and P.position.distance_to(w.pos) < ASIDE: look = (P.position - w.pos).angle()
 		elif hush:
-			look = (Hush.sq(HushData.MILL) - w.pos).angle()
+			look = (Hush.mill(HushData.MILL) - w.pos).angle()
 			# whoever was going by where the quarter now waits for you, further along (as the place loads: none is seen to jump)
 			if crowd and (Hush.crowded(w.pos) or _all.any(func(o): return o != w and o.pos.distance_to(w.pos) < 40)):
 				w.i = (w.i + 1) % w.pts.size()
