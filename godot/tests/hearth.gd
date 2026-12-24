@@ -2,7 +2,7 @@ extends RefCounted
 ## The campfire and light (v0.82), from the late test save. Run one part alone: node tools/godot/test.mjs hearth <part>
 
 const PARTS := ["camp", "gifts", "light", "torches", "dungeon", "book", "wheel", "wheelplaces", "spot"]
-const OPEN := Vector2(3840, 2010)  # open ground in the quarry
+const OPEN := Vector2(1680, 5680)  # open ground in the quarry
 const DARK := Vector2(1500, 1700)  # the Ember Forge's first floor
 var t
 var main

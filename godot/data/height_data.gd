@@ -11,6 +11,8 @@ const FALL := [0.0, 0.0, .15, .35]
 const FALL_STUN := .6
 ## How long a fall takes on screen.
 const FALL_T := .25
+## How fast whoever goes over the lip of a pit comes down its face, to the foot.
+const SLIDE := 340.0
 ## Higher ground, per level above the target (at most MAX_DIFF levels count): more damage, and spells reach farther.
 const DMG := .15
 const RANGE := .2

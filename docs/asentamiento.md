@@ -334,7 +334,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - **La batalla empieza cuando tú avisas** (decidido): el enemigo está acampado a la vista, y tocas la campana del centro de la plaza. En el refugio puede ser un hierro colgado que se golpea; más adelante, una campana de verdad (más arriba, «Lo que haces tú»). Así irse a buscar gente no choca con la historia. Al perder despiertas en tu pueblo, antes del asalto y sin perder nada, como en el resto del juego.
 - **El consejo dice algo útil:** nombra a alguien que aún puede venir. Si ya no queda nadie, te propone cambiar los puestos.
 - **Los frentes de cada uno.** En el de la luz, las dos entradas del camino y el lado del campo. En el oscuro, el paso, el sendero de arriba y el bosque de abajo.
-- **En la batalla nadie muere ni se rompe nada.** Quien cae se retira y al día siguiente está con una venda. Si pierdes, se repite. No es por suavizar: perder a un vecino por un golpe suelto solo haría recargar.
+- **En la batalla nadie muere ni se rompe nada** (al dueño le parece bien, y lo del ataque final también). Quien cae se retira y al día siguiente está con una venda. Si pierdes, se repite. No es por suavizar: perder a un vecino por un golpe suelto solo haría recargar.
 - **En el ataque del final sí puede caer alguien, para siempre,** por algo que decides tú: no llegas a los dos sitios y eliges a quién sacas.
 - **De dónde salen los magos:** los manda tu torre, más según tu rango. En el oscuro, del Círculo y de los que echaron de la Orden. Quien no tiene torre pone a sus aventureros, o a los del gremio de ladrones y asesinos.
 - **El oscuro se defiende escondido y cuesta arriba:** pasos falsos, niebla y desniveles por los que tirar a la gente.

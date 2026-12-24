@@ -212,7 +212,7 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 - **Decided:** Arcanum is not a path of flowers. It is dark fantasy with magic, with hard and dark things in it, and there will be deaths. Being in a guild of thieves and assassins is nothing strange in such a world.
 - **The limit:** no needless crudeness. No killing children, nor other vile acts that add nothing to the game.
 - **For us:** don't soften a story or raise its darkness as a doubt.
-- **Proposed by Claude:** deaths come from the story and from what you decide, never from bad luck in a fight. Losing a neighbour with a name to a stray blow only makes you load the save again; losing them for something you chose stays with you.
+- **Proposed by Claude, and the owner agrees:** deaths come from the story and from what you decide, never from bad luck in a fight. Losing a neighbour with a name to a stray blow only makes you load the save again; losing them for something you chose stays with you.
 
 ### Conjuring: using an element without a spell (owner, 17 December)
 Today the only way to touch a trouble is to hit it with a spell. The owner wants a second verb: choose an element and it *makes* something that no attack would (steel raises the post in the fog; earth a ramp; frost a bridge; plant vines as a rope; water a channel to the dry field). Decided so far:
@@ -310,7 +310,7 @@ The owner spent the weekend thinking about where the game goes; almost every ide
 
 ### More guilds (owner, 23 December; decided, not built)
 
-Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed. **Changed by the owner on 24 December:** the adventurers do not take an evil mage, and throw you out if you become one; the counterpart is one guild of thieves and assassins in the outlaws' town. Artificers and cartographers take anyone.
+Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed. **Changed by the owner on 24 December:** the adventurers do not take an evil mage, and throw you out if you become one; the counterpart is one guild of thieves and assassins in the outlaws' town. Artificers and cartographers take anyone. **Also from the owner that day:** companions you win over and take with you as a party, only on some of the adventurers' jobs; hunting contracts for beasts; and one mission shared by both guilds, about a comrade who was left behind (`docs/gremios-historias.md`).
 
 ### Dungeons of our own (owner, 20 December)
 

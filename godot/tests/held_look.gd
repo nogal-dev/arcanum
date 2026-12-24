@@ -6,7 +6,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await t.from_save("late", "quarry", Vector2(2700, 1850))
+	await t.from_save("late", "quarry", Vector2(1680, 5680))
 	t.main.debug._clear()
 	Run.banner.t = 0.0
 	for form in ["beam", "channel"]:

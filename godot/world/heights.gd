@@ -12,6 +12,10 @@ class_name Heights
 ## The capital's hill is round (v0.112), so its zones give no squares but circles: {"w", "h", "c": [x, y], "rings": [r, ...],
 ## "ways": [[x, y, x, y, wide], ...]}, in game units: a level more inside each ring, and stairs at any angle, from foot to top.
 ## You slide along a round wall; where it has a parapet, the parapet itself (a low solid) keeps you from jumping.
+## A pit or a hill of any shape (the quarry, v0.115) gives its outlines: {"w", "h", "top": level, "cuts": [{"pts": [x, y, ...],
+## "wall": how much ground its drawn face takes up, below the lip}, ...], "ways": as above, "links": "..."}: a level less inside each
+## cut. From above you stop at the lip; from below, at the foot of the face; and whoever goes over slides down it to the foot.
+## links (tools/carto/reach.py): for each square, whether a creature can walk to the one on its right (1) and below it (2).
 
 const TILE := 48.0
 
@@ -40,6 +44,55 @@ static func _ramps(zone: Zone) -> Dictionary:
 
 
 static func round_(zone: Zone) -> bool: return zone.map.heights.has("rings")
+static func cut_(zone: Zone) -> bool: return zone.map.heights.has("cuts")
+## Its stairs and ramps are lines at any angle, not squares.
+static func free_(zone: Zone) -> bool: return zone.map.heights.has("ways")
+
+
+## The outlines of a pit, ready to use, built once: polys, walls, edges ([a, b, inward, which cut]), and which edges are
+## near each square.
+const NEAR := 110.0
+static func _outlines(zone: Zone) -> Dictionary:
+	var h: Dictionary = zone.map.heights
+	if h.has("_cuts"): return h._cuts
+	var o := {"polys": [], "walls": [], "edges": [], "near": {}, "lv": {}}
+	for c in h.cuts:
+		var q := PackedVector2Array()
+		for i in range(0, c.pts.size(), 2): q.append(Vector2(c.pts[i], c.pts[i + 1]))
+		var k: int = o.polys.size()
+		o.polys.append(q)
+		o.walls.append(float(c.wall))
+		var side := -1.0 if Geometry2D.is_polygon_clockwise(q) else 1.0
+		for i in q.size():
+			var a := q[i]
+			var b := q[(i + 1) % q.size()]
+			if a.is_equal_approx(b): continue
+			var n := (b - a).normalized().orthogonal() * side
+			var mid := (a + b) / 2
+			if not Geometry2D.is_point_in_polygon(mid + n * 2, q): n = -n
+			var e: int = o.edges.size()
+			o.edges.append([a, b, n, k])
+			var box := Rect2(a, Vector2.ZERO).expand(b).grow(NEAR)
+			for y in range(int(box.position.y / TILE), int(box.end.y / TILE) + 1):
+				for x in range(int(box.position.x / TILE), int(box.end.x / TILE) + 1):
+					var m := Vector2(x + .5, y + .5) * TILE
+					if m.distance_to(Geometry2D.get_closest_point_to_segment(m, a, b)) > NEAR + TILE * .71: continue
+					var s := Vector2i(x, y)
+					if not o.near.has(s): o.near[s] = PackedInt32Array()
+					o.near[s].append(e)
+	h._cuts = o
+	return o
+
+
+static func _cut_lv(zone: Zone, p: Vector2) -> int:
+	var o := _outlines(zone)
+	var s := Vector2i(floori(p.x / TILE), floori(p.y / TILE))
+	var far: bool = not o.near.has(s)      # (away from every edge, the whole square is on one level)
+	if far and o.lv.has(s): return o.lv[s]
+	var n := int(zone.map.heights.top)
+	for q in o.polys: if Geometry2D.is_point_in_polygon(p, q): n -= 1
+	if far: o.lv[s] = n
+	return n
 
 
 ## Which stairs of a round hill this point is on, their foot and head included; -1 if none.
@@ -69,6 +122,7 @@ static func _lv_at(zone: Zone, p: Vector2) -> int:
 		var n := 0
 		for R in h.rings: if d < float(R): n += 1
 		return n
+	if cut_(zone): return _cut_lv(zone, p)
 	var c := _cell(zone, p)
 	var dg = _diag(zone).get(c)
 	if dg != null and in_corner(p / TILE - Vector2(c), int(dg[0])): return int(dg[1])
@@ -110,7 +164,7 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 	var la := _lv_at(zone, a)
 	var lb := _lv_at(zone, b)
 	if lb == la: return 0
-	if round_(zone):
+	if free_(zone):
 		var way := way_at(zone, a)
 		return 0 if way >= 0 and way == way_at(zone, b) else -1 if lb > la else la - lb
 	# a step or a slope is walked, up or down (the high side's square says which)
@@ -127,7 +181,9 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 ## How far the velocity v may take a body at p this frame: each axis that would cross a cliff is stopped. drop is
 ## whether this body may go over an edge now (pushing long enough, dashing, or thrown). Returns [velocity, levels fallen].
 static func gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: bool) -> Array:
-	if not has(zone) or v == Vector2.ZERO: return [v, 0]
+	if not has(zone): return [v, 0]
+	if cut_(zone): return _cut_gate(zone, p, v, dt, r, drop)      # (standing still too: you may be on a face)
+	if v == Vector2.ZERO: return [v, 0]
 	if round_(zone): return _round_gate(zone, p, v, dt, r, drop)
 	var out := v
 	var fall := 0
@@ -168,6 +224,38 @@ static func _round_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float,
 	return [v, fall]
 
 
+## The same along an outline of any shape. Over the lip, a body slides down the face to its foot (HeightData.SLIDE), so nobody
+## stands on a wall; and nobody goes over where there is nowhere to land (a boulder at the foot, water).
+static func _cut_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, drop: bool) -> Array:
+	var o := _outlines(zone)
+	var near = o.near.get(Vector2i(floori(p.x / TILE), floori(p.y / TILE)))
+	if near == null or way_at(zone, p) >= 0: return [v, 0]
+	var inside := {}
+	var fall := 0
+	for i in near:
+		var e: Array = o.edges[i]
+		var k: int = e[3]
+		var q := Geometry2D.get_closest_point_to_segment(p, e[0], e[1])
+		var d := p.distance_to(q)
+		var stop: float = o.walls[k] + r * .5
+		if d > stop + r + v.length() * dt or way_at(zone, q) >= 0: continue
+		if not inside.has(k): inside[k] = Geometry2D.is_point_in_polygon(p, o.polys[k])
+		if inside[k]:
+			var n: Vector2 = (p - q) / d if d > .5 else e[2]
+			var vn := -v.dot(n)
+			if d < stop - 3: v += n * maxf(0, HeightData.SLIDE + vn)
+			elif d - vn * dt < stop: v += n * (vn - maxf(0, (d - stop) / dt))
+		else:
+			var n: Vector2 = (q - p) / d if d > .5 else e[2]
+			var vn := v.dot(n)
+			if vn <= 0 or d - vn * dt >= r: continue
+			if drop and not zone.bad_step(q + n * (stop + 4), r * .8):
+				fall = 1
+				continue
+			v -= n * (vn - maxf(0, (d - r) / dt))
+	return [v, fall]
+
+
 ## Is there an edge you could jump from just ahead of p, the way you are going? (For the push-and-hold.)
 static func at_edge(zone: Zone, p: Vector2, dir: Vector2, r: float) -> bool:
 	if not has(zone) or dir == Vector2.ZERO: return false
@@ -199,6 +287,7 @@ static var _flow_zone: Zone = null
 static func toward_player(zone: Zone, e: Vector2) -> Vector2:
 	var P := Run.P
 	if not has(zone) or P == null: return Vector2.ZERO
+	if zone.map.heights.has("links"): return _linked(zone, e, P.position)
 	var pc := _cell(zone, P.position)
 	if pc != _flow_from or _flow_zone != zone: _build(zone, pc)
 	var c := _cell(zone, e)
@@ -213,6 +302,99 @@ static func toward_player(zone: Zone, e: Vector2) -> Vector2:
 			bd = _flow[n]
 	if best == c: return Vector2.ZERO
 	return ((Vector2(best) + Vector2(.5, .5)) * TILE - e).normalized()
+
+
+## The same in a zone that says which squares join (links): far bigger zones, worked out a part at a time, a few thousand
+## squares a frame, while creatures go on by the last one.
+const FLOW_FAR := 90
+const FLOW_STEP := 2500
+static var _dist := PackedInt32Array()
+static var _next := PackedInt32Array()
+static var _queue := PackedInt32Array()
+static var _done := 0
+static var _frame := -1
+
+static func _linked(zone: Zone, e: Vector2, to: Vector2) -> Vector2:
+	var h: Dictionary = zone.map.heights
+	var W := int(h.w)
+	if _flow_zone != zone:
+		_flow_zone = zone
+		_flow_from = Vector2i(-1, -1)
+		_dist = PackedInt32Array()
+		_queue = PackedInt32Array()
+	if _frame != Engine.get_physics_frames():
+		_frame = Engine.get_physics_frames()
+		if _queue.is_empty():
+			var c := _own_square(zone, to)
+			if c != _flow_from:
+				_flow_from = c
+				_next.resize(W * int(h.h))
+				_next.fill(-1)
+				_next[c.y * W + c.x] = 0
+				_queue = PackedInt32Array([c.y * W + c.x])
+				_done = 0
+		if not _queue.is_empty(): _spread(h.links.to_utf8_buffer() if not h.has("_links") else h._links, h, W)
+	if _dist.is_empty(): return Vector2.ZERO
+	var c := _own_square(zone, e)
+	var best := c
+	var bd := _dist[c.y * W + c.x]
+	if bd <= 0: return Vector2.ZERO
+	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
+		var n: Vector2i = c + d
+		if n.x < 0 or n.y < 0 or n.x >= W or n.y >= int(h.h): continue
+		var a := c if d.x + d.y > 0 else n
+		if (int(h._links[a.y * W + a.x]) - 48) & (1 if d.x != 0 else 2) == 0: continue
+		var nd := _dist[n.y * W + n.x]
+		if nd >= 0 and nd < bd:
+			best = n
+			bd = nd
+	# (first to the middle of its own square, if it stands in another on whose middle there is a different level)
+	if best == c and c == _cell(zone, e): return Vector2.ZERO
+	return ((Vector2(best) + Vector2(.5, .5)) * TILE - e).normalized()
+
+
+static func _spread(links: PackedByteArray, h: Dictionary, W: int) -> void:
+	h._links = links
+	var all := links.size()
+	var n := 0
+	while _done < _queue.size() and n < FLOW_STEP:
+		var c := _queue[_done]
+		_done += 1
+		n += 1
+		var d := _next[c] + 1
+		if d > FLOW_FAR: continue
+		var l := links[c] - 48
+		if l & 1 and _next[c + 1] < 0:
+			_next[c + 1] = d
+			_queue.append(c + 1)
+		if l & 2 and _next[c + W] < 0:
+			_next[c + W] = d
+			_queue.append(c + W)
+		if c % W > 0 and links[c - 1] - 48 & 1 and _next[c - 1] < 0:
+			_next[c - 1] = d
+			_queue.append(c - 1)
+		if c >= W and links[c - W] - 48 & 2 and _next[c - W] < 0:
+			_next[c - W] = d
+			_queue.append(c - W)
+	if _done >= _queue.size():
+		_dist = _next.duplicate()
+		_queue = PackedInt32Array()
+
+
+## The square a body counts as standing on: its own, or, by a wall, the nearest whose middle is on its level.
+static func _own_square(zone: Zone, p: Vector2) -> Vector2i:
+	var c := _cell(zone, p)
+	var lv := _lv_at(zone, p)
+	if _lv_at(zone, (Vector2(c) + Vector2(.5, .5)) * TILE) == lv: return c
+	var best := c
+	var bd := INF
+	for y in range(-1, 2):
+		for x in range(-1, 2):
+			var m := (Vector2(c + Vector2i(x, y)) + Vector2(.5, .5)) * TILE
+			if m.distance_to(p) < bd and _lv_at(zone, m) == lv:
+				best = c + Vector2i(x, y)
+				bd = m.distance_to(p)
+	return best.clamp(Vector2i.ZERO, Vector2i(int(zone.map.heights.w) - 1, int(zone.map.heights.h) - 1))
 
 
 static func _build(zone: Zone, from: Vector2i) -> void:

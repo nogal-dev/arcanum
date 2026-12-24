@@ -8,7 +8,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await t.from_save("late", "quarry", Vector2(3840, 1700))
+	await t.from_save("late", "quarry", Vector2(1680, 5680))
 	var panel: DebugPanel = t.main.debug
 
 	# the form's share of the chance

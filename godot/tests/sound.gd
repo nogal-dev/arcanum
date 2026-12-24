@@ -31,7 +31,7 @@ func _files() -> void:
 
 
 func _fight() -> void:
-	await t.from_save("late", "quarry", Vector2(3840, 1700))
+	await t.from_save("late", "quarry", Vector2(1680, 5680))
 	var world: GameWorld = main.world
 	var P: Player = world.player
 	for e in Run.E:
@@ -81,6 +81,6 @@ func _spire() -> void:
 	Spire.w.tune.play = -1.0
 	Spire.hit(Spire.w.bells[0].e, "wind", "orb")
 	t.check(Sound.played.get("bell", 0) >= 1, "a bell rung by wind sounds")
-	await t.from_save("late", "quarry", Vector2(3840, 1700))
+	await t.from_save("late", "quarry", Vector2(1680, 5680))
 	await t.step(80)
 	t.check(not Sound.looping("spire_wind"), "leaving the Spire, its wind fades away")

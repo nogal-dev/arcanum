@@ -67,7 +67,7 @@ El Cartógrafo ya tiene paja, tablilla y pizarra. **La teja solo le sale roja:**
 | Suelos que se repiten, farolas de lado, barcas y grúa viejas | Volver a sacar los mapas | Hechas |
 | Los edificios grandes son mucho mayores por dentro que por fuera | Más solar: la fundición, la Rueda, el soplador y la casa de pruebas | Es cosa nuestra |
 | Ninguna casa tiene piso de arriba | Pisos y escaleras por los que se anda (`pisos.md`) | **Pedidas, después de las hileras** |
-| Los sorbos, las llaves del agua, la bomba del sótano, el barro, el vidrio y los arietes los dibuja el código | Pedirlos, pieza a pieza | **Sin pedir** |
+| Los sorbos, las llaves del agua, la bomba del sótano, el barro, el vidrio y los arietes los dibuja el código | Pedirlos, pieza a pieza | **Pedidos** (24 de diciembre); la lista, al final («Plan de las piezas de las misiones»). Los arietes se quedan |
 | El libro del cinturón y las vistas de frente son provisionales | Cambiarlos cuando lleguen | **Pedidos** |
 
 ## Orden
@@ -79,7 +79,7 @@ Antes decía que la capital se volvía a dibujar una sola vez. **Lo cambio:** lo
 1. **El terreno, con las casas ya giradas** (v0.112, **hecho en los dos barrios**). El juego aprende muros en curva, escaleras en cualquier dirección y la regla del pretil: donde lo hay, no se salta. Los dos barrios salen con muros, escaleras, suelos, farolas y barcas nuevos. **Queda** volver a sacar Hollowmere, la cantera, la Subida y las catacumbas, que usan los mismos suelos. Las casas de hoy sirven para esto; no depende de nadie.
 2. **Las casas** (v0.113, **hecho en los dos barrios**; plan y resultado al final). Hileras, porches, esquinas, azoteas, jardines y patios, manzana a manzana. Los edificios grandes, con más solar.
 3. **Los pisos** (v0.114). Unas diez de las casas que se abren tendrán planta de arriba, y alguna, terraza a la que se sale. Las primeras: la posada, con su cama arriba; la casa que atraviesas para subir, que saldría a la calle alta por el primer piso; y las de Linnet y Sorrel, para que vivan encima de su taller.
-4. **Las piezas de las misiones** (v0.115). Lo que hoy dibuja el código, con el arte del Cartógrafo donde gane. Lo que cambia sin parar, como el vidrio blando o los sorbos, seguirá moviéndolo el código sobre su dibujo.
+4. **Las piezas de las misiones** (v0.116). Lo que hoy dibuja el código, con el arte del Cartógrafo donde gane. Lo que cambia sin parar, como el vidrio blando o los sorbos, seguirá moviéndolo el código sobre su dibujo.
 5. **La versión para jugar.** Te doy una sola lista: qué mirar, en qué orden y qué dudas tengo.
 
 **Mientras tanto se piden las piezas de la cloaca**, y así nace ya con su arte, sin pasar por dibujos provisionales.
@@ -154,3 +154,44 @@ La avenida de la muralla de fuego, el patio de los hornos y los tejados que avis
 **Orden:** primero el motor con la casa de la cuesta y Sorrel; después la posada, Ines, Wick y el campanario; al final las otras cinco y las consecuencias.
 
 **Al Cartógrafo no hace falta pedirle nada.**
+
+## Plan de las piezas de las misiones (v0.116)
+
+**Aprobado por el dueño y pedido el 24 de diciembre** (`para-cartografo-misiones-capital.md`, en la carpeta del Cartógrafo). Del sorbo llegaron antes tres bocetos (`capital/sip-sketches.jpg`) y el dueño eligió el **A, el charco que se alza**; se le ha pedido con la luz por todo el cuerpo, el borde más claro, la boca azul muy oscura y las gotas sueltas aparte. Cómo se ven hoy: `capital/quest-pieces.jpg`. Medidas en casillas. Todo visto desde arriba, con el suelo transparente, cada parte que se mueve en su imagen y sin brillos pintados.
+
+![Lo que hoy dibuja el código](capital/quest-pieces.jpg)
+
+### Se pide
+
+| | Pieza | Medida | Partes y estados | Cómo tiene que verse |
+|---|---|---|---|---|
+| 1 | **Sorbo** | 0,8 | Cuerpo, y aparte lo que ha bebido (en gris: el color lo pone el juego). Boca cerrada, abierta y bebiendo. Congelado. Tres cuerpos distintos | Agua oscura que se ha puesto en pie, con una boca redonda en medio, de lamprea. La luz bebida se le ve por dentro. **Primero dos o tres bocetos, para que elija el dueño** |
+| 1 | **Gran Trago** | 2 | Las mismas, y a medio pasar por la reja | El mismo bicho de muchos bebidos: se le ven otras bocas dentro. No un sorbo ampliado |
+| 1 | Lengua | Tira de 0,2 | Se repite a lo largo | Va del bicho a la luz |
+| 2 | **Barro de la campana** | Redondo, 3,4 | Doce trozos, cada uno en su imagen y ocupando su doceavo por el borde; la línea de su grieta en los datos; cascotes | Un molde de barro cocido con flejes, con el hueco del cuello en medio. Los trozos, desiguales: hoy parece una chapa de botella. Donde falta uno se ve lo grueso que es |
+| 2 | Foso de la fundición y su viga | 6; viga de 7 | Foso; viga con polea aparte; mesa de hierro aparte | Brocal de piedra, pared que baja a oscuras y escala |
+| 3 | **Cristal del farol** | 1,4 × 1 | Vidrio claro sin color; lo que deja cada elemento, aparte (diez) | Tumbado, con cuello de latón, panza y boca. Hoy parece un caramelo envuelto |
+| 3 | Bandeja de cenizas, dos caballetes y la cuna de la ventana | 1,8 × 2,4 (era 1,8 × 1,4 y los dos cristales no cabían: **cambiar su sólido en `glass`**); 0,6 × 0,9; 1,4 | — | Hierro y madera de taller |
+| 4 | **Llave del agua** | 1,7; el brazo sale 1,6 del centro | Aro de piedra con su canal vacío; brazo aparte; eje aparte | El agua del canal la pone el juego. El brazo, de madera gastada por las manos |
+| 4 | Cerrojo de la llave de en medio | 0,8 | Palanca aparte, varilla aparte | De hierro, en la pared |
+| 4 | **Lo que sujeta** | 1 a 1,5 | Tierra, hielo, planta, acero y arena, tres variantes de cada | Trozos que se encajan. Sirven para la rueda y para la grieta del sótano |
+| 4 | Molino | Boquete, 2,4 × 2; tablas para una puerta de 1 y de 2 | Boquete reventado desde abajo; suelo nuevo encima; tablas cruzadas; sello de plomo con una torre; papel clavado | |
+| 5 | **Bomba del sótano** | 1,7; palanca de 3 | Palanca aparte | Grande y vieja. La de achique que ya tiene es de una casilla |
+| 5 | Tubería con su grifo | Tira de 0,3; grifo de 0,6 | Por un camino, con codos y juntas; rueda del grifo aparte | Cobre viejo, dentro de un surco del suelo |
+| 5 | Pila | 2,4 × 1,1 | Vacía | El agua la pone el juego |
+| 5 | Grieta | Tira de 0,8 | Por un camino | Losas levantadas y negro debajo |
+| 5 | Chapas de los seis talleres | 0,5 | Campana, copa, teja, telar, alambre y cuchillo | Para saber de quién es cada grifo |
+| 6 | Libro de cuentas de Osanna, de frente | Pantalla completa | Mesa, libro abierto y hoja que pasa | De la misma mano que el espejo y la estantería del Archivo. **Va el último** |
+
+### Se queda como está
+
+- **Los arietes:** pasaron tres revisiones y se ven bien.
+- **Los hornos de Madda y la casa del alambre:** sus piezas ya están dibujadas a su manera, y encajan.
+- **Lo que no para quieto:** el vidrio blando, el bronce fundido, los rastros de las farolas, los tintes, los chorros de la fuente y el humo.
+
+### Es cosa nuestra
+
+- La noria: bordes sin dientes de sierra, y una caja para el engranaje, que hoy no mueve nada.
+- El último soplo de Ilvo acaba en la forma exacta del cristal terminado. Hoy cambia de golpe.
+
+**Orden:** el Cartógrafo está con la roca de la cantera. Cuando la acabe, esto, y luego el resto de la cantera. Mientras lo dibuja, aquí se monta el mapa de la cantera, que con la roca ya se puede.

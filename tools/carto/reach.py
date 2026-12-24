@@ -23,7 +23,31 @@ def ground(z):
     for r in h.get('rings', []): lv += np.hypot(xs - h['c'][0], ys - h['c'][1]) < r
     for i, (ax, ay, bx, by, w) in enumerate(h.get('ways', [])):
         l = math.hypot(bx - ax, by - ay); u, v = (bx - ax) / l, (by - ay) / l; a = (xs - ax) * u + (ys - ay) * v; way[(a > -48) & (a < l + 72) & (abs(-(xs - ax) * v + (ys - ay) * u) < w / 2)] = i
+    if 'cuts' in h:                                            # a hill or a pit of any shape: a level less inside each cut, and nobody stands on its wall's face
+        lv += h['top']; z = CELL / 2
+        for c in h['cuts']:
+            q = [(c['pts'][i] / z, c['pts'][i + 1] / z) for i in range(0, len(c['pts']), 2)]; a, b = Image.new('L', (W * 2, H * 2)), Image.new('L', (W * 2, H * 2)); ImageDraw.Draw(a).polygon(q, fill=255); e = ImageDraw.Draw(b); r = (c['wall'] + BODY / 2) / z
+            for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]): l = math.hypot(x1 - x0, y1 - y0) or 1; n = (-(y1 - y0) / l * r, (x1 - x0) / l * r); e.polygon([(x0 + n[0], y0 + n[1]), (x1 + n[0], y1 + n[1]), (x1 - n[0], y1 - n[1]), (x0 - n[0], y0 - n[1])], fill=255); e.ellipse([x0 - r, y0 - r, x0 + r, y0 + r], fill=255)
+            a, b = (np.asarray(m.resize((W, H), Image.BOX)) > 127 for m in (a, b)); lv = lv - a; no |= a & b & (way < 0)
     return no, lv, way
+def links(z):
+    """Which squares a creature can walk between, for the way round (world/heights.gd): a digit for each, 1 to the right, 2 down."""
+    no, lv, way = ground(z); H, W = no.shape; k = 48 // CELL; w, h = W // k, H // k; m = k // 2; o = np.zeros((h, w), int)
+    def open_(dy, dx):
+        got = np.zeros((h, w), bool)
+        for s in (-1, 0, 1):
+            y0, x0 = np.arange(h)[:, None] * k + m + s * dx, np.arange(w)[None, :] * k + m + s * dy; ok = np.ones((h, w), bool)
+            for i in range(k):
+                a, b = (np.minimum(y0 + dy * i, H - 1), np.minimum(x0 + dx * i, W - 1)), (np.minimum(y0 + dy * (i + 1), H - 1), np.minimum(x0 + dx * (i + 1), W - 1)); ok &= ~no[a] & ~no[b] & ((lv[a] == lv[b]) | ((way[a] == way[b]) & (way[a] >= 0)))
+            got |= ok
+        return got
+    r, d = open_(0, 1), open_(1, 0); r[:, -1] = False; d[-1] = False; o = r * 1 + d * 2; return ''.join(map(str, o.reshape(-1)))
+def tiled(z):
+    """A zone's picture in tiles, small."""
+    t = z['tiles']; o = Image.new('RGB', (int(z['w'] / 6), int(z['h'] / 6)))
+    for r in range(t['rows']):
+        for c in range(t['cols']): p = Image.open(f"godot{t['dir'][5:]}{c}-{r}.webp"); o.paste(p.resize((round(p.width * .125), round(p.height * .125)), Image.BOX), (round(c * t['w'] / 6), round(r * t['h'] / 6)))
+    return o
 def fill(g, starts):
     no, lv, way = g; H, W = no.shape; seen = np.zeros_like(no); q = deque((int(y // CELL), int(x // CELL)) for x, y in starts)
     for c in q: seen[c] = True
@@ -40,7 +64,9 @@ if __name__ == '__main__':
         if not near(n['x'], n['y']): print('can\'t stand where', n['id'], n['x'], n['y'], 'does; can talk to them:', bool(near(n['x'], n['y'], 40)))
     for e in d['exits']:
         if not near(e['x'] + e['w'] / 2, e['y'] + e['h'] / 2, 60): print('no way to', e['to'], e['x'], e['y'])
-    for h in z['houses']:
+    for i, s in enumerate(d['spawns'] + ([d['boss']] if d.get('boss') else [])):
+        if not near(s['x'], s['y'], 40): print('no way to pack', i, round(s['x'] / 48), round(s['y'] / 48), '(level %d)' % g[1][int(s['y'] // CELL), int(s['x'] // CELL)])
+    for h in z.get('houses', []):
         for q in h['doors']:
             if q.get('lv'): continue                           # (a floor above has its own ground)
             a = math.radians(q['rot']); s = [near(q['x'] - math.sin(a) * k * 40, q['y'] + math.cos(a) * k * 40, 6) for k in (1, -1)]
@@ -50,5 +76,5 @@ if __name__ == '__main__':
     for x, y in zip(v[::3], v[1::3]):
         if not near(x, y, 30): print('no way to the talkers at', x / 48, y / 48)
     if len(sys.argv) > 2:
-        im = Image.open('godot' + z['img'][5:]).convert('RGB').resize(seen.shape[::-1], Image.BOX) if z['img'].startswith('res:') else Image.new('RGB', seen.shape[::-1]); a = np.asarray(im).astype(int); free = ~g[0] & ~seen
+        im = Image.open('godot' + z['img'][5:]).convert('RGB').resize(seen.shape[::-1], Image.BOX) if z.get('img', '').startswith('res:') else tiled(z).resize(seen.shape[::-1], Image.BOX) if 'tiles' in z else Image.new('RGB', seen.shape[::-1]); a = np.asarray(im).astype(int); free = ~g[0] & ~seen
         a[free] = a[free] // 2 + np.array([120, 0, 0]); a[g[0]] = a[g[0]] * 2 // 3; a[seen] = a[seen] // 2 + np.array([40, 90, 40]); Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(sys.argv[2])

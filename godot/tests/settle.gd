@@ -8,7 +8,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await _look("rocks", "quarry", Vector2(3640, 2520), "settle-quarry.png")
+	await _look("rocks", "quarry", Vector2(4787, 6313), "settle-quarry.png")
 	t.check(Run.zone.has_node("Settle"), "the cart is laid in the quarry")
 	await _look("", "cinder", Vector2(1000, 1400), "settle-cinder.png")
 	var n: Node = Run.zone.get_node_or_null("Settle")

@@ -13,7 +13,7 @@ static var _held := {}
 static func _picture(id: String) -> String:
 	if not _img.has(id):
 		var d: Dictionary = WorldData.ZONES.get(id, {})
-		_img[id] = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % d.map)).img if d.has("map") else ""
+		_img[id] = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % d.map)).get("img", "") if d.has("map") else ""
 	return _img[id]
 
 

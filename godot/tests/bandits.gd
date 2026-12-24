@@ -5,7 +5,7 @@ extends RefCounted
 ## Run one part alone: node tools/godot/test.mjs bandits <part>
 
 const PARTS := ["camp", "fight", "yield", "broken", "friend"]
-const CAMP := Vector2(2419, 1301)
+const CAMP := Vector2(1411, 3331)
 var t
 var main
 
@@ -25,7 +25,7 @@ func _camp_people() -> Array: return Run.E.filter(func(e): return e.camp == "qua
 
 
 func _camp() -> void:
-	await t.from_save("bandits", "quarry", CAMP + Vector2(-900, 0))
+	await t.from_save("bandits", "quarry", CAMP + Vector2(0, 900))
 	await t.step(5)
 	var c := _camp_people()
 	t.check(c.size() == 5, "a camp of five where the quarry's eighth pack was (%d)" % c.size())
@@ -88,7 +88,7 @@ func _fight() -> void:
 
 
 func _yield() -> void:
-	await t.from_save("bandits", "quarry", CAMP + Vector2(-600, 0))
+	await t.from_save("bandits", "quarry", CAMP + Vector2(0, 700))
 	Run.fixed_random = .1  # every roll yields
 	var c := _camp_people()
 	var b: Enemy = c.filter(func(e): return e.def.id == "bandit")[0]
@@ -130,12 +130,12 @@ func _yield() -> void:
 
 
 func _broken() -> void:
-	await t.from_save("bandits", "quarry", CAMP + Vector2(-600, 0))
+	await t.from_save("bandits", "quarry", CAMP + Vector2(0, 700))
 	for e in _camp_people(): e.hp = 0
 	await t.step(3)
 	t.check(Bandits.broken("quarry"), "the camp is broken")
 	t.check(Karma.tally("quarry").good > 0, "and the folk welcome the word of it")
-	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
+	main.world.enter_zone("quarry", CAMP + Vector2(0, 700))
 	await t.step(3)
 	t.check(_camp_people().is_empty(), "it stays empty")
 	await t.step(20)
@@ -144,7 +144,7 @@ func _broken() -> void:
 	await t.step(40)
 	await t.shot("v0651-broken.png")
 	Save.d.played += BanditData.BROKEN_DAYS * KarmaData.DAY + 1
-	main.world.enter_zone("quarry", CAMP + Vector2(-600, 0))
+	main.world.enter_zone("quarry", CAMP + Vector2(0, 700))
 	await t.step(3)
 	t.check(_camp_people().size() == 5, "days later, others have moved in")
 

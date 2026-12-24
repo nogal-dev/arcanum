@@ -5,7 +5,7 @@ extends RefCounted
 ## Run one part alone: node tools/godot/test.mjs circle <part>
 
 const PARTS := ["way", "contact", "cultist", "join", "one", "work", "debt", "look"]
-const CAMP := Vector2(2419, 1301)
+const CAMP := Vector2(1411, 3331)
 const DARK := {"karma": -25.0}
 const MEMBER := {"karma": -25.0, "guild": {"id": "ash", "rank": 0}}
 var t
@@ -64,7 +64,7 @@ func _way() -> void:
 
 func _contact() -> void:
 	await t.from_save("bandits", "marsh", Vector2(1200, 900), {"karma": 5.0})
-	main.world.enter_zone("quarry", Vector2(3840, 2700))
+	main.world.enter_zone("quarry", Vector2(5664, 7860))
 	await t.step(5)
 	t.check(Run.talk_now.is_empty(), "with ordinary karma, nobody comes")
 	Save.d.karma = -25.0
@@ -80,7 +80,7 @@ func _contact() -> void:
 	main.dialog.hide()
 	Run.mode = "play"
 	t.check(Guild.way_known(), "that shows you the hidden way")
-	main.world.enter_zone("quarry", Vector2(3840, 2700))
+	main.world.enter_zone("quarry", Vector2(5664, 7860))
 	await t.step(5)
 	t.check(Run.talk_now.is_empty(), "only once")
 

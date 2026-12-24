@@ -7,7 +7,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await t.new_game("quarry", Vector2(3840, 1700))  # (away from the rockslide on the road)
+	await t.new_game("quarry", Vector2(1680, 5680))  # (away from the rockslide on the road)
 	var world: GameWorld = t.main.world
 	var P: Player = world.player
 	var panel: DebugPanel = t.main.debug

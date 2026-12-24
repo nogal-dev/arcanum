@@ -153,14 +153,15 @@ def draw(app, jobs, hands=4):
     if 'fresh' in sys.argv or not os.path.exists(kept): open(kept, 'w').write(str(os.path.getmtime(app)))
     stamp = open(kept).read()                                  # (the Cartographer as it was then: 'fresh' has a newer one draw it all again)
     for j in jobs:
-        ids = {}; tag = lambda o: dict(o, id=ids.setdefault(o['id'], f'c{len(ids)}')); plain = dict(j, doc=dict(j['doc'], objects=[tag(o) for o in j['doc']['objects']]))
-        if 'levels' in j['doc']: plain['doc']['levels'] = [dict(l, objects=[tag(o) for o in l['objects']]) for l in j['doc']['levels']]
+        ids = {}; tag = lambda o: dict(o, id=ids.setdefault(o['id'], f'c{len(ids)}')); plain = dict(j)
+        if 'doc' in j: plain['doc'] = dict(j['doc'], objects=[tag(o) for o in j['doc']['objects']])
+        if 'levels' in j.get('doc', ()): plain['doc']['levels'] = [dict(l, objects=[tag(o) for o in l['objects']]) for l in j['doc']['levels']]
         if 'roof' in j: plain['roof'] = tag(j['roof'])
-        f = CACHE + hashlib.sha1((stamp + json.dumps(plain, sort_keys=True)).encode()).hexdigest()[:20] + ('.json' if j.get('solids') or j.get('roof') else '.png'); out.append(f)
+        f = CACHE + hashlib.sha1((stamp + json.dumps(plain, sort_keys=True)).encode()).hexdigest()[:20] + ('.json' if j.get('solids') or j.get('roof') or j.get('parts') else '.png'); out.append(f)
         if f not in seen and not os.path.exists(f): todo.append(dict(plain, out=f)); seen.add(f)
     if not todo: return out
     if not app: sys.exit(f'{len(todo)} pictures to draw: give the path to cartografo.html')
-    todo.sort(key=lambda j: -j['doc']['w'] * j['doc']['h']); hands = min(hands, len(todo)); print('drawing', len(todo), 'pictures', flush=True); run = []
+    todo.sort(key=lambda j: -j['doc']['w'] * j['doc']['h'] if 'doc' in j else 0); hands = min(hands, len(todo)); print('drawing', len(todo), 'pictures', flush=True); run = []
     for i in range(hands):
         f = f'{CACHE}job{os.getpid()}-{i}.json'; json.dump(todo[i::hands], open(f, 'w', encoding='utf8')); run.append(subprocess.Popen(['node', 'tools/carto/city.cjs', app, f]))
     bad = [p.wait(timeout=560) for p in run]

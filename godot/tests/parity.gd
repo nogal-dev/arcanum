@@ -25,9 +25,9 @@ func run(runner) -> void:
 		t.check(false, "test/parity-in.json exists (run tools/godot/parity.mjs)")
 		return
 	var scenarios: Array = JSON.parse_string(f.get_as_text())
-	await t.new_game("quarry")
+	await t.new_game("crag")      # (the quarry is another place in Godot since v0.115)
 	var at := _arena()
-	t.check(at != Vector2.ZERO, "found an open arena in the quarry: %s" % at)
+	t.check(at != Vector2.ZERO, "found an open arena in Stormcrag: %s" % at)
 	# the browser's creatures are made of nothing in particular
 	Natures.on = false
 	Run.fixed_random = .5
@@ -50,7 +50,7 @@ func _play(sc: Dictionary, at: Vector2) -> Dictionary:
 	_xp0 = Save.d.xp.duplicate()
 	_picks0 = Save.d.picks.duplicate()
 	Run.clear_zone()
-	# no troubles here: the browser has none in the quarry, and the rockslide's stand-in would take hits
+	# no troubles here: the browser has none where Godot has them, and a trouble's stand-in would take hits
 	Save.d.troubles = {}
 	for x in TroubleData.TROUBLES: Save.d.troubles[x.id] = {"state": "done", "at": -1e9, "el": "earth", "fit": "perfect"}
 	Run.trouble = {}
@@ -148,7 +148,7 @@ func _reset_save(sc: Dictionary) -> void:
 	Rules.reset_announced()
 
 
-## An open spot near the quarry's arrival point: nothing that blocks magic or walking within 260 units.
+## An open spot near Stormcrag's arrival point: nothing that blocks magic or walking within 260 units.
 func _arena() -> Vector2:
 	var z: Zone = t.main.world.zone
 	var s = z.def.spawn

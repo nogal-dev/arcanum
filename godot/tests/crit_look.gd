@@ -36,7 +36,7 @@ class Sheet extends Node2D:
 
 func run(runner) -> void:
 	t = runner
-	await t.from_save("late", "quarry", Vector2(2700, 1850))
+	await t.from_save("late", "quarry", Vector2(1680, 5680))
 	Run.banner.t = 0.0
 	var all := ["fire", "earth", "water", "wind", "steel", "plant", "frost", "lightning", "steam", "sand"]
 	for v in [["A: the same sparks for every element", false, "crit-a1.png", all.slice(0, 5)], ["A: the same sparks for every element", false, "crit-a2.png", all.slice(5)],

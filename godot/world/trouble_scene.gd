@@ -70,6 +70,11 @@ class GroundClip extends Node2D:
 		var c := (get_parent() as Node2D).position
 		var reach := 8
 		var c0 := Vector2i(int(c.x / T), int(c.y / T))
+		if Heights.cut_(z):
+			for y in range(maxi(0, c0.y - reach) * 2, mini(int(h.h), c0.y + reach + 1) * 2):
+				for x in range(maxi(0, c0.x - reach) * 2, mini(int(h.w), c0.x + reach + 1) * 2):
+					if int(Heights.level(z, Vector2(x + .5, y + .5) * T / 2)) == lv: draw_rect(Rect2(x * T / 2, y * T / 2, T / 2, T / 2), Color.WHITE)
+			return
 		for y in range(maxi(0, c0.y - reach), mini(int(h.h), c0.y + reach + 1)):
 			for x in range(maxi(0, c0.x - reach), mini(int(h.w), c0.x + reach + 1)):
 				if int(h.cells[y * int(h.w) + x]) == lv: draw_rect(Rect2(x * T, y * T, T, T), Color.WHITE)

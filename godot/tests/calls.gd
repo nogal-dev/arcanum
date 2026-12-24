@@ -8,7 +8,7 @@ var t
 func run(runner) -> void:
 	t = runner
 	# the quarry, west of the rockslide: Dunstan is off screen to the right
-	await t.from_save("rocks", "quarry", Vector2(2950, 2250))
+	await t.from_save("rocks", "quarry", Vector2(3920, 6150))
 	Run.banner.t = 0.0
 	for e in Run.E.filter(func(x): return x.trouble == ""): e.hp = 0.0  # nobody in the way of the pictures
 	await t.step(2)
@@ -40,8 +40,8 @@ func run(runner) -> void:
 	await t.shot("call-4-arrow.png")
 
 	# from the other side: west of you
-	t.teleport(Vector2(4500, 2250))
-	Run.call_out("Dunstan", "Over here!", Vector2(3760, 2440))
+	t.teleport(Vector2(5760, 5900))
+	Run.call_out("Dunstan", "Over here!", Vector2(5020, 6090))
 	await t.step(1)
 	var k2: Dictionary = Run.calls[0]
 	await _until(k2, .25)

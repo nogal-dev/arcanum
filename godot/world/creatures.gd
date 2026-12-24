@@ -172,6 +172,9 @@ static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
 	return Vector2.ZERO
 
 
+## Beyond this from you, creatures sleep.
+const SLEEP := 1500.0
+
 ## One frame of every creature (updateEnemies): orbs, telegraphs, then each creature's mind and movement.
 ## Deaths are handled by the world, which also hides and frees the node.
 static func update(dt: float, zone: Zone) -> void:
@@ -188,6 +191,10 @@ static func update(dt: float, zone: Zone) -> void:
 		var dv := Vector2(P.x - e.x, P.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
+		# far from you, with nothing on its mind, it does nothing and is not drawn again (v0.115: a big zone has eighty)
+		var far := d > SLEEP and not e.aggro and e.yielded == "" and absf(e.kx) + absf(e.ky) < 1 and e.stair.is_empty()
+		if far == e.is_processing(): e.set_process(not far)
+		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
 		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
 		# people think for themselves first (yielding, hiding, friendly outlaws)

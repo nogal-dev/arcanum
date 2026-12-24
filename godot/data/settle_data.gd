@@ -13,7 +13,7 @@ const LOCKED := "Locked from inside"
 
 const ZONES := {
 	# the quarryman's cart, loaded with cut stone, stopped on the road below the rockslide
-	"quarry": [{"p": "quarryCart-loaded", "x": 3672, "y": 2610}],
+	"quarry": [{"p": "quarryCart-loaded", "x": 4819, "y": 6403}],
 	# Wenna's farm: her house west of the field, the wood shed across the yard (her door and the way to it clear), the field fenced all round, its gate toward the road
 	"cinder": [
 		{"p": "house-ash", "x": 760, "y": 1100, "home": "wenna", "hide": [[1.5, .6], [.6, .55]]},

@@ -55,7 +55,7 @@ await p.route('http://arcanum.test/**', r => { const f = path.join(DIR, new URL(
 await p.goto('http://arcanum.test/test.html');
 const [ax, ay] = G.arena;
 const save = { v: 2, started: true, name: 'Tess', race: 'human', first: 'fire', xp: {}, picks: {}, off: [], lvl: 5, cxp: 0, nodes: [],
-  slots: [{ el: 'fire', form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }], zone: 'quarry', px: ax, py: ay,
+  slots: [{ el: 'fire', form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }], zone: 'crag', px: ax, py: ay,
   quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: Date.now(), seals: [], played: 600, pinned: [], zoneVer: 5, robe: 'blue' };
 await p.evaluate(s => { localStorage.clear(); localStorage.setItem('arcanum-slot1', s); }, JSON.stringify(save));
 await p.reload(); await p.waitForTimeout(300); await p.click('[data-continue]'); await p.waitForTimeout(1500);

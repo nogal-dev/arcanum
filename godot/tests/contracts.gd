@@ -5,7 +5,7 @@ extends RefCounted
 ## Run one part alone: node tools/godot/test.mjs contracts <part>
 
 const PARTS := ["work", "page", "pack", "rope", "rank", "cloak", "look"]
-const CAMP := Vector2(2419, 1301)
+const CAMP := Vector2(1411, 3331)
 const MEMBER := {"karma": 25.0, "guild": {"id": "sun", "rank": 0}}
 var t
 var main

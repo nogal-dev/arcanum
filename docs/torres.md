@@ -1,6 +1,6 @@
 # Las dos torres, rehechas (borrador)
 
-La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.**
+La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.** Hay ideas de historia para las dos, sin aprobar, en `gremios-historias.md`.
 
 ## Decidido por el dueño (24 de diciembre)
 
@@ -56,7 +56,7 @@ Hoy pide que dejes acabar mal un apuro que ya existe. **Pasa a ser uno que empie
 - **Es alguien nuevo, con un motivo para que el Círculo lo quiera fuera.** No es ninguno de los seis apuros que enseñan. Sale a tiempo.
 - **Puede volver a salir más adelante.** Lo has dejado sin casa: es un buen candidato para aparecer donde menos lo esperas.
 
-**Propuesto después, al fijar el tono del juego** (`design-notes.md` §6): que pueda no salir. Si no dejas que los vecinos se acerquen, nadie lo saca, y quien vuelve más adelante es alguien de los suyos, buscando a quien lo hizo.
+**Añadido al fijar el tono del juego** (`design-notes.md` §6; al dueño le parece bien): puede no salir. Si no dejas que los vecinos se acerquen, nadie lo saca, y quien vuelve más adelante es alguien de los suyos, buscando a quien lo hizo.
 
 ## Por resolver
 

@@ -58,13 +58,19 @@ func setup(zone_id: String) -> void:
 		back.size = size
 		back.z_index = -11
 		add_child(back)
-	var pic := Sprite2D.new()
-	pic.name = "Picture"
-	pic.texture = load(map.img)
-	pic.centered = false
-	pic.scale = Vector2.ONE * (size.x / pic.texture.get_width())
-	pic.z_index = -10
-	add_child(pic)
+	if map.has("tiles"):
+		var pic := TiledPicture.new(map.tiles)
+		pic.name = "Tiles"
+		pic.show_round(TiledPicture.round_about(Vector2(Save.d.px, Save.d.py)))
+		add_child(pic)
+	else:
+		var pic := Sprite2D.new()
+		pic.name = "Picture"
+		pic.texture = load(map.img)
+		pic.centered = false
+		pic.scale = Vector2.ONE * (size.x / pic.texture.get_width())
+		pic.z_index = -10
+		add_child(pic)
 	# Stoneheart Deep's workings (v0.87), from DeepData
 	if def.has("deep"): Deep.build(self)
 	if def.has("heart"): DeepHeart.build(self)

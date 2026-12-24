@@ -6,7 +6,7 @@ var t
 
 func run(runner) -> void:
 	t = runner
-	await t.from_save("rocks", "quarry", Vector2(3640, 2050), {})
+	await t.from_save("rocks", "quarry", Vector2(4700, 5607), {})
 	var s: Dictionary = JSON.parse_string(JSON.stringify(Save.d))
 	s.xp.erase("orb")
 	s.xp.ball = 777.0

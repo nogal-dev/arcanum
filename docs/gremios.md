@@ -1,6 +1,6 @@
 # Los otros gremios: aventureros, artificieros, y ladrones y asesinos
 
-Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en propuesta y sin construir.**
+Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en propuesta y sin construir.** Las ideas de historia para cada uno, sin aprobar todavía, están en `gremios-historias.md`.
 
 ## Decidido por el dueño
 
@@ -9,6 +9,8 @@ Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en pro
 - **Aventureros:** como en el anime. Gente de distintas clases, edificio de un par de pisos, tablón con misiones (cazar una bestia que ha aparecido, recolección que sea interesante y no «tráeme diez plantas»), rangos y recompensas propios. Lo ve en el mercado, junto a la taberna; si no, en los muelles.
 - **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no es de daño**: cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
 - Nada de equipo al azar, como ya estaba decidido.
+- **Compañeros (24 de diciembre):** puedes conseguirlos y formar un grupo, solo para algunas misiones del gremio de aventureros. Y contratos de cazador, para acabar con bestias.
+- **Una misión compartida (24 de diciembre)** entre aventureros y ladrones y asesinos: la de un compañero al que dejaron atrás, o que se quedó. Unos te la encargan para saber la verdad y otros para vengarse (`gremios-historias.md`).
 
 ## La idea que los ordena (propuesta)
 
@@ -42,7 +44,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **Rangos** con una chapa que se lleva a la vista. No se sube solo por cantidad: cada rango tiene su examen, una cacería especial.
 
-**Los otros aventureros** son un reparto fijo, no figurantes: una guerrera, un arquero, una sanadora, un pícaro. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío.
+**Los otros aventureros** son un reparto fijo, no figurantes: una guerrera, un arquero, una sanadora, un pícaro. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); cómo se unen, y quiénes son los Cinco, el grupo famoso de la casa, está en `gremios-historias.md`.
 
 **El dinero entra con este gremio:** es donde tiene sentido cobrar. Se gasta en materiales, carros y posada.
 
@@ -75,7 +77,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 - **Lo que cuenta es que no se sepa.** El karma cae siempre, y la reputación solo si alguien te ve. Un trabajo limpio paga más.
 - **Se mata con magia, y cada elemento deja su marca,** como en los apuros. Alguien helado en Rimewater no extraña a nadie; en el mercado de la capital, sí. Elegir con qué es la mitad del trabajo.
-- **Los objetivos tienen nombre y un motivo para que alguien los quiera muertos.** Los primeros, gente nueva. Más adelante te toca alguien a quien conoces, y hasta alguien a quien ayudaste. Solo quedan fuera quienes aún tienen algo que enseñarte o que pedirte, para no cerrarte medio juego sin saberlo.
+- **Los objetivos tienen nombre y un motivo para que alguien los quiera muertos** (al dueño le parece bien). Los primeros, gente nueva. Más adelante te toca alguien a quien conoces, y hasta alguien a quien ayudaste. Solo quedan fuera quienes aún tienen algo que enseñarte o que pedirte, para no cerrarte medio juego sin saberlo.
 - **Cómo se finge.** Avisas al objetivo, se va, y llevas algo suyo como prueba. Cobras igual, pero si el gremio se entera, lo pagas. Y quien se ha ido con otro nombre es un vecino perfecto para tu pueblo escondido.
 - **Un testigo muerto no es testigo** (dueño, ya apuntado en `design-notes.md` §6). Aquí es donde pesa: te han visto, y decides si lo callas.
 - **La muerte se nota:** una casa cerrada, una silla vacía en la taberna, los corros que lo comentan (`rumores.md`). Es para siempre.

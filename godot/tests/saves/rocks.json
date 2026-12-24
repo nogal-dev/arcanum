@@ -1,5 +1,5 @@
 {
- "name": "Test Mage", "race": "human", "robe": "purple", "first": "earth", "zone": "quarry", "px": 3640, "py": 2050,
+ "name": "Test Mage", "race": "human", "robe": "purple", "first": "earth", "zone": "quarry", "px": 4700, "py": 5607,
  "lvl": 4, "played": 1000,
  "levels": {"earth": 4, "fire": 3, "water": 3, "orb": 4},
  "slots": [{"el": "earth", "form": "orb"}, {"el": "fire", "form": "orb"}, {"el": "water", "form": "orb"}, {"el": null, "form": null}]

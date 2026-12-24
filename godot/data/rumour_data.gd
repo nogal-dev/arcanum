@@ -40,7 +40,7 @@ const RUMOURS := [
 		"truth": [["zone:rime", "True. It's called Rimewater, and the water there has forgotten how to move."]]},
 	{"id": "mine", "title": "The mine that breathes", "place": "Greystone Quarry",
 		"note": "In the old mine past the quarry, the walls breathe.",
-		"look": "The mine is at the far end of Greystone Quarry.",
+		"look": "The mine is at the bottom of Greystone Quarry.",
 		"say": {"harl": "The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more."},
 		"foe": "There's a mine past the quarry. We slept in there one night. One. The walls breathe, mage.",
 		"truth": [["zone:deep1|seal:stone", "Walls don't breathe. But the stone down there gets up and walks."], ["seal:stone", "It was a heart, under all that stone, and it was beating. Not any more."]]},
