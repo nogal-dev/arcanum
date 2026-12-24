@@ -38,6 +38,8 @@ const PITCH := .62
 const TOLL := [70.0, 110.0]   # seconds between one toll and the next, once it hangs in the belfry
 
 const FIRES := [[6.5, 5.5], [20.5, 5.5]]
+## Where there is bronze to see: the two furnaces' mouths and the crucible [x, y, how wide from the middle].
+const BATHS := [[6.5, 5.5, .95], [20.5, 5.5, .95], [13.5, 4.0, .56]]
 
 const ASK := "You throw magic? Then look down there. A bell, nine days cooling, and its clay won't come off. With hammers we lose one in three. But an orb strikes one place, once, and leaves the rest alone. That is all this trade asks of a hand."
 const TAKE := "I'll free it"

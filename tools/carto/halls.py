@@ -18,10 +18,11 @@ HALLS = {
         solid=[(13.5, 13, 3.0), (26, 12.5, .95), (28.5, 12.5, .95), (30.25, 14.45, .6), (30.2, 15.9, .45), (13.5, 4, 1.0), (21.5, 15.5, 1.35), (18.1, 15.1, 1.0), (4, 14.4, .9)],      # (what the Cartographer lets you walk over, and the pit)
         channels=[[[6.5, 8], [6.5, 13], [10.3, 13]], [[20.5, 8], [20.5, 13], [16.7, 13]]],
         things=[
-            ('forgeFurnace', 4, 3, dict(efo='hot')), ('forgeFurnace', 18, 3, dict(efo='hot')), ('dwCrucible', 12.5, 3, {}),
+            ('forgeFurnace', 4, 3, dict(efo='dormant')), ('forgeFurnace', 18, 3, dict(efo='dormant')),      # (the bronze in them is Godot's)
+            ('dwCrucible', 12.5, 3, {}),
             ('coal', 9, 3, {}), ('coal', 10, 3, {}), ('coal', 17, 3, {}), ('dwOreHeap', 16, 3, {}), ('dwOreHeap', 11, 3, {}), ('wheelbarrow', 3.2, 7.7, dict(r=2)),
             ('forgePillar', 8, 9, {}), ('forgePillar', 17, 9, {}), ('forgePillar', 8, 17, {}), ('forgePillar', 18, 17, {}),
-            ('forgeBellows', 9, 5, dict(r=3)), ('forgeBellows', 16, 5, dict(r=1)),
+            ('forgeBellows', 9, 4.5, dict(r=3)), ('forgeBellows', 16, 4.5, dict(r=1)),
             ('greatAnvil', 3, 13.4, dict(w=2, h=2)), ('smithBench', 3, 17, dict(r=1)), ('quenchTub', 3, 19, {}), ('crate', 5, 20, {}), ('dwOreHeap', 6, 20, {}), ('barrel', 3, 20, {}), ('barrel', 8, 20, {}), ('crate', 10, 20, {}),
             # (Tam's capstan, at 18.1, 15.1, turns: Godot draws it)
             ('crate', 23, 11, {}), ('weightMould', 20, 14, {}), ('smithBench', 17, 20, dict(r=2)), ('crate', 19, 20, {}), ('dwOreCart', 21, 20, {}), ('sacks', 22, 20, {}), ('sacks', 23, 20, {}),

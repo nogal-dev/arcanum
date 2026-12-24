@@ -277,6 +277,7 @@ func _draw() -> void:
 			var pts := PackedVector2Array()                # (it stops at the walls of the hall)
 			for i in 48: pts.append((Vector2(q[0], q[1] + .9) + Vector2.from_angle(i * TAU / 48) * (1.4 + k * .62)).clamp(Vector2(3.1, 3.1), Vector2(23.9, 20.9)) * TT)
 			draw_colored_polygon(pts, Color(1, .5, .16, .034 + .006 * sin(t * 6.1 + q[0] + k)))
+	for q in HallData.BATHS: _bath(Vector2(q[0], q[1]) * TT, q[2] * TT, q[0])
 	# the pit: a kerb of stone, and the dark going down in steps
 	var R := HallData.PIT_R * TT
 	draw_circle(c, R + 4, INK)
@@ -360,6 +361,55 @@ func _draw() -> void:
 		for i in 7:
 			var k := (ring - i * .5) / 2.4
 			if k > 0 and k < 1: draw_arc(c, r * .8 + k * 760, 0, TAU, 96, Color(col, (1 - k) * .75), 7 * (1 - k) + 1.5, true)
+
+
+## The bronze in a furnace, molten: smooth and bright, hottest in the middle, turning slowly on itself, with a skin that
+## forms against the wall and is drawn in again, and a bubble now and then.
+func _bath(c: Vector2, r: float, seed_: float) -> void:
+	var t := Run.time
+	var s := r / 45.6      # (its strokes, thinner in a small one)
+	draw_circle(c, r + 1.5, INK)
+	draw_circle(c, r, Color("#9c3010"))
+	var heart := c + Vector2(sin(t * .31 + seed_), cos(t * .23 + seed_)) * r * .06
+	for k in 12:
+		var h := k / 11.0
+		var col := Color("#d9541a").lerp(Color("#ffa132"), smoothstep(0, .45, h)).lerp(Color("#ffdc7c"), smoothstep(.4, 1, h))
+		draw_circle(c.lerp(heart, h), r * lerpf(.965, .2, h), col.lightened(.03 * sin(t * 1.7 + k * .6)), true, -1, true)
+	# currents: long soft streaks that go round, some lighter and some darker
+	for k in 11:
+		var at: float = Effects.hh(k * 3.3 + seed_)
+		var out: float = r * lerpf(.2, .86, sqrt(at))
+		var a0: float = k * 2.4 + t * lerpf(.34, .1, at) * (1.0 if k % 4 else -.6)
+		var long: float = lerpf(1.7, .75, at) * (.7 + .5 * Effects.hh(k * 7.1))
+		var pts := PackedVector2Array()
+		var cols := PackedColorArray()
+		var light := k % 3 != 0
+		for i in 17:
+			var u := i / 16.0
+			var a := a0 + u * long
+			pts.append(c + Vector2.from_angle(a) * out * (1 + .07 * sin(a * 3 + k + t * .4) - .1 * u))
+			cols.append(Color(Color("#fff0b4") if light else Color("#e0641c"), (.5 if light else .38) * sin(u * PI) * (.75 + .25 * sin(t * .9 + k * 1.7))))
+		draw_polyline_colors(pts, cols, (2.2 + 2.4 * Effects.hh(k * 5.9)) * s, true)
+	# the skin at the wall, thin and never whole
+	for k in 7:
+		var a0 := k * TAU / 7 + t * .05 + Effects.hh(k + seed_) * .5
+		var there := smoothstep(-.3, .8, sin(t * .27 + k * 2.1 + seed_))
+		if there <= 0: continue
+		var pts := PackedVector2Array()
+		var cols := PackedColorArray()
+		for i in 11:
+			var u := i / 10.0
+			pts.append(c + Vector2.from_angle(a0 + u * .62) * r * (.94 - .025 * sin(u * 9 + k)))
+			cols.append(Color(.42, .12, .05, .6 * there * sin(u * PI)))
+		draw_polyline_colors(pts, cols, 4.0 * s, true)
+	for k in 3:
+		var h := fmod(t * .37 + k / 3.0 + seed_ * .13, 1.0)
+		var n := floorf(t * .37 + k / 3.0 + seed_ * .13)
+		var p := c + Vector2.from_angle(n * 2.4 + k * 2.1) * r * .72 * Effects.hh(n * 1.3 + k * 4.7)
+		if h < .16: draw_circle(p, (1 + h * 19) * s, Color(1, .95, .74, .75), true, -1, true)
+		elif h < .5: draw_arc(p, (4 + (h - .16) * 32) * s, 0, TAU, 28, Color(1, .96, .78, .6 * (1 - (h - .16) / .34)), 1.6, true)
+	# lit from below: the edge of the mouth glows
+	draw_arc(c, r + .5, 0, TAU, 64, Color(1, .72, .3, .32 + .06 * sin(t * 5 + seed_)), 2.4, true)
 
 
 func w_rot() -> float: return Foundry.w.rot
