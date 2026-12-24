@@ -14,7 +14,7 @@
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -52,16 +52,16 @@ const TOWN = [
   ['dyer', { t: 'npcVillagerFTop', col: 'blue' }], ['weaver', { t: 'npcElderWomanTop' }], ['joiner', { t: 'npcCarpenterTop' }], ['tanner', { t: 'npcCobblerTop' }],
   ['toolseller', { t: 'npcMerchantTop', col: 'red' }], ['canteen_cook', { t: 'npcCookTop' }], ['cutler', { t: 'npcVillagerTop', col: 'blue' }],
   // the foundry's (v0.100)
-  // (wipe: the ball the Cartographer's children carry, taken off those who work with their hands)
-  ['foundry_lad', { t: 'npcBoyTop', col: 'red', wipe: [[80, 50, 20, 14], [86, 64, 9, 3]] }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
+  // (held 'none', v1037+: empty hands, for those who work with them)
+  ['foundry_lad', { t: 'npcBoyTop', col: 'red', held: 'none' }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
   // the glassworks' (v0.102)
-  ['glass_girl', { t: 'npcGirlTop', col: 'blue' }],
+  ['glass_girl', { t: 'npcGirlTop', col: 'blue', held: 'none' }],
   // the proving house's (v0.103)
   ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
   // the shut mill's (v0.111)
   ['osanna', { t: 'npcDairyTop', col: 'green' }],
   // Nit when he works at the glassworks or sweeps the foundry
-  ['urchin_work', { t: 'npcUrchinTop', wipe: [[82, 50, 18, 13], [81, 55, 3, 6]] }],
+  ['urchin_work', { t: 'npcUrchinTop', held: 'none' }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],
@@ -84,19 +84,12 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
 (async () => {
   const c = await openCarto(app);
   try {
-    if (GODOT && (ONLY === 'foes' || ONLY === 'guild' || ONLY === 'ash' || ONLY === 'town')) {
-      const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : ONLY === 'town' ? [...TOWN, ...PASSERS] : GUILD;
-      const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
+    if (GODOT && (ONLY === 'foes' || ONLY === 'guild' || ONLY === 'ash' || ONLY === 'town' || ONLY === 'folk')) {
+      const LIST = ONLY === 'folk' ? PEOPLE.filter(p => !p[0].startsWith('mage-')) : ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : ONLY === 'town' ? [...TOWN, ...PASSERS] : GUILD;
+      const fdir = ONLY === 'folk' ? outDir : path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
-      for (const [name, { wipe, ...spec }] of LIST.filter(p => !NAME || p[0] === NAME)) {
-        savePng(await c.call(async (C, s, wipe) => {
-          const png = await C.person(s, { px: 70 });
-          if (!wipe) return png;
-          const i = new Image(); i.src = png; await i.decode();
-          const cv = document.createElement('canvas'); cv.width = i.width; cv.height = i.height;
-          const g = cv.getContext('2d'); g.drawImage(i, 0, 0); for (const q of wipe) g.clearRect(...q);
-          return cv.toDataURL('image/png');
-        }, spec, wipe), path.join(fdir, `${name}.png`));
+      for (const [name, spec] of LIST.filter(p => !NAME || p[0] === NAME)) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
         if (PASSERS.some(p => p[0] === name) || /_work$/.test(name)) continue;
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }

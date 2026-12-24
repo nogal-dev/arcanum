@@ -143,9 +143,9 @@ def ob(t, x, y, r=0, **k):
     _n[0] += 1; return dict(id=f'c{_n[0]:05d}', k='p', t=t, x=round(x, 3), y=round(y, 3), r=r, **k)
 def path(st, w, pts, **k):
     _n[0] += 1; return dict(id=f'c{_n[0]:05d}', k='r', st=st, w=w, pts=[[round(x, 2), round(y, 2)] for x, y in pts], **k)
-def doc(w, h, t=None, wh=None, wv=None, objs=(), **k):
+def doc(w, h, t=None, wh=None, wv=None, objs=(), lk=None, **k):
     z = '0' * (w * h)
-    return dict(app='cartografo-de-mazmorras', version=1, name='capital', w=w, h=h, terrain=''.join(t or '.' * (w * h)), lk={}, wh=''.join(wh or '.' * (w * (h + 1))), wv=''.join(wv or '.' * ((w + 1) * h)), el=z, ck=z, fog='', objects=list(objs), order=1,
+    return dict(app='cartografo-de-mazmorras', version=1, name='capital', w=w, h=h, terrain=''.join(t or '.' * (w * h)), lk=lk or {}, wh=''.join(wh or '.' * (w * (h + 1))), wv=''.join(wv or '.' * ((w + 1) * h)), el=z, ck=z, fog='', objects=list(objs), order=1,
                 combat={'on': False, 'round': 1, 'turn': None}, light={'dark': False, 'auto': True}, floor0='Ground', grid=False, amb={}, blend=1, foam=1, createdAt=0, updatedAt=0, **k)
 def draw(app, jobs, hands=4):
     """Has the app draw every job ({doc, opt} or {doc, solids: True}) that isn't kept yet; gives back where each one is."""
@@ -165,37 +165,6 @@ def draw(app, jobs, hands=4):
     for i in range(hands): os.remove(f'{CACHE}job{os.getpid()}-{i}.json')
     if any(bad): sys.exit('the Cartographer could not draw it')
     return out
-
-def house_docs(h):
-    """A house's drawings, straight: its floor with what it holds, and its roof (a closed one, all in one)."""
-    w, l = h['w'], h['h']; dw, dh = w + 2 * M, l + 2 * M; t, wh, wv = ['.'] * (dw * dh), ['.'] * (dw * (dh + 1)), ['.'] * ((dw + 1) * dh); inn = []
-    if h['room']:
-        r = ROOMS[h['room']]; mat = r['wall']
-        for y in range(l):
-            for x in range(w): t[(y + M) * dw + x + M] = r['floor'][y][x]
-        for y in range(l + 1):
-            for x in range(w): wh[(y + M) * dw + x + M] = r['wh'][y][x]
-        for y in range(l):
-            for x in range(w + 1): wv[(y + M) * (dw + 1) + x + M] = r['wv'][y][x]
-        inn = [path(o['st'], o['w'], [(x + M, y + M) for x, y in o['pts']], **{k: v for k, v in o.items() if k not in ('k', 'st', 'w', 'pts')}) if o.get('k') == 'r' else
-               ob(o['t'], o['x'] + M, o['y'] + M, o['r'], **{k: v for k, v in o.items() if k not in ('t', 'x', 'y', 'r')}) for o in r['things']]
-    else:
-        mat = h['wall']
-        for y in range(l):
-            for x in range(w): t[(y + M) * dw + x + M] = 'b'
-        for x in range(w): wh[M * dw + x + M] = wh[(M + l) * dw + x + M] = mat
-        for y in range(l): wv[(y + M) * (dw + 1) + M] = wv[(y + M) * (dw + 1) + M + w] = mat
-        for s in ('ew' if h['front'] in 'ew' else 'ns') + h.get('free', ''):
-            n = l if s in 'ew' else w
-            for i in {1, n - 2} if n > 3 else ():
-                if s in 'ew': wv[(i + M) * (dw + 1) + M + (w if s == 'e' else 0)] = 'W'
-                else: wh[(M + (l if s == 's' else 0)) * dw + i + M] = 'W'
-    for s, x, y in h['doors']:
-        if s in 'ew': wv[(int(y) + M) * (dw + 1) + M + int(x)] = '.' if h['room'] else 'D'
-        else: wh[(M + int(y)) * dw + int(x) + M] = '.' if h['room'] else 'D'
-    rf = dict(h['roof']); kind = rf.pop('t', 'roofPoly'); top = ob(kind, M, M, w=w, h=l, **(dict(rr=wings(h), rw=w, rh=l) if kind == 'roofPoly' else {}), **{k: v for k, v in rf.items() if k != 'dye'})
-    if not h['room']: return [doc(dw, dh, t, wh, wv, [top], nols=1)]
-    return [doc(dw, dh, t, wh, wv, inn, nols=1), doc(dw, dh, objs=[top], nols=1)]
 
 # ---- the picture, in layers: ground, floors, streets, water, what stands on it, the houses' shadows, the houses
 import numpy as np
@@ -238,12 +207,13 @@ class Picture:
         z = 2; m = Image.new('L', ((b[2] - b[0]) * z, (b[3] - b[1]) * z), 0); q = [(x - b[0] * z, y - b[1] * z) for x, y in (s.P(p, z) for p in [*pts, pts[0], pts[1]])]; ImageDraw.Draw(m).line(q, fill=190, width=round(w * PX * z), joint='curve')
         s.im.paste(c, b[:2], m.resize((b[2] - b[0], b[3] - b[1]), Image.BOX))
     def over(s, layer): s.im.paste(layer, (0, 0), layer)
-    def lay(s, pic, x, y, turn, cut=None, cast=0):
+    def lay(s, pic, x, y, turn, cut=None, cast=0, nick=()):
         """A drawing (BIG pixels a square) turned and laid with its middle at x, y. cut: only this box of it (x, y, w, h, in its own
-        squares). cast: how far its shadow falls, in squares, after its own outline."""
+        squares), but for the shapes in nick. cast: how far its shadow falls, in squares, after its own outline."""
         if cut:
             k = Image.new('L', pic.size, 0); e = ImageDraw.Draw(k)
             for a, b, c, d in cut: e.rectangle([a * BIG, b * BIG, (a + c) * BIG - 1, (b + d) * BIG - 1], fill=255)
+            for q in nick: e.polygon([(a * BIG, b * BIG) for a, b in q], fill=0)
             pic = Image.composite(pic, Image.new('RGBA', pic.size, (0, 0, 0, 0)), k)
         q = pic.rotate(-turn, Image.BICUBIC, expand=True); X, Y = s.P((x, y)); X -= q.width * PX / BIG / 2; Y -= q.height * PX / BIG / 2; fx, fy = math.floor(X), math.floor(Y)
         if fx >= s.W or fy >= s.H or fx + q.width / 2 <= 0 or fy + q.height / 2 <= 0: return
@@ -265,6 +235,15 @@ class Picture:
             for a, b in zip(q, q[1:] + q[:1]): d.polygon([s.P(p) for p in (a, b, (b[0] + v, b[1] + v), (a[0] + v, a[1] + v))], fill=95)
         for i in range(4):                                     # (blurred by parts: a quarter of the picture at a time)
             b = (i % 2 * s.W // 2, i // 2 * s.H // 2); c = (max(0, b[0] - 12), max(0, b[1] - 12), min(s.W, b[0] + s.W // 2 + 12), min(s.H, b[1] + s.H // 2 + 12)); p = m.crop(c).filter(ImageFilter.GaussianBlur(2.5)); p = p.crop((b[0] - c[0], b[1] - c[1], b[0] - c[0] + s.W // 2, b[1] - c[1] + s.H // 2)); s.im.paste((10, 12, 20), b, p)
+    def onto(s, shapes, low):
+        """The shadows of taller houses on the roofs of lower ones, already laid."""
+        for q, v in shapes:
+            b = s.box([*q, *[(x + v, y + v) for x, y in q]], 8); under = [p for p in low if b and s.box(p) and math.hypot(p[0][0] - q[0][0], p[0][1] - q[0][1]) < 30]
+            if not under: continue
+            z = (b[2] - b[0], b[3] - b[1]); m, k = Image.new('L', z, 0), Image.new('L', z, 0); d, e = ImageDraw.Draw(m), ImageDraw.Draw(k); P = lambda p: (s.P(p)[0] - b[0], s.P(p)[1] - b[1])
+            for p in under: e.polygon([P(c) for c in p], fill=255)
+            for a, c in zip(q, q[1:] + q[:1]): d.polygon([P(p) for p in (a, c, (c[0] + v, c[1] + v), (a[0] + v, a[1] + v))], fill=100)
+            s.im.paste((10, 12, 20), b, Image.composite(m.filter(ImageFilter.GaussianBlur(1.2)), Image.new('L', z, 0), k))
     def mason(s, q, seed=0):
         """A wall seen from above, between two ends of any width: a coping of two slopes, one in the light."""
         b = s.box(q, 6)
@@ -278,18 +257,6 @@ class Picture:
                 g.polygon([P(p) for p in e], fill=(172 + t, 163 + t, 146 + t, 255)); g.line([P(e[1]), P(e[2])], fill=(84, 77, 67, 255), width=round(.025 * S))
         g.line([P(f), P(e_)], fill=(206, 198, 180, 255), width=round(.05 * S)); g.line([P(p) for p in (*q, q[0])], fill=(38, 32, 27, 255), width=round(.055 * S), joint='curve')
         o = o.resize((b[2] - b[0], b[3] - b[1]), Image.LANCZOS); s.im.paste(o, b[:2], o)
-def dye(pic, h):
-    """The tiles of a roof in its own colour, keeping their light. The Cartographer's tiles only come in red (asked for: tiles with a
-    colour of their own), so until then it is done here: what is tile red, inside the walls and off the chimney."""
-    col = h['roof'].get('dye')
-    if not col: return pic
-    a = np.asarray(pic).astype(float).copy(); r, g, b = a[..., 0], a[..., 1], a[..., 2]; yy, xx = np.mgrid[0:a.shape[0], 0:a.shape[1]] / BIG - M
-    e = .13 if h['wall'] == 'm' else 0                          # (walls of wood are brown, near the red)
-    red = (r > g * 1.18) & (r > b * 1.3) & (xx > e) & (yy > e) & (xx < h['w'] - e) & (yy < h['h'] - e)
-    if h['roof'].get('chim'): red &= (abs(xx - h['roof']['chx']) > .17) | (abs(yy - h['roof']['chy']) > .17)
-    k = (r * .3 + g * .59 + b * .11) / (180 * .3 + 88 * .59 + 58 * .11) * .92; c = [int(col[i:i + 2], 16) for i in (1, 3, 5)]; grey = c[0] * .3 + c[1] * .59 + c[2] * .11
-    for i in range(3): a[..., i] = np.where(red, np.clip(k * (c[i] * .82 + grey * .18), 0, 255), a[..., i])
-    return Image.fromarray(a.astype('uint8'), 'RGBA')
 band = lambda pts, w: [s for a, b in zip(pts, pts[1:]) for s in [quad(a, b, w)]]
 def quad(a, b, w):
     """A stretch as wide as w, as its four corners: a's left, b's left, b's right, a's right."""

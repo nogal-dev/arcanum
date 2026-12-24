@@ -8,9 +8,9 @@ Usage: python tools/carto/city.py plan                                  → test
 
 Angles are degrees up from due west: the west gate at 0, the avenues at 29, -29 and -90, the workshops' canal at -60.
 """
-import sys, time
+import re, sys, time
 from town import *
-import town
+import homes, town
 HILL, GATE = 128, 131.5                                        # inside the city wall; and outside it
 L = [98, 60, 36]                                               # where each terrace begins; the last is the Crown's wall
 ZONES = {'capgate': dict(o=(148, 67), w=116, h=134, prefix='gate'), 'workshops': dict(o=(118, -11), w=128, h=128, prefix='work')}
@@ -34,7 +34,7 @@ def way(s):
 
 # ---- houses, row by row
 RED, WORN, BRICK, CLAY, BROWN, EARTH = None, '#96705e', '#a5503a', '#ab6248', '#7a5a3e', '#8a6848'
-tile = lambda c=None, **k: dict(rmat='tile', **({'dye': c} if c else {}), **k)
+tile = lambda c=None, **k: dict(rmat='tile', **({'col': c} if c else {}), **k)
 LOOKS = {  # each quarter's roofs: most in its colour, some worn or of shingle (less money), some slate or with dormers (more)
     'west': [tile(RED)] * 3 + [tile(BRICK)] * 3 + [tile(CLAY)] * 3 + [tile(RED, rdorm='yes'), tile(BRICK, rskl='yes'), tile(CLAY, rdorm='yes')] + [tile(WORN)] * 2 + [dict(rmat='shingle'), dict(rmat='slate', rdorm='yes'), dict(rmat='slate')],
     'works': [dict(rmat='shingle')] * 4 + [tile(BROWN)] * 3 + [tile(EARTH)] * 3 + [dict(rmat='slate')] * 3 + [dict(rmat='shingle', rskl='yes'), dict(rmat='slate', rdorm='yes'), tile(WORN)],
@@ -57,7 +57,7 @@ def plan():
     row('w1', OUT117, 'avN', 'gate', [None, 'barracks'], w); row('w2', OUT117, 'gate', 'avS', [None], w)
     row('w3', IN117, 'avN', 'N1', [None], w); row('w4', IN117, 'N1', 10.62, [5, 6], w)
     x, y = at(107.4, 7.4); stand(x, y, 7.4, 12, 11, 's', name='inn', street='yard', wedge=None, look=dict(q=w), **{a: v for a, v in room('inn').items() if a not in 'wh'})
-    row('w5', IN117, 4.15, 'main', [6, 5], w, yard=103.4); col('w6', -4, 3.6, 1, 99.4, 5, [8], dict(q=w))
+    row('w5', IN117, 4.15, 'main', [4, ('gap', 1.8), 5], w, yard=None); col('w6', -4, 3.6, 1, 99.4, 5, [8], dict(q=w))
     row('w7', IN117, -15.5, 'S1', [None], w); row('w8', IN117, 'S1', 'avS', ['baths'], w, yard=99.1)
     x, y = at(99.7, 13.9); stand(x, y, 13.9, 7, 6, 'w', name='cross', street='lane', wedge=None, look=dict(q=w), **{a: v for a, v in room('cross').items() if a not in 'wh'})
     row('w9', LANE, 'avN', 'N1', [None], w); row('w10', LANE, -16.1, 'S1', [None], w); row('w11', LANE, 'main', -15.7, [8, 'stable'], w, dp=4, front=103.2)
@@ -69,16 +69,16 @@ def plan():
     # the workshops, west of their canal
     row('k1', OUT117, 'avS', 'dock', [None, 'cutler', None], k, split=.25); row('k2', OUT117, -56.7, -63.3, [None], k, dp=4, front=122.7); row('k3', OUT117, 'dock', 'av90', [None, 'whome1', None], k)
     f = row('k4', IN117, 'W1', -45.1, [13, 'potter'], k, dp=9, yard=99.1)
-    f[0].update(kind='foundry', look=dict(q=k, roof=dict(rmat='slate', rkind='hip', chim='yes', chx=10.4, chy=2.2)), wall='p')
+    f[0].update(kind='foundry', wall='p')
     row('k5', OUT88, 'W1', -42.8, ['whome', 6], k)
-    f = row('k6', IN88, 'avS', 'W2', ['keymid', 10], k, dp=8); f[1].update(kind='glass', look=dict(q=k, roof=dict(rmat='slate', rdorm='yes', chim='yes', chx=6.4, chy=1.6)), wall='p')
-    row('k7', IN88, 'W2', 'can', ['rueda'], k, front=82, dp=8, yard=71.4); row('k8', OUT69, 'avS', 'W2', [None], k)
+    f = row('k6', IN88, 'avS', 'W2', ['keymid', 10], k, dp=8); f[1].update(kind='glass', wall='p')      # (it goes on to the next street: homes.big)
+    row('k7', IN88, 'W2', 'can', ['rueda'], k, front=82, dp=8, yard=71.4)
     row('k9', IN69, 'avS', 'W2', [None], k); row('k10', IN69, 'W2', 'can', ['tools'], k); row('k11', OUT53, 'avS', 'W2', [None], k); row('k12', OUT53, 'W2', 'can', [None], k)
     row('k13', IN53, 'avS', 'can', [None], k); row('k14', LANE2, 'avS', 'can', [None], k)
     # and east of it
     row('k15', LANE, -65, 'E1', [None], k); row('k16', LANE, 'E1', 'E2', ['keylow'], k, dp=4); row('k17', LANE, 'E2', 'av90', ['wire'], k, dp=4)
     row('k18', OUT88, 'can', 'E1', [None], k); row('k19', OUT88, 'E1', 'E2', ['joiner'], k)
-    f = row('k20', OUT88, 'E2', 'av90', ['canteen', 10], k); f[1].update(kind='proof', look=dict(q=k, roof=dict(rmat='slate', rskl='yes')), wall='p')
+    f = row('k20', OUT88, 'E2', 'av90', ['canteen', 10], k); f[1].update(kind='proof', wall='p')
     row('k21', IN88, 'can', 'E2b', [4, ('gap', 1.3), 4], k, dp=3, yard=None); row('k22', IN88, 'E2b', 'E3', [5, ('gap', 4)], k, dp=3, yard=None); row('k23', IN88, 'E3', 'av90', [5], k, dp=3, yard=None)
     row('k24', OUT69, 'can', 'E2b', ['weaver'], k, yard=77); row('k25', OUT69, 'E2b', 'E3', ['dyers'], k, dp=4, yard=77); row('k26', OUT69, 'E3', 'av90', ['tanner'], k, yard=77)
     x, y = at(63.4, CAN, -6.05); stand(x, y, 30, 6, 6, 's', name='mill', street='mill', wedge=None, look=dict(q=k), **{a: v for a, v in room('mill').items() if a not in 'wh'})
@@ -92,12 +92,16 @@ def plan():
     for h in HOUSES:                                           # what each is made of
         r = random.Random('look' + h['name']); q = ROOMS.get(h['room'])
         if q: h['roof'], h['id'], h['wall'] = q['roof'], q['id'], q['wall']; continue
-        h['id'] = None; h['wall'] = h.get('wall') or r.choice('mzzmzp'); rf = h['look'].get('roof')
-        if not rf:
-            rf = dict(r.choice(LOOKS[h['look']['q']]))
-            if rf.get('dye') and h['wall'] == 'm' and r.random() < .5: h['wall'] = 'z'
-            if r.random() < .75: rf.update(chim='yes', chx=r.choice([.8, h['w'] - .8]), chy=r.choice([.8, h['h'] - .8]))
-        h['roof'] = dict(rf, rkind=rf.get('rkind', 'gable'))
+        h['id'] = None; h['wall'] = h.get('wall') or r.choice('mzzmzp'); h['roof'] = dict(r.choice(LOOKS[h['look']['q']]))
+        if h['roof'].get('col') and h['wall'] == 'm' and r.random() < .5: h['wall'] = 'z'
+    for h in HOUSES:
+        if h['room']: homes.dress(h)
+        elif h.get('kind'): homes.big(h)
+        elif 'radial' not in h: homes.make(h, 0, [])           # (the ones along a straight street)
+    for r_, _ in ROWS:
+        for i, h in enumerate(r_):
+            e = homes.low_end(h); h['ends'] = ([AWAY[e]] if i == 0 else []) + ([e] if i == len(r_) - 1 else [])
+            if not h['room'] and not h.get('kind'): homes.make(h, wealth(h), h['ends'])
 
 # ---- the plan at a glance
 def glance(z, px=10):
@@ -128,7 +132,7 @@ def square(r, a0, a1, w):
     for i in range(round(w / .2) - 1): COBBLE.append((.4, arc(r - w / 2 + .2 + i * (w - .4) / (round(w / .2) - 2), a0, a1)))
 ALL = (76, -106)
 for r_, w_ in RINGS: street(w_, arc(r_, *ALL))
-street(2.2, arc(106.3, 76, 13), 0); street(2.2, arc(106.3, -16.3, -20.4), 0); square(106.3, 13, 12.1, 2.2); square(106.3, -16.3, -15.7, 2.2); street(2.4, arc(106.8, -65, -106), 0); street(.8, arc(107.95, -67.6, -88.4), 0); street(1.6, arc(44.4, 76, -52), 0); square(44.4, -52, -53.1, 1.6); street(1.6, arc(44.4, -67.5, -106), 0); square(44.4, -67.5, -66.4, 1.6)
+street(2.2, arc(106.3, 76, 17.5), 0); street(2.2, arc(106.3, -16.3, -20.4), 0); square(106.3, -16.3, -15.7, 2.2); street(2.4, arc(106.8, -65, -106), 0); street(.8, arc(107.95, -64.8, -88.4), 0); street(1.6, arc(44.4, 76, -52), 0); square(44.4, -52, -53.1, 1.6); street(1.6, arc(44.4, -67.5, -106), 0); square(44.4, -67.5, -66.4, 1.6)
 for a_, r0_, r1_, w_ in ((-4, 88, 117, 6), (0, 119, 128.6, 6), (1.8, 37, 69, 4), (-29, 37, 125.6, 4.8), (-90, 37, 125.4, 5.6)): street(w_, ray(a_, r0_, r1_), 1.2)
 for d_ in (4.1, -4.1): street(2.4, ray(29, 37, 126, d_), 1)
 for q_, r0_, r1_ in (('N1', 88, 117), ('S1', 88, 117), ('S2', 53, 69), ('W1', 88, 117), ('W2', 53, 88), ('E1', 88, 107), ('E2', 88, 107), ('E2b', 69, 88), ('E3', 53, 88), ('F1', 69, 117), ('F2', 44, 69)): street(2.5, ray(RAYS[q_][0], r0_, r1_), 0)
@@ -159,44 +163,27 @@ def clear(x, y, r, houses=.3):
     if any(math.hypot(x - a, y - b) < r + q for a, b, q in TAKEN): return False
     return all(math.hypot(x - h['x'], y - h['y']) > 14 or max((max(abs(u - h['w'] / 2) - h['w'] / 2, abs(v - h['h'] / 2) - h['h'] / 2) for u, v in [back(h, x, y)])) > r + houses for h in HOUSES)
 def off_street(x, y, r): return all(min(far((x, y), a, b) for a, b in zip(p, p[1:])) > w / 2 + .3 + r for w, p in COBBLE if len(p) > 1)
-WALLS_, YARDS = [], []                                         # garden walls (from, to, how thick); the ground behind each house: shape, floor
+WALLS_, YARDS, COURTS = [], [], {}                             # garden walls (from, to, how thick); the ground behind each house: shape, floor; the courts neighbours share, by zone
+PITS = []                                                      # bare earth round a tree that grows through paving
 def fence(p, q, w=.34): WALLS_.append((p, q, w))
-def yards():
-    """The ground behind the houses: a slice for each, walled off from the next one's; a garden, a paved yard, or somewhere to work."""
-    for r_, to in ROWS:
-        if not to: continue
-        ends = []
-        for h in r_:
-            b = h['radial'][1]; a0, a1 = h['slice']; s = 1 if to > b else -1; deep = abs(to - b); rng = random.Random('yard' + h['name']); works = h['look']['q'] == 'works'
-            kind = rng.choices(['e', 'a', 'q' if works else 'd'], [3, 2, 5] if works else [6, 3, 1])[0]
-            kind = 'e' if .7 < deep < 1.3 else kind; YARDS.append((sector(min(b - s * .3, to), max(b - s * .3, to), a1, a0), kind)); ends.append((a0, a1, b, h))
-            if deep < .7: continue
-            mid, r = (a0 + a1) / 2, (b + to) / 2; wide = math.radians(a0 - a1) * r; look = -90 if s > 0 else 90      # (things stand with their back to the house)
-            def spot(d, u): x, y = at(b + s * d, mid + math.degrees(u / r)); return x, y
-            T_ = lambda t, d, u, side=0, **k: lay(t, *spot(d, u), mid + side, **k)
-            if kind == 'e':
-                if deep > 2.6 and wide > 4.4: T_('veggiePatch', 1.35, -wide / 2 + 1.8, 90); (T_('clothesline', deep - .9, wide / 2 - 1.9, 90) if wide > 6 else None)
-                n = max(1, int(wide / 2.1))
-                for i in range(n):
-                    u = -wide / 2 + (i + .5) * wide / n; d = rng.uniform(.75, max(.76, deep - .75)); x, y = spot(d, u); t = rng.choice(['bush', 'berryBush', 'bush', 'tree' if deep > 2 else 'bush', 'treeA' if deep > 2 else 'berryBush'])
-                    if rng.random() < .8 and clear(x, y, .8 if t.startswith('tree') else .4, .15 if deep > 2 else -.05): grow(t, x, y, r=rng.randrange(4))
-            elif kind == 'a':
-                for t, u in ((rng.choice(['gardenBench', 'tableBenches' if deep > 2.6 else 'gardenBench']), 0), ('bigPlanter', -wide / 2 + .8), ('flowerPlanter', wide / 2 - .8)):
-                    if deep > 1.1: T_(t, min(deep / 2, 1.3), u, 90)
-            else:
-                stuff = ['crate', 'barrel', 'woodpile', 'plankStack', 'coal', 'dwOreHeap', 'barrel', 'crate', 'amphorae'] if works else ['crate', 'barrel', 'woodpile', 'haybale', 'wheelbarrow']; u = -wide / 2 + .8
-                while u < wide / 2 - .7:
-                    t = rng.choice(stuff); w = SIZE.get(t, (1, 1))[0]
-                    if rng.random() < .62: T_(t, .65, u + (w - 1) / 2, 90, **({} if w > 1 else {}))
-                    u += w + .15 + rng.random() * .8
-        s = 1 if to > ends[0][2] else -1; pairs = [(ends[0][0], ends[0][2])] + [(p[1], (min if s > 0 else max)(p[2], q[2])) for p, q in zip(ends, ends[1:])] + [(ends[-1][1], ends[-1][2])]
-        for i, (a, b) in enumerate(pairs):
-            end = FOOT.get(to, to) if i in (0, len(pairs) - 1) else to
-            if abs(end - b) > .4: fence(at(b - s * .1, a), at(end, a))
-    # the wall between two rows back to back
-    for a0, a1 in ((lim('avN', 1, 77.85), 70), (lim('avS', -1, 77.85), lim('W2', 1, 77.85))):
-        p = arc(77.85, min(a0, a1), max(a0, a1), 2)
-        for a, b in zip(p, p[1:]): fence(a, b)
+wealth = lambda h: 1 if h['radial'][0] < 75 else .4 if h['radial'][0] < 100 else 0      # the higher up, the more money
+LAMPS_AT = lambda: [(x, y) for x, y, _ in LAMPS]
+def keep_clear():
+    """Where somebody or something of the game's stands, so nothing is put there: people, talkers, papers, lamps to come."""
+    out = []; read = lambda f: open(f'godot/data/{f}.gd', encoding='utf8').read(); w = read('world_data'); r = read('rumour_data'); hu = read('hush_data')
+    def sets(s, n): v = [float(q) for q in re.findall(r'-?\d*\.?\d+', s)]; return zip(*[iter(v)] * n)
+    for z, q in ZONES.items():
+        l = next(l for l in w.split('\n') if l.startswith(f'\t"{z}": ')); d = json.JSONDecoder().raw_decode(l[l.index('{'):])[0]; put = lambda x, y: out.append((x - q['o'][0], y - q['o'][1]))
+        for n in d['npcs']: put(n['x'] / T, n['y'] / T)
+        for e in d['exits']:
+            if e.get('ask'): put((e['x'] + e['w'] / 2) / T, (e['y'] + e['h'] / 2) / T)
+        for x, y, a in sets(re.search(rf'const SPOTS := .*?"{z}": (\[\[.*?\]\])', r, re.S)[1], 3):
+            for k in (-.65, 0, .65): put(x + math.cos(a) * k, y + math.sin(a) * k)
+        for m in re.findall(rf'"zone": "{z}", "at": \[([\d.]+), ([\d.]+)\]', r): put(*map(float, m))
+        if z == 'capgate': [put(x, y) for x, y in sets(re.search(r'const NEW_LAMPS := (\[\[.*?\]\])', hu)[1], 2)]
+    return out
+PEOPLE = []
+used = lambda x, y, r=.75: any(math.hypot(x - a, y - b) < r for a, b in PEOPLE)
 def outdoors():
     """The market, the squares, the quays, the lamps and the trees."""
     # the market: two rows of stalls along the band, facing the walk between them
@@ -214,7 +201,7 @@ def outdoors():
                           ('tableBenches', 111.6, 6.1, 7), ('tableBenches', 109.2, 5.3, 7), ('haybale', 122.8, -3.9, 0)): lay(t, *at(r, a), turn)
     # the hidden court, behind the bell and the house you pass through
     for r, a in ((73.4, 21), (81.8, 21.4)): lamp(*at(r, a), 1)
-    for t, r, a in (('treeA', 73.4, 25.6), ('bush', 72.5, 23.9), ('berryBush', 84.1, 18.6), ('tree', 83.4, 24.2), ('bush', 84.3, 22.4), ('bush', 75.6, 26.3)): grow(t, *at(r, a))
+    for t, r, a in (('treeA', 73.8, 21.9), ('bush', 72.6, 19.9), ('berryBush', 84.1, 18.6), ('tree', 83.4, 24.2), ('bush', 84.3, 22.4), ('bush', 77.4, 23.6)): grow(t, *at(r, a))
     lay('hatchIron', *at(78.6, 22.4), 21); lay('crate', *at(76.7, 20.5), 12); lay('barrel', *at(84.2, 16.4), 0)
     lay('bigPlanter', *at(91.6, 13.3), 13); lay('gardenBench', *at(94.2, 12.6), 12.6 + 90); lay('barrel', *at(104.4, 11.6), 0); lay('crate', *at(100.4, 11.3), 20)
     # the garden behind the exchange, and the view over the market
@@ -231,11 +218,17 @@ def outdoors():
     ways = [117, 88, 69, 53]
     for i in range(int(90 / .85)):
         r = 37.6 + i * .85
-        if min(abs(r - q) for q in ways) > 2.5 and all(not l < r < l + 3.4 for l in L): grow('bush', *at(r, 29, 1.9), r=i % 4)
+        if min(abs(r - q) for q in ways) > 2.5 and abs(r - 106.3) > 1.9 and all(not l < r < l + 3.4 for l in L): grow('bush', *at(r, 29, 1.9), r=i % 4)
     for i, r in enumerate(range(40, 127, 4)):
         if min(abs(r - q) for q in ways) < 3.4 or any(l - 1 < r < l + 2.4 for l in L): continue
-        t = ('tree', 'gardenBench', 'treeA', 'lamp')[i % 4]; x, y = at(r, 29, -.5)
+        t = ('tree', 'gardenBench', 'treeA', 'lamp')[i % 4]; x, y = at(r, 29, 1.2 if t == 'gardenBench' else -1.75)
         lamp(x, y, 1) if t == 'lamp' else lay(t, x, y, 29) if t == 'gardenBench' else grow(t, x, y)
+    for i in range(150):                                       # and flowers along the walk
+        r = 38 + i * .6
+        if i % 4 < 2 and not any(l - .6 < r < l + 2 for l in L) and min(abs(r - q) for q in ways) > 3.3 and abs(r - 106.3) > 2.1:
+            for d in (-2.0, 1.0):
+                x, y = at(r, 29, d)
+                if clear(x, y, .4): lay('flowerPatch', x, y, 29)
     # stakes where a quarter isn't open yet
     for r in ways[:3]:
         for d in (-1.1, 1.1): lay('barricade', *at(r + d, 29 + math.degrees(1.9 / r)), 29, 1)
@@ -261,28 +254,23 @@ def outdoors():
                 if min((math.hypot(x - p, y - q) for p, q, _ in LAMPS), default=99) < (7.6 if r > 60 else 6.6) or any(math.hypot(x - p, y - q) < 1.35 for p, q in doors) or math.hypot(x - DOCK[0], y - DOCK[1]) < 12: continue
                 if any(far((x, y), b[0], b[1]) < b[2] / 2 + .5 for b in BRIDGES) or abs(aside(x, y, CAN)) < 3 and r < 104 or any(min(far((x, y), a_, b_) for a_, b_ in zip(p, p[1:])) < v / 2 + .2 for v, p in COBBLE if p) or not clear(x, y, .1, -.25): continue
                 lamp(x, y, 1 if a > 8 else 0); n += 1; break
-    # by the closed ones' walls in the workshops, work half done
-    for h in HOUSES:
-        if h['look']['q'] != 'works' or h['room'] or h.get('kind') == 'proof': continue      # (a ram's head may come to stand by that one's gate)
-        rng = random.Random('work' + h['name']); s, dx, dy = h['doors'][0]; ln = h['h'] if s in 'ew' else h['w']; mid = dy if s in 'ew' else dx
-        for u in [v + .6 for v in range(ln)]:
-            if abs(u - mid) < 1.3 or rng.random() > .3: continue
-            x, y = place(h, *{'e': (h['w'] + .45, u), 'w': (-.45, u), 's': (u, h['h'] + .45), 'n': (u, -.45)}[s])
-            if off_street(x, y, -.35) and clear(x, y, .4, -.3): lay(rng.choice(['crate', 'barrel', 'coal', 'sacks', 'woodpile', 'amphorae', 'dwOreHeap']), x, y, h['turn'])
+    homes.fronts(sys.modules[__name__], PEOPLE); homes.life(sys.modules[__name__])
     # and a tree or a bush where there is room
-    rng = random.Random(11); shapes = [p for p, _ in FLOORS + YARDS]
+    rng = random.Random(11); shapes = [p for p, _ in FLOORS + YARDS + sum(COURTS.values(), [])]
     for i in range(9000):
         a, r = rng.uniform(-90, 29), rng.uniform(38, 126); x, y = at(r, a)
         if 71 < r < 86 and 12 < a < 28: continue               # (the hidden court is kept clear: there is a fight in it)
         big = rng.random() < .55; g = 1.0 if big else .5
         if min(abs(r - l) for l in L) < 1.3 + g or abs(aside(x, y, -29)) < 5.6 or aside(x, y, 29) > -3 or aside(x, y, -90) < 3.6 or water(x, y) > -1.6 - g or any(math.hypot(x - p, y - q) < 1.3 + g for p, q in doors): continue
-        if any(far((x, y), p, q) < g + .3 for p, q, _ in WALLS_) or not off_street(x, y, g - .1) or not clear(x, y, g + .15, .1) or any(inside((x, y), s) for s in shapes) or math.hypot(x - DOCK[0], y - DOCK[1]) < 12 + g: continue
+        if any(far((x, y), p, q) < g + .3 for p, q, _ in WALLS_) or not off_street(x, y, g - .1) or not clear(x, y, g + .15, .1) or any(inside((x, y), s) for s in shapes) or math.hypot(x - DOCK[0], y - DOCK[1]) < 12 + g or used(x, y, g + .5): continue
+        if min(abs(r - l) for l in L) > 2.2 and not any(inside((x, y), s) for s, _ in SOIL): PITS.append((x, y, .75 if big else .5))
         grow(rng.choice(['tree', 'treeA']) if big else rng.choice(['bush', 'berryBush']), x, y, r=0 if big else rng.randrange(4))
     # the country outside the wall
     rng = random.Random(5)
     for i in range(420):
         x, y = rng.uniform(-150, 12), rng.uniform(-70, 142); r = polar(x, y)[0]
         if r > 133.5 and abs(y) > 4.5 and clear(x, y, 1.5): grow(rng.choice(['tree', 'treeA', 'tree', 'pine', 'bush']), x, y, big=1.5)
+SOIL = [(sector(98.4, 114.4, 4.3, 10.6), 'd'), (sector(71.4, 85.3, 14.8, 27), 'd'), (arc(85.3, -20.2, lim('avS', 1, 85.4), 1) + arc(71.4, lim('avS', 1, 71.3), -20.2, 1), 'e')]      # where the ground is bare: the inn's yard, the hidden court; and the exchange's garden
 PALES = []                                                     # the hidden court's fence, of stakes
 def walls():
     """What closes the grounds no row of houses does."""
@@ -293,8 +281,9 @@ def walls():
     fence(at(82.9, 14.75), at(85.4, 14.75), .4)
     e0, e1 = edge(85.4, 'avN', -1), edge(71.3, 'avN', -1); PALES.append(arc(85.4, 14.6, e0, 2) + ray(29, 85, 71.6, -6)[1:] + arc(71.3, e1, 19.4, 2))
     fence(at(82.6, -20.1), at(85.4, -20.1), .4); e0, e1 = edge(85.4, 'avS', 1), edge(71.3, 'avS', 1); curve(85.4, -20.1, e0); fence(at(85.4, e0), at(71.3, e1)); curve(71.3, e1, -24.6)      # the exchange's garden
+    x = lim('main', 1, 107.8); fence(at(108.3, x), at(107.2, x)); fence(at(108.2, 4.15), at(105.4, 4.15))      # the neighbours' court, by the gate: a way in from the street, another from behind the inn
     fence(at(103, 15.6), at(103, edge(103, 'N1', -1))); fence(at(103, edge(103, 'N1', -1)), at(98.4, edge(98.4, 'N1', -1)))      # beside the house you pass through
-    curve(71.4, -45.9, -55.5)                                  # behind the Wheel
+    curve(71.4, -45.9, -55.5); curve(77.85, edge(77.85, 'avN', 1), 70)      # behind the Wheel; and between two rows back to back
 
 # ---- the pictures
 import numpy as np
@@ -379,7 +368,7 @@ def compose(name, app):
     def ask(key, *js): at_[key] = (len(jobs), len(js)); jobs.extend(js)
     for f, d in floors.items(): ask(('floor', f), dict(doc=d, opt=dict(px=PX, area=dict(x=1, y=1, w=SHEET, h=SHEET))))
     ask('tex', dict(doc=doc(34, 34, t='g' * 34 * 34), opt=dict(px=PX))); ask('streets', *full(sheet(z, 'streets'))); ask('things', *full(sheet(z, 'things')))
-    for h in houses: ask(('house', h['n']), *[dict(doc=d, opt=dict(px=BIG, bg='none')) for d in house_docs(h)])
+    for h in houses: ask(('house', h['n']), *[dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)])
     for i, p in enumerate(pieces): ask(('piece', i), dict(doc=piece_doc(p), opt=dict(px=BIG, bg='none')))
     for n in (4, 5): ask(('tower', n), dict(doc=tower_doc(n), opt=dict(px=BIG, bg='none')))
     files = draw(app, jobs); get = lambda k, i=0: files[at_[k][0] + i]; pics = lambda k: files[at_[k][0]:at_[k][0] + at_[k][1]]
@@ -387,24 +376,28 @@ def compose(name, app):
     pic.floor([(-ox - 1, -oy - 1), (W_ - ox + 1, -oy - 1), (W_ - ox + 1, H_ - oy + 1), (-ox - 1, H_ - oy + 1)], 'e')
     if name == 'capgate':                                      # the Rise's dry grass, by its road
         pic.floor([(-150, -14), (-143, -11), (-139, -5), (-135, -3.5), (-135, 3.5), (-140, 6), (-142, 13), (-150, 17)], '\u00fc', True, 1)
-    pic.floor(sector(34, 128.4, 78, -108), 'd'); pic.floor(arc(37, 180, -180, 3)[:-1], 'a')
+    pic.floor(sector(34, 128.4, 78, -108), 'a'); pic.floor(arc(37, 180, -180, 3)[:-1], 'a')
     for i, a in enumerate(range(-104, 72, 3)):                 # grass in patches where nobody treads
         r = random.Random(i); pic.floor(sector(125.4, 128.4, a, a + r.uniform(2, 3.4)), 'e', True, i)
-    pic.floor(sector(36, 128.4, -91.8, -108), 'e'); pic.floor(quad(at(36, 29), at(128.4, 29), 5.2), 'e')
-    for p, f in YARDS + FLOORS: pic.floor(p, f)
+    pic.floor(sector(36, 128.4, -91.8, -108), 'e'); pic.floor(quad(at(36, 29), at(128.4, 29), 5.2), 'e'); pic.floor(quad(at(36, 29, -.3), at(128.4, 29, -.3), 1.5), 'q', True, 3); pic.floor(quad(at(36, -29, -4.2), at(128.4, -29, -4.2), 2.3), 'e')
+    for p, f in SOIL + YARDS + FLOORS + COURTS.get(name, []): pic.floor(p, f)
+    for i, (x, y, r) in enumerate(PITS):
+        if seen(z, x, y, 1): pic.floor([(x + r * math.cos(k / 14 * math.tau), y + r * math.sin(k / 14 * math.tau)) for k in range(14)], 'e', True, i)
     pic.over(together(pics('streets'), W_, H_, 'RGBA')); pic.floor(arc(35.6, 180, -180, 3)[:-1], 'a'); wet(pic, Image.open(get('tex')).convert('RGB')); pic.over(together(pics('things'), W_, H_, 'RGBA'))
     row_walls = [(wedge(h), 1.0) for h in houses if h.get('wedge') is not None]; thin = [quad(*w) for w in WALLS_ if seen(z, *w[0], 4)]
-    pic.shadows([(box(h, v), 1.2) for h in houses for v in wings(h)] + row_walls + [(q, .45) for q in thin] + [(corners(dict(x=x, y=y, w=5, h=5, turn=0)), 1.7) for x, y in GATE_TOWERS])
+    pic.shadows([(q, homes.CAST_BY[h['tall']]) for h in houses for q in homes.outline(h)] + [(box(h, q), .5) for h in houses for k, o, q in homes.front_boxes(h)] + row_walls + [(q, .45) for q in thin] + [(corners(dict(x=x, y=y, w=5, h=5, turn=0)), 1.7) for x, y in GATE_TOWERS])
     for i, p in enumerate(pieces):                             # (the app draws five squares at the least: only the piece's own are its drawing)
         d = piece_doc(p); pic.lay(Image.open(get(('piece', i))).convert('RGBA').crop((0, 0, d['w'] * BIG, d['h'] * BIG)), p['x'], p['y'], p['turn'], cast=CAST.get(p['t'], .12))
     for i, q in enumerate(thin): pic.mason(q, i)
     for i, (q, _) in enumerate(row_walls): pic.mason(q, i)
     os.makedirs('godot/assets/capital', exist_ok=True)
-    for h in houses:
-        g = WALL; whole = [[M + a - g, M + b - g, c + 2 * g, d + 2 * g] for a, b, c, d in wings(h)]; low = Image.open(get(('house', h['n']))).convert('RGBA')
-        pic.lay(low if h['room'] else dye(low, h), h['x'], h['y'], h['turn'], cut=whole)
-        if h['room'] and mine(name, h): p = dye(Image.open(get(('house', h['n']), 1)).convert('RGBA'), h); e = (M - 1) * BIG; p.crop((e, e, p.width - e, p.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(roof_of(name, h), 'WEBP', quality=90, method=4)
-        elif h['room']: pic.lay(dye(Image.open(get(('house', h['n']), 1)).convert('RGBA'), h), h['x'], h['y'], h['turn'], cut=whole)      # (its door is in the other quarter's map: here it is shut)
+    laid, tall = [], 1
+    for h in sorted(houses, key=lambda h: h['tall']):          # (from the lowest up: a tall one's shadow falls on the roofs beside it)
+        if h['tall'] > tall: tall = h['tall']; pic.onto([(q, .55 * (tall - 1)) for o in houses if o['tall'] == tall for q in homes.outline(o)], laid)
+        laid += [box(h, v, WALL) for v in wings(h)]; whole = homes.cuts(h); nick = homes.nicks(h); low = Image.open(get(('house', h['n']))).convert('RGBA')
+        pic.lay(low, h['x'], h['y'], h['turn'], cut=whole, nick=nick)
+        if h['room'] and mine(name, h): p = Image.open(get(('house', h['n']), 1)).convert('RGBA'); e = (M - 1) * BIG; p.crop((e, e, p.width - e, p.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(roof_of(name, h), 'WEBP', quality=90, method=4)
+        elif h['room']: pic.lay(Image.open(get(('house', h['n']), 1)).convert('RGBA'), h['x'], h['y'], h['turn'], cut=whole)      # (its door is in the other quarter's map: here it is shut)
     t4, t5 = (Image.open(get(('tower', n))).convert('RGBA') for n in (4, 5))
     for a, n in TOWERS: x, y = at(129.6, a); pic.lay(t4, x, y, a - SIDES[base(a)], cut=[[M - .1, M - .1, n + .2, n + .2]], cast=1.6)
     for x, y in GATE_TOWERS: pic.lay(t5, x, y, 0, cut=[[M - .1, M - .1, 5.2, 5.2]])
@@ -440,13 +433,16 @@ def data(name, app):
     X = lambda p: [U(p[0] + ox), U(p[1] + oy)]; turned, circles, rects, tris = [], [], [], []
     def block(x, y, w, l, turn, k):                            # (nothing outside the map)
         if seen(z, x, y, max(w, l) / 2 + 1): turned.append([*X((x, y)), U(w), U(l), round(turn, 2), k])
+    def fan(q, k): tris.extend([[c for p in t for c in X(p)] + [k] for t in ((q[0], a, b) for a, b in zip(q[1:], q[2:]))])
     def bar(a, b, w, k): block((a[0] + b[0]) / 2, (a[1] + b[1]) / 2, math.hypot(b[0] - a[0], b[1] - a[1]), w, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), k)
     def disc(p, r, k):
         if seen(z, *p, r + 1): circles.append([*X(p), U(r), k])
     opened = [h for h in houses if h['room'] and mine(name, h)]
-    sols = draw(app, [dict(doc=house_docs(h)[0], solids=True) for h in opened] + [dict(doc=piece_doc(p), solids=True) for p in pieces])
+    sols = draw(app, [dict(doc=homes.docs(h)[0], solids=True) for h in opened] + [dict(doc=piece_doc(p), solids=True) for p in pieces])
     told = [json.load(open(f, encoding='utf8'))['objects'] for f in sols]
     for h in houses:
+        for a, b, c, d in homes.in_the_way(h): block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], 1)
+        if h.get('cuts'): [fan(q, 0) for q in homes.outline(h)]; continue
         if h not in opened:
             for a, b, c, d in wings(h): block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], 0)
             continue
@@ -501,14 +497,14 @@ def data(name, app):
     lines = [arc(r, 23, -24, 3) for r in (116.2, 117.8, 87.2, 70.6, 69, 53)] + [[(-136, 0), (-122, -.2), (-117, 4), at(107, -4), at(94, -4), at(88, -4)], ray(17.5, 116, 89), ray(-20.4, 116, 89), [at(88, -4), at(79, -4.4), at(74, 1.6), at(68, 1.8), at(54, 1.8)]] if name == 'capgate' else \
         [[round_dock(p) for p in arc(r, -29 - 7 * 57.3 / r, -88, 1 if r > 110 else 3)] for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [ray(a, r0, r1) for a, r0, r1 in ((-33.3, 116, 89), (-44.9, 87, 54), (-75.2, 116, 89), (-90, 41, 122), (-81, 87, 54))] + [ray(-90, 122, 41, .8)]
     ways = [way(s) + (s[3],) for s in STAIRS]; cross = next(h for h in HOUSES if h['room'] == 'cross'); ways.append((place(cross, 2.2, 4.42), place(cross, 5.2, 4.42), 1.4))
-    hs = [dict(id=h['id'], roof='res://' + roof_of(name, h)[6:], x=U(h['x'] + ox - h['w'] / 2), y=U(h['y'] + oy - h['h'] / 2), w=U(h['w']), h=U(h['h']), margin=T, turn=round(h['turn'], 2), wings=[[U(h['x'] + ox - h['w'] / 2 + a), U(h['y'] + oy - h['h'] / 2 + b), U(c), U(d)] for a, b, c, d in wings(h)],
+    hs = [dict(id=h['id'], roof='res://' + roof_of(name, h)[6:], x=U(h['x'] + ox - h['w'] / 2), y=U(h['y'] + oy - h['h'] / 2), w=U(h['w']), h=U(h['h']), margin=T, turn=round(h['turn'], 2), wings=[[U(h['x'] + ox - h['w'] / 2 + a), U(h['y'] + oy - h['h'] / 2 + b), U(c), U(d)] for a, b, c, d in wings(h) + [q for k, o, q in homes.front_boxes(h) if k == 'porchWood']],
                doors=[dict(zip('xy', X(place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in opened]
     out = dict(name=name, img=f'res://assets/maps/{name}.webp', w=W_ * T, h=H_ * T, walks=[[X(p) for p in q if seen(z, *p, 0)] for q in lines], rects=rects, circles=circles, turned=turned, tris=tris, places=[], roadEnds=[], exits=[], layout=None,
                heights=dict(w=W_, h=H_, c=X((0, 0)), rings=[U(r) for r in L], ways=[[*X(a), *X(b), U(w)] for a, b, w in ways if seen(z, *a, 3)]), houses=hs, lamps=[[*X((x, y)), o] for x, y, o in LAMPS if seen(z, x, y, 0)],
                shut=[[*X(place(h, a + c / 2, b + d / 2)), U(c), U(d), round(h['turn'], 2)] for h in houses if h not in opened for a, b, c, d in wings(h)])
     if name == 'capgate': hs.append(dict(id='gate', roof='res://assets/capital/gate-arch.webp', x=U(-132 + ox), y=U(-4 + oy), w=U(5), h=U(8), margin=T, wings=[[U(-132 + ox), U(-3 + oy), U(5), U(6)]], doors=[]))
     else:
-        out['smoke'] = [X(place(h, h['roof']['chx'], h['roof']['chy'])) for h in houses if h['roof'].get('chim') and h['look']['q'] == 'works']
+        out['smoke'] = [X(place(h, *q)) for h in houses for q in homes.chimneys(h) if h['look']['q'] == 'works']
         out['flow'] = dict(canals=[dict(pts=[X(p) for p in q], w=U(w)) for q, w in ((ray(CAN, 35, 103, 0, 2), WIDE), (arc(HIGH_R, CAN - 1.6, -97, 2), HIGH_W), (arc(LOW_R, -64, -97, 2), WIDE))], dock=[*X(DOCK), U(DOCK_R)], crane=X(CRANE),
                            benches=[[*X(p), round(math.degrees(math.atan2(math.cos(rad(60 + f)), math.sin(rad(60 + f)))), 1)] for p, f in BENCHES], falls=[[*X(p), U(WIDE)] for p in FALLS], bridges=[[X(a), X(b), U(w)] for a, b, w in BRIDGES])
         disc(CRANE, .7, 0)
@@ -518,7 +514,7 @@ def data(name, app):
 
 if __name__ == '__main__':
     app = next((a for a in sys.argv[1:] if a.endswith('.html')), None); want = [n for n in ZONES if n in sys.argv] or list(ZONES)
-    plan(); yards(); walls(); outdoors()
+    plan(); me = sys.modules[__name__]; PEOPLE += keep_clear(); homes.yards(me); homes.grounds(me); walls(); outdoors()
     print(len(HOUSES), 'houses;', sum(bool(h['room']) for h in HOUSES), 'open; one over another:', clash() or 'none')
     if 'plan' in sys.argv: [glance(n) for n in want]
     else:

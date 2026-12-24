@@ -1,10 +1,11 @@
-# Dos gremios más: aventureros y artificieros
+# Los otros gremios: aventureros, artificieros y ladrones
 
 Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en propuesta y sin construir.**
 
 ## Decidido por el dueño
 
-- Dos gremios que **no dependen del karma**, para dar más tareas y más líneas de progresión, y un mundo más vivo. La magia no es solo de los magos.
+- **Cambio (24 de diciembre): los aventureros sí miran lo que eres.** No aceptan a un mago malvado, y si te vuelves uno te echan. A cambio hay otro gremio para quien va por ese lado (más abajo). Artificieros y cartógrafos siguen siendo para todos.
+- Dos gremios aparte de las torres (al principio, los dos fuera del karma), para dar más tareas y más líneas de progresión, y un mundo más vivo. La magia no es solo de los magos.
 - **Aventureros:** como en el anime. Gente de distintas clases, edificio de un par de pisos, tablón con misiones (cazar una bestia que ha aparecido, recolección que sea interesante y no «tráeme diez plantas»), rangos y recompensas propios. Lo ve en el mercado, junto a la taberna; si no, en los muelles.
 - **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no es de daño**: cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
 - Nada de equipo al azar, como ya estaba decidido.
@@ -16,10 +17,12 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 | Gremio | Pregunta | Se mueve con |
 |---|---|---|
 | Alba y Ceniza | Qué eres | Karma |
-| Aventureros | Qué haces ahí fuera | Rango, por encargos |
+| Aventureros | Qué haces ahí fuera | Rango, por encargos. No si eres malvado |
+| Ladrones (dueño, 24 de diciembre) | Qué haces cuando nadie mira | Rango, por golpes |
 | Artificieros | Qué sabes hacer con las manos | Recetas |
+| Cartógrafos (dueño, 24 de diciembre: `cartografos.md`) | Qué conoces del mundo | Mapas |
 
-- Se puede estar en los dos nuevos a la vez, y en uno de magia. Tu fama en la ciudad sí cuenta: te hablan distinto, pero no te cierran la puerta.
+- Se puede estar en varios a la vez, y en una sola torre. Los únicos que se excluyen son aventureros y ladrones. Con los artificieros tu fama en la ciudad cuenta: te hablan distinto, pero no te cierran la puerta.
 - **Se alimentan:** los aventureros te mandan a sitios de donde sale el material raro, los artificieros hacen con él una herramienta, y la herramienta te deja llegar a otros sitios.
 
 ## Gremio de aventureros
@@ -33,7 +36,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 **Tres clases de encargo**
 - **Cacerías.** Una bestia con nombre, que no es una criatura con más vida: tiene una rareza. Primero sigues su rastro y ves qué deja (hierba quemada, un charco helado en pleno verano), y con eso sabes de qué está hecha y qué hechizos llevar. Usa el bestiario y las naturalezas; cada una tiene su página.
 - **Traer algo difícil de traer.** Lo interesante es el camino, no la cantidad: una brasa que se apaga si corres, un cristal que se derrite y hay que mantener frío, una flor que solo se abre donde ha caído un rayo.
-- **Gente.** Escoltar, buscar a un grupo que no volvió, trazar el mapa de un sitio (es el gremio al que más le va el mapa que se aprende).
+- **Gente.** Escoltar, buscar a un grupo que no volvió. (Trazar mapas pasa a los cartógrafos, `cartografos.md`.)
 
 **El tablón** mezcla encargos diseñados, que salen una vez, con otros que se renuevan al volver de una salida. Pocos a la vez, para que elegir importe.
 
@@ -42,6 +45,51 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 **Los otros aventureros** son un reparto fijo, no figurantes: una guerrera, un arquero, una sanadora, un pícaro. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío.
 
 **El dinero entra con este gremio:** es donde tiene sentido cobrar. Se gasta en materiales, carros y posada.
+
+**Cuándo te echan** (propuesta): por lo que se sabe de ti, no por lo que eres. El juego ya guarda las dos cosas por separado, el karma y la reputación de cada sitio. Un mago oscuro discreto puede llevar la chapa mucho tiempo, hasta que alguien habla. Primero te avisan, como hace Harl en Hollowmere, y luego te la quitan. Se recupera arreglando tu nombre en la capital.
+
+## El gremio de ladrones: la contrapartida
+
+**Idea del dueño, 24 de diciembre. Decidido que lo haya; el oficio y el nombre están abiertos** (él dijo asesinos, ladrones o las dos cosas).
+
+- **Es lo que tiene quien no puede ser aventurero** por haberse vuelto malvado.
+- **Su sede es la casa grande del pueblo de los forajidos** (`asentamiento.md`), y el jefe del pueblo es el jefe del gremio.
+- **Contratos de otro tipo.**
+- **El pueblo se recupera un poco** según trabajas para ellos y se enriquecen: de las chabolas a casas sencillas de madera. Nunca una ciudad como la tuya. Un pueblo de forajidos en toda regla, de los que da mal rollo entrar.
+- **Puedes acabar quedándote con el gremio.**
+
+**Propuesta mía:**
+
+- **Que sean ladrones, con algún asesino entre ellos.** Matar y arruinar por encargo ya es lo del Círculo. Robar es algo que el juego no tiene, y ya había notas para ello: entrar en las casas por el tejado (`capital.md`) y bajar de noche sin que te vean (`zona-cantera.md`). El asesino es uno con nombre, y te ofrece otra clase de trabajo.
+- **Un nombre corto: la Cofradía.** Así se llamaban entre ellos los ladrones de Sevilla en Cervantes. Falta el inglés.
+- **Tres clases de golpe,** cada una reflejo de las de los aventureros:
+
+| Aventureros | Ladrones |
+|---|---|
+| Cazar una bestia con nombre | Robar algo con nombre, y primero averiguar cómo se entra |
+| Traer algo difícil de traer | Pasar algo sin que lo vean los guardias |
+| Ayudar a gente | Engañar a alguien, o sacarlo de una celda |
+
+- **Lo que cuenta es que no se sepa.** El karma cae siempre, y la reputación solo si alguien te ve. Un golpe limpio paga más.
+- **Lo robado no es equipo:** dinero, libros, runas, o un artefacto con su historia.
+- **Te aceptan por lo que opinan de ti los forajidos.** El juego ya lleva esa cuenta aparte de la de la gente de los caminos.
+- **Te encuentran ellos.** Los contrabandistas del faro de la marisma, si aceptas su parte, o alguien a quien soltaste.
+- **Cómo te quedas con el gremio: robándoselo al jefe.** Manda quien lleva la llave de la casa grande, y hay que quitársela sin que se entere. En el Círculo el puesto se toma por la fuerza; aquí, con las manos.
+- **Es de donde saca dinero un mago oscuro.** El dinero entra con los aventureros, y a él no lo dejan pasar. Los dos gremios no deberían llegar muy separados.
+- **Los campamentos de los caminos te dejan en paz** si eres de los suyos.
+- **El pícaro de los aventureros salió de aquí.** Si liberas el pueblo, sabe por dónde se entra. Si eres ladrón, es el primero que sospecha.
+
+**El pueblo, según les va:**
+
+| Cómo les va | Qué se ve |
+|---|---|
+| Al principio | Chabolas, barro, y la casa grande medio en pie |
+| Tras unos cuantos golpes | Casas de madera sin pintar, un almacén siempre cerrado, alguien vigilando desde un tejado |
+| Contigo de jefe | Se apartan al verte pasar. Las ventanas se cierran, y nadie dice tu nombre en alto |
+
+Se usa el mismo plano que el pueblo de la luz en sus primeros rangos, con otras casas en los mismos solares.
+
+**Si liberas el pueblo,** el gremio pierde su casa. Quien sea de los dos bandos tiene que elegir: ese día se acaba uno de ellos.
 
 ## Artificieros: es la Rueda
 
@@ -65,6 +113,23 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 1. Una herramienta hace algo cómodo o algo nuevo. Nunca sube el daño ni un porcentaje.
 2. Conjurar siempre es más fuerte. El farol alumbra menos que tu fuego fatuo.
 3. Pocas y con nombre: unas quince o veinte en todo el juego, y un cinturón con tres ganchos. Elegir qué llevas es parte de la gracia.
+
+**Artefactos (decisión del dueño, 24 de diciembre).** El botín del juego, al menos de momento, son artefactos: tanto los que fabricas como los que te encuentras por el mundo, al estilo de los amuletos de Hollow Knight.
+
+**Malditos y benditos (dueño, 24 de diciembre).** Los que se consiguen solo con una acción buena o mala de karma. Tener unos es no tener los otros, y está bien: hace única cada partida. Los primeros, en la misión del farero (`zona-marisma.md`).
+
+**Los dos igual de buenos** (dueño, 24 de diciembre). El nombre solo dice cómo se consiguió. Nada de que el maldito sea más fuerte a cambio de una pega: al jugar la pega acaba dando igual, el maldito sale roto y el bendito sabe a poco. Que sean cosas chulas, sin romper el juego; alguno muy fuerte, si acaso, hacia el final.
+
+**Propuesto por Claude sobre eso:**
+- **Van por parejas:** donde hay uno maldito hay uno bendito, nacidos de la misma decisión y del mismo calibre.
+- **Prueba para cualquier artefacto, antes de darlo por bueno** (de dos fallos que vio el dueño): que no resuelva los puzles que vienen justo después, y que no deje inútil otro que ya exista o esté pensado. Por eso la campanilla ya no mueve la marea y la luz que nadie nota se queda en el farol de los artificieros con corazón de planta.
+
+**Cómo lo haría (propuesta):**
+- **Un solo sistema:** los fabricados y los encontrados van en el mismo cinturón, con las tres reglas de arriba.
+- **Los encontrados son únicos y raros,** no se pueden fabricar y cuentan de dónde salen. Los fabricados llevan tu corazón, así que cambian con tu elemento.
+- **Unos se usan y otros solo se llevan.** Los que se usan tienen su dirección de la cruceta; los que solo se llevan no gastan botón.
+- **Se empieza con un gancho** y los otros dos se ganan.
+- Los cofres siguen dando runas, que son para los hechizos. Los artefactos son para ti.
 
 **Ideas de herramientas**
 - **Farol de cinturón:** luz siempre encendida.
@@ -100,12 +165,13 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 
 1. El barrio de los talleres y los cinco encargos.
 2. Su misión, con el primer farol, y la cloaca.
-3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos.
+3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos. El de ladrones, cuando exista el pueblo de los forajidos y haya sigilo.
 4. La Rueda entera: la sala de forja con sus turnos, banco, recetas, cinturón y más herramientas, ya con materiales que traer.
 
 ## Cuidado con
 
 - **La recolección en cantidad.** Si cada receta pide muchas cosas, se vuelve una lista de la compra. Uno o dos materiales por herramienta, cada uno con su historia.
-- **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho.
+- **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho. Para uno que se use en combate, como la campanilla de la marisma, mejor apretar el stick derecho, que también está libre: con la cruceta sueltas el de andar.
 - **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
+- **El sigilo.** Las criaturas te notan solo por la distancia, no por si te ven, así que hoy no hay manera de esconderse. Lo estrena la noche de la cantera (`zona-cantera.md`), y los ladrones van detrás.
 - **La guarda de los gremios** en la partida admite uno solo hoy; hará falta que admita varios.

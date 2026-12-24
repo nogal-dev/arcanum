@@ -53,7 +53,7 @@ Para que las dos cosas no se confundan, cada una cambia algo distinto:
 
 **Puesto en la v0.112:** el oeste es rojo y su casa violeta es la que da al patio escondido; los talleres son pardos y de pizarra, y el tejado verde azulado es el de la Rueda.
 
-El Cartógrafo ya tiene paja, tablilla y pizarra. **La teja solo le sale roja:** hay que pedirle que admita color. De momento la tiñe nuestra herramienta.
+El Cartógrafo ya tiene paja, tablilla y pizarra. **La teja solo le sale roja:** hay que pedirle que admita color. De momento la tiñe nuestra herramienta. **Hecho en el Cartógrafo v1036** (`col` en `roofPoly`: un color libre, o `nat`, `red`, `violet`, `blue`, `green`). Probado con nuestros nueve colores: los fríos ganan, los cálidos mezclan demasiado el tono y parecen de retales. Corregido, y vale; sale en la versión siguiente a la v1036. Hasta entonces se queda nuestro tinte (`dye` en `town.py`), y al cambiar se quita.
 
 ## Lo que se ve mal hoy
 
@@ -63,7 +63,7 @@ El Cartógrafo ya tiene paja, tablilla y pizarra. **La teja solo le sale roja:**
 | Las escaleras parecen chapa ondulada y van rectas en calles en diagonal | Escalera que sigue la calle | Hechas |
 | Entre las casas y la calle quedan triángulos de tierra | Jardines, huertos, patios con losas y porches | Hechas |
 | Casi todas las casas son un rectángulo con su tejado | Azoteas, buhardillas, tragaluces, porches y entradas de piedra | Hechas |
-| Las casas pegadas se cortan a cuchillo | Casas en hilera: juntas, cortafuegos y alturas distintas | Hechas (v1027); falta el chaflán de las esquinas |
+| Las casas pegadas se cortan a cuchillo | Casas en hilera: juntas, cortafuegos y alturas distintas | Hechas (v1027), y el chaflán de las esquinas (v1029: `rcnw`, `rcne`, `rcse`, `rcsw`, de 1 o 2 casillas) |
 | Suelos que se repiten, farolas de lado, barcas y grúa viejas | Volver a sacar los mapas | Hechas |
 | Los edificios grandes son mucho mayores por dentro que por fuera | Más solar: la fundición, la Rueda, el soplador y la casa de pruebas | Es cosa nuestra |
 | Ninguna casa tiene piso de arriba | Pisos y escaleras por los que se anda (`pisos.md`) | **Pedidas, después de las hileras** |
@@ -72,10 +72,12 @@ El Cartógrafo ya tiene paja, tablilla y pizarra. **La teja solo le sale roja:**
 
 ## Orden
 
+**Antes que lo que queda de esta lista van las zonas de fuera** (dueño, 24 de diciembre): `zonas.md`.
+
 Antes decía que la capital se volvía a dibujar una sola vez. **Lo cambio:** los mapas los saca una herramienta, así que repetirlos es barato. Se puede empezar por lo que ya está sin esperar a las hileras.
 
 1. **El terreno, con las casas ya giradas** (v0.112, **hecho en los dos barrios**). El juego aprende muros en curva, escaleras en cualquier dirección y la regla del pretil: donde lo hay, no se salta. Los dos barrios salen con muros, escaleras, suelos, farolas y barcas nuevos. **Queda** volver a sacar Hollowmere, la cantera, la Subida y las catacumbas, que usan los mismos suelos. Las casas de hoy sirven para esto; no depende de nadie.
-2. **Las casas** (v0.113). Hileras, porches, esquinas, azoteas, jardines y patios, manzana a manzana. Los edificios grandes, con más solar.
+2. **Las casas** (v0.113, **hecho en los dos barrios**; plan y resultado al final). Hileras, porches, esquinas, azoteas, jardines y patios, manzana a manzana. Los edificios grandes, con más solar.
 3. **Los pisos** (v0.114). Unas diez de las casas que se abren tendrán planta de arriba, y alguna, terraza a la que se sale. Las primeras: la posada, con su cama arriba; la casa que atraviesas para subir, que saldría a la calle alta por el primer piso; y las de Linnet y Sorrel, para que vivan encima de su taller.
 4. **Las piezas de las misiones** (v0.115). Lo que hoy dibuja el código, con el arte del Cartógrafo donde gane. Lo que cambia sin parar, como el vidrio blando o los sorbos, seguirá moviéndolo el código sobre su dibujo.
 5. **La versión para jugar.** Te doy una sola lista: qué mirar, en qué orden y qué dudas tengo.
@@ -87,4 +89,24 @@ Antes decía que la capital se volvía a dibujar una sola vez. **Lo cambio:** lo
 - **Las casas con nombre no se mueven.** Misiones, encargos y gente están puestos por casillas. Solo cambian de sitio los edificios que crecen, y eso obliga a recolocar a sus vecinos y repasar esas misiones.
 - **Entre casa y calle seguirá quedando algún hueco,** aunque giren. Que no todos sean un jardín: también leña, tendederos, gallinas, mesas de taberna o el trastero de un taller, según el barrio.
 - **Más pretil es menos atajos.** Solo en miradores y zonas ricas, como ya se decidió.
-- **El rendimiento.** Con las casas giradas (v0.112) el barrio oeste va a 180 imágenes por segundo y los talleres a 104, con el ordenador ocupado; antes los talleres iban a 60. Hay que volver a medir con las hileras.
+- **Las personas también (Cartógrafo v1035, 24 de diciembre):** lo que llevan va cogido en la mano, de frente y desde arriba. Cambian 82 de nuestras 84 y sus retratos (no los magos). **Dentro desde la v0.113** (`people.cjs`: las listas de siempre, más `foes`, `guild`, `ash` y `town`). **Antes hace falta** que tres puedan ir con las manos vacías (Tam, Nit trabajando y la niña del vidrio): el código les dibuja los brazos encima, y el recorte que les quitaba la pelota (`wipe`) ya no sirve. **Ya está, en el Cartógrafo v1037:** `held: 'none'` en `person`, en vez de `wipe` en `people.cjs`. En esa misma cambian de dibujo, con las mismas medidas y sólidos, el cofre de runa, la palanca, la barra y el apoyo de los conjuros, el farol de la niebla, los faroles de mano y colgado, tiendas, hoguera, sacos, huesos, pinchos y los objetos de los campamentos y del castillo en ruinas: volver a sacarlos y comparar antes de meterlos (`runes.cjs`, `conjures.cjs`, `troubles.cjs`, `camp.cjs`, `ash.cjs`, y la ciudad con `fresh`). El único sólido que cambia es el carro volcado de los campamentos: de 1,8 × 2,7 a 1,6 × 2,4 casillas.
+- **Los muros han cambiado de dibujo (Cartógrafo v1030):** las mismas medidas, sólidos y nombres, pero cada muro enseña su parte de arriba con su material. **Hecho en la v0.113:** los dos barrios y los edificios con mapa propio (`halls.py`), por dentro y por fuera los mismos muros.
+- **El rendimiento.** Con las casas giradas (v0.112) el barrio oeste va a 180 imágenes por segundo y los talleres a 104, con el ordenador ocupado; antes los talleres iban a 60. Con las casas nuevas (v0.113): 236 el oeste y 126 los talleres, con el ordenador tranquilo, así que no se comparan del todo.
+
+## Plan de las casas (v0.113)
+
+Propuesto y aprobado el 24 de diciembre. **Construido en los dos barrios** (`tools/carto/homes.py`). La prueba con dos manzanas: `capital/houses-west.jpg` y `capital/houses-works.jpg`.
+
+**En qué cambió al construirlo.** El soplador no se movió, solo creció hacia atrás. Los toldos no se pisan tampoco en las casas que se abren: van al lado de la puerta, con su género debajo. Las tejas de color son ya las del Cartógrafo (v1038), sin teñir por nuestra cuenta.
+
+1. **Ninguna casa es una caja.** Seis formas que se reparten: entera, en L con patio, con la parte de atrás más baja y terraza encima, con un lado en azotea, toda azotea, y de esquina (cuatro aguas y chaflán). De una a tres alturas; las altas dan sombra a los tejados de al lado.
+2. **La entrada se ve.** Escalones de piedra, porche de madera o toldo de tienda, y alguna solo con su puerta. Salen una casilla a la calle. En las cerradas el porche y el toldo no se pisan; en las que se abren, sí, y su tejadillo se quita como el tejado.
+3. **Cada casa tiene su trozo de atrás:** huerto, jardín, patio, taller o corral, según el barrio y el dinero.
+4. **Adiós a las tiras de tierra** en los cabos de las manzanas: acera de losas, con macetas, cajas y bancos.
+5. **El dinero se lee.** Cuesta arriba, más pisos, piedra y azoteas con mesa; abajo, madera, leña y gallinas.
+6. **Un patio de vecinos por barrio,** al que se entra por un pasadizo, con pozo, ropa tendida y gente que habla (rumores).
+7. **La avenida de los árboles** es un paseo, con su camino en medio.
+8. **Los edificios grandes:** la fundición pasa de 13×9 a 13×14, con nave, taller de modelos, horno y patio de carga; el soplador, de 10×8 a 10×14, de calle a calle, con patio. La casa de pruebas crece hacia arriba, porque a los lados tiene la cantina y detrás el muro de la terraza. La Rueda crece cuando se haga por dentro.
+9. **Las casas con nombre no se mueven.** Las diez que tendrán planta de arriba salen ya con su altura y su terraza, para no rehacerlas en la v0.114.
+
+La avenida de la muralla de fuego, el patio de los hornos y los tejados que avisan (la casa violeta y la Rueda verde) siguen igual.

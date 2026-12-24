@@ -161,6 +161,8 @@ The owner's rule from the farmhouse: every trouble needs two or three good answe
 - Scripted troubles are placed, teach the idea near the village, write a deed with two pictures the first time they end, and have a named person who remembers.
 - Random recurring ones (out in the zones) only show the small reward card: no deed, no pictures.
 - When they appear was left open: probably a mix.
+- **The named ones will happen only once** (owner, 24 December; not built, today they come back after five minutes): the scripted one teaches its kind, and its person is the one who remembers and may one day come to live in your village (`asentamiento.md`). After it, that kind can turn up again on the road with nameless people, for a little extra mastery or the like.
+  - To mind when it is built: a named one lost stays lost, so its ruins need an end (the "new house, smaller" of the memory lines). The Circle's contract "Ashes" asks today for a trouble let fall on purpose; the owner has changed it so that you start one yourself (`torres.md`), so it no longer hangs on finding one. Change the contract first or at the same time.
 - The owner also wants the reward breakdown always visible, one line per part ("not showing it is stealing joy from the player"). Karma will be a line there too.
 
 **Karma, what the owner said:**
@@ -292,15 +294,16 @@ The owner spent the weekend thinking about where the game goes; almost every ide
 ### The capital and the cities of the elements (owner, 23 December)
 
 - **The second ring waits** until the owner has gone over the first ring's zones with the Cartographer. Whether the world is a ring at all is open: six derived zones, plus one of light and one of darkness, may not sit well round four. My suggestion, not decided: think in centres with their roads (Hollowmere, the capital) instead of rings.
+- **The zones outside are ours to design** (owner, 24 December): not the Cartographer's generator nor its scenes, which are limited by being for D&D tables. It makes the pieces; the places are thought out and put together here, one at a time, before going on with the capital. Bigger and of different sizes, dungeons far from the village ("with four next door it's odd they never attacked it"), and each place built round what is in it: nobody plants a field beside a volcano. Rules, what must stay and sizes in `docs/zonas.md`.
 - **The capital comes first:** a hill in terraces beside the Sunward Tower, of our own design like the dungeons, and big, a large map you play in, made section by section. Everything is in `docs/capital.md` (what the owner decided and what is only proposed are kept apart there). The Cartographer's generated city is right for a D&D table, not for this game; Hollowmere, generated too, gets its own going-over later.
 - **Cities of the elements** (owner's idea; for later, "I think yes"): besides the capital, cities given to an element. Theirs so far: earth, in the mountain, with dwarves; plant, in the forest, with elves; water, on the lake, islands joined by bridges, with aqueducts (left out of the capital: from straight above, one crossing over roofs reads as a river); wind, in the gorge, hanging bridges with currents of air passing underneath. The last two are the sketches that lost to the hill as the capital.
   - My notes, not decided: a city could be what gives each element's region its centre (its wilds, its city, its dungeon), which would also settle how the second ring is laid out. They should differ in size, from a real city to a hamlet, and no people should be only one element: the capital mixes them all.
 
 - **Up on the roofs** (owner, 23 December; after the lamps mission): houses with roof terraces and gardens asked of the Cartographer (villages get at most one or two, or a small vegetable patch), and later a city you can cross over its roofs: chests on terraces, a way onto the battlements, jumping from a high quarter onto the roofs of the one below, and houses a dark mage can break into from above. Details and my notes in `docs/capital.md`.
 
-### Two guilds outside karma (owner, 23 December; decided, not built)
+### More guilds (owner, 23 December; decided, not built)
 
-Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed.
+Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed. **Changed by the owner on 24 December:** the adventurers do not take an evil mage, and throw you out if you become one; the counterpart is a guild of thieves (or assassins, still open) in the outlaws' town. Artificers and cartographers take anyone.
 
 ### Dungeons of our own (owner, 20 December)
 
@@ -337,7 +340,7 @@ Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart
   - **Carts,** with carters in villages and towns. You pay. At first a cart only takes you to neighbouring villages (directly connected). Once you know a farther village, any cart can take you there, still paying. So money will come (there is none yet).
   - **Later, magic:** wind, from some point, lets you fly between nearby places for free, never across half the map.
   - **Later, portals:** free, at places that aren't villages (a dungeon's entrance and the like). Carts are for villages, which are safe; portals leave you at the interesting places outside them.
-- **Gear** (since 23 December, tools for sure: an artificers' guild with recipes, `gremios.md`): what the owner does not want is random gear: no random stats rolled better or worse, no random loot drops. Fixed, designed gear made for a mage may come one day. Never swords or the like: your class is being a mage, and the game is about magic, even though some enemies (outlaws) fight with blades and bows.
+- **Gear** (since 23 December, tools for sure: an artificers' guild with recipes, `gremios.md`): **loot is artifacts** (owner, 24 December), both made and found in the world, fixed and named, like Hollow Knight's charms, and some of them cursed or blessed, got only by a dark or a good deed ("having it all" is about your own magic: what hangs on karma or on others, such as an artifact or a form that only one school teaches, can be missed for ever); what the owner does not want is random gear: no random stats rolled better or worse, no random loot drops. Fixed, designed gear made for a mage may come one day. Never swords or the like: your class is being a mage, and the game is about magic, even though some enemies (outlaws) fight with blades and bows.
 
 ### A map that you learn (idea, 16 December)
 
@@ -452,6 +455,7 @@ Choices made while building, open to change once played: climbing in is the inte
 - Nobody walks about with a book open in one hand all their life: it hangs from the belt by a leather strap, flies to your hand as if by magic when it is needed, opens there, and goes back the same way.
 - **How the real drawings must be** (`docs/libro-cinturon.jpg`; the stand-ins lean the book, which is wrong seen from above). It hangs with its spine up and its pages down, so only the spine is seen. It comes out straight ahead like that, then lies down on your hand turning counterclockwise as you see it from behind: the spine ends on the left, the pages on the right, and it opens as any book does. Never drawn leaning. The request for the Cartographer is `para-cartografo-grimorio-cintura.md`, in its folder (sent on 23 December).
 - The book in your hand is the menus' grimoire made small (`docs/libro-piezas.jpg`): the slim spine with its gold ribs, brass corners with rivets, the clasp of its own leather, the edges of the leaves at the sides, the gold circle, the spine showing in the middle when open; its pages stay blank. The texts, buttons and the three section ribbons belong to the menus only. **When the menus' book changes, this one follows.**
+- **The real drawings are ready, not in the game yet** (Cartographer v1038, 24 December). `CARTO.grimoire({piece, age 1–3, layer 'leather' | 'rest' | 'all', col, px})`: spine, belt, beltEmpty, cover, clasp, claspLoose, open, inner, page. 'leather' is grey with its body at #c4c4c4: multiplied by colour × 255/196 it comes out exactly that colour. All of an age share a square frame whose middle is the book's; inner turns left and page right about it. `palms` gives `hip`: the hanging spine's middle goes at hip + side × (0.07 + half the spine) squares, at the hip's height, and beltEmpty there while the book is in your hand. Also `wpose` 'walk' 1–3 (step 1, 3, 2, 3) and 'idle' 1–3; from idle to walking the hands move out, so ease it here.
 - Also asked for: a calm walk with the hands free (at first the still pose is used for walking too).
 
 ## Rumours (owner, 23 December, v0.109)

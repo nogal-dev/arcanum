@@ -20,6 +20,7 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
 - **Un canal alto** sale del de los talleres, cruza los jardines y la academia por la terraza de en medio y se une al de los muelles.
 - **Otro canal alto en el norte** (dueño, 23 de diciembre): sale del canal del barrio de los pueblos, por la misma terraza de en medio. Va pegado a las casas, con escalones y pequeños embarcaderos donde los vecinos lavan la ropa. El de los jardines es el bonito y cuidado; este, el que se usa.
 - **Los muelles tienen agua:** su terraza más baja es ya puerto, con salida a un río o un lago y tráfico de barcos.
+- **Se puede entrar en la ciudad por el puerto** (dueño, 24 de diciembre), en barco desde el faro de la marisma (`zona-marisma.md`). Que haya varias maneras de llegar al mismo sitio, y no solo la puerta del mercado. Los barrios cerrados siguen cerrados, y cada uno se abre como se abra. **Ojo al construirlo:** hoy todo supone que entras por la puerta (la misión de las farolas, y las estacas de los talleres que se quitan con ella), así que los muelles tienen que tener salida al mercado desde el primer día.
 - **El agua nace en un manantial** en lo alto de la colina, en la Corona, y de él salen los tres canales. Sin acueducto: visto desde arriba parece un río que cruza por encima de las casas. Los acueductos se guardan para la ciudad del agua.
 - **Magos oscuros infiltrados** en el barrio viejo, con una base escondida: una casa, una trampilla y salas debajo. No es una mazmorra.
 
@@ -64,7 +65,7 @@ Lo de abajo es el plan anterior; donde choque con esto, vale esto.
 
 Un mapa de 116 por 134 casillas (12 son el campo de fuera); la parte jugable es un tercio mayor que Stormcrag. Cambio del dueño sobre el primer plano: **el mercado va atravesado**, a lo largo de la terraza, y lo rodea una sola fila de casas.
 
-**Hecho (v0.95):** 72 casas, 17 con interior y puerta (la posada, los establos, el cuartel, la torre de la campana, la lonja, los baños, cinco tiendas, tres viviendas, la casa de paso del mercado al patio escondido y la que sube la terraza por dentro). Muralla con torres, tres terrazas, gente que pasea y 19 vecinos con quienes hablar. Se entra por el camino del este del Alto. **Desde la v0.112 lo dibuja `tools/carto/city.py`**, que tiene el plano de toda la colina: cada barrio es una ventana de ese plano, y las casas miran a su calle (`capital-acabado.md`). Volver a sacar un barrio lleva unos dos minutos. Con las parcelas nuevas son unas 125 casas, las mismas 17 abiertas.
+**Hecho (v0.95):** 72 casas, 17 con interior y puerta (la posada, los establos, el cuartel, la torre de la campana, la lonja, los baños, cinco tiendas, tres viviendas, la casa de paso del mercado al patio escondido y la que sube la terraza por dentro). Muralla con torres, tres terrazas, gente que pasea y 19 vecinos con quienes hablar. Se entra por el camino del este del Alto. **Desde la v0.112 lo dibuja `tools/carto/city.py`**, que tiene el plano de toda la colina: cada barrio es una ventana de ese plano, y las casas miran a su calle (`capital-acabado.md`). Volver a sacar un barrio lleva unos dos minutos. Con las parcelas nuevas son unas 125 casas, las mismas 17 abiertas. **Desde la v0.113** cada una tiene su forma, su altura, su entrada y su trozo de atrás, y hay un patio de vecinos entre la puerta y la posada.
 
 **Falta aquí:** los encargos, los carros de pago, bajar por la reja del patio, y guardias que actúen contra ti como en Hollowmere. Las dos avenidas están cerradas con estacas hasta que haya otro barrio al otro lado.
 
@@ -74,13 +75,13 @@ Un mapa de 116 por 134 casillas (12 son el campo de fuera); la parte jugable es 
 
 ## Dos gremios más (dueño, 23 de diciembre; sin construir)
 
-Aventureros, en este primer barrio, y artificieros, que son la Rueda de los talleres. Ninguno depende del karma. Todo está en `gremios.md`.
+Aventureros, en este primer barrio, y artificieros, que son la Rueda de los talleres. Los artificieros aceptan a cualquiera; los aventureros, no a un mago malvado (cambio del dueño, 24 de diciembre), que tiene su propio gremio en el pueblo de los forajidos. Todo está en `gremios.md`.
 
 ## Orden
 
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
 2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-cloaca.md`).
-   - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112).
+   - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112), y las casas también (v0.113).
 3. Barrio de los pueblos.
 4. Barrio viejo, con la base escondida.
 5. Muelles.

@@ -132,17 +132,18 @@ const PAPERS := [
 		"text": "Fortieth storm.\n\nForty times the lightning has struck the same rod, up by the bridge. Never the tower. Never the bell.\n\nA rod takes the lightning somewhere. I followed it as far as the parapet, and there it goes into the wall.\n\nThere is nothing behind that wall. Three different people have told me so, without my asking."},
 	{"id": "shift", "rumour": "tank", "zone": "deep1", "at": [56.4, 78.6], "kind": "note", "turn": -.3, "from": "A page from the shift book, in Stoneheart Deep",
 		"text": "Night shift.\n\nThe foreman had us hang the tank again, over the small door. Empty. He says the door opens for anyone who can fill it, and he says it laughing: water runs out through the seams, and stones don't fit through the mouth.\n\nI don't like that man's jokes."},
-	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [111.66, 79.29], "kind": "notice", "turn": 0.09, "from": "A notice, by the gate of the proving house",
+	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [112.62, 79.38], "kind": "notice", "turn": 0.09, "from": "A notice, by the gate of the proving house",
 		"text": "WANTED\n\nShields that nobody has broken yet.\nAny make, any size.\nBring your own arm.\n\nStane, the proving house"},
-	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [98.96, 77.44], "kind": "notice", "turn": 0.2, "from": "A notice, on the wall of the canteen",
+	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [101.71, 77.99], "kind": "notice", "turn": 0.2, "from": "A notice, on the wall of the canteen",
 		"text": "TODAY: soup.\nTOMORROW: soup.\n\nIf it rains, more soup.\n\nComplaints about the roof: to Madda, at the kilns. Tell her I'm still waiting.\n\nHollis"},
 ]
 
-## Where two people stand talking in each zone, in squares, and which way they face each other; off the walkers' routes.
+## Where two people stand talking in each zone, in squares, and which way they face each other; off the walkers' routes. The last of each
+## of the capital's is in the court its neighbours share.
 const SPOTS := {
 	"hub": [[28.2, 26.9, .15], [47.4, 24.2, 2.6]],
-	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78]],
-	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [89.0, 71.9, .4]],
+	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78], [44.6, 64.0, .1]],
+	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [89.0, 71.9, .4], [56.98, 32.09, .97]],
 }
 const LOOKS := {
 	"hub": ["villager", "elder", "villager_f", "carpenter"],

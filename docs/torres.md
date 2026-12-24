@@ -1,0 +1,65 @@
+# Las dos torres, rehechas (borrador)
+
+La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.**
+
+## Decidido por el dueño (24 de diciembre)
+
+- **Las torres y sus ramas cambian,** con más misiones que los tres encargos de hoy.
+- **Cuatro rangos y un título, y se quedan así.** Ninguno más.
+- **Al tercero se llega fundando tu pueblo** (`asentamiento.md`): ya tienes algo que proteger. Vas con magos de la torre, y con aventureros si tienes rango con ellos.
+- **Cada rango cuesta un poco más que el anterior.** Los números se ajustan cuando haya más misiones, no antes, para no hacerlo dos veces.
+- **Gran Maestro es el final del arco:** hay que repeler a los magos enemigos, y sin ti no se habría podido.
+- **En la Orden, el anterior te cede el puesto. En el Círculo se lo quitas,** o lo matan y te lo quedas tú.
+- **El ataque pasa primero por tu pueblo,** y la gente con la que has hecho amistad te ayuda. Así, haberlo construido sirve para algo más que tener una base.
+- **Ser Gran Maestro no es el final.** Habrá cosas solo para él, y la misión final del juego lo pide (`final.md`).
+
+## Los rangos
+
+| | Orden Solana | Círculo de Ceniza | Cómo se llega |
+|---|---|---|---|
+| 1 | Aprendiz | Iniciado | Te admiten |
+| 2 | Hermano o Hermana | Adepto | Encargos |
+| 3 (nuevo) | **Custodio o Custodia** | **Heraldo o Heralda** | **La misión que funda tu pueblo** |
+| 4 | Maestro o Maestra | Señor o Señora de Ceniza | Un ascenso que pone a prueba tu pueblo |
+| Título | Gran Maestro o Gran Maestra | Archimago o Archimaga | El final del arco |
+
+- **Custodio** es quien tiene algo a su cuidado, y desde esa misión lo tienes. El rango y el pueblo se explican el uno al otro.
+- **El título no pide número de encargos ni karma extra** (propuesta). Lo da la historia, una vez.
+
+## El final del arco (el detalle, propuesta)
+
+**Cada torre lo resuelve a su manera,** como ya dicen hoy sus dos jefes:
+
+- **Solenne:** «La luz no es un regalo. Es trabajo». **Cede el puesto,** porque lo has trabajado. Sigue viva, con su página en Relaciones, y puedes ir a pedirle consejo.
+- **Noctis:** «El poder no se da, se toma». **No lo cede: se lo quitas,** o cae en el ataque y lo tomas antes que otro. Ya te lo había dicho.
+
+Así las dos ramas acaban en el mismo sitio sin ser la misma escena, y no hace falta matar a nadie en la Orden para que tenga peso.
+
+**El ataque, en dos partes:**
+1. **Primero llegan a tu pueblo:** al de la luz porque está en el camino, y al oscuro porque por fin lo encuentran. No es el primero que sufre: antes habrá al menos uno, para que sepas defenderlo (`asentamiento.md`).
+2. **Luego, la torre.** En la Orden se defiende hacia arriba, piso a piso; en el Círculo, hacia abajo. La gente que has reunido viene a ayudar, y se nota a quién ayudaste y a quién no.
+
+**Mandar tiene que cambiar algo,** o el título sería solo una palabra. Pocas decisiones y grandes, nunca llevar las cuentas. Por ejemplo, en la Orden: qué hacer con la gente a la que encierra por sospechosa, como en la avanzadilla de `asentamiento.md`.
+
+## Encargos
+
+### Cenizas (Círculo), cambiado por el dueño el 24 de diciembre
+
+Hoy pide que dejes acabar mal un apuro que ya existe. **Pasa a ser uno que empiezas y terminas tú.** Morrow no te da una orden, te lo deja caer: «He oído que hay un hombre que vive en una casa de madera. Qué mala pata sería que alguien soltara un hechizo de fuego por allí cerca».
+
+**El detalle, aprobado por el dueño** (24 de diciembre):
+
+- **No te dice el elemento ni dónde exactamente.** Lo entiendes tú, como con los rumores. Vale lo que tenga sentido: fuego o un rayo contra una casa de madera.
+- **Al prender empieza un apuro normal,** con su dueño saliendo a pedir ayuda. Llegan vecinos a apagarlo, y tienes que quedarte a que acabe mal.
+- **Te puedes arrepentir.** Si lo apagas, fallas el encargo, y ese hombre te da las gracias sin saber que fuiste tú.
+- **Que parezca un accidente.** El karma cae siempre, pero la reputación solo si alguien te ha visto. Hacerlo desde lejos y sin que te vean es la manera de hacerlo bien. Los testigos están acordados y sin construir (`design-notes.md` §6).
+- **Es alguien nuevo, con un motivo para que el Círculo lo quiera fuera.** No es ninguno de los seis apuros que enseñan. Nadie muere: sale a tiempo.
+- **Puede volver a salir más adelante.** Lo has dejado sin casa: es un buen candidato para aparecer donde menos lo esperas.
+
+## Por resolver
+
+- **Qué pasa si el Gran Maestro cambia de bando.** Hoy, si tu karma cae, la torre te quita la capa. A quien manda no se la quita nadie. Propongo que el puesto lo guarde otro, Edric o Morrow, hasta que vuelvas: no hay punto sin retorno, por ahora.
+- **Qué queda de la torre vencida.** No debería desaparecer: aún puede haber encargos, gente y secretos dentro.
+- **Qué abre el tercer rango.** Hoy cada rango de la Orden abre un piso y ya no queda ninguno libre. En el Círculo los dos últimos comparten el santuario.
+- **Las capas.** Hay tres por torre. Harían falta la del rango nuevo y una especial para el título, que ya estaba decidida para el nivel más alto.
+- **Qué hace un Gran Maestro,** además de la misión final.

@@ -4,7 +4,7 @@ extends RefCounted
 
 var t
 const T := 48.0
-const PARTS := ["visit", "walls", "speed"]
+const PARTS := ["visit", "walls", "porches", "speed"]
 
 
 func run(runner) -> void:
@@ -81,6 +81,34 @@ func _walls() -> void:
 				var p: Vector2 = side[0].lerp(side[1], (k + 1) / 10.0)
 				if not Run.zone.blocks_magic(there.call(p), 6): open.append(p)
 		t.check(open.is_empty(), "and stop magic all the way round %s" % str(open))
+
+
+## A porch belongs to its house: you walk onto it, and its little roof goes with the big one.
+func _porches() -> void:
+	for z in ["capgate", "workshops"]:
+		await t.from_save("rocks", z, Vector2(3438, 5250) if z == "capgate" else Vector2(2150, 1950), {"lamps": {"state": "done"}})
+		await t.step(4)
+		var n := 0
+		for h in Run.zone.map.houses:
+			var own := Rect2(h.x, h.y, h.w, h.h).grow(2)
+			for q in h.wings:
+				var r := Rect2(q[0], q[1], q[2], q[3])
+				if h.id == "gate" or own.encloses(r): continue
+				n += 1
+				var at: Vector2 = Settle.way(h) * r.get_center()
+				t.check(not _stuck(at), "%s: you can stand on its porch" % h.id)
+				t.teleport(at)
+				await t.step(40)
+				var roof: Array = Run.zone.find_child("Roofs", true, false).rects.filter(func(it): return it.size() > 2 and it[2].get("id", "") == h.id)
+				t.check(roof.size() == 1 and roof[0][0].modulate.a < .05, "%s: and its roof goes" % h.id)
+				await t.shot("capital-porch-%s-%s.png" % [z, h.id])
+		t.check(n > 1, "%s has porches you can walk on (%d)" % [z, n])
+		# the court its neighbours share, in from the street
+		var way: Array = {"capgate": [[33.4, 64.6], [37.0, 64.5], [41.5, 64.6], [43.6, 62.9]], "workshops": [[61.29, 29.36], [59.75, 30.46], [58.36, 31.44]]}[z]
+		t.teleport(Vector2(way[0][0], way[0][1]) * T)
+		t.check(await _go(way.slice(1)), "you can walk into the neighbours' court")
+		await t.step(40)
+		await t.shot("capital-neighbours-%s.png" % z)
 
 
 func _stuck(p: Vector2) -> bool: return Run.zone.bad_step(p, 10)

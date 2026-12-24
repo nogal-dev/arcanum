@@ -44,6 +44,10 @@ if __name__ == '__main__':
         for q in h['doors']:
             a = math.radians(q['rot']); s = [near(q['x'] - math.sin(a) * k * 40, q['y'] + math.cos(a) * k * 40, 6) for k in (1, -1)]
             if not all(s): print('door of', h['id'], 'outside', bool(s[0]), 'inside', bool(s[1]))
+    r = re.search(rf'const SPOTS := .*?"{name}": (\[\[.*?\]\])', open('godot/data/rumour_data.gd', encoding='utf8').read(), re.S)      # (where two nameless people stand talking)
+    v = [float(q) * 48 for q in re.findall(r'-?\d*\.?\d+', r[1])] if r else []
+    for x, y in zip(v[::3], v[1::3]):
+        if not near(x, y, 30): print('no way to the talkers at', x / 48, y / 48)
     if len(sys.argv) > 2:
         im = Image.open('godot' + z['img'][5:]).convert('RGB').resize(seen.shape[::-1], Image.BOX) if z['img'].startswith('res:') else Image.new('RGB', seen.shape[::-1]); a = np.asarray(im).astype(int); free = ~g[0] & ~seen
         a[free] = a[free] // 2 + np.array([120, 0, 0]); a[g[0]] = a[g[0]] * 2 // 3; a[seen] = a[seen] // 2 + np.array([40, 90, 40]); Image.fromarray(np.clip(a, 0, 255).astype('uint8')).save(sys.argv[2])

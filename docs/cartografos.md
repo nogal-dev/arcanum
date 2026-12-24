@@ -1,0 +1,125 @@
+# El gremio de cartógrafos (borrador)
+
+Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se junta con otra idea suya, el mapa que se aprende (`design-notes.md` §6, «A map that you learn»): sin mapa no hay gremio.
+
+## Lo que quiere el dueño
+
+- **Un edificio pequeñito en la capital,** casi vacío, con una sola persona: el gerente. Los demás son exploradores y te los encuentras por el mundo.
+- **Para todos, seas de los buenos o de los malos.** Son unos excéntricos: solo les interesa descubrir todos los secretos y cartografiar el continente entero. El bien y el mal les dan igual mientras no te metas con ellos.
+- **Uno de los miembros ya es de los magos malos** y lleva mucho tiempo en el gremio. Por eso a ti te aceptan con facilidad.
+- **Funciona explorando.** Cuanto mejor conoces las zonas, más completo está tu mapa. Al completar mapas, el gerente te da mejoras, misiones o rango.
+- **Una mejora que enseñe lo completa que tienes una zona, sin números.** Dos ideas suyas: un orbe que se llena de líquido, o un borde dorado alrededor del mapa cuando ya lo tienes todo, como en los metroidvanias.
+- **Rumores de secretos** por todo el continente.
+- **Encontrar a sus miembros es una misión.** Se acerca el centenario del gremio, y el gerente no consigue dar con ellos porque están desperdigados.
+- **El centenario solo se completa cuando ya has fundado tu pueblo** (`asentamiento.md`), en el rango que sea. El trozo de mapa que falta es siempre el de tu pueblo, y lo pones tú.
+- **Aprobado:** el marco que se llena de tinta dorada, y la misión del centenario como está planteada abajo.
+- **El Diario tendrá una pestaña de Gremios,** con el principal (tu torre) y los secundarios: artesanos, aventureros, cartógrafos y los que vengan.
+
+## Propuesta
+
+### Qué es de todos y qué da el gremio
+
+**El mapa es tuyo aunque no entres en el gremio.** Se aprende andando, como ya estaba decidido. El gremio da herramientas para leerlo mejor.
+
+| | Sin gremio | Con gremio |
+|---|---|---|
+| El mapa | Va ganando detalle con el tiempo que pasas en cada sitio | Igual |
+| Marcas | — | Pones las tuyas, con dibujos |
+| Lo que falta | — | El marco dorado |
+| Zonas sin pisar | En blanco | La forma general de las vecinas |
+| Secretos | Los rumores de la gente | El gerente te cuenta uno de una zona que tengas a medias |
+
+### El marco que se llena
+
+**Aprobado por el dueño: junta sus dos ideas en una.** Cada mapa tiene un marco dibujado en gris, y una tinta dorada lo va recorriendo según completas la zona. Al cerrarse, le salen adornos en las esquinas.
+
+- **Se ve de un vistazo y sin números,** como el orbe, y acaba en el borde dorado.
+- **El orbe de líquido lo dejaría,** porque tu vida ya es una esfera que se llena y se vacía, y los orbes son además una forma de hechizo.
+- **Dice cuánto queda, nunca dónde.** Así no rompe la regla de los rumores: no se marca nada.
+
+**Qué cuenta:** los sitios con nombre, la gente con historia, las misiones, los secretos y los cofres. No cuentan las criaturas.
+
+**Tres cuidados:**
+- **Lo que se decide cuenta, salga como salga.** Hay artefactos y finales que excluyen a otros. El marco se tiene que poder cerrar en cualquier partida.
+- **Un marco dorado no se quita.** Si una zona gana algo nuevo más adelante, se avisa de otra manera.
+- **Tiempo y hallazgos son dos cosas.** El detalle del dibujo crece con el tiempo que pasas; el marco, con lo que encuentras.
+
+### La misión del centenario
+
+**No te dice dónde están: te da un dibujo.** De cada uno, el gerente guarda la última hoja que mandó, un trozo de mapa sin nombre ni explicación. Tienes que reconocer el sitio porque has estado allí, y eso premia conocer el mundo. Al llegar, encuentras sus marcas de tiza y las sigues.
+
+**Cada uno tiene un motivo para no haber vuelto.** Unos seis, repartidos. Ideas:
+
+- **Marisma:** quiere dibujar una costa que cambia con cada marea, y no termina nunca.
+- **Stormcrag:** cuelga de una pared con una cuerda, porque desde abajo no se ve bien.
+- **Cantera:** solo hace mapas de lo que hay debajo.
+- **Gallows Crag:** ha dejado un hueco en blanco a propósito. Sabe lo que hay ahí y no quiere que nadie vaya. **Es el miembro del Círculo** (más abajo).
+- **Uno que se ha perdido,** y le da una vergüenza terrible.
+- **Una que murió.** Encuentras su último mapa, acabado, y se lo llevas al gerente.
+
+**El final:** la oficina es demasiado pequeña y la fiesta sale a la calle. Cada uno pone su mapa en la mesa y, al juntarlos, encajan en uno solo del continente. **Queda un hueco que nadie ha dibujado,** porque cada uno creía que era de otro. Es tu pueblo. Pones tu hoja y encaja (decidido).
+
+**Por qué nadie lo había dibujado:**
+- **Luz:** era de forajidos. Quien entraba con instrumentos de medir salía sin ellos.
+- **Oscuridad:** era una avanzadilla secreta de la Orden.
+
+**Si aún no tienes pueblo,** puedes ir buscando a la gente igual. El gerente va extendiendo las hojas en la mesa, el hueco se ve venir, y él espera: sin eso no hay fiesta. De paso es una pista de que allí hay algo, sin decir qué.
+
+**Lo que ganas:** tu pueblo sale en el mapa del continente, con el nombre que le pusiste.
+
+**El pueblo oscuro está escondido,** y ponerlo en un mapa que ve todo el mundo sería delatarlo. Quien resuelve esto es el miembro del Círculo, que ya hizo lo mismo con Gallows Crag. Eliges tú:
+
+| Qué pones | Qué pasa |
+|---|---|
+| El pueblo, con su nombre | Que lo sepan. Te temen más |
+| Un bosque o una ciénaga inventados | Nadie lo busca. El gerente se da cuenta, y no dice nada |
+| Un hueco con tu firma | Para ellos vale: un hueco dejado a propósito también es un dato |
+
+Las tres cierran la misión y dan lo mismo.
+
+**El gerente** nunca ha salido de la capital. Conoce el mundo entero de papel, y te pregunta cómo huele la marisma. Al acabar, puede venirse a verla.
+
+### El miembro del Círculo
+
+- **Dentro del gremio no hay torres.** Es su única norma. Habla del Círculo como de un trabajo que tuvo o que tiene, y de los mapas como de su vida.
+- **Si eres oscuro,** es quien te presenta: el gerente ya está acostumbrado.
+- **Si eres de la luz,** es alguien del otro lado con quien puedes tratar sin pelear. No se une a ti ni te pide perdón.
+- **Se escribe desde hace años con otro miembro que viene de la Orden.** Discuten por la escala de los mapas, nunca por la magia.
+
+**Si le haces daño a un miembro,** el gremio entero te cierra la puerta. Es lo único que no perdonan, y vale igual para la luz y para la oscuridad.
+
+### Cómo se empieza
+
+Como dice el dueño, son ellos los que se acercan. Cuando ya conoces bien una zona, te cruzas con una exploradora midiendo algo, se fija en tu mapa y te dice que en la capital hay alguien que querría verlo.
+
+### El Diario
+
+Hoy tiene ocho pestañas; con Gremios serían nueve, y están por llegar el pueblo y el mapa. Lo repartiría así:
+
+| Cinta | Pestañas |
+|---|---|
+| Hechizos | Como ahora |
+| Yo | Como ahora |
+| Diario: lo que te pasa | Misiones, Relaciones, **Gremios**, Hazañas y quizá el pueblo |
+| Saber: lo que sabes, nueva | Notas de campo, Bestiario, Combos, Sellos, Conocimiento |
+| Mapa, nueva | El continente y cada zona |
+
+- **La duda del pueblo** (cinta propia o pestaña) se decide a la vez que esto. Al dueño hay que enseñárselo dibujado.
+- **La página de un gremio** dice tu rango, lo que has hecho, lo que tienes pendiente, lo que te da y su gente, con enlace a Relaciones. Hoy de tu torre solo sale la capa, en el Perfil.
+- **Solo aparecen los gremios que has conocido.** Sin huecos que digan que faltan otros.
+
+## Con qué no debe chocar
+
+- **Con quien no es de ninguna torre.** Resuelto (dueño, 24 de diciembre): también puede fundar pueblo, por los aventureros, así que puede acabar el centenario.
+- **Con la conquista de la capital** (`final.md`). La oficina está allí. Al gerente le daría igual quién mande, y su puerta sigue abierta.
+- **Con los aventureros.** «Trazar el mapa de un sitio» era un encargo suyo y pasa aquí. Ellos van a por bestias; los cartógrafos, a por lugares.
+- **Con los rumores.** El gerente no regala soluciones: cuenta uno cada vez, y cuando se lo pides.
+- **El secreto de la capital.** Sus calles dibujan un círculo, y el mapa que se aprende es una de las maneras de descubrirlo (`capital.md`). El gerente podría tenerlo delante desde siempre sin haberse dado cuenta.
+
+## Orden
+
+1. El mapa que se aprende, que hay que diseñar entero.
+2. Las zonas de fuera rehechas, para que haya qué dibujar.
+3. El Diario repartido, con Gremios.
+4. La oficina, el marco y las marcas.
+5. El centenario, después de tu pueblo. Buscar a los miembros puede entrar antes.
