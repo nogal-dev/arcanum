@@ -110,6 +110,7 @@ static func _free(thing: Dictionary) -> bool: return not thing.has("free") or th
 ## Looks for what you could take hold of from where you are.
 static func near(P: Player) -> bool:
 	target = {}
+	if P.storey > 0: return false      # (nothing to take hold of upstairs yet)
 	var best := 1e9
 	for k in rocks:
 		var d: float = P.position.distance_to(k.p) - k.r - P.r

@@ -202,7 +202,7 @@ func assist_target(from: Vector2, dir: Vector2, reach: float) -> Enemy:
 	var best: Enemy = null
 	var best_a := ASSIST_ANGLE
 	for e in Run.E:
-		if e.hp <= 0 or e.trouble != "": continue
+		if e.hp <= 0 or e.trouble != "" or not Storeys.reaches(Run.P.storey, e): continue
 		var v: Vector2 = e.position - from
 		if v.length() > reach + e.r: continue
 		var a := absf(dir.angle_to(v))

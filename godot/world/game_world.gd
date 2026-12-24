@@ -69,7 +69,9 @@ func begin() -> void:
 		at = Vector2(s[0], s[1])
 	player.refresh_look()
 	player.reset()
+	var storey := int(Save.d.get("storey", 0))
 	enter_zone(id, at)
+	Storeys.put(player, Storeys.under(at, storey))
 
 
 func enter_zone(id: String, at: Vector2) -> void:
@@ -104,6 +106,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
+	Storeys.lay(zone)
 	Townsfolk.lay(zone)
 	Gossip.lay(zone)
 	Lamps.lay(self, zone)
@@ -121,6 +124,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Chests.lay(zone)
 	RuneTrial.lay(zone)
 	player.position = at
+	player.hop = {}
+	Storeys.put(player, 0)
 	player.kx = 0
 	player.ky = 0
 	player.slide = Vector2.ZERO
@@ -221,7 +226,7 @@ func _physics_process(dt: float) -> void:
 	_exits()
 	Run.talk_to = ""
 	for n in zone.def.get("npcs", []):
-		if not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
+		if int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
 	if Run.talk_to == "":
 		var ch := Chests.near(zone, player.position)

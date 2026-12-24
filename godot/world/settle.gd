@@ -48,7 +48,7 @@ static func _town_house(node: Node2D, roofs: Roofs, h: Dictionary) -> void:
 	r.position = Vector2(h.x - h.margin, h.y - h.margin)
 	roofs.add_child(r)
 	var wings: Array = h.wings.map(func(q): return Rect2(q[0], q[1], q[2], q[3]))
-	roofs.rects.append([r, wings])
+	roofs.rects.append([r, wings, h])
 	for q in h.doors:
 		var door := Door.new()
 		door.piece = data().pieces["houseDoor-plain"]
@@ -56,6 +56,7 @@ static func _town_house(node: Node2D, roofs: Roofs, h: Dictionary) -> void:
 		door.rotation_degrees = q.rot
 		door.position = Vector2(q.x, q.y) - (Vector2(.5, .5) * TroubleArt.TILE).rotated(door.rotation)
 		door.home = h.id
+		door.storey = int(q.get("lv", 0))
 		doors.append(door)
 		node.add_child(door)
 
@@ -88,6 +89,7 @@ static func _door(node: Node2D, it: Dictionary) -> void:
 ## The door you can open or close from p (its index), or -1.
 static func near_door(p: Vector2) -> int:
 	for i in doors.size():
+		if doors[i].storey != Run.P.storey: continue
 		if p.distance_to(doors[i].middle()) < Door.NEAR and (not doors[i].open or doors[i].clear()): return i
 	return -1
 
@@ -196,6 +198,7 @@ class Door extends Node2D:
 	var open := false
 	var locked := false
 	var say := SettleData.LOCKED  # what it says while locked
+	var storey := 0  # the floor it is on, in a house with several
 	var _k := 0.0  # 0 closed, 1 open
 	var _leaf: Texture2D
 	var _jambs: Texture2D
@@ -227,7 +230,7 @@ class Door extends Node2D:
 	func clear() -> bool:
 		var way := Rect2(Vector2(0, .4) * TroubleArt.TILE, Vector2(1, .2) * TroubleArt.TILE)
 		for e in [Run.P] + Run.E:
-			if e != null and e.hp > 0 and way.grow(e.r).has_point(transform.affine_inverse() * e.position): return false
+			if e != null and e.hp > 0 and e.storey == storey and way.grow(e.r).has_point(transform.affine_inverse() * e.position): return false
 		return true
 
 	func turn(to_open: bool) -> void:
@@ -237,8 +240,8 @@ class Door extends Node2D:
 		Sound.play("door_open" if open else "door_close", middle())
 
 	func _solid() -> void:
-		_shut.collision_layer = 0 if open else Zone.L_WALK | Zone.L_MAGIC
-		_wide.collision_layer = Zone.L_WALK | Zone.L_MAGIC if open else 0
+		_shut.collision_layer = 0 if open else Storeys.walk(storey) | Storeys.magic(storey)
+		_wide.collision_layer = Storeys.walk(storey) | Storeys.magic(storey) if open else 0
 
 	func _process(dt: float) -> void:
 		var k := move_toward(_k, 1.0 if open else 0.0, dt / SWING)
@@ -278,4 +281,6 @@ class Roofs extends Node2D:
 		for it in rects:
 			var under: bool = it[1].any(func(q: Rect2): return q.grow(10).has_point(P.position))
 			var want := .0 if it[1].any(func(q: Rect2): return q.has_point(P.position)) else .35 if under else 1.0
+			# a house with floors over the ground: on by what you are inside of, not by where you stand (its terrace is outside)
+			if it.size() > 2 and it[2].has("floors"): want = 0.0 if Storeys.inside(it[2]) else .35 if P.storey == 0 and P.stair.is_empty() and under else 1.0
 			(it[0] as Sprite2D).modulate.a = move_toward((it[0] as Sprite2D).modulate.a, want, dt * 3)

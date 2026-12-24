@@ -147,27 +147,29 @@ func on_ice(p: Vector2) -> bool: return _point(p, L_ICE, true) or Archive.iced(s
 func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true) or Forge.burns(self, p) or Crossing.burns(self, p)
 
 
-## Does magic of radius r at p hit something tall? (Checked at 60% of the radius, as in the browser.)
-func blocks_magic(p: Vector2, r: float) -> bool:
+## Does magic of radius r at p hit something tall? (Checked at 60% of the radius, as in the browser.) storey: on which storey
+## of a house (yours, unless you say).
+func blocks_magic(p: Vector2, r: float, storey := -1) -> bool:
 	var q := PhysicsShapeQueryParameters2D.new()
 	var s := CircleShape2D.new()
 	s.radius = maxf(.5, r * .6)
 	q.shape = s
 	q.transform = Transform2D(0, p)
-	q.collision_mask = L_MAGIC
+	# (past the edge of a terrace, over the wall it stands on)
+	q.collision_mask = Storeys.magic(Storeys.here(p, storey, r * .6 + 7))
 	return not get_world_2d().direct_space_state.intersect_shape(q, 1).is_empty()
 
 
 ## Would a creature of radius r standing at p touch something that stops walking, or lava? (badStep: creatures
 ## step around lava, only touching it at half their radius.)
-func bad_step(p: Vector2, r: float) -> bool:
+func bad_step(p: Vector2, r: float, storey := -1) -> bool:
 	var space := get_world_2d().direct_space_state
 	var q := PhysicsShapeQueryParameters2D.new()
 	var s := CircleShape2D.new()
 	s.radius = r
 	q.shape = s
 	q.transform = Transform2D(0, p)
-	q.collision_mask = L_WALK
+	q.collision_mask = Storeys.walk(Storeys.here(p, storey))
 	if not space.intersect_shape(q, 1).is_empty() or Forge.burns(self, p): return true
 	s.radius = maxf(.5, r * .5)
 	q.collision_mask = L_LAVA

@@ -120,7 +120,27 @@ func _ready() -> void:
 	hrow.add_child(_button(tr("From the last turn"), func(): _hush("last")))
 	hrow.add_child(_button(tr("The cellar"), func(): _hush("cellar")))
 	hrow.add_child(_button(tr("The yard"), func(): _hush("yard")))
+	# the trial house (docs/pisos.md): two floors in one map
+	var frow := HBoxContainer.new()
+	frow.add_theme_constant_override("separation", 8)
+	box.add_child(frow)
+	frow.add_child(_label(tr("A house with two floors")))
+	frow.add_child(_button(tr("From the street"), func(): _floors("street")))
+	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
+	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
+	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
 	hide()
+
+
+func _floors(what: String) -> void:
+	close()
+	var at: Vector2 = {"street": Vector2(600, 744), "up": Vector2(560, 560), "terrace": Vector2(900, 470), "chased": Vector2(600, 540)}[what]
+	world.enter_zone("floors", at)
+	Storeys.put(world.player, 1 if what in ["up", "terrace"] else 0)
+	if what != "chased": return
+	var e := Enemy.make("pebble", Vector2(720, 590), 1)
+	e.aggro = true
+	world.add_creature(e)
 
 
 func _hush(what: String) -> void:

@@ -56,4 +56,4 @@ const MOORED := [[67.92, 82.65, 69.05, 82.5], [67.62, 86.9, 69.75, 85.0]]
 const CRANE_ARC := [150.0, 250.0]
 ## The fountain in the middle of the basin: how much larger than the Cartographer's, and how far its jets reach (units).
 const FOUNTAIN := 1.35
-const JET := 50.0
+const JET := 33.0       # (its water ends at 43: they fall inside)

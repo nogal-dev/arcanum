@@ -162,7 +162,7 @@ func _process(dt: float) -> void:
 			if _stage == "remembered": me.to = home + toward * KarmaData.STEP
 			elif _stage == "famous": me.to = home + toward * KarmaData.STEP * 2
 		var busy = Commission.facing(n.id)
-		if busy != null and me.at.distance_to(home) < 6 and Run.talk_to != n.id: look = busy
+		if busy != null and Commission.busy(n.id): look = busy
 		# a word as you come near
 		var near: bool = d < KarmaData.NEAR
 		if near and not me.near and tier != "" and not alarm and not fear:
@@ -174,6 +174,12 @@ func _process(dt: float) -> void:
 			_people[n.id].rotation = look + PI / 2
 			_people[n.id].modulate.a = me.a
 			_people[n.id].visible = not me.gone or me.has("inside")
+			if Storeys.on():
+				# on the floors of a house: under the one over them, or on their own
+				var st := int(n.get("storey", 0))
+				_people[n.id].z_as_relative = false
+				_people[n.id].z_index = Storeys.z_at(st, me.at, 2)
+				if st > 0 and not Storeys.seen(st, me.at): _people[n.id].visible = false
 	# a bundle left behind: walk over it to take it
 	for b in _bundles.duplicate():
 		if P != null and P.position.distance_to(b.at) < 40:
@@ -342,6 +348,7 @@ func _draw_labels() -> void:
 		if _roofs == null: _roofs = zone.find_child("Roofs", true, false)
 		if (me.gone and not me.has("inside")) or away(n.id): continue
 		var at: Vector2 = me.at
+		if Storeys.on() and not Storeys.seen(int(n.get("storey", 0)), at): continue
 		if me.get("say_t", 0.0) > 0:
 			me.say_t -= get_process_delta_time()
 			TroubleLayer.bubble_on(L, at + Vector2(0, -50), me.say, minf(1, me.say_t * 3) * me.a)

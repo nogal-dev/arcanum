@@ -31,7 +31,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 		b.z_index = 7
 		zone.add_child(b)
 	if not on(zone): return
-	w = {"world": world, "rot": 0.0, "dir": 1.0, "spin": 0.0, "back": 3.5, "bits": [], "shake": 0.0, "lift": 1.0 if state() == "sing" else 0.0, "ring": -1.0, "said": -9.0, "noise": 2.0, "hit": -9.0, "blow": [], "settle": 0.0}
+	w = {"world": world, "rot": 0.0, "cap": 0.0, "dir": 1.0, "spin": 0.0, "back": 3.5, "bits": [], "shake": 0.0, "lift": 1.0 if state() == "sing" else 0.0, "ring": -1.0, "said": -9.0, "noise": 2.0, "hit": -9.0, "blow": [], "settle": 0.0}
 	if state() in ["", "on", "sing"]: w.aim = Spire._stand_in(world, pit(), HallData.MOULD_R, "bell")
 	var view := Foundry.new()
 	view.name = "Foundry"
@@ -198,6 +198,16 @@ static func reward() -> void:
 	Commission.finish(HallData.QUEST, "orb", HallData.LEARNED)
 
 
+## Tam goes round with his capstan while there is work, both hands on its bar.
+static func cap() -> Vector2: return Vector2(HallData.CAP[0], HallData.CAP[1]) * HallData.T
+static func _bar() -> float: return w.cap + deg_to_rad(116)
+static func home(id: String) -> Variant:
+	if id != "foundry_lad" or w.is_empty() or not on(Run.zone) or state() != "on": return null
+	return cap() + Vector2.from_angle(_bar()) * HallData.CAP_HOLD - Vector2.from_angle(facing(id)) * 14
+static func facing(id: String) -> Variant:
+	return _bar() + PI / 2 if id == "foundry_lad" and not w.is_empty() and on(Run.zone) and state() == "on" else null
+
+
 # ---------------------------------------------------------------- its time
 
 static func update(dt: float) -> void:
@@ -218,6 +228,7 @@ static func update(dt: float) -> void:
 			Sound.play("creak", pit(), -4)
 	w.spin = move_toward(w.spin, want, dt * .9)
 	w.rot += w.spin * dt
+	w.cap += w.spin * dt * (HallData.MOULD_R * HallData.T + 14) / HallData.CAP_DRUM
 	if d.state == "sing": w.lift = minf(1, w.lift + dt / HallData.HOIST)
 	if w.ring >= 0:
 		w.ring += dt
@@ -252,6 +263,7 @@ func _process(_dt: float) -> void: queue_redraw()
 # ---------------------------------------------------------------- how it looks
 
 const INK := Color("#15131a")
+const CAPSTAN := preload("res://assets/halls/capstan.png")
 
 func _draw() -> void:
 	if Foundry.w.is_empty(): return
@@ -308,14 +320,25 @@ func _draw() -> void:
 	draw_arc(c, r + 14, 0, TAU, 72, INK, 11, true)
 	draw_arc(c, r + 14, 0, TAU, 72, Color("#6f6a62"), 6.5, true)
 	for i in 12: draw_circle(c + Vector2.from_angle(w_rot() + i * TAU / 12) * (r + 14), 2.2, Color("#c8c2b4"))
-	# the chain from Tam's capstan
-	var cap := Vector2(18.1, 15.1) * TT
-	var dir := (c - cap).normalized()
-	var n := int((cap.distance_to(c) - r - 16) / 9)
+	# the chain from Tam's capstan: off its drum, and round the table's rim
+	var cap := Foundry.cap()
+	draw_circle(cap + Vector2(5, 8), 31, Color(0, 0, 0, .3))
+	for i in 4:
+		var u := Vector2.from_angle(Foundry._bar() + i * PI / 2)
+		draw_line(cap + Vector2(5, 8) + u * 28, cap + Vector2(5, 8) + u * 42, Color(0, 0, 0, .3), 6)
+	var side := Vector2.from_angle((cap - c).angle() + acos((r + 14 - HallData.CAP_DRUM) / cap.distance_to(c)))
+	var from := cap + side * HallData.CAP_DRUM
+	var to := c + side * (r + 14)
+	var dir := (to - from).normalized()
+	var n := int(from.distance_to(to) / 9)
 	for i in n:
-		var p := cap + dir * (i * 9 + fposmod(w_rot() * (r + 14), 9))
+		var p := from + dir * (i * 9 + fposmod(w_rot() * (r + 14), 9))
 		draw_arc(p, 4.2, 0, TAU, 10, INK, 3.4)
 		draw_arc(p, 4.2, 0, TAU, 10, Color("#8a8478"), 1.6)
+	draw_set_transform(cap, Foundry.w.cap)
+	draw_texture_rect(CAPSTAN, Rect2(-43.2, -43.2, 86.4, 86.4), false)
+	draw_set_transform(Vector2.ZERO)
+	Commission.arms(self, "foundry_lad", 15, Color("#a63d47"))
 	if d.state == "done": return
 	var jolt: Vector2 = Vector2(sin(t * 71), cos(t * 63)) * 4 * Foundry.w.shake
 	var up: float = smoothstep(0, 1, Foundry.w.lift) if d.state in ["sing", "ready"] else 0.0

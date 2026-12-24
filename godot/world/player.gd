@@ -30,6 +30,8 @@ var speed_buff := 0.0
 var running := false
 ## How long you have been pushing against an edge you could jump from (v0.68, HeightData.EDGE_HOLD).
 var edge_t := 0.0
+## Leaping over a terrace's parapet: from, to and how far along (0 to 1); {} when you are not.
+var hop := {}
 ## Where you aim, in world coordinates.
 var aim := Vector2.ZERO
 ## What you want to do this frame (set by the world from the input, or by tests).
@@ -160,17 +162,22 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	else: slide = want
 	velocity = slide + Vector2(kx, ky)
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
-	edge_t = edge_t + dt if moving and (Heights.at_edge(zone, position, mv, r) or Spire.at_edge(zone, position, mv, r)) else 0.0
+	var over = Storeys.over(self, mv) if moving and hop.is_empty() else null
+	edge_t = edge_t + dt if moving and (over != null or Heights.at_edge(zone, position, mv, r) or Spire.at_edge(zone, position, mv, r)) else 0.0
 	var thrown := Vector2(kx, ky).length() > 250
+	# over a terrace's parapet, down to the street
+	if over != null and (thrown or edge_t >= HeightData.EDGE_HOLD): hop = {"from": position, "to": over, "t": 0.0}
 	var g := Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = g[0]
 	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = Deep.gate(zone, position, velocity, dt, r)
 	velocity = Archive.gate(zone, position, velocity, dt, r, thrown)
+	velocity = Storeys.gate(self, velocity, dt)
 	var was := Heights.level(zone, position)
-	move_and_slide()
-	var fell := int(floorf(was - Heights.level(zone, position)))
+	if hop.is_empty(): move_and_slide()
+	else: _hopping(dt)
+	var fell := int(floorf(was - Heights.level(zone, position))) + (Storeys.settle(self) if hop.is_empty() else 0)
 	if fell >= 1: land(fell)
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
@@ -207,12 +214,25 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 			Sound.play("step", position)
 	Save.d.px = position.x
 	Save.d.py = position.y
+	Save.d.storey = storey
 	# The away bonus is only spent while adventuring, never in the village.
 	if not zone.def.get("safe", false) and Save.d.rested > 0: Save.d.rested = maxf(0, Save.d.rested - dt)
 
 
 ## The mana you recover a second.
 func mana_back() -> float: return (3 + max_mana * .04) * (1 + Rules.char_stat("manaRegen") + Rules.insight_bonus("manaRegen"))
+
+
+## Over a parapet: a short leap no wall stops.
+func _hopping(dt: float) -> void:
+	hop.t += dt / Storeys.HOP
+	position = hop.from.lerp(hop.to, minf(hop.t, 1.0))
+	_look.scale = Vector2.ONE * (1 + .16 * sin(minf(hop.t, 1.0) * PI))
+	kx = 0
+	ky = 0
+	if hop.t < 1: return
+	hop = {}
+	_look.scale = Vector2.ONE
 
 
 ## You came down a cliff: a fall of n levels hurts (HeightData.FALL), dash or not.

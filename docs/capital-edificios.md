@@ -32,3 +32,4 @@ Medido el 23 de diciembre (`godot/tests/zone_times.gd`): una planta de la Torre 
 
 - El interior puede ser algo mayor que el exterior, pero no una mansión dentro de una caseta. La Rueda ocupa hoy 12 por 8 casillas: hay que darle más solar cuando se vuelva a dibujar el barrio con los muros y las escaleras nuevas.
 - Lo que pasa en la calle tiene que notarse dentro: si se cierra el agua o el barrio se calla, también allí.
+- Quien trabaja en algo lo toca: `Commission.arms` le dibuja los brazos hasta lo que agarra, porque los dibujos del Cartógrafo no los tienen. Al hacer un encargo nuevo con alguien trabajando, usarlo.

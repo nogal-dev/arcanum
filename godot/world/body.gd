@@ -40,6 +40,9 @@ var stun_cd := 0.0
 var frozen := 0.0
 var web := 0.0
 var web_id := 0
+## Which floor of a house you are on (0: the ground and the street), and the stair you are climbing (world/storeys.gd).
+var storey := 0
+var stair := {}
 
 var x: float:
 	get: return position.x

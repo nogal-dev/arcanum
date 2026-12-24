@@ -195,7 +195,7 @@ static func _seek_aim(from: Vector2, a: float, reach: float) -> float:
 	var best := a
 	var bd := RuneData.SEEK_CONE
 	for e in Run.E:
-		if e.hp <= 0 or e.trouble != "" or from.distance_to(e.position) > reach: continue
+		if e.hp <= 0 or e.trouble != "" or from.distance_to(e.position) > reach or not Storeys.reaches(Run.P.storey, e): continue
 		var d := absf(wrapf(atan2(e.y - from.y, e.x - from.x) - a, -PI, PI))
 		if d < bd:
 			bd = d
@@ -989,7 +989,7 @@ static func update_spells(dt: float) -> void:
 		p.y += p.vy * dt
 		p.life -= dt
 		# Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
-		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r):
+		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r, int(p.get("storey", -1))):
 			p.life = 0.0
 			if p.team == "enemy": p.hit.append(P)
 			Run.ring(p.x, p.y, 14, C(p.el), .2)

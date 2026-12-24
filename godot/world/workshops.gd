@@ -416,24 +416,38 @@ func _fountain() -> void:
 	if not _near(_dock, 200): return
 	var run: float = _spring.run
 	if run > 0:
-		for i in 3:
+		for i in 3:                                        # rings that the water pulls out of shape, and that break up as they go
 			var h := fmod(_t * .22 + i / 3.0, 1.0)
-			_jets.draw_arc(Vector2.ZERO, 60 + h * 90, 0, TAU, 72, Color(.88, .96, 1, .34 * run * (1 - h) * smoothstep(0, .15, h)), 2.5, true)
+			var seed_ := i * 2.1 + floorf(_t * .22 + i / 3.0) * 1.7
+			var ring := PackedVector2Array()
+			var cols := PackedColorArray()
+			for k in 73:
+				var a := k / 72.0 * TAU
+				var out := 1 + (.018 + .03 * h) * sin(a * 3 + seed_ + _t * .5) + .014 * sin(a * 5 - seed_ * 2.3 - _t * .8) + .008 * sin(a * 11 + seed_ * 4)
+				ring.append(Vector2.from_angle(a) * (60 + h * 90) * out)
+				cols.append(Color(.88, .96, 1, .42 * run * (1 - h) * smoothstep(0, .15, h) * smoothstep(-.35 - .5 * (1 - h), .45, sin(a * 2 + seed_ * 3) + .5 * sin(a * 5 + seed_))))
+			_jets.draw_polyline_colors(ring, cols, 2.5, true)
 	var tex := _bowl
 	var size := tex.get_size() * T / 64.0 * WorkData.FOUNTAIN
 	_jets.draw_texture_rect(tex, Rect2(-size / 2, size), false)
 	if run <= 0: return
-	var jet := 12 + (WorkData.JET - 12) * run                # (it sinks)
-	for i in 8:
-		var u := Vector2.from_angle(i / 8.0 * TAU + .2)
+	for i in 8:                                                    # (eight spouts, no two with the same push, and never still)
+		var push := .74 + .26 * Effects.hh(i * 3.7 + 1) + .07 * sin(_t * (2.1 + i * .23) + i * 1.9)
+		var jet := 12 + (WorkData.JET * push - 12) * run           # (it sinks)
+		var u := Vector2.from_angle(i / 8.0 * TAU + .2 + .05 * sin(i * 2.7))
 		var n := u.orthogonal()
-		_jets.draw_colored_polygon(PackedVector2Array([u * 9 + n * 1.2, u * jet * .8 + n * 3.6, u * jet, u * jet * .8 - n * 3.6, u * 9 - n * 1.2]), Color(.9, .97, 1, .55))
-		for k in 3:                                                    # brighter where the water bunches up
+		_jets.draw_colored_polygon(PackedVector2Array([u * 8 + n * 1.0, u * jet * .75 + n * 2.6, u * jet, u * jet * .75 - n * 2.6, u * 8 - n * 1.0]), Color(.9, .97, 1, .5))
+		for k in 3:                                                # brighter where the water bunches up
 			var h := fmod(_t * 1.1 + k / 3.0 + i * .13, 1.0)
-			var r := 10 + h * (jet - 20)
-			_jets.draw_line(u * r, u * (r + 9), Color(1, 1, 1, .85 * sin(PI * h)), 1.6 + 3 * h, true)
-		var s := fmod(_t * 1.6 + i * .37, 1.0)
-		_jets.draw_arc(u * jet, 3 + s * 10, 0, TAU, 14, Color(1, 1, 1, .5 * (1 - s)), 1.6, true)
+			var r := 8 + h * maxf(2, jet - 14)
+			_jets.draw_line(u * r, u * (r + 6), Color(1, 1, 1, .85 * sin(PI * h)), 1.2 + 2 * h, true)
+		var s := fmod(_t * (1.3 + .5 * Effects.hh(i * 5.3)) + i * .37, 1.0)
+		_jets.draw_set_transform(u * jet, u.angle(), Vector2(1, .72))
+		_jets.draw_arc(Vector2.ZERO, 2 + s * 6, 0, TAU, 14, Color(1, 1, 1, .55 * (1 - s)), 1.4, true)
+		_jets.draw_set_transform(Vector2.ZERO)
+		for k in 2:                                                # (drops thrown up where it lands)
+			var h := fmod(_t * 1.9 + k * .5 + i * .29, 1.0)
+			_jets.draw_circle(u * jet + Vector2.from_angle(i * 2.3 + k * 2.6 + floorf(_t * 1.9 + k * .5 + i * .29)) * h * 6, 1.1 * (1 - h), Color(1, 1, 1, .8 * (1 - h)))
 
 
 ## Smoke from every chimney at work, carried off to the north-east.

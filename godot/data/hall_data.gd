@@ -17,6 +17,11 @@ const PIT_R := 3.0
 const MOULD_R := 1.7   # the clay, in squares
 const BELL_R := 1.3
 const STAVES := 12     # the clay comes off in twelve pieces
+## Tam's capstan, which turns the table by its chain: where, how far out along its bar he pushes, and the drum the chain
+## winds on (units).
+const CAP := [18.1, 15.1]
+const CAP_HOLD := 33.0
+const CAP_DRUM := 27.0
 ## Three rounds: the pieces whose clay has cracked by then, how fast the table turns (degrees a second), and whether it
 ## changes its mind.
 const ROUNDS := [

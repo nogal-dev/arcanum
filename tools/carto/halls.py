@@ -4,7 +4,7 @@ the Cartographer. You come in by a gate that Godot's world/portals.gd offers you
 Usage: python3 tools/carto/halls.py <cartografo.html> [hall]   → godot/assets/halls/<hall>.webp, godot/zones/<hall>.json
 
 A hall: size; rooms [x, y, w, h, floor] (the first ones under the later ones); gaps in the walls between and around them
-[x, y, how long, 'h' across or 'v' down]; what stands there [piece, x, y, options]; channels of metal; the gate's threshold.
+[x, y, how long, 'h' across or 'v' down]; what stands there [piece, x, y, options]; channels of metal; soot on the floor; the gate's threshold.
 Squares are 48 units. Positions that matter in play match godot/data/hall_data.gd.
 """
 import json, os, random, subprocess, sys
@@ -15,15 +15,16 @@ HALLS = {
         size=(34, 25),
         rooms=[(3, 3, 21, 18, 'a'), (24, 3, 7, 8, 'b'), (24, 11, 7, 10, 'a')],
         gaps=[(12, 21, 3, 'h'), (24, 8, 2, 'v'), (24, 14, 3, 'v')], step=(12, 21, 3, 1),
-        solid=[(13.5, 13, 3.0), (26, 12.5, .95), (28.5, 12.5, .95), (30.25, 14.45, .6), (30.2, 15.9, .45), (13.5, 4, 1.0), (21.5, 15.5, 1.35), (18.1, 15.1, .6), (4, 14.4, .9)],      # (what the Cartographer lets you walk over, and the pit)
+        solid=[(13.5, 13, 3.0), (26, 12.5, .95), (28.5, 12.5, .95), (30.25, 14.45, .6), (30.2, 15.9, .45), (13.5, 4, 1.0), (21.5, 15.5, 1.35), (18.1, 15.1, 1.0), (4, 14.4, .9)],      # (what the Cartographer lets you walk over, and the pit)
         channels=[[[6.5, 8], [6.5, 13], [10.3, 13]], [[20.5, 8], [20.5, 13], [16.7, 13]]],
         things=[
             ('forgeFurnace', 4, 3, dict(efo='hot')), ('forgeFurnace', 18, 3, dict(efo='hot')), ('dwCrucible', 12.5, 3, {}),
-            ('coal', 9, 3, {}), ('coal', 10, 3, {}), ('coal', 17, 3, {}), ('dwOreHeap', 16, 3, {}), ('dwOreHeap', 11, 3, {}), ('wheelbarrow', 9, 5, dict(r=1)),
+            ('coal', 9, 3, {}), ('coal', 10, 3, {}), ('coal', 17, 3, {}), ('dwOreHeap', 16, 3, {}), ('dwOreHeap', 11, 3, {}), ('wheelbarrow', 3.2, 7.7, dict(r=2)),
             ('forgePillar', 8, 9, {}), ('forgePillar', 17, 9, {}), ('forgePillar', 8, 17, {}), ('forgePillar', 18, 17, {}),
-            ('forgeBellows', 3.2, 7.3, {}), ('forgeBellows', 16, 5, dict(r=1)),
+            ('forgeBellows', 9, 5, dict(r=3)), ('forgeBellows', 16, 5, dict(r=1)),
             ('greatAnvil', 3, 13.4, dict(w=2, h=2)), ('smithBench', 3, 17, dict(r=1)), ('quenchTub', 3, 19, {}), ('crate', 5, 20, {}), ('dwOreHeap', 6, 20, {}), ('barrel', 3, 20, {}), ('barrel', 8, 20, {}), ('crate', 10, 20, {}),
-            ('ptCapstan', 17.2, 14.2, dict(w=1.8, h=1.8)), ('crate', 23, 11, {}), ('weightMould', 20, 14, {}), ('smithBench', 17, 20, dict(r=2)), ('crate', 19, 20, {}), ('dwOreCart', 21, 20, {}), ('sacks', 22, 20, {}), ('sacks', 23, 20, {}),
+            # (Tam's capstan, at 18.1, 15.1, turns: Godot draws it)
+            ('crate', 23, 11, {}), ('weightMould', 20, 14, {}), ('smithBench', 17, 20, dict(r=2)), ('crate', 19, 20, {}), ('dwOreCart', 21, 20, {}), ('sacks', 22, 20, {}), ('sacks', 23, 20, {}),
             # the pattern shop: a bell is a drawing, then wood, then clay
             ('carpenterBench', 25, 3, {}), ('carpenterBench', 28, 3, {}), ('shelf', 25, 10, dict(w=3, r=2)), ('amphorae', 28, 10, {}), ('barrel', 30, 10, {}), ('sacks', 29, 10, {}), ('sawhorse', 27, 6, {}),
             ('desk', 29, 7, dict(r=1)), ('crate', 30, 4, {}), ('plankStack', 24, 4, dict(r=1)), ('woodShavings', 27, 7, {}), ('bucket', 24, 10, {}),
@@ -38,9 +39,8 @@ HALLS = {
         rooms=[(3, 3, 14, 15, 'a'), (17, 3, 8, 8, 'b'), (17, 11, 8, 7, 'a')],
         gaps=[(25, 6, 2, 'v'), (17, 6, 2, 'v'), (17, 13, 2, 'v')], step=(25, 6, 1, 2),
         bars=[(22.5, 12.4, .14, 4), (24.5, 12.4, .14, 4), (22.5, 12.3, 2.1, .2), (12.8, 11.2, 1.8, 1.4)],       # (the stairs' rails, and the tray)
+        soot=[(11.2, 8.5, .85, 3), (8.7, 9.9, .6, 8), (12.2, 10.6, .45, 5), (5.7, 17.55, .5, 12)],      # (burnt floor, where the work is: x, y, how big, seed)
         things=[
-            # (scorched floor, where the work is)
-            ('scorch', 10.7, 7.9, dict(r=1)), ('scorch', 8.4, 9.4, dict(r=2)), ('scorch', 11.6, 10.2, dict(r=3)), ('scorch', 4.4, 17, dict(r=1)),
             ('smallFurnace', 8, 3, dict(w=4, h=4, efo='hot', efe='fed')), ('smallFurnace', 3, 14.6, dict(efo='hot', efe='fed')), ('forgeBellows', 6.2, 4, dict(r=1)),
             ('coal', 12.6, 3, {}), ('coal', 13.6, 3, {}), ('barrel', 14.8, 3, {}), ('barrel', 16, 3, {}), ('crate', 16, 4.1, {}), ('crate', 3, 3, {}), ('crate', 4.1, 3, {}), ('barrel', 3, 4.1, {}),
             ('quenchTub', 14, 8.6, {}), ('smithBench', 16, 9.4, dict(r=1)), ('smithBench', 7, 17, dict(r=2)), ('crate', 10, 17, {}), ('potionRack', 13, 17, dict(r=2)), ('barrel', 16, 17, {}), ('crate', 16, 16, {}),
@@ -69,12 +69,13 @@ HALLS = {
         size=(30, 23),
         rooms=[(3, 3, 19, 17, 'a'), (22, 3, 5, 8, 'b'), (22, 11, 5, 9, 'a')],
         gaps=[(27, 14, 2, 'v'), (22, 13, 4, 'v'), (24, 11, 1, 'h')], step=(27, 14, 1, 2),
+        soot=[(7.9, 15.9, .75, 21), (10.1, 5.7, .95, 34), (19.4, 5.6, .45, 9)],
         things=[
             ('mineWinch', 3.2, 7.2, {}), ('mineWinch', 16.2, 3.2, {}),
             ('haybale', 17.69, 9.51, dict(r=0)), ('haybale', 17.71, 10.22, dict(r=0)), ('haybale', 17.68, 10.94, dict(r=0)), ('haybale', 17.76, 11.68, dict(r=0)), ('haybale', 17.75, 12.32, dict(r=0)), ('haybale', 17.72, 13.03, dict(r=0)), ('haybale', 17.69, 13.71, dict(r=0)), ('haybale', 18.54, 9.91, dict(r=0)), ('haybale', 18.60, 10.60, dict(r=0)), ('haybale', 18.60, 11.24, dict(r=0)), ('haybale', 18.55, 11.98, dict(r=0)), ('haybale', 18.59, 12.71, dict(r=0)), ('haybale', 18.61, 13.33, dict(r=0)), ('haybale', 18.58, 14.09, dict(r=0)), ('haybale', 11.55, 15.87, dict(r=1)), ('haybale', 12.25, 15.86, dict(r=1)), ('haybale', 12.99, 15.94, dict(r=1)), ('haybale', 13.65, 15.88, dict(r=1)), ('haybale', 14.39, 15.91, dict(r=1)), ('haybale', 15.09, 15.93, dict(r=1)), ('haybale', 15.75, 15.89, dict(r=1)), ('haybale', 11.88, 16.74, dict(r=1)), ('haybale', 12.54, 16.73, dict(r=1)), ('haybale', 13.30, 16.70, dict(r=1)), ('haybale', 13.92, 16.76, dict(r=1)), ('haybale', 14.65, 16.75, dict(r=1)), ('haybale', 15.37, 16.73, dict(r=1)), ('haybale', 16.12, 16.72, dict(r=1)), ('haybale', 19.5, 10.4, dict(r=1)), ('haybale', 17.0, 17.5, dict(r=0)),
             ('hay', 16.4, 14.7, {}), ('hay', 17.2, 8.5, dict(r=1)), ('hay', 11, 16.4, dict(r=2)), ('hay', 16.3, 16, dict(r=3)), ('hay', 19.8, 12.4, dict(r=1)),
             ('shieldRack', 3, 3, {}), ('shieldRack', 4.1, 3, {}), ('shieldRack', 5.2, 3, dict(r=1)), ('armorStand', 7, 3, {}), ('armorStand', 8.4, 3, {}), ('shieldRack', 19, 3, dict(r=1)), ('shieldRack', 20.2, 3, {}), ('armorStand', 21, 4.4, dict(r=1)),
-            ('crate', 3, 19, {}), ('barrel', 4.1, 19, {}), ('crate', 5.3, 19, {}), ('plankStack', 6.8, 19, dict(r=2)), ('plankStack', 9.2, 19, dict(r=2)), ('barrel', 3, 17.9, {}), ('scorch', 7.4, 15.4, {}), ('scorch', 9.6, 5, dict(r=1)),
+            ('crate', 3, 19, {}), ('barrel', 4.1, 19, {}), ('crate', 5.3, 19, {}), ('plankStack', 6.8, 19, dict(r=2)), ('plankStack', 9.2, 19, dict(r=2)), ('barrel', 3, 17.9, {}), 
             ('crate', 20.9, 19, {}), ('crate', 19.8, 19, {}), ('barrel', 18.7, 19, {}),
             # the office: what didn't stand, and the stamp
             ('smithBench', 23, 3, {}), ('shieldRack', 25.4, 3, {}), ('shieldRack', 26, 4.2, {}), ('weaponCrate', 26, 9.6, {}), ('desk', 22, 6, dict(r=3)), ('chest', 22, 3, {}), ('armorStand', 26, 6.6, {}), ('crate', 22, 9.8, {}),
@@ -138,7 +139,7 @@ if __name__ == '__main__':
     for name, h in HALLS.items():
         if only and name not in only: continue
         doc = compose(name, h); DIR = f'test/halls/{name}/'; os.makedirs(DIR, exist_ok=True); os.makedirs('godot/assets/halls', exist_ok=True)
-        json.dump(dict(doc=doc, px=PX, channels=h.get('channels', [])), open(DIR + 'job.json', 'w'))
+        json.dump(dict(doc=doc, px=PX, channels=h.get('channels', []), soot=h.get('soot', [])), open(DIR + 'job.json', 'w'))
         subprocess.run(['node', 'tools/carto/halls.cjs', sys.argv[1], DIR], check=True, timeout=110)
         from PIL import Image
         im = Image.open(DIR + 'floor.png').convert('RGBA'); im.save(f'godot/assets/halls/{name}.webp', 'WEBP', quality=88, method=4)

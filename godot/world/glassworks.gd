@@ -364,7 +364,7 @@ static func turner() -> String: return "glass_girl" if Commission.absent("urchin
 static func home(id: String) -> Variant:
 	if w.is_empty() or w.zone != "glass" or not state() in ["on", "touch"]: return null
 	if id == "glassblower": return Vector2((GlassData.PIPE - .42) * GlassData.T, row())
-	if id == turner(): return Vector2(TRESTLES[0] * GlassData.T + 36, row() + 27)
+	if id == turner(): return Vector2(TRESTLES[0] * GlassData.T + 38, row() + 19)
 	return null
 
 
@@ -486,6 +486,7 @@ func _shop() -> void:
 	for k in 5:                                         # marks that go round with it
 		var th: float = W.turn + k * TAU / 5
 		if sin(th) > 0: draw_circle(Vector2(lerpf(a.x + 34, b.x - 12, k / 4.0), y + cos(th) * 2.6), 1.3, INK)
+	Commission.arms(self, Glassworks.turner(), 18.5, Color("#a59674") if Glassworks.turner() == "urchin" else Color("#3f6fae"), sin(W.turn) * 2.6)
 	if d.state in ["", "on", "touch"]: _piece(y, d)
 	# the spring's water goes to you while you work
 	if d.state in ["on", "touch"] and Run.P != null and Run.P.mana < Run.P.max_mana - 1 and Run.P.position.distance_to(Glassworks.sq(GlassData.TUB)) < GlassData.TUB_FAR * TT:
@@ -626,8 +627,10 @@ func _tray(d: Dictionary) -> void:
 	draw_rect(r.grow(-4), INK)
 	draw_rect(r.grow(-5.5), Color("#8d867c"))
 	for k in 26: draw_circle(c + Vector2((Effects.hh(k * 3.1) - .5) * 70, (Effects.hh(k * 7.7 + 2) - .5) * 50), 1.2 + k % 3, Color("#a59d92") if k % 2 else Color("#746d64"))
-	if d.state in ["lift", "carry", "ready"] and d.el != "": Glassworks.glass(self, c + Vector2(0, -14), 64, d.el, Run.time, .07)
-	if d.state == "lift" and d.el != "": Glassworks.glass(self, c + Vector2(0, 15), 64, d.el, Run.time, PI - .05)
+	# (he blew two: one is always here until you take it, and the other until one breaks)
+	if d.el == "": return
+	if d.state in ["lift", "carry", "ready"] and d.broken == 0: Glassworks.glass(self, c + Vector2(0, -14), 64, d.el, Run.time, .07)
+	if d.state == "lift": Glassworks.glass(self, c + Vector2(0, 15 if d.broken == 0 else 2), 64, d.el, Run.time, PI - .05)
 
 
 ## Upstairs, by the window: its cradle, and your glass with the light through it (the light itself is Beam, over the floor).

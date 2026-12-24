@@ -107,8 +107,9 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	velocity = Heights.gate(zone, position, velocity, dt, r, shove.length() > 120)[0]
 	# the Sky Spire's edges (v0.71): walkers stop at them unless thrown; flyers cross the air
 	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, shove.length() > 120)
+	velocity = Storeys.gate(self, velocity, dt)
 	move_and_slide()
-	var fell := int(floorf(was - Heights.level(zone, position)))
+	var fell := int(floorf(was - Heights.level(zone, position))) + Storeys.settle(self)
 	if fell >= 1:
 		var dmg := Heights.fall_damage(fell, max)
 		if dmg > 0: Combat.deal(self, dmg, Color("#e8dcc0"), true)

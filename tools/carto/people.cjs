@@ -50,13 +50,16 @@ const TOWN = [
   ['dyer', { t: 'npcVillagerFTop', col: 'blue' }], ['weaver', { t: 'npcElderWomanTop' }], ['joiner', { t: 'npcCarpenterTop' }], ['tanner', { t: 'npcCobblerTop' }],
   ['toolseller', { t: 'npcMerchantTop', col: 'red' }], ['canteen_cook', { t: 'npcCookTop' }], ['cutler', { t: 'npcVillagerTop', col: 'blue' }],
   // the foundry's (v0.100)
-  ['foundry_lad', { t: 'npcBoyTop', col: 'red' }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
+  // (wipe: the ball the Cartographer's children carry, taken off those who work with their hands)
+  ['foundry_lad', { t: 'npcBoyTop', col: 'red', wipe: [[80, 50, 20, 14], [86, 64, 9, 3]] }], ['patternmaker', { t: 'npcElderWomanTop', col: 'green' }],
   // the glassworks' (v0.102)
   ['glass_girl', { t: 'npcGirlTop', col: 'blue' }],
   // the proving house's (v0.103)
   ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
   // the shut mill's (v0.111)
   ['osanna', { t: 'npcDairyTop', col: 'green' }],
+  // Nit when he works at the glassworks or sweeps the foundry
+  ['urchin_work', { t: 'npcUrchinTop', wipe: [[82, 50, 18, 13], [81, 55, 3, 6]] }],
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],
@@ -79,9 +82,16 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       const LIST = ONLY === 'foes' ? FOES : ONLY === 'ash' ? ASH : ONLY === 'town' ? [...TOWN, ...PASSERS] : GUILD;
       const fdir = path.join(outDir, ONLY), pdir = path.join(outDir, 'portraits');
       require('fs').mkdirSync(fdir, { recursive: true });
-      for (const [name, spec] of LIST.filter(p => !NAME || p[0] === NAME)) {
-        savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(fdir, `${name}.png`));
-        if (PASSERS.some(p => p[0] === name)) continue;
+      for (const [name, { wipe, ...spec }] of LIST.filter(p => !NAME || p[0] === NAME)) {
+        savePng(await c.call(async (C, s, wipe) => {
+          const png = await C.person(s, { px: 70 });
+          if (!wipe) return png;
+          const i = new Image(); i.src = png; await i.decode();
+          const cv = document.createElement('canvas'); cv.width = i.width; cv.height = i.height;
+          const g = cv.getContext('2d'); g.drawImage(i, 0, 0); for (const q of wipe) g.clearRect(...q);
+          return cv.toDataURL('image/png');
+        }, spec, wipe), path.join(fdir, `${name}.png`));
+        if (PASSERS.some(p => p[0] === name) || /_work$/.test(name)) continue;
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);

@@ -455,6 +455,7 @@ func _book() -> void:
 
 
 func _fallen() -> void:
+	safe = false      # (the cellar keeps you alive, and here you fall)
 	await t.from_save("late", "mill", CellarData.sq0(CellarData.LAND), {"hush": {"state": "down", "shut": ["top", "mid", "low"]}})
 	await _until(func(): return Cellar.w.all.size() >= 2)
 	Run.P.hp = 1

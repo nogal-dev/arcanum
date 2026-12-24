@@ -946,11 +946,18 @@ func _nature(s: Dictionary, runs: Array, col: Color, a: float) -> void:
 				if i > 0:
 					draw_line(last, q, Color(col.lightened(.25), a), 4, true)
 					draw_line(last, q, Color(1, 1, .92, a), 1.8, true)
-					if h > .6:                                       # (forks, each its own way)
-						side = 1.0 if Effects.hh(i * 6.1 + floorf(Run.time * 18) * 2.3) > .5 else -1.0
-						var v: Vector2 = s.u.rotated(side * (.35 + 1.1 * Effects.hh(i * 9.1 + floorf(Run.time * 18))))
-						var e := q + v * (7 + 9 * h)
-						draw_polyline(PackedVector2Array([q, e, e + v.rotated(-side * .9) * 7]), Color(1, 1, .8, a * .8), 1.2, true)
+					# forks, outwards from where it bends, up and down alike: most of them stubs, a few long and forked again
+					var tk := floorf(Run.time * 18)
+					if Effects.hh(i * 6.1 + tk * 2.3) > .42:
+						side = 1.0 if h > .5 else -1.0
+						var g := Effects.hh(i * 9.1 + tk * 1.7)
+						var long: float = 6 + 34 * g * g * g
+						var v: Vector2 = s.u.rotated(-side * (.25 + .95 * Effects.hh(i * 4.7 + tk)))
+						var e := q + v * long * .55
+						var tip := e + v.rotated((Effects.hh(i * 7.9 + tk) - .5) * 1.5) * long * .45
+						draw_polyline(PackedVector2Array([q, e, tip]), Color(col.lightened(.3), a * .55), 3.0, true)
+						draw_polyline(PackedVector2Array([q, e, tip]), Color(1, 1, .84, a * .9), .9 + g, true)
+						if long > 17: draw_line(e, e + v.rotated(-side * .8) * long * .35, Color(1, 1, .84, a * .75), .9, true)
 				last = q
 			"steel":                                         # (long blades, laid along it and pointing the way it goes)
 				var b: Vector2 = p + n * side * w * .36

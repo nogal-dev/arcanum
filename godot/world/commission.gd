@@ -19,16 +19,37 @@ static func now(id: String) -> String:
 ## Where someone stands while there is work, and which way they look at it; null when they are at their usual place.
 static func home(id: String) -> Variant:
 	var at = Hush.home(id)      # (the whole quarter's quest comes before anyone's work)
+	if at == null: at = Foundry.home(id)
 	if at == null: at = Glassworks.home(id)
 	if at == null: at = Proving.home(id)
 	if at == null: at = Wireworks.home(id)
 	return at if at != null else Kilns.home(id)
 static func facing(id: String) -> Variant:
 	var a = Hush.facing(id)
+	if a == null: a = Foundry.facing(id)
 	if a == null: a = Glassworks.facing(id)
 	if a == null: a = Proving.facing(id)
 	if a == null: a = Wireworks.facing(id)
 	return a if a != null else Kilns.facing(id)
+## Whether they are at it right now, and not on their way or talking to you.
+static func busy(id: String) -> bool:
+	var at = home(id)
+	return at != null and Run.people.has(id) and Run.people[id].at.distance_to(at) < 6 and Run.talk_to != id
+
+
+## Both arms of someone at work, out to what they have hold of (their pictures have none). Drawn by the place, under them.
+## reach: how far in front of them it is; roll: how much further one hand is than the other.
+static func arms(ci: CanvasItem, id: String, reach: float, sleeve: Color, roll := 0.0) -> void:
+	if not busy(id): return
+	var f := Vector2.from_angle(facing(id))
+	for s in [-1, 1]:
+		var n: Vector2 = f.orthogonal() * s
+		var a: Vector2 = Run.people[id].at + n * 11 - f
+		var b: Vector2 = Run.people[id].at + n * 8 + f * (reach + roll * s)
+		ci.draw_line(a, b, Color("#15131a"), 9)
+		ci.draw_circle(b, 4.7, Color("#15131a"))
+		ci.draw_line(a, b - f * 4, sleeve, 5.6)
+		ci.draw_circle(b, 3.1, Color("#efb98a"))
 
 
 static func talk(npc: String, n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:

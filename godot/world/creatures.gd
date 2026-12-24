@@ -160,12 +160,12 @@ static func update_orbs(dt: float) -> void:
 ## Creatures walk around trees, rocks and lava: if the way ahead is blocked they try turning 35, 70 and 105 degrees,
 ## keeping to the side that worked last time so they don't dither. In lava already (pushed in), they just head out.
 static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
-	if zone.in_lava(e.position): return mv
+	if zone.in_lava(e.position) or not e.stair.is_empty(): return mv
 	var L := e.r + 26
 	var side := e.steer if e.steer != 0 else 1
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
 		var n := mv.rotated(a * side)
-		if not zone.bad_step(e.position + n * L, e.r) and Heights.step(zone, e.position, e.position + n * L) == 0 \
+		if not zone.bad_step(e.position + n * L, e.r, e.storey) and Heights.step(zone, e.position, e.position + n * L) == 0 \
 				and (Spire.flyer(e) or Spire.ground(zone, e.position + n * L)):
 			if a < 0: e.steer = -side
 			return n
@@ -194,7 +194,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		# a light draws the sips away from you (v0.96)
 		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
-		if not e.aggro and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
+		var apart := not Storeys.together(e, P)      # (on another floor of a house)
+		if not e.aggro and not apart and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
 				# (a camp has its own alarm: world/bandits.gd)
@@ -207,7 +208,8 @@ static func update(dt: float, zone: Zone) -> void:
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
 			var reach: float = a.range * (1 + Heights.reach(zone, e.position, P.position))
 			var want: float = a.get("keep", minf(reach * .6, 220))
-			if d > want:
+			if apart or not e.stair.is_empty(): mv = Storeys.way(e, P)      # (up or down to your floor, and off the stair before anything else)
+			elif d > want:
 				mv = dv / d
 				# on another level, or with a cliff between: the way round, by the ramps (v0.68)
 				if Heights.has(zone) and (absf(Heights.level(zone, e.position) - Heights.level(zone, P.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
@@ -215,7 +217,7 @@ static func update(dt: float, zone: Zone) -> void:
 					if way != Vector2.ZERO: mv = way
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
-			if e.cd <= 0 and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
+			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
 				attack(e, a)
@@ -225,6 +227,7 @@ static func update(dt: float, zone: Zone) -> void:
 				for i in lists.size():
 					for k in range(had[i], lists[i].size()):
 						lists[i][k].who = e.def.id
+						if Storeys.on(): lists[i][k].storey = e.storey
 						if i < 2: lists[i][k].lv = lv
 						Natures.shorten(e, lists[i][k])
 				e.nat.shrink = -9.0
@@ -234,5 +237,5 @@ static func update(dt: float, zone: Zone) -> void:
 			# Drift back home when not fighting.
 			var h := Vector2(e.hx - e.x, e.hy - e.y)
 			if h.length() > 20: mv = h / h.length() * .5
-		if mv != Vector2.ZERO: mv = steer(e, mv, zone)
+		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close): mv = steer(e, mv, zone)
 		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)

@@ -492,6 +492,7 @@ func _winding(i: int, W: Dictionary) -> void:
 	for q in 9: pts.append(c + (-out * 10).slerp(-side * 10, q / 8.0))
 	draw_polyline(pts, INK, 7)
 	draw_polyline(pts, Color("#b9b5a9") if tight else Color("#85817a"), 3)
+	if not tight: Proving.chain_shadow(self, p, h, 7.0)
 	Proving.chain(self, p, h, tight, 0.0 if tight else 7.0)
 	draw_circle(c, 9, INK)
 	draw_circle(c, 7, Color("#5a5d68"))
@@ -501,8 +502,20 @@ func _winding(i: int, W: Dictionary) -> void:
 		draw_line(c - out * 13 + side * v * 5, c + side * v * 1.5, Color("#6d717c"), 3)
 	draw_circle(c, 3.6, INK)
 	draw_circle(c, 2, Color("#b9bdc9"))
+	# the hook: loose, it lies on the floor, close over its shadow; holding the ram, it hangs
+	draw_arc(h + (Vector2(5, 8) if tight else Vector2(2.5, 3.5)), 5.5, Proving.way(i).angle() + .7, Proving.way(i).angle() + TAU - .7, 14, Color(0, 0, 0, .3 if tight else .42), 5.5)
 	draw_arc(h, 5.5, Proving.way(i).angle() + .7, Proving.way(i).angle() + TAU - .7, 14, INK, 5)
 	draw_arc(h, 5.5, Proving.way(i).angle() + .7, Proving.way(i).angle() + TAU - .7, 14, Color("#a9adb8"), 2.4)
+
+
+## The shadow of a slack one, close under it.
+static func chain_shadow(ci: CanvasItem, a: Vector2, b: Vector2, sway: float) -> void:
+	var d := a.distance_to(b)
+	if d < 5: return
+	var side := (b - a).normalized().orthogonal()
+	var pts := PackedVector2Array()
+	for k in 25: pts.append(a.lerp(b, k / 24.0) + side * sin(k / 24.0 * d / 16.0) * sway * sin(k / 24.0 * PI) + Vector2(2.5, 3.5))
+	ci.draw_polyline(pts, Color(0, 0, 0, .28), 6)
 
 
 ## Links, one flat and the next on edge. sway: how far a slack one wanders on the floor.
