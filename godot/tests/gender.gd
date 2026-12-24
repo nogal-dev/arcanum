@@ -12,6 +12,20 @@ func run(runner) -> void:
 	var lang := TranslationServer.get_locale()
 	await t.from_save("bandits", "tower0", Vector2(480, 600), {"karma": 40.0, "guild": {"id": "sun", "rank": 1}})
 	TranslationServer.set_locale("es")
+	# her own pictures (v0.110.1): every race, robe, cloak and pose there is of him, there is of her
+	var gone := []
+	for f0 in DirAccess.get_files_at("res://assets/people"):
+		if f0.ends_with(".png.import") and f0.begins_with("mage-") and not f0.begins_with("mage-f-") and not ResourceLoader.exists("res://assets/people/" + f0.trim_suffix(".import").replace("mage-", "mage-f-")): gone.append(f0)
+	for f0 in DirAccess.get_files_at("res://assets/people/portraits"):
+		if f0.ends_with(".png.import") and f0.begins_with("mage-") and not f0.begins_with("mage-f-") and not ResourceLoader.exists("res://assets/people/portraits/" + f0.trim_suffix(".import").replace("mage-", "mage-f-")): gone.append("portraits/" + f0)
+	t.check(gone.is_empty(), "a woman has every picture a man has %s" % [gone.slice(0, 4)])
+	Save.d.gender = "f"
+	Save.d.race = "elf"
+	Run.P.refresh_look()
+	t.check(Player.sprite_name() == "mage-f-elf-%s-order2" % Save.d.robe and Run.P._sprite.texture.resource_path.get_file().begins_with("mage-f-elf"), "in the world she is a woman: %s" % Player.sprite_name())
+	await t.step(20)
+	await t.shot("v1101-world.png")
+	Save.d.race = "human"
 	Save.d.gender = "m"
 	t.check(Guild.rank_name() == "Hermano" and tr("Human") == "Humano", "a man: Hermano, Humano")
 	Save.d.gender = "f"

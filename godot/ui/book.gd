@@ -705,6 +705,4 @@ class Ribbon:
 				Look.rrect(self, Rect2(o + Vector2(4, 17.5) * k, Vector2(16, 4) * k), 2 * k, Color("#d8c48a"))
 				for yy in [10, 13]: draw_line(o + Vector2(9, yy) * k, o + Vector2(15, yy) * k, Color("#8a6a3a"), 1.4 * k)
 
-	static func _sprite() -> String:
-		var race: String = Save.d.get("race", "human")
-		return "mage-" + ("" if race == "human" else race + "-") + Save.d.get("robe", "purple") + Guild.cloak()
+	static func _sprite() -> String: return Player.sprite_name()
