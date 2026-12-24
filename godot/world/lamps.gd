@@ -97,6 +97,8 @@ static func of_yard(i: int) -> bool: return in_yard(w.at[i])
 static func burns(i: int) -> String:
 	var d := _d()
 	if _drunk(i): return ""
+	var four := Homes.lamp(i)          # (the bell, rung four times)
+	if four != "": return four
 	if w.lit.has(i): return w.lit[i].el
 	if d.state == "done" or (d.state == "ready" and w.at[i].distance_to(grate()) < w.wave): return d.trails.get(str(i), "warm")
 	return "" if w.off[i] else "warm"
@@ -418,11 +420,9 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 					close.call()}])
 		"innkeep":
 			if d.state == "done" and not Karma.hostile(LampData.ZONE):
-				var rested: bool = Save.d.played - float(d.slept) < KarmaData.DAY
-				if rested: return Quests._say(n, _pick([LampData.BERTA_UP] + LampData.AFTER_LINES.innkeep), bye)
-				return Quests._say(n, T(LampData.BERTA_BED), [{"label": T(LampData.BERTA_SLEEP), "fn": func():
-					sleep()
-					close.call()}] + bye)
+				# (your bed is upstairs: Homes)
+				var up: Array = [LampData.BERTA_UP] if Save.d.played - float(d.slept) < KarmaData.DAY else []
+				return Quests._say(n, _pick(up + LampData.AFTER_LINES.innkeep), bye)
 		LampData.ASH:
 			if not d.out: return Quests._say(n, T(LampData.ASH_BEFORE), [{"label": T(LampData.ASH_DOWN), "fn": func(): then.call(id, LampData.ASH_HINT, bye)}] + bye)
 			return Quests._say(n, T(LampData.ASH_AFTER), bye)

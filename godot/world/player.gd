@@ -201,21 +201,21 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	velocity = slide + Vector2(kx, ky)
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
 	var over = Storeys.over(self, mv) if moving and hop.is_empty() else null
-	edge_t = edge_t + dt if moving and (over != null or Heights.at_edge(zone, position, mv, r) or Spire.at_edge(zone, position, mv, r)) else 0.0
+	var out := Storeys.outdoors(self)
+	edge_t = edge_t + dt if moving and (over != null or (out and Heights.at_edge(zone, position, mv, r)) or Spire.at_edge(zone, position, mv, r)) else 0.0
 	var thrown := Vector2(kx, ky).length() > 250
 	# over a terrace's parapet, down to the street
-	if over != null and (thrown or edge_t >= HeightData.EDGE_HOLD): hop = {"from": position, "to": over, "t": 0.0}
-	var g := Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
-	velocity = g[0]
+	if over != null and (thrown or edge_t >= HeightData.EDGE_HOLD): hop = {"from": position, "to": over, "t": 0.0, "h": Storeys.height(self)}
+	if out: velocity = Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)[0]
 	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = Deep.gate(zone, position, velocity, dt, r)
 	velocity = Archive.gate(zone, position, velocity, dt, r, thrown)
 	velocity = Storeys.gate(self, velocity, dt)
-	var was := Heights.level(zone, position)
+	var was: float = hop.get("h", 0.0) if not hop.is_empty() else Storeys.height(self)
 	if hop.is_empty(): move_and_slide()
 	else: _hopping(dt)
-	var fell := int(floorf(was - Heights.level(zone, position))) + (Storeys.settle(self) if hop.is_empty() else 0)
+	var fell := Storeys.came_down(self, was, out) if hop.is_empty() else 0
 	if fell >= 1: land(fell)
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
@@ -270,6 +270,7 @@ func _hopping(dt: float) -> void:
 	ky = 0
 	if hop.t < 1: return
 	hop = {}
+	edge_t = 0.0
 	_look.scale = Vector2.ONE
 
 

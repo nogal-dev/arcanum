@@ -62,7 +62,8 @@ static func lay(zone: Zone) -> void:
 
 
 static func add_rock(p: Vector2, r: float, weighs: int, put := Callable()) -> Dictionary:
-	var k := {"p": p, "r": r, "weighs": weighs, "age": 0.0, "body": Deep._disc(Run.zone, p, r, Zone.L_WALK), "put": put}
+	var st := Storeys.here(p)
+	var k := {"p": p, "r": r, "weighs": weighs, "age": 0.0, "body": Deep._disc(Run.zone, p, r, Storeys.walk(st)), "put": put, "storey": st}
 	rocks.append(k)
 	return k
 
@@ -110,13 +111,14 @@ static func _free(thing: Dictionary) -> bool: return not thing.has("free") or th
 ## Looks for what you could take hold of from where you are.
 static func near(P: Player) -> bool:
 	target = {}
-	if P.storey > 0: return false      # (nothing to take hold of upstairs yet)
 	var best := 1e9
 	for k in rocks:
+		if int(k.get("storey", 0)) != P.storey: continue
 		var d: float = P.position.distance_to(k.p) - k.r - P.r
 		if d < GripData.LIFT_REACH and d < best and Heights.step(Run.zone, P.position, k.p) == 0:
 			best = d
 			target = {"what": "carry", "rock": k}
+	if P.storey > 0: return not target.is_empty()      # (upstairs there is only what you brought)
 	for th in things:
 		if not _free(th): continue
 		if th.has("spin"):
@@ -180,8 +182,9 @@ static func let_go() -> void:
 static func _set_down(p: Vector2) -> void:
 	var k: Dictionary = held.rock
 	k.p = p
+	k.storey = Storeys.here(p)
 	k.body.position = p
-	k.body.collision_layer = Zone.L_WALK
+	k.body.collision_layer = Storeys.walk(k.storey)
 	held = {}
 	Conjure.eat()
 	Sound.play("hit_earth", p)
@@ -298,7 +301,7 @@ func _process(_dt: float) -> void:
 func _draw() -> void:
 	if get_parent() != Run.zone or Run.P == null: return
 	for k in rocks:
-		if in_hand(k): continue
+		if in_hand(k) or (Storeys.on() and not Storeys.shows(int(k.get("storey", 0)), k.p)): continue
 		var u: float = minf(1, k.age / .35)
 		_rock(self, k, k.p, (u * (1.25 - .25 * u)) * Deep.size_at(k.p), true)
 

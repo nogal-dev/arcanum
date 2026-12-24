@@ -137,6 +137,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("paper:"): paper.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "fire": Gossip.sit()
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("lamps:") or Run.talk_to == "hush:seal"): dialog.open(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("home:") and Run.talk_to != "home:bell": Homes.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("enter:"): Portals.enter(world, int(Run.talk_to.substr(6)))
 	elif e.is_action_pressed("interact") and Run.talk_to == "hush:ledger": front.open("ledger")
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("hush:"): (Cellar if Cellar.on(Run.zone) else Hush).use(Run.talk_to)

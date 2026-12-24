@@ -220,14 +220,15 @@ func txt(x: float, y: float, s: String, c, big := false, secs := 0.0, tier := 0)
 
 ## Living creatures within r of (x, y) (touching counts).
 func enemies_near(x: float, y: float, r: float) -> Array:
-	return E.filter(func(e): return e.hp > 0 and Vector2(e.x - x, e.y - y).length() < r + e.r)
+	var s := Storeys.yours_now() if Storeys.on() else 0
+	return E.filter(func(e): return e.hp > 0 and Vector2(e.x - x, e.y - y).length() < r + e.r and Storeys.reaches(s, e))
 
 
 func nearest_enemy(x: float, y: float, r: float, skip: Array = []) -> Enemy:
 	var best: Enemy = null
 	var bd := r
 	for e in E:
-		if e.hp <= 0 or skip.has(e): continue
+		if e.hp <= 0 or skip.has(e) or (Storeys.on() and not Storeys.reaches(Storeys.yours_now(), e)): continue
 		var d := Vector2(e.x - x, e.y - y).length()
 		if d < bd:
 			bd = d

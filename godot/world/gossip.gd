@@ -34,10 +34,10 @@ static func lay(zone: Zone) -> void:
 	var looks: Array = RumourData.LOOKS.get(id, [])
 	var spots: Array = RumourData.SPOTS.get(id, [])
 	for k in spots.size():
-		var at := Vector2(spots[k][0], spots[k][1]) * RumourData.T
-		var turn: float = spots[k][2]
+		var at := _at(spots[k])
+		var turn: float = spots[k][2] if spots[k] is Array else spots[k].turn + Settle.lean(id, spots[k].house)
 		var d := Vector2.from_angle(turn) * 31.0
-		n._pairs.append({"at": at, "who": [n._person(looks[(k * 2) % looks.size()], at - d, turn), n._person(looks[(k * 2 + 1) % looks.size()], at + d, turn + PI)], "rest": 0.0})
+		n._pairs.append({"at": at, "storey": _storey(spots[k]), "who": [n._person(looks[(k * 2) % looks.size()], at - d, turn), n._person(looks[(k * 2 + 1) % looks.size()], at + d, turn + PI)], "rest": 0.0})
 	if id == RumourData.FIRE.zone:
 		for t in RumourData.TABLES: n._tables.append(n._person(t[0], Vector2(t[1][0], t[1][1]) * RumourData.T, t[2]))
 	zone.add_child(n)
@@ -76,12 +76,16 @@ func _exit_tree() -> void:
 ## A paper to read, or the fire to sit by.
 static func near(_zone: Zone, p: Vector2) -> String:
 	if _me == null: return ""
-	for q in _me._papers: if p.distance_to(_at(q.at)) < 54: return "paper:" + q.id
-	if _me._open() and not _me._tables.is_empty() and _me._sitting.is_empty() and p.distance_to(_at(RumourData.FIRE.at)) < 60: return "fire"
+	for q in _me._papers: if _storey(q) == Run.P.storey and p.distance_to(_at(q)) < (54 if _storey(q) == 0 else 44): return "paper:" + q.id
+	if Run.P.storey == 0 and _me._open() and not _me._tables.is_empty() and _me._sitting.is_empty() and p.distance_to(_at(RumourData.FIRE.at)) < 60: return "fire"
 	return ""
 
 
-static func _at(q: Array) -> Vector2: return Vector2(q[0], q[1]) * RumourData.T
+## Where something is: in squares of the zone, or, with a house, in squares of that house, on the floor it says.
+static func _at(q) -> Vector2:
+	if q is Array: return Vector2(q[0], q[1]) * RumourData.T
+	return Settle.spot(q.get("zone", Run.zone.id if Run.zone != null else Save.d.zone), q.house, q.at[0], q.at[1]) if q.has("house") else _at(q.at)
+static func _storey(q) -> int: return int(q.get("storey", 0)) if q is Dictionary else 0
 
 
 ## People are about: not on the lamps' one night, nor where they are afraid of you.
@@ -100,8 +104,14 @@ func _process(dt: float) -> void:
 	_bubbles.queue_redraw()
 	if Run.mode != "play" or Run.P == null: return
 	var there := _open()
-	for q in _pairs: for s in q.who: s.visible = there
-	for s in _tables: s.visible = there
+	for q in _pairs:
+		for s in q.who:
+			s.visible = there
+			if q.storey > 0:
+				s.z_as_relative = false
+				s.z_index = Storeys.z_at(q.storey, s.position, 2)
+				s.visible = there and Storeys.seen(q.storey, s.position)
+	for s in _tables: s.visible = there and (not Storeys.on() or Storeys.seen(0, s.position))
 	if not there:
 		_talk = {}
 		if not _sitting.is_empty(): _rise()
@@ -109,7 +119,7 @@ func _process(dt: float) -> void:
 	var P := Run.P.position
 	for q in _pairs: q.rest = maxf(0, q.rest - dt)
 	if not _sitting.is_empty(): _sit(dt)
-	elif Hush.silent(): _talk = {}
+	elif Hush.silent() or Homes.still(): _talk = {}
 	elif _talk.is_empty(): _begin(P)
 	if not _talk.is_empty(): _go_on(dt, P)
 	for q in _pairs: for s in q.who: _face(s, P, dt)
@@ -126,7 +136,7 @@ func _face(s: Sprite2D, P: Vector2, dt: float) -> void:
 ## The pair you have come up to starts talking.
 func _begin(P: Vector2) -> void:
 	if Run.fight > 0 or Lamps.fighting(): return
-	var near := _pairs.filter(func(q): return q.rest <= 0 and q.at.distance_to(P) < RumourData.START)
+	var near := _pairs.filter(func(q): return q.rest <= 0 and q.storey == Run.P.storey and q.at.distance_to(P) < RumourData.START)
 	near.sort_custom(func(a, b): return a.at.distance_to(P) < b.at.distance_to(P))
 	for q in near:
 		_talk = {"a": q.who[0], "b": q.who[1], "i": 0, "t": 0.0, "pair": q, "at": q.at}
@@ -146,6 +156,8 @@ func _words(place: String, news: bool) -> Dictionary:
 		if place != "inn" and Karma.stage(place)[1] in ["greeted", "remembered", "famous"]:
 			return {"lines": [RumourData.TELL, s.lines[s.key]], "key": 1, "id": r.id, "you": true}
 		return {"lines": s.lines, "key": s.key, "id": r.id}
+	var rung := Homes.gossip()
+	if not rung.is_empty(): return {"lines": rung, "key": -1, "id": ""}
 	var some: Array = RumourData.AFTER.get(place, []).filter(func(x): return Rumours.holds(x[0])).map(func(x): return x[1]) + RumourData.SMALL.get(place, [])
 	if some.size() > 1: some = some.filter(func(x): return x[0] != _last)
 	var x: Array = some[floori(Run.rand() * some.size()) % some.size()]
@@ -244,7 +256,10 @@ func _look(to: Vector2, zoom: float) -> void:
 
 # ---------- drawing ----------
 func _draw() -> void:
-	for q in _papers: _paper(self, _at(q.at), q.get("turn", 0.0), q.kind, Run.P != null and Run.P.position.distance_to(_at(q.at)) < 220)
+	for q in _papers:
+		var at := _at(q)
+		if Storeys.on() and not Storeys.shows(_storey(q), at): continue
+		_paper(self, at, q.get("turn", 0.0) + (Settle.lean(q.zone, q.house) if q.has("house") else 0.0), q.kind, Run.P != null and Run.P.position.distance_to(at) < 220)
 
 
 ## A paper seen from above (a stand-in until the Cartographer draws them): its shadow, the sheet with a corner folded, its
@@ -287,6 +302,6 @@ func _draw_bubbles() -> void:
 		TroubleLayer.bubble_on(_bubbles, s.position + Vector2(0, -34), text, clampf(minf(_talk.t * 6, (total - _talk.t) * 5), 0, 1))
 	var key := {"key": Controls.prompt("interact")}
 	for q in _papers:
-		if Run.talk_to == "paper:" + q.id: Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.READ).format(key), _at(q.at) + Vector2(0, -30), Color("#ffd76a"))
+		if Run.talk_to == "paper:" + q.id: Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.READ).format(key), _at(q) + Vector2(0, -30), Color("#ffd76a"))
 	if Run.talk_to == "fire": Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.SIT).format(key), _at(RumourData.FIRE.at) + Vector2(0, 46), Color("#ffd76a"))
 	elif not _sitting.is_empty() and _sitting.t < 6: Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.UP), Run.P.position + Vector2(0, 46), Color("#cfc9ef", clampf(6 - _sitting.t, 0, 1)))

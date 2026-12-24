@@ -44,13 +44,14 @@ func _process(dt: float) -> void:
 	var night := Lamps.night()
 	for k in _all.size(): _all[k].spr.visible = not night or k % 4 == 0
 	# the quarter is silent: they stop where they are, and listen
-	var hush := Hush.silent()
+	var four := Homes.still()
+	var hush := Hush.silent() or four
 	var crowd := Hush.gathered()
 	for w in _all:
 		var look: float = w.spr.rotation - PI / 2
 		if P != null and P.position.distance_to(w.pos) < ASIDE: look = (P.position - w.pos).angle()
 		elif hush:
-			look = (Hush.mill(HushData.MILL) - w.pos).angle()
+			look = ((Homes.bell_at() if four and get_parent().id == "capgate" else Hush.mill(HushData.MILL)) - w.pos).angle()
 			# whoever was going by where the quarter now waits for you, further along (as the place loads: none is seen to jump)
 			if crowd and (Hush.crowded(w.pos) or _all.any(func(o): return o != w and o.pos.distance_to(w.pos) < 40)):
 				w.i = (w.i + 1) % w.pts.size()

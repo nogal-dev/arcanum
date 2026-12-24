@@ -112,7 +112,9 @@ func _build(zone: Zone) -> void:
 		_wheels.append({"p": p, "rot": way.angle(), "flip": 1.0 if bank.dot(way.orthogonal()) > 0 else -1.0, "lvl": int(Heights.level(zone, fall[0] + way * 160 + bank * 190)), "next": 0.0, "a": 0.0, "secs": 3.2, "still": q.get("still", false)})
 	for q in zone.map.get("smoke", []):
 		var p := Vector2(q[0], q[1])
-		_smoke.append({"p": p, "lvl": int(Heights.level(zone, p)), "s": fmod(p.x * .37 + p.y * .61, 10.0), "secs": .1, "off": INF, "on": -INF})
+		var of: Array = zone.map.houses.filter(func(h): return Rect2(h.x, h.y, h.w, h.h).has_point(Settle.way(h).affine_inverse() * p))
+		if not of.is_empty() and of[0].id == "cutler" and Hush.end() == "truth": continue      # (she has gone, and her hearth is cold)
+		_smoke.append({"p": p, "of": {} if of.is_empty() else of[0], "seen": 1.0, "lvl": int(Heights.level(zone, p)), "s": fmod(p.x * .37 + p.y * .61, 10.0), "secs": .1, "off": INF, "on": -INF})
 	for q in WorkData.NOISES:
 		var p := Vector2(q.at[0], q.at[1]) * T
 		_noises.append({"d": q, "p": p, "lvl": int(Heights.level(zone, p)), "left": int(q.n), "t": randf() * float(q.rest), "secs": 1.6})
@@ -228,6 +230,10 @@ func _process(dt: float) -> void:
 	for q in _wheels:
 		if not stopped(q): q.a += dt * WorkData.WHEEL_SPEED * q.run
 		elif q.still and Hush.w.get("nudge", 0.0) > 0: q.a += dt * 1.6 * Hush.w.nudge      # (the shut mill's gives at each stroke)
+	for s in _smoke:                                          # (under a roof you don't see what comes out of it)
+		if s.of.is_empty(): continue
+		var in_it: bool = Storeys.inside(s.of) if s.of.has("floors") else Rect2(s.of.x, s.of.y, s.of.w, s.of.h).has_point(Settle.way(s.of).affine_inverse() * Run.P.position)
+		s.seen = move_toward(s.seen, 0.0 if in_it else 1.0, dt * 2)
 	_swing += dt * _hoist.run
 	# the crane: swing, wait, swing back
 	var k := pingpong(_swing / 9.0, 1.0)
@@ -475,7 +481,7 @@ func _fountain() -> void:
 ## Smoke from every chimney at work, carried off to the north-east.
 func _draw_smoke() -> void:
 	for s in _smoke:
-		if not _near(s.p, 160) or (s.run <= 0 and _t - s.off > 7): continue
+		if s.seen <= 0 or not _near(s.p, 160) or (s.run <= 0 and _t - s.off > 7): continue
 		var left := 1.0 - smoothstep(2.5, 7.0, _t - s.off) if s.run <= 0 else 1.0
 		for k in 9:
 			var h := fmod(_t * .09 + s.s + k / 9.0, 1.0)
@@ -483,4 +489,4 @@ func _draw_smoke() -> void:
 			if born > s.off and born < s.on: continue          # (nothing came out while its fire was low)
 			var p: Vector2 = s.p + Vector2(h * 150 + sin(h * 7 + s.s) * 10, -h * 112 + sin(h * 5 + s.s * 2) * 8)
 			var r := 13 + 46 * h
-			_over.draw_texture_rect(_puff, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color(Color("#5c5860").lerp(Color("#d8d4d0"), minf(1, h * 1.6)), .85 * left * smoothstep(0, .06, h) * pow(1 - h, 1.1)))
+			_over.draw_texture_rect(_puff, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color(Color("#5c5860").lerp(Color("#d8d4d0"), minf(1, h * 1.6)), .85 * left * s.seen * smoothstep(0, .06, h) * pow(1 - h, 1.1)))

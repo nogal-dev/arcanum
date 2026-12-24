@@ -37,9 +37,14 @@ func _dashed_circle(at: Vector2, r: float, c: Color, w: float, dash: float, gap:
 	for i in n: draw_arc(at, r, i * step, i * step + on, 4, c, w, true)
 
 
+## On the ground, or on a floor of a house that you can see from where you are.
+static func _on_view(q: Dictionary) -> bool: return not Storeys.on() or Storeys.shows(int(q.get("storey", 0)), Vector2(q.x, q.y))
+
+
 func _ground() -> void:
 	var t_now := Run.time
 	for t in Run.TE:
+		if not _on_view(t): continue
 		var c := C(t.el)
 		var p: float = 1 - t.t / t.total
 		var col := Color(c, .18 + .25 * p)
@@ -47,12 +52,14 @@ func _ground() -> void:
 		elif t.kind == "ring": draw_circle(Vector2(t.x, t.y), t.r, col)
 		else: _dashed_circle(Vector2(t.x, t.y), t.r, col, 2, 5, 6)
 	for r in Run.TR:
+		if not _on_view(r): continue
 		var c := C(r.el)
 		var at := Vector2(r.x, r.y)
 		if r.team == "player" and _tier_of(r) > 0: _dashed_circle(at, r.r, rim(r.el), 4, 3 if r.trap else 7, 7 if r.trap else 5)
 		_dashed_circle(at, r.r, c, 2, 3 if r.trap else 7, 7 if r.trap else 5)
 		draw_circle(at, r.r, Color(c, .25 if r.team == "enemy" else .15))
 	for z in Run.ZN:
+		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
 		var c := C(z.el)
 		var at := Vector2(z.x, z.y)
@@ -146,6 +153,7 @@ func _ground() -> void:
 					var rr: float = z.r * .6 * hh(i + 7)
 					draw_circle(at + Vector2(cos(a) * rr, sin(a) * rr - ph * 30), z.r * (.3 + .25 * ph), Color(242 / 255.0, 214 / 255.0, 208 / 255.0, .45 * (1 - ph) * fade))
 	for s in Run.SU:
+		if not _on_view(s): continue
 		var c := C(s.el)
 		var at := Vector2(s.x, s.y)
 		if s.kind == "tornado":

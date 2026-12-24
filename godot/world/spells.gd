@@ -268,6 +268,7 @@ static func lingering(mods: Dictionary) -> Dictionary:
 
 static func update_zones(dt: float) -> void:
 	for z in Run.ZN:
+		Storeys.acting = z.get("storey", -1)
 		z.t += dt
 		z.cd -= dt
 		var inside: Array = Run.enemies_near(z.x, z.y, z.r) if not z.has("x2") else []
@@ -310,7 +311,7 @@ static func update_zones(dt: float) -> void:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .22, z.el, z.mods, {"no_proc": true})
 			"flame", "steamwall", "vines":
 				# a strip along a lance's line: who stands on it?
-				var on := Run.E.filter(func(e): return e.hp > 0 and Run.on_segment(e.x, e.y, z.x, z.y, z.x2, z.y2, z.w + e.r) >= 0)
+				var on := Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and Run.on_segment(e.x, e.y, z.x, z.y, z.x2, z.y2, z.w + e.r) >= 0)
 				if z.kind == "vines":
 					for e in on:
 						if not z.got.has(e):
@@ -348,6 +349,7 @@ static func update_zones(dt: float) -> void:
 					if not z.got.has(e):
 						z.got.append(e)
 						Combat.hit_enemy(e, z.dmg * .35, z.el, z.mods, {"no_proc": true})
+	Storeys.acting = -1
 	Run.ZN = Run.ZN.filter(func(z): return z.t < z.life)
 
 
@@ -958,6 +960,7 @@ static func update_shield(dt: float) -> void:
 
 
 static func update_spells(dt: float) -> void:
+	Storeys.tag()
 	var P := Run.P
 	step_cd = maxf(0, step_cd - dt)
 	update_shield(dt)
@@ -1119,9 +1122,10 @@ static func update_spells(dt: float) -> void:
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
 	for r in Run.TR:
+		if r.team == "player": Storeys.acting = r.get("storey", -1)
 		if r.trap:
 			r.life -= dt
-			var victim: bool = r.team == "player" and Run.E.any(func(e): return e.hp > 0 and Vector2(e.x - r.x, e.y - r.y).length() < r.r * .6 + e.r)
+			var victim: bool = r.team == "player" and Run.E.any(func(e): return e.hp > 0 and Vector2(e.x - r.x, e.y - r.y).length() < r.r * .6 + e.r and Storeys.reaches(Storeys.yours_now(), e))
 			if victim and r.t <= 0:
 				r.trap = false
 				r.t = .15
@@ -1133,6 +1137,7 @@ static func update_spells(dt: float) -> void:
 		Run.fx_ctx = ctx_of(r)
 		if r.t <= 0: erupt(r)
 		Run.fx_ctx = {}
+	Storeys.acting = -1
 	Run.TR = Run.TR.filter(func(r): return r.trap or r.t > 0)
 
 	var returning := []
@@ -1181,6 +1186,7 @@ static func update_spells(dt: float) -> void:
 
 	Run.fx_ctx = {}
 	for s in Run.SU:
+		Storeys.acting = s.get("storey", -1)
 		s.t -= dt
 		s.cd -= dt
 		if s.kind == "tornado":
@@ -1195,6 +1201,7 @@ static func update_spells(dt: float) -> void:
 				s.cd = 1.0
 				Run.line(s.x, s.y, t.x, t.y, C("plant"), 3)
 				Combat.hit_enemy(t, s.dmg, "plant", ZERO, {"no_proc": true})
+	Storeys.acting = -1
 	Run.SU = Run.SU.filter(func(s): return s.t > 0)
 
 

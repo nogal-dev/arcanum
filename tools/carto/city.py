@@ -10,7 +10,7 @@ Angles are degrees up from due west: the west gate at 0, the avenues at 29, -29 
 """
 import re, sys, time
 from town import *
-import homes, town
+import homes, town, upper
 HILL, GATE = 128, 131.5                                        # inside the city wall; and outside it
 L = [98, 60, 36]                                               # where each terrace begins; the last is the Crown's wall
 ZONES = {'capgate': dict(o=(148, 67), w=116, h=134, prefix='gate'), 'workshops': dict(o=(118, -11), w=128, h=128, prefix='work')}
@@ -369,6 +369,8 @@ def compose(name, app):
     for f, d in floors.items(): ask(('floor', f), dict(doc=d, opt=dict(px=PX, area=dict(x=1, y=1, w=SHEET, h=SHEET))))
     ask('tex', dict(doc=doc(34, 34, t='g' * 34 * 34), opt=dict(px=PX))); ask('streets', *full(sheet(z, 'streets'))); ask('things', *full(sheet(z, 'things')))
     for h in houses: ask(('house', h['n']), *[dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)])
+    for h in houses:
+        if h['room'] in upper.UP and mine(name, h): [ask(('up', h['n'], k), *js) for k, js in homes.upstairs(h).items()]
     for i, p in enumerate(pieces): ask(('piece', i), dict(doc=piece_doc(p), opt=dict(px=BIG, bg='none')))
     for n in (4, 5): ask(('tower', n), dict(doc=tower_doc(n), opt=dict(px=BIG, bg='none')))
     files = draw(app, jobs); get = lambda k, i=0: files[at_[k][0] + i]; pics = lambda k: files[at_[k][0]:at_[k][0] + at_[k][1]]
@@ -396,8 +398,10 @@ def compose(name, app):
         if h['tall'] > tall: tall = h['tall']; pic.onto([(q, .55 * (tall - 1)) for o in houses if o['tall'] == tall for q in homes.outline(o)], laid)
         laid += [box(h, v, WALL) for v in wings(h)]; whole = homes.cuts(h); nick = homes.nicks(h); low = Image.open(get(('house', h['n']))).convert('RGBA')
         pic.lay(low, h['x'], h['y'], h['turn'], cut=whole, nick=nick)
-        if h['room'] and mine(name, h): p = Image.open(get(('house', h['n']), 1)).convert('RGBA'); e = (M - 1) * BIG; p.crop((e, e, p.width - e, p.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(roof_of(name, h), 'WEBP', quality=90, method=4)
+        if h['room'] and mine(name, h): p = Image.open(get(('house', h['n']), 2 if h['room'] in homes.TERRACE else 1)).convert('RGBA'); e = (M - 1) * BIG; p.crop((e, e, p.width - e, p.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(roof_of(name, h), 'WEBP', quality=90, method=4)
         elif h['room']: pic.lay(Image.open(get(('house', h['n']), 1)).convert('RGBA'), h['x'], h['y'], h['turn'], cut=whole)      # (its door is in the other quarter's map: here it is shut)
+    for h in houses:                                           # (the floors above, each by itself: the game shows the one you are on)
+        for k in homes.upstairs(h) if h['room'] in upper.UP and mine(name, h) else []: upper.cut_out(pics(('up', h['n'], k)), homes.spread(h, k), h['room'], int(k[0]) if k[0] != 't' else 1, k[0] == 't')[0].save(floor_of(name, h, k), 'WEBP', quality=90, method=4)
     t4, t5 = (Image.open(get(('tower', n))).convert('RGBA') for n in (4, 5))
     for a, n in TOWERS: x, y = at(129.6, a); pic.lay(t4, x, y, a - SIDES[base(a)], cut=[[M - .1, M - .1, n + .2, n + .2]], cast=1.6)
     for x, y in GATE_TOWERS: pic.lay(t5, x, y, 0, cut=[[M - .1, M - .1, 5.2, 5.2]])
@@ -405,6 +409,7 @@ def compose(name, app):
     print('laid', round(time.time() - t0)); pic.im.save(f'godot/assets/maps/{name}.webp', 'WEBP', quality=80, method=2); print(name, round(time.time() - t0), 's', os.path.getsize(f'godot/assets/maps/{name}.webp') // 1024, 'KB', len(houses), 'houses', len(pieces), 'things', flush=True); return pic.im
 def mine(name, h): return (aside(h['x'], h['y'], -29) > 0) == (name == 'capgate') and aside(h['x'], h['y'], 29) < 0
 def roof_of(name, h): return f"godot/assets/capital/{ZONES[name]['prefix']}-roof-{h['id']}.webp"
+def floor_of(name, h, key): return f"godot/assets/capital/{ZONES[name]['prefix']}-up-{h['id']}-{key}.webp"
 
 # ---- the game's data, from the same plan: what blocks, heights, stairs, houses
 U = lambda v: round(v * T, 1)
@@ -427,6 +432,33 @@ def hall_walls(h):
             if y > a: out.append([x - .1, a - .1, .2, y - a + .2])
             y += 1
     return out
+def raised(name, h, x0, y0, sols):
+    """What a house with floors above adds to its entry (godot/world/storeys.gd says what each thing is). It is told as if the house stood
+    straight, with its corner at x0, y0 (in the map's squares). sols: what the app calls solid, floor by floor, and on its terrace."""
+    q, t = upper.UP[h['room']], homes.TERRACE.get(h['room']); B = lambda b: [U(b[0] + x0), U(b[1] + y0), U(b[2]), U(b[3])]; g = upper.MARGIN; keys = list(homes.upstairs(h)); floors, solids = [], {}
+    def pic(k):
+        a = homes.spread(h, k); x, y = min(b[0] for b in a) - g, min(b[1] for b in a) - g; o = dict(lv=1 if k == 't' else int(k), img='res://' + floor_of(name, h, k)[6:], box=B((x, y, max(b[0] + b[2] for b in a) + g - x, max(b[1] + b[3] for b in a) + g - y)), area=[B(b) for b in a], holes=[], open=k == 't')
+        alts = {n[len(k) + 1:]: 'res://' + floor_of(name, h, n)[6:] for n in keys if n.startswith(k + '-')}; return dict(o, **(dict(alts=alts) if alts else {}))
+    if t: floors.append(pic('t'))
+    for i, f in enumerate(q['floors']):
+        o = pic(str(i + 1)); o['holes'] = [B(s[:4]) for s in q['stairs'] if s[5] == i] + ([B(b) for b in q['gallery']] if i == 0 and 'gallery' in q else []); floors.append(dict(o, **(dict(gallery=True) if 'gallery' in q else {})))
+        rects = [[*B(w), 0] for w in upper.walls_of(f)] + [[*B(w), 1] for s in q['stairs'] for w in (upper.rails(s, True) if s[5] == i else upper.rails(s, False) if s[5] == i + 1 else [])]; circles = []
+        if not t and i: rects += [[*B((x, y - .1, 1, .2) if k == 'h' else (x - .1, y, .2, 1)), 1] for k, x, y in upper.open_sides(f)]      # (a belfry's openings)
+        rects += [[*B((min(e['x1'], e['x2']) - M - .06, min(e['y1'], e['y2']) - M - .06, abs(e['x2'] - e['x1']) + .12, abs(e['y2'] - e['y1']) + .12)), 1] for e in sols[i].get('rails', [])]
+        for e in sols[i]['objects'] + (sols[-1]['solids'] if t and i == 0 else []):
+            k = 0 if e['kind'] == 'tall' else 1
+            if e.get('shape') == 'circle': circles.append([U(e['cx'] - M + x0), U(e['cy'] - M + y0), U(e['r']), k])
+            elif e.get('shape') == 'segment':                  # (a parapet; not along the wall of the room beside it, where the door is)
+                x, y = (e['x1'] + e['x2']) / 2 - M, (e['y1'] + e['y2']) / 2 - M
+                if not any(a[0] - .3 < x < a[0] + a[2] + .3 and a[1] - .3 < y < a[1] + a[3] + .3 for a in homes.spread(h, '1')): c = e['thick'] / 2; rects.append([*B((min(e['x1'], e['x2']) - M - c, min(e['y1'], e['y2']) - M - c, abs(e['x2'] - e['x1']) + 2 * c, abs(e['y2'] - e['y1']) + 2 * c)), k])
+            elif 'w' in e: rects.append([*B((e['x'] - M, e['y'] - M, e['w'], e['h'])), k])
+        solids[str(i + 1)] = dict(rects=rects, circles=circles)
+    stairs = [dict(zip('xywh', B(s[:4])), up=list(upper.WAY[s[4]]), lo=s[5], hi=s[5] + 1) for s in q['stairs']]; low = homes_floor(h)
+    sills = [dict(x=U(x + x0), y=U(y + y0), out=list(upper.WAY[s]), lv=1) for s, x, y in [h['doors'][i] for i in q.get('sills', [])]]
+    return dict(under=[B(b) for b in low], floors=floors, stairs=stairs, solids=solids, **(dict(sills=sills) if sills else {}))
+def homes_floor(h):
+    """The squares of a house's ground floor: all of it, but for the one that stands against the hill, and the inn's corner."""
+    return [(0, 0, 5, 6)] if h['room'] == 'cross' else ROOMS[h['room']].get('rr') or [(0, 0, h['w'], h['h'])]
 def data(name, app):
     """godot/zones/<name>.json"""
     z = ZONES[name]; ox, oy = z['o']; W_, H_ = z['w'], z['h']; houses = [h for h in HOUSES if seen(z, h['x'], h['y'], 9)]; pieces = [p for p in PIECES if seen(z, p['x'], p['y'], 2)]
@@ -439,7 +471,9 @@ def data(name, app):
         if seen(z, *p, r + 1): circles.append([*X(p), U(r), k])
     opened = [h for h in houses if h['room'] and mine(name, h)]
     sols = draw(app, [dict(doc=homes.docs(h)[0], solids=True) for h in opened] + [dict(doc=piece_doc(p), solids=True) for p in pieces])
-    told = [json.load(open(f, encoding='utf8'))['objects'] for f in sols]
+    told = [json.load(open(f, encoding='utf8'))['objects'] for f in sols]; high = {}
+    for h in opened:                                           # (and on the floors above)
+        if h['room'] in upper.UP: g = homes.docs(h)[0]; high[h['n']] = [json.load(open(f, encoding='utf8')) for f in draw(app, [dict(doc=g, solids=True, floor=i + 1) for i in range(len(g['levels']))] + ([homes.terrace_job(h, {})] if h['room'] in homes.TERRACE else []))]
     for h in houses:
         for a, b, c, d in homes.in_the_way(h): block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], 1)
         if h.get('cuts'): [fan(q, 0) for q in homes.outline(h)]; continue
@@ -448,6 +482,8 @@ def data(name, app):
             continue
         for a, b, c, d in hall_walls(h): block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], 0)
         for a, b, c, d, k in ROOMS[h['room']].get('solids', []): block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], k)
+        for s in upper.UP.get(h['room'], {}).get('stairs', []):
+            if s[5] == 0: [block(*place(h, a + c / 2, b + d / 2), c, d, h['turn'], 1) for a, b, c, d in upper.rails(s, False)]
         for o in told[opened.index(h)]:
             k = 0 if o['kind'] == 'tall' else 1
             if o.get('shape') == 'circle': disc(place(h, o['cx'] - M, o['cy'] - M), o['r'], k)
@@ -496,9 +532,10 @@ def data(name, app):
     def round_dock(p): dx, dy = p[0] - DOCK[0], p[1] - DOCK[1]; k = max(1, (DOCK_R + 1.5) / (math.hypot(dx, dy) or 1)); return DOCK[0] + dx * k, DOCK[1] + dy * k
     lines = [arc(r, 23, -24, 3) for r in (116.2, 117.8, 87.2, 70.6, 69, 53)] + [[(-136, 0), (-122, -.2), (-117, 4), at(107, -4), at(94, -4), at(88, -4)], ray(17.5, 116, 89), ray(-20.4, 116, 89), [at(88, -4), at(79, -4.4), at(74, 1.6), at(68, 1.8), at(54, 1.8)]] if name == 'capgate' else \
         [[round_dock(p) for p in arc(r, -29 - 7 * 57.3 / r, -88, 1 if r > 110 else 3)] for r in (116.2, 117.8, 87.2, 88.8, 69, 53)] + [ray(a, r0, r1) for a, r0, r1 in ((-33.3, 116, 89), (-44.9, 87, 54), (-75.2, 116, 89), (-90, 41, 122), (-81, 87, 54))] + [ray(-90, 122, 41, .8)]
-    ways = [way(s) + (s[3],) for s in STAIRS]; cross = next(h for h in HOUSES if h['room'] == 'cross'); ways.append((place(cross, 2.2, 4.42), place(cross, 5.2, 4.42), 1.4))
+    ways = [way(s) + (s[3],) for s in STAIRS]
     hs = [dict(id=h['id'], roof='res://' + roof_of(name, h)[6:], x=U(h['x'] + ox - h['w'] / 2), y=U(h['y'] + oy - h['h'] / 2), w=U(h['w']), h=U(h['h']), margin=T, turn=round(h['turn'], 2), wings=[[U(h['x'] + ox - h['w'] / 2 + a), U(h['y'] + oy - h['h'] / 2 + b), U(c), U(d)] for a, b, c, d in wings(h) + [q for k, o, q in homes.front_boxes(h) if k == 'porchWood']],
-               doors=[dict(zip('xy', X(place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in opened]
+               doors=[dict(zip('xy', X(place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2), **(dict(lv=lv, **(dict(sill=True) if i < len(h['doors']) else {})) if lv else {}))
+                      for i, (s, x, y, lv) in enumerate([(*d, 1 if i in upper.UP.get(h['room'], {}).get('sills', []) else 0) for i, d in enumerate(h['doors'])] + upper.UP.get(h['room'], {}).get('doors', []))], **(raised(name, h, h['x'] + ox - h['w'] / 2, h['y'] + oy - h['h'] / 2, high[h['n']]) if h['n'] in high else {})) for h in opened]
     out = dict(name=name, img=f'res://assets/maps/{name}.webp', w=W_ * T, h=H_ * T, walks=[[X(p) for p in q if seen(z, *p, 0)] for q in lines], rects=rects, circles=circles, turned=turned, tris=tris, places=[], roadEnds=[], exits=[], layout=None,
                heights=dict(w=W_, h=H_, c=X((0, 0)), rings=[U(r) for r in L], ways=[[*X(a), *X(b), U(w)] for a, b, w in ways if seen(z, *a, 3)]), houses=hs, lamps=[[*X((x, y)), o] for x, y, o in LAMPS if seen(z, x, y, 0)],
                shut=[[*X(place(h, a + c / 2, b + d / 2)), U(c), U(d), round(h['turn'], 2)] for h in houses if h not in opened for a, b, c, d in wings(h)])

@@ -1,6 +1,6 @@
 # Floors in the same map
 
-A trial (23 December), not a version yet: a house with a ground floor, an upper floor and a terrace, all in one map, with nothing to load between them. The owner's idea: in a small house it is odd to load another scene to go upstairs, and odder still when you can reach the upper floor from a roof. It is stand-in art, put together from the Cartographer's present pieces. **Nothing in the real maps uses it yet.**
+**In the game since v0.114:** eleven of the capital's houses, turned to any angle (`capital-acabado.md`; `world/homes.gd`). What follows is the trial it came from (23 December): a house with a ground floor, an upper floor and a terrace, all in one map, with nothing to load between them. The owner's idea: in a small house it is odd to load another scene to go upstairs, and odder still when you can reach the upper floor from a roof. It is stand-in art, put together from the Cartographer's present pieces. **Nothing in the real maps uses it yet.**
 
 Try it: F1, "A house with two floors", with four starts (from the street, from the bedroom, from the terrace, with a creature after you).
 
@@ -17,12 +17,12 @@ Try it: F1, "A house with two floors", with four starts (from the street, from t
 
 ## What it lacks
 
-- Things you conjure (a campfire, a rock) have no floor.
+- (Done in v0.114: things you conjure and what you leave on the ground know their floor.)
 - Marks on the ground left on another floor are not hidden.
 - No aiming up from the street at a terrace.
-- Nothing to grab, and no chests, upstairs.
+- No chests upstairs, and nothing to grab but the rocks you make.
 - Creatures don't open doors, here or anywhere.
-- Three floors or more: the code allows them, but nothing has tried it.
+- (Three floors: the bell tower, v0.114.)
 
 ## Where it goes
 

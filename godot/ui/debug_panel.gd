@@ -129,7 +129,26 @@ func _ready() -> void:
 	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
 	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
 	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
+	# the floors above the capital's houses (v0.114): your room, the belfry before and after Ottar's bell
+	var urow := HBoxContainer.new()
+	urow.add_theme_constant_override("separation", 8)
+	box.add_child(urow)
+	urow.add_child(_label(tr("Upstairs in the capital")))
+	urow.add_child(_button(tr("Your room at the inn"), func(): _upstairs("room")))
+	urow.add_child(_button(tr("The belfry, with the old bell"), func(): _upstairs("old")))
+	urow.add_child(_button(tr("The belfry, with yours"), func(): _upstairs("new")))
 	hide()
+
+
+func _upstairs(what: String) -> void:
+	close()
+	if what == "room": Lamps._d().state = "done"
+	else:
+		Foundry._d().state = "done" if what == "new" else ""
+		if what == "new" and Foundry._d().get("el", "") == "": Foundry._d().el = Save.d.first
+		Homes._d().merge({"four": {}, "chain": -1e9, "rung": {}}, true)
+	world.enter_zone("capgate", Settle.spot("capgate", "inn", 7.4, 8) if what == "room" else Settle.spot("capgate", "bell", 2.2, 4.6))
+	Storeys.put(world.player, 1 if what == "room" else 2)
 
 
 func _floors(what: String) -> void:

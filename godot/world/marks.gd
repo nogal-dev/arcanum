@@ -168,7 +168,8 @@ func _process(dt: float) -> void:
 		# a word as you come near
 		var near: bool = d < KarmaData.NEAR
 		if near and not me.near and tier != "" and not alarm and not fear:
-			_bark(n, me, KarmaData.BARKS["famous" if _stage == "famous" else tier], false)
+			var news := Homes.barks()          # (the bell has been rung, and it wasn't nothing)
+			_bark(n, me, news if not news.is_empty() else KarmaData.BARKS["famous" if _stage == "famous" else tier], false)
 		me.near = near
 		me.at = me.at.move_toward(me.to, speed * dt)
 		if _people.has(n.id):
@@ -272,7 +273,7 @@ func _tier() -> String:
 
 
 func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
-	if Hush.silent() or (not now and Run.time - me.bark < KarmaData.BARK_GAP): return
+	if Hush.silent() or Homes.still() or (not now and Run.time - me.bark < KarmaData.BARK_GAP): return
 	me.bark = Run.time
 	me.say = tr(lines[floori(Run.rand() * lines.size()) % lines.size()])
 	me.say_t = KarmaData.BARK_SECS

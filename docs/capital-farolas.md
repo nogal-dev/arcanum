@@ -41,7 +41,7 @@ La misión pasa en una sola noche: al aceptarla, el barrio se queda a oscuras ha
 ## Lo que queda después
 
 - **Las farolas que encendiste arden para siempre de tu color**, y el resto del norte vuelve a su luz cálida. El barrio enseña quién lo arregló y con qué.
-- La gente habla de ello según el elemento. Berta te guarda una cama en la posada: duermes gratis y sales descansado.
+- La gente habla de ello según el elemento. Berta te da una habitación en la posada, la de encima de la chimenea: duermes en tu cama y sales descansado (v0.114).
 - Experiencia, maestría en los elementos que hayas usado y reputación en la capital.
 - **También puedes absorber** la luz de una farola en vez de encenderla: ganas una bendición y esa farola no vuelve a arder nunca. Es lo mismo que hace el monstruo, y la gente lo dice.
 

@@ -544,7 +544,7 @@ class Belfry extends Node2D:
 		if at == Vector2.ZERO: at = Vector2(z.size.x * .45, -500)
 
 	func _process(dt: float) -> void:
-		if not Hush.silent(): next -= dt
+		if not Hush.silent() and Homes.ring.is_empty(): next -= dt
 		if next <= 0:
 			next = randf_range(HallData.TOLL[0], HallData.TOLL[1])
 			t = 0.0

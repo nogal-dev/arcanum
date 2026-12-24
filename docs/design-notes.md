@@ -207,6 +207,13 @@ Nothing else is agreed: no thresholds, no guild design, no guards system, no lis
 - Plant (earth and water) and lightning (wind and fire) have parents on opposite roads, so they can't sit between them. The plan is to put them beyond the ring and open them with both parent seals.
 - No order and no per-area ideas were agreed.
 
+### The tone: dark fantasy (owner, 24 December)
+
+- **Decided:** Arcanum is not a path of flowers. It is dark fantasy with magic, with hard and dark things in it, and there will be deaths. Being in a guild of thieves and assassins is nothing strange in such a world.
+- **The limit:** no needless crudeness. No killing children, nor other vile acts that add nothing to the game.
+- **For us:** don't soften a story or raise its darkness as a doubt.
+- **Proposed by Claude:** deaths come from the story and from what you decide, never from bad luck in a fight. Losing a neighbour with a name to a stray blow only makes you load the save again; losing them for something you chose stays with you.
+
 ### Conjuring: using an element without a spell (owner, 17 December)
 Today the only way to touch a trouble is to hit it with a spell. The owner wants a second verb: choose an element and it *makes* something that no attack would (steel raises the post in the fog; earth a ramp; frost a bridge; plant vines as a rope; water a channel to the dry field). Decided so far:
 - The first trouble teaches it: its menu, and that you pick the element that fits when an attack would not solve it. What it does depends on the situation, always in the element's own terms.

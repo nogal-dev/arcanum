@@ -145,8 +145,6 @@ const SERGEANT_NIT := {
 }
 const SERGEANT_BYE := "I'll be ready"
 
-const BERTA_BED := "The mage who gave us back the night! There's a bed at the back with your name on it, and it will never cost you a coin."
-const BERTA_SLEEP := "Sleep until morning"
 const BERTA_UP := "You've only just got up! Eat something, at least."
 const SLEPT := "You slept well: double mastery and experience for {m} minutes."
 

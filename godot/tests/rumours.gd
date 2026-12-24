@@ -21,7 +21,11 @@ func run(runner) -> void:
 
 
 func _g() -> Gossip: return Run.zone.get_node_or_null("Gossip")
-func _spot(zone: String, i := 0) -> Vector2: return Vector2(RumourData.SPOTS[zone][i][0], RumourData.SPOTS[zone][i][1]) * T
+func _spot(zone: String, i := 0) -> Vector2: return _place(RumourData.SPOTS[zone][i], zone)
+## (In squares of the zone, or of one of its houses.)
+func _place(q, zone: String) -> Vector2:
+	if q is Array: return Vector2(q[0], q[1]) * T
+	return Settle.spot(zone, q.house, q.at[0], q.at[1]) if q.has("house") else Vector2(q.at[0], q.at[1]) * T
 
 
 func _until(ok: Callable, most := 900) -> int:
@@ -44,7 +48,7 @@ func _data() -> void:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:
@@ -113,7 +117,9 @@ func _passing() -> void:
 func _spots() -> void:
 	for z in RumourData.SPOTS:
 		for i in RumourData.SPOTS[z].size():
-			await t.from_save("mid", z, _spot(z, i) + Vector2(0, 90), {"rumours": {}})
+			var up: int = RumourData.SPOTS[z][i].storey if RumourData.SPOTS[z][i] is Dictionary else 0
+			await t.from_save("mid", z, _spot(z, i) + Vector2(0, 90 if up == 0 else 45), {"rumours": {}})
+			Storeys.put(Run.P, up)
 			Run.banner.t = 0
 			Run.toasts.clear()
 			Run.slips.clear()
@@ -121,7 +127,7 @@ func _spots() -> void:
 			var q := PhysicsShapeQueryParameters2D.new()
 			q.shape = CircleShape2D.new()
 			q.shape.radius = 13
-			q.collision_mask = Zone.L_WALK
+			q.collision_mask = Storeys.walk(up)
 			var bad := 0
 			for s in _g()._pairs[i].who:
 				q.transform = Transform2D(0, s.position)
@@ -186,15 +192,17 @@ func _notices() -> void: await _read(RumourData.PAPERS.filter(func(p): return p.
 
 func _read(which: Array) -> void:
 	for p in which:
-		var at := Vector2(p.at[0], p.at[1]) * T
+		var at := _place(p, p.zone)
 		await t.from_save("mid", p.zone, at + Vector2(0, 40), {"rumours": {}, "papers": [], "runes": {"bag": [], "chests": [], "on": {}}, "quests": {}})
 		Run.E.clear()
 		Run.toasts.clear()
 		Run.banner.t = 0
 		Run.fade = 0
+		Storeys.put(Run.P, p.get("storey", 0))
 		await t.step(30)
 		var free := false
-		for d in [Vector2(0, 40), Vector2(0, -40), Vector2(40, 0), Vector2(-40, 0)]:
+		for d in range(8).map(func(k): return Vector2.from_angle(k * PI / 4) * (40 if p.get("storey", 0) == 0 else 32)):
+			Storeys.put(Run.P, p.get("storey", 0))
 			Run.P.position = at + d
 			await t.step(4)
 			if Run.P.position.distance_to(at + d) < 14 and Run.talk_to == "paper:" + p.id:

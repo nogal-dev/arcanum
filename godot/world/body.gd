@@ -43,6 +43,8 @@ var web_id := 0
 ## Which floor of a house you are on (0: the ground and the street), and the stair you are climbing (world/storeys.gd).
 var storey := 0
 var stair := {}
+## On the doorstep of a door upstairs that gives onto the street.
+var sill := false
 
 var x: float:
 	get: return position.x

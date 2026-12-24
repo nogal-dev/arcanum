@@ -53,8 +53,10 @@ Hoy pide que dejes acabar mal un apuro que ya existe. **Pasa a ser uno que empie
 - **Al prender empieza un apuro normal,** con su dueño saliendo a pedir ayuda. Llegan vecinos a apagarlo, y tienes que quedarte a que acabe mal.
 - **Te puedes arrepentir.** Si lo apagas, fallas el encargo, y ese hombre te da las gracias sin saber que fuiste tú.
 - **Que parezca un accidente.** El karma cae siempre, pero la reputación solo si alguien te ha visto. Hacerlo desde lejos y sin que te vean es la manera de hacerlo bien. Los testigos están acordados y sin construir (`design-notes.md` §6).
-- **Es alguien nuevo, con un motivo para que el Círculo lo quiera fuera.** No es ninguno de los seis apuros que enseñan. Nadie muere: sale a tiempo.
+- **Es alguien nuevo, con un motivo para que el Círculo lo quiera fuera.** No es ninguno de los seis apuros que enseñan. Sale a tiempo.
 - **Puede volver a salir más adelante.** Lo has dejado sin casa: es un buen candidato para aparecer donde menos lo esperas.
+
+**Propuesto después, al fijar el tono del juego** (`design-notes.md` §6): que pueda no salir. Si no dejas que los vecinos se acerquen, nadie lo saca, y quien vuelve más adelante es alguien de los suyos, buscando a quien lo hizo.
 
 ## Por resolver
 

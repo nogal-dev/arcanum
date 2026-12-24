@@ -308,7 +308,7 @@ static func armour_open(e: Enemy) -> bool:
 ## One of your spells, of element el, hitting creature e for base damage before modifiers.
 ## opts: no_proc (skip on-hit milestones, so procs don't chain), form, no_status.
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
-	if e.hp <= 0 or not Storeys.reaches(Run.P.storey, e): return
+	if e.hp <= 0 or not Storeys.reaches(Storeys.yours_now(), e): return
 	# not a creature: a trouble in the world, which reacts to the element instead
 	if e.trouble.begins_with("seal"):
 		RuneTrial.hit(e)
@@ -350,7 +350,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return
 	# your magic from higher ground hits harder (v0.68)
-	if Heights.has(Run.zone): base *= Heights.adv(Heights.level(Run.zone, Run.P.position), Heights.level(Run.zone, e.position))
+	if Heights.has(Run.zone): base *= Heights.adv(Storeys.height(Run.P), Storeys.height(e))
 	if Forge.is_mother(e): Forge.strike_mother(e, el, opts.get("form"))
 	var no_proc: bool = opts.get("no_proc", false)
 	var no_status: bool = opts.get("no_status", false)
@@ -577,7 +577,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
 	# from higher ground, harder (v0.68)
-	if Heights.has(Run.zone): dmg *= Heights.adv(float(from.get("lv", 0.0)), Heights.level(Run.zone, P.position)) if from.has("lv") else 1.0
+	if Heights.has(Run.zone): dmg *= Heights.adv(float(from.get("lv", 0.0)), Storeys.height(P)) if from.has("lv") else 1.0
 	var crash: bool = el == "water" and P.st.water > 0 and P.soak >= 3
 	if crash:
 		dmg *= 1.25

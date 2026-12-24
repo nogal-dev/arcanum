@@ -153,8 +153,10 @@ def draw(app, jobs, hands=4):
     if 'fresh' in sys.argv or not os.path.exists(kept): open(kept, 'w').write(str(os.path.getmtime(app)))
     stamp = open(kept).read()                                  # (the Cartographer as it was then: 'fresh' has a newer one draw it all again)
     for j in jobs:
-        ids = {}; plain = dict(j, doc=dict(j['doc'], objects=[dict(o, id=ids.setdefault(o['id'], f'c{len(ids)}')) for o in j['doc']['objects']]))
-        f = CACHE + hashlib.sha1((stamp + json.dumps(plain, sort_keys=True)).encode()).hexdigest()[:20] + ('.json' if j.get('solids') else '.png'); out.append(f)
+        ids = {}; tag = lambda o: dict(o, id=ids.setdefault(o['id'], f'c{len(ids)}')); plain = dict(j, doc=dict(j['doc'], objects=[tag(o) for o in j['doc']['objects']]))
+        if 'levels' in j['doc']: plain['doc']['levels'] = [dict(l, objects=[tag(o) for o in l['objects']]) for l in j['doc']['levels']]
+        if 'roof' in j: plain['roof'] = tag(j['roof'])
+        f = CACHE + hashlib.sha1((stamp + json.dumps(plain, sort_keys=True)).encode()).hexdigest()[:20] + ('.json' if j.get('solids') or j.get('roof') else '.png'); out.append(f)
         if f not in seen and not os.path.exists(f): todo.append(dict(plain, out=f)); seen.add(f)
     if not todo: return out
     if not app: sys.exit(f'{len(todo)} pictures to draw: give the path to cartografo.html')

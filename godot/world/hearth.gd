@@ -70,6 +70,7 @@ static func _near(list: Array, where: Callable) -> Dictionary:
 	var best := {}
 	var d := HearthData.REACH
 	for k in list:
+		if int(k.get("storey", 0)) != Run.P.storey: continue
 		var q: float = Run.P.position.distance_to(where.call(k))
 		if q < d:
 			d = q
@@ -148,10 +149,11 @@ static func clear_at(p: Vector2, r: float, but: StaticBody2D = null) -> String:
 	if not Rect2(Vector2.ONE * 30, zone.size - Vector2.ONE * 60).has_point(p): return HearthData.NO_ROOM
 	var was := but.collision_layer if but != null else 0
 	if but != null: but.collision_layer = 0
-	var full: bool = zone.bad_step(p, r)
+	var lv := Storeys.here(p)          # (upstairs, there are other walls, and an edge)
+	var full: bool = zone.bad_step(p, r) if lv == 0 else not Storeys.room(p, r, lv)
 	if but != null: but.collision_layer = was
 	if full: return HearthData.NO_ROOM
-	var q := PhysicsRayQueryParameters2D.create(Run.P.position, p, Zone.L_MAGIC)
+	var q := PhysicsRayQueryParameters2D.create(Run.P.position, p, Storeys.magic(Run.P.storey))
 	return "" if zone.get_world_2d().direct_space_state.intersect_ray(q).is_empty() else HearthData.HIDDEN
 
 
@@ -174,7 +176,7 @@ static func conjure(a: Dictionary) -> void:
 			lantern = what == "lantern"
 		"stalk":
 			el = "plant"
-			stalks.append({"p": p, "left": HearthData.STALK_SECS, "age": 0.0})
+			stalks.append({"p": p, "left": HearthData.STALK_SECS, "age": 0.0, "storey": Storeys.here(p)})
 		"rock":
 			el = "earth"
 			if not rock.is_empty(): Grip.drop_rock(rock)
@@ -183,12 +185,12 @@ static func conjure(a: Dictionary) -> void:
 			Deep.rock_set(p)
 		"shrooms":
 			el = "plant"
-			_keep({"as": "shrooms", "p": [p.x, p.y], "lit": true})
+			_keep({"as": "shrooms", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p)})
 		"torch":
 			stalks = stalks.filter(func(s): return s.p != p)
 			var old := kept().filter(func(k): return k["as"] == "torch" and _at(k) == p)
 			if old: old[0].lit = true
-			else: _keep({"as": "torch", "p": [p.x, p.y], "lit": true})
+			else: _keep({"as": "torch", "p": [p.x, p.y], "lit": true, "storey": Storeys.here(p)})
 		"torch_out", "camp_out":
 			if what == "camp_out":
 				_leave()
@@ -321,6 +323,7 @@ func _draw() -> void:
 	var lit := .1 if is_dark() else .16
 	for k in kept():
 		var p := _at(k)
+		if Storeys.on() and not Storeys.shows(int(k.get("storey", 0)), p): continue
 		if k["as"] == "shrooms":
 			for q in 5:
 				var h := Effects.hh(p.x + q * 7)
@@ -335,6 +338,7 @@ func _draw() -> void:
 		draw_circle(p, 6, Color("#2a1c12"))
 		if k.lit: _flame(self, p, 13, p.x)
 	for s in stalks:
+		if Storeys.on() and not Storeys.shows(int(s.get("storey", 0)), s.p): continue
 		var g: float = minf(1, s.age / .7)
 		var dry: float = clampf(1 - s.left / 12.0, 0, 1)
 		var c := Color("#8a9a4a").lerp(Color("#7a6238"), .3 + .7 * dry)

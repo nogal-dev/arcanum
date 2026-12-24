@@ -87,9 +87,12 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "foe": return Bandits.talk(close)
 	if npc_id == "lamps:grate": return Lamps.under(close)
 	if npc_id == "hush:seal": return HushTalk.seal(close)
+	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
 	var hush := HushTalk.talk(npc_id, n, close, reopen)
 	if not hush.is_empty(): return hush
+	var up := Homes.talk(npc_id, n, close)
+	if not up.is_empty(): return up
 	var lamp := Lamps.talk(npc_id, n, close, reopen)
 	if not lamp.is_empty(): return lamp
 	var work := Commission.talk(npc_id, n, close, reopen)

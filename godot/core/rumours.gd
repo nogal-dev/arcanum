@@ -54,6 +54,8 @@ static func _one(c: String) -> bool:
 		"workshops": return Workshops.open()
 		"mill": return Hush.state() in ["down", "calm", "yard", "done"]
 		"end": return Hush.end() == x
+		"nit": return Lamps.state() == "done" and Lamps._d().nit == x
+		"four": return Homes.rung_four()
 	return false
 
 

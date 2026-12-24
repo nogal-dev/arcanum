@@ -223,7 +223,7 @@ static func update(dt: float, zone: Zone) -> void:
 				attack(e, a)
 				# what they cast remembers who cast it (the bestiary) and, for its bolts and marks, how high they stood
 				# (higher ground hits harder, v0.68)
-				var lv := Heights.level(zone, e.position)
+				var lv := Storeys.height(e)
 				for i in lists.size():
 					for k in range(had[i], lists[i].size()):
 						lists[i][k].who = e.def.id

@@ -42,6 +42,7 @@ if __name__ == '__main__':
         if not near(e['x'] + e['w'] / 2, e['y'] + e['h'] / 2, 60): print('no way to', e['to'], e['x'], e['y'])
     for h in z['houses']:
         for q in h['doors']:
+            if q.get('lv'): continue                           # (a floor above has its own ground)
             a = math.radians(q['rot']); s = [near(q['x'] - math.sin(a) * k * 40, q['y'] + math.cos(a) * k * 40, 6) for k in (1, -1)]
             if not all(s): print('door of', h['id'], 'outside', bool(s[0]), 'inside', bool(s[1]))
     r = re.search(rf'const SPOTS := .*?"{name}": (\[\[.*?\]\])', open('godot/data/rumour_data.gd', encoding='utf8').read(), re.S)      # (where two nameless people stand talking)

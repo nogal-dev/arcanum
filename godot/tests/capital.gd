@@ -36,7 +36,8 @@ func _visit() -> void:
 	t.check(await _go(Run.zone.map.walks.filter(func(q): return q[0] == Run.zone.map.walks[6][-1])[0].map(func(q): return [q[0] / T, q[1] / T])), "and on up to the crown's gate")
 	t.check(Heights.level(Run.zone, P.position) == 2, "two terraces up")
 	# every open house: stand on its step, open, go in, its roof gone
-	for d in Settle.doors: await _door(d)
+	# (those upstairs: tests/homes.gd)
+	for d in Settle.doors.filter(func(q): return q.storey == 0): await _door(d)
 	# the court behind the bell tower
 	t.check(not Run.zone.bad_step(Vector2(75, 38.3) * T, 14), "the hidden court is open ground")
 	await _walk(Vector2(66, 36.6) * T, Vector2(200, 60), 60)
@@ -159,8 +160,9 @@ func _sights() -> void:
 	await t.shot("capital-inn.png")
 	# in at the bottom of the hill, out at the top
 	for d in Settle.doors: if d.home == "cross" and not d.open: d.turn(true)
-	t.teleport(Vector2(46.9, 40.5) * T)
-	t.check(await _go([[48.2, 40.8], [49.5, 41.5], [49.0, 44.0], [52.9, 44.9], [54.0, 43.3], [54.3, 42.3], [55.0, 42.4], [56.4, 42.75]]), "through the house on the cliff, up its stairs")
+	var way := [[-1, 1.5], [.8, 1.5], [.55, 4.6], [.6, 5.5], [5.6, 5.5], [6.2, 1.5], [8.6, 1.5]].map(func(q): return Settle.spot("capgate", "cross", q[0], q[1]) / T)
+	t.teleport(way[0] * T)
+	t.check(await _go(way.slice(1)), "through the house on the cliff, up its stairs")
 	t.check(Heights.level(Run.zone, t.player().position) == 1, "and out on the terrace above")
 	t.teleport(Vector2(50.25, 42.81) * T)
 	await t.step(40)

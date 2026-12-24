@@ -122,9 +122,8 @@ static func _doors(now := false) -> void:
 			if end() != "": d.say = HushWords.MILL_SHUT
 			if state() in ["down", "calm", "yard"] and now: _open_wide(d)
 		elif HushWords.CLOSED.has(d.home) and end() == "truth":
-			if d.open and d.clear(): d.turn(false)
-			d.locked = true
-			d.say = HushWords.CLOSED[d.home]
+			# (the shop is closed, not the house: v0.114)
+			d.note = HushWords.CLOSED[d.home]
 
 
 static func _open_wide(d: Settle.Door) -> void:

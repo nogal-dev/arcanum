@@ -110,3 +110,47 @@ Propuesto y aprobado el 24 de diciembre. **Construido en los dos barrios** (`too
 9. **Las casas con nombre no se mueven.** Las diez que tendrán planta de arriba salen ya con su altura y su terraza, para no rehacerlas en la v0.114.
 
 La avenida de la muralla de fuego, el patio de los hornos y los tejados que avisan (la casa violeta y la Rueda verde) siguen igual.
+
+## Plan de los pisos (v0.114)
+
+**Aprobado por el dueño y construido (v0.114, 24 de diciembre).** El código está en `world/homes.gd` y las palabras en `data/home_data.gd`; las plantas las dibuja `tools/carto/upper.py`. Muestra de cinco casas, con piezas que el Cartógrafo ya tiene: `capital/upstairs.jpg`. Cómo funcionan los pisos en un mismo mapa: `pisos.md`.
+
+**La idea.** Subes andando por la escalera, sin cargar nada. Arriba se ve cómo vive cada uno, y lo que hiciste en las misiones se nota también ahí. No hay que subir a todas: cada casa tiene una cosa que ver, y nada se marca.
+
+**Once casas, doce plantas de arriba, cinco azoteas.**
+
+| Casa | Arriba | Por qué subir |
+|---|---|---|
+| Posada | Pasillo, cuarto de huéspedes, el de Berta (cerrado), despensa y el tuyo, sobre la chimenea; azotea con mesa | Tu cama pasa a estar en tu cuarto, y se duerme en ella. Antes de las farolas está cerrado. Una balda guarda un recuerdo de cada encargo. En la azotea se sientan dos a hablar (rumores) |
+| Casa de la cuesta | Un cuarto con puerta a la calle alta | Es el paso. Abajo, su fondo es el muro de la terraza; se sale por el piso de arriba, a ras de la calle alta |
+| Ines, sastre | Su cuarto, con la rueca; azotea con telas tendidas | Su azotea toca la de al lado: se salta de una a otra |
+| Wick, farolero (la casa abierta de al lado, hoy sin dueño) | Dos camas; azotea desde la que mira sus farolas | La cama pequeña es la de Nit. Si lo acusaste, está hecha y vacía: duerme en la fundición |
+| Campanario (tres plantas) | El cuarto de Aum y, encima, las campanas, abierto a los lados | Tocar la campana tú (abajo) |
+| Lorne, libros | Sala de lectura con un sillón | Dos papeles nuevos; uno, medio plano de la ciudad de antes de construirla |
+| Hanna, panadera | La masa, que sube al calor del tiro del horno; azotea | Oficio, y otra azotea |
+| Sefa, herbolaria | Desván con hierbas colgadas | Tarros de agua de la fuente con su fecha, cada uno más turbio: pista de la cloaca |
+| Linnet, tejedora | Su cuarto, encima del telar | Dos sillas: la otra es la de Osanna, que venía los domingos a oírla tejer. Si el telar calló, la de Linnet mira a la pared |
+| Sorrel, cuchillera | Su casa y una azotea sobre la muralla | Si cerró, los muebles están tapados con sábanas |
+| Corm, carpintero | Medio altillo con la madera a secar, abierto sobre el taller | La primera galería: desde arriba se ve lo de abajo. Sirve de prueba para la Rueda y los aventureros |
+
+**Se quedan altas y sin planta:** la lonja y los baños (techo alto), el cuartel (hasta que los guardias actúen en la capital) y la Rueda (tendrá mapa propio).
+
+**La campana.** Aum ya lo dice: una para la puerta, dos para el mercado, tres para fuego, y cuatro no se han tocado nunca. Tocas las que quieras.
+- **Una o dos:** la gente comenta. Suena con la voz de tu elemento en los dos barrios.
+- **Tres:** salen con cubos. Si no hay fuego, bajan tu fama y la paciencia de Aum, que te cierra la escalera un buen rato.
+- **Cuatro:** todos callan, y las farolas de los dos barrios se encienden con el color de tu campana, un anillo de la colina tras otro (no por calles: es lo que el maestro de la Orden prefiere que no cuentes). El color dura un día. Nadie sabe por qué; los dos maestros de gremio, algo más de lo que dicen. Es la primera señal del círculo de la ciudad (`capital.md`), sin explicarlo. Una vez.
+- Antes del encargo de Ottar cuelga la campana vieja, rajada: suena mal y no hace nada de esto.
+
+**Entrar en casa ajena** no baja el karma ni hay nada que robar: quien vive ahí te suelta una frase la primera vez. Con el barrio en contra, las escaleras están cerradas.
+
+**Lo que hay que enseñarle al juego:**
+- Pisos en casas giradas a cualquier ángulo (la de prueba está recta). Es lo más gordo.
+- Una puerta de arriba que da a la calle sin caída (la casa de la cuesta).
+- Saltar de una azotea a otra.
+- Tres plantas, y la galería.
+- Que lo que conjuras y las marcas del suelo tengan piso. Hoy una hoguera hecha arriba saldría abajo.
+- Repasar las dos misiones que pasan por estas casas: los rastros de las farolas y el barrio que se calla.
+
+**Orden:** primero el motor con la casa de la cuesta y Sorrel; después la posada, Ines, Wick y el campanario; al final las otras cinco y las consecuencias.
+
+**Al Cartógrafo no hace falta pedirle nada.**

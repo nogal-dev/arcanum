@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const keys = new Set();
-for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
+for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush', 'homes'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));
@@ -38,7 +38,7 @@ for (const m of fs.readFileSync('godot/data/people_data.gd', 'utf8').matchAll(/^
 // what creatures are made of (world/natures.gd): every sentence or word that starts with a capital
 for (const m of fs.readFileSync('godot/data/nature_data.gd', 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], 'nature_data');
 // the big buildings and their commissions: every sentence that starts with a capital
-for (const f of ['hall_data', 'glass_data', 'proof_data', 'wire_data', 'kiln_data', 'start_data', 'hush_words']) for (const m of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], f);
+for (const f of ['hall_data', 'glass_data', 'proof_data', 'wire_data', 'kiln_data', 'start_data', 'hush_words', 'home_data']) for (const m of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z](?:[^"\\]|\\.)*)"/g)) used.set(w[1].replace(/\\"/g, '"'), f);
 // creature names, kinds of control, seals (shown through tr(variable))
 const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8').replace(/\r\n/g, '\n');
 const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); return src.slice(i, src.indexOf('\n}', i)); };

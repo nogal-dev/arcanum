@@ -5,6 +5,7 @@ A house is told from its front: u runs along the front, v from the front into th
 high it stands: [(box, or several boxes under one roof), the Cartographer's options, its height in metres].
 """
 from town import *
+from upper import UP, F, ends, looks, shut_out, stair_path
 QUARTER = {'s': 0, 'w': 1, 'n': 2, 'e': 3}                     # a porch's turn: the house is at its top
 CAST_BY = {1: 1.0, 2: 1.45, 3: 1.9}                            # how far a house's shadow falls, by its floors
 HIGH, LOW = {1: '4', 2: '8', 3: '10'}, {1: '2', 2: '4', 3: '6'}      # how high its roof stands, and that of a lower part
@@ -54,7 +55,7 @@ def big(h):
 
 # ---- the ones you can enter: which have a floor above (v0.114), with its terrace if it has one; and what is before the door
 ABOVE = {'inn': 2, 'cross': 2, 'weaver': 2, 'cutler': 2, 'cloth': 2, 'books': 2, 'baker': 2, 'home': 2, 'herbs': 2, 'joiner': 2, 'rueda': 2, 'hall': 2, 'baths': 2, 'barracks': 2, 'bell': 3}
-TERRACE = {'inn': ((0, 0, 4, 6), ((4, 0, 8, 6), (6, 0, 6, 11)), dict(rtop='wood', rtab='yes')), 'baker': ((3, 0, 2, 6), (0, 0, 3, 6), dict(rtop='tile')), 'cutler': ((0, 0, 6, 3), (0, 3, 6, 4), dict(rtop='slab')), 'cloth': ((0, 0, 2, 6), (2, 0, 4, 6), dict(rtop='tile')), 'home': ((0, 0, 5, 3), (0, 3, 5, 5), dict(rtop='wood'))}
+TERRACE = {'inn': ((0, 0, 4, 6), ((4, 0, 8, 6), (6, 0, 6, 11)), dict(rtop='wood', rtab='yes')), 'baker': ((0, 0, 5, 2), (0, 2, 5, 4), dict(rtop='tile')), 'cutler': ((0, 0, 6, 3), (0, 3, 6, 4), dict(rtop='slab')), 'cloth': ((0, 0, 2, 6), (2, 0, 4, 6), dict(rtop='tile', rpot='no')), 'home': ((0, 0, 5, 3), (0, 3, 5, 5), dict(rtop='wood'))}
 PORCH = lambda deco='bench', **k: ('porchWood', dict(dict(pdeco=deco, prail='yes', pcov='yes'), **k))
 STOOP = lambda c='grey', w=3: ('stoneStoop', dict(sstone=c, swall='yes', wide=w))
 AWNING = lambda c: ('postCanopy', dict(pctop='stripes', col=c))
@@ -64,7 +65,7 @@ def dress(h):
     """An open house's height and roofs."""
     n = h['room']; h['tall'] = ABOVE.get(n, 1); t = TERRACE.get(n)
     if t:
-        o = h['roof']; x, y = (t[1] if isinstance(t[1][0], int) else t[1][0])[:2]; k = dict(o); k.update({a: o[a] - b for a, b in (('chx', x), ('chy', y)) if a in o}); h['chimney'] = (o['chx'], o['chy']) if 'chx' in o else None; h['parts'] = [(t[1], k, '8'), (t[0], dict(rkind='flat', rpot='yes', **t[2]), '4')]
+        o = h['roof']; x, y = (t[1] if isinstance(t[1][0], int) else t[1][0])[:2]; k = dict(o); k.update({a: o[a] - b for a, b in (('chx', x), ('chy', y)) if a in o}); h['chimney'] = (o['chx'], o['chy']) if 'chx' in o else None; h['parts'] = [(t[1], k, '8'), (t[0], dict(dict(rkind='flat', rpot='yes'), **t[2]), '4')]
 
 # ---- before the door, once all the rest is in its place: nothing stands on a lamp, on somebody or on a street too narrow for it
 def fronts(C, people):
@@ -176,7 +177,27 @@ def docs(h):
         q = boxes(p); x0, y0 = min(a[0] for a in q), min(a[1] for a in q); x1, y1 = max(a[0] + a[2] for a in q), max(a[1] + a[3] for a in q); tops.append(ob(kind, M + x0, M + y0, w=x1 - x0, h=y1 - y0, rr=[[a[0] - x0, a[1] - y0, a[2], a[3]] for a in q], rw=x1 - x0, rh=y1 - y0, lsh=p[2], **o))
     def before_(**k): return [ob(kind, M + x, M + y, QUARTER[h['front']], w=n, h=1, **dict(o, **(k if kind == 'porchWood' else {}))) for (kind, u, n, o), (_, _, (x, y, a, b)) in zip(h.get('door_', []), front_boxes(h))]
     if not h['room']: return [doc(dw, dh, t, wh, wv, tops + before_(), lk=lk, nols=1)]
-    return [doc(dw, dh, t, wh, wv, inn + before_(pcov='no'), nols=1), doc(dw, dh, objs=tops + [o for o in before_() if o['t'] == 'porchWood'], nols=1)]
+    porch = [o for o in before_() if o['t'] == 'porchWood']; roofs = doc(dw, dh, objs=tops + porch, nols=1); q = UP.get(h['room'])
+    if not q: return [doc(dw, dh, t, wh, wv, inn + before_(pcov='no'), nols=1), roofs]
+    ground = doc(dw, dh, t, wh, wv, inn + [stair_path(s) for s in q['stairs'] if s[5] == 0] + before_(pcov='no'), nols=1, levels=levels(q['floors'], q['stairs']))
+    return [ground, roofs, doc(dw, dh, objs=tops[:1] + porch, nols=1)]      # (and the roof without its terrace, which is a floor)
+def levels(floors, stairs): return [f.level(f'F{i + 1}', [s for s in stairs if s[5] == i + 1]) for i, f in enumerate(floors)]
+def upstairs(h):
+    """The drawings of the floors above: {name: (job, the box it is cut to, in the house's squares)}. 1, 2: the floors; 1-<name>: as they come
+    to be; t, t-<name>: the terrace, with what stands on it (the second drawing of two: the flat roof, and over it the floor's things)."""
+    base_, out = docs(h)[0], {}; out_there = lambda f: [o for o in f.o if ter and ter[0][0] <= o[1] < ter[0][0] + ter[0][2] and ter[0][1] <= o[2] < ter[0][1] + ter[0][3] - .3]; q = UP[h['room']]; opt = dict(px=BIG, holes='clear', shadow='floor', bg='none', people=False); ter = TERRACE.get(h['room'])
+    for name, floors in looks(h['room']).items():
+        d = dict(base_, levels=levels(floors, q['stairs'])); tail = '-' + name if name else ''
+        for i in range(len(floors)):
+            if name and vars(floors[i]) == vars(q['floors'][i]): continue
+            out[f'{i + 1}{tail}'] = [dict(doc=d, opt=dict(opt, floor=i + 1))]
+        if ter and not (name and out_there(floors[0]) == out_there(q['floors'][0])): out[f't{tail}'] = [terrace_job(h, dict(opt=dict(px=BIG, floor=0, layer='roof', bg='none'))), dict(doc=d, opt=dict(opt, floor=1))]
+    return out
+def terrace_job(h, how):
+    g = docs(h); q = UP[h['room']]; return dict(how, doc=dict(g[0], objects=g[1]['objects'] if 'opt' in how else g[0]['objects'], levels=levels(shut_out(q['floors'], q['doors']), q['stairs'])), **({} if 'opt' in how else dict(roof=g[1]['objects'][1])))
+def spread(h, key):
+    """Which squares of a house one of those pictures covers."""
+    t = TERRACE.get(h['room']); return [(0, 0, h['w'], h['h'])] if not t else [t[0]] if key[0] == 't' else list(t[1]) if isinstance(t[1][0], tuple) else [t[1]]
 
 # ---- the ground behind
 SIZES = {'pergola': (3, 2), 'dwBarrelStack': (2, 2), 'slagHeap': (3, 3)}

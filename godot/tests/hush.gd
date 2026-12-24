@@ -531,7 +531,7 @@ func _after() -> void:
 	await _in(done.call("truth"), Vector2(88.91, 50.49))
 	await t.step(10)
 	await t.shot("after-truth-mill.png")
-	t.check(Settle.home_of("mill").locked and Settle.home_of("cutler").locked and Settle.home_of("weaver").locked, "truth: the mill, Sorrel and Linnet are shut")
+	t.check(Settle.home_of("mill").locked and ["cutler", "weaver"].all(func(id): return Settle.home_of(id).note != "" and not Settle.home_of(id).locked), "truth: the mill is shut, and there is a paper on Sorrel's door and on Linnet's")
 	t.check(Hush.absent("cutler", Run.zone) and not Hush.absent("weaver", Run.zone), "Sorrel has gone")
 	var d := Settle.home_of("weaver")
 	t.teleport(d.step() + Vector2(0, 40).rotated(d.rotation))

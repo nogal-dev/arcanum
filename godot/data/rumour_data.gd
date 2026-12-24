@@ -64,6 +64,11 @@ const RUMOURS := [
 		"look": "Up on the crag. I'd go by day.",
 		"foe": "The old lookout on Gallows Crag. We don't climb up there any more. There's something in it that hums at night.",
 		"truth": [["chest:lookout", "True. It was a rune, alone in its stone chest."]]},
+	{"id": "four", "title": "Four marks by a tower", "place": "The capital",
+		"note": "On an old plan of the capital there are four red marks beside the bell tower.",
+		"look": "One for the gate, two for the market, three for fire. Nobody says what four is for.",
+		"say": {"bookseller": "I have half a plan upstairs, older than the city it shows. Somebody put four red marks beside the bell tower."}, "first": ["bookseller"],
+		"truth": [["four", "I rang it four times, and every lamp in the quarter answered. Nobody will tell me why."]]},
 	{"id": "bell", "title": "Nine days with a bell", "place": "The workshops", "quest": "bell", "when": "workshops",
 		"note": "At the foundry they can't get a bell out of its clay.",
 		"look": "The foundry is in the workshops, south of the market, across the avenue.",
@@ -132,17 +137,21 @@ const PAPERS := [
 		"text": "Fortieth storm.\n\nForty times the lightning has struck the same rod, up by the bridge. Never the tower. Never the bell.\n\nA rod takes the lightning somewhere. I followed it as far as the parapet, and there it goes into the wall.\n\nThere is nothing behind that wall. Three different people have told me so, without my asking."},
 	{"id": "shift", "rumour": "tank", "zone": "deep1", "at": [56.4, 78.6], "kind": "note", "turn": -.3, "from": "A page from the shift book, in Stoneheart Deep",
 		"text": "Night shift.\n\nThe foreman had us hang the tank again, over the small door. Empty. He says the door opens for anyone who can fill it, and he says it laughing: water runs out through the seams, and stones don't fit through the mouth.\n\nI don't like that man's jokes."},
+	{"id": "plan", "rumour": "four", "zone": "capgate", "house": "books", "storey": 1, "at": [3.45, 3.95], "kind": "note", "turn": .25, "from": "Half of an old plan, in Lorne's reading room",
+		"text": "...and the streets shall go round, and none of them straight to the middle.\n\nOne for the gate.\nTwo for the market.\nThree for fire.\n\n(Beside a small tower there are four marks in red ink, and a word somebody has scratched out.)\n\n(The sheet is torn from top to bottom. The other half isn't here. The date in the corner is older than the city.)"},
+	{"id": "stones", "rumour": "runes", "zone": "capgate", "house": "books", "storey": 1, "at": [1.35, 4.35], "kind": "note", "turn": -.3, "from": "A loose page, in Lorne's reading room",
+		"text": "On the scratched stones that farmers turn up:\n\nThey are not scratches. I have copied eleven of them, from eleven fields, and four of the marks come back again and again.\n\nI wrote about it to the tower on the Sunward Rise. A man there answered the same day, by a rider, and asked me only one thing: where."},
 	{"id": "stane", "rumour": "ram", "zone": "workshops", "at": [112.62, 79.38], "kind": "notice", "turn": 0.09, "from": "A notice, by the gate of the proving house",
 		"text": "WANTED\n\nShields that nobody has broken yet.\nAny make, any size.\nBring your own arm.\n\nStane, the proving house"},
 	{"id": "soup", "rumour": "kilns", "zone": "workshops", "at": [101.71, 77.99], "kind": "notice", "turn": 0.2, "from": "A notice, on the wall of the canteen",
 		"text": "TODAY: soup.\nTOMORROW: soup.\n\nIf it rains, more soup.\n\nComplaints about the roof: to Madda, at the kilns. Tell her I'm still waiting.\n\nHollis"},
 ]
 
-## Where two people stand talking in each zone, in squares, and which way they face each other; off the walkers' routes. The last of each
+## Where two people stand talking in each zone, in squares (or in a house's, on the storey it says), and which way they face each other; off the walkers' routes. The last of each
 ## of the capital's is in the court its neighbours share.
 const SPOTS := {
 	"hub": [[28.2, 26.9, .15], [47.4, 24.2, 2.6]],
-	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78], [44.6, 64.0, .1]],
+	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78], [44.6, 64.0, .1], {"house": "inn", "storey": 1, "at": [2.5, 3.5], "turn": 1.571}],
 	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [89.0, 71.9, .4], [56.98, 32.09, .97]],
 }
 const LOOKS := {

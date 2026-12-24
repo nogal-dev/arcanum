@@ -118,6 +118,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Wireworks.lay(self, zone)
 	Kilns.lay(self, zone)
 	Cellar.lay(self, zone)
+	Homes.lay(zone)
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
@@ -243,6 +244,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Homes.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
@@ -277,6 +279,7 @@ func _physics_process(dt: float) -> void:
 	Kilns.update(dt)
 	Hush.update(dt)
 	Cellar.update(dt)
+	Homes.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.

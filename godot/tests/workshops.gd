@@ -145,11 +145,13 @@ func _stuck(p: Vector2) -> bool: return Run.zone.bad_step(p, 10)
 
 func _doors() -> void:
 	await _in(Vector2(45, 38))
-	t.check(Settle.doors.size() == 17, "seventeen houses with a door (%d)" % Settle.doors.size())
+	# (those upstairs: tests/homes.gd)
+	var below := Settle.doors.filter(func(q): return q.storey == 0)
+	t.check(below.size() == 17, "seventeen houses with a door (%d)" % below.size())
 	var shut := Settle.doors.filter(func(d): return d.locked)
 	t.check(shut.size() == 4, "the key houses and the mill among them, locked (%d)" % shut.size())
 	for d in shut: d.locked = false                 # (to see that you could walk in)
-	for d in Settle.doors: await _door(d)
+	for d in below: await _door(d)
 	for n in Run.zone.def.npcs: t.check(not _stuck(Vector2(n.x, n.y)), "%s has room to stand" % n.id)
 	# everyone answers, with a portrait
 	for n in Run.zone.def.npcs:

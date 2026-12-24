@@ -12,7 +12,7 @@ config_version=5
 
 config/name="Arcanum"
 config/description="A wandering mage sets out to master every element and every form of magic."
-config/version="0.113.1"
+config/version="0.114"
 run/main_scene="res://main.tscn"
 config/features=PackedStringArray("4.7", "GL Compatibility")
 boot_splash/bg_color=Color(0.0431, 0.0392, 0.0863, 1)
@@ -41,7 +41,7 @@ common/drop_mouse_on_gui_input_disabled=true
 
 [internationalization]
 
-locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation", "res://i18n/bestiary.en.translation", "res://i18n/bestiary.es.translation", "res://i18n/people.en.translation", "res://i18n/people.es.translation", "res://i18n/rumours.en.translation", "res://i18n/rumours.es.translation", "res://i18n/hush.en.translation", "res://i18n/hush.es.translation")
+locale/translations=PackedStringArray("res://i18n/strings.en.translation", "res://i18n/strings.es.translation", "res://i18n/bestiary.en.translation", "res://i18n/bestiary.es.translation", "res://i18n/people.en.translation", "res://i18n/people.es.translation", "res://i18n/rumours.en.translation", "res://i18n/rumours.es.translation", "res://i18n/hush.en.translation", "res://i18n/hush.es.translation", "res://i18n/homes.en.translation", "res://i18n/homes.es.translation")
 
 [layer_names]
 

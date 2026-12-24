@@ -45,10 +45,11 @@ Las tres primeras son del dueño. Las otras dos las añado yo: la posada hace de
 
 - **Diecisiete rumores:** las farolas, la torre donde enseñan, el invierno tras la marisma, la mina de Harl, el pájaro de Bram, quien lee las piedras, dos cofres con runa, los cinco encargos y el secreto de cada mazmorra.
 - **Nueve parejas:** dos en Hollowmere, cuatro en el barrio oeste y tres en los talleres, apartadas de las rutas de los paseantes. Se les oye al pasar andando, sin pararse; corriendo, no siempre.
-- **Siete papeles:** una carta, cuatro hojas (una por mazmorra) y dos avisos en los talleres.
+- **Nueve papeles:** una carta, cuatro hojas (una por mazmorra), dos avisos en los talleres y dos en la sala de lectura de Lorne (v0.114).
 - **La posada** cuenta una novedad cada ocho minutos de juego. Luego hablan de sus cosas y vuelven a la sopa.
 - **Mudos la noche de las farolas,** y donde te tienen miedo de verdad no hay nadie en la calle.
 - **Por ahora no hay parejas en los caminos.** Los forajidos perdonados y los papeles cubren esa parte.
+- **Las cuatro marcas junto a una torre** (v0.114) llevan a la campana del mercado: medio plano viejo en la sala de lectura de Lorne, y Lorne, si le hablas. Los dos de la mesa de la azotea de la posada también cuentan lo que haya.
 - **El molino parado** se cuenta desde la v0.111. **Los ahorros junto al río** esperan al dinero.
 
 ## Los primeros

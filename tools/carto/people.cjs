@@ -66,6 +66,8 @@ const TOWN = [
 ];
 const PASSERS = [
   ['villager', { t: 'npcVillagerTop', col: 'ochre' }], ['villager_f', { t: 'npcVillagerFTop', col: 'green' }], ['elder', { t: 'npcElderWomanTop' }], ['mother', { t: 'npcMotherBabyTop' }], ['courier', { t: 'npcCourierTop' }],
+  // (those who come running with a bucket when the bell rings three, v0.114; keepsakes.py puts water in their buckets and other heads on three of them)
+  ...['blue', 'ochre', 'green', 'red', 'green', 'blue', 'red'].map((col, i) => [`runner${i + 1}`, { t: 'npcDairyTop', col }]),
   ['monk', { t: 'npcMonkTop' }], ['noble', { t: 'npcNobleTop' }], ['sailor', { t: 'npcSailorTop' }], ['girl', { t: 'npcGirlTop' }], ['carpenter', { t: 'npcCarpenterTop' }],
 ];
 const ROBES = { purple: '#6b4aa8', blue: '#3d6fb0', red: '#a83a3a', green: '#3d7a4a', teal: '#2f8a8a', black: '#2e2836', white: '#d8d2c4', gold: '#b48a3e' };

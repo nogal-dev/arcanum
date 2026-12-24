@@ -75,7 +75,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 - **Lo que cuenta es que no se sepa.** El karma cae siempre, y la reputación solo si alguien te ve. Un trabajo limpio paga más.
 - **Se mata con magia, y cada elemento deja su marca,** como en los apuros. Alguien helado en Rimewater no extraña a nadie; en el mercado de la capital, sí. Elegir con qué es la mitad del trabajo.
-- **Los objetivos son gente nueva, escrita para eso,** cada uno con un motivo para que alguien lo quiera muerto. Nunca alguien con una misión, una lección o un apuro: no se puede perder a Maren por un contrato.
+- **Los objetivos tienen nombre y un motivo para que alguien los quiera muertos.** Los primeros, gente nueva. Más adelante te toca alguien a quien conoces, y hasta alguien a quien ayudaste. Solo quedan fuera quienes aún tienen algo que enseñarte o que pedirte, para no cerrarte medio juego sin saberlo.
 - **Cómo se finge.** Avisas al objetivo, se va, y llevas algo suyo como prueba. Cobras igual, pero si el gremio se entera, lo pagas. Y quien se ha ido con otro nombre es un vecino perfecto para tu pueblo escondido.
 - **Un testigo muerto no es testigo** (dueño, ya apuntado en `design-notes.md` §6). Aquí es donde pesa: te han visto, y decides si lo callas.
 - **La muerte se nota:** una casa cerrada, una silla vacía en la taberna, los corros que lo comentan (`rumores.md`). Es para siempre.
@@ -190,5 +190,5 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 - **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho. Para uno que se use en combate, como la campanilla de la marisma, mejor apretar el stick derecho, que también está libre: con la cruceta sueltas el de andar.
 - **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
 - **El sigilo.** Las criaturas te notan solo por la distancia, no por si te ven, así que hoy no hay manera de esconderse. Lo estrena la noche de la cantera (`zona-cantera.md`), y los ladrones y asesinos van detrás. También les hacen falta los testigos, acordados y sin construir (`design-notes.md` §6), y poder atacar a gente corriente, que hoy no se puede.
-- **Matar por encargo es lo más oscuro que habría en el juego.** Que pese: pocos contratos, cada uno con su historia, y nunca una lista de nombres que tachar.
+- **Los contratos repetidos.** Cada objetivo con su historia. Una lista de nombres que tachar aburre y no pesa.
 - **La guarda de los gremios** en la partida admite uno solo hoy; hará falta que admita varios.

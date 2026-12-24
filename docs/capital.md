@@ -81,7 +81,7 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
 2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-cloaca.md`).
-   - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112), y las casas también (v0.113).
+   - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112), las casas también (v0.113) y sus plantas de arriba (v0.114).
 3. Barrio de los pueblos.
 4. Barrio viejo, con la base escondida.
 5. Muelles.
