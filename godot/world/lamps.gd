@@ -486,7 +486,7 @@ static func _lit_yard() -> Array: return w.lit.keys().filter(func(i): return of_
 static func mind(e: Enemy, dt: float, zone: Zone) -> bool:
 	if Cellar.on(zone): return Cellar.mind(e, dt, zone)
 	e.aggro = true
-	e.fade = minf(1, e.fade + dt * 1.6)
+	e.fade = minf(1, e.fade + dt * (.6 if e.def.id == "gulp" else 1.6))        # (the Gulp squeezes through the bars)
 	e.drinking = -1
 	if e.fade < 1: return true
 	# they don't pile up into one puddle
@@ -745,6 +745,8 @@ class Glow extends Node2D:
 			draw_circle(p + Vector2(0, 5), 6.5 * f, Color(c, .9))
 			draw_circle(p + Vector2(0, 5), 3.2 * f, Color(1, 1, 1, .8))
 		if not dark: return
+		for e in w.fight.get("all", []):        # (what they have drunk still shines in them)
+			if is_instance_valid(e) and e.hp > 0: halo(self, e.position, e.r * 2.1, Color(Lamps.tint(e.drank), .13 * e.fade))
 		if Lamps.state() == "night" and not Lamps._d().out: halo(self, Lamps.grate(), 76 + 10 * sin(Run.time * 2.2), Color("#a060e0", .25))
 
 
@@ -837,32 +839,3 @@ class Words extends Node2D:
 	func _draw() -> void:
 		if get_parent() != Run.zone or Run.quiet or Run.talk_to != "lamps:grate": return
 		Look.wtext(self, Look.BODY, 13, tr(LampData.GRATE_LOOK).format({"key": Controls.prompt("interact")}), Lamps.grate() + Vector2(0, 48), Color("#ffd76a"))
-
-
-## A sip (Enemy._draw): a dark puddle with a mouth, coloured by what it drank; while it drinks, its tongue on the lamp.
-static func draw_sip(e: Enemy) -> void:
-	var c := tint(e.drank)
-	var s: float = e.r * (.25 + .75 * e.fade)
-	var seed := fposmod(float(e.get_instance_id() % 997), 50.0)
-	var t := Run.time * (6.0 if e.drinking >= 0 else 3.0) + seed
-	var blob := func(k: float, wob: float) -> PackedVector2Array:
-		var pts := PackedVector2Array()
-		for q in 26:
-			var a := q * TAU / 26
-			pts.append(Vector2.from_angle(a) * s * k * (1 + wob * (.6 * sin(a * 3 + t) + .4 * sin(a * 5 - t * 1.3))))
-		return pts
-	if e.drinking >= 0 and (Cellar.on(Run.zone) or w.lit.has(e.drinking)):
-		var to: Vector2 = (Cellar.mouth(e.drinking, e) if Cellar.on(Run.zone) else w.at[e.drinking] + Vector2(0, 5)) - e.position
-		var line := PackedVector2Array()
-		for q in 9: line.append(to * q / 8.0 + to.orthogonal().normalized() * 4 * sin(q * 1.4 - Run.time * 14) * sin(PI * q / 8.0))
-		e.draw_polyline(line, Color(c, .9), 5 if e.r < 20 else 10, true)
-	e.draw_colored_polygon(blob.call(1.3, .16), Color(c, .22))
-	e.draw_colored_polygon(blob.call(1.08, .14), Color("#17101f") if e.frozen <= 0 else Color("#8fb8d0"))
-	e.draw_colored_polygon(blob.call(.8, .12), c.darkened(.55))
-	# the mouth, open wide when it drinks or is about to strike
-	var open: float = .5 if e.drinking >= 0 else .28 + .2 * clampf(1 - e.cd, 0, 1)
-	e.draw_circle(Vector2.ZERO, s * open * 1.25, Color(c, .95))
-	e.draw_circle(Vector2.ZERO, s * open, Color("#0b0710"))
-	for q in 3:
-		var u := fposmod(t * .13 + q / 3.0, 1.0)
-		e.draw_circle(Vector2.from_angle(q * 2.3 + seed) * s * (.95 - .5 * u), s * .09 * (1 - u), Color(c.lightened(.4), .9))

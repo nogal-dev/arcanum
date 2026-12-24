@@ -37,12 +37,12 @@ const PACES := [[.5, 1.5], [1.0, 1.0], [1.8, .7]]   # how fast it turns, and wha
 const TURN := 2.6           # radians a second, at its usual pace
 const TOUCH := 1.3          # seconds of your stream, at the end, for it to keep your element
 const SPOILED := 1.6        # seconds before there is a new gather on the pipe
-## Its outline as it grows: how long (squares), and how wide along it.
+## Its outline as it grows: how long (squares), and half how wide along it, in as many points as it takes.
 const SHAPES := [
 	[.8, [.12, .15, .20, .27, .32, .36, .36, .30, .11]],
 	[1.3, [.12, .14, .19, .30, .43, .52, .54, .46, .18]],
 	[1.7, [.12, .14, .18, .33, .54, .65, .64, .50, .26]],
-	[1.9, [.12, .16, .24, .46, .66, .72, .64, .48, .44]],
+	[1.9, [.29, .28, .3, .25, .38, .52, .6, .64, .665, .665, .64, .6, .525, .43, .315, .31, .385]],      # (the finished glass's own outline)
 ]
 
 const NEED := "A lantern's glass wants a steady breath of magic, held for as long as it takes. A blow is no use to me. You don't know how to channel yet, do you? The old teacher in your valley does, they say, and she only shows it to those who come back with a seal. Come and see me then."

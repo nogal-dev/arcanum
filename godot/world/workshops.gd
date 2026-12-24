@@ -18,6 +18,8 @@ static var hushed := {}
 var _runs: Array = []  # the canals: {c: Curve2D, len, w, n}
 var _bridges: Array = []  # [a, b, half width]
 var _falls: Array = []  # [middle, width, way the water goes]
+const INKED := Color("#15131a")
+static var _board: Texture2D
 var _wheels: Array = []  # {p, rot, lvl}
 var _smoke: Array = []  # {p, lvl, s}
 var _noises: Array = []
@@ -396,47 +398,79 @@ func _from_wall(a: Vector2, u: Vector2) -> Vector2:
 	return a
 
 
-## A waterwheel from above, after the Cartographer's own (dwWaterWheel): the paddles go with the water, and a gear on the bank
-## turns with the axle.
+## A waterwheel from above, after the Cartographer's own (dwWaterWheel): the paddles go with the water, and on the bank its
+## axle goes into an oak box, where a gear sends it down under the street. The mill's goes through its wall, to the millstone.
 func _wheel(w: Dictionary) -> void:
 	var a: float = w.a
 	var ink := Color("#15131a")
-	const R := 1.08
-	const HW := .34
-	var px := 1.0 / WorkData.WHEEL_SIZE
-	draw_set_transform(w.p, w.rot, Vector2(1, w.flip) * WorkData.WHEEL_SIZE)
-	draw_rect(Rect2(-R + .07, -HW + .08, R * 2, HW * 2 + .1), Color(0, 0, 0, .28))
+	const S := WorkData.WHEEL_SIZE
+	const R := 1.08 * S
+	const HW := .34 * S
+	draw_set_transform(w.p, w.rot, Vector2(1, w.flip))
+	draw_rect(Rect2(-R + 5, -HW + 5, R * 2, HW * 2 + 7), Color(0, 0, 0, .28), true, -1, true)
 	draw_rect(Rect2(-R, -HW, R * 2, HW * 2), Color(.08, .2, .32, .75))
 	for k in 30:
 		var t := k / 30.0 * TAU - a
 		var up := sin(t)
 		if up < 0: continue
-		var wide := .04 + .12 * up
-		var r := Rect2(R * cos(t) - wide / 2, -HW, wide, HW * 2)
-		draw_rect(r, Color("#a07448") if up > .6 else Color("#7a5634"))
-		draw_rect(r, ink, false, 1.2 * px)
+		var wide := (.04 + .12 * up) * S
+		_plank(Rect2(R * cos(t) - wide / 2, -HW, wide, HW * 2), Color("#a07448") if up > .6 else Color("#7a5634"))
+		if up > .5: draw_line(Vector2(R * cos(t) - wide * .2, -HW + 3), Vector2(R * cos(t) - wide * .2, HW - 3), Color(1, .9, .7, .14), 1.4, true)
 	for s in [-1, 1]:
-		draw_rect(Rect2(-R, s * HW - .055, R * 2, .11), Color("#6a4a2a"))
-		draw_rect(Rect2(-R, s * HW - .055, R * 2, .11), ink, false, 1.6 * px)
+		_plank(Rect2(-R, s * HW - 3.6, R * 2, 7.2), Color("#6a4a2a"))
+		draw_line(Vector2(-R + 3, s * HW - 1.4), Vector2(R - 3, s * HW - 1.4), Color("#8d673d"), 1.6, true)
 	# foam where the paddles go in and come out
 	for i in 0 if stopped(w) else 14:
 		var h := fmod(_t * .9 + i * .618, 1.0)
 		var sx := 1.0 if i % 2 == 0 else -1.0
-		draw_circle(Vector2(sx * R + h * .3, (fmod(i * .7548, 1.0) - .5) * HW * 2), .03 + .035 * h, Color(1, 1, 1, .6 * (1 - h) * w.run))
-	draw_line(Vector2(0, -1.15), Vector2(0, .62), ink, .13)
-	draw_line(Vector2(0, -1.15), Vector2(0, .62), Color("#7a808a"), .08)
-	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), Color("#4a4c54"))
-	draw_rect(Rect2(-.12, -HW - .06, .24, HW * 2 + .12), ink, false, 1.6 * px)
-	# its gear, on the same axle: seen from above it is on edge, and its teeth go by
-	draw_rect(Rect2(-.29, -1.17, .64, .24), Color(0, 0, 0, .28))
-	draw_rect(Rect2(-.32, -1.24, .64, .2), Color("#7a808a"))
+		draw_circle(Vector2(sx * R + h * .3 * S, (fmod(i * .7548, 1.0) - .5) * HW * 2), (.03 + .035 * h) * S, Color(1, 1, 1, .6 * (1 - h) * w.run), true, -1, true)
+	var mill: bool = w.still
+	if not mill:                                            # where the shaft goes down, under its iron lid
+		var down := Vector2(0, -1.56 * S)
+		draw_circle(down + Vector2(3, 5), 15, Color(0, 0, 0, .3), true, -1, true)
+		draw_circle(down, 15, ink, true, -1, true)
+		draw_circle(down, 13, Color("#565963"), true, -1, true)
+		draw_arc(down, 9.5, 0, TAU, 32, Color("#3a3c44"), 1.6, true)
+		for k in 6: draw_circle(down + Vector2.from_angle(k * TAU / 6 + .5) * 11.2, 1.2, Color("#a9adb8"), true, -1, true)
+	var out := -1.3 * S if mill else -1.2 * S
+	draw_line(Vector2(5, out + 6), Vector2(5, .62 * S + 6), Color(0, 0, 0, .25), 8.6, true)
+	draw_line(Vector2(0, out), Vector2(0, .62 * S), ink, 8.6, true)
+	draw_line(Vector2(0, out + 1), Vector2(0, .62 * S - 1.6), Color("#7a808a"), 5.4, true)
+	draw_line(Vector2(-1.2, out + 1), Vector2(-1.2, .62 * S - 1.6), Color("#a4a9b4"), 1.4, true)
+	_plank(Rect2(-8, -HW - 4, 16, HW * 2 + 8), Color("#4a4c54"))
+	if mill:
+		_plank(Rect2(-11, -1.2 * S, 22, 9), Color("#565963"))       # (its collar, in the wall)
+		draw_set_transform(Vector2.ZERO)
+		return
+	# the box, with a slot where the gear's teeth go by
+	var box := Rect2(-.5 * S, -1.5 * S, S, .56 * S)
+	draw_rect(Rect2(box.position + Vector2(5, 7), box.size), Color(0, 0, 0, .3), true, -1, true)
+	_plank(box, Color("#7d5832"))
+	for y in [.33, .67]: draw_line(box.position + Vector2(2, box.size.y * y), box.position + Vector2(box.size.x - 2, box.size.y * y), Color(ink, .55), 1.2, true)
+	for x in [.0, 1.0]:                                     # (its iron corners)
+		var at: float = box.position.x + x * (box.size.x - 9)
+		_plank(Rect2(at, box.position.y, 9, box.size.y), Color("#565963"))
+		for y in [6.0, box.size.y - 6.0]: draw_circle(Vector2(at + 4.5, box.position.y + y), 1.5, Color("#a9adb8"), true, -1, true)
+	var slot := Rect2(-.33 * S, -1.36 * S, .66 * S, .28 * S)
+	_plank(slot, Color("#1b1717"))
+	_plank(Rect2(-.3 * S, -1.28 * S, .6 * S, .12 * S), Color("#7a808a"))
 	for k in 16:
 		var t := k / 16.0 * TAU - a
 		if sin(t) < .1: continue
-		var wide := .015 + .05 * sin(t)
-		draw_rect(Rect2(.31 * cos(t) - wide / 2, -1.28, wide, .28), Color("#b4b7c2"))
-		draw_rect(Rect2(.31 * cos(t) - wide / 2, -1.28, wide, .28), ink, false, .8 * px)
-	draw_rect(Rect2(-.32, -1.24, .64, .2), ink, false, 1.6 * px)
+		var wide := (.015 + .05 * sin(t)) * S
+		_plank(Rect2(.29 * S * cos(t) - wide / 2, -1.33 * S, wide, .22 * S), Color("#b4b7c2"))
+	draw_set_transform(Vector2.ZERO)
+
+
+## A board with its outline, smooth however it is turned: one small picture stretched, since there are fifty of them a frame.
+func _plank(r: Rect2, c: Color) -> void:
+	if _board == null:
+		var im := Image.create_empty(16, 16, false, Image.FORMAT_RGBA8)
+		for y in 16: for x in 16:
+			var d := mini(mini(x, y), mini(15 - x, 15 - y))
+			im.set_pixel(x, y, Color(INKED, 0) if d == 0 else INKED if d == 1 else Color.WHITE)
+		_board = ImageTexture.create_from_image(im)
+	RenderingServer.canvas_item_add_nine_patch(get_canvas_item(), r.grow(1.5), Rect2(0, 0, 16, 16), _board.get_rid(), Vector2(3, 3), Vector2(3, 3), RenderingServer.NINE_PATCH_STRETCH, RenderingServer.NINE_PATCH_STRETCH, true, c)
 
 
 ## The fountain in the basin, fed by the spring: rings on the water, its bowl, and eight jets. Hushed with the lowest terrace.

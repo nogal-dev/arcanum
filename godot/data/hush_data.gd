@@ -29,7 +29,7 @@ const UNWIND_GAIN := 1.3
 const HOLDS := ["earth", "frost", "plant", "steel", "sand"]
 const HOLD := 7.0
 const CATCH := 2.4
-const BOLT := [3.7, 1.7]
+const BOLT := [3.3, 1.72]         # (it reaches from the wall to the ring's rim)
 const BOLT_NEAR := 46.0
 
 ## The low key: what a kick takes back, in turns, if you push against it, or if nobody holds it; and the rattle before it.

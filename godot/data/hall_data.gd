@@ -15,6 +15,7 @@ const QUEST := "bell"
 const PIT := [13.5, 13.0]
 const PIT_R := 3.0
 const MOULD_R := 1.7   # the clay, in squares
+const TABLE_R := 2.2   # the iron table it turns on, in squares
 const BELL_R := 1.3
 const STAVES := 12     # the clay comes off in twelve pieces
 ## Tam's capstan, which turns the table by its chain: where, how far out along its bar he pushes, and the drum the chain

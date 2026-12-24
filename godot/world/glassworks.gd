@@ -67,12 +67,13 @@ static func shape() -> Array:
 	var a: Array = GlassData.SHAPES[mini(int(k), 2)]
 	var b: Array = GlassData.SHAPES[mini(int(k), 2) + 1]
 	var u := k - mini(int(k), 2)
-	return [lerpf(a[0], b[0], u) * GlassData.T, range(9).map(func(i): return lerpf(a[1][i], b[1][i], u) * GlassData.T)]
+	var there := func(q: Array, x: float) -> float: return lerpf(q[int(x * (q.size() - 1))], q[mini(int(x * (q.size() - 1)) + 1, q.size() - 1)], fmod(x * (q.size() - 1), 1.0))
+	return [lerpf(a[0], b[0], u) * GlassData.T, range(17).map(func(i): return lerpf(there.call(a[1], i / 16.0), there.call(b[1], i / 16.0), u) * GlassData.T)]
 
 
 static func width(s: float, sh: Array) -> float:
-	var x := clampf(s, 0, 1) * 8.0
-	var i := mini(int(x), 7)
+	var x := clampf(s, 0, 1) * 16.0
+	var i := mini(int(x), 15)
 	return lerpf(sh[1][i], sh[1][i + 1], x - i)
 
 
@@ -305,8 +306,8 @@ static func _bit(p: Vector2, v: Vector2, c: Color, shard: bool) -> void:
 # ---------------------------------------------------------------- in your hands
 
 static func _on_tray() -> void:
-	w.rock = Grip.add_rock(sq(GlassData.TRAY) + Vector2(0, 12), 15.0, 1)
-	w.rock.merge({"draw": func(ci: CanvasItem, p: Vector2, size: float): if Grip.in_hand(w.rock): glass(ci, p, 74.0 * size, _d().el, Run.time, (Run.P.aim - Run.P.position).angle() + PI / 2), "place": _place, "dropped": _dropped, "delicate": true,
+	w.rock = Grip.add_rock(sq(GlassData.TRAY) + Vector2(0, 26), 15.0, 1)
+	w.rock.merge({"draw": func(ci: CanvasItem, p: Vector2, size: float): if Grip.in_hand(w.rock): glass(ci, p, size, _d().el, Run.time, (Run.P.aim - Run.P.position).angle() + PI / 2), "place": _place, "dropped": _dropped, "delicate": true,
 		"prompt": func() -> String: return GlassData.HERE if _by_window() else ""})
 
 
@@ -469,14 +470,7 @@ func _shop() -> void:
 	var a := Vector2(GlassData.PIPE * TT, y)
 	var b := Vector2(GlassData.START * TT + 4, y)
 	draw_line(a + Vector2(5, 10), b + Vector2(5, 10), Color(0, 0, 0, .28), 9)
-	for x in TRESTLES:
-		var r := Rect2(x * TT - 13, y - 21, 26, 42)
-		draw_rect(Rect2(r.position + Vector2(4, 6), r.size), Color(0, 0, 0, .3))
-		draw_rect(r.grow(2), INK)
-		draw_rect(r, Color("#6b4a2c"))
-		draw_rect(Rect2(r.position, Vector2(6, r.size.y)), Color("#8a6238"))
-		draw_rect(Rect2(r.position.x + 3, y - 11, 20, 22), INK)
-		draw_rect(Rect2(r.position.x + 4.5, y - 9.5, 17, 19), Color("#4a4c54"))
+	for x in TRESTLES: QuestArt.pic(self, "rest", Vector2(x * TT, y), PI / 2, 1.15, Color.WHITE, Vector2(4, 6))
 	# the pipe (it stays on its trestles when the glass is off it)
 	draw_line(a, b, INK, 9)
 	draw_line(a, b, Color("#8f929c"), 5.4)
@@ -512,6 +506,7 @@ func _piece(y: float, d: Dictionary) -> void:
 	var x0: float = GlassData.START * GlassData.T
 	var L: float = sh[0] * grow
 	const N := 40
+	var open: float = clampf((d.round + W.g - 2.4) / .6, 0, 1) if d.state in ["", "on"] else 1.0
 	var top := PackedVector2Array()
 	var low := PackedVector2Array()
 	var cols := PackedColorArray()
@@ -520,7 +515,7 @@ func _piece(y: float, d: Dictionary) -> void:
 		var t := Glassworks.heat_at(s)
 		# hot, it sags and shakes; cold, it holds still
 		var r: float = Glassworks.width(s, sh) * grow * (1 + maxf(0, t - .3) * (.16 + .13 * sin(Run.time * 9 + s * 11)))
-		if s > .94: r *= sqrt(maxf(.05, 1 - pow((s - .94) / .06, 2)))
+		if s > .94: r *= lerpf(sqrt(maxf(.05, 1 - pow((s - .94) / .06, 2))), 1.0, open)        # (round, until its mouth is open)
 		top.append(Vector2(x0 + s * L, y - r))
 		low.append(Vector2(x0 + s * L, y + r))
 		cols.append(Glassworks.colour(t) if d.state != "touch" or W.kept <= 0 else Glassworks.colour(t).lerp(Color(MagicData.ELEMENTS[W.el].c).lightened(.12), smoothstep(0, 1, W.kept)))
@@ -620,17 +615,11 @@ func _piece(y: float, d: Dictionary) -> void:
 ## The tray of ashes, with the pieces that wait on it.
 func _tray(d: Dictionary) -> void:
 	var c := Glassworks.sq(GlassData.TRAY)
-	var r := Rect2(c - Vector2(43, 33), Vector2(86, 66))
-	draw_rect(Rect2(r.position + Vector2(5, 7), r.size), Color(0, 0, 0, .3))
-	draw_rect(r.grow(2.4), INK)
-	draw_rect(r, Color("#5a5c66"))
-	draw_rect(r.grow(-4), INK)
-	draw_rect(r.grow(-5.5), Color("#8d867c"))
-	for k in 26: draw_circle(c + Vector2((Effects.hh(k * 3.1) - .5) * 70, (Effects.hh(k * 7.7 + 2) - .5) * 50), 1.2 + k % 3, Color("#a59d92") if k % 2 else Color("#746d64"))
+	QuestArt.pic(self, "tray", c)
 	# (he blew two: one is always here until you take it, and the other until one breaks)
 	if d.el == "": return
-	if d.state in ["lift", "carry", "ready"] and d.broken == 0: Glassworks.glass(self, c + Vector2(0, -14), 64, d.el, Run.time, .07)
-	if d.state == "lift": Glassworks.glass(self, c + Vector2(0, 15 if d.broken == 0 else 2), 64, d.el, Run.time, PI - .05)
+	if d.state in ["lift", "carry", "ready"] and d.broken == 0: Glassworks.glass(self, c + Vector2(0, -26), 1.0, d.el, Run.time, .05)
+	if d.state == "lift": Glassworks.glass(self, c + Vector2(0, 26), 1.0, d.el, Run.time, PI - .04)
 
 
 ## Upstairs, by the window: its cradle, and your glass with the light through it (the light itself is Beam, over the floor).
@@ -641,58 +630,27 @@ func _upstairs() -> void:
 	if d.state in ["ready", "done"] and d.el != "":
 		var k := 1.0 if Glassworks.w.flash < 0 else smoothstep(0, 1.6, Glassworks.w.flash)
 		for i in 2: Beam.cone(self, c + Vector2(0, 4), 30 - i * 6, c + Vector2(0, 380), 72 - i * 14, Color(MagicData.ELEMENTS[d.el].c), .2 * k, 0)
-	draw_circle(c + Vector2(5, 8), 34, Color(0, 0, 0, .3))
-	draw_circle(c, 34, INK)
-	draw_circle(c, 31.5, Color("#7a4f2c"))
-	draw_circle(c, 27, Color("#96653a"))
-	for k in 3: draw_arc(c, 8 + k * 7, .4 + k, 3.4 + k, 20, Color("#6b4526"), 1.3, true)
-	for s in [-1, 1]:                                  # two notched rests, for something that rolls
-		var q := Rect2(c.x + s * 13 - 4, c.y - 17, 8, 34)
-		draw_rect(q.grow(1.8), INK)
-		draw_rect(q, Color("#5b4028"))
-	if d.state in ["ready", "done"] and d.el != "": Glassworks.glass(self, c, 66, d.el, Run.time, 0.0)
+	QuestArt.pic(self, "cradle", c)
+	if d.state in ["ready", "done"] and d.el != "": Glassworks.glass(self, c, 1.0, d.el, Run.time)
 
 
-## The lantern's glass, lying on its side as it left the pipe: a collar, the belly and the mouth, clear, with your element in it.
-static func glass(ci: CanvasItem, p: Vector2, long: float, el: String, t: float, turn := 0.0) -> void:
-	var c := Color(MagicData.ELEMENTS[el].c).lightened(.12) if el != "" else Color("#cfe6ea")
-	var k := long / 100.0
-	var rs := [15, 15, 17, 28, 36, 38, 34, 25, 23]
-	var base := Transform2D(turn, p)
-	var ring := func(f: float, off := Vector2.ZERO) -> PackedVector2Array:
-		var up := PackedVector2Array()
-		var dn := PackedVector2Array()
-		for i in 25:
-			var x := i / 24.0 * 8.0
-			var j := mini(int(x), 7)
-			var r: float = lerpf(rs[j], rs[j + 1], smoothstep(0, 1, x - j)) * f * k
-			up.append(base * (Vector2((i / 24.0 - .5) * long * lerpf(1, f, .5), -r) + off))
-			dn.append(base * (Vector2((i / 24.0 - .5) * long * lerpf(1, f, .5), r) + off))
-		dn.reverse()
-		up.append_array(dn)
-		return up
-	var out: PackedVector2Array = ring.call(1.0)
-	var dark := PackedVector2Array()
-	for q in out: dark.append(q + Vector2(4, 6) * k * 1.6)
-	ci.draw_colored_polygon(dark, Color(0, 0, 0, .26))
-	ci.draw_colored_polygon(out, Color(c.darkened(.22), .92))
-	ci.draw_colored_polygon(ring.call(.8), Color(c, .9))
-	ci.draw_colored_polygon(ring.call(.52, Vector2(0, -7 * k)), Color(c.lightened(.3), .8))
-	pattern(ci, el, func(u: float, v: float) -> Vector2:
-		var x := clampf(v, .06, .94) * 8.0
-		var j := mini(int(x), 7)
-		return base * Vector2((x / 8.0 - .5) * long, (u - .5) * 1.7 * lerpf(rs[j], rs[j + 1], x - j) * k), k * .55, Color(c.lightened(.6), .85), t)
-	out.append(out[0])
-	ci.draw_polyline(out, INK, 2.4, true)
-	# its brass collar, its mouth, and the light along its back
-	for q in [[-.5, 15, 5.0, Color("#c99a45")], [.5, 23, 3.4, c.lightened(.5)]]:
-		var a: Vector2 = base * Vector2(q[0] * long, -(q[1] + 1.5) * k)
-		var b: Vector2 = base * Vector2(q[0] * long, (q[1] + 1.5) * k)
-		ci.draw_line(a, b, INK, (q[2] + 4) * maxf(.6, k * 1.6), true)
-		ci.draw_line(a, b, q[3], q[2] * maxf(.6, k * 1.6), true)
-	var shine := PackedVector2Array()
-	for i in range(8, 20): shine.append(base * Vector2((i / 24.0 - .5) * long, -lerpf(rs[int(i / 3.0)], rs[mini(8, int(i / 3.0) + 1)], fmod(i / 3.0, 1.0)) * .62 * k))
-	ci.draw_polyline(shine, Color(1, 1, 1, .85), maxf(1.4, 4.4 * k), true)
+## The lantern's glass, lying on its side as it left the pipe: a brass collar, the belly and the mouth, clear, with your
+## element in it.
+static func glass(ci: CanvasItem, p: Vector2, size: float, el: String, t: float, turn := 0.0) -> void:
+	var c := Color(MagicData.ELEMENTS[el].c) if el != "" else Color("#cfe6ea")
+	var belly: Array = QuestArt.info().belly
+	var base := Transform2D(turn, Vector2(size, size) * GlassData.T, 0, p)
+	QuestArt.pic(ci, "glass", p + Vector2(4, 6) * size, turn, size, Color(0, 0, 0, .3))
+	for k in 3:                                        # what it holds of your element, deeper towards the middle
+		var pts := PackedVector2Array()
+		for side in [-1, 1]: for i in belly.size():
+			var j: int = i if side < 0 else belly.size() - 1 - i
+			pts.append(base * Vector2(.02 + 1.36 * j / (belly.size() - 1) - .7, side * maxf(.02, float(belly[j]) - .01) * (1 - k * .24)))
+		ci.draw_colored_polygon(pts, Color(c.lightened(k * .14), .36))
+	if el != "":                                       # (the picture is grey: brought up until it shines more than the glass)
+		var lit := c.lightened(.35) * (1.6 + .15 * sin(t * 1.3))
+		QuestArt.pic(ci, "glass-" + el, p, turn, size, Color(lit.r, lit.g, lit.b, 1))
+	QuestArt.pic(ci, "glass", p, turn, size)
 
 
 ## The light through the window: pale until it meets your glass, and after it, your element's.

@@ -699,61 +699,32 @@ func _mill() -> void:
 		if d != null and _seen(d.middle()):
 			var out: Vector2 = (d.step() - d.middle()).normalized()
 			var p := d.middle() + out * 11
-			draw_line(p - out.orthogonal() * 15, p + out.orthogonal() * 15, Color("#8e2f2a"), 2.6, true)
-			_lead(p, 8)
+			draw_line(p - out.orthogonal() * 15, p + out.orthogonal() * 15, INK, 4.0, true)
+			draw_line(p - out.orthogonal() * 15, p + out.orthogonal() * 15, Color("#8a5f36"), 2.0, true)
+			QuestArt.pic(self, "seal", p, out.angle() - PI / 2, 1.1, Color.WHITE, Vector2(2, 3))
 	if Hush.end() == "truth":
 		for id in HushWords.CLOSED:
 			var d := Hush.door(id)
 			if d != null and _seen(d.middle()): _fine(d)
 
 
+## Its planks, burst from below, and the black water of the cellar down there.
 func _hole(at: Vector2) -> void:
-	draw_set_transform(at, Settle.lean("workshops", "mill"))
-	var h := Vector2.ZERO
-	var pts := PackedVector2Array()
-	for i in 22:
-		var a := i * TAU / 22
-		pts.append(h + Vector2(cos(a) * 1.28, sin(a)) * (40.0 + 9 * sin(i * 2.4) + 6 * sin(i * 5.1)))
-	var c := pts.duplicate()
-	c.append(pts[0])
-	draw_colored_polygon(pts, Color("#0a0c14"))
-	var deep := PackedVector2Array()
-	for p in pts: deep.append(h + Vector2(2, 9) + (p - h) * .8)
-	draw_colored_polygon(deep, Color(.10, .2, .3, .55 + .1 * sin(Run.time * 2)))
-	for i in 5:
+	var lean := Settle.lean("workshops", "mill")
+	QuestArt.pic(self, "breach-burst", at, lean)
+	draw_set_transform(at, lean)
+	for i in 4:
 		var u := fposmod(Run.time * .3 + i * .37, 1.0)
-		draw_arc(h + Vector2(sin(i * 2.6) * 26, 8 + cos(i * 3.9) * 14), 3 + 10 * u, 0, TAU, 18, Color(.6, .85, 1, .35 * (1 - u)), 1.4, true)
-	draw_polyline(c, INK, 6.0, true)
-	for i in 13:                                      # its slabs, broken at the lip and tipping in
-		var a := i * TAU / 13 + .1 * sin(i * 4.7)
-		var p := h + Vector2(cos(a) * 1.28, sin(a)) * (45.0 + 4 * sin(i * 2.9))
-		var u := (h - p).normalized().rotated(.3 * sin(i * 3.3))
-		var n := u.orthogonal()
-		var s := 11.0 + 6 * fposmod(i * .755, 1.0)
-		var sl := PackedVector2Array([p - u * s * .9 - n * s, p - u * s * .7 + n * s * .9, p + u * s * .5 + n * s * .75, p + u * s * .9 - n * s * .1, p + u * s * .3 - n * s * .8])
-		draw_colored_polygon(sl, Color("#85818c").darkened(.10 * (i % 4)))
-		sl.append(sl[0])
-		draw_polyline(sl, INK, 2.4, true)
-	for q in [[-30.0, 22.0, -.5, 46.0], [26.0, 30.0, 2.2, 40.0], [38.0, -18.0, 2.9, 34.0]]:      # and the hatch's boards
-		var p := h + Vector2(q[0], q[1])
-		var u := Vector2.from_angle(q[2])
-		draw_line(p, p + u * q[3], INK, 13.0)
-		draw_line(p + u * 1.6, p + u * (q[3] - 1.6), Color("#8a5f36"), 9.6)
-		draw_line(p + u * 5 + u.orthogonal() * 2, p + u * (q[3] - 8) + u.orthogonal() * 2, Color("#a97a48"), 1.8)
-	draw_set_transform(Vector2.ZERO)
-
-
-## The Wheel's new floor over it.
-func _boards(at: Vector2) -> void:
-	draw_set_transform(at, Settle.lean("workshops", "mill"))
-	var h := Vector2.ZERO
-	draw_rect(Rect2(h - Vector2(60, 45), Vector2(120, 90)), INK)
+		var p := Vector2(sin(i * 2.6) * 22, 3 + cos(i * 3.9) * 14)
+		draw_arc(p, 3 + 10 * u, 0, TAU, 18, Color(.45, .72, .95, .5 * (1 - u)), 1.6, true)
 	for i in 5:
-		var r := Rect2(h + Vector2(-58, -43 + i * 17.4), Vector2(116, 16))
-		draw_rect(r, Color("#b98a54").darkened(.06 * ((i * 3) % 4)))
-		draw_line(r.position + Vector2(6, 5), r.position + Vector2(110, 6), Color(0, 0, 0, .1), 1.2)
-		for x in [5.0, 111.0]: draw_circle(r.position + Vector2(x, 8), 1.8, Color("#3a2a1c"))
+		var y := -18.0 + i * 9
+		draw_line(Vector2(-20 + 7 * sin(Run.time * 1.1 + i * 2), y), Vector2(-4 + 9 * sin(Run.time * .9 + i * 1.7 + 1), y + 1), Color(.35, .6, .85, .16 + .12 * sin(Run.time * 1.6 + i * 2.3)), 1.8, true)
 	draw_set_transform(Vector2.ZERO)
+
+
+## The Wheel's new boards over it.
+func _boards(at: Vector2) -> void: QuestArt.pic(self, "breach-patched", at, Settle.lean("workshops", "mill"))
 
 
 ## The water that came out: a gush at first, and then what it has left in the house and on the street.
@@ -787,37 +758,17 @@ func _flood(t: float) -> void:
 		if i % 3 == 0: draw_circle(p, 13 * (1 - u * .4), Color(.9, .97, 1, .32 * f * (1 - u)))
 
 
-## Two boards across the mill's door, and the Crown's seal on them.
+## Two boards nailed across the mill's door, and the Crown's seal on them.
 func _barred(door: Settle.Door) -> void:
-	draw_set_transform(door.middle(), Settle.lean("workshops", "mill"))
-	var d := Vector2(0, 10)
-	for s in [-1, 1]:
-		var a: Vector2 = d + Vector2(-40, 12 * s + 4)
-		var b: Vector2 = d + Vector2(40, -12 * s + 4)
-		draw_line(a + Vector2(3, 5), b + Vector2(3, 5), Color(0, 0, 0, .3), 12.0)
-		draw_line(a, b, INK, 14.0)
-		draw_line(a + (b - a).normalized() * 1.6, b - (b - a).normalized() * 1.6, Color("#9a6c3e"), 10.6)
-	_lead(d + Vector2(0, 4), 9)
-	draw_set_transform(Vector2.ZERO)
-
-
-## A lead seal with a tower on it.
-func _lead(p: Vector2, r: float) -> void:
-	draw_circle(p, r + 1.6, INK)
-	draw_circle(p, r, Color("#9aa0ab"))
-	draw_arc(p, r * .78, 0, TAU, 24, Color("#6d727d"), 1.2, true)
-	draw_rect(Rect2(p + Vector2(-.28, -.42) * r, Vector2(.56, .86) * r), Color("#565b66"))
-	for i in 3: draw_rect(Rect2(p + Vector2(-.4 + i * .3, -.62) * r, Vector2(.2, .24) * r), Color("#565b66"))
+	var lean := Settle.lean("workshops", "mill")
+	var at := door.middle() + Vector2(0, 15).rotated(lean)
+	QuestArt.pic(self, "boards", at, lean - .05, 1.12, Color(1.35, 1.25, 1.1), Vector2(3, 5))
+	QuestArt.pic(self, "seal", at, lean + .1, 1.0, Color.WHITE, Vector2(1.5, 2.5))
 
 
 func _fine(d: Settle.Door) -> void:
 	var out: Vector2 = (d.step() - d.middle()).normalized()
-	draw_set_transform(d.middle() + out * 13, out.angle() - PI / 2 + .12)
-	draw_rect(Rect2(-9, -11, 18, 24), INK)
-	draw_rect(Rect2(-7.6, -9.6, 15.2, 21.2), Color("#efe7d2"))
-	for i in 4: draw_line(Vector2(-5, -5 + i * 3.4), Vector2(5 - i % 2 * 3, -5 + i * 3.4), Color("#6a6258"), 1.1)
-	draw_circle(Vector2(3, 8), 2.8, Color("#b0302a"))
-	draw_set_transform(Vector2.ZERO)
+	QuestArt.pic(self, "paper", d.middle() + out * 13, out.angle() - PI / 2 + .12, 1.0, Color.WHITE, Vector2(2, 3))
 
 
 ## A key: the floor worn by those who walk it, a stone collar with a ring of water that empties as it shuts, and the beam.
@@ -832,93 +783,44 @@ func _key(k: Dictionary) -> void:
 		var tip := c + Vector2.from_angle(s + 1.18) * HushData.RING
 		var n := Vector2.from_angle(s + 1.0)
 		draw_colored_polygon(PackedVector2Array([tip, c + n * (HushData.RING - 10), c + n * (HushData.RING + 10)]), Color(0, 0, 0, .32))
+	QuestArt.pic(self, "key-ring", c, Settle.lean("workshops", "key" + String(k.id)))
 	if k.id == "mid": _bolt(k)
-	draw_circle(c + Vector2(4, 6), 41, Color(0, 0, 0, .3))
-	draw_circle(c, 40, INK)
-	draw_circle(c, 37.5, Color("#8f8b96"))
-	for i in 10: draw_line(c + Vector2.from_angle(i * TAU / 10) * 26, c + Vector2.from_angle(i * TAU / 10) * 37, Color("#6a6672"), 1.6)
-	draw_arc(c, 30, 0, TAU, 48, INK, 9.0, true)
-	draw_arc(c, 30, 0, TAU, 48, Color("#2b2e38"), 6.4, true)
 	var full: float = 1 - k.turns / HushData.TURNS
 	if full > .005:
-		var from := -PI / 2
-		draw_arc(c, 30, from, from + TAU * full, 48, Color("#3f8fd0"), 6.0, true)
+		var from: float = Settle.lean("workshops", "key" + String(k.id)) - PI / 2
+		draw_arc(c, 30, from, from + TAU * full, 48, Color("#3f8fd0"), 5.2, true)
 		draw_arc(c, 29, from, from + TAU * full, 48, Color(.75, .92, 1, .7), 1.8, true)
-	for i in HushData.TURNS:
-		var u := Vector2.from_angle(-PI / 2 + i * TAU / HushData.TURNS)
-		draw_line(c + u * 25, c + u * 35, Color("#d8b25a"), 3.0)
-	var j: Vector2 = Vector2(sin(Run.time * 71), cos(Run.time * 83)) * 2.2 * k.shake
-	c += j
-	var u := Vector2.from_angle(a + .02 * k.shake * sin(Run.time * 60))
-	var n := u.orthogonal()
-	draw_line(c - u * 30 + Vector2(5, 8), c + u * HushData.BEAM + Vector2(5, 8), Color(0, 0, 0, .3), 12.0)
-	draw_line(c - u * 31.5, c + u * (HushData.BEAM + 1.5), INK, 14.5)
-	draw_line(c - u * 30, c + u * HushData.BEAM, Color("#8a6238"), 11.0)
-	draw_line(c - u * 30 + n * 2.6, c + u * HushData.BEAM + n * 2.6, Color("#a57a48"), 3.4)
-	draw_line(c - u * 30 - n * 3.6, c + u * HushData.BEAM - n * 3.6, Color("#6d4b28"), 2.4)
-	for q in [-24.0, 24.0, 44.0]:
-		draw_line(c + u * (q - 3.5), c + u * (q + 3.5), INK, 15.5)
-		draw_line(c + u * (q - 2.2), c + u * (q + 2.2), Color("#6c707c"), 13.0)
-	# the grip, polished by hands
-	draw_line(c + u * 50, c + u * 70, Color("#c49a62"), 11.0)
-	for q in [50.0, 70.0]: draw_line(c + u * q - n * 5.6, c + u * q + n * 5.6, INK, 1.6)
-	draw_circle(c, 18, INK)
-	draw_circle(c, 16, Color("#5c606b"))
-	draw_circle(c - Vector2(2, 2), 12, Color("#7d818d"))
-	var nut := PackedVector2Array()
-	for i in 4: nut.append(c + Vector2.from_angle(a + PI / 4 + i * PI / 2) * 9)
-	draw_colored_polygon(nut, Color("#3a3d46"))
 	if k.jam > 0 and k.el != "fenn": _jam(k, c)
+	c += Vector2(sin(Run.time * 71), cos(Run.time * 83)) * 2.2 * k.shake
+	a += .02 * k.shake * sin(Run.time * 60)
+	QuestArt.pic(self, "key-arm", c, a + PI / 2, 1.0, Color.WHITE, Vector2(5, 8))
+	# the grip, polished by hands
+	var u := Vector2.from_angle(a)
+	draw_line(c + u * 50, c + u * 68, Color(1, .82, .55, .3), 7.0)
+	for q in [50.0, 68.0]: draw_line(c + u * q - u.orthogonal() * 3.6, c + u * q + u.orthogonal() * 3.6, Color(INK, .6), 1.4)
+	QuestArt.pic(self, "key-axle", c, a + PI / 2, 1.0, Color.WHITE, Vector2(2, 3))
 	if k.id == "low" and not k.shut and k.shake > .3:
 		for i in 7:
 			var h := fmod(Run.time * 2.6 + i * .37, 1.0)
 			draw_circle(c + Vector2.from_angle(i * 2.4) * (24 + h * 34), 3.4 * (1 - h) + .6, Color(.8, .93, 1, .75 * (1 - h)))
 
 
-## The middle key's bolt: a lever on the wall, and the rod it drops into the wheel's teeth.
+## The middle key's bolt, from the wall to the ring's rim: its rod draws back while it is open, and shoots home when the
+## lever is let go, so that the wheel can't turn back.
 func _bolt(k: Dictionary) -> void:
-	draw_set_transform(k.c, Settle.lean("workshops", "keymid"))
-	var b := Vector2(HushData.BOLT[0] - 2, HushData.BOLT[1] - 2) * HushData.T
-	var u := -b.normalized()
-	var ready: bool = k.turns >= HushData.CATCH and not k.shut
-	var from: Vector2 = b + u * (4 + 13 * float(k.bolt))
-	draw_line(b, Vector2.ZERO, Color(0, 0, 0, .28), 9.0)
-	draw_line(from, from + u * 32, INK, 8.0)
-	draw_line(from, from + u * 32, Color("#8b8f9b"), 5.0)
-	draw_rect(Rect2(b - Vector2(9, 14), Vector2(18, 28)), INK)
-	draw_rect(Rect2(b - Vector2(7, 12), Vector2(14, 24)), Color("#4a4d57"))
-	var h := Vector2.from_angle(lerpf(-2.2, 2.2, k.bolt)) * 15
-	draw_line(b, b + h, INK, 7.0)
-	draw_line(b, b + h, Color("#c8503e"), 4.4)
-	draw_circle(b + h, 5, INK)
-	draw_circle(b + h, 3.6, Color("#e8806c"))
-	if ready: draw_arc(b, 19 + 2 * sin(Run.time * 6), 0, TAU, 32, Color(1, .85, .45, .8), 2.4, true)
-	draw_set_transform(Vector2.ZERO)
+	var lean := Settle.lean("workshops", "keymid")
+	var at := Hush.key_at("mid", HushData.BOLT)
+	var back := Vector2(.16 * HushData.T * (1 - float(k.bolt)), 0).rotated(lean)
+	for q in [["base", Vector2.ZERO], ["rod", back], ["staples", Vector2.ZERO], ["lever-open" if k.bolt < .5 else "lever", back]]: QuestArt.pic(self, "bolt-" + q[0], at + q[1], lean + PI)
+	if k.turns >= HushData.CATCH and not k.shut: draw_arc(at + back + Vector2(2, -4).rotated(lean), 15 + 2 * sin(Run.time * 6), 0, TAU, 32, Color(1, .85, .45, .8), 2.4, true)
 
 
-## What holds the wheel: each element in its own way.
+## What holds the wheel: your element, heaped round the beam.
 func _jam(k: Dictionary, c: Vector2) -> void:
-	var col := Color(MagicData.ELEMENTS[k.el].c)
 	var up := smoothstep(0, .3, HushData.HOLD - k.jam) * smoothstep(0, .5, k.jam)
-	for i in 9:
-		var u := Vector2.from_angle(i * TAU / 9 + .3 * sin(i * 5.1))
-		var r := (22.0 + 9 * fmod(i * .618, 1.0)) * up
-		var n := u.orthogonal()
-		match k.el:
-			"frost", "steel":
-				var q := PackedVector2Array([c + u * 12 - n * 6, c + u * (14 + r), c + u * 12 + n * 6])
-				draw_colored_polygon(q, col)
-				draw_polyline(q, INK, 1.6, true)
-			"plant":
-				var q := PackedVector2Array()
-				for s in 8: q.append(c + u * (6 + r * 1.3 * s / 7.0) + n * sin(s * 1.1 + i) * 7)
-				draw_polyline(q, INK, 6.5, true)
-				draw_polyline(q, col, 4.2, true)
-			_:
-				var p := c + u * (10 + r * .8)
-				var s := (8.0 + 4 * fmod(i * .37, 1.0)) * up
-				draw_circle(p, s + 1.4, INK)
-				draw_circle(p, s, col.darkened(.15 * (i % 3)))
+	var u := Vector2.from_angle(Hush.angle(k))
+	QuestArt.heap(self, k.el, c + u * 50, u.angle(), Vector2(25, 23) * up, Color(1, 1, 1, minf(1, up * 2)))
+	QuestArt.heap(self, k.el, c + u * 36 + u.orthogonal() * 14, u.angle() + .6, Vector2(14, 11) * up, Color(1, 1, 1, minf(1, up * 2)))
 
 
 ## The quarter's light goes cool as it falls silent.

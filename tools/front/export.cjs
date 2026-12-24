@@ -8,7 +8,8 @@ const SIGNS = ['cup', 'horns', 'goblet', 'moon', 'moonback', 'moondot', 'fork', 
 (async () => {
   const b = await launch();
   try {
-    const pg = await b.newPage(), places = {};
+    const pg = await b.newPage();
+    const places = Object.fromEntries(Object.entries(JSON.parse(fs.readFileSync(path.join(OUT, 'front.json'), 'utf8'))).filter(([k]) => k.startsWith('ledger-')));      // (its art is final: ledger.cjs)
     pg.on('pageerror', e => { console.error(e.stack); process.exitCode = 1; });
     await pg.goto('file:///' + __dirname.replace(/\\/g, '/') + '/page.html');
     fs.mkdirSync(OUT, { recursive: true });

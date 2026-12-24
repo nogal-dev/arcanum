@@ -78,6 +78,7 @@ func _ready() -> void:
 	_labels.z_index = 1
 	_labels.draw.connect(_draw_labels)
 	add_child(_labels)
+	if Lamps.is_sip(self): add_child(SipArt.of(self))
 	motion_mode = MOTION_MODE_FLOATING
 	collision_layer = 0
 	collision_mask = Zone.L_WALK
@@ -145,7 +146,7 @@ func _draw() -> void:
 	if DeepHeart.is_it(self): return DeepHeart.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
-	if Lamps.is_sip(self): return Lamps.draw_sip(self)
+	if Lamps.is_sip(self): return        # (SipArt, its child, draws it)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)

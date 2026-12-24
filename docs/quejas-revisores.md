@@ -6,7 +6,7 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 **De dónde sale:** el 24 de diciembre se repasaron todas las conversaciones de Arcanum guardadas en este ordenador y se comparó cada queja con el juego de ese día. Son 18 revisiones, todas del 23 de diciembre, y la primera fue la de la dársena: antes no hubo ninguna de Arcanum. Las del 21 y el 22 eran del Cartógrafo sobre sus propias piezas (cantera, leñera, cabañas, ríos) y están en su `QUEJAS-REVISORES.md`.
 
-**Sin revisar por nadie de fuera:** los hornos de Madda, los rumores, el inicio de partida, el barrio que se calla y la casa de dos pisos. Llevan dibujos provisionales, y los revisores solo miran arte final.
+**Sin revisar por nadie de fuera:** los hornos de Madda, los rumores, el inicio de partida, el barrio que se calla y la casa de dos pisos. Llevaban dibujos provisionales, y los revisores solo miran arte final. Desde la v0.116 las piezas de las misiones ya son del Cartógrafo; montadas en el juego, no las ha mirado nadie de fuera.
 
 ## Capital: los talleres (dos revisiones de la dársena, 23 de diciembre)
 
@@ -15,8 +15,7 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Las bocas de los canales hacen pico al entrar en el círculo. *Los puentes lo disimulan.*
 
 **La noria**
-- El eje acaba en el agua, sin soporte, y el engranaje no mueve nada: falta una caja de máquina.
-- Los bordes de la noria y del engranaje se ven dentados. *Lo dibuja el código, sin suavizado.*
+- El eje acaba sobre el agua, sin soporte al otro lado. *El engranaje ya va en su caja (v0.116).*
 
 **El muelle**
 - Los puentes no tienen apoyos en la orilla y parecen tablones puestos encima.
@@ -30,10 +29,12 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 - Los bancos son todos iguales. *Cuestión de gusto.*
 - Una fuente en medio de una dársena de trabajo. *Cuestión de gusto: se quiso así, para que se lea como una plaza.*
 
+## Capital: el libro de cuentas de Osanna (tres revisiones del Cartógrafo, 24 de diciembre)
+
+- En pantallas 16:9 el plato de la vela se corta un poco por arriba. *La llama se ve entera, y mover la vela hacia abajo taparía la página.*
+
 ## Capital: la fundición (dos revisiones, 23 de diciembre)
 
-- El barro entero todavía recuerda a una chapa de botella, por los gajos y los aros. *Se hizo irregular y con grosor; el siguiente paso sería arte del Cartógrafo.*
-- Las grietas encendidas, cuando quedan pocos trozos, parecen lonchas de beicon.
 - El bronce apagado, con sus aros, parece un tronco cortado. *Se apagó a propósito, para que lo que llame la vista sean las grietas.*
 - Los puntos verdosos de la campana confunden con muescas. *Son de la pieza del Cartógrafo.*
 - Los cascotes se quedan un momento sobre el aro del foso en vez de caer dentro.
@@ -52,15 +53,13 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 ## Capital: el soplador (dos revisiones, 23 de diciembre)
 
-- El vidrio caliente aún recuerda a una cebolla naranja, aunque ya se ve la pared de la burbuja. *El siguiente paso sería arte del Cartógrafo.*
-- La última pera de vidrio caliente no casa con la pieza terminada: al enfriarse encoge y cambia de forma. Falta un paso de corte.
+- El vidrio caliente aún recuerda a una cebolla naranja, aunque ya se ve la pared de la burbuja. *Lo dibuja el código, porque no para quieto.*
 - Al calentarse de más, el aviso son líneas blancas sobre vidrio blanco. *Ilvo lo grita, y sobre el suelo sí se ven.*
 - El viento deja burbujas y puede parecer agua. *A propósito: Ilvo dice que cada burbuja es un aliento tuyo.*
 - La luz del vapor sale rosa y la del acero parece una red. *Cuestión de gusto; el rosa es el color del vapor en todo el juego.*
 - Tierra y arena tienen casi el mismo color; las distingue el dibujo.
 - La sala de arriba repite estanterías, y las mesitas van en cuadrícula. *Cuestión de gusto: es su galería.*
 - El centro del taller queda vacío. *Hace falta sitio para moverse alrededor del vidrio.*
-- Los apoyos de la pieza junto a la ventana, negros, parecen recortes.
 - La luz de las ventanas cae recta al sur y las sombras del mapa van al sureste.
 - Las dos vidrieras del suelo son idénticas, y las ventanas de las que salen parecen de vidrio corriente.
 - Las hojas de la puerta parecen palos partidos, por los herrajes.

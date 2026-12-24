@@ -39,7 +39,7 @@ HALLS = {
         size=(28, 21),
         rooms=[(3, 3, 14, 15, 'a'), (17, 3, 8, 8, 'b'), (17, 11, 8, 7, 'a')],
         gaps=[(25, 6, 2, 'v'), (17, 6, 2, 'v'), (17, 13, 2, 'v')], step=(25, 6, 1, 2),
-        bars=[(22.5, 12.4, .14, 4), (24.5, 12.4, .14, 4), (22.5, 12.3, 2.1, .2), (12.8, 11.2, 1.8, 1.4)],       # (the stairs' rails, and the tray)
+        bars=[(22.5, 12.4, .14, 4), (24.5, 12.4, .14, 4), (22.5, 12.3, 2.1, .2), (12.8, 10.7, 1.8, 2.4)],       # (the stairs' rails, and the tray)
         soot=[(11.2, 8.5, .85, 3), (8.7, 9.9, .6, 8), (12.2, 10.6, .45, 5), (5.7, 17.55, .5, 12)],      # (burnt floor, where the work is: x, y, how big, seed)
         things=[
             ('smallFurnace', 8, 3, dict(w=4, h=4, efo='hot', efe='fed')), ('smallFurnace', 3, 14.6, dict(efo='hot', efe='fed')), ('forgeBellows', 6.2, 4, dict(r=1)),

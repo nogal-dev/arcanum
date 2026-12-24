@@ -79,7 +79,7 @@ Antes decía que la capital se volvía a dibujar una sola vez. **Lo cambio:** lo
 1. **El terreno, con las casas ya giradas** (v0.112, **hecho en los dos barrios**). El juego aprende muros en curva, escaleras en cualquier dirección y la regla del pretil: donde lo hay, no se salta. Los dos barrios salen con muros, escaleras, suelos, farolas y barcas nuevos. **Queda** volver a sacar Hollowmere, la cantera, la Subida y las catacumbas, que usan los mismos suelos. Las casas de hoy sirven para esto; no depende de nadie.
 2. **Las casas** (v0.113, **hecho en los dos barrios**; plan y resultado al final). Hileras, porches, esquinas, azoteas, jardines y patios, manzana a manzana. Los edificios grandes, con más solar.
 3. **Los pisos** (v0.114). Unas diez de las casas que se abren tendrán planta de arriba, y alguna, terraza a la que se sale. Las primeras: la posada, con su cama arriba; la casa que atraviesas para subir, que saldría a la calle alta por el primer piso; y las de Linnet y Sorrel, para que vivan encima de su taller.
-4. **Las piezas de las misiones** (v0.116). Lo que hoy dibuja el código, con el arte del Cartógrafo donde gane. Lo que cambia sin parar, como el vidrio blando o los sorbos, seguirá moviéndolo el código sobre su dibujo.
+4. **Las piezas de las misiones** (v0.116, **hecho**). Lo que hoy dibuja el código, con el arte del Cartógrafo donde gane. Lo que cambia sin parar, como el vidrio blando o los sorbos, seguirá moviéndolo el código sobre su dibujo.
 5. **La versión para jugar.** Te doy una sola lista: qué mirar, en qué orden y qué dudas tengo.
 
 **Mientras tanto se piden las piezas de la cloaca**, y así nace ya con su arte, sin pasar por dibujos provisionales.
@@ -156,6 +156,17 @@ La avenida de la muralla de fuego, el patio de los hornos y los tejados que avis
 **Al Cartógrafo no hace falta pedirle nada.**
 
 ## Plan de las piezas de las misiones (v0.116)
+
+**Montadas el 24 de diciembre** (Cartógrafo v1045; `tools/carto/quests.cjs` las saca y `godot/world/quest_art.gd` las coloca). El grupo 6, el libro de cuentas de frente, llegó el último y también está.
+
+Lo que ha salido distinto del plan:
+- **Lo que bebe un sorbo se le ve por dentro** y va cambiando de color según lo que bebe. El Gran Trago sale por la reja más despacio, para que se vea.
+- **El barro** cae en los doce trozos de verdad. Las grietas siguen la línea que trae cada trozo.
+- **Lo que sujeta** la rueda y la grieta tiene silueta propia, con la textura del Cartógrafo. Puestas en rectángulos parecían alfombras.
+- **El dueño de cada grifo** se dice con chapas de latón, y ya no con las marcas del libro de cuentas.
+- **La noria** va lisa y con su caja, su eje y una tapa de hierro por donde el giro se va bajo la calle, hasta el taller. En el molino, el eje atraviesa el muro.
+- **El último soplo de Ilvo** acaba en la silueta exacta del cristal terminado.
+- **El libro de cuentas** pasa las hojas de verdad, con lo escrito en las dos caras, y su luz es la de la vela de la mesa.
 
 **Aprobado por el dueño y pedido el 24 de diciembre** (`para-cartografo-misiones-capital.md`, en la carpeta del Cartógrafo). Del sorbo llegaron antes tres bocetos (`capital/sip-sketches.jpg`) y el dueño eligió el **A, el charco que se alza**; se le ha pedido con la luz por todo el cuerpo, el borde más claro, la boca azul muy oscura y las gotas sueltas aparte. Cómo se ven hoy: `capital/quest-pieces.jpg`. Medidas en casillas. Todo visto desde arriba, con el suelo transparente, cada parte que se mueve en su imagen y sin brillos pintados.
 

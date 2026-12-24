@@ -48,6 +48,8 @@ func lay(part: String, to: Control = null) -> TextureRect:
 # ---------- what each scene says of itself
 
 func build() -> void: pass
+## Has it a light of its own? If not, it is seen by yours, short of the corners.
+func lit() -> bool: return false
 func update(_dt: float) -> void: pass
 ## What the buttons do here now: [[action, text], ...]. Leaving is always there.
 func hints() -> Array: return []

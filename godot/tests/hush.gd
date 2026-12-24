@@ -103,7 +103,7 @@ func _mid() -> void:
 	t.check(K("mid").turns < .05, "let go, it unwinds (%.2f)" % K("mid").turns)
 	# running for the bolt is no use
 	K("mid").turns = 3.0
-	t.teleport((Settle.spot("workshops", "keymid", HushData.BOLT[0] - .45, HushData.BOLT[1])))
+	t.teleport((Settle.spot("workshops", "keymid", HushData.BOLT[0] + .1, HushData.BOLT[1] - .4)))
 	await t.step(2)
 	t.check(Run.talk_to == "hush:bolt", "the bolt is there while the wheel is far enough")
 	await t.step(60)
@@ -433,8 +433,10 @@ func _book() -> void:
 	t.check(t.main.front.visible, "seen from the front")
 	await t.shot("ledger-1.png")
 	await t.tap("interact")
-	await t.step(12)
+	await t.step(10)
 	await t.shot("ledger-turn.png")
+	await t.step(12)
+	await t.shot("ledger-turn2.png")
 	await t.step(40)
 	await t.shot("ledger-2.png")
 	await t.tap("interact")

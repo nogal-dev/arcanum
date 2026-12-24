@@ -53,6 +53,8 @@ static func piece_at(p: Vector2) -> int:
 	return int(floorf(wrapf((p - pit()).angle() - w.rot - PI / 2 + PI / HallData.STAVES, 0, TAU) / TAU * HallData.STAVES)) % HallData.STAVES
 ## The middle of a piece, as an angle in the world.
 static func angle_of(i: int) -> float: return w.rot + PI / 2 + i * TAU / HallData.STAVES
+## How far the clay's picture is turned for its first piece to be there (in it, that one goes from north to thirty degrees).
+static func clay_turn() -> float: return w.rot + deg_to_rad(165.0)
 
 
 static func hit(_e: Enemy, el: String, form: String, at: Vector2) -> void:
@@ -81,7 +83,7 @@ static func _settle() -> void:
 		0:
 			Sound.play("hit_earth", best.at, -8)
 			w.shake = .15
-			_chips(best.i, 4, Color("#a86f45"))
+			_chips(best.i, 4, Color.WHITE)
 			_shout("sound")
 
 
@@ -92,7 +94,7 @@ static func _break(i: int, el: String) -> void:
 	Sound.play("hit_earth", pit())
 	Sound.play("bell", pit(), -14, HallData.PITCH * 2)
 	w.shake = .3
-	_chips(i, 14, Color(MagicData.ELEMENTS[el].c).lerp(Color("#b5774a"), .6))
+	_chips(i, 14, Color.WHITE.lerp(Color(MagicData.ELEMENTS[el].c), .3))
 	if d.off.size() == 1: _shout("first", true)
 	if d.off.size() >= HallData.STAVES:
 		d.state = "sing"
@@ -142,7 +144,7 @@ static func _chips(i: int, n: int, c: Color) -> void:
 	var a := angle_of(i)
 	for k in n:
 		var u := Vector2.from_angle(a + randf_range(-.24, .24))
-		w.bits.append({"p": pit() + u * HallData.T * HallData.MOULD_R * randf_range(.6, 1), "v": u * randf_range(50, 190), "r": randf_range(3, 9), "s": randf_range(-6, 6), "a": randf() * TAU, "t": 1.0, "c": c.darkened(randf() * .3)})
+		w.bits.append({"p": pit() + u * HallData.T * HallData.MOULD_R * randf_range(.6, 1), "v": u * randf_range(50, 190), "r": randf_range(3, 9), "s": randf_range(-6, 6), "a": randf() * TAU, "t": 1.0, "c": c.darkened(randf() * .3), "is": 1 + randi() % 6})
 
 
 ## Ottar, from where he stands; what matters is said at once, the rest now and then.
@@ -278,62 +280,29 @@ func _draw() -> void:
 			for i in 48: pts.append((Vector2(q[0], q[1] + .9) + Vector2.from_angle(i * TAU / 48) * (1.4 + k * .62)).clamp(Vector2(3.1, 3.1), Vector2(23.9, 20.9)) * TT)
 			draw_colored_polygon(pts, Color(1, .5, .16, .034 + .006 * sin(t * 6.1 + q[0] + k)))
 	for q in HallData.BATHS: _bath(Vector2(q[0], q[1]) * TT, q[2] * TT, q[0])
-	# the pit: a kerb of stone, and the dark going down in steps
-	var R := HallData.PIT_R * TT
-	draw_circle(c, R + 4, INK)
-	draw_circle(c, R, Color("#8b8478"))
-	for i in 28:
-		var a := i / 28.0 * TAU
-		draw_colored_polygon(_wedge(c, R - 21, R - 1.5, a + .012, a + TAU / 28 - .012), Color("#a59d8f").darkened(.1 + .13 * absf(sin(i * 5.3))))
-	# its wall, seen going down: lit where it faces the light, black where the kerb throws its shadow
-	draw_circle(c, R - 20, INK)
-	for i in 40:
-		var a := i / 40.0 * TAU
-		var lit := .5 + .5 * cos(a - PI / 4)
-		for k in 4:
-			var r1 := R - 22 - k * 8.0 * (.55 + .45 * lit)
-			draw_colored_polygon(_wedge(c, 60, r1, a, a + TAU / 40 + .01), Color("#7d6a58").lerp(Color("#0d0b0e"), clampf(1 - lit + k * .2, 0, 1)))
-	draw_circle(c + Vector2(7, 7), R - 58, Color("#0b090c"))
-	# the ladder down
-	var l := Vector2.from_angle(2.2)
-	var lo := l.orthogonal() * 9
-	for s in [-1, 1]:
-		draw_line(c + l * (R - 6) + lo * s, c + l * (R - 52) + lo * s * .8, INK, 6)
-		draw_line(c + l * (R - 6) + lo * s, c + l * (R - 52) + lo * s * .8, Color("#8a6238"), 3)
-	for k in 6: draw_line(c + l * (R - 12 - k * 7) - lo, c + l * (R - 12 - k * 7) + lo, Color("#8a6238").darkened(k * .12), 3)
-	# where the channels pour in: a lip through the kerb, with bronze that ran and set
-	for s in [-1, 1]:
-		var x0: float = c.x + s * (R + 10)
-		var x1: float = c.x + s * (R - 27)
-		var box := Rect2(minf(x0, x1), c.y - 25, absf(x0 - x1), 50)
-		draw_rect(box.grow(2), INK)
-		draw_rect(box, Color("#5f453c"))
-		draw_rect(Rect2(box.position.x, c.y - 15, box.size.x, 30), Color("#241f20"))
-		var drip := PackedVector2Array([Vector2(x0, c.y - 5), Vector2(x0, c.y + 6), Vector2(x1, c.y + 9), Vector2(x1 - s * 13, c.y + 3), Vector2(x1 - s * 4, c.y - 1), Vector2(x1 - s * 9, c.y - 5), Vector2(x1, c.y - 8)])
-		draw_colored_polygon(drip, Color("#a87a34"))
-		draw_line(Vector2(x0, c.y - 2), Vector2(x1, c.y - 3), Color("#e0b765"), 2)
-	# the table: an iron wheel on its axle
+	# the pit, with its kerb and its ladder, and the iron table that turns in it
+	QuestArt.pic(self, "pit", c)
+	for q in [-1.0, 1.0]:                                  # (each channel's end is cut through to the pit's mouth, and the last of the bronze set in it)
+		draw_rect(Rect2(c + Vector2(3.2 * q - .15, -.25) * TT, Vector2(.3, .5) * TT), Color("#40403e"))
+		for y in [-.25, .25]: draw_line(c + Vector2(3.05 * q, y) * TT, c + Vector2(3.35 * q, y) * TT, INK, 1.6)
+		draw_rect(Rect2(c + Vector2(3.22 * q - .2, -.13) * TT, Vector2(.4, .26) * TT), Color("#8a6d3d"))
+		draw_circle(c + Vector2(3.42 * q, 0) * TT, .13 * TT, Color("#8a6d3d"))
+	QuestArt.pic(self, "table", c, w_rot(), 1.0, Color.WHITE, Vector2(6, 9))
 	var r := HallData.MOULD_R * TT
-	for i in 4:
-		var u := Vector2.from_angle(w_rot() + i * PI / 4)
-		draw_line(c - u * (r + 22), c + u * (r + 22), INK, 15)
-		draw_line(c - u * (r + 20), c + u * (r + 20), Color("#5a5650"), 10)
-	draw_arc(c, r + 14, 0, TAU, 72, INK, 11, true)
-	draw_arc(c, r + 14, 0, TAU, 72, Color("#6f6a62"), 6.5, true)
-	for i in 12: draw_circle(c + Vector2.from_angle(w_rot() + i * TAU / 12) * (r + 14), 2.2, Color("#c8c2b4"))
+	var rim := HallData.TABLE_R * TT - 3
 	# the chain from Tam's capstan: off its drum, and round the table's rim
 	var cap := Foundry.cap()
 	draw_circle(cap + Vector2(5, 8), 31, Color(0, 0, 0, .3))
 	for i in 4:
 		var u := Vector2.from_angle(Foundry._bar() + i * PI / 2)
 		draw_line(cap + Vector2(5, 8) + u * 28, cap + Vector2(5, 8) + u * 42, Color(0, 0, 0, .3), 6)
-	var side := Vector2.from_angle((cap - c).angle() + acos((r + 14 - HallData.CAP_DRUM) / cap.distance_to(c)))
+	var side := Vector2.from_angle((cap - c).angle() + acos((rim - HallData.CAP_DRUM) / cap.distance_to(c)))
 	var from := cap + side * HallData.CAP_DRUM
-	var to := c + side * (r + 14)
+	var to := c + side * rim
 	var dir := (to - from).normalized()
 	var n := int(from.distance_to(to) / 9)
 	for i in n:
-		var p := from + dir * (i * 9 + fposmod(w_rot() * (r + 14), 9))
+		var p := from + dir * (i * 9 + fposmod(w_rot() * rim, 9))
 		draw_arc(p, 4.2, 0, TAU, 10, INK, 3.4)
 		draw_arc(p, 4.2, 0, TAU, 10, Color("#8a8478"), 1.6)
 	draw_set_transform(cap, Foundry.w.cap)
@@ -350,12 +319,7 @@ func _draw() -> void:
 	_bell(c + jolt, HallData.BELL_R * TT * (1 + .34 * up), d)
 	if d.state in ["", "on"]: _clay(c + jolt, r, d, t)
 	elif up > 0: _girder(c, jolt, up)
-	for b in Foundry.w.bits:
-		var pts := PackedVector2Array()
-		for i in 5: pts.append(b.p + Vector2.from_angle(b.a + i * TAU / 5) * b.r * (1.0 if i % 2 else .7))
-		draw_colored_polygon(pts, Color(b.c, minf(1, b.t * 2)))
-		pts.append(pts[0])
-		draw_polyline(pts, Color(INK, minf(1, b.t * 2)), 1.4, true)
+	for b in Foundry.w.bits: QuestArt.pic(self, "bit-%d" % b.is, b.p, b.a, b.r / 7.0, Color(b.c, minf(1, b.t * 2)), Vector2(3, 4))
 	if ring >= 0:
 		var col := Color(MagicData.ELEMENTS[d.el].c)
 		for i in 7:
@@ -431,100 +395,51 @@ func _bell(c: Vector2, r: float, d: Dictionary) -> void:
 		draw_line(p + n * 9 + n.orthogonal() * 6, p - n * 9, Color("#ffe9b0"), 2.2)
 
 
-## The clay, baked round the bell and bound with iron. It broke as it cooled, so no two pieces are alike: their seams wander,
-## their rims are ragged, and where a neighbour has fallen you see how thick they are.
+## The clay, baked round the bell and bound with iron, in twelve pieces that share one frame. Where a neighbour has fallen
+## you see how thick they are.
 func _clay(c: Vector2, r: float, d: Dictionary, t: float) -> void:
 	var N := HallData.STAVES
 	var open: Array = Foundry.weak() if d.state == "on" else []
 	var left := range(N).filter(func(i): return not Foundry._gone(i))
-	for i in left: draw_colored_polygon(_stave(c + Vector2(7, 9), r, i), Color(0, 0, 0, .34))   # its shadow on the bronze
+	var turn := Foundry.clay_turn()
+	for i in left: QuestArt.pic(self, "clay-%d" % (i + 1), c + Vector2(7, 9), turn, 1.0, Color(0, 0, 0, .34))      # its shadow on the bronze
+	for i in left: QuestArt.pic(self, "clay-%d" % (i + 1), c, turn)
 	for i in left:
-		var base := Color("#a9683f").lerp(Color("#8a5a3c"), absf(sin(i * 3.7)))
-		var out := _stave(c, r, i)
-		draw_colored_polygon(out, base.darkened(.42))
-		var top := PackedVector2Array()                       # (its upper face, a little up and to the light: the rest is its thickness)
-		var mid := Vector2.ZERO
-		for p in out: mid += p / out.size()
-		for p in out: top.append(mid + (p - mid) * .9 + Vector2(-2.2, -2.6))
-		draw_colored_polygon(top, base)
-		var a := Foundry.angle_of(i)
-		for k in 9:                                            # straw, thumb marks, soot
-			var q := c + Vector2.from_angle(a + (fmod(i * 7.31 + k * .618, 1.0) - .5) * PI / N * 1.5) * lerpf(24, r - 13, fmod(i * 3.17 + k * .37, 1.0))
-			if k % 3 == 0: draw_circle(q, 6 + k * .5, Color(.12, .09, .08, .2))
-			elif k % 3 == 1: draw_line(q, q + Vector2.from_angle(k * 2.4 + i) * 7, base.lightened(.25), 1.3)
-			else: draw_circle(q, 2.4, base.darkened(.22))
-		out.append(out[0])
-		draw_polyline(out, Color("#2a1a14"), 2.2, true)
-	# the hoops hold only where there is clay
-	for i in left:
-		var a := Foundry.angle_of(i)
-		for h in [.6, .9]:
-			draw_arc(c, r * h, a - PI / N, a + PI / N, 8, INK, 7)
-			draw_arc(c, r * h, a - PI / N, a + PI / N, 8, Color("#5d5953"), 4)
-			draw_circle(c + Vector2.from_angle(a) * r * h, 2, Color("#a8a49a"))
-	for i in left: if i in open: _crack(c, r, Foundry.angle_of(i), PI / N, i, t)
-	draw_circle(c + Vector2(3, 4), 19, Color(0, 0, 0, .3))
-	draw_circle(c, 18, INK)
-	draw_circle(c, 15.5, Color("#6d6860"))
-	draw_circle(c, 7, INK)
+		if Foundry._gone((i + N - 1) % N): QuestArt.pic(self, "clay-%da" % (i + 1), c, turn)
+		if Foundry._gone((i + 1) % N): QuestArt.pic(self, "clay-%db" % (i + 1), c, turn)
+	QuestArt.pic(self, "clay-cap", c, turn)
+	for i in left: if i in open: _crack(c, r, i, t)
 
 
-## One piece's outline: seams shared with its neighbours, and a rim of its own.
-func _stave(c: Vector2, r: float, i: int) -> PackedVector2Array:
-	var N := HallData.STAVES
-	var half := PI / N
-	var a := Foundry.angle_of(i)
-	var seam := func(k: int, f: float) -> float: return sin(k * 12.9 + f * 9.0) * .055 + sin(k * 4.1 + f * 21.0) * .03
-	var out := PackedVector2Array()
-	for k in 6: out.append(c + Vector2.from_angle(a - half + seam.call(i, k / 5.0)) * lerpf(16, r * 1.02, k / 5.0))
-	for k in range(1, 6): out.append(c + Vector2.from_angle(lerpf(a - half, a + half, k / 6.0)) * r * (1.0 + .024 * sin(i * 5.7 + k * 2.3)))
-	for k in range(5, -1, -1): out.append(c + Vector2.from_angle(a + half + seam.call((i + 1) % N, k / 5.0)) * lerpf(16, r * 1.02, k / 5.0))
-	return out
-
-
-## What it hangs from once it is out: a girder run across the pit, its wheel, and the chain to the crown.
+## What it hangs from once it is out: a beam run across the pit on its two trestles, and its pulley.
 func _girder(c: Vector2, jolt: Vector2, up: float) -> void:
-	var half := HallData.PIT_R * HallData.T + 36
-	draw_rect(Rect2(c.x + 24, c.y - half + 30, 18, half * 2), Color(0, 0, 0, .28 * up))
-	for q in [[Rect2(c.x - 11, c.y - half, 22, half * 2), INK], [Rect2(c.x - 8, c.y - half + 3, 16, half * 2 - 6), Color("#6b4a2c")], [Rect2(c.x - 8, c.y - half + 3, 4, half * 2 - 6), Color("#8a6238")]]: draw_rect(q[0], Color(q[1], up))
-	for s in [-1, 1]:                                      # its two trestles, on the floor each side of the pit
-		var m := c + Vector2(0, s * half)
-		for k in [-1, 1]:
-			draw_line(m, m + Vector2(k * 36, s * 7), Color(INK, up), 15)
-			draw_line(m, m + Vector2(k * 34, s * 6.5), Color(Color("#5b4028"), up), 9.5)
-		draw_rect(Rect2(m.x - 14, m.y - 12, 28, 24), Color(INK, up))
-		draw_rect(Rect2(m.x - 11, m.y - 9, 22, 18), Color(Color("#4a4c54"), up))
-	draw_circle(c, 21, Color(INK, up))
-	draw_circle(c, 17.5, Color(Color("#7a808a"), up))
-	draw_circle(c, 11, Color(INK, up))
-	for k in 6: draw_arc(c + Vector2.from_angle(k * TAU / 6 + Run.time * (.8 if up < 1 else 0.0)) * 14, 3.6, 0, TAU, 9, Color(Color("#c8c2b4"), up), 1.7)
-	draw_circle(c + jolt * .4, 6, Color(Color("#b79a68"), up))
+	QuestArt.pic(self, "beam", c, 0.0, 1.0, Color(1, 1, 1, up))
+	QuestArt.pic(self, "pulley", c + jolt * .2, 0.0, 1.0, Color(1, 1, 1, up))
 
 
-func _crack(c: Vector2, r: float, a: float, half: float, i: int, t: float) -> void:
+func _crack(c: Vector2, r: float, i: int, t: float) -> void:
 	var beat := .82 + .18 * sin(t * 4.2)      # (all together: a crack is lit or it isn't)
-	for branch in [[0.0, 0.0, 1.0], [.5, .45, 1.0], [-.55, .55, 1.0]]:
-		var pts := PackedVector2Array()
-		for k in 7:
-			var f := k / 6.0
-			var z: float = (fmod(i * 1.7 + k * .618 + branch[0], 1.0) - .5) * .42
-			pts.append(c + Vector2.from_angle(a + half * (branch[0] * f + z)) * lerpf(r * lerpf(.3, .5, branch[1]), r - 3, f))
-		draw_polyline(pts, Color(1, .42, .1, .3 * beat), 13, true)
-		draw_polyline(pts, INK, 6.5, true)
-		draw_polyline(pts, Color(1, .55, .16, beat), 4.2, true)
-		draw_polyline(pts, Color(1, .93, .66, beat), 1.7, true)
+	var a := Foundry.angle_of(i)
+	var line := PackedVector2Array()
+	for q in QuestArt.info().cracks[i]: line.append(c + ((Vector2(q[0], q[1]) - Vector2.ONE * HallData.MOULD_R) * HallData.T).rotated(Foundry.clay_turn()))
+	var all := [line]
+	for k in 2:                               # and two that branch off it, one to each side
+		var from := 4 + k * 2
+		var side := PI / HallData.STAVES * (.62 if (k + i) % 2 else -.62)
+		var pts := PackedVector2Array([line[from]])
+		for q in 4: pts.append(c + Vector2.from_angle(lerp_angle((line[from] - c).angle(), a + side, (q + 1) / 4.0) + .05 * sin(q * 2.3 + i * 1.7)) * lerpf(line[from].distance_to(c), r - 4 - 9 * k, (q + 1) / 4.0))
+		all.append(pts)
+	for k in 3:
+		var thin := 1.0 if k == 0 else .66
+		draw_polyline(all[k], Color(1, .42, .1, .3 * beat), 12 * thin, true)
+		draw_polyline(all[k], INK, 6.0 * thin, true)
+		draw_polyline(all[k], Color(1, .55, .16, beat), 3.8 * thin, true)
+		draw_polyline(all[k], Color(1, .93, .66, beat), 1.6 * thin, true)
 	# what escapes from it
 	for k in 3:
 		var h := fmod(t * .55 + k / 3.0 + i * .29, 1.0)
 		var p := c + Vector2.from_angle(a + sin(h * 4 + i) * .08) * (r * .8 + h * 52)
 		draw_circle(p, 4 + h * 13, Color(.95, .88, .8, .26 * (1 - h) * smoothstep(0, .2, h)))
-
-
-static func _wedge(c: Vector2, r0: float, r1: float, a0: float, a1: float) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for k in 6: out.append(c + Vector2.from_angle(lerpf(a0, a1, k / 5.0)) * r1)
-	for k in 6: out.append(c + Vector2.from_angle(lerpf(a1, a0, k / 5.0)) * r0)
-	return out
 
 
 var _bronze: Texture2D = load("res://assets/halls/bell.png")

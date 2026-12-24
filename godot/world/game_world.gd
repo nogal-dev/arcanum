@@ -136,7 +136,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	camera.limit_bottom = int(zone.size.y)
 	camera.reset_smoothing()
 	var lv := Rules.zone_levels(id)
-	Run.banner = {"name": Zone.shown_name(zone.def), "sub": tr("You are safe here") if zone.def.get("safe", false) else tr("Creature level {a} to {b}").format({"a": lv[0], "b": lv[1]}), "t": 3.2}
+	Run.banner = {"name": Zone.shown_name(zone.def), "sub": "" if Cellar.fighting() else tr("You are safe here") if zone.def.get("safe", false) else tr("Creature level {a} to {b}").format({"a": lv[0], "b": lv[1]}), "t": 3.2}
 	Run.fade = 1.0
 	Save.save()
 

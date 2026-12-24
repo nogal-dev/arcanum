@@ -279,101 +279,60 @@ func _draw() -> void:
 
 ## Copper in a groove of the floor; once its tap is open, the water shows as it goes by.
 func _pipe(q: Dictionary) -> void:
-	draw_polyline(q.pts, Color(0, 0, 0, .35), 24.0, true)
-	draw_polyline(q.pts, INK, 17.0, true)
-	for p in q.pts: draw_circle(p, 8.5, INK)
-	draw_polyline(q.pts, Color("#9a5a34"), 13.0, true)
-	for p in q.pts: draw_circle(p, 6.5, Color("#9a5a34"))
+	QuestArt.strip(self, "pipe-" + q.d.id, QuestArt.info().pipes[q.d.id])
+	if q.k <= 0 or not q.open: return
 	var ln := 0.0
 	for i in q.pts.size() - 1:
 		var a: Vector2 = q.pts[i]
-		var b: Vector2 = q.pts[i + 1]
-		var u := (b - a).normalized()
-		var n := u.orthogonal()
-		var hi := -3.2 if n.y > 0 or (n.y == 0 and n.x > 0) else 3.2
-		draw_line(a + n * hi, b + n * hi, Color("#d08a58"), 2.6)
-		var L := a.distance_to(b)
-		var d := 26.0
-		while d < L - 14:                       # its joints
-			draw_line(a + u * d - n * 9.5, a + u * d + n * 9.5, INK, 8.0)
-			draw_line(a + u * d - n * 8, a + u * d + n * 8, Color("#b9713f"), 5.0)
-			d += 72
-		if q.k > 0:
-			var run: float = q.fill if q.open else 0.0
-			var s := fposmod(Run.time * 190.0 - ln, 46.0)
-			while s < L and run > 0:
-				draw_line(a + u * s, a + u * minf(L, s + 18), Color(.62, .88, 1, .75 * run), 3.4, true)
-				s += 46
+		var L := a.distance_to(q.pts[i + 1])
+		var u := (q.pts[i + 1] as Vector2 - a) / L
+		var s := fposmod(Run.time * 190.0 - ln, 46.0)
+		while s < L:
+			draw_line(a + u * s, a + u * minf(L, s + 18), Color(.62, .88, 1, .75 * q.fill), 3.2, true)
+			s += 46
 		ln += L
 
 
+## Which way its pipe comes in: its pictures are drawn with it from the north.
+func _way(q: Dictionary) -> float: return (q.pts[-1] - q.pts[-2] as Vector2).angle() - PI / 2
+
+
 func _basin(q: Dictionary) -> void:
-	var b: Rect2 = q.b
-	draw_rect(Rect2(b.position + Vector2(6, 8), b.size), Color(0, 0, 0, .35))
-	draw_rect(b.grow(1.5), INK)
-	draw_rect(b, Color("#8b8794"))
-	draw_rect(Rect2(b.position, Vector2(b.size.x, 4)), Color("#a9a5b2"))
-	var in_ := b.grow(-9)
-	draw_rect(in_.grow(1.8), INK)
-	draw_rect(in_, Color("#33313c"))
+	var c: Vector2 = q.b.get_center()
+	var a := _way(q)
+	QuestArt.pic(self, "basin", c, a, 1.0, Color.WHITE, Vector2(6, 8))
 	var f: float = q.fill
-	if f > 0:
-		var c := in_.get_center()
-		var r := Rect2(c - in_.size * f / 2, in_.size * f)
-		draw_rect(r, Color("#2f86c4"))
-		draw_rect(r.grow(-3), Color("#4aa6de"))
-		for i in 5:
-			var h := fposmod(Run.time * .35 + i * .31, 1.0)
-			var p: Vector2 = r.position + Vector2(fposmod(i * .755, 1.0) * .7 + .1, fposmod(i * .57 + .2, 1.0) * .7 + .15) * r.size
-			draw_arc(p, 3 + 13 * h, 0, TAU, 20, Color(.9, .98, 1, .5 * (1 - h) * f), 1.6, true)
-	# where the pipe comes in
-	var e: Vector2 = q.pts[-1]
-	draw_circle(e, 11, INK)
-	draw_circle(e, 8.6, Color("#b9713f"))
-	draw_circle(e, 5, Color("#1c2a38") if f <= 0 else Color("#9fdcff"))
+	if f <= 0: return
+	draw_set_transform(c, a)
+	var h := Vector2(46.5, 17.2) * Vector2(lerpf(.5, 1, f), lerpf(.4, 1, f))
+	draw_rect(Rect2(-h, h * 2), Color("#1f618f", .55 + .4 * f))
+	draw_rect(Rect2(-h + Vector2(3, 3), h * 2 - Vector2(6, 6)), Color("#3f97cf", .5 + .4 * f))
+	for i in 5:
+		var u := fposmod(Run.time * .35 + i * .31, 1.0)
+		var p := Vector2(fposmod(i * .755, 1.0) * 1.4 - .7, fposmod(i * .57 + .2, 1.0) * 1.1 - .55) * h
+		draw_arc(p, minf(3 + 13 * u, h.y - absf(p.y)), 0, TAU, 20, Color(.9, .98, 1, .5 * (1 - u) * f), 1.6, true)
+	if q.open:                                          # what falls from the pipe's mouth
+		for x in [-3.5, 0.0, 3.5]: draw_line(Vector2(x, -20), Vector2(x * 1.3, -9 + 2 * sin(Run.time * 17 + x)), Color(.78, .94, 1, .85), 3.0, true)
+		draw_arc(Vector2(0, -7), 5 + 2.5 * sin(Run.time * 9), 0, TAU, 18, Color(.92, .98, 1, .6), 1.6, true)
+	draw_set_transform(Vector2.ZERO)
 
 
-## The tap: an iron plate with the workshop's mark, and the wheel you turn.
+## The tap: its box on the pipe with the wheel you turn, and a brass plate with the workshop's mark.
 func _tap(q: Dictionary) -> void:
 	var c: Vector2 = q.c
-	var side: Vector2 = (q.pts[-1] - q.pts[-2]).normalized().orthogonal()
+	var dir: Vector2 = (q.pts[-1] - q.pts[-2]).normalized()
+	var side := dir.orthogonal()
 	if side.y < -.5 or side.x < -.5: side = -side
-	var at := c + side * 44
-	draw_circle(at + Vector2(3, 5), 21, Color(0, 0, 0, .3))
-	draw_circle(at, 21, INK)
-	draw_circle(at, 18.5, Color("#e9e2cf") if not q.open else Color("#cfeaff"))
-	draw_arc(at, 15.6, 0, TAU, 32, Color("#a08c62") if not q.open else Color("#5a9cc8"), 1.4, true)
-	HushMarks.draw(self, q.d.id, at, 23, Color("#2c2734"))
-	var a: float = q.k * TAU * 1.5 + side.angle()
-	draw_circle(c + Vector2(3, 4), 17, Color(0, 0, 0, .3))
-	draw_circle(c, 11, INK)
-	draw_circle(c, 9, Color("#7d818d"))
-	draw_arc(c, 15.5, 0, TAU, 32, INK, 7.0, true)
-	draw_arc(c, 15.5, 0, TAU, 32, Color("#c8503e") if not q.open else Color("#4e93c4"), 4.2, true)
-	for i in 4:
-		var u := Vector2.from_angle(a + i * PI / 2)
-		draw_line(c, c + u * 14, INK, 5.0)
-		draw_line(c, c + u * 14, Color("#e8806c") if not q.open else Color("#8cc4ea"), 2.6)
-	draw_circle(c, 4, INK)
+	QuestArt.pic(self, "plate-" + q.d.id, c + side * 42, 0, 1.45, Color.WHITE, Vector2(2, 3))
+	QuestArt.pic(self, "tap-box", c, dir.angle(), 1.15, Color.WHITE, Vector2(3, 4))
+	QuestArt.pic(self, "tap-wheel", c, q.k * TAU * 1.5, 1.5, Color("#d2563f") if not q.open else Color("#57a5dc"), Vector2(3, 5))
 
 
-## The crack: dark, with water at its lips, and what is down there showing now and then; or plugged.
+## The crack: wet all round it, with bubbles of what is down there; or plugged.
 func _crack() -> void:
 	var w := Cellar.w
 	var pts := PackedVector2Array()
 	for q in CellarData.CRACK: pts.append(Cellar.sq(q))
-	var top := PackedVector2Array()
-	var low := PackedVector2Array()
-	var wide := PackedVector2Array()
-	for s in (pts.size() - 1) * 6 + 1:
-		var i := mini(s / 6, pts.size() - 2)
-		var p := pts[i].lerp(pts[i + 1], s / 6.0 - i)
-		var k := sin(PI * s / ((pts.size() - 1) * 6.0))
-		var j := .7 + .5 * sin(s * 2.7) * sin(s * 1.3 + 1)
-		top.append(p - Vector2(0, (3 + 15 * k) * j))
-		low.append(p + Vector2(0, (3 + 14 * k) * (1.5 - j * .6)))
-	low.reverse()
-	wide = top + low
 	for q in 3:                                # wet all round it
 		var r := 1.0 - .2 * q
 		var wet := PackedVector2Array()
@@ -381,23 +340,7 @@ func _crack() -> void:
 			var a := i * TAU / 40
 			wet.append(Cellar.sq([14.1, 13.25]) + Vector2(cos(a) * (190 + 14 * sin(i * 1.3)), sin(a) * (68 + 9 * sin(i * 2.1))) * r)
 		draw_colored_polygon(wet, Color(.05, .12, .2, .15))
-	_strip(wide, Color("#0b0c14"))
-	var closed := wide.duplicate()
-	closed.append(wide[0])
-	draw_polyline(closed, INK, 5.0, true)
-	draw_polyline(closed, Color(.72, .7, .78, .5), 1.6, true)
-	# bits of its slabs, broken at its lips
-	for i in 26:
-		var on := i % 2 == 0
-		var edge := top if on else low
-		var k := (i + .5) / 26.0 * (edge.size() - 1)
-		var p := edge[int(k)].lerp(edge[mini(int(k) + 1, edge.size() - 1)], fposmod(k, 1.0)) + Vector2(0, (-5.0 if on else 5.0) * (1 + fposmod(i * .755, 1.0)))
-		var s := 5.0 + 8 * fposmod(i * .57, 1.0)
-		var sl := PackedVector2Array()
-		for v in 5: sl.append(p + Vector2.from_angle(i * 1.7 + v * TAU / 5 + .3 * sin(i * 3.1 + v * 2.2)) * s * (.8 + .35 * sin(i * 2.3 + v * 1.9)) * Vector2(1.25, .85))
-		draw_colored_polygon(sl, Color("#8b8780").darkened(.09 * (i % 4)))
-		sl.append(sl[0])
-		draw_polyline(sl, INK, 2.0, true)
+	QuestArt.strip(self, "crack", QuestArt.info().crack)
 	if w.go and w.plug <= 0:
 		for i in 9:
 			var h := fposmod(Run.time * .8 + i * .37, 1.0)
@@ -406,73 +349,36 @@ func _crack() -> void:
 	elif w.plug > 0: _plug(pts)
 
 
-## A band given by its two edges (one there, the other back), piece by piece.
-func _strip(pts: PackedVector2Array, c: Color) -> void:
-	var n := pts.size()
-	for i in n / 2 - 1:
-		var q := PackedVector2Array([pts[i], pts[i + 1], pts[n - 2 - i], pts[n - 1 - i]])
-		if absf((q[2] - q[0]).cross(q[3] - q[1])) > 2: draw_primitive(q, PackedColorArray([c, c, c, c]), PackedVector2Array())
-
-
 func _plug(pts: PackedVector2Array) -> void:
 	var w := Cellar.w
-	var col := Color(MagicData.ELEMENTS[w.el].c)
 	var up := smoothstep(0, .25, CellarData.PLUG - w.plug) * smoothstep(0, .7, w.plug)
 	if up < .06: return
 	var j: Vector2 = Vector2(sin(Run.time * 70), cos(Run.time * 81)) * 1.8 * (1 - smoothstep(.4, 1.5, w.plug))
-	for i in 22:
-		var s := i / 21.0 * (pts.size() - 1)
-		var a := mini(int(s), pts.size() - 2)
-		var p := pts[a].lerp(pts[a + 1], s - a) + Vector2(0, 6 * sin(i * 2.4)) + j
-		var r := (9.0 + 6 * fposmod(i * .618, 1.0)) * up
-		match w.el:
-			"frost", "steel":
-				var u := Vector2.from_angle(i * 1.9)
-				var q := PackedVector2Array([p + u * r * 1.5, p + u.orthogonal() * r * .7, p - u * r * 1.2, p - u.orthogonal() * r * .7])
-				draw_colored_polygon(q, col.lightened(.12 * (i % 3)))
-				q.append(q[0])
-				draw_polyline(q, INK, 1.8, true)
-			"plant":
-				var q := PackedVector2Array()
-				for z in 9: q.append(p + Vector2((z - 4) * 5.5 * up, sin(z * .9 + i) * 11 * up))
-				draw_polyline(q, INK, 8.0, true)
-				draw_polyline(q, col.darkened(.12 * (i % 3)), 5.2, true)
-			_:
-				draw_circle(p, r + 1.6, INK)
-				draw_circle(p, r, col.darkened(.12 * (i % 3)))
-				draw_circle(p - Vector2(2, 3), r * .4, col.lightened(.2))
+	for i in pts.size(): pts[i] += j
+	QuestArt.hold(self, w.el, pts, 17, up)
 
 
-## The pump: an iron barrel in the floor, and the long lever Osanna leans on.
+## The pump, bolted to the floor, and the long lever Osanna leans on.
 func _pump() -> void:
 	var w := Cellar.w
 	var c := Cellar.sq(CellarData.PUMP)
+	var p := Cellar.sq(CellarData.PIVOT)
 	var go: bool = w.go
 	var k := exp(-3.4 * w.since) if go else 0.0        # the stroke, just done
-	draw_circle(c + Vector2(6, 9), 45, Color(0, 0, 0, .35))
-	draw_circle(c, 44, INK)
-	draw_circle(c, 41, Color("#4d515c"))
-	for i in 12:
-		var u := Vector2.from_angle(i * TAU / 12 + .13)
-		draw_circle(c + u * 35, 3.8, INK)
-		draw_circle(c + u * 35, 2.5, Color("#9a9eab"))
-	draw_arc(c, 27, 0, TAU, 48, INK, 4.0, true)
-	draw_circle(c, 25 + 2 * k, Color("#6c707c"))
-	draw_circle(c, 18 - 5 * k, INK)
-	draw_circle(c, 16 - 5 * k, Color("#2c5f86"))
+	QuestArt.pic(self, "pump-body", c, -PI / 2, 1.0, Color.WHITE, Vector2(6, 9))
 	if go: draw_arc(c, 48 + 60 * (1 - k), 0, TAU, 48, Color(.6, .85, 1, .5 * k), 3.0, true)
 	# the lever, longer when it is level: at each stroke it dips and looks shorter
-	var u := Vector2(1, -.27).normalized()
-	var L := 92.0 - 14 * k
-	draw_line(c - u * 52 + Vector2(6, 10), c + u * L + Vector2(6, 10), Color(0, 0, 0, .32), 13.0)
-	draw_line(c - u * 53.5, c + u * (L + 1.5), INK, 15.0)
-	draw_line(c - u * 52, c + u * L, Color("#8a6238"), 11.0)
-	draw_line(c - u * 52 + u.orthogonal() * 2.6, c + u * L + u.orthogonal() * 2.6, Color("#a57a48"), 3.2)
-	for q in [-38.0, 0.0, 40.0]:
-		draw_line(c + u * (q - 5), c + u * (q + 5), INK, 17.0)
-		draw_line(c + u * (q - 3.4), c + u * (q + 3.4), Color("#7d818d"), 14.0)
-	draw_circle(c, 7, INK)
-	draw_circle(c, 5, Color("#c7cad4"))
+	var L := 1 - .13 * k
+	QuestArt.pic(self, "pump-lever", p, -PI / 2, Vector2(1, L), Color.WHITE, Vector2(6, 10) * (1 - .4 * k))
+	if not go or not Run.people.has("osanna"): return
+	var o: Vector2 = Run.people.osanna.at
+	for s in [-1, 1]:                                  # her hands on it
+		var a := o + Vector2(1, 11 * s)
+		var b := Vector2(p.x + CellarData.LEVER * CellarData.T * L + 1, o.y + 12 * s)
+		draw_line(a, b, INK, 9)
+		draw_circle(b, 4.7, INK)
+		draw_line(a, b + Vector2(4, 0), Color("#4d6b45"), 5.6)
+		draw_circle(b, 3.1, Color("#efb98a"))
 
 
 func _halo(p: Vector2, r: float, c: Color) -> void: _add.draw_texture_rect(_soft, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, c)

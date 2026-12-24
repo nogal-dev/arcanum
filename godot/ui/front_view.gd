@@ -94,6 +94,7 @@ func open(what: String) -> void:
 	scene.mouse_filter = MOUSE_FILTER_IGNORE
 	_stage.add_child(scene)
 	scene.build()
+	_shade.visible = not scene.lit()
 	Run.mode = "menu"
 	_quieted = not Run.quiet
 	Run.quiet = true

@@ -128,7 +128,7 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 	var r := minf(box.size.x, box.size.y) / 2 * remap(clampf(d.r, 10, 26), 10, 26, .66, .92)
 	var g := RandomNumberGenerator.new()
 	g.seed = hash(id)
-	if d.get("sip", false) and k != Bestiary.GLIMPSED: return _puddle(c, at, r, Color(d.c), k == Bestiary.UNDERSTOOD, 1.0 if id == "gulp" else 0.0)
+	if d.get("sip", false) and k != Bestiary.GLIMPSED: return _puddle(c, id, at, minf(box.size.x, box.size.y) / 2, Color(d.c).lightened(.35), k == Bestiary.UNDERSTOOD)
 	if k == Bestiary.GLIMPSED:
 		# charcoal: a loose dark shape, hatched
 		for i in 26:
@@ -150,21 +150,11 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 	Icons.draw(c, Bestiary.attacks(id)[0].form, at, r * 1.25, Color(1, 1, 1, .92) if k == Bestiary.UNDERSTOOD else Color(INKC, .8))
 
 
-## A sip as it looks in the world: a dark puddle that is all mouth (Lamps.draw_sip).
-static func _puddle(c: CanvasItem, at: Vector2, r: float, tint: Color, colour: bool, turn: float) -> void:
-	var blob := func(k: float, wob: float) -> PackedVector2Array:
-		var pts := PackedVector2Array()
-		for q in 48:
-			var a := q * TAU / 48
-			pts.append(at + Vector2.from_angle(a) * r * k * (1 + wob * (.6 * sin(a * 3 + 1 + turn) + .4 * sin(a * 5 - 2 - turn))))
-		return pts
-	var rim: PackedVector2Array = blob.call(.86, .14)
-	c.draw_colored_polygon(rim, tint.darkened(.35) if colour else Color(INKC, .2))
-	c.draw_colored_polygon(blob.call(.66, .12), tint.darkened(.6) if colour else Color(INKC, .3))
-	c.draw_circle(at, r * .42, tint.lightened(.25) if colour else Color(INKC, .5), true, -1, true)
-	c.draw_circle(at, r * .33, Color("#0b0710") if colour else Color(INKC, .9), true, -1, true)
-	rim.append(rim[0])
-	c.draw_polyline(rim, Color(INKC, .85), 1.4, true)
+## A sip in its three layers: its body, what it drank (tinted once you understand it), its rim and its mouths.
+static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Color, colour: bool) -> void:
+	var box := Rect2(at - Vector2(r, r), Vector2(r, r) * 2)
+	var col := Color.WHITE if colour else Color(1, .97, .9, .72)
+	for k in ["body", "drank", "top"]: c.draw_texture_rect(SipArt.tex("page-%s-%s" % [id, k]), box, false, (Color(tint, .95) if colour else Color(.55, .5, .46, .8)) if k == "drank" else col)
 
 
 ## Creatures the Cartographer has drawn from above.
