@@ -638,6 +638,7 @@ class Show:
 	func _ready() -> void:
 		clip_contents = true
 		mouse_filter = MOUSE_FILTER_IGNORE
+		texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 		_mage = load("res://assets/people/%s-cast1.png" % Book.Ribbon._sprite())
 
 	func _process(dt: float) -> void:

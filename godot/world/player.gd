@@ -11,12 +11,15 @@ const SIZE := {"human": 1.0, "elf": .93, "dwarf": 1.1, "halfling": .8, "orc": 1.
 ## Your mage has no staff (Cartographer v899): three poses, three variants each (tools/carto/people.cjs), the book in
 ## the right hand; a left-handed mage is the same sprite mirrored. book: still or walking, the grimoire floating over
 ## one hand; cast: the other hand forward, while you cast or hold a spell; run: the hands swinging, the book closed.
-const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts (book pose)
+const POSE_HOLD := [3.0, 6.0]  # seconds between the still hands' small shifts
+const CALM := ["rest", "walk", "book", "run"]   # the ways of holding your hands that melt into one another
 const PUT_AWAY := 4.0        # seconds with nothing going on before your grimoire goes back to your belt
 const TAKE := .34            # seconds it flies to your hand (a cast makes it twice as fast; no spell waits for it)
 const RETURN := .55          # and back to your belt (.3 when you break into a run)
 const LEAF := .2             # seconds it takes to open or shut
 const STRIDE := .3             # seconds per running stride (the run pose's hands swap)
+const STEP := [["walk1", .26], ["walk3", .15], ["walk2", .26], ["walk3", .15]]   # your hands as you walk (v0.113.1), and how long each way
+const EASE := .08             # seconds one way of holding your hands takes to melt into the next, when nothing hurries you
 const WALK := 190.0
 
 var mana := 60.0
@@ -40,6 +43,9 @@ var move := Vector2.ZERO
 var zone: Zone
 var _look: Node2D
 var _sprite: Sprite2D
+var _was: Sprite2D            # how your hands were, melting away under how they are
+var _ease := 1.0
+var _pace := 0.0              # how far into your steps you are
 var _book: Node2D
 var _belt: Node2D   # the grimoire while it hangs from your belt, under your robe's edge
 ## Where your grimoire is: 0 on your belt, 1 shut in your hand, 2 open in it. It moves from one to the next by itself.
@@ -82,7 +88,13 @@ func _ready() -> void:
 	_belt = Node2D.new()
 	_belt.scale = Vector2.ONE * SPR
 	_belt.draw.connect(_draw_belt)
+	_belt.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_look.add_child(_belt)
+	_was = Sprite2D.new()
+	_was.centered = false
+	_was.offset = Vector2(-71, -72)
+	_was.visible = false
+	_look.add_child(_was)
 	_sprite = Sprite2D.new()
 	_sprite.centered = false
 	_sprite.offset = Vector2(-71, -72)
@@ -91,6 +103,7 @@ func _ready() -> void:
 	_book = Node2D.new()
 	_book.scale = Vector2.ONE * SPR
 	_book.draw.connect(_draw_book)
+	_book.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_look.add_child(_book)
 	refresh_look()
 	Run.P = self
@@ -105,12 +118,26 @@ static func art(race: String, robe: String) -> String:
 	return "mage-" + ("f-" if Save.d.get("gender", "m") == "f" else "") + ("" if race == "human" else race + "-") + robe
 
 
-func refresh_look() -> void:
+## eased: the picture that was there melts into the new one instead of giving way at once.
+func refresh_look(eased := false) -> void:
 	var tex := "%s-%s%s" % [sprite_name(), pose, pose_var]
 	if not _tex.has(tex): _tex[tex] = load("res://assets/people/%s.png" % tex)
+	if eased:
+		_was.texture = _sprite.texture
+		_was.scale = _sprite.scale
+	_ease = 0.0 if eased else 1.0
+	_melt(0.0)
 	_sprite.texture = _tex[tex]
 	# a left-handed mage: the sprite mirrored about the body's centre (x 71), so the book hand is on the left
 	_sprite.scale.x = SPR * hand_side()
+
+
+## One picture into another: the new one comes over the old, and then the old goes, so your body never shows through.
+func _melt(dt: float) -> void:
+	_ease = minf(1.0, _ease + dt / EASE)
+	_was.visible = _ease < 1
+	_sprite.modulate.a = minf(1.0, _ease * 2)
+	_was.modulate.a = minf(1.0, 2 - _ease * 2)
 
 
 ## 1 when the grimoire floats over your right hand, -1 over your left (chosen on the Mirror page).
@@ -119,11 +146,19 @@ static func hand_side() -> int: return -1 if Save.d.get("book_side", "right") ==
 
 ## Where a hand is in a race's pose ("book1", "cast2"...), which: "book" or "cast"; in sprite pixels from the body's
 ## centre, mirrored for a left-handed mage.
-static func palm(race: String, key: String, which: String) -> Vector2:
-	if _palms.is_empty():
-		_palms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/palms.json"))
-	var p: Array = _palms.get(race, _palms.human)[key][which]
-	return Vector2((p[0] - 71) * hand_side(), p[1] - 72)
+static func palm(race: String, key: String, which: String) -> Vector2: return _at(_of(race)[key][which])
+
+
+## Your hip, on the side of the hand that holds your grimoire: where it hangs from your belt.
+static func hip(race: String) -> Vector2: return _at(_of(race).hip)
+
+
+static func _at(p: Array) -> Vector2: return Vector2((p[0] - 71) * hand_side(), p[1] - 72)
+
+
+static func _of(race: String) -> Dictionary:
+	if _palms.is_empty(): _palms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/palms.json"))
+	return _palms.get(race, _palms.human)
 
 
 ## Full health and mana, nothing on you (resetPlayer).
@@ -304,7 +339,7 @@ func _carry_book(dt: float, held: bool) -> void:
 
 
 ## Which pose to show: running swings the hands stride by stride; a fresh cast puts a hand forward (in one of
-## its three ways, picked anew each time); otherwise the hands rest, shifting a little now and then.
+## its three ways, picked anew each time); walking swings them a little; otherwise they rest, shifting now and then.
 ## Local randomness (randi), never Run.rand(), so the look never changes what the fixed-random tests play.
 func _pick_pose(dt: float) -> void:
 	var want := pose
@@ -323,8 +358,16 @@ func _pick_pose(dt: float) -> void:
 		want = "cast"
 		if pose != "cast" or Run.book_lit > _lit_was + .2: v = str(randi() % 3 + 1)
 	elif book_at < .5 and _busy <= 0:
-		want = "rest"
-		v = "1"
+		var step := _walk_step(dt)
+		if step != "":
+			want = "walk"
+			v = step
+		else:
+			_var_left -= dt
+			want = "rest"
+			if pose != "rest" or _var_left <= 0:
+				v = "1" if pose != "rest" or pose_var != "1" else str(randi() % 2 + 2)
+				_var_left = randf_range(POSE_HOLD[0], POSE_HOLD[1])
 	else:
 		want = "book"
 		_var_left -= dt
@@ -332,10 +375,26 @@ func _pick_pose(dt: float) -> void:
 			v = str(randi() % 3 + 1) if pose == "book" else "1"
 			_var_left = randf_range(POSE_HOLD[0], POSE_HOLD[1])
 	_lit_was = Run.book_lit
-	if want != pose or v != pose_var or signf(_sprite.scale.x) != hand_side():
+	_melt(dt)
+	var turned := signf(_sprite.scale.x) != hand_side()
+	if want != pose or v != pose_var or turned:
+		var calm: bool = pose in CALM and want in CALM and not turned
 		pose = want
 		pose_var = v
-		refresh_look()
+		refresh_look(calm)
+
+
+## Which of the walk's pictures you are at (one hand ahead, both level, the other, both level), or none if you stand.
+func _walk_step(dt: float) -> String:
+	if move.length() < .1 or velocity.length() < 20:
+		_pace = 0.0
+		return ""
+	_pace += dt
+	var at := fmod(_pace, STEP.reduce(func(sum, x): return sum + x[1], 0.0))
+	for x in STEP:
+		if at < x[1]: return str(x[0]).right(1)
+		at -= x[1]
+	return "3"
 
 
 func _draw() -> void:
@@ -357,21 +416,22 @@ func _draw_labels() -> void:
 			si += 1
 
 
-## Your grimoire on your belt (the strap and its sway as you walk), under your robe's edge.
+## Your grimoire on your belt (it swings to and fro as you walk), its strap going in under your robe; only the strap
+## while the book is in your hand.
 func _draw_belt() -> void:
-	if book_at > .08: return
-	var sway := sin(_t * TAU / (STRIDE * 2.4)) * .09 if velocity.length() > 20 else 0.0
-	HeldBook.hung(_belt, SIZE.get(Save.d.get("race", "human"), 1.0), hand_side(), HeldBook.growth(), HeldBook.ribbons(), sway)
+	var race: String = Save.d.get("race", "human")
+	var sway := sin(_t * TAU / (STRIDE * 2 if running else .82)) * (1.8 if running else .9) if velocity.length() > 20 else 0.0
+	HeldBook.hung(_belt, hip(race), SIZE.get(race, 1.0), hand_side(), HeldBook.growth(), book_at <= .02, sway)
 
 
 ## Your grimoire over one hand, open at your last spell's page (in ink, lit with its element as you cast), turning
 ## its page when you change spells, fluttering while you hold one, on its way to your belt when you run; your other hand casts.
 func _draw_book() -> void:
 	var race: String = Save.d.get("race", "human")
-	if book_at <= .08: return
+	if book_at <= .02: return
 	var side := hand_side()
 	var key := pose + pose_var
-	var in_hand := "book1" if pose in ["rest", "run"] or Grip.busy() else key  # steady, though your hands swing as you run
+	var in_hand := "book1" if pose in ["rest", "walk", "run"] or Grip.busy() else key  # steady, though your hands swing as you run
 	var held := false
 	for c in Run.chan: held = held or c.on
 	var form = Run.book_form
@@ -384,7 +444,7 @@ func _draw_book() -> void:
 	if book_at < 1:
 		var sc: float = SIZE.get(race, 1.0)
 		var hand := palm(race, in_hand, "book")
-		HeldBook.flying(_book, HeldBook.palm_spot(hand, sc, side, 0.0), sc, side, smoothstep(0.0, 1.0, book_at), col if Run.gem_el != null else Color("#ffe2a0"),
+		HeldBook.flying(_book, hip(race), HeldBook.palm_spot(hand, sc, side, 0.0), sc, side, smoothstep(0.0, 1.0, book_at), col if Run.gem_el != null else Color("#ffe2a0"),
 				HeldBook.growth(), HeldBook.ribbons())
 		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, Run.book_lit)
 		return

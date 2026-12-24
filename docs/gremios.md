@@ -1,4 +1,4 @@
-# Los otros gremios: aventureros, artificieros y ladrones
+# Los otros gremios: aventureros, artificieros, y ladrones y asesinos
 
 Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en propuesta y sin construir.**
 
@@ -18,11 +18,11 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 |---|---|---|
 | Alba y Ceniza | Qué eres | Karma |
 | Aventureros | Qué haces ahí fuera | Rango, por encargos. No si eres malvado |
-| Ladrones (dueño, 24 de diciembre) | Qué haces cuando nadie mira | Rango, por golpes |
+| Ladrones y asesinos (dueño, 24 de diciembre) | Qué haces cuando nadie mira | Rango, por trabajos |
 | Artificieros | Qué sabes hacer con las manos | Recetas |
 | Cartógrafos (dueño, 24 de diciembre: `cartografos.md`) | Qué conoces del mundo | Mapas |
 
-- Se puede estar en varios a la vez, y en una sola torre. Los únicos que se excluyen son aventureros y ladrones. Con los artificieros tu fama en la ciudad cuenta: te hablan distinto, pero no te cierran la puerta.
+- Se puede estar en varios a la vez, y en una sola torre. Los únicos que se excluyen son el de aventureros y el de ladrones y asesinos. Con los artificieros tu fama en la ciudad cuenta: te hablan distinto, pero no te cierran la puerta.
 - **Se alimentan:** los aventureros te mandan a sitios de donde sale el material raro, los artificieros hacen con él una herramienta, y la herramienta te deja llegar a otros sitios.
 
 ## Gremio de aventureros
@@ -48,44 +48,60 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **Cuándo te echan** (propuesta): por lo que se sabe de ti, no por lo que eres. El juego ya guarda las dos cosas por separado, el karma y la reputación de cada sitio. Un mago oscuro discreto puede llevar la chapa mucho tiempo, hasta que alguien habla. Primero te avisan, como hace Harl en Hollowmere, y luego te la quitan. Se recupera arreglando tu nombre en la capital.
 
-## El gremio de ladrones: la contrapartida
+## El gremio de ladrones y asesinos: la contrapartida
 
-**Idea del dueño, 24 de diciembre. Decidido que lo haya; el oficio y el nombre están abiertos** (él dijo asesinos, ladrones o las dos cosas).
+**Idea del dueño, 24 de diciembre. Decidido:**
 
 - **Es lo que tiene quien no puede ser aventurero** por haberse vuelto malvado.
+- **Los dos oficios, ladrones y asesinos,** en un solo gremio.
 - **Su sede es la casa grande del pueblo de los forajidos** (`asentamiento.md`), y el jefe del pueblo es el jefe del gremio.
 - **Contratos de otro tipo.**
 - **El pueblo se recupera un poco** según trabajas para ellos y se enriquecen: de las chabolas a casas sencillas de madera. Nunca una ciudad como la tuya. Un pueblo de forajidos en toda regla, de los que da mal rollo entrar.
 - **Puedes acabar quedándote con el gremio.**
+- **La muerte de un encargo siempre se puede fingir,** aunque cueste más que matar. Nadie se queda sin gremio por no querer hacerlo.
 
 **Propuesta mía:**
 
-- **Que sean ladrones, con algún asesino entre ellos.** Matar y arruinar por encargo ya es lo del Círculo. Robar es algo que el juego no tiene, y ya había notas para ello: entrar en las casas por el tejado (`capital.md`) y bajar de noche sin que te vean (`zona-cantera.md`). El asesino es uno con nombre, y te ofrece otra clase de trabajo.
-- **Un nombre corto: la Cofradía.** Así se llamaban entre ellos los ladrones de Sevilla en Cervantes. Falta el inglés.
-- **Tres clases de golpe,** cada una reflejo de las de los aventureros:
+- **En qué se distingue del Círculo.** El Círculo quiere que te teman: uno de sus encargos es que un sitio entero te tenga miedo. Aquí se cobra por que nadie sepa que has sido tú. El mismo daño, y lo contrario de lo que se busca.
+- **Dos oficios, dos maestros, un jefe.** Una ladrona y un asesino que no se tragan, y un jefe que los mantiene juntos porque los dos le dan dinero. Cada uno da sus trabajos.
+- **Una sola escala de rangos, y suben los trabajos de cualquiera de los dos.** Así se puede llegar arriba sin matar a nadie, o sin robar nada. Los exámenes sí son uno de cada, y el de asesino se puede resolver sin matar (más abajo).
+- **Un nombre corto: la Cofradía.** Es la palabra de los ladrones de Sevilla en Cervantes, y en aquella casa también se apuntaban cuchilladas por encargo, así que sirve para los dos oficios. Falta el inglés.
 
-| Aventureros | Ladrones |
-|---|---|
-| Cazar una bestia con nombre | Robar algo con nombre, y primero averiguar cómo se entra |
-| Traer algo difícil de traer | Pasar algo sin que lo vean los guardias |
-| Ayudar a gente | Engañar a alguien, o sacarlo de una celda |
+| Aventureros | Ladrones | Asesinos |
+|---|---|---|
+| Cazar una bestia con nombre, siguiendo su rastro | Robar algo con nombre, y primero averiguar cómo se entra | Acabar con alguien con nombre, y primero aprender sus costumbres: por dónde va y cuándo está solo |
+| Traer algo difícil de traer | Sacarlo sin que lo vean los guardias | Que parezca un accidente |
+| Ayudar a gente | Engañar a alguien, o sacarlo de una celda | Asustar a alguien para que se marche o se calle |
 
-- **Lo que cuenta es que no se sepa.** El karma cae siempre, y la reputación solo si alguien te ve. Un golpe limpio paga más.
+- **Lo que cuenta es que no se sepa.** El karma cae siempre, y la reputación solo si alguien te ve. Un trabajo limpio paga más.
+- **Se mata con magia, y cada elemento deja su marca,** como en los apuros. Alguien helado en Rimewater no extraña a nadie; en el mercado de la capital, sí. Elegir con qué es la mitad del trabajo.
+- **Los objetivos son gente nueva, escrita para eso,** cada uno con un motivo para que alguien lo quiera muerto. Nunca alguien con una misión, una lección o un apuro: no se puede perder a Maren por un contrato.
+- **Cómo se finge.** Avisas al objetivo, se va, y llevas algo suyo como prueba. Cobras igual, pero si el gremio se entera, lo pagas. Y quien se ha ido con otro nombre es un vecino perfecto para tu pueblo escondido.
+- **Un testigo muerto no es testigo** (dueño, ya apuntado en `design-notes.md` §6). Aquí es donde pesa: te han visto, y decides si lo callas.
+- **La muerte se nota:** una casa cerrada, una silla vacía en la taberna, los corros que lo comentan (`rumores.md`). Es para siempre.
+- **Los asesinos que persiguen a un mago de la luz demasiado conocido salen de aquí.** Ya estaban apuntados (`design-notes.md` §6) y no tenían casa. Si eres del gremio, un día te ofrecen un contrato así desde el otro lado.
 - **Lo robado no es equipo:** dinero, libros, runas, o un artefacto con su historia.
 - **Te aceptan por lo que opinan de ti los forajidos.** El juego ya lleva esa cuenta aparte de la de la gente de los caminos.
 - **Te encuentran ellos.** Los contrabandistas del faro de la marisma, si aceptas su parte, o alguien a quien soltaste.
-- **Cómo te quedas con el gremio: robándoselo al jefe.** Manda quien lleva la llave de la casa grande, y hay que quitársela sin que se entere. En el Círculo el puesto se toma por la fuerza; aquí, con las manos.
 - **Es de donde saca dinero un mago oscuro.** El dinero entra con los aventureros, y a él no lo dejan pasar. Los dos gremios no deberían llegar muy separados.
 - **Los campamentos de los caminos te dejan en paz** si eres de los suyos.
-- **El pícaro de los aventureros salió de aquí.** Si liberas el pueblo, sabe por dónde se entra. Si eres ladrón, es el primero que sospecha.
+- **El pícaro de los aventureros salió de aquí.** Si liberas el pueblo, sabe por dónde se entra. Si eres del gremio, es el primero que sospecha.
 
-**El pueblo, según les va:**
+**Cómo te quedas con el gremio, y qué deja cada manera** (propuesta). Manda quien lleva la llave de la casa grande:
+
+| | Robársela | Matarlo |
+|---|---|---|
+| Quién te apoya | Los ladrones | Los asesinos |
+| Qué pasa con el jefe | Se entera cuando ya no manda. Sigue en el pueblo, y te la guarda | No está, y nadie pregunta |
+| Cómo queda el pueblo | Almacén lleno y mercado de noche | Calles vacías y una vela en cada ventana cerrada |
+
+**El pueblo, según les va** (propuesta):
 
 | Cómo les va | Qué se ve |
 |---|---|
 | Al principio | Chabolas, barro, y la casa grande medio en pie |
-| Tras unos cuantos golpes | Casas de madera sin pintar, un almacén siempre cerrado, alguien vigilando desde un tejado |
-| Contigo de jefe | Se apartan al verte pasar. Las ventanas se cierran, y nadie dice tu nombre en alto |
+| Tras unos cuantos trabajos | Casas de madera sin pintar, un almacén siempre cerrado, alguien vigilando desde un tejado |
+| Contigo de jefe | Se apartan al verte pasar, nadie dice tu nombre en alto, y lo que diga la tabla de arriba |
 
 Se usa el mismo plano que el pueblo de la luz en sus primeros rangos, con otras casas en los mismos solares.
 
@@ -165,7 +181,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 
 1. El barrio de los talleres y los cinco encargos.
 2. Su misión, con el primer farol, y la cloaca.
-3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos. El de ladrones, cuando exista el pueblo de los forajidos y haya sigilo.
+3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos. El de ladrones y asesinos, cuando exista el pueblo de los forajidos y haya sigilo y testigos.
 4. La Rueda entera: la sala de forja con sus turnos, banco, recetas, cinturón y más herramientas, ya con materiales que traer.
 
 ## Cuidado con
@@ -173,5 +189,6 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 - **La recolección en cantidad.** Si cada receta pide muchas cosas, se vuelve una lista de la compra. Uno o dos materiales por herramienta, cada uno con su historia.
 - **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho. Para uno que se use en combate, como la campanilla de la marisma, mejor apretar el stick derecho, que también está libre: con la cruceta sueltas el de andar.
 - **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
-- **El sigilo.** Las criaturas te notan solo por la distancia, no por si te ven, así que hoy no hay manera de esconderse. Lo estrena la noche de la cantera (`zona-cantera.md`), y los ladrones van detrás.
+- **El sigilo.** Las criaturas te notan solo por la distancia, no por si te ven, así que hoy no hay manera de esconderse. Lo estrena la noche de la cantera (`zona-cantera.md`), y los ladrones y asesinos van detrás. También les hacen falta los testigos, acordados y sin construir (`design-notes.md` §6), y poder atacar a gente corriente, que hoy no se puede.
+- **Matar por encargo es lo más oscuro que habría en el juego.** Que pese: pocos contratos, cada uno con su historia, y nunca una lista de nombres que tachar.
 - **La guarda de los gremios** en la partida admite uno solo hoy; hará falta que admita varios.

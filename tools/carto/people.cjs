@@ -10,6 +10,7 @@
 // With 'hands' after the out dir (v0.98, Cartographer v997+): only the poses with both hands on something, push (three
 // variants) and carry (two), in every race, robe and cloak, added to what is there.
 // With 'rest' (v0.107): only the mage with nothing in hand (the wizard's plain pose), as ...-rest1.png.
+// With 'walk' [race] (v0.113.1): the calm walk and the two idle shifts, man and woman; with 'hips': where the belt is, in palms.json.
 // With 'women' (v0.110.1): the mage as a woman, everything there is of the man (portraits, poses, hands, rest, cloaks),
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 const path = require('path');
@@ -123,6 +124,32 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         n++;
       }
       console.log('wrote', n, 'mages with free hands');
+      return;
+    }
+    // The calm walk (three: step 1, 3, 2, 3) and the two ways of shifting a hand while standing (v0.113.1, Cartographer v1038+):
+    // man and woman, every robe and cloak. A race after it draws only that one, so the five can run side by side.
+    if (GODOT && ONLY === 'walk') {
+      const only = process.argv[5];
+      let n = 0;
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) {
+        const race = spec0.race || 'human';
+        if (only && only !== race) continue;
+        for (const cloak of CLOAKS) for (const her of [false, true]) {
+          const name = `${her ? name0.replace('mage-', 'mage-f-') : name0}${cloak ? '-' + cloak : ''}`;
+          const spec = { ...spec0, staff: 'none', whand: 'right', ...(her ? { sex: 'f', hairs: HER[race] } : {}), ...(cloak ? { cloak } : {}) };
+          for (const [as, pose, v] of [['walk1', 'walk', '1'], ['walk2', 'walk', '2'], ['walk3', 'walk', '3'], ['rest2', 'idle', '2'], ['rest3', 'idle', '3']])
+            { savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, wpose: pose, wvar: v }), path.join(outDir, `${name}-${as}.png`)); n++; }
+        }
+      }
+      console.log('wrote', n, 'walking mages', only || '');
+      return;
+    }
+    // Where the hip is (the belt your grimoire hangs from), by race, into palms.json.
+    if (GODOT && ONLY === 'hips') {
+      const fs = require('fs'), file = path.join(outDir, 'palms.json'), palms = JSON.parse(fs.readFileSync(file, 'utf8'));
+      for (const r of RACES) palms[r].hip = (await c.call((C, s) => C.palms(s, { px: 70 }), { ...MAGE, staff: 'none', ...(r === 'human' ? {} : { race: r }) })).hip;
+      fs.writeFileSync(file, JSON.stringify(palms, null, 1));
+      console.log('wrote the hips');
       return;
     }
     if (GODOT && ONLY === 'hands') {

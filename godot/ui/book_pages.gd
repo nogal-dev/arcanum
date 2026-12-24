@@ -1757,6 +1757,7 @@ class MirrorMage:
 	func _ready() -> void:
 		_tex = load("res://assets/people/%s.png" % Book.Ribbon._sprite())
 		mouse_filter = MOUSE_FILTER_IGNORE
+		texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	func _process(dt: float) -> void:
 		_t += dt
 		queue_redraw()

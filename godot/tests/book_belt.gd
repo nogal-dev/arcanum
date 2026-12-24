@@ -37,9 +37,15 @@ func part_ways() -> void:
 	var P = Run.P
 	t.check(P.book_at == 0 and P.pose == "rest", "nothing going on: the book is on your belt and your hands are free")
 	t.press("move_right")
-	await t.step(30)
-	t.check(P.book_at == 0 and P.pose == "rest", "and so it is as you walk")
+	var seen := {}
+	for i in 60:
+		await t.step(1)
+		seen[P.pose + P.pose_var] = true
+	t.check(P.book_at == 0 and P.pose == "walk", "and so it is as you walk")
+	t.check(seen.has("walk1") and seen.has("walk2") and seen.has("walk3"), "your hands swing a little, one and then the other")
 	t.release("move_right")
+	await t.step(20)
+	t.check(P.pose == "rest" and not P._was.visible, "and rest when you stop")
 	Run.cds[0] = 0
 	var n := Run.PR.size()
 	Spells.cast_slot(0, P.position.x + 200, P.position.y)
@@ -96,13 +102,20 @@ func part_looks() -> void:
 	var P = Run.P
 	P.set_process(false)
 	P._look.rotation = 0
-	for at in [["human", "", 0.0], ["human", "", .3], ["human", "", .6], ["human", "", .9], ["human", "", 1.0], ["human", "", 1.35], ["human", "", 1.7], ["human", "", 2.0],
+	var xp: Dictionary = Save.d.xp.duplicate()
+	for at in [["human", "", 0.0], ["human", "", .3], ["human", "", .6], ["human", "", .8], ["human", "", 1.0], ["human", "", 1.35], ["human", "", 1.7], ["human", "", 2.0], ["human", "book", 2.0], ["human", "tome", 2.0], ["human", "tome", 0.0], ["human", "tome", 1.0], ["human", "tome", .75], ["human", "white", 2.0], ["human", "walk", 0.0],
 			["dwarf", "", 0.0], ["halfling", "", 0.0], ["orc", "", 0.0], ["elf", "", 0.0], ["human", "left", 0.0], ["human", "left", .5], ["human", "order", 0.0], ["human", "ash", 0.0]]:
 		Save.d.race = at[0]
 		Save.d.book_side = "left" if at[1] == "left" else "right"
 		P.book_at = at[2]
 		P.pose = "rest" if at[2] < .5 else "book"
 		P.pose_var = "1"
+		if at[1] == "walk": P.pose = "walk"
+		Save.d.xp = xp.duplicate()
+		for k in xp:
+			if at[1] in ["book", "tome"]: Save.d.xp[k] = Rules.xp_for_level(k, 7 if at[1] == "book" else 20)
+		Save.d.robe = "white" if at[1] == "white" else "purple"
+		Rules.invalidate()
 		P.refresh_look()
 		if at[1] in ["order", "ash"]: P._sprite.texture = load("res://assets/people/mage-purple-%s2-rest1.png" % at[1])
 		P._book.queue_redraw()
@@ -110,6 +123,9 @@ func part_looks() -> void:
 		await t.step(2)
 		_crop("belt-%s%s-%03d.png" % [at[0], "-" + at[1] if at[1] != "" else "", int(at[2] * 100)], 150)
 	P.set_process(true)
+	Save.d.xp = xp
+	Save.d.robe = "purple"
+	Rules.invalidate()
 	Save.d.race = "human"
 	Save.d.book_side = "right"
 	Run.quiet = false

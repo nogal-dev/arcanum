@@ -60,7 +60,7 @@ const STAMPS = [
   const c = await openCarto(app);
   try {
     const info = await c.call(C => { const i = C.info(); return { api: i.api, build: i.build }; });
-    if (!(info.api >= 2) || String(info.build) < 'v890') throw new Error(`the Cartographer must be v890 or later (this one is ${info.build})`);
+    if (!(info.api >= 2) || +String(info.build).replace(/\D/g, '') < 890) throw new Error(`the Cartographer must be v890 or later (this one is ${info.build})`);
     const art = ONLY === 'scenes' ? JSON.parse(fs.readFileSync(path.join(OUT, 'art.json'), 'utf8')) : { build: info.build, px: 70, buildings: {}, stamps: {} };
     for (const b of ONLY === 'scenes' ? [] : BUILDINGS) {
       const doc = JSON.parse(fs.readFileSync(b.map, 'utf8'));

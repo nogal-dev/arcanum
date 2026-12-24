@@ -38,7 +38,7 @@ Que uno se abra y el otro se esconda es lo que más los separa: se ve en el mapa
 
 - **Es donde acaba todo lo que roban los demás.** Hoy los forajidos están sueltos por las zonas, y varias cosas ya escritas pueden apuntar aquí: el hierro que venden los de la cantera, los cargamentos del faro de la marisma y el jefe que amenaza a los canteros (`zona-cantera.md`, `zona-marisma.md`).
 - **Se puede entrar.** Pagas por pasar, los vecinos hablan bajo y nadie te mira a los ojos. Si armas jaleo te echan, como hacen los guardias en Hollowmere, pero al revés.
-- **Quién manda:** el jefe del gremio de ladrones, que vive en la casa grande (idea del dueño; `gremios.md`). Es la casa que te quedas tú.
+- **Quién manda:** el jefe del gremio de ladrones y asesinos, que vive en la casa grande (idea del dueño; `gremios.md`). Es la casa que te quedas tú.
 - **Por qué la torre se mete ahora** (propuesta): ese jefe le paga su parte al Círculo, y con él hay magos. En el juego los forajidos ya le deben dinero al Círculo. Los aventureros vienen porque aquí acaba todo lo que se roba en los caminos.
 - **El jefe se escapa** (propuesta), y es quien vuelve en el primer asalto a recuperar su casa.
 - **Por qué te quedas tú:** si te vas, los forajidos vuelven. Quien mandaba antes se vendió o ya no está.
@@ -57,7 +57,7 @@ Que uno se abra y el otro se esconda es lo que más los separa: se ve en el mapa
 
 **El farero de la marisma,** si lo traicionaste, puede salir en los dos: trabajando a la fuerza en el pueblo de los forajidos, o a salvo con la Orden en la avanzadilla, contándoles quién eres.
 
-**Lo que deja cada camino al otro:** si eres oscuro, el pueblo de los forajidos sigue en pie, con su mercado de cosas robadas y el gremio de ladrones, y mejora un poco si trabajas para ellos (`gremios.md`). Si eres de la luz, lo pierdes al liberarlo, y la avanzadilla no llega a aparecer.
+**Lo que deja cada camino al otro:** si eres oscuro, el pueblo de los forajidos sigue en pie, con su mercado de cosas robadas y el gremio de ladrones y asesinos, y mejora un poco si trabajas para ellos (`gremios.md`). Si eres de la luz, lo pierdes al liberarlo, y la avanzadilla no llega a aparecer.
 
 ### Cuándo llega, dentro de la torre
 
@@ -93,7 +93,7 @@ Después el pueblo vuelve a contar dos veces:
 - **Con los dos, el asalto se parte.** Unos entran por la puerta y otros por detrás, y eliges con qué grupo vas. Son cuatro acompañantes, y juntos no se vería nada en la pantalla.
 - **Nadie muere.** Quien cae se queda de rodillas hasta que lo levantan. Si pierdes, vuelves a la emboscada.
 - **Con todos es más fácil, y está bien:** el campamento es siempre el mismo, y es el premio por conocer a más gente.
-- **En el oscuro, lo mismo con el gremio de ladrones** (`gremios.md`): los del Círculo, los ladrones, o todos. Entre los presos de la avanzadilla hay uno de los suyos. Así también puede fundar el pueblo oscuro quien no sea del Círculo.
+- **En el oscuro, lo mismo con el gremio de ladrones y asesinos** (`gremios.md`): los del Círculo, los del gremio, o todos. Del gremio van uno de cada oficio: la ladrona abre las celdas y el asesino quita de en medio a los centinelas. No aguantan delante como la guerrera, así que con ellos se entra callando. Entre los presos de la avanzadilla hay uno de los suyos. Así también puede fundar el pueblo oscuro quien no sea del Círculo.
 - **Si luego entras en la torre,** el pueblo ya cuenta para ser Custodio o Heraldo.
 - **La primera vez que alguien pelea a tu lado será en la cantera,** con los canteros y el Coloso (`zona-cantera.md`). Esto viene detrás y se apoya en aquello.
 
@@ -297,7 +297,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 
 **Propuesta mía:**
 
-- **Tres momentos.** El primero, pequeño, poco después de tu primera defensa: en el de la luz vuelve el jefe de los ladrones con los suyos; en el oscuro, una patrulla de la Orden que se acerca demasiado. Un segundo, con más defensas, hacia el ascenso a Maestro. Y el del final.
+- **Tres momentos.** El primero, pequeño, poco después de tu primera defensa: en el de la luz vuelve el jefe del gremio con los suyos; en el oscuro, una patrulla de la Orden que se acerca demasiado. Un segundo, con más defensas, hacia el ascenso a Maestro. Y el del final.
 - **Entre medias, simulacros cuando tú quieras,** como ya se puede repetir en los talleres. Sirven para probar a la gente en otros puestos.
 - **Cómo se elige:** en el plano de la mesa, el mismo de las casas. Los puestos están marcados en cada frente y pones a quien quieras.
 
@@ -335,7 +335,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - **El consejo dice algo útil:** nombra a alguien que aún puede venir. Si ya no queda nadie, te propone cambiar los puestos.
 - **Los frentes de cada uno.** En el de la luz, las dos entradas del camino y el lado del campo. En el oscuro, el paso, el sendero de arriba y el bosque de abajo.
 - **Nadie muere ni se rompe nada.** Quien cae se retira y al día siguiente está con una venda. Si pierdes, se repite.
-- **De dónde salen los magos:** los manda tu torre, más según tu rango. En el oscuro, del Círculo y de los que echaron de la Orden. Quien no tiene torre pone a sus aventureros o a sus ladrones.
+- **De dónde salen los magos:** los manda tu torre, más según tu rango. En el oscuro, del Círculo y de los que echaron de la Orden. Quien no tiene torre pone a sus aventureros, o a los del gremio de ladrones y asesinos.
 - **El oscuro se defiende escondido y cuesta arriba:** pasos falsos, niebla y desniveles por los que tirar a la gente.
 - **Las defensas tienen sus propios solares en el borde,** para no elegir entre una muralla y una casa.
 
@@ -353,7 +353,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 
 ## Orden
 
-1. La capital acabada, y el gremio de aventureros con el dinero. El de ladrones, con el punto 3, porque vive allí.
+1. La capital acabada, y el gremio de aventureros con el dinero. El de ladrones y asesinos, con el punto 3, porque vive allí.
 2. Las dos torres rehechas, con ramas más largas, hasta llegar a esta misión.
 3. El pueblo de los forajidos, que puede entrar antes, con las zonas, como un sitio más por el que se pasa.
 4. Las dos misiones, los fundadores y el campo de entrenamiento.
