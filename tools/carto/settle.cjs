@@ -13,7 +13,7 @@ const DOORS = process.argv[3] === 'doors';
   const c = await openCarto(process.argv[2]);
   try {
     const v = await c.call(C => C.info().build);
-    if (!(v >= 'v976')) throw new Error(`needs Cartographer v976 or newer (this is ${v})`);
+    if (!(+v.slice(1) >= 976)) throw new Error(`needs Cartographer v976 or newer (this is ${v})`);
     fs.mkdirSync(OUT, { recursive: true });
     const webp = src => c.call(async (C, src) => {
       const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = src; });

@@ -88,12 +88,12 @@ Después el pueblo vuelve a contar dos veces:
 
 **Propuesta mía:**
 
-- **Aventureros: la guerrera siempre, y otro que eliges tú** entre el arquero, la sanadora y el pícaro. Es el reparto fijo que ya estaba pensado, así que llegas conociéndolos del tablón.
+- **Aventureros: los dos de tu grupo.** Es el ascenso de la B a la A, y para entonces ya has elegido a uno que aguanta delante y a otro que ayuda de lejos (`gremios-historias.md`). Dentro del pueblo conoces a los dos entre los que sale el tercero: el ladrón que os abre la puerta y la mujer que cura a los forajidos a la fuerza.
 - **La torre: uno que ataca y otro que protege.** El que ataca lleva un elemento que combina con el tuyo, como los magos de los puestos (punto 8). El otro pone escudos delante de ti y levanta a quien cae.
 - **Con los dos, el asalto se parte.** Unos entran por la puerta y otros por detrás, y eliges con qué grupo vas. Son cuatro acompañantes, y juntos no se vería nada en la pantalla.
 - **Nadie muere.** Quien cae se queda de rodillas hasta que lo levantan. Si pierdes, vuelves a la emboscada.
 - **Con todos es más fácil, y está bien:** el campamento es siempre el mismo, y es el premio por conocer a más gente.
-- **En el oscuro, lo mismo con el gremio de ladrones y asesinos** (`gremios.md`): los del Círculo, los del gremio, o todos. Del gremio van uno de cada oficio: la ladrona abre las celdas y el asesino quita de en medio a los centinelas. No aguantan delante como la guerrera, así que con ellos se entra callando. Entre los presos de la avanzadilla hay uno de los suyos. Así también puede fundar el pueblo oscuro quien no sea del Círculo.
+- **En el oscuro, lo mismo con el gremio de ladrones y asesinos** (`gremios.md`): los del Círculo, los del gremio, o todos. Del gremio van uno de cada oficio: la ladrona abre las celdas y el asesino quita de en medio a los centinelas. Ninguno de los dos aguanta delante, así que con ellos se entra callando. Entre los presos de la avanzadilla hay uno de los suyos. Así también puede fundar el pueblo oscuro quien no sea del Círculo.
 - **Si luego entras en la torre,** el pueblo ya cuenta para ser Custodio o Heraldo.
 - **La primera vez que alguien pelea a tu lado será en la cantera,** con los canteros y el Coloso (`zona-cantera.md`). Esto viene detrás y se apoya en aquello.
 
@@ -373,6 +373,6 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 
 **La pestaña del libro:** cinta propia o dentro del Diario. Preguntar cuando se vaya a hacer, junto con el reparto del Diario (`cartografos.md`).
 
-**Hasta dónde crece el pueblo de quien no tiene torre.** La ciudad llega con Gran Maestro, y la misión final también lo pide (`final.md`). Propongo que el rango más alto de los aventureros dé la ciudad, y que para la misión final haya que elegir torre. No corre prisa.
+**Hasta dónde crece el pueblo de quien no tiene torre.** La ciudad llega con Gran Maestro, y la misión final también lo pide (`final.md`). Propongo que el rango más alto de los aventureros, la S, dé la ciudad, y que para la misión final haya que elegir torre. No corre prisa.
 
 **Decidido (dueño, 24 de diciembre):** dos sitios distintos, no uno; el de la luz es un pueblo de forajidos que se libera, a mitad del camino de la piedra; el oscuro sale de una avanzadilla de los magos buenos cerca del Círculo; con esta misión llegas a Custodio; quien no es de ninguna torre también puede fundarlo, por los aventureros; el ataque del final del arco pasa primero por aquí.

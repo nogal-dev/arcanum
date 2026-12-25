@@ -1,0 +1,155 @@
+class_name Mate
+extends Body
+## Someone on your side (v0.117): their body and how they look. Their mind is Mates'. A thing the creatures break, such as
+## a cart of stakes, is one too, without a mind (kind "cart").
+
+var id := ""
+var kind := "person"
+## What they do: "stay" (at home, or going there), "go" (along `to`), "follow" (you), "push" (a cart takes them along),
+## "work" (whoever leads them says when it is done), "down" (fallen), "gone" (walked off).
+var mind := "stay"
+var home := Vector2.ZERO
+var to: Array = []
+var look := 0.0
+## 0: with a creature near they crouch, hands on their heads; 1: they throw stones; 2: they go and look for them.
+var brave := 0
+var fear := 0.0
+var cd := 0.0
+var foe: Enemy = null
+## A stone being raised (counts down to the throw), a pick coming down, how long they have been on the ground.
+var wind := 0.0
+var swing := 0.0
+var threw := 0.0
+var down_t := 0.0
+var hurt_at := -99.0
+var walked := 0.0
+var going := Vector2.ZERO
+## What they carry: "", "pick", "buckets", "stake"; and their words.
+var holds := ""
+var say_text := ""
+var say_t := 0.0
+var bark_at := -99.0
+var alpha := 1.0
+var tex: Texture2D
+var _labels: Node2D
+
+
+static func make(who: String, at: Vector2, picture: Texture2D, level := 1) -> Mate:
+	var m := Mate.new()
+	m.id = who
+	m.team = "ally"
+	m.position = at
+	m.home = at
+	m.r = 12.0
+	m.tex = picture
+	m.max = MateData.HP * pow(MateData.GROWS, level)
+	m.hp = m.max
+	m.cd = randf_range(.2, 1.4)
+	return m
+
+
+func _ready() -> void:
+	motion_mode = MOTION_MODE_FLOATING
+	collision_layer = 0
+	collision_mask = Zone.L_WALK
+	var cs := CollisionShape2D.new()
+	var c := CircleShape2D.new()
+	c.radius = r
+	cs.shape = c
+	add_child(cs)
+	_labels = Node2D.new()
+	_labels.visibility_layer = GameWorld.LABELS
+	_labels.z_index = 5
+	_labels.draw.connect(_draw_labels)
+	add_child(_labels)
+
+
+func standing() -> bool: return hp > 0 and mind != "down" and mind != "gone"
+func crouched() -> bool: return kind == "person" and mind != "down" and fear > 0 and brave == 0
+
+
+func say(s: String, force := false) -> void:
+	if not force and Run.time - bark_at < MateData.BARK: return
+	bark_at = Run.time
+	say_text = tr(s)
+	say_t = 2.4 + say_text.length() * .035
+
+
+## Walking, thrown about, never over an edge by themselves. (Nobody bumps into them: they are never in your way.)
+func move(dt: float, walk: Vector2, zone: Zone) -> void:
+	var shove := Vector2(kx, ky)
+	velocity = Heights.gate(zone, position, walk + shove, dt, r, shove.length() > 220)[0]
+	var was := position
+	move_and_slide()
+	kx *= exp(-6 * dt)
+	ky *= exp(-6 * dt)
+	position = position.clamp(Vector2(r, r), zone.size - Vector2(r, r))
+	going = (position - was) / maxf(dt, .0001)
+	walked += going.length() * dt
+
+
+func _process(dt: float) -> void:
+	say_t = maxf(0, say_t - dt)
+	queue_redraw()
+	_labels.queue_redraw()
+
+
+## Their pictures, by pose (assets/people/quarry, tools/carto/people.cjs), and where the hand with the stone is.
+static var _pics := {}
+static var _palms := {}
+static func pic(who: String, pose: String) -> Texture2D:
+	var f := "%s-%s" % [who, pose] if pose != "" else who
+	if not _pics.has(f):
+		var path := "res://assets/people/quarry/%s.png" % f
+		_pics[f] = load(path) if ResourceLoader.exists(path) else null
+	return _pics[f]
+
+
+## What they are doing, as a picture.
+func pose() -> String:
+	if mind == "down": return "down"
+	if crouched(): return "cower"
+	var go := going.length() > 20
+	var step := 1 + int(walked / 17.0) % 2      # (one foot, the other)
+	if mind == "push": return "push%d" % ((1 + step) if go else 1)
+	if swing > 0: return "pick1" if swing > .2 else "pick2"
+	if wind > 0: return "throw1"
+	if threw > 0: return "throw2"
+	if holds == "buckets": return "bucket%d" % step if go else "bucket"
+	if go: return "walk%d" % (1 + step)
+	if holds == "pick" and brave > 0: return "pick1"
+	return "idle2" if fmod(Run.time + hash(id) % 7, 9.0) < 3.0 else ""
+
+
+func _draw() -> void:
+	if alpha <= 0: return
+	if kind == "cart": return Quarry.draw_cart(self)
+	var p := pose()
+	var t := pic(id, p)
+	if t == null: t = tex
+	var tremble := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * .8 if crouched() and Run.mode == "play" else Vector2.ZERO
+	var tone := Color(1, 1, 1, alpha)
+	if Run.time - hurt_at < .15: tone = Color(1.5, .9, .85, alpha)
+	if t != null:
+		draw_set_transform(tremble, look + PI / 2, Vector2.ONE * Player.SPR)
+		draw_texture(t, Vector2(-71, -72), tone)
+		if p == "throw1":
+			if _palms.is_empty(): _palms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/quarry/palms.json"))
+			var h = _palms.get(id, {}).get("throw1")
+			if h is Array or h is Dictionary:
+				var at := (Vector2(h[0], h[1]) if h is Array else Vector2(h.x, h.y)) - Vector2(71, 72)
+				draw_circle(at, 7.4, Color("#2a2620", alpha))
+				draw_circle(at - Vector2(1, 1.4), 5.6, Color("#a59a86", alpha))
+		draw_set_transform(Vector2.ZERO)
+	if mind == "down" and hp <= 0: draw_arc(Vector2.ZERO, r + 9, -PI / 2, -PI / 2 + TAU * clampf(1 - down_t / MateData.DOWN, 0, 1), 24, Color("#e8d8b8", .7), 2.5, true)
+
+
+## Words, and how much they still bear, on the layer the book's pictures leave out.
+func _draw_labels() -> void:
+	if Run.quiet or alpha < .4: return
+	if say_t > 0: TroubleLayer.bubble_on(_labels, Vector2(0, -r - 32), say_text, minf(1, say_t * 3))
+	if hp > 0 and hp < max and (kind == "cart" or Run.time - hurt_at < 6):
+		var w := 44.0 if kind == "cart" else 26.0
+		var y := -58.0 if kind == "cart" else -r - 9
+		_labels.draw_rect(Rect2(-w / 2 - 1, y - 1, w + 2, 6), Color(0, 0, 0, .6))
+		_labels.draw_rect(Rect2(-w / 2, y, w * hp / max, 4), Color("#e0b45a") if kind == "cart" else Color("#7fc4ff"))

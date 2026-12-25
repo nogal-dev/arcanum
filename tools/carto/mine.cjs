@@ -58,7 +58,7 @@ const GAP = [4512 / 48, TRACK[3][1]];
   const c = await openCarto(process.argv[2]);
   try {
     const v = await c.call(C => C.info().build);
-    if (!(v >= 'v996')) throw new Error(`needs Cartographer v996 or newer (this is ${v})`);
+    if (!(+v.slice(1) >= 996)) throw new Error(`needs Cartographer v996 or newer (this is ${v})`);
     fs.mkdirSync(OUT, { recursive: true });
     const webp = async (fn, ...a) => c.call(fn, ...a);
     const toWebp = `async (s, cut) => { const i = new Image(); i.src = s; await i.decode(); const cv = document.createElement('canvas'); cv.width = i.width; cv.height = i.height; const g = cv.getContext('2d'); g.drawImage(i, 0, 0); if (cut) g.clearRect(...cut); return cv.toDataURL('image/webp', .92); }`;

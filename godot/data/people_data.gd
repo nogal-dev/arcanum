@@ -9,7 +9,7 @@ class_name PeopleData
 ## Where they stand in the book, in order. Someone in none of these has no page.
 const GROUPS := [
 	["Hollowmere", ["tobin", "maren", "pell"]],
-	["The roads", ["wenna", "corbin", "odo", "dunstan", "ilse"]],
+	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
 	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna"]],
@@ -25,6 +25,8 @@ const WHERE := {
 	"corbin": "Saltmarsh, by the cart",
 	"odo": "Stormcrag, with the caravan",
 	"dunstan": "Greystone Quarry",
+	"thora": "Greystone Quarry, at the barrier",
+	"jory": "Greystone Quarry, at the barrier",
 	"ilse": "Rimewater, near the well",
 	"porter": "Sunward Tower, at the door",
 	"master": "Sunward Tower, first floor up",
@@ -58,6 +60,8 @@ const WHO := {
 	"corbin": [["", "A carter. Crosses the Saltmarsh with a mule and whatever the cart will hold."]],
 	"odo": [["", "A pedlar who takes a caravan over Stormcrag, fog or no fog."]],
 	"dunstan": [["", "A quarryman from Greystone. Keeps one eye on the hill."]],
+	"thora": [["", "The quarry master at Greystone. Gives the orders, and sleeps less than anybody."], ["done:mouths", "The quarry master at Greystone. She says the row's doors are open to me, any of them."]],
+	"jory": [["", "The apprentice at Greystone. Thin arms, a bucket in each hand, and always about to run."], ["done:mouths", "The apprentice at Greystone. He threw the first stone."]],
 	"ilse": [["", "Fetches the water at Rimewater. That well is the whole hamlet's."]],
 	"porter": [["", "Keeps the door of the Sunward Tower, and says who climbs the stairs."]],
 	"master": [["", "Hands out the Order's work: people out there who need what we can do."]],
@@ -93,6 +97,11 @@ const HEARD := {
 	"odo_wares": {"about": "odo", "from": "odo", "line": "Pins, ribbons, salt, lamp oil. Anything you need, I carry it.", "say": "Pins, ribbons, salt, lamp oil: if it fits in the caravan, it's for sale."},
 	"odo_hawks": {"about": "odo", "from": "odo", "line": "The hawks go for the shiny things. I've lost three mirrors this month.", "say": "The hawks have taken three mirrors in a month. They like shiny things."},
 	"dunstan_years": {"about": "dunstan", "from": "dunstan", "line": "Forty years cutting stone. The hill always wins in the end.", "say": "Forty years cutting stone, and the hill always wins in the end."},
+	"thora_orders": {"about": "thora", "from": "dunstan", "line": "Thora gives the orders. It's better that way.", "say": "Dunstan could give the orders, and says it's better that she does."},
+	"thora_evenings": {"about": "thora", "from": "thora", "line": "I look down there every evening. I couldn't tell you what for.", "say": "Looks down at the mine every evening, and couldn't say what for."},
+	"jory_pool": {"about": "jory", "from": "thora", "line": "Jory wants to throw one at the pool, to see what happens. I've told him what happens.", "say": "Wants to throw a stone at the pool, to see what happens."},
+	"jory_arms": {"about": "jory", "from": "berit", "line": "It stood as near as you are now. And that boy, with arms like two sticks...", "say": "Berit had one of them in front of her, and it was he who threw. With arms like two sticks, she says."},
+	"jory_wedges": {"about": "jory", "from": "jory", "line": "I put those wedges in. Seven days, it took me. The day after, we ran.", "say": "Spent seven days putting five wedges in a rock. The day after, they all ran."},
 	"ilse_arms": {"about": "ilse", "from": "ilse", "line": "I carry water to the whole hamlet. My arms are stronger than any guard's.", "say": "Claims to have stronger arms than any guard, from carrying water to the whole hamlet."},
 	"edric_pim": {"about": "master", "from": "apprentice", "line": "Are you new too? The Master makes us practise the orb until our hands shake.", "say": "He makes us practise the orb until our hands shake."},
 	"brannoc_tables": {"about": "artificer", "from": "artificer", "line": "Careful where you step. Half of what's on these tables is unfinished, and the other half is unfinished and dangerous.", "say": "Half of what lies on those tables is unfinished. The other half is unfinished and dangerous."},
@@ -147,6 +156,7 @@ const QUESTS := {
 	"wire": ["He needs three holes that look at each other, and has never got them.", "The boatmen's lunch goes over the canal on a wire that ran through my three holes."],
 	"kilns": ["Her three kilns breathe each at its own pace, and need one breath for all three.", "They still breathe together. Tiles with my element's sheen keep the rain out of the canteen's soup."],
 	"hush": ["Somebody takes water from the spring without the keys. I have to shut the three of them, and listen.", "It was the shut mill, and all of them knew."],
+	"mouths": ["Three mouths to shut, and a barrier to take down to the pit.", "They hold ten paces now, where they held fifty. And they threw the first stone themselves."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
 const QUEST_READY := "It's done. I have to go back and say so."
@@ -209,6 +219,8 @@ const LOG := {
 	"hush:truth": ["I told the whole truth", "In front of the whole quarter. There is a fine for every name on the paper."],
 	"hush:osanna": ["I gave one name", "Hers. Everybody heard me, and nobody said a word."],
 	"hush:fix": ["I said a pipe had burst", "And the Wheel paid for a new one. Everyone in that yard knew it wasn't true."],
+	"wedges": ["We wetted his wedges", "Two buckets and five wedges, and the whole rock came down in one piece."],
+	"fetched": ["He came out after me", "Thora wanted to know why I was shutting the mouths. So did he."],
 	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
 }
 ## The chisels, step by step.

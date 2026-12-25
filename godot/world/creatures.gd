@@ -24,7 +24,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		if i == camp:
 			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / maxi(1, spawns.size() - 1)) + 1))
 			continue
-		for k in int(sp.n):
+		for k in Quarry.pack(zone_id, i, int(sp.n)):
 			var a: float = rnd.call() * PI * 2
 			var r: float = 20 + rnd.call() * 70
 			var lvl: int = lo + floori((hi - lo) * (float(i) / maxi(1, spawns.size() - 1)) + rnd.call() * 1.5)
@@ -43,9 +43,8 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
 
 
-## One attack of a creature, toward you (attack).
-static func attack(e: Enemy, a: Dictionary) -> void:
-	var P := Run.P
+## One attack of a creature, toward you or whoever it goes for (attack).
+static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 	var dmg: float = e.dmg * (.75 if e.st.steam > 0 else 1.0)
 	if e.st.steam > 0 and M("steam", "Blind") and Run.rand() < 1.0 / 3:
 		Run.txt(e.x, e.y - e.r - 10, "Fizzle", C("steam"))
@@ -110,6 +109,7 @@ static func resolve_tele() -> void:
 	for t in Run.TE:
 		if t.t > 0: continue
 		var c := C(t.el)
+		if not Mates.list.is_empty(): Mates.land(t)
 		if t.kind == "line":
 			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
 			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
@@ -159,14 +159,14 @@ static func update_orbs(dt: float) -> void:
 
 ## Creatures walk around trees, rocks and lava: if the way ahead is blocked they try turning 35, 70 and 105 degrees,
 ## keeping to the side that worked last time so they don't dither. In lava already (pushed in), they just head out.
-static func steer(e: Enemy, mv: Vector2, zone: Zone) -> Vector2:
+static func steer(e: Body, mv: Vector2, zone: Zone) -> Vector2:
 	if zone.in_lava(e.position) or not e.stair.is_empty(): return mv
 	var L := e.r + 26
 	var side := e.steer if e.steer != 0 else 1
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
 		var n := mv.rotated(a * side)
 		if not zone.bad_step(e.position + n * L, e.r, e.storey) and Heights.step(zone, e.position, e.position + n * L) == 0 \
-				and (Spire.flyer(e) or Spire.ground(zone, e.position + n * L)):
+				and ((e is Enemy and Spire.flyer(e)) or Spire.ground(zone, e.position + n * L)):
 			if a < 0: e.steer = -side
 			return n
 	return Vector2.ZERO
@@ -188,11 +188,13 @@ static func update(dt: float, zone: Zone) -> void:
 		# A creature that has noticed you keeps the fight on; casting teaches only in a fight.
 		if e.aggro and e.hp > 0: Run.fight = Run.FIGHT_TAIL
 		Combat.tick_status(e, dt, true)
-		var dv := Vector2(P.x - e.x, P.y - e.y)
+		# (you, or whoever fights beside you)
+		var Q: Body = P if Mates.list.is_empty() else Mates.prey(e)
+		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
 		# far from you, with nothing on its mind, it does nothing and is not drawn again (v0.115: a big zone has eighty)
-		var far := d > SLEEP and not e.aggro and e.yielded == "" and absf(e.kx) + absf(e.ky) < 1 and e.stair.is_empty()
+		var far := P.position.distance_squared_to(e.position) > SLEEP * SLEEP and not e.aggro and e.yielded == "" and absf(e.kx) + absf(e.ky) < 1 and e.stair.is_empty()
 		if far == e.is_processing(): e.set_process(not far)
 		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
@@ -201,8 +203,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		# a light draws the sips away from you (v0.96)
 		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
-		var apart := not Storeys.together(e, P)      # (on another floor of a house)
-		if not e.aggro and not apart and d < (460 if e.tier == "boss" else 360) and P.hp > 0:
+		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
+		if not e.aggro and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
 				# (a camp has its own alarm: world/bandits.gd)
@@ -210,16 +212,16 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.aggro and d > 1300: e.aggro = false
 		var f := Combat.speed_factor(e, true)
 		var mv := Vector2.ZERO
-		if e.aggro and P.hp > 0:
+		if e.aggro and Q.hp > 0:
 			var atks: Array = e.def.attacks
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
-			var reach: float = a.range * (1 + Heights.reach(zone, e.position, P.position))
+			var reach: float = a.range * (1 + Heights.reach(zone, e.position, Q.position))
 			var want: float = a.get("keep", minf(reach * .6, 220))
-			if apart or not e.stair.is_empty(): mv = Storeys.way(e, P)      # (up or down to your floor, and off the stair before anything else)
+			if apart or not e.stair.is_empty(): mv = Storeys.way(e, Q)      # (up or down to your floor, and off the stair before anything else)
 			elif d > want:
 				mv = dv / d
 				# on another level, or with a cliff between: the way round, by the ramps (v0.68)
-				if Heights.has(zone) and (absf(Heights.level(zone, e.position) - Heights.level(zone, P.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
+				if Heights.has(zone) and (absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
 					var way := Heights.toward_player(zone, e.position)
 					if way != Vector2.ZERO: mv = way
 			elif d < want * .5: mv = -dv / d * .5
@@ -227,7 +229,7 @@ static func update(dt: float, zone: Zone) -> void:
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
-				attack(e, a)
+				attack(e, a, Q)
 				# what they cast remembers who cast it (the bestiary) and, for its bolts and marks, how high they stood
 				# (higher ground hits harder, v0.68)
 				var lv := Storeys.height(e)
@@ -240,6 +242,7 @@ static func update(dt: float, zone: Zone) -> void:
 				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
+		elif not e.march.is_empty(): mv = Mates.marching(e)
 		else:
 			# Drift back home when not fighting.
 			var h := Vector2(e.hx - e.x, e.hy - e.y)

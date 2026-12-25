@@ -37,7 +37,7 @@ const PIECES = {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3);
   try {
     const v = await c.call(C => C.info().build);
-    if (!(v >= 'v1044')) throw new Error(`needs Cartographer v1044 or newer (this is ${v})`);
+    if (!(+v.slice(1) >= 1044)) throw new Error(`needs Cartographer v1044 or newer (this is ${v})`);
     fs.mkdirSync(OUT, { recursive: true });
     const webp = (s, wipe = [], grey = false) => c.page.evaluate(async ([s, wipe, grey]) => {
       const i = new Image(); await new Promise((ok, no) => { i.onload = ok; i.onerror = no; i.src = s; });

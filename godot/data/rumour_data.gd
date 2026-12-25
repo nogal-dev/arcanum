@@ -44,6 +44,11 @@ const RUMOURS := [
 		"say": {"harl": "The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more."},
 		"foe": "There's a mine past the quarry. We slept in there one night. One. The walls breathe, mage.",
 		"truth": [["zone:deep1|seal:stone", "Walls don't breathe. But the stone down there gets up and walks."], ["seal:stone", "It was a heart, under all that stone, and it was beating. Not any more."]]},
+	{"id": "barred", "title": "Barred before dusk", "place": "Greystone Quarry", "quest": "mouths",
+		"note": "At Greystone Quarry they bar their doors before dusk.",
+		"look": "A row of houses, before you come to the pit. They must know what they bar them against.",
+		"talk": {"hub": {"key": 1, "lines": ["Did you get your doorstep from Greystone?", "I got as far as the houses. They bar the doors before dusk, every one, and nobody asks you in. They haven't cut a stone in a year."]}},
+		"truth": [["q:mouths", "True. Eight people, and fifty paces of barrier between their houses and what climbs out of the pit."], ["done:mouths", "It was true. Now the barrier is down at the pit, and the doors in the row are open."]]},
 	{"id": "bird", "title": "A bird made of lightning", "place": "Stormcrag",
 		"note": "Bram saw a bird made of lightning over Stormcrag.",
 		"look": "Nobody believes him. I'd like to see it before I say the same.",
@@ -162,7 +167,8 @@ const LOOKS := {
 
 ## What they talk about when there is no news for you: what you have changed, [condition, lines], and nothing in particular.
 const AFTER := {
-	"hub": [["done:q1", ["The roads are quieter. Have you noticed?", "Somebody has been busy out there."]]],
+	"hub": [["done:mouths", ["They're baking again up at Greystone. You can smell it from the road.", "Is it true they threw stones at them? With their hands?"]],
+		["done:q1", ["The roads are quieter. Have you noticed?", "Somebody has been busy out there."]]],
 	"capgate": [
 		["done:lamps", ["I came home by the north street last night.", "So did I. All lit. I'd forgotten what the doors look like."]],
 		["done:bell", ["Hear that? That's the new bell.", "Nine days in its clay, and a mage got it out by throwing magic at it. My husband still tells it."]],

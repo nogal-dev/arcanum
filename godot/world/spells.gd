@@ -1034,6 +1034,11 @@ static func update_spells(dt: float) -> void:
 					p.life = 0.0
 					p.hit.append(P)
 				continue
+			if not Mates.list.is_empty() and Mates.bolt(p):
+				p.life = 0.0
+				p.hit.append(P)
+				Run.ring(p.x, p.y, 24, C(p.el), .2)
+				continue
 			if d < P.r + p.r + PLAYER_HIT_R and not p.hit.has(P):
 				# Mid-dash it passes through you: a perfect dodge (hit_player counts it), and it can't hit you afterwards.
 				if P.iframes > 0:
@@ -1162,6 +1167,7 @@ static func update_spells(dt: float) -> void:
 					Combat.hit_enemy(e, w.dmg, w.el, wm, {"form": "wave"})
 				if w.push and w.hit.has(e) and absf(along) < 30: Combat.shove(e, w.dx * 60, w.dy * 60, dt)
 		else:
+			if not Mates.list.is_empty(): Mates.wave(w, width)
 			var rx: float = P.x - w.x
 			var ry: float = P.y - w.y
 			var along: float = rx * w.dx + ry * w.dy
@@ -1225,6 +1231,7 @@ static func erupt(r: Dictionary) -> void:
 					o.trap = false
 					o.t = minf(o.t if o.t > 0 else .12, .12)
 	else:
+		if not Mates.list.is_empty(): Mates.burst(r)
 		var d := Vector2(Run.P.x - r.x, Run.P.y - r.y).length()
 		if d < r.r + Run.P.r: Combat.hit_player(r.dmg, r.el, "trap", r)
 		elif d < r.r + 50: Combat.dodged(r.el, "trap", false, r.get("who", ""))

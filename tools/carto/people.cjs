@@ -15,20 +15,35 @@
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'quarry': only QUARRY; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
   ['tobin', { t: 'npcCaptainTop', col: 'blue' }], ['maren', { t: 'npcElderWomanTop', col: 'blue' }], ['ysolde', { t: 'npcTavernMaidTop', col: 'red' }],
   ['pell', { t: 'npcFarmerTop' }], ['harl', { t: 'npcGuardTop', col: 'red' }], ['bram', { t: 'npcBoyTop', col: 'ochre' }],
   ['corbin', { t: 'npcMerchantTop', col: 'ochre' }], ['wenna', { t: 'npcFisherTop', col: 'green' }], ['ilse', { t: 'npcInnkeeperTop', col: 'blue' }],
-  ['dunstan', { t: 'npcSmithTop', col: 'ochre' }], ['odo', { t: 'npcBardTop', col: 'red' }],
+  ['odo', { t: 'npcBardTop', col: 'red' }],
 ];
 // People you fight (v0.65, Cartographer v931): seen from above and from the front, in foes/.
 const FOES = [
   ['bandit', { t: 'npcBanditTop' }], ['thug', { t: 'npcThugTop' }], ['archer', { t: 'npcBanditArcherTop' }],
   ['assassin', { t: 'npcAssassinTop' }], ['chief', { t: 'npcBanditChiefTop' }], ['cultist', { t: 'npcCultistTop' }],
 ];
+// The stonecutters of Greystone Quarry (v0.117, Cartographer v1047+), in quarry/, each in every pose: walking, pushing, with
+// the pick on the shoulder and coming down, a stone held back and let go, crouched with the arms over the head, and fallen.
+// palms.json there says where the hand with the stone is. 'quarry' [name].
+const QUARRY = [
+  ['thora', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'bun', qcap: 'scarf', tcol: 'blue' }],
+  ['dunstan', { t: 'npcQuarrymanTop', beard: 'big', hairc: 'black' }],
+  ['jory', { t: 'npcQuarryApprenticeTop' }],
+  ['berit', { t: 'npcQuarrymanTop', sex: 'f', age: 'old', hairs: 'bun', hairc: 'white', qcap: 'scarfRed', tcol: 'red' }],
+  ['ansel', { t: 'npcQuarrymanTop', age: 'old', beard: 'big', hairc: 'white' }],
+  ['roald', { t: 'npcQuarrymanTop', race: 'dwarf', beard: 'long', hairc: 'red' }],
+  ['merrin', { t: 'npcQuarrymanTop', sex: 'f', race: 'halfling', qcap: 'scarfOchre', tcol: 'green' }],
+  ['aila', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', hairc: 'black', hairs: 'long', tcol: 'ochre' }],
+];
+const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
+  ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
 // The guild of light in its tower (v0.66, Cartographer v927+): in guild/, portraits beside the others.
 const GUILD = [
   ['porter', { t: 'npcDoorkeeperTop' }], ['healer', { t: 'npcArcaneHealerTop' }], ['archivist', { t: 'npcArchivistTop' }],
@@ -97,6 +112,26 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       console.log('wrote', LIST.length, ONLY);
+      return;
+    }
+    if (GODOT && ONLY === 'quarry') {
+      const fs = require('fs'), dir = path.join(outDir, 'quarry'), file = path.join(dir, 'palms.json');
+      fs.mkdirSync(dir, { recursive: true });
+      const palms = fs.existsSync(file) ? JSON.parse(fs.readFileSync(file, 'utf8')) : {};
+      for (const [name, spec] of QUARRY.filter(p => !NAME || p[0] === NAME)) {
+        palms[name] = {};
+        for (const [pose, o] of Q_POSES) {
+          const full = { ...spec, held: 'none', ...o };
+          savePng(await c.call((C, s) => C.person(s, { px: 70 }), full), path.join(dir, `${name}${pose ? '-' + pose : ''}.png`));
+          if (/^(throw|pick)/.test(pose)) palms[name][pose] = (await c.call((C, s) => C.palms(s, { px: 70 }), full)).right;
+        }
+        if (name === 'jory') for (const [pose, o] of [['bucket', {}], ['bucket1', { wpose: 'walk', wvar: '1' }], ['bucket2', { wpose: 'walk', wvar: '2' }]])
+          savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, ...o }), path.join(dir, `${name}-${pose}.png`));
+        if (name === 'dunstan') savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, 'dunstan.png'));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
+      }
+      fs.writeFileSync(file, JSON.stringify(palms, null, 1));
+      console.log('wrote the quarry');
       return;
     }
     if (GODOT && ONLY === 'women') {

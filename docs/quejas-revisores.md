@@ -97,6 +97,8 @@ Todo lo que un revisor externo ha señalado y no se ha arreglado, por poco impor
 
 **Ya redibujadas en su app.** En la capital está puesto el dibujo nuevo (v0.112). Fuera de ella se ve todavía el viejo; entra al volver a sacar cada mapa.
 
+**Redibujadas desde arriba en el Cartógrafo v1046 (24 de diciembre), y aún con el dibujo viejo en el juego:** la chimenea (casas de la capital, abajo y arriba, la casa de prueba y Hollowmere), la roca nevada y el montón de nieve (Rimewater y Gallows Crag), y el tronco hueco (Saltmarsh). Mismas claves, medidas y sólidos: entran solas al volver a sacar cada mapa. La capital, en la próxima versión que la toque.
+
 - La farola se ve algo de lado (anilla arriba, llama abajo) y su sombra queda separada del pie. *v1018. Queda en Hollowmere y en los demás mapas.*
 - Las escaleras parecen chapa ondulada. *Quedan las de interiores, en el pedido de pisos y escaleras del 24 de diciembre.*
 

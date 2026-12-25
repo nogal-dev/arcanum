@@ -3,6 +3,7 @@
 Usage: python tools/carto/quarry.py <cartografo.html> [tile...]  draws the zone, in tiles -> godot/assets/maps/quarry/<column>-<row>.webp, and writes its data
        python tools/carto/quarry.py data                         only its data -> godot/zones/quarry.json
        python tools/carto/quarry.py plan                         a quick look at the plan -> test/quarry/plan.png
+       python tools/carto/quarry.py <cartografo.html> bits        the pieces its missions change: mouths, wedges, carts -> godot/assets/quarry/
 """
 import json, math, os, random, re, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -70,6 +71,20 @@ def home(name, x, y, w, h, turn, front, roof, wall='p', wing=None, chim=None, **
     return T.stand(x, y, turn, w, h, front, name=name, doors=T.door(front, w, h), wall=wall, parts=parts, tall=1, rr=[list(p[0]) for p in parts])
 HOMES = [home('dunstan', 90.6, 136, 7, 6, 8, 'e', STONE, chim=(1, 1)), home('old', 90, 146.6, 7, 5, -6, 'e', STONE, chim=(5.8, 1)), home('thora', 109.4, 142.6, 8, 6, -28, 'w', dict(STONE, rskl='yes'), wing=(4, 4, 4, 2), chim=(1, 1)), home('jory', 98.6, 152.6, 6, 5, -34, 'n', WOOD, 'z', chim=(1, 1)),
          home('empty1', 80.6, 135, 6, 5, 6, 's', STONE), home('empty2', 107.4, 158, 6, 5, 62, 'n', WOOD, 'z'), home('shepherd', 138, 149.4, 6, 5, 4, 's', WOOD, 'z', chim=(4.8, 1)), home('hut', 31, 51.2, 5, 7, 6, 'e', WOOD, 'z', chim=(1, 5.8))]
+# the four you can go into (v0.117): what each holds, in its own squares. Their doors are barred until the barrier goes down.
+def holds(wall, floor, rr, w, h, windows, things):
+    """A room as rooms.json tells it: walls round its shape, with windows where it says (side, along)."""
+    own = {(x, y) for a, b, c, d in rr for x in range(a, a + c) for y in range(b, b + d)}; f = lambda x, y: (x, y) in own
+    wh = [''.join('.' if f(x, y) == f(x, y - 1) else 'W' if ('n' if y == 0 else 's' if y == h else '', x) in windows else wall for x in range(w)) for y in range(h + 1)]
+    wv = [''.join('.' if f(x, y) == f(x - 1, y) else 'W' if ('w' if x == 0 else 'e' if x == w else '', y) in windows else wall for x in range(w + 1)) for y in range(h)]
+    return dict(w=w, h=h, wall=wall, floor=[''.join(floor if f(x, y) else '.' for x in range(w)) for y in range(h)], wh=wh, wv=wv, things=[dict(t=t, x=x, y=y, r=r, **(k[0] if k else {})) for t, x, y, r, *k in things])
+T.ROOMS.update({
+    'q-dunstan': holds('p', 'b', [[0, 0, 7, 6]], 7, 6, {('n', 4), ('s', 2), ('w', 3), ('s', 5)}, [('fireplace', 1, 0, 0), ('cauldron', 3, 0, 0), ('bed', 6, 0, 0), ('chest', 5, 0, 0), ('tsq', 2, 3, 0), ('chair', 1, 3, 1), ('smithBench', 0, 5, 2), ('coatRack', 6, 5, 2), ('barrel', 4, 5, 0)]),
+    'q-old': holds('p', '2', [[0, 0, 7, 5]], 7, 5, {('n', 2), ('s', 1), ('s', 4), ('w', 2)}, [('rugRound', 2.5, 1.5, 0, dict(col='#4a6b52')), ('fireplace', 5, 0, 0), ('bed', 0, 0, 0), ('bed', 1, 0, 0), ('dresser', 0, 4, 2), ('tround', 3, 2, 0), ('chair', 2, 2, 1), ('chair', 4, 2, 3), ('cauldron', 4, 0, 0), ('cupboard', 3, 4, 2), ('sacks', 6, 4, 0)]),
+    'q-thora': holds('p', 'b', [[0, 0, 8, 4], [4, 4, 4, 2]], 8, 6, {('n', 4), ('e', 2), ('s', 6), ('e', 5)}, [('fireplace', 1, 0, 0), ('tableBenches', 2, 1, 0), ('desk', 4, 0, 0), ('bed', 7, 0, 0), ('strawBed', 4, 4, 0), ('strawBed', 5, 4, 0), ('strawBed', 7, 4, 0), ('cauldron', 3, 0, 0), ('coatRack', 0, 0, 0)]),
+    'q-jory': holds('z', '1', [[0, 0, 6, 5]], 6, 5, {('e', 2), ('s', 3), ('w', 3)}, [('fireplace', 0, 1, 3), ('strawBed', 5, 0, 0), ('crate', 4, 4, 0), ('tsq', 2, 2, 0), ('chair', 2, 3, 2), ('barrel', 0, 4, 0), ('woodpile', 1, 4, 2), ('cauldron', 0, 0, 0)]),
+})
+for h in HOMES[:4]: h.update(room='q-' + h['name'], id=h['name'])
 CAMP = (29.4, 69.4, 10, 10)                                        # the outlaws' (the game lays it)
 
 # ---- what is cut and never left: blocks (x, y, wide, long, turn, marks), and what the Cartographer draws by itself, at any angle
@@ -143,6 +158,10 @@ def furnish():
     scatter('rock', 26, 0, r=.45, by=5); scatter('rock', 34, 1, r=.45, by=4); scatter('rock', 34, 2, r=.45, by=4); scatter('rock', 44, 3, r=.45); scatter('bush', 70, 3, r=.5); scatter('bush', 24, 2, r=.45); scatter('bush', 6, 1, r=.45); scatter('stump', 8, 3, r=.5, where=(44, 148, 18, 10))
     scatter('tallGrass', 240, 3, r=.35, turn=False, wall=.9); scatter('tallGrass', 60, 2, r=.35, turn=False); scatter('grassTuft', 90, (1, 2), r=.35, turn=False); scatter('grassTuft', 120, 3, r=.35, turn=False, wall=.9); scatter('pebbles', 210, (0, 1, 2), r=.3); scatter('pebbles', 50, 3, r=.3, wall=.9); scatter('bones', 9, (0, 1), r=.5)
 furnish()
+# where the quarrymen set up their barrier (data/quarry_data.gd, BARRIERS), nothing loose lies under it
+BARRED = [[[76.6, 90.2], [75.9, 97.4], [76.4, 109.2], [77.4, 115.8]], [[83.2, 97.5], [90.9, 99.5]], [[117.4, 72.1], [122.8, 72.5], [141.6, 74.6]], [[98.2, 32.0], [105.9, 41.8]]]
+under = [o for o in THINGS if o['t'] in ('rock', 'bush', 'tallGrass', 'ruBlocks') and any(near((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), l) < .95 for l in BARRED)]
+THINGS[:] = [o for o in THINGS if o not in under]
 
 # ---- the pictures
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/quarry/'
@@ -158,7 +177,7 @@ def jobs():
         for v in (1, 2): ask(('heap', s, v), st('rubbleHeap', size=f'{s}x3', variant=v, seed=s + v))
     for p in ('planks', 'board', 'staples', 'block'): ask(('bit', p), st('quarryAditBits', part=p, seed=5))
     for i in range(3): ask(('menhir', i), dict(doc=doc(5, 5, objs=[ob('glMenhir', 2, 2, i)], nols=1), opt=dict(px=BIG, bg='none')))
-    import homes; [ask(('home', i), dict(doc=homes.docs(h)[0], opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES)]
+    import homes; [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
     everything = doc(W + 6, H + 6, objs=[path('mineRailL', 1.0, [(x + 3, y + 3) for x, y in q]) for q in RAILS] + THINGS); road = doc(W + 6, H + 6, objs=[path('paved', 4.4, [(x + 3, y + 3) for x, y in PAVED], sm=1)])
     for x, y, w, h in tiles(W, H, TW, TH):
         o = dict(px=PX, bg='none', area=dict(x=x + 3, y=y + 3, w=w, h=h)); ask(('things', x, y), dict(doc=everything, opt=o))
@@ -229,7 +248,7 @@ def compose(files, at, tile):
     for i, (a, b) in enumerate(STONES): pic.lay(get(('menhir', i % 3)), a, b, (i * 47) % 50 - 25, cast=.9)
     import homes
     pic.shadows([(q, 1.0) for h_ in HOMES for q in homes.outline(h_)])
-    for i, h_ in enumerate(HOMES): pic.lay(get(('home', i)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
+    for i, h_ in enumerate(HOMES): pic.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
     pic.over(get(('things', x, y))); os.makedirs(OUT, exist_ok=True); pic.im.save(f'{OUT}{x // TW}-{y // TH}.webp', 'WEBP', quality=82, method=2); return f'{x // TW}-{y // TH}', round(time.time() - t0)
 
 # ---- the game's data, from the same plan
@@ -244,7 +263,14 @@ def data():
         k = 0 if o['kind'] == 'tall' else 1
         if o.get('shape') == 'circle': circles.append([*X((o['cx'] - 3, o['cy'] - 3)), U(o['r']), k])
         elif 'w' in o: block_(o['x'] - 3 + o['w'] / 2, o['y'] - 3 + o['h'] / 2, o['w'], o['h'], 0, k)
-    for h in HOMES: [block_(*T.place(h, a + c / 2, b + d / 2), c + .3, d + .3, h['turn'], 0) for a, b, c, d in T.wings(h)]
+    import city, homes; opened = [h for h in HOMES if h['room']]; m = homes.M
+    for h in HOMES: [block_(*T.place(h, a + c / 2, b + d / 2), c + .3, d + .3, h['turn'], 0) for a, b, c, d in T.wings(h) if not h['room']]
+    for h, f in zip(opened, T.draw(APP, [dict(doc=homes.docs(h)[0], solids=True) for h in opened])):
+        for a, b, c, d in city.hall_walls(h): block_(*T.place(h, a + c / 2, b + d / 2), c, d, h['turn'], 0)
+        for o in json.load(open(f, encoding='utf8'))['objects']:
+            k = 0 if o['kind'] == 'tall' else 1
+            if o.get('shape') == 'circle': circles.append([*X(T.place(h, o['cx'] - m, o['cy'] - m)), U(o['r']), k])
+            elif 'w' in o: block_(*T.place(h, o['x'] - m + o['w'] / 2, o['y'] - m + o['h'] / 2), o['w'], o['h'], h['turn'], k)
     for x, y, w, l, a, _ in BLOCKS: block_(x, y, w, l, a, 0)
     for x, y, a, s, _ in HEAPS: block_(x, y, s - 1.2, 1.9, a, 0); block_(x, y, s - 2, 2.5, a, 0)
     for p in STONES: circles.append([*X(p), U(.42), 0])
@@ -266,8 +292,41 @@ def data():
     for s in (-1, 1): n = unit(ADIT['down']); block_(ADIT['c'][0] + n[0] * .7 - n[1] * s * 2.2, ADIT['c'][1] + n[1] * .7 + n[0] * s * 2.2, 1.4, .4, ADIT['down'], 0)
     out = dict(name='quarry', tiles=dict(dir='res://assets/maps/quarry/', w=TW * T.T, h=TH * T.T, cols=math.ceil(W / TW), rows=math.ceil(H / TH)), w=W * T.T, h=H * T.T, rects=[], circles=circles, turned=turned_, tris=tris, places=[], roadEnds=[], exits=[], layout=None,
                heights=dict(w=W, h=H, top=3, cuts=[dict(pts=[c for p in CUTS[k][0] for c in X(p)], wall=U(face_depth(CUTS[k][1]))) for k in 'ABCO'], ways=ways))
+    out['houses'] = [dict(id=h['id'], roof=f"res://assets/quarry/roof-{h['id']}.webp", x=U(h['x'] - h['w'] / 2), y=U(h['y'] - h['h'] / 2), w=U(h['w']), h=U(h['h']), margin=T.T, turn=round(h['turn'], 2), wings=[[U(h['x'] - h['w'] / 2 + a), U(h['y'] - h['h'] / 2 + b), U(c), U(d)] for a, b, c, d in T.wings(h)],
+                          doors=[dict(zip('xy', X(T.place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in opened]
+    # what its missions go by (world/quarry.gd): the creatures' mouths, the way the carts take down to the pit, the ramps
+    way = smooth([(98.6, 114), (95.7, 110.8), (93.4, 106.4), (89, 102.6), TOP(r3), r3['c'], FOOT(r3), (96, 86.4), (105, 80), (110.6, 66), (109, 49), (105.4, 40), TOP(r4)], 8)
+    out['quest'] = dict(mouths=[[*X(h['c']), h['down']] for h in HOLES], route=[c for p in way for c in X(p)], ramps=[[*X(q['c']), q['down'], *X(TOP(q)), *X(FOOT(q))] for q in RAMPS])
     import reach; out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/quarry.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print(json.dumps(dict(spawns=[(U(x), U(y), n) for x, y, n in PACKS], boss=X(BOSS), dunstan=X(DUNSTAN), spawn=X(SPAWN), adit=X(ADIT['c']), camp=X(CAMP[:2]))))
+
+def rooms():
+    """The roofs of the houses you can go into, and with 'look' what they hold, to see it by itself (test/quarry/room-*.png)."""
+    import homes; hs = [h for h in HOMES if h['room']]; f = iter(T.draw(APP, [dict(doc=d, opt=dict(px=BIG, bg='none')) for h in hs for d in homes.docs(h)])); e = (homes.M - 1) * BIG
+    for h in hs:
+        low, top = (Image.open(next(f)).convert('RGBA') for _ in range(2)); low.save(f"test/quarry/room-{h['id']}.png")
+        top.crop((e, e, top.width - e, top.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(f"godot/assets/quarry/roof-{h['id']}.webp", 'WEBP', quality=90, method=4)
+
+def bits():
+    """The three mouths shut (whole: one rock over the rubble; half: rubble that leaves a gap), the wedges' rock, the carts."""
+    out = 'godot/assets/quarry/'; os.makedirs(out, exist_ok=True); st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, shadow=False, **o)); j = []
+    for i in range(3): j += [st('quarryBurrow', width=3, drop=2, face='rough', stage=s, seed=4 + i) for s in ('open', 'blocked', 'sealed')]
+    j += [st('quarryCrack', stage=s, seed=4) for s in ('dry', 'swollen', 'fallen')] + [st('quarryCart', stage=s) for s in ('loaded', 'empty')]
+    # the barrier (v1047+), without shadows: the game lays each piece at its own angle and casts them itself
+    wall = [(f'barrier-{w}-{g}-{n}', st('quarryBarrier', width=w, stage=g, seed=n)) for w in (2, 3) for g in ('whole', 'damaged', 'broken') for n in ((1, 2, 3) if g == 'whole' else (1,))]
+    wall += [(f'gate-{w}-{p}', st('quarryBarrierGate', width=w, stage='closed', part=p)) for w in (3, 4) for p in ('posts', 'frame')] + [('corner', st('quarryBarrierCorner'))]
+    wall += [('washing', dict(doc=doc(9, 7, objs=[ob('clothesline', 3, 3, 0)], nols=1), opt=dict(px=BIG, bg='none', area=dict(x=2, y=2, w=5, h=3))))]
+    wall += [(f'cart-{l}', st('quarryCart', load=l)) for l in ('stakes',)]
+    for (n, _), p in zip(wall, T.draw(APP, [q for _, q in wall])):
+        im = Image.open(p).convert('RGBA'); print(n, im.width / BIG, im.height / BIG); im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=90)
+    f = [Image.open(p).convert('RGBA') for p in T.draw(APP, j)]; tone = lambda im, k: Image.merge('RGBA', [*(c.point(lambda v: min(255, int(v * k))) for c in im.split()[:3]), im.split()[3]])
+    for i, q in enumerate(HOLES):
+        k = .84 * (1 + .17 - .24 * sum(unit(q['down'])) / math.sqrt(2)); op, bl, se = f[i * 3:i * 3 + 3]; w, h = op.size
+        # half shut: the rubble only up to a broken line, with the dark over it
+        r = random.Random(i); edge = [(0, h)] + [(w * n / 14, h * (.24 + .11 * r.random() - .05 * math.sin(n / 14 * math.pi))) for n in range(15)] + [(w, h)]; m = Image.new('L', op.size, 0); ImageDraw.Draw(m).polygon(edge, fill=255)
+        half = op.copy(); half.paste(bl, (0, 0), Image.composite(bl.getchannel('A'), Image.new('L', op.size, 0), m)); whole = bl.copy(); whole.alpha_composite(se)
+        for n, im in (('half', half), ('whole', whole)): tone(im, k).resize((w * PX // BIG, h * PX // BIG), Image.LANCZOS).save(f'{out}mouth-{i}-{n}.webp', 'WEBP', quality=90)
+    for n, im in zip(('crack-dry', 'crack-swollen', 'crack-fallen', 'cart-loaded', 'cart-empty'), f[9:]): (tone(im, 1.04) if n[1] == 'r' else im).resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=90)
 
 def plan():
     z = 10; im = Image.new('RGB', (W * z, H * z), '#8b8a4c'); d = ImageDraw.Draw(im); P = lambda q: [(a * z, b * z) for a, b in q]; os.makedirs('test/quarry', exist_ok=True)
@@ -283,7 +342,10 @@ def plan():
     for x, y, r in taken: d.ellipse([(x - r) * z, (y - r) * z, (x + r) * z, (y + r) * z], outline='#d33')
     im.save('test/quarry/plan.png')
 if __name__ == '__main__':
+    if 'under' in sys.argv: print([(o['t'], o['x'] - 3, o['y'] - 3) for o in under]); sys.exit()
     if 'plan' in sys.argv: plan(); sys.exit()
+    if 'bits' in sys.argv: bits(); sys.exit()
+    if 'rooms' in sys.argv: rooms(); sys.exit()
     data()
     if 'data' in sys.argv: sys.exit()
     j, at = jobs(); files = T.draw(APP, j); print('drawn', flush=True); want = [a for a in sys.argv[1:] if re.fullmatch(r'\d-\d', a)]

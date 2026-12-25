@@ -111,6 +111,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Gossip.lay(zone)
 	Lamps.lay(self, zone)
 	Hush.lay(self, zone)
+	Quarry.lay(self, zone)
+	Burrow.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
 	Glassworks.lay(self, zone)
@@ -210,6 +212,7 @@ func _physics_process(dt: float) -> void:
 
 	Spells.update_spells(dt)
 	_hazards(dt)
+	Mates.update(dt, zone)
 	Creatures.update(dt, zone)
 	Troubles.update(dt)
 	var alive := []
@@ -245,6 +248,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Homes.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
 		var di := Settle.near_door(player.position)
@@ -280,6 +284,8 @@ func _physics_process(dt: float) -> void:
 	Hush.update(dt)
 	Cellar.update(dt)
 	Homes.update(dt)
+	Quarry.update(dt)
+	Burrow.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -304,6 +310,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Archive.waystone_back(zone.id)
 	if way.is_empty(): way = Lamps.wake_at(zone.id)
 	if way.is_empty(): way = Hush.wake_at(zone.id)
+	if way.is_empty(): way = Quarry.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))

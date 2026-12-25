@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cnqqkbrcu8e82"
+
+[deps]
+
+files=["res://i18n/quarry.en.translation", "res://i18n/quarry.es.translation"]
+
+source_file="res://i18n/quarry.csv"
+dest_files=["res://i18n/quarry.en.translation", "res://i18n/quarry.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

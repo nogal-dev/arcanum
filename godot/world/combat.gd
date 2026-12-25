@@ -334,6 +334,12 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Cellar.is_stand_in(e):
 		Cellar.hit(e, el)
 		return
+	if Quarry.is_stand_in(e):
+		Quarry.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))
+		return
+	if Burrow.is_stand_in(e):
+		Burrow.hit(e, el, String(opts.get("form", "")))
+		return
 	if Hush.is_stand_in(e):
 		Hush.hit(e, el)
 		return
@@ -347,6 +353,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return
 	Bestiary.struck(e, el)
+	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return
 	# your magic from higher ground hits harder (v0.68)

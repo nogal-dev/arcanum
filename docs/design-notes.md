@@ -310,7 +310,7 @@ The owner spent the weekend thinking about where the game goes; almost every ide
 
 ### More guilds (owner, 23 December; decided, not built)
 
-Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed. **Changed by the owner on 24 December:** the adventurers do not take an evil mage, and throw you out if you become one; the counterpart is one guild of thieves and assassins in the outlaws' town. Artificers and cartographers take anyone. **Also from the owner that day:** companions you win over and take with you as a party, only on some of the adventurers' jobs; hunting contracts for beasts; and one mission shared by both guilds, about a comrade who was left behind (`docs/gremios-historias.md`).
+Adventurers and artificers: `docs/gremios.md` keeps what the owner decided apart from what is only proposed. **Changed by the owner on 24 December:** the adventurers do not take an evil mage, and throw you out if you become one; the counterpart is one guild of thieves and assassins in the outlaws' town. Artificers and cartographers take anyone. **Also from the owner that day:** companions who go with you as a party, only on some of the adventurers' jobs, one chosen between two at each promotion (ranks D, C, B, A and S: 25 December); a branch of the guild in Hollowmere, where you can go from D to C at most (25 December); hunting contracts for beasts; and one mission shared by both guilds, about a comrade who was left behind (`docs/gremios-historias.md`).
 
 ### Dungeons of our own (owner, 20 December)
 

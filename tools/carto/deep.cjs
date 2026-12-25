@@ -8,7 +8,7 @@ const [app, pxs, ...names] = process.argv.slice(2), px = +pxs, DIR = 'test/deep/
   const c = await openCarto(app);
   try {
     const v = await c.call(C => C.info().build);
-    if (!(v >= 'v987')) throw new Error(`needs Cartographer v987 or newer (this is ${v})`);
+    if (!(+v.slice(1) >= 987)) throw new Error(`needs Cartographer v987 or newer (this is ${v})`);
     for (const n of names) {
       const doc = JSON.parse(fs.readFileSync(DIR + n + '.json', 'utf8'));
       savePng(await c.call((C, d, px) => C.render(d, { px, bg: 'none' }), doc, px), DIR + n + '-walls.png');

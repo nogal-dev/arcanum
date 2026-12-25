@@ -46,7 +46,7 @@ static func ready(giver := "") -> Array:
 
 ## What a quest asks of you now: a quest with steps says the one you are on (v0.96).
 static func asks(q: Dictionary) -> String:
-	if q.goal.kind == "work" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"]: return Commission.now(q.id)
+	if q.goal.kind in ["work", "zone"] and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"]: return Commission.now(q.id)
 	return Lamps.now() if q.goal.kind == "lamps" and Save.d.quests.get(q.id, {}).get("state", "") in ["active", "ready"] else q.desc
 
 
@@ -89,6 +89,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
+	var quarry := QuarryTalk.talk(npc_id, n, close, reopen)
+	if not quarry.is_empty(): return quarry
 	var hush := HushTalk.talk(npc_id, n, close, reopen)
 	if not hush.is_empty(): return hush
 	var up := Homes.talk(npc_id, n, close)

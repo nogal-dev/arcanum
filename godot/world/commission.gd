@@ -13,6 +13,7 @@ static func now(id: String) -> String:
 		WireData.QUEST: return Wireworks.now()
 		KilnData.QUEST: return Kilns.now()
 		HushData.QUEST: return Hush.now()
+		QuarryData.QUEST: return Quarry.now()
 	return Foundry.now()
 
 

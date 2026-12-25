@@ -729,6 +729,7 @@ func _art() -> void:
 		await t.step(4)
 		Grip.press()
 		await t.step(4)
+	await t.step(30)      # (the book goes to the belt first)
 	t.check(Grip.pushing() and Run.P.pose == "push", "both hands on the cart (%s)" % Run.P.pose)
 
 

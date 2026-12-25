@@ -157,22 +157,23 @@ def picture(name, worn):
     im.convert('RGB').save(f'godot/assets/deep/{name}.webp', quality=88)
 
 
-rects = solids()
-cells = [1 if LEDGE[0] <= x < LEDGE[2] and y < LEDGE[3] else 0 for y in range(H) for x in range(W)]
-json.dump({'img': 'res://assets/deep/floor.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': [],
-           'heights': {'w': W, 'h': H, 'cells': cells, 'open': '', 'ramps': [], 'diag': {}}},
-          open('godot/zones/deep.json', 'w'), separators=(',', ':'))
-if APP: picture('floor', [(p, w * .45) for p, w in LINES] + [([(9, 59.8), (41, 59.8)], 1.2), ([(75, 48), (75, 59)], 1.0)])
-shore()
-print(len(rects), 'boxes of rock')
+if __name__ == '__main__':
+    rects = solids()
+    cells = [1 if LEDGE[0] <= x < LEDGE[2] and y < LEDGE[3] else 0 for y in range(H) for x in range(W)]
+    json.dump({'img': 'res://assets/deep/floor.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': [],
+               'heights': {'w': W, 'h': H, 'cells': cells, 'open': '', 'ramps': [], 'diag': {}}},
+              open('godot/zones/deep.json', 'w'), separators=(',', ':'))
+    if APP: picture('floor', [(p, w * .45) for p, w in LINES] + [([(9, 59.8), (41, 59.8)], 1.2), ([(75, 48), (75, 59)], 1.0)])
+    shore()
+    print(len(rects), 'boxes of rock')
 
-# the Stoneheart's hall, under the slab (data/heart_data.gd)
-W, H = 46, 48
-LINES = [([(23, 38), (23, 49)], 2.8)]
-CIRCLES = [(23, 23, 17.4), (9, 14, 4), (38, 31, 4), (34, 8, 3.4)]
-BOXES, STEADY, LEDGE, GAP = [], [], (0, 0, 0, 0), [(-90, 0), (-90, 9)]
-NOISE = [rng.uniform(-1, 1, (H // 3, W // 3)), rng.uniform(-1, 1, (H, W))]
-rects = solids()
-json.dump({'img': 'res://assets/deep/heart.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': []}, open('godot/zones/deepboss.json', 'w'), separators=(',', ':'))
-if APP: picture('heart', [([(23, 47), (23, 34)], 1.3)])
-print(len(rects), 'boxes of rock in the hall')
+    # the Stoneheart's hall, under the slab (data/heart_data.gd)
+    W, H = 46, 48
+    LINES = [([(23, 38), (23, 49)], 2.8)]
+    CIRCLES = [(23, 23, 17.4), (9, 14, 4), (38, 31, 4), (34, 8, 3.4)]
+    BOXES, STEADY, LEDGE, GAP = [], [], (0, 0, 0, 0), [(-90, 0), (-90, 9)]
+    NOISE = [rng.uniform(-1, 1, (H // 3, W // 3)), rng.uniform(-1, 1, (H, W))]
+    rects = solids()
+    json.dump({'img': 'res://assets/deep/heart.webp', 'w': W * T, 'h': H * T, 'rects': rects, 'circles': []}, open('godot/zones/deepboss.json', 'w'), separators=(',', ':'))
+    if APP: picture('heart', [([(23, 47), (23, 34)], 1.3)])
+    print(len(rects), 'boxes of rock in the hall')

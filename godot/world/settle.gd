@@ -126,7 +126,7 @@ static func _door(node: Node2D, it: Dictionary) -> void:
 ## The door you can open or close from p (its index), or -1.
 static func near_door(p: Vector2) -> int:
 	for i in doors.size():
-		if not doors[i].at_hand(Run.P): continue
+		if not doors[i].at_hand(Run.P) or doors[i].cloth: continue
 		if p.distance_to(doors[i].middle()) < Door.NEAR and (not doors[i].open or doors[i].clear()): return i
 	return -1
 
@@ -240,6 +240,8 @@ class Door extends Node2D:
 	var storey := 0  # the floor it is on, in a house with several
 	var sill := false  # up there, but giving onto the street behind (the hill is higher there)
 	var of := {}  # the town house it belongs to
+	var cloth := false  # no leaf: a blanket hangs in the doorway, and you go through it
+	var _sway := 0.0
 	var _k := 0.0  # 0 closed, 1 open
 	var _leaf: Texture2D
 	var _jambs: Texture2D
@@ -288,7 +290,22 @@ class Door extends Node2D:
 		_shut.collision_layer = 0 if open else on
 		_wide.collision_layer = on if open else 0
 
+	## Its leaf is gone (Greystone Quarry, v0.117).
+	func hang() -> void:
+		cloth = true
+		open = true
+		locked = false
+		_k = 1.0
+		_solid()
+		queue_redraw()
+
 	func _process(dt: float) -> void:
+		if cloth:
+			# pushed aside by whoever goes through, and back a little past its place
+			var p: Vector2 = transform.affine_inverse() * Run.P.position / TroubleArt.TILE - Vector2(.5, .5) if Run.P != null else Vector2(9, 9)
+			var to := signf(p.y) * -.55 * smoothstep(1.1, .2, p.length())
+			_sway = lerpf(_sway, to, minf(1, dt * 9))
+			if p.length() < 5: queue_redraw()
 		var k := move_toward(_k, 1.0 if open else 0.0, dt / SWING)
 		if k != _k:
 			_k = k
@@ -299,11 +316,38 @@ class Door extends Node2D:
 		var s := Vector2.ONE * TroubleArt.SCALE
 		var hinge := Vector2(piece.hinge.x, piece.hinge.y) * TroubleArt.TILE
 		var corner: Vector2 = -Vector2.ONE * float(piece.margin) * TroubleArt.TILE  # the pictures have a margin round the square
+		if cloth:
+			draw_set_transform(corner, 0, s)
+			draw_texture(_jambs, Vector2.ZERO)
+			draw_set_transform(Vector2.ZERO)
+			_draw_cloth()
+			return
 		draw_set_transform(hinge, smoothstep(0.0, 1.0, _k) * PI / 2, s)
 		draw_texture(_leaf, (corner - hinge) / TroubleArt.SCALE)
 		draw_set_transform(corner, 0, s)
 		draw_texture(_jambs, Vector2.ZERO)
 		draw_set_transform(Vector2.ZERO)
+
+	## A blanket seen from above: its folds along the lintel, and its lower edge out to the side it is pushed to.
+	func _draw_cloth() -> void:
+		var top := PackedVector2Array()
+		var low := PackedVector2Array()
+		for i in 25:
+			var u := i / 24.0
+			var fold := sin(u * 31.0) * 2.4 + sin(u * 13.0 + 1.0) * 1.6
+			var away := _sway * sin(u * PI) + sin(Run.time * 1.3 + u * 5) * .02
+			top.append(Vector2(lerpf(5, 43, u), 22.5 + fold * .6))
+			low.append(Vector2(lerpf(5, 43, u), 25.5 + fold + away * TroubleArt.TILE))
+		var back := low.duplicate()
+		back.reverse()
+		draw_colored_polygon(top + back if absf(_sway) < 2 else top, Color("#7d4a3a"))
+		for k in [.3, .7]:
+			var stripe := PackedVector2Array()
+			for i in 25: stripe.append(top[i].lerp(low[i], k))
+			draw_polyline(stripe, Color("#c79a5a", .85), 1.6, true)
+		draw_polyline(top, Color("#2b1a14"), 1.8, true)
+		draw_polyline(low, Color("#2b1a14"), 1.8, true)
+		for i in [0, 24]: draw_line(top[i], low[i], Color("#2b1a14"), 1.8, true)
 
 	func _draw_label() -> void:
 		if Run.quiet or not Run.talk_to.begins_with("door:") or Settle.doors.find(self) != int(Run.talk_to.substr(5)): return

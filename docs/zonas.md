@@ -46,7 +46,7 @@ Puede cambiar de lugar.
 | Rimewater | El pozo de Ilse | Corazón de escarcha | El lago helado |
 | Alto del Sol | — | — | La torre del Alba, la runa de la roca, la puerta de la capital |
 | Gallows Crag | — | — | La torre en ruinas y las catacumbas, dos runas |
-| Hollowmere | La casa de Pell | — | Las cuatro salidas, seis vecinos |
+| Hollowmere | La casa de Pell | — | Las cuatro salidas, seis vecinos. **Nuevo:** la sucursal del gremio de aventureros (dueño, 25 de diciembre; `gremios-historias.md`) |
 
 ## Las otras tres: material de partida (propuesta mía, sin decidir)
 
@@ -83,7 +83,7 @@ La forma, según cómo se recorre. Andando se hacen unas cuatro casillas por seg
 
 1. Diseñar las otras tres de Hollowmere, con su encargo de piezas. **Hecho el 24 de diciembre:** las cuatro tienen plan, plano y sus piezas encargadas.
 2. Montarlas de una en una: **la cantera** (`zona-cantera.md`), la marisma, el Camino de Ceniza y, **la última, Stormcrag,** que es la única que pide más alturas de las que hay (dejado a mi elección por el dueño). La lluvia de la ceniza llega con ella.
-3. **Hollowmere,** la última de las cercanas: sus casas esperan a los segundos pisos del Cartógrafo.
+3. **Hollowmere,** la última de las cercanas: sus casas esperan a los segundos pisos del Cartógrafo. Hay que guardar sitio a la sucursal de los aventureros.
 4. Rimewater, el Alto y Gallows Crag.
 
 **Piezas que ya hay y servirán:** la muralla de ciudad medio derruida (Cartógrafo v1032): gastada, se anda por arriba y le faltan almenas; derruida, la casilla cae y se pasa por la brecha. Vale para un castillo en ruinas y para el trozo de muralla del pueblo propio (`asentamiento.md`). Los tramos en diagonal no se pueden derruir.

@@ -1181,6 +1181,7 @@ void fragment() {
 		if DeepHeart.on(Run.zone): return DeepHeart.lights().slice(0, MAX)
 		if Archive.on(Run.zone): return Archive.lights().slice(0, MAX)
 		if Cellar.on(Run.zone): return Cellar.lights().slice(0, MAX)
+		if Burrow.on(Run.zone): return Burrow.lights().slice(0, MAX)
 		if not Forge.on(Run.zone):
 			# a dark place that isn't the Forge: your own light, and those you make
 			return ([[Run.P.position, Run.P.position, 520.0, -1.0]] + Hearth.lights()).slice(0, MAX)

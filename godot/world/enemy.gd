@@ -14,7 +14,12 @@ var tier := "normal"
 var ename := ""
 var dmg := 0.0
 var atk_idx := 0
-var steer := 0
+## Whom it goes for when somebody fights beside you (world/mates.gd), when you last made it angry, and the points it is on
+## its way through, minding nobody who isn't in its way.
+var prey: Body = null
+var after: Body = null
+var angry := -99.0
+var march: Array = []
 ## The stand-in for a trouble (v0.54): not a creature at all.
 var trouble := ""
 ## Elites and bosses: resistance built up to each kind of control.

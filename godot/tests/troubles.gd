@@ -389,7 +389,7 @@ func _rocks() -> void:
 	await t.step(140)
 	await _shut(60)
 	await t.shot("v059-rocks-cleared.png")
-	t.check(Quests.talk("dunstan", func(): pass, func(): pass).text == tr(Troubles.def("rockslide").memory.soon.earth), "Dunstan remembers the earth")
+	t.check(Quests.talk("dunstan", func(): pass, func(): pass).text.begins_with(tr(Troubles.def("rockslide").memory.soon.earth)), "Dunstan remembers the earth")
 
 
 func _rocks_bound() -> void:

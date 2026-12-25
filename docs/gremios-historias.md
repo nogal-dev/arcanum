@@ -18,54 +18,112 @@ Casi todos tienen ya cómo funcionan (rangos, sede, tipos de encargo). Lo que no
 
 ## Aventureros: la cacería grande
 
-**Rehecho el 24 de diciembre.** La primera versión ponía la historia del quinto como la principal del gremio, y al dueño no le convenció: es una misión normal, no algo propio de aventureros, y no se sabía quién era el grupo ni por qué lo investigabas tú.
+**Al dueño le parece bien la cacería grande como historia principal** (25 de diciembre). La primera versión ponía ahí la historia del quinto, y no le convenció: era una misión normal, no algo propio de aventureros.
 
 **Dicho por el dueño:**
-- La historia del quinto le gusta como **misión compartida con el gremio de ladrones y asesinos** (más abajo).
+- La historia del quinto, como **misión compartida con el gremio de ladrones y asesinos** (más abajo).
 - **Contratos de cazador,** para acabar con bestias.
-- **Compañeros con los que formar un grupo,** solo para algunas misiones del gremio.
+- **Rangos D, C, B, A y S** (25 de diciembre).
+- **Tu grupo se forma con los rangos** (25 de diciembre). Cada ascenso es una misión de sello rojo, a la que hay que ir acompañado, y al acabarla eliges a **un miembro permanente entre dos.** Nada de los mismos cuatro para todo el mundo.
+- **Nadie del mejor grupo del gremio se une a ti cuando empiezas.** No tiene sentido.
+- **El nombre del mejor grupo está por decidir.** Ni «los Cinco» ni los cuatro que propuse le gustan (Los Sin Tumba, Rompeinviernos, La Última Ronda, Colmillo Rojo). Aquí se usa «los Sin Tumba» solo para entenderse.
+- **El nombre de tu grupo lo pones tú,** al volver del primer ascenso.
+- **Los compañeros que no eliges siguen en el gremio** y te los encuentras. Cómo, ya se verá.
+- **Una sucursal en Hollowmere** (más abajo).
+- **Las misiones de los ascensos no se plantean todavía.** Las de aquí son ideas sueltas.
 
 Lo demás es propuesta.
 
 ### Quién es quién
 
 - **El maestre.** Viejo cazador, le falta un brazo y quiere dejar el puesto antes de que se le note. Se le llama maestre a secas, para no confundirlo con el Gran Maestro de las torres.
-- **Los Cinco.** El mejor grupo del gremio, los únicos con chapa negra. Todo el mundo los conoce y tiene su historia favorita de ellos. **Los llaman los Cinco y en la mesa hay tres.** Al principio no saben ni cómo te llamas; luego se te adelantan en un encargo; al final compiten contigo.
-- **Los tuyos.** Cuatro a los que nadie elige: la guerrera, el arquero, la sanadora y el pícaro. No tienen nada que ver con los Cinco, menos una.
+- **Los Sin Tumba** (nombre provisional). El mejor grupo del gremio, los únicos de rango S. Se lo pusieron de jóvenes, por fanfarrones: a ninguno de los suyos lo iban a enterrar. Eran cinco. Hoy hay tres, y en la sala se canta la canción de cómo murió otro. Al principio no saben ni cómo te llamas; luego se te adelantan en un encargo; al final compiten contigo.
+- **Iskra** (nombre provisional). Lleva la sucursal de Hollowmere. Fue de los Sin Tumba y lo dejó.
 
-### Tu grupo
+### La sucursal de Hollowmere
+
+**Idea del dueño, 25 de diciembre. Decidido:**
+
+- **El gremio tiene una sucursal en Hollowmere,** y puedes conocerlo ya allí, si quieres.
+- **Allí solo se llega hasta la C.** Aprobado ese ascenso, te dicen que para seguir hay que ir al cuartel general, en la capital.
+
+**Propuesta:**
+
+- **En el Hogar Tranquilo, la posada de Ysolde.** Una mesa, un tablón en la pared de fuera y un patio detrás para la prueba de entrada. Ysolde ya dice que no le quedan habitaciones: una se la ha quedado el gremio.
+- **La lleva Iskra** (nombre provisional), que fue de los Sin Tumba. Quien no quiere cruzarse con ellos no trabaja en la sala donde beben: se va al pueblo más lejano. Te hace la prueba, te apunta y te examina para la C, y no te cuenta quién fue. **Lo descubres en la capital,** el día en que oyes la canción y sale su nombre.
+- **Pocos papeles, y de por aquí:** cosas de las cuatro zonas de alrededor.
+- **Brida y Gorm paran allí,** así que los conoces antes de tener que elegir.
+- **Quien no pase por la sucursal** entra directamente en la capital, y allí se puede hacer todo.
+- **Al volver a Hollowmere más adelante,** ella sigue, y con lo que ya sabes la conversación es otra.
+
+**Lo que mueve:**
+
+- **Tobin.** Sus cuatro encargos de hoy (doce criaturas, un guardián, una mazmorra, los cuatro guardianes) son justo lo que colgaría un gremio. Propongo que sigan siendo suyos y que sea él quien cuelgue papeles en el tablón, y te mande allí: «Yo no doy abasto. Esa gente vive de esto».
+- **El dinero llega antes,** ya en Hollowmere, y allí tiene que haber en qué gastarlo.
+- **Se construye cuando se rehaga Hollowmere,** la última de las zonas cercanas. Hay que guardarle el sitio.
+
+### Los rangos y los ascensos
+
+La chapa lleva la letra. Entras en la D con una prueba a solas, en el patio de la sucursal o en el foso de la capital.
+
+| Ascenso | La misión de sello rojo (idea suelta) | Quién se une: eliges a uno |
+|---|---|---|
+| D a C, en Hollowmere o en la capital | La Sorda, en la cantera | **El que va delante:** Brida o Gorm |
+| C a B | El rastro de la Andariega | **El que ayuda de lejos:** Silas o Ulla |
+| B a A | La liberación del pueblo (`asentamiento.md`) | **El que resuelve:** Renn o Vesna. Los conoces allí dentro |
+| A a S | La cacería grande | Nadie nuevo, o alguien de los Sin Tumba si su grupo se ha roto. Ahora sí tiene sentido: ya eres de los suyos |
+
+- **Cada pareja hace el mismo papel de dos maneras distintas.** Elijas a quien elijas, el grupo funciona, y salen ocho grupos posibles.
+- **Los pruebas antes de elegir.** En los dos primeros ascensos van contigo los dos, y cada uno resuelve un momento a su manera. Decides al volver, en la mesa.
+- **En la liberación llegas ya con dos,** uno que aguanta delante y otro más, que es lo que pidió el dueño para esa misión.
+- **Al que no eliges no se lo traga la tierra.** Entra en otro grupo y lo sigues viendo en la sala. **Uno de ellos acaba ocupando un sitio en los Sin Tumba.**
+- **Si el pueblo lo liberaste con tu torre** y sin los aventureros, Renn y Vesna viven allí, y el ascenso a la A es otra misión roja, por pensar.
+
+| | Quién es | Qué hace con tu magia | Qué lleva encima |
+|---|---|---|---|
+| **Brida,** humana | Escudo grande. Detrás de ella no pasa nada | El hechizo que lanzas a su escudo lo suelta ella con el siguiente golpe | Nació en el pueblo de los forajidos. Te lo calla hasta que vais a liberarlo |
+| **Gorm,** orco | Maza. Lento, y no lo mueve nadie | Lo que está helado o agrietado, lo parte | Fue verdugo. Cuenta las bestias que mata para no contar lo otro |
+| **Silas,** elfo | Arquero | Con niebla o a oscuras no falla: dispara de oído | Se está quedando ciego y no se lo ha dicho a nadie |
+| **Ulla,** enana | Trampera. No dispara: prepara el sitio | Tú empujas a la bestia, con viento o con agua, y ella ya ha puesto el cepo | Una bestia con nombre mató a su hermano. No perdona que sueltes a ninguna |
+| **Renn,** mediano | Ladrón de la casa grande. Os abre la puerta | Si levantas niebla o arena, aparece detrás | Quiere salir de allí, y allí no se olvidan |
+| **Vesna,** humana | Cura a los forajidos porque la obligan | Levanta a quien cae. Con agua o con plantas, sus remedios llegan más lejos | Fue quien curó al quinto. Sabe cosas |
+
+Los nombres son provisionales; ninguno está usado en el juego.
+
+### Cómo funciona el grupo
 
 **La norma de la casa: «Se vuelve con quien se sale».** Es lo único por lo que te quitan la chapa sin discutir.
 
-- **Solo en los encargos con sello rojo,** que no se pueden coger a solas. Lo demás lo haces por tu cuenta, como siempre.
-- **Llevas a dos.** Con más no se vería nada en la pantalla. Quedas con ellos cerca del sitio y no te siguen por el mapa, igual que en el asalto al pueblo (`asentamiento.md`).
-- **Se unen de uno en uno,** cuando has hecho con cada cual algo que le importa.
-- **Aprovechan lo que haces tú.** Sin tu magia pegan poco. Si congelas algo, la guerrera lo parte; si lo electrizas, el arquero no falla; si levantas niebla, el pícaro aparece detrás. Así el poder sigue siendo la magia, y elegir a quién llevas depende de tus elementos.
+- **Solo en los encargos de sello rojo.** Lo demás lo haces por tu cuenta, como siempre.
+- **Vais todos los que seáis: tú y hasta tres.** Hay que probar que con tres se vea bien la pantalla. Quedas con ellos cerca del sitio y no te siguen por el mapa.
+- **Sin tu magia pegan poco.** Aprovechan lo que haces tú. El poder sigue siendo la magia, y a quién elegir depende de tus elementos.
 - **Tienen opinión.** Lo que decides delante de ellos se queda, y alguno puede irse.
+- **El nombre del grupo lo pones tú,** al volver del primer ascenso, como el de los hechizos y el de tu pueblo.
 - **Una mesa en la sala.** Empieza con una silla, la tuya.
-
-| | Qué pasa con ella o con él | Con qué se cruza |
-|---|---|---|
-| Guerrera | Nació en el pueblo de los forajidos y no se lo ha dicho a nadie | Por eso va siempre en la liberación |
-| Arquero | Se está quedando ciego. Lo descubres cuando dispara a donde no hay nada. De oído sigue acertando | Las cacerías |
-| Sanadora | Era de los Cinco y se fue sin decir por qué. En la sala creen que dejó morir a uno | La misión del quinto |
-| Pícaro | Viene del gremio de ladrones, y allí no se olvidan | Los ladrones y asesinos |
 
 ### La historia
 
 **Una bestia tan grande que es un sitio.** Es vieja, tiene un bosque en el lomo y ha echado a andar. Nombre provisional: la Andariega.
 
-**1. Madera: las bestias están donde no deben.** Entras el día en que los Cinco arrastran una bestia por la puerta de la capital, con la gente gritando sus nombres. Tus primeras cacerías salen bien, pero en todas hay algo que no encaja: la que vive en lo hondo ha subido, la de la marisma va tierra adentro. En la sala hay un mapa con un alfiler por cada una. Los pones tú, y un día ves que **todas van hacia el mismo lado.**
+**Rango D: las bestias están donde no deben.** Tus primeras cacerías salen bien, pero en todas hay algo que no encaja: la que vive en lo hondo ha subido, la de la marisma va tierra adentro. En Hollowmere parece cosa del valle.
 
-**2. Cobre: las charcas.** Buscáis el rastro de lo que las mueve, y no hay ninguno. Hasta que uno de los tuyos se fija en las charcas redondas que hay por medio mundo, y en las que tú mismo te has parado: **son huellas, de la última vez que pasó.** Están en fila, así que dicen por dónde va a pasar ahora. El camino de la piedra es tan recto y tan ancho porque lo abrió ella.
+**Al llegar a la capital,** los Sin Tumba están arrastrando una bestia por la puerta, con la gente gritando sus nombres. En la sala hay un mapa con un alfiler por cada una que ha aparecido. Pones los tuyos, y ves que **todas van hacia el mismo lado.**
 
-**3. Plata: el pueblo.** Es la liberación, que ya estaba decidida (`asentamiento.md`). Queda justo en ese camino.
+**Rango C: el rastro.** Buscáis huellas de lo que las mueve, y no hay ninguna. **Las hay, y todo el mundo las conoce: son los hoyos del camino de la piedra.** Hay uno cada poco, primero a un lado y luego al otro, desde la cantera. Los canteros dicen que de ahí se sacó la tierra para hacer la calzada. Es al revés: ella aplanó el terreno al pasar, y siglos después alguien puso losas encima.
 
-**4. Negra: la cacería.** Llega. El gremio entero sale a por ella, y no se defiende nada: se va a buscarla. **Se sube por una pata con tu grupo, y el lomo es una zona,** con su bosque, sus charcas y lo que vive en él. Cuando da un paso, todo se inclina.
+- **Vistos de uno en uno no dicen nada.** Ha pasado mucho tiempo: uno tiene agua, otro juncos, otro está seco y con la hierba más verde, y en otro hay un redil.
+- **Se descubre andando.** Silas lo sabe porque el suelo suena hueco; Ulla, porque conoce una pisada. Izquierda, derecha, izquierda, derecha.
+- **Vuelve por donde vino.** Por eso el rastro dice por dónde va a pasar ahora.
+
+**Rango B: el pueblo.** Es la liberación. Queda justo en ese camino.
+
+**Rango A: la cacería.** Llega. El gremio entero sale a por ella, y no se defiende nada: se va a buscarla. **Se sube por una pata con tu grupo, y el lomo es una zona,** con su bosque, sus charcas y lo que vive en él. Cuando da un paso, todo se inclina.
 
 **Arriba entiendes que no huyen de ella: la siguen.** Está muriéndose, y va al sitio donde murieron las suyas. Es lo que pasa con las ballenas de verdad: donde cae una, cientos de animales viven de ella durante décadas.
 
-**La norma, contigo.** Al ponerse en pie, uno de los tuyos se queda al otro lado. Volver a por él te hace perder el sitio, y con él la salida que estabas buscando. Si no vuelves, no vuelve. Es lo mismo que les pasó a los Cinco, y ahora te toca a ti.
+**La norma, contigo.** Al ponerse en pie, uno de los tuyos se queda al otro lado. Volver a por él te hace perder el sitio, y con él la salida que estabas buscando. Si no vuelves, no vuelve. Es alguien a quien elegiste tú, y es lo mismo que les pasó a los Sin Tumba.
+
+**Tu grupo empuja.** Ulla y Gorm vienen a matarla. Silas oye que el corazón se le para y te lo dice antes que nadie. Según a quién elegiste, un final cuesta más que otro.
 
 ### Cómo acaba
 
@@ -75,7 +133,7 @@ Lo demás es propuesta.
 | **Acompañarla** (lo difícil) | La cacería se vuelve escolta. La proteges de las bestias que quieren comérsela y de los tuyos, que venían a cobrar | Se conoce el valle donde van a morir, al que no había llegado nadie. Las bestias se van con ella. No hay trofeo, y medio gremio no te lo perdona |
 | **Venderla viva** (lo malo) | Lo propone quien lleva las cuentas: tarda meses en morir, y cada placa vale una casa. Se le monta un campamento encima | Nadie pasa hambre ese invierno y el barrio se hace rico. Se la oye desde lejos hasta que deja de andar |
 
-**Después, el maestre se retira y tú dices quién le sigue:** la guerrera, el jefe de los Cinco o quien haya quedado. No tú: bastante tienes con una torre y un pueblo.
+**Después, el maestre se retira y tú dices quién le sigue:** el jefe de los Sin Tumba, Iskra o uno de los tuyos. No tú: bastante tienes con una torre y un pueblo.
 
 **Quien no es de ninguna torre** tiene aquí su historia grande, tan larga como la de una torre.
 
@@ -91,46 +149,55 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 | La que Vuelve | Camino de Ceniza | La matas y al día siguiente está otra vez. Hay que encontrar las brasas de donde nace | Cada vez nace un poco más lejos |
 | El Viejo Verde | Un bosque | Un ciervo con un huerto en el lomo. Donde duerme, brota todo. Lo quieren muerto por los cuernos, y sin él se seca el valle | Se cayó de arriba: lleva las mismas plantas que ella. Si lo dejaste vivo, te enseña por dónde se sube |
 
-**Rangos:** chapa de madera, de cobre, de plata y negra. La negra no lleva nombre, porque ya no hace falta.
-
 ### Lo que convendría dejar puesto ya
 
-**Una charca redonda en cada zona que se rehace,** sin que nadie la explique. Cuesta muy poco ahora, y el día que se sepa qué son, llevarán ahí desde el principio. Sin preguntar al dueño no se pone.
+**Corregido el 25 de diciembre.** Yo había propuesto una charca en cada zona. El dueño vio el fallo: si anda, no deja una o dos huellas, deja doscientas. Y si anda en línea, tampoco pasa por las cuatro zonas.
+
+- **El rastro va solo por su camino,** el de la piedra, que sale de la cantera hacia la capital. En la marisma, la ceniza y Stormcrag no hay nada que poner.
+- **Y ahí va entero.** A ojo, con las proporciones de un elefante y un lomo de unas 100 casillas: huellas de unas 11 casillas de ancho, una cada 20, a un lado y a otro.
+- **En la cantera van tres** (dueño, 25 de diciembre), junto al trozo de calzada que ya está dibujado, al noreste: una seca y con la hierba más verde, otra con agua y otra con juncos. Casi redondas, y por delante aún se les adivinan los dedos. Están preparadas y entran en el mapa después de la v0.117. El resto llega con el mapa del camino de la piedra, que no existe todavía: tiene que seguir la cuenta, un lado y otro.
 
 ## El quinto: una misión para los dos gremios
 
 **Idea del dueño, 24 de diciembre,** a partir de la mía: la misma historia, y cada gremio te la encarga por un motivo contrario. Los detalles son propuesta.
 
-**Qué pasó.** Los Cinco fueron a por una bestia, y a uno lo hirieron en una pierna. **Se quedó porque quiso, para que salieran los demás, y ellos juraron volver a por él. No volvieron.** En la sala dijeron que lo habían visto morir: decir la verdad les costaba la chapa. Esperó tres noches. Lo encontraron los forajidos, y hoy es el jefe del gremio de ladrones y asesinos. Así que las dos versiones son verdad a medias.
+**Qué pasó.** Los Sin Tumba fueron a por una bestia que les venía grande. **Uno se quedó porque quiso, para que salieran los demás, y ellos juraron volver a por él. No volvieron.** En la sala contaron que lo habían visto morir, y por aquella cacería les dieron la S.
+
+**Pero salió él solo.** Llegó a la capital un mes después, de noche, y en la sala estaban de fiesta: **cantaban la canción de su muerte.** Escuchó hasta el final desde la puerta y se fue. Hoy es el jefe del gremio de ladrones y asesinos. Así que cada versión es verdad a medias: se quedó a propósito, y lo dejaron.
 
 | | Aventureros | Ladrones y asesinos |
 |---|---|---|
-| Quién te lo encarga | El maestre, a solas | El jefe, cuando ya se fía de ti |
-| Por qué ahora | Aparece la chapa del muerto en la casa grande, al liberar el pueblo. Nadie la había perdido: estaba bien cuidada | Uno de los Cinco va a ser el próximo maestre, y no lo soporta |
+| Quién te lo encarga | El maestre, a solas. Nunca se lo creyó del todo | El jefe, cuando ya se fía de ti |
+| Por qué ahora | Al liberar el pueblo aparece, en la casa grande, una copia de la canción **corregida a mano:** «no fue así». El maestre conoce esa letra | Uno de los Sin Tumba va a ser el próximo maestre, y no lo soporta |
 | Por qué tú | La encontraste tú, y eres de los pocos que no les deben nada | Puedes acercarte a ellos sin que sospechen |
 | Qué te pide | La verdad: ¿se quedó o lo dejaron? | Que paguen |
 
-**Cómo se averigua, del lado de los aventureros.** Los tres lo cuentan igual, con las mismas palabras, y así no cuenta nadie lo que ha vivido. Vas al sitio: no hay huesos, y sí los restos de tres hogueras, una por noche. La sanadora habla solo si es de tu grupo y se fía de ti: ella sí volvió, sola y una semana tarde. No quedaba nadie.
+**Cómo se averigua, del lado de los aventureros.** La canción la oyes en la sala de la capital desde el primer día, y las correcciones dicen dónde mirar:
+
+- **El sitio.** La canción dice que se le cayó el techo encima. Vas, y el techo sigue ahí.
+- **Los tres.** Lo cuentan igual, con las palabras de la canción. Así no cuenta nadie lo que ha vivido.
+- **Iskra,** en Hollowmere. Volvió a buscarlo ella sola, una semana tarde, y no había nadie. Ni vivo ni muerto. Por eso dejó el grupo, y no se lo ha dicho a nadie.
+- **Vesna,** si la elegiste, sabe a quién curó aquel invierno. Renn sabe cómo habla el jefe de ellos cuando bebe.
 
 **Qué haces con ello:**
 
-- **Contarlo delante de todos.** Los Cinco se acaban, y en la cacería grande mandas tú.
+- **Contarlo delante de todos.** Se acaban los Sin Tumba, y en la cacería grande mandas tú.
 - **Decírselo solo al maestre.** Los aparta sin decir por qué, y la sala te echa la culpa a ti.
-- **Callarte.** Su jefe te debe una. Es quien manda en la cacería, y arriba vuelve a dejarse a alguien.
-- **Juntarlos** (lo difícil). La sanadora va a verlo contigo. Puede acabar en la mesa o en sangre, según lo que hayáis hecho antes.
+- **Callarte.** Su jefe te debe una. Es quien manda en la cacería, y arriba vuelve a dejarse a alguien: **a quien ocupó el sitio vacío, uno de los que tú no elegiste.**
+- **Juntarlos** (lo difícil). Iskra va a verlo contigo. Puede acabar en la mesa o en sangre, según lo que hayáis hecho antes.
 
 **Del lado de los ladrones y asesinos,** te da cuatro nombres:
 
 - **Matarlos,** uno a uno, y cada uno se ha preparado de una manera.
-- **Hundirlos sin tocarlos.** Una noche clavas la prueba en su tablón. Siguen vivos, sin chapa y sin nombre. Hay a quien le parece peor.
+- **Hundirlos sin tocarlos.** Una noche clavas la canción corregida en su tablón. Siguen vivos, sin rango y sin nombre. Hay a quien le parece peor.
 - **Llevarle solo a su jefe,** y que lo arregle él.
-- **Contarle que la sanadora volvió.** No lo sabía. Tacha su nombre, y es la única vez que se le ve dudar.
+- **Contarle que Iskra volvió.** No lo sabía. Tacha su nombre, y es la única vez que se le ve dudar.
 
-**La historia grande no la necesita.** Si no la haces, los Cinco siguen siendo los mejores y mandan ellos.
+**La historia grande no la necesita.** Si no la haces, los Sin Tumba siguen siendo los mejores y mandan ellos.
 
 ## Ladrones y asesinos
 
-**El jefe es el quinto** (justo arriba). Guarda su chapa vieja en la casa grande, y si le robas la llave la encuentras. Es una tercera manera de quedarte con el gremio: hacerle saber que lo sabes.
+**El jefe es el quinto** (justo arriba). Guarda en la casa grande la canción de su muerte, corregida a mano, y si le robas la llave la encuentras. Es una tercera manera de quedarte con el gremio: hacerle saber que lo sabes.
 
 **Trabajos:**
 
@@ -185,7 +252,7 @@ Encaja con lo que ya contó el dueño (`design-notes.md` §4): primero solo los 
 | Hilo | Une |
 |---|---|
 | El quinto | Aventureros, ladrones y asesinos, y la liberación del pueblo de la luz |
-| La Andariega | Aventureros y cartógrafos: las charcas en fila se ven en su mapa, y el valle no está en ninguno |
+| La Andariega | Aventureros y cartógrafos: los hoyos del camino, vistos en su mapa, son un rastro, y el valle no está en ninguno |
 | Los textos robados | Invocadores, ladrones y Círculo (Ghast compra la primera copia) |
 | Las herramientas sin sello | Artificieros y ladrones |
 | El encargo con tu nombre | Ladrones y asesinos, y todo el daño que hayas hecho antes |
@@ -196,7 +263,8 @@ Así cada historia se ve distinta según de qué gremio seas, y hay motivo para 
 ## Cuidado con
 
 - **Que la Andariega no sea otra vez el ave de Stormcrag.** Las dos son animales enormes, y en las dos se puede elegir el animal o el dinero y la tranquilidad de la gente (`zona-stormcrag.md`). Lo que las separa: aquella está atada y se suelta, y esta se muere hagas lo que hagas. Por eso no lleva cadenas, ni ancla, ni cría.
-- **Que el quinto no sea otra vez la hermana de Thora.** En la cantera bajaron cuatro y subieron tres (`zona-cantera.md`). Este vive y te lo puede contar él, pero son dos historias de alguien a quien se dejaron. Conviene que pase tiempo entre una y otra.
+- **Que el quinto no sea otra vez Signe, la de la cantera** (`zona-cantera-misiones.md`): allí hay una chapa, golpes en una puerta y rayas en la madera. Aquí, nada de eso: este salió, vive y la prueba es una canción. Siguen siendo dos historias de alguien a quien se dejaron, y conviene que pase tiempo entre una y otra.
+- **Seis compañeros son muchos textos,** y cada partida ve tres. Para que valga la pena, los que no eliges tienen que seguir saliendo en la sala.
 - **La mecánica de los compañeros** se estrena con los canteros y el Coloso (`zona-cantera.md`). Esto va detrás.
 - **Una zona que se mueve** es nuevo. El lomo es un mapa normal y lo que pasa por debajo es un fondo; hay que probarlo antes de escribir nada más encima.
 - **Que todo acabe pasando por los ladrones.** Son cuatro de los seis hilos, y es demasiado. Si hay que soltar uno, el de las herramientas sin sello: puede comprarlas cualquiera.

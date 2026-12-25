@@ -120,6 +120,14 @@ func _ready() -> void:
 	hrow.add_child(_button(tr("From the last turn"), func(): _hush("last")))
 	hrow.add_child(_button(tr("The cellar"), func(): _hush("cellar")))
 	hrow.add_child(_button(tr("The yard"), func(): _hush("yard")))
+	# the quarry's missions (v0.117)
+	var qrow := HBoxContainer.new()
+	qrow.add_theme_constant_override("separation", 8)
+	box.add_child(qrow)
+	qrow.add_child(_label(tr("Greystone Quarry")))
+	qrow.add_child(_button(tr("The three mouths"), func(): _quarry("mouths")))
+	qrow.add_child(_button(tr("The way down"), func(): _quarry("down")))
+	qrow.add_child(_button(tr("The barrier at the pit"), func(): _quarry("held")))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -160,6 +168,11 @@ func _floors(what: String) -> void:
 	var e := Enemy.make("pebble", Vector2(720, 590), 1)
 	e.aggro = true
 	world.add_creature(e)
+
+
+func _quarry(what: String) -> void:
+	close()
+	Quarry.rehearse(world, what)
 
 
 func _hush(what: String) -> void:

@@ -2,7 +2,9 @@
 
 **Al dueño le convence en general**, y la misión principal es idea suya (24 de diciembre): los canteros trabajan en el escalón de arriba, tras una barrera, y tú les ayudas a recuperar la cantera escalón a escalón. Aquí se marca lo que es suyo y lo que propongo yo. Nombres y medidas son provisionales. Las reglas comunes están en `zonas.md`.
 
-**El mapa está montado (v0.115, 24 de diciembre).** 180×170 casillas, en tres escalones, con la roca del Cartógrafo. Se dibuja y se recorre entero; el Coloso, la mina, los bandidos, los cinceles y el derrumbe de Dunstan están en su sitio nuevo. Faltan las misiones, la gente, la barrera, el interior de las casas y los secretos, que irán llegando con sus piezas. Los bloques cortados son provisionales.
+**Las misiones, paso a paso, están en `zona-cantera-misiones.md`** (aprobadas el 25 de diciembre; la primera, hecha en la v0.117). Cambia dos cosas de lo que dice aquí: en la noche y con el Coloso sí puede morir algún cantero, y uno de los bandidos, Rook, era de los cuatro que bajaron.
+
+**El mapa está montado (v0.115, 24 de diciembre).** 180×170 casillas, en tres escalones, con la roca del Cartógrafo. Se dibuja y se recorre entero; el Coloso, la mina, los bandidos, los cinceles y el derrumbe de Dunstan están en su sitio nuevo. Desde la v0.117 están la gente, la barrera, el interior de las casas y la primera misión; las demás y los secretos irán llegando con sus piezas. Los bloques cortados son provisionales.
 
 - **Al norte del escalón alto solo se llega desde arriba:** dos derrumbes lo cortan. De ahí se sale saltando al escalón de abajo.
 - **El plano inclinado está enterrado** en sus tres rampas.
@@ -185,6 +187,14 @@ Si el dueño reparte el mundo de otra manera, estos dos últimos se quitan sin q
 **Ya las hay:** la pared de cantera, escaleras talladas, raíles, vagonetas y carros de piedra, grúa de brazo, torno, bocamina, menhires, desprendimientos, escombros, ovejas y vallas.
 
 **Ha llegado la roca (Cartógrafo v1040, 24 de diciembre):** pared bruta (sola, con hiedra o con veta), rampa con raíles o sin ellos, bocas de las criaturas, roca con cuñas, bocamina en sus tres estados y escombros. Probada en redondo, con dos escalones: `docs/zonas/cantera-roca.jpg`. La pared bruta va en todo el hoyo, y la de sillares solo donde se ha sacado piedra. Se le pidieron cuatro arreglos (la sombra del pie de la pared, lo que se cortaba por abajo, las juntas entre tiras distintas y un escalón a plomo) y **están en la v1042, probados**: las tiras se juntan sin que se note, con cualquier semilla y hasta 40 casillas de largo. Quedan dos detalles en la bocamina: una franja de sombra delante de la forzada y el negro del hueco, que se transparenta por abajo.
+
+**La barrera, en camino (medidas del Cartógrafo, 25 de diciembre).** En casillas de la pieza, con el origen arriba a la izquierda y la fila en y = .5. Falta que salga la versión y probarla en el mapa.
+
+- **`quarryBarrierGate`:** `width: 3` para la gente (libre 1,09; pivote 2.13, .34) y `width: 4` para el carro (libre 2,51, de x .745 a 3.255; pivote 3.34, .34).
+- **Animarlo:** `part: 'frame'` con `shadow: false`, girado 170° a derechas en el pivote; la sombra la pone el juego.
+- **Plegado,** no poner nada detrás: con 3, x 2.08–3.26 e y −.69–.24; con 4, x 3.29–5.87 e y −.94–.24. Sólidos y medidas, en `parts()`.
+- **`quarryBarrierCorner`** (1×1): casa con cualquier ángulo. La estaca sale al sureste; se gira hacia la bisectriz de fuera.
+- **`quarryCart`:** con `shadow: false`, que la suya sale cortada.
 
 **Habría que pedir:**
 

@@ -9,7 +9,8 @@ Idea del dueño, 23 de diciembre. **Decidido que se hacen; el cómo está en pro
 - **Aventureros:** como en el anime. Gente de distintas clases, edificio de un par de pisos, tablón con misiones (cazar una bestia que ha aparecido, recolección que sea interesante y no «tráeme diez plantas»), rangos y recompensas propios. Lo ve en el mercado, junto a la taberna; si no, en los muelles.
 - **Artificieros:** herramientas mágicas. Es la primera forma de botín del juego, y **no es de daño**: cosas útiles o que se equipan, interesantes. Con recetas que se aprenden y algo parecido a un minijuego al fabricar. Su ejemplo: un farol colgado que haces cuando sabes acero y fuego, y que alumbra de noche y en cuevas; menos que tus conjuros, pero siempre encendido.
 - Nada de equipo al azar, como ya estaba decidido.
-- **Compañeros (24 de diciembre):** puedes conseguirlos y formar un grupo, solo para algunas misiones del gremio de aventureros. Y contratos de cazador, para acabar con bestias.
+- **Compañeros (24 de diciembre):** puedes conseguirlos y formar un grupo, solo para algunas misiones del gremio de aventureros. **Se eligen al subir de rango,** uno entre dos en cada ascenso (25 de diciembre). El nombre del grupo lo pones tú al volver del primero, y los que no eliges siguen en el gremio. Y contratos de cazador, para acabar con bestias.
+- **Una sucursal en Hollowmere (25 de diciembre),** donde puedes conocer el gremio y subir como mucho de la D a la C. Para seguir hay que ir al cuartel general de la capital (`gremios-historias.md`).
 - **Una misión compartida (24 de diciembre)** entre aventureros y ladrones y asesinos: la de un compañero al que dejaron atrás, o que se quedó. Unos te la encargan para saber la verdad y otros para vengarse (`gremios-historias.md`).
 
 ## La idea que los ordena (propuesta)
@@ -42,9 +43,9 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **El tablón** mezcla encargos diseñados, que salen una vez, con otros que se renuevan al volver de una salida. Pocos a la vez, para que elegir importe.
 
-**Rangos** con una chapa que se lleva a la vista. No se sube solo por cantidad: cada rango tiene su examen, una cacería especial.
+**Rangos D, C, B, A y S** (dueño, 25 de diciembre), con una chapa que se lleva a la vista. No se sube solo por cantidad: cada ascenso es una misión de sello rojo, a la que se va acompañado.
 
-**Los otros aventureros** son un reparto fijo, no figurantes: una guerrera, un arquero, una sanadora, un pícaro. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); cómo se unen, y quiénes son los Cinco, el grupo famoso de la casa, está en `gremios-historias.md`.
+**Los otros aventureros** son un reparto fijo, no figurantes. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); los seis entre los que eliges, y quiénes son los Sin Tumba, el grupo famoso de la casa, están en `gremios-historias.md`.
 
 **El dinero entra con este gremio:** es donde tiene sentido cobrar. Se gasta en materiales, carros y posada.
 
@@ -87,7 +88,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **Te encuentran ellos.** Los contrabandistas del faro de la marisma, si aceptas su parte, o alguien a quien soltaste.
 - **Es de donde saca dinero un mago oscuro.** El dinero entra con los aventureros, y a él no lo dejan pasar. Los dos gremios no deberían llegar muy separados.
 - **Los campamentos de los caminos te dejan en paz** si eres de los suyos.
-- **El pícaro de los aventureros salió de aquí.** Si liberas el pueblo, sabe por dónde se entra. Si eres del gremio, es el primero que sospecha.
+- **Renn, uno de los que pueden acabar en tu grupo de aventurero, sale de aquí.** Si liberas el pueblo, es quien os abre la puerta (`gremios-historias.md`).
 
 **Cómo te quedas con el gremio, y qué deja cada manera** (propuesta). Manda quien lleva la llave de la casa grande:
 
@@ -183,7 +184,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 
 1. El barrio de los talleres y los cinco encargos.
 2. Su misión, con el primer farol, y la cloaca.
-3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos. El de ladrones y asesinos, cuando exista el pueblo de los forajidos y haya sigilo y testigos.
+3. El gremio de aventureros, con el dinero, el tablón, tres cacerías y los primeros rangos. La sucursal, cuando se rehaga Hollowmere. El de ladrones y asesinos, cuando exista el pueblo de los forajidos y haya sigilo y testigos.
 4. La Rueda entera: la sala de forja con sus turnos, banco, recetas, cinturón y más herramientas, ya con materiales que traer.
 
 ## Cuidado con

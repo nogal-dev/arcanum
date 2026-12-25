@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -83,6 +83,9 @@ func _process(dt: float) -> void:
 		if me.gone: continue
 		# in bed, the night the capital's lamps die; those who are up may stand elsewhere (v0.96)
 		if away(n.id):
+			if _people.has(n.id): _people[n.id].visible = false
+			continue
+		if Quarry.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)

@@ -207,7 +207,7 @@ func _doors() -> void:
 func _sleep() -> void:
 	await t.step(5)
 	var P2 := P.position
-	var awake: Array = Run.E.filter(func(e): return e.is_processing())
+	var awake: Array = Run.E.filter(func(e): return e.is_processing() and e.trouble == "")
 	t.check(awake.size() < Run.E.size() / 2, "most of them sleep: %d of %d awake" % [awake.size(), Run.E.size()])
 	t.check(awake.all(func(e): return e.position.distance_to(P2) < Creatures.SLEEP + 200), "the ones near you don't")
 	var e: Enemy = Run.E.filter(func(q): return not q.is_processing() and q.trouble == "" and q.camp == "" and q.tier != "boss")[0]
