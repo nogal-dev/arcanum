@@ -12,7 +12,7 @@ Casi todos tienen ya cómo funcionan (rangos, sede, tipos de encargo). Lo que no
 | Ladrones y asesinos | Sede, oficios, llaves, historia grande (El funeral, más abajo) | Los sitios donde se puede matar al rey, y los trabajos en detalle |
 | Orden Solana | Rangos y final | Lo de en medio |
 | Círculo de Ceniza | Rangos, final y un encargo rehecho | Lo de en medio |
-| Artificieros | Recetas, herramientas, la forja | Un conflicto y la obra de maestro |
+| Artificieros | Recetas, herramientas, la forja, historia grande (La Obra, más abajo) | Repasarla con el dueño paso a paso |
 | Invocadores | La idea del dueño: les roban los textos | Quiénes son |
 | Cartógrafos | Todo | Nada |
 
@@ -303,16 +303,64 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 - **Preguntar a un muerto.** El nigromante necesita una respuesta que solo sabe alguien que ya no está. Puede ser alguien a quien mataste tú.
 - **El ataúd.** Hay que llevar uno a la funeraria de la capital sin que lo abran. Pesa demasiado, y a mitad de camino llaman desde dentro.
 
-## Artificieros: sin sello
+## Artificieros: La Obra
 
-**Empiezan a aparecer herramientas sin el sello de la Rueda.** Son buenas, y las llevan los forajidos. Las hace alguien de dentro, al que la Rueda le rechazó la obra. Si eres del gremio de ladrones, tú ya sabes quién las compra.
+**Plan general, hablado con el dueño el 26 de diciembre. PENDIENTE de repasarlo con él paso a paso, en casa y con el ordenador, antes de detallar o construir nada:** ya ha dicho que cambiará algunas cosas.
 
-- Lo delatas y le quitan el banco.
-- Te callas, y las herramientas siguen saliendo.
-- Consigues que la Rueda le mire la obra otra vez.
-- Te quedas con el negocio.
+**Dicho por el dueño:**
+- **El concepto general le gusta,** y sobre todo que la pelea sea en la ciudad y con partes de los barrios.
+- **Al menos una herramienta nueva por cada ascenso.**
+- **No sabe si quiere que muera alguien, y desde luego no lo tiene claro en el ascenso a maestro.** Queda abierto: ninguna muerte de aquí está decidida.
 
-**La obra de maestro se regala.** No es para ti: es algo grande que se queda en el mundo y cambia un sitio. Una grúa en la cantera, la lente del faro, un elevador en La Calma. Eliges una, y con el tiempo otros maestros hacen alguna más.
+Lo demás es propuesta, con nombres provisionales.
+
+### La historia
+
+**La Rueda construye algo que late.** Cuando la cantera vuelve a trabajar, de allí sale un mineral caliente que late, y Thora ya te dice que en la Rueda sabrán para qué sirve. Dentro de una herramienta, la hace funcionar sola y sin cansarse. Media ciudad lo quiere. Pero es un trozo de algo vivo, y **todos los trozos laten a la vez.**
+
+### Los rangos y lo que fabricas
+
+Cada herramienta se usa en su propia misión.
+
+| Rango | La misión | Lo que haces |
+|---|---|---|
+| **Aprendiz** | El primer turno en la forja, con fuego y agua | **El farol** (`capital-cloaca.md`) |
+| **Oficial** | **La grúa que no para.** La de la dársena lleva mineral dentro y se vuelve loca, con un barquero colgado arriba | **El carrete** |
+| **Maestro** | **El taller sin sello.** Una herramienta hecha fuera hace un destrozo en la casa de pruebas, y vas a buscar a quien la hizo. En la primera versión mataba a Stane: por decidir | **El aprendiz de latón** |
+| **Obra de maestro** | **La Obra** | **El tercer gancho** del cinturón |
+
+- **El carrete.** Clavas una estaca y, cuando quieras, el alambre te devuelve a ella de un tirón: te metes en una pelea y sales. También sube donde haya una argolla, así que sustituye al garfio. No se salta puzles: vuelves a donde ya estabas, y las argollas las ponemos nosotros.
+- **El aprendiz de latón.** Un muñeco pequeño que dejas en el suelo. En combate las criaturas van a por él, así que hace también de señuelo; fuera, te sujeta una rueda o el farol. No hace daño, y pesa poco para no pisar las placas de la mina. Según el elemento que le pongas se porta distinto: el de fuego no para quieto y el de tierra no se aparta.
+- **Otras recetas, sin ascenso:** el frasco de esencia, la lente, la caja fría y las suelas de clavos (`gremios.md`).
+
+### Tarn, el que hizo la herramienta
+
+Fue maestro de la Rueda y lo echaron por usar ese mineral. Lleva años intentando **quitárselo** a lo que hizo. Te enseña qué pasa cuando se juntan muchos trozos, justo mientras la Rueda termina una bomba enorme para subir el agua del manantial.
+
+### El final
+
+El barrio entero está en la inauguración. La bomba arranca, late, y **todo lo que lleva mineral en los talleres se suelta y va hacia ella:** los arietes, la grúa, las cadenas, las tenazas. Y se pone en pie.
+
+1. **Usa el barrio.** Golpea con los arietes y tira de ti con alambres.
+2. **Se pelea fabricando,** con los cinco gestos de los encargos: calientas una junta, la enfrías de golpe y la partes.
+3. **El corazón.** Solo se abre cuando late. El muñeco la distrae y tú entras.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| **La rompes** | Se prohíbe el mineral. El barrio está a salvo, y la cantera pierde lo que le daba de comer |
+| **La calmas** (difícil) | Le sigues el latido hasta que se sienta. Se queda en la dársena moviendo el agua, y nadie duerme del todo tranquilo |
+| **La vendes** (oscuro) | El Círculo paga una fortuna, y la vuelves a ver en la conquista de la capital (`final.md`) |
+
+Tarn podría morir sujetando la válvula, salvo que lo convenzas de no entrar solo (por decidir).
+
+**Después, tu regalo.** La obra de maestro no es para ti: algo grande que se queda en el mundo y cambia un sitio. Una grúa en la cantera, la lente del faro, un elevador en La Calma. Eliges una, y con el tiempo otros maestros hacen alguna más.
+
+### Para repasar con el dueño
+
+- **Si muere alguien, quién y cuándo.** Si fuese Stane, su encargo tendría que poder practicarse igual.
+- **Que no se parezca al Coloso ni al Corazón de la mina.** La separan que está hecha de cosas que conoces y que se vence fabricando.
+- **De dónde sale el mineral si la cantera no ha vuelto a trabajar:** del robado, que venden los forajidos.
+- **Que el aprendiz de latón** no resuelva puzles que ya existen ni deje inútil otro artefacto.
 
 ## Invocadores: se pide, no se crea
 
@@ -329,7 +377,7 @@ Encaja con lo que ya contó el dueño (`design-notes.md` §4): primero solo los 
 | El quinto | Aventureros, ladrones y asesinos, y la liberación del pueblo de la luz |
 | La Andariega | Aventureros y cartógrafos: los hoyos del camino, vistos en su mapa, son un rastro, y el valle no está en ninguno |
 | Los textos robados | Invocadores, ladrones y Círculo (Ghast compra la primera copia) |
-| Las herramientas sin sello | Artificieros y ladrones |
+| El mineral que late | Artificieros, la cantera, y el Círculo si se vende la Obra |
 | El encargo con tu nombre | Ladrones y asesinos, y todo el daño que hayas hecho antes |
 | El sótano | La Orden, y los presos de la avanzadilla del camino oscuro |
 
@@ -342,6 +390,6 @@ Así cada historia se ve distinta según de qué gremio seas, y hay motivo para 
 - **Seis compañeros son muchos textos,** y cada partida ve tres. Para que valga la pena, los que no eliges tienen que seguir saliendo en la sala.
 - **La mecánica de los compañeros** se estrena con los canteros y el Coloso (`zona-cantera.md`). Esto va detrás.
 - **Una zona que se mueve** es nuevo. El lomo es un mapa normal y lo que pasa por debajo es un fondo; hay que probarlo antes de escribir nada más encima.
-- **Que todo acabe pasando por los ladrones.** Son cuatro de los seis hilos, y es demasiado. Si hay que soltar uno, el de las herramientas sin sello: puede comprarlas cualquiera.
+- **Que todo acabe pasando por los ladrones.** Las herramientas sin sello ya no dependen de ellos.
 - **Que El funeral necesita a alguien en el trono.** Hoy solo existen «la Corona» y un concejo, sin nadie con nombre. Hay que crear al rey y al heredero al hacer ese barrio, y contar con que el trono puede cambiar antes de la conquista de la capital (`final.md`).
 - **La cantidad.** Son muchos encargos escritos. Mejor cuatro buenos por gremio que diez.

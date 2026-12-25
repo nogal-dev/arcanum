@@ -155,7 +155,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 **Ideas de herramientas**
 - **Farol de cinturón:** luz siempre encendida.
 - **Frasco de esencia:** guarda un elemento que absorbes y te deja conjurarlo una vez, aunque no lo domines.
-- **Garfio:** sube un escalón donde haya una argolla. Hoy solo se sube por cuestas y escaleras.
+- **Garfio** (ahora parte del carrete, `gremios-historias.md`)**:** sube un escalón donde haya una argolla. Hoy solo se sube por cuestas y escaleras.
 - **Lente:** muestra de qué está hecha una criatura antes de pelear.
 - **Caja fría:** lleva lo que se derrite o se apaga.
 - **Señuelo de cuerda:** hace ruido y atrae a las criaturas hacia él.
@@ -174,7 +174,9 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 - **Otros trabajos del mismo estilo:** mantener la presión de unas calderas con agua y fuego; sujetar una campana con viento mientras la bajan; apagar los incendios de un taller sin mojar la pólvora.
 - El primer trabajo, con fuego y agua, sería la prueba para entrar en el gremio, después de los encargos.
 
-**Rangos:** aprendiz, oficial y maestro. A maestro se llega con una obra propia.
+**Rangos** (propuesta): aprendiz, oficial y maestro, y al final la obra de maestro. **Al menos una herramienta nueva por ascenso** (dueño, 26 de diciembre): el farol, el carrete y el aprendiz de latón.
+
+**Su historia es La Obra** (`gremios-historias.md`). El concepto le gusta al dueño, y falta repasarla con él paso a paso.
 
 ## Qué cambia en los talleres
 
