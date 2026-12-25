@@ -166,6 +166,7 @@ static func conjure(a: Dictionary) -> void:
 		"campfire":
 			var els := ["earth", "water", "wind"].filter(func(e): return Rules.unlocked(e))
 			camp = {"p": p, "left": HearthData.CAMP_SECS, "age": 0.0, "rest": 0.0, "els": els, "near": true}
+			Artifacts.remember(p)
 		"wisp": wisp = {"p": p, "left": HearthData.WISP_SECS, "total": HearthData.WISP_SECS, "stirred": false}
 		"stirred":
 			el = "wind"
@@ -234,6 +235,13 @@ static func _leave() -> void:
 	Save.d.hearth = {"els": camp.els.duplicate(), "until": Save.d.played + HearthData.GIFT_SECS, "ready": Save.d.played + HearthData.GIFT_WAIT}
 	camp.rest = 0.0
 	Run.toast(T("Rested by the fire: {what}.").format({"what": ", ".join(PackedStringArray(camp.els.map(func(e): return T(HearthData.GIFTS[e].name))))}), Color("#ffd9a8"))
+
+
+## The blind lantern: what burns or shines near you, of yours, goes out.
+static func go_out(r: float) -> void:
+	if not camp.is_empty() and camp.p.distance_to(Run.P.position) < r: camp = {}
+	wisp = {}
+	lantern = false
 
 
 static func warm_reach() -> float: return HearthData.CAMP_WARM_WIND if camp.els.has("wind") else HearthData.CAMP_WARM

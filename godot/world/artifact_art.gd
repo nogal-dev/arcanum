@@ -92,6 +92,31 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_polyline(PackedVector2Array([p.call(.3, .16), p.call(.4, .3), p.call(.33, .46)]), Color("#2b1f12"), .1 * s, true)
 			ci.draw_polyline(PackedVector2Array([p.call(.3, .16), p.call(.4, .3), p.call(.33, .45)]), Color("#c4a878"), .065 * s, true)
 
+		"blind":
+			# a small black lantern whose window is darker than its iron, with a rim of cold violet
+			var body := PackedVector2Array()
+			for q in [[-.2, -.18], [.2, -.18], [.26, .3], [.18, .4], [-.18, .4], [-.26, .3]]: body.append(p.call(q[0], q[1]))
+			if glow > 0: for i in 4: ci.draw_circle(p.call(0, .1), s * (.34 + .13 * i), Color(.02, .01, .06, .2 * glow), true, -1, true)
+			ci.draw_arc(p.call(0, -.3), .15 * s, PI, TAU, 16, Color("#17110d"), .09 * s, true)
+			ci.draw_arc(p.call(0, -.3), .15 * s, PI, TAU, 16, Color("#5a5468"), .045 * s, true)
+			ci.draw_colored_polygon(body, Color("#3a3546"))
+			ci.draw_colored_polygon(PackedVector2Array([p.call(-.25, -.17), p.call(.25, -.17), p.call(.13, -.32), p.call(-.13, -.32)]), Color("#565066"))
+			ci.draw_circle(p.call(0, .1), .165 * s, Color("#8a74c8"), true, -1, true)
+			ci.draw_circle(p.call(0, .1), .14 * s, Color("#050308"), true, -1, true)
+			ci.draw_arc(p.call(0, .1), (.07 + .015 * sin(t * 3)) * s, 0, TAU, 20, Color("#4a3a80"), .025 * s, true)
+			_edge(ci, body, s)
+		"glass":
+			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
+			var cut := PackedVector2Array()
+			for q in [[-.34, .22], [-.24, -.2], [-.02, -.4], [.22, -.27], [.36, .04], [.2, .3], [-.06, .4]]: cut.append(p.call(q[0], q[1]))
+			if glow > 0: for i in 3: ci.draw_circle(at, s * (.38 + .1 * i), Color(.75, 1, .92, .1 * glow), true, -1, true)
+			ci.draw_colored_polygon(cut, Color("#79b8b2"))
+			ci.draw_colored_polygon(PackedVector2Array([cut[1], cut[2], cut[3], p.call(.02, -.04)]), Color("#d4f4ec"))
+			ci.draw_colored_polygon(PackedVector2Array([cut[4], cut[5], p.call(.02, -.04)]), Color("#4f8f92"))
+			for r: float in [.3, .45, .6]: ci.draw_arc(p.call(-.34, .4), r * s, -1.25, -.3, 16, Color("#eafff8", .8), .03 * s, true)
+			ci.draw_circle(p.call(-.06, -.18), .035 * s, Color.WHITE, true, -1, true)
+			_edge(ci, cut, s)
+
 
 static func _edge(ci: CanvasItem, pts: PackedVector2Array, s: float) -> void:
 	var q := pts.duplicate()
@@ -127,6 +152,8 @@ static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: fl
 ## How much of its light it gives now.
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
+	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
+	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
 	return clampf(1.4 - (Run.time - Artifacts.sang) * 1.2, 0, 1) if id == "canary" else 0.0
 
 
@@ -141,6 +168,9 @@ static func over_head(ci: CanvasItem) -> void:
 		ci.draw_set_transform(at, 0, Vector2.ONE * k)
 		draw(ci, Artifacts.shown.id, Vector2.ZERO, 56, Run.time, .5 + .5 * sin(Run.time * 5), false)
 		ci.draw_set_transform(Vector2.ZERO)
+	if not Artifacts.looking.is_empty():
+		var k: float = clampf(Artifacts.looking.t / ArtifactData.LOOKS, 0, 1)
+		for i in 3: ci.draw_arc(Vector2.ZERO, 30 + 9 * i, Run.time * (1.2 + i * .5), Run.time * (1.2 + i * .5) + TAU * k, 40, Color("#c8fff0", .75 - .2 * i), 3 - i * .6, true)
 	var s := Run.time - Artifacts.sang
 	if s < 1.1:
 		for i in 3:

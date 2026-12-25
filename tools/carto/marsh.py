@@ -43,6 +43,7 @@ CHANNELS = [(GREAT, 2.2, 5.2, 1.5), (SOUTH, 1.8, 3.8, 1.2), ([(136, 74), (146, 6
             # three creeks of their own under the stretches that go if she dies (v0.126): deep at any tide, and you can only walk round them by the south, at low water
             *[([(x + 1.6, 77), (x + .8, 82), (x, 86.6), (x - 1, 91), (x - 3.4, 95)], 1.7, 1.5, 1.0) for x in (109.3, 121.4, 133.8)],
             ([(151, 97.4), (147.4, 97.8), (144.6, 99.6), (143.2, 102.6), (143, 107)], 1.7, 2.1, .85)]      # the last: under the stretch of the causeway that falls, which is why it does
+SPIT = [(142.6, 88), (145.4, 84.6), (148.4, 80), (151.4, 76), (154, 73)]              # a spit of mud from the drowned wood to the lighthouse's flats: only at low water (v0.127)
 OLD = [(116, 96), (126, 104), (138, 111), (152, 115), (166, 118), (174, 119)]      # the old paved causeway
 BAR = [(124, 168), (138, 163), (154, 159), (168, 150), (178, 141)]                 # the sandbank
 PANS = [(118, 14), (164, 4), (174, 34), (128, 45)]                                # the salt pans' corners
@@ -65,6 +66,7 @@ def field():
     e = up(up(up(e, *ROCK, 8, 7, 1.15), *HEAD, 10, 8, .95), 184, 119, 13, 11, .02); e = up(e, 39, 113, 8, 8, .64, 6)      # hermitage rock, headland, the Archive's shoal; the camp's dry ground
     bar = np.maximum(0, dist(BAR)[0] + fbm(12, 60, 3) * 1.6); m = np.exp(-(bar / 4.6) ** 4); e = e * (1 - m) + .74 * m
     m = np.exp(-(dist(OLD)[0] / 2.4) ** 4); e = np.where(m > .02, np.maximum(e, e * (1 - m) + .3 * m), e)      # the old causeway: dry only at low water
+    m = np.exp(-(dist(SPIT)[0] / 2.6) ** 4); e = np.where(m > .02, np.maximum(e, e * (1 - m) + .24 * m), e)
     # the hill of the south climbs from the west and ends all at once over the channel's mouth and the sea: its foot is the bank
     riv = [q for q in smooth(SOUTH, 10)]; bank = []
     for (x0, y0), (x1, y1) in zip(riv, riv[1:]):
@@ -107,8 +109,10 @@ SUNK = [home('tower', 141.8, 103.4, 5, 5, -5, 's', dict(rmat='slate', rkind='hip
 HOMES = STILTS + FIRM + SUNK
 # hers (v0.126) is the one you go into: her bed and her hearth, the table with the plan of the causeway, and along the north wall the shelf (the game lays what is on both)
 T.ROOMS['m-witch'] = T.holds('p', '2', [[0, 0, 6, 5]], 6, 5, {('w', 3), ('e', 3), ('n', 5)}, [('rugRound', 2, 2, 0, dict(col='#5f7f9a')), ('tsq', 2, 2, 0), ('chair', 1, 2, 1), ('bed', 0, 0, 0), ('fireplace', 5, 1, 1), ('bookPile', 0, 3, 0), ('chest', 0, 2, 3), ('barrel', 5, 4, 0), ('candStand', 4, 0, 0)])
+# the lighthouse keeper's (v0.127): his table, where somebody else sits now, and salt put by along the walls
+T.ROOMS['m-keeper'] = T.holds('p', '2', [[0, 0, 6, 5]], 6, 5, {('w', 3), ('e', 1), ('s', 3)}, [('rugRound', 2, 2, 0, dict(col='#4a5f86')), ('tsq', 2, 2, 0), ('chair', 1, 2, 1), ('chair', 3, 2, 3), ('bed', 5, 3, 0), ('fireplace', 0, 1, 3), ('barrel', 0, 4, 0), ('barrel', 1, 4, 0), ('crate', 5, 0, 0), ('crate', 4, 0, 0), ('chest', 4, 4, 2), ('candStand', 0, 3, 0)])
 for h in HOMES:
-    if h['name'] == 'witch': h.update(room='m-witch', id='witch')
+    if h['name'] in ('witch', 'keeper'): h.update(room='m-' + h['name'], id=h['name'])
 WRECK = (160, 157.6, 62); CAMP, BOSS, CART = (39, 113), (168.6, 121), (61.6, 38.4); BELLS = [(103.6, 79), (149.4, 114.2), (200.6, 72.4)]; LAMPS = [tuple(p) for p in smooth(CAUSEWAY, 3)[1::3]]
 ICE = smooth(blob(*BOSS, 9.2, 10, 13, 22, .12), 6, True); SILL = [(175, 116.4), (180, 116.4), (180, 121.6), (175, 121.6)]      # her ring of ice; the ledge under the Archive's window
 BLOW = (85.6, 165.4); MOUTH = (109.4, 172); STEPS = [(112.2, 183.8), (105, 183.6)]
@@ -124,7 +128,7 @@ def big(x, y, r): taken.append((x, y, r))
 way_lines = [(smooth(p, 8), w1 * 1.7) for p, _, w1, _ in CHANNELS] + [(smooth(p, 8), w) for p, w, _ in WAYS] + [(smooth(p, 8), w) for p, w in PLANKS]
 for h in HOMES: big(h['x'], h['y'], math.hypot(h['w'], h['h']) / 2 + 1)
 for x, y, *_ in PACKS + [CAMP + (0,)] * 1: big(x, y, 3)
-for x, y, r in ((*CART, 4), (*CAMP, 7), (*BOSS, 11), (*BLOW, 6), (*MOUTH, 3), (112, 183.6, 3), (177.6, 119, 4), *((x, y, 1.6) for x, y in BELLS), (46, 3, 4), (3, 59, 4), (18, 187, 3)): big(x, y, r)
+for x, y, r in ((*CART, 4), (*CAMP, 7), (*BOSS, 11), (*BLOW, 6), (*MOUTH, 3), (112, 183.6, 3), (177.6, 119, 4), *((x, y, 1.6) for x, y in BELLS), (197.6, 65.8, 2.6), (195.8, 68.6, 1.6), (46, 3, 4), (3, 59, 4), (18, 187, 3)): big(x, y, r)
 def free(p, r):
     if any(math.dist(p, q[:2]) < r + q[2] for q in taken) or any(near(p, l) < r + w / 2 + .5 for l, w in way_lines) or inside(p, PANS) or near(p, PANS, True) < r + 1: return False
     return near(p, EDGE) > r + BAND * 3 + .6 if inside(p, T1) is False and 50 < p[0] < 116 and p[1] > 120 else near(p, EDGE) > r + .7
@@ -175,7 +179,7 @@ def OPENED(turned_, circles, block_, X):
             elif 'w' in o: block_(*T.place(h, o['x'] - m + o['w'] / 2, o['y'] - m + o['h'] / 2), o['w'], o['h'], h['turn'], k)
 def witch():
     """Her house: its roof, and what is left of it if she burns it, with a cold fire: black walls and beams, and frost on them that never melts."""
-    import homes; h = next(h for h in HOMES if h['room']); f = T.draw(APP, [dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)]); e = (homes.M - 1) * BIG; size = ((h['w'] + 2) * PX, (h['h'] + 2) * PX)
+    import homes; h = next(h for h in HOMES if h['name'] == 'witch'); f = T.draw(APP, [dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)]); e = (homes.M - 1) * BIG; size = ((h['w'] + 2) * PX, (h['h'] + 2) * PX)
     low, top = (Image.open(p).convert('RGBA').crop((e, e, e + (h['w'] + 2) * BIG, e + (h['h'] + 2) * BIG)) for p in f[:2]); os.makedirs('test/marsh', exist_ok=True); low.save('test/marsh/witch-room.png')
     top.resize(size, Image.LANCZOS).save('godot/assets/marsh/roof-witch.webp', 'WEBP', quality=90, method=4)
     a = np.asarray(low).astype(np.float32).copy(); g = a[..., :3].mean(-1, keepdims=True); r = np.random.default_rng(4); n = np.asarray(Image.fromarray((r.random((9, 10)) * 255).astype('uint8')).resize(low.size, Image.BICUBIC)).astype(np.float32)[..., None] / 255
@@ -187,6 +191,18 @@ def witch():
         for i in range(int(l * 5)): t, s = g.uniform(0, l), g.uniform(-w / 2, w / 4); x, y = at(t, s); c = g.uniform(.012, .034) * S; d.ellipse([x - c, y - c, x + c, y + c], fill=(214, 238, 248, 190))
     for p, q in (((.8, 3.5), (5.2, 3.3)), ((2.2, .7), (2.5, 5.0)), ((4.3, .8), (6.4, 4.2)), ((6.7, 1.1), (5.4, 5.9)), ((1.1, 5.6), (3.4, 4.3)), ((3.4, 1.5), (4.0, 2.7))): beam(p, q, .34)
     im.resize(size, Image.LANCZOS).save('godot/assets/marsh/burnt-witch.webp', 'WEBP', quality=90, method=4); im.save('test/marsh/witch-burnt.png')
+def keeper():
+    """The keeper's roof."""
+    import homes; h = next(h for h in HOMES if h['name'] == 'keeper'); f = T.draw(APP, [dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)]); e = (homes.M - 1) * BIG; low, top = (Image.open(p).convert('RGBA').crop((e, e, e + (h['w'] + 2) * BIG, e + (h['h'] + 2) * BIG)) for p in f[:2])
+    top.resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save('godot/assets/marsh/roof-keeper.webp', 'WEBP', quality=90, method=4); os.makedirs('test/marsh', exist_ok=True); low.save('test/marsh/keeper-room.png')
+def ship():
+    """The salt ship, that comes up to the village once the lighthouse burns (v0.127)."""
+    f = T.draw(APP, [dict(doc=doc(8, 11, objs=[ob('btSloop', 3, 3, 0)], nols=1), opt=dict(px=BIG, bg='none'))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = im.resize((round(im.width * 620 / im.height), 620), Image.LANCZOS); im.save('godot/assets/marsh/ship.webp', 'WEBP', quality=92, method=4)
+def dark(im):
+    """The lighthouse with its lamp out: no glow round it, and grey glass (the game lights it)."""
+    a = np.asarray(im.convert('RGBA')).astype(np.float32).copy(); n = a.shape[0]; Y, X = np.mgrid[0:n, 0:n]; c = (n - 1) / 2; al = a[..., 3] > 250; ys, xs = np.nonzero(al); c_ = ((xs.min() + xs.max()) / 2, (ys.min() + ys.max()) / 2); r = np.hypot(X - c_[0], Y - c_[1]) / ((xs.max() - xs.min()) / 2)
+    out = (r > 1.02) & (a[..., 0] > a[..., 2] * 1.25); a[..., 3][out] = 0; ring = (r > .55) & (r < .73) & (a[..., 0] > a[..., 2] * 1.25); g = a[..., :3].mean(-1); a[..., :3][ring] = (g[..., None] * np.array([.60, .66, .70]))[ring]; edge = (r <= 1.02) & (r >= .73) & (a[..., 0] > a[..., 2] * 1.35); a[..., :3][edge] = (g[..., None] * np.array([1.0, .97, .92]))[edge]
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))
 def data():
     turned_, circles, tris = [], [], []; X = lambda p: [U(p[0]), U(p[1])]; import shapes, homes, reach, re
     block_ = lambda x, y, w, l, turn, k: turned_.append([*X((x, y)), U(w), U(l), round(turn % 360, 2), k])
@@ -202,7 +218,7 @@ def data():
     OPENED(turned_, circles, block_, X)
     for p in HEAPS: circles.append([*X(p), U(1.1), 1])
     for i in (-1, 1): a = math.radians(WRECK[2] - 90); circles.append([*X((WRECK[0] + math.cos(a) * i * 3.2, WRECK[1] + math.sin(a) * i * 3.2)), U(1.9), 0])
-    circles += [[*X(WRECK[:2]), U(2), 0], [*X((197.6, 65.8)), U(2.6), 0], [*X(BLOW), U(1.1), 1]]
+    circles += [[*X(WRECK[:2]), U(2), 0], [*X((197.6, 65.8)), U(2.2), 0], [*X(BLOW), U(1.1), 1]]
     # the water's side of it: how high the ground is, where there is something to stand on over the water, and what stops a boat
     n = lambda pts: [(x * R * 4, y * R * 4) for x, y in pts]; deck, stop = (Image.new('L', (W * R * 4, H * R * 4), 0) for _ in range(2)); d, e = ImageDraw.Draw(deck), ImageDraw.Draw(stop)
     for p, w in PLANKS:
@@ -240,8 +256,9 @@ def jobs(only=None):
     for f in FLOORS: ask(('floor', f), dict(doc=doc(T.SHEET + 2, T.SHEET + 2, t=f * (T.SHEET + 2) ** 2), opt=dict(px=PX, area=dict(x=1, y=1, w=T.SHEET, h=T.SHEET))))
     for i in range(4): ask(('wall', i), st('quarryWall', face='rough', len=40, drop=3, cover='none', seed=3 + i * 4))
     [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
-    one = lambda t, n, **k: dict(doc=doc(n + 4, n + 4, objs=[dict(ob(t, 2, 2, 0), **k)], nols=1), opt=dict(px=BIG, bg='none'))
-    ask('light', one('ptLighthouse', 6)); ask('wreck', one('btSloop', 8)); ask('cart', one('trFarmCart', 3))
+    one = lambda t, n, w=2, h=2, **k: dict(doc=doc(n + 4, n + 4, objs=[dict(ob(t, (n + 4 - w) / 2, (n + 4 - h) / 2, 0), **k)], nols=1)      # (in the very middle: it is laid by its middle)
+   , opt=dict(px=BIG, bg='none'))
+    ask('light', one('ptLighthouse', 6, 3, 3)); ask('wreck', one('btSloop', 8, 2, 5)); ask('cart', one('trFarmCart', 3))
     everything = doc(W + 2 * OFF, H + 2 * OFF, objs=THINGS)
     for x, y, w, h in tiles(W, H, TW, TH):
         if only is None or f'{x // TW}-{y // TH}' in only: ask(('things', x, y), dict(doc=everything, opt=dict(px=PX, bg='none', area=dict(x=x + OFF, y=y + OFF, w=w, h=h))))
@@ -447,7 +464,7 @@ def compose(files, at, tile):
         o.fine(heap)
     o.cast([(q, 1.0 if h_ in FIRM or h_ in STILTS else 1.6) for h_ in HOMES for q in homes.outline(h_)])
     for i, h_ in enumerate(HOMES): o.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
-    o.lay(get('light'), 197.6, 65.8, 0, cast=2.4, scale=1.5); o.lay(get('wreck'), *WRECK, cast=.5, scale=2.2)
+    o.lay(dark(get('light')), 197.6, 65.8, 0, cast=2.4, scale=1.5); o.lay(get('wreck'), *WRECK, cast=.5, scale=2.2)
     if o.im.getchannel('A').getextrema()[1] > 0: o.im.save(f'{OUT}over/{name}.webp', 'WEBP', quality=86, alpha_quality=88, method=2)
     return name, round(time.time() - t0)
 # the reeds one by one, for whoever hides in them (v0.124: they are drawn again over people), and the bed once it has burnt: from the
@@ -483,6 +500,8 @@ if __name__ == '__main__':
         x, y, w_, h_ = 97, 75, 9, 9; o = Over(w_ * PX, h_ * PX, (-x, -y)); decking(o, lambda q: True, lambda q: SECOND[0] <= walked(q) <= SECOND[1], True); alone(o, *SECOND); o.im.save('godot/assets/marsh/stretch-second.webp', 'WEBP', quality=90)
         for i, k in enumerate(LOST): x, y, w_, h_ = lost_box(k); o = Over(w_ * PX, h_ * PX, (-x, -y)); decking(o, lambda q: True, lambda q: k[0] <= walked(q) <= k[1], True); alone(o, *k); o.im.save(f'godot/assets/marsh/stretch-lost{i}.webp', 'WEBP', quality=90); print('lost', i, x, y, w_, h_)
     elif 'witch' in sys.argv: witch()
+    elif 'keeper' in sys.argv: keeper()
+    elif 'ship' in sys.argv: ship()
     elif 'reeds' in sys.argv: reeds()
     else:
         only = [a for a in sys.argv[2:] if '-' in a and a[0].isdigit()] or None; j, at = jobs(only); files = T.draw(APP, j); tl = [t for t in tiles(W, H, TW, TH) if not only or f'{t[0] // TW}-{t[1] // TH}' in only]; tu = tufts(); print(len(tu), 'tufts', flush=True)

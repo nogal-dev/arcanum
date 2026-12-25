@@ -9,6 +9,7 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 static func kind(type: String) -> Dictionary:
 	if DeepData.FOES.has(type): return DeepData.FOES[type]
 	if DoorData.FOES.has(type): return DoorData.FOES[type]
+	if BeaconData.FOES.has(type): return BeaconData.FOES[type]
 	if LampData.FOES.has(type): return LampData.FOES[type]
 	return BanditData.KINDS[type] if BanditData.KINDS.has(type) else WorldData.ENEMIES[type]
 
@@ -130,7 +131,7 @@ static func friendly(zone_id: String) -> bool:
 
 
 ## One of those who like you, and whom you haven't struck.
-static func is_friend(e: Enemy) -> bool: return not e.provoked and (friendly(Save.d.zone) or (e.camp == OpenDoor.CAMP and OpenDoor.dealt()))
+static func is_friend(e: Enemy) -> bool: return not e.provoked and (friendly(Save.d.zone) or (e.camp == OpenDoor.CAMP and OpenDoor.dealt()) or (e.camp == BeaconData.CAMP and Beacon.polite()))
 static func forget() -> void: _friendly = [-1e9, "", false]
 
 
@@ -150,7 +151,7 @@ static func _friendly_now(zone_id: String) -> bool:
 ## One frame of a person's mind before the creatures' own. True when it has done everything this frame.
 static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 	var P := Run.P
-	if OpenDoor.mind(e, dt, zone) or ReedNight.mind(e, dt, zone): return true
+	if OpenDoor.mind(e, dt, zone) or ReedNight.mind(e, dt, zone) or Beacon.mind(e, dt, zone): return true
 	# the assassin: faint until you are near, or it has struck
 	if e.def.get("hidden", false) and e.hidden_t >= 0:
 		e.hidden_t = -1.0 if (e.aggro and d < BanditData.HIDDEN_NEAR) or e.hp < e.max else 0.0
@@ -235,14 +236,14 @@ static func talk(close: Callable) -> Dictionary:
 			choose(e, o)
 			close.call()})
 	return {"name": e.shown_name(), "role": T("Outlaw"), "c": e.def.c, "portrait": e.def.person,
-		"text": T(BanditData.CHIEF_TALK if chief else BanditData.YIELD_TALK), "options": opts}
+		"text": T(BanditData.CHIEF_TALK if chief else BeaconWords.YIELDS if e.role == "lisle" else BanditData.YIELD_TALK), "options": opts}
 
 
 ## What you chose for them.
 static func choose(e: Enemy, o: Dictionary) -> void:
 	var z: String = Save.d.zone
 	# (eleven people in one night: each counts for less, but the one by the door)
-	var k := DoorData.SHARE if e.camp == OpenDoor.CAMP and e.role != "rook" else ReedData.SHARE if e.camp == ReedData.CAMP else 1.0
+	var k := DoorData.SHARE if e.camp == OpenDoor.CAMP and e.role != "rook" else ReedData.SHARE if e.camp == ReedData.CAMP else BeaconData.PART if e.camp == BeaconData.CAMP else 1.0
 	Karma.shift(o.karma * k)
 	Karma.word(z, o.word, o.n * k, BanditData.FACTION, o.get("all", false))
 	if o == BanditData.SPARE:
@@ -270,6 +271,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 static func camp_check(gone: Enemy) -> void:
 	if gone.camp == OpenDoor.CAMP: return OpenDoor.out(gone)
 	if gone.camp == ReedData.CAMP: return ReedNight.out(gone)
+	if gone.camp == BeaconData.CAMP: return Beacon.out(gone)
 	if gone.camp == "" or broken(gone.camp): return
 	for o in Run.E:
 		if o != gone and o.camp == gone.camp and o.hp > 0 and o.yielded in ["", "asking"]: return

@@ -1146,7 +1146,7 @@ static func _belt() -> Array:
 		save_and_refresh())
 	b.set_meta("key", "hang:" + id)
 	b.disabled = Run.fight > 0
-	var right := [h2(T(A[id].name)), pic, para(T(A[id].does), 17), Kit.gap(4), meta(T(A[id].story)), hint(T(A[id].from)), Kit.gap(8), b]
+	var right := [h2(T(A[id].name)), pic, para(T(A[id].does).format({"key": Controls.prompt("belt")}), 17), Kit.gap(4), meta(T(A[id].story)), hint(T(A[id].from)), Kit.gap(8), b]
 	if Run.fight > 0: right.append(hint(T(ArtifactData.NOT_NOW)))
 	return [page(left), page(right)]
 

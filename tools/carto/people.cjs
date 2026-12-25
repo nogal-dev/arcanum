@@ -57,17 +57,18 @@ const RETURNED = [
   ['wilmot', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'brown', tcol: 'blue' }],
   ['gerda', { t: 'npcShepherdTop', sex: 'f', age: 'old', hairc: 'white' }],      // (v0.120: the shepherd of the hill)
 ];
-// The people of the Saltmarsh (v0.123), stand-ins from models there are: those who go with the cart, in the poses that takes, in
-// marsh/; and the ones who stand about the village. All with their portraits. 'marsh' [name].
+// The people of the Saltmarsh, in the Cartographer's own art since v0.127 (v1060+; Halla is a stand-in until hers arrives), in marsh/, in
+// the poses the quests take, with their hands free; and those who stand about the village with their tools, beside the others. All with
+// their portraits. 'marsh' [name].
 const MARSH = [
-  ['tilde', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'long', hairc: 'brown', qcap: 'scarf', tcol: 'ochre' }],
-  ['marl', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'blond', qcap: 'scarfOchre', tcol: 'blue' }],
-  ['perkin', { t: 'npcQuarryApprenticeTop', hairc: 'red', tcol: 'blue' }],
-  ['gil', { t: 'npcQuarrymanTop', age: 'young', beard: 'none', hairc: 'black', tcol: 'red' }],      // (v0.124: the carter they had tied in the reeds, and Perkin's mother)
-  ['halla', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'long', hairc: 'white', qcap: 'none', tcol: 'blue' }],      // (v0.126: the one on the ice)
-  ['nessa', { t: 'npcQuarrymanTop', sex: 'f', age: 'old', hairs: 'bun', hairc: 'red', qcap: 'scarf', tcol: 'green' }],
+  ['tilde', { t: 'npcSaltWorkerTop', sex: 'f' }], ['marl', { t: 'npcSaltWorkerTop', beard: 'big' }], ['perkin', { t: 'npcLanternBoyTop', age: 'young' }],
+  ['gil', { t: 'npcCapitalCarterTop', age: 'young' }], ['nessa', { t: 'npcMarshFolkTop', sex: 'f', age: 'old' }], ['sanna', { t: 'npcMarshElderTop' }],
+  ['wystan', { t: 'npcMarshBoatmanTop', mbuild: 'broad' }], ['abel', { t: 'npcLighthouseKeeperTop', age: 'old' }],
+  ['corbin', { t: 'npcMerchantTop', col: 'ochre' }], ['lisle', { t: 'npcSmugglerChiefTop' }], ['smuggler', { t: 'npcMarshSmugglerTop' }],
+  ['halla', { t: 'npcMarshWitchTop', wlamp: 'none' }],
 ];
-const MARSH_STAND = [['sanna', { t: 'npcDairyTop', col: 'blue' }], ['wystan', { t: 'npcFisherTop' }], ['abel', { t: 'npcElderManTop', col: 'ochre' }], ['shipmate', { t: 'npcSailorTop' }]];
+const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', { t: 'npcSailorTop' }]];
+const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
 // The guild of light in its tower (v0.66, Cartographer v927+): in guild/, portraits beside the others.
@@ -144,12 +145,13 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
     if (GODOT && ONLY === 'marsh') {
       const front = async (name, spec) => savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
       for (const [name, spec] of MARSH.filter(p => !NAME || p[0] === NAME)) {
-        for (const [pose, o] of Q_POSES.filter(q => !/^(throw|pick)/.test(q[0]))) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, 'marsh', `${name}${pose ? '-' + pose : ''}.png`));
-        await front(name, { ...spec, held: 'none' });
+        for (const [pose, o] of [...Q_POSES, ...M_POSES]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', mheld: 'none', ...o }), path.join(outDir, 'marsh', `${name}${pose ? '-' + pose : ''}.png`));
+        await front(name, name === 'perkin' || name === 'wystan' ? spec : { ...spec, held: 'none', mheld: 'none' });
       }
-      for (const [name, spec] of MARSH_STAND.filter(p => !NAME || p[0] === NAME)) {
+      for (const [name, own] of MARSH_STAND.filter(p => !NAME || p[0] === NAME)) {
+        const spec = { ...(MARSH.find(q => q[0] === name) || [])[1], ...own };
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(outDir, `${name}.png`));
-        await front(name, spec);
+        if (!MARSH.some(q => q[0] === name)) await front(name, spec);
       }
       console.log('wrote the marsh');
       return;

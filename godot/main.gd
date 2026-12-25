@@ -132,6 +132,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
 	elif not Conjure.is_open() and e.is_action_pressed("drink_life"): Purse.drink("life")
 	elif not Conjure.is_open() and e.is_action_pressed("drink_mana"): Purse.drink("mana")
+	elif not Conjure.is_open() and e.is_action_pressed("belt"): Artifacts.use()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chest:"): Chests.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "behind":
 		Sight.take()
@@ -154,6 +155,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("signe:"): Signe.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sinking:"): Sinking.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("reeds:") and Run.talk_to != "reeds:chief": ReedNight.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("beacon:") and Run.talk_to != "beacon:lisle": Beacon.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("witch:") and Run.talk_to != "witch:talk": Witch.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sill:"): Sill.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("secret:"):

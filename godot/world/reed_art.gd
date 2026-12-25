@@ -119,7 +119,7 @@ func _barge() -> void:
 	var u := Vector2.from_angle(b.ang)
 	for i in b.load.size():
 		draw_set_transform(b.p - u * (10 + i * 34), b.ang + PI / 2, Vector2.ONE * Player.SPR)
-		draw_texture(Mate.pic(b.load[i], "cower"), Vector2(-71, -72))
+		draw_texture(Mate.pic(b.load[i], "tied"), Vector2(-71, -72))
 	draw_set_transform(Vector2.ZERO)
 	_lantern(self, b.p + u * 84, true)
 
@@ -163,7 +163,6 @@ func _draw_over() -> void:
 			# up to the chest, or on her ice
 			if k.plate > .5: continue
 			var c: Vector2 = k.m.position + Vector2(0, 3)
-			_high.draw_arc(c, 19, 0, TAU, 28, Color(.16, .27, .29, .66), 14, true)
 			for i in 2: _high.draw_arc(c, 23 + fmod(Run.time * 9 + i * 8, 16.0), 0, TAU, 28, Color(.85, .95, 1, .34 * (1 - fmod(Run.time * 9 + i * 8, 16.0) / 16)), 1.6, true)
 	elif ReedNight.state() == "done": for i in 2: _post(ReedNight.lantern(ReedData.LANTERNS[2 + i]))
 

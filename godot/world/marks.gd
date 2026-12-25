@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -90,6 +90,7 @@ func _process(dt: float) -> void:
 			continue
 		var moved = Lamps.home(n.id)
 		if moved == null: moved = Commission.home(n.id)
+		if moved == null: moved = Beacon.home(n.id)
 		if moved == null: moved = ReedNight.home(n.id)
 		if moved == null: moved = Witch.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)

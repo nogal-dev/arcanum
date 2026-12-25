@@ -333,7 +333,6 @@ func _draw_high() -> void:
 	var b := Mates.by("perkin")
 	if b != null and R.has("drown"):
 		var c := b.position + Vector2(0, 3)
-		_high.draw_arc(c, 19, 0, TAU, 28, Color(.16, .27, .29, .62), 13, true)
 		for i in 2: _high.draw_arc(c, 23 + fmod(Run.time * 9 + i * 8, 16.0), 0, TAU, 28, Color(.85, .95, 1, .34 * (1 - fmod(Run.time * 9 + i * 8, 16.0) / 16)), 1.6, true)
 	if b != null and not R.has("dead"): _lantern(_high, b.position + Vector2.from_angle(b.look + .7) * 17, true)
 

@@ -30,7 +30,7 @@ static func mode() -> String: return w.mode if on() else ""
 ## The marsh is only what the quest puts in it (nothing else lives there tonight).
 static func taken(zone_id: String) -> bool: return zone_id == ReedData.ZONE and (night() or _eve)
 static func burnt(zone_id: String) -> bool: return zone_id == ReedData.ZONE and Save.d.get("reeds") is Dictionary and Save.d.reeds.get("burnt", false)
-static func lost(id: String) -> bool: return Save.d.get("reeds") is Dictionary and Save.d.reeds.get("drowned", []).has(id)
+static func lost(id: String) -> bool: return Save.d.get("reeds") is Dictionary and Save.d.reeds.get("drowned", []).has(id) or Beacon.fallen(id)
 static func due() -> bool: return state() == "" and Sinking.state() == "done"
 static func seen() -> bool: return mode() == "night" and Bandits.alarmed(ReedData.CAMP)
 
@@ -630,6 +630,7 @@ static func _water(dt: float) -> void:
 		var m: Mate = k.m
 		m.hp = m.max
 		m.fear = 0.0
+		m.still_as = "water" if k.plate < .5 else "cower"
 		if k.plate <= 0: m.position = m.position.move_toward(k.to, 17 * dt)
 		else: k.plate = minf(1, k.plate + dt * 2)
 		k.left -= dt
@@ -665,6 +666,7 @@ static func _pull(id: String) -> void:
 		if k.id != id or k.st != "in": continue
 		k.st = "out"
 		var m: Mate = k.m
+		m.still_as = ""
 		m.busy = false
 		m.mind = "stay"
 		m.position = Run.P.position + (m.position - Run.P.position).limit_length(30).rotated(PI * .8)
@@ -718,6 +720,7 @@ static func update(dt: float) -> void:
 	if w.mode == "eve":
 		if w.fall > 0: w.fall += dt
 		return _eve_goes(dt)
+	for k in w.who: if is_instance_valid(k.m): k.m.still_as = {"tied": "tied", "led": "held"}.get(k.st, "")
 	var tides: Dictionary = TideData.TIDE
 	if was < ReedData.TURNS - ReedData.WARNS and w.t >= ReedData.TURNS - ReedData.WARNS and not still("tied").is_empty(): Run.toast(T(ReedWords.SOON), Color("#bfe4ff"))
 	Tide.phase = clampf(Tide.phase, 0, 1) if w.t < ReedData.TURNS else minf(maxf(Tide.phase, tides.low), tides.low + tides.rise + 1)

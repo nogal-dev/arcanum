@@ -65,7 +65,8 @@ static func lights() -> Array:
 	for l in Hearth.lights(): out.append([l[0], l[2], absf(l[3]), null, "#ffd9a0" if l[3] > 0 else "#e6f0ff"])
 	for p in Run.PR:
 		if p.team == "player" and SightData.GLOWS.has(p.el): out.append([Vector2(p.x, p.y), SightData.GLOWS[p.el], .8, null, MagicData.ELEMENTS[p.el].c])
-	return out
+	# (the blind lantern: what is near it goes out)
+	return out if not Artifacts.dark() else out.filter(func(l): return l[0].distance_to(Run.P.position) > ArtifactData.DARK_OUT)
 
 
 ## How much light one of them throws on a point, walls apart.
@@ -132,7 +133,7 @@ static func sees(e: Enemy, p: Vector2, light := -1.0) -> float:
 	if absf(wrapf((p - e.position).angle() - e.rotation_face, -PI, PI)) > SightData.HALF: return 0.0
 	var up := 1.0
 	if Heights.has(Run.zone) and Heights.level(Run.zone, p) > Heights.level(Run.zone, e.position) + .5: up = SightData.UP
-	var far: float = (SightData.FAR_NIGHT if night else SightData.FAR) * up * e.wits.get("far", 1.0)
+	var far: float = (SightData.FAR_NIGHT if night else SightData.FAR) * up * e.wits.get("far", 1.0) * (ArtifactData.DARK_FAR if Artifacts.dark() and p.distance_to(Run.P.position) < 40 else 1.0)
 	if d > far: return 0.0
 	var k := 1.0
 	if night and d > SightData.TOUCH:

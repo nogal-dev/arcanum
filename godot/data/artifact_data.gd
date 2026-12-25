@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -31,6 +31,14 @@ const ITEMS := {
 		"does": "When a blow was going to kill you, it pulls you out of there with a thread of life. It won't do it again until you rest: in a bed, by your fire, or when you wake up in Hollowmere.",
 		"story": "Eleven knots, one for each person it has pulled out of the mud. There is room for more.",
 		"from": "Halla gave it to me, on her ice."},
+	"blind": {"name": "The blind lantern", "c": "#6a5a9a",
+		"does": "It swallows light. While it's lit, torches and fires round you go out, and nobody sees you from afar: they have to be almost on top of you. You still see the shape of whoever is near. {key} lights it and puts it out.",
+		"story": "It has a wick, and it has oil. What it gives isn't light.",
+		"from": "Lisle gave it to me, for Abel."},
+	"glass": {"name": "The lighthouse glass", "c": "#a8dcd0",
+		"does": "Outside a fight and under the open sky, {key} takes you to the last campfire you lit out there. From it, {key} takes you back to where you were.",
+		"story": "A piece of the old lens, from before the storm. It remembers every fire it has seen from far away.",
+		"from": "Abel gave it to me, up at the lamp."},
 }
 
 # ---- the canary
@@ -56,6 +64,27 @@ const PULL := 190.0
 const SAFE_FOR := 2.0
 const PULLS := "The rope pulls!"
 const TIED_AGAIN := "The rope is ready again."
+
+# ---- the blind lantern
+const DARK_OUT := 460.0     # the lights this near go out
+const DARK_FAR := .34       # how far you are seen from, of what it was
+const DARK_NEAR := .45      # and noticed from, by whatever doesn't look
+const DARK_SEES := 620.0    # how far you make out who is there
+const LIT := "The lantern goes dark, and so does everything near it."
+const UNLIT := "The light comes back."
+
+# ---- the lighthouse glass
+const LOOKS := 1.6
+const AT_FIRE := 260.0
+## Where there is sky over you. (From inside anywhere, it can't see a fire.)
+const SKY := ["hollow", "cinder", "marsh", "crag", "quarry", "rime", "rise", "gallows", "capgate", "workshops"]
+const NO_FIRE := "You haven't lit a campfire yet."
+const NO_SKY := "The glass needs to see the sky."
+const BUSY := "The glass shows nothing: not in the middle of this."
+const THERE := "You're already by that fire."
+const LOOKING := "You look through the glass..."
+const TO_FIRE := "The fire you left."
+const TO_BACK := "Back where you were."
 
 const TAB := "Belt"
 const TITLE := "What hangs from my belt"

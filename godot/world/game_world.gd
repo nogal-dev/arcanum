@@ -130,6 +130,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Sinking.lay(self, zone)
 	ReedNight.lay(self, zone)
 	Witch.lay(self, zone)
+	Beacon.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -143,6 +144,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Hearth.lay(zone)
+	Blind.lay(zone)
 	Chests.lay(zone)
 	RuneTrial.lay(zone)
 	player.position = at
@@ -277,6 +279,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Witch.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Beacon.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
@@ -336,6 +339,7 @@ func _physics_process(dt: float) -> void:
 	Sinking.update(dt)
 	ReedNight.update(dt)
 	Witch.update(dt)
+	Beacon.update(dt)
 	QuarrySecrets.update(dt)
 
 
@@ -368,6 +372,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Quarry.wake_at(zone.id)
 	if way.is_empty(): way = Sinking.wake_at(zone.id)
 	if way.is_empty(): way = ReedNight.wake_at(zone.id)
+	if way.is_empty(): way = Beacon.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))
@@ -469,6 +474,7 @@ func _exits() -> void:
 		# (blocks and staples in the mine's door, and a whole night to get through before you can leave)
 		var held := OpenDoor.holds(ex)
 		if held == "": held = ReedNight.holds(ex)
+		if held == "": held = Beacon.holds()
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

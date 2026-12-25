@@ -142,6 +142,19 @@ En el cerco, sobre un hielo que se abre. Usa sus hechizos de siempre y cambia un
 
 ## 3. «Tres destellos» (el farero)
 
+**Construido en la v0.127.** Lo que ha cambiado al montarlo:
+
+- **La pide Abel** cuando ha pasado la noche de los faroles. Antes no hay nadie en el islote.
+- **Lisle está dentro,** sentado a la mesa de Abel, y fuera hay cinco hombres. Se puede llegar a él sin hablar antes con Abel.
+- **Si peleas de día,** uno corre a encender la lámpara. Le puedes parar antes, o subir a por él; si la enciende, una barca trae a tres más.
+- **La trampa y la entrega son la misma tarde.** Remas tú, Abel va hablando, y Lisle espera en el muelle.
+- **Pueden venir Corbin, Tilde, Marl y Gil,** los que te deban algo. Wystan no, porque hace falta después para remar. A Perkin le dice Abel que no.
+- **Si callas en el muelle,** cobras y te llevas el farol. Si dices que lo suelten, tienes 17 segundos antes de que lo metan en su barca.
+- **Lisle siempre se rinde.** Atado, cuenta lo del pueblo del camino de la piedra.
+- **La lámpara la enciende Abel y el color lo pones tú,** con cualquiera de los diez elementos y para siempre.
+- **Hay un camino a pie de verdad,** por una lengua de barro con la marea baja. Las luces que viven en ella se van con cualquier luz tuya.
+- **Sin Abel** puedes echarlos más tarde y encender tú la lámpara, pero no hay cristal.
+
 La da Abel, en el pueblo. También se llega siguiendo a las nieblas o la barca de los juncos.
 
 **Cómo se entra:** en barca al muelle, a la vista; o por el barro con la marea baja, entre las nieblas, que se apartan si las llamas con una luz tuya (secreto C). Por ahí llegas por detrás, a las cajas, antes de hablar con nadie.
@@ -246,7 +259,7 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 | **v0.124** (hecha) | La noche en los juncos, los faroles y la barca de Lowen |
 | v0.125 | (dinero 0.1, de otra lista) |
 | **v0.126** (hecha) | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
-| **v0.127** | El faro, con sus tres finales y sus dos artefactos |
+| **v0.127** (hecha) | El faro, con sus tres finales y sus dos artefactos |
 | **v0.128** | La campana y la campanilla, con su botón |
 | **v0.129** | La marea grande, el rescate y el segundo gancho |
 | **v0.130** | La cueva, el casco y la caracola |

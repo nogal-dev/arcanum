@@ -2,6 +2,28 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.127: «Tres destellos» (marisma, el faro)
+
+**Qué trae:** el islote del faro con sus contrabandistas, que no te atacan; la casa de Abel, con Lisle sentado a su mesa; la tarde en el muelle; la lámpara vista de cerca; y dos artefactos que se usan con una tecla (G, o la cruceta a la izquierda). También pone la gente definitiva de la marisma y a la Bruja, ya con los dibujos del Cartógrafo.
+
+**Los finales:** los echas; les tiendes la trampa con quienes te deben algo (y pueden morir); entregas a Abel; o cambias de idea en el muelle y se lo llevan si no llegas a tiempo.
+
+**Lo que decidí yo:**
+- Entregar a Abel es lo más fácil y lo mejor pagado: 150 coronas, o 300 si viste los grilletes. Echarlos paga 80.
+- El color del faro lo pone tu elemento, los diez valen, y se queda para siempre.
+- El cristal te lleva a la última hoguera solo a cielo abierto. En las mazmorras no funciona, para no saltarse nada.
+- El farol ciego tiene su pega: tú tampoco ves más que siluetas.
+- Lisle nunca muere peleando: siempre se rinde y decides tú.
+- Con la marea baja se llega andando, y las barcas tienen que rodear el islote.
+
+**Lo que me deja dudas:**
+- La pelea se me hizo corta con un mago de nivel 16. Habrá que ver los números jugando.
+- Si se entiende que uno corre a encender la lámpara. Lo grita y sale un aviso.
+- El cristal puede ahorrar demasiados paseos. Si molesta, se le puede poner una espera.
+- Los dos artefactos y la lámpara de cerca son dibujos provisionales.
+
+**En F1:** «El faro» (siete comienzos) y «El faro, después» (cinco finales).
+
 ## v0.126: «La que lo hiela» (marisma, la Bruja)
 
 **Qué trae:** la casa de la Bruja en la colina, con el plano de la calzada, el estante de los ahogados y las rayas de la pared; el paseo con Wystan bajo las tablas; la pelea en la que te da la espalda; y dos artefactos.
@@ -71,7 +93,8 @@ v0.118 (la noche de la cantera), v0.119 (el Coloso), v0.120 (Signe, los secretos
 
 ## Piezas del Cartógrafo listas y sin poner
 
-- v1060: la gente definitiva de la marisma, con sus posturas (diez oficios, `instructions/marsh-people.md` en su repo) y el gorro de Perkin (`marshCap`). Es lo primero que toca poner.
+- v1060: la gente definitiva de la marisma, con sus posturas (diez oficios, `instructions/marsh-people.md` en su repo) y el gorro de Perkin (`marshCap`). **Puestos en la v0.127,** menos `marshCap`: el gorro del estante sigue dibujado por código, ya con su color.
+- v1061: la Bruja (`npcMarshWitchTop`), puesta en la v0.127 sin farol. Quedan por usar su farol de llama azul y las posturas nuevas (lanzar, caer, flotar, tirar de alguien), y la pieza del rescate (`marshRescue`), que es para la marea grande.
 
 - v1059: `capitalThreshold` (`stage`: broken, new, old, ancient, cracked), el umbral de la puerta del oeste. Con él está entera la lista 2 de la cantera.
 - v1058 (`para-arcanum-v1058.md`, en la raíz de su repo): la columna `columnCarved` con dibujo nuevo, y un borde de alturas de tierra y hierba (`ck` 9) con `elTone: 1` para aclarar cada altura. Puede servir para Stormcrag.

@@ -188,7 +188,7 @@ static func _wet(P: Player, dt: float) -> void:
 
 ## Would a boat float with its middle here, the water at this level?
 static func floats(p: Vector2, lv: float) -> bool:
-	if not Rect2(Vector2.ONE * 40, w.zone.size - Vector2.ONE * 80).has_point(p): return false
+	if not Rect2(Vector2.ONE * 40, w.zone.size - Vector2.ONE * 80).has_point(p) or Beacon.ship(p): return false
 	for o: Vector2 in [Vector2.ZERO, Vector2(24, 0), Vector2(-24, 0), Vector2(0, 24), Vector2(0, -24)]:
 		if lv - ground(p + o) < TideData.FLOAT or _read(p + o, 1) > 127 or _read(p + o, 2) > 127: return false
 	return true

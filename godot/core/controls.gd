@@ -25,6 +25,7 @@ const DEFAULTS := {
 	"interact": [["E"], ["pad:2"]],               # X
 	"drink_life": [["Q"], ["pad:11"]],            # a health potion (D-pad up); a mana one (D-pad down)
 	"drink_mana": [["R"], ["pad:12"]],
+	"belt": [["G"], ["pad:13"]],                  # what hangs from your belt, if it is a thing to use (D-pad left)
 	"book": [["Escape"], ["pad:6"]],              # Start
 	"book_open": [["Tab"], []],                   # the book open where you left it, and shut again
 	"book_journal": [["J"], []],

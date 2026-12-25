@@ -220,6 +220,16 @@ func _ready() -> void:
 	box.add_child(mrow7)
 	mrow7.add_child(_label(tr("The witch, after")))
 	for q in [["You killed her", "dead"], ["She trusts you", "truth"], ["You said she's dead", "lie"], ["Wystan told them", "wystan_told"]]: mrow7.add_child(_button(tr(q[0]), func(): _witch(q[1])))
+	var mrow8 := HBoxContainer.new()
+	mrow8.add_theme_constant_override("separation", 8)
+	box.add_child(mrow8)
+	mrow8.add_child(_label(tr("The lighthouse")))
+	for q in [["With Abel, before", "door"], ["On the headland", "head"], ["They fight", "fight"], ["The offer, heard", "offer"], ["The trap", "trap"], ["At the quay, the trap", "quay_trap"], ["At the quay, handing him over", "quay_sell"]]: mrow8.add_child(_button(tr(q[0]), func(): _beacon(q[1])))
+	var mrow9 := HBoxContainer.new()
+	mrow9.add_theme_constant_override("separation", 8)
+	box.add_child(mrow9)
+	mrow9.add_child(_label(tr("The lighthouse, after")))
+	for q in [["To light it", "light"], ["Lit", "lit"], ["Lit, with a death", "dead"], ["He was handed over", "sold"], ["They took him", "lost"]]: mrow9.add_child(_button(tr(q[0]), func(): _beacon(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -275,6 +285,11 @@ func _floors(what: String) -> void:
 func _sinking(what: String) -> void:
 	close()
 	Sinking.rehearse(world, what)
+
+
+func _beacon(what: String) -> void:
+	close()
+	Beacon.rehearse(world, what)
 
 
 func _witch(what: String) -> void:

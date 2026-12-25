@@ -48,6 +48,8 @@ static func reset() -> void:
 	_slow = 0.0
 	_next = 0.0
 	cold_at = -99.0
+	burning = false
+	looking = {}
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -58,6 +60,8 @@ static func update(dt: float) -> void:
 	if not shown.is_empty():
 		shown.t += dt
 		if shown.t > 4.5: shown = {}
+	if burning and not worn("blind"): burning = false
+	if not looking.is_empty(): _looks(dt)
 	if worn("heartbeat"): _beat()
 	if worn("canary") and Run.time >= _next and Run.P.hp > 0 and unseen_blow(): _sing()
 
@@ -180,6 +184,69 @@ static func rest() -> void:
 	if not has("rope") or not _d().get("spent", false): return
 	_d().spent = false
 	Run.toast(T(ArtifactData.TIED_AGAIN), Color("#d8c59a"))
+
+
+# ---------------------------------------------------------------- those you use (the "belt" key)
+
+static var burning := false      # the blind lantern
+static var looking := {}         # through the glass: {t, to, p}
+static func dark() -> bool: return burning and worn("blind")
+
+
+static func use() -> void:
+	if worn("blind"):
+		burning = not burning
+		Sound.play("fizzle" if burning else "spark", Run.P.position, -4)
+		Run.toast(T(ArtifactData.LIT if burning else ArtifactData.UNLIT), Color("#b8a8e0"))
+		if burning: Hearth.go_out(ArtifactData.DARK_OUT)
+	elif worn("glass"): _look()
+
+
+## (Hearth) A campfire of yours, under the sky.
+static func remember(p: Vector2) -> void:
+	if ArtifactData.SKY.has(Run.zone.id): _d().fire = {"zone": Run.zone.id, "x": p.x, "y": p.y}
+
+
+static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
+
+
+static func _look() -> void:
+	if not looking.is_empty(): return
+	var d := _d()
+	var why := ""
+	var fire: Dictionary = d.get("fire", {})
+	var back: Dictionary = d.get("back", {})
+	var at: bool = not fire.is_empty() and fire.zone == Run.zone.id and Run.P.position.distance_to(Vector2(fire.x, fire.y)) < ArtifactData.AT_FIRE
+	if not ArtifactData.SKY.has(Run.zone.id): why = ArtifactData.NO_SKY
+	elif _busy(): why = ArtifactData.BUSY
+	elif fire.is_empty(): why = ArtifactData.NO_FIRE
+	elif at and back.is_empty(): why = ArtifactData.THERE
+	if why != "": return Run.toast(T(why), Color("#c99a66"))
+	looking = {"t": 0.0, "to": "back" if at else "fire", "p": Run.P.position}
+	Sound.play("learn", Run.P.position, -8, 1.4)
+	Run.toast(T(ArtifactData.LOOKING), Color("#a8dcd0"))
+
+
+static func _looks(dt: float) -> void:
+	looking.t += dt
+	if _busy() or not worn("glass") or Run.P.position.distance_to(looking.p) > 26:
+		looking = {}
+		return
+	if looking.t < ArtifactData.LOOKS: return
+	var d := _d()
+	var to: Dictionary = d[looking.to]
+	var P := Run.P
+	if looking.to == "fire": d.back = {"zone": Run.zone.id, "x": P.x, "y": P.y}
+	else: d.back = {}
+	var at := Vector2(to.x, to.y)
+	var home: bool = looking.to == "fire"
+	looking = {}
+	(Run.zone.get_parent() as GameWorld).enter_zone(to.zone, at + (Vector2(0, 52) if home else Vector2.ZERO))
+	Sound.play("whoosh", null, -4)
+	Run.fade = 1.6
+	Run.toast(T(ArtifactData.TO_FIRE if home else ArtifactData.TO_BACK), Color("#a8dcd0"))
+	# (its embers were still there)
+	if home: Hearth.conjure({"do": "campfire", "p": at})
 
 
 ## The plumb line: does this fall hurt?

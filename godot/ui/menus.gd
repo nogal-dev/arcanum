@@ -278,7 +278,7 @@ const ACTION_NAMES := {
 	"move_up": "Move up", "move_down": "Move down", "move_left": "Move left", "move_right": "Move right",
 	"aim_up": "Aim up", "aim_down": "Aim down", "aim_left": "Aim left", "aim_right": "Aim right",
 	"cast_1": "Cast slot 1", "cast_2": "Cast slot 2", "cast_3": "Cast slot 3", "cast_4": "Cast slot 4",
-	"run": "Run", "dash": "Dash, briefly untouchable", "interact": "Interact", "drink_life": "Drink a health potion", "drink_mana": "Drink a mana potion",
+	"run": "Run", "dash": "Dash, briefly untouchable", "interact": "Interact", "drink_life": "Drink a health potion", "drink_mana": "Drink a mana potion", "belt": "Use what hangs from your belt",
 	"book": "Pause and the grimoire, or close a menu", "book_open": "Open the grimoire where you left it", "book_spells": "Spells", "book_self": "Self", "book_journal": "Journal",
 	"tab_prev": "Previous page of the book", "tab_next": "Next page of the book", "book_section": "Next section of the book", "conjure": "Conjure", "conjure_back": "Cancel: back one step, let go", "conjure_verb": "Conjuring: next choice", "debug": "Test panel",
 }

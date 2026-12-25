@@ -8,7 +8,7 @@ static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el
 
 ## Fill the zone with its packs and boss (populate). Positions are fixed per zone (seeded), as in the browser.
 static func populate(world: GameWorld, zone_id: String) -> void:
-	if ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
+	if Beacon.taken(zone_id) or ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
 	var z: Dictionary = WorldData.ZONES[zone_id]
 	var lv := Rules.zone_levels(zone_id)
 	var lo: int = lv[0]
@@ -259,8 +259,10 @@ static func update(dt: float, zone: Zone) -> void:
 		if Colossus.mind(e, dt, zone): continue
 		# the one on the ice, who turns her back on you (v0.126)
 		if Witch.mind(e, dt, zone): continue
+		# those of the mud before the lighthouse, that go to any light of yours (v0.127)
+		if Beacon.drawn(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
-		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
+		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) * (ArtifactData.DARK_NEAR if Artifacts.dark() else 1.0) and Q.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
 				# (a camp has its own alarm: world/bandits.gd)

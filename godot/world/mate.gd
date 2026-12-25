@@ -39,6 +39,8 @@ var prized := false
 var limp := 1.0
 ## What they carry: "", "pick", "buckets", "stake"; and their words.
 var holds := ""
+## A picture of theirs that goes before any other (tied, held, in the water...), while it lasts.
+var still_as := ""
 var say_text := ""
 var say_t := 0.0
 var bark_at := -99.0
@@ -133,6 +135,7 @@ static func pic(who: String, pose: String) -> Texture2D:
 ## What they are doing, as a picture.
 func pose() -> String:
 	if mind == "down" or dead: return "down"
+	if still_as != "": return still_as
 	if crouched(): return "cower"
 	var go := going.length() > 20
 	var step := 1 + int(walked / 17.0) % 2      # (one foot, the other)

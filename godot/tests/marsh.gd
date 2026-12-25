@@ -109,7 +109,11 @@ func _boat() -> void:
 	await _walk(Vector2(1, 0), 60)
 	await t.shot("marsh-rowing.png")
 	# down the channel to the sea and round to the hermitage
+	# (with the tide out, the tongue of mud to the lighthouse is in the way: v0.127)
+	Tide.set_high(true)
+	await t.step(30)
 	for q in [[122, 70.4], [136, 74], [152, 85], [168, 87], [188, 96], [203, 104], [206, 140], [186, 152], [172, 162], [150, 174], [122, 176], [114.5, 166], [117, 156], [111, 147]]:
+		if q[0] == 188: Tide.set_high(false)
 		var to := Vector2(q[0], q[1]) * SQ
 		var n := 0
 		while Run.P.position.distance_to(to) > 60 and n < 900:
