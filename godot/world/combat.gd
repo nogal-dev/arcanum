@@ -119,7 +119,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	if e.stun > 0 or e.frozen > 0 or e.st.plant > 0: return 0.0
 	# (wading a ford or a flood, or carried by a wind you conjured)
-	var f := Crossing.pace(e.position)
+	var f := Crossing.pace(e.position) * Sinking.pace(e.position)
 	if e.held > 0: f *= .25
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
 	if e.st.water > 0 and by_player_milestones and M("water", "Undertow"): f *= .75
@@ -345,6 +345,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if QuarrySecrets.is_stand_in(e):
 		QuarrySecrets.hit(e, el, String(opts.get("form", "")))
+		return
+	if Sinking.is_stand_in(e):
+		Sinking.hit(e, el, String(opts.get("form", "")))
 		return
 	if Sill.is_stand_in(e):
 		Sill.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))

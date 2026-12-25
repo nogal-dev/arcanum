@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Sinking.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -85,7 +85,7 @@ func _process(dt: float) -> void:
 		if away(n.id):
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
-		if Quarry.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
+		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id):      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
@@ -372,8 +372,8 @@ func _draw_labels() -> void:
 			L.draw_circle(at, 14, Color(n.c))
 		if (Commission.facing(n.id) != null or Hush.in_crowd(n.id)) and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
 		if _roofs != null and _roofs.hides(at) and Run.talk_to != n.id: continue      # (it would only peep out from under the edge)
-		Look.wtext(L, Look.BODY_BOLD, 14, tr(n.name), at + Vector2(0, -30), Color.WHITE)
-		Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
+		Look.wtext(L, Look.BODY_BOLD, 14, tr(Sinking.called(n)), at + Vector2(0, -30), Color.WHITE)
+		if not Sinking.behind(n.id): Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:
 			Look.wtext(L, f, 13, tr("Press {key} to talk").format({"key": Controls.prompt("interact")}), at + Vector2(0, 52), Color("#ffd76a"))
 		# A reward waiting with this person: a gold "!" bobbing over their name.

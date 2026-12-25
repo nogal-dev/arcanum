@@ -182,6 +182,16 @@ func _ready() -> void:
 	box.add_child(mrow)
 	mrow.add_child(_label(tr("The Saltmarsh")))
 	for q in [["Low tide", "low"], ["High tide", "high"], ["The quay", "quay"], ["The hermitage", "monks"], ["The lighthouse", "light"], ["The sandbank", "bar"], ["The Archive's window", "window"], ["The cliff", "cliff"]]: mrow.add_child(_button(tr(q[0]), func(): _marsh(q[1])))
+	var mrow2 := HBoxContainer.new()
+	mrow2.add_theme_constant_override("separation", 8)
+	box.add_child(mrow2)
+	mrow2.add_child(_label(tr("The sinking road")))
+	for q in [["Sanna's door", "door"], ["With the cart", "cart"], ["Three lights", "lights"], ["The yellow for last", "yellow"], ["The white for last", "pale"], ["The blue for last", "blue"]]: mrow2.add_child(_button(tr(q[0]), func(): _sinking(q[1])))
+	var mrow3 := HBoxContainer.new()
+	mrow3.add_theme_constant_override("separation", 8)
+	box.add_child(mrow3)
+	mrow3.add_child(_label(tr("Back in the village")))
+	for q in [["The salt went out", "ship"], ["Without Perkin", "dead"], ["Without Marl", "men"], ["Without the salt", "sea"]]: mrow3.add_child(_button(tr(q[0]), func(): _sinking(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -232,6 +242,11 @@ func _floors(what: String) -> void:
 	var e := Enemy.make("pebble", Vector2(720, 590), 1)
 	e.aggro = true
 	world.add_creature(e)
+
+
+func _sinking(what: String) -> void:
+	close()
+	Sinking.rehearse(world, what)
 
 
 func _sill(what: String) -> void:

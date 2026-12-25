@@ -112,7 +112,7 @@ static func ground(p: Vector2) -> float:
 	return k[1][3]
 
 
-static func deck(p: Vector2) -> bool: return _read(p, 1) > 110
+static func deck(p: Vector2) -> bool: return _read(p, 1) > 110 and not Sinking.gone(p) or Sinking.frozen(p)
 
 
 ## How much water stands over the ground here; none on planks, on her ice or on what magic has laid across the river.

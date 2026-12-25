@@ -39,7 +39,8 @@ def soft(a, n=2):
 GREAT = [(0, 88), (24, 82), (46, 78), (66, 74), (84, 78), (100, 76), (118, 70), (136, 74), (152, 84), (168, 86), (186, 92)]      # the great channel, to the sea
 SOUTH = [(98, 77), (92, 92), (80, 104), (66, 112), (58, 124), (64, 136), (80, 143), (98, 150), (117, 158)]                       # through the reeds to the south
 CHANNELS = [(GREAT, 2.2, 5.2, 1.5), (SOUTH, 1.8, 3.8, 1.2), ([(136, 74), (146, 60), (160, 52), (178, 50), (200, 54)], 1.4, 3.6, 1.1), ([(80, 104), (98, 112), (112, 124), (124, 138), (134, 152)], 1.1, 3.0, .8), ([(66, 112), (52, 101), (36, 97), (22, 104), (15, 117)], 1.0, 1.5, .7),
-            ([(118, 70), (112, 54), (100, 44), (96, 32)], .8, 1.8, .7), ([(46, 78), (40, 92), (44, 104)], .8, 1.4, .6), ([(152, 84), (150, 100), (142, 112), (146, 128)], .8, 2.4, .7), ([(58, 124), (46, 129), (34, 134), (25, 146)], .8, 1.4, .6)]
+            ([(118, 70), (112, 54), (100, 44), (96, 32)], .8, 1.8, .7), ([(46, 78), (40, 92), (44, 104)], .8, 1.4, .6), ([(152, 84), (150, 100), (142, 112), (146, 128)], .8, 2.4, .7), ([(58, 124), (46, 129), (34, 134), (25, 146)], .8, 1.4, .6),
+            ([(151, 97.4), (147.4, 97.8), (144.6, 99.6), (143.2, 102.6), (143, 107)], 1.7, 2.1, .85)]      # the last: under the stretch of the causeway that falls, which is why it does
 OLD = [(116, 96), (126, 104), (138, 111), (152, 115), (166, 118), (174, 119)]      # the old paved causeway
 BAR = [(124, 168), (138, 163), (154, 159), (168, 150), (178, 141)]                 # the sandbank
 PANS = [(118, 14), (164, 4), (174, 34), (128, 45)]                                # the salt pans' corners
@@ -188,6 +189,7 @@ def data():
     pts = lambda q: [c for p in q for c in X(p)]; hill = lambda q, i0, k: dict(pts=pts(q), wall=U(BAND * k - .2), up=True, hard=len(EDGE) - i0 - 1)
     out = dict(name='marsh', tiles=dict(dir='res://assets/maps/marsh/', w=TW * T.T, h=TH * T.T, cols=math.ceil(W / TW), rows=math.ceil(H / TH)), over=over, w=W * T.T, h=H * T.T, rects=[], circles=circles, turned=turned_, tris=tris, places=[], roadEnds=[], exits=[], layout=None, houses=[],
                water=dict(img=OUT.replace('godot/', 'res://') + 'ground.png', knots=KNOTS, high=HIGH, low=LOW, deep=.09, boats=[X((116.3, 74)), X((112.4, 74.2)), X((205.4, 78.4))]), heights=dict(w=W, h=H, top=0, cuts=[hill(T1, 0, 1), hill(T2, I2, 2), hill(T3, I3, 3)], ways=[[*X((112.2, 183.8)), *X((104.6, 183.6)), U(2)]]))
+    out['quest'] = dict(route=[c for p in smooth(CAUSEWAY, 8) for c in X(p)], gives=[U(g) for g in GIVES])      # the causeway, for whoever walks it, and the stretch that falls
     out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/marsh.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(over), 'over')
     q = [p for p in smooth(GREAT, 3) if RIVER[0] <= p[0] <= RIVER[1]]; print('river', [[round(c * 48) for c in p] for p in q], 'width', U(2 * max(w for _, w in zip(*zip(*WIDTH())))))
     print(json.dumps(dict(packs=[(*map(U, p[:2]), p[2]) for p in PACKS], boss=X(BOSS), cart=X(CART), bells=[X(b) for b in BELLS], ledge=X(MOUTH), blow=X(BLOW))))
@@ -276,32 +278,51 @@ def deck_quads(pts, w, wide=.36):
 def plat_quads(h):
     W_, L_ = h['w'] + 2.3, h['h'] + 2.3; pl = lambda a, b: T.place(h, a - 1.15, b - 1.15); n = int(L_ / .4)
     return [[pl(a0, L_ * i / n), pl(a1, L_ * i / n), pl(a1, L_ * (i + 1) / n), pl(a0, L_ * (i + 1) / n)] for i in range(n) for a0, a1 in ((0, W_ * (.3 + .4 * (i % 2))), (W_ * (.3 + .4 * (i % 2)), W_))]
-def decking(o, seen):
+# the stretch of the causeway that gives way (v0.123): from where to where along it, in squares, and how much of that beginning can
+# go too. The tiles are drawn without them, and each comes apart as a picture of its own ('stretch'): the game lays them there while they hold
+GIVES = (101.0, 103.2, 109.6)
+def walked(q): l = smooth(CAUSEWAY, 8); return min((dist_(q, a, b), s + max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a, b) ** 2 or 1))) * math.dist(a, b)) for a, b, s in zip(l, l[1:], np.cumsum([0] + [math.dist(a, b) for a, b in zip(l, l[1:])])))[1]
+def dist_(q, a, b): k = max(0, min(1, ((q[0] - a[0]) * (b[0] - a[0]) + (q[1] - a[1]) * (b[1] - a[1])) / (math.dist(a, b) ** 2 or 1))); return math.dist(q, (a[0] + (b[0] - a[0]) * k, a[1] + (b[1] - a[1]) * k))
+STAYS = lambda q: not GIVES[0] <= walked(q) <= GIVES[2]
+def alone(o, a, b):
+    """A piece's own shadow falls on the water, never on the boards it is joined to: those are cleared out of its picture."""
+    m = Image.new('L', (o.im.width * 2, o.im.height * 2), 255); d = ImageDraw.Draw(m)
+    for q in deck_quads(PLANKS[0][0], PLANKS[0][1] + .1, .37):
+        if not a <= walked(((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2)) <= b: d.polygon([o.P(p, 2) for p in q], fill=0)
+    k = np.asarray(m.resize(o.im.size, Image.BOX)).astype(float) / 255; px = np.asarray(o.im).copy(); px[..., 3] = (px[..., 3] * k).astype('uint8'); o.im = Image.fromarray(px)
+def decking(o, seen, keep=None, only=None):
     """All that is made of planks, as one piece of work: the causeway first, then the houses' platforms, then what branches off. Whatever comes
     to a deck already there stops at its edge, against a beam; no post and no shadow lies on another's boards."""
     ways = [(smooth(p, 8), w, i) for i, (p, w) in enumerate(PLANKS)]
     on = lambda q, k, g: near(q, k[0]) < k[1] / 2 + g if isinstance(k, tuple) else inside(q, T.box(k, (0, 0, k['w'], k['h']), 1.15 + g))
-    every = [ways[0]] + STILTS + ways[1:]; mine = [k for k in every if seen(k[0] if isinstance(k, tuple) else PLAT(k))]
+    every = [ways[0]] + STILTS + ways[1:]; mine = [k for k in every if seen(k[0] if isinstance(k, tuple) else PLAT(k))]; keep = keep or STAYS; cut = lambda k: isinstance(k, tuple) and k[2] == 0
+    if only: mine = [ways[0]]
     if not mine: return
     size = (o.W * 2, o.H * 2); Z = PX * 2; P = lambda p: o.P(p, 2); made = Image.new('L', size, 0); out = Image.new('RGBA', size, (0, 0, 0, 0)); shade = Image.new('L', o.im.size, 0); sd = ImageDraw.Draw(shade); d = ImageDraw.Draw(out)
     for k in mine:
-        if isinstance(k, tuple): [sd.line([o.P((a + v, b + v)) for a, b in k[0]], fill=105, width=int(k[1] * PX), joint='curve') for v in (.2, .45)]
+        if cut(k): [sd.polygon([o.P((a + v, b + v)) for a, b in q], fill=105) for q in deck_quads(PLANKS[0][0], k[1] + .1, .37) if keep(((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2)) for v in (.2, .45)]
+        elif isinstance(k, tuple): [sd.line([o.P((a + v, b + v)) for a, b in k[0]], fill=105, width=int(k[1] * PX), joint='curve') for v in (.2, .45)]
         else: [sd.polygon([o.P((a + v, b + v)) for a, b in PLAT(k)], fill=105) for v in (.2, .5)]
     o.dark(shade.filter(ImageFilter.GaussianBlur(5)))
     for k in mine:
         if isinstance(k, tuple): posts = [(a - uy * sg * (k[1] / 2 + .06), b + ux * sg * (k[1] / 2 + .06)) for a, b, ux, uy in walk(PLANKS[k[2]][0], 2.7) for sg in (-1, 1)]
         else: W_, L_ = k['w'] + 2.3, k['h'] + 2.3; posts = [T.place(k, a - 1.15, b - 1.15) for a in (0, W_ / 2, W_) for b in (0, L_)]
         for q in posts:
-            if any(on(q, e, .22) for e in every if e is not k): continue
+            if any(on(q, e, .22) for e in every if e is not k) or (cut(k) and not keep(q)): continue
             cx, cy = P(q); r = .18 * Z; d.ellipse([cx - r, cy - r, cx + r, cy + r], fill=(92, 62, 38), outline=(34, 24, 16), width=4); d.ellipse([cx - r * .5, cy - r * .5, cx + r * .4, cy + r * .4], fill=(128, 92, 60))
     for k in mine:
-        way = isinstance(k, tuple); quads = deck_quads(PLANKS[k[2]][0], k[1]) if way else plat_quads(k); pts = [P(p) for q in quads for p in q]
+        way = isinstance(k, tuple); quads = deck_quads(PLANKS[k[2]][0], k[1]) if way else plat_quads(k); runs = [quads]; pts = [P(p) for q in quads for p in q]
         x0, y0, x1, y1 = max(0, int(min(p[0] for p in pts)) - 8), max(0, int(min(p[1] for p in pts)) - 8), min(size[0], int(max(p[0] for p in pts)) + 8), min(size[1], int(max(p[1] for p in pts)) + 8)
         if x1 <= x0 or y1 <= y0: continue
         Q = lambda p: (P(p)[0] - x0, P(p)[1] - y0); l = Image.new('RGBA', (x1 - x0, y1 - y0), (0, 0, 0, 0)); e = ImageDraw.Draw(l); foot = Image.new('L', l.size, 0); f = ImageDraw.Draw(foot)
+        if cut(k):
+            runs = [[]]
+            for q in quads: runs[-1].append(q) if keep(((q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2)) else runs.append([])
+            runs = [r for r in runs if len(r) > 1]; quads = [q for r in runs for q in r]
         if way:
-            for i in (0, 1): e.line([Q(((q[0][0] * (.93 - .86 * i) + q[1][0] * (.07 + .86 * i)), (q[0][1] * (.93 - .86 * i) + q[1][1] * (.07 + .86 * i)))) for q in quads], fill=(70, 46, 28), width=int(.16 * Z), joint='curve')
-        [f.polygon([Q(p) for p in q], fill=255) for q in quads]; f.line([Q(((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2)) for q in quads], fill=255, width=int((k[1] - .1) * Z), joint='curve') if way else None
+            for i in (0, 1):
+              for run in runs: e.line([Q(((q[0][0] * (.93 - .86 * i) + q[1][0] * (.07 + .86 * i)), (q[0][1] * (.93 - .86 * i) + q[1][1] * (.07 + .86 * i)))) for q in run], fill=(70, 46, 28), width=int(.16 * Z), joint='curve')
+        [f.polygon([Q(p) for p in q], fill=255) for q in quads]; [f.line([Q(((q[0][0] + q[1][0]) / 2, (q[0][1] + q[1][1]) / 2)) for q in run], fill=255, width=int((k[1] - .1) * Z), joint='curve') for run in runs] if way else None
         boards(e, Q, Z, quads, 90 + k[2] if way else k['name'], (166, 122, 74) if way else (150, 108, 66)); there = made.crop((x0, y0, x1, y1))
         if there.getextrema()[1] > 0:      # it meets another: a beam along the edge, and nothing beyond it
             t = np.asarray(there); b = np.asarray(there.filter(ImageFilter.GaussianBlur(20))).astype(int); a = np.array(l); m = np.asarray(foot) > 0
@@ -398,6 +419,10 @@ def one_tile(a):
     files, at, tile, TUFTS = a; return compose(files, at, tile)
 if __name__ == '__main__':
     if 'data' in sys.argv: data()
+    elif 'stretch' in sys.argv:
+        x, y, w_, h_ = 140, 90, 10, 14; os.makedirs('godot/assets/marsh', exist_ok=True)
+        for n, a, b in (('near', GIVES[0], GIVES[1]), ('far', GIVES[1], GIVES[2])): o = Over(w_ * PX, h_ * PX, (-x, -y)); decking(o, lambda q: True, lambda q: a <= walked(q) <= b, True); alone(o, a, b); o.im.save(f'godot/assets/marsh/stretch-{n}.webp', 'WEBP', quality=90)
+        print('at', x, y, w_, h_)
     else:
         only = [a for a in sys.argv[2:] if '-' in a and a[0].isdigit()] or None; j, at = jobs(only); files = T.draw(APP, j); tl = [t for t in tiles(W, H, TW, TH) if not only or f'{t[0] // TW}-{t[1] // TH}' in only]; tu = tufts(); print(len(tu), 'tufts', flush=True)
         with ProcessPoolExecutor(min(6, len(tl))) as ex: print(*ex.map(one_tile, [(files, at, t, tu) for t in tl]), flush=True)

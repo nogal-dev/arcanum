@@ -252,6 +252,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		# a light draws the sips away from you (v0.96)
 		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
+		# the white ones in the fog of the marsh go to any light (v0.123)
+		if Sinking.mind(e, dt, zone): continue
 		# the quarry's Colossus, a heap of stones until something wakes it (v0.119)
 		if Colossus.mind(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)

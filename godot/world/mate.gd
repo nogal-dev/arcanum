@@ -119,8 +119,10 @@ static var _palms := {}
 static func pic(who: String, pose: String) -> Texture2D:
 	var f := "%s-%s" % [who, pose] if pose != "" else who
 	if not _pics.has(f):
-		var path := "res://assets/people/quarry/%s.png" % f
-		_pics[f] = load(path) if ResourceLoader.exists(path) else null
+		_pics[f] = null
+		for place in ["quarry", "marsh"]:
+			var path := "res://assets/people/%s/%s.png" % [place, f]
+			if ResourceLoader.exists(path): _pics[f] = load(path)
 	return _pics[f]
 
 
@@ -142,6 +144,7 @@ func pose() -> String:
 
 func _draw() -> void:
 	if alpha <= 0: return
+	if id == "salt": return SinkingArt.draw_cart(self)
 	if kind == "cart": return Quarry.draw_cart(self)
 	var p := pose()
 	var t := pic(id, p)

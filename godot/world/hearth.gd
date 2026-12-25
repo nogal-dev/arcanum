@@ -51,7 +51,7 @@ static func lay(zone: Zone) -> void:
 
 
 ## (the capital, too, the night its lamps go out)
-static func is_dark() -> bool: return Run.zone != null and (Run.zone.def.get("dark", false) or Lamps.night() or Sight.night)
+static func is_dark() -> bool: return Run.zone != null and (Run.zone.def.get("dark", false) or Lamps.night() or Sight.night or Sinking.foggy())
 
 
 ## The torches and mushrooms this zone keeps.

@@ -125,6 +125,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	QuarryWorks.lay(zone)
 	Signe.lay(self, zone)
 	Sill.lay(self, zone)
+	Sinking.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -278,6 +279,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Signe.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Sill.near(player.position)
 	if Run.talk_to == "": Run.talk_to = QuarrySecrets.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Sinking.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
@@ -321,6 +323,7 @@ func _physics_process(dt: float) -> void:
 	Burrow.update(dt)
 	Signe.update(dt)
 	Sill.update(dt)
+	Sinking.update(dt)
 	QuarrySecrets.update(dt)
 
 
@@ -350,6 +353,7 @@ func respawn() -> void:
 	if way.is_empty(): way = OpenDoor.wake_at(zone.id)
 	if way.is_empty(): way = Colossus.wake_at(zone.id)
 	if way.is_empty(): way = Quarry.wake_at(zone.id)
+	if way.is_empty(): way = Sinking.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))

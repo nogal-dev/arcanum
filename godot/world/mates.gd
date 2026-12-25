@@ -53,7 +53,7 @@ static func prey(e: Enemy) -> Body:
 	var bd := P.position.distance_to(e.position) if P.hp > 0 else INF
 	if e.prey == P: bd *= MateData.STICK
 	for m in list:
-		if not m.standing(): continue
+		if not m.standing() or m.id == "salt": continue
 		var d: float = m.position.distance_to(e.position) * (MateData.CART_LESS if m.kind == "cart" else MateData.LESS * m.bait)
 		if e.prey == m: d *= MateData.STICK
 		if d < bd:
@@ -117,7 +117,7 @@ static func burst(r: Dictionary) -> void:
 
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
-	if not m.standing(): return
+	if not m.standing() or m.id == "salt" or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
 	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time

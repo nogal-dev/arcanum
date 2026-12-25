@@ -57,6 +57,14 @@ const RETURNED = [
   ['wilmot', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'brown', tcol: 'blue' }],
   ['gerda', { t: 'npcShepherdTop', sex: 'f', age: 'old', hairc: 'white' }],      // (v0.120: the shepherd of the hill)
 ];
+// The people of the Saltmarsh (v0.123), stand-ins from models there are: those who go with the cart, in the poses that takes, in
+// marsh/; and the ones who stand about the village. All with their portraits. 'marsh' [name].
+const MARSH = [
+  ['tilde', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'long', hairc: 'brown', qcap: 'scarf', tcol: 'ochre' }],
+  ['marl', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'blond', qcap: 'scarfOchre', tcol: 'blue' }],
+  ['perkin', { t: 'npcQuarryApprenticeTop', hairc: 'red', tcol: 'blue' }],
+];
+const MARSH_STAND = [['sanna', { t: 'npcDairyTop', col: 'blue' }], ['wystan', { t: 'npcFisherTop' }], ['abel', { t: 'npcElderManTop', col: 'ochre' }], ['shipmate', { t: 'npcSailorTop' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
 // The guild of light in its tower (v0.66, Cartographer v927+): in guild/, portraits beside the others.
@@ -128,6 +136,19 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       }
       if (ONLY === 'foes') for (const [name, pose, o] of FOE_POSES.filter(p => !NAME || p[0] === NAME)) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...FOES.find(p => p[0] === name)[1], ...o }), path.join(fdir, `${name}-${pose}.png`));
       console.log('wrote', LIST.length, ONLY);
+      return;
+    }
+    if (GODOT && ONLY === 'marsh') {
+      const front = async (name, spec) => savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
+      for (const [name, spec] of MARSH.filter(p => !NAME || p[0] === NAME)) {
+        for (const [pose, o] of Q_POSES.filter(q => !/^(throw|pick)/.test(q[0]))) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, 'marsh', `${name}${pose ? '-' + pose : ''}.png`));
+        await front(name, { ...spec, held: 'none' });
+      }
+      for (const [name, spec] of MARSH_STAND.filter(p => !NAME || p[0] === NAME)) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), spec), path.join(outDir, `${name}.png`));
+        await front(name, spec);
+      }
+      console.log('wrote the marsh');
       return;
     }
     if (GODOT && ONLY === 'quarry') {

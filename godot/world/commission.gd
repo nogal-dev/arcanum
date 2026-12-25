@@ -18,6 +18,7 @@ static func now(id: String) -> String:
 		ColossusData.QUEST: return Colossus.now()
 		SigneData.QUEST: return Signe.now()
 		SillData.QUEST: return Sill.now()
+		SinkingData.QUEST: return Sinking.now()
 	return Foundry.now()
 
 
