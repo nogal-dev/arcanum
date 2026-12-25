@@ -23,8 +23,11 @@ p.on('close', code => {
   clearTimeout(timer);
   const lines = out.split(/\r?\n/).filter(l => l.trim() && !/^Godot Engine|^OpenGL API|^\s+at: |GDScript backtrace|^\s+\[\d+\]/.test(l));
   // leaks reported while the engine shuts down are noise, not failures
-  const errors = lines.filter(l => /SCRIPT ERROR|^ERROR|USER ERROR|Timed out/.test(l) && !/still in use at exit/.test(l));
+  const errors = lines.filter(l => /SCRIPT ERROR|^ERROR|USER ERROR|Timed out/.test(l) && !/(still in use|leaked) at exit/.test(l));
   console.log(lines.join('\n'));
   if (errors.length) console.log(`\n${errors.length} error line(s) from Godot.`);
-  process.exit(code || (errors.length ? 1 : 0));
+  // the runner closes with 0, 1 or 2; anything else is Godot itself falling over, which no check shows
+  const fell = code > 2;
+  if (fell) console.log(`\nGodot crashed${/^== .* checks, /m.test(out) ? ' as it closed, after the last check' : ''} (exit code 0x${code.toString(16).toUpperCase()}).`);
+  process.exit(fell ? 1 : code || (errors.length ? 1 : 0));
 });

@@ -158,5 +158,6 @@ func _unhandled_input(e: InputEvent) -> void:
 	if done: get_viewport().set_input_as_handled()
 
 
+## The window is closed: the game is saved, also with the book, a talk or anything else open (only the title has nothing to save).
 func _notification(what: int) -> void:
-	if what == NOTIFICATION_WM_CLOSE_REQUEST and Run.mode == "play": Save.save()
+	if what == NOTIFICATION_WM_CLOSE_REQUEST and Run.mode != "start": Save.save()

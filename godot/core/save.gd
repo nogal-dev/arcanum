@@ -9,6 +9,8 @@ const SLOTS := 3
 var d: Dictionary = {}
 ## The slot being played (1 to 3), or 0 before one is chosen.
 var slot := 0
+## Where saves and settings are kept. A test has a folder of its own, one per run, so it never touches the player's games.
+var folder := "user://"
 
 ## Settings shared by all slots.
 var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "sphere", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
@@ -16,17 +18,41 @@ var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "
 
 func _ready() -> void:
 	d = fresh()
-	var s = _read_json("user://settings.json")
+	if OS.get_cmdline_user_args().has("--test"):
+		folder = "user://tests/%d/" % OS.get_process_id()
+		_forget_folder()      # (left by a run that was cut short)
+		DirAccess.make_dir_recursive_absolute(folder)
+	var s = _read_json(folder + "settings.json")
 	if s is Dictionary: settings.merge(s, true)
 	if settings.health == "orb": settings.health = "sphere"      # (its name up to v0.101)
 	if settings.lang != "": TranslationServer.set_locale(settings.lang)
 	Gendered.wrap_all()
 
 
-## The game closes.
+## The game is closing (Save is the first to come and the last to go). The engine does away with the scripts before it lets go of
+## its translations and of what scripts share (static variables), and a function or a translation of ours it finds there by then
+## can bring the program down. So we let go of all of it here, while the scripts are still alive.
 func _exit_tree() -> void:
 	Gendered.unwrap_all()
 	Portals.let_go()
+	for c in ProjectSettings.get_global_class_list():
+		if not ResourceLoader.has_cached(c.path): continue
+		var s: Script = load(c.path)
+		for p in s.get_property_list():
+			if not p.usage & PROPERTY_USAGE_SCRIPT_VARIABLE: continue
+			var v = s.get(p.name)
+			match typeof(v):      # (not "is": what it holds may be gone already)
+				TYPE_ARRAY, TYPE_DICTIONARY: if not v.is_read_only(): v.clear()
+				TYPE_CALLABLE: s.set(p.name, Callable())
+				TYPE_OBJECT: s.set(p.name, null)
+	if folder != "user://": _forget_folder()
+
+
+## Away with a test's own folder.
+func _forget_folder() -> void:
+	if not DirAccess.dir_exists_absolute(folder): return
+	for f in DirAccess.get_files_at(folder): DirAccess.remove_absolute(folder + f)
+	DirAccess.remove_absolute(folder)
 
 
 ## A new, empty save.
@@ -46,8 +72,8 @@ func fresh() -> Dictionary:
 	}
 
 
-func _path(n: int) -> String: return "user://slot%d.json" % n
-func _meta_path(n: int) -> String: return "user://slot%d-meta.json" % n
+func _path(n: int) -> String: return folder + "slot%d.json" % n
+func _meta_path(n: int) -> String: return folder + "slot%d-meta.json" % n
 
 
 func _read_json(path: String) -> Variant:
@@ -146,7 +172,7 @@ func latest_slot() -> int:
 	return best
 
 
-func save_settings() -> void: _write("user://settings.json", settings)
+func save_settings() -> void: _write(folder + "settings.json", settings)
 
 
 ## The interface size option.
