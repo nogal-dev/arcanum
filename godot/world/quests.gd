@@ -14,17 +14,30 @@ static func kill(e: Enemy) -> void:
 		var has := func(v, x: String) -> bool: return v.has(x) if v is Array else v == x
 		if q.goal.kind == "kills" and has.call(q.goal.zone, Save.d.zone): st.n += 1
 		# A boss goal can name several bosses: any one of them, or n different ones.
-		if q.goal.kind == "boss" and has.call(q.goal.enemy, e.def.id):
-			var got: Array = st.get("got", [])
-			if not got.has(e.def.id): got.append(e.def.id)
-			st.got = got
-			st.n = got.size()
-		var target: int = q.goal.n if q.goal.kind == "kills" else int(q.goal.get("n", 1))
+		if q.goal.kind == "boss":
+			count(q, e.def.id)
+			continue
+		var target: int = q.goal.n
 		if st.n >= target:
-			# Finished: the reward waits with whoever gave the quest.
-			st.state = "ready"
-			Run.toast(T("Quest completed: {name}. Go to {giver} to get your reward.").format({"name": T(q.name), "giver": T(giver_name(q.giver))}), Color("#ffd76a"), q.id)
-			Save.save()
+			_finished(q)
+
+
+## One of the guardians a quest asks for has fallen.
+static func count(q: Dictionary, boss: String) -> void:
+	var st: Dictionary = Save.d.quests[q.id]
+	if q.goal.kind != "boss" or not (q.goal.enemy.has(boss) if q.goal.enemy is Array else q.goal.enemy == boss): return
+	var got: Array = st.get("got", [])
+	if not got.has(boss): got.append(boss)
+	st.got = got
+	st.n = got.size()
+	if st.n >= int(q.goal.get("n", 1)): _finished(q)
+
+
+## Finished: the reward waits with whoever gave the quest.
+static func _finished(q: Dictionary) -> void:
+	Save.d.quests[q.id].state = "ready"
+	Run.toast(T("Quest completed: {name}. Go to {giver} to get your reward.").format({"name": T(q.name), "giver": T(giver_name(q.giver))}), Color("#ffd76a"), q.id)
+	Save.save()
 
 
 static func def(id: String) -> Dictionary:
@@ -91,6 +104,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
+	var pile := ColossusTalk.talk(npc_id, n, close, reopen)
+	if not pile.is_empty(): return pile
 	var door := OpenDoorTalk.talk(npc_id, n, close, reopen)
 	if not door.is_empty(): return door
 	var quarry := QuarryTalk.talk(npc_id, n, close, reopen)
@@ -132,6 +147,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 			return _say(n, (T(KarmaData.TOBIN_WARY) + " " if Karma.wary(d.zone) else "") + T(next.name) + ". " + T(next.desc) + (" " + T(next.reward) if next.has("reward") else ""), [
 				{"label": T("Accept"), "fn": func():
 					d.quests[next.id] = {"state": "active", "n": 0}
+					if Colossus.state() in ["over", "done"]: count(next, "colossus")      # (it won't get up again to be beaten)
 					d.pinned = d.pinned.filter(func(x): return d.quests.has(x) and d.quests[x].state in ["active", "ready"])
 					if d.pinned.size() < 3 and not d.pinned.has(next.id): d.pinned.append(next.id)
 					Run.toast(T("New quest: {name}.").format({"name": T(next.name)}), Color("#ffd76a"))

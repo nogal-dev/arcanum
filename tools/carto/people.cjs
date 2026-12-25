@@ -49,6 +49,7 @@ const QUARRY = [
   ['roald', { t: 'npcQuarrymanTop', race: 'dwarf', beard: 'long', hairc: 'red' }],
   ['merrin', { t: 'npcQuarrymanTop', sex: 'f', race: 'halfling', qcap: 'scarfOchre', tcol: 'green' }],
   ['aila', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', hairc: 'black', hairs: 'long', tcol: 'ochre' }],
+  ['hauler', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'brown', tcol: 'green' }],      // (v0.119: takes the cart out, once there is stone to take)
 ];
 // Those who come back to live in the row (v0.118): standing, and from the front. 'returned'.
 const RETURNED = [
@@ -139,8 +140,8 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
           savePng(await c.call((C, s) => C.person(s, { px: 70 }), full), path.join(dir, `${name}${pose ? '-' + pose : ''}.png`));
           if (/^(throw|pick)/.test(pose)) palms[name][pose] = (await c.call((C, s) => C.palms(s, { px: 70 }), full)).right;
         }
-        if (name === 'jory') for (const [pose, o] of [['bucket', {}], ['bucket1', { wpose: 'walk', wvar: '1' }], ['bucket2', { wpose: 'walk', wvar: '2' }]])
-          savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, ...o }), path.join(dir, `${name}-${pose}.png`));
+        if (name === 'jory' || name === 'berit') for (const [pose, o] of [['bucket', {}], ['bucket1', { wpose: 'walk', wvar: '1' }], ['bucket2', { wpose: 'walk', wvar: '2' }]])
+          savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, ...(name === 'berit' ? { held: 'none' } : {}), ...o }), path.join(dir, `${name}-${pose}.png`));
         if (name === 'dunstan') savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, 'dunstan.png'));
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
       }

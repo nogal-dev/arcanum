@@ -283,7 +283,7 @@ func _draw() -> void:
 	# --- boss bar: bottom centre, in the gap between health and spells, just above the experience line ---
 	var boss: Enemy = null
 	for e: Enemy in Run.E:
-		if e.tier == "boss" and e.hp > 0 and e.aggro:
+		if e.tier == "boss" and e.hp > 0 and e.aggro and not Colossus.asleep(e):
 			boss = e
 			break
 	if boss:
@@ -293,10 +293,13 @@ func _draw() -> void:
 			var c := Color(MagicData.ELEMENTS[boss.def.attacks[0].el].c)
 			Look.frame(self, Rect2(-200, -96, 400, 62), c)
 			Ink.draw(self, Look.TITLE, 14, boss.shown_name(), Vector2(0, -80), Color.WHITE)
-			_meter(Rect2(-180, -67, 360, 11), boss.hp / boss.max, Color("#8a1f33"), Color("#ff5d73"))
+			# (the Colossus is not worn down: how far its crack is open, and the wedges in it)
+			var cracked := Colossus.is_it(boss) and Colossus.together()
+			if cracked: _meter(Rect2(-180, -67, 360, 11), Colossus.w.crack, Color("#8a4a14"), Color("#ff9a3a"))
+			else: _meter(Rect2(-180, -67, 360, 11), boss.hp / boss.max, Color("#8a1f33"), Color("#ff5d73"))
 			for k in range(1, 4): draw_line(Vector2(-180 + k * 90, -67), Vector2(-180 + k * 90, -56), Color("#0d0b1c"), 2)
 			# how much it resists each kind of control right now: the fuller the bar, the less of that control lands
-			for i in MagicData.CC_KINDS.size():
+			for i in 0 if cracked else MagicData.CC_KINDS.size():
 				var k: String = MagicData.CC_KINDS[i]
 				var v: float = boss.cc_res.get(k, 0.0)
 				var bx0 := -180.0 + i * 90

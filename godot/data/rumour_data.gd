@@ -53,6 +53,11 @@ const RUMOURS := [
 		"look": "The only door down there is the mine's, and it was shut from outside. The quarrymen must know why.",
 		"foe": "There's a man paying good coin down at the quarry. At night, for opening a door that doesn't open. We hold the lamp. He does it. He knows every staple by its name.",
 		"truth": [["q:door", "True. He was opening the mine, and he knew every staple because he had been there when they were put in."], ["done:door", "It opened. His name is Rook, and he used to cut stone there."]]},
+	{"id": "leans", "title": "Something that leans on things", "place": "Greystone Quarry", "quest": "pile", "when": "done:door",
+		"note": "Something big came out of the mine at Greystone Quarry, and lies there as if it were a heap of cut stone.",
+		"look": "It only sleeps by the mine's door, they say. The quarrymen see that floor every day from above.",
+		"talk": {"hub": {"key": 1, "lines": ["Have you seen the quarry's floor from the road?", "I have. There's a heap of cut stone by the mine. Squared, with the marks on it. I looked again after lunch and it was lying the other way."]}},
+		"truth": [["q:pile", "True. Every stone in it has the mark of whoever cut it, and they can say the names."], ["done:pile", "It was true. It is in pieces now, and the pieces are being sold."]]},
 	{"id": "bird", "title": "A bird made of lightning", "place": "Stormcrag",
 		"note": "Bram saw a bird made of lightning over Stormcrag.",
 		"look": "Nobody believes him. I'd like to see it before I say the same.",
@@ -171,7 +176,8 @@ const LOOKS := {
 
 ## What they talk about when there is no news for you: what you have changed, [condition, lines], and nothing in particular.
 const AFTER := {
-	"hub": [["done:mouths", ["They're baking again up at Greystone. You can smell it from the road.", "Is it true they threw stones at them? With their hands?"]],
+	"hub": [["done:pile", ["There's a cart of cut stone at the crossing again. I counted two this week.", "Greystone stone? I'd forgotten the colour of it."]],
+		["done:mouths", ["They're baking again up at Greystone. You can smell it from the road.", "Is it true they threw stones at them? With their hands?"]],
 		["done:q1", ["The roads are quieter. Have you noticed?", "Somebody has been busy out there."]]],
 	"capgate": [
 		["done:lamps", ["I came home by the north street last night.", "So did I. All lit. I'd forgotten what the doors look like."]],

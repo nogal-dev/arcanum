@@ -60,6 +60,7 @@ static func been() -> bool: return Save.d.get("went", []).has("deep1") or Save.d
 ## they want nothing to do with you, nobody stops the outlaws, who open it all the same.
 static func door() -> String:
 	var d := _d()
+	if Colossus.works(): return "working"
 	if d.state == "done": return "forced" if d.end == "deal" else "gap"
 	if d.state == "night" or d.opened or been(): return "forced"
 	if Karma.hostile(ZONE) or (Quarry.razed() and Quarry.state() == "" and not Quarry._d().fetched): return "forced"
@@ -168,7 +169,8 @@ static func _day(_world: GameWorld, _zone: Zone) -> void:
 	var d := _d()
 	if turned():
 		var lv := int(Rules.zone_levels(ZONE)[1])
-		for q in DoorData.LOOSE: w.world.add_creature(Enemy.make(q[0], sq([q[1], q[2]]), lv))
+		# (not any more, once they go down for what woke with them: world/colossus.gd)
+		for q in (DoorData.LOOSE if Colossus.state() == "" else []): w.world.add_creature(Enemy.make(q[0], sq([q[1], q[2]]), lv))
 		var b := Mates.by("berit")
 		if b != null:
 			b.position = sq(DoorData.BY_GRAVE)
@@ -466,7 +468,8 @@ static func t_talks(e: Enemy) -> bool: return Run.mode != "play" or e.position.d
 static func dies(m: Mate) -> void:
 	m.mind = "gone"
 	m.dead = true
-	if not night(): return
+	if not night() and not Colossus.fighting(): return
+	Colossus.died(m.id)
 	var d := _d()
 	if not d.dead.has(m.id): d.dead.append(m.id)
 	Run.toast(T(DoorWords.DIED).format({"name": T(Quests._npc(m.id).name)}), Color("#c97060"))
@@ -480,7 +483,7 @@ static func dies(m: Mate) -> void:
 
 
 ## Those of yours on the ground who won't last (for the arrow at the edge of the screen).
-static func calls() -> Array: return Mates.people().filter(func(m): return m.mind == "down" and m.lasts > 0) if charging() else []
+static func calls() -> Array: return Mates.people().filter(func(m): return m.mind == "down" and m.lasts > 0) if charging() or Colossus.fighting() else []
 
 
 # ---------------------------------------------------------------- it is over

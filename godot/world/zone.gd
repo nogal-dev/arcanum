@@ -39,7 +39,9 @@ func setup(zone_id: String) -> void:
 	marks.name = "Marks"
 	marks.zone = self
 	add_child(marks)
-	if def.has("map"): map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
+	if def.has("map"):
+		map = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % def.map))
+		QuarryWorks.on_map(map)
 	else:
 		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}

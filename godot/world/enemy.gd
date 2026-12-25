@@ -155,6 +155,7 @@ func _draw() -> void:
 	if def.has("person"): return _draw_person()
 	if Forge.is_mother(self): return Forge.draw_mother(self)
 	if DeepHeart.is_it(self): return DeepHeart.draw_it(self)
+	if Colossus.is_it(self): return ColossusArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
 	if Lamps.is_sip(self): return        # (SipArt, its child, draws it)
@@ -201,6 +202,7 @@ func _draw_person() -> void:
 func _draw_labels() -> void:
 	if Run.quiet or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
 	if def.has("person"): _person_labels(_labels)
+	elif Colossus.is_it(self) and (Colossus.together() or Colossus.asleep(self)): ColossusArt.labels(self, _labels)
 	else: _creature_labels(_labels)
 
 

@@ -32,7 +32,8 @@ static func marching() -> bool: return on() and not w.march.is_empty()
 static func mouth(id: String) -> String: return _d().mouths[id]
 static func shut() -> int: return _d().mouths.values().filter(func(m): return m != "").size()
 static func badly() -> int: return _d().mouths.values().filter(func(m): return m == "half").size()
-static func line() -> int: return 2 if state() == "held" else 1
+## Where the barrier is: round the row, at the head of the pit's ramp, or in front of the mine (world/quarry_works.gd).
+static func line() -> int: return 3 if Colossus.works() else 2 if state() == "held" else 1
 ## Did you bring the hill down on their road?
 static func razed() -> bool: return Troubles.state("rockslide") != null and Troubles.state("rockslide").get("razed", false)
 
@@ -81,7 +82,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 static func _people(world: GameWorld, zone: Zone) -> void:
 	var lvl := int(Rules.zone_levels(zone.id)[0]) + 2
 	for id in QuarryData.PEOPLE:
-		var post: Array = QuarryData.POSTS[line()][id]
+		var post: Array = ColossusData.WORK[id] if line() == 3 else QuarryData.POSTS[line()][id]
 		var at := sq(post)
 		# (Dunstan is still by his cart until the road is clear, and there he waits for you to follow him up)
 		if id == "dunstan" and Troubles.state("rockslide") == null and state() == "" or OpenDoor.fell(id): continue
@@ -102,7 +103,7 @@ static func leads() -> bool:
 # ---------------------------------------------------------------- the barrier
 
 static func _barrier(zone: Zone) -> void:
-	for b in QuarryData.BARRIERS[line()]:
+	for b in (ColossusData.BARRIER if line() == 3 else QuarryData.BARRIERS[line()]):
 		var out := Vector2.from_angle(deg_to_rad(b.out))
 		for i in range(1, b.pts.size() - 1):
 			var a := (sq(b.pts[i]) - sq(b.pts[i - 1])).normalized() - (sq(b.pts[i + 1]) - sq(b.pts[i])).normalized()
@@ -451,6 +452,8 @@ static func _crane(dt: float) -> void:
 
 static func near(p: Vector2) -> String:
 	if not on() or marching(): return ""
+	var ride := QuarryWorks.near(p)
+	if ride != "": return ride
 	var c: Dictionary = w.crane
 	if not c.gone and c.drop < 0 and p.distance_to(lever()) < 46 and not Grip.pushing(): return "quarry:lever"
 	if mouth("north") == "" and p.distance_to(outside()) < 62: return "quarry:in"
@@ -465,7 +468,8 @@ static func _quest() -> Dictionary:
 	return _map
 static func lever() -> Vector2: return w.crane.foot + Vector2(-52, 34)
 static func use(what: String) -> void:
-	if what == "quarry:lever": _let_block_go()
+	if what in ["quarry:wagon", "quarry:call"]: QuarryWorks.use(what)
+	elif what == "quarry:lever": _let_block_go()
 	elif what.begins_with("quarry:pot") or what.begins_with("quarry:look"): QuarryHomes.use(what)
 	elif what == "quarry:in": w.world.enter_zone(BurrowData.ZONE, Vector2(BurrowData.SPAWN[0], BurrowData.SPAWN[1]) * QuarryData.T)
 
@@ -819,7 +823,7 @@ static func update(dt: float) -> void:
 		if Run.people.has(m.id):
 			Run.people[m.id].at = m.position
 			Run.people[m.id].to = m.position
-		if not marching() and not OpenDoor.charging() and m.mind in ["go", "stay"] and m.holds != "buckets" and not (m.id == "dunstan" and w.lead) and m.position.distance_to(m.home) > 300 and m.position.distance_to(Run.P.position) > 760:
+		if not marching() and not OpenDoor.charging() and not Colossus.together() and m.mind in ["go", "stay"] and m.holds != "buckets" and not (m.id == "dunstan" and w.lead) and m.position.distance_to(m.home) > 300 and m.position.distance_to(Run.P.position) > 760:
 			m.position = m.home
 			m.mind = "stay"
 			m.to = []
@@ -866,7 +870,7 @@ static func mate(id: String) -> Mate: return Mates.by(id) if on() else null
 static func absent(id: String, zone: Zone) -> bool:
 	if zone == null or zone.id != QuarryData.ZONE: return false
 	if not QuarryData.PEOPLE.has(id): return OpenDoor.absent(id)
-	if OpenDoor.charging(): return true
+	if OpenDoor.charging() or Colossus.fighting(): return true
 	var m := Mates.by(id)
 	return (m == null and id != "dunstan") or (m != null and (marching() or not m.standing() or m.fear > 0 or m.mind in ["go", "work"] or (m.foe != null and m.foe.aggro)))
 

@@ -39,7 +39,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
-	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id):
+	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id) and Colossus.wanted(zone_id) == 0 or boss and Colossus.wanted(zone_id) > 0:
 		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
 
 
@@ -109,6 +109,9 @@ static func resolve_tele() -> void:
 	for t in Run.TE:
 		if t.t > 0: continue
 		var c := C(t.el)
+		if t.has("colossus"):
+			Colossus.land(t)
+			continue
 		if not Mates.list.is_empty(): Mates.land(t)
 		if t.kind == "line":
 			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
@@ -227,6 +230,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.def.has("person") and Bandits.update(e, dt, d, zone): continue
 		# a light draws the sips away from you (v0.96)
 		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
+		# the quarry's Colossus, a heap of stones until something wakes it (v0.119)
+		if Colossus.mind(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
 		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
 			e.aggro = true

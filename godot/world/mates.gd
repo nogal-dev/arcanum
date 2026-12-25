@@ -169,19 +169,20 @@ static func update(dt: float, zone: Zone) -> void:
 		else: m.fear = 0.0
 		if m.mind == "push": continue      # (their cart takes them; they let go of it to fight: "stay")
 		var walk := Vector2.ZERO
-		var dodge := _out_of(m)
+		# (whoever has their hands busy doesn't throw, and stays at it whatever comes down)
+		var dodge := _out_of(m) if not m.busy or m.mind != "work" else Vector2.ZERO
 		if dodge != Vector2.ZERO: walk = dodge * MateData.RUN
 		elif m.wind > 0:
 			m.wind -= dt
 			if foe != null: m.look = lerp_angle(m.look, (foe.position - m.position).angle(), minf(1, dt * 14))
 			if m.wind <= 0 and foe != null: _throw(m, foe)
-		elif m.brave > 0 and foe != null and d < MateData.THROW: walk = _fight(m, foe, d)
+		elif m.brave > 0 and foe != null and d < MateData.THROW and not m.busy: walk = _fight(m, foe, d)
 		else: walk = _errand(m)
 		walk += _apart(m)
 		if walk.length() > 12:
 			walk = walk.limit_length(MateData.RUN)
 			var way := Creatures.steer(m, walk.normalized(), zone)
-			if way == Vector2.ZERO and m.mind == "follow": way = Creatures.unstick(m, walk.normalized(), zone)
+			if way == Vector2.ZERO and (m.mind == "follow" or m.busy): way = Creatures.unstick(m, walk.normalized(), zone)
 			walk = way * walk.length()
 			if way != Vector2.ZERO and m.wind <= 0: m.look = lerp_angle(m.look, way.angle(), minf(1, dt * 9))
 		elif walk.length() < 4: walk = Vector2.ZERO
@@ -211,7 +212,7 @@ static func _nearest(m: Mate) -> Enemy:
 	var best: Enemy = null
 	var bd := MateData.THROW + 60.0
 	for e: Enemy in Run.E:
-		if e.hp <= 0 or e.trouble != "" or e.yielded != "" or (e.camp != "" and not e.aggro): continue
+		if e.hp <= 0 or e.trouble != "" or e.yielded != "" or Colossus.left_alone(e) or (e.camp != "" and not e.aggro): continue
 		var d := e.position.distance_to(m.position)
 		if d < bd:
 			bd = d
@@ -227,7 +228,8 @@ static func _fight(m: Mate, foe: Enemy, d: float) -> Vector2:
 		if m.cd <= 0:
 			m.cd = MateData.PICK_CD
 			m.swing = .3
-			Combat.deal(foe, MateData.PICK_DMG * m.arm * pow(1.15, foe.lvl), Color("#e8dcc0"), false)
+			if Colossus.is_it(foe) and Colossus.together(): Colossus.stone(.5)
+			else: Combat.deal(foe, MateData.PICK_DMG * m.arm * pow(1.15, foe.lvl), Color("#e8dcc0"), false)
 			Sound.play("hit_steel", foe.position, -8, randf_range(.9, 1.1))
 		return Vector2.ZERO
 	if m.cd <= 0:
@@ -324,7 +326,8 @@ static func _fly(dt: float) -> void:
 		Run.ring(s.at.x, s.at.y, 9, Color("#c8b89a"), .2)
 		Sound.play("hit_earth", s.at, -9, randf_range(1.1, 1.4))
 		if s.hit and is_instance_valid(s.foe) and s.foe.hp > 0:
-			Combat.deal(s.foe, s.dmg, Color("#e8dcc0"), false)
+			if Colossus.is_it(s.foe) and Colossus.together(): Colossus.stone()
+			else: Combat.deal(s.foe, s.dmg, Color("#e8dcc0"), false)
 			s.foe.aggro = true
 	stones = stones.filter(func(s): return s.t < 1)
 

@@ -15,6 +15,7 @@ static func now(id: String) -> String:
 		HushData.QUEST: return Hush.now()
 		QuarryData.QUEST: return Quarry.now()
 		DoorData.QUEST: return OpenDoor.now()
+		ColossusData.QUEST: return Colossus.now()
 	return Foundry.now()
 
 

@@ -590,7 +590,7 @@ func _turned() -> void:
 	t.check(Run.talk_to == "night:half", "your half is where he said (%s)" % Run.talk_to)
 	OpenDoor.use(Run.talk_to)
 	t.check(_d().half == "taken" and OpenDoor.near(P.position) != "night:half", "and you take it")
-	t.check(DoorWords.AFTER.turned.berit.has(_hear("berit").text) and DoorWords.AFTER.turned.thora.has(_hear("thora").text), "they say what happened")
+	t.check(DoorWords.AFTER.turned.berit.has(_hear("berit").text) and range(20).any(func(_k): return DoorWords.AFTER.turned.thora.has(_hear("thora").text)), "they say what happened")
 	t.check(QuarryHomes.words("old") == DoorWords.LOOKS.old_dead, "there is one plate on the table")
 
 

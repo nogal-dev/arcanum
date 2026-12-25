@@ -84,6 +84,7 @@ const TIER_INK := [Color.WHITE, Color.WHITE, Color("#ffd76a"), Color("#ffb3e6")]
 
 static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web := true, tier := 0) -> float:
 	if t.hp <= 0 or _is_trouble(t): return 0.0
+	if t is Enemy and Colossus.is_it(t) and Colossus.together(): return 0.0      # (that one is broken, not worn down)
 	if t is Enemy:
 		# someone who yields is not touched by your magic; striking an outlaw makes the camp fight you
 		if t.yielded != "": return 0.0
@@ -335,6 +336,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Cellar.is_stand_in(e):
 		Cellar.hit(e, el)
 		return
+	if Colossus.shrugs(e, el, String(opts.get("form", ""))): return
 	if OpenDoor.is_stand_in(e):
 		OpenDoor.hit(e, el, String(opts.get("form", "")))
 		return

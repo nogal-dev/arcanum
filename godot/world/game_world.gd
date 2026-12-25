@@ -69,6 +69,7 @@ func begin() -> void:
 		var s = z.get("spawn")
 		at = Vector2(s[0], s[1])
 	if id == OpenDoor.ZONE and OpenDoor.night(): at = OpenDoor.sq(DoorData.YOU)
+	if id == Colossus.ZONE and Colossus.state() == "fight": at = Colossus.start()
 	player.refresh_look()
 	player.reset()
 	var storey := int(Save.d.get("storey", 0))
@@ -117,6 +118,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Hush.lay(self, zone)
 	Quarry.lay(self, zone)
 	OpenDoor.lay(self, zone)
+	Colossus.lay(self, zone)
+	QuarryWorks.lay(zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
@@ -302,6 +305,7 @@ func _physics_process(dt: float) -> void:
 	Homes.update(dt)
 	Quarry.update(dt)
 	OpenDoor.update(dt)
+	Colossus.update(dt)
 	Burrow.update(dt)
 
 
@@ -328,6 +332,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Lamps.wake_at(zone.id)
 	if way.is_empty(): way = Hush.wake_at(zone.id)
 	if way.is_empty(): way = OpenDoor.wake_at(zone.id)
+	if way.is_empty(): way = Colossus.wake_at(zone.id)
 	if way.is_empty(): way = Quarry.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))

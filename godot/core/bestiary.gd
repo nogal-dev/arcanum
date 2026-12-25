@@ -90,6 +90,20 @@ static func adopt() -> void:
 	if Save.d.get("lamps", {}).get("state", "") == "done": complete_once()
 
 
+## A page finished whatever you had learnt: there won't be another of its kind. True when there was something to add.
+static func complete(id: String) -> bool:
+	if rec(id).get("done", false): return false
+	var r: Dictionary = rec(id) if Save.d.beasts.has(id) else _open(id, home(id))
+	r.n = maxi(1, int(r.n))
+	r.lv = maxi(r.lv, int(Rules.zone_levels(home(id))[1]) + 1)
+	for a in attacks(id): r.atk[key(id, a.el, a.form)] = BestiaryData.NEED
+	r.facts = BestiaryData.FACTS.get(id, []).map(func(f): return f[0])
+	r.done = true
+	r.new = true
+	if not Save.d.been.has(r.at): Save.d.been.append(r.at)
+	return true
+
+
 ## The quest of the creatures of a single night is over: their pages are complete. True when there was something to add.
 static func complete_once() -> bool:
 	var any := false

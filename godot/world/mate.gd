@@ -40,6 +40,8 @@ var say_text := ""
 var say_t := 0.0
 var bark_at := -99.0
 var alpha := 1.0
+## Somebody leads them just now, and nobody else gives them a place (world/colossus.gd).
+var busy := false
 var tex: Texture2D
 var _labels: Node2D
 
@@ -157,6 +159,10 @@ func _draw() -> void:
 				var at := (Vector2(h[0], h[1]) if h is Array else Vector2(h.x, h.y)) - Vector2(71, 72)
 				draw_circle(at, 7.4, Color("#2a2620", alpha))
 				draw_circle(at - Vector2(1, 1.4), 5.6, Color("#a59a86", alpha))
+		# (only the apprentice has his bucket in his picture)
+		if p.begins_with("bucket") and id != "jory":
+			var at: Vector2 = {"bucket": Vector2(23, -13), "bucket1": Vector2(21, -13), "bucket2": Vector2(26, -4)}[p]
+			for q in [[9.4, "#1d140c"], [7.6, "#8a6438"], [5.6, "#1d140c"], [4.8, "#6fa8c8"]]: draw_circle(at, q[0], Color(q[1], alpha))
 		draw_set_transform(Vector2.ZERO)
 	if mind != "down" or hp > 0: return
 	var up := clampf(1 - down_t / MateData.DOWN, 0, 1)

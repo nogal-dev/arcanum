@@ -1,6 +1,6 @@
 # Las misiones de la cantera, paso a paso (aprobadas el 25 de diciembre)
 
-Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las dos primeras: «Tres bocas» (v0.117) y «La puerta abierta» (v0.118).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
+Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las tres primeras: «Tres bocas» (v0.117), «La puerta abierta» (v0.118) y «Un montón de piedras» (v0.119).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
 
 ![Dónde pasa cada cosa](zonas/cantera-misiones.jpg)
 
@@ -172,6 +172,19 @@ Coge bloques del suelo y se los tira a ellos. El que cae y nadie cubre, muere, c
 
 **Qué cambia:** la cantera entera funciona. La barrera se pone delante de la mina. Se despeja el plano inclinado y la vagoneta te sube y te baja: es el atajo de la mazmorra al borde. Se oyen martillos, salen carros por el camino y en Hollowmere hay piedra nueva en las casas.
 
+### Lo que cambió al construirla (v0.119)
+
+- **Con ellos, tu magia no le quita vida.** La barra de abajo enseña cuánto está abierta la grieta, y tres puntos sobre él, las cuñas.
+- **De frente se tapa con los brazos.** La grieta se golpea de lado o por detrás.
+- **Si quien clava cae, la cuña se queda a medias** y sigue otro. Si se levanta antes de mojarla, se la sacude.
+- **Los que caen vuelven en sí** si alguien se queda a su lado. Pueden morir Ansel, Roald, Merrin y Aila, los mismos que en la noche. Cubriendo a quien clava, lo normal es que no muera nadie; dejándolos solos, uno o dos.
+- **Si caes tú, despiertas en la barrera** y las cuñas ya clavadas se quedan.
+- **Thora te da más experiencia** si suben todos.
+- **Después del trato** ya anda despierto, y nadie ha pensado en el cubo: Jory sale corriendo a por agua cuando la cuña ya está dentro, y llega tarde si no la mojas tú.
+- **La barrera nueva tiene una puerta para ti.** La vagoneta se llama desde cualquiera de los dos extremos y no arranca con bichos cerca.
+- **En Hollowmere** hay piedra apilada en la herrería y un umbral nuevo en el Salón de los Siete.
+- **El Coloso está dibujado con bloques sueltos** hasta que llegue el del Cartógrafo.
+
 ## 4. «Tres y uno»
 
 Aquí está la mina. Thora te pide dos cosas: que lo de abajo se calle, y saber qué fue de su hermana.
@@ -255,7 +268,7 @@ El cinturón de la página «Yo» del libro, con **un gancho.** Primero puede qu
 |---|---|---|
 | **v0.117** | La gente de la fila y sus casas por dentro, las tres bocas, bajar la barrera, la primera piedra | La barrera, los canteros y la grúa, que está haciendo el Cartógrafo |
 | **v0.118** | Cómo ven los bandidos, en todos los campamentos; la noche, Rook y el trato | Hecha. Quedan la escala y la tumba con su martillo |
-| **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Las piezas del Coloso |
+| **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Hecha. Queda cambiar el dibujo del Coloso por el del Cartógrafo |
 | **v0.120** | Signe, la galería, la oveja, los secretos, el cinturón y los tres artefactos | La lista de abajo |
 | **v0.121** | El umbral de la capital | El bloque enorme y las cuñas |
 

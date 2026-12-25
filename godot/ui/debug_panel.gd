@@ -139,6 +139,14 @@ func _ready() -> void:
 	box.add_child(erow)
 	erow.add_child(_label(tr("How it ended")))
 	for q in [["Nobody saw you", "unseen"], ["They saw you", "seen"], ["With his three nights", "deal"], ["Three days after the lie", "turned"]]: erow.add_child(_button(tr(q[0]), func(): _door(q[1])))
+	# the Colossus and the quarry at work (v0.119)
+	var crow := HBoxContainer.new()
+	crow.add_theme_constant_override("separation", 8)
+	box.add_child(crow)
+	crow.add_child(_label(tr("The heap of stones")))
+	for q in [["That morning", "morning"], ["It is already up", "up"], ["On its knees", "kneel"], ["The last wedge", "last"], ["The morning, after the lie", "lie"], ["The quarry at work", "works"]]: crow.add_child(_button(tr(q[0]), func():
+		close()
+		Colossus.rehearse(world, q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
