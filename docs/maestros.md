@@ -1,0 +1,62 @@
+# Los maestros repartidos: invocar y la alquimia
+
+**Plan general, hablado con el dueño el 26 de diciembre. Sin construir. PENDIENTE de repasarlo con él en casa antes de detallar nada.**
+
+## Dicho por el dueño
+
+- **Ni los invocadores ni los alquimistas son un gremio.** Los gremios, con sus rangos y sus cosas, se guardan para lo más grande.
+- **Son cadenas de misiones,** con varios practicantes repartidos por el mundo, en distintos sitios, cada uno con la suya.
+- **Aprender de ellos hace crecer lo que sabes y lo que puedes hacer,** no un rango de invocador ni de alquimista.
+- **Lo que se gana:** con unos, la forma de invocar; con los otros, hacerte tus propias pociones, o algo relacionado con ellas.
+- **Una cadena que merezca la pena debería durar al menos un par de horas,** con varias misiones. También para las que se hagan en adelante: las de hoy pasan un poco de la hora.
+- **De antes** (`design-notes.md`, formas especiales): nadie invoca en el mundo hasta que les roban los textos y salen copias. Desde entonces algunos enemigos invocan, pocos, y enfrentarte a ellos te enseña.
+
+Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
+
+## Cómo funcionan las dos
+
+- **Unos cuatro maestros por saber,** con una misión de media hora o más cada uno.
+- **En el orden que quieras.** El primero que encuentres, sea quien sea, enseña lo básico; cada uno de los demás añade lo suyo.
+- **Sin rangos ni sede.** En el libro, una página con lo aprendido y de quién.
+- **Se encuentran por rumores,** y unos te hablan de otros, bien o mal.
+- **Con todos llega una última misión** que los junta.
+
+## Invocar
+
+**Invocar es pedir.** Quien viene lo hace porque le has prometido algo, y hay que cumplirlo. Cada maestro guarda una parte de los textos y ninguno la tiene entera. A cada uno lo acompaña, o lo acompañó, alguien que no ha nacido.
+
+| Maestro | Qué enseña |
+|---|---|
+| El que vive con una criatura pequeña | A llamar: viene, ayuda un momento y se va |
+| La que tiene una de guardia en la puerta | A que se quede más rato |
+| El que ya no puede invocar, porque rompió su promesa | A pedirle algo concreto: que aguante, que ataque o que proteja |
+| El que tiene una enorme, dormida | A llamar a una grande, muy de vez en cuando |
+
+**El final.** Mientras vas de uno a otro, alguien los va robando. Junta las cuatro partes, pero **copia las palabras y no la promesa:** lo que invoca no le obedece, y ese es el jefe. Las copias ya están por el mundo.
+
+**Idea de antes, por ver si sigue:** que el robo se encargue a los ladrones, y si eres de los suyos te toque a ti.
+
+## Alquimia
+
+**Haces tus pociones sin recoger veinte hierbas.** Un frasco que se rellena en tu hoguera, y tu magia hace el trabajo: calentar, enfriar, destilar. Las cantidades son fijas, como en `dinero.md`.
+
+| Maestro | Qué enseña |
+|---|---|
+| Sefa, la herbolaria del mercado de la capital (ya existe) | El frasco y la poción sencilla |
+| Un monje que hace licor | Que el frasco dé para más tragos |
+| Una envenenadora del pueblo de los forajidos | Un veneno que duerme, para entrar callando |
+| El viejo alquimista | La poción más fuerte, la «de alquimista» de `dinero.md` |
+
+**El final.** Los otros tres fueron alumnos del viejo y se marcharon por lo mismo: encontró la manera de no morir, la probó en sí mismo y lleva siglos sin poder deshacerla. **Te pide la única receta que nunca le salió: la que lo mata.** Se la das, se la niegas o te quedas con su secreto para venderlo.
+
+Comprar pociones sigue sirviendo al principio; lo tuyo llega después, con el viaje hecho.
+
+## Para repasar con el dueño
+
+- **Los nombres y los sitios** de los siete maestros nuevos.
+- **Qué cambia cada elemento en la criatura:** diez distintas, o una que cambia.
+- **La envenenadora, si liberas el pueblo de los forajidos:** tiene que poder encontrarse en otra parte, o la cadena se cierra.
+- **Qué comparten las dos cadenas y qué no.** Una acaba en pelea y la otra en una decisión, a propósito.
+- **Que no se use para todo.** Solo para saberes raros; más adelante podría servir para la luz y la oscuridad.
+- **Ghast,** el invocador del Círculo, ya lo es hoy en el juego: hay que cambiarle el título hasta el robo.
+- **Las pociones hacen más fácil un juego que ya lo es** (`dinero.md`).

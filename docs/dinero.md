@@ -33,7 +33,7 @@ Cantidades fijas, no porcentajes: así la de un pueblo se queda corta con el tie
 |---|---|---|---|---|
 | Aguada | 25 en 5 s | 20 | 10 | Ysolde (Hollowmere); la del Círculo, Ilsabet |
 | De botica | 80 en 3 s | 50 | 30 | Sefa, en el mercado de la capital |
-| De alquimista | 180 en 1,5 s | 100 | 80 | **sin hacer**: alguien lejano |
+| De alquimista | 180 en 1,5 s | 100 | 80 | **sin hacer**: el viejo alquimista (`maestros.md`) |
 
 - Se llevan 3 de vida y 3 de maná, contando todas las clases, y hay 10 segundos de espera entre trago y trago. El botón usa primero la mejor.
 - Q y R, o la cruceta arriba y abajo. Izquierda y derecha quedan libres para los artefactos que se usen.

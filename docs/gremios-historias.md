@@ -13,7 +13,6 @@ Casi todos tienen ya cómo funcionan (rangos, sede, tipos de encargo). Lo que no
 | Orden Solana | Rangos y final | Lo de en medio |
 | Círculo de Ceniza | Rangos, final y un encargo rehecho | Lo de en medio |
 | Artificieros | Recetas, herramientas, la forja, historia grande (La Obra, más abajo) | Repasarla con el dueño paso a paso |
-| Invocadores | La idea del dueño: les roban los textos | Quiénes son |
 | Cartógrafos | Todo | Nada |
 
 ## Aventureros: la cacería grande
@@ -362,13 +361,9 @@ Tarn podría morir sujetando la válvula, salvo que lo convenzas de no entrar so
 - **De dónde sale el mineral si la cantera no ha vuelto a trabajar:** del robado, que venden los forajidos.
 - **Que el aprendiz de latón** no resuelva puzles que ya existen ni deje inútil otro artefacto.
 
-## Invocadores: se pide, no se crea
+## Invocadores
 
-Encaja con lo que ya contó el dueño (`design-notes.md` §4): primero solo los conoces, luego les roban los textos, y después hay copias por el mundo.
-
-- **Invocar es pedir.** Quien viene lo hace porque le has prometido algo, y hay que cumplirlo. Es la diferencia entre lo tuyo y lo de los demás: **en las copias están las palabras, pero no la promesa.** Lo que llaman los otros viene enfadado, y a veces se vuelve contra ellos.
-- **No son un gremio de rangos.** Son cuatro o cinco personas, y a cada una la acompaña siempre alguien que no ha nacido.
-- **El robo se encargó a los ladrones.** Si no eres de los suyos, ayudas a recuperar los textos. **Si lo eres, el encargo te toca a ti,** y las copias que luego ves por los caminos son culpa tuya.
+**Ya no son un gremio** (dueño, 26 de diciembre): son maestros repartidos por el mundo, como los alquimistas. Están en `maestros.md`.
 
 ## Cómo se cruzan
 
@@ -376,7 +371,7 @@ Encaja con lo que ya contó el dueño (`design-notes.md` §4): primero solo los 
 |---|---|
 | El quinto | Aventureros, ladrones y asesinos, y la liberación del pueblo de la luz |
 | La Andariega | Aventureros y cartógrafos: los hoyos del camino, vistos en su mapa, son un rastro, y el valle no está en ninguno |
-| Los textos robados | Invocadores, ladrones y Círculo (Ghast compra la primera copia) |
+| Los textos robados | Invocadores (`maestros.md`), ladrones y Círculo (Ghast compra la primera copia) |
 | El mineral que late | Artificieros, la cantera, y el Círculo si se vende la Obra |
 | El encargo con tu nombre | Ladrones y asesinos, y todo el daño que hayas hecho antes |
 | El sótano | La Orden, y los presos de la avanzadilla del camino oscuro |
