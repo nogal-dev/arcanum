@@ -47,6 +47,7 @@ static func hang(id: String, on := true) -> void:
 static func reset() -> void:
 	_slow = 0.0
 	_next = 0.0
+	cold_at = -99.0
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -132,6 +133,53 @@ static func free_cast() -> bool:
 	if k < -ArtifactData.EARLY or k > ArtifactData.LATE: return false
 	on_beat = Run.time
 	return true
+
+
+## The frost heart: whoever has just hit you, if they are near enough to touch, freezes where they stand.
+static var cold_at := -99.0
+static func chill(from: Dictionary) -> void:
+	if not worn("frostheart") or Run.time - cold_at < ArtifactData.COLD_AGAIN: return
+	var P := Run.P
+	var by: Enemy = null
+	for e: Enemy in Run.enemies_near(P.x, P.y, ArtifactData.NEAR):
+		if e.trouble != "" or e.hp <= 0 or String(from.get("who", e.def.id)) != e.def.id: continue
+		if by == null or e.position.distance_to(P.position) < by.position.distance_to(P.position): by = e
+	if by == null: return
+	cold_at = Run.time
+	Combat.freeze_e(by, ArtifactData.CHILLS)
+	Run.line(P.x, P.y, by.x, by.y, Color("#cfefff"), 4)
+	Run.ring(by.x, by.y, by.r + 14, Color("#cfefff"), .4)
+	Sound.play("hit_frost", by.position, 0, 1.3)
+
+
+## Halla's rope: your last breath, and it pulls you out of there. True if it did.
+static func pull() -> bool:
+	if not worn("rope") or _d().get("spent", false): return false
+	_d().spent = true
+	var P := Run.P
+	P.hp = P.max * ArtifactData.THREAD
+	P.iframes = ArtifactData.SAFE_FOR
+	# away from whoever is nearest, to somewhere you can stand
+	var foe := Run.nearest_enemy(P.x, P.y, 600, [])
+	var away := (P.position - foe.position).angle() if foe != null else 0.0
+	for a: float in [0.0, .5, -.5, 1.0, -1.0, 1.6, -1.6, 2.3, -2.3, PI]:
+		var u := Vector2.from_angle(away + a)
+		var clear := range(1, 9).all(func(i): return not Run.zone.bad_step(P.position + u * ArtifactData.PULL * i / 8.0, P.r))
+		if not clear or Tide.deep(Run.zone, P.position + u * ArtifactData.PULL): continue
+		if Heights.has(Run.zone) and absf(Heights.level(Run.zone, P.position) - Heights.level(Run.zone, P.position + u * ArtifactData.PULL)) > .3: continue
+		Run.line(P.x, P.y, P.x + u.x * ArtifactData.PULL, P.y + u.y * ArtifactData.PULL, Color("#d8c59a"), 5)
+		P.position += u * ArtifactData.PULL
+		break
+	P.kx = 0
+	P.ky = 0
+	Run.txt(P.x, P.y - 34, T(ArtifactData.PULLS), "#ffe9b0", true, 1.6)
+	Sound.play("creak", P.position, 2, 1.7)
+	Run.shake = maxf(Run.shake, .3)
+	return true
+static func rest() -> void:
+	if not has("rope") or not _d().get("spent", false): return
+	_d().spent = false
+	Run.toast(T(ArtifactData.TIED_AGAIN), Color("#d8c59a"))
 
 
 ## The plumb line: does this fall hurt?

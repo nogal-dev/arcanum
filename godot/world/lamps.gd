@@ -432,6 +432,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 
 
 static func sleep() -> void:
+	Artifacts.rest()
 	_d().slept = Save.d.played
 	Save.d.rested = minf(Rules.RESTED_CAP, Save.d.rested + LampData.BED_REST)
 	Run.P.hp = Run.P.max

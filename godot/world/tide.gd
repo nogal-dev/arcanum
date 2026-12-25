@@ -112,12 +112,13 @@ static func ground(p: Vector2) -> float:
 	return k[1][3]
 
 
-static func deck(p: Vector2) -> bool: return _read(p, 1) > 110 and not Sinking.gone(p) and not ReedNight.hole(p) or Sinking.frozen(p)
+static func deck(p: Vector2) -> bool: return _read(p, 1) > 110 and not Sinking.gone(p) and not ReedNight.hole(p) and not Witch.hole(p) and not Witch.lost(p) or Sinking.frozen(p) or Witch.plate(p)
 
 
 ## How much water stands over the ground here; none on planks, on her ice or on what magic has laid across the river.
 static func depth(zone: Zone, p: Vector2) -> float:
 	if not on(zone) or deck(p): return 0.0
+	if Witch.hole(p): return 1.0
 	var d := maxf(0, level() - ground(p))
 	if d <= 0: return 0.0
 	match Crossing.dry(zone, p):

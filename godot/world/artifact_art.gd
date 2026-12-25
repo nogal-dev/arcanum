@@ -69,6 +69,29 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 				_edge(ci, sole, s)
 			ci.draw_polyline(PackedVector2Array([p.call(-.18, -.36), p.call(-.06, -.49), p.call(.07, -.49), p.call(.2, -.34)]), Color("#d8c39a"), .04 * s, true)
 
+		"frostheart":
+			# a lump of old ice with a small light shut in it, cut like a heart that isn't a drawing of one
+			var ice := PackedVector2Array()
+			for q in [[-.28, -.2], [-.12, -.34], [.04, -.24], [.2, -.33], [.32, -.12], [.2, .16], [.02, .42], [-.2, .2], [-.33, -.02]]: ice.append(p.call(q[0], q[1]))
+			var beat := .5 + .5 * sin(t * 1.6) if glow <= 0 else glow
+			for i in 3: ci.draw_circle(at, s * (.34 + .1 * i), Color(.55, .84, 1, .09 * beat), true, -1, true)
+			ci.draw_colored_polygon(ice, Color("#7fbddc"))
+			for f in [[0, 1, 2], [2, 3, 4], [6, 7, 8]]: ci.draw_colored_polygon(PackedVector2Array([ice[f[0]], ice[f[1]], ice[f[2]], p.call(.0, .02)]), Color("#c6e8f6") if f[0] < 4 else Color("#5b9abf"))
+			ci.draw_circle(p.call(.0, .03), (.085 + .035 * beat) * s, Color("#e9faff"), true, -1, true)
+			ci.draw_arc(p.call(.02, -.4), .07 * s, 0, TAU, 14, Color("#8a96a0"), .035 * s, true)
+			_edge(ci, ice, s)
+		"rope":
+			# a coil of rope seen from above, with its knots, and the end hanging
+			for r: float in [.34, .25, .16]:
+				ci.draw_arc(p.call(0, 0), r * s, 0, TAU, 40, Color("#2b1f12"), .105 * s, true)
+				ci.draw_arc(p.call(0, 0), r * s, 0, TAU, 40, Color("#c4a878") if r > .2 else Color("#b0935f"), .07 * s, true)
+				for i in 14: ci.draw_line(p.call(cos(i * .449) * (r - .03), sin(i * .449) * (r - .03)), p.call(cos(i * .449 + .16) * (r + .03), sin(i * .449 + .16) * (r + .03)), Color("#7d6238"), .018 * s, true)
+			for a: float in [.4, 2.2, 3.7, 5.3]:
+				ci.draw_circle(p.call(cos(a) * .34, sin(a) * .34), .085 * s, Color("#2b1f12"), true, -1, true)
+				ci.draw_circle(p.call(cos(a) * .34, sin(a) * .34), .062 * s, Color("#e0c898"), true, -1, true)
+			ci.draw_polyline(PackedVector2Array([p.call(.3, .16), p.call(.4, .3), p.call(.33, .46)]), Color("#2b1f12"), .1 * s, true)
+			ci.draw_polyline(PackedVector2Array([p.call(.3, .16), p.call(.4, .3), p.call(.33, .45)]), Color("#c4a878"), .065 * s, true)
+
 
 static func _edge(ci: CanvasItem, pts: PackedVector2Array, s: float) -> void:
 	var q := pts.duplicate()

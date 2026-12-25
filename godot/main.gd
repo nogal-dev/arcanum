@@ -58,6 +58,9 @@ func _ready() -> void:
 
 ## A deed just written: the book opens on it a moment later, after the celebration.
 func _process(dt: float) -> void:
+	if Run.front_now != "" and Run.mode == "play":
+		front.open(Run.front_now)
+		Run.front_now = ""
 	if not Run.talk_now.is_empty() and Run.mode == "play" and Run.time >= float(Run.talk_now.at):
 		var who: String = Run.talk_now.npc
 		Run.talk_now = {}
@@ -151,6 +154,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("signe:"): Signe.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sinking:"): Sinking.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("reeds:") and Run.talk_to != "reeds:chief": ReedNight.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("witch:") and Run.talk_to != "witch:talk": Witch.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sill:"): Sill.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("secret:"):
 		var what: String = Run.talk_to

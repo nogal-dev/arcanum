@@ -22,7 +22,7 @@ func run(runner) -> void:
 ## (Corbin's cart is out of the mud already, or his call would cut in)
 func _go(x: float, y: float, extra := {}, quiet := true) -> void:
 	main.world.test_input = {}
-	await t.from_save("late", "marsh", Vector2(x, y) * SQ, {"seals": [], "troubles": {"cartmud": {"state": "done", "at": 0.0, "el": "earth", "fit": "perfect", "look": ""}}}.merged(extra, true))
+	await t.from_save("late", "marsh", Vector2(x, y) * SQ, {"seals": [], "witch": {"end": "trust"} if quiet else {}, "troubles": {"cartmud": {"state": "done", "at": 0.0, "el": "earth", "fit": "perfect", "look": ""}}}.merged(extra, true))
 	await t.step(3)
 	if quiet: for e in Run.E.duplicate(): if e.trouble == "": e.hp = 0
 	await t.step(3)

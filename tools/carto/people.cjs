@@ -64,6 +64,7 @@ const MARSH = [
   ['marl', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'blond', qcap: 'scarfOchre', tcol: 'blue' }],
   ['perkin', { t: 'npcQuarryApprenticeTop', hairc: 'red', tcol: 'blue' }],
   ['gil', { t: 'npcQuarrymanTop', age: 'young', beard: 'none', hairc: 'black', tcol: 'red' }],      // (v0.124: the carter they had tied in the reeds, and Perkin's mother)
+  ['halla', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'long', hairc: 'white', qcap: 'none', tcol: 'blue' }],      // (v0.126: the one on the ice)
   ['nessa', { t: 'npcQuarrymanTop', sex: 'f', age: 'old', hairs: 'bun', hairc: 'red', qcap: 'scarf', tcol: 'green' }],
 ];
 const MARSH_STAND = [['sanna', { t: 'npcDairyTop', col: 'blue' }], ['wystan', { t: 'npcFisherTop' }], ['abel', { t: 'npcElderManTop', col: 'ochre' }], ['shipmate', { t: 'npcSailorTop' }]];

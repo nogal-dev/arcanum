@@ -40,7 +40,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
-	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id) and Colossus.wanted(zone_id) == 0 or boss and Colossus.wanted(zone_id) > 0:
+	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id) and not (boss.type == WitchData.WHO and Witch.gone(zone_id)) and Colossus.wanted(zone_id) == 0 or boss and Colossus.wanted(zone_id) > 0:
 		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
 
 
@@ -257,6 +257,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if Sinking.mind(e, dt, zone): continue
 		# the quarry's Colossus, a heap of stones until something wakes it (v0.119)
 		if Colossus.mind(e, dt, zone): continue
+		# the one on the ice, who turns her back on you (v0.126)
+		if Witch.mind(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
 		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
 			e.aggro = true

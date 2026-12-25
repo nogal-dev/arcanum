@@ -108,6 +108,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 	t.hp -= v
 	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
 	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
+	if t is Enemy: Witch.spared(t)
 	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c, false, 0.0, tier)
 	if t.team == "player": Run.shake = maxf(Run.shake, minf(.35, .08 + v / t.max))
 	if share_web and by_player and t.web > 0:
@@ -336,6 +337,10 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Cellar.is_stand_in(e):
 		Cellar.hit(e, el)
 		return
+	if Witch.is_stand_in(e):
+		Witch.hit(e, el, String(opts.get("form", "")))
+		return
+	Witch.struck(e, String(opts.get("form", "")))
 	if Colossus.shrugs(e, el, String(opts.get("form", ""))): return
 	if OpenDoor.is_stand_in(e):
 		OpenDoor.hit(e, el, String(opts.get("form", "")))
@@ -613,6 +618,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Sound.play("hurt", P.position)
 		Bestiary.last_foe = from.get("who", "")
 		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
+		Artifacts.chill(from)
 	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
@@ -658,6 +664,7 @@ static func lava_burn(t: Body, dt: float, zone: Zone) -> void:
 static func enemy_died(e: Enemy) -> void:
 	Save.d.kills += 1
 	Bestiary.fell(e)
+	Witch.fell(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

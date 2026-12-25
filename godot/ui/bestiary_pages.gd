@@ -89,7 +89,7 @@ static func _card(b: Book, id: String) -> Control:
 		b.refresh())
 	for s in [c.mouse_entered, c.mouse_exited, c.focus_entered, c.focus_exited]: s.connect(c.queue_redraw)
 	var unread: bool = Save.d.beasts[id].new
-	var name := T(Bestiary.def_of(id).name)
+	var name := T(WitchWords.NAME if id == WitchData.WHO and Witch.named() else Bestiary.def_of(id).name)
 	c.draw.connect(func():
 		var lit: bool = on or c.is_hovered() or c.has_focus()
 		c.draw_rect(frame, PAPER)

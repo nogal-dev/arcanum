@@ -229,6 +229,7 @@ static func ready() -> bool: return Save.d.get("hearth", {}).get("ready", -1.0) 
 
 ## You go from the fire: what its parts give, if you rested and it is time again.
 static func _leave() -> void:
+	if camp.rest >= HearthData.REST: Artifacts.rest()
 	if camp.rest < HearthData.REST or camp.els.is_empty() or not ready(): return
 	Save.d.hearth = {"els": camp.els.duplicate(), "until": Save.d.played + HearthData.GIFT_SECS, "ready": Save.d.played + HearthData.GIFT_WAIT}
 	camp.rest = 0.0

@@ -79,6 +79,12 @@ def clash():
 def room(name):
     """The size a room keeps, and its shape."""
     r = ROOMS[name]; return dict(room=name, w=r['w'], h=r['h'], rr=r.get('rr'), doors=[tuple(d) for d in r['doors']])
+def holds(wall, floor, rr, w, h, windows, things):
+    """A room as rooms.json tells it: walls round its shape, with windows where it says (side, along)."""
+    own = {(x, y) for a, b, c, d in rr for x in range(a, a + c) for y in range(b, b + d)}; f = lambda x, y: (x, y) in own
+    wh = [''.join('.' if f(x, y) == f(x, y - 1) else 'W' if ('n' if y == 0 else 's' if y == h else '', x) in windows else wall for x in range(w)) for y in range(h + 1)]
+    wv = [''.join('.' if f(x, y) == f(x - 1, y) else 'W' if ('w' if x == 0 else 'e' if x == w else '', y) in windows else wall for x in range(w + 1)) for y in range(h)]
+    return dict(w=w, h=h, wall=wall, floor=[''.join(floor if f(x, y) else '.' for x in range(w)) for y in range(h)], wh=wh, wv=wv, things=[dict(t=t, x=x, y=y, r=r, **(k[0] if k else {})) for t, x, y, r, *k in things])
 def seg(name, front, out, dp, a_hi, a_lo, items, look, seed=0):
     """Houses side by side along a ring street, from a_hi down to a_lo. Each keeps to its own slice of the hill, wide enough for its
     narrow side (the one nearer the middle), so no wall is ever over another and their fronts together make the circle; the wedge

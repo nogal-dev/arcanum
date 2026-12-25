@@ -6,7 +6,8 @@ extends Control
 ## the bottom, and conjuring: your book comes up from below, in your hands, with your elements in an arc over it.
 ## The world waits meanwhile; what goes on in a scene goes on by itself.
 
-const SCENES := {"mirror": "res://ui/front_mirror.gd", "books": "res://ui/front_shelf.gd", "ledger": "res://ui/front_ledger.gd"}
+const SCENES := {"mirror": "res://ui/front_mirror.gd", "books": "res://ui/front_shelf.gd", "ledger": "res://ui/front_ledger.gd",
+	"plan": "res://ui/front_plan.gd", "shelf": "res://ui/front_keeps.gd", "piles": "res://ui/front_piles.gd"}
 const SAFE := Vector2(1720, 960)
 const COME := .3        # seconds for the scene to come up
 const RISE := .35       # and for the book

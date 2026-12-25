@@ -160,6 +160,7 @@ static func hear(p: Vector2, r: float) -> void:
 ## A spell of yours that lands: loud or soft, by its element.
 static func noise(p: Vector2, el: String) -> void:
 	ReedNight.lands(p, el)
+	Witch.lands(p, el)
 	if not _any or Run.P == null: return
 	hear(p, SightData.LOUD if el in SightData.LOUD_ONES else SightData.SOFT)
 

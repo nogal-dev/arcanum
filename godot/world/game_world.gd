@@ -129,6 +129,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Sill.lay(self, zone)
 	Sinking.lay(self, zone)
 	ReedNight.lay(self, zone)
+	Witch.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -190,7 +191,7 @@ func _physics_process(dt: float) -> void:
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
 	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
-	var away := Deep.glancing() or OpenDoor.glancing()
+	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing()
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -257,7 +258,8 @@ func _physics_process(dt: float) -> void:
 	Combat.tick_world_effects(dt)
 	Run.tick_effects(dt)
 	_exits()
-	Run.talk_to = Tide.near(player.position) if Tide.aboard() else ""
+	Run.talk_to = Witch.near(player.position) if Tide.aboard() else ""
+	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	for n in zone.def.get("npcs", []):
 		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
@@ -274,6 +276,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Witch.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
@@ -301,6 +304,8 @@ func _physics_process(dt: float) -> void:
 		P.hp += P.max * .25
 		Run.second_wind = 60
 		Run.toast(tr("Second wind!"), Color("#7ee07e"))
+	# (what stops the last blow: a witch who is only trying you, a rope)
+	if P.hp <= 0 and (Witch.stays_hand() or Artifacts.pull()): return
 	if P.hp <= 0:
 		Run.mode = "dead"
 		Bestiary.lost()
@@ -330,6 +335,7 @@ func _physics_process(dt: float) -> void:
 	Sill.update(dt)
 	Sinking.update(dt)
 	ReedNight.update(dt)
+	Witch.update(dt)
 	QuarrySecrets.update(dt)
 
 
@@ -338,7 +344,7 @@ func _process(dt: float) -> void:
 	Artifacts.real(dt / Engine.time_scale)
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt
@@ -349,6 +355,7 @@ func _process(dt: float) -> void:
 func respawn() -> void:
 	Run.mode = "play"
 	player.reset()
+	Artifacts.rest()
 	# in the Sky Spire, at the last waystone you woke (v0.71)
 	var way := Spire.waystone_back(zone.id)
 	if way.is_empty(): way = Forge.waystone_back(zone.id)

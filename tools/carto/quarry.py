@@ -78,12 +78,7 @@ def home(name, x, y, w, h, turn, front, roof, wall='p', wing=None, chim=None, **
 HOMES = [home('dunstan', 90.6, 136, 7, 6, 8, 'e', STONE, chim=(1, 1)), home('old', 90, 146.6, 7, 5, -6, 'e', STONE, chim=(5.8, 1)), home('thora', 109.4, 142.6, 8, 6, -28, 'w', dict(STONE, rskl='yes'), wing=(4, 4, 4, 2), chim=(1, 1)), home('jory', 98.6, 152.6, 6, 5, -34, 'n', WOOD, 'z', chim=(1, 1)),
          home('empty1', 80.6, 135, 6, 5, 6, 's', STONE), home('empty2', 107.4, 158, 6, 5, 62, 'n', WOOD, 'z'), home('shepherd', 138, 149.4, 6, 5, 4, 's', WOOD, 'z', chim=(4.8, 1)), home('hut', 31, 51.2, 5, 7, 6, 'e', WOOD, 'z', chim=(1, 5.8))]
 # the four you can go into (v0.117): what each holds, in its own squares. Their doors are barred until the barrier goes down.
-def holds(wall, floor, rr, w, h, windows, things):
-    """A room as rooms.json tells it: walls round its shape, with windows where it says (side, along)."""
-    own = {(x, y) for a, b, c, d in rr for x in range(a, a + c) for y in range(b, b + d)}; f = lambda x, y: (x, y) in own
-    wh = [''.join('.' if f(x, y) == f(x, y - 1) else 'W' if ('n' if y == 0 else 's' if y == h else '', x) in windows else wall for x in range(w)) for y in range(h + 1)]
-    wv = [''.join('.' if f(x, y) == f(x - 1, y) else 'W' if ('w' if x == 0 else 'e' if x == w else '', y) in windows else wall for x in range(w + 1)) for y in range(h)]
-    return dict(w=w, h=h, wall=wall, floor=[''.join(floor if f(x, y) else '.' for x in range(w)) for y in range(h)], wh=wh, wv=wv, things=[dict(t=t, x=x, y=y, r=r, **(k[0] if k else {})) for t, x, y, r, *k in things])
+holds = T.holds
 T.ROOMS.update({
     'q-dunstan': holds('p', 'b', [[0, 0, 7, 6]], 7, 6, {('n', 4), ('s', 2), ('w', 3), ('s', 5)}, [('fireplace', 1, 0, 0), ('cauldron', 3, 0, 0), ('bed', 6, 0, 0), ('chest', 5, 0, 0), ('tsq', 2, 3, 0), ('chair', 1, 3, 1), ('smithBench', 0, 5, 2), ('coatRack', 6, 5, 2), ('barrel', 4, 5, 0)]),
     'q-old': holds('p', '2', [[0, 0, 7, 5]], 7, 5, {('n', 2), ('s', 1), ('s', 4), ('w', 2)}, [('rugRound', 2.5, 1.5, 0, dict(col='#4a6b52')), ('fireplace', 5, 0, 0), ('bed', 0, 0, 0), ('bed', 1, 0, 0), ('dresser', 0, 4, 2), ('tround', 3, 2, 0), ('chair', 2, 2, 1), ('chair', 4, 2, 3), ('cauldron', 4, 0, 0), ('cupboard', 3, 4, 2), ('sacks', 6, 4, 0)]),

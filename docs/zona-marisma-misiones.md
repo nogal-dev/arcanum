@@ -33,7 +33,7 @@ Desarrolla lo que ya le gustaba al dueño en `zona-marisma.md`. Lo nuevo va marc
 - **El de la amarilla mira siempre hacia el carro.** Para cogerlo por detrás hay que dar la vuelta por el lado del pueblo. Si llegas así, los que esperan en el barro ni se levantan.
 - **A la azul se va por placas de hielo** que aparecen bajo tus pies y aguantan unos segundos.
 - **A Sanna le cuentas lo que sabes de la azul,** y cambia según hayas levantado la tabla o derretido el hielo.
-- Wystan le devuelve la cuerda a la Bruja después del rescate (para la v0.125).
+- Wystan le devuelve la cuerda a la Bruja después del rescate (sin hacer; puede ir en la marea grande).
 
 La da Sanna, en las salinas o en el pueblo. Si salvaste el carro de Corbin, te abre la puerta él. Si no, hablas con ella a través de una rendija.
 
@@ -72,7 +72,7 @@ Antes de salir puedes preguntar. Tres personas, una frase cada una, y no cuadran
 - **Si les caes bien,** el jefe te da a uno de los dos, y con eso estáis en paz. El otro se va en la barca.
 - **De los tres que caen al agua** puede morir cualquiera. A la primera persona que se hunde la sujeta un rato una placa de hielo, una sola vez.
 - **La madre de Perkin, Nessa,** está en los faroles. Sin Perkin, lleva ella el farol.
-- **La barca de Lowen** está al oeste, tapada con juncos cortados. Decirle a Wystan que lo vendieron cuenta para la marea grande (v0.128).
+- **La barca de Lowen** está al oeste, tapada con juncos cortados. Decirle a Wystan que lo vendieron cuenta para la marea grande (v0.129).
 - **Fuera de la misión los juncos no arden.**
 
 Una noche propia, como la de la cantera. El campamento guarda la pértiga, la carga y a dos personas atadas que esperan la barca: un carretero y, si se lo llevaron, Marl.
@@ -97,6 +97,18 @@ Si los forajidos te tienen por amigo, entras andando. Si ya habías roto el camp
 **Al volver** el pueblo saca faroles a la calzada por primera vez en meses. Y con todos encima, se hunde otro tramo. Sacas a la gente del agua. Wystan coge un trozo de pilote helado: «Ya os dije yo quién era».
 
 ## 2. «La que lo hiela»
+
+**Construido en la v0.126.** Lo que ha cambiado al montarlo:
+
+- **La pide Sanna** cuando acaba la noche de los faroles. También puedes haberla matado o conocido antes; entonces se lo cuentas directamente.
+- **El plano, el estante y los pilotes se miran de frente,** cada uno en su escena. Con Wystan vas directo a los pilotes, sin remar tú.
+- **La prueba son tres veces de espaldas.** Cada vez que sujetas tú la calzada cuenta por dos. Si ibas a morir, ella para y puedes volver a intentarlo.
+- **El hielo se abre bajo tus pies** y tu escarcha lo cierra. Las criaturas que pisan su hielo durante la prueba se congelan.
+- **Si la matas, se hunden tres tramos** durante la cena de Sanna. Debajo corren tres canales hondos: con la marea alta, por ahí ya no se pasa, y con la baja hay que rodearlos por el barro.
+- **La calzada solo se hunde** cuando ya han pasado el carro de sal y los faroles.
+- **El tesoro lejano** del que te habla es el que ya había al final del río de Rimewater: era de su padre.
+- **La boca de la cueva la cerró ella.** Las rayas de la pared miden lo que crece dentro.
+- **El gorro de Perkin** se le puede devolver a su madre.
 
 El pueblo te pide que acabes con la Bruja. Puedes ir directo al cerco o averiguar antes.
 
@@ -232,11 +244,12 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 |---|---|
 | **v0.123** (hecha) | El pueblo y su gente, el carro de sal y las tres luces |
 | **v0.124** (hecha) | La noche en los juncos, los faroles y la barca de Lowen |
-| **v0.125** | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
-| **v0.126** | El faro, con sus tres finales y sus dos artefactos |
-| **v0.127** | La campana y la campanilla, con su botón |
-| **v0.128** | La marea grande, el rescate y el segundo gancho |
-| **v0.129** | La cueva, el casco y la caracola |
+| v0.125 | (dinero 0.1, de otra lista) |
+| **v0.126** (hecha) | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
+| **v0.127** | El faro, con sus tres finales y sus dos artefactos |
+| **v0.128** | La campana y la campanilla, con su botón |
+| **v0.129** | La marea grande, el rescate y el segundo gancho |
+| **v0.130** | La cueva, el casco y la caracola |
 
 ## Piezas nuevas que habría que pedir
 

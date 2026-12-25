@@ -2,6 +2,31 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.126: «La que lo hiela» (marisma, la Bruja)
+
+**Qué trae:** la casa de la Bruja en la colina, con el plano de la calzada, el estante de los ahogados y las rayas de la pared; el paseo con Wystan bajo las tablas; la pelea en la que te da la espalda; y dos artefactos.
+
+**Los finales:** la matas (arde su casa y esa noche se hunden tres tramos de calzada), o confía en ti y eliges qué le cuentas a Sanna: la verdad o que está muerta. Si llevaste a Wystan, lo cuenta él.
+
+**Lo que decidí yo:**
+- La prueba son tres veces de espaldas, y sujetar tú la calzada cuenta por dos. En la prueba no puedes morir ni matarla.
+- Si la matas sin saber nada, tu karma no baja. Si lo sabías, sí, y bastante.
+- La cuerda te salva una vez y se recarga al descansar. El corazón congela a quien te pega de cerca, cada nueve segundos.
+- Abrí tres canales hondos bajo los tramos que se hunden, porque antes caían sobre hierba y no cambiaba nada.
+- El tesoro lejano es el que ya estaba en Rimewater: era de su padre.
+
+**Lo que me deja dudas:**
+- Si la prueba se entiende sola. Ella dice «Espera», pero nada te dice que son tres veces.
+- Si la matas antes de «El camino que se hunde», la luz azul de esa misión sale igual.
+- La cuerda puede ser mucho para una partida larga: habrá que verla jugando.
+- Halla, el estante, el plano y los pilotes son dibujos provisionales; las piezas están pedidas.
+
+**En F1:** «La Bruja» (antes, con Sanna; su casa; bajo la calzada con Wystan; el hielo sin saber nada, sabiendo o con Wystan) y «La Bruja, después» (cuatro finales).
+
+## v0.125: el dinero
+
+La hizo otra sesión: monedas, cofres, pociones y la primera tienda. El plan y las dudas están en `docs/dinero.md`.
+
 ## v0.124: «La noche en los juncos» (marisma)
 
 **Qué trae:** el campamento de los juncos de noche, con Gil y quizá Marl atados a la espera de una barca; la noche de los faroles, con un segundo tramo de calzada que cae y tres personas en el agua; y la barca de Lowen, escondida al oeste. En F1, las filas «La noche en los juncos» y «Los juncos, después».
@@ -46,6 +71,11 @@ v0.118 (la noche de la cantera), v0.119 (el Coloso), v0.120 (Signe, los secretos
 
 ## Piezas del Cartógrafo listas y sin poner
 
+- v1060: la gente definitiva de la marisma, con sus posturas (diez oficios, `instructions/marsh-people.md` en su repo) y el gorro de Perkin (`marshCap`). Es lo primero que toca poner.
+
+- v1059: `capitalThreshold` (`stage`: broken, new, old, ancient, cracked), el umbral de la puerta del oeste. Con él está entera la lista 2 de la cantera.
 - v1058 (`para-arcanum-v1058.md`, en la raíz de su repo): la columna `columnCarved` con dibujo nuevo, y un borde de alturas de tierra y hierba (`ck` 9) con `elTone: 1` para aclarar cada altura. Puede servir para Stormcrag.
 - v1057 (cómo queda la gente de la cantera): `quarryBarrierPatched`, `quarryDoorBlanket` y `quarryGrave` con martillo, pico o cubo.
 - v1053 (secretos de la cantera), v1054 (escala de cuerda, canario, latido) y v1056 (Signe: `quarryBarredDoor`, `quarryDoorBar`, `quarryTagBoard`, `quarryMinerTag`, `quarrySigne`, y la cara de dentro de la puerta en `encargos/cantera-puerta-dentro/out/`).
+
+**Pedido el 25 de diciembre:** la segunda lista de la marisma (`para-cartografo-marisma-2.md`, en la carpeta del Cartógrafo): las ocho piezas que venían con el plan, y quién es quién en la gente que ya estaba pedida. Añadí por mi cuenta la gente dentro del agua y sentada con las manos atadas.
