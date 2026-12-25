@@ -23,6 +23,8 @@ const DEFAULTS := {
 	"cast_3": [["3"], ["pad:10"]],                # right shoulder
 	"cast_4": [["4"], ["pad:9"]],                 # left shoulder
 	"interact": [["E"], ["pad:2"]],               # X
+	"drink_life": [["Q"], ["pad:11"]],            # a health potion (D-pad up); a mana one (D-pad down)
+	"drink_mana": [["R"], ["pad:12"]],
 	"book": [["Escape"], ["pad:6"]],              # Start
 	"book_open": [["Tab"], []],                   # the book open where you left it, and shut again
 	"book_journal": [["J"], []],
@@ -126,7 +128,7 @@ func prompt(action: String) -> String:
 	var specs: Array = bindings()[action][1 if device == Device.PAD else 0]
 	if specs.is_empty(): return ""
 	var s: String = specs[0]
-	if device == Device.PAD: return PAD_NAMES.get(s, s)
+	if device == Device.PAD: return spec_name(s, true)
 	return s.replace("mouse:1", "LMB").replace("mouse:2", "RMB").replace("Escape", "Esc")
 
 

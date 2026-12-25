@@ -1126,7 +1126,7 @@ static func _belt() -> Array:
 		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#3a2c1c"), Kit.px(6), true)
 		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#d2a24a"), Kit.px(3.4), true)
 		if not d.worn.is_empty(): ArtifactArt.draw(hook, d.worn[0], at + Vector2(0, Kit.px(52)), Kit.px(92), 0.0, .6, false))
-	var left := [h2(T(ArtifactData.TITLE)), hint(T(ArtifactData.HINT)), hook]
+	var left := [h2(T(ArtifactData.TITLE)), meta(T(PurseData.NOW).format({"c": Purse.say(Purse.coins())}) + " " + T(PurseData.CARRIED).format({"a": Purse.carries("life"), "b": Purse.carries("mana")})), hint(T(ArtifactData.HINT)), hook]
 	var cap := meta(T(A[d.worn[0]].name) if not d.worn.is_empty() else T(ArtifactData.EMPTY))
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
 	left += [cap, h3(T(ArtifactData.HOOK))]
@@ -1363,7 +1363,7 @@ static func _quests() -> Array:
 	var st: Dictionary = Save.d.quests[q.id]
 	var pin: bool = Save.d.pinned.has(q.id)
 	var giver := T(Quests.giver_name(q.giver))
-	var right := page([h2(T(q.name)), meta(T("From {giver} · {xp} experience").format({"giver": giver, "xp": q.xp}) + (" · " + T(q.reward) if q.get("reward") else ""))])
+	var right := page([h2(T(q.name)), meta(T("From {giver} · {xp} experience").format({"giver": giver, "xp": q.xp}) + (" · " + Purse.say(Purse.pays(q.id)) if Purse.pays(q.id) > 0 else "") + (" · " + T(q.reward) if q.get("reward") else ""))])
 	if st.state == "ready":
 		var dn := PanelContainer.new()
 		var s2 := Kit.box(Color("#ffd76a33"), Color(0, 0, 0, 0), 3, 0, Vector4(10, 6, 10, 6))

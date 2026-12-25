@@ -51,7 +51,7 @@ Las tres primeras son del dueño. Las otras dos las añado yo: la posada hace de
 - **Por ahora no hay parejas en los caminos.** Los forajidos perdonados y los papeles cubren esa parte.
 - **Las cuatro marcas junto a una torre** (v0.114) llevan a la campana del mercado: medio plano viejo en la sala de lectura de Lorne, y Lorne, si le hablas. Los dos de la mesa de la azotea de la posada también cuentan lo que haya.
 - **La cantera** tiene tres: la barrera de Thora, en Hollowmere (v0.117), y «Una puerta que no se abre» (v0.118), que te cuenta un forajido si lo sueltas. Este sustituye a lo que decían antes de la mina, que ya la cuenta Harl. «Algo que se apoya» (v0.119), en Hollowmere, habla del montón de piedras que se mueve; solo se cuenta cuando ya ha pasado la noche. Con ellos eran veintidós. La v0.120 trae tres más: «Bajaron cuatro», en la posada y en el libro de turnos del islote; «Trébol», que cuenta Gerda; y «Nueve, u ocho», en Hollowmere. Son veinticinco. La v0.121 añade «El umbral partido», que se oye en la propia puerta de la capital: veintiséis. La v0.123 trae «Luces en la marisma», en Hollowmere: veintisiete. La v0.124, «Una mula sin carretero», en la puerta de la capital: veintiocho.
-- **El molino parado** se cuenta desde la v0.111. **Los ahorros junto al río** esperan al dinero.
+- **El molino parado** se cuenta desde la v0.111. **Los ahorros junto al río** están desde que hay dinero (`docs/dinero.md`), en Aguaescarcha.
 
 ## Los primeros
 
@@ -67,7 +67,7 @@ Todos llevan a algo que ya está hecho:
 | Algo hay tras la gran roca | Un papel, en la Loma Solana | Un cofre con una runa |
 | Los monjes escondían lo suyo detrás de los libros | Una hoja de diario, en el Archivo | El cofre de la librería |
 
-**El de los ahorros junto al río** me gusta para el primer escondite hecho a propósito, pero hoy no hay dinero: llega con el gremio de aventureros. Los siete cofres que existen llevan una runa cada uno. O esperamos a que haya dinero, o decidimos qué más merece la pena encontrar.
+**El de los ahorros junto al río** me gusta para el primer escondite hecho a propósito, y ya está hecho, donde acaba el río de Aguaescarcha (`docs/dinero.md`). Los siete cofres que existen llevan una runa cada uno. O esperamos a que haya dinero, o decidimos qué más merece la pena encontrar.
 
 ## Con la misión del barrio
 

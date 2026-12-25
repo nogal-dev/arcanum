@@ -127,6 +127,8 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif Conjure.is_open() and e.is_action_pressed("conjure_verb"): Conjure.next()
 	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.click()
 	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
+	elif not Conjure.is_open() and e.is_action_pressed("drink_life"): Purse.drink("life")
+	elif not Conjure.is_open() and e.is_action_pressed("drink_mana"): Purse.drink("mana")
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chest:"): Chests.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "behind":
 		Sight.take()

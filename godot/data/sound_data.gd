@@ -64,6 +64,8 @@ const SOUNDS := {
 	"saw": {"db": -3, "pv": .05, "max": 3, "gap": .05, "far": 1300, "bus": "amb"},
 	"loom": {"db": -3, "pv": .03, "max": 3, "gap": .05, "far": 1100, "bus": "amb"},
 	"millstone": {"db": -2, "pv": 0, "max": 3, "gap": .05, "far": 1300, "bus": "amb"},
+	"coins": {"db": 0, "pv": .06, "max": 2, "gap": .15},
+	"drink": {"db": 0, "pv": .05, "max": 1, "gap": .3},
 	"canary": {"db": 2, "pv": .03, "max": 1, "gap": .5},
 	"sheep": {"db": 0, "pv": .06, "max": 2, "gap": .5, "far": 1500},
 	"heart": {"db": 0, "pv": .03, "max": 2, "gap": .4, "far": 2600},

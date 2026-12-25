@@ -56,6 +56,19 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			for k in 3: ci.draw_line(p.call(-.15 + .02 * k, -.02 + .09 * k), p.call(.17 - .025 * k, -.02 + .09 * k), Color("#5e6874", .8), .02 * s, true)
 			_edge(ci, drop, s)
 
+		"soles":
+			# a pair of thick felt soles, stitched round, tied together with a cord
+			for k: float in [1.0, -1.0]:
+				var sole := PackedVector2Array()
+				for q in [[-.1, -.36], [.05, -.4], [.14, -.26], [.13, -.02], [.09, .14], [.12, .32], [0, .41], [-.11, .32], [-.08, .12], [-.14, -.08]]: sole.append(p.call(k * (q[0] + .19), q[1] + .03 * k))
+				ci.draw_colored_polygon(sole, Color("#9a6f52") if k > 0 else Color("#ac8060"))
+				var seam := PackedVector2Array()
+				var mid: Vector2 = p.call(k * .19, .03 * k)
+				for q in sole: seam.append(mid + (q - mid) * .72)
+				for i in seam.size(): ci.draw_dashed_line(seam[i], seam[(i + 1) % seam.size()], Color("#e6cfa8", .85), .022 * s, .06 * s)
+				_edge(ci, sole, s)
+			ci.draw_polyline(PackedVector2Array([p.call(-.18, -.36), p.call(-.06, -.49), p.call(.07, -.49), p.call(.2, -.34)]), Color("#d8c39a"), .04 * s, true)
+
 
 static func _edge(ci: CanvasItem, pts: PackedVector2Array, s: float) -> void:
 	var q := pts.duplicate()

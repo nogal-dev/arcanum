@@ -47,7 +47,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **Los otros aventureros** son un reparto fijo, no figurantes. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); los seis entre los que eliges, y quiénes son los Sin Tumba, el grupo famoso de la casa, están en `gremios-historias.md`.
 
-**El dinero entra con este gremio:** es donde tiene sentido cobrar. Se gasta en materiales, carros y posada.
+**El dinero ya existe** (0.1, 26 de diciembre; `docs/dinero.md`); aquí llegan los contratos repetibles. Se gasta en materiales, carros y posada.
 
 **Cuándo te echan** (propuesta): por lo que se sabe de ti, no por lo que eres. El juego ya guarda las dos cosas por separado, el karma y la reputación de cada sitio. Un mago oscuro discreto puede llevar la chapa mucho tiempo, hasta que alguien habla. Primero te avisan, como hace Harl en Hollowmere, y luego te la quitan. Se recupera arreglando tu nombre en la capital.
 
@@ -86,7 +86,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **Lo robado no es equipo:** dinero, libros, runas, o un artefacto con su historia.
 - **Te aceptan por lo que opinan de ti los forajidos.** El juego ya lleva esa cuenta aparte de la de la gente de los caminos.
 - **Te encuentran ellos.** Los contrabandistas del faro de la marisma, si aceptas su parte, o alguien a quien soltaste.
-- **Es de donde saca dinero un mago oscuro.** El dinero entra con los aventureros, y a él no lo dejan pasar. Los dos gremios no deberían llegar muy separados.
+- **Es de donde saca dinero un mago oscuro.** Los contratos que se repiten llegan con los aventureros, y a él no lo dejan pasar. Los dos gremios no deberían llegar muy separados.
 - **Los campamentos de los caminos te dejan en paz** si eres de los suyos.
 - **Renn, uno de los que pueden acabar en tu grupo de aventurero, sale de aquí.** Si liberas el pueblo, es quien os abre la puerta (`gremios-historias.md`).
 

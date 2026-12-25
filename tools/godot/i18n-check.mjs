@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const keys = new Set();
-for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush', 'homes', 'quarry', 'door'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
+for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush', 'homes', 'quarry', 'door', 'purse'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));

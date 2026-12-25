@@ -471,7 +471,7 @@ Choices made while building, open to change once played: climbing in is the inte
 - **Nothing over anyone's head.** A mark would solve it too, and would turn the city into a list of errands. A rumour names a place and you go and look.
 - **All of them lead to something real.** They may exaggerate, never lie: one false rumour and you stop trusting the rest. No counter either; it would become a collection.
 - **Heard walking by.** Nobody should have to stand still to be told things, so they start from afar and the line that matters comes soon.
-- **Waiting:** the savings hidden up the river (the owner's own example) until there is money, and the still mill's, which belongs to the mission of the workshops.
+- **Waiting:** (the savings hidden by the river, the owner's own example, are in since there is money) the still mill's, which belongs to the mission of the workshops.
 
 ## The capital, looking right first (owner, 24 December)
 

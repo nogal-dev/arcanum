@@ -56,7 +56,7 @@ func _data() -> void:
 				if x == "": continue
 				var kind: String = x.get_slice(":", 0)
 				var what: String = x.get_slice(":", 1)
-				if not known.has(kind) or (kind in ["q", "done"] and Quests.def(what).is_empty()) or (kind == "chest" and not RuneData.CHESTS.any(func(k): return k.id == what)) or (kind == "zone" and not WorldData.ZONES.has(what)) or (kind == "seal" and not WorldData.SEALS.has(what)): bad.append(x)
+				if not known.has(kind) or (kind in ["q", "done"] and Quests.def(what).is_empty()) or (kind == "chest" and not Chests.all().any(func(k): return k.id == what)) or (kind == "zone" and not WorldData.ZONES.has(what)) or (kind == "seal" and not WorldData.SEALS.has(what)): bad.append(x)
 	t.check(bad.is_empty(), "and every condition is about something that exists %s" % [bad])
 	TranslationServer.set_locale("es")
 	var same := []

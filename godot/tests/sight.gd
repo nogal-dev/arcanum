@@ -120,6 +120,16 @@ func _steps() -> void:
 	t.check(e.wits.mood == "doubt", "your running is (%s)" % e.wits.mood)
 	await t.step(20)
 	t.check(absf(wrapf(e.rotation_face - (Run.P.position - e.position).angle(), -PI, PI)) < .6, "and they turn")
+	# with felt under your boots (money 0.1: sold in the capital's market)
+	await _start()
+	e = _role("watch")
+	await _alone(e, 0.0)
+	Artifacts.give("soles")
+	Run.P.position = e.position + Vector2(-180, -160)
+	main.world.test_input = {"move": Vector2(0, 1), "run": true}
+	await t.step(30)
+	t.check(Run.P.running and e.wits.mood == "calm", "with the felt soles your running isn't (%s)" % e.wits.mood)
+	main.world.test_input = {}
 
 
 func _far_spell() -> void:

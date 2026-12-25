@@ -315,7 +315,7 @@ static func update(dt: float) -> void:
 	if not _any: return
 	var P := Run.P
 	if _was == Vector2.INF or P.position.distance_to(_was) > 60: _was = P.position
-	if P.running: _stride += P.position.distance_to(_was)
+	if P.running and not Artifacts.worn("soles"): _stride += P.position.distance_to(_was)
 	_was = P.position
 	if _stride > 80:
 		_stride = 0.0

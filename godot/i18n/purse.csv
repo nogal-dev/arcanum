@@ -1,0 +1,63 @@
+keys,en,es
+1 crown,1 crown,1 corona
+{n} crowns,{n} crowns,{n} coronas
+Paid: {c}.,Paid: {c}.,Te pagan: {c}.
+Found: {c}.,Found: {c}.,Encuentras: {c}.
+You have {c}.,You have {c}.,Tienes {c}.
+"It isn't much. But there's a roof over it, and that's your doing. Take it.","It isn't much. But there's a roof over it, and that's your doing. Take it.","No es mucho. Pero está bajo un techo, y eso es cosa tuya. Toma."
+"Salt pays badly, and late. But it pays. This is yours.","Salt pays badly, and late. But it pays. This is yours.",La sal paga mal y tarde. Pero paga. Esto es tuyo.
+Ten. It's what the first sack brought. Please.,Ten. It's what the first sack brought. Please.,Diez. Es lo que dio el primer saco. Por favor.
+We passed a hat round the well. Don't count it in front of them.,We passed a hat round the well. Don't count it in front of them.,Hemos pasado un sombrero alrededor del pozo. No lo cuentes delante de ellos.
+I had this put by for new mirrors. The hawks can wait.,I had this put by for new mirrors. The hawks can wait.,Lo tenía guardado para espejos nuevos. Los halcones pueden esperar.
+Take it ({c}),Take it ({c}),Aceptarlo ({c})
+Keep it. You need it more,Keep it. You need it more,Quédatelo. Te hace más falta a ti
+They won't forget that.,They won't forget that.,No lo van a olvidar.
+Press {key} to pick it up,Press {key} to pick it up,Pulsa {key} para cogerlo
+Press {key} to look inside,Press {key} to look inside,Pulsa {key} para mirar dentro
+Watered health potion,Watered health potion,Poción de vida aguada
+Watered mana potion,Watered mana potion,Poción de maná aguada
+The Circle's health potion,The Circle's health potion,Poción de vida del Círculo
+The Circle's mana potion,The Circle's mana potion,Poción de maná del Círculo
+Herbalist's health potion,Herbalist's health potion,Poción de vida de botica
+Herbalist's mana potion,Herbalist's mana potion,Poción de maná de botica
+You can't carry any more health potions.,You can't carry any more health potions.,No puedes llevar más pociones de vida.
+You can't carry any more mana potions.,You can't carry any more mana potions.,No puedes llevar más pociones de maná.
+You aren't hurt.,You aren't hurt.,No tienes ninguna herida.
+Your mana is full.,Your mana is full.,Tienes el maná lleno.
+You have no health potions.,You have no health potions.,No te quedan pociones de vida.
+You have no mana potions.,You have no mana potions.,No te quedan pociones de maná.
+"Potions: {a} of health, {b} of mana.","Potions: {a} of health, {b} of mana.","Pociones: {a} de vida, {b} de maná."
+Odo leaves me a few when he passes. Don't ask me how much of it is water.,Odo leaves me a few when he passes. Don't ask me how much of it is water.,Odo me deja unas pocas cuando pasa. No me preguntes cuánta agua llevan.
+"None left. When the caravan comes through again, I'll have more.","None left. When the caravan comes through again, I'll have more.",No me queda ninguna. Cuando vuelva a pasar la caravana tendré más.
+"I make these myself, and I sleep well at night. What do you need?","I make these myself, and I sleep well at night. What do you need?","Las hago yo, y por las noches duermo tranquila. ¿Qué necesitas?"
+It works. Don't ask what the red is.,It works. Don't ask what the red is.,Funciona. No preguntes qué es lo rojo.
+"Gone. These things take time, and somebody's patience.","Gone. These things take time, and somebody's patience.","No quedan. Estas cosas llevan tiempo, y la paciencia de alguien."
+"Felt, three layers, to stitch on under your boots. A gentleman ordered them and never came back for them. He was a very quiet gentleman.","Felt, three layers, to stitch on under your boots. A gentleman ordered them and never came back for them. He was a very quiet gentleman.","Fieltro, tres capas, para coser debajo de las botas. Las encargó un caballero y nunca volvió a por ellas. Era un caballero muy silencioso."
+The felt ones? You have them. I only made the one pair.,The felt ones? You have them. I only made the one pair.,¿Las de fieltro? Las tienes tú. Solo hice un par.
+"Odo sends these, and he says to charge you less. He still talks about the fog.","Odo sends these, and he says to charge you less. He still talks about the fog.","Me las manda Odo, y dice que a ti te cobre menos. Todavía habla de la niebla."
+Hardly any get here now. Odo's caravan isn't what it was.,Hardly any get here now. Odo's caravan isn't what it was.,Ahora casi no llegan. La caravana de Odo ya no es lo que era.
+What do you sell?,What do you sell?,¿Qué vendes?
+{name} · {c},{name} · {c},{name} · {c}
+({n} left),({n} left),(quedan {n})
+"That isn't enough, I'm afraid.","That isn't enough, I'm afraid.",Me temo que con eso no llega.
+That's all,That's all,Eso es todo
+Anything else?,Anything else?,¿Algo más?
+Felt soles,Felt soles,Suelas de fieltro
+"Outlaws don't hear you run. They still see you, and they still hear your spells and your falls.","Outlaws don't hear you run. They still see you, and they still hear your spells and your falls.","Los forajidos no te oyen correr. Te siguen viendo, y siguen oyendo tus hechizos y tus caídas."
+"Three layers of felt, cut for somebody who paid in advance and was never seen again. Which was more or less what they were for.","Three layers of felt, cut for somebody who paid in advance and was never seen again. Which was more or less what they were for.","Tres capas de fieltro, cortadas para alguien que pagó por adelantado y a quien no se volvió a ver. Que era más o menos para lo que servían."
+"Bought from Ines, in the market of the capital.","Bought from Ines, in the market of the capital.","Se las compraste a Ines, en el mercado de la capital."
+Drink a health potion,Drink a health potion,Beber una poción de vida
+Drink a mana potion,Drink a mana potion,Beber una poción de maná
+Money,Money,Dinero
+Three potions of each,Three potions of each,Tres pociones de cada
+Empty the purse,Empty the purse,Vaciar la bolsa
+Where the river ends,Where the river ends,Donde acaba el río
+"In Rimewater, an old man kept his savings where the river ends. He never went back for them.","In Rimewater, an old man kept his savings where the river ends. He never went back for them.","En Aguaescarcha, un viejo guardaba sus ahorros donde acaba el río. Nunca volvió a por ellos."
+The river there is frozen. I can follow it all the way down.,The river there is frozen. I can follow it all the way down.,Allí el río está helado. Puedo seguirlo hasta el final.
+"And your uncle, who lived out past the marsh?","And your uncle, who lived out past the marsh?","¿Y tu tío, el que vivía más allá de la marisma?"
+"He never trusted a drawer. He kept it all where the river ends, and then the whole valley froze. He never went back.","He never trusted a drawer. He kept it all where the river ends, and then the whole valley froze. He never went back.","No se fio nunca de un cajón. Lo guardaba todo donde acaba el río, y luego se heló el valle entero. No volvió."
+"True. Years of it, coin by coin, and nobody left to spend it.","True. Years of it, coin by coin, and nobody left to spend it.","Verdad. Años de ahorros, moneda a moneda, y nadie que los gaste."
+Three mirrors in a month,Three mirrors in a month,Tres espejos en un mes
+The hawks of Stormcrag take whatever shines.,The hawks of Stormcrag take whatever shines.,Los halcones de Risco Tormenta se llevan todo lo que brilla.
+"They must take it somewhere. High up, among the rocks.","They must take it somewhere. High up, among the rocks.","A algún sitio lo llevarán. A lo alto, entre las rocas."
+"True. There was a nest with half a caravan in it, and a piece of mirror.","True. There was a nest with half a caravan in it, and a piece of mirror.","Verdad. Había un nido con media caravana dentro, y un trozo de espejo."

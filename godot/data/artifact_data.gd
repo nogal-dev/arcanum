@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb"]
+const IDS := ["canary", "heartbeat", "plumb", "soles"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -19,6 +19,10 @@ const ITEMS := {
 		"does": "Falling doesn't hurt you, however high you jump from.",
 		"story": "A stone with a hole through it, on a cord that never rotted. It always hangs straight, even when you don't.",
 		"from": "It was under the Quiet Ones, in the middle of the nine."},
+	"soles": {"name": "Felt soles", "c": "#b98a6a",
+		"does": "Outlaws don't hear you run. They still see you, and they still hear your spells and your falls.",
+		"story": "Three layers of felt, cut for somebody who paid in advance and was never seen again. Which was more or less what they were for.",
+		"from": "Bought from Ines, in the market of the capital."},
 }
 
 # ---- the canary

@@ -56,7 +56,7 @@ Lo de abajo es el plan anterior; donde choque con esto, vale esto.
 - **El secreto:** las calles y los canales dibujan un círculo de transmutación. A pie no se nota; se descubre en una maqueta, en el observatorio de la torre o en el mapa que se aprende. Debe tener historia propia, no la de Full Metal Alchemist.
 - **La misión que une todo:** las farolas se apagan una a una, porque algo se bebe su magia desde abajo.
 - **La cloaca:** tiene la forma de la ciudad, en anillos y radios, y baja hacia el centro mientras la ciudad sube (`capital/sewer.png`). Se baja desde todos los barrios y sirve de atajo. Cada barrio tira los restos de un elemento; donde se juntan dos corrientes sale el derivado (fuego y agua, vapor que levanta una compuerta). También puedes echar tú el que falta. El reto es qué mezclas, no por dónde va, para no repetir la Forja. El corazón está justo debajo de la Corona; el jefe, una masa de restos que cambia de elemento según de qué charca bebe.
-- **Dinero:** entra con los carros. Se gana con encargos y se gasta en carros, posada y libros de conjuros compuestos. Nunca equipo al azar ni de daño. **Cambio (23 de diciembre):** el dinero entra con el gremio de aventureros (`gremios.md`).
+- **Dinero:** hecho antes de tiempo (0.1, `docs/dinero.md`); lo que sigue es lo que se pensó entonces. Se gana con encargos y se gasta en carros, posada y libros de conjuros compuestos. Nunca equipo al azar ni de daño. **Cambio (23 de diciembre):** el dinero entra con el gremio de aventureros (`gremios.md`).
 - **En duda:** una licencia para usar magia en la calle (la da el Alba; la falsifica la Ceniza).
 
 ## El primer barrio: la puerta y el mercado

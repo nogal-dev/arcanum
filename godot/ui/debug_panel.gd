@@ -111,6 +111,14 @@ func _ready() -> void:
 		Save.d.karma = 0.0
 		Save.d.word = []
 		_karma(0)))
+	# money (0.1)
+	var purse_row := HBoxContainer.new()
+	purse_row.add_theme_constant_override("separation", 8)
+	box.add_child(purse_row)
+	purse_row.add_child(_label(tr("Money")))
+	purse_row.add_child(_button("+100", func(): Purse.gain(100)))
+	purse_row.add_child(_button(tr("Three potions of each"), _potions))
+	purse_row.add_child(_button(tr("Empty the purse"), func(): Save.d.erase("purse")))
 	# the workshops' silence (v0.111), to hear it: from the top key, the last turn of the low one, the cellar or the yard
 	var hrow := HBoxContainer.new()
 	hrow.add_theme_constant_override("separation", 8)
@@ -427,3 +435,9 @@ func _save_test_start() -> void:
 	d.py = world.player.position.y
 	f.store_string(JSON.stringify(d, " "))
 	Run.toast(tr("Saved as test start: {name}").format({"name": name}), Look.GOLD)
+
+
+## Three potions of each: a good one and two watered.
+func _potions() -> void:
+	for what in Purse.POTS:
+		for k in PurseData.CARRY: Purse.add(what, "herbal" if Purse.carries(what) == 0 else "watered")

@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://cp4mgvhhw2wxx"
+
+[deps]
+
+files=["res://i18n/purse.en.translation", "res://i18n/purse.es.translation"]
+
+source_file="res://i18n/purse.csv"
+dest_files=["res://i18n/purse.en.translation", "res://i18n/purse.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

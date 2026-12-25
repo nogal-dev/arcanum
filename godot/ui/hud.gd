@@ -119,6 +119,10 @@ func _draw() -> void:
 	if sphere: _sphere(Vector2(74, -92), 58)
 	else: _bars(Vector2(12, -84))
 	var left_edge := (170 if sphere else 284) * sc
+	if Purse.any():
+		_potions(Vector2(152 if sphere else 296, -92 if sphere else -72))
+		left_edge += 74 * sc
+	if Purse.shown > 0: _purse(Vector2(12, -186 if sphere else -116))
 	if Save.d.rested > 0:
 		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
 		var t := tr("Rested ×2 · {time} · paused while you're safe" if world.zone.def.get("safe", false) else "Rested ×2 · {time}").format({"time": time})
@@ -375,6 +379,36 @@ func _draw() -> void:
 
 ## Conjuring (Conjure): the ring round you to choose where, with which element and what, or the two blessings on offer
 ## after absorbing. What is chosen shows on the ground under you (ConjureFX), and all this small, so the place stays in view.
+## The potions you carry, a bottle of each with how many, its button, and the wait until the next drink closing over them.
+func _potions(at: Vector2) -> void:
+	for i in 2:
+		var what: String = Purse.POTS[i]
+		var n := Purse.carries(what)
+		var box := Rect2(at + Vector2(i * 36, 22), Vector2(32, 44))
+		Look.rrect(self, box, 7, Color("#0d0b1cc8"))
+		Look.rrect_line(self, box, 7, Color(PurseData.TINT[what], .85 if n else .3), 1.2)
+		var strong: float = clampf(PurseData.POTIONS[Purse.best(what)][what] / PurseData.POTIONS.herbal[what], .4, 1) if n else 0.0
+		PurseArt.bottle(self, box.position + Vector2(16, 19), 29, Color(PurseData.TINT[what]).lerp(Color("#b9b2cc"), .45 * (1 - strong)), 1.0 if n else 0.0, 1.0 if n else .4)
+		if Purse.wait > 0 and n: draw_rect(Rect2(box.position, Vector2(box.size.x, box.size.y * Purse.wait / PurseData.WAIT)), Color(.03, .02, .08, .62))
+		for k in PurseData.CARRY: draw_circle(box.position + Vector2(8 + k * 8, 39), 2.4, Color(PurseData.TINT[what]) if k < n else Color("#3a3666"), true, -1, true)
+		var key := Controls.prompt("drink_" + what).replace("D-pad ", "")
+		var w := maxf(14, 6 + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
+		Look.rrect(self, Rect2(box.position + Vector2(16 - w / 2, -9), Vector2(w, 14)), 4, Color("#0d0b1c"))
+		Ink.draw(self, Look.BODY_BOLD, 10, key, box.position + Vector2(16, -2), Color("#cfc9ef"))
+
+
+## Your purse, for a moment after something goes into it or out.
+func _purse(at: Vector2) -> void:
+	var a := minf(1, minf(Purse.shown, (4.0 - Purse.shown) * 5 + .2))
+	var n := str(Purse.coins())
+	var w := Look.BODY_BOLD.get_string_size(n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17).x
+	var by := "%+d" % Purse.change
+	Look.rrect(self, Rect2(at + Vector2(0, -16), Vector2(w + 56 + Look.BODY.get_string_size(by, HORIZONTAL_ALIGNMENT_LEFT, -1, 13).x, 30)), 8, Color("#0d0b1c", .85 * a))
+	if a > .5: PurseArt.coin(self, at + Vector2(17, -1), 9)
+	draw_string(Look.BODY_BOLD, at + Vector2(33, 5), n, HORIZONTAL_ALIGNMENT_LEFT, -1, 17, Color(PurseData.COIN, a))
+	draw_string(Look.BODY, at + Vector2(43 + w, 4), by, HORIZONTAL_ALIGNMENT_LEFT, -1, 13, Color("#9fe6b8" if Purse.change > 0 else "#d8a0a0", a))
+
+
 func offering_now() -> bool: return Conjure.offering()
 
 

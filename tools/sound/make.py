@@ -269,6 +269,28 @@ def canary() -> None:
     encode(level(fade(x, .002, .1), -20), os.path.join(OUT, "canary_0.ogg"))
 
 
+def coins() -> None:
+    """A few coins dropped into a purse: small discs of metal, each ringing on partials of its own, close together."""
+    for k in range(3):
+        rng = np.random.default_rng(40 + k); x = np.zeros(int(SR * .6)); at = 0.0
+        for i in range(4):
+            n = int(SR * .22); u = np.arange(n) / SR; f0 = rng.uniform(3300, 4700); w = np.zeros(n)
+            for m, a, d in ((1, 1, 26), (1.52, .6, 34), (2.31, .45, 48), (2.93, .25, 60)): w += a * np.sin(2 * np.pi * f0 * m * u + rng.uniform(0, 6)) * np.exp(-u * d)
+            _lay(x, w * np.clip(u / .0008, 0, 1), at, .9 - .15 * i); at += rng.uniform(.045, .085)
+        encode(level(fade(x, .001, .1), -23), os.path.join(OUT, f"coins_{k}.ogg"))
+
+
+def drink() -> None:
+    """A cork, and three swallows."""
+    x = np.zeros(int(SR * 1.0)); n = int(SR * .05); u = np.arange(n) / SR
+    _lay(x, np.sin(2 * np.pi * (420 * u + 5200 * u * u)) * np.exp(-u * 70), 0, 1.0)
+    for i, (at, f0) in enumerate(((.2, 230), (.43, 250), (.66, 215))):
+        n = int(SR * .13); u = np.arange(n) / SR
+        w = np.sin(2 * np.pi * (f0 * u + 900 * u * u)) * np.sin(np.pi * np.arange(n) / n) ** 1.5
+        _lay(x, w + .25 * _noise(n, 300, 1400, 60 + i) * np.exp(-u * 40), at, .8)
+    encode(level(fade(x, .001, .08), -22), os.path.join(OUT, "drink_0.ogg"))
+
+
 def sheep() -> None:
     """A sheep: a rough throat that shakes, through the shape of an open mouth."""
     for k, (f0, long) in enumerate(((205, .95), (190, .7), (228, 1.15))):
@@ -294,7 +316,7 @@ def main() -> None:
         organ(sid, f0)
         print(f"{sid}: made")
     if not only or "falls" in only: falls()
-    for sid, f in (("pump", lambda: pump(lib)), ("saw", saw), ("loom", lambda: loom(lib)), ("drain", drain), ("millstone", millstone), ("canary", canary), ("sheep", sheep)):
+    for sid, f in (("pump", lambda: pump(lib)), ("saw", saw), ("loom", lambda: loom(lib)), ("drain", drain), ("millstone", millstone), ("canary", canary), ("sheep", sheep), ("coins", coins), ("drink", drink)):
         if not only or sid in only:
             f()
             print(f"{sid}: made")

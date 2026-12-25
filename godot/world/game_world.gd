@@ -59,6 +59,7 @@ func begin() -> void:
 	Bestiary.adopt()
 	People.sync()
 	Artifacts.reset()
+	Purse.reset()
 	Hearth.fresh()
 	Run.slips.clear()
 	Run.mode = "play"
@@ -184,6 +185,7 @@ func _physics_process(dt: float) -> void:
 	Rules.tick()
 	Run.time += dt
 	Artifacts.update(dt)
+	Purse.update(dt)
 	Save.d.played += dt
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
