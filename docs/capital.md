@@ -49,7 +49,7 @@ Lo de abajo es el plan anterior; donde choque con esto, vale esto.
   4. **Muelles** (este): el lago y las barcas.
   5. **Barrio de los pueblos** (sureste): gente venida de las ciudades de los elementos, cada una con su manera de construir. Anuncia esas ciudades antes de que existan.
   6. **Talleres** (suroeste): la magia como oficio.
-  7. **La Corona**: la plaza alta, el concejo y el manantial.
+  7. **La Corona**: la plaza alta, el concejo y el manantial. Aquí irán también el rey, su castillo y la cámara del tesoro, y por toda la capital harán falta dos o tres sitios donde se le pueda matar (El funeral, `gremios-historias.md`).
 - **El agua es la columna de la ciudad.** Nace en el manantial de la Corona y baja por tres canales, terraza a terraza. Abajo lleva los restos de magia de toda la ciudad, y eso acaba en la cloaca.
 - **Alturas:** cada mapa usa tres terrazas (0 a 2); la Corona va por encima. Se sube por escaleras, se baja también saltando, y los canales se cruzan por puentes o conjurando.
 - **Callejear:** casas de paso (entras por una terraza y sales en la de arriba), pasadizos bajo las casas, patios escondidos. La escalinata nunca está enfrente de la puerta, para que haya que callejear.

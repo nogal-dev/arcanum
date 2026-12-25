@@ -63,11 +63,13 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **Puedes acabar quedándote con el gremio.**
 - **La muerte de un encargo siempre se puede fingir,** aunque cueste más que matar. Nadie se queda sin gremio por no querer hacerlo.
 
+- **Su historia grande es El funeral** (26 de diciembre): matar al rey, robar la cámara de la Corona durante el entierro y vencer a su guardián, que te reconoce por la esencia del rey. Al rey se le podrá matar en varios sitios, que se eligen cuando la capital esté hecha (`gremios-historias.md`).
+
 **Propuesta mía:**
 
 - **En qué se distingue del Círculo.** El Círculo quiere que te teman: uno de sus encargos es que un sitio entero te tenga miedo. Aquí se cobra por que nadie sepa que has sido tú. El mismo daño, y lo contrario de lo que se busca.
 - **Dos oficios, dos maestros, un jefe.** Una ladrona y un asesino que no se tragan, y un jefe que los mantiene juntos porque los dos le dan dinero. Cada uno da sus trabajos.
-- **Una sola escala de rangos, y suben los trabajos de cualquiera de los dos.** Así se puede llegar arriba sin matar a nadie, o sin robar nada. Los exámenes sí son uno de cada, y el de asesino se puede resolver sin matar (más abajo).
+- **Una sola escala de rangos, que son las llaves de la casa grande** (`gremios-historias.md`)**, y suben los trabajos de cualquiera de los dos.** Así se puede llegar arriba sin matar a nadie, o sin robar nada. Los exámenes sí son uno de cada, y el de asesino se puede resolver sin matar (más abajo).
 - **Un nombre corto: la Cofradía.** Es la palabra de los ladrones de Sevilla en Cervantes, y en aquella casa también se apuntaban cuchilladas por encargo, así que sirve para los dos oficios. Falta el inglés.
 
 | Aventureros | Ladrones | Asesinos |

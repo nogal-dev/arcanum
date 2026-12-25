@@ -9,7 +9,7 @@ Casi todos tienen ya cómo funcionan (rangos, sede, tipos de encargo). Lo que no
 | Gremio | Tiene | Le falta |
 |---|---|---|
 | Aventureros | Tablón, rangos, clases de encargo | Gente, bestias y una historia grande (propuesta más abajo) |
-| Ladrones y asesinos | Sede, oficios, cómo te lo quedas | Trabajos concretos y quién es el jefe |
+| Ladrones y asesinos | Sede, oficios, llaves, historia grande (El funeral, más abajo) | Los sitios donde se puede matar al rey, y los trabajos en detalle |
 | Orden Solana | Rangos y final | Lo de en medio |
 | Círculo de Ceniza | Rangos, final y un encargo rehecho | Lo de en medio |
 | Artificieros | Recetas, herramientas, la forja | Un conflicto y la obra de maestro |
@@ -195,11 +195,86 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 
 **La historia grande no la necesita.** Si no la haces, los Sin Tumba siguen siendo los mejores y mandan ellos.
 
-## Ladrones y asesinos
+## Ladrones y asesinos: El funeral
 
-**El jefe es el quinto** (justo arriba). Guarda en la casa grande la canción de su muerte, corregida a mano, y si le robas la llave la encuentras. Es una tercera manera de quedarte con el gremio: hacerle saber que lo sabes.
+**Hablado con el dueño el 26 de diciembre.** Los nombres son provisionales y las misiones están sin diseñar en detalle.
 
-**Trabajos:**
+**Dicho por el dueño:**
+- **En la última misión se mata y se roba de verdad.** La primera versión tenía la cámara vacía, y era «el final más decepcionante de la historia de un gremio».
+- **La cámara tiene un guardián, un jefe difícil, que solo reacciona a quien lleva la sangre o la esencia del rey.** Al matarlo, la reconoce en ti: se cierran las puertas y se levanta. Hasta ese momento crees que con matar al rey y colarte ya está.
+- **Al rey se le podrá matar en dos o tres sitios, a elegir,** y en cada uno unos elementos tendrán más sentido que otros para que parezca un accidente. Eliges según lo que dominas o lo que te parece más fácil, y no tiene que ser siempre de noche en el castillo.
+- **PENDIENTE: esos sitios se buscan al diseñar la misión, con la capital entera hecha.** Hasta entonces, el castillo está puesto solo para entendernos. La misión no se construye con un único sitio.
+
+Lo demás es propuesta.
+
+### La historia grande
+
+**Para robar el tesoro de la Corona hace falta que muera un rey,** y así se necesitan los dos oficios. La cámara solo se abre cuando muere quien reina, para que el siguiente jure dentro.
+
+**Quién paga:** el heredero, harto de esperar. Él quiere la corona y el gremio se queda el tesoro. **Por qué tú:** nadie más del gremio puede moverse por la capital sin que lo reconozcan.
+
+1. **Prepararlo.** Con Veit aprendes las costumbres del rey: qué hace, por dónde va y cuándo está solo. De ahí salen los sitios. Con Selka averiguas cómo es la cámara y quién la guarda.
+2. **Matar al rey,** tú solo, y que parezca un accidente o una muerte natural. Si se nota que no lo es, hay el doble de guardias en el entierro.
+3. **Entrar durante el entierro,** con la ciudad entera en la calle. Dentro hay montañas de oro, las joyas de todos los reyes y artefactos, de los que te quedas uno.
+4. **El guardián** (abajo).
+5. **Sacarlo en el ataúd del rey.** El tesoro cruza la capital a hombros de los guardias, con la gente llorando a su paso, y tú vas en el cortejo. Corto y tenso, **sin otra pelea grande** detrás de la del guardián.
+6. **Ajustar cuentas con el heredero.**
+
+### El guardián de la cámara
+
+**Por qué se levanta.** Encaja con algo que el juego ya tiene: al morir un señor de mazmorra, su maná estalla y tú te quedas una parte (`final.md`).
+
+- La esencia de los reyes pasa de padres a hijos. **Tú la llevas sin tener su sangre,** y eso solo se consigue matando al rey. El guardián se hizo para eso.
+- **A los demás no les hace caso.** Selka y Veit entran delante y no pasa nada. Entras tú, se cierran las puertas y ellos se quedan fuera.
+- **El heredero lo sabía.** Buscó a alguien de fuera para que no saliera de allí. Es su traición.
+
+**Pistas:** al morir el rey se ve que algo suyo entra en ti; en los planos de Selka sale «una estatua»; y se cuenta que al último que mató a un rey nunca lo encontraron.
+
+**El combate.** Una armadura enorme en un trono, entre el oro. Dentro no hay nadie: están todos los reyes. Fuera doblan las campanas, que tapan el ruido.
+
+| Fase | Quién | Cómo pelea |
+|---|---|---|
+| 1 | El primer rey | Lento y pesadísimo. Sus golpes hacen correr las montañas de oro, que te arrastran |
+| 2 | Los que vinieron después | Coge del tesoro el arma de cada uno, con su elemento y otra forma de pelear |
+| 3 | El que has matado tú | Se quita el yelmo y tiene su cara. Más rápido, y repite lo último que te dijo |
+
+### Cómo acaba
+
+| Final | Qué haces | Qué queda |
+|---|---|---|
+| **El golpe perfecto** | Matas al rey, sacas todo el tesoro y el heredero reina | El gremio, más rico que nunca, y un rey que te debe el trono y te teme |
+| **Dos funerales** | También matas al heredero | El trono vacío, y la capital peleándose por él |
+| **El ataúd ocupado** (difícil) | Finges la muerte y sacas al rey vivo | En el ataúd no caben el rey y todo el oro: te llevas menos, y te debe la vida |
+
+**Si la finges también hay guardián.** El rey te da parte de su esencia, porque sin ella la cámara no se abre, y te avisa de lo que hay dentro y de cómo pelea. La cara de la última fase es la de su padre. Oye lo que dicen de él en su propio entierro, como el quinto oyó su canción, y puede acabar en tu pueblo.
+
+**El oro se ve:** el pueblo de los forajidos pasa de chabolas a casas, y en el salón de la casa grande cuelga la corona vieja. Quedarte con el gremio viene después.
+
+### Cómo se entra: el nudo negro
+
+La prueba no es quitar, es **dejar:** entras de noche en una casa y pones un nudo de cuerda negra en la almohada de alguien que duerme. Es el aviso del gremio, sirve para los dos oficios y no muere nadie. Mucho después, **el nudo aparece en tu almohada,** y así empieza el encargo con tu nombre.
+
+### Los rangos son llaves
+
+Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda quien tiene la última.
+
+| Llave | Qué abre | Trabajo que la da |
+|---|---|---|
+| Del portón | El patio y los primeros trabajos | El nudo negro |
+| Del almacén | El mercado de lo robado | La cena |
+| De la escalera | A los dos maestros | El muerto que ya estaba muerto |
+| Del desván | Los papeles del gremio | Los dos maestros, la misma noche |
+| De la casa | El gremio entero | El funeral, y luego se la robas al jefe o lo matas |
+
+### La gente
+
+- **Selka, la ladrona.** Nunca roba nada que no pueda devolver, y tiene un cuarto lleno de cosas sin vender.
+- **Veit, el asesino.** Educado y puntual. Va a los entierros de todos los suyos.
+- **El jefe es el quinto** (justo arriba). Nadie sabe su nombre: solo está escrito en la canción de su muerte, que guarda en la casa grande corregida a mano. Si le robas la llave la encuentras, y es una tercera manera de quedarte con el gremio: hacerle saber que lo sabes.
+
+**Si mandas tú, decides si se sigue vendiendo gente.** A los que cogen en la marisma los venden en este pueblo, y Lowen es uno (`zona-marisma-misiones.md`). Si lo cortas, el pueblo es más pobre y parte de los tuyos se marcha. Si sigues, crece más deprisa, y ves allí caras conocidas.
+
+### Los trabajos
 
 - **La cena.** Robas en una casa mientras cenan dentro. Entras por la terraza, y los invitados son los testigos.
 - **El muerto que ya estaba muerto.** Te encargan matar a alguien a quien enterraron hace tres años. Vive en otro pueblo con otro nombre.
@@ -268,4 +343,5 @@ Así cada historia se ve distinta según de qué gremio seas, y hay motivo para 
 - **La mecánica de los compañeros** se estrena con los canteros y el Coloso (`zona-cantera.md`). Esto va detrás.
 - **Una zona que se mueve** es nuevo. El lomo es un mapa normal y lo que pasa por debajo es un fondo; hay que probarlo antes de escribir nada más encima.
 - **Que todo acabe pasando por los ladrones.** Son cuatro de los seis hilos, y es demasiado. Si hay que soltar uno, el de las herramientas sin sello: puede comprarlas cualquiera.
+- **Que El funeral necesita a alguien en el trono.** Hoy solo existen «la Corona» y un concejo, sin nadie con nombre. Hay que crear al rey y al heredero al hacer ese barrio, y contar con que el trono puede cambiar antes de la conquista de la capital (`final.md`).
 - **La cantidad.** Son muchos encargos escritos. Mejor cuatro buenos por gremio que diez.
