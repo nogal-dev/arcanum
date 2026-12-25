@@ -24,7 +24,7 @@ var _bubbles: Node2D
 static func lay(zone: Zone) -> void:
 	_me = null
 	var id: String = zone.def.id
-	var papers := RumourData.PAPERS.filter(func(p): return p.zone == id and not Save.d.get("papers", []).has(p.id))
+	var papers := RumourData.PAPERS.filter(func(p): return p.zone == id and not p.get("chest", false) and not Save.d.get("papers", []).has(p.id))
 	if not RumourData.SPOTS.has(id) and papers.is_empty(): return
 	var n := Gossip.new()
 	n.name = "Gossip"

@@ -4,7 +4,7 @@ extends "res://tests/door.gd"
 ## Run one part alone: node tools/godot/test.mjs colossus <part>   (parts named look... only take pictures; bout is a measure)
 
 const MINE := ["due", "ready", "heap", "alone", "morning", "crack", "front", "kneel", "shield", "stop", "bait", "wet", "bucket", "lost", "split", "falls", "deal", "wake", "over", "tobin", "works", "incline", "wagon", "talk",
-	"look", "look2", "look3", "look4", "look5", "hub", "bout", "bout_not"]
+	"look", "look2", "look3", "look4", "look5", "poses", "hub", "bout", "bout_not"]
 
 
 func run(runner) -> void:
@@ -477,6 +477,31 @@ func _c_look2() -> void:
 		await _until(func(): return not _c().arm.is_empty() and _c().arm.t > _c().arm.total * [.3, .55, .8, .4, .6, .9][i], 400)
 		await _pics("up%d" % i)
 		await t.step(50)
+
+
+## Every posture side by side, drawn by hand.
+func _c_poses() -> void:
+	await _at("works")
+	P.position = Vector2(120 * 48, 30 * 48)
+	await t.step(5)
+	Run.banner.t = 0.0
+	var n := Node2D.new()
+	n.z_index = 60
+	t.main.world.zone.add_child(n)
+	n.draw.connect(func():
+		n.draw_rect(Rect2(P.position - Vector2(700, 400), Vector2(1400, 800)), Color("#6b645a"))
+		var at := func(i: int) -> Vector2: return P.position + Vector2(-440 + 290 * (i % 4), -170 + 330 * (i / 4))
+		var up := -PI / 2
+		ColossusArt.standing(n, at.call(0), up)
+		ColossusArt.standing(n, at.call(1), up, 0, {}, .4, 1, 0, .2)
+		ColossusArt.standing(n, at.call(2), up, 0, {"side": 1, "up": 1.0, "out": Vector2(1.95, -.75), "go": 1.0}, .8, 1)
+		ColossusArt.standing(n, at.call(3), up, 0, {"side": -1, "up": 0.0, "out": Vector2(-.4, -2.4), "go": 1.0}, 0)
+		ColossusArt.standing(n, at.call(4), up, 1.0, {}, 1.0, 1, .5)
+		ColossusArt.standing(n, at.call(5), PI / 3, 1.0, {"side": 1, "up": 0.0, "out": Vector2(2.2, .8), "go": 1.0}, 1.0, 2)
+		ColossusArt._splits(n, at.call(6), up, 1.0)
+		ColossusArt._broken(n, at.call(7), up))
+	await t.step(3)
+	await _pics("poses")
 
 
 func _c_look3() -> void:

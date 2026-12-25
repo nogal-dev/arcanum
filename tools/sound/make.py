@@ -259,6 +259,29 @@ def drain() -> None:
     encode(level(fade(x, .01, .1), -23), os.path.join(OUT, "drain_0.ogg"))
 
 
+def canary() -> None:
+    """A brass bird that sings by clockwork: a trill of thin whistles, each sliding, with a little metal in them."""
+    x = np.zeros(int(SR * 1.0)); at = 0.0
+    for k, (f0, f1, long) in enumerate([(3100, 3900, .07), (3900, 3300, .06), (3300, 4300, .07), (4300, 3500, .06), (3500, 4500, .08), (4500, 3000, .22)]):
+        n = int(SR * long); u = np.arange(n) / n; f = f0 + (f1 - f0) * u + 120 * np.sin(2 * np.pi * 34 * u * long)
+        ph = 2 * np.pi * np.cumsum(f) / SR; w = np.sin(ph) + .16 * np.sin(2 * ph) + .07 * np.sin(2.76 * ph)
+        _lay(x, w * np.sin(np.pi * u) ** .5, at, .9); at += long + .022
+    encode(level(fade(x, .002, .1), -20), os.path.join(OUT, "canary_0.ogg"))
+
+
+def sheep() -> None:
+    """A sheep: a rough throat that shakes, through the shape of an open mouth."""
+    for k, (f0, long) in enumerate(((205, .95), (190, .7), (228, 1.15))):
+        n = int(SR * long); u = np.arange(n) / n; t = np.arange(n) / SR; rng = np.random.default_rng(70 + k)
+        shake = np.sin(2 * np.pi * (8.4 + k * .6) * t + .8 * np.sin(5 * t))
+        f = f0 * (1.06 - .16 * u + .06 * np.sin(np.pi * u)) * (1 + .028 * shake) * (1 + .006 * np.cumsum(rng.normal(0, .02, n)))
+        ph = np.cumsum(f) / SR; src = 2 * (ph % 1) - 1 + .25 * _noise(n, 400, 5000, 80 + k)
+        spec = np.fft.rfft(src); fr = np.fft.rfftfreq(n, 1 / SR)
+        mouth = sum(a / (1 + ((fr - c) / w) ** 2) for c, w, a in ((640, 110, 1), (1250, 150, .8), (2500, 260, .4), (3500, 400, .2))) + .015
+        w = np.fft.irfft(spec * mouth, n) * (1 + .5 * shake) * np.clip(u / .07, 0, 1) * np.clip((1 - u) / .3, 0, 1) ** 1.2
+        encode(level(fade(w, .01, .08), -21), os.path.join(OUT, f"sheep_{k}.ogg"))
+
+
 def main() -> None:
     lib = sys.argv[1]
     only = set(sys.argv[2:])
@@ -271,7 +294,7 @@ def main() -> None:
         organ(sid, f0)
         print(f"{sid}: made")
     if not only or "falls" in only: falls()
-    for sid, f in (("pump", lambda: pump(lib)), ("saw", saw), ("loom", lambda: loom(lib)), ("drain", drain), ("millstone", millstone)):
+    for sid, f in (("pump", lambda: pump(lib)), ("saw", saw), ("loom", lambda: loom(lib)), ("drain", drain), ("millstone", millstone), ("canary", canary), ("sheep", sheep)):
         if not only or sid in only:
             f()
             print(f"{sid}: made")

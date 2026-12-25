@@ -20,10 +20,10 @@ func _init(t: Dictionary = {}) -> void:
 	z_index = -10
 
 
-## (some are different now: "other" is the folder with those that are)
+## (some are different now: "other" are the folders with those that are)
 func path(c: Vector2i) -> String:
-	if tiles.has("other"):
-		var o := "%s%s%d-%d.webp" % [tiles.dir, tiles.other, c.x, c.y]
+	for more in tiles.get("other", []):
+		var o := "%s%s%d-%d.webp" % [tiles.dir, more, c.x, c.y]
 		if ResourceLoader.exists(o): return o
 	return "%s%d-%d.webp" % [tiles.dir, c.x, c.y]
 

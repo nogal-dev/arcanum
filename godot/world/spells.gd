@@ -95,10 +95,12 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var free: bool = surge or (Rules.char_stat("tempo") > 0 and (Run.counters.tempoCasts + 1) % 4 == 0)
 	var fb: Dictionary = MagicData.FORM_BASE[form]
 	var cost: float = fb.mana * maxf(.2, 1 + mods.mana) * (.7 if em.call("plant", "Photosynthesis") else 1.0)
-	if not free and P.mana < cost: return
+	# (on the heartbeat's beat it costs nothing: your cooldowns go on as ever)
+	var gift: bool = not free and Artifacts.free_cast()
+	if not free and not gift and P.mana < cost: return
 	Run.counters.tempoCasts += 1
 	if el == "lightning" or mods.get("inf") == "lightning": Run.counters.lightningCasts += 1
-	if not free: P.mana -= cost
+	if not free and not gift: P.mana -= cost
 	Run.cds[i] = 0.0 if free else cooldown_of(el, form)
 	Sound.play("cast", P.position)
 	# Casting teaches only in a fight, and never in the safe village (troubles teach on their own).

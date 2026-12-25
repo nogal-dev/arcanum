@@ -58,6 +58,7 @@ func begin() -> void:
 	Run.boss_down = {}
 	Bestiary.adopt()
 	People.sync()
+	Artifacts.reset()
 	Hearth.fresh()
 	Run.slips.clear()
 	Run.mode = "play"
@@ -120,6 +121,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	OpenDoor.lay(self, zone)
 	Colossus.lay(self, zone)
 	QuarryWorks.lay(zone)
+	Signe.lay(self, zone)
+	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
@@ -174,6 +177,7 @@ func _physics_process(dt: float) -> void:
 		return
 	Rules.tick()
 	Run.time += dt
+	Artifacts.update(dt)
 	Save.d.played += dt
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
@@ -267,6 +271,8 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Homes.near(player.position)
 	if Run.talk_to == "": Run.talk_to = OpenDoor.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Signe.near(player.position)
+	if Run.talk_to == "": Run.talk_to = QuarrySecrets.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
@@ -307,10 +313,13 @@ func _physics_process(dt: float) -> void:
 	OpenDoor.update(dt)
 	Colossus.update(dt)
 	Burrow.update(dt)
+	Signe.update(dt)
+	QuarrySecrets.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
 func _process(dt: float) -> void:
+	Artifacts.real(dt / Engine.time_scale)
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
 	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away()

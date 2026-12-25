@@ -25,11 +25,16 @@ static func toward(line: Array, s: float) -> Vector2: return (at(line, s + 6) - 
 ## Before the zone is built (Zone.setup): its map, as it is now. The falls on the incline are solid until they clear them.
 static func on_map(map: Dictionary) -> void:
 	if not map.has("blocked"): return
-	if not Colossus.works():
-		map.turned = map.get("turned", []) + map.blocked
-		return
-	map.heights.links = map.heights.links_open
-	map.tiles.other = "works/"
+	Signe.time_passes()
+	map.turned = map.get("turned", []) + ([] if Colossus.works() else map.blocked) + ([] if Signe.cleared() else map.north)
+	map.tiles.other = []
+	if Colossus.works():
+		map.heights.links = map.heights.links_open
+		map.tiles.other.append("works/")
+	# (and the two in the north, once they get to them: v0.120)
+	if Signe.cleared():
+		map.heights.links = map.heights.links_all
+		map.tiles.other.append("north/")
 
 
 static func lay(zone: Zone) -> void:

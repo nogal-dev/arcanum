@@ -83,6 +83,8 @@ static func _people(world: GameWorld, zone: Zone) -> void:
 	var lvl := int(Rules.zone_levels(zone.id)[0]) + 2
 	for id in QuarryData.PEOPLE:
 		var post: Array = ColossusData.WORK[id] if line() == 3 else QuarryData.POSTS[line()][id]
+		var now_at := Signe.post(id)
+		if not now_at.is_empty(): post = now_at
 		var at := sq(post)
 		# (Dunstan is still by his cart until the road is clear, and there he waits for you to follow him up)
 		if id == "dunstan" and Troubles.state("rockslide") == null and state() == "" or OpenDoor.fell(id): continue
@@ -869,7 +871,7 @@ static func _fetch(_dt: float) -> void:
 static func mate(id: String) -> Mate: return Mates.by(id) if on() else null
 static func absent(id: String, zone: Zone) -> bool:
 	if zone == null or zone.id != QuarryData.ZONE: return false
-	if not QuarryData.PEOPLE.has(id): return OpenDoor.absent(id)
+	if not QuarryData.PEOPLE.has(id): return OpenDoor.absent(id) or (id == "gerda" and (OpenDoor.night() or Colossus.fighting()))
 	if OpenDoor.charging() or Colossus.fighting(): return true
 	var m := Mates.by(id)
 	return (m == null and id != "dunstan") or (m != null and (marching() or not m.standing() or m.fear > 0 or m.mind in ["go", "work"] or (m.foe != null and m.foe.aggro)))

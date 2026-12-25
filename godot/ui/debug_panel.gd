@@ -147,6 +147,25 @@ func _ready() -> void:
 	for q in [["That morning", "morning"], ["It is already up", "up"], ["On its knees", "kneel"], ["The last wedge", "last"], ["The morning, after the lie", "lie"], ["The quarry at work", "works"]]: crow.add_child(_button(tr(q[0]), func():
 		close()
 		Colossus.rehearse(world, q[1])))
+	# Signe, by what you find and by what you told; and what the hill keeps (v0.120)
+	var srow := HBoxContainer.new()
+	srow.add_theme_constant_override("separation", 8)
+	box.add_child(srow)
+	srow.add_child(_button(tr("Three and one: Thora asks"), func(): _signe("ask")))
+	srow.add_child(_button(tr("The gallery"), func(): _signe("gallery")))
+	srow.add_child(_button(tr("Her tag in your hand"), func(): _signe("tag")))
+	var trow := HBoxContainer.new()
+	trow.add_theme_constant_override("separation", 8)
+	box.add_child(trow)
+	trow.add_child(_label(tr("Days later")))
+	for q in [["You told Thora", "thora"], ["The truth to Dunstan", "truth"], ["The lie to Dunstan", "lie"], ["Only the lamp", "lamp"], ["You found nothing", "none"]]: trow.add_child(_button(tr(q[0]), func(): _signe(q[1])))
+	var hrow2 := HBoxContainer.new()
+	hrow2.add_theme_constant_override("separation", 8)
+	box.add_child(hrow2)
+	hrow2.add_child(_label(tr("The hill's secrets")))
+	for q in [["The stone", "stone"], ["Almost home", "ring"], ["The sheep", "clover"], ["The shepherd", "gerda"], ["The islet", "islet"], ["The split block", "block"]]: hrow2.add_child(_button(tr(q[0]), func():
+		close()
+		QuarrySecrets.rehearse(world, q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -187,6 +206,11 @@ func _floors(what: String) -> void:
 	var e := Enemy.make("pebble", Vector2(720, 590), 1)
 	e.aggro = true
 	world.add_creature(e)
+
+
+func _signe(what: String) -> void:
+	close()
+	Signe.rehearse(world, what)
 
 
 func _door(what: String) -> void:

@@ -144,6 +144,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("enter:"): Portals.enter(world, int(Run.talk_to.substr(6)))
 	elif e.is_action_pressed("interact") and Run.talk_to == "hush:ledger": front.open("ledger")
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("quarry:"): Quarry.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("signe:"): Signe.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("secret:"):
+		var what: String = Run.talk_to
+		QuarrySecrets.use(what)
+		if what == "secret:chest": paper.open("turns")
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("night:") and Run.talk_to != "night:rook": OpenDoor.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("hush:"): (Cellar if Cellar.on(Run.zone) else Hush).use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("door:"): Settle.use_door(int(Run.talk_to.substr(5)))

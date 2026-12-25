@@ -2,7 +2,7 @@
 
 **Al dueño le convence en general**, y la misión principal es idea suya (24 de diciembre): los canteros trabajan en el escalón de arriba, tras una barrera, y tú les ayudas a recuperar la cantera escalón a escalón. Aquí se marca lo que es suyo y lo que propongo yo. Nombres y medidas son provisionales. Las reglas comunes están en `zonas.md`.
 
-**Las misiones, paso a paso, están en `zona-cantera-misiones.md`** (aprobadas el 25 de diciembre; las tres primeras, hechas en la v0.117, la v0.118 y la v0.119). Cambia dos cosas de lo que dice aquí: en la noche y con el Coloso sí puede morir algún cantero, y uno de los bandidos, Rook, era de los cuatro que bajaron.
+**Las misiones, paso a paso, están en `zona-cantera-misiones.md`** (aprobadas el 25 de diciembre; las cuatro primeras y los secretos, hechos de la v0.117 a la v0.120). Cambia dos cosas de lo que dice aquí: en la noche y con el Coloso sí puede morir algún cantero, y uno de los bandidos, Rook, era de los cuatro que bajaron.
 
 **El mapa está montado (v0.115, 24 de diciembre).** 180×170 casillas, en tres escalones, con la roca del Cartógrafo. Se dibuja y se recorre entero; el Coloso, la mina, los bandidos, los cinceles y el derrumbe de Dunstan están en su sitio nuevo. Desde la v0.117 están la gente, la barrera, el interior de las casas y la primera misión; las demás y los secretos irán llegando con sus piezas. Los bloques cortados son provisionales.
 

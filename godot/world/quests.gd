@@ -104,6 +104,9 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
+	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
+	var three := SigneTalk.talk(npc_id, n, close, reopen)
+	if not three.is_empty(): return three
 	var pile := ColossusTalk.talk(npc_id, n, close, reopen)
 	if not pile.is_empty(): return pile
 	var door := OpenDoorTalk.talk(npc_id, n, close, reopen)

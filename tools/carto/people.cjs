@@ -55,6 +55,7 @@ const QUARRY = [
 const RETURNED = [
   ['hedda', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', hairs: 'bun', hairc: 'red', tcol: 'green' }],
   ['wilmot', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'brown', tcol: 'blue' }],
+  ['gerda', { t: 'npcShepherdTop', sex: 'f', age: 'old', hairc: 'white' }],      // (v0.120: the shepherd of the hill)
 ];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
@@ -149,9 +150,14 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       console.log('wrote the quarry');
       return;
     }
+    // whoever sat down behind the door of the covered gallery, twenty years ago (v0.120): in quarry/. 'signe'.
+    if (GODOT && ONLY === 'signe') {
+      savePng(await c.call((C, s) => C.person(s, { px: 70 }), { t: 'npcQuarrymanTop', sex: 'f', race: 'skeleton', qcap: 'scarf', tcol: 'blue', npose: 'sit', held: 'none' }), path.join(outDir, 'quarry', 'signe.png'));
+      return;
+    }
     if (GODOT && ONLY === 'returned') {
-      for (const [name, spec] of RETURNED) {
-        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
+      for (const [name, spec] of RETURNED.filter(([n]) => !NAME || n === NAME)) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), name === 'gerda' ? spec : { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
       }
       console.log('wrote those who came back');

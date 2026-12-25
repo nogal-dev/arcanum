@@ -20,6 +20,7 @@ static func build(b: Book) -> Array:
 			match b.tab:
 				"tree": return _tree()
 				"mirror": return _mirror()
+				"belt": return _belt()
 				_: return _profile()
 		_:
 			match b.tab:
@@ -1107,6 +1108,47 @@ static func _overlay(key: String, disabled: bool, radius: float) -> Button:
 	b.add_theme_stylebox_override("hover", hv)
 	b.add_theme_stylebox_override("focus", f)
 	return b
+
+
+## What hangs from your belt (v0.120): your artifacts on the left, the one picked on the right.
+static func _belt() -> Array:
+	var d := Artifacts._d()
+	var A := ArtifactData.ITEMS
+	var hook := Control.new()
+	hook.custom_minimum_size.y = Kit.px(170)
+	hook.draw.connect(func():
+		var c := hook.size / 2
+		var y := c.y - Kit.px(48)
+		hook.draw_line(Vector2(Kit.px(16), y + Kit.px(3)), Vector2(hook.size.x - Kit.px(16), y + Kit.px(3)), Color(0, 0, 0, .2), Kit.px(24))
+		hook.draw_line(Vector2(Kit.px(16), y), Vector2(hook.size.x - Kit.px(16), y), Color("#6b4526"), Kit.px(24))
+		for k in [-9.5, 9.5]: hook.draw_dashed_line(Vector2(Kit.px(18), y + Kit.px(k)), Vector2(hook.size.x - Kit.px(18), y + Kit.px(k)), Color("#c79a62"), Kit.px(1.5), Kit.px(7))
+		var at := Vector2(c.x, y + Kit.px(30))
+		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#3a2c1c"), Kit.px(6), true)
+		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#d2a24a"), Kit.px(3.4), true)
+		if not d.worn.is_empty(): ArtifactArt.draw(hook, d.worn[0], at + Vector2(0, Kit.px(52)), Kit.px(92), 0.0, .6, false))
+	var left := [h2(T(ArtifactData.TITLE)), hint(T(ArtifactData.HINT)), hook]
+	var cap := meta(T(A[d.worn[0]].name) if not d.worn.is_empty() else T(ArtifactData.EMPTY))
+	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
+	left += [cap, h3(T(ArtifactData.HOOK))]
+	if d.have.is_empty(): return [page(left + [hint(T(ArtifactData.NONE))]), page([])]
+	if not d.have.has(book.gsel): book.gsel = d.worn[0] if not d.worn.is_empty() else d.have[0]
+	left.append(list(d.have.map(func(id): return li(id, T(A[id].name), T("on your belt") if d.worn.has(id) else "", Color(A[id].c)))))
+	var id: String = book.gsel
+	var pic := Control.new()
+	pic.custom_minimum_size.y = Kit.px(210)
+	pic.draw.connect(func():
+		for i in 10: pic.draw_circle(pic.size / 2, Kit.px(100) * (1 - i / 10.0), Color(A[id].c, .035))
+		ArtifactArt.draw(pic, id, pic.size / 2, Kit.px(170), 0.0, .6, false))
+	var on: bool = d.worn.has(id)
+	var b := gbtn(T(ArtifactData.OFF if on else ArtifactData.HANG), func():
+		Artifacts.hang(id, not on)
+		Sound.play("latch", null, -6)
+		save_and_refresh())
+	b.set_meta("key", "hang:" + id)
+	b.disabled = Run.fight > 0
+	var right := [h2(T(A[id].name)), pic, para(T(A[id].does), 17), Kit.gap(4), meta(T(A[id].story)), hint(T(A[id].from)), Kit.gap(8), b]
+	if Run.fight > 0: right.append(hint(T(ArtifactData.NOT_NOW)))
+	return [page(left), page(right)]
 
 
 static func _mirror() -> Array:

@@ -14,7 +14,7 @@ signal quit_to_title
 
 const SECS := {
 	"spells": {"name": "Spells", "c": "#b8452c", "key": "T", "tabs": [["make", "Spells"], ["el", "Elements"], ["fo", "Forms"], ["in", "Insight"]]},
-	"self": {"name": "Self", "c": "#3f6fb0", "key": "C", "tabs": [["profile", "Profile"], ["tree", "Character tree"], ["mirror", "Mirror"]]},
+	"self": {"name": "Self", "c": "#3f6fb0", "key": "C", "tabs": [["profile", "Profile"], ["tree", "Character tree"], ["belt", "Belt"], ["mirror", "Mirror"]]},
 	"journal": {"name": "Journal", "c": "#3f7f50", "key": "J", "tabs": [["quests", "Quests"], ["people", "Relationships"], ["deeds", "Deeds"], ["notes", "Field notes"], ["beasts", "Bestiary"], ["combos", "Combos"], ["seals", "Seals"], ["know", "Knowledge"]]},
 }
 const SEC_ORDER := ["spells", "self", "journal"]

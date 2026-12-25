@@ -56,6 +56,8 @@ static func _one(c: String) -> bool:
 		"end": return Hush.end() == x
 		"nit": return Lamps.state() == "done" and Lamps._d().nit == x
 		"four": return Homes.rung_four()
+		"signe": return Signe.tag() or Signe.told() == "thora"
+		"hill": return Save.d.get("hill") is Dictionary and (Save.d.hill.get("home", false) if x == "home" else Save.d.hill.get("clover", "") in ["below", "seen", "home"])
 	return false
 
 

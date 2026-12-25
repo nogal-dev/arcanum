@@ -735,6 +735,7 @@ static func use(what: String) -> void:
 		"grave": say = DoorWords.GRAVES[_d().dead[int(what.get_slice(":", 2))]]
 		"half":
 			_d().half = "taken"
+			Artifacts.give("heartbeat")
 			say = DoorWords.HALF
 			Sound.play("heart", Run.P.position, 2, .9)
 			Run.toast(T(DoorWords.HALF_TOAST), Color("#ff9a7a"))

@@ -1,6 +1,6 @@
 # Las misiones de la cantera, paso a paso (aprobadas el 25 de diciembre)
 
-Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las tres primeras: «Tres bocas» (v0.117), «La puerta abierta» (v0.118) y «Un montón de piedras» (v0.119).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
+Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las cuatro primeras y los secretos: «Tres bocas» (v0.117), «La puerta abierta» (v0.118), «Un montón de piedras» (v0.119) y «Tres y uno» (v0.120).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
 
 ![Dónde pasa cada cosa](zonas/cantera-misiones.jpg)
 
@@ -183,7 +183,7 @@ Coge bloques del suelo y se los tira a ellos. El que cae y nadie cubre, muere, c
 - **Después del trato** ya anda despierto, y nadie ha pensado en el cubo: Jory sale corriendo a por agua cuando la cuña ya está dentro, y llega tarde si no la mojas tú.
 - **La barrera nueva tiene una puerta para ti.** La vagoneta se llama desde cualquiera de los dos extremos y no arranca con bichos cerca.
 - **En Hollowmere** hay piedra apilada en la herrería y un umbral nuevo en el Salón de los Siete.
-- **El Coloso está dibujado con bloques sueltos** hasta que llegue el del Cartógrafo.
+- **El Coloso es el del Cartógrafo desde la v0.120.**
 
 ## 4. «Tres y uno»
 
@@ -215,6 +215,16 @@ Aquí está la mina. Thora te pide dos cosas: que lo de abajo se calle, y saber 
 
 **Acabado el Stoneheart,** el suelo deja de temblar y bajan a por las vetas. En el cobertizo queda un cajón de mineral **con tu nombre,** esperando a que la Rueda sepa qué hacer con él: será tu primera herramienta de artificiero.
 
+### Lo que cambió al construirla (v0.120)
+
+- **Thora te da el canario al aceptar,** no al acabar. Salió del cajón de Rook. Si aceptaste el trato no hay canario: tienes el latido.
+- **La paga necesita las dos cosas:** haberle contado algo y que lo de abajo esté callado. Da igual en qué orden, y da igual lo que le contaras.
+- **El norte se despeja a los tres días y medio** (de los del juego), y antes si volviste sin nada. Los derrumbes desaparecen del mapa.
+- **«Tú también» es para siempre:** nadie de la fila te habla, las cuatro casas tienen la tranca puesta y en el camino sigues pudiendo pasar.
+- **Si no encontraste nada,** entras con ella, abres tú la puerta y la sacáis entre los dos.
+- **Rook, atado,** te dice dónde está la galería si le cortas la cuerda, y se va.
+- **El libro de turnos** está en el cofre del islote, con los cuatro nombres. No hace falta para nada: es la pista de quien pasa por allí antes.
+
 ## 5. «Una sola piedra» (suelta, desde la puerta abierta)
 
 La capital pide un bloque enorme y sin una grieta: **el umbral de la puerta del oeste (nuevo),** partido por los carros. Es por donde entras a la ciudad, así que lo pisas cada vez.
@@ -234,6 +244,13 @@ Sin cambios: la piedra que anda y la plomada, el bloque a medio partir, la oveja
 
 - **La oveja se oye** al cerrar la boca del norte, y lleva a la galería, que ya no es solo un secreto: es la verdad de Signe.
 - **La plomada y el canario** compiten por el mismo gancho, que es la gracia de los artefactos.
+
+### Cómo quedaron (v0.120)
+
+- **La piedra que anda** está sola en el sur, junto al camino. Te sigue por tus propios pasos mientras no la miras. Si te para encima, te empuja y vuelve a su sitio. Hay unos 130 cuadros hasta el corro, un minuto andando. Al llegar se hunde el centro y se baja a un cuarto con la plomada.
+- **Trébol** va por el borde delante de ti y se mete por un hueco que da al escalón de la galería. Luego vuelve sola con Gerda, que te da queso.
+- **El islote** se cruza conjurando, con cualquiera de los diez elementos, como el río.
+- **El bloque a medio partir** se abre con agua, vapor o escarcha, y dentro hay una concha.
 
 ## Cómo están los canteros
 
@@ -268,8 +285,8 @@ El cinturón de la página «Yo» del libro, con **un gancho.** Primero puede qu
 |---|---|---|
 | **v0.117** | La gente de la fila y sus casas por dentro, las tres bocas, bajar la barrera, la primera piedra | La barrera, los canteros y la grúa, que está haciendo el Cartógrafo |
 | **v0.118** | Cómo ven los bandidos, en todos los campamentos; la noche, Rook y el trato | Hecha. Quedan la escala y la tumba con su martillo |
-| **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Hecha. Queda cambiar el dibujo del Coloso por el del Cartógrafo |
-| **v0.120** | Signe, la galería, la oveja, los secretos, el cinturón y los tres artefactos | La lista de abajo |
+| **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Hecha |
+| **v0.120** | Signe, la galería, la oveja, los secretos, el cinturón y los tres artefactos | Hecha, con dibujos provisionales: faltan el tablero, la puerta, las lámparas y las tumbas de la lista de abajo |
 | **v0.121** | El umbral de la capital | El bloque enorme y las cuñas |
 
 **Mientras llegan las piezas** se puede empezar por la vista de los bandidos, que se prueba en los dos campamentos que ya hay, y por las bocas, cuya roca ya está.

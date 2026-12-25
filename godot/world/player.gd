@@ -280,7 +280,7 @@ func land(n: int) -> void:
 	var dmg := Heights.fall_damage(n, max)
 	Run.ring(x, y, 26 + 10 * n, Color("#c8b89a"), .35)
 	Sight.hear(position, SightData.FALL * n)
-	if dmg <= 0: return
+	if dmg <= 0 or Artifacts.soft_fall(): return
 	hp = maxf(0, hp - dmg)
 	Run.txt(x, y - 18, str(roundi(dmg)), Color("#ff8080"))
 	Run.shake = maxf(Run.shake, 4.0 * n)
@@ -409,6 +409,7 @@ func _draw() -> void:
 ## Your statuses, on their own node so the book's pictures leave them out (GameWorld.LABELS).
 func _draw_labels() -> void:
 	if Run.quiet: return
+	ArtifactArt.over_head(_labels)
 	# your statuses, as dots under you; soak layers above
 	var si := 0
 	if st.water > 0 and soak > 0:
@@ -424,6 +425,7 @@ func _draw_labels() -> void:
 func _draw_belt() -> void:
 	var race: String = Save.d.get("race", "human")
 	var sway := sin(_t * TAU / (STRIDE * 2 if running else .82)) * (1.8 if running else .9) if velocity.length() > 20 else 0.0
+	if Artifacts.any(): ArtifactArt.on_belt(_belt, hip(race), SIZE.get(race, 1.0), hand_side(), sway)
 	HeldBook.hung(_belt, hip(race), SIZE.get(race, 1.0), hand_side(), HeldBook.growth(), book_at <= .02, sway)
 
 

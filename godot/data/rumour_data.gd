@@ -53,6 +53,24 @@ const RUMOURS := [
 		"look": "The only door down there is the mine's, and it was shut from outside. The quarrymen must know why.",
 		"foe": "There's a man paying good coin down at the quarry. At night, for opening a door that doesn't open. We hold the lamp. He does it. He knows every staple by its name.",
 		"truth": [["q:door", "True. He was opening the mine, and he knew every staple because he had been there when they were put in."], ["done:door", "It opened. His name is Rook, and he used to cut stone there."]]},
+	{"id": "signe", "title": "Four went down", "place": "Greystone Quarry", "quest": "three",
+		"note": "Four went down to raise the weights of the mine at Greystone, and three came up. The shift book has the names.",
+		"look": "The weights are inside the mine. The fourth name is the one who raised the one by the track.",
+		"talk": {"inn": {"key": 1, "lines": ["How many went down, that day at Greystone?", "Four. And ask any of them how many came up. They look at their boots."]}},
+		"truth": [["signe:tag", "True. She was behind a door, and the bar was on the outside."]]},
+
+	{"id": "clover", "title": "Clover", "place": "Greystone Quarry",
+		"note": "The shepherd at Greystone has lost a sheep. She heads north, along the rim of the pit.",
+		"look": "Along the rim, on the north side. She must be going somewhere.",
+		"say": {"gerda": "Eleven, twelve... and that wretched Clover. Always lost somewhere. Last time I saw her she was heading north, along the rim of the pit."},
+		"truth": [["hill:clover", "She gets in by a gap between two rocks, down to the high step. There is an old gallery there."]]},
+
+	{"id": "nine", "title": "Nine, or eight", "place": "Greystone Quarry",
+		"note": "On the hill of Greystone Quarry there is a ring of standing stones. Some count nine and some count eight.",
+		"look": "In the north-west of the hill. I could count them myself.",
+		"talk": {"hub": {"key": 1, "lines": ["Did you count the Quiet Ones, coming over the hill?", "Eight. My mother always said nine. I didn't stay to count again."]}},
+		"truth": [["hill:home", "Nine. One of them had gone for a walk."]]},
+
 	{"id": "leans", "title": "Something that leans on things", "place": "Greystone Quarry", "quest": "pile", "when": "done:door",
 		"note": "Something big came out of the mine at Greystone Quarry, and lies there as if it were a heap of cut stone.",
 		"look": "It only sleeps by the mine's door, they say. The quarrymen see that floor every day from above.",
@@ -141,6 +159,9 @@ const RUMOURS := [
 
 ## The papers: note (lying on the ground) or notice (nailed up). text is what they say; quote, the part that matters.
 const PAPERS := [
+	# (in a chest: nobody sees it lying on the ground. QuarrySecrets opens it)
+	{"id": "turns", "rumour": "signe", "zone": "quarry", "at": [77.0, 82.7], "kind": "note", "turn": 0.0, "chest": true, "from": "The shift book, in a chest on the flooded cut's islet",
+		"text": "GREYSTONE. SHIFT BOOK.\n\nLast day. To the counterweights:\n\nAnsel, the balance.\nRook, the props.\nDunstan, the golems.\nSigne, the track.\n\nLamps out: four.\nLamps in:\n\n\n(The rest of the page is empty. The next one has been torn out.)"},
 	{"id": "sister", "rumour": "rock", "zone": "rise", "at": [40.2, 44.6], "kind": "note", "turn": -.35, "from": "A letter on the ground, on the Sunward Rise",
 		"text": "Brother,\n\nIf you find this, I've gone on to the tower. What we dug up was too heavy to carry and too strange to sell, so I left it on the flat rock west of the road, the one with steps cut into it. Nobody ever climbs up there.\n\nBring dry boots.\n\nYour sister"},
 	{"id": "novice", "rumour": "books", "zone": "archive1", "at": [22.4, 47.6], "kind": "note", "turn": .3, "from": "A page from a diary, in the Drowned Archive",

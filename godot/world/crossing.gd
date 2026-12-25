@@ -27,6 +27,7 @@ var _over: Node2D
 ## Drawn along its real shore: the light while you conjure, and the water or lava when it rises or falls.
 var _glow: Node2D
 var _level: Node2D
+var _corner := Vector2.ZERO
 var _shown := 0.0
 var _hot := 0.0
 
@@ -61,6 +62,7 @@ func _start(zone: Zone) -> void:
 	# the solids of this water, lava or gap: the circles laid along its middle
 	for cs in _body.get_children():
 		if cs is CollisionShape2D and cs.shape is CircleShape2D and cs.shape.radius < site.w / 2 and cs.shape.radius > site.w * .33 and cs.position.distance_to(nearest(cs.position)) < 4: _solids.append(cs)
+	if site.get("cut", false): _solids = _body.get_children().filter(func(cs): return cs is CollisionShape2D and cs.shape is ConvexPolygonShape2D and _beside(cs))
 	for m in memory(site.id).list:
 		if m.until > 0 and m.until <= Save.d.played: continue
 		list.append({"as": m["as"], "p": Vector2(m.p[0], m.p[1]), "n": Vector2(m.n[0], m.n[1]), "k": 1.0, "until": float(m.until), "going": false, "told": false})
@@ -69,9 +71,11 @@ func _start(zone: Zone) -> void:
 	_over.draw.connect(_draw_over)
 	add_child(_over)
 	var tex: Texture2D = load("res://assets/shores/%s.png" % zone.id)
-	_glow = _shore(tex, zone.size, preload("res://world/shore_glow.gdshader"))
+	var box: Array = site.get("box", [0, 0, zone.size.x, zone.size.y])
+	_corner = Vector2(box[0], box[1])
+	_glow = _shore(tex, Vector2(box[2], box[3]), preload("res://world/shore_glow.gdshader"))
 	_glow.z_index = 3
-	_level = _shore(tex, zone.size, preload("res://world/shore_band.gdshader"))
+	_level = _shore(tex, Vector2(box[2], box[3]), preload("res://world/shore_band.gdshader"))
 	_level.show_behind_parent = true
 	_cut()
 
@@ -86,8 +90,15 @@ func _shore(tex: Texture2D, size: Vector2, shader: Shader) -> Node2D:
 	n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR
 	n.draw.connect(func(): n.draw_texture_rect(tex, Rect2(Vector2.ZERO, size), false))
 	n.visible = false
+	n.position = _corner
 	add_child(n)
 	return n
+
+
+## Is this piece of water within reach of its middle line?
+func _beside(cs: CollisionShape2D) -> bool:
+	var poly: PackedVector2Array = cs.transform * cs.shape.points
+	return Geometry2D.offset_polyline(pts, site.w / 2 + 20).any(func(q): return not Geometry2D.intersect_polygons(poly, q).is_empty())
 
 
 func _length() -> float:
@@ -116,9 +127,9 @@ func _light(dt: float) -> void:
 	if not _glow.visible or Run.P == null: return
 	var P := Run.P.position
 	_hot = move_toward(_hot, 1.0 if P.distance_to(nearest(P)) <= site.w / 2 + CrossData.REACH else 0.0, dt * 4)
-	var gaps := PackedVector4Array([Vector4(site.wood[0], site.wood[1], 78, 0)])
+	var gaps := PackedVector4Array([Vector4(site.wood[0] - _corner.x, site.wood[1] - _corner.y, 78, 0)])
 	for c in list:
-		if gaps.size() < 3 and not c.going: gaps.append(Vector4(c.p.x, c.p.y, reach(), 0))
+		if gaps.size() < 3 and not c.going: gaps.append(Vector4(c.p.x - _corner.x, c.p.y - _corner.y, reach(), 0))
 	while gaps.size() < 3: gaps.append(Vector4.ZERO)
 	var m: ShaderMaterial = _glow.material
 	m.set_shader_parameter("gaps", gaps)
@@ -192,26 +203,37 @@ func _cut() -> void:
 	_pieces = []
 	var quads := list.filter(open_to_walk).map(_quad)
 	for cs: CollisionShape2D in _solids:
+		if cs.shape is ConvexPolygonShape2D:
+			var whole: PackedVector2Array = cs.transform * cs.shape.points
+			var over := quads.filter(func(q): return not Geometry2D.intersect_polygons(whole, q).is_empty())
+			cs.disabled = ford > 0 or not over.is_empty()
+			if ford <= 0 and not over.is_empty(): _pieces_of(whole, over)
+			continue
 		var r: float = cs.shape.radius
 		var near := quads.filter(func(q): return Geometry2D.is_point_in_polygon(cs.position, Geometry2D.offset_polygon(q, r)[0]))
 		cs.disabled = ford > 0 or not near.is_empty()
 		if ford > 0 or near.is_empty(): continue
 		var ring := PackedVector2Array()
 		for i in 16: ring.append(cs.position + Vector2.from_angle(TAU * i / 16) * r)
-		var left := [ring]
-		for q in near:
-			var next := []
-			for part in left: next.append_array(Geometry2D.clip_polygons(part, q))
-			left = next
-		for part in left:
-			for hull in Geometry2D.decompose_polygon_in_convex(part):
-				if hull.size() < 3: continue
-				var s := ConvexPolygonShape2D.new()
-				s.points = hull
-				var n := CollisionShape2D.new()
-				n.shape = s
-				_body.add_child(n)
-				_pieces.append(n)
+		_pieces_of(ring, near)
+
+
+## What is left of a solid once what crosses it is taken out.
+func _pieces_of(ring: PackedVector2Array, near: Array) -> void:
+	var left := [ring]
+	for q in near:
+		var next := []
+		for part in left: next.append_array(Geometry2D.clip_polygons(part, q))
+		left = next
+	for part in left:
+		for hull in Geometry2D.decompose_polygon_in_convex(part):
+			if hull.size() < 3: continue
+			var s := ConvexPolygonShape2D.new()
+			s.points = hull
+			var n := CollisionShape2D.new()
+			n.shape = s
+			_body.add_child(n)
+			_pieces.append(n)
 
 
 # ---------------------------------------------------------------- what the rest of the world asks

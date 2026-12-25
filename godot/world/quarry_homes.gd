@@ -40,8 +40,8 @@ static func doors() -> void:
 		if d.home == "dunstan" and Quarry.state() == "held" and int(Quarry._d().carts) < 3:
 			d.hang()
 			continue
-		d.locked = not open_()
-		d.say = QuarryWords.BARRED
+		d.locked = not open_() or Signe.cold()
+		d.say = SigneWords.SHUT if Signe.cold() else QuarryWords.BARRED
 	if on(): live.queue_redraw()
 
 
@@ -71,6 +71,7 @@ static func words(id: String) -> String:
 	var gone: int = ["roald", "merrin", "aila"].filter(func(x): return OpenDoor.fell(x)).size()
 	if id == "old" and OpenDoor.fell("ansel"): return DoorWords.LOOKS.old_dead
 	if id == "thora" and gone > 0: return DoorWords.LOOKS.thora_dead if gone == 1 else DoorWords.LOOKS.thora_two
+	if id == "dunstan" and Signe.gone(): return SigneWords.EMPTY
 	if id == "dunstan" and OpenDoor.end() in ["unseen", "seen"]: return DoorWords.LOOKS.dunstan_seen
 	return out
 

@@ -42,13 +42,13 @@ func _data() -> void:
 	t.check(RumourData.PAPERS.all(func(p): return ids.has(p.rumour) and WorldData.ZONES.has(p.zone)), "every paper tells one of them")
 	# what people with a name say is really said somewhere, unless it is only said as news
 	var words := ""
-	for f in ["world_data", "kiln_data", "hall_data", "glass_data"]: words += FileAccess.get_file_as_string("res://data/%s.gd" % f)
+	for f in ["world_data", "kiln_data", "hall_data", "glass_data", "signe_words"]: words += FileAccess.get_file_as_string("res://data/%s.gd" % f)
 	var lost := []
 	for r in RumourData.RUMOURS:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:
@@ -205,7 +205,7 @@ func _read(which: Array) -> void:
 			Storeys.put(Run.P, p.get("storey", 0))
 			Run.P.position = at + d
 			await t.step(4)
-			if Run.P.position.distance_to(at + d) < 14 and Run.talk_to == "paper:" + p.id:
+			if Run.P.position.distance_to(at + d) < 14 and Run.talk_to == ("secret:chest" if p.get("chest", false) else "paper:" + p.id):
 				free = true
 				break
 		t.check(free, "%s: you can stand by it, and the button reads it (%s, %s)" % [p.id, Run.talk_to, (Run.P.position / T).snapped(Vector2.ONE * .1)])
