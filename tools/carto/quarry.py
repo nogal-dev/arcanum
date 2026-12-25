@@ -104,7 +104,7 @@ HEAPS = [(x, y, a, s, v) for x, y, a, s, v in ((61, 19.6, 30, 4, 1), (60.2, 21.9
          (147.6, 13.6, 15, 4, 1), (151.4, 14.4, -30, 4, 2), (144.2, 15, 80, 4, 2), (149.4, 17.4, 10, 4, 1), (154.4, 16.6, 60, 3, 1), (145.6, 11, 20, 3, 1), (52.6, 66.6, 30, 3, 1), (93, 63, 80, 3, 2), (60.4, 43.4, -30, 4, 2), (84.6, 44, 0, 3, 1), (120.6, 47, 60, 3, 2), (36, 45, 20, 3, 1), (130, 100, 0, 3, 2))]
 at_ = lambda q, d: tuple(q['c'][i] - unit(q['down'])[i] * d for i in (0, 1))
 HEAPS += [(*at_(q, d), q['down'] + 90, 4, v) for q, d, v in ((i3, 3.4, 1), (i2, 2.6, 2), (i1, 3, 1))]      # the incline is blocked, until the quarrymen have their pit back (the last three: 'works' is the hill without them)
-NORTH = HEAPS[:11]; WORKS, OPEN = 'works' in sys.argv, 'north' in sys.argv      # (and the two falls that cut the high step in the north, cleared one day)
+NORTH = HEAPS[:11]; WORKS, OPEN, RING = 'works' in sys.argv, 'north' in sys.argv, 'ring' in sys.argv      # (and the two falls that cut the high step in the north, cleared one day)
 QUIET = [(24 + 6.6 * math.cos(math.tau * k / 9 + .2), 20 + 5.6 * math.sin(math.tau * k / 9 + .2)) for k in range(9)]; STONES = [p for k, p in enumerate(QUIET) if k != 2]; LONE = (41.4, 130)      # (the ninth walks: the game draws it, world/quarry_secrets.gd)
 PINES = (30, 151, 15, 8); GROVES = [(152, 134, 19.4, 15, 26, 1), (167, 101, 6, 6, 9, 0), (128, 143, 5, 4, 4, 0), (72, 153, 6, 5, 6, 0), (124, 163, 7, 4, 6, 0), (164, 76, 4, 4, 3, 0), (168, 32, 5, 5, 6, 0), (134, 32, 5, 5, 3, 0), (20, 104, 4, 5, 3, 0), (60, 163, 8, 4, 5, 0), (132, 108, 5, 5, 4, 0)]
 FIRES = [(82, 61), (68.6, 46.6), (89.6, 47.4)]
@@ -195,7 +195,7 @@ def on_block(p, q): a = math.radians(-q[4]); dx, dy = p[0] - q[0], p[1] - q[1]; 
 BLOCKS += [(*q, 0) for q in HIDE]; THINGS[:] = [o for o in THINGS if not any(on_block((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), q) for q in HIDE)]
 
 # ---- the pictures
-APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/quarry/' + 'works/' * WORKS + 'north/' * OPEN
+APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/quarry/' + 'works/' * WORKS + 'north/' * OPEN + 'ring/' * RING      # (ring: one of the Quiet Ones is under the capital's carts, v0.121)
 FLOORS = 'üeqcydÍomK'
 if WORKS:                                                      # (only now: nothing else on the hill has to move)
     HEAPS = HEAPS[:-3]; THINGS[:] = [o for o in THINGS if not (o['t'] == 'dwOreCart' and o['x'] > 100)]      # (the falls, and the ore cart that stood too near the rails)
@@ -287,7 +287,8 @@ def compose(files, at, tile):
     pic.im = Image.fromarray(np.clip(s.im, 0, 255).astype('uint8'))
     for i, (a, b, c, d, t, m) in enumerate(BLOCKS): lv = level((a, b)); pic.lay(shine(block(c, d, i, m), (.74, .88, 1, 1)[lv]), a, b, t, cast=.42)
     for a, b, t, z, v in HEAPS: pic.lay(shine(get(('heap', z, v)), (.72, .84, .96, .96)[level((a, b))]), a, b, t, cast=.3)
-    for i, (a, b) in enumerate(STONES): pic.lay(get(('menhir', i % 3)), a, b, (i * 47) % 50 - 25, cast=.9)
+    for i, (a, b) in enumerate(STONES):
+        if not (RING and i == 2): pic.lay(get(('menhir', i % 3)), a, b, (i * 47) % 50 - 25, cast=.9)
     import homes
     pic.shadows([(q, 1.0) for h_ in HOMES for q in homes.outline(h_)])
     for i, h_ in enumerate(HOMES): pic.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
@@ -404,6 +405,12 @@ def secrets():
     j += [(f'colossus-{a}-{h}', st('quarryColossus', stage='stand', part=a, hand=h)) for a in ('left', 'right') for h in ('fist', 'open')] + [('colossus-rubble', st('quarryColossus', stage='broken', part='rubble'))]
     for (n, _), p in zip(j, T.draw(APP, [q for _, q in j])): im = Image.open(p).convert('RGBA'); print(n, im.width / BIG, im.height / BIG); im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=92)
 
+def sill():
+    """The block for the capital's west gate (v0.121): in its trench, loose, on rollers and cracked, 4 squares by 2.5; and the sill it becomes, as each stone would be, 2.7 by 3 of it: the gate's opening."""
+    out = 'godot/assets/quarry/'; st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, shadow=False, **o))
+    j = [(f'big-{s}', st('quarryBigBlock', stage=s, seed=4)) for s in ('uncut', 'loose', 'rollers', 'cracked')] + [('big-trench', st('quarryBigBlock', stage='uncut', part='trench', seed=4)), ('roller', st('quarryRoller', axis='x'))]
+    for (n, _), p in zip(j, T.draw(APP, [q for _, q in j])): im = Image.open(p).convert('RGBA'); print(n, im.width / BIG, im.height / BIG); im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=92)
+
 def shore():
     """How far each point of the flooded cut's corner is from its shore, for the glow while you conjure (as shores.py does for the rivers): the box is CrossData's."""
     x0, y0, w, h = 3408, 3648, 912, 720; y, x = np.mgrid[0:h // 3, 0:w // 3]; x, y = x * 3 + x0 + 1.5, y * 3 + y0 + 1.5; near = np.full(x.shape, 1e9); wet = np.zeros(x.shape, bool)
@@ -440,10 +447,11 @@ if __name__ == '__main__':
     if 'body' in sys.argv: body(); sys.exit()
     if 'rooms' in sys.argv: rooms(); sys.exit()
     if 'secrets' in sys.argv: secrets(); sys.exit()
+    if 'sill' in sys.argv: sill(); sys.exit()
     if 'shore' in sys.argv: shore(); sys.exit()
-    if not WORKS and not OPEN: data()
+    if not WORKS and not OPEN and not RING: data()
     if 'data' in sys.argv: sys.exit()
-    j, at = jobs(); files = T.draw(APP, j); print('drawn', flush=True); want = [a for a in sys.argv[1:] if re.fullmatch(r'\d-\d', a)] or (['2-1', '3-1', '4-1', '3-2', '4-2'] if WORKS else ['1-0', '2-0', '3-0'] if OPEN else [])
+    j, at = jobs(); files = T.draw(APP, j); print('drawn', flush=True); want = [a for a in sys.argv[1:] if re.fullmatch(r'\d-\d', a)] or (['2-1', '3-1', '4-1', '3-2', '4-2'] if WORKS else ['1-0', '2-0', '3-0'] if OPEN else ['0-0'] if RING else [])
     todo = [t for t in tiles(W, H, TW, TH) if not want or f'{t[0] // TW}-{t[1] // TH}' in want]
     with ProcessPoolExecutor(min(8, len(todo))) as pool:
         for r in pool.map(compose, [files] * len(todo), [at] * len(todo), todo): print(*r, flush=True)

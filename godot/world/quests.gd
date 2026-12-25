@@ -105,6 +105,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
+	var sill := SillTalk.talk(npc_id, n, close, reopen)
+	if not sill.is_empty(): return sill
 	var three := SigneTalk.talk(npc_id, n, close, reopen)
 	if not three.is_empty(): return three
 	var pile := ColossusTalk.talk(npc_id, n, close, reopen)

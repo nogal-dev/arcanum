@@ -49,7 +49,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 func _lay_hill(world: GameWorld, zone: Zone) -> void:
 	var d := QuarrySecrets._d()
 	var at := QuarrySecrets.sq(SecretData.GAP if d.home else d.lone)
-	stone = {"p": at, "crumbs": [], "marks": [], "back": -1.0, "sink": 1.0 if d.home else -1.0, "said": false, "stuck": 0.0, "body": Deep._disc(zone, at, 26, Zone.L_WALK | Zone.L_MAGIC)}
+	stone = {"p": at, "crumbs": [], "marks": [], "back": -1.0, "sink": 1.0 if d.home and not Sill.broken() else -1.0, "said": false, "stuck": 0.0, "body": Deep._disc(zone, at, 26, Zone.L_WALK | Zone.L_MAGIC)}
 	if d.clover in ["seen", "home"]: d.clover = "home"
 	var c: Vector2 = QuarrySecrets.sq({"": SecretData.CLOVER[0], "below": SecretData.SLIPS, "home": SecretData.CLOVER_HOME}[d.clover])
 	clover = {"p": c, "i": 0, "dir": 1.0, "k": 1.0, "call": 3.0, "slip": -1.0, "walk": 0.0}
@@ -95,6 +95,7 @@ static func near(p: Vector2) -> String:
 		if not Artifacts.has("plumb") and p.distance_to(sq(SecretData.HANGS)) < 56: return "secret:hang"
 		return "secret:wall" if p.distance_to(sq(SecretData.WALL)) < 78 else ""
 	var d := _d()
+	if Sill.broken() and d.home and p.distance_to(sq(SecretData.RING)) < 62: return "secret:shut"
 	if d.home and live.stone.sink >= 1 and p.distance_to(sq(SecretData.RING)) < 62: return "secret:down"
 	if not d.home and p.distance_to(sq(SecretData.GAP)) < 60: return "secret:gap"
 	if not d.home and live.stone.marks.is_empty() and p.distance_to(live.stone.p) < 74: return "secret:lone"
@@ -115,10 +116,11 @@ static func use(what: String) -> void:
 			Rules.gain_char_xp(SecretData.XP.ring)
 		"secret:wall": live.say(SigneWords.WALL)
 		"secret:down": return _world.enter_zone(SecretData.ROOM, sq(SecretData.ROOM_SPAWN))
-		"secret:gap": live.say(SigneWords.GAP)
+		"secret:shut": live.say(SillWords.RING_SHUT)
+		"secret:gap": live.say(SillWords.GAP if Sill.broken() else SigneWords.GAP)
 		"secret:lone":
 			d.woken = true
-			live.say(SigneWords.LONE)
+			live.say(SillWords.LONE if Sill.broken() else SigneWords.LONE)
 		"secret:clover":
 			d.clover = "seen"
 			live.say(SigneWords.FOUND)
@@ -165,6 +167,7 @@ static func update(dt: float) -> void:
 func _stone(dt: float) -> void:
 	var d := QuarrySecrets._d()
 	var P := Run.P
+	if Sill.broken(): return
 	if d.home:
 		if stone.sink >= 0 and stone.sink < 1:
 			var was: float = stone.sink

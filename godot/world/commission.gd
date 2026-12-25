@@ -17,6 +17,7 @@ static func now(id: String) -> String:
 		DoorData.QUEST: return OpenDoor.now()
 		ColossusData.QUEST: return Colossus.now()
 		SigneData.QUEST: return Signe.now()
+		SillData.QUEST: return Sill.now()
 	return Foundry.now()
 
 
@@ -27,6 +28,7 @@ static func home(id: String) -> Variant:
 	if at == null: at = Glassworks.home(id)
 	if at == null: at = Proving.home(id)
 	if at == null: at = Wireworks.home(id)
+	if at == null: at = Sill.home(id)
 	return at if at != null else Kilns.home(id)
 static func facing(id: String) -> Variant:
 	var a = Hush.facing(id)
@@ -34,6 +36,7 @@ static func facing(id: String) -> Variant:
 	if a == null: a = Glassworks.facing(id)
 	if a == null: a = Proving.facing(id)
 	if a == null: a = Wireworks.facing(id)
+	if a == null: a = Sill.facing(id)
 	return a if a != null else Kilns.facing(id)
 ## Whether they are at it right now, and not on their way or talking to you.
 static func busy(id: String) -> bool:

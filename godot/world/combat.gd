@@ -346,6 +346,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if QuarrySecrets.is_stand_in(e):
 		QuarrySecrets.hit(e, el, String(opts.get("form", "")))
 		return
+	if Sill.is_stand_in(e):
+		Sill.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))
+		return
 	if Burrow.is_stand_in(e):
 		Burrow.hit(e, el, String(opts.get("form", "")))
 		return

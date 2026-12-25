@@ -59,6 +59,11 @@ const RUMOURS := [
 		"talk": {"inn": {"key": 1, "lines": ["How many went down, that day at Greystone?", "Four. And ask any of them how many came up. They look at their boots."]}},
 		"truth": [["signe:tag", "True. She was behind a door, and the bar was on the outside."]]},
 
+	{"id": "sill", "title": "The split sill", "place": "The capital", "quest": "sill", "when": "works",
+		"note": "The sill of the capital's west gate has split in two, and nobody cuts stone that big any more.",
+		"look": "I walk over it every time I go in. The sergeant is right beside it.",
+		"talk": {"capgate": {"key": 1, "lines": ["Mind the gate if you're bringing the cart. The sill has split.", "Again? They'd need it in one piece. And who cuts them that size now?"]}},
+		"truth": [["sill:asked", "True. The sergeant wants one single stone, from Greystone."], ["sill:laid", "There is a new one now. I chose it."]]},
 	{"id": "clover", "title": "Clover", "place": "Greystone Quarry",
 		"note": "The shepherd at Greystone has lost a sheep. She heads north, along the rim of the pit.",
 		"look": "Along the rim, on the north side. She must be going somewhere.",

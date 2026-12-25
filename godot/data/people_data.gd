@@ -9,10 +9,10 @@ class_name PeopleData
 ## Where they stand in the book, in order. Someone in none of these has no page.
 const GROUPS := [
 	["Hollowmere", ["tobin", "maren", "pell"]],
-	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "rook", "ilse"]],
+	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -27,6 +27,8 @@ const WHERE := {
 	"dunstan": "Greystone Quarry",
 	"thora": "Greystone Quarry, at the barrier",
 	"jory": "Greystone Quarry, at the barrier",
+	"berit": "Greystone Quarry, in the row",
+	"ansel": "Greystone Quarry, in the row",
 	"rook": "Greystone Quarry, by the mine's door",
 	"ilse": "Rimewater, near the well",
 	"porter": "Sunward Tower, at the door",
@@ -48,6 +50,7 @@ const WHERE := {
 	"potter": "the capital, the kilns' yard",
 	"wheel_master": "the capital, the Wheel",
 	"osanna": "the capital, the shut mill",
+	"carter": "the capital, the coach yard",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -63,6 +66,8 @@ const WHO := {
 	"dunstan": [["", "A quarryman from Greystone. Keeps one eye on the hill."]],
 	"thora": [["", "The quarry master at Greystone. Gives the orders, and sleeps less than anybody."], ["done:mouths", "The quarry master at Greystone. She says the row's doors are open to me, any of them."]],
 	"jory": [["", "The apprentice at Greystone. Thin arms, a bucket in each hand, and always about to run."], ["done:mouths", "The apprentice at Greystone. He threw the first stone."]],
+	"berit": [["", "Keeps the fire in at Greystone, and the count of what is on the hill."]],
+	"ansel": [["", "The oldest at Greystone. He sharpens everybody's picks, and says yes to whatever Berit says."]],
 	"rook": [["", "An outlaw with a stonecutter's apron. He knows where every staple in that door goes, and says I should ask Dunstan why."], ["tied", "He used to cut stone at Greystone. They have him tied to the wheel of a hay cart, waiting for the guards."], ["free", "He used to cut stone at Greystone. I let him go, and I don't think I've seen the last of him."], ["dead", "He used to cut stone at Greystone. Dunstan dug his grave, and wouldn't let anybody help."], ["deal", "He used to cut stone at Greystone. I gave him three nights in that mine, and I wasn't the one who paid for them."]],
 	"ilse": [["", "Fetches the water at Rimewater. That well is the whole hamlet's."]],
 	"porter": [["", "Keeps the door of the Sunward Tower, and says who climbs the stairs."]],
@@ -84,6 +89,7 @@ const WHO := {
 	"wheel_master": [["", "Runs the Wheel, the guild of those who make things. Every tool in the city has its stamp on it."], ["hush:fix", "Says there is a chair for me in her house whenever I want it."]],
 	"osanna": [["", "The miller of a mill that had stopped. For a year she gave water to six workshops from under its floor."], ["hush:osanna", "The guard has her. She hasn't given another name."], ["hush:fix", "Her mill turns again, and she grinds wheat."]],
 	"gate_sergeant": [["", "Commands the guard at the capital's west gate."]],
+	"carter": [["", "Drives the coaches from the capital's yard. Greystone was to be his first load."]],
 }
 
 ## What you have heard. "line" is what is said in the game (word for word: that is how it is recognised), "say" how your
@@ -159,6 +165,7 @@ const QUESTS := {
 	"kilns": ["Her three kilns breathe each at its own pace, and need one breath for all three.", "They still breathe together. Tiles with my element's sheen keep the rain out of the canteen's soup."],
 	"hush": ["Somebody takes water from the spring without the keys. I have to shut the three of them, and listen.", "It was the shut mill, and all of them knew."],
 	"pile": ["There is a heap of stones by the mine that wasn't there. Eight of them are going down, and I'm going with them.", "They broke it as they break any stone: wedges, and water. Mine did nothing to it."],
+	"sill": ["The sill of her gate has split, and she needs one single stone.", "There is a stone in the west gate, from wall to wall."],
 	"three": ["She wants to know what became of her sister. For twenty years they've told her nobody knows.", "Three knocks and one: there are people in here."],
 	"door": ["There is a light at night by the mine's door, the one they shut themselves. I have to go down there in the dark.", "A door they had shut twenty years ago, and somebody who knew how to open it."],
 	"mouths": ["Three mouths to shut, and a barrier to take down to the pit.", "They hold ten paces now, where they held fifty. And they threw the first stone themselves."],
@@ -229,6 +236,14 @@ const LOG := {
 	"dusk": ["We waited for the dark together", "At the stakes, without saying much. He was afraid of what he'd see."],
 	"pile": ["A heap of stones", "The whole floor is theirs again but for that heap, and it has shoulders."],
 	"pile_done": ["All of them came back up", "Three wedges, three buckets, and nobody left behind. They are cutting stone again."],
+	"sill_cut": ["We cut a sill together", "Nine wedges, all wetted the same. He put his mark in the corner."],
+	"sill_dust": ["I sent his cracked stone", "I had him rub dust into the crack. He didn't put his mark on it."],
+	"sill_bench": ["I let the cracked stone be", "It's a bench now, down in the trench."],
+	"sill_shoved": ["I moved her out of the way", "She was in front of the Quiet Ones, and I wanted one of them."],
+	"sill_shoved_him": ["I moved him out of the way", "He was beside Berit, in front of the Quiet Ones. He is old, and he fell."],
+	"sill_laid": ["I brought her a sill", "One piece, as she had asked."],
+	"sill_broke": ["The sill broke", "She had vouched for it."],
+	"sill_number": ["The number he never fetched", "He turned round at the last bend, twenty years ago, and never asked."],
 	"signe_thora": ["I told Thora everything", "Three lamps, a bar on the outside, four scratches. She asked how long it took, and I said it."],
 	"signe_lamp": ["I took Thora the lamp", "I said it was over at once. She lights it every night."],
 	"signe_none": ["I told Thora the weight was up", "It was true. It wasn't all of it, or I hadn't found it."],

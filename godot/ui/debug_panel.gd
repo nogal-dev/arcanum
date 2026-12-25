@@ -166,6 +166,16 @@ func _ready() -> void:
 	for q in [["The stone", "stone"], ["Almost home", "ring"], ["The sheep", "clover"], ["The shepherd", "gerda"], ["The islet", "islet"], ["The split block", "block"]]: hrow2.add_child(_button(tr(q[0]), func():
 		close()
 		QuarrySecrets.rehearse(world, q[1])))
+	# the capital's sill: three ways to get it, and what lies in the gate afterwards (v0.121)
+	var lrow := HBoxContainer.new()
+	lrow.add_theme_constant_override("separation", 8)
+	box.add_child(lrow)
+	for q in [["One single stone: at the gate", "ask"], ["Nine wedges", "cut"], ["Six stones", "stones"], ["One of the Quiet Ones", "quiet"]]: lrow.add_child(_button(tr(q[0]), func(): _sill(q[1])))
+	var lrow2 := HBoxContainer.new()
+	lrow2.add_theme_constant_override("separation", 8)
+	box.add_child(lrow2)
+	lrow2.add_child(_label(tr("In the west gate")))
+	for q in [["Jory's", "cut_laid"], ["The old number", "found_laid"], ["The Quiet One", "quiet_laid"], ["The cracked one", "cracked"], ["Weeks later", "broke"]]: lrow2.add_child(_button(tr(q[0]), func(): _sill(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -206,6 +216,11 @@ func _floors(what: String) -> void:
 	var e := Enemy.make("pebble", Vector2(720, 590), 1)
 	e.aggro = true
 	world.add_creature(e)
+
+
+func _sill(what: String) -> void:
+	close()
+	Sill.rehearse(world, what)
 
 
 func _signe(what: String) -> void:

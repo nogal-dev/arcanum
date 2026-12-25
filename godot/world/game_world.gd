@@ -122,6 +122,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Colossus.lay(self, zone)
 	QuarryWorks.lay(zone)
 	Signe.lay(self, zone)
+	Sill.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -272,6 +273,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Homes.near(player.position)
 	if Run.talk_to == "": Run.talk_to = OpenDoor.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Signe.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Sill.near(player.position)
 	if Run.talk_to == "": Run.talk_to = QuarrySecrets.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
@@ -314,6 +316,7 @@ func _physics_process(dt: float) -> void:
 	Colossus.update(dt)
 	Burrow.update(dt)
 	Signe.update(dt)
+	Sill.update(dt)
 	QuarrySecrets.update(dt)
 
 

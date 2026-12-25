@@ -48,7 +48,7 @@ func _data() -> void:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:

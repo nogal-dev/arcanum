@@ -35,6 +35,7 @@ static func on_map(map: Dictionary) -> void:
 	if Signe.cleared():
 		map.heights.links = map.heights.links_all
 		map.tiles.other.append("north/")
+	Sill.on_map(map)
 
 
 static func lay(zone: Zone) -> void:
@@ -157,7 +158,7 @@ static func _cart(dt: float) -> void:
 static func _hammers(dt: float) -> void:
 	for id in ColossusData.HAMMERS:
 		var m := Mates.by(id)
-		if m == null or not m.standing() or m.mind != "stay" or m.foe != null or m.position.distance_to(m.home) > 20: continue
+		if m == null or not Sill.post(id).is_empty() or not m.standing() or m.mind != "stay" or m.foe != null or m.position.distance_to(m.home) > 20: continue
 		if Run.P.position.distance_to(m.position) < 90: continue      # (it stops, and listens to you)
 		w.beat[id] -= dt
 		if w.beat[id] > 0: continue
@@ -176,7 +177,7 @@ static func ground(ci: Node2D) -> void:
 	for q in ColossusData.STACKS: ColossusArt._pic(ci, q[3], Colossus.sq(q), deg_to_rad(q[2]), 1.0, Color(.93, .91, .87))
 	for id in ColossusData.HAMMERS:
 		var m := Mates.by(id)
-		if m != null: ColossusArt._pic(ci, "block-1-%d" % (1 + hash(id) % 2), m.home + Vector2.from_angle(m.get_meta("look", 0.0)) * 46, hash(id) % 6, 1.0, Color(.93, .91, .87))
+		if m != null and Sill.post(id).is_empty(): ColossusArt._pic(ci, "block-1-%d" % (1 + hash(id) % 2), m.home + Vector2.from_angle(m.get_meta("look", 0.0)) * 46, hash(id) % 6, 1.0, Color(.93, .91, .87))
 	var c: Dictionary = w.cart
 	var p := at(ColossusData.CART, c.s)
 	var u: Vector2 = toward(ColossusData.CART, c.s) * c.dir

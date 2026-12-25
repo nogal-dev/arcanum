@@ -1,6 +1,6 @@
 # Las misiones de la cantera, paso a paso (aprobadas el 25 de diciembre)
 
-Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las cuatro primeras y los secretos: «Tres bocas» (v0.117), «La puerta abierta» (v0.118), «Un montón de piedras» (v0.119) y «Tres y uno» (v0.120).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
+Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas las cinco y los secretos: «Tres bocas» (v0.117), «La puerta abierta» (v0.118), «Un montón de piedras» (v0.119), «Tres y uno» (v0.120) y «Una sola piedra» (v0.121).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
 
 ![Dónde pasa cada cosa](zonas/cantera-misiones.jpg)
 
@@ -238,6 +238,15 @@ La capital pide un bloque enorme y sin una grieta: **el umbral de la puerta del 
 - **Si la piedra sale rajada,** se nota al ponerla y se parte a las semanas. En la capital dicen que la de Piedragrís ya no es lo que era. La rajada se queda de banco en la trinchera.
 - **Con un Quieto cortado** se pierde el corro y la barrera vuelve a recibir visitas de noche.
 
+### Lo que cambió al construirla (v0.121)
+
+- **La pide la sargento Aldith** cuando la cantera ya trabaja, no desde la puerta abierta: antes no hay quien corte ni quien lleve nada. Thora te explica las tres maneras, y si la fila te ha cerrado la puerta, te lo explica Jory.
+- **Los numerados son seis,** con su marca y su número. Tres se descartan por la marca (tachados o de puente). De los otros tres, solo uno suena bien por los dos extremos, y cambia en cada partida.
+- **Dices el número a quien tiene la tiza,** y puedes equivocarte: nadie te avisa hasta que el umbral se parte.
+- **A Berit y a Ansel los apartas con magia.** Ansel cae y se levanta. Pesa en el karma y en lo que piensan de ti allí.
+- **La rajada con polvo** la puedes mandar sabiéndolo, y entonces Aldith sabe que lo sabías.
+- **El viejo del número es Rusk,** el de los coches: iba a ser su primera carga y se dio la vuelta en la última curva.
+
 ## Los secretos
 
 Sin cambios: la piedra que anda y la plomada, el bloque a medio partir, la oveja, la galería y el islote. Dos cosas que ahora encajan mejor:
@@ -287,7 +296,7 @@ El cinturón de la página «Yo» del libro, con **un gancho.** Primero puede qu
 | **v0.118** | Cómo ven los bandidos, en todos los campamentos; la noche, Rook y el trato | Hecha. Quedan la escala y la tumba con su martillo |
 | **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Hecha |
 | **v0.120** | Signe, la galería, la oveja, los secretos, el cinturón y los tres artefactos | Hecha, con dibujos provisionales: faltan el tablero, la puerta, las lámparas y las tumbas de la lista de abajo |
-| **v0.121** | El umbral de la capital | El bloque enorme y las cuñas |
+| **v0.121** | El umbral de la capital | Hecha, con umbrales provisionales: faltan los cinco de la lista de abajo |
 
 **Mientras llegan las piezas** se puede empezar por la vista de los bandidos, que se prueba en los dos campamentos que ya hay, y por las bocas, cuya roca ya está.
 

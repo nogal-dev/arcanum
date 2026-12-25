@@ -84,6 +84,7 @@ static func _people(world: GameWorld, zone: Zone) -> void:
 	for id in QuarryData.PEOPLE:
 		var post: Array = ColossusData.WORK[id] if line() == 3 else QuarryData.POSTS[line()][id]
 		var now_at := Signe.post(id)
+		if now_at.is_empty(): now_at = Sill.post(id)
 		if not now_at.is_empty(): post = now_at
 		var at := sq(post)
 		# (Dunstan is still by his cart until the road is clear, and there he waits for you to follow him up)
