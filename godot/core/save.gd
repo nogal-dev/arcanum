@@ -23,6 +23,12 @@ func _ready() -> void:
 	Gendered.wrap_all()
 
 
+## The game closes.
+func _exit_tree() -> void:
+	Gendered.unwrap_all()
+	Portals.let_go()
+
+
 ## A new, empty save.
 func fresh() -> Dictionary:
 	var xp := {}

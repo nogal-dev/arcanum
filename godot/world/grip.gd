@@ -38,6 +38,8 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 static func busy() -> bool: return not held.is_empty()
 static func pushing() -> bool: return busy() and held.what == "push"
 static func carrying() -> bool: return busy() and held.what == "carry"
+## Dragging somebody tied up behind you, by the rope (v0.118): you walk as you like, and they come after.
+static func dragging() -> bool: return busy() and held.what == "drag"
 static func delicate() -> bool: return carrying() and held.rock.get("delicate", false)
 static func putting() -> bool: return carrying() and held.putting
 
@@ -118,6 +120,12 @@ static func near(P: Player) -> bool:
 		if d < GripData.LIFT_REACH and d < best and Heights.step(Run.zone, P.position, k.p) == 0:
 			best = d
 			target = {"what": "carry", "rock": k}
+	for e in Run.E:
+		if e.yielded != "tied" or not Storeys.together(e, P): continue
+		var d: float = P.position.distance_to(e.position) - e.r - P.r
+		if d < GripData.LIFT_REACH and d < best and Heights.step(Run.zone, P.position, e.position) == 0:
+			best = d
+			target = {"what": "drag", "who": e}
 	if P.storey > 0: return not target.is_empty()      # (upstairs there is only what you brought)
 	for th in things:
 		if not _free(th): continue
@@ -150,7 +158,7 @@ static func press() -> void:
 			held.from = held.rock.p
 			held.rock.body.collision_layer = 0
 		Sound.play("latch", Run.P.position)
-	elif pushing(): let_go()
+	elif pushing() or dragging(): let_go()
 	elif held.rock.has("place"): held.rock.place.call()
 	elif not held.putting:
 		held.putting = true
@@ -167,7 +175,7 @@ static func cancel() -> void:
 ## Let go of whatever it is: a rock falls at the nearest clear spot, or goes back to where it was.
 static func let_go() -> void:
 	if not busy(): return
-	if held.what == "push":
+	if held.what in ["push", "drag"]:
 		held = {}
 		return
 	if held.rock.has("place"): return
@@ -225,6 +233,9 @@ static func drive(P: Player, dt: float, dash: bool, cast: bool) -> void:
 	if carrying():
 		if cast and not held.putting: full()
 		if held.putting: _aim()
+		return
+	if dragging():
+		if cast or not is_instance_valid(held.who) or held.who.yielded != "tied" or held.who.position.distance_to(P.position) > SightData.ROPE * 3: let_go()
 		return
 	var th: Dictionary = held.thing
 	# (you let go to fight)
@@ -288,7 +299,24 @@ static func _walk_round(P: Player, th: Dictionary, m: Vector2, dt: float) -> voi
 static func four_sides() -> Array: return [Vector2.RIGHT, Vector2.LEFT, Vector2.DOWN, Vector2.UP]
 
 
-static func slow() -> float: return GripData.CARRY if carrying() else 1.0
+static func slow() -> float: return GripData.CARRY if carrying() else SightData.DRAG if dragging() else 1.0
+
+
+## How whoever is tied moves: after you, while you have their rope.
+static func tow(e: Enemy) -> Vector2:
+	if not dragging() or held.who != e: return Vector2.ZERO
+	var d := Run.P.position - e.position
+	var over := d.length() - SightData.ROPE
+	if over <= 0: return Vector2.ZERO
+	e.rotation_face = lerp_angle(e.rotation_face, d.angle(), .1)
+	return d.normalized() * minf(over * 12, 260)
+
+
+## Which way you face with your hands on something (null: where you aim).
+static func facing():
+	if pushing(): return held.way.angle()
+	if dragging() and is_instance_valid(held.who): return (held.who.position - Run.P.position).angle()
+	return null
 
 
 # ---------------------------------------------------------------- drawing
@@ -353,6 +381,8 @@ class Words extends Node2D:
 		if get_parent().get_parent() != Run.zone or Run.quiet or Run.P == null or Conjure.is_open() or Run.talk_to != "grip": return
 		var key := {"key": Controls.prompt("interact")}
 		if Grip.pushing() and Grip.held.thing.has("spin"): _say(GripData.LET_GO, key, Grip.held.thing.at.call() + Vector2(0, 108))
+		elif Grip.dragging(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58))
+		elif Grip.target.get("what", "") == "drag" and not Grip.busy(): _say(SightData.DRAG_THEM, key, Grip.target.who.position + Vector2(0, -Grip.target.who.r - 22))
 		elif Grip.pushing(): _say(GripData.LET_GO, key, Run.P.position + Vector2(0, 58 if Grip.held.way.y < .5 else -46))
 		elif Grip.putting(): _say(GripData.HERE, key, Run.P.position + Vector2(0, 58))
 		elif Grip.carrying() and Grip.held.rock.has("prompt"):

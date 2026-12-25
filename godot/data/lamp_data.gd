@@ -74,7 +74,6 @@ const STEPS := {
 	"off": "Old Wick will wait for you at his lamp. Tell him when you want to try again.",
 }
 const DAYLIGHT := "The light slips down into the ground. In the dark you might see where it goes."
-const COLD_LINE := "Still cold"
 const FIRST_RUN := "Something drank it. Did you see where it went?"
 const HUM := "The grate hums. Something below has smelled your magic."
 const RISE := "They come up for the light."

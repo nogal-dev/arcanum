@@ -8,6 +8,7 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 ## The kind of creature, creatures and people alike.
 static func kind(type: String) -> Dictionary:
 	if DeepData.FOES.has(type): return DeepData.FOES[type]
+	if DoorData.FOES.has(type): return DoorData.FOES[type]
 	if LampData.FOES.has(type): return LampData.FOES[type]
 	return BanditData.KINDS[type] if BanditData.KINDS.has(type) else WorldData.ENEMIES[type]
 
@@ -108,6 +109,9 @@ static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -
 		var e := Enemy.make(kinds[k], where, lvl, "elite" if kinds[k] == "chief" else "normal")
 		e.role = role
 		e.camp = zone_id
+		# the sentry and the archers look out, the rest into the fire or about the camp
+		var out_ := role in ["watch", "edge"]
+		Sight.give(e, (where - fire).angle() if out_ else (gate - where).angle() if role in ["tents", "tent"] else (fire - where).angle(), .85 if out_ else .5)
 		if kinds[k] == "cultist" and c.has("cult"):
 			e.def = e.def.duplicate(true)
 			for atk in e.def.attacks: atk.el = c.cult
@@ -125,6 +129,20 @@ static func friendly(zone_id: String) -> bool:
 	return _friendly[2]
 
 
+## One of those who like you, and whom you haven't struck.
+static func is_friend(e: Enemy) -> bool: return not e.provoked and (friendly(Save.d.zone) or (e.camp == OpenDoor.CAMP and OpenDoor.dealt()))
+static func forget() -> void: _friendly = [-1e9, "", false]
+
+
+## The alarm of a camp, raised by something other than seeing you.
+static func alarm(camp: String) -> void:
+	if float(_alarm.get(camp, -1.0)) < 0: _alarm[camp] = Run.time
+static func quiet(camp: String) -> void: _alarm.erase(camp)
+static func alarmed(camp: String) -> bool: return float(_alarm.get(camp, -1.0)) >= 0
+## How long ago.
+static func since_alarm(camp: String) -> float: return Run.time - float(_alarm.get(camp, Run.time))
+
+
 static func _friendly_now(zone_id: String) -> bool:
 	return Karma.view(zone_id, BanditData.FACTION)[1] == BanditData.FRIENDLY and Karma.tally(zone_id, BanditData.FACTION).fame >= KarmaData.FAME[-2][0]
 
@@ -132,6 +150,7 @@ static func _friendly_now(zone_id: String) -> bool:
 ## One frame of a person's mind before the creatures' own. True when it has done everything this frame.
 static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 	var P := Run.P
+	if OpenDoor.mind(e, dt, zone): return true
 	# the assassin: faint until you are near, or it has struck
 	if e.def.get("hidden", false) and e.hidden_t >= 0:
 		e.hidden_t = -1.0 if (e.aggro and d < BanditData.HIDDEN_NEAR) or e.hp < e.max else 0.0
@@ -141,7 +160,7 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 		if d > BanditData.YIELD_LEAVE: _away(e)
 		return true
 	if e.yielded == "tied":
-		e.move(dt, Vector2.ZERO, zone)
+		e.move(dt, Grip.tow(e), zone)
 		return true
 	if e.yielded == "going":
 		e.fade -= dt * .8
@@ -154,8 +173,9 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 		var raised: float = _alarm.get(e.camp, -1.0)
 		if e.aggro and raised < 0:
 			_alarm[e.camp] = Run.time
-			var inside: bool = P.position.distance_to(camp_at(e.camp)) < BanditData.INSIDE * TroubleArt.TILE
-			var lines: Array = BanditData.ALARM_LINES if inside else BanditData.AMBUSH_LINES
+			var at = camp_at(e.camp)
+			var inside: bool = at != null and P.position.distance_to(at) < BanditData.INSIDE * TroubleArt.TILE
+			var lines: Array = BanditData.ALARM_LINES if inside else BanditData.AMBUSH_LINES if at != null else DoorWords.ALARM
 			e.say(T(lines[floori(Run.rand() * lines.size()) % lines.size()]))
 		elif not e.aggro and raised >= 0 and Run.time - raised > BanditData.ALARM_DELAY and P.hp > 0 and d < 1300:
 			e.aggro = true
@@ -171,7 +191,7 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 			Run.toast(T("{name} yields. Go to them to decide what happens.").format({"name": e.shown_name()}), Color("#e8d8c0"))
 			return true
 	# outlaws who like you leave you alone, until you strike one
-	if not e.provoked and friendly(Save.d.zone):
+	if is_friend(e):
 		# one of the camp speaks at a time
 		if d < KarmaData.NEAR and Run.time - e.bark_at > KarmaData.BARK_GAP and Run.time - _camp_bark > BanditData.SAY_SECS + 1:
 			e.bark_at = Run.time
@@ -180,7 +200,10 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 		e.aggro = false
 		var h := Vector2(e.hx - e.x, e.hy - e.y)
 		e.move(dt, (h / h.length() * e.sp * .4) if h.length() > 20 else Vector2.ZERO, zone)
+		if not e.wits.is_empty(): e.rotation_face = lerp_angle(e.rotation_face, h.angle() if h.length() > 20 else float(e.wits.face), dt * 4)
 		return true
+	# whoever hasn't noticed you goes by their eyes and ears (world/sight.gd)
+	if not e.wits.is_empty() and not e.aggro: return Sight.mind(e, dt, zone)
 	return false
 
 
@@ -218,13 +241,15 @@ static func talk(close: Callable) -> Dictionary:
 ## What you chose for them.
 static func choose(e: Enemy, o: Dictionary) -> void:
 	var z: String = Save.d.zone
-	Karma.shift(o.karma)
-	Karma.word(z, o.word, o.n, BanditData.FACTION, o.get("all", false))
+	# (eleven people in one night: each counts for less, but the one by the door)
+	var k := DoorData.SHARE if e.camp == OpenDoor.CAMP and e.role != "rook" else 1.0
+	Karma.shift(o.karma * k)
+	Karma.word(z, o.word, o.n * k, BanditData.FACTION, o.get("all", false))
 	if o == BanditData.SPARE:
 		e.yielded = "going"
 		e.fade = 1.0
 		# (what they know of the roads, for letting them go)
-		var news := Rumours.from_foe() if e.def.id != "cultist" else ""
+		var news := Rumours.from_foe() if e.def.id != "cultist" and e.role != "rook" else ""
 		e.say(news if news != "" else T(BanditData.SPARE_LINE))
 		Guild.on_spared(e)
 	elif o == BanditData.BIND:
@@ -243,6 +268,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 
 ## A camp whose last fighter is down, tied or gone is broken.
 static func camp_check(gone: Enemy) -> void:
+	if gone.camp == OpenDoor.CAMP: return OpenDoor.out(gone)
 	if gone.camp == "" or broken(gone.camp): return
 	for o in Run.E:
 		if o != gone and o.camp == gone.camp and o.hp > 0 and o.yielded in ["", "asking"]: return

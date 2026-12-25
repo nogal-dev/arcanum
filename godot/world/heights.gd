@@ -325,7 +325,7 @@ static func _linked(zone: Zone, e: Vector2, to: Vector2) -> Vector2:
 	if _frame != Engine.get_physics_frames():
 		_frame = Engine.get_physics_frames()
 		if _queue.is_empty():
-			var c := _own_square(zone, to)
+			var c := _joined_square(zone, _own_square(zone, to), to, W, int(h.h))
 			if c != _flow_from:
 				_flow_from = c
 				_next.resize(W * int(h.h))
@@ -338,7 +338,8 @@ static func _linked(zone: Zone, e: Vector2, to: Vector2) -> Vector2:
 	var c := _own_square(zone, e)
 	var best := c
 	var bd := _dist[c.y * W + c.x]
-	if bd <= 0: return Vector2.ZERO
+	if bd < 0: return _beside(zone, e, W, int(h.h))
+	if bd == 0: return Vector2.ZERO
 	for d in [Vector2i(1, 0), Vector2i(-1, 0), Vector2i(0, 1), Vector2i(0, -1)]:
 		var n: Vector2i = c + d
 		if n.x < 0 or n.y < 0 or n.x >= W or n.y >= int(h.h): continue
@@ -351,6 +352,39 @@ static func _linked(zone: Zone, e: Vector2, to: Vector2) -> Vector2:
 	# (first to the middle of its own square, if it stands in another on whose middle there is a different level)
 	if best == c and c == _cell(zone, e): return Vector2.ZERO
 	return ((Vector2(best) + Vector2(.5, .5)) * TILE - e).normalized()
+
+
+## A square that something half fills joins none, and nobody could get to you there: the nearest one that does, on your level.
+static func _joined_square(zone: Zone, c: Vector2i, p: Vector2, W: int, H: int) -> Vector2i:
+	var L: PackedByteArray = zone.map.heights._links if zone.map.heights.has("_links") else zone.map.heights.links.to_utf8_buffer()
+	zone.map.heights._links = L
+	var joins := func(x: int, y: int) -> bool: return L[y * W + x] > 48 or (x > 0 and (L[y * W + x - 1] - 48) & 1) or (y > 0 and (L[(y - 1) * W + x] - 48) & 2)
+	if joins.call(c.x, c.y): return c
+	var best := c
+	var near := INF
+	var lv := _lv_at(zone, p)
+	for y in range(maxi(0, c.y - 2), mini(H, c.y + 3)):
+		for x in range(maxi(0, c.x - 2), mini(W, c.x + 3)):
+			var m := Vector2(x + .5, y + .5) * TILE
+			if m.distance_to(p) >= near or not joins.call(x, y) or _lv_at(zone, m) != lv: continue
+			near = m.distance_to(p)
+			best = Vector2i(x, y)
+	return best
+
+
+## From a square half taken up by something, which joins none: to the nearest one by it from which there is a way.
+static func _beside(zone: Zone, e: Vector2, W: int, H: int) -> Vector2:
+	var c := _cell(zone, e)
+	var lv := _lv_at(zone, e)
+	var to := e
+	var near := INF
+	for y in range(maxi(0, c.y - 2), mini(H, c.y + 3)):
+		for x in range(maxi(0, c.x - 2), mini(W, c.x + 3)):
+			var m := Vector2(x + .5, y + .5) * TILE
+			if _dist[y * W + x] < 0 or m.distance_to(e) >= near or _lv_at(zone, m) != lv: continue
+			near = m.distance_to(e)
+			to = m
+	return e.direction_to(to)
 
 
 static func _spread(links: PackedByteArray, h: Dictionary, W: int) -> void:

@@ -9,7 +9,7 @@ class_name PeopleData
 ## Where they stand in the book, in order. Someone in none of these has no page.
 const GROUPS := [
 	["Hollowmere", ["tobin", "maren", "pell"]],
-	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "ilse"]],
+	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "rook", "ilse"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
 	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna"]],
@@ -27,6 +27,7 @@ const WHERE := {
 	"dunstan": "Greystone Quarry",
 	"thora": "Greystone Quarry, at the barrier",
 	"jory": "Greystone Quarry, at the barrier",
+	"rook": "Greystone Quarry, by the mine's door",
 	"ilse": "Rimewater, near the well",
 	"porter": "Sunward Tower, at the door",
 	"master": "Sunward Tower, first floor up",
@@ -62,6 +63,7 @@ const WHO := {
 	"dunstan": [["", "A quarryman from Greystone. Keeps one eye on the hill."]],
 	"thora": [["", "The quarry master at Greystone. Gives the orders, and sleeps less than anybody."], ["done:mouths", "The quarry master at Greystone. She says the row's doors are open to me, any of them."]],
 	"jory": [["", "The apprentice at Greystone. Thin arms, a bucket in each hand, and always about to run."], ["done:mouths", "The apprentice at Greystone. He threw the first stone."]],
+	"rook": [["", "An outlaw with a stonecutter's apron. He knows where every staple in that door goes, and says I should ask Dunstan why."], ["tied", "He used to cut stone at Greystone. They have him tied to the wheel of a hay cart, waiting for the guards."], ["free", "He used to cut stone at Greystone. I let him go, and I don't think I've seen the last of him."], ["dead", "He used to cut stone at Greystone. Dunstan dug his grave, and wouldn't let anybody help."], ["deal", "He used to cut stone at Greystone. I gave him three nights in that mine, and I wasn't the one who paid for them."]],
 	"ilse": [["", "Fetches the water at Rimewater. That well is the whole hamlet's."]],
 	"porter": [["", "Keeps the door of the Sunward Tower, and says who climbs the stairs."]],
 	"master": [["", "Hands out the Order's work: people out there who need what we can do."]],
@@ -156,6 +158,7 @@ const QUESTS := {
 	"wire": ["He needs three holes that look at each other, and has never got them.", "The boatmen's lunch goes over the canal on a wire that ran through my three holes."],
 	"kilns": ["Her three kilns breathe each at its own pace, and need one breath for all three.", "They still breathe together. Tiles with my element's sheen keep the rain out of the canteen's soup."],
 	"hush": ["Somebody takes water from the spring without the keys. I have to shut the three of them, and listen.", "It was the shut mill, and all of them knew."],
+	"door": ["There is a light at night by the mine's door, the one they shut themselves. I have to go down there in the dark.", "A door they had shut twenty years ago, and somebody who knew how to open it."],
 	"mouths": ["Three mouths to shut, and a barrier to take down to the pit.", "They hold ten paces now, where they held fifty. And they threw the first stone themselves."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
@@ -221,6 +224,15 @@ const LOG := {
 	"hush:fix": ["I said a pipe had burst", "And the Wheel paid for a new one. Everyone in that yard knew it wasn't true."],
 	"wedges": ["We wetted his wedges", "Two buckets and five wedges, and the whole rock came down in one piece."],
 	"fetched": ["He came out after me", "Thora wanted to know why I was shutting the mouths. So did he."],
+	"dusk": ["We waited for the dark together", "At the stakes, without saying much. He was afraid of what he'd see."],
+	"door_unseen": ["Nobody saw me", "Eight people up there with a pick in their hands, waiting for a shout that never came."],
+	"door_seen": ["They came down for me", "They hadn't set foot there in twenty years, and they came down running."],
+	"door_deal": ["I told her there was nobody", "Old fires, I said. She thanked me."],
+	"turned": ["What came up through that door", "Three nights, and the door stayed open behind them. Ansel was by the stakes. I had said that there was nobody."],
+	"free": ["I let him go", "Two whistles, or a nod, and he was gone. He left the crate behind."],
+	"tied": ["I tied him up", "All he asked was not to be left with Dunstan."],
+	"dead": ["I killed him by the door", "With his hands in the air."],
+	"deal": ["I gave him three nights", "Half of what comes out is mine, and nobody hears of it."],
 	"stamp": ["The stamp on the collar", "The pipe had been cut with a tool from the workshops. The avenue was opened, and I went through first."],
 }
 ## The chisels, step by step.

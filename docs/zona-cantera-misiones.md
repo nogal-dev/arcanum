@@ -1,6 +1,6 @@
 # Las misiones de la cantera, paso a paso (aprobadas el 25 de diciembre)
 
-Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construida, la primera: «Tres bocas» (v0.117).** Lo que cambió al hacerla está al final de su apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
+Desarrolla lo que ya le gustaba al dueño en `zona-cantera.md`. El plan está aprobado entero, con las muertes y el trato de Rook. **Construidas, las dos primeras: «Tres bocas» (v0.117) y «La puerta abierta» (v0.118).** Lo que cambió al hacerlas está al final de cada apartado. Lo nuevo va marcado con (nuevo). Nombres, medidas y frases son provisionales; en el juego irán en inglés.
 
 ![Dónde pasa cada cosa](zonas/cantera-misiones.jpg)
 
@@ -83,7 +83,7 @@ Los canteros sueltan los carros y se quedan con las manos en la cabeza. Una se p
 - **Un cuenco caliente al día:** toda la vida, y maestría y experiencia dobles durante cuatro minutos, como dormir en la posada.
 - **Cada casa tiene una cosa que mirar.** En la de Dunstan, cuatro ganchos para lámparas y ninguna lámpara: anuncia a los cuatro que bajaron.
 - **Nadie muere en esta.** Los canteros caen y se levantan.
-- **La grúa es provisional,** dibujada por código, hasta que llegue la del Cartógrafo. La oveja que se oye en la galería espera a la v0.120, con los secretos.
+- **La grúa es la del Cartógrafo desde la v0.118.** La oveja que se oye en la galería espera a la v0.120, con los secretos.
 
 ## 2. «La puerta abierta»
 
@@ -134,6 +134,24 @@ Salen de la misma noche, y tener uno es no tener el otro:
 - **El latido** (maldito: aceptas el trato). Un trozo de mineral tibio que late cada cuatro segundos; lo oyes y lo ves brillar en el cinturón. **Lo que lances justo en el latido no te cuesta maná.** Solo vale para lo que se lanza de una vez, no para lo que se mantiene.
 
 Ninguno hace más daño ni resuelve nada de la mina. El canario avisa allí de los techos, que es para lo que lo hicieron, pero hay que correr igual.
+
+### Lo que cambió al construirla (v0.118)
+
+- **Son doce y el que se escapa,** y no diez: el escalón de arriba pedía uno que lo recorriera, y es quien cuida la escala de cuerda. Si ya rompiste su campamento, son siete.
+- **El primero con el que te cruzas es el que recorre el escalón,** solo y con farol. Va y viene desde la barrera hasta pasada la mina, así que la mitad del tiempo lo ves de espaldas: ahí se aprende a coger a alguien por detrás. También se puede esperar a que se aleje y pasar pegado a la pared.
+- **La hoguera del este está entre la barrera y la mina.** Al principio estaba más abajo, y yendo recto por el escalón se llegaba a la espalda de Rook en diez segundos sin cruzarse con nadie. Ahora hay que dar la vuelta por lo oscuro o apagarla.
+- **El que hace la ronda se asoma a ver a Rook.** Si alguien de los suyos está mirando al que vas a coger, el botón lo avisa: «Alguien lo vería». Puedes hacerlo igual, y salta la alarma.
+- **La vigía está sobre un bloque con el farol grande,** y no en la grúa: desde la grúa no se ve el fondo.
+- **No hace falta la rampa.** Ansel te lo dice: se puede bajar del escalón por donde esté oscuro, y se oye al caer.
+- **Los dudosos van de uno en uno.** Primero miran, luego uno viene a ver, y la alarma es lo último.
+- **Quien cae en la carga se desangra** si no hay nadie con él. Vale con que te quedes tú a su lado; otro cantero solo sirve si no tiene a nadie delante. Una flecha roja dice dónde está. Ganando rápido lo normal es que no muera nadie; si no haces nada, mueren los cuatro.
+- **Berit no baja.** Se queda guardando la puerta con una escoba.
+- **Rook vuelca el cajón** por el agujero si salta la alarma, y se sienta encima a esperarte. Por eso solo queda medio.
+- **La puerta de la mina** queda con un hueco para ti, y con el trato sigue abierta de par en par.
+- **La barrera, si aceptas el trato,** amanece a los tres días con dos tramos rotos, y Ansel en la trinchera.
+- **Las familias que vuelven** son Hedda y Wilmot, cada una con su casa y su ropa tendida.
+- **Los dos artefactos esperan a la v0.120,** con el cinturón. Tu mitad del cajón ya la puedes recoger tras el carro viejo, y late en la mochila sin hacer nada todavía.
+- **Siguen por código** la escala de cuerda y las tumbas (un montón de piedras del Cartógrafo, sin martillo).
 
 ## 3. «Un montón de piedras»
 
@@ -236,7 +254,7 @@ El cinturón de la página «Yo» del libro, con **un gancho.** Primero puede qu
 | Versión | Qué trae | Qué le falta |
 |---|---|---|
 | **v0.117** | La gente de la fila y sus casas por dentro, las tres bocas, bajar la barrera, la primera piedra | La barrera, los canteros y la grúa, que está haciendo el Cartógrafo |
-| **v0.118** | Cómo ven los bandidos, en todos los campamentos; la noche, Rook y el trato | La vigía con farol |
+| **v0.118** | Cómo ven los bandidos, en todos los campamentos; la noche, Rook y el trato | Hecha. Quedan la escala y la tumba con su martillo |
 | **v0.119** | El Coloso, la cantera en marcha, la vagoneta | Las piezas del Coloso |
 | **v0.120** | Signe, la galería, la oveja, los secretos, el cinturón y los tres artefactos | La lista de abajo |
 | **v0.121** | El umbral de la capital | El bloque enorme y las cuñas |

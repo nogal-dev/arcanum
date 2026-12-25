@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 
 const keys = new Set();
-for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush', 'homes', 'quarry'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
+for (const line of ['strings', 'bestiary', 'people', 'rumours', 'hush', 'homes', 'quarry', 'door'].flatMap(f => fs.readFileSync(`godot/i18n/${f}.csv`, 'utf8').replace(/\r\n/g, '\n').split('\n').slice(1))) {
   if (!line.trim()) continue;
   const m = line.match(/^"((?:[^"]|"")*)"/) || line.match(/^([^,]*)/);
   keys.add(m[1].replace(/""/g, '"'));
@@ -38,7 +38,7 @@ for (const m of fs.readFileSync('godot/data/people_data.gd', 'utf8').matchAll(/^
 // what creatures are made of (world/natures.gd): every sentence or word that starts with a capital
 for (const m of fs.readFileSync('godot/data/nature_data.gd', 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z][^"]*)"/g)) used.set(w[1], 'nature_data');
 // the big buildings and their commissions: every sentence that starts with a capital
-for (const f of ['hall_data', 'glass_data', 'proof_data', 'wire_data', 'kiln_data', 'start_data', 'hush_words', 'home_data', 'quarry_words', 'burrow_data']) for (const m of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z](?:[^"\\]|\\.)*)"/g)) used.set(w[1].replace(/\\"/g, '"'), f);
+for (const f of ['hall_data', 'glass_data', 'proof_data', 'wire_data', 'kiln_data', 'start_data', 'hush_words', 'home_data', 'quarry_words', 'burrow_data', 'door_words', 'sight_data']) for (const m of fs.readFileSync(`godot/data/${f}.gd`, 'utf8').matchAll(/^[^#\n]*$/gm)) for (const w of m[0].matchAll(/"([A-Z](?:[^"\\]|\\.)*)"/g)) used.set(w[1].replace(/\\"/g, '"'), f);
 // creature names, kinds of control, seals (shown through tr(variable))
 const wd = fs.readFileSync('godot/data/world_data.gd', 'utf8').replace(/\r\n/g, '\n');
 const block = (src, name) => { const i = src.indexOf(`const ${name} := {`); return src.slice(i, src.indexOf('\n}', i)); };
@@ -98,6 +98,20 @@ const spd = fs.readFileSync('godot/data/spell_data.gd', 'utf8').replace(/\r\n/g,
 for (const m of block(spd, 'NAMES').matchAll(/"\w+": "([^"]+)"/g)) used.set(m[1], 'spell_data NAMES');
 for (const m of spd.slice(spd.indexOf('const MANY'), spd.indexOf('}', spd.indexOf('const MANY'))).matchAll(/: "([^"]+)"/g)) used.set(m[1], 'spell_data MANY');
 for (const m of spd.matchAll(/^const [A-Z_]+ := "([^"]+)"/gm)) used.set(m[1], 'spell_data');
+// and a net for whatever the lists above don't know: any phrase in the code without a row (v0.118: six had slipped by)
+const NOT_TEXT = /res:\/\/|shader|uniform|https?:|\[\/?(b|i|color|font_size)\b|^%d|^LB \/ RB|, floor \d$/;
+// (the papers have their line breaks inside the row)
+const rows = new Set(fs.readdirSync('godot/i18n').filter(f => f.endsWith('.csv')).flatMap(f => [...fs.readFileSync(`godot/i18n/${f}`, 'utf8').replace(/\r\n/g, '\n').matchAll(/(?:^|\n)"((?:[^"]|"")*)",/g)].map(m => m[1].replace(/""/g, '"').replace(/\n/g, '\\n'))));
+const net = d => { for (const f of fs.readdirSync(d)) {
+  const p = path.join(d, f);
+  if (fs.statSync(p).isDirectory()) { if (!/^(\.godot|tests|assets|i18n)$/.test(f)) net(p); continue; }
+  if (!p.endsWith('.gd') || /debug_panel|icons_data|names(_data)?\.gd/.test(p)) continue;
+  for (const l of fs.readFileSync(p, 'utf8').split(/\r?\n/)) if (!/^\s*#|\bprint\(|push_(error|warning)|printerr|assert\(/.test(l)) for (const m of l.matchAll(/"((?:[^"\\]|\\.)*)"/g)) {
+    const t = m[1].replace(/\\"/g, '"');
+    if (/ /.test(t) && (t.match(/[A-Za-z']{2,}/g) || []).length > 1 && !NOT_TEXT.test(t) && !keys.has(t) && !rows.has(t)) used.set(t, p);
+  }
+} };
+net('godot');
 const missing = [...used].filter(([k]) => !keys.has(k));
 for (const [k, p] of missing) console.log(`${JSON.stringify(k)}  (${p})`);
 console.log(`\n${used.size} strings in use, ${missing.length} without a translation.`);

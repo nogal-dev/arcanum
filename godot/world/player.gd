@@ -279,6 +279,7 @@ func land(n: int) -> void:
 	edge_t = 0.0
 	var dmg := Heights.fall_damage(n, max)
 	Run.ring(x, y, 26 + 10 * n, Color("#c8b89a"), .35)
+	Sight.hear(position, SightData.FALL * n)
 	if dmg <= 0: return
 	hp = maxf(0, hp - dmg)
 	Run.txt(x, y - 18, str(roundi(dmg)), Color("#ff8080"))
@@ -303,7 +304,8 @@ func _process(dt: float) -> void:
 			Run.book_pages -= 1
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
-	_look.rotation = (Grip.held.way.angle() if Grip.pushing() else (aim - position).angle()) + PI / 2
+	var hold = Grip.facing()
+	_look.rotation = (hold if hold != null else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
 	_carry_book(dt, held)
@@ -347,7 +349,7 @@ func _pick_pose(dt: float) -> void:
 	var v := pose_var
 	if Grip.busy():
 		# both hands on it (Cartographer v997), one and then the other a little ahead as you step
-		want = "push" if Grip.pushing() else "carry"
+		want = "carry" if Grip.carrying() else "push"
 		_hand_step = 0.0 if position.distance_to(_hand_at) < .2 else _hand_step + dt
 		_hand_at = position
 		var second := fmod(_hand_step, STRIDE * 2) >= STRIDE

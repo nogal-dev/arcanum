@@ -40,6 +40,7 @@ static func razed() -> bool: return Troubles.state("rockslide") != null and Trou
 ## How many of a pack are left (Creatures.populate): each lives off the heat of a mouth, and goes when it is shut.
 static func pack(zone_id: String, i: int, n: int) -> int:
 	if zone_id != QuarryData.ZONE: return n
+	if OpenDoor.night(): return 0
 	for id in QuarryData.PACKS:
 		if QuarryData.PACKS[id].has(i): return 0 if state() == "held" or mouth(id) == "whole" else ceili(n / 2.0) if mouth(id) == "half" else n
 	return n
@@ -52,6 +53,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	Mates.clear()
 	QuarryHomes.lay(zone)
 	if zone.id != QuarryData.ZONE: return
+	OpenDoor.time_passes()
 	var q: Dictionary = zone.map.quest
 	w = {"world": world, "zone": zone, "mouths": {}, "gates": [], "units": [], "corners": [], "march": {}, "crane": {}, "crack": {}, "cool": {}, "debris": [], "clock": 0.0, "lead": false, "fetch": 0.0, "t": 0.0}
 	for i in 3:
@@ -82,7 +84,7 @@ static func _people(world: GameWorld, zone: Zone) -> void:
 		var post: Array = QuarryData.POSTS[line()][id]
 		var at := sq(post)
 		# (Dunstan is still by his cart until the road is clear, and there he waits for you to follow him up)
-		if id == "dunstan" and Troubles.state("rockslide") == null and state() == "": continue
+		if id == "dunstan" and Troubles.state("rockslide") == null and state() == "" or OpenDoor.fell(id): continue
 		if id == "dunstan" and leads(): at = Run.people.dunstan.at if Run.people.has("dunstan") else at
 		var m := Mates.add(world, Mate.make(id, at, load("res://assets/people/quarry/%s.png" % id), lvl))
 		m.look = deg_to_rad(post[2])
@@ -817,7 +819,7 @@ static func update(dt: float) -> void:
 		if Run.people.has(m.id):
 			Run.people[m.id].at = m.position
 			Run.people[m.id].to = m.position
-		if not marching() and m.mind in ["go", "stay"] and m.holds != "buckets" and not (m.id == "dunstan" and w.lead) and m.position.distance_to(m.home) > 300 and m.position.distance_to(Run.P.position) > 760:
+		if not marching() and not OpenDoor.charging() and m.mind in ["go", "stay"] and m.holds != "buckets" and not (m.id == "dunstan" and w.lead) and m.position.distance_to(m.home) > 300 and m.position.distance_to(Run.P.position) > 760:
 			m.position = m.home
 			m.mind = "stay"
 			m.to = []
@@ -862,7 +864,9 @@ static func _fetch(_dt: float) -> void:
 ## Those of the zone who are here as mates (ZoneMarks draws only their names), and those you can't talk to now.
 static func mate(id: String) -> Mate: return Mates.by(id) if on() else null
 static func absent(id: String, zone: Zone) -> bool:
-	if zone == null or zone.id != QuarryData.ZONE or not QuarryData.PEOPLE.has(id): return false
+	if zone == null or zone.id != QuarryData.ZONE: return false
+	if not QuarryData.PEOPLE.has(id): return OpenDoor.absent(id)
+	if OpenDoor.charging(): return true
 	var m := Mates.by(id)
 	return (m == null and id != "dunstan") or (m != null and (marching() or not m.standing() or m.fear > 0 or m.mind in ["go", "work"] or (m.foe != null and m.foe.aggro)))
 
@@ -962,7 +966,9 @@ func _draw_unit(q: Dictionary) -> void:
 	var how := "whole"
 	# what a poor journey left: one stretch with its stakes gone, and Dunstan's front door in another
 	if Quarry.line() == 2 and Quarry._d().carts == 1 and q.s == 1: how = "damaged"
-	if Quarry.line() == 2 and Quarry._d().carts <= 2 and q.s == w.units.size() - 1: return _draw_door(q)
+	# (or a night with nobody awake behind it: world/open_door.gd)
+	if Quarry.line() == 2 and OpenDoor.turned() and q.s in [1, 2]: how = "damaged"
+	if Quarry.line() == 2 and Quarry._d().carts <= 2 and q.s == w.units.size() - 3: return _draw_door(q)      # (the third from the end, he says)
 	_piece("barrier-%d-%s-%d" % [maxi(2, q.wide), how, 1 + int(q.s) % (3 if how == "whole" else 1)], q.c, q.out, Vector2(q.k * (.5 if q.wide == 1 else 1.0), 1))
 
 
@@ -1015,62 +1021,40 @@ func _draw_debris(q: Dictionary) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-## The shadow of the hanging block on the ground, which says where it would fall; and the block once it has.
+## One of the crane's parts, on its own axis.
+func _part(ci: CanvasItem, n: String, at: Vector2, a := 0.0, col := Color.WHITE, size := 1.0) -> void:
+	var t := pic("crane-" + n)
+	var axis := Vector2(QuarryData.CRANE_ART.axis[0], QuarryData.CRANE_ART.axis[1]) if n == "arm" else t.get_size() / 2
+	ci.draw_set_transform(at, a, Vector2.ONE * size * QuarryData.CRANE.arm / QuarryData.CRANE_ART.arm * QuarryData.T / 64.0)
+	ci.draw_texture(t, -axis, col)
+	ci.draw_set_transform(Vector2.ZERO)
+
+
+## What stands on the ground: its boards, the wheel you turn, the brake; and the shadows of what hangs over you.
 func _draw_crane_low() -> void:
 	var c: Dictionary = w.crane
 	if c.is_empty() or not _seen(c.foot, 1200): return
-	if not c.gone:
-		var at: Vector2 = c.at if c.drop >= 0 else Quarry.tip()
-		var near: bool = at.distance_to(Quarry.mark()) <= QuarryData.CRANE.near * QuarryData.T
-		var low := clampf(c.drop / QuarryData.FALLS, 0, 1) if c.drop >= 0 else 0.0
-		var s := lerpf(30, 38, low)
-		draw_set_transform(at, c.a)
-		draw_rect(Rect2(-s, -s * .7, s * 2, s * 1.4), Color(0, 0, 0, .34 + .2 * low + (.08 if near else 0.0)))
-		draw_set_transform(Vector2.ZERO)
+	_part(self, "base", c.foot)
+	_part(self, "wheel", c.foot + Vector2(4, 6), c.a * 6, Color(0, 0, 0, .3))
+	_part(self, "wheel", c.foot, c.a * 6)
+	Forge.pic(self, "lever-base", Quarry.lever())
+	Forge.pic(self, "lever-arm", Quarry.lever(), .8 if c.gone or c.drop >= 0 else -.8)
+	_part(self, "arm", c.foot + Vector2(10, 15), c.a, Color(0, 0, 0, .24))
+	if c.gone: return
+	var low := clampf(c.drop / QuarryData.FALLS, 0, 1) if c.drop >= 0 else 0.0
+	_part(self, "load", (c.at if c.drop >= 0 else Quarry.tip()) + Vector2(10, 15) * (1 - low * low), c.a, Color(0, 0, 0, .34 + .2 * low))
 
 
-## The crane itself, over everyone's heads. (A stand-in: the Cartographer is making it.)
+## The crane's arm and what hangs from it, over everyone's heads.
 func _draw_over() -> void:
 	if get_parent() != Run.zone or w.is_empty(): return
 	Mates.draw_stones(_over)
 	var c: Dictionary = w.crane
 	if c.is_empty() or not _seen(c.foot, 1200): return
-	var L := _over
-	var u := Vector2.from_angle(c.a)
-	var n := u.orthogonal()
-	var T_ := QuarryData.T
-	var foot: Vector2 = c.foot
-	var end: Vector2 = foot + u * QuarryData.CRANE.arm * T_
-	L.draw_line(foot - u * 50 + Vector2(8, 12), end + Vector2(8, 12), Color(0, 0, 0, .2), 14)
-	for z in [[19, "#1d140c"], [14, "#7c5830"], [5, "#a07848"]]: L.draw_line(foot - u * 50, end, Color(z[1]), z[0] * .8)
-	for s in [-1, 1]: L.draw_line(foot + n * s * 20, foot + u * 150, Color("#1d140c"), 7)
-	for s in [-1, 1]: L.draw_line(foot + n * s * 20, foot + u * 150, Color("#8a6438"), 4)
-	# the wheel at its foot, that you turn
-	L.draw_circle(foot, 25, Color("#1d140c"))
-	L.draw_circle(foot, 22, Color("#8a6438"))
-	L.draw_circle(foot, 13, Color("#6b4a28"))
-	for i in 6: L.draw_line(foot + Vector2.from_angle(c.a * 6 + i * TAU / 6) * 6, foot + Vector2.from_angle(c.a * 6 + i * TAU / 6) * 33, Color("#1d140c"), 7)
-	for i in 6: L.draw_line(foot + Vector2.from_angle(c.a * 6 + i * TAU / 6) * 6, foot + Vector2.from_angle(c.a * 6 + i * TAU / 6) * 32, Color("#a07848"), 4)
-	L.draw_circle(foot, 7, Color("#3a3d44"))
-	var lv := Quarry.lever()
-	L.draw_circle(lv, 9, Color("#1d140c"))
-	L.draw_circle(lv, 7, Color("#5b5f68"))
-	L.draw_line(lv, lv + (Vector2(20, -14) if c.gone or c.drop >= 0 else Vector2(-20, -14)), Color("#1d140c"), 7)
-	L.draw_line(lv, lv + (Vector2(20, -14) if c.gone or c.drop >= 0 else Vector2(-20, -14)), Color("#a8adb5"), 4)
-	L.draw_circle(end, 8, Color("#3a3d44"))
-	if c.gone: return
-	var at: Vector2 = c.at if c.drop >= 0 else end
 	var fall := clampf(c.drop / QuarryData.FALLS, 0, 1) if c.drop >= 0 else 0.0
-	var k := 1.12 - .3 * fall * fall
-	L.draw_set_transform(at, c.a, Vector2.ONE * k)
-	L.draw_rect(Rect2(-36, -26, 72, 52), Color("#221e1b"))
-	L.draw_rect(Rect2(-33, -23, 66, 46), Color("#8d8676"))
-	L.draw_rect(Rect2(-28, -18, 56, 36), Color("#aaa290"))
-	if c.drop < 0:
-		for s in [-1, 1]: L.draw_line(Vector2(s * 30, -26), Vector2(s * 30, 26), Color("#3b2c1a"), 5)
-		for s in [-1, 1]: L.draw_line(Vector2(s * 30, 0), Vector2.ZERO, Color("#c0a068"), 3)
-		L.draw_circle(Vector2.ZERO, 6, Color("#3a3d44"))
-	L.draw_set_transform(Vector2.ZERO)
+	if not c.gone: _part(_over, "load", c.at if c.drop >= 0 else Quarry.tip(), c.a, Color.WHITE, 1.0 - .2 * fall * fall)
+	_part(_over, "arm", c.foot, c.a)
+	_part(_over, "hook", Quarry.tip(), c.a)
 
 
 static func draw_cart(m: Mate) -> void:

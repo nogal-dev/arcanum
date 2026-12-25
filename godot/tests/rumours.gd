@@ -241,7 +241,7 @@ func _told() -> void:
 	for i in 4:
 		var w := Rumours.from_foe()
 		if w != "": told.append(w)
-	t.check(told.size() == 1 and Rumours.known("rock") and not Rumours.known("lookout"), "an outlaw tells you what they know (%d)" % told.size())
+	t.check(told.size() == 2 and Rumours.known("rock") and Rumours.known("staples") and not Rumours.known("lookout"), "an outlaw tells you what they know (%d)" % told.size())
 	Save.d.ways = {"gallows": 1.0}
 	t.check(Rumours.from_foe() != "" and Rumours.known("lookout"), "and of Gallows Crag once you know the way there")
 	t.check(Rumours.from_foe() == "", "and then they have nothing left to tell")

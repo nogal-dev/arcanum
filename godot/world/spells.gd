@@ -463,6 +463,7 @@ static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw
 		s.j += 1
 	# once the lance has reached its full length
 	s.finish = func():
+		Sight.noise(Vector2(x2, y2), el)
 		if el == "lightning":
 			# forks at the tip, to up to two more creatures nearby
 			var done: Array = s.got.duplicate()
@@ -710,6 +711,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 		"orbit": _orbit(ch, el, base, mods, c, dt)
 		_: _aura(ch, el, base, mods, c)
 	Run.fx_ctx = {}
+	Sight.noise(P.position, el)
 
 
 static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, ca: float, sa: float, dt: float) -> void:
@@ -901,6 +903,7 @@ static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.
 	# from you, or where you aimed with the Distance rune (v0.69)
 	var o: Vector2 = mods.get("at", P.position)
 	R = minf(R, Kilns.flame(o))
+	Sight.noise(o, el)
 	var cx := o.x
 	var cy := o.y
 	if M("nova", "Implode"):
@@ -1117,6 +1120,7 @@ static func update_spells(dt: float) -> void:
 		if p.team == "player" and p.life <= 0 and p.form == "orb" and not p.child and not p.get("ended", false):
 			p.ended = true
 			trail(p.el, p.mods, p.x, p.y)
+			Sight.noise(Vector2(p.x, p.y), p.el)
 		if p.team == "player" and p.life <= 0 and p.zone and not p.zoned and not p.child:
 			p.zoned = true
 			spawn_zone(p, p.x, p.y)
@@ -1178,7 +1182,9 @@ static func update_spells(dt: float) -> void:
 				Combat.hit_player(w.dmg, w.el, "wave", w)
 		if w.dist >= w.max:
 			if w.team == "enemy" and w.hit.is_empty() and w.near < 40: Combat.dodged(w.el, "wave", false, w.get("who", ""))
-			if w.team == "player" and not w.back: trail(w.el, w.mods, w.x, w.y)
+			if w.team == "player" and not w.back:
+				trail(w.el, w.mods, w.x, w.y)
+				Sight.noise(Vector2(w.x, w.y), w.el)
 			if w.crash and w.team == "player":
 				Run.ring(w.x, w.y, 60, c)
 				for e in Run.enemies_near(w.x, w.y, 60): Combat.hit_enemy(e, w.dmg * .5, w.el, wm, {"form": "wave", "no_proc": true})
@@ -1215,6 +1221,7 @@ static func erupt(r: Dictionary) -> void:
 	Run.ring(r.x, r.y, r.r, C(r.el), .4)
 	var mods: Dictionary = r.mods if r.mods != null else ZERO
 	if r.team == "player":
+		Sight.noise(Vector2(r.x, r.y), r.el)
 		var got := Run.enemies_near(r.x, r.y, r.r)
 		for e in got: Combat.hit_enemy(e, r.dmg, r.el, mods, {"form": "trap"})
 		if r.dmg > 0: trail(r.el, r.mods, r.x, r.y)

@@ -36,7 +36,11 @@ var yield_rolled := false
 var provoked := false
 var hidden_t := 0.0
 var bark_at := -1e9
+## How they notice you, while they have not (world/sight.gd); empty for whoever goes by nearness alone.
+var wits := {}
 var fade := 1.0
+## How they are when nothing is up: "" standing, or another of their pictures ("sit" by a fire, "pick1", "cower").
+var pose := ""
 ## The sips of the capital (v0.96, world/lamps.gd): the element they last drank, and the lamp they are drinking (-1: none).
 var drank := ""
 var drinking := -1
@@ -145,7 +149,9 @@ func say(s: String) -> void:
 
 
 func _draw() -> void:
-	if _labels: _labels.queue_redraw()
+	if _labels:
+		if def.has("person"): _labels.z_index = (6 if _labels.z_as_relative else 8) if say_t > 0 else (1 if _labels.z_as_relative else 7)
+		_labels.queue_redraw()
 	if def.has("person"): return _draw_person()
 	if Forge.is_mother(self): return Forge.draw_mother(self)
 	if DeepHeart.is_it(self): return DeepHeart.draw_it(self)
@@ -159,19 +165,32 @@ func _draw() -> void:
 	draw_circle(Vector2.ZERO, r, Color("#bfe9ff") if frozen > 0 else (Color("#9a94b8") if stun > 0 else Color(def.c)))
 	draw_arc(Vector2.ZERO, r, 0, TAU, 32, ec, 2.0 if tier == "normal" else 4.0, true)
 	Icons.draw(self, a.form, Vector2.ZERO, r * 1.25, Color(1, 1, 1, .8))
+## Their picture now, among those they have (assets/people/foes): tied up they sit, walking they walk.
+func _picture() -> Texture2D:
+	var id: String = def.person
+	var p := pose
+	if yielded == "tied": p = "sit"
+	elif velocity.length() > 22: p = "walk%d" % (1 + int(Run.time * 4.4 + hx) % 2)
+	elif p == "sit" and (aggro or yielded != "" or wits.get("mood", "calm") != "calm"): p = ""
+	for f: String in [id + "-" + p if p != "" else id, id]:
+		if not _tex.has(f):
+			var path := "res://assets/people/foes/%s.png" % f
+			_tex[f] = load(path) if ResourceLoader.exists(path) else null
+		if _tex[f] != null: return _tex[f]
+	return null
+
+
 ## A person, from above (Cartographer sprites, facing up): turned toward you when fighting, toward where they go
 ## otherwise. Faint while hiding or slipping away; tied up with a rope ring.
 func _draw_person() -> void:
-	var id: String = def.person
-	if not _tex.has(id): _tex[id] = load("res://assets/people/foes/%s.png" % id)
 	var P := Run.P
-	var face := (P.position - position).angle() if P != null and (aggro or yielded == "asking") else (velocity.angle() if velocity.length() > 5 else rotation_face)
+	var face := (P.position - position).angle() if P != null and (aggro or (yielded == "asking" and not wits.get("quiet", false))) else (velocity.angle() if velocity.length() > 5 and wits.is_empty() else rotation_face)
 	rotation_face = face
 	var a := fade
 	if def.get("hidden", false) and hidden_t >= 0: a = .14
 	var s := Player.SPR * (1.3 if tier == "elite" else 1.0)
 	draw_set_transform(Vector2.ZERO, face + PI / 2, Vector2.ONE * s)
-	draw_texture(_tex[id], Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
+	draw_texture(_picture(), Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if yielded == "tied":
 		draw_arc(Vector2.ZERO, r + 2, 0, TAU, 24, Color("#a07a48"), 3, true)
@@ -213,11 +232,14 @@ func _person_labels(L: Node2D) -> void:
 			Look.wtext(L, Look.BODY, 13, tr("Press {key} to decide").format({"key": Controls.prompt("interact")}), Vector2(0, r + 32), Color("#ffd76a"))
 		return
 	if yielded != "": return
+	if not wits.is_empty(): Sight.draw_sign(L, self)
 	var si := 0
 	for k in st:
 		if st[k] > 0:
 			L.draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
 			si += 1
+	# (in the dark, nothing says where somebody is but their light)
+	if Sight.night and hp >= max and Sight.aware(self): return
 	L.draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
 	L.draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
 	if tier != "normal": Look.wtext(L, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)

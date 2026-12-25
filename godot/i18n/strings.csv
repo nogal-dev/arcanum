@@ -3254,3 +3254,8 @@ Upstairs in the capital,Upstairs in the capital,Las plantas de arriba
 Your room at the inn,Your room at the inn,Tu habitación en la posada
 "The belfry, with the old bell","The belfry, with the old bell","El campanario, con la campana vieja"
 "The belfry, with yours","The belfry, with yours","El campanario, con la tuya"
+Right click,Right click,Clic derecho
+Middle click,Middle click,Clic central
+"sometimes (30%) applies its status, with half its damage over time","sometimes (30%) applies its status, with half its damage over time","aplica su estado a veces (30%), con la mitad de su daño con el tiempo"
+"always applies its status, with half its damage over time","always applies its status, with half its damage over time","aplica siempre su estado, con la mitad de su daño con el tiempo"
+"always applies its status, at full strength","always applies its status, at full strength","aplica siempre su estado, con toda su fuerza"

@@ -84,11 +84,15 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 		var next := Run.dialog_next
 		Run.dialog_next = {}
 		return next
-	if npc_id == "foe": return Bandits.talk(close)
+	if npc_id == "foe" or npc_id == "night:rook":
+		var rook := OpenDoorTalk.rook(npc_id, close, reopen)
+		return rook if not rook.is_empty() else Bandits.talk(close)
 	if npc_id == "lamps:grate": return Lamps.under(close)
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
+	var door := OpenDoorTalk.talk(npc_id, n, close, reopen)
+	if not door.is_empty(): return door
 	var quarry := QuarryTalk.talk(npc_id, n, close, reopen)
 	if not quarry.is_empty(): return quarry
 	var hush := HushTalk.talk(npc_id, n, close, reopen)

@@ -21,6 +21,15 @@ static func wrap_all() -> void:
 		TranslationServer.add_translation(g)
 
 
+## Back to the plain tables, as the game closes: the engine frees them once scripts are already shut down, and one of these among them
+## broke it on the way out.
+static func unwrap_all() -> void:
+	for t: Translation in TranslationServer.get_translations():
+		if not t is Gendered: continue
+		TranslationServer.remove_translation(t)
+		TranslationServer.add_translation(t.base)
+
+
 ## Pick the form for the mage being played.
 static func pick(s: String) -> String:
 	if s.find("|") < 0: return s

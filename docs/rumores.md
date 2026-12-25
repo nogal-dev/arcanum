@@ -50,6 +50,7 @@ Las tres primeras son del dueño. Las otras dos las añado yo: la posada hace de
 - **Mudos la noche de las farolas,** y donde te tienen miedo de verdad no hay nadie en la calle.
 - **Por ahora no hay parejas en los caminos.** Los forajidos perdonados y los papeles cubren esa parte.
 - **Las cuatro marcas junto a una torre** (v0.114) llevan a la campana del mercado: medio plano viejo en la sala de lectura de Lorne, y Lorne, si le hablas. Los dos de la mesa de la azotea de la posada también cuentan lo que haya.
+- **La cantera** tiene dos: la barrera de Thora, en Hollowmere (v0.117), y «Una puerta que no se abre» (v0.118), que te cuenta un forajido si lo sueltas. Este sustituye a lo que decían antes de la mina, que ya la cuenta Harl. Con ellos son veintiuno.
 - **El molino parado** se cuenta desde la v0.111. **Los ahorros junto al río** esperan al dinero.
 
 ## Los primeros

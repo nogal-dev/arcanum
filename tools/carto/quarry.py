@@ -4,6 +4,7 @@ Usage: python tools/carto/quarry.py <cartografo.html> [tile...]  draws the zone,
        python tools/carto/quarry.py data                         only its data -> godot/zones/quarry.json
        python tools/carto/quarry.py plan                         a quick look at the plan -> test/quarry/plan.png
        python tools/carto/quarry.py <cartografo.html> bits        the pieces its missions change: mouths, wedges, carts -> godot/assets/quarry/
+       python tools/carto/quarry.py <cartografo.html> trade       what the trade works with (v1049+): the crane in parts, the crates of ore -> godot/assets/quarry/
 """
 import json, math, os, random, re, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -181,6 +182,11 @@ def grown():
             a, d = g.uniform(0, math.tau), lo + (hi - lo) * math.sqrt(g.random()); p = (x + math.cos(a) * d, y + math.sin(a) * d)
             if all(math.dist(p, o) > (.62 if t == 'reeds' else 1.1) for o in got): got.append(p); put(t, p[0] - .5, p[1] - .5, 0)
 grown()
+# where to hide at the pit's bottom, the night the mine's door is open (docs/zonas/cantera-noche.jpg): great blocks, cut and never taken up.
+# (added afterwards too, for the same reason: x, y, wide, long, turn)
+HIDE = [(67.6, 43.1, 2.8, 2, 10), (60, 46.6, 3, 2.1, 60), (64.4, 52.9, 3.2, 2.1, -18), (79.4, 48.5, 3.2, 2.1, 78), (78.6, 53.7, 3, 2, 80), (76, 65.3, 3, 2, 84), (85.4, 65.9, 3.1, 2, 25), (90, 53.4, 3, 2.2, 40), (94, 50.3, 2.9, 2, -28)]
+def on_block(p, q): a = math.radians(-q[4]); dx, dy = p[0] - q[0], p[1] - q[1]; return abs(dx * math.cos(a) - dy * math.sin(a)) < q[2] / 2 + .5 and abs(dx * math.sin(a) + dy * math.cos(a)) < q[3] / 2 + .5
+BLOCKS += [(*q, 0) for q in HIDE]; THINGS[:] = [o for o in THINGS if not any(on_block((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), q) for q in HIDE)]
 
 # ---- the pictures
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/quarry/'
@@ -191,10 +197,9 @@ def jobs():
     for d, c in ((2, 'none'), (3, 'none'), (2, 'ivy'), (3, 'ivy'), (1, 'none')):
         for i in range(4): ask(('wall', d, c, i), st('quarryWall', face='rough', len=40, drop=d, cover=c, seed=3 + i * 4))
     for i, q in enumerate(RAMPS): ask(('ramp', i), st('quarryRamp', width=q['w'], len=q['len'], drop=CUTS[q['cut']][1], rails=q['rails'], seed=i + 2))
-    ask('adit', st('quarryAdit', width=6, drop=3, face='rough', stage='forced', seed=6)); [ask(('hole', i), st('quarryBurrow', width=3, drop=2, face='rough', stage='open', seed=4 + i)) for i in range(3)]
+    [ask(('hole', i), st('quarryBurrow', width=3, drop=2, face='rough', stage='open', seed=4 + i)) for i in range(3)]
     for s in (3, 4):
         for v in (1, 2): ask(('heap', s, v), st('rubbleHeap', size=f'{s}x3', variant=v, seed=s + v))
-    for p in ('planks', 'board', 'staples', 'block'): ask(('bit', p), st('quarryAditBits', part=p, seed=5))
     for i in range(3): ask(('menhir', i), dict(doc=doc(5, 5, objs=[ob('glMenhir', 2, 2, i)], nols=1), opt=dict(px=BIG, bg='none')))
     import homes; [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
     everything = doc(W + 6, H + 6, objs=[path('mineRailL', 1.0, [(x + 3, y + 3) for x, y in q]) for q in RAILS] + THINGS); road = doc(W + 6, H + 6, objs=[path('paved', 4.4, [(x + 3, y + 3) for x, y in PAVED], sm=1)])
@@ -264,13 +269,11 @@ def compose(files, at, tile):
     dark = dict(C=.72, B=.84, A=1, O=.96)
     def piece(k, q, depth, at_lip, soft=1): im = get(k); u = unit(q['down']); d = depth / 2 - at_lip; pic.lay(shine(im, dark[q['cut']] * sun(q['down'], soft)), q['c'][0] + u[0] * d, q['c'][1] + u[1] * d, q['down'] - 90)
     for i, q in enumerate(HOLES): piece(('hole', i), q, 4, 1)
-    piece('adit', ADIT, 4, 1)
     for i, q in enumerate(RAMPS): piece(('ramp', i), q, q['len'], lip(CUTS[q['cut']][1], q['len']), .4)
     show(pic.im)
     for i, (q, drop) in enumerate(HILLS):
         if -FAR < s.inward(q).max(): s.dusk(q, 2.6 if i > 1 else 2, True); s.face(q, drop, walls_(drop, 'ivy' if i % 3 else 'none'), hill=True, seed=30 + i, dark=.92)
     pic.im = Image.fromarray(np.clip(s.im, 0, 255).astype('uint8'))
-    for p, a, b, t in (('planks', 68.4, 41.4, 24), ('board', 76.6, 40.8, -34), ('block', 67, 39.4, 12), ('staples', 74, 41.8, 60), ('block', 77.8, 39, 80), ('board', 70.6, 43, 8)): pic.lay(shine(get(('bit', p)), .86), a, b, t, cast=.08)
     for i, (a, b, c, d, t, m) in enumerate(BLOCKS): lv = level((a, b)); pic.lay(shine(block(c, d, i, m), (.74, .88, 1, 1)[lv]), a, b, t, cast=.42)
     for a, b, t, z, v in HEAPS: pic.lay(shine(get(('heap', z, v)), (.72, .84, .96, .96)[level((a, b))]), a, b, t, cast=.3)
     for i, (a, b) in enumerate(STONES): pic.lay(get(('menhir', i % 3)), a, b, (i * 47) % 50 - 25, cast=.9)
@@ -325,7 +328,7 @@ def data():
                           doors=[dict(zip('xy', X(T.place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in opened]
     # what its missions go by (world/quarry.gd): the creatures' mouths, the way the carts take down to the pit, the ramps
     way = smooth([(98.6, 114), (95.7, 110.8), (93.4, 106.4), (89, 102.6), TOP(r3), r3['c'], FOOT(r3), (96, 86.4), (105, 80), (110.6, 66), (109, 49), (105.4, 40), TOP(r4)], 8)
-    out['quest'] = dict(mouths=[[*X(h['c']), h['down']] for h in HOLES], route=[c for p in way for c in X(p)], ramps=[[*X(q['c']), q['down'], *X(TOP(q)), *X(FOOT(q))] for q in RAMPS])
+    out['quest'] = dict(mouths=[[*X(h['c']), h['down']] for h in HOLES], adit=[*X(ADIT['c']), ADIT['down']], route=[c for p in way for c in X(p)], ramps=[[*X(q['c']), q['down'], *X(TOP(q)), *X(FOOT(q))] for q in RAMPS])
     import reach; out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/quarry.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print(json.dumps(dict(spawns=[(U(x), U(y), n) for x, y, n in PACKS], boss=X(BOSS), dunstan=X(DUNSTAN), spawn=X(SPAWN), adit=X(ADIT['c']), camp=X(CAMP[:2]))))
 
@@ -336,8 +339,13 @@ def rooms():
         low, top = (Image.open(next(f)).convert('RGBA') for _ in range(2)); low.save(f"test/quarry/room-{h['id']}.png")
         top.crop((e, e, top.width - e, top.height - e)).resize(((h['w'] + 2) * PX, (h['h'] + 2) * PX), Image.LANCZOS).save(f"godot/assets/quarry/roof-{h['id']}.webp", 'WEBP', quality=90, method=4)
 
+def cold(im):
+    """A bonfire with its flames out and no glow: the game puts them in."""
+    a = np.asarray(im).astype(np.float32).copy(); hot = (a[..., 0] > 205) & (a[..., 0] > a[..., 2] + 60); a[hot, :3] = a[hot, :3] * [.16, .17, .26] + [10, 8, 8]; a[..., 3] = np.where(a[..., 3] < 200, 0, a[..., 3])
+    return Image.fromarray(a.clip(0, 255).astype('uint8'))
 def bits():
-    """The three mouths shut (whole: one rock over the rubble; half: rubble that leaves a gap), the wedges' rock, the carts."""
+    """The three mouths shut (whole: one rock over the rubble; half: rubble that leaves a gap), the wedges' rock, the carts; the mine's door, shut, forced and at work, with what was torn off it (the game lays them: v0.118)."""
+    tone = lambda im, k: Image.merge('RGBA', [*(c.point(lambda v: min(255, int(v * k))) for c in im.split()[:3]), im.split()[3]])
     out = 'godot/assets/quarry/'; os.makedirs(out, exist_ok=True); st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, shadow=False, **o)); j = []
     for i in range(3): j += [st('quarryBurrow', width=3, drop=2, face='rough', stage=s, seed=4 + i) for s in ('open', 'blocked', 'sealed')]
     j += [st('quarryCrack', stage=s, seed=4) for s in ('dry', 'swollen', 'fallen')] + [st('quarryCart', stage=s) for s in ('loaded', 'empty')]
@@ -346,9 +354,15 @@ def bits():
     wall += [(f'gate-{w}-{p}', st('quarryBarrierGate', width=w, stage='closed', part=p)) for w in (3, 4) for p in ('posts', 'frame')] + [('corner', st('quarryBarrierCorner'))]
     wall += [('washing', dict(doc=doc(9, 7, objs=[ob('clothesline', 3, 3, 0)], nols=1), opt=dict(px=BIG, bg='none', area=dict(x=2, y=2, w=5, h=3))))]
     wall += [(f'cart-{l}', st('quarryCart', load=l)) for l in ('stakes',)]
+    wall += [(f'adit-{s}', st('quarryAdit', width=6, drop=3, face='rough', stage=s, seed=6)) for s in ('closed', 'forced', 'working')] + [(f'adit-{p}', st('quarryAditBits', part=p, seed=5)) for p in ('planks', 'board', 'staples', 'block')]
+    one = lambda t, **k: dict(doc=doc(3, 3, objs=[dict(ob(t, 1, 1, 0), **k)], nols=1), opt=dict(px=BIG, bg='none'))
+    wall += [('fire', one('fire')), ('grave', one('cairn')), ('lamp-lit', one('mineLamp', mnl='lit')), ('lamp-out', one('mineLamp', mnl='out'))]
     for (n, _), p in zip(wall, T.draw(APP, [q for _, q in wall])):
-        im = Image.open(p).convert('RGBA'); print(n, im.width / BIG, im.height / BIG); im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=90)
-    f = [Image.open(p).convert('RGBA') for p in T.draw(APP, j)]; tone = lambda im, k: Image.merge('RGBA', [*(c.point(lambda v: min(255, int(v * k))) for c in im.split()[:3]), im.split()[3]])
+        im = Image.open(p).convert('RGBA'); im = tone(im, .724 if n in ('adit-closed', 'adit-forced', 'adit-working') else .86) if n.startswith('adit') else cold(im) if n == 'fire' else im; print(n, im.width / BIG, im.height / BIG); im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=90)
+    # the mine's door as they leave it afterwards: its blocks back, and between them a gap one person fits through
+    shut, wide = (Image.open(f'{out}adit-{s}.webp').convert('RGBA') for s in ('closed', 'forced')); w, h = shut.size; m = Image.new('L', shut.size, 0); a, b = 2.2 * PX, 3.75 * PX
+    r = random.Random(3); ImageDraw.Draw(m).polygon([(a + r.uniform(-4, 4), y) for y in range(int(1.18 * PX), h, 9)] + [(b + r.uniform(-4, 4), y) for y in range(h, int(1.18 * PX), -9)], fill=255); low = Image.new('L', shut.size, 0); low.paste(255, (0, 0, w, int(2.78 * PX))); shut.paste(wide, (0, 0), Image.composite(m, Image.new('L', shut.size, 0), low)); shut.save(f'{out}adit-gap.webp', 'WEBP', quality=90)
+    f = [Image.open(p).convert('RGBA') for p in T.draw(APP, j)]
     for i, q in enumerate(HOLES):
         k = .84 * (1 + .17 - .24 * sum(unit(q['down'])) / math.sqrt(2)); op, bl, se = f[i * 3:i * 3 + 3]; w, h = op.size
         # half shut: the rubble only up to a broken line, with the dark over it
@@ -356,6 +370,16 @@ def bits():
         half = op.copy(); half.paste(bl, (0, 0), Image.composite(bl.getchannel('A'), Image.new('L', op.size, 0), m)); whole = bl.copy(); whole.alpha_composite(se)
         for n, im in (('half', half), ('whole', whole)): tone(im, k).resize((w * PX // BIG, h * PX // BIG), Image.LANCZOS).save(f'{out}mouth-{i}-{n}.webp', 'WEBP', quality=90)
     for n, im in zip(('crack-dry', 'crack-swollen', 'crack-fallen', 'cart-loaded', 'cart-empty'), f[9:]): (tone(im, 1.04) if n[1] == 'r' else im).resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS).save(f'{out}{n}.webp', 'WEBP', quality=90)
+
+def trade():
+    """The crane, in the parts that move by themselves (their middle is their axis, except the arm's: QuarryData.CRANE), and the crates of ore, each with the light of its veins apart, for when it beats."""
+    out = 'godot/assets/quarry/'; st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, shadow=False, **o)); small = lambda im: im.resize((im.width * PX // BIG, im.height * PX // BIG), Image.LANCZOS)
+    j = [(f'crane-{p}', st('quarryCrane', part=p)) for p in ('base', 'wheel', 'arm', 'hook', 'load')] + [(f'ore-{s}', st('quarryOreCrate', width=1.5, stage=s)) for s in ('full', 'half', 'empty', 'lid', 'tipped')] + [(f'ore-{p}', st('quarryOre', part=p)) for p in ('lump', 'heap')]
+    for (n, _), p in zip(j, T.draw(APP, [q for _, q in j])):
+        big = Image.open(p).convert('RGBA'); im = small(big); im.save(f'{out}{n}.webp', 'WEBP', quality=92); print(n, im.width / PX, im.height / PX)
+        if n[:3] != 'ore' or n in ('ore-empty', 'ore-lid'): continue
+        a = np.asarray(big).astype(int); vein = Image.fromarray((np.clip((a[..., 0] - a[..., 2] - 52) * 7, 0, 255) * (a[..., 3] > 90)).astype('uint8')).filter(ImageFilter.MaxFilter(3))
+        halo = vein.filter(ImageFilter.GaussianBlur(BIG / 11)).point(lambda v: min(150, int(v * 1.7))); glow = Image.new('RGBA', big.size, (255, 122, 58, 0)); glow.putalpha(Image.fromarray(np.maximum(np.asarray(vein), np.asarray(halo)))); small(glow).save(f'{out}{n}-glow.webp', 'WEBP', quality=92)
 
 def plan():
     z = 10; im = Image.new('RGB', (W * z, H * z), '#8b8a4c'); d = ImageDraw.Draw(im); P = lambda q: [(a * z, b * z) for a, b in q]; os.makedirs('test/quarry', exist_ok=True)
@@ -375,6 +399,7 @@ if __name__ == '__main__':
     if 'under' in sys.argv: print([(o['t'], o['x'] - 3, o['y'] - 3) for o in under]); sys.exit()
     if 'plan' in sys.argv: plan(); sys.exit()
     if 'bits' in sys.argv: bits(); sys.exit()
+    if 'trade' in sys.argv: trade(); sys.exit()
     if 'rooms' in sys.argv: rooms(); sys.exit()
     data()
     if 'data' in sys.argv: sys.exit()

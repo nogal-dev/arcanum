@@ -54,7 +54,7 @@ static func prey(e: Enemy) -> Body:
 	if e.prey == P: bd *= MateData.STICK
 	for m in list:
 		if not m.standing(): continue
-		var d: float = m.position.distance_to(e.position) * (MateData.CART_LESS if m.kind == "cart" else MateData.LESS)
+		var d: float = m.position.distance_to(e.position) * (MateData.CART_LESS if m.kind == "cart" else MateData.LESS * m.bait)
 		if e.prey == m: d *= MateData.STICK
 		if d < bd:
 			bd = d
@@ -118,6 +118,7 @@ static func burst(r: Dictionary) -> void:
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 	if not m.standing(): return
+	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time
 	Run.txt(m.x + randf_range(-7, 7), m.y - m.r - 6, str(roundi(dmg)), Color("#ffb08a"))
@@ -180,6 +181,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if walk.length() > 12:
 			walk = walk.limit_length(MateData.RUN)
 			var way := Creatures.steer(m, walk.normalized(), zone)
+			if way == Vector2.ZERO and m.mind == "follow": way = Creatures.unstick(m, walk.normalized(), zone)
 			walk = way * walk.length()
 			if way != Vector2.ZERO and m.wind <= 0: m.look = lerp_angle(m.look, way.angle(), minf(1, dt * 9))
 		elif walk.length() < 4: walk = Vector2.ZERO
@@ -190,7 +192,13 @@ static func update(dt: float, zone: Zone) -> void:
 static func _down(m: Mate, dt: float, zone: Zone) -> void:
 	m.move(dt, Vector2.ZERO, zone)
 	var hand := Run.P.position.distance_to(m.position) < MateData.HELP
-	for o in list: if o != m and o.kind == "person" and o.standing() and not o.crouched() and o.position.distance_to(m.position) < MateData.HELP: hand = true
+	# (whoever has somebody in front of them has no hand to spare for one who bleeds)
+	for o in list: if o != m and o.kind == "person" and o.standing() and not o.crouched() and o.position.distance_to(m.position) < MateData.HELP and (m.lasts <= 0 or o.foe == null): hand = true
+	# (some won't get up unless somebody is with them, nor last for ever)
+	if m.lasts > 0 and not hand:
+		m.bled += dt * (MateData.PRESSED if Run.E.any(func(e): return e.aggro and e.hp > 0 and e.yielded == "" and e.position.distance_to(m.position) < MateData.HELP + e.r) else 1.0)
+		if m.bled >= m.lasts: OpenDoor.dies(m)
+		return
 	m.down_t -= dt * (MateData.HELPED if hand else 1.0)
 	if m.down_t > 0: return
 	m.mind = "stay"
@@ -219,7 +227,7 @@ static func _fight(m: Mate, foe: Enemy, d: float) -> Vector2:
 		if m.cd <= 0:
 			m.cd = MateData.PICK_CD
 			m.swing = .3
-			Combat.deal(foe, MateData.PICK_DMG * pow(1.15, foe.lvl), Color("#e8dcc0"), false)
+			Combat.deal(foe, MateData.PICK_DMG * m.arm * pow(1.15, foe.lvl), Color("#e8dcc0"), false)
 			Sound.play("hit_steel", foe.position, -8, randf_range(.9, 1.1))
 		return Vector2.ZERO
 	if m.cd <= 0:
@@ -234,7 +242,7 @@ static func _fight(m: Mate, foe: Enemy, d: float) -> Vector2:
 ## Out of what is about to land on them (a line or a ring drawn on the ground).
 static func _out_of(m: Mate) -> Vector2:
 	for t in Run.TE:
-		if t.t > .6: continue
+		if t.t > .6 or _slips(m, t): continue
 		var a := Vector2(t.x, t.y)
 		if t.kind == "line":
 			var b := Vector2(t.x2, t.y2)
@@ -243,6 +251,14 @@ static func _out_of(m: Mate) -> Vector2:
 			return n * (1 if (m.position - a).dot(n) >= 0 else -1)
 		if t.kind == "ring" and m.position.distance_to(a) < t.r + m.r + 6: return a.direction_to(m.position) if a.distance_to(m.position) > 1 else Vector2.RIGHT
 	return Vector2.ZERO
+
+
+## They don't see this one coming (each decides once).
+static func _slips(m: Mate, t: Dictionary) -> bool:
+	if m.clumsy <= 0: return false
+	if not t.has("slips"): t.slips = {}
+	if not t.slips.has(m.id): t.slips[m.id] = randf() < m.clumsy
+	return t.slips[m.id]
 
 
 ## Where they are going when nothing is happening.
@@ -276,10 +292,11 @@ static func _errand(m: Mate) -> Vector2:
 
 static func _apart(m: Mate) -> Vector2:
 	var out := Vector2.ZERO
+	var room := MateData.APART_FIGHT if m.foe != null and m.brave > 1 else MateData.APART
 	for o in list:
 		if o == m or o.kind != "person" or not o.standing(): continue
 		var d: Vector2 = m.position - o.position
-		if d.length() < MateData.APART and d != Vector2.ZERO: out += d.normalized() * (MateData.APART - d.length()) * 5
+		if d.length() < room and d != Vector2.ZERO: out += d.normalized() * (room - d.length()) * (5 if room == MateData.APART else 9)
 	var p := m.position - Run.P.position
 	if p.length() < 24 and p != Vector2.ZERO: out += p.normalized() * (24 - p.length()) * 6
 	return out
@@ -295,7 +312,7 @@ static func throw_at(m: Mate, foe: Enemy, hit := true, dmg := -1.0) -> void:
 	var f := Vector2.from_angle(m.look)
 	m.threw = .32
 	stones.append({"from": m.position + f.orthogonal() * 10 + f * 8, "foe": foe, "at": foe.position + (Vector2.ZERO if hit else Vector2.from_angle(randf() * TAU) * (foe.r + 26)), "t": 0.0, "hit": hit,
-		"dmg": dmg if dmg >= 0 else MateData.STONE * pow(1.15, foe.lvl), "spin": randf() * TAU, "who": m.id})
+		"dmg": dmg if dmg >= 0 else MateData.STONE * m.arm * pow(1.15, foe.lvl), "spin": randf() * TAU, "who": m.id})
 	Sound.play("dash", m.position, -16, randf_range(1.3, 1.6))
 
 

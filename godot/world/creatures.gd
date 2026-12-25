@@ -17,7 +17,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		seed[0] = (seed[0] * 9301 + 49297) % 233280
 		return seed[0] / 233280.0
 	var spawns: Array = z.get("spawns", [])
-	var camp := Bandits.camp_pack(zone_id)
+	var camp := Bandits.camp_pack(zone_id) if zone_id != OpenDoor.ZONE or not OpenDoor.night() else -1
 	for i in spawns.size():
 		var sp: Dictionary = spawns[i]
 		# a pack that is an outlaw camp (v0.65)
@@ -39,7 +39,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
-	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)):
+	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id):
 		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
 
 
@@ -169,7 +169,30 @@ static func steer(e: Body, mv: Vector2, zone: Zone) -> Vector2:
 				and ((e is Enemy and Spire.flyer(e)) or Spire.ground(zone, e.position + n * L)):
 			if a < 0: e.steer = -side
 			return n
+	# (nothing free that far ahead, as close behind a tent: a short step, along whatever it is)
+	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8, 2.4, -2.4]:
+		var n := mv.rotated(a * side)
+		if not zone.bad_step(e.position + n * 9, e.r - 1, e.storey) and Heights.step(zone, e.position, e.position + n * (e.r + 6)) == 0 \
+				and ((e is Enemy and Spire.flyer(e)) or Spire.ground(zone, e.position + n * (e.r + 6))):
+			if a < 0: e.steer = -side
+			return n
 	return Vector2.ZERO
+
+
+## Caught on the corner of something by the way: the squares it goes by join along their middles, or a little to one side
+## (tools/carto/reach.py), so onto the one of those lines that is free, and along it.
+static func unstick(e: Body, mv: Vector2, zone: Zone) -> Vector2:
+	if not Heights.has(zone): return Vector2.ZERO
+	var on := Vector2(signf(mv.x), 0) if absf(mv.x) > absf(mv.y) else Vector2(0, signf(mv.y))
+	var side := on.orthogonal()
+	var c := (Vector2(Heights._cell(zone, e.position)) + Vector2(.5, .5)) * Heights.TILE
+	for s: float in [0.0, 8.0, -8.0]:
+		var a := c + side * s
+		if zone.bad_step(a, e.r - 1, e.storey) or zone.bad_step(a + on * 24, e.r - 1, e.storey) or zone.bad_step(a + on * 48, e.r - 1, e.storey): continue
+		var off := (a - e.position).dot(side)
+		if absf(off) < 3: return on
+		return side * signf(off) if (e.position - a).dot(on) > -4 else e.position.direction_to(a)
+	return mv
 
 
 ## Beyond this from you, creatures sleep.
@@ -194,7 +217,8 @@ static func update(dt: float, zone: Zone) -> void:
 		var d := dv.length()
 		if d == 0: d = 1
 		# far from you, with nothing on its mind, it does nothing and is not drawn again (v0.115: a big zone has eighty)
-		var far := P.position.distance_squared_to(e.position) > SLEEP * SLEEP and not e.aggro and e.yielded == "" and absf(e.kx) + absf(e.ky) < 1 and e.stair.is_empty()
+		# (but not in a quest's night: they are few, and all of it goes on at once)
+		var far := not Sight.night and P.position.distance_squared_to(e.position) > SLEEP * SLEEP and not e.aggro and e.yielded == "" and absf(e.kx) + absf(e.ky) < 1 and e.stair.is_empty()
 		if far == e.is_processing(): e.set_process(not far)
 		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
@@ -204,14 +228,15 @@ static func update(dt: float, zone: Zone) -> void:
 		# a light draws the sips away from you (v0.96)
 		if Lamps.is_sip(e) and Lamps.mind(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
-		if not e.aggro and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
+		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) and Q.hp > 0:
 			e.aggro = true
 			for o: Enemy in Run.E:
 				# (a camp has its own alarm: world/bandits.gd)
 				if o.trouble == "" and o.yielded == "" and o.camp == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
-		if e.aggro and d > 1300: e.aggro = false
+		if e.aggro and d > 1300 and not Sight.night: e.aggro = false
 		var f := Combat.speed_factor(e, true)
 		var mv := Vector2.ZERO
+		var round_ := false      # (they go by the way round)
 		if e.aggro and Q.hp > 0:
 			var atks: Array = e.def.attacks
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
@@ -220,10 +245,12 @@ static func update(dt: float, zone: Zone) -> void:
 			if apart or not e.stair.is_empty(): mv = Storeys.way(e, Q)      # (up or down to your floor, and off the stair before anything else)
 			elif d > want:
 				mv = dv / d
-				# on another level, or with a cliff between: the way round, by the ramps (v0.68)
-				if Heights.has(zone) and (absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
+				# on another level, or with a cliff between: the way round, by the ramps (v0.68); and in a quest's night, from far off
+				if Heights.has(zone) and ((Sight.night and d > 420) or absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) >= .5 or Heights.step(zone, e.position, e.position + mv * (e.r + 30)) != 0):
 					var way := Heights.toward_player(zone, e.position)
-					if way != Vector2.ZERO: mv = way
+					if way != Vector2.ZERO:
+						mv = way
+						round_ = true
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
@@ -247,5 +274,7 @@ static func update(dt: float, zone: Zone) -> void:
 			# Drift back home when not fighting.
 			var h := Vector2(e.hx - e.x, e.hy - e.y)
 			if h.length() > 20: mv = h / h.length() * .5
-		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close): mv = steer(e, mv, zone)
+		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close):
+			var to := steer(e, mv, zone)
+			mv = unstick(e, mv, zone) if to == Vector2.ZERO and round_ else to
 		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)

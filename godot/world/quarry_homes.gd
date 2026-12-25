@@ -67,6 +67,11 @@ static func near(p: Vector2) -> String:
 static func words(id: String) -> String:
 	var out := ""
 	for q in QuarryWords.LOOKS[id]: if q[0] == "" or (q[0] == "whole" and Quarry.mouth("east") == "whole"): out = q[1]
+	# who isn't there any more is noticed first
+	var gone: int = ["roald", "merrin", "aila"].filter(func(x): return OpenDoor.fell(x)).size()
+	if id == "old" and OpenDoor.fell("ansel"): return DoorWords.LOOKS.old_dead
+	if id == "thora" and gone > 0: return DoorWords.LOOKS.thora_dead if gone == 1 else DoorWords.LOOKS.thora_two
+	if id == "dunstan" and OpenDoor.end() in ["unseen", "seen"]: return DoorWords.LOOKS.dunstan_seen
 	return out
 
 
@@ -98,9 +103,11 @@ func _process(dt: float) -> void:
 func _draw() -> void:
 	if Quarry.state() != "held": return
 	var t := Quarry.pic("washing")
-	var q: Array = QuarryData.WASHING
-	draw_set_transform(Vector2(q[0], q[1]) * QuarryData.T, deg_to_rad(q[2]), Vector2.ONE * QuarryData.T / 64.0)
-	draw_texture(t, -t.get_size() / 2)
+	var i := 0
+	for q in [QuarryData.WASHING] + DoorData.WASHING.slice(0, OpenDoor.families()):
+		draw_set_transform(Vector2(q[0], q[1]) * QuarryData.T, deg_to_rad(q[2]), Vector2(1 if i == 0 else -1, 1) * QuarryData.T / 64.0)
+		draw_texture(t, -t.get_size() / 2)
+		i += 1
 	draw_set_transform(Vector2.ZERO)
 
 

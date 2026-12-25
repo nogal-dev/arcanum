@@ -14,6 +14,7 @@ var player: Player
 var camera: Camera2D
 var creatures: Node2D
 var _last_seal_msg := -9.0
+var _away := false       # until now you weren't playing, but talking, reading or in a menu
 ## Tests drive input through these instead of the devices: which slots are held this frame, and the aim point.
 var test_input := {}
 
@@ -67,6 +68,7 @@ func begin() -> void:
 	if id != Save.d.zone or int(Save.d.get("zoneVer", 0)) != int(z.get("ver", 0)):
 		var s = z.get("spawn")
 		at = Vector2(s[0], s[1])
+	if id == OpenDoor.ZONE and OpenDoor.night(): at = OpenDoor.sq(DoorData.YOU)
 	player.refresh_look()
 	player.reset()
 	var storey := int(Save.d.get("storey", 0))
@@ -96,6 +98,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Run.zone = zone
 	Bestiary.enter(id)
 	Rumours.enter(id)
+	Sight.clear()
+	Bandits.forget()
 	Creatures.populate(self, id)
 	Grip.lay(zone)
 	Spire.lay_mills(self, zone)
@@ -112,6 +116,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Lamps.lay(self, zone)
 	Hush.lay(self, zone)
 	Quarry.lay(self, zone)
+	OpenDoor.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
 	Foundry.lay(self, zone)
@@ -151,7 +156,15 @@ func add_creature(e: Enemy) -> Enemy:
 
 
 func _physics_process(dt: float) -> void:
-	if Run.mode != "play" or zone == null: return
+	if Run.mode != "play" or zone == null:
+		_away = true
+		return
+	if _away:
+		# back from a talk, the book or a menu: a key still held down (the 1 that said goodbye) is no spell until you press it again
+		_away = false
+		for i in 4:
+			Spells.release(i)
+			if Input.is_action_pressed("cast_%d" % (i + 1)): Run.eat_slots[i] = true
 	# a conjuring that takes hold stops the world for a tenth of a second
 	if Run.hitstop > 0:
 		Run.hitstop -= dt
@@ -162,7 +175,7 @@ func _physics_process(dt: float) -> void:
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
 	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
-	var away := Deep.glancing()
+	var away := Deep.glancing() or OpenDoor.glancing()
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -213,6 +226,7 @@ func _physics_process(dt: float) -> void:
 	Spells.update_spells(dt)
 	_hazards(dt)
 	Mates.update(dt, zone)
+	Sight.update(dt)
 	Creatures.update(dt, zone)
 	Troubles.update(dt)
 	var alive := []
@@ -232,6 +246,7 @@ func _physics_process(dt: float) -> void:
 	for n in zone.def.get("npcs", []):
 		if int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
+	if Run.talk_to == "" and Sight.back_to(player.position) != null: Run.talk_to = "behind"
 	if Run.talk_to == "":
 		var ch := Chests.near(zone, player.position)
 		if ch != "": Run.talk_to = "chest:" + ch
@@ -248,6 +263,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Homes.near(player.position)
+	if Run.talk_to == "": Run.talk_to = OpenDoor.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
@@ -285,6 +301,7 @@ func _physics_process(dt: float) -> void:
 	Cellar.update(dt)
 	Homes.update(dt)
 	Quarry.update(dt)
+	OpenDoor.update(dt)
 	Burrow.update(dt)
 
 
@@ -292,7 +309,7 @@ func _physics_process(dt: float) -> void:
 func _process(dt: float) -> void:
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt
@@ -310,6 +327,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Archive.waystone_back(zone.id)
 	if way.is_empty(): way = Lamps.wake_at(zone.id)
 	if way.is_empty(): way = Hush.wake_at(zone.id)
+	if way.is_empty(): way = OpenDoor.wake_at(zone.id)
 	if way.is_empty(): way = Quarry.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
@@ -407,6 +425,14 @@ func _exits() -> void:
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time
 				Run.toast(tr(WorkData.SHUT), Color("#c99a66"))
+			player.position -= out * 20
+			break
+		# (blocks and staples in the mine's door, and a whole night to get through before you can leave)
+		var held := OpenDoor.holds(ex)
+		if held != "":
+			if Run.time - _last_seal_msg > 3:
+				_last_seal_msg = Run.time
+				Run.toast(tr(held), Color("#c99a66"))
 			player.position -= out * 20
 			break
 		# a village that has thrown you out won't let you back in until the next day

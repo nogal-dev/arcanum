@@ -284,7 +284,7 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 func _draw() -> void:
 	# (over the dark of the capital's night, v0.96)
-	_labels.z_index = 5 if Lamps.night(zone) else 0
+	_labels.z_index = 5 if Lamps.night(zone) or Sight.night else 0
 	_labels.queue_redraw()
 
 

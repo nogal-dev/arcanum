@@ -1,0 +1,19 @@
+[remap]
+
+importer="csv_translation"
+type="Translation"
+uid="uid://c6aj7kfj6dx0v"
+
+[deps]
+
+files=["res://i18n/door.en.translation", "res://i18n/door.es.translation"]
+
+source_file="res://i18n/door.csv"
+dest_files=["res://i18n/door.en.translation", "res://i18n/door.es.translation"]
+
+[params]
+
+compress=1
+delimiter=0
+unescape_keys=false
+unescape_translations=true

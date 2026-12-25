@@ -4,7 +4,7 @@ extends RefCounted
 ## like you leave you alone.
 ## Run one part alone: node tools/godot/test.mjs bandits <part>
 
-const PARTS := ["camp", "fight", "yield", "broken", "friend"]
+const PARTS := ["camp", "fight", "yield", "broken", "friend", "marsh"]
 const CAMP := Vector2(1411, 3331)
 var t
 var main
@@ -72,6 +72,7 @@ func _camp() -> void:
 
 func _fight() -> void:
 	await t.from_save("bandits", "quarry", CAMP + Vector2(-120, 0))
+	Bandits.alarm("quarry")      # (whoever has their back to you doesn't notice you: v0.118)
 	var mx0 := JSON.stringify(Save.d.get("xp", {}))
 	var hp0: float = Run.P.hp
 	var shot := false
@@ -162,3 +163,29 @@ func _friend() -> void:
 		await t.step(2)
 		n += 2
 	t.check(Run.P.hp < hp0, "until you strike one")
+
+
+## The reed camp, by day (v0.118): the one who hides behind the tents doesn't notice you until it has to, and nobody does from behind.
+func _marsh() -> void:
+	await t.from_save("bandits", "marsh", Vector2(1411, 1400))
+	var at: Vector2 = Bandits.camp_at("marsh")
+	var c: Array = Run.E.filter(func(e): return e.camp == "marsh")
+	t.check(c.size() == 5 and c.all(func(e): return not e.wits.is_empty()), "five in the reeds, who see like anybody (%d)" % c.size())
+	var who := func(id: String) -> Enemy: return c.filter(func(e): return e.def.id == id)[0]
+	var hidden: Enemy = who.call("assassin")
+	var robe: Enemy = who.call("cultist")
+	t.check(hidden.hidden_t >= 0 and robe.def.attacks.all(func(a): return a.el == "water"), "one of them hidden, one with the water's magic")
+	# from behind, walking, right up to the one who hides
+	Run.P.position = hidden.position - Vector2.from_angle(hidden.rotation_face) * 200
+	await t.step(20)
+	t.check(not hidden.aggro and Sight.back_to(Run.P.position) == null, "nobody notices you behind them, and you don't take somebody you can't see")
+	# the alarm, and all of them come
+	Run.P.position = at + Vector2(-40, 90)
+	Bandits.alarm("marsh")
+	var n := 0
+	while n < 600 and not (hidden.hidden_t < 0 and c.all(func(e): return e.aggro)):
+		await t.step(2)
+		Run.P.hp = Run.P.max
+		n += 2
+	t.check(c.all(func(e): return e.aggro), "with the alarm all five come")
+	t.check(hidden.hidden_t < 0, "and the hidden one shows itself, near you")

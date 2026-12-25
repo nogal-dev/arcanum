@@ -5,7 +5,7 @@ import json, math, re, sys
 from collections import deque
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
-CELL, BODY = 8, 12                                             # units a cell; the mage's body
+CELL, BODY, BEAST = 8, 12, 15                                  # units a cell; the mage's body; and that of whoever looks for the way round
 def ground(z):
     """What blocks, by cells; each cell's level; and which stairs it is on."""
     W, H = int(z['w'] // CELL), int(z['h'] // CELL); no = np.zeros((H, W), bool); ys, xs = np.mgrid[0:H, 0:W] * CELL + CELL / 2.0
@@ -32,7 +32,7 @@ def ground(z):
     return no, lv, way
 def links(z):
     """Which squares a creature can walk between, for the way round (world/heights.gd): a digit for each, 1 to the right, 2 down."""
-    no, lv, way = ground(z); H, W = no.shape; k = 48 // CELL; w, h = W // k, H // k; m = k // 2; o = np.zeros((h, w), int)
+    global BODY; was, BODY = BODY, BEAST; no, lv, way = ground(z); BODY = was; H, W = no.shape; k = 48 // CELL; w, h = W // k, H // k; m = k // 2; o = np.zeros((h, w), int)
     def open_(dy, dx):
         got = np.zeros((h, w), bool)
         for s in (-1, 0, 1):

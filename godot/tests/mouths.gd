@@ -3,7 +3,7 @@ extends RefCounted
 ## afraid, the three mouths, each shut its own way, the way down with the carts and the first stone.
 ## Run one part alone: node tools/godot/test.mjs mouths <part>
 
-const PARTS := ["people", "afraid", "brave", "climb", "wedges", "jory", "crane", "gust", "gallery", "wrong", "fire", "asked", "road", "razed", "march", "wave", "arrive", "lost", "held", "rest", "row", "panel", "look", "look2", "look3", "look4", "look5"]
+const PARTS := ["people", "afraid", "brave", "climb", "wedges", "jory", "crane", "gust", "gallery", "wrong", "fire", "asked", "road", "razed", "march", "wave", "arrive", "lost", "held", "rest", "row", "panel", "look", "look2", "look3", "look4", "look5", "look6"]
 const T := 48.0
 var t
 var P: Player
@@ -139,13 +139,13 @@ func _brave() -> void:
 	var hp := e.hp
 	var threw: bool = await _until(func(): return not Mates.stones.is_empty(), 300)
 	t.check(threw, "he throws a stone")
-	var hurt: bool = await _until(func(): return e.hp < hp, 400)
+	var hurt: bool = await _until(func(): return e.hp < hp, 900)
 	t.check(hurt, "that hurts it")
 	var dead: bool = await _until(func(): return e.hp <= 0, 2400)
 	t.check(dead, "and between them they bring it down")
 	print("      ", Mates.people().map(func(m): return [m.id, roundi(m.hp), m.mind]))
 	t.check(Mates.people().filter(func(m): return m.standing()).size() >= 7, "hardly anybody falls for it")
-	var home: bool = await _until(func(): return Mates.people().all(func(m): return m.position.distance_to(m.home) < 40), 600)
+	var home: bool = await _until(func(): return Mates.people().all(func(m): return m.position.distance_to(m.home) < 40), 1500)
 	t.check(home, "and they go back to their places")
 
 
@@ -382,7 +382,8 @@ func _asked() -> void:
 	await _in()
 	await _quiet()
 	var s := _hear("dunstan")
-	t.check(s.text == Quarry.T(QuarryWords.D_LEAD), "with the road clear Dunstan wants to take you up")
+	# (now and then he remembers how you cleared it before)
+	t.check(s.text.ends_with(Quarry.T(QuarryWords.D_LEAD)), "with the road clear Dunstan wants to take you up")
 	s = _hear("thora")
 	t.check(s.text == Quarry.T(QuarryWords.T_FIRST) and _pick(s, QuarryWords.Q_WHY), "Thora tells you what they hold")
 	s = _hear("thora")
@@ -570,9 +571,15 @@ func _held() -> void:
 		var p := Quarry.sq(b.pts[k])
 		t.check(Run.zone.bad_step(p, 20) or Heights.level(Run.zone, p + (p - Quarry.sq(b.pts[1 if k == 0 else 0])).normalized() * 26) != 1, "its end at %s touches rock" % [b.pts[k]])
 	t.check(Run.E.filter(func(e): return e.trouble == "" and e.camp == "" and Heights.level(Run.zone, e.position) == 1).is_empty(), "nothing lives on the middle step")
+	# (what comes next is all he talks about, so you have to ask him)
+	for o in _hear("dunstan").options: if o.label == Quarry.T(DoorWords.Q_DOOR): o.fn.call()
+	t.check(Run.dialog_next.get("text", "") == Quarry.T(QuarryWords.D_DOOR), "with two carts, Dunstan's door is in the barrier")
+	Run.dialog_next = {}
 	var seen := {}
+	OpenDoor._d().state = "done"
+	OpenDoor._d().end = "unseen"
 	for i in 60: seen[_hear("dunstan").text] = true
-	t.check(seen.has(Quarry.T(QuarryWords.D_DOOR)), "with two carts, Dunstan's door is in the barrier")
+	t.check(seen.has(Quarry.T(QuarryWords.D_DOOR)), "and he tells you himself once there is nothing else to talk about")
 
 
 ## The zone is as it was if you have nothing to do with them.
@@ -656,6 +663,24 @@ func _look2() -> void:
 	await _shot("east2", Vector2(114.2, 49.2), 20)
 	await _shot("crane2", Vector2(44.6, 53.4), 20)
 	await _shot("north2", Vector2(75.4, 31), 20)
+
+
+## The crane from close: at the wheel, with the block over the mouth, and once it has fallen.
+func _look6() -> void:
+	await _in({"state": "mouths"}, Vector2(39.6, 47.0))
+	await _quiet()
+	for e in Run.E: if e.trouble == "": e.hp = 0
+	var c: Dictionary = Quarry.w.crane
+	var th: Dictionary = Grip.things.filter(func(q): return q.has("crane"))[0]
+	var way := Vector2.ZERO
+	for q in Grip.four_sides(): if not Run.zone.bad_step(Grip._stand(th, q), 13): way = q
+	await _shot("wheel", Grip._stand(th, way) / T, 8)
+	await t.tap("interact")
+	c.a = (Quarry.mark() - c.foot).angle()
+	await _shot("over", null, 20)
+	Quarry.use("quarry:lever")
+	await _shot("falling", null, 12)
+	await _shot("fallen", null, 60)
 
 
 func _look3() -> void:

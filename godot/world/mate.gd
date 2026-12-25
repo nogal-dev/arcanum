@@ -21,9 +21,19 @@ var wind := 0.0
 var swing := 0.0
 var threw := 0.0
 var down_t := 0.0
+## How long they last on the ground with nobody by them (0: they always get up by themselves), how long it has been, and the end of it.
+var lasts := 0.0
+var bled := 0.0
+var dead := false
 var hurt_at := -99.0
 var walked := 0.0
 var going := Vector2.ZERO
+## How hard they hit and are hit, against what they would (they are no fighters); and how often they don't get out of the way (0 to 1).
+var arm := 1.0
+var frail := 1.0
+## How far a creature counts them, against how far they are (under 1: it would rather have them than you).
+var bait := 1.0
+var clumsy := 0.0
 ## What they carry: "", "pick", "buckets", "stake"; and their words.
 var holds := ""
 var say_text := ""
@@ -68,8 +78,14 @@ func standing() -> bool: return hp > 0 and mind != "down" and mind != "gone"
 func crouched() -> bool: return kind == "person" and mind != "down" and fear > 0 and brave == 0
 
 
+## (Whoever shouts hushes those beside them; a passing word waits for another time.)
 func say(s: String, force := false) -> void:
 	if not force and Run.time - bark_at < MateData.BARK: return
+	for m in Mates.people():
+		var d: Vector2 = (m.position - position).abs()
+		if m == self or m.say_t <= .3 or d.x > MateData.VOICES.x or d.y > MateData.VOICES.y: continue
+		if not force: return
+		m.say_t = .3
 	bark_at = Run.time
 	say_text = tr(s)
 	say_t = 2.4 + say_text.length() * .035
@@ -91,6 +107,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 func _process(dt: float) -> void:
 	say_t = maxf(0, say_t - dt)
 	queue_redraw()
+	_labels.z_index = (5 if _labels.z_as_relative else 7) + int(say_t > 0)      # (what is said, over everybody's bars)
 	_labels.queue_redraw()
 
 
@@ -107,7 +124,7 @@ static func pic(who: String, pose: String) -> Texture2D:
 
 ## What they are doing, as a picture.
 func pose() -> String:
-	if mind == "down": return "down"
+	if mind == "down" or dead: return "down"
 	if crouched(): return "cower"
 	var go := going.length() > 20
 	var step := 1 + int(walked / 17.0) % 2      # (one foot, the other)
@@ -141,13 +158,19 @@ func _draw() -> void:
 				draw_circle(at, 7.4, Color("#2a2620", alpha))
 				draw_circle(at - Vector2(1, 1.4), 5.6, Color("#a59a86", alpha))
 		draw_set_transform(Vector2.ZERO)
-	if mind == "down" and hp <= 0: draw_arc(Vector2.ZERO, r + 9, -PI / 2, -PI / 2 + TAU * clampf(1 - down_t / MateData.DOWN, 0, 1), 24, Color("#e8d8b8", .7), 2.5, true)
+	if mind != "down" or hp > 0: return
+	var up := clampf(1 - down_t / MateData.DOWN, 0, 1)
+	if lasts > 0:
+		draw_arc(Vector2.ZERO, r + 9, 0, TAU, 32, Color(0, 0, 0, .5), 5, true)
+		draw_arc(Vector2.ZERO, r + 9, -PI / 2, -PI / 2 + TAU * clampf(1 - bled / lasts, 0, 1), 32, Color("#ff7a5a"), 3, true)
+	if up > .01: draw_arc(Vector2.ZERO, r + (9 if lasts <= 0 else 14), -PI / 2, -PI / 2 + TAU * up, 24, Color("#e8d8b8", .8), 2.5, true)
 
 
 ## Words, and how much they still bear, on the layer the book's pictures leave out.
 func _draw_labels() -> void:
 	if Run.quiet or alpha < .4: return
 	if say_t > 0: TroubleLayer.bubble_on(_labels, Vector2(0, -r - 32), say_text, minf(1, say_t * 3))
+	if mind == "down" and lasts > 0: Look.wtext(_labels, Look.BODY_BOLD, 14, tr(Quests._npc(id).name), Vector2(0, r + 30), Color("#ffb09a"))
 	if hp > 0 and hp < max and (kind == "cart" or Run.time - hurt_at < 6):
 		var w := 44.0 if kind == "cart" else 26.0
 		var y := -58.0 if kind == "cart" else -r - 9

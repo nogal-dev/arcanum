@@ -8,9 +8,9 @@ const STEPS := {
 	"march": "Take the carts down to the head of the pit's ramp.",
 	"held": "The barrier stands at the head of the pit's ramp. Thora wants a word.",
 }
-const PUSH := "{key}: push the cart"
-const WHEEL := "{key}: take the wheel"
-const LEVER := "{key}: let the block go"
+const PUSH := "{key}  Push the cart"
+const WHEEL := "{key}  Take the wheel"
+const LEVER := "{key}  Let the block go"
 const CLOSED := {"whole": "The mouth is shut.", "half": "The mouth is half shut. Something still gets through."}
 const CHIPS := "It chips. It would come down in pieces."
 const NOTHING := "It does nothing to dry oak."
@@ -100,7 +100,7 @@ const D_LEAD := "Come up with me. Thora will want to see who it was. She won't s
 const D_COME := "This way. Mind the edge."
 const D_HERE := "That's her. Let her talk; it's quicker."
 const BOWL := "Something hot: double mastery and experience for {m} minutes."
-const EAT := "{key}: take a bowl"
+const EAT := "Press {key} to take a bowl"
 const FULL := "You couldn't eat another."
 const BARRED := "Barred from inside"
 ## What there is to see in each house: [[condition, words], ...], the last that holds. "whole": the wedges did it; "door": one or two carts.

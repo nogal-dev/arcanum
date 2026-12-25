@@ -128,6 +128,17 @@ func _ready() -> void:
 	qrow.add_child(_button(tr("The three mouths"), func(): _quarry("mouths")))
 	qrow.add_child(_button(tr("The way down"), func(): _quarry("down")))
 	qrow.add_child(_button(tr("The barrier at the pit"), func(): _quarry("held")))
+	# the night of the open door (v0.118), from each of its ends too
+	var orow := HBoxContainer.new()
+	orow.add_theme_constant_override("separation", 8)
+	box.add_child(orow)
+	orow.add_child(_label(tr("The open door")))
+	for q in [["The evening before", "dunstan"], ["The night", "night"], ["At Rook's back", "rook"], ["They have seen you", "charge"]]: orow.add_child(_button(tr(q[0]), func(): _door(q[1])))
+	var erow := HBoxContainer.new()
+	erow.add_theme_constant_override("separation", 8)
+	box.add_child(erow)
+	erow.add_child(_label(tr("How it ended")))
+	for q in [["Nobody saw you", "unseen"], ["They saw you", "seen"], ["With his three nights", "deal"], ["Three days after the lie", "turned"]]: erow.add_child(_button(tr(q[0]), func(): _door(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -168,6 +179,11 @@ func _floors(what: String) -> void:
 	var e := Enemy.make("pebble", Vector2(720, 590), 1)
 	e.aggro = true
 	world.add_creature(e)
+
+
+func _door(what: String) -> void:
+	close()
+	OpenDoor.rehearse(world, what)
 
 
 func _quarry(what: String) -> void:

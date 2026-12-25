@@ -127,6 +127,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif Conjure.is_open() and e.is_action_pressed("cast_1"): Conjure.click()
 	elif Conjure.is_open() and (e.is_action_pressed("book") or e.is_action_pressed("ui_cancel")): Conjure.close()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chest:"): Chests.open(Run.talk_to.substr(6))
+	elif e.is_action_pressed("interact") and Run.talk_to == "behind":
+		Sight.take()
+		dialog.open("foe")
 	elif e.is_action_pressed("interact") and Run.talk_to == "chisels": RuneTrial.take_chisels()
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("vane:"): Spire.turn_vane(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("sluice:") or Run.talk_to.begins_with("bellows:") or Run.talk_to == "lever"): Forge.use(Run.talk_to)
@@ -141,6 +144,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("enter:"): Portals.enter(world, int(Run.talk_to.substr(6)))
 	elif e.is_action_pressed("interact") and Run.talk_to == "hush:ledger": front.open("ledger")
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("quarry:"): Quarry.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("night:") and Run.talk_to != "night:rook": OpenDoor.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("hush:"): (Cellar if Cellar.on(Run.zone) else Hush).use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("door:"): Settle.use_door(int(Run.talk_to.substr(5)))
 	elif e.is_action_pressed("interact") and Run.talk_to != "": dialog.open(Run.talk_to)

@@ -51,6 +51,8 @@ const CRACK_UP := 1.35          # how far behind the lip the rock is
 const JORY_SECS := 2.4          # how long he takes with each wedge
 ## West: a crane left with its block hanging. Its foot and how long its arm is; the angle it was left at, how far it goes round,
 ## how it gathers way and loses it (radians a second), how near the mark the block has to fall (squares).
+## Its picture's arm is four squares long and turns on that point of it (pixels).
+const CRANE_ART := {"arm": 4.0, "axis": [99.2, 54.4]}
 const CRANE := {"foot": [40.4, 47.9], "arm": 4.2, "rest": -78.0, "from": -100.0, "to": 78.0, "push": .5, "drag": .42, "top": .62, "near": .62}
 const CUTS := ["steel", "fire", "lightning"]
 const GUST := .38

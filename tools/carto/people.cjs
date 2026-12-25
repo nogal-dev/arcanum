@@ -15,7 +15,7 @@
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
-const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'quarry': only QUARRY; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
+const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'quarry': only QUARRY; 'returned': only RETURNED; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
 if (!app) { console.error('Usage: node tools/carto/people.cjs <cartografo.html> [out dir]'); process.exit(1); }
 
 const PEOPLE = [
@@ -28,6 +28,14 @@ const PEOPLE = [
 const FOES = [
   ['bandit', { t: 'npcBanditTop' }], ['thug', { t: 'npcThugTop' }], ['archer', { t: 'npcBanditArcherTop' }],
   ['assassin', { t: 'npcAssassinTop' }], ['chief', { t: 'npcBanditChiefTop' }], ['cultist', { t: 'npcCultistTop' }],
+  // the night at the pit (v0.118): the one with a lantern, and Rook, who was a stonecutter and still wears the apron
+  ['lookout', { t: 'npcBanditLookoutTop' }], ['rook', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'grey', hairs: 'long', qcap: 'scarfRed', tcol: 'green', held: 'none' }],
+];
+// Sitting on the ground (by a fire, or tied up), with empty hands; and the poses of those two.
+const FOE_POSES = [
+  ...FOES.map(([n]) => [n, 'sit', { npose: 'sit', held: 'none' }]),
+  ...['1', '2'].map(v => ['lookout', `walk${v}`, { wpose: 'walk', wvar: v }]),
+  ...[['walk1', 'walk', '1'], ['walk2', 'walk', '2'], ['pick1', 'pick', '1'], ['pick2', 'pick', '2'], ['cower', 'cower', '1']].map(([n, p, v]) => ['rook', n, { wpose: p, wvar: v }]),
 ];
 // The stonecutters of Greystone Quarry (v0.117, Cartographer v1047+), in quarry/, each in every pose: walking, pushing, with
 // the pick on the shoulder and coming down, a stone held back and let go, crouched with the arms over the head, and fallen.
@@ -41,6 +49,11 @@ const QUARRY = [
   ['roald', { t: 'npcQuarrymanTop', race: 'dwarf', beard: 'long', hairc: 'red' }],
   ['merrin', { t: 'npcQuarrymanTop', sex: 'f', race: 'halfling', qcap: 'scarfOchre', tcol: 'green' }],
   ['aila', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', hairc: 'black', hairs: 'long', tcol: 'ochre' }],
+];
+// Those who come back to live in the row (v0.118): standing, and from the front. 'returned'.
+const RETURNED = [
+  ['hedda', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', hairs: 'bun', hairc: 'red', tcol: 'green' }],
+  ['wilmot', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'brown', tcol: 'blue' }],
 ];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
@@ -111,6 +124,7 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         if (PASSERS.some(p => p[0] === name) || /_work$/.test(name)) continue;
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
+      if (ONLY === 'foes') for (const [name, pose, o] of FOE_POSES.filter(p => !NAME || p[0] === NAME)) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...FOES.find(p => p[0] === name)[1], ...o }), path.join(fdir, `${name}-${pose}.png`));
       console.log('wrote', LIST.length, ONLY);
       return;
     }
@@ -132,6 +146,14 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       }
       fs.writeFileSync(file, JSON.stringify(palms, null, 1));
       console.log('wrote the quarry');
+      return;
+    }
+    if (GODOT && ONLY === 'returned') {
+      for (const [name, spec] of RETURNED) {
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
+      }
+      console.log('wrote those who came back');
       return;
     }
     if (GODOT && ONLY === 'women') {

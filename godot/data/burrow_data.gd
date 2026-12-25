@@ -24,7 +24,7 @@ const SPAWN := [14.0, 33.4]
 const NEST := [[18.2, 6.2, "spiker"], [16.6, 4.9, "pebble"], [19.6, 7.6, "pebble"], [9.4, 16.6, "pebble"]]
 
 const WORDS := {
-	"in": "{key}: go into the gallery",
+	"in": "{key}  Go into the gallery",
 	"prop": "Rotten.",
 	"creak": "The roof is talking.",
 	"wrong": "The roof came down with a hollow behind it.",

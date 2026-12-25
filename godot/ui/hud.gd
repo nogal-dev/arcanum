@@ -639,6 +639,13 @@ func _call() -> void:
 ## While a trouble is under way and off screen, a small arrow at the screen's edge points to it (owner, 21 December).
 ## It waits while a call is showing, since the call points the way itself.
 func _beacon() -> void:
+	# (and to somebody of yours on the ground who won't get up alone)
+	for m in OpenDoor.calls():
+		var at := _screen_or_edge(m.position, 26)
+		if at[0]: continue
+		var u: Vector2 = (at[1] - size / 2).normalized()
+		draw_circle(at[1] - u * 4 * sc, 15 * sc, Color(Look.GLASS, .6))
+		_knock(at[1] - u * 10 * sc, u, sc, Color("#ff5a4a"))
 	var t: Dictionary = Run.trouble
 	if t.is_empty() or t.after >= 0 or not Run.calls.is_empty(): return
 	var se := _screen_or_edge(Vector2(t.def.x, t.def.y), 26)

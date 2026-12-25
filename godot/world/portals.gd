@@ -57,6 +57,13 @@ static func change(from: Zone, id: String) -> void:
 	_held = keep
 
 
+## As the game closes: what was still coming is picked up and nothing is kept (the engine breaks on its way out otherwise).
+static func let_go() -> void:
+	for q in _asked: ResourceLoader.load_threaded_get(q)
+	_asked = {}
+	_held = {}
+
+
 static func _joined(a: Dictionary, id: String) -> bool:
 	return a.exits.any(func(ex): return ex.to == id and ex.get("ask", false)) or WorldData.ZONES[id].exits.any(func(ex): return ex.to == a.id and ex.get("ask", false))
 

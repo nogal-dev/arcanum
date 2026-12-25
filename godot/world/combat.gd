@@ -90,6 +90,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 		if by_player and t.camp != "" and not t.provoked:
 			for o in Run.E:
 				if o.camp == t.camp: o.provoked = true
+			t.aggro = true
 	var v := amount * taken_mult(t, by_player)
 	if t.team == "player":
 		var P: Player = t
@@ -334,6 +335,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Cellar.is_stand_in(e):
 		Cellar.hit(e, el)
 		return
+	if OpenDoor.is_stand_in(e):
+		OpenDoor.hit(e, el, String(opts.get("form", "")))
+		return
 	if Quarry.is_stand_in(e):
 		Quarry.hit(e, el, String(opts.get("form", "")), opts.get("at", e.position))
 		return
@@ -368,8 +372,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	var hm := func(x: String, n: String) -> bool: return (el == x and M(x, n)) or (inf == x and carry.has(n) and M(x, n))
 	# Hitting one creature alerts its whole pack.
 	if not e.aggro:
-		for o in Run.enemies_near(e.x, e.y, 260): o.aggro = true
-	e.aggro = true
+		for o in Run.enemies_near(e.x, e.y, 260): if o.wits.is_empty(): o.aggro = true
+	if e.yielded == "": e.aggro = true
+	Sight.noise(e.position, el)
 	if el != "": Sound.play("hit_" + el, e.position)
 	var d: float = base * (1 + mods.dmg)
 	if el == "earth": d *= 1.3
