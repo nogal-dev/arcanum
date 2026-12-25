@@ -6,7 +6,7 @@
 
 **Las piezas que faltan** están en `zonas/pedido-marisma.md` (mandado el 24 de diciembre).
 
-**El mapa está construido (v0.122),** con la marea, las campanas y las barcas. Faltan las misiones, la gente nueva y los secretos, que van después, de una en una: el plan paso a paso, aprobado, está en `zona-marisma-misiones.md`. La primera, «El camino que se hunde», está en la v0.123 hasta la noche en los juncos.
+**El mapa está construido (v0.122),** con la marea, las campanas y las barcas. Faltan las misiones, la gente nueva y los secretos, que van después, de una en una: el plan paso a paso, aprobado, está en `zona-marisma-misiones.md`. La primera, «El camino que se hunde», está en la v0.123, y su noche en los juncos, en la v0.124.
 
 Lo que cambió al construirlo:
 

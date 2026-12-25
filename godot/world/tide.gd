@@ -112,7 +112,7 @@ static func ground(p: Vector2) -> float:
 	return k[1][3]
 
 
-static func deck(p: Vector2) -> bool: return _read(p, 1) > 110 and not Sinking.gone(p) or Sinking.frozen(p)
+static func deck(p: Vector2) -> bool: return _read(p, 1) > 110 and not Sinking.gone(p) and not ReedNight.hole(p) or Sinking.frozen(p)
 
 
 ## How much water stands over the ground here; none on planks, on her ice or on what magic has laid across the river.
@@ -263,6 +263,8 @@ static func near(p: Vector2) -> String:
 	if aboard(): return "tide:out" if ashore() != null else "tide:row"
 	for i in TideData.BELLS.size(): if p.distance_to(bell(i)) < TideData.NEAR: return "tide:bell:%d" % i
 	for i in w.boats.size(): if p.distance_to(w.boats[i].p) < TideData.REACH: return "tide:boat:%d" % i
+	# (the water has risen since you left it: from the edge, by its rope)
+	for i in w.boats.size(): if p.distance_to(w.boats[i].p) < TideData.BY_ROPE and depth(w.zone, w.boats[i].p) > TideData.DEEP: return "tide:boat:%d" % i
 	return ""
 
 

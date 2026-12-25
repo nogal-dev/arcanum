@@ -63,6 +63,8 @@ const MARSH = [
   ['tilde', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', hairs: 'long', hairc: 'brown', qcap: 'scarf', tcol: 'ochre' }],
   ['marl', { t: 'npcQuarrymanTop', age: 'mature', beard: 'short', hairc: 'blond', qcap: 'scarfOchre', tcol: 'blue' }],
   ['perkin', { t: 'npcQuarryApprenticeTop', hairc: 'red', tcol: 'blue' }],
+  ['gil', { t: 'npcQuarrymanTop', age: 'young', beard: 'none', hairc: 'black', tcol: 'red' }],      // (v0.124: the carter they had tied in the reeds, and Perkin's mother)
+  ['nessa', { t: 'npcQuarrymanTop', sex: 'f', age: 'old', hairs: 'bun', hairc: 'red', qcap: 'scarf', tcol: 'green' }],
 ];
 const MARSH_STAND = [['sanna', { t: 'npcDairyTop', col: 'blue' }], ['wystan', { t: 'npcFisherTop' }], ['abel', { t: 'npcElderManTop', col: 'ochre' }], ['shipmate', { t: 'npcSailorTop' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],

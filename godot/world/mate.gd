@@ -34,6 +34,9 @@ var frail := 1.0
 ## How far a creature counts them, against how far they are (under 1: it would rather have them than you).
 var bait := 1.0
 var clumsy := 0.0
+## Nobody goes for them, nor hurts them (they are worth money); and how fast they go, against anybody else.
+var prized := false
+var limp := 1.0
 ## What they carry: "", "pick", "buckets", "stake"; and their words.
 var holds := ""
 var say_text := ""
@@ -97,6 +100,7 @@ func say(s: String, force := false) -> void:
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var shove := Vector2(kx, ky)
 	velocity = Heights.gate(zone, position, walk + shove, dt, r, shove.length() > 220)[0]
+	velocity = Tide.gate(zone, position, velocity, dt, r, shove.length() > 220)      # (nor into deep water)
 	var was := position
 	move_and_slide()
 	kx *= exp(-6 * dt)

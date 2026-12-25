@@ -70,6 +70,7 @@ func begin() -> void:
 		var s = z.get("spawn")
 		at = Vector2(s[0], s[1])
 	if id == OpenDoor.ZONE and OpenDoor.night(): at = OpenDoor.sq(DoorData.YOU)
+	if id == ReedData.ZONE and ReedNight.night(): at = ReedNight.sq(ReedData.YOU)
 	if id == Colossus.ZONE and Colossus.state() == "fight": at = Colossus.start()
 	player.refresh_look()
 	player.reset()
@@ -126,6 +127,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Signe.lay(self, zone)
 	Sill.lay(self, zone)
 	Sinking.lay(self, zone)
+	ReedNight.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -280,6 +282,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Sill.near(player.position)
 	if Run.talk_to == "": Run.talk_to = QuarrySecrets.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Sinking.near(player.position)
+	if Run.talk_to == "": Run.talk_to = ReedNight.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Quarry.near(player.position)
 	Portals.update(zone, player.position)
 	if Run.talk_to == "":
@@ -324,6 +327,7 @@ func _physics_process(dt: float) -> void:
 	Signe.update(dt)
 	Sill.update(dt)
 	Sinking.update(dt)
+	ReedNight.update(dt)
 	QuarrySecrets.update(dt)
 
 
@@ -354,6 +358,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Colossus.wake_at(zone.id)
 	if way.is_empty(): way = Quarry.wake_at(zone.id)
 	if way.is_empty(): way = Sinking.wake_at(zone.id)
+	if way.is_empty(): way = ReedNight.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))
@@ -454,6 +459,7 @@ func _exits() -> void:
 			break
 		# (blocks and staples in the mine's door, and a whole night to get through before you can leave)
 		var held := OpenDoor.holds(ex)
+		if held == "": held = ReedNight.holds(ex)
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

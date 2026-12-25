@@ -139,8 +139,13 @@ static func sees(e: Enemy, p: Vector2, light := -1.0) -> float:
 		var l := light if light >= 0 else lit(p)
 		if l < SightData.LIT: return 0.0
 		k = clampf(l / SightData.LIT_FULL, .25, 1)
+	if d > SightData.TOUCH and hidden(p): return 0.0
 	if not clear_line(e.position, p): return 0.0
 	return lerpf(SightData.SURE[0], SightData.SURE[1], clampf(d / minf(far, 520), 0, 1)) * k
+
+
+## Among reeds, whatever light there is; but not with a light of your own beside you.
+static func hidden(p: Vector2) -> bool: return Reeds.covers(p) and not Hearth.lights().any(func(l): return l[3] > 0 and p.distance_to(l[0]) < 90)
 
 
 # ---------------------------------------------------------------- the ears
@@ -154,6 +159,7 @@ static func hear(p: Vector2, r: float) -> void:
 
 ## A spell of yours that lands: loud or soft, by its element.
 static func noise(p: Vector2, el: String) -> void:
+	ReedNight.lands(p, el)
 	if not _any or Run.P == null: return
 	hear(p, SightData.LOUD if el in SightData.LOUD_ONES else SightData.SOFT)
 

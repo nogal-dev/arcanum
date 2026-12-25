@@ -192,6 +192,16 @@ func _ready() -> void:
 	box.add_child(mrow3)
 	mrow3.add_child(_label(tr("Back in the village")))
 	for q in [["The salt went out", "ship"], ["Without Perkin", "dead"], ["Without Marl", "men"], ["Without the salt", "sea"]]: mrow3.add_child(_button(tr(q[0]), func(): _sinking(q[1])))
+	var mrow4 := HBoxContainer.new()
+	mrow4.add_theme_constant_override("separation", 8)
+	box.add_child(mrow4)
+	mrow4.add_child(_label(tr("The night in the reeds")))
+	for q in [["In the village, before", "door"], ["By the boat", "boat"], ["The barge comes", "barge"], ["They see you", "seen"], ["Fire in the reeds", "alight"], ["The lanterns", "eve"], ["Lowen's boat", "lowen"]]: mrow4.add_child(_button(tr(q[0]), func(): _reeds(q[1])))
+	var mrow5 := HBoxContainer.new()
+	mrow5.add_theme_constant_override("separation", 8)
+	box.add_child(mrow5)
+	mrow5.add_child(_label(tr("The reeds, after")))
+	for q in [["They came back", "quiet"], ["The barge took them", "lost"], ["Everything burnt", "fire"]]: mrow5.add_child(_button(tr(q[0]), func(): _reeds(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -247,6 +257,11 @@ func _floors(what: String) -> void:
 func _sinking(what: String) -> void:
 	close()
 	Sinking.rehearse(world, what)
+
+
+func _reeds(what: String) -> void:
+	close()
+	ReedNight.rehearse(world, what)
 
 
 func _sill(what: String) -> void:

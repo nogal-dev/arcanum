@@ -49,7 +49,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	var d := _d()
 	var lvl := int(Rules.zone_levels(zone.id)[0]) + 2
 	for id in SinkingData.CREW:
-		if (id == "marl" and not d.marl) or (id == "perkin" and not d.perkin): continue
+		if (id == "marl" and not d.marl) or (id == "perkin" and not d.perkin) or ReedNight.taken(zone.id) or ReedNight.lost(id): continue
 		var post: Array = SinkingData.CREW[id]
 		var m := Mates.add(world, Mate.make(id, sq(post), Mate.pic(id, ""), lvl))
 		m.look = deg_to_rad(post[2])
@@ -725,7 +725,7 @@ static func update(dt: float) -> void:
 	w.fog = move_toward(w.fog, 1.0 if foggy_ else 0.0, dt / SinkingData.FOG_SECS)
 	if out(): _road(dt)
 	for m in Mates.list:
-		if m.kind != "person": continue
+		if m.kind != "person" or not SinkingData.CREW.has(m.id) or ReedNight.mode() != "": continue
 		if Run.people.has(m.id):
 			Run.people[m.id].at = m.position
 			Run.people[m.id].to = m.position

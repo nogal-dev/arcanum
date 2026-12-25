@@ -26,7 +26,7 @@ Desarrolla lo que ya le gustaba al dueño en `zona-marisma.md`. Lo nuevo va marc
 
 ## 1. «El camino que se hunde»
 
-**Construido en la v0.123** hasta «Al acabar»; la noche en los juncos va en la v0.124. Lo que ha cambiado al montarlo:
+**Construido:** hasta «Al acabar» en la v0.123, y «La noche en los juncos» en la v0.124. Lo que cambió al montar la primera parte:
 
 - **El canal pasa ahora por debajo del tramo que cae.** Antes, con la marea baja, ahí había barro y se podía cruzar andando.
 - **Al pueblo se llega con la sal solo si dejas las pálidas para el final.** Con la amarilla la sal se pierde en el barro; con la azul, en el canal. Cuando sale bien, el carro lo pasas tú, a mano, por las tablas de repuesto.
@@ -62,6 +62,18 @@ Antes de salir puedes preguntar. Tres personas, una frase cada una, y no cuadran
 **Al acabar:** la amarilla son hombres y la pálida, bichos. De la azul nadie sabe nada, y a Sanna eso le basta para ponerle nombre.
 
 ### La noche en los juncos
+
+**Construido en la v0.124.** Lo que ha cambiado al montarlo:
+
+- **Son dos ratos:** la noche del campamento y, al día siguiente, la de los faroles. Cada uno se juega de una vez; si te vas, vuelves a empezarlo junto a Wystan.
+- **Cada mata de juncos es una pieza suelta:** te tapa, se mueve si corres y arde. El fuego va de mata en mata.
+- **Desatar lleva un par de segundos,** y hay uno con un farol que mira a un atado y luego al otro.
+- **Quien se los lleva cuando te ven** no corta amarras: los arrastra al agua mientras los demás pelean. Si caes tú con ellos dentro, se empieza otra vez.
+- **Si les caes bien,** el jefe te da a uno de los dos, y con eso estáis en paz. El otro se va en la barca.
+- **De los tres que caen al agua** puede morir cualquiera. A la primera persona que se hunde la sujeta un rato una placa de hielo, una sola vez.
+- **La madre de Perkin, Nessa,** está en los faroles. Sin Perkin, lleva ella el farol.
+- **La barca de Lowen** está al oeste, tapada con juncos cortados. Decirle a Wystan que lo vendieron cuenta para la marea grande (v0.128).
+- **Fuera de la misión los juncos no arden.**
 
 Una noche propia, como la de la cantera. El campamento guarda la pértiga, la carga y a dos personas atadas que esperan la barca: un carretero y, si se lo llevaron, Marl.
 
@@ -218,8 +230,8 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 
 | Versión | Qué trae |
 |---|---|
-| **v0.123** | El pueblo y su gente, el carro de sal y las tres luces |
-| **v0.124** | La noche en los juncos y el canal de Lowen |
+| **v0.123** (hecha) | El pueblo y su gente, el carro de sal y las tres luces |
+| **v0.124** (hecha) | La noche en los juncos, los faroles y la barca de Lowen |
 | **v0.125** | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
 | **v0.126** | El faro, con sus tres finales y sus dos artefactos |
 | **v0.127** | La campana y la campanilla, con su botón |

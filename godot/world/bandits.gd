@@ -21,7 +21,7 @@ static func camp_pack(zone_id: String) -> int:
 
 
 static func broken(zone_id: String) -> bool:
-	return float(Save.d.get("camps", {}).get(zone_id, -1e9)) + BanditData.BROKEN_DAYS * KarmaData.DAY > Save.d.played
+	return ReedNight.burnt(zone_id) or float(Save.d.get("camps", {}).get(zone_id, -1e9)) + BanditData.BROKEN_DAYS * KarmaData.DAY > Save.d.played
 
 
 ## Where a zone's camp stands (its pack's place); null when the zone has none.
@@ -150,7 +150,7 @@ static func _friendly_now(zone_id: String) -> bool:
 ## One frame of a person's mind before the creatures' own. True when it has done everything this frame.
 static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 	var P := Run.P
-	if OpenDoor.mind(e, dt, zone): return true
+	if OpenDoor.mind(e, dt, zone) or ReedNight.mind(e, dt, zone): return true
 	# the assassin: faint until you are near, or it has struck
 	if e.def.get("hidden", false) and e.hidden_t >= 0:
 		e.hidden_t = -1.0 if (e.aggro and d < BanditData.HIDDEN_NEAR) or e.hp < e.max else 0.0
@@ -175,7 +175,7 @@ static func update(e: Enemy, dt: float, d: float, zone: Zone) -> bool:
 			_alarm[e.camp] = Run.time
 			var at = camp_at(e.camp)
 			var inside: bool = at != null and P.position.distance_to(at) < BanditData.INSIDE * TroubleArt.TILE
-			var lines: Array = BanditData.ALARM_LINES if inside else BanditData.AMBUSH_LINES if at != null else DoorWords.ALARM
+			var lines: Array = BanditData.ALARM_LINES if inside else BanditData.AMBUSH_LINES if at != null else ReedWords.ALARM if e.camp == ReedData.CAMP else DoorWords.ALARM
 			e.say(T(lines[floori(Run.rand() * lines.size()) % lines.size()]))
 		elif not e.aggro and raised >= 0 and Run.time - raised > BanditData.ALARM_DELAY and P.hp > 0 and d < 1300:
 			e.aggro = true
@@ -242,7 +242,7 @@ static func talk(close: Callable) -> Dictionary:
 static func choose(e: Enemy, o: Dictionary) -> void:
 	var z: String = Save.d.zone
 	# (eleven people in one night: each counts for less, but the one by the door)
-	var k := DoorData.SHARE if e.camp == OpenDoor.CAMP and e.role != "rook" else 1.0
+	var k := DoorData.SHARE if e.camp == OpenDoor.CAMP and e.role != "rook" else ReedData.SHARE if e.camp == ReedData.CAMP else 1.0
 	Karma.shift(o.karma * k)
 	Karma.word(z, o.word, o.n * k, BanditData.FACTION, o.get("all", false))
 	if o == BanditData.SPARE:
@@ -269,6 +269,7 @@ static func choose(e: Enemy, o: Dictionary) -> void:
 ## A camp whose last fighter is down, tied or gone is broken.
 static func camp_check(gone: Enemy) -> void:
 	if gone.camp == OpenDoor.CAMP: return OpenDoor.out(gone)
+	if gone.camp == ReedData.CAMP: return ReedNight.out(gone)
 	if gone.camp == "" or broken(gone.camp): return
 	for o in Run.E:
 		if o != gone and o.camp == gone.camp and o.hp > 0 and o.yielded in ["", "asking"]: return

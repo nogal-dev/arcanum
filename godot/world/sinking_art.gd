@@ -131,8 +131,13 @@ func _draw_stretch() -> void:
 			for i in 7:
 				var c := Sinking.point(lerpf(a, b, fmod(i * .381 + .1, 1.0))) + Vector2(sin(i * 9.1), cos(i * 5.3)) * 44
 				draw_arc(c, 8 + down * 26, 0, TAU, 26, Color(.9, .98, 1, .5 * (1 - down / 2.4)), 2.4, true)
-	# broken ends, where it tore off
 	if gone.is_empty(): return
+	_ends(gone)
+	if Sinking.bridged(): _planks(gone)
+
+
+## Broken ends, where it tore off.
+func _ends(gone: Array) -> void:
 	for e in [[gone[0], 1.0], [gone[1], -1.0]]:
 		var u := Sinking.along(e[0]) * float(e[1])
 		for i in 5:
@@ -142,8 +147,10 @@ func _draw_stretch() -> void:
 			var pts := PackedVector2Array([c - side - u * 5, c + side - u * 5, c + side * .5 + u * L * .7, c + u * L, c - side * .7 + u * L * .6])
 			draw_colored_polygon(pts, Color("#8a5f38"))
 			draw_polyline(pts + PackedVector2Array([pts[0]]), Color("#34210f"), 1.8, true)
-	if not Sinking.bridged(): return
-	# the spare planks: two lengths side by side, overlapping in the middle
+
+
+## The spare planks: two lengths side by side, overlapping in the middle.
+func _planks(gone: Array) -> void:
 	var from: float = gone[0] - 30
 	var to: float = gone[1] + 30
 	var mid := (from + to) / 2

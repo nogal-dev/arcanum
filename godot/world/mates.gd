@@ -53,7 +53,7 @@ static func prey(e: Enemy) -> Body:
 	var bd := P.position.distance_to(e.position) if P.hp > 0 else INF
 	if e.prey == P: bd *= MateData.STICK
 	for m in list:
-		if not m.standing() or m.id == "salt": continue
+		if not m.standing() or m.id == "salt" or m.prized: continue
 		var d: float = m.position.distance_to(e.position) * (MateData.CART_LESS if m.kind == "cart" else MateData.LESS * m.bait)
 		if e.prey == m: d *= MateData.STICK
 		if d < bd:
@@ -117,7 +117,7 @@ static func burst(r: Dictionary) -> void:
 
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
-	if not m.standing() or m.id == "salt" or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
+	if not m.standing() or m.id == "salt" or m.prized or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
 	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time
@@ -183,7 +183,7 @@ static func update(dt: float, zone: Zone) -> void:
 			walk = walk.limit_length(MateData.RUN)
 			var way := Creatures.steer(m, walk.normalized(), zone)
 			if way == Vector2.ZERO and (m.mind == "follow" or m.busy): way = Creatures.unstick(m, walk.normalized(), zone)
-			walk = way * walk.length()
+			walk = way * walk.length() * m.limp
 			if way != Vector2.ZERO and m.wind <= 0: m.look = lerp_angle(m.look, way.angle(), minf(1, dt * 9))
 		elif walk.length() < 4: walk = Vector2.ZERO
 		m.move(dt, walk, zone)

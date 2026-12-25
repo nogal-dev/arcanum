@@ -24,6 +24,7 @@ const ROW := 215.0
 const WAY := 1.5
 const FLOAT := .07
 const REACH := 104.0
+const BY_ROPE := 170.0
 const STEP := 92.0
 
 const RISING := "The bell calls, and the sea comes in."

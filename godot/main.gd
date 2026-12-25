@@ -148,6 +148,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("quarry:"): Quarry.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("signe:"): Signe.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sinking:"): Sinking.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("reeds:") and Run.talk_to != "reeds:chief": ReedNight.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sill:"): Sill.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("secret:"):
 		var what: String = Run.talk_to
