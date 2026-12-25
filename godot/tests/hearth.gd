@@ -298,7 +298,7 @@ func _wheel() -> void:
 
 ## What is near is a place of its own.
 func _wheelplaces() -> void:
-	await _go("marsh", Vector2(2050, 743))
+	await _go("marsh", Vector2(1820, 3590))
 	Conjure.press()
 	t.check(Conjure.step() == "where" and _ids() == ["here", "crossing"], "by the river: right here, or the river")
 	await t.step(40)

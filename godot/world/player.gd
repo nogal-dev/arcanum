@@ -211,11 +211,16 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = Deep.gate(zone, position, velocity, dt, r)
 	velocity = Archive.gate(zone, position, velocity, dt, r, thrown)
+	velocity = Tide.gate(zone, position, velocity, dt, r, thrown)
 	velocity = Storeys.gate(self, velocity, dt)
+	# in a boat you go where it goes
+	var rowed := Tide.sail(self, mv, dt)
+	var from := position
 	var was: float = hop.get("h", 0.0) if not hop.is_empty() else Storeys.height(self)
-	if hop.is_empty(): move_and_slide()
+	if rowed: pass
+	elif hop.is_empty(): move_and_slide()
 	else: _hopping(dt)
-	var fell := Storeys.came_down(self, was, out) if hop.is_empty() else 0
+	var fell := Storeys.came_down(self, was, out, from) if hop.is_empty() and not rowed else 0
 	if fell >= 1: land(fell)
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
@@ -229,7 +234,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	dash_cd = maxf(0, dash_cd - dt)
 	iframes = maxf(0, iframes - dt)
 	speed_buff = maxf(0, speed_buff - dt)
-	if dash_held and dash_cd <= 0 and moving:
+	if dash_held and dash_cd <= 0 and moving and not rowed:
 		var f := 900 * (1 + .4 * Rules.char_stat("dash"))
 		kx += dir.x * f
 		ky += dir.y * f
@@ -286,8 +291,8 @@ func land(n: int) -> void:
 	Run.shake = maxf(Run.shake, 4.0 * n)
 
 
-## In the Archive's water you wade.
-func tide_slows() -> bool: return Archive.wades(zone, position)
+## In the Archive's water, or the marsh's, you wade.
+func tide_slows() -> bool: return Archive.wades(zone, position) or (Tide.wades(zone, position) and not Tide.aboard())
 
 
 func _process(dt: float) -> void:

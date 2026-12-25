@@ -238,6 +238,13 @@ func _pieces_of(ring: PackedVector2Array, near: Array) -> void:
 
 # ---------------------------------------------------------------- what the rest of the world asks
 
+## Is p over the water by something standing across it, or in it while it can be waded? (world/tide.gd: 2 dry, 1 shallow, 0 neither)
+static func dry(zone: Zone, p: Vector2) -> int:
+	if not here() or live.get_parent() != zone or p.distance_to(live.nearest(p)) > live.reach() + 4: return 0
+	for x in live.list: if open_to_walk(x) and live.on(p, x): return 2
+	return 1 if live.ford > 0 else 0
+
+
 ## How the place slows whoever stands at p (Combat.speed_factor).
 static func pace(p: Vector2) -> float:
 	if not here(): return 1.0
@@ -299,7 +306,7 @@ func _place(from: Vector2, wide: float) -> Dictionary:
 		for side in [-1, 1]:
 			# (both banks: ground you can stand on, a little beyond the edge)
 			var land: Vector2 = p + n * side * (reach() + 14)
-			if not Rect2(Vector2.ONE * 20, get_parent().size - Vector2.ONE * 40).has_point(land) or _blocked(land): clear = false
+			if not Rect2(Vector2.ONE * 20, get_parent().size - Vector2.ONE * 40).has_point(land) or _blocked(land) or Tide.deep(get_parent(), land): clear = false
 		if clear: return {"p": p, "n": n}
 	return {"none": true}
 
@@ -467,7 +474,7 @@ func _wash(b: Body) -> void:
 	var side: Vector2 = a[1].orthogonal()
 	if side.dot(b.position - q) < 0: side = -side
 	b.position = q + side * (site.w / 2 + b.r + 6)
-	if _blocked(b.position) and not _blocked(q - side * (site.w / 2 + b.r + 6)): b.position = q - side * (site.w / 2 + b.r + 6)
+	if (_blocked(b.position) or Tide.deep(get_parent(), b.position)) and not _blocked(q - side * (site.w / 2 + b.r + 6)): b.position = q - side * (site.w / 2 + b.r + 6)
 	if site.kind == "river":
 		b.st.water = maxf(b.st.water, 3.0)
 		Run.ring(b.x, b.y, 40, "#8cc4e6", .5)

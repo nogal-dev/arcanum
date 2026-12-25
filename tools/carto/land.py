@@ -126,13 +126,15 @@ class Window:
         for a, b in zip(poly, poly[1:] + poly[:1]): e.polygon([P(*p) for p in (a, b, (b[0] + far, b[1] + far), (a[0] + far, a[1] + far))], fill=255)
         k = Image.new('L', m.size, 0); ImageDraw.Draw(k).polygon([P(*p) for p in poly], fill=255); no = Image.new('L', m.size, 0); m = Image.composite(no, m, k) if hill else Image.composite(m, no, k)
         m = m.filter(ImageFilter.GaussianBlur(z * .16)).crop((g * z, g * z, (g + s.w) * z, (g + s.h) * z)).resize((s.pw, s.ph), Image.BICUBIC); s.tint((14, 14, 24), np.asarray(m, np.float32) / 255 * much)
-    def face(s, poly, drop, strips, gaps=(), hill=False, seed=0, dark=1.0, tone=(1, 1, 1)):
+    def face(s, poly, drop, strips, gaps=(), hill=False, seed=0, dark=1.0, tone=(1, 1, 1), part=None, shift=0):
         """The wall of a cut (or a hill): the Cartographer's straight strips bent along its outline, with the light from the north-west.
-        gaps: [(point, way down, half)] where a ramp opens it. dark: how much darker, the deeper it is."""
+        gaps: [(point, way down, half)] where a ramp opens it. dark: how much darker, the deeper it is. part: only the stretches from one
+        to another; shift: a band of rock further down a high cliff, so many squares below its lip."""
         d, at, way = s.distance(poly); lines = [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]; k_ = []
         cw = turned(poly) != hill                              # (the low side is to the right of the way it goes)
         for a, b in lines: L = math.dist(a, b) or 1; nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L; k_.append((nx + ny) / math.sqrt(2) * (1 if cw else -1))
-        ins = np.asarray(s.mask(poly)) > 0; d = np.where(ins != hill, d, -d); base = face_depth(drop); m = (d > -.35) & (d < 1.9)
+        ins = np.asarray(s.mask(poly)) > 0; d = np.where(ins != hill, d, -d) - shift; base = face_depth(drop); m = (d > -.35) & (d < 1.9)
+        if part: m &= (way >= part[0]) & (way < part[1])
         for c, down, half in gaps:
             p = s.part(c[0] - 9, c[1] - 9, c[0] + 9, c[1] + 9)
             if p: n = unit(down); X, Y = s.X[p[1]][None, :] - c[0], s.Y[p[0]][:, None] - c[1]; m[p] &= ~((np.abs(-X * n[1] + Y * n[0]) < half) & (np.abs(X * n[0] + Y * n[1]) < 3))

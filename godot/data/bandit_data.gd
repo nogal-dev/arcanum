@@ -26,7 +26,7 @@ const KINDS := {
 ## stays empty for BROKEN_DAYS days, then others move in. cult: the cultist's element.
 const CAMPS := {
 	"quarry": {"id": "quarry", "name": "The quarry camp", "pack": 7, "kinds": ["chief", "bandit", "thug", "bandit_archer", "bandit_archer"]},
-	"marsh": {"id": "marsh", "name": "The reed camp", "pack": 8, "kinds": ["chief", "bandit", "assassin", "bandit_archer", "cultist"], "cult": "water"},
+	"marsh": {"id": "marsh", "name": "The reed camp", "pack": 7, "kinds": ["chief", "bandit", "assassin", "bandit_archer", "cultist"], "cult": "water"},
 }
 const BROKEN_DAYS := 3.0
 ## Roles in a camp (where each stands: Bandits.populate). The first bandit or thug keeps watch; others sit by the fire.

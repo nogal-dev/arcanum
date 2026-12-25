@@ -238,8 +238,9 @@ static func settle(b: Body) -> int:
 
 ## How many levels a body has come down this frame, by the hill or by the floors: was, its height before moving; out, whether it had the
 ## hill under its feet. (Stairs and doorsteps are no fall.)
-static func came_down(b: Body, was: float, out: bool) -> int:
+static func came_down(b: Body, was: float, out: bool, from: Vector2 = Vector2.INF) -> int:
 	var fell := settle(b)
+	if fell == 0 and out and from != Vector2.INF and was > height(b) and Heights.gentle(Run.zone, from, b.position): return 0
 	return maxi(0, int(floorf(was - height(b)))) if fell > 0 or (out and outdoors(b)) else 0
 
 

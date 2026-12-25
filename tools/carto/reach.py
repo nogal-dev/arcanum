@@ -23,12 +23,14 @@ def ground(z):
     for r in h.get('rings', []): lv += np.hypot(xs - h['c'][0], ys - h['c'][1]) < r
     for i, (ax, ay, bx, by, w) in enumerate(h.get('ways', [])):
         l = math.hypot(bx - ax, by - ay); u, v = (bx - ax) / l, (by - ay) / l; a = (xs - ax) * u + (ys - ay) * v; way[(a > -48) & (a < l + 72) & (abs(-(xs - ax) * v + (ys - ay) * u) < w / 2)] = i
+    if 'water' in z:                                           # (a marsh at low water: what is deep, and has nothing over it, can't be walked)
+        a = np.asarray(Image.open('godot' + z['water']['img'][5:]).resize((W, H), Image.BOX)).astype(float); no |= (z['water']['low'] - np.interp(a[..., 0], *z['water']['knots']) > z['water']['deep']) & (a[..., 1] < 110)
     if 'cuts' in h:                                            # a hill or a pit of any shape: a level less inside each cut, and nobody stands on its wall's face
         lv += h['top']; z = CELL / 2
         for c in h['cuts']:
-            q = [(c['pts'][i] / z, c['pts'][i + 1] / z) for i in range(0, len(c['pts']), 2)]; a, b = Image.new('L', (W * 2, H * 2)), Image.new('L', (W * 2, H * 2)); ImageDraw.Draw(a).polygon(q, fill=255); e = ImageDraw.Draw(b); r = (c['wall'] + BODY / 2) / z
-            for (x0, y0), (x1, y1) in zip(q, q[1:] + q[:1]): l = math.hypot(x1 - x0, y1 - y0) or 1; n = (-(y1 - y0) / l * r, (x1 - x0) / l * r); e.polygon([(x0 + n[0], y0 + n[1]), (x1 + n[0], y1 + n[1]), (x1 - n[0], y1 - n[1]), (x0 - n[0], y0 - n[1])], fill=255); e.ellipse([x0 - r, y0 - r, x0 + r, y0 + r], fill=255)
-            a, b = (np.asarray(m.resize((W, H), Image.BOX)) > 127 for m in (a, b)); lv = lv - a; no |= a & b & (way < 0)
+            q = [(c['pts'][i] / z, c['pts'][i + 1] / z) for i in range(0, len(c['pts']), 2)]; a, b = Image.new('L', (W * 2, H * 2)), Image.new('L', (W * 2, H * 2)); ImageDraw.Draw(a).polygon(q, fill=255); e = ImageDraw.Draw(b); r = (c['wall'] + BODY / 2) / z; hard = c.get('hard', len(q)); slope = Image.new('L', a.size, 0); hard < len(q) and ImageDraw.Draw(slope).line(q[hard:] + q[:1], fill=255, width=8)
+            for (x0, y0), (x1, y1) in list(zip(q, q[1:] + q[:1]))[:hard]: l = math.hypot(x1 - x0, y1 - y0) or 1; n = (-(y1 - y0) / l * r, (x1 - x0) / l * r); e.polygon([(x0 + n[0], y0 + n[1]), (x1 + n[0], y1 + n[1]), (x1 - n[0], y1 - n[1]), (x0 - n[0], y0 - n[1])], fill=255); e.ellipse([x0 - r, y0 - r, x0 + r, y0 + r], fill=255)
+            a, b, slope = (np.asarray(m.resize((W, H), Image.BOX)) > 127 for m in (a, b, slope)); up = c.get('up', False); lv = lv + a if up else lv - a; no |= (~a if up else a) & b & (way < 0); way[slope & (way < 0)] = 900      # (a hill's gentle side is walked)
     return no, lv, way
 def links(z):
     """Which squares a creature can walk between, for the way round (world/heights.gd): a digit for each, 1 to the right, 2 down."""

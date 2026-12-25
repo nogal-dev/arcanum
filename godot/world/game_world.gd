@@ -74,6 +74,7 @@ func begin() -> void:
 	player.refresh_look()
 	player.reset()
 	var storey := int(Save.d.get("storey", 0))
+	Tide.waking = true
 	enter_zone(id, at)
 	Storeys.put(player, Storeys.under(at, storey))
 
@@ -109,6 +110,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Deep.lay(self, zone)
 	DeepHeart.lay(self, zone)
 	Archive.lay(self, zone)
+	Tide.lay(zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
@@ -250,9 +252,9 @@ func _physics_process(dt: float) -> void:
 	Combat.tick_world_effects(dt)
 	Run.tick_effects(dt)
 	_exits()
-	Run.talk_to = ""
+	Run.talk_to = Tide.near(player.position) if Tide.aboard() else ""
 	for n in zone.def.get("npcs", []):
-		if int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
+		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
 	if Run.talk_to == "" and Sight.back_to(player.position) != null: Run.talk_to = "behind"
 	if Run.talk_to == "":
@@ -267,6 +269,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Deep.on(zone): Run.talk_to = Deep.near(zone, player.position)
 	if Run.talk_to == "" and Archive.on(zone): Run.talk_to = Archive.near(zone, player.position)
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Cellar.near(player.position)
@@ -302,6 +305,7 @@ func _physics_process(dt: float) -> void:
 	Deep.update(self, dt)
 	DeepHeart.update(self, dt)
 	Archive.update(self, dt)
+	Tide.update(self, dt)
 	Lamps.update(dt)
 	Foundry.update(dt)
 	Glassworks.update(dt)
@@ -512,9 +516,12 @@ func _snap_area(area: Array, with_you: bool) -> String:
 	var k := SNAP_W / (p1.x - p0.x)
 	_snapper.size = Vector2i(SNAP_W, maxi(1, roundi((p1.y - p0.y) * k)))
 	_snapper.canvas_transform = Transform2D(0.0, Vector2(k, k), 0.0, -p0 * k)
+	TiledPicture.also = Rect2(p0, p1 - p0)
+	for n in ["Tiles", "Over"]: if zone.has_node(n): zone.get_node(n).show_round(TiledPicture.round_about(P))
 	_snapper.render_target_update_mode = SubViewport.UPDATE_ONCE
 	await RenderingServer.frame_post_draw
 	await RenderingServer.frame_post_draw
+	TiledPicture.also = Rect2()
 	var cut := _snapper.get_texture().get_image()
 	cut.resize(360, maxi(1, roundi(360.0 * cut.get_height() / cut.get_width())), Image.INTERPOLATE_BILINEAR)
 	return Marshalls.raw_to_base64(cut.save_jpg_to_buffer(.72))

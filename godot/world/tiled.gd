@@ -10,6 +10,8 @@ const COMES := 500.0
 const GOES := 1100.0
 
 var tiles: Dictionary
+## Only these, if it says so ("column-row"): a layer that is mostly empty.
+var only := []
 ## Vector2i -> its sprite; and the ones on their way.
 var held := {}
 var asked := {}
@@ -32,7 +34,8 @@ func path(c: Vector2i) -> String:
 func over(r: Rect2) -> Array:
 	var out := []
 	for y in range(maxi(0, floori(r.position.y / tiles.h)), mini(int(tiles.rows), floori(r.end.y / tiles.h) + 1)):
-		for x in range(maxi(0, floori(r.position.x / tiles.w)), mini(int(tiles.cols), floori(r.end.x / tiles.w) + 1)): out.append(Vector2i(x, y))
+		for x in range(maxi(0, floori(r.position.x / tiles.w)), mini(int(tiles.cols), floori(r.end.x / tiles.w) + 1)):
+			if only.is_empty() or only.has("%d-%d" % [x, y]): out.append(Vector2i(x, y))
 	return out
 
 
@@ -40,7 +43,12 @@ func over(r: Rect2) -> Array:
 static func round_about(p: Vector2) -> Rect2: return Rect2(p, Vector2.ZERO).grow_individual(960, 600, 960, 600)
 
 
+## A place whose picture is being taken, however far off (GameWorld._snap_area).
+static var also := Rect2()
+
+
 func show_round(seen: Rect2) -> void:
+	if also.has_area(): for c in over(also): if not held.has(c): _put(c, load(path(c)))
 	for c in over(seen): if not held.has(c): _put(c, ResourceLoader.load_threaded_get(path(c)) if asked.has(c) else load(path(c)))
 	for c in over(seen.grow(COMES)):
 		if held.has(c): continue
@@ -50,7 +58,8 @@ func show_round(seen: Rect2) -> void:
 		elif ResourceLoader.load_threaded_get_status(path(c)) == ResourceLoader.THREAD_LOAD_LOADED: _put(c, ResourceLoader.load_threaded_get(path(c)))
 	var far := seen.grow(GOES)
 	for c in held.keys():
-		if far.intersects(Rect2(c.x * tiles.w, c.y * tiles.h, tiles.w, tiles.h)): continue
+		var here := Rect2(c.x * tiles.w, c.y * tiles.h, tiles.w, tiles.h)
+		if far.intersects(here) or (also.has_area() and also.intersects(here)): continue
 		held[c].queue_free()
 		held.erase(c)
 

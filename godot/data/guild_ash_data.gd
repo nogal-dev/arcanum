@@ -20,7 +20,7 @@ const WAY := "gallows"
 ## The keep's site in the zone's layout; the reeds (Cartographer v940) on the way, in Saltmarsh, just short of the exit.
 const SITE := "keep"
 const REEDS_ZONE := "marsh"
-const REEDS_AT := [1152, 2730]
+const REEDS_AT := [864, 8925]
 
 ## The ranks: the deepest floor each opens (0 the ossuary, 1 the hall of rites, 2 the sanctum), and what it takes.
 const RANKS := [

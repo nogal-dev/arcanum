@@ -15,6 +15,8 @@ class_name Heights
 ## A pit or a hill of any shape (the quarry, v0.115) gives its outlines: {"w", "h", "top": level, "cuts": [{"pts": [x, y, ...],
 ## "wall": how much ground its drawn face takes up, below the lip}, ...], "ways": as above, "links": "..."}: a level less inside each
 ## cut. From above you stop at the lip; from below, at the foot of the face; and whoever goes over slides down it to the foot.
+## A hill is the same the other way round ("up": a level more inside), and may be a cliff only along its first edges ("hard": how
+## many): the rest of its outline is a gentle side you walk up and down without noticing (the marsh's, v0.122).
 ## links (tools/carto/reach.py): for each square, whether a creature can walk to the one on its right (1) and below it (2).
 
 const TILE := 48.0
@@ -55,13 +57,16 @@ const NEAR := 110.0
 static func _outlines(zone: Zone) -> Dictionary:
 	var h: Dictionary = zone.map.heights
 	if h.has("_cuts"): return h._cuts
-	var o := {"polys": [], "walls": [], "edges": [], "near": {}, "lv": {}}
+	var o := {"up": [], "soft": false, "polys": [], "walls": [], "edges": [], "near": {}, "lv": {}}
 	for c in h.cuts:
 		var q := PackedVector2Array()
 		for i in range(0, c.pts.size(), 2): q.append(Vector2(c.pts[i], c.pts[i + 1]))
 		var k: int = o.polys.size()
 		o.polys.append(q)
 		o.walls.append(float(c.wall))
+		o.up.append(c.get("up", false))
+		var hard := int(c.get("hard", q.size()))
+		if hard < q.size(): o.soft = true
 		var side := -1.0 if Geometry2D.is_polygon_clockwise(q) else 1.0
 		for i in q.size():
 			var a := q[i]
@@ -69,9 +74,9 @@ static func _outlines(zone: Zone) -> Dictionary:
 			if a.is_equal_approx(b): continue
 			var n := (b - a).normalized().orthogonal() * side
 			var mid := (a + b) / 2
-			if not Geometry2D.is_point_in_polygon(mid + n * 2, q): n = -n
+			if Geometry2D.is_point_in_polygon(mid + n * 2, q) == o.up[k]: n = -n      # (toward the low side)
 			var e: int = o.edges.size()
-			o.edges.append([a, b, n, k])
+			if i < hard: o.edges.append([a, b, n, k])
 			var box := Rect2(a, Vector2.ZERO).expand(b).grow(NEAR)
 			for y in range(int(box.position.y / TILE), int(box.end.y / TILE) + 1):
 				for x in range(int(box.position.x / TILE), int(box.end.x / TILE) + 1):
@@ -79,7 +84,7 @@ static func _outlines(zone: Zone) -> Dictionary:
 					if m.distance_to(Geometry2D.get_closest_point_to_segment(m, a, b)) > NEAR + TILE * .71: continue
 					var s := Vector2i(x, y)
 					if not o.near.has(s): o.near[s] = PackedInt32Array()
-					o.near[s].append(e)
+					if i < hard: o.near[s].append(e)
 	h._cuts = o
 	return o
 
@@ -90,9 +95,20 @@ static func _cut_lv(zone: Zone, p: Vector2) -> int:
 	var far: bool = not o.near.has(s)      # (away from every edge, the whole square is on one level)
 	if far and o.lv.has(s): return o.lv[s]
 	var n := int(zone.map.heights.top)
-	for q in o.polys: if Geometry2D.is_point_in_polygon(p, q): n -= 1
+	for i in o.polys.size(): if Geometry2D.is_point_in_polygon(p, o.polys[i]): n += 1 if o.up[i] else -1
 	if far: o.lv[s] = n
 	return n
+
+
+## From a to b, is it only by a hill's gentle side that the level changes?
+static func gentle(zone: Zone, a: Vector2, b: Vector2) -> bool:
+	if not has(zone) or not cut_(zone): return false
+	var o := _outlines(zone)
+	if not o.soft: return false
+	for p in [a, b]:
+		for i in o.near.get(Vector2i(floori(p.x / TILE), floori(p.y / TILE)), []):
+			if Geometry2D.segment_intersects_segment(a, b, o.edges[i][0], o.edges[i][1]) != null: return false
+	return true
 
 
 ## Which stairs of a round hill this point is on, their foot and head included; -1 if none.
@@ -165,6 +181,7 @@ static func step(zone: Zone, a: Vector2, b: Vector2) -> int:
 	var lb := _lv_at(zone, b)
 	if lb == la: return 0
 	if free_(zone):
+		if gentle(zone, a, b): return 0
 		var way := way_at(zone, a)
 		return 0 if way >= 0 and way == way_at(zone, b) else -1 if lb > la else la - lb
 	# a step or a slope is walked, up or down (the high side's square says which)
@@ -239,7 +256,7 @@ static func _cut_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, d
 		var d := p.distance_to(q)
 		var stop: float = o.walls[k] + r * .5
 		if d > stop + r + v.length() * dt or way_at(zone, q) >= 0: continue
-		if not inside.has(k): inside[k] = Geometry2D.is_point_in_polygon(p, o.polys[k])
+		if not inside.has(k): inside[k] = Geometry2D.is_point_in_polygon(p, o.polys[k]) != o.up[k]      # (on the low side)
 		if inside[k]:
 			var n: Vector2 = (p - q) / d if d > .5 else e[2]
 			var vn := -v.dot(n)

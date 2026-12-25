@@ -176,6 +176,12 @@ func _ready() -> void:
 	box.add_child(lrow2)
 	lrow2.add_child(_label(tr("In the west gate")))
 	for q in [["Jory's", "cut_laid"], ["The old number", "found_laid"], ["The Quiet One", "quiet_laid"], ["The cracked one", "cracked"], ["Weeks later", "broke"]]: lrow2.add_child(_button(tr(q[0]), func(): _sill(q[1])))
+	# the marsh (v0.122): the tide as you want it, and its places
+	var mrow := HBoxContainer.new()
+	mrow.add_theme_constant_override("separation", 8)
+	box.add_child(mrow)
+	mrow.add_child(_label(tr("The Saltmarsh")))
+	for q in [["Low tide", "low"], ["High tide", "high"], ["The quay", "quay"], ["The hermitage", "monks"], ["The lighthouse", "light"], ["The sandbank", "bar"], ["The Archive's window", "window"], ["The cliff", "cliff"]]: mrow.add_child(_button(tr(q[0]), func(): _marsh(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -205,6 +211,16 @@ func _upstairs(what: String) -> void:
 		Homes._d().merge({"four": {}, "chain": -1e9, "rung": {}}, true)
 	world.enter_zone("capgate", Settle.spot("capgate", "inn", 7.4, 8) if what == "room" else Settle.spot("capgate", "bell", 2.2, 4.6))
 	Storeys.put(world.player, 1 if what == "room" else 2)
+
+
+func _marsh(what: String) -> void:
+	close()
+	var at = {"quay": [114, 77], "monks": [100, 145.6], "light": [201.4, 74.6], "bar": [150, 160.4], "window": [172, 119], "cliff": [90, 175.6]}.get(what)
+	if at == null and not Tide.on(world.zone): at = [96, 72]
+	if at != null: world.enter_zone("marsh", Vector2(at[0], at[1]) * Heights.TILE)
+	# (where only a boat takes you, one waits)
+	if what in ["monks", "bar"]: Tide.w.boats[1].p = Tide._afloat(world.player.position)
+	if what in ["low", "high"]: Tide.set_high(what == "high")
 
 
 func _floors(what: String) -> void:

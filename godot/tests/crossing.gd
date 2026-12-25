@@ -3,7 +3,7 @@ extends RefCounted
 ## and the chasm of Stormcrag. Run one part alone: node tools/godot/test.mjs crossing <part>
 
 const PARTS := ["glow", "table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
-const RIVER := Vector2(2380, 1950)
+const RIVER := Vector2(1820, 3590)
 const LAVA := Vector2(3440, 1930)
 const CHASM := Vector2(1450, 2010)
 var t
@@ -44,6 +44,10 @@ func _form() -> void:
 	await t.step(160)
 
 
+## The way straight over, from where the test stands.
+func _over(c: Crossing) -> Vector2: return RIVER.direction_to(c.nearest(RIVER))
+
+
 ## Walk straight over crossing c; true if you reach the other bank.
 func _walk(c: Dictionary, secs := 6.0) -> bool:
 	Run.P.position = c.p - c.n * (Crossing.live.reach() + 16)
@@ -63,12 +67,12 @@ func _table() -> void:
 			if d.has("as"): t.check(CrossData.LOOKS.has(d["as"]), "%s has a look" % d["as"])
 	for z in CrossData.SITES:
 		var c := await _go(z, {"marsh": RIVER, "cinder": LAVA, "crag": CHASM, "deep1": Vector2(4368, 3264), "quarry": Vector2(77.2 * 48, 78.0 * 48)}[z])
-		t.check(c != null and c._solids.size() > (5 if CrossData.SITES[z].has("cut") else 30), "%s: its solids are found (%d)" % [z, c._solids.size()])
+		t.check(c != null and (z == "marsh" or c._solids.size() > (5 if CrossData.SITES[z].has("cut") else 30)), "%s: its solids are found (%d)" % [z, c._solids.size()])      # (the marsh's water is its tide)
 
 
 func _river() -> void:
 	var c := await _go("marsh", RIVER)
-	var q := {"p": c.nearest(RIVER), "n": Vector2.RIGHT}
+	var q := {"p": c.nearest(RIVER), "n": _over(c)}
 	t.check(not await _walk(q, 3), "the river stops you")
 	Run.P.position = RIVER
 	Conjure.open()
@@ -92,7 +96,7 @@ func _river() -> void:
 	await _form()
 	t.check(Save.d.xp.steel == was, "a second bridge teaches nothing more")
 	t.check(await _walk(c.list[1]), "but you can cross it too")
-	Run.P.position = c.list[0].p - c.list[0].n * 150
+	Run.P.position = c.list[0].p - c.list[0].n * (c.reach() + 30)
 	await t.step(5)
 	await t.shot("v080-steel.png")
 	await t.step(2)
@@ -110,7 +114,7 @@ func _river() -> void:
 	await t.step(30)
 	await t.shot("v080-ice-going.png")
 	await t.step(140)
-	t.check(c.list.is_empty() and Run.P.position.distance_to(c.nearest(Run.P.position)) > 72, "the ice melts under you, and the river leaves you on a bank")
+	t.check(c.list.is_empty() and Run.P.position.distance_to(c.nearest(Run.P.position)) > c.site.w / 2, "the ice melts under you, and the river leaves you on a bank")
 	t.check(not Run.zone.bad_step(Run.P.position, 10), "on open ground")
 
 
@@ -123,11 +127,11 @@ func _ford() -> void:
 	t.check(Run.P.mana > Run.P.max_mana * .4, "absorbing the river fills your mana (%.0f of %.0f)" % [Run.P.mana, Run.P.max_mana])
 	await t.step(120)
 	await t.shot("v080-ford.png")
-	t.check(await _walk({"p": c.nearest(RIVER), "n": Vector2.RIGHT}, 5), "and the whole river can be waded")
+	t.check(await _walk({"p": c.nearest(RIVER), "n": _over(c)}, 5), "and the whole river can be waded")
 	Run.P.position = c.nearest(RIVER)
 	c.ford = .1
 	await t.step(20)
-	t.check(Run.P.position.distance_to(c.nearest(Run.P.position)) > 72, "until it comes back, and leaves you on a bank")
+	t.check(Run.P.position.distance_to(c.nearest(Run.P.position)) > c.site.w / 2, "until it comes back, and leaves you on a bank")
 	Run.P.position = RIVER
 	await _cast("water")
 	Conjure.close()
@@ -217,11 +221,13 @@ func _glow() -> void:
 		t.check(c._glow.visible and c._shown == 1.0 and c._hot == 1.0, "%s: its shore lights up" % z)
 		await t.shot("v086-glow-%s.png" % z)
 		var im: Image = load("res://assets/shores/%s.png" % z).get_image()
-		var k: Vector2 = Vector2(im.get_size()) / Run.zone.size
+		var box: Array = c.site.get("box", [0, 0, Run.zone.size.x, Run.zone.size.y])
+		var k: Vector2 = Vector2(im.get_size()) / Vector2(box[2], box[3])
+		var o := Vector2(box[0], box[1])
 		var off := 0
 		for i in range(1, c.pts.size() - 1):
-			if im.get_pixelv(Vector2i(c.pts[i] * k)).r8 <= 128: off += 1
-		t.check(off == 0 and im.get_pixelv(Vector2i(Run.P.position * k)).r8 < 128, "and its outline fits the map: the middle inside, you outside")
+			if im.get_pixelv(Vector2i((c.pts[i] - o) * k)).r8 <= 128: off += 1
+		t.check(off == 0 and im.get_pixelv(Vector2i((Run.P.position - o) * k)).r8 < 128, "and its outline fits the map: the middle inside, you outside")
 		await _both_shores(c, z)
 		Conjure.back()
 		Conjure.choose("here")
@@ -276,7 +282,7 @@ func _both_shores(c: Crossing, z: String) -> void:
 			for side in [-1.0, 1.0]:
 				# the brightest point across this shore
 				var best := 0.0
-				for i in range(20, 130):
+				for i in range(20, maxi(130, int(c.site.w / 2) + 60)):
 					var p: Vector2 = to * (q[0] + q[1].orthogonal() * side * i) * k
 					if Rect2(Vector2.ZERO, im.get_size()).has_point(p): best = maxf(best, shot.get_pixelv(Vector2i(p)).get_luminance())
 				lit.append(best)
@@ -321,7 +327,7 @@ func _mix() -> void:
 func _most() -> void:
 	var c := await _go("marsh", RIVER)
 	for y in [0, 300, -320]:
-		Run.P.position = c.at_length(c.along(RIVER) + y)[0] - Vector2(150, 0)
+		Run.P.position = c.at_length(c.along(RIVER) + y)[0] - _over(c) * (Crossing.live.site.w / 2 + 60)
 		await _cast("earth")
 		await _form()
 	t.check(c.list.size() == 2, "a river holds two: the oldest came undone (%d)" % c.list.size())
@@ -329,11 +335,6 @@ func _most() -> void:
 	Run.P.position = Vector2(400, 2000)
 	await _cast("earth")
 	t.check(c.list.size() == 2, "far from the river, nothing answers")
-	# at the map's own bridge: a little to one side of it
-	Run.P.position = Vector2(2120, 1290)
-	await _cast("steel")
-	await _form()
-	t.check(c.list[-1].p.distance_to(Vector2(2260, 1172)) > 140, "never on top of the wooden bridge")
 
 
 func _book() -> void:

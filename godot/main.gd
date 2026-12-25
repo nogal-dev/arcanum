@@ -119,6 +119,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	# (on the mouse the right button casts, which has its own answer)
 	elif Grip.busy() and e.is_action_pressed("conjure_back") and not e is InputEventMouseButton: Grip.let_go()
 	elif e.is_action_pressed("conjure") and Grip.carrying(): Grip.full()
+	elif e.is_action_pressed("conjure") and Tide.aboard(): Run.toast(tr(TideData.NO_CONJURING), Color("#c99a66"))
 	elif e.is_action_pressed("conjure"):
 		Grip.let_go()
 		Conjure.press()
@@ -137,6 +138,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("deep:"): Deep.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:look:"): front.open(Run.talk_to.get_slice(":", 2))
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:"): Archive.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("tide:"): Tide.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("paper:"): paper.open(Run.talk_to.substr(6))
 	elif e.is_action_pressed("interact") and Run.talk_to == "fire": Gossip.sit()
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("lamps:") or Run.talk_to == "hush:seal"): dialog.open(Run.talk_to)

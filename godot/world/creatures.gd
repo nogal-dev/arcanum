@@ -163,19 +163,25 @@ static func update_orbs(dt: float) -> void:
 ## Creatures walk around trees, rocks and lava: if the way ahead is blocked they try turning 35, 70 and 105 degrees,
 ## keeping to the side that worked last time so they don't dither. In lava already (pushed in), they just head out.
 static func steer(e: Body, mv: Vector2, zone: Zone) -> Vector2:
-	if zone.in_lava(e.position) or not e.stair.is_empty(): return mv
+	var swims := e is Enemy and Tide.swims(e)
+	if zone.in_lava(e.position) or not e.stair.is_empty() or (not swims and Tide.deep(zone, e.position)): return mv
 	var L := e.r + 26
 	var side := e.steer if e.steer != 0 else 1
+	# (it was getting nowhere, one side and the other: now only round by this one, as far back as it takes)
+	if e is Enemy and e.round_t > 0:
+		for a: float in [0.0, .6, 1.2, 1.8, 2.4, 3.0]:
+			var n := mv.rotated(a * side)
+			if not zone.bad_step(e.position + n * (e.r + 8), e.r, e.storey, swims) and Heights.step(zone, e.position, e.position + n * (e.r + 8)) == 0: return n
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8]:
 		var n := mv.rotated(a * side)
-		if not zone.bad_step(e.position + n * L, e.r, e.storey) and Heights.step(zone, e.position, e.position + n * L) == 0 \
+		if not zone.bad_step(e.position + n * L, e.r, e.storey, swims) and Heights.step(zone, e.position, e.position + n * L) == 0 \
 				and ((e is Enemy and Spire.flyer(e)) or Spire.ground(zone, e.position + n * L)):
 			if a < 0: e.steer = -side
 			return n
 	# (nothing free that far ahead, as close behind a tent: a short step, along whatever it is)
 	for a: float in [0.0, .6, -.6, 1.2, -1.2, 1.8, -1.8, 2.4, -2.4]:
 		var n := mv.rotated(a * side)
-		if not zone.bad_step(e.position + n * 9, e.r - 1, e.storey) and Heights.step(zone, e.position, e.position + n * (e.r + 6)) == 0 \
+		if not zone.bad_step(e.position + n * 9, e.r - 1, e.storey, swims) and Heights.step(zone, e.position, e.position + n * (e.r + 6)) == 0 \
 				and ((e is Enemy and Spire.flyer(e)) or Spire.ground(zone, e.position + n * (e.r + 6))):
 			if a < 0: e.steer = -side
 			return n
@@ -186,16 +192,32 @@ static func steer(e: Body, mv: Vector2, zone: Zone) -> Vector2:
 ## (tools/carto/reach.py), so onto the one of those lines that is free, and along it.
 static func unstick(e: Body, mv: Vector2, zone: Zone) -> Vector2:
 	if not Heights.has(zone): return Vector2.ZERO
+	var swims := e is Enemy and Tide.swims(e)
 	var on := Vector2(signf(mv.x), 0) if absf(mv.x) > absf(mv.y) else Vector2(0, signf(mv.y))
 	var side := on.orthogonal()
 	var c := (Vector2(Heights._cell(zone, e.position)) + Vector2(.5, .5)) * Heights.TILE
 	for s: float in [0.0, 8.0, -8.0]:
 		var a := c + side * s
-		if zone.bad_step(a, e.r - 1, e.storey) or zone.bad_step(a + on * 24, e.r - 1, e.storey) or zone.bad_step(a + on * 48, e.r - 1, e.storey): continue
+		if zone.bad_step(a, e.r - 1, e.storey, swims) or zone.bad_step(a + on * 24, e.r - 1, e.storey, swims) or zone.bad_step(a + on * 48, e.r - 1, e.storey, swims): continue
 		var off := (a - e.position).dot(side)
 		if absf(off) < 3: return on
 		return side * signf(off) if (e.position - a).dot(on) > -4 else e.position.direction_to(a)
 	return mv
+
+
+## Is it getting anywhere? Caught in a corner (between two tents), it takes one side and keeps to it for a while.
+## (Not for whoever is held, or moves some other way, like the Archivist stranded.)
+static func _going(e: Enemy, mv: Vector2, dt: float) -> void:
+	e.round_t = e.round_t - dt if mv != Vector2.ZERO else 0.0
+	if not e.aggro or mv == Vector2.ZERO or e.st.frost > 0 or e.stun > 0 or e.frozen > 0 or e.position.distance_to(e.got) > 26:
+		e.got = e.position
+		e.still = 0.0
+		return
+	e.still += dt
+	if e.still < .9: return
+	e.still = 0.0
+	e.steer = -e.steer if e.steer != 0 else -1
+	e.round_t = 1.6
 
 
 ## Beyond this from you, creatures sleep.
@@ -282,4 +304,5 @@ static func update(dt: float, zone: Zone) -> void:
 		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close):
 			var to := steer(e, mv, zone)
 			mv = unstick(e, mv, zone) if to == Vector2.ZERO and round_ else to
+		_going(e, mv * e.sp * f, dt)
 		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)

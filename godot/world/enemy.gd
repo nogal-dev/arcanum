@@ -35,6 +35,10 @@ var yielded := ""
 var yield_rolled := false
 var provoked := false
 var hidden_t := 0.0
+## Where it last got anywhere, for how long it has not, and for how much longer it keeps to one side (Creatures._going).
+var got := Vector2.ZERO
+var still := 0.0
+var round_t := 0.0
 var bark_at := -1e9
 ## How they notice you, while they have not (world/sight.gd); empty for whoever goes by nearness alone.
 var wits := {}
@@ -118,9 +122,11 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	if out: velocity = Heights.gate(zone, position, velocity, dt, r, shove.length() > 120)[0]
 	# the Sky Spire's edges (v0.71): walkers stop at them unless thrown; flyers cross the air
 	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, shove.length() > 120)
+	if not Tide.swims(self): velocity = Tide.gate(zone, position, velocity, dt, r, shove.length() > 120)
 	velocity = Storeys.gate(self, velocity, dt)
+	var from := position
 	move_and_slide()
-	var fell := Storeys.came_down(self, was, out)
+	var fell := Storeys.came_down(self, was, out, from)
 	if fell >= 1:
 		var dmg := Heights.fall_damage(fell, max)
 		if dmg > 0: Combat.deal(self, dmg, Color("#e8dcc0"), true)

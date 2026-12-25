@@ -65,6 +65,14 @@ func setup(zone_id: String) -> void:
 		pic.name = "Tiles"
 		pic.show_round(TiledPicture.round_about(Vector2(Save.d.px, Save.d.py)))
 		add_child(pic)
+		# (the marsh, v0.122: what stands out of its water is painted apart, and lies over it)
+		if map.has("over"):
+			var top := TiledPicture.new(map.tiles.merged({"dir": map.tiles.dir + "over/"}, true))
+			top.name = "Over"
+			top.only = map.over
+			top.z_index = -8
+			top.show_round(TiledPicture.round_about(Vector2(Save.d.px, Save.d.py)))
+			add_child(top)
 	else:
 		var pic := Sprite2D.new()
 		pic.name = "Picture"
@@ -175,7 +183,9 @@ func blocks_magic(p: Vector2, r: float, storey := -1) -> bool:
 
 ## Would a creature of radius r standing at p touch something that stops walking, or lava? (badStep: creatures
 ## step around lava, only touching it at half their radius.)
-func bad_step(p: Vector2, r: float, storey := -1) -> bool:
+## (swims: deep water is no bar to it)
+func bad_step(p: Vector2, r: float, storey := -1, swims := false) -> bool:
+	if not swims and Tide.deep(self, p): return true
 	var space := get_world_2d().direct_space_state
 	var q := PhysicsShapeQueryParameters2D.new()
 	var s := CircleShape2D.new()

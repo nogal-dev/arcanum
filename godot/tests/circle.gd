@@ -63,12 +63,12 @@ func _way() -> void:
 
 
 func _contact() -> void:
-	await t.from_save("bandits", "marsh", Vector2(1200, 900), {"karma": 5.0})
+	await t.from_save("bandits", "marsh", Vector2(2400, 1000), {"karma": 5.0})
 	main.world.enter_zone("quarry", Vector2(5664, 7860))
 	await t.step(5)
 	t.check(Run.talk_now.is_empty(), "with ordinary karma, nobody comes")
 	Save.d.karma = -25.0
-	main.world.enter_zone("marsh", Vector2(672, 120))
+	main.world.enter_zone("marsh", Vector2(2208, 130))
 	await t.step(5)
 	t.check(Run.talk_now.get("npc", "") == AshData.PORTER, "with dark karma, the Contact comes up to you out in the world")
 	await t.step(200)
@@ -86,8 +86,8 @@ func _contact() -> void:
 
 
 func _cultist() -> void:
-	await t.from_save("bandits", "marsh", Vector2(1200, 900), {})
-	var c := Enemy.make("cultist", Vector2(1300, 900), 3, "normal")
+	await t.from_save("bandits", "marsh", Vector2(2400, 1000), {})
+	var c := Enemy.make("cultist", Vector2(2500, 1000), 3, "normal")
 	main.world.add_creature(c)
 	c.yielded = "asking"
 	Bandits.choose(c, BanditData.SPARE)

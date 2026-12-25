@@ -6,6 +6,16 @@
 
 **Las piezas que faltan** están en `zonas/pedido-marisma.md` (mandado el 24 de diciembre).
 
+**El mapa está construido (v0.122),** con la marea, las campanas y las barcas. Faltan las misiones, la gente nueva y los secretos, que van después, de una en una.
+
+Lo que cambió al construirlo:
+
+- **Entre salinas y faro no hay pasarela,** ni cortada: se llega en barca, o por el barro con la marea baja.
+- **Al pie del acantilado no se puede caer:** el agua llega hasta la roca. Se baja solo por los escalones. La boca de la cueva se ve, pero está cerrada, y el bufadero es solo un agujero.
+- **Con el sello del Archivo la marea baja para siempre,** como estaba pensado: lo que antes era marea baja es ahora la alta.
+- **Provisional hasta que lleguen las piezas del Cartógrafo:** salinas, montones de sal, juncos, tablas, hielo y naufragio. Las casas no se abren.
+- **Las pasarelas son una sola obra** (dueño, 25 de diciembre): nada de tablas montadas unas sobre otras. La calzada manda, y lo que llega a ella acaba en su borde, contra una viga (`decking` en `marsh.py`).
+
 ## Qué es este sitio
 
 De aquí sale la sal de toda la comarca. La marisma la inundan las mareas, y durante siglos la gobernaron los monjes del Archivo con sus compuertas: el agua entraba y salía cuando ellos querían.

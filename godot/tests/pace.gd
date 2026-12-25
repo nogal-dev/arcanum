@@ -1,7 +1,7 @@
 extends RefCounted
 ## How long a frame takes, zone by zone, with their creatures and without (for looking; nothing is checked).
 func run(t) -> void:
-	for z in [["crag", Vector2(2400, 1440)], ["marsh", Vector2(2400, 1440)], ["quarry", Vector2(5088, 7008)], ["quarry", Vector2(1680, 5680)], ["quarry", Vector2(5088, 2900)]]:
+	for z in [["crag", Vector2(2400, 1440)], ["marsh", Vector2(4704, 3600)], ["marsh", Vector2(2000, 5200)], ["quarry", Vector2(5088, 7008)], ["quarry", Vector2(1680, 5680)], ["quarry", Vector2(5088, 2900)]]:
 		await t.from_save("mid", z[0], z[1], {})
 		await t.step(60)
 		for quiet in [false, true]:

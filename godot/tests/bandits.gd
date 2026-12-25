@@ -167,7 +167,7 @@ func _friend() -> void:
 
 ## The reed camp, by day (v0.118): the one who hides behind the tents doesn't notice you until it has to, and nobody does from behind.
 func _marsh() -> void:
-	await t.from_save("bandits", "marsh", Vector2(1411, 1400))
+	await t.from_save("bandits", "marsh", Vector2(2976, 4608))
 	var at: Vector2 = Bandits.camp_at("marsh")
 	var c: Array = Run.E.filter(func(e): return e.camp == "marsh")
 	t.check(c.size() == 5 and c.all(func(e): return not e.wits.is_empty()), "five in the reeds, who see like anybody (%d)" % c.size())
