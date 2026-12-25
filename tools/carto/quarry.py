@@ -162,6 +162,25 @@ furnish()
 BARRED = [[[76.6, 90.2], [75.9, 97.4], [76.4, 109.2], [77.4, 115.8]], [[83.2, 97.5], [90.9, 99.5]], [[117.4, 72.1], [122.8, 72.5], [141.6, 74.6]], [[98.2, 32.0], [105.9, 41.8]]]
 under = [o for o in THINGS if o['t'] in ('rock', 'bush', 'tallGrass', 'ruBlocks') and any(near((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), l) < .95 for l in BARRED)]
 THINGS[:] = [o for o in THINGS if o not in under]
+# three hollows by the stone road, one to each side in turn: whoever asks is told that earth was dug there for the road. They are the
+# footprints of the beast that made it (docs/gremios-historias.md), and the road's own map goes on with them. (x, y, how wide, which way, what is in it now)
+def hollow(cx, cy, r, way, seed):
+    """Nearly round, worn by centuries: only its front still has something of toes."""
+    g = random.Random(seed); out = []
+    for i in range(60): t = 6 * i; toe = .5 + .5 * math.cos(math.radians(t * 9)) if min(t, 360 - t) <= 60 else 0; f = r * (.96 + .075 * toe + g.uniform(-.014, .014)); out.append((cx + math.cos(math.radians(way + t)) * f, cy + math.sin(math.radians(way + t)) * f))
+    return smooth(out, 2, True)
+PRINTS = [(hollow(145.4, 46.6, 5.4, -88, 1), 'green'), (hollow(162.6, 29.6, 5.5, -99, 2), 'water'), (hollow(137.6, 9.4, 5.3, -100, 3), 'rushes')]
+sunk = lambda o: any(inside((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), q) or near((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), q, True) < .4 + .4 * (o.get('w', 1) > 1) for q, _ in PRINTS)
+THINGS[:] = [o for o in THINGS if not sunk(o)]      # (taken away afterwards, so that nothing else on the hill moves)
+def grown():
+    g = random.Random(77)
+    for q, kind in PRINTS:
+        x, y = (sum(p[i] for p in q) / len(q) for i in (0, 1)); n, lo, hi, t = dict(green=(16, 0, 4.4, 'tallGrass'), water=(9, 3.3, 4.3, 'reeds'), rushes=(26, 0, 3.4, 'reeds'))[kind]; got = []
+        for _ in range(900):
+            if len(got) >= n: break
+            a, d = g.uniform(0, math.tau), lo + (hi - lo) * math.sqrt(g.random()); p = (x + math.cos(a) * d, y + math.sin(a) * d)
+            if all(math.dist(p, o) > (.62 if t == 'reeds' else 1.1) for o in got): got.append(p); put(t, p[0] - .5, p[1] - .5, 0)
+grown()
 
 # ---- the pictures
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/quarry/'
@@ -211,6 +230,15 @@ def compose(files, at, tile):
     if dC.max() > 0: s.over(('c', (86, 79, 71)), inC, 32); s.patches(('q', (84, 78, 71), .9), 5, .36, 33, inC * .85); s.patches(('y', (76, 70, 63)), 6, .30, 34, inC * .7); s.over(('q', (74, 69, 63), .8), inC * dust(dC, 1.9, 35) * .7, 36)
     if dO.max() > 0: inO = np.clip(dO * 20 + .5, 0, 1); s.over(('c', (138, 128, 108)), inO, 42); s.over(('e', (96, 112, 58), .8), inO * np.clip((s.field(4, 43) + .12 * F_(.6, 44) - .36) * 5, 0, 1) * .9, 45); s.patches(('ü', (128, 122, 72), .8), 5, .3, 46, inO * .8, 6)
     s.light(1 + F_(13, 50) * .16 + F_(3.4, 51) * .07)
+    # the three hollows by the stone road: a soft slope all round, dark where it turns from the light, and what has grown in each
+    for i, (q, kind) in enumerate(PRINTS):
+        d = s.inward(q)
+        if d.max() <= -FAR: continue
+        d = d + F_(1.8, 300 + i) * .5; mx, my = (sum(p[k] for p in q) / len(q) for k in (0, 1)); gx, gy = mx - X, my - Y; g = np.hypot(gx, gy) + .3; slope = np.clip((d + .5) / .9, 0, 1) * np.clip((2.3 - d) / 1.3, 0, 1)
+        s.over(('e', dict(green=(98, 118, 56), water=(88, 108, 54), rushes=(82, 97, 51))[kind], .9), np.clip((d + .1 + F_(1.6, 310 + i) * 2.6) * .8, 0, 1) * dict(green=.72, water=.85, rushes=.88)[kind], 320 + i)
+        if kind == 'rushes': s.over(('d', (78, 72, 50), .7), np.clip((d - 1.7 + F_(1.6, 330 + i) * 2.4) * 1.4, 0, 1) * .8, 340 + i)
+        s.light(1 + .30 * slope * -(gx + gy) / g / math.sqrt(2) - .07 * np.clip(d / 1.6, 0, 1)); s.light(1 + .10 * np.clip(1 - np.abs(d + .35) / .4, 0, 1))
+        if kind == 'water': s.water(s.inward(q) - 1.35 + F_(1.6, 360 + i) * .5, ('Í', (70, 122, 100), .8), 350 + i, (18, 62, 54), shore=('d', (86, 80, 54), .7))
     # the ways: brown earth outside, pale dust on the stone
     pit = np.clip(np.maximum(dA, dO) * 2 + .5, 0, 1); deep = np.clip(dB * 2 + .5, 0, 1); low = np.clip(dC * 2 + .5, 0, 1); EARTH, GREY = (152, 126, 88), ((178, 163, 136), (139, 126, 106), (106, 97, 84))
     for i, (p, wide, kind) in enumerate(WAYS):
@@ -283,6 +311,7 @@ def data():
             if inside((m[0] + n[0] * .05, m[1] + n[1] * .05), q): n = (-n[0], -n[1])
             block_(m[0] + n[0] * f / 2, m[1] + n[1] * f / 2, l, f, math.degrees(math.atan2(b[1] - a[1], b[0] - a[0])), 0); circles.append([*X(a), U(f - .1), 0])
     thin = lambda q, n: q[::n]
+    wet = next(q for q, kind in PRINTS if kind == 'water'); mid = [sum(p[k] for p in wet) / len(wet) for k in (0, 1)]; shape([tuple(mid[k] + (p[k] - mid[k]) * .74 for k in (0, 1)) for p in wet[::6]], 1)
     shape(thin(POOL, 4), 1); shape(thin(POND, 4), 1); i, j = min(((i, j) for i in range(len(FLOOD)) for j in range(len(ISLE))), key=lambda t: math.dist(FLOOD[t[0]], ISLE[t[1]])); hole = (ISLE[j:] + ISLE[:j] + [ISLE[j]])[::-1]; shape(FLOOD[:i + 1] + hole + FLOOD[i:], 1)
     ways = []
     for q in RAMPS:                                            # its two banks, and the way itself
@@ -333,6 +362,7 @@ def plan():
     for q, c in ((A, '#b9ab8b'), (B, '#a3967b'), (C, '#887d69'), (OLD, '#7f9355')): d.polygon(P(q), fill=c, outline='#33302a', width=8)
     for q, _ in HILLS: d.polygon(P(q), fill='#4a4654', outline='#222', width=5)
     for q in wets: d.polygon(P(q), fill='#3f8f9b')
+    for q, kind in PRINTS: d.polygon(P(q), fill=dict(green='#6f9a3d', water='#3f8f9b', rushes='#5d6e35')[kind], outline='#222')
     d.polygon(P(ISLE), fill='#c9bda1')
     for l, w in way_lines: d.line(P(l), fill='#c8b080', width=int(w * z))
     for l in RAILS: d.line(P(l), fill='#ddd', width=8)

@@ -155,7 +155,7 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 
 - **El rastro va solo por su camino,** el de la piedra, que sale de la cantera hacia la capital. En la marisma, la ceniza y Stormcrag no hay nada que poner.
 - **Y ahí va entero.** A ojo, con las proporciones de un elefante y un lomo de unas 100 casillas: huellas de unas 11 casillas de ancho, una cada 20, a un lado y a otro.
-- **En la cantera van tres** (dueño, 25 de diciembre), junto al trozo de calzada que ya está dibujado, al noreste: una seca y con la hierba más verde, otra con agua y otra con juncos. Casi redondas, y por delante aún se les adivinan los dedos. Están preparadas y entran en el mapa después de la v0.117. El resto llega con el mapa del camino de la piedra, que no existe todavía: tiene que seguir la cuenta, un lado y otro.
+- **En la cantera van tres** (dueño, 25 de diciembre), junto al trozo de calzada que ya está dibujado, al noreste: una seca y con la hierba más verde, otra con agua y otra con juncos. Casi redondas, y por delante aún se les adivinan los dedos. Están en el mapa desde la v0.117.1 (`PRINTS`, en `tools/carto/quarry.py`). El resto llega con el mapa del camino de la piedra, que no existe todavía: tiene que seguir la cuenta, un lado y otro.
 
 ## El quinto: una misión para los dos gremios
 

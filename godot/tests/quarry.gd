@@ -4,7 +4,7 @@ extends RefCounted
 ## the picture has no hole wherever you are; the mine, the village road, the camp and the rockslide are where they should be.
 ## Run one part alone: node tools/godot/test.mjs quarry <part>
 
-const PARTS := ["tiles", "lip", "ways", "stuck", "chase", "doors", "sleep", "places"]
+const PARTS := ["tiles", "lip", "ways", "stuck", "chase", "doors", "sleep", "hollows", "places"]
 const T := 48.0
 var t
 var main
@@ -214,6 +214,22 @@ func _sleep() -> void:
 	t.teleport(e.position + Vector2(200, 0))
 	await t.step(20)
 	t.check(e.is_processing() and e.aggro, "come near and it notices you")
+
+
+## The three hollows by the stone road: you walk across the dry ones, on the level, and the one with water stops you.
+func _hollows() -> void:
+	await _quiet()
+	Run.banner.t = 0.0
+	Save.d.pinned = []
+	for c in [["green", Vector2(145.4, 46.6), true], ["rushes", Vector2(137.6, 9.4), true], ["water", Vector2(162.6, 29.6), false]]:
+		var from: Vector2 = c[1] - Vector2(7.5, 0)
+		t.teleport(from * T)
+		await t.step(24)
+		t.check(await _follow([c[1] + Vector2(7.5, 0)], 240) == c[2], "the hollow with %s: %s" % [c[0], "you walk across" if c[2] else "its water stops you"])
+		t.check(_lv(from) == _lv(c[1]), "and it is no level of its own")
+		t.teleport(from * T)      # (from the side, so that all of it is in the picture)
+		await t.step(24)
+		await t.shot("quarry-hollow-%s.png" % c[0])
 
 
 func _places() -> void:

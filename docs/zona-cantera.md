@@ -10,6 +10,7 @@
 - **El plano inclinado está enterrado** en sus tres rampas.
 - **Las criaturas dan la vuelta por las rampas** para llegar hasta ti.
 - **Al salir al campo hay más distancia entre grupos** que antes: 19 repartidos por una zona cinco veces mayor.
+- **Junto al camino de la piedra hay tres hoyos viejos** (dueño, 25 de diciembre; v0.117.1), a un lado y a otro: uno seco, uno con agua y uno con juncos. Son las huellas de la gran bestia de los aventureros (`gremios-historias.md`). Nadie dice todavía lo que son.
 
 ![El mapa](zonas/cantera-mapa.jpg)
 
