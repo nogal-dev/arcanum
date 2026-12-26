@@ -203,6 +203,18 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Si en el camino de ceniza lo desatascaste, la lava ha vuelto,** y te reciben con los hornos encendidos. Si no, los encuentras fríos.
 - **Se enteran de que fue un mago** (dueño), y como fue gracias a ti, te tratan mejor todavía y te aceptan antes.
 
+### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
+
+**De momento, de cada ciudad solo se apunta cuál es su misión principal y final.** El cómo se piensa con tranquilidad cuando toque.
+
+- **Nunca una sola misión por ciudad.** No tiene sentido que a un forastero le pidan de primeras lo más importante.
+- **La principal, en tres pasos,** dos como mínimo:
+  1. Nada más llegar: te conocen.
+  2. Te ganas su confianza.
+  3. Se resuelve el problema de la ciudad.
+- **Lo que hiciste antes en otro sitio te adelanta.** En la del fuego, si les devolviste la lava, ya saben quién eres: la primera se acorta o te dan su recompensa directamente. Cómo, por ver.
+- **Y además, alguna secundaria.**
+
 ### La ciudad del fuego, por dentro (boceto en `ciudad-fuego.png`)
 
 **Del dueño (26 de diciembre):** crece en anillos, pero **en semicírculo,** no como la capital. El centro, lo más viejo, está pegado a la ladera y a la lava, y se extiende hacia el llano. Es una ciudad de montaña distinta de la de Tierra: está en la falda, no dentro.
@@ -212,7 +224,7 @@ Propuesta de Claude, por aprobar:
 - **Casas redondas** con cúpulas vidriadas. Cada año se cuece un barrio, un trozo de anillo, con su color.
 - **La pista que se ve andando:** los barrios viejos son grandes y de muchos colores; los de los últimos sesenta años, cocidos con leña, pequeños y pardos.
 - **El canal** sale de la montaña, cruza la ciudad y acaba en una balsa, de donde se coge la lava para cocer. Está negro y vacío hasta que se desatasca la Forja.
-- **La misión, cocer el barrio nuevo.** Ayudas a levantar casas, y lo mal hecho se raja. En la fiesta te piden el fuego, y justo antes ves a un ladrón dentro, que solo has visto tú. Lo paras todo y ese año no hay barrio; entras a sacarlo con el fuego empezado, que es lo difícil y salva las dos cosas; o lo lanzas y te callas, y una casa sale de un color que nadie sabe explicar.
+- **La misión principal y final es cocer el barrio nuevo** (aprobado como objetivo; el cómo, sin definir). Idea suelta para entonces: justo antes de lanzar el fuego ves a un ladrón dentro, que solo has visto tú, y decides si lo paras todo, entras a sacarlo o te callas.
 - **Queda para siempre** un barrio con el color de tu fuego.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
