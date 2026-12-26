@@ -39,7 +39,9 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 **Ya previstas en otros documentos:** la pintura del refugio en el Risco del Vendaval, el farol de Orsola con sus piezas (`capital-cloaca.md`) y el plano de tu pueblo (`asentamiento.md`).
 
-**Lo que sigue es propuesta de Claude, sin aprobar.**
+**Lo que sigue es de Claude, aprobado por el dueño el 26 de diciembre** como primera versión: ya se irán sumando más.
+
+**Una herramienta más al pensar un puzle (dueño):** antes de complicar algo para que se entienda desde arriba, preguntarse si no sería más claro y mejor visto de frente. Vale para cualquier puzle, secreto o misión, y sigue la regla de siempre: donde tenga sentido, no porque sí.
 
 ### Los miradores (boceto en `vista-de-frente-mirador.png`)
 
@@ -63,7 +65,7 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 |---|---|
 | **El poste de Aldous,** en Vegahonda | Hay que contar los anillos secos, y así los cuentas tú de verdad |
 | **El tablón de las chapas,** en la cantera | Cuatro ganchos con su nombre quemado y tres chapas. Hoy lo dice una frase |
-| **La repisa de tu cuarto,** en la posada de la capital | Los recuerdos de tus encargos, juntos. Sin puzle: es tuyo |
+| **La repisa de tu cuarto,** en la posada de la capital | Los recuerdos de tus encargos, juntos. Sin puzle. Es un cuarto prestado, no una casa (dueño: se queda así de momento; una casa propia, ya se verá) |
 
 ### De cerca, en lo que está por hacer
 
@@ -85,6 +87,6 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 ### Por dónde empezar
 
-1. El mirador del Risco del Vendaval, porque esa zona es la siguiente y ya tiene el puesto y el catalejo.
+1. El mirador del Risco del Vendaval, porque ya tiene pensados el puesto y el catalejo. El mapa está hecho (v0.142): se añade a él.
 2. El poste de Aldous y el tablón de las chapas, que son pequeños.
 3. Lo demás, con su zona.
