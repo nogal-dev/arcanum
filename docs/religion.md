@@ -7,7 +7,7 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 - **Habrá una religión,** completamente ficticia. El nombre, ya se verá.
 - **De ella salen la magia de luz y la de oscuridad.** Es el sitio principal donde se consiguen.
 - **Una catedral en la capital,** e iglesias en algunas ciudades, no por fuerza en todas. Son los primeros sitios donde se ve magia de luz, la magia sagrada.
-- **La Iglesia es buena, y punto** (dueño, aclarado el 26 de diciembre). Nada del cliché de que el papa resulta ser el malo.
+- **En la Iglesia hay buenos y malos, como en la vida real** (dueño, aclarado el 26 de diciembre). No es una Iglesia que parece buena y resulta mala, ni el papa es el malo escondido: es buena de verdad, y también hay gente mala dentro. Algo del cliché tiene, y no pasa nada.
 - **Unos pocos de dentro se han corrompido.** La Iglesia conoce la magia de oscuridad, y ellos quieren su poder: intentan unirse a los magos malignos para conseguirlo. Son quienes la enseñan.
 - **Puede haber algún otro maestro por el mundo,** pero que solo llegue hasta un punto y te mande hacia ella: «yo solo puedo enseñarte hasta aquí; si quieres más, tendrás que hablar con la Iglesia».
 - **Se podrá dominar sin hacerle favores a la Iglesia,** aunque lo que hace falta lo tenga ella. Por ejemplo, se aprende con unos libros: si vas por su camino te los dan, y si no, los robas. **El cómo se decide cuando toque.**
