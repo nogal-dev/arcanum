@@ -113,6 +113,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	DeepHeart.lay(self, zone)
 	Archive.lay(self, zone)
 	Tide.lay(zone)
+	Vale.lay(zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)

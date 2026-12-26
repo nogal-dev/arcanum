@@ -1,8 +1,19 @@
 # El Camino de Ceniza (primer plan en palabras, 24 de diciembre)
 
-![Plano](zonas/ceniza-plano.png)
+![Plano](zonas/ceniza-plano-2.png)
 
-El plano sale de `test/zones/ash.py`, que no está en el repositorio.
+El segundo plano, aprobado el 26 de diciembre; el primero está en `zonas/ceniza-plano.png`. **El mapa ya está en el juego (v0.132):**
+
+![Mapa](zonas/ceniza-mapa.jpg)
+
+**Qué cambió al decidirse cómo es el continente:**
+
+- **Una sola sierra, la del norte,** altísima y sin paso. Al sur solo quedan coladas viejas y bajas: por ahí se va a la zona volcánica difícil y al mar.
+- **El aliviadero sale hacia el sudeste,** al mar y a la ciudad del fuego, no al otro lado de la sierra del norte.
+- **Dos caminos cerrados por ahora:** el viejo de los que excavaron el túnel, al norte, y el del mar, al sur. Se abren cuando existan sus zonas.
+- **El claro de los nómadas,** junto al camino, antes del desvío al campamento.
+
+**Para las misiones, ya está puesto en el mapa:** los dos cauces por donde bajará la colada (uno a la granja y otro al campamento), las estacas, los surtidores y la chimenea que humea. Todavía no se puede bajar por ella, los surtidores no hacen daño y no hay ceniceros ni cabras. El túnel de vuelta no está hecho: tampoco se ve nada donde irá.
 
 **La historia del sitio y del volcán le gusta al dueño** (24 de diciembre). También son suyos el campo de Wenna después de la primera colada, los surtidores que lanzan y el que no te deja acercarte. **El dueño repasó el plan entero ese mismo día y le gusta:** guiar la lava, las cuatro salidas, Bryn, los dos artefactos, las cabras, el surtidor grande, los secretos y cómo cambia la zona. Pidió definir mejor el motivo del Guardián, cómo se juntan los dos grupos y que las cosas las saque la gente y no tú: es lo marcado como **nuevo**, y también le parece bien. **Cinco secretos como mucho,** como en las otras zonas, para no tener que inventar tantas recompensas. Nombres, medidas y minutos provisionales. Las reglas comunes están en `zonas.md`.
 
@@ -45,7 +56,7 @@ Larga y estrecha, unas 250 × 110 casillas, entre dos sierras. Se empieza en lo 
 4. **El campamento de los ceniceros.** Gente que **vive del volcán**: recogen ceniza para el vidrio de la capital, raíz de ceniza para la herbolaria y vidrio negro. Tiendas sobre trineos, que se mueven cuando hace falta. Para ellos el valle no está muerto.
 5. **Las fuentes calientes.** Pozas de vapor y surtidores que saltan a su ritmo, en terrazas. Lo bonito de la zona, y un sitio para pelear distinto (más abajo).
 6. **Vegahonda.** El pueblo enterrado. Andas a la altura de los tejados; asoman las chimeneas y la copa de la fuente. **De una chimenea sale humo.**
-7. **El río de lava** y su puente. El cruce que ya existe. **Acaba en otro lago de lava,** en la parte baja del valle (dueño, 26 de diciembre): no se corta ni sale por el borde del mapa (`zonas.md`). Falta ponerlo en el plano. Propuesta: medio cubierto de costra negra, y cuando resuelves la Forja se queda negro como el río.
+7. **El río de lava** y su puente. El cruce que ya existe. **Acaba en otro lago de lava,** en la parte baja del valle (dueño, 26 de diciembre): no se corta ni sale por el borde del mapa (`zonas.md`). Hecho en la v0.132. Propuesta: medio cubierto de costra negra, y cuando resuelves la Forja se queda negro como el río.
 8. **Los campos negros.** Coladas viejas, unas encima de otras, cada una con su dibujo. Aquí están las criaturas de verdad.
 9. **El aliviadero.** El desagüe de la Forja, en la ladera: echaba la lava que sobraba al otro lado de la sierra, por un canal que llega a la ciudad del fuego. Lleva sesenta años atascado con roca.
 10. **La explanada del Guardián** y la puerta de la Forja, al fondo del todo.

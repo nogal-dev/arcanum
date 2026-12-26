@@ -16,9 +16,9 @@ const ZONES := {
 	"quarry": [{"p": "quarryCart-loaded", "x": 4819, "y": 6403}],
 	# Wenna's farm: her house west of the field, the wood shed across the yard (her door and the way to it clear), the field fenced all round, its gate toward the road
 	"cinder": [
-		{"p": "house-ash", "x": 760, "y": 1100, "home": "wenna", "hide": [[1.5, .6], [.6, .55]]},
-		{"p": "woodShed-ash", "x": 552, "y": 1190},
-		{"pen": [872, 992, 1256, 1328], "gate": "s", "at": 1060},
+		{"p": "house-ash", "x": 1296, "y": 2256, "home": "wenna", "hide": [[1.5, .6], [.6, .55]]},
+		{"p": "woodShed-ash", "x": 1088, "y": 2346},
+		{"pen": [1408, 2148, 1792, 2484], "gate": "s", "at": 1596},
 	],
 	# the hamlet of Rimewater around its well
 	"rime": [

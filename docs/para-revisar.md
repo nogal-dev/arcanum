@@ -2,6 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.132: el mapa nuevo del Camino de Ceniza
+
+**Qué trae:** solo el mapa, con el segundo plano. Sus misiones vienen después. Se empieza desde F1 en diez sitios: la granja, el campamento, los manantiales, el pueblo enterrado, el puente, el lago de lava, la puerta de la Forja, la compuerta y los dos caminos cerrados.
+
+**Lo que decidí yo:**
+- La lava se mueve: baja por el río, rodea despacio la roca de las cabras y en el lago casi se para bajo placas negras.
+- Los surtidores saltan cada uno a su ritmo, pero de momento no hacen daño ni lanzan.
+- La bolsa de monedas que había aquí está ahora junto al camino cerrado del norte.
+- He puesto el claro de los nómadas junto al camino, con una hoguera fría.
+
+**Lo que me deja dudas:**
+- Entre la granja y el pueblo hay mucho llano de ceniza con poco que hacer. Las misiones lo llenan, pero mira si hasta entonces se hace largo.
+- Hay 16 grupos de criaturas, cinco más que antes, porque el sitio es seis veces más grande.
+- El mirador de la estaca perdida y el trozo verde se ven, pero todavía no se llega.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** los escalones de los manantiales, las estacas, las raíces, los tejados enterrados y las tiendas.
+
 ## v0.131: las piezas del Cartógrafo, en su sitio
 
 **Qué trae:** nada nuevo que jugar. Lo que estaba dibujado por código en las misiones de la cantera y de la marisma pasa a ser del Cartógrafo.

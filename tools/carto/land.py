@@ -148,7 +148,7 @@ class Window:
         """A beaten track: earth with a frayed edge, and the marks of the wheels."""
         d = s.distance(line, False)[0]
         if d.min() > FAR: return
-        n = s.field(1.4, seed) - .5 + .35 * (s.field(.35, seed + 1, ((1, 1),)) - .5); e = min(1.6, wide); m = np.clip((wide / 2 - d + n * .55) * 6, 0, 1) * k * np.clip(np.minimum(np.hypot(s.X[None, :] - line[0][0], s.Y[:, None] - line[0][1]), np.hypot(s.X[None, :] - line[-1][0], s.Y[:, None] - line[-1][1])) / e, 0, 1); s.over(f, m * (1 if worn is None else worn), seed + 2); s.light(1 - .08 * m * np.clip(1 - np.abs(d - wide / 2 + .12 - n * .5) / .3, 0, 1))
+        n = s.field(1.4, seed) - .5 + .35 * (s.field(.35, seed + 1, ((1, 1),)) - .5); e = min(1.6, wide); m = np.clip((wide / 2 - d + n * .55) * 6, 0, 1) * k * np.clip(np.minimum(np.hypot(s.X[None, :] - line[0][0], s.Y[:, None] - line[0][1]), np.hypot(s.X[None, :] - line[-1][0], s.Y[:, None] - line[-1][1])) / e, 0, 1); s.over(f, m * (1 if worn is None else worn), seed + 2); m = m * (1 if worn is None else worn); s.light(1 - .08 * m * np.clip(1 - np.abs(d - wide / 2 + .12 - n * .5) / .3, 0, 1))
         if ruts: r = np.clip(1 - np.abs(d - .52 + (s.field(3, seed + 3) - .5) * .3) / .13, 0, 1) * np.clip((s.field(2.2, seed + 4) - .32) * 5, 0, 1); s.light(1 - .2 * r * m)
     def water(s, d, f, seed, deep=(18, 70, 66), rim=(196, 228, 206), shore=None):
         """Water where d (how far in from its edge) is more than nothing."""

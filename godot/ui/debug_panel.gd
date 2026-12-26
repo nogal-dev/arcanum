@@ -245,6 +245,12 @@ func _ready() -> void:
 	box.add_child(mrow12)
 	mrow12.add_child(_label(tr("What grows down there")))
 	for q in [["Halla warns you", "halla"], ["At the blowhole", "blow"], ["By the mouth", "mouth"], ["In front of him", "him"], ["The tide inside", "flood"], ["At the hull", "hull"], ["Rowing the hull", "tow"], ["A house is missing", "gone"], ["With a house on", "house"]]: mrow12.add_child(_button(tr(q[0]), func(): _hermit(q[1])))
+	# the Cinder Road (v0.132): its places
+	var arow := HBoxContainer.new()
+	arow.add_theme_constant_override("separation", 8)
+	box.add_child(arow)
+	arow.add_child(_label(tr("Cinder Road")))
+	for q in [["Wenna's farm", "farm"], ["The camp", "camp"], ["The springs", "springs"], ["The buried village", "village"], ["The bridge", "bridge"], ["The lake of lava", "lake"], ["The Forge's door", "door"], ["The lava's gate", "gate"], ["The road north", "north"], ["The way to the sea", "sea"]]: arow.add_child(_button(tr(q[0]), func(): _ash(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -274,6 +280,12 @@ func _upstairs(what: String) -> void:
 		Homes._d().merge({"four": {}, "chain": -1e9, "rung": {}}, true)
 	world.enter_zone("capgate", Settle.spot("capgate", "inn", 7.4, 8) if what == "room" else Settle.spot("capgate", "bell", 2.2, 4.6))
 	Storeys.put(world.player, 1 if what == "room" else 2)
+
+
+func _ash(what: String) -> void:
+	close()
+	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
+	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
 
 
 func _marsh(what: String) -> void:

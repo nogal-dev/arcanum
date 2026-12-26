@@ -43,7 +43,7 @@ const REFUSE_WORD := 5.0
 const CHESTS := [
 	{"id": "river", "zone": "rime", "x": 900, "y": 1500, "coins": 80, "look": "chest"},       # somebody's savings, where the frozen river ends
 	{"id": "nest", "zone": "crag", "x": 4010, "y": 560, "coins": 50, "look": "nest"},         # what the hawks take
-	{"id": "ashen", "zone": "cinder", "x": 1880, "y": 2440, "coins": 25, "look": "bag"},      # a road that goes nowhere any more
+	{"id": "ashen", "zone": "cinder", "x": 8960, "y": 600, "coins": 25, "look": "bag"},      # a road that goes nowhere any more
 	{"id": "hanged", "zone": "gallows", "x": 2560, "y": 1980, "coins": 30, "look": "bag"},
 	{"id": "pines", "zone": "rise", "x": 2690, "y": 2075, "coins": 20, "look": "bag"},
 	{"id": "forge_m", "zone": "forgeboss", "x": 1056, "y": 1250, "coins": 60, "look": "chest", "when": "seal:embers"},

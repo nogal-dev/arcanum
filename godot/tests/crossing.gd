@@ -4,7 +4,7 @@ extends RefCounted
 
 const PARTS := ["glow", "table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
 const RIVER := Vector2(1820, 3590)
-const LAVA := Vector2(3440, 1930)
+const LAVA := Vector2(8335, 3060)
 const CHASM := Vector2(1450, 2010)
 var t
 var main
@@ -23,7 +23,8 @@ func run(runner) -> void:
 func _go(zone: String, at: Vector2, extra := {}) -> Crossing:
 	Conjure.close()
 	main.world.test_input = {}
-	await t.from_save("late", zone, at, {"cross": {}, "notes": [], "warned": []}.merged(extra, true))
+	# (the Rime Witch lives in peace: this kills every creature there is, and her death stops you to look)
+	await t.from_save("late", zone, at, {"cross": {}, "notes": [], "warned": [], "witch": {"end": "trust"}}.merged(extra, true))
 	await t.step(3)
 	for e in Run.E.duplicate():
 		if not e.trouble: e.hp = 0
@@ -240,6 +241,8 @@ func _glow() -> void:
 func _both_shores(c: Crossing, z: String) -> void:
 	main.hud.hide()
 	Run.P.hide()
+	var flow := Run.zone.get_node_or_null("Vale/LavaFlow")
+	if flow: flow.hide()      # (what moves by itself would count as light)
 	# (five pictures, and the median: what blows across one of them is not the glow)
 	var ims: Array[Image] = []
 	for n in 5:
