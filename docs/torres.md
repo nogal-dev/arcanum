@@ -19,14 +19,14 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 
 **Decidido (dueño, 26 de diciembre): el gremio de los magos buenos se llama el Colegio del Cénit** (*Zenith College*), y **la Orden del Alba son los caballeros de la Vela,** la religión (`religion.md`). En el juego se cambia de una vez al rehacer las torres; hasta entonces, donde los documentos digan Orden Solana u Orden del Alba hablando de magos, es el Colegio.
 
-Propuesta de Claude, sin decidir: que el segundo rango pase de Hermano o Hermana, que suena a convento, a **Erudito o Erudita.**
+**El segundo rango pasa de Hermano o Hermana,** que suena a convento, **a Erudito o Erudita** (decidido, 26 de diciembre). También se cambia en el juego al rehacer las torres.
 
 ## Los rangos
 
-| | Orden Solana | Círculo de Ceniza | Cómo se llega |
+| | Colegio del Cénit | Círculo de Ceniza | Cómo se llega |
 |---|---|---|---|
 | 1 | Aprendiz | Iniciado | Te admiten |
-| 2 | Hermano o Hermana | Adepto | Encargos |
+| 2 | Erudito o Erudita | Adepto | Encargos |
 | 3 (nuevo) | **Custodio o Custodia** | **Heraldo o Heralda** | **La misión que funda tu pueblo** |
 | 4 | Maestro o Maestra | Señor o Señora de Ceniza | Un ascenso que pone a prueba tu pueblo |
 | Título | Gran Maestro o Gran Maestra | Archimago o Archimaga | El final del arco |

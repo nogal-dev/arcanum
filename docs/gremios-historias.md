@@ -291,7 +291,7 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 | Rango | Qué pasa |
 |---|---|
 | **Aprendiz** | Los tres encargos de hoy: el jefe forajido, la manada y la página |
-| **Hermano** | **La testigo:** acompañas hasta la torre a una mujer asustada, y por el camino te das cuenta de que huye de la Orden, no del Círculo. La entregas (y la vuelves a ver abajo) o la dejas ir. **Una obra con tu nombre:** un puente, un pozo o un dique que se queda para siempre, del elemento que elijas entre los que tengan sentido |
+| **Erudito** | **La testigo:** acompañas hasta la torre a una mujer asustada, y por el camino te das cuenta de que huye de la Orden, no del Círculo. La entregas (y la vuelves a ver abajo) o la dejas ir. **Una obra con tu nombre:** un puente, un pozo o un dique que se queda para siempre, del elemento que elijas entre los que tengan sentido |
 | **Custodio** | Fundas tu pueblo y te dan las llaves del sótano. Unas seis puertas, y decides una a una: inocentes, dudosos y alguien que miente bien. Cada una que abres tiene consecuencias fuera |
 | **Maestro** | **Edric se equivoca:** te manda encerrar a un vecino de tu pueblo que no ha hecho nada. Lo entregas, lo escondes o te plantas delante de todos |
 
