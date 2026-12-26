@@ -21,7 +21,7 @@
 | Tierra | La cantera (hecha) y el anillo de montañas de la ciudad | Mediana y mediana |
 | Agua | La marisma (hecha) y el golfo | Mediana y grande |
 | Fuego | El camino de ceniza (hecho) y la falda de la ciudad del fuego | Mediana y pequeña |
-| Viento | Stormcrag. La isla no tiene zona: da la vuelta por encima de todas | Mediana |
+| Viento | El Risco del Vendaval (antes Stormcrag). La isla no tiene zona: da la vuelta por encima de todas | Mediana |
 | Hielo | Rimewater, al pie, y la cordillera del glaciar | Mediana y grande |
 | Rayo | El salar en alto del noroeste | Grande |
 | Planta | El bosque de la punta del noreste | Grande |
@@ -38,7 +38,7 @@
 | Zona | Por qué está |
 |---|---|
 | Hollowmere | Donde empieza todo |
-| Los llanos del oeste | El camino largo de Stormcrag al Alto. Es el hueco más grande que hay hoy |
+| Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Es el hueco más grande que hay hoy |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
 | El camino de la piedra | La carretera vieja, con tu pueblo de la luz |
 | La costa del norte | Acantilados y mar, entre el rayo y el bosque |

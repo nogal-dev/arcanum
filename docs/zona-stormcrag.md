@@ -4,6 +4,8 @@
 
 **El dueño ha dado por buenos la historia, los finales, las misiones y los secretos** (24 de diciembre), con un cambio: la pluma trae rayos. El plano está dibujado con sus medidas (`test/zones/crag.py`). Nombres, medidas y minutos siguen siendo provisionales. Las piezas están encargadas (`zonas/pedido-stormcrag.md`, mandado el 24 de diciembre).
 
+**Cambia de nombre (dueño, 26 de diciembre): Risco del Vendaval,** *Galecrag* en inglés. Con «tormenta» en el nombre suena a rayo, y es la zona del viento; el rayo tiene la suya en el noroeste (`mundo.md`). Los documentos y los archivos pueden seguir diciendo Stormcrag; lo que tiene que cambiar es lo que lee el jugador.
+
 ## Qué es este sitio
 
 Una montaña que se sube entera, desde un prado con pinos hasta por encima de las nubes.
