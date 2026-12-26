@@ -40,8 +40,17 @@ Propuesta de Claude:
 
 - **Los que huyen llegan a otros sitios:** a Hollowmere, a la marisma, a las ciudades de los elementos. Te los encuentras allí y saben quién eres.
 - **Mandas tú, así que algo decides:** si se abre el barrio donde están encerrados, cuánto se le cobra al mercado o a quién se le da la zona rica. Pocas decisiones, y que cada una se vea en la calle.
-- **Si ganan los buenos también se nota:** el barrio destrozado se reconstruye con ayuda de los sitios a los que ayudaste.
-- **Tenerlo en cuenta al dibujar cada barrio:** que lo que cambiaría (toldos, banderas, faroles, puertas, puestos) sean piezas sueltas y no parte del suelo. Así la segunda ciudad sale de la primera sin dibujarla entera otra vez.
+- **Dibujarla cambiada no es problema** (dueño): la ciudad se compone pieza a pieza, y se vuelve a componer con otras.
+
+## Si ganan los buenos (dueño, 26 de diciembre)
+
+- **También se tiene que notar.** Sobre todo en que conquistáis la fortaleza de donde venían los malos, y pasa a ser **como una segunda torre de los magos buenos.**
+
+Propuesta de Claude:
+
+- **Es Gallows Crag,** con sus catacumbas: la misma casa del Círculo, con otra gente, otra luz y las salas de abajo abiertas. En parte, lo que hicieron ahí se queda a la vista: no se tapa.
+- **Al revés, en el lado oscuro,** la torre de los buenos podría caer también. Sin decidir.
+- **El barrio destrozado de la capital** se reconstruye con ayuda de los sitios a los que ayudaste.
 
 ## Con qué encaja de lo que ya hay
 
