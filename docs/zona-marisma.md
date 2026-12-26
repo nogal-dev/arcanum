@@ -209,7 +209,7 @@ El verbo es **averiguar**, y cada cosa se averigua haciéndola, no hablando. Var
 - **Son la misma banda que la del carrizal.** El campamento es su parte de tierra y el faro la de mar. Así las luces amarillas tienen motivo, y a ellos les viene bien que se le eche la culpa a la Bruja.
 - **Lo que se nota en la zona:** con el faro encendido la niebla se abre alrededor del camino y hay menos criaturas; a oscuras, sigue igual. Puede encenderse con tu elemento.
 
-**El otro puerto son los muelles de la capital** (dueño), y con ellos otra manera de entrar en la ciudad (`capital.md`). Por la costa y río arriba. **Faltan** los muelles y el dinero; hasta entonces el barco espera.
+**El otro puerto son los muelles de la capital** (dueño), y con ellos otra manera de entrar en la ciudad (`capital.md`). Por la costa y río arriba. **Faltan** los muelles y el dinero; hasta entonces el barco espera. La lista de todos los puertos previstos está en `zonas.md`.
 
 ## La campana hundida (propuesta; al dueño le gusta, salvo el premio que tenía)
 

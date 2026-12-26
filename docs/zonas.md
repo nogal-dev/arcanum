@@ -66,6 +66,25 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **De dónde sale cada material, para más adelante (dueño):** la piedra, de la cantera; el hierro y el acero, de la Forja de Ascuas cuando se reabra; la madera, de alguna zona por decidir.
 
+## Sitios con agua y puertos (dueño, 26 de diciembre)
+
+**Al plantear zonas nuevas, ir pensando en sitios con agua.** El puerto que da el faro de la marisma si lo arreglas (`zona-marisma.md`) necesita adónde ir, y hoy solo tendría la capital.
+
+| Puerto | Agua | Estado |
+|---|---|---|
+| El faro de la marisma | Mar | La zona está hecha; el viaje en barco, no |
+| Los muelles de la capital | Río ancho | Decidido (`capital.md`), sin hacer |
+| Tu pueblo, el de la luz | Mar | Decidido, para más adelante (`asentamiento.md`) |
+| Tu pueblo, el oscuro | Río | Decidido, para más adelante (`asentamiento.md`) |
+| La ciudad del agua | Lago, río abajo de la capital | Probable |
+| Alguno más | | Por pensar, con cada zona nueva |
+
+**Propuesta mía:**
+
+- **Que las aguas se unan.** El río de la capital y el del pueblo oscuro salen al mar, y así se entiende que un barco llegue a todos.
+- **Cada puerto se abre por algo que has hecho allí,** como el del faro. No están todos desde el principio.
+- **Si vendiste al farero,** no hay barco barato, pero los contrabandistas también tienen barcas. Podrían ser las que lleguen al puerto escondido del pueblo oscuro.
+
 ## Tamaños (propuesta, provisional)
 
 La forma, según cómo se recorre. Andando se hacen unas cuatro casillas por segundo; hoy se cruza una zona entera en menos de medio minuto.
