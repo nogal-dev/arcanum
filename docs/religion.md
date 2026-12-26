@@ -48,7 +48,7 @@ Hila lo de la sección siguiente en una sola historia. Boceto en `religion-vela.
 
 ## Propuesta anterior de Claude, por hablar
 
-- **Orden del Alba, para los caballeros de esta religión.** Al dueño ese nombre le suena a paladines, no a magos (`torres.md`, «El nombre de la Orden»). Sin decidir.
+- **La Orden del Alba son los caballeros de la Vela** (decidido por el dueño, 26 de diciembre): los que velan hasta que amanece. Los magos buenos pasan a llamarse el Colegio del Cénit (`torres.md`).
 - **Por qué conoce la oscuridad una Iglesia buena:** la guarda para que nadie la use. Los libros están bajo llave, y quienes los vigilan son los que más cerca la tienen. De ahí salen los corrompidos: empezaron leyendo lo que debían custodiar.
 - **Quien manda en la Iglesia es de fiar,** y no sabe lo que pasa. Descubrirlos y contárselo puede ser una misión; callártelo para que te enseñen, la otra cara.
 - **Los libros, repartidos.** Los de luz están a la vista, en la catedral y en las iglesias. Los de oscuridad, escondidos en los mismos edificios. Tres maneras de conseguirlos: que te los den, robarlos, o encontrar copias perdidas por el mundo, que es más largo pero no le debes nada a nadie.
