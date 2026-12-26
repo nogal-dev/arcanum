@@ -186,7 +186,7 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 |---|---|---|
 | Fuego | La más alegre: fiesta, colores, te sientan a la mesa | **Nada malo.** Es la que está bien, y hace falta que haya una |
 | Acero y vapor | Ruidosa y orgullosa: todos trabajan y nadie para | La culpa del volcán: fue la propia ciudad la que perforó el túnel. Unos pocos lo saben y callan. Y sigue sin apartarse de su camino |
-| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | Que la veta no tiene fin (propuesta, por aprobar). Lo del volcán no lo saben |
+| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | Que la veta no tiene fin. Lo del volcán no lo saben |
 | Arena | Encantadora: todos te sonríen y todos venden | Unos pocos nobles son dueños del agua |
 | Agua | Callada y amable. Los turnos de la cúpula mandan en la vida de todos | La cúpula encoge, y la gente del agua no la necesita: respira igual. Algunos preguntan por qué sostenerla para los humanos |
 | Planta | Preciosa y estricta | Medianos y gnomos viven allí de siempre, pero solo los elfos deciden |
@@ -384,7 +384,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
 - **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque de la ciudad de la tierra no salen cartas. Llevar una sería también un motivo para que te dejen bajar.
 
-### La ciudad de la tierra, por dentro (la forma, del dueño, 26 de diciembre; el secreto y los finales, de Claude, por aprobar; boceto en `ciudad-tierra.png`)
+### La ciudad de la tierra, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-tierra.png`)
 
 - **Está en medio del anillo de montañas.** Entras por el paso del golfo y dentro hay una zona abierta, con la parte pequeña de la ciudad al aire libre: algunas casas y el mercado. Lo principal está enterrado.
 - **Los que vienen a comerciar se quedan arriba.** Abajo hace muchísimo calor. La parte de arriba es la que trata con las demás ciudades.
@@ -404,7 +404,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Das tu palabra y callas:** eres de los suyos para siempre, con su mineral a tu alcance. A los viejos del hielo les tienes que mentir.
   - **Vendes el secreto:** vienen con soldados. Toman la parte de arriba, los enanos pelean y algunos mueren. Los goliats quedan libres, y nadie allí vuelve a fiarse de ti.
 
-**Lo del volcán, aclarado:** propongo que los de la tierra **no lo sepan.** Notaron los temblores hace sesenta años, pero los de abajo no salen, y a los del mercado nadie les ha hablado de un pueblo enterrado al otro lado de la cordillera, hace sesenta años. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
+**Lo del volcán, aclarado:** los de la tierra **no lo saben.** Notaron los temblores hace sesenta años, pero los de abajo no salen, y a los del mercado nadie les ha hablado de un pueblo enterrado al otro lado de la cordillera, hace sesenta años. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
@@ -414,7 +414,13 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Que se acabe el mineral:** lo extraen los de Tierra, de una veta sin fin. Los de acero y vapor no extraen, trabajan.
 - **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
 
-**Una idea para el motivo de acero y vapor** (de Claude, por hablar): que seas tú quien se lo cuenta a los de la tierra. Tienen lava debajo de casa, y cada paso de la ciudad por el túnel mueve un poco más la montaña. Se plantan: por ahí no pasa más, o no hay mineral. Por eso tiene que cambiar de rumbo por primera vez.
+**Una idea para el final de acero y vapor** (de Claude, por hablar; la primera versión no decía de dónde sacaría entonces el mineral):
+
+- **El problema:** la ciudad pesa tanto que, cada vez que cruza el túnel, la montaña tiembla y el volcán se mueve un poco más. Los de la tierra viven encima de esa lava y no saben de dónde vienen los temblores. Unos pocos de acero y vapor sí.
+- **Si se lo cuentas a los de la tierra,** no la dejan volver a cruzar. Pero se necesitan: unos se quedan sin mineral y los otros, sin su comprador. Hay que encontrar otra manera:
+  - **Parar en la boca del túnel, sin cruzarlo.** El mineral sube por el mismo ascensor y sale hasta la boca en vagonetas. Para ir al este, la ciudad rodea por el sur, entre el volcán y el mar: ese es el cambio de rumbo.
+  - **Callarte:** sigue cruzando como siempre, y el volcán va a peor.
+  - **Cruzar por la fuerza:** pasa aunque no la dejen, y las dos ciudades rompen.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
