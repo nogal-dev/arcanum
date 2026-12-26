@@ -49,6 +49,24 @@ Así las dos ramas acaban en el mismo sitio sin ser la misma escena, y no hace f
 
 **Mandar tiene que cambiar algo,** o el título sería solo una palabra. Pocas decisiones y grandes, nunca llevar las cuentas. Por ejemplo, en la Orden: qué hacer con la gente a la que encierra por sospechosa, como en la avanzadilla de `asentamiento.md`.
 
+## El cónclave (idea del dueño, 26 de diciembre)
+
+- **Lo más alto de la torre** no son solo los aposentos del Gran Maestre: es donde se reúne el cónclave.
+- **El cónclave son los magos más fuertes del continente.** Cada uno domina la magia de un elemento y viene de una de las ciudades.
+- **El Gran Maestre es quien los domina todos.** Como tú, cuando te quedes con el puesto.
+
+Propuesta de Claude, por hablar (boceto en `conclave.png`):
+
+- **Diez sillas, una por elemento, y la tuya.** La ciudad de acero y vapor tiene dos, una por cada mitad, y se sientan juntos aunque no se hablen.
+- **Casi siempre están vacías.** Cada uno vive en su ciudad y solo se juntan para lo grave. Así se entiende que no lo arreglen todo ellos, y el día que las ves llenas sabes que pasa algo serio.
+- **Los conoces en sus ciudades,** cada uno con su problema delante. Lo que hagas allí decide cómo te mira en la mesa, o quién ocupa la silla.
+- **La silla del viento está vacía desde hace años.** Los alados no se sientan con quien no vuela. Según cómo acabe su ciudad, vuelve uno de los suyos, se sienta uno de los desterrados o sigue vacía.
+- **Ser Gran Maestre lo da el cónclave,** no solo Solenne: ella propone y ellos responden. No hace falta haber pasado por todas las ciudades; quien no te conoce lo dice.
+- **En El sótano** (`gremios-historias.md`), el preso que roba la magia sube hasta esa sala: allí están los diez elementos juntos. Es la razón para subir, y la última pelea es en esa sala.
+- **Algunos sabían lo del sótano y callaron.** Cuando decidas qué se hace con él, cada uno responde de lo suyo.
+- **En el final** (`final.md`): con la luz, los diez sostienen la cerradura, cada uno su elemento, mientras tú peleas. Con la oscuridad, son la última defensa de la capital, y los conoces a todos.
+- **La luz y la oscuridad no tienen silla:** son cosa de la Vela (`religion.md`).
+
 ## Encargos
 
 ### Cenizas (Círculo), cambiado por el dueño el 24 de diciembre
