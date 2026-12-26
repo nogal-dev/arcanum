@@ -123,7 +123,7 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
   - **Dracónidos en el poder** (dueño): unos cuantos nobles. Vienen de los dragones, el mayor animal de la fantasía, así que son la versión más alta de un ser antropomorfo. Ya están dibujados.
   - No le importa que sean muchos dibujos; puede ser de las últimas ciudades.
   - Propuesta de Claude: que quien de verdad te engañe allí sea un vulpino encantador, y quien te avise, una serpiente de la que todos te dijeron que no te fiaras. Y una tercera raza, chacales, como guardias de la ciudad y de sus muertos. Sin aprobar.
-  - Por decidir: cara humana con rasgos de animal, como la gente del agua, o cabeza de animal.
+  - **Cabeza de animal** (dueño), y a dos patas. Algunas de las razas que ya existen (gatos, ratas, lagartos) también pueden vivir allí.
 
 **Reparto propuesto por Claude;** al dueño le va pareciendo bien (26 de diciembre), sin cerrar:
 
@@ -142,7 +142,9 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 **El Cartógrafo ya dibuja muchas más razas de las que se decía aquí** (comprobado el 26 de diciembre, de frente y desde arriba; hoja en `razas-cartografo.png`): humano, enano, elfo, orco, mediano, gnomo, goliat, dracónido, tiefling, goblin, kobold, lagarto, gato, pájaro, lobo, rata, minotauro, esqueleto y zombi. En `CARTO.person` se piden con `race` (`gnome`, `goliath`, `dragonborn`, `lizard`, `catfolk`, `birdfolk`, `wolfkin`, `ratfolk`, `minotaur`...); con un nombre que no conoce dibuja un humano sin avisar.
 
-**Para pedir, solo cuatro:**
+**Antes hay que darles un repaso grande** (dueño): las facciones se hicieron deprisa. **El encargo está en `pedido-razas.md`:** primero el repaso y luego las cuatro nuevas. Sin prisa, detrás de las zonas.
+
+**Las nuevas:**
 
 - **Gente del agua:** nueva.
 - **Alados:** hay un hombre pájaro con pico y sin alas. Faltan las alas y la cara humana.
