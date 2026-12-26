@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.131: las piezas del Cartógrafo, en su sitio
+
+**Qué trae:** nada nuevo que jugar. Lo que estaba dibujado por código en las misiones de la cantera y de la marisma pasa a ser del Cartógrafo.
+
+**En la cantera:** los cinco umbrales, la barrera remendada, la manta de Dunstan, las tumbas, todo lo de Signe, la escala de cuerda, el canario, el latido, el corro de piedras y las ovejas.
+
+**En la marisma:** las barcas (ahora son planas y van con pértiga), la de Lowen, el carrizal quemado, y la casa de Halla con su cerco de pinchos.
+
+**Lo que decidí yo:**
+- La puerta de Signe se mira de frente por dentro, con los golpes en la madera. Antes era solo una frase.
+- Las barcas van al 80 % del tamaño de la pieza: enteras tapaban demasiado embarcadero.
+- He quitado el número rojo que traía pintado el umbral viejo, porque el juego le pone el del bloque que elegiste.
+
+**Lo que me deja dudas:**
+- Las barcas son más grandes que antes (algo menos de tres casillas), pero chocan igual que las de siempre. Mira si alguna se mete en la orilla.
+- Con la pértiga se rema igual de rápido.
+
+**Sin meter todavía:** el tramo de calzada que cede y la gente agarrada (v1069). Lo dejo para cuando lleguen las flores, el cinturón y el cangrejo. Hay también trece piezas que se veían de frente y ahora se ven desde arriba (v1068): entran solas la próxima vez que se redibuje cada mapa.
+
 ## v0.130: «Lo que crece ahí abajo» (marisma, la cueva)
 
 **Qué trae:** la última misión de la marisma. La cueva de debajo de la colina de Halla, con su propia marea; el cangrejo ermitaño que lleva medio barco puesto; y la caracola, un artefacto que murmura al entrar en una zona donde te queda algo por encontrar.
@@ -25,7 +44,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **En F1:** «Lo que crece ahí abajo» (nueve comienzos).
 
-**Piezas nuevas del Cartógrafo sin meter:** la casa de Halla (v1065: el plano, la estantería, el hielo y la casa quemada); y las barcas de la marisma, la de Lowen, la tabla de mareas y el carrizal quemado (v1067: `marshPunt`, `lowenPunt`, `tideTable`, `tideTableFront`, `burnedReeds`, `burnedReedBed`). Se suman a las de la lista de más abajo.
+**Las piezas de Halla, las barcas y el carrizal quemado** entraron en la v0.131.
 
 ## v0.129: «La marea grande» (marisma, el rescate)
 

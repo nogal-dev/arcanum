@@ -107,13 +107,8 @@ func _covered(i: int) -> void:
 	draw_set_transform(Vector2.ZERO)
 
 
-func _boat(p: Vector2, a: float, k: float, laden: bool) -> void:
-	var t: Texture2D = preload("res://assets/quests/rowboat.png")
-	var s := 128.0 / maxf(t.get_width(), t.get_height()) * k
-	var turn := PI / 2 if t.get_height() > t.get_width() else 0.0
-	for i in 2:
-		draw_set_transform(p + (Vector2(6, 9) if i == 0 else Vector2.ZERO), a + turn, Vector2.ONE * s)
-		draw_texture(t, -t.get_size() / 2, Color(0, .05, .1, .3) if i == 0 else Color.WHITE)
+func _boat(p: Vector2, a: float, _k: float, laden: bool) -> void:
+	Tide.punt(self, p, a)
 	if laden:
 		draw_set_transform(p, a + PI / 2, Vector2.ONE * Player.SPR)
 		draw_texture(Mate.pic("abel", "tied"), Vector2(-71, -72))

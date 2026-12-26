@@ -257,13 +257,9 @@ func _draw_boat() -> void:
 	var q := Sinking.w
 	var p := Sinking.sq(SinkingData.BOAT)
 	if not _seen(p): return
-	var tex: Texture2D = preload("res://assets/quests/rowboat.png")
 	var a := deg_to_rad(SinkingData.BOAT[2])
 	p += Vector2(sin(Run.time * .8), cos(Run.time * .6)) * 1.6
-	var k := 150.0 / tex.get_height()
-	for pass_ in 2:
-		draw_set_transform(p + (Vector2(6, 8) if pass_ == 0 else Vector2.ZERO), a + PI / 2, Vector2.ONE * k)
-		draw_texture(tex, -tex.get_size() / 2, Color(0, .05, .1, .3) if pass_ == 0 else Color.WHITE)
+	Tide.punt(self, p, a)
 	var man: Texture2D = _pic("people/shipmate.png")
 	for s in [-22.0, 26.0]:
 		draw_set_transform(p + Vector2.from_angle(a) * s, 0.0 if s < 0 else .5, Vector2.ONE * Player.SPR * .94)

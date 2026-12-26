@@ -10,40 +10,11 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 	var p := func(x: float, y: float) -> Vector2: return at + Vector2(x, y) * s
 	if shadow: ci.draw_circle(at + Vector2(.05, .1) * s, s * .36, Color(0, 0, 0, .28), true, -1, true)
 	match id:
-		"canary":
-			# a small round cage with a brass bird in it; singing, its beak opens and its wings lift
-			var up := glow
-			ci.draw_circle(p.call(0, .06), .36 * s, Color("#241a10", .55), true, -1, true)
-			_bird(ci, p.call(0, .1), s, up, t)
-			for x: float in [-.3, -.15, 0.0, .15, .3]:
-				var h := sqrt(maxf(0, .36 * .36 - x * x * .9))
-				ci.draw_line(p.call(x, .06 - h), p.call(x * .94, .06 + h * .92), BRASS.darkened(.25), .035 * s, true)
-			ci.draw_arc(p.call(0, .06), .37 * s, 0, TAU, 40, DARK, .09 * s, true)
-			ci.draw_arc(p.call(0, .06), .37 * s, 0, TAU, 40, BRASS, .055 * s, true)
-			ci.draw_line(p.call(-.36, .2), p.call(.36, .2), BRASS.lightened(.15), .05 * s, true)
-			ci.draw_arc(p.call(0, -.38), .085 * s, 0, TAU, 16, DARK, .075 * s, true)
-			ci.draw_arc(p.call(0, -.38), .085 * s, 0, TAU, 16, BRASS.lightened(.2), .04 * s, true)
-			ci.draw_arc(p.call(0, .06), .36 * s, 3.5, 4.4, 12, Color(1, .95, .75, .8), .03 * s, true)
+		"canary": _piece(ci, "canary-sing" if glow > .35 else "canary-still", at, s)
 		"heartbeat":
-			var rock := PackedVector2Array()
-			for q in [[-.3, -.1], [-.17, -.29], [.09, -.31], [.3, -.14], [.33, .1], [.16, .31], [-.1, .33], [-.31, .16]]: rock.append(p.call(q[0], q[1]))
 			if glow > 0: for i in 4: ci.draw_circle(at, s * (.36 + .1 * i), Color(1, .42, .12, .1 * glow), true, -1, true)
-			ci.draw_colored_polygon(rock, Color("#3b3634"))
-			ci.draw_colored_polygon(PackedVector2Array([rock[0], rock[1], rock[2], p.call(.02, -.05)]), Color("#5a524e"))
-			ci.draw_colored_polygon(PackedVector2Array([rock[4], rock[5], rock[6], p.call(.02, .08)]), Color("#292423"))
-			var hot := Color("#a8401a").lerp(Color("#ffc46a"), glow)
-			for v in [[[-.24, -.02], [-.1, .03], [-.02, -.09], [.12, -.03], [.27, -.07]], [[-.02, -.09], [.01, -.24]], [[-.1, .03], [-.08, .17], [.05, .25]], [[.12, -.03], [.17, .13]]]:
-				var pts := PackedVector2Array()
-				for q in v: pts.append(p.call(q[0], q[1]))
-				ci.draw_polyline(pts, hot, (.045 + .025 * glow) * s, true)
-			# the wire round it, and its loop
-			for w in [[[-.33, .06], [0, .15], [.33, -.02]], [[-.06, -.32], [.06, 0], [-.02, .33]]]:
-				var pts := PackedVector2Array()
-				for q in w: pts.append(p.call(q[0], q[1]))
-				ci.draw_polyline(pts, Color("#1c1614"), .055 * s, true)
-				ci.draw_polyline(pts, Color("#b08a5a"), .03 * s, true)
-			ci.draw_arc(p.call(-.05, -.39), .07 * s, 0, TAU, 14, Color("#b08a5a"), .035 * s, true)
-			_edge(ci, rock, s)
+			_piece(ci, "heartbeat-body", at, s)
+			_piece(ci, "heartbeat-light", at, s, Color(1, 1, 1, .35 + .65 * glow))
 		"plumb":
 			# a long drop of pale stone with a hole at the top, on its cord
 			ci.draw_polyline(PackedVector2Array([p.call(.02, -.2), p.call(.06, -.34), p.call(-.04, -.47)]), Color("#2a2018"), .07 * s, true)
@@ -159,21 +130,11 @@ static func _edge(ci: CanvasItem, pts: PackedVector2Array, s: float) -> void:
 	ci.draw_polyline(q, Color("#17110d"), .045 * s, true)
 
 
-static func _bird(ci: CanvasItem, c: Vector2, s: float, up: float, t: float) -> void:
-	var shake := sin(t * 60) * .012 * up * s
-	c.x += shake
-	var body := BRASS.lightened(.12)
-	for k: float in [-1.0, 1.0]:
-		var w := PackedVector2Array([c + Vector2(k * .07, -.02) * s, c + Vector2(k * (.15 + .08 * up), -.03 - .13 * up) * s, c + Vector2(k * .12, .1) * s])
-		ci.draw_colored_polygon(w, BRASS.darkened(.2))
-	ci.draw_circle(c + Vector2(0, .02) * s, .11 * s, DARK, true, -1, true)
-	ci.draw_circle(c + Vector2(0, .02) * s, .095 * s, body, true, -1, true)
-	ci.draw_circle(c + Vector2(0, -.12) * s, .075 * s, DARK, true, -1, true)
-	ci.draw_circle(c + Vector2(0, -.12) * s, .062 * s, body.lightened(.12), true, -1, true)
-	var gape := .05 * up
-	ci.draw_colored_polygon(PackedVector2Array([c + Vector2(.05, -.14) * s, c + Vector2(.14, -.13 - gape) * s, c + Vector2(.05, -.11) * s]), Color("#8a5a1c"))
-	if up > .2: ci.draw_colored_polygon(PackedVector2Array([c + Vector2(.05, -.12) * s, c + Vector2(.13, -.1 + gape) * s, c + Vector2(.05, -.09) * s]), Color("#6a4214"))
-	ci.draw_circle(c + Vector2(.02, -.135) * s, .015 * s, DARK, true, -1, true)
+## One of the Cartographer's (v0.131); hanging from the belt, the one it draws small.
+static func _piece(ci: CanvasItem, n: String, at: Vector2, s: float, tone := Color.WHITE) -> void:
+	var small := s < 34
+	var side := s * (1.45 if small else 1.12)
+	ci.draw_texture_rect(Quarry.pic(n + ("-belt" if small else "")), Rect2(at - Vector2.ONE * side / 2, Vector2.ONE * side), false, tone)
 
 
 ## What hangs from your belt, small, on the side your grimoire doesn't (in the sprite's own space).

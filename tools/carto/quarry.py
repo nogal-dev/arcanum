@@ -206,7 +206,8 @@ def jobs():
     [ask(('hole', i), st('quarryBurrow', width=3, drop=2, face='rough', stage='open', seed=4 + i)) for i in range(3)]
     for s in (3, 4):
         for v in (1, 2): ask(('heap', s, v), st('rubbleHeap', size=f'{s}x3', variant=v, seed=s + v))
-    for i in range(3): ask(('menhir', i), dict(doc=doc(5, 5, objs=[ob('glMenhir', 2, 2, i)], nols=1), opt=dict(px=BIG, bg='none')))
+    for i, s in enumerate(('slab', 'dome', 'lean', 'cleft', 'broken')): ask(('menhir', i), st('quarryStone', shape=s))
+    for s in ('standing', 'stump'): ask(('great', s), st('quarryGreatStone', stage=s))
     import homes; [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
     everything = doc(W + 6, H + 6, objs=[path('mineRailL', 1.0, [(x + 3, y + 3) for x, y in q]) for q in RAILS] + THINGS); road = doc(W + 6, H + 6, objs=[path('paved', 4.4, [(x + 3, y + 3) for x, y in PAVED], sm=1)])
     for x, y, w, h in tiles(W, H, TW, TH):
@@ -283,7 +284,7 @@ def compose(files, at, tile):
     for i, (a, b, c, d, t, m) in enumerate(BLOCKS): lv = level((a, b)); pic.lay(shine(block(c, d, i, m), (.74, .88, 1, 1)[lv]), a, b, t, cast=.42)
     for a, b, t, z, v in HEAPS: pic.lay(shine(get(('heap', z, v)), (.72, .84, .96, .96)[level((a, b))]), a, b, t, cast=.3)
     for i, (a, b) in enumerate(STONES):
-        if not (RING and i == 2): pic.lay(get(('menhir', i % 3)), a, b, (i * 47) % 50 - 25, cast=.9)
+        pic.lay(get(('great', 'stump' if RING else 'standing') if i == 2 else ('menhir', i % 5)), a, b, (i * 47) % 50 - 25, cast=.04 if RING and i == 2 else .9)      # (the one that can be cut; v0.131)
     import homes
     pic.shadows([(q, 1.0) for h_ in HOMES for q in homes.outline(h_)])
     for i, h_ in enumerate(HOMES): pic.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))

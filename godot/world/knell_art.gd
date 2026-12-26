@@ -177,12 +177,7 @@ func _draw_high() -> void:
 		_high.draw_polyline(pts, Color("#3a2a18"), 5, true)
 		_high.draw_polyline(pts, Color("#d2b888"), 2.8, true)
 	if not q.wys.is_empty():
-		var t: Texture2D = preload("res://assets/quests/rowboat.png")
-		var k := 122.0 / t.get_height()
-		_high.draw_set_transform(q.wys.p + Vector2(5, 7), q.wys.ang + PI / 2, Vector2.ONE * k)
-		_high.draw_texture(t, -t.get_size() / 2, Color(0, .05, .1, .28))
-		_high.draw_set_transform(q.wys.p, q.wys.ang + PI / 2, Vector2.ONE * k)
-		_high.draw_texture(t, -t.get_size() / 2)
+		Tide.punt(_high, q.wys.p, q.wys.ang)
 		var m := Mate.pic("wystan", "pole1" if fmod(q.t, 1.6) < .8 or q.wys.st == "talks" else "pole2")
 		_high.draw_set_transform(q.wys.p, q.wys.ang + PI / 2, Vector2.ONE * 48 / 70)
 		_high.draw_texture(m, -Vector2(71, 72))
@@ -194,20 +189,6 @@ func _draw_high() -> void:
 			for r in 3:
 				var x := s * 1.1 - r * .22
 				if x > 0 and x < 1.4: _high.draw_arc(at, 40 + x * 190, 0, TAU, 56, Color(.98, .88, .58, .42 * (1 - x / 1.4)), 2.6, true)
-
-
-## (Tide) The stripe along yours, in the colour of your first element.
-static func stripe(ci: CanvasItem, p: Vector2, a: float) -> void:
-	var c := Color(MagicData.ELEMENTS[Save.d.first].c)
-	ci.draw_set_transform(p, a)
-	for s: float in [-1.0, 1.0]:
-		var pts := PackedVector2Array()
-		for i in 13:
-			var x := -46 + i * 7.8
-			pts.append(Vector2(x, s * 19.5 * sqrt(maxf(0, 1 - pow(maxf(0, x + 12) / 66, 2))) * (1.0 if x > -34 else .9)))
-		ci.draw_polyline(pts, DARK, 6, true)
-		ci.draw_polyline(pts, c, 3.8, true)
-	ci.draw_set_transform(Vector2.ZERO)
 
 
 func _draw_prompts() -> void:

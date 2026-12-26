@@ -95,6 +95,7 @@ const LOOSE := [["spiker", 80.4, 46.0], ["pebble", 82.6, 48.4], ["brute", 78.4, 
 const HALF := [65.8, 42.6]
 
 ## Piles of stones for those who fall, by the trench; whoever comes to live in the two empty houses; and Rook, if he is tied up there.
+const LEFT := {"ansel": "hammer", "roald": "pick", "merrin": "pick", "aila": "bucket"}      # (what lies on each)
 const GRAVES := [[104.5, 135.4], [106.5, 135.2], [102.7, 135.0], [105.4, 137.2]]
 const BY_GRAVE := [102.6, 136.5, -30]
 const HOMES := {"hedda": [105.0, 153.9, -120], "wilmot": [81.4, 139.0, 70]}

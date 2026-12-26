@@ -333,13 +333,32 @@ static func set_high(high: bool) -> void:
 
 # ---------------------------------------------------------------- drawing
 
+## The marsh's flat boats (the Cartographer's, v0.131): how big they are drawn, and one of them, bow to `a`, with a stripe if it is yours.
+const PUNT := .6
+static var _pics := {}
+static func pic(n: String) -> Texture2D:
+	if not _pics.has(n): _pics[n] = load("res://assets/marsh/%s.webp" % n)
+	return _pics[n]
+
+
+static func punt(ci: CanvasItem, p: Vector2, a: float, what := "hull", paint := Color.TRANSPARENT, wet := true) -> void:
+	var t := pic("punt-hull" if what == "hull" else what)
+	if wet:
+		ci.draw_set_transform(p + Vector2(5, 7), a + PI / 2, Vector2.ONE * PUNT)
+		ci.draw_texture(t, -t.get_size() / 2, Color(0, .05, .1, .28))
+	ci.draw_set_transform(p, a + PI / 2, Vector2.ONE * PUNT)
+	ci.draw_texture(t, -t.get_size() / 2)
+	if paint.a > 0:
+		var s := pic("punt-stripe")
+		ci.draw_texture(s, -s.get_size() / 2, paint)
+	ci.draw_set_transform(Vector2.ZERO)
+
+
 func _process(_dt: float) -> void: queue_redraw()
 
 
 func _draw() -> void:
 	if get_parent() != Run.zone or w.get("zone") != get_parent(): return
-	var tex: Texture2D = preload("res://assets/quests/rowboat.png")
-	var k := 122.0 / tex.get_height()
 	var here := get_canvas_transform().affine_inverse() * get_viewport_rect()
 	if w.has("swing"):
 		w.swing.t += get_process_delta_time()
@@ -356,21 +375,13 @@ func _draw() -> void:
 				for n in 7: line.append(b.p + Vector2.from_angle(b.ang) * (30 - n * 17) + Vector2.from_angle(b.ang + PI / 2) * side * (10 + n * 5.5 + sin(b.t * 5 + n) * 1.5))
 				draw_polyline(line, Color(.93, .97, .95, .38 * fast), 2.2, true)
 		var bob := sin(b.t * 1.3 + i * 2.0)
-		draw_set_transform(b.p + Vector2(5, 7), b.ang + PI / 2 + bob * .02, Vector2.ONE * k)
-		draw_texture(tex, -tex.get_size() / 2, Color(0, .05, .1, .28))
-		draw_set_transform(b.p, b.ang + PI / 2 + bob * .02, Vector2.ONE * k)
-		draw_texture(tex, -tex.get_size() / 2)
-		if i == w.get("mine", -1): KnellArt.stripe(self, b.p, b.ang + bob * .02)
-		# the oars, only in your hands
+		Tide.punt(self, b.p, b.ang + bob * .02, "hull", Color(MagicData.ELEMENTS[Save.d.first].c) if i == w.get("mine", -1) else Color.TRANSPARENT)
+		# the pole, only in your hands: you lean on it and it stays behind
 		if i == w.on:
-			draw_set_transform(b.p, b.ang)
-			var beat: float = sin(b.t * 4.2) * .5 * maxf(fast, .0)
-			for side in [-1, 1]:
-				var u := Vector2.from_angle(side * (PI / 2 + .12 + beat))
-				draw_line(u * 12, u * 52, Color("#3a2415"), 5.0, true)
-				draw_line(u * 12, u * 52, Color("#a87848"), 3.0, true)
-				draw_line(u * 44, u * 60, Color("#3a2415"), 9.0, true)
-				draw_line(u * 45, u * 59, Color("#b98a58"), 6.5, true)
+			var beat: float = (.5 + .5 * sin(b.t * 3.4)) * fast
+			draw_set_transform(b.p + Vector2(4 - 34 * beat, 27).rotated(b.ang), b.ang + PI / 2 + .1 + .22 * beat, Vector2.ONE * PUNT)
+			var pole := Tide.pic("punt-pole")
+			draw_texture(pole, -pole.get_size() / 2)
 		draw_set_transform(Vector2.ZERO)
 
 

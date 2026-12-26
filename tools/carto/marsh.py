@@ -184,12 +184,9 @@ def witch():
     top.resize(size, Image.LANCZOS).save('godot/assets/marsh/roof-witch.webp', 'WEBP', quality=90, method=4)
     a = np.asarray(low).astype(np.float32).copy(); g = a[..., :3].mean(-1, keepdims=True); r = np.random.default_rng(4); n = np.asarray(Image.fromarray((r.random((9, 10)) * 255).astype('uint8')).resize(low.size, Image.BICUBIC)).astype(np.float32)[..., None] / 255
     a[..., :3] = g * (.2 + .16 * n) * np.array([.92, .98, 1.1]) + 8; a[..., 3] *= 0; b0, b1 = int(.86 * BIG), 1.14; a[b0:int((h['h'] + b1) * BIG), b0:int((h['w'] + b1) * BIG), 3] = 255; im = Image.fromarray(a.clip(0, 255).astype('uint8')); g = random.Random(6); S = BIG
-    def beam(p, q, w):
-        d = ImageDraw.Draw(im, 'RGBA'); l = math.dist(p, q); u = ((q[0] - p[0]) / l, (q[1] - p[1]) / l); v = (-u[1], u[0]); at = lambda t, s: ((p[0] + u[0] * t + v[0] * s) * S, (p[1] + u[1] * t + v[1] * s) * S)
-        A = [at(l * i / 9, -w / 2 + g.uniform(-.03, .03)) for i in range(10)]; B = [at(l * i / 9, w / 2 + g.uniform(-.03, .03)) for i in range(10)]; end = [at(l + g.uniform(-.05, .25), w * s) for s in (-.3, .05, .35)]; q_ = A + end + B[::-1]
-        d.polygon([(x + .16 * S, y + .18 * S) for x, y in q_], fill=(0, 0, 4, 110)); d.polygon(q_, fill=(30, 29, 34), outline=(12, 12, 16)); d.line(A, fill=(150, 188, 208, 235), width=int(.045 * S)); [d.polygon([at(t, -w / 2), at(t + m, -w / 2), at(t + m * .5, -w / 2 + g.uniform(.05, .16))], fill=(176, 210, 226, 215)) for t, m in ((g.uniform(0, l - .5), g.uniform(.15, .5)) for _ in range(int(l * 3)))]
-        for i in range(int(l * 5)): t, s = g.uniform(0, l), g.uniform(-w / 2, w / 4); x, y = at(t, s); c = g.uniform(.012, .034) * S; d.ellipse([x - c, y - c, x + c, y + c], fill=(214, 238, 248, 190))
-    for p, q in (((.8, 3.5), (5.2, 3.3)), ((2.2, .7), (2.5, 5.0)), ((4.3, .8), (6.4, 4.2)), ((6.7, 1.1), (5.4, 5.9)), ((1.1, 5.6), (3.4, 4.3)), ((3.4, 1.5), (4.0, 2.7))): beam(p, q, .34)
+    # (its roof, down over everything: the Cartographer's beams, posts and ash, v0.131)
+    st = lambda p, **o: dict(stamp=p, opt=dict(px=BIG, **o)); L = [('witchAsh', dict(w=4, h=3), 2.6, 2.4, 0), ('witchAsh', dict(w=3, h=2), 5.4, 4.6, 40), ('witchBeam', dict(length=5, seed=1), 3.2, 3.5, -4), ('witchBeam', dict(length=4, stage='broken', seed=2), 2.4, 2.9, 84), ('witchBeam', dict(length=4, seed=3), 5.4, 2.6, 58), ('witchBeam', dict(length=5, stage='broken', seed=4), 5.9, 3.9, 108), ('witchBeam', dict(length=3, seed=5), 2.3, 5.0, -30), ('witchPost', dict(seed=1), 1.5, 1.6, 0), ('witchPost', dict(seed=2), 6.4, 5.4, 0)]
+    for (_, _, x, y, t), f in zip(L, T.draw(APP, [st(p, **o) for p, o, *_ in L])): q = Image.open(f).convert('RGBA').rotate(-t, Image.BICUBIC, expand=True); im.alpha_composite(q, (max(0, round(x * S - q.width / 2)), max(0, round(y * S - q.height / 2))))
     im.resize(size, Image.LANCZOS).save('godot/assets/marsh/burnt-witch.webp', 'WEBP', quality=90, method=4); im.save('test/marsh/witch-burnt.png')
 def keeper():
     """The keeper's roof."""
@@ -258,7 +255,8 @@ def jobs(only=None):
     one = lambda t, n, w=2, h=2, **k: dict(doc=doc(n + 4, n + 4, objs=[dict(ob(t, (n + 4 - w) / 2, (n + 4 - h) / 2, 0), **k)], nols=1)      # (in the very middle: it is laid by its middle)
    , opt=dict(px=BIG, bg='none'))
     ask('light', one('ptLighthouse', 6, 3, 3)); ask('wreck', one('btSloop', 8, 2, 5)); ask('cart', one('trFarmCart', 3))
-    everything = doc(W + 2 * OFF, H + 2 * OFF, objs=THINGS)
+    for k in ('small', 'big'): ask(('spike', k), st('witchIceSpike', size=k, stage='whole'))
+    everything = doc(W + 2 * OFF, H + 2 * OFF, objs=[o for o in THINGS if o['t'] != 'iceSpire'])
     for x, y, w, h in tiles(W, H, TW, TH):
         if only is None or f'{x // TW}-{y // TH}' in only: ask(('things', x, y), dict(doc=everything, opt=dict(px=PX, bg='none', area=dict(x=x + OFF, y=y + OFF, w=w, h=h))))
     return j, at
@@ -455,6 +453,9 @@ def compose(files, at, tile):
         m = Image.new('L', (o.W // 4, o.H // 4), 0); d = ImageDraw.Draw(m); [d.ellipse([((b_ - x) * PX - 34) / 4, ((a - y) * PX - 34) / 4, ((b_ - x) * PX + 46) / 4, ((a - y) * PX + 46) / 4], fill=120) for a, b_, *_ in mine]; l = Image.new('RGBA', o.im.size, (62, 66, 32, 0)); l.putalpha(m.filter(ImageFilter.GaussianBlur(3)).resize(o.im.size, Image.BICUBIC)); o.im.alpha_composite(l)
         for a, b_, i, k in mine: p = pics[i]; o.put(p, int((b_ - x) * PX - p.width / 2), int((a - y) * PX - p.height / 2))
     o.im.alpha_composite(get(('things', x, y)))
+    for i, q in enumerate(o_ for o_ in THINGS if o_['t'] == 'iceSpire'):      # her fence: spikes that lie pointing out of the ring (the Cartographer's, v0.131), root where the thing stands
+        a, b_ = q['x'] - OFF + 1, q['y'] - OFF + 1; t = math.atan2(b_ - BOSS[1], a - BOSS[0]) + (i * 37 % 11 - 5) * .05; big = i % 3 != 1; k = .55 if big else .4
+        if inside_([(a, b_)]) or -4 < a - x < w + 4 and -4 < b_ - y < h + 4: o.lay(get(('spike', 'big' if big else 'small')), a + math.cos(t) * k, b_ + math.sin(t) * k, math.degrees(t) + 90, cast=.12)
     for i, (a, b_) in enumerate(HEAPS):                        # salt, raked up to dry
         if not inside_([(a, b_)]): continue
         def heap(d, P, Z, a=a, b_=b_, i=i):
@@ -476,15 +477,10 @@ def reeds():
     size = (w_ * PX, h_ * PX); g = random.Random(12); m = Image.new('L', (size[0] // 2, size[1] // 2), 0); d = ImageDraw.Draw(m)
     for a, b, *_ in hot: r = g.uniform(.84, 1.02) * PX / 2; cx, cy = (b - x) * PX / 2, (a - y) * PX / 2; d.ellipse([cx - r + 2, cy - r + 2, cx + r + 2, cy + r + 2], fill=255)
     m = m.filter(ImageFilter.GaussianBlur(3.4)).resize(size, Image.BICUBIC); k = np.asarray(m, np.float32) / 255
-    f = lambda s, seed: np.asarray(Image.fromarray(np.random.default_rng(seed).random((int(h_ / s) + 2, int(w_ / s) + 2)).astype(np.float32)).resize(size, Image.BICUBIC)); a1, a2, a3 = f(3.1, 1), f(.9, 2), f(.22, 3); v = (a1 * .5 + a2 * .35 + a3 * .3 - .57)[..., None]
-    c = np.array([33, 29, 27]) + v * np.array([46, 44, 42]); ash = np.clip((a1 * .55 + a2 * .5 + a3 * .28 - .80) * 5, 0, 1)[..., None]; c = c * (1 - ash * .62) + np.array([118, 113, 108]) * ash * .62
-    im = Image.fromarray(np.dstack([np.clip(c, 0, 255), k * 250]).astype('uint8'), 'RGBA'); big_ = Image.new('RGBA', (size[0] * 2, size[1] * 2), (0, 0, 0, 0)); d = ImageDraw.Draw(big_); Z = PX * 2
-    for a, b, i, _ in hot:      # what is left standing of each: a few black stalks, some broken over
-        cx, cy = (b - x) * Z, (a - y) * Z
-        for _ in range(g.randrange(3, 7)):
-            t = g.uniform(0, math.tau); L = g.uniform(.12, .42) * Z; ox, oy = cx + g.uniform(-.3, .3) * Z, cy + g.uniform(-.3, .3) * Z; q = [(ox, oy), (ox + math.cos(t) * L, oy + math.sin(t) * L)]
-            if g.random() < .3: e = t + g.choice((-1, 1)) * g.uniform(.7, 1.5); q.append((q[1][0] + math.cos(e) * L * .6, q[1][1] + math.sin(e) * L * .6))
-            d.line([(p + 5, r + 7) for p, r in q], fill=(0, 0, 0, 90), width=8); d.line(q, fill=(12, 10, 10, 255), width=9); d.line(q, fill=g.choice([(44, 37, 33, 255), (58, 49, 43, 255), (30, 26, 24, 255), (86, 79, 73, 255)]), width=5)
+    ch = [(f'{k}-{v}', dict(stamp='burnedReeds', opt=dict(px=BIG, variant=v, stage=k))) for k in ('standing', 'fallen') for v in (1, 2, 3, 4)]; f = T.draw(APP, [dict(stamp='burnedReedBed', opt=dict(px=PX, w=w_, h=h_, x=x, y=y))] + [q for _, q in ch])
+    im = Image.open(f[0]).convert('RGBA').resize(size, Image.LANCZOS); im.putalpha(Image.fromarray((k * np.asarray(im.getchannel('A'), np.float32)).astype('uint8'))); left = [Image.open(q).convert('RGBA') for q in f[1:]]; big_ = Image.new('RGBA', (size[0] * 2, size[1] * 2), (0, 0, 0, 0)); Z = PX * 2
+    for a, b, i, _ in hot:      # what is left standing of each tuft (the Cartographer's, v0.131)
+        if g.random() < .55: q = g.choice(left).rotate(g.uniform(-25, 25), Image.BICUBIC, expand=True); q = q.resize((round(q.width * Z / BIG), round(q.height * Z / BIG)), Image.LANCZOS); big_.alpha_composite(q, (max(0, round((b - x) * Z - q.width / 2)), max(0, round((a - y) * Z - q.height / 2))))
     im.alpha_composite(big_.resize(size, Image.BOX)); im.save('godot/assets/marsh/burnt.webp', 'WEBP', quality=84, alpha_quality=88); print(len(tu), 'tufts,', len(hot), 'that burn')
 # the wreck on the sandbank, in two (v0.130: the hull is towed; the prow is what the cave's hermit crab wears): drawn bow up, and parted across the
 # fore deck by a jagged line. Where the hull lies is in godot/data/hermit_data.gd; the map has none of it.

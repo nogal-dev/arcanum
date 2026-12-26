@@ -979,21 +979,8 @@ func _draw_unit(q: Dictionary) -> void:
 	_piece("barrier-%d-%s-%d" % [maxi(2, q.wide), how, 1 + int(q.s) % (3 if how == "whole" else 1)], q.c, q.out, Vector2(q.k * (.5 if q.wide == 1 else 1.0), 1))
 
 
-## The door of a house, on its side against two blocks.
-func _draw_door(q: Dictionary) -> void:
-	var L: float = q.wide * q.k * QuarryData.T
-	for s in [-1, 1]:
-		var at: Vector2 = q.c + Vector2.from_angle(q.out + PI / 2) * s * (L / 2 - 14)
-		draw_set_transform(at, q.out - PI / 2)
-		draw_rect(Rect2(-15, -13, 30, 26), Color("#221e1b"))
-		draw_rect(Rect2(-13, -11, 26, 22), Color("#a49c8c"))
-	draw_set_transform(q.c + Vector2(5, 8), q.out - PI / 2)
-	draw_rect(Rect2(-L / 2 + 8, 2, L - 16, 17), Color(0, 0, 0, .3))
-	draw_set_transform(q.c, q.out - PI / 2 + .03)
-	draw_rect(Rect2(-L / 2 + 8, 1, L - 16, 17), Color("#1d140c"))
-	for i in 3: draw_rect(Rect2(-L / 2 + 10, 3 + i * 4.6, L - 20, 4), Color("#8a4a34").lightened(.08 * i))
-	for s in [-.6, .55]: draw_rect(Rect2(s * L / 2 - 3, 1, 6, 17), Color("#3a3d44"))
-	draw_set_transform(Vector2.ZERO)
+## The door of a house, on its side beside a block.
+func _draw_door(q: Dictionary) -> void: _piece("patched", q.c, q.out, Vector2(q.k * q.wide / 2.0, 1))
 
 
 func _draw_gate(g: Dictionary) -> void:

@@ -99,10 +99,7 @@ func _box(p: Vector2) -> void:
 		# the lid, laid back, with the table of tides
 		draw_rect(Rect2(-20, -40, 40, 24), Color("#2b1c10"))
 		draw_rect(Rect2(-18, -38, 36, 20), Color("#9a7142"))
-		draw_rect(Rect2(-10, -36, 20, 16), Color("#e6dcc2"))
-		for i in 4: draw_line(Vector2(-7, -33 + i * 3.4), Vector2(3, -33 + i * 3.4), Color("#7d6f52"), 1)
-		draw_line(Vector2(6, -23), Vector2(6, -30), Color("#4a3424"), 2)
-		for i in 3: draw_line(Vector2(3 + i * 3, -32), Vector2(3 + i * 3, -34.5), Color("#a03a24"), 1.2)
+		draw_texture_rect(Tide.pic("tides-front"), Rect2(-10, -38, 20, 20), false)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -128,30 +125,7 @@ func _barge() -> void:
 func _heap() -> void:
 	var p := ReedNight.sq(ReedData.HEAP)
 	var a := deg_to_rad(ReedData.HEAP[2])
-	var open: bool = ReedNight._d().lowen != ""
-	var t: Texture2D = preload("res://assets/quests/rowboat.png")
-	var k := 122.0 / t.get_height()
-	draw_set_transform(p + Vector2(4, 6), a + PI / 2, Vector2.ONE * k)
-	draw_texture(t, -t.get_size() / 2, Color(0, 0, 0, .3))
-	draw_set_transform(p, a + PI / 2, Vector2.ONE * k)
-	draw_texture(t, -t.get_size() / 2, Color(.72, .74, .68))
-	draw_set_transform(p, a)
-	if open:
-		draw_arc(Vector2(-6, 5), 5.5, 0, TAU, 18, Color("#1b1d20"), 4, true)
-		draw_arc(Vector2(-6, 5), 5.5, 0, TAU, 18, Color("#9aa0a8"), 2, true)
-		var rope := PackedVector2Array([Vector2(56, 0), Vector2(68, 5), Vector2(74, -4), Vector2(84, 2)])
-		draw_polyline(rope, Color("#2b2116"), 4.6, true)
-		draw_polyline(rope, Color("#c9b083"), 2.6, true)
-		draw_line(Vector2(82, -3), Vector2(86, 6), Color("#f0e2bd"), 2.4)
-	# (the reeds: over it, or thrown to one side)
-	for i in 46:
-		var h := fposmod(sin(i * 12.9898) * 43758.5, 1.0)
-		var g := fposmod(sin(i * 78.233) * 12543.1, 1.0)
-		var c := Vector2(lerpf(-62, 62, h), lerpf(-24, 24, g)) + (Vector2(-8, 62 + g * 12) if open else Vector2.ZERO)
-		var u := Vector2.from_angle(PI / 2 + (h - .5) * 1.1 + (.9 if open else .0)) * (24 + 10 * g)
-		draw_line(c - u, c + u, Color("#3b3a1e"), 5, true)
-		draw_line(c - u, c + u, Color("#a39a56").lerp(Color("#7d8344"), g), 3, true)
-	draw_set_transform(Vector2.ZERO)
+	Tide.punt(self, p, a, "lowen-open" if ReedNight._d().lowen != "" else "lowen-covered", Color.TRANSPARENT, false)
 
 
 func _draw_over() -> void:

@@ -837,7 +837,7 @@ func _put(n: String, at: Vector2, a := 0.0, k := 1.0, tone := Color.WHITE) -> vo
 	var t := Quarry.pic(n)
 	draw_set_transform(at, a, Vector2.ONE * k * DoorData.T / 64.0)
 	# (the small ones come in the corner of their picture)
-	draw_texture(t, -Vector2(96, 96) if n in ["fire", "grave", "lamp-lit", "lamp-out"] else -t.get_size() / 2, tone)
+	draw_texture(t, -Vector2(96, 96) if n in ["fire", "lamp-lit", "lamp-out"] else -t.get_size() / 2, tone)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -859,7 +859,7 @@ func _draw() -> void:
 			Hearth._flame(self, c + Vector2(6, 4), 10 * k, i * 2.0 + 1)
 	if d.state != "" and _seen_from(w.ladder[0], 1200): _draw_ladder()
 	if not w.runner.is_empty(): _draw_runner()
-	for i in d.dead.size(): if d.state == "done" and _seen_from(sq(DoorData.GRAVES[i])): _put("grave", sq(DoorData.GRAVES[i]), i * .8, 1.5)
+	for i in d.dead.size(): if d.state == "done" and _seen_from(sq(DoorData.GRAVES[i])): _put("grave-" + DoorData.LEFT[d.dead[i]], sq(DoorData.GRAVES[i]), [-.06, .1, .04, -.12][i])
 	if d.half == "there": _draw_bundle(sq(DoorData.HALF))
 	# (a turn of rope from the wheel to his wrists)
 	if Run.people.has("rook") and not OpenDoor.absent("rook"):
@@ -899,23 +899,16 @@ func _draw_bundle(p: Vector2) -> void:
 
 ## From the lip to the foot of the wall; cut, it lies in a heap below.
 func _draw_ladder() -> void:
-	var a: Vector2 = w.ladder[0] - w.ladder[1] * 9
 	var n: Vector2 = w.ladder[1]
-	var L: float = w.ladder[2] + 26
-	var done: bool = OpenDoor.end() in ["unseen", "seen"]
-	var k: float = 1.0 if done else w.cut
-	var s := n.orthogonal() * 9
-	var from := a + n * L * k * .62
-	var long := L * (1 - k * .55)
-	for z in [[4.6, Color("#1d140c")], [2.4, Color("#c0a068")]]:
-		for q in [-1, 1]: draw_line(from + s * q, from + n * long + s * q + s * q * .3 * k, z[1], z[0])
-		for i in 7:
-			var p := from + n * long * (i + .5) / 7 + s * .4 * sin(i * 3.0) * k
-			var t := s.rotated(.5 * sin(i * 2.1) * k)
-			draw_line(p - t * 1.15, p + t * 1.15, z[1], z[0] + 1)
-	for q in [-1, 1]:
-		draw_circle(a + s * q, 4, Color("#1d140c"))
-		draw_circle(a + s * q, 2.6, Color("#7d838c"))
+	var L: float = w.ladder[2] + 34
+	var k: float = 1.0 if OpenDoor.end() in ["unseen", "seen"] else w.cut
+	var at: Vector2 = w.ladder[0] + n * (L / 2 - 14)
+	for q in [["hanging", 1 - k], ["cut", k]]:
+		if q[1] <= 0: continue
+		var t := Quarry.pic("ladder-" + q[0])
+		draw_set_transform(at, n.angle() - PI / 2, Vector2(DoorData.T / 64.0, L / (2.4 * 64)))
+		draw_texture(t, -t.get_size() / 2, Color(1, 1, 1, q[1]))
+	draw_set_transform(Vector2.ZERO)
 
 
 func _draw_runner() -> void:

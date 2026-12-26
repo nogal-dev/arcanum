@@ -63,7 +63,7 @@ const LAMPS := {
 }
 const BAR := "{key}  Lift the bar"
 const BARRED := "The bar is on this side."
-const MARKS := "Hammer marks in the wood, always the same: three together, and one. Dozens, as high as somebody sitting can reach. Below them, four scratches in a row."
+const MARKS := "Hammer marks in the wood, always the same: three together, and one. Dozens, as high as somebody sitting can reach. To one side, four scratches in a row."
 const SHE := "She is sitting against the rock, facing the door, with a hammer across her knees and the fourth lamp beside her. The tag round her neck says SIGNE."
 const TAKE := "{key}  Take her tag and her lamp"
 const TAKEN := "Signe's tag, and her lamp."

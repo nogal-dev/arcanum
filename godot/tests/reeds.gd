@@ -161,7 +161,8 @@ func _t_alight() -> void:
 		Run.P.hp = Run.P.max
 		return Reeds.burnt, 6000), "until there is nothing left")
 	t.check(ReedNight.still("burnt").size() == 2, "nobody untied them (%s)" % str(ReedNight.w.who.map(func(k): return k.st)))
-	t.check(Run.E.filter(func(e): return ReedNight.standing(e)).is_empty(), "no outlaw is left")
+	print("others ", Run.E.filter(func(e): return ReedNight.standing(e)).map(func(e): return [e.def.name, e.camp]))
+	t.check(Run.E.filter(func(e): return e.camp == ReedData.CAMP and ReedNight.standing(e)).is_empty(), "no outlaw is left")
 	await t.shot("reeds-burnt.png")
 	ReedNight.dawn()
 	await t.step(6)

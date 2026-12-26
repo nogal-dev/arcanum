@@ -1,7 +1,7 @@
 class_name SillArt
 ## How "One single stone" looks (v0.121): the sill in the capital's gate, one for each way it can have come; the bed with its nine
 ## wedges; the six the capital never fetched, and the dust on them; and what is left where a Quiet One stood. The big block is the
-## Cartographer's (tools/carto/quarry.py sill); the five sills are stand-ins until its own arrive.
+## Cartographer's (tools/carto/quarry.py sill), and so are the five sills (v0.131, tools/carto/pieces.cjs).
 
 const T := 48.0
 ## How big the Cartographer's block is in its picture (squares), and drawn to fill the four by two and a half it stands for.
@@ -38,57 +38,29 @@ static func gate(ci: Sill) -> void:
 	var how := Sill.how() if s in ["laid", "done"] else "old"
 	# the bed it lies in, in the cobbles; and, if it has gone for a walk, the hole it leaves behind
 	ci.draw_set_transform(SillData.SILL, turn)
-	ci.draw_colored_polygon(_rough(ART * K * T + Vector2(11, 11), 4, 3), Color("#2a2724"))
+	ci.draw_colored_polygon(_rough(SillData.SIZE * T + Vector2(9, 9), 4, 3), Color("#2a2724"))
 	if how == "quiet":
 		ci.draw_colored_polygon(_rough(SillData.SIZE * T + Vector2(4, 4), 6, 8), Color("#3a3128"))
 		for i in 26: ci.draw_circle(Vector2(Effects.hh(i * 1.3) - .5, Effects.hh(i * 2.7 + 9) - .5) * SillData.SIZE * T * .9, 2 + 3 * Effects.hh(i + 3.0), Color("#52463a"))
 		_leaves(ci, at)
 		_drag(ci, at)
-	match how:
-		"old": _split(ci, at, turn, Color(.66, .64, .61), 7.0, true)
-		"quiet": _quiet(ci, at)
-		_:
-			var tone := Color(.9, .88, .84)
-			if Sill.split(): _split(ci, at, turn, tone, 5.0, false)
-			else:
-				_pic(ci, "big-loose", at, turn, K, tone)
-				if not Sill._g("good", true):
-					ci.draw_set_transform(at, turn)
-					ci.draw_polyline(_crack(), Color("#5d564a", .55), 1.2, true)
-			if how == "cut" and Sill._g("good", true): _signed(ci, at, turn)
-			elif how == "found": _marks(ci, at, turn, int(Sill._g("number", 31)), "arch", .5)
+	var cracked := how != "old" and how != "quiet" and Sill.split()
+	_pic(ci, "sill-" + ("broken" if how == "old" else "ancient" if how == "quiet" else "cracked" if cracked else "new" if how == "cut" else "old"), at, turn + (.02 if how == "quiet" else 0.0))
+	if how == "cut" and Sill._g("good", true): _signed(ci, at)
+	elif how == "found": _marks(ci, at, turn, int(Sill._g("number", 31)), "arch", .5)
+	if how in ["cut", "found"] and not cracked and not Sill._g("good", true):
+		ci.draw_set_transform(at, turn)
+		ci.draw_polyline(_crack(), Color("#5d564a", .55), 1.2, true)
 	ci.draw_set_transform(Vector2.ZERO)
 	if Sill.fresh(): for q in SillData.STACKS: _pic(ci, q[3], Vector2(q[0], q[1]), deg_to_rad(q[2]), q[4], Color(.93, .91, .87), Vector2(5, 7))
 
 
-## In two, leaning toward each other, with the ruts that run into the gap.
-static func _split(ci: CanvasItem, at: Vector2, turn: float, tone: Color, gap: float, worn: bool) -> void:
-	_pic(ci, "big-cracked", at, turn, K, tone)
-	ci.draw_set_transform(at, turn)
-	var c := _crack()
-	var wide := PackedVector2Array()
-	for i in c.size(): wide.append(c[i] - Vector2(gap * (.5 + .4 * Effects.hh(i * 2.1)), 0))
-	for i in range(c.size() - 1, -1, -1): wide.append(c[i] + Vector2(gap * (.5 + .4 * Effects.hh(i * 3.7 + 5)), 0))
-	for s in [-1, 1]:
-		var lean := PackedVector2Array()
-		for p in c: lean.append(p)
-		for i in range(c.size() - 1, -1, -1): lean.append(c[i] + Vector2(s * 30, 0))
-		ci.draw_colored_polygon(lean, Color(0, 0, 0, .16))
-	ci.draw_colored_polygon(wide, Color("#15120f"))
-	ci.draw_polyline(_shut(wide), LINE, 1.6, true)
-	if worn:
-		for x in [-46.0, 40.0]:
-			for k in 3: ci.draw_line(Vector2(x + k * 1.5, -SillData.SIZE.y * T / 2 + 2), Vector2(x + 3 - k * 1.5, SillData.SIZE.y * T / 2 - 2), Color(.1, .08, .06, .2), 9 - k * 3.0, true)
-		for i in 9: ci.draw_circle(Vector2(Effects.hh(i * 1.9) - .5, Effects.hh(i * 4.1 + 2) - .5) * SillData.SIZE * T * .85, 1.4 + 1.6 * Effects.hh(i + 7.0), Color(.12, .1, .08, .5))
-
-
-## A wedge and a J, in the corner.
-static func _signed(ci: CanvasItem, at: Vector2, turn: float) -> void:
+## A J, beside the mason's wedge that the stone already has in its corner.
+static func _signed(ci: CanvasItem, at: Vector2) -> void:
 	ci.draw_set_transform(at + Vector2(-36, 78), 0)
-	for by in [[Vector2(.8, .9), Color(1, 1, 1, .5)], [Vector2.ZERO, Color("#2c2721")]]:
+	for by in [[Vector2(.8, .9), Color(1, 1, 1, .5)], [Vector2.ZERO, Color("#4c453b")]]:
 		var o: Vector2 = by[0]
-		ci.draw_polyline(PackedVector2Array([Vector2(-9, -6) + o, Vector2(-3, -6) + o, Vector2(-6, 7) + o, Vector2(-9, -6) + o]), by[1], 1.7, true)
-		ci.draw_polyline(PackedVector2Array([Vector2(2, -6) + o, Vector2(8, -6) + o, Vector2(6, -6) + o, Vector2(6, 3) + o, Vector2(4.4, 6) + o, Vector2(1.6, 6) + o, Vector2(.4, 3.4) + o]), by[1], 1.7, true)
+		ci.draw_polyline(PackedVector2Array([Vector2(11, -6) + o, Vector2(17, -6) + o, Vector2(15, -6) + o, Vector2(15, 3) + o, Vector2(13.4, 6) + o, Vector2(10.6, 6) + o, Vector2(9.4, 3.4) + o]), by[1], 1.7, true)
 
 
 ## Its number and what it is for, in red paint; a the more or less there is left of it.
@@ -107,42 +79,6 @@ static func _marks(ci: CanvasItem, at: Vector2, turn: float, n: int, mark: Strin
 			ci.draw_polyline(w, c, 4, true)
 	if mark.contains("cross"):
 		for s in [-1, 1]: ci.draw_line(Vector2(-29, -19 * s), Vector2(9, 21 * s), Color(RED, a * 1.1), 5.5, true)
-
-
-## Dark, without a straight edge, with its spiral and its moss.
-static func _quiet(ci: CanvasItem, at: Vector2) -> void:
-	ci.draw_set_transform(at, PI / 2 + .02)
-	var s := SillData.SIZE * T
-	var rim := PackedVector2Array()
-	for i in 22:
-		var a := TAU * i / 22
-		var u := Vector2(cos(a), sin(a))
-		# (between an oval and a slab)
-		var k := 1.0 / pow(pow(absf(u.x), 5) + pow(absf(u.y), 5), .2)
-		rim.append(u * k * s / 2 * (.95 + .09 * Effects.hh(i * 1.9 + 4)))
-	var low := PackedVector2Array()
-	for p in rim: low.append(p + Vector2(4, -4))
-	ci.draw_colored_polygon(low, Color(0, 0, 0, .35))
-	ci.draw_colored_polygon(rim, Color("#54535e"))
-	var top := PackedVector2Array()
-	for i in rim.size(): top.append(rim[i] * (.8 + .06 * Effects.hh(i * 2.3)))
-	for i in rim.size():
-		var j := (i + 1) % rim.size()
-		var lit := (rim[i] + rim[j]).normalized().rotated(PI / 2).dot(Vector2(-.7, -.7))
-		ci.draw_colored_polygon(PackedVector2Array([rim[i], rim[j], top[j], top[i]]), Color("#6d6c78").lerp(Color("#3d3c47"), .5 - .5 * lit))
-	ci.draw_colored_polygon(top, Color("#5f5e6a"))
-	for i in 34: ci.draw_circle(Vector2(Effects.hh(i * 1.7 + 2) - .5, Effects.hh(i * 3.3 + 6) - .5) * s * .74, .8 + 1.2 * Effects.hh(i + 1.0), Color("#45444f", .8))
-	for by in [[Vector2(1, 1.4), Color("#858492", .6)], [Vector2.ZERO, Color("#2f2e38")]]:
-		var sp := PackedVector2Array()
-		for i in 46:
-			var a := i * .34
-			sp.append(Vector2(-14, 2) + Vector2.from_angle(a) * (2 + a * 2.15) + by[0])
-		ci.draw_polyline(sp, by[1], 2.6, true)
-	for i in 30:
-		var a := TAU * Effects.hh(i * 5.1)
-		var p := Vector2(cos(a) * s.x * .43, sin(a) * s.y * .41) * (.8 + .2 * Effects.hh(i * 2.2))
-		ci.draw_circle(p, 2.5 + 5 * Effects.hh(i * 1.3 + 8), Color("#5f7038").lerp(Color("#7d8b4a"), Effects.hh(i * 3.9)) * Color(1, 1, 1, .85))
-	ci.draw_polyline(_shut(rim), LINE, 2.4, true)
 
 
 ## The gate's two leaves, against it.
@@ -287,10 +223,7 @@ static func _hole(ci: CanvasItem) -> void:
 		var j := (i + 1) / 14.0
 		var q := at.lerp(at + Vector2(30, 150), j).lerp((at + Vector2(30, 150)).lerp(at + Vector2(190, 250), j), j)
 		ci.draw_line(p, q, Color(.24, .2, .1, .34 * (1 - i / 15.0)), 46, true)
-	for r in [[27.0, "#3a2f20", .75], [21.0, "#221a11", .9], [14.0, "#120d08", .95]]:
-		var pts := PackedVector2Array()
-		for i in 18: pts.append(at + Vector2.from_angle(TAU * i / 18) * r[0] * (.84 + .3 * Effects.hh(i * 1.7 + 3)))
-		ci.draw_colored_polygon(pts, Color(r[1], r[2]))
+	# (what is left of it, cut at the foot, is in the map: tools/carto/quarry.py ring)
 
 
 # ---------------------------------------------------------------- over the creatures

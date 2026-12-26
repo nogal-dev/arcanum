@@ -124,7 +124,7 @@ static func outside() -> Vector2:
 	var m: Array = Quarry._quest().covered
 	return Vector2(m[0], m[1]) + Vector2.from_angle(deg_to_rad(m[2])) * T * 2.4
 ## Where the leaf ends once it is open: the marks are on that face.
-static func marks() -> Vector2: return door()[0] + Vector2.from_angle(w.ang + PI * .54) * SigneData.DOOR_W * T * .55
+static func marks() -> Vector2: return door()[0] + Vector2.from_angle(w.ang + PI * .54) * SigneData.DOOR_W * T * .3
 static func lamp() -> Vector2: return QuarryHomes.at("thora", SigneData.LAMP)
 static func lamp_hangs() -> bool: return told() == "lamp" and not _g("heard", false)
 
@@ -153,7 +153,7 @@ static func use(what: String) -> void:
 		"signe:she":
 			d.met = true
 			live.say(SigneWords.SHE)
-		"signe:marks": live.say(SigneWords.MARKS + ("|" + SigneWords.NOBODY if buried() else ""))
+		"signe:marks": Run.front_now = "marks"
 		"signe:grave": live.say(SigneWords.GRAVE)
 		"signe:crate": live.say(SigneWords.CRATE)
 		"signe:lamp": live.say(SigneWords.LAMP)
@@ -367,18 +367,7 @@ func _draw() -> void:
 
 func _draw_mine() -> void:
 	# the board, leaning on the rock: four hooks, and the tags that came back
-	draw_set_transform(Signe.sq(SigneData.BOARD), deg_to_rad(SigneData.BOARD[2]))
-	draw_rect(Rect2(-44, -8, 92, 24), Color(0, 0, 0, .35))
-	draw_rect(Rect2(-46, -12, 92, 22), Color("#17100a"))
-	draw_rect(Rect2(-44, -10, 88, 18), Color("#6a4a2a"))
-	draw_line(Vector2(-44, -1), Vector2(44, -1), Color("#4a3218"), 1.4)
-	for i in 4:
-		var x := -33.0 + i * 22
-		draw_circle(Vector2(x, -4), 2.2, Color("#17100a"))
-		if i == 0 and not Signe.buried(): continue
-		draw_circle(Vector2(x + 1, 6), 6.2, Color("#17100a"))
-		draw_circle(Vector2(x + 1, 6), 4.6, Color("#c9a35a"))
-		draw_circle(Vector2(x + 1, 3.6), 1.2, Color("#17100a"))
+	Signe.put(self, "tags-four" if Signe.buried() else "tags-three", Signe.sq(SigneData.BOARD), deg_to_rad(SigneData.BOARD[2]), 1.25)
 	# and her name, by the weight that was hers
 	draw_set_transform(Signe.sq(SigneData.CHALK), deg_to_rad(SigneData.CHALK[2]))
 	Look.wtext(self, Look.BODY_BOLD, 15, "SIGNE", Vector2(0, 0), Color("#e8e4da", .82))
@@ -391,7 +380,7 @@ func _draw_hill() -> void:
 	var m: Array = Quarry._quest().covered
 	var turn := deg_to_rad(m[2]) - PI / 2
 	Signe.put(self, "covered", Vector2(m[0], m[1]) + Vector2(0, T * .5).rotated(turn), turn)
-	if Signe.buried(): Signe.put(self, "grave", Signe.sq(SigneData.GRAVE), .1)
+	if Signe.buried(): Signe.put(self, "grave-hammer", Signe.sq(SigneData.GRAVE), .1)
 	if Signe.state() == "paid":
 		for n in ["ore-full", "ore-lid"]: Signe.put(self, n, Signe.sq(SigneData.CRATE) + (Vector2(34, 22) if n == "ore-lid" else Vector2.ZERO), deg_to_rad(SigneData.CRATE[2]) + (.5 if n == "ore-lid" else 0.0))
 	if Signe.gone():
@@ -421,16 +410,7 @@ func _draw_gallery() -> void:
 	# where the roof came down behind her
 	for i in 9: MineArt.pic(self, "heap-%d" % (1 + i % 3), Signe.sq(SigneData.FALL) + Vector2((i % 5 - 2) * 40.0, -34.0 + 40 * floorf(i / 5.0) - 18 * Effects.hh(i * 3.3)), Effects.hh(i * 2.7) * TAU, .8 + .3 * Effects.hh(i))
 	if not Signe.buried():
-		draw_set_transform(Signe.sq(SigneData.SHE), PI + .12, Vector2.ONE * Player.SPR)
-		draw_texture(bones(), Vector2(-71, -72), Color(.8, .78, .76))
-		draw_set_transform(Vector2.ZERO)
-		# the hammer across her knees, and the fourth lamp
-		var h := Signe.sq(SigneData.SHE) + Vector2(1, 19)
-		draw_line(h + Vector2(-17, 3), h + Vector2(15, -2), Color("#17100a"), 6)
-		draw_line(h + Vector2(-16, 3), h + Vector2(14, -2), Color("#8a6238"), 3)
-		draw_rect(Rect2(h + Vector2(11, -10), Vector2(9, 15)), Color("#17100a"))
-		draw_rect(Rect2(h + Vector2(12.5, -8.5), Vector2(6, 12)), Color("#7a7f86"))
-		if not Signe.tag(): Signe.put(self, "lamp-out", Signe.sq(SigneData.SHE) + Vector2(-34, 8), .8)
+		Signe.put(self, "signe-nolamp" if Signe.tag() else "signe-lamp", Signe.sq(SigneData.SHE), .12)
 	for q in SigneData.LAMPS:
 		var p := Signe.sq([q[1], q[2]])
 		draw_circle(p + Vector2(0, -10), 2.4, Color("#17100a"))
@@ -438,38 +418,21 @@ func _draw_gallery() -> void:
 	_draw_door()
 
 
-static var _she: Texture2D = null
-static func bones() -> Texture2D:
-	if _she == null: _she = load("res://assets/people/quarry/signe.png")
-	return _she
-
-
-## Oak planks, with the bar in its brackets on this side; open, it lies back along the wall, with what is cut into its other face.
+## Its two leaves, with the bar in their brackets on this side; open, they lie back along the walls. What is cut into their other face is
+## seen from the front (ui/front_marks.gd).
 func _draw_door() -> void:
 	var at: Array = Signe.door()
-	var W: float = SigneData.DOOR_W * T
+	if w.k <= 0: return QuarrySecrets._pic(self, "bar-barred", w.c, w.ang, 1.0, Color.WHITE, Vector2(3, 7))
+	var t := Quarry.pic("bar-shut")
+	var half := Vector2(t.get_width() / 2.0, t.get_height())
+	var W: float = SigneData.DOOR_W * 64
 	var k := smoothstep(0, 1, w.k)
-	draw_set_transform(at[0], w.ang + k * PI * .54)
-	draw_rect(Rect2(3, -5, W, 18), Color(0, 0, 0, .4))
-	draw_rect(Rect2(0, -9, W, 17), Color("#140d07"))
-	draw_rect(Rect2(2, -7, W - 4, 13), Color("#5c4026"))
-	for i in 7: draw_line(Vector2(W * (i + 1) / 8, -7), Vector2(W * (i + 1) / 8, 6), Color("#3a2715"), 2)
-	for x in [W * .14, W * .86]: draw_rect(Rect2(x - 4, -9, 8, 17), Color("#3a3c42"))
-	if w.k > 0:
-		# (three and one, three and one)
-		for i in 9:
-			for j in 4: draw_line(Vector2(24 + i * 14 + j * 2.6 + (2.4 if j == 3 else 0.0), -9), Vector2(24 + i * 14 + j * 2.6 + (2.4 if j == 3 else 0.0), -4 - 2 * (i % 2)), Color("#d8bc8c", .9), 1.2)
-	draw_set_transform(at[0], w.ang)
-	if w.k <= 0:
-		draw_rect(Rect2(-6, 9, W + 12, 11), Color("#140d07"))
-		draw_rect(Rect2(-4, 11, W + 8, 7), Color("#7d5830"))
-		for x in [W * .22, W * .78]: draw_rect(Rect2(x - 4, 6, 8, 17), Color("#4a4d54"))
-	else:
-		draw_set_transform(at[0] + Vector2(W * .62, 62), 1.1)
-		draw_rect(Rect2(-W * .5, -4, W, 12), Color(0, 0, 0, .3))
-		draw_rect(Rect2(-W * .5, -7, W, 11), Color("#140d07"))
-		draw_rect(Rect2(-W * .5 + 2, -5, W - 4, 7), Color("#7d5830"))
+	for low in [true, false]: for side in [0, 1]:
+		var hinge: Vector2 = at[0] + at[1] * side * W * T / 64.0
+		draw_set_transform(hinge + (Vector2(3, 7) if low else Vector2.ZERO), w.ang + k * PI * .54 * (1 if side == 0 else -1), Vector2.ONE * T / 64.0)
+		draw_texture_rect_region(t, Rect2(Vector2(-(half.x - W / 2) if side == 0 else -W / 2, -half.y / 2), half), Rect2(Vector2(half.x * side, 0), half), Color(0, 0, 0, .3) if low else Color.WHITE)
 	draw_set_transform(Vector2.ZERO)
+	QuarrySecrets._pic(self, "beam", w.c + Vector2(20, 84), .16, 1.0, Color.WHITE, Vector2(3, 5))
 
 
 ## While it is shut, nothing is seen of what there is behind it.

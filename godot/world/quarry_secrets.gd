@@ -380,7 +380,7 @@ func _draw_hill() -> void:
 	var gap := QuarrySecrets.sq(SecretData.GAP)
 	# the hole it left, and the grass it tears up behind it
 	if not d.home:
-		for q in [[24.0, "#2a2216", .5], [19.0, "#1d170f", .75], [13.0, "#120e09", .9]]: _blot(gap, q[0], Color(q[1], q[2]), 5)
+		QuarrySecrets._pic(self, "hollow", gap, deg_to_rad(SecretData.TURN), 1.0, Color.WHITE, Vector2.ZERO)
 	for i in range(1, stone.marks.size()):
 		var a: float = minf(1, i / 40.0) * .34
 		draw_line(stone.marks[i - 1], stone.marks[i], Color(.2, .15, .09, a), 20)
@@ -388,21 +388,23 @@ func _draw_hill() -> void:
 	# where it came from: a line that goes a long way north
 	if stone.marks.is_empty() and not d.home:
 		for i in 14: draw_line(stone.p + Vector2(sin(i * .7) * 5, -i * 20), stone.p + Vector2(sin((i + 1) * .7) * 5, -(i + 1) * 20), Color(.2, .15, .09, .3 * (1 - i / 14.0)), 17)
-	if d.home and stone.sink >= 0: _stairs(QuarrySecrets.sq(SecretData.RING), stone.sink)
+	_centre(QuarrySecrets.sq(SecretData.RING), stone.sink if d.home else -1.0)
 	# (its shadow is as long as those of the other eight)
 	var shade := PackedVector2Array()
 	for i in 12: for by in [Vector2.ZERO, SecretData.SHADE]: shade.append(stone.p + by + Vector2.from_angle(TAU * i / 12) * Vector2(23, 15))
 	draw_colored_polygon(Geometry2D.convex_hull(shade), Color(0, 0, 0, .27))
-	QuarrySecrets._pic(self, "menhir", stone.p, deg_to_rad(SecretData.TURN), 1.0, Color.WHITE, Vector2.ZERO)
+	QuarrySecrets._pic(self, "walker-%d" % (1 + int(stone.get("moved", 0.0) / 34.0) % 4), stone.p, deg_to_rad(SecretData.TURN), 1.0, Color.WHITE, Vector2.ZERO)
 	# the sheep
-	for s in flock: _one_sheep(s.p, s.dir, s.walk, 1.0, .92)
-	if clover.k > 0: _one_sheep(clover.p, clover.dir, clover.walk, clover.k, 1.0)
+	for s in flock: _one_sheep(s, 1.0, .92)
+	if clover.k > 0: _one_sheep(clover, clover.k, 1.0)
 	QuarrySecrets._pic(self, "chest-open" if d.chest else "chest", QuarrySecrets.sq(SecretData.CHEST), -.12, 1.0, Color.WHITE, Vector2(3, 5))
 	_block()
 
 
-func _one_sheep(p: Vector2, dir: float, walk: float, a: float, k: float) -> void:
-	QuarrySecrets._pic(self, "sheep", p, dir + PI / 2 + .06 * sin(walk * 11), k, Color(1, 1, 1, a), Vector2(3, 5))
+func _one_sheep(s: Dictionary, a: float, k: float) -> void:
+	var goes: bool = s.walk != s.get("was", s.walk)
+	s.was = s.walk
+	QuarrySecrets._pic(self, "flock-walk" if goes and fmod(s.walk * 3, 1) > .5 else "flock-still", s.p, s.dir + PI / 2 + .06 * sin(s.walk * 11), k, Color(1, 1, 1, a), Vector2(3, 5))
 
 
 func _blot(at: Vector2, r: float, c: Color, seed_: int) -> void:
@@ -411,16 +413,14 @@ func _blot(at: Vector2, r: float, c: Color, seed_: int) -> void:
 	draw_colored_polygon(pts, c)
 
 
-## The middle of the ring, sunk, with steps going down into the dark.
-func _stairs(at: Vector2, k: float) -> void:
-	_blot(at + Vector2(2, 3), 50 * (.6 + .4 * k), Color(.1, .08, .05, .5 * k), 3)
-	_blot(at, 44 * (.6 + .4 * k), Color("#1a140e", k), 3)
-	for i in 5:
-		var y := -26.0 + i * 11
-		var w_ := 25.0 - i * 1.6
-		var c := Color("#8c8474").darkened(.16 * i)
-		draw_rect(Rect2(at + Vector2(-w_, -y - 10), Vector2(w_ * 2, 10)), Color(c, k))
-		draw_line(at + Vector2(-w_, -y - 10), at + Vector2(w_, -y - 10), Color(0, 0, 0, .55 * k), 2)
+## The middle of the ring: a round slab with the grass grown over it. With the ninth back, the grass tears, it goes down, and there is a
+## stair in the shaft (k -1: shut; 0 to 1: going down).
+func _centre(at: Vector2, k: float) -> void:
+	if k < 0: return QuarrySecrets._pic(self, "centre-closed", at, 0, 1.0, Color.WHITE, Vector2.ZERO)
+	var down := smoothstep(.25, 1, k)
+	QuarrySecrets._pic(self, "centre-slab", at, .5 * down, 1 - .1 * down, Color.WHITE.lerp(Color(.5, .5, .5), down), Vector2.ZERO)
+	if k > .25: QuarrySecrets._pic(self, "centre-pit", at, 0, 1.0, Color(1, 1, 1, smoothstep(.25, .6, k)), Vector2.ZERO)
+	if k < .3: QuarrySecrets._pic(self, "centre-turf", at, 0, 1.0, Color(1, 1, 1, 1 - k / .3), Vector2.ZERO)
 
 
 ## Two halves, once it is open: a shell across them.
@@ -477,7 +477,7 @@ func _draw_room() -> void:
 		var u := Vector2.from_angle(i * 1.05 + .3)
 		var n := u.orthogonal()
 		draw_polyline(PackedVector2Array([c + u * 12, c + u * 24 + n * 5, c + u * 34 - n * 3]), Color("#e8642a", .35 + .6 * beat), 2.4, true)
-	for i in 9: QuarrySecrets._pic(self, "menhir", QuarrySecrets._stood(i), i * 1.3, .74, Color(.74, .72, .7), Vector2(3, 4))
+	for i in 9: QuarrySecrets._pic(self, "walker-1" if i == 8 else "still-" + ["slab", "dome", "lean", "cleft", "broken"][i % 5], QuarrySecrets._stood(i), i * 1.3, .74, Color(.74, .72, .7), Vector2(3, 4))
 	if not Artifacts.has("plumb"):
 		# from the roof, over the very middle, dead still
 		var p := QuarrySecrets.sq(SecretData.HANGS)

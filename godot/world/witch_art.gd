@@ -133,11 +133,22 @@ func _lost() -> void:
 		_ends(g)
 
 
+## The plan on her table, and what she took out of the water on its shelf (the Cartographer's; close by, they are seen from the front).
+func _things() -> void:
+	var turn := Settle.way(Settle.town_house(WitchData.ZONE, WitchData.HOUSE)).get_rotation()
+	for q in [["plan", WitchData.TABLE, .2, .06], ["shelf-full", WitchData.SHELF, .3, 0.0]]:
+		var t := Tide.pic(q[0])
+		draw_set_transform(Witch.at_home(q[1]), turn + q[3], Vector2.ONE * q[2])
+		draw_texture(t, -t.get_size() / 2)
+	draw_set_transform(Vector2.ZERO)
+
+
 ## What is left of her house.
 func _house() -> void:
-	if not Witch.burnt(): return
 	var h := Settle.town_house(WitchData.ZONE, WitchData.HOUSE)
 	if not _seen(Vector2(h.x, h.y), 1600): return
+	_things()
+	if not Witch.burnt(): return
 	var k := 1.0
 	if Witch.w.mode == "dying": k = smoothstep(WitchData.DIES.house + .9, WitchData.DIES.house + 2.4, Witch.w.die)
 	if k <= 0: return
@@ -147,15 +158,7 @@ func _house() -> void:
 	draw_set_transform_matrix(Transform2D.IDENTITY)
 
 
-func _wystan_boat() -> void:
-	var p := Witch.sq(WitchData.EDGE)
-	var a := deg_to_rad(WitchData.EDGE[2])
-	var hull := PackedVector2Array()
-	for v in [[58, 0], [34, 20], [-30, 23], [-52, 16], [-52, -16], [-30, -23], [34, -20]]: hull.append(p + Vector2(v[0], v[1]).rotated(a))
-	draw_colored_polygon(PackedVector2Array(Array(hull).map(func(v): return v + Vector2(5, 8))), Color(0, .06, .1, .35))
-	draw_colored_polygon(hull, Color("#3a2616"))
-	draw_colored_polygon(PackedVector2Array(Array(hull).map(func(v): return p + (v - p) * .84)), Color("#8a6238"))
-	for x: float in [-30.0, 0.0, 28.0]: draw_line(p + Vector2(x, -17).rotated(a), p + Vector2(x, 17).rotated(a), Color("#5c3f22"), 6)
+func _wystan_boat() -> void: Tide.punt(self, Witch.sq(WitchData.EDGE), deg_to_rad(WitchData.EDGE[2]))
 
 
 ## Her, down on the ice.

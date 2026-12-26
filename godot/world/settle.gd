@@ -328,26 +328,14 @@ class Door extends Node2D:
 		draw_texture(_jambs, Vector2.ZERO)
 		draw_set_transform(Vector2.ZERO)
 
-	## A blanket seen from above: its folds along the lintel, and its lower edge out to the side it is pushed to.
+	## Dunstan's blanket (the Cartographer's, v0.131): on its pole, and its hem out to the side it is pushed to.
 	func _draw_cloth() -> void:
-		var top := PackedVector2Array()
-		var low := PackedVector2Array()
-		for i in 25:
-			var u := i / 24.0
-			var fold := sin(u * 31.0) * 2.4 + sin(u * 13.0 + 1.0) * 1.6
-			var away := _sway * sin(u * PI) + sin(Run.time * 1.3 + u * 5) * .02
-			top.append(Vector2(lerpf(5, 43, u), 22.5 + fold * .6))
-			low.append(Vector2(lerpf(5, 43, u), 25.5 + fold + away * TroubleArt.TILE))
-		var back := low.duplicate()
-		back.reverse()
-		draw_colored_polygon(top + back if absf(_sway) < 2 else top, Color("#7d4a3a"))
-		for k in [.3, .7]:
-			var stripe := PackedVector2Array()
-			for i in 25: stripe.append(top[i].lerp(low[i], k))
-			draw_polyline(stripe, Color("#c79a5a", .85), 1.6, true)
-		draw_polyline(top, Color("#2b1a14"), 1.8, true)
-		draw_polyline(low, Color("#2b1a14"), 1.8, true)
-		for i in [0, 24]: draw_line(top[i], low[i], Color("#2b1a14"), 1.8, true)
+		var t := Quarry.pic("blanket")
+		var out := clampf(1.0 - _sway * 5.2, -1.9, 1.9) + sin(Run.time * 1.3) * .05
+		if absf(out) < .12: out = .12
+		draw_set_transform(Vector2(24, 25), 0, Vector2(TroubleArt.TILE / 64.0, TroubleArt.TILE / 64.0 * out))
+		draw_texture(t, -Vector2(t.get_width() / 2.0, t.get_height() / 2.0 + 4))
+		draw_set_transform(Vector2.ZERO)
 
 	func _draw_label() -> void:
 		if Run.quiet or not Run.talk_to.begins_with("door:") or Settle.doors.find(self) != int(Run.talk_to.substr(5)): return
