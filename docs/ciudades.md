@@ -105,7 +105,7 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 ## Quién vive en cada una
 
-**Hay razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.
+**Hay algunas razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.
 
 - **Agua: gente del agua, con cara humana** (dueño). No cabeza de pez ni cola de sirena: dos piernas y rostro de persona, con escamas por el cuerpo, branquias, y aletas de membrana a los lados de la cabeza, donde irían las orejas.
   - Propuesta de Claude: como el juego se ve desde arriba, lo que los distingue es la silueta. Que las aletas de la cabeza sobresalgan bien, con otras en los antebrazos y quizá una cresta en vez de pelo. Escamas con brillo en hombros y brazos. Varios colores, como los peces: verdes, azules, coral y algunos con rayas.
@@ -120,6 +120,7 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 - **Arena: un pueblo sobre todo de razas antropomorfas de animales** (dueño). Dos seguras, las dos de comerciantes:
   - **Vulpinos,** gente zorro, como el fénec del desierto: bajitos, orejas largas en punta, cola peluda y pelo color arena. Amables «entre comillas» con todo el mundo.
   - **Gente serpiente:** escamas color arena y ojos de serpiente. Tienen fama de mercaderes maliciosos. **Puede ser un estigma:** conoces a algunas que son buenas y te das cuenta de que es solo lo que se dice de ellas.
+  - **Dracónidos en el poder** (dueño): unos cuantos nobles. Vienen de los dragones, el mayor animal de la fantasía, así que son la versión más alta de un ser antropomorfo. Ya están dibujados.
   - No le importa que sean muchos dibujos; puede ser de las últimas ciudades.
   - Propuesta de Claude: que quien de verdad te engañe allí sea un vulpino encantador, y quien te avise, una serpiente de la que todos te dijeron que no te fiaras. Y una tercera raza, chacales, como guardias de la ciudad y de sus muertos. Sin aprobar.
   - Por decidir: cara humana con rasgos de animal, como la gente del agua, o cabeza de animal.
@@ -136,10 +137,19 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 | Acero y vapor | Enanos y gnomos, a medias | Orcos en los hornos | Los enanos llevan el acero y los gnomos el vapor |
 | Planta | Elfos | Medianos y gnomos | Los elfos cuidan el bosque; los medianos, los huertos y la cocina |
 | Rayo | Humanos | Un poco de todos | Se va allí a cazar rayos. Cicatrices en forma de rama |
-| Arena | Vulpinos y gente serpiente | Algún humano y mediano de paso | Los vulpinos oyen moverse las dunas y guían las caravanas |
+| Arena | Vulpinos y gente serpiente | Nobles dracónidos; algún humano y mediano de paso | Los vulpinos oyen moverse las dunas y guían las caravanas |
 | Capital | Humanos | Todas | Es donde se cruzan |
 
-**Para pedir al Cartógrafo, por orden:** gnomos, gente del agua, alados, goliats, y al final vulpinos y gente serpiente. Hoy dibuja a gente humana, enana, elfa, orca y mediana.
+**El Cartógrafo ya dibuja muchas más razas de las que se decía aquí** (comprobado el 26 de diciembre, de frente y desde arriba; hoja en `razas-cartografo.png`): humano, enano, elfo, orco, mediano, gnomo, goliat, dracónido, tiefling, goblin, kobold, lagarto, gato, pájaro, lobo, rata, minotauro, esqueleto y zombi. En `CARTO.person` se piden con `race` (`gnome`, `goliath`, `dragonborn`, `lizard`, `catfolk`, `birdfolk`, `wolfkin`, `ratfolk`, `minotaur`...); con un nombre que no conoce dibuja un humano sin avisar.
+
+**Para pedir, solo cuatro:**
+
+- **Gente del agua:** nueva.
+- **Alados:** hay un hombre pájaro con pico y sin alas. Faltan las alas y la cara humana.
+- **Vulpinos:** parecidos al gato y al lobo que ya hay.
+- **Gente serpiente:** parecida al lagarto que ya hay.
+
+Cómo son:
 
 - **Goliats:** humanos enormes, de dos metros y medio, anchos, de piel gris o azulada muy clara, con marcas oscuras en la piel y poco pelo. Desde arriba se reconocen por el tamaño.
 - **Alados:** cara humana, alas plegadas a la espalda, y plumas en lugar de pelo. Desde arriba se ven las alas enteras: harán falta plegadas y abiertas.
