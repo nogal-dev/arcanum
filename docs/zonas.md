@@ -87,7 +87,8 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 ## El mundo tiene sentido (dueño, 26 de diciembre)
 
-- **Un río no se corta en el borde de una zona.** Nace en algún sitio, normalmente una montaña, baja, pasa por las zonas que le toque y acaba en el mar. Si sale por el borde de un mapa, en el siguiente tiene que entrar.
+- **Un río no se corta en el borde de una zona.** Nace en algún sitio, normalmente una montaña, baja, pasa por las zonas que le toque y acaba en algo: el mar, un lago o un pantano. Lo que no puede es cortarse en seco, ni en mitad de un mapa ni en su borde. Si sale por el borde de un mapa, en el siguiente tiene que entrar.
+- **La lava puede saltarse un poco la norma.** Puede venir por debajo de la tierra y salir a la superficie en una zona volcánica, sin que haya un volcán en erupción, y acabar en un lago de lava. Si tiene sentido que baje de un volcán, también vale. Eso sí, hay que dibujar bien por dónde sale y dónde acaba.
 - **Lo mismo con el mar, la costa y las montañas:** lo que toca un borde sigue al otro lado.
 - **La forma del continente está por ver:** una isla grande, o mar por casi todos los lados y una cordillera que lo cierre por uno.
 
@@ -96,7 +97,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | Agua | Lo que hay hoy | Lo que falta |
 |---|---|---|
 | El canal grande de la marisma | Entra por el oeste, el lado de Rimewater, y sale al mar por el este | En Rimewater hay un río helado que acaba en su lago y no sale hacia la marisma. **Al rehacerla, que salga:** el lago puede ser donde nace el canal |
-| El río de lava del camino de ceniza | Cruza el mapa de lado a lado | De qué volcán baja y dónde acaba |
+| El río de lava del camino de ceniza | Cruza el mapa de lado a lado | Dibujar de dónde sale (de debajo de la tierra o de un volcán) y dónde acaba, por ejemplo en un lago de lava |
 | El río de la capital | Decidido, sin hacer | Llega al lago de la ciudad del agua, y de allí al mar |
 | El río del pueblo oscuro | Decidido, sin hacer | Baja de la montaña de Gallows Crag, sigue en la zona siguiente y acaba en el mar |
 
