@@ -70,7 +70,7 @@
 
 **Lo que quiere el dueño (26 de diciembre):** que las neutrales no queden sosas ni el mundo parezca vacío. Sitios que visitar que no son pueblos: donde no vive nadie, o viven bandidos, o es algo pequeño. Sus ejemplos: las ruinas de un templo, un castillo abandonado, una posada de un par de casas en medio de un camino largo.
 
-**Propuesta de Claude, sin aprobar** (mapa en `mundo-lugares.png`). Solo qué es cada sitio y por qué está; las misiones y los premios, en casa.
+**De Claude, aprobados por el dueño el 26 de diciembre** (mapa en `mundo-lugares.png`). Solo qué es cada sitio y por qué está; las misiones y los premios, en casa.
 
 **La regla:** cada uno se reconoce de lejos, tiene una razón para estar ahí y algo que encontrar. Unos tres por zona, y que no sean del mismo tipo: uno con gente, uno abandonado y uno con peligro o raro.
 
@@ -94,6 +94,7 @@
 | 16 | | La casa con guardián | Una luz entre los árboles y una criatura en la puerta que no ataca: la maestra de invocar que tiene una de guardia (`maestros.md`) |
 | 17 | | El camino de los faroles | Postes de piedra, todos apagados, que van a la Estrella Hueca. Era el camino de los peregrinos (`religion.md`) |
 
+- **Pendiente:** por qué pelearon las dos torres en el campo de batalla (2).
 - **Hollowmere no lleva ninguno aquí:** los suyos se piensan al rehacerlo.
 - **El camino de la piedra lleva dos** porque ya tiene las huellas de la Andariega y tu pueblo.
 - **Los dos castillos no se repiten:** Gallows Crag está en una montaña y vive gente debajo; este está en el mar y parece vacío.
