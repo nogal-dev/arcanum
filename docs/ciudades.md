@@ -504,6 +504,26 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Al irse dejan el sitio marcado:** la ceniza de la hoguera y las rodadas de los carros, que dicen hacia dónde fueron.
 - **Dejarles sitio desde ya en cada zona** (aprobado): un claro junto al camino donde quepan tres o cuatro carros y una hoguera. Mientras no existan las compañías, solo hay ceniza fría y rodadas.
 
+**Las tres compañías** (propuesta de Claude, por hablar; boceto en `companias.png`). Que cada una mire una cosa distinta de ti, y así ninguna repite a otra:
+
+| | Los que venden | Los que actúan | Los que entierran |
+|---|---|---|---|
+| **Miran** | Tu fama | Tus hazañas | A tus muertos |
+| **Aparecen** | En los caminos entre ciudades | Donde hay gente: pueblos, ferias, tu pueblo | Donde ha pasado algo malo |
+| **De lejos** | Toldos de colores y muchos faroles | Un escenario iluminado, y música | Carros negros y una luz pálida, en silencio |
+| **Traen** | Género y precios de otras ciudades | La historia, exagerada | Lo que nadie quiere contar |
+| **Si te temen** | Recogen y se van | Sales de monstruo, y tiemblan si te sientas a mirar | Te dan las gracias por el trabajo |
+
+- **Los que venden: la caravana de Odo.** Ya existe y ya lo conoces, de la niebla de Stormcrag. Empieza con un carro. **Si lo ayudaste,** crece: cada vez que lo ves hay un carro más y alguien nuevo de otra ciudad. **Si no,** perdió la mula y le va peor: acaba de empleado en la caravana de otro.
+- **Los que actúan: El Último Acto.** Gente que no encajaba en su sitio, de razas mezcladas. Tú eres su obra, y no tiene final porque tú sigues: cada vez que los ves hay un acto más, y te preguntan cómo acaba.
+  - **Uno de ellos hace de alado, con alas de papel.** Todos se ríen. De verdad es uno de los que echaron de la isla: es una pista de la ciudad del viento a la vista de cualquiera.
+  - **El último acto lo representan** cuando acabas la misión final, según lo que hayas hecho.
+- **Los que entierran: Tierra Blanda.** Llegan después de una desgracia y entierran a quien no tiene quien lo haga. Cobran con lo que llevaba encima. No son malos, pero nadie los quiere ver llegar, porque verlos quiere decir algo.
+  - **Guardan lo de los muertos,** cada cosa con su etiqueta. Si alguien murió por ti o por no llegar a tiempo, allí está lo suyo. Puedes recuperarlo y llevárselo a su familia.
+  - **No te juzgan.** Llevan la cuenta, y se saben los nombres que tú has olvidado.
+- **Entre ellas se conocen.** Los que venden y los que actúan acampan juntos a veces, y eso es una feria. De los que entierran se apartan todos.
+- **Los nombres son provisionales.**
+
 ## Quién vive en cada una
 
 **Hay algunas razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.
