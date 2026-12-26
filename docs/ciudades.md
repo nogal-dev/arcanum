@@ -29,7 +29,7 @@
 - **Agua:** en el fondo del golfo o de un lago (ver «Dónde»). Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
 - **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Los alados bajan allí a comerciar, pero por ahí no sube nadie sin ellos.
 - **Hielo:** el sol da la vuelta por las paredes a lo largo del día, y la vida de la ciudad se mueve con la luz. Del glaciar nacen los ríos.
-- **Tierra:** los enanos viven bajo el glaciar, en la misma cordillera. Una arriba y otra abajo.
+- **Tierra:** los enanos trabajan con el calor de la lava, que les llega por debajo de la tierra desde el volcán de la Forja.
 - **Acero y vapor:** dos mitades a los lados de una garganta, los hornos en una y las calderas en la otra, y ninguna funciona sin la otra.
 - **Planta:** las casas no se construyen, se hacen crecer, y cada familia tarda años en tener la suya. En la linde, leñadores que no son elfos: de ahí la madera, y el conflicto.
 - **Arena:** las dunas se mueven, y con ellas la ciudad: cada vez que vuelves hay una calle tapada y otra que ha salido.
@@ -49,7 +49,7 @@
 - **Acero y vapor viaja** (abajo, «La ciudad que viaja»).
 - **El mapa no está vacío entre las ciudades.** Si hay mucho espacio entre dos sitios, ahí hay una zona. El desierto es una zona, además de su ciudad.
 
-**Cuarto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
+**Quinto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
 
 | Sitio | Dónde |
 |---|---|
@@ -61,7 +61,8 @@
 | Fuego | Al otro lado de las montañas del camino de ceniza, donde empieza el desierto |
 | Arena | En el desierto, al este |
 | Rayo | Arriba a la izquierda, entre la cordillera y la costa del norte: un salar en alto. Las tormentas del mar chocan ahí con las montañas |
-| Hielo y tierra | En la cordillera del oeste, al norte de Stormcrag |
+| Hielo | En la cordillera del oeste, al norte de Stormcrag |
+| Tierra | **Separada del hielo** (dueño: una es muy fría y la otra, caliente, con enanos trabajando con lava). Propuesta: en las montañas grandes entre la cantera y el golfo, encima de la lava que viene del volcán y en mitad de la ruta de la ciudad de acero y vapor, que va allí a por mineral |
 | Planta | La punta del noreste, un bosque rodeado de mar, al otro lado del golfo |
 | Viento | Da la vuelta y pasa por la ciudad del rayo |
 
@@ -91,7 +92,7 @@ Propuesta de Claude:
 
 ### Las parejas
 
-Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesitan:** hielo y tierra comparten montaña; fuego y arena, el vidrio y la cerámica; rayo y viento, la parada. La de acero y vapor es la excepción: no tiene vecinas fijas.
+Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesitan:** tierra le da el mineral a acero y vapor, y son parientes, porque en las dos hay enanos; fuego y arena, el vidrio y la cerámica; rayo y viento, la parada. El hielo no tiene vecina: está solo y lejos.
 
 ### La sombra
 
@@ -133,7 +134,7 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 | Viento | Alados | Nadie más, salvo quien les sirve | No aceptan a quien no vuela |
 | Tierra | Enanos | Gnomos | Unos excavan y otros tallan las gemas |
 | Fuego | Orcos | Humanos | Orcos alfareros; los humanos comercian con el desierto |
-| Hielo | Goliats | Enanos | Comparten montaña con la ciudad de tierra |
+| Hielo | Goliats | Casi nadie más | Está lejos de todo y hace demasiado frío para los demás |
 | Acero y vapor | Enanos y gnomos, a medias | Orcos en los hornos | Los enanos llevan el acero y los gnomos el vapor |
 | Planta | Elfos | Medianos y gnomos | Los elfos cuidan el bosque; los medianos, los huertos y la cocina |
 | Rayo | Humanos | Un poco de todos | Se va allí a cazar rayos. Cicatrices en forma de rama |
