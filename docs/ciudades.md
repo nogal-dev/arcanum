@@ -42,14 +42,14 @@
 - **La capital no puede estar tan arrinconada contra la cordillera** ni tan lejos de todo. No tiene que ir en el centro, y casi mejor que no; le gustan los sitios que dan a mar abierto.
 - **Stormcrag es parte de la cadena principal,** sin estar al fondo del todo.
 
-**Al segundo boceto le convence más** (dueño, 26 de diciembre), con estos cambios, ya puestos en el tercero:
+**Al segundo boceto le convence más** (dueño, 26 de diciembre), con estos cambios, ya puestos en los siguientes:
 
 - **Cuatro ciudades juntas en el este eran demasiadas.** El rayo se va arriba a la izquierda.
 - **El fuego y la arena, cerca:** la del fuego en la linde, entre el desierto y las montañas del camino de ceniza por el otro lado.
 - **Acero y vapor viaja** (abajo, «La ciudad que viaja»).
 - **El mapa no está vacío entre las ciudades.** Si hay mucho espacio entre dos sitios, ahí hay una zona. El desierto es una zona, además de su ciudad.
 
-**Tercer boceto:** `continente-boceto.png`. Las distancias no son de verdad.
+**Cuarto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
 
 | Sitio | Dónde |
 |---|---|
@@ -62,11 +62,11 @@
 | Arena | En el desierto, al este |
 | Rayo | Arriba a la izquierda, entre la cordillera y la costa del norte: un salar en alto. Las tormentas del mar chocan ahí con las montañas |
 | Hielo y tierra | En la cordillera del oeste, al norte de Stormcrag |
-| Planta | Suroeste, detrás de Gallows Crag; por allí pasa el río del pueblo oscuro |
+| Planta | La punta del noreste, un bosque rodeado de mar, al otro lado del golfo |
 | Viento | Da la vuelta y pasa por la ciudad del rayo |
 
-- **La punta del noreste está libre.** Sin decidir.
-- **La de la planta se queda en el sur** (propuesta). No está más cerca del principio que las otras: la de acero y vapor cuando saca mineral y la del fuego lo están más (visto por el dueño). Lo que cuenta es cómo se llega: a la planta, por la marisma y Gallows Crag; al fuego, cruzando las montañas de ceniza. La de acero y vapor puede ser la primera ciudad que se ve.
+- **La de la planta va en la punta del noreste** (dueño, 26 de diciembre), y no detrás de Gallows Crag. Los elfos suelen ser buenos y odiar lo oscuro: de vecinos del pueblo oscuro, instalado en su bosque, no se sostiene que no hagan nada. Y si te atacasen y te defendieses, ya no te dejarían entrar en su ciudad.
+- **Dos normas que salen de ahí** (dueño): no cerrar del todo zonas al jugador, y que levantar tu pueblo no signifique acabar con otra raza. El pueblo oscuro tiene sitio para crecer sin chocar con nadie.
 - **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
 - **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
 
