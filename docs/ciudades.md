@@ -337,20 +337,32 @@ Propuesta de Claude, por aprobar:
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
-### La ciudad del rayo, por dentro (propuesta de Claude, por aprobar; bocetos en `ciudad-rayo.png` y `ciudad-espejo.png`)
+### La ciudad del rayo, por dentro (propuesta de Claude, por aprobar; bocetos en `ciudad-rayo.png`, `ciudad-rayo-debajo.png` y `ciudad-espejo.png`)
 
-El aspecto del espejo ya estaba aprobado. Lo nuevo:
+**El reflejo que no lo es (idea del dueño, 26 de diciembre):**
+
+- **Parte de la ciudad está construida hacia abajo de verdad,** debajo de la sal, con la misma forma que la de arriba. Todo el mundo cree que es el reflejo. La mayoría no lo sabe.
+- **Allí abajo trabaja gente:** laboratorios o algo así, por definir.
+- **Se descubre mirando:** algunas noches hay luces encendidas abajo que arriba están apagadas.
+
+El aspecto del espejo ya estaba aprobado. **El resto, propuesta de Claude, por aprobar:**
+
 
 - **Una sola calle, larga y hecha deprisa,** sobre postes encima de la sal, como los pueblos de la fiebre del oro: posadas, juego, casas de empeño. Al fondo está la torre grande.
 - **Las torres** rodean la calle y cazan los rayos. Unos cables de cobre los llevan a la torre grande, donde se guardan y se venden. Arriba paran los alados.
 - **Las torres no alcanzan a todo el salar,** así que los dueños pagan a cazadores que salen solos con una vara larga y un frasco. Se paga muy bien, y no deja de llegar gente.
 - **Por qué mueren:** en una llanura lisa el rayo cae en lo más alto, y lo más alto son ellos. Con un cable a tierra saldrían vivos, pero se perdería medio rayo. Los dueños lo saben y no se lo dicen a nadie.
 - **Por qué nadie pregunta:** es lo mismo que hace atractiva la ciudad. Como a nadie le importa de dónde vienes, a nadie le extraña que faltes.
-- **La pista que se ve andando:** la sal crece cada año y tapa a los que cayeron. Lejos de la calle, crees que miras tu reflejo y es una cara, debajo de ti.
-- **Objetivo final: que salir al salar deje de ser jugarse la vida** (el cómo, sin definir):
-  - **Los cazadores lo saben y se plantan:** los dueños ceden y todos salen con cable. Se gana menos y llega menos gente, pero la que hay se queda, y la calle empieza a parecer un pueblo.
-  - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y hay más caras bajo la sal.
-  - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, algunos de ellos ya mandan a los recién llegados sin cable.
+- **Qué hacen abajo:** los frascos pierden el rayo en unos días. Una persona a la que le ha caído uno y ha sobrevivido lo guarda dentro durante años. Los laboratorios están llenos de cazadores que «no volvieron», vivos y dormidos. **Por eso no les dan el cable.**
+- **Más pistas, además de las luces:**
+  - **Al pisar, el agua se mueve y el reflejo se deshace.** Esas luces, no.
+  - **Una cara debajo de ti** que tomas por la tuya, y no se mueve cuando te mueves tú.
+- **Se baja por dentro de la torre grande,** que sigue hacia abajo tanto como sube.
+- **Abajo es la misma ciudad al revés:** ya conoces el plano, porque llevas horas andando por encima.
+- **Objetivo final: que salga a la luz lo que hay debajo** (el cómo, sin definir):
+  - **Lo cuentas:** los cazadores bajan, despiertan a los que se puede despertar y se cierra todo. Desde entonces se sale con cable. Se gana menos, pero la gente se queda, y la calle empieza a parecer un pueblo.
+  - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
+  - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
