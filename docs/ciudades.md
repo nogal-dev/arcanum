@@ -279,6 +279,20 @@ Propuesta de Claude, por aprobar:
 - **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
 - **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia.
 
+### La ciudad de la planta, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-planta.png`)
+
+- **Plantada como los nervios de una hoja:** una avenida ancha en medio, con los árboles más viejos y grandes, y calles que salen a los dos lados. Cada árbol es la casa de una familia de elfos, y al fondo está el del consejo.
+- **Arriba, los elfos,** en los troncos, unidos por puentes de ramas. **Abajo, medianos y gnomos,** en casitas entre los huertos. Dan de comer a todos y no tienen voto.
+- **En la linde, el pueblo de los leñadores,** humanos la mayoría. Delante del bosque hay un campo de tocones: los de más lejos, grises y viejos; los de junto a los árboles, recién cortados.
+- **La unión con la ciudad del fuego:** lleva sesenta años cociendo con leña, desde que se atascó la Forja, y esa leña sale de aquí. Por eso el bosque ha retrocedido tanto.
+- **Lo que hiciste en la Forja decide lo que encuentras:**
+  - **La desatascaste:** el fuego ya no compra leña. El bosque respira, pero los leñadores se han quedado sin trabajo por tu culpa, y los elfos quieren echarlos.
+  - **Sigue atascada:** cada mes se corta más, y ya van por los primeros árboles con gente dentro.
+- **Objetivo final: que se acabe la pelea por la linde** (el cómo, sin definir):
+  - **Un acuerdo:** los elfos enseñan a los de fuera a hacer crecer árboles, algo que nunca han querido enseñar a nadie. Los tocones vuelven a ser bosque, y los leñadores viven de cuidarlo.
+  - **Los elfos los echan:** el bosque se cierra, y la madera falta en otros sitios.
+  - **Ganan los leñadores:** se corta hasta dentro de la ciudad, y parte de la avenida vieja desaparece.
+
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
 **Se piensan los últimos.** Lo que se probó y no se sostiene, para no repetirlo:
