@@ -192,7 +192,7 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 | Planta | Preciosa y estricta | Medianos y gnomos viven allí de siempre, pero solo los elfos deciden |
 | Viento | Altiva: te hablan como a un niño | Cada vez nacen más sin poder volar, y lo ocultan |
 | Rayo | Se va a hacer fortuna deprisa. Nadie pregunta de dónde vienes, y a un mago oscuro lo tratan como a cualquiera | Muchos no vuelven del salar, y a nadie le extraña |
-| Hielo | Enorme y casi vacía. A nadie se le niega el fuego | Los jóvenes se han ido a la capital. Quedan los viejos, cuidando una ciudad para muchos |
+| Hielo | Enorme y casi vacía. A nadie se le niega el fuego | Los jóvenes se han ido a la ciudad de la tierra. Quedan los viejos, cuidando una ciudad para muchos |
 
 ### La lava de la Forja y la ciudad del fuego (aprobado, 26 de diciembre)
 
@@ -215,6 +215,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
   3. Se resuelve el problema de la ciudad.
 - **Lo que hiciste antes en otro sitio te adelanta.** En la del fuego, si les devolviste la lava, ya saben quién eres: la primera se acorta o te dan su recompensa directamente. Cómo, por ver.
 - **Y además, alguna secundaria.**
+- **Misiones entre ciudades** (dueño, 26 de diciembre): encargos que empiezan en una y se resuelven en otra, como una carta o alguien a quien buscar. La primera idea, entre el hielo y la tierra.
 
 ### La ciudad del fuego, por dentro (boceto en `ciudad-fuego.png`)
 
@@ -371,14 +372,17 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Una cueva enorme dentro del glaciar,** con casas talladas en las paredes, en repisas. Está hecha a la medida de los goliats: las puertas, los escalones y las sillas te quedan grandes.
 - **La luz entra por el agujero de arriba y da la vuelta por las paredes.** La gente se muda cada día con ella, cargando con lo suyo.
 - **En el centro, el fuego grande,** que nunca se ha apagado y no se le niega a nadie.
-- **Casi todo está vacío.** Es para miles, y quedan unos pocos viejos. Los jóvenes se fueron a la capital.
+- **Casi todo está vacío.** Es para miles, y quedan unos pocos viejos.
+- **Los jóvenes se fueron a la ciudad de la tierra** (dueño, 26 de diciembre), a trabajar en las montañas. Son enormes y fuertes, allí hay una comunidad grande y activa, y les prometían una buena vida. El hielo está lejos de todo, y no querían quedarse.
 - **La pista que se ve andando:** las puertas de todas las casas están barridas de nieve, también las que llevan treinta años sin nadie.
 - **Lo que nadie sabe abajo:** aquí nacen los ríos, el de Rimewater y la marisma, y el de la capital. Los viejos rompen el hielo cada día para que el agua salga. Si lo dejan, los ríos bajan casi secos en invierno y se desbordan de golpe en primavera. La capital bebe de su manantial, pero sus muelles y sus barcos dependen de ese río, y nadie allí sabe quién lo mantiene.
 - **Objetivo final: quién se queda cuidando los ríos** (el cómo, sin definir):
-  - **Vuelven los jóvenes,** o viene gente nueva: vas a buscarlos y les cuentas lo que hacen sus abuelos. Cada vez que vuelves hay más ventanas encendidas.
+  - **Vuelven los jóvenes,** o algunos de ellos: vas a buscarlos a la ciudad de la tierra y les cuentas lo que hacen sus abuelos. Cada vez que vuelves hay más ventanas encendidas.
   - **Se cierra la ciudad:** los viejos bajan con los suyos, y el último apaga el fuego contigo. Los ríos cambian, y se nota en Rimewater, en la marisma y en la capital.
   - **Cobran por el agua:** les enseñas lo que vale lo que hacen. Los jóvenes vuelven, pero por el dinero, y desde entonces la capital paga por tener río y los odia.
-- **Para plantarlo antes:** goliats jóvenes trabajando en los muelles o en los talleres de la capital.
+- **Una ciudad te habla de la otra** (dueño). Los goliats de la tierra te cuentan que vienen de las cordilleras del hielo y que allí casi no vive nadie; los viejos del hielo te hablan de los que se fueron. Te lo cuentan vayas primero a la que vayas: si no conoces la otra, te sorprende; si ya la conoces, hay conversaciones nuevas.
+- **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
+- **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque la ciudad de la tierra está cerrada y no salen cartas. Llevar una sería también un motivo para que te abran la puerta.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
@@ -432,9 +436,9 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 |---|---|---|---|
 | Agua | Gente del agua | Algún humano | Los de fuera dependen de la cúpula para respirar; ellos no |
 | Viento | Alados | Nadie más, salvo quien les sirve | No aceptan a quien no vuela |
-| Tierra | Enanos | Gnomos | Unos excavan y otros tallan las gemas |
+| Tierra | Enanos | Gnomos y goliats jóvenes, venidos del hielo | Los enanos y los goliats excavan; los gnomos tallan las gemas |
 | Fuego | Orcos | Humanos | Orcos alfareros; los humanos comercian con el desierto |
-| Hielo | Goliats | Casi nadie más | Está lejos de todo y hace demasiado frío para los demás |
+| Hielo | Goliats, ya casi solo los viejos | Casi nadie más | Está lejos de todo y hace demasiado frío para los demás |
 | Acero y vapor | Enanos y gnomos, a medias | Orcos en los hornos | Los enanos llevan el acero y los gnomos el vapor |
 | Planta | Elfos | Medianos y gnomos | Los elfos cuidan el bosque; los medianos, los huertos y la cocina |
 | Rayo | Humanos | Un poco de todos | Se va allí a cazar rayos. Cicatrices en forma de rama |
