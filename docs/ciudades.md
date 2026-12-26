@@ -415,7 +415,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
 - **Que cada paso por el túnel empeore el volcán y Tierra no sepa de dónde vienen los temblores:** comercian con esa ciudad, claro que lo saben (dueño). Además, la lava ya se arregla en el camino de ceniza, mucho antes.
 
-### La misión grande de acero y vapor (idea del dueño, 26 de diciembre; recorrido en `ciudad-acero-ruta.png`)
+### La misión grande de acero y vapor (idea del dueño, aprobada, 26 de diciembre; recorrido en `ciudad-acero-ruta.png`)
 
 **Del dueño:**
 
@@ -427,7 +427,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Un final: se instala en un sitio** y manda convoyes pequeños, como trozos de ciudad que no pesan tanto, por la ruta de siempre. Sigue comerciando y se arregla con todos.
 - **Otro final: no se reconcilia con nadie** y sigue moviéndose, y puede acabar en una catástrofe.
 
-**Cómo lo hila Claude (propuesta, por hablar):**
+**Cómo se hila (de Claude, aprobado):**
 
 - **Por qué no ha parado nunca:** necesita mineral, piedra y agua, y no están juntos en ningún sitio. Si para, se muere. Los convoyes son justo lo que lo resuelve.
 - **Por qué nadie la ha parado:** cada sitio conoce su daño y sabe de quién es, pero cree que es el único. La ciudad paga a los que se quejan y sigue. Tú has estado en todos, y eres quien puede juntarlos.
@@ -443,9 +443,15 @@ Lo que se probó y no se sostiene, para no repetirlo:
   - **Se instala.** Hace falta haber convencido a los tres sitios y a las dos mitades. Hace un último viaje, contigo encima.
   - **Cambia la ruta a medias.** Deja en paz a los que llevaste a la reunión, y los demás siguen pagándolo.
   - **Sigue igual,** porque no convences a nadie o porque te callas a cambio de algo. En uno de sus pasos se hunde parte del túnel y de las salas de la ciudad de la tierra. Muere gente, y la ciudad se queda atrapada dentro: acaba parada igual, pero rota.
-- **Dónde se instala:** entre el volcán y el mar del sur, sobre lava fría. No vive nadie, tiene mar para las calderas, y al lado están la Forja y el pueblo que enterró. Reabren la Forja y ayudan a desenterrar Vegahonda. Es además la zona difícil que se había dejado abierta: el último viaje sería abrirse paso por ella, y deja hecho el camino al este.
-- **Lo que no se pierde:** la feria con la isla del viento la hacen los convoyes, y se viaja en ellos igual que antes en la ciudad.
-- **Con cuidado:** que la cúpula del agua encoja no es culpa de esta ciudad, eso ya tiene su causa. Y quieta también necesita agua: menos, y tiene que devolverla limpia, o solo se mueve el problema de sitio.
+- **Dónde se instala** (al dueño le gusta mucho, porque cambia el mapa del todo): entre el volcán y el mar del sur, sobre lava fría, donde no vive nadie. Tiene al lado todo lo que iba a buscar:
+  - **El volcán** le da el calor.
+  - **El mar** le da el agua, y tiene que limpiarla antes de devolverla.
+  - **Las montañas** no quedan lejos, y puede haber alguna veta. Que sea pequeña, para que siga necesitando el mineral de la ciudad de la tierra.
+  - **La Forja,** que reabren ellos.
+- **Desentierran Vegahonda** y ayudan a que vuelva a vivir gente allí (dueño). Propuesta de Claude: que los primeros en volver sean los que nacieron en él, como Odger y la tía Bess.
+- **El último viaje** es abrirse paso por la zona difícil que se había dejado abierta, y deja hecho el camino al este.
+- **Los convoyes** (dueño): de vez en cuando te encuentras uno donde solía parar la ciudad, en el túnel y en los demás sitios, comerciando con la misma gente de antes. Son carros de esta ciudad y te puedes subir: te llevan a ella, que queda bastante lejos, o a cualquiera de esos sitios. La feria con la isla del viento la hacen ellos.
+- **Con cuidado:** que la cúpula del agua encoja no es culpa de esta ciudad, eso ya tiene su causa.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
