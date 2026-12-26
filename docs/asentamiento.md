@@ -215,7 +215,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 - **El suministro trae el material y la persona trae la mano.** Con la piedra de la cantera ya se construye en piedra. Con Dunstan, además, se hace lo que solo sabe hacer él. Así, perder a alguien nunca deja el pueblo atascado.
 - **Los cinco encargos de los talleres también cuentan.** Tejas de Madda, cristales de Ilvo, hilo de cobre de Yorre, una campana de Ottar. Ya están en el juego y cada uno se vería en las casas.
 - **En el pueblo oscuro no te la regalan.** La cantera ya tiene previsto un final en el que te quedas con la parte del jefe de los bandidos (`zona-cantera.md`): esa sería su piedra.
-- **La madera hace falta la primera.** Al principio se puede tirar de lo que dejaron los forajidos: las chabolas que se desmontan, sus empalizadas y sus carros. Los leñadores están en la linde del bosque de la ciudad de la planta (`ciudades.md`), y acabe como acabe su conflicto hay madera (dueño, 26 de diciembre). **Por ver:** esa ciudad queda lejos, y tu pueblo la necesita pronto; o su pueblo se alcanza antes que la ciudad, o hace falta un primer suministro más cerca.
+- **La madera hace falta la primera.** Al principio se puede tirar de lo que dejaron los forajidos: las chabolas que se desmontan, sus empalizadas y sus carros. Los leñadores están en la linde del bosque de la ciudad de la planta (`ciudades.md`), y acabe como acabe su conflicto hay madera (dueño, 26 de diciembre). **Esa ciudad queda lejos. Propuesta de Claude, por aprobar:** la madera viene en barco, porque el pueblo de la luz y ese bosque dan al mismo golfo, y los leñadores te la venden desde el principio.
 
 ### Lo que haces tú (idea del dueño, 24 de diciembre)
 

@@ -204,6 +204,22 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **En el mapa del camino de ceniza** (v0.132) el canal sale hacia el sudeste, hacia esta ciudad y el mar.
 - **Se enteran de que fue un mago** (dueño), y como fue gracias a ti, te tratan mejor todavía y te aceptan antes.
 
+### En qué orden se llega (propuesta de Claude, por aprobar; mapa en `orden-ciudades.png`)
+
+**Es el orden recomendado, no una puerta cerrada.** Se puede ir a cualquiera cuando quieras; lo que cambia es lo duro que es el camino hasta ella. Vale también como orden para construirlas. Todas van después de las cuatro zonas de Hollowmere y de la capital.
+
+| | Ciudades | Por qué aquí |
+|---|---|---|
+| 1 | Hielo y Tierra | Las dos están cerca de lo que ya conoces: el hielo, río arriba de Rimewater; la tierra, junto al camino de la piedra. La carta te lleva de una a la otra |
+| 2 | Agua y Planta | Se llega en barco por el golfo, desde los muelles de la capital. Para el agua hace falta el libro de los monjes de la marisma. De la planta sale la madera |
+| 3 | Fuego y Arena | El este, rodeando las montañas por el norte. Dependen de lo que hiciste en la Forja y con el ave de Stormcrag, y son vecinas |
+| 4 | Rayo y Viento | Los dos secretos más oscuros. Desde el rayo se sube a la isla, y para entenderla ayuda haber visto el pueblo de los desterrados, detrás del desierto |
+| 5 | Acero y vapor | Necesita la tierra, el agua y la arena, y cambia el mapa entero |
+
+- **Acero y vapor empieza pronto y acaba la última.** La ves pasar desde el principio, y puedes subir y conocer a las dos mitades mucho antes de poder resolver nada.
+- **Tu pueblo, entre la 1 y la 2.** Se funda con el tercer rango. Empieza con la madera de las chabolas, y cuando pide más llegas a la planta.
+- **La madera llega en barco:** el pueblo de la luz y el bosque de la planta dan al mismo golfo, así que estar lejos deja de ser un problema. El pueblo oscuro está entre árboles y no la necesita de fuera.
+
 ### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
 
 **De momento, de cada ciudad solo se apunta cuál es su misión principal y final.** El cómo se piensa con tranquilidad cuando toque.
@@ -453,7 +469,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **La zona pasa a ser uno de los grandes centros del continente** (dueño): un pueblo muerto que revive, una ciudad grande con trabajo de mineral y de mar, y **un puerto de su mismo estilo,** de máquinas y vapor. Choca con la capital, que es ciudad de fantasía pura, y es más pequeña que ella. Boceto del antes y el después en `ciudad-acero-antes-despues.png`.
 - **La ciudad se va deshaciendo para hacerse una de verdad** (dueño; boceto en `ciudad-acero-con-el-tiempo.png`). Nada más terminar la misión, llega y se para: es la misma de siempre, con su forma de barco, pero quieta. Si te vas y vuelves al tiempo, la han empezado a desmontar. Ya no necesitan moverse, y no tiran nada: lo aprovechan todo, y se reconocen las piezas en la ciudad nueva.
   - **Las ruedas** (dueño) mueven maquinaria y cintas que llevan cosas por la ciudad.
-  - Propuesta de Claude, para las demás: **las primeras ruedas, para los convoyes;** **el taladro** desentierra Vegahonda y luego se queda de pie en la plaza; **las chimeneas,** en la fundición; **las planchas del casco,** en muros, barcos y el muelle; **las cadenas** que sujetaban las casas, en las grúas del puerto.
+  - **Las demás** (de Claude, aprobado, como lo que sigue): **las primeras ruedas, para los convoyes;** **el taladro** desentierra Vegahonda y luego se queda de pie en la plaza; **las chimeneas,** en la fundición; **las planchas del casco,** en muros, barcos y el muelle; **las cadenas** que sujetaban las casas, en las grúas del puerto.
   - **La calle mayor no se mueve del sitio** (Claude): las casas bajan al suelo a sus dos lados, y así reconoces por dónde andabas.
   - **Tres momentos** (Claude): recién llegada, a medio desmontar y ciudad hecha. El pueblo desenterrado y el puerto crecen a la vez.
   - **El mareo** (Claude): a los nacidos allí les marea que se pare. Los primeros días andan todos agarrados a las paredes, y mucho después sigue habiendo quien clava los platos a la mesa.
