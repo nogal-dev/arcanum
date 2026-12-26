@@ -26,7 +26,7 @@
 
 ### Un detalle para las del dueño
 
-- **Agua:** en el fondo del lago, río abajo de la capital. Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
+- **Agua:** en el fondo del golfo o de un lago (ver «Dónde»). Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
 - **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Es la manera de subir.
 - **Hielo:** el sol da la vuelta por las paredes a lo largo del día, y la vida de la ciudad se mueve con la luz. Del glaciar nacen los ríos.
 - **Tierra:** los enanos viven bajo el glaciar, en la misma cordillera. Una arriba y otra abajo.
@@ -36,17 +36,28 @@
 
 ### Dónde
 
-El boceto está en `continente-boceto.png`: solo sirve para ver si los ríos, los caminos y las ciudades encajan. Las distancias no son de verdad. Lo que sale de él: el camino de la piedra cruza el río de la capital, así que ahí hace falta **un puente**, y llega a la capital por la costa, pasando por tu pueblo.
+**Corrección del dueño al primer boceto** (26 de diciembre):
 
-| Lado | Ciudad | Por qué |
-|---|---|---|
-| Oeste, la cordillera que cierra el continente | Hielo arriba, tierra abajo | Es lo más alto y lo más frío. De ahí bajan los ríos: uno llega al lago de Rimewater, a la marisma y al mar |
-| Al este de la capital, al norte de la cantera | Agua | En el lago al que llega el río que sale de los muelles, que dan al este (corregido por el dueño, 26 de diciembre). Del lago sigue al mar |
-| Noreste | Acero y vapor | Entre la cantera (piedra) y el volcán (fuego). De allí viene la gente que reabre la Forja |
-| Este, pasado el volcán | Fuego y, más allá, arena | La sierra se queda la lluvia y al otro lado está seco. Barro, arena y calor, que dan cerámica y vidrio |
-| La costa del este, tras el desierto | Rayo | Llano, sal y tormentas que llegan del mar |
-| Sur, detrás de Gallows Crag | Planta | El río del pueblo oscuro cruza el bosque antes de llegar al mar |
-| Ninguno fijo | Viento | Da la vuelta a todo el continente |
+- **Hollowmere no puede estar en el centro del continente.** Mejor abajo a la izquierda. Que de allí se llegue a los sitios iniciales tiene sentido; que la aventura empiece en el centro del mundo, no.
+- **La capital no puede estar tan arrinconada contra la cordillera** ni tan lejos de todo. No tiene que ir en el centro, y casi mejor que no; le gustan los sitios que dan a mar abierto.
+- **Stormcrag es parte de la cadena principal,** sin estar al fondo del todo.
+
+**Segundo boceto, propuesta de Claude, sin aprobar:** `continente-boceto.png`. Las distancias no son de verdad.
+
+| Sitio | Dónde |
+|---|---|
+| Hollowmere y sus cuatro zonas | Suroeste, con las mismas salidas que hoy. Stormcrag es un brazo de la cordillera |
+| Capital | Noreste de Hollowmere, donde un río ancho sale a un gran golfo. Los muelles dan al este, a ese río, y la puerta del oeste a la Torre del Alba |
+| Tu pueblo de la luz | En el fondo del golfo, a mitad del camino de la piedra |
+| Agua | En el fondo del golfo, delante de la capital: en el mar, no en un lago |
+| Acero y vapor | En la orilla sur del golfo |
+| Fuego, arena y rayo | Al este del volcán, seco, hasta la costa |
+| Hielo y tierra | En la cordillera del oeste, al norte de Stormcrag |
+| Planta | Suroeste, detrás de Gallows Crag; por allí pasa el río del pueblo oscuro |
+| Viento | Da la vuelta y pasa por la ciudad del rayo |
+
+- **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
+- **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
 
 ### Las parejas
 
