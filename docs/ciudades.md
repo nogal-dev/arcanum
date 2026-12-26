@@ -88,7 +88,7 @@ Propuesta de Claude:
 
 ### El túnel despertó al volcán (idea del dueño, 26 de diciembre)
 
-**El túnel lo hizo la ciudad de acero y vapor,** la propia ciudad perforando la montaña a su paso, no los enanos de Tierra (dueño, aclarado). Es una ciudad gigante y viva taladrando una montaña: por eso tiembla todo. La galería pequeña que une el túnel con Tierra la hicieron los enanos después, y no movió nada.
+**El túnel lo hizo la ciudad de acero y vapor,** la propia ciudad perforando la montaña a su paso, no los enanos de Tierra (dueño, aclarado). Es una ciudad gigante y viva taladrando una montaña: por eso tiembla todo. El paso a pie que une el túnel con Tierra lo hicieron los enanos después, y no movió nada. El ascensor es de los de acero.
 
 **Hay indicios de que excavar el túnel propagó temblores que reactivaron el volcán.** No te lo cuenta nadie de golpe.
 
@@ -186,7 +186,7 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 |---|---|---|
 | Fuego | La más alegre: fiesta, colores, te sientan a la mesa | **Nada malo.** Es la que está bien, y hace falta que haya una |
 | Acero y vapor | Ruidosa y orgullosa: todos trabajan y nadie para | La culpa del volcán: fue la propia ciudad la que perforó el túnel. Unos pocos lo saben y callan. Y sigue sin apartarse de su camino |
-| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | Notaron los temblores y saben de quién fue la culpa. Dieron su palabra de no contarlo, y la cumplen aunque les pese |
+| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | Que la veta no tiene fin (propuesta, por aprobar). Lo del volcán no lo saben |
 | Arena | Encantadora: todos te sonríen y todos venden | Unos pocos nobles son dueños del agua |
 | Agua | Callada y amable. Los turnos de la cúpula mandan en la vida de todos | La cúpula encoge, y la gente del agua no la necesita: respira igual. Algunos preguntan por qué sostenerla para los humanos |
 | Planta | Preciosa y estricta | Medianos y gnomos viven allí de siempre, pero solo los elfos deciden |
@@ -382,23 +382,29 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Cobran por el agua:** les enseñas lo que vale lo que hacen. Los jóvenes vuelven, pero por el dinero, y desde entonces la capital paga por tener río y los odia.
 - **Una ciudad te habla de la otra** (dueño). Los goliats de la tierra te cuentan que vienen de las cordilleras del hielo y que allí casi no vive nadie; los viejos del hielo te hablan de los que se fueron. Te lo cuentan vayas primero a la que vayas: si no conoces la otra, te sorprende; si ya la conoces, hay conversaciones nuevas.
 - **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
-- **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque la ciudad de la tierra está cerrada y no salen cartas. Llevar una sería también un motivo para que te abran la puerta.
+- **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque de la ciudad de la tierra no salen cartas. Llevar una sería también un motivo para que te dejen bajar.
 
-### La ciudad de la tierra, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-tierra.png`)
+### La ciudad de la tierra, por dentro (la forma, del dueño, 26 de diciembre; el secreto y los finales, de Claude, por aprobar; boceto en `ciudad-tierra.png`)
 
-- **Una sola veta enorme** baja en diagonal por dentro de la montaña, y la ciudad son salas excavadas siguiéndola, una tras otra. Arriba están las primeras, las más viejas; abajo, el tajo, lo último. Bajar es ir hacia el presente.
+- **Está en medio del anillo de montañas.** Entras por el paso del golfo y dentro hay una zona abierta, con la parte pequeña de la ciudad al aire libre: algunas casas y el mercado. Lo principal está enterrado.
+- **Los que vienen a comerciar se quedan arriba.** Abajo hace muchísimo calor. La parte de arriba es la que trata con las demás ciudades.
+- **Abajo, salas repartidas a distintos niveles,** unas más altas y otras más bajas, no en escalera. La veta se ramifica en líneas cada vez más finas, y las galerías la van siguiendo. Lo más hondo queda cerca de la lava.
+- **La ciudad de acero y vapor para a la altura de la parte de arriba,** al otro lado, en su túnel dentro de la montaña. Dos conexiones:
+  - **Un paso a pie** por dentro de la montaña, de la zona abierta al túnel, para la gente.
+  - **Un gran ascensor que montaron los de acero,** del túnel hasta abajo, para subir el mineral sin llevarlo a mano por las galerías.
 - **Tres pueblos:** enanos y goliats excavan, gnomos tallan las gemas. El barrio de los goliats tiene las puertas a su medida.
-- **Las fraguas** usan la lava que llega por debajo desde el volcán. De ahí sale la galería al túnel, por donde se lleva el mineral.
+- **Las fraguas** usan la lava que llega por debajo desde el volcán. El mineral sale por una sala de carga, al pie del ascensor.
 - **El secreto lo guarda la ciudad entera, no unos pocos:** fuera se cree que a la veta le queda poco. **No tiene fin.** Si se supiera, alguien vendría a quitársela con un ejército.
-- **Por eso está cerrada, y por eso no salen cartas.** Quien entra a vivir da su palabra de no contarlo y de no marcharse, y allí la palabra dada es lo más serio que hay. Los goliats jóvenes la dieron, y por eso no vuelven ni escriben a sus padres. Viven bien, y les pesa.
-- **La pista que se ve andando:** en el tajo hay una pared marcada como «el final», y detrás se oye picar.
-- **Para entrar tú** te piden la palabra. Lo que prometes se recuerda: si lo rompes, se sabe.
+- **Por eso nadie de fuera baja, y por eso no salen cartas.** El calor es verdad, pero también es la excusa. Quien entra a vivir abajo da su palabra de no contarlo, no marcharse y no escribir a nadie, y allí la palabra dada es lo más serio que hay. Los goliats jóvenes la dieron, y sus padres no saben nada de ellos. Viven bien, y les pesa.
+- **La pista que se ve andando:** en el mercado todos te dicen que a la veta le queda poco, y en el túnel el ascensor no deja de subir lleno.
+- **Los de acero lo saben,** porque cargan abajo, y se lo callan: les conviene ser los únicos.
+- **Al mercado llega cualquiera; para bajar** te piden la palabra. Lo que prometes se recuerda: si lo rompes, se sabe.
 - **Objetivo final: que la palabra dada deje de tenerlos encerrados** (el cómo, sin definir):
-  - **Abren la puerta:** se convencen de contarlo ellos, con tratos hechos antes con quien pueda protegerlos. Quien quiera puede irse y volver, y las cartas llegan al hielo.
+  - **Se abren:** se convencen de contarlo ellos, con tratos hechos antes con quien pueda protegerlos. Quien quiera puede irse y volver, y las cartas llegan al hielo.
   - **Das tu palabra y callas:** eres de los suyos para siempre, con su mineral a tu alcance. A los viejos del hielo les tienes que mentir.
-  - **Vendes el secreto:** vienen con soldados. La puerta cae, los enanos pelean y algunos mueren. Los goliats quedan libres, y nadie allí vuelve a fiarse de ti.
+  - **Vendes el secreto:** vienen con soldados. Toman la parte de arriba, los enanos pelean y algunos mueren. Los goliats quedan libres, y nadie allí vuelve a fiarse de ti.
 
-**Lo del volcán, aclarado:** propongo que los de la tierra **no lo sepan.** Notaron los temblores hace sesenta años, pero viven encerrados y nunca han oído hablar de Vegahonda. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
+**Lo del volcán, aclarado:** propongo que los de la tierra **no lo sepan.** Notaron los temblores hace sesenta años, pero los de abajo no salen, y a los del mercado nadie les ha hablado de un pueblo enterrado al otro lado de la cordillera, hace sesenta años. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
