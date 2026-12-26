@@ -236,17 +236,17 @@ Propuesta de Claude, por aprobar:
 - **En el juego:** por fuera se ve en la zona donde esté parada, ocupando un lado del mapa. Se sube por una rampa y dentro es su propio mapa, que cambia un poco según esté parada o de viaje.
 - **Objetivo final** (aprobado; el cómo, sin definir)**: que cambie de rumbo por primera vez.** Lo de una aldea en medio no se sostiene (dueño): la ciudad lleva décadas dando la misma vuelta, así que ahí no puede aparecer un pueblo de repente.
   - **El mineral no se acaba, y no lo sacan ellos** (dueño): lo extraen los de Tierra, que están allí por una veta sin fin. Los de acero y vapor lo trabajan.
-  - Propuesta de Claude, sin aprobar: **lo que falla es el túnel.** Abajo, «El túnel se cae».
+  - **El motivo queda por pensar.** Aparcado, abajo.
 
-### El túnel se cae: un problema de las dos ciudades (propuesta de Claude, sin aprobar)
+### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
-- **Sesenta años con una ciudad entera pasando por dentro,** y el calor de la lava que ella misma despertó, han rajado el túnel. Le quedan pocas vueltas.
-- **A las dos les va la vida:** por ahí sale el mineral de Tierra y le entra casi toda la comida.
-- **Lo fácil es taladrar otro.** Es lo que quieren los de acero y vapor. El primero despertó al volcán; el segundo lo haría estallar. Quienes lo saben callan, y los de Tierra dieron su palabra de no contarlo.
-- **Lo que hay que conseguir, una cosa de cada ciudad:**
-  - **Tierra abre su puerta,** la del paso del norte, y saca por ahí el mineral.
-  - **La ciudad que viaja cambia de rumbo:** deja de cruzar la montaña y para delante de esa puerta. Su ruta ya pasa por al lado. En vez de dar la vuelta entera, va y vuelve entre la cantera y el desierto.
-- **Cómo queda:** el túnel, sin ciudad que lo aplaste, sirve para pasar a pie hacia el este.
+**Se piensan los últimos.** Lo que se probó y no se sostiene, para no repetirlo:
+
+- **Una aldea en medio de la ruta:** la ciudad lleva décadas dando la misma vuelta.
+- **Que se acabe el mineral:** lo extraen los de Tierra, de una veta sin fin. Los de acero y vapor no extraen, trabajan.
+- **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
+
+**Por revisar entonces:** si tiene sentido que los de Tierra callen lo del volcán. Hoy solo está claro que lo saben y lo callan algunos de acero y vapor.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
