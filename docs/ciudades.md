@@ -178,6 +178,29 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 
 **Decidido (dueño, 26 de diciembre):** cada ciudad tiene su propia personalidad, y no tienen por qué ser bonitas ni felices. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
 
+### El carácter de cada una (propuesta de Claude, 26 de diciembre, sin aprobar)
+
+| Ciudad | Al llegar | Lo que hay debajo |
+|---|---|---|
+| Fuego | La más alegre: fiesta, colores, te sientan a la mesa | **Nada malo.** Es la que está bien, y hace falta que haya una |
+| Acero y vapor | Ruidosa y orgullosa: todos trabajan y nadie para | No se aparta de su camino. Hay una aldea en la ruta nueva |
+| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | La culpa del túnel. Unos pocos lo saben y callan |
+| Arena | Encantadora: todos te sonríen y todos venden | Unos pocos nobles son dueños del agua |
+| Agua | Callada y amable. Los turnos de la cúpula mandan en la vida de todos | La cúpula encoge, y la gente del agua no la necesita: respira igual. Algunos preguntan por qué sostenerla para los humanos |
+| Planta | Preciosa y estricta | Medianos y gnomos viven allí de siempre, pero solo los elfos deciden |
+| Viento | Altiva: te hablan como a un niño | Cada vez nacen más sin poder volar, y lo ocultan |
+| Rayo | Se va a hacer fortuna deprisa. Nadie pregunta de dónde vienes, y a un mago oscuro lo tratan como a cualquiera | Muchos no vuelven del salar, y a nadie le extraña |
+| Hielo | Enorme y casi vacía. A nadie se le niega el fuego | Los jóvenes se han ido a la capital. Quedan los viejos, cuidando una ciudad para muchos |
+
+### La lava de la Forja y la ciudad del fuego (propuesta de Claude, sin aprobar)
+
+Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta ciudad:
+
+- **Antes cocían con esa lava,** que les llegaba por un canal. Hace sesenta años dejó de venir, la noche en que se atascó el desagüe.
+- **Desde entonces cuecen con leña,** que es cara y viene de lejos. Cada año pueden hacer un barrio más pequeño.
+- **Si en el camino de ceniza lo desatascaste, la lava ha vuelto,** y te reciben con los hornos encendidos. Si no, los encuentras fríos.
+- Habría que cambiar «donde no hay nadie» en `zona-ceniza.md`.
+
 ## Quién vive en cada una
 
 **Hay algunas razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.

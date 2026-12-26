@@ -13,7 +13,6 @@ Idea del dueño, 24 de diciembre. **Muy para el futuro: sin diseñar ni construi
 
 **Aprobado como plan general:** «este plan es el bueno». El ser de debajo de la capital es el final, que **cambia según seas de los buenos o de los malos.** Lo marcado como propuesta es detalle, para cuando toque.
 
-
 - **Con los magos buenos:** haces una serie de misiones que acaba en la capital. Los magos malos lo despiertan y tú acabas con él.
 - **Con los malos:** eres tú quien lo invoca, para acabar con la defensa de la capital y adueñaros de ella. **Se la quedan, no la destruyen** (decidido).
 - **Lo despiertan con el círculo que hay bajo la ciudad.**
