@@ -209,11 +209,11 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Pueblos pequeños,** como Hollowmere, y poblados. Cuántos y dónde, al hacer las zonas. No tiene sentido que todo sean ciudades.
 - **Campamentos con vida,** de gente nómada que viaja en carro y acampa en varios sitios: compañías de comerciantes, de artistas.
 
-Propuesta de Claude:
+**Cómo son las compañías** (propuesta de Claude, aprobada el 26 de diciembre):
 
 - **Dos o tres compañías con nombre,** siempre la misma gente, que te encuentras por caminos distintos. Se acuerdan de la última vez.
 - **Son quienes llevan las noticias:** encajan con los rumores que ya hay y con cómo viaja tu reputación por los caminos.
-- **Los artistas representan lo que has hecho,** a su manera y exagerando. Según tu fama, sales de héroe o de monstruo.
+- **Los artistas representan lo que has hecho,** a su manera y exagerando. Según tu fama, sales de héroe o de monstruo. Llegas de noche a un campamento, están haciendo la función sobre ti, y puedes sentarte a verla.
 - **Al irse dejan el sitio marcado:** la ceniza de la hoguera y las rodadas de los carros, que dicen hacia dónde fueron.
 
 ## Quién vive en cada una
