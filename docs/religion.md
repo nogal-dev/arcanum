@@ -7,7 +7,8 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 - **Habrá una religión,** completamente ficticia. El nombre, ya se verá.
 - **De ella salen la magia de luz y la de oscuridad.** Es el sitio principal donde se consiguen.
 - **Una catedral en la capital,** e iglesias en algunas ciudades, no por fuerza en todas. Son los primeros sitios donde se ve magia de luz, la magia sagrada.
-- **La Iglesia tiene una parte malvada,** seguramente aliada en parte con los magos malignos. Es la que enseña la oscuridad. Su objetivo, por decidir.
+- **La Iglesia es buena, y punto** (dueño, aclarado el 26 de diciembre). Nada del cliché de que el papa resulta ser el malo.
+- **Unos pocos de dentro se han corrompido.** La Iglesia conoce la magia de oscuridad, y ellos quieren su poder: intentan unirse a los magos malignos para conseguirlo. Son quienes la enseñan.
 - **Puede haber algún otro maestro por el mundo,** pero que solo llegue hasta un punto y te mande hacia ella: «yo solo puedo enseñarte hasta aquí; si quieres más, tendrás que hablar con la Iglesia».
 - **Se podrá dominar sin hacerle favores a la Iglesia,** aunque lo que hace falta lo tenga ella. Por ejemplo, se aprende con unos libros: si vas por su camino te los dan, y si no, los robas. **El cómo se decide cuando toque.**
 
@@ -22,8 +23,8 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 ## Propuesta de Claude, por hablar
 
 - **Orden del Alba, para los caballeros de esta religión.** Al dueño ese nombre le suena a paladines, no a magos (`torres.md`, «El nombre de la Orden»). Sin decidir.
-- **Que no sea una Iglesia mala con careta de buena,** que está muy visto. La mayoría cree de verdad y ayuda: cura, da de comer, entierra a los muertos. Los de la oscuridad son unos pocos, dentro, y casi nadie lo sabe.
-- **Que los de dentro tengan un motivo.** Creen que luz y oscuridad son la misma magia, y que la Iglesia miente al enseñar solo la mitad. En eso tienen razón; lo malo es lo que hacen con ello.
+- **Por qué conoce la oscuridad una Iglesia buena:** la guarda para que nadie la use. Los libros están bajo llave, y quienes los vigilan son los que más cerca la tienen. De ahí salen los corrompidos: empezaron leyendo lo que debían custodiar.
+- **Quien manda en la Iglesia es de fiar,** y no sabe lo que pasa. Descubrirlos y contárselo puede ser una misión; callártelo para que te enseñen, la otra cara.
 - **Los libros, repartidos.** Los de luz están a la vista, en la catedral y en las iglesias. Los de oscuridad, escondidos en los mismos edificios. Tres maneras de conseguirlos: que te los den, robarlos, o encontrar copias perdidas por el mundo, que es más largo pero no le debes nada a nadie.
 - **Los monjes de la marisma, una rama antigua** que se separó y se quedó con sus libros. El otro maestro, el que solo sabe hasta un punto, podría salir de ahí.
-- **El ser que duerme bajo la capital** (`final.md`): la religión pudo nacer para tenerlo encerrado, y ya casi nadie se acuerda. Los de la parte oscura sí, y quieren abrirle. Daría un objetivo a la Iglesia malvada y otra razón para que la catedral esté justo en la capital.
+- **El ser que duerme bajo la capital** (`final.md`): la religión pudo nacer para tenerlo encerrado, y ya casi nadie se acuerda. Los corrompidos sí, y quieren su poder. Les daría un objetivo, y otra razón para que la catedral esté justo en la capital.
