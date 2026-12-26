@@ -68,7 +68,7 @@ Las torres tendrán un rango más, entre Hermano y Maestro, y al final el títul
 Después el pueblo vuelve a contar dos veces:
 
 - **En el ascenso a Maestro** (propuesta), la torre te pide algo que a tus vecinos no les conviene, y tienes que elegir.
-- **En el final del arco** (decidido), los magos enemigos llegan primero aquí: al de la luz porque está en el camino, y al otro porque por fin lo encuentran. Después, tu gente te acompaña a defender la torre.
+- **En el final del arco** (decidido), los magos enemigos llegan primero aquí: al de la luz porque está en el camino, y al otro porque Noctis ha dado el chivatazo de que ese es el cuartel del Círculo (dueño, 26 de diciembre; `gremios-historias.md`). Después, en la luz, tu gente te acompaña a defender la torre; en la oscuridad vas tú a por Noctis.
 
 ### Con quién vas (idea del dueño, 24 de diciembre)
 

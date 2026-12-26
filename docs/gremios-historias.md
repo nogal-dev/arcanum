@@ -295,7 +295,10 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 | **Custodio** | Fundas tu pueblo y te dan las llaves del sótano. Unas seis puertas, y decides una a una: inocentes, dudosos y alguien que miente bien. Cada una que abres tiene consecuencias fuera |
 | **Maestro** | **Edric se equivoca:** te manda encerrar a un vecino de tu pueblo que no ha hecho nada. Lo entregas, lo escondes o te plantas delante de todos |
 
-**El final.** El Círculo, con Morrow al frente, viene a por su antiguo Archimago. Llega primero a tu pueblo **porque las llaves las tienes tú.** Luego va a la torre, y el preso sale.
+**El final, también en dos peleas grandes.**
+
+1. **Tu pueblo, contra el Círculo** (dueño, 26 de diciembre: el pueblo se ataca en los dos caminos, y allí hay una pelea grande). Con Morrow al frente, vienen a por su antiguo Archimago, y pasan por tu pueblo **porque las llaves las tienes tú.**
+2. **La torre, contra el preso** (propuesta). Mientras defendías lo tuyo, otros han abierto la última puerta.
 
 **El jefe** sube piso a piso y en cada uno les quita la magia a los que están allí, así que va cambiando de elementos. A ti te arranca un hechizo, que recuperas a golpes; nunca el último que te quede. Arriba, en el observatorio, usa todo lo que ha robado. Los que soltaste suben a ayudarte; a los que dejaste encerrados sin motivo los suelta el Círculo, y pelean contra ti.
 
@@ -318,11 +321,17 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 | **Heraldo** | Tomáis juntos la avanzadilla y nace tu pueblo. Se te abre **la sala de los que pagan,** el espejo del sótano: gente atada a Noctis por hilos de ceniza |
 | **Señor de Ceniza** | Noctis te pide a alguien para esa sala: un vecino o tu compañero. Entregas a uno, o le engañas y te la juegas |
 
-**El final, en tres sitios y tres momentos:**
+**El final: el chivatazo** (idea del dueño, 26 de diciembre). Dos peleas grandes, en dos sitios y separadas en el tiempo.
 
-1. **Tu pueblo.** La Orden lo encuentra porque alguien te ha vendido: Noctis, que ya te ve demasiado fuerte, o tu compañero, si le vendiste tú antes. La frenas con tu gente. **Noctis no está allí** (duda del dueño: el cuartel del Círculo no está en tu pueblo). Que no haya mandado a nadie es la primera señal.
-2. **Las catacumbas.** La Orden ha entrado, con **Solenne** al frente. Es el jefe de la guerra: llena el santuario de luz, y peleas buscando las sombras que quedan.
-3. **Noctis, después** (al dueño le gusta que tenga su propia pelea para quitarle el puesto). Con la Orden vencida, sabes quién te vendió y vas a por él. No gasta nada suyo: cada golpe consume a uno de los atados. Cortas los hilos uno a uno mientras te ataca, que es más difícil, o matas a los atados, que es más rápido. Sin nadie que pague por él, paga con su propia vida.
+1. **Tu pueblo, contra la Orden.** Noctis les hace llegar que tu pueblo es el cuartel general de los magos malos. Llegan, ven un pueblo oscuro y escondido, y creen que el chivatazo era verdad y que ahí acaban con todos. Noctis gana pase lo que pase: que los mates tú, que te maten a ti o, mejor, que os matéis entre vosotros. Él no se ve afectado, y luego puede acabar con una Orden que ha gastado casi todas sus fuerzas contra ti.
+2. **Las catacumbas, contra Noctis, un tiempo después.** Vas a quitarle el puesto.
+
+Propuesta de Claude para el detalle:
+
+- **Al frente de la Orden va Solenne,** y es el jefe de la batalla del pueblo.
+- **Cómo te enteras.** Solenne trae el mensaje encima y no se explica que no seas tú el Archimago. Si ayudaste a tu compañero, te lo cuenta él. Al vencerla, la matas o la dejas ir sabiendo quién os ha engañado a los dos.
+- **Entre una pelea y otra** entierras a los tuyos y levantas lo que haya caído, y Noctis te felicita como si nada.
+- **Cómo pelea Noctis.** No gasta nada suyo: cada golpe consume a uno de los atados. Cortas los hilos uno a uno mientras te ataca, que es más difícil, o matas a los atados, que es más rápido. Sin nadie que pague por él, paga con su propia vida.
 
 **Tu compañero, según cómo lo hayas tratado:**
 
@@ -334,7 +343,7 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 
 ### Para repasar con el dueño (las dos torres)
 
-- **Dónde está Noctis durante el ataque, y cuándo es su pelea.** Lo de arriba es una propuesta, después de su duda: justo al acabar con Solenne, o días más tarde y con calma, para que no haya dos jefes seguidos.
+- **Qué hace Noctis con la Orden debilitada** entre las dos peleas: si llega a atacarla o no le da tiempo.
 - **Si Solenne muere.** Aquí decides tú, o la decide la pelea. La Orden la lleva entonces Edric, y la torre vencida no se queda vacía. En el otro camino sobreviven Noctis y quizá Morrow.
 - **El preso roba magia, y el ser de `final.md` se alimenta de ella.** Mejor como pista (lo aprendió escuchándolo) que como casualidad.
 - **Quedarte con los hilos** no puede dar más daño: solo otra manera de pagar los hechizos.

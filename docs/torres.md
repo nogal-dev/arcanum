@@ -36,8 +36,8 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 Así las dos ramas acaban en el mismo sitio sin ser la misma escena, y no hace falta matar a nadie en la Orden para que tenga peso.
 
 **El ataque, en dos partes:**
-1. **Primero llegan a tu pueblo:** al de la luz porque está en el camino, y al oscuro porque por fin lo encuentran. No es el primero que sufre: antes habrá al menos uno, para que sepas defenderlo (`asentamiento.md`).
-2. **Luego, la torre.** En la Orden se defiende hacia arriba, piso a piso; en el Círculo, hacia abajo. La gente que has reunido viene a ayudar, y se nota a quién ayudaste y a quién no.
+1. **Primero llegan a tu pueblo:** al de la luz porque está en el camino, y al oscuro porque Noctis le ha dicho a la Orden que ese es el cuartel del Círculo (dueño, 26 de diciembre). No es el primero que sufre: antes habrá al menos uno, para que sepas defenderlo (`asentamiento.md`).
+2. **Luego, la torre.** En la Orden se defiende hacia arriba, piso a piso. En el Círculo no se defiende nada: un tiempo después bajas tú a las catacumbas a por Noctis. La gente que has reunido viene a ayudar, y se nota a quién ayudaste y a quién no.
 
 **Mandar tiene que cambiar algo,** o el título sería solo una palabra. Pocas decisiones y grandes, nunca llevar las cuentas. Por ejemplo, en la Orden: qué hacer con la gente a la que encierra por sospechosa, como en la avanzadilla de `asentamiento.md`.
 
