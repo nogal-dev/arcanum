@@ -337,7 +337,7 @@ Propuesta de Claude, por aprobar:
 - **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
 - **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
-### La ciudad del rayo, por dentro (propuesta de Claude, por aprobar; bocetos en `ciudad-rayo.png`, `ciudad-rayo-debajo.png` y `ciudad-espejo.png`)
+### La ciudad del rayo, por dentro (aprobada, 26 de diciembre; bocetos en `ciudad-rayo.png`, `ciudad-rayo-debajo.png` y `ciudad-espejo.png`)
 
 **El reflejo que no lo es (idea del dueño, 26 de diciembre):**
 
@@ -345,7 +345,7 @@ Propuesta de Claude, por aprobar:
 - **Allí abajo trabaja gente:** laboratorios o algo así, por definir.
 - **Se descubre mirando:** algunas noches hay luces encendidas abajo que arriba están apagadas.
 
-El aspecto del espejo ya estaba aprobado. **El resto, propuesta de Claude, por aprobar:**
+El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado también:**
 
 
 - **Una sola calle, larga y hecha deprisa,** sobre postes encima de la sal, como los pueblos de la fiebre del oro: posadas, juego, casas de empeño. Al fondo está la torre grande.
@@ -363,6 +363,22 @@ El aspecto del espejo ya estaba aprobado. **El resto, propuesta de Claude, por a
   - **Lo cuentas:** los cazadores bajan, despiertan a los que se puede despertar y se cierra todo. Desde entonces se sale con cable. Se gana menos, pero la gente se queda, y la calle empieza a parecer un pueblo.
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
   - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
+
+### La ciudad del hielo, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-hielo.png`)
+
+**Aquí no hay nadie malo ni ningún secreto feo.** Arena, viento y rayo tienen a unos pocos que mandan y callan; esta es solo una ciudad que se acaba.
+
+- **Una cueva enorme dentro del glaciar,** con casas talladas en las paredes, en repisas. Está hecha a la medida de los goliats: las puertas, los escalones y las sillas te quedan grandes.
+- **La luz entra por el agujero de arriba y da la vuelta por las paredes.** La gente se muda cada día con ella, cargando con lo suyo.
+- **En el centro, el fuego grande,** que nunca se ha apagado y no se le niega a nadie.
+- **Casi todo está vacío.** Es para miles, y quedan unos pocos viejos. Los jóvenes se fueron a la capital.
+- **La pista que se ve andando:** las puertas de todas las casas están barridas de nieve, también las que llevan treinta años sin nadie.
+- **Lo que nadie sabe abajo:** aquí nacen los ríos, el de Rimewater y la marisma, y el de la capital. Los viejos rompen el hielo cada día para que el agua salga. Si lo dejan, los ríos bajan casi secos en invierno y se desbordan de golpe en primavera. En la capital nadie sabe que beben gracias a ellos.
+- **Objetivo final: quién se queda cuidando los ríos** (el cómo, sin definir):
+  - **Vuelven los jóvenes,** o viene gente nueva: vas a buscarlos y les cuentas lo que hacen sus abuelos. Cada vez que vuelves hay más ventanas encendidas.
+  - **Se cierra la ciudad:** los viejos bajan con los suyos, y el último apaga el fuego contigo. Los ríos cambian, y se nota en Rimewater, en la marisma y en la capital.
+  - **Cobran por el agua:** les enseñas lo que vale lo que hacen. Los jóvenes vuelven, pero por el dinero, y desde entonces la capital paga y los odia.
+- **Para plantarlo antes:** goliats jóvenes trabajando en los muelles o en los talleres de la capital.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
