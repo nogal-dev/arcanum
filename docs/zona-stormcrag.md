@@ -219,7 +219,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 |---|---|
 | **v0.141** (hecha) | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
 | **v0.142** (hecha) | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
-| *(plan)* | Las misiones escritas al detalle, como en las otras zonas |
+| *(plan)* | Las misiones escritas al detalle (`zona-stormcrag-misiones.md`, propuestas el 26 de diciembre) |
 | **v0.143** | El espejo robado, la cría y la luz por la nube |
 | **v0.144** | La Calma, su gente y la cometa |
 | **v0.145** | El nido, Ivo y la cadena, con lo de Corin |
