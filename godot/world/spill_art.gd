@@ -88,6 +88,7 @@ func _draw() -> void:
 	if not Spill.lost("farm") and _seen(Spill.sq(SpillData.WAKES.farm)): _bell(Spill.sq(SpillData.WAKES.farm))
 	if not Spill.lost("camp") and _seen(Spill.sq(SpillData.WAKES.camp)): _horn(Spill.sq(SpillData.WAKES.camp))
 	if _seen(Spill.sq(SpillData.ROCK)): _drain()
+	for q in w.walls: if _seen(Spill.at(q.s)): FlowArt.bank_on(self, Spill.at(q.s), Spill.along(q.s).orthogonal().angle(), q.k, Color("#d8b878") if q.el == "sand" else Color("#7d6248"))
 	if w.ph in ["night", "ends"]:
 		for side in ["farm", "camp"]: if _seen(Spill.sq(SpillData.PILE[side])): _pile(Spill.sq(SpillData.PILE[side]), w.saved[side])
 	elif Spill.over(): _after()

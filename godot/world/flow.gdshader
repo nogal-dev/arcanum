@@ -14,6 +14,8 @@ uniform vec3 aside;           // how far it has run into each hollow's bed
 uniform vec4 fill;            // how far each has filled, and the pool where it ends
 uniform vec2 pools[4];
 uniform float cold;
+uniform float level;          // how high it has climbed against what holds it
+uniform vec4 threads[4];      // what has gone over a wall: from, to, how wide, how cold
 uniform vec3 cold_side;
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
@@ -61,8 +63,14 @@ void fragment() {
 	float wob = (noise(p * .7) - .5) * .9 + (noise(p * 2.3 + 5.0) - .5) * .45;
 	vec2 m = bed(UV);
 	float w = mix(mix(mix(wide.x, wide.y, smoothstep(-.6, 1.8, m.x - bends.x)), wide.z, smoothstep(-.6, 1.8, m.x - bends.y)), wide.w, smoothstep(-.6, 1.8, m.x - bends.z));
+	w += 1.3 * level * clamp(1.0 - (head - m.x) / max(2.0, level * 16.0), 0.0, 1.0);
 	float d = head > 0.0 ? stream(m.x, m.y, head, w * .5) : -9.0;
 	float col = cold;
+	for (int i = 0; i < 4; i++) {
+		if (threads[i].y <= 0.0) continue;
+		float o = min(stream(m.x, m.y + .15 * sin(m.x * 1.7), threads[i].y, threads[i].z * .5), m.x - threads[i].x);
+		if (o > d) { d = o; col = max(threads[i].w, cold); }
+	}
 	vec3 t = texture(side_map, UV).rgb;
 	int k = int(t.g * 4.25 + .5);
 	float end = k == 0 ? aside.x : k == 1 ? aside.y : aside.z;

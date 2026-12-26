@@ -2,7 +2,7 @@ extends "res://tests/beacon_play.gd"
 ## "The flow" (v0.133) from beginning to end with the keys, once per ending: by hand at the three hollows (held), with magic at the last two
 ## (door), only at the last (shed), and without lifting a finger (hives). node tools/godot/test.mjs flow_play <held | door | shed | hives> [es]
 
-const WAYS := ["held", "door", "shed", "hives"]
+const WAYS := ["held", "door", "shed", "hives", "over"]
 
 
 func run(runner) -> void:
@@ -10,6 +10,9 @@ func run(runner) -> void:
 	TranslationServer.set_locale("es" if OS.get_cmdline_user_args().has("es") else "en")
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in WAYS)
 	for part in WAYS:
+		if part == "over":
+			if only.is_empty() or only.has(part): await _over()
+			continue
 		if only.is_empty() or only.has(part):
 			print("   -- %s" % part)
 			await _whole(part)
@@ -37,6 +40,37 @@ func _cast(at: Vector2, f: Callable, most := 30.0) -> bool:
 	return f.call()
 
 
+## A wall too far down, and what goes over it: first let be, and then cooled.
+func _over() -> void:
+	print("   -- over")
+	for cools in [false, true]:
+		await t.from_save("late", "cinder", Vector2(4.5, 58) * 48, {"seals": []})
+		Flow.rehearse(t.main.world, "over")
+		await t.step(6)
+		Save.d.slots[0] = {"el": "water", "form": "orb"}
+		await _until(func():
+			_well()
+			return not Flow.w.threads.is_empty(), 3000)
+		t.check(Flow.led() == 1 and Flow.w.threads.size() == 1, "it finds the hollow, but part of it goes over (%s, led %d, head %.1f, level %.2f, threads %d, walls %s, hp %.0f)" % [Flow.state(), Flow.led(), Flow.w.head, Flow.w.level, Flow.w.threads.size(), Flow.w.walls, Run.P.hp])
+		if Flow.w.threads.is_empty(): return
+		var h: Dictionary = Flow.w.threads[0]
+		if cools:
+			for i in 40:
+				if h.done: break
+				await _cast(Flow.at(h.head), func(): return h.done, .3)
+			t.check(h.done and Flow.w.spilt == 0, "water stops it")
+		var secs := 0
+		while Flow.state() == "runs" and secs < 900:
+			_well()
+			await t.step(12)
+			secs += 1
+		t.check(Flow.end() == ("shed" if cools else "hives"), "and it ends at %s" % Flow.end())
+
+
+## Is there a whole wall about there, so many squares below that hollow?
+func _walled(i: int, below: float) -> bool: return not Flow.runs() or Flow.led() > 0 or Flow.w.walls.any(func(q): return absf(q.s - Flow.map().at[i] - below) < 2.2 and q.k >= 1)
+
+
 func _whole(way: String) -> void:
 	await t.from_save("late", "cinder", Vector2(4.5, 58) * 48, {"seals": []})
 	Save.d.troubles.erase("dryfield")
@@ -55,12 +89,12 @@ func _whole(way: String) -> void:
 		t.check(await _to(Flow.sq(B[0].stand)), "you get to the first hollow")
 		_log("the first hollow, %.0f s after it began; the lava %.0f squares short" % [Run.time - from, Flow.map().at[0] - Flow.w.head])
 		for i in 3:
-			if Flow.led() > 0: break
+			if Flow.w.arms[0].open != "": break
 			await t.tap("interact")
 			for k in 28:
 				_well()
 				await t.step(6)
-		t.check(Flow.led() == 1, "and open the floodgate")
+		t.check(Flow.w.arms[0].open == "gate", "and open the floodgate")
 		var bl := Flow.sq(B[1].stand) + Vector2(0, 104)
 		t.check(await _to(bl, 36), "you get to the block")
 		_log("the second, at %.0f s; the lava %.0f squares short" % [Run.time - from, Flow.map().at[1] - Flow.w.head])
@@ -75,21 +109,20 @@ func _whole(way: String) -> void:
 		await t.step(8)
 		for i in 80:
 			_well()
-			if Flow.led() > 1: break
+			if Flow.w.block.get("home", false): break
 			t.main.world.test_input = {"move": Vector2.UP}
 			await t.step(6)
 		t.main.world.test_input = {}
-		t.check(Flow.led() == 2, "and push it home")
+		t.check(Flow.w.block.get("home", false), "and push it home")
 		if Grip.busy(): await t.tap("interact")
 	if way == "door":
 		t.check(await _to(Flow.dam(1) + Vector2(20, 190), 60), "you get to the second hollow")
-		t.check(await _cast(Flow.dam(1), func(): return Flow.led() == 1), "and shut the bed with earth")
+		t.check(await _cast(Flow.dam(1), func(): return _walled(1, 3.0)), "and shut the bed with earth")
 	if way in ["held", "door", "shed"]:
 		t.check(await _to(Flow.sq([60, 47.4]), 60), "you get to the last hollow")
 		_log("the last, at %.0f s; the lava %.0f squares short" % [Run.time - from, Flow.map().at[2] - Flow.w.head])
-		var had := Flow.led()
-		if way == "shed": t.check(await _cast(Flow.dam(2), func(): return Flow.led() > had), "and shut the bed, with their stones in it")
-		else: t.check(await _cast(Flow.sq(FlowData.BENDS[2].at), func(): return Flow.led() > had), "and break the crust")
+		if way == "shed": t.check(await _cast(Flow.dam(2), func(): return _walled(2, 3.6)), "and shut the bed, with their stones in it")
+		else: t.check(await _cast(Flow.sq(FlowData.BENDS[2].at), func(): return Flow.w.arms[2].open != ""), "and break the crust")
 	await _to(Vector2(27, 57.4) * 48)
 	var stood := 0.0
 	while Flow.state() == "runs" and stood < 240:

@@ -2,7 +2,7 @@ extends RefCounted
 ## "The great night" (v0.137), piece by piece. node tools/godot/test.mjs spill <part ...>
 var t
 var main
-const PARTS := ["bryn", "aldous", "neck", "heaps", "fork", "wake", "wall", "dig", "fall", "gone", "camp", "farm", "table", "stake", "iron", "door", "looks", "mornings"]
+const PARTS := ["bryn", "aldous", "neck", "walls", "heaps", "fork", "wake", "wall", "dig", "fall", "gone", "camp", "farm", "table", "stake", "iron", "door", "looks", "mornings"]
 
 
 func run(runner) -> void:
@@ -35,6 +35,38 @@ func _choose(box: Dictionary, label: String) -> Dictionary:
 			return n
 	t.check(false, "nobody lets you say \"%s\" (%s)" % [label, box.get("options", []).map(func(o): return o.label)])
 	return {}
+
+
+## A wall anywhere else: it holds for a moment; and just below the thin bank, it sends it through the ravine.
+func _walls() -> void:
+	await _at("house")
+	Save.d.vale = {}
+	Spill.w.head = 20.0
+	Spill._heaps_up(22.0, "earth", 1.0)
+	for i in 60:
+		if Spill.w.climbs > 0: break
+		await t.step(10)
+	t.check(Spill.w.climbs > 0, "a wall across the bed holds it")
+	Run.P.position = Spill.at(22) + Vector2(-60, 280)
+	await t.step(20)
+	await t.shot("spill-wall.png")
+	for i in 60:
+		if Spill.w.walls.is_empty(): break
+		await t.step(10)
+	t.check(Spill.w.walls.is_empty() and Spill.w.head < 23, "but not for long")
+	main.world.test_input = {"aim": Spill.at(Spill.w.head + 6)}
+	Run.P.position = Spill.at(Spill.w.head + 6) + Vector2(0, 250)
+	await t.step(4)
+	await _strike("spill-bed", "sand", 4)
+	t.check(Spill.w.walls.size() == 1 and Spill.w.walls[0].k >= 1, "and your spells raise one where you aim (%s)" % [Spill.w.walls])
+	main.world.test_input = {}
+	Spill.w.walls.clear()
+	Spill.w.head = AshSecretData.PASSES + 3
+	Spill._heaps_up(AshSecretData.PASSES + 5, "earth", 1.0)
+	for i in 60:
+		if AshSecrets._d().mesa: break
+		await t.step(10)
+	t.check(AshSecrets._d().mesa, "just below the thin bank, it breaks through into the ravine")
 
 
 func _strike(what: String, el: String, n := 1, form := "orb") -> void:

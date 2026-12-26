@@ -226,6 +226,7 @@ En las otras dos salidas malas el desagüe lo pican después, con la lava baja, 
 | **v0.137** (hecha) | Bryn y la noche grande, con sus cuatro salidas y sus dos artefactos |
 | **v0.138** (hecha) | El Guardián, la rueda de la Forja, el túnel y cómo queda el valle |
 | **v0.139** (hecha) | El valle como era, el árbol terco y el surtidor que no te deja |
+| **v0.140** (hecha) | La lava obedece una sola regla en todo el cauce (`lava.md`) |
 
 La v0.135 va antes que el favor porque la carta cambia el favor y a Bryn.
 

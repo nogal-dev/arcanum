@@ -255,7 +255,7 @@ func _ready() -> void:
 	arow2.add_theme_constant_override("separation", 8)
 	box.add_child(arow2)
 	arow2.add_child(_label(tr("The flow")))
-	for q in [["You get to the farm", "farm"], ["The first hollow", "bend0"], ["The second", "bend1"], ["The third", "bend2"], ["Too late", "late"], ["Three led aside", "held"], ["Two", "door"], ["One", "shed"], ["None", "hives"], ["The dry field", "field"], ["The stakes", "stakes"], ["Afterwards", "after"]]: arow2.add_child(_button(tr(q[0]), func(): _flow(q[1])))
+	for q in [["You get to the farm", "farm"], ["The first hollow", "bend0"], ["The second", "bend1"], ["The third", "bend2"], ["A wall too far down", "over"], ["Too late", "late"], ["Three led aside", "held"], ["Two", "door"], ["One", "shed"], ["None", "hives"], ["The dry field", "field"], ["The stakes", "stakes"], ["Afterwards", "after"]]: arow2.add_child(_button(tr(q[0]), func(): _flow(q[1])))
 	var arow3 := HBoxContainer.new()
 	arow3.add_theme_constant_override("separation", 8)
 	box.add_child(arow3)

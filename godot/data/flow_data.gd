@@ -11,23 +11,41 @@ const XP := 340
 const FARM := [35.0, 53.0]
 const NEAR := 15.0
 
-## How far down the bed it is when you hear it, how fast it goes (squares a second), how long it stands at a hollow before it makes up
-## its mind, and how fast it runs into one and fills it.
+## How far down the bed it is when you hear it, how fast it goes (squares a second), and how fast it runs into a hollow and
+## fills it.
 const FROM := 71.0
 const SPEED := .62
-const OPEN := 1.7           # with its way already open for it, it runs (nobody waits for what is settled)
+const OPEN := 1.7           # with its way already settled (an open hollow, or a wall by one), it runs: nobody waits for that
 const LAST := 1.6           # and so it does past the last of them
-const WAIT := 6.0
 const ASIDE := .9
 const FILLS := 7.0
 ## How wide it is with none, one, two or three of them led aside.
 const WIDE := [3.4, 2.8, 2.1, 1.3]
-const ROUND_BEND := 1.2      # with this much of it past a hollow, it can't be turned there any more
 const COOLS := 9.0           # and once it stops, this long until it can be walked on
 
+## The one rule (v0.140): whatever you put across the bed, anywhere, stops it; it piles up against it, backs up the bed, and leaves by the
+## lowest way there is. How high each thing stands (1: a good bank of earth); how high it has to be to leave by a hollow, shut or
+## opened, and how much more for each square that the wall is below it.
+const HIGH := {"earth": 1.0, "sand": .85, "water": .95, "frost": .95, "absorb": .95, "block": 1.1, "stone": .8, "steel": .5}
+const ROCK_HIGH := .3
+const SHUT := .55
+const OPENED := .12
+const SLOPE := .03
+## The seconds it takes to climb a wall as high as 1, and how much sooner over each one that led it nowhere (there is more and more of it).
+const CLIMBS := 14.0
+const SOONER := .78
+## The nearer the top it has to climb to find its way out, the more of it goes over: from this share of the wall's height, up to so much.
+const SLOPS := .68
+const SPILLS := .75
+const THREAD := .7           # squares a second, that part of it
+const COSTS := .25           # with this much of it reaching the farm, it is as if one hollow less had been filled
+const TAMED := .32           # what one blow of water or frost takes from it
+const APART := 1.7           # two walls nearer than this are the same one
+const BED := 2.1             # how far from its middle the bed is still the bed
+
 ## Its three hollows, from the volcano's side to the farm's. hand: how it is led there with no more than your hands: the floodgate that
-## still shuts the first ("gate"), a block you push across the bed ("block") and the thin wall of an old flow ("crust"). dam: where the
-## bed itself can be shut. The last is theirs: Wenna and Wat have been at it since the morning.
+## still shuts the first ("gate"), a block you push across the bed ("block") and the thin wall of an old flow ("crust"). dam: a good
+## place for a wall, just below it. The last is theirs: Wenna and Wat have been at it since the morning.
 const BENDS := [
 	{"hand": "gate", "dam": [92.6, 48.2], "at": [95.9, 50.4], "stand": [98.2, 51.2]},
 	{"hand": "block", "dam": [66.6, 49.9], "at": [67.2, 53.6], "stand": [67.2, 55.0]},

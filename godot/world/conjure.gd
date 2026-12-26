@@ -325,7 +325,7 @@ static func _doing(el: String, verb: String) -> Array:
 	if not va.is_empty(): kin.call("vale", va.name, Save.d.notes.has("vale:%s:%s" % [verb, el]), "spill", va.p, func(): AshSecrets.conjure(el, verb, va.what))
 	var fa := Favour.answers(el, verb)
 	if fa >= 0: kin.call("favour", Favour.answer_name(), Save.d.notes.has("favour:%s:%s" % [verb, el]), "favour", Favour.answer_at(fa), func(): Favour.conjure(el, verb, fa))
-	if not fw.is_empty(): kin.call("flow", FlowWords.HERE, Save.d.notes.has("flow:%s:%s" % [verb, el]), "flow", fw.p, func(): Flow.conjure(el, verb, fw.i))
+	if not fw.is_empty(): kin.call("flow", FlowWords.HERE_BED if el in FlowData.DAM + ["steel"] else FlowWords.HERE, Save.d.notes.has("flow:%s:%s" % [verb, el]), "flow", fw.p, func(): Flow.conjure(el, verb, fw))
 	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
 	return out
 

@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.139: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.140: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -480,6 +480,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.139
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
 | v0.139 | Godot: the Cinder Road's last three secrets, and with them the zone is whole. Lava led into a ravine to reach the valley as it was, and an apple for Wenna; a stubborn tree whose roots bring back a spring; the spout that won't have you near, and the warm stone |
+| v0.140 | Godot: lava you can believe. One rule all along the Cinder Road's bed instead of three prepared places: a wall anywhere stops it, it piles up and leaves by the lowest way, and what a wall too far down lets over the top runs on ahead until you stop it. The bed is drawn as a trench with broken banks. On the great night it comes higher than the banks |
 | v0.138 | Godot: "The door from inside". The Guardian that kneels before the man who made it, or is broken; the wheel in the Forge that shuts the valley's door; the river gone out for good, with a tunnel under it; the drain dug by day |
 | v0.137 | Godot: "The great night". The lava comes down the whole valley and nobody stops it: hold it, turn it and wake whoever it goes to; Bryn, who asks you not to; and, if both peoples speak to each other again, the drain. The farm or the tents gone for good, the boundary stake and the branding iron |
 | v0.136 | Godot: "The wall" or "The pasture". One favour of two, each done with magic, by hand or at night, or by asking the people who haven't spoken to them in sixty years: two rows who pass everything through you until they don't need you, a black wall that turns the lava aside, goats under the pear trees, and Aldous before both |

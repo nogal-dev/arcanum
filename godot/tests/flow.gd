@@ -1,7 +1,7 @@
 extends "res://tests/surge.gd"
 ## "The flow" (v0.133), piece by piece. One part: node tools/godot/test.mjs flow <part> [es]. Played whole, once per ending: flow_play.
 
-const PIECES_F := ["begins", "dams", "hands", "end0", "end1", "end2", "end3", "leaves", "night", "field", "razed", "conjure", "burns", "look", "pics"]
+const PIECES_F := ["begins", "nowhere", "good", "far", "tamed", "second", "cold", "behind", "rocks", "forever", "aims", "hands", "end0", "end1", "end2", "end3", "leaves", "night", "field", "razed", "conjure", "burns", "look", "pics"]
 
 
 func run(runner) -> void:
@@ -59,23 +59,166 @@ func _f_begins() -> void:
 	await t.shot("flow-begins.png")
 
 
-func _f_dams() -> void:
+## A wall across the bed, so many squares below a hollow.
+func _shut(i: int, below: float, el := "earth") -> Dictionary: return Flow._wall(Flow.map().at[i] + below, el, 1.0)
+
+
+func _f_nowhere() -> void:
 	await _at("begin")
-	for el in ["steel", "lightning", "steam", "fire", "wind", "plant"]: await _hit(Flow.w.arms[0].e, el, 2)
-	t.check(Flow.w.arms[0].k == 0.0, "what doesn't shut a bed doesn't")
-	await _hit(Flow.w.arms[0].e, "water", 2)
-	t.check(Flow.w.arms[0].k == 0.0, "water does nothing while the bed is dry")
-	await _hit(Flow.w.arms[0].e, "earth", 4)
-	t.check(Flow.led() == 1 and Flow.w.arms[0].how == "earth", "four blows of earth shut the first")
+	var q := Flow._wall(76.0, "earth", 1.0)
+	await _come(func(): return Flow.w.wall != null)
+	t.check(is_same(Flow.w.wall, q) and Flow.w.head < 76, "a wall anywhere stops it")
+	var from: float = Flow.w.t
+	await _come(func(): return Flow.w.level > .7)
+	Run.P.position = Flow.at(75) + Vector2(0, 190)
+	await t.step(20)
+	await t.shot("flow-nowhere.png")
+	await _come(func(): return Flow.w.wall == null)
+	t.check(Flow.led() == 0 and Flow.w.gone == 1 and Flow.w.walls.size() == 1, "with nowhere to go, it climbs over it")
+	await _come(func(): return Flow.w.head > 78)
+	t.check(Flow.w.head > 78, "and comes on")
+
+
+func _f_good() -> void:
 	await _at("bend1")
-	await _come(func(): return Flow.hot(1))
-	await _hit(Flow.w.arms[1].e, "frost", 4)
-	t.check(Flow.led() == 1 and Flow.w.arms[1].how == "frost", "frost, once the lava is there, shuts the second")
-	await _at("bend2")
+	_shut(1, 3.0)
+	await _come(func(): return Flow.w.into == 1)
+	t.check(Flow.led() == 1 and Flow.w.arms[1].how == "earth", "just below a hollow, it leaves by it")
+	t.check(Flow.w.threads.is_empty(), "and nothing goes over")
+	Run.P.position = Flow.at(Flow.map().at[1]) + Vector2(0, 190)
+	await _come(func(): return Flow.w.arms[1].fill > 1.6)
+	await t.step(10)
+	await t.shot("flow-good.png")
+	await _come(func(): return Flow.w.arms[1].full)
+	await t.step(10)
+	t.check(Flow.w.wall == null and Flow.w.into == -1, "the hollow full, what is left comes on")
+	t.check(Flow.count() == 1, "and it counts whole")
+
+
+func _f_far() -> void:
+	var was := 0.0
+	for below in [6.0, 9.0, 11.5]:
+		await _at("bend1")
+		_shut(1, below)
+		await _come(func(): return Flow.led() > 0)
+		var much: float = Flow.w.threads[0].much if Flow.w.threads else 0.0
+		t.check(Flow.led() == 1 and much > was, "%.0f squares too far down, %.2f of it goes over" % [below, much])
+		was = much
+	Flow.w.walls = Flow.w.walls.filter(func(q): return not q.theirs)
+	Run.P.position = Flow.at(Flow.map().at[1] + 9) + Vector2(0, 170)
+	await _come(func(): return Flow.w.threads[0].head > Flow.map().at[1] + 15)
+	await t.step(10)
+	await t.shot("flow-far.png")
+	t.check(Flow.burns(Run.zone, Flow.at(Flow.w.threads[0].head - 1)), "it burns too")
+	await _come(func(): return Flow.w.threads[0].done)
+	t.check(Flow.w.spilt > FlowData.COSTS and Flow.count() == 0, "left alone it gets to the farm, and costs you a hollow (%.2f)" % Flow.w.spilt)
+	await _come(func(): return Flow.state() == "cool", 100)
+	t.check(Flow.led() == 1 and Flow.end() == "hives", "and that is how it ends: %s" % Flow.end())
+	# too far for it to back up there at all
+	await _at("bend0")
+	_shut(0, 17.0)
+	await _come(func(): return Flow.w.gone > 0 or Flow.led() > 0)
+	t.check(Flow.led() == 0 and Flow.w.gone == 1, "seventeen squares down, it all goes over")
+
+
+func _over() -> Dictionary:
+	await _at("bend1")
+	Flow.w.walls.clear()
+	_shut(1, 10.0)
+	await _come(func(): return not Flow.w.threads.is_empty())
+	return Flow.w.threads[0]
+
+
+func _f_tamed() -> void:
+	var h := await _over()
+	await t.step(5)
+	t.check(h.e != null and Run.E.has(h.e), "what goes over can be struck")
+	await _hit(h.e, "water", 4)
+	t.check(h.done and Flow.w.spilt == 0, "and water turns it to stone")
+	await t.step(100)
+	Run.P.position = Flow.at(h.head) + Vector2(0, 150)
+	await t.step(20)
+	await t.shot("flow-tamed.png")
+	t.check(Flow.count() == 1, "the hollow counts whole")
+
+
+func _f_second() -> void:
+	var h := await _over()
+	Flow._wall(h.head + 4, "sand", .75)
+	await _come(func(): return h.done)
+	t.check(h.done and Flow.w.spilt == 0, "a second wall stops it too")
+	h = await _over()
+	Flow._wall(h.head + 4, "earth", .2)
+	await _come(func(): return h.done)
+	t.check(Flow.w.spilt > 0, "but not one lower than it")
+
+
+func _f_cold() -> void:
+	await _at("bend1")
+	Flow.w.head = Flow.map().at[1] + 1
+	await t.step(3)
 	var h: float = Flow.w.head
 	await _hit(Flow.w.front, "water", 1)
-	await t.step(60)
-	t.check(Flow.w.head - h < .35, "water on its front holds it a moment")
+	t.check(Flow.w.hold > 0, "water on its front holds it a moment")
+	await _hit(Flow.w.front, "frost", 3)
+	await _come(func(): return Flow.led() > 0)
+	t.check(Flow.led() == 1 and Flow.w.head - h < 1.5, "and enough of it makes a wall of its own skin (%.1f)" % (Flow.w.head - h))
+	await _at("begin")
+	for el in ["fire", "wind", "plant", "lightning", "steam"]: await _hit(Flow.w.front, el, 2)
+	t.check(Flow.w.walls.size() == 1, "what makes no wall makes none")
+	t.check(Flow.w.hurry > 0, "and some of it hurries it")
+	Flow._wall(74.0, "steel", 1.0)
+	await _come(func(): return Flow.w.gone > 0)
+	t.check(Flow.w.gone == 1, "steel goes soft, and gives")
+
+
+func _f_behind() -> void:
+	# opened late, with the lava past it: a wall below sends it back
+	await _at("bend0")
+	Flow.w.head = Flow.map().at[0] + 5
+	Flow.open(0, "gate")
+	await t.step(10)
+	t.check(Flow.led() == 0, "a floodgate opened late does nothing by itself")
+	Flow._wall(Flow.w.head + 2, "sand", 1.0)
+	await _come(func(): return Flow.led() > 0)
+	t.check(Flow.led() == 1 and Flow.w.arms[0].how == "gate" and Flow.w.threads.is_empty(), "with a wall below, it goes back to it")
+
+
+func _f_rocks() -> void:
+	await _at("begin")
+	var k := Grip.add_rock(Flow.at(75), HearthData.ROCK_R, HearthData.ROCK_WEIGHS)
+	await _come(func(): return Flow.w.wall != null)
+	t.check(Flow.w.wall != null and is_equal_approx(Flow.high(Flow.w.wall), FlowData.ROCK_HIGH), "a rock in its way holds it, a little")
+	await _come(func(): return Flow.w.wall == null)
+	t.check(not Grip.rocks.has(k) and Flow.w.gone == 1, "and goes under")
+
+
+func _f_forever() -> void:
+	await _at("begin")
+	var s := 0.0
+	for i in 9:
+		Flow._wall(Flow.w.head + 1.2, "earth", 1.0)
+		var n: int = Flow.w.gone
+		var from: float = Flow.w.t
+		await _come(func(): return Flow.w.gone > n, 40)
+		s = Flow.w.level
+	t.check(Flow.w.gone == 9, "wall after wall")
+	t.check(FlowData.CLIMBS / (1 - FlowData.SOONER) < 70, "they can't hold it for ever: %.0f s in all" % (FlowData.CLIMBS / (1 - FlowData.SOONER)))
+
+
+func _f_aims() -> void:
+	await _at("begin")
+	var s: float = 77.0
+	Run.P.position = Flow.at(s) + Vector2(0, 230)
+	Save.d.slots[0] = {"el": "earth", "form": "orb"}
+	for i in 900:
+		if Flow.w.walls.any(func(q): return absf(q.s - s) < 1.7 and q.k >= 1): break
+		Run.P.mana = Run.P.max_mana
+		main.world.test_input = {"slots": [i % 12 < 6, false, false, false], "aim": Flow.at(s)}
+		await t.step(1)
+	main.world.test_input = {}
+	t.check(Flow.w.walls.any(func(q): return absf(q.s - s) < 1.7 and q.k >= 1), "orbs of earth raise a wall where you aim (%s)" % [Flow.w.walls])
+	await t.shot("flow-aims.png")
 
 
 func _f_hands() -> void:
@@ -83,28 +226,30 @@ func _f_hands() -> void:
 	Run.P.position = Flow.sq(FlowData.BENDS[0].stand)
 	await t.step(6)
 	t.check(Run.talk_to == "flow:gate", "you can take the floodgate's wheel")
-	await t.shot("flow-gate.png")
 	t.tap("interact")
 	await t.step(int(FlowData.GATE_SECS * 60) + 20)
-	t.check(Flow.led() == 1 and Flow.w.arms[0].how == "gate", "and it opens (%s, head %.1f, hp %.0f)" % [Flow.w.work, Flow.w.head, Run.P.hp])
+	t.check(Flow.w.arms[0].open == "gate", "and it opens")
+	await _come(func(): return Flow.led() > 0)
+	t.check(Flow.led() == 1 and Flow.w.arms[0].how == "gate" and absf(Flow.w.head - Flow.map().at[0]) < .1, "and the lava goes in by itself")
 	await _at("bend1")
 	Run.P.position = Flow.w.block.p + Vector2(0, 78)
 	await t.step(8)
 	t.check(Grip.near(Run.P), "you can take hold of the block")
-	await t.shot("flow-block.png")
 	t.tap("interact")
 	await t.step(10)
 	main.world.test_input = {"move": Vector2.UP}
 	for i in 60:
-		if Flow.led() > 0: break
+		if Flow.w.block.get("home", false): break
 		await t.step(10)
 	main.world.test_input = {}
-	t.check(Flow.led() == 1 and Flow.w.arms[1].how == "block", "and push it into the bed")
+	t.check(Flow.w.walls.any(func(q): return q.el == "block"), "and push it into the bed")
+	await _come(func(): return Flow.led() > 0)
+	t.check(Flow.led() == 1 and Flow.w.arms[1].how == "block" and Flow.w.threads.is_empty(), "where it holds")
 	await _at("bend2")
 	await _hit(Flow.w.crust, "steam", 3)
-	t.check(Flow.led() == 0, "the crust holds three of steam")
+	t.check(Flow.w.arms[2].open == "", "the crust holds three of steam")
 	await _hit(Flow.w.crust, "steel", 2)
-	t.check(Flow.led() == 1 and Flow.w.arms[2].how == "crust", "and gives to any magic in the end")
+	t.check(Flow.w.arms[2].open == "crust", "and gives to any magic in the end")
 
 
 func _f_end0() -> void: await _ends(0)
@@ -115,8 +260,9 @@ func _f_end3() -> void: await _ends(3)
 
 func _ends(n: int) -> void:
 	await _at("bend0")
-	var how := ["gate", "sand", "crust"]
-	for i in n: Flow.lead(i, how[i])
+	if n > 0: Flow.open(0, "gate")
+	if n > 1: _shut(1, 3.0, "sand")
+	if n > 2: Flow.open(2, "crust")
 	await _come(func(): return Flow.state() == "cool", 100)
 	t.check(Flow.end() == FlowData.ENDS[n], "%d led aside: %s (%s)" % [n, FlowData.ENDS[n], Flow.end()])
 	t.check(is_equal_approx(Flow.w.head, Flow.map().stops[FlowData.ENDS[n]]), "it stops where it should")
@@ -135,6 +281,7 @@ func _ends(n: int) -> void:
 func _f_leaves() -> void:
 	await _at("bend0")
 	Flow.lead(0, "gate")
+	Flow.w.into = -1
 	Flow.lead(1, "sand")
 	main.world.enter_zone("hub", Vector2(1500, 1500))
 	await t.step(6)
@@ -217,12 +364,18 @@ func _f_razed() -> void:
 
 func _f_conjure() -> void:
 	await _at("bend1")
-	Run.P.position = Flow.dam(1) + Vector2(0, 150)
+	Run.P.position = Flow.at(Flow.map().at[1] + 3) + Vector2(0, 150)
 	await t.step(4)
-	t.check(not Flow.answers("sand", "create").is_empty() and Flow.answers("water", "create").is_empty() and Flow.answers("steel", "create").is_empty(), "sand answers; water not yet; steel never")
-	await _come(func(): return Flow.hot(1))
+	t.check(not Flow.answers("sand", "create").is_empty() and Flow.answers("water", "create").is_empty() and Flow.answers("plant", "create").is_empty(), "sand answers; water not yet; plant never")
+	Flow.conjure("sand", "create", Flow.answers("sand", "create"))
+	t.check(Flow.w.walls.any(func(q): return absf(q.s - Flow.map().at[1] - 3) < 1 and q.el == "sand" and q.k == 1), "a wall across the bed, beside you")
+	await _at("bend1")
+	Flow.w.head = Flow.map().at[1] + 1.0
+	Run.P.position = Flow.at(Flow.w.head) + Vector2(0, 150)
+	await t.step(4)
 	t.check(not Flow.answers("water", "create").is_empty() and not Flow.answers("fire", "absorb").is_empty(), "with it there, water, or drawing its fire out")
-	Flow.conjure("fire", "absorb", 1)
+	Flow.conjure("fire", "absorb", Flow.answers("fire", "absorb"))
+	await _come(func(): return Flow.led() > 0)
 	t.check(Flow.led() == 1 and Flow.w.arms[1].how == "absorb", "and it goes black from side to side")
 	await _come(func(): return Flow.w.arms[1].fill > 1.5)
 	Run.P.position = Flow.dam(1) + Vector2(60, 170)
@@ -235,8 +388,8 @@ func _f_burns() -> void:
 	await t.step(5)
 	t.check(Flow.burns(Run.zone, Flow.at(Flow.w.head - 2)), "in it, you burn")
 	t.check(not Flow.burns(Run.zone, Flow.at(Flow.w.head + 2)), "ahead of it, not")
-	t.check(not Flow.burns(Run.zone, Flow.at(Flow.w.head - 2) + Flow.along(Flow.w.head - 2).orthogonal() * 130), "nor beside it")
-	Flow.lead(1, "sand")
+	t.check(not Flow.burns(Run.zone, Flow.at(Flow.w.head - 2) + Flow.along(Flow.w.head - 2).orthogonal() * 150), "nor beside it")
+	_shut(1, 3.0)
 	await _come(func(): return Flow.w.arms[1].fill > 2)
 	t.check(Flow.burns(Run.zone, Vector2(Flow.map().pools[1][0], Flow.map().pools[1][1])), "nor would you stand in the hollow")
 
@@ -245,11 +398,13 @@ func _f_look() -> void:
 	for q in [["bend0", 0, "gate"], ["bend1", 1, "block"], ["bend2", 2, "crust"]]:
 		await _at(q[0])
 		Run.P.position = Flow.at(Flow.map().at[q[1]]) + Vector2(80, 210 if q[1] != 2 else 180)
-		await _come(func(): return Flow.w.bend == q[1] and Flow.w.head >= Flow.map().at[q[1]] - 2.5)
+		await _come(func(): return Flow.w.head >= Flow.map().at[q[1]] - 2.5)
 		await t.step(30)
 		await t.shot("flow-look-%s-a.png" % q[0])
-		if q[2] == "block": Flow.w.block.p = Flow.w.block.to
-		Flow.lead(q[1], q[2])
+		if q[2] == "block":
+			Flow.w.block.p = Flow.w.block.to
+			Flow._wall(Flow._block_s(), "block", 1.0)
+		else: Flow.open(q[1], q[2])
 		await t.step(30)
 		await t.shot("flow-look-%s-b.png" % q[0])
 		await _come(func(): return Flow.w.arms[q[1]].fill > 1.9)

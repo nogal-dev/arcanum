@@ -88,7 +88,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	if zone.id != SpillData.ZONE or not zone.map.has("ash") or not zone.map.ash.has("spill"): return
 	w = {"world": world, "zone": zone, "ph": what, "how": "house", "t": 0.0, "head": 0.0, "way": "farm", "skin": 0.0, "holds": 0, "hold": 0.0, "rest": 0.0, "heaps": [], "bank": {"side": "", "k": 0.0, "el": ""},
 		"work": {}, "woke": {"farm": false, "camp": false}, "rang": {}, "saved": {"farm": [], "camp": []}, "each": {"farm": 0.0, "camp": 0.0}, "wall": -1.0, "pool": 0.0, "cold": 1.0, "past": false, "whistled": false,
-		"dig": {}, "imps": 9.0, "bark": 4.0, "i": 0, "told": {}, "scene": [], "say_t": 0.0, "since": 0.0, "said": {}, "shake": 0.0, "stands": [], "in_hand": null, "flash": {}}
+		"dig": {}, "imps": 9.0, "bark": 4.0, "i": 0, "told": {}, "scene": [], "say_t": 0.0, "since": 0.0, "said": {}, "shake": 0.0, "stands": [], "walls": [], "climbs": 0.0, "over": 0, "in_hand": null, "flash": {}}
 	match what:
 		"house", "drain": _night(what)
 		"morn": _morning()
@@ -195,6 +195,7 @@ static func _night(how: String) -> void:
 		Sound.play("groan", null, 0, .5)
 	_stand("neck", sq(SpillData.NECK), SpillData.NECK_R)
 	for side in SpillData.MOUTHS: _stand("mouth-" + side, sq(SpillData.MOUTHS[side]), 1.9)
+	_stand("bed", Vector2(-9000, -9000), .8)
 	if how == "drain":
 		_stand("rock", sq(SpillData.ROCK), SpillData.ROCK_R)
 		for id in SpillData.DIG:
@@ -267,6 +268,9 @@ static func hit(e: Enemy, el: String, form: String) -> void:
 	var what := e.trouble.trim_prefix("spill-")
 	w.flash[what] = Run.time
 	if what == "rock": cool(el, held)
+	elif what == "bed":
+		if el in SpillData.MAKES: _heaps_up(e.get_meta("s", 0.0), el, .06 if held else SpillData.HIT)
+		else: _say(el, SpillWords.TELL.get(el, SpillWords.FORK_TELL[el]), e.position, el)
 	elif what == "neck":
 		if not SpillData.COOLS.has(el): return _say(el, SpillWords.TELL[el], e.position, el)
 		if _hardens(): skin(SpillData.HELD if held else SpillData.COOLS[el], e.position)
@@ -347,6 +351,56 @@ static func cool(el: String, held := false, whole := false) -> void:
 const HISS := SpillWords.COOLED
 
 
+## The same rule as with the small one (Flow): a wall anywhere across the bed holds it. But this one comes higher than the banks, and is
+## over it in a moment; only the neck, between its rocks, can hold it. s: where along its way.
+static func _heaps_up(s: float, el: String, by: float) -> void:
+	var q = null
+	for k in w.walls: if absf(k.s - s) < FlowData.APART: q = k
+	if q == null:
+		q = {"s": s, "k": 0.0, "el": el}
+		w.walls.append(q)
+	q.k = minf(1, q.k + by)
+	Run.ring(at(q.s).x, at(q.s).y, 50, Color(MagicData.ELEMENTS[el].c), .35)
+## The stretch of its way still dry that is nearest to there, if it is in the bed: -1, none.
+static func _bed_at(p: Vector2, most := 2.6) -> float:
+	for q in [SpillData.NECK] + SpillData.MOUTHS.values(): if p.distance_to(sq(q)) < 3.4 * SpillData.T: return -1.0
+	var best := -1.0
+	var d := most * SpillData.T
+	for i in int((long() - w.head) / .5):
+		var s: float = w.head + 1.0 + i * .5
+		var k := at(s).distance_to(p)
+		if k < d:
+			d = k
+			best = s
+	return best
+static func _aims() -> void:
+	var e = null
+	for o in w.stands: if is_instance_valid(o) and o.trouble == "spill-bed": e = o
+	if e == null: return
+	var aim: Vector2 = w.world.test_input.get("aim", Run.P.aim)
+	var s := _bed_at(Run.P.position + (aim - Run.P.position).limit_length(480))
+	e.position = at(s) if s > 0 else Vector2(-9000, -9000)
+	e.set_meta("s", s)
+	e.hx = e.position.x
+	e.hy = e.position.y
+## Against one of them: true while it holds.
+static func _climbs(dt: float) -> bool:
+	for q in w.walls:
+		if w.head < q.s - .5 or q.s < w.head - 1.5: continue
+		if w.climbs <= 0:
+			w.climbs = SpillData.OVER_IN * q.k * pow(FlowData.SOONER, w.over)
+			w.over += 1
+			if q.s > AshSecretData.PASSES and q.s < AshSecretData.PASSES + SpillData.BY_BANK: AshSecrets.breaks()      # (it swells against that thin bank, and goes through)
+		w.climbs -= dt
+		if w.climbs > 0: return true
+		w.climbs = 0.0
+		w.walls = w.walls.filter(func(o): return not is_same(o, q))
+		if Run.P.position.distance_to(at(q.s)) < 900: _say("over", SpillWords.OVER, at(q.s))
+		Sound.play("hit_fire", at(q.s), 0, .6)
+		return false
+	return false
+
+
 ## (Conjure) What answers this element from here: {} or {what, p, name, kind}.
 static func answers(el: String, verb: String) -> Dictionary:
 	if not night(): return {}
@@ -360,7 +414,9 @@ static func answers(el: String, verb: String) -> Dictionary:
 	for side in SpillData.MOUTHS:
 		var d := P.distance_to(sq(SpillData.MOUTHS[side]))
 		if d < r + 40 and (best.is_empty() or d < best.d): best = {"what": side, "p": sq(SpillData.MOUTHS[side]), "name": SpillWords.HERE_FORK, "d": d}
-	return best
+	if not best.is_empty(): return best
+	var s := _bed_at(P, r / SpillData.T)
+	return {"what": "bed:%.1f" % s, "p": at(s), "name": FlowWords.HERE_BED} if s > 0 else {}
 static func conjure(el: String, verb: String, what: String) -> void:
 	var note := "spill:%s:%s" % [verb, el]
 	if not Save.d.notes.has(note): Save.d.notes.append(note)
@@ -368,7 +424,9 @@ static func conjure(el: String, verb: String, what: String) -> void:
 	match what:
 		"neck": if _hardens(): skin(1.0, sq(SpillData.NECK))
 		"rock": cool(el, false, true)
-		_: bank(what, el, 1.0)
+		_:
+			if what.begins_with("bed:"): _heaps_up(float(what.trim_prefix("bed:")), el, 1.0)
+			else: bank(what, el, 1.0)
 
 
 # ---------------------------------------------------------------- the button
@@ -548,6 +606,8 @@ static func _runs(dt: float) -> void:
 		if w.hold <= 0: _breaks()
 		return
 	w.skin = maxf(0, w.skin - .05 * dt)
+	_aims()
+	if _climbs(dt): return
 	var fork: float = map().fork
 	# the whistle of the springs wakes the camp by itself, late
 	if w.past and w.way == "camp" and not w.woke.camp and Spout.end() == "whistle" and left() < 11: 

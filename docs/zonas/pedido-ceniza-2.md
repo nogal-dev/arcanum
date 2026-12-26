@@ -52,9 +52,9 @@ Sigue a `para-cartografo-ceniza.md`, que sigue en pie. El mapa y todas las misio
 | Brotes de manzano | 0,4 | Dos tamaños | Dos hojitas en tierra recién cavada. |
 | Manzana | 0,2, y de cerca | — | Pequeña y torcida. |
 
-## 3. Para el final, que puede cambiar
+## 3. La primera colada (ya se pueden empezar)
 
-Estoy repensando cómo se guía la lava, y estas dependen de eso. **No las empecéis todavía:** compuerta de la Forja, bloque que se empuja, pared fina de costra y restos del cobertizo quemado.
+La lava ya está decidida y estas no cambian: compuerta de la Forja, bloque que se empuja, pared fina de costra y restos del cobertizo quemado, como están en `para-cartografo-ceniza.md`. El cauce es ahora una zanja con orillas, y las tres primeras van de orilla a orilla o en la boca de una hondonada.
 
 ## Orden que me viene bien
 

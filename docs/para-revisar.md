@@ -2,6 +2,22 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.140: la lava obedece una sola regla
+
+**Qué trae:** pongas donde pongas un muro en el cauce, la lava se para, se amontona y sale por lo más bajo. Si el muro está justo por debajo de una hondonada, se va por ella. Si te has pasado, una parte salta por encima y sigue bajando hasta que la enfríes o le pongas otro muro. El cauce está redibujado como una zanja con orillas.
+
+**Lo que decidí yo:**
+- Un muro a menos de unas cuatro o cinco casillas de la hondonada no deja pasar nada. A nueve se cuela un tercio, y a partir de quince pasa toda.
+- Si llega a la granja más de un cuarto de la lava, cuenta como una hondonada menos. Con menos, se apaga allí sin más.
+- La arena es más baja que la tierra, así que perdona menos. El acero no llega a desviarla.
+- Abrir la compuerta o romper la costra después de que haya pasado también sirve, con un muro más abajo.
+- Cada muro que no lleva a ninguna parte aguanta menos que el anterior. Entre todos, algo más de un minuto.
+- En la noche grande un muro corriente la para unos tres segundos. Si lo pones justo por debajo del ribazo del barranco, la lava lo revienta.
+
+**Lo que me deja dudas:** cuánto se cuela y cuánto tiempo hay para arreglarlo. Se nota jugando, y se cambia con un número.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** la compuerta, el bloque, la costra y los muros.
+
 ## v0.139: los tres últimos secretos del Camino de Ceniza
 
 **Qué trae:** el valle como era, el árbol terco y el surtidor que no te deja acercarte. Con esto el Camino de Ceniza está completo.

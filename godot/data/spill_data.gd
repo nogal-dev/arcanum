@@ -30,6 +30,9 @@ const HEAP_SECS := 1.5
 const BRYN_HELPS := 1.3
 const WHISTLES := 7.0       # Odger's mouth, left open, says so this long before
 
+const OVER_IN := 3.0         # and anywhere else, a wall across the bed: it is over it in this long
+const BY_BANK := 9.0         # a wall no further than this below the thin bank by the ravine (AshSecretData.BANK) sends it through there
+
 ## The fork: the Forge's iron blade, that shuts one bed or the other. By hand, with its wheel; or a bank of earth or sand at either mouth.
 const WHEEL := [117.0, 51.0]
 const TURNS := 2.2

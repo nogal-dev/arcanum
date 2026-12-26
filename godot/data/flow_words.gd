@@ -11,22 +11,25 @@ const CALL := "It's coming down the old bed! Here! There are three places to tur
 const TITLE := "The lava comes down the valley"
 const STONES := {
 	"wenna": ["Stones! Anything that weighs!", "It has three hollows on its way! Lead it into them!", "Up there there's a floodgate, from when the Forge worked!", "By the travellers' fire, that block! Push it into the bed!", "The hollow beside us is shut by a crust! Break it!"],
-	"wat": ["My back is not made for this!", "I can feel it in my teeth.", "Earth! Sand! Something that doesn't burn!", "Water only works once it's here!", "It slows down where it can choose. That's when!"]}
+	"wat": ["My back is not made for this!", "I can feel it in my teeth.", "Earth! Sand! Just below a hollow, so it backs into it!", "Water only works once it's here!", "If any gets over, throw water on it! Or another wall!"]}
 const BACK := "Back! Leave it! Back to the house!"
 const HOUSE := {
 	"bess": ["It crackled like that in Vegahonda. All afternoon.", "Don't run, child. It never runs either.", "Leave the plates. I left the plates."],
 	"nell": ["I can see it! It's got a skin!", "The bees have stopped.", "Mum's not coming back in. Mum!"],
 	"bryn": ["I've loaded the cart. In case.", "If it goes round the house, it goes over my seed.", "Does this happen every spring? They told me once in a lifetime."]}
 
-const LED := {
-	"gate": "The floodgate gives, after sixty years. The hollow swallows.",
-	"block": "The block drops into the bed and stays. The hollow swallows.",
-	"crust": "The crust breaks, and the hollow swallows.",
-	"dam": "The bed is shut. The hollow swallows.",
-	"cool": "It goes black from side to side: a wall of its own. The hollow swallows."}
+const OPENS := {
+	"gate": "The floodgate gives, after sixty years.",
+	"crust": "The crust breaks. The hollow is open."}
+const BELOW := "It has gone by. A wall below would send it back here."
+const LED := "It finds the hollow, and goes."
+const THREAD := "Your wall is too far down: part of it goes over the top."
+const THREAD_SAY := "It's coming over!"
+const THREAD_DEAD := "That one goes no further."
+const THREAD_IN := "What went over your wall has got to the farm."
+const THREAD_LITTLE := "A thread of it gets to the farm, and dies there."
 const FULL := "The hollow is full. What's left finds a way round, and it's thinner."
-const CHOOSES := "It stands, and swells. It's choosing."
-const PAST := "It has gone by. It can't be turned there any more."
+const CHOOSES := "It stands, and swells. It's looking for the lowest way."
 const TELL := {
 	"dry": "There's nothing to cool yet. Wait for it, or shut its way with something that weighs.",
 	"steel": "The steel goes red, then soft, then it's gone.",
@@ -35,8 +38,7 @@ const TELL := {
 	"fire": "You give it more of what it has. It runs.",
 	"wind": "The wind fans it. It runs.",
 	"plant": "It burns before it takes root, and feeds it.",
-	"over": "It climbs over it, slowly, as if it were a step.",
-	"enough": "The skin breaks again, and it comes on. It has to go somewhere.",
+	"over": "Nowhere else to go: it climbs over your wall, and swallows it.",
 	"holds": "Its front goes black, and stops for a moment."}
 
 const STOPS := {
@@ -51,6 +53,7 @@ const P_BLOCK := "Push the block into the bed"
 const P_HAY := "{key}  Sleep in the hay"
 const P_FLOOR := "{key}  Sleep on the kitchen floor"
 const HERE := "The lava"
+const HERE_BED := "Across the bed"
 
 # ---------------------------------------------------------------- that evening
 
@@ -96,7 +99,7 @@ const AFTER_LOST := {
 const RAZED := ["You've got a nerve, coming down here.", "She put seed in there on her knees. Go on. Get out.", "..."]
 
 const STEPS := {
-	"runs": "The lava is coming down the old bed to Wenna's farm. It can be led aside at three hollows on its way ({n} of 3): shut the bed, cool it when it gets there, or open the hollow by hand.",
+	"runs": "The lava is coming down the old bed to Wenna's farm. It leaves by the lowest way it finds. Send it into the three hollows beside the bed ({n} of 3): with a wall just below one, or by opening it by hand.",
 	"cool": "It has stopped. Talk to Wenna.",
 	"bed": "Sleep at the farm: Wenna says there is room.",
 	"dry": "The heat has drunk the well, and Wenna's field is dying.",

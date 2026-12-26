@@ -188,6 +188,13 @@ def compose(files, at, tile, F):
     for q, wide, much in ((F.side, 1.7, .62), (F.bed, 2.6, .9), (F.bed2, 2.3, .65)):
         d = up(q) + n1 * 1.5 + n2 * .3
         if d.min() < wide + 1: m = np.clip((wide - d) * 5, 0, 1) * much; s.light(1 - .3 * np.clip(1 - np.abs(d - wide - .1) / .45, 0, 1) * much); s.over(('u', (74, 68, 68), .95), m, 100); s.light(1 + m * .11 * np.sin(d * 6 + F_(3, 101) * 9)); s.patches(('S', (142, 131, 125), .9), 3, .3, 102, m * .7, 7)
+    # they are trenches (v0.140): a bank all round them, in shadow on the side the light comes from and lit on the other, open where a hollow's own bed leaves it
+    d = np.minimum.reduce([up(F.bed) - 2.6, up(F.bed2) - 2.3, up(F.side) - 1.7])
+    if d.min() < 1.6:
+        gy_, gx_ = np.gradient(d, 1 / PX); g_ = np.hypot(gx_, gy_) + 1e-4; lit = (gx_ * .5 + gy_ * .86) / g_; d = d + n1 * 1.1 + n2 * .35; face = np.clip((d + .95) * 5, 0, 1) * np.clip(-d * 7, 0, 1); teeth = np.sin(X * 6.3 + Y * 5.1 + F_(1.1, 104) * 14)
+        s.over(('S', (112, 98, 88), .9), face * .92, 103); s.light(1 + face * (lit * .34 - .14 + .10 * teeth * np.clip((s.field(.9, 105) - .3) * 4, 0, 1)))
+        s.light(1 - .42 * np.clip(1 - np.abs(d + 1.0) / .22, 0, 1)); s.light(1 - .40 * np.clip((d + 2.1) / 1.2, 0, 1) * (d < -.95) * np.clip(-lit, 0, 1))      # its foot, and the shadow it throws on the bed
+        s.light(1 + .22 * np.clip(1 - np.abs(d - .08) / .16, 0, 1)); s.light(1 - .12 * np.clip(1 - d / 1.1, 0, 1) * (d > .24))
     # the springs' stone: cream, with rings of colour round each pool
     d1 = s.inward(S1)
     if d1.max() > -FAR:
