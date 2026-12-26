@@ -504,7 +504,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Al irse dejan el sitio marcado:** la ceniza de la hoguera y las rodadas de los carros, que dicen hacia dónde fueron.
 - **Dejarles sitio desde ya en cada zona** (aprobado): un claro junto al camino donde quepan tres o cuatro carros y una hoguera. Mientras no existan las compañías, solo hay ceniza fría y rodadas.
 
-**Las tres compañías** (propuesta de Claude, por hablar; boceto en `companias.png`). Que cada una mire una cosa distinta de ti, y así ninguna repite a otra:
+**Las tres compañías** (de Claude, aprobadas, 26 de diciembre; boceto en `companias.png`). Que cada una mire una cosa distinta de ti, y así ninguna repite a otra:
 
 | | Los que venden | Los que actúan | Los que entierran |
 |---|---|---|---|

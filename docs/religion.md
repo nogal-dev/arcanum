@@ -20,7 +20,24 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 - **Ya hay algo religioso en el juego:** la iglesia hundida de la marisma y sus tres monjes, y gente que dice «que los dioses nos ayuden», en plural.
 - **La capital** no tiene sitio para una catedral en su plano (`capital.md`). Hay que buscárselo antes de hacer el barrio que toque.
 
-## Propuesta de Claude, por hablar
+## La Vela (propuesta de Claude, 26 de diciembre, por hablar)
+
+Hila lo de la sección siguiente en una sola historia. Boceto en `religion-vela.png`.
+
+- **El nombre: la Vela.** Por la llama y por velar, quedarse despierto. En inglés, *the Vigil*. Provisional.
+- **En qué creen.** Hay una llama que no se puede apagar, y siempre tiene que haber alguien despierto a su lado. Cada iglesia tiene la suya, encendida de la de la catedral. Por eso siempre están abiertas, y quien no tiene adónde ir duerme allí.
+- **Por qué empezó.** Los primeros vigilaban a lo que duerme bajo la capital. Con los siglos se quedó la costumbre y se olvidó el motivo: hoy velan porque siempre se ha hecho.
+- **Los dioses.** La gente los nombra en plural. La Vela no dice cuántos hay: solo que alguien tiene que estar despierto por si vuelven.
+- **La luz y la oscuridad.** La luz la usan a la vista: curan y protegen. La oscuridad la guardan bajo llave en el sótano de la catedral.
+- **Los corrompidos** son los que vigilan esos libros, solos y de noche. Leyeron, supieron lo que hay debajo y quieren su poder. Son pocos.
+- **Quien manda es de fiar** y no lo sabe. Se lo cuentas, o callas a cambio de que te enseñen.
+- **La catedral,** en lo alto del barrio viejo, pegada a la Corona: el barrio más pobre, que es a quien ayudan, y casi encima de lo que duerme.
+- **Los monjes de la marisma,** una rama antigua que se fue con parte de los libros. El que encerraron en el Archivo pudo ser el que leyó lo que no debía: la misma historia que la de los corrompidos, vista antes y en pequeño. El maestro que solo sabe hasta un punto sale de esos monjes.
+- **Con los gremios de magos no se confunde:** ellos estudian la magia y la Vela la guarda. La Orden los mira por encima del hombro y el Círculo quiere sus libros.
+- **Con Tierra Blanda** (`ciudades.md`): la Vela entierra a los de la ciudad; ellos, a los de los caminos.
+- **Los dos santuarios antiguos,** el Sol Hundido y la Estrella Hueca: quitarlos. La catedral y su sótano hacen lo mismo.
+
+## Propuesta anterior de Claude, por hablar
 
 - **Orden del Alba, para los caballeros de esta religión.** Al dueño ese nombre le suena a paladines, no a magos (`torres.md`, «El nombre de la Orden»). Sin decidir.
 - **Por qué conoce la oscuridad una Iglesia buena:** la guarda para que nadie la use. Los libros están bajo llave, y quienes los vigilan son los que más cerca la tienen. De ahí salen los corrompidos: empezaron leyendo lo que debían custodiar.
