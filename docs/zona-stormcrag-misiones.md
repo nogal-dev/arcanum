@@ -1,4 +1,6 @@
-# Las misiones del Risco del Vendaval, paso a paso (propuesta, 26 de diciembre)
+# Las misiones del Risco del Vendaval, paso a paso (aprobadas por el dueño el 26 de diciembre)
+
+**El ave es de viento, y solo de viento** (dueño, 26 de diciembre). No lanza rayos ni chispas: mueve las nubes, y con ellas van la lluvia y algún rayo lejano. El rayo se queda para su zona, el salar del noroeste. Los pararrayos pasan a ser redes cortavientos.
 
 Desarrolla lo que el dueño ya aprobó en `zona-stormcrag.md`. Lo que no estaba allí va marcado con **(nuevo)**. Nombres, medidas, minutos y frases son provisionales; en el juego irán en inglés.
 
@@ -10,7 +12,7 @@ Desarrolla lo que el dueño ya aprobó en `zona-stormcrag.md`. Lo que no estaba 
 
 | Quién | Qué es | Papel |
 |---|---|---|
-| **La cría** | El pájaro de chispas que vio Bram. El nombre se lo pones tú | Te guía, enciende los espejos y prueba los pararrayos |
+| **La cría** | El pájaro de viento que vio Bram: blanca y azul, de aire y plumón. El nombre se lo pones tú | Te guía, abre la nube y prueba las redes |
 | **Hesper** | La mujer de Ivo, casi setenta, derecha y seca | Le sube comida cada semana desde hace cuarenta años |
 | **Ivo** | El que sujetó la cadena «una noche» | Es el Señor de la tempestad |
 | **Corin** | Cordelero, treinta y pocos, amable | Un padre que te pide algo malo |
@@ -34,7 +36,7 @@ Desarrolla lo que el dueño ya aprobó en `zona-stormcrag.md`. Lo que no estaba 
 
 ## 1. «El espejo»
 
-Odo está recogiendo. Le falta otro espejo y le echa la culpa a los halcones. Mientras habla, la ves: un pájaro amarillo y azul, de tu tamaño, que se lleva un espejo de mano por encima del prado.
+Odo está recogiendo. Le falta otro espejo y le echa la culpa a los halcones. Mientras habla, la ves: un pájaro blanco y azul, de tu tamaño, que tumba la hierba a su paso y se lleva un espejo de mano por encima del prado.
 
 **Acercarse a ella** no pide magia:
 
@@ -51,9 +53,9 @@ Odo está recogiendo. Le falta otro espejo y le echa la culpa a los halcones. Mi
 | 2 | Una rama delante. Se quita con cualquier hechizo, o tirando de ella |
 | 3 | Se ha caído de la peña. Lo subes en brazos a su sitio |
 | 4 | Al otro lado de la sima, empañado. Lo limpias con la mano |
-| 5 | Dentro de la nube. No se ve: se encuentra siguiéndola a ella, que brilla y pía |
+| 5 | Dentro de la nube. No se ve: se encuentra siguiéndola a ella, que aparta la niebla a su alrededor y pía |
 
-Ella suelta una chispa en el primero. El destello salta de uno a otro y atraviesa la nube, y por donde pasa **la niebla se abre para siempre.** Las criaturas no pisan esa luz (nuevo). Al cabo de un momento contesta un trueno desde arriba. Ella se queda muy quieta.
+De un aletazo abre un hueco en la nube, y el sol da en el primero. La luz salta de uno a otro y se mete en la niebla. Ella vuela siguiéndola, y **es su viento lo que abre el camino, para siempre.** Las criaturas no pisan esa luz (nuevo). Al cabo de un momento contesta un golpe sordo desde arriba, como un trueno sin relámpago: las alas de su madre. Ella se queda muy quieta.
 
 ## 2. «La cometa»
 
@@ -77,7 +79,7 @@ Sopa, cama y ganas de charla. Casi nadie sube. Solo se callan con una cosa: «Ar
 
 **Lo que ves tú**, sin que nadie lo cuente:
 
-- Los pararrayos caídos, con ropa tendida.
+- Las redes cortavientos caídas, que los niños usan de hamaca.
 - El muro de los nombres, que se acaba hace cuarenta años.
 - La fila de cestas, junto al último puente. La de esta semana humea.
 
@@ -96,8 +98,9 @@ Las rachas son ahora muy fuertes, y se ve por qué: cada una es un aletazo. El a
 **La pelea:**
 
 - **Solo llega hasta donde da la cadena.** Por fuera de ese círculo estás a salvo de sus manos, pero no de su magia.
-- **Cada doce segundos ella tira.** Él clava los pies para sujetarla y el rayo baja por la cadena hasta él. Durante unos cuatro segundos no se defiende. Es tu momento.
-- **El rayo corre por el hierro (nuevo):** si estás pisando la línea de la cadena, te da a ti también.
+- **Cada doce segundos ella tira.** Él clava los pies para sujetarla. Durante unos cuatro segundos no se defiende. Es tu momento.
+- **La cadena se tensa de golpe (nuevo)** y barre el suelo entre los dos: si estás en su camino, te lleva por delante. Se esquiva.
+- **Solo usa viento.** Se le quitan el rayo, el fuego y el acero.
 - **Si le llamas por su nombre (nuevo),** se para y te mira. Una sola vez. Luego ella vuelve a tirar, y él vuelve a sujetar.
 - **Si dejas la cesta en el suelo (nuevo),** no la toca. Pero deja de pisar por ahí.
 
@@ -151,7 +154,7 @@ Una mesa en la peña grande, y todos sentados. Hacen falta **dos pruebas de tres
 
 **Tres tareas, en el orden que quieras:**
 
-- **Los cinco pararrayos.** Tiras de la cuerda con Ansgar, Brill y Tove, entre racha y racha: si sopla mientras está a medias, se viene abajo. O los levantas tú con acero, o los sujetas con raíces. La cría se posa en cada uno y le suelta una chispa: si canta, vale.
+- **Las cinco redes cortavientos,** tendidas entre las peñas. Tiras de la cuerda con Ansgar, Brill y Tove, entre racha y racha: si sopla mientras está a medias, se viene abajo. O levantas los postes con acero, o los sujetas con raíces. La cría prueba cada una de un aletazo: si se hincha y aguanta, vale.
 - **Cuatro tejados y tres puentes.** Atas cada uno en sus puntos. Se prueba con viento, el tuyo o la siguiente racha: lo que baila estaba mal atado.
 - **La cueva.** Está debajo del pueblo, tapiada desde hace cuarenta años. Quitas las piedras a mano o con magia. Dentro hay criaturas y, detrás **(nuevo)**, bancos tallados y una fila de capas de niño, cada una con su nombre. La última es de Hesper.
 
@@ -161,9 +164,9 @@ Vences al amo de la Aguja y la corriente sale por la cima. Ella se lanza. Primer
 
 El cielo se cierra a media tarde. La gente está en la cueva y tú, fuera. Dura unos cinco minutos:
 
-- **Los rayos avisan antes de caer.** Van a los pararrayos que estén de pie. Los que falten caen en una casa.
+- **El vendaval llega a golpes, y se ve venir.** Cada red en pie frena el suyo y guarda las casas de detrás. Por cada una que falte, una casa pierde el tejado.
 - **El viento arranca lo que no ataste,** y cada cosa suelta vuela y golpea.
-- **Llegan criaturas,** y si las llevas junto a un pararrayos les cae encima.
+- **Llegan criaturas,** y si las pones delante de un golpe, se las lleva.
 - **Falta alguien en la cueva (nuevo).** Hay que ir a por esa persona, y **puede morir:**
   - **Hesper,** si le mentiste. Está en el último puente, con la cesta.
   - **Corin,** si le dijiste que no. Ha ido a sujetar con las manos el puente que él mismo ató.
@@ -184,13 +187,13 @@ La nieve de la cumbre baja hasta el pinar por un barranco. Wren dice que nadie l
 
 ## Los dos artefactos
 
-- **La pluma de tormenta,** si la sueltas de cualquier manera. La levantas y baja la cría: ocho segundos sobre ti, un rayo por segundo. Duelen poco y dejan a las criaturas **electrizadas:** reciben un 25 % más de todo. A la que se te echa encima la coge y la lanza. A los jefes los electriza, pero no los levanta.
+- **La pluma del vendaval,** si la sueltas de cualquier manera. La levantas y baja la cría: ocho segundos sobre ti, y **cada aletazo levanta del suelo a las criaturas cercanas,** que en el aire no pueden atacar. A la que se te echa encima la lanza lejos. A los jefes solo los frena.
 - **El nudo de la calma,** por entregar a la cría. Tres segundos en los que todo lo que va por el aire se queda quieto.
 - **Si la clavas,** no hay artefacto.
 
 Van en el cinturón, con su botón, y se recargan con tu magia.
 
-**Un aviso (nuevo):** la regla dice que un artefacto nunca da más daño, y ese 25 % se la salta. La idea es del dueño y me gusta, pero propongo dejarla en lo mismo que ya hace la electrización del rayo: sirve a quien no lo domina y no añade nada encima a quien sí.
+**La de los rayos,** la idea del dueño que electrizaba, se guarda para la zona del rayo.
 
 ## Los secretos, cinco
 
@@ -199,7 +202,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 | **A** | **El puesto del vigía** | Una garita colgada en el vacío. Te dejas caer desde la nieve; se vuelve por una escala. El cuaderno acaba en «Hoy tampoco ha venido». Dentro, **el catalejo:** desde un sitio alto miras lejos sin moverte |
 | **B** | **La aguja de los halcones** | Solo se llega con un impulso y la racha a la espalda. Los tres espejos de Odo, su dinero y **la runa de Búsqueda** (hoy en el Risco de la Horca, donde quedaría dinero) |
 | **C** | **Las pilas** | Tres cuencos secos, uno bajo otro. Llenas el de arriba (agua, nieve derretida o lluvia) y se abre la puerta del ave. Dentro, los dibujos |
-| **D** | **La cornisa de nieve** | Cae con un golpe fuerte o con el trueno. Debajo, un paso viejo, un carro helado y un cofre |
+| **D** | **La cornisa de nieve** | Cae con un golpe fuerte o con el golpe de alas de la tarde. Debajo, un paso viejo, un carro helado y un cofre |
 | **E** | **La sombra de más** | En una repisa, sobre las nubes, hay dos sombras y tú estás solo. La otra es de una maga de piedra que está más arriba. Te sientas a su lado y aprendes un nivel de viento, una vez |
 
 **Con la cría entregada no hay viento, y B se queda fuera de alcance para siempre.**
@@ -229,7 +232,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 
 | Versión | Qué trae |
 |---|---|
-| **v0.143** | La cría, las coronas, los cinco espejos y la luz por la nube |
+| **v0.143** (hecha) | La cría, las coronas, los cinco espejos y la luz por la nube |
 | **v0.144** | La Calma y su gente, el puente caído y la cometa |
 | **v0.145** | El nido, Ivo, Hesper y la cadena, con lo de Corin. La Aguja se cierra hasta decidir |
 | **v0.146** | Las tres pruebas (con las pilas, que son el secreto C), las tres tareas y la tormenta |
@@ -239,7 +242,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 ## Lo que me preocupa
 
 - **El ave es lo más grande que ha movido el juego,** unas 16 casillas. Hasta que lleguen sus piezas irá dibujada por código, y es la que más va a perder con eso.
-- **La tormenta** junta rayos, viento, criaturas y alguien a quien salvar. Primero montaría los rayos y los pararrayos solos.
+- **La tormenta** junta golpes de viento, criaturas y alguien a quien salvar. Primero montaría solos los golpes y las redes.
 - **Que se entienda el plazo.** Al soltarla hay que ver claro que vuela al acabar la Aguja, no antes.
 - **Quien suba solo por la Aguja** tiene que pasar por el nido y por la cadena. Me parece bien: es la historia de la zona. Pero ya no se podrá ir directo a la mazmorra.
 - **Hesper y Corin pueden morir el mismo día.** Es duro, y es a propósito: sale de una mentira tuya y de un miedo suyo.

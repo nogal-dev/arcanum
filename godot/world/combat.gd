@@ -360,6 +360,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Smoke.is_stand_in(e):
 		Smoke.hit(e, el, str(opts.get("form", "")))
 		return
+	if Chick.is_stand_in(e):
+		Chick.hit(e, el, str(opts.get("form", "")))
+		return
 	if Spout.is_stand_in(e):
 		Spout.hit(e, el, str(opts.get("form", "")))
 		return

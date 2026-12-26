@@ -2,15 +2,17 @@
 
 ![Plano](zonas/stormcrag-plano.png)
 
-**El dueño ha dado por buenos la historia, los finales, las misiones y los secretos** (24 de diciembre), con un cambio: la pluma trae rayos. El plano está dibujado con sus medidas (`test/zones/crag.py`). Nombres, medidas y minutos siguen siendo provisionales. Las piezas están encargadas (`zonas/pedido-stormcrag.md`, mandado el 24 de diciembre).
+**El dueño ha dado por buenos la historia, los finales, las misiones y los secretos** (24 de diciembre), con un cambio: la pluma trae rayos (cambiado el 26, abajo). El plano está dibujado con sus medidas (`test/zones/crag.py`). Nombres, medidas y minutos siguen siendo provisionales. Las piezas están encargadas (`zonas/pedido-stormcrag.md`, mandado el 24 de diciembre).
 
 **Cambia de nombre (dueño, 26 de diciembre): Risco del Vendaval,** *Galecrag* en inglés. Con «tormenta» en el nombre suena a rayo, y es la zona del viento; el rayo tiene la suya en el noroeste (`mundo.md`). Los documentos y los archivos pueden seguir diciendo Stormcrag; lo que tiene que cambiar es lo que lee el jugador.
+
+**El ave es de viento, y solo de viento** (dueño, 26 de diciembre). Donde este documento diga rayos, chispas o pararrayos, manda `zona-stormcrag-misiones.md`: ni ella ni la cría ni Ivo usan rayo; los pararrayos son redes cortavientos; el trueno de la tarde es el golpe de sus alas; y la pluma levanta a las criaturas en vez de electrizarlas. El rayo tiene su zona, el salar del noroeste.
 
 ## Qué es este sitio
 
 Una montaña que se sube entera, desde un prado con pinos hasta por encima de las nubes.
 
-**La lluvia que iba hacia el este la traía un ave enorme, hecha de tormenta.** Anida en la cumbre. Cada primavera y cada otoño volaba hacia el este, y las nubes iban detrás de ella: por Hollowmere y hasta la ceniza de Wenna. Donde pasaba, llovía. También caían rayos.
+**La lluvia que iba hacia el este la traía un ave enorme, hecha de viento.** Anida en la cumbre. Cada primavera y cada otoño volaba hacia el este, y las nubes iban detrás de ella: por Hollowmere y hasta la ceniza de Wenna. Donde pasaba, llovía.
 
 **En la montaña, cerca del nido, hay un pueblo pequeño** que se llevaba lo peor. Cada otoño la tormenta les arrancaba casas y puentes, y a veces gente. Hace cuarenta años, uno de ellos, **Ivo,** subió con la cadena de un ancla, esperó a que el ave se posara y la ató por una pata. Alguien tenía que sujetar la cadena, y se quedó él. Iba a ser una noche.
 
@@ -20,7 +22,7 @@ Una montaña que se sube entera, desde un prado con pinos hasta por encima de la
 
 **La lluvia llegaba aún más lejos, hasta el desierto** (aprobado, 26 de diciembre): lo que se haga con el ave decide cómo está la ciudad de la arena mucho después (`ciudades.md`, «Un mundo que se afecta»). Al hacer las misiones, guardar qué se decidió y dejar alguna pista de que las nubes seguían hacia el este más allá de la ceniza.
 
-**Ivo sigue arriba.** Lleva cuarenta años agarrado a la cadena, y cada rayo del ave pasa por él. Ya no es Ivo: es el Señor de la tempestad.
+**Ivo sigue arriba.** Lleva cuarenta años agarrado a la cadena, y cada tirón del ave pasa por él. Ya no es Ivo: es el Señor de la tempestad.
 
 **Encaja con lo que el juego ya cuenta:** la niebla de cada tarde y los espejos que le faltan a Odo; «el risco le dio todo lo que tenía»; la lluvia que Wenna espera; y Bram, que vio un pájaro de rayos y nadie le cree.
 
@@ -28,7 +30,7 @@ Una montaña que se sube entera, desde un prado con pinos hasta por encima de la
 
 El que vio Bram es **la cría,** que nació la primavera en que ataron a su madre. No sabe soltarla. Roba espejos y los pone en las peñas para mandarle destellos a través de la nube, y que sepa que sigue ahí. Los halcones cargan con la culpa.
 
-Es de tu tamaño, hecha de chispas, curiosa y desconfiada. **El nombre se lo pones tú.**
+Es de tu tamaño, hecha de aire y plumón, curiosa y desconfiada. **El nombre se lo pones tú.**
 
 ## La forma: subir
 
@@ -220,7 +222,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 | **v0.141** (hecha) | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
 | **v0.142** (hecha) | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
 | *(plan)* | Las misiones escritas al detalle (`zona-stormcrag-misiones.md`, propuestas el 26 de diciembre) |
-| **v0.143** | El espejo robado, la cría y la luz por la nube |
+| **v0.143** (hecha) | El espejo robado, la cría y la luz por la nube |
 | **v0.144** | La Calma, su gente y la cometa |
 | **v0.145** | El nido, Ivo y la cadena, con lo de Corin |
 | **v0.146** | Preparar el pueblo y la tormenta |

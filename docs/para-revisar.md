@@ -2,6 +2,22 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.143: el espejo (la cría de viento)
+
+**Qué trae:** la primera misión del Risco. Al acercarte a Odo, una cría blanca y azul, hecha de viento, se lleva un espejo. Le dejas coronas en el suelo, te apartas, y a la tercera se deja tocar y le pones nombre. Te guía hasta cinco espejos que hay que girar para que cada uno mire al siguiente, y la luz abre un camino por la nube que se queda para siempre. El jefe del nido ya solo usa viento.
+
+**Para verlo:** F1, fila «El espejo», seis puntos. El que más enseña es «El último espejo».
+
+**Lo que decidí yo:**
+- Si no tienes coronas, Odo te da botones de latón, que también le valen.
+- Si le das con magia tarda más en volver y se fía un poco menos, pero la misión no se puede perder.
+- Mientras tienes un espejo cogido no andas; si te hacen daño, lo sueltas.
+- Las criaturas no pisan el camino de luz.
+
+**Lo que me deja dudas:** si girar los espejos se siente bien con mando y con teclado (empieza despacio y acelera), y que del segundo al tercero hay que volver un trecho atrás.
+
+**De prestado:** la cría, los espejos y sus rocas, dibujados por código.
+
 ## v0.142: el Risco del Vendaval, el mapa entero
 
 **Qué trae:** Stormcrag pasa a llamarse Risco del Vendaval en todo lo que se lee, y es una montaña nueva de 140 × 224 casillas y diez alturas: prado, pinos y alerces amarillos, la sima con su puente colgante, dos repisas dentro de la nube, La Calma en sus peñas, la nieve, la Aguja vista desde fuera y el nido arriba del todo. A un lado, el valle con la calzada vieja que va al Alto de Levante. Odo y su caravana están al pie. Sin misiones ni gente todavía.

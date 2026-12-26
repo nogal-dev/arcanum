@@ -1,8 +1,8 @@
 # Para el Cartógrafo: piezas para Stormcrag (de Arcanum, 24 de diciembre)
 
-La cuarta y última de las zonas de alrededor de Hollowmere que se hacen de nuevo, detrás de la cantera, la marisma y el Camino de Ceniza. Una montaña que se sube entera: un prado con pinos, una nube donde no se ve nada, un pueblo de cordeleros sobre peñas que asoman de las nubes y, en la cumbre, un ave enorme hecha de tormenta, atada con una cadena desde hace cuarenta años.
+La cuarta y última de las zonas de alrededor de Hollowmere que se hacen de nuevo, detrás de la cantera, la marisma y el Camino de Ceniza. Una montaña que se sube entera: un prado con pinos, una nube donde no se ve nada, un pueblo de cordeleros sobre peñas que asoman de las nubes y, en la cumbre, un ave enorme hecha de viento, atada con una cadena desde hace cuarenta años.
 
-**Solo piezas sueltas.** El mapa, las escenas, las nubes, la niebla, el viento, la lluvia, los rayos y la luz se montan en Arcanum. No corre prisa: es la última que se monta.
+**Solo piezas sueltas.** El mapa, las escenas, las nubes, la niebla, el viento, la lluvia y la luz se montan en Arcanum. No corre prisa: es la última que se monta.
 
 **Para ver de qué hablo:** el plano, en `C:/Users/Nogal/Documents/ClaudeCode/Arcanum/docs/zonas/stormcrag-plano.png`.
 
@@ -43,7 +43,7 @@ Ocho casas sobre peñas, unidas por puentes. Viven de hacer cuerda y atan todo l
 | Banderines | Tira, 0,4 | Nuevos; descoloridos | Como `glPrayerLine`, pero que se pueda alargar sin costura. |
 | Cuerdas sobre el tejado | 4×3 y 5×4 | Bien atadas, con piedras colgando; flojas | Va encima de vuestros tejados. |
 | Tejado volado | 4×3 y 5×4 | Dos | Media cubierta arrancada, con las vigas al aire. Encima de vuestros tejados. |
-| **Pararrayos de mástil** | 2×2 de pie; 3×0,5 caído | Oxidado en el suelo; de percha, con ropa tendida; de pie, con tres vientos; chamuscado | `lightningRod` es el de la Aguja, pequeño y de bronce. Estos son hierros viejos y altos: desde arriba, el pie, la punta y los tres cables. |
+| **Redes cortavientos** (antes, pararrayos) | Tira de 4 a 8, y 0,6 de ancho en pie | Los dos postes, aparte; la red en pie, hinchada; floja; caída en el suelo; usada de hamaca | Red de cuerda gruesa teñida, tendida entre dos postes con vientos, para frenar el viento delante de las casas. Desde arriba, en pie, se ve estrecha y combada hacia un lado. La alargo yo: sin costura. |
 | Rueda de cordelero | 2×2 | Marco y rueda aparte | Gira. |
 | Calle de cordelería | 8×1,5 | Vacía; con tres cabos a medio torcer | Unos caballetes en fila. |
 | Madejas y rollos | 0,5 a 1 | Seis colores | — |
@@ -85,16 +85,16 @@ Ocho casas sobre peñas, unidas por puentes. Viven de hacer cuerda y atan todo l
 | Cadena de ancla | Tira, 0,6 | — | Eslabones de hierro gruesos. La muevo yo. |
 | Grillete | 1×1 | Cerrado; abierto | El de la pata. |
 | El ancla clavada | 2×2 | — | Hundida en una grieta. `anchor` es pequeña. |
-| Plumas caídas | 1×0,3 | Tres | Gris azulado oscuro, con el borde claro. |
+| Plumas caídas | 1×0,3 | Tres | Blancas y azul pálido, con el borde deshilachado. |
 
 ## 6. El ave, la cría y el Señor de la tempestad
 
 | Pieza | Tamaño | Partes y estados | Cómo tiene que verse |
 |---|---|---|---|
-| **El ave** | Unas 16 de punta a punta | Cuerpo, cabeza, cola y cada ala en dos trozos, **aparte;** apagada y despierta | Un ave de presa, no un dragón. Apagada: gris ceniza y despeluchada. Despierta: azul noche, con el borde de cada pluma casi blanco. Los rayos los pongo yo. |
+| **El ave** | Unas 16 de punta a punta | Cuerpo, cabeza, cola y cada ala en dos trozos, **aparte;** apagada y despierta | Un ave de presa, no un dragón. Apagada: gris ceniza y despeluchada. Despierta: blanca y azul pálido, con el borde de las plumas deshaciéndose en jirones de nube. Es de viento: ni chispas ni rayos. |
 | El ave, posada | 8×6 | Encogida; mirando | Con las alas recogidas. |
-| **La cría** | 2 de punta a punta | Volando (cuatro); posada (dos); andando; con un espejo en el pico; con la red encima | Amarilla y azul claro, cabezona y con plumón. Tiene que hacerse querer. |
-| **El Señor de la tempestad** | Unas 3 | Cuerpo y brazos aparte; tirando de la cadena; clavado, recibiendo el rayo; caído | Fue un hombre. Ropa de La Calma hecha jirones, la piel cruzada por marcas de rayo y la cadena fundida a los brazos. Da pena además de miedo. |
+| **La cría** | 2 de punta a punta | Volando (cuatro); posada (dos); andando; con un espejo en el pico; con la red encima | Blanca y azul claro, cabezona y con plumón. Tiene que hacerse querer. |
+| **El Señor de la tempestad** | Unas 3 | Cuerpo y brazos aparte; tirando de la cadena; clavado, aguantando el tirón; caído | Fue un hombre. Ropa de La Calma hecha jirones, la piel curtida por cuarenta años de viento, el pelo y la ropa echados hacia un lado, y la cadena fundida a los brazos. Da pena además de miedo. |
 | El anillo | 0,3; y de cerca | — | De cuerda trenzada y plata. |
 
 ## 7. La gente
@@ -115,7 +115,7 @@ Con el sistema de cosas en la mano. Los de La Calma llevan lana gruesa con franj
 
 ## 8. Los artefactos, para lo último
 
-De cerca, a unos 200 px: una pluma de tormenta, un nudo de cuerda muy apretado y un catalejo viejo, mejor que el `spyglass`.
+De cerca, a unos 200 px: una pluma del ave, blanca y azul, un nudo de cuerda muy apretado y un catalejo viejo, mejor que el `spyglass`.
 
 ## Orden que me viene bien
 

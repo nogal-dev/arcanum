@@ -76,7 +76,7 @@ const ENEMIES := {
 	"skylancer": {"id":"skylancer","name":"Sky lancer","c":"#b0c8d8","r":12,"sp":75,"hp":70,"dmg":18,"xp":12,"attacks":[{"el":"wind","form":"lance","cd":2.2,"range":380}]},
 	"stormsentry": {"id":"stormsentry","name":"Storm sentry","c":"#7a8aa0","r":19,"sp":45,"hp":200,"dmg":19,"xp":19,"attacks":[{"el":"wind","form":"orb","cd":1.8,"range":340},{"el":"wind","form":"nova","cd":3.2,"range":150}]},
 	"sovereign": {"id":"sovereign","name":"The Gale Sovereign","c":"#e8f0f4","r":26,"sp":70,"hp":1500,"dmg":19,"xp":320,"attacks":[{"el":"wind","form":"chain","cd":3.4,"range":500},{"el":"wind","form":"orb","cd":1.3,"range":360},{"el":"wind","form":"nova","cd":3,"range":150},{"el":"wind","form":"chain","cd":3.4,"range":500},{"el":"wind","form":"lance","cd":2.2,"range":380}]},
-	"tempest": {"id":"tempest","name":"Tempest Lord","c":"#e6d25a","r":28,"sp":60,"hp":600,"dmg":16,"xp":80,"attacks":[{"el":"lightning","form":"chain","cd":2,"range":320},{"el":"wind","form":"wave","cd":3,"range":340},{"el":"fire","form":"orb","cd":1.4,"range":380},{"el":"lightning","form":"nova","cd":4.5,"range":160},{"el":"lightning","form":"beam","cd":5,"range":420},{"el":"steel","form":"lance","cd":3.5,"range":380}]},
+	"tempest": {"id":"tempest","name":"Tempest Lord","c":"#dfe9ee","r":28,"sp":60,"hp":600,"dmg":16,"xp":80,"attacks":[{"el":"wind","form":"wave","cd":3,"range":340},{"el":"wind","form":"orb","cd":1.4,"range":380},{"el":"wind","form":"nova","cd":4.5,"range":160},{"el":"wind","form":"beam","cd":5,"range":420},{"el":"wind","form":"lance","cd":3.5,"range":380}]},
 }
 
 const QUESTS := [
@@ -111,6 +111,7 @@ const QUESTS := [
 	{"id":"smoke","name":"The smoke","giver":"aldous","desc":"Under a buried village lives the man who was foreman of the Ember Forge. Sixty years ago he opened a door, and he wants to know how high the lava stands.","goal":{"kind":"zone"},"xp":260},
 	{"id":"herd","name":"The goats on the rock","giver":"tansy","desc":"The ash gatherers on the Cinder Road live off six goats. Lava has closed a ring round the rock where they were grazing, with Joss on it.","goal":{"kind":"zone"},"xp":320},
 	{"id":"spout","name":"The big one","giver":"odger","desc":"The great spout above the buried village has been still for a month, and the ash gatherers have no hot water. Its strength gets out by four small mouths.","goal":{"kind":"zone"},"xp":300},
+	{"id":"mirror","name":"The mirror","giver":"odo","desc":"Odo loses a mirror every week on the Galecrag, and blames the hawks. This time you have seen who takes them.","goal":{"kind":"zone"},"xp":300},
 	{"id":"flow","name":"The flow","giver":"wenna","desc":"The lava is coming down the old bed of the valley, straight to Wenna's farm on the Cinder Road. There are three hollows on its way.","goal":{"kind":"zone"},"xp":340},
 	{"id":"hermit","name":"What grows down there","giver":"halla","desc":"Under the cliff there is a cave that breathes, and somebody lives in it who keeps moving to bigger places.","goal":{"kind":"zone"},"xp":340},
 	{"id":"three","name":"Three and one","giver":"thora","desc":"Four went down to raise the weights of the mine under Greystone Quarry, twenty years ago. Three came up. The one who didn't was Thora's sister.","goal":{"kind":"zone"},"xp":420},
@@ -178,7 +179,7 @@ const VILLAGER_LINES := {
 	"butcher": ["Ham from the hills. Don't ask which hills.","Rats the size of my dog, coming up through the drains. I had to get a bigger dog."],
 	"juggler": ["Six balls in the air! Five! Four! It's a show about loss.","You do yours with real fire? That's cheating."],
 	"urchin": ["I know every hole in this city. That one? That one I don't go down.","Wick gives me a copper if I hold the ladder."],
-	"bram": ["Can you do the fire trick again? The big one?","Maren says if I practise I can make an orb of water. I made a puddle.","I saw a bird made of lightning over the crag! Nobody believes me."],
+	"bram": ["Can you do the fire trick again? The big one?","Maren says if I practise I can make an orb of water. I made a puddle.","I saw a bird made of wind over the crag! You can't see it, you see what it knocks over. Nobody believes me."],
 }
 
 const ZONES := {

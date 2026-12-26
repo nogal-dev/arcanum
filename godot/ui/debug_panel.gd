@@ -313,6 +313,12 @@ func _ready() -> void:
 		gcrow.add_child(_button(tr(q[0]), func():
 			close()
 			world.enter_zone("crag", q[1] * Heights.TILE)))
+	# its first quest (v0.143)
+	var gcrow2 := HBoxContainer.new()
+	gcrow2.add_theme_constant_override("separation", 8)
+	box.add_child(gcrow2)
+	gcrow2.add_child(_label(tr("The mirror")))
+	for q in [["Odo's cart", "first"], ["The bird in the meadow", "seen"], ["It lets you near", "hand"], ["The five mirrors", "mirrors"], ["The last mirror", "last"], ["The path through the cloud", "done"]]: gcrow2.add_child(_button(tr(q[0]), func(): _chick(q[1])))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
@@ -378,6 +384,11 @@ func _smoke(what: String) -> void:
 func _herd(what: String) -> void:
 	close()
 	Herd.rehearse(world, what)
+
+
+func _chick(what: String) -> void:
+	close()
+	Chick.rehearse(world, what)
 
 
 func _spout(what: String) -> void:

@@ -84,7 +84,7 @@ static func reach(p: Vector2, aim: Vector2) -> float:
 static func in_cloud(p: Vector2) -> bool:
 	if not on(): return false
 	var h := Heights.level(w.zone, p)
-	return h >= float(w.map.inside[0]) and h <= float(w.map.inside[1])
+	return h >= float(w.map.inside[0]) and h <= float(w.map.inside[1]) and not Chick.in_light(p)
 
 
 ## How near you must be for a creature to notice you, against elsewhere.
@@ -243,10 +243,20 @@ func _box() -> Rect2:
 	return v.grow(60)
 
 
+var _eye := []
+
 func _process(_dt: float) -> void:
 	if not on() or w.zone != get_parent() or Run.P == null: return
 	var b := _box()
 	var s := seen(w.h)
+	var eye := Run.P.position
+	# (while the bird opens the cloud, it is seen from where the view is, not from where you stand)
+	if Chick.on() and Chick.w.show >= 0:
+		eye += Chick.w.look
+		s = seen(Heights.level(w.zone, eye))
+	if _eye.is_empty() or not Chick.on() or Chick.w.show < 0 and Chick.w.look == Vector2.ZERO: _eye = [s[0], s[1], s[2]]
+	else: for i in 3: _eye[i] = lerpf(_eye[i], s[i], 1 - exp(-4 * _dt))
+	s = _eye
 	var front := fmod(w.t, PeaksData.EVERY) - (PeaksData.EVERY - PeaksData.WARN - PeaksData.BLOW)
 	# (the last one goes on down the mountain after the next has begun to be counted)
 	if front < 0: front += PeaksData.EVERY if w.t > PeaksData.EVERY else -9.0
@@ -262,8 +272,9 @@ func _process(_dt: float) -> void:
 		c.material.set_shader_parameter("cam", b.get_center())
 	_cloud.material.set_shader_parameter("below", s[0])
 	_cloud.material.set_shader_parameter("inside_", s[1])
-	_cloud.material.set_shader_parameter("you", Run.P.position)
+	_cloud.material.set_shader_parameter("you", eye)
 	_cloud.material.set_shader_parameter("white", w.white)
+	Chick.clears(_cloud.material)
 	_bridges.queue_redraw()
 	_air.queue_redraw()
 
