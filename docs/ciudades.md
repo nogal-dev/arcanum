@@ -65,7 +65,8 @@
 | Planta | Suroeste, detrás de Gallows Crag; por allí pasa el río del pueblo oscuro |
 | Viento | Da la vuelta y pasa por la ciudad del rayo |
 
-- **La punta del noreste está libre,** y la de la planta queda cerca del principio: o el bosque es peligroso y se entra tarde, o se mueve. Sin decidir.
+- **La punta del noreste está libre.** Sin decidir.
+- **La de la planta se queda en el sur** (propuesta). No está más cerca del principio que las otras: la de acero y vapor cuando saca mineral y la del fuego lo están más (visto por el dueño). Lo que cuenta es cómo se llega: a la planta, por la marisma y Gallows Crag; al fuego, cruzando las montañas de ceniza. La de acero y vapor puede ser la primera ciudad que se ve.
 - **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
 - **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
 
