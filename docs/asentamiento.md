@@ -149,6 +149,22 @@ Los tamaños, lo que hay en cada rango y los nombres del oscuro son propuesta m�
 - **De la capital,** alguien que ya conozcas. Nit, por ejemplo, si diste la cara por él.
 - **El mapa se planea al revés** (decidido): primero la ciudad entera, y de ahí se quita lo que aún no ha llegado. Así las calles encajan en todos los rangos, y es como se hizo la capital. Alrededor hay campo desde el primer día.
 
+### El agua y el puerto (idea del dueño, 26 de diciembre)
+
+**Decidido por él:**
+
+- **El oscuro tiene un río cerca.** Al principio queda fuera, y el pueblo llega hasta él según se amplía.
+- **El de la luz tiene el mar cerca.**
+- **En los dos podrás construir en algún momento un pequeño puerto.**
+
+**Propuesta mía:**
+
+- **El agua está en el mapa desde el primer día,** aunque el puerto venga mucho después: el mapa se planea al revés, con la ciudad entera.
+- **El puerto, hacia Villa o Fortaleza,** en un solar propio en la orilla.
+- **En el oscuro, además de subir por la ladera, se crece hacia abajo, hasta el río.** Como el pueblo se esconde, el puerto también: un embarcadero tapado o una cueva, hasta que en Ciudad deja de hacer falta.
+- **El camino de la piedra pasa cerca de la costa** a la altura del pueblo de la luz. La cantera está al norte de Hollowmere y la capital al noroeste, así que sería una costa del norte, no la de la marisma. Ese trozo del mundo está sin dibujar.
+- **Para qué sirve:** los barcos de la capital y del faro de la marisma (`zona-marisma.md`), suministros y gente que llega. Sin decidir.
+
 ### El balcón (idea del dueño, 24 de diciembre)
 
 **Decidido por él, para el pueblo oscuro:** tu casa pasa de la tienda a una sala en la roca, y más adelante tiene un segundo piso con una terraza excavada en la montaña. Sales y tienes todo el pueblo debajo, como el balcón de un alcalde, solo que aquí se decide a quién asaltar.
@@ -365,6 +381,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - Que el camino de la piedra lleve a algún sitio y no solo a la capital.
 - Que los forajidos de cada zona vendan o rindan cuentas a un mismo pueblo, aunque aún no se vea.
 - Que Gallows Crag, cuando le toque, deje hueco para otra zona al otro lado de la montaña.
+- Que haya un río junto a la zona nueva de Gallows Crag, y mar junto al pueblo del camino de la piedra (dueño, 26 de diciembre).
 - Que Dunstan pueda irse de la cantera sin romper nada: Jory, preparado para quedarse.
 - Que haya un bosque con leñadores en alguna de las zonas.
 - Al escribir a cada persona nueva, preguntarse si un día vendría a vivir contigo, y por qué.
