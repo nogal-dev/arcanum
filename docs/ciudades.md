@@ -279,18 +279,26 @@ Propuesta de Claude, por aprobar:
 - **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
 - **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia.
 
-### La ciudad de la planta, por dentro (segundo boceto en `ciudad-planta.png`)
+### La ciudad de la planta, por dentro (bocetos en `ciudad-planta-perfil.png` y `ciudad-planta.png`)
 
 **Del dueño (26 de diciembre):**
 
 - **En el centro, un árbol gigante,** parte de la fuente de la vida del continente. Los elfos están allí sobre todo para protegerlo.
 - **Lleva un nombre de árbol de leyenda,** por elegir.
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
+- **El tronco son varios troncos enormes que se trenzan en uno.**
+- **La ciudad va por alturas:**
+  - **Abajo, los gnomos** (y los medianos), en el suelo, en casitas metidas en montículos.
+  - **En medio, las avenidas,** que son caminos de ramas. Hasta aquí sí suben los de abajo.
+  - **Arriba, los nobles elfos y la clase alta.** Los demás no viven allí. Sube, como mucho, alguno que hace de enlace con los elfos.
+- **Los elfos en general viven en las copas,** no en el suelo.
 
 **Propuesta de Claude, por aprobar:**
 
 - **Los árboles de las casas son hijos suyos:** han brotado de sus raíces y siguen unidos a él. Lo que le pasa a uno lo nota el grande.
-- **Arriba, los elfos,** en los árboles pequeños; las ramas son las calles. **Abajo, medianos y gnomos,** en casitas entre los huertos. Dan de comer a todos y no tienen voto.
+- **Los elfos corrientes,** en las copas de los árboles pequeños, a la altura de las avenidas. Los de abajo dan de comer a todos y no tienen voto.
+- **A lo alto se entra por un solo sitio,** en el tronco. Al principio no te dejan pasar: ganarte su confianza es poder subir.
+- **El gnomo que hace de enlace** es alguien con nombre: el único que sabe lo que se dice arriba y abajo.
 - **En la linde, el pueblo de los leñadores,** humanos la mayoría. Delante del bosque hay un campo de tocones: los de más lejos, grises y viejos; los de junto a los árboles, recién cortados.
 - **La unión con la ciudad del fuego:** lleva sesenta años cociendo con leña, desde que se atascó la Forja, y esa leña sale de aquí. Por eso el bosque ha retrocedido tanto.
 - **Lo que hiciste en la Forja decide lo que encuentras:**
