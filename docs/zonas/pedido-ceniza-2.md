@@ -54,7 +54,14 @@ Sigue a `para-cartografo-ceniza.md`, que sigue en pie. El mapa y todas las misio
 
 ## 3. La primera colada (ya se pueden empezar)
 
-La lava ya está decidida y estas no cambian: compuerta de la Forja, bloque que se empuja, pared fina de costra y restos del cobertizo quemado, como están en `para-cartografo-ceniza.md`. El cauce es ahora una zanja con orillas, y las tres primeras van de orilla a orilla o en la boca de una hondonada.
+El cauce de la lava es una zanja con orillas, y estas van en él. Medidas en casillas.
+
+| Pieza | Tamaño | Estados | Cómo es |
+|---|---|---|---|
+| Compuerta de la Forja | 3,8 × 0,8 | Cerrada, a medias, abierta | En la boca de una hondonada. Dos pilares de piedra negra, una plancha de hierro entre ellos que se mete en un pilar, y una rueda sobre el otro. La rueda, aparte, para girarla. |
+| Bloque que se empuja | 1,4 × 2,8 | Uno | Piedra tallada, con tres marcas rojas gastadas. Se empuja a mano hasta cruzarlo en el cauce. |
+| Pared fina de costra | 3,5 × 0,7 | Entera, agrietada, rota por el centro | Lava vieja y negra que tapa la boca de una hondonada. Rota, quedan los dos extremos. |
+| Cobertizo quemado | 2,5 × 2 | Uno | Vigas negras y ceniza de heno que asoman de la lava fría. |
 
 ## Orden que me viene bien
 
