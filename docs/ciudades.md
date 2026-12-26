@@ -284,7 +284,7 @@ Propuesta de Claude, por aprobar:
 **Del dueño (26 de diciembre):**
 
 - **En el centro, un árbol gigante,** parte de la fuente de la vida del continente. Los elfos están allí sobre todo para protegerlo.
-- **El árbol se llama Eloreithyn** (elegido por el dueño): *elo*, vida en finés, y *gwreiddyn*, raíz en galés, con la «dd» escrita «th», que es como suena. **Los nombres élficos se hacen así** (dueño): juntando finés y galés, los idiomas reales que inspiraron los élficos conocidos, y sin que se vea dentro una palabra inglesa conocida.
+- **El árbol se llama Eloreiddyn** (elegido por el dueño): *elo*, vida en finés, y *gwreiddyn*, raíz en galés. **Se conserva la escritura original, con «dd»** (dueño): con «th» parece inglés, y así suena a un pueblo que no se mezcla y se siente superior. **Los nombres élficos se hacen así** (dueño): juntando finés y galés, los idiomas reales que inspiraron los élficos conocidos, y sin que se vea dentro una palabra inglesa conocida.
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
 - **El tronco son varios troncos enormes que se trenzan en uno.**
 - **La ciudad va por alturas:**
