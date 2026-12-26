@@ -29,6 +29,7 @@ static func on() -> bool: return not w.is_empty() and Run.zone != null and is_sa
 static func runs() -> bool: return on() and state() == "runs"
 static func mode() -> String: return "runs" if runs() and Run.P.position.distance_to(sq(HerdData.ROCK)) < 900 else ""
 static func ring() -> Crossing: return Crossing.by(HerdData.SITE)
+static func pen() -> Vector2: return Favour.sq(FavourData.ORCHARD) if Favour.wintering() else sq(HerdData.PEN)
 static func out() -> int: return _d().out.size()
 static func missing() -> int: return 6 - out()
 
@@ -76,8 +77,8 @@ static func _penned() -> void:
 	w.pen = true
 	w.goats = []
 	w.over = 99.0
-	for i in _d().out: w.goats.append(_goat(int(i), sq(HerdData.PEN) + Vector2(-86 + 34 * int(i), -34 + 50 * (int(i) % 2)), "pen"))
-	w.kid = {"p": sq(HerdData.PEN) + Vector2(150, 40), "dir": 0.0, "walk": 0.0, "was": 0.0, "rock": null} if _d().kid else {}
+	for i in _d().out: w.goats.append(_goat(int(i), pen() + Vector2(-86 + 34 * int(i), -34 + 50 * (int(i) % 2)), "pen"))
+	w.kid = {"p": pen() + Vector2(150, 40), "dir": 0.0, "walk": 0.0, "was": 0.0, "rock": null} if _d().kid else {}
 
 
 static func _crack() -> void:
@@ -315,7 +316,7 @@ static func _walk(g: Dictionary, dt: float) -> void:
 				if _go(g, g.to, 32 * dt): g.to = null
 			elif g.t <= 0:
 				g.t = randf_range(3, 9)
-				if g.st == "pen": g.to = sq(HerdData.PEN) + Vector2(randf_range(-1, 1) * (HerdData.PEN_HALF[0] * 48 - 30), randf_range(-1, 1) * (HerdData.PEN_HALF[1] * 48 - 26))
+				if g.st == "pen": g.to = pen() + Vector2(randf_range(-1, 1) * (HerdData.PEN_HALF[0] * 48 - 30), randf_range(-1, 1) * (HerdData.PEN_HALF[1] * 48 - 26))
 
 
 static func _is_out(g: Dictionary) -> void:
@@ -373,9 +374,9 @@ static func _kid_out() -> void:
 static func _kid(dt: float) -> void:
 	var P := Run.P
 	var k: Dictionary = w.kid
-	var to: Vector2 = sq(HerdData.PEN) + Vector2(150, 40)
+	var to: Vector2 = pen() + Vector2(150, 40)
 	var near := 12.0
-	if end() == "all" and Run.fight <= 0 and (not w.pen or P.position.distance_to(sq(HerdData.PEN)) < HerdData.FOLLOWS):
+	if end() == "all" and Run.fight <= 0 and (not w.pen or P.position.distance_to(pen()) < HerdData.FOLLOWS):
 		to = P.position
 		near = 58.0
 	elif not w.pen: 

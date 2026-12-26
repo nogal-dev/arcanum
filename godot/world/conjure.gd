@@ -269,7 +269,7 @@ static func toward(at: Vector2, moved: Vector2, ways: Array) -> int:
 
 ## The things that can be conjured at, in the order they are looked at: a trouble, a broken channel you have found, a
 ## river, or simply where you stand (your own fires and stalks count as that).
-const PLACES := ["here", "trouble", "break", "crossing", "flood", "mirror", "lamp", "flow", "spout"]
+const PLACES := ["here", "trouble", "break", "crossing", "flood", "mirror", "lamp", "flow", "spout", "favour"]
 const RING := 230.0
 const FLICK := 26.0
 
@@ -319,6 +319,8 @@ static func _doing(el: String, verb: String) -> Array:
 	var fw := Flow.answers(el, verb)
 	var sp := Spout.answers(el, verb)
 	if sp >= 0: kin.call("spout", SpoutWords.HERE, Save.d.notes.has("spout:%s:%s" % [verb, el]), "spout", Spout.mouth(sp), func(): Spout.conjure(el, verb, sp))
+	var fa := Favour.answers(el, verb)
+	if fa >= 0: kin.call("favour", Favour.answer_name(), Save.d.notes.has("favour:%s:%s" % [verb, el]), "favour", Favour.answer_at(fa), func(): Favour.conjure(el, verb, fa))
 	if not fw.is_empty(): kin.call("flow", FlowWords.HERE, Save.d.notes.has("flow:%s:%s" % [verb, el]), "flow", fw.p, func(): Flow.conjure(el, verb, fw.i))
 	for a in own: if a["do"] in HearthData.FREE: _hearth(kin, a)
 	return out

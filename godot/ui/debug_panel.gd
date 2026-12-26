@@ -271,6 +271,15 @@ func _ready() -> void:
 	box.add_child(arow5)
 	arow5.add_child(_label(tr("The smoke")))
 	for q in [["By the chimney", "first"], ["Behind the cupboard", "below"], ["The iron post", "post"], ["Under the ledge", "ledge"], ["With the letter", "letter"], ["He has come up", "out"]]: arow5.add_child(_button(tr(q[0]), func(): _smoke(q[1])))
+	var arow6 := HBoxContainer.new()
+	arow6.add_theme_constant_override("separation", 8)
+	box.add_child(arow6)
+	arow6.add_child(_label(tr("The favour")))
+	for q in [["Wenna asks", "wall"], ["Tansy asks", "pasture"], ["The string", "string"], ["The grey grass", "grass"], ["The night", "night"], ["Two rows, stone", "work"], ["Two rows, hay", "hay"]]: arow6.add_child(_button(tr(q[0]), func(): _favour(q[1])))
+	var arow7 := HBoxContainer.new()
+	arow7.add_theme_constant_override("separation", 8)
+	box.add_child(arow7)
+	for q in [["The straight wall", "up"], ["The black wall", "black"], ["The farm, afterwards", "after"], ["Aldous comes down", "gather"], ["He comes down too soon", "quarrel"]]: arow7.add_child(_button(tr(q[0]), func(): _favour(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -306,6 +315,11 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _favour(what: String) -> void:
+	close()
+	Favour.rehearse(world, what)
 
 
 func _smoke(what: String) -> void:

@@ -222,7 +222,7 @@ En las otras dos salidas malas el desagüe lo pican después, con la lava baja, 
 | **v0.133** (hecha) | La lava que se guía, la granja y su gente, la primera colada y el campo |
 | **v0.134** (hecha) | El campamento, las cabras y los surtidores: queman, lanzan y se tapan |
 | **v0.135** (hecha) | Vegahonda por debajo: Aldous, la casa de debajo y el año que falta |
-| **v0.136** | El favor, con sus seis maneras, y los dos grupos juntos |
+| **v0.136** (hecha) | El favor, con sus seis maneras, y los dos grupos juntos |
 | **v0.137** | Bryn y la noche grande, con sus cuatro salidas y sus dos artefactos |
 | **v0.138** | El Guardián, la rueda de la Forja, el túnel y cómo queda el valle |
 | **v0.139** | El valle como era, el árbol terco y el surtidor que no te deja |

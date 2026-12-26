@@ -113,6 +113,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not tower.is_empty(): return tower
 	var sea := SurgeTalk.talk(npc_id, n, close, reopen)
 	if not sea.is_empty(): return sea
+	var favour := FavourTalk.talk(npc_id, n, close, reopen)
+	if not favour.is_empty(): return favour
 	var smoke := SmokeTalk.talk(npc_id, n, close, reopen)
 	if not smoke.is_empty(): return smoke
 	var camp := CampTalk.talk(npc_id, n, close, reopen)

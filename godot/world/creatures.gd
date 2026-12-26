@@ -8,7 +8,7 @@ static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el
 
 ## Fill the zone with its packs and boss (populate). Positions are fixed per zone (seeded), as in the browser.
 static func populate(world: GameWorld, zone_id: String) -> void:
-	if Surge.taken(zone_id) or Beacon.taken(zone_id) or ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
+	if Favour.taken(zone_id) or Surge.taken(zone_id) or Beacon.taken(zone_id) or ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
 	var z: Dictionary = WorldData.ZONES[zone_id]
 	var lv := Rules.zone_levels(zone_id)
 	var lo: int = lv[0]

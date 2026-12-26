@@ -152,6 +152,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Portals.lay(zone)
 	Crossing.lay(zone)
 	Herd.lay(self, zone)      # (its ring is one of the crossings)
+	Favour.lay(self, zone)
 	Hearth.lay(zone)
 	Blind.lay(zone)
 	Chests.lay(zone)
@@ -276,7 +277,7 @@ func _physics_process(dt: float) -> void:
 	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Hermit.near(player.position)
 	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	for n in zone.def.get("npcs", []):
-		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
+		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and not Favour.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
 	if Run.talk_to == "" and Bandits.asking_near(player.position) != null: Run.talk_to = "foe"
 	if Run.talk_to == "" and Sight.back_to(player.position) != null: Run.talk_to = "behind"
 	if Run.talk_to == "":
@@ -296,6 +297,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Flow.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Spout.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Favour.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Hermit.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Surge.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Knell.near(player.position)
@@ -365,6 +367,7 @@ func _physics_process(dt: float) -> void:
 	Flow.update(dt)
 	Spout.update(dt)
 	Smoke.update(dt)
+	Favour.update(dt)
 	Herd.update(dt)
 	QuarrySecrets.update(dt)
 
@@ -400,6 +403,7 @@ func respawn() -> void:
 	if way.is_empty(): way = ReedNight.wake_at(zone.id)
 	if way.is_empty(): way = Beacon.wake_at(zone.id)
 	if way.is_empty(): way = Surge.wake_at(zone.id)
+	if way.is_empty(): way = Favour.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))
@@ -504,6 +508,7 @@ func _exits() -> void:
 		if held == "": held = Beacon.holds()
 		if held == "": held = Surge.holds(ex)
 		if held == "": held = Hermit.holds(ex)
+		if held == "" and Favour.mode() != "": held = ReedWords.NOT_NOW
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

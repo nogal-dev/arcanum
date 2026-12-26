@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.136: «El muro» o «El pasto», y los dos grupos juntos
+
+**Qué trae:** pasada la lava, Wenna te pide un muro y Tansy hierba sin ceniza. Haces uno, y el otro se va. Cada uno se puede hacer de tres maneras: con magia, a mano (el muro) o de noche a escondidas (el pasto), o pidiéndoselo a los otros. Si les has ayudado antes a ellos, vienen: dos filas que no se hablan y se lo pasan todo a través de ti, criaturas, y al final una cadena a la que ya no le haces falta, y pan. Luego Aldous puede bajar a verlos.
+
+**Lo que decidí yo:**
+- El muro de magia lo levantan la tierra, el acero, la arena y la escarcha. Los demás no hacen nada útil: la planta daría un seto, que es lo primero que arde.
+- Las criaturas que bajan por el cauce pisotean el muro de magia. La arena es la que peor lo aguanta y el acero el que mejor.
+- Si coges una sola piedra, Wat y Nell vienen a ayudarte. Los dos solos tardan medio minuto largo, así que nunca es pesado.
+- Si llevas las cabras de noche, la granja no te habla durante cuarenta minutos de juego. Si además te ven, Wenna te lo dice a la cara y tu nombre sufre más.
+- Que pueden venir los otros no te lo ofrece nadie: solo te dicen quién sabría, y que antes se cortan la mano. Un rumor en Hollowmere da la pista.
+- Si traes a Aldous antes de que se hablen, se gritan por encima de él y vuelve a subir. Luego se puede arreglar.
+- El muro torcido de piedra negra desvía la lava para siempre. Los otros dos aguantarán según cuánto, y eso se verá en la noche grande (v0.137).
+
+**Lo que me deja dudas:**
+- El perro. En mis pruebas se le despierta corriendo a su lado, y andando y parándote no. Es fácil, y solo jugando sabrás si demasiado.
+- La cadena final dura unos cuarenta segundos en los que solo miras. Es a propósito, pero es larga.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** el montón de piedras, la cuerda, los muros, los trineos, el carro de heno, las balas, el perro y el pan.
+
 ## v0.135: «El humo»: Aldous, la casa de abajo y el año que falta
 
 **Qué trae:** se puede bajar por la chimenea que humea en Vegahonda. Abajo vive Aldous, el capataz que abrió la puerta. Cuenta aquella noche y te pide que mires a qué altura está la lava. También están dos de los secretos de la zona: tres casas más detrás de su armario, con un artefacto (el fuelle de bolsillo), y la estaca que falta en la hilera, con la carta de la abuela, que se da a Aldous, a Wenna o a Bryn, o te la callas.
