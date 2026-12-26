@@ -28,7 +28,7 @@
 
 - **Agua:** en el fondo del golfo o de un lago (ver «Dónde»). Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
 - **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Los alados bajan allí a comerciar, pero por ahí no sube nadie sin ellos.
-- **Hielo:** el sol da la vuelta por las paredes a lo largo del día, y la vida de la ciudad se mueve con la luz. Del glaciar nacen los ríos.
+- **Hielo:** el sol da la vuelta por las paredes a lo largo del día. Del glaciar nacen los ríos.
 - **Tierra:** los enanos trabajan con el calor de la lava, que les llega por debajo de la tierra desde el volcán de la Forja.
 - **Acero y vapor:** dos mitades a los lados de una garganta, los hornos en una y las calderas en la otra, y ninguna funciona sin la otra.
 - **Planta:** las casas no se construyen, se hacen crecer, y cada familia tarda años en tener la suya. En la linde, leñadores que no son elfos: de ahí la madera, y el conflicto.
@@ -365,12 +365,12 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Te callas,** y te llevas una parte. La ciudad brilla más cada vez que vuelves, y abajo hay más luces.
   - **Los cazadores echan a los dueños** y se quedan con las torres. Va bien un tiempo. Si vuelves mucho después, una noche ves otra vez una luz abajo.
 
-### La ciudad del hielo, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-hielo.png`)
+### La ciudad del hielo, por dentro (al dueño le parece más o menos bien, 26 de diciembre; boceto en `ciudad-hielo.png`)
 
 **Aquí no hay nadie malo ni ningún secreto feo.** Arena, viento y rayo tienen a unos pocos que mandan y callan; esta es solo una ciudad que se acaba.
 
 - **Una cueva enorme dentro del glaciar,** con casas talladas en las paredes, en repisas. Está hecha a la medida de los goliats: las puertas, los escalones y las sillas te quedan grandes.
-- **La luz entra por el agujero de arriba y da la vuelta por las paredes.** La gente se muda cada día con ella, cargando con lo suyo.
+- **La luz entra por el agujero de arriba,** se refleja en el hielo y se va moviendo por las paredes. **Es lo que hace que dentro de la cueva haya día y noche** (dueño). Cada familia tiene su casa, y no se muda nadie: con la ciudad llena no habría casas para eso.
 - **En el centro, el fuego grande,** que nunca se ha apagado y no se le niega a nadie.
 - **Casi todo está vacío.** Es para miles, y quedan unos pocos viejos.
 - **Los jóvenes se fueron a la ciudad de la tierra** (dueño, 26 de diciembre), a trabajar en las montañas. Son enormes y fuertes, allí hay una comunidad grande y activa, y les prometían una buena vida. El hielo está lejos de todo, y no querían quedarse.
