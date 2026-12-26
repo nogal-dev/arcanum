@@ -234,7 +234,8 @@ Propuesta de Claude, por aprobar:
 - **Se nota que se mueve:** las lámparas se balancean, los platos están clavados a la mesa y el suelo tiembla.
 - **El mareo:** al forastero le marea cuando anda. A los nacidos allí les pasa al revés, como a los marineros al pisar tierra: les marea cuando se para.
 - **En el juego:** por fuera se ve en la zona donde esté parada, ocupando un lado del mapa. Se sube por una rampa y dentro es su propio mapa, que cambia un poco según esté parada o de viaje.
-- **Objetivo final** (aprobado; el cómo, sin definir)**: que cambie de rumbo por primera vez.** Nunca se ha apartado de su camino, y ahora hay una aldea en medio. Obliga a reconocer lo que pasó con el volcán.
+- **Objetivo final** (aprobado; el cómo, sin definir)**: que cambie de rumbo por primera vez.** Lo de una aldea en medio no se sostiene (dueño): la ciudad lleva décadas dando la misma vuelta, así que ahí no puede aparecer un pueblo de repente.
+  - Propuesta de Claude, sin aprobar: el mineral del túnel viejo se acaba y quieren **taladrar otro, más cerca del volcán.** El primero lo despertó; este lo haría estallar. Hay que conseguir que paren, y para eso alguien tiene que contar lo que pasó hace sesenta años.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
