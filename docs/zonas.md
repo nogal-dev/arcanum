@@ -101,6 +101,10 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | El río de la capital | Decidido, sin hacer | Llega al lago de la ciudad del agua, y de allí al mar |
 | El río del pueblo oscuro | Decidido, sin hacer | Baja de la montaña de Gallows Crag, sigue en la zona siguiente y acaba en el mar |
 
+## Un claro para los nómadas en cada zona (aprobado, 26 de diciembre)
+
+En cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas. En la cantera y la marisma, que ya están hechas, falta buscarles el sitio.
+
 ## Tamaños (propuesta, provisional)
 
 La forma, según cómo se recorre. Andando se hacen unas cuatro casillas por segundo; hoy se cruza una zona entera en menos de medio minuto.

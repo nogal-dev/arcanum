@@ -215,6 +215,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Son quienes llevan las noticias:** encajan con los rumores que ya hay y con cómo viaja tu reputación por los caminos.
 - **Los artistas representan lo que has hecho,** a su manera y exagerando. Según tu fama, sales de héroe o de monstruo. Llegas de noche a un campamento, están haciendo la función sobre ti, y puedes sentarte a verla.
 - **Al irse dejan el sitio marcado:** la ceniza de la hoguera y las rodadas de los carros, que dicen hacia dónde fueron.
+- **Dejarles sitio desde ya en cada zona** (aprobado): un claro junto al camino donde quepan tres o cuatro carros y una hoguera. Mientras no existan las compañías, solo hay ceniza fría y rodadas.
 
 ## Quién vive en cada una
 
