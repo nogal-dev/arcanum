@@ -16,6 +16,8 @@ Una montaña que se sube entera, desde un prado con pinos hasta por encima de la
 
 **Y las nubes, sin nadie a quien seguir, se quedan dando vueltas alrededor de la montaña.** Esa es la niebla en la que se pierde Odo cada tarde: **es la lluvia que debería estar cayendo en el campo de Wenna.** En Hollowmere llueve poco; en la ceniza, nada.
 
+**La lluvia llegaba aún más lejos, hasta el desierto** (aprobado, 26 de diciembre): lo que se haga con el ave decide cómo está la ciudad de la arena mucho después (`ciudades.md`, «Un mundo que se afecta»). Al hacer las misiones, guardar qué se decidió y dejar alguna pista de que las nubes seguían hacia el este más allá de la ceniza.
+
 **Ivo sigue arriba.** Lleva cuarenta años agarrado a la cadena, y cada rayo del ave pasa por él. Ya no es Ivo: es el Señor de la tempestad.
 
 **Encaja con lo que el juego ya cuenta:** la niebla de cada tarde y los espejos que le faltan a Odo; «el risco le dio todo lo que tenía»; la lluvia que Wenna espera; y Bram, que vio un pájaro de rayos y nadie le cree.

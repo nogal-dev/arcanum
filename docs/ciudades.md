@@ -128,7 +128,7 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 **Los alados bajan a comerciar** (dueño), con la ciudad de acero y vapor y puede que con más, porque necesitan lo que hacen otros. Son demasiado orgullosos para admitir que vivirían mejor si dejaran vivir arriba a gente de otras razas. Bajan, compran, se creen mejores y se van.
 
-Propuesta de Claude, sin aprobar:
+Propuesta de Claude. **Las dos conexiones grandes nuevas están aprobadas** (dueño, 26 de diciembre): el ave con el desierto y los monjes con la cúpula. Lo de cada día sigue siendo propuesta.
 
 ### Lo de cada día: qué vende y qué necesita cada una
 
@@ -154,11 +154,11 @@ Propuesta de Claude, sin aprobar:
 Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 
 1. **El túnel y el volcán** (aprobada, arriba).
-2. **El ave atada y el desierto.** En Stormcrag, el ave que llevaba la lluvia hacia el este lleva cuarenta años encadenada (`zona-stormcrag.md`), y más allá de la ceniza está el desierto.
+2. **El ave atada y el desierto** (aprobada)**.** En Stormcrag, el ave que llevaba la lluvia hacia el este lleva cuarenta años encadenada (`zona-stormcrag.md`), y más allá de la ceniza está el desierto.
    - Siempre fue desierto, pero dos veces al año llovía y se llenaban los pozos. Hace cuarenta años que no. **Los nobles dracónidos mandan porque se quedaron con los pocos pozos que aguantan,** y nadie allí sabe por qué dejó de llover.
    - **Lo que hiciste en la montaña al principio decide la ciudad que encuentras mucho después.** Si soltaste al ave, ha vuelto a llover, el agua es de todos y los nobles se tambalean. Si sigue atada, hay sed y mandan ellos, y al enterarte puedes volver a soltarla. Si entregaste a la cría, no hay vuelta atrás.
    - **Le llega también a la ciudad del fuego:** el barro sin cocer se deshace con la lluvia. Si llueve, hay que cocer el barrio nuevo antes de la tormenta.
-3. **El Archivo y la cúpula.** Los monjes de la marisma gobernaban el agua. **El hechizo de la cúpula lo hicieron con ellos,** y la gente del agua lo repite de memoria sin entenderlo del todo. Desde que el Archivo se hundió, nadie puede corregirlo, y la cúpula es un poco más pequeña cada año.
+3. **El Archivo y la cúpula** (aprobada)**.** Los monjes de la marisma gobernaban el agua. **El hechizo de la cúpula lo hicieron con ellos,** y la gente del agua lo repite de memoria sin entenderlo del todo. Desde que el Archivo se hundió, nadie puede corregirlo, y la cúpula es un poco más pequeña cada año.
    - El libro que falta está entre los que salvaron los monjes de la ermita. Si siguen allí, se lo pides; si se marcharon por lo de la campana, hay que averiguar adónde se lo llevaron.
    - Es una conexión buena: algo que cuidaste en la marisma salva una ciudad entera.
 

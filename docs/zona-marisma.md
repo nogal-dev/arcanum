@@ -22,6 +22,8 @@ De aquí sale la sal de toda la comarca. La marisma la inundan las mareas, y dur
 
 El Archivo empezó a hundirse y los monjes se fueron. Uno se quedó abajo leyendo, y desde entonces llama al agua. Cada temporada la marea sube un poco más y el camino se hunde otro poco.
 
+**Los monjes ayudaron a hacer el hechizo de la cúpula de la ciudad del agua** (aprobado, 26 de diciembre), y el libro que falta para corregirlo está entre los que salvaron en la ermita. Se usa mucho más tarde (`ciudades.md`, «Un mundo que se afecta»). Importa si los monjes siguen allí o se fueron por lo de la campana.
+
 La Bruja lo sujeta. Hiela los pilotes del camino por debajo, y cuanto más empuja el agua, más frío tiene que hacer. Nadie lo sabe: solo ven que cada noche hace más frío y que hay una bruja.
 
 **Encaja con lo que el juego ya cuenta:** Corbin («cada temporada este camino se hunde un poco más»; lleva pescado a los monjes, que pagan tarde), Ysolde (la marisma, más fría cada noche), el bestiario (el frío «tiene cara, y es la suya»), el Archivo que se hunde y el Archivista, que sin su agua es «un viejo con demasiados libros».
