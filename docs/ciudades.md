@@ -450,6 +450,11 @@ Lo que se probó y no se sostiene, para no repetirlo:
   - **La Forja,** que reabren ellos.
 - **Desentierran Vegahonda** y ayudan a que vuelva a vivir gente allí (dueño). Propuesta de Claude: que los primeros en volver sean los que nacieron en él, como Odger y la tía Bess.
 - **El último viaje** es abrirse paso por la zona difícil que se había dejado abierta, y deja hecho el camino al este.
+- **La zona pasa a ser uno de los grandes centros del continente** (dueño): un pueblo muerto que revive, una ciudad grande con trabajo de mineral y de mar, y **un puerto de su mismo estilo,** de máquinas y vapor. Choca con la capital, que es ciudad de fantasía pura, y es más pequeña que ella. Boceto del antes y el después en `ciudad-acero-antes-despues.png`.
+- **Hay que haberla visto antes, muerta** (dueño). Desde el principio del juego puedes pasar por allí intentando llegar al este: todo desolado, con monstruos durísimos, un sitio donde parece que no va a vivir nadie nunca. Que un final tuyo lo convierta en un centro del progreso es lo que hace sentir que tus decisiones han cambiado el mundo.
+  - Propuesta de Claude: que haya algo grande que no cambie, como un arco de roca junto a la orilla, para reconocer el sitio al volver.
+- **Solo pasa en este final.** En la catástrofe la ciudad queda rota en el túnel, y con la ruta a medias sigue moviéndose. En los dos, esta zona se queda como estaba.
+- **Sigue comerciando con todos** (dueño), aunque tenga algo de mineral cerca: son relaciones de siempre y quiere mantenerlas.
 - **Los convoyes** (dueño): de vez en cuando te encuentras uno donde solía parar la ciudad, en el túnel y en los demás sitios, comerciando con la misma gente de antes. Son carros de esta ciudad y te puedes subir: te llevan a ella, que queda bastante lejos, o a cualquiera de esos sitios. La feria con la isla del viento la hacen ellos.
 - **Con cuidado:** que la cúpula del agua encoja no es culpa de esta ciudad, eso ya tiene su causa.
 

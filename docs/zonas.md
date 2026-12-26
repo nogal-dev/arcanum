@@ -77,6 +77,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | Tu pueblo, el de la luz | Mar | Decidido, para más adelante (`asentamiento.md`) |
 | Tu pueblo, el oscuro | Río | Decidido, para más adelante (`asentamiento.md`) |
 | La ciudad del agua | Lago, río abajo de la capital | Probable |
+| El de acero y vapor, al sur del volcán | Mar | Solo si la ciudad se instala allí (`ciudades.md`) |
 | Alguno más | | Por pensar, con cada zona nueva |
 
 **Al dueño le parece bien** (26 de diciembre):
