@@ -69,7 +69,7 @@
 - **La de la planta va en la punta del noreste** (dueño, 26 de diciembre), y no detrás de Gallows Crag. Los elfos suelen ser buenos y odiar lo oscuro: de vecinos del pueblo oscuro, instalado en su bosque, no se sostiene que no hagan nada. Y si te atacasen y te defendieses, ya no te dejarían entrar en su ciudad.
 - **Dos normas que salen de ahí** (dueño): no cerrar del todo zonas al jugador, y que levantar tu pueblo no signifique acabar con otra raza. El pueblo oscuro tiene sitio para crecer sin chocar con nadie.
 - **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
-- **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
+- **Corregido en los demás documentos:** el río de la capital acaba en el golfo y no en un lago, y el mar de tu pueblo es ese golfo.
 
 ### El anillo de Tierra y el túnel (idea del dueño, 26 de diciembre)
 
@@ -211,7 +211,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **No hay puertas cerradas ni barreras invisibles.** Si alguien quiere ir a la planta la primera, puede. Lo único que frena es la dificultad.
 - **Primero los elementos básicos y luego los derivados,** hasta donde se pueda. Alguno se escapará y no pasa nada.
 - **El hielo, difícil de alcanzar al principio:** es un derivado y está demasiado cerca. Por ejemplo, con enemigos muy duros en el camino. Si a alguien se le ocurre y llega, llega.
-- **Cada ciudad tiene que darte algo de su elemento:** un sitio donde practicarlo, una magia especial o lo que sea. Sin decidir qué.
+- **Cada ciudad tiene que darte algo de su elemento:** un sitio donde practicarlo, una magia especial o lo que sea. **Se piensa en casa, a fondo.** Ahora solo se atan los rasgos generales: ni las recompensas ni cómo se resuelve cada misión.
 - **El viento es la especial:** es la que vuela, y no hace falta que siga la norma.
 - **No tiene sentido que a la isla solo se suba desde la ciudad del rayo.** Los alados tratan con más sitios, así que tiene que haber más maneras. Se piensa cuando toque.
 
@@ -228,7 +228,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Acero y vapor empieza pronto y acaba la última.** La ves pasar desde el principio, y puedes subir y conocer a las dos mitades mucho antes de poder resolver nada.
 - **La carta entre el hielo y la tierra vale en los dos sentidos** (Claude): si llegas antes a la tierra, es un goliat joven quien te pide que les digas a los suyos que está bien, porque él ha dado su palabra de no escribir.
 - **Tu pueblo** se funda con el tercer rango, hacia la 1. Empieza con la madera de las chabolas.
-- **La madera llega en barco** (Claude, por aprobar)**:** el pueblo de la luz y el bosque de la planta dan al mismo golfo, y los leñadores la venden sin que hayas entrado en la ciudad. El pueblo oscuro está entre árboles y no la necesita de fuera.
+- **La madera, de los leñadores del este de la capital.** No hace falta antes (dueño): cuando fundas tu pueblo ya has llegado a la capital, y el bosque lo conoces o te lo dice alguien.
 
 ### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
 
@@ -336,7 +336,7 @@ Propuesta de Claude, por aprobar:
   - **Los elfos los echan,** con tu ayuda: el bosque se cierra. **La madera** la cultivas tú: es lo que te enseñan los elfos, solo a ti.
   - **Ganan los leñadores:** cortan parte de los hijos, y una de las ramas grandes se seca para siempre. Se nota en otras zonas del continente, con campos que dan menos. **La madera** te la dan los leñadores.
 - **Acabe como acabe, hay madera para tu pueblo** (dueño): sin ella no se podría mejorar ni construir. Lo que cambia es de quién viene. El conflicto de los leñadores está aprobado (dueño, 26 de diciembre).
-- **Propuesta de Claude, por hablar:** antes de resolver nada, los leñadores ya te venden madera. Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
+- **Antes de resolver nada, los leñadores ya te venden madera** (Claude). Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
 
 ### La ciudad del viento, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-viento.png`)
 

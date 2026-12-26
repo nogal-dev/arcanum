@@ -64,7 +64,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **Decisiones con consecuencias (dueño, 24 de diciembre).** Es lo que quiere del juego: casi todo se resuelve de varias maneras, y no llegan todas al mismo final. Si lo haces perfecto tiene que notarse, y si lo haces mal, también. Que una zona cambie mucho de sitio, o que haya que elegir qué se pierde, no es una duda: es más trabajo, y ya está. Y que lo malo no siempre lo ofrezca alguien que parece malo.
 
-**De dónde sale cada material, para más adelante (dueño):** la piedra, de la cantera; el hierro y el acero, de la Forja de Ascuas cuando se reabra; la madera, de alguna zona por decidir.
+**De dónde sale cada material, para más adelante (dueño):** la piedra, de la cantera; el hierro y el acero, de la Forja de Ascuas cuando se reabra; la madera, de los leñadores del bosque de la planta, al este de la capital.
 
 ## Sitios con agua y puertos (dueño, 26 de diciembre)
 
@@ -76,7 +76,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | Los muelles de la capital | Río ancho | Decidido (`capital.md`), sin hacer |
 | Tu pueblo, el de la luz | Mar | Decidido, para más adelante (`asentamiento.md`) |
 | Tu pueblo, el oscuro | Río | Decidido, para más adelante (`asentamiento.md`) |
-| La ciudad del agua | Lago, río abajo de la capital | Probable |
+| La ciudad del agua | Mar, en el golfo de la capital | Probable |
 | El de acero y vapor, al sur del volcán | Mar | Solo si la ciudad se instala allí (`ciudades.md`) |
 | Alguno más | | Por pensar, con cada zona nueva |
 
@@ -99,7 +99,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 |---|---|---|
 | El canal grande de la marisma | Entra por el oeste, el lado de Rimewater, y sale al mar por el este | En Rimewater hay un río helado que acaba en su lago y no sale hacia la marisma. **Al rehacerla, que salga:** el lago puede ser donde nace el canal |
 | El río de lava del camino de ceniza | Cruza el mapa de lado a lado | Viene del lago de lava que hay dentro del volcán, bajo la Forja, que rebosa sin explotar (`zona-ceniza.md`). Al hacer el mapa nuevo, dibujar bien por dónde sale, y que acabe en otro lago de lava, en la parte baja del valle (dueño, 26 de diciembre) |
-| El río de la capital | Decidido, sin hacer | Llega al lago de la ciudad del agua, y de allí al mar |
+| El río de la capital | Decidido, sin hacer | Sale al golfo, donde está la ciudad del agua |
 | El río del pueblo oscuro | Decidido, sin hacer | Baja de la montaña de Gallows Crag, sigue en la zona siguiente y acaba en el mar |
 
 ## Un claro para los nómadas en cada zona (aprobado, 26 de diciembre)

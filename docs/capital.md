@@ -27,7 +27,7 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
 Propuesto por Claude sobre eso; el dueño dijo «dale caña» después de leerlo:
 
 - Los dos canales laterales no salen de la ciudad: abajo giran y la rodean por dentro hasta el puerto. Así las barcazas llegan a los talleres y a los pueblos.
-- Fuera, un río ancho, no un lago: el lago se guarda para la ciudad del agua, río abajo.
+- Fuera, un río ancho que sale al golfo, donde está la ciudad del agua.
 - El manantial tiene magia: la ciudad se fundó alrededor de él y las farolas se encienden con su agua. Lo que las apaga está justo debajo, en el corazón de la cloaca. La fuente del mercado y los baños se llenan por tuberías bajo tierra.
 - La base es la casa de la funeraria: a nadie le extraña la ceniza, y los ataúdes llegan en barca sin pasar por la puerta. Es la casa del Círculo de Ceniza en la capital: para sus miembros, refugio y encargos; para el Alba, algo que descubrir y denunciar.
 - En la misión de las farolas todos culpan al Círculo, y no es él.
