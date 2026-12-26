@@ -20,7 +20,7 @@ func _calm() -> void:
 
 
 func _in(what: String, at = null) -> void:
-	await t.from_save("mid", "crag", Vector2(113, 193) * T, {})
+	await t.from_save("mid", "crag", Vector2(113, 193) * T, {"kite": {"state": "done"}})
 	Chick.rehearse(t.main.world, what)
 	await t.step(3)
 	_calm()

@@ -2,6 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.144: la cometa y la gente de La Calma
+
+**Qué trae:** el puente de la sima está caído desde hace once años. Wren, que tiene once y no sabe perder, te grita desde el otro lado con una cometa. Coges el hilo cuando sopla, lo atas al poste y tiras: primero la soga, luego la maroma y luego las tablas, que ponen Ansgar y Brill. A media faena suben criaturas. El puente se queda para siempre, y la gente lo usa: unos días Wren y Mirrie están en Hollowmere, y otros Odo sube a vender. La Calma ya tiene a sus nueve vecinos, sopa, redes para dormir, el muro de los nombres y la fila de cestas.
+
+**Para verlo:** F1, fila «La cometa», siete puntos.
+
+**Lo que decidí yo:**
+- El puente lleva once años caído, los mismos que tiene Wren, y se lo llevó por delante el último que pasó.
+- La lanza de viento trae la cometa sin esperar a la racha; el fuego la quema (ella tiene cuatro).
+- Tirar mientras sopla te hace perder cuerda, pero nunca la misión.
+- La sopa y la cama están fuera, en la plaza y en las redes, porque las casas no se abren.
+- Corin tiene treinta y pocos, así que no vivió la tormenta: su miedo le viene de un padre que lo ataba a la cama.
+
+**Lo que me deja dudas:** si esperar a la racha (cada doce segundos) se hace largo cuando fallas la cometa varias veces.
+
+**De prestado:** los nueve vecinos son modelos de otros sitios con otra ropa; la cometa, el poste, las redes, la olla, el muro y las cestas, dibujados por código.
+
 ## v0.143: el espejo (la cría de viento)
 
 **Qué trae:** la primera misión del Risco. Al acercarte a Odo, una cría blanca y azul, hecha de viento, se lleva un espejo. Le dejas coronas en el suelo, te apartas, y a la tercera se deja tocar y le pones nombre. Te guía hasta cinco espejos que hay que girar para que cada uno mire al siguiente, y la luz abre un camino por la nube que se queda para siempre. El jefe del nido ya solo usa viento.

@@ -319,6 +319,11 @@ func _ready() -> void:
 	box.add_child(gcrow2)
 	gcrow2.add_child(_label(tr("The mirror")))
 	for q in [["Odo's cart", "first"], ["The bird in the meadow", "seen"], ["It lets you near", "hand"], ["The five mirrors", "mirrors"], ["The last mirror", "last"], ["The path through the cloud", "done"]]: gcrow2.add_child(_button(tr(q[0]), func(): _chick(q[1])))
+	var kcrow := HBoxContainer.new()
+	kcrow.add_theme_constant_override("separation", 8)
+	box.add_child(kcrow)
+	kcrow.add_child(_label(tr("The kite")))
+	for q in [["A voice over the chasm", "first"], ["Catching the string", "kite"], ["The rope", "rope"], ["The boards", "boards"], ["The bridge is up", "done"], ["La Calma", "village"], ["Wren in Hollowmere", "down"]]: kcrow.add_child(_button(tr(q[0]), func(): _kite(q[1])))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
@@ -384,6 +389,11 @@ func _smoke(what: String) -> void:
 func _herd(what: String) -> void:
 	close()
 	Herd.rehearse(world, what)
+
+
+func _kite(what: String) -> void:
+	close()
+	Kite.rehearse(world, what)
 
 
 func _chick(what: String) -> void:

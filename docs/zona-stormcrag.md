@@ -223,7 +223,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 | **v0.142** (hecha) | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
 | *(plan)* | Las misiones escritas al detalle (`zona-stormcrag-misiones.md`, propuestas el 26 de diciembre) |
 | **v0.143** (hecha) | El espejo robado, la cría y la luz por la nube |
-| **v0.144** | La Calma, su gente y la cometa |
+| **v0.144** (hecha) | La Calma, su gente y la cometa |
 | **v0.145** | El nido, Ivo y la cadena, con lo de Corin |
 | **v0.146** | Preparar el pueblo y la tormenta |
 | **v0.147** | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |

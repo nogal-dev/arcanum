@@ -29,6 +29,7 @@ Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una 
 |---|---|---|
 | Hollowmere | Tobin, Maren, Pell | misiones; te enseña; su granja en llamas |
 | Los caminos | Corbin, Wenna, Odo, Dunstan, Ilse | el apuro de cada uno (y Odo, los espejos: v0.143) |
+| Los caminos | Wren | la cometa (v0.144) |
 | La Orden Solana | Edric, Brannoc, Thessaly, Solenne | encargos; runas; la página perdida; la Gran maestra |
 | El Círculo de Ceniza | el Contacto, Morrow, Noctis | te lleva allí; encargos; el Archimago |
 | La capital | Wick, Nit, Aldith | las farolas |

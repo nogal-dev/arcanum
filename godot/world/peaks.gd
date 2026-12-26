@@ -300,9 +300,11 @@ func _draw_bridges() -> void:
 			return a + d * u + n * (side + s)
 		var dip := func(u: float) -> float: return exp(-pow((u - on_it) / 34.0, 2)) if on_it > -50 else 0.0
 		# its shadow, only where there is rock to fall on
+		var laid := Kite.laid(i)      # (one of them has been down for years: world/kite.gd)
 		var boards := int(L / 11.5)
 		for j in boards:
 			var u := (j + .5) * L / boards
+			if laid <= 1 - u / L and laid < 1: continue
 			var c := Color(PeaksData.WOOD[(j * 7 + i) % 4]).darkened(.24 * dip.call(u) + .05 * ((j * 5) % 3))
 			var w_ := half - 5 + ((j * 13) % 5) * .7
 			var t := (((j * 11) % 7) - 3) * .012
@@ -316,9 +318,10 @@ func _draw_bridges() -> void:
 		for side in [-1, 1]:
 			var rope := PackedVector2Array()
 			for k in 25: rope.append(at.call(L * k / 24.0, side * (half + 1.5)))
-			_bridges.draw_polyline(rope, Color("#33281a"), 5.0, true)
-			_bridges.draw_polyline(rope, Color("#b59a68"), 2.8, true)
-			for k in range(1, int(L / 27)):
+			if laid >= 0:
+				_bridges.draw_polyline(rope, Color("#33281a"), 5.0, true)
+				_bridges.draw_polyline(rope, Color("#b59a68"), 2.8, true)
+			for k in range(1, int(L / 27) if laid >= 1 else 0):
 				var u := k * 27.0
 				var p: Vector2 = at.call(u, side * (half + 1.5))
 				var fly: Vector2 = (way(p) * (3 + 11 * f) + n * side * 7 + Vector2(sin(w.t * 5 + k), cos(w.t * 4 + k * 2)) * (1 + 2 * f))

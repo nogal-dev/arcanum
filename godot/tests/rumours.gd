@@ -39,6 +39,7 @@ func _data() -> void:
 	await t.from_save("new")
 	var ids := RumourData.RUMOURS.map(func(r): return r.id)
 	t.check(RumourData.RUMOURS.all(func(r): return r.truth.size() > 0 and (r.has("talk") or r.has("say") or r.has("foe") or RumourData.PAPERS.any(func(p): return p.rumour == r.id))), "every rumour has somebody who tells it and something behind it (%d)" % ids.size())
+	t.check(ids.all(func(i): return ids.count(i) == 1), "and a name of its own")
 	t.check(RumourData.PAPERS.all(func(p): return ids.has(p.rumour) and WorldData.ZONES.has(p.zone)), "every paper tells one of them")
 	# what people with a name say is really said somewhere, unless it is only said as news
 	var words := ""
@@ -48,7 +49,7 @@ func _data() -> void:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill", "letter", "favour", "together", "porter", "stone", "orchard"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill", "letter", "favour", "together", "porter", "stone", "orchard", "calma"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:

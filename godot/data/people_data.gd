@@ -9,7 +9,7 @@ class_name PeopleData
 ## Where they stand in the book, in order. Someone in none of these has no page.
 const GROUPS := [
 	["Hollowmere", ["tobin", "maren", "pell"]],
-	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "sanna", "tilde", "marl", "perkin", "wystan", "abel", "gil", "nessa", "halla", "lisle", "cuthbert", "odell", "tansy", "odger", "joss", "aldous", "bryn", "ilse"]],
+	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "sanna", "tilde", "marl", "perkin", "wystan", "abel", "gil", "nessa", "halla", "lisle", "cuthbert", "odell", "tansy", "odger", "joss", "aldous", "bryn", "ilse", "wren"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
 	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter"]],
@@ -48,6 +48,7 @@ const WHERE := {
 	"nessa": "Saltmarsh, the village on stilts",
 	"halla": "Saltmarsh, the house on the hill",
 	"ilse": "Rimewater, near the well",
+	"wren": "Galecrag, by the chasm or in La Calma",
 	"porter": "Sunward Tower, at the door",
 	"master": "Sunward Tower, first floor up",
 	"artificer": "Sunward Tower, the workshop",
@@ -76,6 +77,7 @@ const WHERE_UNKNOWN := "who knows"
 const WHO := {
 	"tobin": [["", "Looks after the valley's roads. When something goes wrong out there, I'm the one who gets asked."], ["done:q4", "Says I have done more for this valley than anyone could ask. Still tells me to take care."]],
 	"maren": [["", "Hollowmere's old teacher. Shows you what she knows and sends you out to learn the rest."], ["tale", "Her first spell was the same as mine. It went badly for her too."]],
+	"wren": [["", "She's eleven, she lives above the clouds, and she can't lose. She waited three weeks by the chasm with a kite."], ["done:kite", "She threw the string that the bridge hangs from. She was over it before the last board was down."]],
 	"pell": [["", "Has a farm in Hollowmere. We met the day the house caught fire."]],
 	"wenna": [["", "Works a field beside the Cinder Road, where nobody else would sow."]],
 	"corbin": [["", "A carter. Crosses the Saltmarsh with a mule and whatever the cart will hold."]],
@@ -206,6 +208,7 @@ const QUESTS := {
 	"wheel": ["The valley's door can be shut from inside the Forge. He knows where the wheel is.", "The river of lava has gone out. He heard a goat."],
 	"spill": ["The lava is going to come down the whole valley, and nobody stops it. He says when.", "The great night came, and went. He has stopped counting."],
 	"smoke": ["By the valley door there's an iron post with rings. He wants to know how many are dry.", "One ring was dry, like that night. It's going to come again, and he'll hear it first."],
+	"kite": ["There's a girl on the far side of the chasm with a kite. I have to catch its string.", "There's a bridge over the chasm. She won't stop counting its boards."],
 	"mirror": ["Something takes his mirrors, and it isn't the hawks. I saw it: it's made of wind.", "His mirrors are up on the rocks of the pines, looking at each other. He says to leave them there."],
 	"spout": ["The great spout has gone still. He says it's leaking out by four small mouths, and that they have to be stopped while they're quiet.", "It has come up again. He listens to it with his eyes shut."],
 	"flow": ["The lava is coming down the old bed to her farm. There are three hollows on its way to lead it into.", "It came, and it stopped. She doesn't know where to drive in next year's stake."],
@@ -372,6 +375,8 @@ const LOG := {
 	"letter_wenna": ["I gave her the letter", "She has cut that year again, and put it where it was missing."],
 	"letter_bryn": ["I gave him the letter", "He read it twice, and asked who else had seen it."],
 	"out": ["He climbed the irons", "I gave him my arm. He didn't say anything for a good while."],
+	"kite": ["A voice over the chasm", "She asked me whether I could catch things, before she asked who I was."],
+	"kite_done": ["First", "She crossed the bridge as if it had always been there. Eleven years they had been meaning to do it."],
 	"mirror": ["Another mirror gone", "He was still shaking his fist at the hawks, and it was already over the meadow with it."],
 	"mirror_done": ["The mirrors look at each other", "Five of his, in a row, as far as the cloud. He has forgiven the hawks."],
 	"spout": ["The big one has gone still", "He made me step back before he said good morning."],

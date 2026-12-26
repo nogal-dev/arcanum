@@ -315,7 +315,7 @@ func _process(dt: float) -> void:
 			Run.book_pages -= 1
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
-	var hold = Grip.facing()
+	var hold = Grip.facing() if not Kite.glancing() else -PI / 2
 	_look.rotation = (hold if hold != null else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
@@ -358,7 +358,7 @@ func _carry_book(dt: float, held: bool) -> void:
 func _pick_pose(dt: float) -> void:
 	var want := pose
 	var v := pose_var
-	if Grip.busy():
+	if Grip.busy() or Kite.glancing():
 		# both hands on it (Cartographer v997), one and then the other a little ahead as you step
 		want = "carry" if Grip.carrying() else "push"
 		_hand_step = 0.0 if position.distance_to(_hand_at) < .2 else _hand_step + dt

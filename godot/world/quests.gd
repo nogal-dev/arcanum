@@ -123,6 +123,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not favour.is_empty(): return favour
 	var smoke := SmokeTalk.talk(npc_id, n, close, reopen)
 	if not smoke.is_empty(): return smoke
+	var calma := Calma.talk(npc_id, n, close, reopen)
+	if not calma.is_empty(): return calma
 	var bird := Chick.talk(npc_id, n, close, reopen)
 	if not bird.is_empty(): return bird
 	var camp := CampTalk.talk(npc_id, n, close, reopen)

@@ -7,7 +7,7 @@ extends "res://tests/beacon_play.gd"
 func run(runner) -> void:
 	t = runner
 	TranslationServer.set_locale("es" if OS.get_cmdline_user_args().has("es") else "en")
-	await t.from_save("mid", "crag", Vector2(134, 194) * 48.0, {"troubles": {"fogroad": {"state": "done", "at": 0, "el": "wind", "fit": "good"}}})
+	await t.from_save("mid", "crag", Vector2(134, 194) * 48.0, {"kite": {"state": "done"}, "troubles": {"fogroad": {"state": "done", "at": 0, "el": "wind", "fit": "good"}}})
 	await t.step(5)
 	_clear()
 	await _walk(Vector2(116.5, 194.6) * 48.0, func(): return Chick.state() != "", 40)

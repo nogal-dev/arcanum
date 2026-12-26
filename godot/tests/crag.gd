@@ -13,7 +13,7 @@ func run(runner) -> void:
 
 
 func _in(at: Vector2, calm := true) -> void:
-	await t.from_save("mid", "crag", at * T, {"troubles": {"fogroad": {"state": "done", "at": 0, "el": "wind", "fit": "good"}}})
+	await t.from_save("mid", "crag", at * T, {"kite": {"state": "done"}, "troubles": {"fogroad": {"state": "done", "at": 0, "el": "wind", "fit": "good"}}})
 	for e in Run.E: e.queue_free()
 	Run.E.clear()
 	await t.step(5)

@@ -139,6 +139,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Hermit.murmur(zone)
 	Flow.lay(self, zone)
 	Spout.lay(self, zone)
+	Kite.lay(self, zone)
+	Calma.lay(zone)
 	Chick.lay(self, zone)
 	Smoke.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
@@ -209,7 +211,7 @@ func _physics_process(dt: float) -> void:
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
 	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
-	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing() or Chick.glancing()
+	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing() or Chick.glancing() or Kite.glancing()
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -236,7 +238,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy():
+	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Kite.holds():
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4: Spells.release(i)
 	else:
@@ -303,6 +305,8 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Flow.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Spout.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Chick.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Kite.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Calma.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Favour.near(player.position)
 	if Run.talk_to == "": Run.talk_to = AshSecrets.near(player.position)
@@ -385,6 +389,7 @@ func _physics_process(dt: float) -> void:
 	QuarrySecrets.update(dt)
 	Peaks.update(dt)
 	Chick.update(dt)
+	Kite.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -392,7 +397,7 @@ func _process(dt: float) -> void:
 	Artifacts.real(dt / Engine.time_scale)
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away() + Kite.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt

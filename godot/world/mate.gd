@@ -126,7 +126,7 @@ static func pic(who: String, pose: String) -> Texture2D:
 	var f := "%s-%s" % [who, pose] if pose != "" else who
 	if not _pics.has(f):
 		_pics[f] = null
-		for place in ["quarry", "marsh", "farm"]:
+		for place in ["quarry", "marsh", "farm", "calma"]:
 			var path := "res://assets/people/%s/%s.png" % [place, f]
 			if ResourceLoader.exists(path): _pics[f] = load(path)
 	return _pics[f]
