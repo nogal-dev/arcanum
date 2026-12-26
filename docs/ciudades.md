@@ -22,7 +22,7 @@
 ### Las que no tenían sitio
 
 - **Fuego: la ciudad que se cuece a sí misma.** Un pueblo de alfareros hace sus casas de barro crudo y luego les prende fuego por dentro, y salen duras y vidriadas, como un cacharro del horno. Cada año se cuece un barrio nuevo y es la fiesta grande. Casas redondas, de colores que brillan. Fuego que construye, no que destruye. **Al dueño le convence** (26 de diciembre), y añade la misión: ayudas a construir algunas casas del barrio nuevo y al final te piden a ti el conjuro que lo prende entero. Propuestas de Claude: la casa mal hecha se raja delante de todos; el color queda según cómo lo cociste; y justo antes de lanzarlo ves que hay alguien dentro.
-- **Rayo: la ciudad del espejo.** Una llanura de sal enorme y lisa, con un dedo de agua encima que refleja el cielo. Hay tormenta casi siempre, y en medio, torres altas de metal que cazan los rayos y los guardan. De noche se ve doble, arriba y abajo. Como el Salar de Uyuni. Boceto en `ciudad-espejo.png`; explicado al dueño, sin decidir. En el juego se camina sobre el reflejo del cielo, y ahí se vería la isla flotante entera por primera vez.
+- **Rayo: la ciudad del espejo.** Una llanura de sal enorme y lisa, con un dedo de agua encima que refleja el cielo. Hay tormenta casi siempre, y en medio, torres altas de metal que cazan los rayos y los guardan. De noche se ve doble, arriba y abajo. Como el Salar de Uyuni. Boceto en `ciudad-espejo.png`; **al dueño le parece bien** (26 de diciembre). En el juego se camina sobre el reflejo del cielo, y ahí se vería la isla flotante entera por primera vez.
 
 ### Un detalle para las del dueño
 
