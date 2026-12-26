@@ -215,7 +215,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 - **El suministro trae el material y la persona trae la mano.** Con la piedra de la cantera ya se construye en piedra. Con Dunstan, además, se hace lo que solo sabe hacer él. Así, perder a alguien nunca deja el pueblo atascado.
 - **Los cinco encargos de los talleres también cuentan.** Tejas de Madda, cristales de Ilvo, hilo de cobre de Yorre, una campana de Ottar. Ya están en el juego y cada uno se vería en las casas.
 - **En el pueblo oscuro no te la regalan.** La cantera ya tiene previsto un final en el que te quedas con la parte del jefe de los bandidos (`zona-cantera.md`): esa sería su piedra.
-- **La madera hace falta la primera.** Al principio se puede tirar de lo que dejaron los forajidos: las chabolas que se desmontan, sus empalizadas y sus carros. Los leñadores no tienen sitio todavía: hay que pensar en qué zona van.
+- **La madera hace falta la primera.** Al principio se puede tirar de lo que dejaron los forajidos: las chabolas que se desmontan, sus empalizadas y sus carros. Los leñadores están en la linde del bosque de la ciudad de la planta (`ciudades.md`), y acabe como acabe su conflicto hay madera (dueño, 26 de diciembre). **Por ver:** esa ciudad queda lejos, y tu pueblo la necesita pronto; o su pueblo se alcanza antes que la ciudad, o hace falta un primer suministro más cerca.
 
 ### Lo que haces tú (idea del dueño, 24 de diciembre)
 
@@ -383,7 +383,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - Que Gallows Crag, cuando le toque, deje hueco para otra zona al otro lado de la montaña.
 - Que haya un río junto a la zona nueva de Gallows Crag, y mar junto al pueblo del camino de la piedra (dueño, 26 de diciembre).
 - Que Dunstan pueda irse de la cantera sin romper nada: Jory, preparado para quedarse.
-- Que haya un bosque con leñadores en alguna de las zonas.
+- Si hace falta un primer suministro de madera más cerca que los leñadores de la ciudad de la planta.
 - Al escribir a cada persona nueva, preguntarse si un día vendría a vivir contigo, y por qué.
 
 ## Por decidir (dueño)

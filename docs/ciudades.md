@@ -305,9 +305,11 @@ Propuesta de Claude, por aprobar:
   - **La desatascaste:** el fuego ya no compra leña. El bosque respira, pero los leñadores se han quedado sin trabajo por tu culpa, y los elfos quieren echarlos.
   - **Sigue atascada:** cada mes se corta más, y ya van por los primeros hijos del árbol gigante. Hasta ahora cortaban bosque corriente, y los elfos protestaban y nada más. Esto no lo van a consentir.
 - **Objetivo final: que se acabe la pelea por la linde** (el cómo, sin definir):
-  - **Un acuerdo:** los elfos enseñan a los de fuera a hacer crecer árboles, algo que nunca han querido enseñar a nadie. Los tocones vuelven a ser bosque, y los leñadores viven de cuidarlo.
-  - **Los elfos los echan:** el bosque se cierra, y la madera falta en otros sitios.
-  - **Ganan los leñadores:** cortan parte de los hijos, y una de las ramas grandes se seca para siempre. Se nota en otras zonas del continente, con campos que dan menos.
+  - **Un acuerdo:** los elfos enseñan a los de fuera a hacer crecer árboles, algo que nunca han querido enseñar a nadie. Los tocones vuelven a ser bosque, y los leñadores viven de cuidarlo. **La madera** te la mandan ellos, sin que los elfos se enfaden.
+  - **Los elfos los echan,** con tu ayuda: el bosque se cierra. **La madera** la cultivas tú: es lo que te enseñan los elfos, solo a ti.
+  - **Ganan los leñadores:** cortan parte de los hijos, y una de las ramas grandes se seca para siempre. Se nota en otras zonas del continente, con campos que dan menos. **La madera** te la dan los leñadores.
+- **Acabe como acabe, hay madera para tu pueblo** (dueño): sin ella no se podría mejorar ni construir. Lo que cambia es de quién viene. El conflicto de los leñadores está aprobado (dueño, 26 de diciembre).
+- **Propuesta de Claude, por hablar:** antes de resolver nada, los leñadores ya te venden madera. Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
