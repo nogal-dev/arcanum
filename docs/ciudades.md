@@ -238,7 +238,7 @@ Propuesta de Claude, por aprobar:
 - **En el juego:** por fuera se ve en la zona donde esté parada, ocupando un lado del mapa. Se sube por una rampa y dentro es su propio mapa, que cambia un poco según esté parada o de viaje.
 - **Objetivo final** (aprobado; el cómo, sin definir)**: que cambie de rumbo por primera vez.** Lo de una aldea en medio no se sostiene (dueño): la ciudad lleva décadas dando la misma vuelta, así que ahí no puede aparecer un pueblo de repente.
   - **El mineral no se acaba, y no lo sacan ellos** (dueño): lo extraen los de Tierra, que están allí por una veta sin fin. Los de acero y vapor lo trabajan.
-  - **El motivo queda por pensar.** Aparcado, abajo.
+  - **El motivo:** el daño que hace por donde pasa (abajo, «La misión grande de acero y vapor»).
 
 ### La ciudad de la arena, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-arena.png`)
 
@@ -406,24 +406,46 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 
 **Lo del volcán, aclarado:** los de la tierra saben de sobra que los temblores de hace sesenta años eran del túnel: comercian con esa ciudad y la vieron excavarlo. **Lo que no saben es lo que pasó al otro lado de la cordillera:** que esa misma noche se quedó enterrado un pueblo. Eso solo lo saben, y lo callan, unos pocos de acero y vapor.
 
-### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
+### Acero y vapor: lo que se descartó
 
-**Se piensan los últimos.** Lo que se probó y no se sostiene, para no repetirlo:
+Lo que se probó y no se sostiene, para no repetirlo:
 
 - **Una aldea en medio de la ruta:** la ciudad lleva décadas dando la misma vuelta.
 - **Que se acabe el mineral:** lo extraen los de Tierra, de una veta sin fin. Los de acero y vapor no extraen, trabajan.
 - **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
-
 - **Que cada paso por el túnel empeore el volcán y Tierra no sepa de dónde vienen los temblores:** comercian con esa ciudad, claro que lo saben (dueño). Además, la lava ya se arregla en el camino de ceniza, mucho antes.
 
-**Otra idea para el final de acero y vapor** (de Claude, por hablar): **que la ciudad responda por lo que hizo.** El daño fue una vez, hace sesenta años. Ni el túnel ni el mineral cambian.
+### La misión grande de acero y vapor (idea del dueño, 26 de diciembre; recorrido en `ciudad-acero-ruta.png`)
 
-- **Lo que se calla:** la noche que excavaron el túnel, al otro lado se enterró Vegahonda. Los que llevaban la ciudad se enteraron después y arrancaron esa página del cuaderno de ruta. El resto de la ciudad no lo sabe, y en la ceniza Aldous lleva sesenta años creyendo que la culpa fue suya.
-- **Finales:**
-  - **Lo cuentan y van.** La ciudad se sale de su ruta por primera vez, entra en el valle por el sur, desentierra Vegahonda con sus taladros y vuelve a encender la Forja. Luego sigue su vuelta de siempre.
-  - **Te callas a cambio de algo.** La Forja la abren igual, pero nadie dice por qué han venido, y Aldous muere creyendo que fue él.
-  - **Se lo cuentas a los de la ceniza.** Aldous descansa, pero no quieren ver a esa ciudad allí: ni se desentierra el pueblo ni se abre la Forja.
-- **Por mirar:** el último final te deja sin el hierro de la Forja; tendría que salir de otro sitio.
+**Del dueño:**
+
+- **Son dos ciudades en una,** así que su misión principal es más larga que las demás y usa todo el recorrido, no un solo sitio.
+- **El problema es la propia ciudad:** es tan grande y pesa tanto que lleva años estropeando los sitios por donde pasa.
+- **Tierra:** los temblores resquebrajan la roca, y allí lo saben. Unos están enfadados y quieren que pare o que no vuelva a pasar. Otros viven de comerciar con ella, y creen que no va a dejar de moverse digan lo que digan.
+- **Agua:** coge muchísima del mar y puede que tire desechos. Los de la ciudad del agua llevan años viendo el mar cada vez peor.
+- **Arena:** quizá también, porque pasa cerca.
+- **Un final: se instala en un sitio** y manda convoyes pequeños, como trozos de ciudad que no pesan tanto, por la ruta de siempre. Sigue comerciando y se arregla con todos.
+- **Otro final: no se reconcilia con nadie** y sigue moviéndose, y puede acabar en una catástrofe.
+
+**Cómo lo hila Claude (propuesta, por hablar):**
+
+- **Por qué no ha parado nunca:** necesita mineral, piedra y agua, y no están juntos en ningún sitio. Si para, se muere. Los convoyes son justo lo que lo resuelve.
+- **Por qué nadie la ha parado:** cada sitio conoce su daño y sabe de quién es, pero cree que es el único. La ciudad paga a los que se quejan y sigue. Tú has estado en todos, y eres quien puede juntarlos.
+- **El daño en el desierto:** el agua llega a los pozos por pasos bajo tierra, y el peso los hunde. Los pozos más cercanos a la ruta están ciegos aunque vuelva a llover. A los nobles les viene bien: cada pozo ciego hace más caros los suyos.
+- **Dentro, cada mitad culpa a la otra:** los del vapor dicen que el peso es de los hornos; los del acero, que quien ensucia el mar son las calderas.
+- **Vegahonda es la prueba de que no es nuevo.** La página arrancada del cuaderno de ruta cuenta lo que pasó hace sesenta años y que lo taparon. Es lo que hace cambiar de idea a la gente de la propia ciudad.
+- **Los pasos:**
+  1. **Subes,** y te ganas a las dos mitades por separado.
+  2. **Das la vuelta con ella.** En cada parada ves el daño, y decides si haces algo y de parte de quién te pones. Lo que hayas hecho antes en esas ciudades cuenta.
+  3. **Encuentras la página.**
+  4. **La reunión, dentro de la ciudad.** Viene gente de los sitios que hayas convencido, y según quién esté se puede llegar a un final o a otro.
+- **Los finales:**
+  - **Se instala.** Hace falta haber convencido a los tres sitios y a las dos mitades. Hace un último viaje, contigo encima.
+  - **Cambia la ruta a medias.** Deja en paz a los que llevaste a la reunión, y los demás siguen pagándolo.
+  - **Sigue igual,** porque no convences a nadie o porque te callas a cambio de algo. En uno de sus pasos se hunde parte del túnel y de las salas de la ciudad de la tierra. Muere gente, y la ciudad se queda atrapada dentro: acaba parada igual, pero rota.
+- **Dónde se instala:** entre el volcán y el mar del sur, sobre lava fría. No vive nadie, tiene mar para las calderas, y al lado están la Forja y el pueblo que enterró. Reabren la Forja y ayudan a desenterrar Vegahonda. Es además la zona difícil que se había dejado abierta: el último viaje sería abrirse paso por ella, y deja hecho el camino al este.
+- **Lo que no se pierde:** la feria con la isla del viento la hacen los convoyes, y se viaja en ellos igual que antes en la ciudad.
+- **Con cuidado:** que la cúpula del agua encoja no es culpa de esta ciudad, eso ya tiene su causa. Y quieta también necesita agua: menos, y tiene que devolverla limpia, o solo se mueve el problema de sitio.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
