@@ -284,10 +284,7 @@ Propuesta de Claude, por aprobar:
 **Del dueño (26 de diciembre):**
 
 - **En el centro, un árbol gigante,** parte de la fuente de la vida del continente. Los elfos están allí sobre todo para protegerlo.
-- **Lleva un nombre de árbol de leyenda,** por elegir. **Se forma juntando finés y galés** (dueño), los idiomas reales que inspiraron los élficos conocidos, para no usar los inventados por otros.
-  - **Del dueño: Juuryntaf** (*juuri*, raíz en finés, y *cyntaf*, primera en galés).
-  - **De Claude, por hablar:** Eloreithyn (*elo*, vida, y *gwreiddyn*, raíz, con la «dd» escrita «th», que es como suena), Salhynaf (*salo*, bosque, y *hynaf*, el más anciano), Yurhynaf (*juuri*, raíz, y *hynaf*), Valonaid (*valo*, luz, y *enaid*, alma).
-  - **Descartado, Elderwen** (dueño): se lee como el inglés *elder* y suena simple. **Que no se vea dentro una palabra inglesa conocida.**
+- **El árbol se llama Eloreithyn** (elegido por el dueño): *elo*, vida en finés, y *gwreiddyn*, raíz en galés, con la «dd» escrita «th», que es como suena. **Los nombres élficos se hacen así** (dueño): juntando finés y galés, los idiomas reales que inspiraron los élficos conocidos, y sin que se vea dentro una palabra inglesa conocida.
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
 - **El tronco son varios troncos enormes que se trenzan en uno.**
 - **La ciudad va por alturas:**
@@ -313,6 +310,20 @@ Propuesta de Claude, por aprobar:
   - **Ganan los leñadores:** cortan parte de los hijos, y una de las ramas grandes se seca para siempre. Se nota en otras zonas del continente, con campos que dan menos. **La madera** te la dan los leñadores.
 - **Acabe como acabe, hay madera para tu pueblo** (dueño): sin ella no se podría mejorar ni construir. Lo que cambia es de quién viene. El conflicto de los leñadores está aprobado (dueño, 26 de diciembre).
 - **Propuesta de Claude, por hablar:** antes de resolver nada, los leñadores ya te venden madera. Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
+
+### La ciudad del viento, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-viento.png`)
+
+- **Una isla grande y otras pequeñas alrededor, sueltas en el aire.** Está hecha para quien vuela: sin puentes ni escaleras, y con torres a las que se entra por arriba. Al que va a pie le recuerda a cada paso que allí sobra.
+- **Entre un trozo y otro hay corrientes de viento.** Tú no vuelas: cruzas con ellas o conjurando un paso, como en los abismos de Stormcrag.
+- **En el centro de la isla grande hay un hueco** por el que se ve el suelo pasar, y por ahí bajan las cestas para comerciar.
+- **La pista que se ve andando:** unos pocos puentes nuevos, tapados con telas de fiesta. Si preguntas, son adornos. Son para los que no pueden volar.
+- **Por qué nacen cada vez más sin poder volar:** son pocos y llevan siglos casándose solo entre ellos.
+- **Antes, a quien nacía así lo echaban abajo.** Ahora son tantos, y de familias tan importantes, que los esconden.
+- **Los que echaron viven al pie de las torres de la ciudad del rayo,** donde para la isla. Han tenido hijos con gente de fuera, y **algunos de esos hijos vuelan.** Arriba nadie lo sabe.
+- **Objetivo final: que la isla deje de esconder a los suyos y vuelvan los que echó** (el cómo, sin definir):
+  - **Se cuenta y se acepta:** vuelven los de abajo, se quitan las telas y se hacen puentes de verdad. Con el tiempo puede subir gente de otras razas.
+  - **Guardas el secreto:** las familias nobles te lo pagan y te reciben de invitado. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
+  - **Los de abajo suben a la fuerza,** con tu ayuda: se quedan con la isla, y los nobles que no lo aceptan se van o caen.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
