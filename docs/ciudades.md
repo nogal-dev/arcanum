@@ -311,15 +311,20 @@ Propuesta de Claude, por aprobar:
 - **Acabe como acabe, hay madera para tu pueblo** (dueño): sin ella no se podría mejorar ni construir. Lo que cambia es de quién viene. El conflicto de los leñadores está aprobado (dueño, 26 de diciembre).
 - **Propuesta de Claude, por hablar:** antes de resolver nada, los leñadores ya te venden madera. Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
 
-### La ciudad del viento, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-viento.png`)
+### La ciudad del viento, por dentro (al dueño le gusta la idea, 26 de diciembre; boceto en `ciudad-viento.png`)
 
-- **Una isla grande y otras pequeñas alrededor, sueltas en el aire.** Está hecha para quien vuela: sin puentes ni escaleras, y con torres a las que se entra por arriba. Al que va a pie le recuerda a cada paso que allí sobra.
+- **Una isla grande en el centro y tres alrededor, en triángulo** (dueño), con alguna islita muy pequeña suelta. Está hecha para quien vuela: sin puentes ni escaleras, y con torres a las que se entra por arriba. Al que va a pie le recuerda a cada paso que allí sobra.
 - **Entre un trozo y otro hay corrientes de viento.** Tú no vuelas: cruzas con ellas o conjurando un paso, como en los abismos de Stormcrag.
 - **En el centro de la isla grande hay un hueco** por el que se ve el suelo pasar, y por ahí bajan las cestas para comerciar.
 - **La pista que se ve andando:** unos pocos puentes nuevos, tapados con telas de fiesta. Si preguntas, son adornos. Son para los que no pueden volar.
 - **Por qué nacen cada vez más sin poder volar:** son pocos y llevan siglos casándose solo entre ellos.
 - **Antes, a quien nacía así lo echaban abajo.** Ahora son tantos, y de familias tan importantes, que los esconden.
-- **Los que echaron viven al pie de las torres de la ciudad del rayo,** donde para la isla. Han tenido hijos con gente de fuera, y **algunos de esos hijos vuelan.** Arriba nadie lo sabe.
+- **Los que echaron tienen un pueblo propio** (dueño), pequeño y algo escondido. Se han ido juntando allí todos los que los alados despreciaron.
+  - **Viven aparte del resto:** a los alados se les tiene rencor por racistas, y a ellos también, aunque los echaran, porque son de su raza.
+  - **Casi solo viven ellos.** Como mucho llega alguna raza de comerciantes.
+  - **Puedes encontrarte a alguno suelto** en las ciudades por las que pasa la isla.
+  - **Dónde** (propuesta de Claude, en `continente-boceto.png`): en los acantilados del este, detrás del desierto. Nadie pasa por allí, la isla sí, por encima, en cada vuelta, y los que llegan a vender son los vulpinos y la gente serpiente de la ciudad de la arena.
+- **Algunos de sus hijos vuelan** (propuesta de Claude): en el pueblo se mezclan familias que arriba nunca se habrían casado. En la isla nadie lo sabe.
 - **Objetivo final: que la isla deje de esconder a los suyos y vuelvan los que echó** (el cómo, sin definir):
   - **Se cuenta y se acepta:** vuelven los de abajo, se quitan las telas y se hacen puentes de verdad. Con el tiempo puede subir gente de otras razas.
   - **Guardas el secreto:** las familias nobles te lo pagan y te reciben de invitado. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
