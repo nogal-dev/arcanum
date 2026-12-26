@@ -109,7 +109,22 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 - **Agua: gente del agua, con cara humana** (dueño). No cabeza de pez ni cola de sirena: dos piernas y rostro de persona, con escamas por el cuerpo, branquias, y aletas de membrana a los lados de la cabeza, donde irían las orejas.
   - Propuesta de Claude: como el juego se ve desde arriba, lo que los distingue es la silueta. Que las aletas de la cabeza sobresalgan bien, con otras en los antebrazos y quizá una cresta en vez de pelo. Escamas con brillo en hombros y brazos. Varios colores, como los peces: verdes, azules, coral y algunos con rayas.
-- **Tierra: enanos. Planta: elfos** (dueño, ya existen).
+- **Una ciudad puede tener varias razas, y una raza vivir en varias ciudades** (dueño).
+- **Tierra:** enanos. **Planta:** elfos, y también tendrían sentido gnomos y medianos. **Acero y vapor:** tendrían sentido enanos (dueño).
+
+Propuesta de Claude para las demás, sin aprobar:
+
+| Ciudad | Quién | ¿Hay que dibujarla? |
+|---|---|---|
+| Fuego | Orcos alfareros, y humanos | No |
+| Hielo | Gente muy grande y pálida, tipo goliat, y enanos que suben de la ciudad de debajo | Los grandes, sí |
+| Viento | Gente con plumas en lugar de pelo y en los antebrazos, cara humana y sin alas: llevan siglos sin volar | Sí |
+| Rayo | Humanos sobre todo, con cicatrices de rayo en forma de rama que se heredan o se ganan | Solo las marcas |
+| Arena | Humanos y medianos, y gente de orejas grandes, como el zorro del desierto | Los de las orejas, sí |
+| Acero y vapor | Enanos, y gnomos | Los gnomos, sí |
+| Capital | De todas, en el barrio de los pueblos | No |
+
+El Cartógrafo dibuja hoy a gente humana, enana, elfa, orca y mediana.
 
 ## Por hablar
 
