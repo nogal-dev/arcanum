@@ -62,6 +62,10 @@ Propuesta de Claude:
 - **Al revés, en el lado oscuro,** la torre de los buenos podría caer también. Sin decidir.
 - **El barrio destrozado de la capital** se reconstruye con ayuda de los sitios a los que ayudaste.
 
+## De dónde salió el ser (aprobado, 26 de diciembre)
+
+Cayó del cielo en la esquina suroeste del continente, dentro de una piedra que hoy está abierta y vacía: **la Estrella Hueca,** el santuario de la oscuridad. Los primeros de la Vela lo persiguieron y lo encerraron donde hoy está la capital (`religion.md`).
+
 ## Con qué encaja de lo que ya hay
 
 - **El poder de los jefes ya se escapa.** Decidido el 21 de diciembre: al morir un señor de mazmorra, su maná estalla, tú te quedas una parte y el resto se esparce por el mundo. Por eso las criaturas se hacen más fuertes con cada sello. Solo falta decir quién se bebe la mayor parte.

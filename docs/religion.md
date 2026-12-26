@@ -38,7 +38,7 @@ Hila lo de la sección siguiente en una sola historia. Boceto en `religion-vela.
 - **El santuario de la luz es la catedral** (dueño). El Sol Hundido se quita.
 - **El de la oscuridad es otro sitio, en algún punto del continente** (dueño). En el sótano de la catedral solo hay libros guardados: no es el santuario.
 
-### El santuario de la oscuridad: la Estrella Hueca (propuesta de Claude, por hablar)
+### El santuario de la oscuridad: la Estrella Hueca (de Claude, aprobada por el dueño el 26 de diciembre)
 
 - **Qué es:** el sitio donde cayó del cielo lo que hoy duerme bajo la capital. Un cráter, y en el centro una piedra enorme, negra y abierta por dentro: hueca, porque lo que traía salió. De ahí el nombre.
 - **Dónde:** en la esquina suroeste del continente, más allá de Gallows Crag. Es el punto de tierra más lejano de la capital, y ahora está vacío en el mapa.
