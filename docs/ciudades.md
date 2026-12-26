@@ -271,7 +271,10 @@ Propuesta de Claude, por aprobar:
 - **También sirve con la cúpula en pie,** para salir a los barrios que se han quedado fuera, incluso antes de terminar las misiones.
 - **Se aprende seguramente a mitad de las misiones de la ciudad.**
 - **Propuesta de Claude, por hablar:** el orden sale solo. Los magos repiten el conjuro de memoria y no sabrían hacerlo pequeño; con el libro de los monjes, sí. Y la criatura vive fuera de la cúpula, así que hace falta la burbuja para ir a por ella: primero el libro, luego la burbuja y al final la criatura, para quien quiera el núcleo.
-- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia, y si sirve en otras aguas del mundo o solo en el golfo.
+- **Sirve también en otras aguas del mundo** (dueño), no en todas: solo en ciertas zonas de un lago grande, del mar y sitios así. Sin la burbuja no se puede entrar en ellas.
+- **Tiene que verse dónde se puede y dónde no** (dueño): por ejemplo, el agua un poco más clara donde puedes meterte. Se diseña cuando toque la burbuja.
+- **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
+- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
