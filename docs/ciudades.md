@@ -117,6 +117,13 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
   - **Por eso viven en una ciudad flotante:** nadie más puede llegar por sus propios medios. Hace falta algo que te permita volar hasta allí, o que te lleve un alado.
   - Propuesta de Claude: a quien pierde las alas o nace sin poder volar lo echan abajo, y esa persona es quien te cuenta que la ciudad existe y quizá cómo subir. Tres maneras de subir: que te lleve un alado, volar con magia de viento muy dominada, o algo que te haga volar. Según cómo llegues te reciben de una manera: de invitado, de intruso o de alguien que ha hecho lo que ellos creían imposible.
 
+- **Arena: un pueblo sobre todo de razas antropomorfas de animales** (dueño). Dos seguras, las dos de comerciantes:
+  - **Vulpinos,** gente zorro, como el fénec del desierto: bajitos, orejas largas en punta, cola peluda y pelo color arena. Amables «entre comillas» con todo el mundo.
+  - **Gente serpiente:** escamas color arena y ojos de serpiente. Tienen fama de mercaderes maliciosos. **Puede ser un estigma:** conoces a algunas que son buenas y te das cuenta de que es solo lo que se dice de ellas.
+  - No le importa que sean muchos dibujos; puede ser de las últimas ciudades.
+  - Propuesta de Claude: que quien de verdad te engañe allí sea un vulpino encantador, y quien te avise, una serpiente de la que todos te dijeron que no te fiaras. Y una tercera raza, chacales, como guardias de la ciudad y de sus muertos. Sin aprobar.
+  - Por decidir: cara humana con rasgos de animal, como la gente del agua, o cabeza de animal.
+
 **Reparto propuesto por Claude;** al dueño le va pareciendo bien (26 de diciembre), sin cerrar:
 
 | Ciudad | La mayoría | También viven | Por qué |
@@ -129,10 +136,10 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 | Acero y vapor | Enanos y gnomos, a medias | Orcos en los hornos | Los enanos llevan el acero y los gnomos el vapor |
 | Planta | Elfos | Medianos y gnomos | Los elfos cuidan el bosque; los medianos, los huertos y la cocina |
 | Rayo | Humanos | Un poco de todos | Se va allí a cazar rayos. Cicatrices en forma de rama |
-| Arena | Gente de orejas grandes, como el zorro del desierto | Humanos y medianos | Oyen moverse las dunas y guían las caravanas |
+| Arena | Vulpinos y gente serpiente | Algún humano y mediano de paso | Los vulpinos oyen moverse las dunas y guían las caravanas |
 | Capital | Humanos | Todas | Es donde se cruzan |
 
-**Para pedir al Cartógrafo, por orden:** gnomos, gente del agua, alados, gente de orejas grandes y goliats. Hoy dibuja a gente humana, enana, elfa, orca y mediana.
+**Para pedir al Cartógrafo, por orden:** gnomos, gente del agua, alados, goliats, y al final vulpinos y gente serpiente. Hoy dibuja a gente humana, enana, elfa, orca y mediana.
 
 - **Goliats:** humanos enormes, de dos metros y medio, anchos, de piel gris o azulada muy clara, con marcas oscuras en la piel y poco pelo. Desde arriba se reconocen por el tamaño.
 - **Alados:** cara humana, alas plegadas a la espalda, y plumas en lugar de pelo. Desde arriba se ven las alas enteras: harán falta plegadas y abiertas.
