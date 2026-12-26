@@ -112,19 +112,28 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 - **Una ciudad puede tener varias razas, y una raza vivir en varias ciudades** (dueño).
 - **Tierra:** enanos. **Planta:** elfos, y también tendrían sentido gnomos y medianos. **Acero y vapor:** tendrían sentido enanos (dueño).
 
-Propuesta de Claude para las demás, sin aprobar:
+- **Viento: alados** (dueño). Con alas de verdad.
 
-| Ciudad | Quién | ¿Hay que dibujarla? |
-|---|---|---|
-| Fuego | Orcos alfareros, y humanos | No |
-| Hielo | Gente muy grande y pálida, tipo goliat, y enanos que suben de la ciudad de debajo | Los grandes, sí |
-| Viento | Gente con plumas en lugar de pelo y en los antebrazos, cara humana y sin alas: llevan siglos sin volar | Sí |
-| Rayo | Humanos sobre todo, con cicatrices de rayo en forma de rama que se heredan o se ganan | Solo las marcas |
-| Arena | Humanos y medianos, y gente de orejas grandes, como el zorro del desierto | Los de las orejas, sí |
-| Acero y vapor | Enanos, y gnomos | Los gnomos, sí |
-| Capital | De todas, en el barrio de los pueblos | No |
+**Reparto propuesto por Claude;** al dueño le va pareciendo bien (26 de diciembre), sin cerrar:
 
-El Cartógrafo dibuja hoy a gente humana, enana, elfa, orca y mediana.
+| Ciudad | La mayoría | También viven | Por qué |
+|---|---|---|---|
+| Agua | Gente del agua | Algún humano | Los de fuera dependen de la cúpula para respirar; ellos no |
+| Viento | Alados | Casi nadie más | Nadie sube sin permiso |
+| Tierra | Enanos | Gnomos | Unos excavan y otros tallan las gemas |
+| Fuego | Orcos | Humanos | Orcos alfareros; los humanos comercian con el desierto |
+| Hielo | Goliats | Enanos | Comparten montaña con la ciudad de tierra |
+| Acero y vapor | Enanos y gnomos, a medias | Orcos en los hornos | Los enanos llevan el acero y los gnomos el vapor |
+| Planta | Elfos | Medianos y gnomos | Los elfos cuidan el bosque; los medianos, los huertos y la cocina |
+| Rayo | Humanos | Un poco de todos | Se va allí a cazar rayos. Cicatrices en forma de rama |
+| Arena | Gente de orejas grandes, como el zorro del desierto | Humanos y medianos | Oyen moverse las dunas y guían las caravanas |
+| Capital | Humanos | Todas | Es donde se cruzan |
+
+**Para pedir al Cartógrafo, por orden:** gnomos, gente del agua, alados, gente de orejas grandes y goliats. Hoy dibuja a gente humana, enana, elfa, orca y mediana.
+
+- **Goliats:** humanos enormes, de dos metros y medio, anchos, de piel gris o azulada muy clara, con marcas oscuras en la piel y poco pelo. Desde arriba se reconocen por el tamaño.
+- **Alados:** cara humana, alas plegadas a la espalda, y plumas en lugar de pelo. Desde arriba se ven las alas enteras: harán falta plegadas y abiertas.
+- **De momento, solo vecinos,** no razas para jugar: cada una multiplica los dibujos del mago.
 
 ## Por hablar
 
