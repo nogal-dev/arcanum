@@ -264,7 +264,7 @@ static func remember(p: Vector2) -> void:
 	if ArtifactData.SKY.has(Run.zone.id): _d().fire = {"zone": Run.zone.id, "x": p.x, "y": p.y}
 
 
-static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
+static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Herd.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
 
 
 static func _look() -> void:

@@ -340,6 +340,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Surge.is_stand_in(e):
 		Surge.hit(e, el, String(opts.get("form", "")))
 		return
+	if Spout.is_stand_in(e):
+		Spout.hit(e, el, str(opts.get("form", "")))
+		return
 	if Flow.is_stand_in(e):
 		Flow.hit(e, el, str(opts.get("form", "")))
 		return

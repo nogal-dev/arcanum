@@ -158,6 +158,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("beacon:") and Run.talk_to != "beacon:lisle": Beacon.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("hermit:"): Hermit.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("flow:"): Flow.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("spout:"): Spout.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("surge:hand"): Surge.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("knell:"): Knell.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("witch:") and Run.talk_to != "witch:talk": Witch.use(Run.talk_to)

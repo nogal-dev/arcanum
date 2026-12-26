@@ -73,6 +73,8 @@ const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', {
 const FARM = [
   ['wenna', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', qcap: 'scarf', hairs: 'bun', tcol: 'green' }], ['wat', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'brown', tcol: 'ochre' }],
   ['nell', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'scarf', tcol: 'red' }], ['bess', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['bryn', { t: 'npcCapitalCarterTop', beard: 'short' }],
+  // the ash gatherers (v0.134)
+  ['tansy', { t: 'npcSaltWorkerTop', sex: 'f', age: 'mature', tcol: 'red' }], ['odger', { t: 'npcMarshFolkTop', age: 'old', beard: 'big', tcol: 'ochre' }], ['joss', { t: 'npcQuarrymanTop', age: 'young', qcap: 'none', hairc: 'black', tcol: 'blue' }],
 ];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],

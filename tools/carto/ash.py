@@ -55,7 +55,7 @@ MESA = smooth([(140, 27), (146, 21), (156, 19), (163.6, 23), (163, 30), (155, 34
 ROCK = smooth([(184, 90), (188, 86.4), (193, 87.4), (194.6, 91.4), (190, 94.4), (185.4, 93.6)], 5, True); MOAT = grow(ROCK, 1.7); ARM = [(176.6, 80), (180.4, 83.4), (184, 87)]
 STAIRS = [((103.6, 76), (103.6, 78.8), 2.6), ((93.2, 88.6), (96.8, 88.4), 2.4)]      # up to each step of the springs: foot, top, wide
 POOLS = [(100, 86.8, 1.5, 'a'), (109.6, 87.8, 1.8, 'b'), (116.8, 87.4, 1.2, 'a'), (92.6, 84.6, 1.4, 'c'), (100.8, 95.3, .8, 'b'), (113.4, 93, .9, 'c')]
-VENTS = [(104.6, 87.6, 1.5), (98.6, 80.6, .75), (110.8, 80.8, .75), (106.4, 95, .75), (90.8, 89.6, .85)]      # the great one, three that keep their time, and the one that won't have you near
+VENTS = [(104.6, 87.6, 1.5), (98.6, 80.6, .75), (110.8, 80.8, .75), (106.4, 95, .75), (90.8, 89.6, .85), (95.2, 93.4, .75)]      # the great one, three that keep their time, the one that won't have you near, and the fourth of the small ones
 TREE = (69, 79); SPRING = (29.6, 87); ROOTS = [(68, 81), (60, 88), (50, 95), (40, 90), (31.6, 87.4)]
 BOSS = (213, 79); BRIDGE = (178.1, 73.3, 22); FOUNT = (133, 76)
 CAMPED = (71, 56.4)                                               # beside the road, where three or four wagons fit round a fire: whoever travels stops here

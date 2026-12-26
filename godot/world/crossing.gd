@@ -9,6 +9,8 @@ extends Node2D
 ## going}. Where one stands, the solids of the water, lava or gap are cut to its shape (_cut).
 
 static var live: Crossing
+## Every place to cross in the zone (most have one); live is the one nearest to you.
+static var all: Array = []
 
 var site: Dictionary
 var pts := PackedVector2Array()
@@ -44,15 +46,21 @@ static func memory(id: String) -> Dictionary:
 
 static func lay(zone: Zone) -> void:
 	live = null
+	all = []
 	if not CrossData.SITES.has(zone.id): return
-	var c := Crossing.new()
-	c.name = "Crossing"
-	c.site = CrossData.SITES[zone.id]
-	live = c
-	zone.add_child(c)
-	c._start(zone)
+	for s in [CrossData.SITES[zone.id]] + CrossData.MORE.get(zone.id, []):
+		var c := Crossing.new()
+		c.name = "Crossing" + ("" if all.is_empty() else str(all.size()))
+		c.site = s
+		all.append(c)
+		zone.add_child(c)
+		c._start(zone)
+	live = all[0]
 
 
+static func by(id: String) -> Crossing:
+	for c in all: if is_instance_valid(c) and c.site.id == id: return c
+	return null
 static func here() -> bool: return live != null and is_instance_valid(live) and Run.zone != null and live.get_parent() == Run.zone
 
 
@@ -121,7 +129,7 @@ func _bands(layers: Array) -> void:
 ## The light along the shore: only while you choose, and not once you chose to conjure right here instead.
 func _light(dt: float) -> void:
 	var C: Dictionary = Run.conj
-	var on: bool = Conjure.is_open() and not Run.quiet and not Conjure.offering() and not (C.place == "here" and C.places.has("crossing"))
+	var on: bool = live == self and Conjure.is_open() and not Run.quiet and not Conjure.offering() and not (C.place == "here" and C.places.has("crossing"))
 	_shown = move_toward(_shown, 1.0 if on else 0.0, dt * 4)
 	_glow.visible = _shown > 0 and not Run.quiet
 	if not _glow.visible or Run.P == null: return
@@ -240,29 +248,33 @@ func _pieces_of(ring: PackedVector2Array, near: Array) -> void:
 
 ## Is p over the water by something standing across it, or in it while it can be waded? (world/tide.gd: 2 dry, 1 shallow, 0 neither)
 static func dry(zone: Zone, p: Vector2) -> int:
-	if not here() or live.get_parent() != zone or p.distance_to(live.nearest(p)) > live.reach() + 4: return 0
-	for x in live.list: if open_to_walk(x) and live.on(p, x): return 2
-	return 1 if live.ford > 0 else 0
+	if not here() or live.get_parent() != zone: return 0
+	for c in all:
+		if p.distance_to(c.nearest(p)) > c.reach() + 4: continue
+		for x in c.list: if open_to_walk(x) and c.on(p, x): return 2
+		if c.ford > 0: return 1
+	return 0
 
 
 ## How the place slows whoever stands at p (Combat.speed_factor).
 static func pace(p: Vector2) -> float:
 	if not here(): return 1.0
-	var c := live
-	for x in c.list:
-		if open_to_walk(x) and c.on(p, x): return CrossData.LOOKS[x["as"]].get("slow", 1.0)
-	if c.ford > 0 or c.flood > 0:
-		if p.distance_to(c.nearest(p)) < c.site.w / 2 + (CrossData.FLOOD_WIDE if c.flood > 0 else 0.0): return CrossData.WADE
+	for c in all:
+		for x in c.list:
+			if open_to_walk(x) and c.on(p, x): return CrossData.LOOKS[x["as"]].get("slow", 1.0)
+		if c.ford > 0 or c.flood > 0:
+			if p.distance_to(c.nearest(p)) < c.site.w / 2 + (CrossData.FLOOD_WIDE if c.flood > 0 else 0.0): return CrossData.WADE
 	return 1.0
 
 
 ## The lava beyond its bed, and the fire on its banks (Zone.in_lava).
 static func burns(zone: Zone, p: Vector2) -> bool:
 	if not here() or live.get_parent() != zone: return false
-	var c := live
-	if c.burning.any(func(b): return b.t > .8 and p.distance_to(b.p) < CrossData.PATCH_R): return true
-	if c.grow <= 0 or c.list.any(func(x): return open_to_walk(x) and c.on(p, x)): return false
-	return p.distance_to(c.nearest(p)) < c.site.w / 2 + CrossData.GROW_WIDE * c._swell()
+	for c in all:
+		if c.burning.any(func(b): return b.t > .8 and p.distance_to(b.p) < CrossData.PATCH_R): return true
+		if c.grow <= 0 or c.list.any(func(x): return open_to_walk(x) and c.on(p, x)): continue
+		if p.distance_to(c.nearest(p)) < c.site.w / 2 + CrossData.GROW_WIDE * c._swell(): return true
+	return false
 
 
 func _swell() -> float: return clampf(minf((CrossData.GROW_SECS - grow) / 3.0, grow / 3.0), 0, 1)
@@ -282,11 +294,11 @@ static func answers(el: String, verb: String) -> Dictionary:
 		for x in c.list:
 			if x.going or not CrossData.MIX.get(x["as"], {}).has(el): continue
 			if P.distance_to(x.p) < c.reach() + CrossData.REACH and (best.is_empty() or P.distance_to(x.p) < P.distance_to(best.p)): best = x
-		if not best.is_empty(): return {"does": CrossData.MIX[best["as"]][el], "p": best.p, "n": best.n, "mix": best}
+		if not best.is_empty(): return {"does": CrossData.MIX[best["as"]][el], "p": best.p, "n": best.n, "mix": best, "by": c}
 	if P.distance_to(q) > c.site.w / 2 + CrossData.REACH: return {}
 	var does: Dictionary = CrossData.DOES[c.site.kind][verb].get(el, {})
 	if does.is_empty(): return {}
-	var out := {"does": does, "p": q, "n": (q - P).normalized() if P.distance_to(q) > 1 else Vector2.RIGHT, "mix": {}}
+	var out := {"does": does, "p": q, "n": (q - P).normalized() if P.distance_to(q) > 1 else Vector2.RIGHT, "mix": {}, "by": c}
 	if does.has("as"): out.merge(c._place(P, CrossData.LOOKS[does["as"]].get("half", CrossData.HALF)), true)
 	return out
 
@@ -325,7 +337,7 @@ func _blocked(p: Vector2) -> bool:
 ## The stream arrived: it takes hold.
 static func conjure(el: String, verb: String, a: Dictionary) -> void:
 	if not here(): return
-	live._take(el, verb, a)
+	a.get("by", live)._take(el, verb, a)
 
 
 func _take(el: String, verb: String, a: Dictionary) -> void:
@@ -426,7 +438,11 @@ func _do(what: String, at: Vector2, n: Vector2) -> void:
 # ---------------------------------------------------------------- each frame
 
 static func update(dt: float) -> void:
-	if here(): live._tick(dt)
+	if not here(): return
+	var P := Run.P.position
+	for c in all:
+		c._tick(dt)
+		if c != live and P.distance_to(c.nearest(P)) - c.site.w / 2 < P.distance_to(live.nearest(P)) - live.site.w / 2: live = c
 
 
 func _tick(dt: float) -> void:
@@ -571,6 +587,7 @@ func _draw_crossing(c: Dictionary) -> void:
 	match c["as"]:
 		"stone": _stones(L, H, k, sd, STONE)
 		"steel": _steel(L, H, k)
+		"gangway": _gangway(L, H, k)
 		"roots": _braid(L, H, k, sd, Color("#6d4a2c"), 6, 10.0)
 		"vines": _vines(L, H, k)
 		"ice", "icecrust": _ice(L, H, k, sd, fray)
@@ -642,6 +659,10 @@ func _stones(L: float, H: float, k: float, sd: float, col: Color, size := 1.0) -
 			var f := clampf(k * (cols + 3) - i - h * 2, 0, 1)
 			f = f * (1 + .25 * sin(f * PI))
 			_rock(Vector2(-L + (i + .5) * L * 2 / cols + (h - .5) * 8, (j - 1.5) * H * .5 + (Effects.hh(h * 77) - .5) * 9), (16 + 4 * h) * size, h * 9, col.lerp(Color("#6f6a62"), Effects.hh(h * 31)).lightened(.08 * h), f)
+
+
+## An old iron walkway of the Forge's, pushed over by hand (v0.134).
+func _gangway(L: float, H: float, k: float) -> void: Herd.plank(self, Rect2(-L - 14, -H * .72, L * 2 + 28, H * 1.44), minf(1, k * 3))
 
 
 func _steel(L: float, H: float, k: float) -> void:

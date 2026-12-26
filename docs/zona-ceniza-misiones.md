@@ -220,7 +220,7 @@ En las otras dos salidas malas el desagüe lo pican después, con la lava baja, 
 | Versión | Qué trae |
 |---|---|
 | **v0.133** (hecha) | La lava que se guía, la granja y su gente, la primera colada y el campo |
-| **v0.134** | El campamento, las cabras y los surtidores: queman, lanzan y se tapan |
+| **v0.134** (hecha) | El campamento, las cabras y los surtidores: queman, lanzan y se tapan |
 | **v0.135** | Vegahonda por debajo: Aldous, la casa de debajo y el año que falta |
 | **v0.136** | El favor, con sus seis maneras, y los dos grupos juntos |
 | **v0.137** | Bryn y la noche grande, con sus cuatro salidas y sus dos artefactos |

@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.133: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.134: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -479,6 +479,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.133
 | v0.62 | Godot: how conjuring feels (approved 18 December). The circle draws itself like the cover's with the element's motes gathering; the book shrinks and fades so the scene stays visible; a stream runs to the scene (or back from it, absorbing) and the conjuring takes hold where it lands, with a burst, a small shake and a 0.1 s pause; nothing answering cracks the circle into dust, moving breaks it. Sound left for a pass over the whole game |
 | v0.62.1 | Godot: the first harm with an element warns instead of costing karma (approved 19 December): a line per trouble and element, in the colour of lost karma, saying people will remember; a cracked seal in the field notes; casting and creating with the element share it; malign conjurings count from the first time, unwarned. Conjuring out in the world designed (in `design-notes.md`), not built. |
 | v0.62.2 | Godot: villagers are drawn over the troubles' scenes (Pell was cut in half below his burning farmhouse, noticed by the owner in the screenshots). |
+| v0.134 | Godot: the ash gatherers and their two quests. "The goats on the rock": a ring of lava that closes, goats that don't tread on everything, an old one that won't leave her kid, three endings. "The big one": the springs' jets burn and throw, four mouths to stop while they are quiet, and one that perhaps should be left open |
 | v0.133 | Godot: the Cinder Road's first quest, "The flow": lava that comes down a dry bed to Wenna's farm, three hollows to lead it into by magic or by hand, four places where it can stop for good, a night at the farm, the dry field the next morning, and the stakes |
 | v0.132 | Godot: the Cinder Road's map made again, a walk backwards in time from the last green field to the volcano: stakes with their years, a camp, hot springs that blow, a buried village and a river of lava that really moves and ends in a lake. Its missions come next |
 | v0.131 | Godot: the quarry's and the marsh's quest pieces in the Cartographer's art, and the inside of Signe's door seen from the front, with the marks she left |

@@ -20,6 +20,12 @@ const SITES := {
 		"path": [[4512, 2621], [4498, 2784], [4522, 3048], [4512, 3360], [4512, 3744], [4531, 4032], [4502, 4512]]},
 }
 
+## A zone's other places to cross (v0.134): the ring of lava round the goats' rock on the Cinder Road. Its line closes on itself.
+const MORE := {
+	"cinder": [{"id": "goatring", "kind": "lava", "w": 82.0, "most": 2, "wood": [0, 0], "cut": true, "box": [7200, 1632, 4032, 3552],
+		"path": [[8794, 4306], [8820, 4258], [8858, 4212], [8906, 4169], [8958, 4132], [9013, 4108], [9070, 4100], [9130, 4103], [9189, 4116], [9243, 4136], [9289, 4163], [9326, 4199], [9357, 4244], [9378, 4295], [9388, 4349], [9378, 4403], [9345, 4450], [9298, 4490], [9242, 4525], [9184, 4553], [9129, 4571], [9075, 4578], [9020, 4576], [8966, 4566], [8917, 4549], [8875, 4526], [8841, 4493], [8813, 4453], [8794, 4407], [8786, 4357], [8794, 4306]]}],
+}
+
 const KINDS := {"river": "Rivers", "lava": "Lava", "chasm": "Chasms"}
 const HERE := {"river": "The river", "lava": "The lava", "chasm": "The chasm"}  # on the wheel of what to conjure
 const KIND_COLORS := {"river": "#3f8cff", "lava": "#ff7a2a", "chasm": "#8a84b0"}
@@ -76,6 +82,7 @@ const LOOKS := {
 	"sandbar": {"secs": 75, "form": 1.8, "slow": .55, "gone": "The current is taking the sandbar!"},
 	"obsidian": {"secs": 0, "form": 2.0}, "cooled": {"secs": 0, "form": 2.4, "half": 110.0},
 	"slabs": {"secs": 90, "form": 1.8, "gone": "The slabs are going under!"},
+	"gangway": {"secs": 0, "form": .3},
 	"glass": {"secs": 0, "form": 2.0}, "icecrust": {"secs": 20, "form": 1.2, "gone": "The crust is breaking!"},
 	"scar": {"secs": 0, "form": 2.2}, "vines": {"secs": 0, "form": 1.8},
 	"updraft": {"secs": 25, "form": .8, "slow": 1.25, "gone": "The wind is dropping!"},

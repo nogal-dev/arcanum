@@ -2,11 +2,11 @@ class_name Vale
 extends Node2D
 ## What moves in the Cinder Road's valley (v0.132, docs/zona-ceniza.md): the lava that comes out of the volcano's flank, the old bridge
 ## over it, the springs that blow, each at its own time, and the one chimney of the buried village that still smokes. The places come
-## with the zone's map ("ash", from tools/carto/ash.py). It is only to be seen: nothing here hurts you but the lava itself.
+## with the zone's map ("ash", from tools/carto/ash.py). It is only to be seen: what the springs do to you, and which are stopped, is Spout's.
 
 const DIR := "res://assets/cinder/"
 ## The springs that blow: seconds from one time to the next, how long it lasts, how high (in units). The same order as the map's.
-const JETS := [[17.0, 4.2, 210.0], [7.0, 1.6, 90.0], [9.0, 1.8, 100.0], [8.0, 1.5, 84.0], [11.0, 2.0, 110.0]]
+const JETS := [[17.0, 4.2, 210.0], [7.0, 1.6, 90.0], [9.0, 1.8, 100.0], [8.0, 1.5, 84.0], [11.0, 2.0, 110.0], [8.6, 1.6, 92.0]]
 const WARN := 1.6                     # it bubbles this long before
 const PUFF := 5.0
 const FAR := 1300.0
@@ -96,7 +96,7 @@ func _draw() -> void:
 		var v: Array = ash.vents[i]
 		var p := Vector2(v[0], v[1])
 		if not _near(p): continue
-		var k := jet(i, t)
+		var k := Spout.jet(i)
 		if k > 1: continue
 		var r: float = v[2] * 48
 		var up := clampf(k + 1, 0, 1) if k < 0 else 1.0 - k * k
@@ -127,10 +127,11 @@ func _steam() -> void:
 		var v: Array = ash.vents[i]
 		var p := Vector2(v[0], v[1])
 		if not _near(p): continue
-		var k := jet(i, t)
+		var k := Spout.jet(i)
 		var r: float = v[2] * 48
-		var tall: float = JETS[i % JETS.size()][2]
+		var tall: float = JETS[i % JETS.size()][2] * Spout.high(i)
 		if k > 1 or k < 0:      # between times, a thread of steam
+			if Spout.stopped(i): continue
 			for b in 3:
 				var h := fmod(t / 3.4 + b / 3.0, 1.0)
 				_blob(_air, p + Vector2(h * 16 + sin(t + b) * 3, -h * 52), r * (.35 + .5 * h), Color(STEAM, .16 * sin(h * PI)))

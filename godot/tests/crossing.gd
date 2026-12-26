@@ -269,7 +269,7 @@ func _both_shores(c: Crossing, z: String) -> void:
 	var worst := 0.0
 	var least := 1.0
 	var said := []
-	for h in range(-160, 161, 40):
+	for h in range(-200, 201, 40):
 		var q: Array = c.at_length(l + h)
 		# (not where snow lies on a shore: it is white already)
 		var snow := false
@@ -279,6 +279,8 @@ func _both_shores(c: Crossing, z: String) -> void:
 			white = white + 1 if Rect2(Vector2.ZERO, im.get_size()).has_point(p) and bare.get_pixelv(Vector2i(p)).get_luminance() > .85 else 0
 			if white > 6: snow = true
 		if snow: continue
+		# (nor where the dark disc round you lies over one of them)
+		if [-1.0, 1.0].any(func(side): return (to * (q[0] + q[1].orthogonal() * side * c.site.w / 2)).distance_to(c.get_viewport_rect().size / 2) < 84): continue
 		var gaps := []
 		for shot in ims:
 			var lit := []

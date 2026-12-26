@@ -256,6 +256,16 @@ func _ready() -> void:
 	box.add_child(arow2)
 	arow2.add_child(_label(tr("The flow")))
 	for q in [["You get to the farm", "farm"], ["The first hollow", "bend0"], ["The second", "bend1"], ["The third", "bend2"], ["Too late", "late"], ["Three led aside", "held"], ["Two", "door"], ["One", "shed"], ["None", "hives"], ["The dry field", "field"], ["The stakes", "stakes"], ["Afterwards", "after"]]: arow2.add_child(_button(tr(q[0]), func(): _flow(q[1])))
+	var arow3 := HBoxContainer.new()
+	arow3.add_theme_constant_override("separation", 8)
+	box.add_child(arow3)
+	arow3.add_child(_label(tr("The goats on the rock")))
+	for q in [["The camp", "camp"], ["The rock", "rock"], ["Only the old one", "old"], ["All of them", "all"], ["Some of them", "some"], ["Only Joss", "joss"]]: arow3.add_child(_button(tr(q[0]), func(): _herd(q[1])))
+	var arow4 := HBoxContainer.new()
+	arow4.add_theme_constant_override("separation", 8)
+	box.add_child(arow4)
+	arow4.add_child(_label(tr("The big one")))
+	for q in [["The springs", "first"], ["With the quest", "asked"], ["Only one mouth left", "three"], ["The four stopped", "hot"], ["One that whistles", "whistle"]]: arow4.add_child(_button(tr(q[0]), func(): _spout(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -291,6 +301,16 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _herd(what: String) -> void:
+	close()
+	Herd.rehearse(world, what)
+
+
+func _spout(what: String) -> void:
+	close()
+	Spout.rehearse(world, what)
 
 
 func _flow(what: String) -> void:

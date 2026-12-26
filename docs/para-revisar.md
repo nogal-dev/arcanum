@@ -2,6 +2,27 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.134: los ceniceros, «Las cabras de la roca» y «El grande»
+
+**Qué trae:** el campamento del Camino de Ceniza ya tiene gente (Tansy, Joss y el viejo Odger) y dos misiones que se pueden hacer en cualquier orden. En una, la lava ha rodeado la roca donde pastaban seis cabras y hay que sacarlas; en la otra, el surtidor grande se ha parado y hay que tapar cuatro bocas pequeñas, o dejar una abierta. Los surtidores ya queman y lanzan, a ti y a las criaturas.
+
+**Lo que decidí yo:**
+- La lava tarda cinco minutos en comerse la roca, contados desde que la ves. Si te vas sin haber hecho ningún camino, te esperan; si te vas con el camino hecho, se queda lo que hubieras sacado.
+- Si no haces nada, Joss acaba saltando y se quema las manos. No muere en ningún final.
+- Con el cabrito en brazos, lo que hayas tendido dura 24 segundos, también la obsidiana, que en otros sitios se queda para siempre.
+- A Joss le puedes decir que ya no se puede hacer más, y se acaba ahí con las que falten.
+- La tina del campamento devuelve toda la vida y el maná cada cuatro minutos, o la mitad si dejaste la boca abierta.
+- El surtidor grande no hace daño: te lleva ocho casillas hacia donde mires. En el plan te subía a la terraza de arriba, pero él mismo está en la de arriba, así que te lanza desde allí.
+- Hay una boca más en el mapa de las que había: el plan decía cuatro y solo había tres.
+
+**Lo que me deja dudas:**
+- Cinco minutos es muchísimo: en mi prueba, con la pasarela, salen todas en medio minuto. La prisa de verdad solo está con el cabrito.
+- La pasarela es tan rápida como la magia, así que quien no tenga agua ni tierra no pierde nada. No sé si debería costar más.
+- Tapar las bocas con magia desde lejos es seguro; el peligro está en llevar las piedras.
+- Mientras una criatura se te echa encima no puedes empujar la pasarela, y el juego no te dice por qué.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** la gente del campamento, las cabras, el cabrito, la pasarela, el redil, la tina y los tapones.
+
 ## v0.133: «La colada»
 
 **Qué trae:** la primera misión del Camino de Ceniza. La lava baja por el cauce seco hacia la granja de Wenna y hay tres hondonadas donde meterla. Según cuántas llenes se para en el muro, a tres pasos de la casa, encima del cobertizo o encima también de las colmenas, para siempre. Luego se duerme en la granja, por la mañana el campo se muere (la misión de antes) y al final Wenna enseña las estacas. Se empieza desde F1 en doce sitios, con sus cuatro finales.
