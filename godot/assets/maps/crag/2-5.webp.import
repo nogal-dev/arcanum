@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://ds8wo5vf12w3r"
-path="res://.godot/imported/crag.webp-f608646204e6879c34c10a7f50d7c668.ctex"
+uid="uid://cm5t77x5v4iax"
+path="res://.godot/imported/2-5.webp-c40a07df28e65ede15c70adf56750cd4.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/crag.webp"
-dest_files=["res://.godot/imported/crag.webp-f608646204e6879c34c10a7f50d7c668.ctex"]
+source_file="res://assets/maps/crag/2-5.webp"
+dest_files=["res://.godot/imported/2-5.webp-c40a07df28e65ede15c70adf56750cd4.ctex"]
 
 [params]
 

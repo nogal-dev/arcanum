@@ -547,7 +547,7 @@ func _wrong() -> void:
 	t.check(Run.P.hp < Run.P.max * .85 and Run.P.hp > 0, "but hurts (%d of %d)" % [Run.P.hp, Run.P.max])
 
 
-## On foot: the chasm answers earth as Stormcrag's does, and a rock in the basket is weight enough.
+## On foot: the chasm answers earth as Galecrag's does, and a rock in the basket is weight enough.
 func _pit() -> void:
 	await _go(_sq(91, 68))
 	t.conjure("earth", "create", "crossing")

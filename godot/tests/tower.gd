@@ -1,5 +1,5 @@
 extends RefCounted
-## v0.66: the Sunward Tower. The way north from Stormcrag to the Sunward Rise, the tower standing on it (solid, with its
+## v0.66: the Sunward Tower. The way north from Galecrag to the Sunward Rise, the tower standing on it (solid, with its
 ## door), its four floors as zones joined by stairs, the doorkeeper who takes in a mage whose karma is bright, the stairs
 ## that only the Order climbs (and only as far as its rank), and Old Maren who tells you where the tower is.
 ## Run one part alone: node tools/godot/test.mjs tower <part>
@@ -39,10 +39,10 @@ func _ex(zone: String, to: String) -> Dictionary:
 
 
 func _road() -> void:
-	# Stormcrag's old north branch now climbs a gorge to the edge
+	# Galecrag's old north branch now climbs a gorge to the edge
 	var ex := _ex("crag", "rise")
 	await t.from_save("bandits", "crag", Vector2(ex.x + ex.w / 2, 150))
-	t.check(await _walk(Vector2.UP) == "rise", "Stormcrag's north road leads to the Sunward Rise")
+	t.check(await _walk(Vector2.UP) == "rise", "Galecrag's north road leads to the Sunward Rise")
 	t.check(Run.P.position.y > 2200, "arriving at the Rise's south edge")
 	var tower: Node = main.world.zone.get_node_or_null("Tower")
 	t.check(tower != null, "the tower stands on its site")

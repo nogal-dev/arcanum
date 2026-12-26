@@ -44,7 +44,7 @@ Puede cambiar de lugar.
 | Cantera (norte) | Dunstan y el derrumbe | Coloso; Stoneheart Deep | Campamento de bandidos (deuda del Círculo, cinceles de Brannoc) |
 | Camino de ceniza (este) | El campo de Wenna | Guardián de ceniza; la Forja de Ascuas | Cruce de la lava |
 | Saltmarsh (sur) | El carro de Corbin | Bruja; el Archivo Anegado | Cruce del río, campamento de los juncos, paso oculto a Gallows Crag, salida a Rimewater |
-| Stormcrag (oeste) | La caravana de Odo | Señor de la tempestad; la Aguja | Cruce de la sima, salidas a Rimewater y al Alto |
+| Risco del Vendaval (oeste) | La caravana de Odo | Señor de la tempestad; la Aguja | Cruce de la sima, salidas a Rimewater y al Alto |
 | Rimewater | El pozo de Ilse | Corazón de escarcha | El lago helado |
 | Alto del Sol | — | — | La torre del Alba, la runa de la roca, la puerta de la capital |
 | Gallows Crag | — | — | La torre en ruinas y las catacumbas, dos runas |
@@ -60,7 +60,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 |---|---|---|---|
 | Camino de ceniza (`zona-ceniza.md`, con plano) | **Salvar lo que se pueda** | La lava avanza y se la puede desviar, pero siempre pasa por algún sitio: eliges qué se pierde. La Forja se quedó sin nadie, con la puerta del valle abierta | Muy poca: la familia de Wenna y ruinas de los que se fueron |
 | Saltmarsh (`zona-marisma.md`) | **Averiguar** | Hay luces que sacan los carros del camino. Todos culpan a la Bruja. ¿Y si su frío es lo que sujeta el camino para que no se hunda? | Salineros, barqueros y algún monje; cada uno cuenta una cosa |
-| Stormcrag (`zona-stormcrag.md`, con plano) | **Seguir y subir** | El pájaro de rayos que vio Bram existe. Subes la montaña tras él y arriba hay algo que retiene el tiempo. Al soltarlo, vuelve a llover en la ceniza | Muy poca: un pueblo de ocho casas |
+| Risco del Vendaval (`zona-stormcrag.md`, con plano) | **Seguir y subir** | El pájaro de rayos que vio Bram existe. Subes la montaña tras él y arriba hay algo que retiene el tiempo. Al soltarlo, vuelve a llover en la ceniza | Muy poca: un pueblo de ocho casas |
 
 **Cuánto da cada zona (dueño, 24 de diciembre).** Todas tienen que dar para lo mismo que la cantera, en una misión o en varias, y no hace falta que las dé la misma persona. A ojo, unos 50 minutos de misiones más los secretos, sin contar la mazmorra. Y ningún sitio del mapa sin algo que hacer.
 
@@ -117,14 +117,14 @@ La forma, según cómo se recorre. Andando se hacen unas cuatro casillas por seg
 | Cantera | Un hoyo que se recupera escalón a escalón | 180 × 170 |
 | Camino de ceniza | Larga y estrecha: un viaje | unas 250 × 110 |
 | Saltmarsh | Ancha, junto al mar, sin un solo camino: pasarelas, barro y agua que sube y baja | unas 210 × 190 |
-| Stormcrag | Alta: se sube | unas 140 × 220 |
+| Risco del Vendaval | Alta: se sube | unas 140 × 220 |
 
 **Ojo:** hasta 256 casillas de lado cabe en una sola imagen; lo que pase de ahí va partido en trozos que se cargan al acercarse. Medir memoria y tiempo de carga con la primera.
 
 ## Orden (propuesta)
 
 1. Diseñar las otras tres de Hollowmere, con su encargo de piezas. **Hecho el 24 de diciembre:** las cuatro tienen plan, plano y sus piezas encargadas.
-2. Montarlas de una en una: **la cantera** (`zona-cantera.md`, hecha con sus misiones), **la marisma** (el mapa está en la v0.122 y sus siete misiones, entre la v0.123 y la v0.130), el Camino de Ceniza (el mapa está en la v0.132 y sus misiones y secretos, entre la v0.133 y la v0.139) y, **la última, Stormcrag,** que es la única que pide más alturas de las que hay (dejado a mi elección por el dueño). La lluvia de la ceniza llega con ella.
+2. Montarlas de una en una: **la cantera** (`zona-cantera.md`, hecha con sus misiones), **la marisma** (el mapa está en la v0.122 y sus siete misiones, entre la v0.123 y la v0.130), el Camino de Ceniza (el mapa está en la v0.132 y sus misiones y secretos, entre la v0.133 y la v0.139) y, **la última, el Risco del Vendaval (antes Stormcrag; el mapa está en la v0.142 y faltan sus misiones),** que es la única que pide más alturas de las que hay (dejado a mi elección por el dueño). La lluvia de la ceniza llega con ella.
 3. **Hollowmere,** la última de las cercanas: sus casas esperan a los segundos pisos del Cartógrafo. Hay que guardar sitio a la sucursal de los aventureros.
 4. Rimewater, el Alto y Gallows Crag.
 

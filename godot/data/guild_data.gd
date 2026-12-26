@@ -1,5 +1,5 @@
 class_name GuildData
-## The guild of light (v0.66): the Sunward Order, in its tower on the Sunward Rise, north of Stormcrag. Its people, who
+## The guild of light (v0.66): the Sunward Order, in its tower on the Sunward Rise, north of Galecrag. Its people, who
 ## may join, how far up the tower each rank goes, and what they say. Art from the Cartographer v937 (the tower, outside
 ## and its four floors: tools/carto/tower.cjs) and v927+ (its people: tools/carto/people.cjs ... guild).
 
@@ -88,7 +88,7 @@ const STAIRS_SHUT := "The doorkeeper bars the stairs: the floors above belong to
 const STAIRS_RANK := "The higher floors are for those of higher rank in the Order."
 
 ## Old Maren, once your karma is bright enough: where the tower is (said once).
-const MAREN_HINT := "You lean toward the light, child, and people have noticed. North of Stormcrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you."
+const MAREN_HINT := "You lean toward the light, child, and people have noticed. North of Galecrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you."
 const MAREN_THANKS := "I'll go and see"
 
 ## What the others say (one line each for now; their work for you comes with the contracts).

@@ -218,7 +218,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 | Versión | Qué trae |
 |---|---|
 | **v0.141** (hecha) | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
-| **v0.142** | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
+| **v0.142** (hecha) | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
 | *(plan)* | Las misiones escritas al detalle, como en las otras zonas |
 | **v0.143** | El espejo robado, la cría y la luz por la nube |
 | **v0.144** | La Calma, su gente y la cometa |

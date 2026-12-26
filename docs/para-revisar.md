@@ -2,6 +2,21 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.142: el Risco del Vendaval, el mapa entero
+
+**Qué trae:** Stormcrag pasa a llamarse Risco del Vendaval en todo lo que se lee, y es una montaña nueva de 140 × 224 casillas y diez alturas: prado, pinos y alerces amarillos, la sima con su puente colgante, dos repisas dentro de la nube, La Calma en sus peñas, la nieve, la Aguja vista desde fuera y el nido arriba del todo. A un lado, el valle con la calzada vieja que va al Alto de Levante. Odo y su caravana están al pie. Sin misiones ni gente todavía.
+
+**Lo que decidí yo:**
+- El puente colgante de la sima está entero, para que se pueda subir a pie sin conjurar.
+- El Señor de la tempestad sigue siendo el jefe de siempre, en el nido, y la Aguja está abierta. Las dos cosas cambian con las misiones.
+- A La Calma llega menos de un tercio del viento.
+- El nido de los halcones, con sus 50 coronas, está de momento en la peña más lejana de La Calma.
+- La niebla de Odo ya no está en un acantilado: ahora hay una grieta en el suelo junto al camino.
+
+**Lo que me deja dudas:** las criaturas son las de antes repartidas en más sitio, así que puede quedar vacía hasta que lleguen las misiones. Andando sin pararse se sube en cosa de minuto y medio.
+
+**De prestado:** paredes, rampas, puentes, casas y la Aguja. Faltan las piezas del Cartógrafo.
+
 ## v0.141: la montaña en pequeño
 
 **Qué trae:** un mapa de prueba, solo desde el panel F1, para ver si funciona lo que el Risco del Vendaval necesita: diez alturas, peñas sueltas con puentes de cuerda, la nube y las rachas de viento. No forma parte del juego.

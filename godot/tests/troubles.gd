@@ -413,7 +413,7 @@ func _rocks_bound() -> void:
 
 func _fog() -> void:
 	await _cart_start("fog")
-	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "fogroad", "Odo's caravan is lost in the fog on the Stormcrag road")
+	t.check(not Run.trouble.is_empty() and Run.trouble.def.id == "fogroad", "Odo's caravan is lost in the fog on the Galecrag road")
 	Run.trouble.v = 85.0
 	await t.step(200)
 	await t.shot("v059-fog-thick.png")

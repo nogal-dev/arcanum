@@ -177,7 +177,7 @@ Harl,Harl,Harl
 Bram,Bram,Bram
 Cinder Road,Cinder Road,Camino de Ceniza
 Saltmarsh,Saltmarsh,Marisma Salada
-Stormcrag,Stormcrag,Risco Tormenta
+Galecrag,Galecrag,Risco del Vendaval
 Greystone Quarry,Greystone Quarry,Cantera Piedragrís
 Rimewater,Rimewater,Aguaescarcha
 Stoneheart Deep,Stoneheart Deep,Corazón de Piedra
@@ -190,7 +190,7 @@ The Sky Spire,The Sky Spire,La Aguja del Cielo
 The open summit,The open summit,La cumbre abierta
 Cinder Road (fire),Cinder Road (fire),Camino de Ceniza (fuego)
 Saltmarsh (water),Saltmarsh (water),Marisma Salada (agua)
-Stormcrag (wind),Stormcrag (wind),Risco Tormenta (viento)
+Galecrag (wind),Galecrag (wind),Risco del Vendaval (viento)
 Greystone Quarry (earth),Greystone Quarry (earth),Cantera Piedragrís (tierra)
 Rimewater (frost),Rimewater (frost),Aguaescarcha (escarcha)
 Leave the mine,Leave the mine,Salir de la mina
@@ -224,7 +224,7 @@ Old Maren will teach you a second element.,Old Maren will teach you a second ele
 The imps keep burning my fences. Every season the same.,The imps keep burning my fences. Every season the same.,Los diablillos me siguen quemando las vallas. Cada temporada lo mismo.
 "You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.","You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.",¿Quieres aprender magia de tierra? Cava un campo un verano entero. Al menos aprenderás paciencia.
 Rain has been strange lately. It falls sideways when the wind comes off the crag.,Rain has been strange lately. It falls sideways when the wind comes off the crag.,La lluvia está rara últimamente. Cae de lado cuando el viento baja del risco.
-"Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Stormcrag, north to the old quarry. Pick one; they are all rough at first.","Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Stormcrag, north to the old quarry. Pick one; they are all rough at first.","Cuatro caminos salen de Hollowmere: al este el Camino de Ceniza, al sur la Marisma Salada, al oeste, subiendo, Risco Tormenta, y al norte la vieja cantera. Elige uno; al principio todos son duros."
+"Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Galecrag, north to the old quarry. Pick one; they are all rough at first.","Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Galecrag, north to the old quarry. Pick one; they are all rough at first.","Cuatro caminos salen de Hollowmere: al este el Camino de Ceniza, al sur la Marisma Salada, al oeste, subiendo, el Risco del Vendaval, y al norte la vieja cantera. Elige uno; al principio todos son duros."
 "Every road ends at a dungeon, and something big guards each door.","Every road ends at a dungeon, and something big guards each door.","Cada camino acaba en una mazmorra, y algo grande guarda cada puerta."
 The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.,La vieja mina tras la cantera: los mineros volvieron diciendo que las paredes respiran. Ya nadie baja.
 "Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind.","Dicen que cada vez que cae una de esas mazmorras, todo lo de ahí fuera se enfada más. Tenlo en cuenta."
@@ -1744,7 +1744,7 @@ Odo's caravan,Odo's caravan,la caravana de Odo
 I can't see the road! The cliff's somewhere here! Help us!,I can't see the road! The cliff's somewhere here! Help us!,¡No veo el camino! ¡El precipicio está por aquí! ¡Ayudadnos!
 "The road! I can see the road! Thank you, mage, we'd have gone over.","The road! I can see the road! Thank you, mage, we'd have gone over.","¡El camino! ¡Veo el camino! Gracias, [mago|maga], nos habríamos despeñado."
 We wandered all night. Lost a mule over the edge.,We wandered all night. Lost a mule over the edge.,Anduvimos perdidos toda la noche. Perdimos una mula por el precipicio.
-"You found Odo's caravan lost in a thick fog on the Stormcrag road, a step from the cliffs.","You found Odo's caravan lost in a thick fog on the Stormcrag road, a step from the cliffs.","Encontraste la caravana de Odo perdida en una niebla espesa en el camino de Risco Tormenta, a un paso de los precipicios."
+"You found Odo's caravan lost in a thick fog on the Galecrag road, a step from the cliffs.","You found Odo's caravan lost in a thick fog on the Galecrag road, a step from the cliffs.","Encontraste la caravana de Odo perdida en una niebla espesa en el camino del Risco del Vendaval, a un paso de los precipicios."
 helped Odo's caravan find the road in the fog,helped Odo's caravan find the road in the fog,ayudaste a la caravana de Odo a encontrar el camino en la niebla
 "A gale out of nowhere, and the fog was gone! You saved us all.","A gale out of nowhere, and the fog was gone! You saved us all.","¡Un vendaval de la nada, y la niebla desapareció! Nos salvaste a todos."
 You burned the fog off like morning sun. Warmest I've been in days.,You burned the fog off like morning sun. Warmest I've been in days.,Disipaste la niebla como el sol de la mañana. Hacía días que no pasaba tanto calor.
@@ -2134,7 +2134,7 @@ Not yet,Not yet,Todavía no
 "You joined the Sunward Order as an Apprentice. The study, upstairs, is open to you.","You joined the Sunward Order as an Apprentice. The study, upstairs, is open to you.","Te has unido a la Orden Solana como Aprendiz. El estudio, arriba, está abierto para ti."
 The doorkeeper bars the stairs: the floors above belong to the Order.,The doorkeeper bars the stairs: the floors above belong to the Order.,El portero te cierra el paso: las plantas de arriba son de la Orden.
 The higher floors are for those of higher rank in the Order.,The higher floors are for those of higher rank in the Order.,Las plantas más altas son para quienes tienen más rango en la Orden.
-"You lean toward the light, child, and people have noticed. North of Stormcrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","You lean toward the light, child, and people have noticed. North of Stormcrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","Tiras hacia la luz, criatura, y la gente se ha dado cuenta. Al norte de Stormcrag, subiendo por el viejo camino empedrado, está la Torre Solana. Su Orden querrá conocerte."
+"You lean toward the light, child, and people have noticed. North of Galecrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","You lean toward the light, child, and people have noticed. North of Galecrag, up the old paved road, stands the Sunward Tower. Its Order will want to meet you.","Tiras hacia la luz, criatura, y la gente se ha dado cuenta. Al norte de Galecrag, subiendo por el viejo camino empedrado, está la Torre Solana. Su Orden querrá conocerte."
 I'll go and see,I'll go and see,Iré a verla
 Sit a moment if you are hurt. Light mends what it touches.,Sit a moment if you are hurt. Light mends what it touches.,Siéntate un momento si estás [herido|herida]. La luz cura lo que toca.
 Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,Every spell the Order ever wrote down is somewhere on these shelves. Most of them are even in order.,"Todos los conjuros que la Orden ha escrito alguna vez están en estas estanterías. La mayoría, incluso en orden."

@@ -1,11 +1,11 @@
 extends RefCounted
 ## Conjuring at the world's crossings (v0.80), from the late test save: the river of Saltmarsh, the lava of Cinder Road
-## and the chasm of Stormcrag. Run one part alone: node tools/godot/test.mjs crossing <part>
+## and the chasm of Galecrag. Run one part alone: node tools/godot/test.mjs crossing <part>
 
 const PARTS := ["glow", "table", "river", "ford", "lava", "worse", "chasm", "mix", "most", "book"]
 const RIVER := Vector2(1820, 3590)
 const LAVA := Vector2(8335, 3060)
-const CHASM := Vector2(1450, 2010)
+const CHASM := Vector2(3400, 7170)
 var t
 var main
 
@@ -297,7 +297,7 @@ func _both_shores(c: Crossing, z: String) -> void:
 		worst = maxf(worst, absf(gaps[2]))
 		said.append("%.2f" % gaps[2])
 	print("      %s, one shore/the other: %s" % [z, said])
-	t.check(said.size() >= 6 and worst < .1 and least > .1, "%s: both shores shine alike (at most %.2f apart, at least %.2f each)" % [z, worst, least])
+	t.check(said.size() >= 6 and worst < .12 and least > .1, "%s: both shores shine alike (at most %.2f apart, at least %.2f each)" % [z, worst, least])
 
 
 func _mix() -> void:

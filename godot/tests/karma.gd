@@ -139,7 +139,7 @@ func _warn() -> void:
 func _spread() -> void:
 	await t.from_save("fire", "", Vector2.ZERO, {"word": []})
 	var day := KarmaData.DAY
-	t.check(Karma.roads("cinder", "hub") == 1 and Karma.roads("cinder", "crag") == 2, "roads: Cinder is one road from Hollowmere, two from Stormcrag")
+	t.check(Karma.roads("cinder", "hub") == 1 and Karma.roads("cinder", "crag") == 2, "roads: Cinder is one road from Hollowmere, two from Galecrag")
 	Karma.word("cinder", "bad", 20)
 	var at := Karma.arrival("cinder", "hub", 20)
 	t.check(at >= day, "word takes at least a day to cross a road (%.1f days)" % (at / day))
@@ -147,7 +147,7 @@ func _spread() -> void:
 	t.check(Karma.known("hub", "bad") == 0.0, "halfway, Hollowmere hasn't heard")
 	Save.d.played += at * .5
 	t.check(is_equal_approx(Karma.known("hub", "bad"), 20 * KarmaData.FALLOFF), "then it arrives, weaker for the road")
-	t.check(Karma.known("crag", "bad") == 0.0, "Stormcrag, one road further, hasn't heard yet")
+	t.check(Karma.known("crag", "bad") == 0.0, "Galecrag, one road further, hasn't heard yet")
 	Save.d.played += at
 	t.check(is_equal_approx(Karma.known("crag", "bad"), 20 * pow(KarmaData.FALLOFF, 2)), "a road later it has, weaker still")
 	t.check(Karma.arrival("cinder", "hub", 60) < at * .6, "grave deeds travel faster")

@@ -27,7 +27,8 @@ func run(runner) -> void:
 	var scenarios: Array = JSON.parse_string(f.get_as_text())
 	await t.new_game("crag")      # (the quarry is another place in Godot since v0.115)
 	var at := _arena()
-	t.check(at != Vector2.ZERO, "found an open arena in Stormcrag: %s" % at)
+	t.check(at != Vector2.ZERO, "found an open arena in Galecrag: %s" % at)
+	Peaks.w = {}                 # (nor gusts nor cloud)
 	# the browser's creatures are made of nothing in particular
 	Natures.on = false
 	Run.fixed_random = .5
@@ -148,7 +149,7 @@ func _reset_save(sc: Dictionary) -> void:
 	Rules.reset_announced()
 
 
-## An open spot near Stormcrag's arrival point: nothing that blocks magic or walking within 260 units.
+## An open spot near Galecrag's arrival point: nothing that blocks magic or walking within 260 units.
 func _arena() -> Vector2:
 	var z: Zone = t.main.world.zone
 	var s = z.def.spawn

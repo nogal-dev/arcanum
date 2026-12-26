@@ -55,7 +55,10 @@ static func force(p: Vector2) -> float:
 	if g[0] != "blow": return 0.0
 	var h := Heights.along(w.zone, p)
 	if h < 0: h = float(w.map.inside[1]) + 2
-	return (PeaksData.PUSH + PeaksData.PUSH_MORE * h) * sin(PI * g[1])
+	var f: float = (PeaksData.PUSH + PeaksData.PUSH_MORE * h) * sin(PI * g[1])
+	# a village chose its place well: less of it gets there [x, y, w, h, how much]
+	for q in w.map.get("lee", []): if Rect2(q[0], q[1], q[2], q[3]).has_point(p): f *= float(q[4])
+	return f
 
 
 ## Out of the wind: something tall, or higher ground, between you and where it comes from.
@@ -267,10 +270,12 @@ func _process(_dt: float) -> void:
 
 ## Boards on two ropes, that sway by themselves, more when it blows, and give under your feet.
 func _draw_bridges() -> void:
+	var seen_ := _box()
 	for i in w.map.bridges.size():
 		var q: Array = w.map.bridges[i]
 		var a := Vector2(q[0], q[1])
 		var z := Vector2(q[2], q[3])
+		if not seen_.intersects(Rect2(a, Vector2.ZERO).expand(z).grow(60)): continue
 		var d := a.direction_to(z)
 		var n := d.orthogonal()
 		var L := a.distance_to(z)
@@ -290,15 +295,13 @@ func _draw_bridges() -> void:
 			var c := Color(PeaksData.WOOD[(j * 7 + i) % 4]).darkened(.24 * dip.call(u) + .05 * ((j * 5) % 3))
 			var w_ := half - 5 + ((j * 13) % 5) * .7
 			var t := (((j * 11) % 7) - 3) * .012
-			var p1: Vector2 = at.call(u, -w_)
-			var p2: Vector2 = at.call(u, w_)
-			var r := (p2 - p1).rotated(t) / 2
-			var m := (p1 + p2) / 2
-			var e := d.rotated(t) * 4.6
-			_bridges.draw_colored_polygon(PackedVector2Array([m - r - e, m + r - e, m + r + e, m - r + e]), Color("#2c2117"))
-			e *= .78
-			_bridges.draw_colored_polygon(PackedVector2Array([m - r * .97 - e, m + r * .97 - e, m + r * .97 + e, m - r * .97 + e]), c)
-			_bridges.draw_line(m - r * .92 - e * .35, m + r * .9 - e * .3, c.lightened(.16), 1.0, true)
+			# (turned rectangles: a polygon of its own for each board cost more than all the rest of the mountain)
+			var m: Vector2 = at.call(u, 0.0)
+			_bridges.draw_set_transform(m, n.angle() + t)
+			_bridges.draw_rect(Rect2(-w_, -4.6, w_ * 2, 9.2), Color("#2c2117"))
+			_bridges.draw_rect(Rect2(-w_ * .97, -3.6, w_ * 1.94, 7.2), c)
+			_bridges.draw_rect(Rect2(-w_ * .92, -1.8, w_ * 1.84, 1.0), c.lightened(.16))
+		_bridges.draw_set_transform(Vector2.ZERO)
 		for side in [-1, 1]:
 			var rope := PackedVector2Array()
 			for k in 25: rope.append(at.call(L * k / 24.0, side * (half + 1.5)))

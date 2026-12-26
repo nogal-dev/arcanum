@@ -304,6 +304,15 @@ func _ready() -> void:
 	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
 	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
 	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
+	# the Galecrag (v0.142), from its foot to its top
+	var gcrow := HBoxContainer.new()
+	gcrow.add_theme_constant_override("separation", 8)
+	box.add_child(gcrow)
+	gcrow.add_child(_label(tr("Galecrag")))
+	for q in [["The road from Hollowmere", Vector2(136, 195.6)], ["The paved road", Vector2(121, 100)], ["The chasm", Vector2(56, 149)], ["In the cloud", Vector2(70, 114.6)], ["Over the cloud", Vector2(64, 91)], ["La Calma", Vector2(59, 74)], ["The high snow", Vector2(59, 41)], ["The Sky Spire", Vector2(31.4, 28)], ["The nest", Vector2(60, 24)]]:
+		gcrow.add_child(_button(tr(q[0]), func():
+			close()
+			world.enter_zone("crag", q[1] * Heights.TILE)))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
