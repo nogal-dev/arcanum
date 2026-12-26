@@ -88,7 +88,7 @@ Propuesta de Claude:
 
 ### El túnel despertó al volcán (idea del dueño, 26 de diciembre)
 
-**El túnel lo hizo la ciudad de acero y vapor,** la propia ciudad perforando la montaña a su paso, no los enanos de Tierra (dueño, aclarado).
+**El túnel lo hizo la ciudad de acero y vapor,** la propia ciudad perforando la montaña a su paso, no los enanos de Tierra (dueño, aclarado). Es una ciudad gigante y viva taladrando una montaña: por eso tiembla todo. La galería pequeña que une el túnel con Tierra la hicieron los enanos después, y no movió nada.
 
 **Hay indicios de que excavar el túnel propagó temblores que reactivaron el volcán.** No te lo cuenta nadie de golpe.
 
