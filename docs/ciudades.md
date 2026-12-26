@@ -98,7 +98,7 @@ Propuesta de Claude:
 - **El volcán sigue sin explotar.** Rebosa desde entonces, como estaba decidido.
 - **Aldous no tuvo la culpa.** El capataz lleva sesenta años escondido porque cree que lo odian por abrir la puerta del valle, y todos culpan a la Forja.
 - **Los enanos viven mucho.** En la ciudad de acero y vapor siguen vivos algunos de los que la llevaban aquel día. Lo saben y se callan.
-- **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda un temblor seco, como un golpe de pico, antes de que subiera la lava; el cuaderno de ruta de la ciudad que viaja, con una página arrancada; y alguien de esa ciudad que no quiere mirar hacia el volcán.
+- **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda el suelo temblando toda la noche, a golpes iguales, como una máquina, antes de que subiera la lava; el cuaderno de ruta de la ciudad que viaja, con una página arrancada; y alguien de esa ciudad que no quiere mirar hacia el volcán.
 - **Cuando lo juntas, decides:** se lo cuentas a la gente de la ceniza, se lo callas, o lo usas para que te dejen pasar por el túnel.
 
 ### La ciudad que viaja (idea del dueño, 26 de diciembre)
