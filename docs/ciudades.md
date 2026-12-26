@@ -27,7 +27,7 @@
 ### Un detalle para las del dueño
 
 - **Agua:** en el fondo del golfo o de un lago (ver «Dónde»). Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
-- **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Es la manera de subir.
+- **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Los alados bajan allí a comerciar, pero por ahí no sube nadie sin ellos.
 - **Hielo:** el sol da la vuelta por las paredes a lo largo del día, y la vida de la ciudad se mueve con la luz. Del glaciar nacen los ríos.
 - **Tierra:** los enanos viven bajo el glaciar, en la misma cordillera. Una arriba y otra abajo.
 - **Acero y vapor:** dos mitades a los lados de una garganta, los hornos en una y las calderas en la otra, y ninguna funciona sin la otra.
@@ -113,13 +113,16 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 - **Tierra:** enanos. **Planta:** elfos, y también tendrían sentido gnomos y medianos. **Acero y vapor:** tendrían sentido enanos (dueño).
 
 - **Viento: alados** (dueño). Con alas de verdad.
+  - **Desprecian a las demás razas:** ellos vuelan y el resto no, así que se creen superiores.
+  - **Por eso viven en una ciudad flotante:** nadie más puede llegar por sus propios medios. Hace falta algo que te permita volar hasta allí, o que te lleve un alado.
+  - Propuesta de Claude: a quien pierde las alas o nace sin poder volar lo echan abajo, y esa persona es quien te cuenta que la ciudad existe y quizá cómo subir. Tres maneras de subir: que te lleve un alado, volar con magia de viento muy dominada, o algo que te haga volar. Según cómo llegues te reciben de una manera: de invitado, de intruso o de alguien que ha hecho lo que ellos creían imposible.
 
 **Reparto propuesto por Claude;** al dueño le va pareciendo bien (26 de diciembre), sin cerrar:
 
 | Ciudad | La mayoría | También viven | Por qué |
 |---|---|---|---|
 | Agua | Gente del agua | Algún humano | Los de fuera dependen de la cúpula para respirar; ellos no |
-| Viento | Alados | Casi nadie más | Nadie sube sin permiso |
+| Viento | Alados | Nadie más, salvo quien les sirve | No aceptan a quien no vuela |
 | Tierra | Enanos | Gnomos | Unos excavan y otros tallan las gemas |
 | Fuego | Orcos | Humanos | Orcos alfareros; los humanos comercian con el desierto |
 | Hielo | Goliats | Enanos | Comparten montaña con la ciudad de tierra |
