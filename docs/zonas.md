@@ -97,7 +97,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | Agua | Lo que hay hoy | Lo que falta |
 |---|---|---|
 | El canal grande de la marisma | Entra por el oeste, el lado de Rimewater, y sale al mar por el este | En Rimewater hay un río helado que acaba en su lago y no sale hacia la marisma. **Al rehacerla, que salga:** el lago puede ser donde nace el canal |
-| El río de lava del camino de ceniza | Cruza el mapa de lado a lado | Dibujar de dónde sale (de debajo de la tierra o de un volcán) y dónde acaba, por ejemplo en un lago de lava |
+| El río de lava del camino de ceniza | Cruza el mapa de lado a lado | Viene del lago de lava que hay dentro del volcán, bajo la Forja, que rebosa sin explotar (`zona-ceniza.md`). Al hacer el mapa nuevo, dibujar bien por dónde sale y dónde acaba, por ejemplo en otro lago de lava |
 | El río de la capital | Decidido, sin hacer | Llega al lago de la ciudad del agua, y de allí al mar |
 | El río del pueblo oscuro | Decidido, sin hacer | Baja de la montaña de Gallows Crag, sigue en la zona siguiente y acaba en el mar |
 
