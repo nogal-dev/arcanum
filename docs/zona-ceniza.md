@@ -27,6 +27,8 @@ Hace sesenta años esto era el valle más verde de la comarca, con un pueblo en 
 - El Guardián de ceniza: «está delante del volcán como si alguien se lo hubiera pedido».
 - La nota de la Forja: el capataz rompió un canal a propósito la noche antes de irse.
 
+**Por qué subió la lava aquella noche** (idea del dueño, 26 de diciembre): los temblores de un túnel que excavaron más al norte los de la ciudad de acero y vapor. No se cuenta aquí; solo se deja algún indicio, y se entiende mucho más tarde. El detalle, propuesto, en `ciudades.md`. Al hacer las misiones, que Aldous recuerde un golpe seco antes de que subiera.
+
 ## La forma: un viaje hacia atrás
 
 Larga y estrecha, unas 250 × 110 casillas, entre dos sierras. Se empieza en lo verde y se acaba en lo negro.

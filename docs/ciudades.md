@@ -83,8 +83,21 @@ Propuesta de Claude:
 
 - **Tres maneras de pasar el túnel:** con permiso de una de las dos ciudades, a escondidas, o montado en la ciudad cuando lo cruza. La última es la más bonita: entras a oscuras, con toda la ciudad encendida, y se para dentro de la montaña.
 - **Cruzar el túnel lleva al este,** al fuego y al desierto, sin rodear el volcán. Por eso lo vigilan.
-- **El hueco entre el volcán y el mar del sur** queda abierto en el boceto: por ahí se pasaría al desierto sin túnel. Hay que decidir si se cierra.
+- **El hueco entre el volcán y el mar del sur se deja abierto de momento** (dueño): no quiere cerrar del todo el paso al este. Se podrá ir por arriba, por el túnel y por ahí abajo, pero esta tiene que ser **una zona difícil:** volcánica, con criaturas que son restos de lo del volcán y llegan hasta el mar. Si al hacerla no convence, se cierra y quedan los otros dos caminos. **Tenerlo en cuenta cuando toque.**
 - **La lava** les llega a los enanos por debajo de esa misma cordillera, desde el volcán.
+
+### El túnel despertó al volcán (idea del dueño, 26 de diciembre)
+
+**Hay indicios de que excavar el túnel propagó temblores que reactivaron el volcán.** No te lo cuenta nadie de golpe.
+
+Propuesta de Claude, para que case con `zona-ceniza.md`:
+
+- **Fue hace sesenta años.** Esa historia ya dice que una noche la lava empezó a subir y que el desagüe de la Forja se atascó con roca, y no dice por qué. Las dos cosas las hizo el túnel: los temblores movieron la lava y tiraron la roca.
+- **El volcán sigue sin explotar.** Rebosa desde entonces, como estaba decidido.
+- **Aldous no tuvo la culpa.** El capataz lleva sesenta años escondido porque cree que lo odian por abrir la puerta del valle, y todos culpan a la Forja.
+- **Los enanos viven mucho.** Quienes excavaron el túnel siguen vivos, y algunos lo saben y se callan.
+- **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda un temblor seco, como un golpe de pico, antes de que subiera la lava; el registro de la obra en Tierra, con una página arrancada; y alguien de la ciudad que viaja que no quiere mirar hacia el volcán.
+- **Cuando lo juntas, decides:** se lo cuentas a la gente de la ceniza, se lo callas, o lo usas para que te dejen pasar por el túnel.
 
 ### La ciudad que viaja (idea del dueño, 26 de diciembre)
 
