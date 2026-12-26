@@ -21,8 +21,8 @@
 
 ### Las que no tenían sitio
 
-- **Fuego: la ciudad que se cuece a sí misma.** Un pueblo de alfareros hace sus casas de barro crudo y luego les prende fuego por dentro, y salen duras y vidriadas, como un cacharro del horno. Cada año se cuece un barrio nuevo y es la fiesta grande. Casas redondas, de colores que brillan. Fuego que construye, no que destruye.
-- **Rayo: la ciudad del espejo.** Una llanura de sal enorme y lisa, con un dedo de agua encima que refleja el cielo. Hay tormenta casi siempre, y en medio, torres altas de metal que cazan los rayos y los guardan. De noche se ve doble, arriba y abajo.
+- **Fuego: la ciudad que se cuece a sí misma.** Un pueblo de alfareros hace sus casas de barro crudo y luego les prende fuego por dentro, y salen duras y vidriadas, como un cacharro del horno. Cada año se cuece un barrio nuevo y es la fiesta grande. Casas redondas, de colores que brillan. Fuego que construye, no que destruye. **Al dueño le convence** (26 de diciembre), y añade la misión: ayudas a construir algunas casas del barrio nuevo y al final te piden a ti el conjuro que lo prende entero. Propuestas de Claude: la casa mal hecha se raja delante de todos; el color queda según cómo lo cociste; y justo antes de lanzarlo ves que hay alguien dentro.
+- **Rayo: la ciudad del espejo.** Una llanura de sal enorme y lisa, con un dedo de agua encima que refleja el cielo. Hay tormenta casi siempre, y en medio, torres altas de metal que cazan los rayos y los guardan. De noche se ve doble, arriba y abajo. Como el Salar de Uyuni. Boceto en `ciudad-espejo.png`; explicado al dueño, sin decidir. En el juego se camina sobre el reflejo del cielo, y ahí se vería la isla flotante entera por primera vez.
 
 ### Un detalle para las del dueño
 
@@ -36,10 +36,12 @@
 
 ### Dónde
 
+El boceto está en `continente-boceto.png`: solo sirve para ver si los ríos, los caminos y las ciudades encajan. Las distancias no son de verdad. Lo que sale de él: el camino de la piedra cruza el río de la capital, así que ahí hace falta **un puente**, y llega a la capital por la costa, pasando por tu pueblo.
+
 | Lado | Ciudad | Por qué |
 |---|---|---|
 | Oeste, la cordillera que cierra el continente | Hielo arriba, tierra abajo | Es lo más alto y lo más frío. De ahí bajan los ríos: uno llega al lago de Rimewater, a la marisma y al mar |
-| Norte | Agua | En el lago, entre la capital y la costa del norte |
+| Al este de la capital, al norte de la cantera | Agua | En el lago al que llega el río que sale de los muelles, que dan al este (corregido por el dueño, 26 de diciembre). Del lago sigue al mar |
 | Noreste | Acero y vapor | Entre la cantera (piedra) y el volcán (fuego). De allí viene la gente que reabre la Forja |
 | Este, pasado el volcán | Fuego y, más allá, arena | La sierra se queda la lluvia y al otro lado está seco. Barro, arena y calor, que dan cerámica y vidrio |
 | La costa del este, tras el desierto | Rayo | Llano, sal y tormentas que llegan del mar |
@@ -58,11 +60,12 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 ### Que no estén todas bien
 
-El tono del juego es oscuro. Siete u ocho ciudades preciosas y felices serían un catálogo. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
+**Decidido (dueño, 26 de diciembre):** cada ciudad tiene su propia personalidad, y no tienen por qué ser bonitas ni felices. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
 
 ## Por hablar
 
 - Si la del agua va en el lago o en el mar.
+- El aliviadero de la Forja echa la lava al otro lado de la sierra, «donde no hay nadie» (`zona-ceniza.md`), y ahí está puesta la ciudad del fuego. O va más lejos, o esa lava les llega y les sirve.
 - Qué ciudad no está bien, y qué le pasó.
 - Qué razas viven en cada una, además de los enanos y los elfos. Los orcos podrían ser los alfareros del fuego.
 - Con cuál se empieza. El barrio de los pueblos de la capital (`capital.md`) puede anunciarlas antes.
