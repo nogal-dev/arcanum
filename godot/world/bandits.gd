@@ -10,6 +10,7 @@ static func kind(type: String) -> Dictionary:
 	if DeepData.FOES.has(type): return DeepData.FOES[type]
 	if DoorData.FOES.has(type): return DoorData.FOES[type]
 	if BeaconData.FOES.has(type): return BeaconData.FOES[type]
+	if HermitData.FOE.has(type): return HermitData.FOE[type]
 	if LampData.FOES.has(type): return LampData.FOES[type]
 	return BanditData.KINDS[type] if BanditData.KINDS.has(type) else WorldData.ENEMIES[type]
 

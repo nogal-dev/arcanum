@@ -217,8 +217,7 @@ def data():
         if not h['room']: [block_(*T.place(h, a + c / 2, b + d / 2), c + .3, d + .3, h['turn'], 0) for a, b, c, d in T.wings(h)]
     OPENED(turned_, circles, block_, X)
     for p in HEAPS: circles.append([*X(p), U(1.1), 1])
-    for i in (-1, 1): a = math.radians(WRECK[2] - 90); circles.append([*X((WRECK[0] + math.cos(a) * i * 3.2, WRECK[1] + math.sin(a) * i * 3.2)), U(1.9), 0])
-    circles += [[*X(WRECK[:2]), U(2), 0], [*X((197.6, 65.8)), U(2.2), 0], [*X(BLOW), U(1.1), 1]]
+    circles += [[*X((197.6, 65.8)), U(2.2), 0], [*X(BLOW), U(1.1), 1]]
     # the water's side of it: how high the ground is, where there is something to stand on over the water, and what stops a boat
     n = lambda pts: [(x * R * 4, y * R * 4) for x, y in pts]; deck, stop = (Image.new('L', (W * R * 4, H * R * 4), 0) for _ in range(2)); d, e = ImageDraw.Draw(deck), ImageDraw.Draw(stop)
     for p, w in PLANKS:
@@ -464,7 +463,7 @@ def compose(files, at, tile):
         o.fine(heap)
     o.cast([(q, 1.0 if h_ in FIRM or h_ in STILTS else 1.6) for h_ in HOMES for q in homes.outline(h_)])
     for i, h_ in enumerate(HOMES): o.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
-    o.lay(dark(get('light')), 197.6, 65.8, 0, cast=2.4, scale=1.5); o.lay(get('wreck'), *WRECK, cast=.5, scale=2.2)
+    o.lay(dark(get('light')), 197.6, 65.8, 0, cast=2.4, scale=1.5)
     if o.im.getchannel('A').getextrema()[1] > 0: o.im.save(f'{OUT}over/{name}.webp', 'WEBP', quality=86, alpha_quality=88, method=2)
     return name, round(time.time() - t0)
 # the reeds one by one, for whoever hides in them (v0.124: they are drawn again over people), and the bed once it has burnt: from the
@@ -487,6 +486,27 @@ def reeds():
             if g.random() < .3: e = t + g.choice((-1, 1)) * g.uniform(.7, 1.5); q.append((q[1][0] + math.cos(e) * L * .6, q[1][1] + math.sin(e) * L * .6))
             d.line([(p + 5, r + 7) for p, r in q], fill=(0, 0, 0, 90), width=8); d.line(q, fill=(12, 10, 10, 255), width=9); d.line(q, fill=g.choice([(44, 37, 33, 255), (58, 49, 43, 255), (30, 26, 24, 255), (86, 79, 73, 255)]), width=5)
     im.alpha_composite(big_.resize(size, Image.BOX)); im.save('godot/assets/marsh/burnt.webp', 'WEBP', quality=84, alpha_quality=88); print(len(tu), 'tufts,', len(hot), 'that burn')
+# the wreck on the sandbank, in two (v0.130: the hull is towed; the prow is what the cave's hermit crab wears): drawn bow up, and parted across the
+# fore deck by a jagged line. Where the hull lies is in godot/data/hermit_data.gd; the map has none of it.
+def hull():
+    j, at = jobs([]); f = T.draw(APP, [j[at['wreck']]]); im = Image.open(f[0]).convert('RGBA'); k = PX / BIG * 2.2; im = im.resize((round(im.width * k), round(im.height * k)), Image.LANCZOS); im = im.crop(im.getbbox()); g = random.Random(5); w, h = im.size
+    cut = [(x, h * .30 + g.uniform(-.045, .045) * h) for x in np.linspace(0, w, 15)]
+    for name, up in (('prow', True), ('hull', False)):
+        m = Image.new('L', im.size, 0); ImageDraw.Draw(m).polygon(cut + ([(w, 0), (0, 0)] if up else [(w, h), (0, h)]), fill=255); q = Image.composite(im, Image.new('RGBA', im.size, (0, 0, 0, 0)), m); d = ImageDraw.Draw(q)
+        a = im.getchannel('A')
+        for (x0, y0), (x1, y1) in zip(cut, cut[1:]):
+            if a.getpixel((min(w - 1, int((x0 + x1) / 2)), int((y0 + y1) / 2))) > 90: d.line([(x0, y0), (x1, y1)], fill=(38, 24, 14, 255), width=7); d.line([(x0, y0 + (-5 if up else 5)), (x1, y1 + (-5 if up else 5))], fill=(206, 164, 104, 255), width=4)
+        q = q.crop(q.getbbox()); q.save(f'godot/assets/marsh/{name}.webp', 'WEBP', quality=90); print(name, q.size)
+    print('whole', im.size); nohome()
+# the village without one of its houses, for the day it walks off: only what changes, over the ground as it is
+def nohome():
+    global HOMES, OUT, TUFTS
+    box = (96, 57, 13, 13); names = ('2-1', '3-1'); was, keep = OUT, HOMES; TUFTS = tufts()
+    look = lambda d: (lambda s: ([s.paste(q, ((int(n[0]) * TW - box[0]) * PX, (int(n[2]) * TH - box[1]) * PX)) for n in names for q in [Image.alpha_composite(Image.open(f'{d}{n}.webp').convert('RGBA'), Image.open(f'{d}over/{n}.webp').convert('RGBA'))]], s)[1])(Image.new('RGBA', (box[2] * PX, box[3] * PX)))
+    HOMES = [h for h in HOMES if math.dist((h['x'], h['y']), (102.4, 63.2)) > 3]; assert len(HOMES) == len(keep) - 1; OUT = 'test/nohome/'; os.makedirs(OUT + 'over', exist_ok=True); j, at = jobs(names); files = T.draw(APP, j)
+    for t in tiles(W, H, TW, TH):
+        if f'{t[0] // TW}-{t[1] // TH}' in names: compose(files, at, t)
+    a, b = look(was), look(OUT); m = Image.fromarray((np.abs(np.asarray(a, np.int16) - np.asarray(b, np.int16)).max(2) > 14).astype('uint8') * 255).filter(ImageFilter.MaxFilter(9)).filter(ImageFilter.GaussianBlur(3)); b.putalpha(m); b.save('godot/assets/marsh/nohome.webp', 'WEBP', quality=88); HOMES, OUT = keep, was; print('nohome at', box)
 TUFTS = []
 def one_tile(a):
     global TUFTS
@@ -503,6 +523,7 @@ if __name__ == '__main__':
     elif 'keeper' in sys.argv: keeper()
     elif 'ship' in sys.argv: ship()
     elif 'reeds' in sys.argv: reeds()
+    elif 'hull' in sys.argv: hull()
     else:
         only = [a for a in sys.argv[2:] if '-' in a and a[0].isdigit()] or None; j, at = jobs(only); files = T.draw(APP, j); tl = [t for t in tiles(W, H, TW, TH) if not only or f'{t[0] // TW}-{t[1] // TH}' in only]; tu = tufts(); print(len(tu), 'tufts', flush=True)
         with ProcessPoolExecutor(min(6, len(tl))) as ex: print(*ex.map(one_tile, [(files, at, t, tu) for t in tl]), flush=True)

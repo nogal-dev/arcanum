@@ -1182,6 +1182,7 @@ void fragment() {
 		if Archive.on(Run.zone): return Archive.lights().slice(0, MAX)
 		if Cellar.on(Run.zone): return Cellar.lights().slice(0, MAX)
 		if Burrow.on(Run.zone): return Burrow.lights().slice(0, MAX)
+		if Hermit.inside(): return Hermit.lights().slice(0, MAX)
 		if Signe.inside(): return Signe.lights().slice(0, MAX)
 		if QuarrySecrets.below(): return QuarrySecrets.lights().slice(0, MAX)
 		if not Forge.on(Run.zone):

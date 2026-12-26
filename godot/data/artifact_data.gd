@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -43,6 +43,10 @@ const ITEMS := {
 		"does": "{key} rings it: whoever is near stops what they were doing and loses you for a couple of seconds. Hit one, and that one wakes up. Your spells fill it as they land, and it only rings when it's full.",
 		"story": "For one monk who never heard the big one, because he was reading. He always looked up for this.",
 		"from": "Cuthbert gave it to me, at the hermitage."},
+	"shell": {"name": "The shell", "c": "#e8b8a0",
+		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",
+		"story": "They say you hear the sea in a shell. In this one you hear what the sea has kept.",
+		"from": "It was in a hermit crab's old house."},
 }
 
 # ---- the canary

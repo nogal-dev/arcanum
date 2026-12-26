@@ -2,6 +2,31 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.130: «Lo que crece ahí abajo» (marisma, la cueva)
+
+**Qué trae:** la última misión de la marisma. La cueva de debajo de la colina de Halla, con su propia marea; el cangrejo ermitaño que lleva medio barco puesto; y la caracola, un artefacto que murmura al entrar en una zona donde te queda algo por encontrar.
+
+**Los finales:**
+- **Matarlo.** De frente lo para todo la proa. Se le da por detrás o cuando embiste y se queda clavado en la roca.
+- **Mudarlo.** Le llevas remolcando la otra mitad del barco, la del arenal, y se va al mar con ella.
+- **Dejarlo.** Después de la marea grande falta una casa en el pueblo, y él lleva el tejado puesto.
+
+**Lo que decidí yo:**
+- La marea de dentro va por su cuenta, más rápida que la de fuera.
+- El casco solo se puede atar si ya lo has visto a él o si Halla te ha avisado; si no, solo se mira.
+- La casa que se lleva es la de una prima de Sanna, que estaba cenando fuera. No muere nadie.
+- Paga 70 coronas.
+
+**Lo que me deja dudas:**
+- La pelea puede ser corta: con una partida avanzada, mi prueba la acabó en 15 segundos.
+- Mudarlo da lo mismo que matarlo (la caracola y el dinero), más algo de karma. Quizá merece algo propio.
+- El remolque son unos 25 segundos de remar sin que pase nada. Si aburre, puede venir algo del agua, como con la campana.
+- El cangrejo está dibujado por código. La pieza está pedida al Cartógrafo.
+
+**En F1:** «Lo que crece ahí abajo» (nueve comienzos).
+
+**Piezas nuevas del Cartógrafo sin meter:** la casa de Halla (v1065: el plano, la estantería, el hielo y la casa quemada); y las barcas de la marisma, la de Lowen, la tabla de mareas y el carrizal quemado (v1067: `marshPunt`, `lowenPunt`, `tideTable`, `tideTableFront`, `burnedReeds`, `burnedReedBed`). Se suman a las de la lista de más abajo.
+
 ## v0.129: «La marea grande» (marisma, el rescate)
 
 **Qué trae:** una noche entera de un tirón. El dique roto por tres sitios, la gente agarrada a los postes, y la ola. El cinturón de barquero, con el segundo gancho.

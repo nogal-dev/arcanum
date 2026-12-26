@@ -231,6 +231,16 @@ Empieza al acercarte a la ventana del Archivo con la Bruja ya resuelta. El agua 
 
 ## 6. «Lo que crece ahí abajo»
 
+**Construido en la v0.130.** Lo que ha cambiado al montarlo:
+
+- **La cueva tiene su propia marea,** más corta que la de fuera, para que se note mientras estás dentro. El agua honda te lleva hacia el fondo, a lo seco. Para salir por arriba hay que estar debajo del agujero cuando sopla.
+- **Se puede pelear también por la espalda,** si le ganas el giro. No sale a la galería con la marea alta: se queda en su sala.
+- **El casco se ata desde la barca** con la marea alta, después de haberlo visto a él o de que Halla te avise. Mientras remolcas no hay magia.
+- **La casa que se lleva** es la del este, la de la prima de Sanna. Falta en cuanto acaba la marea grande.
+- **Paga 70 coronas,** la paga de la tripulación.
+- **La caracola** mira cofres, los secretos de la cantera y la barca de Lowen. Cada zona nueva tiene que apuntar ahí los suyos (`Hermit.secret_in`).
+- **Falta** cruzar absorbiendo o helando el agua, y el cangrejo del Cartógrafo.
+
 Te avisa Halla, o ves resoplar el bufadero. Bajas por los escalones y cruzas con la marea baja, o absorbiendo o helando el agua con mucha maestría.
 
 Tres salas, a oscuras: arena, galería con charcas que se inunda, y la del fondo, seca. Cangrejos con un farol y un cubo de concha, y al final el grande, con media proa.
@@ -283,7 +293,7 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 | **v0.127** (hecha) | El faro, con sus tres finales y sus dos artefactos |
 | **v0.128** (hecha) | La campana y la campanilla, con su botón |
 | **v0.129** (hecha) | La marea grande, el rescate y el segundo gancho |
-| **v0.130** | La cueva, el casco y la caracola |
+| **v0.130** (hecha) | La cueva, el casco y la caracola |
 
 ## Piezas nuevas que habría que pedir
 

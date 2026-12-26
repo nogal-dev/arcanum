@@ -24,6 +24,7 @@ static func now(id: String) -> String:
 		BeaconData.QUEST: return Beacon.now()
 		KnellData.QUEST: return Knell.now()
 		SurgeData.QUEST: return Surge.now()
+		HermitData.QUEST: return Hermit.now()
 	return Foundry.now()
 
 

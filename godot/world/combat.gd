@@ -344,6 +344,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		Witch.hit(e, el, String(opts.get("form", "")))
 		return
 	Witch.struck(e, String(opts.get("form", "")))
+	if Hermit.struck(e, Run.P.position): return
 	if Colossus.shrugs(e, el, String(opts.get("form", ""))): return
 	if OpenDoor.is_stand_in(e):
 		OpenDoor.hit(e, el, String(opts.get("form", "")))

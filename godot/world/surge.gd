@@ -33,7 +33,7 @@ static func houses() -> int: return 0 if not _is() or Save.d.seals.has("tides") 
 
 ## Everything it waits for: the Witch settled, and nobody else's night or work in hand.
 static func due() -> bool:
-	return state() == "" and not Save.d.seals.has("tides") and Witch.end() != "" and Witch.state() == "done" and ReedNight.state() == "done" and ReedNight.mode() == "" and Beacon.mode() == "" and not Knell.towing() and mode() == ""
+	return state() == "" and not Save.d.seals.has("tides") and Witch.end() != "" and Witch.state() == "done" and ReedNight.state() == "done" and ReedNight.mode() == "" and Beacon.mode() == "" and not Knell.towing() and not Hermit.towing() and mode() == ""
 
 
 ## (Exits) The Archive doesn't open before the sea has had its night; and nobody leaves in the middle of it.

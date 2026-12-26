@@ -105,6 +105,18 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_circle(p.call(0, .1), .14 * s, Color("#050308"), true, -1, true)
 			ci.draw_arc(p.call(0, .1), (.07 + .015 * sin(t * 3)) * s, 0, TAU, 20, Color("#4a3a80"), .025 * s, true)
 			_edge(ci, body, s)
+		"shell":
+			# a conch from above: a spiral that opens into its pink mouth
+			var out := PackedVector2Array()
+			for q in [[-.02, -.42], [.12, -.3], [.24, -.16], [.32, .02], [.28, .22], [.12, .4], [-.04, .44], [-.18, .3], [-.27, .1], [-.25, -.1], [-.14, -.26]]: out.append(p.call(q[0], q[1]))
+			ci.draw_colored_polygon(out, Color("#e8cfa8"))
+			var lips := PackedVector2Array()
+			for q in [[.06, -.1], [.2, .0], [.2, .2], [.06, .36], [-.04, .36], [-.02, .12]]: lips.append(p.call(q[0], q[1]))
+			ci.draw_colored_polygon(lips, Color("#d98878"))
+			ci.draw_colored_polygon(PackedVector2Array([p.call(.06, .0), p.call(.13, .1), p.call(.06, .28), p.call(.01, .14)]), Color("#7a3a3a"))
+			for i in 3: ci.draw_arc(p.call(-.03, -.3 + i * .13), (.09 + i * .06) * s, PI * .95, TAU * 1.02, 14, Color("#a87a50"), .028 * s, true)
+			for i in 4: ci.draw_circle(p.call(-.13 - .025 * i, -.17 + i * .11), .03 * s, Color("#b88a5c"), true, -1, true)
+			_edge(ci, out, s)
 		"handbell":
 			# a small bronze bell with a turned handle; what your spells have put in it shows through its side
 			var lip := PackedVector2Array()

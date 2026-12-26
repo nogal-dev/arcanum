@@ -66,6 +66,7 @@ Todos llevan a algo que ya está hecho:
 | En la torre hay uno que lee piedras | Un viajero, en los caminos | Brannoc y las runas |
 | Algo hay tras la gran roca | Un papel, en la Loma Solana | Un cofre con una runa |
 | Los monjes escondían lo suyo detrás de los libros | Una hoja de diario, en el Archivo | El cofre de la librería |
+| Una colina que respira (v0.130) | Hollowmere | La cueva de la marisma |
 
 **El de los ahorros junto al río** me gusta para el primer escondite hecho a propósito, y ya está hecho, donde acaba el río de Aguaescarcha (`docs/dinero.md`). Los siete cofres que existen llevan una runa cada uno. O esperamos a que haya dinero, o decidimos qué más merece la pena encontrar.
 

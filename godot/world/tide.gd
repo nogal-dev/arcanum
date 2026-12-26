@@ -198,7 +198,7 @@ static func _wet(P: Player, dt: float) -> void:
 
 ## Would a boat float with its middle here, the water at this level?
 static func floats(p: Vector2, lv: float) -> bool:
-	if not Rect2(Vector2.ONE * 40, w.zone.size - Vector2.ONE * 80).has_point(p) or Beacon.ship(p): return false
+	if not Rect2(Vector2.ONE * 40, w.zone.size - Vector2.ONE * 80).has_point(p) or Beacon.ship(p) or Hermit.bars(p): return false
 	for o: Vector2 in [Vector2.ZERO, Vector2(24, 0), Vector2(-24, 0), Vector2(0, 24), Vector2(0, -24)]:
 		if lv - ground(p + o) < TideData.FLOAT or _read(p + o, 1) > 127 or _read(p + o, 2) > 127: return false
 	return true
@@ -229,7 +229,7 @@ static func _settle(b: Dictionary, mine: bool, dt: float) -> void:
 static func sail(P: Player, mv: Vector2, dt: float) -> bool:
 	if not aboard(): return false
 	var b: Dictionary = w.boats[w.on]
-	b.v += (mv * TideData.ROW * (1.3 if P.running else 1.0) * (KnellData.DRAG if Knell.towing() else KnellData.FAST if w.on == w.get("mine", -1) else 1.0) * Combat.speed_factor(P, false) - b.v) * minf(1.0, TideData.WAY * dt)
+	b.v += (mv * TideData.ROW * (1.3 if P.running else 1.0) * (KnellData.DRAG if Knell.towing() else HermitData.DRAG if Hermit.towing() else KnellData.FAST if w.on == w.get("mine", -1) else 1.0) * Combat.speed_factor(P, false) - b.v) * minf(1.0, TideData.WAY * dt)
 	var go: Vector2 = b.v * dt
 	var lv := level()
 	if floats(b.p + go, lv): b.p += go

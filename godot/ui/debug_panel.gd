@@ -240,6 +240,11 @@ func _ready() -> void:
 	box.add_child(mrow11)
 	mrow11.add_child(_label(tr("The great tide")))
 	for q in [["At the window", "window"], ["On the dyke", "dyke"], ["People in the water", "row"], ["The wave, with Wystan", "wystan"], ["The wave, and nobody goes", "nobody"], ["The wave, without her", "dead"], ["Talking to Sanna", "tell"], ["Halla in the Archive", "inside"], ["She comes out", "out"]]: mrow11.add_child(_button(tr(q[0]), func(): _surge(q[1])))
+	var mrow12 := HBoxContainer.new()
+	mrow12.add_theme_constant_override("separation", 8)
+	box.add_child(mrow12)
+	mrow12.add_child(_label(tr("What grows down there")))
+	for q in [["Halla warns you", "halla"], ["At the blowhole", "blow"], ["By the mouth", "mouth"], ["In front of him", "him"], ["The tide inside", "flood"], ["At the hull", "hull"], ["Rowing the hull", "tow"], ["A house is missing", "gone"], ["With a house on", "house"]]: mrow12.add_child(_button(tr(q[0]), func(): _hermit(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -300,6 +305,11 @@ func _sinking(what: String) -> void:
 func _beacon(what: String) -> void:
 	close()
 	Beacon.rehearse(world, what)
+
+
+func _hermit(what: String) -> void:
+	close()
+	Hermit.rehearse(world, what)
 
 
 func _surge(what: String) -> void:
