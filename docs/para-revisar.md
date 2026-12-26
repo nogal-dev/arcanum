@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.139: los tres últimos secretos del Camino de Ceniza
+
+**Qué trae:** el valle como era, el árbol terco y el surtidor que no te deja acercarte. Con esto el Camino de Ceniza está completo.
+
+**Lo que decidí yo:**
+- El valle como era: hay un ribazo de costra vieja entre el cauce y el barranco. Se rompe con cualquier hechizo o a mano, pero solo mientras pasa la lava (la primera colada o la noche grande). De paso, la lava de abajo se para ocho segundos.
+- Si no lo hiciste, se sube por la grieta del túnel, ya con el río apagado.
+- La runa de la Distancia ahora está ahí. Estaba en una roca del Alto de Levante como sitio provisional, y en ese cofre he puesto dinero.
+- La manzana es para Wenna: planta las pepitas y salen dos brotes.
+- El árbol terco: sus cinco raíces beben en orden, con agua, vapor o planta, o con el cubo de la granja. Al final vuelve el manantial, sube el pozo de Wenna y, en la noche grande, la lava va más despacio por el lado de la granja.
+- El surtidor: sopla mientras estás cerca. Absorber su vapor o congelarlo te deja meter la mano; la tierra, el acero y las raíces sacan lo que tiene dentro.
+- La piedra tibia es un artefacto: la escarcha de los enemigos hace daño, pero ni te frena ni te congela.
+
+**Lo que me deja dudas:**
+- La piedra tibia puede quitarle demasiado a Rimewater cuando se rehaga. Entonces habrá que mirarlo.
+- Si no se te ocurre desviar la lava la primera vez, la siguiente ocasión queda lejos. Lo compensan la noche grande y el túnel, y Nell te lo deja caer.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** el ribazo, el cubo, el manantial, los brotes y la piedra. El árbol joven ya es suyo.
+
 ## v0.138: «La puerta desde dentro»
 
 **Qué trae:** después de la noche grande, Aldous te cuenta que el Guardián de la Forja es suyo, y que en la última sala hay una rueda que cierra la puerta por la que sale la lava. Al cerrarla, el río se apaga para siempre.

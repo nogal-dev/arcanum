@@ -278,7 +278,7 @@ func _k_tunnel() -> void:
 	await t.shot("porter-tube.png")
 	for k in PorterData.LOOKS:
 		await _go(Porter.sq(PorterData.LOOKS[k]) + Vector2(0, 40))
-		t.check(Run.talk_to == "porter:see:" + k, "you can look at %s (%s)" % [k, Run.talk_to])
+		t.check((Run.talk_to == "porter:see:" + k) or Run.talk_to == "vale:crack", "you can look at %s (%s)" % [k, Run.talk_to])
 		await t.shot("porter-see-%s.png" % k)
 	await _still(true)
 	Run.P.position = Porter.sq(PorterData.TUBE_IN.e)

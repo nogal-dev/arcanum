@@ -381,6 +381,9 @@ def flow():
     return dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], main=flat(line), sides=[flat(q) for q in arms], pools=[[U(q[-1][0]), U(q[-1][1]), U(r)] for q, r in SIDES] + [[U(TAIL[-1][0]), U(TAIL[-1][1]), U(3.3)]], at=[along_(q[0]) for q, _ in SIDES], stops=dict(held=along_((48.6, 50.3)), door=along_((28.9, 52.8)), shed=along_((22.8, 49.4)), hives=round(acc[-1], 2)))
 def bits():
     f = T.draw(APP, [dict(stamp='castBridge', opt=dict(px=BIG, shadow=False))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = sized(im, PX * 1.22 / BIG * 1.5); im.save('godot/assets/cinder/bridge.webp', 'WEBP', quality=92); print('bridge', im.size)
+def young():
+    """The young tree that comes up by each root of the stubborn one (v0.139)."""
+    f = T.draw(APP, [dict(doc=doc(6, 6, objs=[ob('treeA', 2, 2, 0, w=2, h=2)], nols=1), opt=dict(px=BIG, bg='none'))]); im = Image.open(f[0]).convert('RGBA'); im = sized(im.crop(im.getbbox()), 48 * 1.15 / BIG); im.save('godot/assets/cinder/young.webp', 'WEBP', quality=92); print('young', im.size)
 def dug():
     """The house they dig out of Vegahonda once the river has gone out (v0.138): HOMES[0] clean of ash, at the bottom of its pit."""
     import homes
@@ -413,6 +416,7 @@ if __name__ == '__main__':
     os.makedirs('godot/assets/cinder', exist_ok=True)
     if 'bits' in sys.argv: bits(); sys.exit()
     if 'dug' in sys.argv: dug(); sys.exit()
+    if 'young' in sys.argv: young(); sys.exit()
     if 'spill' in sys.argv: o = json.load(open('godot/zones/cinder.json')); o['ash']['spill'] = spill(); json.dump(o, open('godot/zones/cinder.json', 'w')); sys.exit()
     F = far_(); data(F)
     if 'data' in sys.argv: sys.exit()

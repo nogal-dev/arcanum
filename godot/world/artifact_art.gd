@@ -131,6 +131,22 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_arc(p.call(0, .28), .17 * s, 0, TAU, 28, hot, .07 * s, true)
 			ci.draw_line(p.call(-.05, .19), p.call(-.05, .37), hot, .05 * s, true)
 			for y in [.235, .325]: ci.draw_arc(p.call(-.04, y), .045 * s, -PI / 2, PI / 2, 10, hot, .04 * s, true)
+		"warmstone":
+			# an egg of dark rock, split by one crack that glows, on a leather loop
+			var egg := PackedVector2Array()
+			for i in 28:
+				var g := TAU * i / 28
+				egg.append(p.call(cos(g) * (.27 + .03 * sin(g)), .1 + sin(g) * .33))
+			var beat := .7 + .3 * sin(t * 2.2)
+			if glow > 0: for i in 4: ci.draw_circle(p.call(0, .1), s * (.36 + .12 * i), Color(1, .5, .16, .16 * glow * beat), true, -1, true)
+			ci.draw_arc(p.call(0, -.28), .12 * s, PI * .85, TAU * 1.08, 16, DARK, .1 * s, true)
+			ci.draw_arc(p.call(0, -.28), .12 * s, PI * .85, TAU * 1.08, 16, Color("#8a5a36"), .055 * s, true)
+			ci.draw_colored_polygon(egg, Color("#6b4a42"))
+			ci.draw_circle(p.call(-.07, .0), .15 * s, Color("#8a6458"), true, -1, true)
+			var crack := PackedVector2Array([p.call(-.12, -.14), p.call(-.02, .0), p.call(-.08, .12), p.call(.06, .22), p.call(.02, .36)])
+			ci.draw_polyline(crack, Color(1, .45, .1), .1 * s, true)
+			ci.draw_polyline(crack, Color(1, .85, .45, beat), .045 * s, true)
+			_edge(ci, egg, s)
 		"bellows":
 			# a small pair of bellows: two boards of pear wood, the leather between them, and an iron nose
 			var board := PackedVector2Array()

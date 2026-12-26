@@ -535,7 +535,7 @@ static func secret_in(zone_id: String) -> bool:
 			var h: Dictionary = Save.d.get("hill", {}) if Save.d.get("hill") is Dictionary else {}
 			return not (h.get("home", false) and h.get("split", false) and h.get("chest", false) and Artifacts.has("plumb"))
 		"marsh": return ReedNight.state() == "done" and ReedNight._d().lowen == ""
-		"cinder": return Smoke.hidden()
+		"cinder": return Smoke.hidden() or AshSecrets.hidden()
 	return false
 
 

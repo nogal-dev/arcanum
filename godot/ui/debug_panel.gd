@@ -290,6 +290,11 @@ func _ready() -> void:
 	box.add_child(arow9)
 	arow9.add_child(_label(tr("The door from inside")))
 	for q in [["Aldous and his Guardian", "with"], ["The Guardian, alone", "alone"], ["In pieces", "sits"], ["The wheel", "wheel"], ["The wheel pushes back", "blocked"], ["The drain, by day", "dig"], ["The river, out", "cold"], ["The empty tunnel", "tube"]]: arow9.add_child(_button(tr(q[0]), func(): _porter(q[1])))
+	var arow10 := HBoxContainer.new()
+	arow10.add_theme_constant_override("separation", 8)
+	box.add_child(arow10)
+	arow10.add_child(_label(tr("The valley's secrets")))
+	for q in [["The bank, with the lava going by", "bank"], ["The ravine, filled", "filled"], ["The crack in the tunnel", "crack"], ["An apple for Wenna", "apple"], ["The dry roots", "tree"], ["The last root", "last"], ["The spring", "spring"], ["The spout that won't have you near", "shy"]]: arow10.add_child(_button(tr(q[0]), func(): _vale(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -325,6 +330,11 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _vale(what: String) -> void:
+	close()
+	AshSecrets.rehearse(world, what)
 
 
 func _porter(what: String) -> void:

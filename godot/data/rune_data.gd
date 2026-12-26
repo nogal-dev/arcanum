@@ -59,7 +59,7 @@ const CHESTS := [
 	{"id": "deep", "zone": "deep1", "x": 5232, "y": 2304, "rune": "inversion"},  # behind the sand counterweight's door (v0.89)
 	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "rune": "seeking"},
 	{"id": "keep", "zone": "gallows", "x": 1500, "y": 1700, "rune": "gemini"},
-	{"id": "rock", "zone": "rise", "x": 600, "y": 1752, "rune": "distance"},
+	{"id": "mesa", "zone": "cinder", "x": 7056, "y": 1210, "rune": "distance"},      # on the piece of the valley the lava never touched (v0.139)
 ]
 
 ## Texts.

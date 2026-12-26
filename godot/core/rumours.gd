@@ -53,6 +53,8 @@ static func _one(c: String) -> bool:
 		"runes": return d.runes.get("can", false)
 		"letter": return Smoke.letter() != ""
 		"porter": return Porter.how() != ""
+		"stone": return AshSecrets.stone() == "taken"
+		"orchard": return AshSecrets._of("been", false)
 		"favour": return Favour.pick() != "" and not Favour.together()
 		"together": return Favour.together()
 		"workshops": return Workshops.open()

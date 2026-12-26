@@ -573,7 +573,7 @@ static func _runs(dt: float) -> void:
 			Run.shake = maxf(Run.shake, .4)
 			Sound.play("hit_earth", at(w.head), 4, .5)
 		return
-	w.head += (SpillData.AFTER[w.way] if w.past else SpillData.SPEED) * dt
+	w.head += (SpillData.AFTER[w.way] if w.past else SpillData.SPEED) * dt * (AshSecrets.slows(w.way, at(w.head)) if w.past else 1.0)
 	if w.way == "farm" and w.wall < 0 and w.head >= map().wall and SpillData.WALLS[Favour.wall()] > 0:
 		w.wall = SpillData.WALLS[Favour.wall()]
 		Run.toast(T(SpillWords.WALL[Favour.wall()]), Color("#cfe8b0"))

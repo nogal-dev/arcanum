@@ -46,6 +46,7 @@ func setup(zone_id: String) -> void:
 		Flow.on_map(map)
 		Spill.on_map(map)
 		Porter.on_map(map)
+		AshSecrets.on_map(map)
 	else:
 		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}
@@ -169,7 +170,7 @@ func _point(p: Vector2, mask: int, areas: bool) -> bool:
 
 
 func on_ice(p: Vector2) -> bool: return _point(p, L_ICE, true) or Archive.iced(self, p)
-func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true) or Forge.burns(self, p) or Crossing.burns(self, p) or Flow.burns(self, p) or Spill.burns(self, p) or Herd.burns(self, p)
+func in_lava(p: Vector2) -> bool: return _point(p, L_LAVA, true) or Forge.burns(self, p) or Crossing.burns(self, p) or Flow.burns(self, p) or Spill.burns(self, p) or Herd.burns(self, p) or AshSecrets.burns(self, p)
 
 
 ## Does magic of radius r at p hit something tall? (Checked at 60% of the radius, as in the browser.) storey: on which storey

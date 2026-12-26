@@ -48,6 +48,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 ## Where a mouth is in its round (Vale.jet), or 2 if it is stopped, or still.
 static func jet(i: int) -> float:
 	if not on(): return 2.0
+	if i == SpoutData.SHY and AshSecrets.shy(): return AshSecrets.jet()
 	if i == SpoutData.GREAT and end() == "": return 2.0 if w.great < 0 else Vale.jet(i, w.clock[i])
 	var m: int = SpoutData.MOUTHS.find(i)
 	if m >= 0 and (_d().caps[m] != "" or w.ice[m] > 0): return 2.0

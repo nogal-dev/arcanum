@@ -164,7 +164,9 @@ static func control(t: Body, kind: String, weight := 1.0) -> float:
 
 ## Stun, freeze or root a body for s seconds, after its resistance.
 static func stun_e(t: Body, s: float) -> void: t.stun = maxf(t.stun, s * control(t, "stun"))
-static func freeze_e(t: Body, s: float) -> void: t.frozen = maxf(t.frozen, s * control(t, "freeze"))
+## (The warm stone: a creature's cold doesn't get into you.)
+static func warm(t: Body) -> bool: return t == Run.P and Artifacts.worn("warmstone")
+static func freeze_e(t: Body, s: float) -> void: if not warm(t): t.frozen = maxf(t.frozen, s * control(t, "freeze"))
 static func root_e(t: Body, s: float) -> void: t.st.plant = maxf(t.st.plant, s * control(t, "root"))
 ## Shove t by (fx, fy), after its resistance.
 static func shove(t: Body, fx: float, fy: float, weight := 1.0) -> void:
@@ -183,6 +185,7 @@ static func burn_max() -> int:
 
 
 static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: bool, from_x: float, from_y: float, infused := false) -> void:
+	if el == "frost" and warm(t): return
 	# A status applied through an infusion only gets the milestones the spell carries.
 	var pm := func(id: String, n: String) -> bool:
 		return by_player and M(id, n) and (not infused or (mods != null and mods.get("carry", []).has(n)))
@@ -341,6 +344,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if Surge.is_stand_in(e):
 		Surge.hit(e, el, String(opts.get("form", "")))
+		return
+	if AshSecrets.is_stand_in(e):
+		AshSecrets.hit(e, el, str(opts.get("form", "")))
 		return
 	if Porter.is_stand_in(e):
 		Porter.hit(e, el, str(opts.get("form", "")))

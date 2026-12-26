@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "stake", "iron"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -43,6 +43,10 @@ const ITEMS := {
 		"does": "{key} rings it: whoever is near stops what they were doing and loses you for a couple of seconds. Hit one, and that one wakes up. Your spells fill it as they land, and it only rings when it's full.",
 		"story": "For one monk who never heard the big one, because he was reading. He always looked up for this.",
 		"from": "Cuthbert gave it to me, at the hermitage."},
+	"warmstone": {"name": "The warm stone", "c": "#e8854a",
+		"does": "The cold of your enemies doesn't get into you: their frost still hurts, but it neither slows you nor freezes you.",
+		"story": "It lay at the bottom of a spout on the Cinder Road that wouldn't have anybody near it. In your hand it has never gone cold.",
+		"from": "I took it out of the spout that didn't want me there."},
 	"bellows": {"name": "The pocket bellows", "c": "#c8864a",
 		"does": "A perfect dodge lets out a breath of air that throws back whoever is close to you.",
 		"story": "For lighting a fire with one hand while you hold something in the other. It has the mark of the Forge, and a child's teeth in one corner.",

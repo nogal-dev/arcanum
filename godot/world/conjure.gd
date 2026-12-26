@@ -321,6 +321,8 @@ static func _doing(el: String, verb: String) -> Array:
 	if sp >= 0: kin.call("spout", SpoutWords.HERE, Save.d.notes.has("spout:%s:%s" % [verb, el]), "spout", Spout.mouth(sp), func(): Spout.conjure(el, verb, sp))
 	var gr := Spill.answers(el, verb)
 	if not gr.is_empty(): kin.call("spill", gr.name, Save.d.notes.has("spill:%s:%s" % [verb, el]), "spill", gr.p, func(): Spill.conjure(el, verb, gr.what))
+	var va := AshSecrets.answers(el, verb)
+	if not va.is_empty(): kin.call("vale", va.name, Save.d.notes.has("vale:%s:%s" % [verb, el]), "spill", va.p, func(): AshSecrets.conjure(el, verb, va.what))
 	var fa := Favour.answers(el, verb)
 	if fa >= 0: kin.call("favour", Favour.answer_name(), Save.d.notes.has("favour:%s:%s" % [verb, el]), "favour", Favour.answer_at(fa), func(): Favour.conjure(el, verb, fa))
 	if not fw.is_empty(): kin.call("flow", FlowWords.HERE, Save.d.notes.has("flow:%s:%s" % [verb, el]), "flow", fw.p, func(): Flow.conjure(el, verb, fw.i))
