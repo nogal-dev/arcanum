@@ -12,7 +12,7 @@ El plano sale de `test/zones/ash.py`, que no está en el repositorio.
 
 **Este volcán no explota: rebosa,** como una olla al fuego. Dentro tiene un lago de lava que sube y baja despacio. Hay volcanes así de verdad, y la gente vive al lado: la lava que sale es una lengua estrecha y lenta, que se esquiva andando.
 
-**La Forja estaba construida encima de ese lago** y usaba su lava para fundir el metal. La dejaba entrar por compuertas, y cuando subía demasiado abría **el aliviadero**, un desagüe que la echaba al otro lado de la sierra, donde no hay nadie. Era el trabajo de cada día.
+**La Forja estaba construida encima de ese lago** y usaba su lava para fundir el metal. La dejaba entrar por compuertas, y cuando subía demasiado abría **el aliviadero**, un desagüe que la echaba al otro lado de la sierra, por un canal que llega a la ciudad del fuego. Era el trabajo de cada día.
 
 Hace sesenta años esto era el valle más verde de la comarca, con un pueblo en medio, **Vegahonda**. Una noche la lava empezó a subir y el aliviadero se atascó. La Forja se estaba llenando con los obreros dentro, y solo quedaba otra salida: **la puerta grande, que da al valle.** El capataz tiró de la palanca. Los obreros se salvaron. La lava bajó tan despacio que en el pueblo dio tiempo a que se fuera todo el mundo, pero se perdieron las casas y los campos. Luego quiso cerrarla y no pudo: la lava había soldado la puerta.
 
@@ -28,6 +28,8 @@ Hace sesenta años esto era el valle más verde de la comarca, con un pueblo en 
 - La nota de la Forja: el capataz rompió un canal a propósito la noche antes de irse.
 
 **Por qué subió la lava aquella noche** (idea del dueño, 26 de diciembre): los temblores de un túnel que excavaron más al norte los de la ciudad de acero y vapor. No se cuenta aquí; solo se deja algún indicio, y se entiende mucho más tarde. El detalle, propuesto, en `ciudades.md`. Al hacer las misiones, que Aldous recuerde el suelo temblando a golpes iguales, como una máquina, antes de que subiera.
+
+**Adónde va la lava del aliviadero** (aprobado, 26 de diciembre): a la ciudad del fuego, que cocía sus casas con ella y lleva sesenta años sin recibirla. Si lo desatascas la recuperan, y mucho después te lo agradecen (`ciudades.md`). El juego tiene que recordar si se hizo. Aquí basta con que Aldous diga que al otro lado había quien la aprovechaba.
 
 ## La forma: un viaje hacia atrás
 
@@ -45,7 +47,7 @@ Larga y estrecha, unas 250 × 110 casillas, entre dos sierras. Se empieza en lo 
 6. **Vegahonda.** El pueblo enterrado. Andas a la altura de los tejados; asoman las chimeneas y la copa de la fuente. **De una chimenea sale humo.**
 7. **El río de lava** y su puente. El cruce que ya existe. **Acaba en otro lago de lava,** en la parte baja del valle (dueño, 26 de diciembre): no se corta ni sale por el borde del mapa (`zonas.md`). Falta ponerlo en el plano. Propuesta: medio cubierto de costra negra, y cuando resuelves la Forja se queda negro como el río.
 8. **Los campos negros.** Coladas viejas, unas encima de otras, cada una con su dibujo. Aquí están las criaturas de verdad.
-9. **El aliviadero.** El desagüe de la Forja, en la ladera: echaba la lava que sobraba al otro lado de la sierra, donde no hay nadie. Lleva sesenta años atascado con roca.
+9. **El aliviadero.** El desagüe de la Forja, en la ladera: echaba la lava que sobraba al otro lado de la sierra, por un canal que llega a la ciudad del fuego. Lleva sesenta años atascado con roca.
 10. **La explanada del Guardián** y la puerta de la Forja, al fondo del todo.
 
 **Para volver:** cuando una colada se enfría por fuera y se vacía por dentro deja un túnel. Al acabar la misión se abre uno desde los campos negros hasta cerca de la linde, y es el atajo.

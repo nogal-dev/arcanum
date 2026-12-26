@@ -180,7 +180,7 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 
 **Decidido (dueño, 26 de diciembre):** cada ciudad tiene su propia personalidad, y no tienen por qué ser bonitas ni felices. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
 
-### El carácter de cada una (propuesta de Claude, 26 de diciembre, sin aprobar)
+### El carácter de cada una (propuesta de Claude; al dueño le parece bien, 26 de diciembre)
 
 | Ciudad | Al llegar | Lo que hay debajo |
 |---|---|---|
@@ -194,14 +194,27 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 | Rayo | Se va a hacer fortuna deprisa. Nadie pregunta de dónde vienes, y a un mago oscuro lo tratan como a cualquiera | Muchos no vuelven del salar, y a nadie le extraña |
 | Hielo | Enorme y casi vacía. A nadie se le niega el fuego | Los jóvenes se han ido a la capital. Quedan los viejos, cuidando una ciudad para muchos |
 
-### La lava de la Forja y la ciudad del fuego (propuesta de Claude, sin aprobar)
+### La lava de la Forja y la ciudad del fuego (aprobado, 26 de diciembre)
 
 Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta ciudad:
 
 - **Antes cocían con esa lava,** que les llegaba por un canal. Hace sesenta años dejó de venir, la noche en que se atascó el desagüe.
 - **Desde entonces cuecen con leña,** que es cara y viene de lejos. Cada año pueden hacer un barrio más pequeño.
 - **Si en el camino de ceniza lo desatascaste, la lava ha vuelto,** y te reciben con los hornos encendidos. Si no, los encuentras fríos.
-- Habría que cambiar «donde no hay nadie» en `zona-ceniza.md`.
+- **Se enteran de que fue un mago** (dueño), y como fue gracias a ti, te tratan mejor todavía y te aceptan antes.
+
+### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
+
+- **El tamaño.** La única gigante es la capital. Las demás son grandes, pero como mucho un cuarto o un tercio de ella. Se irá viendo.
+- **Pueblos pequeños,** como Hollowmere, y poblados. Cuántos y dónde, al hacer las zonas. No tiene sentido que todo sean ciudades.
+- **Campamentos con vida,** de gente nómada que viaja en carro y acampa en varios sitios: compañías de comerciantes, de artistas.
+
+Propuesta de Claude:
+
+- **Dos o tres compañías con nombre,** siempre la misma gente, que te encuentras por caminos distintos. Se acuerdan de la última vez.
+- **Son quienes llevan las noticias:** encajan con los rumores que ya hay y con cómo viaja tu reputación por los caminos.
+- **Los artistas representan lo que has hecho,** a su manera y exagerando. Según tu fama, sales de héroe o de monstruo.
+- **Al irse dejan el sitio marcado:** la ceniza de la hoguera y las rodadas de los carros, que dicen hacia dónde fueron.
 
 ## Quién vive en cada una
 
