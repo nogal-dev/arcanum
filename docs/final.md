@@ -9,6 +9,20 @@ Idea del dueño, 24 de diciembre. **Muy para el futuro: sin diseñar ni construi
 - **Si eres de la luz, paras a un ser** que estaba escondido y dormido, y que se ha alimentado del poder de todos los jefes que has ido venciendo. Intenta hacer lo mismo que haría un mago oscuro: atacar la capital. Acaba en una gran batalla.
 - **El cómo se decide cuando toque.**
 
+## Cómo cambia según tu lado (dueño, 26 de diciembre)
+
+**Que el ser de debajo de la capital sea la misión final no está decidido.** Le parece bien como misión muy grande, y hablándolo le va encontrando sentido como final. En todo caso, **el final cambia según seas de los buenos o de los malos:**
+
+- **Con los magos buenos:** haces una serie de misiones que acaba en la capital. Los magos malos lo despiertan y tú acabas con él.
+- **Con los malos:** eres tú quien lo invoca, para acabar con la defensa de la capital y adueñaros de ella. O quizá solo quieran destruirla, y punto. Sin decidir.
+- **Lo despiertan con el círculo que hay bajo la ciudad.**
+
+Propuesta de Claude:
+
+- **Es la misma noche vista desde los dos lados.** Los mismos sitios y la misma gente, con los papeles cambiados. Se nota el espejo y se aprovecha casi todo lo construido.
+- **Adueñarse, no destruir.** La partida sigue después, y sin capital se pierden sus barrios, su gente y sus misiones. Quien quiere destruirla puede ser el ser: los magos malos creen que les va a obedecer y no obedece a nadie. En el lado oscuro, la última pelea es dominarlo antes de que no quede nada que gobernar.
+- **Los corrompidos de la Iglesia** (`religion.md`) ayudan a abrir el círculo. En el lado bueno son el traidor de dentro; en el malo, tus aliados.
+
 ## Con qué encaja de lo que ya hay
 
 - **El poder de los jefes ya se escapa.** Decidido el 21 de diciembre: al morir un señor de mazmorra, su maná estalla, tú te quedas una parte y el resto se esparce por el mundo. Por eso las criaturas se hacen más fuertes con cada sello. Solo falta decir quién se bebe la mayor parte.
