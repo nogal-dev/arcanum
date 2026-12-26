@@ -239,6 +239,17 @@ Propuesta de Claude, por aprobar:
   - **El mineral no se acaba, y no lo sacan ellos** (dueño): lo extraen los de Tierra, que están allí por una veta sin fin. Los de acero y vapor lo trabajan.
   - **El motivo queda por pensar.** Aparcado, abajo.
 
+### La ciudad de la arena, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-arena.png`)
+
+- **Varios grupos de casas, cada uno alrededor de su pozo,** con dunas en medio. Calles estrechas bajo toldos de colores.
+- **Las dunas tapan y destapan siempre las mismas calles.** Por eso cada casa tiene dos puertas, la de la calle y la del tejado: con la calle tapada se anda por encima y se entra por arriba.
+- **Vulpinos y gente serpiente,** y unos pocos nobles dracónidos, dueños de los pozos que aguantan. El agua se compra desde que dejó de llover, hace cuarenta años, y casi todos les deben dinero.
+- **En el boceto, por aprobar:** el pozo grande está dentro de los muros de los nobles, y varios de los otros, secos.
+- **Objetivo final: que el agua vuelva a ser de todos** (el cómo, sin definir). Cambia según lo que hiciste con el ave de Stormcrag:
+  - **La soltaste:** llueve y los pozos se llenan, pero los nobles siguen diciendo que son suyos.
+  - **Sigue atada:** hay sed de verdad, y puedes volver a soltarla.
+  - **Entregaste el pollo:** no volverá a llover nunca, y hay que repartir lo poco que queda.
+
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
 **Se piensan los últimos.** Lo que se probó y no se sostiene, para no repetirlo:
