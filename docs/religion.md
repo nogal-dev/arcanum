@@ -15,12 +15,12 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 ## Con qué tiene que casar
 
 - **Lo decidido de luz y oscuridad** (`design-notes.md` §6): son una pareja aparte de los diez elementos y llegan tarde. No se funden con otros: los vuelven benditos o malditos. El karma cambia lo deprisa que aprendes cada una, pero **nunca te cierra ninguna.**
-- **Los dos santuarios** (`design.md`, «Light and dark sanctums»), de cuando el juego era otro: el Sol Hundido y la Estrella Hueca, donde se veían por primera vez las dos magias. Ahora se ven antes, en las iglesias. O se quitan, o pasan a ser lugares de esta religión.
+- **Los dos santuarios** (`design.md`, «Light and dark sanctums»), de cuando el juego era otro: el Sol Hundido y la Estrella Hueca, donde se veían por primera vez las dos magias. **Decidido (dueño, 26 de diciembre):** el de la luz se quita, porque la catedral hace de santuario de la luz. El de la oscuridad se queda, en algún punto del continente.
 - **La Orden del Alba y el Círculo de Ceniza** son gremios de magos, no una religión. Hay que separarlos bien, porque la Orden ya suena a luz.
 - **Ya hay algo religioso en el juego:** la iglesia hundida de la marisma y sus tres monjes, y gente que dice «que los dioses nos ayuden», en plural.
 - **La capital** no tiene sitio para una catedral en su plano (`capital.md`). Hay que buscárselo antes de hacer el barrio que toque.
 
-## La Vela (propuesta de Claude, 26 de diciembre, por hablar)
+## La Vela (de Claude, aprobada por el dueño el 26 de diciembre)
 
 Hila lo de la sección siguiente en una sola historia. Boceto en `religion-vela.png`.
 
@@ -35,7 +35,16 @@ Hila lo de la sección siguiente en una sola historia. Boceto en `religion-vela.
 - **Los monjes de la marisma,** una rama antigua que se fue con parte de los libros. El que encerraron en el Archivo pudo ser el que leyó lo que no debía: la misma historia que la de los corrompidos, vista antes y en pequeño. El maestro que solo sabe hasta un punto sale de esos monjes.
 - **Con los gremios de magos no se confunde:** ellos estudian la magia y la Vela la guarda. La Orden los mira por encima del hombro y el Círculo quiere sus libros.
 - **Con Tierra Blanda** (`ciudades.md`): la Vela entierra a los de la ciudad; ellos, a los de los caminos.
-- **Los dos santuarios antiguos,** el Sol Hundido y la Estrella Hueca: quitarlos. La catedral y su sótano hacen lo mismo.
+- **El santuario de la luz es la catedral** (dueño). El Sol Hundido se quita.
+- **El de la oscuridad es otro sitio, en algún punto del continente** (dueño). En el sótano de la catedral solo hay libros guardados: no es el santuario.
+
+### El santuario de la oscuridad: la Estrella Hueca (propuesta de Claude, por hablar)
+
+- **Qué es:** el sitio donde cayó del cielo lo que hoy duerme bajo la capital. Un cráter, y en el centro una piedra enorme, negra y abierta por dentro: hueca, porque lo que traía salió. De ahí el nombre.
+- **Dónde:** en la esquina suroeste del continente, más allá de Gallows Crag. Es el punto de tierra más lejano de la capital, y ahora está vacío en el mapa.
+- **La primera iglesia de la Vela** se levantó allí, para vigilar la piedra. Es la única con la llama apagada. Al ser lo persiguieron y lo encerraron donde hoy está la capital, y los libros de la oscuridad se escribieron junto a la piedra.
+- **Es el reverso de la catedral:** el mismo edificio, en ruinas, con la llama apagada y nadie despierto.
+- **Para qué sirve:** en los libros la oscuridad se estudia; aquí se domina. Se llega por los corrompidos, por el Círculo o encontrándolo tú, así que tampoco hace falta deberle nada a nadie.
 
 ## Propuesta anterior de Claude, por hablar
 
