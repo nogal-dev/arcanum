@@ -180,4 +180,49 @@ Los dos se recargan con tu magia, como la campanilla.
 
 - **Las alturas.** Este plano tiene diez. Las reglas del juego (`heights.gd`) ya aguantan las que hagan falta: guardan un número por casilla y no miran si pasa de tres. Lo que se queda en tres es el dibujo del Cartógrafo y la tabla del daño al caer. Las otras tres zonas caben en lo que hay (el hoyo de la cantera son tres escalones, los acantilados de la marisma suben tres y la ceniza tiene una o dos terrazas; su volcán no se sube). Por eso **Stormcrag va la última** de las cuatro.
 - **Las cuatro zonas tienen su noche grande** (bandidos, marea, lava y tormenta). Esta se distingue en que la traes tú y eliges cuándo. Si cansa, es la que se puede hacer más corta.
-- **Quien ya haya acabado la Aguja** en una partida vieja encontrará la corriente abierta: al soltar al ave, vuela en el momento. Sin plazo no hay preparación, así que habría que avisarle antes.
+- *(Resuelta si la Aguja se queda cerrada hasta decidir: ver abajo.)* **Quien ya haya acabado la Aguja** en una partida vieja encontrará la corriente abierta: al soltar al ave, vuela en el momento. Sin plazo no hay preparación, así que habría que avisarle antes.
+
+## Cómo se monta (propuesto, 26 de diciembre)
+
+La historia, los finales, las misiones y los secretos no cambian. Esto es lo que falta para construirla y lo que ha cambiado alrededor desde el plan.
+
+### Cambios que propone Claude
+
+1. **Las rachas son de ella.** Cada vez que el ave tira de la cadena, aletea, y ese golpe de viento baja por la montaña. Ata la mecánica a la historia y pone el viento por delante del rayo: lo primero que se nota al entrar es el prado que se tumba, y después el trueno. Más fuertes cuanto más arriba. La Calma está al abrigo, y allí te dicen que ese viento «es de siempre».
+   - Suelta: se acaban las rachas y queda un viento seguido hacia el este.
+   - Atada: siguen.
+   - Entregada la cría: ella deja de tirar y **no vuelve a moverse el aire.** Los banderines cuelgan, la cometa no sube, la peña de los halcones queda fuera de alcance, y el día que existan los llanos del oeste, sus molinos están parados.
+2. **La Aguja, cerrada hasta que decidas.** Hoy se podría acabar antes de soltar al ave, y entonces no habría plazo para preparar el pueblo. La cadena pasa por las anillas de la puerta: soltarla o clavarla a la roca la libera.
+3. **La tormenta, de tarde.** Las otras tres zonas tienen su noche. Aquí el cielo se cierra a media tarde, y al terminar se abre con el sol bajo y sigue lloviendo.
+4. **Caerse de La Calma.** Atraviesas la nube y acabas en las cornisas de abajo, con mucho daño pero vivo. La cesta te vuelve a subir si estás a buenas.
+5. **Un corro de viajeros** al pie, junto a Odo, como en las demás zonas.
+
+### Las alturas
+
+- **Las reglas** cuentan cualquier número de alturas. Faltan:
+  - el daño de caer cuatro o más: 60 % de la vida (hoy la tabla acaba en tres, con 35 %);
+  - las peñas sueltas de La Calma, con vacío alrededor;
+  - que las criaturas no se fijen en ti desde muchas alturas más abajo.
+- **La nube depende de dónde estés tú.** Desde abajo tapa lo de arriba; dentro no ves a diez pasos; desde arriba es un mar blanco que tapa lo de abajo. Es lo más importante de la zona y lo que más puede fallar, así que va primero, en un mapa de prueba.
+- **Cada altura con su tono y su suelo:** prado, pinar, roca, nieve.
+
+### El mapa
+
+- **140 × 224 casillas** (el plano decía 220), para que las piezas del mapa encajen justas.
+- El plano vale tal cual: entrada por el este, Rimewater al suroeste y el Alto por la calzada, sin subir la montaña.
+- Se muda lo que ya existe: Odo y su niebla, el cruce de la sima, el nido de los halcones con su dinero, y la puerta de la Aguja.
+- Rocas y grietas, con el dibujo nuevo del Cartógrafo (v1079). Lo demás, provisional hasta que lleguen sus piezas.
+
+### En qué orden
+
+| Versión | Qué trae |
+|---|---|
+| **v0.141** | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
+| **v0.142** | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
+| *(plan)* | Las misiones escritas al detalle, como en las otras zonas |
+| **v0.143** | El espejo robado, la cría y la luz por la nube |
+| **v0.144** | La Calma, su gente y la cometa |
+| **v0.145** | El nido, Ivo y la cadena, con lo de Corin |
+| **v0.146** | Preparar el pueblo y la tormenta |
+| **v0.147** | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
+| **v0.148** | El trineo y los cinco secretos |
