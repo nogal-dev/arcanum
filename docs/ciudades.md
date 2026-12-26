@@ -49,7 +49,7 @@
 - **Acero y vapor viaja** (abajo, «La ciudad que viaja»).
 - **El mapa no está vacío entre las ciudades.** Si hay mucho espacio entre dos sitios, ahí hay una zona. El desierto es una zona, además de su ciudad.
 
-**Sexto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
+**Séptimo boceto:** `continente-boceto.png`. Las distancias no son de verdad.
 
 | Sitio | Dónde |
 |---|---|
