@@ -10,8 +10,8 @@ Casi todos tienen ya cómo funcionan (rangos, sede, tipos de encargo). Lo que no
 |---|---|---|
 | Aventureros | Tablón, rangos, clases de encargo | Gente, bestias y una historia grande (propuesta más abajo) |
 | Ladrones y asesinos | Sede, oficios, llaves, historia grande (El funeral, más abajo) | Los sitios donde se puede matar al rey, y los trabajos en detalle |
-| Orden Solana | Rangos y final | Lo de en medio |
-| Círculo de Ceniza | Rangos, final y un encargo rehecho | Lo de en medio |
+| Orden Solana | Rangos, final e historia (El sótano, más abajo) | Repasarla con el dueño |
+| Círculo de Ceniza | Rangos, final e historia (El que entró contigo, más abajo) | Repasarla con el dueño |
 | Artificieros | Recetas, herramientas, la forja, historia grande (La Obra, más abajo) | Repasarla con el dueño paso a paso |
 | Cartógrafos | Todo | Nada |
 
@@ -280,27 +280,67 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 - **Los dos maestros, la misma noche.** La ladrona quiere algo de una casa y el asesino quiere al dueño. No puedes quedar bien con los dos, y de ahí sale quién te apoya después.
 - **El encargo con tu nombre.** Alguien ha pagado por ti, y es alguien a quien tú has hecho daño: el hombre de la casa quemada o los suyos, Osanna si la vendiste. Puedes matar al cliente, fingir tu propia muerte o ir a hablar con esa persona.
 
-## Orden Solana: el sótano
+## Orden Solana: El sótano
 
-**La torre tiene un piso que no se cuenta: hacia abajo.** Ahí está la gente a la que la Orden encierra «por prudencia». El primer rango no lo sabe, el segundo oye cosas, y **al ser Custodio te dan las llaves.** Custodio de quién. Resuelve de paso qué abre el tercer rango, que ya no tenía piso (`torres.md`).
+**Plan general, hablado con el dueño el 26 de diciembre. PENDIENTE de terminarlo con él en casa antes de detallar o construir nada.** Le gustan más o menos los dos planes de las torres. Los rangos y lo ya decidido están en `torres.md`.
 
-**Encargos:**
+**Las dos torres comparten una pregunta: qué hace cada una con la gente que le estorba.** La Orden la encierra y el Círculo la gasta.
 
-- **La testigo.** Acompañas hasta la torre a una mujer asustada. Por el camino te das cuenta de que huye de la Orden, no del Círculo. Si la entregas, la vuelves a ver abajo.
-- **Una obra con tu nombre.** Un puente, un pozo o un dique que se queda para siempre, del elemento que elijas.
-- **Edric se equivoca.** Te mandan a por alguien a quien conoces, y sabes que no ha hecho nada.
+**La torre tiene un piso que no se cuenta: hacia abajo.** Empezó con un solo preso que lo merecía: **el antiguo Archimago del Círculo**, que sabe arrancarles la magia a otros magos. Lo capturó Solenne. Después fue fácil meter a más gente «por prudencia».
 
-**De Gran Maestro decides tú qué se hace con el sótano.** Abrirlo suelta a inocentes, y también a uno que no lo era.
+| Rango | Qué pasa |
+|---|---|
+| **Aprendiz** | Los tres encargos de hoy: el jefe forajido, la manada y la página |
+| **Hermano** | **La testigo:** acompañas hasta la torre a una mujer asustada, y por el camino te das cuenta de que huye de la Orden, no del Círculo. La entregas (y la vuelves a ver abajo) o la dejas ir. **Una obra con tu nombre:** un puente, un pozo o un dique que se queda para siempre, del elemento que elijas entre los que tengan sentido |
+| **Custodio** | Fundas tu pueblo y te dan las llaves del sótano. Unas seis puertas, y decides una a una: inocentes, dudosos y alguien que miente bien. Cada una que abres tiene consecuencias fuera |
+| **Maestro** | **Edric se equivoca:** te manda encerrar a un vecino de tu pueblo que no ha hecho nada. Lo entregas, lo escondes o te plantas delante de todos |
 
-## Círculo de Ceniza: el que entró contigo
+**El final.** El Círculo, con Morrow al frente, viene a por su antiguo Archimago. Llega primero a tu pueblo **porque las llaves las tienes tú.** Luego va a la torre, y el preso sale.
 
-**El aprendiz oscuro entra a la vez que tú, y sube contigo.** Coméis juntos, os cubrís, y en cada ascenso solo hay sitio para uno. Puedes ayudarle, pisarle o venderle. Al final, cuando vas a quitarle el puesto a Noctis, está él: contigo, o esperándote detrás.
+**El jefe** sube piso a piso y en cada uno les quita la magia a los que están allí, así que va cambiando de elementos. A ti te arranca un hechizo, que recuperas a golpes; nunca el último que te quede. Arriba, en el observatorio, usa todo lo que ha robado. Los que soltaste suben a ayudarte; a los que dejaste encerrados sin motivo los suelta el Círculo, y pelean contra ti.
 
-**Encargos:**
+**Después,** Solenne te cede el puesto y decides qué se hace con el sótano:
 
-- **Una cara prestada.** El ilusionista te da la cara de otra persona por una tarde. Le hundes la vida hablando, sin un solo hechizo, y lo que digas se queda dicho.
-- **Preguntar a un muerto.** El nigromante necesita una respuesta que solo sabe alguien que ya no está. Puede ser alguien a quien mataste tú.
-- **El ataúd.** Hay que llevar uno a la funeraria de la capital sin que lo abran. Pesa demasiado, y a mitad de camino llaman desde dentro.
+- **Abrirlo:** salen todos, también quien no debía, y eso se paga más adelante.
+- **Dejar solo a los culpables,** y que se sepa lo que se hizo.
+- **Seguir igual:** más seguro, y pierdes a quien confiaba en ti.
+
+## Círculo de Ceniza: El que entró contigo
+
+**Plan general, hablado con el dueño el 26 de diciembre. PENDIENTE de terminarlo con él en casa,** como el de la Orden.
+
+**El aprendiz oscuro entra a la vez que tú, y sube contigo.** Coméis juntos, os cubrís, y en cada ascenso solo hay sitio para uno. Lo otro lo descubres bajando: cada hechizo de Noctis lo paga otra persona con su vida.
+
+| Rango | Qué pasa |
+|---|---|
+| **Iniciado** | **Cenizas,** como la cambió el dueño (`torres.md`), y los otros dos encargos de hoy. Al ascender os mandan a los dos a por lo mismo: lo compartes, se lo quitas o le echas la culpa de algo |
+| **Adepto** | **Una cara prestada:** el ilusionista te da la cara de otro por una tarde y le hundes la vida hablando, sin un solo hechizo. **Preguntar a un muerto:** el nigromante necesita una respuesta que solo sabe alguien que ya no está; puede ser alguien a quien mataste tú |
+| **Heraldo** | Tomáis juntos la avanzadilla y nace tu pueblo. Se te abre **la sala de los que pagan,** el espejo del sótano: gente atada a Noctis por hilos de ceniza |
+| **Señor de Ceniza** | Noctis te pide a alguien para esa sala: un vecino o tu compañero. Entregas a uno, o le engañas y te la juegas |
+
+**El final, en tres sitios y tres momentos:**
+
+1. **Tu pueblo.** La Orden lo encuentra porque alguien te ha vendido: Noctis, que ya te ve demasiado fuerte, o tu compañero, si le vendiste tú antes. La frenas con tu gente. **Noctis no está allí** (duda del dueño: el cuartel del Círculo no está en tu pueblo). Que no haya mandado a nadie es la primera señal.
+2. **Las catacumbas.** La Orden ha entrado, con **Solenne** al frente. Es el jefe de la guerra: llena el santuario de luz, y peleas buscando las sombras que quedan.
+3. **Noctis, después** (al dueño le gusta que tenga su propia pelea para quitarle el puesto). Con la Orden vencida, sabes quién te vendió y vas a por él. No gasta nada suyo: cada golpe consume a uno de los atados. Cortas los hilos uno a uno mientras te ataca, que es más difícil, o matas a los atados, que es más rápido. Sin nadie que pague por él, paga con su propia vida.
+
+**Tu compañero, según cómo lo hayas tratado:**
+
+- **Le ayudaste:** pelea contigo y sostiene los hilos. Puede ser tu mano derecha.
+- **Le pisaste:** espera a que caiga Noctis y te ataca cuando estás agotado.
+- **Lo entregaste:** es uno de los atados, y tienes que cortar su hilo o matarlo.
+
+**Después,** con el puesto tuyo, sueltas a los que quedan o te quedas con los hilos.
+
+### Para repasar con el dueño (las dos torres)
+
+- **Dónde está Noctis durante el ataque, y cuándo es su pelea.** Lo de arriba es una propuesta, después de su duda: justo al acabar con Solenne, o días más tarde y con calma, para que no haya dos jefes seguidos.
+- **Si Solenne muere.** Aquí decides tú, o la decide la pelea. La Orden la lleva entonces Edric, y la torre vencida no se queda vacía. En el otro camino sobreviven Noctis y quizá Morrow.
+- **El preso roba magia, y el ser de `final.md` se alimenta de ella.** Mejor como pista (lo aprendió escuchándolo) que como casualidad.
+- **Quedarte con los hilos** no puede dar más daño: solo otra manera de pagar los hechizos.
+- **Que los atados de Noctis no se parezcan al guardián de El funeral,** que lleva dentro a todos los reyes.
+- **El nombre del compañero,** y quiénes están tras las seis puertas.
+- **El ataúd que llama desde dentro** se queda fuera: ya hay uno importante en El funeral.
 
 ## Artificieros: La Obra
 

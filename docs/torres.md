@@ -1,6 +1,6 @@
 # Las dos torres, rehechas (borrador)
 
-La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.** Hay ideas de historia para las dos, sin aprobar, en `gremios-historias.md`.
+La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.** La historia de cada una, como plan general (26 de diciembre, por terminar con el dueño en casa), está en `gremios-historias.md`.
 
 ## Decidido por el dueño (24 de diciembre)
 
@@ -31,7 +31,7 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 **Cada torre lo resuelve a su manera,** como ya dicen hoy sus dos jefes:
 
 - **Solenne:** «La luz no es un regalo. Es trabajo». **Cede el puesto,** porque lo has trabajado. Sigue viva, con su página en Relaciones, y puedes ir a pedirle consejo.
-- **Noctis:** «El poder no se da, se toma». **No lo cede: se lo quitas,** o cae en el ataque y lo tomas antes que otro. Ya te lo había dicho.
+- **Noctis:** «El poder no se da, se toma». **No lo cede: se lo quitas,** en una pelea propia después de vencer a la Orden (al dueño le gusta, 26 de diciembre; el detalle, en `gremios-historias.md`). Ya te lo había dicho.
 
 Así las dos ramas acaban en el mismo sitio sin ser la misma escena, y no hace falta matar a nadie en la Orden para que tenga peso.
 
@@ -62,6 +62,6 @@ Hoy pide que dejes acabar mal un apuro que ya existe. **Pasa a ser uno que empie
 
 - **Qué pasa si el Gran Maestro cambia de bando.** Hoy, si tu karma cae, la torre te quita la capa. A quien manda no se la quita nadie. Propongo que el puesto lo guarde otro, Edric o Morrow, hasta que vuelvas: no hay punto sin retorno, por ahora.
 - **Qué queda de la torre vencida.** No debería desaparecer: aún puede haber encargos, gente y secretos dentro.
-- **Qué abre el tercer rango.** Hoy cada rango de la Orden abre un piso y ya no queda ninguno libre. En el Círculo los dos últimos comparten el santuario.
+- **Qué abre el tercer rango.** Propuesto: en la Orden, el sótano; en el Círculo, la sala de los que pagan (`gremios-historias.md`).
 - **Las capas.** Hay tres por torre. Harían falta la del rango nuevo y una especial para el título, que ya estaba decidida para el nivel más alto.
 - **Qué hace un Gran Maestro,** además de la misión final.
