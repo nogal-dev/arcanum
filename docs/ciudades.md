@@ -273,6 +273,9 @@ Propuesta de Claude, por aprobar:
 - **Propuesta de Claude, por hablar:** el orden sale solo. Los magos repiten el conjuro de memoria y no sabrían hacerlo pequeño; con el libro de los monjes, sí. Y la criatura vive fuera de la cúpula, así que hace falta la burbuja para ir a por ella: primero el libro, luego la burbuja y al final la criatura, para quien quiera el núcleo.
 - **Sirve también en otras aguas del mundo** (dueño), no en todas: solo en ciertas zonas de un lago grande, del mar y sitios así. Sin la burbuja no se puede entrar en ellas.
 - **Tiene que verse dónde se puede y dónde no** (dueño): por ejemplo, el agua un poco más clara donde puedes meterte. Se diseña cuando toque la burbuja.
+- **Según el tamaño del agua** (dueño):
+  - **Un lago pequeño:** dos formas de llegar a lo que hay en el fondo, con la burbuja o absorbiendo el agua, que abre un hueco un rato.
+  - **Un lago grande o el mar:** solo con la burbuja. Hay demasiada agua para absorberla.
 - **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
 - **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia.
 
