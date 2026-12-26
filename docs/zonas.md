@@ -2,7 +2,7 @@
 
 **Decisión del dueño (24 de diciembre):** las zonas de fuera se diseñan aquí, de una en una, como la ciudad. El Cartógrafo hace las piezas que falten; las escenas y los mapas se montan aquí, porque aquí se piensa como en un juego de rol y no como en un programa de mapas. **Va antes que seguir con la capital.**
 
-**El reparto del mundo entero,** con todas las zonas, sus lindes y dónde irían los pueblos: `mundo.md` (propuesta, 26 de diciembre).
+**El reparto del mundo entero,** con todas las zonas, sus lindes y dónde irían los pueblos: `mundo.md` (aprobado, 26 de diciembre).
 
 ## Por qué
 

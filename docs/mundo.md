@@ -1,6 +1,6 @@
 # El mundo repartido: zonas, lindes y pueblos
 
-26 de diciembre. **Para acotar el mundo, no para construirlo ya.** Lo del dueño y lo que propone Claude van aparte. Las distancias de los mapas no son de verdad.
+26 de diciembre. **Reparto aprobado por el dueño el 26 de diciembre.** Lo mirará más a fondo en casa, y lo que haya que cambiar se cambia. Es para acotar el mundo, no para construirlo ya. Lo del dueño y lo que propone Claude van aparte. Las distancias de los mapas no son de verdad.
 
 ## Lo que quiere el dueño
 
@@ -8,7 +8,7 @@
 - **Subdividir el mundo:** la linde de cada zona, dónde están y cuánto ocupan las de los elementos derivados, y cómo se une todo.
 - **Decidir si hay zonas neutrales,** de prados y llanuras, donde no mande ningún elemento.
 
-## Las zonas (propuesta de Claude, por hablar; mapa en `mundo-zonas.png`)
+## Las zonas (de Claude, aprobadas; mapa en `mundo-zonas.png`)
 
 **Sí a las neutrales: 7 de 22.** Las de los elementos llaman la atención porque no todo es así. Y son donde vive la gente corriente, así que ahí se notan las cosas: si vuelve la lluvia, si baja menos agua, si falta luz.
 
@@ -48,7 +48,7 @@
 - **Una zona no es por fuerza un mapa:** las grandes pueden ser dos o tres.
 - **Cómo se une:** toda zona toca al menos dos. Al este se va por tres sitios: rodeando el anillo por el golfo, por el túnel y por la costa del vapor.
 
-## Los pueblos (propuesta de Claude, por hablar; mapa en `mundo-pueblos.png`)
+## Los pueblos (de Claude, aprobados; mapa en `mundo-pueblos.png`)
 
 **La regla:** un pueblo sale donde se cruza un camino, se pasa un río, hay un puerto o hay algo de lo que vivir. Y donde el viaje se hace largo sin nada en medio.
 
@@ -58,9 +58,9 @@
 | 2 | Donde se cruza el río, río arriba de la capital | Es el paso hacia el rayo | Seguro |
 | 3 | La costa del norte | Puerto entre el rayo y el bosque | Seguro |
 | 4 | La costa de los pozos | Puerto y agua antes del desierto | Seguro |
-| 5 | Al pie del glaciar | Lo último antes del frío | Con dudas: puede que allí la gracia sea que no haya nadie |
-| 6 | La costa sur del desierto | Lo primero que ves al salir vivo de la costa del vapor | Con dudas |
-| 7 | Donde el río oscuro llega al mar | El puerto que necesita tu pueblo oscuro para comerciar | Con dudas |
+| 5 | Al pie del glaciar | Lo último antes del frío | **Se queda vacío** de momento: allí la gracia es que no haya nadie |
+| 6 | La costa sur del desierto | Lo primero que ves al salir vivo de la costa del vapor | Sí |
+| 7 | Donde el río oscuro llega al mar | El puerto que necesita tu pueblo oscuro para comerciar | Sí |
 
 **Ya decididos:** Hollowmere, el pueblo de los palafitos, La Calma, los leñadores, los desterrados, Vegahonda (enterrada) y tus dos pueblos.
 
