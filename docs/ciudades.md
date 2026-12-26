@@ -284,7 +284,9 @@ Propuesta de Claude, por aprobar:
 **Del dueño (26 de diciembre):**
 
 - **En el centro, un árbol gigante,** parte de la fuente de la vida del continente. Los elfos están allí sobre todo para protegerlo.
-- **Lleva un nombre de árbol de leyenda,** por elegir.
+- **Lleva un nombre de árbol de leyenda,** por elegir. **Se forma juntando finés y galés** (dueño), los idiomas reales que inspiraron los élficos conocidos, para no usar los inventados por otros.
+  - **Del dueño: Juuryntaf** (*juuri*, raíz en finés, y *cyntaf*, primera en galés).
+  - **De Claude, por hablar:** Elderwen (*elämä*, vida, y *derwen*, roble), Elanaid (*elämä* y *enaid*, alma), Henkoeden (*henki*, espíritu, y *coeden*, árbol), Ikiderwen (*iki-*, eterno, y *derwen*), Juurenaid (*juuri* y *enaid*).
 - **Nada de anillos.** Del árbol grande salen ramas que se van dividiendo y lo unen con otros más pequeños y sueltos, donde están las casas.
 - **El tronco son varios troncos enormes que se trenzan en uno.**
 - **La ciudad va por alturas:**
