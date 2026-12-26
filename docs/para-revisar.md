@@ -2,6 +2,30 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.137: «La noche grande», y Bryn
+
+**Qué trae:** la lava baja por todo el valle y no se puede parar. Aldous sabe cuándo, y empieza cuando tú le dices. Puedes frenarla un rato donde sale, elegir en la horquilla si va a la granja o a las tiendas, y despertar a quien le toque para que saque sus cosas. El día antes, Bryn te pide que la mandes a las tiendas y no avises. Si los dos grupos ya se hablan y conocen a Aldous, hay otra salida: ir todos a desatascar el desagüe.
+
+**Lo que decidí yo:**
+- La Forja no se abre hasta que haya pasado la noche. La puerta te lo dice.
+- Si caes, despiertas junto al camino y la lava no ha esperado.
+- La granja o las tiendas se pierden para siempre, y quien pierde se va a vivir con los otros si se hablaban, o acampa donde puede.
+- Si nadie avisa a las tiendas, Odger muere: vuelve atrás a por el cabrito o a por la tienda de su madre. Si dejaste silbando el surtidor, el silbido los despierta tarde y solo salen con lo puesto.
+- Al desagüe van cuatro con barras. Si caen y no te quedas a su lado, mueren de verdad, y falta su sitio en la mesa.
+- Que el desagüe se abriera o no queda guardado, para la ciudad del fuego.
+- El dinero y el hierro de Bryn se pueden rechazar.
+
+**Los dos artefactos**, los dos de usar con su tecla y que se llenan acertando hechizos, como la campanilla:
+- **La estaca de linde:** ninguna criatura cruza la raya que hace a tu alrededor durante siete segundos, pero lo que lanzan sí entra.
+- **El hierro de marcar:** la criatura marcada y las demás se pegan entre ellas ocho segundos. Se hacen poco daño y no se matan.
+
+**Lo que me deja dudas:**
+- El ritmo: frenar, girar, despertar y volver son paseos largos. En mis pruebas da tiempo a salvar tres o cuatro cosas de cuatro, así que quizá sobra tiempo.
+- En el desagüe, bajar corriendo cuando suena la campana y volver. Puede ser justo o pesado, y solo se sabe jugando.
+- La hoja de la horquilla empieza inclinada hacia la granja: si no haces nada, le toca a Wenna. Aldous no lo dice.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** la hoja y su rueda, la campana, el cuerno, los montones de piedra, la piedra larga, las pieles, la mesa, lo que sacan de cada casa, la valla de Bryn, la estaca y el hierro.
+
 ## v0.136: «El muro» o «El pasto», y los dos grupos juntos
 
 **Qué trae:** pasada la lava, Wenna te pide un muro y Tansy hierba sin ceniza. Haces uno, y el otro se va. Cada uno se puede hacer de tres maneras: con magia, a mano (el muro) o de noche a escondidas (el pasto), o pidiéndoselo a los otros. Si les has ayudado antes a ellos, vienen: dos filas que no se hablan y se lo pasan todo a través de ti, criaturas, y al final una cadena a la que ya no le haces falta, y pan. Luego Aldous puede bajar a verlos.

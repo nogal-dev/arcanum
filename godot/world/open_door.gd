@@ -466,7 +466,7 @@ static func t_talks(e: Enemy) -> bool: return Run.mode != "play" or e.position.d
 
 ## Whoever fell and nobody covered (Mates): they stay there.
 static func dies(m: Mate) -> void:
-	if Beacon.died(m): return
+	if Beacon.died(m) or Spill.died(m): return
 	m.mind = "gone"
 	m.dead = true
 	if not night() and not Colossus.fighting(): return

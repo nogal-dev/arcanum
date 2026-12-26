@@ -111,6 +111,26 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_line(p.call(-.32, .33), p.call(.32, .33), DARK, .11 * s, true)
 			ci.draw_line(p.call(-.31, .33), p.call(.31, .33), BRASS.lightened(.2), .055 * s, true)
 			ci.draw_circle(p.call(0, .4), .06 * s, DARK, true, -1, true)
+		"stake":
+			# a short stake of pear wood, its point burnt black, with a notch for every year; what fills it runs up its grain
+			var wood := PackedVector2Array()
+			for q in [[-.12, -.4], [.12, -.4], [.13, .14], [0, .46], [-.13, .14]]: wood.append(p.call(q[0], q[1]))
+			ci.draw_colored_polygon(wood, Color("#b08a5a"))
+			ci.draw_colored_polygon(PackedVector2Array([p.call(-.13, .14), p.call(.13, .14), p.call(0, .46)]), Color("#3a2c24"))
+			if glow > 0: ci.draw_line(p.call(0, .1), p.call(0, lerpf(.1, -.36, glow)), Color("#ffe0a0", .9), .1 * s, true)
+			for i in 3: ci.draw_line(p.call(-.12, -.24 + i * .12), p.call(.02, -.24 + i * .12), Color("#5a4028"), .035 * s, true)
+			ci.draw_line(p.call(-.15, -.4), p.call(.15, -.4), Color("#d8b888"), .07 * s, true)
+			_edge(ci, wood, s)
+		"iron":
+			# a branding iron: a wooden grip, a long shank, and a B in a ring that goes red
+			ci.draw_line(p.call(0, -.44), p.call(0, .16), DARK, .13 * s, true)
+			ci.draw_line(p.call(0, -.2), p.call(0, .16), Color("#7a7270"), .07 * s, true)
+			ci.draw_line(p.call(0, -.43), p.call(0, -.2), Color("#8a5a34"), .1 * s, true)
+			var hot := Color("#7a7270").lerp(Color("#ff6a2a"), glow)
+			ci.draw_arc(p.call(0, .28), .17 * s, 0, TAU, 28, DARK, .13 * s, true)
+			ci.draw_arc(p.call(0, .28), .17 * s, 0, TAU, 28, hot, .07 * s, true)
+			ci.draw_line(p.call(-.05, .19), p.call(-.05, .37), hot, .05 * s, true)
+			for y in [.235, .325]: ci.draw_arc(p.call(-.04, y), .045 * s, -PI / 2, PI / 2, 10, hot, .04 * s, true)
 		"bellows":
 			# a small pair of bellows: two boards of pear wood, the leather between them, and an iron nose
 			var board := PackedVector2Array()
@@ -170,7 +190,7 @@ static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: fl
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
 	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
-	if id == "handbell": return Artifacts.full
+	if id in ["handbell", "stake", "iron"]: return Artifacts.full
 	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
 	return clampf(1.4 - (Run.time - Artifacts.sang) * 1.2, 0, 1) if id == "canary" else 0.0
 
@@ -189,6 +209,19 @@ static func over_head(ci: CanvasItem) -> void:
 	if not Artifacts.looking.is_empty():
 		var k: float = clampf(Artifacts.looking.t / ArtifactData.LOOKS, 0, 1)
 		for i in 3: ci.draw_arc(Vector2.ZERO, 30 + 9 * i, Run.time * (1.2 + i * .5), Run.time * (1.2 + i * .5) + TAU * k, 40, Color("#c8fff0", .75 - .2 * i), 3 - i * .6, true)
+	if not Artifacts.planted.is_empty():      # (the line round the stake, on the ground, and the stake itself)
+		var o: Vector2 = Artifacts.planted.p - Run.P.position
+		var k: float = smoothstep(0, .25, Run.time - Artifacts.planted.at) * smoothstep(0, .8, Artifacts.planted.t)
+		ci.draw_circle(o, ArtifactData.STAKE_R, Color(1, .85, .55, .06 * k), true, -1, true)
+		for i in 24: ci.draw_arc(o, ArtifactData.STAKE_R, TAU * i / 24 + Run.time * .12, TAU * (i + .62) / 24 + Run.time * .12, 6, Color(1, .86, .56, .85 * k), 4, true)
+		draw(ci, "stake", o, 34, Run.time, k, false)
+	if Artifacts.branded != null and is_instance_valid(Artifacts.branded):
+		var e := Artifacts.branded
+		var o := e.position - Run.P.position + Vector2(0, -e.r - 26)
+		ci.draw_circle(o, 13, Color(0, 0, 0, .5), true, -1, true)
+		ci.draw_arc(o, 10, 0, TAU, 28, Color("#ff7a3a"), 3, true)
+		ci.draw_line(o + Vector2(-3, -5), o + Vector2(-3, 5), Color("#ff7a3a"), 2.6, true)
+		for y in [-2.5, 2.5]: ci.draw_arc(o + Vector2(-2, y), 2.6, -PI / 2, PI / 2, 8, Color("#ff7a3a"), 2.4, true)
 	var rung: float = Run.time - Artifacts.tolled.t
 	if rung < .7:      # (its sound, as far as it goes)
 		var c := Color(MagicData.ELEMENTS[Artifacts.tint].c).lightened(.3) if Artifacts.tint != "" else Color("#ffe0a0")

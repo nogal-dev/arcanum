@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -85,7 +85,7 @@ func _process(dt: float) -> void:
 		if away(n.id):
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
-		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id) or Flow.mate(n.id) != null or Favour.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
+		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id) or Flow.mate(n.id) != null or Favour.mate(n.id) != null or Spill.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
@@ -95,6 +95,7 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Witch.home(n.id)
 		if moved == null: moved = Flow.home(n.id)
 		if moved == null: moved = Herd.home(n.id)
+		if moved == null: moved = Spill.home(n.id)
 		if moved == null: moved = Favour.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9

@@ -29,7 +29,7 @@ static func on() -> bool: return not w.is_empty() and Run.zone != null and is_sa
 static func runs() -> bool: return on() and state() == "runs"
 static func mode() -> String: return "runs" if runs() and Run.P.position.distance_to(sq(HerdData.ROCK)) < 900 else ""
 static func ring() -> Crossing: return Crossing.by(HerdData.SITE)
-static func pen() -> Vector2: return Favour.sq(FavourData.ORCHARD) if Favour.wintering() else sq(HerdData.PEN)
+static func pen() -> Vector2: return Spill.pen() if Spill.pen() != null else Favour.sq(FavourData.ORCHARD) if Favour.wintering() else sq(HerdData.PEN)
 static func out() -> int: return _d().out.size()
 static func missing() -> int: return 6 - out()
 

@@ -78,7 +78,7 @@ static func update(dt: float) -> void:
 		# People remember: walk past them while the aftermath is still there (or if you burned their home) and they say so.
 		for d in TroubleData.TROUBLES:
 			var st = state(d.id)
-			if d.zone != Save.d.zone or st == null or said.has(d.id): continue
+			if d.zone != Save.d.zone or st == null or said.has(d.id) or Spill.has_had(d) or Spill.on() and Spill.w.ph != "": continue
 			var who := who_of(d)
 			if who.is_empty() or P.position.distance_to(Vector2(who.x, who.y)) > 260: continue
 			var recent: bool = Save.d.played - st.at < TroubleData.AFTERMATH
@@ -89,7 +89,7 @@ static func update(dt: float) -> void:
 		for d in TroubleData.TROUBLES:
 			if d.zone != Save.d.zone: continue
 			var st = state(d.id)
-			if (st != null and st.state == "done") or ruined(d) or not can_help(d) or Flow.waits(d.id): continue
+			if (st != null and st.state == "done") or ruined(d) or not can_help(d) or Flow.waits(d.id) or Spill.has_had(d): continue
 			if P.position.distance_to(Vector2(d.x, d.y)) > 900: continue
 			_begin(d)
 			break

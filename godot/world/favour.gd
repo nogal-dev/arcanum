@@ -731,7 +731,7 @@ static func update(dt: float) -> void:
 			if doing("wall") and not w.parts.is_empty(): _wall(dt)
 			elif doing("pasture") and not w.grass.is_empty(): _pasture(dt)
 	# what is up stands in the way, once you aren't in it
-	if w.body == null and wall() != "":
+	if w.body == null and wall() != "" and not Spill.lost("farm"):
 		var e := ends_of(wall() == "black")
 		var c: Vector2 = (e[0] + e[1]) / 2
 		var clear := func(p: Vector2) -> bool: return Geometry2D.get_closest_point_to_segment(p, e[0], e[1]).distance_to(p) > FavourData.THICK

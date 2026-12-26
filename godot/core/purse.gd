@@ -80,7 +80,7 @@ static func update(dt: float) -> void:
 static func pays(id: String) -> int:
 	var v = PurseData.PAY.get(id, 0)
 	return int(v.get(_end(id), v[""])) if v is Dictionary else int(v)
-static func _end(id: String) -> String: return OpenDoor.end() if id == DoorData.QUEST else Beacon.end() if id == BeaconData.QUEST else ("razed" if Flow._d().razed else "") if id == FlowData.QUEST else Herd.end() if id == HerdData.QUEST else ""
+static func _end(id: String) -> String: return OpenDoor.end() if id == DoorData.QUEST else Beacon.end() if id == BeaconData.QUEST else ("razed" if Flow._d().razed else "") if id == FlowData.QUEST else Herd.end() if id == HerdData.QUEST else ("gone" if Spill.deal() else "") if id == SpillData.QUEST else ""
 
 
 ## Every quest that is done pays, once, whoever closed it and however.
@@ -150,6 +150,7 @@ static func talk(npc: String, d: Dictionary, close: Callable, reopen: Callable) 
 
 
 static func _thanks(npc: String, d: Dictionary, reopen: Callable) -> Dictionary:
+	if Spill.on() and (Spill.w.ph != "" or Spill.has_had({"zone": SpillData.ZONE, "x": Run.P.position.x, "y": Run.P.position.y}) or Spill.lost("farm")): return {}      # (not then, or with nothing left)
 	for t in TroubleData.TROUBLES:
 		if t.who != npc or not PurseData.THANKS.has(t.id) or _d().thanked.has(t.id): continue
 		if Save.d.troubles.get(t.id, {}).get("state", "") != "done" or Karma.hostile(Save.d.zone): continue

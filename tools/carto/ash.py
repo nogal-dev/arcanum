@@ -4,6 +4,7 @@ in the east, where the volcano overflows. From one plan, in squares.
 Usage: python tools/carto/ash.py <cartografo.html> [tile...]  draws the zone, in tiles -> godot/assets/maps/cinder/<column>-<row>.webp, and writes its data
        python tools/carto/ash.py <cartografo.html> data        only its data -> godot/zones/cinder.json, the lava's picture and its shore
        python tools/carto/ash.py <cartografo.html> bits        what the game lays on it: the river's bridge -> godot/assets/cinder/
+       python tools/carto/ash.py spill      only the great night's two beds (v0.137) -> the zone's data and godot/assets/cinder/spill-*.png
 """
 import json, math, os, random, re, sys, time
 from concurrent.futures import ProcessPoolExecutor
@@ -359,7 +360,7 @@ def data(F):
     x0, y0, x1, y1 = LBOX; cut = (slice(y0 * R, y1 * R), slice(x0 * R, x1 * R)); enc = lambda a: np.clip(a * 127 + 128, 0, 255).round().astype('uint8'); Image.fromarray(np.dstack([enc(F.dx[cut]), enc(F.dy[cut]), enc(F.lava[cut] / 2.5)])).save('godot/assets/cinder/lava.png'); os.makedirs('godot/assets/shores', exist_ok=True)
     Image.fromarray(np.dstack([np.clip(128 + F.river[cut] * 48 / 160 * 127, 0, 255).round().astype('uint8'), (F.along[cut].clip(0, 1) * 255).round().astype('uint8'), np.zeros(F.along[cut].shape, 'uint8')])).save('godot/assets/shores/cinder.png')
     out['ash'] = dict(camped=X(CAMPED), lava=[*X((x0, y0)), U(x1 - x0), U(y1 - y0)], lake=[*X((166, 99)), U(8.4)], bridge=[*X((bx, by)), ba], vents=[[*X((a, b)), r] for a, b, r in VENTS], pools=[[*X((a, b)), r] for a, b, r, _ in POOLS], smoke=X(SMOKE), stakes=[c for a, b, _ in STAKES for c in X((a, b))], beds=dict(main=[c for p in smooth(BED, 6) for c in X(p)], camp=[c for p in smooth(TOCAMP, 6) for c in X(p)], farm=[c for p in smooth(TOFARM, 6) for c in X(p)]))
-    out['ash']['flow'] = flow()
+    out['ash']['flow'] = flow(); out['ash']['spill'] = spill()
     out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/cinder.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print('path', [[round(c * 48) for c in p] for p in PATH], 'w', WIDE * 48, 'wood', X((bx, by)), 'box', [round(v * 48) for v in (x0, y0, x1 - x0, y1 - y0)])
     print(json.dumps(dict(packs=[(*map(U, p[:2]), p[2]) for p in PACKS], boss=X(BOSS), door=X(DOOR), drain=X(DRAIN))))
@@ -380,10 +381,24 @@ def flow():
     return dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], main=flat(line), sides=[flat(q) for q in arms], pools=[[U(q[-1][0]), U(q[-1][1]), U(r)] for q, r in SIDES] + [[U(TAIL[-1][0]), U(TAIL[-1][1]), U(3.3)]], at=[along_(q[0]) for q, _ in SIDES], stops=dict(held=along_((48.6, 50.3)), door=along_((28.9, 52.8)), shed=along_((22.8, 49.4)), hives=round(acc[-1], 2)))
 def bits():
     f = T.draw(APP, [dict(stamp='castBridge', opt=dict(px=BIG, shadow=False))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = sized(im, PX * 1.22 / BIG * 1.5); im.save('godot/assets/cinder/bridge.webp', 'WEBP', quality=92); print('bridge', im.size)
+SBOX = (10, 14, 190, 64)
+SPILLS = dict(camp=(TOCAMP[1:-1] + [(86.6, 29), (82, 26.4)], (81.6, 26, 9.4)), farm=(TOFARM[1:-1] + [(47, 49.6), (40, 48.6), (30, 47)], (29.6, 47, 10)))
+def spill():
+    """The great night's lava (world/spill.gd), on either of its two ways from the fork: one picture for each, how far along (two bytes) and how far from its middle (in tenths of 10 squares), and one with where it goes."""
+    x0, y0, x1, y1 = SBOX; gy, gx = (v.astype(np.float32) for v in np.mgrid[0:(y1 - y0) * R, 0:(x1 - x0) * R]); gx, gy = x0 + (gx + .5) / R, y0 + (gy + .5) / R; b = lambda a: np.clip(a, 0, 255).round().astype('uint8'); out = dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], ways={}, long={}, pools={})
+    for name, (rest, pool) in SPILLS.items():
+        s = smooth(BED + rest, 6); s = [p for i, p in enumerate(s) if not i or math.dist(p, s[i - 1]) > 1e-6]; best = np.full(gx.shape, 1e9, np.float32); al, dx, dy = (np.zeros(gx.shape, np.float32) for _ in range(3)); run = 0; acc = [0]
+        for p, q in zip(s, s[1:]):
+            l = math.dist(p, q); ux, uy = (q[0] - p[0]) / l, (q[1] - p[1]) / l; u = np.clip((gx - p[0]) * ux + (gy - p[1]) * uy, 0, l); g = np.hypot(gx - p[0] - ux * u, gy - p[1] - uy * u); m = g < best; best[m] = g[m]; al[m] = run + u[m]; dx[m] = ux; dy[m] = uy; run += l; acc.append(run)
+        v = np.clip(al * 256, 0, 65535).astype(int); Image.fromarray(np.dstack([b(v // 256), b(v % 256), b(best / 10 * 255)])).save(f'godot/assets/cinder/spill-{name}.png'); Image.fromarray(np.dstack([b(dx * 127 + 128), b(dy * 127 + 128), np.zeros(dx.shape, 'uint8')])).resize((gx.shape[1] // 2, gx.shape[0] // 2)).save(f'godot/assets/cinder/spill-{name}-way.png')
+        near_ = lambda p: round(min(zip(s, acc), key=lambda z: math.dist(z[0], p))[1], 2); out['ways'][name] = [c for p in s for c in (U(p[0]), U(p[1]))]; out['long'][name] = round(run, 2); out['pools'][name] = [U(c) for c in pool]; out['fork'] = near_(BED[-1])
+        if name == 'farm': out['wall'] = near_((47, 49.6))
+    return out
 def one(a): return compose(*a)
 if __name__ == '__main__':
     os.makedirs('godot/assets/cinder', exist_ok=True)
     if 'bits' in sys.argv: bits(); sys.exit()
+    if 'spill' in sys.argv: o = json.load(open('godot/zones/cinder.json')); o['ash']['spill'] = spill(); json.dump(o, open('godot/zones/cinder.json', 'w')); sys.exit()
     F = far_(); data(F)
     if 'data' in sys.argv: sys.exit()
     j, at = jobs(); files = T.draw(APP, j); print('drawn', flush=True); want = [a for a in sys.argv[1:] if re.fullmatch(r'\d-\d', a)]; todo = [t for t in tiles(W, H, TW, TH) if not want or f'{t[0] // TW}-{t[1] // TH}' in want]

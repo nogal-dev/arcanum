@@ -48,7 +48,7 @@ static func def(id: String) -> Dictionary:
 
 ## The name of the person who gives a quest (a villager in Hollowmere).
 ## Who has something for you at the end: not always who asked (the drowned bell, v0.128).
-static func payer(q: Dictionary) -> String: return "wystan" if q.id == KnellData.QUEST and Knell.end() == "village" else q.giver
+static func payer(q: Dictionary) -> String: return "wystan" if q.id == KnellData.QUEST and Knell.end() == "village" else Spill.payer() if q.id == SpillData.QUEST else q.giver
 
 
 static func giver_name(id: String) -> String:
@@ -113,6 +113,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not tower.is_empty(): return tower
 	var sea := SurgeTalk.talk(npc_id, n, close, reopen)
 	if not sea.is_empty(): return sea
+	var spill := SpillTalk.talk(npc_id, n, close, reopen)
+	if not spill.is_empty(): return spill
 	var favour := FavourTalk.talk(npc_id, n, close, reopen)
 	if not favour.is_empty(): return favour
 	var smoke := SmokeTalk.talk(npc_id, n, close, reopen)

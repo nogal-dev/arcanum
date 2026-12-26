@@ -8,7 +8,7 @@ static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el
 
 ## Fill the zone with its packs and boss (populate). Positions are fixed per zone (seeded), as in the browser.
 static func populate(world: GameWorld, zone_id: String) -> void:
-	if Favour.taken(zone_id) or Surge.taken(zone_id) or Beacon.taken(zone_id) or ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
+	if Spill.taken(zone_id) or Favour.taken(zone_id) or Surge.taken(zone_id) or Beacon.taken(zone_id) or ReedNight.taken(zone_id): return      # (that night there is only who the quest puts there)
 	var z: Dictionary = WorldData.ZONES[zone_id]
 	var lv := Rules.zone_levels(zone_id)
 	var lo: int = lv[0]
@@ -114,6 +114,7 @@ static func resolve_tele() -> void:
 			Colossus.land(t)
 			continue
 		if not Mates.list.is_empty(): Mates.land(t)
+		if Artifacts.branded != null: Artifacts.brand_land(t)
 		if t.kind == "line":
 			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
 			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
@@ -239,7 +240,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.aggro and e.hp > 0: Run.fight = Run.FIGHT_TAIL
 		Combat.tick_status(e, dt, true)
 		# (you, or whoever fights beside you)
-		var Q: Body = P if Mates.list.is_empty() else Mates.prey(e)
+		var Q: Body = P if Mates.list.is_empty() and e.after == null else Mates.prey(e)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1

@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "stake", "iron"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -47,6 +47,14 @@ const ITEMS := {
 		"does": "A perfect dodge lets out a breath of air that throws back whoever is close to you.",
 		"story": "For lighting a fire with one hand while you hold something in the other. It has the mark of the Forge, and a child's teeth in one corner.",
 		"from": "It was on a nail, behind a door that nobody is going to open."},
+	"stake": {"name": "The boundary stake", "c": "#c9a878",
+		"does": "{key} drives it into the ground where you stand: for a few seconds no creature crosses the line round it, and whoever was inside is pushed out. What they throw still gets in. Your spells fill it as they land.",
+		"story": "Pear wood, cut to say that this is as far as it goes. The lava read every one of them, sooner or later. This one it never got to.",
+		"from": "Given to me at a table with both peoples round it, the morning after the great night."},
+	"iron": {"name": "The branding iron", "c": "#d8603a",
+		"does": "{key} marks the creature nearest to where you point: for a few seconds the others take it for one of yours, and it takes them for enemies. They hurt each other little, and nobody dies of it. Masters can't be marked. Your spells fill it as they land.",
+		"story": "It marked cattle, when there was cattle. Whoever wears the mark is no longer one of the others.",
+		"from": "Bryn gave it to me. He said I had earned it."},
 	"shell": {"name": "The shell", "c": "#e8b8a0",
 		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",
 		"story": "They say you hear the sea in a shell. In this one you hear what the sea has kept.",
@@ -106,6 +114,22 @@ const LOOKING := "You look through the glass..."
 const TO_FIRE := "The fire you left."
 const TO_BACK := "Back where you were."
 
+# ---- the boundary stake
+const STAKE_R := 132.0
+const STAKE_FOR := 7.0
+const STAKE_PUSH := 420.0
+const STAKE_FULL := "The boundary stake is ready."
+const STAKE_EMPTY := "It isn't ready. Your spells have to fill it."
+
+# ---- the branding iron
+const IRON_REACH := 330.0
+const IRON_FAR := 420.0     # who takes the marked one for an enemy
+const IRON_FOR := 8.0
+const IRON_DMG := .3
+const IRON_FULL := "The branding iron is red."
+const IRON_EMPTY := "It's cold. Your spells have to heat it."
+const IRON_NOBODY := "There's nobody near enough to mark."
+
 const TAB := "Belt"
 const TITLE := "What hangs from my belt"
 const HINT := "Artifacts change how you do things. They never make you hit harder."
@@ -113,7 +137,7 @@ const EMPTY := "An empty hook."
 const HOOK := "One hook, for now."
 const HOOK_TWO := "Two hooks."
 ## Those with a key of their own: only one of them hangs at a time.
-const USED := ["blind", "glass", "handbell"]
+const USED := ["blind", "glass", "handbell", "stake", "iron"]
 const USED_SAY := "Only one of those you ring, light or look through hangs at a time."
 const HANG := "Hang it from the belt"
 const OFF := "Take it off"

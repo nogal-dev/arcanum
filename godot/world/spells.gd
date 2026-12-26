@@ -1039,7 +1039,7 @@ static func update_spells(dt: float) -> void:
 					p.life = 0.0
 					p.hit.append(P)
 				continue
-			if not Mates.list.is_empty() and Mates.bolt(p):
+			if (not Mates.list.is_empty() and Mates.bolt(p)) or (Artifacts.branded != null and Artifacts.brand_bolt(p)):
 				p.life = 0.0
 				p.hit.append(P)
 				Run.ring(p.x, p.y, 24, C(p.el), .2)

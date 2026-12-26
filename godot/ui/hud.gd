@@ -616,6 +616,10 @@ func _option_look(ci: Control, look: String, c: Vector2, el: String) -> void:
 		"flow":
 			for q in 3: ci.draw_arc(c + Vector2(-9 + 9 * q, 3), 6, PI, TAU, 12, Color("#ff8a3a") if q % 2 == 0 else Color("#ffc46a"), 4, true)
 			ci.draw_line(c + Vector2(-16, 10), c + Vector2(16, 10), Color("#7a4a3a"), 5, true)
+		"spill":
+			ci.draw_circle(c, 13, Color("#8a2a10"))
+			ci.draw_circle(c + Vector2(0, 2), 9, Color("#e8702a"))
+			ci.draw_circle(c + Vector2(1, 4), 4.6, Color("#ffd070"))
 		"favour":
 			for q in [[-9, 6], [9, 6], [0, -7]]:
 				ci.draw_rect(Rect2(c + Vector2(q[0] - 9, q[1] - 6), Vector2(17, 12)), Color("#3a2f26"))
@@ -687,7 +691,7 @@ func _call() -> void:
 ## It waits while a call is showing, since the call points the way itself.
 func _beacon() -> void:
 	# (and to somebody of yours on the ground who won't get up alone)
-	for m in OpenDoor.calls() + Surge.calls():
+	for m in OpenDoor.calls() + Surge.calls() + Spill.calls():
 		var at := _screen_or_edge(m.position, 26)
 		if at[0]: continue
 		var u: Vector2 = (at[1] - size / 2).normalized()

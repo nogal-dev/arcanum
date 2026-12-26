@@ -57,6 +57,8 @@ static func reset() -> void:
 	burning = false
 	full = 0.0
 	looking = {}
+	planted = {}
+	branded = null
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -69,6 +71,8 @@ static func update(dt: float) -> void:
 		if shown.t > 4.5: shown = {}
 	if burning and not worn("blind"): burning = false
 	if not looking.is_empty(): _looks(dt)
+	if not planted.is_empty(): _keeps(dt)
+	if branded != null: _burns(dt)
 	if worn("heartbeat"): _beat()
 	if worn("canary") and Run.time >= _next and Run.P.hp > 0 and unseen_blow(): _sing()
 
@@ -208,6 +212,8 @@ static func use() -> void:
 		if burning: Hearth.go_out(ArtifactData.DARK_OUT)
 	elif worn("glass"): _look()
 	elif worn("handbell"): _toll()
+	elif worn("stake"): _plant()
+	elif worn("iron"): _brand()
 
 
 ## The hand bell (v0.128): your spells fill it, and the last one gives it its colour.
@@ -217,15 +223,17 @@ static var _drop := -9.0
 static var tolled := {"t": -9.0, "p": Vector2.ZERO}
 static func struck(e: Enemy, el: String) -> void:
 	if e.has_meta("dazed"): e.remove_meta("dazed")
-	if not worn("handbell") or Run.time - _drop < ArtifactData.BELL_EVERY: return
+	var fills: String = "handbell" if worn("handbell") else "stake" if worn("stake") else "iron" if worn("iron") else ""
+	if fills == "" or Run.time - _drop < ArtifactData.BELL_EVERY: return
 	_drop = Run.time
 	if el != "": tint = el
 	var was := full
 	full = minf(1, full + 1.0 / ArtifactData.BELL_HITS)
 	if full > .999: full = 1.0
 	if full >= 1 and was < 1:
-		Sound.play("bell", Run.P.position, -14, 2.4)
-		Run.toast(T(ArtifactData.BELL_FULL), Color("#e8c878"))
+		if fills == "handbell": Sound.play("bell", Run.P.position, -14, 2.4)
+		else: Sound.play("learn", Run.P.position, -14, 1.6)
+		Run.toast(T({"handbell": ArtifactData.BELL_FULL, "stake": ArtifactData.STAKE_FULL, "iron": ArtifactData.IRON_FULL}[fills]), Color("#e8c878"))
 
 
 static func _toll() -> void:
@@ -259,12 +267,105 @@ static func dazed(e: Enemy, dt: float, zone: Zone) -> bool:
 	return true
 
 
+## The boundary stake (v0.137): driven in where you stand, no creature crosses the line round it for a while. What they throw does.
+static var planted := {}         # {p, t, zone}
+static func _plant() -> void:
+	if full < 1: return Run.toast(T(ArtifactData.STAKE_EMPTY), Color("#c99a66"))
+	full = 0.0
+	planted = {"p": Run.P.position, "t": ArtifactData.STAKE_FOR, "zone": Run.zone, "at": Run.time}
+	Sound.play("hit_earth", Run.P.position, 0, 1.2)
+
+
+static func _keeps(dt: float) -> void:
+	planted.t -= dt
+	if planted.t <= 0 or not is_same(planted.zone, Run.zone):
+		planted = {}
+		return
+	var p: Vector2 = planted.p
+	for e: Enemy in Run.enemies_near(p.x, p.y, ArtifactData.STAKE_R + 60):
+		if e.trouble != "" or e.hp <= 0 or e.tier == "boss" or e.yielded != "": continue
+		var d := e.position.distance_to(p)
+		var out: float = ArtifactData.STAKE_R + e.r
+		if d >= out: continue
+		var u := (e.position - p) / d if d > 1 else Vector2.RIGHT
+		# (over the line, back to it at once; whoever was inside when you drove it in, pushed out)
+		var to: Vector2 = p + u * minf(out, d + ArtifactData.STAKE_PUSH * dt)
+		if not Run.zone.bad_step(to, e.r): e.position = to
+		if (Vector2(e.kx, e.ky)).dot(u) < 0:
+			e.kx = 0
+			e.ky = 0
+
+
+## The branding iron (v0.137): the others take whoever wears the mark for one of yours, and it them. Their blows hurt each other little, and don't kill.
+static var branded: Enemy = null
+static var _brand_t := 0.0
+static func _brand() -> void:
+	if full < 1: return Run.toast(T(ArtifactData.IRON_EMPTY), Color("#c99a66"))
+	var P := Run.P
+	var best: Enemy = null
+	for e: Enemy in Run.enemies_near(P.x, P.y, ArtifactData.IRON_REACH):
+		if e.trouble != "" or e.hp <= 0 or e.tier == "boss" or e.yielded != "" or not Storeys.together(e, P): continue
+		if best == null or e.position.distance_to(P.aim) < best.position.distance_to(P.aim): best = e
+	if best == null: return Run.toast(T(ArtifactData.IRON_NOBODY), Color("#c99a66"))
+	full = 0.0
+	branded = best
+	_brand_t = ArtifactData.IRON_FOR
+	Run.line(P.x, P.y, best.x, best.y, Color("#ff7a3a"), 4)
+	Run.ring(best.x, best.y, best.r + 16, Color("#ff7a3a"), .5)
+	Sound.play("hit_fire", best.position, 0, 1.4)
+
+
+static func _burns(dt: float) -> void:
+	_brand_t -= dt
+	var gone: bool = _brand_t <= 0 or not is_instance_valid(branded) or branded.hp <= 0 or not Run.E.has(branded)
+	var first: Enemy = null
+	for e: Enemy in Run.E:
+		if e.trouble != "" or e.yielded != "" or e == branded: continue
+		if gone or e.tier == "boss" or e.position.distance_to(branded.position) > ArtifactData.IRON_FAR:
+			if e.has_meta("branded"):
+				e.remove_meta("branded")
+				e.after = null
+			continue
+		if first == null or e.position.distance_to(branded.position) < first.position.distance_to(branded.position): first = e
+		if e.after != null: continue
+		e.after = branded
+		e.aggro = true
+		e.set_meta("branded", true)
+	if gone:
+		if is_instance_valid(branded): branded.after = null
+		branded = null
+		return
+	branded.after = first
+
+
+## (Creatures, Spells) What one of them throws at another.
+static func brand_land(t: Dictionary) -> void:
+	if not is_instance_valid(branded): return
+	for e: Enemy in Run.E:
+		if e != branded and e != branded.after or e.hp <= 0 or String(t.get("who", "")) == e.def.id and Vector2(t.x, t.y).distance_to(e.position) < e.r + 4: continue
+		var hit: bool = Run.on_segment(e.x, e.y, t.x, t.y, t.x2, t.y2, t.w + e.r) >= 0 if t.kind == "line" else e.position.distance_to(Vector2(t.x, t.y)) < t.r + e.r if t.kind == "ring" else e.position.distance_to(Vector2(t.x2, t.y2)) < e.r + 34
+		if hit: _feebly(e, t.dmg)
+static func brand_bolt(p: Dictionary) -> bool:
+	if not is_instance_valid(branded): return false
+	for e in [branded, branded.after]:
+		if e == null or not is_instance_valid(e) or e.hp <= 0 or String(p.get("who", "")) == e.def.id and p.get("age", 1.0) < .15: continue
+		# (not its own, as it leaves)
+		if Vector2(p.vx, p.vy).dot(e.position - Vector2(p.x, p.y)) <= 0 or e.position.distance_to(Vector2(p.x, p.y)) >= e.r + p.r + 4: continue
+		_feebly(e, p.dmg)
+		return true
+	return false
+static func _feebly(e: Enemy, dmg: float) -> void:
+	if e.hp <= 1: return
+	e.hp = maxf(1, e.hp - dmg * ArtifactData.IRON_DMG)
+	Run.txt(e.x, e.y - e.r - 10, str(roundi(dmg * ArtifactData.IRON_DMG)), Color("#c9b9a4"))
+
+
 ## (Hearth) A campfire of yours, under the sky.
 static func remember(p: Vector2) -> void:
 	if ArtifactData.SKY.has(Run.zone.id): _d().fire = {"zone": Run.zone.id, "x": p.x, "y": p.y}
 
 
-static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Herd.mode() != "" or Favour.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
+static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Herd.mode() != "" or Favour.mode() != "" or Spill.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
 
 
 static func _look() -> void:

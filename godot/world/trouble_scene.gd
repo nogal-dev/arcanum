@@ -174,7 +174,7 @@ func _want() -> Array:
 
 func _update(dt: float, now: bool) -> void:
 	var w := _want()
-	visible = not w.is_empty()
+	visible = not w.is_empty() and not Spill.has_had(def)      # (the lava has it, v0.137)
 	if w.is_empty(): return
 	var look := TroubleArt.scene_look(def.id, w[0], w[1], w[2], w[3])
 	var key: String = str(look.get("ground", ""))

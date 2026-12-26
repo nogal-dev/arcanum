@@ -253,7 +253,7 @@ static func now() -> String:
 
 # ---------------------------------------------------------------- the tub
 
-static func near(p: Vector2) -> String: return "spout:tub" if on() and end() != "" and Run.fight <= 0 and p.distance_to(sq(SpoutData.TUB)) < 86 else ""
+static func near(p: Vector2) -> String: return "spout:tub" if on() and end() != "" and not Spill.lost("camp") and Run.fight <= 0 and p.distance_to(sq(SpoutData.TUB)) < 86 else ""
 static func ready() -> bool: return Save.d.played - _d().bath > SpoutData.TUB_AGAIN
 static func prompt(_what: String) -> String: return SpoutWords.P_TUB if ready() else SpoutWords.P_TUB_COLD
 static func use(_what: String) -> void:
