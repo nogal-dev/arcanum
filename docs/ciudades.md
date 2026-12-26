@@ -1,0 +1,68 @@
+# Las ciudades de los elementos (lluvia de ideas)
+
+26 de diciembre. **Solo dónde podrían estar y cómo serían en general.** Nada diseñado ni construido: ni misiones, ni gente, ni planos. Lo del dueño y lo que propone Claude van aparte.
+
+## Las ideas del dueño
+
+- **Agua:** una ciudad bajo el agua. Un hechizo del nivel más alto hace una cúpula de energía que no deja pasar el agua, pero sí el oxígeno que lleva, y así se puede vivir y respirar abajo.
+- **Viento:** una isla flotante **que se mueve por el continente.** A veces su sombra pasa por debajo del jugador antes de que sepa que existe: grande como la de una nube, pero sin forma de nube.
+- **Tierra:** excavada en el corazón de una montaña, muy hondo.
+- **Fuego:** un volcán, si no sale nada mejor. Tendría que ser otro, no el del camino de ceniza, que ya tiene su historia.
+- **Hielo:** un glaciar con una cueva enorme, como una cúpula de hielo, y un agujero arriba, en el centro, por el que entra la luz del sol. En una zona muy fría.
+- **Acero y vapor:** una ciudad doble, mecanizada, un poco steampunk. Los del acero necesitaban a los del vapor.
+- **Planta:** un gran bosque de estilo élfico, muy unido a la naturaleza.
+- **Arena:** en el desierto.
+- **Rayo:** sin sitio todavía.
+- **Las parejas están abiertas:** se pueden hacer otras, deshacer las que hay u organizarlas de otra manera.
+
+**Cambian lo hablado el 20 de diciembre** (`design-notes.md` §6): la del agua eran islas con puentes en un lago, y la del viento, puentes colgantes en una garganta. Los enanos en la montaña y los elfos en el bosque siguen.
+
+## Propuesta de Claude, por hablar
+
+### Las que no tenían sitio
+
+- **Fuego: la ciudad que se cuece a sí misma.** Un pueblo de alfareros hace sus casas de barro crudo y luego les prende fuego por dentro, y salen duras y vidriadas, como un cacharro del horno. Cada año se cuece un barrio nuevo y es la fiesta grande. Casas redondas, de colores que brillan. Fuego que construye, no que destruye.
+- **Rayo: la ciudad del espejo.** Una llanura de sal enorme y lisa, con un dedo de agua encima que refleja el cielo. Hay tormenta casi siempre, y en medio, torres altas de metal que cazan los rayos y los guardan. De noche se ve doble, arriba y abajo.
+
+### Un detalle para las del dueño
+
+- **Agua:** en el fondo del lago, río abajo de la capital. Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
+- **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Es la manera de subir.
+- **Hielo:** el sol da la vuelta por las paredes a lo largo del día, y la vida de la ciudad se mueve con la luz. Del glaciar nacen los ríos.
+- **Tierra:** los enanos viven bajo el glaciar, en la misma cordillera. Una arriba y otra abajo.
+- **Acero y vapor:** dos mitades a los lados de una garganta, los hornos en una y las calderas en la otra, y ninguna funciona sin la otra.
+- **Planta:** las casas no se construyen, se hacen crecer, y cada familia tarda años en tener la suya. En la linde, leñadores que no son elfos: de ahí la madera, y el conflicto.
+- **Arena:** las dunas se mueven, y con ellas la ciudad: cada vez que vuelves hay una calle tapada y otra que ha salido.
+
+### Dónde
+
+| Lado | Ciudad | Por qué |
+|---|---|---|
+| Oeste, la cordillera que cierra el continente | Hielo arriba, tierra abajo | Es lo más alto y lo más frío. De ahí bajan los ríos: uno llega al lago de Rimewater, a la marisma y al mar |
+| Norte | Agua | En el lago, entre la capital y la costa del norte |
+| Noreste | Acero y vapor | Entre la cantera (piedra) y el volcán (fuego). De allí viene la gente que reabre la Forja |
+| Este, pasado el volcán | Fuego y, más allá, arena | La sierra se queda la lluvia y al otro lado está seco. Barro, arena y calor, que dan cerámica y vidrio |
+| La costa del este, tras el desierto | Rayo | Llano, sal y tormentas que llegan del mar |
+| Sur, detrás de Gallows Crag | Planta | El río del pueblo oscuro cruza el bosque antes de llegar al mar |
+| Ninguno fijo | Viento | Da la vuelta a todo el continente |
+
+### Las parejas
+
+Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesitan:** hielo y tierra comparten montaña; fuego y arena, el vidrio y la cerámica; rayo y viento, la parada.
+
+### La sombra
+
+- Pasa por cualquier zona al aire libre, muy de vez en cuando, despacio. Mientras pasa, el viento se para y los pájaros callan. El juego no dice nada.
+- Se puede empezar mucho antes de que exista la ciudad.
+- Los cartógrafos (`cartografos.md`) la tienen apuntada como un error: una mancha que en cada mapa sale en un sitio distinto. Con varios se saca la ruta.
+
+### Que no estén todas bien
+
+El tono del juego es oscuro. Siete u ocho ciudades preciosas y felices serían un catálogo. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
+
+## Por hablar
+
+- Si la del agua va en el lago o en el mar.
+- Qué ciudad no está bien, y qué le pasó.
+- Qué razas viven en cada una, además de los enanos y los elfos. Los orcos podrían ser los alfareros del fuego.
+- Con cuál se empieza. El barrio de los pueblos de la capital (`capital.md`) puede anunciarlas antes.
