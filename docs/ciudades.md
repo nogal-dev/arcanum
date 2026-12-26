@@ -103,10 +103,18 @@ Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesi
 
 **Decidido (dueño, 26 de diciembre):** cada ciudad tiene su propia personalidad, y no tienen por qué ser bonitas ni felices. Alguna podría estar cerrada a los de fuera, en guerra con la vecina o vacía.
 
+## Quién vive en cada una
+
+**Hay razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.
+
+- **Agua: gente del agua, con cara humana** (dueño). No cabeza de pez ni cola de sirena: dos piernas y rostro de persona, con escamas por el cuerpo, branquias, y aletas de membrana a los lados de la cabeza, donde irían las orejas.
+  - Propuesta de Claude: como el juego se ve desde arriba, lo que los distingue es la silueta. Que las aletas de la cabeza sobresalgan bien, con otras en los antebrazos y quizá una cresta en vez de pelo. Escamas con brillo en hombros y brazos. Varios colores, como los peces: verdes, azules, coral y algunos con rayas.
+- **Tierra: enanos. Planta: elfos** (dueño, ya existen).
+
 ## Por hablar
 
 - Si la del agua va en el lago o en el mar.
 - El aliviadero de la Forja echa la lava al otro lado de la sierra, «donde no hay nadie» (`zona-ceniza.md`), y ahí está puesta la ciudad del fuego. O va más lejos, o esa lava les llega y les sirve.
 - Qué ciudad no está bien, y qué le pasó.
-- Qué razas viven en cada una, además de los enanos y los elfos. Los orcos podrían ser los alfareros del fuego.
+- Qué razas viven en las que faltan (abajo, «Quién vive en cada una»). Los orcos podrían ser los alfareros del fuego.
 - Con cuál se empieza. El barrio de los pueblos de la capital (`capital.md`) puede anunciarlas antes.
