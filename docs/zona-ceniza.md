@@ -17,6 +17,8 @@ El segundo plano, aprobado el 26 de diciembre; el primero está en `zonas/ceniza
 
 **La historia del sitio y del volcán le gusta al dueño** (24 de diciembre). También son suyos el campo de Wenna después de la primera colada, los surtidores que lanzan y el que no te deja acercarte. **El dueño repasó el plan entero ese mismo día y le gusta:** guiar la lava, las cuatro salidas, Bryn, los dos artefactos, las cabras, el surtidor grande, los secretos y cómo cambia la zona. Pidió definir mejor el motivo del Guardián, cómo se juntan los dos grupos y que las cosas las saque la gente y no tú: es lo marcado como **nuevo**, y también le parece bien. **Cinco secretos como mucho,** como en las otras zonas, para no tener que inventar tantas recompensas. Nombres, medidas y minutos provisionales. Las reglas comunes están en `zonas.md`.
 
+**Las misiones, paso a paso,** en `zona-ceniza-misiones.md` (propuesta, por aprobar). Cambia una cosa de aquí: con la salida de Bryn el desagüe se queda atascado.
+
 ## Qué es este sitio
 
 **Corregido el 24 de diciembre:** el dueño avisó, con razón, de que un capataz no puede nada contra un volcán en erupción, y un mago tampoco. En esta versión nadie lucha contra el volcán: solo se abren y se cierran compuertas.
