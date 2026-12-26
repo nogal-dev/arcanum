@@ -79,11 +79,26 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 | La ciudad del agua | Lago, río abajo de la capital | Probable |
 | Alguno más | | Por pensar, con cada zona nueva |
 
-**Propuesta mía:**
+**Al dueño le parece bien** (26 de diciembre):
 
-- **Que las aguas se unan.** El río de la capital y el del pueblo oscuro salen al mar, y así se entiende que un barco llegue a todos.
+- **Las aguas se unen.** El río de la capital y el del pueblo oscuro salen al mar, y así se entiende que un barco llegue a todos.
 - **Cada puerto se abre por algo que has hecho allí,** como el del faro. No están todos desde el principio.
 - **Si vendiste al farero,** no hay barco barato, pero los contrabandistas también tienen barcas. Podrían ser las que lleguen al puerto escondido del pueblo oscuro.
+
+## El mundo tiene sentido (dueño, 26 de diciembre)
+
+- **Un río no se corta en el borde de una zona.** Nace en algún sitio, normalmente una montaña, baja, pasa por las zonas que le toque y acaba en el mar. Si sale por el borde de un mapa, en el siguiente tiene que entrar.
+- **Lo mismo con el mar, la costa y las montañas:** lo que toca un borde sigue al otro lado.
+- **La forma del continente está por ver:** una isla grande, o mar por casi todos los lados y una cordillera que lo cierre por uno.
+
+**Al diseñar una zona (propuesta),** apuntar por qué borde entra y sale cada río, y mirar esta lista:
+
+| Agua | Lo que hay hoy | Lo que falta |
+|---|---|---|
+| El canal grande de la marisma | Entra por el oeste, el lado de Rimewater, y sale al mar por el este | En Rimewater hay un río helado que acaba en su lago y no sale hacia la marisma. **Al rehacerla, que salga:** el lago puede ser donde nace el canal |
+| El río de lava del camino de ceniza | Cruza el mapa de lado a lado | De qué volcán baja y dónde acaba |
+| El río de la capital | Decidido, sin hacer | Llega al lago de la ciudad del agua, y de allí al mar |
+| El río del pueblo oscuro | Decidido, sin hacer | Baja de la montaña de Gallows Crag, sigue en la zona siguiente y acaba en el mar |
 
 ## Tamaños (propuesta, provisional)
 
