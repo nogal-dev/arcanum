@@ -384,6 +384,22 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
 - **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque la ciudad de la tierra está cerrada y no salen cartas. Llevar una sería también un motivo para que te abran la puerta.
 
+### La ciudad de la tierra, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-tierra.png`)
+
+- **Una sola veta enorme** baja en diagonal por dentro de la montaña, y la ciudad son salas excavadas siguiéndola, una tras otra. Arriba están las primeras, las más viejas; abajo, el tajo, lo último. Bajar es ir hacia el presente.
+- **Tres pueblos:** enanos y goliats excavan, gnomos tallan las gemas. El barrio de los goliats tiene las puertas a su medida.
+- **Las fraguas** usan la lava que llega por debajo desde el volcán. De ahí sale la galería al túnel, por donde se lleva el mineral.
+- **El secreto lo guarda la ciudad entera, no unos pocos:** fuera se cree que a la veta le queda poco. **No tiene fin.** Si se supiera, alguien vendría a quitársela con un ejército.
+- **Por eso está cerrada, y por eso no salen cartas.** Quien entra a vivir da su palabra de no contarlo y de no marcharse, y allí la palabra dada es lo más serio que hay. Los goliats jóvenes la dieron, y por eso no vuelven ni escriben a sus padres. Viven bien, y les pesa.
+- **La pista que se ve andando:** en el tajo hay una pared marcada como «el final», y detrás se oye picar.
+- **Para entrar tú** te piden la palabra. Lo que prometes se recuerda: si lo rompes, se sabe.
+- **Objetivo final: que la palabra dada deje de tenerlos encerrados** (el cómo, sin definir):
+  - **Abren la puerta:** se convencen de contarlo ellos, con tratos hechos antes con quien pueda protegerlos. Quien quiera puede irse y volver, y las cartas llegan al hielo.
+  - **Das tu palabra y callas:** eres de los suyos para siempre, con su mineral a tu alcance. A los viejos del hielo les tienes que mentir.
+  - **Vendes el secreto:** vienen con soldados. La puerta cae, los enanos pelean y algunos mueren. Los goliats quedan libres, y nadie allí vuelve a fiarse de ti.
+
+**Lo del volcán, aclarado:** propongo que los de la tierra **no lo sepan.** Notaron los temblores hace sesenta años, pero viven encerrados y nunca han oído hablar de Vegahonda. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
+
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
 **Se piensan los últimos.** Lo que se probó y no se sostiene, para no repetirlo:
@@ -392,7 +408,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Que se acabe el mineral:** lo extraen los de Tierra, de una veta sin fin. Los de acero y vapor no extraen, trabajan.
 - **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
 
-**Por revisar entonces:** si tiene sentido que los de Tierra callen lo del volcán. Hoy solo está claro que lo saben y lo callan algunos de acero y vapor.
+**Una idea para el motivo de acero y vapor** (de Claude, por hablar): que seas tú quien se lo cuenta a los de la tierra. Tienen lava debajo de casa, y cada paso de la ciudad por el túnel mueve un poco más la montaña. Se plantan: por ahí no pasa más, o no hay mineral. Por eso tiene que cambiar de rumbo por primera vez.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
