@@ -227,6 +227,15 @@ Propuesta de Claude, por aprobar:
 - **La misión principal y final es cocer el barrio nuevo** (aprobado como objetivo; el cómo, sin definir). Idea suelta para entonces: justo antes de lanzar el fuego ves a un ladrón dentro, que solo has visto tú, y decides si lo paras todo, entras a sacarlo o te callas.
 - **Queda para siempre** un barrio con el color de tu fuego.
 
+### La ciudad de acero y vapor, por dentro (primera versión, al dueño le parece bien, 26 de diciembre)
+
+- **Larga y estrecha, como un barco enorme que anda por tierra.** La forma se afinará más adelante.
+- **Delante, el taladro y los hornos:** la mitad del acero, de enanos y orcos. **Detrás, las calderas y las chimeneas:** la mitad del vapor, de los gnomos. **En medio, la calle mayor,** con casas apiladas y sujetas con cadenas.
+- **Se nota que se mueve:** las lámparas se balancean, los platos están clavados a la mesa y el suelo tiembla.
+- **El mareo:** al forastero le marea cuando anda. A los nacidos allí les pasa al revés, como a los marineros al pisar tierra: les marea cuando se para.
+- **En el juego:** por fuera se ve en la zona donde esté parada, ocupando un lado del mapa. Se sube por una rampa y dentro es su propio mapa, que cambia un poco según esté parada o de viaje.
+- **Objetivo final** (aprobado; el cómo, sin definir)**: que cambie de rumbo por primera vez.** Nunca se ha apartado de su camino, y ahora hay una aldea en medio. Obliga a reconocer lo que pasó con el volcán.
+
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
 - **El tamaño.** La única gigante es la capital. Las demás son grandes, pero como mucho un cuarto o un tercio de ella. Se irá viendo.
