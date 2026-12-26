@@ -285,6 +285,11 @@ func _ready() -> void:
 	box.add_child(arow8)
 	arow8.add_child(_label(tr("The great night")))
 	for q in [["Bryn asks", "bryn"], ["Aldous knows when", "ask"], ["It comes down", "house"], ["Everybody to the drain", "drain"], ["One table", "table"], ["The tents, lost", "camp"], ["The farm, lost", "farm"], ["Not a word", "gone"]]: arow8.add_child(_button(tr(q[0]), func(): _spill(q[1])))
+	var arow9 := HBoxContainer.new()
+	arow9.add_theme_constant_override("separation", 8)
+	box.add_child(arow9)
+	arow9.add_child(_label(tr("The door from inside")))
+	for q in [["Aldous and his Guardian", "with"], ["The Guardian, alone", "alone"], ["In pieces", "sits"], ["The wheel", "wheel"], ["The wheel pushes back", "blocked"], ["The drain, by day", "dig"], ["The river, out", "cold"], ["The empty tunnel", "tube"]]: arow9.add_child(_button(tr(q[0]), func(): _porter(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -320,6 +325,11 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _porter(what: String) -> void:
+	close()
+	Porter.rehearse(world, what)
 
 
 func _spill(what: String) -> void:

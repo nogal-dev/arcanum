@@ -25,7 +25,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		if i == camp:
 			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / maxi(1, spawns.size() - 1)) + 1))
 			continue
-		for k in Quarry.pack(zone_id, i, int(sp.n)):
+		for k in Porter.pack(zone_id, Quarry.pack(zone_id, i, int(sp.n))):
 			var a: float = rnd.call() * PI * 2
 			var r: float = 20 + rnd.call() * 70
 			var lvl: int = lo + floori((hi - lo) * (float(i) / maxi(1, spawns.size() - 1)) + rnd.call() * 1.5)
@@ -40,7 +40,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
-	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not OpenDoor.empty_pit(zone_id) and not (boss.type == WitchData.WHO and Witch.gone(zone_id)) and Colossus.wanted(zone_id) == 0 or boss and Colossus.wanted(zone_id) > 0:
+	if boss and not (z.has("map") and Run.boss_down.get(boss.type, false)) and not Porter.gone(boss.type) and not OpenDoor.empty_pit(zone_id) and not (boss.type == WitchData.WHO and Witch.gone(zone_id)) and Colossus.wanted(zone_id) == 0 or boss and Colossus.wanted(zone_id) > 0:
 		world.add_creature(Enemy.make(boss.type, Vector2(boss.x, boss.y), hi + 1, "boss"))
 
 
@@ -263,6 +263,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if Colossus.mind(e, dt, zone): continue
 		# the one on the ice, who turns her back on you (v0.126)
 		if Witch.mind(e, dt, zone): continue
+		# the Forge's Guardian, that doesn't leave its door (v0.138)
+		if Porter.mind(e, dt, zone): continue
 		# those of the mud before the lighthouse, that go to any light of yours (v0.127)
 		if Beacon.drawn(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)

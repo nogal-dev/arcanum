@@ -3,6 +3,7 @@ shader_type canvas_item;
 // black plates. plan (made by tools/carto/ash.py, six texels a square): red and green the way it goes, blue how far in from the edge.
 uniform sampler2D plan : filter_linear, repeat_disable;
 uniform vec2 squares;
+uniform float cold = 0.0;      // the valley's door is shut (v0.138): what was in the river has gone black where it was
 
 float hash(vec2 p) { return fract(sin(dot(p, vec2(41.3, 289.1))) * 43758.5); }
 float noise(vec2 p) {
@@ -33,7 +34,14 @@ vec2 lava(vec2 p, float still) {
 void fragment() {
 	vec3 t = texture(plan, UV).rgb;
 	float d = (t.b - .502) * 5.0;
-	if (d < 0.0) discard;
+	if (d < 0.0) {
+		// (gone out, its bank isn't red any more either: that was painted on the ground)
+		float far = -d + (noise(UV * squares * 1.7) - .5) * .5;
+		float a = max(smoothstep(1.0, .55, far), .62 * smoothstep(2.4, .4, far));
+		if (cold <= 0.0 || a <= .01) discard;
+		vec2 g = UV * squares;
+		COLOR = vec4(vec3(.155, .135, .14) + .05 * noise(g * 3.0) + .03 * noise(g * 9.0), a * cold);
+	} else {
 	vec2 p = UV * squares, go = (t.rg - .502) * 2.0;
 	float still = 1.0 - smoothstep(.1, .8, length(go));
 	// carried along in two overlapping goes, so that it never stretches
@@ -47,5 +55,18 @@ void fragment() {
 	// it cools against the bank
 	float rim = 1.0 - smoothstep(.05, .5, d + (noise(p * 2.6) - .5) * .35);
 	c = mix(c, vec3(.33, .08, .05), rim * .8);
-	COLOR = vec4(c, smoothstep(0.0, .10, d));
+	if (cold > 0.0) {
+		vec2 q = p + (noise(p * .6) - .5) * 1.6;
+		vec2 u = length(go) > .15 ? normalize(go) : vec2(.8, .6);
+		vec2 k = plates(q * .55);
+		// ropes across the way it went, slabs that cracked when it sank, and ash gathered in the hollows
+		float rope = sin(dot(q, u) * 6.5 + noise(q * 1.3) * 7.0 + pow(abs(dot(q, vec2(-u.y, u.x))) * .25, 1.5));
+		vec3 s = vec3(.165, .145, .15) + .035 * rope * smoothstep(.1, .3, k.x) + .055 * noise(p * 4.0) + .05 * k.y;
+		s = mix(s, vec3(.07, .055, .06), 1.0 - smoothstep(.02, .07, k.x));
+		s = mix(s, vec3(.40, .37, .36), smoothstep(.62, .85, noise(p * .7 + 40.0)) * .45);
+		s *= mix(.55, 1.0, smoothstep(.05, .9, d));
+		c = mix(c, s, cold);
+	}
+	COLOR = vec4(c, cold > 0.0 ? 1.0 : smoothstep(0.0, .10, d));
+	}
 }

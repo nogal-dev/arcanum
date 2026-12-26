@@ -47,7 +47,7 @@ static func memory(id: String) -> Dictionary:
 static func lay(zone: Zone) -> void:
 	live = null
 	all = []
-	if not CrossData.SITES.has(zone.id): return
+	if not CrossData.SITES.has(zone.id) or zone.id == PorterData.ZONE and Porter.cold(): return      # (nothing left to cross, v0.138)
 	for s in [CrossData.SITES[zone.id]] + CrossData.MORE.get(zone.id, []):
 		var c := Crossing.new()
 		c.name = "Crossing" + ("" if all.is_empty() else str(all.size()))

@@ -85,7 +85,7 @@ func _process(dt: float) -> void:
 		if away(n.id):
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
-		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id) or Flow.mate(n.id) != null or Favour.mate(n.id) != null or Spill.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
+		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id) or Flow.mate(n.id) != null or Favour.mate(n.id) != null or Spill.mate(n.id) != null or Porter.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
@@ -95,6 +95,7 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Witch.home(n.id)
 		if moved == null: moved = Flow.home(n.id)
 		if moved == null: moved = Herd.home(n.id)
+		if moved == null: moved = Porter.home(n.id)
 		if moved == null: moved = Spill.home(n.id)
 		if moved == null: moved = Favour.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)

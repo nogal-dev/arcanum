@@ -108,7 +108,9 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 	t.hp -= v
 	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
 	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
-	if t is Enemy: Witch.spared(t)
+	if t is Enemy:
+		Witch.spared(t)
+		Porter.spared(t)
 	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c, false, 0.0, tier)
 	if t.team == "player": Run.shake = maxf(Run.shake, minf(.35, .08 + v / t.max))
 	if share_web and by_player and t.web > 0:
@@ -339,6 +341,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	if Surge.is_stand_in(e):
 		Surge.hit(e, el, String(opts.get("form", "")))
+		return
+	if Porter.is_stand_in(e):
+		Porter.hit(e, el, str(opts.get("form", "")))
 		return
 	if Spill.is_stand_in(e):
 		Spill.hit(e, el, str(opts.get("form", "")))
@@ -686,6 +691,7 @@ static func enemy_died(e: Enemy) -> void:
 	Save.d.kills += 1
 	Bestiary.fell(e)
 	Witch.fell(e)
+	Porter.fell(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

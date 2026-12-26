@@ -21,7 +21,7 @@ const PAY := {
 	"c_rope": 50, "c_pack": 50, "c_page": 50, "a_ashes": 70, "a_debt": 70, "a_fear": 70,
 	# the quarry has little to pay with until it cuts stone again; Rook's friends have more
 	"mouths": 20, "door": {"": 40, "deal": 150}, "pile": 100, "three": 100, "sill": 120,
-	"sinking": 50, "reeds": 50, "witch": 60, "beacon": {"": 80, "sold": 0, "lost": 0}, "knell": 60, "surge": 90, "hermit": 70, "flow": {"": 20, "razed": 0}, "herd": {"": 30, "joss": 0}, "spout": 40, "smoke": 45, "wallwork": 40, "pasture": 40, "spill": {"": 90, "gone": 0},      # (the crew's pay, in the box behind the anchor)
+	"sinking": 50, "reeds": 50, "witch": 60, "beacon": {"": 80, "sold": 0, "lost": 0}, "knell": 60, "surge": 90, "hermit": 70, "flow": {"": 20, "razed": 0}, "herd": {"": 30, "joss": 0}, "spout": 40, "smoke": 45, "wallwork": 40, "pasture": 40, "spill": {"": 90, "gone": 0}, "wheel": 100,      # (the crew's pay, in the box behind the anchor)
 }
 
 ## What those you got out of trouble offer you, once, the next time you talk. You can say no.

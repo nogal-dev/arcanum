@@ -45,6 +45,7 @@ func setup(zone_id: String) -> void:
 		Hermit.on_map(map)
 		Flow.on_map(map)
 		Spill.on_map(map)
+		Porter.on_map(map)
 	else:
 		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}

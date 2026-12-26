@@ -381,6 +381,20 @@ def flow():
     return dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], main=flat(line), sides=[flat(q) for q in arms], pools=[[U(q[-1][0]), U(q[-1][1]), U(r)] for q, r in SIDES] + [[U(TAIL[-1][0]), U(TAIL[-1][1]), U(3.3)]], at=[along_(q[0]) for q, _ in SIDES], stops=dict(held=along_((48.6, 50.3)), door=along_((28.9, 52.8)), shed=along_((22.8, 49.4)), hives=round(acc[-1], 2)))
 def bits():
     f = T.draw(APP, [dict(stamp='castBridge', opt=dict(px=BIG, shadow=False))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = sized(im, PX * 1.22 / BIG * 1.5); im.save('godot/assets/cinder/bridge.webp', 'WEBP', quality=92); print('bridge', im.size)
+def dug():
+    """The house they dig out of Vegahonda once the river has gone out (v0.138): HOMES[0] clean of ash, at the bottom of its pit."""
+    import homes
+    h = HOMES[0]; f = T.draw(APP, [dict(doc=d, opt=dict(px=BIG, bg='none')) for d in homes.docs(h)[:1]]); n = 15; q = PX; im = Image.open(f[0]).convert('RGBA'); im = im.resize((round(im.width * PX / BIG), round(im.height * PX / BIG)), Image.LANCZOS)
+    y, x = np.mgrid[0:n * q, 0:n * q]; x = (x + .5) / q - n / 2; y = (y + .5) / q - n / 2; a = math.radians(h['turn']); u = x * math.cos(a) + y * math.sin(a); v = -x * math.sin(a) + y * math.cos(a); r = np.random.default_rng(8); nz = lambda s, k: np.asarray(Image.fromarray((np.random.default_rng(k).random((s, s)) * 255).astype('uint8')).resize((n * q, n * q), Image.BICUBIC)) / 255. - .5
+    wob = nz(14, 1) * .7 + nz(40, 2) * .25; du = np.abs(u) - h['w'] / 2; dv = np.abs(v) - h['h'] / 2; out = np.where((du > 0) & (dv > 0), np.hypot(np.maximum(du, 0), np.maximum(dv, 0)), np.maximum(du, dv)) + wob
+    c = np.zeros((n * q, n * q, 4), np.float32); g = nz(90, 3) * 26 + r.normal(0, 4, x.shape)
+    def put(col, m): c[..., :3] = c[..., :3] * (1 - m[..., None]) + (np.array(col) + g[..., None]) * m[..., None]; c[..., 3] = np.maximum(c[..., 3], m)
+    put((150, 139, 133), np.clip((2.35 - out) * 3, 0, 1) * np.clip((out - 1.0) * 3, 0, 1))      # what they have thrown up round it
+    put((176, 165, 158), np.clip((1.95 - out) * 3, 0, 1) * np.clip((out - 1.5) * 4, 0, 1))
+    put((58, 50, 50), np.clip((1.25 - out) * 6, 0, 1)); put((104, 93, 86), np.clip((.95 - out) * 3, 0, 1))
+    step = np.clip((.95 - np.abs(u - .4)) * 6, 0, 1) * np.clip((v - h['h'] / 2) * 6, 0, 1) * np.clip((h['h'] / 2 + 2.5 - v) * 4, 0, 1); put((132, 120, 111), step); c[..., :3] *= (1 - .3 * step * (np.sin(v * 9) > .6))[..., None]      # the way down to its door
+    p = Image.fromarray(np.dstack([np.clip(c[..., :3], 0, 255), c[..., 3] * 255]).astype('uint8')); t = im.rotate(-h['turn'], Image.BICUBIC, expand=True); s_ = Image.new('RGBA', t.size, (0, 0, 0, 0)); s_.putalpha(t.getchannel('A').point(lambda k: int(k * .45))); at_ = ((p.width - t.width) // 2, (p.height - t.height) // 2)
+    p.alpha_composite(s_, (at_[0] + 10, at_[1] + 14)); p.alpha_composite(t, at_); p = p.resize((round(p.width * 48 / PX), round(p.height * 48 / PX)), Image.LANCZOS); p.save('godot/assets/cinder/dug.webp', 'WEBP', quality=92); print('dug', p.size)
 SBOX = (10, 14, 190, 64)
 SPILLS = dict(camp=(TOCAMP[1:-1] + [(86.6, 29), (82, 26.4)], (81.6, 26, 9.4)), farm=(TOFARM[1:-1] + [(47, 49.6), (40, 48.6), (30, 47)], (29.6, 47, 10)))
 def spill():
@@ -398,6 +412,7 @@ def one(a): return compose(*a)
 if __name__ == '__main__':
     os.makedirs('godot/assets/cinder', exist_ok=True)
     if 'bits' in sys.argv: bits(); sys.exit()
+    if 'dug' in sys.argv: dug(); sys.exit()
     if 'spill' in sys.argv: o = json.load(open('godot/zones/cinder.json')); o['ash']['spill'] = spill(); json.dump(o, open('godot/zones/cinder.json', 'w')); sys.exit()
     F = far_(); data(F)
     if 'data' in sys.argv: sys.exit()

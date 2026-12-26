@@ -447,7 +447,7 @@ func _mother() -> void:
 	t.check(hot > cold * 3, "cold her armour turns your magic, red hot it doesn't: %.0f, then %.0f" % [cold, hot])
 	t.check(e.sp > ForgeData.PACE.cold, "and she is quicker")
 	Run.P.hp = Run.P.max
-	Run.P.position = _sq(8, 26)
+	Run.P.position = _sq(24, 38)      # (not across the trough, which cools her)
 	await _until(func(): return Forge.w.trail.size() > 2, 400)
 	t.check(Forge.w.trail.size() > 2, "she leaves burning metal behind her")
 	await t.shot("v079-hot.png")

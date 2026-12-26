@@ -24,6 +24,7 @@ const Q_TAKE := "Take care of them  (+{xp} xp)"
 const Q_SILENT := "Say nothing  (+{xp} xp)"
 const T_AFTER := {
 	"all": ["The old one lets me milk her again. She didn't let anybody, before.", "Down at the farm they had hives. We had goats. Between us there was a wall, and look what it was for.", "If you need a bed of ash, you know where we are. It's warm, at least."],
+	"walked": ["The day the river went out they walked off that rock by themselves, one behind another, as if it were nothing. Six.", "All that lava, and in the end nobody had to do anything. Don't tell Joss that."],
 	"some": ["The pen's too big now. I haven't the heart to make it smaller.", "They give less milk. It's the fright. Or they count too."],
 	"joss": ["We've sold a tent.", "The pen makes good firewood. Look at it that way.", "Ask Odger. I've work to do."]}
 
@@ -47,6 +48,7 @@ const J_BACK := {
 	"joss": "Thank you. Really. ... I don't know how I'm going to tell her."}
 const J_AFTER := {
 	"all": ["He sleeps on my blanket, and at the slightest noise he looks to see if it's you.", "I don't sit down any more. Not even for a moment."],
+	"walked": ["I'd been looking at them from the bank for weeks. And then they just came.", "The old one came last, looking back. I don't know what she'd left there."],
 	"some": ["At night I count them, and I always get it wrong.", "Tansy hasn't said anything to me. That's worse."],
 	"joss": ["I'm learning to sieve ash. It gets into everything.", "I dream that they're eating so quietly."]}
 

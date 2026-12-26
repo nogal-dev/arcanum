@@ -165,6 +165,7 @@ func _draw() -> void:
 	if Colossus.is_it(self): return ColossusArt.draw_it(self)
 	if Hermit.is_it(self): return HermitArt.draw_it(self)
 	if Witch.is_it(self): return WitchArt.draw_it(self)
+	if Porter.is_it(self): return PorterArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
 	if Lamps.is_sip(self): return        # (SipArt, its child, draws it)

@@ -30,6 +30,7 @@ static func now(id: String) -> String:
 		SmokeData.QUEST: return Smoke.now()
 		"wallwork", "pasture": return Favour.now()
 		SpillData.QUEST: return Spill.now()
+		PorterData.QUEST: return Porter.now()
 		HerdData.QUEST: return Herd.now()
 	return Foundry.now()
 

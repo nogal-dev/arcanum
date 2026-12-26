@@ -154,6 +154,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Herd.lay(self, zone)      # (its ring is one of the crossings)
 	Favour.lay(self, zone)
 	Spill.lay(self, zone)      # (it lies over all that)
+	Porter.lay(self, zone)
 	Hearth.lay(zone)
 	Blind.lay(zone)
 	Chests.lay(zone)
@@ -299,6 +300,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Spout.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Favour.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Porter.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Spill.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Hermit.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Surge.near(player.position)
@@ -371,6 +373,7 @@ func _physics_process(dt: float) -> void:
 	Smoke.update(dt)
 	Favour.update(dt)
 	Spill.update(dt)
+	Porter.update(dt)
 	Herd.update(dt)
 	QuarrySecrets.update(dt)
 

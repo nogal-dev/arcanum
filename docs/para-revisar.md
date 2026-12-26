@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.138: «La puerta desde dentro»
+
+**Qué trae:** después de la noche grande, Aldous te cuenta que el Guardián de la Forja es suyo, y que en la última sala hay una rueda que cierra la puerta por la que sale la lava. Al cerrarla, el río se apaga para siempre.
+
+**Lo que decidí yo:**
+- El Guardián no te persigue: si te alejas, vuelve a su puerta y se repara.
+- Si Aldous ya vive fuera, sube contigo. Cuando el Guardián no puede levantarse, él se lo dice, y se queda de portero. Si Aldous sigue escondido, solo puedes romperlo, y te pide un trozo.
+- La rueda se mantiene pulsada. Son cinco vueltas y, si la sueltas, se vuelve atrás.
+- Si el desagüe sigue atascado, la rueda empuja hacia atrás y hay que ir a picarlo de día, con Wat, Joss y Tansy, y con Bryn si te portaste bien con él.
+- Si hiciste lo que quería Bryn, no queda quien pique, y el río no se apaga nunca en esa partida.
+- Con el río apagado se cruza andando y hay la mitad de criaturas. Se abre un túnel de lado a lado y empiezan a desenterrar Vegahonda. También se acaba conjurar puentes sobre la lava en esa zona.
+- Si no habías bajado a las cabras de la roca, bajan solas. No pagan nada.
+
+**Lo que me deja dudas:**
+- Picar de día dura cerca de un minuto con criaturas de por medio. Puede quedarse corto o hacerse pesado.
+- El túnel, por ahora, es un atajo con cuatro cosas que mirar. La grieta con luz verde lleva al secreto de la v0.139.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** el Guardián en sus posturas y en pedazos, la puerta con su rueda y su cadena, las bocas del túnel y la estaca quemada.
+
 ## v0.137: «La noche grande», y Bryn
 
 **Qué trae:** la lava baja por todo el valle y no se puede parar. Aldous sabe cuándo, y empieza cuando tú le dices. Puedes frenarla un rato donde sale, elegir en la horquilla si va a la granja o a las tiendas, y despertar a quien le toque para que saque sus cosas. El día antes, Bryn te pide que la mandes a las tiendas y no avises. Si los dos grupos ya se hablan y conocen a Aldous, hay otra salida: ir todos a desatascar el desagüe.

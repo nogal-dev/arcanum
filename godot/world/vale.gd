@@ -61,6 +61,7 @@ func _ready() -> void:
 	m.shader = preload("res://world/ash_lava.gdshader")
 	m.set_shader_parameter("plan", load(DIR + "lava.png"))
 	m.set_shader_parameter("squares", pane.size / 48.0)
+	m.set_shader_parameter("cold", 1.0 if Porter.cold() else 0.0)
 	pane.material = m
 	add_child(pane)
 	var bridge := Sprite2D.new()
@@ -166,7 +167,7 @@ func _steam() -> void:
 			_blob(_air, at + Vector2(4, 6), 10 + 34 * h, Color(.1, .09, .1, .34 * sin(minf(1, h * 1.25 + .08) * PI)))
 			_blob(_air, at, 9 + 32 * h, Color(.86, .84, .82, .62 * sin(minf(1, h * 1.25 + .08) * PI)))
 	var l := Vector2(ash.lake[0], ash.lake[1])
-	if _near(l):
+	if _near(l) and not Porter.cold():
 		for b in 14:      # sparks over the lake
 			var h := fmod(t * .23 + b * .618, 1.0)
 			var a: float = b * 2.399 + floorf(t * .23 + b * .618) * 1.7
