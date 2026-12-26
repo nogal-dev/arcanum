@@ -404,7 +404,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
   - **Das tu palabra y callas:** eres de los suyos para siempre, con su mineral a tu alcance. A los viejos del hielo les tienes que mentir.
   - **Vendes el secreto:** vienen con soldados. Toman la parte de arriba, los enanos pelean y algunos mueren. Los goliats quedan libres, y nadie allí vuelve a fiarse de ti.
 
-**Lo del volcán, aclarado:** los de la tierra **no lo saben.** Notaron los temblores hace sesenta años, pero los de abajo no salen, y a los del mercado nadie les ha hablado de un pueblo enterrado al otro lado de la cordillera, hace sesenta años. Si lo supieran serían los primeros en gritarlo (dueño). Cambia lo que decía la tabla del carácter. Solo lo saben y lo callan unos pocos de acero y vapor.
+**Lo del volcán, aclarado:** los de la tierra saben de sobra que los temblores de hace sesenta años eran del túnel: comercian con esa ciudad y la vieron excavarlo. **Lo que no saben es lo que pasó al otro lado de la cordillera:** que esa misma noche se quedó enterrado un pueblo. Eso solo lo saben, y lo callan, unos pocos de acero y vapor.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
@@ -414,13 +414,16 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Que se acabe el mineral:** lo extraen los de Tierra, de una veta sin fin. Los de acero y vapor no extraen, trabajan.
 - **Que el túnel se raje y Tierra calle:** si revienta, la lava acaba en Tierra. Serían los primeros en gritarlo.
 
-**Una idea para el final de acero y vapor** (de Claude, por hablar; la primera versión no decía de dónde sacaría entonces el mineral):
+- **Que cada paso por el túnel empeore el volcán y Tierra no sepa de dónde vienen los temblores:** comercian con esa ciudad, claro que lo saben (dueño). Además, la lava ya se arregla en el camino de ceniza, mucho antes.
 
-- **El problema:** la ciudad pesa tanto que, cada vez que cruza el túnel, la montaña tiembla y el volcán se mueve un poco más. Los de la tierra viven encima de esa lava y no saben de dónde vienen los temblores. Unos pocos de acero y vapor sí.
-- **Si se lo cuentas a los de la tierra,** no la dejan volver a cruzar. Pero se necesitan: unos se quedan sin mineral y los otros, sin su comprador. Hay que encontrar otra manera:
-  - **Parar en la boca del túnel, sin cruzarlo.** El mineral sube por el mismo ascensor y sale hasta la boca en vagonetas. Para ir al este, la ciudad rodea por el sur, entre el volcán y el mar: ese es el cambio de rumbo.
-  - **Callarte:** sigue cruzando como siempre, y el volcán va a peor.
-  - **Cruzar por la fuerza:** pasa aunque no la dejen, y las dos ciudades rompen.
+**Otra idea para el final de acero y vapor** (de Claude, por hablar): **que la ciudad responda por lo que hizo.** El daño fue una vez, hace sesenta años. Ni el túnel ni el mineral cambian.
+
+- **Lo que se calla:** la noche que excavaron el túnel, al otro lado se enterró Vegahonda. Los que llevaban la ciudad se enteraron después y arrancaron esa página del cuaderno de ruta. El resto de la ciudad no lo sabe, y en la ceniza Aldous lleva sesenta años creyendo que la culpa fue suya.
+- **Finales:**
+  - **Lo cuentan y van.** La ciudad se sale de su ruta por primera vez, entra en el valle por el sur, desentierra Vegahonda con sus taladros y vuelve a encender la Forja. Luego sigue su vuelta de siempre.
+  - **Te callas a cambio de algo.** La Forja la abren igual, pero nadie dice por qué han venido, y Aldous muere creyendo que fue él.
+  - **Se lo cuentas a los de la ceniza.** Aldous descansa, pero no quieren ver a esa ciudad allí: ni se desentierra el pueblo ni se abre la Forja.
+- **Por mirar:** el último final te deja sin el hierro de la Forja; tendría que salir de otro sitio.
 
 ### Lo que hay entre las ciudades (ideas del dueño, 26 de diciembre)
 
