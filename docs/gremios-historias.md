@@ -331,6 +331,7 @@ Propuesta de Claude para el detalle:
 - **Al frente de la Orden va Solenne,** y es el jefe de la batalla del pueblo.
 - **Cómo te enteras.** Solenne trae el mensaje encima y no se explica que no seas tú el Archimago. Si ayudaste a tu compañero, te lo cuenta él. Al vencerla, la matas o la dejas ir sabiendo quién os ha engañado a los dos.
 - **Entre una pelea y otra** entierras a los tuyos y levantas lo que haya caído, y Noctis te felicita como si nada.
+- **Qué hace Noctis con la Orden debilitada depende de Solenne** (al dueño le parece bien de momento; se pensará a fondo cuando toque). Si la dejaste ir, la Orden aguanta. Si la mataste, Noctis va a por la torre.
 - **Cómo pelea Noctis.** No gasta nada suyo: cada golpe consume a uno de los atados. Cortas los hilos uno a uno mientras te ataca, que es más difícil, o matas a los atados, que es más rápido. Sin nadie que pague por él, paga con su propia vida.
 
 **Tu compañero, según cómo lo hayas tratado:**
@@ -343,7 +344,6 @@ Propuesta de Claude para el detalle:
 
 ### Para repasar con el dueño (las dos torres)
 
-- **Qué hace Noctis con la Orden debilitada** entre las dos peleas: si llega a atacarla o no le da tiempo.
 - **Si Solenne muere.** Aquí decides tú, o la decide la pelea. La Orden la lleva entonces Edric, y la torre vencida no se queda vacía. En el otro camino sobreviven Noctis y quizá Morrow.
 - **El preso roba magia, y el ser de `final.md` se alimenta de ella.** Mejor como pista (lo aprendió escuchándolo) que como casualidad.
 - **Quedarte con los hilos** no puede dar más daño: solo otra manera de pagar los hechizos.
