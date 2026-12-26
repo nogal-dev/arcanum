@@ -2,6 +2,8 @@
 
 **Decisión del dueño (24 de diciembre):** las zonas de fuera se diseñan aquí, de una en una, como la ciudad. El Cartógrafo hace las piezas que falten; las escenas y los mapas se montan aquí, porque aquí se piensa como en un juego de rol y no como en un programa de mapas. **Va antes que seguir con la capital.**
 
+**El reparto del mundo entero,** con todas las zonas, sus lindes y dónde irían los pueblos: `mundo.md` (propuesta, 26 de diciembre).
+
 ## Por qué
 
 Las cinco grandes salen de la misma receta (`tools/carto/compose.py`): 100×60 casillas, un camino con dos o tres ramales, unos quince claros con criaturas y el guardián junto a la salida del fondo. Son anteriores a los desniveles, a conjurar para cruzar y a mover cosas con las manos, y todo eso se fue poniendo encima. Casi ninguna tiene un sitio que recordar.
