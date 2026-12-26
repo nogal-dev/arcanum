@@ -30,3 +30,61 @@ Escrito el 23 de diciembre: `para-cartografo-vista-de-frente.md`, en su carpeta.
 De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. El espejo y el mueble de siete libros se pidieron para verse pequeños en la sala, y no valen para esto.
 
 **Cómo va (23 de diciembre):** el espejo (6,4 × 0,9) y la estantería (8 × 1,2) de la sala ya se ven desde arriba, en el Cartógrafo v1007. Las escenas de frente no entran en el Cartógrafo: su sesión las hará aparte, como imágenes sueltas de 2880×1800 con cada parte que cambia por separado y un JSON con los sitios. Lo mismo los nueve signos, el libro abierto y el libro del mago con sus manos.
+
+## Dónde más usarla (26 de diciembre)
+
+**Lo que quiere el dueño:** que no sea un recurso que sale dos veces y desaparece. Ponerla donde ahora no hay y tenga sentido, no porque sí. Y **miradores:** desde un sitio alto ves la zona de frente, con las cosas a lo lejos, y quizá algún secreto que desde abajo no se vería.
+
+**Las que ya hay en el juego: ocho, y seis son de la marisma.** El espejo y la estantería del Archivo; el plano, el estante y los pilotes de «La que lo hiela»; la lámpara del faro; el libro de cuentas de Osanna (capital); y la puerta de Signe por dentro (cantera). En el camino de ceniza y en Hollowmere no hay ninguna.
+
+**Ya previstas en otros documentos:** la pintura del refugio en el Risco del Vendaval, el farol de Orsola con sus piezas (`capital-cloaca.md`) y el plano de tu pueblo (`asentamiento.md`).
+
+**Lo que sigue es propuesta de Claude, sin aprobar.**
+
+### Los miradores (boceto en `vista-de-frente-mirador.png`)
+
+- **Se ve el mundo como está en tu partida:** la lava corriendo o apagada, el faro encendido de tu color, la casa de Halla con humo o quemada. Por eso vale la pena volver a subir.
+- **Enseñan y nunca marcan.** Nada brilla ni sale una flecha: ves algo raro, lo reconoces y vas tú.
+- **Miras a los lados.** Con el catalejo del vigía, que ya está pensado para el Risco, ves de cerca. Sin él también se ve todo lo que hace falta.
+- **Uno en algunas zonas, no en todas,** y siempre en un sitio al que cuesta algo llegar.
+
+| Dónde | Qué se ve que desde abajo no |
+|---|---|
+| **El Risco del Vendaval,** el puesto del vigía | Las cuatro zonas del principio a la vez, con lo que has hecho en ellas. Muy de vez en cuando, una forma dentro de una nube: la isla del viento |
+| **La colina de Halla,** en la marisma. Ya era un mirador al que la gente dejó de subir | Con la marea baja, la calzada vieja dibujada bajo el agua, que sigue hacia donde ya no va nadie. Y el ermitaño pasando por el mar, si lo mudaste |
+| **Lo alto del camino de ceniza** | Los dos cauces secos, enteros: se entiende por dónde bajará la lava antes de la gran noche |
+| **El último molino,** en los llanos | El campo de batalla. Las manchas sueltas forman un dibujo: dónde estaba cada bando |
+| **Lo alto de la torre del Cénit** | La capital entera. Sus calles y canales dibujan un círculo: ya estaba decidido que se descubriera desde un sitio así (`capital.md`). Tras la misión final, la misma vista con la ciudad cambiada |
+| **El hueco del centro de la isla del viento** | El suelo pasando por debajo: la zona que toque ese día |
+
+### De cerca, en lo que ya está hecho
+
+| Qué | Por qué de frente |
+|---|---|
+| **El poste de Aldous,** en Vegahonda | Hay que contar los anillos secos, y así los cuentas tú de verdad |
+| **El tablón de las chapas,** en la cantera | Cuatro ganchos con su nombre quemado y tres chapas. Hoy lo dice una frase |
+| **La repisa de tu cuarto,** en la posada de la capital | Los recuerdos de tus encargos, juntos. Sin puzle: es tuyo |
+
+### De cerca, en lo que está por hacer
+
+| Qué | Dónde | Qué haces |
+|---|---|---|
+| **Los retratos** | El castillo del acantilado | Vas de uno a otro y te das cuenta tú de que es siempre la misma cara |
+| **El teatro** | Donde acampe El Último Acto | Te sientas y ves la función sobre ti, con telones y decorados. Lo que más partido le saca |
+| **Alguien dentro del hielo** | Rimewater, al rehacerlo | Un muro turbio que tu magia aclara, funde o rompe, y no da igual cuál uses |
+| **El mural borrado** | El templo de los dioses | Lo limpias a trozos. Faltan las caras, y no por el tiempo |
+| **La vidriera** | La catedral de la Vela | Según la luz que le das, cuenta una cosa u otra |
+| **El libro de huéspedes** | La posada vieja | Los últimos nombres antes de que se cortara el camino. Alguno lo conoces |
+| **La mesa del centenario** | Los cartógrafos | Juntas los mapas y ves el hueco de tu pueblo |
+
+### Las reglas
+
+- **Al menos una por zona,** de cerca o de lejos, y nunca dos zonas seguidas con lo mismo.
+- **Siempre haces, descubres o cambia algo.** Si basta una frase, se queda en frase.
+- **Cada puzle, una vez.** No habrá un segundo espejo con signos.
+
+### Por dónde empezar
+
+1. El mirador del Risco del Vendaval, porque esa zona es la siguiente y ya tiene el puesto y el catalejo.
+2. El poste de Aldous y el tablón de las chapas, que son pequeños.
+3. Lo demás, con su zona.
