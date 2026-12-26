@@ -105,6 +105,29 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_circle(p.call(0, .1), .14 * s, Color("#050308"), true, -1, true)
 			ci.draw_arc(p.call(0, .1), (.07 + .015 * sin(t * 3)) * s, 0, TAU, 20, Color("#4a3a80"), .025 * s, true)
 			_edge(ci, body, s)
+		"handbell":
+			# a small bronze bell with a turned handle; what your spells have put in it shows through its side
+			var lip := PackedVector2Array()
+			for q in [[-.13, -.1], [.13, -.1], [.19, .12], [.3, .32], [-.3, .32], [-.19, .12]]: lip.append(p.call(q[0], q[1]))
+			ci.draw_line(p.call(0, -.42), p.call(0, -.1), DARK, .15 * s, true)
+			ci.draw_line(p.call(0, -.4), p.call(0, -.1), Color("#8a5a34"), .09 * s, true)
+			ci.draw_circle(p.call(0, -.42), .09 * s, DARK, true, -1, true)
+			ci.draw_circle(p.call(0, -.42), .065 * s, Color("#a8703f"), true, -1, true)
+			ci.draw_colored_polygon(lip, BRASS)
+			if glow > 0:
+				var y := lerpf(.32, -.1, glow)
+				var half := func(v: float) -> float: return .13 + (v + .1) * .27 if v < .12 else .19 + (v - .12) * .55
+				var fill := PackedVector2Array([p.call(-.3, .32), p.call(.3, .32)])
+				if y < .12: fill.append(p.call(.19, .12))
+				fill.append(p.call(half.call(y), y))
+				fill.append(p.call(-half.call(y), y))
+				if y < .12: fill.append(p.call(-.19, .12))
+				ci.draw_colored_polygon(fill, Color(Color(MagicData.ELEMENTS[Artifacts.tint].c) if Artifacts.tint != "" else BRASS, .75))
+			ci.draw_line(p.call(-.09, -.04), p.call(-.2, .26), Color(1, .95, .75, .7), .04 * s, true)
+			_edge(ci, lip, s)
+			ci.draw_line(p.call(-.32, .33), p.call(.32, .33), DARK, .11 * s, true)
+			ci.draw_line(p.call(-.31, .33), p.call(.31, .33), BRASS.lightened(.2), .055 * s, true)
+			ci.draw_circle(p.call(0, .4), .06 * s, DARK, true, -1, true)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()
@@ -153,6 +176,7 @@ static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: fl
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
 	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
+	if id == "handbell": return Artifacts.full
 	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
 	return clampf(1.4 - (Run.time - Artifacts.sang) * 1.2, 0, 1) if id == "canary" else 0.0
 
@@ -171,6 +195,10 @@ static func over_head(ci: CanvasItem) -> void:
 	if not Artifacts.looking.is_empty():
 		var k: float = clampf(Artifacts.looking.t / ArtifactData.LOOKS, 0, 1)
 		for i in 3: ci.draw_arc(Vector2.ZERO, 30 + 9 * i, Run.time * (1.2 + i * .5), Run.time * (1.2 + i * .5) + TAU * k, 40, Color("#c8fff0", .75 - .2 * i), 3 - i * .6, true)
+	var rung: float = Run.time - Artifacts.tolled.t
+	if rung < .7:      # (its sound, as far as it goes)
+		var c := Color(MagicData.ELEMENTS[Artifacts.tint].c).lightened(.3) if Artifacts.tint != "" else Color("#ffe0a0")
+		for i in 3: ci.draw_arc(Vector2.ZERO, ArtifactData.BELL_FAR * smoothstep(0, 1, rung / .7) * (1 - i * .08), 0, TAU, 72, Color(c, (.8 - i * .25) * (1 - rung / .7)), 5 - i, true)
 	var s := Run.time - Artifacts.sang
 	if s < 1.1:
 		for i in 3:

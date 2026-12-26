@@ -131,6 +131,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	ReedNight.lay(self, zone)
 	Witch.lay(self, zone)
 	Beacon.lay(self, zone)
+	Knell.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -231,6 +232,7 @@ func _physics_process(dt: float) -> void:
 				Spells.release(i)
 				continue
 			var down: bool = t.get("slots", [false, false, false, false])[i] if t.has("slots") else Input.is_action_pressed("cast_%d" % (i + 1))
+			if down and Knell.hands(): continue
 			if Run.eat_slots[i]:
 				if down: continue
 				Run.eat_slots[i] = false
@@ -261,6 +263,7 @@ func _physics_process(dt: float) -> void:
 	Run.tick_effects(dt)
 	_exits()
 	Run.talk_to = Witch.near(player.position) if Tide.aboard() else ""
+	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Knell.near(player.position)
 	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	for n in zone.def.get("npcs", []):
 		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
@@ -280,6 +283,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Witch.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Beacon.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Knell.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
 	if Run.talk_to == "": Run.talk_to = Hush.near(player.position)
@@ -340,6 +344,7 @@ func _physics_process(dt: float) -> void:
 	ReedNight.update(dt)
 	Witch.update(dt)
 	Beacon.update(dt)
+	Knell.update(dt)
 	QuarrySecrets.update(dt)
 
 

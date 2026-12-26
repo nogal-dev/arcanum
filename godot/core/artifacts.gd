@@ -49,6 +49,7 @@ static func reset() -> void:
 	_next = 0.0
 	cold_at = -99.0
 	burning = false
+	full = 0.0
 	looking = {}
 	sang = -9.0
 	on_beat = -9.0
@@ -200,6 +201,56 @@ static func use() -> void:
 		Run.toast(T(ArtifactData.LIT if burning else ArtifactData.UNLIT), Color("#b8a8e0"))
 		if burning: Hearth.go_out(ArtifactData.DARK_OUT)
 	elif worn("glass"): _look()
+	elif worn("handbell"): _toll()
+
+
+## The hand bell (v0.128): your spells fill it, and the last one gives it its colour.
+static var full := 0.0
+static var tint := ""
+static var _drop := -9.0
+static var tolled := {"t": -9.0, "p": Vector2.ZERO}
+static func struck(e: Enemy, el: String) -> void:
+	if e.has_meta("dazed"): e.remove_meta("dazed")
+	if not worn("handbell") or Run.time - _drop < ArtifactData.BELL_EVERY: return
+	_drop = Run.time
+	if el != "": tint = el
+	var was := full
+	full = minf(1, full + 1.0 / ArtifactData.BELL_HITS)
+	if full > .999: full = 1.0
+	if full >= 1 and was < 1:
+		Sound.play("bell", Run.P.position, -14, 2.4)
+		Run.toast(T(ArtifactData.BELL_FULL), Color("#e8c878"))
+
+
+static func _toll() -> void:
+	if full < 1: return Run.toast(T(ArtifactData.BELL_EMPTY), Color("#c99a66"))
+	full = 0.0
+	var P := Run.P
+	tolled = {"t": Run.time, "p": P.position}
+	Sound.play("bell", P.position, 0, 2.0)
+	for e: Enemy in Run.enemies_near(P.x, P.y, ArtifactData.BELL_FAR):
+		if e.trouble != "" or e.hp <= 0 or e.yielded != "" or e.def.has("person") and Bandits.is_friend(e) or not Storeys.together(e, P): continue
+		# what it was about to do, it doesn't
+		Run.TE = Run.TE.filter(func(t): return t.get("who", "") != e.def.id or Vector2(t.x, t.y).distance_to(e.position) > 70)
+		e.cd = maxf(e.cd, .8)
+		if e.def.id == "archivist": e.stun = maxf(e.stun, ArtifactData.BELL_LOST)      # (he used to be called with it)
+		elif e.tier == "boss": Combat.stun_e(e, ArtifactData.BELL_LOST)
+		else:
+			e.set_meta("dazed", Run.time + ArtifactData.BELL_LOST * Combat.control(e, "stun"))
+			e.set_meta("dazed_a", randf() * TAU)
+			Run.txt(e.x, e.y - e.r - 18, "?", "#ffe9b0")
+
+
+## (Creatures) It turns about, looking for you where you aren't.
+static func dazed(e: Enemy, dt: float, zone: Zone) -> bool:
+	if Run.time > float(e.get_meta("dazed")):
+		e.remove_meta("dazed")
+		return false
+	e.aggro = false
+	var a: float = float(e.get_meta("dazed_a")) + sin(Run.time * 2.3 + e.get_instance_id() % 7) * 1.4
+	e.rotation_face = lerp_angle(e.rotation_face, a, minf(1, dt * 5))
+	e.move(dt, Vector2.from_angle(a) * e.sp * .3 * Combat.speed_factor(e, true), zone)
+	return true
 
 
 ## (Hearth) A campfire of yours, under the sky.

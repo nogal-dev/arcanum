@@ -65,6 +65,8 @@ static func lay(zone: Zone) -> void:
 			b.p = Vector2(kept[i][0], kept[i][1])
 			b.ang = float(kept[i][2])
 		w.boats.append(b)
+	# (one that is yours, v0.128)
+	if Knell.own_boat(): launch(_afloat(Knell.sq(KnellData.LANDINGS[0])) if q.boats.size() >= kept.size() else Vector2(kept[-1][0], kept[-1][1]))
 	var view := Tide.new()
 	view.name = "Tide"
 	view.z_index = 1
@@ -73,6 +75,13 @@ static func lay(zone: Zone) -> void:
 	words.z_index = 7
 	words.visibility_layer = GameWorld.LABELS
 	zone.add_child(words)
+
+
+## A boat of your own, with its stripe, quicker than the rest.
+static func launch(at: Vector2) -> void:
+	if w.has("mine"): return
+	w.mine = w.boats.size()
+	w.boats.append({"p": at, "ang": PI / 2, "v": Vector2.ZERO, "t": 0.0})
 
 
 # ---------------------------------------------------------------- the water
@@ -154,6 +163,7 @@ static func update(world: GameWorld, dt: float) -> void:
 		w.going = going
 		Heights._flow_from = Vector2i(-1, -1)
 		if going == 0: w.erase("rung")
+		else: Knell.tide(going)
 	w.pane.set_shader_parameter("level", now)
 	for i in w.boats.size(): _settle(w.boats[i], i == w.on, dt)
 	if aboard(): return
@@ -206,6 +216,7 @@ static func _afloat(p: Vector2) -> Vector2:
 ## As the water leaves, a boat goes out with it, so there is always one you can use.
 static func _settle(b: Dictionary, mine: bool, dt: float) -> void:
 	b.t += dt
+	if Knell.on() and Knell.afloat() == false and Knell.bell().distance_to(b.p) < KnellData.MOORED: return      # (left by the bell, it waits there on the mud)
 	if floats(b.p, level() - .02):
 		b.erase("to")
 		return
@@ -218,7 +229,7 @@ static func _settle(b: Dictionary, mine: bool, dt: float) -> void:
 static func sail(P: Player, mv: Vector2, dt: float) -> bool:
 	if not aboard(): return false
 	var b: Dictionary = w.boats[w.on]
-	b.v += (mv * TideData.ROW * (1.3 if P.running else 1.0) * Combat.speed_factor(P, false) - b.v) * minf(1.0, TideData.WAY * dt)
+	b.v += (mv * TideData.ROW * (1.3 if P.running else 1.0) * (KnellData.DRAG if Knell.towing() else KnellData.FAST if w.on == w.get("mine", -1) else 1.0) * Combat.speed_factor(P, false) - b.v) * minf(1.0, TideData.WAY * dt)
 	var go: Vector2 = b.v * dt
 	var lv := level()
 	if floats(b.p + go, lv): b.p += go
@@ -349,6 +360,7 @@ func _draw() -> void:
 		draw_texture(tex, -tex.get_size() / 2, Color(0, .05, .1, .28))
 		draw_set_transform(b.p, b.ang + PI / 2 + bob * .02, Vector2.ONE * k)
 		draw_texture(tex, -tex.get_size() / 2)
+		if i == w.get("mine", -1): KnellArt.stripe(self, b.p, b.ang + bob * .02)
 		# the oars, only in your hands
 		if i == w.on:
 			draw_set_transform(b.p, b.ang)

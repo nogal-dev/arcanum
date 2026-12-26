@@ -274,7 +274,7 @@ func _draw() -> void:
 		var q := Quests.def(id)
 		# A finished quest's card changes once its notification has flown into it.
 		var rd: bool = st.state == "ready" and not flying.has(id)
-		var text := tr("Quest completed! Go to {giver} to get your reward.").format({"giver": tr(Quests.giver_name(q.giver))}) if rd else tr(Quests.asks(q)).get_slice(".", 0) + "."
+		var text := tr("Quest completed! Go to {giver} to get your reward.").format({"giver": tr(Quests.giver_name(Quests.payer(q)))}) if rd else tr(Quests.asks(q)).get_slice(".", 0) + "."
 		var lines := _wrap(text, 236, 13).slice(0, 2)
 		var h := 40.0 + lines.size() * 16
 		Look.frame(self, Rect2(-272, ry, 260, h), Color("#ffd76a") if rd else Look.BRASS)

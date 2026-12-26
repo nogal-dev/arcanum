@@ -1362,7 +1362,7 @@ static func _quests() -> Array:
 	if q == null: return [left, page([hint(T("Quests you take will be written here."), 16)])]
 	var st: Dictionary = Save.d.quests[q.id]
 	var pin: bool = Save.d.pinned.has(q.id)
-	var giver := T(Quests.giver_name(q.giver))
+	var giver := T(Quests.giver_name(Quests.payer(q)))
 	var right := page([h2(T(q.name)), meta(T("From {giver} · {xp} experience").format({"giver": giver, "xp": q.xp}) + (" · " + Purse.say(Purse.pays(q.id)) if Purse.pays(q.id) > 0 else "") + (" · " + T(q.reward) if q.get("reward") else ""))])
 	if st.state == "ready":
 		var dn := PanelContainer.new()

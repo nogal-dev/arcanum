@@ -230,6 +230,11 @@ func _ready() -> void:
 	box.add_child(mrow9)
 	mrow9.add_child(_label(tr("The lighthouse, after")))
 	for q in [["To light it", "light"], ["Lit", "lit"], ["Lit, with a death", "dead"], ["He was handed over", "sold"], ["They took him", "lost"]]: mrow9.add_child(_button(tr(q[0]), func(): _beacon(q[1])))
+	var mrow10 := HBoxContainer.new()
+	mrow10.add_theme_constant_override("separation", 8)
+	box.add_child(mrow10)
+	mrow10.add_child(_label(tr("The drowned bell")))
+	for q in [["The monks, before", "monks"], ["In the church", "church"], ["Four casks on it", "tied"], ["Rowing it", "tow"], ["With Wystan alongside", "wystan"], ["It's the monks'", "hermitage"], ["It's the village's", "village"], ["The marsh dry", "dry"]]: mrow10.add_child(_button(tr(q[0]), func(): _knell(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -290,6 +295,11 @@ func _sinking(what: String) -> void:
 func _beacon(what: String) -> void:
 	close()
 	Beacon.rehearse(world, what)
+
+
+func _knell(what: String) -> void:
+	close()
+	Knell.rehearse(world, what)
 
 
 func _witch(what: String) -> void:

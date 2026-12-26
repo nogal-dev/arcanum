@@ -173,6 +173,17 @@ La da Abel, en el pueblo. También se llega siguiendo a las nieblas o la barca d
 
 ## 4. «La campana hundida»
 
+**Construido en la v0.128.** Lo que ha cambiado al montarlo:
+
+- **La barca no se ata:** la dejas cerca de la campana con la marea baja y se queda allí, en el barro, esperando el agua.
+- **Los toneles son cuatro** y están alrededor de la iglesia. Si te arrancan alguno remolcando, con tres aún flota; con menos se hunde, la corriente la deja en un banco de barro y hay que atarlos otra vez.
+- **No van a por ella hasta que la mueves.** Mientras flota esperándote, está a salvo.
+- **Lo de la ventana lo cuenta Odell,** el más joven, si le preguntas. Si no le preguntas, lo cuenta Cuthbert al final, si les das la campana. Cada monje da su propia respuesta.
+- **Lo que decides es dónde la cuelgas,** remando hasta un sitio o hasta el otro. No hay un botón que lo pregunte antes.
+- **La campanilla se llena con tus golpes** (catorce) y coge el color del último elemento. A quien está cerca se le olvida dónde estás; si le pegas, se despierta. Al Archivista le hace efecto entero.
+- **Con la marisma ya seca** no se remolca: se trae en carro, y dices a dónde al hablar con Cuthbert o con Wystan.
+- **La campana colgada suena sola** cada vez que cambia la marea.
+
 La da Cuthbert, en la ermita, o empieza al encontrarla.
 
 1. Con la marea baja andas hasta la iglesia, atas la barca a la campana y le atas cuatro toneles, con las manos.
@@ -260,7 +271,7 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 | v0.125 | (dinero 0.1, de otra lista) |
 | **v0.126** (hecha) | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
 | **v0.127** (hecha) | El faro, con sus tres finales y sus dos artefactos |
-| **v0.128** | La campana y la campanilla, con su botón |
+| **v0.128** (hecha) | La campana y la campanilla, con su botón |
 | **v0.129** | La marea grande, el rescate y el segundo gancho |
 | **v0.130** | La cueva, el casco y la caracola |
 

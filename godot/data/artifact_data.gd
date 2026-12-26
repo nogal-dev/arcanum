@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -39,6 +39,10 @@ const ITEMS := {
 		"does": "Outside a fight and under the open sky, {key} takes you to the last campfire you lit out there. From it, {key} takes you back to where you were.",
 		"story": "A piece of the old lens, from before the storm. It remembers every fire it has seen from far away.",
 		"from": "Abel gave it to me, up at the lamp."},
+	"handbell": {"name": "The hand bell", "c": "#d9a441",
+		"does": "{key} rings it: whoever is near stops what they were doing and loses you for a couple of seconds. Hit one, and that one wakes up. Your spells fill it as they land, and it only rings when it's full.",
+		"story": "For one monk who never heard the big one, because he was reading. He always looked up for this.",
+		"from": "Cuthbert gave it to me, at the hermitage."},
 }
 
 # ---- the canary
@@ -72,6 +76,14 @@ const DARK_NEAR := .45      # and noticed from, by whatever doesn't look
 const DARK_SEES := 620.0    # how far you make out who is there
 const LIT := "The lantern goes dark, and so does everything near it."
 const UNLIT := "The light comes back."
+
+# ---- the hand bell
+const BELL_HITS := 14.0     # blows of yours that fill it
+const BELL_EVERY := .15     # (and never faster than this, for what hits without stopping)
+const BELL_FAR := 288.0
+const BELL_LOST := 2.4      # seconds
+const BELL_FULL := "The hand bell is full."
+const BELL_EMPTY := "It doesn't ring yet. Your spells have to fill it."
 
 # ---- the lighthouse glass
 const LOOKS := 1.6

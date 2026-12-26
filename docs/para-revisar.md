@@ -2,6 +2,28 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.128: «La campana hundida» (marisma, los monjes)
+
+**Qué trae:** los tres monjes de la ermita; la campana en la iglesia hundida, con cuatro toneles que se atan a mano; el remolque, con lo que vive en el agua detrás; Wystan, que sale a pedírtela; la campanilla, que es un artefacto que se usa; y una barca tuya.
+
+**Los finales:** la cuelgas en la ermita o en el pueblo. En la ermita quitan los ladrillos de la ventana y te dan la campanilla. En el pueblo te dan la barca y los monjes recogen para irse.
+
+**Lo que decidí yo:**
+- Se elige remando a un sitio o a otro, sin menú.
+- La campanilla se llena con catorce golpes tuyos y deja a los de cerca sin saber dónde estás algo más de dos segundos. A los jefes los para menos, menos al Archivista.
+- Con el mando se puede usar el cinturón también apretando la palanca derecha.
+- La barca tuya aparece sola en el embarcadero al que bajes. Son seis.
+- Paga 60 coronas en los dos casos.
+
+**Lo que me deja dudas:**
+- El remolque dura poco: unos 22 segundos hasta la ermita y 48 hasta el pueblo si nadie te para. Con las peleas será más, pero hay que probarlo.
+- No se puede lanzar nada mientras remolcas. Es lo que pedía el plan; puede parecer injusto si no se entiende que hay que soltar la cuerda.
+- La campana, los toneles y el marco donde cuelga son dibujos provisionales.
+
+**De paso:** los ataques en cadena de las criaturas nunca daban a quien pelea a tu lado, siempre a ti. Ya dan a quien apuntan. Puede notarse en las misiones de la cantera y la marisma.
+
+**En F1:** «La campana hundida» (ocho comienzos).
+
 ## v0.127: «Tres destellos» (marisma, el faro)
 
 **Qué trae:** el islote del faro con sus contrabandistas, que no te atacan; la casa de Abel, con Lisle sentado a su mesa; la tarde en el muelle; la lámpara vista de cerca; y dos artefactos que se usan con una tecla (G, o la cruceta a la izquierda). También pone la gente definitiva de la marisma y a la Bruja, ya con los dibujos del Cartógrafo.

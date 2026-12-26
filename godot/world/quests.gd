@@ -47,6 +47,10 @@ static func def(id: String) -> Dictionary:
 
 
 ## The name of the person who gives a quest (a villager in Hollowmere).
+## Who has something for you at the end: not always who asked (the drowned bell, v0.128).
+static func payer(q: Dictionary) -> String: return "wystan" if q.id == KnellData.QUEST and Knell.end() == "village" else q.giver
+
+
 static func giver_name(id: String) -> String:
 	var n := _npc(id)
 	return n.name if not n.is_empty() else id
@@ -54,7 +58,7 @@ static func giver_name(id: String) -> String:
 
 ## Finished quests whose reward is waiting, for one giver or for all.
 static func ready(giver := "") -> Array:
-	return WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id) and Save.d.quests[q.id].state == "ready" and (giver == "" or q.giver == giver))
+	return WorldData.QUESTS.filter(func(q): return Save.d.quests.has(q.id) and Save.d.quests[q.id].state == "ready" and (giver == "" or payer(q) == giver))
 
 
 ## What a quest asks of you now: a quest with steps says the one you are on (v0.96).
@@ -107,6 +111,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var tower := BeaconTalk.talk(npc_id, n, close, reopen)
 	if not tower.is_empty(): return tower
+	var drowned := KnellTalk.talk(npc_id, n, close, reopen)
+	if not drowned.is_empty(): return drowned
 	var ice := WitchTalk.talk(npc_id, n, close, reopen)
 	if not ice.is_empty(): return ice
 	var reeds := ReedTalk.talk(npc_id, n, close, reopen)

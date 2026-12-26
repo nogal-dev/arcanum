@@ -373,6 +373,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		Troubles.hit(e, base * (1 + mods.dmg), el, opts.get("form"))
 		return
 	Bestiary.struck(e, el)
+	Artifacts.struck(e, el)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return

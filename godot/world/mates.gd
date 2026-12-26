@@ -55,6 +55,9 @@ static func prey(e: Enemy) -> Body:
 	for m in list:
 		if not m.standing() or m.id == "salt" or m.prized: continue
 		var d: float = m.position.distance_to(e.position) * (MateData.CART_LESS if m.kind == "cart" else MateData.LESS * m.bait)
+		if m.id == "knell":      # (it calls them, but only on the water)
+			if not Knell.stirred() or not e.has_meta("knell") and not Tide.swims(e): continue
+			d *= KnellData.LURES
 		if e.prey == m: d *= MateData.STICK
 		if d < bd:
 			bd = d
@@ -91,6 +94,9 @@ static func land(t: Dictionary) -> void:
 			var k := Run.on_segment(m.x, m.y, a.x, a.y, b.x, b.y, t.w + m.r)
 			hit = k >= 0 and k < stop
 		elif t.kind == "ring": hit = m.position.distance_to(a) < t.r + m.r
+		elif t.kind == "chain" and not t.has("took"):      # (it jumps to whoever it was aimed at, and to nobody else)
+			hit = m.position.distance_to(b) < m.r + 34 and m.position.distance_to(a) < t.r + m.r
+			if hit: t.took = m.position
 		if hit: hurt(m, t.dmg, t.el, a)
 
 
@@ -118,13 +124,15 @@ static func burst(r: Dictionary) -> void:
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 	if not m.standing() or m.id == "salt" or m.prized or m.mind == "work" and Sinking.out(): return      # (nobody is after the salt, nor can touch it)
+	if m.id == "knell" and not Knell.stirred(): return
 	dmg *= m.frail
 	m.hp -= dmg
 	m.hurt_at = Run.time
 	Run.txt(m.x + randf_range(-7, 7), m.y - m.r - 6, str(roundi(dmg)), Color("#ffb08a"))
 	Sound.play("hit_" + (el if el != "" else "earth"), m.position, -8)
 	if m.kind == "cart":
-		if m.hp <= 0: Quarry.cart_broken(m)
+		if m.id == "knell": Knell.hurt(m)
+		elif m.hp <= 0: Quarry.cart_broken(m)
 		return
 	var push := (m.position - from).normalized() * 160
 	m.kx += push.x

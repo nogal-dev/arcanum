@@ -152,6 +152,7 @@ func pose() -> String:
 func _draw() -> void:
 	if alpha <= 0: return
 	if id == "salt": return SinkingArt.draw_cart(self)
+	if id == "knell": return      # (KnellArt)
 	if kind == "cart": return Quarry.draw_cart(self)
 	var p := pose()
 	var t := pic(id, p)

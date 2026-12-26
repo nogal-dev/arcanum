@@ -67,7 +67,8 @@ const MARSH = [
   ['corbin', { t: 'npcMerchantTop', col: 'ochre' }], ['lisle', { t: 'npcSmugglerChiefTop' }], ['smuggler', { t: 'npcMarshSmugglerTop' }],
   ['halla', { t: 'npcMarshWitchTop', wlamp: 'none' }],
 ];
-const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', { t: 'npcSailorTop' }]];
+const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', { t: 'npcSailorTop' }],
+  ['cuthbert', { t: 'npcMarshMonkTop', age: 'old' }], ['bede', { t: 'npcMarshMonkTop', beard: 'big' }], ['odell', { t: 'npcMarshMonkTop', age: 'young' }]];      // (v0.128: the three of the hermitage)
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
