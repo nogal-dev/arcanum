@@ -250,7 +250,7 @@ Propuesta de Claude, por aprobar:
   - **Sigue atada:** hay sed de verdad, y puedes volver a soltarla.
   - **Entregaste el pollo:** no volverá a llover nunca, y hay que repartir lo poco que queda.
 
-### La ciudad del agua, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-agua.png`)
+### La ciudad del agua, por dentro (aprobada en principio, 26 de diciembre; boceto en `ciudad-agua.png`)
 
 - **Calles rectas que siguen más allá de la cúpula.** Al encoger ha ido dejando fuera barrios enteros. La gente del agua sigue viviendo allí, en el agua; los humanos han tenido que irse metiendo hacia el centro.
 - **Calles de agua en alto, sobre arcos** (los acueductos que `capital.md` guardaba para esta ciudad). La gente del agua entra y va por ellas nadando, por encima de los que andan.
@@ -259,8 +259,19 @@ Propuesta de Claude, por aprobar:
 - **Por qué no han pedido ayuda:** creen que los monjes que hicieron el hechizo murieron todos cuando se hundió el Archivo. Tú conoces a los de la ermita.
 - **Objetivo final: decidir qué pasa con la cúpula** (el cómo, sin definir), con el libro de los monjes:
   - **Arreglarla:** vuelve a su tamaño y los barrios de fuera se secan. Los dos pueblos siguen juntos, y siempre tendrá que haber magos sosteniéndola.
+  - **Darle un núcleo** (idea del dueño): la mejor salida y la más difícil. La cúpula se sostiene sola y nadie tiene que hacer turnos. Abajo.
   - **Dejarla apagarse,** con todos los humanos ya arriba: se quedan en las islas, y abajo la ciudad es solo de la gente del agua. Se acaban los turnos.
   - **Si no haces nada,** sigue encogiendo.
+
+**El núcleo (idea del dueño; el cómo, sin definir).** Una fuente de maná enorme, como una piedra, que se le quita a una criatura marina muy grande. Se le graba el conjuro de la cúpula y pasa a ser el núcleo de la ciudad. Tiene que ser una misión bastante complicada, porque es la mejor forma de resolverlo.
+
+**La burbuja (idea del dueño; cuándo y quién la enseña, sin definir).** Una versión pequeña del conjuro, para ti solo: andas por el fondo dentro de tu propia burbuja, con aire.
+
+- **Nunca se te corta el acceso a la ciudad.** Si la cúpula se apaga, los demás humanos ya no pueden bajar, pero tú sí, y sigues explorando los barrios.
+- **También sirve con la cúpula en pie,** para salir a los barrios que se han quedado fuera, incluso antes de terminar las misiones.
+- **Se aprende seguramente a mitad de las misiones de la ciudad.**
+- **Propuesta de Claude, por hablar:** el orden sale solo. Los magos repiten el conjuro de memoria y no sabrían hacerlo pequeño; con el libro de los monjes, sí. Y la criatura vive fuera de la cúpula, así que hace falta la burbuja para ir a por ella: primero el libro, luego la burbuja y al final la criatura, para quien quiera el núcleo.
+- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia, y si sirve en otras aguas del mundo o solo en el golfo.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
