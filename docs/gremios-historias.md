@@ -302,7 +302,9 @@ Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda qu
 
 **El jefe** sube piso a piso y en cada uno les quita la magia a los que están allí, así que va cambiando de elementos. A ti te arranca un hechizo, que recuperas a golpes; nunca el último que te quede. Arriba, en el observatorio, usa todo lo que ha robado. Los que soltaste suben a ayudarte; a los que dejaste encerrados sin motivo los suelta el Círculo, y pelean contra ti.
 
-**Después,** Solenne te cede el puesto y decides qué se hace con el sótano:
+**Aprobado el 26 de diciembre** (`torres.md`, «El cónclave»): arriba está la sala del cónclave, con los diez elementos juntos. A eso sube el preso, y allí es la última pelea. Algunos del cónclave sabían lo del sótano y callaron.
+
+**Después,** Solenne te propone, el cónclave responde y el puesto es tuyo. Decides qué se hace con el sótano:
 
 - **Abrirlo:** salen todos, también quien no debía, y eso se paga más adelante.
 - **Dejar solo a los culpables,** y que se sepa lo que se hizo.

@@ -55,7 +55,7 @@ Así las dos ramas acaban en el mismo sitio sin ser la misma escena, y no hace f
 - **El cónclave son los magos más fuertes del continente.** Cada uno domina la magia de un elemento y viene de una de las ciudades.
 - **El Gran Maestre es quien los domina todos.** Como tú, cuando te quedes con el puesto.
 
-Propuesta de Claude, por hablar (boceto en `conclave.png`):
+De Claude, aprobado por el dueño el 26 de diciembre (boceto en `conclave.png`):
 
 - **Diez sillas, una por elemento, y la tuya.** La ciudad de acero y vapor tiene dos, una por cada mitad, y se sientan juntos aunque no se hablen.
 - **Casi siempre están vacías.** Cada uno vive en su ciudad y solo se juntan para lo grave. Así se entiende que no lo arreglen todo ellos, y el día que las ves llenas sabes que pasa algo serio.

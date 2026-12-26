@@ -83,6 +83,8 @@ Son las dos respuestas a la misma pregunta, y la primera misión de la capital y
 
 **El círculo de la ciudad es su cerradura.** El agua que baja del manantial por los canales lo mantiene cerrado. La luz lo repara y la oscuridad lo abre.
 
+**El cónclave** (aprobado, 26 de diciembre; `torres.md`): con la luz, los diez magos sostienen la cerradura, cada uno su elemento, mientras tú peleas. Con la oscuridad, son la última defensa de la capital.
+
 **Quién viene a la batalla:**
 
 - **Luz:** todo el mundo al que has ayudado, cada sitio a su manera. Los canteros, las barcas de la marisma, los carros.
