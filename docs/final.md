@@ -14,14 +14,34 @@ Idea del dueño, 24 de diciembre. **Muy para el futuro: sin diseñar ni construi
 **Que el ser de debajo de la capital sea la misión final no está decidido.** Le parece bien como misión muy grande, y hablándolo le va encontrando sentido como final. En todo caso, **el final cambia según seas de los buenos o de los malos:**
 
 - **Con los magos buenos:** haces una serie de misiones que acaba en la capital. Los magos malos lo despiertan y tú acabas con él.
-- **Con los malos:** eres tú quien lo invoca, para acabar con la defensa de la capital y adueñaros de ella. O quizá solo quieran destruirla, y punto. Sin decidir.
+- **Con los malos:** eres tú quien lo invoca, para acabar con la defensa de la capital y adueñaros de ella. **Se la quedan, no la destruyen** (decidido).
 - **Lo despiertan con el círculo que hay bajo la ciudad.**
 
 Propuesta de Claude:
 
 - **Es la misma noche vista desde los dos lados.** Los mismos sitios y la misma gente, con los papeles cambiados. Se nota el espejo y se aprovecha casi todo lo construido.
-- **Adueñarse, no destruir.** La partida sigue después, y sin capital se pierden sus barrios, su gente y sus misiones. Quien quiere destruirla puede ser el ser: los magos malos creen que les va a obedecer y no obedece a nadie. En el lado oscuro, la última pelea es dominarlo antes de que no quede nada que gobernar.
+- **Quien quiere destruirla es el ser:** los magos malos creen que les va a obedecer y no obedece a nadie. En el lado oscuro, la última pelea es dominarlo antes de que no quede nada que gobernar.
 - **Los corrompidos de la Iglesia** (`religion.md`) ayudan a abrir el círculo. En el lado bueno son el traidor de dentro; en el malo, tus aliados.
+
+## La capital después, si te la quedas (ideas del dueño, 26 de diciembre)
+
+La partida sigue después del final, así que la ciudad se rediseña por partes para que se vea lo que pasó. **Son ideas, para verlas cuando toque:**
+
+- **Un barrio en obras,** destrozado en la pelea.
+- **Otros colores,** y mucha más gente de mala vida por las calles. Una ciudad de maleantes.
+- **La gente corriente, confinada en uno o dos barrios:** el de los pueblos y el de los pobres, donde vive apretada casi toda la ciudad.
+- **En la zona rica de antes,** los criminales.
+- **El mercado** también lo nota.
+- **Los talleres, casi tranquilos.** A quien gobierna le siguen haciendo falta, así que no los molestan tanto.
+- **Hay gente que huye de la capital** ahora que mandas tú.
+- **Cosas que hacer después del final,** por ver: repetir mazmorras, por ejemplo.
+
+Propuesta de Claude:
+
+- **Los que huyen llegan a otros sitios:** a Hollowmere, a la marisma, a las ciudades de los elementos. Te los encuentras allí y saben quién eres.
+- **Mandas tú, así que algo decides:** si se abre el barrio donde están encerrados, cuánto se le cobra al mercado o a quién se le da la zona rica. Pocas decisiones, y que cada una se vea en la calle.
+- **Si ganan los buenos también se nota:** el barrio destrozado se reconstruye con ayuda de los sitios a los que ayudaste.
+- **Tenerlo en cuenta al dibujar cada barrio:** que lo que cambiaría (toldos, banderas, faroles, puertas, puestos) sean piezas sueltas y no parte del suelo. Así la segunda ciudad sale de la primera sin dibujarla entera otra vez.
 
 ## Con qué encaja de lo que ya hay
 
