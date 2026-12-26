@@ -88,6 +88,8 @@ Propuesta de Claude:
 
 ### El túnel despertó al volcán (idea del dueño, 26 de diciembre)
 
+**El túnel lo hizo la ciudad de acero y vapor,** la propia ciudad perforando la montaña a su paso, no los enanos de Tierra (dueño, aclarado).
+
 **Hay indicios de que excavar el túnel propagó temblores que reactivaron el volcán.** No te lo cuenta nadie de golpe.
 
 **Con el detalle de abajo, al dueño le parece brutal:** es el tipo de conexión que quiere en el juego. Que sea natural, que una cosas del principio o de la mitad con otras del final, y que explique cambios de un sitio con lo que pasó en otro. Lo propuesto, para que case con `zona-ceniza.md`:
@@ -95,8 +97,8 @@ Propuesta de Claude:
 - **Fue hace sesenta años.** Esa historia ya dice que una noche la lava empezó a subir y que el desagüe de la Forja se atascó con roca, y no dice por qué. Las dos cosas las hizo el túnel: los temblores movieron la lava y tiraron la roca.
 - **El volcán sigue sin explotar.** Rebosa desde entonces, como estaba decidido.
 - **Aldous no tuvo la culpa.** El capataz lleva sesenta años escondido porque cree que lo odian por abrir la puerta del valle, y todos culpan a la Forja.
-- **Los enanos viven mucho.** Quienes excavaron el túnel siguen vivos, y algunos lo saben y se callan.
-- **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda un temblor seco, como un golpe de pico, antes de que subiera la lava; el registro de la obra en Tierra, con una página arrancada; y alguien de la ciudad que viaja que no quiere mirar hacia el volcán.
+- **Los enanos viven mucho.** En la ciudad de acero y vapor siguen vivos algunos de los que la llevaban aquel día. Lo saben y se callan.
+- **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda un temblor seco, como un golpe de pico, antes de que subiera la lava; el cuaderno de ruta de la ciudad que viaja, con una página arrancada; y alguien de esa ciudad que no quiere mirar hacia el volcán.
 - **Cuando lo juntas, decides:** se lo cuentas a la gente de la ceniza, se lo callas, o lo usas para que te dejen pasar por el túnel.
 
 ### La ciudad que viaja (idea del dueño, 26 de diciembre)
@@ -183,8 +185,8 @@ Pocas y fuertes. Ninguna obliga a cambiar lo ya hecho.
 | Ciudad | Al llegar | Lo que hay debajo |
 |---|---|---|
 | Fuego | La más alegre: fiesta, colores, te sientan a la mesa | **Nada malo.** Es la que está bien, y hace falta que haya una |
-| Acero y vapor | Ruidosa y orgullosa: todos trabajan y nadie para | No se aparta de su camino. Hay una aldea en la ruta nueva |
-| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | La culpa del túnel. Unos pocos lo saben y callan |
+| Acero y vapor | Ruidosa y orgullosa: todos trabajan y nadie para | La culpa del volcán: fue la propia ciudad la que perforó el túnel. Unos pocos lo saben y callan. Y sigue sin apartarse de su camino |
+| Tierra | Cerrada y muy formal: la palabra dada vale más que un papel | Notaron los temblores y saben de quién fue la culpa. Dieron su palabra de no contarlo, y la cumplen aunque les pese |
 | Arena | Encantadora: todos te sonríen y todos venden | Unos pocos nobles son dueños del agua |
 | Agua | Callada y amable. Los turnos de la cúpula mandan en la vida de todos | La cúpula encoge, y la gente del agua no la necesita: respira igual. Algunos preguntan por qué sostenerla para los humanos |
 | Planta | Preciosa y estricta | Medianos y gnomos viven allí de siempre, pero solo los elfos deciden |
