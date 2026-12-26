@@ -201,6 +201,7 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Antes cocían con esa lava,** que les llegaba por un canal. Hace sesenta años dejó de venir, la noche en que se atascó el desagüe.
 - **Desde entonces cuecen con leña,** que es cara y viene de lejos. Cada año pueden hacer un barrio más pequeño.
 - **Si en el camino de ceniza lo desatascaste, la lava ha vuelto,** y te reciben con los hornos encendidos. Si no, los encuentras fríos.
+- **En el mapa del camino de ceniza** (v0.132) el canal sale hacia el sudeste, hacia esta ciudad y el mar.
 - **Se enteran de que fue un mago** (dueño), y como fue gracias a ti, te tratan mejor todavía y te aceptan antes.
 
 ### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
@@ -319,7 +320,6 @@ Cómo son:
 ## Por hablar
 
 - Si la del agua va en el lago o en el mar.
-- El aliviadero de la Forja echa la lava al otro lado de la sierra, «donde no hay nadie» (`zona-ceniza.md`), y ahí está puesta la ciudad del fuego. O va más lejos, o esa lava les llega y les sirve.
 - Qué ciudad no está bien, y qué le pasó.
 - Qué razas viven en las que faltan (abajo, «Quién vive en cada una»). Los orcos podrían ser los alfareros del fuego.
 - Con cuál se empieza. El barrio de los pueblos de la capital (`capital.md`) puede anunciarlas antes.
