@@ -21,6 +21,7 @@ Idea del dueño, 26 de diciembre. **Solo apuntada:** sin nombre, sin diseñar ni
 
 ## Propuesta de Claude, por hablar
 
+- **Orden del Alba, para los caballeros de esta religión.** Al dueño ese nombre le suena a paladines, no a magos (`torres.md`, «El nombre de la Orden»). Sin decidir.
 - **Que no sea una Iglesia mala con careta de buena,** que está muy visto. La mayoría cree de verdad y ayuda: cura, da de comer, entierra a los muertos. Los de la oscuridad son unos pocos, dentro, y casi nadie lo sabe.
 - **Que los de dentro tengan un motivo.** Creen que luz y oscuridad son la misma magia, y que la Iglesia miente al enseñar solo la mitad. En eso tienen razón; lo malo es lo que hacen con ello.
 - **Los libros, repartidos.** Los de luz están a la vista, en la catedral y en las iglesias. Los de oscuridad, escondidos en los mismos edificios. Tres maneras de conseguirlos: que te los den, robarlos, o encontrar copias perdidas por el mundo, que es más largo pero no le debes nada a nadie.

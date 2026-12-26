@@ -13,6 +13,12 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **El ataque pasa primero por tu pueblo,** y la gente con la que has hecho amistad te ayuda. Así, haberlo construido sirve para algo más que tener una base.
 - **Ser Gran Maestro no es el final.** Habrá cosas solo para él, y la misión final del juego lo pide (`final.md`).
 
+## El nombre de la Orden, por cambiar
+
+**El dueño, 26 de diciembre:** «Orden del Alba» le suena a paladines y a religión, no a magos. Círculo de Ceniza está algo mejor. Quizá se cambie. En el juego en español se llama Orden Solana y Torre Solana (*Sunward Order*), y suena a lo mismo; «del Alba» solo sale en los documentos.
+
+Propuesta de Claude, sin decidir: **el Colegio del Cénit** (*Zenith College*). Otras: el Ateneo del Cénit, la Escuela de la Loma. «Orden del Alba» podría quedar para los paladines de la religión (`religion.md`). Se cambia de una vez al rehacer las torres.
+
 ## Los rangos
 
 | | Orden Solana | Círculo de Ceniza | Cómo se llega |
