@@ -41,7 +41,7 @@ Larga y estrecha, unas 250 × 110 casillas, entre dos sierras. Se empieza en lo 
 4. **El campamento de los ceniceros.** Gente que **vive del volcán**: recogen ceniza para el vidrio de la capital, raíz de ceniza para la herbolaria y vidrio negro. Tiendas sobre trineos, que se mueven cuando hace falta. Para ellos el valle no está muerto.
 5. **Las fuentes calientes.** Pozas de vapor y surtidores que saltan a su ritmo, en terrazas. Lo bonito de la zona, y un sitio para pelear distinto (más abajo).
 6. **Vegahonda.** El pueblo enterrado. Andas a la altura de los tejados; asoman las chimeneas y la copa de la fuente. **De una chimenea sale humo.**
-7. **El río de lava** y su puente. El cruce que ya existe.
+7. **El río de lava** y su puente. El cruce que ya existe. **Acaba en otro lago de lava,** en la parte baja del valle (dueño, 26 de diciembre): no se corta ni sale por el borde del mapa (`zonas.md`). Falta ponerlo en el plano. Propuesta: medio cubierto de costra negra, y cuando resuelves la Forja se queda negro como el río.
 8. **Los campos negros.** Coladas viejas, unas encima de otras, cada una con su dibujo. Aquí están las criaturas de verdad.
 9. **El aliviadero.** El desagüe de la Forja, en la ladera: echaba la lava que sobraba al otro lado de la sierra, donde no hay nadie. Lleva sesenta años atascado con roca.
 10. **La explanada del Guardián** y la puerta de la Forja, al fondo del todo.
