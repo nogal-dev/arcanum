@@ -31,6 +31,7 @@ static func lay(zone: Zone) -> void:
 		if it.has("pen"):
 			for f in pen_pieces(it): _piece(node, roofs, f.p, Vector2(f.x, f.y))
 		else:
+			if zone.id == FlowData.ZONE and Flow.took(it.p): continue      # (the lava had it)
 			_piece(node, roofs, it.p, Vector2(it.x, it.y))
 			if data().pieces[it.p].has("doorPiece"): _door(node, it)
 	for h in town: _town_house(node, roofs, h)
@@ -182,6 +183,7 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 	s.centered = false
 	s.scale = Vector2.ONE * TroubleArt.SCALE
 	s.position = corner - Vector2.ONE * m * T
+	s.set_meta("piece", at)
 	node.add_child(s)
 	if d.has("roof"):
 		var r := Sprite2D.new()
@@ -189,9 +191,23 @@ static func _piece(node: Node2D, roofs: Roofs, name: String, at: Vector2) -> voi
 		r.centered = false
 		r.scale = s.scale
 		r.position = s.position
+		r.set_meta("piece", at)
 		roofs.add_child(r)
 		roofs.rects.append([r, [Rect2(corner, Vector2(d.w, d.h) * T)]])
-	for b in solids(d.solids, corner): node.add_child(b)
+	for b in solids(d.solids, corner):
+		b.set_meta("piece", at)
+		node.add_child(b)
+
+
+## A piece that is there no more (what the lava takes): whatever was laid for it, at that place.
+static func drop_piece(node: Node, at: Vector2) -> void:
+	for c in node.get_children():
+		if c.has_meta("piece") and c.get_meta("piece").distance_to(at) < 60: c.queue_free()
+		elif c is Roofs:
+			for q in c.rects.duplicate():
+				if not q[0].has_meta("piece") or q[0].get_meta("piece").distance_to(at) >= 60: continue
+				c.rects.erase(q)
+				q[0].queue_free()
 
 
 ## Bodies for a piece's solids (in squares from its corner): one for the tall ones, one for the low ones.

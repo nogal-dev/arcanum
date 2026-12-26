@@ -14,7 +14,7 @@ const imp = spawnSync(godot, ['--headless', '--path', 'godot', '--import'], { en
 const impErr = ((imp.stdout || '') + (imp.stderr || '')).split(/\r?\n/).filter(l => /SCRIPT ERROR|^ERROR/.test(l));
 if (impErr.length) { console.log(impErr.join('\n')); console.log(`\n${impErr.length} error line(s) from Godot's import.`); process.exit(1); }
 
-const p = spawn(godot, ['--path', 'godot', ...(show ? [] : ['--position', '4000,4000']), '--', '--test', name, ...extra]);
+const p = spawn(godot, ['--accessibility', 'disabled', '--path', 'godot', ...(show ? [] : ['--position', '4000,4000']), '--', '--test', name, ...extra]);
 let out = '';
 const timer = setTimeout(() => { out += '\nTimed out after 10 minutes.'; p.kill(); }, 600000);
 const watch = d => { out += d; if (/Failed to load script "res:\/\/main\.gd"|Parse Error/.test(out)) p.kill(); };

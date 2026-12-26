@@ -89,7 +89,7 @@ static func update(dt: float) -> void:
 		for d in TroubleData.TROUBLES:
 			if d.zone != Save.d.zone: continue
 			var st = state(d.id)
-			if (st != null and st.state == "done") or ruined(d) or not can_help(d): continue
+			if (st != null and st.state == "done") or ruined(d) or not can_help(d) or Flow.waits(d.id): continue
 			if P.position.distance_to(Vector2(d.x, d.y)) > 900: continue
 			_begin(d)
 			break

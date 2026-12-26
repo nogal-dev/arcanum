@@ -121,7 +121,7 @@ La forma, según cómo se recorre. Andando se hacen unas cuatro casillas por seg
 ## Orden (propuesta)
 
 1. Diseñar las otras tres de Hollowmere, con su encargo de piezas. **Hecho el 24 de diciembre:** las cuatro tienen plan, plano y sus piezas encargadas.
-2. Montarlas de una en una: **la cantera** (`zona-cantera.md`, hecha con sus misiones), **la marisma** (el mapa está en la v0.122 y sus siete misiones, entre la v0.123 y la v0.130), el Camino de Ceniza (el mapa está en la v0.132; faltan sus misiones) y, **la última, Stormcrag,** que es la única que pide más alturas de las que hay (dejado a mi elección por el dueño). La lluvia de la ceniza llega con ella.
+2. Montarlas de una en una: **la cantera** (`zona-cantera.md`, hecha con sus misiones), **la marisma** (el mapa está en la v0.122 y sus siete misiones, entre la v0.123 y la v0.130), el Camino de Ceniza (el mapa está en la v0.132 y sus misiones van desde la v0.133) y, **la última, Stormcrag,** que es la única que pide más alturas de las que hay (dejado a mi elección por el dueño). La lluvia de la ceniza llega con ella.
 3. **Hollowmere,** la última de las cercanas: sus casas esperan a los segundos pisos del Cartógrafo. Hay que guardar sitio a la sucursal de los aventureros.
 4. Rimewater, el Alto y Gallows Crag.
 

@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.133: «La colada»
+
+**Qué trae:** la primera misión del Camino de Ceniza. La lava baja por el cauce seco hacia la granja de Wenna y hay tres hondonadas donde meterla. Según cuántas llenes se para en el muro, a tres pasos de la casa, encima del cobertizo o encima también de las colmenas, para siempre. Luego se duerme en la granja, por la mañana el campo se muere (la misión de antes) y al final Wenna enseña las estacas. Se empieza desde F1 en doce sitios, con sus cuatro finales.
+
+**Lo que decidí yo:**
+- La lava sale sola la primera vez que te acercas a la granja, y no avisa de que hay que correr: se ve y se oye.
+- Desde que empieza hasta que se para pasan entre minuto y medio y dos minutos y medio. Si ya tiene el camino abierto, corre más, para que no haya que esperarla.
+- Abrir la compuerta no se interrumpe aunque te peguen, solo si te mueves: siempre hay diablillos cerca.
+- Si te vas o caes a mitad, se queda con lo que llevabas hecho.
+- En una partida donde el campo de Wenna ya estaba resuelto, la lava no baja nunca.
+- Si le arrasas el campo, en la granja no te vuelve a hablar nadie y la misión se cierra sin pagar.
+
+**Lo que me deja dudas:**
+- Llenar las tres hondonadas quizá sea fácil: corriendo se llega a la primera con unos ocho pasos de sobra, y a las otras dos con tiempo.
+- No hacer nada también da una salida entera, y ver bajar la lava dos minutos sin tocarla puede hacerse largo.
+- El pozo se sigue viendo con agua la mañana en que está seco.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** la gente de la granja (con cuerpos de canteros y de la marisma), la compuerta, el bloque, la costra y los restos del cobertizo.
+
 ## v0.132: el mapa nuevo del Camino de Ceniza
 
 **Qué trae:** solo el mapa, con el segundo plano. Sus misiones vienen después. Se empieza desde F1 en diez sitios: la granja, el campamento, los manantiales, el pueblo enterrado, el puente, el lago de lava, la puerta de la Forja, la compuerta y los dos caminos cerrados.

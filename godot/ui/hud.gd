@@ -610,6 +610,9 @@ func _option_look(ci: Control, look: String, c: Vector2, el: String) -> void:
 		"mirror":
 			ci.draw_rect(Rect2(c - Vector2(11, 16), Vector2(22, 32)), Color("#c9a45a"), false, 4)
 			for q in 2: ci.draw_line(c + Vector2(-6 + 5 * q, 7), c + Vector2(1 + 5 * q, -8), Color("#dff4ff"), 2, true)
+		"flow":
+			for q in 3: ci.draw_arc(c + Vector2(-9 + 9 * q, 3), 6, PI, TAU, 12, Color("#ff8a3a") if q % 2 == 0 else Color("#ffc46a"), 4, true)
+			ci.draw_line(c + Vector2(-16, 10), c + Vector2(16, 10), Color("#7a4a3a"), 5, true)
 		"trouble": Ink.draw(ci, Look.TITLE, 28, "!", c, Color("#ffd76a"))
 	if look == "lantern_off": ci.draw_line(c + Vector2(-15, 15), c + Vector2(15, -15), Color("#e8e2ff"), 3, true)
 

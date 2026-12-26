@@ -20,6 +20,9 @@ CROSSED = [p for p in smooth(RIVER, 2) if p[1] < 90 and p[0] < 228]      # as mu
 LAKE = smooth(blob(166, 99, 8.4, 4.6, 7, 12, .12), 6, True)    # where the river of lava ends
 BED = [(181, 45), (168, 40), (154, 44), (140, 48), (126, 46), (114, 44)]      # the way the lava comes down the valley when it spills over, and its two ends
 TOCAMP, TOFARM = [(114, 44), (104, 37), (94, 31), (87, 28.6)], [(114, 44), (102, 48), (86, 48), (70, 50), (56, 49), (47.6, 50.6)]
+# where what comes down can be led aside, by the farm (v0.133): three old hollows, each with its short bed, [the way, how wide it fills]; and, past the wall, the way it takes if nobody does
+SIDES = [([(96, 47.9), (95.6, 51), (93.8, 54.8)], 3.0), ([(70.2, 49.9), (70.8, 46.4), (70.6, 41.8)], 2.8), ([(57, 48.9), (57.8, 52.4), (58.6, 55.2)], 2.8)]
+TAIL = [(47.6, 50.6), (43, 53), (39.5, 55.4), (35, 56), (31, 54.4), (28.2, 52.2), (26, 50.6), (23.2, 49.8), (21.4, 46.4), (19.6, 42)]
 FLOWS = [[(222, 58), (206, 66), (190, 60), (170, 54), (158, 60)], [(214, 44), (196, 30), (178, 26), (164, 28)], [(212, 90), (196, 94), (184, 84), (168, 78)], [(202, 20), (186, 32), (170, 48)]]      # old ones, one over another
 WAYS = [(ROAD, 2.4, True), ([(80, 60), (84, 48), (86, 38), (84, 31)], 1.4, False), ([(98, 64), (102, 71), (103.4, 76)], 1.4, False), ([(152, 66.4), (159, 58), (167, 47), (173, 34), (182, 24), (189, 14), (190, -3)], 1.9, True),
         ([(193, 78.4), (201, 88), (207, 94), (216, 94), (227, 90.4)], 1.3, False), ([(206, 93), (207, 102), (207, 115)], 1.5, False)]
@@ -90,7 +93,7 @@ def far_():
     # (where one stream meets another it turns little by little, or its plates would tear; and nothing of it beyond the gate it comes out by)
     soft = lambda a: np.asarray(Image.fromarray((np.clip(a * .5 + .5, 0, 1) * 255).astype('uint8')).filter(ImageFilter.BoxBlur(9)).filter(ImageFilter.BoxBlur(9))).astype(np.float32) / 127.5 - 1; inn = (o.lava > -.4).astype(np.float32); k = np.maximum(soft(inn), .02); o.dx, o.dy = soft(o.dx * inn) / k, soft(o.dy * inn) / k
     o.lava = np.where(xx > GATE[0] - 1.5, -9, o.lava)
-    o.flows = [dist(q)[0] for q in FLOWS]; o.bed = np.minimum(dist(BED)[0], dist(TOFARM)[0] + .6); o.bed2 = dist(TOCAMP)[0] + .8; return o
+    o.flows = [dist(q)[0] for q in FLOWS]; o.bed = np.minimum(dist(BED)[0], dist(TOFARM)[0] + .6); o.bed2 = dist(TOCAMP)[0] + .8; o.side = np.minimum.reduce([np.minimum(dist(q)[0], np.hypot(xx - q[-1][0], yy - q[-1][1]) - r + 1.7) for q, r in SIDES]); return o
 
 # ---- what stands on it
 THINGS, taken = [], []; OFF = 3
@@ -134,6 +137,7 @@ def furnish():
     put('treeA', 145, 24, 1, w=2, h=2); put('treeA', 157, 21.8, 0, w=2, h=2); put('treeA', 159, 27.6, 2, w=2, h=2); put('treeA', 146.6, 29.8, 3, w=2, h=2); put('lobedA', 154, 28.8, 0, w=3, h=3); put('bench', 150, 27.4, 0)
     for x, y in ((149, 23), (152, 30.6), (150.6, 24), (158, 26), (143.4, 27.6), (155, 24.4)): put('tallGrass', x, y)
 furnish()
+THINGS[:] = [o for o in THINGS if not any(near((o['x'] - OFF + o.get('w', 1) / 2, o['y'] - OFF + o.get('h', 1) / 2), smooth(q, 4)) < 2.2 or math.dist((o['x'] - OFF + o.get('w', 1) / 2, o['y'] - OFF + o.get('h', 1) / 2), q[-1]) < r + .8 for q, r in SIDES)]
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/cinder/'; FLOORS = 'e\u00fcdSucyqhl'
 
 # ---- the pictures
@@ -179,7 +183,7 @@ def compose(files, at, tile, F):
             if m.max() <= 0: continue
             s.light(1 - .35 * np.clip(1 - np.abs(d - 7.9) / .7, 0, 1) * (d > 7.4)); c = [(62, 58, 64), (47, 44, 51), (69, 62, 65), (53, 49, 58)][i]; s.over(('u' if i % 2 else 'c', c, .9), m, 70 + i); ropes = np.sin(d * 5.2 + F_(3, 80 + i) * 9 + n1 * 3); s.light(1 + m * (.13 * ropes * np.clip((s.field(6, 90 + i) - .3) * 4, 0, 1))); s.tint((112, 116, 140), m * np.clip(ropes - .72, 0, 1) * .55); s.light(1 + .22 * np.clip(1 - np.abs(d - 7.2) / .3, 0, 1) * m)
     # the beds the lava came down before: sunk, crusted over
-    for q, wide, much in ((F.bed, 2.6, .9), (F.bed2, 2.3, .65)):
+    for q, wide, much in ((F.side, 1.7, .62), (F.bed, 2.6, .9), (F.bed2, 2.3, .65)):
         d = up(q) + n1 * 1.5 + n2 * .3
         if d.min() < wide + 1: m = np.clip((wide - d) * 5, 0, 1) * much; s.light(1 - .3 * np.clip(1 - np.abs(d - wide - .1) / .45, 0, 1) * much); s.over(('u', (74, 68, 68), .95), m, 100); s.light(1 + m * .11 * np.sin(d * 6 + F_(3, 101) * 9)); s.patches(('S', (142, 131, 125), .9), 3, .3, 102, m * .7, 7)
     # the springs' stone: cream, with rings of colour round each pool
@@ -354,10 +358,25 @@ def data(F):
     x0, y0, x1, y1 = LBOX; cut = (slice(y0 * R, y1 * R), slice(x0 * R, x1 * R)); enc = lambda a: np.clip(a * 127 + 128, 0, 255).round().astype('uint8'); Image.fromarray(np.dstack([enc(F.dx[cut]), enc(F.dy[cut]), enc(F.lava[cut] / 2.5)])).save('godot/assets/cinder/lava.png'); os.makedirs('godot/assets/shores', exist_ok=True)
     Image.fromarray(np.dstack([np.clip(128 + F.river[cut] * 48 / 160 * 127, 0, 255).round().astype('uint8'), (F.along[cut].clip(0, 1) * 255).round().astype('uint8'), np.zeros(F.along[cut].shape, 'uint8')])).save('godot/assets/shores/cinder.png')
     out['ash'] = dict(camped=X(CAMPED), lava=[*X((x0, y0)), U(x1 - x0), U(y1 - y0)], lake=[*X((166, 99)), U(8.4)], bridge=[*X((bx, by)), ba], vents=[[*X((a, b)), r] for a, b, r in VENTS], pools=[[*X((a, b)), r] for a, b, r, _ in POOLS], smoke=X(SMOKE), stakes=[c for a, b, _ in STAKES for c in X((a, b))], beds=dict(main=[c for p in smooth(BED, 6) for c in X(p)], camp=[c for p in smooth(TOCAMP, 6) for c in X(p)], farm=[c for p in smooth(TOFARM, 6) for c in X(p)]))
+    out['ash']['flow'] = flow()
     out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/cinder.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print('path', [[round(c * 48) for c in p] for p in PATH], 'w', WIDE * 48, 'wood', X((bx, by)), 'box', [round(v * 48) for v in (x0, y0, x1 - x0, y1 - y0)])
     print(json.dumps(dict(packs=[(*map(U, p[:2]), p[2]) for p in PACKS], boss=X(BOSS), door=X(DOOR), drain=X(DRAIN))))
 LBOX = (150, 34, 234, 108)
+FBOX = (15, 37, 186, 62)
+def flow():
+    """The way the lava takes down the valley (world/flow.gd): for every point near it, how far along it is and how far from its middle, and which way it goes. flow-main: along, in two bytes, and how far; flow-side: the same for the three hollows' beds; flow-way: the direction."""
+    x0, y0, x1, y1 = FBOX; gy, gx = (v.astype(np.float32) for v in np.mgrid[0:(y1 - y0) * R, 0:(x1 - x0) * R]); gx, gy = x0 + (gx + .5) / R, y0 + (gy + .5) / R
+    def way(s):
+        best = np.full(gx.shape, 1e9, np.float32); al, dx, dy = (np.zeros(gx.shape, np.float32) for _ in range(3)); run = 0
+        for (a, b) in zip(s, s[1:]):
+            l = math.dist(a, b); ux, uy = (b[0] - a[0]) / l, (b[1] - a[1]) / l; u = np.clip((gx - a[0]) * ux + (gy - a[1]) * uy, 0, l); g = np.hypot(gx - a[0] - ux * u, gy - a[1] - uy * u); m = g < best; best[m] = g[m]; al[m] = run + u[m]; dx[m] = ux; dy[m] = uy; run += l
+        return best, al, dx, dy
+    line = [p for i, p in enumerate(smooth(BED + TOFARM[1:] + TAIL[1:], 6))]; line = [p for i, p in enumerate(line) if not i or math.dist(p, line[i - 1]) > 1e-6]; m = way(line); arms = [smooth(q, 6) for q, _ in SIDES]; arms = [[p for i, p in enumerate(q) if not i or math.dist(p, q[i - 1]) > 1e-6] for q in arms]; each = [way(q) for q in arms]; k = np.argmin([e[0] for e in each], 0); pick = lambda i: np.choose(k, [e[i] for e in each]); b = lambda a: np.clip(a, 0, 255).round().astype('uint8'); os.makedirs('godot/assets/cinder', exist_ok=True)
+    v = np.clip(m[1] * 256, 0, 65535).astype(int); Image.fromarray(np.dstack([b(v // 256), b(v % 256), b(m[0] / 6 * 255)])).save('godot/assets/cinder/flow-main.png'); Image.fromarray(np.dstack([b(pick(1) / 16 * 255), b(k * 60), b(pick(0) / 6 * 255)])).save('godot/assets/cinder/flow-side.png')
+    near_ = pick(0) < m[0]; Image.fromarray(np.dstack([b(np.where(near_, pick(i), m[i]) * 127 + 128) for i in (2, 3)] + [b(near_ * 255)])).save('godot/assets/cinder/flow-way.png')
+    acc = [0]; [acc.append(acc[-1] + math.dist(a, c)) for a, c in zip(line, line[1:])]; along_ = lambda p: round(min(zip(line, acc), key=lambda z: math.dist(z[0], p))[1], 2); flat = lambda q: [c for p in q for c in (U(p[0]), U(p[1]))]
+    return dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], main=flat(line), sides=[flat(q) for q in arms], pools=[[U(q[-1][0]), U(q[-1][1]), U(r)] for q, r in SIDES] + [[U(TAIL[-1][0]), U(TAIL[-1][1]), U(3.3)]], at=[along_(q[0]) for q, _ in SIDES], stops=dict(held=along_((48.6, 50.3)), door=along_((28.9, 52.8)), shed=along_((22.8, 49.4)), hives=round(acc[-1], 2)))
 def bits():
     f = T.draw(APP, [dict(stamp='castBridge', opt=dict(px=BIG, shadow=False))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = sized(im, PX * 1.22 / BIG * 1.5); im.save('godot/assets/cinder/bridge.webp', 'WEBP', quality=92); print('bridge', im.size)
 def one(a): return compose(*a)

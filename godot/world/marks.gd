@@ -85,7 +85,7 @@ func _process(dt: float) -> void:
 		if away(n.id):
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
-		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id):      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
+		if Quarry.mate(n.id) != null or Sinking.mate(n.id) != null or Sinking.behind(n.id) or Flow.mate(n.id) != null:      # (they are bodies of their own, world/mates.gd: only their names are drawn here)
 			if _people.has(n.id): _people[n.id].visible = false
 			continue
 		var moved = Lamps.home(n.id)
@@ -93,11 +93,12 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Beacon.home(n.id)
 		if moved == null: moved = ReedNight.home(n.id)
 		if moved == null: moved = Witch.home(n.id)
+		if moved == null: moved = Flow.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
-		var speed := 210.0 if Lamps.hurry(n.id) or Commission.home(n.id) != null else KarmaData.SLIDE
+		var speed := 210.0 if Lamps.hurry(n.id) or Flow.hurry(n.id) or Commission.home(n.id) != null else KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
 		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:

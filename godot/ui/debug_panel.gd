@@ -251,6 +251,11 @@ func _ready() -> void:
 	box.add_child(arow)
 	arow.add_child(_label(tr("Cinder Road")))
 	for q in [["Wenna's farm", "farm"], ["The camp", "camp"], ["The springs", "springs"], ["The buried village", "village"], ["The bridge", "bridge"], ["The lake of lava", "lake"], ["The Forge's door", "door"], ["The lava's gate", "gate"], ["The road north", "north"], ["The way to the sea", "sea"]]: arow.add_child(_button(tr(q[0]), func(): _ash(q[1])))
+	var arow2 := HBoxContainer.new()
+	arow2.add_theme_constant_override("separation", 8)
+	box.add_child(arow2)
+	arow2.add_child(_label(tr("The flow")))
+	for q in [["You get to the farm", "farm"], ["The first hollow", "bend0"], ["The second", "bend1"], ["The third", "bend2"], ["Too late", "late"], ["Three led aside", "held"], ["Two", "door"], ["One", "shed"], ["None", "hives"], ["The dry field", "field"], ["The stakes", "stakes"], ["Afterwards", "after"]]: arow2.add_child(_button(tr(q[0]), func(): _flow(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -286,6 +291,11 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _flow(what: String) -> void:
+	close()
+	Flow.rehearse(world, what)
 
 
 func _marsh(what: String) -> void:

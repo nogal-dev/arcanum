@@ -25,6 +25,7 @@ static func now(id: String) -> String:
 		KnellData.QUEST: return Knell.now()
 		SurgeData.QUEST: return Surge.now()
 		HermitData.QUEST: return Hermit.now()
+		FlowData.QUEST: return Flow.now()
 	return Foundry.now()
 
 

@@ -1,4 +1,4 @@
-# Las misiones del Camino de Ceniza, paso a paso (propuesta, 26 de diciembre)
+# Las misiones del Camino de Ceniza, paso a paso (aprobadas por el dueño el 26 de diciembre)
 
 Desarrolla lo que ya le gustaba al dueño en `zona-ceniza.md`. Lo que no estaba allí va marcado con **(nuevo)**. Nombres, medidas, minutos y frases son provisionales; en el juego irán en inglés.
 
@@ -219,7 +219,7 @@ En las otras dos salidas malas el desagüe lo pican después, con la lava baja, 
 
 | Versión | Qué trae |
 |---|---|
-| **v0.133** | La lava que se guía, la granja y su gente, la primera colada y el campo |
+| **v0.133** (hecha) | La lava que se guía, la granja y su gente, la primera colada y el campo |
 | **v0.134** | El campamento, las cabras y los surtidores: queman, lanzan y se tapan |
 | **v0.135** | Vegahonda por debajo: Aldous, la casa de debajo y el año que falta |
 | **v0.136** | El favor, con sus seis maneras, y los dos grupos juntos |

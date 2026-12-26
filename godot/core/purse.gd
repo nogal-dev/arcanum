@@ -80,7 +80,7 @@ static func update(dt: float) -> void:
 static func pays(id: String) -> int:
 	var v = PurseData.PAY.get(id, 0)
 	return int(v.get(_end(id), v[""])) if v is Dictionary else int(v)
-static func _end(id: String) -> String: return OpenDoor.end() if id == DoorData.QUEST else Beacon.end() if id == BeaconData.QUEST else ""
+static func _end(id: String) -> String: return OpenDoor.end() if id == DoorData.QUEST else Beacon.end() if id == BeaconData.QUEST else ("razed" if Flow._d().razed else "") if id == FlowData.QUEST else ""
 
 
 ## Every quest that is done pays, once, whoever closed it and however.

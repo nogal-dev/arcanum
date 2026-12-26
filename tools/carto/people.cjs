@@ -69,6 +69,11 @@ const MARSH = [
 ];
 const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', { t: 'npcSailorTop' }],
   ['cuthbert', { t: 'npcMarshMonkTop', age: 'old' }], ['bede', { t: 'npcMarshMonkTop', beard: 'big' }], ['odell', { t: 'npcMarshMonkTop', age: 'young' }]];      // (v0.128: the three of the hermitage)
+// The farm on the Cinder Road (v0.133), in farm/, with the poses of the quarry's, and standing beside the others (Wenna's too, over the old one of 'folk'); stand-ins until the Cartographer has farm people that move. 'farm' [name].
+const FARM = [
+  ['wenna', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', qcap: 'scarf', hairs: 'bun', tcol: 'green' }], ['wat', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'brown', tcol: 'ochre' }],
+  ['nell', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'scarf', tcol: 'red' }], ['bess', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['bryn', { t: 'npcCapitalCarterTop', beard: 'short' }],
+];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
@@ -155,6 +160,15 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         if (!MARSH.some(q => q[0] === name)) await front(name, spec);
       }
       console.log('wrote the marsh');
+      return;
+    }
+    if (GODOT && ONLY === 'farm') {
+      for (const [name, spec] of FARM.filter(p => !NAME || p[0] === NAME)) {
+        for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }]]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, 'farm', `${name}${pose ? '-' + pose : ''}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
+      }
+      console.log('wrote the farm');
       return;
     }
     if (GODOT && ONLY === 'quarry') {
