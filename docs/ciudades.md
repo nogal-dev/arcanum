@@ -90,7 +90,7 @@ Propuesta de Claude:
 
 **Hay indicios de que excavar el túnel propagó temblores que reactivaron el volcán.** No te lo cuenta nadie de golpe.
 
-Propuesta de Claude, para que case con `zona-ceniza.md`:
+**Con el detalle de abajo, al dueño le parece brutal:** es el tipo de conexión que quiere en el juego. Que sea natural, que una cosas del principio o de la mitad con otras del final, y que explique cambios de un sitio con lo que pasó en otro. Lo propuesto, para que case con `zona-ceniza.md`:
 
 - **Fue hace sesenta años.** Esa historia ya dice que una noche la lava empezó a subir y que el desagüe de la Forja se atascó con roca, y no dice por qué. Las dos cosas las hizo el túnel: los temblores movieron la lava y tiraron la roca.
 - **El volcán sigue sin explotar.** Rebosa desde entonces, como estaba decidido.
