@@ -27,7 +27,7 @@
 ### Un detalle para las del dueño
 
 - **Agua:** en el fondo del golfo o de un lago (ver «Dónde»). Arriba solo hay unas islas con el puerto, y de noche se ve la luz desde la barca. La cúpula la sostienen magos por turnos, y nunca se ha apagado.
-- **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Los alados bajan allí a comerciar, pero por ahí no sube nadie sin ellos.
+- **Viento:** hace una parada en su ruta, las torres de la ciudad del rayo. Los alados bajan allí a comerciar, pero por ahí no sube nadie sin ellos. **No puede ser el único sitio** (dueño, 26 de diciembre): también tratan con otras ciudades, y tiene que haber más maneras de llegar. Por pensar.
 - **Hielo:** el sol da la vuelta por las paredes a lo largo del día. Del glaciar nacen los ríos.
 - **Tierra:** los enanos trabajan con el calor de la lava, que les llega por debajo de la tierra desde el volcán de la Forja.
 - **Acero y vapor:** dos mitades a los lados de una garganta, los hornos en una y las calderas en la otra, y ninguna funciona sin la otra.
@@ -204,21 +204,31 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **En el mapa del camino de ceniza** (v0.132) el canal sale hacia el sudeste, hacia esta ciudad y el mar.
 - **Se enteran de que fue un mago** (dueño), y como fue gracias a ti, te tratan mejor todavía y te aceptan antes.
 
-### En qué orden se llega (propuesta de Claude, por aprobar; mapa en `orden-ciudades.png`)
+### En qué orden se llega (al dueño le vale más o menos, 26 de diciembre; mapa en `orden-ciudades.png`)
 
-**Es el orden recomendado, no una puerta cerrada.** Se puede ir a cualquiera cuando quieras; lo que cambia es lo duro que es el camino hasta ella. Vale también como orden para construirlas. Todas van después de las cuatro zonas de Hollowmere y de la capital.
+**Del dueño:**
+
+- **No hay puertas cerradas ni barreras invisibles.** Si alguien quiere ir a la planta la primera, puede. Lo único que frena es la dificultad.
+- **Primero los elementos básicos y luego los derivados,** hasta donde se pueda. Alguno se escapará y no pasa nada.
+- **El hielo, difícil de alcanzar al principio:** es un derivado y está demasiado cerca. Por ejemplo, con enemigos muy duros en el camino. Si a alguien se le ocurre y llega, llega.
+- **Cada ciudad tiene que darte algo de su elemento:** un sitio donde practicarlo, una magia especial o lo que sea. Sin decidir qué.
+- **El viento es la especial:** es la que vuela, y no hace falta que siga la norma.
+- **No tiene sentido que a la isla solo se suba desde la ciudad del rayo.** Los alados tratan con más sitios, así que tiene que haber más maneras. Se piensa cuando toque.
+
+**El orden recomendado, que vale también para construirlas** (de Claude, cambiado con lo anterior). Todas van después de las cuatro zonas de Hollowmere y de la capital.
 
 | | Ciudades | Por qué aquí |
 |---|---|---|
-| 1 | Hielo y Tierra | Las dos están cerca de lo que ya conoces: el hielo, río arriba de Rimewater; la tierra, junto al camino de la piedra. La carta te lleva de una a la otra |
-| 2 | Agua y Planta | Se llega en barco por el golfo, desde los muelles de la capital. Para el agua hace falta el libro de los monjes de la marisma. De la planta sale la madera |
-| 3 | Fuego y Arena | El este, rodeando las montañas por el norte. Dependen de lo que hiciste en la Forja y con el ave de Stormcrag, y son vecinas |
-| 4 | Rayo y Viento | Los dos secretos más oscuros. Desde el rayo se sube a la isla, y para entenderla ayuda haber visto el pueblo de los desterrados, detrás del desierto |
-| 5 | Acero y vapor | Necesita la tierra, el agua y la arena, y cambia el mapa entero |
+| 1 | Tierra y Agua | Dos básicos, los más cercanos a la capital y al camino de la piedra. Para el agua hace falta el libro de los monjes de la marisma |
+| 2 | Fuego y Arena | El este. Un básico y, al lado, su vecina. Dependen de lo que hiciste en la Forja y con el ave de Stormcrag |
+| 3 | Planta y Hielo | Dos derivados. A la planta se va en barco por el golfo; al hielo, por un camino muy duro. Los goliats de la tierra ya te han hablado de él |
+| 4 | Rayo y Viento | Un derivado y la especial. Para entender la isla ayuda haber visto el pueblo de los desterrados, detrás del desierto |
+| 5 | Acero y vapor | Dos derivados en uno. Necesita la tierra, el agua y la arena, y cambia el mapa entero |
 
 - **Acero y vapor empieza pronto y acaba la última.** La ves pasar desde el principio, y puedes subir y conocer a las dos mitades mucho antes de poder resolver nada.
-- **Tu pueblo, entre la 1 y la 2.** Se funda con el tercer rango. Empieza con la madera de las chabolas, y cuando pide más llegas a la planta.
-- **La madera llega en barco:** el pueblo de la luz y el bosque de la planta dan al mismo golfo, así que estar lejos deja de ser un problema. El pueblo oscuro está entre árboles y no la necesita de fuera.
+- **La carta entre el hielo y la tierra vale en los dos sentidos** (Claude): si llegas antes a la tierra, es un goliat joven quien te pide que les digas a los suyos que está bien, porque él ha dado su palabra de no escribir.
+- **Tu pueblo** se funda con el tercer rango, hacia la 1. Empieza con la madera de las chabolas.
+- **La madera llega en barco** (Claude, por aprobar)**:** el pueblo de la luz y el bosque de la planta dan al mismo golfo, y los leñadores la venden sin que hayas entrado en la ciudad. El pueblo oscuro está entre árboles y no la necesita de fuera.
 
 ### Las misiones de cada ciudad: la forma (dueño, 26 de diciembre)
 
