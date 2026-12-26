@@ -45,10 +45,10 @@ Propuesta de Claude:
 ## Si ganan los buenos (dueño, 26 de diciembre)
 
 - **También se tiene que notar.** Sobre todo en que conquistáis la fortaleza de donde venían los malos, y pasa a ser **como una segunda torre de los magos buenos.**
+- **Se renueva entera.** Hoy es un castillo en ruinas con catacumbas (Gallows Crag), y los malos se conformaban con ellas. Los buenos contratan a gente de la ciudad: levantan el castillo de nuevo, y abajo tiran paredes y construyen. Es el mismo sitio y parece otro muy distinto.
 
 Propuesta de Claude:
 
-- **Es Gallows Crag,** con sus catacumbas: la misma casa del Círculo, con otra gente, otra luz y las salas de abajo abiertas. En parte, lo que hicieron ahí se queda a la vista: no se tapa.
 - **Al revés, en el lado oscuro,** la torre de los buenos podría caer también. Sin decidir.
 - **El barrio destrozado de la capital** se reconstruye con ayuda de los sitios a los que ayudaste.
 
