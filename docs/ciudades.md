@@ -311,7 +311,7 @@ Propuesta de Claude, por aprobar:
 - **Acabe como acabe, hay madera para tu pueblo** (dueño): sin ella no se podría mejorar ni construir. Lo que cambia es de quién viene. El conflicto de los leñadores está aprobado (dueño, 26 de diciembre).
 - **Propuesta de Claude, por hablar:** antes de resolver nada, los leñadores ya te venden madera. Su pueblo está fuera del bosque y se llega sin entrar en la ciudad.
 
-### La ciudad del viento, por dentro (al dueño le gusta la idea, 26 de diciembre; boceto en `ciudad-viento.png`)
+### La ciudad del viento, por dentro (aprobada, 26 de diciembre; boceto en `ciudad-viento.png`)
 
 - **Una isla grande en el centro y tres alrededor, en triángulo** (dueño), con alguna islita muy pequeña suelta. Está hecha para quien vuela: sin puentes ni escaleras, y con torres a las que se entra por arriba. Al que va a pie le recuerda a cada paso que allí sobra.
 - **Entre un trozo y otro hay corrientes de viento.** Tú no vuelas: cruzas con ellas o conjurando un paso, como en los abismos de Stormcrag.
@@ -325,10 +325,17 @@ Propuesta de Claude, por aprobar:
   - **Puedes encontrarte a alguno suelto** en las ciudades por las que pasa la isla.
   - **Dónde** (propuesta de Claude, en `continente-boceto.png`): en los acantilados del este, detrás del desierto. Nadie pasa por allí, la isla sí, por encima, en cada vuelta, y los que llegan a vender son los vulpinos y la gente serpiente de la ciudad de la arena.
 - **Algunos de sus hijos vuelan** (propuesta de Claude): en el pueblo se mezclan familias que arriba nunca se habrían casado. En la isla nadie lo sabe.
-- **Objetivo final: que la isla deje de esconder a los suyos y vuelvan los que echó** (el cómo, sin definir):
-  - **Se cuenta y se acepta:** vuelven los de abajo, se quitan las telas y se hacen puentes de verdad. Con el tiempo puede subir gente de otras razas.
-  - **Guardas el secreto:** las familias nobles te lo pagan y te reciben de invitado. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
-  - **Los de abajo suben a la fuerza,** con tu ayuda: se quedan con la isla, y los nobles que no lo aceptan se van o caen.
+- **Objetivo final: que la isla deje de esconder a los suyos y vuelvan los que echó.** Tres finales aprobados (dueño); se definen bien cuando toque hacerlos:
+  - **Se reconcilian,** con tu ayuda: dejan de echar gente, vuelven los de abajo y se hacen puentes de verdad. Se fían un poco más y comercian más con el mundo.
+  - **Siguen siendo unos elitistas:** guardas el secreto, y de los de fuera solo te dejan subir a ti. Siguen echando gente, y la isla está más vacía cada vez que vuelves.
+  - **Los de abajo suben a la fuerza,** con tu ayuda, y derrocan a los que mandan. Se parece al primero, pero sin reconciliación. **Por decidir:** qué pasa con los que ya estaban arriba. Matarlos, probablemente no.
+
+**Las islas perdidas (idea del dueño, 26 de diciembre; cuántas y qué hay, sin definir):**
+
+- **Hace muchos años era un archipiélago flotante mucho más grande.** Con el tiempo, al construir tanto o por lo que sea, las islas más pequeñas se fueron soltando de la principal y se perdieron.
+- **Se han quedado en ciertos puntos del recorrido,** sin conexión con la ciudad.
+- **Solo se llega desde la ciudad del viento, cuando pasa por allí.** Así, que la isla se mueva no cambia solo lo que tiene debajo: según dónde esté, puedes ir a sitios a los que no se llega de otra forma.
+- **Propuesta de Claude, por hablar:** desde el suelo se ve su sombra, como la de la ciudad, pero esta no se mueve nunca. Es la pista de que arriba hay algo, mucho antes de poder subir. Y en cada una, lo que había el día que se soltó.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
