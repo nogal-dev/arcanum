@@ -11,17 +11,26 @@ Idea del dueño, 24 de diciembre. **Muy para el futuro: sin diseñar ni construi
 
 ## Cómo cambia según tu lado (dueño, 26 de diciembre)
 
-**Que el ser de debajo de la capital sea la misión final no está decidido.** Le parece bien como misión muy grande, y hablándolo le va encontrando sentido como final. En todo caso, **el final cambia según seas de los buenos o de los malos:**
+**Aprobado como plan general:** «este plan es el bueno». El ser de debajo de la capital es el final, que **cambia según seas de los buenos o de los malos.** Lo marcado como propuesta es detalle, para cuando toque.
+
 
 - **Con los magos buenos:** haces una serie de misiones que acaba en la capital. Los magos malos lo despiertan y tú acabas con él.
 - **Con los malos:** eres tú quien lo invoca, para acabar con la defensa de la capital y adueñaros de ella. **Se la quedan, no la destruyen** (decidido).
 - **Lo despiertan con el círculo que hay bajo la ciudad.**
+- **En el lado malo, el ataque lo haces tú.** Noctis lo estaba preparando; al ocupar su lugar, el plan pasa a ser tuyo y eres tú quien lo lleva a cabo. Por eso quien domina después la capital eres tú.
 
 Propuesta de Claude:
 
 - **Es la misma noche vista desde los dos lados.** Los mismos sitios y la misma gente, con los papeles cambiados. Se nota el espejo y se aprovecha casi todo lo construido.
 - **Quien quiere destruirla es el ser:** los magos malos creen que les va a obedecer y no obedece a nadie. En el lado oscuro, la última pelea es dominarlo antes de que no quede nada que gobernar.
 - **Los corrompidos de la Iglesia** (`religion.md`) ayudan a abrir el círculo. En el lado bueno son el traidor de dentro; en el malo, tus aliados.
+
+## Después del final mandas tú, en los dos lados (dueño, 26 de diciembre)
+
+- **Un final malo de verdad.** En muchos juegos ganas, tienes todo el poder y no puedes hacer nada con él. Aquí la partida sigue y el poder se usa.
+- **En el lado malo gobiernas la capital;** en el bueno eres el Gran Maestro, con la fortaleza conquistada.
+- **Los dos sitios cambian poco a poco,** y en parte según lo que decidas.
+- **Pocas decisiones, y que cambien algo de verdad.** No es otro pueblo que construir: para eso ya está el tuyo (`asentamiento.md`).
 
 ## La capital después, si te la quedas (ideas del dueño, 26 de diciembre)
 
@@ -39,7 +48,7 @@ La partida sigue después del final, así que la ciudad se rediseña por partes 
 Propuesta de Claude:
 
 - **Los que huyen llegan a otros sitios:** a Hollowmere, a la marisma, a las ciudades de los elementos. Te los encuentras allí y saben quién eres.
-- **Mandas tú, así que algo decides:** si se abre el barrio donde están encerrados, cuánto se le cobra al mercado o a quién se le da la zona rica. Pocas decisiones, y que cada una se vea en la calle.
+- **Qué podrías decidir:** si se abre el barrio donde están encerrados, cuánto se le cobra al mercado o a quién se le da la zona rica. Que cada una se vea en la calle.
 - **Dibujarla cambiada no es problema** (dueño): la ciudad se compone pieza a pieza, y se vuelve a componer con otras.
 
 ## Si ganan los buenos (dueño, 26 de diciembre)
@@ -49,6 +58,8 @@ Propuesta de Claude:
 
 Propuesta de Claude:
 
+- **Por etapas:** primero andamios y obreros, luego las torres en pie y con luz. Los obreros pueden ser gente que conoces.
+- **Qué podrías decidir:** a qué se dedica lo de abajo (escuela, enfermería o cárcel para magos oscuros), o si se admite a los del Círculo que se rindieron.
 - **Al revés, en el lado oscuro,** la torre de los buenos podría caer también. Sin decidir.
 - **El barrio destrozado de la capital** se reconstruye con ayuda de los sitios a los que ayudaste.
 
