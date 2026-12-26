@@ -42,7 +42,14 @@
 - **La capital no puede estar tan arrinconada contra la cordillera** ni tan lejos de todo. No tiene que ir en el centro, y casi mejor que no; le gustan los sitios que dan a mar abierto.
 - **Stormcrag es parte de la cadena principal,** sin estar al fondo del todo.
 
-**Segundo boceto, propuesta de Claude, sin aprobar:** `continente-boceto.png`. Las distancias no son de verdad.
+**Al segundo boceto le convence más** (dueño, 26 de diciembre), con estos cambios, ya puestos en el tercero:
+
+- **Cuatro ciudades juntas en el este eran demasiadas.** El rayo se va arriba a la izquierda.
+- **El fuego y la arena, cerca:** la del fuego en la linde, entre el desierto y las montañas del camino de ceniza por el otro lado.
+- **Acero y vapor viaja** (abajo, «La ciudad que viaja»).
+- **El mapa no está vacío entre las ciudades.** Si hay mucho espacio entre dos sitios, ahí hay una zona. El desierto es una zona, además de su ciudad.
+
+**Tercer boceto:** `continente-boceto.png`. Las distancias no son de verdad.
 
 | Sitio | Dónde |
 |---|---|
@@ -50,18 +57,40 @@
 | Capital | Noreste de Hollowmere, donde un río ancho sale a un gran golfo. Los muelles dan al este, a ese río, y la puerta del oeste a la Torre del Alba |
 | Tu pueblo de la luz | En el fondo del golfo, a mitad del camino de la piedra |
 | Agua | En el fondo del golfo, delante de la capital: en el mar, no en un lago |
-| Acero y vapor | En la orilla sur del golfo |
-| Fuego, arena y rayo | Al este del volcán, seco, hasta la costa |
+| Acero y vapor | Da vueltas entre la cantera, unas montañas grandes al este de ella y la orilla sur del golfo |
+| Fuego | Al otro lado de las montañas del camino de ceniza, donde empieza el desierto |
+| Arena | En el desierto, al este |
+| Rayo | Arriba a la izquierda, entre la cordillera y la costa del norte: un salar en alto. Las tormentas del mar chocan ahí con las montañas |
 | Hielo y tierra | En la cordillera del oeste, al norte de Stormcrag |
 | Planta | Suroeste, detrás de Gallows Crag; por allí pasa el río del pueblo oscuro |
 | Viento | Da la vuelta y pasa por la ciudad del rayo |
 
+- **La punta del noreste está libre,** y la de la planta queda cerca del principio: o el bosque es peligroso y se entra tarde, o se mueve. Sin decidir.
 - **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
 - **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
 
+### La ciudad que viaja (idea del dueño, 26 de diciembre)
+
+**La de acero y vapor es una ciudad mecánica que se mueve entre zonas.** Va a las montañas a por mineral y vuelve al mar a por agua, que necesita para enfriarse. Puede salir en varios mapas, uno cada vez: la encuentras en uno y más tarde en otro. Su forma puede cambiar según dónde esté: sacando mineral, cogiendo agua o de viaje.
+
+Propuesta de Claude:
+
+| Dónde | Cómo está |
+|---|---|
+| En las montañas | Clavada al suelo, abierta por un lado, con taladros y cintas de mineral. Los hornos a tope |
+| De viaje | Plegada: casas recogidas, calles más estrechas, puentes levantados. Hay sitios cerrados y otros que solo se abren entonces |
+| En el mar | Desplegada, con mangueras y tomas de agua, y niebla de vapor por todas partes. Baños y mercado |
+
+- **Es lo contrario de la isla.** La del viento pasa callada y nadie la explica. Esta se oye antes de verse: tiembla el suelo, hay humo en el horizonte, y deja huellas enormes en las zonas por las que ha pasado. Las huellas dicen hacia dónde va.
+- **Se puede viajar en ella:** subes en la cantera y bajas en el golfo.
+- **Nunca se va contigo dentro sin avisar,** ni te deja a medias una misión.
+- **La Forja:** la gente que la reabre llega con la ciudad (`zona-ceniza.md`).
+- **El lado oscuro:** pesa muchísimo y no se aparta. Lo que esté en su camino, sea un campo o un pueblo, lo aplasta.
+- **Al hacer las zonas de esa parte,** dejar un hueco grande y llano donde quepa.
+
 ### Las parejas
 
-Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesitan:** hielo y tierra comparten montaña; fuego y arena, el vidrio y la cerámica; rayo y viento, la parada.
+Solo se comparte ciudad en acero y vapor. Las demás son **vecinas que se necesitan:** hielo y tierra comparten montaña; fuego y arena, el vidrio y la cerámica; rayo y viento, la parada. La de acero y vapor es la excepción: no tiene vecinas fijas.
 
 ### La sombra
 
