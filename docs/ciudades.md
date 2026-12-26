@@ -244,11 +244,23 @@ Propuesta de Claude, por aprobar:
 - **Varios grupos de casas, cada uno alrededor de su pozo,** con dunas en medio. Calles estrechas bajo toldos de colores.
 - **Las dunas tapan y destapan siempre las mismas calles.** Por eso cada casa tiene dos puertas, la de la calle y la del tejado: con la calle tapada se anda por encima y se entra por arriba.
 - **Vulpinos y gente serpiente,** y unos pocos nobles dracónidos, dueños de los pozos que aguantan. El agua se compra desde que dejó de llover, hace cuarenta años, y casi todos les deben dinero.
-- **En el boceto, por aprobar:** el pozo grande está dentro de los muros de los nobles, y varios de los otros, secos.
+- **Del boceto, aprobado también:** el pozo grande está dentro de los muros de los nobles, y varios de los otros, secos.
 - **Objetivo final: que el agua vuelva a ser de todos** (el cómo, sin definir). Cambia según lo que hiciste con el ave de Stormcrag:
   - **La soltaste:** llueve y los pozos se llenan, pero los nobles siguen diciendo que son suyos.
   - **Sigue atada:** hay sed de verdad, y puedes volver a soltarla.
   - **Entregaste el pollo:** no volverá a llover nunca, y hay que repartir lo poco que queda.
+
+### La ciudad del agua, por dentro (propuesta de Claude, por aprobar; boceto en `ciudad-agua.png`)
+
+- **Calles rectas que siguen más allá de la cúpula.** Al encoger ha ido dejando fuera barrios enteros. La gente del agua sigue viviendo allí, en el agua; los humanos han tenido que irse metiendo hacia el centro.
+- **Calles de agua en alto, sobre arcos** (los acueductos que `capital.md` guardaba para esta ciudad). La gente del agua entra y va por ellas nadando, por encima de los que andan.
+- **En el centro, una torre** donde los magos sostienen la cúpula por turnos, día y noche.
+- **Se llega en una campana de bronce** que baja con una cadena desde la isla del puerto y atraviesa la cúpula.
+- **Por qué no han pedido ayuda:** creen que los monjes que hicieron el hechizo murieron todos cuando se hundió el Archivo. Tú conoces a los de la ermita.
+- **Objetivo final: decidir qué pasa con la cúpula** (el cómo, sin definir), con el libro de los monjes:
+  - **Arreglarla:** vuelve a su tamaño y los barrios de fuera se secan. Los dos pueblos siguen juntos, y siempre tendrá que haber magos sosteniéndola.
+  - **Dejarla apagarse,** con todos los humanos ya arriba: se quedan en las islas, y abajo la ciudad es solo de la gente del agua. Se acaban los turnos.
+  - **Si no haces nada,** sigue encogiendo.
 
 ### Los finales de Tierra y de acero y vapor: aparcados (dueño, 26 de diciembre)
 
