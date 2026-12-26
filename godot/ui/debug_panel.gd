@@ -304,6 +304,15 @@ func _ready() -> void:
 	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
 	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
 	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
+	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
+	var grow := HBoxContainer.new()
+	grow.add_theme_constant_override("separation", 8)
+	box.add_child(grow)
+	grow.add_child(_label(tr("The windy mountain (a trial)")))
+	for q in [["The meadow", Vector2(30, 92)], ["Under the cloud", Vector2(34, 63)], ["In the cloud", Vector2(12, 52)], ["Over the cloud", Vector2(18, 34)], ["The bridges", Vector2(19, 24)], ["The top", Vector2(28, 5)]]:
+		grow.add_child(_button(tr(q[0]), func():
+			close()
+			world.enter_zone("gale", q[1] * Heights.TILE)))
 	# the floors above the capital's houses (v0.114): your room, the belfry before and after Ottar's bell
 	var urow := HBoxContainer.new()
 	urow.add_theme_constant_override("separation", 8)

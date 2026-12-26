@@ -133,7 +133,7 @@ class Window:
         d, at, way = s.distance(poly); lines = [(poly[i], poly[(i + 1) % len(poly)]) for i in range(len(poly))]; k_ = []
         cw = turned(poly) != hill                              # (the low side is to the right of the way it goes)
         for a, b in lines: L = math.dist(a, b) or 1; nx, ny = -(b[1] - a[1]) / L, (b[0] - a[0]) / L; k_.append((nx + ny) / math.sqrt(2) * (1 if cw else -1))
-        ins = np.asarray(s.mask(poly)) > 0; d = np.where(ins != hill, d, -d) - shift; base = face_depth(drop); m = (d > -.35) & (d < 1.9)
+        ins = np.asarray(s.mask(poly)) > 0; d = np.where(ins != hill, d, -d) - shift; base = face_depth(drop); m = (d > -.35) & (d < (min(1.9, FAR - shift) if shift else 1.9))      # (further off than FAR nothing is measured)
         if part: m &= (way >= part[0]) & (way < part[1])
         for c, down, half in gaps:
             p = s.part(c[0] - 9, c[1] - 9, c[0] + 9, c[1] + 9)

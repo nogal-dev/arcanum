@@ -268,7 +268,8 @@ static func update(dt: float, zone: Zone) -> void:
 		# those of the mud before the lighthouse, that go to any light of yours (v0.127)
 		if Beacon.drawn(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
-		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) * (ArtifactData.DARK_NEAR if Artifacts.dark() else 1.0) and Q.hp > 0:
+		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) * (ArtifactData.DARK_NEAR if Artifacts.dark() else 1.0) * Peaks.notices(e.position) and Q.hp > 0 \
+				and absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) < PeaksData.TOO_HIGH:
 			e.aggro = true
 			for o: Enemy in Run.E:
 				# (a camp has its own alarm: world/bandits.gd)

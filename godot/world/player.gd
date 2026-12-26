@@ -35,6 +35,8 @@ var running := false
 var edge_t := 0.0
 ## Leaping over a terrace's parapet: from, to and how far along (0 to 1); {} when you are not.
 var hop := {}
+## Falling through the cloud (Peaks.falling); {} when you are not.
+var drop := {}
 ## Where you aim, in world coordinates.
 var aim := Vector2.ZERO
 ## What you want to do this frame (set by the world from the input, or by tests).
@@ -84,6 +86,7 @@ func _ready() -> void:
 	cs.shape = c
 	add_child(cs)
 	_look = Node2D.new()
+	_look.name = "Look"
 	add_child(_look)
 	_belt = Node2D.new()
 	_belt.scale = Vector2.ONE * SPR
@@ -183,6 +186,7 @@ func holding(form: String) -> bool:
 func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	max = Rules.max_hp()
 	max_mana = Rules.max_mana()
+	if Peaks.falling(self, dt): return
 	var mv := move
 	var dir := mv.normalized()
 	var moving := mv != Vector2.ZERO
@@ -206,7 +210,9 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var thrown := Vector2(kx, ky).length() > 250
 	# over a terrace's parapet, down to the street
 	if over != null and (thrown or edge_t >= HeightData.EDGE_HOLD): hop = {"from": position, "to": over, "t": 0.0, "h": Storeys.height(self)}
+	Peaks.may_fall = true
 	if out: velocity = Heights.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)[0]
+	Peaks.may_fall = false
 	# the Sky Spire's edges (v0.71) stop you the same way: push on, dash or be blown, and you fall to the floor below
 	velocity = Spire.gate(zone, position, velocity, dt, r, thrown or edge_t >= HeightData.EDGE_HOLD)
 	velocity = Deep.gate(zone, position, velocity, dt, r)
@@ -221,7 +227,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	elif hop.is_empty(): move_and_slide()
 	else: _hopping(dt)
 	var fell := Storeys.came_down(self, was, out, from) if hop.is_empty() and not rowed else 0
-	if fell >= 1: land(fell)
+	if fell >= 1 and not Heights.in_void(zone, position): land(fell)
 	var decay := exp((-1.6 if ice else -7.0) * dt)
 	kx *= decay
 	ky *= decay
@@ -279,10 +285,10 @@ func _hopping(dt: float) -> void:
 	_look.scale = Vector2.ONE
 
 
-## You came down a cliff: a fall of n levels hurts (HeightData.FALL), dash or not.
-func land(n: int) -> void:
+## You came down a cliff: a fall of n levels hurts (HeightData.FALL), dash or not. hurts: how much, if something else says it.
+func land(n: int, hurts := -1.0) -> void:
 	edge_t = 0.0
-	var dmg := Heights.fall_damage(n, max)
+	var dmg := Heights.fall_damage(n, max) if hurts < 0 else hurts
 	Run.ring(x, y, 26 + 10 * n, Color("#c8b89a"), .35)
 	Sight.hear(position, SightData.FALL * n)
 	if dmg <= 0 or Artifacts.soft_fall(): return

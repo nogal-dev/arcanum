@@ -2,6 +2,21 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.141: la montaña en pequeño
+
+**Qué trae:** un mapa de prueba, solo desde el panel F1, para ver si funciona lo que el Risco del Vendaval necesita: diez alturas, peñas sueltas con puentes de cuerda, la nube y las rachas de viento. No forma parte del juego.
+
+**Lo que decidí yo:**
+- Caer de cuatro alturas o más quita el 60 % de la vida. Caer al vacío desde las peñas quita lo mismo, pero nunca te mata.
+- La criatura que cae al vacío desaparece y cuenta como vencida. Los jefes y las que vuelan no caen.
+- Las cuerdas de los puentes te sujetan: de un puente no te tira el viento.
+- Hay una racha cada doce segundos. Se resguarda uno detrás de una roca, de un tronco o al pie de una pared.
+- Dentro de la nube ves unas cuatro casillas, y las criaturas también te notan desde más cerca.
+
+**Lo que me deja dudas:** si arriba del todo el viento empuja demasiado y si doce segundos es mucho o poco. Hay que jugarlo.
+
+**De prestado:** las paredes y las rampas son las de la cantera, y los puentes los dibuja el código. El Cartógrafo todavía no ha hecho las piezas de esta zona.
+
 ## v0.140: la lava obedece una sola regla
 
 **Qué trae:** pongas donde pongas un muro en el cauce, la lava se para, se amontona y sale por lo más bajo. Si el muro está justo por debajo de una hondonada, se va por ella. Si te has pasado, una parte salta por encima y sigue bajando hasta que la enfríes o le pongas otro muro. El cauce está redibujado como una zanja con orillas.

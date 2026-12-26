@@ -5,8 +5,9 @@ class_name HeightData
 
 ## How long you push against an edge before you jump down (a dash jumps at once).
 const EDGE_HOLD := .4
-## Damage of a fall, as a share of maximum health, by how many levels you fall (0, 1, 2, 3).
-const FALL := [0.0, 0.0, .15, .35]
+## Damage of a fall, as a share of maximum health, by how many levels you fall (0, 1, 2, 3, and
+## four or more, v0.141).
+const FALL := [0.0, 0.0, .15, .35, .6]
 ## A creature pushed off an edge is stunned a moment on landing (resisted by elites and bosses, as all control).
 const FALL_STUN := .6
 ## How long a fall takes on screen.

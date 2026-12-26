@@ -119,7 +119,9 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
 	var was := Storeys.height(self)
 	var out := Storeys.outdoors(self)
+	Peaks.may_fall = tier != "boss" and not Spire.flyer(self)
 	if out: velocity = Heights.gate(zone, position, velocity, dt, r, shove.length() > 120)[0]
+	Peaks.may_fall = false
 	# the Sky Spire's edges (v0.71): walkers stop at them unless thrown; flyers cross the air
 	if not Spire.flyer(self): velocity = Spire.gate(zone, position, velocity, dt, r, shove.length() > 120)
 	if not Tide.swims(self): velocity = Tide.gate(zone, position, velocity, dt, r, shove.length() > 120)
@@ -127,6 +129,9 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var from := position
 	move_and_slide()
 	var fell := Storeys.came_down(self, was, out, from)
+	if Peaks.on() and Heights.in_void(zone, position):
+		Peaks.gone(self)
+		return
 	if fell >= 1:
 		var dmg := Heights.fall_damage(fell, max)
 		if dmg > 0: Combat.deal(self, dmg, Color("#e8dcc0"), true)

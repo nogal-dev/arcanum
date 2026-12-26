@@ -114,6 +114,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Archive.lay(self, zone)
 	Tide.lay(zone)
 	Vale.lay(zone)
+	Peaks.lay(zone)
 	Bandits.lay_camp(zone)
 	Guild.lay_tower(zone)
 	Settle.lay(zone)
@@ -162,6 +163,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	RuneTrial.lay(zone)
 	player.position = at
 	player.hop = {}
+	player.drop = {}
 	Storeys.put(player, 0)
 	player.kx = 0
 	player.ky = 0
@@ -379,6 +381,7 @@ func _physics_process(dt: float) -> void:
 	AshSecrets.update(dt)
 	Herd.update(dt)
 	QuarrySecrets.update(dt)
+	Peaks.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.

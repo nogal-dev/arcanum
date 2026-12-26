@@ -182,11 +182,11 @@ Los dos se recargan con tu magia, como la campanilla.
 - **Las cuatro zonas tienen su noche grande** (bandidos, marea, lava y tormenta). Esta se distingue en que la traes tú y eliges cuándo. Si cansa, es la que se puede hacer más corta.
 - *(Resuelta si la Aguja se queda cerrada hasta decidir: ver abajo.)* **Quien ya haya acabado la Aguja** en una partida vieja encontrará la corriente abierta: al soltar al ave, vuela en el momento. Sin plazo no hay preparación, así que habría que avisarle antes.
 
-## Cómo se monta (propuesto, 26 de diciembre)
+## Cómo se monta (aprobado, 26 de diciembre)
 
 La historia, los finales, las misiones y los secretos no cambian. Esto es lo que falta para construirla y lo que ha cambiado alrededor desde el plan.
 
-### Cambios que propone Claude
+### Cambios de Claude, con el visto bueno del dueño para empezar
 
 1. **Las rachas son de ella.** Cada vez que el ave tira de la cadena, aletea, y ese golpe de viento baja por la montaña. Ata la mecánica a la historia y pone el viento por delante del rayo: lo primero que se nota al entrar es el prado que se tumba, y después el trueno. Más fuertes cuanto más arriba. La Calma está al abrigo, y allí te dicen que ese viento «es de siempre».
    - Suelta: se acaban las rachas y queda un viento seguido hacia el este.
@@ -217,7 +217,7 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 
 | Versión | Qué trae |
 |---|---|
-| **v0.141** | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
+| **v0.141** (hecha) | La prueba: diez alturas, peñas, puentes, la nube y las rachas, en un mapa pequeño desde F1 |
 | **v0.142** | El mapa entero, con el nombre nuevo en todo lo que lee el jugador |
 | *(plan)* | Las misiones escritas al detalle, como en las otras zonas |
 | **v0.143** | El espejo robado, la cría y la luz por la nube |

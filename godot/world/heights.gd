@@ -17,9 +17,14 @@ class_name Heights
 ## cut. From above you stop at the lip; from below, at the foot of the face; and whoever goes over slides down it to the foot.
 ## A hill is the same the other way round ("up": a level more inside), and may be a cliff only along its first edges ("hard": how
 ## many): the rest of its outline is a gentle side you walk up and down without noticing (the marsh's, v0.122).
+## A mountain (the Galecrag, v0.141) says the height of each of its outlines ("lv", the last one a point is in counts), how much ground
+## each stretch's wall takes up ("walls", 0 where nobody gets to it), and which is the drop ("void"): nobody stands there, and whoever
+## goes over falls through the cloud (world/peaks.gd). A way over the drop is a bridge: along it you are as high as its nearer end.
 ## links (tools/carto/reach.py): for each square, whether a creature can walk to the one on its right (1) and below it (2).
 
 const TILE := 48.0
+## The level of the drop.
+const VOID := -1
 
 
 static func has(zone: Zone) -> bool: return zone != null and zone.map.get("heights") != null
@@ -57,7 +62,7 @@ const NEAR := 110.0
 static func _outlines(zone: Zone) -> Dictionary:
 	var h: Dictionary = zone.map.heights
 	if h.has("_cuts"): return h._cuts
-	var o := {"up": [], "soft": false, "polys": [], "walls": [], "edges": [], "near": {}, "lv": {}}
+	var o := {"up": [], "soft": false, "polys": [], "walls": [], "edges": [], "near": {}, "lv": {}, "sets": [], "ways": {}}
 	for c in h.cuts:
 		var q := PackedVector2Array()
 		for i in range(0, c.pts.size(), 2): q.append(Vector2(c.pts[i], c.pts[i + 1]))
@@ -65,6 +70,9 @@ static func _outlines(zone: Zone) -> Dictionary:
 		o.polys.append(q)
 		o.walls.append(float(c.wall))
 		o.up.append(c.get("up", false))
+		o.sets.append(int(c.lv) if c.has("lv") else null)
+		if c.get("void", false): continue
+		var walls: Array = c.get("walls", [])
 		var hard := int(c.get("hard", q.size()))
 		if hard < q.size(): o.soft = true
 		var side := -1.0 if Geometry2D.is_polygon_clockwise(q) else 1.0
@@ -75,13 +83,16 @@ static func _outlines(zone: Zone) -> Dictionary:
 			var n := (b - a).normalized().orthogonal() * side
 			var mid := (a + b) / 2
 			if Geometry2D.is_point_in_polygon(mid + n * 2, q) == o.up[k]: n = -n      # (toward the low side)
+			var wall: float = float(c.wall) if walls.is_empty() else float(walls[i])
+			if not walls.is_empty() and wall <= 0: continue
+			var far := NEAR + maxf(0, wall - 60)
 			var e: int = o.edges.size()
-			if i < hard: o.edges.append([a, b, n, k])
-			var box := Rect2(a, Vector2.ZERO).expand(b).grow(NEAR)
+			if i < hard: o.edges.append([a, b, n, k, wall])
+			var box := Rect2(a, Vector2.ZERO).expand(b).grow(far)
 			for y in range(int(box.position.y / TILE), int(box.end.y / TILE) + 1):
 				for x in range(int(box.position.x / TILE), int(box.end.x / TILE) + 1):
 					var m := Vector2(x + .5, y + .5) * TILE
-					if m.distance_to(Geometry2D.get_closest_point_to_segment(m, a, b)) > NEAR + TILE * .71: continue
+					if m.distance_to(Geometry2D.get_closest_point_to_segment(m, a, b)) > far + TILE * .71: continue
 					var s := Vector2i(x, y)
 					if not o.near.has(s): o.near[s] = PackedInt32Array()
 					if i < hard: o.near[s].append(e)
@@ -95,7 +106,10 @@ static func _cut_lv(zone: Zone, p: Vector2) -> int:
 	var far: bool = not o.near.has(s)      # (away from every edge, the whole square is on one level)
 	if far and o.lv.has(s): return o.lv[s]
 	var n := int(zone.map.heights.top)
-	for i in o.polys.size(): if Geometry2D.is_point_in_polygon(p, o.polys[i]): n += 1 if o.up[i] else -1
+	for i in o.polys.size():
+		if not Geometry2D.is_point_in_polygon(p, o.polys[i]): continue
+		if o.sets[i] != null: n = o.sets[i]
+		else: n += 1 if o.up[i] else -1
 	if far: o.lv[s] = n
 	return n
 
@@ -126,7 +140,33 @@ static func way_at(zone: Zone, p: Vector2) -> int:
 ## The level under a point; 0 in a zone without heights. In a half square, the corner triangle is the lower level.
 static func level(zone: Zone, p: Vector2) -> float:
 	if not has(zone): return 0.0
-	return float(_lv_at(zone, p))
+	var n := _lv_at(zone, p)
+	if n == VOID and bridge_at(zone, p) >= 0: return float(roundf(along(zone, p)))
+	return float(n)
+
+
+## The bridge over the drop that is under a point, or -1.
+static func bridge_at(zone: Zone, p: Vector2) -> int: return way_at(zone, p) if _lv_at(zone, p) == VOID else -1
+
+
+## Is there nothing under this point?
+static func in_void(zone: Zone, p: Vector2) -> bool:
+	return has(zone) and cut_(zone) and _cut_lv(zone, p) == VOID and way_at(zone, p) < 0
+
+
+## How high a point is with the slope of its stairs or bridge counted in: 2.4 is almost halfway up from the second height.
+static func along(zone: Zone, p: Vector2) -> float:
+	if not has(zone): return 0.0
+	var i := way_at(zone, p) if free_(zone) else -1
+	if i < 0: return float(_lv_at(zone, p))
+	var q: Array = zone.map.heights.ways[i]
+	var foot := Vector2(q[0], q[1])
+	var head := Vector2(q[2], q[3])
+	var up := foot.direction_to(head)
+	if not zone.map.heights.has("_ends"): zone.map.heights["_ends"] = {}
+	var ends: Dictionary = zone.map.heights["_ends"]
+	if not ends.has(i): ends[i] = [float(_lv_at(zone, foot - up * 12)), float(_lv_at(zone, head + up * 12))]
+	return lerpf(ends[i][0], ends[i][1], clampf((p - foot).dot(up) / foot.distance_to(head), 0, 1))
 
 
 static func _lv_at(zone: Zone, p: Vector2) -> int:
@@ -254,7 +294,7 @@ static func _cut_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, d
 		var k: int = e[3]
 		var q := Geometry2D.get_closest_point_to_segment(p, e[0], e[1])
 		var d := p.distance_to(q)
-		var stop: float = o.walls[k] + r * .5
+		var stop: float = e[4] + r * .5
 		if d > stop + r + v.length() * dt or way_at(zone, q) >= 0: continue
 		if not inside.has(k): inside[k] = Geometry2D.is_point_in_polygon(p, o.polys[k]) != o.up[k]      # (on the low side)
 		if inside[k]:
@@ -266,7 +306,8 @@ static func _cut_gate(zone: Zone, p: Vector2, v: Vector2, dt: float, r: float, d
 			var n: Vector2 = (q - p) / d if d > .5 else e[2]
 			var vn := v.dot(n)
 			if vn <= 0 or d - vn * dt >= r: continue
-			if drop and not zone.bad_step(q + n * (stop + 4), r * .8):
+			# (nobody goes over into the drop but whoever can fall into it: Peaks)
+			if drop and (Peaks.may_fall if in_void(zone, q + n * 8) else not zone.bad_step(q + n * (stop + 4), r * .8)):
 				fall = 1
 				continue
 			v -= n * (vn - maxf(0, (d - r) / dt))
