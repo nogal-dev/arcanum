@@ -48,7 +48,7 @@ func _data() -> void:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill", "letter"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:
@@ -204,8 +204,9 @@ func _read(which: Array) -> void:
 		for d in range(8).map(func(k): return Vector2.from_angle(k * PI / 4) * (40 if p.get("storey", 0) == 0 else 32)):
 			Storeys.put(Run.P, p.get("storey", 0))
 			Run.P.position = at + d
+			Run.fight = 0
 			await t.step(4)
-			if Run.P.position.distance_to(at + d) < 14 and Run.talk_to == ("secret:chest" if p.get("chest", false) else "paper:" + p.id):
+			if Run.P.position.distance_to(at + d) < 14 and Run.talk_to == ("smoke:letter" if p.id == "letter" else "secret:chest" if p.get("chest", false) else "paper:" + p.id):
 				free = true
 				break
 		t.check(free, "%s: you can stand by it, and the button reads it (%s, %s)" % [p.id, Run.talk_to, (Run.P.position / T).snapped(Vector2.ONE * .1)])

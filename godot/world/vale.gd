@@ -6,7 +6,7 @@ extends Node2D
 
 const DIR := "res://assets/cinder/"
 ## The springs that blow: seconds from one time to the next, how long it lasts, how high (in units). The same order as the map's.
-const JETS := [[17.0, 4.2, 210.0], [7.0, 1.6, 90.0], [9.0, 1.8, 100.0], [8.0, 1.5, 84.0], [11.0, 2.0, 110.0], [8.6, 1.6, 92.0]]
+const JETS := [[17.0, 4.2, 210.0], [7.0, 1.6, 90.0], [9.0, 1.8, 100.0], [8.0, 1.5, 84.0], [11.0, 2.0, 110.0], [8.6, 1.6, 92.0], [7.6, 1.7, 150.0]]
 const WARN := 1.6                     # it bubbles this long before
 const PUFF := 5.0
 const FAR := 1300.0
@@ -159,10 +159,12 @@ func _steam() -> void:
 			_blob(_air, p + Vector2(h * 60 + sin(b * 2.0) * r * .5, -up * .8 - h * 50), r * (.7 + 1.2 * h), Color(STEAM, .30 * sin(h * PI) * fade))
 	var s := Vector2(ash.smoke[0], ash.smoke[1])
 	if _near(s):
-		for b in 9:
-			var h := fmod(t / 7.0 + b / 9.0, 1.0)
-			var at := s + Vector2(h * 74 + sin(h * 6 + b) * 5, -h * 92)
-			_blob(_air, at, 6 + 26 * h, Color(.36, .33, .33, .42 * sin(minf(1, h * 1.25 + .08) * PI)))
+		for b in 14:
+			var h := fmod(t / 9.0 + b / 14.0, 1.0)
+			var at := s + Vector2(h * h * 130 + sin(h * 6 + b) * 5, -h * 230)
+			# (he burns damp wood, so that it shows)
+			_blob(_air, at + Vector2(4, 6), 10 + 34 * h, Color(.1, .09, .1, .34 * sin(minf(1, h * 1.25 + .08) * PI)))
+			_blob(_air, at, 9 + 32 * h, Color(.86, .84, .82, .62 * sin(minf(1, h * 1.25 + .08) * PI)))
 	var l := Vector2(ash.lake[0], ash.lake[1])
 	if _near(l):
 		for b in 14:      # sparks over the lake

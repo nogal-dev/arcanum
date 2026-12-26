@@ -64,6 +64,25 @@ HALLS = {
             ('potionRack', 4.4, 17, dict(r=2)), ('potionRack', 7.4, 17, dict(r=2)), ('potionRack', 10.4, 17, dict(r=2)), ('potionRack', 13.4, 17, dict(r=2)),
             ('crate', 16, 17, {}), ('stairsWoodRail', 22.6, 12.4, dict(w=2, h=4, r=2, dir='down')), ('potionRack', 18, 11, {}), ('desk', 18.2, 17, dict(r=2)), ('barrel', 17.1, 17, {}),
         ]),
+    # Under Vegahonda (v0.135, docs/zona-ceniza-misiones.md, secret A): four houses with the lava gone cold in the street between them. The first
+    # is where Aldous lives; from the second on, everything is as they left it that night. vega.py puts the cold lava round them.
+    'vega': dict(
+        size=(38, 29),
+        rooms=[(3, 9, 9, 8, 'b'), (15, 8, 9, 8, 'b'), (16, 19, 8, 7, 'b'), (27, 17, 8, 9, 'b')],
+        gaps=[(12, 12, 2, 'v'), (15, 12, 2, 'v'), (18, 16, 2, 'h'), (18, 19, 2, 'h'), (24, 22, 2, 'v'), (27, 22, 2, 'v')],
+        soot=[(4.9, 10.6, .8, 5), (6.4, 11.6, .4, 9)],
+        things=[
+            # Aldous's: the old kitchen, with his whole life in it
+            ('stove', 6, 9, {}), ('kitchenCounter', 8, 9, dict(w=3)), ('jug', 9, 9, {}), ('strawBed', 3, 14, dict(h=2)), ('chest', 3, 16, {}), ('rugRound', 6, 12, dict(w=3, h=3)), ('tround', 7, 13, {}), ('bowl', 7, 13, {}), ('anvil', 10, 16, {}), ('tongs', 9, 16, {}), ('coal', 7, 16, {}), ('coal', 6, 16, {}),
+            # the table laid for six
+            ('tsq', 17, 11, dict(w=4, h=2)), ('chair', 17.9, 10, {}), ('chair', 19.2, 10, {}), ('chair', 17.9, 13, dict(r=2)), ('chair', 19.2, 13, dict(r=2)), ('chair', 16, 11.5, dict(r=3)), ('chair', 21, 11.5, dict(r=1)),
+            *[('dish', x, y, dict(meal=m)) for x, y, m in ((17.9, 10.9, 'stew'), (19.2, 10.9, 'stew'), (17.9, 12.1, 'stew'), (19.2, 12.1, 'stew'), (16.95, 11.5, 'stew'), (20.15, 11.5, 'stew'))], ('jug', 18.7, 11.5, {}),
+            ('stove', 16, 8, dict(off=True)), ('cupboard', 19, 8, {}), ('cauldron', 18, 8, {}), ('dresser', 15, 9, dict(r=3)), ('barrel', 15, 15, {}), ('sacks', 16, 15, {}), ('coatRack', 22, 15, dict(r=2)), ('shelf', 20, 15, dict(w=2, r=2)),
+            # the beds, made
+            ('bed', 16, 19, dict(h=2)), ('nightstand', 17, 19, {}), ('bed', 21, 19, dict(h=2)), ('bed', 23, 19, dict(h=2)), ('nightstand', 22, 19, {}), ('spinningWheel', 17, 25, {}), ('wardrobe', 19, 25, dict(r=2)), ('chest', 16, 25, {}), ('stool', 22, 25, {}),
+            # and the farmers' house, whose door gave onto the street
+            ('fireplace', 28, 17, dict(w=2, off=True, lit=False, efo='dormant')), ('tsq', 29, 20, dict(w=2)), ('chair', 28, 20, dict(r=3)), ('chair', 31, 20, dict(r=1)), ('dresser', 34, 20, dict(r=1)), ('loom', 32.6, 17, dict(w=2, h=2)), ('sacks', 27, 25, {}), ('sacks', 28, 25, {}), ('barrel', 29, 25, {}), ('bed', 27, 18.2, dict(h=2)),
+        ]),
     # The proving house: one long hall for the rams, with a stone to stand on, straw behind it both ways, and Stane's office.
     # The rams, their chains and the brass lines are Godot's (world/proving.gd); their places match data/proof_data.gd.
     'proof': dict(

@@ -138,6 +138,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Hermit.murmur(zone)
 	Flow.lay(self, zone)
 	Spout.lay(self, zone)
+	Smoke.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -294,6 +295,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Beacon.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Flow.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Spout.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Hermit.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Surge.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Knell.near(player.position)
@@ -362,6 +364,7 @@ func _physics_process(dt: float) -> void:
 	Hermit.update(dt)
 	Flow.update(dt)
 	Spout.update(dt)
+	Smoke.update(dt)
 	Herd.update(dt)
 	QuarrySecrets.update(dt)
 

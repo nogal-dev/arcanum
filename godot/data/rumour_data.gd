@@ -8,7 +8,7 @@ class_name RumourData
 ##
 ## A condition is one or several of these with "|" between them (any will do): "q:<quest>" taken, "done:<quest>",
 ## "chest:<rune chest>" opened, "zone:<id>" been there, "seal:<id>", "beast:<id>" met, "member:<guild>", "way:<id>" known,
-## "errand" (Brannoc's), "runes" (you can set them), "workshops" open, "mill" (you know who is under it), "end:<how it ended>".
+## "letter" (the one on the Cinder Road) found, "errand" (Brannoc's), "runes" (you can set them), "workshops" open, "mill" (you know who is under it), "end:<how it ended>".
 
 const T := 48.0
 
@@ -109,6 +109,17 @@ const RUMOURS := [
 		"look": "You climb to it by some steps, over Vegahonda's roofs. There's an old man sitting there, listening.",
 		"talk": {"hub": {"key": 0, "lines": ["The big spout on the Cinder Road has stopped. I used to tell the time by it.", "And the small ones? ... Boiling the whole blessed day. I shouldn't like to be underneath."]}},
 		"truth": [["q:spout", "True. An old man says it isn't dead, it's leaking."], ["done:spout", "True, and it's blowing again."]]},
+	{"id": "chimney", "title": "Smoke from a buried house", "place": "Cinder Road", "quest": "smoke",
+		"note": "On the Cinder Road there's a village under the ash, with nothing showing but its roofs. From one of the chimneys, every morning, there's smoke.",
+		"look": "It's past the hot springs, where the stakes begin. I'd look for the smoke, and then for a way down it.",
+		"talk": {"hub": {"key": 0, "lines": ["I came by Vegahonda early. One of the chimneys was smoking.", "Under all that? ... Nobody's lived there since before my father was born. You had the sun in your eyes."]}},
+		"truth": [["q:smoke", "True. He burns damp wood in the mornings, so that it shows."]]},
+	{"id": "gap", "title": "The stake that isn't there", "place": "Cinder Road", "when": "q:flow|done:flow",
+		"note": "In the row of stakes along the Cinder Road there's one missing. The grandmother drove it in somewhere else that year, and would never say where.",
+		"look": "Bess says that she came home from it with her skirt scorched. And that you could see the valley door from there.",
+		"say": {"bess": "There's one missing in the row, had you seen? That year Wenna's grandmother came home with her skirt scorched, and all she'd say was that you could see the valley door from there."},
+		"first": ["bess"],
+		"truth": [["letter", "True. It's on a ledge over the lava, with a letter that she never sent."]]},
 	{"id": "breath", "title": "A hill that breathes", "place": "Saltmarsh", "quest": "hermit", "when": "done:sinking",
 		"note": "There's a hill by the sea, in the south of the Saltmarsh, that breathes when the water is high.",
 		"look": "The breath comes out of a hole on top. Whatever does it must be underneath.",
@@ -226,6 +237,8 @@ const PAPERS := [
 		"text": "Brother,\n\nIf you find this, I've gone on to the tower. What we dug up was too heavy to carry and too strange to sell, so I left it on the flat rock west of the road, the one with steps cut into it. Nobody ever climbs up there.\n\nBring dry boots.\n\nYour sister"},
 	{"id": "novice", "rumour": "books", "zone": "archive1", "at": [22.4, 47.6], "kind": "note", "turn": .3, "from": "A page from a diary, in the Drowned Archive",
 		"text": "Eleventh day.\n\nBrother Anselm went down to the baths again after the last bell, with a lamp and no towel. An hour later he was back, with his hair dry.\n\nI have carried books down to those shelves myself. There is no need for so many books where people wash.\n\nI asked him. He said a mirror is for those who know how to look."},
+	{"id": "letter", "rumour": "gap", "zone": "cinder", "at": [204.98, 19.32], "kind": "note", "turn": -.3, "chest": true, "from": "A letter that was never sent, at the foot of a stake, over the Cinder Road",
+		"text": "Aldous:\n\nThis is the fourth time I've written it.\n\nOn the road they say that you opened it without looking at what was below. I say so too, when there are people. My eldest was on the second furnace that night. He came up the road at dawn with his boots smoking, and he had bread for his sister in his pocket.\n\nThe land can be ploughed again. Thank you.\n\nThis winter your people came to ask us for a roof, and I told them that there wasn't one. He was standing behind me when I said it. I don't know how to write that part.\n\n(It isn't signed.)"},
 	{"id": "furnace", "rumour": "channel", "zone": "forge1", "at": [18.4, 37.6], "kind": "note", "turn": -.2, "from": "A note on the ground, in the Ember Forge",
 		"text": "To whoever takes over the second furnace:\n\nDon't bother with the old channel. It's cut halfway, and the metal ends up all over the floor. It isn't worn out. I saw the foreman break it himself, with a sledgehammer, the night before he left.\n\nNobody breaks what leads nowhere."},
 	{"id": "fortieth", "rumour": "rod", "zone": "spire1", "at": [42.5, 69.6], "kind": "note", "turn": .15, "from": "A page from a diary, in the Sky Spire",

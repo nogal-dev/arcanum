@@ -27,6 +27,7 @@ static func now(id: String) -> String:
 		HermitData.QUEST: return Hermit.now()
 		FlowData.QUEST: return Flow.now()
 		SpoutData.QUEST: return Spout.now()
+		SmokeData.QUEST: return Smoke.now()
 		HerdData.QUEST: return Herd.now()
 	return Foundry.now()
 

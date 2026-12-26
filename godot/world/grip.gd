@@ -350,6 +350,7 @@ static func _outline(k: Dictionary) -> PackedVector2Array:
 
 ## It bursts up out of the ground, and settles.
 static func draw_rock(ci: CanvasItem, p: Vector2, r: float, k: float, ground: bool) -> void:
+	if k < .1: return      # (not there yet: nothing to fill)
 	var R := r * 1.16 * k
 	if ground:
 		for q in 9: ci.draw_circle(p + Vector2.from_angle(q * TAU / 9 + r) * R * (1.02 + .16 * Effects.hh(q + r)), 5 * k * r / 29, Color("#5a4c3e"))

@@ -115,7 +115,12 @@ static func _throws(i: int) -> void:
 			w.hit[i].append(P)
 			P.hp = maxf(1, P.hp - P.max * SpoutData.HURTS)
 			Run.txt(P.x, P.y - 18, str(roundi(P.max * SpoutData.HURTS)), Color("#ff8080"))
-			_fly(P, (P.position - at).normalized() if P.position.distance_to(at) > 1 else Vector2.DOWN, SpoutData.THROWS)
+			if i == SmokeData.VENT:      # (this one is at the foot of a wall, and there is only one way to go)
+				if Grip.busy(): Grip.let_go()
+				P.hop = {"from": P.position, "to": Smoke.sq(SmokeData.LANDS), "t": 0.0, "h": Storeys.height(P)}
+				Run.shake = maxf(Run.shake, 5.0)
+				Sound.play("hit_water", P.position, 0, .8)
+			else: _fly(P, (P.position - at).normalized() if P.position.distance_to(at) > 1 else Vector2.DOWN, SpoutData.THROWS)
 	for e in Run.E.duplicate():
 		if e.hp <= 0 or e.trouble != "" or w.hit[i].has(e) or e.position.distance_to(at) > far + e.r * .6: continue
 		w.hit[i].append(e)

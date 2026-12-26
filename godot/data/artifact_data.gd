@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -43,6 +43,10 @@ const ITEMS := {
 		"does": "{key} rings it: whoever is near stops what they were doing and loses you for a couple of seconds. Hit one, and that one wakes up. Your spells fill it as they land, and it only rings when it's full.",
 		"story": "For one monk who never heard the big one, because he was reading. He always looked up for this.",
 		"from": "Cuthbert gave it to me, at the hermitage."},
+	"bellows": {"name": "The pocket bellows", "c": "#c8864a",
+		"does": "A perfect dodge lets out a breath of air that throws back whoever is close to you.",
+		"story": "For lighting a fire with one hand while you hold something in the other. It has the mark of the Forge, and a child's teeth in one corner.",
+		"from": "It was on a nail, behind a door that nobody is going to open."},
 	"shell": {"name": "The shell", "c": "#e8b8a0",
 		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",
 		"story": "They say you hear the sea in a shell. In this one you hear what the sea has kept.",

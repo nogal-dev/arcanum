@@ -77,8 +77,8 @@ const MORNING := "Morning. The well gives a dry bucket: the heat has drunk it."
 
 const W_COME := "Come with me a moment. It isn't far. There's something I want you to see."
 const W_STAKES := {
-	"done": "Look at them, along the road. Each one is from one spring. My grandfather put the first where the ash had got to, over there by the buildings with no doors. The next year, here. The next, here.",
-	"lost": "The field's gone, so there's no hurry. Look at them, along the road. Each one is from one spring. My grandfather put the first where the ash had got to, over there by the buildings with no doors. The next year, here. The next, here."}
+	"done": "Look at them, along the road. Each one is from one spring. My grandmother put the first where the ash had got to, over there by the buildings with no doors. The next year, here. The next, here.",
+	"lost": "The field's gone, so there's no hurry. Look at them, along the road. Each one is from one spring. My grandmother put the first where the ash had got to, over there by the buildings with no doors. The next year, here. The next, here."}
 const W_STAKES2 := "This one is mine, from this year. Behind it there's my wall, and behind my wall there's my field, and behind my field, my kitchen. ... I've got next year's cut already. I don't know where to drive it in."
 const Q_THANKS := "Keep it dry. You'll need it (+{xp} experience)"
 const Q_WHAT := "And what will you do?"

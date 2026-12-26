@@ -2,6 +2,29 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.135: «El humo»: Aldous, la casa de abajo y el año que falta
+
+**Qué trae:** se puede bajar por la chimenea que humea en Vegahonda. Abajo vive Aldous, el capataz que abrió la puerta. Cuenta aquella noche y te pide que mires a qué altura está la lava. También están dos de los secretos de la zona: tres casas más detrás de su armario, con un artefacto (el fuelle de bolsillo), y la estaca que falta en la hilera, con la carta de la abuela, que se da a Aldous, a Wenna o a Bryn, o te la callas.
+
+**Lo que decidí yo:**
+- El plan no decía qué hacías para él, solo que te lo contaba. Le puse el encargo del poste de hierro con anillas, junto a la puerta del valle: hay una seca, como aquella noche. Paga 45, con los jornales de sus obreros.
+- Baja a tres casas y no a una: la mesa puesta para seis, los dormitorios y la casa de los labradores.
+- El segundo paso está lleno de ceniza. Lo abren el viento y el agua, o tus manos. Los demás elementos no hacen nada.
+- El fuelle de bolsillo: una esquiva perfecta echa atrás a quien tengas cerca. No hace daño.
+- A la repisa de la estaca solo se sube con el surtidor de abajo, que te quema y te lanza. No hay otra manera.
+- Con la carta, Aldous sube del brazo contigo y se queda sentado fuera para siempre. Wenna vuelve a poner la estaca en su agujero, y se ve. Con Bryn todavía no se nota nada: contará en la noche grande (v0.137).
+- Las estacas las puso la abuela, no el abuelo, como decía por error la v0.133. Corregido.
+- El temblor a golpes iguales, como de una máquina, se queda sin explicar a propósito.
+
+**Lo que me deja dudas:**
+- Aldous dice que la noche grande viene «pronto», y hasta la v0.137 no viene.
+- Si le das la carta a Wenna con el campo recién salvado, primero te ofrece dinero por el campo, y la carta sale la siguiente vez que le hablas.
+- El surtidor de la repisa quema casi una décima parte de tu vida. Con poca vida nunca te mata, pero no avisa.
+
+**Arreglado de paso:** el humo de la chimenea no se veía desde que se hizo el mapa (gris sobre gris), había una costura recta en el suelo junto a Vegahonda, y las piedras sueltas daban un error por dentro al aparecer.
+
+**De prestado hasta que lleguen las piezas del Cartógrafo:** Aldous, el poste con sus anillas, la carta y la puerta de los labradores.
+
 ## v0.134: los ceniceros, «Las cabras de la roca» y «El grande»
 
 **Qué trae:** el campamento del Camino de Ceniza ya tiene gente (Tansy, Joss y el viejo Odger) y dos misiones que se pueden hacer en cualquier orden. En una, la lava ha rodeado la roca donde pastaban seis cabras y hay que sacarlas; en la otra, el surtidor grande se ha parado y hay que tapar cuatro bocas pequeñas, o dejar una abierta. Los surtidores ya queman y lanzan, a ti y a las criaturas.

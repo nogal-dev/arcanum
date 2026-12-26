@@ -55,7 +55,7 @@ MESA = smooth([(140, 27), (146, 21), (156, 19), (163.6, 23), (163, 30), (155, 34
 ROCK = smooth([(184, 90), (188, 86.4), (193, 87.4), (194.6, 91.4), (190, 94.4), (185.4, 93.6)], 5, True); MOAT = grow(ROCK, 1.7); ARM = [(176.6, 80), (180.4, 83.4), (184, 87)]
 STAIRS = [((103.6, 76), (103.6, 78.8), 2.6), ((93.2, 88.6), (96.8, 88.4), 2.4)]      # up to each step of the springs: foot, top, wide
 POOLS = [(100, 86.8, 1.5, 'a'), (109.6, 87.8, 1.8, 'b'), (116.8, 87.4, 1.2, 'a'), (92.6, 84.6, 1.4, 'c'), (100.8, 95.3, .8, 'b'), (113.4, 93, .9, 'c')]
-VENTS = [(104.6, 87.6, 1.5), (98.6, 80.6, .75), (110.8, 80.8, .75), (106.4, 95, .75), (90.8, 89.6, .85), (95.2, 93.4, .75)]      # the great one, three that keep their time, the one that won't have you near, and the fourth of the small ones
+VENTS = [(104.6, 87.6, 1.5), (98.6, 80.6, .75), (110.8, 80.8, .75), (106.4, 95, .75), (90.8, 89.6, .85), (95.2, 93.4, .75), (203.4, 24.4, .8)]      # the great one, three that keep their time, the one that won't have you near, the fourth of the small ones, and the one that throws you up to the ledge
 TREE = (69, 79); SPRING = (29.6, 87); ROOTS = [(68, 81), (60, 88), (50, 95), (40, 90), (31.6, 87.4)]
 BOSS = (213, 79); BRIDGE = (178.1, 73.3, 22); FOUNT = (133, 76)
 CAMPED = (71, 56.4)                                               # beside the road, where three or four wagons fit round a fire: whoever travels stops here
@@ -180,8 +180,9 @@ def compose(files, at, tile, F):
     if x + w > 144:
         for i, q in enumerate(F.flows):
             d = up(q) + F_(7, 60 + i) * 9 + n1 * 1.6; m = np.clip((7.4 - d) * 5, 0, 1) * run(140, 150)
-            if m.max() <= 0: continue
-            s.light(1 - .35 * np.clip(1 - np.abs(d - 7.9) / .7, 0, 1) * (d > 7.4)); c = [(62, 58, 64), (47, 44, 51), (69, 62, 65), (53, 49, 58)][i]; s.over(('u' if i % 2 else 'c', c, .9), m, 70 + i); ropes = np.sin(d * 5.2 + F_(3, 80 + i) * 9 + n1 * 3); s.light(1 + m * (.13 * ropes * np.clip((s.field(6, 90 + i) - .3) * 4, 0, 1))); s.tint((112, 116, 140), m * np.clip(ropes - .72, 0, 1) * .55); s.light(1 + .22 * np.clip(1 - np.abs(d - 7.2) / .3, 0, 1) * m)
+            lip = np.clip(1 - np.abs(d - 7.9) / .7, 0, 1) * (d > 7.4) * run(136, 146)      # (it falls past the flow's own edge, so a tile may have only that)
+            if m.max() <= 0 and lip.max() <= 0: continue
+            s.light(1 - .35 * lip); c = [(62, 58, 64), (47, 44, 51), (69, 62, 65), (53, 49, 58)][i]; s.over(('u' if i % 2 else 'c', c, .9), m, 70 + i); ropes = np.sin(d * 5.2 + F_(3, 80 + i) * 9 + n1 * 3); s.light(1 + m * (.13 * ropes * np.clip((s.field(6, 90 + i) - .3) * 4, 0, 1))); s.tint((112, 116, 140), m * np.clip(ropes - .72, 0, 1) * .55); s.light(1 + .22 * np.clip(1 - np.abs(d - 7.2) / .3, 0, 1) * m)
     # the beds the lava came down before: sunk, crusted over
     for q, wide, much in ((F.side, 1.7, .62), (F.bed, 2.6, .9), (F.bed2, 2.3, .65)):
         d = up(q) + n1 * 1.5 + n2 * .3
@@ -195,9 +196,9 @@ def compose(files, at, tile, F):
             if d.max() < -2: continue
             for r0, c0, k in ((.95, (226, 176, 92), .55), (.6, (222, 122, 52), .75), (.28, (240, 222, 150), .8)): s.tint(c0, np.clip((d + r0 + n2 * .3) * 6, 0, 1) * (d < .05) * k)
             s.water(d, ('c', dict(a=(64, 176, 176), b=(104, 190, 160), c=(206, 170, 74))[c], .35), 130 + i, dict(a=(16, 104, 130), b=(36, 130, 120), c=(150, 98, 30))[c], (250, 240, 214))
-        for i, (a, b, r) in enumerate(VENTS):
-            g = np.hypot(X - a, Y - b) + n1 * .35
-            if g.min() < 5: s.tint((250, 244, 226), np.clip((r + .75 - g) * 4, 0, 1) * .85); s.tint((196, 120, 62), np.clip(1 - np.abs(g - r - .85) / .16, 0, 1) * .6); s.light(1 - .35 * np.clip(1 - np.abs(g - r - .12) / .2, 0, 1)); s.tint((22, 17, 17), np.clip((r - g) * 14, 0, 1))
+    for i, (a, b, r) in enumerate(VENTS):
+        g = np.hypot(X - a, Y - b) + n1 * .35      # (one of them is far from here, at the foot of the volcano)
+        if g.min() < 5: s.tint((250, 244, 226), np.clip((r + .75 - g) * 4, 0, 1) * .85); s.tint((196, 120, 62), np.clip(1 - np.abs(g - r - .85) / .16, 0, 1) * .6); s.light(1 - .35 * np.clip(1 - np.abs(g - r - .12) / .2, 0, 1)); s.tint((22, 17, 17), np.clip((r - g) * 14, 0, 1))
     s.light(1 + F_(13, 50) * .15 + F_(3.4, 51) * .07)
     # a spring that dried, and the roots that still go to it
     g = np.hypot(X - SPRING[0], (Y - SPRING[1]) * 1.1) + n1

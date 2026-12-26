@@ -266,6 +266,11 @@ func _ready() -> void:
 	box.add_child(arow4)
 	arow4.add_child(_label(tr("The big one")))
 	for q in [["The springs", "first"], ["With the quest", "asked"], ["Only one mouth left", "three"], ["The four stopped", "hot"], ["One that whistles", "whistle"]]: arow4.add_child(_button(tr(q[0]), func(): _spout(q[1])))
+	var arow5 := HBoxContainer.new()
+	arow5.add_theme_constant_override("separation", 8)
+	box.add_child(arow5)
+	arow5.add_child(_label(tr("The smoke")))
+	for q in [["By the chimney", "first"], ["Behind the cupboard", "below"], ["The iron post", "post"], ["Under the ledge", "ledge"], ["With the letter", "letter"], ["He has come up", "out"]]: arow5.add_child(_button(tr(q[0]), func(): _smoke(q[1])))
 	# the trial house (docs/pisos.md): two floors in one map
 	var frow := HBoxContainer.new()
 	frow.add_theme_constant_override("separation", 8)
@@ -301,6 +306,11 @@ func _ash(what: String) -> void:
 	close()
 	var at: Array = {"farm": [38, 55], "camp": [82, 26], "springs": [102, 74], "village": [136, 72], "bridge": [171, 70.6], "lake": [160, 92], "door": [222, 74], "gate": [222, 54], "north": [189, 12], "sea": [207, 103]}[what]
 	world.enter_zone("cinder", Vector2(at[0], at[1]) * Heights.TILE)
+
+
+func _smoke(what: String) -> void:
+	close()
+	Smoke.rehearse(world, what)
 
 
 func _herd(what: String) -> void:

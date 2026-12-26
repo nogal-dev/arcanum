@@ -111,6 +111,27 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_line(p.call(-.32, .33), p.call(.32, .33), DARK, .11 * s, true)
 			ci.draw_line(p.call(-.31, .33), p.call(.31, .33), BRASS.lightened(.2), .055 * s, true)
 			ci.draw_circle(p.call(0, .4), .06 * s, DARK, true, -1, true)
+		"bellows":
+			# a small pair of bellows: two boards of pear wood, the leather between them, and an iron nose
+			var board := PackedVector2Array()
+			for i in 17:
+				var g := lerpf(-2.5, 2.5, i / 16.0) + PI / 2
+				board.append(p.call(cos(g) * .25, .08 + sin(g) * .27))
+			board.append(p.call(-.055, -.24))
+			board.append(p.call(.055, -.24))
+			var skin := PackedVector2Array()
+			for q in board: skin.append(q + Vector2(.05, .05) * s)
+			ci.draw_line(p.call(0, -.2), p.call(0, -.45), DARK, .13 * s, true)
+			ci.draw_line(p.call(0, -.2), p.call(0, -.43), Color("#8f8a88"), .075 * s, true)
+			ci.draw_line(p.call(0, .3), p.call(0, .46), DARK, .13 * s, true)
+			ci.draw_line(p.call(0, .3), p.call(0, .44), Color("#a8703f"), .075 * s, true)
+			ci.draw_colored_polygon(skin, Color("#4a2c1c"))
+			_edge(ci, skin, s)
+			ci.draw_colored_polygon(board, Color("#c8864a"))
+			for i in 3: ci.draw_line(p.call(-.1 + i * .1, -.02 + absf(i - 1) * .04), p.call(-.1 + i * .1, .27 - absf(i - 1) * .05), Color("#a0652f"), .02 * s, true)
+			ci.draw_circle(p.call(0, .1), .06 * s, Color("#3a2114"), true, -1, true)
+			for i in 9: ci.draw_circle(p.call(cos(i * .69 + .3) * .205, .08 + sin(i * .69 + .3) * .225), .02 * s, Color("#ffd98a"), true, -1, true)
+			_edge(ci, board, s)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()

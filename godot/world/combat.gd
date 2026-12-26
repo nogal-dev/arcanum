@@ -340,6 +340,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Surge.is_stand_in(e):
 		Surge.hit(e, el, String(opts.get("form", "")))
 		return
+	if Smoke.is_stand_in(e):
+		Smoke.hit(e, el, str(opts.get("form", "")))
+		return
 	if Spout.is_stand_in(e):
 		Spout.hit(e, el, str(opts.get("form", "")))
 		return
@@ -645,6 +648,7 @@ static func dodged(el: String, form, perfect := false, who := "") -> void:
 	Run.P.mana = minf(Run.P.max_mana, Run.P.mana + Rules.char_stat("reflex"))
 	learn_by_facing(el, k)
 	if form: learn_by_facing(form, k)
+	if perfect: Smoke.puff()
 	Run.txt(Run.P.x, Run.P.y - 22, "Perfect dodge" if perfect else "Dodged", "#ffd76a" if perfect else "#cfe", perfect)
 
 
