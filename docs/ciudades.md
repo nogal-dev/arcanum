@@ -49,7 +49,7 @@
 - **Acero y vapor viaja** (abajo, «La ciudad que viaja»).
 - **El mapa no está vacío entre las ciudades.** Si hay mucho espacio entre dos sitios, ahí hay una zona. El desierto es una zona, además de su ciudad.
 
-**Quinto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
+**Sexto boceto:** `continente-boceto.png`. Las distancias no son de verdad.
 
 | Sitio | Dónde |
 |---|---|
@@ -57,12 +57,12 @@
 | Capital | Noreste de Hollowmere, donde un río ancho sale a un gran golfo. Los muelles dan al este, a ese río, y la puerta del oeste a la Torre del Alba |
 | Tu pueblo de la luz | En el fondo del golfo, a mitad del camino de la piedra |
 | Agua | En el fondo del golfo, delante de la capital: en el mar, no en un lago |
-| Acero y vapor | Da vueltas entre la cantera, unas montañas grandes al este de ella y la orilla sur del golfo |
+| Acero y vapor | Da la vuelta al anillo de Tierra, con cuatro paradas |
 | Fuego | Al otro lado de las montañas del camino de ceniza, donde empieza el desierto |
 | Arena | En el desierto, al este |
 | Rayo | Arriba a la izquierda, entre la cordillera y la costa del norte: un salar en alto. Las tormentas del mar chocan ahí con las montañas |
 | Hielo | En la cordillera del oeste, al norte de Stormcrag |
-| Tierra | **Separada del hielo** (dueño: una es muy fría y la otra, caliente, con enanos trabajando con lava). Propuesta: en las montañas grandes entre la cantera y el golfo, encima de la lava que viene del volcán y en mitad de la ruta de la ciudad de acero y vapor, que va allí a por mineral |
+| Tierra | **Separada del hielo** (dueño: una es muy fría y la otra, caliente, con enanos trabajando con lava). En un círculo de montañas cerrado, entre la cantera y el golfo (abajo, «El anillo de Tierra y el túnel») |
 | Planta | La punta del noreste, un bosque rodeado de mar, al otro lado del golfo |
 | Viento | Da la vuelta y pasa por la ciudad del rayo |
 
@@ -70,6 +70,21 @@
 - **Dos normas que salen de ahí** (dueño): no cerrar del todo zonas al jugador, y que levantar tu pueblo no signifique acabar con otra raza. El pueblo oscuro tiene sitio para crecer sin chocar con nadie.
 - **No obliga a tocar ningún mapa hecho:** cada zona conserva por qué lado se sale. Lo que cambia es que entre Stormcrag y el Alto hay mucho más camino, y ahí caben zonas nuevas.
 - **Si se aprueba,** cambian dos cosas ya escritas: el río de la capital acaba en el golfo y no en un lago (`zonas.md`, `capital.md`), y el mar de tu pueblo es ese golfo y no una costa del norte (`asentamiento.md`).
+
+### El anillo de Tierra y el túnel (idea del dueño, 26 de diciembre)
+
+- **Las montañas que rodean Tierra cierran del todo** y siguen hacia el sur en una cordillera que acaba en el volcán del camino de ceniza. De primeras, la ciudad está encerrada. Por el lado de Hollowmere son altísimas y no se cruzan. Cómo impedir que se suban, ya se verá.
+- **El túnel.** La cordillera cortaría el camino de la ciudad de acero y vapor, así que la gente de esa ciudad excavó un túnel enorme para pasar. Está **cerrado al paso:** es solo para ellos y para los de Tierra, porque por él se llega a sitios donde no se deja entrar. Por dentro conecta con la ciudad de Tierra.
+- **La otra entrada es un paso entre montañas por detrás,** en el lado del golfo y del pueblo de la luz.
+- **La ciudad de acero y vapor se para dentro del túnel,** y allí le llevan el mineral desde Tierra.
+- **Cuatro paradas, y el resto es ir en movimiento:** la cantera (piedra), el túnel (mineral), junto al desierto (de viaje) y el agua, algo más cerca del pueblo de la luz. Podría haber alguna más, pero no en todos los mapas.
+
+Propuesta de Claude:
+
+- **Tres maneras de pasar el túnel:** con permiso de una de las dos ciudades, a escondidas, o montado en la ciudad cuando lo cruza. La última es la más bonita: entras a oscuras, con toda la ciudad encendida, y se para dentro de la montaña.
+- **Cruzar el túnel lleva al este,** al fuego y al desierto, sin rodear el volcán. Por eso lo vigilan.
+- **El hueco entre el volcán y el mar del sur** queda abierto en el boceto: por ahí se pasaría al desierto sin túnel. Hay que decidir si se cierra.
+- **La lava** les llega a los enanos por debajo de esa misma cordillera, desde el volcán.
 
 ### La ciudad que viaja (idea del dueño, 26 de diciembre)
 
