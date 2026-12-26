@@ -111,6 +111,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var tower := BeaconTalk.talk(npc_id, n, close, reopen)
 	if not tower.is_empty(): return tower
+	var sea := SurgeTalk.talk(npc_id, n, close, reopen)
+	if not sea.is_empty(): return sea
 	var drowned := KnellTalk.talk(npc_id, n, close, reopen)
 	if not drowned.is_empty(): return drowned
 	var ice := WitchTalk.talk(npc_id, n, close, reopen)

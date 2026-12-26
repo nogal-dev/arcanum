@@ -727,7 +727,7 @@ static func update(dt: float) -> void:
 	w.fog = move_toward(w.fog, 1.0 if foggy_ else 0.0, dt / SinkingData.FOG_SECS)
 	if out(): _road(dt)
 	for m in Mates.list:
-		if m.kind != "person" or not SinkingData.CREW.has(m.id) or ReedNight.mode() != "" or Beacon.mode() != "": continue
+		if m.kind != "person" or not SinkingData.CREW.has(m.id) or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "": continue
 		if Run.people.has(m.id):
 			Run.people[m.id].at = m.position
 			Run.people[m.id].to = m.position

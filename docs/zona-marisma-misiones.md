@@ -203,6 +203,16 @@ La da Cuthbert, en la ermita, o empieza al encontrarla.
 
 ## 5. «La marea grande»
 
+**Construido en la v0.129.** Lo que ha cambiado al montarlo:
+
+- **Empieza al acercarte a la ventana,** sin tocarla, y solo cuando lo de la Bruja está resuelto y no tienes otra misión de noche a medias. La ventana ves cómo respira y despiertas ya en el dique: el camino de vuelta no se juega.
+- **El dique tiene 80 segundos.** Si no lo cierras, el mar pasa y la noche sigue. Tilde y Marl no luchan: si tienen algo encima, paran.
+- **La gente está en los postes del lado este,** que es a donde llega una barca desde el dique. Van en este orden, según quién siga vivo: Nessa, Gil, Corbin y Abel.
+- **Wystan se tira si vio el hielo con sus propios ojos** (si lo llevaste con la pipa o si ella lo ayudó delante de él), y si está: si le contaste lo de Lowen, se fue costa arriba esa noche. Que Sanna sepa la verdad no basta: nadie se mueve.
+- **El dinero,** 90 coronas, y el cinturón, los da Sanna por la mañana. Si el Archivo ya estaba acabado, no hay marea, pero el cinturón te lo da igual.
+- **De los artefactos que se usan con su botón solo cuelga uno,** porque comparten botón.
+- **Falta** que Wystan te pregunte desde cuándo sabías lo de Lowen.
+
 Empieza al acercarte a la ventana del Archivo con la Bruja ya resuelta. El agua tapa el cerco y el mar va hacia el pueblo. Con el agua tan alta, la barca llega a todas partes en un momento.
 
 1. **El dique,** roto por tres sitios. Lo tapas con lo que sujeta (tierra, arena, escarcha, acero, planta), o los salineros lo hacen con sacos mientras los cubres.
@@ -272,7 +282,7 @@ Cambio el que había: la marea grande va casi al final, porque en ella se nota t
 | **v0.126** (hecha) | La Bruja: su casa, la pelea y Wystan; sus dos artefactos |
 | **v0.127** (hecha) | El faro, con sus tres finales y sus dos artefactos |
 | **v0.128** (hecha) | La campana y la campanilla, con su botón |
-| **v0.129** | La marea grande, el rescate y el segundo gancho |
+| **v0.129** (hecha) | La marea grande, el rescate y el segundo gancho |
 | **v0.130** | La cueva, el casco y la caracola |
 
 ## Piezas nuevas que habría que pedir

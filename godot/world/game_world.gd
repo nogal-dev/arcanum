@@ -132,6 +132,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Witch.lay(self, zone)
 	Beacon.lay(self, zone)
 	Knell.lay(self, zone)
+	Surge.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -264,6 +265,7 @@ func _physics_process(dt: float) -> void:
 	_exits()
 	Run.talk_to = Witch.near(player.position) if Tide.aboard() else ""
 	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Knell.near(player.position)
+	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Surge.near(player.position)
 	if Tide.aboard() and Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	for n in zone.def.get("npcs", []):
 		if not Tide.aboard() and int(n.get("storey", 0)) == player.storey and not ZoneMarks.gone(n.id) and not Hush.helping(n.id) and player.position.distance_to(ZoneMarks.where(n)) < 60: Run.talk_to = n.id
@@ -283,6 +285,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "" and Lamps.on(zone): Run.talk_to = Lamps.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Witch.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Beacon.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Surge.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Knell.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Tide.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Portals.near(zone, player.position)
@@ -345,6 +348,7 @@ func _physics_process(dt: float) -> void:
 	Witch.update(dt)
 	Beacon.update(dt)
 	Knell.update(dt)
+	Surge.update(dt)
 	QuarrySecrets.update(dt)
 
 
@@ -378,6 +382,7 @@ func respawn() -> void:
 	if way.is_empty(): way = Sinking.wake_at(zone.id)
 	if way.is_empty(): way = ReedNight.wake_at(zone.id)
 	if way.is_empty(): way = Beacon.wake_at(zone.id)
+	if way.is_empty(): way = Surge.wake_at(zone.id)
 	if not way.is_empty():
 		enter_zone(way.zone, Vector2(way.x, way.y))
 		Run.toast(tr(way.get("say", SpireData.BACK)), Color("#cfe9ff"))
@@ -480,6 +485,7 @@ func _exits() -> void:
 		var held := OpenDoor.holds(ex)
 		if held == "": held = ReedNight.holds(ex)
 		if held == "": held = Beacon.holds()
+		if held == "": held = Surge.holds(ex)
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

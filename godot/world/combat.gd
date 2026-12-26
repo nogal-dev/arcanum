@@ -337,6 +337,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Cellar.is_stand_in(e):
 		Cellar.hit(e, el)
 		return
+	if Surge.is_stand_in(e):
+		Surge.hit(e, el, String(opts.get("form", "")))
+		return
 	if Witch.is_stand_in(e):
 		Witch.hit(e, el, String(opts.get("form", "")))
 		return

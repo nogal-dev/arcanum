@@ -30,7 +30,7 @@ static func mode() -> String: return w.mode if on() else ""
 ## The marsh is only what the quest puts in it (nothing else lives there tonight).
 static func taken(zone_id: String) -> bool: return zone_id == ReedData.ZONE and (night() or _eve)
 static func burnt(zone_id: String) -> bool: return zone_id == ReedData.ZONE and Save.d.get("reeds") is Dictionary and Save.d.reeds.get("burnt", false)
-static func lost(id: String) -> bool: return Save.d.get("reeds") is Dictionary and Save.d.reeds.get("drowned", []).has(id) or Beacon.fallen(id)
+static func lost(id: String) -> bool: return Save.d.get("reeds") is Dictionary and Save.d.reeds.get("drowned", []).has(id) or Surge.drowned(id) or Beacon.fallen(id)
 static func due() -> bool: return state() == "" and Sinking.state() == "done"
 static func seen() -> bool: return mode() == "night" and Bandits.alarmed(ReedData.CAMP)
 

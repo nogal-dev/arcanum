@@ -1122,14 +1122,17 @@ static func _belt() -> Array:
 		hook.draw_line(Vector2(Kit.px(16), y + Kit.px(3)), Vector2(hook.size.x - Kit.px(16), y + Kit.px(3)), Color(0, 0, 0, .2), Kit.px(24))
 		hook.draw_line(Vector2(Kit.px(16), y), Vector2(hook.size.x - Kit.px(16), y), Color("#6b4526"), Kit.px(24))
 		for k in [-9.5, 9.5]: hook.draw_dashed_line(Vector2(Kit.px(18), y + Kit.px(k)), Vector2(hook.size.x - Kit.px(18), y + Kit.px(k)), Color("#c79a62"), Kit.px(1.5), Kit.px(7))
-		var at := Vector2(c.x, y + Kit.px(30))
-		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#3a2c1c"), Kit.px(6), true)
-		hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#d2a24a"), Kit.px(3.4), true)
-		if not d.worn.is_empty(): ArtifactArt.draw(hook, d.worn[0], at + Vector2(0, Kit.px(52)), Kit.px(92), 0.0, .6, false))
+		var n := Artifacts.hooks()
+		for i in n:
+			var at := Vector2(c.x + (i - (n - 1) / 2.0) * Kit.px(150), y + Kit.px(30))
+			hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#3a2c1c"), Kit.px(6), true)
+			hook.draw_arc(at, Kit.px(11), -PI / 2, PI * .8, 24, Color("#d2a24a"), Kit.px(3.4), true)
+			if i < d.worn.size(): ArtifactArt.draw(hook, d.worn[i], at + Vector2(0, Kit.px(52)), Kit.px(92), 0.0, .6, false))
 	var left := [h2(T(ArtifactData.TITLE)), meta(T(PurseData.NOW).format({"c": Purse.say(Purse.coins())}) + " " + T(PurseData.CARRIED).format({"a": Purse.carries("life"), "b": Purse.carries("mana")})), hint(T(ArtifactData.HINT)), hook]
-	var cap := meta(T(A[d.worn[0]].name) if not d.worn.is_empty() else T(ArtifactData.EMPTY))
+	var cap := meta("  ·  ".join(PackedStringArray(d.worn.map(func(x): return T(A[x].name)))) if not d.worn.is_empty() else T(ArtifactData.EMPTY))
 	cap.horizontal_alignment = HORIZONTAL_ALIGNMENT_CENTER
-	left += [cap, h3(T(ArtifactData.HOOK))]
+	left += [cap, h3(T(ArtifactData.HOOK if Artifacts.hooks() < 2 else ArtifactData.HOOK_TWO))]
+	if Artifacts.hooks() > 1 and d.have.filter(func(x): return ArtifactData.USED.has(x)).size() > 1: left.append(hint(T(ArtifactData.USED_SAY)))
 	if d.have.is_empty(): return [page(left + [hint(T(ArtifactData.NONE))]), page([])]
 	if not d.have.has(book.gsel): book.gsel = d.worn[0] if not d.worn.is_empty() else d.have[0]
 	left.append(list(d.have.map(func(id): return li(id, T(A[id].name), T("on your belt") if d.worn.has(id) else "", Color(A[id].c)))))

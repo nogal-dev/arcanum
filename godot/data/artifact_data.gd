@@ -103,6 +103,10 @@ const TITLE := "What hangs from my belt"
 const HINT := "Artifacts change how you do things. They never make you hit harder."
 const EMPTY := "An empty hook."
 const HOOK := "One hook, for now."
+const HOOK_TWO := "Two hooks."
+## Those with a key of their own: only one of them hangs at a time.
+const USED := ["blind", "glass", "handbell"]
+const USED_SAY := "Only one of those you ring, light or look through hangs at a time."
 const HANG := "Hang it from the belt"
 const OFF := "Take it off"
 const HANGS := "It hangs from your belt."

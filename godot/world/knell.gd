@@ -44,7 +44,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {"world": world, "zone": zone, "bell": null, "tow": false, "loose": [], "t": 0.0, "went": 0.0, "came": 0, "up": false, "beat": 0.0, "rang": -9.0, "to": null, "wys": {}, "since": 0.0, "home": ""}
 	KnellArt.lay(zone)
 	if end() != "": return
-	if ReedNight.mode() != "" or Beacon.mode() != "": return      # (another night's work)
+	if ReedNight.mode() != "" or Beacon.mode() != "" or Surge.taken(zone.id): return      # (another night's work)
 	var d := _d()
 	var m := Mate.make("knell", sq(KnellData.BELL) if d.at.is_empty() else sq(d.at), null, 1)
 	m.kind = "cart"

@@ -2,6 +2,31 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.129: «La marea grande» (marisma, el rescate)
+
+**Qué trae:** una noche entera de un tirón. El dique roto por tres sitios, la gente agarrada a los postes, y la ola. El cinturón de barquero, con el segundo gancho.
+
+**Los finales:**
+- **Halla viva y Wystan de tu parte:** hiela el pueblo, se la lleva la ola y él se tira a por ella.
+- **Halla viva y nadie de su parte:** no se mueve nadie. Aparece dentro del Archivo, junto a la puerta, y sale contigo cuando lo acabas.
+- **Halla muerta:** nadie sujeta los pilotes y se van dos casas más.
+- Aparte, cada boquete abierto son dos casas bajo el agua, y quien no saques se ahoga para siempre.
+
+**Lo que decidí yo:**
+- Wystan solo se tira si vio el hielo con sus propios ojos. Que Sanna sepa la verdad no basta.
+- Si le contaste a Wystan lo de Lowen, esa noche no está. Decir la verdad te cuesta caro aquí, como en el plan.
+- Los artefactos con botón (farol ciego, cristal y campanilla) no pueden colgar dos a la vez.
+- Paga 90 coronas.
+
+**Lo que me deja dudas:**
+- El tiempo en el agua: remando recto se saca a los tres en unos 23 segundos, y el que menos aguanta tiene 32. A oscuras y buscando será más justo; hay que probarlo.
+- Si no haces nada en el dique, Tilde y Marl acaban solos con que les quites las criaturas. Puede ser demasiado fácil.
+- La ola es una escena que se mira, unos 18 segundos sin hacer nada.
+- Las casas bajo el agua son una mancha azul encima del dibujo; con la marea baja queda raro que haya hierba seca al lado. Pide pieza del Cartógrafo.
+- No tiene rumor, porque empieza sola.
+
+**En F1:** «La marea grande» (nueve comienzos).
+
 ## v0.128: «La campana hundida» (marisma, los monjes)
 
 **Qué trae:** los tres monjes de la ermita; la campana en la iglesia hundida, con cuatro toneles que se atan a mano; el remolque, con lo que vive en el agua detrás; Wystan, que sale a pedírtela; la campanilla, que es un artefacto que se usa; y una barca tuya.

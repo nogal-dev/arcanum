@@ -19,12 +19,16 @@ static func any() -> bool: return Save.d.get("artifacts") is Dictionary and not 
 static func worn(id: String) -> bool: return Save.d.get("artifacts") is Dictionary and Save.d.artifacts.worn.has(id)
 
 
+## How many hooks your belt has: one, until somebody gives you a better one (v0.129).
+static func hooks() -> int: return int(Save.d.artifacts.get("hooks", ArtifactData.HOOKS)) if Save.d.get("artifacts") is Dictionary else ArtifactData.HOOKS
+
+
 ## It is yours, and it hangs from your belt if there is a hook free.
 static func give(id: String) -> void:
 	if has(id): return
 	var d := _d()
 	d.have.append(id)
-	var free: bool = d.worn.size() < ArtifactData.HOOKS
+	var free: bool = d.worn.size() < hooks() and not (ArtifactData.USED.has(id) and d.worn.any(func(o): return ArtifactData.USED.has(o)))
 	if free: d.worn.append(id)
 	shown = {"id": id, "t": 0.0}
 	Sound.play("learn")
@@ -38,7 +42,9 @@ static func hang(id: String, on := true) -> void:
 	if not has(id) or Run.fight > 0: return
 	d.worn.erase(id)
 	if on:
-		while d.worn.size() >= ArtifactData.HOOKS: d.worn.pop_back()
+		# (one key, so one of those that are used)
+		if ArtifactData.USED.has(id): d.worn = d.worn.filter(func(o): return not ArtifactData.USED.has(o))
+		while d.worn.size() >= hooks(): d.worn.pop_back()
 		d.worn.append(id)
 
 
@@ -258,7 +264,7 @@ static func remember(p: Vector2) -> void:
 	if ArtifactData.SKY.has(Run.zone.id): _d().fire = {"zone": Run.zone.id, "x": p.x, "y": p.y}
 
 
-static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
+static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
 
 
 static func _look() -> void:

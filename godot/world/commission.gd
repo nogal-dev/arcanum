@@ -23,6 +23,7 @@ static func now(id: String) -> String:
 		WitchData.QUEST: return Witch.now()
 		BeaconData.QUEST: return Beacon.now()
 		KnellData.QUEST: return Knell.now()
+		SurgeData.QUEST: return Surge.now()
 	return Foundry.now()
 
 

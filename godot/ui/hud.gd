@@ -677,7 +677,7 @@ func _call() -> void:
 ## It waits while a call is showing, since the call points the way itself.
 func _beacon() -> void:
 	# (and to somebody of yours on the ground who won't get up alone)
-	for m in OpenDoor.calls():
+	for m in OpenDoor.calls() + Surge.calls():
 		var at := _screen_or_edge(m.position, 26)
 		if at[0]: continue
 		var u: Vector2 = (at[1] - size / 2).normalized()
