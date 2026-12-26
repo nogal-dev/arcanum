@@ -65,3 +65,37 @@
 **Ya decididos:** Hollowmere, el pueblo de los palafitos, La Calma, los leñadores, los desterrados, Vegahonda (enterrada) y tus dos pueblos.
 
 **Donde no pondría ninguno:** en la zona del acero, porque la ciudad los aplastaría; en la costa del vapor, que está muerta desde el principio; y cerca de la Estrella Hueca, porque nadie quiere vivir allí.
+
+## Lugares que no son pueblos
+
+**Lo que quiere el dueño (26 de diciembre):** que las neutrales no queden sosas ni el mundo parezca vacío. Sitios que visitar que no son pueblos: donde no vive nadie, o viven bandidos, o es algo pequeño. Sus ejemplos: las ruinas de un templo, un castillo abandonado, una posada de un par de casas en medio de un camino largo.
+
+**Propuesta de Claude, sin aprobar** (mapa en `mundo-lugares.png`). Solo qué es cada sitio y por qué está; las misiones y los premios, en casa.
+
+**La regla:** cada uno se reconoce de lejos, tiene una razón para estar ahí y algo que encontrar. Unos tres por zona, y que no sean del mismo tipo: uno con gente, uno abandonado y uno con peligro o raro.
+
+| | Zona | Lugar | Qué es |
+|---|---|---|---|
+| 1 | Llanos del oeste | La posada del camino | Dos casas y una cuadra, a mitad del tramo largo. Paran las compañías y se oyen rumores |
+| 2 | | El campo de batalla | Pelearon las dos torres hace mucho y la magia sigue ahí: un corro que aún arde, soldados de hielo que no se derriten, un rayo clavado en el suelo |
+| 3 | | Los molinos | Una fila en lo alto, con el viento que baja del Risco. Muelen para la comarca, menos el último: lo tienen bandidos |
+| 4 | Campiña de la capital | El monasterio de las viñas | De la Vela. Vive aquí el monje que hace licor, uno de los maestros de alquimia (`maestros.md`) |
+| 5 | | El pabellón de caza del rey | Junto al bosque. Cerrado casi siempre. Podría ser uno de los sitios de «El funeral» (`gremios-historias.md`) |
+| 6 | | El cementerio de la capital | Fuera de las murallas, con una llama y un guarda despierto toda la noche |
+| 7 | Camino de la piedra | La posada vieja | Vacía desde que se cortó el camino hace veinte inviernos. **La familia es la de la posada 1:** se fue adonde pasaban los carros |
+| 8 | | El peaje | Una torre a caballo del camino. Cobran bandidos: pagas, peleas o eres de los suyos |
+| 9 | Costa del norte | El castillo del acantilado | Medio caído al mar. En los retratos, siglo tras siglo, **el señor tiene siempre la misma cara:** es el viejo alquimista (`maestros.md`) |
+| 10 | | Las casas colgadas | Tres casas al borde. Bajan con cuerdas a por huevos y plumas |
+| 11 | | El templo de los dioses | En ruinas, y más viejo que la Vela. Nadie recuerda a quién se rezaba |
+| 12 | Costa de los pozos | El patio de las caravanas | Un muro alrededor de un pozo, donde duermen las caravanas y se mezclan todas las razas |
+| 13 | | La aldea del pozo ciego | Vacía: se quedó sin agua. La causa es el peso de la ciudad de acero, y se entiende mucho después (`ciudades.md`) |
+| 14 | | La playa de lo que cae | Al pie del acantilado cae lo que tira la isla del viento al pasar. Alguien lo recoge y lo vende: otra pista de la isla |
+| 15 | Bosque de la horca | El cruce de la horca | La que da nombre al bosque. Alguien sigue dejando flores |
+| 16 | | La casa con guardián | Una luz entre los árboles y una criatura en la puerta que no ataca: la maestra de invocar que tiene una de guardia (`maestros.md`) |
+| 17 | | El camino de los faroles | Postes de piedra, todos apagados, que van a la Estrella Hueca. Era el camino de los peregrinos (`religion.md`) |
+
+- **Hollowmere no lleva ninguno aquí:** los suyos se piensan al rehacerlo.
+- **El camino de la piedra lleva dos** porque ya tiene las huellas de la Andariega y tu pueblo.
+- **Los dos castillos no se repiten:** Gallows Crag está en una montaña y vive gente debajo; este está en el mar y parece vacío.
+- **Además, cosas sin nombre entre medias,** que no salen en el mapa: un carro volcado, un pozo, una tumba sola, un campamento de una noche. Unas cuentan algo y otras solo están.
+- **Algunos cambian con lo que haces:** si el camino de la piedra vuelve a abrirse, la familia de la posada puede volver a la vieja, y entonces la que se queda vacía es la otra.
