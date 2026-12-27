@@ -74,4 +74,4 @@ Si se pierde algún carro en la cuesta, hay menos paga y menos piedra para arreg
 
 ## Para el Cartógrafo (cuando se apruebe)
 
-Los carros hundidos con su carga, la báscula, el carromato, la casita con la ropa (varias), el jabalí y el mojón.
+Los carros hundidos con su carga, la báscula, la casita con la ropa (varias), el jabalí y el mojón.
