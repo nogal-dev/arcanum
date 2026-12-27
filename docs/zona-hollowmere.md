@@ -91,7 +91,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 - **Ese camino se ensancha** para los carros: une el del Risco con el de la marisma sin pasar por la plaza.
 - **Vacío,** quedan las rodadas, la hierba pisada y la ceniza. Es donde se espera a que pasen las horas.
 
-**Las piezas para el Cartógrafo,** en `zonas/pedido-hollowmere.md` (sin mandar todavía).
+**Las piezas para el Cartógrafo,** en `zonas/pedido-hollowmere.md` (encargadas el 27 de diciembre).
 
 ## Las misiones, separadas
 
@@ -373,3 +373,20 @@ Los seis vecinos (Tobin, Maren, Ysolde, Pell, Harl y Bram), las cuatro salidas, 
 - **Dos mapas en uno:** seco y con agua. La marisma ya sube y baja el agua sobre un mismo mapa, así que hay de dónde partir.
 - **La prueba del día y las sombras** (`tiempo.md`) está encargada en el Hollowmere de hoy. Vale para probar la técnica, pero no conviene pulirla ahí: ese mapa se va.
 - **El principio del juego está aquí:** lo que se rehaga lo ve todo el que empieza.
+
+## En qué orden se construye (propuesta de Claude)
+
+Cada paso deja el juego entero y jugable. Primero lo que ve quien empieza, y al final lo que pide haber jugado más.
+
+1. **El mapa, como está al empezar:** plaza, casas, prado, caminos, campo de los viajeros y las casas que se abren. Con todo lo que ya funciona hoy trasladado a su sitio nuevo: los seis vecinos, el rescate de Pell, la campana, las cuatro salidas, la lluvia y los de La Calma.
+2. **El principio:** «La noche de la mesa», los vecinos nuevos y los secretos que no dependen de nada (el campanario, la posada, el pozo, el fondo).
+3. **Los Apuntes** (`notas-mision.md`), que valen para todo el juego. Antes que las misiones siguientes, porque dos de ellas consisten en juntar lo que sabes.
+4. **El pueblo que se recupera:** lo que cambia con cada zona, casa por casa.
+5. **«Lo que se debe» y «Antes de que anochezca»,** que no piden nada nuevo al juego.
+6. **«No quedan habitaciones»,** con gente a la que escondes. Aprovecha cómo ven y oyen los forajidos de la cantera.
+7. **El lago:** el agua que sube, las barcas y la misión de Pell. Es lo más grande, y aprovecha la marea de la marisma.
+8. **La primera reunión de los Siete.** La última, porque recoge lo de las cuatro zonas.
+
+**La segunda reunión** espera a la capital. **Iskra y el gremio** entran cuando se hagan los aventureros: hasta entonces, el cuarto está cerrado.
+
+**Lo que hay que tocar en las otras zonas** (pequeño, y conviene apuntarlo allí): que se pueda averiguar la historia de cada una sin perder ninguna pista para siempre, y las frases de quien viene a sentarse.
