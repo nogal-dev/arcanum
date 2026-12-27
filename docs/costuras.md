@@ -51,8 +51,16 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 1. Marisma: quitar la nieve de su borde oeste.
 2. Marisma: alargar el arroyo de las salinas hasta su borde norte, en x 84.
 3. Risco: abrir el cauce seco desde el pie del barranco helado hasta su borde este, en y 187 de su mapa, con un puentecito donde cruza el camino empedrado.
+4. Risco y Rimewater: la sierra que los une (abajo).
 
-**Queda por ajustar al dibujarlas:** los tonos de hierba, y las paredes altas, que en los planos son una mancha gris. Entre Rimewater, el Risco, Las cuestas y el valle queda un hueco de 52 × 51 casillas que no es de ninguna: es sierra, y no se pisa.
+**Queda por ajustar al dibujarlas:** los tonos de hierba, y las paredes altas, que en los planos son una mancha gris. 
+
+**La sierra** (idea del dueño, 28 de diciembre; el trazado es propuesta de Claude). Dibujo: `zonas/sierra-risco.jpg`. La pared del sur del Risco subía y en Rimewater no había nada al otro lado. Es una sola montaña repartida entre cuatro mapas: la pared del Risco, la esquina de arriba a la derecha de Rimewater, la roca de Las cuestas y la del valle. El hueco de 52 × 51 casillas que no era de ninguna es su centro.
+
+- **En Rimewater:** al pie, de (149, 0) a (156, 14), (170, 24), (184, 34), (193, 45) y (200, 54). Cae hacia el sur con la cara alta y oscura de los límites. No toca el camino ni el campo de los viajeros. De las dos manadas de esa esquina, la de (177, 22) queda dentro y hay que moverla.
+- **En el Risco:** queda el primer escalón, y detrás la pared sube como límite (hoy son tres escalones claros, que parece que se suban).
+- **Al otro lado del camino,** la pared del oeste del Risco también acaba de golpe: la roca de arriba de Rimewater se alarga hasta x 122. Entre las dos queda un paso de unas 27 casillas, con el camino en medio, siempre a altura 3.
+- **No se sube:** es límite.
 
 ### Las alturas de los lados
 
