@@ -1,6 +1,6 @@
 # El mundo repartido: zonas, lindes y pueblos
 
-26 de diciembre. **Reparto aprobado por el dueño el 26 de diciembre.** Lo mirará más a fondo en casa, y lo que haya que cambiar se cambia. Es para acotar el mundo, no para construirlo ya. Lo del dueño y lo que propone Claude van aparte. Las distancias de los mapas no son de verdad.
+26 de diciembre. **Reparto aprobado por el dueño el 26 de diciembre, y ampliado a 25 zonas el 27** (abajo, «La ciudad y la mazmorra, aparte»). Lo mirará más a fondo en casa, y lo que haya que cambiar se cambia. Es para acotar el mundo, no para construirlo ya. Lo del dueño y lo que propone Claude van aparte. Las distancias de los mapas no son de verdad.
 
 ## Lo que quiere el dueño
 
@@ -52,12 +52,12 @@
 
 **Lo que vio el dueño:** los cuatro primeros elementos y el hielo tienen dos zonas, una con la mazmorra y otra con la ciudad, pero en planta, rayo, arena, acero y vapor parecía estar todo en el mismo sitio. Propone ampliar el mapa o recortar zonas.
 
-**De Claude, propuesta** (mapa en `mundo-ciudad-mazmorra.png`): **cada elemento tiene una zona salvaje, con su mazmorra, y su ciudad en otra parte.** El reparto aprobado no decía dónde iban las mazmorras de los derivados: era un hueco.
+**De Claude, aprobado por el dueño el mismo día** (mapa en `mundo-ciudad-mazmorra.png`): **cada elemento tiene una zona salvaje, con su mazmorra, y su ciudad en otra parte.** El reparto aprobado no decía dónde iban las mazmorras de los derivados: era un hueco.
 
 | Elemento | Zona salvaje, con la mazmorra | Ciudad | Qué cambia |
 |---|---|---|---|
 | Tierra, agua, fuego y viento | Cantera, marisma, ceniza y Risco | En su sitio de siempre | Nada |
-| Hielo | Rimewater | En el glaciar | Nada en el mapa. Rimewater no tiene mazmorra hoy: hay que pensársela |
+| Hielo | Rimewater | En el glaciar | Nada en el mapa. Rimewater no tiene mazmorra hoy: la propuesta está en `zona-rimewater.md` |
 | **Rayo** | **La sierra,** pegada a la cordillera, donde chocan las tormentas del mar | En el salar | La zona se parte en dos. No hace falta ampliar |
 | **Planta** | **El bosque viejo,** en la punta. Nadie corta ni vive allí, y se llega cruzando el de los elfos | En el bosque | La punta del noreste se alarga |
 | **Arena** | **El desierto hondo,** al sur | En las dunas | La costa del sureste se amplía hacia el sur |
