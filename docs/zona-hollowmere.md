@@ -102,7 +102,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 | **«Las siete sillas»** | **La misión principal** | Nada: empieza hablando con Tobin, al principio del juego. Avanza con cualquiera de las cuatro zonas, en cualquier orden |
 | **La recuperación del pueblo** | No es una misión. Pasa sola | Lo que hagas en cada zona |
 | **Cuatro misiones secundarias,** una por zona | Lo que trae a Hollowmere cada cosa que vuelve. «El lago» es solo una de ellas | Cada una, su zona. Ninguna hace falta para la principal |
-| **Una misión del propio pueblo:** «La noche de la mesa» (propuesta) | Para los primeros minutos | Nada, ninguna zona |
+| **Una misión del propio pueblo:** «La noche de la mesa» | Para los primeros minutos | Nada, ninguna zona |
 
 ## La misión principal
 
@@ -182,9 +182,9 @@ Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en lo
 Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se parezcan entre sí: el lago es de familia y de construir, la del almacén es de esconder, la de la tienda es de cuentas, y la de la noche es de averiguar.
 
 - **Risco:** «El lago» (abajo).
-- **Cantera:** «No quedan habitaciones» (propuesta).
-- **Marisma:** «Lo que se debe» (propuesta).
-- **Ceniza:** «Antes de que anochezca» (propuesta).
+- **Cantera:** «No quedan habitaciones» (abajo).
+- **Marisma:** «Lo que se debe» (abajo).
+- **Ceniza:** «Antes de que anochezca» (abajo).
 
 ## «El lago»: secundaria, la del Risco
 
@@ -247,7 +247,7 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 
 **Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión del lago, pero lo de Wendel se puede averiguar y contar igual.
 
-## «No quedan habitaciones»: secundaria, la de la cantera (propuesta de Claude)
+## «No quedan habitaciones»: secundaria, la de la cantera (aprobada por el dueño, 27 de diciembre)
 
 **La pregunta que estaba ahí desde el primer minuto.** Ysolde siempre dice que no le quedan habitaciones. En su perchero hay treinta ganchos y tres capas. ¿Quién duerme en su posada?
 
@@ -268,9 +268,9 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 
 **Enlaza con** la barca del carrizal, los del faro, el hilo del pueblo donde venden gente y el pueblo de los forajidos que acabarás liberando.
 
-## «Lo que se debe»: secundaria, la de la marisma (propuesta de Claude)
+## «Lo que se debe»: secundaria, la de la marisma (aprobada por el dueño, 27 de diciembre)
 
-**La más tranquila: no se pelea.** Va del tendero (hay que ponerle nombre), al que le compras desde el primer día.
+**La más tranquila: no se pelea.** Va de Osbert, el tendero, al que le compras desde el primer día.
 
 **Por qué empieza ahora.** Vuelven la sal y el pescado, y el puesto de Sanna vende a un tercio de su precio. El pueblo entero se va allí, y él saca la libreta y reclama veinte años de deudas.
 
@@ -284,7 +284,7 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 | **Quemar la libreta** | Desaparecen todas las deudas | Eres un héroe una semana. Él no puede pagar lo suyo: una mañana la tienda está vacía y con la puerta abierta |
 | **Que lleve el almacén** (lo difícil) | Le enseñas la libreta a Sanna, con las páginas en blanco. Ella sabe vender sal, pero no conoce a nadie; él conoce a todos | La tienda se junta con el almacén del pescado. Precio justo, y las deudas se pagan trabajando |
 
-## «Antes de que anochezca»: secundaria, la de la ceniza (propuesta de Claude)
+## «Antes de que anochezca»: secundaria, la de la ceniza (aprobada por el dueño, 27 de diciembre)
 
 **Lo que ya cuenta el juego.** Los ceniceros venden en la feria de Hollowmere, y aquí los llaman cuervos. **Lo que nadie ha preguntado:** por qué recogen siempre antes de que anochezca, y por qué viven sesenta años al lado de la lava teniendo un pueblo a medio día de camino.
 
@@ -310,7 +310,7 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 - **La prueba de aventurero,** en el patio de la posada, y los primeros encargos del tablón.
 - **«La noche de la mesa»** (abajo), para los primeros minutos.
 
-### «La noche de la mesa» (propuesta de Claude)
+### «La noche de la mesa» (aprobada por el dueño, 27 de diciembre)
 
 Llegas a Hollowmere justo el día en que Tobin prepara la mesa, como cada año. No hace falta ninguna zona.
 
@@ -326,11 +326,42 @@ Así empieza «Las siete sillas» sin que nadie te mande a nada: has visto la me
 
 Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que mantuvieron un fuego en la orilla) se descarta si esta vale.
 
-## Secretos (ideas)
+## Quién vive en cada casa (propuesta de Claude; nombres nuevos, provisionales)
 
-- **El campanario, un mirador.** Desde arriba la pradera tiene forma de lago y hay una línea oscura alrededor. Antes de que nadie te lo cuente, lo ves tú.
-- **Lo que hay en el fondo.** El trozo que Pell no ara: la barca de Wendel, con él y con su cofre. Seco, se llega cavando. **Si vuelve el lago sin haberlo encontrado,** queda bajo el agua: es el lago pequeño que ya estaba pensado, donde vale absorber el agua o la burbuja (`ciudades.md`).
-- **La barca pintada.** La de Torben. Si vuelve el agua, es la primera que sale.
+**Al empezar son catorce.** Se tiene que notar que son pocos para un sitio tan grande.
+
+| Dónde | Quién | Qué se ve dentro |
+|---|---|---|
+| **El Salón de los Siete** | Tobin, que duerme en un cuarto de atrás | La mesa redonda y las siete sillas. Escalera al campanario |
+| **La posada,** dos pisos | Ysolde y Bram. Iskra tiene un cuarto | Abajo, el fuego, el perchero de treinta ganchos y la mesa del gremio. Arriba, seis puertas, casi todas cerradas |
+| **La herrería** | Gudrun, y Hamo, su aprendiz | Una fragua encendida y otra fría, tapada con una lona desde hace sesenta años |
+| **La tienda,** dos pisos | Osbert | Media tienda vacía. Arriba, la libreta |
+| **La isla** | Maren | Libros, y un arcón que no abre delante de nadie |
+| **La granja del fondo** | Pell | Las paredes, con la marca del agua a la altura del techo |
+| **Bajo la barca** | Torben | Vive en una barca vuelta del revés, junto al muelle |
+| **El puesto del este** | Harl | Un catre, y once muescas en la viga |
+| **La casa grande de la plaza** | Marta, viuda del último comerciante | Siete habitaciones, y usa una |
+| **Las demás** | Petra y Wilf, que cultivan con Pell; Alric, el que cuida el pozo | |
+
+**Bram** no es hijo de Ysolde: fue el primero que llegó escapado, siendo un bebé, y lo crio ella. Por eso empezó a esconder gente. Se sabe en «No quedan habitaciones».
+
+**Quién llega,** según lo que hagas: canteros al norte, Tansy y los suyos al este, salineros al sureste, el molinero y un cordelero al oeste. Los siete de La Calma, si su pueblo se perdió. Y los escapados, si salen a la luz. **Al final pasan de treinta.**
+
+**De día y de noche.** De día, en lo suyo. Al anochecer, la mitad está en la posada. De noche, Harl en su puesto, una luz en el Salón y Ysolde cruzando la plaza con una cesta demasiado llena.
+
+## Secretos (propuesta de Claude)
+
+Cada uno con un verbo distinto.
+
+| Secreto | Verbo | Qué es |
+|---|---|---|
+| **El campanario** | Mirar | El mirador. Desde arriba el prado tiene forma de lago, con una línea oscura alrededor. Lo ves tú antes de que nadie te lo cuente |
+| **Lo que hay en el fondo** | Cavar | El trozo que Pell no ara: la barca de Wendel, con él y con su cofre. Si vuelve el lago antes, queda bajo el agua, y se llega absorbiéndola o con la burbuja (`ciudades.md`) |
+| **Debajo de la posada** | Recoger y devolver | Está sobre pilotes, y por las rendijas del suelo llevan cien años cayendo cosas al agua, que ahora es hierba. Un anillo, una llave, una ficha de juego. Cada una es de alguien |
+| **El pozo** | Bajar | Con el agua tan baja asoman unos escalones. Abajo hay una piedra tallada, vista de frente: siete personas a una mesa. Cinco se reconocen. **Las otras dos llevan una corona y una llama:** la pista de las dos sillas, antes de que nadie te la dé |
+| **El arcón de Maren** | Que te lo abra ella | Lo que guarda de cuando fue maga de batalla. Se deja apuntado para el campo de batalla de las dos torres (`mundo.md`), sin contarlo aquí |
+
+**Vistas de frente en Hollowmere:** el tablón, la libreta de Osbert, la piedra del pozo y el campanario.
 
 ## Lo que tiene que seguir estando
 
