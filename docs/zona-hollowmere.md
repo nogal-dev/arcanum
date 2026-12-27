@@ -62,7 +62,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 |---|---|---|
 | 1 | La plaza y el pozo | Era el muelle. El embarcadero grande sale de ella y no llega a ningún agua. Tobin está aquí |
 | 2 | El Hogar Tranquilo | La posada de Ysolde, sobre pilotes. **La sucursal de los aventureros:** el tablón de frente, hecho con una tabla de granero, la mesa de Iskra y el patio para la prueba |
-| 3 | El Salón de los Siete | En lo alto, con la campana. La iglesia de la Vela del pueblo |
+| 3 | El Salón de los Siete | En lo alto, con la campana. Dentro, la mesa y las siete sillas |
 | 4 | La herrería | En el camino de la cantera, por donde baja la piedra |
 | 5 | La casa de Maren | En lo que era una isla. Fue maga de batalla y quiso vivir donde nadie llegara andando. Ahora llega cualquiera |
 | 6 | La granja de Pell | En el fondo del lago, la mejor tierra del pueblo |
@@ -75,9 +75,63 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 **Las cuatro salidas siguen donde están.** Es pequeño al lado de las otras zonas, a propósito: aquí se vuelve muchas veces. De la plaza a cualquier salida, un rato corto.
 
-## La misión principal: «El lago»
+## La misión principal
 
-Llega tarde, después de soltar al ave. Llueve, el arroyo baja y la pradera se encharca. **El pueblo se parte en dos:** los viejos quieren su lago; Pell y los que cultivan el fondo lo pierden todo. Y la compuerta la mueves tú.
+**Lo que pide el dueño (27 de diciembre):** que dependa de las cuatro zonas de alrededor, no de una. Que se note que se hicieron pensando en Hollowmere.
+
+### «Las siete sillas» (propuesta de Claude)
+
+**Quiénes son los Siete.** Los siete sitios que hacían el mercado. En el Salón hay una mesa redonda y siete sillas, cada una hecha en su tierra. Una vez al año se sentaba alguien de cada sitio y se ponían de acuerdo.
+
+| Silla | De qué está hecha | Quién dejó de venir |
+|---|---|---|
+| **La cantera** | Piedra | Hace 20 años |
+| **La Forja y Vegahonda** | Hierro | Hace 60 |
+| **La gente del Risco** | Pino y cuerda | Hace 40 |
+| **La gente de la sal** | Madera blanqueada por la sal | Siguió viniendo hasta hace poco |
+| **Los monjes del Archivo** | Roble oscuro, con un libro tallado | Cuando se hundió |
+| **La capital** | La más alta, tapizada | Hace 20, al cortarse el camino |
+| **Hollowmere** | Una barca vieja, cortada | Sigue sentándose Tobin, solo |
+
+**Empieza al principio del juego.** Tobin te enseña la mesa: cada año se sienta y espera, por si viene alguien. No te pide que los traigas. Ya te manda a las cuatro zonas por los caminos, y la misión va sola por debajo de todo lo que haces.
+
+**Cada zona que terminas llena una silla,** en cualquier orden, y se sienta quien quedó según lo que hiciste: Thora o Dunstan; Wenna, Tansy o Aldous; Hesper, Dagny o Corin; Sanna o Wystan; Cuthbert u Odell. Si allí acabó todo mal, la silla se queda vacía. La de la capital puede llegar más tarde.
+
+**El final: la primera reunión en veinte años.** Se sientan, y empiezan los reproches. Porque **cada desgracia la causó uno de ellos, sin saber lo que les hacía a los demás:**
+
+- Aldous abrió la puerta de la Forja para salvar a doscientas personas, y la lava se llevó el valle.
+- En La Calma ataron al ave para no perder más casas, y se secó el lago.
+- Los canteros cerraron la mina por miedo a lo que latía, y con ella se acabó el trabajo que mantenía el camino.
+- Los monjes encerraron a uno de los suyos en el Archivo, y la marisma se quedó sin quien gobernara el agua.
+
+Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en los cuatro sitios eres tú.** Lo que sabes es lo que tienes en los Apuntes.
+
+| Cómo acaba | Qué haces | Qué queda |
+|---|---|---|
+| **Contarlo todo** (lo difícil) | Con las cuatro historias averiguadas, dices la de cada uno. Duele a todos por igual | Firman de nuevo, sabiendo lo que se hicieron. El mercado vuelve entero |
+| **Callar** | Dices que nadie tuvo la culpa | Firman igual. Mucho después alguien se entera de que lo sabías |
+| **Culpar a uno** | Cuentas solo lo de unos | Los demás se unen contra él. Esa silla se saca del Salón, y su gente no vuelve al pueblo |
+
+**Si te falta una historia por averiguar,** no puedes contarlo todo: por eso importa haber mirado bien en cada zona.
+
+**No choca con la regla:** tú no decides nada del pueblo. Solo cuentas, o no, lo que has visto.
+
+### Cada zona trae también algo suyo (ideas)
+
+Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en el pueblo:
+
+- **Risco:** el lago y la granja de Pell (abajo).
+- **Cantera:** vuelve la piedra y hace falta el almacén viejo, pero ahora vive gente dentro.
+- **Marisma:** llegan los de la sal con todo más barato, y quien lleva la única tienda se hunde.
+- **Ceniza:** aparece el nieto de una familia de Vegahonda, y reclama una casa que lleva sesenta años ocupada por otros.
+
+**Falta mirar:** las cuatro zonas ya están construidas. Creo que bastan unas frases en cada una que nombren su silla, sin tocar sus misiones. Y revisar que las cuatro historias de arriba cuadren con lo que se cuenta allí.
+
+## «El lago», una misión más corta
+
+**Ya no es la principal** (dueño, 27 de diciembre): dependía solo del Risco, y parecía que las otras tres zonas no contaban. Se queda como lo que el Risco trae a Hollowmere. Los finales, sin decidir.
+
+Llega después de soltar al ave. Llueve, el arroyo baja y la pradera se encharca. **El pueblo se parte en dos:** los viejos quieren su lago; Pell y los que cultivan el fondo lo pierden todo. Y la compuerta la mueves tú.
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
@@ -97,7 +151,7 @@ Llega tarde, después de soltar al ave. Llueve, el arroyo baja y la pradera se e
 
 ## Los Siete
 
-El juego nombra el Salón de los Siete y nadie dice quiénes son. **Idea:** una noche de tormenta, siete vecinos se quedaron despiertos con un fuego encendido en la orilla para que las barcas supieran volver. Desde entonces hay siete turnos junto a la llama. Hoy solo quedan tres personas que los hagan. De noche, siempre hay alguien despierto ahí.
+Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que mantuvieron un fuego en la orilla) se descarta si esta vale.
 
 ## Secretos (ideas)
 
