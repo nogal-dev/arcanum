@@ -28,6 +28,13 @@
 - **Si matas a muchos, se nota:** se lo cuentan entre ellos.
 - **Sin saberlo, todo se puede hacer igual,** de otra manera y con más trabajo, como la miel de la osa.
 
+**La gente que está delante (dueño, 27 de diciembre).** Te ven maullar cinco minutos con un gato, o relinchar con un caballo, y luego te preguntan qué te ha dicho. Tiene que dar para risas, no solo para pistas.
+
+- **Quien esté cerca reacciona** (propuesta): se calla, te mira, se aparta un poco o pregunta. Cada uno a su manera, y sin repetirse.
+- **Tú eliges qué cuentas** (propuesta): lo que ha dicho de verdad, una versión más amable, o nada. A veces el animal ha dicho algo de quien pregunta.
+- **Corre la voz** (propuesta): en los pueblos donde te han visto se comenta, como un rumor más. No es mala fama, es fama de raro.
+- **Los animales de la gente** son los que más juego dan: la oveja Clover y Gerda, las cabras y Joss, los gatos de la capital.
+
 ## Otros posibles, para más adelante
 
 - **Leer huellas y rastros.** Sten, que fue cazador (`zona-cuestas.md`).
