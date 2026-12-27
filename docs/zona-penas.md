@@ -16,7 +16,7 @@ El camino por el que bajaba la piedra. Es muy ancho y tiene hierba en medio: hac
 2. **El campamento** de Moll, Brann y Tibb, los tres hermanos.
 3. **Los tres carros abandonados,** cargados de piedra, con los ejes hundidos en la hierba. Llevan ahí veinte años.
 4. **La repisa.** Una pared sin camino, y arriba una casita con ropa tendida. Cada vez que pasas, la ropa es otra.
-5. **La báscula,** donde se pesaban los carros de piedra antes de bajar al pueblo. Está en ruinas, en un alto al que se sube por su rampa. Dentro sigue el libro de pesadas, que se lee de frente. En la última página, la de la noche en que se cerró la mina, hay tres carros con tres nombres: el de Radd y los de los otros dos. Es la pista para «La entrega»: sabes quiénes eran antes de encontrarlos.
+5. **La báscula,** donde se pesaban los carros de piedra antes de bajar al pueblo. Está a ras de suelo, al borde del camino y nada más salir de la cantera: los carros entraban por un lado y salían por el otro sin desviarse. Al lado, la caseta del que pesaba, en ruinas. Dentro sigue el libro de pesadas, que se lee de frente. En la última página, la de la noche en que se cerró la mina, hay tres carros, ya pesados, con tres nombres: el de Radd y los de los otros dos. Es la pista para «La entrega»: sabes quiénes eran antes de encontrarlos.
 6. **El revolcadero** de los jabalíes: los primeros animales corrientes. Embisten, y si te apartas chocan con las peñas.
 7. **El mojón,** una piedra que señala el camino: «A la capital», tachado con tiza, porque ese camino lleva veinte años cortado. Cuando se vuelva a abrir, alguien lo limpia.
 8. **Criaturas de la cantera,** sueltas y de una en una; junto a la salida del norte, la primera manada pequeña.
