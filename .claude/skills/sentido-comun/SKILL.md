@@ -48,6 +48,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - ¿Se puede empezar por otro sitio, o con algo ya hecho o roto? ¿Qué pasa entonces?
 - ¿El nombre se entiende cuando aparece?
 - ¿Cada elemento hace lo que haría de verdad? ¿Y las criaturas y los animales? (Un lobo huye del fuego.)
+- Un secreto, ¿**te da algo que llevarte**? Una pista sola que nadie va a asociar parece un secreto sin premio.
 - ¿El premio se puede coger sin hacerla? ¿Hay una salida fácil y evidente que no se ha contemplado?
 - Cada final, ¿es consecuencia de lo que haces? ¿Qué cambia en las zonas vecinas?
 

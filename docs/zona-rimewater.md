@@ -174,7 +174,7 @@ Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hiel
 **C. El pico del gigante. Escalar.** En lo alto de la cascada parada asoma un mango de madera más grueso que tu pierna.
 
 - **Los escalones los haces con agua:** mojas la pared, esperas al latido y subes uno. Si te descuidas, el siguiente latido te pilla mojado y te deja clavado un momento.
-- **Es un pico del tamaño de una puerta,** con un nombre grabado y el mango gastado por unas manos enormes. Bajó con la riada.
+- **Es un pico del tamaño de una puerta,** con un nombre y un signo grabados y el mango gastado por unas manos enormes. El signo es el mismo del altar de detrás de la cascada, en el valle del río (`zona-valle.md`). Bajó con la riada.
 - **Nadie en el valle sabe de quién es.** Es la pista de la ciudad del hielo: con él abrían el canal. Mucho después encuentras a su dueño, que lleva treinta años usando otro peor.
 
 **D. La llama helada. Mirar, y llevar.** Desde el mirador, de noche, se ve una luz pequeña dentro del hielo. No se mueve ni tiembla.

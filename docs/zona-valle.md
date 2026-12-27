@@ -95,6 +95,18 @@ Kettil cuenta que, la noche en que la riada se heló, el río se paró unas hora
 
 **Hay que parar el río un momento,** en el primer rápido, y correr: escarcha, tierra o acero lo cierran unos segundos. En la cueva hay rayas en la pared, a distintas alturas, con un signo al lado: **otras riadas, muy viejas.** Alguien las fue apuntando durante siglos, y el signo no lo reconoce nadie del valle. Es el de la ciudad del hielo, donde siempre han sabido lo que pasa si se deja de abrir el canal.
 
+**Un altar, y algo que llevarte** (dueño, 28 de diciembre: un signo solo no lo asocia nadie, y parece un secreto sin premio). El detalle es propuesta de Claude:
+
+- **Todo te queda grande.** La puerta mide como dos hombres, y los escalones te llegan a la cadera. Lo hicieron goliats de la ciudad del hielo, que bajaban a pedir que el río no creciera. Nadie te lo explica.
+- **El altar está al fondo, más alto que la última raya:** por eso ninguna riada se ha llevado lo que hay. Tiene el signo tallado, grande.
+- **Lo que hay encima:**
+  - **Oro:** un montón de monedas viejas.
+  - **Una poción de las mejores** (de vida y de maná, como la de alquimista), dentro de un vaso de hielo que no se derrite. Se ha conservado por eso. Es de un solo uso.
+  - **Una moneda del tamaño de un plato,** con el signo. Se vende muy bien en la casa de cambio de la capital, o se guarda.
+- **Si guardas la moneda grande** y la enseñas en la ciudad del hielo, los viejos la reconocen: la dejó el abuelo de uno de ellos. Lo que te dan a cambio, en casa.
+- **Para salir,** se salta a través del agua, que te empuja hacia fuera. Por eso mismo no se puede entrar así.
+- **El mismo signo está en el pico del gigante** de Rimewater (`zona-rimewater.md`, secreto C), junto al nombre. Quien haya visto los dos ya sospecha que son de los mismos, y de qué tamaño eran.
+
 ## Lo que pasa por aquí de otras zonas
 
 - **«Falta uno»** (Rimewater): si dejas ir el trineo de Ragna, Asta lo vio pasar hacia la marisma, tapado con lona y goteando.
@@ -104,4 +116,4 @@ Kettil cuenta que, la noche en que la riada se heló, el río se paró unas hora
 
 ## Para el Cartógrafo (cuando se apruebe)
 
-El barco en el prado (a medias, acabado, flotando y encallado), los troncos sueltos y atascados, los ganchos, la barca de cuerda, la campana, la cascada con y sin agua, las rayas de la cueva y los caballos.
+El barco en el prado (a medias, acabado, flotando y encallado), los troncos sueltos y atascados, los ganchos, la barca de cuerda, la campana, la cascada con y sin agua, las rayas de la cueva, el altar con sus ofrendas y los caballos.
