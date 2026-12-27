@@ -1,6 +1,6 @@
 # Las cuestas (propuesta, 27 de diciembre)
 
-Zona de paso entre Hollowmere y el Risco del Vendaval (`costuras.md`). **Aprobado: su sitio, que la altura suba poco a poco y que haya montaña a la izquierda.** Todo lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 130 × 148 casillas; altura de 2 a 3. Sin misión principal.
+Zona de paso entre Hollowmere y el Risco del Vendaval (`costuras.md`). **Aprobado: su sitio, que la altura suba poco a poco y que haya montaña a la izquierda.** Al dueño le parecen bien, en general, el vendedor de nudos, el puente, la cueva, la torre y las criaturas (27 de diciembre). El detalle es de Claude, y los nombres, provisionales. 130 × 148 casillas; altura de 2 a 3. Sin misión principal.
 
 ![El plano](zonas/cuestas-plano.png)
 
@@ -11,16 +11,18 @@ Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo 
 ## Los sitios
 
 1. **El puente de piedra.** Alto, por las crecidas de antes. Debajo, en el lecho seco, acampan bandidos: tienen techo y no los ve nadie desde el camino.
-2. **La cabaña de Colm,** el que vende viento, con una cuerda larga entre cinco postes. Está en alto porque necesita viento. Se sube por una vereda.
+2. **La cabaña de Colm,** el vendedor de nudos, con una cuerda larga entre cinco postes. Está en alto porque necesita viento. Se sube por una vereda.
 3. **La carbonera de Sten:** un montón de leña tapado con tierra, que arde despacio por dentro. Está en un claro sin árboles y al abrigo de la pared, porque el viento es lo peor para una carbonera. Tiene unos toneles, ya que el arroyo está seco.
-4. **La cueva de los lobos,** al pie de un escalón. Por dentro sube y sale arriba: es la única manera de llegar allí sin saber trepar. Los lobos serían el segundo animal corriente: rodean, y se van si cae el que manda.
+4. **La cueva de los lobos,** al pie de un escalón. Por dentro sube y sale arriba: es la única manera de llegar allí sin saber trepar. Arriba, al sol, están las crías, y un **puesto de caza abandonado** (propuesta): un banco de troncos desde el que se ve Hollowmere, unos cepos oxidados, abiertos y colgados de una rama, y un cofre con un cuaderno. Es de Sten, el carbonero. Fue cazador; subió a acabar con la manada un día que estaban fuera, vio las crías, y no pudo. Colgó los cepos y cambió de oficio. Si matas a los lobos, él lo nota: ya no los oye de noche. Los lobos serían el segundo animal corriente: rodean, y se van si cae el que manda.
 5. **La torre de vigía en ruinas,** sobre una pared. Su escalera se cayó, y se ven abajo los primeros peldaños. Para cuando puedas subir: un sitio alto desde el que planear hacia Hollowmere.
 6. **La poza seca** y su compuerta, que guardaba agua para el molino de Hollowmere.
 7. **Criaturas de viento:** una suelta en medio y la primera manada pequeña junto al Risco.
 
 ## Misiones
 
-### «El que vende viento» (secundaria: empieza en Hollowmere, y el Risco la cambia)
+### «El vendedor de nudos» (secundaria: empieza en Hollowmere, y el Risco la cambia)
+
+**Qué vende.** Cuerdas con tres nudos, con el viento atado dentro: desatas el primero y sale una brisa; el segundo, un viento fuerte; el tercero no se desata nunca. Se las compraban los pescadores de Hollowmere cuando había lago. Funcionan un poco: Colm sabe atar una brisa pequeña. La lluvia no ha podido traerla nunca. El nombre lo cambió el dueño: «El que vende viento» no se entendía.
 
 **Quién y por qué.** Pell te la pide. Su padre, Torben, compra cada año una cuerda con tres nudos para que vuelva la lluvia, y ya no le queda dinero. Quiere que recuperes lo que le han sacado.
 
