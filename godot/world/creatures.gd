@@ -116,7 +116,7 @@ static func resolve_tele() -> void:
 		if not Mates.list.is_empty(): Mates.land(t)
 		if Artifacts.branded != null: Artifacts.brand_land(t)
 		if t.kind == "line":
-			var hit := Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0
+			var hit := Hits.you_along(t.x, t.y, t.x2, t.y2, t.w) >= 0
 			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
 			# A line attack coming from in front of your raised shield is blocked.
 			if hit and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""))
@@ -126,12 +126,12 @@ static func resolve_tele() -> void:
 			Run.ring(t.x, t.y, t.r, c, .4)
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
 			var form = null if t.get("hazard", false) else t.form
-			if d < t.r + P.r: Combat.hit_player(t.dmg, t.el, form, t)
+			if Hits.you_touch(t.x, t.y, t.r): Combat.hit_player(t.dmg, t.el, form, t)
 			elif d < t.r + 50: Combat.dodged(t.el, form, false, t.get("who", ""))
 			# Falling rocks do not care whose side you are on.
 			if t.get("hazard", false):
 				for e in Run.E:
-					if Vector2(e.x - t.x, e.y - t.y).length() < t.r + e.r: Combat.deal(e, t.dmg * 1.5, c, true)
+					if Hits.touch(e, t.x, t.y, t.r): Combat.deal(e, t.dmg * 1.5, c, true)
 		elif t.has("took"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.took.x, "y2": t.took.y, "r": 0.0, "c": c, "w": 6.0, "life": .25, "t": .25})
 		else:
 			# A chain locks on where you were; step out of its reach to dodge.
@@ -154,7 +154,7 @@ static func update_orbs(dt: float) -> void:
 		o.y = o.owner.y + sin(o.ang) * o.R
 		var d := Vector2(P.x - o.x, P.y - o.y).length()
 		o.near = minf(o.near, d)
-		if d < P.r + 11 and Run.time - o.hitAt > .8:
+		if Hits.you_touch(o.x, o.y, 11) and Run.time - o.hitAt > .8:
 			o.hitAt = Run.time
 			Combat.hit_player(o.dmg, o.el, "orbit", o)
 	# An orb that came close and never hit you counts as a dodge when it fades.

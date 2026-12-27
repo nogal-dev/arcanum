@@ -301,6 +301,10 @@ func land(n: int, hurts := -1.0) -> void:
 func tide_slows() -> bool: return Archive.wades(zone, position) or (Tide.wades(zone, position) and not Tide.aboard())
 
 
+## Which way your drawing is turned.
+func facing() -> float: return _look.rotation
+
+
 func _process(dt: float) -> void:
 	if zone == null: return
 	_t += dt

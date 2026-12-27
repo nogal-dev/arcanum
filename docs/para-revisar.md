@@ -2,6 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.153: dónde aciertan los golpes
+
+**Qué trae:** a los forajidos, guardianes y jefes se les da en todo lo macizo que se ve, postura a postura: brazos, pinzas y puños de piedra también. El arma en la mano no cuenta. A ti te dan en el gorro y los hombros, hagas lo que hagas; ni en la capa ni en las manos.
+
+**Para verlo:** F1, «Dónde aciertan los golpes»: pinta las zonas encima del juego. En rojo los que tienen dibujo, en naranja los que aún son un círculo, en azul tú y en verde quien va contigo. El círculo blanco es lo que ocupan para andar.
+
+**Lo que decidí yo:**
+- El martillo de la Madre Forja es un arma, así que no recibe golpes. La cadena de Ivo, tampoco.
+- Las piernas estiradas de los que están atados o sentados sí cuentan.
+- La salpicadura de un orbe sale de la parte que has tocado, no del centro del enemigo.
+- El chorro de la canalización se para donde toca, no en medio del enemigo.
+
+**Lo que me deja dudas:**
+- Se acierta más a casi todos, así que el juego es algo más fácil. No he tocado la vida de nadie.
+- Al gólem de la mina, al revés: su círculo era más grande que él, y ahora hay que darle de verdad.
+- A ti te alcanzan un poco más por los hombros y por la espalda en los ataques de zona, que antes medían solo el gorro.
+
 ## v0.152: las piezas de la marisma
 
 **Qué trae:** ya son del Cartógrafo el cangrejo de la cueva (entero, con sus dos conchas), los cangrejitos, las tablas sueltas de la calzada, las flores y la vela por cada ahogado, y el cinturón del barquero en el libro.

@@ -181,7 +181,9 @@ static func draw_it(e: Enemy) -> void:
 	var pose := "push%d" % (1 + int(Run.time * 1.4) % 3) if back else "walk%d" % (1 + int(Run.time * 4.4) % 3) if e.velocity.length() > 22 else ""
 	e.draw_circle(Vector2(4, 6), 23, Color(0, .05, .1, .22))
 	e.draw_set_transform(Vector2.ZERO, a + PI / 2, Vector2.ONE * Player.SPR * 1.15)
-	e.draw_texture(_pic("people/marsh/halla%s.png" % ("-" + pose if pose != "" else "")), Vector2(-71, -72), Color.WHITE if e.frozen <= 0 else Color(.7, .9, 1))
+	var t := _pic("people/marsh/halla%s.png" % ("-" + pose if pose != "" else ""))
+	Hits.lay(t, Vector2.ZERO, a + PI / 2, Vector2.ONE * Player.SPR * 1.15, Vector2(71, 72))
+	e.draw_texture(t, Vector2(-71, -72), Color.WHITE if e.frozen <= 0 else Color(.7, .9, 1))
 	e.draw_set_transform(Vector2.ZERO)
 	_lamp(e, Vector2(14, 21).rotated(a))
 

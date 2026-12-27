@@ -16,6 +16,8 @@ func start(m: Node, test_name: String) -> void:
 		printerr("No test named '%s' (looked for %s)." % [test_name, path])
 		get_tree().quit(2)
 		return
+	Hits.show = OS.get_environment("HITS") == "1"      # (where blows land, painted over every picture; HITS=off: old circles)
+	Hits.on = OS.get_environment("HITS") != "off"
 	var test = load(path).new()
 	print("== test ", test_name)
 	await test.run(self)

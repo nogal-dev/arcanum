@@ -470,8 +470,8 @@ static func land(t: Dictionary) -> void:
 		if Mates.list.any(func(m): return m.standing() and m.position.distance_to(c) < t.r + m.r): Run.txt(c.x, c.y - 40, T(ColossusWords.COVERED), "#ffd76a", true)
 		return
 	for m in Mates.list.duplicate():
-		if m.standing() and m.position.distance_to(c) < t.r + m.r: Mates.hurt(m, t.dmg * ColossusData.TOO * (ColossusData.FELL_BY if m == w.man else 1.0), "earth", c)
-	if d < t.r + P.r: Combat.hit_player(t.dmg, "earth", t.form, t)
+		if m.standing() and Hits.mate_touch(m, c, t.r): Mates.hurt(m, t.dmg * ColossusData.TOO * (ColossusData.FELL_BY if m == w.man else 1.0), "earth", c)
+	if Hits.you_touch(c.x, c.y, t.r): Combat.hit_player(t.dmg, "earth", t.form, t)
 	elif d < t.r + 50: Combat.dodged("earth", t.form, false, "colossus")
 
 

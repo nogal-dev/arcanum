@@ -23,6 +23,7 @@ static func _of(n: String) -> Array:
 static func put(ci: CanvasItem, n: String, p: Vector2, turn := 0.0, k := 1.0, tint := Color.WHITE, shade := 0.0) -> void:
 	var t := pic(n)
 	var s := t.get_size() * 48.0 / float(_of(n)[0])
+	Hits.lay(t, p, turn, Vector2.ONE * k * 48.0 / float(_of(n)[0]))
 	if shade > 0:
 		ci.draw_set_transform(p + Vector2(.7, 1) * shade, turn, Vector2.ONE * k)
 		ci.draw_texture_rect(t, Rect2(-s / 2, s), false, Color(0, 0, 0, .3 * tint.a))

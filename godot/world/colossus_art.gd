@@ -19,6 +19,7 @@ const TONE := Color(.84, .82, .78)      # (it has lain at the bottom of a pit)
 
 static func _pic(ci: CanvasItem, n: String, at: Vector2, a: float, k := 1.0, tone := TONE, shade := Vector2(5, 7)) -> void:
 	var t := Quarry.pic(n)
+	Hits.lay(t, at, a, Vector2.ONE * k * T / 64.0)
 	for pass_ in (2 if shade != Vector2.ZERO else 1):
 		var low := shade != Vector2.ZERO and pass_ == 0
 		ci.draw_set_transform(at + (shade if low else Vector2.ZERO), a, Vector2.ONE * k * T / 64.0)
@@ -38,6 +39,7 @@ static func _limb(ci: CanvasItem, x: Transform2D, side: int, to: Vector2, hand: 
 	var t := Quarry.pic("colossus-%s-%s" % ["left" if side < 0 else "right", hand])
 	var pivot := Vector2(PIVOT[0] - ARM[0] / 2, PIVOT[1] - ARM[1] / 2) * 64.0
 	var turn := v.angle() + PI / 2 - (.22 if hand == "fist" else -.12) * -side
+	Hits.lay(t, x * from, x.get_rotation() + turn, Vector2(1 + .16 * up, far) * SIZE * T / 64.0, t.get_size() / 2 + pivot)
 	for low in [true, false]:
 		var at := x * from + (Vector2(5, 7) * (1.2 + 2.4 * up) if low else Vector2.ZERO)
 		ci.draw_set_transform(at, x.get_rotation() + turn, Vector2(1 + .16 * up, far) * SIZE * T / 64.0)

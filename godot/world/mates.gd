@@ -85,15 +85,15 @@ static func land(t: Dictionary) -> void:
 	var b := Vector2(t.x2, t.y2)
 	var stop := INF
 	if t.kind == "line" and Run.shield_faces(t.x, t.y):
-		var k := Run.on_segment(Run.P.x, Run.P.y, a.x, a.y, b.x, b.y, t.w + Run.P.r)
+		var k := Hits.you_along(a.x, a.y, b.x, b.y, t.w)
 		if k >= 0: stop = k
 	for m in list:
 		if not m.standing(): continue
 		var hit := false
 		if t.kind == "line":
-			var k := Run.on_segment(m.x, m.y, a.x, a.y, b.x, b.y, t.w + m.r)
+			var k := Hits.mate_along(m, a, b, t.w)
 			hit = k >= 0 and k < stop
-		elif t.kind == "ring": hit = m.position.distance_to(a) < t.r + m.r
+		elif t.kind == "ring": hit = Hits.mate_touch(m, a, t.r)
 		elif t.kind == "chain" and not t.has("took"):      # (it jumps to whoever it was aimed at, and to nobody else)
 			hit = m.position.distance_to(b) < m.r + 34 and m.position.distance_to(a) < t.r + m.r
 			if hit: t.took = m.position
@@ -102,7 +102,7 @@ static func land(t: Dictionary) -> void:
 
 static func bolt(p: Dictionary) -> bool:
 	for m in list:
-		if m.standing() and m.position.distance_to(Vector2(p.x, p.y)) < m.r + p.r + 4:
+		if m.standing() and Hits.mate_touch(m, Vector2(p.x, p.y), p.r, true):
 			hurt(m, p.dmg, p.el, Vector2(p.x - p.vx, p.y - p.vy))
 			return true
 	return false
@@ -112,14 +112,13 @@ static func wave(w: Dictionary, width: float) -> void:
 	if not w.has("mates"): w.mates = []
 	for m in list:
 		if not m.standing() or w.mates.has(m): continue
-		var d: Vector2 = m.position - Vector2(w.x, w.y)
-		if absf(d.x * w.dx + d.y * w.dy) < 14 + m.r and absf(-d.x * w.dy + d.y * w.dx) < width + m.r:
+		if Hits.mate_front(m, w.x, w.y, Vector2(w.dx, w.dy), 14, width):
 			w.mates.append(m)
 			hurt(m, w.dmg, w.el, Vector2(w.x - w.dx * 40, w.y - w.dy * 40))
 
 
 static func burst(r: Dictionary) -> void:
-	for m in list: if m.standing() and m.position.distance_to(Vector2(r.x, r.y)) < r.r + m.r: hurt(m, r.dmg, r.el, Vector2(r.x, r.y))
+	for m in list: if m.standing() and Hits.mate_touch(m, Vector2(r.x, r.y), r.r): hurt(m, r.dmg, r.el, Vector2(r.x, r.y))
 
 
 static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:

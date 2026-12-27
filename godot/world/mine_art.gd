@@ -26,6 +26,7 @@ static func info() -> Dictionary:
 ## A piece centred on p. shade: how far its shadow falls (none by default: most have their own).
 static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size := 1.0, col := Color.WHITE, shade := Vector2.ZERO) -> void:
 	var t := tex(file)
+	Hits.lay(t, p, turn, Vector2.ONE * size * K)
 	if shade != Vector2.ZERO:
 		ci.draw_set_transform(p + shade, turn, Vector2.ONE * size * K)
 		ci.draw_texture(t, -t.get_size() / 2, Color(SHADE, SHADE.a * col.a))

@@ -348,7 +348,7 @@ static func update(world: GameWorld, dt: float) -> void:
 	for p in Run.PR:
 		if p.team != "enemy" or p.el != "fire" or p.get("heated", false): continue
 		for m in w.moulds + w.plugs + w.feeds + [w.furnace]:
-			if m.e != null and Vector2(p.x, p.y).distance_to(m.e.position) < m.e.r + p.r:
+			if m.e != null and Hits.touch(m.e, p.x, p.y, p.r):
 				p.heated = true
 				hit(m.e, "fire", p.form)
 	for b in w.bellows:
@@ -761,6 +761,7 @@ static func info() -> Dictionary:
 ## A piece's picture, centred on p.
 static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size := 1.0, col := Color.WHITE) -> void:
 	var t := tex(file)
+	Hits.lay(t, p, turn, Vector2.ONE * size * ForgeData.T / PX)
 	ci.draw_set_transform(p, turn, Vector2.ONE * size * ForgeData.T / PX)
 	ci.draw_texture(t, -t.get_size() / 2, col)
 	ci.draw_set_transform(Vector2.ZERO)

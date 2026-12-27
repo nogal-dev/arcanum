@@ -106,7 +106,11 @@ func _process(dt: float) -> void:
 
 func _draw_skin() -> void:
 	var s := side() * OVER
-	_skin.draw_texture_rect(tex(_look if _look != "" else "sip1-body"), Rect2(-s / 2, -s / 2, s, s), false)
+	var t := tex(_look if _look != "" else "sip1-body")
+	_skin.draw_texture_rect(t, Rect2(-s / 2, -s / 2, s, s), false)
+	Hits.begin(e)
+	Hits.lay(t, Vector2.ZERO, _skin.transform.get_rotation(), Vector2.ONE * side() / t.get_width())
+	Hits.end()
 
 
 ## Its soft shadow on the ground, and while it drinks its tongue on the light.

@@ -51,6 +51,7 @@ func _process(_dt: float) -> void:
 static func _lay(ci: CanvasItem, path: String, p: Vector2, a: float, tone := Color.WHITE, off := Vector2.ZERO, k := S) -> void:
 	var t := _pic(path)
 	var box := Rect2(-t.get_size() * k / 2 + off, t.get_size() * k)
+	Hits.lay(t, p, a, Vector2.ONE * k, t.get_size() / 2 - off / k)
 	if tone.a >= .99:
 		ci.draw_set_transform(p + Vector2(9, 12), a)
 		ci.draw_texture_rect(t, box, false, Color(0, 0, 0, .3))
@@ -94,6 +95,7 @@ func _hull(ci: CanvasItem, p: Vector2, a: float, lived := false, k := 1.0) -> vo
 ## points (north in its picture); flip: its mirror.
 static func _part(ci: CanvasItem, path: String, pivot: Vector2, base: Vector2, turn: float, at: Vector2, a: float, k: float, tone: Color, flip := false, px := 96.0) -> void:
 	var t := _pic(path)
+	Hits.lay(t, base + at.rotated(turn), turn + a, Vector2(-1 if flip else 1, 1) * k / px, (pivot + Vector2(.1, .1)) * px)
 	ci.draw_set_transform(base + at.rotated(turn), turn + a, Vector2(-1 if flip else 1, 1) * k / px)
 	ci.draw_texture(t, -(pivot + Vector2(.1, .1)) * px, tone)
 	ci.draw_set_transform(Vector2.ZERO)

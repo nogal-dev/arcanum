@@ -121,7 +121,7 @@ static func unseen_blow() -> bool:
 		if t.t > ArtifactData.SOON or t.t <= 0: continue
 		var from := Vector2(t.x, t.y)
 		if t.kind == "line":
-			if hidden(from) and Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r) >= 0: return true
+			if hidden(from) and Hits.you_along(t.x, t.y, t.x2, t.y2, t.w) >= 0: return true
 		elif P.position.distance_to(from) < t.r + P.r and (t.get("hazard", false) or hidden(from)): return true
 	return false
 
@@ -351,14 +351,14 @@ static func brand_land(t: Dictionary) -> void:
 	if not is_instance_valid(branded): return
 	for e: Enemy in Run.E:
 		if e != branded and e != branded.after or e.hp <= 0 or String(t.get("who", "")) == e.def.id and Vector2(t.x, t.y).distance_to(e.position) < e.r + 4: continue
-		var hit: bool = Run.on_segment(e.x, e.y, t.x, t.y, t.x2, t.y2, t.w + e.r) >= 0 if t.kind == "line" else e.position.distance_to(Vector2(t.x, t.y)) < t.r + e.r if t.kind == "ring" else e.position.distance_to(Vector2(t.x2, t.y2)) < e.r + 34
+		var hit: bool = Hits.along(e, t.x, t.y, t.x2, t.y2, t.w) >= 0 if t.kind == "line" else Hits.touch(e, t.x, t.y, t.r) if t.kind == "ring" else e.position.distance_to(Vector2(t.x2, t.y2)) < e.r + 34
 		if hit: _feebly(e, t.dmg)
 static func brand_bolt(p: Dictionary) -> bool:
 	if not is_instance_valid(branded): return false
 	for e in [branded, branded.after]:
 		if e == null or not is_instance_valid(e) or e.hp <= 0 or String(p.get("who", "")) == e.def.id and p.get("age", 1.0) < .15: continue
 		# (not its own, as it leaves)
-		if Vector2(p.vx, p.vy).dot(e.position - Vector2(p.x, p.y)) <= 0 or e.position.distance_to(Vector2(p.x, p.y)) >= e.r + p.r + 4: continue
+		if Vector2(p.vx, p.vy).dot(e.position - Vector2(p.x, p.y)) <= 0 or not Hits.touch(e, p.x, p.y, p.r + 4): continue
 		_feebly(e, p.dmg)
 		return true
 	return false

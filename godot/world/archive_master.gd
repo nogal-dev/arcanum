@@ -276,7 +276,7 @@ static func _waves(P: Player, dt: float) -> void:
 		var along: float = d.dot(v.way)
 		var side: float = absf(d.dot(v.way.orthogonal()))
 		if v.hit or P.hp <= 0: continue
-		if absf(along) < 20 + P.r and side < W.half + P.r * .5:
+		if Hits.you_front(v.p.x, v.p.y, v.way, 20, W.half - 6):
 			v.hit = true
 			var from: Vector2 = P.position - v.way * 60
 			if Run.shield_faces(from.x, from.y): Combat.blocked("water", "wave", "archivist")
@@ -554,10 +554,15 @@ static func draw_it(e: Enemy) -> void:
 		var elbow := (sh + hand) / 2 + Vector2(-r * .2, sd * r * .3)
 		var arm := PackedVector2Array([sh, sh.lerp(elbow, .6), elbow.lerp(hand, .2), hand])
 		e.draw_polyline(arm, robe.darkened(.4), 15, true)
+		var up_ := Transform2D(a, Vector2.ONE * (.82 + .18 * out), 0, Vector2.ZERO)
+		Hits.limb(up_ * arm, 7)
+		Hits.round_(up_ * hand, 10)
 		e.draw_polyline(arm, robe.lightened(.06), 10, true)
 		e.draw_circle(hand, 7, skin.darkened(.25))
 		for q in 3: e.draw_line(hand, hand + Vector2.from_angle((q - 1) * .5 + (hand - elbow).angle()) * 14, skin.darkened(.1), 3.5, true)
 	e.draw_circle(Vector2(-r * .12, 0), r * .98, robe.darkened(.45))
+	Hits.round_(Vector2(-r * .12, 0).rotated(a), r * .98 * (.82 + .18 * out))
+	Hits.round_(Vector2(r * .3, 0).rotated(a), r * .5 * (.82 + .18 * out))
 	e.draw_circle(Vector2(-r * .1, 0), r * .9, robe)
 	for k in 5: e.draw_arc(Vector2(-r * .1, 0), r * (.28 + .13 * k), PI * .62, PI * 1.38, 16, robe.lightened(.08), 2, true)
 	# the book on his back, chained

@@ -53,14 +53,23 @@ const b = await launch(); const errs = [];
 const p = await b.newPage({ viewport: { width: 1366, height: 820 } }); p.on('pageerror', e => errs.push(e.message));
 await p.route('http://arcanum.test/**', r => { const f = path.join(DIR, new URL(r.request().url()).pathname); r.fulfill({ body: fs.readFileSync(f), contentType: f.endsWith('.html') ? 'text/html' : f.endsWith('.webp') ? 'image/webp' : 'application/octet-stream' }); });
 await p.goto('http://arcanum.test/test.html');
-const [ax, ay] = G.arena;
+const [gx, gy] = G.arena;
 const save = { v: 2, started: true, name: 'Tess', race: 'human', first: 'fire', xp: {}, picks: {}, off: [], lvl: 5, cxp: 0, nodes: [],
-  slots: [{ el: 'fire', form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }], zone: 'crag', px: ax, py: ay,
+  slots: [{ el: 'fire', form: 'ball' }, { el: null, form: null }, { el: null, form: null }, { el: null, form: null }], zone: 'crag', px: gx, py: gy,
   quests: {}, found: {}, lessons: [], kills: 0, seen: [], rested: 0, lastSeen: Date.now(), seals: [], played: 600, pinned: [], zoneVer: 5, robe: 'blue' };
 await p.evaluate(s => { localStorage.clear(); localStorage.setItem('arcanum-slot1', s); }, JSON.stringify(save));
 await p.reload(); await p.waitForTimeout(300); await p.click('[data-continue]'); await p.waitForTimeout(1500);
-const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
+const B = await p.evaluate(({ scenarios, G }) => {
   const t = window.__t, W = t.W, S = t.S;
+  // its own open arena: each version has a map of its own now (the Galecrag was made again in v0.142)
+  const z = t.ZONES.crag, clear = (x, y) => {
+    for (let u = -260; u <= 260; u += 26) for (let v = -260; v <= 260; v += 26)
+      if (Math.hypot(u, v) <= 260 && (t.SOL.badStep(x + u, y + v, 14) || t.SOL.blocksMagic(x + u, y + v, 8) || t.SOL.onIce(x + u, y + v))) return false;
+    return true;
+  };
+  let ax = 0, ay = 0;
+  for (let y = 300; y < z.h - 300 && !ax; y += 60) for (let x = 300; x < z.w - 300; x += 60) if (clear(x, y)) { ax = x; ay = y; break; }
+  if (!ax) throw new Error('no open arena in the browser');
   W.mode = 'test';  // the page's own loop stops updating: frames are stepped here
   Math.random = () => .5;
   const FOES = [[90, 0, 'normal'], [130, 30, 'normal'], [170, -30, 'elite'], [120, -80, 'normal']];
@@ -117,7 +126,7 @@ const B = await p.evaluate(({ scenarios, G, ax, ay }) => {
     }) });
   });
   return out;
-}, { scenarios: swap(scenarios, 'orb', 'ball'), G: swap(G, 'orb', 'ball'), ax, ay }).then(r => swap(r, 'ball', 'orb'));
+}, { scenarios: swap(scenarios, 'orb', 'ball'), G: swap(G, 'orb', 'ball') }).then(r => swap(r, 'ball', 'orb'));
 await b.close();
 fs.writeFileSync('test/parity-browser.json', JSON.stringify(B));
 

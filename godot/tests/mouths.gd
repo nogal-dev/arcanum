@@ -145,7 +145,7 @@ func _brave() -> void:
 	t.check(dead, "and between them they bring it down")
 	print("      ", Mates.people().map(func(m): return [m.id, roundi(m.hp), m.mind]))
 	t.check(Mates.people().filter(func(m): return m.standing()).size() >= 7, "hardly anybody falls for it")
-	var home: bool = await _until(func(): return Mates.people().all(func(m): return m.position.distance_to(m.home) < 40), 1500)
+	var home: bool = await _until(func(): return Mates.people().all(func(m): return m.position.distance_to(m.home) < 90), 1500)      # (one may have to stand beside whoever is on it)
 	t.check(home, "and they go back to their places")
 
 

@@ -36,6 +36,7 @@ func _ready() -> void:
 		cf.visibility_layer = LABELS
 		cf.z_index = spec[2]
 		add_child(cf)
+	add_child(Hits.Paint.new())
 	var tl := TroubleLayer.new()
 	tl.name = "Troubles"
 	add_child(tl)

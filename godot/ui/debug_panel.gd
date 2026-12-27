@@ -96,6 +96,7 @@ func _ready() -> void:
 	buttons.add_child(_button(tr("Elite"), func(): _spawn("elite")))
 	buttons.add_child(_button(tr("Boss"), func(): _spawn("boss")))
 	buttons.add_child(_button(tr("Clear"), _clear))
+	buttons.add_child(_button(tr("Where blows land"), func(): Hits.show = not Hits.show))
 	buttons.add_child(_button(tr("Close"), close))
 
 	# karma, to try both paths: shift it, or leave word of a deed here

@@ -11,6 +11,9 @@ var hx := 0.0
 var hy := 0.0
 ## 'normal', 'elite' or 'boss'.
 var tier := "normal"
+## Where it can be hit: [from its middle, radius], as it was last drawn (Hits); and how far out they go.
+var hits: Array = []
+var hits_out := 0.0
 var ename := ""
 var dmg := 0.0
 var atk_idx := 0
@@ -162,6 +165,14 @@ func say(s: String) -> void:
 
 
 func _draw() -> void:
+	if Nest.is_it(self) and Nest.on(): return      # (NestArt draws him, with his chain)
+	if Lamps.is_sip(self): return        # (SipArt, its child, draws it)
+	Hits.begin(self)
+	_draw_it()
+	Hits.end()
+
+
+func _draw_it() -> void:
 	if _labels:
 		if def.has("person"): _labels.z_index = (6 if _labels.z_as_relative else 8) if say_t > 0 else (1 if _labels.z_as_relative else 7)
 		_labels.queue_redraw()
@@ -171,11 +182,9 @@ func _draw() -> void:
 	if Colossus.is_it(self): return ColossusArt.draw_it(self)
 	if Hermit.is_it(self): return HermitArt.draw_it(self)
 	if Witch.is_it(self): return WitchArt.draw_it(self)
-	if Nest.is_it(self) and Nest.on(): return      # (NestArt draws him, with his chain)
 	if Porter.is_it(self): return PorterArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
-	if Lamps.is_sip(self): return        # (SipArt, its child, draws it)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)
@@ -211,7 +220,9 @@ func _draw_person() -> void:
 	var up := Artifacts.lift(self)
 	if up > 0: draw_circle(Vector2(3, 4), r * .9, Color(0, 0, 0, .35 * a), true, -1, true)
 	draw_set_transform(Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s)
-	draw_texture(_picture(), Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
+	var pic := _picture()
+	draw_texture(pic, Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
+	Hits.lay(pic, Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s, Vector2(71, 72))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if yielded == "tied":
 		draw_arc(Vector2.ZERO, r + 2, 0, TAU, 24, Color("#a07a48"), 3, true)

@@ -205,6 +205,7 @@ func _end() -> void:
 	t.check(Save.d.seals.has("stone"), "the Seal of Stone")
 	await t.step(60)
 	await t.shot("v090-dead.png")
+	Run.P.position += Vector2(70, 0)      # (round the chest)
 	main.world.test_input = {"move": Vector2.DOWN, "slots": [false, false, false, false], "aim": _sq(23, 60)}
 	t.check(await _until(func(): return Run.zone.id == "deep1", 900), "out by the way you came")
 	main.world.test_input = {}

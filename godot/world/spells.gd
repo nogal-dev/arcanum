@@ -10,7 +10,6 @@ class_name Spells
 const ZERO := {"dmg": 0.0, "area": 0.0, "cdr": 0.0, "range": 0.0, "speed": 0.0, "crit": 0.0, "mana": 0.0, "statusDur": 0.0, "statusStr": 0.0, "vsStatus": 0.0, "combo": 0.0}
 ## Time between the steps of magic that travels (lances, rings).
 const STEP := 1.0 / 60
-const PLAYER_HIT_R := 4.0
 ## Zones left on the ground by element signatures: radius and seconds.
 const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [58, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2],
 	# left by the Trail rune (v0.69)
@@ -313,7 +312,7 @@ static func update_zones(dt: float) -> void:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .22, z.el, z.mods, {"no_proc": true})
 			"flame", "steamwall", "vines":
 				# a strip along a lance's line: who stands on it?
-				var on := Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and Run.on_segment(e.x, e.y, z.x, z.y, z.x2, z.y2, z.w + e.r) >= 0)
+				var on := Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and Hits.along(e, z.x, z.y, z.x2, z.y2, z.w) >= 0)
 				if z.kind == "vines":
 					for e in on:
 						if not z.got.has(e):
@@ -400,7 +399,7 @@ static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float
 static func _line_hits(x: float, y: float, x2: float, y2: float, hw: float, d0 := -1.0, d1 := 0.0, L := 0.0) -> Array:
 	var out := Run.E.filter(func(e):
 		if e.hp <= 0: return false
-		var s := Run.on_segment(e.x, e.y, x, y, x2, y2, hw + e.r)
+		var s := Hits.along(e, x, y, x2, y2, hw)
 		if s < 0: return false
 		return d0 < 0 or (s >= d0 and (s < d1 or d1 >= L)))
 	out.sort_custom(func(p, q): return Vector2(p.x - x, p.y - y).length() < Vector2(q.x - x, q.y - y).length())
@@ -722,12 +721,14 @@ static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, 
 	var full: float = 220 * (1 + mods.range) * (1.2 if M("channel", "Steady") else 1.0)
 	ch.reach = minf(full, ch.reach + MagicData.TRAVEL.channel * (1 + mods.speed) * dt)
 	var range: float = ch.reach
-	var hits := Run.E.filter(func(e): return e.hp > 0 and Run.on_segment(e.x, e.y, P.x, P.y, P.x + ca * range, P.y + sa * range, 14 + e.r) >= 0)
+	var hits := Run.E.filter(func(e): return e.hp > 0 and Hits.along(e, P.x, P.y, P.x + ca * range, P.y + sa * range, 14) >= 0)
 	hits.sort_custom(func(p, q): return Vector2(p.x - P.x, p.y - P.y).length() < Vector2(q.x - P.x, q.y - P.y).length())
 	var t: Enemy = hits[0] if hits.size() > 0 else null
 	var pen: bool = M("channel", "Penetrate") and hits.size() > 1
-	var ex: float = hits[1].x if pen else (t.x if t else P.x + ca * range)
-	var ey: float = hits[1].y if pen else (t.y if t else P.y + sa * range)
+	# (it ends where it touches them, not in their middle)
+	var ends: float = Hits.along(hits[1] if pen else t, P.x, P.y, P.x + ca * range, P.y + sa * range, 14) if t else range
+	var ex: float = P.x + ca * ends
+	var ey: float = P.y + sa * ends
 	if t and Glassworks.is_stand_in(t):      # (a long thing, not a creature with a middle)
 		var q := Glassworks.where(Vector2(ca, sa), t.position)
 		ex = q.x
@@ -792,13 +793,13 @@ static func _beam(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 		for en in ends:
 			Run.line(en[0], en[1], en[2], en[3], Color.WHITE, hw * 3, .3)
 			for e in Run.E:
-				if e.hp > 0 and Run.on_segment(e.x, e.y, en[0], en[1], en[2], en[3], hw * 2 + e.r) >= 0: Combat.hit_enemy(e, base * 2, el, mods, {"form": "beam", "no_proc": true})
+				if e.hp > 0 and Hits.along(e, en[0], en[1], en[2], en[3], hw * 2) >= 0: Combat.hit_enemy(e, base * 2, el, mods, {"form": "beam", "no_proc": true})
 	if ch.t <= 0:
 		ch.t = .2 / (1 + mods.cdr)
 		var hit := []
 		for en in ends:
 			for e in Run.E:
-				if e.hp > 0 and not hit.has(e) and Run.on_segment(e.x, e.y, en[0], en[1], en[2], en[3], hw + e.r) >= 0:
+				if e.hp > 0 and not hit.has(e) and Hits.along(e, en[0], en[1], en[2], en[3], hw) >= 0:
 					hit.append(e)
 					var n: int = Run.beam_hits.get(e, 0) + 1
 					Run.beam_hits[e] = n
@@ -842,7 +843,7 @@ static func _orbit(ch: Dictionary, el: String, base: float, mods: Dictionary, c:
 						Run.ring(q.x, q.y, 14, c, .2)
 			Run.orbs.append({"x": ox, "y": oy, "r": r, "el": el, "tier": int(mods.get("tier", 0))})
 			for e in Run.E:
-				if e.hp <= 0 or Vector2(e.x - ox, e.y - oy).length() > e.r + r: continue
+				if e.hp <= 0 or not Hits.touch(e, ox, oy, r): continue
 				var last: float = Run.orbit_hit.get(e, -9.0)
 				if Run.time - last < .4: continue
 				Run.orbit_hit[e] = Run.time
@@ -1045,7 +1046,7 @@ static func update_spells(dt: float) -> void:
 				p.hit.append(P)
 				Run.ring(p.x, p.y, 24, C(p.el), .2)
 				continue
-			if d < P.r + p.r + PLAYER_HIT_R and not p.hit.has(P):
+			if not p.hit.has(P) and Hits.you_touch(p.x, p.y, p.r, true):
 				# Mid-dash it passes through you: a perfect dodge (hit_player counts it), and it can't hit you afterwards.
 				if P.iframes > 0:
 					p.hit.append(P)
@@ -1057,16 +1058,17 @@ static func update_spells(dt: float) -> void:
 					Run.ring(p.x, p.y, 24, C(p.el), .2)
 			continue
 		# every creature the orb touches: an orb made bigger by area can strike two close together, each with its own burst
-		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Vector2(e.x - p.x, e.y - p.y).length() < e.r + p.r)
+		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Hits.touch(e, p.x, p.y, p.r))
 		if ts.is_empty(): continue
 		for t in ts:
 			var mods: Dictionary = p.mods if p.mods != null else ZERO
-			Run.ring(t.x, t.y, maxf(p.sr, 16), C(p.el), .22)
+			var hit := Hits.struck(t, Vector2(p.x, p.y))      # (it bursts on the part it struck)
+			Run.ring(hit.x, hit.y, maxf(p.sr, 16), C(p.el), .22)
 			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y)})
 			var spct: float = p.spct if p.spct != null else .35
 			# the splash hurts, but only the main target gets the element's status
 			if p.sr > 0 and spct > 0:
-				for o in Run.enemies_near(t.x, t.y, p.sr):
+				for o in Run.enemies_near(hit.x, hit.y, p.sr):
 					if not ts.has(o): Combat.hit_enemy(o, p.dmg * spct, p.el, mods, {"no_proc": true, "no_status": p.form == "orb" and p.spct != null and p.spct != 0})
 			# the element's signature on a direct hit: a shove, a stun, a jump to another creature, something left on the ground
 			if p.knock and t.trouble == "":
@@ -1077,10 +1079,10 @@ static func update_spells(dt: float) -> void:
 				# a splash that carries on behind the target, in a cone along the orb's path
 				var a := atan2(p.vy, p.vx)
 				var L: float = p.cone * (1 + mods.area) * (1.6 if p.big else 1.0)
-				for da in [-.45, 0.0, .45]: Run.line(t.x, t.y, t.x + cos(a + da) * L, t.y + sin(a + da) * L, C(p.el), 3, .2)
-				for o in Run.enemies_near(t.x, t.y, L):
+				for da in [-.45, 0.0, .45]: Run.line(hit.x, hit.y, hit.x + cos(a + da) * L, hit.y + sin(a + da) * L, C(p.el), 3, .2)
+				for o in Run.enemies_near(hit.x, hit.y, L):
 					if ts.has(o) or o.trouble != "": continue
-					if absf(wrapf(atan2(o.y - t.y, o.x - t.x) - a, -PI, PI)) < .55: Combat.hit_enemy(o, p.dmg * (p.spct if p.spct else .5), p.el, mods, {"no_proc": true, "no_status": true})
+					if absf(wrapf(atan2(o.y - hit.y, o.x - hit.x) - a, -PI, PI)) < .55: Combat.hit_enemy(o, p.dmg * (p.spct if p.spct else .5), p.el, mods, {"no_proc": true, "no_status": true})
 			if p.chill and t.trouble == "" and t.st.frost > 0: t.mag.frost = maxf(t.mag.frost, p.chill)
 			if p.chain:
 				var n := Run.nearest_enemy(t.x, t.y, 200, p.hit + ts)
@@ -1137,7 +1139,7 @@ static func update_spells(dt: float) -> void:
 		if r.team == "player": Storeys.acting = r.get("storey", -1)
 		if r.trap:
 			r.life -= dt
-			var victim: bool = r.team == "player" and Run.E.any(func(e): return e.hp > 0 and Vector2(e.x - r.x, e.y - r.y).length() < r.r * .6 + e.r and Storeys.reaches(Storeys.yours_now(), e))
+			var victim: bool = r.team == "player" and Run.E.any(func(e): return e.hp > 0 and Hits.touch(e, r.x, r.y, r.r * .6) and Storeys.reaches(Storeys.yours_now(), e))
 			if victim and r.t <= 0:
 				r.trap = false
 				r.t = .15
@@ -1169,7 +1171,7 @@ static func update_spells(dt: float) -> void:
 				var ry: float = e.y - w.y
 				var along: float = rx * w.dx + ry * w.dy
 				var across: float = absf(-rx * w.dy + ry * w.dx)
-				if absf(along) < 14 + e.r and across < width + e.r:
+				if Hits.front(e, w.x, w.y, Vector2(w.dx, w.dy), 14, width):
 					w.hit.append(e)
 					Combat.hit_enemy(e, w.dmg, w.el, wm, {"form": "wave"})
 				if w.push and w.hit.has(e) and absf(along) < 30: Combat.shove(e, w.dx * 60, w.dy * 60, dt)
@@ -1180,7 +1182,7 @@ static func update_spells(dt: float) -> void:
 			var along: float = rx * w.dx + ry * w.dy
 			var across: float = absf(-rx * w.dy + ry * w.dx)
 			if absf(along) < 40: w.near = minf(w.near, across - width)
-			if w.hit.is_empty() and absf(along) < 14 + P.r and across < width + P.r:
+			if w.hit.is_empty() and Hits.you_front(w.x, w.y, Vector2(w.dx, w.dy), 14, width):
 				w.hit.append(P)
 				Combat.hit_player(w.dmg, w.el, "wave", w)
 		if w.dist >= w.max:
@@ -1243,5 +1245,5 @@ static func erupt(r: Dictionary) -> void:
 	else:
 		if not Mates.list.is_empty(): Mates.burst(r)
 		var d := Vector2(Run.P.x - r.x, Run.P.y - r.y).length()
-		if d < r.r + Run.P.r: Combat.hit_player(r.dmg, r.el, "trap", r)
+		if Hits.you_touch(r.x, r.y, r.r): Combat.hit_player(r.dmg, r.el, "trap", r)
 		elif d < r.r + 50: Combat.dodged(r.el, "trap", false, r.get("who", ""))

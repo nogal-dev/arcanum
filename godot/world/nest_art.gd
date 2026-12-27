@@ -222,12 +222,14 @@ func _him() -> void:
 	var tint := Color(.75, .92, 1) if e.frozen > 0 else Color.WHITE
 	var sway := .07 * sin(Run.time * 6) if not held and e.velocity.length() > 22 else 0.0
 	_low.draw_circle(e.position + Vector2(7, 10), 36, Color(0, 0, 0, .26), true, -1, true)
+	Hits.begin(e, e.position)
 	AshArt.put(_low, "crag/lord-" + _stance(), p, f + PI / 2 + sway, 1.0, tint)
 	for i in 2:
 		var q: Array = SHOULDERS[_stance()][i]
 		var at := p + Vector2(q[0], q[1]).rotated(f + PI / 2) * S
 		# (its joint is .83 of a square behind the middle of the piece)
 		AshArt.put(_low, "crag/lordarm-" + ["left", "right"][i], at + Vector2.from_angle(f + _arms[i]) * .83 * S, f + _arms[i] + PI / 2, 1.0, tint)
+	Hits.end()
 	# the wind that goes round him while his hands are free
 	if held or Nest.w.look > 0: return
 	for i in 5:
