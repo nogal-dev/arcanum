@@ -1,90 +1,96 @@
 # El Alto y la campiña de la capital (propuesta, 27 de diciembre)
 
-**Idea general de Claude, sin aprobar.** Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales.
+**Idea general de Claude, segunda versión, sin aprobar.** Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales.
+
+**Lo que dijo el dueño de la primera** (27 de diciembre):
+
+- Las piedras le gustan.
+- **No tenía lógica** que al sacar una piedra el campo mejorase un año y al siguiente empeorase. Si las piedras frenan a lo que hay debajo, con piedra el campo tiene que ir bien, y sin ella, mal.
+- **Tampoco que solo pase en un lado.** Alrededor de una capital tan grande tiene que vivir gente por todas partes. Duda de que las piedras deban ser la misión principal de esta zona, porque les tocaría a todas.
 
 ## Lo que ya hay
 
 - **En el juego:** un mapa pequeño, de 70 × 50 casillas (niveles 4 a 6), con el camino, la Torre Solana en su colina, cuatro claros con criaturas, un sitio guardado para un pueblo y una roca plana con un cofre.
 - **Aprobado en `mundo.md`:** es neutral. Da de comer a la capital, y por ella pasa el río. Tiene tres lugares: el monasterio de las viñas, el pabellón de caza del rey y el cementerio con su guarda. Río arriba hay un pueblo, en el paso.
-- **Cabos que el juego ha dejado sueltos aquí:**
-  - Los campesinos sacan con el arado **piedras con marcas.** En un papel de la capital, alguien ha copiado las de once campos: **cuatro marcas se repiten siempre.**
-  - Brannoc, el artificiero de la torre, las lee, y solo pregunta una cosa: **dónde.**
-  - En la roca plana hay una carta. Dos hermanos desenterraron algo «demasiado pesado para llevarlo y demasiado raro para venderlo». **Ella se fue a la torre a contarlo, y no volvió.**
-  - En un plano más viejo que la ciudad hay cuatro marcas rojas.
+- **Cabos que el juego ha dejado sueltos:**
+  - Los campesinos sacan con el arado **piedras con marcas.** En un papel de la capital, alguien ha copiado las de once campos: cuatro marcas se repiten siempre.
+  - Brannoc, el artificiero de la torre, las lee, y solo pregunta una cosa: dónde.
+  - En la roca plana hay una carta. Dos hermanos desenterraron algo «demasiado pesado para llevarlo y demasiado raro para venderlo». Ella se fue a la torre a contarlo.
 - **De más adelante** (`final.md`): las calles y el agua de la capital son una cerradura, y debajo hay algo encerrado.
 
-## La idea en una línea
+## Dos cosas distintas
 
-**Los campesinos están desenterrando una cerradura sin saberlo, y tienen una razón muy buena para seguir.**
+1. **Las piedras son un hilo de toda la vuelta de la capital,** no la misión de un pueblo.
+2. **Esta zona tiene su propia misión principal,** que solo podía pasar aquí: el pan.
 
-## Qué pasa
-
-**Alrededor de la capital hay un anillo de piedras enterradas,** más viejo que la ciudad. Es la parte de fuera de la cerradura. Nadie lo recuerda.
-
-- **Donde hay una piedra, la tierra da la mitad.** La piedra se queda con lo demás. Todo el mundo sabe que hay campos malos, y nadie sabe por qué.
-- **Llueve poco, y el pan sube.** Alguien sacó una piedra porque le rompía el arado, y ese año **el campo dio el doble.** Se corrió la voz, y ahora las buscan. Además, la torre las paga.
-- **Al segundo año, en ese sitio no crece nada.** Queda un redondel pelado que se va haciendo grande. De noche, cerca de él, **las luces se apagan.**
-- **Casi todos están en el primer año,** el bueno. Al primero que la sacó nadie le hace caso: creen que es mal labrador, o que le tienen envidia.
-
-**No hay ningún malo.** Quien saca una piedra da de comer a su familia, y a la capital.
-
-### El anillo, a escala (aclarado el 27 de diciembre, a pregunta del dueño)
+## 1. Las piedras: el hilo de alrededor
 
 ![El anillo de piedras](zonas/alto-anillo.png)
 
-- **Rodea la capital entera, pero no es una muralla.** Son piedras sueltas, del tamaño de un arcón, enterradas a un palmo. Desde el suelo no se ve nada.
-- **Está lejos de la ciudad:** a unas 110 casillas de la muralla. La capital mide unas 260 de lado a lado, y el anillo, unas 480.
-- **Unas 120 piedras en total,** una cada 12 casillas. **En esta zona solo hay un trozo, de unas 13,** y es lo único que se juega aquí.
-- **El resto cae en otras partes:** al sur, por el camino de la piedra; al este, bajo el agua del golfo; al norte, al otro lado del río. Si alguna se ve al hacer esas zonas, será un detalle, no otra misión.
-- **El problema empieza aquí** porque es donde más se ara. Todavía no se ha extendido.
-- **La capital no se toca:** ni su mapa ni su muralla cambian.
+**Cómo funcionan. Una sola regla: con piedra, la tierra está sana. Sin piedra, se muere.**
 
-## Cómo es el sitio
+- Las piedras son la parte de fuera de la cerradura. Lo de debajo de la capital tira de todo lo vivo, y ellas no lo dejan salir.
+- **Al sacar una, ese trozo queda abierto.** La tierra se seca desde el agujero hacia fuera, poco a poco, y no se recupera. De noche, cerca, las luces se apagan.
+- **Volver a ponerla lo para.** Lo que ya se secó tarda en volver.
 
-- **Trigo hasta donde alcanza la vista,** setos, carros y graneros, con la torre en su colina al oeste y la capital siempre al fondo. Es el primer sitio rico y tranquilo del juego. **Y en mitad de lo dorado, redondeles negros.**
-- **La regla: el trigo es alto.**
-  - **Lo que anda por dentro deja un surco,** y se ve moverse sin saber qué es. Tú también lo dejas.
-  - **Arde.** Aquí el fuego y el rayo cuestan caros: lo que quemes es la cosecha de alguien, y se acuerdan.
-  - Agua, planta y viento, en cambio, ayudan. El viento tumba el trigo y enseña lo que se esconde.
-- **De noche** no se puede contar con las luces: cerca de los redondeles se apagan, y salen los sorbos de la capital, que aquí aún no ha visto nadie.
+**Por qué las sacan: porque alguien las paga.** Una piedra vale lo que un invierno entero de comida, y son años malos.
 
-## La misión principal, a grandes rasgos
+**Por qué nadie lo relaciona:** tarda meses en notarse, y hay sequía. Todos le echan la culpa a la falta de lluvia, y casi siempre tienen razón. Si sueltas al ave y vuelve a llover, **esos redondeles siguen secos,** y entonces ya no hay excusa.
 
-1. **El campo malo.** El que fue primero en sacar la piedra pide ayuda. Los vecinos dicen que miente.
-2. **Los redondeles.** Desde lo alto de un granero, **de frente,** los ves todos a la vez. No están al azar: van en fila, y **la fila se curva un poco.** Es un trozo de un círculo enorme. Sigues la curva y sabes dónde está cada piedra, también las que nadie ha encontrado. En el centro queda la capital.
-3. **Quién las tiene.** Unas, en las cocinas y en los muros, usadas de escalón. Otras, en el taller de Brannoc. Y alguien más las está comprando, y paga mejor.
-4. **La cosecha,** y tu decisión.
+**Pasa en todos los lados.** Quien compra va de pueblo en pueblo. Cada sitio lo lleva a su manera, y lo que hagas en cada uno cuenta aparte:
 
-**Lo que no se cuenta aquí:** qué hay en el centro. Solo se sabe que algo bebe. Se entiende muchísimo después.
+| Lado | Quién vive (propuesta) | Qué pasa con sus piedras |
+|---|---|---|
+| **Oeste,** esta zona | Las granjas del trigo | Las venden para pasar el invierno |
+| **Norte,** al otro lado del río | Hortelanos y molinos de agua | Una es la base del embarcadero, y no la quieren tocar |
+| **Sur,** el camino de la piedra | Canteros viejos y tu pueblo de la luz | Alguna la sacas tú sin saberlo, al poner cimientos |
+| **Este,** los muelles y el golfo | Pescadores | Están bajo el agua, y las redes se enganchan en ellas |
+
+- **No es una misión que se acaba en un pueblo.** Es una página de Apuntes que va creciendo. Con dos lados sabes que es una curva; con tres, que rodea la capital.
+- **Quién las compra** no se sabe hasta muy tarde: es quien quiere abrir la cerradura (`final.md`).
+- **Cuántas queden en su sitio** se nota en la misión final. El cómo, cuando toque.
+- **Hace falta gente en los cuatro lados.** Hoy `mundo.md` no pone aldeas al norte y al este de la muralla: habría que añadirlas, pequeñas, dentro de zonas que ya existen.
+
+## 2. La misión de esta zona: el pan
+
+**La idea en una línea: no hay trigo para todos, y te toca a ti decir quién come.**
+
+**Qué pasa.** Lleva años lloviendo poco. La cosecha da para la capital o para el pueblo que la siembra, no para los dos. La capital manda carros y guardias a llevarse su parte, la de siempre, como si el año fuera bueno. **Los campesinos han escondido grano.**
+
+**Nadie es el malo.** El que recauda tiene una ciudad entera que alimentar, y sabe lo que pasa cuando falta el pan. Los campesinos tienen hijos.
+
+1. **El recaudador te pide ayuda:** falta grano, y lo sabe. Los del pueblo también te la piden: que no lo encuentre.
+2. **Averiguas las dos cosas.** Dónde está escondido, y cuánto hay de verdad. Y descubres que **en la ciudad también hay quien guarda:** un almacén lleno, esperando a que suba el precio.
+3. **La noche de los carros.** Se llevan el grano, y hay quien quiere impedirlo.
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
-| **Volver a enterrarlas** | Convences u obligas a cada uno | Los redondeles se cierran. La cosecha es pobre, el pan sube en la capital y hay familias que se van. Te lo agradecen pocos |
-| **Dejarlos** | Lo cuentas y no te creen, o te callas | Un año magnífico, con fiesta. Luego, cada vez que vuelves, hay más negro. En la capital vuelven a fallar farolas |
-| **Cambiarlas de sitio** (lo difícil) | Brannoc talla piedras nuevas, y tú las pones sobre la misma curva, pero en caminos, lindes y cunetas | Los campos dan lo suyo y el anillo aguanta. Para eso, la torre tiene que admitir que las compraba sin saber lo que eran |
-| **Venderlas** | A quien paga mejor | Mucho dinero. No sabes para quién eran hasta el final del juego |
+| **Come la ciudad** | Dices dónde está | La capital, tranquila. Aquí, puertas cerradas, familias que se van y alguna tumba |
+| **Come el pueblo** | Los ayudas a esconderlo | Aquí hay fiesta. En la capital, colas, pan caro y un tumulto en el mercado. Muere gente que ya conoces de vista |
+| **Come todo el mundo** (lo difícil) | Abres el almacén de la ciudad | Alcanza para los dos, justo. Te has ganado un enemigo rico, y en la capital |
+| **Arde** | Lo quemas, o dejas que arda en la pelea | No come nadie. Se recuerda en los dos sitios |
 
-**En el final** (`final.md`), cómo esté el anillo se tiene que notar: es la mitad de la cerradura. El cómo, cuando toque.
+**Con qué se une a las piedras:** quien se queda sin grano vende su piedra. Según cómo acabe el pan, en este lado del anillo quedan más o menos.
 
-## Lo que ata
+## Cómo es el sitio
 
-- **La hermana de la carta** fue a la torre a preguntar por la piedra. **La torre tiene un sótano donde encierra a gente «por prudencia»** (`gremios-historias.md`). Su hermano, que ya es mayor, sigue preguntando en la puerta. Aquí solo se sabe que entró. La respuesta está en «El sótano».
-- **La prueba de Brannoc:** los tres sellos que enciende en el suelo están copiados de esas marcas. Lleva años usando de ejercicio lo que era una cerradura.
-- **La lluvia:** con el ave suelta, los campos dan más, y hay menos prisa por sacar piedras. Es más fácil convencerlos.
-- **La cerveza, el pan y la feria** de Hollowmere vienen de aquí cuando se recupera.
-- **La Vela:** los primeros que velaban pusieron las piedras. El guarda del cementerio, que pasa la noche despierto, tiene una al lado de su llama y le pone flores porque se las ponía su padre.
+- **Trigo hasta donde alcanza la vista,** setos, carros y graneros, con la torre en su colina al oeste y la capital siempre al fondo. Aquí y allá, algún redondel negro.
+- **La regla: el trigo es alto.**
+  - **Lo que anda por dentro deja un surco,** y se ve moverse sin saber qué es. Tú también lo dejas.
+  - **Arde.** El fuego y el rayo cuestan caros aquí: lo que quemes es la cosecha de alguien.
+  - El viento lo tumba y enseña lo que se esconde.
+- **La vista de frente:** desde lo alto del granero se ve el trigo entero, con sus surcos y sus redondeles.
 
 ## El mapa
 
-- **Unas 220 × 160 casillas,** mucho más que las 70 × 50 de hoy. La torre se queda en el oeste y la puerta de la capital en el este.
-- **El río, al norte,** con el paso y su pueblo, que podrían ser un mapa aparte.
-- **Dentro:** cuatro o cinco granjas, el granero grande, el monasterio, el pabellón del rey, el cementerio, la roca plana y el campo de los viajeros.
-- **El sitio que se guardaba para un pueblo** se queda con el granero grande y su plaza.
+- **Unas 220 × 160 casillas.** La torre al oeste y la puerta de la capital al este.
+- **El pueblo del trigo,** en el sitio que el juego ya guardaba para uno, con su granero grande.
+- **Alrededor:** cuatro o cinco granjas, el monasterio, el pabellón del rey, el cementerio, la roca plana y el campo de los viajeros. El río, al norte.
 
 ## Lo que hay que vigilar
 
-- **Que no se repita el campo de Wenna** (un campo que se seca) ni las once piedras de Hollowmere, que son tumbas. Aquí las piedras son muchas más, y nunca son once en lo que se cuenta.
-- **En el papel de la capital sí son once campos:** los que aquel hombre llegó a copiar. No se toca.
-- **Quien empiece con fuego** no puede quedar castigado: hacen falta sitios sin trigo donde pelear, y que lo quemado se vea antes de que sea un desastre.
-- **No contar el final antes de tiempo.** Hasta ser Gran Maestro no se sabe qué hay debajo.
-- **La torre se rehace aparte** (`torres.md`). Aquí solo cuenta por fuera, y por Brannoc.
+- **La hermana de la carta** fue a la torre por lo de su piedra y no volvió. La torre tiene un sótano (`gremios-historias.md`). Aquí solo se sabe que entró.
+- **Que no se repita** el campo de Wenna, ni las once piedras de Hollowmere, que son tumbas.
+- **Quien empiece con fuego** no puede quedar castigado: hacen falta sitios sin trigo donde pelear.
+- **No contar el final antes de tiempo:** hasta ser Gran Maestro no se sabe qué hay debajo.
+- **Si el ave está suelta,** llueve, pero la cosecha de este año ya está hecha: la misión funciona igual, y la gente tiene esperanza.
