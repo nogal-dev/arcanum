@@ -1,6 +1,6 @@
 # El último bosque (propuesta, 27 de diciembre)
 
-Zona de paso entre Hollowmere y el Camino de Ceniza (`costuras.md`). **Aprobado: su sitio y las montañas en las dos esquinas de la derecha.** Lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 130 × 138 casillas; altura de 2 a 3. Sin misión principal.
+Zona de paso entre Hollowmere y el Camino de Ceniza (`costuras.md`). **Aprobado: su sitio y las montañas en las dos esquinas de la derecha.** Lo demás es de Claude; al dueño le convence en general (27 de diciembre), y los nombres son provisionales. 130 × 138 casillas; altura de 2 a 3. Sin misión principal.
 
 ![El plano](zonas/bosque-plano.png)
 
@@ -13,8 +13,8 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 1. **El claro de los ceniceros.** Cuando van a vender a Hollowmere, pasan la noche en este claro, en el suelo, aunque el pueblo está a un paso. Si les preguntas por qué no se quedan a dormir en el pueblo, cambian de tema: es la primera pista de «Antes de que anochezca» (`zona-hollowmere.md`).
 2. **El cortafuegos.** Una franja sin árboles que cruza el bosque de montaña a montaña. La abrió Hollowmere hace sesenta años, el invierno después de la lava, para que un incendio no llegara al pueblo. La granja quedó al otro lado.
 3. **La torre de Bodil.** Vigila y limpia el cortafuegos, como su madre. Hollowmere le manda harina a cambio. Se sube, y se ve hasta la granja.
-4. **La osera,** al pie de la ladera. Lleva un mes echando vapor.
-5. **La cueva de los bandidos,** al pie de la montaña del sur. Esperan a los ceniceros a la vuelta de la feria, que es cuando llevan dinero.
+4. **La osera,** la cueva de un oso, metida debajo de la ladera pelada (7): se entra desde abajo, al pie de la pared. Lleva un mes echando vapor, porque el agua caliente que corre bajo la ceniza ha encontrado salida por su suelo.
+5. **La cueva de los bandidos,** al pie de la montaña del sur. Esperan a los ceniceros a la vuelta de la feria, que es cuando llevan dinero. **Dentro** (propuesta): una sala fresca con un manantial, que es por lo que la eligieron ellos y por lo que le sirve al oso; sus jergones, y al fondo lo robado a los ceniceros: una bolsa de monedas, vidrio negro y unos sacos con la marca de cada tienda del campamento. Puedes quedártelo o devolvérselo a Tansy. Si te lo quedas, nadie sabe que fuiste tú; si lo devuelves, en el campamento se acuerdan.
 6. **El haya** con una fuente grabada en la corteza.
 7. **La ladera pelada.** La ceniza que baja de la sierra no deja crecer nada. Aquí está la primera manada pequeña de fuego; no baja porque fuera de la ceniza caliente se enfría. Se sube desde el camino. Por arriba sigue hasta las laderas de la ceniza, para cuando sepas trepar.
 
