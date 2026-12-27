@@ -112,7 +112,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **Cómo están hoy:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. El sitio nuevo de cada una está debajo.
 
-**Dónde irían (propuesta de Claude, 27 de diciembre; sin construir).** Dibujado sobre los mapas del juego, con cinco carros, cuatro puestos y tres tiendas a tamaño real:
+**Dónde van (aprobado por el dueño, 27 de diciembre; sin construir, encargado para después del Risco).** Dibujado sobre los mapas del juego, con cinco carros, cuatro puestos y tres tiendas a tamaño real:
 
 ![Los cuatro campos](zonas/campos-viajeros.jpg)
 

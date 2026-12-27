@@ -177,19 +177,62 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 ## «El lago», una misión más corta
 
-**Ya no es la principal** (dueño, 27 de diciembre): dependía solo del Risco, y parecía que las otras tres zonas no contaban. Se queda como lo que el Risco trae a Hollowmere. Los finales, sin decidir.
+**Lo decidido por el dueño (27 de diciembre):** ya no es la misión principal, porque dependía solo del Risco. Y tiene que poder saberse antes de soltar al ave: Pell te cuenta desde el principio que cultiva gracias a que ya no hay agua, y eso sale en los Apuntes de la misión del ave (`notas-mision.md`). Si no haces caso, pasa lo malo.
 
-Llega después de soltar al ave. Llueve, el arroyo baja y la pradera se encharca. **El pueblo se parte en dos:** los viejos quieren su lago; Pell y los que cultivan el fondo lo pierden todo. Y la compuerta la mueves tú.
+**Todo lo que sigue es propuesta de Claude.**
+
+### La gente
+
+- **Pell.** Tenía ocho años cuando se secó el lago. Fue el primero que se atrevió a arar el fondo, y ha hecho de ahí la mejor tierra del pueblo.
+- **Torben** (nombre provisional), **su padre.** Fue el último pescador. Es quien pinta su barca cada primavera, en mitad de la hierba. No pisa el campo de su hijo.
+- **Edric** (nombre provisional), **el hermano mayor.** Salió a pescar una noche, el año antes de que se secara el lago, y no volvió. Era un hombre hecho y derecho.
+
+**Lo que calla Pell.** Arando encontró la barca de Edric, con él dentro. No se lo dijo a nadie, y desde entonces hay un trozo de campo que rodea con el arado y nunca toca. **Su padre lleva cuarenta años esperando el agua para salir a buscarlo.**
+
+### Cómo va
+
+1. **Antes de soltar al ave.** Pell te habla de su tierra, y Torben de su lago. Si te fijas, en el campo hay un trozo sin arar (el secreto del fondo). **Si avisas a Pell de lo que vas a hacer,** le da tiempo a segar y a clavar las primeras estacas.
+2. **Vuelve la lluvia.** El arroyo baja otra vez, y la charca del fondo crece en cada visita. La compuerta está abierta y oxidada, así que casi todo el agua se escapa a la marisma.
+3. **El pueblo se parte.** Los viejos quieren cerrarla. Pell y los que cultivan, no. Padre e hijo se hablan a través de ti.
+4. **La compuerta** tiene una rueda que no mueve uno solo: la giras con Torben, con Pell o con los dos.
+
+### Cómo acaba
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
-| **El lago entero** | Cierras la compuerta | Agua, barcas y pescado. El molino muele. Pell se queda sin granja, se va y no te habla |
-| **La pradera** | La dejas abierta | El agua se va a la marisma. Pell sigue. Los viejos no te lo perdonan, y el embarcadero sigue acabando en hierba |
-| **Las dos cosas** (lo difícil) | Antes de cerrar, levantáis un dique alrededor de la granja, con gente que se hable y elementos que sujeten | El lago vuelve, y la granja queda en una isla. Es el segundo dibujo |
+| **El lago entero** | La cierras con Torben | Agua, barcas y molino. La granja queda debajo. Pell se va y no te habla. Torben sale a buscar a Edric cada mañana, y nunca lo encontrará donde busca |
+| **La pradera** | La trabas abierta con Pell | La granja sigue. El agua se va a la marisma. Torben deja de pintar la barca, y un día ya no está |
+| **Las dos cosas** (lo difícil) | Hacéis antes un dique, y la cierran los dos | El lago vuelve y la granja es una isla. Al hermano lo entierran en ella |
+| **No haces nada** | Pasan unas cuantas lluvias | Una noche los viejos la cierran sin avisar. El agua entra en casa de Pell con todos durmiendo. Salen vivos, sin nada, y padre e hijo no se vuelven a hablar |
 
-**Que se sepa antes de soltar al ave** (dueño, 27 de diciembre): Pell te cuenta, desde el principio, que puede cultivar gracias a que ya no hay agua. Con la misión del ave, eso sale en sus notas (`notas-mision.md`). Si no haces caso, pasa lo malo.
+### Lo difícil: que trabajen juntos, y el dique
 
-**Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión, pero se ve lo que costó.
+**Solo se juntan si se sabe lo de Edric.** Se lo sacas a Pell, o encuentras la barca tú. Que se lo cuente él a su padre es mejor que contárselo tú, y las dos cosas valen.
+
+**El dique no es contra reloj.** En la marea grande ya se tapan brechas corriendo: aquí es al revés, se construye con calma y luego el agua lo juzga.
+
+- **Tú decides por dónde va.** Andas alrededor de la granja con una cuerda, y Pell va clavando estacas detrás de ti. Largo, salva todo el campo; corto, solo la casa. Cuanto más largo, más hace falta para levantarlo.
+- **Con magia:** tierra y acero lo levantan, planta lo sujeta con raíces. La arena vale, pero rezuma. El resto no pinta nada aquí.
+- **Con lo que has arreglado fuera,** y así cuentan las cuatro zonas:
+  - **Cantera:** Thora manda piedra.
+  - **Marisma:** Tilde y Marl llevan toda la vida haciendo diques en las salinas, y vienen a enseñar.
+  - **Ceniza:** Aldous o los recolectores saben que un muro en diagonal aguanta más que uno de frente.
+- **Con las primeras lluvias se ve si aguanta.** Donde quedó flojo, se pierde ese trozo de campo, no la granja entera.
+
+### Verlo llenarse
+
+**Desde el campanario, en vista de frente:** es el mirador de Hollowmere. El primer día, un prado redondo; con cada lluvia, un poco más de agua; al final, el lago con las barcas y el reflejo del pueblo. Si dejas la pradera, desde ahí se ve lo que pudo ser.
+
+### Los Apuntes
+
+| Cuándo | Qué pone |
+|---|---|
+| Hablas con Pell | «Pell cultiva donde estaba el lago. Si vuelve la lluvia, ¿adónde irá el agua?» |
+| Hablas con Torben | «Torben pinta su barca cada primavera. Dice que su hijo Edric sigue en el lago» |
+| Ves el trozo sin arar | «Pell da un rodeo con el arado en mitad de su mejor campo. ¿Por qué?» |
+| Juntas las dos cosas | «Edric no está en el lago. Está en el campo de Pell» |
+
+**Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión del lago, pero lo de Edric se puede averiguar y contar igual.
 
 ## Lo que pasa antes
 
@@ -204,8 +247,8 @@ Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que 
 ## Secretos (ideas)
 
 - **El campanario, un mirador.** Desde arriba la pradera tiene forma de lago y hay una línea oscura alrededor. Antes de que nadie te lo cuente, lo ves tú.
-- **Lo que hay en el fondo.** Algo que se ve en la parte más honda, por ejemplo una barca grande hundida en la tierra, con su cofre. Seco, se llega cavando o empujando. **Si vuelve el lago sin haberlo cogido,** queda bajo el agua: es el lago pequeño que ya estaba pensado, donde vale absorber el agua o la burbuja (`ciudades.md`).
-- **La barca pintada.** Un viejo pinta la suya cada primavera, por si acaso. Si vuelve el agua, es la primera que sale.
+- **Lo que hay en el fondo.** El trozo que Pell no ara: la barca de Edric, con él y con su cofre. Seco, se llega cavando. **Si vuelve el lago sin haberlo encontrado,** queda bajo el agua: es el lago pequeño que ya estaba pensado, donde vale absorber el agua o la burbuja (`ciudades.md`).
+- **La barca pintada.** La de Torben. Si vuelve el agua, es la primera que sale.
 
 ## Lo que tiene que seguir estando
 
