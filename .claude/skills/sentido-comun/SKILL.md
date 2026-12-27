@@ -50,6 +50,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - ¿Cada elemento hace lo que haría de verdad? ¿Y las criaturas y los animales? (Un lobo huye del fuego.)
 - Un secreto, ¿**te da algo que llevarte**? Una pista sola que nadie va a asociar parece un secreto sin premio.
 - ¿El premio se puede coger sin hacerla? ¿Hay una salida fácil y evidente que no se ha contemplado?
+- El final malo, ¿**quién gana con él, y quién te lo propone**? Que se pueda descubrir solo está bien, pero nadie prueba a quemar un campo porque sí.
 - Cada final, ¿es consecuencia de lo que haces? ¿Qué cambia en las zonas vecinas?
 
 ## Al terminar

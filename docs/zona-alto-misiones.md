@@ -19,7 +19,7 @@ Desarrollan `zona-alto.md`, cuya idea general está aprobada (el pan, y las pied
 |---|---|---|
 | **Emeric** | El recaudador. Honrado, cansado, con las cuentas siempre encima | Que la ciudad llegue a la primavera |
 | **Elswyth** | La que manda en el pueblo del trigo | Que no se le muera nadie este invierno |
-| **Lambert** | Mercader de la lonja de la capital | Vender en enero lo que compró en agosto |
+| **Lambert** | Mercader de la lonja de la capital | Vender en enero lo que compró en agosto. Cuanto menos trigo haya, mejor para él |
 | **Aldith** | La sargento de la puerta del oeste (ya está en el juego) | Un papel que le permita hacer lo que cree justo |
 | **Merek** | Campesino. Busca a su hermana Ysmay, la de la carta de la roca plana | Saber dónde está |
 | **Hilde** | Guarda del cementerio. Vela la llama | Que no se le apague |
@@ -43,6 +43,17 @@ Las mujeres del pueblo cosen los sacos con hilo azul. En el mercado de la capita
 - **Emeric no lo sabía.** Si se lo enseñas, se sienta en un saco y no dice nada en un buen rato.
 - **Puedes no llegar nunca hasta aquí.** Entonces solo hay dos bandos.
 
+### La oferta de Lambert
+
+**Del dueño, 28 de diciembre:** el incendio necesita un porqué, alguien que gane con él y que te lo proponga. El cómo es propuesta de Claude.
+
+La víspera de los carros, Lambert te busca, hayas encontrado su almacén o no: sabe que un mago anda metido en las cuentas. Se presenta como un mercader con «algo de grano guardado».
+
+- **No lo dice claro.** «Con este verano tan seco, un granero arde con nada. Una desgracia. Y quien tuviera grano en la ciudad haría un buen invierno. Los dos lo haríamos.» Te deja una bolsa, y dice que después hay otras tres.
+- **Si ya viste el almacén,** tampoco disimula: «Entonces ya sabes que no se morirían todos de hambre. Solo pagarían más».
+- **Le puedes decir que sí, que no, o ir con el cuento** a Emeric o a Aldith. Es otra manera de llegar al almacén para quien no siguió el hilo.
+- **Vale cualquier elemento:** con fuego o rayo es cosa tuya; si no, hay un farol colgado en la puerta del granero.
+
 ### 3. «La noche de los carros»
 
 Una noche propia. Ocho carros, y un solo tramo de camino entre el pueblo y la puerta. **Lo que se mueve por el trigo viene hacia ti y no se ve qué es.** El viento lo tumba y lo enseña; el fuego lo enseña también, y quema la cosecha.
@@ -52,9 +63,17 @@ Una noche propia. Ocho carros, y un solo tramo de camino entre el pueblo y la pu
 | **Come la ciudad** | Dices dónde está el grano y guardas los carros. Los que salen del trigo son vecinos con horcas, no bandidos | La capital, tranquila. Aquí, puertas cerradas, dos casas vacías y tumbas nuevas en primavera |
 | **Come el pueblo** | Paras los carros sin matar a los guardias, o matándolos | Aquí hay fiesta. En la capital, colas, pan caro y un tumulto en el mercado, con muertos |
 | **Come todo el mundo** (lo difícil) | Con Emeric y el papel, o rompiendo la puerta tú, se abre el almacén. Los carros van **al revés,** de la ciudad al pueblo, y los asaltan los hombres de Lambert | Alcanza justo para los dos. Lambert lo pierde casi todo y sabe tu nombre |
-| **Arde** | Lo quemas, o se te va el fuego en la pelea | No come nadie. Se recuerda en los dos sitios |
+| **Arde** | Quemas el granero, por Lambert o porque quieres | Lambert vende al triple. En la capital come quien puede pagarlo; en el pueblo, casi nadie, y se van muchos. Él estrena casa y te saluda por tu nombre |
 
 **Cómo se enteran:** Emeric y Elswyth estaban allí, y los guardias cuentan en la puerta lo que vieron. Si no te vio nadie, solo se sabe que hubo un mago.
+
+**Si arde sin que nadie te lo pidiera,** Lambert te manda una bolsa cosida con hilo azul, sin nota. Es como te enteras de a quién le has hecho el favor.
+
+**Si arde y luego lo denuncias,** su almacén se abre y la ciudad come, pero él cuenta quién encendió el fuego.
+
+**Si se te escapa el fuego en la pelea,** no acaba así: se pierde algún carro y un campo. El granero solo arde si vas a por él.
+
+**En el pueblo no todos piensan igual:** unos esconderían hasta el último grano, y otros están hartos de mentirle a Emeric.
 
 **Con las piedras:** si aquí se quedan sin grano, en unos días falta otra de la fila.
 
