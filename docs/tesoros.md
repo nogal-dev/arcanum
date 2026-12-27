@@ -1,6 +1,6 @@
 # Los tesoros
 
-**Idea del dueño, 28 de diciembre de 2026.** Quiere cosas que te encuentras y te llevas, que no son ni oro, ni poción, ni artefacto. Se pueden vender o guardar, y mucho después pueden servir con alguien. **Sin construir.** Lo que va marcado como propuesta es de Claude.
+**Idea del dueño, 28 de diciembre de 2026.** Quiere cosas que te encuentras y te llevas, que no son ni oro, ni poción, ni artefacto. Se pueden vender o guardar, y mucho después pueden servir con alguien. **Aprobado entero ese mismo día, sin construir.** El detalle es de Claude.
 
 ## Lo que pidió
 
@@ -10,18 +10,18 @@
 - **Para los secretos sin premio propio:** siempre te llevas algo.
 - **Menos artefactos.** Con doscientos al final del juego no hay quien piense en cuál ponerse. Las pociones y el oro, donde tengan sentido.
 
-## Cómo funcionan (propuesta)
+## Cómo funcionan
 
 1. **Tienen su sitio en el libro:** una página con lo que llevas, dibujado, y dos o tres frases debajo. No ocupan hueco ni hay límite. Dónde va la página se decide con un dibujo.
 2. **La descripción cuenta lo que ves, nunca para qué sirve.** Si luego te enteras de qué es, se escribe debajo, como en los Apuntes (`notas-mision.md`).
 3. **La pista la da quien compra.** «Te doy ochenta. ¿De dónde has sacado esto?» no dice lo mismo que «dos coronas, y por hacerte el favor».
-4. **Si lo vendes, lo has vendido.** La tienda lo tiene unos días en el mostrador, y puedes recuperarlo pagando más. Después se va. Así vender importa, pero un clic tonto no te estropea nada.
+4. **Si lo vendes, lo has vendido.** La tienda lo tiene **dos días de juego** (dueño: uno o dos, no más), y puedes recuperarlo pagando algo más. Pasados los dos días, ella también lo ha vendido, y no vuelve. Es para un clic tonto o para quien se arrepiente enseguida.
 5. **Enseñarlo sale solo.** Si hablas con alguien a quien le dice algo y lo llevas encima, aparece la frase. No hay que ir probando cada cosa con cada persona.
 6. **Nunca es la única manera.** Abre un camino mejor, más corto o más bonito. Quien lo vendió puede acabarlo todo.
 7. **No todos sirven.** Algunos solo valen dinero, y así no sabes cuáles. Los que no valen nada casi siempre le importan a alguien: si no, cargar con ellos sería una burla.
 8. **Pocos:** uno o dos por zona, unos cuarenta en todo el juego.
 
-## Los primeros (propuesta)
+## Los primeros
 
 | Tesoro | Dónde | Se vende | Para quién puede contar |
 |---|---|---|---|
