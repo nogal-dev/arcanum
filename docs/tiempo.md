@@ -8,6 +8,8 @@
 - **Lo único que no pasa es lo que no tiene sentido:** nieve en el desierto, una tormenta de arena en un glaciar.
 - **Un ciclo de día y noche.** Las misiones que son de noche se hacen de noche, y puedes **esperar unas horas** en una hoguera o en ciertos sitios hasta que llegue.
 - **De noche y de día no salen las mismas criaturas,** y cambian más cosas por el estilo.
+- **La noche dura casi lo mismo que el día,** igual un poco menos. Y 20 minutos el ciclo entero es poco: parecería que cambia demasiado rápido. Tampoco una hora.
+- **De noche se ve, pero no como de día:** menos lejos, y algunas cosas peor. Si se viera igual, conjurar luces no serviría de nada.
 
 ## Lo que ya hay en el juego
 
@@ -19,8 +21,21 @@
 
 ### El día
 
-- **Un día, 20 minutos,** que es lo que el juego ya cuenta. Unos 12 de día, 5 de noche y el resto entre amanecer y atardecer. Es un solo número y se cambia probando.
-- **La noche normal se ve;** la de las misiones, más negra, se queda para ellas y para las mazmorras. Si cada noche hubiera que ir a tientas, cansaría.
+- **Un ciclo de 40 minutos:** 18 de día, 3 de atardecer, 16 de noche y 3 de amanecer. Se cambia probando.
+
+| Juego | Ciclo entero |
+|---|---|
+| Minecraft | 20 minutos (10 de día, 7 de noche) |
+| Terraria | 24 (15 de día, 9 de noche) |
+| Zelda: Tears of the Kingdom | 24 |
+| Red Dead Redemption 2 | 48 |
+| Skyrim | 72 |
+| The Witcher 3 | 96 |
+
+  Los de 20 a 24 son de construir o de ir a saltos; los de mundo grande con misiones, como este, van de 48 para arriba. Con 40 da tiempo a hacer algo entero de día o de noche, y en una tarde de juego ves varios. (Buscado el 27 de diciembre, en guías y wikis.)
+- **«Días después» no se alarga solo.** El juego cuenta un día cada 20 minutos (`KarmaData.DAY`). Si pasara a 40, todo lo que tarda días tardaría el doble: se repasa cada caso, aunque ahora se podrá esperar.
+- **Cuánto se ve de noche:** cerca de ti, bien; a media pantalla, los bultos y el terreno, sin detalle; más lejos, solo lo que tenga luz. Los caminos y las paredes se distinguen siempre. Una luz tuya te devuelve casi la vista del día a su alrededor, y también hace que te vean.
+- **La noche de las misiones,** más negra, se queda para ellas y para las mazmorras.
 - **Esperar:** junto a una hoguera encendida, en una cama o en una posada. Eliges amanecer, mediodía, atardecer o noche, y ves pasar el cielo. No con enemigos cerca ni en mitad de una misión. **Los claros de viajeros,** que ya van en todas las zonas, son el sitio natural: así no hace falta saber fuego.
 - **Esperar cuenta como tiempo de verdad:** lo que se sabe de ti sigue viajando, las tiendas se llenan y lo de «días después» llega.
 - **Las misiones con su propia noche** siguen como están. Al empezarlas, el reloj se pone a esa hora y se para; al acabar, sigue desde ahí. Las que ahora hacen que se haga de noche porque sí pasan a pedirte que vuelvas de noche o a dejarte esperar allí mismo, si encaja con lo que cuentan.
