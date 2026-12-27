@@ -20,6 +20,8 @@ Regla general, idea del dueño (27 de diciembre). No está construida, salvo lo 
 | Encima de la roca de un volcán | Una bola de agua se va evaporando por el camino: llega menos, no tan poco como el fuego bajo el mar |
 | En la zona del rayo, con tormenta constante | Tu rayo se nota potenciado, y los enemigos mojados o con hierro atraen los rayos |
 
+**Va con esto:** que los hechizos reaccionen entre sí al cruzarse (`cruce-hechizos.md`, por repasar).
+
 **Ya hay un caso en el juego:** en el Risco del Vendaval, las rachas llevan tus hechizos más lejos a favor y menos en contra (v0.141).
 
 ## Propuesta de Claude, por hablar

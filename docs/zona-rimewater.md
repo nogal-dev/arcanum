@@ -74,7 +74,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 **Lo están,** pero nadie te lo puede asegurar. Lo averiguas tú, y con eso decides:
 
 - La mano de la madre de Ilse **no está en el mismo sitio que en un dibujo** de hace veinte años. Se mueve, tan despacio que nadie lo nota.
-- Un pez del lago, sacado del hielo, tarda un día y nada.
+- Un pez del lago, sacado del hielo y puesto en un cubo, al rato nada.
 - Un carretero tiene el reloj en la mano. En cada latido, avanza un segundo.
 
 **Lo malo:** el Corazón se apaga, porque lejos del glaciar no se repone. Cada año late más despacio, y por eso la pared ha empezado a gotear. **Un día caerá sola, con ellos y con la aldea debajo.** Dejarlo como está no es para siempre.
@@ -200,5 +200,6 @@ Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hiel
 - **Llevar al Corazón a su casa** no puede ser otra escolta como las cabras o el carro de sal.
 - **El nivel:** hoy, de 6 a 10.
 - **La mazmorra del hielo va aquí,** dentro de la riada (abajo).
-- **Las misiones,** paso a paso, en `zona-rimewater-misiones.md` (propuesta).
-- **Falta:** los premios de los secretos, los nombres y las piezas.
+- **Las misiones,** paso a paso, en `zona-rimewater-misiones.md` (aprobadas).
+- **Las piezas para el Cartógrafo,** en `zonas/pedido-rimewater.md` (sin mandar).
+- **Falta:** los premios de los secretos.
