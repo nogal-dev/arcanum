@@ -539,6 +539,18 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Entre ellas se conocen.** Los que venden y los que actúan acampan juntos a veces, y eso es una feria. De los que entierran se apartan todos.
 - **Los nombres son provisionales.**
 
+**Dónde acampa cada una** (dueño, 27 de diciembre):
+
+- **En las ciudades grandes, dos sitios distintos.** Los que venden y los que actúan, cerca de la gente. Los que entierran, apartados: les temen y no los acogen igual.
+- **En los pueblos, uno solo,** porque no son tan grandes.
+- **A los artistas te los puedes encontrar en una taberna,** cantando. A los enterradores, nunca: a la gente no le caen bien.
+
+Cómo se notaría (propuesta de Claude):
+
+- **En la capital,** los que venden y los que actúan, junto a la puerta del oeste. Los que entierran, al lado del cementerio de fuera de las murallas, que ya está aprobado y tiene una llama y un guarda despierto toda la noche (`mundo.md`).
+- **En un pueblo con un solo sitio, se turnan.** Si está Tierra Blanda, no hay nadie más: ni puestos ni música, y los vecinos dan un rodeo o cierran las contraventanas.
+- **Tú sí puedes sentarte con ellos,** y se nota que no están acostumbrados.
+
 ## Quién vive en cada una
 
 **Hay algunas razas que el Cartógrafo no tiene y que el dueño quiere pedirle** (26 de diciembre). La lista se junta aquí y se pide de una vez.
