@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron", "knot", "feather"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron", "knot", "feather", "spy"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -63,6 +63,10 @@ const ITEMS := {
 		"does": "{key} pulls it tight: for three seconds everything that has been thrown stays still in the air, yours and theirs. You can walk out from in front of it, and so can they. Then each thing goes on. Your spells fill it as they land.",
 		"story": "Three strands, pulled very tight. There is a white feather caught inside, and you can't get it out without undoing it.",
 		"from": "Corin made it for me, with what was left of the rope."},
+	"spy": {"name": "Osk's spyglass", "c": "#d8b070",
+		"does": "{key} puts it to your eye, if you're standing somewhere high: you look far away without moving, farther the higher you are. {key} again to put it down.",
+		"story": "The brass is worn through where his fingers went, and the glass is spotless.",
+		"from": "In a hut nailed under the edge of the Galecrag, beside a notebook."},
 	"feather": {"name": "The gale feather", "c": "#e8f2f8",
 		"does": "{key} raises it, and she comes down: for eight seconds she beats her wings over you, and each beat lifts whoever is near off the ground, where they can't attack. Whoever gets too close is thrown far away. Masters are only slowed. Your spells fill it as they land.",
 		"story": "As long as your arm. It never quite lies still, not even inside a book, and it always points at the sky.",
@@ -118,6 +122,14 @@ const LOOKS := 1.6
 const AT_FIRE := 260.0
 ## Where there is sky over you. (From inside anywhere, it can't see a fire.)
 const SKY := ["hollow", "cinder", "marsh", "crag", "quarry", "rime", "rise", "gallows", "capgate", "workshops"]
+## Osk's spyglass: how high you must be, how far you see (in units: from there, and for each height more), and how fast the view goes.
+const SPY_HIGH := 1.0
+const SPY_FAR := 700.0
+const SPY_MORE := 210.0
+const SPY_FAST := 1150.0
+const SPY_LOW := "From here you'd only see the tree in front of you. Go up somewhere high."
+const BUSY_SPY := "Not in the middle of this."
+const SPY_CLOUD := "White. All of it."
 const NO_FIRE := "You haven't lit a campfire yet."
 const NO_SKY := "The glass needs to see the sky."
 const BUSY := "The glass shows nothing: not in the middle of this."
@@ -165,7 +177,7 @@ const EMPTY := "An empty hook."
 const HOOK := "One hook, for now."
 const HOOK_TWO := "Two hooks."
 ## Those with a key of their own: only one of them hangs at a time.
-const USED := ["blind", "glass", "handbell", "stake", "iron", "knot", "feather"]
+const USED := ["blind", "glass", "handbell", "stake", "iron", "knot", "feather", "spy"]
 const USED_SAY := "Only one of those you ring, light or look through hangs at a time."
 const HANG := "Hang it from the belt"
 const OFF := "Take it off"

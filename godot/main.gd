@@ -161,6 +161,12 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("spout:"): Spout.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chick:"): Chick.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("kite:"): Kite.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("sled:"): Sled.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("gale:"):
+		var thing := Run.talk_to
+		if thing == "gale:book": paper.open("watch")
+		if thing == "gale:carter" and not GaleSecrets._of("carter", false): paper.open("delivery")
+		GaleSecrets.use(thing)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("nest:") and Run.talk_to != "nest:chain": Nest.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("calma:"): Calma.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("skies:"): Skies.use(Run.talk_to)

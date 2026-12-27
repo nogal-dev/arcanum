@@ -22,6 +22,8 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 	if id == "sanna": return _sanna(n, close, reopen)
 	if Sinking.out(): return _road(id, n, close, reopen)
 	var W := SinkingWords
+	var news := Rumours.line_from(id) if d.state == "done" else ""
+	if news != "": return Quests._say(n, T(news), _bye(close))
 	if d.state in ["tell", "done"]:
 		var how: String = "dead" if not d.perkin else d.salt
 		match id:

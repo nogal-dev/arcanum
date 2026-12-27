@@ -39,14 +39,18 @@ BACK = jag([(101, 85.4), (82, 85), (66, 87), (48, 86), (30, 88.6), (19, 89)], 15
 SEVEN = [p for p in jag([(17.4, 44.4), (32, 48.4), (48, 44.6), (62, 48.4), (80, 44.6), (104, 48.4)], 16)] + EASTN + [(14.6, -5)] + jag([(14.4, 6), (12.4, 20), (13.4, 34)], 17)
 EIGHT = flight([(17, 30.4), (34, 35), (70, 36), (97, 32)], 5, 18) + jag([(98.6, 20), (96.6, 8), (97, -5)], 19) + [(19.6, -5)] + jag([(20, 6), (17.4, 18)], 20)
 NEST = (66, 17.4); NINE = straighten(blob(*NEST, 17, 10.4, 3, 18, .06), RAMPS[6]['c'], 90, 2.9); VIGIL, HAWK = (6.6, 39.6), (89, 56.6)
-ISLES = dict(west=(30.4, 72.4, 9.2, 5.9, 2), plaza=(57.6, 73.2, 13.8, 6.7, 1), east=(84, 70, 7.6, 4.6, 4), far=(20, 58.4, 7.4, 4.2, 5), mid=(46, 58.8, 8.8, 4.4, 6), top=(70, 58, 7.6, 4.2, 8), vigil=(*VIGIL, 2.9, 2.5, 9), hawk=(*HAWK, 3.4, 2.9, 10))
+ISLES = dict(west=(30.4, 72.4, 9.2, 5.9, 2), plaza=(57.6, 73.2, 13.8, 6.7, 1), east=(84, 70, 7.6, 4.6, 4), far=(20, 58.4, 7.4, 4.2, 5), mid=(46, 58.8, 8.8, 4.4, 6), top=(70, 58, 7.6, 4.2, 8), hawk=(*HAWK, 3.4, 2.9, 10))
 VOID = [(-6, -6), (100.5, -6), (100.5, 88), (30, 92.6), (13, 120), (-6, 120)]
 def step(q, lv, **k): q = q if turned(q) else q[::-1]; return dict(q=q, lv=lv, **k)
 STEPS = [step(S1 + [(101, 60), (-4, 60)], 1), step(S2 + [(101, 60), (-4, 60)], 2), dict(q=VOID, lv=-1, void=True),
          step(S3 + [(101, 90), (24, 100)] + jag([(14.6, 101), (9, 104), (7, 114)], 21), 3), step(S4 + [(101, 89), (24, 96)] + [(15.4, 97.6), (12.6, 103)], 4), step(S5 + BACK + [(16.4, 94)], 5)]
 STEPS += [step(blob(cx, cy, rx, ry, s, 15, .08), 6) for cx, cy, rx, ry, s in ISLES.values()] + [step(SEVEN, 7), step(EIGHT, 8), step(NINE, 9)]
 # what nobody climbs: the ridge over the paved road, with the sled's gully down it (v0.148), and the ranges round it all
-GULLY = [(92.6, 46), (98, 50), (100, 60), (100.6, 76), (99, 92), (101.4, 108), (100, 124), (99, 136), (99.6, 150), (100.6, 162), (96, 171)]
+GULLY = [(100.6, 44.6), (100.8, 50), (99.8, 60), (100.8, 76), (99.2, 92), (101.2, 108), (100, 124), (98.8, 136), (99.8, 150), (101, 162), (100.6, 178)]; SLIDE = 2.8      # (how wide it is to each side)
+def slope(y, off=0):
+    """A point of the gully at this height of the map, so far to one side of its middle."""
+    l = smooth(GULLY, 8); a, b = next((a, b) for a, b in zip(l, l[1:]) if a[1] <= y <= b[1]); return (a[0] + (b[0] - a[0]) * (y - a[1]) / (b[1] - a[1]) + off, y)
+BOULDERS = [slope(y, o) for y, o in ((58, -1.3), (65, 1.4), (72, -.2), (83, 1.7), (84.4, -1.9), (92, .5), (99, -1.5), (101, 1.9), (107, .1), (119, -1.9), (120, .4), (127, 1.7), (133, -1.2), (139, .9), (144, -2), (145, 1.9), (157, -.3), (163, 1.6), (164, -1.8))]      # what the sled has to go round
 WEST = jag([(9, 230), (7, 206), (4.4, 190), (2.4, 176), (5, 160), (2.4, 146), (6, 132), (8.6, 125.6), (7.4, 118.6)], 6) + [(4, 116.6), (-6, 116.6)]
 SOUTH = jag([(37, 230), (40, 214), (60, 211), (86, 214), (112, 210), (126, 213), (146, 207)], 7); RANGE = jag([(146, 184), (133, 178), (135, 160), (130.4, 142), (135.6, 122), (132, 104), (136, 84), (132, 62), (135.4, 42), (131, 22), (134.6, -6)], 8)
 ridge = lambda d: [(x + d, y) for x, y in INNER][1 if d else 0:] + ([(97 + d, 47)] if not d else []) + [(x - d, y) for x, y in EAST[::-1]][:-1 if d else None]
@@ -118,6 +122,7 @@ scatter('pine', 34, (0,), .85, where=EASTV, seed=5); scatter('treeA', 18, (0,), 
 scatter('bigRockA', 10, (0,), 1, where=EASTV); scatter('bigRockA', 6, (0,), 1, where=LOW, seed=1); scatter('bigRockA', 13, (1, 2), 1, where=WOOD); scatter('bigRockA', 16, (3, 4), 1, where=(8, 92, 98, 128)); scatter('bigRockA', 5, (5,), .95); scatter('bigRockA', 13, (7, 8), .95, where=(13, 2, 104, 48), rsnow='lots'); scatter('bigRockA', 3, (6,), .8)
 scatter('rock', 60, (0, 1, 2), .45); scatter('rock', 34, (3, 4, 5), .45, seed=1); scatter('snowRock', 26, (7, 8), .45); scatter('iceSpikes', 8, (7, 8), .6); scatter('cairn', 9, (3, 4), .4, turn=False); scatter('bush', 60, (0, 1, 2), .5); scatter('bush', 16, (5, 6), .45, seed=3); scatter('bush', 20, (3, 4), .5, seed=4)
 scatter('tallGrass', 230, (0, 1, 2), .35, turn=False); scatter('grassTuft', 130, (3, 4, 5, 6), .3, turn=False); scatter('pebbles', 170, (0, 1, 2, 3, 4, 5, 6, 7), .3); scatter('snowPatch', 22, (5, 6), .6); scatter('snowPatch', 10, (0,), .6, seed=2, where=(108, 0, 132, 34))
+for x, y in BOULDERS: THINGS.append(ob('bigRockA', x - .5 + OFF, y - .5 + OFF, round(y) % 4, rsnow='lots'))
 SEEN_ONLY = ('bush', 'tallGrass', 'grassTuft', 'pebbles', 'snowPatch')
 if not all(o['t'] in shapes.SHAPE or o['t'] in SEEN_ONLY for o in THINGS): sys.exit(f"the game would walk through {set(o['t'] for o in THINGS if o['t'] not in shapes.SHAPE and o['t'] not in SEEN_ONLY)}")
 
@@ -196,7 +201,7 @@ def compose(files, at, tile):
             e0 = len(INNER) + 2 if q == INNER + [(97.2, 47), (106.8, 47)] + EAST[::-1] else 0; e1 = e0 + len(EAST) - 1
             for b in (3, 2, 1): s.face(q, 3, walls_[3]['none'], hill=True, seed=64 + b, dark=(1, .93, .86, .8)[b], part=(e0, e1), shift=b * BAND)
             s.face(q, 3, walls_[3]['none'], hill=True, seed=60, part=(e0, e1))
-            g = smooth(GULLY, 8); dg, *_ = s.distance(g, False); mg = np.clip((1.9 - dg + n1 * .8 + n2 * .3) * 4, 0, 1) * m; s.light(1 - .3 * np.clip(1 - np.abs(dg - 2.05) / .4, 0, 1) * m); s.over(('s', (232, 239, 247), .6), mg, 760); s.tint((150, 172, 205), mg * np.clip((dg - .9) / 1.1, 0, 1) * .35)
+            g = smooth(GULLY, 8); dg, *_ = s.distance(g, False); mo = np.maximum(m, np.abs(X - 100.6) < 5); mg = np.clip((SLIDE - dg + n1 * .7 + n2 * .3) * 4, 0, 1) * mo * np.clip((177.4 - Y + n1 * 2) * 1.2, 0, 1); s.light(1 - .3 * np.clip(1 - np.abs(dg - SLIDE - .15) / .4, 0, 1) * m); s.over(('s', (232, 239, 247), .6), mg, 760); s.tint((150, 172, 205), mg * np.clip((dg - SLIDE + 1) / 1.1, 0, 1) * .35)
     pic = T.Picture(Image.fromarray(np.clip(s.im, 0, 255).astype('uint8')), (-x, -y), None)
     for i, q in enumerate(RAMPS): d = q['len'] / 2 - lip(q['len']); pic.lay(tinted(get(('ramp', i)), TONE[q['lv']]), q['c'][0], q['c'][1] + d, 0)
     if seen([SPIRE[:2]], 14): s.im = np.asarray(pic.im).astype(np.float32); spire(s, X, Y, n1, n2); pic.im = Image.fromarray(np.clip(s.im, 0, 255).astype('uint8'))
@@ -252,6 +257,7 @@ def data():
     out = dict(name='crag', tiles=dict(dir='res://' + OUT[6:], w=TW * T.T, h=TH * T.T, cols=math.ceil(W / TW), rows=math.ceil(H / TH)), w=W * T.T, h=H * T.T, rects=[], circles=circles, turned=turned_, tris=tris, places=[], roadEnds=[], exits=[], layout=None,
                heights=dict(w=W, h=H, top=0, ways=ways, cuts=[dict(pts=[c for p in q['q'] for c in X(p)], up=True, lv=q['lv'], wall=0, **(dict(void=True) if q.get('void') else dict(walls=[U(DEEP(min(n, 3))) if n else 0 for n in q['walls']]))) for q in STEPS]),
                peaks=dict(cloud='res://' + OUT[6:] + 'cloud.png', inside=[3, 4], nest=X(NEST), lands=[X(p) for p in LANDS], lee=[[0, U(51), U(98), U(33), .3]], bridges=[[*X(a), *X(b), U(BW)] for a, b in BRIDGES + [CROSS]]))
+    out['gully'] = dict(line=[[round(a, 2), round(b, 2)] for a, b in smooth(GULLY, 8)], wide=SLIDE, rocks=[[round(a, 2), round(b, 2)] for a, b in BOULDERS])      # (for the sled: in squares)
     # where the cloud lies: how far each point is from the heights it hides (red: from below; green: those that stand out of it, with their bridges; blue: without them)
     n = 6; lv = np.zeros((H * n, W * n), int)
     def fill(q, v): m = Image.new('L', (W * n, H * n), 0); ImageDraw.Draw(m).polygon([(a * n, b * n) for a, b in q], fill=255); lv[np.asarray(m) > 0] = v

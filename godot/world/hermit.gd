@@ -529,12 +529,14 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 ## Is there something here you haven't found? (Only what you could find now.)
 static func secret_in(zone_id: String) -> bool:
 	for c in Chests.all():
+		if c.id in ["hawks", "nest"] and Nest.chain() == "sold": continue      # (no wind will take you there now)
 		if c.get("zone", "") == zone_id and not Chests.opened(c.id) and Rumours.holds(c.get("when", "")): return true
 	match zone_id:
 		"quarry":
 			var h: Dictionary = Save.d.get("hill", {}) if Save.d.get("hill") is Dictionary else {}
 			return not (h.get("home", false) and h.get("split", false) and h.get("chest", false) and Artifacts.has("plumb"))
 		"marsh": return ReedNight.state() == "done" and ReedNight._d().lowen == ""
+		"crag": return GaleSecrets.hidden()
 		"cinder": return Smoke.hidden() or AshSecrets.hidden()
 	return false
 

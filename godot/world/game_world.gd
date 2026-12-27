@@ -144,6 +144,8 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Prep.lay(self, zone)
 	Basins.lay(self, zone)
 	Kite.lay(self, zone)
+	Sled.lay(self, zone)
+	GaleSecrets.lay(self, zone)
 	Calma.lay(zone)
 	Skies.lay(self, zone)
 	Chick.lay(self, zone)
@@ -217,6 +219,8 @@ func _physics_process(dt: float) -> void:
 	player.move = t.get("move", Controls.move_vector())
 	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
 	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing() or Chick.glancing() or Kite.glancing() or Storm.glancing()
+	away = away or GaleSecrets.glancing() or Sled.lifted()
+	if Artifacts.peers(player.move, dt): away = true
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -243,7 +247,7 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Kite.holds() or Prep.hands() or Storm.hands():
+	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands():
 		# (no spells while you choose what to conjure, or while its circle forms)
 		for i in 4: Spells.release(i)
 	else:
@@ -315,6 +319,9 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Prep.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Basins.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Kite.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Sled.near(player.position)
+	if Sled.busy(): Run.talk_to = ""
+	if Run.talk_to == "": Run.talk_to = GaleSecrets.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Skies.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Calma.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
@@ -400,6 +407,8 @@ func _physics_process(dt: float) -> void:
 	Peaks.update(dt)
 	Chick.update(dt)
 	Kite.update(dt)
+	Sled.update(dt)
+	GaleSecrets.update(dt)
 	Nest.update(dt)
 	Prep.update(dt)
 	Basins.update(dt)
@@ -412,7 +421,7 @@ func _process(dt: float) -> void:
 	Artifacts.real(dt / Engine.time_scale)
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away() + Kite.look_away() + Storm.look_away()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away() + Kite.look_away() + Storm.look_away() + Sled.look_away() + Artifacts.peered()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt

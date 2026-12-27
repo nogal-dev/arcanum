@@ -220,7 +220,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	velocity = Tide.gate(zone, position, velocity, dt, r, thrown)
 	velocity = Storeys.gate(self, velocity, dt)
 	# in a boat you go where it goes
-	var rowed := Tide.sail(self, mv, dt)
+	var rowed := Tide.sail(self, mv, dt) or Sled.carry(self, mv, dt, dash_held)
 	var from := position
 	var was: float = hop.get("h", 0.0) if not hop.is_empty() else Storeys.height(self)
 	if rowed: pass
@@ -274,7 +274,7 @@ func mana_back() -> float: return (3 + max_mana * .04) * (1 + Rules.char_stat("m
 
 ## Over a parapet: a short leap no wall stops.
 func _hopping(dt: float) -> void:
-	hop.t += dt / Storeys.HOP
+	hop.t += dt / float(hop.get("long", Storeys.HOP))
 	position = hop.from.lerp(hop.to, minf(hop.t, 1.0))
 	_look.scale = Vector2.ONE * (1 + .16 * sin(minf(hop.t, 1.0) * PI))
 	kx = 0
@@ -316,6 +316,8 @@ func _process(dt: float) -> void:
 			Run.book_turn = 0.0 if Run.book_pages > 0 else -1.0
 	aim = Controls.aim_point(position, self)
 	var hold = Grip.facing() if not Kite.glancing() else -PI / 2
+	if Sled.riding(): hold = Sled.facing()
+	elif GaleSecrets.glancing(): hold = PI / 2
 	_look.rotation = (hold if hold != null else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
 	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO

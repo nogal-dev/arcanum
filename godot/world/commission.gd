@@ -29,6 +29,7 @@ static func now(id: String) -> String:
 		SpoutData.QUEST: return Spout.now()
 		ChickData.QUEST: return Chick.now()
 		KiteData.QUEST: return Kite.now()
+		SledData.QUEST: return Sled.now()
 		NestData.QUEST: return Nest.now()
 		StormData.QUEST: return Storm.now()
 		SmokeData.QUEST: return Smoke.now()

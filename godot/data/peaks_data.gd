@@ -7,6 +7,12 @@ const FALL_T := .8
 const LAND_T := .45
 const LEFT := .1
 
+## Off an edge with the wind behind: how fast you must go, how strong it must be, how much behind you, and how fast it carries you.
+const LEAPS := 380.0
+const CARRIES := 90.0
+const BEHIND := .6
+const FLIES := 640.0
+
 ## The gusts: how often one comes down from the nest, how fast it travels, how long it warns and blows.
 const EVERY := 12.0
 const SPEED := 1500.0

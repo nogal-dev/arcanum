@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.147.2: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.148: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -492,6 +492,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.147
 | v0.147 | Godot: after the bird: rain that goes from the mountain to Hollowmere and to the ash, grass on it, a steady wind and a cloud that comes only with the rain; or no wind at all; or seven neighbours in Hollowmere who don't speak to you. The gale feather |
 | v0.147.1 | Godot: her nest in the Cartographer's art, made of what the village is missing, with the chain, the shackle, the anchor and her feathers |
 | v0.147.2 | Godot: the bird of wind in the Cartographer's art: lying in her nest, pulling with her wings and flying; grey on her chain, white without it |
+| v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.138 | Godot: "The door from inside". The Guardian that kneels before the man who made it, or is broken; the wheel in the Forge that shuts the valley's door; the river gone out for good, with a tunnel under it; the drain dug by day |
 | v0.137 | Godot: "The great night". The lava comes down the whole valley and nobody stops it: hold it, turn it and wake whoever it goes to; Bryn, who asks you not to; and, if both peoples speak to each other again, the drain. The farm or the tents gone for good, the boundary stake and the branding iron |
 | v0.136 | Godot: "The wall" or "The pasture". One favour of two, each done with magic, by hand or at night, or by asking the people who haven't spoken to them in sixty years: two rows who pass everything through you until they don't need you, a black wall that turns the lava aside, goats under the pear trees, and Aldous before both |

@@ -73,6 +73,9 @@ const G = {
   ...Object.fromEntries(['Body', 'Head', 'Tail', 'WingInL', 'WingInR', 'WingOutL', 'WingOutR', 'Leg'].map(k => ['mum' + k.toLowerCase(), ['stormBird' + k, each(['awake', 'dim'], 'stage', { px: 96, ...bare })]])),
   mumlies: ['stormBirdPerched', Object.fromEntries(['hunched', 'watching'].flatMap(s => ['awake', 'dim'].map(d => [s + '-' + d, { stage: s, stbd: d, px: 96, ...bare }])))],
   feather: ['stormFeather', each(['long', 'curved', 'broken'], 'stage', { px: 96 })],
+  // (its secrets: the watchman's post and its roof, the hawks' nest, what she keeps, and the stone mage)
+  hideout: ['stormHideout', one({ px: 96 })], hawknest: ['stormHawkNest', each(['eggs', 'empty'], 'stage', { px: 96 })],
+  lookout: ['stormLookout', one({ px: 96 })], lookoutroof: ['stormLookoutRoof', one({ px: 96, ...bare })], magestone: ['stormMageFigure', one({ px: 96 })],
 };
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];

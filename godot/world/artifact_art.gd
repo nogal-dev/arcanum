@@ -158,6 +158,18 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			for i in range(3, 12): ci.draw_line(spine[i], spine[i] + (u * .10 + n * (.12 if i % 2 else -.10)) * s, Color("#a9bccb"), .022 * s, true)
 			_edge(ci, shape, s)
 			ci.draw_polyline(spine, Color("#7d8f9e"), .035 * s, true)
+		"spy":
+			# a brass tube in three draws, its eyepiece near, the big glass far
+			var u := Vector2.from_angle(-.62)
+			var n := u.orthogonal()
+			for q in [[-.46, -.16, .085, "#8a6a34"], [-.18, .12, .115, "#b98d46"], [.10, .44, .15, "#6b3f2a"]]:
+				var a: Vector2 = at + u * q[0] * s
+				var z: Vector2 = at + u * q[1] * s
+				ci.draw_line(a, z, DARK, (q[2] * 2 + .07) * s, true)
+				ci.draw_line(a, z, Color(q[3]), q[2] * 2 * s, true)
+				ci.draw_line(a - n * q[2] * .45 * s, z - n * q[2] * .45 * s, Color(1, 1, 1, .32), q[2] * .4 * s, true)
+			for q in [[-.17, .125], [.11, .165], [.43, .17]]: ci.draw_line(at + u * q[0] * s - n * q[1] * s, at + u * q[0] * s + n * q[1] * s, BRASS, .06 * s, true)
+			ci.draw_line(at + u * .47 * s - n * .12 * s, at + u * .47 * s + n * .12 * s, Color("#bfe6ee"), .045 * s, true)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()

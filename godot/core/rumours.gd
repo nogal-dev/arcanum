@@ -55,6 +55,7 @@ static func _one(c: String) -> bool:
 		"calma": return Calma.been()
 		"basins": return Basins.open()
 		"ivo": return Nest._of("ivo", "") != ""
+		"gale": return GaleSecrets.holds(x)
 		"porter": return Porter.how() != ""
 		"stone": return AshSecrets.stone() == "taken"
 		"orchard": return AshSecrets._of("been", false)

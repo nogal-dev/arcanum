@@ -371,6 +371,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		Nest.hit(e, el, str(opts.get("form", "")))
 		return
 	Nest.struck(e)
+	if GaleSecrets.is_stand_in(e):
+		GaleSecrets.hit(e, el, str(opts.get("form", "")))
+		return
 	if Kite.is_stand_in(e):
 		Kite.hit(e, el, str(opts.get("form", "")))
 		return
@@ -643,7 +646,7 @@ static func blocked(el: String, form, who := "") -> void:
 
 static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	var P := Run.P
-	if P.hp <= 0 or not Storeys.reaches(int(from.get("storey", P.storey)), P): return      # (on another floor of the house)
+	if P.hp <= 0 or Sled.busy() or not Storeys.reaches(int(from.get("storey", P.storey)), P): return      # (on another floor of the house)
 	# Dashing through creature magic counts as dodging it (at most once per 0.2 s).
 	if P.iframes > 0:
 		if Run.time - _dash_dodge_at > .2:

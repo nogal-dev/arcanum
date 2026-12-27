@@ -161,6 +161,7 @@ func _sold() -> void:
 	t.check(Peaks.in_cloud(_at_level(2.0)), "the cloud hangs a height lower")
 	t.main.world.enter_zone("crag", Vector2(57.6, 78) * T)
 	await t.step(4)
+	GaleSecrets._d().mage = "sat"      # (or she would tell you of the two shadows first)
 	t.check(not Skies.w.feast and _says("tove") == tr(NestWords.AFTER.sold.tove[0]), "it was one night")
 	t.main.world.enter_zone("hub", Vector2(1500, 1268))
 	await t.step(4)

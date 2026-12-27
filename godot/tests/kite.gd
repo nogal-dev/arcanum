@@ -242,7 +242,7 @@ func _folk() -> void:
 		for i in 4:
 			var d: Dictionary = Quests.talk(id, func(): pass, func(): pass)
 			seen[d.text] = true
-			t.check(d.options.size() == f.ask.size() + 2, "%s can be asked (%s: %s)" % [id, d.text, d.options.map(func(o): return o.label)])
+			t.check(d.options.size() == f.ask.size() + (3 if id in ["wren", "brill"] else 2), "%s can be asked (%s: %s)" % [id, d.text, d.options.map(func(o): return o.label)])
 		t.check(seen.size() >= 3, "%s has things to say (%d)" % [id, seen.size()])
 		Quests.talk(id, func(): pass, func(): pass).options[-2].fn.call()
 		t.check(Run.dialog_next.text == tr(f.up), "and what is above, less")

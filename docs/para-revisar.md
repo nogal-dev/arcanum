@@ -2,6 +2,30 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.148: el trineo y los últimos cuatro secretos del Risco
+
+**Qué trae:** con esto el Risco del Vendaval tiene hechas todas sus misiones y sus cinco secretos.
+- **El trineo.** Wren te reta por el barranco helado, de la nieve alta al prado, en unos quince segundos. Te inclinas, frenas y saltas; hay rocas, crestas que te lanzan y ráfagas de lado. La primera que ganas «no vale». Tras la segunda no te habla durante siete minutos, y luego el trineo es tuyo. Para subir, la cesta de Brill.
+- **El puesto del vigía.** Una cabaña clavada bajo el borde de la nieve, con el cuaderno de Osk, el marido de Dagny, y su **catalejo**.
+- **El peñasco de los halcones.** Solo se llega impulsándote desde un borde con la ráfaga a la espalda. Hay una runa, dinero, tres espejos de Odo y una cuerda para bajar.
+- **La nieve del paso viejo.** Debajo está Edric, el carretero que le subió a Ivo el ancla y la cadena.
+- **La sombra de más.** La otra es de una maga de piedra. Si te sientas con ella, aprendes un nivel de viento.
+
+**Para verlo:** F1, filas «El trineo» (seis puntos) y «Los secretos del Risco» (cinco).
+
+**Lo que decidí yo:**
+- El salto con el viento a la espalda vale en toda la montaña, no solo hacia los halcones: hasta diez casillas. Si el ave voló, siempre hacia el este; si vendiste la cría, nunca.
+- La runa Buscadora se ha mudado del Risco de la Horca al peñasco. En su cofre de antes hay dinero.
+- La carta del carretero encaja con el barco de la marisma: tenía dos anclas, y él se llevó la mayor.
+- El trineo no paga coronas: lo que te llevas es el trineo.
+- Si perdiste el pueblo con la tormenta, Wren ya no compite y el trineo se queda arriba.
+
+**Lo que me deja dudas:**
+- La dificultad de Wren la he medido con una mano automática, que gana por poco más de un segundo. Quizá haya que tocarla cuando la juegues.
+- El salto con el viento puede servir de atajo donde no lo he previsto.
+
+**De prestado:** el trineo, la cesta, la nieve, el carro y el carretero están dibujados por código. La cabaña, el nido y la maga de piedra ya son del Cartógrafo.
+
 ## v0.147.2: el ave, en el arte del Cartógrafo
 
 **Qué trae:** la madre ya es la del Cartógrafo, echada en el nido, tirando con las alas y volando.

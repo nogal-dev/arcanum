@@ -113,6 +113,7 @@ const QUESTS := [
 	{"id":"spout","name":"The big one","giver":"odger","desc":"The great spout above the buried village has been still for a month, and the ash gatherers have no hot water. Its strength gets out by four small mouths.","goal":{"kind":"zone"},"xp":300},
 	{"id":"mirror","name":"The mirror","giver":"odo","desc":"Odo loses a mirror every week on the Galecrag, and blames the hawks. This time you have seen who takes them.","goal":{"kind":"zone"},"xp":300},
 	{"id":"kite","name":"The kite","giver":"wren","desc":"The bridge over the Galecrag's chasm has been down for years. On the far side there is a girl with a kite and a great deal of string.","goal":{"kind":"zone"},"xp":300},
+	{"id":"sled","name":"The sled","giver":"wren","desc":"Nobody beats Wren down the frozen gully. She says so, and nobody has ever tried.","goal":{"kind":"zone"},"xp":250},
 	{"id":"nest","name":"The nest","giver":"hesper","desc":"At the top of the Galecrag there is a bird on a chain, and somebody holding the other end.","goal":{"kind":"zone"},"xp":600},
 	{"id":"storm","name":"The storm","giver":"dagny","desc":"She will fly, and bring the first storm in forty years with her. Under her there is a village that has forgotten what a storm is.","goal":{"kind":"zone"},"xp":900},
 	{"id":"flow","name":"The flow","giver":"wenna","desc":"The lava is coming down the old bed of the valley, straight to Wenna's farm on the Cinder Road. There are three hollows on its way.","goal":{"kind":"zone"},"xp":340},

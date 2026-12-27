@@ -324,6 +324,16 @@ func _ready() -> void:
 	box.add_child(kcrow)
 	kcrow.add_child(_label(tr("The kite")))
 	for q in [["A voice over the chasm", "first"], ["Catching the string", "kite"], ["The rope", "rope"], ["The boards", "boards"], ["The bridge is up", "done"], ["La Calma", "village"], ["Wren in Hollowmere", "down"]]: kcrow.add_child(_button(tr(q[0]), func(): _kite(q[1])))
+	var sdrow := HBoxContainer.new()
+	sdrow.add_theme_constant_override("separation", 8)
+	box.add_child(sdrow)
+	sdrow.add_child(_label(tr("The sled")))
+	for q in [["Wren at home", "wren"], ["The race", "race"], ["The one that counts", "second"], ["She isn't talking", "sulk"], ["The sled is yours", "yours"], ["Brill's basket", "basket"]]: sdrow.add_child(_button(tr(q[0]), func(): _sled(q[1])))
+	var sdrow2 := HBoxContainer.new()
+	sdrow2.add_theme_constant_override("separation", 8)
+	box.add_child(sdrow2)
+	sdrow2.add_child(_label(tr("The Galecrag's secrets")))
+	for q in [["The watchman's hut", "post"], ["The hawks' crag", "hawks"], ["The snow on the pass", "snow"], ["Two shadows", "two"], ["The stone mage", "mage"]]: sdrow2.add_child(_button(tr(q[0]), func(): _gale(q[1])))
 	var ncrow := HBoxContainer.new()
 	ncrow.add_theme_constant_override("separation", 8)
 	box.add_child(ncrow)
@@ -427,6 +437,16 @@ func _skies(what: String) -> void:
 func _nest(what: String) -> void:
 	close()
 	Nest.rehearse(world, what)
+
+
+func _sled(what: String) -> void:
+	close()
+	Sled.rehearse(world, what)
+
+
+func _gale(what: String) -> void:
+	close()
+	GaleSecrets.rehearse(world, what)
 
 
 func _kite(what: String) -> void:

@@ -113,6 +113,10 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var storm := Storm.talk(npc_id, n, close, reopen)
 	if not storm.is_empty(): return storm
+	var race := Sled.talk(npc_id, n, close, reopen)
+	if not race.is_empty(): return race
+	var gale := GaleSecrets.talk(npc_id, n, close, reopen)
+	if not gale.is_empty(): return gale
 	var sky := Skies.talk(npc_id, n, close, reopen)
 	if not sky.is_empty(): return sky
 	var tower := BeaconTalk.talk(npc_id, n, close, reopen)

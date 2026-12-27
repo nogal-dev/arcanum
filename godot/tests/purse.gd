@@ -37,8 +37,8 @@ func _choose(d: Dictionary, part: String) -> Dictionary:
 func _data() -> void:
 	await t.from_save("new")
 	t.check(PurseData.PAY.keys().all(func(id): return not Quests.def(id).is_empty()), "every pay is a real quest's")
-	var none := WorldData.QUESTS.filter(func(q): return Purse.pays(q.id) <= 0).map(func(q): return q.id)
-	t.check(none.is_empty(), "and every quest pays something %s" % [none])
+	var none := WorldData.QUESTS.filter(func(q): return Purse.pays(q.id) <= 0 and q.id != "sled").map(func(q): return q.id)
+	t.check(none.is_empty(), "and every quest pays something, but Wren's, who gives you the sled %s" % [none])
 	t.check(PurseData.THANKS.keys().all(func(id): return TroubleData.TROUBLES.any(func(x): return x.id == id)), "the thanks are for real troubles")
 	t.check(PurseData.SELLERS.keys().all(func(id): return not Quests._npc(id).is_empty()), "the sellers exist")
 	var ids := Chests.all().map(func(c): return c.id)
@@ -48,7 +48,7 @@ func _data() -> void:
 ## You can stand by every chest, and walk to it from where the zone begins.
 func _places() -> void:
 	for c in PurseData.CHESTS:
-		await t.from_save("late", c.zone, Vector2.ZERO, {"seals": ["stone", "embers", "tides", "gales"]})
+		await t.from_save("late", c.zone, Vector2.ZERO, {"seals": ["stone", "embers", "tides", "gales"], "gale": {"snow": "down"}})
 		if c.get("camp", false): _break_camp(c.zone)
 		await t.step(40)
 		var n = Run.zone.get_node_or_null("Chest_" + c.id)

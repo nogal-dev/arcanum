@@ -246,7 +246,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 | **v0.145** (hecha) | El nido, Ivo, Hesper y la cadena, con lo de Corin. La Aguja se cierra hasta decidir |
 | **v0.146** (hecha) | Las tres pruebas (con las pilas, que son el secreto C), las tres tareas y la tormenta |
 | **v0.147** (hecha) | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
-| **v0.148** | El trineo y los otros cuatro secretos |
+| **v0.148** (hecha) | El trineo y los otros cuatro secretos |
 
 ## Lo que me preocupa
 

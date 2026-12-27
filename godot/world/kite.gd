@@ -45,6 +45,7 @@ static func new_day() -> void: _day = int(Save.d.played / KarmaData.DAY)
 
 ## Those who have moved: Wren once she can cross, and Odo on the days he climbs up to sell.
 static func home(id: String) -> Variant:
+	if id == "wren" and Sled.home() != null and Run.zone != null and Run.zone.id == KiteData.ZONE: return Sled.home()
 	if Run.zone == null or Run.zone.id != KiteData.ZONE or not done(): return null
 	if Run.zone.id == KiteData.ZONE and Skies.moved(): return null
 	if id == "wren": return w.wren if on() and w.over else sq(KiteData.WREN_HOME)
@@ -57,6 +58,7 @@ static func hurry(id: String) -> bool: return id == "wren" and on() and w.over
 static func absent(id: String, zone: Zone) -> bool:
 	if id in KiteData.HELP: return on() and w.mates.has(id)      # (down at the chasm, with their hands busy)
 	if zone == null or not id in KiteData.GO_DOWN or Skies.moved(): return false      # (they live there: world/skies.gd)
+	if id == "wren" and Sled.keeps(): return zone.id == "hub"
 	var down: bool = done() and _day % 2 == 1 and not (on() and w.over)
 	return not down if zone.id == "hub" else down if zone.id == KiteData.ZONE else false
 

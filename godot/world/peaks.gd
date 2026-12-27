@@ -104,9 +104,10 @@ static func seen(h: float) -> Array:
 
 ## You went over: through the cloud, and down onto a ledge under it. True while it lasts.
 static func falling(P: Player, dt: float) -> bool:
-	if not on(): return false
+	if not on() or not P.hop.is_empty() or Sled.busy(): return false
 	if P.drop.is_empty():
 		if not Heights.in_void(w.zone, P.position): return false
+		if carried(P): return false
 		for i in 4: Spells.release(i)
 		P.drop = {"t": 0.0, "v": P.velocity.limit_length(160)}
 		Sound.play("gust_warn", P.position)
@@ -143,6 +144,34 @@ static func falling(P: Player, dt: float) -> bool:
 	return false
 
 
+## Whoever dashes off an edge with the wind behind goes with it, much farther than they could leap (v0.148).
+static func carried(P: Player) -> bool:
+	if P.iframes <= 0 or P.velocity.length() < PeaksData.LEAPS or Storm.roped(): return false
+	var u := P.velocity.normalized()
+	var by := Vector2.RIGHT
+	if not Skies.flown():
+		var g := gust(P.position)
+		if g[0] != "blow" or force(P.position) < PeaksData.CARRIES: return false
+		by = way(P.position)
+	if u.dot(by) < PeaksData.BEHIND: return false
+	var was := Heights.level(w.zone, P.position - u * 60)
+	# (the farthest ground it can leave you on, more or less that way; if there is none, you fall where it lets go of you)
+	for far in range(20, 7, -1): for a: float in [0.0, .1, -.1, .2, -.2, .3, -.3]:
+		var q := P.position + u.rotated(a) * far * .5 * Heights.TILE
+		if Heights.in_void(w.zone, q) or Heights.level(w.zone, q) > was + .2 or w.zone.bad_step(q, 18): continue
+		if [Vector2(20, 0), Vector2(-20, 0), Vector2(0, 20), Vector2(0, -20)].any(func(o): return Heights.in_void(w.zone, q + o)): continue
+		_leaps(P, q, was)
+		return true
+	var out := P.position + u * 6 * Heights.TILE
+	if not Heights.in_void(w.zone, out) or w.zone.bad_step(out, 14): return false
+	_leaps(P, out, was)
+	return true
+static func _leaps(P: Player, to: Vector2, was: float) -> void:
+	P.hop = {"from": P.position, "to": to, "t": 0.0, "h": was, "long": P.position.distance_to(to) / PeaksData.FLIES}
+	for i in 4: Spells.release(i)
+	Sound.play("gust", P.position, 2, 1.3)
+
+
 ## Where you come out of the cloud: the ledge that is most under you.
 static func landing(p: Vector2) -> Vector2:
 	var best := Vector2.ZERO
@@ -169,6 +198,7 @@ static func update(dt: float) -> void:
 	if not falls: w.white = move_toward(w.white, 0.0, dt * 1.6)
 	elif P.drop.has("down"): w.white = move_toward(w.white, 0.0, dt * 1.2)
 	var h := Heights.along(w.zone, P.position)
+	if Sled.riding(): h = Sled.eyes(h)
 	if not falls and h >= 0: w.h = lerpf(w.h, h, 1 - exp(-6 * dt))
 	Sound.loop("peaks_wind", "wind_loop", Nest.breath() > 0 or Storm.flown(), -14.0 + minf(12.0, w.h * 1.4) - 9.0 * (1 - Nest.breath()))
 	var g := gust(P.position)
@@ -279,7 +309,7 @@ func _process(_dt: float) -> void:
 	_cloud.material.set_shader_parameter("inside_", s[1])
 	_cloud.material.set_shader_parameter("you", eye)
 	_cloud.material.set_shader_parameter("white", w.white)
-	_cloud.material.set_shader_parameter("sees", PeaksData.SEES * Skies.thicker())
+	_cloud.material.set_shader_parameter("sees", PeaksData.SEES * Skies.thicker() * Sled.sees())
 	Chick.clears(_cloud.material)
 	_bridges.queue_redraw()
 	_air.queue_redraw()

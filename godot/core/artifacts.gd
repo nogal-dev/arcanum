@@ -61,6 +61,7 @@ static func reset() -> void:
 	branded = null
 	tied = 0.0
 	winged = {}
+	_lower()
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -209,6 +210,7 @@ static func dark() -> bool: return burning and worn("blind")
 
 
 static func use() -> void:
+	if worn("spy"): return _spy()
 	if worn("blind"):
 		burning = not burning
 		Sound.play("fizzle" if burning else "spark", Run.P.position, -4)
@@ -430,6 +432,51 @@ static func lift(e: Enemy) -> float:
 ## (Combat) A master near her only walks slower.
 static func winds(e: Body) -> float:
 	return ArtifactData.WINGS_SLOW if not winged.is_empty() and e is Enemy and e.tier == "boss" and e.position.distance_to(Run.P.position) < ArtifactData.WINGS_FAR else 1.0
+
+
+## Osk's spyglass (v0.148): the view goes where you look, and you stay. {look, t, far, pane}
+static var spying := {}
+static func peered() -> Vector2: return spying.look if not spying.is_empty() else Vector2.ZERO
+static func _spy() -> void:
+	if not spying.is_empty(): return _lower()
+	if _busy(): return Run.toast(T(ArtifactData.BUSY_SPY), Color("#c99a66"))
+	var h := maxf(Heights.along(Run.zone, Run.P.position), 0.0)
+	if h < ArtifactData.SPY_HIGH: return Run.toast(T(ArtifactData.SPY_LOW), Color("#c99a66"))
+	if Peaks.in_cloud(Run.P.position): return Run.toast(T(ArtifactData.SPY_CLOUD), Color("#c99a66"))
+	var pane := ColorRect.new()
+	var m := ShaderMaterial.new()
+	m.shader = load("res://world/spyglass.gdshader")
+	pane.material = m
+	pane.set_anchors_preset(Control.PRESET_FULL_RECT)
+	pane.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	var layer := CanvasLayer.new()
+	layer.layer = 1
+	layer.add_child(pane)
+	Run.zone.add_child(layer)
+	spying = {"look": Vector2.ZERO, "t": 0.0, "far": ArtifactData.SPY_FAR + ArtifactData.SPY_MORE * h, "pane": layer, "m": m}
+	Sound.play("ui_click", Run.P.position, -4, 1.5)
+
+
+static func _lower() -> void:
+	if spying.is_empty(): return
+	if is_instance_valid(spying.pane): spying.pane.queue_free()
+	spying = {}
+
+
+## (GameWorld) True while you look: your steps move the view.
+static func peers(mv: Vector2, dt: float) -> bool:
+	if spying.is_empty(): return false
+	spying.t += dt
+	var quit: bool = Run.fight > 0 or not worn("spy") or not is_instance_valid(spying.pane)
+	if spying.t > .25: for k in ["dash", "interact", "cast_1"]: if Input.is_action_just_pressed(k): quit = true
+	if quit:
+		_lower()
+		return false
+	var at: Vector2 = Run.P.position + (spying.look + mv * ArtifactData.SPY_FAST * dt).limit_length(spying.far)
+	at = at.clamp(Vector2(640, 360).min(Run.zone.size / 2), (Run.zone.size - Vector2(640, 360)).max(Run.zone.size / 2))
+	spying.look = at - Run.P.position if mv != Vector2.ZERO or spying.look != Vector2.ZERO else Vector2.ZERO
+	spying.m.set_shader_parameter("k", minf(1, spying.t * 5))
+	return true
 
 
 ## (Hearth) A campfire of yours, under the sky.

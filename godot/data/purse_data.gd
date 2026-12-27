@@ -21,7 +21,7 @@ const PAY := {
 	"c_rope": 50, "c_pack": 50, "c_page": 50, "a_ashes": 70, "a_debt": 70, "a_fear": 70,
 	# the quarry has little to pay with until it cuts stone again; Rook's friends have more
 	"mouths": 20, "door": {"": 40, "deal": 150}, "pile": 100, "three": 100, "sill": 120,
-	"sinking": 50, "reeds": 50, "witch": 60, "beacon": {"": 80, "sold": 0, "lost": 0}, "knell": 60, "surge": 90, "hermit": 70, "flow": {"": 20, "razed": 0}, "herd": {"": 30, "joss": 0}, "spout": 40, "mirror": 30, "kite": 30, "nest": {"": 60, "sold": 150}, "storm": {"": 80, "late": 0}, "smoke": 45, "wallwork": 40, "pasture": 40, "spill": {"": 90, "gone": 0}, "wheel": 100,      # (the crew's pay, in the box behind the anchor)
+	"sinking": 50, "reeds": 50, "witch": 60, "beacon": {"": 80, "sold": 0, "lost": 0}, "knell": 60, "surge": 90, "hermit": 70, "flow": {"": 20, "razed": 0}, "herd": {"": 30, "joss": 0}, "spout": 40, "mirror": 30, "kite": 30, "sled": 0, "nest": {"": 60, "sold": 150}, "storm": {"": 80, "late": 0}, "smoke": 45, "wallwork": 40, "pasture": 40, "spill": {"": 90, "gone": 0}, "wheel": 100,      # (the crew's pay, in the box behind the anchor)
 }
 
 ## What those you got out of trouble offer you, once, the next time you talk. You can say no.
@@ -43,7 +43,9 @@ const REFUSE_WORD := 5.0
 const CHESTS := [
 	{"id": "river", "zone": "rime", "x": 900, "y": 1500, "coins": 80, "look": "chest"},       # somebody's savings, where the frozen river ends
 	{"id": "rock", "zone": "rise", "x": 600, "y": 1752, "coins": 50, "look": "chest"},        # what somebody left on the flat rock
-	{"id": "nest", "zone": "crag", "x": 725, "y": 2765, "coins": 50, "look": "nest"},         # what the hawks take
+	{"id": "nest", "zone": "crag", "x": 4310, "y": 2640, "coins": 50, "look": "nest"},        # what the hawks take, on a crag nobody can walk to (v0.148)
+	{"id": "carter", "zone": "crag", "x": 4925, "y": 210, "coins": 90, "look": "chest", "when": "gale:snow"},      # the other half of what he was owed
+	{"id": "lookout", "zone": "gallows", "x": 600, "y": 1080, "coins": 40, "look": "chest"},
 	{"id": "ashen", "zone": "cinder", "x": 8960, "y": 600, "coins": 25, "look": "bag"},      # a road that goes nowhere any more
 	{"id": "hanged", "zone": "gallows", "x": 2560, "y": 1980, "coins": 30, "look": "bag"},
 	{"id": "pines", "zone": "rise", "x": 2690, "y": 2075, "coins": 20, "look": "bag"},

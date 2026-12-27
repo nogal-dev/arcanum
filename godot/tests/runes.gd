@@ -53,12 +53,12 @@ func _cast(at: Vector2) -> void:
 
 
 func _chest() -> void:
-	await t.from_save("mid", "gallows", Vector2(600, 1110), {})
+	await t.from_save("mid", "crag", Vector2(4205, 2748), {})
 	await t.step(3)
-	t.check(main.world.zone.has_node("Chest_lookout"), "a rune chest stands on the lookout rock")
-	t.check(Run.talk_to == "chest:lookout", "standing by it, you can open it")
+	t.check(main.world.zone.has_node("Chest_hawks"), "a rune chest stands on the hawks' crag")
+	t.check(Run.talk_to == "chest:hawks", "standing by it, you can open it")
 	await t.shot("v069-chest.png")
-	Chests.open("lookout")
+	Chests.open("hawks")
 	await t.step(2)
 	t.check(Runes.unread() == ["seeking"] and not Runes.can(), "a rune you can't read yet")
 	t.check(Chests.near(main.world.zone, main.world.player.position) == "", "the chest stays open and empty")

@@ -481,3 +481,9 @@ Choices made while building, open to change once played: climbing in is the inte
 - **Houses face their street** (the owner saw doors set across the curved streets). Tried first in a trial street; approved for the first two quarters. The fronts keep the circle, no house stands over another, and the houses of a row are about as deep as each other.
 - Wanted before that: the houses done well and what is missing from the Cartographer. Not every quarter.
 - Proposed order in `docs/capital-acabado.md`: the ground (walls, stairs, floors), the houses, their upper floors, the missions' pieces, and then one version to play with one list of what to look at.
+
+## Where blows land (owner, 27 December, told in the Cartographer's session; not built)
+
+- **Enemies are hit anywhere you can see them; the mage only on the body.** An arm stretched out that takes a blow and doesn't notice it makes the game look badly made; a cape trailing behind that hurts you, unfair. The hat counts: from above it lies over the middle.
+- It holds for the whole game. Today enemies are one circle (`e.r`), and so are you (your radius and 4 more for what flies).
+- Proposed by the Cartographer's session: `e.r` stays for walking and walls, and each posture of a creature comes with its own area to be hit, circles and thick segments, measured on the drawing. Whether weapons count is its proposal, not the owner's.
