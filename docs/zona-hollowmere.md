@@ -97,9 +97,13 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 | **El Risco** | Pino y cuerda | Hace 40 | 1 |
 | **La marisma** | Roble oscuro, blanco de sal | Cuando se hundió el Archivo | 1 |
 | **La capital** | La más alta, tapizada | Hace 20, al cortarse el camino | 2 |
-| **La séptima** (sin decidir) | Barro cocido | Nadie se acuerda de quién era | 2 |
+| **La Vela** (la religión) | Madera lisa, sin tallar, con un sitio para una lámpara | Cuando dejó de haber reuniones | 2 |
 
-**La séptima, propuesta: la ciudad del fuego.** En Hollowmere creen que esa silla es un adorno. Mucho después llegas a una ciudad hecha del mismo barro, y lo entiendes. Encaja con lo escrito: la Forja le mandaba su lava por el aliviadero, y también se quedó sin la lluvia del ave. Dos de los que se sentaban a esa mesa le hicieron daño sin saberlo.
+**La séptima es de la religión** (idea del dueño, 27 de diciembre): un representante de la Vela, que no pertenece a ningún pueblo. Descartadas las ciudades de los elementos: están lejos, y si viene una habría que preguntarse por qué no vienen todas.
+
+**Qué hacía allí** (propuesta): no compraba ni vendía. Traía una lámpara encendida de su llama, y mientras ardiera en la mesa nadie podía levantarse enfadado ni mentir. Era el testigo. Por eso, sin ella, lo que se firma vale menos.
+
+**De dónde viene** (propuesta): de la catedral, así que la segunda parte lleva a la capital por dos sillas. Puede mandarte a alguien de fiar o a uno de los corrompidos (`religion.md`), y lo notas o no según lo que sepas. Si los monjes de la marisma siguen en su ermita, uno de ellos también puede ocuparla: son una rama antigua de la Vela.
 
 **La silla de la marisma** la ocupan los monjes o la gente de la sal, según lo que hiciste. Son dos grupos distintos: los tres monjes de la ermita, que son los que vivían en el Archivo, y el pueblo de Sanna.
 
