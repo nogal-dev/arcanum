@@ -28,6 +28,17 @@
 
 **No hay ningún malo.** Quien saca una piedra da de comer a su familia, y a la capital.
 
+### El anillo, a escala (aclarado el 27 de diciembre, a pregunta del dueño)
+
+![El anillo de piedras](zonas/alto-anillo.png)
+
+- **Rodea la capital entera, pero no es una muralla.** Son piedras sueltas, del tamaño de un arcón, enterradas a un palmo. Desde el suelo no se ve nada.
+- **Está lejos de la ciudad:** a unas 110 casillas de la muralla. La capital mide unas 260 de lado a lado, y el anillo, unas 480.
+- **Unas 120 piedras en total,** una cada 12 casillas. **En esta zona solo hay un trozo, de unas 13,** y es lo único que se juega aquí.
+- **El resto cae en otras partes:** al sur, por el camino de la piedra; al este, bajo el agua del golfo; al norte, al otro lado del río. Si alguna se ve al hacer esas zonas, será un detalle, no otra misión.
+- **El problema empieza aquí** porque es donde más se ara. Todavía no se ha extendido.
+- **La capital no se toca:** ni su mapa ni su muralla cambian.
+
 ## Cómo es el sitio
 
 - **Trigo hasta donde alcanza la vista,** setos, carros y graneros, con la torre en su colina al oeste y la capital siempre al fondo. Es el primer sitio rico y tranquilo del juego. **Y en mitad de lo dorado, redondeles negros.**
@@ -40,7 +51,7 @@
 ## La misión principal, a grandes rasgos
 
 1. **El campo malo.** El que fue primero en sacar la piedra pide ayuda. Los vecinos dicen que miente.
-2. **Los redondeles.** Desde lo alto de un granero, **de frente,** los ves todos a la vez. No están al azar: **forman un trozo de círculo.** Sigues la curva y sabes dónde está cada piedra, también las que nadie ha encontrado. En el centro queda la capital.
+2. **Los redondeles.** Desde lo alto de un granero, **de frente,** los ves todos a la vez. No están al azar: van en fila, y **la fila se curva un poco.** Es un trozo de un círculo enorme. Sigues la curva y sabes dónde está cada piedra, también las que nadie ha encontrado. En el centro queda la capital.
 3. **Quién las tiene.** Unas, en las cocinas y en los muros, usadas de escalón. Otras, en el taller de Brannoc. Y alguien más las está comprando, y paga mejor.
 4. **La cosecha,** y tu decisión.
 
