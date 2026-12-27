@@ -14,7 +14,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - He teñido las tablas para que tengan el color de nuestra calzada.
 - Hay dos piezas que no uso. El tramo recto no encaja, porque nuestra calzada hace curva. El hombre agarrado al borde tampoco, porque los que caen al agua son gente con nombre y con su propio dibujo.
 
-**De prestado en la marisma:** la campana, los toneles, el dique, los sacos y las casas bajo el agua. Aún no se los he pedido al Cartógrafo.
+**De prestado en la marisma:** la campana, los toneles, el dique, los sacos y las casas bajo el agua. Casi todo está pedido al Cartógrafo desde la primera lista de la marisma; solo faltan por llegar.
 
 ## v0.151: el poste de Aldous y el tablón de las chapas
 
