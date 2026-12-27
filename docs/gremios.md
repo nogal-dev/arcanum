@@ -56,6 +56,13 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **Un modelo distinto por sitio** (dueño, 27 de diciembre): el Cartógrafo ya tiene un tablón de frente en su modo juego, y sirve de referencia, pero los de Arcanum son diseños nuestros y variados. Luego le sirven también a él. De momento, dos: el de la capital y el de Hollowmere.
 
+**La referencia del Cartógrafo** (v1092; capturas en su carpeta, `para-arcanum/tablon-de-frente/`): el tablón llena la pantalla, los papeles van con chincheta y algo torcidos, cada uno con su sello de cera; al tocar uno sale en grande y el tablón queda borroso detrás. Tres clases de papel: encargo (título, texto, quién lo pide, recompensa), «se busca» con retrato y nota suelta. Cuatro estilos: taberna, pergaminos en varas, encargos y plaza con tejadillo.
+
+**Los dos primeros modelos** (propuesta de Claude):
+
+- **Capital:** el grande, de madera oscura con herrajes y el escudo del gremio, con una sección por rango y los papeles bien puestos. Alguien del gremio lo ordena cada mañana.
+- **Hollowmere:** una tabla de granero junto a la puerta, papeles de todos los tamaños, clavos en vez de chinchetas y agujeros de años. Pocos, y casi todos de gente que conoces.
+
 **Habrá más sucursales, no en todas las ciudades** (dueño): en las que son abiertas con la gente de fuera. En la de los elfos (planta), a lo mejor no; en la isla del viento, desde luego que no.
 
 **Dónde, según el carácter de cada ciudad** (de Claude, aprobado por el dueño el 27 de diciembre; `ciudades.md`):
