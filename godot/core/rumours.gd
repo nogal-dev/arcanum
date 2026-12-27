@@ -53,6 +53,7 @@ static func _one(c: String) -> bool:
 		"runes": return d.runes.get("can", false)
 		"letter": return Smoke.letter() != ""
 		"drop": return Drop.told() == x
+		"first": return Thaw.state() == "done" and Thaw.end() == x
 		"calma": return Calma.been()
 		"basins": return Basins.open()
 		"ivo": return Nest._of("ivo", "") != ""

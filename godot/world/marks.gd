@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
+static func away(id: String) -> bool: return Thaw.absent(id, Run.zone) or Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -80,6 +80,7 @@ func _process(dt: float) -> void:
 		if Storm.home(n.id) != null: Run.people[n.id].at = Storm.home(n.id)
 		if Skies.home(n.id) != null: Run.people[n.id].at = Skies.home(n.id)
 		if Drop.home(n.id) != null: Run.people[n.id].at = Drop.home(n.id)
+		if Thaw.home(n.id) != null: Run.people[n.id].at = Thaw.home(n.id)
 	_here += dt
 	# the bell rings a moment after you arrive, once the zone's name has gone
 	if alarm and _rang < 0 and P != null and _here > KarmaData.BELL_AFTER:
@@ -110,12 +111,13 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Skies.home(n.id)
 		if moved == null: moved = Kite.home(n.id)
 		if moved == null: moved = Nest.home(n.id)
+		if moved == null: moved = Thaw.home(n.id)
 		if moved == null: moved = Drop.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
-		var speed := 210.0 if Lamps.hurry(n.id) or Kite.hurry(n.id) or Nest.hurry(n.id) or Flow.hurry(n.id) or Herd.hurry(n.id) or Drop.hurry(n.id) or Commission.home(n.id) != null else KarmaData.SLIDE
+		var speed := 210.0 if Lamps.hurry(n.id) or Kite.hurry(n.id) or Nest.hurry(n.id) or Flow.hurry(n.id) or Herd.hurry(n.id) or Drop.hurry(n.id) or Thaw.hurry(n.id) or Commission.home(n.id) != null else KarmaData.SLIDE
 		var tier := _tier()
 		me.to = home
 		if n.id == KarmaData.GUARD and guarded and _stage in ["guards", "alarm"] and P != null and _here > KarmaData.BELL_AFTER:

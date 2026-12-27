@@ -2,6 +2,27 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.156: «La primera», la segunda misión de Rimewater
+
+**Qué trae:** la aldea discute en el campanario a quién sacar primero del hielo, y eliges tú: Solveig, Yrsa o el carretero. Se abre el hielo de frente, alrededor de la persona, y cuando nada sujeta el bloque tiran entre todos. Puede despertar o morir, y las dos cosas se quedan para siempre.
+
+**Para verlo:** F1, fila «La primera», nueve sitios.
+
+**Lo que decidí yo:**
+- Lo que le queda a la persona se ve como una luz pequeña en el pecho. Tres daños y se apaga. No hay barra.
+- La cara va lo último: si está abierta cuando llega un latido, despierta dentro. Lo avisa Ilse, y el pez de «Una gota» ya lo enseñaba.
+- Cómo lo contaste en «Una gota» decide cuántas manos hay: con pocas, el bloque tiene que ser más pequeño y los cubos llegan más despacio.
+- Que muera por torpeza no da karma malo. No te pagan, y la aldea lo recuerda.
+- El carretero se llama Hemming y llevaba simiente y cristales de farol a Hollowmere. Sirve para más adelante.
+- A Yrsa nadie le dice que el viejo que llora es su marido.
+- Si dijiste que estaban muertos y no lo has confesado, esta misión no llega.
+
+**Lo que me deja dudas:**
+- Con vapor o acero se tarda entre ocho y treinta segundos y es bastante seguro. La dificultad está en Yrsa y en los cubos.
+- Los cubos con Yrsa pasan del minuto. Es a propósito, pero puede pesar.
+
+**De prestado:** el bloque, el hueco y las figuras de los tres.
+
 ## v0.155: «Una gota», la primera misión de Rimewater
 
 **Qué trae:** Ilse está delante de la pared con los cubos en el suelo, porque le ha caído una gota. Miras dentro del hielo de frente, buscas tres pruebas de que están vivos y se lo cuentas a la aldea en el campanario. Además, seis personas nuevas en la aldea y la primera versión de los Apuntes, en la página de la misión.

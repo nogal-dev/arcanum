@@ -51,6 +51,10 @@ func build() -> void:
 	_put("wall-ice", Vector2.ZERO, Vector2(DropData.WIDE, SIZE.y))
 	for id in ["yrsa", "osmund", "marte", "carter", "solveig"]:
 		var q: Array = PEOPLE[id]
+		if Thaw.gone(id):      # (the hollow they have left)
+			_put("wall-" + id, Vector2(q[0], q[1]), PAPER * q[2]).self_modulate = Color(.05, .13, .18, .9)
+			if id == "solveig": _put("wall-hand", Vector2(q[0], q[1]), PAPER * q[2]).self_modulate = Color(.05, .13, .18, .9)
+			continue
 		_put("wall-" + id, Vector2(q[0], q[1]), PAPER * q[2])
 		if id == "solveig": _put("wall-hand", Vector2(q[0], q[1]), PAPER * q[2])
 	_put("wall-veins", Vector2.ZERO, Vector2(DropData.WIDE, SIZE.y))
@@ -74,7 +78,7 @@ func build() -> void:
 	words = DropWords.LOOK if Drop._d().found.is_empty() else ""
 
 
-func _put(part: String, at_: Vector2, z: Vector2) -> void:
+func _put(part: String, at_: Vector2, z: Vector2) -> TextureRect:
 	var q := TextureRect.new()
 	q.texture = tex(part)
 	q.expand_mode = TextureRect.EXPAND_IGNORE_SIZE
@@ -82,6 +86,7 @@ func _put(part: String, at_: Vector2, z: Vector2) -> void:
 	q.size = z
 	q.mouse_filter = MOUSE_FILTER_IGNORE
 	_land.add_child(q)
+	return q
 
 
 ## How it is when nobody has touched it: three are swept every day; the carter, never, and hardly anybody dares with Yrsa.
@@ -109,7 +114,7 @@ static func _fresh() -> Image:
 func on_wall() -> Vector2: return hand + Vector2(cam, 0)
 func on_him(id: String, p: Vector2) -> Vector2: return Vector2(PEOPLE[id][0], PEOPLE[id][1]) + p * float(PEOPLE[id][2])
 func found(id: String) -> bool: return Drop._d().found.has(id)
-func _over_watch() -> bool: return mode == "" and found("carter") and on_wall().distance_to(on_him("carter", WATCH)) < 74
+func _over_watch() -> bool: return mode == "" and found("carter") and not Thaw.gone("carter") and on_wall().distance_to(on_him("carter", WATCH)) < 74
 
 
 # ---------------------------------------------------------------- rubbing
@@ -196,6 +201,13 @@ func update(dt: float) -> void:
 		mode = "paper"
 		words = ""
 		Sound.play("page")
+	elif mode == "" and not view.raised and _begins() != "" and Input.is_action_just_pressed("belt"):
+		if ThawData.WHO.has(_begins()):
+			Thaw.w.pick = _begins()
+			view.close()
+			Run.front_now = "thaw"
+			return
+		words = ThawWords.NOT_YET
 	if mode == "paper": paper = on_wall() - PAPER / 2
 	# the world waits, but not this
 	Pulse.w.t += dt
@@ -213,7 +225,7 @@ func update(dt: float) -> void:
 
 func _discover() -> void:
 	for id in PEOPLE:
-		if found(id) or absf(on_him(id, FACE).x - cam - SIZE.x / 2) > SIZE.x / 2 or covered(id) > SEEN: continue
+		if found(id) or Thaw.gone(id) or absf(on_him(id, FACE).x - cam - SIZE.x / 2) > SIZE.x / 2 or covered(id) > SEEN: continue
 		Drop.found(id)
 		words = DropWords.PEOPLE[id]
 		_seen = id
@@ -230,7 +242,15 @@ func hints() -> Array:
 		"watch": return []
 	var out := [["interact", DropWords.H_WATCH if _over_watch() else DropWords.H_RUB]]
 	if _has_paper(): out.append(["belt", DropWords.H_PAPER])
+	elif _begins() != "": out.append(["belt", ThawWords.H_BEGIN])
 	return out
+
+
+## Whoever is under your hand, once one of them has to be the first.
+func _begins() -> String:
+	if Thaw.state() != "met": return ""
+	for id in PEOPLE: if found(id) and absf(on_wall().x - on_him(id, PAPER / 2).x) < 300: return id
+	return ""
 
 
 func press() -> bool:

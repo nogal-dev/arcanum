@@ -8,7 +8,7 @@ extends Control
 
 const SCENES := {"mirror": "res://ui/front_mirror.gd", "books": "res://ui/front_shelf.gd", "ledger": "res://ui/front_ledger.gd",
 	"plan": "res://ui/front_plan.gd", "shelf": "res://ui/front_keeps.gd", "piles": "res://ui/front_piles.gd", "lamp": "res://ui/front_lamp.gd", "marks": "res://ui/front_marks.gd", "names": "res://ui/front_names.gd", "painted": "res://ui/front_painted.gd", "lookout": "res://ui/front_lookout.gd",
-	"gauge": "res://ui/front_gauge.gd", "tags": "res://ui/front_tags.gd", "wall": "res://ui/front_wall.gd"}
+	"gauge": "res://ui/front_gauge.gd", "tags": "res://ui/front_tags.gd", "wall": "res://ui/front_wall.gd", "thaw": "res://ui/front_thaw.gd"}
 const SAFE := Vector2(1720, 960)
 const COME := .3        # seconds for the scene to come up
 const RISE := .35       # and for the book
@@ -357,7 +357,7 @@ func _draw_hints() -> void:
 	else:
 		for h in scene.hints(): all.append([h[0], h[1], Color("#9fe08a")])
 		if scene.conjures(): all.append(["conjure", "Conjure", Color("#ffd772")])
-		all.append(["book" if Controls.device == Controls.Device.KEYBOARD else "conjure_back", "Step back", Color("#ff8f8f")])
+		if not scene.stays(): all.append(["book" if Controls.device == Controls.Device.KEYBOARD else "conjure_back", "Step back", Color("#ff8f8f")])
 	var u := size.y / 1080.0 * Save.hud_scale()
 	var fs := roundi(30 * u)
 	var gap := 26 * u

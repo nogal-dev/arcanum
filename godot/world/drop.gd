@@ -45,7 +45,7 @@ static func home(id: String) -> Variant:
 	if not on(): return null
 	var s := state()
 	if s == "rung" and DropData.RALLY.has(id): return sq(DropData.RALLY[id])
-	if id == "eskil" and told() == "all": return sq(DropData.BEFORE_YRSA)
+	if id == "eskil" and told() == "all" and Thaw.state() != "done": return sq(DropData.BEFORE_YRSA)
 	if id != "ilse": return null
 	if s in ["", "asked"]: return sq(DropData.ILSE)
 	if s == "sure": return sq(DropData.RALLY.ilse)

@@ -28,6 +28,7 @@ func _places() -> void:
 	await _go("first")
 	var z: Zone = Run.zone
 	for n in z.def.npcs:
+		if n.id in ThawData.PERSON.values(): continue      # (still in the ice)
 		for f in [Vector2(n.x, n.y)] + ([Drop.sq(DropData.RALLY[n.id])] if DropData.RALLY.has(n.id) else []) + ([Drop.home(n.id)] if Drop.home(n.id) != null else []):
 			t.check(not z.bad_step(f, 12), "%s can stand at %s" % [n.id, f / 48])
 	for q in [["the pail", DropData.PAILS[0]], ["the fish", DropData.FISH], ["the bell", [105.7, 57.0]], ["before Yrsa", DropData.BEFORE_YRSA]]: t.check(not z.bad_step(Drop.sq(q[1]), 12), "%s is where you can get" % q[0])

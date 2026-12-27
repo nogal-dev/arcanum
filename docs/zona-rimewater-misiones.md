@@ -1,6 +1,6 @@
 # Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-Desarrollan la historia de `zona-rimewater.md`. Construida la primera (v0.155). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
+Desarrollan la historia de `zona-rimewater.md`. Construidas las dos primeras (v0.155 y v0.156). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
 
 ## La idea en una línea
 
@@ -43,7 +43,7 @@ Te pide que mires tú, porque ella lleva toda la vida viéndolo y ya no se fía 
   - **El pez.** Sacas uno del hielo del lago y lo dejas en un cubo. Al rato, el cubo salpica.
 - **Se lo cuentas a la aldea en el campanario.** Eskil no lo quiere oír: «Treinta años me ha costado enterrarla. No me la desentierres».
 
-## 2. «La primera»
+## 2. «La primera» (hecha, v0.156)
 
 Hay que probar con uno, y **el primero es el que más peligro corre,** porque nadie lo ha hecho nunca. La aldea no se pone de acuerdo, y te miran a ti.
 
@@ -58,6 +58,8 @@ Hay que probar con uno, y **el primero es el que más peligro corre,** porque na
 - **Sin nada de eso:** agua templada del pozo, a cubos, con toda la aldea en fila. Más lento, y sale bien.
 
 **Si sale mal, esa persona muere,** y lo has elegido tú. **Si sale bien,** se despierta y termina el gesto que estaba haciendo. Yrsa acaba la broma.
+
+**La broma de Yrsa,** que hay que recordar para el secreto A: «Un pescador entra en la iglesia con una cabra, y el cura le dice: “Ese animal no puede entrar aquí”… y dice la cabra: “¡Déjelo, padre, que solo ha entrado a calentarse!”». En la misión solo se oye el final.
 
 ## 3. «Falta uno»
 

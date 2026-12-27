@@ -60,4 +60,6 @@ func back() -> bool: return false
 ## Can you conjure here; where the element goes; and what it does when it gets there (what there is to say, or "").
 func conjures() -> bool: return false
 func target() -> Vector2: return SIZE / 2
+## You can't step back just now.
+func stays() -> bool: return false
 func conjure(_el: String) -> String: return ""

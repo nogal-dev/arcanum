@@ -91,6 +91,9 @@ const RIME = [
   ['eskil', { t: 'npcQuarrymanTop', age: 'old', qcap: 'none', beard: 'big', tcol: 'blue' }], ['leif', { t: 'npcQuarrymanTop', age: 'mature', qcap: 'none', beard: 'short', hairc: 'red', tcol: 'green' }],
   ['gro', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['anders', { t: 'npcAshFarmerTop', age: 'mature', beard: 'big', hairc: 'blond', tcol: 'ochre' }],
   ['sunniva', { t: 'npcAshFarmerTop', sex: 'f', age: 'mature', hairs: 'bun', hairc: 'blond', tcol: 'red' }], ['ragna', { t: 'npcAshGathererTop', sex: 'f', age: 'mature', hairc: 'black', tcol: 'blue' }],
+  // those who were in the ice (v0.156)
+  ['solveig', { t: 'npcAshFarmerTop', sex: 'f', age: 'mature', hairs: 'bun', hairc: 'brown', tcol: 'blue' }], ['yrsa', { t: 'npcAshFarmerTop', sex: 'f', age: 'young', hairs: 'long', hairc: 'red', tcol: 'green' }],
+  ['hemming', { t: 'npcAshFarmerTop', age: 'mature', beard: 'big', hairc: 'brown', fhat: 'straw', tcol: 'ochre' }],
 ];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],

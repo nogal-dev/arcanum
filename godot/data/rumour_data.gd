@@ -138,7 +138,7 @@ const RUMOURS := [
 		"note": "At Rimewater there's a flood that froze as it fell, and they say the people it caught are still inside, with their eyes open.",
 		"look": "If it's true, they'd be in the wall the village has its back to.",
 		"talk": {"hub": {"key": 1, "lines": ["I took the salt up to Rimewater. There's a woman in the ice with her hand up. I nearly waved back.", "And they live there, next to that? ... I'd have moved the first week."]}},
-		"truth": [["q:drop", "True. They are in the wall, five near enough to see their faces."], ["done:drop", "True. And they are alive."], ["drop:dead", "True. I told the village they were dead."], ["drop:late", "True. I said they were dead, and they're alive."]]},
+		"truth": [["q:drop", "True. They are in the wall, five near enough to see their faces."], ["done:drop", "True. And they are alive."], ["drop:dead", "True. I told the village they were dead."], ["drop:late", "True. I said they were dead, and they're alive."], ["first:alive", "True. One of them has come out, and is awake."], ["first:dead", "True. We tried to get one of them out."]]},
 	{"id": "chimney", "title": "Smoke from a buried house", "place": "Cinder Road", "quest": "smoke",
 		"note": "On the Cinder Road there's a village under the ash, with nothing showing but its roofs. From one of the chimneys, every morning, there's smoke.",
 		"look": "It's past the hot springs, where the stakes begin. I'd look for the smoke, and then for a way down it.",

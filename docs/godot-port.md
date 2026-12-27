@@ -173,6 +173,8 @@ v0.154: Rimewater's new map and the beat (`world/pulse.gd`). A spell that ends o
 
 v0.155: "A drop". What covers the wall is a small picture (one cell every 16 units: red snow, green cloudiness) that the hand rubs and a shader turns into snow and frost; it stays as you left it while you are in the zone. The beat's clock (`Pulse.w.t`) goes on in the scene, since the world waits.
 
+v0.156: "The first one". The ice is a grid of 120 by 75 numbers (how much is left at each place) that every tool takes from and each beat gives back to at the edges. The block is loose when a flood from the border of the picture, through whatever ice is left, no longer reaches the person, whose shape comes from the transparency of their own picture; it takes some 2 ms, and is looked at four times a second. The shader is drawn twice, under the person (the hollow) and over them (the ice that is left).
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.
