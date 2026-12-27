@@ -43,6 +43,8 @@ Llega tarde, después de soltar al ave. Llueve, el arroyo baja y la pradera se e
 | **La pradera** | La dejas abierta | El agua se va a la marisma. Pell sigue. Los viejos no te lo perdonan, y el embarcadero sigue acabando en hierba |
 | **Las dos cosas** (lo difícil) | Antes de cerrar, levantáis un dique alrededor de la granja, con gente que se hable y elementos que sujeten | El lago vuelve, y la granja queda en una isla. Es el dibujo de la derecha |
 
+**Que se sepa antes de soltar al ave** (dueño, 27 de diciembre): Pell te cuenta, desde el principio, que puede cultivar gracias a que ya no hay agua. Con la misión del ave, eso sale en sus notas (`notas-mision.md`). Si no haces caso, pasa lo malo.
+
 **Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión, pero se ve lo que costó.
 
 ## Lo que pasa antes
