@@ -8,6 +8,7 @@ Regla general, idea del dueño (27 de diciembre). No está construida, salvo lo 
 - **Cambia cómo funciona, no el daño.** Hasta dónde llega, a cuántos salta, cuánto dura. Nada de «como estás aquí, haces más daño». Solo en algún caso en que tenga muchísimo sentido se recibe un poco más.
 - **Nunca se prohíbe lanzar.** El hechizo sale, y ves lo que le pasa.
 - **Es el sitio justo, no la zona entera.** En cualquier punto de la zona del fuego el agua funciona como siempre. Encima de las rocas de un volcán, no.
+- **También les pasa a los enemigos.** El diablillo que lanza fuego en un sitio mojado llega igual de poco. Así, llevar a un enemigo al sitio que te conviene es una forma de pelear.
 - **Estar dentro pesa más que estar encima.** Debajo del mar, el fuego casi no llega a nada. Sobre la roca ardiendo, al agua le pasa algo parecido, pero más suave.
 
 **Sus ejemplos:**
@@ -26,7 +27,6 @@ Regla general, idea del dueño (27 de diciembre). No está construida, salvo lo 
 **Para que se entienda sin explicarlo:**
 
 - **Se ve en el propio hechizo.** La bola de fuego echa burbujas y se encoge hasta apagarse; la de agua deja un rastro de vapor. Ningún aviso ni icono.
-- **También les pasa a ellos.** El diablillo que lanza fuego en un sitio mojado llega igual de poco. Así, llevar a un enemigo al sitio que te conviene es una forma de pelear.
 - **Tú también puedes crear el sitio, en pequeño.** Un charco tuyo sirve para el rayo como el del mapa. Eso ya se parece a los combos: habría que ver que no hagan lo mismo dos veces.
 - **Siempre algo que gana y algo que pierde.** Si un sitio solo quita, sobra.
 
