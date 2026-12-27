@@ -102,13 +102,15 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 | **«Las siete sillas»** | **La misión principal** | Nada: empieza hablando con Tobin, al principio del juego. Avanza con cualquiera de las cuatro zonas, en cualquier orden |
 | **La recuperación del pueblo** | No es una misión. Pasa sola | Lo que hagas en cada zona |
 | **Cuatro misiones secundarias,** una por zona | Lo que trae a Hollowmere cada cosa que vuelve. «El lago» es solo una de ellas | Cada una, su zona. Ninguna hace falta para la principal |
-| **Una misión del propio pueblo** (por pensar) | Para los primeros minutos | Nada, ninguna zona |
+| **Una misión del propio pueblo:** «La noche de la mesa» (propuesta) | Para los primeros minutos | Nada, ninguna zona |
 
 ## La misión principal
 
 **Lo que pide el dueño (27 de diciembre):** que dependa de las cuatro zonas de alrededor, no de una. Que se note que se hicieron pensando en Hollowmere.
 
-### «Las siete sillas» (propuesta de Claude)
+### «Las siete sillas» (aprobada por el dueño, 27 de diciembre; los detalles, propuesta)
+
+**La primera reunión necesita a los cinco:** el pueblo y las cuatro zonas de al lado. Se puede empezar por cualquiera, y cada una llena su silla cuando la acabas, pero hasta que no están todas no hay reunión. En ella te dicen que faltan otras dos.
 
 **Quiénes son los Siete.** Los siete sitios que hacían el mercado. En el Salón hay una mesa redonda y siete sillas, cada una hecha en su tierra. Una vez al año se sentaba alguien de cada sitio y se ponían de acuerdo.
 
@@ -138,7 +140,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 **Empieza al principio del juego.** Tobin te enseña la mesa: cada año se sienta y espera, por si viene alguien. No te pide que los traigas. Ya te manda a las cuatro zonas por los caminos, y la misión va sola por debajo de todo lo que haces.
 
-**Cada zona que terminas llena una silla,** en cualquier orden, y se sienta quien quedó según lo que hiciste: Thora o Dunstan; Wenna, Tansy o Aldous; Hesper, Dagny o Corin; Sanna, Wystan, Cuthbert u Odell. Si allí acabó todo mal, la silla se queda vacía.
+**Cada zona que terminas llena una silla,** en cualquier orden, y se sienta quien quedó según lo que hiciste: Thora o Dunstan; Wenna, Tansy o Aldous; Hesper, Dagny o Corin; Sanna, Wystan, Cuthbert u Odell. **Siempre viene alguien** (propuesta), también si allí acabó mal: entonces viene quien peor lo pasó, a decírtelo a la cara. Así nadie se queda sin reunión por cómo jugó.
 
 **El final de la primera parte: la primera reunión en veinte años.** Se sientan los cinco, y empiezan los reproches. Porque **cada desgracia la causó uno de ellos, sin saber lo que les hacía a los demás:**
 
@@ -187,6 +189,8 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 **Falta mirar:** las cuatro zonas ya están construidas. Creo que bastan unas frases en cada una que nombren su silla, sin tocar sus misiones. Y revisar que las cuatro historias de arriba cuadren con lo que se cuenta allí.
 
 ## «El lago»: secundaria, la del Risco
+
+**Al dueño le parece bien como secundaria** (27 de diciembre).
 
 **Lo decidido por el dueño (27 de diciembre):** ya no es la misión principal, porque dependía solo del Risco. Y tiene que poder saberse antes de soltar al ave: Pell te cuenta desde el principio que cultiva gracias a que ya no hay agua, y eso sale en los Apuntes de la misión del ave (`notas-mision.md`). Si no haces caso, pasa lo malo.
 
@@ -249,7 +253,19 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 - **El rescate de Pell** sigue siendo lo primero, en su sitio nuevo.
 - **La prueba de aventurero,** en el patio de la posada, y los primeros encargos del tablón.
-- **Una misión corta para empezar,** por pensar: algo del propio pueblo, sin ninguna zona, que enseñe el sitio y a su gente en los primeros minutos.
+- **«La noche de la mesa»** (abajo), para los primeros minutos.
+
+### «La noche de la mesa» (propuesta de Claude)
+
+Llegas a Hollowmere justo el día en que Tobin prepara la mesa, como cada año. No hace falta ninguna zona.
+
+1. **Tobin limpia siete sillas él solo.** Le falta tiempo y te pide ayuda. Con eso recorres el pueblo y conoces a su gente: Ysolde pone la sidra, en la herrería hay una silla con la pata rota, y Bram tiene que tocar la campana y no llega a la cuerda.
+2. **Cada recado se hace a tu manera.** Por ejemplo, encender las lámparas del Salón con tu elemento, el que sea.
+3. **Suena la campana y os sentáis a esperar.** Tobin te cuenta de quién es cada silla, menos una: nadie se acuerda de quién era. Tú te sientas donde quieras, y más tarde quien ocupe esa silla lo sabe.
+4. **No viene nadie.** Tobin recoge los platos. «El año que viene, quizá».
+5. **Y la campana vuelve a sonar.** Es la granja de Pell, que está ardiendo: el rescate que ya existe.
+
+Así empieza «Las siete sillas» sin que nadie te mande a nada: has visto la mesa vacía. **La primera reunión, mucho después, es esta misma escena con gente.**
 
 ## Los Siete
 
