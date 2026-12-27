@@ -173,7 +173,7 @@ static func near(p: Vector2) -> String:
 	if inside(p):
 		var best := ""
 		var least := D.POST_NEAR
-		var all := {"book": D.BOOK, "horn": D.HORN, "up": D.IRONS}
+		var all := {"book": D.BOOK, "horn": D.HORN, "up": D.IRONS, "look": D.RAIL}
 		if not Artifacts.has("spy"): all.glass = D.GLASS
 		for k in all: if p.distance_to(post(all[k])) < least:
 			least = p.distance_to(post(all[k]))
@@ -190,6 +190,7 @@ static func near(p: Vector2) -> String:
 
 
 static func use(what: String) -> void:
+	if what == "gale:look": return  # (main opens it)
 	var D := GaleSecretData
 	var W := GaleSecretWords
 	match what.get_slice(":", 1):
@@ -363,7 +364,10 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	Save.d.erase("gale")
 	for c in ["hawks", "carter", "nest"]: Runes._d().chests.erase(c)
 	Kite.rehearse(world, "village")
-	world.enter_zone(GaleSecretData.ZONE, sq({"post": [44.6, 42.6], "hawks": [89.4, 43.6], "snow": [99.6, 16.4], "two": [28.2, 45.2], "mage": [27.4, 31.0]}[what]))
+	world.enter_zone(GaleSecretData.ZONE, sq({"post": [44.6, 42.6], "hawks": [89.4, 43.6], "snow": [99.6, 16.4], "two": [28.2, 45.2], "mage": [27.4, 31.0], "lookout": [44.6, 42.6]}[what]))
+	if what == "lookout":
+		Artifacts.give("spy")
+		Run.P.position = post([-.4, .8])
 
 
 # ---------------------------------------------------------------- drawing

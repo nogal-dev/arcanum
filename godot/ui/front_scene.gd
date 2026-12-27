@@ -55,6 +55,8 @@ func update(_dt: float) -> void: pass
 func hints() -> Array: return []
 ## Your button here (interact, or a click). True if it was for something.
 func press() -> bool: return false
+## Stepping back: true if there was something here to put away first.
+func back() -> bool: return false
 ## Can you conjure here; where the element goes; and what it does when it gets there (what there is to say, or "").
 func conjures() -> bool: return false
 func target() -> Vector2: return SIZE / 2

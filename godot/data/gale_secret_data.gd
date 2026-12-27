@@ -15,6 +15,7 @@ const POST_FOOT := 12.0          # how much of the face there is over its floor,
 const BOOK := [.45, .15]
 const GLASS := [.62, -.35]
 const HORN := [.95, .7]
+const RAIL := [-.4, 1.05]        # where you look out from (ui/front_lookout.gd)
 const IRONS := [-1.0, -1.05]     # the way back up
 const POST_NEAR := 50.0
 

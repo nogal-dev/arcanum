@@ -7,7 +7,7 @@ extends Control
 ## The world waits meanwhile; what goes on in a scene goes on by itself.
 
 const SCENES := {"mirror": "res://ui/front_mirror.gd", "books": "res://ui/front_shelf.gd", "ledger": "res://ui/front_ledger.gd",
-	"plan": "res://ui/front_plan.gd", "shelf": "res://ui/front_keeps.gd", "piles": "res://ui/front_piles.gd", "lamp": "res://ui/front_lamp.gd", "marks": "res://ui/front_marks.gd", "names": "res://ui/front_names.gd", "painted": "res://ui/front_painted.gd"}
+	"plan": "res://ui/front_plan.gd", "shelf": "res://ui/front_keeps.gd", "piles": "res://ui/front_piles.gd", "lamp": "res://ui/front_lamp.gd", "marks": "res://ui/front_marks.gd", "names": "res://ui/front_names.gd", "painted": "res://ui/front_painted.gd", "lookout": "res://ui/front_lookout.gd"}
 const SAFE := Vector2(1720, 960)
 const COME := .3        # seconds for the scene to come up
 const RISE := .35       # and for the book
@@ -254,7 +254,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	var back := e.is_action_pressed("conjure_back") or e.is_action_pressed("ui_cancel") or e.is_action_pressed("book")
 	if back:
 		if raised and cast < 0: _lower()
-		elif cast < 0: close()
+		elif cast < 0 and not scene.back(): close()
 	elif raised:
 		if e.is_action_pressed("conjure") or e.is_action_pressed("ui_accept") or e.is_action_pressed("cast_1"): choose(pick)
 		elif e.is_action_pressed("conjure_verb") or _key(e, "right"): _turn(1)

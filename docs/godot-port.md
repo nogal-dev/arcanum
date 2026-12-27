@@ -161,6 +161,8 @@ v0.148.1: Ivo in the Cartographer's art (v1105 and v1107: `pieces.cjs ... lord l
 
 v0.149: the travellers' fields (`tools/carto/travel.py`, used by `quarry.py`, `marsh.py`, `ash.py` and `crag.py`). `field` in each zone's data has the fire, the places of the wagons (with their angle), the stalls and the tents, and the edge. The quarry was drawn whole again: its new tiles didn't match the old ones along the paths. Test: `fields <zone>`.
 
+v0.150: the Galecrag's lookout (`ui/front_lookout.gd`, art by `tools/front/lookout.py`). Four layers slide at their own speed (`SKY`, `FAR`, 1, `NEAR`) and `_tf` also does the spyglass, by drawing everything three times bigger round what you look at. A scene can now put something away before B leaves (`FrontScene.back`). Test: `lookout <part>`.
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

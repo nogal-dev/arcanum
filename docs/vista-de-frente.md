@@ -88,6 +88,6 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 ### Por dónde empezar
 
-1. El mirador del Risco del Vendaval, porque ya tiene pensados el puesto y el catalejo. El mapa está hecho (v0.142): se añade a él.
+1. ~~El mirador del Risco del Vendaval.~~ **Hecho en la v0.150,** con arte provisional. Además de lo aprobado, se ven los hoyos de la gran bestia a los lados del camino de la piedra, sin que nadie diga nada, y sobre qué zona está lloviendo.
 2. El poste de Aldous y el tablón de las chapas, que son pequeños.
 3. Lo demás, con su zona.

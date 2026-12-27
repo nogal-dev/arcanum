@@ -2,6 +2,24 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.150: el mirador del Risco
+
+**Qué trae:** desde la barandilla de la cabaña del vigía ves de frente las cuatro zonas a la vez, como están en tu partida, con La Calma justo debajo. Miras a los lados y, con el catalejo, de cerca.
+
+**Para verlo:** F1, «El mirador», y el botón de interactuar. Cambia mucho según la partida: prueba con una donde hayas encendido el faro o cerrado el río de lava.
+
+**Lo que decidí yo:**
+- La luz es siempre de atardecer, como en el boceto, aunque en el mapa sea de día.
+- Al dejar el catalejo quieto sobre un sitio sale una frase. Sobre lo raro, ninguna.
+- Se ven los hoyos de la gran bestia a los dos lados del camino de la piedra: desde arriba se nota que van alternos.
+- La isla del viento sale en una de cada doce visitas, y a los nueve segundos.
+- Mientras los contrabandistas tienen el faro, se ven sus tres destellos.
+- Rimewater sale solo con nieve, glaciar y lago, sin la ola helada, porque esa idea aún no la has aprobado.
+
+**Lo que me deja dudas:** una de cada doce puede ser demasiado poco, y mucha gente no la verá nunca. Es un número (`ISLE_ONE_IN`).
+
+**De prestado:** todo el paisaje lo he dibujado yo por código.
+
 ## v0.149: los campos de los viajeros
 
 **Qué trae:** en la cantera, la marisma, el camino de ceniza y el Risco hay un campo alargado junto al camino, donde cabe una compañía con cinco carros, cuatro puestos y tres tiendas. Por ahora están vacíos: tierra pisada, rodadas, paja y una hoguera fría.

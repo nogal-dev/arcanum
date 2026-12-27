@@ -343,7 +343,7 @@ func _ready() -> void:
 	sdrow2.add_theme_constant_override("separation", 8)
 	box.add_child(sdrow2)
 	sdrow2.add_child(_label(tr("The Galecrag's secrets")))
-	for q in [["The watchman's hut", "post"], ["The hawks' crag", "hawks"], ["The snow on the pass", "snow"], ["Two shadows", "two"], ["The stone mage", "mage"]]: sdrow2.add_child(_button(tr(q[0]), func(): _gale(q[1])))
+	for q in [["The watchman's hut", "post"], ["The lookout", "lookout"], ["The hawks' crag", "hawks"], ["The snow on the pass", "snow"], ["Two shadows", "two"], ["The stone mage", "mage"]]: sdrow2.add_child(_button(tr(q[0]), func(): _gale(q[1])))
 	var ncrow := HBoxContainer.new()
 	ncrow.add_theme_constant_override("separation", 8)
 	box.add_child(ncrow)
