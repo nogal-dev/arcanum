@@ -56,7 +56,7 @@ Su referencia es *Zero Parades: For Dead Spies*, con sus *loose threads*:
 
 **Cuando sabes solo una mitad** (propuesta): si oyes lo de la lluvia antes de saber del ave, se queda en Rumores: «Aquí no llueve desde hace cuarenta años». El día que te enteras de la otra mitad, pasa a los apuntes de la misión ya con la pregunta. Da igual por cuál empieces.
 
-**Que las fechas cuadren** (propuesta): para que el jugador ate cabos, el dato tiene que ser el mismo en los dos sitios, y que nadie lo señale. Falta decidir hasta dónde llegaba la lluvia del ave, para saber en qué ciudades se nota.
+**Que las fechas cuadren** (propuesta): para que el jugador ate cabos, el dato tiene que ser el mismo en los dos sitios, y que nadie lo señale. El sitio lejano de verdad es la ciudad del desierto, donde no llueve desde entonces. Hasta dónde más se nota está en `mundo.md`, sin cerrar.
 
 ### El ejemplo entero
 

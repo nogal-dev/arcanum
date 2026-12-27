@@ -100,3 +100,21 @@
 - **Los dos castillos no se repiten:** Gallows Crag está en una montaña y vive gente debajo; este está en el mar y parece vacío.
 - **Además, cosas sin nombre entre medias,** que no salen en el mapa: un carro volcado, un pozo, una tumba sola, un campamento de una noche. Unas cuentan algo y otras solo están.
 - **Algunos cambian con lo que haces:** si el camino de la piedra vuelve a abrirse, la familia de la posada puede volver a la vieja, y entonces la que se queda vacía es la otra.
+
+## Hasta dónde llega la lluvia del ave (27 de diciembre)
+
+**Lo que ya estaba aprobado:** el ave del Risco se lleva las nubes hacia el este. Pasan por Hollowmere y por la ceniza, y llegan hasta el desierto. Desde que la ataron, en el desierto no llueve (`zona-stormcrag.md`, `ciudades.md`).
+
+**En el desierto son dos daños distintos:** sin ave no llueve, y el peso de la ciudad de acero hunde los pasos de agua bajo tierra. Aunque la sueltes, los pozos cercanos a la ruta de esa ciudad siguen ciegos.
+
+**Lo que plantea el dueño, sin cerrar:** que se note en todo el interior del continente. En la costa puede seguir lloviendo, porque el mar está cerca; dentro habría menos agua, no ninguna: queda la de los ríos, la montaña y los glaciares.
+
+**Propuesta de Claude, por hablar:**
+
+| Dónde | Con el ave atada | Si la sueltas |
+|---|---|---|
+| **Su camino:** Risco, Hollowmere, ceniza, ciudad del fuego y desierto | No llueve, o casi nada | Vuelve la lluvia |
+| **El resto del interior:** los llanos, la capital y su campiña, el camino de la piedra, las tierras del acero | Llueve poco. Se vive de los ríos, que bajan más flojos | Llueve más. Se nota en detalles y en lo que dice la gente |
+| **Las costas, la marisma, el bosque y el salar del rayo** | Llueve como siempre: esa agua viene del mar | Igual |
+
+Así los que viven en la costa no saben que falta lluvia, y los de dentro creen que solo les pasa a ellos.
