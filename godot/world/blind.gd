@@ -62,7 +62,7 @@ func _draw_shapes() -> void:
 		if a <= 0: continue
 		var c := Color("#8fb4ff", a * (.8 if e.aggro else .55)) if not e.aggro else Color("#ff9ab0", a * .8)
 		if e.def.has("person"): _person(e._picture(), e.position, e.rotation_face, c)
-		else: _shapes.draw_circle(e.position, e.r + 2, c, true, -1, true)
+		else: _shapes.draw_circle(e.position, StoneArt.edge(e) * .8 if StoneArt.is_it(e) else e.r + 2, c, true, -1, true)
 	for m: Mate in Mates.list: _person(Mate.pic(m.id, ""), m.position, m.look, Color("#8fffd0", .5 * _seen(m.position)))
 
 

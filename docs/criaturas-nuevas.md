@@ -2,7 +2,7 @@
 
 Los diseños son bocetos del Cartógrafo; los eligió el dueño el 27 de diciembre. Ese mismo día aprobó repartir los que se guardan por otras zonas, no por la cantera. Ataques y sitios son propuesta de Claude; el detalle se verá con cada zona.
 
-## Las cuatro que ya existen, con su dibujo nuevo
+## Las cuatro que ya existen, con su dibujo nuevo (en el juego desde la v0.158)
 
 | Criatura | Diseño elegido | Lámina |
 |---|---|---|

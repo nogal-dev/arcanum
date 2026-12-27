@@ -194,5 +194,5 @@ Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes 
 
 ## Para el aspecto, cuando toque
 
-- **Un icono propio para cada hechizo** (dueño). Hoy sale el de la forma, en el color del elemento.
-- **El orbe de acero, una cuchilla pequeña** (dueño), como las que deja el acero en el suelo en los problemas. Hoy todos los orbes se ven parecidos.
+- **Un icono propio para cada hechizo** (dueño). Hechos los 20 de orbes y lanzas (v0.158); los otros 90 llevan el signo de la forma, en el color del elemento.
+- **El orbe de acero, una cuchilla pequeña** (dueño), como las que deja el acero en el suelo en los problemas. Hecho en la v0.158: cada orbe tiene su dibujo en vuelo.

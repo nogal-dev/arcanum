@@ -22,6 +22,7 @@ func _ready() -> void:
 	theme = Look.theme()
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_STOP
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	_soft = GradientTexture2D.new()
 	_soft.fill = GradientTexture2D.FILL_RADIAL
 	_soft.fill_from = Vector2(.5, .5)
@@ -224,6 +225,6 @@ func _spell(at: Vector2, out: float) -> void:
 	Look.rrect(self, box, 18 * s, Color("#120f22"))
 	Look.rrect(self, box, 18 * s, Color(_c, .16))
 	Look.rrect_line(self, box, 18 * s, _c, 3)
-	Icons.draw(self, _form, at, h * 1.45, _c.lerp(Color.WHITE, .15))
+	Icons.spell(self, _el, _form, at, h * 1.72)
 	if fl > 0:
 		_glow(at, 330 * (1.2 - fl * .4), Color(1, 1, 1, fl))

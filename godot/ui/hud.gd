@@ -35,6 +35,7 @@ func _button(r: Rect2, act: String, at: Vector2, scale: float) -> void:
 func _ready() -> void:
 	set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	mouse_filter = MOUSE_FILTER_IGNORE
+	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS      # (the spells' pictures are drawn much smaller than they are)
 	_book_layer = Control.new()
 	_book_layer.set_anchors_and_offsets_preset(PRESET_FULL_RECT)
 	_book_layer.mouse_filter = MOUSE_FILTER_IGNORE
@@ -135,7 +136,7 @@ func _draw() -> void:
 	var sw := 4 * SZ + 3 * GAP
 	var x0 := -14 - sw
 	var y0 := -22 - SZ
-	Look.frame(self, Rect2(x0 - 10, y0 - 10, sw + 20, SZ + 20))
+	Look.frame(self, Rect2(x0 - 10, y0 - 20, sw + 20, SZ + 30))
 	var tip := ""
 	var dim := .4 if P.running else 1.0
 	var mp := (get_local_mouse_position() - Vector2(VW, VH)) / sc
@@ -152,13 +153,13 @@ func _draw() -> void:
 			var on: bool = held and Run.chan[i].on
 			var cd := 0.0 if held else clampf(Run.cds[i] / Spells.cooldown_of(s.el, s.form), 0, 1)
 			var low: bool = P.mana < MagicData.FORM_BASE[s.form].mana * (.2 if held else 1.0)
-			Icons.draw(self, s.form, box.get_center(), 32, Color(c, (.35 if low else 1.0) * dim))
+			Icons.spell(self, s.el, s.form, box.get_center() - Vector2(0, 7 if held else 0), 40 if held else 48, (.35 if low else 1.0) * dim)
 			if cd > 0: _sweep(box, cd)
 			if on:
 				Look.rrect_line(self, box.grow(3), 11, Color(1, 1, 1, (.5 + .5 * sin(Run.time * 10)) * dim), 2)
 			var inf = Rules.slot_infusion(i)
 			if inf:
-				var d := PackedVector2Array([Vector2(x + SZ - 9, y0 + 2), Vector2(x + SZ - 2, y0 + 9), Vector2(x + SZ - 9, y0 + 16), Vector2(x + SZ - 16, y0 + 9)])
+				var d := PackedVector2Array([Vector2(x + SZ - 9, y0 - 10), Vector2(x + SZ - 2, y0 - 3), Vector2(x + SZ - 9, y0 + 4), Vector2(x + SZ - 16, y0 - 3)])
 				draw_colored_polygon(d, Color(MagicData.ELEMENTS[inf.inf].c, dim))
 				draw_polyline(d + PackedVector2Array([d[0]]), Color("#0d0b1c"), 2, true)
 			if held:
@@ -171,15 +172,17 @@ func _draw() -> void:
 				if inf: tip += " · " + tr("infused with {el}").format({"el": tr(MagicData.ELEMENTS[inf.inf].name)})
 				tip += " · " + (tr("{n} mana/s") if held else tr("{n} mana")).format({"n": mana})
 		else: Ink.draw(self, Look.TITLE, 20, "+", box.get_center(), Color("#5b5689", dim))
-		# the button that casts it, on the device you are using
+		# the button that casts it, on the device you are using: astride the top edge, so as to tread on no picture
 		if i < 2 and Controls.device == Controls.Device.KEYBOARD and Controls.prompt("cast_%d" % (i + 1)) in ["LMB", "RMB"]:
-			Look.rrect(self, Rect2(x + 3, y0 + 3, 18, 18), 4, Color("#0d0b1c", dim))
-			draw_texture_rect(MOUSE[0 if Controls.prompt("cast_%d" % (i + 1)) == "LMB" else 1], Rect2(x + 2, y0 + 2, 20, 20), false, Color(1, 1, 1, dim))
+			Look.rrect(self, Rect2(x + 2, y0 - 16, 20, 20), 4, Color("#0d0b1c", dim))
+			Look.rrect_line(self, Rect2(x + 2, y0 - 16, 20, 20), 4, Color(c, dim), 1.5)
+			draw_texture_rect(MOUSE[0 if Controls.prompt("cast_%d" % (i + 1)) == "LMB" else 1], Rect2(x + 3, y0 - 15, 18, 18), false, Color(1, 1, 1, dim))
 		else:
 			var key := Controls.prompt("cast_%d" % (i + 1))
 			var w := maxf(16, 8 + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 11).x)
-			Look.rrect(self, Rect2(x + 3, y0 + 3, w, 16), 4, Color("#0d0b1c", dim))
-			Ink.draw(self, Look.BODY_BOLD, 11, key, Vector2(x + 3 + w / 2, y0 + 11), Color("#cfc9ef", dim))
+			Look.rrect(self, Rect2(x + 3, y0 - 12, w, 16), 4, Color("#0d0b1c", dim))
+			Look.rrect_line(self, Rect2(x + 3, y0 - 12, w, 16), 4, Color(c, dim), 1.5)
+			Ink.draw(self, Look.BODY_BOLD, 11, key, Vector2(x + 3 + w / 2, y0 - 4), Color("#cfc9ef", dim))
 	# the blessings running, above the spells: each element's rune with its time left
 	var bx := x0 + sw
 	for b in Conjure.active():

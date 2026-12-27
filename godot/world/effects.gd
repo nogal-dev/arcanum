@@ -17,6 +17,7 @@ static func hh(n: float) -> float:
 static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el != "" else Combat.PLAIN
 
 
+func _init() -> void: texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS      # (the orbs' pictures are drawn small)
 func _process(_dt: float) -> void: queue_redraw()
 
 
@@ -190,7 +191,8 @@ func _air() -> void:
 	for p in Run.PR:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
-		orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01))
+		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
+		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy))
 	for f in Run.FX:
 		var a: float = f.t / f.life
 		var c := Color(f.c, f.c.a * a)
@@ -225,7 +227,7 @@ func _air() -> void:
 			var pts := PackedVector2Array()
 			for i in 17: pts.append(ac + Vector2(cos(i * TAU / 16 + Run.time), sin(i * TAU / 16 + Run.time)) * Run.aura.r)
 			_motes_on(pts, Run.aura.el, at_, Run.time)
-	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01)
+	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01, "")
 	var s := Run.shield
 	if s.t > 0:
 		var c := C(s.el)
@@ -248,9 +250,28 @@ const RIM := {"fire": "#d0202a", "steel": "#4d6f9e", "earth": "#7a4a20", "plant"
 static func rim(el: String) -> Color: return Color(RIM.get(el, "#ffffff"))
 
 
-static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float) -> void:
+## The spell called orb has a picture for each element (v0.158, assets/spells/fly-*): these look where they go, these turn on themselves
+## (how fast), and the rest, lit from above, never turn.
+const LOOKS := ["fire", "plant", "frost"]
+const SPINS := {"steel": 15.0, "wind": 13.0, "lightning": 5.0, "sand": 4.0}
+static var _fly := {}
+
+
+static func flying(el: String) -> Texture2D:
+	if not _fly.has(el):
+		var path := "res://assets/spells/fly-%s.png" % el
+		_fly[el] = load(path) if ResourceLoader.exists(path) else null
+	return _fly[el]
+
+
+static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float, form := "orb", way := Vector2.RIGHT) -> void:
 	var c := C(el)
+	var pic := flying(el) if form == "orb" else null
 	if tier <= 0:
+		if pic != null:
+			ci.draw_circle(at, r + 7, Color(c, .22), true, -1, true)
+			_orb_pic(ci, pic, at, r, el, way)
+			return
 		ci.draw_circle(at, r + 5, Color(c, .3))
 		ci.draw_circle(at, r, c)
 		return
@@ -265,12 +286,26 @@ static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t:
 	if tier >= 2:
 		var pulse := .5 + .5 * sin(t * 10)
 		ci.draw_circle(at, r * (2.1 + .35 * pulse), Color(k, .18 + .12 * pulse))
-	ci.draw_circle(at, r + 7, Color(c, .38))
-	ci.draw_circle(at, r + 2.5, k)
-	ci.draw_circle(at, r, c)
-	ci.draw_circle(at - Vector2(r, r) * .25, r * .45, Color(c.lightened(.6), .9))
+	if pic != null:
+		ci.draw_circle(at, r + 11, Color(c, .3), true, -1, true)
+		ci.draw_circle(at, r + 7.5, k, true, -1, true)
+		_orb_pic(ci, pic, at, r, el, way)
+	else:
+		ci.draw_circle(at, r + 7, Color(c, .38))
+		ci.draw_circle(at, r + 2.5, k)
+		ci.draw_circle(at, r, c)
+		ci.draw_circle(at - Vector2(r, r) * .25, r * .45, Color(c.lightened(.6), .9))
 	if tier >= 2: _sparks(ci, at, r * 1.8, 5, t * 5, k, c, el if motes else "")
 	if tier >= 3: _sparks(ci, at, r * 2.5, 7, -t * 3.5, c.lightened(.4), k, el if motes else "")
+
+
+static func _orb_pic(ci: CanvasItem, pic: Texture2D, at: Vector2, r: float, el: String, way: Vector2) -> void:
+	var turn := way.angle() + PI / 2 if LOOKS.has(el) else fmod(Run.time * SPINS.get(el, 0.0), TAU)
+	var s := (r + 5) * 2.4
+	# (in the menus this may be drawn inside a turned and scaled canvas: the turn is made here, corner by corner)
+	var pts := PackedVector2Array()
+	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]: pts.append(at + q.rotated(turn) * s / 2)
+	ci.draw_polygon(pts, PackedColorArray([Color.WHITE]), PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), pic)
 
 
 static func _tier_of(o: Dictionary) -> int:

@@ -2,6 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.158: iconos de hechizos y criaturas de piedra
+
+**Qué trae:** los dibujos que hizo el Cartógrafo. Los veinte orbes y lanzas tienen su icono en la barra, en el libro y al crearse, y cada orbe se ve distinto en vuelo. Los elementos y las formas estrenan signo. El duende, la púa, el bruto y el montículo ya no son círculos.
+
+**Para verlo:** la barra y el libro, en cualquier partida; las criaturas, en la cantera.
+
+**Lo que decidí yo:**
+- Los orbes de los enemigos llevan el mismo dibujo que los tuyos.
+- El duende gira el brazo casi medio segundo antes de lanzar el puño, y no empieza hasta que te tiene a tiro. Antes disparaba sin avisar.
+- En el libro, cada hechizo enseña su icono en lugar de los dos signos (elemento y forma).
+- Con «MANTENER» debajo, el signo de la forma sube un poco y sale algo menor.
+- A las cuatro criaturas se les pega en lo que se ve de ellas, así que son algo más fáciles de acertar.
+
+**Lo que me deja dudas:** el duende se ve pequeño en pantalla. Los tamaños se están revisando con el Cartógrafo.
+
+**Queda por hacer:** los iconos de los otros noventa hechizos, los retratos de frente de las cuatro en el bestiario y el salto del sapo, que sigue sin confirmar.
+
 ## v0.157: «Falta uno», la tercera misión de Rimewater
 
 **Qué trae:** a Leif no le salen las cuentas. En la cantera de hielo de Ragna hay un corte largo como un hombre, con la punta de una bufanda serrada. Es Torvald, el padre de Sunniva, y va en trineo hacia una bodega de la capital. Hay que alcanzarlo en el río y traer el bloque de vuelta por el hielo, de latido a latido.

@@ -231,11 +231,13 @@ static func _spells() -> Array:
 		inner.add_child(k)
 		var row := Kit.hbox(10)
 		row.size_flags_vertical = Control.SIZE_EXPAND_FILL
-		row.add_child(_glyph(s.el, c, true))
-		var x := Kit.label("×", 13, Look.MUT)
-		x.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
-		row.add_child(x)
-		row.add_child(_glyph(s.form, c, false))
+		if s.el and s.form: row.add_child(_spell_pic(s.el, s.form, 58))
+		else:
+			row.add_child(_glyph(s.el, c, true))
+			var x := Kit.label("×", 13, Look.MUT)
+			x.vertical_alignment = VERTICAL_ALIGNMENT_CENTER
+			row.add_child(x)
+			row.add_child(_glyph(s.form, c, false))
 		var tv := Kit.vbox(0)
 		tv.alignment = BoxContainer.ALIGNMENT_CENTER
 		tv.add_child(Kit.label(Magic.spell_name(s.el, s.form) if s.el and s.form else T("Empty"), 20, Look.INK, Look.TITLE))
@@ -281,6 +283,22 @@ static func _change_button(i: int, full: bool) -> Button:
 
 
 ## An element or form in a ring: filled for the element, outlined for the form; "?" when empty.
+## A spell as it is seen on the bar: its picture in its square.
+static func _spell_pic(el, form, s: float) -> Control:
+	var g := Control.new()
+	g.custom_minimum_size = Vector2.ONE * Kit.px(s)
+	g.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	g.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	g.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	g.draw.connect(func():
+		var c := Magic.color(el)
+		var box := Rect2(Vector2.ZERO, g.size)
+		Look.rrect(g, box, g.size.x * .16, Color("#120f22").lerp(c, .12))
+		Look.rrect_line(g, box, g.size.x * .16, c, Kit.px(1.5))
+		Icons.spell(g, el, form, g.size / 2, g.size.x * .86))
+	return g
+
+
 static func _glyph(id, c: Color, filled: bool, s := 38.0) -> Control:
 	var g := Control.new()
 	g.custom_minimum_size = Vector2.ONE * Kit.px(s)
@@ -506,8 +524,8 @@ static func _spell_row(el, form, on_key: String, here: bool, fn: Callable, small
 	row.set_anchors_and_offsets_preset(Control.PRESET_FULL_RECT)
 	row.offset_left = Kit.px(12)
 	row.offset_right = -Kit.px(12)
-	row.add_child(_glyph(el, c, true, 30))
-	if not small: row.add_child(_glyph(form, c, false, 30))
+	if el and form: row.add_child(_spell_pic(el, form, 40 if small else 46))
+	else: row.add_child(_glyph(el, c, true, 30))
 	var tv := Kit.vbox(0)
 	tv.alignment = BoxContainer.ALIGNMENT_CENTER
 	tv.size_flags_horizontal = Control.SIZE_EXPAND_FILL
@@ -565,6 +583,7 @@ static func _pick_row(ids: Array, kind: String, cur: String) -> Control:
 ## Its name, with what it is made of under it, and the way to change it.
 static func _named(v: VBoxContainer, el: String, form: String, c: Color) -> void:
 	var row := Kit.hbox(12)
+	row.add_child(_spell_pic(el, form, 64))
 	var t := h2(Spellbook.title(el, form), c)
 	t.size_flags_horizontal = Control.SIZE_EXPAND_FILL
 	row.add_child(t)

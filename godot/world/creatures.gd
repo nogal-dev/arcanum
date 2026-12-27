@@ -54,6 +54,10 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 	var ca := cos(ang)
 	var sa := sin(ang)
 	var range_: float = a.range
+	var said := Run.TE.size()
+	e.cast_at = Run.time
+	e.cast_ang = ang
+	e.cast_len = 0.0
 	match a.form:
 		"strike":
 			# a blow in front of them, short and quick to warn
@@ -74,6 +78,11 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 			var sp: float = (330.0 if e.def.id == "hawk" or e.def.id == "wisp" else 260.0) * (1 + MagicData.EL_SPEED[a.el])
 			Run.PR.append(Spells.proj({"team": "enemy", "x": e.x, "y": e.y, "vx": ca * sp, "vy": sa * sp, "life": (range_ + 80) / sp, "el": a.el,
 				"form": "orb", "dmg": dmg, "r": 7.0, "child": true}))
+			if e.def.id == "pebble":
+				# (its own fist, from the end of its arm: v0.158)
+				var from := StoneArt.fist_from(e, ang)
+				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
+				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "fist"}, true)
 		"lance":
 			var len := range_ + 40
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})
@@ -102,6 +111,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 			Run.TE.append({"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": range_, "w": 0.0, "t": 1.0, "total": 1.0, "el": a.el, "form": "aura", "dmg": dmg * 1.5})
 		"wave":
 			Run.WV.append(Spells.wave({"team": "enemy", "x": e.x, "y": e.y, "dx": ca, "dy": sa, "max": range_ + 60, "w": 50.0, "el": a.el, "dmg": dmg * 1.2}))
+	if Run.TE.size() > said: e.cast_len = Run.TE[-1].total
 
 
 ## Telegraphs whose time is up land (resolveTele).
@@ -297,6 +307,8 @@ static func update(dt: float, zone: Zone) -> void:
 						round_ = true
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
+			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
+			if e.def.id == "pebble" and d >= reach + 20: e.cd = maxf(e.cd, StoneArt.WIND)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())

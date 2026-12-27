@@ -89,7 +89,7 @@ static func draw(ci: CanvasItem) -> void:
 	for e: Enemy in Run.E:
 		if e.hp <= 0 or e.trouble != "" or of(e.def.id) == "": continue
 		var at := e.position
-		var r := e.r
+		var r := StoneArt.edge(e)
 		var left := func(k: String) -> float: return e.nat[k] - Run.time
 		if left.call("crack") > 0:
 			# cracks across it, from one side to the other

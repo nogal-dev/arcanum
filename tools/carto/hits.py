@@ -13,6 +13,7 @@ OUT = os.path.join(ROOT, 'hits.json')
 SETS = [
     ('people/foes/*.png', 1.4, 3.1), ('people/marsh/halla.png', 1.217, 3.1), ('people/marsh/halla-walk*.png', 1.217, 3.1), ('people/marsh/halla-push*.png', 1.217, 3.1),
     ('deep/mine/golem-stand.webp', 64 / 48, 4), ('deep/mine/golem-strike.webp', 64 / 48, 4), ('deep/mine/heart-*-body.webp', 64 / 48, 4),
+    ('foes/pebble-[!f]*.webp', 128 / 48, 2.2), ('foes/pebble-front.webp', 128 / 48, 2.2), ('foes/spiker-*.webp', 128 / 48, 2.2), ('foes/brute-*.webp', 2, 3), ('foes/quaker-*.webp', 2, 2.5),
     ('forge/mother-stand-c*.webp', 0, 4), ('forge/mother-raise-c*.webp', 0, 4),
     ('quarry/colossus-body-?.webp', 64 / 48, 4), ('quarry/colossus-left-*.webp', 64 / 48, 4), ('quarry/colossus-right-*.webp', 64 / 48, 4), ('quarry/colossus-sleep.webp', 64 / 48, 4), ('quarry/colossus-rise*.webp', 64 / 48, 4),
     ('marsh/crab.webp', 96 / 58, 4), ('marsh/crab-bruised.webp', 96 / 58, 4), ('marsh/crabclaw-*.webp', 96 / 58, 4), ('marsh/crableg-*.webp', 96 / 58, 3), ('marsh/bow-worn.webp', 2, 4), ('marsh/roofshell.webp', 1.92, 4),
@@ -22,6 +23,7 @@ SETS = [
 ]
 # weapons with a body: [x0, y0, x1, y1] in the picture's pixels
 ERASE = {
+    'foes/spiker-attack': [[30, 0, 84, 57], [92, 0, 150, 57]],      # (the earth it turns over)
     'people/foes/thug': [[85, 28, 115, 53]],
     'people/foes/lookout': [[34, 30, 59, 46]], 'people/foes/lookout-walk1': [[34, 30, 59, 46]], 'people/foes/lookout-walk2': [[34, 30, 59, 46]],
     'people/foes/rook-pick1': [[95, 78, 140, 100]],

@@ -330,9 +330,12 @@ For checks with Playwright, `node tools/test/build-test.mjs` builds `test/test.h
 
 Element milestones are written as effects that run when a spell of any form hits or kills, which is the hook infusion will build on.
 
+**Icons and stone creatures (v0.158).** Every orb and lance has its own picture, on the spell bar, in the book and at the moment you make it, and each element's orb looks like itself in the air: a fireball with its tail behind, a spinning blade of steel, a boulder, a thorny seed. The other forms show their sign in the element's colour. The four common creatures of stone are drawn now: the pebble sprite whirls its arm and throws you its own fist, the spire spiker drives its claws into the ground, the stone brute lifts its club of an arm, and the quaking mound is a toad of rock that lights up from inside before it strikes.
+
 ## Credits
 
-- Element and form icons: Lorc, Delapouite and Carl Olsen, from [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
+- Element, form and spell icons in the Godot version: our own, drawn with the Dungeon Cartographer.
+- Element and form icons in the browser version: Lorc, Delapouite and Carl Olsen, from [game-icons.net](https://game-icons.net), licensed [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/).
 - Panel border, runes, cursor, menu icons and mouse prompts: [Kenney](https://kenney.nl), CC0.
 - Sounds: [Kenney](https://kenney.nl), CC0; the [Sonniss](https://sonniss.com) #GameAudioGDC bundle 2026, royalty-free (344 Audio, Epic Stock Media, InMotionAudio, Alexander Kopeikin, The Noisery, CB Sounddesign).
 - Fonts: Cinzel and Alegreya Sans, SIL Open Font License.

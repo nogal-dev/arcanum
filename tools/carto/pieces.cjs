@@ -88,6 +88,13 @@ const G = {
   lord: ['stormLord', { ...each(['pull', 'brace'], 'stage', { px: 96, part: 'body', ...bare }), fallen: { stage: 'fallen', px: 96, ...bare } }],
   lordarm: ['stormLordArm', each(['right', 'left'], 'stage', { px: 96, ...bare })], ring: ['stormRing', one({ px: 200 })], ringclose: ['stormRingClose', one({ px: 200 })],
 };
+// creatures of stone (v0.158; v1122+): facing north, all of one's postures on one frame with one middle
+const F = {
+  pebble: ['stoneGoblin', each(['idle', 'move1', 'move2', 'back', 'up', 'front', 'down', 'throw', 'regrow', 'fist'], 'stage', { px: 128, ...bare })],
+  spiker: ['stoneMole', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 128, ...bare })],
+  brute: ['stoneBrute', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 96, ...bare })],
+  quaker: ['stoneToad', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 96, ...bare })],
+};
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
 const S = {
@@ -102,12 +109,12 @@ const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
   // (for the game: how many pixels a square each has; and a strip, where its corner is)
-  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag'), rime: read('rime') };
-  for (const d of ['crag', 'rime']) fs.mkdirSync('godot/assets/' + d, { recursive: true });
+  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag'), rime: read('rime'), foes: read('foes') };
+  for (const d of ['crag', 'rime', 'foes']) fs.mkdirSync('godot/assets/' + d, { recursive: true });
   try {
     const v = await c.call(C => C.info().build);
     if (!(+v.slice(1) >= 1092)) throw new Error(`needs Cartographer v1092 or newer (this is ${v})`);
-    for (const [dir, list] of [['quarry', Q], ['marsh', M], ['ash', A], ['crag', G]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
+    for (const [dir, list] of [['quarry', Q], ['marsh', M], ['ash', A], ['crag', G], ['foes', F]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
       if (only.length && !only.includes(name)) continue;
       for (const [k, o] of Object.entries(kinds)) {
         const [s, at] = await c.call(async (C, p, o) => {
@@ -127,7 +134,7 @@ const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
             g.putImageData(a, 0, 0);
           }
           return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], where: C.parts ? (() => { try { return C.parts(p, o); } catch { return null; } })() : null }];
-        }, piece, { px: 64, ...o, clean: !!sizes[dir] || o.wipe });
+        }, piece, { px: 64, ...o, clean: (!!sizes[dir] && dir !== 'foes') || o.wipe });
         savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at; if (sizes[dir]) sizes[dir][`${name}${k && '-' + k}`] = [o.px || 64];
       }
       console.log(name);

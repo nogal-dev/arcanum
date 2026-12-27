@@ -59,6 +59,10 @@ var nat := {"crack": -9.0, "slow": -9.0, "shrink": -9.0, "sweep": -9.0, "stir": 
 var say_text := ""
 var say_t := 0.0
 var rotation_face := PI / 2
+## Its last attack: when, for how long it warns, and which way (StoneArt).
+var cast_at := -9.0
+var cast_len := 0.0
+var cast_ang := 0.0
 static var _tex := {}
 
 
@@ -185,6 +189,7 @@ func _draw_it() -> void:
 	if Porter.is_it(self): return PorterArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
+	if StoneArt.is_it(self): return StoneArt.draw_it(self)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)
@@ -238,6 +243,7 @@ func _draw_labels() -> void:
 
 
 func _creature_labels(L: Node2D) -> void:
+	var r := StoneArt.edge(self)
 	var si := 0
 	for k in st:
 		if st[k] > 0:
