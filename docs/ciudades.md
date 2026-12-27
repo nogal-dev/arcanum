@@ -304,7 +304,22 @@ Propuesta de Claude, por aprobar:
   - **Un lago pequeño:** dos formas de llegar a lo que hay en el fondo, con la burbuja o absorbiendo el agua, que abre un hueco un rato.
   - **Un lago grande o el mar:** solo con la burbuja. Hay demasiada agua para absorberla.
 - **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
-- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia.
+- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia. Las misiones contra criaturas en el fondo (abajo) piden que sí.
+
+**La sucursal de los aventureros y el fondo del mar** (ideas del dueño, 27 de diciembre; no descartarlo, el cómo por pensar):
+
+- **Hay sucursal en la ciudad del agua.** Sus encargos están pensados sobre todo para la gente del agua, que se mueve por el mar. Pero tú eres un mago que va a dominar el agua.
+- **Misiones en el propio fondo marino,** contra alguna criatura del mar.
+- **Cuevas a las que solo se entra por debajo del mar:** cerradas por todos lados, con un lago dentro que da al mar. Entras buceando y sales a la superficie dentro.
+
+**Cómo podría ser** (propuesta de Claude, por hablar):
+
+- **El tablón está escrito para otros.** Dan por hecho que respiras agua: «a dos horas nadando, sin subir». Al principio lees papeles que no puedes hacer; con la burbuja, sí. No hace falta ningún cartel que diga que están cerrados.
+- **Los que se pueden hacer antes de la burbuja** son dentro de la cúpula, en los canales en alto y en las islas del puerto.
+- **Las cuevas, secas por dentro:** se anda y se pelea como siempre. El mar es la puerta, y así no todo depende de cómo se pelee en el fondo.
+- **Se sale a la superficie sin saber qué hay arriba:** desde abajo se ve un redondel de luz, o de oscuridad. Un buen sitio para la vista de frente.
+- **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
+- **La criatura de los encargos no es la del núcleo:** esa es única y va con la historia de la ciudad.
 
 ### La ciudad de la planta, por dentro (bocetos en `ciudad-planta-perfil.png` y `ciudad-planta.png`)
 

@@ -58,7 +58,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **Habrá más sucursales, no en todas las ciudades** (dueño): en las que son abiertas con la gente de fuera. En la de los elfos (planta), a lo mejor no; en la isla del viento, desde luego que no.
 
-**Dónde, según el carácter de cada ciudad** (propuesta de Claude; `ciudades.md`):
+**Dónde, según el carácter de cada ciudad** (de Claude, aprobado por el dueño el 27 de diciembre; `ciudades.md`):
 
 | Ciudad | Sucursal | Por qué |
 |---|---|---|
@@ -67,7 +67,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 | Arena | Sí | Todos venden, y un encargo es otro negocio |
 | Acero y vapor | Sí, y viaja con ella | Los papeles cambian según dónde esté parada |
 | Hielo | Un tablón sin nadie detrás | Casi vacía: los viejos clavan lo que ya no pueden hacer |
-| Agua | Por ver | Amable, pero los de fuera dependen de la cúpula |
+| Agua | Sí (dueño) | Encargos en el fondo del mar y en cuevas a las que solo se entra por debajo; el cómo, por pensar (`ciudades.md`) |
 | Tierra | No | Cerrada y formal: allí se da la palabra, no se clava un papel |
 | Planta | No | Estricta, y solo deciden los elfos |
 | Viento | No | No dejan subir a nadie |
