@@ -128,4 +128,4 @@ def tags():
     save('tags-plate', p.done()); p = Pic(90, 130); arc = [(45, 34), (45, 84)] + [(45 + 16 - 16 * math.cos(t), 84 + 17 * math.sin(t)) for t in np.linspace(0, math.pi * 1.02, 16)] + [(77, 72)]
     p.line(arc, I, 17); p.oval(77, 72, 8.5, 8.5, I); p.oval(45, 34, 8.5, 8.5, I); p.line(arc, (104, 96, 94, 255), 10); p.oval(77, 72, 5, 5, (150, 140, 134, 255)); p.oval(45, 34, 5, 5, (104, 96, 94, 255)); p.line([(42.5, 34), (42.5, 84)], (164, 154, 148, 255), 2.6); save('tags-hook', p.done())
 
-gauge(); tags()
+if __name__ == '__main__': gauge(); tags()

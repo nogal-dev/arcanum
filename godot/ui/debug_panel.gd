@@ -272,6 +272,11 @@ func _ready() -> void:
 	box.add_child(arow5)
 	arow5.add_child(_label(tr("The smoke")))
 	for q in [["By the chimney", "first"], ["Behind the cupboard", "below"], ["The iron post", "post"], ["Under the ledge", "ledge"], ["With the letter", "letter"], ["He has come up", "out"]]: arow5.add_child(_button(tr(q[0]), func(): _smoke(q[1])))
+	var drow := HBoxContainer.new()
+	drow.add_theme_constant_override("separation", 8)
+	box.add_child(drow)
+	drow.add_child(_label(tr("A drop")))
+	for q in [["Ilse calls", "first"], ["With the drawing", "paper"], ["The watch", "watch"], ["The fish", "fish"], ["In the bucket", "pail"], ["Two proofs", "two"], ["Three proofs", "three"], ["Some believe", "some"], ["All believe", "all"], ["You lied", "dead"]]: drow.add_child(_button(tr(q[0]), func(): _drop(q[1])))
 	var arow6 := HBoxContainer.new()
 	arow6.add_theme_constant_override("separation", 8)
 	box.add_child(arow6)
@@ -432,6 +437,11 @@ func _spill(what: String) -> void:
 func _favour(what: String) -> void:
 	close()
 	Favour.rehearse(world, what)
+
+
+func _drop(what: String) -> void:
+	close()
+	Drop.rehearse(world, what)
 
 
 func _smoke(what: String) -> void:

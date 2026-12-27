@@ -37,7 +37,12 @@ static func now(id: String) -> String:
 		SpillData.QUEST: return Spill.now()
 		PorterData.QUEST: return Porter.now()
 		HerdData.QUEST: return Herd.now()
+		DropData.QUEST: return Drop.now()
 	return Foundry.now()
+
+
+## What you have found out about it, for its page (docs/notas-mision.md): [[text, settled], ...].
+static func notes(id: String) -> Array: return Drop.notes() if id == DropData.QUEST else []
 
 
 ## Where someone stands while there is work, and which way they look at it; null when they are at their usual place.

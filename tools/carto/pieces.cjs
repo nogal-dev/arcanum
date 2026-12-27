@@ -97,12 +97,13 @@ const S = {
 };
 // and what the app already had, for what they carry out and what is hauled
 const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', haycart: 'trFarmCart' };
+const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
 
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
   // (for the game: how many pixels a square each has; and a strip, where its corner is)
-  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag') };
-  fs.mkdirSync('godot/assets/crag', { recursive: true });
+  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag'), rime: read('rime') };
+  for (const d of ['crag', 'rime']) fs.mkdirSync('godot/assets/' + d, { recursive: true });
   try {
     const v = await c.call(C => C.info().build);
     if (!(+v.slice(1) >= 1092)) throw new Error(`needs Cartographer v1092 or newer (this is ${v})`);
@@ -131,7 +132,7 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
       }
       console.log(name);
     }
-    for (const [name, t] of Object.entries(O)) {
+    for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q])]) {
       if (only.length && !only.includes(name)) continue;
       const s = await c.call(async (C, t) => {
         const i = new Image(); i.src = await C.person({ t, bsh: 'no' }, { px: 64 }); await i.decode();
@@ -139,7 +140,7 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
         const a = g.getImageData(0, 0, q.width, q.height), d = a.data; for (let n = 0; n < d.length; n += 4) if (d[n + 3] < 165 && d[n] + d[n + 1] + d[n + 2] < 60) d[n + 3] = 0;
         g.putImageData(a, 0, 0); return q.toDataURL('image/webp', .92);
       }, t);
-      savePng(s, `godot/assets/ash/${name}.webp`); ash[name] = [64]; console.log(name);
+      savePng(s, `godot/assets/${dir}/${name}.webp`); sizes[dir][name] = [64]; console.log(name);
     }
     for (const [name, [strip, kinds]] of Object.entries(S)) {
       if (only.length && !only.includes(name)) continue;

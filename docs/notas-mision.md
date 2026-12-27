@@ -1,6 +1,6 @@
 # Apuntes: saber qué está en juego en una misión
 
-27 de diciembre. Vale para todas las misiones. No está construido.
+27 de diciembre. Vale para todas las misiones. Construido desde la v0.155, por ahora solo en «Una gota»: a lápiz lo que es una pregunta, en tinta lo que ya sabes. Falta el recuerdo justo antes de lo que no tiene vuelta, y los apuntes de las misiones anteriores.
 
 ## Lo que quiere el dueño
 

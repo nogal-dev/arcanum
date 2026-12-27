@@ -131,6 +131,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not spill.is_empty(): return spill
 	var favour := FavourTalk.talk(npc_id, n, close, reopen)
 	if not favour.is_empty(): return favour
+	var drop := DropTalk.talk(npc_id, n, close, reopen)
+	if not drop.is_empty(): return drop
 	var smoke := SmokeTalk.talk(npc_id, n, close, reopen)
 	if not smoke.is_empty(): return smoke
 	var nest := Nest.talk(npc_id, n, close, reopen)

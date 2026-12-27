@@ -180,6 +180,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("porter:"): Porter.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("vale:"): AshSecrets.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("favour:"): Favour.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("drop:"): Drop.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("smoke:"):
 		if Run.talk_to == "smoke:letter": paper.open("letter")
 		Smoke.use(Run.talk_to)

@@ -1,6 +1,6 @@
 # Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-Desarrollan la historia de `zona-rimewater.md`. Sin construir. Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
+Desarrollan la historia de `zona-rimewater.md`. Construida la primera (v0.155). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
 
 ## La idea en una línea
 
@@ -30,7 +30,7 @@ Desarrollan la historia de `zona-rimewater.md`. Sin construir. Nombres, cifras, 
 
 **Nada obliga a pasar por todo.** La galería por la que se entra está en la cantera de hielo de Ragna, y no la vigila nadie. Quien vaya derecho a matar al guardián puede hacerlo. **Habrá visto a la gente en la pared al pasar,** y nadie le habrá contado que respiran.
 
-## 1. «Una gota»
+## 1. «Una gota» (hecha, v0.155)
 
 Llegas, e Ilse está quieta delante de la pared con los dos cubos en el suelo. **Acaba de caerle una gota en la cara.** En treinta años no había caído ninguna.
 

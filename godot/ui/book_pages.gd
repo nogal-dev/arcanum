@@ -1386,6 +1386,12 @@ static func _quests() -> Array:
 		right.add_child(pbar(minf(1, st.get("n", 0) / maxf(1, goal))))
 		right.add_child(hint(T("Progress: {p}.").format({"p": Quests.progress(q.id)}).trim_suffix(".")))
 	elif st.state == "done": right.add_child(hint(T("Rewarded.")))
+	# what you have found out: in pencil while it is only a question, in ink once you know (docs/notas-mision.md)
+	var notes := Commission.notes(q.id)
+	if not notes.is_empty():
+		right.add_child(Kit.gap(6))
+		right.add_child(h3(T("Notes")))
+		for s in notes: right.add_child(Kit.label(T(s[0]), 16, Kit.PAGE_INK if s[1] else Color("#857a70"), Look.BODY if s[1] else Look.BODY_ITALIC, true))
 	var links := Kit.hbox(8)
 	if st.state != "done":
 		var full: bool = Save.d.pinned.filter(live).size() >= 3

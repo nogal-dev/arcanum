@@ -86,6 +86,12 @@ const CALMA = [
   ['ansgar', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'blond', tcol: 'ochre' }], ['brill', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'none', hairs: 'bun', hairc: 'black', tcol: 'green' }],
   // the one who holds the chain, up in the nest (v0.145)
 ];
+// Rimewater, at the foot of the frozen flood (v0.155), beside the others; stand-ins until the Cartographer has its people. 'rime' [name].
+const RIME = [
+  ['eskil', { t: 'npcQuarrymanTop', age: 'old', qcap: 'none', beard: 'big', tcol: 'blue' }], ['leif', { t: 'npcQuarrymanTop', age: 'mature', qcap: 'none', beard: 'short', hairc: 'red', tcol: 'green' }],
+  ['gro', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['anders', { t: 'npcAshFarmerTop', age: 'mature', beard: 'big', hairc: 'blond', tcol: 'ochre' }],
+  ['sunniva', { t: 'npcAshFarmerTop', sex: 'f', age: 'mature', hairs: 'bun', hairc: 'blond', tcol: 'red' }], ['ragna', { t: 'npcAshGathererTop', sex: 'f', age: 'mature', hairc: 'black', tcol: 'blue' }],
+];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],
   ['pick1', { wpose: 'pick', wvar: '1' }], ['pick2', { wpose: 'pick', wvar: '2' }], ['throw1', { wpose: 'throw', wvar: '1' }], ['throw2', { wpose: 'throw', wvar: '2' }], ['cower', { wpose: 'cower' }], ['down', { npose: 'down' }]];
@@ -174,12 +180,12 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
       console.log('wrote the marsh');
       return;
     }
-    if (GODOT && (ONLY === 'farm' || ONLY === 'calma')) {
-      for (const [name, spec] of (ONLY === 'calma' ? CALMA : FARM).filter(p => !NAME || p[0] === NAME)) {
+    if (GODOT && ['farm', 'calma', 'rime'].includes(ONLY)) {
+      for (const [name, spec] of ({ calma: CALMA, rime: RIME }[ONLY] || FARM).filter(p => !NAME || p[0] === NAME)) {
         const more = ONLY === 'farm' ? [['bar1', { wpose: 'bar', wvar: '1' }], ['bar2', { wpose: 'bar', wvar: '2' }], ['hide', { ahide: 'yes' }], ['hidebar1', { ahide: 'yes', wpose: 'bar', wvar: '1' }], ['hidebar2', { ahide: 'yes', wpose: 'bar', wvar: '2' }]] : [];
-        for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }], ...more]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
+        if (ONLY !== 'rime') for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }], ...more]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
-        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on', ...(ONLY === 'farm' ? { amask: 'neck' } : {}) }), path.join(outDir, 'portraits', `${name}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on', ...(ONLY !== 'calma' ? { amask: 'neck' } : {}) }), path.join(outDir, 'portraits', `${name}.png`));
       }
       console.log('wrote them');
       return;

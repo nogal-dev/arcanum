@@ -2,6 +2,26 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.155: «Una gota», la primera misión de Rimewater
+
+**Qué trae:** Ilse está delante de la pared con los cubos en el suelo, porque le ha caído una gota. Miras dentro del hielo de frente, buscas tres pruebas de que están vivos y se lo cuentas a la aldea en el campanario. Además, seis personas nuevas en la aldea y la primera versión de los Apuntes, en la página de la misión.
+
+**Para verlo:** F1, fila «Una gota», diez sitios. Los Apuntes: Diario, Misiones, «Una gota».
+
+**Lo que decidí yo:**
+- Puedes mentir y decir que están muertos. Ilse deja de pasar por delante de su madre, y más tarde puedes confesárselo.
+- Con dos pruebas te cree Ilse y parte de la aldea; con las tres, todos, y Eskil deja las tumbas y se sienta con Yrsa.
+- El dibujo no se resuelve solo: lo colocas tú y señalas tú lo que no encaja.
+- El pozo helado espera a que acabe esta misión, para que Ilse no pida dos cosas a la vez.
+- Ragna solo habla. Lo suyo viene en «Falta uno».
+
+**Lo que me deja dudas:**
+- El reloj obliga a esperar un latido, hasta treinta segundos mirando. Es la gracia de la prueba, pero quizá se haga largo.
+- Aclarar el hielo a mano pide insistir bastante. Con agua, fuego o vapor es de golpe.
+- Las misiones anteriores no tienen Apuntes todavía.
+
+**De prestado:** la pared y su gente son dibujos míos, y los seis vecinos usan modelos que el Cartógrafo ya tenía.
+
 ## v0.154: el mapa nuevo de Rimewater
 
 **Qué trae:** Rimewater hecha de nuevo, con la riada helada a un lado del valle, la aldea al pie, el lago, el bosque de cristal, el sitio donde se corta el hielo, la subida a lo alto de la pared y el camino a la cascada parada. Y su regla, el latido: cada medio minuto sale un círculo claro de la riada y se hiela todo lo que esté mojado.
