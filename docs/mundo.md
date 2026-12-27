@@ -82,6 +82,8 @@
 | 6 | La costa sur del desierto | Lo primero que ves al salir vivo de la costa del vapor | Sí |
 | 7 | Donde el río oscuro llega al mar | El puerto que necesita tu pueblo oscuro para comerciar | Sí |
 
+**Alrededor de la capital, por todos los lados** (dueño, 27 de diciembre): en una ciudad tan grande tiene que vivir gente en todas las afueras, no solo en una dirección. Además del pueblo del trigo, al oeste (`zona-alto.md`), harán falta aldeas pequeñas al norte, al otro lado del río, y al este, junto a los muelles. Los sitios justos, al hacer cada zona. Por todas pasa el hilo de las piedras.
+
 **Ya decididos:** Hollowmere, el pueblo de los palafitos, La Calma, los leñadores, los desterrados, Vegahonda (enterrada) y tus dos pueblos.
 
 **Donde no pondría ninguno:** en la zona del acero, porque la ciudad los aplastaría; en la costa del vapor, que está muerta desde el principio; y cerca de la Estrella Hueca, porque nadie quiere vivir allí.

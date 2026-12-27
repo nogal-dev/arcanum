@@ -1,12 +1,14 @@
-# El Alto y la campiña de la capital (propuesta, 27 de diciembre)
+# El Alto y la campiña de la capital (idea general aprobada por el dueño, 27 de diciembre)
 
-**Idea general de Claude, segunda versión, sin aprobar.** Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales.
+**Idea general de Claude, segunda versión, aprobada:** las piedras como hilo de todos los alrededores de la capital, y el pan como misión de esta zona. El plano y todo el detalle siguen siendo propuesta. Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales.
 
 **Lo que dijo el dueño de la primera** (27 de diciembre):
 
 - Las piedras le gustan.
 - **No tenía lógica** que al sacar una piedra el campo mejorase un año y al siguiente empeorase. Si las piedras frenan a lo que hay debajo, con piedra el campo tiene que ir bien, y sin ella, mal.
 - **Tampoco que solo pase en un lado.** Alrededor de una capital tan grande tiene que vivir gente por todas partes. Duda de que las piedras deban ser la misión principal de esta zona, porque les tocaría a todas.
+
+**Al aprobarla (dueño):** le gusta mucho lo de las piedras como misión para las aldeas que se vayan haciendo alrededor de la capital. Y que las dos cosas se toquen un poco, como que quien se queda sin grano venda su piedra: **ese es el tipo de unión que quiere,** pequeña y con sentido, no que todo dependa de todo.
 
 ## Lo que ya hay
 
@@ -81,9 +83,15 @@
   - El viento lo tumba y enseña lo que se esconde.
 - **La vista de frente:** desde lo alto del granero se ve el trigo entero, con sus surcos y sus redondeles.
 
-## El mapa
+## El mapa (propuesta)
+
+![El plano](zonas/alto-plano.png)
 
 - **Unas 220 × 160 casillas.** La torre al oeste y la puerta de la capital al este.
+- **Todo cuelga del camino,** que es por donde pasan los carros del grano: del pueblo a la puerta hay un solo tramo, y es el de la noche de los carros.
+- **La fila de piedras** cruza el mapa de norte a sur, casi recta. Unas caen dentro del trigo, una junto al molino y otra al otro lado del río.
+- **Cuatro salidas:** los llanos y el Risco, el norte por el puente, el camino de la piedra y la capital.
+- **Barbechos:** campos que este año descansan, sin trigo. Ahí se pelea sin quemar nada.
 - **El pueblo del trigo,** en el sitio que el juego ya guardaba para uno, con su granero grande.
 - **Alrededor:** cuatro o cinco granjas, el monasterio, el pabellón del rey, el cementerio, la roca plana y el campo de los viajeros. El río, al norte.
 
