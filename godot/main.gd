@@ -163,6 +163,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("kite:"): Kite.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("nest:") and Run.talk_to != "nest:chain": Nest.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("calma:"): Calma.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("storm:"):
+		var sat := Storm.use(Run.talk_to)
+		if sat != "": dialog.open(sat)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("prep:"): Prep.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("basins:"): Basins.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("spill:"): Spill.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("porter:"): Porter.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("vale:"): AshSecrets.use(Run.talk_to)

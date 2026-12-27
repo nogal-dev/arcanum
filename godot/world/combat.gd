@@ -361,6 +361,12 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Smoke.is_stand_in(e):
 		Smoke.hit(e, el, str(opts.get("form", "")))
 		return
+	if Prep.is_stand_in(e):
+		Prep.hit(e, el, str(opts.get("form", "")))
+		return
+	if Basins.is_stand_in(e):
+		Basins.hit(e, el, str(opts.get("form", "")))
+		return
 	if Nest.is_stand_in(e):
 		Nest.hit(e, el, str(opts.get("form", "")))
 		return

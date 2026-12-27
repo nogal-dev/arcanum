@@ -2,6 +2,30 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.146: la tormenta
+
+**Qué trae:** abres el grillete y ella vuela en cuanto sale la corriente de la Aguja, y con ella vuelve la lluvia. Antes puedes avisar a La Calma en su mesa larga, con dos pruebas de tres: que Hesper sepa lo de Ivo, un puñado del campo de Wenna (o ella en persona, si se lo salvaste) o la sala pintada. Después hay tres tareas: izar cinco redes, atar siete cuerdas y abrir la cueva vieja. La noche se pasa fuera, con una cuerda a la cintura. Si no avisas, o la cueva está cerrada, corres de puerta en puerta. Al final llueve. También está el secreto de las tres pilas.
+
+**Para verlo:** F1, dos filas de «La tormenta», quince puntos. Los más vistosos son «Vuela», «La tormenta, todo listo», «Sin avisar a nadie» y «Llueve».
+
+**Lo que decidí yo:**
+- También puedes avisar antes de abrir la cadena, si ya tienes la Aguja: la propia cadena te da esa opción.
+- Con las tres pruebas, el pueblo ata los tejados y los puentes por su cuenta.
+- Lo que manda es la cueva. Con ella abierta pasas la noche en el pueblo aunque falten redes o cuerdas, y cada cosa que falte se nota en un tejado. Sin ella, toca correr.
+- Esa noche no mueres por caerte: te suben, y cuesta el 15 % de la vida. Si te matan, vuelve a empezar desde el principio.
+- Hesper sale a por la cesta si no sabe lo de Ivo, y Corin sale a sujetar un puente si le dijiste que no a lo de la cría. Los dos pueden morir, para siempre.
+- Corriendo, quien siga dentro cuando cae su casa sale herido, no muerto. La única que puede morir ahí es Hesper, si nadie le ha contado lo de Ivo.
+- Bien hecho paga 80 coronas. Mal hecho no paga nada, y en Hollowmere se sabe.
+- Los tejados que se lleva el viento no vuelven.
+
+**Lo que me deja dudas:**
+- Prepararlo todo lleva unos cuatro minutos, y buena parte es esperar a que pase la racha para izar cada red.
+- La carrera sin avisar: quien ya conoce las puertas las recorre en medio minuto. La he apretado, pero quizá aún sobre tiempo.
+- Las redes de las dos casas del norte pasan por encima de sus tejados, porque no hay más sitio detrás.
+- Que se pierdan tejados aún no cambia nada más que el aspecto y lo que dicen.
+
+**De prestado:** las redes, la mesa, las estacas, las pilas, la puerta del pájaro, la pared pintada, las capas y las casas sin tejado están dibujadas por código.
+
 ## v0.145: el nido
 
 **Qué trae:** Hesper te cuenta para quién es la cesta. Arriba del todo está Ivo, su marido, sujetando la cadena del ave desde hace cuarenta años. Cada racha es ella tirando: entonces él tiene las manos ocupadas y es cuando de verdad le haces daño. Puedes llamarlo por su nombre y dejarle la cesta. Muerto, decides con la cadena: abrir el grillete, clavar el ancla o hacer caso a Corin y entregar a la cría. La Aguja está cerrada hasta que decides, y a Hesper le dices la verdad o le mientes.
@@ -17,7 +41,6 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - A Ivo le puedes poner piedras encima, como hacen en La Calma.
 
 **Lo que me deja dudas:**
-- Si la abres, ella se queda esperando en el nido: la tormenta no llega hasta la v0.146.
 - El nudo quizá sea demasiado premio para el peor final, o quizá sea justo eso lo que tiene que tentar.
 - Si ya habías terminado la Aguja, su puerta sigue abierta.
 

@@ -47,7 +47,7 @@ const FROM := [54.0, 133.6]
 ## The children, who go down to Hollowmere some days.
 const GO_DOWN := ["wren", "mirrie"]
 const WREN_HOME := [59.6, 71.2]
-const ODO_UP := [62.4, 74.2]
+const ODO_UP := [48.6, 75.6]
 ## What there is to look at or use, and from how near. The nets that broke the wind, now hammocks; the pot; the wall; the baskets.
 const NETS := [[30.2, 68.7, 12], [65.6, 75.6, -8], [80.8, 72.4, 20], [41.4, 60.0, -14], [73.6, 60.4, 8]]
 const POT := [57.6, 74.2]

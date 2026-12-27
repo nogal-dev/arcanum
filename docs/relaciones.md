@@ -31,6 +31,7 @@ Una regla sencilla: **alguien entra cuando hay algo entre vosotros**. Te da una 
 | Los caminos | Corbin, Wenna, Odo, Dunstan, Ilse | el apuro de cada uno (y Odo, los espejos: v0.143) |
 | Los caminos | Wren | la cometa (v0.144) |
 | Los caminos | Hesper y Corin | el nido (v0.145) |
+| Los caminos | La vieja Dagny | la tormenta (v0.146) |
 | La Orden Solana | Edric, Brannoc, Thessaly, Solenne | encargos; runas; la página perdida; la Gran maestra |
 | El Círculo de Ceniza | el Contacto, Morrow, Noctis | te lleva allí; encargos; el Archimago |
 | La capital | Wick, Nit, Aldith | las farolas |

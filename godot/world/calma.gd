@@ -43,11 +43,12 @@ static func lay(zone: Zone) -> void:
 
 
 static func near(p: Vector2) -> String:
+	if Storm.busy(): return ""
 	if not on() or Run.fight > 0 or Grip.busy(): return ""
 	if p.distance_to(sq(KiteData.POT)) < KiteData.NEAR: return "calma:soup"
 	if p.distance_to(sq(KiteData.WALL)) < KiteData.NEAR + 34: return "calma:wall"
 	if p.distance_to(sq(KiteData.BASKETS)) < KiteData.NEAR + 26: return "calma:baskets"
-	for i in KiteData.NETS.size(): if p.distance_to(sq(KiteData.NETS[i])) < KiteData.NEAR: return "calma:net"
+	for i in KiteData.NETS.size(): if not Prep.hoisted(i) and p.distance_to(sq(KiteData.NETS[i])) < KiteData.NEAR: return "calma:net"
 	return ""
 
 
@@ -103,7 +104,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 	var text: String = T(W.BEFORE[id]) if not Kite.done() and W.BEFORE.has(id) else ""
 	if text == "":
 		var news := Rumours.line_from(id)
-		text = T(news) if news != "" else _turn(id, Nest.says(id) + (f.say if Nest.chain() != "sold" else []))
+		text = T(news) if news != "" else _turn(id + Storm.state(), Storm.says(id) + Nest.says(id) + (f.say if Nest.chain() != "sold" else [])) if Storm.state() != "done" else _turn(id + "done", Storm.says(id))
 	var next := func(s: String): Run.dialog_next = Quests._say(n, T(s), bye)
 	var out := []
 	out.append_array(Nest.asks(id, n, close, reopen))
@@ -111,7 +112,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 		if id == "hesper": Nest._d().hint = true
 		next.call(q[1])
 		reopen.call()})
-	if id != "hesper" or not Nest._of("story", false) and not Nest.told(): out.append({"label": T(W.Q_UP), "fn": func():
+	if Storm.state() != "done" and (id != "hesper" or not Nest._of("story", false) and not Nest.told()): out.append({"label": T(W.Q_UP), "fn": func():
 		if not _d().asked.has(id): _d().asked.append(id)
 		next.call(f.up)
 		reopen.call()})
@@ -143,7 +144,9 @@ static func _sees(p: Vector2) -> bool: return Run.P.position.distance_to(p) < 13
 
 func _draw() -> void:
 	if not on() or get_parent() != Run.zone or Run.P == null or w.zone != get_parent(): return
-	for q in KiteData.NETS: if _sees(sq(q)): _net(sq(q), deg_to_rad(q[2]))
+	for i in KiteData.NETS.size():
+		var q: Array = KiteData.NETS[i]
+		if not Prep.hoisted(i) and _sees(sq(q)): _net(sq(q), deg_to_rad(q[2]))
 	if _sees(sq(KiteData.POT)): _pot(sq(KiteData.POT))
 	if _sees(sq(KiteData.WALL)): _wall(sq(KiteData.WALL))
 	if _sees(sq(KiteData.BASKETS)): _baskets(sq(KiteData.BASKETS))

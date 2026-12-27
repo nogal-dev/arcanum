@@ -333,6 +333,15 @@ func _ready() -> void:
 	ncrow2.add_theme_constant_override("separation", 8)
 	box.add_child(ncrow2)
 	for q in [["Corin on the last bridge", "corin"], ["The crown and the net", "trap"], ["Nailed", "nailed"], ["Set free", "loose"], ["Handed over", "sold"], ["With no wind left", "still"]]: ncrow2.add_child(_button(tr(q[0]), func(): _nest(q[1])))
+	var strow := HBoxContainer.new()
+	strow.add_theme_constant_override("separation", 8)
+	box.add_child(strow)
+	strow.add_child(_label(tr("The storm")))
+	for q in [["What Dagny says", "dagny"], ["The long table", "table"], ["Wenna at the table", "wenna"], ["A handful of her field", "field"], ["The three bowls", "basins"], ["Hauling the nets", "nets"], ["Roofs and bridges", "ties"], ["The old cave", "cave"]]: strow.add_child(_button(tr(q[0]), func(): _storm(q[1])))
+	var strow2 := HBoxContainer.new()
+	strow2.add_theme_constant_override("separation", 8)
+	box.add_child(strow2)
+	for q in [["She flies", "flies"], ["The storm, all ready", "storm"], ["Two of them missing", "missing"], ["Half ready", "unready"], ["Nobody warned", "unwarned"], ["It rains", "ready"], ["It rains on three houses", "late"]]: strow2.add_child(_button(tr(q[0]), func(): _storm(q[1])))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
@@ -398,6 +407,11 @@ func _smoke(what: String) -> void:
 func _herd(what: String) -> void:
 	close()
 	Herd.rehearse(world, what)
+
+
+func _storm(what: String) -> void:
+	close()
+	Storm.rehearse(world, what)
 
 
 func _nest(what: String) -> void:

@@ -42,6 +42,14 @@ func _process(_dt: float) -> void:
 		_had = free
 		_ring.queue_redraw()
 	for n in [_low, _mum, _high]: n.queue_redraw()
+	# (she flies: the same drawing, carried about whole)
+	var f := Storm.flight()
+	_mum.visible = not f.has("gone")
+	if f.has("at"):
+		var home := Transform2D(NestData.MUM_LOOKS, sq(NestData.MUM))
+		_mum.transform = Transform2D(f.a, Vector2.ONE * f.k, 0, f.at) * home.affine_inverse()
+		_mum.modulate.a = f.f
+		_mum.z_index = 7 if f.up else 3
 
 
 func _here() -> bool: return Nest.on() and is_same(Nest.w.zone, get_parent()) and Run.P != null
@@ -300,7 +308,7 @@ static func _tone() -> Color:
 
 
 func _draw_mum() -> void:
-	if not _here() or not _sees(sq(NestData.MUM), 1900): return
+	if not _here() or not Storm.glancing() and not _sees(sq(NestData.MUM), 1900): return
 	var c := _tone()
 	var a := NestData.MUM_LOOKS
 	var alive_: bool = Nest.breath() > 0
@@ -377,7 +385,7 @@ func _head(c: Color, open: float) -> void:
 	var low: bool = state in ["sold2", "sold3"]
 	var a := NestData.MUM_LOOKS
 	# she turns it to you, once she isn't pulling
-	if state in ["open", "loose"]: a += clampf(angle_difference(NestData.MUM_LOOKS, _at(4.2, 0).angle_to_point(Run.P.position)), -.7, .7)
+	if state in ["open", "loose"] and not Storm.glancing(): a += clampf(angle_difference(NestData.MUM_LOOKS, _at(4.2, 0).angle_to_point(Run.P.position)), -.7, .7)
 	elif low: a += .55
 	if Nest.w.work: a -= .8      # (out of the way of your hands)
 	var n := _at(3.6, 0)

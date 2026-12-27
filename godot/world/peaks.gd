@@ -124,7 +124,7 @@ static func falling(P: Player, dt: float) -> bool:
 		return true
 	if not d.has("down"):
 		d.down = true
-		P.position = landing(P.position)
+		P.position = Storm.hauls(P.position) if Storm.roped() else landing(P.position)
 		P.edge_t = 0.0
 		P.slide = Vector2.ZERO
 		w.h = Heights.along(w.zone, P.position)
@@ -137,6 +137,7 @@ static func falling(P: Player, dt: float) -> bool:
 	look.modulate.a = 1.0
 	# as any long fall, but it never kills
 	var share: float = HeightData.FALL[-1]
+	if Storm.roped(): share = StormData.FALL
 	P.land(HeightData.FALL.size() - 1, maxf(0, minf(share * P.max, P.hp - P.max * PeaksData.LEFT)))
 	return false
 
@@ -168,7 +169,7 @@ static func update(dt: float) -> void:
 	elif P.drop.has("down"): w.white = move_toward(w.white, 0.0, dt * 1.2)
 	var h := Heights.along(w.zone, P.position)
 	if not falls and h >= 0: w.h = lerpf(w.h, h, 1 - exp(-6 * dt))
-	Sound.loop("peaks_wind", "wind_loop", Nest.breath() > 0, -14.0 + minf(12.0, w.h * 1.4) - 9.0 * (1 - Nest.breath()))
+	Sound.loop("peaks_wind", "wind_loop", Nest.breath() > 0 or Storm.flown(), -14.0 + minf(12.0, w.h * 1.4) - 9.0 * (1 - Nest.breath()))
 	var g := gust(P.position)
 	var turn := int(w.t / PeaksData.EVERY) * 2 + (1 if g[0] == "blow" else 0)
 	if g[0] != "" and w.told != turn:
@@ -252,6 +253,7 @@ func _process(_dt: float) -> void:
 	var s := seen(w.h)
 	var eye := Run.P.position
 	# (while the bird opens the cloud, it is seen from where the view is, not from where you stand)
+	if Storm.glancing(): eye += Storm.look_away()
 	if Chick.on() and Chick.w.show >= 0:
 		eye += Chick.w.look
 		s = seen(Heights.level(w.zone, eye))

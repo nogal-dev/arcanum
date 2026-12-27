@@ -147,6 +147,8 @@ v0.144: the kite (`world/kite.gd`) and La Calma (`world/calma.gd`). One of the m
 
 v0.145: the nest (`world/nest.gd`). A guardian with a mind of its own hooks in before the ordinary one (`Nest.mind` in `Creatures`, true when the frame is his), and `Nest.takes` says how hard he is hit. `Nest.breath()` is what is left of the mountain's wind, by days since the young one was sold: `Peaks` multiplies its gusts by it. Quests that start halfway up are laid from `Save.d.nest`, never from the quest's own state.
 
+v0.146: the storm (`world/storm.gd`). What lasts is in `Save.d.storm`; the night lives in `Storm.w`, in parts ("flies", "night", "run", "light", "out"), and leaving or falling starts it again from the beginning. `Peaks` asks `Storm.roped()` when you go over an edge, and `Kite.laid` asks `Storm.snapped()` for its bridges. People who go about between La Calma's rocks ask `Isles.way`, which knows the bridges, the houses and what is down; use it for anybody who walks there.
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

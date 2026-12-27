@@ -33,6 +33,7 @@ static func now() -> String:
 
 ## How much of the bridge there is, for whoever draws it (Peaks): under 0, nothing but its posts; its boards, from the north.
 static func laid(i: int) -> float:
+	if Storm.snapped(i): return -1.0
 	if i != KiteData.BRIDGE or Run.zone == null or Run.zone.id != KiteData.ZONE or done(): return 1.0
 	return (w.k if on() else 0.0) if state() == "boards" else -1.0
 

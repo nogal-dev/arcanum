@@ -109,6 +109,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "home:bell": return Homes.rope(close)
 	var n := _npc(npc_id)
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
+	var storm := Storm.talk(npc_id, n, close, reopen)
+	if not storm.is_empty(): return storm
 	var tower := BeaconTalk.talk(npc_id, n, close, reopen)
 	if not tower.is_empty(): return tower
 	var sea := SurgeTalk.talk(npc_id, n, close, reopen)

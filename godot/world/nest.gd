@@ -71,6 +71,7 @@ static func end() -> String: return chain()
 
 ## What is left of the wind, once she has nobody to beat her wings for: 1, and less each day.
 static func breath() -> float:
+	if Storm.flown() or Storm.glancing(): return 0.0
 	if chain() != "sold": return 1.0
 	return NestData.DIES[mini(days(), NestData.DIES.size() - 1)]
 ## Right under her it goes over your head.
@@ -100,7 +101,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 		w.e.hy = w.e.position.y
 	# her body, that nobody walks through
 	var u := Vector2.from_angle(NestData.MUM_LOOKS)
-	for q in [[2.6, 78.0], [0.0, 102.0], [-2.6, 84.0], [-5.0, 58.0]]: Deep._disc(zone, sq(NestData.MUM) + u * q[0] * NestData.T, q[1], Storeys.walk(0))
+	if not Storm.flown(): for q in [[2.6, 78.0], [0.0, 102.0], [-2.6, 84.0], [-5.0, 58.0]]: Deep._disc(zone, sq(NestData.MUM) + u * q[0] * NestData.T, q[1], Storeys.walk(0))
 	if d.corin == "yes" and d.chain == "": w.trap = {"step": "put", "t": 0.0}
 	if d.plan != "" and d.chain in ["", "nailed"]: _iron()
 	# (whoever never followed the young one finds her here, and she goes back down to where she steals)
@@ -359,7 +360,9 @@ static func settle(what: String) -> void:
 			People.add("corin", "nest_sold")
 			Chick.lose()
 	Run.shake = maxf(Run.shake, .35)
-	if not Save.d.seals.has("gales"): Run.toast(T(NestWords.DOOR_FREE), Color("#ffd76a"))
+	if not Save.d.seals.has("gales"):
+		Run.toast(T(NestWords.DOOR_FREE), Color("#ffd76a"))
+		if what == "loose": Storm.begin()
 	_check()
 	Save.save()
 
@@ -397,7 +400,7 @@ static func near(p: Vector2) -> String:
 			if d.plan == "loose": add.call(a, 96.0, "nest:shackle")
 			elif d.plan == "nail": add.call(sq(NestData.CRACK), 84.0, "nest:hammer")
 			else: add.call(sq(NestData.CRACK), 84.0, "nest:chain")
-		add.call(sq(NestData.HEAD), 150.0, "nest:bird")
+		if not Storm.flown(): add.call(sq(NestData.HEAD), 150.0, "nest:bird")
 	return best[1]
 
 
@@ -544,7 +547,7 @@ static func shout() -> void:
 	_corin(NestWords.R_SCARED)
 	Save.save()
 ## (Chick) She is in the middle of this, or it is over for her: she isn't anywhere else.
-static func has_bird() -> bool: return on() and not w.trap.is_empty() and w.trap.step not in ["put", "back"]
+static func has_bird() -> bool: return Storm.has_bird() or on() and not w.trap.is_empty() and w.trap.step not in ["put", "back"]
 
 
 # ---------------------------------------------------------------- who says what
@@ -582,7 +585,12 @@ static func chain_talk(close: Callable, reopen: Callable) -> Dictionary:
 		close.call()
 	var opens := {"label": T(W.C_LOOSE), "fn": func():
 		if not Save.d.seals.has("gales"): return plan.call("loose")
-		_then(n, W.C_WARN, [{"label": T(W.C_WARN_YES), "fn": func(): plan.call("loose")}, {"label": T(W.C_LATER), "fn": close}], reopen)}
+		var ask := [{"label": T(W.C_WARN_YES), "fn": func(): plan.call("loose")}]
+		if Storm.state() == "": ask.push_front({"label": T(StormWords.CHAIN_WAIT), "fn": func():
+			d.looked = true
+			Storm.begin()
+			close.call()})
+		_then(n, W.C_WARN, ask + [{"label": T(W.C_LATER), "fn": close}], reopen)}
 	var out := [opens]
 	if d.chain == "": out.append({"label": T(W.C_NAIL), "fn": func(): plan.call("nail")})
 	out.append({"label": T(W.C_LATER), "fn": func():
