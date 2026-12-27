@@ -185,9 +185,9 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 - **Pell.** Tenía ocho años cuando se secó el lago. Fue el primero que se atrevió a arar el fondo, y ha hecho de ahí la mejor tierra del pueblo.
 - **Torben** (nombre provisional), **su padre.** Fue el último pescador. Es quien pinta su barca cada primavera, en mitad de la hierba. No pisa el campo de su hijo.
-- **Edric** (nombre provisional), **el hermano mayor.** Salió a pescar una noche, el año antes de que se secara el lago, y no volvió. Era un hombre hecho y derecho.
+- **Wendel** (nombre provisional), **el hermano mayor.** Salió a pescar una noche, el año antes de que se secara el lago, y no volvió. Era un hombre hecho y derecho.
 
-**Lo que calla Pell.** Arando encontró la barca de Edric, con él dentro. No se lo dijo a nadie, y desde entonces hay un trozo de campo que rodea con el arado y nunca toca. **Su padre lleva cuarenta años esperando el agua para salir a buscarlo.**
+**Lo que calla Pell.** Arando encontró la barca de Wendel, con él dentro. No se lo dijo a nadie, y desde entonces hay un trozo de campo que rodea con el arado y nunca toca. **Su padre lleva cuarenta años esperando el agua para salir a buscarlo.**
 
 ### Cómo va
 
@@ -200,14 +200,14 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
-| **El lago entero** | La cierras con Torben | Agua, barcas y molino. La granja queda debajo. Pell se va y no te habla. Torben sale a buscar a Edric cada mañana, y nunca lo encontrará donde busca |
+| **El lago entero** | La cierras con Torben | Agua, barcas y molino. La granja queda debajo. Pell se va y no te habla. Torben sale a buscar a Wendel cada mañana, y nunca lo encontrará donde busca |
 | **La pradera** | La trabas abierta con Pell | La granja sigue. El agua se va a la marisma. Torben deja de pintar la barca, y un día ya no está |
 | **Las dos cosas** (lo difícil) | Hacéis antes un dique, y la cierran los dos | El lago vuelve y la granja es una isla. Al hermano lo entierran en ella |
 | **No haces nada** | Pasan unas cuantas lluvias | Una noche los viejos la cierran sin avisar. El agua entra en casa de Pell con todos durmiendo. Salen vivos, sin nada, y padre e hijo no se vuelven a hablar |
 
 ### Lo difícil: que trabajen juntos, y el dique
 
-**Solo se juntan si se sabe lo de Edric.** Se lo sacas a Pell, o encuentras la barca tú. Que se lo cuente él a su padre es mejor que contárselo tú, y las dos cosas valen.
+**Solo se juntan si se sabe lo de Wendel.** Se lo sacas a Pell, o encuentras la barca tú. Que se lo cuente él a su padre es mejor que contárselo tú, y las dos cosas valen.
 
 **El dique no es contra reloj.** En la marea grande ya se tapan brechas corriendo: aquí es al revés, se construye con calma y luego el agua lo juzga.
 
@@ -228,11 +228,11 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 | Cuándo | Qué pone |
 |---|---|
 | Hablas con Pell | «Pell cultiva donde estaba el lago. Si vuelve la lluvia, ¿adónde irá el agua?» |
-| Hablas con Torben | «Torben pinta su barca cada primavera. Dice que su hijo Edric sigue en el lago» |
+| Hablas con Torben | «Torben pinta su barca cada primavera. Dice que su hijo Wendel sigue en el lago» |
 | Ves el trozo sin arar | «Pell da un rodeo con el arado en mitad de su mejor campo. ¿Por qué?» |
-| Juntas las dos cosas | «Edric no está en el lago. Está en el campo de Pell» |
+| Juntas las dos cosas | «Wendel no está en el lago. Está en el campo de Pell» |
 
-**Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión del lago, pero lo de Edric se puede averiguar y contar igual.
+**Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión del lago, pero lo de Wendel se puede averiguar y contar igual.
 
 ## Lo que pasa antes
 
@@ -247,7 +247,7 @@ Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que 
 ## Secretos (ideas)
 
 - **El campanario, un mirador.** Desde arriba la pradera tiene forma de lago y hay una línea oscura alrededor. Antes de que nadie te lo cuente, lo ves tú.
-- **Lo que hay en el fondo.** El trozo que Pell no ara: la barca de Edric, con él y con su cofre. Seco, se llega cavando. **Si vuelve el lago sin haberlo encontrado,** queda bajo el agua: es el lago pequeño que ya estaba pensado, donde vale absorber el agua o la burbuja (`ciudades.md`).
+- **Lo que hay en el fondo.** El trozo que Pell no ara: la barca de Wendel, con él y con su cofre. Seco, se llega cavando. **Si vuelve el lago sin haberlo encontrado,** queda bajo el agua: es el lago pequeño que ya estaba pensado, donde vale absorber el agua o la burbuja (`ciudades.md`).
 - **La barca pintada.** La de Torben. Si vuelve el agua, es la primera que sale.
 
 ## Lo que tiene que seguir estando
