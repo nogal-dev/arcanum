@@ -83,7 +83,10 @@ La capital tiene el tiempo de su campiña. Las ciudades que tienen techo o no lo
 
 ### Lo que hay que vigilar
 
-- **Los mapas llevan las sombras dibujadas,** con el sol siempre en el mismo sitio. De noche o nublado se pueden tapar un poco con el color, pero no se mueven. Hay que ver una prueba antes de decidir.
+- **Las sombras sí pueden moverse con el sol** (lo vio el dueño, 27 de diciembre; prueba en `tiempo-sombras.jpg`). El Cartógrafo ya las calcula, con ocho direcciones y tres alturas del sol, y cambia también el lado iluminado de los tejados. Hoy no se mueven porque de cada mapa se saca **una sola imagen, ya con sus sombras pegadas.** Habría que sacarlas aparte:
+  - **El mapa sin sombras,** y encima una capa de sombras por cada momento: mañana, mediodía y tarde, como mínimo. El juego pasa de una a otra poco a poco. Nublado o de noche, se apagan.
+  - **Hollowmere** sale directamente del Cartógrafo. **La cantera, la marisma, la ceniza, el Risco y la capital** los montan herramientas nuestras, que ponen ellas mismas la sombra de casas y paredes, siempre hacia el mismo lado: hay que enseñarles a hacerlo en cada dirección.
+  - **Por medir:** cuánto ocupan esas capas y cuánto cuesta dibujarlas. La prueba en una zona lo dirá.
 - **Las misiones ya hechas** cuentan con que siempre es de día. Habría que repasarlas todas: quién está en la calle, qué se ve, qué dicen.
 - **El rendimiento:** no se ha probado la oscuridad con luces en un sitio lleno de gente, como la capital.
 - **Las tiendas y los premios de una vez al día** se podrían sacar esperando una y otra vez. Los que importan tendrían que contar de otra manera.
