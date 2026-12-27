@@ -45,7 +45,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **El tablón se mira de frente** (dueño, 27 de diciembre): donde haya gremio de aventureros o una sucursal suya hay un tablón de anuncios, y te acercas y lo ves entero, con los papeles de las misiones clavados. Lees cada uno, ves lo que pide y lo coges directamente de ahí.
 
-**Cómo sería por dentro** (propuesta de Claude):
+**Cómo es por dentro** (de Claude, aprobado por el dueño el 27 de diciembre):
 
 - **De lejos, papeles; de cerca, uno.** Eliges un papel y se acerca hasta poder leerlo: quién lo pide, qué pide, dónde, el rango y la paga. Un botón lo arranca y te lo llevas; otro lo deja donde estaba. Al cogerlo pasa al diario.
 - **Cada papel es de quien lo escribió.** Letra, papel y dibujo distintos: una cacería lleva la bestia dibujada por quien la vio, y la vio mal. Fijándote sacas pistas antes de salir.
@@ -53,6 +53,24 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **El tablón cambia.** Queda el hueco con el clavo de lo que cogiste, y a veces falta uno que viste ayer: se lo ha llevado otro aventurero, y puedes encontrártelo fuera. Los encargos que son una historia te esperan siempre.
 - **Cada tablón es de su sitio.** El de la capital, grande y lleno; el de Hollowmere, tres o cuatro papeles de gente que conoces.
 - **Entre los papeles, alguno que no es una misión:** un aviso, una queja, alguien que busca a alguien. Es un buen sitio para los rumores.
+
+**Un modelo distinto por sitio** (dueño, 27 de diciembre): el Cartógrafo ya tiene un tablón de frente en su modo juego, y sirve de referencia, pero los de Arcanum son diseños nuestros y variados. Luego le sirven también a él. De momento, dos: el de la capital y el de Hollowmere.
+
+**Habrá más sucursales, no en todas las ciudades** (dueño): en las que son abiertas con la gente de fuera. En la de los elfos (planta), a lo mejor no; en la isla del viento, desde luego que no.
+
+**Dónde, según el carácter de cada ciudad** (propuesta de Claude; `ciudades.md`):
+
+| Ciudad | Sucursal | Por qué |
+|---|---|---|
+| Fuego | Sí | La más alegre, y te sientan a la mesa |
+| Rayo | Sí | Se va a hacer fortuna y nadie pregunta. Muchos no vuelven del salar: trabajo no falta |
+| Arena | Sí | Todos venden, y un encargo es otro negocio |
+| Acero y vapor | Sí, y viaja con ella | Los papeles cambian según dónde esté parada |
+| Hielo | Un tablón sin nadie detrás | Casi vacía: los viejos clavan lo que ya no pueden hacer |
+| Agua | Por ver | Amable, pero los de fuera dependen de la cúpula |
+| Tierra | No | Cerrada y formal: allí se da la palabra, no se clava un papel |
+| Planta | No | Estricta, y solo deciden los elfos |
+| Viento | No | No dejan subir a nadie |
 
 **Rangos D, C, B, A y S** (dueño, 25 de diciembre), con una chapa que se lleva a la vista. No se sube solo por cantidad: cada ascenso es una misión de sello rojo, a la que se va acompañado.
 
