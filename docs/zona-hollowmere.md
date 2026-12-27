@@ -91,7 +91,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 - **Ese camino se ensancha** para los carros: une el del Risco con el de la marisma sin pasar por la plaza.
 - **Vacío,** quedan las rodadas, la hierba pisada y la ceniza. Es donde se espera a que pasen las horas.
 
-**Falta:** decidir qué casas se abren por dentro, los pisos de arriba y qué piezas pedir al Cartógrafo.
+**Las piezas para el Cartógrafo,** en `zonas/pedido-hollowmere.md` (sin mandar todavía).
 
 ## Las misiones, separadas
 
@@ -326,7 +326,7 @@ Así empieza «Las siete sillas» sin que nadie te mande a nada: has visto la me
 
 Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que mantuvieron un fuego en la orilla) se descarta si esta vale.
 
-## Quién vive en cada casa (propuesta de Claude; nombres nuevos, provisionales)
+## Quién vive en cada casa (aprobado por el dueño, 27 de diciembre; nombres nuevos, provisionales)
 
 **Al empezar son quince.** Se tiene que notar que son pocos para un sitio tan grande.
 
@@ -349,7 +349,7 @@ Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que 
 
 **De día y de noche.** De día, en lo suyo. Al anochecer, la mitad está en la posada. De noche, Harl en su puesto, una luz en el Salón y Ysolde cruzando la plaza con una cesta demasiado llena.
 
-## Secretos (propuesta de Claude)
+## Secretos (aprobados por el dueño, 27 de diciembre)
 
 Cada uno con un verbo distinto.
 
