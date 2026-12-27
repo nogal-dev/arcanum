@@ -2,6 +2,30 @@
 
 **Del dueño, 27 de diciembre:** al ver los mapas juntos (`mundo-con-dibujos.jpg`) no encajan: la nieve, el río, los caminos y las montañas no siguen de una zona a la siguiente. O casan, o hacen falta zonas entre medias. Las pantallas de carga le parecen bien si hacen falta. Lo demás de este documento es **propuesta de Claude, sin aprobar ni hacer**.
 
+## El anillo de Hollowmere (lo último: manda sobre lo demás)
+
+**Idea del dueño, 27 de diciembre:** alrededor de Hollowmere, terreno más neutral, que se va haciendo del elemento según te acercas a cada zona. El principio es más tranquilo: bandidos, algún mago, alguna criatura que baja de su zona, y así te las van presentando. El continente se hace más grande, con zonas de paso en cada conexión, y la altura sube o baja poco a poco.
+
+**Propuesta de Claude, por hablar** (dibujo: `zonas/costuras-4.png`; nombres y medidas provisionales):
+
+| Zona de paso | Entre | Qué es | Altura |
+|---|---|---|---|
+| Las peñas | Hollowmere y la cantera | Pasto seco, y rocas cada vez más grandes | 2 a 3 |
+| Las cuestas | Hollowmere y el Risco | Pinar en cuestas, el arroyo seco con sus puentes, cada vez más dorado y con más viento | 2 a 3 |
+| El último bosque | Hollowmere y la ceniza | Bosque corriente donde empieza a caer ceniza, hasta que los árboles están grises | 2 a 3 |
+| Los prados bajos | Hollowmere y la marisma | Prados que se encharcan | 2 a 0 |
+| El valle del río | Rimewater y la marisma | El río baja del deshielo en rápidos | 3 a 0 |
+
+- **Las zonas ya hechas no crecen.** Rimewater se queda en 200 × 144: su bajada es el valle del río. A las hechas solo se les retoca el borde.
+- **Tres tramos en cada una:** junto al pueblo, bandidos y viajeros; en medio, bandidos y alguna criatura suelta del elemento, sola; al final, su primera manada pequeña.
+- **Se pasa de una a otra** por caminos pequeños, sin volver al pueblo.
+- **Para que no sean relleno:** un sitio propio, una o dos misiones cortas y un secreto en cada una. Sin mazmorra y sin misión principal.
+- **Ya existe:** bandido, matón, arquero, asesino y jefe, sin elemento, y el sectario, con uno (`data/bandit_data.gd`). Ven, oyen, dudan y se rinden. **Falta:** animales corrientes; hoy todas las criaturas comunes son de un elemento.
+- **Niveles:** las cuatro zonas de alrededor empiezan hoy en nivel 1. Con el anillo delante, el anillo sería el principio y ellas subirían un poco.
+- El valle del río no toca Hollowmere: es para más adelante, con enemigos más fuertes.
+
+Lo de abajo sigue valiendo para los bordes, los ríos y las montañas. Ya no valen las esquinas de «El plano en casillas» ni ampliar Rimewater.
+
 ## La carga
 
 - **Medido en el juego** (27 de diciembre): entrar en cualquiera de las zonas grandes tarda entre una y tres décimas de segundo, y ocupa de 60 a 210 MB de imágenes. Sus mapas ya van en trozos que se cargan al acercarse. No hace falta pantalla de carga: basta el fundido corto que ya hay.
