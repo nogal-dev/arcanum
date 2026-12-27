@@ -8,19 +8,25 @@
 - **Abren una salida más en las misiones,** y nunca son la única. Sin ellas todo se puede acabar.
 - **Pocos y grandes.** Mejor uno que se nota en todas las zonas que diez que se usan una vez.
 
-## El primero: entender a los animales
+## El primero: hablar con los animales
 
-**Entender, no hablar.** Un animal que contesta con frases deja de ser un animal. La cría del Risco ya funciona así: no dice una palabra y se sabe lo que quiere.
+**Como en Dungeons & Dragons (dueño, 27 de diciembre).** El animal gruñe, y tú entiendes lo que dice; tú gruñes, y él te entiende. Quien esté delante solo oye gruñidos. No es que los animales hablen como personas: es que tú conoces su lengua. (Claude había propuesto entenderlos sin que hablaran; queda descartado.)
+
+**Cómo se ve (propuesta):** suena el gruñido, y debajo sale lo que significa, en el diálogo de siempre. Antes de aprenderlo solo sale el gruñido: «Grrr. Grrr, grr».
+
+**De qué hablan (propuesta):** de lo que le importa a un animal: comida, frío, crías, miedo, olores, quién pasó por allí. Frases cortas, y cada especie a su manera. No saben de nombres, de dinero ni de años. Así siguen siendo animales, y lo que cuentan es una pista que hay que interpretar: «El suelo muerde», dice la osa.
+
+**Que hable no quiere decir que te haga caso.** Una osa con crías sigue desconfiando, y puede mentir o echarte.
 
 | Paso | Qué cambia | Quién lo enseña |
 |---|---|---|
-| **Leer** | Al mirarlo ves cómo está: con miedo, con hambre, herido, guardando crías. Te avisa antes de embestir | Bodil, en El último bosque |
-| **Calmar** | Si te paras y bajas las manos, te deja acercarte. Los lobos de Las cuestas te dejan pasar | Alguien más adelante, por decidir |
-| **Pedir** | Te sigue un rato, te enseña un sitio o te ayuda una vez | Uno de los maestros de invocar (`maestros.md`), porque invocar ya es pedir |
+| **Leer** | Sin palabras: ves si tiene miedo, hambre, heridas o crías, y si va a embestir | Bodil, si la osa vive |
+| **Hablar** | Los entiendes y te entienden | Por decidir: alguien que lleve media vida entre animales, en otra zona |
+| **Pedir** | Te sigue un rato o te ayuda una vez | Uno de los maestros de invocar (`maestros.md`), porque invocar ya es pedir |
 
-- **Solo animales de verdad:** osos, lobos, jabalíes, cabras. Las criaturas de un elemento no lo son.
-- **Si matas a muchos, se nota:** huyen de ti o atacan antes, sepas lo que sepas.
-- **Lo difícil de una misión puede ser hacerla sin saber leerlos,** como la de la osa.
+- **Solo animales de verdad:** osos, lobos, jabalíes, cabras. Con las criaturas de un elemento no se habla.
+- **Si matas a muchos, se nota:** se lo cuentan entre ellos.
+- **Sin saberlo, todo se puede hacer igual,** de otra manera y con más trabajo, como la miel de la osa.
 
 ## Otros posibles, para más adelante
 

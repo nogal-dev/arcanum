@@ -38,6 +38,8 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 - **El camino** son unas noventa casillas, de la osera a la cueva, y cruza el camino principal. Antes hay que echar a los bandidos: si siguen allí, la reciben a flechazos.
 - **Los números,** por probar.
 
+**Si ya sabes hablar con animales** (`saberes.md`, propuesta): te sales de la miel. Le hablas desde lejos, te cuenta que el suelo de su casa muerde, y si le dices dónde hay agua y sombra, va detrás de ti. Sigue habiendo que echar a los bandidos.
+
 **Lo que ya existe en el juego y se aprovecha:** llevar cosas en brazos y dejarlas donde apuntas, y dejar algo en el suelo y apartarte para que un animal se acerque (la cría del Risco). **Lo nuevo:** la osa, que sigue un olor, y sus oseznos. Sirve después para otros animales.
 
 | Cómo acaba | Qué queda |
