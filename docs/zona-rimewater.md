@@ -17,9 +17,24 @@
 
 Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
-**Qué pasó.** Aquel invierno se fueron los jóvenes de la ciudad del hielo, y los viejos solos no dieron abasto. El hielo cerró la salida del agua, el lago de arriba creció, y en primavera reventó de golpe. La riada arrastró valle abajo **algo que vivía en el fondo de aquel lago.** Donde esa cosa está, el agua se para. Cayó con el agua, tuvo miedo, y lo paró todo.
+**Qué pasó.** Aquel invierno se fueron los jóvenes de la ciudad del hielo, y los viejos solos no dieron abasto. El hielo cerró la salida del agua, el lago de arriba creció, y en primavera reventó de golpe. La riada arrastró valle abajo **al animal que vivía en la salida de aquel lago.** Cayó con el agua, tuvo miedo, y lo heló todo.
 
-**Es el Corazón.** No es malo ni guarda nada: es un animal del glaciar que está perdido, y lleva treinta años en un valle que no es el suyo. Se diferencia de los otros guardianes en eso: no es una persona, ni nadie lo puso ahí.
+### Qué es el Corazón (propuesta; el dueño pidió que tenga sentido que viviera arriba)
+
+**Una salamandra del glaciar.** Enorme, blanca, ciega y casi transparente: se le ve el corazón latir por dentro. Desde abajo, a través del hielo, solo se ve esa luz, y por eso en la aldea lo llaman el Corazón. Nadie sabe que hay un animal alrededor.
+
+- **Vivía en el lago de arriba, justo en la salida del agua,** metida en el tapón de hielo. **El tapón era suyo:** es como su madriguera, y lo rehace cada noche. Por eso, al reventar, fue lo primero que se llevó el agua.
+- **Hiela lo que tiene alrededor para dormir.** Hay salamandras de verdad que pasan el invierno congeladas, con el corazón casi parado, y vuelven a moverse al deshelarse. Esta, además, congela lo que la rodea.
+- **Por eso la gente sigue viva.** Su frío no mata: duerme. Es lo que hace con ella misma.
+- **Aquella noche se asustó** y se encogió como hace siempre, solo que con una riada entera encima. Lleva treinta años dormida y asustada, y con cada latido vuelve a helarlo todo.
+- **No es mala ni guarda nada.** Se diferencia en eso de los otros guardianes: no es una persona, ni nadie la puso ahí.
+
+**Lo que explica en la ciudad del hielo:**
+
+- **Los viejos rompían cada día un tapón que cada noche volvía a cerrarse.** Creían que era el frío. Era ella.
+- **Desde que no está, el tapón se cierra mucho menos,** y por eso unos pocos viejos dan abasto. Creen que los inviernos son más suaves.
+- **Y el glaciar mengua,** porque también lo mantenía ella. La ciudad se acaba por dos lados: por los que se fueron y porque se deshace.
+- **Así pesa lo que decidas aquí:** si la matas, el glaciar seguirá encogiendo. Si la devuelves, el glaciar se salva, pero otra vez hará falta gente que rompa el hielo cada día. Es la pregunta de aquella ciudad, quién cuida de los ríos.
 
 **Lo que no sabe nadie en el valle:** de dónde vino el agua. Solo se entiende mucho después, al llegar a la ciudad del hielo. Los viejos de allí tampoco lo saben: el que lo cuente serás tú.
 
@@ -54,7 +69,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - Un pez del lago, sacado del hielo, tarda un día y nada.
 - El padre de Halla tiene el reloj parado. En cada latido, avanza un segundo.
 
-**Lo malo:** el Corazón se apaga. Cada año late más despacio, y por eso la pared ha empezado a gotear. **Un día caerá sola, con ellos y con la aldea debajo.** Dejarlo como está no es para siempre.
+**Lo malo:** el Corazón se apaga, porque lejos del glaciar no se repone. Cada año late más despacio, y por eso la pared ha empezado a gotear. **Un día caerá sola, con ellos y con la aldea debajo.** Dejarlo como está no es para siempre.
 
 ## Cómo puede acabar
 
@@ -88,7 +103,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
 ## Con qué se une
 
-- **El glaciar y la ciudad del hielo:** de allí vino, y allí se entiende. Con el Corazón de vuelta, los viejos lo reconocen.
+- **El glaciar y la ciudad del hielo:** de allí vino, y allí se entiende. Con ella de vuelta, los viejos entienden qué rompían cada mañana.
 - **La marisma:** el lago es donde nace su canal grande. Hoy el agua pasa por debajo del hielo. Al deshelarse, baja más.
 - **Halla,** su casa de la marisma y su padre.
 - **«La de Abajo»** (`gremios-historias.md`), la bestia de los aventureros: vino con la misma riada, y golpea siempre en la orilla que da al río porque quiere volver a subir.

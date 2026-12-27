@@ -417,6 +417,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Los jóvenes se fueron a la ciudad de la tierra** (dueño, 26 de diciembre), a trabajar en las montañas. Son enormes y fuertes, allí hay una comunidad grande y activa, y les prometían una buena vida. El hielo está lejos de todo, y no querían quedarse.
 - **La pista que se ve andando:** las puertas de todas las casas están barridas de nieve, también las que llevan treinta años sin nadie.
 - **Lo que nadie sabe abajo:** aquí nacen los ríos, el de Rimewater y la marisma, y el de la capital. Los viejos rompen el hielo cada día para que el agua salga. Si lo dejan, los ríos bajan casi secos en invierno y se desbordan de golpe en primavera. La capital bebe de su manantial, pero sus muelles y sus barcos dependen de ese río, y nadie allí sabe quién lo mantiene.
+- **Enlace con Rimewater** (propuesta, 27 de diciembre; `zona-rimewater.md`): el tapón que los viejos rompen cada día lo hacía una salamandra enorme, y ellos creen que era el frío. Se la llevó la riada hace treinta años. Sin ella el glaciar mengua.
 - **Objetivo final: quién se queda cuidando los ríos** (el cómo, sin definir):
   - **Vuelven los jóvenes,** o algunos de ellos: vas a buscarlos a la ciudad de la tierra y les cuentas lo que hacen sus abuelos. Cada vez que vuelves hay más ventanas encendidas.
   - **Se cierra la ciudad:** los viejos bajan con los suyos, y el último apaga el fuego contigo. Los ríos cambian, y se nota en Rimewater, en la marisma y en la capital.
