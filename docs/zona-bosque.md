@@ -13,28 +13,33 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 1. **El claro de los ceniceros.** Cuando van a vender a Hollowmere, pasan la noche en este claro, en el suelo, aunque el pueblo está a un paso. Si les preguntas por qué no se quedan a dormir en el pueblo, cambian de tema: es la primera pista de «Antes de que anochezca» (`zona-hollowmere.md`).
 2. **El cortafuegos.** Una franja sin árboles que cruza el bosque de montaña a montaña. La abrió Hollowmere hace sesenta años, el invierno después de la lava, para que un incendio no llegara al pueblo. La granja quedó al otro lado.
 3. **La torre de Bodil.** Vigila y limpia el cortafuegos, como su madre. Hollowmere le manda harina a cambio. Se sube, y se ve hasta la granja.
-4. **La osera,** la cueva de un oso, metida debajo de la ladera pelada (7): se entra desde abajo, al pie de la pared. Lleva un mes echando vapor, porque el agua caliente que corre bajo la ceniza ha encontrado salida por su suelo.
-5. **La cueva de los bandidos,** al pie de la montaña del sur. Esperan a los ceniceros a la vuelta de la feria, que es cuando llevan dinero. **Dentro** (propuesta): una sala fresca con un manantial, que es por lo que la eligieron ellos y por lo que le sirve al oso; sus jergones, y al fondo lo robado a los ceniceros: una bolsa de monedas, vidrio negro y unos sacos con la marca de cada tienda del campamento. Puedes quedártelo o devolvérselo a Tansy. Si te lo quedas, nadie sabe que fuiste tú; si lo devuelves, en el campamento se acuerdan.
+4. **La osera,** la cueva de una osa con dos oseznos, metida debajo de la ladera pelada (7): se entra desde abajo, al pie de la pared. Lleva un mes echando vapor, porque el agua caliente que corre bajo la ceniza ha encontrado salida por su suelo.
+5. **La cueva de los bandidos,** al pie de la montaña del sur. Esperan a los ceniceros a la vuelta de la feria, que es cuando llevan dinero. **Dentro** (propuesta): una sala fresca con un manantial, que es por lo que la eligieron ellos y por lo que le sirve a la osa; sus jergones, y al fondo lo robado a los ceniceros: una bolsa de monedas, vidrio negro y unos sacos con la marca de cada tienda del campamento. Puedes quedártelo o devolvérselo a Tansy. Si te lo quedas, nadie sabe que fuiste tú; si lo devuelves, en el campamento se acuerdan.
 6. **El haya** con una fuente grabada en la corteza.
 7. **La ladera pelada.** La ceniza que baja de la sierra no deja crecer nada. Aquí está la primera manada pequeña de fuego; no baja porque fuera de la ceniza caliente se enfría. Se sube desde el camino. Por arriba sigue hasta las laderas de la ceniza, para cuando sepas trepar.
 
 ## Misiones
 
-### «Un oso en el camino» (secundaria; se puede acabar en la ceniza)
+### «La osa del camino» (secundaria; se puede acabar en la ceniza)
 
-**Quién y por qué.** Un oso ha salido al camino y ha destrozado dos colmenas de la granja (si ya no hay colmenas o granja, ha asaltado el claro de los ceniceros). **Tobin** paga por que alguien lo mate. **Bodil** te para antes: lo conoce desde que era un cachorro y nunca se había acercado a nadie. Quiere saber qué le pasa.
+**Quién y por qué.** Una osa ha salido al camino con dos oseznos y ha destrozado dos colmenas de la granja (si ya no hay colmenas o granja, ha asaltado el claro de los ceniceros). **Tobin** paga por que alguien la mate. **Bodil** te para antes: la conoce desde que era una cría y nunca se había acercado a nadie. Quiere saber qué le pasa.
 
-**Lo que se averigua.** Tiene las patas quemadas. El suelo de su osera quema: el agua caliente de las fuentes ha encontrado salida por ahí. Es la misma fuerza que le falta al surtidor grande del campamento, parado desde hace un mes («El surtidor grande», `zona-ceniza-misiones.md`).
+**Es un animal, y se porta como tal** (dueño, 27 de diciembre: si no hablas con animales, lo lógico es que te ataque, y más con crías). Ataca si te acercas o si te pones entre ella y los oseznos. No va lejos detrás de ti. **No hace falta hablar con ella:** Bodil te dice cómo se trata a un oso.
+
+1. **Averiguar qué le pasa, sin tocarla.** Sus huellas cojean y dejan un poco de sangre. Llevan a la osera, que está vacía, echa vapor y tiene el suelo tan caliente que quema. El agua caliente de las fuentes ha encontrado salida por ahí: es la misma fuerza que le falta al surtidor grande del campamento («El surtidor grande», `zona-ceniza-misiones.md`).
+2. **Llevarla sin palabras.** Bodil te da panales. Dejas uno en el suelo, te apartas y esperas; ella come y busca el siguiente. Si corres, lanzas magia o te acercas, embiste y hay que volver a empezar desde ahí.
 
 | Cómo acaba | Qué queda |
 |---|---|
-| Lo matas | Cobras de Tobin. Bodil lo entiende, pero lo entierra ella y no quiere ayuda |
-| Enfrías la osera con agua o escarcha | Vuelve a casa unos días. Luego se calienta otra vez y él sale |
-| Lo llevas con miel a la cueva de los bandidos, echándolos antes | Se queda allí para siempre. Ningún bandido vuelve a esa cueva |
-| Tapas las cuatro bocas en la ceniza (lo difícil; con tres no basta) | La osera se enfría sola y él vuelve. Bodil no sabe qué has hecho hasta que se lo cuentas |
-| No haces nada | Rompe más colmenas. Wat le pone un cepo, y lo encuentras muerto junto al muro |
+| **A la cueva de los bandidos,** con miel y echándolos antes. Es la mejor (dueño) | Fresca, al abrigo y con un manantial. Entra porque huele el agua, y se queda allí para siempre con los suyos. Ningún bandido vuelve |
+| **Arreglas el surtidor grande** en la ceniza, las cuatro bocas | Su osera deja de quemar y vuelve sola, pero se ha ido hasta el calor suave que tenía antes: está fría y húmeda (dueño). Aguantan mal, y **aún puedes llevarlos a la de los bandidos** |
+| Enfrías la osera con agua o escarcha | Vuelve unos días. Luego se calienta otra vez y sale |
+| La matas | Cobras de Tobin. Bodil la entierra, no quiere ayuda, y cría a los dos oseznos junto a la torre |
+| No haces nada | Rompe más colmenas. Wat pone un cepo, y a ella la encuentras muerta junto al muro. Bodil recoge a los oseznos |
 
-**Si ya habías tapado las cuatro bocas,** no hay misión: el oso duerme en su osera, y puedes verlo si entras sin correr.
+**Si la llevas primero a la cueva y luego arreglas el surtidor,** se queda donde está. **Si el surtidor ya estaba arreglado al llegar,** la encuentras en su osera, tiritando con los oseznos, y Bodil te cuenta que allí ya no se está bien: solo queda lo de la cueva.
+
+**Lo que te enseña Bodil,** si la osa vive: a leer a los animales (`saberes.md`, propuesta).
 
 ### «La brasa» (secundaria: empieza aquí y acaba en Hollowmere o en la ceniza)
 
@@ -65,4 +70,4 @@ La fuente grabada en el haya es la de Vegahonda, el pueblo enterrado: su copa as
 
 ## Para el Cartógrafo (cuando se apruebe)
 
-El oso, la osera con vapor, la torre, el haya grabada, el cofre de llaves, el claro con sus troncos y el caldero con la brasa.
+La osa y sus oseznos, los panales, la osera con vapor, la torre, el haya grabada, el cofre de llaves, el claro con sus troncos y el caldero con la brasa.
