@@ -110,7 +110,20 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **En las ciudades grandes, dos sitios** (dueño): uno cerca de la gente y otro apartado, para los que entierran (`ciudades.md`, «Dónde acampa cada una»).
 
-**Cómo están hoy:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. Falta agrandar los dos primeros y buscar sitio en las otras.
+**Cómo están hoy:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. El sitio nuevo de cada una está debajo.
+
+**Dónde irían (propuesta de Claude, 27 de diciembre; sin construir).** Dibujado sobre los mapas del juego, con cinco carros, cuatro puestos y tres tiendas a tamaño real:
+
+![Los cuatro campos](zonas/campos-viajeros.jpg)
+
+| Zona | Dónde (casillas del mapa) | Por qué ahí | Qué hay que mover |
+|---|---|---|---|
+| **Cantera** | Junto al camino de la capital, entre (118, 132) y (148, 97) | Al lado de la fila de los canteros y con el hoyo detrás | El grupo de criaturas de (146, 114) |
+| **Marisma** | Junto al camino de la sal, entre (69, 37) y (99, 28) | Tierra firme, donde no llega la marea, entre las salinas y el pueblo | El grupo de (76, 30) |
+| **Ceniza** | Al otro lado del camino, enfrente del claro de hoy, entre (50, 65) y (82, 62) | Donde está ahora no se puede agrandar: lo encierran el camino y el cauce de la lava | Los grupos de (58, 58) y (74, 71), y un tronco. El claro viejo se quita |
+| **Risco** | El prado del pie, entre (43, 197) y (80, 193) | Llano, sin apenas viento y antes de subir. El claro de hoy no crece: lo aprietan la pared y los caminos | Los grupos de (40, 191) y (66, 190), y unas rocas. El claro viejo se quita |
+
+**No hace falta ampliar ningún mapa.** El más justo es el de la ceniza, con el árbol testarudo detrás; si queda apretado, se alarga hacia la granja. **Regla del dueño:** antes que meterlo apelotonado, se amplía un poco el mapa.
 
 Como se aprobó al principio: en cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas. En el camino de ceniza ya está. En la cantera y la marisma, que ya están hechas, falta buscarles el sitio.
 
