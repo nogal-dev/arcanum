@@ -1,7 +1,7 @@
 class_name NestArt
 extends Node2D
-## How the nest of the Galecrag looks (v0.145): the nest, the chain, the shackle and the anchor are the
-## Cartographer's; she, him and the baskets are stand-ins. She is seen from above as everything is: her back, her wings and her head.
+## How the nest of the Galecrag looks (v0.145): she, the nest, the chain, the shackle and the anchor
+## are the Cartographer's; he and the baskets are stand-ins. She is seen from above as everything is: her back, her wings and her head.
 
 const S := NestData.T
 const INK := Color("#22262c")
@@ -137,7 +137,7 @@ static func _hand() -> Vector2:
 
 
 ## Her foot in the shackle, and the shackle's eye, where the chain begins.
-static func _hip() -> Vector2: return _at(.6, -1.5)
+static func _hip() -> Vector2: return _on(Vector2(-1.4, -.1))
 static func _eye() -> Vector2: return sq(NestData.ANCHOR) + _hip().direction_to(sq(NestData.ANCHOR)) * 18
 
 
@@ -255,119 +255,65 @@ static func basket(ci: CanvasItem, p: Vector2, hot: bool) -> void:
 static func _at(x: float, y: float) -> Vector2: return sq(NestData.MUM) + Vector2(x, y).rotated(NestData.MUM_LOOKS) * S
 
 
-static func _tone() -> Color:
-	match Nest.chain():
-		"loose": return Color("#c3d0dc")
-		"sold": return Color("#83888e")
-	return Color("#979ea6")
+## A place on her, in squares of her pieces: her right is +x, behind her is +y.
+static func _on(q: Vector2) -> Vector2: return sq(NestData.MUM) + q.rotated(NestData.MUM_LOOKS + PI / 2) * NestData.MUM_K * S
 
 
+## One of her pieces: which, where its joint is (from its middle), where that goes on her, and how far it is turned on it.
+func _part(n: String, joint: Vector2, at: Vector2, turn := 0.0, tint := Color.WHITE, off := Vector2.ZERO, k := 1.0) -> void:
+	AshArt.put(_mum, "crag/mum" + n, _on(at - joint.rotated(turn) * k) + off, NestData.MUM_LOOKS + PI / 2 + turn, NestData.MUM_K * k, tint)
+
+
+## Forty years on a chain have left her grey; let go, she is as she was.
 func _draw_mum() -> void:
 	if not _here() or not Storm.glancing() and not _sees(sq(NestData.MUM), 1900): return
-	var c := _tone()
-	var a := NestData.MUM_LOOKS
-	var alive_: bool = Nest.breath() > 0
-	var breath := sin(Run.time * 1.1) * .03 if alive_ else 0.0
+	var chained: bool = Nest.chain() != "loose"
+	var look := "dim" if chained else "awake"
 	var open: float = Nest.w.wings
-	_mum.draw_set_transform(sq(NestData.MUM) + Vector2(16, 24), a, Vector2(5.0, 2.7) * S)
-	_mum.draw_circle(Vector2.ZERO, 1, Color(0, 0, 0, .24), true, -1, true)
-	_mum.draw_set_transform(Vector2.ZERO)
-	# her leg, out to the shackle, or drawn in
-	var hip := _hip()
-	var foot := sq(NestData.ANCHOR) if Nest.chain() != "loose" else _at(1.9, -2.4)
-	for q in [[INK, 21.0], [Color("#b9a05c"), 14.0]]: _mum.draw_line(hip, foot, q[0], q[1], true)
-	for i in [-1, 0, 1]:
-		var u := hip.direction_to(foot).rotated(i * .55)
-		for q in [[INK, 15.0], [Color("#b9a05c"), 9.0]]: _mum.draw_line(foot, foot + u * 40, q[0], q[1], true)
-		_mum.draw_line(foot + u * 38, foot + u * 54, INK, 6, true)
-	if Nest.chain() != "loose": AshArt.put(_mum, "crag/shackle-closed", foot, hip.angle_to_point(foot) + PI / 2, 1.1)
-	else: for i in 3: _mum.draw_arc(foot.move_toward(hip, 16), 12 + i, 0, TAU, 20, Color("#8f6f5a", .4), 2, true)      # (where it was)
-	# her tail
-	for i in [-3, 3, -2, 2, -1, 1, 0]: _feather(_mum, _at(-3.4, i * .22), a + PI + i * .11, (4.5 - absf(i) * .28) * S, .92 * S, c.darkened(.12 + .03 * absf(i)))
-	if open < .5: for side in [-1, 1]: _wing(_mum, side, open, c)
-	# her back: rows of small feathers over it, from the tail to the neck
-	_mum.draw_set_transform(sq(NestData.MUM), a, Vector2(1, 1 + breath))
-	_mum.draw_set_transform_matrix(Transform2D(a, sq(NestData.MUM)) * Transform2D(0, Vector2(4.1, 2.0 * (1 + breath)) * S, 0, Vector2.ZERO))
-	_mum.draw_circle(Vector2.ZERO, 1.03, INK, true, -1, true)
-	_mum.draw_circle(Vector2.ZERO, 1.0, c, true, -1, true)
-	_mum.draw_set_transform(Vector2.ZERO)
-	for r in 9:
-		var x := -3.2 + r * .78
-		var half := 1.72 * sqrt(maxf(0, 1 - pow(x / 4.3, 2)))
-		var n := 7 if r % 2 else 6
-		for i in n:
-			var y := lerpf(-half, half, (i + .5) / n)
-			_feather(_mum, _at(x + .5, y * (1 + breath)), a + PI + y * .1, 1.32 * S, .60 * S, c.lightened(.06 * ((i * 5 + r * 3) % 4) - .04))
-	if open >= .5: for side in [-1, 1]: _wing(_mum, side, open, c)
-	_head(c, open)
+	var spread := smoothstep(.06, .9, open)
+	var neck := -1.55 if chained else -2.65
+	# her leg, out to the shackle (drawn in, it is under her)
+	if chained:
+		var to := _hip().angle_to_point(sq(NestData.ANCHOR)) - NestData.MUM_LOOKS - PI
+		_part("leg-" + look, Vector2(0, -1.25), Vector2(-1.4, -.1), to)
+		var foot := _on(Vector2(-1.4, -.1) + Vector2(0, 1.6).rotated(to))
+		AshArt.put(_mum, "crag/shackle-closed", foot, _hip().angle_to_point(foot) + PI / 2, 1.05)
+	if open < .06:
+		var lies := "lies-%s-%s" % ["hunched" if chained else "watching", look]
+		_part(lies, Vector2.ZERO, Vector2.ZERO, 0, Color(0, 0, 0, .26), Vector2(12, 18))
+		var breath := 1 + (.012 * sin(Run.time * 1.1) if Nest.breath() > 0 else 0.0)
+		AshArt.put(_mum, "crag/mum" + lies, sq(NestData.MUM), NestData.MUM_LOOKS + PI / 2, NestData.MUM_K * breath)
+	else:
+		var c := Vector2(0, neck + 1.7)      # (the middle of her body, so that her neck stays where it was)
+		for shade in [true, false]:
+			var tint := Color(0, 0, 0, .2) if shade else Color.WHITE
+			var off := Vector2(16, 24) if shade else Vector2.ZERO
+			_part("tail-" + look, Vector2(0, -1.35), c + Vector2(0, 1.5), 0, tint, off)
+			for side in [-1, 1]:
+				var n := "l-" if side < 0 else "r-"
+				# folded, the wing goes back along her; the hand goes in under the arm, so that they never come apart
+				var fold: float = side * lerpf(1.25, -.22, spread)
+				var shoulder := c + Vector2(.8 * side, -1.55)
+				var wrist := shoulder + Vector2(1.9 * side, .3).rotated(fold)
+				_part("wingout" + n + look, Vector2(-2.0 * side, -.65), wrist, fold + side * lerpf(.15, .52, spread), tint, off, 1.3)
+				_part("wingin" + n + look, Vector2(-1.55 * side, -.8), shoulder, fold, tint, off)
+			_part("body-" + look, Vector2.ZERO, c, 0, tint, off)
+	_head(look, neck - .06 * spread)
 	if Nest.chain() == "sold": _snow()
 
 
-## Her wing, folded along her back (0) or spread (1).
-static func _wing(ci: CanvasItem, side: int, k: float, c: Color) -> void:
-	var a := NestData.MUM_LOOKS
-	var e := k * k * (3 - 2 * k)
-	var s := Vector2(1.9, lerpf(1.35, .95, e) * side)
-	var arm := lerpf(2.95, 1.35, e) * side      # (which way the arm goes, from ahead)
-	var wrist := s + Vector2.from_angle(arm) * lerpf(1.0, 4.6, e)
-	for row in 2:
-		var n := 13 if row == 0 else 11
-		for i in n:
-			var u := i / float(n - 1)
-			var p := s.lerp(wrist, u)
-			var to := lerpf(PI - .05 * side, lerpf(PI * side + .12 * side, 1.72 * side + .1 * side, u), e) if side > 0 else -lerpf(PI - .05, lerpf(PI + .12, 1.82, u), e)
-			var long: float = lerpf(4.3 + .9 * u, 3.0 + 2.1 * sin(u * 2.2), e) * (1.0 if row == 0 else .52)
-			var q := _at(p.x, p.y + side * lerpf(.26 * (1 - u), 0, e))
-			_feather(ci, q, a + to, long * S, lerpf(.62, .98, e) * S * (1.0 if row == 0 else .8), c.darkened(.16 if row == 0 else .04).lightened(.05 * (i % 3)))
-	var a0 := _at(s.x, s.y)
-	var a1 := _at(wrist.x, wrist.y)
-	ci.draw_line(a0, a1, INK, 22, true)
-	ci.draw_circle(a1, 11, INK, true, -1, true)
-	ci.draw_line(a0, a1, c.lightened(.1), 17, true)
-	ci.draw_circle(a1, 8.5, c.lightened(.1), true, -1, true)
-	# small ones over the bone, thicker toward the shoulder, so that it grows out of her back
-	for row in 2: for i in 12:
-		var u := i / 11.0
-		var to := lerpf(PI - .05, lerpf(PI + .12, 1.82, u), e) * (1 if side > 0 else -1)
-		_feather(ci, a0.lerp(a1, u) - Vector2.from_angle(a + to) * (20 - 16 * row), a + to, lerpf(74, 46, u), lerpf(38, 26, u), c.lightened(.05 + .05 * ((i + row) % 3)))
-
-
-func _head(c: Color, open: float) -> void:
+func _head(look: String, neck: float) -> void:
 	var state := Nest._bird()
 	var low: bool = state in ["sold2", "sold3"]
-	var a := NestData.MUM_LOOKS
+	var a := 0.0
 	# she turns it to you, once she isn't pulling
-	if state in ["open", "loose"] and not Storm.glancing(): a += clampf(angle_difference(NestData.MUM_LOOKS, _at(4.2, 0).angle_to_point(Run.P.position)), -.7, .7)
-	elif low: a += .55
-	if Nest.chain() in ["", "nailed"]: a += .22      # (so that her foot is seen beside it)
-	if Nest.w.work: a += .7      # (out of the way of your hands)
-	var n := _at(3.6, 0)
-	var h := n + Vector2.from_angle(a) * (1.55 + .35 * open) * S
-	_mum.draw_line(n, h, INK, 88, true)
-	_mum.draw_line(n, h, c, 82, true)
-	for i in 5: for j in [-1, 0, 1]: _feather(_mum, n.lerp(h, .1 + i * .2) + Vector2.from_angle(a).orthogonal() * j * 24, a + PI + j * .2, 46, 25, c.lightened(.05 * ((i + j + 3) % 3)))
-	var u := Vector2.from_angle(a)
-	var v := u.orthogonal()
-	# beak
-	var beak := PackedVector2Array([h + u * 42 - v * 24, h + u * 78 - v * 13, h + u * 104, h + u * 78 + v * 13, h + u * 42 + v * 24])
-	_mum.draw_colored_polygon(beak, Color("#c9a24a") if Nest.chain() != "sold" else Color("#a08c5c"))
-	beak.append(beak[0])
-	_mum.draw_polyline(beak, INK, 4, true)
-	_mum.draw_line(h + u * 46, h + u * 96, Color("#8a6a28"), 3, true)
-	for j in [-1, 1]: _mum.draw_circle(h + u * 58 + v * 7 * j, 2.6, INK, true, -1, true)
-	_mum.draw_circle(h, 53, INK, true, -1, true)
-	_mum.draw_circle(h, 49.5, c.lightened(.14), true, -1, true)
-	# her crest, laid back
-	for j in [-2, 2, -1, 1, 0]: _feather(_mum, h - u * 6 + v * j * 11, a + PI + j * .16, 92 - absf(j) * 12, 21, c.lightened(.26 if j % 2 else .16))
-	for j in [-1, 1]:
-		var e: Vector2 = h + u * 16 + v * 33 * j
-		_mum.draw_circle(e, 13, INK, true, -1, true)
-		if low or fmod(Run.time + 1, 6.2) < .16: _mum.draw_line(e - u * 10, e + u * 10, c.lightened(.1), 8, true)
-		else:
-			_mum.draw_circle(e, 10, Color("#e8b84a"), true, -1, true)
-			_mum.draw_circle(e + u * 2, 5, INK, true, -1, true)
-			_mum.draw_circle(e + u * 4 - v * 3, 1.9, Color.WHITE, true, -1, true)
-			if state == "": _mum.draw_line(e - u * 11 - v * 5 * j, e + u * 11 - v * 5 * j, c.lightened(.06), 9, true)      # (heavy lids)
+	if state in ["open", "loose"] and not Storm.glancing(): a = clampf(angle_difference(NestData.MUM_LOOKS, _at(3, 0).angle_to_point(Run.P.position)), -.8, .8)
+	elif low: a = .5
+	if Nest.w.work: a = .7      # (out of the way of your hands)
+	# (grey, her eyes are shut in the drawing: while she can still look, it is the other one, darkened)
+	var shut: bool = low or fmod(Run.time + 1, 6.2) < .16
+	var tint := Color.WHITE if look == "awake" or shut else Color(.70, .68, .63)
+	_part("head-" + ("dim" if shut else "awake"), Vector2(0, .84), Vector2(0, neck + (.25 if low else 0.0)), a, tint)
 
 
 ## It doesn't melt any more.
@@ -376,10 +322,10 @@ func _snow() -> void:
 	var rnd := RandomNumberGenerator.new()
 	rnd.seed = 5
 	if Peaks._soft == null: return
-	for i in int(150 * k):
-		var x := rnd.randf_range(-7.0, 3.2)
-		var half := 1.9 * sqrt(maxf(.12, 1 - pow((x + 1.6) / 6.0, 2)))
-		var r := rnd.randf_range(30, 74)
+	for i in int(46 * k):
+		var x := rnd.randf_range(-3.6, 2.2)
+		var half := 2.1 * sqrt(maxf(.1, 1 - pow((x - .4) / 4.6, 2)))
+		var r := rnd.randf_range(24, 56)
 		var p := _at(x, rnd.randf_range(-half, half))
 		_mum.draw_texture_rect(Peaks._soft, Rect2(p + Vector2(3, 5) - Vector2(r, r), Vector2(r, r) * 2), false, Color("#9fb0c4", .30))
 		_mum.draw_texture_rect(Peaks._soft, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, Color("#f6fafd", .72))

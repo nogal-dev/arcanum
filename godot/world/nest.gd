@@ -105,7 +105,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	for i in 26:
 		var r := Vector2.from_angle(i * TAU / 26) * Vector2(NestData.RIM[0], NestData.RIM[1])
 		if (Vector2(NestData.NEST[0], NestData.NEST[1]) + r).distance_to(Vector2(NestData.GAP[0], NestData.GAP[1])) > NestData.GAP_R: Deep._disc(zone, sq(NestData.NEST) + r * NestData.T, NestData.RIM_R, Storeys.walk(0))
-	if not Storm.flown(): for q in [[2.6, 78.0], [0.0, 102.0], [-2.6, 84.0], [-5.0, 58.0]]: Deep._disc(zone, sq(NestData.MUM) + u * q[0] * NestData.T, q[1], Storeys.walk(0))
+	if not Storm.flown(): for q in [[2.8, 50.0], [.9, 92.0], [-1.1, 80.0], [-3.0, 46.0]]: Deep._disc(zone, sq(NestData.MUM) + u * q[0] * NestData.T, q[1], Storeys.walk(0))
 	if d.corin == "yes" and d.chain == "": w.trap = {"step": "put", "t": 0.0}
 	if d.plan != "" and d.chain in ["", "nailed"]: _iron()
 	# (whoever never followed the young one finds her here, and she goes back down to where she steals)

@@ -69,7 +69,10 @@ const G = {
   // (v1100, v1101: her nest, in two, what holds her, and what she drops)
   nest: ['stormGreatNest', one({ px: 96 })], nestfront: ['stormGreatNestFront', one({ px: 96 })],
   chain: ['stormChain', each(['flat', 'edge'], 'stage', { px: 96, ...bare })], shackle: ['stormShackle', each(['closed', 'open'], 'stage', { px: 128, ...bare })],
-  anchor: ['stormAnchor', each(['driven', 'loose'], 'stage', { px: 96 })], feather: ['stormFeather', each(['long', 'curved', 'broken'], 'stage', { px: 96 })],
+  anchor: ['stormAnchor', each(['driven', 'loose'], 'stage', { px: 96 })], // (v1102, v1103: her, in the parts that turn, and lying down; awake, or dim)
+  ...Object.fromEntries(['Body', 'Head', 'Tail', 'WingInL', 'WingInR', 'WingOutL', 'WingOutR', 'Leg'].map(k => ['mum' + k.toLowerCase(), ['stormBird' + k, each(['awake', 'dim'], 'stage', { px: 96, ...bare })]])),
+  mumlies: ['stormBirdPerched', Object.fromEntries(['hunched', 'watching'].flatMap(s => ['awake', 'dim'].map(d => [s + '-' + d, { stage: s, stbd: d, px: 96, ...bare }])))],
+  feather: ['stormFeather', each(['long', 'curved', 'broken'], 'stage', { px: 96 })],
 };
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];

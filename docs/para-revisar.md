@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.147.2: el ave, en el arte del Cartógrafo
+
+**Qué trae:** la madre ya es la del Cartógrafo, echada en el nido, tirando con las alas y volando.
+
+**Para verla:** F1, «El nido» para verla encadenada y «La tormenta», «Vuela», para verla volar.
+
+**Lo que decidí yo:** es gris ceniza mientras lleva la cadena y blanca en cuanto la sueltas. Mide unas 18 casillas de punta a punta con las alas abiertas, y echada cabe entera en su nido. El grillete está sobre los tablones de la entrada.
+
+**De prestado:** Ivo sigue siendo provisional.
+
 ## v0.147.1: el nido, en el arte del Cartógrafo
 
 **Qué trae:** el nido grande, la cadena, el grillete, el ancla y las plumas ya son los del Cartógrafo.
@@ -10,7 +20,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que decidí yo:** antes las ramas rodeaban toda la explanada. Ahora el nido mide 15×10 y es solo donde está ella; la pata y la cadena salen por los tablones de la entrada, e Ivo pelea fuera. Si lo agrandaba, el barril y la puerta salían mayores que la maga. Cuando ella ha volado se puede entrar.
 
-**De prestado:** ella y él siguen dibujados por código; el Cartógrafo está con sus piezas.
+**De prestado:** Ivo; ella llegó en la v0.147.2.
 
 ## v0.147: cómo queda todo
 
