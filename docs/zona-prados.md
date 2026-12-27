@@ -62,7 +62,7 @@ Pastos abiertos, casi sin árboles, que bajan hacia el mar en tres escalones. Aq
 
 Todos la conocen, y los niños jugaban dentro. Nadie se ha fijado en que por dentro es menos honda que por fuera. Bajo las tablas hay un hueco del tamaño de seis personas tumbadas, con **argollas** como la de la barca de Lowen. Ya se vendía gente hace cuarenta años, y bajaba al mar desde el lago de Hollowmere.
 
-**La marca del costado** es la del almacén viejo de la piedra: el sitio donde Ysolde esconde hoy a los que se escapan. Si se la enseñas, no lo sabía.
+**La marca del costado** es la del almacén viejo de la piedra: el sitio donde Ysolde esconde hoy a los que se escapan. Si se la enseñas, no lo sabía. Lo que te llevas (propuesta): una chapa de plomo con un número y esa misma marca (`tesoros.md`).
 
 ## Lo que pasa por aquí de otras zonas
 

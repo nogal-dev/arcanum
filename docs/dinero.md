@@ -7,6 +7,7 @@ Diseño acordado con el dueño (25 y 26 de diciembre de 2026). La primera versi�
 - **Una moneda.** Se llama «corona» de forma **provisional**: el nombre está escrito en un solo sitio (`PurseData.ONE` y `MANY`, y su traducción en `purse.csv`).
 - **Cantidades fijas**, nunca al azar. No se pierde nada al morir.
 - **Las criaturas no llevan dinero.** Solo puede llevarlo una cuya historia lo explique: duendes, ladrones, quien se lleva lo que brilla. Hoy ninguna; el nido de los halcones de Risco Tormenta es lo más parecido.
+- **Los tesoros** (dueño, 28 de diciembre; sin construir; `tesoros.md`): cosas que se venden o se guardan, y que mucho después pueden contar con alguien.
 - **Nunca se vende** daño, maestría ni runas. Ni equipo con números al azar.
 - **Paga quien puede.** La cantera, poco hasta que vuelve a cortar piedra. A quien sacaste de un apuro le queda poco, te lo ofrece, y puedes decir que no (karma y buen nombre). Las decisiones oscuras pagan más: el trato con Rook son 150.
 - **Una misión nueva paga con una línea** en `PurseData.PAY` (la prueba `purse data` falla si falta) y un cofre nuevo es una línea en `CHESTS`.

@@ -108,8 +108,8 @@ Si sabes hablar con animales (`saberes.md`), puedes decirle adónde ir, y no se 
 
 ## Secretos
 
-- **A. El traje del recaudador.** En una granja usan unas botas buenísimas. En otra, un sombrero con pluma. En otra, un libro de cuentas calza una mesa. En la cuarta tienen una mula que gira sola hacia la capital. En la quinta, un anillo con sello. **Es todo de Godric, el recaudador de hace tres años,** que «se fue». Está enterrado bajo el barbecho. Fue un empujón en lo alto del granero, y lo saben todos. Emeric era amigo suyo y pregunta por él a todo el que pasa. Se lo dices o no; si se lo dices, ya no te ayuda con el almacén hasta que haya un culpable, y Elswyth se señala a sí misma.
-- **B. Lo que dibuja la sequía.** Desde el granero, en el barbecho seco, hay líneas más claras que hacen un dibujo: una casa con una sala redonda. **Pasa de verdad:** los muros enterrados se notan en los campos los años sin lluvia. Cavas en la esquina que toca y bajas a una sala con un hogar apagado, un banco para una sola persona y las cuatro marcas en la pared. Es de los primeros que velaban, y nadie te lo explica. **Si ha vuelto la lluvia, el dibujo se borra** con los días, pero la sala sigue ahí.
+- **A. El traje del recaudador.** En una granja usan unas botas buenísimas. En otra, un sombrero con pluma. En otra, un libro de cuentas calza una mesa. En la cuarta tienen una mula que gira sola hacia la capital. En la quinta, un anillo con sello. **Es todo de Godric, el recaudador de hace tres años,** que «se fue». Está enterrado bajo el barbecho. Fue un empujón en lo alto del granero, y lo saben todos. Emeric era amigo suyo y pregunta por él a todo el que pasa. Se lo dices o no; si se lo dices, ya no te ayuda con el almacén hasta que haya un culpable, y Elswyth se señala a sí misma. **El anillo te lo puedes llevar** (`tesoros.md`): se vende, se le enseña a Emeric, o sella el papel que abre el almacén de Lambert.
+- **B. Lo que dibuja la sequía.** Desde el granero, en el barbecho seco, hay líneas más claras que hacen un dibujo: una casa con una sala redonda. **Pasa de verdad:** los muros enterrados se notan en los campos los años sin lluvia. Cavas en la esquina que toca y bajas a una sala con un hogar apagado, un banco para una sola persona y las cuatro marcas en la pared. Es de los primeros que velaban, y nadie te lo explica. **Lo que te llevas:** unas monedas viejas y una lamparilla de barro, tibia aunque esté apagada (`tesoros.md`). **Si ha vuelto la lluvia, el dibujo se borra** con los días, pero la sala sigue ahí.
 
 ## Lo que tiene de propio
 
@@ -125,6 +125,6 @@ Si sabes hablar con animales (`saberes.md`), puedes decirle adónde ir, y no se 
 ## Lo que hay que vigilar
 
 - **El fuego en el trigo.** Quien empezó con él no puede quedar castigado: los barbechos y los caminos están sin trigo, y un campo quemado se paga con dinero, no con que te odien. Solo la noche de los carros cuesta de verdad.
-- **Si la capital no te quiere,** Aldith no te abre el almacén; queda romper la puerta.
+- **Si la capital no te quiere,** Aldith no te abre el almacén; queda el sello de Godric, si lo tienes, o romper la puerta.
 - **Que «La llama» no se parezca** al farol de Ilvo: aquel lo llevas unos pasos; aquí es toda la zona, y de noche.
 - **Falta:** los premios, las piezas para el Cartógrafo, y casar el tumulto con el mercado ya construido.

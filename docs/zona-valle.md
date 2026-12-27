@@ -106,7 +106,7 @@ Kettil cuenta que, la noche en que la riada se heló, el río se paró unas hora
 - **Lo que hay encima:**
   - **Oro:** un montón de monedas viejas.
   - **Una poción de las mejores** (de vida y de maná, como la de alquimista), dentro de un vaso de hielo que no se derrite. Se ha conservado por eso. Es de un solo uso.
-  - **Una moneda del tamaño de un plato,** con el signo. Se vende muy bien en la casa de cambio de la capital, o se guarda.
+  - **Una moneda del tamaño de un plato,** con el signo. Se vende muy bien en la casa de cambio de la capital, o se guarda: es el primero de los tesoros (`tesoros.md`).
 - **Si guardas la moneda grande** y la enseñas en la ciudad del hielo, los viejos la reconocen: la dejó el abuelo de uno de ellos. Lo que te dan a cambio, en casa.
 - **Para salir,** se salta a través del agua, que te empuja hacia fuera. Por eso mismo no se puede entrar así.
 - **El mismo signo está en el pico del gigante** de Rimewater (`zona-rimewater.md`, secreto C), junto al nombre. Quien haya visto los dos ya sospecha que son de los mismos, y de qué tamaño eran.

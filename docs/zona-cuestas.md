@@ -64,7 +64,7 @@ El carbón bueno va a la herrería de Hollowmere.
 
 ## El secreto: la poza seca
 
-En la piedra de la compuerta hay rayas con la altura del agua cada año, y se acaban hace cuarenta. Al fondo, bajo un palmo de barro seco y agrietado, hay una losa con una argolla. No la ha visto nadie porque el barro la tapa: solo asoma la argolla, y hay que quitarlo con las manos o con magia. Qué guarda, por decidir en casa.
+En la piedra de la compuerta hay rayas con la altura del agua cada año, y se acaban hace cuarenta. Al fondo, bajo un palmo de barro seco y agrietado, hay una losa con una argolla. No la ha visto nadie porque el barro la tapa: solo asoma la argolla, y hay que quitarlo con las manos o con magia. Qué guarda (propuesta): el sello del mercado de Hollowmere (`tesoros.md`).
 
 **Cuando vuelve la lluvia,** el arroyo baja otra vez: la poza se llena y el campamento de debajo del puente desaparece en una noche. **La losa no se pierde:** se puede vaciar la poza abriendo la compuerta, que para eso está, y mientras tanto se para el molino.
 

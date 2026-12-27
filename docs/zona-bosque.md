@@ -74,7 +74,7 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 
 La fuente grabada en el haya es la de Vegahonda, el pueblo enterrado: su copa asoma allí entre la ceniza, y es igual. Al pie, a un palmo bajo tierra, hay un cofre con **las llaves de todas las casas.** Las enterraron la noche que se marcharon, para cuando volvieran. Quien lo hizo murió, y sus hijos solo saben que las llaves existen.
 
-**La tía Bess** nació allí. Si se las llevas, busca la suya sin decir nada.
+**La tía Bess** nació allí. Si se las llevas, busca la suya sin decir nada. Son un tesoro (`tesoros.md`).
 
 ## Lo que pasa por aquí de otras zonas
 
