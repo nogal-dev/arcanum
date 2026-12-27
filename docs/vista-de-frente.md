@@ -89,5 +89,5 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 ### Por dónde empezar
 
 1. ~~El mirador del Risco del Vendaval.~~ **Hecho en la v0.150,** con arte provisional. Además de lo aprobado, se ven los hoyos de la gran bestia a los lados del camino de la piedra, sin que nadie diga nada, y sobre qué zona está lloviendo.
-2. El poste de Aldous y el tablón de las chapas, que son pequeños.
+2. ~~El poste de Aldous y el tablón de las chapas.~~ **Hechos en la v0.151,** con arte provisional. En el poste, la lava sube y baja: lo que asoma y se vuelve a hundir no está seco, y si cuentas mal Aldous te hace volver.
 3. Lo demás, con su zona.

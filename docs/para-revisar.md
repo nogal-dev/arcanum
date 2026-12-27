@@ -2,6 +2,24 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.151: el poste de Aldous y el tablón de las chapas
+
+**Qué trae:** dos cosas que antes te decía una frase y ahora miras tú de frente.
+
+**Para verlo:** el poste, en F1, «El humo», «El poste de hierro». El tablón, a la entrada de la mina de la cantera.
+
+**Lo que decidí yo:**
+- La lava sube y baja por el poste cada trece segundos. Lo que asoma y se vuelve a hundir sale al rojo: está fuera, pero no está seco.
+- Aldous te pregunta cuántas: una, dos o tres. Si fallas, te manda otra vez. Antes te avisa: «Secas, ojo. No fuera: secas».
+- El diario ya no te dice el número.
+- Después de la gran noche hay tres secas, y con el río apagado se ven las cinco.
+- En el tablón pone, quemado: «Al bajar, coge la tuya. Al subir, cuélgala». Así la chapa que falta se entiende sola.
+- La chapa de Dunstan cuelga de cara a la madera. Es una pista, y nadie la explica. Cuando lo cuenta él mismo, le han dado la vuelta.
+
+**Lo que me deja dudas:** si te equivocas, volver al poste es un paseo largo. Si cansa, puede bastar con que Aldous te riña y te deje contestar otra vez.
+
+**De prestado:** los dos dibujos, hechos por mí.
+
 ## v0.150: el mirador del Risco
 
 **Qué trae:** desde la barandilla de la cabaña del vigía ves de frente las cuatro zonas a la vez, como están en tu partida, con La Calma justo debajo. Miras a los lados y, con el catalejo, de cerca.

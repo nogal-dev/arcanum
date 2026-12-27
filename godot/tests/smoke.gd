@@ -1,7 +1,7 @@
 extends RefCounted
 ## "The smoke" (v0.135), piece by piece. One part: node tools/godot/test.mjs smoke <part> [es]. Played whole: smoke_play.
 
-const PIECES := ["down", "talks", "gauge", "cupboard", "ash", "looks", "nail", "bellows", "vent", "letter", "wenna", "bryn", "silent", "out", "reach", "pics", "above"]
+const PIECES := ["down", "talks", "gauge", "miscount", "cupboard", "ash", "looks", "nail", "bellows", "vent", "letter", "wenna", "bryn", "silent", "out", "reach", "pics", "above"]
 
 
 var t
@@ -80,7 +80,7 @@ func _k_talks() -> void:
 	t.check(Smoke.now() != "" and People.known("aldous"), "it is in the book")
 	Smoke._d().post = true
 	Smoke._d().state = "read"
-	t.check(_text("aldous") == tr(SmokeWords.A_WAIT[1]), "and asks how many")
+	t.check(_text("aldous") == tr(SmokeWords.A_HOW), "and asks how many")
 	var xp: float = Save.d.char_xp if Save.d.has("char_xp") else 0.0
 	Smoke.finish()
 	await t.step(4)
@@ -100,11 +100,52 @@ func _k_gauge() -> void:
 	t.check(Run.P.hp >= hp, "without burning")
 	await t.shot("smoke-post.png")
 	await t.tap("interact")
-	t.check(Smoke.state() == "read", "you count them")
+	t.check(Smoke.state() == "read", "you look at them")
+	var f = t.main.front
+	await t.step(20)
+	t.check(f.visible and f.scene.what == "gauge", "from the front")
+	if t.failures: return
+	# a whole breath and more: what never glows is dry, and it is one ring
+	var most := 0
+	var least := 9
+	for i in 170:
+		await t.step(10)
+		most = maxi(most, f.scene.out_now())
+		least = mini(least, f.scene.out_now())
+		if i == 0: await t.shot("gauge-low.png")
+		if i == 36: await t.shot("gauge-high.png")
+		if i == 60: await t.shot("gauge-mid.png")
+	var cool := 0
+	for i in 5: if f.scene.heat[int((f.scene.RING + f.scene.STEP * i - f.scene.AT.y) / f.scene.ROW)] == 0: cool += 1
+	t.check(least == 1 and most >= 2, "between %d and %d rings are out" % [least, most])
+	t.check(cool == 1, "and one has never been under (%d)" % cool)
+	await t.tap("ui_cancel")
+	await t.step(30)
+	t.check(not f.visible, "you step back")
 	# having counted them before anybody asked
 	Save.d.smoke = {"post": true}
 	Smoke.begin()
 	t.check(Smoke.state() == "read", "and if you had been already, you know")
+
+
+## Counting badly sends you back; and what the post is like once the river is out.
+func _k_miscount() -> void:
+	await _put("post")
+	Smoke._d().merge({"state": "read", "post": true}, true)
+	var d := SmokeTalk.talk("aldous", {"name": "Aldous", "role": "", "c": Color.WHITE}, func(): pass, func(_a = null, _b = null): pass)
+	t.check(d.text == tr(SmokeWords.A_HOW) and d.options.size() == 3, "he asks how many")
+	if t.failures: return
+	d.options[2].fn.call()
+	t.check(Smoke.state() == "asked" and not Smoke._d().post, "three is wrong, and he sends you back")
+	for how in ["after", "cold"]:
+		if how == "after": Save.d.spill = {"end": "farm"}
+		else: Porter._d().shut = true
+		t.check(Smoke.dry() == (3 if how == "after" else 5), "%s: %d dry" % [how, Smoke.dry()])
+		t.main.front.open("gauge")
+		await t.step(70)
+		await t.shot("gauge-%s.png" % how)
+		t.main.front.close()
+		await t.step(25)
 
 
 func _k_cupboard() -> void:

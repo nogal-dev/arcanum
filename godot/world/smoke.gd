@@ -4,7 +4,8 @@ extends Node2D
 ## lives under the buried village, and three more houses are as they were that night. Above, an iron post says how high the lake is, and a stake
 ## that isn't in its row has a letter at its foot, on a ledge that only a spout takes you up to.
 ##
-## Save.d.smoke: state "" (not met) / "asked" (count the rings) / "read" / "done"; post: you have counted them; cupboard: how far along the wall it is;
+## Save.d.smoke: state "" (not met) / "asked" (count the rings) / "read" / "done"; post: you have looked at them (ui/front_gauge.gd; how many are
+## dry is for you to say); cupboard: how far along the wall it is;
 ## open: the hole is free; ash: what is left in the second way (1 to 0); seen: what you have looked at below; bellows; letter "" / "mine" / "aldous" /
 ## "wenna" / "bryn"; out: he has come up; face: he has asked about the table.
 
@@ -191,7 +192,7 @@ static func use(what: String) -> void:
 		"smoke:up": return climb()
 		"smoke:post":
 			d.post = true
-			live.say(SmokeWords.COUNTS if d.state == "asked" else SmokeWords.COUNTS2)
+			Run.front_now = "gauge"
 			if d.state == "asked": d.state = "read"
 		"smoke:letter":
 			d.letter = "mine"
@@ -209,6 +210,16 @@ static func use(what: String) -> void:
 			var k := what.get_slice(":", 2)
 			if not d.seen.has(k): d.seen.append(k)
 			live.say(SmokeWords.LOOKS[k])
+	Save.save()
+
+
+## How many rings are dry: one, as on that night; three once the lake has spilt over; all of them with the river out.
+static func dry() -> int: return SmokeData.RINGS if Porter.cold() else SmokeData.DRY_AFTER if Spill.over() else SmokeData.DRY
+
+
+## You counted badly: he sends you back.
+static func again() -> void:
+	_d().merge({"state": "asked", "post": false}, true)
 	Save.save()
 
 
@@ -340,7 +351,7 @@ func _draw_above() -> void:
 		draw_circle(q, 12, Color("#4a4441"), true, -1, true)
 		for i in SmokeData.RINGS:
 			var c := q + u * (26 + i * 28)
-			var hot := i >= SmokeData.DRY
+			var hot := i >= Smoke.dry() and not Porter.cold()
 			draw_set_transform(c, u.angle() + PI / 2)
 			draw_rect(Rect2(-14, -5, 28, 10), Color("#17120f"))
 			draw_rect(Rect2(-12, -3.4, 24, 6.8), Color("#ff9a3a").lerp(Color("#ffd27a"), .5 + .5 * sin(Run.time * 2 + i)) if hot else Color("#b8aca2"))

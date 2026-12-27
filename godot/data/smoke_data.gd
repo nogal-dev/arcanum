@@ -16,6 +16,7 @@ const POST_BY := 130.0
 const UP := [149.4, 79.9]              # where you come out
 const RINGS := 5
 const DRY := 1
+const DRY_AFTER := 3
 const VENT := 6                        # the one spout away from the springs, at the foot of the ledge
 const LANDS := [203.6, 18.6]
 const STAKE := [205.4, 18.9]           # the missing one, and what is at its foot

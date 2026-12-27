@@ -52,8 +52,14 @@ const Q_NO := "You stay where you are."
 
 # ---- the board, the chalk, the gallery
 const LOOK := "{key}  Look"
-const BOARD := "Four hooks, with a name burnt over each: SIGNE, DUNSTAN, ANSEL, ROOK. Whoever comes up hangs their tag. There are three."
-const BOARD_FOUR := "Four hooks, and four tags. Somebody has hung hers."
+const RULE := "GOING DOWN, TAKE YOURS. COMING UP, HANG IT."
+const TAGS := {
+	"signe": "There's nothing on the hook. In the wood there's a pale round mark, the size of a tag.",
+	"signe_back": "There's a tag on it now. Somebody has polished it.",
+	"dunstan": "Dunstan's hangs with its face to the wood.",
+	"dunstan_out": "Dunstan's has been turned round. It faces out, like the others.",
+	"ansel": "Ansel's has one edge worn thin, from turning it between his fingers.",
+	"rook": "Rook's hangs crooked. He didn't stop to see to it."}
 const CHALK := "In chalk, beside the counterweight: SIGNE. UP. And a line under it, pressed hard."
 const IN := "{key}  Go into the gallery"
 const LAMPS := {

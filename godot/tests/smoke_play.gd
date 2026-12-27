@@ -41,7 +41,12 @@ func _all(who: String) -> void:
 	await _still()
 	t.check(Run.talk_to == "smoke:post", "the post is there (%s)" % Run.talk_to)
 	await t.tap("interact")
-	t.check(Smoke.state() == "read", "one ring is dry")
+	t.check(Smoke.state() == "read", "you have looked at it")
+	await t.step(60)
+	t.check(t.main.front.visible and t.main.front.scene.what == "gauge", "from the front")
+	await t.tap("ui_cancel")
+	await t.step(30)
+	t.check(not t.main.front.visible, "and you step back")
 	if t.failures: return
 	await _ledge()
 	if t.failures: return

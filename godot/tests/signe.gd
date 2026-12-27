@@ -3,7 +3,7 @@ extends "res://tests/door.gd"
 ## door, what Rook knows, each thing you can tell and what comes of it, and the days after. Run one part alone:
 ## node tools/godot/test.mjs signe <part>   (parts named look... only take pictures)
 
-const MINE := ["ask", "mine", "gallery", "rook", "thora", "truth", "lie", "lamp", "none", "guide", "pay", "north", "early", "look", "look2", "look3", "look4", "fit", "marks"]
+const MINE := ["ask", "mine", "board", "gallery", "rook", "thora", "truth", "lie", "lamp", "none", "guide", "pay", "north", "early", "look", "look2", "look3", "look4", "fit", "marks"]
 const W = preload("res://data/signe_words.gd")
 
 
@@ -354,6 +354,34 @@ func _s_fit() -> void:
 			s += "#" if z.bad_step(p, 34) else str(Heights.level(z, p))
 		print("   %5.1f  %s" % [p_(h.y / 48 + y), s])
 func p_(v: float) -> float: return v
+
+
+## (v0.151) The board, from the front: three tags; and once she is buried, four.
+func _s_board() -> void:
+	await _at("ask")
+	var f = t.main.front
+	f.open("tags")
+	await t.step(60)
+	t.check(not f.scene.hung("signe") and f.scene.turned("dunstan"), "hers is missing, and Dunstan's looks at the wood")
+	await t.shot("tags-three.png")
+	for id in SigneWords.TAGS: t.check(tr(SigneWords.TAGS[id]) != "", id)
+	await t.tap("ui_right")
+	await t.step(20)
+	f.scene.at = "dunstan"
+	await t.tap("interact")
+	t.check(f.scene._said == "dunstan", "there is something to say of his")
+	await t.step(6)
+	await t.shot("tags-dunstan.png")
+	f.close()
+	await t.step(25)
+	Signe._d().merge({"told": "dunstan", "at": -99999.0, "heard": true, "north": true}, true)
+	t.check(Signe.buried(), "days later")
+	f.open("tags")
+	await t.step(60)
+	t.check(f.scene.hung("signe") and not f.scene.turned("dunstan"), "hers is there, and his has been turned round")
+	await t.shot("tags-four.png")
+	f.close()
+	await t.step(20)
 
 
 ## (v0.131) The inside of the door, from the front: what is cut into it, and once she is out, what is said of that.

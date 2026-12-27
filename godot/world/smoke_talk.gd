@@ -64,7 +64,11 @@ static func _aldous(n: Dictionary, close: Callable, reopen: Callable) -> Diction
 			var wages := {"label": T(W.Q_ON), "fn": func(): _next(Quests._say(n, T(W.A_WAGES), [takes]), reopen)}
 			var last := func() -> void: _next(Quests._say(n, T(W.A_DRAIN2), [{"label": T(W.Q_KNOW), "fn": func(): _next(Quests._say(n, T(W.A_KNOW), [wages]), reopen)}, wages]), reopen)
 			var coming := func() -> void: _next(Quests._say(n, T(W.A_COMING), [{"label": T(W.Q_ON), "fn": last}]), reopen)
-			return Quests._say(n, T(W.A_WAIT[1]), [{"label": T(W.Q_ONE), "fn": func(): _next(Quests._say(n, T(W.A_ONE), [{"label": T(W.Q_ON), "fn": coming}]), reopen)}])
+			var wrong := func():
+				Smoke.again()
+				_next(Quests._say(n, T(W.A_WRONG), _bye(close)), reopen)
+			return Quests._say(n, T(W.A_HOW), [{"label": T(W.Q_ONE), "fn": func(): _next(Quests._say(n, T(W.A_ONE), [{"label": T(W.Q_ON), "fn": coming}]), reopen)},
+				{"label": T(W.Q_TWO), "fn": wrong}, {"label": T(W.Q_THREE), "fn": wrong}])
 	if Smoke.out(): return Quests._say(n, _pick(W.A_OUT), _bye(close))
 	var news := Rumours.line_from("aldous")
 	if news != "": return Quests._say(n, T(news), _bye(close))

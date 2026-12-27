@@ -146,7 +146,7 @@ static func use(what: String) -> void:
 		"signe:take": return _take()
 		"signe:board":
 			d.board = true
-			live.say(SigneWords.BOARD_FOUR if buried() else SigneWords.BOARD)
+			Run.front_now = "tags"
 		"signe:chalk":
 			d.chalk = true
 			live.say(SigneWords.CHALK)
