@@ -33,6 +33,7 @@
 - **Lo normal es que no haya nadie al lado,** y entonces no pasa nada.
 - **En mitad de un pueblo o de la ciudad,** quien está cerca se aparta un poco y lo comenta: «ese está loco, está maullando con un gato». Nadie te para ni te pregunta.
 - **Preguntan solo si pega:** un acompañante, o la misión de una casa en la que hablas con la señora y luego con su perro («¿estás hablando con mi perro de verdad?»). Se escribe a mano para ese momento, y ahí puedes elegir qué le cuentas (propuesta).
+- **Un animal puede darte un rumor** (le gusta al dueño, sin abusar), y ahí sí pega que alguien te pare. El ejemplo: un gato de la capital te dice que detrás del barril hay un agujero; la vecina, que lleva cinco minutos oyéndote maullarle a su gato, te pregunta qué ha dicho, y si ha dicho algo de ella.
 - **Quizá, algún comentario suelto días después** en ese pueblo (propuesta). No es mala fama.
 
 ## Otros posibles, para más adelante

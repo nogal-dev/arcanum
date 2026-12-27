@@ -1,6 +1,6 @@
-# El último bosque (propuesta, 27 de diciembre)
+# El último bosque (aprobada, 27 de diciembre)
 
-Zona de paso entre Hollowmere y el Camino de Ceniza (`costuras.md`). **Aprobado: su sitio y las montañas en las dos esquinas de la derecha.** Lo demás es de Claude; al dueño le convence en general (27 de diciembre), y los nombres son provisionales. 130 × 138 casillas; altura de 2 a 3. Sin misión principal.
+Zona de paso entre Hollowmere y el Camino de Ceniza (`costuras.md`). **Aprobado: su sitio y las montañas en las dos esquinas de la derecha.** Lo demás es de Claude; el dueño ha dado la zona por buena, y los nombres son provisionales. 130 × 138 casillas; altura de 2 a 3. Sin misión principal.
 
 ![El plano](zonas/bosque-plano.png)
 
