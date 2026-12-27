@@ -1,14 +1,14 @@
 class_name HermitArt
 extends SinkingArt
 ## How "What grows down there" looks (v0.130; what happens is in Hermit): the hull and the prow (the Cartographer's sloop, parted in
-## two by tools/carto/marsh.py), the hermit crab and the small ones, the cave's water and its glows, the hill's breath. The crabs are
-## stand-ins, drawn here.
+## two by tools/carto/marsh.py), the hermit crab in parts and the small ones (the Cartographer's, v0.152), the cave's water and its glows,
+## the hill's breath.
 
 const S := .75                         # those pictures have 64 pixels a square
-const RED := Color("#c9603a")
-const PALE := Color("#e8a878")
-const INK := Color("#2a1512")
+const SIZE := 58.0                       # the crab: for each of its own squares
 
+
+const LID := {"lantern": .385, "bucket": .325, "helmet": .33}
 
 static func lay(zone: Zone) -> void:
 	var v := HermitArt.new()
@@ -75,7 +75,7 @@ func _draw() -> void:
 	if Hermit.worn() == "house":
 		var b: Array = HermitData.NOHOME
 		draw_texture_rect(_pic("marsh/nohome.webp"), Rect2(b[0] * T, b[1] * T, b[2] * T, b[3] * T), false)
-	if Hermit.end() == "moved": _lay(self, "marsh/prow.webp", Hermit.sq(HermitData.PROW), 2.2)
+	if Hermit.end() == "moved": _lay(self, "marsh/bow-empty.webp", Hermit.sq(HermitData.PROW), 2.2 + PI, Color.WHITE, Vector2.ZERO, .5)
 	if not w.hull.is_empty() and not w.tow and w.scene.is_empty() and _seen(w.hull.p, 1700): _hull(self, w.hull.p, w.hull.ang)
 	if w.has("passes"):
 		var u: float = w.passes
@@ -84,88 +84,55 @@ func _draw() -> void:
 
 
 func _hull(ci: CanvasItem, p: Vector2, a: float, lived := false, k := 1.0) -> void:
-	if lived: _legs(ci, p, a, 74, 118, Hermit.w.t * 5, Color(1, 1, 1, k))
+	if lived: _legs(ci, p, a, [Vector2(60, -84), Vector2(64, -44), Vector2(64, 4), Vector2(62, 48)], 84, Hermit.w.t * 5, Color(1, 1, 1, k))
 	_lay(ci, "marsh/hull.webp", p, a, Color(1, 1, 1, k))
 
 
 # ---------------------------------------------------------------- crabs
 
-## Four to a side, jointed; they step in turn.
-static func _legs(ci: CanvasItem, p: Vector2, a: float, wide: float, long: float, step: float, tone := Color.WHITE, folded := false) -> void:
-	ci.draw_set_transform(p, a)
-	for s: float in [-1.0, 1.0]: for i in 4:
-		var go := sin(step + i * PI / 2 + (PI if s > 0 else 0.0)) * long * .10
-		var y := (i - 1.5) * long * .26
-		var hip := Vector2(s * wide * .5, y * .8)
-		var knee := Vector2(s * (wide * .5 + long * (.22 if folded else .46)), y * 1.25 - go)
-		var foot := Vector2(s * (wide * .5 + long * (.02 if folded else .74)), y * 1.9 + go + long * .08)
-		for z in [[long * .115, INK], [long * .07, RED]]:
-			var c: Color = z[1] * tone
-			ci.draw_line(hip, knee, c, z[0], true)
-			ci.draw_circle(knee, z[0] * .5, c, true, -1, true)
-			ci.draw_line(knee, foot, c, z[0] * .7, true)
-		ci.draw_line(knee, foot, PALE * tone, long * .018, true)
+## The Cartographer's (v1071), in parts: each by its joint, k screen units for one of its squares. at, a: where the joint is and which way it
+## points (north in its picture); flip: its mirror.
+static func _part(ci: CanvasItem, path: String, pivot: Vector2, base: Vector2, turn: float, at: Vector2, a: float, k: float, tone: Color, flip := false, px := 96.0) -> void:
+	var t := _pic(path)
+	ci.draw_set_transform(base + at.rotated(turn), turn + a, Vector2(-1 if flip else 1, 1) * k / px)
+	ci.draw_texture(t, -(pivot + Vector2(.1, .1)) * px, tone)
 	ci.draw_set_transform(Vector2.ZERO)
 
 
-static func _claw(ci: CanvasItem, at: Vector2, a: float, r: float, open: float, tone: Color) -> void:
-	for side: float in [-1.0, 1.0]:
-		var pts := PackedVector2Array()
-		for i in 9:
-			var u := i / 8.0
-			pts.append(at + Vector2(side * sin(u * PI) * r * .62, -u * r * 1.5).rotated(a + side * open * .5))
-		for i in range(7, 0, -1):
-			var u := i / 8.0
-			pts.append(at + Vector2(side * r * (.05 + .10 * (1 - u)) , -u * r * 1.32).rotated(a + side * open * .5))
-		ci.draw_colored_polygon(pts, RED * tone)
-		pts.append(pts[0])
-		ci.draw_polyline(pts, INK * tone, r * .1, true)
-	ci.draw_circle(at, r * .5, INK * tone, true, -1, true)
-	ci.draw_circle(at, r * .4, RED.lightened(.08) * tone, true, -1, true)
+## Two pairs or more, that step in turn. hips: where each one leaves him on the right side; the left ones are their mirror.
+static func _legs(ci: CanvasItem, p: Vector2, turn: float, hips: Array, k: float, step: float, tone := Color.WHITE, folded := false) -> void:
+	for s: float in [-1.0, 1.0]: for i in hips.size():
+		var back: bool = i % 2 == 1
+		var a: float = (-.38 if back else .4) + sin(step + i * PI + (PI / 2 if s > 0 else 0.0)) * .24
+		if folded: a = (-1.0 if back else 1.0) * 1.15
+		_part(ci, "marsh/crableg-%s.webp" % ("back" if back else "front"), Vector2(1.22, .35), p, turn, Vector2(s * hips[i].x, hips[i].y), a * s, k, tone, s > 0)
 
 
-## The big one, facing a: k = {step, claw: 0..1 open, out: 0..1 how far his body has come out behind, worn, dead, bare}
+## The big one, facing a: k = {step, claw: 0..1 how far he reaches, out: 0..1 how far his body has come out behind, worn, dead, bare, hurt}. What he
+## wears goes before him, its point first: that is what he puts between you and him.
 static func body(ci: CanvasItem, p: Vector2, a: float, k: Dictionary) -> void:
 	var dead: bool = k.get("dead", false)
+	var bare: bool = k.get("bare", false)
 	var tone: Color = k.get("tone", Color(.62, .6, .62) if dead else Color.WHITE)
 	var out: float = k.get("out", 0.0)
 	var turn := a + PI / 2
+	var c := p + Vector2.from_angle(a + PI) * out * 46
 	ci.draw_set_transform(p + Vector2(8, 12), turn, Vector2(1, 1.1))
-	ci.draw_circle(Vector2.ZERO, 78, Color(0, 0, 0, .26), true, -1, true)
+	ci.draw_circle(Vector2.ZERO, 70, Color(0, 0, 0, .26), true, -1, true)
 	ci.draw_set_transform(Vector2.ZERO)
-	_legs(ci, p + Vector2.from_angle(a + PI) * out * 34, turn, 82, 96, k.get("step", 0.0), tone, dead)
-	ci.draw_set_transform(p + Vector2.from_angle(a + PI) * out * 44, turn)
-	# the soft part, that he never shows if he can help it
-	for i in 4:
-		var y := 26.0 + i * 17
-		var r := 34.0 - i * 5.5
-		ci.draw_circle(Vector2(sin(i * .7) * 7, y), r + 3, INK * tone, true, -1, true)
-		ci.draw_circle(Vector2(sin(i * .7) * 7, y), r, PALE.lerp(Color("#f2cfae"), i * .25) * tone, true, -1, true)
-		ci.draw_arc(Vector2(sin(i * .7) * 7, y - 3), r * .72, .5, PI - .5, 12, Color(RED * tone, .5), 3, true)
-	ci.draw_circle(Vector2.ZERO, 47, INK * tone, true, -1, true)
-	ci.draw_circle(Vector2.ZERO, 43, RED * tone, true, -1, true)
-	ci.draw_arc(Vector2(0, 4), 30, PI + .4, TAU - .4, 18, Color(PALE * tone, .7), 5, true)
-	# eyes on their stalks, out at both sides of what he wears
-	for s: float in [-1.0, 1.0]:
-		var e := Vector2(s * (66 if not k.get("bare", false) else 26), -34)
-		ci.draw_line(Vector2(s * 30, -14), e, INK * tone, 11, true)
-		ci.draw_line(Vector2(s * 30, -14), e, RED * tone, 6, true)
-		ci.draw_circle(e, 9.5, INK * tone, true, -1, true)
-		ci.draw_circle(e, 7, Color("#f6ecd0") * tone, true, -1, true)
-		ci.draw_circle(e + Vector2(0, -2), 3.6, INK, true, -1, true)
-	var open: float = k.get("claw", .25)
-	_claw(ci, Vector2(-86, -30), -.25 + open * .3, 44, open, tone)
-	_claw(ci, Vector2(80, -22), .3, 24, open * .8, tone)
-	ci.draw_set_transform(Vector2.ZERO)
-	if k.get("bare", false): return
-	if k.get("worn", "prow") == "house":
-		var t := _pic("marsh/roof-keeper.webp")
-		var size := t.get_size() * (190.0 / maxf(t.get_width(), t.get_height()))
-		ci.draw_set_transform(p, turn + .12)
-		ci.draw_texture_rect(t, Rect2(-size / 2 + Vector2(5, -6), size), false, Color(0, 0, 0, .35))
-		ci.draw_texture_rect(t, Rect2(-size / 2 + Vector2(0, -18), size), false, tone if dead else Color.WHITE)
-		ci.draw_set_transform(Vector2.ZERO)
-	else: _lay(ci, "marsh/prow.webp", p, turn, tone.lerp(Color.WHITE, .5) if dead else Color.WHITE, Vector2(0, -30))
+	_legs(ci, c, turn, [Vector2(44, -20), Vector2(50, 14)] if bare else [Vector2(46, -30), Vector2(56, -4), Vector2(48, 20)], SIZE, k.get("step", 0.0), tone, dead)
+	_part(ci, "marsh/crab-bruised.webp" if k.get("hurt", false) else "marsh/crab.webp", Vector2(1.2, 1.75), c, turn, Vector2.ZERO, 0, SIZE, tone)
+	var reach: float = k.get("claw", .25)
+	if bare:
+		_part(ci, "marsh/crabclaw-small.webp", Vector2(.45, 1.3), c, turn, Vector2(37, -31), .38 + reach * .3, SIZE, tone)
+		_part(ci, "marsh/crabclaw-big.webp", Vector2(.7, 1.95), c, turn, Vector2(-36, -37), .62 - reach * .9, SIZE, tone)
+		return
+	# his claws come round both sides of what he wears
+	_part(ci, "marsh/crabclaw-small.webp", Vector2(.45, 1.3), p, turn, Vector2(56, -4 - 12 * reach), .5 - .35 * reach, SIZE, tone)
+	_part(ci, "marsh/crabclaw-big.webp", Vector2(.7, 1.95), p, turn, Vector2(-54, 2 - 26 * reach), -.6 + .5 * reach, SIZE, tone)
+	var over := tone.lerp(Color.WHITE, .5) if dead else Color.WHITE
+	if k.get("worn", "prow") == "house": _lay(ci, "marsh/roofshell.webp", p, turn + PI, over, Vector2(0, 26), .52)
+	else: _lay(ci, "marsh/bow-worn.webp", p, turn + PI, over, Vector2(0, 32), .50)
 
 
 static func draw_it(e: Enemy) -> void:
@@ -175,36 +142,20 @@ static func draw_it(e: Enemy) -> void:
 	elif h.mode == "aims": out = .25
 	var shake := Vector2(sin(Run.time * 47), cos(Run.time * 53)) * (3 if h.mode == "aims" else 0)
 	var claw: float = {"snaps": 1.0 - h.t / HermitData.SNAP * .3, "aims": .9, "rushes": .2, "stuck": .5 + .5 * sin(Run.time * 14)}.get(h.mode, .25 + .1 * sin(Run.time * 2))
-	body(e, shake, h.face, {"step": h.walk * .09 + (Run.time * 26 if h.mode in ["rushes", "stuck"] else 0.0), "claw": claw, "out": out, "worn": Hermit.worn(), "tone": Color(1.5, 1.4, 1.4) if h.hurt > 0 and out > .1 else Color.WHITE})
+	body(e, shake, h.face, {"step": h.walk * .09 + (Run.time * 26 if h.mode in ["rushes", "stuck"] else 0.0), "claw": claw, "out": out, "hurt": e.hp < e.max * .5, "worn": Hermit.worn(), "tone": Color(1.5, 1.4, 1.4) if h.hurt > 0 and out > .1 else Color.WHITE})
 
 
 func _little(k: Dictionary) -> void:
-	var t: float = Hermit.w.t
-	if k.hid < .6: _legs(self, k.p, k.a, 14, 21, t * (16 if k.go != Vector2.ZERO else 0) + k.home.x)
+	var step := 1 + int(Hermit.w.t * 7 + k.home.x) % 2 if k.go != Vector2.ZERO else 1
+	var t := _pic("marsh/little-%s-%d.webp" % [k.what, step])
+	var size := 50.0
+	var top := 0.0 if k.hid < .6 else LID[k.what] as float      # (shut in, there is only what it wears)
+	var from := Rect2(0, top * t.get_height(), t.get_width(), (1 - top) * t.get_height())
+	var to := Rect2(-size / 2, size * (top - .5), size, size * (1 - top))
+	draw_set_transform(k.p + Vector2(3, 5), k.a)
+	draw_texture_rect_region(t, to, from, Color(0, 0, 0, .3))
 	draw_set_transform(k.p, k.a)
-	if k.hid < .6:
-		_claw(self, Vector2(-9, -11), -.2, 6.5, .4, Color.WHITE)
-		_claw(self, Vector2(9, -10), .3, 4.5, .3, Color.WHITE)
-	draw_circle(Vector2(0, -3), 9.5, INK, true, -1, true)
-	draw_circle(Vector2(0, -3), 7.5, RED, true, -1, true)
-	match k.what:
-		"lantern":
-			draw_circle(Vector2(0, 3), 13, INK, true, -1, true)
-			draw_circle(Vector2(0, 3), 11, Color("#6a5a3a"), true, -1, true)
-			draw_circle(Vector2(0, 3), 7.5, Color("#ffcf70"), true, -1, true)
-			for i in 4: draw_line(Vector2(0, 3), Vector2(0, 3) + Vector2.from_angle(i * PI / 2 + .4) * 11, INK, 2.2, true)
-			draw_circle(Vector2(0, 3), 3, Color("#8a7448"), true, -1, true)
-		"bucket":
-			draw_circle(Vector2(0, 3), 14, INK, true, -1, true)
-			draw_circle(Vector2(0, 3), 12, Color("#9a7448"), true, -1, true)
-			for i in 5: draw_line(Vector2(-9 + i * 4.5, -5 + absf(i - 2) * 1.6), Vector2(-9 + i * 4.5, 11 - absf(i - 2) * 1.6), Color("#5c4128"), 1.6, true)
-			draw_arc(Vector2(0, 3), 10.5, 0, TAU, 28, Color("#b8bcc2"), 2.4, true)
-		"helmet":
-			draw_set_transform(k.p, k.a, Vector2(.86, 1.12))
-			draw_circle(Vector2(0, 3), 14, INK, true, -1, true)
-			draw_circle(Vector2(0, 3), 12, Color("#8a929c"), true, -1, true)
-			draw_arc(Vector2(-3, 0), 7, PI, PI * 1.7, 12, Color(1, 1, 1, .5), 2.4, true)
-			draw_line(Vector2(0, -9), Vector2(0, 14), Color("#565e68"), 3, true)
+	draw_texture_rect_region(t, to, from)
 	draw_set_transform(Vector2.ZERO)
 
 
@@ -232,9 +183,9 @@ func _draw_high() -> void:
 	var bare: bool = s.t > 8.2
 	if s.t < 11.2:
 		var to: Vector2 = s.hull
-		if bare: _lay(_high, "marsh/prow.webp", prow, 2.2)
+		if bare: _lay(_high, "marsh/bow-empty.webp", prow, 2.2 + PI, Color.WHITE, Vector2.ZERO, .5)
 		body(_high, s.p, (to - s.p).angle() if s.p.distance_to(to) > 20 else 0.0, {"step": s.t * 9, "claw": .4 + .4 * sin(s.t * 6), "bare": bare})
-	else: _lay(_high, "marsh/prow.webp", prow, 2.2)
+	else: _lay(_high, "marsh/bow-empty.webp", prow, 2.2 + PI, Color.WHITE, Vector2.ZERO, .5)
 
 
 ## Air and spray, out of the hole with each wave.

@@ -32,6 +32,14 @@ const M = {
   spike: ['witchIceSpike', Object.fromEntries(['small', 'big'].flatMap(z => ['whole', 'blunt', 'broken'].map(s => [`${z}-${s}`, { size: z, stage: s }])))],
   plan: ['witchPlan', { '': { px: 128 } }],
   shelf: ['witchShelf', each(['full', 'gaps'], 'stage', { px: 128 })],
+  // (v0.152: v1069 to v1071; instructions/marsh-causeway.md, marsh-offerings.md and marsh-crab.md)
+  board: ['causewayPlank', each(['1', '2', '3', '4', '5'], 'variant', { px: 96, wipe: true, ...bare })],
+  flower: ['drownedFlower', each(['yellow', 'white', 'purple'], 'variant', { px: 128, wipe: true, ...bare })], candle: ['drownedCandle', { '': { stage: 'lit', px: 128, wipe: true, ...bare } }],
+  belt: ['boatmanBelt', { '': { size: 'big', px: 192, wipe: true, ...bare } }],
+  crab: ['hermitCrabBody', { '': { variant: 'bare', px: 96, ...bare }, bruised: { variant: 'bare', stage: 'bruised', px: 96, ...bare } }],
+  crabclaw: ['hermitCrabClaw', each(['big', 'small'], 'size', { px: 96, ...bare })], crableg: ['hermitCrabLeg', each(['front', 'back'], 'variant', { px: 96, ...bare })],
+  bow: ['hermitCrabShell', each(['worn', 'empty'], 'stage', { variant: 'bow', px: 80, ...bare })], roofshell: ['hermitCrabShell', { '': { variant: 'house', stage: 'worn', px: 80, ...bare } }],
+  little: ['hermitCrabSmall', Object.fromEntries(['lantern', 'bucket', 'helmet'].flatMap(v => [1, 2].map(n => [`${v}-${n}`, { variant: v, stage: 'walk' + n, px: 128, ...bare }])))],
 };
 // the Cinder Road (v0.145)
 const one = (o = {}) => ({ '': o }), PLUGS = ['rock', 'earth', 'ice', 'steel', 'roots'];
@@ -118,7 +126,7 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
             g.putImageData(a, 0, 0);
           }
           return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], where: C.parts ? (() => { try { return C.parts(p, o); } catch { return null; } })() : null }];
-        }, piece, { px: 64, ...o, clean: !!sizes[dir] });
+        }, piece, { px: 64, ...o, clean: !!sizes[dir] || o.wipe });
         savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at; if (sizes[dir]) sizes[dir][`${name}${k && '-' + k}`] = [o.px || 64];
       }
       console.log(name);

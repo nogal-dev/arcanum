@@ -99,17 +99,18 @@ func _draw_high() -> void:
 		_high.draw_polyline(pts, Color(FOAM, .4), 3, true)
 		for k in 4:      # what floats out of it
 			var q := Vector2(sin(i * 5.1 + k * 2.2) * half.x * .8, cos(i * 3.3 + k * 1.7) * half.y * .75) + Vector2(sin(t * .5 + k), cos(t * .4 + k)) * 6
-			_high.draw_set_transform(Surge.sq(h) + q.rotated(deg_to_rad(h[4])), i + k * 1.3 + .1 * sin(t * .6 + k))
-			_high.draw_rect(Rect2(-15, -4.5, 30, 9), Color("#2e2114"))
-			_high.draw_rect(Rect2(-13.5, -3, 27, 6), Color("#8f6a42"))
+			_board(_high, Surge.sq(h) + q.rotated(deg_to_rad(h[4])), i + k * 1.3 + .1 * sin(t * .6 + k), 52, 10, 2 + (i + k) % 4)
 	_high.draw_set_transform(Vector2.ZERO)
 	for i in Surge._d().drowned.size():      # a candle and flowers on the water, for each of them
 		if Surge.mode() != "": break
 		var at := Surge.sq(SurgeData.POSTS[mini(i, 2)]) + Vector2(sin(t * .4 + i) * 5, cos(t * .5) * 4)
 		if not _seen(at, 1500): continue
-		for k in 7: _high.draw_circle(at + Vector2.from_angle(k * TAU / 7 + t * .05) * 17, 5, [Color("#e8d9f0"), Color("#d99ab0"), Color("#f2ecd8")][k % 3], true, -1, true)
-		_high.draw_circle(at, 7, Color("#e8dcc0"), true, -1, true)
-		_high.draw_circle(at, 4 + sin(t * 9) * .6, Color("#ffcf70"), true, -1, true)
+		for k in 4: _high.draw_circle(at, 9 + 8 * k, Color(1, .8, .45, .07 + .02 * sin(t * 9 + i)), true, -1, true)
+		for k in 6:
+			var a := k * TAU / 6 + t * .05
+			var p := at + Vector2.from_angle(a) * (22 + 3 * sin(k * 2.7) + 1.5 * sin(t * .7 + k))
+			_afloat("flower-" + ["yellow", "white", "purple"][(k + i) % 3], p, k * 1.9 + .1 * sin(t * .5 + k), 20)
+		_afloat("candle", at, .06 * sin(t * .6), 26)
 	if Surge.halla() == "lost" and Surge.mode() == "":      # (her lantern, in the Archive's window)
 		var at := Surge.sq(SurgeData.WINDOW)
 		if _seen(at, 1500):
@@ -117,6 +118,13 @@ func _draw_high() -> void:
 			for k in 7: _high.draw_circle(at, 14 + k * 15, Color(.5, .82, 1, .085 * glow), true, -1, true)
 			_high.draw_circle(at, 5, Color(.86, .97, 1, .9 * glow), true, -1, true)
 	if Surge.mode() == "wave": _wave()
+
+
+func _afloat(what: String, p: Vector2, a: float, wide: float) -> void:
+	var tex := _pic("marsh/%s.webp" % what)
+	_high.draw_set_transform(p, a)
+	_high.draw_texture_rect(tex, Rect2(-wide / 2, -wide / 2, wide, wide), false)
+	_high.draw_set_transform(Vector2.ZERO)
 
 
 ## Her ice, from where she stands out to the last house; and the sea coming over the boards.

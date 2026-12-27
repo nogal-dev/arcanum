@@ -14,6 +14,8 @@ var _soft: GradientTexture2D
 
 ## (kept: a picture nobody holds is let go of before it gets drawn)
 static var _kept := {}
+const WOOD := Color(1.22, .94, .60)
+
 static func _pic(path: String) -> Texture2D:
 	if not _kept.has(path): _kept[path] = load("res://assets/" + path)
 	return _kept[path]
@@ -163,12 +165,16 @@ func _planks(gone: Array) -> void:
 		draw_rect(Rect2(-a.distance_to(b) / 2, -33, a.distance_to(b), 66), Color(0, .04, .08, .34))
 		for s: float in [-22.0, 0.0, 22.0]:
 			var L := a.distance_to(b) + sin(s + half[0]) * 9
-			draw_set_transform((a + b) / 2 + n * s, u.angle() + sin(s * 3.0 + half[1]) * .012)
-			draw_rect(Rect2(-L / 2, -10.6, L, 21.2), Color("#2b1c10"))
-			draw_rect(Rect2(-L / 2 + 1.6, -9, L - 3.2, 18), Color("#a8794a").lightened(.05 * sin(s + half[0])))
-			for v: float in [-4.0, 3.0]: draw_line(Vector2(-L / 2 + 9, v), Vector2(L / 2 - 14, v + 1), Color("#8d633a"), 1.4, true)
-			for v in [-L / 2 + 8, L / 2 - 8]: draw_circle(Vector2(v, 0), 2, Color("#2b1c10"))
+			_board(self, (a + b) / 2 + n * s, u.angle() + sin(s * 3.0 + half[1]) * .012, L, 21.2, 1, WOOD.lightened(.05 * sin(s + half[0])))
 		draw_set_transform(Vector2.ZERO)
+
+
+## One loose board of the Cartographer's (v0.152), lengthwise along a; its wood is greyer than the causeway's. kind: 1 whole, 2 to 5 broken.
+static func _board(ci: CanvasItem, c: Vector2, a: float, long: float, wide: float, kind: int, tone := WOOD) -> void:
+	var t := _pic("marsh/board-%d.webp" % kind)
+	ci.draw_set_transform(c, a)
+	ci.draw_texture_rect_region(t, Rect2(-long / 2, -wide / 2, long, wide), Rect2(8, 9, t.get_width() - 16, t.get_height() - 18), tone)
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 ## Some boards of the causeway, across the way.
@@ -177,8 +183,7 @@ func _boards(c: Vector2, a: float, long: float, half: float, tone: Color) -> voi
 	var n := maxi(2, roundi(long / 17.0))
 	for i in n:
 		var x := -long / 2 + long * i / n
-		draw_rect(Rect2(x, -half, long / n - 1, half * 2), Color("#3a2615") * tone)
-		draw_rect(Rect2(x + 1.2, -half + 1.2, long / n - 3.4, half * 2 - 2.4), Color("#a67a4a").lightened(.06 * sin(i * 2.3 + c.x)) * tone)
+		_board(self, c + Vector2(x + long / n / 2, 0).rotated(a), a + PI / 2, half * 2, long / n, 1 if tone.r > .98 else 1 + (i * 3 + int(absf(c.x))) % 5, WOOD.lightened(.05 * sin(i * 2.3 + c.x)) * tone)
 	draw_set_transform(Vector2.ZERO)
 
 

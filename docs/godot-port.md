@@ -165,6 +165,8 @@ v0.150: the Galecrag's lookout (`ui/front_lookout.gd`, art by `tools/front/looko
 
 v0.151: the iron post (`ui/front_gauge.gd`, its lava `front_gauge.gdshader`: a level surface under your eyes, so when it rises everything on it opens out) and the board of tags (`ui/front_tags.gd`); art by `tools/front/close.py`. Tests: `smoke gauge`, `smoke miscount`, `signe board`.
 
+v0.152: marsh pieces from Cartographer v1069 to v1071 (`pieces.cjs board flower candle belt crab crabclaw crableg bow roofshell little`). The crab is put together from its joints (`HermitArt.body`, `_part`, `_legs`). Its shell is turned round: the point goes first, because that is what he covers himself with. The boards are greyer than our causeway and are tinted (`SinkingArt.WOOD`). Not used: `causewaySpan` (our stretches follow the road's curve) and `causewayCling` (those in the water are people with a name).
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

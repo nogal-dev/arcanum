@@ -2,6 +2,20 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.152: las piezas de la marisma
+
+**Qué trae:** ya son del Cartógrafo el cangrejo de la cueva (entero, con sus dos conchas), los cangrejitos, las tablas sueltas de la calzada, las flores y la vela por cada ahogado, y el cinturón del barquero en el libro.
+
+**Para verlo:** F1, «Lo que crece ahí abajo». El cinturón, en el libro, en «Yo», cuando tienes los dos ganchos.
+
+**Lo que decidí yo:**
+- El Cartógrafo dibujó la concha detrás del cangrejo. Yo la he puesto delante, con la punta por delante, porque en el combate se tapa con ella.
+- A media vida se le ven los golpes en el cuerpo.
+- He teñido las tablas para que tengan el color de nuestra calzada.
+- Hay dos piezas que no uso. El tramo recto no encaja, porque nuestra calzada hace curva. El hombre agarrado al borde tampoco, porque los que caen al agua son gente con nombre y con su propio dibujo.
+
+**De prestado en la marisma:** la campana, los toneles, el dique, los sacos y las casas bajo el agua. Aún no se los he pedido al Cartógrafo.
+
 ## v0.151: el poste de Aldous y el tablón de las chapas
 
 **Qué trae:** dos cosas que antes te decía una frase y ahora miras tú de frente.

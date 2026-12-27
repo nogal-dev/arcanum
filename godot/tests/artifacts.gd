@@ -123,6 +123,10 @@ func _belt() -> void:
 		b.refresh()
 		await t.step(3)
 		await t.shot("belt-" + id + ".png")
+	Artifacts._d().hooks = 2
+	b.refresh()
+	await t.step(4)
+	await t.shot("belt-two.png")
 	var btn: Button = b.find_children("*", "Button", true, false).filter(func(x): return x.get_meta("key", "") == "hang:plumb").front() if b.gsel == "plumb" else null
 	b.gsel = "plumb"
 	b.refresh()

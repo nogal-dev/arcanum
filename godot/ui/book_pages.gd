@@ -1115,13 +1115,17 @@ static func _belt() -> Array:
 	var d := Artifacts._d()
 	var A := ArtifactData.ITEMS
 	var hook := Control.new()
-	hook.custom_minimum_size.y = Kit.px(170)
+	hook.custom_minimum_size.y = Kit.px(170 if Artifacts.hooks() < 2 else 236)
 	hook.draw.connect(func():
 		var c := hook.size / 2
 		var y := c.y - Kit.px(48)
-		hook.draw_line(Vector2(Kit.px(16), y + Kit.px(3)), Vector2(hook.size.x - Kit.px(16), y + Kit.px(3)), Color(0, 0, 0, .2), Kit.px(24))
-		hook.draw_line(Vector2(Kit.px(16), y), Vector2(hook.size.x - Kit.px(16), y), Color("#6b4526"), Kit.px(24))
-		for k in [-9.5, 9.5]: hook.draw_dashed_line(Vector2(Kit.px(18), y + Kit.px(k)), Vector2(hook.size.x - Kit.px(18), y + Kit.px(k)), Color("#c79a62"), Kit.px(1.5), Kit.px(7))
+		if Artifacts.hooks() > 1:      # the boatman's: rope, with its buckle, seen as it lies round you
+			var rope: Texture2D = preload("res://assets/marsh/belt.webp")
+			hook.draw_texture_rect_region(rope, Rect2(c.x - Kit.px(150), Kit.px(2), Kit.px(300), Kit.px(150)), Rect2(rope.get_size() * Vector2(.09, .17), rope.get_size() * Vector2(.84, .70)))
+			y = Kit.px(98)
+		else: hook.draw_line(Vector2(Kit.px(16), y + Kit.px(3)), Vector2(hook.size.x - Kit.px(16), y + Kit.px(3)), Color(0, 0, 0, .2), Kit.px(24))
+		if Artifacts.hooks() < 2: hook.draw_line(Vector2(Kit.px(16), y), Vector2(hook.size.x - Kit.px(16), y), Color("#6b4526"), Kit.px(24))
+		if Artifacts.hooks() < 2: for k in [-9.5, 9.5]: hook.draw_dashed_line(Vector2(Kit.px(18), y + Kit.px(k)), Vector2(hook.size.x - Kit.px(18), y + Kit.px(k)), Color("#c79a62"), Kit.px(1.5), Kit.px(7))
 		var n := Artifacts.hooks()
 		for i in n:
 			var at := Vector2(c.x + (i - (n - 1) / 2.0) * Kit.px(150), y + Kit.px(30))

@@ -112,6 +112,15 @@ func _s_late() -> void:
 	for k in Surge.w.water: k.left = minf(k.left, .2)
 	await t.step(30)
 	t.check(Surge._d().drowned.size() == 3, "nobody goes, and three drown")
+	t.main.world.enter_zone("marsh", Surge.sq(SurgeData.POSTS[1]) + Vector2(-70, 0))
+	Save.d.surge.merge({"state": "done"}, true)
+	await t.step(6)
+	print("   mode '%s', %d" % [Surge.mode(), Surge._d().drowned.size()])
+	for i in 130:
+		Run.P.position = Surge.sq(SurgeData.POSTS[1]) + Vector2(-70, 0)
+		Run.P.hp = Run.P.max_hp if "max_hp" in Run.P else 200.0
+		await t.step(2)
+	await t.shot("surge-candles.png")
 	await t.step(200)
 	t.check(Mates.by("nessa") == null and Mates.by("gil") == null, "and they aren't on the boards")
 	t.check(ReedNight.lost("nessa"), "nor anywhere, after")
