@@ -261,7 +261,7 @@ Llegas a Hollowmere justo el día en que Tobin prepara la mesa, como cada año. 
 
 1. **Tobin limpia siete sillas él solo.** Le falta tiempo y te pide ayuda. Con eso recorres el pueblo y conoces a su gente: Ysolde pone la sidra, en la herrería hay una silla con la pata rota, y Bram tiene que tocar la campana y no llega a la cuerda.
 2. **Cada recado se hace a tu manera.** Por ejemplo, encender las lámparas del Salón con tu elemento, el que sea.
-3. **Suena la campana y os sentáis a esperar.** Tobin te cuenta de quién es cada silla, menos una: nadie se acuerda de quién era. Tú te sientas donde quieras, y más tarde quien ocupe esa silla lo sabe.
+3. **Suena la campana y os sentáis a esperar.** Tobin te cuenta de quién son las cuatro de las zonas y la suya. De las otras dos no sabe nada: ya estaban vacías cuando él llegó. Se descubre en la primera reunión, así que aquí no se adelanta. Tú te sientas donde quieras, y más tarde quien ocupe esa silla lo sabe.
 4. **No viene nadie.** Tobin recoge los platos. «El año que viene, quizá».
 5. **Y la campana vuelve a sonar.** Es la granja de Pell, que está ardiendo: el rescate que ya existe.
 
