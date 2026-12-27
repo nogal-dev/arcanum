@@ -107,9 +107,9 @@
 
 **En el desierto son dos daños distintos:** sin ave no llueve, y el peso de la ciudad de acero hunde los pasos de agua bajo tierra. Aunque la sueltes, los pozos cercanos a la ruta de esa ciudad siguen ciegos.
 
-**Lo que plantea el dueño, sin cerrar:** que se note en todo el interior del continente. En la costa puede seguir lloviendo, porque el mar está cerca; dentro habría menos agua, no ninguna: queda la de los ríos, la montaña y los glaciares.
+**Decidido por el dueño (27 de diciembre):** se nota en todo el interior del continente. En la costa puede seguir lloviendo, porque el mar está cerca; dentro habría menos agua, no ninguna: queda la de los ríos, la montaña y los glaciares.
 
-**Propuesta de Claude, por hablar:**
+**El reparto** (de Claude, aprobado por el dueño):
 
 | Dónde | Con el ave atada | Si la sueltas |
 |---|---|---|

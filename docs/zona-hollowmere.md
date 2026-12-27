@@ -1,6 +1,6 @@
 # Hollowmere, hecho de nuevo (propuesta, 27 de diciembre)
 
-**El dueño quiere empezar a pensarlo:** el de hoy salió del generador (61 × 48 casillas), y toca ajustarlo a los mapas hechos por nosotros. Lo que sigue es propuesta de Claude, sin decidir. Nombres y medidas, provisionales. Las reglas comunes están en `zonas.md`.
+**El dueño quiere empezar a pensarlo:** el de hoy salió del generador (61 × 48 casillas), y toca ajustarlo a los mapas hechos por nosotros. **Aprobado (dueño, 27 de diciembre): la historia del lago seco,** lo de «Qué es este sitio». El resto (plano, finales de la misión, los Siete, secretos) es propuesta de Claude, sin decidir. Nombres y medidas, provisionales. Las reglas comunes están en `zonas.md`.
 
 ![Boceto: seco al empezar, y con el lago de vuelta](zonas/hollowmere-boceto.png)
 

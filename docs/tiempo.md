@@ -60,7 +60,7 @@
 - **Avisa antes de cambiar:** se nubla, se levanta aire, la gente mira arriba y recoge.
 - **Cambia la magia un poco,** con la regla de `entorno.md`: con lluvia, el fuego dura menos en el suelo y el rayo salta más entre los mojados.
 - **Nunca te hace esperar para algo obligatorio.** Si hace falta lluvia, vale otra cosa, como echar tú el agua. Un secreto sí puede pedirla.
-- **Lo que tú cambias manda.** El este no tiene lluvia mientras el ave siga atada.
+- **Lo que tú cambias manda.** Mientras el ave siga atada, en su camino hacia el este no llueve y en el resto del interior llueve poco (`mundo.md`).
 
 | Zona | A menudo | A veces | Nunca |
 |---|---|---|---|
