@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.154: el mapa nuevo de Rimewater
+
+**Qué trae:** Rimewater hecha de nuevo, con la riada helada a un lado del valle, la aldea al pie, el lago, el bosque de cristal, el sitio donde se corta el hielo, la subida a lo alto de la pared y el camino a la cascada parada. Y su regla, el latido: cada medio minuto sale un círculo claro de la riada y se hiela todo lo que esté mojado.
+
+**Para verlo:** F1, fila «Aguaescarcha», diez sitios. Para probar el latido: en el lago, fuego al hielo y esperar; en la grieta, dos orbes de agua y esperar.
+
+**Lo que decidí yo:**
+- Al lago solo lo abren el fuego y el vapor. La arena quita el resbalón durante tres latidos. Los demás elementos no le hacen nada.
+- La grieta solo se cruza con agua (lanzada o con el libro), y se queda helada para siempre. Más allá solo está la cascada, así que no corta nada obligatorio.
+- Dentro de un agujero no te ahogas: vas mojado y despacio.
+- El cofre de los ahorros está ahora en la orilla del lago, al pie de la pared.
+- Todas las puertas de las casas dan al sur, porque las piezas de casa con nieve no se pueden girar.
+
+**Lo que me deja dudas:**
+- El latido aprieta más cerca de la pared, pero también llega al extremo este. Quizá allí sobra.
+- Para quien no tenga agua, la cascada queda cerrada hasta que la tenga.
+
+**De prestado:** la riada, la cascada y los árboles de cristal son dibujos míos hasta que lleguen las piezas del Cartógrafo. El Corazón de Escarcha sigue siendo una criatura, en mitad del lago, hasta que haya mazmorra. En la aldea solo vive Ilse.
+
 ## v0.153: dónde aciertan los golpes
 
 **Qué trae:** a los forajidos, guardianes y jefes se les da en todo lo macizo que se ve, postura a postura: brazos, pinzas y puños de piedra también. El arma en la mano no cuenta. A ti te dan en el gorro y los hombros, hagas lo que hagas; ni en la capa ni en las manos.

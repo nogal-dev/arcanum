@@ -305,12 +305,21 @@ func _ready() -> void:
 	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
 	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
 	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
-	# where a company of travellers can stop, in each of the four zones (v0.149)
+	# Rimewater, made again (v0.154)
+	var rrow := HBoxContainer.new()
+	rrow.add_theme_constant_override("separation", 8)
+	box.add_child(rrow)
+	rrow.add_child(_label(tr("Rimewater")))
+	for q in [["The village", Vector2(112, 58)], ["Under the wall", Vector2(87, 56)], ["Where the ice is cut", Vector2(87, 32)], ["Over the wall", Vector2(76, 6.8)], ["The glass trees", Vector2(108, 32)], ["The lake", Vector2(111, 77)], ["The shore of the knocks", Vector2(120, 116)], ["The crevasse", Vector2(48, 105)], ["The stopped waterfall", Vector2(9, 76)], ["The road to the marsh", Vector2(190, 63.6)]]:
+		rrow.add_child(_button(tr(q[0]), func():
+			close()
+			world.enter_zone("rime", q[1] * Heights.TILE)))
+	# where a company of travellers can stop, in each of the five zones (v0.149)
 	var fieldrow := HBoxContainer.new()
 	fieldrow.add_theme_constant_override("separation", 8)
 	box.add_child(fieldrow)
 	fieldrow.add_child(_label(tr("The travellers' fields")))
-	for q in [["In the quarry", "quarry"], ["In the marsh", "marsh"], ["On the Cinder Road", "cinder"], ["On the Galecrag", "crag"]]:
+	for q in [["In the quarry", "quarry"], ["In the marsh", "marsh"], ["On the Cinder Road", "cinder"], ["On the Galecrag", "crag"], ["In Rimewater", "rime"]]:
 		fieldrow.add_child(_button(tr(q[0]), func():
 			close()
 			var edge: Array = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % q[1])).field.edge

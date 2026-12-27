@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dumyr3qf6b8i"
-path="res://.godot/imported/rime.webp-069b5e72302791b6191261cd086664ff.ctex"
+uid="uid://c6sdt7pj5crsj"
+path="res://.godot/imported/4-4.webp-50f9b0d67bdaa176e2bef7fa92ed4cba.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/maps/rime.webp"
-dest_files=["res://.godot/imported/rime.webp-069b5e72302791b6191261cd086664ff.ctex"]
+source_file="res://assets/maps/rime/4-4.webp"
+dest_files=["res://.godot/imported/4-4.webp-50f9b0d67bdaa176e2bef7fa92ed4cba.ctex"]
 
 [params]
 

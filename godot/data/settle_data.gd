@@ -22,9 +22,15 @@ const ZONES := {
 	],
 	# the hamlet of Rimewater around its well
 	"rime": [
-		{"p": "house-snow", "x": 2230, "y": 470},
-		{"p": "woodShed-snow", "x": 2378, "y": 494},
-		{"p": "cottage-snow", "x": 1800, "y": 350},
-		{"p": "cottage-snow", "x": 2200, "y": 730},
+		{"p": "house-snow", "x": 4368, "y": 2410},
+		{"p": "cottage-snow", "x": 4829, "y": 2429},
+		{"p": "house-snow", "x": 5136, "y": 2141},
+		{"p": "cottage-snow", "x": 5731, "y": 2448},
+		{"p": "house-snow", "x": 4387, "y": 2976},
+		{"p": "cottage-snow", "x": 4800, "y": 3043},
+		{"p": "house-snow", "x": 5760, "y": 3139},
+		{"p": "woodShed-snow", "x": 4608, "y": 2390},
+		{"p": "woodShed-snow", "x": 5021, "y": 3014},
+		{"p": "woodShed-snow", "x": 5952, "y": 2419},
 	],
 }

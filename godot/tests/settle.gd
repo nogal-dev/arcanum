@@ -50,7 +50,7 @@ func run(runner) -> void:
 	await t.step(3)
 	await t.tap("interact")
 	t.check(not door.open, "locked, it stays shut")
-	await _look("", "rime", Vector2(1950, 760), "settle-rime.png")
+	await _look("", "rime", Vector2(5347, 2800), "settle-rime.png")
 	t.check(Run.zone.has_node("Settle"), "the hamlet is laid around the well")
 
 

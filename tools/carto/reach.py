@@ -17,7 +17,7 @@ def ground(z):
     for q in z['rects']: turn_box(q[0] + q[2] / 2, q[1] + q[3] / 2, q[2], q[3], 0)
     for x, y, r, *_ in z['circles']: s = part(x, y, r + BODY); no[s] |= np.hypot(xs[s] - x, ys[s] - y) < r + BODY
     t = Image.new('L', (W * 2, H * 2)); d = ImageDraw.Draw(t)
-    for q in z.get('tris', []): d.polygon([(q[i] * 2 / CELL, q[i + 1] * 2 / CELL) for i in (0, 2, 4)], fill=255)
+    for q in (t_ for t_ in z.get('tris', []) if t_[6] != 3): d.polygon([(q[i] * 2 / CELL, q[i + 1] * 2 / CELL) for i in (0, 2, 4)], fill=255)
     no |= np.asarray(t.filter(ImageFilter.MaxFilter(2 * round(BODY * 2 / CELL) + 1)).resize((W, H), Image.BOX)) > 127
     lv, way = np.zeros((H, W), int), np.full((H, W), -1); h = z.get('heights') or {}
     for r in h.get('rings', []): lv += np.hypot(xs - h['c'][0], ys - h['c'][1]) < r

@@ -167,6 +167,7 @@ func _open_row(near: Vector2) -> Vector2:
 
 func _ice_spot() -> Variant:
 	var z: Zone = t.main.world.zone
+	if z.id == "rime": return Vector2(100, 90) * 48      # (its lake is one outline since v0.154)
 	for r in z.map.rects:
 		if int(r[4]) != Zone.ICE or r[2] < 260 or r[3] < 60: continue
 		var p := Vector2(r[0] + 30, r[1] + r[3] / 2.0)

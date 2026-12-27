@@ -263,7 +263,7 @@ func _settle() -> void:
 	Chests.open("rock")
 	Save.save()
 	t.check(Rumours.past() == ["rock"] and Run.slips.size() == 1 and Rumours.rec("rock").new, "the chest opened: a slip says it is settled")
-	main.world.enter_zone("rime", Vector2(1440, 200))
+	main.world.enter_zone("rime", Vector2(6480, 200))
 	await t.step(5)
 	Save.save()
 	t.check(Rumours.settled("cold") and Rumours.truth("cold").contains("Rimewater"), "and setting foot there settles the other")
