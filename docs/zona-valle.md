@@ -1,6 +1,6 @@
-# El valle del río (propuesta, 27 de diciembre)
+# El valle del río (aprobada, 28 de diciembre)
 
-Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobado: su sitio, el río en rápidos y las montañas de los lados.** Lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
+Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobada por el dueño (28 de diciembre).** El detalle es de Claude, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
 
 ![El plano](zonas/valle-plano.png)
 

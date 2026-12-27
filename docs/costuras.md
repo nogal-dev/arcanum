@@ -19,7 +19,7 @@
 - **Las zonas ya hechas no crecen.** Rimewater se queda en 200 × 144: su bajada es el valle del río. A las hechas solo se les retoca el borde.
 - **Tres tramos en cada una:** junto al pueblo, bandidos y viajeros; en medio, bandidos y alguna criatura suelta del elemento, sola; al final, su primera manada pequeña.
 - **Se pasa de una a otra** por caminos pequeños, sin volver al pueblo.
-- **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. Aprobadas: `zona-penas.md`, `zona-cuestas.md`, `zona-bosque.md` y `zona-prados.md`. Propuesta: `zona-valle.md`.
+- **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. Aprobadas: `zona-penas.md`, `zona-cuestas.md`, `zona-bosque.md`, `zona-prados.md` y `zona-valle.md`.
 - **Ya existe:** bandido, matón, arquero, asesino y jefe, sin elemento, y el sectario, con uno (`data/bandit_data.gd`). Ven, oyen, dudan y se rinden. **Falta:** animales corrientes; hoy todas las criaturas comunes son de un elemento.
 - **Niveles:** las cuatro zonas de alrededor empiezan hoy en nivel 1. Con el anillo delante, el anillo sería el principio y ellas subirían un poco.
 - El valle del río no toca Hollowmere: es para más adelante, con enemigos más fuertes.
@@ -55,12 +55,12 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 
 **Queda por ajustar al dibujarlas:** los tonos de hierba, y las paredes altas, que en los planos son una mancha gris. 
 
-**La sierra** (idea del dueño, 28 de diciembre; el trazado es propuesta de Claude). Dibujo: `zonas/sierra-risco.jpg`. La pared del sur del Risco subía y en Rimewater no había nada al otro lado. Es una sola montaña repartida entre cuatro mapas: la pared del Risco, la esquina de arriba a la derecha de Rimewater, la roca de Las cuestas y la del valle. El hueco de 52 × 51 casillas que no era de ninguna es su centro.
+**La sierra** (idea del dueño, 28 de diciembre; aprobada). Dibujo: `zonas/sierra-risco.jpg`. La pared del sur del Risco subía y en Rimewater no había nada al otro lado. Es una sola montaña repartida entre cuatro mapas: la pared del Risco, la esquina de arriba a la derecha de Rimewater, la roca de Las cuestas y la del valle. El hueco de 52 × 51 casillas que no era de ninguna es su centro.
 
 - **En Rimewater:** al pie, de (149, 0) a (156, 14), (170, 24), (184, 34), (193, 45) y (200, 54). Cae hacia el sur con la cara alta y oscura de los límites. No toca el camino ni el campo de los viajeros. De las dos manadas de esa esquina, la de (177, 22) queda dentro y hay que moverla.
 - **En el Risco:** queda el primer escalón, y detrás la pared sube como límite (hoy son tres escalones claros, que parece que se suban).
 - **Al otro lado del camino,** la pared del oeste del Risco también acaba de golpe: la roca de arriba de Rimewater se alarga hasta x 122. Entre las dos queda un paso de unas 27 casillas, con el camino en medio, siempre a altura 3.
-- **No se sube:** es límite.
+- **No se sube por fuera:** es límite. Por dentro tendrá cuevas y una salida arriba (idea del dueño, 28 de diciembre): `sierra.md`.
 
 ### Las alturas de los lados
 

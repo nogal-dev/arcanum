@@ -1,0 +1,67 @@
+# Por dentro de la sierra (propuesta, 28 de diciembre)
+
+**Idea del dueño, 28 de diciembre:** aprovechar por dentro la montaña que une el Risco, Rimewater, Las cuestas y el valle del río (`costuras.md`, «La sierra»). Por fuera no se sube por ningún lado. Por dentro, unas cuevas con entradas en dos, tres o las cuatro zonas; un atajo que primero hay que limpiar; quizá alguna misión pequeña; y arriba del todo una salida, con alguna criatura de hielo y difícil. **El detalle que sigue es propuesta de Claude, sin aprobar ni hacer,** y los nombres, provisionales.
+
+![El plano](zonas/sierra-cuevas.jpg)
+
+## Qué es este sitio
+
+**El paso de los rebaños.** Los pastores de Rimewater metían las ovejas por aquí cada otoño y salían en los pinares de Las cuestas, sin pisar la nieve del camino de fuera. Hace treinta años cayó la riada, su boca se heló y nadie volvió a pasar. La roca está lisa a la altura de una oveja, de tanto rozarla la lana.
+
+## Los sitios
+
+1. **La grieta del prado (Risco).** Ya está en el juego: es donde casi cae la caravana de Odo. El techo de una galería se hundió ahí. Abajo hay un carro viejo con su cuerda. Se baja de un salto, y duele; para volver a subir hay que colgar la cuerda desde arriba o hacer crecer un tallo.
+2. **La boca helada (Rimewater).** Se vuelve a cerrar con cada latido. La abres con fuego o vapor, o rompiéndola, y tienes medio minuto para pasar. Dentro está el hogar de piedra de los pastores: con fuego encendido, no se cierra más. La manada que había que mover de esa esquina vive aquí.
+3. **La boca de Las cuestas.** La tapan unas piedras, y la que sujeta a las demás está por dentro: solo se abre desde ahí.
+4. **La boca del valle,** detrás de las tiendas de los bandidos.
+5. **La sala grande.** A oscuras, con columnas de piedra y una charca del deshielo de arriba. Se juntan todas las galerías. El techo está lleno de murciélagos: huyen de la luz y salen volando hacia el cielo, así que siguiéndolos se encuentran la grieta y la chimenea.
+6. **El redil.** Una pared con las marcas de los rebaños, en rojo, una por familia y una raya por año. Todas se acaban en el mismo.
+7. **El almacén de los bandidos.** Han clavado tablas al fondo, porque algo respira al otro lado. Es el aire: una cueva con una boca abajo y otra arriba respira de verdad.
+8. **La chimenea.** Un pozo con repisas y luz de día al final. Es la única manera de subir a la cima.
+
+## Limpiarlo y abrirlo
+
+Cada boca se abre por separado, y lo que abres se queda abierto. Lo limpio no se vuelve a llenar en el camino principal.
+
+- **Desde el Risco** llegas a la sala y sales por donde consigas abrir.
+- **Los bandidos, por detrás.** Si arrancas las tablas desde dentro, oyen venir algo del lado del que nunca ha venido nadie. Los más miedosos echan a correr. Desde el valle es una pelea normal, y luego las tablas.
+- **Para qué sirve:** del Risco al valle por dentro es menos de la mitad que dando la vuelta.
+- **Quién lo usa después:** gente a pie, con farol, y algún rebaño otra vez. Los carros no caben. Los bandidos del valle se quedan sin almacén y levantan el campamento.
+
+## Misión pequeña: «La última raya»
+
+**Quién y por qué.** En Rimewater, Eskil, el enterrador, cuenta que de joven pasaba por ahí con las ovejas de su padre. Quiere saber si su marca sigue en la pared. La pared se ve de frente: hay que encontrar la suya entre las demás por cómo la describe.
+
+- **Solo se lo dices,** y se queda contento.
+- **Le abres la boca y lo llevas:** pinta una raya nueva, y desde ese día vuelve a haber ovejas en Las cuestas. Si ya no le quedan tumbas que cavar, le da algo que hacer: en el juego dice que no sabe qué hacer con las manos.
+
+Se puede encontrar la pared antes de hablar con él; entonces, al contárselo, reconoce la marca.
+
+**Cómo te enteras del paso:** Eskil, la vieja Dagny en La Calma, o un rumor: «Mi abuelo iba de Rimewater a los pinares en un día y no se mojaba los pies».
+
+## La cima: «Capa sobre capa»
+
+Un hoyo con nieve y una laguna helada, rodeado de picos: no se puede bajar saltando. Es de lo más difícil de estas zonas.
+
+**Quién hay.** Una criatura pequeña de escarcha, de las de Rimewater, que subió por la chimenea hace treinta años. Arriba la alcanza el latido del Corazón: **cada latido le pone otra capa de hielo,** y el sol no se las quita todas. Ha crecido tanto que ya no cabe por donde subió.
+
+**Cómo se pelea.** Le vas quitando capas, y con cada latido, cada medio minuto, recupera una. Hay que quitárselas más deprisa de lo que le salen. Con cada capa menos es más pequeña y más rápida. La laguna resbala, y ella se rompe capas si choca contra las rocas.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| La matas | La cima queda vacía y tranquila |
+| Le quitas la última capa y paras | Queda la de dentro, del tamaño de un perro, que te mira y se va corriendo por la chimenea. Desde entonces se la ve de vez en cuando en la boca de Rimewater, y no te ataca |
+| Llegas cuando ya no hay latido (según lo que hicieras con el Corazón) | No le salen capas nuevas, y la pelea es más fácil. Si dejas pasar varios días, se ha deshecho sola: la encuentras pequeña, dormida al sol |
+
+**Qué hay arriba además:** el premio, por decidir en casa. No hace falta otro mirador, porque el del Risco está al lado; el catalejo de Osk sirve también aquí.
+
+## Lo que cambia según otras misiones
+
+- **Si acaba el latido,** la boca de Rimewater se deshiela y se queda abierta sola.
+- **Hablar con animales** (`saberes.md`): los murciélagos saben por dónde se sale, y se quejan mucho de la luz.
+
+## Tamaño y dudas
+
+- Dos mapas: las cuevas, unas 130 × 90 casillas, y la cima, unas 50 × 45.
+- **Niveles:** el Risco es de las primeras zonas y Rimewater no. El camino del Risco a la sala, fácil; hacia Rimewater, más duro; la cima, lo que más.
+- **Falta:** el premio de la cima, las criaturas de la sala y las piezas para el Cartógrafo.
