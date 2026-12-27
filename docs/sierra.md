@@ -1,6 +1,6 @@
-# Por dentro de la sierra (propuesta, 28 de diciembre)
+# Por dentro de la sierra (aprobada, 28 de diciembre)
 
-**Idea del dueño, 28 de diciembre:** aprovechar por dentro la montaña que une el Risco, Rimewater, Las cuestas y el valle del río (`costuras.md`, «La sierra»). Por fuera no se sube por ningún lado. Por dentro, unas cuevas con entradas en dos, tres o las cuatro zonas; un atajo que primero hay que limpiar; quizá alguna misión pequeña; y arriba del todo una salida, con alguna criatura de hielo y difícil. **El detalle que sigue es propuesta de Claude, sin aprobar ni hacer,** y los nombres, provisionales.
+**Idea del dueño, 28 de diciembre:** aprovechar por dentro la montaña que une el Risco, Rimewater, Las cuestas y el valle del río (`costuras.md`, «La sierra»). Por fuera no se sube por ningún lado. Por dentro, unas cuevas con entradas en dos, tres o las cuatro zonas; un atajo que primero hay que limpiar; quizá alguna misión pequeña; y arriba del todo una salida, con alguna criatura de hielo y difícil. **Al dueño le gusta todo (28 de diciembre).** El detalle es de Claude, sin construir, y los nombres, provisionales.
 
 ![El plano](zonas/sierra-cuevas.jpg)
 
@@ -47,10 +47,19 @@ Un hoyo con nieve y una laguna helada, rodeado de picos: no se puede bajar salta
 
 **Cómo se pelea.** Le vas quitando capas, y con cada latido, cada medio minuto, recupera una. Hay que quitárselas más deprisa de lo que le salen. Con cada capa menos es más pequeña y más rápida. La laguna resbala, y ella se rompe capas si choca contra las rocas.
 
+**Se tiene que ver que se rinde** (dueño: si no intenta huir o pedírtelo, nadie va a parar). Cómo, propuesta de Claude:
+
+1. **Antes de la pelea:** el borde de la chimenea está lleno de arañazos.
+2. **A media pelea,** cada vez que pierde unas capas deja de atacarte, corre a la chimenea y prueba a meterse. No cabe, y vuelve a por ti.
+3. **Al caer la última,** se acaban la música y su barra de vida. Ya no ataca. Tiembla, chilla bajito y se tapa la cabeza con las patas. Los hechizos que ya ibas lanzando no le hacen nada durante un par de segundos.
+4. **Echa a correr hacia el agujero,** resbalando en el hielo. A medio camino llega un latido y le pone una capa: se la arranca contra una roca, muerta de miedo, y sigue. Ahora ya cabe. En el borde se para y te mira.
+
+No habla: es una criatura de un elemento, y con esas no se habla (`saberes.md`). Se le entiende por lo que hace. Tienes todo ese rato para rematarla, y basta un golpe.
+
 | Cómo acaba | Qué queda |
 |---|---|
-| La matas | La cima queda vacía y tranquila |
-| Le quitas la última capa y paras | Queda la de dentro, del tamaño de un perro, que te mira y se va corriendo por la chimenea. Desde entonces se la ve de vez en cuando en la boca de Rimewater, y no te ataca |
+| La rematas mientras huye | La cima queda vacía y tranquila |
+| La dejas ir | Es del tamaño de un perro, y se va corriendo por la chimenea. Desde entonces se la ve de vez en cuando en la boca de Rimewater, y no te ataca |
 | Llegas cuando ya no hay latido (según lo que hicieras con el Corazón) | No le salen capas nuevas, y la pelea es más fácil. Si dejas pasar varios días, se ha deshecho sola: la encuentras pequeña, dormida al sol |
 
 **Qué hay arriba además:** el premio, por decidir en casa. No hace falta otro mirador, porque el del Risco está al lado; el catalejo de Osk sirve también aquí.
