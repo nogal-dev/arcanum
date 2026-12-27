@@ -1,6 +1,6 @@
-# Las misiones de Rimewater, paso a paso (propuesta, 27 de diciembre)
+# Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-**Propuesta de Claude.** La historia, la salamandra y la mazmorra le gustan al dueño (`zona-rimewater.md`); lo de aquí está sin aprobar. Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
+Desarrollan la historia de `zona-rimewater.md`. Sin construir. Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
 
 ## La idea en una línea
 
@@ -162,4 +162,4 @@ Los que has sacado, unos días después. **Sin peleas.** Vas de casa en casa:
 - **Sacar a catorce personas igual cansaría:** cinco se hacen de frente, y los de dentro son parte de los puzles de cada casa.
 - **El pozo de Ilse** sigue siendo el apuro de la zona, y ahora se entiende por qué se hiela.
 - **Duración:** a ojo, una hora sin la mazmorra. Está sin medir.
-- **Falta:** los secretos, los premios y las piezas para el Cartógrafo.
+- **Los secretos** están en `zona-rimewater.md`. **Falta:** los premios y las piezas para el Cartógrafo.

@@ -155,6 +155,44 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 11. **Donde acababa el río,** con los ahorros del padre de Halla.
 12. **El mirador,** en la roca, por encima de la cresta.
 
+## Los secretos (propuesta; los premios, en casa)
+
+Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hielo o la riada.
+
+**A. El chiste de Yrsa. Escuchar.** Los árboles del bosque de cristal suenan al golpearlos, cada uno con su nota. Ilse tararea siempre la misma tonadilla mientras lleva los cubos, y le falta el final.
+
+- **Cinco árboles, en el orden de la canción.** Vale cualquier golpe: acero, tierra o la mano. El viento los hace sonar todos a la vez, y así oyes qué notas hay. El fuego los derrite, y ese ya no suena hasta el latido.
+- **Al acabarla se cae el hielo del árbol grande del medio.** Debajo está la corteza, con las iniciales de Eskil y Yrsa, y escrito a navaja, **el principio de un chiste.**
+- El final lo dice Yrsa cuando despierta. Si conoces las dos mitades, puedes contárselo entero a Eskil. Es malísimo, y es la única vez que se ríe.
+
+**B. El ladrón de guantes. Rastrear.** En la aldea a todos les falta un guante, siempre uno solo. Se echan la culpa entre ellos desde hace años.
+
+- **Es un zorro blanco, y no deja huellas que se vean.** Pero **justo después de cada latido, la escarcha las dibuja,** y se borran en unos segundos. Las sigues de latido en latido, y en medio tienes que acordarte de por dónde iban.
+- **La madriguera** está bajo las raíces de un pino caído, forrada con cuarenta guantes y tres crías dentro.
+- Puedes devolver los guantes o dejárselos. Si los dejas y lo cuentas, la aldea le lleva uno cada invierno.
+
+**C. El pico del gigante. Escalar.** En lo alto de la cascada parada asoma un mango de madera más grueso que tu pierna.
+
+- **Los escalones los haces con agua:** mojas la pared, esperas al latido y subes uno. Si te descuidas, el siguiente latido te pilla mojado y te deja clavado un momento.
+- **Es un pico del tamaño de una puerta,** con un nombre grabado y el mango gastado por unas manos enormes. Bajó con la riada.
+- **Nadie en el valle sabe de quién es.** Es la pista de la ciudad del hielo: con él abrían el canal. Mucho después encuentras a su dueño, que lleva treinta años usando otro peor.
+
+**D. La llama helada. Mirar, y llevar.** Desde el mirador, de noche, se ve una luz pequeña dentro del hielo. No se mueve ni tiembla.
+
+- **Es la vela de la capilla de la Vela,** en una de las casas volcadas de la mazmorra, con la llama parada a medio arder. A su lado, la campanera, que la estaba velando. Es una de las ocho.
+- **Al despertar, lo primero que pregunta es si se ha apagado.** No se apagó: se paró. Y ella no se durmió: también se paró.
+- **Sacarla es llevarla en las manos** sin que le dé calor ni un latido, o se rompe como cristal. Fuera, un toque de fuego la vuelve a encender.
+- **Queda encendida en el campanario,** o la mandas a la catedral, donde discuten durante años si aquello cuenta como haber velado (`religion.md`).
+
+**E. Los ahorros de Halvard. Desenterrar.** El que ya existe: el cofre donde acababa el río, y el rumor de Halla que lleva hasta él. Ahora está bajo el borde de la pared, y se abre el hielo entre latidos.
+
+- **Lo que se añade: una carta.** Ahorraba para mandar a Halla a la capital a estudiar magia. No le había dicho nada, porque quería darle una sorpresa.
+- **Si te quedas el dinero,** Halvard no lo reclama, pero mira el hoyo. Si se lo devuelves, se lo da a ella.
+
+**Si la riada cae o se deshace,** lo que quedara dentro aparece entre los restos, en el fondo del valle: la llama, no. Esa se pierde.
+
+**Fuera de los secretos, a la vista de todos:** el muñeco de nieve de la plaza. Lo hicieron los niños el día antes. Tienen cuarenta años, y cada invierno uno de ellos le cambia la bufanda.
+
 ## Lo que hay que vigilar
 
 - **Es el invierno de siempre visto de otra manera.** Que lo primero que se vea al llegar sea la pared de hielo, de lejos, y no nieve con pinos.
@@ -163,4 +201,4 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **El nivel:** hoy, de 6 a 10.
 - **La mazmorra del hielo va aquí,** dentro de la riada (abajo).
 - **Las misiones,** paso a paso, en `zona-rimewater-misiones.md` (propuesta).
-- **Falta:** los secretos, los nombres y las piezas.
+- **Falta:** los premios de los secretos, los nombres y las piezas.
