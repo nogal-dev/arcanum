@@ -255,6 +255,13 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 
 **Por qué empieza ahora.** Vuelve la piedra, y Thora manda abrir el almacén. Y con los carros llega **un comprador de piedra que no mira la piedra:** mira a la gente.
 
+**Cómo empieza** (el dueño, 27 de diciembre: no puede salirte una misión con este nombre si nadie te ha dicho aún que no quedan habitaciones; lo demás es propuesta de Claude). **La misión empieza siempre hablando con Ysolde,** y ella te dice primero la frase: «No me quedan habitaciones».
+
+- **Si vienes del almacén** (por «La entrega», `zona-penas.md`), solo tienes una pista en Rumores: «Hay alguien dentro del almacén de la piedra. En la puerta había un cuenco de sopa, aún caliente». Los cuencos son los de la posada, y se ven en su mostrador. Cuando ella te dice que no le quedan habitaciones, puedes preguntarle por el cuenco. Ahí empieza, y la pista pasa a los Apuntes.
+- **Si hablas antes con ella,** te dice que no le quedan habitaciones, como a todos, y no empieza nada. Cuando encuentres el cuenco, vuelves y le preguntas.
+- **Si encuentras el cuenco y no vas a verla,** al cabo de un rato, cuando pases por la plaza, te llama desde la puerta: «Tú estuviste en el almacén. Entra, que hace frío». Puedes no hacerle caso.
+- **Nada corre hasta que hablas con ella.** Lo de abrir el almacén y el comprador llegan después.
+
 1. **Notarlo.** Ysolde cocina para muchos más de los que hay. En el almacén, el polvo está barrido por dentro. Te lo cuenta ella si se fía de ti; si no, lo ves tú de noche.
 2. **La noche.** Hay que sacarlos de allí antes de que abran, cruzando el pueblo con él despierto y con un perro. Es sigilo como el de la cantera, pero al revés: no te escondes tú, los escondes a ellos. Tu luz los delata, y apagar un farol los salva.
 3. **Qué se hace con él y con ellos.**

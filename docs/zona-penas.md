@@ -48,7 +48,7 @@ En Hollowmere dicen que las criaturas echan piedras al camino. No: la ponen los 
 
 1. **Se sacan los carros de la hierba,** empujando y con lo que ablande la tierra o la sujete.
 2. **La cuesta abajo.** Es al revés que en la cantera: no hay que empujar, hay que frenar. Uno a uno, con calzos, barro, hielo donde no toca y algún jabalí. Los camineros ayudan, si siguen ahí.
-3. **El almacén de Hollowmere,** cerrado hace veinte años. Radd llama, y dentro alguien contiene la respiración. **Así empieza «No quedan habitaciones»** (`zona-hollowmere.md`).
+3. **El almacén de Hollowmere,** cerrado hace veinte años. La llave gira, pero la puerta está atrancada por dentro, y alguien contiene la respiración. En el escalón hay un cuenco de sopa, aún caliente. Radd dice que serán ratas. Los carros se quedan en la calle, él te paga, y **«La entrega» acaba aquí.** No empieza ninguna otra misión: solo te queda la pista (`zona-hollowmere.md`, «No quedan habitaciones»).
 
 **Lo que se descubre.** Al sacar el último carro, debajo hay dos pares de botas y un farol: los dos que pararon a buscarlo. Radd te pide que no lo digas.
 

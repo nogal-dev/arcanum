@@ -8,6 +8,7 @@
 - **Sin convertir la misión en una lista de puntos.** La decisión tiene que salir de él.
 - **Una sección de notas dentro de la misión,** con lo que hay que tener en cuenta. Su ejemplo: Pell te dijo que cultiva gracias a que ya no hay agua; al tener la misión del ave, eso aparece en sus notas. Quizá con algo como «sería buena idea hablar con él antes de soltarla».
 - **Nunca una orden:** no «ve a decirle a Pell lo del pájaro».
+- **El nombre de una misión no sale hasta que se entiende.** Si se llama como algo que te dicen, antes te lo tienen que haber dicho. Lo que encuentras antes de tiempo es una pista en Rumores, sin nombre de misión, y pasa a los Apuntes cuando empieza.
 - **Que siempre esté en algún sitio.** Si aun así no haces caso, pasa lo malo, y es decisión tuya.
 
 ## Lo que ya hay
