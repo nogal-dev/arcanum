@@ -1,0 +1,83 @@
+# El valle del río (propuesta, 27 de diciembre)
+
+Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobado: su sitio, el río en rápidos y las montañas de los lados.** Lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
+
+![El plano](zonas/valle-plano.png)
+
+## Qué es este sitio
+
+Un valle verde con un río que baja a saltos. Arriba hay pinos y abajo sauces. Es bonito y tranquilo, y **vive justo debajo de una riada:** si algún día cae la pared de hielo de Rimewater, el agua pasa por aquí. Lo saben todos, y lleva treinta años sin caer, así que nadie piensa en ello. Menos uno.
+
+## Los sitios
+
+1. **El primer rápido,** al salir de Rimewater, con criaturas de escarcha.
+2. **El paso bajo la montaña.** Bandidos, junto al camino.
+3. **La cascada.** El escalón más alto. Detrás hay una cueva que no se ve (el secreto).
+4. **Los cuarenta troncos,** atascados en el segundo salto.
+5. **El campamento de los gancheros,** que son los que llevan troncos río abajo, con unas varas largas acabadas en gancho.
+6. **La barca de cuerda de Asta.** Cruza el río tirando de una maroma, y es como pasan los de la otra orilla. Un mago puede conjurarse un paso.
+7. **Las tres casas del otro lado.** Tierra buena y sola, entre el río y la montaña.
+8. **El barco de Kettil,** en mitad del prado, a cincuenta pasos de un río que no lo podría llevar.
+9. **La campana de la crecida,** en una loma con subida. Desde allí se ve hasta la pared de hielo. Antes avisaba al valle; la cuerda se pudrió.
+10. **El remanso,** el agua mansa de abajo, con criaturas de agua.
+11. **Los caballos sin dueño,** en la orilla del sur. Los de la aldea de Rimewater pastaban aquí abajo cuando llegó la riada, y nadie bajó a buscarlos. Estos son sus nietos. Hablar con ellos: `saberes.md`.
+12. **Montaña que no se sube nunca.**
+
+## Misiones
+
+### «Cuarenta troncos» (secundaria, de acción)
+
+**Quién y por qué.** Birger manda a los gancheros. Traen pinos de Las cuestas para hacer pilotes nuevos a la calzada de la marisma, que se los ha pedido Sanna. El río baja flojo desde que se heló la riada, y se han atascado. Llevan una semana parados y no se atreven a tocar el tronco que los sujeta a todos.
+
+1. **Encontrar el que sujeta a los demás.** Mirando desde la orilla cuál aprieta a cuál, y tirando de él con un gancho. La tierra, el acero o un golpe de agua ayudan. El fuego y el rayo sirven, pero pierdes unos cuantos.
+2. **Bajar con ellos.** De pie sobre los troncos, río abajo: saltas de uno a otro, apartas los que se cruzan y esquivas las rocas y lo que sale del agua.
+3. **En el último salto, Toke,** el más joven, cae entre dos troncos.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| Saltas a por él | Vive. Los troncos siguen solos, y más de la mitad se pierden en el mar |
+| Sigues con los troncos | Llegan casi todos. Toke no. Birger te paga y no te mira |
+| Cortas el río delante de los troncos (lo difícil): hielo, tierra o acero, unos segundos | Llegan los troncos y él |
+
+**Según cuántos lleguen,** en la marisma se cambian más o menos pilotes de la calzada. Si ya no queda calzada, son para levantar otra. Falta casarlo con lo que ya está construido allí.
+
+### «El barco en el prado» (secundaria: pasa por Rimewater)
+
+**Quién y por qué.** **Kettil** vio la pared de hielo hace treinta años y desde entonces dice que caerá. No consiguió que los vecinos se marcharan, así que está haciendo un barco donde quepan todos. Se ríen de él, y su hija Asta, la de la barca, se avergüenza. A todo el que baja de Rimewater le pregunta lo mismo: **«¿Gotea?»**. Si aún no has estado, te pide que te fijes. Cuando se lo confirmas, deja el martillo en el suelo y se sienta.
+
+**Lo que falta por hacer,** en el orden que quieras:
+
+- **Tapar las juntas del barco** con brea. La saca Sten de su carbonera, en Las cuestas; si ya no la tiene, hay que hacerla allí con leña de pino.
+- **Poner cuerda a la campana,** para que el aviso llegue a tiempo.
+- **Convencer a las tres casas.** Unos creen lo que ven: les basta un trozo de hielo de la pared que gotea en la mano. Otros quieren saber si ya ha pasado antes, y la prueba está detrás de la cascada. Asta solo necesita que alguien le diga que su padre no está loco.
+
+**Cómo acaba lo decide lo que hagas con el Corazón, en Rimewater:**
+
+| Qué pasa arriba | Qué queda aquí |
+|---|---|
+| **Cae, y los convenciste** | Suena la campana, suben todos y el barco sale flotando por encima de las casas. Se queda encallado más abajo, y viven en él mientras levantan otras |
+| **Cae, y no los convenciste** | Kettil y Asta se salvan. Las tres casas, no. Él sigue llamando por las noches a los que no subieron |
+| **Cae, y los llevaste a la orilla alta** | Nadie sale herido. El barco se va solo y vacío, y aparece en el arenal de la marisma |
+| **No cae,** porque llevaste a la salamandra a su casa | Kettil tiene un barco en mitad de un prado y ninguna riada. Con el deshielo el río va subiendo, y un día lo empujáis entre todos. Baja a ver el mar |
+| **Lo dejas todo como está** | Sigue esperando. Cada vez que pasas te pregunta si gotea más |
+
+**Si la pared cayó antes de que lo conocieras,** no hay misión: encuentras el barco encallado, tres casas menos y a Kettil y Asta solos. No te pregunta nada, porque ya no hace falta. **Para que no sea una trampa,** en Rimewater alguien tiene que decir a tiempo que río abajo vive gente (falta añadirlo allí).
+
+**En la marisma,** si cae, esa noche sube mucho el agua, pero llega ya extendida: moja el pueblo y no se lleva a nadie.
+
+## El secreto: detrás de la cascada
+
+Kettil cuenta que, la noche en que la riada se heló, el río se paró unas horas. Cogió peces con las manos, y donde estaba la cascada vio una puerta. Al día siguiente volvió el agua, y nadie le ha creído.
+
+**Hay que parar el río un momento,** en el primer rápido, y correr: escarcha, tierra o acero lo cierran unos segundos. En la cueva hay rayas en la pared, a distintas alturas, con un signo al lado: **otras riadas, muy viejas.** Alguien las fue apuntando durante siglos, y el signo no lo reconoce nadie del valle. Es el de la ciudad del hielo, donde siempre han sabido lo que pasa si se deja de abrir el canal.
+
+## Lo que pasa por aquí de otras zonas
+
+- **«Falta uno»** (Rimewater): si dejas ir el trineo de Ragna, Asta lo vio pasar hacia la marisma, tapado con lona y goteando.
+- **Halla** bajó por aquí cuando se fue. Asta era una niña, y aún guarda la moneda con que pagó la barca: nunca se ha calentado.
+- **Hemming, el carretero,** baja por este camino a entregar su carga treinta años tarde.
+- **Halvard,** camino de la marisma, si lo llevas con su hija.
+
+## Para el Cartógrafo (cuando se apruebe)
+
+El barco en el prado (a medias, acabado, flotando y encallado), los troncos sueltos y atascados, los ganchos, la barca de cuerda, la campana, la cascada con y sin agua, las rayas de la cueva y los caballos.

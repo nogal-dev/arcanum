@@ -1,6 +1,6 @@
-# Los prados bajos (propuesta, 27 de diciembre)
+# Los prados bajos (aprobada, 27 de diciembre)
 
-Zona de paso entre Hollowmere y la marisma (`costuras.md`). **Aprobado: su sitio.** Lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 210 × 100 casillas; altura de 2 a 0. Sin misión principal.
+Zona de paso entre Hollowmere y la marisma (`costuras.md`). **Aprobado: su sitio.** Lo demás es de Claude; el dueño ha dado la zona por buena, y los nombres son provisionales. 210 × 100 casillas; altura de 2 a 0. Sin misión principal.
 
 ![El plano](zonas/prados-plano.png)
 
