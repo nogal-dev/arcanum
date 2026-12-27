@@ -14,7 +14,47 @@ La causa ya está en el juego: es el ave del Risco del Vendaval, que alguien at�
 - **Los viejos aún hablan del lago.** Los jóvenes no lo han visto y cultivan donde estaba: la granja de Pell está en el fondo.
 - **Se entiende poco a poco.** Al principio solo es un pueblo raro. Al soltar al ave vuelve la lluvia, y con ella el lago.
 
+## Un cruce de caminos que se fue apagando (dueño, 27 de diciembre)
+
+- **Hace muchos años Hollowmere era otra cosa:** mucho más comercio y mucha más gente. Tiene sentido por dónde está, en medio de las cuatro zonas: la piedra de la cantera, el lago y la lluvia, los minerales del volcán y el mar junto a la marisma.
+- **Los jóvenes ya no lo saben,** porque nacieron después.
+- **Según vas reparando lo de alrededor, el pueblo se recupera.** No puede depender solo del ave.
+
+### Cómo se apagó (propuesta de Claude)
+
+Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowmere no cayó de golpe: perdió un camino por generación, y cada una creyó que lo suyo era lo normal.
+
+| Cuándo | Qué se cerró | Qué perdió el pueblo |
+|---|---|---|
+| Hace 60 años | La Forja y Vegahonda, bajo la lava | El metal |
+| Hace 40 | La lluvia, al atar al ave | El lago: la pesca y el molino |
+| Hace 20 | La mina y el camino de la piedra a la capital | La piedra y los carros |
+| Ahora | La calzada de la marisma se hunde y el faro está a oscuras | La sal y el mar. Es lo último que queda, y llegas justo cuando se está perdiendo |
+
+### Cómo se nota al llegar (propuesta)
+
+- **Todo le queda grande:** una plaza enorme para cuatro puestos, un camino ancho con hierba en medio, almacenes cerrados y una posada con treinta ganchos para capas y tres ocupados.
+- **Cada viejo recuerda una pérdida distinta,** según su edad. Nadie las ha juntado: lo haces tú, en los Apuntes.
+
+### Cómo vuelve (propuesta)
+
+**Cada zona devuelve lo suyo, en el orden que quieras,** y según cómo acabó allí:
+
+| Zona | Qué vuelve | Qué se ve | Si acabó mal |
+|---|---|---|---|
+| **La cantera** | La piedra. El camino a la capital, cuando se abra | Se arregla la plaza, y abre un almacén (ya llega piedra a la herrería y al Salón) | La cantera cerrada: el arreglo se queda a medias |
+| **La marisma** | La sal y el pescado de mar | Vuelven los carros y un puesto de pescado | Sin faro o sin calzada, el puesto sigue vacío |
+| **La ceniza** | Primero, lana, miel y comida de la granja. **El metal, mucho más tarde,** cuando vuelva a encenderse la Forja | Más puestos; al final, la herrería con dos fraguas | Si se perdió la granja, vienen a vivir, no a vender |
+| **El Risco** | La lluvia y el lago | Barcas, molino, pesca | Sin lluvia, el pueblo vive solo del comercio |
+
+- **Con cada una llega gente:** se abren casas de la fila vacía y hay más ruido en la plaza y en la posada.
+- **Nada de barras ni porcentajes.** Se ve y lo dicen.
+- **Con las cuatro, el mercado grande:** un día vuelve a llenarse la plaza, con gente de las cuatro zonas que conoces, y solo faltan los que perdiste.
+- **No lo gobiernas tú.** Para eso estará tu propio pueblo (`asentamiento.md`). Aquí ves lo que has hecho fuera.
+
 ## El plano (unas 150 × 112 casillas)
+
+**El boceto es de antes de lo del comercio.** Le faltan los almacenes, más casas cerradas y una plaza más grande, y seguramente algo más de tamaño.
 
 | | Sitio | Qué es |
 |---|---|---|
