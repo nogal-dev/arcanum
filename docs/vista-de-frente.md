@@ -58,6 +58,7 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 | **El último molino,** en los llanos | El campo de batalla. Las manchas sueltas forman un dibujo: dónde estaba cada bando |
 | **Lo alto de la torre del Cénit** | La capital entera. Sus calles y canales dibujan un círculo: ya estaba decidido que se descubriera desde un sitio así (`capital.md`). Tras la misión final, la misma vista con la ciudad cambiada |
 | **El hueco del centro de la isla del viento** | El suelo pasando por debajo: la zona que toque ese día |
+| **La loma de la campana,** en el valle del río (28 de diciembre; `zona-valle.md`) | La raya roja de Kettil en las tres casas, y detrás, en la roca, la marca de otra riada a la misma altura |
 
 ### De cerca, en lo que ya está hecho
 

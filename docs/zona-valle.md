@@ -1,6 +1,6 @@
-# El valle del río (propuesta, 27 de diciembre)
+# El valle del río (aprobada, 28 de diciembre)
 
-Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobado: su sitio, el río en rápidos y las montañas de los lados.** Lo demás es propuesta de Claude, sin confirmar por el dueño, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
+Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobado: su sitio, el río en rápidos y las montañas de los lados.** La zona está aprobada por el dueño (28 de diciembre). El detalle es de Claude, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
 
 ![El plano](zonas/valle-plano.png)
 
@@ -18,10 +18,23 @@ Un valle verde con un río que baja a saltos. Arriba hay pinos y abajo sauces. E
 6. **La barca de cuerda de Asta.** Cruza el río tirando de una maroma, y es como pasan los de la otra orilla. Un mago puede conjurarse un paso.
 7. **Las tres casas del otro lado.** Tierra buena y sola, entre el río y la montaña.
 8. **El barco de Kettil,** en mitad del prado, a cincuenta pasos de un río que no lo podría llevar.
-9. **La campana de la crecida,** en una loma con subida. Desde allí se ve hasta la pared de hielo. Antes avisaba al valle; la cuerda se pudrió.
+9. **La campana de la crecida,** en una loma con subida. Antes avisaba al valle; la cuerda se pudrió. Es el mirador de la zona (abajo).
 10. **El remanso,** el agua mansa de abajo, con criaturas de agua.
 11. **Los caballos sin dueño,** en la orilla del sur. Los de la aldea de Rimewater pastaban aquí abajo cuando llegó la riada, y nadie bajó a buscarlos. Estos son sus nietos. Hablar con ellos: `saberes.md`.
 12. **Montaña que no se sube nunca.**
+
+## El río es pequeño para su cauce
+
+El río de todos los días sale del lago de Rimewater y no hace daño a nadie. El peligro es la riada helada, si cae de golpe por el mismo sitio. Para que se entienda mirando, el agua va por el centro de un cauce mucho más ancho, con piedras redondas y troncos viejos a los lados.
+
+## El mirador: la loma de la campana
+
+**Del dueño, 28 de diciembre:** la marca de Kettil en las casas no se vería desde arriba; tiene que ser en una vista de frente. Lo que sigue es de Claude.
+
+- **A la izquierda, al fondo,** la pared de hielo de Rimewater. **Abajo,** el río, delgado en su cauce ancho. **Enfrente,** las tres casas y el barco.
+- **La marca de Kettil:** una raya roja a la misma altura en las tres casas, por encima de las puertas. Es hasta donde llegaría el agua.
+- **Lo que solo se ve desde aquí:** en la roca de detrás hay una franja más clara, justo a la altura de la raya, con un tronco encajado donde no lo ha podido subir nadie. Ya ha pasado antes. No lo dice nadie, y sirve para convencer a los vecinos que piden pruebas; las rayas de detrás de la cascada dicen además cuántas veces.
+- **Es como está en tu partida:** la pared entera, goteando o caída; los troncos atascados o no; el barco a medias, acabado o encallado; y, si cayó, la raya roja bajo el agua o las casas que faltan.
 
 ## Misiones
 
@@ -49,7 +62,7 @@ Un valle verde con un río que baja a saltos. Arriba hay pinos y abajo sauces. E
 
 - **Tapar las juntas del barco** con brea. La saca Sten de su carbonera, en Las cuestas; si ya no la tiene, hay que hacerla allí con leña de pino.
 - **Poner cuerda a la campana,** para que el aviso llegue a tiempo.
-- **Convencer a las tres casas.** Unos creen lo que ven: les basta un trozo de hielo de la pared que gotea en la mano. Otros quieren saber si ya ha pasado antes, y la prueba está detrás de la cascada. Asta solo necesita que alguien le diga que su padre no está loco.
+- **Convencer a las tres casas.** Unos creen lo que ven: les basta un trozo de hielo de la pared que gotea en la mano. Otros quieren saber si ya ha pasado antes, y la prueba se ve desde la loma de la campana, o detrás de la cascada. Asta solo necesita que alguien le diga que su padre no está loco.
 
 **Cómo acaba lo decide lo que hagas con el Corazón, en Rimewater:**
 
@@ -61,7 +74,7 @@ Un valle verde con un río que baja a saltos. Arriba hay pinos y abajo sauces. E
 | **No cae,** porque llevaste a la salamandra a su casa | Kettil tiene un barco en mitad de un prado y ninguna riada. Con el deshielo el río va subiendo, y un día lo empujáis entre todos. Baja a ver el mar |
 | **Lo dejas todo como está** | Sigue esperando. Cada vez que pasas te pregunta si gotea más |
 
-**Si la pared cayó antes de que lo conocieras,** no hay misión: encuentras el barco encallado, tres casas menos y a Kettil y Asta solos. No te pregunta nada, porque ya no hace falta. **Para que no sea una trampa,** en Rimewater alguien tiene que decir a tiempo que río abajo vive gente (falta añadirlo allí).
+**Si la pared cayó antes de que lo conocieras,** no hay misión: encuentras el barco encallado, tres casas menos y a Kettil y Asta solos. No te pregunta nada, porque ya no hace falta. **Para que no sea una trampa,** en Rimewater alguien tiene que decir a tiempo que río abajo vive gente (propuesta: Eskil, en el campanario; falta añadirlo allí).
 
 **En la marisma,** si cae, esa noche sube mucho el agua, pero llega ya extendida: moja el pueblo y no se lleva a nadie.
 
