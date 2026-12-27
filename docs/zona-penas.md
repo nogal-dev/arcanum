@@ -1,6 +1,6 @@
 # Las peñas (propuesta, 27 de diciembre)
 
-Zona de paso entre Hollowmere y la cantera (`costuras.md`). **Todo es propuesta de Claude, por hablar,** y los nombres, provisionales. 180 × 110 casillas; se sube de la altura 2 a la 3.
+Zona de paso entre Hollowmere y la cantera (`costuras.md`). **Al dueño le gustan sus dos secundarias y cómo enlazan con Hollowmere (27 de diciembre).** El detalle es de Claude, y los nombres, provisionales. 180 × 110 casillas; se sube de la altura 2 a la 3.
 
 **Regla del dueño (27 de diciembre) para las zonas de paso:** no necesitan misión principal. Bastan un par de secundarias, y las de las zonas vecinas pueden pasar por aquí, empezar aquí o acabar aquí.
 
