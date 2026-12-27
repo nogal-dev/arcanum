@@ -112,4 +112,5 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **Las cosas de las otras zonas que no hay que repetir:** Ivo sujetaba una cadena, Halla sujeta una calzada y el Guardián de ceniza guardaba una puerta. Aquí nadie sujeta nada a propósito.
 - **Llevar al Corazón a su casa** no puede ser otra escolta como las cabras o el carro de sal.
 - **El nivel:** hoy, de 6 a 10.
+- **La mazmorra del hielo va aquí** (dueño, 27 de diciembre), y la ciudad en el glaciar. Hoy no hay ninguna. **Dónde (propuesta):** bajo el lago, en la mitad de la aldea que se llevó la riada: calles y casas enteras dentro del hielo, por las que se anda. El Corazón estaría al fondo, y no en mitad del lago como ahora.
 - **Falta:** el plano, las misiones, los secretos, los nombres y las piezas.

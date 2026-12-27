@@ -48,6 +48,26 @@
 - **Una zona no es por fuerza un mapa:** las grandes pueden ser dos o tres.
 - **Cómo se une:** toda zona toca al menos dos. Al este se va por tres sitios: rodeando el anillo por el golfo, por el túnel y por la costa del vapor.
 
+## La ciudad y la mazmorra, aparte (27 de diciembre)
+
+**Lo que vio el dueño:** los cuatro primeros elementos y el hielo tienen dos zonas, una con la mazmorra y otra con la ciudad, pero en planta, rayo, arena, acero y vapor parecía estar todo en el mismo sitio. Propone ampliar el mapa o recortar zonas.
+
+**De Claude, propuesta** (mapa en `mundo-ciudad-mazmorra.png`): **cada elemento tiene una zona salvaje, con su mazmorra, y su ciudad en otra parte.** El reparto aprobado no decía dónde iban las mazmorras de los derivados: era un hueco.
+
+| Elemento | Zona salvaje, con la mazmorra | Ciudad | Qué cambia |
+|---|---|---|---|
+| Tierra, agua, fuego y viento | Cantera, marisma, ceniza y Risco | En su sitio de siempre | Nada |
+| Hielo | Rimewater | En el glaciar | Nada en el mapa. Rimewater no tiene mazmorra hoy: hay que pensársela |
+| **Rayo** | **La sierra,** pegada a la cordillera, donde chocan las tormentas del mar | En el salar | La zona se parte en dos. No hace falta ampliar |
+| **Planta** | **El bosque viejo,** en la punta. Nadie corta ni vive allí, y se llega cruzando el de los elfos | En el bosque | La punta del noreste se alarga |
+| **Arena** | **El desierto hondo,** al sur | En las dunas | La costa del sureste se amplía hacia el sur |
+| **Acero** | Las tierras por donde pasa | **La que viaja.** Como la del viento, no está quieta en ninguna zona | Nada. La mazmorra se queda donde está, y la ciudad pasa de largo |
+| **Vapor** | La costa al sur del volcán | La misma que la del acero, porque es doble | Nada. Al final la ciudad puede acabar aquí, cuando la zona ya esté resuelta |
+
+**Salen 25 zonas en vez de 22.** Las tres nuevas no son vecinas de Hollowmere, así que no tocan nada hecho.
+
+**Se mueve un pueblo:** el de la costa sur del desierto (el 6), porque la costa ha bajado. Sigue siendo lo primero que ves al salir vivo de la costa del vapor.
+
 ## Los pueblos (de Claude, aprobados; mapa en `mundo-pueblos.png`)
 
 **La regla:** un pueblo sale donde se cruza un camino, se pasa un río, hay un puerto o hay algo de lo que vivir. Y donde el viaje se hace largo sin nada en medio.
