@@ -93,6 +93,17 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 **Falta:** decidir qué casas se abren por dentro, los pisos de arriba y qué piezas pedir al Cartógrafo.
 
+## Las misiones, separadas
+
+**Regla del dueño (27 de diciembre):** la misión principal del pueblo no puede depender de una sola zona, ni para empezar ni para acabar. Y que el pueblo se recupere con las zonas es otra cosa aparte.
+
+| | Qué es | Qué hace falta para empezarla |
+|---|---|---|
+| **«Las siete sillas»** | **La misión principal** | Nada: empieza hablando con Tobin, al principio del juego. Avanza con cualquiera de las cuatro zonas, en cualquier orden |
+| **La recuperación del pueblo** | No es una misión. Pasa sola | Lo que hagas en cada zona |
+| **Cuatro misiones secundarias,** una por zona | Lo que trae a Hollowmere cada cosa que vuelve. «El lago» es solo una de ellas | Cada una, su zona. Ninguna hace falta para la principal |
+| **Una misión del propio pueblo** (por pensar) | Para los primeros minutos | Nada, ninguna zona |
+
 ## La misión principal
 
 **Lo que pide el dueño (27 de diciembre):** que dependa de las cuatro zonas de alrededor, no de una. Que se note que se hicieron pensando en Hollowmere.
@@ -164,7 +175,7 @@ Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en lo
 
 **No choca con la regla:** tú no decides nada del pueblo. Solo cuentas, o no, lo que has visto.
 
-### Cada zona trae también algo suyo (ideas)
+### Las cuatro secundarias (ideas)
 
 Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en el pueblo:
 
@@ -175,7 +186,7 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 **Falta mirar:** las cuatro zonas ya están construidas. Creo que bastan unas frases en cada una que nombren su silla, sin tocar sus misiones. Y revisar que las cuatro historias de arriba cuadren con lo que se cuenta allí.
 
-## «El lago», una misión más corta
+## «El lago»: secundaria, la del Risco
 
 **Lo decidido por el dueño (27 de diciembre):** ya no es la misión principal, porque dependía solo del Risco. Y tiene que poder saberse antes de soltar al ave: Pell te cuenta desde el principio que cultiva gracias a que ya no hay agua, y eso sale en los Apuntes de la misión del ave (`notas-mision.md`). Si no haces caso, pasa lo malo.
 
@@ -238,7 +249,7 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 
 - **El rescate de Pell** sigue siendo lo primero, en su sitio nuevo.
 - **La prueba de aventurero,** en el patio de la posada, y los primeros encargos del tablón.
-- **Una misión corta para empezar,** por pensar: algo que enseñe el pueblo y a su gente en los primeros minutos.
+- **Una misión corta para empezar,** por pensar: algo del propio pueblo, sin ninguna zona, que enseñe el sitio y a su gente en los primeros minutos.
 
 ## Los Siete
 
