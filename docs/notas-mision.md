@@ -1,4 +1,4 @@
-# Notas de misión: saber qué está en juego
+# Cabos sueltos: saber qué está en juego en una misión
 
 27 de diciembre. Vale para todas las misiones. No está construido.
 
@@ -14,34 +14,50 @@
 
 La página de una misión enseña quién la pide, de qué va, por dónde vas y enlaces a quién te la dio y a cómo te enteraste. **No guarda nada de lo que has ido sabiendo.** Relaciones ya apunta lo que unos cuentan de otros, y los rumores, lo que oyes por la calle: las notas pueden salir de ahí.
 
+## Cabos sueltos (dueño, 27 de diciembre)
+
+Su referencia es *Zero Parades: For Dead Spies*, con sus *loose threads*:
+
+- **La misión es lo que tienes que hacer,** y debajo van saliendo las cosas que averiguas y que tienen que ver con ella. Pueden servir de pista para resolverla.
+- **Cada una es un cabo.** Mientras está suelto, es una información, un rumor o algo que relacionar.
+- **Cuando lo resuelves, se actualiza.** Allí se tacha; aquí se reescribe con lo que habéis decidido o hecho: «Después de hablar con Pell, hemos decidido levantar un dique», y luego «El dique está hecho».
+- **Así sabes que esa parte ya está atada.**
+
 ## Propuesta de Claude, por hablar
 
-**«Lo que sé»,** debajo de la descripción. Dos a cinco frases cortas, escritas por tu mago.
+**La sección se llama «Cabos sueltos»** (*Loose ends* en inglés), debajo de la descripción. De dos a cinco por misión, escritos por tu mago.
 
-1. **Un hecho y quién te lo dijo.** «Pell cultiva el fondo del lago. Dice que es la mejor tierra que ha tenido».
-2. **Lo que se te ocurre al juntar dos,** en forma de pregunta: «Si vuelve la lluvia, ¿adónde irá el agua?». Es lo que empuja a ir a verlo, sin decirlo. El consejo directo («debería hablar con él antes») lo dejaría para cuando la pregunta no baste.
-3. **Solo lo que has visto u oído.** Si hablaste con Pell horas antes de tener la misión, la nota entra sola al empezarla: hablar con la gente sirve de algo.
-4. **Si te falta algo, se nota sin decir qué.** «No sé quién vive ahora donde estaba el lago».
-5. **Lo importante llega por dos sitios,** y uno está en el camino de la misión. Así nadie se queda sin saberlo por no haber hablado con un vecino.
-6. **Justo antes de lo que no tiene vuelta,** tu mago se acuerda. Con la mano en el grillete: «Me acuerdo del campo de Pell». Y puedes soltarlo e irte.
-7. **Al acabar, la nota se queda con lo que pasó.** «Pell cultivaba el fondo del lago. Ya no».
+**Un cabo tiene tres momentos,** y ocupa siempre el mismo sitio:
 
-**Lo que no lleva:** casillas que marcar, números («2 de 3»), flechas, ni cuántos finales hay. Tampoco dice cuál es el bueno.
+| | Cómo se ve | Ejemplo |
+|---|---|---|
+| **Suelto** | En lápiz, con el hilo colgando | «Pell cultiva donde estaba el lago. Si vuelve la lluvia, ¿adónde irá el agua?» |
+| **A medias** | En tinta, con lo que has decidido | «Pell no quiere irse. Hemos quedado en levantar un dique antes de cerrar la compuerta.» |
+| **Atado** | En tinta, con un nudo al lado | «El dique está hecho. La granja aguantará.» |
 
-**Tampoco es siempre la salida buena:** las notas recogen también lo que interesa a quien va por el otro lado. «Corin paga una bolsa grande por la cría».
+- **Atar un cabo no es hacerlo bien.** También se ata decidiendo lo contrario: «Se lo he dicho a Pell. Se va». O por su cuenta, si pasa lo que tenía que pasar: «El agua llegó antes que yo».
+- **Los cabos sueltos nunca te frenan.** Puedes acabar la misión con todos colgando.
+- **Justo antes de lo que no tiene vuelta,** tu mago se acuerda de los que siguen sueltos. Con la mano en el grillete: «Me acuerdo del campo de Pell». Y puedes soltarlo e irte.
+- **Primero la pregunta y luego el consejo.** Un cabo empieza como un hecho o una pregunta. Si pasa el tiempo y sigue suelto, tu mago añade: «Debería hablar con Pell».
+- **Solo lo que has visto u oído.** Si hablaste con Pell antes de tener la misión, el cabo entra solo al empezarla.
+- **Lo importante llega por dos sitios,** y uno está en el camino de la misión. Así nadie se queda sin saberlo por no haber hablado con un vecino.
+- **También los del otro lado:** «Corin paga una bolsa grande por la cría».
+- **Sin números, flechas ni aviso de cuántos finales hay.** Y sin casillas: lo que cambia es lo que está escrito.
+
+**Al acabar la misión,** la página se queda como está. Leída de arriba abajo, cuenta lo que hiciste, y los cabos que no ataste siguen ahí, colgando. Alguno puede ser el principio de otra misión.
 
 ### El ejemplo entero
 
-| Cuándo | Qué dice «Lo que sé» |
+| Cuándo | El cabo de Pell |
 |---|---|
-| Hablas con Pell, sin misión | Nada en Misiones. Se apunta en su página: la tierra del fondo del lago |
-| Empieza la misión del ave | «Desde que la ataron no llueve en el valle.» · «Pell cultiva donde estaba el lago.» · «Si vuelve la lluvia, ¿adónde irá el agua?» |
-| Hablas con él otra vez | «A Pell no se le había ocurrido. Dice que su abuelo hablaba de una compuerta.» |
-| Con la mano en el grillete | «Me acuerdo del campo de Pell.» |
-| Después | «El agua ha vuelto. La granja está en una isla», o «Pell se ha ido» |
+| Hablas con él, sin misión | Nada en Misiones. Se apunta en su página de Relaciones |
+| Empieza la misión del ave | «Pell cultiva donde estaba el lago. Si vuelve la lluvia, ¿adónde irá el agua?» |
+| Hablas con él otra vez | «A Pell no se le había ocurrido. Hemos quedado en levantar un dique.» |
+| Hecho el dique | «El dique está hecho. La granja aguantará.» |
+| Si no hiciste nada | «El agua llegó a la granja. Pell se ha ido.» |
 
 ### Cómo ponerlo en lo que ya está hecho
 
 - **Repasar las misiones con varios finales** y ver en cuáles la salida difícil no se deja ver. Dos para mirar primero: la marea grande (que Wystan salte a por Halla depende de que antes viera el hielo con sus ojos) y la puerta desde dentro (que Aldous suba contigo depende de que lo sacaras de su agujero).
-- **Las que se eligen de golpe,** sin nada que averiguar, no necesitan notas.
-- **En cada misión nueva,** escribir las notas a la vez que los finales. Si un final no se puede explicar con dos o tres hechos que el jugador pueda oír, está mal planteado.
+- **Las que se eligen de golpe,** sin nada que averiguar, no necesitan cabos.
+- **En cada misión nueva,** escribir los cabos a la vez que los finales. Si un final no se puede explicar con dos o tres hechos que el jugador pueda oír, está mal planteado.
