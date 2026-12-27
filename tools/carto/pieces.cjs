@@ -66,6 +66,10 @@ const A = {
 const G = {
   chick: ['stormChick', each(['fly1', 'fly2', 'fly3', 'fly4', 'sit', 'look', 'spread', 'walk', 'mirror', 'net'], 'stage', { px: 96, ...bare })],
   mirror: ['stormMirror', each(['vanity', 'oval', 'hand', 'barber', 'shard'], 'stage', { px: 96, ...bare })], stand: ['stormMirrorStand', one({ px: 96 })],
+  // (v1100, v1101: her nest, in two, what holds her, and what she drops)
+  nest: ['stormGreatNest', one({ px: 96 })], nestfront: ['stormGreatNestFront', one({ px: 96 })],
+  chain: ['stormChain', each(['flat', 'edge'], 'stage', { px: 96, ...bare })], shackle: ['stormShackle', each(['closed', 'open'], 'stage', { px: 128, ...bare })],
+  anchor: ['stormAnchor', each(['driven', 'loose'], 'stage', { px: 96 })], feather: ['stormFeather', each(['long', 'curved', 'broken'], 'stage', { px: 96 })],
 };
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];

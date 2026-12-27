@@ -151,6 +151,8 @@ v0.146: the storm (`world/storm.gd`). What lasts is in `Save.d.storm`; the night
 
 v0.147: after the bird (`world/skies.gd`). `Skies.how()` says how it ended ("", "ready", "late", "nailed", "sold"); `Skies.rain()` how much it rains here now, by the clock of the game (`Save.d.played`) and how far each zone is behind the mountain (`SkiesData.ZONES`). `Peaks` asks `veil`, `lower` and `thicker` for its cloud. Whatever builds weather for every zone can start from here. `Quests._npc` looks in the zone you are in first, since some people live in two.
 
+v0.147.1: the nest in the Cartographer's art (v1100 and v1101: `pieces.cjs ... nest nestfront chain shackle anchor feather`). `NestArt._chain` lays loose links along any line, flat ones first and then those on edge. The nest's rim is solid (`NestData.NEST`, `RIM`, `GAP`), laid in `Nest.lay`.
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

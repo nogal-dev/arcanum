@@ -10,12 +10,17 @@ const WHO := "tempest"
 const XP := 600
 
 ## Her: where the middle of her is, which way she looks, and where the shackle is on her leg. The nest round it all.
-const MUM := [72.8, 14.2]
+const MUM := [71.4, 13.6]
 const MUM_LOOKS := 2.62
 const ANCHOR := [67.6, 17.2]
-const HEAD := [67.6, 11.4]
-const RING := [66.2, 16.4, 13.4, 8.2]
-const RAMP := [60.0, 24.4]
+const HEAD := [63.0, 12.4]
+## Her nest (the Cartographer's, 15 by 10 squares): its middle, how far out the middle of its rim is, and the way in, over three planks,
+## where her leg and the chain come out. He fights outside it.
+const NEST := [70.3, 13.2]
+const RIM := [6.25, 3.8]
+const RIM_R := 40.0
+const GAP := [67.95, 16.6]
+const GAP_R := 1.75
 ## The rest of the chain: down from the nest and through the rings of the Spire's door.
 const TAIL := [[60.6, 21.6], [60.0, 25.6], [58.0, 28.0], [51.0, 28.6], [42.0, 27.6], [35.0, 26.6], [33.0, 25.0]]
 const RINGS := [[32.7, 24.4], [29.3, 24.4]]

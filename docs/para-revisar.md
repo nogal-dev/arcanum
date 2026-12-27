@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.147.1: el nido, en el arte del Cartógrafo
+
+**Qué trae:** el nido grande, la cadena, el grillete, el ancla y las plumas ya son los del Cartógrafo.
+
+**Para verlo:** F1, cualquier punto de «El nido».
+
+**Lo que decidí yo:** antes las ramas rodeaban toda la explanada. Ahora el nido mide 15×10 y es solo donde está ella; la pata y la cadena salen por los tablones de la entrada, e Ivo pelea fuera. Si lo agrandaba, el barril y la puerta salían mayores que la maga. Cuando ella ha volado se puede entrar.
+
+**De prestado:** ella y él siguen dibujados por código; el Cartógrafo está con sus piezas.
+
 ## v0.147: cómo queda todo
 
 **Qué trae:** lo que hiciste con el ave se nota fuera del Risco.

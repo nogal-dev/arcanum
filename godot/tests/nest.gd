@@ -8,7 +8,7 @@ const T := 48.0
 func run(runner) -> void:
 	t = runner
 	TranslationServer.set_locale("es" if OS.get_cmdline_user_args().has("es") else "en")
-	var all := {"pics": _pics, "fight": _fight, "name": _name, "hand": _hand, "hesper": _hesper, "loose": _loose, "nail": _nail, "magic": _magic, "corin": _corin, "shout": _shout, "sold": _sold, "days": _days, "door": _door, "panel": _panel, "nobird": _nobird, "knot": _knot, "wide": _wide, "talk": _talk}
+	var all := {"pics": _pics, "fight": _fight, "name": _name, "hand": _hand, "hesper": _hesper, "loose": _loose, "nail": _nail, "magic": _magic, "corin": _corin, "shout": _shout, "sold": _sold, "days": _days, "door": _door, "panel": _panel, "nobird": _nobird, "knot": _knot, "wide": _wide, "empty": _empty, "talk": _talk}
 	var some := false
 	for k in all: if OS.get_cmdline_user_args().has(k):
 		some = true
@@ -409,3 +409,25 @@ func _knot() -> void:
 	await t.shot("nest_knot.png")
 	await t.step(150)
 	t.check(not Run.PR.has(p) or Vector2(p.x, p.y) != at, "and goes on")
+
+
+## Once she has flown, you can walk into her nest over the planks, and only there.
+func _empty() -> void:
+	await t.from_save("mid", "crag", Vector2(57, 153) * T)
+	Skies.rehearse(t.main.world, "calma")
+	await t.step(5)
+	t.main.world.enter_zone("crag", Vector2(65.6, 19.6) * T)
+	await t.step(5)
+	for e in Run.E.duplicate(): if e.trouble == "":
+		Run.E.erase(e)
+		e.queue_free()
+	var way: Vector2 = Nest.sq([70.4, 13.2]) - Nest.sq([66.6, 18.8])
+	t.check(range(36).all(func(i): return not Run.zone.bad_step(Nest.sq([66.6, 18.8]) + way * i / 35.0, 13)), "you can walk in over the planks")
+	Run.P.position = Nest.sq([70.4, 13.2])
+	await t.step(20)
+	await t.shot("nest_empty.png")
+	var shut := 0
+	for i in 26:
+		var r := Vector2.from_angle(i * TAU / 26) * Vector2(NestData.RIM[0], NestData.RIM[1]) * T
+		if Run.zone.bad_step(Nest.sq(NestData.NEST) + r, 13): shut += 1
+	t.check(shut >= 20 and shut <= 25, "and its rim is shut elsewhere (%d of 26)" % shut)

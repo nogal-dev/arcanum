@@ -1,13 +1,14 @@
 class_name NestArt
 extends Node2D
-## How the nest of the Galecrag looks (v0.145): stand-ins drawn by code until the Cartographer's arrive (the ring of branches, the chain,
-## her, and the baskets), and him, a stand-in of its people. She is seen from above as everything is: her back, her wings and her head.
+## How the nest of the Galecrag looks (v0.145): the nest, the chain, the shackle and the anchor are the
+## Cartographer's; she, him and the baskets are stand-ins. She is seen from above as everything is: her back, her wings and her head.
 
 const S := NestData.T
 const INK := Color("#22262c")
 static var _pics := {}
 var _ring: Node2D        # what never moves: the nest, and the chain down to the Spire's door
 var _low: Node2D
+var _front: Node2D
 var _mum: Node2D
 var _high: Node2D
 var _had := ""
@@ -22,6 +23,7 @@ static func lay(zone: Zone) -> void:
 	zone.add_child(v)
 	v._ring = v._layer(-6, v._draw_ring)
 	v._low = v._layer(1, v._draw_low)
+	v._front = v._layer(3, v._draw_front)
 	v._mum = v._layer(3, v._draw_mum)
 	v._high = v._layer(6, v._draw_high)
 
@@ -63,43 +65,18 @@ static func pic(n: String) -> Texture2D:
 
 # ---------------------------------------------------------------- the nest
 
+## What she has dropped about: where, which way, which.
+const FALLEN := [[58.4, 14.2, .5, "long"], [61.4, 20.6, 2.4, "broken"], [64.6, 21.4, -.6, "curved"], [57.2, 19.4, 4.0, "curved"], [66.2, 23.0, 1.3, "long"], [60.6, 11.2, 5.3, "broken"], [74.2, 20.8, .2, "long"]]
+
+
+## The front of its rim, over whatever is in it, but not over her.
+func _draw_front() -> void: if Nest.on(): AshArt.put(_front, "crag/nestfront", sq(NestData.NEST))
+
+
 func _draw_ring() -> void:
 	if not Nest.on(): return
-	var rnd := RandomNumberGenerator.new()
-	rnd.seed = 1451
-	var c := Vector2(NestData.RING[0], NestData.RING[1]) * S
-	var gap := sq(NestData.RAMP)
-	var browns := [Color("#6b4d33"), Color("#7d5d3e"), Color("#5a4230"), Color("#8a6c4a"), Color("#776a5a")]
-	# down in it, feathers and moss that forty years have trodden flat
-	for i in 90:
-		var a := rnd.randf() * TAU
-		var p := c + Vector2(cos(a) * NestData.RING[2], sin(a) * NestData.RING[3]) * S * sqrt(rnd.randf()) * .92
-		_ring.draw_set_transform(p, rnd.randf() * TAU)
-		_ring.draw_line(Vector2(-22, 0), Vector2(22, 0), Color("#5b5247", .5), rnd.randf_range(3, 6), true)
-	_ring.draw_set_transform(Vector2.ZERO)
-	for layer in 3:
-		for i in 190:
-			var a := (i + rnd.randf()) * TAU / 190
-			var k := 1.0 + (rnd.randf() - .5) * (.20 - .04 * layer) + .02 * layer
-			var p := c + Vector2(cos(a) * NestData.RING[2], sin(a) * NestData.RING[3]) * S * k
-			if p.distance_to(gap) < 170: continue
-			var along := Vector2(-sin(a) * NestData.RING[2], cos(a) * NestData.RING[3]).angle() + rnd.randf_range(-.42, .42)
-			var h := rnd.randf_range(34, 74)
-			var wide := rnd.randf_range(4.0, 9.5)
-			var u := Vector2.from_angle(along)
-			var bend := u.orthogonal() * rnd.randf_range(-9, 9)
-			var line := PackedVector2Array([p - u * h, p + bend, p + u * h])
-			_ring.draw_polyline(PackedVector2Array([line[0] + Vector2(4, 6), line[1] + Vector2(4, 6), line[2] + Vector2(4, 6)]), Color(0, 0, 0, .16), wide + 2)
-			_ring.draw_polyline(line, Color("#241a12"), wide + 3, true)
-			_ring.draw_polyline(line, browns[rnd.randi() % 5].darkened(.22 - .1 * layer), wide, true)
-			# what the wind has brought up here, caught between them
-			if layer == 2 and i % 17 == 4:
-				var rag := Color(PeaksData.FLAGS[rnd.randi() % 5]).darkened(.12)
-				_ring.draw_colored_polygon(PackedVector2Array([p - u * 9, p + u * 9, p + u * 5 + bend.normalized() * 24, p - u * 6 + bend.normalized() * 19]), rag)
-	for i in 9:
-		var a := rnd.randf() * TAU
-		var p := c + Vector2(cos(a) * NestData.RING[2], sin(a) * NestData.RING[3]) * S * rnd.randf_range(.45, .86)
-		_feather(_ring, p, rnd.randf() * TAU, rnd.randf_range(54, 86), 13, Color("#a7adb3"), .9)
+	AshArt.put(_ring, "crag/nest", sq(NestData.NEST))
+	for q in FALLEN: AshArt.put(_ring, "crag/feather-" + q[3], sq(q), q[2], 1.5)
 	if Nest.door_free(): return
 	var way := PackedVector2Array()
 	for q in NestData.TAIL: way.append(sq(q))
@@ -122,37 +99,19 @@ static func _smooth(p: PackedVector2Array) -> PackedVector2Array:
 
 ## Links, one flat and one on its edge, all along a line.
 static func _chain(ci: CanvasItem, line: PackedVector2Array, size := 1.0) -> void:
-	var step := 15.0 * size
+	var k := .78 * size
+	var step := S * .5 * k
+	var at := []
 	var u := 0.0
-	var n := 0
 	for i in line.size() - 1:
 		var L := line[i].distance_to(line[i + 1])
 		var d := line[i].direction_to(line[i + 1])
 		while u < L:
-			var p := line[i] + d * u
-			ci.draw_set_transform(p, d.angle())
-			if n % 2 == 0:
-				ci.draw_style_box(_link(INK, 5.4 * size), Rect2(Vector2(-12, -8.5) * size, Vector2(24, 17) * size))
-				ci.draw_style_box(_link(Color("#7f8a94"), 2.8 * size), Rect2(Vector2(-10.6, -7.1) * size, Vector2(21.2, 14.2) * size))
-			else:
-				ci.draw_line(Vector2(-9, 0) * size, Vector2(9, 0) * size, INK, 8.4 * size, true)
-				ci.draw_line(Vector2(-7.6, 0) * size, Vector2(7.6, 0) * size, Color("#a3adb6"), 5 * size, true)
+			at.append([line[i] + d * u, d.angle()])
 			u += step
-			n += 1
 		u -= L
-	ci.draw_set_transform(Vector2.ZERO)
-static var _links := {}
-static func _link(c: Color, wide: float) -> StyleBoxFlat:
-	var k := "%s%.1f" % [c.to_html(), wide]
-	if not _links.has(k):
-		var b := StyleBoxFlat.new()
-		b.draw_center = false
-		b.border_color = c
-		b.set_border_width_all(maxi(2, roundi(wide)))
-		b.set_corner_radius_all(9)
-		b.anti_aliasing = true
-		_links[k] = b
-	return _links[k]
+	# (those on edge go through the flat ones, so they come after)
+	for odd in 2: for n in range(odd, at.size(), 2): AshArt.put(ci, "crag/chain-" + ("edge" if odd else "flat"), at[n][0], at[n][1], k)
 
 
 ## A feather from its root, the way it points.
@@ -174,11 +133,16 @@ static func _hand() -> Vector2:
 	if Nest.alive():
 		return Nest.w.e.position + Vector2.from_angle(Nest.w.face) * (30 if Nest.w.hold > 0 else 14) + (Vector2.from_angle(Nest.w.face).orthogonal() * -20 if Nest.w.hold <= 0 else Vector2.ZERO)
 	if d.ivo == "fell": return Vector2(d.at[0], d.at[1]) + Vector2.from_angle(float(d.get("face", 0.0))) * 38
-	return sq(NestData.CRACK)
+	return sq(NestData.CRACK) - (Vector2(.49, .71) * S if d.chain == "nailed" else Vector2.ZERO)
+
+
+## Her foot in the shackle, and the shackle's eye, where the chain begins.
+static func _hip() -> Vector2: return _at(.6, -1.5)
+static func _eye() -> Vector2: return sq(NestData.ANCHOR) + _hip().direction_to(sq(NestData.ANCHOR)) * 18
 
 
 func _between() -> PackedVector2Array:
-	var a := sq(NestData.ANCHOR)
+	var a := _eye()
 	var z := _hand()
 	var slack: float = clampf(1 - a.distance_to(z) / (NestData.CHAIN * S), 0.0, 1.0) * (1 - float(Nest.w.pull))
 	var n := (z - a).orthogonal().normalized() * (a.distance_to(z) * .16 + 170 * slack) * (1 - float(Nest.w.pull))
@@ -195,7 +159,8 @@ func _draw_low() -> void:
 	if _sees(sq(NestData.ANCHOR)):
 		if d.chain in ["", "nailed", "sold"]: _chain(_low, _between())
 		else:
-			_chain(_low, _smooth(PackedVector2Array([sq(NestData.ANCHOR) + Vector2(-24, 14), sq([66.0, 18.6]), sq([64.8, 17.6]), sq(NestData.CRACK)])))
+			AshArt.put(_low, "crag/shackle-open", sq(NestData.ANCHOR), -1.9, 1.1)
+			_chain(_low, _smooth(PackedVector2Array([sq(NestData.ANCHOR) + Vector2(-18, 5), sq([66.0, 18.6]), sq([64.8, 17.6]), sq(NestData.CRACK)])))
 		var c := sq(NestData.CRACK)
 		# what he has behind him, down to where the rest of it lies
 		if not Nest.door_free():
@@ -203,27 +168,17 @@ func _draw_low() -> void:
 			var first := sq(NestData.TAIL[0])
 			_chain(_low, _smooth(PackedVector2Array([h, h.lerp(first, .5) + (first - h).orthogonal() * .14, first])))
 		if d.ivo == "open":
-			_low.draw_polyline(PackedVector2Array([c + Vector2(-46, -20), c + Vector2(-18, -4), c + Vector2(4, 3), c + Vector2(26, 20), c + Vector2(52, 24)]), Color("#1b1d21"), 9, true)
-			if d.chain == "nailed": _anchor(c)
-			else: _chain(_low, PackedVector2Array([c, c + Vector2(16, 26), c + Vector2(6, 48)]))
+			if d.chain != "nailed": _low.draw_polyline(PackedVector2Array([c + Vector2(-46, -20), c + Vector2(-18, -4), c + Vector2(4, 3), c + Vector2(26, 20), c + Vector2(52, 24)]), Color("#1b1d21"), 9, true)
+			# (its ring is up on the left of it)
+			var ring := c + (Vector2(-.49, -.71) * S if d.chain == "nailed" else Vector2(18, 34))
+			if d.chain != "nailed": _chain(_low, PackedVector2Array([c, ring]))
+			AshArt.put(_low, "crag/anchor-" + ("driven" if d.chain == "nailed" else "loose"), ring + Vector2(.49, .71) * S)
 		if d.ivo != "": _lies(Vector2(d.at[0], d.at[1]), float(d.get("face", 0.0)), d)
 		var b := Nest.basket()
 		if b != Vector2.ZERO: basket(_low, b, d.ivo == "")
 		if Nest.alive(): _him()
 	if Nest.told() and _sees(sq(NestData.HESPER_DOOR)) and Save.d.played - float(d.told_at) > KarmaData.DAY * .25: basket(_low, sq(NestData.HESPER_DOOR), false)
 	if not Nest.w.trap.is_empty(): _net_low()
-
-
-## Driven in up to its arms.
-func _anchor(c: Vector2) -> void:
-	_low.draw_set_transform(c, .5)
-	for q in [[INK, 14.0, 9.0], [Color("#76808a"), 8.0, 0.0]]:
-		_low.draw_arc(Vector2(0, -6), 34, .35, PI - .35, 22, q[0], q[1], true)
-		_low.draw_line(Vector2(0, 30), Vector2(0, -34), q[0], q[1], true)
-		_low.draw_line(Vector2(-19, -24), Vector2(19, -24), q[0], q[1] * .8, true)
-		_low.draw_arc(Vector2(0, -44), 10, 0, TAU, 20, q[0], q[1] * .8, true)
-	_low.draw_set_transform(Vector2.ZERO)
-	for i in 7: _low.draw_circle(c + Vector2(cos(i * 1.9) * 30, 18 + sin(i * 2.6) * 14), 5 + i % 3, Color("#6d7178"), true, -1, true)
 
 
 ## A cloak the wind has been at for forty years, and him in it.
@@ -318,17 +273,14 @@ func _draw_mum() -> void:
 	_mum.draw_circle(Vector2.ZERO, 1, Color(0, 0, 0, .24), true, -1, true)
 	_mum.draw_set_transform(Vector2.ZERO)
 	# her leg, out to the shackle, or drawn in
-	var hip := _at(.6, 1.6)
-	var foot := sq(NestData.ANCHOR) if Nest.chain() != "loose" else _at(1.9, 2.5)
+	var hip := _hip()
+	var foot := sq(NestData.ANCHOR) if Nest.chain() != "loose" else _at(1.9, -2.4)
 	for q in [[INK, 21.0], [Color("#b9a05c"), 14.0]]: _mum.draw_line(hip, foot, q[0], q[1], true)
 	for i in [-1, 0, 1]:
 		var u := hip.direction_to(foot).rotated(i * .55)
 		for q in [[INK, 15.0], [Color("#b9a05c"), 9.0]]: _mum.draw_line(foot, foot + u * 40, q[0], q[1], true)
 		_mum.draw_line(foot + u * 38, foot + u * 54, INK, 6, true)
-	if Nest.chain() != "loose":
-		var by := foot.move_toward(hip, 12)
-		_mum.draw_arc(by, 19, 0, TAU, 26, INK, 12, true)
-		_mum.draw_arc(by, 19, 0, TAU, 26, Color("#7a5a44"), 7, true)
+	if Nest.chain() != "loose": AshArt.put(_mum, "crag/shackle-closed", foot, hip.angle_to_point(foot) + PI / 2, 1.1)
 	else: for i in 3: _mum.draw_arc(foot.move_toward(hip, 16), 12 + i, 0, TAU, 20, Color("#8f6f5a", .4), 2, true)      # (where it was)
 	# her tail
 	for i in [-3, 3, -2, 2, -1, 1, 0]: _feather(_mum, _at(-3.4, i * .22), a + PI + i * .11, (4.5 - absf(i) * .28) * S, .92 * S, c.darkened(.12 + .03 * absf(i)))
@@ -387,7 +339,8 @@ func _head(c: Color, open: float) -> void:
 	# she turns it to you, once she isn't pulling
 	if state in ["open", "loose"] and not Storm.glancing(): a += clampf(angle_difference(NestData.MUM_LOOKS, _at(4.2, 0).angle_to_point(Run.P.position)), -.7, .7)
 	elif low: a += .55
-	if Nest.w.work: a -= .8      # (out of the way of your hands)
+	if Nest.chain() in ["", "nailed"]: a += .22      # (so that her foot is seen beside it)
+	if Nest.w.work: a += .7      # (out of the way of your hands)
 	var n := _at(3.6, 0)
 	var h := n + Vector2.from_angle(a) * (1.55 + .35 * open) * S
 	_mum.draw_line(n, h, INK, 88, true)
