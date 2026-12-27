@@ -120,6 +120,8 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en los cuatro sitios eres tú.** Lo que sabes es lo que tienes en los Apuntes.
 
+**Aprobada por el dueño (27 de diciembre), con sus tres salidas:**
+
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
 | **Contarlo todo** (lo difícil) | Con las cuatro historias averiguadas, dices la de cada uno. Duele a todos por igual | Firman de nuevo, sabiendo lo que se hicieron. El mercado vuelve |
@@ -129,6 +131,18 @@ Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en lo
 **Si te falta una historia por averiguar,** no puedes contarlo todo: por eso importa haber mirado bien en cada zona.
 
 **Y de ahí, a la capital:** firman, pero quedan dos sillas vacías. Sin la de la capital, lo que vendan no entra por sus puertas. «Alguien tendría que ir a preguntarles si se acuerdan de nosotros».
+
+**La segunda reunión, con los siete** (dueño, 27 de diciembre): **si en la primera no contaste nada, aquí también se puede resolver.** La capital y la Vela saben más, porque a la capital llega información de todas partes, y saben que la culpa no es de uno solo.
+
+**Cómo llega cada uno** (propuesta):
+
+| En la primera | En la segunda |
+|---|---|
+| **Lo contaste todo** | La capital lo confirma. Nadie se sorprende, y se firma en paz |
+| **Te callaste** | Lo cuentan ellos. Se arregla igual, pero alguien te mira: «Tú estuviste en los cuatro sitios». Puedes admitir que lo sabías o decir que no |
+| **Culpaste a uno** | Se sabe que no fue solo él. Hay que ir a pedirle que vuelva, y te toca a ti. Su silla se vuelve a poner; que te perdone es otra cosa |
+
+**Por qué la capital no dijo nada en veinte años** (propuesta): lo tenía todo apuntado, cada desgracia en un informe distinto. Nadie los juntó, porque a nadie allí le importaba Hollowmere. Los puedes leer tú: son la otra forma de completar los Apuntes.
 
 **No choca con la regla:** tú no decides nada del pueblo. Solo cuentas, o no, lo que has visto.
 
