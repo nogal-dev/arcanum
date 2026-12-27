@@ -177,16 +177,14 @@ Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en lo
 
 **No choca con la regla:** tú no decides nada del pueblo. Solo cuentas, o no, lo que has visto.
 
-### Las cuatro secundarias (ideas)
+### Las cuatro secundarias
 
-Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en el pueblo:
+Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se parezcan entre sí: el lago es de familia y de construir, la del almacén es de esconder, la de la tienda es de cuentas, y la de la noche es de averiguar.
 
-- **Risco:** el lago y la granja de Pell (abajo).
-- **Cantera:** vuelve la piedra y hace falta el almacén viejo, pero ahora vive gente dentro.
-- **Marisma:** llegan los de la sal con todo más barato, y quien lleva la única tienda se hunde.
-- **Ceniza:** aparece el nieto de una familia de Vegahonda, y reclama una casa que lleva sesenta años ocupada por otros.
-
-**Falta mirar:** las cuatro zonas ya están construidas. Creo que bastan unas frases en cada una que nombren su silla, sin tocar sus misiones. Y revisar que las cuatro historias de arriba cuadren con lo que se cuenta allí.
+- **Risco:** «El lago» (abajo).
+- **Cantera:** «No quedan habitaciones» (propuesta).
+- **Marisma:** «Lo que se debe» (propuesta).
+- **Ceniza:** «Antes de que anochezca» (propuesta).
 
 ## «El lago»: secundaria, la del Risco
 
@@ -248,6 +246,63 @@ Para que las cuatro pesen lo mismo, no solo el Risco tiene una misión corta en 
 | Juntas las dos cosas | «Wendel no está en el lago. Está en el campo de Pell» |
 
 **Si el ave sigue atada,** no llueve, el pozo baja cada vez más y alguna familia se marcha. No hay misión del lago, pero lo de Wendel se puede averiguar y contar igual.
+
+## «No quedan habitaciones»: secundaria, la de la cantera (propuesta de Claude)
+
+**La pregunta que estaba ahí desde el primer minuto.** Ysolde siempre dice que no le quedan habitaciones. En su perchero hay treinta ganchos y tres capas. ¿Quién duerme en su posada?
+
+**La verdad.** Los faroleros de la marisma venden gente en un pueblo del camino de la piedra. Algunos se escapan. Ysolde los esconde, y cuando no le caben, los pasa de noche al almacén viejo de la piedra, que lleva veinte años cerrado. Ahora mismo hay cinco. No lo sabe ni Tobin.
+
+**Por qué empieza ahora.** Vuelve la piedra, y Thora manda abrir el almacén. Y con los carros llega **un comprador de piedra que no mira la piedra:** mira a la gente.
+
+1. **Notarlo.** Ysolde cocina para muchos más de los que hay. En el almacén, el polvo está barrido por dentro. Te lo cuenta ella si se fía de ti; si no, lo ves tú de noche.
+2. **La noche.** Hay que sacarlos de allí antes de que abran, cruzando el pueblo con él despierto y con un perro. Es sigilo como el de la cantera, pero al revés: no te escondes tú, los escondes a ellos. Tu luz los delata, y apagar un farol los salva.
+3. **Qué se hace con él y con ellos.**
+
+| Cómo acaba | Qué haces | Qué queda |
+|---|---|---|
+| **Escondidos** | Los pasas a una de las casas cerradas | Él se va sin nada, y volverá otro. Ellos viven con las contraventanas echadas |
+| **A la luz** (lo difícil) | Convences al pueblo de que lo sepan todos, y a la mañana siguiente están en la plaza con cada vecino a su lado | Se queda sin a quién reclamar. Abren casa, y uno trabaja en la posada. Ysolde, por fin: «Me queda una habitación» |
+| **Lo quitas de en medio** | Lo matas, o lo atas y se lo llevan a la capital | Muerto, no vuelve él, pero preguntarán por él. Atado, cuenta quién lo manda |
+| **Los vendes** | Le dices dónde están | Cobras. Ysolde cierra la posada y se marcha, y con ella el gremio. Nadie más te da una cama en Hollowmere |
+
+**Enlaza con** la barca del carrizal, los del faro, el hilo del pueblo donde venden gente y el pueblo de los forajidos que acabarás liberando.
+
+## «Lo que se debe»: secundaria, la de la marisma (propuesta de Claude)
+
+**La más tranquila: no se pelea.** Va del tendero (hay que ponerle nombre), al que le compras desde el primer día.
+
+**Por qué empieza ahora.** Vuelven la sal y el pescado, y el puesto de Sanna vende a un tercio de su precio. El pueblo entero se va allí, y él saca la libreta y reclama veinte años de deudas.
+
+1. **La libreta, de frente.** Te pide que vayas a cobrar. Antes puedes leerla: hay nombres de casi todas las casas, y se ve quién paga y quién no.
+2. **Ir casa por casa.** Cada uno cuenta su versión. Unos dicen que los ha robado con los precios. Otros, que sin él se habrían muerto de hambre un invierno.
+3. **Lo que se averigua: las dos cosas son verdad.** Cobraba de más a quien podía, y a dos familias no les cobró nunca. Las páginas de esas dos están en blanco, y él se avergüenza más de eso que de lo otro. Y también debe dinero él, a un prestamista de la capital.
+
+| Cómo acaba | Qué haces | Qué queda |
+|---|---|---|
+| **Cobrar** | Le traes su dinero | Él se salva. Una familia vende lo que tiene y se va, y el pueblo te mira mal |
+| **Quemar la libreta** | Desaparecen todas las deudas | Eres un héroe una semana. Él no puede pagar lo suyo: una mañana la tienda está vacía y con la puerta abierta |
+| **Que lleve el almacén** (lo difícil) | Le enseñas la libreta a Sanna, con las páginas en blanco. Ella sabe vender sal, pero no conoce a nadie; él conoce a todos | La tienda se junta con el almacén del pescado. Precio justo, y las deudas se pagan trabajando |
+
+## «Antes de que anochezca»: secundaria, la de la ceniza (propuesta de Claude)
+
+**Lo que ya cuenta el juego.** Los ceniceros venden en la feria de Hollowmere, y aquí los llaman cuervos. **Lo que nadie ha preguntado:** por qué recogen siempre antes de que anochezca, y por qué viven sesenta años al lado de la lava teniendo un pueblo a medio día de camino.
+
+**La verdad.** Cuando se perdió Vegahonda se salvó todo el mundo. Ese invierno, los que habían trabajado en la Forja pidieron techo en la granja, y la abuela de Wenna les dijo que no (eso ya está en el juego, en la carta). **Entonces vinieron andando hasta Hollowmere, y Hollowmere les cerró el paso.** Había sido mal año y tuvieron miedo de que no hubiera para todos. Pasaron la noche fuera. Por la mañana había once que no se levantaron, los viejos y los enfermos. Los demás se volvieron a la ceniza. En el pueblo no se habla de eso, y a los jóvenes no se lo han contado.
+
+**Por qué empieza ahora.** Con el valle arreglado, Tansy abre un puesto fijo en la calle del hierro. Le han dejado una casa. Llega la noche, y duerme fuera, en el suelo, pasado el puesto de Harl.
+
+1. **Las once piedras.** En la salida del este hay una fila de piedras que todos toman por la linde. No están a la distancia de una linde: están a la distancia de una persona tumbada.
+2. **Averiguarlo.** El viejo Odger tenía ocho años y estaba allí. Si no vive, lo sabe la tía Bess, porque él se lo contó. Aldous no lo sabe: cree que se salvaron todos. Y **Harl sí lo sabe:** su abuelo guardaba el camino aquella noche. Por eso no ha faltado un solo día a su puesto.
+3. **Qué se hace con ello.**
+
+| Cómo acaba | Qué haces | Qué queda |
+|---|---|---|
+| **Callar** | Se lo prometes a Harl | Todo sigue. Tansy vende de día y duerme fuera |
+| **Culpar a Harl** | Cuentas lo de su abuelo y nada más | El pueblo ya tiene un culpable y se queda tranquilo. Harl deja el puesto y se va. En el este no queda nadie |
+| **Los once nombres** (lo difícil) | Los reúnes, porque quedan pocos que los sepan: Odger, Bess y quien los guarde. Una noche sale el pueblo entero con luces, y se dice uno por piedra | Harl aparta la barrera, y no se vuelve a poner. Tansy duerme en su casa. Nadie dice «cuervos» |
+
+**Pesa en «Las siete sillas»:** en la primera reunión, Hollowmere también tiene algo que contar. Cuatro hicieron daño por miedo, y el quinto es el pueblo que invita.
 
 ## Lo que pasa antes
 
