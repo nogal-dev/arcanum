@@ -10,7 +10,7 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 
 ## Los sitios
 
-1. **El claro de los ceniceros.** Hacen noche aquí cuando van a vender a Hollowmere, a un paso del pueblo. Si preguntas por qué no duermen allí, cambian de tema: es la primera pista de «Antes de que anochezca» (`zona-hollowmere.md`).
+1. **El claro de los ceniceros.** Cuando van a vender a Hollowmere, pasan la noche en este claro, en el suelo, aunque el pueblo está a un paso. Si les preguntas por qué no se quedan a dormir en el pueblo, cambian de tema: es la primera pista de «Antes de que anochezca» (`zona-hollowmere.md`).
 2. **El cortafuegos.** Una franja sin árboles que cruza el bosque de montaña a montaña. La abrió Hollowmere hace sesenta años, el invierno después de la lava, para que un incendio no llegara al pueblo. La granja quedó al otro lado.
 3. **La torre de Bodil.** Vigila y limpia el cortafuegos, como su madre. Hollowmere le manda harina a cambio. Se sube, y se ve hasta la granja.
 4. **La osera,** al pie de la ladera. Lleva un mes echando vapor.
