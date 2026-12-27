@@ -83,21 +83,31 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 **Quiénes son los Siete.** Los siete sitios que hacían el mercado. En el Salón hay una mesa redonda y siete sillas, cada una hecha en su tierra. Una vez al año se sentaba alguien de cada sitio y se ponían de acuerdo.
 
-| Silla | De qué está hecha | Quién dejó de venir |
-|---|---|---|
-| **La cantera** | Piedra | Hace 20 años |
-| **La Forja y Vegahonda** | Hierro | Hace 60 |
-| **La gente del Risco** | Pino y cuerda | Hace 40 |
-| **La gente de la sal** | Madera blanqueada por la sal | Siguió viniendo hasta hace poco |
-| **Los monjes del Archivo** | Roble oscuro, con un libro tallado | Cuando se hundió |
-| **La capital** | La más alta, tapizada | Hace 20, al cortarse el camino |
-| **Hollowmere** | Una barca vieja, cortada | Sigue sentándose Tobin, solo |
+**Decidido por el dueño (27 de diciembre):**
+
+- **Una silla por zona:** cantera, ceniza, Risco y marisma. Con Hollowmere, cinco.
+- **La misión tiene dos partes.** La primera acaba con las cuatro zonas. Entonces te cuentan que en la mesa también se sentaba alguien de la capital, y te mandan hacia allí.
+- **La segunda sigue por debajo del juego** hasta que los siete se sienten de verdad.
+
+| Silla | De qué está hecha (propuesta) | Quién dejó de venir | Parte |
+|---|---|---|---|
+| **Hollowmere** | Una barca vieja, cortada | Sigue sentándose Tobin, solo | 1 |
+| **La cantera** | Piedra | Hace 20 años | 1 |
+| **La ceniza** (la Forja y Vegahonda) | Hierro | Hace 60 | 1 |
+| **El Risco** | Pino y cuerda | Hace 40 | 1 |
+| **La marisma** | Roble oscuro, blanco de sal | Cuando se hundió el Archivo | 1 |
+| **La capital** | La más alta, tapizada | Hace 20, al cortarse el camino | 2 |
+| **La séptima** (sin decidir) | Barro cocido | Nadie se acuerda de quién era | 2 |
+
+**La séptima, propuesta: la ciudad del fuego.** En Hollowmere creen que esa silla es un adorno. Mucho después llegas a una ciudad hecha del mismo barro, y lo entiendes. Encaja con lo escrito: la Forja le mandaba su lava por el aliviadero, y también se quedó sin la lluvia del ave. Dos de los que se sentaban a esa mesa le hicieron daño sin saberlo.
+
+**La silla de la marisma** la ocupan los monjes o la gente de la sal, según lo que hiciste. Son dos grupos distintos: los tres monjes de la ermita, que son los que vivían en el Archivo, y el pueblo de Sanna.
 
 **Empieza al principio del juego.** Tobin te enseña la mesa: cada año se sienta y espera, por si viene alguien. No te pide que los traigas. Ya te manda a las cuatro zonas por los caminos, y la misión va sola por debajo de todo lo que haces.
 
-**Cada zona que terminas llena una silla,** en cualquier orden, y se sienta quien quedó según lo que hiciste: Thora o Dunstan; Wenna, Tansy o Aldous; Hesper, Dagny o Corin; Sanna o Wystan; Cuthbert u Odell. Si allí acabó todo mal, la silla se queda vacía. La de la capital puede llegar más tarde.
+**Cada zona que terminas llena una silla,** en cualquier orden, y se sienta quien quedó según lo que hiciste: Thora o Dunstan; Wenna, Tansy o Aldous; Hesper, Dagny o Corin; Sanna, Wystan, Cuthbert u Odell. Si allí acabó todo mal, la silla se queda vacía.
 
-**El final: la primera reunión en veinte años.** Se sientan, y empiezan los reproches. Porque **cada desgracia la causó uno de ellos, sin saber lo que les hacía a los demás:**
+**El final de la primera parte: la primera reunión en veinte años.** Se sientan los cinco, y empiezan los reproches. Porque **cada desgracia la causó uno de ellos, sin saber lo que les hacía a los demás:**
 
 - Aldous abrió la puerta de la Forja para salvar a doscientas personas, y la lava se llevó el valle.
 - En La Calma ataron al ave para no perder más casas, y se secó el lago.
@@ -108,11 +118,13 @@ Ninguno era malo: todos tenían miedo. Y **la única persona que ha estado en lo
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
-| **Contarlo todo** (lo difícil) | Con las cuatro historias averiguadas, dices la de cada uno. Duele a todos por igual | Firman de nuevo, sabiendo lo que se hicieron. El mercado vuelve entero |
+| **Contarlo todo** (lo difícil) | Con las cuatro historias averiguadas, dices la de cada uno. Duele a todos por igual | Firman de nuevo, sabiendo lo que se hicieron. El mercado vuelve |
 | **Callar** | Dices que nadie tuvo la culpa | Firman igual. Mucho después alguien se entera de que lo sabías |
 | **Culpar a uno** | Cuentas solo lo de unos | Los demás se unen contra él. Esa silla se saca del Salón, y su gente no vuelve al pueblo |
 
 **Si te falta una historia por averiguar,** no puedes contarlo todo: por eso importa haber mirado bien en cada zona.
+
+**Y de ahí, a la capital:** firman, pero quedan dos sillas vacías. Sin la de la capital, lo que vendan no entra por sus puertas. «Alguien tendría que ir a preguntarles si se acuerdan de nosotros».
 
 **No choca con la regla:** tú no decides nada del pueblo. Solo cuentas, o no, lo que has visto.
 
