@@ -21,7 +21,7 @@
 
 ### El día
 
-- **Un ciclo de 40 minutos:** 18 de día, 3 de atardecer, 16 de noche y 3 de amanecer. Se cambia probando.
+- **Un ciclo de 40 minutos** (aprobado por el dueño, 27 de diciembre): 18 de día, 3 de atardecer, 16 de noche y 3 de amanecer. Se cambia probando.
 
 | Juego | Ciclo entero |
 |---|---|
@@ -38,7 +38,8 @@
 - **La noche de las misiones,** más negra, se queda para ellas y para las mazmorras.
 - **Esperar:** junto a una hoguera encendida, en una cama o en una posada. Eliges amanecer, mediodía, atardecer o noche, y ves pasar el cielo. No con enemigos cerca ni en mitad de una misión. **Los claros de viajeros,** que ya van en todas las zonas, son el sitio natural: así no hace falta saber fuego.
 - **Esperar cuenta como tiempo de verdad:** lo que se sabe de ti sigue viajando, las tiendas se llenan y lo de «días después» llega.
-- **Las misiones con su propia noche** siguen como están. Al empezarlas, el reloj se pone a esa hora y se para; al acabar, sigue desde ahí. Las que ahora hacen que se haga de noche porque sí pasan a pedirte que vuelvas de noche o a dejarte esperar allí mismo, si encaja con lo que cuentan.
+- **En una misión de noche, la noche espera** (dueño, 27 de diciembre): el reloj sigue, y si llega la hora de amanecer y no has terminado, la noche se alarga hasta que acabes. Con noches largas casi nunca hará falta, y cuando pase se notará poco: de 20 minutos a 30, no de 7 a 30.
+- **Las que ya están hechas** ponen el reloj de noche al empezar. Las que ahora hacen que se haga de noche porque sí pasan a pedirte que vuelvas de noche o a dejarte esperar allí mismo, si encaja con lo que cuentan.
 - **Dentro de una mazmorra no se nota,** pero al salir ha pasado.
 
 **Qué cambia de noche:**
@@ -93,7 +94,15 @@ La capital tiene el tiempo de su campiña. Las ciudades que tienen techo o no lo
 
 ### En qué orden
 
-1. **Una prueba en una sola zona,** con el reloj, el color de cada hora y la espera en la hoguera. Ahí se ve si convence.
+1. **La prueba en Hollowmere** (aprobada, 27 de diciembre; cuando se termine el Risco del Vendaval):
+   - el reloj de 40 minutos y el color de cada hora;
+   - las sombras que giran con el sol, en capas aparte del mapa, y se apagan de noche;
+   - la noche, con lo que se ve cerca y lejos, las ventanas y las farolas encendidas, y que una luz conjurada sirva;
+   - esperar unas horas en una hoguera;
+   - en F1, saltar a cualquier hora y acelerar el reloj;
+   - medir cuánto ocupan las capas y cuánto cuesta dibujarlas, también en un mapa grande.
+
+   Las misiones y los demás mapas no se tocan hasta ver si convence.
 2. **El ciclo en todas,** con la gente y las criaturas de noche, y el repaso de las misiones.
 3. **El tiempo,** empezando por lluvia y niebla, que ya están medio hechas.
 4. **Lo que depende de ello:** secretos, criaturas de noche y cambios en la magia, con cada zona.
