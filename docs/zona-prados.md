@@ -15,9 +15,9 @@ Pastos abiertos, casi sin árboles, que bajan hacia el mar en tres escalones. Aq
 3. **La loma,** un escalón más alto, con subida. Un puñado de bandidos vigila las casas desde arriba. Cuando se van, es un mirador: se ven el pueblo, los pastos y la marisma.
 4. **La casa de Frida,** junto a la ría.
 5. **El dique viejo,** de tierra. Separa los pastos de lo que cubre el mar.
-6. **La compuerta de los monjes.** Una hoja de madera en el dique: el arroyo la empuja y sale; el mar la empuja y la cierra. Está atascada, abierta, con un tronco y barro prensado.
+6. **La compuerta de los monjes.** Una hoja de madera en el dique, por donde el arroyo cruzaba hacia la marisma y el mar. Se abría sola hacia fuera: el arroyo la empujaba y salía; al subir la marea, el mar la empujaba al revés y la cerraba. Está atascada, abierta, con un tronco y barro prensado. Como el arroyo está seco, el mar sube por su cauce con cada marea alta, llega a los pastos y deja la sal en la tierra.
 7. **La barcaza,** varada en el arroyo desde que se secó, hace cuarenta años.
-8. **La charca,** la última agua dulce para el ganado. Se ha metido en ella la primera criatura de agua, sola.
+8. **La charca,** la última agua dulce para el ganado. No es de lluvia, que sin ella se habría secado en un verano o dos: la llena un manantial, agua que viene por debajo de la tierra desde las montañas, donde sí hay nieve. Es mucho más pequeña que antes, con un cerco ancho de barro agrietado alrededor que enseña hasta dónde llegaba. Se ha metido en ella la primera criatura de agua, sola.
 9. **El prado salado,** fuera del dique, con la primera manada pequeña.
 
 ## Misiones

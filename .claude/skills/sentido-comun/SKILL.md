@@ -22,6 +22,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - ¿Quién lo hizo, para qué, y **lo habría puesto ahí** alguien que tiene que usarlo cada día? El trabajo pesado va en llano y junto al camino; una granja, donde crece algo; un pueblo, donde hay agua.
 - ¿Cómo se llega? Si tú no puedes subir, ¿cómo suben los que viven ahí, los lobos o quien lo construyó?
 - ¿De qué viven: agua, comida, leña, a quién venden?
+- **Si hay agua, ¿de dónde sale y adónde va?** Tierra adentro casi no llueve desde hace cuarenta años: una charca, un pozo o un arroyo necesitan un manantial, el deshielo o el mar.
 - ¿El tamaño pega con su uso? Un puente enorme en una vereda necesita una razón.
 - ¿Pega con lo de alrededor: viento, calor, altura, agua, criaturas, la zona vecina?
 - ¿El orden en el camino es el orden en que pasaron las cosas?
