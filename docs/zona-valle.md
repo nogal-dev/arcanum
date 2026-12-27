@@ -1,6 +1,6 @@
-# El valle del río (aprobada, 28 de diciembre)
+# El valle del río (propuesta, 27 de diciembre)
 
-Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobada por el dueño (28 de diciembre).** El detalle es de Claude, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
+Zona de paso entre Rimewater y la marisma (`costuras.md`). **Aprobado: su sitio, el río en rápidos y las montañas de los lados.** Lo demás es propuesta de Claude, sin confirmar por el dueño, y los nombres, provisionales. 182 × 190 casillas; altura de 3 a 0. Sin misión principal. No toca Hollowmere: es para más adelante, con enemigos más fuertes.
 
 ![El plano](zonas/valle-plano.png)
 
@@ -11,7 +11,7 @@ Un valle verde con un río que baja a saltos. Arriba hay pinos y abajo sauces. E
 ## Los sitios
 
 1. **El primer rápido,** al salir de Rimewater, con criaturas de escarcha.
-2. **El paso bajo la montaña.** Bandidos, junto al camino.
+2. **El paso bajo la montaña.** Bandidos, junto al camino. Detrás de sus tiendas está la boca de las cuevas de la sierra, que usan de almacén (`sierra.md`).
 3. **La cascada.** El escalón más alto. Detrás hay una cueva que no se ve (el secreto).
 4. **Los cuarenta troncos,** atascados en el segundo salto.
 5. **El campamento de los gancheros,** que son los que llevan troncos río abajo, con unas varas largas acabadas en gancho.

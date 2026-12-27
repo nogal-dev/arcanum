@@ -1,6 +1,6 @@
 # El Alto y la campiña de la capital (idea general aprobada por el dueño, 27 de diciembre)
 
-**Idea general de Claude, segunda versión, aprobada:** las piedras como hilo de todos los alrededores de la capital, y el pan como misión de esta zona. El plano y todo el detalle siguen siendo propuesta. Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales.
+**Idea general de Claude, segunda versión, aprobada:** las piedras como hilo de todos los alrededores de la capital, y el pan como misión de esta zona. El plano y todo el detalle siguen siendo propuesta. Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales. **Las misiones y los secretos, paso a paso: `zona-alto-misiones.md` (propuesta).**
 
 **Lo que dijo el dueño de la primera** (27 de diciembre):
 
@@ -102,4 +102,4 @@
 - **Que no se repita** el campo de Wenna, ni las once piedras de Hollowmere, que son tumbas.
 - **Quien empiece con fuego** no puede quedar castigado: hacen falta sitios sin trigo donde pelear.
 - **No contar el final antes de tiempo:** hasta ser Gran Maestro no se sabe qué hay debajo.
-- **Si el ave está suelta,** llueve, pero la cosecha de este año ya está hecha: la misión funciona igual, y la gente tiene esperanza.
+- **Si el ave está suelta,** llueve, pero el trigo de este año ya ha crecido poco, y se está segando: la misión funciona igual, y la gente tiene esperanza.
