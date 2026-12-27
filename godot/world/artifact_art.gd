@@ -136,6 +136,28 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			for q in loops: for i in range(1, q.size(), 2): ci.draw_circle(q[i], .018 * s, Color("#8f7650"), true, -1, true)
 			ci.draw_circle(p.call(0, -.02), .115 * s, DARK, true, -1, true)
 			ci.draw_circle(p.call(0, -.02), .085 * s, Color("#d8c29a"), true, -1, true)
+		"feather":
+			# a long white feather, a little bent, its barbs parting near the tip; full, it stands and stirs
+			var a := -1.05 + (.10 * sin(t * 5) if glow >= 1 else .02 * sin(t * 1.4))
+			if glow > 0: for i in 3: ci.draw_circle(at, s * (.34 + .11 * i), Color(.88, .95, 1, .12 * glow), true, -1, true)
+			var u := Vector2.from_angle(a)
+			var n := u.orthogonal()
+			var spine := PackedVector2Array()
+			var vane := PackedVector2Array()
+			var back := PackedVector2Array()
+			for i in 13:
+				var k := i / 12.0
+				var c := at + (u * (k - .5) + n * .10 * sin(PI * k)) * s * .96
+				spine.append(c)
+				var wide := s * .17 * sin(PI * clampf((k - .16) / .84, 0, 1) * .5 + .02) * (1 - pow(maxf(0, k - .72) / .28, 2) * .94) if k > .16 else s * .01
+				vane.append(c + n * wide)
+				back.append(c - n * wide * .8)
+			back.reverse()
+			var shape := vane + back
+			ci.draw_colored_polygon(shape, Color("#f2f7fb"))
+			for i in range(3, 12): ci.draw_line(spine[i], spine[i] + (u * .10 + n * (.12 if i % 2 else -.10)) * s, Color("#a9bccb"), .022 * s, true)
+			_edge(ci, shape, s)
+			ci.draw_polyline(spine, Color("#7d8f9e"), .035 * s, true)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()
@@ -180,7 +202,7 @@ static func on_belt(ci: CanvasItem, hip: Vector2, sc: float, side: int, sway: fl
 static func lit(id: String) -> float:
 	if id == "heartbeat": return Artifacts.glow()
 	if id == "blind": return 1.0 if Artifacts.dark() else 0.0
-	if id in ["handbell", "stake", "iron"]: return Artifacts.full
+	if id in ["handbell", "stake", "iron", "feather"]: return Artifacts.full
 	if id == "glass": return clampf(Artifacts.looking.get("t", 0.0) / ArtifactData.LOOKS, 0, 1)
 	return clampf(1.4 - (Run.time - Artifacts.sang) * 1.2, 0, 1) if id == "canary" else 0.0
 
@@ -205,6 +227,7 @@ static func over_head(ci: CanvasItem) -> void:
 		ci.draw_circle(o, ArtifactData.STAKE_R, Color(1, .85, .55, .06 * k), true, -1, true)
 		for i in 24: ci.draw_arc(o, ArtifactData.STAKE_R, TAU * i / 24 + Run.time * .12, TAU * (i + .62) / 24 + Run.time * .12, 6, Color(1, .86, .56, .85 * k), 4, true)
 		draw(ci, "stake", o, 34, Run.time, k, false)
+	if not Artifacts.winged.is_empty(): _wings(ci)
 	if Artifacts.branded != null and is_instance_valid(Artifacts.branded):
 		var e := Artifacts.branded
 		var o := e.position - Run.P.position + Vector2(0, -e.r - 26)
@@ -224,3 +247,22 @@ static func over_head(ci: CanvasItem) -> void:
 			ci.draw_arc(Vector2(-12, -8), 16 + 40 * q, -2.6 - i * .1, -.6, 20, Color("#ffd97a", (1 - q) * .9), 3, true)
 	var b := Run.time - Artifacts.on_beat
 	if b < .5: ci.draw_arc(Vector2.ZERO, 18 + 60 * b, 0, TAU, 40, Color("#ff8a4a", (1 - b * 2) * .9), 3, true)
+
+
+## She, over you, and the air she moves: the young one; or, if there was never any friendship, a great shadow going round.
+static func _wings(ci: CanvasItem) -> void:
+	var q: Dictionary = Artifacts.winged
+	var k: float = smoothstep(0, .5, ArtifactData.WINGS_FOR - q.t) * smoothstep(0, .6, q.t)
+	var since: float = Run.time - q.beat
+	if since < .7:
+		for i in 14:
+			var a: float = TAU * i / 14 + q.n * .7
+			var r: float = 40 + (ArtifactData.WINGS_FAR - 40) * smoothstep(0, 1, since / .7) - (i % 3) * 14
+			ci.draw_arc(Vector2.ZERO, r, a, a + .3, 10, Color(1, 1, 1, .62 * (1 - since / .7)), 3.4 * (1 - since / .7) + 1, true)
+	var a: float = Run.time * .9
+	var frame := "crag/chick-fly%d" % (1 + int(Run.time * 13) % 4)
+	if Chick.friend():
+		var p := Vector2.from_angle(a) * 16 + Vector2(0, -34 - 120 * (1 - k))
+		ci.draw_texture_rect(Skies.soft(), Rect2(Vector2(14, 22) - Vector2(56, 42), Vector2(112, 84)), false, Color(0, 0, 0, .26 * k))
+		AshArt.put(ci, frame, p, a + PI / 2 + .3, 1.55, Color(1, 1, 1, k * .94))
+	else: AshArt.put(ci, frame, Vector2.from_angle(a) * 40, a + PI, 5.2, Color(0, 0, 0, .30 * k))

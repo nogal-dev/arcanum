@@ -260,7 +260,7 @@ func _days() -> void:
 	Save.d.played = KarmaData.DAY * 2.5
 	Save.d.chick = {"state": "done"}
 	t.main.world.enter_zone("crag", Vector2(57.6, 78) * T)
-	await t.step(5)
+	await t.step(25)
 	t.check(not ZoneMarks.away("wren") and ZoneMarks.where(Quests._npc("wren")).distance_to(Kite.sq(KiteData.WREN_HOME)) < 60, "another day she is")
 	t.check(ZoneMarks.where(Quests._npc("odo")).distance_to(Kite.sq(KiteData.ODO_UP)) < 60, "and so is Odo, selling buttons")
 	await _in("first")

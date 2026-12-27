@@ -180,9 +180,10 @@ func _draw() -> void:
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)
 	draw_circle(Vector2(3, 4), r, Color(0, 0, 0, .4))
-	draw_circle(Vector2.ZERO, r, Color("#bfe9ff") if frozen > 0 else (Color("#9a94b8") if stun > 0 else Color(def.c)))
-	draw_arc(Vector2.ZERO, r, 0, TAU, 32, ec, 2.0 if tier == "normal" else 4.0, true)
-	Icons.draw(self, a.form, Vector2.ZERO, r * 1.25, Color(1, 1, 1, .8))
+	var up := Vector2(-4, -26) * Artifacts.lift(self)
+	draw_circle(up, r, Color("#bfe9ff") if frozen > 0 else (Color("#9a94b8") if stun > 0 else Color(def.c)))
+	draw_arc(up, r, 0, TAU, 32, ec, 2.0 if tier == "normal" else 4.0, true)
+	Icons.draw(self, a.form, up, r * 1.25, Color(1, 1, 1, .8))
 ## Their picture now, among those they have (assets/people/foes): tied up they sit, walking they walk.
 func _picture() -> Texture2D:
 	var id: String = def.person
@@ -207,7 +208,9 @@ func _draw_person() -> void:
 	var a := fade
 	if def.get("hidden", false) and hidden_t >= 0: a = .14
 	var s := Player.SPR * (1.3 if tier == "elite" else 1.0)
-	draw_set_transform(Vector2.ZERO, face + PI / 2, Vector2.ONE * s)
+	var up := Artifacts.lift(self)
+	if up > 0: draw_circle(Vector2(3, 4), r * .9, Color(0, 0, 0, .35 * a), true, -1, true)
+	draw_set_transform(Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s)
 	draw_texture(_picture(), Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if yielded == "tied":

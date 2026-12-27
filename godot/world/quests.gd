@@ -83,6 +83,8 @@ static func _set_level(id: String, L: int) -> void:
 
 ## Someone by id, in any zone (most live in Hollowmere; Corbin waits by his cart in the Saltmarsh).
 static func _npc(id: String) -> Dictionary:
+	# (some are in one place on some days and in another on others: here comes first)
+	if Run.zone != null: for n in Run.zone.def.get("npcs", []): if n.id == id: return n
 	for z in WorldData.ZONES.values():
 		for n in z.get("npcs", []):
 			if n.id == id: return n
@@ -111,6 +113,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var storm := Storm.talk(npc_id, n, close, reopen)
 	if not storm.is_empty(): return storm
+	var sky := Skies.talk(npc_id, n, close, reopen)
+	if not sky.is_empty(): return sky
 	var tower := BeaconTalk.talk(npc_id, n, close, reopen)
 	if not tower.is_empty(): return tower
 	var sea := SurgeTalk.talk(npc_id, n, close, reopen)

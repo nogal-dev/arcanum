@@ -85,7 +85,7 @@ static func reach(p: Vector2, aim: Vector2) -> float:
 static func in_cloud(p: Vector2) -> bool:
 	if not on(): return false
 	var h := Heights.level(w.zone, p)
-	return h >= float(w.map.inside[0]) and h <= float(w.map.inside[1]) and not Chick.in_light(p)
+	return Skies.veil() > .5 and h >= float(w.map.inside[0]) - Skies.lower() and h <= float(w.map.inside[1]) and not Chick.in_light(p)
 
 
 ## How near you must be for a creature to notice you, against elsewhere.
@@ -94,9 +94,10 @@ static func notices(e: Vector2) -> float: return PeaksData.NOTICES if in_cloud(e
 
 ## [how much you see it from below, from inside, from above], by how high your eyes are.
 static func seen(h: float) -> Array:
-	var lo := float(w.map.inside[0])
+	var lo := float(w.map.inside[0]) - Skies.lower()
 	var hi := float(w.map.inside[1])
-	return [1 - smoothstep(lo - .8, lo, h), smoothstep(lo - .8, lo, h) * (1 - smoothstep(hi + .15, hi + 1, h)), smoothstep(hi + .15, hi + 1, h)]
+	var k := Skies.veil()
+	return [k * (1 - smoothstep(lo - .8, lo, h)), k * smoothstep(lo - .8, lo, h) * (1 - smoothstep(hi + .15, hi + 1, h)), k * smoothstep(hi + .15, hi + 1, h)]
 
 
 # ---------------------------------------------------------------- the drop
@@ -278,6 +279,7 @@ func _process(_dt: float) -> void:
 	_cloud.material.set_shader_parameter("inside_", s[1])
 	_cloud.material.set_shader_parameter("you", eye)
 	_cloud.material.set_shader_parameter("white", w.white)
+	_cloud.material.set_shader_parameter("sees", PeaksData.SEES * Skies.thicker())
 	Chick.clears(_cloud.material)
 	_bridges.queue_redraw()
 	_air.queue_redraw()
@@ -329,6 +331,9 @@ func _draw_bridges() -> void:
 				var u := k * 27.0
 				var p: Vector2 = at.call(u, side * (half + 1.5))
 				var fly: Vector2 = (way(p) * (3 + 11 * f) + n * side * 7 + Vector2(sin(w.t * 5 + k), cos(w.t * 4 + k * 2)) * (1 + 2 * f))
+				# (steady to the east once she is free; and with no wind left, they hang)
+				if Skies.flown(): fly = Vector2(SkiesData.EAST, 0) + n * side * 6 + Vector2(sin(w.t * 6 + k), cos(w.t * 5 + k * 2)) * 1.8
+				elif Skies.still(): fly = n * side * 5
 				if absf(fly.dot(n)) > 1.5: _bridges.draw_colored_polygon(PackedVector2Array([p - d * 4, p + d * 4, p + fly]), Color(PeaksData.FLAGS[(k + i) % 5]))
 			for end in [a - d * 5, z + d * 5]:
 				var p: Vector2 = end + n * side * (half + 2)

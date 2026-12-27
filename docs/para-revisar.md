@@ -2,6 +2,30 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.147: cómo queda todo
+
+**Qué trae:** lo que hiciste con el ave se nota fuera del Risco.
+- **Si voló, llueve.** El chaparrón empieza en la montaña, pasa por Hollowmere y acaba en la ceniza, donde sale hierba junto al camino, más cada día (y sobre lo negro, si la granja se perdió). El viento va seguido hacia el este, la nube solo viene con la lluvia y la cría está en el pozo de Hollowmere.
+- **Con el pueblo preparado,** hay un barril bajo cada alero. **Sin avisar,** siete vecinos viven en Hollowmere y no te hablan; solo Isa. Arriba quedan Hesper y Brill.
+- **Si la clavaste,** todo sigue igual y nadie cree a Bram.
+- **Si vendiste la cría,** cuando muere el viento hay una noche de fiesta con los banderines colgando, y desde entonces la nube está más baja y más espesa y la ceniza cae recta.
+- **La pluma del vendaval,** el artefacto por soltarla.
+
+**Para verlo:** F1, fila «Después del pájaro», nueve puntos. Los más vistosos: «Los que bajaron», «Cuatro días después», «La fiesta sin viento» y «La pluma del vendaval».
+
+**Lo que decidí yo:**
+- Llueve unos cuatro minutos de cada dieciocho, y siempre la primera vez que llegas a cada sitio. No llueve en mitad de las misiones de la ceniza.
+- Los vecinos sin casa se van la primera vez que sales de la montaña; ese mismo día aún los encuentras allí.
+- La pluma cae en La Calma unos segundos después de la tormenta y espera allí hasta que la recojas. Se llena con catorce golpes, como la campanilla.
+- Si nunca te ganaste a la cría, la que baja con la pluma es la sombra de su madre.
+- La lluvia también tiene un precio: a los recolectores se les moja la ceniza y pesa el triple.
+
+**Lo que me deja dudas:**
+- La pluma puede ser demasiado buena: son ocho segundos en los que casi nadie cerca puede atacarte.
+- La lluvia no suena, porque no tenemos ese sonido, y aún no cambia la magia.
+
+**De prestado:** los barriles, los banderines, la hierba y la pluma están dibujados por código.
+
 ## v0.146: la tormenta
 
 **Qué trae:** abres el grillete y ella vuela en cuanto sale la corriente de la Aguja, y con ella vuelve la lluvia. Antes puedes avisar a La Calma en su mesa larga, con dos pruebas de tres: que Hesper sepa lo de Ivo, un puñado del campo de Wenna (o ella en persona, si se lo salvaste) o la sala pintada. Después hay tres tareas: izar cinco redes, atar siete cuerdas y abrir la cueva vieja. La noche se pasa fuera, con una cuerda a la cintura. Si no avisas, o la cueva está cerrada, corres de puerta en puerta. Al final llueve. También está el secreto de las tres pilas.

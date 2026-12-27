@@ -46,6 +46,7 @@ static func new_day() -> void: _day = int(Save.d.played / KarmaData.DAY)
 ## Those who have moved: Wren once she can cross, and Odo on the days he climbs up to sell.
 static func home(id: String) -> Variant:
 	if Run.zone == null or Run.zone.id != KiteData.ZONE or not done(): return null
+	if Run.zone.id == KiteData.ZONE and Skies.moved(): return null
 	if id == "wren": return w.wren if on() and w.over else sq(KiteData.WREN_HOME)
 	if id == "odo" and _day % 3 == 2 and not (on() and w.over) and Chick.state() in ["friend", "done"] and Save.d.get("troubles", {}).get("fogroad", {}).get("state", "") == "done": return sq(KiteData.ODO_UP)
 	return null
@@ -55,7 +56,7 @@ static func hurry(id: String) -> bool: return id == "wren" and on() and w.over
 ## The children are in Hollowmere on some days, and then not in La Calma.
 static func absent(id: String, zone: Zone) -> bool:
 	if id in KiteData.HELP: return on() and w.mates.has(id)      # (down at the chasm, with their hands busy)
-	if zone == null or not id in KiteData.GO_DOWN: return false
+	if zone == null or not id in KiteData.GO_DOWN or Skies.moved(): return false      # (they live there: world/skies.gd)
 	var down: bool = done() and _day % 2 == 1 and not (on() and w.over)
 	return not down if zone.id == "hub" else down if zone.id == KiteData.ZONE else false
 

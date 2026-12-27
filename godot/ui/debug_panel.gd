@@ -342,6 +342,11 @@ func _ready() -> void:
 	strow2.add_theme_constant_override("separation", 8)
 	box.add_child(strow2)
 	for q in [["She flies", "flies"], ["The storm, all ready", "storm"], ["Two of them missing", "missing"], ["Half ready", "unready"], ["Nobody warned", "unwarned"], ["It rains", "ready"], ["It rains on three houses", "late"]]: strow2.add_child(_button(tr(q[0]), func(): _storm(q[1])))
+	var skrow := HBoxContainer.new()
+	skrow.add_theme_constant_override("separation", 8)
+	box.add_child(skrow)
+	skrow.add_child(_label(tr("After the bird")))
+	for q in [["La Calma, in the rain", "calma"], ["Three houses", "three"], ["Those who went down", "down"], ["On the well", "well"], ["Rain on the ash", "ash"], ["Four days later", "greener"], ["Grass on the black", "black"], ["The feast with no wind", "feast"], ["The gale feather", "feather"]]: skrow.add_child(_button(tr(q[0]), func(): _skies(q[1])))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
@@ -412,6 +417,11 @@ func _herd(what: String) -> void:
 func _storm(what: String) -> void:
 	close()
 	Storm.rehearse(world, what)
+
+
+func _skies(what: String) -> void:
+	close()
+	Skies.rehearse(world, what)
 
 
 func _nest(what: String) -> void:

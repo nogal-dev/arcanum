@@ -226,5 +226,5 @@ La historia, los finales, las misiones y los secretos no cambian. Esto es lo que
 | **v0.144** (hecha) | La Calma, su gente y la cometa |
 | **v0.145** (hecha) | El nido, Ivo y la cadena, con lo de Corin |
 | **v0.146** (hecha) | Preparar el pueblo y la tormenta |
-| **v0.147** | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
+| **v0.147** (hecha) | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
 | **v0.148** | El trineo y los cinco secretos |

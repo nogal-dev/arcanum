@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron", "knot"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron", "knot", "feather"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -63,6 +63,10 @@ const ITEMS := {
 		"does": "{key} pulls it tight: for three seconds everything that has been thrown stays still in the air, yours and theirs. You can walk out from in front of it, and so can they. Then each thing goes on. Your spells fill it as they land.",
 		"story": "Three strands, pulled very tight. There is a white feather caught inside, and you can't get it out without undoing it.",
 		"from": "Corin made it for me, with what was left of the rope."},
+	"feather": {"name": "The gale feather", "c": "#e8f2f8",
+		"does": "{key} raises it, and she comes down: for eight seconds she beats her wings over you, and each beat lifts whoever is near off the ground, where they can't attack. Whoever gets too close is thrown far away. Masters are only slowed. Your spells fill it as they land.",
+		"story": "As long as your arm. It never quite lies still, not even inside a book, and it always points at the sky.",
+		"from": "It came down on La Calma after the rain, with nobody holding it."},
 	"shell": {"name": "The shell", "c": "#e8b8a0",
 		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",
 		"story": "They say you hear the sea in a shell. In this one you hear what the sea has kept.",
@@ -143,6 +147,17 @@ const KNOT_FOR := 3.0
 const KNOT_FULL := "The knot has come loose: it can be pulled tight."
 const KNOT_EMPTY := "It's still tight. Your spells have to loosen it."
 
+# ---- the gale feather
+const WINGS_FOR := 8.0
+const WINGS_FAR := 250.0    # who is lifted
+const WINGS_EVERY := 1.1    # from one beat to the next
+const WINGS_LIFT := .8      # seconds in the air
+const WINGS_NEAR := 92.0    # who is thrown
+const WINGS_THROW := 760.0
+const WINGS_SLOW := .55     # what is left of a master's pace
+const FEATHER_FULL := "The gale feather stands on end: she's listening."
+const FEATHER_EMPTY := "The feather hangs limp. Your spells have to fill it."
+
 const TAB := "Belt"
 const TITLE := "What hangs from my belt"
 const HINT := "Artifacts change how you do things. They never make you hit harder."
@@ -150,7 +165,7 @@ const EMPTY := "An empty hook."
 const HOOK := "One hook, for now."
 const HOOK_TWO := "Two hooks."
 ## Those with a key of their own: only one of them hangs at a time.
-const USED := ["blind", "glass", "handbell", "stake", "iron", "knot"]
+const USED := ["blind", "glass", "handbell", "stake", "iron", "knot", "feather"]
 const USED_SAY := "Only one of those you ring, light or look through hangs at a time."
 const HANG := "Hang it from the belt"
 const OFF := "Take it off"

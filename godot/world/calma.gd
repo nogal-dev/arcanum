@@ -104,7 +104,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 	var text: String = T(W.BEFORE[id]) if not Kite.done() and W.BEFORE.has(id) else ""
 	if text == "":
 		var news := Rumours.line_from(id)
-		text = T(news) if news != "" else _turn(id + Storm.state(), Storm.says(id) + Nest.says(id) + (f.say if Nest.chain() != "sold" else [])) if Storm.state() != "done" else _turn(id + "done", Storm.says(id))
+		text = T(SkiesWords.FEAST[id]) if Skies.feasting() and SkiesWords.FEAST.has(id) else T(news) if news != "" else _turn(id + Storm.state(), Skies.says(id, Storm.says(id) + Nest.says(id) + (f.say if Nest.chain() != "sold" else []))) if Storm.state() != "done" else _turn(id + ("left" if Skies.moved() else "done"), Skies.says(id, Storm.says(id)))
 	var next := func(s: String): Run.dialog_next = Quests._say(n, T(s), bye)
 	var out := []
 	out.append_array(Nest.asks(id, n, close, reopen))

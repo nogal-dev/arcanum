@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone)
+static func away(id: String) -> bool: return Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
 
 
 var _labels: Node2D
@@ -78,6 +78,7 @@ func _process(dt: float) -> void:
 		if Kite.home(n.id) != null: Run.people[n.id].at = Kite.home(n.id)
 		if Nest.home(n.id) != null: Run.people[n.id].at = Nest.home(n.id)
 		if Storm.home(n.id) != null: Run.people[n.id].at = Storm.home(n.id)
+		if Skies.home(n.id) != null: Run.people[n.id].at = Skies.home(n.id)
 	_here += dt
 	# the bell rings a moment after you arrive, once the zone's name has gone
 	if alarm and _rang < 0 and P != null and _here > KarmaData.BELL_AFTER:
@@ -105,6 +106,7 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Spill.home(n.id)
 		if moved == null: moved = Favour.home(n.id)
 		if moved == null: moved = Storm.home(n.id)
+		if moved == null: moved = Skies.home(n.id)
 		if moved == null: moved = Kite.home(n.id)
 		if moved == null: moved = Nest.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)

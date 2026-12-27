@@ -145,6 +145,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Basins.lay(self, zone)
 	Kite.lay(self, zone)
 	Calma.lay(zone)
+	Skies.lay(self, zone)
 	Chick.lay(self, zone)
 	Smoke.lay(self, zone)
 	QuarrySecrets.lay(self, zone)
@@ -314,6 +315,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Prep.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Basins.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Kite.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Skies.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Calma.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Favour.near(player.position)
@@ -402,6 +404,7 @@ func _physics_process(dt: float) -> void:
 	Prep.update(dt)
 	Basins.update(dt)
 	Storm.update(dt)
+	Skies.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.

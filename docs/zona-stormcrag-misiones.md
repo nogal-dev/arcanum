@@ -183,7 +183,7 @@ El cielo se cierra a media tarde. La gente está en la cueva y tú, fuera. Dura 
 - **La noche son catorce golpes,** cada uno por una franja con su aviso. Con la red en pie, detrás se está tranquilo; con una cuerda suelta, el siguiente golpe la arranca.
 - **Nadie cae al vacío esa noche:** te suben, y cuesta el 15 % de la vida.
 - **En la carrera nadie muere salvo Hesper,** y solo si no le has contado lo de Ivo. Los demás salen heridos si su casa cae con ellos dentro.
-- **Queda para la v0.147** todo lo que cambia después fuera de La Calma.
+- **En la v0.147,** todo lo que cambia después (`world/skies.gd`). Llueve unos cuatro minutos de cada dieciocho, primero aquí, después en Hollowmere y después en la ceniza. La pluma cae en La Calma, junto a la mesa, o al otro lado del puente del sur si no se avisó a nadie.
 
 ## 8. «El trineo»
 
@@ -245,7 +245,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 | **v0.144** (hecha) | La Calma y su gente, el puente caído y la cometa |
 | **v0.145** (hecha) | El nido, Ivo, Hesper y la cadena, con lo de Corin. La Aguja se cierra hasta decidir |
 | **v0.146** (hecha) | Las tres pruebas (con las pilas, que son el secreto C), las tres tareas y la tormenta |
-| **v0.147** | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
+| **v0.147** (hecha) | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
 | **v0.148** | El trineo y los otros cuatro secretos |
 
 ## Lo que me preocupa

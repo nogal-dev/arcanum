@@ -60,6 +60,7 @@ static func reset() -> void:
 	planted = {}
 	branded = null
 	tied = 0.0
+	winged = {}
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -75,6 +76,7 @@ static func update(dt: float) -> void:
 	if not planted.is_empty(): _keeps(dt)
 	if branded != null: _burns(dt)
 	tied = maxf(0, tied - dt)
+	if not winged.is_empty(): _beats_wings(dt)
 	if worn("heartbeat"): _beat()
 	if worn("canary") and Run.time >= _next and Run.P.hp > 0 and unseen_blow(): _sing()
 
@@ -217,6 +219,7 @@ static func use() -> void:
 	elif worn("stake"): _plant()
 	elif worn("iron"): _brand()
 	elif worn("knot"): _tie()
+	elif worn("feather"): _raise()
 
 
 ## The hand bell (v0.128): your spells fill it, and the last one gives it its colour.
@@ -226,7 +229,7 @@ static var _drop := -9.0
 static var tolled := {"t": -9.0, "p": Vector2.ZERO}
 static func struck(e: Enemy, el: String) -> void:
 	if e.has_meta("dazed"): e.remove_meta("dazed")
-	var fills: String = "handbell" if worn("handbell") else "stake" if worn("stake") else "iron" if worn("iron") else "knot" if worn("knot") else ""
+	var fills: String = "handbell" if worn("handbell") else "stake" if worn("stake") else "iron" if worn("iron") else "knot" if worn("knot") else "feather" if worn("feather") else ""
 	if fills == "" or Run.time - _drop < ArtifactData.BELL_EVERY: return
 	_drop = Run.time
 	if el != "": tint = el
@@ -236,7 +239,7 @@ static func struck(e: Enemy, el: String) -> void:
 	if full >= 1 and was < 1:
 		if fills == "handbell": Sound.play("bell", Run.P.position, -14, 2.4)
 		else: Sound.play("learn", Run.P.position, -14, 1.6)
-		Run.toast(T({"handbell": ArtifactData.BELL_FULL, "stake": ArtifactData.STAKE_FULL, "iron": ArtifactData.IRON_FULL, "knot": ArtifactData.KNOT_FULL}[fills]), Color("#e8c878"))
+		Run.toast(T({"handbell": ArtifactData.BELL_FULL, "stake": ArtifactData.STAKE_FULL, "iron": ArtifactData.IRON_FULL, "knot": ArtifactData.KNOT_FULL, "feather": ArtifactData.FEATHER_FULL}[fills]), Color("#e8c878"))
 
 
 static func _toll() -> void:
@@ -374,12 +377,67 @@ static func _tie() -> void:
 	Sound.play("creak", Run.P.position, 2, 1.4)
 
 
+## The gale feather (v0.147): she comes, the young one or, if you never won her over, her mother's shadow; and her wings lift them.
+static var winged := {}         # {t, next, beat: when the last one was, n}
+static func _raise() -> void:
+	if full < 1: return Run.toast(T(ArtifactData.FEATHER_EMPTY), Color("#c99a66"))
+	full = 0.0
+	winged = {"t": ArtifactData.WINGS_FOR, "next": .35, "beat": -9.0, "n": 0}
+	Sound.play("gust_warn", Run.P.position, 2, 1.5)
+
+
+static func _beats_wings(dt: float) -> void:
+	winged.t -= dt
+	winged.next -= dt
+	if winged.t <= 0:
+		winged = {}
+		return
+	var P := Run.P
+	var D := ArtifactData
+	var beat: bool = winged.next <= 0
+	if beat:
+		winged.next += D.WINGS_EVERY
+		winged.beat = Run.time
+		winged.n += 1
+		Sound.play("gust", P.position, -5, 1.5)
+	for e: Enemy in Run.enemies_near(P.x, P.y, D.WINGS_FAR):
+		if e.trouble != "" or e.hp <= 0 or e.yielded != "" or e.tier == "boss" or e.def.has("person") and Bandits.is_friend(e) or not Storeys.together(e, P): continue
+		if beat:
+			# what it was about to do, it doesn't
+			Run.TE = Run.TE.filter(func(t): return t.get("who", "") != e.def.id or Vector2(t.x, t.y).distance_to(e.position) > 70)
+			e.cd = maxf(e.cd, .5)
+			e.set_meta("aloft", [Run.time, Run.time + D.WINGS_LIFT * Combat.control(e, "stun", .5)])
+		if e.position.distance_to(P.position) < D.WINGS_NEAR + e.r and Run.time > float(e.get_meta("thrown", -9.0)) + 1.0:
+			e.set_meta("thrown", Run.time)
+			var u := P.position.direction_to(e.position) if e.position != P.position else Vector2.RIGHT
+			Combat.shove(e, u.x * D.WINGS_THROW, u.y * D.WINGS_THROW)
+			Run.ring(e.x, e.y, e.r + 16, Color("#eef6fb"), .35)
+
+
+## (Creatures) In the air it can do nothing, but it goes wherever it is pushed.
+static func aloft(e: Enemy, dt: float, zone: Zone) -> bool:
+	if Run.time > float(e.get_meta("aloft")[1]):
+		e.remove_meta("aloft")
+		Run.ring(e.x, e.y, e.r + 8, Color(1, 1, 1, .5), .25)
+		return false
+	e.move(dt, Vector2.ZERO, zone)
+	return true
+## (Enemy) How far off the ground it is, 0 to 1.
+static func lift(e: Enemy) -> float:
+	if not e.has_meta("aloft"): return 0.0
+	var a: Array = e.get_meta("aloft")
+	return sin(PI * clampf((Run.time - a[0]) / maxf(.05, a[1] - a[0]), 0, 1))
+## (Combat) A master near her only walks slower.
+static func winds(e: Body) -> float:
+	return ArtifactData.WINGS_SLOW if not winged.is_empty() and e is Enemy and e.tier == "boss" and e.position.distance_to(Run.P.position) < ArtifactData.WINGS_FAR else 1.0
+
+
 ## (Hearth) A campfire of yours, under the sky.
 static func remember(p: Vector2) -> void:
 	if ArtifactData.SKY.has(Run.zone.id): _d().fire = {"zone": Run.zone.id, "x": p.x, "y": p.y}
 
 
-static func _busy() -> bool: return Run.fight > 0 or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Herd.mode() != "" or Favour.mode() != "" or Spill.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
+static func _busy() -> bool: return Run.fight > 0 or Storm.busy() or Sight.night or Lamps.night() or Tide.aboard() or Sinking.out() or ReedNight.mode() != "" or Beacon.mode() != "" or Surge.mode() != "" or Flow.mode() != "" or Herd.mode() != "" or Favour.mode() != "" or Spill.mode() != "" or Run.zone.def.get("night", false) or Grip.busy() or not Run.P.hop.is_empty() or Run.P.storey != 0
 
 
 static func _look() -> void:
