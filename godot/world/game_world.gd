@@ -139,6 +139,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Hermit.murmur(zone)
 	Flow.lay(self, zone)
 	Spout.lay(self, zone)
+	Nest.lay(self, zone)
 	Kite.lay(self, zone)
 	Calma.lay(zone)
 	Chick.lay(self, zone)
@@ -305,6 +306,7 @@ func _physics_process(dt: float) -> void:
 	if Run.talk_to == "": Run.talk_to = Flow.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Spout.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Chick.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Nest.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Kite.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Calma.near(player.position)
 	if Run.talk_to == "": Run.talk_to = Smoke.near(player.position)
@@ -390,6 +392,7 @@ func _physics_process(dt: float) -> void:
 	Peaks.update(dt)
 	Chick.update(dt)
 	Kite.update(dt)
+	Nest.update(dt)
 
 
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
@@ -531,6 +534,7 @@ func _exits() -> void:
 		if held == "": held = Hermit.holds(ex)
 		if held == "" and Favour.mode() != "": held = ReedWords.NOT_NOW
 		if held == "": held = Spill.holds(ex)
+		if held == "": held = Nest.holds(ex)
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

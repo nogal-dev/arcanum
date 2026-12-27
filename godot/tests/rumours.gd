@@ -49,7 +49,7 @@ func _data() -> void:
 		for who in r.get("say", {}):
 			if Quests._npc(who).is_empty() or (not words.contains(r.say[who]) and not r.get("first", []).has(who)): lost.append([r.id, who])
 	t.check(lost.is_empty(), "what named people say is really said %s" % [lost])
-	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill", "letter", "favour", "together", "porter", "stone", "orchard", "calma"]
+	var known := ["q", "done", "chest", "zone", "seal", "beast", "member", "way", "errand", "runes", "workshops", "mill", "end", "nit", "four", "signe", "hill", "works", "sill", "letter", "favour", "together", "porter", "stone", "orchard", "calma", "ivo"]
 	var bad := []
 	for r in RumourData.RUMOURS:
 		for c in r.truth.map(func(x): return x[0]) + [r.get("when", "")]:
@@ -243,7 +243,7 @@ func _told() -> void:
 	for i in 4:
 		var w := Rumours.from_foe()
 		if w != "": told.append(w)
-	t.check(told.size() == 2 and Rumours.known("rock") and Rumours.known("staples") and not Rumours.known("lookout"), "an outlaw tells you what they know (%d)" % told.size())
+	t.check(told.size() == 3 and Rumours.known("rock") and Rumours.known("staples") and not Rumours.known("lookout"), "an outlaw tells you what they know (%d)" % told.size())
 	Save.d.ways = {"gallows": 1.0}
 	t.check(Rumours.from_foe() != "" and Rumours.known("lookout"), "and of Gallows Crag once you know the way there")
 	t.check(Rumours.from_foe() == "", "and then they have nothing left to tell")

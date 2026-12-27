@@ -148,6 +148,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 ## Its name as shown, in the player's language.
 func shown_name() -> String:
 	if Witch.is_it(self) and Witch.named(): return tr(WitchWords.NAME)
+	if Nest.is_it(self) and Nest.named(): return tr(NestWords.NAME)
 	return tr("{name} (elite)").format({"name": tr(def.name)}) if tier == "elite" else tr(def.name)
 
 
@@ -170,6 +171,7 @@ func _draw() -> void:
 	if Colossus.is_it(self): return ColossusArt.draw_it(self)
 	if Hermit.is_it(self): return HermitArt.draw_it(self)
 	if Witch.is_it(self): return WitchArt.draw_it(self)
+	if Nest.is_it(self) and Nest.on(): return      # (NestArt draws him, with his chain)
 	if Porter.is_it(self): return PorterArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)

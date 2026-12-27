@@ -145,6 +145,8 @@ v0.143: the mirror (`world/chick.gd`). The cloud's shader takes a path (`lane`, 
 
 v0.144: the kite (`world/kite.gd`) and La Calma (`world/calma.gd`). One of the map's bridges is down until the quest is done: `Peaks` asks `Kite.laid(i)` how much of it to draw, and a solid closes its gap. Somebody can have a row in two zones (Wren and Mirrie, in Hollowmere too): `Kite.absent` says where they are today, which only changes when you come into a place (`Kite.new_day`).
 
+v0.145: the nest (`world/nest.gd`). A guardian with a mind of its own hooks in before the ordinary one (`Nest.mind` in `Creatures`, true when the frame is his), and `Nest.takes` says how hard he is hit. `Nest.breath()` is what is left of the mountain's wind, by days since the young one was sold: `Peaks` multiplies its gusts by it. Quests that start halfway up are laid from `Save.d.nest`, never from the quest's own state.
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

@@ -62,7 +62,9 @@ static func use(what: String) -> void:
 			Sound.play("ui_click", Run.P.position, -2, .7)
 			Save.save()
 		"wall": Run.front_now = "names"
-		"baskets": _say(T(KiteWords.BASKETS))
+		"baskets":
+			Nest._d().seen = true
+			_say(T(NestWords.BASKETS_COLD if Nest.told() else KiteWords.BASKETS))
 		"net":
 			if not w.said.has("net"):      # (the first time, what they are)
 				w.said.net = true
@@ -101,13 +103,15 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 	var text: String = T(W.BEFORE[id]) if not Kite.done() and W.BEFORE.has(id) else ""
 	if text == "":
 		var news := Rumours.line_from(id)
-		text = T(news) if news != "" else _turn(id, f.say)
+		text = T(news) if news != "" else _turn(id, Nest.says(id) + (f.say if Nest.chain() != "sold" else []))
 	var next := func(s: String): Run.dialog_next = Quests._say(n, T(s), bye)
 	var out := []
-	for q in f.ask: out.append({"label": T(q[0]), "fn": func():
+	out.append_array(Nest.asks(id, n, close, reopen))
+	for q in f.ask: if id != "hesper" or not Nest._of("story", false) and not Nest.told(): out.append({"label": T(q[0]), "fn": func():
+		if id == "hesper": Nest._d().hint = true
 		next.call(q[1])
 		reopen.call()})
-	out.append({"label": T(W.Q_UP), "fn": func():
+	if id != "hesper" or not Nest._of("story", false) and not Nest.told(): out.append({"label": T(W.Q_UP), "fn": func():
 		if not _d().asked.has(id): _d().asked.append(id)
 		next.call(f.up)
 		reopen.call()})

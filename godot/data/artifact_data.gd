@@ -5,7 +5,7 @@ class_name ArtifactData
 ## How many hang at once. The other two hooks are won elsewhere.
 const HOOKS := 1
 
-const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron"]
+const IDS := ["canary", "heartbeat", "plumb", "soles", "frostheart", "rope", "blind", "glass", "handbell", "shell", "bellows", "warmstone", "stake", "iron", "knot"]
 const ITEMS := {
 	"canary": {"name": "The brass canary", "c": "#e8b84a",
 		"does": "It sings just before a blow you can't see coming, from behind you or from off the screen, and for half a second everything goes slower. Then it keeps quiet for a while.",
@@ -59,6 +59,10 @@ const ITEMS := {
 		"does": "{key} marks the creature nearest to where you point: for a few seconds the others take it for one of yours, and it takes them for enemies. They hurt each other little, and nobody dies of it. Masters can't be marked. Your spells fill it as they land.",
 		"story": "It marked cattle, when there was cattle. Whoever wears the mark is no longer one of the others.",
 		"from": "Bryn gave it to me. He said I had earned it."},
+	"knot": {"name": "The knot", "c": "#b8a888",
+		"does": "{key} pulls it tight: for three seconds everything that has been thrown stays still in the air, yours and theirs. You can walk out from in front of it, and so can they. Then each thing goes on. Your spells fill it as they land.",
+		"story": "Three strands, pulled very tight. There is a white feather caught inside, and you can't get it out without undoing it.",
+		"from": "Corin made it for me, with what was left of the rope."},
 	"shell": {"name": "The shell", "c": "#e8b8a0",
 		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",
 		"story": "They say you hear the sea in a shell. In this one you hear what the sea has kept.",
@@ -134,6 +138,11 @@ const IRON_FULL := "The branding iron is red."
 const IRON_EMPTY := "It's cold. Your spells have to heat it."
 const IRON_NOBODY := "There's nobody near enough to mark."
 
+# ---- the knot
+const KNOT_FOR := 3.0
+const KNOT_FULL := "The knot has come loose: it can be pulled tight."
+const KNOT_EMPTY := "It's still tight. Your spells have to loosen it."
+
 const TAB := "Belt"
 const TITLE := "What hangs from my belt"
 const HINT := "Artifacts change how you do things. They never make you hit harder."
@@ -141,7 +150,7 @@ const EMPTY := "An empty hook."
 const HOOK := "One hook, for now."
 const HOOK_TWO := "Two hooks."
 ## Those with a key of their own: only one of them hangs at a time.
-const USED := ["blind", "glass", "handbell", "stake", "iron"]
+const USED := ["blind", "glass", "handbell", "stake", "iron", "knot"]
 const USED_SAY := "Only one of those you ring, light or look through hangs at a time."
 const HANG := "Hang it from the belt"
 const OFF := "Take it off"

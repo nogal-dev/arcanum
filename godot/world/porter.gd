@@ -59,7 +59,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {}
 	live = null
 	# (guardians that are gone for good count for whoever asks for them later)
-	var over := {PorterData.WHO: how() != "", WitchData.WHO: Witch.gone(WitchData.ZONE), "colossus": Colossus.state() == "done"}
+	var over := {PorterData.WHO: how() != "", WitchData.WHO: Witch.gone(WitchData.ZONE), "colossus": Colossus.state() == "done", NestData.WHO: Nest.gone(NestData.WHO)}
 	for q in WorldData.QUESTS:
 		for who in over: if over[who] and q.goal.kind == "boss" and Save.d.quests.get(q.id, {}).get("state", "") == "active" and not Save.d.quests[q.id].get("got", []).has(who): Quests.count(q, who)
 	if not zone.id in [PorterData.ZONE, PorterData.ROOM, PorterData.TUBE]: return

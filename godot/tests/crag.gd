@@ -155,6 +155,7 @@ func _trades() -> void:
 func _exits() -> void:
 	for q in [["hub", Vector2(137, 195.5), Vector2.RIGHT], ["rime", Vector2(23.2, 220), Vector2.DOWN], ["rise", Vector2(119.4, 3), Vector2.UP], ["spire1", Vector2(31, 26), Vector2.UP]]:
 		await _in(q[1])
+		Nest._d().chain = "nailed"      # (the Spire is shut until the chain is settled: tests/nest.gd)
 		t.main.world.test_input = {"slots": [false, false, false, false], "move": q[2], "run": true}
 		var to := ""
 		for i in 420:

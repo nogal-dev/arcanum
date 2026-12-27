@@ -324,6 +324,15 @@ func _ready() -> void:
 	box.add_child(kcrow)
 	kcrow.add_child(_label(tr("The kite")))
 	for q in [["A voice over the chasm", "first"], ["Catching the string", "kite"], ["The rope", "rope"], ["The boards", "boards"], ["The bridge is up", "done"], ["La Calma", "village"], ["Wren in Hollowmere", "down"]]: kcrow.add_child(_button(tr(q[0]), func(): _kite(q[1])))
+	var ncrow := HBoxContainer.new()
+	ncrow.add_theme_constant_override("separation", 8)
+	box.add_child(ncrow)
+	ncrow.add_child(_label(tr("The nest")))
+	for q in [["The Spire's door", "door"], ["Hesper", "hesper"], ["The nest", "first"], ["His hand", "hand"], ["The chain", "chain"], ["Hesper, afterwards", "tell"]]: ncrow.add_child(_button(tr(q[0]), func(): _nest(q[1])))
+	var ncrow2 := HBoxContainer.new()
+	ncrow2.add_theme_constant_override("separation", 8)
+	box.add_child(ncrow2)
+	for q in [["Corin on the last bridge", "corin"], ["The crown and the net", "trap"], ["Nailed", "nailed"], ["Set free", "loose"], ["Handed over", "sold"], ["With no wind left", "still"]]: ncrow2.add_child(_button(tr(q[0]), func(): _nest(q[1])))
 	# the mountain in small (docs/zona-stormcrag.md): ten heights, the cloud and the gusts
 	var grow := HBoxContainer.new()
 	grow.add_theme_constant_override("separation", 8)
@@ -389,6 +398,11 @@ func _smoke(what: String) -> void:
 func _herd(what: String) -> void:
 	close()
 	Herd.rehearse(world, what)
+
+
+func _nest(what: String) -> void:
+	close()
+	Nest.rehearse(world, what)
 
 
 func _kite(what: String) -> void:

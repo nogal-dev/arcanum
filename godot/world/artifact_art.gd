@@ -119,6 +119,23 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			if glow > 0: for i in 4: ci.draw_circle(at, s * (.36 + .12 * i), Color(1, .5, .16, .16 * glow * beat), true, -1, true)
 			_ash(ci, id, at, s, Color.WHITE.lerp(Color(1.35, 1.2, 1.1), glow * beat))
 		"bellows": _ash(ci, id, at, s)
+		"knot":
+			# two loops of rope pulled through each other, their ends hanging, and a white feather held in the middle
+			if glow > 0: for i in 3: ci.draw_circle(at, s * (.36 + .1 * i), Color(.87, .93, .97, .12 * glow), true, -1, true)
+			var loops := []
+			for k in [-1, 1]:
+				var line := PackedVector2Array()
+				for i in 25:
+					var u := i / 24.0 * TAU
+					line.append(p.call(k * (.17 + .19 * cos(u)), -.08 + .17 * sin(u) + .05 * k * cos(u)))
+				loops.append(line)
+				loops.append(PackedVector2Array([p.call(k * .04, .02), p.call(k * .15, .2), p.call(k * .13, .42)]))
+			ci.draw_colored_polygon(PackedVector2Array([p.call(-.03, .05), p.call(.1, -.24), p.call(.2, -.46), p.call(.05, -.33)]), Color("#f4f8fb"))
+			for q in loops: ci.draw_polyline(q, DARK, .15 * s, true)
+			for q in loops: ci.draw_polyline(q, Color("#c9b088"), .095 * s, true)
+			for q in loops: for i in range(1, q.size(), 2): ci.draw_circle(q[i], .018 * s, Color("#8f7650"), true, -1, true)
+			ci.draw_circle(p.call(0, -.02), .115 * s, DARK, true, -1, true)
+			ci.draw_circle(p.call(0, -.02), .085 * s, Color("#d8c29a"), true, -1, true)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()

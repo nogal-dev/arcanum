@@ -23,7 +23,15 @@ static func _d() -> Dictionary:
 	return _full
 static func state() -> String: return Save.d.chick.get("state", "") if Save.d.get("chick") is Dictionary else ""
 static func name_() -> String: return str(_d().name)
-static func friend() -> bool: return state() in ["friend", "done"]
+static func friend() -> bool: return state() in ["friend", "done"] and not lost()
+## You brought her to Corin (world/nest.gd): there is no bird any more. The path she opened stays.
+static func lost() -> bool: return Save.d.chick.get("lost", false) if Save.d.get("chick") is Dictionary else false
+static func lose() -> void:
+	_d().lost = true
+	if state() != "done":
+		Save.d.quests.erase(ChickData.QUEST)
+		Save.d.pinned = Save.d.pinned.filter(func(x): return x != ChickData.QUEST)
+	if on(): w.mode = "gone"
 static func on() -> bool: return not w.is_empty() and Run.zone != null and is_same(w.zone, Run.zone)
 static func said(s: String) -> String: return T(s).format({"name": name_(), "n": _d().set.count(true)})
 static func now() -> String:
@@ -56,7 +64,8 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 		var a := (next(i) - mirror(i)).angle()
 		w.turn.append(a if is_set(i) else a + float(ChickData.MIRRORS[i].off))
 		Deep._disc(zone, mirror(i), ChickData.R, Storeys.walk(0))
-	if state() == "done":
+	if state() == "done" and lost(): w.open = 1.0
+	elif state() == "done":
 		w.open = 1.0
 		w.at = sq(ChickData.END) + Vector2(34, -40)
 		w.mode = "rest"
@@ -120,7 +129,7 @@ static func update(dt: float) -> void:
 				w.wait -= dt
 				if w.wait <= 0 and (P.position.distance_to(sq(ChickData.CART)) < ChickData.COMES * ChickData.T or P.position.distance_to(mirror(0)) < ChickData.COMES * ChickData.T): _steals()
 		"seen": _shy(dt)
-		"friend": _leads(dt)
+		"friend": if not lost(): _leads(dt)
 		"done": pass
 	_move(dt)
 	if w.bird != null and is_instance_valid(w.bird):
@@ -331,7 +340,7 @@ static func near(p: Vector2) -> String:
 			if _d().trust >= ChickData.TRUST: return "chick:hand" if d < ChickData.HAND * ChickData.T else ""
 			if w.gift == null and d < ChickData.OFFER * ChickData.T and (Purse.coins() > 0 or _d().buttons > 0): return "chick:leave"
 		"friend", "done":
-			if w.mode in ["perch", "rest"] and d < 74: return "chick:pet"
+			if w.mode in ["perch", "rest"] and d < 74 and not _d().get("wary", false) and not Nest.has_bird(): return "chick:pet"      # (whoever has once frightened her on purpose doesn't touch her again)
 	return ""
 
 
@@ -706,7 +715,7 @@ func _draw_over(ci: Node2D) -> void:
 		var breath := .9 + .1 * sin(Run.time * 1.3 + i)
 		for q in [[22.0, .07], [11.0, .13], [4.0, .30]]: ci.draw_line(a, z, Color(1, .95, .74, q[1] * on_ * breath), q[0], true)
 		_patch(ci, z, (z - a).angle(), .7 * on_)
-	if w.mode != "gone" and w.at != Vector2.ZERO and _sees(w.at): _draw_her(ci)
+	if w.mode != "gone" and w.at != Vector2.ZERO and _sees(w.at) and not Nest.has_bird(): _draw_her(ci)
 
 
 func _draw_words(ci: Node2D) -> void:

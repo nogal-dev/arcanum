@@ -152,7 +152,7 @@ static func _fly(dt: float, starts: bool) -> void:
 		"hover":
 			w.at = sq(KiteData.HOVER) + Vector2(sin(w.t * 1.1) * 26, sin(w.t * .7 + 1) * 14)
 			w.h = 1.0
-			if starts and state() == "asked": comes()
+			if (starts or Nest.breath() <= 0 and w.t > 9) and state() == "asked": comes()      # (with no wind left, she runs with it)
 		"comes":
 			var k := minf(1, w.t / KiteData.COMES)
 			w.at = w.from.lerp(w.to, k * k * (3 - 2 * k))

@@ -161,6 +161,7 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("spout:"): Spout.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("chick:"): Chick.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("kite:"): Kite.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("nest:") and Run.talk_to != "nest:chain": Nest.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("calma:"): Calma.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("spill:"): Spill.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("porter:"): Porter.use(Run.talk_to)

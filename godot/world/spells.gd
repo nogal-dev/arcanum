@@ -983,6 +983,7 @@ static func update_spells(dt: float) -> void:
 
 	var spawned := []
 	for p in Run.PR:
+		if Artifacts.still(): break      # (the knot: all that is in the air stays where it is)
 		Run.fx_ctx = ctx_of(p)
 		if p.homing:
 			var t := Run.nearest_enemy(p.x, p.y, 220, p.hit)

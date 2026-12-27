@@ -217,6 +217,11 @@ static func _fact(e: Enemy, f: String) -> void:
 	r.new = true
 
 
+## What it is called: two of them turn out to have a name.
+static func name_of(id: String) -> String:
+	return WitchWords.NAME if id == WitchData.WHO and Witch.named() else NestWords.NAME if id == NestData.WHO and Nest.named() else def_of(id).name
+
+
 ## Every attack understood and defeated once: the creature is understood, and its magic teaches you, once.
 static func _check(id: String) -> void:
 	var r := rec(id)
@@ -225,7 +230,7 @@ static func _check(id: String) -> void:
 	r.new = true
 	Sound.play("learn")
 	var got := lessons(id)
-	var name := T(def_of(id).name)
+	var name := T(name_of(id))
 	if got.is_empty() or gain_of(id) <= 0: Run.toast(T("You understand {name}.").format({"name": name}), BestiaryData.GOLD)
 	else: Run.toast(T("You understand {name}, and its magic: {what}.").format({"name": name, "what": names_of(got)}), BestiaryData.GOLD)
 	for kind in [true, false]:

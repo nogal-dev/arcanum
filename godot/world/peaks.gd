@@ -36,7 +36,7 @@ static func lay(zone: Zone) -> void:
 
 ## Where the gust is in its round at a point: ["warn" | "blow" | "", how far through it, 0 to 1].
 static func gust(p: Vector2) -> Array:
-	if not on(): return ["", 0.0]
+	if not on() or Nest.breath() <= 0: return ["", 0.0]
 	var k := fmod(w.t - p.distance_to(w.nest) / PeaksData.SPEED, PeaksData.EVERY)
 	if k < 0 or w.t < PeaksData.EVERY * .5: return ["", 0.0]
 	var from := PeaksData.EVERY - PeaksData.WARN - PeaksData.BLOW
@@ -56,6 +56,7 @@ static func force(p: Vector2) -> float:
 	var h := Heights.along(w.zone, p)
 	if h < 0: h = float(w.map.inside[1]) + 2
 	var f: float = (PeaksData.PUSH + PeaksData.PUSH_MORE * h) * sin(PI * g[1])
+	f *= Nest.breath() * Nest.eases(p)
 	# a village chose its place well: less of it gets there [x, y, w, h, how much]
 	for q in w.map.get("lee", []): if Rect2(q[0], q[1], q[2], q[3]).has_point(p): f *= float(q[4])
 	return f
@@ -167,7 +168,7 @@ static func update(dt: float) -> void:
 	elif P.drop.has("down"): w.white = move_toward(w.white, 0.0, dt * 1.2)
 	var h := Heights.along(w.zone, P.position)
 	if not falls and h >= 0: w.h = lerpf(w.h, h, 1 - exp(-6 * dt))
-	Sound.loop("peaks_wind", "wind_loop", true, -14.0 + minf(12.0, w.h * 1.4))
+	Sound.loop("peaks_wind", "wind_loop", Nest.breath() > 0, -14.0 + minf(12.0, w.h * 1.4) - 9.0 * (1 - Nest.breath()))
 	var g := gust(P.position)
 	var turn := int(w.t / PeaksData.EVERY) * 2 + (1 if g[0] == "blow" else 0)
 	if g[0] != "" and w.told != turn:
@@ -259,7 +260,8 @@ func _process(_dt: float) -> void:
 	s = _eye
 	var front := fmod(w.t, PeaksData.EVERY) - (PeaksData.EVERY - PeaksData.WARN - PeaksData.BLOW)
 	# (the last one goes on down the mountain after the next has begun to be counted)
-	if front < 0: front += PeaksData.EVERY if w.t > PeaksData.EVERY else -9.0
+	if Nest.breath() <= 0: front = -9.0
+	elif front < 0: front += PeaksData.EVERY if w.t > PeaksData.EVERY else -9.0
 	for c: ColorRect in [_grass, _sea, _cloud]:
 		c.position = b.position
 		c.size = b.size

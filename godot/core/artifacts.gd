@@ -59,6 +59,7 @@ static func reset() -> void:
 	looking = {}
 	planted = {}
 	branded = null
+	tied = 0.0
 	sang = -9.0
 	on_beat = -9.0
 	shown = {}
@@ -73,6 +74,7 @@ static func update(dt: float) -> void:
 	if not looking.is_empty(): _looks(dt)
 	if not planted.is_empty(): _keeps(dt)
 	if branded != null: _burns(dt)
+	tied = maxf(0, tied - dt)
 	if worn("heartbeat"): _beat()
 	if worn("canary") and Run.time >= _next and Run.P.hp > 0 and unseen_blow(): _sing()
 
@@ -214,6 +216,7 @@ static func use() -> void:
 	elif worn("handbell"): _toll()
 	elif worn("stake"): _plant()
 	elif worn("iron"): _brand()
+	elif worn("knot"): _tie()
 
 
 ## The hand bell (v0.128): your spells fill it, and the last one gives it its colour.
@@ -223,7 +226,7 @@ static var _drop := -9.0
 static var tolled := {"t": -9.0, "p": Vector2.ZERO}
 static func struck(e: Enemy, el: String) -> void:
 	if e.has_meta("dazed"): e.remove_meta("dazed")
-	var fills: String = "handbell" if worn("handbell") else "stake" if worn("stake") else "iron" if worn("iron") else ""
+	var fills: String = "handbell" if worn("handbell") else "stake" if worn("stake") else "iron" if worn("iron") else "knot" if worn("knot") else ""
 	if fills == "" or Run.time - _drop < ArtifactData.BELL_EVERY: return
 	_drop = Run.time
 	if el != "": tint = el
@@ -233,7 +236,7 @@ static func struck(e: Enemy, el: String) -> void:
 	if full >= 1 and was < 1:
 		if fills == "handbell": Sound.play("bell", Run.P.position, -14, 2.4)
 		else: Sound.play("learn", Run.P.position, -14, 1.6)
-		Run.toast(T({"handbell": ArtifactData.BELL_FULL, "stake": ArtifactData.STAKE_FULL, "iron": ArtifactData.IRON_FULL}[fills]), Color("#e8c878"))
+		Run.toast(T({"handbell": ArtifactData.BELL_FULL, "stake": ArtifactData.STAKE_FULL, "iron": ArtifactData.IRON_FULL, "knot": ArtifactData.KNOT_FULL}[fills]), Color("#e8c878"))
 
 
 static func _toll() -> void:
@@ -358,6 +361,17 @@ static func _feebly(e: Enemy, dmg: float) -> void:
 	if e.hp <= 1: return
 	e.hp = maxf(1, e.hp - dmg * ArtifactData.IRON_DMG)
 	Run.txt(e.x, e.y - e.r - 10, str(roundi(dmg * ArtifactData.IRON_DMG)), Color("#c9b9a4"))
+
+
+## The knot (v0.145): all that has been thrown and is in the air, yours and theirs, stays where it is for a while. You don't, and neither do they.
+static var tied := 0.0
+static func still() -> bool: return tied > 0
+static func _tie() -> void:
+	if full < 1: return Run.toast(T(ArtifactData.KNOT_EMPTY), Color("#c99a66"))
+	full = 0.0
+	tied = ArtifactData.KNOT_FOR
+	Run.ring(Run.P.x, Run.P.y, 420, Color("#dfe9ee"), .7)
+	Sound.play("creak", Run.P.position, 2, 1.4)
 
 
 ## (Hearth) A campfire of yours, under the sky.

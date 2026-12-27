@@ -61,6 +61,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	if Forge.is_mother(t): m *= ForgeData.TAKES[Forge.temper()]
 	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
 	if ArchiveMaster.is_it(t): m *= ArchiveMaster.takes()
+	if t is Enemy: m *= Nest.takes(t)
 	if Lamps.is_sip(t): m *= Lamps.takes(t)
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
@@ -360,6 +361,10 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Smoke.is_stand_in(e):
 		Smoke.hit(e, el, str(opts.get("form", "")))
 		return
+	if Nest.is_stand_in(e):
+		Nest.hit(e, el, str(opts.get("form", "")))
+		return
+	Nest.struck(e)
 	if Kite.is_stand_in(e):
 		Kite.hit(e, el, str(opts.get("form", "")))
 		return
@@ -704,6 +709,7 @@ static func enemy_died(e: Enemy) -> void:
 	Bestiary.fell(e)
 	Witch.fell(e)
 	Porter.fell(e)
+	Nest.fell(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

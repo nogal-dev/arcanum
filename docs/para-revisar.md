@@ -2,6 +2,27 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.145: el nido
+
+**Qué trae:** Hesper te cuenta para quién es la cesta. Arriba del todo está Ivo, su marido, sujetando la cadena del ave desde hace cuarenta años. Cada racha es ella tirando: entonces él tiene las manos ocupadas y es cuando de verdad le haces daño. Puedes llamarlo por su nombre y dejarle la cesta. Muerto, decides con la cadena: abrir el grillete, clavar el ancla o hacer caso a Corin y entregar a la cría. La Aguja está cerrada hasta que decides, y a Hesper le dices la verdad o le mientes.
+
+**Para verlo:** F1, dos filas de «El nido», doce puntos. El cambio más grande es «Sin viento».
+
+**Lo que decidí yo:**
+- El grillete se abre con las manos o con acero, fuego, escarcha o arena. El ancla se clava con las manos, acero o tierra. Tu magia no toca el hierro hasta que has elegido, para que no decidas por accidente.
+- Clavada, aún puedes abrirla más adelante. Vendida la cría, ya no hay vuelta.
+- Si la vendes, el viento baja a la mitad al día siguiente y desaparece a los dos días, en toda la montaña. La cometa y el puente se pueden seguir haciendo sin rachas.
+- Si gritas antes de que caiga la red, la cría se salva, pero ya no deja que la acaricies.
+- El nudo (tres segundos con todos los proyectiles quietos) solo se consigue vendiéndola.
+- A Ivo le puedes poner piedras encima, como hacen en La Calma.
+
+**Lo que me deja dudas:**
+- Si la abres, ella se queda esperando en el nido: la tormenta no llega hasta la v0.146.
+- El nudo quizá sea demasiado premio para el peor final, o quizá sea justo eso lo que tiene que tentar.
+- Si ya habías terminado la Aguja, su puerta sigue abierta.
+
+**De prestado:** Ivo, el ave grande, el nido, la cadena y el ancla están dibujados por código o con modelos de otros sitios.
+
 ## v0.144.1: el arte final del Camino de Ceniza
 
 **Qué trae:** las piezas del Cartógrafo en todo el Camino de Ceniza, en lugar de los dibujos provisionales. No cambia ninguna misión.

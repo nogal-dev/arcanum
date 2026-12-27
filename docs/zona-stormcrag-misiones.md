@@ -234,7 +234,7 @@ Van en el cinturón, con su botón, y se recargan con tu magia.
 |---|---|
 | **v0.143** (hecha) | La cría, las coronas, los cinco espejos y la luz por la nube |
 | **v0.144** (hecha) | La Calma y su gente, el puente caído y la cometa |
-| **v0.145** | El nido, Ivo, Hesper y la cadena, con lo de Corin. La Aguja se cierra hasta decidir |
+| **v0.145** (hecha) | El nido, Ivo, Hesper y la cadena, con lo de Corin. La Aguja se cierra hasta decidir |
 | **v0.146** | Las tres pruebas (con las pilas, que son el secreto C), las tres tareas y la tormenta |
 | **v0.147** | Cómo queda todo: la lluvia aquí, en la ceniza y en Hollowmere, y los dos artefactos |
 | **v0.148** | El trineo y los otros cuatro secretos |
