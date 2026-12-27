@@ -155,7 +155,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 11. **Donde acababa el río,** con los ahorros del padre de Halla.
 12. **El mirador,** en la roca, por encima de la cresta.
 
-## Los secretos (propuesta; los premios, en casa)
+## Los secretos (aprobados por el dueño, 27 de diciembre; los premios, en casa)
 
 Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hielo o la riada.
 
@@ -201,5 +201,5 @@ Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hiel
 - **El nivel:** hoy, de 6 a 10.
 - **La mazmorra del hielo va aquí,** dentro de la riada (abajo).
 - **Las misiones,** paso a paso, en `zona-rimewater-misiones.md` (aprobadas).
-- **Las piezas para el Cartógrafo,** en `zonas/pedido-rimewater.md` (sin mandar).
+- **Las piezas para el Cartógrafo,** en `zonas/pedido-rimewater.md` (mandadas el 27 de diciembre).
 - **Falta:** los premios de los secretos.
