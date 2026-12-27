@@ -27,7 +27,18 @@ Un bosque espeso y verde. Se llama así porque es el último: detrás está la g
 **Es un animal, y se porta como tal** (dueño, 27 de diciembre: si no hablas con animales, lo lógico es que te ataque, y más con crías). Ataca si te acercas o si te pones entre ella y los oseznos. No va lejos detrás de ti. **No hace falta hablar con ella:** Bodil te dice cómo se trata a un oso.
 
 1. **Averiguar qué le pasa, sin tocarla.** Sus huellas cojean y dejan un poco de sangre. Llevan a la osera, que está vacía, echa vapor y tiene el suelo tan caliente que quema. El agua caliente de las fuentes ha encontrado salida por ahí: es la misma fuerza que le falta al surtidor grande del campamento («El surtidor grande», `zona-ceniza-misiones.md`).
-2. **Llevarla sin palabras.** Bodil te da panales. Dejas uno en el suelo, te apartas y esperas; ella come y busca el siguiente. Si corres, lanzas magia o te acercas, embiste y hay que volver a empezar desde ahí.
+2. **Llevarla sin palabras.** Se la guía con miel, como se explica debajo.
+
+**Cómo funciona la miel** (propuesta; el dueño avisó de que es un sistema por sí solo):
+
+- **De dónde sale.** Bodil tiene colmenas colgadas en lo alto de la torre, donde un oso no llega; las abejas viven de las flores del cortafuegos. Te da una cesta con unos seis panales. Si se acaban, vuelves a por más: no se compra ni se guarda para otra cosa.
+- **Cómo se deja.** La cesta se lleva en brazos, como las piedras, y con ella no se lanza magia. El botón de interactuar deja un panal en el suelo, **donde tú quieras:** no hay sitios marcados.
+- **Qué hace ella.** Huele la miel desde unas quince casillas. Va, come un rato y busca la siguiente; los oseznos van detrás. Si no huele ninguna, se queda donde está, y no se pierde lo andado.
+- **Lo que hay que cuidar.** Dejarlo y apartarte antes de que llegue. Si te pilla cerca, corres o lanzas magia, embiste. Si llevas la cesta encima cuando está cerca, va a por la cesta: la sueltas y se come lo que quede.
+- **El camino** son unas noventa casillas, de la osera a la cueva, y cruza el camino principal. Antes hay que echar a los bandidos: si siguen allí, la reciben a flechazos.
+- **Los números,** por probar.
+
+**Lo que ya existe en el juego y se aprovecha:** llevar cosas en brazos y dejarlas donde apuntas, y dejar algo en el suelo y apartarte para que un animal se acerque (la cría del Risco). **Lo nuevo:** la osa, que sigue un olor, y sus oseznos. Sirve después para otros animales.
 
 | Cómo acaba | Qué queda |
 |---|---|
@@ -70,4 +81,4 @@ La fuente grabada en el haya es la de Vegahonda, el pueblo enterrado: su copa as
 
 ## Para el Cartógrafo (cuando se apruebe)
 
-La osa y sus oseznos, los panales, la osera con vapor, la torre, el haya grabada, el cofre de llaves, el claro con sus troncos y el caldero con la brasa.
+La osa y sus oseznos, las colmenas colgadas, la cesta y los panales, la osera con vapor, la torre, el haya grabada, el cofre de llaves, el claro con sus troncos y el caldero con la brasa.
