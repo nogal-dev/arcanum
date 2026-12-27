@@ -70,7 +70,7 @@ func _all(who: String) -> void:
 		await _to(Vector2(40, 58) * 48, 40, 150)
 		await _still()
 		Purse._d().thanked.append("dryfield")      # (she would thank you for the field first)
-		await _talk(who, [W.Q_SHOW, W.Q_ON, W.Q_ON, W.BYE] if who == "wenna" else [W.Q_SHOW, W.Q_ON, W.BYE])
+		await _talk(who, [W.Q_SHOW, W.Q_ON, W.Q_ON, W.BYE] if who == "wenna" else [W.Q_ON, W.Q_ON, SpillWords.Q_LETTER, W.Q_ON])
 		t.check(Smoke.letter() == who, "the letter is with %s" % who)
 	t.check(Save.d.quests.smoke.state == "done", "and it is over")
 

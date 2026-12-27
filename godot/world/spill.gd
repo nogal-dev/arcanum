@@ -736,7 +736,7 @@ static func _digs(dt: float) -> void:
 			continue
 		n += 1
 		m.look = lerp_angle(m.look, (sq(SpillData.ROCK) - m.position).angle(), .2)
-		m.still_as = "pick1" if fmod(w.t + hash(m.id) % 10 * .1, 1.3) < .8 else "pick2"
+		m.still_as = "hidebar" + ("1" if fmod(w.t + hash(m.id) % 10 * .1, 1.3) < .8 else "2")      # (a wet hide on their backs, that night)
 	if n > 0 and here and fmod(w.t, .65) < dt: Sound.play("hit_steel", sq(SpillData.ROCK), -10, randf_range(.8, 1.1))
 	if w.pool > 0: return
 	D.k += n * (1.0 if D.cool > 0 else SpillData.HOT) * (1.0 if here else SpillData.AWAY) / SpillData.DIG_SECS * dt

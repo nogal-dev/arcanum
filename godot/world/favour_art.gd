@@ -1,7 +1,7 @@
 class_name FavourArt
 extends Node2D
 ## How the two favours look (v0.136): the string across the gap and what goes up along it; the grey grass; the goats out of their pen; the
-## sledges with black stone and the hay cart; the loaf; and what stays of it all. Drawn by code until the Cartographer's pieces arrive.
+## sledges with black stone and the hay cart; the loaf; and what stays of it all. Its pieces are the Cartographer's (v0.144.1).
 
 const INK := Color("#1d1713")
 var _up: Node2D
@@ -119,12 +119,8 @@ func _draw_words() -> void:
 # ---------------------------------------------------------------- the wall
 
 func _heap(p: Vector2) -> void:
-	draw_colored_polygon(_oval(p + Vector2(6, 8), 58, 36, .05), Color(0, 0, 0, .28))
-	var left := 1.0 - .7 * Favour.up() / float(FavourData.PARTS)
-	for i in int(30 * left):
-		var a := i * 2.4
-		var r := 46.0 * sqrt(i / 30.0)
-		_stone(self, p + Vector2(cos(a) * r, sin(a) * r * .62), 9 + 6 * _r(i), i, Color("#8f8578"))
+	var up := Favour.up() / float(FavourData.PARTS)
+	AshArt.put(self, "pile-" + ("full" if up < .4 else "half" if up < .95 else "empty"), p, 0, 1.2, Color(1.9, 1.8, 1.62))
 
 
 static func _stone(ci: CanvasItem, p: Vector2, r: float, sd: float, c: Color) -> void:
@@ -142,12 +138,7 @@ static func _stone(ci: CanvasItem, p: Vector2, r: float, sd: float, c: Color) ->
 ## A cord from peg to peg, where it is to go.
 func _string() -> void:
 	var e := Favour.ends_of(false)
-	draw_line(e[0] + Vector2(3, 4), e[1] + Vector2(3, 4), Color(0, 0, 0, .25), 2.5, true)
-	draw_line(e[0], e[1], Color("#e9dcb8"), 2.4, true)
-	for i in FavourData.PARTS + 1:
-		var p: Vector2 = (e[0] as Vector2).lerp(e[1], i / float(FavourData.PARTS))
-		draw_circle(p, 5.5, INK)
-		draw_circle(p, 3.6, Color("#a98556"))
+	AshArt.put(self, "pegs", (e[0] + e[1]) / 2, (e[1] - e[0]).angle(), e[0].distance_to(e[1]) / (7 * 48))
 
 
 ## One stretch, so much of it up, of what it is made of.
@@ -165,16 +156,11 @@ func _piece(c: Vector2, u: Vector2, half: float, k: float, el: String, i: int) -
 	var box := func(g: float) -> PackedVector2Array: return PackedVector2Array([c - u * (half + 1) - n * t * g, c + u * (half + 1) - n * t * g, c + u * (half + 1) + n * t * g, c - u * (half + 1) + n * t * g])
 	var sh := PackedVector2Array()
 	for q in box.call(1.0): sh.append(q + Vector2(6, 8) * k)
-	draw_colored_polygon(sh, Color(0, 0, 0, .28))
+	if not el in ["stone", "black"]: draw_colored_polygon(sh, Color(0, 0, 0, .28))
 	match el:
 		"stone", "black":
-			var tone := Color("#948a7c") if el == "stone" else Color("#3b3638")
-			draw_colored_polygon(box.call(1.0), tone.darkened(.55))
-			var count := int(14 * k) + 2
-			for b in count:
-				var row := b % 2
-				var x := (int(b / 2.0) + .5) / (count / 2.0) * 2 - 1
-				_stone(self, c + u * x * half * .92 + n * (row - .5) * t * 1.05, 10.5 + 2.5 * _r(b + i * 9), b + i * 17, tone)
+			var q := PackedVector2Array([c - u * half - n * 80, c + u * half - n * 80, c + u * half + n * 80, c - u * half + n * 80])
+			return AshArt.along(self, ("dry-" if el == "stone" else "slant-") + ("whole" if k > .7 else "half"), q, Color(1, 1, 1, minf(1, .3 + k)))
 		"steel":
 			draw_colored_polygon(box.call(.62), Color("#2a2f36"))
 			draw_colored_polygon(box.call(.44), Color("#9aa7b4"))
@@ -214,37 +200,19 @@ func _black(k: float) -> void:
 
 static func load_of(ci: CanvasItem, kind: String, p: Vector2, size: float, turn: float) -> void:
 	if kind == "bale":
-		ci.draw_set_transform(p, turn + PI / 2, Vector2.ONE * size)
-		ci.draw_rect(Rect2(-19, -12, 38, 24), INK)
-		ci.draw_rect(Rect2(-17, -10, 34, 20), Color("#cda84e"))
-		for i in 9: ci.draw_line(Vector2(-16 + i * 4, -9), Vector2(-14 + i * 4 + 2 * sin(i * 2.0), 9), Color("#e6cb7c") if i % 2 else Color("#a9853a"), 1.6, true)
-		for x in [-8, 8]: ci.draw_line(Vector2(x, -11), Vector2(x, 11), Color("#6d4a26"), 2.4, true)
-		ci.draw_set_transform(Vector2.ZERO)
+		AshArt.put(ci, "bale", p, turn + PI / 2, size)
 	else: _stone(ci, p, 15 * size, 4.0 if kind == "stone" else 9.0, Color("#948a7c") if kind == "stone" else Color("#3b3638"))
 
 
 func _sledge(p: Vector2, turn: float, load: int) -> void:
-	draw_set_transform(p + Vector2(6, 8), turn)
-	draw_rect(Rect2(-52, -26, 104, 52), Color(0, 0, 0, .26))
-	draw_set_transform(p, turn)
-	for y in [-22, 22]:
-		draw_line(Vector2(-58, y), Vector2(52, y), INK, 10, true)
-		draw_line(Vector2(-57, y), Vector2(51, y), Color("#7c5a38"), 6, true)
-	for i in 7:
-		draw_rect(Rect2(-48 + i * 13.6, -25, 11.6, 50), INK)
-		draw_rect(Rect2(-47 + i * 13.6, -24, 9.6, 48), Color("#94704a") if i % 2 else Color("#866341"))
-	draw_set_transform(Vector2.ZERO)
-	for i in maxi(0, load): _stone(self, p + Vector2(-26 + 24 * (i % 3), -11 + 21 * int(i / 3.0)).rotated(turn), 14, i + p.x, Color("#3b3638"))
+	AshArt.put(self, "sled-loaded" if load > 0 else "sled-empty", p, turn + PI / 2, 1.15, Color.WHITE, 6)
 
 
 func _cart(p: Vector2, bales: int) -> void:
-	draw_rect(Rect2(p - Vector2(38, 56) + Vector2(7, 9), Vector2(76, 112)), Color(0, 0, 0, .26))
-	for s in [Vector2(-46, -26), Vector2(-46, 30), Vector2(40, -26), Vector2(40, 30)]:
-		draw_rect(Rect2(p + s - Vector2(0, 17), Vector2(7, 34)), INK)
-		draw_rect(Rect2(p + s - Vector2(-1.5, 15), Vector2(4, 30)), Color("#6b4c2f"))
-	draw_rect(Rect2(p - Vector2(39, 57), Vector2(78, 114)), INK)
-	for i in 6: draw_rect(Rect2(p + Vector2(-36 + i * 12.1, -54), Vector2(10.6, 108)), Color("#9a7448") if i % 2 else Color("#8a673f"))
-	for i in range(maxi(0, bales)): load_of(self, "bale", p + Vector2(-17 + 34 * (i % 2), 36 - 27 * int(i / 2.0)), .86, PI / 2)
+	AshArt.put(self, "haycart", p, 0, 1, Color.WHITE, 8)
+	if bales <= 0:      # (all of it handed on: its boards)
+		draw_rect(Rect2(p - Vector2(27, 45), Vector2(54, 88)), Color("#5e4328"))
+		for i in 5: draw_rect(Rect2(p + Vector2(-26 + i * 10.6, -44), Vector2(9.4, 86)), Color("#8d6a42") if i % 2 else Color("#7d5c38"))
 
 
 func _hay(p: Vector2, n: int) -> void:
@@ -283,40 +251,14 @@ func _eaten() -> void:
 
 ## The farm's dog: curled up; ears; on his feet.
 func _dog(p: Vector2, d: Dictionary) -> void:
-	var ci := _up
 	var up: bool = Favour.w.ends >= 0 and Favour._d().caught
-	var coat := Color("#8a6644")
-	ci.draw_colored_polygon(_oval(p + Vector2(4, 6), 26, 20), Color(0, 0, 0, .3))
-	if up:
-		ci.draw_colored_polygon(_oval(p, 27, 12), INK)
-		ci.draw_colored_polygon(_oval(p, 24.6, 9.6), coat)
-	else:
-		ci.draw_colored_polygon(_oval(p, 23, 19), INK)
-		ci.draw_colored_polygon(_oval(p, 20.6, 16.6), coat)
-		ci.draw_arc(p, 13, .3, PI * 1.25, 18, coat.darkened(.3), 3, true)
-	var b := sin(Run.time * 1.9) * .6 * float(not up)
-	var h := p + (Vector2(31, -3 + 2 * sin(Run.time * 16)) if up else Vector2(13, 11 + b))
-	ci.draw_colored_polygon(_oval(h, 12, 9.6), INK)
-	ci.draw_colored_polygon(_oval(h, 9.8, 7.4), coat.lightened(.1))
-	ci.draw_circle(h + Vector2(9, 1), 2.8, INK)
-	var lift: float = 5.0 * float(d.ear > 0)
-	for s in [-1, 1]:
-		var o := PackedVector2Array([h + Vector2(-5, 5 * s), h + Vector2(-9 - lift, (10 + lift) * s), h + Vector2(1, 8 * s)])
-		ci.draw_colored_polygon(o, coat.darkened(.45))
+	var n := "dog-asleep" if not up and d.wake < .6 else "dog-barking" if up and fmod(Run.time, .8) < .5 else "dog-standing"
+	AshArt.put(_up, n, p, 0, 1.35 + (.012 * sin(Run.time * 1.9) if n == "dog-asleep" else 0.0) + (.05 if d.ear > 0 else 0.0), Color.WHITE, 4)
 
 
 # ---------------------------------------------------------------- the end of it
 
-func _bread(p: Vector2) -> void:
-	draw_colored_polygon(_oval(p + Vector2(3, 4), 46, 34, .04), Color(0, 0, 0, .22))
-	draw_colored_polygon(_oval(p, 45, 33, .04), Color("#c9c0ac"))
-	draw_polyline(_oval(p, 40, 28, .04), Color("#a0503c"), 2.4, true)
-	draw_colored_polygon(_oval(p + Vector2(-12, -2), 18, 12), INK)
-	draw_colored_polygon(_oval(p + Vector2(-12, -2), 16, 10), Color("#b9803f"))
-	for i in 3: draw_line(p + Vector2(-20 + 7 * i, -9), p + Vector2(-16 + 7 * i, 4), Color("#e4bd7c"), 2.4, true)
-	draw_circle(p + Vector2(17, 5), 11, INK)
-	draw_circle(p + Vector2(17, 5), 9, Color("#ecdca8"))
-	draw_colored_polygon(PackedVector2Array([p + Vector2(17, 5), p + Vector2(28, 0), p + Vector2(27, 10)]), Color("#c9c0ac"))
+func _bread(p: Vector2) -> void: AshArt.put(self, "bread", p, 0, 1.7)
 
 
 func _fire(p: Vector2) -> void:

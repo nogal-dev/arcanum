@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.144: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.144.1: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -485,6 +485,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.144
 | v0.142 | Godot: the Galecrag, Stormcrag's new name and new map: a mountain of ten heights climbed from a meadow to above the clouds, with pines, a chasm and its hanging bridge, two ledges inside the cloud, La Calma on its crags, the snow, the Spire from outside and the nest; and the paved road to the Sunward Rise in the valley beside it. Without its missions yet |
 | v0.143 | Godot: the mirror, the Galecrag's first quest: a young bird of wind who steals mirrors, won over with crowns and given a name; five mirrors turned by hand so that each looks at the next, and a path of light that opens the cloud for good. Everything on the mountain is wind now, its guardian too |
 | v0.144 | Godot: the kite and La Calma's people: a bridge down for eleven years, put up again from a kite's string, in the gusts, with a girl who can't lose; nine people over the clouds, soup, hammocks made of windbreak nets, a wall of names and a row of baskets. People go up and down by the new bridge |
+| v0.144.1 | Godot: the Cinder Road in the Cartographer's art: people, Guardian, gates, walls, goats, spouts, stakes, roots and artifacts; the zone's map drawn again with them |
 | v0.138 | Godot: "The door from inside". The Guardian that kneels before the man who made it, or is broken; the wheel in the Forge that shuts the valley's door; the river gone out for good, with a tunnel under it; the drain dug by day |
 | v0.137 | Godot: "The great night". The lava comes down the whole valley and nobody stops it: hold it, turn it and wake whoever it goes to; Bryn, who asks you not to; and, if both peoples speak to each other again, the drain. The farm or the tents gone for good, the boundary stake and the branding iron |
 | v0.136 | Godot: "The wall" or "The pasture". One favour of two, each done with magic, by hand or at night, or by asking the people who haven't spoken to them in sixty years: two rows who pass everything through you until they don't need you, a black wall that turns the lava aside, goats under the pear trees, and Aldous before both |

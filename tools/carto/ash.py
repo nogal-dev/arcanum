@@ -56,11 +56,12 @@ MESA = smooth([(140, 27), (146, 21), (156, 19), (163.6, 23), (163, 30), (155, 34
 ROCK = smooth([(184, 90), (188, 86.4), (193, 87.4), (194.6, 91.4), (190, 94.4), (185.4, 93.6)], 5, True); MOAT = grow(ROCK, 1.7); ARM = [(176.6, 80), (180.4, 83.4), (184, 87)]
 STAIRS = [((103.6, 76), (103.6, 78.8), 2.6), ((93.2, 88.6), (96.8, 88.4), 2.4)]      # up to each step of the springs: foot, top, wide
 POOLS = [(100, 86.8, 1.5, 'a'), (109.6, 87.8, 1.8, 'b'), (116.8, 87.4, 1.2, 'a'), (92.6, 84.6, 1.4, 'c'), (100.8, 95.3, .8, 'b'), (113.4, 93, .9, 'c')]
-VENTS = [(104.6, 87.6, 1.5), (98.6, 80.6, .75), (110.8, 80.8, .75), (106.4, 95, .75), (90.8, 89.6, .85), (95.2, 93.4, .75), (203.4, 24.4, .8)]      # the great one, three that keep their time, the one that won't have you near, the fourth of the small ones, and the one that throws you up to the ledge
+VENTS = [(104.6, 87.6, 1.3), (98.6, 80.6, .62), (110.8, 80.8, .62), (106.4, 95, .62), (90.8, 89.6, .68), (95.2, 93.4, .62), (203.4, 24.4, .66)]      # the great one, three that keep their time, the one that won't have you near, the fourth of the small ones, and the one that throws you up to the ledge
 TREE = (69, 79); SPRING = (29.6, 87); ROOTS = [(68, 81), (60, 88), (50, 95), (40, 90), (31.6, 87.4)]
 BOSS = (213, 79); BRIDGE = (178.1, 73.3, 22); FOUNT = (133, 76)
 CAMPED = (71, 56.4)                                               # beside the road, where three or four wagons fit round a fire: whoever travels stops here
 WALL = [[(45, 34), (46.2, 39.4), (46.4, 45)], [(46.8, 53), (46.4, 56.6)]]
+EDGE = [WALL[0] + [(46.55, 45.8)], [(46.6, 52.5)] + WALL[1]]      # (as it is drawn: up to the very gap)
 STAKES = []
 for x, y, ux, uy in (lambda s: [(a[0], a[1], (b[0] - a[0]), (b[1] - a[1])) for a, b in zip(s, s[1:])])(smooth(ROAD, 6)):
     if 47 < x < 141 and (not STAKES or math.dist((x, y), STAKES[-1][:2]) > 1.9) and min(abs(x - 80), abs(x - 98)) > 1.6: L = math.hypot(ux, uy); STAKES.append((x + uy / L * 2.2, y - ux / L * 2.2, x))
@@ -156,6 +157,12 @@ def jobs():
     for s in (3, 4):
         for v in (1, 2): ask(('heap', s, v), st('rubbleHeap', size=f'{s}x3', variant=v, seed=s + v))
     for t in ('tent', 'tentRound', 'desertTent'): ask(t, one(t, 3))
+    for k, f in enumerate(('1', '2', '3')): ask(('vent', k), st('ashVent', stage=f))
+    ask('ventbig', st('ashVentBig')); ask('spring', st('ashSpring', stage='cracked'))
+    for k in ('new', 'old'):
+        for i in range(3): ask(('stake', k, i), dict(stamp='ashStake', opt=dict(px=BIG, stage=k, seed=i + 1)))
+    for i, q in enumerate(EDGE): ask(('edge', i), dict(strip='ashDryWall', opt=dict(px=BIG, path=q, seed=i + 2)))
+    ask('roots', dict(strip='ashRoots', opt=dict(px=BIG, path=ROOTS, seed=3)))
     [ask(('home', i, k), dict(doc=d, opt=dict(px=BIG, bg='none'))) for i, h in enumerate(HOMES) for k, d in enumerate(homes.docs(h))]
     for x, y, w, h in tiles(W, H, TW, TH): ask(('things', x, y), dict(doc=part(x, y, w, h), opt=dict(px=PX, bg='none', area=dict(x=11, y=11, w=w, h=h))))
     return j, at
@@ -206,7 +213,7 @@ def compose(files, at, tile, F):
             s.water(d, ('c', dict(a=(64, 176, 176), b=(104, 190, 160), c=(206, 170, 74))[c], .35), 130 + i, dict(a=(16, 104, 130), b=(36, 130, 120), c=(150, 98, 30))[c], (250, 240, 214))
     for i, (a, b, r) in enumerate(VENTS):
         g = np.hypot(X - a, Y - b) + n1 * .35      # (one of them is far from here, at the foot of the volcano)
-        if g.min() < 5: s.tint((250, 244, 226), np.clip((r + .75 - g) * 4, 0, 1) * .85); s.tint((196, 120, 62), np.clip(1 - np.abs(g - r - .85) / .16, 0, 1) * .6); s.light(1 - .35 * np.clip(1 - np.abs(g - r - .12) / .2, 0, 1)); s.tint((22, 17, 17), np.clip((r - g) * 14, 0, 1))
+        if g.min() < 5: s.tint((250, 244, 226), np.clip((r + .75 - g) * 4, 0, 1) * .85)
     s.light(1 + F_(13, 50) * .15 + F_(3.4, 51) * .07)
     # a spring that dried, and the roots that still go to it
     g = np.hypot(X - SPRING[0], (Y - SPRING[1]) * 1.1) + n1
@@ -269,29 +276,26 @@ def compose(files, at, tile, F):
     for (a, b), k in ((GATE, 1.75), (DOOR, 1.35), (DRAIN, 1.35)):
         if seen([(a, b)], 8):
             im = tinted(sized(get('hole'), k), (.55, .5, .52)); pic.lay(im, a - k * 1.0, b, 90)
-            if (a, b) != DRAIN: [pic.lay(get('pillar'), a - 1.2, b + v_, 0, cast=.8) for v_ in (-2.3 * k + .2, 2.3 * k - .2)]
+            if (a, b) == DOOR: [pic.lay(get('pillar'), a - 1.2, b + v_, 0, cast=.8) for v_ in (-2.3 * k + .2, 2.3 * k - .2)]      # (the valley's gate is laid by the game, over the lava: Vale)
     for a, b, t, z, c in HEAPS: k = dark(a); pic.lay(tinted(get(('heap', z, c)), tuple(1 - k * (1 - v_) for v_ in black)), a, b, t, cast=.4)
     for i, (a, b, z) in enumerate(SLAG): pic.lay(sized(get(('slag', i % 3 + 1)), z / 3), a, b, i * 77, cast=.4)
     if seen([CAMPED]):
         g = random.Random(6)
         for i in range(11): a = i / 11 * math.tau + g.uniform(-.1, .1); c = (CAMPED[0] + math.cos(a) * .95, CAMPED[1] + math.sin(a) * .95); k = g.randrange(104, 140); q = [pic.P((c[0] + math.cos(b) * .2 * g.uniform(.8, 1.15), c[1] + math.sin(b) * .17)) for b in [j * 1.05 for j in range(6)]]; dr_(lambda d: d.polygon(q, fill=(k, k - 6, k - 10), outline=(48, 42, 40)))
         for a, l in ((.5, .8), (2.1, .6), (4.2, .7)): dr_(lambda d: d.line([pic.P((CAMPED[0] + math.cos(a) * .1, CAMPED[1] + math.sin(a) * .1)), pic.P((CAMPED[0] + math.cos(a) * l, CAMPED[1] + math.sin(a) * l))], fill=(30, 25, 24), width=9))
-    # the family's wall, the stakes, the roots, the camp
+    # the family's wall, the stakes, the roots, the camp, the spouts' mouths and the dry spring
+    def along_line(k, q): im = get(k); pic.lay(im, math.floor(min(p[0] for p in q) - 1) + im.width / BIG / 2, math.floor(min(p[1] for p in q) - 1) + im.height / BIG / 2, 0)
+    for i, (a, b, r) in enumerate(VENTS):
+        if seen([(a, b)], 6): pic.lay(tinted(sized(get('ventbig'), r / .62) if r > 1 else sized(get(('vent', i % 3)), r / (.24, .22, .26)[i % 3]), (1, .95, .83) if i < 6 else (.8, .72, .68)), a, b, 0)
+    if seen([SPRING], 6): pic.lay(sized(get('spring'), 2.1 / 1.32), *SPRING, 0)
     for q in WALL:
         l = smooth(q, 3)
-        if seen(l): pic.shadows([(T.quad(a, b, .8), .45) for a, b in zip(l, l[1:])]); [pic.mason(T.quad(a, b, .8), int(a[1] * 10)) for a, b in zip(l, l[1:])]
+        if seen(l): along_line(('edge', WALL.index(q)), EDGE[WALL.index(q)])
     for i, (a, b, u) in enumerate(STAKES):
         if not pic.box([(a, b)], 40): continue
-        g = random.Random(i); c = [(238, 220, 176), (204, 184, 146), (152, 138, 118)][min(2, int((u - 47) / 32))]; t = g.uniform(-.5, .5); P = lambda p, q: pic.P((a + p, b + q)); tx = .16 * t
-        def stake(d): d.line([P(0, .3), P(.75, .8)], fill=(38, 32, 30), width=11); d.line([P(0, .42), P(tx, -.5)], fill=(42, 28, 18), width=19); d.line([P(0, .36), P(tx, -.44)], fill=c, width=12); d.line([P(tx * .4 - .05, -.1), P(tx * .4 + .05, -.1)], fill=(96, 66, 40), width=3); d.line([P(tx * .7 - .05, -.26), P(tx * .7 + .05, -.26)], fill=(96, 66, 40), width=3)
-        dr_(stake)
+        k = max(0, min(1, (u - 47) / 80)); pic.lay(tinted(sized(get(('stake', 'old' if k > .45 else 'new', i % 3)), 1.45), (1 - .16 * k,) * 3), a, b, random.Random(i).uniform(-7, 7))      # (the older, the greyer)
     if seen(ROOTS, 4):
-        l = smooth(ROOTS, 8); g = random.Random(9)
-        for i, (a, b) in enumerate(zip(l, l[1:])):
-            if g.random() < .34: continue
-            q = [(a[0] + (b[0] - a[0]) * t + math.sin(i * 2.1 + t * 5) * .3, a[1] + (b[1] - a[1]) * t + math.cos(i * 1.7 + t * 5) * .3) for t in (0, .25, .5, .75, 1)]
-            for wd, c in ((15, (54, 38, 28)), (8, (128, 98, 72))): dr_(lambda d: d.line([pic.P(p) for p in q], fill=c, width=wd, joint='curve'))
-            if g.random() < .6: e = (q[2][0] + g.uniform(-1, 1), q[2][1] + g.uniform(-1, 1)); dr_(lambda d: d.line([pic.P(q[2]), pic.P(e)], fill=(84, 62, 46), width=6))
+        along_line('roots', ROOTS)
     for a, b, t, r, c in TENTS: im = get(t); pic.lay(sized(recolour(im, c) if c else im, 1.7), a, b, r, cast=.7)
     if seen([FOUNT]): pic.lay(sized(tinted(recolour(get('fountain'), None), (.95, .9, .86)), 1.4), *FOUNT, 12)
     # the buried village: its roofs, and the ash over half of each
@@ -388,6 +392,11 @@ def flow():
     return dict(box=[U(x0), U(y0), U(x1 - x0), U(y1 - y0)], main=flat(line), sides=[flat(q) for q in arms], pools=[[U(q[-1][0]), U(q[-1][1]), U(r)] for q, r in SIDES] + [[U(TAIL[-1][0]), U(TAIL[-1][1]), U(3.3)]], at=[along_(q[0]) for q, _ in SIDES], stops=dict(held=along_((48.6, 50.3)), door=along_((28.9, 52.8)), shed=along_((22.8, 49.4)), hives=round(acc[-1], 2)))
 def bits():
     f = T.draw(APP, [dict(stamp='castBridge', opt=dict(px=BIG, shadow=False))]); im = Image.open(f[0]).convert('RGBA'); im = im.crop(im.getbbox()); im = sized(im, PX * 1.22 / BIG * 1.5); im.save('godot/assets/cinder/bridge.webp', 'WEBP', quality=92); print('bridge', im.size)
+def tents():
+    """The tents the ash gatherers put up again elsewhere, after the great night (SpillData.NEW_TENTS)."""
+    f = T.draw(APP, [dict(doc=doc(7, 7, objs=[ob('tent', 2.5, 2.5, 0, w=2, h=2)], nols=1), opt=dict(px=BIG, bg='none'))]); im = Image.open(f[0]).convert('RGBA'); im = sized(im.crop(im.getbbox()), 48 * 1.7 / BIG)
+    for n, c in (('c9a24a', (201, 162, 74)), ('b0604a', (176, 96, 74)), ('76928a', (118, 146, 138)), ('b8a47c', (184, 164, 124))): recolour(im, c).save(f'godot/assets/cinder/tent-{n}.webp', 'WEBP', quality=92)
+    print('tents', im.size)
 def young():
     """The young tree that comes up by each root of the stubborn one (v0.139)."""
     f = T.draw(APP, [dict(doc=doc(6, 6, objs=[ob('treeA', 2, 2, 0, w=2, h=2)], nols=1), opt=dict(px=BIG, bg='none'))]); im = Image.open(f[0]).convert('RGBA'); im = sized(im.crop(im.getbbox()), 48 * 1.15 / BIG); im.save('godot/assets/cinder/young.webp', 'WEBP', quality=92); print('young', im.size)
@@ -423,6 +432,7 @@ if __name__ == '__main__':
     os.makedirs('godot/assets/cinder', exist_ok=True)
     if 'bits' in sys.argv: bits(); sys.exit()
     if 'dug' in sys.argv: dug(); sys.exit()
+    if 'tents' in sys.argv: tents(); sys.exit()
     if 'young' in sys.argv: young(); sys.exit()
     if 'spill' in sys.argv: o = json.load(open('godot/zones/cinder.json')); o['ash']['spill'] = spill(); json.dump(o, open('godot/zones/cinder.json', 'w')); sys.exit()
     F = far_(); data(F)

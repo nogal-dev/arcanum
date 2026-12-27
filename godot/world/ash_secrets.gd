@@ -636,7 +636,7 @@ const YOUNG := preload("res://assets/cinder/young.webp")
 
 func _draw() -> void:
 	if not _here() or below(): return
-	if w.arm.is_empty() and _seen(sq(AshSecretData.BANK)): _draw_bank(self, sq(AshSecretData.BANK))
+	if _seen(sq(AshSecretData.BANK)): _draw_bank(self, sq(AshSecretData.BANK))
 	_draw_roots()
 	_draw_spring()
 	if stone() == "out" and w.toss < 0: _draw_stone(self, sq(AshSecretData.FALLS), 1.0)
@@ -646,21 +646,8 @@ func _draw() -> void:
 
 ## A low ridge of old crust across a notch in the bed's edge.
 func _draw_bank(ci: CanvasItem, p: Vector2) -> void:
-	var k: float = clampf(w.bank_k, 0, 1)
-	var hot_ := hot()
-	for i in 13:
-		var u := i / 12.0 * 2 - 1
-		var at := p + Vector2(u * 62, 5 * u * u + sin(i * 2.7) * 4)
-		var r := (17 + 6 * sin(i * 4.1)) * (1 - .35 * u * u)
-		if absf(u) < k * .7: continue
-		var poly := PackedVector2Array()
-		for b in 9: poly.append(at + Vector2.from_angle(TAU * b / 9 + i) * r * (.82 + .2 * sin(b * 2.3 + i * 3)))
-		ci.draw_colored_polygon(Transform2D(0, Vector2(4, 6)) * poly, Color(0, 0, 0, .28))
-		ci.draw_colored_polygon(poly, Color("#181416"))
-		var top := PackedVector2Array()
-		for q in poly: top.append(at + (q - at) * .84 + Vector2(-1, -1.5))
-		ci.draw_colored_polygon(top, Color("#4a4245").lerp(Color("#5b5255"), fmod(i * .37, 1.0)))
-	if hot_: for i in 5: ci.draw_circle(p + Vector2(-44 + 22 * i, 3 + sin(i * 3.0) * 4), 3.0 + sin(Run.time * 4 + i) * 1.0, Color(1, .5, .12, .8))
+	AshArt.put(ci, "crust-whole" if w.arm.is_empty() else "crust-broken", p + (Vector2(randf_range(-1, 1), randf_range(-1, 1)) if w.arm.is_empty() and w.bank_k > .4 else Vector2.ZERO), 0, 1.05)
+	if w.arm.is_empty() and hot(): for i in 5: ci.draw_circle(p + Vector2(-44 + 22 * i, 3 + sin(i * 3.0) * 4), 3.0 + sin(Run.time * 4 + i) * 1.0, Color(1, .5, .12, .8))
 
 
 ## Where each root has drunk: dark wet ground along it, new grass, and a young tree beside.
@@ -670,6 +657,9 @@ func _draw_roots() -> void:
 		var k: float = w.grown[i]
 		if i == int(_of("roots", 0)): k = w.root_k * .25
 		if k <= 0 or not _seen(sq(D.ROOTS[i]), 1500): continue
+		var x0: float = 31.0 if i == D.ROOTS.size() - 1 else (D.ROOTS[i][0] + D.ROOTS[i + 1][0]) / 2
+		var x1: float = 69.0 if i == 0 else (D.ROOTS[i][0] + D.ROOTS[i - 1][0]) / 2
+		AshArt.along(self, "roots-wet", PackedVector2Array([Vector2(x0, 80), Vector2(x1, 80), Vector2(x1, 96), Vector2(x0, 96)]) * Transform2D(0, Vector2.ONE * 48, 0, Vector2.ZERO), Color(1, 1, 1, k))
 		var p := sq(D.ROOTS[i])
 		draw_texture_rect(_soft, Rect2(p - Vector2(105, 88) * k, Vector2(210, 176) * k), false, Color(.20, .15, .10, .62))
 		for b in 26:
@@ -708,7 +698,6 @@ func _draw_spring() -> void:
 			out.append(p + Vector2(cos(a), sin(a) * .9) * r * (1 + .07 * sin(a * 3 + 1) + .04 * sin(a * 7)))
 		return out
 	var R := AshSecretData.SPRING_R * 48.0 * k
-	draw_colored_polygon(edge.call(R + 7), Color("#5a4632"))
 	draw_colored_polygon(edge.call(R), Color("#4f8f96"))
 	draw_colored_polygon(edge.call(R * .8), Color("#5fa7ac"))
 	draw_colored_polygon(edge.call(R * .42), Color("#3c7580"))
@@ -718,9 +707,10 @@ func _draw_spring() -> void:
 	for b in 8:
 		var h := fmod(Run.time * .9 + b * .37, 1.0)
 		draw_circle(p + Vector2.from_angle(b * 2.4) * R * .22 * sqrt(fmod(b * .618, 1.0)), 2 + 3 * h, Color(1, 1, 1, .5 * (1 - h)))
+	AshArt.put(self, "spring-full", p, 0, AshSecretData.SPRING_R / 1.32, Color(1, 1, 1, k))
 	for b in 30:      # and green all round
 		var a := b * 2.399
-		var q := p + Vector2(cos(a), sin(a) * .9) * (R + 10 + 26 * fmod(b * .618, 1.0))
+		var q := p + Vector2(cos(a), sin(a) * .9) * (R + 34 + 26 * fmod(b * .618, 1.0))
 		for s in 3: draw_line(q + Vector2(s * 4 - 4, 0), q + Vector2(s * 5 - 5, -11 * k), Color("#4f8a34") if (b + s) % 2 else Color("#78ac48"), 2.2)
 
 
@@ -739,12 +729,7 @@ func _draw_pips() -> void:
 	for i in 5:
 		var p := at + Vector2(-44 + 22 * i, 2 + sin(i * 2.0) * 3)
 		draw_circle(p, 5, Color("#46321f"))
-		if k > .15 and i in [1, 3]:
-			var h := 6 + 16 * k
-			draw_line(p, p + Vector2(1, -h), Color("#5c4a2a"), 2.5)
-			for b in 2 + int(3 * k):
-				var q := p + Vector2(0, -h * (.4 + .6 * b / 5.0))
-				draw_circle(q + Vector2(5 if b % 2 else -5, -1), 3.6 * (.6 + .4 * k), Color("#7cae48"))
+		if k > .15 and i in [1, 3]: AshArt.put(self, "sprout-2" if k > .5 else "sprout-1", p, 0, 1.0 + .5 * k)
 
 
 func _draw_hole(ci: CanvasItem, p: Vector2, s: float) -> void:
@@ -754,19 +739,7 @@ func _draw_hole(ci: CanvasItem, p: Vector2, s: float) -> void:
 		ci.draw_colored_polygon(poly, Color(q[1]))
 
 
-## A pail of staves with two hoops, from above.
-static func pail(ci: CanvasItem, p: Vector2, s: float, full: bool) -> void:
-	ci.draw_circle(p + Vector2(4, 5) * s, 14 * s, Color(0, 0, 0, .28))
-	ci.draw_circle(p, 14.5 * s, Color("#1f1610"))
-	ci.draw_circle(p, 13 * s, Color("#8a6440"))
-	for b in 12: ci.draw_line(p + Vector2.from_angle(TAU * b / 12) * 9.5 * s, p + Vector2.from_angle(TAU * b / 12) * 13 * s, Color("#4e3622"), 1.3 * s)
-	ci.draw_arc(p, 12.6 * s, 0, TAU, 28, Color("#5a6066"), 1.8 * s, true)
-	ci.draw_circle(p, 9.6 * s, Color("#2a1d14"))
-	if full:
-		ci.draw_circle(p, 8.8 * s, Color("#4f94a2"))
-		ci.draw_arc(p + Vector2(-1, -1) * s, 5 * s, 2.6, 4.6, 10, Color(1, 1, 1, .6), 1.6 * s, true)
-	ci.draw_arc(p, 14 * s, -.5, PI + .5, 24, Color("#1f1610"), 3.4 * s, true)
-	ci.draw_arc(p, 14 * s, -.5, PI + .5, 24, Color("#8d959b"), 1.6 * s, true)
+static func pail(ci: CanvasItem, p: Vector2, s: float, full: bool) -> void: AshArt.put(ci, "bucket-full" if full else "bucket-empty", p, 0, s, Color.WHITE, 3 * s)
 
 
 ## Over everything: the apples in their tree, the stone in the air, the ice in the spout's mouth.
@@ -785,10 +758,7 @@ func _draw_over() -> void:
 		var at := [[-26, -14], [-6, -34], [18, -22], [28, 6], [2, 4], [-34, 10], [-12, 24], [16, 26], [40, -4]]
 		for i in at.size() - fewer:
 			var q := tree + Vector2(at[i][0], at[i][1])
-			_over.draw_circle(q + Vector2(1.5, 2), 6.2, Color(.1, .2, .05, .4))
-			_over.draw_circle(q, 6.0, Color("#3a1410"))
-			_over.draw_circle(q, 4.8, Color("#c8402e") if i % 3 else Color("#d8903a"))
-			_over.draw_circle(q + Vector2(-1.4, -1.6), 1.5, Color(1, .9, .7, .8))
+			AshArt.put(_over, "apple", q, i * .9, 1.35)
 	if shy() and _seen(Spout.vent(SpoutData.SHY)):
 		var v := Spout.vent(SpoutData.SHY)
 		var g := .6 + .4 * sin(Run.time * 2.6)

@@ -2,7 +2,7 @@ class_name SpillArt
 extends Node2D
 ## How the great night looks (v0.137): the lava, on a pane of its own over what it covers (spill.gdshader); where it can be held; the blade in
 ## the fork and the embers that run ahead of it into the bed it is going to take; the farm's bell and the camp's horn; what they carry out; the rock
-## in the drain, its bars and the hides; and the morning after. Drawn by code until the Cartographer's pieces arrive.
+## in the drain, its bars and the hides; and the morning after. Its pieces are the Cartographer's (v0.144.1), but for the horn and some of what they carry.
 
 const INK := Color("#1d1713")
 const EMBER := Color(1, .62, .2)
@@ -12,6 +12,7 @@ var _way := ""
 var _up: Node2D
 var _high: Node2D
 var _words: Node2D
+var _tents := {}
 
 
 static func lay(zone: Zone) -> void:
@@ -84,7 +85,7 @@ func _draw() -> void:
 	if not _here(): return
 	var w := Spill.w
 	if _seen(Spill.sq(SpillData.WHEEL)): _blade()
-	for i in SpillData.HEAPS.size(): if _seen(Spill.sq(SpillData.HEAPS[i])) and not w.heaps.has(i) and not Spill.over(): _heap(Spill.sq(SpillData.HEAPS[i]), i)
+	for i in SpillData.HEAPS.size(): if _seen(Spill.sq(SpillData.HEAPS[i])) and not Spill.over(): _heap(Spill.sq(SpillData.HEAPS[i]), i)
 	if not Spill.lost("farm") and _seen(Spill.sq(SpillData.WAKES.farm)): _bell(Spill.sq(SpillData.WAKES.farm))
 	if not Spill.lost("camp") and _seen(Spill.sq(SpillData.WAKES.camp)): _horn(Spill.sq(SpillData.WAKES.camp))
 	if _seen(Spill.sq(SpillData.ROCK)): _drain()
@@ -122,18 +123,9 @@ func _blade() -> void:
 	var a := lerp_angle((from - c).angle(), (to - c).angle(), u)
 	var q := Spill.sq(SpillData.WHEEL)
 	# the chain, from the wheel to the plate
-	for i in 11: draw_circle(q.lerp(c, (i + .5) / 11.0) + Vector2(0, 2), 3.2, Color("#241f1d"), false, 2, true)
-	draw_set_transform(c + Vector2(5, 7), a)
-	draw_rect(Rect2(-14, -8, 176, 16), Color(0, 0, 0, .3))
-	draw_set_transform(c, a)
-	draw_rect(Rect2(-16, -9, 178, 18), INK)
-	draw_rect(Rect2(-14, -7, 174, 14), Color("#5a4a42"))
-	draw_rect(Rect2(-14, -7, 174, 4), Color("#80685a"))
-	for i in 7: draw_circle(Vector2(6 + i * 24, 2), 2.6, Color("#2e2623"), true, -1, true)
-	draw_set_transform(Vector2.ZERO)
-	draw_circle(c, 15, INK, true, -1, true)
-	draw_circle(c, 12, Color("#6d5a50"), true, -1, true)
-	draw_circle(c, 5, INK, true, -1, true)
+	var links := int(q.distance_to(c) / 64)
+	for i in links: AshArt.put(self, "gatewheel-chain", q.lerp(c, (i + .5) / links), (c - q).angle(), .95, Color.WHITE, 3)
+	AshArt.put(self, "forksluice", c, a, 1.3, Color.WHITE, 7)
 	for b in [w.bank]:
 		if b.k <= .02 or b.side == "": continue
 		var p := Spill.sq(SpillData.MOUTHS[b.side])
@@ -147,32 +139,14 @@ func _blade() -> void:
 	_wheel(q, w.work.get("t", 0.0) * 2.4 if w.work.get("what", "") == "spill:wheel" else 0.0)
 
 
-func _wheel(p: Vector2, a: float) -> void:
-	draw_circle(p + Vector2(5, 7), 27, Color(0, 0, 0, .3), true, -1, true)
-	draw_rect(Rect2(p - Vector2(12, 12), Vector2(24, 24)), Color("#4a4340"))
-	draw_circle(p, 25, INK, false, 9, true)
-	draw_circle(p, 25, Color("#8a6a4a"), false, 5, true)
-	for i in 6: draw_line(p, p + Vector2.from_angle(a + TAU * i / 6) * 25, INK, 7, true)
-	for i in 6:
-		draw_line(p, p + Vector2.from_angle(a + TAU * i / 6) * 31, Color("#8a6a4a"), 3.4, true)
-		draw_circle(p + Vector2.from_angle(a + TAU * i / 6) * 31, 4, Color("#a88460"), true, -1, true)
-	draw_circle(p, 7, Color("#3a3431"), true, -1, true)
+func _wheel(p: Vector2, a: float) -> void: AshArt.put(self, "forkwheel", p, a, 1.1, Color.WHITE, 6)
 
 
 # ---------------------------------------------------------------- where it comes out
 
 ## Rock piled behind a couple of props, ready to be let go.
 func _heap(p: Vector2, i: int) -> void:
-	draw_colored_polygon(_oval(p + Vector2(6, 9), 56, 40, .06, i), Color(0, 0, 0, .3))
-	for k in 26:
-		var a := k * 2.4 + i
-		var r := 44.0 * sqrt(k / 26.0)
-		FavourArt._stone(self, p + Vector2(cos(a) * r, sin(a) * r * .74), 9 + 7 * _r(k + i * 9), k + i * 30, Color("#6e6560"))
-	var up := (Spill.sq(SpillData.NECK) - p).normalized()
-	for s in [-1, 1]:
-		var q: Vector2 = p + up * 44 + up.orthogonal() * 26 * s
-		draw_line(q - up.orthogonal() * 24, q + up.orthogonal() * 24, INK, 9, true)
-		draw_line(q - up.orthogonal() * 23, q + up.orthogonal() * 23, Color("#8a6844"), 5.4, true)
+	AshArt.put(self, "prop-fallen" if Spill.w.heaps.has(i) else "prop-held", p, (Spill.sq(SpillData.NECK) - p).angle() - PI / 2, 1.2, Color(.8, .74, .72), 6)
 
 
 # ---------------------------------------------------------------- the bell and the horn
@@ -180,18 +154,8 @@ func _heap(p: Vector2, i: int) -> void:
 func _bell(p: Vector2) -> void:
 	var w := Spill.w
 	var sw := sin((w.t - float(w.rang.get("farm", -9.0))) * 9) * 8 * maxf(0, 1 - (w.t - float(w.rang.get("farm", -9.0))) / 5.0)
-	draw_line(p + Vector2(-24, 6), p + Vector2(34, 12), Color(0, 0, 0, .3), 8, true)
-	for s in [-1, 1]:
-		draw_circle(p + Vector2(28 * s, 0), 8, INK, true, -1, true)
-		draw_circle(p + Vector2(28 * s, 0), 5.6, Color("#8a6844"), true, -1, true)
-	draw_line(p + Vector2(-28, 0), p + Vector2(28, 0), INK, 8, true)
-	draw_line(p + Vector2(-28, 0), p + Vector2(28, 0), Color("#a07c52"), 4.6, true)
-	var b := p + Vector2(0, sw)
-	draw_circle(b, 16, INK, true, -1, true)
-	draw_circle(b, 13.6, Color("#b88a3e"), true, -1, true)
-	draw_circle(b - Vector2(2, 3), 8, Color("#d8b060"), true, -1, true)
-	draw_circle(b, 4, Color("#6a4c22"), true, -1, true)
-	draw_line(b, b + Vector2(5, 26), Color("#cbb58a"), 2.4, true)
+	AshArt.put(self, "bell-post", p, 0, 1.35)
+	AshArt.put(self, "bell-bell", p + Vector2(.31 * 48 * 1.35, sw), 0, 1.35, Color.WHITE, 5)
 
 
 func _horn(p: Vector2) -> void:
@@ -210,11 +174,7 @@ func _horn(p: Vector2) -> void:
 
 
 static func _bundle(ci: CanvasItem, p: Vector2, sd: int) -> void:
-	var c: Color = [Color("#8a6844"), Color("#a08a5c"), Color("#7a5a5c"), Color("#5c7268")][absi(sd) % 4]
-	ci.draw_colored_polygon(_oval(p + Vector2(2, 3), 12, 9, .06, sd), Color(0, 0, 0, .3))
-	ci.draw_colored_polygon(_oval(p, 12, 9.5, .06, sd), INK)
-	ci.draw_colored_polygon(_oval(p, 10, 7.6, .06, sd), c)
-	ci.draw_line(p + Vector2(-9, 0), p + Vector2(9, 0), c.darkened(.4), 1.8, true)
+	AshArt.put(ci, ["sack", "pot", "roll", "hens"][absi(sd) % 4], p, 0, .72, Color.WHITE, 3)
 
 
 ## What they have got out, side by side on the ground.
@@ -228,18 +188,9 @@ static func thing(ci: CanvasItem, what: String, p: Vector2) -> void:
 		ci.draw_rect(Rect2(p - size / 2 - Vector2(2, 2), size + Vector2(4, 4)), INK)
 		ci.draw_rect(Rect2(p - size / 2, size), c)
 	match what:
-		"seeds":
-			for q in [Vector2(-9, 0), Vector2(9, -3), Vector2(1, 10)]:
-				ci.draw_colored_polygon(_oval(p + q, 12, 10, .07, q.x), INK)
-				ci.draw_colored_polygon(_oval(p + q, 10, 8, .07, q.x), Color("#b89a68"))
-				ci.draw_circle(p + q + Vector2(6, -2), 2.4, Color("#6a5232"), true, -1, true)
-		"hives":
-			for q in [Vector2(-11, 0), Vector2(11, 4)]:
-				for r in [[13.0, INK], [11.0, Color("#c99a48")], [7.0, Color("#dcb468")], [3.0, Color("#8a6428")]]: ci.draw_circle(p + q, r[0], r[1], true, -1, true)
-		"chest":
-			box.call(Vector2(36, 24), Color("#7a5232"))
-			for x in [-12, 12]: ci.draw_line(p + Vector2(x, -12), p + Vector2(x, 12), Color("#4a4340"), 3, true)
-			ci.draw_line(p + Vector2(-18, 3), p + Vector2(18, 3), Color("#523620"), 2, true)
+		"seeds": for q in [Vector2(-9, 0), Vector2(9, -3), Vector2(1, 10)]: AshArt.put(ci, "sack", p + q, q.x * .03, .8)
+		"hives": for q in [Vector2(-13, 0), Vector2(13, 4)]: AshArt.put(ci, "hive", p + q, 0, .62, Color.WHITE, 3)
+		"chest": AshArt.put(ci, "chest", p, 0, .85)
 		"door":
 			box.call(Vector2(26, 44), Color("#8f6a42"))
 			for x in [-5, 4]: ci.draw_line(p + Vector2(x, -22), p + Vector2(x, 22), Color("#5e4228"), 1.6, true)
@@ -253,14 +204,8 @@ static func thing(ci: CanvasItem, what: String, p: Vector2) -> void:
 				ci.draw_circle(p + q, 12, Color("#a07c52"), true, -1, true)
 				ci.draw_circle(p + q, 9, Color("#d0c6b0"), true, -1, true)
 				for k in 4: ci.draw_line(p + q + Vector2(-6 + 4 * k, -7), p + q + Vector2(-6 + 4 * k, 7), Color("#8a8272"), 1, true)
-		"sledges":
-			for x in [-10, 10]: ci.draw_line(p + Vector2(x, -22), p + Vector2(x, 22), INK, 6, true)
-			for x in [-10, 10]: ci.draw_line(p + Vector2(x, -21), p + Vector2(x, 21), Color("#a07c52"), 3.4, true)
-			for y in [-12, 0, 12]: ci.draw_line(p + Vector2(-13, y), p + Vector2(13, y), Color("#8a6844"), 4, true)
-		"tents":
-			ci.draw_colored_polygon(_oval(p, 22, 12, .05), INK)
-			ci.draw_colored_polygon(_oval(p, 20, 10, .05), Color("#d8c08a"))
-			for x in [-12, -4, 4, 12]: ci.draw_line(p + Vector2(x, -8), p + Vector2(x, 8), Color("#a83c30"), 3.4, true)
+		"sledges": AshArt.put(ci, "sledge", p, .1, .62, Color.WHITE, 3)
+		"tents": for y in [-8, 7]: AshArt.put(ci, "roll", p + Vector2(y * .3, y), .08 * signf(y), .95, Color("#fff") if y > 0 else Color(1, 1.25, .85))
 
 
 # ---------------------------------------------------------------- the drain
@@ -277,12 +222,7 @@ func _drain() -> void:
 	if not w.dig.has("k"): return
 	var o := Vector2(-12, 5) * k + Vector2(randf_range(-1, 1), randf_range(-1, 1)) * (1.4 if k > .5 else 0.0)
 	_long_stone(p + o, 1.25 + .2 * k, clampf(1 - w.dig.cool / 8.0, 0, 1))
-	var h := Spill.sq(SpillData.HIDES)      # a trough, and hides soaking in it
-	draw_rect(Rect2(h - Vector2(34, 18) + Vector2(5, 7), Vector2(68, 36)), Color(0, 0, 0, .3))
-	draw_rect(Rect2(h - Vector2(34, 18), Vector2(68, 36)), INK)
-	draw_rect(Rect2(h - Vector2(31, 15), Vector2(62, 30)), Color("#7a5a3a"))
-	draw_rect(Rect2(h - Vector2(26, 11), Vector2(52, 22)), Color("#3c5c68"))
-	for i in 3: draw_colored_polygon(_oval(h + Vector2(-14 + 14 * i, 2 - 4 * (i % 2)), 13, 9, .12, i * 3), [Color("#6a4a34"), Color("#84644a"), Color("#5a4232")][i])
+	AshArt.put(self, "hides", Spill.sq(SpillData.HIDES), 0, 1.2)      # (hides soaking)
 
 
 func _long_stone(p: Vector2, a: float, red: float) -> void:
@@ -311,11 +251,12 @@ func _bars() -> void:
 	for m in Spill.diggers():
 		if not Spill.digging(m): continue
 		var u: Vector2 = (p - m.position).normalized()
-		var push := 5.0 * sin(Spill.w.t * 4.8 + hash(m.id) % 10)
-		var a: Vector2 = m.position + u * 12 + u.orthogonal() * push
-		var b: Vector2 = p - u * 44
-		_up.draw_line(a, b, INK, 6, true)
-		_up.draw_line(a, b, Color("#8d8680"), 3.2, true)
+		# (from the tip in their hands to under the stone)
+		var a: Vector2 = m.position + (Vector2(15, -55) if m.still_as.ends_with("2") else Vector2(20, -49)).rotated(m.look + PI / 2) * Player.SPR
+		var b: Vector2 = p - u * 40
+		if a.distance_to(p) < 46: continue
+		_up.draw_line(a, b, INK, 4.6, true)
+		_up.draw_line(a, b, Color("#74787f"), 2.4, true)
 
 
 static func hide_of(ci: CanvasItem, p: Vector2, size: float, a: float) -> void:
@@ -349,63 +290,32 @@ func _after() -> void:
 		_pile(p + Vector2(70, 72), saved)
 
 
-static func _shape(p: Vector2, a: float, list: Array) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for q in list: out.append(p + Vector2(q[0], q[1]).rotated(a))
-	return out
-
-
-## Seen from above: two slopes of canvas from the ridge, and its pegs.
 func _tent(p: Vector2, a: float, c: Color) -> void:
-	draw_colored_polygon(_shape(p + Vector2(9, 13), a, [[-50, -38], [50, -38], [54, 38], [-54, 38]]), Color(0, 0, 0, .3))
-	draw_colored_polygon(_shape(p, a, [[-52, -40], [52, -40], [55, 40], [-55, 40]]), INK)
-	draw_colored_polygon(_shape(p, a, [[-50, -38], [50, -38], [52, 0], [-52, 0]]), c.lightened(.1))
-	draw_colored_polygon(_shape(p, a, [[-52, 0], [52, 0], [53, 38], [-53, 38]]), c.darkened(.22))
-	draw_line(p + Vector2(-54, 0).rotated(a), p + Vector2(54, 0).rotated(a), c.darkened(.5), 3.4, true)
-	for x in [-26, 0, 26]: draw_line(p + Vector2(x, -36).rotated(a), p + Vector2(x, 36).rotated(a), c.darkened(.3), 1.4, true)
-	for q in [[-52, -40], [52, -40], [55, 40], [-55, 40]]:
-		var v := Vector2(q[0], q[1])
-		draw_line(p + v.rotated(a), p + (v * 1.32).rotated(a), Color("#cbb58a"), 1.6, true)
-		draw_circle(p + (v * 1.32).rotated(a), 3, Color("#4a3624"), true, -1, true)
+	var n := c.to_html(false)
+	if not _tents.has(n): _tents[n] = load("res://assets/cinder/tent-%s.webp" % n)
+	var s: Vector2 = _tents[n].get_size()
+	for low in [true, false]:
+		draw_set_transform(p + (Vector2(9, 13) if low else Vector2.ZERO), a)
+		draw_texture_rect(_tents[n], Rect2(-s / 2, s), false, Color(0, 0, 0, .3) if low else Color.WHITE)
+	draw_set_transform(Vector2.ZERO)
 
 
-func _cairn(p: Vector2, i: int) -> void:
-	draw_colored_polygon(_oval(p + Vector2(4, 6), 17, 27, .06, i), Color(0, 0, 0, .28))
-	for k in 15:
-		var a := k * 2.4
-		var r := sqrt(k / 15.0)
-		FavourArt._stone(self, p + Vector2(cos(a) * r * 13, sin(a) * r * 23), 6 + 3.5 * _r(k + i * 7), k + i * 20, Color("#a39a8e"))
+func _cairn(p: Vector2, _i: int) -> void: AshArt.put(self, "cairn", p, 0, 1.15)
 
 
 ## Bryn's: stakes and two ropes all round what is his now.
 func _fence() -> void:
 	var q: Array = Spill.map().pools.camp
 	var c := Vector2(q[0], q[1])
-	var n := 30
+	var r: float = q[2] + 60
+	var n := roundi(TAU * r / 96)
 	for i in n:
-		var a: Vector2 = c + Vector2.from_angle(TAU * i / n) * (q[2] + 60)
-		var b: Vector2 = c + Vector2.from_angle(TAU * (i + 1) / n) * (q[2] + 60)
-		if not _seen(a): continue
-		if i != 8: for o in [-3, 4]: draw_line(a + Vector2(0, o), b + Vector2(0, o), Color("#cbb58a"), 1.8, true)
-		draw_circle(a + Vector2(3, 4), 6, Color(0, 0, 0, .3), true, -1, true)
-		draw_circle(a, 6, INK, true, -1, true)
-		draw_circle(a, 4.2, Color("#b08a5a"), true, -1, true)
+		var a := TAU * (i + .5) / n
+		if absf(a - 1.78) > PI / n and _seen(c + Vector2.from_angle(a) * r): AshArt.put(self, "fence-2", c + Vector2.from_angle(a) * r, a + PI / 2, r * 2 * tan(PI / n) / 96, Color.WHITE, 4)
 
 
 ## Wenna's table, out by the wall, laid for everybody.
-func _table(p: Vector2) -> void:
-	var s := Vector2(196, 66)
-	draw_rect(Rect2(p - s / 2 + Vector2(6, 9), s), Color(0, 0, 0, .3))
-	draw_rect(Rect2(p - s / 2 - Vector2(2, 2), s + Vector2(4, 4)), INK)
-	draw_rect(Rect2(p - s / 2, s), Color("#9a7448"))
-	for i in 4: draw_line(p + Vector2(-s.x / 2, -s.y / 2 + 16 * (i + .6)), p + Vector2(s.x / 2, -s.y / 2 + 16 * (i + .6)), Color("#6e5030"), 1.6, true)
-	for i in 8:
-		var q := p + Vector2(-78 + 52 * (i % 4), -20 if i < 4 else 20)
-		draw_circle(q, 10, Color("#4a3a2c"), true, -1, true)
-		draw_circle(q, 8.4, Color("#cfc4ae"), true, -1, true)
-		draw_circle(q, 5, Color("#a8794a") if i % 3 else Color("#8a9a5a"), true, -1, true)
-	draw_colored_polygon(_oval(p, 22, 13, .04), Color("#6a4424"))
-	draw_colored_polygon(_oval(p - Vector2(1, 2), 19, 10, .04), Color("#c98c4c"))
+func _table(p: Vector2) -> void: AshArt.put(self, "table", p)
 
 
 # ---------------------------------------------------------------- over everybody

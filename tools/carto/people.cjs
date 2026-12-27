@@ -71,12 +71,12 @@ const MARSH_STAND = [['sanna', {}], ['wystan', {}], ['abel', {}], ['shipmate', {
   ['cuthbert', { t: 'npcMarshMonkTop', age: 'old' }], ['bede', { t: 'npcMarshMonkTop', beard: 'big' }], ['odell', { t: 'npcMarshMonkTop', age: 'young' }]];      // (v0.128: the three of the hermitage)
 // The farm on the Cinder Road (v0.133), in farm/, with the poses of the quarry's, and standing beside the others (Wenna's too, over the old one of 'folk'); stand-ins until the Cartographer has farm people that move. 'farm' [name].
 const FARM = [
-  ['wenna', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', qcap: 'scarf', hairs: 'bun', tcol: 'green' }], ['wat', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'brown', tcol: 'ochre' }],
-  ['nell', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'scarf', tcol: 'red' }], ['bess', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['bryn', { t: 'npcCapitalCarterTop', beard: 'short' }],
-  // the ash gatherers (v0.134)
-  ['tansy', { t: 'npcSaltWorkerTop', sex: 'f', age: 'mature', tcol: 'red' }], ['odger', { t: 'npcMarshFolkTop', age: 'old', beard: 'big', tcol: 'ochre' }], ['joss', { t: 'npcQuarrymanTop', age: 'young', qcap: 'none', hairc: 'black', tcol: 'blue' }],
+  ['wenna', { t: 'npcAshFarmerTop', sex: 'f', age: 'mature', hairs: 'bun', tcol: 'green' }], ['wat', { t: 'npcAshFarmerTop', beard: 'big', hairc: 'brown', fhat: 'straw' }],
+  ['nell', { t: 'npcAshFarmerTop', sex: 'f', age: 'young', hairs: 'long' }], ['bess', { t: 'npcAshFarmerTop', sex: 'f', age: 'old', fhat: 'scarf' }], ['bryn', { t: 'npcAshFarmerTop', age: 'young', beard: 'short' }],
+  // the ash gatherers (v0.134), whose faces are seen in their portraits only (their kerchief down)
+  ['tansy', { t: 'npcAshGathererTop', sex: 'f', age: 'mature', tcol: 'red' }], ['odger', { t: 'npcAshGathererTop', age: 'old', beard: 'big', tcol: 'blue' }], ['joss', { t: 'npcAshGathererTop', age: 'young', hairc: 'black', tcol: 'green' }],
   // the foreman, under the buried village (v0.135)
-  ['aldous', { t: 'npcSmithTop', age: 'old', beard: 'big', hairc: 'white' }],
+  ['aldous', { t: 'npcForgeForemanTop' }],
 ];
 // La Calma, over the Galecrag's cloud (v0.144), in calma/, with the farm's poses; stand-ins until the Cartographer has its rope-makers. 'calma' [name].
 const CALMA = [
@@ -175,9 +175,10 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
     }
     if (GODOT && (ONLY === 'farm' || ONLY === 'calma')) {
       for (const [name, spec] of (ONLY === 'calma' ? CALMA : FARM).filter(p => !NAME || p[0] === NAME)) {
-        for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }]]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
+        const more = ONLY === 'farm' ? [['bar1', { wpose: 'bar', wvar: '1' }], ['bar2', { wpose: 'bar', wvar: '2' }], ['hide', { ahide: 'yes' }], ['hidebar1', { ahide: 'yes', wpose: 'bar', wvar: '1' }], ['hidebar2', { ahide: 'yes', wpose: 'bar', wvar: '2' }]] : [];
+        for (const [pose, o] of [...Q_POSES, ['sit', { npose: 'sit' }], ...more]) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none', ...o }), path.join(outDir, ONLY, `${name}${pose ? '-' + pose : ''}.png`));
         savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, held: 'none' }), path.join(outDir, `${name}.png`));
-        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(outDir, 'portraits', `${name}.png`));
+        savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, held: 'none', t: spec.t.replace(/Top$/, 'Front'), face: 'on', ...(ONLY === 'farm' ? { amask: 'neck' } : {}) }), path.join(outDir, 'portraits', `${name}.png`));
       }
       console.log('wrote them');
       return;

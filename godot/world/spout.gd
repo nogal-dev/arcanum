@@ -303,72 +303,13 @@ func _draw() -> void:
 	if Run.talk_to == "spout:tub" and not Run.quiet: Look.wtext(self, Look.BODY, 14, T(prompt("")).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 52), Color("#ffd76a"))
 
 
-func _blot(p: Vector2, r: float, sd: float, wob := .12) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for b in 22:
-		var a := TAU * b / 22
-		out.append(p + Vector2.from_angle(a) * r * (1 + wob * sin(a * 3 + sd) + wob * .6 * sin(a * 7 + sd * 2)))
-	return out
-
-
 func _cap(p: Vector2, how: String, k: float, m: int) -> void:
-	var r := wide(SpoutData.MOUTHS[m]) * (.45 + .6 * k)
-	match how:
-		"stone":
-			draw_colored_polygon(_blot(p + Vector2(4, 6), r, m, .06), Color(0, 0, 0, .3))
-			draw_colored_polygon(_blot(p, r, m, .06), Color("#26211e"))
-			draw_colored_polygon(_blot(p, r - 3, m, .06), Color("#8d8a86"))
-			draw_colored_polygon(_blot(p - Vector2(4, 6), r * .62, m + 1, .08), Color("#a9a6a1"))
-			draw_polyline(PackedVector2Array([p + Vector2(r * .1, -r * .5), p + Vector2(r * .3, 0), p + Vector2(r * .15, r * .5)]), Color("#5e5b58"), 2, true)
-		"earth":
-			draw_colored_polygon(_blot(p, r * 1.12, m, .1), Color("#3f3023"))
-			draw_colored_polygon(_blot(p, r, m, .1), Color("#7d6248"))
-			for b in 16:
-				var q := p + Vector2.from_angle(b * 2.4) * r * .82 * sqrt((b + .5) / 16.0)
-				draw_circle(q, 6, Color("#4e3b2a"))
-				draw_circle(q - Vector2(1, 1.5), 4.6, Color("#94765a"))
-		"steel":
-			draw_circle(p + Vector2(3, 5), r, Color(0, 0, 0, .3))
-			draw_circle(p, r, Color("#1f2429"))
-			draw_circle(p, r - 3, Color("#66717b"))
-			draw_arc(p, r - 9, 0, TAU, 40, Color("#8b97a1"), 2.5, true)
-			for b in 8:
-				var q := p + Vector2.from_angle(TAU * b / 8 + .2) * (r - 9)
-				draw_circle(q, 4.2, Color("#23282d"))
-				draw_circle(q - Vector2(.6, .8), 2.8, Color("#c2ccd4"))
-			draw_line(p - Vector2(r * .5, r * .5), p + Vector2(r * .5, r * .5), Color("#4a535b"), 5, true)
-			draw_line(p - Vector2(r * .5, -r * .5), p + Vector2(r * .5, -r * .5), Color("#4a535b"), 5, true)
-		"plant":
-			for b in 11:
-				var a := b * 2.399
-				var from := p + Vector2.from_angle(a) * r * 1.35
-				var to := p - Vector2.from_angle(a + .8) * r * .55
-				var mid := p + Vector2.from_angle(a + 1.2) * r * .4
-				var line := PackedVector2Array()
-				for q in 9:
-					var u := q / 8.0
-					line.append(from.lerp(mid, u).lerp(mid.lerp(to, u), u))
-				draw_polyline(line, Color("#2e1f13"), 11, true)
-				draw_polyline(line, Color("#6d4a2c") if b % 2 else Color("#80593a"), 7, true)
-			for b in 5: draw_circle(p + Vector2.from_angle(b * 2.4 + m) * r * .9, 4, Color("#6f9a4a"))
-		"frost":
-			draw_colored_polygon(_blot(p, r * 1.1, m, .12), Color("#7fb4cc"))
-			draw_colored_polygon(_blot(p, r, m, .12), Color("#cfeaf5"))
-			for b in 6: draw_line(p, p + Vector2.from_angle(b * 1.05 + m) * r * .9, Color(1, 1, 1, .9), 2, true)
+	AshArt.put(self, "plug-" + {"stone": "rock", "earth": "earth", "steel": "steel", "plant": "roots", "frost": "ice"}[how], p, m * 1.3 if how != "steel" else 0.0, wide(SpoutData.MOUTHS[m]) / 48 * 2.9 * (.45 + .55 * k), Color(1, 1, 1, minf(1, .35 + k)), 4)
 
 
-## A trough of planks as long as a person, with the water steaming in it.
+## An oval tub of staves as long as a person, with the water steaming in it.
 func _tub(p: Vector2) -> void:
-	draw_set_transform(p, -.18)
-	draw_rect(Rect2(-52 + 5, -30 + 7, 104, 60), Color(0, 0, 0, .3))
-	draw_rect(Rect2(-52, -30, 104, 60), Color("#241a12"))
-	draw_rect(Rect2(-49, -27, 98, 54), Color("#7a5634"))
-	draw_rect(Rect2(-42, -20, 84, 40), Color("#241a12"))
-	draw_rect(Rect2(-40, -18, 80, 36), Color("#5fb0b0") if ready() else Color("#5a8a94"))
-	for b in 3: draw_line(Vector2(-34 + 22 * b, -8 + 7 * b + sin(Run.time * 2 + b) * 2), Vector2(-14 + 22 * b, -8 + 7 * b + sin(Run.time * 2 + b) * 2), Color(1, 1, 1, .5), 2, true)
-	for s in [-1, 1]: draw_line(Vector2(30 * s, -30), Vector2(30 * s, 30), Color("#33383d", .0 if s == 0 else .9), 3)
-	draw_rect(Rect2(-40, -18, 80, 36), Color("#241a12"), false, 2)
-	draw_set_transform(Vector2.ZERO)
+	AshArt.put(self, "tub-water", p, 0, 1.1, Color.WHITE if ready() else Color(.88, .92, .96))
 	if ready() and Vale._soft != null:
 		for b in 5:
 			var h := fmod(Run.time / 3.6 + b * .2, 1.0)

@@ -1,7 +1,8 @@
 // The Cartographer's loose pieces for the quests out in the zones (v0.131; its instructions/quarry-*.md, capital-threshold.md,
 // witch-house.md and marsh-boats.md): each in its own picture, 64 pixels a square, centred on its frame. What moves or turns comes
 // without its shadow, and the game draws it from its outline.
-// Writes godot/assets/quarry/*.webp and godot/assets/marsh/*.webp. Usage: node tools/carto/pieces.cjs <cartografo.html> [name ...]
+// Writes godot/assets/quarry/*.webp, godot/assets/marsh/*.webp and godot/assets/ash/*.webp (the Cinder Road's: instructions/ash-*.md; it
+// also has strips, a wall or a root along a line). Usage: node tools/carto/pieces.cjs <cartografo.html> [name ...]
 const { openCarto, savePng } = require('./carto.cjs');
 const bare = { shadow: false };
 const each = (list, key, o = {}) => Object.fromEntries(list.map(s => [s, { ...o, [key]: s }]));
@@ -32,18 +33,58 @@ const M = {
   plan: ['witchPlan', { '': { px: 128 } }],
   shelf: ['witchShelf', each(['full', 'gaps'], 'stage', { px: 128 })],
 };
+// the Cinder Road (v0.145)
+const one = (o = {}) => ({ '': o }), PLUGS = ['rock', 'earth', 'ice', 'steel', 'roots'];
+const A = {
+  guard: ['ashGuardian', { body: { stage: 'stand', part: 'body', px: 80, ...bare }, 'body-1': { stage: 'stand', part: 'body', crack: 1, px: 80, ...bare }, 'body-2': { stage: 'stand', part: 'body', crack: 2, px: 80, ...bare }, ...each(['closed', 'kneel', 'broken'], 'stage', { px: 80, ...bare }) }],
+  arm: ['ashGuardianArm', one({ px: 80, ...bare })],
+  shard: ['ashGuardianShard', each(['1', '2', '3', '4', '5'], 'stage')],
+  gate: ['ashValleyGate', each(['up', 'half', 'down'], 'stage', { side: 'in', px: 80, ...bare })],
+  'gate-out': ['ashValleyGate', each(['up', 'down'], 'stage', { side: 'out', px: 80, ...bare })],
+  gatewheel: ['ashGateWheel', each(['wheel', 'axle', 'chain'], 'part', bare)],
+  forksluice: ['ashSluiceLeaf', one(bare)], forkwheel: ['ashSluiceWheel', one(bare)],
+  bell: ['ashFarmBell', { post: { part: 'post' }, bell: { part: 'bell', px: 96, ...bare } }],
+  prop: ['ashRockProp', each(['held', 'fallen'], 'stage', bare)],
+  chest: ['ashChest', one()], pot: ['ashPot', one()], sack: ['ashSack', one()], roll: ['ashBlanketRoll', one()], hens: ['ashHenCage', one()],
+  hides: ['ashHidePile', one()], table: ['ashLongTable', one()], fence: ['ashNewFence', { 2: { len: 2, ...bare } }],
+ 
+  plug: ['ashPlug', each(PLUGS, 'stage', { px: 128, ...bare })], tub: ['ashTub', each(['water', 'empty'], 'stage')], hurdle: ['ashHurdle', each(['up', 'down'], 'stage', bare)],
+  ...Object.fromEntries(['grey', 'dark', 'pale', 'old', 'kid'].map(g => ['goat-' + g, ['ashGoat', each(['stand', 'walk', 'jump', 'sick'], 'stage', { goat: g, px: 96, ...bare })]])),
+  kid: ['ashKidArms', one({ px: 96, ...bare })], walkway: ['ashWalkway', { ground: { stage: 'ground', lying: true, ...bare } }],
+  iron: ['ashBrandIron', { '': { px: 128, ...bare } }], stake: ['ashBoundaryStake', { '': { px: 128, ...bare } }], bellows: ['ashPocketBellows', { '': { px: 128, ...bare } }], warmstone: ['ashWarmStone', { '': { px: 128, ...bare } }],
+  crust: ['ashCrustBank', each(['whole', 'broken'], 'stage')], bucket: ['ashFarmBucket', each(['empty', 'full'], 'stage', { px: 96, ...bare })],
+  spring: ['ashSpring', each(['cracked', 'full'], 'stage', { px: 96 })], sprout: ['ashAppleSprout', each(['1', '2'], 'stage', { px: 96 })], apple: ['ashApple', one({ px: 256, ...bare })],
+  post: ['ashRingPost', one({ px: 96 })], frontdoor: ['ashFarmersDoor', each(['closed', 'open'], 'stage')], letter: ['ashLetter', one({ px: 128 })],
+  year: ['ashStake', { ...each(['new', 'old', 'hole'], 'stage', { px: 96 }), bare: { stage: 'old', px: 96, ...bare } }], lavastake: ['ashLavaStake', each(['whole', 'burned'], 'stage', { px: 96 })],
+  pile: ['ashStonePile', each(['full', 'half', 'empty'], 'stage')], pegs: ['ashPegLine', one({ len: 7 })], sled: ['ashStoneSled', each(['empty', 'loaded'], 'stage', bare)],
+  dog: ['ashDog', each(['asleep', 'standing', 'barking'], 'stage', { px: 96, ...bare })], bread: ['ashBreadCloth', one({ px: 96 })], cairn: ['ashCairn', one({ px: 96 })],
+  fruit: ['ashFruitTree', Object.fromEntries(['1', '2', '3'].map(f => [f, { form: f, stage: 'fruit' }]))],
+  sluice: ['ashForgeSluice', each(['closed', 'half', 'open'], 'stage')], sluicewheel: ['ashForgeSluiceWheel', one(bare)],
+  block: ['ashCarvedBlock', one()], crustwall: ['ashCrustWall', each(['sound', 'cracked', 'broken'], 'stage')], shed: ['ashBurnedShed', one()],
+};
+// strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
+const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
+const S = {
+  roots: ['ashRoots', { wet: { path: ROOTS, px: 48 } }],
+  slant: ['ashBlackWall', { whole: { path: [[53.4, 46], [48.4, 54.6]] }, half: { path: [[53.4, 46], [48.4, 54.6]] } }],
+  dry: ['ashDryWall', { whole: { path: [[46.6, 45.5], [46.6, 52.8]] }, half: { path: [[46.6, 45.5], [46.6, 52.8]] } }],
+};
+// and what the app already had, for what they carry out and what is hauled
+const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', haycart: 'trFarmCart' };
 
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
+  // (for the game: how many pixels a square each has; and a strip, where its corner is)
+  const fs = require('fs'), book = 'godot/assets/ash/pieces.json', ash = fs.existsSync(book) ? JSON.parse(fs.readFileSync(book, 'utf8')) : {};
   try {
     const v = await c.call(C => C.info().build);
-    if (!(+v.slice(1) >= 1067)) throw new Error(`needs Cartographer v1067 or newer (this is ${v})`);
-    for (const [dir, list] of [['quarry', Q], ['marsh', M]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
+    if (!(+v.slice(1) >= 1089)) throw new Error(`needs Cartographer v1089 or newer (this is ${v})`);
+    for (const [dir, list] of [['quarry', Q], ['marsh', M], ['ash', A]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
       if (only.length && !only.includes(name)) continue;
       for (const [k, o] of Object.entries(kinds)) {
         const [s, at] = await c.call(async (C, p, o) => {
           const i = new Image(); i.src = await C.stamp(p, o); await i.decode();
-          const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; q.getContext('2d').drawImage(i, 0, 0);
+          const q = document.createElement('canvas'); q.width = o.lying ? i.height : i.width; q.height = o.lying ? i.width : i.height; { const g = q.getContext('2d'); if (o.lying) { g.translate(0, i.width); g.rotate(-Math.PI / 2); } g.drawImage(i, 0, 0); }
           if (o.stage === 'old') {      // (the game paints its own number: this one's goes, under what the stone is like in its other half)
             const g = q.getContext('2d'), a = g.getImageData(0, 0, q.width, q.height), d = a.data, s = d.slice(), W = q.width, H = q.height, red = n => s[n] - s[n + 1] > 26;
             for (let y = 3; y < H - 3; y++) for (let x = 3; x < W - 3; x++) {
@@ -52,12 +93,40 @@ const M = {
             }
             g.putImageData(a, 0, 0);
           }
-          return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], where: C.where ? C.where(p, o) : null }];
-        }, piece, { px: 64, ...o });
-        savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at;
+          if (o.shadow === false && o.clean) {      // (some of the Cinder Road's keep the shadow they were drawn with: black, and seen through)
+            const g = q.getContext('2d'), a = g.getImageData(0, 0, q.width, q.height), d = a.data;
+            for (let n = 0; n < d.length; n += 4) if (d[n + 3] < 165 && d[n] + d[n + 1] + d[n + 2] < 60) d[n + 3] = 0;
+            g.putImageData(a, 0, 0);
+          }
+          return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], where: C.parts ? (() => { try { return C.parts(p, o); } catch { return null; } })() : null }];
+        }, piece, { px: 64, ...o, clean: dir === 'ash' });
+        savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at; if (dir === 'ash') ash[`${name}${k && '-' + k}`] = [o.px || 64];
       }
       console.log(name);
     }
-    require('fs').writeFileSync('test/pieces.json', JSON.stringify(seen, null, 1));
+    for (const [name, t] of Object.entries(O)) {
+      if (only.length && !only.includes(name)) continue;
+      const s = await c.call(async (C, t) => {
+        const i = new Image(); i.src = await C.person({ t, bsh: 'no' }, { px: 64 }); await i.decode();
+        const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; const g = q.getContext('2d'); g.drawImage(i, 0, 0);
+        const a = g.getImageData(0, 0, q.width, q.height), d = a.data; for (let n = 0; n < d.length; n += 4) if (d[n + 3] < 165 && d[n] + d[n + 1] + d[n + 2] < 60) d[n + 3] = 0;
+        g.putImageData(a, 0, 0); return q.toDataURL('image/webp', .92);
+      }, t);
+      savePng(s, `godot/assets/ash/${name}.webp`); ash[name] = [64]; console.log(name);
+    }
+    for (const [name, [strip, kinds]] of Object.entries(S)) {
+      if (only.length && !only.includes(name)) continue;
+      for (const [state, o] of Object.entries(kinds)) {
+        const [s, at] = await c.call(async (C, p, o) => {
+          const r = C.strip(p, o), i = new Image(); i.src = r.png; await i.decode();
+          const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; q.getContext('2d').drawImage(i, 0, 0);
+          return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], x: r.x, y: r.y }];
+        }, strip, { px: 64, seed: 3, state, ...o });
+        savePng(s, `godot/assets/ash/${name}-${state}.webp`); seen[`${name}-${state}`] = at; ash[`${name}-${state}`] = [o.px || 64, at.x, at.y];
+      }
+      console.log(name);
+    }
+    fs.writeFileSync(book, JSON.stringify(ash));
+    fs.writeFileSync('test/pieces.json', JSON.stringify(seen, null, 1));
   } finally { await c.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

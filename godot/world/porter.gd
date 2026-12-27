@@ -372,7 +372,7 @@ static func _digs(dt: float) -> void:
 			continue
 		n += 1
 		m.look = lerp_angle(m.look, (rock - m.position).angle(), .2)
-		m.still_as = "pick1" if fmod(Run.time + hash(m.id) % 10 * .1, 1.3) < .8 else "pick2"
+		m.still_as = "bar" + ("1" if fmod(Run.time + hash(m.id) % 10 * .1, 1.3) < .8 else "2")
 	if _holds(): n += P.YOU
 	if n > 0 and fmod(Run.time, .65) < dt: Sound.play("hit_steel", rock, -10, randf_range(.8, 1.1))
 	D.k += n * (P.COOLED if D.cool > 4 else 1.0) / P.DIG_SECS * dt

@@ -91,7 +91,7 @@ static func _crack() -> void:
 static func _kid_down(p: Vector2) -> void:
 	var k := Grip.add_rock(p, 13.0, 0)
 	k.delicate = true
-	k.draw = func(ci: CanvasItem, at: Vector2, size: float) -> void: goat(ci, at, w.kid.dir if not Grip.carrying() else (Run.P.aim - Run.P.position).angle() + PI / 2, .56 * size, 1.0, 0.0, false)
+	k.draw = func(ci: CanvasItem, at: Vector2, size: float) -> void: (goat(ci, at, w.kid.dir, .56 * size, 1.0, 0.0, false) if not Grip.carrying() else AshArt.put(ci, "kid", at, (Run.P.aim - Run.P.position).angle() + PI / 2, 1.2 * size))
 	k.dropped = func() -> void: _kid_down(Run.P.position if _on_rock(Run.P.position) else sq(HerdData.CRACK))
 	w.kid.rock = k
 
@@ -547,48 +547,18 @@ func _hole(p: Vector2) -> void:
 	draw_polyline(out_, Color("#4c4544"), 3, true)
 
 
-## The Forge's walkway: an iron frame with cross bars, rusted. In its own axes.
-static func plank(ci: CanvasItem, b: Rect2, a: float) -> void:
-	ci.draw_rect(b, Color("#17120f", a))
-	var n := maxi(4, int(b.size.x / 15))
-	for i in n:
-		var x := b.position.x + 5 + i * (b.size.x - 10) / n
-		ci.draw_rect(Rect2(x, b.position.y + 8, (b.size.x - 10) / n - 3, b.size.y - 16), Color("#5b4a40", a) if i % 3 else Color("#6b5344", a))
-		ci.draw_line(Vector2(x + 1.5, b.position.y + 9), Vector2(x + 1.5, b.end.y - 9), Color("#8a705c", a * .8), 1.4, true)
-	for y in [b.position.y + 5, b.end.y - 5]:
-		ci.draw_line(Vector2(b.position.x, y), Vector2(b.end.x, y), Color("#17120f", a), 10)
-		ci.draw_line(Vector2(b.position.x + 2, y), Vector2(b.end.x - 2, y), Color("#4b5056", a), 6)
-		for i in 7: ci.draw_circle(Vector2(lerpf(b.position.x + 8, b.end.x - 8, i / 6.0), y), 2.2, Color("#99826e", a))
+static func plank(ci: CanvasItem, b: Rect2, a: float) -> void: AshArt.plank(ci, b, a)
 
 
-## The pen: a low fence of dead branches, with its gate on the east side.
+## The pen: hurdles of woven sticks, with its gate on the east side.
 func _pen() -> void:
 	var c := sq(HerdData.PEN)
 	var h := Vector2(HerdData.PEN_HALF[0], HerdData.PEN_HALF[1]) * 48
 	draw_rect(Rect2(c - h, h * 2), Color("#6b5a45", .35))
-	var corners := [c + Vector2(-h.x, -h.y), c + Vector2(h.x, -h.y), c + Vector2(h.x, h.y), c + Vector2(-h.x, h.y)]
-	for s in 4:
-		var a: Vector2 = corners[s]
-		var b: Vector2 = corners[(s + 1) % 4]
-		if s == 1:      # (its gate, ajar)
-			_rail(a, a.lerp(b, .3), s)
-			_rail(a.lerp(b, .7), b, s + 7)
-			_rail(a.lerp(b, .3), a.lerp(b, .3) + Vector2(52, 34), s + 3)
-		else: _rail(a, b, s)
-
-
-func _rail(a: Vector2, b: Vector2, sd: int) -> void:
-	var n := maxi(1, int(a.distance_to(b) / 46))
-	var side := (b - a).normalized().orthogonal()
-	draw_line(a + Vector2(4, 6), b + Vector2(4, 6), Color(0, 0, 0, .25), 9, true)
-	for r in 2:
-		var line := PackedVector2Array()
-		for i in n + 1: line.append(a.lerp(b, i / float(n)) + side * ((r * 2 - 1) * 3 + 2 * sin(i * 2.3 + sd + r)))
-		draw_polyline(line, Color("#1f1710"), 8, true)
-		draw_polyline(line, Color("#8a6f52") if r else Color("#75593f"), 4.6, true)
-	for i in n + 1:
-		draw_circle(a.lerp(b, i / float(n)), 7, Color("#1f1710"))
-		draw_circle(a.lerp(b, i / float(n)), 5, Color("#97795a"))
+	for y in [-1, 1]: for i in 3: AshArt.put(self, "hurdle-up", c + Vector2((i - 1) * h.x * 2 / 3, h.y * y), 0, h.x * 2 / 3 / 96 * 1.04, Color.WHITE, 4)
+	for i in [-1, 1]: AshArt.put(self, "hurdle-up", c + Vector2(-h.x, h.y / 2 * i), PI / 2, h.y / 96 * 1.04, Color.WHITE, 4)
+	AshArt.put(self, "hurdle-up", c + Vector2(h.x, -h.y / 2), PI / 2, h.y / 96 * 1.04, Color.WHITE, 4)
+	AshArt.put(self, "hurdle-up", c + Vector2(h.x, h.y) + Vector2(.82, -.57) * h.y / 2, -.61, h.y / 96, Color.WHITE, 4)      # (its gate, ajar)
 
 
 static func _draw_flock(ci: CanvasItem) -> void:
@@ -598,34 +568,17 @@ static func _draw_flock(ci: CanvasItem) -> void:
 	if not w.kid.is_empty() and w.kid.rock == null and w.kid.p.distance_to(P) < 1500: goat(ci, w.kid.p, w.kid.dir, .56, 1.0, w.kid.walk, true, 9)
 
 
-## A goat from above, looking up (its turn is added): a narrow body, ears out to the sides and horns that sweep back.
+## A goat from above, looking up (its turn is added).
 static func goat(ci: CanvasItem, p: Vector2, turn: float, k: float, a: float, walk: float, shade: bool, i := 9) -> void:
-	var coat: Color = [Color("#cfc4b2"), Color("#8c6f55"), Color("#e4ddd0"), Color("#5d4d44"), Color("#b79a78"), Color("#a9a29b"), Color("#fff"), Color("#fff"), Color("#fff"), Color("#d9c7ad")][i]
-	coat.a = a
-	var ink := Color(.12, .09, .08, a)
-	if shade:
-		ci.draw_set_transform(p + Vector2(4, 6), turn, Vector2(k, k))
-		ci.draw_colored_polygon(_oval(Vector2(0, 4), 13, 25), Color(0, 0, 0, .26 * a))
-	ci.draw_set_transform(p, turn, Vector2(k, k))
-	var s := sin(walk * .16)
-	for q in [[-9, -10, s], [9, -10, -s], [-9, 17, -s], [9, 17, s]]:
-		ci.draw_circle(Vector2(q[0], q[1] + q[2] * 6), 4.6, ink)
-		ci.draw_circle(Vector2(q[0], q[1] + q[2] * 6), 2.8, coat.darkened(.45))
-	ci.draw_line(Vector2(0, 26), Vector2(s * 3, 33), ink, 7, true)
-	ci.draw_line(Vector2(0, 26), Vector2(s * 3, 32), coat, 3.5, true)
-	ci.draw_colored_polygon(_oval(Vector2(0, 5), 14, 24), ink)
-	ci.draw_colored_polygon(_oval(Vector2(0, 5), 11.5, 21.5), coat)
-	ci.draw_line(Vector2(0, -12), Vector2(0, 24), coat.darkened(.3), 3, true)
-	for t in [-1, 1]:
-		ci.draw_line(Vector2(5 * t, -24), Vector2(14 * t, -20), ink, 7, true)
-		ci.draw_line(Vector2(5 * t, -24), Vector2(13 * t, -20.4), coat.darkened(.15), 3.6, true)
-	ci.draw_colored_polygon(_oval(Vector2(0, -26), 8.5, 12.5), ink)
-	ci.draw_colored_polygon(_oval(Vector2(0, -26), 6.3, 10.3), coat.lightened(.08))
-	ci.draw_circle(Vector2(0, -35), 3, coat.darkened(.5))
-	for t in [-1, 1]:
-		var horn := PackedVector2Array([Vector2(3 * t, -25), Vector2(6 * t, -18), Vector2(9 * t, -9)] if i != 9 else [Vector2(3 * t, -25), Vector2(4 * t, -21)])
-		ci.draw_polyline(horn, ink, 6, true)
-		ci.draw_polyline(horn, Color(.55, .49, .42, a), 3, true)
+	var who := "kid" if i == 9 else "old" if i == HerdData.OLD else str(["grey", "dark", "pale", "dark", "grey"][i % 5])
+	var s := k * (1.95 if i == 9 else 1.25)      # (the kid is drawn small already)
+	var step := sin(walk * .16)
+	var n := "goat-%s-%s" % [who, "stand" if absf(step) < .3 else "walk"]
+	var t := AshArt.pic(n)
+	var size := t.get_size() / 2.0      # (96 pixels a square)
+	for low in ([true, false] if shade else [false]):
+		ci.draw_set_transform(p + (Vector2(4, 6) if low else Vector2.ZERO), turn, Vector2(-s if step < 0 else s, s))      # (its other foot: the same step, mirrored)
+		ci.draw_texture_rect(t, Rect2(-size / 2, size), false, Color(0, 0, 0, .28 * a) if low else Color(1, 1, 1, a))
 	ci.draw_set_transform(Vector2.ZERO)
 
 

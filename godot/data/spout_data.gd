@@ -14,7 +14,7 @@ const MOUTHS := [1, 2, 3, 5]
 const SHY := 4
 
 ## A mouth hurts and throws whoever is this close to it (in times its radius) while it blows: a share of your health, and how far (squares).
-const NEAR := 1.55
+const NEAR := 1.88
 const HURTS := .09
 const THROWS := 3.4
 const FOES := 26.0

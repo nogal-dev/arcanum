@@ -2,6 +2,19 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.144.1: el arte final del Camino de Ceniza
+
+**Qué trae:** las piezas del Cartógrafo en todo el Camino de Ceniza, en lugar de los dibujos provisionales. No cambia ninguna misión.
+
+**Para verlo:** F1, cualquiera de los puntos del Camino de Ceniza. Lo que más cambia: el Guardián (se le abren grietas según lo golpeas), la compuerta de la Forja, los surtidores, el muro de la familia y las cabras.
+
+**Lo que decidí yo:**
+- Las bocas de los surtidores son algo más estrechas, pero queman y lanzan desde la misma distancia.
+- En la gran noche, los que cavan en el desagüe llevan una piel mojada encima.
+- La puerta de la montaña por la que sale la lava se ve bajada cuando la cierras con la rueda.
+
+**Sigue dibujado por código:** el cuerno, la piedra larga del desagüe y lo que sobresale de las barras, la piel que llevas en las manos y los anillos del poste de hierro (su pieza está guardada para verlo de frente).
+
 ## v0.144: la cometa y la gente de La Calma
 
 **Qué trae:** el puente de la sima está caído desde hace once años. Wren, que tiene once y no sabe perder, te grita desde el otro lado con una cometa. Coges el hilo cuando sopla, lo atas al poste y tiras: primero la soga, luego la maroma y luego las tablas, que ponen Ansgar y Brill. A media faena suben criaturas. El puente se queda para siempre, y la gente lo usa: unos días Wren y Mirrie están en Hollowmere, y otros Odo sube a vender. La Calma ya tiene a sus nueve vecinos, sopa, redes para dormir, el muro de los nombres y la fila de cestas.
@@ -79,7 +92,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que me deja dudas:** cuánto se cuela y cuánto tiempo hay para arreglarlo. Se nota jugando, y se cambia con un número.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** la compuerta, el bloque, la costra y los muros.
+**Arte:** las piezas del Cartógrafo están puestas desde la v0.144.1; los diques que levantas con magia los dibuja el código.
 
 ## v0.139: los tres últimos secretos del Camino de Ceniza
 
@@ -98,7 +111,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - La piedra tibia puede quitarle demasiado a Rimewater cuando se rehaga. Entonces habrá que mirarlo.
 - Si no se te ocurre desviar la lava la primera vez, la siguiente ocasión queda lejos. Lo compensan la noche grande y el túnel, y Nell te lo deja caer.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** el ribazo, el cubo, el manantial, los brotes y la piedra. El árbol joven ya es suyo.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.138: «La puerta desde dentro»
 
@@ -117,7 +130,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - Picar de día dura cerca de un minuto con criaturas de por medio. Puede quedarse corto o hacerse pesado.
 - El túnel, por ahora, es un atajo con cuatro cosas que mirar. La grieta con luz verde lleva al secreto de la v0.139.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** el Guardián en sus posturas y en pedazos, la puerta con su rueda y su cadena, las bocas del túnel y la estaca quemada.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.137: «La noche grande», y Bryn
 
@@ -141,7 +154,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - En el desagüe, bajar corriendo cuando suena la campana y volver. Puede ser justo o pesado, y solo se sabe jugando.
 - La hoja de la horquilla empieza inclinada hacia la granja: si no haces nada, le toca a Wenna. Aldous no lo dice.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** la hoja y su rueda, la campana, el cuerno, los montones de piedra, la piedra larga, las pieles, la mesa, lo que sacan de cada casa, la valla de Bryn, la estaca y el hierro.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.136: «El muro» o «El pasto», y los dos grupos juntos
 
@@ -160,7 +173,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - El perro. En mis pruebas se le despierta corriendo a su lado, y andando y parándote no. Es fácil, y solo jugando sabrás si demasiado.
 - La cadena final dura unos cuarenta segundos en los que solo miras. Es a propósito, pero es larga.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** el montón de piedras, la cuerda, los muros, los trineos, el carro de heno, las balas, el perro y el pan.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.135: «El humo»: Aldous, la casa de abajo y el año que falta
 
@@ -183,7 +196,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Arreglado de paso:** el humo de la chimenea no se veía desde que se hizo el mapa (gris sobre gris), había una costura recta en el suelo junto a Vegahonda, y las piedras sueltas daban un error por dentro al aparecer.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** Aldous, el poste con sus anillas, la carta y la puerta de los labradores.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.134: los ceniceros, «Las cabras de la roca» y «El grande»
 
@@ -204,7 +217,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - Tapar las bocas con magia desde lejos es seguro; el peligro está en llevar las piedras.
 - Mientras una criatura se te echa encima no puedes empujar la pasarela, y el juego no te dice por qué.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** la gente del campamento, las cabras, el cabrito, la pasarela, el redil, la tina y los tapones.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.133: «La colada»
 
@@ -223,7 +236,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - No hacer nada también da una salida entera, y ver bajar la lava dos minutos sin tocarla puede hacerse largo.
 - El pozo se sigue viendo con agua la mañana en que está seco.
 
-**De prestado hasta que lleguen las piezas del Cartógrafo:** la gente de la granja (con cuerpos de canteros y de la marisma), la compuerta, el bloque, la costra y los restos del cobertizo.
+**Arte:** ya es el del Cartógrafo desde la v0.144.1.
 
 ## v0.132: el mapa nuevo del Camino de Ceniza
 

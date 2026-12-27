@@ -87,12 +87,18 @@ func _process(dt: float) -> void:
 	_air.queue_redraw()
 
 
+## The valley's gate, in the volcano's side.
+const GATE := [229.0, 50.0]
+
+
 func _near(p: Vector2) -> bool: return Run.P != null and Run.P.position.distance_to(p) < FAR
 func _blob(c: CanvasItem, p: Vector2, r: float, col: Color) -> void: c.draw_texture_rect(_soft, Rect2(p - Vector2(r, r), Vector2(r, r) * 2), false, col)
 
 
 ## On the ground: the water that wells up in a vent's mouth, and what falls round it.
 func _draw() -> void:
+	var g := Vector2(GATE[0], GATE[1]) * 48
+	if _near(g): AshArt.put(self, "gate-out-down" if Porter.cold() else "gate-out-up", g, PI / 2, 1.12)      # (the valley's gate, that the lava comes out of)
 	for i in ash.vents.size():
 		var v: Array = ash.vents[i]
 		var p := Vector2(v[0], v[1])

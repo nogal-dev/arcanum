@@ -306,11 +306,7 @@ func _process(dt: float) -> void:
 
 
 ## A stake as the map draws them, with its year.
-func _stake(p: Vector2, old: bool, tilt := .0, sun := true) -> void:
-	if sun: draw_line(p + Vector2(0, 14), p + Vector2(36, 38), Color(.12, .1, .09, .55), 8, true)
-	draw_line(p + Vector2(0, 20), p + Vector2(tilt * 8, -24), Color("#2a1c12"), 14, true)
-	draw_line(p + Vector2(0, 17), p + Vector2(tilt * 8, -21), Color("#988a76") if old else Color("#ddc79b"), 9, true)
-	for i in 2: draw_line(p + Vector2(tilt * 4 - 2.6, -8 + i * 6), p + Vector2(tilt * 4 + 2.6, -8 + i * 6), Color("#4a3322"), 1.6, true)
+func _stake(p: Vector2, old: bool, tilt := .0, sun := true) -> void: AshArt.put(self, "year-bare" if not sun else "year-old" if old else "year-new", p, tilt * .3, 1.45)
 
 
 func _draw() -> void:
@@ -326,22 +322,12 @@ func _draw_above() -> void:
 	if P.distance_to(h) < 1300:
 		if d.letter == "wenna": _stake(h, false, .1)
 		else:
-			draw_rect(Rect2(h - Vector2(10, 9), Vector2(20, 19)), Color("#8d8076"))
-			draw_rect(Rect2(h - Vector2(7, 6), Vector2(14, 13)), Color("#1d1613"))
-			draw_line(h + Vector2(-7, 7), h + Vector2(7, 7), Color("#cbbcab"), 2)
+			AshArt.put(self, "year-hole", h, 0, 1.5)
 	var s := Smoke.sq(SmokeData.STAKE)
 	if P.distance_to(s) < 1300:
-		_stake(s, true, -.3)
+		AshArt.put(self, "lavastake-whole", s, 0, 1.6)
 		if d.letter == "":      # the letter, folded, under a stone
-			draw_set_transform(s + Vector2(-20, 20), -.3)
-			draw_rect(Rect2(-12, -7, 25, 17), Color(0, 0, 0, .3))
-			draw_rect(Rect2(-13, -9, 25, 17), Color("#3a2a1c"))
-			draw_rect(Rect2(-12, -8, 23, 15), Color("#e6d8b8"))
-			draw_line(Vector2(-12, -8), Vector2(0, 1), Color("#b9a683"), 1.4, true)
-			draw_line(Vector2(11, -8), Vector2(0, 1), Color("#b9a683"), 1.4, true)
-			draw_circle(Vector2(2, 0), 6.4, Color("#201a1a"), true, -1, true)
-			draw_circle(Vector2(1.4, -.8), 5, Color("#8f8886"), true, -1, true)
-			draw_set_transform(Vector2.ZERO)
+			AshArt.put(self, "letter", s + Vector2(-24, 20), -.1, 1.5)
 	var q := Smoke.sq(SmokeData.POST)
 	if P.distance_to(q) < 1300:
 		# the post, seen from above, leans over the lava: its foot on the bank, and its rings one after another down to it

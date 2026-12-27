@@ -111,63 +111,14 @@ static func draw(ci: CanvasItem, id: String, at: Vector2, s: float, t := 0.0, gl
 			ci.draw_line(p.call(-.32, .33), p.call(.32, .33), DARK, .11 * s, true)
 			ci.draw_line(p.call(-.31, .33), p.call(.31, .33), BRASS.lightened(.2), .055 * s, true)
 			ci.draw_circle(p.call(0, .4), .06 * s, DARK, true, -1, true)
-		"stake":
-			# a short stake of pear wood, its point burnt black, with a notch for every year; what fills it runs up its grain
-			var wood := PackedVector2Array()
-			for q in [[-.12, -.4], [.12, -.4], [.13, .14], [0, .46], [-.13, .14]]: wood.append(p.call(q[0], q[1]))
-			ci.draw_colored_polygon(wood, Color("#b08a5a"))
-			ci.draw_colored_polygon(PackedVector2Array([p.call(-.13, .14), p.call(.13, .14), p.call(0, .46)]), Color("#3a2c24"))
-			if glow > 0: ci.draw_line(p.call(0, .1), p.call(0, lerpf(.1, -.36, glow)), Color("#ffe0a0", .9), .1 * s, true)
-			for i in 3: ci.draw_line(p.call(-.12, -.24 + i * .12), p.call(.02, -.24 + i * .12), Color("#5a4028"), .035 * s, true)
-			ci.draw_line(p.call(-.15, -.4), p.call(.15, -.4), Color("#d8b888"), .07 * s, true)
-			_edge(ci, wood, s)
-		"iron":
-			# a branding iron: a wooden grip, a long shank, and a B in a ring that goes red
-			ci.draw_line(p.call(0, -.44), p.call(0, .16), DARK, .13 * s, true)
-			ci.draw_line(p.call(0, -.2), p.call(0, .16), Color("#7a7270"), .07 * s, true)
-			ci.draw_line(p.call(0, -.43), p.call(0, -.2), Color("#8a5a34"), .1 * s, true)
-			var hot := Color("#7a7270").lerp(Color("#ff6a2a"), glow)
-			ci.draw_arc(p.call(0, .28), .17 * s, 0, TAU, 28, DARK, .13 * s, true)
-			ci.draw_arc(p.call(0, .28), .17 * s, 0, TAU, 28, hot, .07 * s, true)
-			ci.draw_line(p.call(-.05, .19), p.call(-.05, .37), hot, .05 * s, true)
-			for y in [.235, .325]: ci.draw_arc(p.call(-.04, y), .045 * s, -PI / 2, PI / 2, 10, hot, .04 * s, true)
+		"stake", "iron":
+			_ash(ci, id, at, s)
+			if glow > 0: _ash(ci, id, at, s, Color(2.4, 1.5, .7, .55 * glow))      # (what your blows have put in it)
 		"warmstone":
-			# an egg of dark rock, split by one crack that glows, on a leather loop
-			var egg := PackedVector2Array()
-			for i in 28:
-				var g := TAU * i / 28
-				egg.append(p.call(cos(g) * (.27 + .03 * sin(g)), .1 + sin(g) * .33))
 			var beat := .7 + .3 * sin(t * 2.2)
-			if glow > 0: for i in 4: ci.draw_circle(p.call(0, .1), s * (.36 + .12 * i), Color(1, .5, .16, .16 * glow * beat), true, -1, true)
-			ci.draw_arc(p.call(0, -.28), .12 * s, PI * .85, TAU * 1.08, 16, DARK, .1 * s, true)
-			ci.draw_arc(p.call(0, -.28), .12 * s, PI * .85, TAU * 1.08, 16, Color("#8a5a36"), .055 * s, true)
-			ci.draw_colored_polygon(egg, Color("#6b4a42"))
-			ci.draw_circle(p.call(-.07, .0), .15 * s, Color("#8a6458"), true, -1, true)
-			var crack := PackedVector2Array([p.call(-.12, -.14), p.call(-.02, .0), p.call(-.08, .12), p.call(.06, .22), p.call(.02, .36)])
-			ci.draw_polyline(crack, Color(1, .45, .1), .1 * s, true)
-			ci.draw_polyline(crack, Color(1, .85, .45, beat), .045 * s, true)
-			_edge(ci, egg, s)
-		"bellows":
-			# a small pair of bellows: two boards of pear wood, the leather between them, and an iron nose
-			var board := PackedVector2Array()
-			for i in 17:
-				var g := lerpf(-2.5, 2.5, i / 16.0) + PI / 2
-				board.append(p.call(cos(g) * .25, .08 + sin(g) * .27))
-			board.append(p.call(-.055, -.24))
-			board.append(p.call(.055, -.24))
-			var skin := PackedVector2Array()
-			for q in board: skin.append(q + Vector2(.05, .05) * s)
-			ci.draw_line(p.call(0, -.2), p.call(0, -.45), DARK, .13 * s, true)
-			ci.draw_line(p.call(0, -.2), p.call(0, -.43), Color("#8f8a88"), .075 * s, true)
-			ci.draw_line(p.call(0, .3), p.call(0, .46), DARK, .13 * s, true)
-			ci.draw_line(p.call(0, .3), p.call(0, .44), Color("#a8703f"), .075 * s, true)
-			ci.draw_colored_polygon(skin, Color("#4a2c1c"))
-			_edge(ci, skin, s)
-			ci.draw_colored_polygon(board, Color("#c8864a"))
-			for i in 3: ci.draw_line(p.call(-.1 + i * .1, -.02 + absf(i - 1) * .04), p.call(-.1 + i * .1, .27 - absf(i - 1) * .05), Color("#a0652f"), .02 * s, true)
-			ci.draw_circle(p.call(0, .1), .06 * s, Color("#3a2114"), true, -1, true)
-			for i in 9: ci.draw_circle(p.call(cos(i * .69 + .3) * .205, .08 + sin(i * .69 + .3) * .225), .02 * s, Color("#ffd98a"), true, -1, true)
-			_edge(ci, board, s)
+			if glow > 0: for i in 4: ci.draw_circle(at, s * (.36 + .12 * i), Color(1, .5, .16, .16 * glow * beat), true, -1, true)
+			_ash(ci, id, at, s, Color.WHITE.lerp(Color(1.35, 1.2, 1.1), glow * beat))
+		"bellows": _ash(ci, id, at, s)
 		"glass":
 			# a wedge broken off a great lens: its rings cross it, and one side is still ground smooth
 			var cut := PackedVector2Array()
@@ -192,6 +143,12 @@ static func _piece(ci: CanvasItem, n: String, at: Vector2, s: float, tone := Col
 	var small := s < 34
 	var side := s * (1.45 if small else 1.12)
 	ci.draw_texture_rect(Quarry.pic(n + ("-belt" if small else "")), Rect2(at - Vector2.ONE * side / 2, Vector2.ONE * side), false, tone)
+
+
+## And the Cinder Road's (v0.144.1): each fills its square, inside a frame twice as wide.
+static func _ash(ci: CanvasItem, n: String, at: Vector2, s: float, tone := Color.WHITE) -> void:
+	var side := s * 2.5
+	ci.draw_texture_rect(AshArt.pic(n), Rect2(at - Vector2.ONE * side / 2, Vector2.ONE * side), false, tone)
 
 
 ## What hangs from your belt, small, on the side your grimoire doesn't (in the sprite's own space).

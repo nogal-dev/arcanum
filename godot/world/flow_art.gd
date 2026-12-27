@@ -2,7 +2,7 @@ class_name FlowArt
 extends Node2D
 ## How "The flow" looks (v0.133; what happens is in Flow): the lava itself, on a pane over the ground (flow.gdshader); what is at each of
 ## its three hollows, whole and used; the embers that run ahead of it into the bed it is going to take, which is how you see at a glance
-## which way it will go; and the steam where it goes black. Drawn by code until the Cartographer's pieces arrive.
+## which way it will go; and the steam where it goes black. Its pieces are the Cartographer's (v0.144.1).
 
 const EMBER := Color(1, .62, .2)
 var _mat: ShaderMaterial
@@ -88,22 +88,12 @@ func _draw() -> void:
 	if not _here(): return
 	for q in Flow.w.walls: if _seen(Flow.at(q.s)): _wall(q)
 	if _seen(Flow.sq(FlowData.BENDS[0].at)): _gate()
-	if _seen(Flow.w.block.p) and not Flow.w.block.get("under", false): _stone(Flow.w.block.p, Vector2(FlowData.BLOCK[1], FlowData.BLOCK[0]) * 1.4 * FlowData.T)
+	if _seen(Flow.w.block.p) and not Flow.w.block.get("under", false): AshArt.put(self, "block", Flow.w.block.p)
 	if _seen(Flow.sq(FlowData.BENDS[2].at)): _crust()
 	if Flow.lost("shed") or Flow.w.has("shed_gone"): _ruin()
 
 
 ## A cut block, seen from above, with its shadow to the south-east like everybody's.
-func _stone(p: Vector2, s: Vector2) -> void:
-	draw_rect(Rect2(p - s / 2 + Vector2(6, 8), s), Color(0, 0, 0, .3))
-	draw_rect(Rect2(p - s / 2, s), Color("#26211e"))
-	draw_rect(Rect2(p - s / 2 + Vector2(2, 2), s - Vector2(4, 4)), Color("#8d857b"))
-	draw_rect(Rect2(p - s / 2 + Vector2(2, 2), Vector2(s.x - 4, 7)), Color("#a59d92"))
-	draw_rect(Rect2(p - s / 2 + Vector2(2, s.y - 9), Vector2(s.x - 4, 7)), Color("#6f675f"))
-	for q in [[.2, .3], [.7, .22], [.4, .62], [.78, .74], [.24, .84]]: draw_circle(p - s / 2 + s * Vector2(q[0], q[1]), 2.4, Color("#6f675f"))
-	for k in [.38, .5, .62]: draw_line(p + Vector2(-9, s.y * (k - .5)), p + Vector2(9, s.y * (k - .5)), Color("#a8432e", .7), 2.5, true)
-
-
 ## The bed shut across: a bank of earth or sand that grows, or the lava's own skin gone black from side to side.
 func _wall(a: Dictionary) -> void:
 	if a.k <= .02 or a.el == "block": return
@@ -151,81 +141,19 @@ func _gate() -> void:
 	var p := Flow.sq(FlowData.BENDS[0].at)
 	var open: float = 1.0 if a.how == "gate" else clampf(float(Flow.w.work.get("t", 0.0)) / FlowData.GATE_SECS, 0, 1)
 	if a.led and a.how != "gate": open = 1.0      # (it bursts it, if the bed is shut some other way)
-	for low in [true, false]:
-		var o := Vector2(5, 7) if low else Vector2.ZERO
-		for s in [-1, 1]:
-			var c := p + Vector2(74 * s, 0) + o
-			draw_rect(Rect2(c - Vector2(17, 17), Vector2(34, 34)), Color(0, 0, 0, .3) if low else Color("#201c1b"))
-			if low: continue
-			draw_rect(Rect2(c - Vector2(14, 14), Vector2(28, 28)), Color("#5b5452"))
-			draw_rect(Rect2(c - Vector2(14, 14), Vector2(28, 6)), Color("#746c69"))
-			for q in [Vector2(-8, -8), Vector2(8, -8), Vector2(-8, 8), Vector2(8, 8)]: draw_circle(c + q, 2.2, Color("#2a2524"))
-		var wd := 116.0 * (1 - open * .82)
-		draw_rect(Rect2(p + o + Vector2(-58, -8), Vector2(wd, 16)), Color(0, 0, 0, .3) if low else Color("#1c1a1b"))
-		if low: continue
-		draw_rect(Rect2(p + Vector2(-56, -6), Vector2(maxf(2, wd - 4), 12)), Color("#66503f"))
-		draw_rect(Rect2(p + Vector2(-56, -6), Vector2(maxf(2, wd - 4), 4)), Color("#83654c"))
-		for q in int(wd / 22): draw_circle(p + Vector2(-46 + q * 22, 1), 2.4, Color("#2c2320"))
-	var c := p + Vector2(74, 0)
-	draw_circle(c + Vector2(3, 4), 25, Color(0, 0, 0, .25))
-	draw_arc(c, 23, 0, TAU, 32, Color("#1c1a1b"), 9, true)
-	draw_arc(c, 23, 0, TAU, 32, Color("#7c6250"), 5, true)
-	for k in 3:
-		var u := Vector2.from_angle(k * PI / 3 + open * TAU * 1.5)
-		draw_line(c - u * 22, c + u * 22, Color("#1c1a1b"), 7, true)
-		draw_line(c - u * 22, c + u * 22, Color("#7c6250"), 3.5, true)
-	draw_circle(c, 5.5, Color("#a08468"))
+	AshArt.put(self, "sluice-" + ("closed" if open < .4 else "half" if open < .85 else "open"), p)
+	AshArt.put(self, "sluicewheel", p + Vector2(1.6 * 48, 0), open * TAU * 1.5, 1.0, Color.WHITE, 4)
 
 
 ## The wall of an old flow that shuts the last hollow, thin and full of cracks: it lets go in pieces.
 func _crust() -> void:
 	var a: Dictionary = Flow.w.arms[2]
 	if a.full: return
-	var p := Flow.sq(FlowData.BENDS[2].at)
-	var k: float = 1.0 if a.led else Flow.w.get("crust_k", 0.0)
-	var top := PackedVector2Array()
-	var low := PackedVector2Array()
-	for i in 15:
-		var x := -84.0 + 12 * i
-		top.append(Vector2(x, -15 + 5 * sin(i * 1.7) + 3 * sin(i * 3.1)))
-		low.append(Vector2(x, 16 + 5 * sin(i * 1.3 + 2) + 3 * sin(i * 2.7)))
-	for i in 7:
-		var q := PackedVector2Array([top[i * 2], top[i * 2 + 1], top[i * 2 + 2], low[i * 2 + 2], low[i * 2 + 1], low[i * 2]])
-		var off := Vector2.ZERO
-		var turn := 0.0
-		if a.led:
-			if i in [2, 3, 4]: continue
-			off = Vector2((i - 3) * 5, 5)
-			turn = (i - 3) * .07
-		draw_set_transform(p + off + Vector2(5, 7), turn)
-		draw_colored_polygon(q, Color(0, 0, 0, .3))
-		draw_set_transform(p + off, turn)
-		draw_colored_polygon(q, Color("#474045") if i % 2 == 0 else Color("#3d373c"))
-		var lip := PackedVector2Array([top[i * 2], top[i * 2 + 1], top[i * 2 + 2]])
-		draw_polyline(lip, Color("#6e656b"), 4, true)
-		q.append(q[0])
-		draw_polyline(q, Color("#161314"), 2.5, true)
-	draw_set_transform(p)
-	if not a.led:
-		for i in int(3 + 9 * k):
-			var x := -70.0 + fmod(i * 53.0, 140.0)
-			draw_polyline(PackedVector2Array([Vector2(x, -13), Vector2(x + 6 * sin(i), -3), Vector2(x - 5, 5), Vector2(x + 4, 14)]), Color("#0e0c0d"), 2 + 1.5 * k, true)
-	draw_set_transform(Vector2.ZERO)
+	AshArt.put(self, "crustwall-" + ("broken" if a.led else "cracked" if Flow.w.get("crust_k", 0.0) > .25 else "sound"), Flow.sq(FlowData.BENDS[2].at))
 
 
 ## What is left of the shed, sticking out of the black: beams burnt to the heart, and the ash of a winter's hay.
-func _ruin() -> void:
-	var p := Flow.sq(FlowData.SHED)
-	for i in 7: draw_circle(p + Vector2(sin(i * 2.4) * 34, cos(i * 1.7) * 26), 15 + 5 * sin(i * 3.0), Color("#6b6462", .55))
-	for q in [[-46, -34, 30, -18, 8], [-34, 30, -8, -22, 7], [6, 34, 44, 6, 8], [-14, 6, 26, 22, 6], [36, -30, 22, -4, 6], [-48, 4, -30, 10, 7]]:
-		var a := p + Vector2(q[0], q[1])
-		var b := p + Vector2(q[2], q[3])
-		var u := (b - a).normalized()
-		draw_line(a + Vector2(4, 6), b + Vector2(4, 6), Color(0, 0, 0, .35), q[4] + 3.0, true)
-		draw_line(a - u * 2, b + u * 2, Color("#0f0c0c"), q[4] + 4.0, true)
-		draw_line(a, b, Color("#38302d"), q[4], true)
-		draw_line(a + u * 3 + Vector2(0, -1.6), b - u * 6 + Vector2(0, -1.6), Color("#5a4f4a"), 2.0, true)
-		for k in 3: draw_line(a.lerp(b, .25 + k * .25) + u.orthogonal() * 3, a.lerp(b, .29 + k * .25) - u.orthogonal() * 3, Color("#0f0c0c"), 1.6, true)
+func _ruin() -> void: AshArt.put(self, "shed", Flow.sq(FlowData.SHED))
 
 
 # ---------------------------------------------------------------- over it

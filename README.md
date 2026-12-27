@@ -178,6 +178,8 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The kite (v0.144).** The bridge over the Galecrag's chasm has been down for years, and on the far side there is a girl of eleven who can't lose, with a kite and a great deal of string. When it blows, the kite comes over to you: get under it and catch the string, tie it to the post, and pull. A rope comes with the string, a hawser with the rope, and then two of her neighbours lay the boards while you keep it tight; hold still while it blows. The bridge is there for good, and people begin to use it: the children turn up in Hollowmere, and Odo climbs up to sell. Beyond it, over the clouds, lives La Calma: soup, a net to sleep in, nine people with something to tell you, and one thing none of them wants to talk about.
 
+**The Cinder Road in its final art (v0.144.1).** Everything that was drawn by code in the valley of ash is now from the Dungeon Cartographer: the farm's people and the ash gatherers with their own clothes, bars and wet hides, the Guardian with its two iron leaves, the cracks that open in it and its knees, the gate the lava comes out of and the wheel that shuts it, the floodgate, the walls, the goats, the spouts and what stops them, the stakes of each year, the old tree's roots and its spring.
+
 
 **Your mage is a man or a woman (v0.67.1).** Chosen beside your name when you make your mage, and changeable on the Profile page; the name you roll follows it. The words people use for you follow it in both languages: ranks (Brother or Sister, Lord or Lady of Ash), greetings, your race, the karma and fame you carry, and every line that calls you mage (maga in Spanish). Your look does not change with it.
 
