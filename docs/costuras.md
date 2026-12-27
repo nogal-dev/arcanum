@@ -21,17 +21,45 @@ No hacen falta zonas de relleno.
 | Zona | Esquina (x, y) | Tamaño | Qué cambia |
 |---|---|---|---|
 | Hollowmere | 0, 0 | 180 × 128 | Sin hacer: 10 casillas más de ancho que en el plano. Salidas: cantera en x 118, marisma en x 46 (el campo de los viajeros se corre al este), Risco en y 48, ceniza en y 60 |
-| Cantera | 0, -170 | 180 × 170 | Nada |
-| Risco | -140, -147 | 140 × 224 | Nada |
+| Cantera | 0, -170 | 180 × 170 | Solo su borde oeste: la sierra del Risco, que baja |
+| Risco | -140, -147 | 140 × 224 | Solo la esquina de abajo a la derecha: el cauce del arroyo |
 | Ceniza | 180, 0 | 250 × 112 | Nada |
 | Marisma | 0, 128 | 210 × 190 | Solo su borde oeste y el arroyo |
 | Rimewater | -252, 77 | de 200 × 144 a 252 × 175 | Crece por el este (el deshielo: río, camino y los primeros juncos) y por el sur |
 
 - **Rimewater crece solo por la derecha y por abajo:** así lo ya hecho no cambia de sitio. Crecer por la izquierda o por arriba movería todas las posiciones de sus misiones.
 - Los tamaños exactos los ajusta quien lo dibuje (los trozos del mapa tienen que ser iguales); lo que manda es que coincidan las salidas.
-- El arroyo de Hollowmere puede nacer al pie de los escalones del Risco, en el trozo nuevo de Rimewater.
 - Quedan pegadas zonas sin camino entre ellas (Risco y cantera, Rimewater y Hollowmere): por ahí, roca o bosque cerrado que se parezca a los dos lados.
 - **Toda zona nueva** recibe su esquina y su tamaño en esta tabla antes de dibujarse.
+
+## El agua y las alturas
+
+**Del dueño, 27 de diciembre:** casar los caminos no basta; faltaban los ríos, las montañas y la altura de cada zona (Hollowmere está en el fondo de un valle y el Risco es una montaña). Lo que sigue es **propuesta de Claude, por aprobar**. Dibujo, con tres cortes de lado: `zonas/costuras-3.png`.
+
+**Las alturas,** en escalones del juego, con el mar a 0. Hoy cada zona empieza a contar desde su propio suelo; esto dice cuánto le toca a cada una.
+
+| Sitio | Altura | |
+|---|---|---|
+| Marisma | 0 | Su colina, hasta 3 |
+| Lago de Hollowmere | 1 | |
+| Plaza de Hollowmere | 2 | Se baja una cuesta para entrar desde el Risco, la cantera y la ceniza; para ir a la marisma se baja otra vez |
+| Prado del Risco | 3 | Es ya el pie de la montaña: se sube dentro de la zona, hasta 12 |
+| Cantera, arriba | 3 | El hoyo baja hasta 0 |
+| Ceniza | 3 | |
+| Rimewater | 3 | En el trozo nuevo el río y el camino bajan hasta 0 |
+
+**El agua:**
+
+- **El arroyo de Hollowmere** nace al pie del barranco helado del Risco. Va por el prado, al norte del camino, pasa bajo un puente al entrar en el pueblo, mueve el molino y llena el lago. Está seco hasta que vuelve la lluvia.
+- **Sale por la compuerta** y sigue por el arroyo que ya tiene la marisma al oeste de las salinas, alargado unas 32 casillas hacia el norte.
+- **El río de Rimewater** es el canal grande de la marisma. Baja en rápidos por el trozo nuevo.
+
+**Las montañas:**
+
+- La pared del sur del Risco sube. Al otro lado, en Rimewater, tiene que verse bajar: es una sierra baja, que sigue hacia el sur y separa el valle de Rimewater del de Hollowmere.
+- La sierra del este del Risco baja en el borde oeste de la cantera.
+- Hollowmere tiene roca en las esquinas, que es lo que asoma de sus vecinas; por eso es una hondonada.
+- El trozo nuevo del sur de Rimewater es la misma montaña que sigue, sin camino, y a la derecha sitio para que el río baje.
 
 ## Borde a borde
 
@@ -39,9 +67,9 @@ Dibujo de los dos primeros: `zonas/costuras-1.png`.
 
 | Borde | Qué falla | Qué se cambia |
 |---|---|---|
-| Risco – Rimewater | El Risco acaba en escalones de roca y prado dorado; Rimewater empieza llano y verde. El camino sí casa si se pone Rimewater más al oeste | En Rimewater, al este del camino: los escalones siguen bajando y el dorado pasa a verde poco a poco. Al oeste, la pared del Risco acaba en un espolón |
+| Risco – Rimewater | El Risco acaba en escalones de roca y prado dorado; Rimewater empieza llano y verde. El camino sí casa si se pone Rimewater más al oeste | En Rimewater, al este del camino: la otra cara de la sierra, que baja, y el dorado pasa a verde poco a poco. Al oeste, la pared del Risco acaba en un espolón |
 | Rimewater – marisma | La marisma tiene nieve al oeste, de cuando Rimewater era toda nieve. El río sale 5 casillas más arriba, de otro azul (de ancho, 10 y 8). Los juncos empiezan de golpe | En la marisma: fuera la nieve; el río entra a la altura del otro, igual de ancho y oscuro. En Rimewater: primeros juncos al sur del río |
-| Hollowmere – marisma | El arroyo de la compuerta sale hacia la marisma y allí no llega ninguno | En la marisma, un cauce al oeste del camino hasta el canal: seco al principio, con agua cuando vuelve el lago |
+| Hollowmere – marisma | El arroyo de la compuerta sale hacia la marisma y allí no llega ninguno | En la marisma, alargar hacia el norte el arroyo que ya hay junto a las salinas: seco al principio, con agua cuando vuelve el lago |
 | Hollowmere – cantera | Hierba verde contra hierba seca y peñas | En el plano nuevo de Hollowmere: el norte se va secando y asoman peñas |
 | Hollowmere – ceniza | La ceniza va entre montañas, con bosque | En Hollowmere: bosque al este y las dos laderas asomando en las esquinas |
 | Hollowmere – Risco | Prado dorado entre dos paredes de roca, contra hierba verde | En Hollowmere: el oeste se dora, con alerces, y la roca empieza a los lados del camino |
