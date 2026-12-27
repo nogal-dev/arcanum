@@ -19,6 +19,8 @@ La causa ya está en el juego: es el ave del Risco del Vendaval, que alguien at�
 - **Hace muchos años Hollowmere era otra cosa:** mucho más comercio y mucha más gente. Tiene sentido por dónde está, en medio de las cuatro zonas: la piedra de la cantera, el lago y la lluvia, los minerales del volcán y el mar junto a la marisma.
 - **Los jóvenes ya no lo saben,** porque nacieron después.
 - **Según vas reparando lo de alrededor, el pueblo se recupera.** No puede depender solo del ave.
+- **Tú solo haces las misiones.** El pueblo se recupera por sí solo, con lo que hayas hecho en el mundo, y lo levantan sus vecinos. Nadie te pregunta dónde construir ni te pide que elijas: eso es de tu propio pueblo (`asentamiento.md`).
+- **Puede llegar a haber casas nuevas,** para gente que se muda ahora que vuelve el comercio. Tampoco las haces tú.
 
 ### Cómo se apagó (propuesta de Claude)
 
@@ -50,7 +52,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 - **Con cada una llega gente:** se abren casas de la fila vacía y hay más ruido en la plaza y en la posada.
 - **Nada de barras ni porcentajes.** Se ve y lo dicen.
 - **Con las cuatro, el mercado grande:** un día vuelve a llenarse la plaza, con gente de las cuatro zonas que conoces, y solo faltan los que perdiste.
-- **No lo gobiernas tú.** Para eso estará tu propio pueblo (`asentamiento.md`). Aquí ves lo que has hecho fuera.
+- **Las casas nuevas se ven crecer** (propuesta): en una visita hay estacas y cuerdas; en la siguiente, las vigas; después, el tejado; y al final, humo en la chimenea y alguien a quien conocer.
 
 ## El plano (unas 150 × 112 casillas)
 
