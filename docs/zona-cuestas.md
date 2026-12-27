@@ -51,7 +51,14 @@ Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo 
 | Vas y dejas la carbonera | Orla vive. La carbonera se abre y arde un trozo del pinar, que se queda negro. Sten lo pierde todo |
 | Te quedas | Buen carbón. Cuando Sten despierta y vas, Orla está muerta en el puente, y la cordelería no vuelve a abrir |
 | Las tapas todas antes de irte (lo difícil) | Tienes un rato. Si llegas y vuelves, se salvan los dos |
-| Despiertas a Sten | Orla vive. Él sale adelante, agotado, con la mitad del carbón y sin querer verte más |
+| Despiertas a Sten | Orla vive. Él salva la mitad del carbón. Se despierta de golpe, ve humo por todas partes y no te escucha: «Vete de aquí. Ahora no quiero verte» |
+
+**A Sten se le pasa** (dueño, 27 de diciembre): prefiere que hayas salvado a alguien antes que su carbón. Si vuelves enseguida, te echa. Un par de días después le han llegado los rumores: «Ya me han contado lo que pasó. No pasa nada». Y entonces te da parte de la recompensa.
+
+Lo demás es propuesta de Claude:
+
+- **Si lo perdió todo,** tarda más en pasársele y no tiene con qué pagarte. Es Orla quien va a darle las gracias, y desde entonces ella le ayuda a cortar leña para empezar otra.
+- **Si te quedaste y ella murió,** te paga lo acordado. Cuando se entera, no te echa la culpa a ti, se la echa él: «Si no me hubiera dormido…».
 
 El carbón bueno va a la herrería de Hollowmere.
 
