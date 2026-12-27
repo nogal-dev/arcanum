@@ -58,7 +58,7 @@ Cómo acaba: llegan los tres carros y le firman; se pierde alguno, y quiere paga
 
 **No se puede subir hasta que aprendas a hacerlo.** Desde abajo se mira de frente: la ropa, una cuerda, una mano que la recoge. En el pueblo cada uno dice una cosa.
 
-**Quién vive ahí (propuesta):** Ebba, una alada de la isla del viento que nació sin poder volar. La echaron abajo. Aprendió a volar con magia, y nunca ha vuelto a contarles que se puede. **Es quien puede enseñarte a volar** (`volar.md`), y quien te dice que la isla existe (`ciudades.md`). Ya la habrás visto, sin saberlo: una sombra grande que cruza el suelo alguna noche.
+**Quién vive ahí (propuesta):** Ebba, una alada de la isla del viento que nació sin poder volar. La echaron abajo. Aprendió a volar con magia, y nunca ha vuelto a contarles que se puede. **Es quien puede enseñarte a volar, al final del juego** (`volar.md`): aunque subas antes, no te enseña hasta entonces. También es quien te dice que la isla existe (`ciudades.md`). Ya la habrás visto, sin saberlo: una sombra grande que cruza el suelo alguna noche.
 
 ## Para el Cartógrafo (cuando se apruebe)
 
