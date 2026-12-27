@@ -292,10 +292,10 @@ func _draw() -> void:
 	var rim := HallData.TABLE_R * TT - 3
 	# the chain from Tam's capstan: off its drum, and round the table's rim
 	var cap := Foundry.cap()
-	draw_circle(cap + Vector2(5, 8), 31, Color(0, 0, 0, .3))
+	Shade.disc(self, cap + Vector2(5, 8), 31)
 	for i in 4:
 		var u := Vector2.from_angle(Foundry._bar() + i * PI / 2)
-		draw_line(cap + Vector2(5, 8) + u * 28, cap + Vector2(5, 8) + u * 42, Color(0, 0, 0, .3), 6)
+		Shade.line(self, cap + Vector2(5, 8) + u * 28, cap + Vector2(5, 8) + u * 42, 6)
 	var side := Vector2.from_angle((cap - c).angle() + acos((rim - HallData.CAP_DRUM) / cap.distance_to(c)))
 	var from := cap + side * HallData.CAP_DRUM
 	var to := c + side * rim

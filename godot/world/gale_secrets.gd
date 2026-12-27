@@ -427,7 +427,7 @@ func _notebook(p: Vector2) -> void:
 func _rope(a: Vector2, z: Vector2) -> void:
 	Kite._rope(self, a, z, 7 * sin(w.t * 1.3), 4, Color("#c9b088"))
 	for p in [a, z]:
-		draw_circle(p + Vector2(3, 5), 8, Color(0, 0, 0, .3), true, -1, true)
+		Shade.disc(self, p + Vector2(3, 5), 8)
 		draw_circle(p, 8, Color("#241a11"), true, -1, true)
 		draw_circle(p, 6, Color("#80613c"), true, -1, true)
 		draw_arc(p, 6.5, 0, TAU, 18, Color("#d8c59a"), 2.6, true)
@@ -505,7 +505,7 @@ func _cart() -> void:
 	for q in [[-24, -44, 15], [20, 30, 19], [28, -50, 10], [-30, 36, 12]]: draw_circle(Vector2(q[0], q[1]), q[2], Color("#e6f0f8", .92), true, -1, true)
 	draw_set_transform(Vector2.ZERO)
 	p = sq(GaleSecretData.CARTER) + Vector2(4, 8)
-	draw_circle(p + Vector2(4, 6), 24, Color(0, 0, 0, .26), true, -1, true)
+	Shade.disc(self, p + Vector2(4, 6), 24)
 	for s in [-1, 1]:
 		draw_line(p + Vector2(s * 9, 6), p + Vector2(s * 11, 30), Color("#1c1712"), 14, true)
 		draw_line(p + Vector2(s * 9, 6), p + Vector2(s * 11, 29), Color("#4d5663"), 10, true)

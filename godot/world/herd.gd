@@ -64,6 +64,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	h.set_meta("hot", hot)
 	var up := Node2D.new()
 	up.z_index = 1
+	Shade.join(up)
 	up.draw.connect(func(): _draw_flock(up))
 	h.add_child(up)
 	h.set_meta("up", up)
@@ -577,8 +578,9 @@ static func goat(ci: CanvasItem, p: Vector2, turn: float, k: float, a: float, wa
 	var t := AshArt.pic(n)
 	var size := t.get_size() / 2.0      # (96 pixels a square)
 	for low in ([true, false] if shade else [false]):
+		if low and Shade.tex(ci, t, Transform2D(turn, Vector2(-s if step < 0 else s, s), 0, p + Vector2(4, 6)), Rect2(-size / 2, size), a): continue
 		ci.draw_set_transform(p + (Vector2(4, 6) if low else Vector2.ZERO), turn, Vector2(-s if step < 0 else s, s))      # (its other foot: the same step, mirrored)
-		ci.draw_texture_rect(t, Rect2(-size / 2, size), false, Color(0, 0, 0, .28 * a) if low else Color(1, 1, 1, a))
+		ci.draw_texture_rect(t, Rect2(-size / 2, size), false, Color(0, 0, 0, Shade.TONE * a) if low else Color(1, 1, 1, a))
 	ci.draw_set_transform(Vector2.ZERO)
 
 

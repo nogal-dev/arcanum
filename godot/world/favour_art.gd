@@ -156,7 +156,7 @@ func _piece(c: Vector2, u: Vector2, half: float, k: float, el: String, i: int) -
 	var box := func(g: float) -> PackedVector2Array: return PackedVector2Array([c - u * (half + 1) - n * t * g, c + u * (half + 1) - n * t * g, c + u * (half + 1) + n * t * g, c - u * (half + 1) + n * t * g])
 	var sh := PackedVector2Array()
 	for q in box.call(1.0): sh.append(q + Vector2(6, 8) * k)
-	if not el in ["stone", "black"]: draw_colored_polygon(sh, Color(0, 0, 0, .28))
+	if not el in ["stone", "black"]: Shade.shape(self, sh)
 	match el:
 		"stone", "black":
 			var q := PackedVector2Array([c - u * half - n * 80, c + u * half - n * 80, c + u * half + n * 80, c - u * half + n * 80])

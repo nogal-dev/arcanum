@@ -960,7 +960,7 @@ func _draw_mould(n: int, f: Dictionary, i: int) -> void:
 		return
 	var b := box(f.bridges[int(mk.substr(7))]).get_center()
 	if done or m.set >= 0:
-		draw_rect(Rect2(b - Vector2(2.9, .95) * ForgeData.T, Vector2(5.8, 2.3) * ForgeData.T), Color(0, 0, 0, .35))
+		Shade.box(self, Rect2(b - Vector2(2.9, .95) * ForgeData.T, Vector2(5.8, 2.3) * ForgeData.T))
 		pic(self, "bridge-cast", b, 0.0, 1.0, Color.WHITE.lerp(Color(1.9, .85, .55), warm if done else 0.0))
 		if setting > 0: pic(self, "bridge-white", b, 0.0, 1.0, Color(1, 1, 1, setting))
 	else:
@@ -1037,7 +1037,7 @@ static func draw_mother(e: Enemy) -> void:
 	var k: float = clampf(m.heat / ForgeData.HEAT_HOT, 0, 1)
 	if m.hot: k = lerpf(.55, 1.0, k)
 	var turn := (Run.P.position - e.position).angle() + PI / 2
-	e.draw_circle(Vector2(6, 9), .95 * S, Color(0, 0, 0, .35))
+	Shade.disc(e, Vector2(6, 9), .95 * S)
 	# (she draws it back in the last half second, not while stunned)
 	var back: float = smoothstep(.55, .2, e.cd) if m.crack <= 0 and e.stun <= 0 else 0.0
 	var pose := "raise" if back > .5 else "stand"

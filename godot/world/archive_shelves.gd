@@ -255,7 +255,7 @@ func _draw_shelf(q: Dictionary) -> void:
 	var c: Vector2 = q.p + bob
 	var r := Rect2(c - s / 2, s).grow(-2)
 	var see := 1 - gone
-	draw_rect(Rect2(r.position + Vector2(5, 7), r.size + Vector2(0, 8 * (1 - q.u))), Color(0, 0, 0, .38 * see))
+	Shade.box(self, Rect2(r.position + Vector2(5, 7), r.size + Vector2(0, 8 * (1 - q.u))), see)
 	if q.u < 1: draw_rect(Rect2(r.position + Vector2(0, r.size.y), Vector2(r.size.x, 13 * (1 - q.u))), Color(Archive.WOOD_D.darkened(.35), see))
 	else: draw_rect(r.grow(3 + 1.5 * sin(Run.time * 1.5 + q.home.x)), Color(.72, .9, .95, .22), false, 2)
 	draw_rect(r, Color(Archive.WOOD_D, see))
@@ -290,7 +290,7 @@ func _draw_stone() -> void:
 	var p := Archive.at(ArchiveData.BUTTON)
 	if not Deep.seen(self, p, 60): return
 	var down: float = 1 - smoothstep(.25, 1.0, absf(Archive.w.stone - .3)) if Archive.w.stone < 1.3 else 0.0
-	draw_circle(p, 33, Color(0, 0, 0, .45))
+	Shade.disc(self, p, 33)
 	draw_circle(p, 29, Archive.STONE.darkened(.38))
 	draw_circle(p + Vector2(0, 3 * down), 25, Archive.STONE.darkened(.05 + .2 * down))
 	var c := p + Vector2(0, 3 * down)

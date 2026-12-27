@@ -179,7 +179,7 @@ static func draw_it(e: Enemy) -> void:
 	var a: float = Witch.w.look if on else -PI / 2
 	var back: bool = on and Witch.w.back >= 0
 	var pose := "push%d" % (1 + int(Run.time * 1.4) % 3) if back else "walk%d" % (1 + int(Run.time * 4.4) % 3) if e.velocity.length() > 22 else ""
-	e.draw_circle(Vector2(4, 6), 23, Color(0, .05, .1, .22))
+	Shade.disc(e, Vector2(4, 6), 23, .75)
 	e.draw_set_transform(Vector2.ZERO, a + PI / 2, Vector2.ONE * Player.SPR * 1.15)
 	var t := _pic("people/marsh/halla%s.png" % ("-" + pose if pose != "" else ""))
 	Hits.lay(t, Vector2.ZERO, a + PI / 2, Vector2.ONE * Player.SPR * 1.15, Vector2(71, 72))

@@ -447,7 +447,7 @@ func _draw() -> void:
 
 ## Torn out: a stump of the post, and water through the hole.
 func _broken(p: Vector2) -> void:
-	draw_circle(p + Vector2(3, 5), 24, Color(0, 0, 0, .4))
+	Shade.disc(self, p + Vector2(3, 5), 24)
 	draw_circle(p, 22, Archive.STONE.darkened(.5))
 	draw_circle(p, 14, Color("#0d1a20"))
 	for k in 6:
@@ -460,7 +460,7 @@ func _broken(p: Vector2) -> void:
 func _case(p: Vector2, u: float) -> void:
 	var s := at(MasterData.CASE)
 	var r := Rect2(p - s / 2 + Vector2(sin(Run.time * 70) * 4 * u, 0), s)
-	draw_rect(Rect2(r.position + Vector2(8, 16), r.size), Color(0, 0, 0, .45))
+	Shade.box(self, Rect2(r.position + Vector2(8, 16), r.size))
 	draw_rect(r, Archive.WOOD_D)
 	draw_rect(r.grow(-5), Color("#22170f"))
 	var x := 7.0
@@ -474,7 +474,7 @@ func _case(p: Vector2, u: float) -> void:
 
 ## Where he sat: a round table, a lamp that still burns, an open book.
 func _desk(p: Vector2) -> void:
-	draw_circle(p + Vector2(5, 9), 32, Color(0, 0, 0, .4))
+	Shade.disc(self, p + Vector2(5, 9), 32)
 	draw_circle(p, 32, Archive.WOOD_D)
 	draw_circle(p, 27, Archive.WOOD)
 	for sd in [-1, 1]:
@@ -531,7 +531,7 @@ static func draw_it(e: Enemy) -> void:
 	var robe := Color("#bfe9ff") if e.frozen > 0 else Color("#6f7f9a") if e.stun > 0 else Color("#21424c")
 	var skin := Color("#8fb5ac") if e.frozen <= 0 else Color("#d8f4ff")
 	if w.under: for k in 3: e.draw_arc(Vector2.ZERO, r * (1.25 + .16 * k + .05 * sin(t * 5 + k)), 0, TAU, 40, Color(.85, .97, 1, .6 - .17 * k), 5 - k, true)
-	else: e.draw_circle(Vector2(6, 11), r * 1.25, Color(0, 0, 0, .4))
+	else: Shade.disc(e, Vector2(6, 11), r * 1.25)
 	if low: for k in 6: e.draw_circle(Vector2.from_angle(k * 1.1 + 1) * r * (.9 + .3 * Effects.hh(k)), r * .34, Color(.35, .6, .68, .35))
 	e.draw_set_transform(Vector2.ZERO, a, Vector2.ONE * (.82 + .18 * out))
 	# the hem of his robe trails behind him in ribbons

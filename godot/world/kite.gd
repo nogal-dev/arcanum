@@ -463,7 +463,7 @@ func _draw() -> void:
 		# and the new ones, coiled and waiting for eleven years
 		for c in [[Vector2(66, -44), 17.0], [Vector2(98, -30), 14.0]]:
 			var o: Vector2 = n + c[0]
-			draw_circle(o + Vector2(4, 5), c[1] + 2, Color(0, 0, 0, .28), true, -1, true)
+			Shade.disc(self, o + Vector2(4, 5), c[1] + 2)
 			for r in range(int(c[1]), 3, -4):
 				draw_circle(o, r + 1.2, Color("#33281a"), true, -1, true)
 				draw_circle(o, r, Color("#c2a670") if (r / 4) % 2 else Color("#ab8f5c"), true, -1, true)

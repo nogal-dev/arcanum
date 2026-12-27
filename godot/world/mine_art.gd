@@ -6,7 +6,7 @@ class_name MineArt
 const PX := 64.0              # the pictures' pixels a square
 const K := DeepData.T / PX
 const CHAIN_PX := 100.0       # the chain's, two links of it, .52 squares long
-const SHADE := Color(0, 0, 0, .36)
+const SHADE := Color(0, 0, 0, Shade.TONE)
 
 static var _texs := {}
 static var _info := {}
@@ -27,7 +27,7 @@ static func info() -> Dictionary:
 static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size := 1.0, col := Color.WHITE, shade := Vector2.ZERO) -> void:
 	var t := tex(file)
 	Hits.lay(t, p, turn, Vector2.ONE * size * K)
-	if shade != Vector2.ZERO:
+	if shade != Vector2.ZERO and not Shade.tex(ci, t, Transform2D(turn, Vector2.ONE * size * K, 0, p + shade), Rect2(-t.get_size() / 2, t.get_size()), col.a):
 		ci.draw_set_transform(p + shade, turn, Vector2.ONE * size * K)
 		ci.draw_texture(t, -t.get_size() / 2, Color(SHADE, SHADE.a * col.a))
 	ci.draw_set_transform(p, turn, Vector2.ONE * size * K)

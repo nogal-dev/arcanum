@@ -200,7 +200,7 @@ static func _sag(half: float, h: float) -> PackedVector2Array:
 
 ## A pot over its fire, and bowls on a flat stone.
 func _pot(p: Vector2) -> void:
-	draw_circle(p + Vector2(5, 7), 23, Color(0, 0, 0, .28), true, -1, true)
+	Shade.disc(self, p + Vector2(5, 7), 23)
 	for i in 9:
 		var q := p + Vector2.from_angle(TAU * i / 9 + .2) * 21
 		draw_circle(q, 6.4, Color("#2f2c28"), true, -1, true)
@@ -229,7 +229,7 @@ func _steam(p: Vector2) -> void:
 
 ## A long upright slab, seen from above: its top edge, and the worn grass before it.
 func _wall(p: Vector2) -> void:
-	draw_rect(Rect2(p + Vector2(-64, -4), Vector2(134, 24)), Color(0, 0, 0, .26))
+	Shade.box(self, Rect2(p + Vector2(-64, -4), Vector2(134, 24)))
 	draw_rect(Rect2(p - Vector2(66, 12), Vector2(132, 24)), Color("#2c2a28"))
 	draw_rect(Rect2(p - Vector2(64, 10), Vector2(128, 20)), Color("#8d897f"))
 	draw_rect(Rect2(p - Vector2(64, 10), Vector2(128, 8)), Color("#a5a196"))
@@ -242,7 +242,7 @@ func _baskets(p: Vector2) -> void:
 		var row := i / 8
 		var q := p + Vector2((i % 8) * 15.5 - 54 + (row % 2) * 6, row * 15.0 - 15) + Vector2(sin(i * 7.0), cos(i * 5.0)) * 1.6
 		var old := 1 - i / 22.0
-		draw_circle(q + Vector2(2, 3), 7.4, Color(0, 0, 0, .25), true, -1, true)
+		Shade.disc(self, q + Vector2(2, 3), 7.4)
 		draw_circle(q, 7.4, Color("#2a2018"), true, -1, true)
 		draw_circle(q, 6.2, Color("#b08a52").lerp(Color("#8d8a84"), old), true, -1, true)
 		draw_circle(q, 4.6, Color("#c8503c").lerp(Color("#a7a49d"), minf(1, old * 1.5)) if i % 2 else Color("#e6dcc4").lerp(Color("#9b9890"), old), true, -1, true)

@@ -275,7 +275,7 @@ static func draw_stones(ci: CanvasItem, p: Vector2, k: float) -> void:
 	for i in 6:
 		var q := p + Vector2((i % 3 - 1) * 27, (i / 3 - .5) * 27) * k
 		var r := Rect2(q - Vector2(12.5, 12.5) * k, Vector2(25, 25) * k)
-		ci.draw_rect(Rect2(r.position + Vector2(3, 4), r.size), Color(0, 0, 0, .3))
+		Shade.box(ci, Rect2(r.position + Vector2(3, 4), r.size))
 		ci.draw_rect(r, Archive.STONE.darkened(.12 + .16 * Effects.hh(i * 3.1)))
 		ci.draw_rect(Rect2(r.position + Vector2(2, 2) * k, r.size - Vector2(7, 7) * k), Archive.STONE.lightened(.04 + .1 * Effects.hh(i * 5.7)))
 	for sd in [-1, 1]: ci.draw_line(p + Vector2(-42 * sd, -27) * k, p + Vector2(42 * sd, 27) * k, Archive.IRON_D, 4, true)
@@ -307,7 +307,7 @@ func _draw_gate(i: int) -> void:
 		var dir := Vector2.from_angle(ang)
 		var tip := hinge + dir * long
 		var side := dir.orthogonal()
-		draw_line(hinge + Vector2(5, 9), tip + Vector2(5, 9), Color(0, 0, 0, .35), 17)
+		Shade.line(self, hinge + Vector2(5, 9), tip + Vector2(5, 9), 17)
 		draw_line(hinge, tip, Archive.WOOD_D, 17)
 		draw_line(hinge + side * 2, tip + side * 2, Archive.WOOD, 10)
 		for q in 5: draw_line(hinge + dir * (long * (q + .6) / 5) - side * 8, hinge + dir * (long * (q + .6) / 5) + side * 8, Archive.IRON_D, 3)
@@ -325,7 +325,7 @@ func _draw_windlass(i: int) -> void:
 	# its chain, along the floor to the gate
 	draw_line(p + Vector2(0, 20), Vector2(p.x, ArchiveData.CANAL_BOX[1] * ArchiveData.T), Archive.IRON_D, 5)
 	for q in 7: draw_circle(p + Vector2(0, 26 + q * 15 + fmod(turn * 4, 15)), 3.4, Archive.IRON)
-	draw_circle(p + Vector2(4, 7), 26, Color(0, 0, 0, .4))
+	Shade.disc(self, p + Vector2(4, 7), 26)
 	draw_circle(p, 24, Archive.WOOD_D)
 	draw_circle(p, 19, Archive.WOOD)
 	draw_arc(p, 13, 0, TAU, 24, Archive.WOOD_D, 2, true)

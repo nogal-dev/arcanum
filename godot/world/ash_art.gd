@@ -24,7 +24,7 @@ static func put(ci: CanvasItem, n: String, p: Vector2, turn := 0.0, k := 1.0, ti
 	var t := pic(n)
 	var s := t.get_size() * 48.0 / float(_of(n)[0])
 	Hits.lay(t, p, turn, Vector2.ONE * k * 48.0 / float(_of(n)[0]))
-	if shade > 0:
+	if shade > 0 and not Shade.tex(ci, t, Transform2D(turn, Vector2.ONE * k, 0, p + Vector2(.7, 1) * shade), Rect2(-s / 2, s), tint.a):
 		ci.draw_set_transform(p + Vector2(.7, 1) * shade, turn, Vector2.ONE * k)
 		ci.draw_texture_rect(t, Rect2(-s / 2, s), false, Color(0, 0, 0, .3 * tint.a))
 	ci.draw_set_transform(p, turn, Vector2.ONE * k)

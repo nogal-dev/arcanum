@@ -52,7 +52,7 @@ static func _lay(ci: CanvasItem, path: String, p: Vector2, a: float, tone := Col
 	var t := _pic(path)
 	var box := Rect2(-t.get_size() * k / 2 + off, t.get_size() * k)
 	Hits.lay(t, p, a, Vector2.ONE * k, t.get_size() / 2 - off / k)
-	if tone.a >= .99:
+	if tone.a >= .99 and not Shade.tex(ci, t, Transform2D(a, p + Vector2(9, 12)), box):
 		ci.draw_set_transform(p + Vector2(9, 12), a)
 		ci.draw_texture_rect(t, box, false, Color(0, 0, 0, .3))
 	ci.draw_set_transform(p, a)
@@ -119,8 +119,9 @@ static func body(ci: CanvasItem, p: Vector2, a: float, k: Dictionary) -> void:
 	var out: float = k.get("out", 0.0)
 	var turn := a + PI / 2
 	var c := p + Vector2.from_angle(a + PI) * out * 46
-	ci.draw_set_transform(p + Vector2(8, 12), turn, Vector2(1, 1.1))
-	ci.draw_circle(Vector2.ZERO, 70, Color(0, 0, 0, .26), true, -1, true)
+	if not Shade.oval(ci, p + Vector2(8, 12), 70, 1.0, Vector2(1, 1.1), turn):
+		ci.draw_set_transform(p + Vector2(8, 12), turn, Vector2(1, 1.1))
+		ci.draw_circle(Vector2.ZERO, 70, Color(0, 0, 0, Shade.TONE), true, -1, true)
 	ci.draw_set_transform(Vector2.ZERO)
 	_legs(ci, c, turn, [Vector2(44, -20), Vector2(50, 14)] if bare else [Vector2(46, -30), Vector2(56, -4), Vector2(48, 20)], SIZE, k.get("step", 0.0), tone, dead)
 	_part(ci, "marsh/crab-bruised.webp" if k.get("hurt", false) else "marsh/crab.webp", Vector2(1.2, 1.75), c, turn, Vector2.ZERO, 0, SIZE, tone)

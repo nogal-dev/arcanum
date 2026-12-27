@@ -888,7 +888,7 @@ static func d_seen() -> bool: return _d().seen
 
 func _draw_bundle(p: Vector2) -> void:
 	var b := OpenDoor.beat()
-	draw_circle(p + Vector2(3, 5), 13, Color(0, 0, 0, .3))
+	Shade.disc(self, p + Vector2(3, 5), 13)
 	draw_circle(p, 13, Color("#2a1c12"))
 	draw_circle(p, 11.4, Color("#8a5a38"))
 	for i in 4: draw_line(p, p + Vector2.from_angle(i * 1.6 + .4) * 10, Color("#6a4226"), 2)

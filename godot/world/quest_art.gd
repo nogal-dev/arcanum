@@ -25,7 +25,7 @@ static func info() -> Dictionary:
 static func pic(ci: CanvasItem, file: String, p: Vector2, turn := 0.0, size: Variant = 1.0, col := Color.WHITE, shade := Vector2.ZERO) -> void:
 	var t := tex(file)
 	var s: Vector2 = (size if size is Vector2 else Vector2.ONE * float(size)) * K
-	if shade != Vector2.ZERO:
+	if shade != Vector2.ZERO and not Shade.tex(ci, t, Transform2D(turn, s, 0, p + shade), Rect2(-t.get_size() / 2, t.get_size()), col.a):
 		ci.draw_set_transform(p + shade, turn, s)
 		ci.draw_texture(t, -t.get_size() / 2, Color(SHADE, SHADE.a * col.a))
 	ci.draw_set_transform(p, turn, s)

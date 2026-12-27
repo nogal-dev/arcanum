@@ -363,6 +363,7 @@ func _process(dt: float) -> void:
 static func _pic(ci: CanvasItem, n: String, at: Vector2, a: float, k := 1.0, tone := Color.WHITE, shade := Vector2(5, 7)) -> void:
 	var t := Quarry.pic(n)
 	for low in ([true, false] if shade != Vector2.ZERO else [false]):
+		if low and Shade.tex(ci, t, Transform2D(a, Vector2.ONE * k * T / 64.0, 0, at + shade), Rect2(-t.get_size() / 2, t.get_size()), tone.a): continue
 		ci.draw_set_transform(at + (shade if low else Vector2.ZERO), a, Vector2.ONE * k * T / 64.0)
 		ci.draw_texture(t, -t.get_size() / 2, Color(0, 0, 0, .3 * tone.a) if low else tone)
 	ci.draw_set_transform(Vector2.ZERO)
@@ -392,7 +393,7 @@ func _draw_hill() -> void:
 	# (its shadow is as long as those of the other eight)
 	var shade := PackedVector2Array()
 	for i in 12: for by in [Vector2.ZERO, SecretData.SHADE]: shade.append(stone.p + by + Vector2.from_angle(TAU * i / 12) * Vector2(23, 15))
-	draw_colored_polygon(Geometry2D.convex_hull(shade), Color(0, 0, 0, .27))
+	Shade.shape(self, Geometry2D.convex_hull(shade))
 	QuarrySecrets._pic(self, "walker-%d" % (1 + int(stone.get("moved", 0.0) / 34.0) % 4), stone.p, deg_to_rad(SecretData.TURN), 1.0, Color.WHITE, Vector2.ZERO)
 	# the sheep
 	for s in flock: _one_sheep(s, 1.0, .92)
@@ -481,7 +482,7 @@ func _draw_room() -> void:
 	if not Artifacts.has("plumb"):
 		# from the roof, over the very middle, dead still
 		var p := QuarrySecrets.sq(SecretData.HANGS)
-		draw_circle(p + Vector2(5, 9), 9, Color(0, 0, 0, .4))
+		Shade.disc(self, p + Vector2(5, 9), 9)
 		ArtifactArt.draw(self, "plumb", p, 46.0, Run.time, 0.0)
 
 

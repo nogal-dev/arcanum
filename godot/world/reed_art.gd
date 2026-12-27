@@ -76,7 +76,7 @@ func _second() -> void:
 ## A stake, and the rope from it round whoever is tied there.
 func _tied(p: Vector2) -> void:
 	var c := p + Vector2(14, -16)
-	draw_circle(c + Vector2(3, 4), 7, Color(0, 0, 0, .3))
+	Shade.disc(self, c + Vector2(3, 4), 7)
 	draw_circle(c, 6.5, Color("#2b1c10"))
 	draw_circle(c, 5, Color("#8a6438"))
 	draw_circle(c, 2.4, Color("#6a4a28"))
@@ -142,7 +142,7 @@ func _draw_over() -> void:
 
 
 func _post(p: Vector2) -> void:
-	_high.draw_circle(p + Vector2(3, 4), 8, Color(0, 0, 0, .3))
+	Shade.disc(_high, p + Vector2(3, 4), 8)
 	_high.draw_circle(p, 6.4, Color("#2b1c10"))
 	_high.draw_circle(p, 4.8, Color("#8a6438"))
 	var at := p + Vector2(0, -11)

@@ -741,7 +741,7 @@ static func _glass(ci: CanvasItem, p: Vector2, i: int, a: float, size: float) ->
 func _twig(p: Vector2) -> void:
 	var a := p + Vector2(-44, 22)
 	var z := p + Vector2(46, -18)
-	draw_line(a + Vector2(4, 6), z + Vector2(4, 6), Color(0, 0, 0, .25), 9, true)
+	Shade.line(self, a + Vector2(4, 6), z + Vector2(4, 6), 9)
 	draw_line(a, z, Color("#2b1d12"), 10, true)
 	draw_line(a, z, Color("#6d4d30"), 6.6, true)
 	for b in 11:
@@ -752,7 +752,7 @@ func _twig(p: Vector2) -> void:
 
 
 func _shiny(p: Vector2) -> void:
-	draw_circle(p + Vector2(1.5, 2), 6.5, Color(0, 0, 0, .3), true, -1, true)
+	Shade.disc(self, p + Vector2(1.5, 2), 6.5)
 	draw_circle(p, 6.5, Color("#6b4a14"), true, -1, true)
 	draw_circle(p, 5.2, Color("#e8bf55"), true, -1, true)
 	draw_arc(p, 3.2, 0, TAU, 16, Color("#a87a24"), 1.2, true)

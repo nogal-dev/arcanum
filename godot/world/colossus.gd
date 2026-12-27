@@ -85,6 +85,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	var view := Colossus.new()
 	view.name = "Colossus"
 	view.z_index = 1
+	Shade.join(view)
 	zone.add_child(view)
 
 

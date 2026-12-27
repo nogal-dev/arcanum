@@ -344,6 +344,6 @@ static func draw_stones(ci: CanvasItem) -> void:
 	for s in stones:
 		var p: Vector2 = (s.from as Vector2).lerp(s.at, s.t)
 		var up := sin(s.t * PI) * 34
-		ci.draw_circle(p + Vector2(3, 5), 4, Color(0, 0, 0, .3))
+		Shade.disc(ci, p + Vector2(3, 5), 4)
 		ci.draw_circle(p - Vector2(0, up), 5.4, Color("#2a2620"))
 		ci.draw_circle(p - Vector2(1, up + 1), 4.2, Color("#a59a86"))

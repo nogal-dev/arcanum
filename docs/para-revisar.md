@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.156.2: las sombras no se suman
+
+**Qué trae:** donde se cruzan dos sombras del juego ya no se ve más oscuro. Vale para las criaturas, los brazos y piezas de los grandes (el Coloso, el gólem, el cangrejo, la forjamadre, el pájaro), las cabras y lo que se mueve, también cuando pasan junto a un objeto quieto.
+
+**Para verlo:** cualquier pelea con dos criaturas juntas, o el Coloso con un brazo en alto.
+
+**Lo que decidí yo:** casi todas las sombras que pone el juego tienen ahora el mismo tono; antes cada una llevaba el suyo. Algunos objetos girados, que nunca se mueven, conservan el que tenían.
+
+**Lo que me deja dudas:** las sombras pintadas en los mapas (casas, árboles, rocas) van dentro del dibujo del suelo, y la de una criatura que pasa por encima sí se les suma. También pueden sumarse las de dos objetos quietos que estén pegados. La gente lleva una sombra muy fina dentro de su propio dibujo, que tampoco se puede juntar.
+
 ## v0.156: «La primera», la segunda misión de Rimewater
 
 **Qué trae:** la aldea discute en el campanario a quién sacar primero del hielo, y eliges tú: Solveig, Yrsa o el carretero. Se abre el hielo de frente, alrededor de la persona, y cuando nada sujeta el bloque tiran entre todos. Puede despertar o morir, y las dos cosas se quedan para siempre.

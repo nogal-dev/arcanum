@@ -159,7 +159,7 @@ func _bell(p: Vector2) -> void:
 
 
 func _horn(p: Vector2) -> void:
-	draw_circle(p + Vector2(4, 6), 9, Color(0, 0, 0, .3), true, -1, true)
+	Shade.disc(self, p + Vector2(4, 6), 9)
 	draw_circle(p, 8, INK, true, -1, true)
 	draw_circle(p, 5.6, Color("#8a6844"), true, -1, true)
 	var pts := PackedVector2Array()
@@ -184,7 +184,7 @@ func _pile(p: Vector2, list: Array) -> void:
 
 static func thing(ci: CanvasItem, what: String, p: Vector2) -> void:
 	var box := func(size: Vector2, c: Color) -> void:
-		ci.draw_rect(Rect2(p - size / 2 + Vector2(4, 6), size), Color(0, 0, 0, .3))
+		Shade.box(ci, Rect2(p - size / 2 + Vector2(4, 6), size))
 		ci.draw_rect(Rect2(p - size / 2 - Vector2(2, 2), size + Vector2(4, 4)), INK)
 		ci.draw_rect(Rect2(p - size / 2, size), c)
 	match what:
@@ -235,7 +235,7 @@ func _long_stone(p: Vector2, a: float, red: float) -> void:
 		s.append(p + q * 1.03 + Vector2(6, 9))
 		o.append(p + q)
 		t.append(p + q * .74 - Vector2(3, 5))
-	draw_colored_polygon(s, Color(0, 0, 0, .35))
+	Shade.shape(self, s)
 	draw_colored_polygon(o, Color("#4b4442").lerp(Color("#8a3018"), red * .55))
 	draw_colored_polygon(t, Color("#675e5a").lerp(Color("#c04a1c"), red * .6))
 	draw_polyline(o + PackedVector2Array([o[0]]), INK, 2.6, true)

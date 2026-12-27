@@ -37,6 +37,7 @@ func _ready() -> void:
 		cf.z_index = spec[2]
 		add_child(cf)
 	add_child(Hits.Paint.new())
+	add_child(Shade.new())
 	var tl := TroubleLayer.new()
 	tl.name = "Troubles"
 	add_child(tl)

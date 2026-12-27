@@ -337,12 +337,12 @@ func _draw() -> void:
 			for q in 5:
 				var h := Effects.hh(p.x + q * 7)
 				var o := p + Vector2.from_angle(q * 2.4 + p.x) * (13 + 4.5 * q)
-				draw_circle(o + Vector2(2, 3), 6 + 3 * h, Color(0, 0, 0, .3))
+				Shade.disc(self, o + Vector2(2, 3), 6 + 3 * h)
 				draw_circle(o, 6 + 3 * h, Color("#3f8f86"))
 				draw_circle(o - Vector2(1, 1), 4 + 2 * h, Color("#9ff0dc"))
 			continue
 		_pool(self, p, 110, Color("#ffb14a"), lit if k.lit else 0.0)
-		draw_circle(p + Vector2(4, 5), 11, Color(0, 0, 0, .35))
+		Shade.disc(self, p + Vector2(4, 5), 11)
 		draw_circle(p, 10, Color("#4a3524"))
 		draw_circle(p, 6, Color("#2a1c12"))
 		if k.lit: _flame(self, p, 13, p.x)
@@ -351,7 +351,7 @@ func _draw() -> void:
 		var g: float = minf(1, s.age / .7)
 		var dry: float = clampf(1 - s.left / 12.0, 0, 1)
 		var c := Color("#8a9a4a").lerp(Color("#7a6238"), .3 + .7 * dry)
-		draw_circle(s.p + Vector2(4, 5), 11 * g, Color(0, 0, 0, .3))
+		Shade.disc(self, s.p + Vector2(4, 5), 11 * g)
 		for q in 5: draw_line(s.p, s.p + Vector2.from_angle(q * TAU / 5 + .4) * 19 * g, c.darkened(.25), 5, true)
 		draw_circle(s.p, 9 * g, c)
 		draw_circle(s.p, 5 * g, c.lightened(.25))
@@ -410,7 +410,7 @@ func _draw_camp(lit: float) -> void:
 			var a := q * TAU / 22
 			var h := Effects.hh(q * 3.7 + p.x)
 			var o := p + Vector2.from_angle(a) * (HearthData.RING - 8)
-			draw_circle(o + Vector2(3, 5), (12 + 3 * h) * up, Color(0, 0, 0, .3))
+			Shade.disc(self, o + Vector2(3, 5), (12 + 3 * h) * up)
 			draw_circle(o, (12 + 3 * h) * up, Color("#6f6256").darkened(.15 * h))
 			draw_circle(o - Vector2(2, 3), (8 + 2 * h) * up, Color("#94836f").lerp(Color("#e0b070"), .3 * bright))
 	if camp.els.has("water"):

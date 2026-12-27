@@ -116,7 +116,7 @@ func _draw_skin() -> void:
 ## Its soft shadow on the ground, and while it drinks its tongue on the light.
 func _draw() -> void:
 	if e == null: return
-	Lamps.Glow.halo(self, Vector2(3, 5), side() * .52, Color(0, 0, 0, .5 * e.fade))
+	Shade.soft(self, Vector2(3, 5), side() * .52, e.fade)
 	Lamps.Glow.halo(self, Vector2.ZERO, side() * .75, Color(Lamps.tint(e.drank), .2 * e.fade))
 	if e.drinking < 0 or not (Cellar.on(Run.zone) or Lamps.w.lit.has(e.drinking)): return
 	var to: Vector2 = (Cellar.mouth(e.drinking, e) if Cellar.on(Run.zone) else Lamps.w.at[e.drinking] + Vector2(0, 5)) - e.position

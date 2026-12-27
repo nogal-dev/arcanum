@@ -343,7 +343,7 @@ func _draw_above() -> void:
 	if P.distance_to(q) < 1300:
 		# the post, seen from above, leans over the lava: its foot on the bank, and its rings one after another down to it
 		var u := Vector2(.35, .94)
-		draw_line(q + Vector2(6, 6), q + u * 152 + Vector2(6, 6), Color(0, 0, 0, .35), 13, true)
+		Shade.line(self, q + Vector2(6, 6), q + u * 152 + Vector2(6, 6), 13)
 		draw_line(q, q + u * 150, Color("#17120f"), 14, true)
 		draw_line(q, q + u * 150, Color("#5a5450"), 9, true)
 		draw_line(q - Vector2(1.6, 0), q + u * 150 - Vector2(1.6, 0), Color("#8a827c"), 2, true)
@@ -388,7 +388,7 @@ func _draw_below() -> void:
 	# what hangs behind the door
 	if not d.bellows:
 		var n := Smoke.sq(SmokeData.NAIL)
-		draw_circle(n + Vector2(4, 5), 15, Color(0, 0, 0, .28), true, -1, true)
+		Shade.disc(self, n + Vector2(4, 5), 15)
 		ArtifactArt.draw(self, "bellows", n, 40, 0.0, 0.0)
 	var f := Smoke.sq(SmokeData.FIRST)
 	_stake(f, true, .15, false)

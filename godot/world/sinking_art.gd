@@ -247,7 +247,7 @@ func _draw_plate(k: Dictionary) -> void:
 
 func _draw_pole(p: Vector2, a: float) -> void:
 	var u := Vector2.from_angle(a + .7)
-	draw_line(p + u * 10 + Vector2(3, 4), p + u * 92 + Vector2(3, 4), Color(0, 0, 0, .3), 6)
+	Shade.line(self, p + u * 10 + Vector2(3, 4), p + u * 92 + Vector2(3, 4), 6)
 	draw_line(p + u * 10, p + u * 92, Color("#2b1c10"), 6.4, true)
 	draw_line(p + u * 11, p + u * 91, Color("#8a6438"), 3.6, true)
 	_lantern(self, p + u * 98, false)

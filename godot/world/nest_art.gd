@@ -24,6 +24,7 @@ static func lay(zone: Zone) -> void:
 	v._low = v._layer(1, v._draw_low)
 	v._front = v._layer(3, v._draw_front)
 	v._mum = v._layer(3, v._draw_mum)
+	for n in [v._low, v._mum]: Shade.join(n)
 	v._high = v._layer(6, v._draw_high)
 
 
@@ -221,7 +222,7 @@ func _him() -> void:
 	p += Vector2.from_angle(f) * BODY * S
 	var tint := Color(.75, .92, 1) if e.frozen > 0 else Color.WHITE
 	var sway := .07 * sin(Run.time * 6) if not held and e.velocity.length() > 22 else 0.0
-	_low.draw_circle(e.position + Vector2(7, 10), 36, Color(0, 0, 0, .26), true, -1, true)
+	Shade.disc(_low, e.position + Vector2(7, 10), 36)
 	Hits.begin(e, e.position)
 	AshArt.put(_low, "crag/lord-" + _stance(), p, f + PI / 2 + sway, 1.0, tint)
 	for i in 2:
@@ -259,7 +260,7 @@ func _lies(p: Vector2, f: float, d: Dictionary) -> void:
 
 ## One of Hesper's, with its cloth; hot, or not.
 static func basket(ci: CanvasItem, p: Vector2, hot: bool) -> void:
-	ci.draw_circle(p + Vector2(3, 5), 17, Color(0, 0, 0, .28), true, -1, true)
+	Shade.disc(ci, p + Vector2(3, 5), 17)
 	ci.draw_circle(p, 17, Color("#2a1c10"), true, -1, true)
 	ci.draw_circle(p, 15, Color("#a97f48"), true, -1, true)
 	for i in 14: ci.draw_line(p + Vector2.from_angle(i * TAU / 14) * 11, p + Vector2.from_angle(i * TAU / 14 + .16) * 15, Color("#7b5a30"), 2, true)
@@ -286,6 +287,11 @@ static func _on(q: Vector2) -> Vector2: return sq(NestData.MUM) + q.rotated(Nest
 
 ## One of her pieces: which, where its joint is (from its middle), where that goes on her, and how far it is turned on it.
 func _part(n: String, joint: Vector2, at: Vector2, turn := 0.0, tint := Color.WHITE, off := Vector2.ZERO, k := 1.0) -> void:
+	if tint == Color.BLACK:      # (her shadow: whole, however many pieces she is made of)
+		var t := AshArt.pic("crag/mum" + n)
+		var s := t.get_size() * 48.0 / float(AshArt._of("crag/mum" + n)[0])
+		Shade.tex(_mum, t, Transform2D(NestData.MUM_LOOKS + PI / 2 + turn, Vector2.ONE * NestData.MUM_K * k, 0, _on(at - joint.rotated(turn) * k) + off), Rect2(-s / 2, s))
+		return
 	AshArt.put(_mum, "crag/mum" + n, _on(at - joint.rotated(turn) * k) + off, NestData.MUM_LOOKS + PI / 2 + turn, NestData.MUM_K * k, tint)
 
 
@@ -305,13 +311,13 @@ func _draw_mum() -> void:
 		AshArt.put(_mum, "crag/shackle-closed", foot, _hip().angle_to_point(foot) + PI / 2, 1.05)
 	if open < .06:
 		var lies := "lies-%s-%s" % ["hunched" if chained else "watching", look]
-		_part(lies, Vector2.ZERO, Vector2.ZERO, 0, Color(0, 0, 0, .26), Vector2(12, 18))
+		_part(lies, Vector2.ZERO, Vector2.ZERO, 0, Color(0, 0, 0, 1), Vector2(12, 18))
 		var breath := 1 + (.012 * sin(Run.time * 1.1) if Nest.breath() > 0 else 0.0)
 		AshArt.put(_mum, "crag/mum" + lies, sq(NestData.MUM), NestData.MUM_LOOKS + PI / 2, NestData.MUM_K * breath)
 	else:
 		var c := Vector2(0, neck + 1.7)      # (the middle of her body, so that her neck stays where it was)
 		for shade in [true, false]:
-			var tint := Color(0, 0, 0, .2) if shade else Color.WHITE
+			var tint := Color(0, 0, 0, 1) if shade else Color.WHITE
 			var off := Vector2(16, 24) if shade else Vector2.ZERO
 			_part("tail-" + look, Vector2(0, -1.35), c + Vector2(0, 1.5), 0, tint, off)
 			for side in [-1, 1]:
@@ -377,7 +383,7 @@ func _net_low() -> void:
 		var glow := .5 + .3 * sin(Run.time * 3)
 		_low.draw_arc(c, 26, 0, TAU, 30, Color("#ffe9a8", glow), 2.4, true)
 	elif k.step in ["back", "comes", "waits", "hops", "trusts", "flees"]:
-		_low.draw_circle(c + Vector2(1.5, 2), 6.5, Color(0, 0, 0, .3), true, -1, true)
+		Shade.disc(_low, c + Vector2(1.5, 2), 6.5)
 		_low.draw_circle(c, 6.5, Color("#6b4a14"), true, -1, true)
 		_low.draw_circle(c, 5.2, Color("#e8bf55"), true, -1, true)
 	elif k.step == "net":
@@ -385,7 +391,7 @@ func _net_low() -> void:
 		if t < 3.4: AshArt.put(_low, "crag/chick-net", k.at + (Vector2(sin(Run.time * 30), cos(Run.time * 24)) * 3 * maxf(0, 1 - t / 2.6)), k.face + PI / 2, 1.15 + .5 * maxf(0, 1 - t * 5))
 		else:
 			var p: Vector2 = k.at
-			_low.draw_circle(p + Vector2(4, 6), 25, Color(0, 0, 0, .28), true, -1, true)
+			Shade.disc(_low, p + Vector2(4, 6), 25)
 			_low.draw_circle(p, 25, Color("#2a1f14"), true, -1, true)
 			_low.draw_circle(p, 22, Color("#9a7f55"), true, -1, true)
 			for i in 5: _low.draw_line(p + Vector2(-14 + i * 7, -16), p + Vector2(-9 + i * 5, 17), Color("#7a6240"), 2, true)

@@ -473,13 +473,13 @@ func _draw() -> void:
 		else: _draw_raft(q)
 	for l in f.lamps:
 		var p := at(l)
-		draw_circle(p + Vector2(3, 5), 10, Color(0, 0, 0, .4))
+		Shade.disc(self, p + Vector2(3, 5), 10)
 		draw_circle(p, 10, IRON_D)
 		draw_circle(p, 7, Color("#ffc873"))
 		draw_circle(p, 3.5, Color("#fff4d0"))
 	var p := at(f.waystone)
 	var awake: bool = _d().way.get("zone", "") == Run.zone.id
-	draw_circle(p + Vector2(4, 6), 24, Color(0, 0, 0, .4))
+	Shade.disc(self, p + Vector2(4, 6), 24)
 	draw_circle(p, 24, STONE.darkened(.35))
 	draw_circle(p, 18, STONE)
 	draw_arc(p, 11, 0, TAU, 24, Color("#bfe4ff") if awake else IRON_D, 3, true)
@@ -498,7 +498,7 @@ func _draw_raft(q: Dictionary) -> void:
 	var bob := Vector2(0, 2.0 * sin(Run.time * 1.5 + q.home.y)) if r.level > .3 and r.ice <= 0 else Vector2.ZERO
 	var s: Vector2 = q.size * up
 	var c: Vector2 = q.p + bob
-	draw_rect(Rect2(c - s / 2 + Vector2(6, 9), s), Color(0, 0, 0, .35))
+	Shade.box(self, Rect2(c - s / 2 + Vector2(6, 9), s))
 	draw_rect(Rect2(c - s / 2, s), WOOD_D)
 	for i in 5:
 		var b := Rect2(c - s / 2 + Vector2(4, 4 + i * (s.y - 4) / 5), Vector2(s.x - 8, (s.y - 4) / 5 - 4))
@@ -516,7 +516,7 @@ func _draw_fallen(q: Dictionary) -> void:
 	var c: Vector2 = q.p + (Vector2(0, 2.0 * sin(Run.time * 1.5 + q.home.x)) if wet else Vector2.ZERO)
 	var s: Vector2 = q.size
 	var b := Rect2(c - s / 2, s)
-	draw_rect(Rect2(b.position + Vector2(6, 10), s), Color(0, 0, 0, .35))
+	Shade.box(self, Rect2(b.position + Vector2(6, 10), s))
 	draw_rect(b, WOOD_D)
 	draw_rect(b.grow(-3), WOOD)
 	draw_rect(b.grow(-11), WOOD_D.darkened(.25))
@@ -545,7 +545,7 @@ func _draw_wheel(p: Vector2, r: Dictionary) -> void: _draw_wheel_on(self, p, r)
 
 
 static func _draw_wheel_on(ci: CanvasItem, p: Vector2, r: Dictionary) -> void:
-	ci.draw_circle(p + Vector2(4, 7), 27, Color(0, 0, 0, .4))
+	Shade.disc(ci, p + Vector2(4, 7), 27)
 	ci.draw_circle(p, 25, IRON_D)
 	ci.draw_arc(p, 21, 0, TAU, 32, IRON, 6, true)
 	for k in 4:
@@ -563,10 +563,10 @@ static func _draw_wheel_on(ci: CanvasItem, p: Vector2, r: Dictionary) -> void:
 
 func _draw_bell(p: Vector2) -> void:
 	var sway: float = 5 * sin(w.bell * 9) * exp(-w.bell * 1.4)
-	draw_line(p + Vector2(-30, 4), p + Vector2(30, 4), Color(0, 0, 0, .35), 12)
+	Shade.line(self, p + Vector2(-30, 4), p + Vector2(30, 4), 12)
 	draw_line(p + Vector2(-30, 0), p + Vector2(30, 0), WOOD_D, 11)
 	for x in [-30, 30]: draw_circle(p + Vector2(x, 0), 9, WOOD)
-	draw_circle(p + Vector2(sway + 3, 6), 19, Color(0, 0, 0, .3))
+	Shade.disc(self, p + Vector2(sway + 3, 6), 19)
 	draw_circle(p + Vector2(sway, 0), 19, BRASS.darkened(.45))
 	draw_circle(p + Vector2(sway, 0), 14, BRASS)
 	draw_circle(p + Vector2(sway * .5 - 3, -4), 6, BRASS.lightened(.35))
@@ -586,7 +586,7 @@ func _draw_bar(b: Rect2, up: bool) -> void:
 
 ## What the scholar who never came back left on the high shelf.
 func _draw_satchel(p: Vector2) -> void:
-	draw_rect(Rect2(p + Vector2(-15, -9), Vector2(34, 26)), Color(0, 0, 0, .35))
+	Shade.box(self, Rect2(p + Vector2(-15, -9), Vector2(34, 26)))
 	draw_rect(Rect2(p + Vector2(-18, -13), Vector2(34, 26)), Color("#5c3d26"))
 	draw_rect(Rect2(p + Vector2(-18, -13), Vector2(34, 12)), Color("#7a5434"))
 	draw_rect(Rect2(p + Vector2(-4, -4), Vector2(6, 8)), BRASS)

@@ -188,7 +188,7 @@ func _draw_it() -> void:
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]
 	var ec := Color(MagicData.ELEMENTS[a.el].c)
-	draw_circle(Vector2(3, 4), r, Color(0, 0, 0, .4))
+	Shade.disc(self, Vector2(3, 4), r)
 	var up := Vector2(-4, -26) * Artifacts.lift(self)
 	draw_circle(up, r, Color("#bfe9ff") if frozen > 0 else (Color("#9a94b8") if stun > 0 else Color(def.c)))
 	draw_arc(up, r, 0, TAU, 32, ec, 2.0 if tier == "normal" else 4.0, true)
@@ -218,7 +218,7 @@ func _draw_person() -> void:
 	if def.get("hidden", false) and hidden_t >= 0: a = .14
 	var s := Player.SPR * (1.3 if tier == "elite" else 1.0)
 	var up := Artifacts.lift(self)
-	if up > 0: draw_circle(Vector2(3, 4), r * .9, Color(0, 0, 0, .35 * a), true, -1, true)
+	if up > 0: Shade.disc(self, Vector2(3, 4), r * .9, a)
 	draw_set_transform(Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s)
 	var pic := _picture()
 	draw_texture(pic, Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))

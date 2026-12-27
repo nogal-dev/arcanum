@@ -469,7 +469,7 @@ func _shop() -> void:
 	_tray(d)
 	var a := Vector2(GlassData.PIPE * TT, y)
 	var b := Vector2(GlassData.START * TT + 4, y)
-	draw_line(a + Vector2(5, 10), b + Vector2(5, 10), Color(0, 0, 0, .28), 9)
+	Shade.line(self, a + Vector2(5, 10), b + Vector2(5, 10), 9)
 	for x in TRESTLES: QuestArt.pic(self, "rest", Vector2(x * TT, y), PI / 2, 1.15, Color.WHITE, Vector2(4, 6))
 	# the pipe (it stays on its trestles when the glass is off it)
 	draw_line(a, b, INK, 9)
@@ -528,7 +528,7 @@ func _piece(y: float, d: Dictionary) -> void:
 	out.append_array(back)
 	var dark := PackedVector2Array()
 	for p in out: dark.append(p + Vector2(5, 9))
-	draw_colored_polygon(dark, Color(0, 0, 0, .28))
+	Shade.shape(self, dark)
 	# three layers: its edge, its body, and the light along its back
 	for layer in [[1.0, .34, 0.0], [.84, 0.0, -.03], [.46, -.32, -.2]]:
 		for i in N:

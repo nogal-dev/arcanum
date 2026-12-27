@@ -22,8 +22,9 @@ static func _pic(ci: CanvasItem, n: String, at: Vector2, a: float, k := 1.0, ton
 	Hits.lay(t, at, a, Vector2.ONE * k * T / 64.0)
 	for pass_ in (2 if shade != Vector2.ZERO else 1):
 		var low := shade != Vector2.ZERO and pass_ == 0
+		if low and Shade.tex(ci, t, Transform2D(a, Vector2.ONE * k * T / 64.0, 0, at + shade), Rect2(-t.get_size() / 2, t.get_size()), tone.a): continue
 		ci.draw_set_transform(at + (shade if low else Vector2.ZERO), a, Vector2.ONE * k * T / 64.0)
-		ci.draw_texture(t, -t.get_size() / 2, Color(0, 0, 0, .32 * tone.a) if low else tone)
+		ci.draw_texture(t, -t.get_size() / 2, Color(0, 0, 0, Shade.TONE * tone.a) if low else tone)
 	ci.draw_set_transform(Vector2.ZERO)
 
 
@@ -42,8 +43,9 @@ static func _limb(ci: CanvasItem, x: Transform2D, side: int, to: Vector2, hand: 
 	Hits.lay(t, x * from, x.get_rotation() + turn, Vector2(1 + .16 * up, far) * SIZE * T / 64.0, t.get_size() / 2 + pivot)
 	for low in [true, false]:
 		var at := x * from + (Vector2(5, 7) * (1.2 + 2.4 * up) if low else Vector2.ZERO)
+		if low and Shade.tex(ci, t, Transform2D(x.get_rotation() + turn, Vector2(1 + .16 * up, far) * SIZE * T / 64.0, 0, at), Rect2(-t.get_size() / 2 - pivot, t.get_size())): continue
 		ci.draw_set_transform(at, x.get_rotation() + turn, Vector2(1 + .16 * up, far) * SIZE * T / 64.0)
-		ci.draw_texture(t, -t.get_size() / 2 - pivot, Color(0, 0, 0, .32) if low else TONE)
+		ci.draw_texture(t, -t.get_size() / 2 - pivot, Color(0, 0, 0, Shade.TONE) if low else TONE)
 	ci.draw_set_transform(Vector2.ZERO)
 
 

@@ -964,6 +964,7 @@ func _piece(n: String, at: Vector2, out: float, size := Vector2.ONE, shade := Ve
 	var t := pic(n)
 	var k := QuarryData.T / 64.0
 	for pass_ in 2:
+		if pass_ == 0 and Shade.tex(self, t, Transform2D(out - PI / 2, size * k, 0, at + shade), Rect2(-t.get_size() / 2, t.get_size())): continue
 		draw_set_transform(at + (shade if pass_ == 0 else Vector2.ZERO), out - PI / 2, size * k)
 		draw_texture(t, -t.get_size() / 2, Color(0, 0, 0, .3) if pass_ == 0 else Color.WHITE)
 	draw_set_transform(Vector2.ZERO)

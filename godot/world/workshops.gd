@@ -444,7 +444,7 @@ func _wheel(w: Dictionary) -> void:
 		return
 	# the box, with a slot where the gear's teeth go by
 	var box := Rect2(-.5 * S, -1.5 * S, S, .56 * S)
-	draw_rect(Rect2(box.position + Vector2(5, 7), box.size), Color(0, 0, 0, .3), true, -1, true)
+	Shade.box(self, Rect2(box.position + Vector2(5, 7), box.size))
 	_plank(box, Color("#7d5832"))
 	for y in [.33, .67]: draw_line(box.position + Vector2(2, box.size.y * y), box.position + Vector2(box.size.x - 2, box.size.y * y), Color(ink, .55), 1.2, true)
 	for x in [.0, 1.0]:                                     # (its iron corners)

@@ -504,7 +504,7 @@ func _cloth() -> void:
 		var q := a.lerp(b, (i + 1) / float(n))
 		draw_line(p, q, Color("#c8503c", .9) if i % 2 else Color("#f2ead8", .9), 9)
 	for p in [a, b]:
-		draw_circle(p + Vector2(3, 4), 8, Color(0, 0, 0, .3), true, -1, true)
+		Shade.disc(self, p + Vector2(3, 4), 8)
 		draw_circle(p, 8, Color("#241a11"), true, -1, true)
 		draw_circle(p, 6, Color("#a8743f"), true, -1, true)
 		draw_circle(p - Vector2(1.5, 1.5), 2.6, Color("#d8a468"), true, -1, true)
@@ -516,7 +516,7 @@ func _basket(p: Vector2, high: bool) -> void:
 	if high:
 		draw_line(p + Vector2(-54, -8), p + Vector2(54, -8), Color("#1c1712"), 15, true)
 		draw_line(p + Vector2(-52, -8), p + Vector2(52, -8), Color("#7a5530"), 10, true)
-	draw_circle(p + Vector2(5, 8), 30, Color(0, 0, 0, .3), true, -1, true)
+	Shade.disc(self, p + Vector2(5, 8), 30)
 	draw_circle(p, 30, Color("#1c1712"), true, -1, true)
 	draw_circle(p, 27.5, Color("#a67f45"), true, -1, true)
 	for i in 22:
