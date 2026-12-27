@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cgn3k7ypfp6cc"
-path="res://.godot/imported/ivo-walk2.png-ab60b525065a9b4d8837099da3665a9b.ctex"
+uid="uid://gowywx0exdom"
+path="res://.godot/imported/ring.webp-d1372c4c10218aa8ed33819433319996.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/calma/ivo-walk2.png"
-dest_files=["res://.godot/imported/ivo-walk2.png-ab60b525065a9b4d8837099da3665a9b.ctex"]
+source_file="res://assets/crag/ring.webp"
+dest_files=["res://.godot/imported/ring.webp-d1372c4c10218aa8ed33819433319996.ctex"]
 
 [params]
 

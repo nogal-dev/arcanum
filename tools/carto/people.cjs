@@ -85,7 +85,6 @@ const CALMA = [
   ['dagny', { t: 'npcMarshFolkTop', sex: 'f', age: 'old', tcol: 'blue' }], ['tove', { t: 'npcQuarrymanTop', sex: 'f', age: 'mature', qcap: 'scarfOchre', hairs: 'bun', tcol: 'blue' }],
   ['ansgar', { t: 'npcQuarrymanTop', qcap: 'none', beard: 'big', hairc: 'blond', tcol: 'ochre' }], ['brill', { t: 'npcQuarrymanTop', sex: 'f', age: 'young', qcap: 'none', hairs: 'bun', hairc: 'black', tcol: 'green' }],
   // the one who holds the chain, up in the nest (v0.145)
-  ['ivo', { t: 'npcQuarrymanTop', age: 'old', qcap: 'none', beard: 'big', hairc: 'white', tcol: 'grey' }],
 ];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],

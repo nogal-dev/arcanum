@@ -261,7 +261,7 @@ static func fell(e: Enemy) -> void:
 	begin()
 	d.ivo = "fell"
 	d.at = [e.position.x, e.position.y]
-	d.face = w.face
+	d.face = w.e.position.angle_to_point(sq(NestData.ANCHOR)) if w.e != null else w.face      # (dragged toward her)
 	w.hold = 0.0
 	Run.TE.clear()
 	Run.PR = Run.PR.filter(func(p): return p.get("team", "") != "enemy")
@@ -778,7 +778,13 @@ func _process(_dt: float) -> void: queue_redraw()
 func _draw() -> void:
 	if not on() or get_parent() != Run.zone or Run.quiet or Run.P == null: return
 	var p := Run.P.position
-	if w.say != "": TroubleLayer.bubble_on(self, p + Vector2(0, -40), w.say, minf(1, w.say_t * 5))
+	if w.say != "":
+		TroubleLayer.bubble_on(self, p + Vector2(0, -40), w.say, minf(1, w.say_t * 5))
+		# what was in his hand, from close up
+		if w.say == T(NestWords.HAND):
+			var k := minf(1, w.say_t * 3)
+			draw_circle(p + Vector2(0, 92), 46 * k, Color(1, .93, .75, .16 * k), true, -1, true)
+			AshArt.put(self, "crag/ringclose", p + Vector2(0, 92), .25, 1.7 * k, Color(1, 1, 1, k))
 	elif Run.talk_to.begins_with("nest:"): Look.wtext(self, Look.BODY, 14, T(prompt(Run.talk_to)).format({"key": Controls.prompt("interact")}), p + Vector2(0, 54), Color("#ffd76a"))
 	if not w.trap.is_empty() and w.trap.step == "back": Look.wtext(self, Look.BODY, 15, T(NestWords.STEP_BACK), p + Vector2(0, 78), Color("#fff3c4"))
 	if w.work or w.k > 0 and _d().plan != "":

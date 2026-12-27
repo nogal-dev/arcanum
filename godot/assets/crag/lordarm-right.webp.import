@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://dw8livynde4ib"
-path="res://.godot/imported/ivo-throw2.png-46d3699e628d18a98cd200b48c00d9ae.ctex"
+uid="uid://218xfym2djhk"
+path="res://.godot/imported/lordarm-right.webp-f8ce3d0535f21921d97e5e2bc060244f.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/calma/ivo-throw2.png"
-dest_files=["res://.godot/imported/ivo-throw2.png-46d3699e628d18a98cd200b48c00d9ae.ctex"]
+source_file="res://assets/crag/lordarm-right.webp"
+dest_files=["res://.godot/imported/lordarm-right.webp-f8ce3d0535f21921d97e5e2bc060244f.ctex"]
 
 [params]
 

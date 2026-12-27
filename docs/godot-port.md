@@ -157,6 +157,8 @@ v0.147.2: the mother in the Cartographer's art (v1104 or newer: `pieces.cjs ... 
 
 v0.148: the sled and the Galecrag's last secrets (`world/sled.gd`, `gale_secrets.gd`). `Sled.carry` moves you along the gully the way `Tide.sail` does with a boat (its line and rocks come with the map, `gully` in `crag.py`); `Sled.line` is where a good hand would steer, for Wren and for the tests. `Peaks.carried` is the leap with the wind; a `hop` may now say how `long` it lasts. `GaleSecrets.on_map` cuts the watchman's hut into the heights before the zone is built. `on_cloud.gdshader` draws only where there is cloud. `Artifacts.peered()` moves the camera; the tiles load by what is seen.
 
+v0.148.1: Ivo in the Cartographer's art (v1105 and v1107: `pieces.cjs ... lord lordarm ring ringclose`). `NestArt.SHOULDERS` says where each arm goes on each stance, and `_fist` where the chain goes on.
+
 v0.144.1: the Cinder Road's final art. `AshArt` lays the pieces of `godot/assets/ash/` by their middle, with a shadow of their own outline, and cuts a stretch out of what was drawn along a line of the map (a wall going up, a root that drinks). The Guardian's leaves are two pieces hinged at its shoulders. The spouts' mouths are a little narrower than before, and `SpoutData.NEAR` makes up for it. The valley's gate is laid by the game over the lava, up or down.
 
 v0.144.2: the bird of wind and her mirrors. `AshArt` takes pieces from any folder that has its `pieces.json` ("crag/stand"); a mirror's glass looks to the south of its picture, so it is turned by where its light goes less a quarter turn.

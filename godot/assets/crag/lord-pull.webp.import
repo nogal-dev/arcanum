@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://cy3gnrdf55k8y"
-path="res://.godot/imported/ivo-walk3.png-e028da31485afe157b7c5c65560706d7.ctex"
+uid="uid://fhcm7jvpuoec"
+path="res://.godot/imported/lord-pull.webp-71e32361717d65b3635a7de2eb0b6d49.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/calma/ivo-walk3.png"
-dest_files=["res://.godot/imported/ivo-walk3.png-e028da31485afe157b7c5c65560706d7.ctex"]
+source_file="res://assets/crag/lord-pull.webp"
+dest_files=["res://.godot/imported/lord-pull.webp-71e32361717d65b3635a7de2eb0b6d49.ctex"]
 
 [params]
 

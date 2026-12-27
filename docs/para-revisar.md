@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.148.1: Ivo, en el arte del Cartógrafo
+
+**Qué trae:** el Señor de la tempestad ya es el hombre de La Calma que fue, con la cadena metida en los brazos, y el anillo se ve de cerca al abrirle la mano.
+
+**Para verlo:** F1, «El nido»: la pelea, la mano y lo que viene después.
+
+**Lo que decidí yo:** cuando ella tira, se echa hacia atrás con los dos brazos por delante. Con las manos libres, la cadena le lleva un brazo hacia atrás. Al morir queda siempre hacia ella, y el montón de piedras es ahora tan largo como él.
+
 ## v0.148: el trineo y los últimos cuatro secretos del Risco
 
 **Qué trae:** con esto el Risco del Vendaval tiene hechas todas sus misiones y sus cinco secretos.
@@ -34,7 +42,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que decidí yo:** es gris ceniza mientras lleva la cadena y blanca en cuanto la sueltas. Mide unas 18 casillas de punta a punta con las alas abiertas, y echada cabe entera en su nido. El grillete está sobre los tablones de la entrada.
 
-**De prestado:** Ivo sigue siendo provisional.
+**De prestado:** Ivo; llegó en la v0.148.1.
 
 ## v0.147.1: el nido, en el arte del Cartógrafo
 

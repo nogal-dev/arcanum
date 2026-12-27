@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bliwtdbpe4177"
-path="res://.godot/imported/ivo-pick1.png-13eb26c076a84ed3e095da77016682e2.ctex"
+uid="uid://bgaiao4pjs8si"
+path="res://.godot/imported/lord-fallen.webp-b08d2234a3ad8127571675f5f9ac988c.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/calma/ivo-pick1.png"
-dest_files=["res://.godot/imported/ivo-pick1.png-13eb26c076a84ed3e095da77016682e2.ctex"]
+source_file="res://assets/crag/lord-fallen.webp"
+dest_files=["res://.godot/imported/lord-fallen.webp-b08d2234a3ad8127571675f5f9ac988c.ctex"]
 
 [params]
 

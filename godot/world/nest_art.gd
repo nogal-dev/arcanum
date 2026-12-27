@@ -5,7 +5,6 @@ extends Node2D
 
 const S := NestData.T
 const INK := Color("#22262c")
-static var _pics := {}
 var _ring: Node2D        # what never moves: the nest, and the chain down to the Spire's door
 var _low: Node2D
 var _front: Node2D
@@ -37,12 +36,13 @@ func _layer(z: int, f: Callable) -> Node2D:
 	return n
 
 
-func _process(_dt: float) -> void:
+func _process(dt: float) -> void:
 	if not _here(): return
 	var free := str(Nest.door_free())
 	if free != _had:
 		_had = free
 		_ring.queue_redraw()
+	_swing(dt)
 	for n in [_low, _mum, _high]: n.queue_redraw()
 	# (she flies: the same drawing, carried about whole)
 	var f := Storm.flight()
@@ -56,11 +56,6 @@ func _process(_dt: float) -> void:
 
 func _here() -> bool: return Nest.on() and is_same(Nest.w.zone, get_parent()) and Run.P != null
 static func _sees(p: Vector2, by := 1500.0) -> bool: return Run.P.position.distance_to(p) < by
-
-
-static func pic(n: String) -> Texture2D:
-	if not _pics.has(n): _pics[n] = load("res://assets/people/calma/%s.png" % n)
-	return _pics[n]
 
 
 # ---------------------------------------------------------------- the nest
@@ -130,9 +125,8 @@ static func _feather(ci: CanvasItem, p: Vector2, a: float, long: float, wide: fl
 ## Where his end of it is.
 static func _hand() -> Vector2:
 	var d := Nest._d()
-	if Nest.alive():
-		return Nest.w.e.position + Vector2.from_angle(Nest.w.face) * (30 if Nest.w.hold > 0 else 14) + (Vector2.from_angle(Nest.w.face).orthogonal() * -20 if Nest.w.hold <= 0 else Vector2.ZERO)
-	if d.ivo == "fell": return Vector2(d.at[0], d.at[1]) + Vector2.from_angle(float(d.get("face", 0.0))) * 38
+	if Nest.alive(): return _fist(0 if wrapf(Nest.w.e.position.angle_to_point(sq(NestData.ANCHOR)) - Nest.w.face, -PI, PI) < 0 else 1)
+	if d.ivo == "fell": return Vector2(d.at[0], d.at[1]) + Vector2(-.15, -1.62).rotated(float(d.get("face", 0.0)) + PI / 2) * S
 	return sq(NestData.CRACK) - (Vector2(.49, .71) * S if d.chain == "nailed" else Vector2.ZERO)
 
 
@@ -157,7 +151,10 @@ func _draw_low() -> void:
 	if not _here(): return
 	var d := Nest._d()
 	if _sees(sq(NestData.ANCHOR)):
-		if d.chain in ["", "nailed", "sold"]: _chain(_low, _between())
+		if d.chain in ["", "nailed", "sold"]:
+			var line := _between()
+			line.reverse()      # (from his hand, so that it is there that no link is missing)
+			_chain(_low, line)
 		else:
 			AshArt.put(_low, "crag/shackle-open", sq(NestData.ANCHOR), -1.9, 1.1)
 			_chain(_low, _smooth(PackedVector2Array([sq(NestData.ANCHOR) + Vector2(-18, 5), sq([66.0, 18.6]), sq([64.8, 17.6]), sq(NestData.CRACK)])))
@@ -165,6 +162,8 @@ func _draw_low() -> void:
 		# what he has behind him, down to where the rest of it lies
 		if not Nest.door_free():
 			var h := _hand()
+			if Nest.alive(): h = _fist(1 if h == _fist(0) else 0)
+			elif d.ivo == "fell": h = Vector2(d.at[0], d.at[1]) + Vector2(.13, -1.5).rotated(float(d.get("face", 0.0)) + PI / 2) * S
 			var first := sq(NestData.TAIL[0])
 			_chain(_low, _smooth(PackedVector2Array([h, h.lerp(first, .5) + (first - h).orthogonal() * .14, first])))
 		if d.ivo == "open":
@@ -181,55 +180,79 @@ func _draw_low() -> void:
 	if not Nest.w.trap.is_empty(): _net_low()
 
 
-## A cloak the wind has been at for forty years, and him in it.
+## Ivo, in the Cartographer's art (v0.148.1): his body, and each arm on its shoulder. Holding her he leans back with both hands ahead; free,
+## the arm on her side is drawn back by the chain and the other swings as he walks.
+const SHOULDERS := {"pull": [[-.46, .28], [.46, .28]], "brace": [[-.35, .56], [.5, .22]]}
+const ARM := 1.63
+const BODY := .42      # (his body is that far behind the middle of the drawing: it is his body that is where he is)
+static var _arms := [0.0, 0.0]
+func _stance() -> String: return "pull" if Nest.w.hold > 0 else "brace"
+
+
+func _swing(dt: float) -> void:
+	if not Nest.alive(): return
+	var e: Enemy = Nest.w.e
+	var f: float = Nest.w.face
+	var to := [.12, -.12]
+	if Nest.w.hold <= 0:
+		var back := wrapf(e.position.angle_to_point(sq(NestData.ANCHOR)) - f, -PI, PI)
+		var step := sin(Run.time * 6) * .3 if e.velocity.length() > 22 else sin(Run.time * 1.6) * .06
+		var strikes := Run.TE.any(func(t): return t.get("who", "") == NestData.WHO)
+		to = [-.4 + step, .4 + step]
+		if strikes: to = [-.08, .08]
+		# (she is behind his back: that arm goes as far round as an arm goes)
+		to[0 if back < 0 else 1] = clampf(back, -1.9, -.35) if back < 0 else clampf(back, .35, 1.9)
+	for i in 2: _arms[i] = lerp_angle(_arms[i], to[i], 1 - exp(-9 * dt))
+
+
+## The end of one of his arms, left (0) or right (1), where the chain goes on.
+static func _fist(i: int) -> Vector2:
+	var e: Enemy = Nest.w.e
+	var f: float = Nest.w.face
+	var q: Array = SHOULDERS["pull" if Nest.w.hold > 0 else "brace"][i]
+	return e.position + Vector2(q[0], q[1] - BODY).rotated(f + PI / 2) * S + Vector2.from_angle(f + _arms[i]) * ARM * S
+
+
 func _him() -> void:
 	var e: Enemy = Nest.w.e
 	var f: float = Nest.w.face
 	var held: bool = Nest.w.hold > 0
 	var p := e.position + (Vector2(randf() - .5, randf() - .5) * 2 if held else Vector2.ZERO)
-	_low.draw_circle(p + Vector2(6, 9), 34, Color(0, 0, 0, .26), true, -1, true)
-	_cloak(p, f + PI, 1.0, 1.0)
-	var pose := "push%d" % (1 + int(Run.time * 1.6) % 3) if held else "walk%d" % (1 + int(Run.time * 4) % 3) if e.velocity.length() > 22 else ""
-	_low.draw_set_transform(p, f + PI / 2, Vector2.ONE * Player.SPR * 1.5)
-	_low.draw_texture(pic("ivo" + ("-" + pose if pose != "" else "")), Vector2(-71, -72), Color(.75, .92, 1) if e.frozen > 0 else Color.WHITE)
-	_low.draw_set_transform(Vector2.ZERO)
+	p += Vector2.from_angle(f) * BODY * S
+	var tint := Color(.75, .92, 1) if e.frozen > 0 else Color.WHITE
+	var sway := .07 * sin(Run.time * 6) if not held and e.velocity.length() > 22 else 0.0
+	_low.draw_circle(e.position + Vector2(7, 10), 36, Color(0, 0, 0, .26), true, -1, true)
+	AshArt.put(_low, "crag/lord-" + _stance(), p, f + PI / 2 + sway, 1.0, tint)
+	for i in 2:
+		var q: Array = SHOULDERS[_stance()][i]
+		var at := p + Vector2(q[0], q[1]).rotated(f + PI / 2) * S
+		# (its joint is .83 of a square behind the middle of the piece)
+		AshArt.put(_low, "crag/lordarm-" + ["left", "right"][i], at + Vector2.from_angle(f + _arms[i]) * .83 * S, f + _arms[i] + PI / 2, 1.0, tint)
 	# the wind that goes round him while his hands are free
 	if held or Nest.w.look > 0: return
 	for i in 5:
 		var a := Run.time * 2.1 + i * TAU / 5
-		_low.draw_arc(p, 48 + 5 * sin(Run.time * 3 + i * 2), a, a + .8, 12, Color(1, 1, 1, .42), 2.6, true)
-
-
-func _cloak(p: Vector2, a: float, k: float, alpha: float) -> void:
-	var u := Vector2.from_angle(a)
-	var n := u.orthogonal()
-	var pts := PackedVector2Array([p + n * 24 * k, p - n * 24 * k])
-	for i in 7:
-		var v := i / 6.0
-		pts.append(p + u * ((46 if i % 2 else 62) + 7 * sin(Run.time * 5 + i * 1.3)) * k - n * lerpf(34, -34, v) * k)
-	_low.draw_colored_polygon(pts, Color("#6f7a86", alpha))
-	pts.append(pts[0])
-	_low.draw_polyline(pts, Color(INK, alpha), 3, true)
+		_low.draw_arc(p, 74 + 5 * sin(Run.time * 3 + i * 2), a, a + .8, 12, Color(1, 1, 1, .42), 2.6, true)
 
 
 func _lies(p: Vector2, f: float, d: Dictionary) -> void:
 	if d.stones:
 		var rnd := RandomNumberGenerator.new()
 		rnd.seed = 77
-		_low.draw_circle(p + Vector2(5, 8), 48, Color(0, 0, 0, .25), true, -1, true)
-		for i in 34:
-			var k := 1 - i / 34.0
-			var q := p + Vector2.from_angle(rnd.randf() * TAU) * 44 * k * Vector2(1.15, .8)
+		# (as long as he was)
+		_low.draw_set_transform(p + Vector2(5, 8), f, Vector2(1.6, 1))
+		_low.draw_circle(Vector2.ZERO, 46, Color(0, 0, 0, .25), true, -1, true)
+		_low.draw_set_transform(Vector2.ZERO)
+		for i in 58:
+			var k := sqrt(1 - i / 58.0)
+			var q := p + (Vector2.from_angle(rnd.randf() * TAU) * 42 * k * Vector2(1.7, .9)).rotated(f)
 			var r := rnd.randf_range(9, 15)
 			var c := Color("#8d9298").lightened(rnd.randf_range(-.12, .16))
 			_low.draw_circle(q, r + 2, INK, true, -1, true)
 			_low.draw_circle(q, r, c, true, -1, true)
 			_low.draw_circle(q - Vector2(r, r) * .25, r * .5, c.lightened(.18), true, -1, true)
 		return
-	_cloak(p, f + PI, 1.0, 1.0)
-	_low.draw_set_transform(p, f + PI, Vector2.ONE * Player.SPR * 1.5)
-	_low.draw_texture(pic("ivo-down"), Vector2(-71, -72))
-	_low.draw_set_transform(Vector2.ZERO)
+	AshArt.put(_low, "crag/lord-fallen", p, f + PI / 2)
 
 
 ## One of Hesper's, with its cloth; hot, or not.

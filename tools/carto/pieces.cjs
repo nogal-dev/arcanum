@@ -76,6 +76,9 @@ const G = {
   // (its secrets: the watchman's post and its roof, the hawks' nest, what she keeps, and the stone mage)
   hideout: ['stormHideout', one({ px: 96 })], hawknest: ['stormHawkNest', each(['eggs', 'empty'], 'stage', { px: 96 })],
   lookout: ['stormLookout', one({ px: 96 })], lookoutroof: ['stormLookoutRoof', one({ px: 96, ...bare })], magestone: ['stormMageFigure', one({ px: 96 })],
+  // (v1105, v1107: Ivo, with his arms apart, and Hesper's ring)
+  lord: ['stormLord', { ...each(['pull', 'brace'], 'stage', { px: 96, part: 'body', ...bare }), fallen: { stage: 'fallen', px: 96, ...bare } }],
+  lordarm: ['stormLordArm', each(['right', 'left'], 'stage', { px: 96, ...bare })], ring: ['stormRing', one({ px: 200 })], ringclose: ['stormRingClose', one({ px: 200 })],
 };
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];

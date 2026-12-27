@@ -81,8 +81,7 @@ func _table(p: Vector2) -> void:
 		_low.draw_circle(q + Vector2(2, 3), 12, Color(0, 0, 0, .2), true, -1, true)
 		for k in 9: _low.draw_circle(q + Vector2.from_angle(k * 2.4) * k * 1.2, 5.4 - k * .3, Color("#8d8984").darkened(.06 * (k % 4)), true, -1, true)
 	if on.has("ivo"):
-		_low.draw_arc(p + Vector2(22, -1), 5, 0, TAU, 20, INK, 4.4, true)
-		_low.draw_arc(p + Vector2(22, -1), 5, 0, TAU, 20, Color("#e0c070"), 2.4, true)
+		AshArt.put(_low, "crag/ring", p + Vector2(22, -1), .4, 1.2)
 
 
 ## A peg by the wall, and its rope up over the eaves: hanging, straight, or fraying.

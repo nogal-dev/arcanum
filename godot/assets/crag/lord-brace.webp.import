@@ -2,16 +2,16 @@
 
 importer="texture"
 type="CompressedTexture2D"
-uid="uid://bx8k2wc52bjb2"
-path="res://.godot/imported/ivo-cower.png-f1c82208b1ed50417d8eee2f09ef2b83.ctex"
+uid="uid://dq063sqw4krl5"
+path="res://.godot/imported/lord-brace.webp-fb7aa2394dcbda17d6a536d943db986b.ctex"
 metadata={
 "vram_texture": false
 }
 
 [deps]
 
-source_file="res://assets/people/calma/ivo-cower.png"
-dest_files=["res://.godot/imported/ivo-cower.png-f1c82208b1ed50417d8eee2f09ef2b83.ctex"]
+source_file="res://assets/crag/lord-brace.webp"
+dest_files=["res://.godot/imported/lord-brace.webp-fb7aa2394dcbda17d6a536d943db986b.ctex"]
 
 [params]
 

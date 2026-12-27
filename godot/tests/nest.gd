@@ -164,6 +164,7 @@ func _hand() -> void:
 	t.check(Run.talk_to == "nest:hand", "his hand (%s)" % Run.talk_to)
 	await t.tap("interact")
 	t.check(Nest._d().ivo == "open" and Nest.w.say != "", "the ring")
+	await t.step(40)
 	await t.shot("nest_ring.png")
 	await t.step(5)
 	t.check(Run.talk_to == "nest:stones", "stones (%s)" % Run.talk_to)
