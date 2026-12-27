@@ -106,7 +106,11 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 ## Un claro para los nómadas en cada zona (aprobado, 26 de diciembre)
 
-En cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas. En el camino de ceniza ya está. En la cantera y la marisma, que ya están hechas, falta buscarles el sitio.
+**Corregido por el dueño (27 de diciembre): tiene que ser semigrande y no un círculo.** Una compañía son de tres a cinco carros, o más, con varios vendedores y un par de familias, y montan sus puestos. Se ponen donde les dejan, así que cada sitio tendrá su forma: los puestos hacia el camino, y las tiendas y los carros más atrás. El modelo es el de Hollowmere (`zona-hollowmere.md`).
+
+**Cómo están hoy:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. Falta agrandar los dos primeros y buscar sitio en las otras.
+
+Como se aprobó al principio: en cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas. En el camino de ceniza ya está. En la cantera y la marisma, que ya están hechas, falta buscarles el sitio.
 
 ## Tamaños (propuesta, provisional)
 

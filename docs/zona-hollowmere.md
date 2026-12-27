@@ -81,7 +81,15 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 
 **Los caminos son más anchos de lo que hace falta** y tienen hierba en medio. Se va gastando según vuelven los carros.
 
-**El claro de viajeros,** al sur, junto al camino de la marisma.
+**El campo de los viajeros,** abajo a la izquierda (sitio y forma del dueño, 27 de diciembre), entre el camino y la linde del bosque. Lejos de los almacenes y de las granjas.
+
+![El campo con una compañía acampada](zonas/hollowmere-3-viajeros.png)
+
+- **Una compañía son tres, cuatro o cinco carros, o más:** varios vendedores y un par de familias. Necesita sitio para aparcar y montar puestos.
+- **No es un círculo:** es una franja que sigue el camino. Los puestos, junto al camino; los carros y las tiendas, contra el bosque; la hoguera en medio.
+- **En el dibujo** caben cinco carros, cuatro puestos, tres tiendas y los animales cerca del arroyo, y sobra una punta para el escenario de El Último Acto.
+- **Ese camino se ensancha** para los carros: une el del Risco con el de la marisma sin pasar por la plaza.
+- **Vacío,** quedan las rodadas, la hierba pisada y la ceniza. Es donde se espera a que pasen las horas.
 
 **Falta:** decidir qué casas se abren por dentro, los pisos de arriba y qué piezas pedir al Cartógrafo.
 
