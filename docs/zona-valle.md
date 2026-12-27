@@ -54,6 +54,15 @@ El río de todos los días sale del lago de Rimewater y no hace daño a nadie. E
 
 **Nadie se muere aquí** (dueño, 28 de diciembre): es un río pequeño y hay más gancheros al lado. Lo que te llevas es el enfado.
 
+**Si saltas a por él, no todos piensan igual** (dueño, 28 de diciembre). Nada grave, que has saltado a salvarle, pero se han quedado sin media madera. Esa noche, en el campamento, lo discuten delante de ti:
+
+- **Unos te lo agradecen:** te hacen sitio junto al fuego y te ponen un plato.
+- **Otros refunfuñan:** «Ya lo habríamos sacado nosotros, que para eso llevamos ganchos. Y ahora, media madera al mar».
+- **Toke:** «Salía yo solo». Nadie le cree.
+- **Birger** hace cuentas y no dice quién tiene razón. Te paga lo que toca por los troncos que han llegado, y añade: «Gracias por el chico».
+
+A los pocos días ya lo cuentan riéndose, y la madera perdida es cada vez más.
+
 **Según cuántos lleguen,** en la marisma se cambian más o menos pilotes de la calzada. Si ya no queda calzada, son para levantar otra. Falta casarlo con lo que ya está construido allí.
 
 ### «El barco en el prado» (secundaria: pasa por Rimewater)
