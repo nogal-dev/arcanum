@@ -328,7 +328,7 @@ Explicados arriba, en «Las siete sillas». La idea anterior (siete vecinos que 
 
 ## Quién vive en cada casa (propuesta de Claude; nombres nuevos, provisionales)
 
-**Al empezar son catorce.** Se tiene que notar que son pocos para un sitio tan grande.
+**Al empezar son quince.** Se tiene que notar que son pocos para un sitio tan grande.
 
 | Dónde | Quién | Qué se ve dentro |
 |---|---|---|
