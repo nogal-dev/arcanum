@@ -486,4 +486,5 @@ Choices made while building, open to change once played: climbing in is the inte
 
 - **Enemies are hit anywhere you can see them; the mage only on the body.** An arm stretched out that takes a blow and doesn't notice it makes the game look badly made; a cape trailing behind that hurts you, unfair. The hat counts: from above it lies over the middle.
 - It holds for the whole game. Today enemies are one circle (`e.r`), and so are you (your radius and 4 more for what flies).
+- The plan is in `docs/golpes.md` (27 December, not approved yet).
 - Proposed by the Cartographer's session: `e.r` stays for walking and walls, and each posture of a creature comes with its own area to be hit, circles and thick segments, measured on the drawing. Whether weapons count is its proposal, not the owner's.
