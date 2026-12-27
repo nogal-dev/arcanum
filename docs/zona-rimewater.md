@@ -1,6 +1,6 @@
 # Rimewater, hecha de nuevo (propuesta, 27 de diciembre)
 
-**El dueño ha pedido empezarla. Todo lo de aquí es propuesta de Claude, sin decidir.** Es la primera de las zonas de fuera del círculo de Hollowmere. Hoy es un mapa del generador de 100 × 60 casillas. Nombres, fechas y medidas, provisionales. Las reglas comunes están en `zonas.md`.
+**Al dueño le gusta en general la historia y la mazmorra (27 de diciembre).** El plano y los detalles son propuesta de Claude. Es la primera de las zonas de fuera del círculo de Hollowmere. Hoy es un mapa del generador de 100 × 60 casillas. Nombres, fechas y medidas, provisionales. Las reglas comunes están en `zonas.md`.
 
 ## Lo que ya cuenta el juego
 
@@ -11,13 +11,13 @@
 - Ilse lleva el agua a toda la aldea, y su pozo se hiela.
 - En la ciudad del hielo (`ciudades.md`), los viejos rompen el hielo cada día para que bajen los ríos. Si lo dejan, «se desbordan de golpe en primavera». Y hay puertas que llevan **treinta años** sin nadie: los jóvenes se marcharon.
 
-## Qué es este sitio: una ola parada
+## Qué es este sitio: una riada helada
 
-**Hace treinta años bajó una riada del glaciar, y se heló en mitad de la caída.** Sigue ahí: una pared de agua parada, alta como tres casas y de un lado a otro del valle, con la cresta doblada encima de la aldea. Dentro se ven árboles, una barca, un carro. **Y gente.**
+**Hace treinta años reventó un lago de lo alto del glaciar. El agua bajó de golpe por el valle, y se heló en mitad de la caída.** No es una ola de mar ni un alud: es una riada. Sigue ahí: una pared de agua parada, alta como tres casas y de un lado a otro del valle, con la cresta doblada encima de la aldea. Dentro se ven árboles, una barca, un carro. **Y gente.**
 
 Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
-**Qué pasó.** Aquel invierno se fueron los jóvenes de la ciudad del hielo, y los viejos solos no dieron abasto. El hielo cerró la salida del agua, el lago de arriba creció, y en primavera reventó de golpe. La riada arrastró valle abajo **algo que vivía en el fondo de aquel lago.** Donde esa cosa está, el agua se para. Cayó con la ola, tuvo miedo, y lo paró todo.
+**Qué pasó.** Aquel invierno se fueron los jóvenes de la ciudad del hielo, y los viejos solos no dieron abasto. El hielo cerró la salida del agua, el lago de arriba creció, y en primavera reventó de golpe. La riada arrastró valle abajo **algo que vivía en el fondo de aquel lago.** Donde esa cosa está, el agua se para. Cayó con el agua, tuvo miedo, y lo paró todo.
 
 **Es el Corazón.** No es malo ni guarda nada: es un animal del glaciar que está perdido, y lleva treinta años en un valle que no es el suyo. Se diferencia de los otros guardianes en eso: no es una persona, ni nadie lo puso ahí.
 
@@ -25,17 +25,17 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
 ## La gente
 
-- **La aldea vive al pie de la ola.** Eran unos sesenta, y quedan doce. No se han ido porque tienen a los suyos ahí dentro. **Cada mañana barren la nieve del hielo para verles la cara.**
+- **La aldea vive al pie del hielo.** Eran unos sesenta, y quedan doce. No se han ido porque tienen a los suyos ahí dentro. **Cada mañana barren la nieve del hielo para verles la cara.**
 - **Ilse.** Tenía nueve años. Su madre está en la pared, a la altura de los ojos, con la mano levantada. **Hoy Ilse es mayor que ella.** Por eso lleva el agua: así pasa por delante dos veces al día.
 - **El padre de Halla** también está dentro. Halla tenía veinte años y estaba al otro lado del valle. Aprendió magia de escarcha para deshacer aquello, y no pudo. Se fue, y se puso a sujetar una calzada para que no se le muriera nadie más. En la marisma no lo cuenta.
 - **Uno que quiere que se acabe** (nombre por poner). Perdió a su mujer y cree que están todos muertos. Quiere romper el hielo y enterrarlos.
-- **Una cortadora de hielo.** Ha venido de fuera. Vende hielo que no se derrite, y es del que está hecha la ola. Cada año corta un poco más cerca.
+- **Una cortadora de hielo.** Ha venido de fuera. Vende hielo que no se derrite, y es del que está hecha la riada. Cada año corta un poco más cerca.
 
 **Sin niños dentro del hielo.** Los sacaron a lo alto del campanario en cuanto se oyó el agua. Son los que hoy tienen treinta y tantos o cuarenta, y crecieron sin padres.
 
 ## La regla de la zona: el latido
 
-**Cada medio minuto, más o menos, el Corazón late, y todo lo que esté mojado se hiela.** Se ve venir: un círculo claro que sale de la ola y recorre el valle. Cuanto más cerca, más fuerte.
+**Cada medio minuto, más o menos, el Corazón late, y todo lo que esté mojado se hiela.** Se ve venir: un círculo claro que sale de la riada y recorre el valle. Cuanto más cerca, más fuerte.
 
 - **Entre latido y latido puedes derretir.** Abres un agujero, un paso o una puerta, y tienes hasta el siguiente.
 - **Lo que mojas se queda.** Echas agua en un hueco, esperas al latido y tienes un puente. **Aquí el agua construye,** y es el sitio donde más vale.
@@ -60,9 +60,9 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
 | Cómo acaba | Qué haces | Qué queda |
 |---|---|---|
-| **Matarlo sin más** | Rompes el Corazón. Es lo primero que se te ocurre, porque es un guardián | La ola termina de caer. Mueren los de dentro y se pierde la aldea; se salva quien estuviera avisado. El valle es verde en una semana, y es bonito. Ilse no te vuelve a hablar |
-| **Sacarlos, y luego matarlo** | Los sacas uno a uno, vacías la aldea y lo rompes | Viven casi todos. La ola se lleva las casas vacías, y levantan otras más arriba. Primavera |
-| **Llevarlo a su casa** (lo difícil) | Los sacas, y lo llevas valle arriba, hasta el agua de donde vino | La ola se va deshaciendo despacio, sin caer. La aldea sigue en pie y el invierno se retira un poco en cada visita |
+| **Matarlo sin más** | Rompes el Corazón. Es lo primero que se te ocurre, porque es un guardián | La riada termina de caer. Mueren los de dentro y se pierde la aldea; se salva quien estuviera avisado. El valle es verde en una semana, y es bonito. Ilse no te vuelve a hablar |
+| **Sacarlos, y luego matarlo** | Los sacas uno a uno, vacías la aldea y lo rompes | Viven casi todos. La riada se lleva las casas vacías, y levantan otras más arriba. Primavera |
+| **Llevarlo a su casa** (lo difícil) | Los sacas, y lo llevas valle arriba, hasta el agua de donde vino | El hielo se va deshaciendo despacio, sin caer. La aldea sigue en pie y el invierno se retira un poco en cada visita |
 | **Dejarlo** | Los convences de esperar, o no haces nada | Todo sigue, con más goteras cada vez. No cae mientras juegas, pero se ve que caerá |
 
 **Los que salen llevan treinta años de menos.** Es lo mejor de la zona, y no todo es alegre:
@@ -84,7 +84,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **La tierra y el rayo** agrietan la pared, y con ella a quien esté cerca.
 - El resto no hace nada.
 
-**El mirador,** en lo alto de la cresta: la aldea debajo, el valle blanco y, a lo lejos, lo verde de la marisma.
+**El mirador,** en la roca de al lado de la cresta: la aldea debajo, el valle blanco y, a lo lejos, lo verde de la marisma.
 
 ## Con qué se une
 
@@ -94,7 +94,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **«La de Abajo»** (`gremios-historias.md`), la bestia de los aventureros: vino con la misma riada, y golpea siempre en la orilla que da al río porque quiere volver a subir.
 - **Los ahorros** siguen estando donde acaba el río.
 
-## La mazmorra: por dentro de la ola (propuesta)
+## La mazmorra: por dentro de la riada (propuesta)
 
 **Decidido por el dueño (27 de diciembre):** la mazmorra del hielo está en Rimewater y la ciudad en el glaciar. **Descartada debajo del lago:** recordaría demasiado al Archivo Anegado, que ya es un sitio hundido.
 
@@ -105,29 +105,38 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **La gente está ahí.** Por dentro se llega a los que no se alcanzan desde la pared. Sacarlos es parte de subir, no una misión aparte.
 - **La luz viene de fuera,** azul, y cambia con lo hondo que estés. No es una cueva a oscuras.
 - **Arriba, en la cresta, el Corazón.** Es lo más alto y lo más fino: se ve el valle entero a través del suelo.
-- **El final depende de lo que hagas con él.** Si lo matas ahí arriba, la ola empieza a caer contigo encima.
+- **El final depende de lo que hagas con él.** Si lo matas ahí arriba, la riada empieza a caer contigo encima.
 
 **En qué se distingue de las otras cuatro:** la Aguja es una torre con viento, la Forja una fábrica, Stoneheart una mina con pesos y el Archivo agua que sube y baja. Aquí todo está quieto, torcido y a medio caer.
 
-**Ojo:** en tres de los cuatro finales la ola desaparece, y con ella la mazmorra. Lo que quede dentro sin coger tiene que aparecer luego en el valle, entre los restos.
+**Ojo:** en tres de los cuatro finales la riada desaparece, y con ella la mazmorra. Lo que quede dentro sin coger tiene que aparecer luego en el valle, entre los restos.
 
-## Los sitios (idea, para el plano)
+## El plano (propuesta; unas 200 × 140 casillas)
+
+![Vista de lado](zonas/rimewater-de-lado.png)
+
+![El plano](zonas/rimewater-plano.png)
+
+**Se entra por lo verde y se va hacia lo blanco,** de este a oeste. La pared se ve desde la linde.
 
 1. **La linde,** donde la hierba se vuelve blanca, con el campo de los viajeros.
-2. **La aldea,** con su pozo, su campanario y la calle que acaba en la pared.
-3. **La ola:** se rodea, y por una galería se entra en la mazmorra.
-4. **El lago,** helado, al pie de la ola. Por él se resbala, y se ven pasar cosas por debajo. El latido sale de la ola, no de aquí.
-5. **La cascada parada,** por donde bajó todo. Es el camino al glaciar, cerrado de momento.
-6. **El bosque de cristal:** los árboles que mojó la ola, forrados de hielo.
-7. **La cantera de hielo,** con las sierras y los carros de la cortadora.
-8. **La orilla de los golpes,** donde se ve pasar una sombra por debajo.
-9. **Donde acaba el río,** con los ahorros.
+2. **La aldea que queda,** con su pozo y su campanario. La calle acaba de golpe en el hielo, porque la otra mitad está dentro.
+3. **La pared,** con la gente dentro. Se mira de frente.
+4. **La riada helada.** Llena el valle de lado a lado. Por dentro es la mazmorra.
+5. **El Corazón,** en la cresta. De ahí sale el latido.
+6. **El lago helado,** al pie del hielo. Por él se resbala, y se ven pasar cosas por debajo. De ahí sale el río hacia la marisma.
+7. **La cascada parada,** por donde bajó todo. Es el camino al glaciar, cerrado de momento.
+8. **El bosque de cristal:** los árboles que mojó la riada, forrados de hielo.
+9. **La cantera de hielo,** pegada a la pared: cada año corta más cerca.
+10. **La orilla de los golpes,** donde se ve pasar una sombra por debajo.
+11. **Donde acababa el río,** con los ahorros del padre de Halla.
+12. **El mirador,** en la roca, por encima de la cresta.
 
 ## Lo que hay que vigilar
 
-- **Es el invierno de siempre visto de otra manera.** Que lo primero que se vea al llegar sea la ola, de lejos, y no nieve con pinos.
+- **Es el invierno de siempre visto de otra manera.** Que lo primero que se vea al llegar sea la pared de hielo, de lejos, y no nieve con pinos.
 - **Las cosas de las otras zonas que no hay que repetir:** Ivo sujetaba una cadena, Halla sujeta una calzada y el Guardián de ceniza guardaba una puerta. Aquí nadie sujeta nada a propósito.
 - **Llevar al Corazón a su casa** no puede ser otra escolta como las cabras o el carro de sal.
 - **El nivel:** hoy, de 6 a 10.
-- **La mazmorra del hielo va aquí,** dentro de la ola (abajo).
-- **Falta:** el plano, las misiones, los secretos, los nombres y las piezas.
+- **La mazmorra del hielo va aquí,** dentro de la riada (abajo).
+- **Falta:** las misiones, los secretos, los nombres y las piezas.
