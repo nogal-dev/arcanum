@@ -1,0 +1,40 @@
+# Que las zonas casen unas con otras
+
+**Del dueño, 27 de diciembre:** al ver los mapas juntos (`mundo-con-dibujos.jpg`) no encajan: la nieve, el río, los caminos y las montañas no siguen de una zona a la siguiente. O casan, o hacen falta zonas entre medias. Las pantallas de carga le parecen bien si hacen falta. Lo demás de este documento es **propuesta de Claude, sin aprobar ni hacer**.
+
+## La carga
+
+- **Medido en el juego** (27 de diciembre): entrar en cualquiera de las zonas grandes tarda entre una y tres décimas de segundo, y ocupa de 60 a 210 MB de imágenes. Sus mapas ya van en trozos que se cargan al acercarse. No hace falta pantalla de carga: basta el fundido corto que ya hay.
+- **Un solo mapa seguido:** Godot puede. Lo caro es nuestro: cada misión, criatura y regla está hecha contando con que solo hay una zona abierta.
+- **Propuesta:** zonas aparte, con los bordes casados. Más adelante, y solo si apetece, se dibuja detrás del borde el principio de la vecina y se cambia sin fundido. Sin bordes casados eso no se puede; con ellos, sí.
+
+## La regla
+
+Las últimas 15 o 20 casillas de cada zona son ya de las dos. A un lado y otro del borde, lo mismo: suelo, árboles, paredes, agua, y el camino con su ancho y su dirección. Sales por un sitio y entras por el mismo. Quien pide la zona nueva mira primero los bordes de sus vecinas.
+
+No hacen falta zonas de relleno. Tampoco que los rectángulos cuadren todos a la vez en el continente (hoy no cierran: siguiendo los caminos, entre Rimewater y la marisma sobran unas 100 casillas de este a oeste y casi 50 de norte a sur): solo se ve un borde cada vez.
+
+## Borde a borde
+
+Dibujo de los dos primeros: `zonas/costuras-1.png`.
+
+| Borde | Qué falla | Qué se cambia |
+|---|---|---|
+| Risco – Rimewater | El Risco acaba en escalones de roca y prado dorado; Rimewater empieza llano y verde. El camino sí casa si se pone Rimewater más al oeste | En Rimewater, al este del camino: los escalones siguen bajando y el dorado pasa a verde poco a poco. Al oeste, la pared del Risco acaba en un espolón |
+| Rimewater – marisma | La marisma tiene nieve al oeste, de cuando Rimewater era toda nieve. El río sale 5 casillas más arriba, de otro azul (de ancho, 10 y 8). Los juncos empiezan de golpe | En la marisma: fuera la nieve; el río entra a la altura del otro, igual de ancho y oscuro. En Rimewater: primeros juncos al sur del río |
+| Hollowmere – marisma | El arroyo de la compuerta sale hacia la marisma y allí no llega ninguno | En la marisma, un cauce al oeste del camino hasta el canal: seco al principio, con agua cuando vuelve el lago |
+| Hollowmere – cantera | Hierba verde contra hierba seca y peñas | En el plano nuevo de Hollowmere: el norte se va secando y asoman peñas |
+| Hollowmere – ceniza | La ceniza va entre montañas, con bosque | En Hollowmere: bosque al este y las dos laderas asomando en las esquinas |
+| Hollowmere – Risco | Prado dorado entre dos paredes de roca, contra hierba verde | En Hollowmere: el oeste se dora, con alerces, y la roca empieza a los lados del camino |
+| Risco – llanos del oeste | Nada: los llanos no están hechos. Hoy el Risco da directamente a la Loma del Alba | Los llanos empiezan con el camino empedrado entre dos paredes y manchas de nieve |
+| Cantera – camino de la piedra | Nada: sin hacer | Empieza con la hierba seca y las peñas de la cantera |
+| Marisma – bosque de la horca | El mapa viejo es tierra parda, sin juncos ni costa | Al rehacerlo: juncos al norte, y mar al este. En el continente, el mar entra más por ahí |
+| El Alto – capital | La capital tiene hierba verde fuera de la muralla | Trigo en esa franja |
+
+## Orden
+
+1. Rimewater, ahora que se está haciendo, y la franja oeste de la marisma.
+2. Hollowmere, en su plano, antes de construirlo.
+3. El arroyo de la marisma, cuando se haga Hollowmere.
+4. Lo que está sin hacer nace ya con la regla.
+5. Colocar mejor las zonas en el dibujo del continente (Rimewater más al oeste, el mar al sur de la marisma, más sitio para la capital).
