@@ -6,16 +6,16 @@ Zona de paso entre Hollowmere y el Risco del Vendaval (`costuras.md`). **Aprobad
 
 ## Qué es este sitio
 
-Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo ancho, con un puente enorme y ni una gota de agua: se secó hace cuarenta años. Nadie te dice por qué.
+Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo ancho, con un puente de piedra y ni una gota de agua: se secó hace cuarenta años, cuando dejó de llover, y nadie sabe por qué.
 
 ## Los sitios
 
-1. **El puente grande.** Debajo, en el lecho seco, acampan bandidos.
-2. **La cabaña de Colm,** el que vende viento, con una cuerda larga entre cinco postes. Se sube por una vereda.
-3. **La carbonera de Sten:** un montón de leña tapado con tierra, que arde despacio por dentro.
-4. **La cueva de los lobos,** sobre un escalón. Los lobos serían el segundo animal corriente: rodean, y se van si cae el que manda.
-5. **La torre de vigía en ruinas,** sobre una pared. Para cuando puedas subir: un sitio alto desde el que planear hasta Hollowmere.
-6. **La poza seca** y su compuerta.
+1. **El puente de piedra.** Alto, por las crecidas de antes. Debajo, en el lecho seco, acampan bandidos: tienen techo y no los ve nadie desde el camino.
+2. **La cabaña de Colm,** el que vende viento, con una cuerda larga entre cinco postes. Está en alto porque necesita viento. Se sube por una vereda.
+3. **La carbonera de Sten:** un montón de leña tapado con tierra, que arde despacio por dentro. Está en un claro sin árboles y al abrigo de la pared, porque el viento es lo peor para una carbonera. Tiene unos toneles, ya que el arroyo está seco.
+4. **La cueva de los lobos,** al pie de un escalón. Por dentro sube y sale arriba: es la única manera de llegar allí sin saber trepar. Los lobos serían el segundo animal corriente: rodean, y se van si cae el que manda.
+5. **La torre de vigía en ruinas,** sobre una pared. Su escalera se cayó, y se ven abajo los primeros peldaños. Para cuando puedas subir: un sitio alto desde el que planear hacia Hollowmere.
+6. **La poza seca** y su compuerta, que guardaba agua para el molino de Hollowmere.
 7. **Criaturas de viento:** una suelta en medio y la primera manada pequeña junto al Risco.
 
 ## Misiones
@@ -25,7 +25,7 @@ Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo 
 **Quién y por qué.** Pell te la pide. Su padre, Torben, compra cada año una cuerda con tres nudos para que vuelva la lluvia, y ya no le queda dinero. Quiere que recuperes lo que le han sacado.
 
 1. **Colm no es un estafador: se lo cree.** Es un mago de viento muy flojo. De joven ataba sus nudos, y cada otoño llovía. Hace cuarenta años dejó de llover, y piensa que perdió el don. Sigue intentándolo todos los días.
-2. **La pared de cuerdas, de frente.** Una por encargo, con su nombre. Cuarenta son de Torben. Y hay una muy vieja: «Ivo, de La Calma. Una noche sin viento». Es de la semana en que dejó de llover, y no dice nada más. Quien suba al Risco entenderá para qué la quería.
+2. **La pared de cuerdas, de frente.** Una por encargo, con su nombre. Cuarenta son de Torben. Y hay una muy vieja: «Ivo, el de arriba. Una noche sin viento». Es de la semana en que dejó de llover, y no dice nada más. Quien suba al Risco entenderá para qué la quería.
 3. **La cuerda de los cinco postes.** Te pide un último intento: apretar cada nudo justo cuando baja la racha. Es la primera vez que te enfrentas a las rachas. En la última se enreda en la cuerda una criatura de viento.
 
 | Cómo acaba | Qué queda |
@@ -41,13 +41,13 @@ Un pinar en cuestas, cada vez más dorado y con más viento. Lo cruza un arroyo 
 
 **Quién y por qué.** Sten lleva cinco noches sin dormir, porque una carbonera no se deja sola: si entra aire, arde entera. Te pide una hora.
 
-1. **La vigilas.** Se abren grietas y hay que taparlas: tierra, arena o barro van bien; el agua la enfría y estropea parte; el viento y el fuego la avivan. También se puede con la pala. Al calor vienen los lobos.
-2. **Alguien grita en el puente.** Es Orla, la aprendiza de la cordelería de Hollowmere, y la están atracando. El puente queda lejos: no puedes estar en los dos sitios.
+1. **La vigilas.** Se abren grietas y hay que taparlas: tierra, arena o barro van bien; el agua la enfría y estropea parte; el viento y el fuego la avivan. También se puede con la pala. Con cada racha se abren más, y en una llega una criatura de viento.
+2. **Alguien grita en el puente.** Es Orla, la única que queda en la cordelería de Hollowmere. Va a llevarle cáñamo a Colm, su último cliente, y para eso hay que cruzar el puente. La están atracando, y no quiere soltar el cáñamo. El puente queda lejos: no puedes estar en los dos sitios.
 
 | Cómo acaba | Qué queda |
 |---|---|
 | Vas y dejas la carbonera | Orla vive. La carbonera se abre y arde un trozo del pinar, que se queda negro. Sten lo pierde todo |
-| Te quedas | Buen carbón. Por la mañana Orla está muerta en el puente, y la cordelería no vuelve a abrir |
+| Te quedas | Buen carbón. Cuando Sten despierta y vas, Orla está muerta en el puente, y la cordelería no vuelve a abrir |
 | Las tapas todas antes de irte (lo difícil) | Tienes un rato. Si llegas y vuelves, se salvan los dos |
 | Despiertas a Sten | Orla vive. Él sale adelante, agotado, con la mitad del carbón y sin querer verte más |
 
@@ -55,9 +55,9 @@ El carbón bueno va a la herrería de Hollowmere.
 
 ## El secreto: la poza seca
 
-En la piedra de la compuerta hay rayas con la altura del agua cada año, y se acaban hace cuarenta. Al fondo hay una losa con una argolla que siempre estuvo bajo el agua. **Se puede abrir mientras el arroyo esté seco.** Qué guarda, por decidir en casa.
+En la piedra de la compuerta hay rayas con la altura del agua cada año, y se acaban hace cuarenta. Al fondo, bajo un palmo de barro seco y agrietado, hay una losa con una argolla. No la ha visto nadie porque el barro la tapa: solo asoma la argolla, y hay que quitarlo con las manos o con magia. Qué guarda, por decidir en casa.
 
-**Cuando vuelve la lluvia,** el arroyo baja otra vez: la poza se llena y el campamento de debajo del puente desaparece en una noche. Lo que no hayas cogido se queda abajo.
+**Cuando vuelve la lluvia,** el arroyo baja otra vez: la poza se llena y el campamento de debajo del puente desaparece en una noche. **La losa no se pierde:** se puede vaciar la poza abriendo la compuerta, que para eso está, y mientras tanto se para el molino.
 
 ## Lo que pasa por aquí de otras zonas
 
@@ -67,4 +67,4 @@ En la piedra de la compuerta hay rayas con la altura del agua cada año, y se ac
 
 ## Para el Cartógrafo (cuando se apruebe)
 
-El puente grande, la carbonera (tapada, con grietas, ardida), la cabaña con sus cuerdas, los postes, el lobo, la compuerta de la poza y la torre en ruinas.
+El puente de piedra, la carbonera (tapada, con grietas, ardida), la cabaña con sus cuerdas, los postes, el lobo, la compuerta de la poza y la torre en ruinas.

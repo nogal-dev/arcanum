@@ -1,0 +1,52 @@
+---
+name: sentido-comun
+description: Comprobación de sentido común de Arcanum. Úsala siempre que crees o cambies un sitio, una zona, un plano, una misión (principal o secundaria), un secreto, un personaje o una criatura, después de pensarlo y ANTES de enseñárselo al dueño. Busca lo que no tiene lógica con el lugar donde está, con el mundo y con la vida real, y lo arregla.
+---
+
+# ¿Esto tiene sentido?
+
+Primero créalo entero, sin frenarte. Luego vuelve al principio y repásalo como si lo hubiera hecho otro y tu trabajo fuera pillarle. Lo que no se sostenga lo arreglas tú; al dueño le llega ya arreglado.
+
+Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de piedra en lo alto de un monte; la granja de Wenna en mitad de la ceniza; un carretero veinte años sentado junto a su carga; una posadera que sabía lo que habías hecho sin que nadie se lo contara; una misión con el nombre de algo que aún no te han dicho.
+
+## Cómo se hace
+
+1. **Abre el plano y ponte dentro.** Mira la imagen, no la memoria. Recorre cada sitio a pie y cada misión paso a paso, en orden.
+2. **Hazle a cada cosa las preguntas de abajo.** Contéstalas con un dato, no con «supongo que sí».
+3. **Comprueba lo ya escrito** con `grep` en `docs/`, `godot/data/` y «The game today»: fechas, nombres, quién vive, qué está construido.
+4. **Arregla y repite** con lo que has cambiado: un arreglo puede romper otra cosa (la báscula se bajó del monte y entonces quedó después de los carros que decía haber pesado).
+5. **Cuéntalo en una línea o dos:** qué no cuadraba y cómo queda. Si algo solo lo puede decidir él, pregúntalo.
+
+## El sitio
+
+- ¿Quién lo hizo, para qué, y **lo habría puesto ahí** alguien que tiene que usarlo cada día? El trabajo pesado va en llano y junto al camino; una granja, donde crece algo; un pueblo, donde hay agua.
+- ¿Cómo se llega? Si tú no puedes subir, ¿cómo suben los que viven ahí, los lobos o quien lo construyó?
+- ¿De qué viven: agua, comida, leña, a quién venden?
+- ¿El tamaño pega con su uso? Un puente enorme en una vereda necesita una razón.
+- ¿Pega con lo de alrededor: viento, calor, altura, agua, criaturas, la zona vecina?
+- ¿El orden en el camino es el orden en que pasaron las cosas?
+
+## El tiempo
+
+- Si lleva años así, **¿por qué nadie lo ha visto, cogido, enterrado o arreglado antes?** Cuenta quién pasa por al lado.
+- ¿Salen las edades? ¿Y las fechas de las otras zonas (60, 40 y 20 años)?
+- ¿Se llamaba ya así entonces? (La Calma cambió de nombre después de lo de Ivo.)
+
+## La gente
+
+- ¿Haría eso una persona de verdad? ¿Qué gana, qué teme, y por qué no hace algo más fácil?
+- ¿Por qué te lo pide a ti, y por qué ahora?
+- ¿**Cómo sabe** lo que dice? Alguien se lo tiene que haber contado, o lo ha visto.
+- Lo que cree el pueblo, ¿aguanta con lo que el pueblo tiene delante?
+
+## La misión
+
+- ¿Se puede empezar por otro sitio, o con algo ya hecho o roto? ¿Qué pasa entonces?
+- ¿El nombre se entiende cuando aparece?
+- ¿Cada elemento hace lo que haría de verdad? ¿Y las criaturas y los animales? (Un lobo huye del fuego.)
+- ¿El premio se puede coger sin hacerla? ¿Hay una salida fácil y evidente que no se ha contemplado?
+- Cada final, ¿es consecuencia de lo que haces? ¿Qué cambia en las zonas vecinas?
+
+## Al terminar
+
+Si el dueño encuentra algo que se te pasó, arréglalo y añade aquí la pregunta que lo habría pillado.

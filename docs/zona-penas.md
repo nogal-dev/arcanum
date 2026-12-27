@@ -16,7 +16,7 @@ El camino por el que bajaba la piedra. Es muy ancho y tiene hierba en medio: hac
 2. **El campamento** de Moll, Brann y Tibb, los tres hermanos.
 3. **Los tres carros abandonados,** cargados de piedra, con los ejes hundidos en la hierba. Llevan ahí veinte años.
 4. **La repisa.** Una pared sin camino, y arriba una casita con ropa tendida. Cada vez que pasas, la ropa es otra.
-5. **La báscula,** donde se pesaban los carros de piedra antes de bajar al pueblo. Está a ras de suelo, al borde del camino y nada más salir de la cantera: los carros entraban por un lado y salían por el otro sin desviarse. Al lado, la caseta del que pesaba, en ruinas. Dentro sigue el libro de pesadas, que se lee de frente. En la última página, la de la noche en que se cerró la mina, hay tres carros, ya pesados, con tres nombres: el de Radd y los de los otros dos. Es la pista para «La entrega»: sabes quiénes eran antes de encontrarlos.
+5. **La báscula,** donde se pesaban los carros de piedra antes de bajar al pueblo. Está a ras de suelo, al borde del camino y nada más salir de la cantera: los carros entraban por un lado y salían por el otro sin desviarse. Al lado, la caseta del que pesaba, en ruinas. Dentro, en un cajón, sigue el libro de pesadas, que se lee de frente. En la última página, la de la noche en que se cerró la mina, hay tres carros, ya pesados, con tres nombres: el de Radd y los de los otros dos. Es la pista para «La entrega»: sabes quiénes eran antes de encontrarlos.
 6. **El revolcadero** de los jabalíes: los primeros animales corrientes. Embisten, y si te apartas chocan con las peñas.
 7. **El mojón,** una piedra que señala el camino: «A la capital», tachado con tiza, porque ese camino lleva veinte años cortado. Cuando se vuelva a abrir, alguien lo limpia.
 8. **Criaturas de la cantera,** sueltas y de una en una; junto a la salida del norte, la primera manada pequeña.
@@ -25,7 +25,7 @@ El camino por el que bajaba la piedra. Es muy ancho y tiene hierba en medio: hac
 
 ### «La piedra del camino» (secundaria; puede ser la primera del juego)
 
-En Hollowmere dicen que las criaturas echan piedras al camino. No: la ponen los tres hermanos cada noche, y por la mañana cobran por quitarla. Son bandidos muy flojos.
+En Hollowmere dicen que las criaturas echan piedras al camino. No: la ponen los tres hermanos cada noche, y por la mañana cobran por quitarla. Son bandidos muy flojos: por ese camino casi no pasa nadie, y en una semana solo han cobrado a un cantero que iba a por harina.
 
 1. **Te cobran.** Puedes pagar, pelear, o quitar la piedra tú con lo que tengas: a mano se empuja despacio, y varios elementos sirven.
 2. **Al día siguiente hay otra más gorda,** y ellos tres están asustados. Esa no la han puesto.
@@ -42,15 +42,15 @@ En Hollowmere dicen que las criaturas echan piedras al camino. No: la ponen los 
 
 **Cambiada el 27 de diciembre:** al dueño no le cuadraba un carretero veinte años sentado junto a su carga. Ahora los que llevan veinte años ahí son los carros.
 
-**Quién.** Radd vive en Hollowmere y hace portes pequeños con una mula. La noche en que se cerró la mina tenía dieciséis años y llevaba el último de los tres carros. Algo salió de las peñas, saltó y echó a correr. Los otros dos carreteros pararon a buscarlo, y no volvieron. Él nunca lo ha contado: en el pueblo creen que huyeron los tres.
+**Quién.** Radd vive en Hollowmere y hace portes pequeños con una mula. La noche en que se cerró la mina tenía dieciséis años y llevaba el último de los tres carros. Algo salió de las peñas, saltó y echó a correr. Los otros dos carreteros pararon a buscarlo. Él volvió solo al pueblo y dijo que se habían marchado hacia la capital y lo habían dejado allí. Como era el único que había vuelto, le creyeron, y nadie fue a mirar.
 
-**Por qué ahora.** Con la cantera cerrada, nadie quería esa piedra. Al volver a trabajar, vuelve a valer dinero, y él conoce el camino. **Por qué tú:** no se atreve a subir solo, y te dice que es por las criaturas.
+**Por qué ahora.** Con la cantera cerrada, nadie quería esa piedra. Al volver a trabajar, vuelve a valer dinero, y él conoce el camino. Para entonces la piedra de los hermanos ya no corta el paso: sin eso no baja ningún carro. **Por qué tú:** no se atreve a subir solo, y te dice que es por las criaturas.
 
 1. **Se sacan los carros de la hierba,** empujando y con lo que ablande la tierra o la sujete.
 2. **La cuesta abajo.** Es al revés que en la cantera: no hay que empujar, hay que frenar. Uno a uno, con calzos, barro, hielo donde no toca y algún jabalí. Los camineros ayudan, si siguen ahí.
-3. **El almacén de Hollowmere,** cerrado hace veinte años. La llave gira, pero la puerta está atrancada por dentro, y alguien contiene la respiración. En el escalón hay un cuenco de sopa, aún caliente. Radd dice que serán ratas. Los carros se quedan en la calle, él te paga, y **«La entrega» acaba aquí.** Cuando él se va, puedes abrir la puerta o dejarlo estar, y según lo que hagas empieza otra misión o te queda solo la pista (`zona-hollowmere.md`, «No quedan habitaciones»).
+3. **El almacén de Hollowmere,** cerrado hace veinte años. Radd conserva la llave de cuando era mozo de los carros. La llave gira, pero la puerta está atrancada por dentro, y alguien contiene la respiración. En el escalón hay un cuenco de sopa, aún caliente. Radd dice que serán ratas. Los carros se quedan en la calle, él te paga, y **«La entrega» acaba aquí.** Cuando él se va, puedes abrir la puerta o dejarlo estar, y según lo que hagas empieza otra misión o te queda solo la pista (`zona-hollowmere.md`, «No quedan habitaciones»).
 
-**Lo que se descubre.** Al sacar el último carro, debajo hay dos pares de botas y un farol: los dos que pararon a buscarlo. Radd te pide que no lo digas.
+**Lo que se descubre.** El último carro rodó solo y quedó empotrado contra una grieta de la roca. Pesa tanto que nadie lo ha movido en veinte años. Al sacarlo se ve lo que tapaba: dos hombres que se metieron ahí a esconderse, con su farol. No pudieron salir. Radd te pide que no lo digas.
 
 | Cómo acaba | Qué queda |
 |---|---|

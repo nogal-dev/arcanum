@@ -17,6 +17,7 @@ Standing rules, from them:
 - **Commit and push** to `main` on `nogal-dev/arcanum` after each version, with a message starting with the version (`v0.47: ...`).
 - **Keep `README.md` current** with every feature change (it is the full feature description). The design doc (below) also has a versions table and a status line ("The game is at v0.47.").
 - **Know what the game has before you speak.** Check "The game today" below and the code before proposing something or saying it is missing; keep that section current with every version.
+- **Does it make sense? Check before showing** (owner, 27 December): after creating or changing a place, a map, a quest, a secret or a person, go through the `sentido-comun` skill (`.claude/skills/sentido-comun/SKILL.md`): against where it stands, the world and real life. Fix what doesn't hold yourself, and only then show it.
 - **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
 - **Reviewers' complaints left undone go in `docs/quejas-revisores.md`** (owner, 23 December), grouped by what they are about, with the reason; go over it now and then.
 - **Outside reviewers only for final art** (owner, 23 December, firmly): never for stand-ins, prototypes or anything the Cartographer will redraw. Provisional designs need no review; look at them yourself, show them and go on.
