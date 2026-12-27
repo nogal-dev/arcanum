@@ -105,6 +105,12 @@ Entre latido y latido salen criaturas del hielo, y la columna a medias es de agu
 
 **A la vez, la aldea.** Puedes convencerlos de que se lleven lo suyo a lo alto o de que se queden. Eskil no se va: se sienta en su puerta. **Cuántos puntales y si se han ido** decide lo que pasa después.
 
+**El aviso: río abajo vive gente** (dueño, 28 de diciembre: que te lo digan antes de decidir; si luego no vas, ya es culpa tuya). El cómo es propuesta de Claude:
+
+- **En la aldea,** mientras se habla de subir las cosas a lo alto, Eskil dice: «Nosotros nos subimos. ¿Y los de abajo? Hay tres casas junto al río, y el del barco». Leif ya ha bajado a avisarlos, y le han dicho que para locos ya tienen a Kettil.
+- **Puedes bajar tú antes de entrar.** Nada corre mientras tanto: ella sigue dormida hasta que la toques.
+- **Hasta que el valle del río esté hecho,** esto no se pone: no habría adónde ir (`zona-valle.md`).
+
 ## 5. Por dentro
 
 La mazmorra, como está en `zona-rimewater.md`: se sube de casa en casa. **Los ocho están repartidos por el camino.**
@@ -114,7 +120,11 @@ La mazmorra, como está en `zona-rimewater.md`: se sube de casa en casa. **Los o
 - **Sin puntales, la mazmorra se mueve:** cada cierto tiempo cruje, y se cierra un paso.
 - **Halvard está arriba del todo,** al lado de ella. Fue quien la vio primero.
 
-**En la cresta está la salamandra, dormida, y se ve lo que es.** Hasta entonces era una luz. Late debajo de tu mano. Aquí decides:
+**En la cresta está la salamandra, dormida, y se ve lo que es.** Hasta entonces era una luz. Late debajo de tu mano.
+
+**Desde allí se ve el valle de abajo:** el río, tres chimeneas con humo y un barco en mitad de un prado. Es el aviso para quien ha venido derecho sin hablar con nadie. Y si has sacado a Halvard, que está al lado, pregunta: «¿Siguen viviendo abajo los de la barca?». Todavía puedes dar la vuelta y bajar.
+
+Aquí decides:
 
 | Qué haces | Qué pasa | Qué queda |
 |---|---|---|
@@ -158,6 +168,7 @@ Los que has sacado, unos días después. **Sin peleas.** Vas de casa en casa:
 | El reloj | «Con cada latido, un segundo» |
 | El pez | «El pez estaba vivo» |
 | Juntas dos | «No están muertos» |
+| Eskil te lo dice, o lo ves desde la cresta | «Río abajo hay tres casas y un barco. Si la pared cae, cae hacia allí» |
 | En la cresta | «El Corazón es un animal. Está dormido y tiene miedo» |
 | Arriba | «Vivía aquí. ¿Quién quitaba el hielo antes?» |
 

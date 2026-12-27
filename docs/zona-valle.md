@@ -85,7 +85,11 @@ A los pocos días ya lo cuentan riéndose, y la madera perdida es cada vez más.
 | **No cae,** porque llevaste a la salamandra a su casa | Kettil tiene un barco en mitad de un prado y ninguna riada. Con el deshielo el río va subiendo, y un día lo empujáis entre todos. Baja a ver el mar |
 | **Lo dejas todo como está** | Sigue esperando. Cada vez que pasas te pregunta si gotea más |
 
-**Si la pared cayó antes de que lo conocieras,** no hay misión: encuentras el barco encallado, tres casas menos y a Kettil y Asta solos. No te pregunta nada, porque ya no hace falta. **Para que no sea una trampa,** en Rimewater alguien tiene que decir a tiempo que río abajo vive gente (propuesta: Eskil, en el campanario; falta añadirlo allí).
+**Si la pared cayó antes de que lo conocieras,** no hay misión: encuentras el barco encallado, tres casas menos y a Kettil y Asta solos. No te pregunta si gotea. Te pregunta: **«¿Sabías que estábamos aquí?»**.
+
+- **No es una trampa** (dueño, 28 de diciembre): en Rimewater siempre te enteras antes, por Eskil o porque ves el humo de las casas desde lo alto de la pared (`zona-rimewater-misiones.md`). Si no bajaste, es cosa tuya.
+- **Si le dices que sí,** se da la vuelta y Asta te pide que te vayas. No vuelve a pasarte en la barca.
+- **Si le dices que no,** te cree. Hasta que baje Leif, que os avisó a los dos, y lo cuente. Si fuiste derecho y no hablaste con nadie de la aldea, no se entera nunca.
 
 **En la marisma,** si cae, esa noche sube mucho el agua, pero llega ya extendida: moja el pueblo y no se lleva a nadie.
 
