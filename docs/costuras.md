@@ -26,6 +26,34 @@
 
 **Las montañas siguen** (dueño): si una zona tiene montaña en una esquina, la vecina también. El último bosque, en sus dos esquinas de la derecha, por las laderas de la ceniza; Las cuestas, a la izquierda, por el Risco; el valle del río, arriba por la sierra del Risco y abajo por la de Rimewater. Y el arroyo va siempre al lado del camino, nunca por encima.
 
+### Las once zonas juntas
+
+Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jpg`). Mirado borde a borde el 28 de diciembre. **Estas esquinas sustituyen a las de «El plano en casillas»:**
+
+| Zona | Esquina (x, y) | Tamaño |
+|---|---|---|
+| Hollowmere | 0, 0 | 180 × 128 |
+| Las peñas | 0, -110 | 180 × 110 |
+| Cantera | 0, -280 | 180 × 170 |
+| Las cuestas | -130, -20 | 130 × 148 |
+| Risco | -270, -147 | 140 × 224 |
+| El último bosque | 180, -10 | 130 × 138 |
+| Ceniza | 310, 0 | 250 × 112 |
+| Los prados bajos | 0, 128 | 210 × 100 |
+| Marisma | 0, 228 | 210 × 190 |
+| El valle del río | -182, 128 | 182 × 190 |
+| Rimewater | -382, 77 | 200 × 144 |
+
+**Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.
+
+**Falta en mapas ya hechos:**
+
+1. Marisma: quitar la nieve de su borde oeste.
+2. Marisma: alargar el arroyo de las salinas hasta su borde norte, en x 84.
+3. Risco: abrir el cauce seco desde el pie del barranco helado hasta su borde este, en y 187 de su mapa, con un puentecito donde cruza el camino empedrado.
+
+**Queda por ajustar al dibujarlas:** los tonos de hierba, y las paredes altas, que en los planos son una mancha gris. Entre Rimewater, el Risco, Las cuestas y el valle queda un hueco de 52 × 51 casillas que no es de ninguna: es sierra, y no se pisa.
+
 ### Las alturas de los lados
 
 **Del dueño, 27 de diciembre:** si algún día podrás subir y saltar, esas alturas hay que aprovecharlas, y no poner solo un límite de árboles. No todas: una pared de muchos metros no se sube.

@@ -52,7 +52,7 @@ Las fechas ya están en las cuatro zonas y salen una cada veinte años. Hollowme
 - **Con las cuatro, el mercado grande:** un día vuelve a llenarse la plaza, con gente de las cuatro zonas que conoces, y solo faltan los que perdiste.
 - **Las casas nuevas se ven crecer** (propuesta): en una visita hay estacas y cuerdas; en la siguiente, las vigas; después, el tejado; y al final, humo en la chimenea y alguien a quien conocer.
 
-## El plano (propuesta de Claude; unas 170 × 128 casillas)
+## El plano (propuesta de Claude; 180 × 128 casillas; salidas y arroyo, donde los esperan las zonas de paso: `costuras.md`)
 
 ![Al empezar](zonas/hollowmere-1-empezar.png)
 
