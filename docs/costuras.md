@@ -12,7 +12,26 @@
 
 Las últimas 15 o 20 casillas de cada zona son ya de las dos. A un lado y otro del borde, lo mismo: suelo, árboles, paredes, agua, y el camino con su ancho y su dirección. Sales por un sitio y entras por el mismo. Quien pide la zona nueva mira primero los bordes de sus vecinas.
 
-No hacen falta zonas de relleno. Tampoco que los rectángulos cuadren todos a la vez en el continente (hoy no cierran: siguiendo los caminos, entre Rimewater y la marisma sobran unas 100 casillas de este a oeste y casi 50 de norte a sur): solo se ve un borde cada vez.
+No hacen falta zonas de relleno.
+
+## El plano en casillas
+
+**Del dueño, 27 de diciembre:** si algún día queremos un mapa único, que encaje cuanto antes; prefiere ampliar mapas ahora que cuando haya mil cosas dentro. **Propuesta de Claude, por aprobar:** cada zona tiene su sitio fijo, en casillas. Dibujo: `zonas/costuras-2.png`. Comprobado con los datos del juego: ninguna se solapa y los seis caminos coinciden a los dos lados.
+
+| Zona | Esquina (x, y) | Tamaño | Qué cambia |
+|---|---|---|---|
+| Hollowmere | 0, 0 | 180 × 128 | Sin hacer: 10 casillas más de ancho que en el plano. Salidas: cantera en x 118, marisma en x 46 (el campo de los viajeros se corre al este), Risco en y 48, ceniza en y 60 |
+| Cantera | 0, -170 | 180 × 170 | Nada |
+| Risco | -140, -147 | 140 × 224 | Nada |
+| Ceniza | 180, 0 | 250 × 112 | Nada |
+| Marisma | 0, 128 | 210 × 190 | Solo su borde oeste y el arroyo |
+| Rimewater | -252, 77 | de 200 × 144 a 252 × 175 | Crece por el este (el deshielo: río, camino y los primeros juncos) y por el sur |
+
+- **Rimewater crece solo por la derecha y por abajo:** así lo ya hecho no cambia de sitio. Crecer por la izquierda o por arriba movería todas las posiciones de sus misiones.
+- Los tamaños exactos los ajusta quien lo dibuje (los trozos del mapa tienen que ser iguales); lo que manda es que coincidan las salidas.
+- El arroyo de Hollowmere puede nacer al pie de los escalones del Risco, en el trozo nuevo de Rimewater.
+- Quedan pegadas zonas sin camino entre ellas (Risco y cantera, Rimewater y Hollowmere): por ahí, roca o bosque cerrado que se parezca a los dos lados.
+- **Toda zona nueva** recibe su esquina y su tamaño en esta tabla antes de dibujarse.
 
 ## Borde a borde
 
@@ -33,7 +52,7 @@ Dibujo de los dos primeros: `zonas/costuras-1.png`.
 
 ## Orden
 
-1. Rimewater, ahora que se está haciendo, y la franja oeste de la marisma.
+1. Rimewater, ampliada, ahora que se está haciendo, y la franja oeste de la marisma.
 2. Hollowmere, en su plano, antes de construirlo.
 3. El arroyo de la marisma, cuando se haga Hollowmere.
 4. Lo que está sin hacer nace ya con la regla.
