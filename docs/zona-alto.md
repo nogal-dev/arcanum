@@ -48,6 +48,7 @@
 | **Sur,** el camino de la piedra | Canteros viejos y tu pueblo de la luz | Alguna la sacas tú sin saberlo, al poner cimientos |
 | **Este,** los muelles y el golfo | Pescadores | Están bajo el agua, y las redes se enganchan en ellas |
 
+- **Una de las que faltan no la ha vendido nadie:** la lleva una tortuga en el lomo, y es una cacería de los aventureros (`gremios-historias.md`, «Cacerías menores»).
 - **No es una misión que se acaba en un pueblo.** Es una página de Apuntes que va creciendo. Con dos lados sabes que es una curva; con tres, que rodea la capital.
 - **Quién las compra** no se sabe hasta muy tarde: es quien quiere abrir la cerradura (`final.md`).
 - **Cuántas queden en su sitio** se nota en la misión final. El cómo, cuando toque.

@@ -148,6 +148,37 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 | La que Vuelve | Camino de Ceniza | La matas y al día siguiente está otra vez. Hay que encontrar las brasas de donde nace | Cada vez nace un poco más lejos |
 | El Viejo Verde | Un bosque | Un ciervo con un huerto en el lomo. Donde duerme, brota todo. Lo quieren muerto por los cuernos, y sin él se seca el valle | Se cayó de arriba: lleva las mismas plantas que ella. Si lo dejaste vivo, te enseña por dónde se sube |
 
+### Cacerías menores: la que ya conoces, pero distinta
+
+**Idea del dueño (27 de diciembre).** Algunas cacerías, las menores, son versiones más fuertes de una criatura corriente: más grande, evolucionada y con mecánicas nuevas. Así ya sabes un poco a qué vas. Otras siguen siendo bestias únicas, que solo existen en su cacería: las cinco de arriba.
+
+**La regla para hacerlas** (propuesta de Claude):
+
+1. **La corriente, primero.** El encargo no sale hasta que te has cruzado con ella.
+2. **Le ha pasado algo, y ese algo es del mundo.** Nunca «una más fuerte porque sí».
+3. **Conserva lo que ya sabes** (su ataque y su aviso) **y añade una o dos reglas** que salen de lo que le ha pasado.
+4. **Se le nota a la vista,** y deja un rastro propio.
+5. **Tiene nombre y página propia** en el bestiario, enlazada con la de la corriente.
+
+**La primera: la tortuga de la piedra** (la tortuga y la piedra son idea del dueño; el detalle, propuesta; nombre por poner). Una tortuga de túmulo durmió años pegada a una de las piedras con marcas que rodean la capital, y el caparazón le creció alrededor. Un día se levantó y se la llevó. La piedra lleva siglos conteniendo a lo de abajo, está cargada, y a ella la ha hecho crecer.
+
+- **Dónde:** los campos de la capital (`zona-alto.md`).
+- **El rastro:** donde ha dormido, las piedras sueltas amanecen de pie. Donde estaba la piedra, el campo se seca.
+- **Lo que ya sabes:** se encierra, levanta la losa y tira.
+- **Lo nuevo:** la piedra es parte de una cerradura, y cierra. Marca un cerco del que no sale nadie ni nada, y tus hechizos rebotan dentro. Tiene cuatro marcas que se encienden de una en una, y solo se le hace daño en la que brilla.
+- **Cómo acaba:** la matas y tienes la piedra; o se la sueltas sin matarla, que es más difícil, y vuelve a ser una tortuga corriente. **Luego, la piedra:** devolverla a su hueco y el campo sana, o venderla a quien las compra. Cuenta como una más del anillo para el final.
+
+**Otras, como ideas sueltas** (propuesta):
+
+| La corriente | Qué le ha pasado | Qué hace de nuevo |
+|---|---|---|
+| Diablillo de brasa | Cayó en un molde de la Forja y salió con la piel de hierro | En frío no le haces nada. Hay que calentarlo para que se ablande, y caliente corre más |
+| Escarchín | Lleva dentro un trozo del hielo que corta Ragna | Tiene su propio latido: cada poco hiela lo que esté mojado a su alrededor, él incluido |
+| Erizo de roca | Vive en las tierras del acero, con chatarra de la ciudad entre las púas | Sus lanzas se quedan clavadas, y luego vuelven a él por el mismo camino |
+| Halcón del vendaval | Forró el nido con plumas del ave | Cuando se lanza trae una ráfaga, que te empuja y desvía los hechizos. Solo si el ave voló |
+
+**Lo que hay que vigilar:** que no se repitan con las únicas. El Viejo Verde ya hace brotar todo donde duerme, y por eso el rastro de la tortuga no es de hierba.
+
 ### Lo que convendría dejar puesto ya
 
 **Corregido el 25 de diciembre.** Yo había propuesto una charca en cada zona. El dueño vio el fallo: si anda, no deja una o dos huellas, deja doscientas. Y si anda en línea, tampoco pasa por las cuatro zonas.

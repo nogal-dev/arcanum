@@ -1,0 +1,25 @@
+# Criaturas nuevas de piedra (sin construir)
+
+Los diseños son bocetos del Cartógrafo; los eligió el dueño el 27 de diciembre. Ese mismo día aprobó repartir los que se guardan por otras zonas, no por la cantera. Ataques y sitios son propuesta de Claude; el detalle se verá con cada zona.
+
+## Las cuatro que ya existen, con su dibujo nuevo
+
+| Criatura | Diseño elegido | Lámina |
+|---|---|---|
+| Duende de guijarro | B, Duende de piedra | `criaturas/piedra-pebble.jpg` |
+| Bruto de piedra | C, Brazo de maza | `criaturas/piedra-brute.jpg` |
+| Púa de aguja | C, Topo de picos | `criaturas/piedra-spiker.jpg` |
+| Montículo temblón | C, Sapo de roca | `criaturas/piedra-quaker.jpg` |
+
+**El sapo salta de verdad** (propuesta de Claude, sin confirmar): va por el aire hacia ti y golpea donde cae, con la sombra avisando. Hoy hace lo mismo que el bruto.
+
+## Las que se guardan
+
+| Criatura | Ataque | Dónde | Cómo se pelea |
+|---|---|---|---|
+| **Erizo de roca** (`piedra-quaker.jpg` B) | Cinco lanzas en estrella (la idea de las lanzas es del dueño) | Montañas de la ciudad de tierra; alguno en el camino de la piedra | No te apunta: te metes entre dos lanzas |
+| **Ciempiés de guijarros** (`piedra-pebble.jpg` C) | Con la cola de honda, tres piedras seguidas | Cuevas de esas montañas, de dos en dos o de tres en tres | Cada piedra es un trozo de cola. Se acorta, y mientras las recoge es tu momento |
+| **Oruga de rocas** (sale de `piedra-brute.jpg` B) | Una ola de tierra hacia delante | El túnel que cruza las montañas, sola | Para lanzarla abre las losas, y solo entonces se le hace daño de verdad. Deja galerías |
+| **Tortuga de túmulo** (`piedra-quaker.jpg` A) | Una piedra pesada que cae donde estás | Los campos de alrededor de la capital | No ataca si la dejas en paz. Dentro del caparazón no le haces nada; levanta la losa para tirar |
+
+La versión grande de la tortuga es una cacería: `gremios-historias.md`, «Cacerías menores».
