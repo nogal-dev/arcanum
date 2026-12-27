@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.149: los campos de los viajeros
+
+**Qué trae:** en la cantera, la marisma, el camino de ceniza y el Risco hay un campo alargado junto al camino, donde cabe una compañía con cinco carros, cuatro puestos y tres tiendas. Por ahora están vacíos: tierra pisada, rodadas, paja y una hoguera fría.
+
+**Para verlo:** F1, «Los campos de los viajeros».
+
+**Lo que decidí yo:** el claro viejo de la ceniza ya no tiene hoguera ni rodadas, pero sigue despejado, porque lo usan tres misiones. Los grupos de criaturas que estaban encima se han ido un poco más lejos. Cuando baja la lava, Wenna ya no dice que el bloque está junto al fuego de los viajeros, sino detrás de las estacas. Además, en español la misma zona se llamaba a ratos «Senda de Ceniza»: ahora es siempre «Camino de Ceniza».
+
+**Lo que me deja dudas:** los campos pasan desapercibidos mientras no haya nadie.
+
 ## v0.148.1: Ivo, en el arte del Cartógrafo
 
 **Qué trae:** el Señor de la tempestad ya es el hombre de La Calma que fue, con la cadena metida en los brazos, y el anillo se ve de cerca al abrirle la mano.

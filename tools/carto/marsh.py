@@ -14,6 +14,7 @@ from town import ob, path, doc, inside
 from PIL import Image, ImageDraw, ImageFilter
 land.FAR = 5.0
 from land import *
+from travel import Field
 W, H, TW, TH = 210, 190, 35, 38                                # the zone, and one of its tiles, in squares
 R = 5                                                          # samples of the field in a square
 LOW, HIGH = .16, .52                                           # where the water stops; once the Archive is quiet it never comes this high again (data/tide_data.gd)
@@ -164,6 +165,9 @@ def walk(pts, step):
         acc -= L
     return out
 furnish()
+# where a company of travellers can stop, by the salt road (v0.149)
+FIELD = Field(WAYS[2][0], (69.6, 38.8), (97, 30.6), -1, (7.4, 8.8, 9.6, 9, 7.4), seed=22); FIELD.clear(THINGS)
+PACKS[:] = [{(76, 30): (80, 11)}.get(p[:2], p[:2]) + p[2:] for p in PACKS]      # (these two or three stood where the field is, or by it: moved once all is scattered, so that nothing else moves)
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/marsh/'; FLOORS = 'üedcvska'
 
 # ---- the game's data, from the same plan
@@ -233,6 +237,7 @@ def data():
     out = dict(name='marsh', tiles=dict(dir='res://assets/maps/marsh/', w=TW * T.T, h=TH * T.T, cols=math.ceil(W / TW), rows=math.ceil(H / TH)), over=over, w=W * T.T, h=H * T.T, rects=[], circles=circles, turned=turned_, tris=tris, places=[], roadEnds=[], exits=[], layout=None, houses=[dict(id=h['id'], roof=f"res://assets/marsh/roof-{h['id']}.webp", x=U(h['x'] - h['w'] / 2), y=U(h['y'] - h['h'] / 2), w=U(h['w']), h=U(h['h']), margin=T.T, turn=round(h['turn'], 2), wings=[[U(h['x'] - h['w'] / 2 + a), U(h['y'] - h['h'] / 2 + b), U(c), U(d)] for a, b, c, d in T.wings(h)],
                           doors=[dict(zip('xy', X(T.place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in HOMES if h['room']],
                water=dict(img=OUT.replace('godot/', 'res://') + 'ground.png', knots=KNOTS, high=HIGH, low=LOW, deep=.09, boats=[X((116.3, 74)), X((112.4, 74.2)), X((205.4, 78.4))]), heights=dict(w=W, h=H, top=0, cuts=[hill(T1, 0, 1), hill(T2, I2, 2), hill(T3, I3, 3)], ways=[[*X((112.2, 183.8)), *X((104.6, 183.6)), U(2)]]))
+    out['field'] = FIELD.data(U)
     out['quest'] = dict(route=[c for p in smooth(CAUSEWAY, 8) for c in X(p)], gives=[U(g) for g in GIVES], second=[U(g) for g in SECOND], lost=[[U(a), U(b)] for a, b in LOST], lost_at=[[*map(math.floor, lost_box(k)[:2]), *lost_box(k)[2:]] for k in LOST])      # the causeway, for whoever walks it, and the stretch that falls
     out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/marsh.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(over), 'over')
     q = [p for p in smooth(GREAT, 3) if RIVER[0] <= p[0] <= RIVER[1]]; print('river', [[round(c * 48) for c in p] for p in q], 'width', U(2 * max(w for _, w in zip(*zip(*WIDTH())))))
@@ -407,6 +412,7 @@ def compose(files, at, tile):
                 if not pic.box(q, 20): continue
                 d = s.inward(q); k = np.clip(d * 18 + .5, 0, 1); s.light(1 - .3 * np.clip(1 + d / .3, 0, 1) * (d < 0) * ((X - (q[0][0] + q[2][0]) / 2) + (Y - (q[0][1] + q[2][1]) / 2) < 0)); s.tint(c, k * (.93 + n2 * .1)); s.tint((255, 252, 246), k * np.clip(1 - d / .34 + n2 * 1.6, 0, 1) * .8); s.tint(tuple(int(a * .8) for a in c), k * np.clip(d / 2 - .1, 0, 1) * .5 * np.clip((s.field(1.6, 27 + i * j) - .3) * 3, 0, 1)); s.light(1 + .10 * k * np.clip((s.field(2.4, 28) - .55) * 6, 0, 1))
     # the ways, and the flagstones of the old one
+    FIELD.paint(s, ('d', (148, 124, 84)), ('e', (138, 150, 84)))      # the travellers' field: trodden ground, ruts, and a fire gone cold
     for i, (p, wide, kind) in enumerate(WAYS):
         l = smooth(p, 8)
         if any(x - 5 < a < x + w + 5 and y - 5 < b_ < y + h + 5 for a, b_ in l): s.way(l, wide, ('d', (156, 130, 92), .6), 200 + i * 10, kind == 'road', .95 if kind == 'road' else .85)
@@ -439,6 +445,7 @@ def compose(files, at, tile):
     pic.im = show(); (ax, ay), (bx, by) = STEPS
     if pic.box(STEPS, 90):
         for i in range(12): u = i / 11; cx, cy = ax + (bx - ax) * u, ay + (by - ay) * u; t = (196 - 7 * (11 - i), 184 - 7 * (11 - i), 160 - 6 * (11 - i)); q = [(cx - .34, cy - 1), (cx + .34, cy - 1), (cx + .34, cy + 1), (cx - .34, cy + 1)]; b2 = pic.box(q, 2); ImageDraw.Draw(pic.im).polygon([pic.P(p) for p in q], fill=t, outline=(52, 44, 36))
+    FIELD.stones(pic)
     os.makedirs(OUT + 'over', exist_ok=True); name = f'{x // TW}-{y // TH}'; pic.im.save(f'{OUT}{name}.webp', 'WEBP', quality=82, method=2)
     # ---- and what stands out of the water
     import homes; o = Over(s.pw, s.ph, (-x, -y)); inside_ = lambda q, g=3: any(x - g < a < x + w + g and y - g < b_ < y + h + g for a, b_ in q)

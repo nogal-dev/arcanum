@@ -10,7 +10,7 @@ const HEAR := "Something is cracking out there, to the east, like a cart over gr
 const CALL := "It's coming down the old bed! Here! There are three places to turn it!"
 const TITLE := "The lava comes down the valley"
 const STONES := {
-	"wenna": ["Stones! Anything that weighs!", "It has three hollows on its way! Lead it into them!", "Up there there's a floodgate, from when the Forge worked!", "By the travellers' fire, that block! Push it into the bed!", "The hollow beside us is shut by a crust! Break it!"],
+	"wenna": ["Stones! Anything that weighs!", "It has three hollows on its way! Lead it into them!", "Up there there's a floodgate, from when the Forge worked!", "Behind the stakes, that block! Push it into the bed!", "The hollow beside us is shut by a crust! Break it!"],
 	"wat": ["My back is not made for this!", "I can feel it in my teeth.", "Earth! Sand! Just below a hollow, so it backs into it!", "Water only works once it's here!", "If any gets over, throw water on it! Or another wall!"]}
 const BACK := "Back! Leave it! Back to the house!"
 const HOUSE := {

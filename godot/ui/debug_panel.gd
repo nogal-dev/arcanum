@@ -304,6 +304,16 @@ func _ready() -> void:
 	frow.add_child(_button(tr("From the bedroom"), func(): _floors("up")))
 	frow.add_child(_button(tr("From the terrace"), func(): _floors("terrace")))
 	frow.add_child(_button(tr("With a creature after you"), func(): _floors("chased")))
+	# where a company of travellers can stop, in each of the four zones (v0.149)
+	var fieldrow := HBoxContainer.new()
+	fieldrow.add_theme_constant_override("separation", 8)
+	box.add_child(fieldrow)
+	fieldrow.add_child(_label(tr("The travellers' fields")))
+	for q in [["In the quarry", "quarry"], ["In the marsh", "marsh"], ["On the Cinder Road", "cinder"], ["On the Galecrag", "crag"]]:
+		fieldrow.add_child(_button(tr(q[0]), func():
+			close()
+			var edge: Array = JSON.parse_string(FileAccess.get_file_as_string("res://zones/%s.json" % q[1])).field.edge
+			world.enter_zone(q[1], Vector2(edge[26], edge[27]))))
 	# the Galecrag (v0.142), from its foot to its top
 	var gcrow := HBoxContainer.new()
 	gcrow.add_theme_constant_override("separation", 8)

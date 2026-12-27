@@ -110,9 +110,11 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **En las ciudades grandes, dos sitios** (dueño): uno cerca de la gente y otro apartado, para los que entierran (`ciudades.md`, «Dónde acampa cada una»).
 
-**Cómo están hoy:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. El sitio nuevo de cada una está debajo.
+**Hechos en la v0.149,** vacíos, a la espera de las compañías.
 
-**Dónde van (aprobado por el dueño, 27 de diciembre; sin construir, encargado para después del Risco).** Dibujado sobre los mapas del juego, con cinco carros, cuatro puestos y tres tiendas a tamaño real:
+**Cómo estaban antes:** en el camino de ceniza y en el Risco hay un claro redondo de unas 9 o 10 casillas, donde no cabe una compañía. En la cantera y la marisma no hay ninguno. El sitio nuevo de cada una está debajo.
+
+**Dónde van (aprobado por el dueño, 27 de diciembre; hecho en la v0.149).** Dibujado sobre los mapas del juego, con cinco carros, cuatro puestos y tres tiendas a tamaño real:
 
 ![Los cuatro campos](zonas/campos-viajeros.jpg)
 
@@ -125,7 +127,7 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 **No hace falta ampliar ningún mapa.** El más justo es el de la ceniza, con el árbol testarudo detrás; si queda apretado, se alarga hacia la granja. **Regla del dueño:** antes que meterlo apelotonado, se amplía un poco el mapa.
 
-Como se aprobó al principio: en cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas. En el camino de ceniza ya está. En la cantera y la marisma, que ya están hechas, falta buscarles el sitio.
+Como se aprobó al principio: en cada zona, **un claro junto al camino donde quepan tres o cuatro carros y una hoguera,** para las compañías que viajan (`ciudades.md`, «Lo que hay entre las ciudades»). Mientras no existan, solo hay ceniza fría y rodadas.
 
 ## Tamaños (propuesta, provisional)
 

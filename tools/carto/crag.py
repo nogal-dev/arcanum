@@ -10,6 +10,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, shapes, town as T, homes
 from town import ob, doc, inside
 from land import *
+from travel import Field
 W, H, TW, TH = 140, 224, 28, 32
 BIG = T.BIG; U = lambda v: round(v * T.T, 1); BAND = .8; ONE = 2       # a height is drawn as a wall two of the Cartographer's drops high; BAND: what each one more adds, in squares
 DEEP = lambda n: min(2.6, face_depth(ONE) + BAND * (n - 1))             # how much ground the wall of n heights takes up
@@ -89,7 +90,7 @@ SH = dict(rmat='shingle', rkind='gable'); RED, TEAL, BLUE, OCHRE, PLUM = (1.35, 
 HOMES = [home('c0', 26.8, 73.6, 5, 4, -10, 's', SH, RED), home('c1', 33.8, 75, 5, 4, 14, 'n', SH, TEAL), home('c2', 51, 71, 6, 4, -8, 's', SH, RED), home('c3', 64.2, 70, 6, 4, 6, 's', SH, BLUE), home('c4', 53.6, 76.6, 5, 4, 10, 'n', SH, OCHRE), home('c5', 87, 70.6, 5, 4, 12, 'w', SH, OCHRE), home('c6', 46.4, 58, 5, 4, 4, 's', SH, PLUM), home('c7', 71.4, 56.8, 5, 4, -6, 's', SH, RED)]
 SPIRE = (31, 16.4, 7.6)                                        # the Spire seen from outside: its middle, how wide, and its door to the south
 SPAWN = (137, 195.6); LANDS = [(24, 104.6), (40, 104), (56, 103.6), (70, 104.4), (90, 101)]      # where whoever goes over the drop comes out of the cloud, below
-CAMPED = (100.6, 184.6); FOG = (116, 192.5)
+CLEARING = (100.6, 184.6); FOG = (116, 192.5)
 PACKS = [(66, 190), (40, 191), (127, 152), (18, 172), (32, 171.6), (90, 168), (113, 112), (84, 151.4), (28, 156), (72, 134), (22, 137), (126, 84), (112, 42), (60, 116), (24, 117), (90, 113.4), (32, 102.4), (80, 97), (44, 91.4), (26, 40.4), (82, 40.4), (88, 16)]
 
 # ---- what stands on it
@@ -102,7 +103,7 @@ for h in HOMES: big(h['x'], h['y'], math.hypot(h['w'], h['h']) / 2 + .6)
 for p in LANDS + [SPAWN]: big(*p, 1.5)
 for x, y in ((89, 183), (58, 172), (88, 160.6), (36, 132), (85, 113)): big(x, y, 2)      # the five mirrors' rocks (v0.143)
 for x, y in ((22, 98.4), (18.6, 108), (19, 117)): big(x, y, 1.6)                       # the three basins (v0.148)
-big(*NEST, 9); big(*SPIRE[:2], SPIRE[2] + 1); big(31, 27, 2.4); big(*CAMPED, 4.4); big(*FOG, 5); big(118, 195.6, 1.6); big(12.6, 119.4, 1.6); big(*VIGIL, 3); big(*HAWK, 3)
+big(*NEST, 9); big(*SPIRE[:2], SPIRE[2] + 1); big(31, 27, 2.4); big(*CLEARING, 4.4); big(*FOG, 5); big(118, 195.6, 1.6); big(12.6, 119.4, 1.6); big(*VIGIL, 3); big(*HAWK, 3)
 rows = [(l, w / 2 + .4) for l, w in way_lines] + [(paved, 1.9), (line, WIDE / 2 + 1)]
 def free(p, r, edge=.5):
     if any(math.dist(p, q[:2]) < r + q[2] for q in taken) or any(near(p, l) < r + w for l, w in rows if min(a[0] for a in l) - 5 < p[0] < max(a[0] for a in l) + 5 and min(a[1] for a in l) - 5 < p[1] < max(a[1] for a in l) + 5): return False
@@ -122,6 +123,9 @@ scatter('pine', 34, (0,), .85, where=EASTV, seed=5); scatter('treeA', 18, (0,), 
 scatter('bigRockA', 10, (0,), 1, where=EASTV); scatter('bigRockA', 6, (0,), 1, where=LOW, seed=1); scatter('bigRockA', 13, (1, 2), 1, where=WOOD); scatter('bigRockA', 16, (3, 4), 1, where=(8, 92, 98, 128)); scatter('bigRockA', 5, (5,), .95); scatter('bigRockA', 13, (7, 8), .95, where=(13, 2, 104, 48), rsnow='lots'); scatter('bigRockA', 3, (6,), .8)
 scatter('rock', 60, (0, 1, 2), .45); scatter('rock', 34, (3, 4, 5), .45, seed=1); scatter('snowRock', 26, (7, 8), .45); scatter('iceSpikes', 8, (7, 8), .6); scatter('cairn', 9, (3, 4), .4, turn=False); scatter('bush', 60, (0, 1, 2), .5); scatter('bush', 16, (5, 6), .45, seed=3); scatter('bush', 20, (3, 4), .5, seed=4)
 scatter('tallGrass', 230, (0, 1, 2), .35, turn=False); scatter('grassTuft', 130, (3, 4, 5, 6), .3, turn=False); scatter('pebbles', 170, (0, 1, 2, 3, 4, 5, 6, 7), .3); scatter('snowPatch', 22, (5, 6), .6); scatter('snowPatch', 10, (0,), .6, seed=2, where=(108, 0, 132, 34))
+# where a company of travellers can stop, in the meadow at the foot (v0.149)
+FIELD = Field(WAYS[1][0], (81, 197), (46, 198), 1, (7.6, 8.8, 9.4, 9.2, 8), seed=24); FIELD.clear(THINGS, OFF)
+PACKS[:] = [{(66, 190): (61, 205), (40, 191): (30, 189)}.get(p[:2], p[:2]) + p[2:] for p in PACKS]      # (these two or three stood where the field is, or by it: moved once all is scattered, so that nothing else moves)
 for x, y in BOULDERS: THINGS.append(ob('bigRockA', x - .5 + OFF, y - .5 + OFF, round(y) % 4, rsnow='lots'))
 SEEN_ONLY = ('bush', 'tallGrass', 'grassTuft', 'pebbles', 'snowPatch')
 if not all(o['t'] in shapes.SHAPE or o['t'] in SEEN_ONLY for o in THINGS): sys.exit(f"the game would walk through {set(o['t'] for o in THINGS if o['t'] not in shapes.SHAPE and o['t'] not in SEEN_ONLY)}")
@@ -164,11 +168,8 @@ def compose(files, at, tile):
         if q.get('void'): s.over(('c', (86, 90, 98)), m, 500)     # (rock far below, that nobody sees through the cloud)
         else: ground(q['lv'], m, 20 * i + 20); s.light(1 + .10 * np.clip(1 - np.abs(d - .22) / .2, 0, 1))
     s.light(1 + F_(13, 50) * .14 + F_(3.4, 51) * .07)
-    g = np.hypot(X - CAMPED[0], (Y - CAMPED[1]) * 1.1) + n1 * 2.4      # where the travellers camp: trodden ground, ruts, a fire gone cold
-    if g.min() < 7:
-        s.over(('d', (156, 134, 96), .6), np.clip((4.4 - g) * 1.2, 0, 1) * .8, 142)
-        for q in ([(103.4, 191.6), (103.8, 188.6), (102.6, 185), (100, 182.4)], [(98.4, 192.4), (97.6, 188.6), (98.4, 185)]): d, *_ = s.distance(smooth(q, 8), False); s.light(1 - .26 * np.clip(1 - np.abs(np.abs(d - .5) + n2 * .1) / .1, 0, 1) * np.clip((s.field(1.6, 143) - .25) * 5, 0, 1))
-        k = np.hypot(X - CAMPED[0], Y - CAMPED[1]) + n1 * .6; s.tint((46, 42, 40), np.clip((.95 - k) * 3, 0, 1) * .8); s.tint((168, 162, 156), np.clip((.55 - k) * 4, 0, 1) * .7)
+    # the travellers' field: trodden ground, ruts, and a fire gone cold
+    FIELD.paint(s, ('d', (154, 130, 88)), ('ü', (178, 162, 96)))
     g = np.hypot(X - NEST[0], (Y - NEST[1]) * 1.4) + n1 * 2
     if g.min() < 11: s.light(1 - .10 * np.clip(9 - g, 0, 1)); s.over(('c', (120, 120, 126)), np.clip(7.6 - g, 0, 1) * .6, 144)      # (where she lies; her nest comes with her, v0.145)
     if ('paved', x, y) in at: p = np.zeros((s.ph, s.pw, 4), np.float32); q = np.asarray(get(('paved', x, y))).astype(np.float32); p[:, -q.shape[1]:] = q; k = p[..., 3:] / 255 * np.clip((s.field(1.6, 61) + .3 * F_(.4, 62) - .2) * 6, .3, 1)[..., None]; s.im = s.im * (1 - k) + np.clip(p[..., :3] * np.array([1.42, 1.36, 1.24], np.float32), 0, 255) * k
@@ -206,6 +207,7 @@ def compose(files, at, tile):
     for i, q in enumerate(RAMPS): d = q['len'] / 2 - lip(q['len']); pic.lay(tinted(get(('ramp', i)), TONE[q['lv']]), q['c'][0], q['c'][1] + d, 0)
     if seen([SPIRE[:2]], 14): s.im = np.asarray(pic.im).astype(np.float32); spire(s, X, Y, n1, n2); pic.im = Image.fromarray(np.clip(s.im, 0, 255).astype('uint8'))
     pic.shadows([(q, .9) for h_ in HOMES for q in homes.outline(h_)])
+    FIELD.stones(pic)
     for i, h_ in enumerate(HOMES): pic.lay(tinted(get(('home', i, 0)), h_['tint']), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
     t = np.asarray(get(('things', x, y))).astype(np.float32).copy(); r_, g_, b_ = t[..., 0], t[..., 1], t[..., 2]; larch = np.clip(np.minimum((g_ - r_ * 1.12) / 14, (g_ - b_ * 1.45) / 14), 0, 1) * np.clip((g_ - 66) / 20, 0, 1)      # (its broad trees are larches here, golden in autumn)
     t[..., :3] = t[..., :3] * (1 - larch[..., None]) + np.clip(g_[..., None] * np.array([1.16, .86, .30]), 0, 255) * larch[..., None]; pic.over(Image.fromarray(t.astype('uint8'))); os.makedirs(OUT, exist_ok=True); pic.im.save(f'{OUT}{x // TW}-{y // TH}.webp', 'WEBP', quality=84, method=2); return f'{x // TW}-{y // TH}', round(time.time() - t0)
@@ -257,6 +259,7 @@ def data():
     out = dict(name='crag', tiles=dict(dir='res://' + OUT[6:], w=TW * T.T, h=TH * T.T, cols=math.ceil(W / TW), rows=math.ceil(H / TH)), w=W * T.T, h=H * T.T, rects=[], circles=circles, turned=turned_, tris=tris, places=[], roadEnds=[], exits=[], layout=None,
                heights=dict(w=W, h=H, top=0, ways=ways, cuts=[dict(pts=[c for p in q['q'] for c in X(p)], up=True, lv=q['lv'], wall=0, **(dict(void=True) if q.get('void') else dict(walls=[U(DEEP(min(n, 3))) if n else 0 for n in q['walls']]))) for q in STEPS]),
                peaks=dict(cloud='res://' + OUT[6:] + 'cloud.png', inside=[3, 4], nest=X(NEST), lands=[X(p) for p in LANDS], lee=[[0, U(51), U(98), U(33), .3]], bridges=[[*X(a), *X(b), U(BW)] for a, b in BRIDGES + [CROSS]]))
+    out['field'] = FIELD.data(U)
     out['gully'] = dict(line=[[round(a, 2), round(b, 2)] for a, b in smooth(GULLY, 8)], wide=SLIDE, rocks=[[round(a, 2), round(b, 2)] for a, b in BOULDERS])      # (for the sled: in squares)
     # where the cloud lies: how far each point is from the heights it hides (red: from below; green: those that stand out of it, with their bridges; blue: without them)
     n = 6; lv = np.zeros((H * n, W * n), int)

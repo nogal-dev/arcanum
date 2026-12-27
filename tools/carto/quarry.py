@@ -15,6 +15,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, town as T
 from town import ob, path, doc, inside
 from land import *
+from travel import Field
 W, H, TW, TH = 180, 170, 36, 34                                # the zone, and one of its tiles, in squares
 BIG = T.BIG; U = lambda v: round(v * T.T, 1)
 
@@ -160,6 +161,9 @@ def furnish():
     scatter('rock', 26, 0, r=.45, by=5); scatter('rock', 34, 1, r=.45, by=4); scatter('rock', 34, 2, r=.45, by=4); scatter('rock', 44, 3, r=.45); scatter('bush', 70, 3, r=.5); scatter('bush', 24, 2, r=.45); scatter('bush', 6, 1, r=.45); scatter('stump', 8, 3, r=.5, where=(44, 148, 18, 10))
     scatter('tallGrass', 240, 3, r=.35, turn=False, wall=.9); scatter('tallGrass', 60, 2, r=.35, turn=False); scatter('grassTuft', 90, (1, 2), r=.35, turn=False); scatter('grassTuft', 120, 3, r=.35, turn=False, wall=.9); scatter('pebbles', 210, (0, 1, 2), r=.3); scatter('pebbles', 50, 3, r=.3, wall=.9); scatter('bones', 9, (0, 1), r=.5)
 furnish()
+# where a company of travellers can stop, by the road to the capital (v0.149)
+FIELD = Field(WAYS[4][0], (124, 131.4), (148, 99), -1, (6.6, 8.6, 9.6, 8.4, 6.8), seed=21); FIELD.clear(THINGS)
+PACKS[:] = [{(146, 114): (161, 110)}.get(p[:2], p[:2]) + p[2:] for p in PACKS]      # (these two or three stood where the field is, or by it: moved once all is scattered, so that nothing else moves)
 # where the quarrymen set up their barrier (data/quarry_data.gd, BARRIERS), nothing loose lies under it
 BARRED = [[[76.6, 90.2], [75.9, 97.4], [76.4, 109.2], [77.4, 115.8]], [[83.2, 97.5], [90.9, 99.5]], [[117.4, 72.1], [122.8, 72.5], [141.6, 74.6]], [[98.2, 32.0], [105.9, 41.8]]]
 under = [o for o in THINGS if o['t'] in ('rock', 'bush', 'tallGrass', 'ruBlocks') and any(near((o['x'] - 3 + o.get('w', 1) / 2, o['y'] - 3 + o.get('h', 1) / 2), l) < .95 for l in BARRED)]
@@ -251,6 +255,8 @@ def compose(files, at, tile):
         if kind == 'rushes': s.over(('d', (78, 72, 50), .7), np.clip((d - 1.7 + F_(1.6, 330 + i) * 2.4) * 1.4, 0, 1) * .8, 340 + i)
         s.light(1 + .30 * slope * -(gx + gy) / g / math.sqrt(2) - .07 * np.clip(d / 1.6, 0, 1)); s.light(1 + .10 * np.clip(1 - np.abs(d + .35) / .4, 0, 1))
         if kind == 'water': s.water(s.inward(q) - 1.35 + F_(1.6, 360 + i) * .5, ('Í', (70, 122, 100), .8), 350 + i, (18, 62, 54), shore=('d', (86, 80, 54), .7))
+    # the travellers' field: trodden ground, ruts, and a fire gone cold
+    FIELD.paint(s, ('d', (150, 126, 88)), ('ü', (166, 152, 92)))
     # the ways: brown earth outside, pale dust on the stone
     pit = np.clip(np.maximum(dA, dO) * 2 + .5, 0, 1); deep = np.clip(dB * 2 + .5, 0, 1); low = np.clip(dC * 2 + .5, 0, 1); EARTH, GREY = (152, 126, 88), ((178, 163, 136), (139, 126, 106), (106, 97, 84))
     for i, (p, wide, kind) in enumerate(WAYS):
@@ -288,6 +294,7 @@ def compose(files, at, tile):
     import homes
     pic.shadows([(q, 1.0) for h_ in HOMES for q in homes.outline(h_)])
     for i, h_ in enumerate(HOMES): pic.lay(get(('home', i, 0)), h_['x'], h_['y'], h_['turn'], cut=homes.cuts(h_))
+    FIELD.stones(pic)
     pic.over(get(('things', x, y))); os.makedirs(OUT, exist_ok=True); pic.im.save(f'{OUT}{x // TW}-{y // TH}.webp', 'WEBP', quality=82, method=2); return f'{x // TW}-{y // TH}', round(time.time() - t0)
 
 # ---- the game's data, from the same plan
@@ -339,6 +346,7 @@ def data():
                           doors=[dict(zip('xy', X(T.place(h, x, y))), rot=round({'s': 0, 'w': 90, 'n': 180, 'e': -90}[s] + h['turn'], 2)) for s, x, y in h['doors']]) for h in opened]
     # what its missions go by (world/quarry.gd): the creatures' mouths, the way the carts take down to the pit, the ramps
     way = smooth([(98.6, 114), (95.7, 110.8), (93.4, 106.4), (89, 102.6), TOP(r3), r3['c'], FOOT(r3), (96, 86.4), (105, 80), (110.6, 66), (109, 49), (105.4, 40), TOP(r4)], 8)
+    out['field'] = FIELD.data(U)
     out['quest'] = dict(mouths=[[*X(h['c']), h['down']] for h in HOLES], adit=[*X(ADIT['c']), ADIT['down']], covered=[*X(COVERED), 87], route=[c for p in way for c in X(p)], ramps=[[*X(q['c']), q['down'], *X(TOP(q)), *X(FOOT(q))] for q in RAMPS])
     import reach; near_ = [q for q in turned_ if math.dist(q[:2], X((126.5, 65))) < 9]; turned_[:] = [q for q in turned_ if q not in near_]; shut += near_; out['blocked'] = shut; out['north'] = north; out['heights']['links_all'] = reach.links(out); out['turned'] = turned_ + north; out['heights']['links_open'] = reach.links(out); out['turned'] = turned_ + shut + north; out['heights']['links'] = reach.links(out); out['turned'] = turned_; json.dump(out, open('godot/zones/quarry.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print(json.dumps(dict(spawns=[(U(x), U(y), n) for x, y, n in PACKS], boss=X(BOSS), dunstan=X(DUNSTAN), spawn=X(SPAWN), adit=X(ADIT['c']), camp=X(CAMP[:2]))))

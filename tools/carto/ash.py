@@ -11,6 +11,7 @@ from concurrent.futures import ProcessPoolExecutor
 import numpy as np, town as T
 from town import ob, doc, inside
 from land import *
+from travel import Field
 W, H, TW, TH, R = 250, 112, 25, 28, 6                      # the zone and its tiles, in squares (they must fit it exactly: the game gives them all one size); R: pixels a square in what is worked out for all of it at once
 BIG = T.BIG; U = lambda v: round(v * T.T, 1)
 
@@ -59,7 +60,7 @@ POOLS = [(100, 86.8, 1.5, 'a'), (109.6, 87.8, 1.8, 'b'), (116.8, 87.4, 1.2, 'a')
 VENTS = [(104.6, 87.6, 1.3), (98.6, 80.6, .62), (110.8, 80.8, .62), (106.4, 95, .62), (90.8, 89.6, .68), (95.2, 93.4, .62), (203.4, 24.4, .66)]      # the great one, three that keep their time, the one that won't have you near, the fourth of the small ones, and the one that throws you up to the ledge
 TREE = (69, 79); SPRING = (29.6, 87); ROOTS = [(68, 81), (60, 88), (50, 95), (40, 90), (31.6, 87.4)]
 BOSS = (213, 79); BRIDGE = (178.1, 73.3, 22); FOUNT = (133, 76)
-CAMPED = (71, 56.4)                                               # beside the road, where three or four wagons fit round a fire: whoever travels stops here
+CLEARING = (71, 56.4)                                             # beside the road, where nothing grows: whoever loses their home meets and camps there (v0.137)
 WALL = [[(45, 34), (46.2, 39.4), (46.4, 45)], [(46.8, 53), (46.4, 56.6)]]
 EDGE = [WALL[0] + [(46.55, 45.8)], [(46.6, 52.5)] + WALL[1]]      # (as it is drawn: up to the very gap)
 STAKES = []
@@ -108,7 +109,7 @@ for x, y, r in SLAG: big(x, y, r / 2 + .4)
 for x, y, _ in PACKS: big(x, y, 3)
 for x, y, _ in STAKES: big(x, y, .8)
 for x, y in [(21 + i * 2, 43 + j * 2.6) for i in range(12) for j in range(5)]: big(x, y, 1.7)
-for x, y, r in ((*BOSS, 8.6), (*TREE, 3.4), (*SPRING, 3), (*FOUNT, 2.4), (*CAMPED, 5.2), (*BRIDGE[:2], 5), (226, 74, 5), (225, 90, 4), (226, 50, 4), (190, 5, 4), (207, 110, 5), (171, 36, 3), (55, 36, 3), (4, 60, 4), *((x, y, .4) for x, y in smooth(ROOTS, 6))): big(x, y, r)
+for x, y, r in ((*BOSS, 8.6), (*TREE, 3.4), (*SPRING, 3), (*FOUNT, 2.4), (*CLEARING, 5.2), (*BRIDGE[:2], 5), (226, 74, 5), (225, 90, 4), (226, 50, 4), (190, 5, 4), (207, 110, 5), (171, 36, 3), (55, 36, 3), (4, 60, 4), *((x, y, .4) for x, y in smooth(ROOTS, 6))): big(x, y, r)
 for q in WALL: [big(x, y, 1.1) for x, y in smooth(q, 5)]
 beds = [(smooth(q, 4), 5.4) for q in (BED, TOFARM, TOCAMP)]; hot = [(smooth(RIVER, 4), WIDE + 1), (smooth(ARM, 4), 3)]; walls = [VALE, S1, S2, LEDGE]; closed = [RAVINE, MOAT, LAKE, S1]
 def free(p, r, wall=1.6):
@@ -139,6 +140,9 @@ def furnish():
     put('treeA', 145, 24, 1, w=2, h=2); put('treeA', 157, 21.8, 0, w=2, h=2); put('treeA', 159, 27.6, 2, w=2, h=2); put('treeA', 146.6, 29.8, 3, w=2, h=2); put('lobedA', 154, 28.8, 0, w=3, h=3); put('bench', 150, 27.4, 0)
     for x, y in ((149, 23), (152, 30.6), (150.6, 24), (158, 26), (143.4, 27.6), (155, 24.4)): put('tallGrass', x, y)
 furnish()
+# where a company of travellers can stop, across the road from the clearing (v0.149)
+FIELD = Field(ROAD, (52, 61.6), (82, 60.2), 1, (8.2, 8.6, 7.6, 8.4, 9.4), seed=23); FIELD.clear(THINGS, OFF)
+PACKS[:] = [{(58, 58): (46, 82), (74, 71): (81, 84)}.get(p[:2], p[:2]) + p[2:] for p in PACKS]      # (these two or three stood where the field is, or by it: moved once all is scattered, so that nothing else moves)
 THINGS[:] = [o for o in THINGS if not any(near((o['x'] - OFF + o.get('w', 1) / 2, o['y'] - OFF + o.get('h', 1) / 2), smooth(q, 4)) < 2.2 or math.dist((o['x'] - OFF + o.get('w', 1) / 2, o['y'] - OFF + o.get('h', 1) / 2), q[-1]) < r + .8 for q, r in SIDES)]
 APP = next((a for a in sys.argv[1:] if a.endswith('.html')), ''); OUT = 'godot/assets/maps/cinder/'; FLOORS = 'e\u00fcdSucyqhl'
 
@@ -219,13 +223,8 @@ def compose(files, at, tile, F):
     g = np.hypot(X - SPRING[0], (Y - SPRING[1]) * 1.1) + n1
     if g.min() < 4: s.over(('l', (146, 118, 82), .8), np.clip((2.3 - g) * 3, 0, 1), 140); s.light(1 - .2 * np.clip((1.9 - g) / 1.4, 0, 1) - .2 * np.clip(1 - np.abs(g - 2.3) / .3, 0, 1))
     if seen([BOSS], 12): d = np.hypot(X - BOSS[0], Y - BOSS[1]) + n1 * 2; s.over(('S', (104, 95, 92), .8), np.clip((8.2 - d) * 1.4, 0, 1) * .8, 141); s.light(1 - .16 * np.clip(1 - np.abs(d - 7.6) / .4, 0, 1))
-    # where the travellers camp: trodden ground, the wagons' ruts coming in and turning, and a fire gone cold
-    g = np.hypot(X - CAMPED[0], (Y - CAMPED[1]) * 1.1) + n1 * 2.4
-    if g.min() < 7:
-        s.over(('d', (158, 142, 124), .6), np.clip((4.5 - g) * 1.2, 0, 1) * .75, 142); s.light(1 - .07 * np.clip((4.6 - g) * 2, 0, 1))
-        for q in ([(66.6, 63.6), (67.4, 59.4), (69.4, 54.4), (73.4, 53.2)], [(76.4, 61.2), (75, 58.4), (74.6, 55.6)], [(68.6, 63.8), (68, 60.4), (67.6, 57.4)]):
-            d, *_ = s.distance(smooth(q, 8), False); s.light(1 - .26 * np.clip(1 - np.abs(np.abs(d - .5) + n2 * .1) / .1, 0, 1) * np.clip((s.field(1.6, 143) - .25) * 5, 0, 1))
-        k = np.hypot(X - CAMPED[0], Y - CAMPED[1]) + n1 * .6; s.tint((52, 47, 46), np.clip((.95 - k) * 3, 0, 1) * .8); s.tint((176, 168, 162), np.clip((.55 - k) * 4, 0, 1) * .75)
+    # the travellers' field: trodden ground, ruts, and a fire gone cold
+    FIELD.paint(s, ('d', (150, 132, 112)), ('d', (176, 164, 146)))
     # the ways
     for i, (p, wide, ruts) in enumerate(WAYS):
         l = way_lines[i][0]
@@ -279,10 +278,7 @@ def compose(files, at, tile, F):
             if (a, b) == DOOR: [pic.lay(get('pillar'), a - 1.2, b + v_, 0, cast=.8) for v_ in (-2.3 * k + .2, 2.3 * k - .2)]      # (the valley's gate is laid by the game, over the lava: Vale)
     for a, b, t, z, c in HEAPS: k = dark(a); pic.lay(tinted(get(('heap', z, c)), tuple(1 - k * (1 - v_) for v_ in black)), a, b, t, cast=.4)
     for i, (a, b, z) in enumerate(SLAG): pic.lay(sized(get(('slag', i % 3 + 1)), z / 3), a, b, i * 77, cast=.4)
-    if seen([CAMPED]):
-        g = random.Random(6)
-        for i in range(11): a = i / 11 * math.tau + g.uniform(-.1, .1); c = (CAMPED[0] + math.cos(a) * .95, CAMPED[1] + math.sin(a) * .95); k = g.randrange(104, 140); q = [pic.P((c[0] + math.cos(b) * .2 * g.uniform(.8, 1.15), c[1] + math.sin(b) * .17)) for b in [j * 1.05 for j in range(6)]]; dr_(lambda d: d.polygon(q, fill=(k, k - 6, k - 10), outline=(48, 42, 40)))
-        for a, l in ((.5, .8), (2.1, .6), (4.2, .7)): dr_(lambda d: d.line([pic.P((CAMPED[0] + math.cos(a) * .1, CAMPED[1] + math.sin(a) * .1)), pic.P((CAMPED[0] + math.cos(a) * l, CAMPED[1] + math.sin(a) * l))], fill=(30, 25, 24), width=9))
+    FIELD.stones(pic)
     # the family's wall, the stakes, the roots, the camp, the spouts' mouths and the dry spring
     def along_line(k, q): im = get(k); pic.lay(im, math.floor(min(p[0] for p in q) - 1) + im.width / BIG / 2, math.floor(min(p[1] for p in q) - 1) + im.height / BIG / 2, 0)
     for i, (a, b, r) in enumerate(VENTS):
@@ -370,7 +366,8 @@ def data(F):
     # what the game draws moving over it (world/ash_valley.gd), and what its missions will go by
     x0, y0, x1, y1 = LBOX; cut = (slice(y0 * R, y1 * R), slice(x0 * R, x1 * R)); enc = lambda a: np.clip(a * 127 + 128, 0, 255).round().astype('uint8'); Image.fromarray(np.dstack([enc(F.dx[cut]), enc(F.dy[cut]), enc(F.lava[cut] / 2.5)])).save('godot/assets/cinder/lava.png'); os.makedirs('godot/assets/shores', exist_ok=True)
     Image.fromarray(np.dstack([np.clip(128 + F.river[cut] * 48 / 160 * 127, 0, 255).round().astype('uint8'), (F.along[cut].clip(0, 1) * 255).round().astype('uint8'), np.zeros(F.along[cut].shape, 'uint8')])).save('godot/assets/shores/cinder.png')
-    out['ash'] = dict(camped=X(CAMPED), lava=[*X((x0, y0)), U(x1 - x0), U(y1 - y0)], lake=[*X((166, 99)), U(8.4)], bridge=[*X((bx, by)), ba], vents=[[*X((a, b)), r] for a, b, r in VENTS], pools=[[*X((a, b)), r] for a, b, r, _ in POOLS], smoke=X(SMOKE), stakes=[c for a, b, _ in STAKES for c in X((a, b))], beds=dict(main=[c for p in smooth(BED, 6) for c in X(p)], camp=[c for p in smooth(TOCAMP, 6) for c in X(p)], farm=[c for p in smooth(TOFARM, 6) for c in X(p)]))
+    out['field'] = FIELD.data(U)
+    out['ash'] = dict(camped=X(FIELD.fire), lava=[*X((x0, y0)), U(x1 - x0), U(y1 - y0)], lake=[*X((166, 99)), U(8.4)], bridge=[*X((bx, by)), ba], vents=[[*X((a, b)), r] for a, b, r in VENTS], pools=[[*X((a, b)), r] for a, b, r, _ in POOLS], smoke=X(SMOKE), stakes=[c for a, b, _ in STAKES for c in X((a, b))], beds=dict(main=[c for p in smooth(BED, 6) for c in X(p)], camp=[c for p in smooth(TOCAMP, 6) for c in X(p)], farm=[c for p in smooth(TOFARM, 6) for c in X(p)]))
     out['ash']['flow'] = flow(); out['ash']['spill'] = spill()
     out['heights']['links'] = reach.links(out); json.dump(out, open('godot/zones/cinder.json', 'w')); print(len(turned_), 'turned', len(circles), 'circles', len(tris), 'triangles')
     print('path', [[round(c * 48) for c in p] for p in PATH], 'w', WIDE * 48, 'wood', X((bx, by)), 'box', [round(v * 48) for v in (x0, y0, x1 - x0, y1 - y0)])

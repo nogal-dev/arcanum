@@ -13,17 +13,25 @@
 
 ## Qué es este sitio: una riada helada
 
-**Hace treinta años reventó un lago de lo alto del glaciar. El agua bajó de golpe por el valle, y se heló en mitad de la caída.** No es una ola de mar ni un alud: es una riada. Sigue ahí: una pared de agua parada, alta como tres casas y de un lado a otro del valle, con la cresta doblada encima de la aldea. Dentro se ven árboles, una barca, un carro. **Y gente.**
+**Hace treinta años se desbordó de golpe un lago de lo alto del glaciar. El agua bajó entera por el valle, y se heló en mitad de la caída.** No es una ola de mar ni un alud: es una riada. Sigue ahí: una pared de agua parada, alta como tres casas y de un lado a otro del valle, con la cresta doblada encima de la aldea. Dentro se ven árboles, una barca, un carro. **Y gente.**
 
 Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
-**Qué pasó.** Aquel invierno se fueron los jóvenes de la ciudad del hielo, y los viejos solos no dieron abasto. El hielo cerró la salida del agua, el lago de arriba creció, y en primavera reventó de golpe. La riada arrastró valle abajo **al animal que vivía en la salida de aquel lago.** Cayó con el agua, tuvo miedo, y lo heló todo.
+**Qué pasó. El tapón no se rompió ni dejó de helar: flotó.** El hielo pesa menos que el agua. Un tapón aguanta mientras el lago está bajo, pero si el agua sube lo bastante, lo levanta del suelo y sale todo de golpe. Pasa de verdad en los glaciares.
+
+1. **Ella cierra la salida cada noche,** durmiendo. **Los viejos abren cada día un canal,** y el lago nunca sube demasiado. Así llevaban siglos, sin saber los unos de la otra.
+2. **Aquel invierno se fueron los jóvenes,** y no hubo manos para abrirlo. Ella siguió helando como siempre, o más, porque nadie la molestaba.
+3. **El lago subió todo el invierno,** y con el deshielo de primavera, de golpe. Una noche levantó el tapón entero, con ella dormida dentro.
+4. **Bajó toda el agua a la vez,** con el tapón encima como un corcho, y arrancó media aldea.
+5. **Se despertó cayendo.** Se asustó, y lo heló todo.
+
+**No hubo ningún culpable.** Los jóvenes se fueron a buscarse la vida, los viejos no pudieron más, y ella estaba dormida.
 
 ### Qué es el Corazón (propuesta; el dueño pidió que tenga sentido que viviera arriba)
 
 **Una salamandra del glaciar.** Enorme, blanca, ciega y casi transparente: se le ve el corazón latir por dentro. Desde abajo, a través del hielo, solo se ve esa luz, y por eso en la aldea lo llaman el Corazón. Nadie sabe que hay un animal alrededor.
 
-- **Vivía en el lago de arriba, justo en la salida del agua,** metida en el tapón de hielo. **El tapón era suyo:** es como su madriguera, y lo rehace cada noche. Por eso, al reventar, fue lo primero que se llevó el agua.
+- **Vivía en el lago de arriba, justo en la salida del agua,** metida en el tapón de hielo. **El tapón era suyo:** es como su madriguera, y lo rehace cada noche. Por eso, cuando el agua lo levantó, se la llevó con él.
 - **Hiela lo que tiene alrededor para dormir.** Hay salamandras de verdad que pasan el invierno congeladas, con el corazón casi parado, y vuelven a moverse al deshelarse. Esta, además, congela lo que la rodea.
 - **Por eso la gente sigue viva.** Su frío no mata: duerme. Es lo que hace con ella misma.
 - **Aquella noche se asustó** y se encogió como hace siempre, solo que con una riada entera encima. Lleva treinta años dormida y asustada, y con cada latido vuelve a helarlo todo.
