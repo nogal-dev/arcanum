@@ -304,12 +304,12 @@ Propuesta de Claude, por aprobar:
   - **Un lago pequeño:** dos formas de llegar a lo que hay en el fondo, con la burbuja o absorbiendo el agua, que abre un hueco un rato.
   - **Un lago grande o el mar:** solo con la burbuja. Hay demasiada agua para absorberla.
 - **Propuesta de Claude, por hablar:** que la señal sea la misma en todas partes, agua clara en la que se ve el fondo, y que haya alguna en zonas del principio. La ves pronto, no puedes entrar, y vuelves mucho después.
-- **Por decidir:** si dentro de la burbuja se puede pelear y lanzar magia. Las misiones contra criaturas en el fondo (abajo) piden que sí.
+- **Dentro de la burbuja se pelea y se lanza magia** (dueño, 27 de diciembre), y el agua cambia cómo funciona cada elemento: el fuego casi no llega a nada, el rayo llega más lejos (`entorno.md`).
 
 **La sucursal de los aventureros y el fondo del mar** (ideas del dueño, 27 de diciembre; no descartarlo, el cómo por pensar):
 
 - **Hay sucursal en la ciudad del agua.** Sus encargos están pensados sobre todo para la gente del agua, que se mueve por el mar. Pero tú eres un mago que va a dominar el agua.
-- **Misiones en el propio fondo marino,** contra alguna criatura del mar.
+- **Cacerías en el propio fondo marino.** Las del gremio serán casi todas de criaturas de tierra o que vuelan, porque es por donde vas; de mar solo cabría alguna que peleara junto a la costa. Con la burbuja se puede cazar bajo el agua, criaturas marinas en general.
 - **Cuevas a las que solo se entra por debajo del mar:** cerradas por todos lados, con un lago dentro que da al mar. Entras buceando y sales a la superficie dentro.
 
 **Cómo podría ser** (propuesta de Claude, por hablar):
@@ -319,7 +319,7 @@ Propuesta de Claude, por aprobar:
 - **Las cuevas, secas por dentro:** se anda y se pelea como siempre. El mar es la puerta, y así no todo depende de cómo se pelee en el fondo.
 - **Se sale a la superficie sin saber qué hay arriba:** desde abajo se ve un redondel de luz, o de oscuridad. Un buen sitio para la vista de frente.
 - **Qué puede haber dentro:** algo que nadie ha tocado en siglos, alguien que entró y no pudo salir, o un sitio de tierra adentro visto desde el otro lado, detrás de una pared que ya conocías.
-- **La criatura de los encargos no es la del núcleo:** esa es única y va con la historia de la ciudad.
+- **Ninguna de estas criaturas es la del núcleo:** esa es única y va con la historia de la ciudad.
 
 ### La ciudad de la planta, por dentro (bocetos en `ciudad-planta-perfil.png` y `ciudad-planta.png`)
 
