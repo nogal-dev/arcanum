@@ -46,7 +46,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que me deja dudas:** si girar los espejos se siente bien con mando y con teclado (empieza despacio y acelera), y que del segundo al tercero hay que volver un trecho atrás.
 
-**De prestado:** la cría, los espejos y sus rocas, dibujados por código.
+**Arte:** la cría, los espejos y sus montones de piedras son del Cartógrafo desde la v0.144.2. La rama del segundo espejo la dibuja el código.
 
 ## v0.142: el Risco del Vendaval, el mapa entero
 

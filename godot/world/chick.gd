@@ -663,7 +663,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	world.enter_zone(ChickData.ZONE, sq(at))
 
 
-# ---------------------------------------------------------------- drawing (all stand-ins, until the Cartographer's pieces come)
+# ---------------------------------------------------------------- drawing (her, the mirrors and their stands: the Cartographer's, v0.144.2)
 
 var _over: Node2D
 var _words: Node2D
@@ -683,7 +683,10 @@ func _draw() -> void:
 		_stand(p, i)
 		if i != 2 or well(2): _glass(self, p, i, w.turn[i], 1.0)
 		if i == 1 and not well(1): _twig(p)
-		if i == 3 and not well(3): draw_circle(p, 19, Color(.86, .90, .93, .8 * (w.wipe / ChickData.WIPES if w.wipe > 0 else 1.0)))
+		if i == 3 and not well(3): 
+			draw_set_transform(p + Vector2(0, -6).rotated(w.turn[i] - PI / 2) * SIZE, w.turn[i] - PI / 2)
+			draw_rect(Rect2(Vector2(-14, -8.5) * SIZE, Vector2(28, 17) * SIZE), Color(.86, .90, .93, .8 * (w.wipe / ChickData.WIPES if w.wipe > 0 else 1.0)))
+			draw_set_transform(Vector2.ZERO)
 	if w.gift != null: _shiny(w.gift)
 
 
@@ -715,48 +718,14 @@ func _draw_words(ci: Node2D) -> void:
 
 
 ## A heap of stones and twigs on a rock, put together by a bird.
-func _stand(p: Vector2, i: int) -> void:
-	draw_colored_polygon(_blot(p + Vector2(5, 7), ChickData.R + 5, i, .09), Color(0, 0, 0, .28))
-	draw_colored_polygon(_blot(p, ChickData.R + 4, i, .09), Color("#4a463f"))
-	draw_colored_polygon(_blot(p - Vector2(1.5, 2), ChickData.R + 1, i, .09), Color("#8b867b"))
-	draw_colored_polygon(_blot(p - Vector2(4, 5), ChickData.R * .74, i + 1, .1), Color("#a29d90"))
-	for b in 9:
-		var a := b * 2.4 + i
-		var q := p + Vector2.from_angle(a) * (17 + (b % 3) * 3)
-		var u := Vector2.from_angle(a + 1.4 + .3 * sin(b * 3.0)) * (9 + (b * 5) % 5)
-		draw_line(q - u, q + u, Color("#33261a"), 4.4, true)
-		draw_line(q - u, q + u, Color("#7d5f40") if b % 2 else Color("#94754f"), 2.6, true)
+func _stand(p: Vector2, _i: int) -> void: AshArt.put(self, "crag/stand", p, _i * 1.3, 1.45)
 
+
+const SIZE := 1.6      # (the mirrors, larger than drawn, so that they are seen from afar)
 
 ## The five are different: a dressing mirror, an oval one, one with a handle, a barber's and a broken piece. Tilted up, so you see glass.
 static func _glass(ci: CanvasItem, p: Vector2, i: int, a: float, size: float) -> void:
-	var out := PackedVector2Array()
-	match i:
-		0: for q in [[-9, -15], [7, -15], [9, -13], [9, 13], [7, 15], [-9, 15]]: out.append(Vector2(q[0], q[1]))
-		4: for q in [[-9, -11], [2, -16], [9, -6], [6, 4], [10, 11], [-3, 15], [-10, 6]]: out.append(Vector2(q[0], q[1]))
-		_: for b in 24: out.append(Vector2(cos(TAU * b / 24) * (9 if i != 3 else 12), sin(TAU * b / 24) * (15 if i == 1 else 12)))
-	ci.draw_set_transform(p, a, Vector2.ONE * size * 1.15)
-	if i == 2:
-		ci.draw_line(Vector2(0, 11), Vector2(-3, 27), Color("#2a1d10"), 7.5, true)
-		ci.draw_line(Vector2(0, 11), Vector2(-3, 26), Color("#b08a3c"), 4.6, true)
-	if i != 4:
-		var rim := PackedVector2Array()
-		for q in out: rim.append(q * 1.26)
-		ci.draw_colored_polygon(rim, Color("#2a1d10"))
-		var gold := PackedVector2Array()
-		for q in out: gold.append(q * 1.17)
-		ci.draw_colored_polygon(gold, [Color("#8a5a34"), Color("#c39a4a"), Color("#b08a3c"), Color("#a7adb3")][i])
-	else:
-		var edge := PackedVector2Array()
-		for q in out: edge.append(q * 1.12)
-		ci.draw_colored_polygon(edge, Color("#26343d"))
-	ci.draw_colored_polygon(out, Color("#a9c6d6"))
-	var lit_ := PackedVector2Array()
-	for q in out: lit_.append(Vector2(q.x * .55 + 2.4, q.y * .8))
-	ci.draw_colored_polygon(lit_, Color("#dceaf2"))
-	ci.draw_line(Vector2(-3, -9), Vector2(4, 1), Color(1, 1, 1, .9), 2.2, true)
-	ci.draw_line(Vector2(-4, -2), Vector2(1, 6), Color(1, 1, 1, .6), 1.4, true)
-	ci.draw_set_transform(Vector2.ZERO)
+	AshArt.put(ci, "crag/mirror-" + ["vanity", "oval", "hand", "barber", "shard"][i], p, a - PI / 2, SIZE * size, Color.WHITE, 3 * size)      # (its glass looks to the south)
 
 
 ## The branch that has come down on the second.
@@ -791,19 +760,7 @@ static func _patch(ci: CanvasItem, p: Vector2, a: float, k: float) -> void:
 	ci.draw_set_transform(Vector2.ZERO)
 
 
-static func _blot(p: Vector2, r: float, sd: float, wob := .12) -> PackedVector2Array:
-	var out := PackedVector2Array()
-	for b in 26:
-		var a := TAU * b / 26
-		out.append(p + Vector2.from_angle(a) * r * (1 + wob * sin(a * 3 + sd * 2) + wob * .6 * sin(a * 7 + sd * 3)))
-	return out
-
-
 # ---- her: white and pale blue, all down and air, with a head too big for her
-
-const SHADE := "#5d7f9c"
-const DOWN := "#eef5fa"
-const BLUE := "#a9cbe2"
 
 func _draw_her(ci: Node2D) -> void:
 	var fly: bool = w.h > .05 or w.mode == "fly"
@@ -818,52 +775,11 @@ func _draw_her(ci: Node2D) -> void:
 			var a := Run.time * 2.6 + b * TAU / 7
 			var r := 46 + 10 * sin(Run.time * 3 + b * 2) + 26 * minf(1, g)
 			ci.draw_arc(p, r, a, a + .7, 10, Color(1, 1, 1, .34 * minf(1, g * 1.4)), 2.2, true)
-	var beat: float = sin(Run.time * (13.0 if fly else 2.2))
-	var open: float = (.86 + .14 * beat) if fly else .30 + .02 * beat
-	if w.gust > 0 and not fly: open = .6 + .2 * sin(Run.time * 18)
-	ci.draw_set_transform(p, w.face, Vector2.ONE * size)
-	# tail: three soft feathers that come apart into air
-	for s in [-1, 0, 1]:
-		var way := Vector2.from_angle(PI + s * .3 + .05 * sin(Run.time * 4 + s))
-		_feather(ci, way * 9, way, 25, 5.5, DOWN if s else BLUE)
-	for side in [-1, 1]:
-		# the wing: its feathers fan out from the shoulder
-		var sh := Vector2(4, side * 8.5)
-		for f in 7:
-			var u := f / 6.0
-			var fold := lerpf(PI * .93, PI * (.42 + .42 * u), open)
-			var way := Vector2.from_angle(side * fold)
-			var L := lerpf(22 - 5 * u, 41 - 17 * absf(u - .15), open)
-			_feather(ci, sh + Vector2(-4 * u, 0), way, L, 5.4, BLUE if f % 2 else DOWN)
-		ci.draw_circle(sh, 7.4, Color(SHADE), true, -1, true)
-		ci.draw_circle(sh, 6.3, Color(DOWN), true, -1, true)
-	# body and head, of tufts of down
-	for q in [[-7, 0, 9.5], [0, 0, 11.5], [6, 0, 10]]: ci.draw_circle(Vector2(q[0], q[1]), q[2] + 1.4, Color(SHADE), true, -1, true)
-	for q in [[-7, 0, 9.5], [0, 0, 11.5], [6, 0, 10]]: ci.draw_circle(Vector2(q[0], q[1]), q[2], Color(DOWN), true, -1, true)
-	for b in 9:
-		var q := Vector2.from_angle(b * 2.4) * 8.5 * sqrt((b + .5) / 9.0) - Vector2(2, 0)
-		ci.draw_arc(q, 3.6, 2.2, 4.4, 6, Color(BLUE), 1.5, true)
-	var hd := Vector2(16.5, 0)
-	var beak := PackedVector2Array([hd + Vector2(8, -3.6), hd + Vector2(17, 0), hd + Vector2(8, 3.6)])
-	ci.draw_colored_polygon(PackedVector2Array([hd + Vector2(7, -5), hd + Vector2(19, 0), hd + Vector2(7, 5)]), Color("#3a2f22"))
-	ci.draw_colored_polygon(beak, Color("#e0b04c"))
-	ci.draw_circle(hd, 11.2, Color(SHADE), true, -1, true)
-	ci.draw_circle(hd, 10, Color("#f6fafd"), true, -1, true)
-	for s in [-1, 0, 1]: _feather(ci, hd - Vector2(3, -s * 2.0), Vector2.from_angle(PI + s * .42 + .08 * sin(Run.time * 5 + s)), 13, 3.2, BLUE)
-	for s in [-1, 1]:
-		var e := hd + Vector2(3.6, s * 6.2)
-		ci.draw_circle(e, 2.9, Color("#1c2a36"), true, -1, true)
-		ci.draw_circle(e + Vector2(.9, -.8), 1.0, Color(1, 1, 1), true, -1, true)
-	ci.draw_set_transform(Vector2.ZERO)
-	if w.carries: _glass(ci, p + Vector2.from_angle(w.face) * 36, 2, w.face + .6, .75)
-
-
-## A soft feather, whose tip comes apart.
-static func _feather(ci: CanvasItem, from: Vector2, way: Vector2, L: float, half: float, c: String) -> void:
-	var n := way.orthogonal()
-	var line := func(k: float) -> PackedVector2Array:
-		var h := half * k
-		return PackedVector2Array([from - n * h * .5, from + way * L * .45 - n * h, from + way * L * .86 - n * h * .62, from + way * L * (.96 + .04 * k), from + way * L * .8 + n * h * .3, from + way * L * .9 + n * h * .75, from + way * L * .45 + n * h, from + n * h * .5])
-	ci.draw_colored_polygon(line.call(1.28), Color(SHADE))
-	ci.draw_colored_polygon(line.call(1.0), Color(c))
-	ci.draw_line(from + way * L * .2, from + way * L * .72, Color(SHADE, .45), 1.0, true)
+	var beats: bool = not fly and w.gust > 0
+	var n := "sit"
+	if fly: n = "fly%d" % (1 + int(Run.time * 11) % 4)
+	elif beats: n = "spread" if fmod(Run.time, .5) < .3 else "fly2"
+	elif w.carries: n = "mirror"
+	elif fmod(Run.time, 5.0) > 4.0: n = "look"      # (she turns her head)
+	AshArt.put(ci, "crag/chick-" + n, p, w.face + PI / 2, size * 1.12)
+	if w.carries and n != "mirror": _glass(ci, p + Vector2.from_angle(w.face) * 50, 2, w.face + 1.2 + PI, .5)

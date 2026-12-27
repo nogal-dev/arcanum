@@ -1,5 +1,5 @@
 class_name AshArt
-## The Cartographer's pieces for the Cinder Road (v0.144.1; tools/carto/pieces.cjs writes them, with how many pixels a square each has), and
+## The Cartographer's pieces for the Cinder Road and what came after (v0.144.1; tools/carto/pieces.cjs writes them, with how many pixels a square each has), and
 ## how they are laid: by the middle, turned, so many times their size, with a shadow of their own outline for what moves.
 
 const DIR := "res://assets/ash/"
@@ -7,14 +7,16 @@ static var _tex := {}
 static var _book := {}
 
 
+## "block": of the Cinder Road; "crag/stand": of another folder of pieces.
 static func pic(n: String) -> Texture2D:
-	if not _tex.has(n): _tex[n] = load(DIR + n + ".webp")
+	if not _tex.has(n): _tex[n] = load(("res://assets/" if n.contains("/") else DIR) + n + ".webp")
 	return _tex[n]
 
 
 static func _of(n: String) -> Array:
-	if _book.is_empty(): _book = JSON.parse_string(FileAccess.get_file_as_string(DIR + "pieces.json"))
-	return _book[n]
+	var at := n.get_slice("/", 0) if n.contains("/") else "ash"
+	if not _book.has(at): _book[at] = JSON.parse_string(FileAccess.get_file_as_string("res://assets/%s/pieces.json" % at))
+	return _book[at][n.get_file()]
 
 
 ## shade: how far its shadow falls, in units (0: it has its own, or none).

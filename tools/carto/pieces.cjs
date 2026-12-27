@@ -62,6 +62,11 @@ const A = {
   sluice: ['ashForgeSluice', each(['closed', 'half', 'open'], 'stage')], sluicewheel: ['ashForgeSluiceWheel', one(bare)],
   block: ['ashCarvedBlock', one()], crustwall: ['ashCrustWall', each(['sound', 'cracked', 'broken'], 'stage')], shed: ['ashBurnedShed', one()],
 };
+// the Galecrag (v0.144.2): the bird of wind and her five mirrors
+const G = {
+  chick: ['stormChick', each(['fly1', 'fly2', 'fly3', 'fly4', 'sit', 'look', 'spread', 'walk', 'mirror', 'net'], 'stage', { px: 96, ...bare })],
+  mirror: ['stormMirror', each(['vanity', 'oval', 'hand', 'barber', 'shard'], 'stage', { px: 96, ...bare })], stand: ['stormMirrorStand', one({ px: 96 })],
+};
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
 const S = {
@@ -75,11 +80,12 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
   // (for the game: how many pixels a square each has; and a strip, where its corner is)
-  const fs = require('fs'), book = 'godot/assets/ash/pieces.json', ash = fs.existsSync(book) ? JSON.parse(fs.readFileSync(book, 'utf8')) : {};
+  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag') };
+  fs.mkdirSync('godot/assets/crag', { recursive: true });
   try {
     const v = await c.call(C => C.info().build);
-    if (!(+v.slice(1) >= 1089)) throw new Error(`needs Cartographer v1089 or newer (this is ${v})`);
-    for (const [dir, list] of [['quarry', Q], ['marsh', M], ['ash', A]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
+    if (!(+v.slice(1) >= 1092)) throw new Error(`needs Cartographer v1092 or newer (this is ${v})`);
+    for (const [dir, list] of [['quarry', Q], ['marsh', M], ['ash', A], ['crag', G]]) for (const [name, [piece, kinds]] of Object.entries(list)) {
       if (only.length && !only.includes(name)) continue;
       for (const [k, o] of Object.entries(kinds)) {
         const [s, at] = await c.call(async (C, p, o) => {
@@ -99,8 +105,8 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
             g.putImageData(a, 0, 0);
           }
           return [q.toDataURL('image/webp', .92), { size: [i.width, i.height], where: C.parts ? (() => { try { return C.parts(p, o); } catch { return null; } })() : null }];
-        }, piece, { px: 64, ...o, clean: dir === 'ash' });
-        savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at; if (dir === 'ash') ash[`${name}${k && '-' + k}`] = [o.px || 64];
+        }, piece, { px: 64, ...o, clean: !!sizes[dir] });
+        savePng(s, `godot/assets/${dir}/${name}${k && '-' + k}.webp`); seen[`${name}${k && '-' + k}`] = at; if (sizes[dir]) sizes[dir][`${name}${k && '-' + k}`] = [o.px || 64];
       }
       console.log(name);
     }
@@ -126,7 +132,7 @@ const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', 
       }
       console.log(name);
     }
-    fs.writeFileSync(book, JSON.stringify(ash));
+    for (const d in sizes) fs.writeFileSync(book(d), JSON.stringify(sizes[d]));
     fs.writeFileSync('test/pieces.json', JSON.stringify(seen, null, 1));
   } finally { await c.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

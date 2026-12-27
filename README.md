@@ -180,6 +180,8 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The Cinder Road in its final art (v0.144.1).** Everything that was drawn by code in the valley of ash is now from the Dungeon Cartographer: the farm's people and the ash gatherers with their own clothes, bars and wet hides, the Guardian with its two iron leaves, the cracks that open in it and its knees, the gate the lava comes out of and the wheel that shuts it, the floodgate, the walls, the goats, the spouts and what stops them, the stakes of each year, the old tree's roots and its spring.
 
+**The bird of wind in her final art (v0.144.2).** White and pale blue, all down, with feathers that come apart into cloud: she beats her wings, sits, turns her head and holds the mirror in her beak; and her five mirrors, each of its kind, lean on their heaps of stones and twigs.
+
 
 **Your mage is a man or a woman (v0.67.1).** Chosen beside your name when you make your mage, and changeable on the Profile page; the name you roll follows it. The words people use for you follow it in both languages: ranks (Brother or Sister, Lord or Lady of Ash), greetings, your race, the karma and fame you carry, and every line that calls you mage (maga in Spanish). Your look does not change with it.
 
