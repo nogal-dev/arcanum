@@ -1,0 +1,68 @@
+# El último bosque (propuesta, 27 de diciembre)
+
+Zona de paso entre Hollowmere y el Camino de Ceniza (`costuras.md`). **Aprobado: su sitio y las montañas en las dos esquinas de la derecha.** Lo demás es propuesta de Claude, por hablar, y los nombres, provisionales. 130 × 138 casillas; altura de 2 a 3. Sin misión principal.
+
+![El plano](zonas/bosque-plano.png)
+
+## Qué es este sitio
+
+Un bosque espeso y verde. Se llama así porque es el último: detrás está la granja de Wenna, y luego nada. Cuando el viento viene de allí, las hojas amanecen con una capa fina de ceniza. Casi no llueve desde hace cuarenta años: los árboles viejos aguantan porque llegan al agua de abajo, pero por el suelo todo está seco. Por eso importa tanto que no entre el fuego.
+
+## Los sitios
+
+1. **El claro de los ceniceros.** Hacen noche aquí cuando van a vender a Hollowmere, a un paso del pueblo. Si preguntas por qué no duermen allí, cambian de tema: es la primera pista de «Antes de que anochezca» (`zona-hollowmere.md`).
+2. **El cortafuegos.** Una franja sin árboles que cruza el bosque de montaña a montaña. La abrió Hollowmere hace sesenta años, el invierno después de la lava, para que un incendio no llegara al pueblo. La granja quedó al otro lado.
+3. **La torre de Bodil.** Vigila y limpia el cortafuegos, como su madre. Hollowmere le manda harina a cambio. Se sube, y se ve hasta la granja.
+4. **La osera,** al pie de la ladera. Lleva un mes echando vapor.
+5. **La cueva de los bandidos,** al pie de la montaña del sur. Esperan a los ceniceros a la vuelta de la feria, que es cuando llevan dinero.
+6. **El haya** con una fuente grabada en la corteza.
+7. **La ladera pelada.** La ceniza que baja de la sierra no deja crecer nada. Aquí está la primera manada pequeña de fuego; no baja porque fuera de la ceniza caliente se enfría. Se sube desde el camino. Por arriba sigue hasta las laderas de la ceniza, para cuando sepas trepar.
+
+## Misiones
+
+### «Un oso en el camino» (secundaria; se puede acabar en la ceniza)
+
+**Quién y por qué.** Un oso ha salido al camino y ha destrozado dos colmenas de la granja (si ya no hay colmenas o granja, ha asaltado el claro de los ceniceros). **Tobin** paga por que alguien lo mate. **Bodil** te para antes: lo conoce desde que era un cachorro y nunca se había acercado a nadie. Quiere saber qué le pasa.
+
+**Lo que se averigua.** Tiene las patas quemadas. El suelo de su osera quema: el agua caliente de las fuentes ha encontrado salida por ahí. Es la misma fuerza que le falta al surtidor grande del campamento, parado desde hace un mes («El surtidor grande», `zona-ceniza-misiones.md`).
+
+| Cómo acaba | Qué queda |
+|---|---|
+| Lo matas | Cobras de Tobin. Bodil lo entiende, pero lo entierra ella y no quiere ayuda |
+| Enfrías la osera con agua o escarcha | Vuelve a casa unos días. Luego se calienta otra vez y él sale |
+| Lo llevas con miel a la cueva de los bandidos, echándolos antes | Se queda allí para siempre. Ningún bandido vuelve a esa cueva |
+| Tapas las cuatro bocas en la ceniza (lo difícil; con tres no basta) | La osera se enfría sola y él vuelve. Bodil no sabe qué has hecho hasta que se lo cuentas |
+| No haces nada | Rompe más colmenas. Wat le pone un cepo, y lo encuentras muerto junto al muro |
+
+**Si ya habías tapado las cuatro bocas,** no hay misión: el oso duerme en su osera, y puedes verlo si entras sin correr.
+
+### «La brasa» (secundaria: empieza aquí y acaba en Hollowmere o en la ceniza)
+
+**Quién y por qué.** Ves humo cerca del claro. Es **Hamo,** el aprendiz de la herrería, con las manos quemadas y escondiendo algo. En la hoguera de los ceniceros se quedó una criatura de fuego del tamaño de un puño: vino dormida en un saco de ceniza. Él le lleva ramas desde hace días. Ha crecido, y ya ha prendido un tronco. No se atreve a contárselo a Gudrun, su maestra.
+
+1. **Apagas lo que ha prendido** antes de que corra. Agua, escarcha, tierra y arena sirven; el viento lo empeora.
+2. **La metes en un caldero de hierro** y la llevas en brazos. Con las manos ocupadas no puedes lanzar nada: para pelear la dejas en el suelo. Hay que darle leña o se apaga, y si se moja, también.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| La apagas | El bosque está a salvo. Hamo no te lo echa en cara, porque sabía que iba a pasar algo, pero le duele |
+| La llevas a la ceniza | Vive con las suyas. Ya no es una mascota, pero esa no te ataca |
+| La llevas a la fragua fría de Hollowmere (lo difícil) | Lleva sesenta años tapada con una lona. Gudrun te echa hasta que ve el calor que da. La fragua se enciende, y Hamo la cuida |
+| Le dejas que se la quede | Crece. Arde un trozo del bosque, y el cortafuegos de Bodil salva el resto. Hamo sale vivo, con una cicatriz, y se lo cuenta él a Gudrun |
+
+**Enlaza con** «Una hora de sueño» (`zona-cuestas.md`): el carbón bueno de Sten es lo que mejor la alimenta.
+
+## El secreto: las llaves de Vegahonda
+
+La fuente grabada en el haya es la de Vegahonda, el pueblo enterrado: su copa asoma allí entre la ceniza, y es igual. Al pie, a un palmo bajo tierra, hay un cofre con **las llaves de todas las casas.** Las enterraron la noche que se marcharon, para cuando volvieran. Quien lo hizo murió, y sus hijos solo saben que las llaves existen.
+
+**La tía Bess** nació allí. Si se las llevas, busca la suya sin decir nada.
+
+## Lo que pasa por aquí de otras zonas
+
+- **Los ceniceros** pasan los días de feria. Cuando en Hollowmere los dejen dormir, el claro se queda vacío.
+- **La colada y la noche grande:** desde la torre se ve el resplandor.
+
+## Para el Cartógrafo (cuando se apruebe)
+
+El oso, la osera con vapor, la torre, el haya grabada, el cofre de llaves, el claro con sus troncos y el caldero con la brasa.

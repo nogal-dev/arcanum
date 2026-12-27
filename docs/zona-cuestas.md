@@ -1,6 +1,6 @@
 # Las cuestas (propuesta, 27 de diciembre)
 
-Zona de paso entre Hollowmere y el Risco del Vendaval (`costuras.md`). **Aprobado: su sitio, que la altura suba poco a poco y que haya montaña a la izquierda.** Al dueño le parecen bien, en general, el vendedor de nudos, el puente, la cueva, la torre y las criaturas (27 de diciembre). El detalle es de Claude, y los nombres, provisionales. 130 × 148 casillas; altura de 2 a 3. Sin misión principal.
+Zona de paso entre Hollowmere y el Risco del Vendaval (`costuras.md`). **Aprobado: su sitio, que la altura suba poco a poco y que haya montaña a la izquierda.** La zona está aprobada por el dueño (27 de diciembre). El detalle es de Claude, y los nombres, provisionales. 130 × 148 casillas; altura de 2 a 3. Sin misión principal.
 
 ![El plano](zonas/cuestas-plano.png)
 

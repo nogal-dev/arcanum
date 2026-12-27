@@ -35,7 +35,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 ## La gente
 
 - ¿Haría eso una persona de verdad? ¿Qué gana, qué teme, y por qué no hace algo más fácil?
-- ¿**Reacciona como reaccionaría alguien?** Un enfado, del tamaño de lo que pasó, y se le pasa cuando se entera del porqué. Nadie te retira la palabra para siempre por salvarle la vida a otro.
+- ¿**Reacciona como reaccionaría alguien?** Un enfado, del tamaño de lo que pasó. Si se entera del porqué, se le pasa **solo si tiene sentido que se le pase:** nadie te retira la palabra para siempre por salvarle la vida a otro, pero hay cosas que no se perdonan, o que tardan mucho.
 - ¿Por qué te lo pide a ti, y por qué ahora?
 - ¿**Cómo sabe** lo que dice? Alguien se lo tiene que haber contado, o lo ha visto.
 - Lo que cree el pueblo, ¿aguanta con lo que el pueblo tiene delante?

@@ -12,14 +12,14 @@
 |---|---|---|---|
 | Las peñas | Hollowmere y la cantera | Pasto seco, y rocas cada vez más grandes | 2 a 3 |
 | Las cuestas | Hollowmere y el Risco | Pinar en cuestas, el arroyo seco con sus puentes, cada vez más dorado y con más viento | 2 a 3 |
-| El último bosque | Hollowmere y la ceniza | Bosque corriente donde empieza a caer ceniza, hasta que los árboles están grises | 2 a 3 |
+| El último bosque | Hollowmere y la ceniza | Bosque corriente, verde hasta el final (la ceniza empieza después, pasada la granja de Wenna); solo algo de ceniza en las hojas | 2 a 3 |
 | Los prados bajos | Hollowmere y la marisma | Prados que se encharcan | 2 a 0 |
 | El valle del río | Rimewater y la marisma | El río baja del deshielo en rápidos | 3 a 0 |
 
 - **Las zonas ya hechas no crecen.** Rimewater se queda en 200 × 144: su bajada es el valle del río. A las hechas solo se les retoca el borde.
 - **Tres tramos en cada una:** junto al pueblo, bandidos y viajeros; en medio, bandidos y alguna criatura suelta del elemento, sola; al final, su primera manada pequeña.
 - **Se pasa de una a otra** por caminos pequeños, sin volver al pueblo.
-- **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. Pensadas: `zona-penas.md` y `zona-cuestas.md`.
+- **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. Aprobadas: `zona-penas.md` y `zona-cuestas.md`. Propuesta: `zona-bosque.md`.
 - **Ya existe:** bandido, matón, arquero, asesino y jefe, sin elemento, y el sectario, con uno (`data/bandit_data.gd`). Ven, oyen, dudan y se rinden. **Falta:** animales corrientes; hoy todas las criaturas comunes son de un elemento.
 - **Niveles:** las cuatro zonas de alrededor empiezan hoy en nivel 1. Con el anillo delante, el anillo sería el principio y ellas subirían un poco.
 - El valle del río no toca Hollowmere: es para más adelante, con enemigos más fuertes.
