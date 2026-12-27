@@ -44,13 +44,15 @@ El río de todos los días sale del lago de Rimewater y no hace daño a nadie. E
 
 1. **Encontrar el que sujeta a los demás.** Mirando desde la orilla cuál aprieta a cuál, y tirando de él con un gancho. La tierra, el acero o un golpe de agua ayudan. El fuego y el rayo sirven, pero pierdes unos cuantos.
 2. **Bajar con ellos.** De pie sobre los troncos, río abajo: saltas de uno a otro, apartas los que se cruzan y esquivas las rocas y lo que sale del agua.
-3. **En el último salto, Toke,** el más joven, cae entre dos troncos.
+3. **En el último salto, Toke,** el más joven (unos dieciocho años), cae entre dos troncos y se le engancha una pierna.
 
 | Cómo acaba | Qué queda |
 |---|---|
-| Saltas a por él | Vive. Los troncos siguen solos, y más de la mitad se pierden en el mar |
-| Sigues con los troncos | Llegan casi todos. Toke no. Birger te paga y no te mira |
-| Cortas el río delante de los troncos (lo difícil): hielo, tierra o acero, unos segundos | Llegan los troncos y él |
+| Saltas a por él | Sale empapado y riéndose. Los troncos siguen solos, y más de la mitad se pierden en el mar |
+| Sigues con los troncos | Llegan casi todos. A Toke lo sacan sus compañeros con los ganchos, con la pierna rota. Birger te paga lo justo y no te habla en unos días. Toke, con su muleta, es el primero al que se le pasa: «Yo también habría seguido. Bueno, no» |
+| Cortas el río delante de los troncos (lo difícil): hielo, tierra o acero, unos segundos | Llegan los troncos, y él entero |
+
+**Nadie se muere aquí** (dueño, 28 de diciembre): es un río pequeño y hay más gancheros al lado. Lo que te llevas es el enfado.
 
 **Según cuántos lleguen,** en la marisma se cambian más o menos pilotes de la calzada. Si ya no queda calzada, son para levantar otra. Falta casarlo con lo que ya está construido allí.
 
