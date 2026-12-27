@@ -76,6 +76,21 @@ Ragna no lo niega. Vende hielo que no se derrite, y uno de los bloques llevaba u
 | **La echas** | A la fuerza | Recuperas el bloque. Te faltarán manos en los puntales |
 | **Lo dejas ir** | Cobras tu parte, o llegas tarde | **Hay una bodega en la capital con un hombre dentro.** Se puede encontrar mucho después, y está vivo |
 
+### Repasada con sentido común (27 de diciembre; propuesta, sin construir)
+
+**Lo que no cuadraba, y cómo queda:**
+
+- **La cuenta.** Con ocho detrás no faltaba nadie, porque Halvard está arriba del todo y no se le ve. Son cinco en la pared, siete que se adivinan detrás, y Halvard: trece. Falta uno.
+- **El hueco.** Un bloque serrado no deja la forma de nadie: deja un corte recto. Lo que canta es el tamaño, largo como un hombre entre cortes de un brazo, y **la punta de una bufanda cortada en el hielo.** El bloque se llevó el resto.
+- **Quién es.** **Torvald, el padre de Sunniva,** que nació al año siguiente. Su madre, que ya murió, le dijo siempre que estaba detrás y que no se le veía. La bufanda es del mismo punto que teje ella.
+- **Por qué nadie lo echó en falta.** Estaba dentro, por el lado de la cantera, y la gente solo barre la pared. Lo destapó la sierra.
+- **Ragna ya lo sabe.** Oyó la campana, y luego vio salir a alguien. Lo cortó creyéndolo muerto, le pagaron la mitad y se la gastó. Cuando se enteró, se calló y adelantó el trineo.
+- **Por qué cruza el lago.** Un trineo cargado va mejor por el hielo del lago y del río que por el camino. Va tapado con paja y lona.
+- **Convencerla no puede depender solo del pez,** que quizá no encontraste. También sirven quien haya salido vivo, o Sunniva con la bufanda. Si el primero murió, Ragna dice que ahí tienes la prueba, y con ella solo valen el pez o Sunniva.
+- **Irse con el dinero** tiene que verse: Sunniva te pregunta si lo alcanzaste.
+
+**Paso a paso:** Leif cuenta las camas y no salen → la cantera, el corte y la bufanda → Ragna → el trineo en el lago, con sus dos porteadores → el bloque de vuelta, de latido a latido → abrirlo delante de Sunniva, con lo aprendido en «La primera».
+
 ## 4. «Puntales»
 
 Cada persona que sale deja un hueco, y la pared se resiente. Hay ocho más dentro, donde no se llega desde fuera. **Antes de entrar hay que sujetarla.**
