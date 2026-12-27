@@ -50,9 +50,9 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
 - **La aldea vive al pie del hielo.** Eran unos sesenta, y quedan doce. No se han ido porque tienen a los suyos ahí dentro. **Cada mañana barren la nieve del hielo para verles la cara.**
 - **Ilse.** Tenía nueve años. Su madre está en la pared, a la altura de los ojos, con la mano levantada. **Hoy Ilse es mayor que ella.** Por eso lleva el agua: así pasa por delante dos veces al día.
-- **El padre de Halla** también está dentro. Halla tenía veinte años y estaba al otro lado del valle. Aprendió magia de escarcha para deshacer aquello, y no pudo. Se fue, y se puso a sujetar una calzada para que no se le muriera nadie más. En la marisma no lo cuenta.
-- **Uno que quiere que se acabe** (nombre por poner). Perdió a su mujer y cree que están todos muertos. Quiere romper el hielo y enterrarlos.
-- **Una cortadora de hielo.** Ha venido de fuera. Vende hielo que no se derrite, y es del que está hecha la riada. Cada año corta un poco más cerca.
+- **Halvard, el padre de Halla,** también está dentro. Halla tenía veinte años y estaba al otro lado del valle. Aprendió magia de escarcha para deshacer aquello, y no pudo. Se fue, y se puso a sujetar una calzada para que no se le muriera nadie más. En la marisma no lo cuenta.
+- **Eskil,** que quiere que se acabe. Perdió a su mujer y cree que están todos muertos. Quiere romper el hielo y enterrarlos.
+- **Ragna, cortadora de hielo.** Ha venido de fuera. Vende hielo que no se derrite, y es del que está hecha la riada. Cada año corta un poco más cerca.
 
 **Sin niños dentro del hielo.** Los sacaron a lo alto del campanario en cuanto se oyó el agua. Son los que hoy tienen treinta y tantos o cuarenta, y crecieron sin padres.
 
@@ -75,7 +75,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 
 - La mano de la madre de Ilse **no está en el mismo sitio que en un dibujo** de hace veinte años. Se mueve, tan despacio que nadie lo nota.
 - Un pez del lago, sacado del hielo, tarda un día y nada.
-- El padre de Halla tiene el reloj parado. En cada latido, avanza un segundo.
+- Un carretero tiene el reloj en la mano. En cada latido, avanza un segundo.
 
 **Lo malo:** el Corazón se apaga, porque lejos del glaciar no se repone. Cada año late más despacio, y por eso la pared ha empezado a gotear. **Un día caerá sola, con ellos y con la aldea debajo.** Dejarlo como está no es para siempre.
 
@@ -162,4 +162,5 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 - **Llevar al Corazón a su casa** no puede ser otra escolta como las cabras o el carro de sal.
 - **El nivel:** hoy, de 6 a 10.
 - **La mazmorra del hielo va aquí,** dentro de la riada (abajo).
-- **Falta:** las misiones, los secretos, los nombres y las piezas.
+- **Las misiones,** paso a paso, en `zona-rimewater-misiones.md` (propuesta).
+- **Falta:** los secretos, los nombres y las piezas.
