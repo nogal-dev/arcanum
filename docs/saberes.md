@@ -28,12 +28,12 @@
 - **Si matas a muchos, se nota:** se lo cuentan entre ellos.
 - **Sin saberlo, todo se puede hacer igual,** de otra manera y con más trabajo, como la miel de la osa.
 
-**La gente que está delante (dueño, 27 de diciembre).** Te ven maullar cinco minutos con un gato, o relinchar con un caballo, y luego te preguntan qué te ha dicho. Tiene que dar para risas, no solo para pistas.
+**La gente que está delante (dueño, 27 de diciembre).** Te ven maullar cinco minutos con un gato, o relinchar con un caballo. Es un toque de humor, ligero, y no pasa siempre.
 
-- **Quien esté cerca reacciona** (propuesta): se calla, te mira, se aparta un poco o pregunta. Cada uno a su manera, y sin repetirse.
-- **Tú eliges qué cuentas** (propuesta): lo que ha dicho de verdad, una versión más amable, o nada. A veces el animal ha dicho algo de quien pregunta.
-- **Corre la voz** (propuesta): en los pueblos donde te han visto se comenta, como un rumor más. No es mala fama, es fama de raro.
-- **Los animales de la gente** son los que más juego dan: la oveja Clover y Gerda, las cabras y Joss, los gatos de la capital.
+- **Lo normal es que no haya nadie al lado,** y entonces no pasa nada.
+- **En mitad de un pueblo o de la ciudad,** quien está cerca se aparta un poco y lo comenta: «ese está loco, está maullando con un gato». Nadie te para ni te pregunta.
+- **Preguntan solo si pega:** un acompañante, o la misión de una casa en la que hablas con la señora y luego con su perro («¿estás hablando con mi perro de verdad?»). Se escribe a mano para ese momento, y ahí puedes elegir qué le cuentas (propuesta).
+- **Quizá, algún comentario suelto días después** en ese pueblo (propuesta). No es mala fama.
 
 ## Otros posibles, para más adelante
 
