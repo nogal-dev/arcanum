@@ -71,6 +71,7 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 | Qué | Dónde | Qué haces |
 |---|---|---|
+| **El tablón de misiones** (dueño, 27 de diciembre) | Cada gremio de aventureros y cada sucursal | Lees los papeles clavados, ves lo que piden y arrancas el que te llevas. Está en `gremios.md` |
 | **Los retratos** | El castillo del acantilado | Vas de uno a otro y te das cuenta tú de que es siempre la misma cara |
 | **El teatro** | Donde acampe El Último Acto | Te sientas y ves la función sobre ti, con telones y decorados. Lo que más partido le saca |
 | **Alguien dentro del hielo** | Rimewater, al rehacerlo | Un muro turbio que tu magia aclara, funde o rompe, y no da igual cuál uses |

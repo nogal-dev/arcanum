@@ -43,6 +43,17 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 **El tablón** mezcla encargos diseñados, que salen una vez, con otros que se renuevan al volver de una salida. Pocos a la vez, para que elegir importe.
 
+**El tablón se mira de frente** (dueño, 27 de diciembre): donde haya gremio de aventureros o una sucursal suya hay un tablón de anuncios, y te acercas y lo ves entero, con los papeles de las misiones clavados. Lees cada uno, ves lo que pide y lo coges directamente de ahí.
+
+**Cómo sería por dentro** (propuesta de Claude):
+
+- **De lejos, papeles; de cerca, uno.** Eliges un papel y se acerca hasta poder leerlo: quién lo pide, qué pide, dónde, el rango y la paga. Un botón lo arranca y te lo llevas; otro lo deja donde estaba. Al cogerlo pasa al diario.
+- **Cada papel es de quien lo escribió.** Letra, papel y dibujo distintos: una cacería lleva la bestia dibujada por quien la vio, y la vio mal. Fijándote sacas pistas antes de salir.
+- **El rango es el sello de lacre.** Los de un rango mayor que el tuyo se leen, pero no se cogen. El de sello rojo es el del ascenso.
+- **El tablón cambia.** Queda el hueco con el clavo de lo que cogiste, y a veces falta uno que viste ayer: se lo ha llevado otro aventurero, y puedes encontrártelo fuera. Los encargos que son una historia te esperan siempre.
+- **Cada tablón es de su sitio.** El de la capital, grande y lleno; el de Hollowmere, tres o cuatro papeles de gente que conoces.
+- **Entre los papeles, alguno que no es una misión:** un aviso, una queja, alguien que busca a alguien. Es un buen sitio para los rumores.
+
 **Rangos D, C, B, A y S** (dueño, 25 de diciembre), con una chapa que se lleva a la vista. No se sube solo por cantidad: cada ascenso es una misión de sello rojo, a la que se va acompañado.
 
 **Los otros aventureros** son un reparto fijo, no figurantes. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); los seis entre los que eliges, y quiénes son los Sin Tumba, el grupo famoso de la casa, están en `gremios-historias.md`.
