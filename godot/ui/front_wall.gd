@@ -6,9 +6,10 @@ extends FrontWitch
 const COLS := 240                    # the cover's picture: one cell every 16 units
 const ROWS := 75
 const CELL := 16.0
-const HAND := 96.0                   # how wide your hand rubs
-const WIPE := .13                    # how much cloud goes with each step of it
+const HAND := 124.0                  # how wide your hand rubs
+const WIPE := .22                    # how much cloud goes with each step of it
 const WARM := 350.0                  # and what warm water clears
+const HASTE := 6.0                   # with your eyes on the watch, time goes by faster, until just before the beat
 const SPEED := 950.0                 # the hand, with a stick; and the view, at its edges
 const EDGE := 330.0
 const PEOPLE := {"osmund": [110, 190, .86], "solveig": [760, 150, 1.0], "yrsa": [1700, 250, .78], "carter": [2380, 170, .92], "marte": [3180, 200, .86]}
@@ -210,7 +211,8 @@ func update(dt: float) -> void:
 		words = ThawWords.NOT_YET
 	if mode == "paper": paper = on_wall() - PAPER / 2
 	# the world waits, but not this
-	Pulse.w.t += dt
+	var calm: bool = Pulse.w.t < PulseData.EVERY - PulseData.WARN
+	Pulse.w.t += dt * (HASTE if mode == "watch" and _look >= 1 and calm else 1.0)
 	if Pulse.w.t >= PulseData.EVERY:
 		Pulse.w.t -= PulseData.EVERY
 		_beat()

@@ -126,8 +126,13 @@ func _watch() -> void:
 	await t.step(2)
 	await t.tap("interact")
 	await t.step(20)
-	Pulse.w.t = PulseData.EVERY - 1.5
-	await t.step(130)
+	Pulse.w.t = .5      # (the longest wait there is)
+	var secs := 0.0
+	while not Drop._d().watch and secs < 30:
+		await t.step(6)
+		secs += .1
+	print("   the watch: %.1f s" % secs)
+	t.check(secs < 9, "you don't wait long for it (%.1f s)" % secs)
 	t.check(Drop._d().watch, "one second (%s)" % s.mode)
 	await _leave()
 

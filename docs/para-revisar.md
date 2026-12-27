@@ -19,7 +19,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que me deja dudas:**
 - Con vapor o acero se tarda entre ocho y treinta segundos y es bastante seguro. La dificultad está en Yrsa y en los cubos.
-- Los cubos con Yrsa pasan del minuto. Es a propósito, pero puede pesar.
+- Resuelto en la v0.156.1: los cubos con Yrsa pasaban del minuto, y ahora son unos veinte segundos con toda la aldea ayudando.
 
 **De prestado:** el bloque, el hueco y las figuras de los tres.
 
@@ -37,8 +37,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 - Ragna solo habla. Lo suyo viene en «Falta uno».
 
 **Lo que me deja dudas:**
-- El reloj obliga a esperar un latido, hasta treinta segundos mirando. Es la gracia de la prueba, pero quizá se haga largo.
-- Aclarar el hielo a mano pide insistir bastante. Con agua, fuego o vapor es de golpe.
+- Resuelto en la v0.156.1, como pidió el dueño: mirando el reloj el tiempo corre más (siete segundos como mucho), y frotar a mano y el pez van más rápido.
 - Las misiones anteriores no tienen Apuntes todavía.
 
 **De prestado:** la pared y su gente son dibujos míos, y los seis vecinos usan modelos que el Cartógrafo ya tenía.

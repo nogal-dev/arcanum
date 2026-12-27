@@ -104,7 +104,7 @@ func _steel() -> void:
 
 func _pails() -> void:
 	var args := OS.get_cmdline_user_args()
-	for q in [["solveig", "all"], ["yrsa", "all"], ["solveig", "late"]]:
+	for q in [["solveig", "all"], ["yrsa", "all"], ["solveig", "late"], ["yrsa", "late"]]:
 		if args.has("one") and not (args.has(q[0]) and args.has(q[1])): continue
 		var s = await _scene(q[0], q[1])
 		var secs := 0.0

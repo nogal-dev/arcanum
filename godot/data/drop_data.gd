@@ -36,5 +36,5 @@ const OPENS := {"fire": .5, "steam": .5, "steel": .5, "earth": .45, "lightning":
 const HELD := .04                    # held in the hand, each time it lands
 const PAILS := [[92.4, 57.5], [92.9, 58.4]]
 const BY_PAIL := 96.0
-const WAKES := 14.0                  # seconds in the pail before it moves; and what it takes after each beat
+const WAKES := 7.0                  # seconds in the pail before it moves; and what it takes after each beat
 const SEES := 460.0

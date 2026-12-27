@@ -27,7 +27,7 @@ const SPEAKS := 3.6
 
 ## Whose hands pass the buckets, by how it was told; seconds between one bucket and the next, and how big a block they can take the weight of
 ## (times what the body itself takes up in the wall).
-const PAIL := {"all": 1.3, "some": 2.0, "late": 2.8}
+const PAIL := {"all": .9, "some": 1.3, "late": 1.8}
 const HEAVY := {"all": 3.4, "some": 2.9, "late": 2.5}
 
 ## How thick the ice is over each, against 1 for the nearest.
@@ -39,7 +39,7 @@ const TOOLS := {"steam": {"r": 100.0, "k": 2.6}, "fire": {"r": 96.0, "k": 5.0, "
 	"lightning": {"r": 116.0, "blow": 1.9, "near": 150.0}, "earth": {"r": 150.0, "blow": 2.4, "near": 185.0}, "water": {"every": .55}}
 const BLOWS := .75                   # seconds between two blows
 const BURNS := 1.1                   # seconds too close before it burns
-const POUR := {"wide": 78.0, "long": 460.0, "k": 1.5, "t": .9}
+const POUR := {"wide": 78.0, "long": 460.0, "k": 2.3, "t": .9}
 const WET := 5.0                     # seconds that what you poured stays wet: the beat freezes it again first
 const CREEP := .6                    # what the beat puts back at the edges of what is open, against how thick it is there
 const BACK := .12                    # and on what was only half melted
