@@ -6,7 +6,7 @@
 
 **Idea del dueño, 27 de diciembre:** alrededor de Hollowmere, terreno más neutral, que se va haciendo del elemento según te acercas a cada zona. El principio es más tranquilo: bandidos, algún mago, alguna criatura que baja de su zona, y así te las van presentando. El continente se hace más grande, con zonas de paso en cada conexión, y la altura sube o baja poco a poco.
 
-**Propuesta de Claude, por hablar** (dibujo: `zonas/costuras-4.png`; nombres y medidas provisionales):
+**El reparto en cinco zonas de paso está aprobado (dueño, 27 de diciembre).** Lo que hay en cada una, los nombres y las medidas son propuesta (dibujos: `zonas/costuras-4.png` y, con las montañas, `zonas/costuras-5.png`):
 
 | Zona de paso | Entre | Qué es | Altura |
 |---|---|---|---|
@@ -23,6 +23,27 @@
 - **Ya existe:** bandido, matón, arquero, asesino y jefe, sin elemento, y el sectario, con uno (`data/bandit_data.gd`). Ven, oyen, dudan y se rinden. **Falta:** animales corrientes; hoy todas las criaturas comunes son de un elemento.
 - **Niveles:** las cuatro zonas de alrededor empiezan hoy en nivel 1. Con el anillo delante, el anillo sería el principio y ellas subirían un poco.
 - El valle del río no toca Hollowmere: es para más adelante, con enemigos más fuertes.
+
+**Las montañas siguen** (dueño): si una zona tiene montaña en una esquina, la vecina también. El último bosque, en sus dos esquinas de la derecha, por las laderas de la ceniza; Las cuestas, a la izquierda, por el Risco; el valle del río, arriba por la sierra del Risco y abajo por la de Rimewater. Y el arroyo va siempre al lado del camino, nunca por encima.
+
+### Las alturas de los lados
+
+**Del dueño, 27 de diciembre:** si algún día podrás subir y saltar, esas alturas hay que aprovecharlas, y no poner solo un límite de árboles. No todas: una pared de muchos metros no se sube.
+
+**Hoy:** las laderas de la ceniza son decorado que no se pisa. Las alturas de verdad están en el Risco, la cantera, la marisma, Rimewater, el Risco de la Horca y la Loma del Alba: se baja de un salto y se sube solo por cuestas y escaleras. Lo de aprender a moverte (planear, subir una pared) ya estaba hablado (`design-notes.md`, 20 de diciembre): se aprende, no todos los elementos lo dan, y casi todo lo que abre es optativo.
+
+**Propuesta de Claude, por aprobar: tres clases de pared, que se distingan a la vista.**
+
+| Pared | Cómo se ve | Se sube |
+|---|---|---|
+| Escalón | Un nivel, con el borde claro y hierba arriba | Cuando aprendas a subir |
+| Pared | Dos o tres niveles | Con mucha maestría, o por un camino que hay que encontrar |
+| Límite | Muy alta y oscura, sin escalones, con nieve o nubes arriba | Nunca |
+
+- **Si se puede subir, arriba hay algo:** un secreto, un atajo, un mirador, otra manera de entrar en un sitio. Si no hay nada, se dibuja como límite.
+- **Los límites no se dibujan como escalones,** que es lo que engaña hoy en la ceniza.
+- **Pelear desde arriba** ya da un 15 % más de daño y alcance por nivel. Las criaturas que no llegan a ti tendrán que apartarse o cubrirse, o será un abuso.
+- **Las cinco zonas de paso nacen con alturas de verdad.** Las hechas, cuando se les toquen los bordes. La primera, la ladera norte de la ceniza: con cabras arriba, y sin poder cruzar la sierra, que es parte de su historia.
 
 Lo de abajo sigue valiendo para los bordes, los ríos y las montañas. Ya no valen las esquinas de «El plano en casillas» ni ampliar Rimewater.
 
