@@ -14,7 +14,7 @@ El camino por el que bajaba la piedra. Es muy ancho y tiene hierba en medio: hac
 
 1. **La piedra del camino.** Una roca en mitad del paso, cada mañana.
 2. **El campamento** de Moll, Brann y Tibb, los tres hermanos.
-3. **Los tres carros parados,** cargados, con los ejes hundidos en la hierba. Radd, el carretero, vive en su carromato al lado.
+3. **Los tres carros abandonados,** cargados de piedra, con los ejes hundidos en la hierba. Llevan ahí veinte años.
 4. **La repisa.** Una pared sin camino, y arriba una casita con ropa tendida. Cada vez que pasas, la ropa es otra.
 5. **La báscula,** donde se pesaban los carros. En ruinas, sobre un escalón. Dentro, el libro de pesadas (se lee de frente).
 6. **El revolcadero** de los jabalíes: los primeros animales corrientes. Embisten, y si te apartas chocan con las peñas.
@@ -40,13 +40,25 @@ En Hollowmere dicen que las criaturas echan piedras al camino. No: la ponen los 
 
 ### «La entrega» (secundaria: empieza aquí y acaba en Hollowmere)
 
-La noche en que se cerró la mina, Radd bajaba con tres carros. Los bueyes se espantaron. Lleva veinte años al lado de la carga, porque nadie le ha firmado la entrega. Cuando la cantera vuelve a trabajar, quiere acabar su viaje.
+**Cambiada el 27 de diciembre:** al dueño no le cuadraba un carretero veinte años sentado junto a su carga. Ahora los que llevan veinte años ahí son los carros.
+
+**Quién.** Radd vive en Hollowmere y hace portes pequeños con una mula. La noche en que se cerró la mina tenía dieciséis años y llevaba el último de los tres carros. Algo salió de las peñas, saltó y echó a correr. Los otros dos carreteros pararon a buscarlo, y no volvieron. Él nunca lo ha contado: en el pueblo creen que huyeron los tres.
+
+**Por qué ahora.** Con la cantera cerrada, nadie quería esa piedra. Al volver a trabajar, vuelve a valer dinero, y él conoce el camino. **Por qué tú:** no se atreve a subir solo, y te dice que es por las criaturas.
 
 1. **Se sacan los carros de la hierba,** empujando y con lo que ablande la tierra o la sujete.
 2. **La cuesta abajo.** Es al revés que en la cantera: no hay que empujar, hay que frenar. Uno a uno, con calzos, barro, hielo donde no toca y algún jabalí. Los camineros ayudan, si siguen ahí.
 3. **El almacén de Hollowmere,** cerrado hace veinte años. Radd llama, y dentro alguien contiene la respiración. **Así empieza «No quedan habitaciones»** (`zona-hollowmere.md`).
 
-Cómo acaba: llegan los tres carros y le firman; se pierde alguno, y quiere pagarlo él; o le dices que se vaya, que ya no los espera nadie. Es verdad, y a la mañana siguiente el carromato está vacío.
+**Lo que se descubre.** Al sacar el último carro, debajo hay dos pares de botas y un farol: los dos que pararon a buscarlo. Radd te pide que no lo digas.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| Lo cuenta él, porque le convences | Dos tumbas con nombre. Una de las familias no le habla más; la otra le da la mano |
+| Lo cuentas tú | Lo mismo, pero Radd se va del pueblo |
+| Te callas | Cobras más. Radd prospera con los carros, y cada vez que te ve cambia de tema |
+
+Si se pierde algún carro en la cuesta, hay menos paga y menos piedra para arreglar la plaza.
 
 ### Lo que pasa por aquí de otras zonas
 
