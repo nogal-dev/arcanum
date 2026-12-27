@@ -19,7 +19,7 @@
 - **Las zonas ya hechas no crecen.** Rimewater se queda en 200 × 144: su bajada es el valle del río. A las hechas solo se les retoca el borde.
 - **Tres tramos en cada una:** junto al pueblo, bandidos y viajeros; en medio, bandidos y alguna criatura suelta del elemento, sola; al final, su primera manada pequeña.
 - **Se pasa de una a otra** por caminos pequeños, sin volver al pueblo.
-- **Para que no sean relleno:** un sitio propio, una o dos misiones cortas y un secreto en cada una. Sin mazmorra y sin misión principal.
+- **Para que no sean relleno:** un sitio propio, un par de secundarias y un secreto en cada una. **Sin misión principal propia** (dueño): las de las zonas de al lado pueden pasar por aquí, empezar aquí o acabar aquí. La primera, pensada: `zona-penas.md`.
 - **Ya existe:** bandido, matón, arquero, asesino y jefe, sin elemento, y el sectario, con uno (`data/bandit_data.gd`). Ven, oyen, dudan y se rinden. **Falta:** animales corrientes; hoy todas las criaturas comunes son de un elemento.
 - **Niveles:** las cuatro zonas de alrededor empiezan hoy en nivel 1. Con el anillo delante, el anillo sería el principio y ellas subirían un poco.
 - El valle del río no toca Hollowmere: es para más adelante, con enemigos más fuertes.
@@ -32,7 +32,9 @@
 
 **Hoy:** las laderas de la ceniza son decorado que no se pisa. Las alturas de verdad están en el Risco, la cantera, la marisma, Rimewater, el Risco de la Horca y la Loma del Alba: se baja de un salto y se sube solo por cuestas y escaleras. Lo de aprender a moverte (planear, subir una pared) ya estaba hablado (`design-notes.md`, 20 de diciembre): se aprende, no todos los elementos lo dan, y casi todo lo que abre es optativo.
 
-**Propuesta de Claude, por aprobar: tres clases de pared, que se distingan a la vista.**
+**Aprobado (dueño, 27 de diciembre): si se puede llegar, hay algo.** No quiere un continente por el que se pueda ir a todas partes y esté vacío. En unos sitios más y en otros menos: la casa abandonada de alguien, un ermitaño, la ruina de un castillo pequeño, la cueva de unos animales, un atajo. Vale para todo el mapa, no solo para las alturas. Lo de planear y volar está en `volar.md`.
+
+**Tres clases de pared, que se distingan a la vista** (de Claude, bien recibido):
 
 | Pared | Cómo se ve | Se sube |
 |---|---|---|
