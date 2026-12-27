@@ -277,6 +277,11 @@ func _ready() -> void:
 	box.add_child(drow)
 	drow.add_child(_label(tr("A drop")))
 	for q in [["Ilse calls", "first"], ["With the drawing", "paper"], ["The watch", "watch"], ["The fish", "fish"], ["In the bucket", "pail"], ["Two proofs", "two"], ["Three proofs", "three"], ["Some believe", "some"], ["All believe", "all"], ["You lied", "dead"]]: drow.add_child(_button(tr(q[0]), func(): _drop(q[1])))
+	var misrw := HBoxContainer.new()
+	misrw.add_theme_constant_override("separation", 8)
+	box.add_child(misrw)
+	misrw.add_child(_label(tr("One is missing")))
+	for q in [["Twelve beds", "call"], ["The cut", "told"], ["Ragna", "found"], ["With Sunniva", "her"], ["The sled goes", "race"], ["The sled stopped", "stopped"], ["The block, alone", "push"], ["With her lads", "helped"], ["Ashore", "home"], ["Torvald awake", "alive"], ["Torvald dead", "dead"], ["Sold", "sold"], ["Too late", "late"]]: misrw.add_child(_button(tr(q[0]), func(): _missing(q[1])))
 	var thrw := HBoxContainer.new()
 	thrw.add_theme_constant_override("separation", 8)
 	box.add_child(thrw)
@@ -442,6 +447,11 @@ func _spill(what: String) -> void:
 func _favour(what: String) -> void:
 	close()
 	Favour.rehearse(world, what)
+
+
+func _missing(what: String) -> void:
+	close()
+	Missing.rehearse(world, what)
 
 
 func _thaw(what: String) -> void:

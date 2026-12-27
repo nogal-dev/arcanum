@@ -500,3 +500,5 @@ Add here, one line each, as they come up.
 - Controller vibration on hits, dashes and big spells.
 - Spanish mage names: the Cartographer's name generator has Spanish surnames for every people (`src/data/names.ts` keeps them under the English ones); a Spanish game could roll from those.
 - Zone pictures are imported lossless (about 100 MB of video memory for a large zone, as in the browser); VRAM compression would cut that if it ever matters.
+
+v0.157: "One is missing". The block is one thing three ways: something to take hold of (`Grip.things`), a stand-in creature that spells reach (`Missing.hit`) and a solid that you can't walk through; all three follow `Save.d.missing.at`. The rows of water that open are ordinary holes of `Pulse`, so the beat, frost and creatures already know what to do with them. A picture drawn with `load()` inside `_draw` and kept nowhere comes out as a white square: keep it (`Missing._tex`).

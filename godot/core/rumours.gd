@@ -54,6 +54,7 @@ static func _one(c: String) -> bool:
 		"letter": return Smoke.letter() != ""
 		"drop": return Drop.told() == x
 		"first": return Thaw.state() == "done" and Thaw.end() == x
+		"missing": return Missing.state() == "done" and Missing.end() == x
 		"calma": return Calma.been()
 		"basins": return Basins.open()
 		"ivo": return Nest._of("ivo", "") != ""

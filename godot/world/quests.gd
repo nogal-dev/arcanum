@@ -109,6 +109,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "lamps:grate": return Lamps.under(close)
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
+	if npc_id == "missing:sled": return MissingTalk.sled(close, reopen)
 	var n := _npc(npc_id)
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var storm := Storm.talk(npc_id, n, close, reopen)
@@ -131,6 +132,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not spill.is_empty(): return spill
 	var favour := FavourTalk.talk(npc_id, n, close, reopen)
 	if not favour.is_empty(): return favour
+	var missing := MissingTalk.talk(npc_id, n, close, reopen)
+	if not missing.is_empty(): return missing
 	var thaw := ThawTalk.talk(npc_id, n, close, reopen)
 	if not thaw.is_empty(): return thaw
 	var drop := DropTalk.talk(npc_id, n, close, reopen)

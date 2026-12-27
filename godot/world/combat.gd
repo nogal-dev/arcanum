@@ -367,6 +367,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Prep.is_stand_in(e):
 		Prep.hit(e, el, str(opts.get("form", "")))
 		return
+	if Missing.is_stand_in(e):
+		Missing.hit(e, el, str(opts.get("form", "")))
+		return
 	if Pulse.is_stand_in(e):
 		Pulse.hit(e, el, str(opts.get("form", "")))
 		return

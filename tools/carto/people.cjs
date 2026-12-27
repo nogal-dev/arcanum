@@ -94,6 +94,8 @@ const RIME = [
   // those who were in the ice (v0.156)
   ['solveig', { t: 'npcAshFarmerTop', sex: 'f', age: 'mature', hairs: 'bun', hairc: 'brown', tcol: 'blue' }], ['yrsa', { t: 'npcAshFarmerTop', sex: 'f', age: 'young', hairs: 'long', hairc: 'red', tcol: 'green' }],
   ['hemming', { t: 'npcAshFarmerTop', age: 'mature', beard: 'big', hairc: 'brown', fhat: 'straw', tcol: 'ochre' }],
+  // the one who was missing, and Ragna's two lads (v0.157)
+  ['torvald', { t: 'npcAshFarmerTop', age: 'young', hairc: 'blond', tcol: 'blue' }], ['hauler1', { t: 'npcAshGathererTop', age: 'young', hairc: 'brown', tcol: 'ochre' }], ['hauler2', { t: 'npcQuarrymanTop', age: 'mature', qcap: 'none', beard: 'short', hairc: 'black', tcol: 'blue' }],
 ];
 const M_POSES = [['tied', { npose: 'sit', wpose: 'tied' }], ['held', { wpose: 'tied' }], ['water', { npose: 'water' }], ['sit', { npose: 'sit' }], ['seize1', { wpose: 'seize', wvar: '1' }], ['seize2', { wpose: 'seize', wvar: '2' }], ['raise', { wpose: 'raise' }], ['lantern', { mheld: 'lantern' }], ['pole1', { wpose: 'pole', wvar: '1' }], ['pole2', { wpose: 'pole', wvar: '2' }]];
 const Q_POSES = [['', {}], ...['1', '2', '3'].flatMap(v => [[`walk${v}`, { wpose: 'walk', wvar: v }], [`push${v}`, { wpose: 'push', wvar: v }]]), ['idle2', { wpose: 'idle', wvar: '2' }],

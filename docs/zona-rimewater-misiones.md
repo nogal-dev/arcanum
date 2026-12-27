@@ -1,6 +1,6 @@
 # Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-Desarrollan la historia de `zona-rimewater.md`. Construidas las dos primeras (v0.155 y v0.156). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
+Desarrollan la historia de `zona-rimewater.md`. Construidas las tres primeras (v0.155 a v0.157). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
 
 ## La idea en una línea
 
@@ -61,7 +61,7 @@ Hay que probar con uno, y **el primero es el que más peligro corre,** porque na
 
 **La broma de Yrsa,** que hay que recordar para el secreto A: «Un pescador entra en la iglesia con una cabra, y el cura le dice: “Ese animal no puede entrar aquí”… y dice la cabra: “¡Déjelo, padre, que solo ha entrado a calentarse!”». En la misión solo se oye el final.
 
-## 3. «Falta uno»
+## 3. «Falta uno» (hecha, v0.157)
 
 Eran catorce. Con cinco en la pared y ocho que se ven detrás, no salen las cuentas. Ilse encuentra **un hueco con forma de persona.** Los cortes son de sierra.
 

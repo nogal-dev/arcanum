@@ -8,7 +8,7 @@ extends Control
 
 const SCENES := {"mirror": "res://ui/front_mirror.gd", "books": "res://ui/front_shelf.gd", "ledger": "res://ui/front_ledger.gd",
 	"plan": "res://ui/front_plan.gd", "shelf": "res://ui/front_keeps.gd", "piles": "res://ui/front_piles.gd", "lamp": "res://ui/front_lamp.gd", "marks": "res://ui/front_marks.gd", "names": "res://ui/front_names.gd", "painted": "res://ui/front_painted.gd", "lookout": "res://ui/front_lookout.gd",
-	"gauge": "res://ui/front_gauge.gd", "tags": "res://ui/front_tags.gd", "wall": "res://ui/front_wall.gd", "thaw": "res://ui/front_thaw.gd"}
+	"gauge": "res://ui/front_gauge.gd", "tags": "res://ui/front_tags.gd", "wall": "res://ui/front_wall.gd", "thaw": "res://ui/front_thaw.gd", "cut": "res://ui/front_cut.gd"}
 const SAFE := Vector2(1720, 960)
 const COME := .3        # seconds for the scene to come up
 const RISE := .35       # and for the book

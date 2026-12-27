@@ -2,6 +2,29 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.157: «Falta uno», la tercera misión de Rimewater
+
+**Qué trae:** a Leif no le salen las cuentas. En la cantera de hielo de Ragna hay un corte largo como un hombre, con la punta de una bufanda serrada. Es Torvald, el padre de Sunniva, y va en trineo hacia una bodega de la capital. Hay que alcanzarlo en el río y traer el bloque de vuelta por el hielo, de latido a latido.
+
+**Para verlo:** F1, fila «Falta uno», trece sitios.
+
+**Lo que decidí yo:**
+- También se puede aceptar dinero de Ragna: sesenta coronas por callar. Pesa en el karma, y luego Sunniva te pregunta.
+- Si él no vuelve, puedes decirle a Sunniva la verdad o que solo había una bufanda.
+- Convencida, Ragna para el trineo con el cuerno y sus dos mozos te ayudan. Echada, se va para siempre, y sus manos faltarán en «Puntales».
+- Si vas directo al río sin hablar con ella, puedes quitarles el bloque igual, y ella se marcha al enterarse.
+- El trineo tarda 77 segundos en llegar a donde se acaba el hielo.
+- El bloque no pasa de cierta velocidad con ningún hechizo. Con la primera medida llegaba a casa antes del primer latido.
+- Trece segundos después de cada latido el hielo se abre en dos hileras de agua. Cruje tres segundos antes.
+
+**Lo que me deja dudas:**
+- En mis pruebas la vuelta dura entre 25 y 46 segundos, y a Torvald nunca se le llegó a destapar la cara. Puede quedar fácil.
+- Las criaturas del lago molestan mientras empujas. Me parece bien, pero no lo ha jugado nadie.
+
+**De prestado:** el trineo, el bloque, el corte de frente, Torvald y los dos mozos.
+
+**Queda por hacer:** la bodega de la capital, donde se le podrá encontrar si llegó allí.
+
 ## v0.156.2: las sombras no se suman
 
 **Qué trae:** donde se cruzan dos sombras del juego ya no se ve más oscuro. Vale para las criaturas, los brazos y piezas de los grandes (el Coloso, el gólem, el cangrejo, la forjamadre, el pájaro), las cabras y lo que se mueve, también cuando pasan junto a un objeto quieto.
