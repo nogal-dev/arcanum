@@ -24,9 +24,16 @@ Su referencia es *Zero Parades: For Dead Spies*, con sus *loose threads*:
 - **Así sabes que esa parte ya está atada.**
 - **El nombre no puede ser «Cabos sueltos»:** sería el mismo que el suyo. Tiene que pegar con un mago que va de aventuras y ser algo que exista: quien lo lea tiene que entender qué es esa sección. «Círculos abiertos», descartado por eso.
 
+## Cómo es la página (decidido por el dueño, 27 de diciembre)
+
+- **Se llama «Apuntes».**
+- **Arriba, la descripción:** lo que te han contado, en general. «Me han contado que en la cima del Risco hay un ave». Nunca lo que tienes que hacer: ni «ve a liberarla» ni «habla con ella».
+- **Debajo, los apuntes:** toda la información que vas sacando y que tiene que ver, como la granja de Pell en Hollowmere.
+- **También lo que oyes lejos y en cualquier orden.** Si llegas a una ciudad donde dicen que no llueve desde hace cuarenta años, y ya sabes que hace cuarenta años ataron al ave, tu mago lo relaciona: «En esta ciudad no llueve desde hace cuarenta años. Hace cuarenta años ataron al ave. ¿Tendrá algo que ver?».
+
 ## Propuesta de Claude, por hablar
 
-**Nombre, por decidir: «Apuntes»** (*Notes*), mi preferido. Otras opciones: «Pesquisas» y «Asuntos pendientes». Va debajo de la descripción de la misión. De dos a cinco por misión, escritos por tu mago.
+**La sección se llama «Apuntes»** (*Notes* en inglés). Va debajo de la descripción de la misión. De dos a cinco por misión, escritos por tu mago.
 
 **Un apunte tiene tres momentos,** y ocupa siempre el mismo sitio:
 
@@ -46,6 +53,10 @@ Su referencia es *Zero Parades: For Dead Spies*, con sus *loose threads*:
 - **Sin números, flechas ni aviso de cuántos finales hay.** Y sin casillas: lo que cambia es lo que está escrito.
 
 **Al acabar la misión,** la página se queda como está. Leída de arriba abajo, cuenta lo que hiciste, y los apuntes que no resolviste siguen ahí, a lápiz. Alguno puede ser el principio de otra misión.
+
+**Cuando sabes solo una mitad** (propuesta): si oyes lo de la lluvia antes de saber del ave, se queda en Rumores: «Aquí no llueve desde hace cuarenta años». El día que te enteras de la otra mitad, pasa a los apuntes de la misión ya con la pregunta. Da igual por cuál empieces.
+
+**Que las fechas cuadren** (propuesta): para que el jugador ate cabos, el dato tiene que ser el mismo en los dos sitios, y que nadie lo señale. Falta decidir hasta dónde llegaba la lluvia del ave, para saber en qué ciudades se nota.
 
 ### El ejemplo entero
 
