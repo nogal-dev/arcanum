@@ -159,18 +159,20 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 
 ## Creatures the Cartographer has drawn from above.
 const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole"}
+## Their portraits, from the front: all on one same frame, so that each one's size beside the others is seen (owner). Never cut one by one.
+const FRONTS := ["pebble", "spiker", "brute", "quaker"]
 static var _pictures := {}
 ## A picture cut to what is drawn in it; without colour until the creature is understood. Null when it has none.
 static func _picture(id: String, k: int) -> Texture2D:
 	var d := Bestiary.def_of(id)
-	var path: String = "res://assets/people/portraits/%s.png" % d.person if d.has("person") else "res://assets/" + PICTURES[id] + ".webp" if PICTURES.has(id) else ""
+	var path: String = "res://assets/people/portraits/%s.png" % d.person if d.has("person") else "res://assets/foes/front-%s.webp" % id if FRONTS.has(id) else "res://assets/" + PICTURES[id] + ".webp" if PICTURES.has(id) else ""
 	if path == "" or not ResourceLoader.exists(path): return null
 	var grey := k != Bestiary.UNDERSTOOD
 	var key: String = path + str(grey)
 	if not _pictures.has(key):
 		var im: Image = load(path).get_image()
 		if im.is_compressed(): im.decompress()
-		im = im.get_region(im.get_used_rect())
+		if not FRONTS.has(id): im = im.get_region(im.get_used_rect())
 		if im.get_height() > 480: im.resize(480 * im.get_width() / im.get_height(), 480, Image.INTERPOLATE_LANCZOS)
 		if grey:
 			im.convert(Image.FORMAT_LA8)
@@ -329,7 +331,7 @@ static func _attack(id: String, a: Dictionary) -> Control:
 	row.add_child(BookPages._glyph(a.form, Magic.color(el), true, 34) if el != "" else _blade(a.form, 34))
 	var title: String = T(BestiaryData.BLOWS[a.form]) if el == "" else Spellbook.noted(el, a.form)
 	if el != "" and title == Spellbook.plain(el, a.form): title = title.left(1).to_upper() + title.substr(1).to_lower()
-	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FORMS[a.form]
+	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FIST if id == "pebble" else BestiaryData.FORMS[a.form]
 	var t := Kit.rich("[b]%s[/b]  %s" % [Spellbook.bb(title), T(says)], 14, Kit.PAGE_INK)
 	var bar := BookPages.pbar(f, SEAL if f >= 1 else null)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL

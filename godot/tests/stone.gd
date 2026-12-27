@@ -1,7 +1,7 @@
 extends RefCounted
 ## The spells' icons and the creatures of stone (v0.158): node tools/godot/test.mjs stone <part>
 
-const PARTS := ["bar", "book", "flight", "throw", "far", "poses", "land"]
+const PARTS := ["bar", "book", "flight", "throw", "far", "poses", "land", "fronts"]
 var t
 
 
@@ -175,3 +175,32 @@ func _land() -> void:
 		t.player().hp = t.player().max if "max" in t.player() else 100.0
 		await t.step(5)
 		Run.TE = []
+
+
+## Their portraits in the bestiary: one same frame for all, so that each is as big as it is.
+func _fronts() -> void:
+	await t.from_save("mid")
+	Save.d.beasts = {}
+	Save.d.been = ["quarry", "deep"]
+	var ids := ["pebble", "spiker", "quaker", "brute"]
+	for i in 4:
+		var id: String = ids[i]
+		var r := Bestiary._open(id, "quarry")
+		r.n = 12
+		r.lv = 5
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED if i > 0 else 3
+		r.done = i > 0
+	var tall := []
+	for id in ids:
+		var im := BestiaryPages._picture(id, Bestiary.UNDERSTOOD).get_image()
+		t.check(im.get_size() == Vector2i(480, 480), "%s: the same frame" % id)
+		tall.append(im.get_used_rect().size.y)
+	t.check(tall[0] < tall[1] and tall[1] < tall[2] and tall[2] < tall[3], "each as tall as it is %s" % [tall])
+	t.main.book.open_section("journal", "beasts")
+	await t.step(25)
+	for id in ids:
+		for b in t.main.book.find_children("*", "Button", true, false).filter(func(x): return x.get_meta("key", "") == "beast:" + id):
+			b.pressed.emit()
+			break
+		await t.step(20)
+		await t.shot("front-%s.png" % id)

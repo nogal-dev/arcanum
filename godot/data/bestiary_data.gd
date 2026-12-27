@@ -137,6 +137,7 @@ const FORMS := {
 	"shot": "An arrow along the line it marks.",
 	"stab": "Lunges at you, then strikes where you were.",
 }
+const FIST := "Its own fist, straight at where you are. Its arm goes all the way round first."
 const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
 const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 

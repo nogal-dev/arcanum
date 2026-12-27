@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.158.1: los retratos de las criaturas de piedra
+
+**Qué trae:** las cuatro salen de frente en el bestiario, a la misma escala y con los pies en la misma línea, para que se note el tamaño.
+
+**Para verlo:** Diario, Bestiario, en cuanto te cruces con ellas en la cantera.
+
+**Lo que decidí yo:** la página del duende ya no dice que ataca sin avisar, porque ahora se le ve girar el brazo.
+
+**Lo que me deja dudas:** en las tarjetas pequeñas, el duende y la púa se quedan en muy poco. Es lo que pide la misma escala.
+
 ## v0.158: iconos de hechizos y criaturas de piedra
 
 **Qué trae:** los dibujos que hizo el Cartógrafo. Los veinte orbes y lanzas tienen su icono en la barra, en el libro y al crearse, y cada orbe se ve distinto en vuelo. Los elementos y las formas estrenan signo. El duende, la púa, el bruto y el montículo ya no son círculos.
@@ -17,7 +27,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que me deja dudas:** el duende se ve pequeño en pantalla. Los tamaños se están revisando con el Cartógrafo.
 
-**Queda por hacer:** los iconos de los otros noventa hechizos, los retratos de frente de las cuatro en el bestiario y el salto del sapo, que sigue sin confirmar.
+**Queda por hacer:** los iconos de los otros noventa hechizos y el salto del sapo, que sigue sin confirmar.
 
 ## v0.157: «Falta uno», la tercera misión de Rimewater
 

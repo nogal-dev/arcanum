@@ -89,7 +89,7 @@ El juego solo guarda un total de derrotados, sin decir de qué, y ese reparto no
 ## Qué hace falta del Cartógrafo
 
 - **La capucha del jefe bandido** (`npcBanditChiefFront`) está dibujada plana por arriba, como cortada. No la corta el juego: sale igual en la v995 del Cartógrafo. Hay que cerrarla en redondo, como las de los otros cinco forajidos.
-- **Cuando haga las criaturas pequeñas:** a la vez la figura desde arriba, para el mundo, y un retrato de frente, para el libro. Son 28.
+- **Cuando haga las criaturas pequeñas:** a la vez la figura desde arriba, para el mundo, y un retrato de frente, para el libro. Son 28. Hechas las cuatro de piedra (v0.158 y v0.158.1), con los retratos a la misma escala.
 - **Los 9 jefes tampoco tienen retrato de frente.** La Madre Forja usa por ahora su figura desde arriba.
 - Fondo transparente, a color y con la figura entera dentro del lienzo. El carboncillo y la tinta los saca el juego.
 

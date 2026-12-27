@@ -332,6 +332,8 @@ Element milestones are written as effects that run when a spell of any form hits
 
 **Icons and stone creatures (v0.158).** Every orb and lance has its own picture, on the spell bar, in the book and at the moment you make it, and each element's orb looks like itself in the air: a fireball with its tail behind, a spinning blade of steel, a boulder, a thorny seed. The other forms show their sign in the element's colour. The four common creatures of stone are drawn now: the pebble sprite whirls its arm and throws you its own fist, the spire spiker drives its claws into the ground, the stone brute lifts its club of an arm, and the quaking mound is a toad of rock that lights up from inside before it strikes.
 
+**Portraits (v0.158.1).** The four stone creatures are drawn from the front in the bestiary, all at one scale: the pebble sprite is a small thing at the foot of its card, and the brute fills it.
+
 ## Credits
 
 - Element, form and spell icons in the Godot version: our own, drawn with the Dungeon Cartographer.
