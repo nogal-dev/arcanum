@@ -207,7 +207,7 @@ Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre,
 
 ### Aura: un campo a tu alrededor que mantienes
 
-Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28 de diciembre, sin montar. Falta el de vapor. «Alma de hogar» es del dueño, por *hearth*, el fuego del hogar; «Jaula ionizada» también es suyo.
+Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28 de diciembre, sin montar. «Alma de hogar» es del dueño, por *hearth*, el fuego del hogar; «Jaula ionizada» también es suyo.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -220,7 +220,7 @@ Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28
 | Planta | Jardín venenoso | Poison Garden |
 | Hielo | Séquito de escarcha | Frost Retinue |
 | Arena | Sequía | Drought |
-| Vapor | (por elegir) | |
+| Vapor | Sobrepresión | Overpressure |
 | Luz | Latido del alba | Heartbeat of Dawn |
 | Oscuridad | Festín oscuro | Dark Feast |
 
@@ -353,6 +353,11 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Siroco | Sequía |
 | Halo sagrado | Latido del alba |
 | Hambre infinita | Festín oscuro |
+| Fiebre blanca | Sobrepresión |
+| Fuelle incansable | Sobrepresión |
+| Bochorno | Sobrepresión |
+| Frenesí mecánico | Sobrepresión |
+| Sangre de máquina | Sobrepresión |
 | Filo de agua | Suelto |
 | Hielo azul | Suelto |
 | Aguijón del desierto | Suelto |
