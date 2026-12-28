@@ -79,6 +79,22 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - El chorro llega poco, unos tres pasos: si te alejas ya no les das. O escapas o quemas.
   - Tras la nube los enemigos tardan un segundo en volver a encontrarte.
 
+## El libro se cierra de golpe (idea del dueño, 28 de diciembre)
+
+En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es lo que dispara el efecto.** En las demás, el hechizo se apaga y el libro sigue abierto, como hoy.
+
+| Con cierre | Cuándo |
+|---|---|
+| **Arena** | Al aplastar, solo si habías cerrado el dibujo. Con la otra mano cierras el puño a la vez |
+| **Viento** | Al soltar, solo si tenías a alguien enganchado |
+| **Planta** | Al soltar, si alguien lleva semillas |
+
+- **Solo si pasa algo.** Así el cierre también te dice que ha salido bien: si no había nadie, no suena.
+- **No retrasa nada.** El efecto sale en el mismo instante en que se juntan las tapas, una décima después de soltar como mucho, y puedes lanzar otro hechizo en el acto: el libro se abre otra vez solo.
+- **Qué se nota:** un golpe seco de tapas, un soplo de polvo de las páginas del color del elemento, y un toque de vibración en el mando. El efecto, más fuerte cuanto más aguantaste, y el golpe también.
+- **No hacen falta dibujos nuevos:** el libro ya sabe abrirse y cerrarse en la mano (`HeldBook.draw`, `open`). Falta el sonido.
+- **El taladro no,** porque su momento llega mientras aprietas. Si alguna otra forma tiene un final así, también lo usa.
+
 ## Que no repitan
 
 | Elemento | Orbe y lanza | Trampa y nova | Canalización |
