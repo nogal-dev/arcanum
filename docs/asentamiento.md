@@ -141,7 +141,7 @@ Los tamaños, lo que hay en cada rango y los nombres del oscuro son propuesta m�
 | Villa | Fortaleza | 100 | La plaza, la gran muralla, la escuela | Hacia Maestro. Aquí se pelea el asalto final |
 | Ciudad | Ciudad | 150 | Muchas más casas y calles con gente | Gran Maestro |
 
-**Los dos llegan a ciudad, y del mismo tamaño** (dueño, 28 de diciembre). El sitio del oscuro ya está dibujado, rango a rango: `zona-horca-misiones.md`.
+**Los dos llegan a ciudad** (dueño, 28 de diciembre), también el oscuro; que sean más o menos igual de grandes es propuesta mía. El sitio del oscuro ya está dibujado, rango a rango: `zona-horca-misiones.md`.
 
 - **Cada rango tiene su cerco** (decidido). La empalizada del pueblo se queda dentro al crecer, y donde estaba queda una calle en curva, como en las ciudades de verdad. La muralla hecha con tu magia es la de la villa.
 - **La ciudad crece como una de verdad** (decidido): hacia fuera, con campos de cultivo alrededor. La muralla puede ampliarse un poco, y tu casa crece hasta ser la del alcalde. Construyen fuera porque el último asalto ya ha pasado y no tienen miedo. La ciudad oscura deja de esconderse.
