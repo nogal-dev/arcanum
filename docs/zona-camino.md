@@ -1,6 +1,6 @@
 # El camino de la piedra, y el pueblo de los forajidos (28 de diciembre)
 
-**El dueño pidió plantear la zona** antes de diseñar los dos pueblos tuyos. **El sitio, propuesta de Claude, sin aprobar ni construir.** Lo que ya estaba decidido viene de `asentamiento.md` y `gremios.md`. Nombres y cifras, provisionales.
+**El dueño pidió plantear la zona** antes de diseñar los dos pueblos tuyos. **La zona, propuesta de Claude, aprobada por el dueño el 28 de diciembre, salvo el tamaño de la ciudad, que pidió más grande** (ya cambiado, abajo). Sin construir. Lo que ya estaba decidido viene de `asentamiento.md` y `gremios.md`. Nombres y cifras, provisionales.
 
 ![El plano](zonas/camino-plano.png)
 
@@ -19,7 +19,7 @@
 
 ## El sitio
 
-Unas 220 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia el norte se va poniendo verde.
+Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia el norte se va poniendo verde.
 
 1. **El derrumbe.** Está en el mapa de la cantera; aquí se sale por detrás. Un sendero de contrabandistas lo rodea por el oeste, entre las piedras y la pared.
 2. **Los hoyos,** quince, uno cada veinte casillas y a un lado y a otro, siguiendo la cuenta de los tres de la cantera.
@@ -82,9 +82,24 @@ La misión grande de la zona es la liberación, que se diseña con el pueblo.
 | El peaje | Tuyo: lo quitas o lo mantienes | Sigue, más caro cuanto más ricos son |
 | La posada vieja | La familia puede volver | Vacía |
 | El hoyo | Tú decides qué se hace con él | Subastas |
-| El pueblo | Crece hasta la raya amarilla, unas 130 × 110 casillas | De chabolas a casas de madera |
+| El pueblo | Crece hasta la raya amarilla, unas 170 × 165 casillas | De chabolas a casas de madera |
 
 **Por dónde te atacarán:** el norte, por el peaje; el sur, por el puente; y el oeste, por los campos. El arroyo y el mar te guardan lo demás.
+
+## Cómo crece
+
+**Dueño:** más grande que el pueblo oscuro, sobre todo en los dos primeros niveles, porque aquí nadie se esconde; y con campos fuera de la muralla, que el otro no tiene. Las cifras y el reparto, propuesta.
+
+![Cómo crece](zonas/camino-crece.jpg)
+
+| Nivel | Aquí | El oscuro | Qué se ve |
+|---|---|---|---|
+| Refugio | unas 60 | 35 | Las chabolas de siempre, y casi todo vacío |
+| Pueblo | unas 100 | 75 | Casas de madera, empalizada, plaza y mercado. Fuera, campos y granjas |
+| Villa | 125 × 120 | 140 × 95 | Muralla de piedra, puerto. Los campos más cercanos quedan dentro y se vuelven calles |
+| Ciudad | 170 × 165 | 170 × 115 | Cruza el arroyo |
+
+Los campos y las granjas están fuera de la muralla en todos los niveles: es lo primero que pisa quien ataca por el oeste.
 
 ## Lo que hay que tocar en otros sitios
 

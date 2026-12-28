@@ -134,14 +134,14 @@ Tiene rangos, y el último llega cuando ya eres Gran Maestro: se muda mucha gent
 
 Los tamaños, lo que hay en cada rango y los nombres del oscuro son propuesta mía:
 
-| Rango | En el oscuro | Lado, en casillas | Qué hay | Cuándo |
+| Rango | En el oscuro | Tamaño, luz / oscuro | Qué hay | Cuándo |
 |---|---|---|---|---|
-| Refugio | Escondite | 30 o 40 | Luz: chabolas y una casa medio en pie. Oscuro: tiendas alrededor de un fuego | Al fundarlo |
-| Pueblo | Guarida | 60 | Las primeras casas, el pozo, el campo de entrenamiento, una empalizada | Antes del primer asalto |
-| Villa | Fortaleza | 100 | La plaza, la gran muralla, la escuela | Hacia Maestro. Aquí se pelea el asalto final |
-| Ciudad | Ciudad | 150 | Muchas más casas y calles con gente | Gran Maestro |
+| Refugio | Escondite | 60 / 35 | Luz: chabolas y una casa medio en pie. Oscuro: tiendas alrededor de un fuego | Al fundarlo |
+| Pueblo | Guarida | 100 / 75 | Las primeras casas, el pozo, el campo de entrenamiento, una empalizada | Antes del primer asalto |
+| Villa | Fortaleza | 125 × 120 / 140 × 95 | La plaza, la gran muralla, la escuela | Hacia Maestro. Aquí se pelea el asalto final |
+| Ciudad | Ciudad | 170 × 165 / 170 × 115 | Muchas más casas y calles con gente | Gran Maestro |
 
-**Los dos llegan a ciudad** (dueño, 28 de diciembre), también el oscuro; que sean más o menos igual de grandes es propuesta mía. El sitio del oscuro ya está dibujado, rango a rango: `zona-horca-misiones.md`.
+**Los dos llegan a ciudad** (dueño, 28 de diciembre), también el oscuro; **el de la luz es más grande, sobre todo en los dos primeros rangos, porque no se esconde, y tiene campos fuera de la muralla** (dueño, el mismo día). Dibujado rango a rango en `zona-camino.md`. El sitio del oscuro ya está dibujado, rango a rango: `zona-horca-misiones.md`.
 
 - **Cada rango tiene su cerco** (decidido). La empalizada del pueblo se queda dentro al crecer, y donde estaba queda una calle en curva, como en las ciudades de verdad. La muralla hecha con tu magia es la de la villa.
 - **La ciudad crece como una de verdad** (decidido): hacia fuera, con campos de cultivo alrededor. La muralla puede ampliarse un poco, y tu casa crece hasta ser la del alcalde. Construyen fuera porque el último asalto ya ha pasado y no tienen miedo. La ciudad oscura deja de esconderse.
@@ -338,7 +338,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - **Que colarse signifique algo.** Van hacia la plaza, al refugio donde están los que no pelean. Tardan en echar la puerta abajo, y ese es tu tiempo para volver. Si la tiran, se pierde y se repite.
 - **Se oye por dónde flaquean:** suena un cuerno en ese lado y sale la flecha de las llamadas de auxilio, que ya existe.
 - **Sube por partes.** El primer asalto, un frente y dos personas; el segundo, dos frentes; el del final, los tres.
-- **Tamaño en el asalto final: unas 100 casillas de lado** (al dueño le parece bien) (Hollowmere tiene hoy 61 por 48; un barrio de la capital, unas 120). Con las velocidades del juego, desde un frente hasta la plaza:
+- **Tamaño en el asalto final: unas 100 casillas de lado** (al dueño le parece bien; ya dibujada, la villa de la luz se queda en 125 × 120, con lo que todo tarda un poco más que en la tabla) (Hollowmere tiene hoy 61 por 48; un barrio de la capital, unas 120). Con las velocidades del juego, desde un frente hasta la plaza:
 
 | | Pueblo de 60 | Pueblo de 100 |
 |---|---|---|
