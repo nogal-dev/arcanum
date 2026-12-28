@@ -15,9 +15,25 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 - **Contra otro enemigo,** la mitad, y se la llevan los dos: 2,5 % o 3,5 %.
 - **Una vez por empujón,** y no más de una cada dos segundos por enemigo (antes, uno: con porcentajes, empujar sin parar rendiría demasiado): ni se apila en una esquina ni con lo que empuja sin parar.
 - **No crece con el hechizo:** es la pared la que hace daño, no tu magia. No cuenta como otro golpe para lo que se activa «por golpe».
-- **Los pesados y los élites** salen más despacio y chocan menos. A los jefes no se los estrella.
+- **Los pesados y los élites** salen más despacio y chocan menos. A los jefes, según cuál (abajo).
 - **Por un borde** no es un choque: caen, como hoy.
 - **A ti no te pasa,** de momento, ni a quien lucha contigo.
+
+## Los jefes, uno por uno
+
+**No es que no se pueda: depende del jefe** (dueño, 28 de diciembre). Al diseñar cada uno se decide si tiene sentido moverlo, por tamaño, por lo que es y por la sala. Los tres casos son propuesta:
+
+| Caso | Para quién | Qué pasa |
+|---|---|---|
+| **No se mueve** | Los enormes o clavados al sitio | El empujón solo hace su daño |
+| **Solo abierto** | Los de tamaño de persona o poco más | Mientras está aturdido o abierto, se le puede empujar, enganchar y lanzar |
+| **Es su punto débil** | Alguno pequeño y rápido, en una sala cerrada | Se le puede lanzar siempre, y estrellarlo contra una pared es una de las formas de abrirlo |
+
+- **Contra un jefe el choque no quita un porcentaje:** con mucha vida, un 7 % cada dos segundos lo mataría solo a empujones. El premio es que se queda aturdido y abierto; el daño, el del hechizo.
+- **Que no sea la única forma** de abrirlo: el que no lleve viento, agua o tierra necesita otra.
+- Después de estrellarlo, unos segundos sin poder repetirlo.
+- Si resulta demasiado fuerte, pasa a «solo abierto» o se le sube la resistencia (dueño).
+- **Primer uso pensado:** un jefe pequeño de sala cerrada, aún sin decidir cuál. Tenerlo en cuenta en las mazmorras que faltan.
 
 ## Si caen por un borde
 

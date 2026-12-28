@@ -32,8 +32,8 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Dan vueltas en la punta y no atacan. Entre ellos no se golpean. Al que solo le pasa por encima el resto del remolino no lo engancha.
   - **Soltar moviendo** los lanza hacia donde iba la punta, más lejos cuanto más deprisa. **Soltar quieto** los empuja un poco, unos dos pasos, alejándolos de ti (dueño: que no castigue a quien no haga el gesto, sobre todo con mando). Contra algo, un choque fuerte (7 %) si los lanzas y uno medio (5 %) si solo los empujas; los que salen juntos no chocan entre sí, pero sí con los que hubiera delante (la mitad cada uno).
   - **Con mando:** cuenta el movimiento del último cuarto de segundo, no el del instante justo de soltar. Así vale aunque la palanca ya esté volviendo al centro.
-  - **Pesan** (propuesta): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
-  - Los élites se sueltan solos al segundo y medio. A jefes y criaturas muy grandes solo les hace daño.
+  - **Pesan** (aprobado): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
+  - Los élites se sueltan solos al segundo y medio. A las criaturas muy grandes solo les hace daño. A los jefes, según cuál (`choques.md`).
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
 - **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
 - **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
