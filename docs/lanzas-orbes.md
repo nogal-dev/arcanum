@@ -19,7 +19,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Planta | Látigo de espinas | Deja una línea de zarzas tres segundos. Quien la pise se queda sin andar un momento. | 85, y 13 al pisarlas | Floja. Sujetar ya lo hacen el orbe, la trampa y la nova. |
 | Hielo | Carámbano | Hiela al primero medio segundo y frena a los demás. | 90 | Floja. Congelar lo hacen casi todos los de hielo. |
 | Arena | Azote del desierto | Un chorro de arena que los frena el doble de lo normal. | 90 | La más floja. Frenar, y nada más. |
-| Vapor | Estela abrasadora | Deja un muro de vapor que quema a quien lo cruce, dos segundos. | 90, y hasta 54 si se quedan dentro | Justita: es la de fuego en blanco. |
+| Vapor | Estela abrasadora | Deja un muro de vapor que escalda a quien lo cruce, dos segundos. | 90, y hasta 54 si se quedan dentro | Justita: es la de fuego en blanco. |
 | Luz | Estandarte solar | Se queda clavada al final con un fogonazo, y sigue ahí ocho segundos como una llama grande. | 85, y 40 el fogonazo | Bien. La aprobaste hace poco. |
 | Oscuridad | Estaca de ébano | Les clava la sombra al suelo: no pueden alejarse de ella segundo y medio. | 85 | Bien. La aprobaste hace poco. |
 
@@ -45,7 +45,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 - **Hielo, aprobada (dueño).** **La brocheta (idea del dueño, para una maestría):** en vez de solo al primero, ensarta hasta a tres en fila, se los lleva y los deja helados juntos contra la pared. El de la pared se lleva el choque fuerte; los otros, la mitad, por chocar contra él (`choques.md`). Ningún otro hechizo ensarta a varios. De base, uno.
 - **Arena y planta, aprobadas (dueño, 28 de diciembre).**
 - **Rayo, aprobado con un cambio del dueño:** que sirva también con uno solo. La lanza carga todo lo que toca, también paredes, rocas, árboles y hierros. Si queda un enemigo sin pareja, sale disparado contra lo más cercano de eso, hasta a cuatro casillas (seis si es hierro), se da un choque fuerte y se queda pegado medio segundo, como un globo frotado a una pared. Si no hay nada cerca, le cae la chispa: 45. Un jefe que no esté vulnerable no se mueve, pero los demás sí van contra él; un élite recorre la mitad. (Distancias y tiempos, propuesta.)
-- **Vapor, aprobada (dueño, 28 de diciembre):** 90 es la lanza al atravesarlos; lo demás lo quema el vapor mientras estén dentro, 20 por segundo, y como dura tres, 60 como mucho. Ya no los empuja: se ensancha y los persigue.
+- **Vapor, aprobada (dueño, 28 de diciembre):** 90 es la lanza al atravesarlos; lo demás lo hace el vapor, que escalda mientras estén dentro, 20 por segundo, y como dura tres, 60 como mucho. Ya no los empuja: se ensancha y los persigue.
 - **Tierra, aprobada como está,** con la grieta y los pinchos (dueño, 28 de diciembre).
 
 ![Rayo con uno solo, y vapor](lanzas-cambios.png)
@@ -72,7 +72,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Planta | Semilla de zarza | Le salen raíces y no puede andar un momento. | 85 | Bien, si la lanza deja de sujetar. |
 | Hielo | Esquirla helada | Lo frena el doble de lo normal. | 85 | Justito, pero es el más sencillo a propósito. |
 | Arena | Rosa del desierto | Deja una nube de polvo pequeña que frena. | 80, y un poco en el polvo | Justito. Frena menos que el de hielo. |
-| Vapor | Burbuja hirviente | Deja una nubecita que quema segundo y medio. | 85, y hasta 30 en la nube | Bien. |
+| Vapor | Burbuja hirviente | Deja una nubecita que escalda, segundo y medio. | 85, y hasta 30 en la nube | Bien. |
 | Luz | Luciérnaga | Al dar, vuelve una chispa y te cura un 1 %, a ti o al compañero que esté peor. | 70 | Bien. Reciente. |
 | Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a dos casillas. | 75, y 25 a los arrastrados | Bien. Reciente. |
 

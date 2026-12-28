@@ -21,6 +21,17 @@
 - **El sabor con dueño.** Una frase con gracia vale si la diría alguien del juego o cuenta algo del mundo. El latido late cada cuatro segundos: eso es sabor y dato a la vez.
 - **En los diálogos** el listón es otro: la gente se repite y se va por las ramas. Ahí se quita solo lo que nadie diría en voz alta.
 
+## Cada efecto, con su palabra
+
+El dueño preguntó si el vapor, que «quema», hace arder (28 de diciembre). No: son dos efectos distintos, y el texto tiene que decirlo sin que haya que preguntar.
+
+| Elemento | Efecto en el juego | Palabra |
+|---|---|---|
+| Fuego | Quemado: daño por segundo que se acumula con cada golpe | **arder, quemar.** Solo el fuego |
+| Vapor | Escaldado: daño por segundo que no se acumula, y sus ataques hacen menos daño | **escaldar.** Nunca «quemar» |
+
+Lo mismo con los demás: fracturar es del acero, electrizar del rayo, envenenar de la planta. En inglés igual: hoy el texto del vapor dice «burns over time», que confunde.
+
 ## Ejemplos del juego de hoy
 
 | Dónde | Hoy | Quedaría |
