@@ -1,6 +1,6 @@
-# El Risco de la Horca y su bosque (idea general, propuesta de Claude, 28 de diciembre)
+# El Risco de la Horca y su bosque (idea general aprobada por el dueño, 28 de diciembre)
 
-**Sin aprobar.** Falta el plano, las secundarias y los secretos: van después, si gusta la idea. Nombres y cifras, provisionales.
+Idea general de Claude, aprobada. **El plano, las misiones y los secretos: `zona-horca-misiones.md` (propuesta),** que manda si algo no coincide. Nombres y cifras, provisionales.
 
 ## Lo que ya hay
 

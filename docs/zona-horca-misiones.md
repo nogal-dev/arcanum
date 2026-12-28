@@ -1,0 +1,149 @@
+# El Risco de la Horca: el sitio, las misiones y los secretos (propuesta de Claude, 28 de diciembre)
+
+Desarrolla `zona-horca.md`, cuya idea general aprobó el dueño el 28 de diciembre. **Lo de aquí está sin aprobar ni construir.** Nombres y cifras, provisionales. Los premios, en casa.
+
+![El plano](zonas/horca-plano.png)
+
+## El sitio
+
+Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que no se acaba nunca, hojas moradas y pardas, niebla baja, y los cuervos. Tres alturas: el bosque, la ladera y el risco. Enemigos de nivel medio, como hoy.
+
+1. **El paso de los juncos.** Por donde se entra desde la marisma. Unas huellas de carro, con una rueda que deja una marca rara a cada vuelta: le falta un trozo.
+2. **El cruce de la horca.** Tres caminos y una viga con cuatro ganchos.
+3. **La casa de Averil,** en un claro, con el único jardín del bosque.
+4. **La posada.** La última casa habitada. Antes dormían en ella las familias que venían a los juicios. Hoy viven de quien llega por mar sin querer que lo vean.
+5. **La cala.** Aquí desembarcaban a los presos. Ahora para la barcaza de los contrabandistas de la marisma.
+6. **El campo de los números.** Donde enterraban a los ahorcados, con un poste y un número. Sin nombres.
+7. **El castillo,** arriba, en el risco. Fue el tribunal. Debajo, las catacumbas del Círculo, como hoy.
+8. **El puesto viejo,** donde algo zumba de noche. Ya está en el juego.
+9. **El roble del búho.**
+10. **La casa con guardián,** de la maestra de invocar. Su misión va con los maestros (`maestros.md`).
+11. **El camino de los faroles,** al oeste. Se anda un trecho y se corta.
+12. **La espalda de la colina de Halla:** una pared, vista desde abajo.
+13. **La montaña.** No se sube. Al otro lado estará tu pueblo oscuro.
+
+## La gente
+
+| Quién | Qué es | Qué quiere |
+|---|---|---|
+| **Averil** | La hija del juez. Casi setenta años. Vende flores y remedios | Que nadie se libre por tener buena boca |
+| **Dorrick** | El posadero. Simpático, siempre invita a la segunda | Que nadie mire su libro de huéspedes |
+| **Piers** | El mozo de la posada. Joven, callado, bebe | Irse de allí |
+| **Rowan** | Hijo de Benet, el inocente que colgaron | Saber dónde está enterrado |
+
+## La principal
+
+### 1. «La cuerda»
+
+Sigues las huellas hasta el cruce. Hay un hombre colgado, con un cartel y flores frescas.
+
+- **Quién es:** un forajido al que dejaste ir, si hay alguno. Si no, uno que Tobin tenía en el tablón.
+- **La vista de frente:** la viga de cerca, con el cartel, el nudo, las flores y otro cartel que cuelga sin nadie.
+- **Tres pistas, en cualquier orden,** y con dos ya sabes adónde ir:
+  - Las flores son de jardín. En este bosque no crece ninguna.
+  - En la hierba hay una taza: al llegar les da otro trago, para que no se despierten. Huele a la infusión que ella misma te ha vendido, o que has visto vender.
+  - La rueda del carro.
+- **Los cuervos** dan vueltas sobre el campo de los números. Hay tres tumbas recientes: a los suyos los entierra.
+
+**El segundo cartel** lleva el nombre de alguien que hizo algo grave y se supo. **O el tuyo.**
+
+### 2. «Una infusión»
+
+Averil está cortando flores. No niega nada. Pone dos tazas en la mesa y te enseña el libro de su padre: cada nombre, con quién se lo contó y qué pruebas hay.
+
+- **Si el cartel es tuyo,** la infusión es para ti, y lo sabes. Si te la bebes, despiertas en el cruce mientras te lee lo que hiciste. Te pregunta si es verdad. Digas lo que digas, te suelta: «Una cuerda no sujeta a un mago. Solo quería que lo oyeras».
+- **Si es de alguien que conoces,** puedes avisarle. Se marcha una temporada, y según quién sea te lo agradece o te odia por saberlo.
+
+**El siguiente es Piers,** esta noche. En el libro pone que ha hecho desaparecer a cinco huéspedes de la posada. **Se lo contó Dorrick.**
+
+### 3. «El libro de huéspedes»
+
+Una noche propia. Piers ya duerme en el carro, camino del cruce. **Puedes averiguar la verdad, o no.**
+
+- **En la posada:** el libro de huéspedes. Cinco nombres con el día que llegaron y sin el día que se fueron. En los cinco, la letra es de Dorrick. Y Piers no sabe escribir.
+- **En el sótano:** cinco pares de botas y una puerta que da a la cala.
+- **La verdad:** Dorrick vende huéspedes borrachos a los de debajo del castillo. Piers lo sabía, no se atrevió a contarlo, y Dorrick quiere quitárselo de encima sin mancharse. Ya le ha dado nombres a Averil otras veces.
+- **Para qué los quiere el Círculo** no se dice. Se entiende mucho después, si subes con ellos (`gremios-historias.md`, «la sala de los que pagan»).
+
+| Cómo acaba | Qué haces | Qué queda |
+|---|---|---|
+| **Llegas con la prueba** (lo difícil) | Le enseñas el libro y las botas antes de que tire de la polea | Se le caen las manos. Quema el libro de su padre y sigue llevando flores, ahora a todos. Piers se va contigo hasta la marisma |
+| **No haces nada,** o no llegas | Piers cuelga | Averil sigue. Meses después alguien le cuenta la verdad, o se la cuentas tú. Cierra la casa, y ya no la ves en ningún mercado |
+| **La entregas** | Se la llevas a la guardia de la capital | La cuelgan a ella, delante de mucha gente. No todos aplauden. Piers vive |
+| **Te quedas el libro** | Se lo quitas, o te lo da si le has demostrado que se equivoca | Te llegan cinco nombres más, uno cada cierto tiempo. En cada uno decides: ir a por él, entregarlo, tacharlo. Uno es mentira |
+
+**Y Dorrick, aparte.** Lo entregas, lo dejas, o se lo cuentas a Averil **antes** de que queme el libro. Si eres del Círculo, el Contacto te pide que no lo toques: «Nos viene bien».
+
+**Qué opina la gente.** En la marisma, unos dicen que ya era hora de que alguien hiciera justicia, y otros atrancan la puerta. Sanna le compraba flores. Tobin dice que está mal, y tarda un poco en decirlo.
+
+## Secundarias
+
+### «Cuando se callan»
+
+Dorrick te paga bien por matar a la bestia que se lleva a sus huéspedes. Hay algo: a ratos los cuervos se callan de golpe, todos.
+
+1. **Es un búho enorme.** Caza al anochecer y no hace ruido. Solo te avisa el silencio.
+2. **Debajo de su roble** hay bolas de pelo y huesos. Los búhos escupen lo que no digieren. Las abres con las manos: conejos, cuervos, un cascabel, una llave. **Ni un hueso de persona.**
+3. **Él no ha sido.** Es una pista contra Dorrick, hagas la principal antes o después.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| Lo matas | Dorrick paga. Los cuervos ya no se callan nunca, y son cada vez más. Sigue faltando gente |
+| Lo dejas en paz | Dorrick no paga. A cambio, el búho espanta de su trozo de bosque a lo que venga a por ti |
+| Vuelves con lo que has encontrado y se lo pones a Dorrick en la mesa | Deja de sonreír. Esa noche intenta emborracharte |
+
+### «Un número»
+
+Rowan viene cada otoño desde la capital con una piedra tallada en un carrito. Es para su padre, Benet, el inocente. No sabe cuál de los números es, y cada año se la vuelve a llevar.
+
+1. **El registro** está en el castillo, en la sala del tribunal, entre papeles podridos. Dice el número: el 61.
+2. **Los postes se han caído.** Hay que encontrar las tumbas en un campo liso, y **la tierra removida se nota:** la escarcha cuaja distinto encima, el agua se hunde antes, la hierba crece más verde, y con tierra lo notas al tocarla. Con los demás elementos, una pala y contar desde el primero, que sigue en pie.
+3. **Ponéis la piedra.** Y él te pregunta quién deja flores en el cruce todos los años. **Averil tampoco sabía el número:** el registro está en el castillo, y con el Círculo debajo no se atreve a subir.
+
+| Cómo acaba | Qué queda |
+|---|---|
+| Le dices quién, y ella sigue libre | Va a verla. Se sientan sin hablar. Al año siguiente vienen los dos |
+| Se lo dices, y ya la entregaste | Se queda un rato callado. Pone una flor de más |
+| No se lo dices | Da las gracias a quien sea |
+
+## Secretos
+
+- **A. La última sentencia.** La llave que sale en una de las bolas (se la llevaría un cuervo, por el brillo, y el búho se comió al cuervo) abre una puerta pequeña detrás de la silla del juez. Allí está él, sentado. La última hoja la firmó contra sí mismo. **Te llevas** su cadena de juez, un tesoro (`tesoros.md`): se vende muy bien, o se la das a Averil, que nunca supo dónde estaba su padre.
+- **B. El quinto farol.** Todos los faroles del camino están apagados. Si enciendes uno, se apaga en cuanto te alejas. **Los enciendes en orden y aguantan un poco más cada uno;** con el quinto encendido se ve, dentro del pie, un hueco con lo que dejó el último peregrino. **Te llevas** su insignia, un tesoro que no vale nada: la llama de la Vela, puesta del revés.
+- **C.** Siguen los dos que ya hay en el juego: lo que zumba en el puesto viejo y la runa del castillo.
+
+## Los Apuntes
+
+| Cuándo | Qué pone |
+|---|---|
+| El primer ahorcado | «El cartel dice la verdad» |
+| Las pistas | «Las flores son de un jardín» |
+| El libro | «Averil apunta quién se lo contó» |
+| Piers | «A Piers lo acusa Dorrick» |
+| Las botas | «Cinco pares. No fue Piers» |
+
+## Lo que tiene de propio
+
+| | Verbo |
+|---|---|
+| «La cuerda» | Fijarse de cerca |
+| «El libro de huéspedes» | Probar que alguien miente, con la noche en contra |
+| «Cuando se callan» | Escuchar el silencio |
+| «Un número» | Encontrar lo enterrado por cómo está la tierra |
+
+## Lo que he corregido al repasarla
+
+- **Averil no se equivoca por casualidad.** Si apunta quién le cuenta cada cosa, alguien listo puede usarla. De ahí sale Dorrick.
+- **Cómo puede con ellos una mujer de setenta años:** dormidos, con un carro, una mula y una polea.
+- **Cómo pasa por el campamento de los juncos:** les cura las heridas, y no preguntan qué lleva debajo de la manta.
+- **Una posada donde no va nadie** necesita clientes: los trae la barcaza, de noche, y pagan por no ser vistos. Por eso nadie los echa de menos.
+- **El juez lleva cuarenta años ahí** y nadie lo ha encontrado: la puerta se cierra por dentro y parece un panel de la pared. La llave era la copia.
+- **El búho no se los come,** así que él no puede ser el culpable: lo dicen los huesos.
+
+## Lo que hay que vigilar
+
+- **A quién puede colgar** de los que ya conoces: solo a quien no tenga una misión a medias. Y nunca sin que hayas podido avisarle.
+- **Ver a Averil antes:** en Hollowmere, la marisma y la capital, con su mula y sus flores. Vende algo útil de verdad.
+- **La barcaza** ya sale en «Tres destellos» y «La noche en los juncos». Si echaste a los contrabandistas del faro, Dorrick tiene menos huéspedes y está de peor humor.
+- **Las catacumbas** no cambian: siguen cerradas a quien no es de los suyos.
+- **Falta:** los premios, las piezas para el Cartógrafo y qué vende Averil.
