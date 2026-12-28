@@ -80,7 +80,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Arena | Rosa del desierto | Deja una nube de polvo pequeña que frena. | 80, y un poco en el polvo | Justito. Frena menos que el de hielo. |
 | Vapor | Burbuja hirviente | Deja una nubecita que escalda, segundo y medio. | 85, y hasta 30 en la nube | Bien. |
 | Luz | Luciérnaga | Al dar, vuelve una chispa y te cura un 1 %, a ti o al compañero que esté peor. | 70 | Bien. Reciente. |
-| Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a dos casillas. | 75, y 25 a los arrastrados | Bien. Reciente. |
+| Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a casilla y media. | 75, y 25 a los arrastrados | Bien. Reciente. |
 
 ### Arena: no les deja ver (idea del dueño, 28 de diciembre)
 
