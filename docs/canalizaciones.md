@@ -16,10 +16,10 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
 | **Relámpago** | **La corriente se reparte** (dueño): a uno solo lo deja clavado; si se le acerca otro, salta también a él, y entre más se reparte, menos los para. Hasta cuatro en total | De 100 a uno solo a 140 entre cuatro |
 | **Acero** | **Un taladro gigante** (dueño, por *Tengen Toppa*) que crece y gira cada vez más deprisa, y le resquebraja la coraza: recibe cada vez más daño de todo, hasta un 30 % | De 70 a 115, a uno; 150 de golpe al perforar |
-| **Planta** | **Le clavas semillas** mientras aguantas. Al soltar brotan todas: a él y a los de al lado | 55, y otro tanto por cada segundo al soltar |
+| **Planta** | **Le clavas semillas,** que le van brotando encima: cada una lo frena un poco más y le hace daño desde el primer momento. Al soltar revientan todas: a él y a los de al lado | 60, y otros 55 por cada segundo al soltar |
 | **Escarcha** | Aliento helado. **Se va helando** y a los dos segundos queda congelado; entonces **el frío rebota en él y sale por detrás en abanico**, helando a los que tenga a la espalda | 75, y 35 a cada uno de detrás |
 | **Arena** | Se vierte en el suelo y **dibujas una franja** que los frena. **Si cierras el dibujo, lo de dentro se hunde:** quien esté ahí queda atrapado | 60 a quien le caiga; 40 a cada uno al hundirse |
-| **Vapor** | **Te propulsa hacia atrás,** cada vez más deprisa, como un cohete. Girando la puntería, giras tú. Dejas una nube en la que te pierden de vista | 75, solo de cerca |
+| **Vapor** | **Te propulsa hacia atrás,** cada vez más deprisa, como un cohete. Girando la puntería, giras tú. **A bocajarro es un cañonazo** (dueño): el enemigo sale despedido hacia un lado y tú hacia el otro | De 110 pegado a 50 en la punta; 130 el cañonazo |
 
 ## Mientras sigues apretando
 
@@ -35,11 +35,12 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **Pesan** (aprobado): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
   - Los élites se sueltan solos al segundo y medio. A las criaturas muy grandes solo les hace daño. A los jefes, según cuál (`choques.md`).
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
-- **Escarcha** (propuesta):
+- **Escarcha** (aprobada):
   - Congelado sigue mientras aprietes, hasta tres segundos. Mientras tanto hace de prisma: tres chorros más flojos salen por detrás de él. A quien den se va helando también, a la mitad de ritmo.
   - Al deshelarse sigue muy lento, y no se vuelve a congelar hasta tres segundos después. Los élites, la mitad de tiempo; los jefes no se congelan, así que con ellos no hay abanico.
 - **Planta** (propuesta):
-  - Cada medio segundo se le clava una semilla, y se le ven los brotes creciendo encima. Caben diez, cinco segundos; después toca soltar.
+  - Cada medio segundo se le clava una semilla. Caben diez, cinco segundos; después toca soltar.
+  - **Hace algo desde la primera** (dueño: que no parezca que no pasa nada): los brotes se le enredan en las piernas, un 5 % más lento con cada una, hasta la mitad. Y se ven crecer.
   - Puedes repartirlas: moviendo el chorro, cada uno lleva las suyas.
   - **Al soltar** brotan todas a la vez: zarzas que le dan a él y a los que tenga a dos pasos, y lo dejan enraizado, hasta dos segundos si estaba lleno.
   - **Si muere antes, brotan solas.** Sirve sembrar al débil para que reviente entre los demás.
@@ -63,11 +64,14 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Clavado no anda, pero si ataca de lejos puede seguir haciéndolo. Los élites no se quedan clavados, solo muy lentos; los jefes, apenas frenados.
   - Si muere el principal, pasa a serlo el más cercano de los enganchados.
   - Contra cuatro no te salva: hay que haberlos frenado antes con otra cosa (dueño). Saltar a más de cuatro queda para la maestría.
-- **Arena** (propuesta):
+- **Arena** (aprobada):
   - La franja dura cinco segundos y los deja a la mitad de velocidad.
   - **Cerrar el dibujo:** da igual la figura, basta con que el final toque el principio, con margen. El suelo de dentro se hunde y los atrapa hasta la cintura dos segundos y medio. No andan, pero al que tengan al lado le pueden pegar. Hay que cerrarlo antes de que se borre el principio, así que no puede ser enorme.
-  - Los élites se hunden un segundo; a los jefes solo los frena. No funciona sobre agua, lava ni donde no hay suelo.
-- **Vapor** (propuesta):
+  - **Con mando, más generosa** (dueño): cierra aunque falte un buen trozo, y la punta se desliza despacio y sin temblar. Propuesta: si llevas tres cuartas partes de la vuelta, la completa sola. El margen se ajusta probando con un mando de verdad.
+  - Los élites se hunden un segundo;
+- **Vapor** (el cañonazo es del dueño; las cifras, propuesta):
+  - **Cañonazo al empezar,** según lo cerca que esté: pegado a ti, 130 y sale despedido unos cuatro pasos, con choque fuerte si da contra algo; a dos pasos, la mitad de todo; más lejos, solo el chorro. Tú también sales disparado hacia atrás de golpe.
+  - Necesita presión: tarda tres segundos en volver a cargarse, para que no sea mejor dar toques sin parar. Entre medias el chorro sale normal.
   - Al primer segundo vas como andando; a los dos, más deprisa que corriendo. Puedes girar mientras vas.
   - **A toda velocidad, a quien te lleves por delante lo apartas** de un empujón; si da contra algo, choque medio.
   - El chorro llega poco, unos tres pasos: si te alejas ya no les das. O escapas o quemas.
