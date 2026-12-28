@@ -1,6 +1,6 @@
-# Los muros, elemento por elemento (escudo + lanza; propuesta de Claude, 28 de diciembre)
+# Los muros, elemento por elemento (escudo + lanza, 28 de diciembre)
 
-**Sin aprobar y sin montar.** No existen en el juego: la idea de un muro delante de ti es de `design.md`, y la de usar lo tuyo para estrellarlos, del dueño (`choques.md`). Los nombres vienen después de los efectos.
+**Los doce, aprobados por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar.** No existen en el juego: la idea de un muro delante de ti es de `design.md`, y la de usar lo tuyo para estrellarlos, del dueño (`choques.md`). Los nombres, en `nombres-hechizos.md`.
 
 ![Boceto](muros.png)
 
@@ -428,7 +428,7 @@ Una vidriera como las de una catedral, de pie en el aire y **atravesada entre el
 - **La de luz es la llama de la Vigilia** (`religion.md`), la que nunca se deja apagar. Las doce podrían verse en la catedral de la capital, cuando se haga.
 - **A élites,** la mitad de tiempo clavados, dormidos o a ciegas. **A los jefes,** solo el daño y, si los ciega, medio segundo.
 
-### Oscuridad, a dónde da la raja (propuesta, sin aprobar)
+### Oscuridad, a dónde da la raja (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de oscuridad](muro-oscuridad.png)
 
@@ -444,7 +444,7 @@ Una raja negra en el aire, con los bordes deshilachados, atravesada entre ellos 
 | Lanzas | La raja da a | Cómo vuelven | Daño, además del hechizo y de los 60 |
 |---|---|---|---|
 | Fuego | Un volcán por dentro | Vuelven ardiendo, y prenden a los que tengan cerca. | Arden, y prenden a los que estén a una casilla |
-| Agua | El fondo del mar | Vuelven empapados y con un pulpo agarrado a la cara. | Dos segundos ciegos, 25 por segundo del pulpo; al soltarse, salta a otro |
+| Agua | El fondo del mar | Vuelven empapados y con un pulpo agarrado a la cara. | Dos segundos ciegos: atacan y fallan (dueño). 25 por segundo del pulpo; al soltarse, salta a otro |
 | Tierra | Una mina que se hunde | Vuelven con el derrumbe entero detrás, cayéndoles encima. | 50 a los que estén a dos casillas de donde sale, y él, un segundo aturdido |
 | Viento | Lo alto del cielo | Vuelven cayendo desde muy arriba. | Caen de diez metros: choque fuerte, y a quien le caigan encima, medio |
 | Rayo | Una nube de tormenta | Vuelven cargados: sueltan chispazos a todo el que se acerque. | 25 cada chispazo, cuatro segundos; a los de los lados, no a él |
@@ -459,6 +459,7 @@ Una raja negra en el aire, con los bordes deshilachados, atravesada entre ellos 
 - **En qué se distingue:** no hace nada con tu hechizo ni saca nada: se los lleva a ellos. Es el que más pide empujarlos.
 - **La segunda raja decide dónde salen:** junto a tus trampas, contra una pared, al borde de un barranco o en medio de los suyos.
 - **Los sitios no son lugares del mapa.** Son lo que la noche guarda de cada elemento, y no se puede ir a pasear por ellos.
+- **El tiempo allí no es el de aquí:** para ti es un segundo; al del bosque lo han tenido cien años.
 - **Todos cuentan para la sombra:** el que vuelve la trae un grado más oscura.
 - **A élites,** la mitad de tiempo lo que les dure. **Los jefes** no caben, salvo los de tu tamaño cuando están vulnerables.
 

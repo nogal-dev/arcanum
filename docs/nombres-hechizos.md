@@ -224,6 +224,25 @@ Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28
 | Luz | Latido del alba | Heartbeat of Dawn |
 | Oscuridad | Festín oscuro | Dark Feast |
 
+### Muro: escudo y lanza
+
+Efectos en `muros.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Crisol | Crucible | Telón de llamas |
+| Agua | Mar cautivo | Captive Sea | Lago erguido |
+| Tierra | Cinco menhires | Five Menhirs | Muralla mineral |
+| Viento | Puerta del vendaval | Gate of the Gale | Muralla de tornados |
+| Rayo | Cerco voltaico | Voltaic Fence | Alambrada |
+| Acero | Verja de lanzas | Fence of Spears | Rastrillo de guerra |
+| Planta | Espesura | Thicket | Seto indómito |
+| Hielo | Espejo boreal | Boreal Mirror | Espejo helado |
+| Arena | Templo sepultado | Buried Temple | Desfile de estatuas |
+| Vapor | Cielo desplomado | Falling Sky | Chimeneas del averno |
+| Luz | Catedral de cristal | Glass Cathedral | Rosetón |
+| Oscuridad | Grieta entre mundos | Rift Between Worlds | Umbral |
+
 ### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
