@@ -14,7 +14,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Agua** | Un chorro que **se abre** (dueño): empieza estrecho y empuja fuerte a uno, que se lleva por delante a los de detrás; en dos segundos y medio se abre y aparta a todos los de delante, más despacio | De 90 a uno, más choques medios, a 60 a cada uno, sin choques |
 | **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos, y **quien pise el surco tropieza** (dueño) | 95 al que eliges; el surco no hace daño |
 | **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
-| **Relámpago** | **Se engancha:** no hay que seguir apuntando mientras esté a tu alcance. Si muere, salta solo al más cercano | 90 |
+| **Relámpago** | **La corriente se reparte** (dueño): a uno solo lo deja clavado; si se le acerca otro, salta también a él, y entre más se reparte, menos los para. Hasta cuatro en total | De 100 a uno solo a 140 entre cuatro |
 | **Acero** | Un esmeril: **le arranca la coraza.** Cada medio segundo recibe un 3 % más de daño de todo, hasta un 30 %; le dura cuatro segundos | 115 |
 | **Planta** | **Le clavas semillas** mientras aguantas. Al soltar brotan todas: a él y a los de al lado | 55, y otro tanto por cada segundo al soltar |
 | **Escarcha** | **Se va helando:** cada vez más lento, y a los dos segundos se congela mientras sigas, hasta dos segundos más. Si lo dejas, se deshiela al mismo ritmo | 75 |
@@ -40,7 +40,19 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Acero:** al llegar al 30 % se queda ahí mientras sigas.
 - **Fuego:** se queda en rayo fino. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
 - **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
-- **Relámpago, arena y vapor** son constantes de por sí.
+- **Relámpago** (dueño): el principal es al que apuntas; los demás se suman cuando están a unos dos pasos y medio de alguien ya enganchado, y se sueltan si se alejan. Cifras propuestas:
+
+  | Enganchados | El principal | Los demás | Daño por segundo |
+  |---|---|---|---|
+  | 1 | Clavado: no anda | | 100 |
+  | 2 | 60 % más lento | Un parón de 0,3 s cada 1,5 s | 75 y 40 |
+  | 3 | 40 % más lento | Un parón cada 2 s | 60 y 35 a cada uno |
+  | 4 | 25 % más lento | Un parón cada 3 s | 50 y 30 a cada uno |
+
+  - Clavado no anda, pero si ataca de lejos puede seguir haciéndolo. Los élites no se quedan clavados, solo muy lentos; los jefes, apenas frenados.
+  - Si muere el principal, pasa a serlo el más cercano de los enganchados.
+  - Contra cuatro no te salva: hay que haberlos frenado antes con otra cosa (dueño). Saltar a más de cuatro queda para la maestría.
+- **Arena y vapor** son constantes de por sí.
 
 ## Que no repitan
 
@@ -50,7 +62,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 | Agua | Salpica; los junta en la punta | Al centro; giran | Se abre y los aparta |
 | Tierra | Golpe; pinchos en fila | Los lanza; corta ataques | Por debajo; tropiezan al venir |
 | Viento | Empuja; atrae | Tornado; barre | Los enganchas y los lanzas |
-| Relámpago | Salta; se divide | Retiene; más cuantos más | Se engancha |
+| Relámpago | Salta; se divide | Retiene; más cuantos más | Clava a uno; se reparte entre varios |
 | Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Desgasta la coraza |
 | Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
 | Escarcha | Enfría; clava | Resbalan; hielo que revienta | Helada poco a poco |
