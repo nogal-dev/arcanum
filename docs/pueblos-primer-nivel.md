@@ -227,6 +227,8 @@ Con lo de siempre construido, las tres parejas elegidas y el enemigo decidido, l
 
 ## El tercer nivel: Villa y Fortaleza
 
+![El tercer nivel](zonas/pueblos-tercer-nivel.jpg)
+
 **Propuesta de Claude, sin aprobar,** salvo lo que se indica. Llega hacia Maestro en tu torre, con el primer asalto ganado. Aquí se pelean el segundo asalto, por dos lados, y el del final, por tres.
 
 **Cada obra pide 200 coronas y que te llegue piedra.** A la luz se la manda la cantera; en el oscuro es la parte del jefe de los bandidos, o la cuadrilla de huesos del nigromante (`asentamiento.md`).
