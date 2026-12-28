@@ -53,6 +53,14 @@
 - **Las criaturas ponen más o menos un tercio,** así que harían falta unas 60 o 65 misiones normales. Es una estimación: hay que medirlo jugando.
 - **Desde el 28 los niveles siguen dando vida y maná,** sin puntos.
 
+## Hasta dónde se llega (dueño, 28 de diciembre)
+
+- **Para acabar el juego, siendo ya muy fuerte, no hace falta hacerlo todo.**
+- **Para tenerlo todo al máximo, sí:** también las secundarias. Es ser el mago más poderoso de todos, y así la experiencia sirve hasta el final.
+- **Llegar al máximo de una cosa nunca es imposible.**
+- **No se ajusta ahora.** Faltan muchas zonas, misiones, encuentros y cazas. Según crezca el mundo, crece el árbol, o hay más cosas en las que gastar la experiencia. No se tocan los premios de las misiones para que cuadre.
+- **De ahí sale una regla** (Claude): los finales de una misma misión dan la misma experiencia, sean buenos o malos. Solo da menos no hacer nada. Si no, quien eligiera un final se quedaría sin llegar al máximo; y aun así tiene que sobrar un poco.
+
 ## El árbol (aprobado en general)
 
 **La regla, del dueño (28 de diciembre):** aprender más rápido no puede ser una rama entera, solo una o dos mejoras fuertes en todo el árbol, para quien las quiera. Si el juego es interesante en todo momento, no hace falta correr hacia el final.

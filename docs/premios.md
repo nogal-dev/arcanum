@@ -1,6 +1,6 @@
 # Qué te llevas en cada misión (propuesta de Claude, 28 de diciembre)
 
-Con las reglas de `progresion.md`. **Sin aprobar ni construir.** Cifras, provisionales. Las del bosque de la horca están en `zona-horca-misiones.md`; las de Hollowmere faltan.
+Con las reglas de `progresion.md`. **La experiencia, aprobada de momento por el dueño; el resto, sin aprobar. Nada construido.** Cifras, provisionales. Las del bosque de la horca están en `zona-horca-misiones.md`; las de Hollowmere faltan.
 
 **Experiencia:** pequeña, 50; normal, 100; grande, 200. **Un secreto, 25.** Si acaba mal porque no hiciste nada, la mitad.
 
@@ -90,5 +90,5 @@ Las tres primeras ya están en el juego y pagan. Lo demás:
 ## Lo que hay que vigilar
 
 - **El mal paga mejor en dinero:** Lambert, 240; vender al Corazón, 300. Lo difícil y bueno da cosas que no se compran.
-- **Los últimos niveles tendrían que costar más.** Las misiones hechas y las diseñadas suman unas 75 normales, y el árbol se completa con unas 60 o 65. Quedaría lleno con medio mundo por delante. Propuesta: del 10 al 20, cinco misiones por nivel en vez de cuatro; del 20 al 28, diez en vez de cinco. Se completaría con unas 95.
+- **Cuánto se tarda en llenar el árbol no se ajusta ahora** (dueño, 28 de diciembre): `progresion.md`, «Hasta dónde se llega».
 - **Un artefacto nuevo en todas estas zonas,** y ya hay diecisiete en el juego.
