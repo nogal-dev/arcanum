@@ -40,7 +40,7 @@
 | Hollowmere | Donde empieza todo |
 | Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Es el hueco más grande que hay hoy |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
-| El camino de la piedra | La carretera vieja, con tu pueblo de la luz |
+| El camino de la piedra | La carretera vieja, con tu pueblo de la luz (`zona-camino.md`) |
 | La costa del norte | Acantilados y mar, entre el rayo y el bosque |
 | La costa de los pozos | La única tierra con agua al otro lado del desierto, con los desterrados |
 | El bosque de la horca | Gallows Crag y tu pueblo oscuro. Neutral en elementos, pero siniestro. Son dos mapas: al norte el bosque, con tu pueblo, y al sur, tras la montaña, el castillo (`zona-horca-misiones.md`) |

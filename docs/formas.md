@@ -12,9 +12,9 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 
 - **Para qué sirve la etiqueta** (ya va así en el juego): dice qué maestría te enseña al recibirlo, y qué señal roja lo anuncia (`bestiary.md`). La señal es la misma para la misma forma, aunque el ataque se vea distinto: **eso no se cambia nunca** (dueño).
 - **Si un ataque combina cosas, el aviso va entero (dueño):** el de su forma, sin tocar, y **añadido** el de lo demás. Un gólem que gira avanzando enseña la nova y también hacia dónde va, para que nadie crea que se queda en el sitio.
-  - **Moverse, con señal propia** (propuesta): flechas seguidas por el suelo, de donde está a donde va a parar. No la línea de la lanza, que se leería como un disparo. La señal de la nova, donde empieza y donde acaba.
-  - **Si son dos golpes seguidos** y no a la vez (propuesta), sale primero el aviso del primero, y el del segundo mientras da el primero. Los dos juntos, solo si pasan juntos.
-  - **También para quien aún no conoce el ataque** (propuesta): la señal roja se gana entendiéndolo, pero el aviso que ve todo el mundo tiene que enseñar también que se mueve.
+  - **Moverse, con señal propia** (aprobado): flechas seguidas por el suelo, de donde está a donde va a parar. No la línea de la lanza, que se leería como un disparo. La señal de la nova, donde empieza y donde acaba.
+  - **Si son dos golpes seguidos** y no a la vez (aprobado), sale primero el aviso del primero, y el del segundo mientras da el primero. Los dos juntos, solo si pasan juntos.
+  - **También para quien aún no conoce el ataque** (aprobado): la señal roja se gana entendiéndolo, pero el aviso que ve todo el mundo tiene que enseñar también que se mueve.
   - Hoy `Foretell` dibuja una sola señal por ataque; ninguno lo necesita todavía.
 
 ## Base

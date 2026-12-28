@@ -43,7 +43,7 @@ Que uno se abra y el otro se esconda es lo que más los separa: se ve en el mapa
 - **El jefe se escapa** (propuesta), y es quien vuelve en el primer asalto a recuperar su casa.
 - **Por qué te quedas tú:** si te vas, los forajidos vuelven. Quien mandaba antes se vendió o ya no está.
 - **No todos los forajidos son iguales.** Los hay con hijos nacidos allí. Decides quién se queda.
-- **Dónde** (al dueño le parece bien, 24 de diciembre): a mitad del camino de la piedra, la carretera enlosada que iba de la cantera a la capital. Era el pueblo donde dormían los carreteros. Vivía de ellos, se quedó sin nadie cuando el camino se cortó hace veinte inviernos, y a un sitio por donde no pasa nadie llegan forajidos. Dunstan lo conoció lleno.
+- **Dónde** (al dueño le parece bien, 24 de diciembre): a mitad del camino de la piedra, la carretera enlosada que iba de la cantera a la capital. Era el pueblo donde dormían los carreteros. Vivía de ellos, se quedó sin nadie cuando el camino se cortó hace veinte inviernos, y a un sitio por donde no pasa nadie llegan forajidos. Dunstan lo conoció lleno. **La zona, con su plano (propuesta):** `zona-camino.md`.
 - **Cómo se llega antes de abrir el camino** (propuesta): por un sendero de contrabandistas que rodea el derrumbe.
 
 ### El pueblo de la oscuridad
