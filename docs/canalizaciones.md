@@ -13,7 +13,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Fuego** | Lanzallamas que **se concentra** (dueño): empieza ancho y coge a todos los de delante, y en dos segundos y medio se cierra en un rayo fino que hace mucho más daño, pero solo al primero que toca, y hay que apuntarlo | De 65 a cada uno a 150 a uno solo |
 | **Agua** | Un chorro que **se abre** (dueño): empieza estrecho y empuja fuerte a uno, que se lleva por delante a los de detrás; en dos segundos y medio se abre y aparta a todos los de delante, más despacio | De 90 a uno, más choques medios, a 60 a cada uno, sin choques |
 | **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos, y **quien pise el surco tropieza** (dueño) | 95 al que eliges; el surco no hace daño |
-| **Viento** | **Lo levantas y lo llevas** donde apuntas, hasta dos segundos y medio. Arriba no ataca. Al soltar sale lanzado | 45, y 40 al soltarlo, más un choque fuerte |
+| **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
 | **Relámpago** | **Se engancha:** no hay que seguir apuntando mientras esté a tu alcance. Si muere, salta solo al más cercano | 90 |
 | **Acero** | Un esmeril: **le arranca la coraza.** Cada medio segundo recibe un 3 % más de daño de todo, hasta un 30 %; le dura cuatro segundos | 115 |
 | **Planta** | **Le clavas semillas** mientras aguantas. Al soltar brotan todas: a él y a los de al lado | 55, y otro tanto por cada segundo al soltar |
@@ -28,7 +28,12 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Tierra:** un surco de tierra levantada, como el de un topo, va de tus pies a los suyos y se queda ahí. Debajo de él no paran de subir y hundirse piedras romas, unas seis por segundo, cada una por un lado: el suelo le hierve. Si anda, el surco lo sigue. No son pinchos, que son de la lanza. Al soltar, el surco se hunde.
   - **Quien pise el surco tropieza** (dueño): por todo él asoman también piedras, pequeñas. Al pisarlo, medio segundo aturdido; después va un 40 % más lento mientras siga encima. Es para que el que viene de frente, o el que llega de lado y se te planta delante, te deje cerca de un segundo para soltar y apartarte. Quien viene por otro lado sin pisarlo no nota nada.
   - Cada enemigo tropieza como mucho una vez cada dos segundos: frena, no los deja clavados. Los élites lo resisten como todo control; a los jefes solo los frena un poco, y a lo que vuela, nada.
-- **Viento:** a los dos segundos y medio se te cae él solo. Si sigues apretando, el viento le da como un chorro normal, y puedes volver a levantarlo tres segundos después.
+- **Viento** (dueño): los tienes enganchados mientras te quede maná, sin otro límite de tiempo.
+  - Dan vueltas en la punta y no atacan. Entre ellos no se golpean. Al que solo le pasa por encima el resto del remolino no lo engancha.
+  - **Soltar moviendo** los lanza hacia donde iba la punta, más lejos cuanto más deprisa. **Soltar quieto** los deja caer en el sitio. Cada uno que dé contra algo se lleva un choque fuerte (7 %); los que salen juntos no chocan entre sí, pero sí con los que hubiera delante (la mitad cada uno).
+  - **Pesan** (propuesta): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
+  - Los élites se sueltan solos al segundo y medio. A jefes y criaturas muy grandes solo les hace daño.
+  - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
 - **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
 - **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
 - **Acero:** al llegar al 30 % se queda ahí mientras sigas.
@@ -43,7 +48,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 | Fuego | Explota; deja fuego | Llamarada; cobra lo que ardía | Se cierra en un rayo |
 | Agua | Salpica; los junta en la punta | Al centro; giran | Se abre y los aparta |
 | Tierra | Golpe; pinchos en fila | Los lanza; corta ataques | Por debajo; tropiezan al venir |
-| Viento | Empuja; atrae | Tornado; barre | Llevas a uno en el aire |
+| Viento | Empuja; atrae | Tornado; barre | Los enganchas y los lanzas |
 | Relámpago | Salta; se divide | Retiene; más cuantos más | Se engancha |
 | Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Desgasta la coraza |
 | Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
@@ -53,7 +58,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 
 ## Lo que hay que vigilar
 
-- **Viento sobre un barranco:** soltar a uno encima lo tira. Está bien, porque te cuesta dos segundos a tiro de los demás. A élites, jefes y criaturas muy grandes no los levantas: los arrastras un poco o nada.
+- **Viento sobre un barranco:** lanzarlos por el borde los tira. Está bien: te cuesta maná y tiempo a tiro de los demás.
 - **Escarcha:** la mejora «Congelación profunda» ya congela al tercer enfriamiento. Que con ella tarde menos, no otra cosa. A un jefe solo lo frena.
 - **Vapor:** se para en los bordes, como al andar, y no sirve para cruzar huecos. En el encargo de Ilvo no te mueve.
 - **Tierra y los muros:** lo que está en otra altura o tras una puerta cerrada no se alcanza.
