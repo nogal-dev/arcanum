@@ -28,6 +28,8 @@
 
 ### Las once zonas juntas
 
+**Desde el 28 de diciembre son doce:** se añadió el Risco de la Horca debajo de la marisma, del mismo ancho (`zona-horca-misiones.md`). Casan el camino de los juncos (x 17), la colina de Halla (x 29 a 106), el acantilado y el mar. **Regla del dueño:** cada zona nueva se añade a este mapa al proponerla, y se le mandan los dos.
+
 Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jpg`). Mirado borde a borde el 28 de diciembre. **Estas esquinas sustituyen a las de «El plano en casillas»:**
 
 | Zona | Esquina (x, y) | Tamaño |
