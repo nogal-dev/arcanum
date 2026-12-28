@@ -292,7 +292,7 @@ Efectos en `armaduras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28
 | Tierra | Gólem de granito | Granite Golem | Piel de montaña |
 | Viento | Paso ingrávido | Weightless Step | Pies de céfiro |
 | Rayo | Relámpago viviente | Living Lightning | Piel de relámpago |
-| Acero | Hermano de hierro | Iron Brother | Hermandad de acero |
+| Acero | Hermano alquímico | Alchemical Brother | Hermandad de acero |
 | Planta | Cornamenta florida | Blossoming Antlers | Ciervo sagrado |
 | Hielo | Majestad ártica | Arctic Majesty | Corona de carámbanos |
 | Arena | Demonio desatado | Unbound Demon | Medio demonio |
