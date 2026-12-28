@@ -242,7 +242,7 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **Eclipse se guarda para algo grande** (dueño: suena a hechizo final). Propuesta: para la fusión de luz y oscuridad, porque un eclipse es justo las dos a la vez.
 
-**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro.
+**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría.
 
 ## La recámara
 
