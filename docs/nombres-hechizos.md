@@ -55,7 +55,7 @@ Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes 
 
 ### Nova: un anillo que se abre desde ti
 
-Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar; el del acero, propuesta.
+Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -87,24 +87,26 @@ Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre, sin montar. «Perf
 | Arena | Réquiem del desierto | Desert Requiem |
 | Vapor | Caldera desbocada | Runaway Boiler |
 
-## Ideas para las demás formas
-
-**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
 ### Escudo: se alza delante de ti
+
+Efectos en `escudos.md`, aprobados el 28 de diciembre, sin montar. **Los nombres son una propuesta de Claude;** el del vapor lo prefería ya el dueño.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Égida ardiente | Blazing Aegis |
-| Agua | Cascada | Waterfall |
-| Tierra | Parapeto | Parapet |
-| Viento | Viento en contra | Headwind |
-| Relámpago | Broquel de tormenta | Storm Buckler |
-| Acero | Guardia férrea | Iron Guard |
-| Planta | Seto vivo | Living Hedge |
+| Fuego | Contrafuego | Backfire |
+| Agua | Pleamar | High Tide |
+| Tierra | Lápida | Tombstone |
+| Viento | Quiebro del viento | Wind's Sidestep |
+| Relámpago | Represalia fulminante | Thunderous Reprisal |
+| Acero | Abanico de acero | Steel Fan |
+| Planta | Rosaleda | Rose Garden |
 | Escarcha | Cristal de invierno | Winter Glass |
-| Arena | Duna alzada | Raised Dune |
-| Vapor | Cortina de vapor (la prefiere el dueño), Velo de bruma | Steam Curtain, Veil of Mist |
+| Arena | Arena leal | Loyal Sand |
+| Vapor | Cortina de vapor | Steam Curtain |
+
+## Ideas para las demás formas
+
+**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
 
 ### Cadena: salta de un enemigo a otro
 
