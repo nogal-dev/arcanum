@@ -1,6 +1,6 @@
-# El Alto y la campiña de la capital (idea general aprobada por el dueño, 27 de diciembre)
+# El Alto y la campiña de la capital (aprobada por el dueño, 27 y 28 de diciembre)
 
-**Idea general de Claude, segunda versión, aprobada:** las piedras como hilo de todos los alrededores de la capital, y el pan como misión de esta zona. El plano y todo el detalle siguen siendo propuesta. Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales. **Las misiones y los secretos, paso a paso: `zona-alto-misiones.md` (propuesta).**
+**Idea general de Claude, segunda versión, aprobada:** las piedras como hilo de todos los alrededores de la capital, y el pan como misión de esta zona. Con sus misiones, la zona quedó aprobada el 28. Es la siguiente zona según el orden de `zonas.md`. Sin construir. Nombres y cifras, provisionales. **Las misiones y los secretos, paso a paso: `zona-alto-misiones.md` (aprobadas), que manda si algo no coincide.**
 
 **Lo que dijo el dueño de la primera** (27 de diciembre):
 
@@ -71,7 +71,7 @@
 | **Come la ciudad** | Dices dónde está | La capital, tranquila. Aquí, puertas cerradas, familias que se van y alguna tumba |
 | **Come el pueblo** | Los ayudas a esconderlo | Aquí hay fiesta. En la capital, colas, pan caro y un tumulto en el mercado. Muere gente que ya conoces de vista |
 | **Come todo el mundo** (lo difícil) | Abres el almacén de la ciudad | Alcanza para los dos, justo. Te has ganado un enemigo rico, y en la capital |
-| **Arde** | Lo quemas, o dejas que arda en la pelea | No come nadie. Se recuerda en los dos sitios |
+| **Arde** | Lo quemas: te lo propone el mercader del almacén, o por tu cuenta | Come quien puede pagarlo, y él se hace rico |
 
 **Con qué se une a las piedras:** quien se queda sin grano vende su piedra. Según cómo acabe el pan, en este lado del anillo quedan más o menos.
 
