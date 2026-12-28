@@ -135,7 +135,7 @@ static func _page(b: Book, id: String) -> Control:
 	var waits := People.pending(id)
 	if not waits.is_empty(): rows.append([T("Still to do"), ", ".join(waits.map(func(x): return x.title))])
 	var name := T(n.name)
-	var role := T(n.role)
+	var role := T(Adventurers.role(n))
 	var top := BookPages.page([BookPages.h2(name)])
 	# (someone whose name already says it, like Warden Tobin's or the Contact's, needs no second line)
 	if not name.to_lower().contains(role.to_lower()) and role != T("Quests"): top.add_child(BookPages.meta(role))

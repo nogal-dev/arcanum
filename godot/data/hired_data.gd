@@ -13,7 +13,23 @@ const LATE := 300.0             # they warn you when this much is left
 const WHO := {
 	"hobb": {"rank": "D", "price": 40, "hp": 2.4, "frail": .5, "bait": .6, "hit": 2.4, "cd": 1.6, "cost": 25.0, "skill_cd": 7.0, "clumsy": .7},
 	"lisbet": {"rank": "D", "price": 40, "hp": 1.3, "frail": 1.0, "bait": 1.3, "hit": 3.6, "cd": 2.4, "cost": 12.0, "skill_cd": 3.6, "clumsy": .1},
+	"brida": {"rank": "C", "price": 80, "hp": 3.0, "frail": .4, "bait": .55, "hit": 2.6, "cd": 1.5, "cost": 15.0, "skill_cd": 6.0, "clumsy": .5},
+	"gorm": {"rank": "C", "price": 80, "hp": 3.2, "frail": .6, "bait": .8, "hit": 5.2, "cd": 2.1, "cost": 25.0, "skill_cd": 8.0, "clumsy": .8},
+	"bastian": {"rank": "C", "price": 80, "hp": 1.1, "frail": 1.0, "bait": 1.6, "hit": 1.5, "cd": 2.6, "cost": 20.0, "skill_cd": 40.0, "clumsy": .1},
 }
+## Brida: how far before you she stands, and what part of an orb's damage she gives back with the spell that has gone by her shield.
+const BEFORE := 62.0
+const BY_SHIELD := 46.0
+const ECHO := .5
+## Gorm: what he takes, of all its life, from what is frozen, stunned or cracked; and from a master.
+const BREAKS := .15
+const BREAKS_BOSS := .02
+## Bastian: how far behind he keeps, what he gives you back and from how low; and once a day, on your feet again if he is this near.
+const KEEPS := 150.0
+const HEALS := .18
+const HEALS_UNDER := .8
+const RAISES := .35
+const RAISES_FROM := 520.0
 const MANA := 100.0
 const REST := 60.0              # out of a fight, all their mana comes back in this
 const IN_FIGHT := .08           # and in one, at this part of that pace

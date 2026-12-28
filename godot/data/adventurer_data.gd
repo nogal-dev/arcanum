@@ -62,7 +62,22 @@ const JOBS := {
 	"iron": {"kind": "hunt", "zone": "cinder", "pay": 80, "alive": 50, "once": true, "after": 1, "met": "imp"},
 	"beats": {"kind": "hunt", "zone": "rime", "pay": 80, "alive": 50, "once": true, "when": "rime", "met": "rimeling"},
 	"heap": {"kind": "hunt", "zone": "marsh", "pay": 120, "alive": 80, "once": true, "rank": "C"},
+	"deaf": {"kind": "hunt", "zone": "quarry", "pay": 150, "alive": 100, "once": true},
+	"spikes": {"kind": "clear", "zone": "cinder", "rag": [168, 30], "foes": [["emberlancer", 1, "elite"], ["imp", 3]], "lv": 3, "pay": 65, "rank": "C"},
+	"woodcut": {"kind": "clear", "zone": "marsh", "rag": [80, 51], "foes": [["archer", 2], ["lurker", 1, "elite"], ["wisp", 2]], "lv": 3, "pay": 65, "rank": "C"},
+	"ledge": {"kind": "clear", "zone": "crag", "rag": [62, 103], "foes": [["zephyr", 3], ["devil", 1, "elite"]], "lv": 3, "pay": 65, "rank": "C"},
 }
+## What takes you up to rank C, and how many papers you must have had paid before.
+const RISE := "deaf"
+const RISE_AFTER := 4
+const HIGH := 2                 # papers of rank C that hang at once
+## One day in every so many, whoever is in your group goes with you for nothing; and what they cost on the others.
+const FREE_EVERY := 3
+const RANKS := "DCBAS"      # from the lowest up
+const OWN := .5
+## Your table in the hall, and whose seat is whose.
+const TABLE := [7.0, 15.0]
+const SEAT := {"brida": [9.1, 14.8], "gorm": [9.1, 14.8]}
 ## Papers of a higher rank: to be read, not taken.
 const ABOVE := ["heap", "deaf"]
 ## Papers that ask nothing of you.

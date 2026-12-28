@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.171: la Sorda, el rango C y tu grupo
+
+**Qué trae:** la cacería del papel rojo, en la cantera, con Brida y Gorm; el rango C; tu grupo, con nombre y mesa; Bastian el cirujano; y papeles de rango C en el tablón.
+
+**Para verlo:** F1, filas «La Sorda», «Su final», «Rango C», «Eligiendo» y «Tu grupo». Para contratar: «Brida», «Gorm» y «Bastian».
+
+**Lo que decidí yo:**
+- El papel rojo pide haber cobrado antes cuatro papeles. Paga 150, y 100 si la dejáis ir, con algo de buen karma.
+- Ninguno de los tres momentos de la pelea se puede saltar, por fuerte que pegues.
+- En esa pelea Brida y Gorm no pueden morir. Contratados, sí.
+- El que no eliges se queda en el salón y se contrata a 80. Si dejas morir al que elegiste, el otro ya no quiere entrar.
+- Gorm contratado parte lo helado, aturdido o agrietado: un 15 % de su vida, un 2 % a los amos. Brida devuelve medio orbe de lo que pase junto a su escudo.
+- Bastian te cura un 18 % cada 40 segundos, si estás por debajo del 80 %, y te levanta con un 35 % una vez al día.
+- Tres papeles nuevos de limpiar, con una criatura fuerte cada uno, a 65: Camino de Ceniza, marisma y Risco. Cuelgan dos de rango C a la vez, y el Montón sale primero.
+
+**Lo que me deja dudas:** si se entiende sin explicarlo que quieto te pierde (lo dicen Brida y un letrero), y si la pelea se hace corta.
+
+**De prestado:** la Sorda, sus rastros, el escudo de Brida y la mesa con el nombre están hechos por código.
+
 ## v0.170: las tres primeras cacerías
 
 **Qué trae:** la salamandra de hierro (Camino de Ceniza), el que late (Aguaescarcha) y el Montón (marisma), cada una con su rastro, cuatro cosas que mirar y dos finales; una brasa para Harl y un bloque de hielo para Ysolde.

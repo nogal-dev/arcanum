@@ -18,7 +18,7 @@ static func near(e: Enemy) -> float:
 
 ## The same, whether you understand it or not.
 static func coming(e: Enemy) -> float:
-	if e.def.attacks.is_empty() or e.trouble != "" or e.yielded != "" or not e.aggro or e.hp <= 0 or e.stun > 0 or e.frozen > 0: return 0.0
+	if e.def.attacks.is_empty() or e.def.id == "deaf" or e.trouble != "" or e.yielded != "" or not e.aggro or e.hp <= 0 or e.stun > 0 or e.frozen > 0: return 0.0
 	if e.cd > LEAD or Run.P.hp <= 0 or ArchiveMaster.is_it(e) and ArchiveMaster.hidden(): return 0.0
 	var a := next(e)
 	# (ready, and waiting for you to come within reach: the sign shows as you get close)

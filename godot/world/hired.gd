@@ -46,12 +46,19 @@ static func sour(id: String) -> bool: return _until("sour", id)
 static func buried(id: String) -> bool: return Adventurers._of("buried", []).has(id)
 static func double() -> bool: return float(Adventurers._of("double", -1.0)) > Save.d.played
 static func grateful(id: String) -> bool: return id == "lisbet" and Adventurers._of("sister", "") == "thanked"
-static func price(id: String, days := 1) -> int: return roundi(float(HiredData.WHO[id].price) * days * (2.0 if double() else 1.0) * (HiredData.GRATEFUL if grateful(id) else 1.0))
+static func price(id: String, days := 1) -> int: return roundi(float(HiredData.WHO[id].price) * days * (2.0 if double() else 1.0) * (HiredData.GRATEFUL if grateful(id) else 1.0) * (AdventurerData.OWN if Adventurers.mate() == id else 1.0))
+## Whoever is in your group comes for nothing one day in three: how long until the next (0: today).
+static func free_in(id: String) -> float: return maxf(0, float(Adventurers.group().get("free_at", -1.0)) - Save.d.played) if Adventurers.mate() == id and not double() else INF
 
 
-static func pay(id: String, days: int) -> bool:
-	if not Purse.spend(price(id, days)): return false
-	if who() == id: _d().left = float(_d().left) + days * HiredData.DAY
+static func pay(id: String, days: int, free := false) -> bool:
+	if free:
+		if free_in(id) > 0: return false
+		Adventurers._d().group.free_at = Save.d.played + AdventurerData.FREE_EVERY * HiredData.DAY
+	elif not Purse.spend(price(id, days)): return false
+	if who() == id:
+		_d().left = float(_d().left) + days * HiredData.DAY
+		if _d().has("raised"): _d().raised = float(_d().raised) + days * HiredData.DAY
 	else: Save.d.hired = {"id": id, "left": days * HiredData.DAY, "mana": HiredData.MANA}
 	People.add(id, "hire")
 	_late = false
@@ -67,6 +74,7 @@ static func reset() -> void:
 	_late = false
 	_meant = false
 	_fell = false
+	_echo = ""
 	_warned = -99.0
 	_tried = -99.0
 
@@ -76,7 +84,7 @@ static func apart(zone: Zone) -> bool: return zone.def.get("safe", false)
 ## And what you do by yourself, out there: a night of its own, a road in the fog, what is done in silence.
 static func alone() -> bool:
 	return OpenDoor.on() and OpenDoor.night() or ReedNight.mode() != "" or Beacon.mode() == "eve" or Surge.mode() != "" or Spill.mode() != "" or Storm.busy() \
-		or Sinking.out() or Witch.mode() == "fight" and Witch.w.trial or Favour.mode() != "" or Quarry.marching() or Colossus.together() or Sled.busy() or Tide.aboard()
+		or Sinking.out() or Witch.mode() == "fight" and Witch.w.trial or Favour.mode() != "" or Quarry.marching() or Colossus.together() or Sled.busy() or Tide.aboard() or Deaf.keeps()
 
 
 # ---------------------------------------------------------------- coming in and going out
@@ -177,6 +185,8 @@ static func update(dt: float) -> void:
 	var d := _d()
 	d.mana = minf(HiredData.MANA, mana() + HiredData.MANA / HiredData.REST * (HiredData.IN_FIGHT if Run.fight > 0 else 1.0) * dt)
 	d.left = float(d.left) - dt
+	if m.hire == "brida": _by_shield()
+	elif m.hire == "bastian": _mends()
 	if d.left < HiredData.LATE and not _late:
 		_late = true
 		_say("late", true)
@@ -246,6 +256,28 @@ static func act(x: Mate, f: Enemy, d: float, dt: float) -> Vector2:
 				Sound.play("hit_steel", f.position, -9, randf_range(.8, .95))
 			return Vector2.ZERO
 		return to * MateData.RUN * .9
+	if x.hire == "gorm" or x.hire == "brida":
+		if x.hire == "gorm" and _skill <= 0 and d < HiredData.REACH + f.r + x.r and _soft(f) and _spend(W.cost, f): _breaks(x, f)
+		if d < HiredData.REACH + f.r + x.r:
+			if x.cd <= 0:
+				x.cd = W.cd
+				x.swing = .3
+				Combat.deal(f, _hit(W.hit, f), Color("#e8dcc0"), false)
+				Sound.play("hit_steel", f.position, -8, .7 if x.hire == "gorm" else .95)
+				if x.hire == "brida" and _echo != "": _gives(x, f)
+			return Vector2.ZERO
+		# (she, before you, wherever it comes from; and at it, once it is near)
+		if x.hire == "brida" and d > 150:
+			var post := Run.P.position + (f.position - Run.P.position).normalized() * HiredData.BEFORE
+			return (post - x.position).limit_length(1.0) * minf(MateData.RUN, x.position.distance_to(post) * 6)
+		return to * MateData.RUN * (.72 if x.hire == "gorm" else .95)
+	if x.hire == "bastian":
+		if d < HiredData.REACH + f.r + x.r and x.cd <= 0:
+			x.cd = W.cd
+			x.swing = .3
+			Combat.deal(f, _hit(W.hit, f), Color("#e8dcc0"), false)
+		var back := Run.P.position - (f.position - Run.P.position).normalized() * HiredData.KEEPS
+		return (back - x.position).normalized() * MateData.WALK * 1.2 if x.position.distance_to(back) > 40 else Vector2.ZERO
 	if x.cd <= 0:
 		x.cd = W.cd
 		x.wind = HiredData.WIND_UP
@@ -266,6 +298,84 @@ static func _spend(cost: float, f: Enemy) -> bool:
 		return false
 	_d().mana = mana() - cost
 	_skill = data().skill_cd
+	return true
+
+
+# (Brida) A spell of yours that goes by her shield goes on its way, and leaves something of itself there for her next blow.
+static var _echo := ""
+static func _by_shield() -> void:
+	if _echo != "" or _skill > 0 or m.foe == null: return
+	for p in Run.PR:
+		if p.team != "player" or p.life <= 0 or p.el == "" or Vector2(p.x, p.y).distance_to(m.position) > HiredData.BY_SHIELD: continue
+		if not _spend(data().cost, m.foe): return
+		_echo = p.el
+		Run.ring(m.x, m.y, 34, Color(MagicData.ELEMENTS[p.el].c), .35)
+		Sound.play("block", m.position, -4, 1.3)
+		return
+
+
+static func _gives(x: Mate, f: Enemy) -> void:
+	var el := _echo
+	_echo = ""
+	_say("echo")
+	OrbFX.burst(el, f.position, x.look, 1.0, 40)
+	Combat.hit_enemy(f, float(MagicData.FORM_BASE.orb.dmg) * HiredData.ECHO, el, Rules.mods_for(el, "orb"), {"form": "orb", "no_proc": true})
+
+
+## A blow that comes in a line doesn't get past her, if you are behind (Creatures.resolve_tele).
+static func covers(t: Dictionary) -> bool:
+	if not here() or m.hire != "brida" or not m.standing() or t.kind != "line": return false
+	var a := Vector2(t.x, t.y)
+	var k := Hits.mate_along(m, a, Vector2(t.x2, t.y2), t.w)
+	return k >= 0 and k < Hits.you_along(t.x, t.y, t.x2, t.y2, t.w)
+
+
+# (Gorm) What is frozen, dazed or cracked, he breaks.
+static func _soft(f: Enemy) -> bool: return f.frozen > 0 or f.stun > 0 or float(f.nat.crack) > Run.time
+static func _breaks(x: Mate, f: Enemy) -> void:
+	_say("break", true)
+	x.swing = .3
+	x.cd = data().cd
+	Combat.deal(f, f.max * (HiredData.BREAKS_BOSS if f.tier == "boss" else HiredData.BREAKS), Color("#ffe0a0"), false)
+	Run.ring(f.x, f.y, f.r + 26, Color("#ffe0a0"), .35)
+	Run.shake = maxf(Run.shake, .18)
+	Sound.play("hit_steel", f.position, 2, .55)
+
+
+# (Bastian) A stitch as you go.
+static func _mends() -> void:
+	var P := Run.P
+	if _skill > 0 or P.hp <= 0 or P.hp > P.max * HiredData.HEALS_UNDER or m.position.distance_to(P.position) > HiredData.RAISES_FROM: return
+	if mana() < data().cost:
+		if Run.time - _dry > 30:
+			_dry = Run.time
+			_say("dry")
+		return
+	_d().mana = mana() - data().cost
+	_skill = data().skill_cd
+	P.hp = minf(P.max, P.hp + P.max * HiredData.HEALS)
+	var got := "+" + str(roundi(P.max * HiredData.HEALS))
+	_say("heal", true)
+	Run.txt(P.x, P.y - 40, got, Color("#9fe0a0"), true, 1.4)
+	Run.ring(P.x, P.y, 34, Color("#9fe0a0"), .5)
+	Run.line(m.x, m.y, P.x, P.y, Color("#d8f0d0"), 2)
+	Sound.play("learn", P.position, -10, 1.3)
+
+
+## You have fallen, and he is there: up, once a day of his (GameWorld).
+static func raises() -> bool:
+	if not here() or m.hire != "bastian" or not m.standing() or m.position.distance_to(Run.P.position) > HiredData.RAISES_FROM: return false
+	var d := _d()
+	if d.has("raised") and float(d.raised) - float(d.left) < HiredData.DAY: return false
+	d.raised = float(d.left)
+	var P := Run.P
+	P.hp = P.max * HiredData.RAISES
+	P.iframes = 2.0
+	m.position = _beside(Run.zone)
+	_say("raise", true)
+	Run.ring(P.x, P.y, 70, Color("#9fe0a0"), .7)
+	Run.shake = maxf(Run.shake, .3)
+	Sound.play("heart", P.position, 3, 1.2)
 	return true
 
 
@@ -310,6 +420,7 @@ static func sway(x: Mate) -> float: return sin(x.walked / 13.0) * .07 if x.going
 
 ## Hobb's shield, before him (raised and to the front while they are after him); drawn in his own frame, looking up.
 static func draw_hands(x: Mate, p: String) -> void:
+	if x.hire == "brida" and p != "down": return DeafArt.shield(x)
 	if x.hire != "hobb" or p == "down": return
 	var up := clampf(_skill / 7.0 * 2.2, 0, 1) if x.foe != null else 0.0
 	var at := Vector2(-21, -12).lerp(Vector2(-3, -31), up)
@@ -366,6 +477,7 @@ static func _dies() -> void:
 	Save.d.hired = {}
 	if not d.has("buried"): d.buried = []
 	d.buried.append(id)
+	if Adventurers.mate() == id: d.group.mate = ""
 	People.add(id, "hire:dead")
 	d.double = Save.d.played + HiredData.DOUBLE * KarmaData.DAY
 	d.told = false
@@ -441,6 +553,7 @@ static func hall(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 ## The line that opens the deal, for those who can go with you.
 static func offer(id: String, n: Dictionary, close: Callable, reopen: Callable) -> Array:
 	if Adventurers.badge() == "" or Adventurers.refused() or who() == id: return []
+	if AdventurerData.RANKS.find(HiredData.WHO[id].rank) > AdventurerData.RANKS.find(Adventurers.badge()): return [{"label": T(HiredWords.Q_COME), "fn": func(): _next(Quests._say(n, T(AdventurerWords.LOW), [_bye(close, "Farewell")]), reopen)}]
 	return [{"label": T(HiredWords.Q_COME), "fn": func():
 		_next(Quests._say(n, T(HiredWords.OTHER[id]), [_bye(close, "Farewell")]) if who() != "" else _deal(id, n, "", close, reopen), reopen)}]
 
@@ -451,8 +564,14 @@ static func _deal(id: String, n: Dictionary, said: String, close: Callable, reop
 		text = T(HiredWords.ASK[id])
 		if double(): text = T(HiredWords.ASK_MORE)
 		elif grateful(id): text = T(HiredWords.ASK_LESS)
+		elif Adventurers.mate() == id:
+			text = T(HiredWords.ASK_OWN[id])
+			if free_in(id) > 0: text += " " + T(AdventurerWords.FREE_IN).format({"t": "%d min" % ceili(free_in(id) / 60)})
 	text += "\n" + T(PurseData.NOW).format({"c": Purse.say(Purse.coins())})
 	var opts := []
+	if free_in(id) <= 0: opts.append({"label": T(AdventurerWords.FREE_DAY), "fn": func():
+		pay(id, 1, true)
+		_next(Quests._say(n, T(HiredWords.HIRED[id]), [_bye(close, "Farewell")]), reopen)})
 	for k: int in HiredData.DAYS:
 		var c := Purse.say(price(id, k))
 		opts.append({"label": T(HiredWords.DAY).format({"c": c}) if k == 1 else T(HiredWords.DAYS).format({"n": k, "c": c}), "fn": func():
@@ -470,10 +589,11 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	Adventurers.rehearse(world, "board")
 	Purse._d().coins = maxi(Purse.coins(), 600)
 	if what == "money": return
-	var id := "lisbet" if what in ["lisbet", "left"] else "hobb"
+	var id := "lisbet" if what in ["lisbet", "left"] else what if HiredData.WHO.has(what) else "hobb"
+	if HiredData.WHO[id].rank == "C": Adventurers._d().badge = "C"
 	Save.d.hired = {"id": id, "left": HiredData.DAY, "mana": HiredData.MANA}
 	world.enter_zone("quarry", Vector2(100, 138) * 48)
-	if what == "hobb" or what == "lisbet": return
+	if HiredData.WHO.has(what): return
 	Mates.hurt(m, 1e5, "", m.position + Vector2(0, 40))
 	if what == "left":
 		_meant = true

@@ -134,6 +134,8 @@ const TOWN = [
   ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
   // the adventurers' (v0.168); stand-ins until the Cartographer has its own
   ['marshal', { t: 'npcWoodcutterTop', age: 'old', hairc: 'grey' }], ['odile', { t: 'npcScribeTop', sex: 'f', col: 'green' }], ['hobb', { t: 'npcMercenaryTop', col: 'red' }], ['lisbet', { t: 'npcHunterTop', sex: 'f' }],
+  // (v0.171) the two who go up to rank C with you, and the house's surgeon
+  ['brida', { t: 'npcMercenaryTop', sex: 'f', col: 'blue' }], ['gorm', { t: 'npcThugTop', race: 'orc', skin: 'green' }], ['bastian', { t: 'npcApothecaryTop', sex: 'm' }],
   ['garrod', { t: 'npcBountyHunterTop' }], ['corwen', { t: 'npcScribeTop', sex: 'm', col: 'brown' }], ['roswitha', { t: 'npcVillagerFTop', col: 'blue' }],
   // who drives Rusk's coaches out on the roads (v0.169)
   ['driver_f', { t: 'npcCapitalCarterTop', sex: 'f' }], ['driver_m', { t: 'npcCapitalCarterTop', age: 'young', beard: 'short' }],
@@ -175,7 +177,7 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         savePng(await c.call((C, s) => C.person(s, { px: 640 }), { ...spec, t: spec.t.replace(/Top$/, 'Front'), face: 'on' }), path.join(pdir, `${name}.png`));
       }
       // (whoever you can hire, lying on the ground: v0.169)
-      if (ONLY === 'town') for (const [name, spec] of TOWN.filter(p => ['hobb', 'lisbet'].includes(p[0]) && (!NAME || p[0] === NAME))) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, npose: 'down' }), path.join(fdir, `${name}-down.png`));
+      if (ONLY === 'town') for (const [name, spec] of TOWN.filter(p => ['hobb', 'lisbet', 'brida', 'gorm', 'bastian'].includes(p[0]) && (!NAME || p[0] === NAME))) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...spec, npose: 'down' }), path.join(fdir, `${name}-down.png`));
       if (ONLY === 'foes') for (const [name, pose, o] of FOE_POSES.filter(p => !NAME || p[0] === NAME)) savePng(await c.call((C, s) => C.person(s, { px: 70 }), { ...FOES.find(p => p[0] === name)[1], ...o }), path.join(fdir, `${name}-${pose}.png`));
       console.log('wrote', LIST.length, ONLY);
       return;

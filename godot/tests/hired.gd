@@ -2,7 +2,7 @@ extends RefCounted
 ## Whoever you pay to go with you, the coaches and the flask (v0.169), part by part.
 ## node tools/godot/test.mjs hired [deal | dare | shoot | mana | down | bled | left | twice | evil | time | solo | lost | home | coach | stops | flask | look] [es]
 
-const PARTS := ["deal", "dare", "shoot", "mana", "down", "bled", "left", "twice", "evil", "time", "solo", "lost", "home", "coach", "stops", "flask", "look", "dungeons", "outside", "master"]
+const PARTS := ["deal", "dare", "shoot", "mana", "down", "bled", "left", "twice", "evil", "time", "solo", "lost", "home", "coach", "stops", "flask", "look", "dungeons", "outside", "master", "brida", "gorm", "bastian", "ranks"]
 const W := preload("res://data/hired_words.gd")
 const D := preload("res://data/hired_data.gd")
 const C := preload("res://data/coach_data.gd")
@@ -403,3 +403,98 @@ func _master() -> void:
 		P.hp = P.max
 	print("   hobb %d/%d mana %d, master %d/%d, mind %s" % [Hired.m.hp, Hired.m.max, Hired.mana(), e.hp, e.max, Hired.m.mind])
 	t.check(e.hp > e.max * .85, "alone, he only holds a master")
+
+
+## Before you; what passes by her shield stays there for her next blow; and a lunge ends at her.
+func _brida() -> void:
+	await _go("brida")
+	await _clear()
+	var P: Player = t.player()
+	P.max = 9999.0
+	P.hp = 9999.0
+	var f := _foe("brute", P.position + Vector2(330, 0))
+	await t.step(70)
+	var m := Hired.m
+	t.check(m.position.distance_to(f.position) < P.position.distance_to(f.position), "she stands between you and it")
+	m.position = P.position + Vector2(60, 0)
+	t.check(Hired.covers({"kind": "line", "x": P.x + 300, "y": P.y, "x2": P.x - 60, "y2": P.y, "w": 20.0}), "from in front, yes")
+	t.check(not Hired.covers({"kind": "line", "x": P.x - 300, "y": P.y, "x2": P.x + 30, "y2": P.y, "w": 20.0}), "from behind, no")
+	Hired._skill = 0.0
+	f.position = m.position + Vector2(48, 0)
+	var hp := f.hp
+	var fire := false
+	for i in 200:
+		if Hired._echo == "" and i % 30 == 0 and not fire: Spells._orb("fire", .01, Rules.mods_for("fire", "orb"), f.x, f.y)
+		if Hired._echo != "": fire = true
+		if i == 60: await t.shot("hired_brida.png")
+		await t.step(1)
+	t.check(fire and Hired._echo == "", "a spell of yours stays in her shield, and she gives it back")
+	t.check(f.hp < hp - 4, "and it is felt (%.1f)" % (hp - f.hp))
+	t.check(Hired.mana() < 90, "it costs her (%d)" % Hired.mana())
+
+
+func _gorm() -> void:
+	await _go("gorm")
+	await _clear()
+	var P: Player = t.player()
+	var f := _foe("brute", Hired.m.position + Vector2(50, 0))
+	f.dmg = 1.0
+	await t.step(80)
+	var plain := f.max - f.hp
+	t.check(plain > 0 and plain < f.max * .15, "by himself he hits little (%.1f of %.0f)" % [plain, f.max])
+	t.check(Hired.mana() > 95, "and spends nothing")
+	f.frozen = 3.0
+	var hp := f.hp
+	for i in 90:
+		await t.step(1)
+		if hp - f.hp > f.max * .14: break
+	t.check(hp - f.hp > f.max * .14, "frozen, he breaks it (%.1f of %.0f)" % [hp - f.hp, f.max])
+	await t.shot("hired_gorm.png")
+	var at := Hired.m.position
+	Mates.hurt(Hired.m, 1.0, "", at + Vector2(20, 0))
+	await t.step(4)
+	t.check(Vector2(Hired.m.kx, Hired.m.ky).length() < 1, "nobody moves him")
+
+
+func _bastian() -> void:
+	await _go("bastian")
+	await _clear()
+	var P: Player = t.player()
+	P.hp = P.max * .5
+	Hired._skill = 0.0
+	var hp := P.hp
+	await t.step(10)
+	t.check(P.hp > hp + P.max * .15, "he mends you (%.0f of %.0f)" % [P.hp - hp, P.max])
+	await t.shot("hired_bastian.png")
+	hp = P.hp
+	P.hp = P.max * .5
+	await t.step(60)
+	t.check(P.hp < P.max * .6, "and not again for a good while")
+	P.hp = -50
+	await t.step(4)
+	t.check(P.hp > P.max * .25 and Run.mode == "play", "you fall, and he gets you up (%.0f, %s)" % [P.hp, Run.mode])
+	await t.step(20)
+	await t.shot("hired_raised.png")
+	t.check(not Hired.raises(), "once a day")
+	Save.d.hired.left -= D.DAY
+	Save.d.hired.raised = Save.d.hired.left + D.DAY + 1
+	t.check(Hired.raises(), "the next day, again")
+
+
+func _ranks() -> void:
+	await _go("money")
+	var d := _pick(_say("bastian"), W.Q_COME)
+	t.check(d.text == _tr(AdventurerWords.LOW), "Bastian doesn't go out under a D")
+	t.check(not _has(_say("brida"), W.Q_COME), "nor Brida or Gorm")
+	Adventurers._d().badge = "C"
+	t.check(_pick(_say("bastian"), W.Q_COME).options.size() == D.DAYS.size() + 1, "with a C, he does")
+	Adventurers.found("brida", "Us")
+	d = _pick(_say("brida"), W.Q_COME)
+	t.check(d.options[0].label == _tr(AdventurerWords.FREE_DAY), "yours, a day for nothing")
+	d.options[0].fn.call()
+	Run.dialog_next = {}
+	t.check(Hired.who() == "brida", "and she comes")
+	Hired._dies()
+	t.check(Adventurers.mate() == "" and Adventurers.group().name == "Us", "left on the ground, the group is a name and an empty chair")
+	Run.dialog_next = {}
+	t.check(_say("gorm").text == _tr(AdventurerWords.NOT_NOW.gorm), "and the other one won't sit in it")

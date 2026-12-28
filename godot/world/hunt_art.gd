@@ -17,6 +17,7 @@ static func draw_it(e: Enemy) -> void:
 		"ironimp": _iron(e)
 		"beatling": _beatling(e)
 		"heap": _heap(e)
+		"deaf": DeafArt.beast(e)
 
 
 static func _pts(a: Array, m := 1.0) -> PackedVector2Array:
@@ -183,11 +184,13 @@ static func ground(v: Node2D) -> void:
 			"iron": _belly(v, q)
 			"beats": _step(v, q)
 			"heap": _many(v, q)
+			"deaf": if not Deaf.busy(): DeafArt.slab(v, q[0], q[1], 1.0, int(q[2] * 400))
 	var h := Hunts.place(id)
 	for i in h.signs.size():
 		var p := Hunts.sq(h.signs[i])
 		if here.has_point(p): _sign(v, id, i, p)
 	if id == "beats": for q in h.pools: _pool(v, Hunts.sq(q), q[2])
+	if id == "deaf": return DeafArt.ground(v)
 	for b in w.bits: _bit(v, id, b)
 	if id == "heap" and w.lead:      # (where they came from: nothing marks it but their own prints, thick there)
 		for i in 26: v.draw_circle(Hunts.shore() + Vector2.from_angle(i * 2.4) * 12 * sqrt(i), 2.4, Color(.16, .11, .08, .4), true, -1, true)
@@ -255,7 +258,8 @@ static func _sign(v: Node2D, id: String, i: int, p: Vector2) -> void:
 				v.draw_line(p + Vector2.from_angle(a) * 8, p + Vector2.from_angle(a + .2) * 31, INK, 9, true)
 				v.draw_line(p + Vector2.from_angle(a) * 9, p + Vector2.from_angle(a + .2) * 29, Color("#4a3a30"), 5.4, true)
 			for k in 8: _rock(v, p + Vector2.from_angle(k * TAU / 8 + .3) * (42 + 16 * OrbFX.rnd(k)), 7, k + 9)
-		"iron3", "beats3": pass
+		"iron3", "beats3", "deaf3": pass
+		"deaf0", "deaf1", "deaf2": DeafArt.sign_(v, i, p)
 		"beats0":
 			var pts := PackedVector2Array([p + Vector2(-34, -24), p + Vector2(8, -30), p + Vector2(4, -17), p + Vector2(15, -11), p + Vector2(8, -2), p + Vector2(19, 7), p + Vector2(12, 24), p + Vector2(-30, 22)])
 			Shade.shape(v, Transform2D(0, Vector2(9, 12)) * pts)
@@ -348,6 +352,7 @@ static func _bit(v: Node2D, id: String, b: Dictionary) -> void:
 
 static func over(v: Node2D) -> void:
 	var w := Hunts.w
+	if w.id == "deaf": return DeafArt.over(v)
 	if w.ring >= 0 and w.e != null and is_instance_valid(w.e):
 		var r: float = HuntData.BEAT_R * (1 - pow(1 - w.ring, 2))
 		var c := Color("#e9fbff")
@@ -406,6 +411,7 @@ static func page(c: CanvasItem, id: String, at: Vector2, r: float) -> void:
 		c.draw_set_transform_matrix(askew * Transform2D(0, Vector2.ONE * r / 36.0, 0, at + Vector2(0, r * .06)))
 		ice(c, .6, .55)
 		return c.draw_set_transform_matrix(askew)
+	if id == "deaf": return DeafArt.page(c, at, r)
 	for i in range(HuntData.MANY - 1, -1, -1):
 		var q := Vector2.from_angle(i * 2.39996) * r * .9 * sqrt((i + .5) / HuntData.MANY)
 		vole(c, at + q, sin(i * 2.7) * .5 - PI / 2, -1 if i in [2, 5] else i % 4, i, r / 62.0)

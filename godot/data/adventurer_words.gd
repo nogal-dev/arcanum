@@ -22,6 +22,9 @@ const PAPERS := {
 	"beats": ["The one that beats", "I went to look at my snares and my wet gloves froze on my hands. Then it stopped. Then again. It has a light in its chest. It had been eating the blocks at the ice quarry.", "Anders, who lays snares", "Rimewater"],
 	"heap": ["The Heap", "Big as a barn, in the marsh, coming in from the mud. I threw a stone at it and it opened round the stone and shut again. Rank C or don't bother.", "Seen by Lisbet", "Saltmarsh"],
 	"deaf": ["The Deaf One", "Stone, long, under the quarry. It doesn't see and it doesn't hear, and it knows where you put your feet. For whoever wants to go up to C. Not alone.", "The master of the house", "Greystone Quarry"],
+	"spikes": ["The one that throws its arms", "By the diggers' old road, with lizards. It throws both arms at you, and then stands there while they grow back. It's in that while that you have to be brave. I wasn't.", "A digger", "Cinder Road"],
+	"woodcut": ["No wood this month", "North of the village on stilts. Arrows of ice out of the willows, and when you run from the arrows the ground opens its mouth. I have told Sanna we'll burn the chairs.", "The woodcutter", "Saltmarsh"],
+	"ledge": ["The wet ledge", "Where the path goes into the cloud. They come round behind you, and it's narrow. One of ours went for herbs and came back without the basket and without the herbs.", "The people of La Calma", "Galecrag"],
 	"nails": ["To whoever takes the nails", "I count them. Every night. I am missing eleven.", "O.", ""],
 	"boot": ["Found: one boot", "Left foot. In the second pit cell. There is still some foot. Ask at the counter.", "O.", ""],
 	"jar": ["The green jar on the shelf", "is not a drink. For the last time.", "O.", ""],
@@ -36,7 +39,45 @@ const SHORT := {      # for the journal and the card on the screen: what you hav
 	"flasks": "Take the flasks to Ysolde, in Hollowmere", "lampglass": "Take the lamp glasses to Leif, in Rimewater",
 	"eggs": "Take the eggs to Sanna, in the marsh", "hive": "Take the hive to Maren, in Hollowmere",
 	"wenzel": "Look for Wenzel by the frozen gully, in the Galecrag", "roswitha": "Look for Roswitha on the road to the salt, in the marsh",
+	"spikes": "Clear the black field by the diggers' old road, on the Cinder Road", "woodcut": "Clear the willows north of the village on stilts, in the marsh",
+	"ledge": "Clear the wet ledge where the Galecrag's path goes into the cloud",
 }
+const SHORT_RISE := "Tell the master of the house"
+const RISE_NOT_YET := "He wants four papers paid before this one."
+
+# ---------------------------------------------------------------- up to rank C (v0.171)
+const Q_RISE := "The Deaf One: it's done"
+const M_RISE := {"dead": "Three went out, and I've counted three coming in. That's the part I pay for. The rest, Gorm has told me, and it took him four words. {c}. Give me that D.",
+	"alive": "Brida says you let her go. Gorm says so too, and doesn't look sorry. The paper said to be rid of her, and she's rid of. {c}, not a crown more, and don't pin that on my beam. Give me that D."}
+const Q_C := "Take the C"
+const M_GROUP := "C, the three of you. Now listen, because I say it once. Nobody at C goes out alone and comes back for long. You've been out with both. Ask one of them, at the table, and mean it: a group is who comes back for you. The other one won't be sulking, they've had offers."
+const M_CHOOSE := "Brida or Gorm. I can't choose for you. I've got my own ghosts to choose for."
+const NOTE_CHOOSE := "Brida or Gorm: I have to ask one of them, at their table in the hall."
+const M_HAVE := ["Two at that table, and one stool to spare. Leave it there. It'll fill up.", "Odile says you've been counting the stools. So do I. Everybody's."]
+const O_RISE := "That one isn't mine. He pays it himself, out of the good box."
+
+const BRIDA := ["If it comes at you, you get behind me. If it comes at me, you do whatever it is you do.", "Seven years with this shield. It has had four handles.", "I don't talk about where I'm from. You can stop asking it with your face."]
+const GORM := ["I count them. Beasts, only.", "I'm not slow. I arrive once.", "People move their chair when I sit. The chair makes no difference."]
+const OFF := {"brida": "I've read it too. Take it off the nail and we'll be there before you: the high step, north of the rail.", "gorm": "If you take that paper, I'm on it. He said so."}
+const JOIN := {"brida": "I was waiting to see which of us you'd come to. If I say yes, it's yes. I don't leave people on the road, and I'll ask the same of you.",
+	"gorm": "Me. ... You've seen what I do. You haven't asked where I learnt it. If you want it like that, then yes."}
+const Q_JOIN_ME := "Come with me. For good."
+const Q_SURE := "For good means the days I'm paid and the days I'm not. Ask me again."
+const Q_YES_GROUP := "Come with me."
+const NAME := "What is your group called?"
+const NAMED := {"brida": "{name}. ... It'll do. I've fought under worse.", "gorm": "{name}. Somebody will have to write it. I'll hold the board."}
+const OTHER := {"brida": "Gorm's a good one. Don't let him carry everything. I've gone in with four brothers from the high street: they've never had anybody to stand behind.", "gorm": "You picked right. She'd have said the same of me, louder. I'm with Lisbet's cousins now. They're small. They stand behind me."}
+const NOT_NOW := {"brida": "I saw what happens to your people. No.", "gorm": "There was an empty chair at your table. I don't sit in those. I used to be the reason for them."}
+const DEAD_ONE := {"brida": ["You did well to say it to him out loud. He needs that, somebody saying it."], "gorm": ["Forty-one with yours. She was tired already. It counts the same."]}
+const LEFT_ONE := {"brida": ["I keep thinking of her going off. What does something like that run away from?"], "gorm": ["Forty. It could have been forty-one. I slept."]}
+const FREE_DAY := "One day · free. It's my turn."
+const FREE_IN := "The next one for nothing is in {t}."
+const RENAME := "Let's change the group's name."
+const BASTIAN := ["I sew. I don't fight. If I'm fighting, something has gone wrong with everybody else.", "The one with nine fingers brought me the tenth in a handkerchief. It was too late. I kept the handkerchief.", "Wash it, keep it shut, and don't show it to Hobb. He pokes them."]
+const LOW := "You wear a D. I'm not allowed to go out under anybody lower than me, and I'm not sure I'd want to."
+const RISEN := "Rank C"
+const GROUP_LINE := "Your group"
+const ROLE_C := "Adventurer, rank C"
 const CORWEN_WHERE := {
 	"quarry": "Look for Corwen in the pine wood west of the quarry's houses", "marsh": "Look for Corwen where the marsh's willows meet the snow",
 	"cinder": "Look for Corwen south of the buried village", "crag": "Look for Corwen in the Galecrag's long valley, off the paved road",
@@ -192,4 +233,4 @@ const NOTE_ROS := "Roswitha isn't lost. It was her husband who broke her arm."
 const NOTE_ROS_TOLD := "I told her husband where Roswitha was. She turned up in the salt channel."
 
 const RANK_LINE := "Adventurers' guild"
-const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Wenzel", "wenzel"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"], ["The iron salamander", "iron"], ["The one that beats", "beats"], ["The Heap", "heap"], ["The live coal", "ember"], ["The block of ice", "iceblock"]]
+const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Wenzel", "wenzel"], ["The Deaf One", "deaf"], ["Her end", "deaf_end"], ["Rank C", "rise"], ["Choosing", "choose"], ["Your group", "group"], ["Papers of rank C", "high"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"], ["The iron salamander", "iron"], ["The one that beats", "beats"], ["The Heap", "heap"], ["The live coal", "ember"], ["The block of ice", "iceblock"]]

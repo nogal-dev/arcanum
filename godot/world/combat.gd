@@ -113,6 +113,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 	if t is Enemy:
 		WaterFoes.stung(t)
 		Witch.spared(t)
+		Deaf.spared(t)
 		Porter.spared(t)
 	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c, false, 0.0, tier)
 	if t.team == "player": Run.shake = maxf(Run.shake, minf(.35, .08 + v / t.max))

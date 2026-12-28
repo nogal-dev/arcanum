@@ -4,13 +4,14 @@ class_name HuntData
 
 const T := 48.0
 ## The papers, and what each is after.
-const BEAST := {"iron": "ironimp", "beats": "beatling", "heap": "heap"}
+const BEAST := {"iron": "ironimp", "beats": "beatling", "heap": "heap", "deaf": "deaf"}
 ## What each was before.
 const WAS := {"ironimp": "imp", "beatling": "rimeling"}
 const FOES := {
 	"ironimp": {"id": "ironimp", "name": "The iron salamander", "c": "#8f9aa5", "r": 22, "sp": 70, "hp": 60, "dmg": 10, "xp": 24, "attacks": [{"el": "fire", "form": "orb", "cd": 2.2, "range": 330, "keep": 64}]},
 	"beatling": {"id": "beatling", "name": "The one that beats", "c": "#9fdcf5", "r": 20, "sp": 78, "hp": 62, "dmg": 12, "xp": 28, "attacks": [{"el": "frost", "form": "orb", "cd": 1.9, "range": 330}]},
 	"heap": {"id": "heap", "name": "The Heap", "c": "#8a6f52", "r": 38, "sp": 92, "hp": 150, "dmg": 13, "xp": 34, "attacks": [{"el": "", "form": "strike", "cd": 2.4, "range": 118}, {"el": "", "form": "stab", "cd": 3.0, "range": 330}]},
+	"deaf": {"id": "deaf", "name": "The Deaf One", "c": "#b8b0a0", "r": 24, "sp": 60, "hp": 150, "dmg": 13, "xp": 44, "attacks": [{"el": "", "form": "strike", "cd": 2.4, "range": 72}, {"el": "", "form": "stab", "cd": 3.0, "range": 250}, {"el": "earth", "form": "wave", "cd": 9.0, "range": 640}]},
 }
 ## trail: the way it went, from where it began; signs: what there is to look at along it; lair: where it is; lv: over the zone's lowest level.
 const HUNTS := {
@@ -18,6 +19,7 @@ const HUNTS := {
 	"beats": {"trail": [[91.3, 35.8], [90.6, 38.4], [93.4, 42.6], [98.0, 45.6], [112.5, 45.0], [124.0, 47.6], [136.6, 34.0], [146.6, 31.6], [159.0, 30.0]], "signs": [[91.2, 35.8], [112.5, 45.0], [135.0, 35.6], [149.0, 31.4]], "lair": [159.0, 30.0], "lv": 2,
 		"pools": [[156.6, 32.2, 62.0], [161.8, 31.6, 74.0], [158.6, 27.2, 54.0]]},
 	"heap": {"trail": [[158.0, 45.6], [146.0, 48.4], [133.0, 51.0], [125.0, 49.4], [119.4, 47.4], [111.4, 45.0]], "signs": [[152.6, 46.8], [141.0, 49.4], [128.0, 50.2], [119.4, 47.4]], "lair": [111.4, 45.0], "lv": 3, "shore": 230.0},
+	"deaf": {"trail": [[117.6, 45.6], [121.4, 46.0], [126.0, 43.4], [130.0, 46.0], [131.8, 48.6]], "signs": [[120.4, 46.0], [124.2, 51.6], [127.6, 43.8], [131.6, 48.6]], "lair": [126.0, 47.0], "lv": 3},
 }
 ## With the Forge's door shut the river has gone out: she looks for the heat of the springs then.
 const COLD := {"trail": [[122.0, 70.4], [113.4, 69.4], [108.8, 72.4], [104.0, 74.6], [103.4, 78.2], [97.0, 78.4], [92.0, 81.4], [90.0, 84.6], [91.0, 88.0]], "signs": [[121.0, 70.5], [113.4, 69.4], [104.2, 73.4], [94.0, 80.2]], "lair": [91.0, 88.0]}

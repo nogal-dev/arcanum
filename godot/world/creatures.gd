@@ -23,6 +23,7 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 	var camp := Bandits.camp_pack(zone_id) if zone_id != OpenDoor.ZONE or not OpenDoor.night() else -1
 	for i in spawns.size():
 		var sp: Dictionary = spawns[i]
+		if Deaf.empties(zone_id, Vector2(sp.x, sp.y)): continue
 		# a pack that is an outlaw camp (v0.65)
 		if i == camp:
 			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / packs) + 1))
@@ -147,6 +148,7 @@ static func resolve_tele() -> void:
 			if hit and Run.shield_faces(t.x, t.y):
 				Combat.blocked(t.el, t.form, t.get("who", ""))
 				if t.has("arrow"): MarshArt.snap(t)
+			elif hit and Hired.covers(t): Combat.dodged(t.el, t.form, false, t.get("who", ""))
 			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
 			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 		elif t.kind == "ring":

@@ -40,10 +40,15 @@ static func lay(world: GameWorld, zone: Zone, id: String) -> void:
 	var h := place(id)
 	w = {"world": world, "zone": zone, "id": id, "t": 0.0, "e": null, "prints": _prints(id, h.trail), "heat": 0.0, "near": Vector2.INF, "red": false, "clang": -9.0, "in": 0.0, "home": false,
 		"beat": HuntData.BEAT, "ring": -1.0, "stiff": -9.0, "voles": [], "loose": 0.0, "tight": 0.0, "caught": [], "lead": false, "act": "", "act_t": 0.0, "at": Vector2.ZERO, "face": 0.0, "off": [], "bits": [], "told": -9.0, "was": 1.0}
+	if id == "deaf": return Deaf.lay(world, zone)
 	var e := Enemy.make(HuntData.BEAST[id], Adventurers._free(sq(h.lair), 24), int(Rules.zone_levels(zone.id)[0]) + int(h.lv), "elite")
 	world.add_creature(e)
 	w.e = e
 	if id == "heap": _gather_all(e)
+	_view(zone)
+
+
+static func _view(zone: Zone) -> void:
 	var v := Hunts.new()
 	v.name = "Hunts"
 	zone.add_child(v)
@@ -73,7 +78,7 @@ static func _prints(id: String, trail: Array) -> Array:
 	var whole := 0.0
 	for i in pts.size() - 1: whole += pts[i].distance_to(pts[i + 1])
 	var out := []
-	var step: float = {"iron": 26.0, "beats": 30.0, "heap": 54.0}[id]
+	var step: float = {"iron": 26.0, "beats": 30.0, "heap": 54.0, "deaf": 30.0}[id]
 	var gone := 0.0
 	var next := 0.0
 	for i in pts.size() - 1:
@@ -99,6 +104,7 @@ static func takes(e: Enemy) -> float:
 		"ironimp": return lerpf(HuntData.IRON_TAKES[0], HuntData.IRON_TAKES[1], smoothstep(.2, HuntData.RED, heat(e)))
 		"beatling": return HuntData.ICE_TAKES[1 if e.frozen > 0 else 0]
 		"heap": return HuntData.HEAP_TAKES[1 if loose(e) else 0]
+		"deaf": return Deaf.takes()
 	return 1.0
 
 
@@ -110,6 +116,7 @@ static func loose(e: Enemy) -> bool: return on() and is_same(w.get("e"), e) and 
 static func struck(e: Enemy, el: String, form: String) -> void:
 	if not is_it(e) or not on() or not is_same(w.e, e): return
 	match e.def.id:
+		"deaf": Deaf.struck(el)
 		"ironimp":
 			if el in ["fire", "steam"]: w.heat = minf(1.2, w.heat + HuntData.HEAT_HIT)
 			elif el in ["water", "frost"]: _quench()
@@ -147,6 +154,7 @@ static func _quench() -> void:
 ## (Creatures) True: it has thought for itself, and moved.
 static func mind(e: Enemy, dt: float, zone: Zone) -> bool:
 	if not is_it(e) or not on() or not is_same(w.e, e): return false
+	if e.def.id == "deaf": return Deaf.think(e, dt)
 	if not e.aggro and e.def.id != "heap":
 		# calm, it minds you only from close; whoever goes with you starts nothing
 		if Run.P.hp > 0 and Run.P.position.distance_to(e.position) < HuntData.WARY and Run.time - e.angry > HuntData.FORGETS and not w.home: e.aggro = true
@@ -165,7 +173,7 @@ static func _rest(e: Enemy, dt: float, zone: Zone) -> bool:
 
 
 ## How far its picture reaches; how long it gathers what it throws; and where that leaves from (StoneArt, Creatures).
-static func edge(e: Enemy) -> float: return {"ironimp": ForgeFoeData.OUT.imp * HuntData.IRON_SCALE, "beatling": 34.0, "heap": HuntData.WIDE + 6}[e.def.id]
+static func edge(e: Enemy) -> float: return {"ironimp": ForgeFoeData.OUT.imp * HuntData.IRON_SCALE, "beatling": 34.0, "heap": HuntData.WIDE + 6, "deaf": 34.0}[e.def.id]
 static func lead(e: Enemy) -> float: return ForgeFoeData.LEAD.imp if e.def.id == "ironimp" else 0.0
 static func spat(e: Enemy, p: Dictionary, ang: float, whom: Body, sp: float) -> void:
 	var from: Vector2 = e.position + Vector2.from_angle(ang) * (ForgeFoeData.MOUTH.imp * HuntData.IRON_SCALE if e.def.id == "ironimp" else 30.0)
@@ -473,7 +481,8 @@ static func _goes(e: Enemy, what: String) -> void:
 
 static func fell(e: Enemy) -> void:
 	if not is_it(e) or not on() or not is_same(w.e, e): return
-	if e.def.id == "heap": for v in w.voles: w.off.append({"what": "vole", "p": e.position + v.p, "v": Vector2.from_angle(OrbFX.rnd(v.n + 7) * TAU) * 150, "t": 2.6, "a": v.a, "c": v.c})
+	if e.def.id == "deaf": Deaf.dead(e)
+	elif e.def.id == "heap": for v in w.voles: w.off.append({"what": "vole", "p": e.position + v.p, "v": Vector2.from_angle(OrbFX.rnd(v.n + 7) * TAU) * 150, "t": 2.6, "a": v.a, "c": v.c})
 	else:
 		for i in 11:
 			var a := TAU * i / 11.0
@@ -483,6 +492,7 @@ static func fell(e: Enemy) -> void:
 
 
 static func _over(id: String, how: String) -> void:
+	if id == "deaf": Deaf.w().erase("lunge")
 	if not Adventurers.active(id): return
 	var d := Adventurers._d()
 	d.mine[id].how = how
@@ -497,6 +507,7 @@ static func _over(id: String, how: String) -> void:
 static func update(dt: float) -> void:
 	if not on(): return
 	w.t += dt
+	if w.id == "deaf": Deaf.update(dt)
 	for q in w.off:
 		q.t -= dt
 		q.p += q.v * dt
@@ -513,6 +524,10 @@ static func update(dt: float) -> void:
 
 static func near(p: Vector2) -> String:
 	if not on(): return ""
+	if w.id == "deaf":
+		var there := Deaf.near(p)
+		if there != "": return there
+		if Deaf.busy(): return ""
 	var e := beast()
 	if e != null:
 		if w.id == "beats" and e.frozen > .15 and p.distance_to(e.position) < HuntData.BY_IT + Run.P.r: return "adv:pull"

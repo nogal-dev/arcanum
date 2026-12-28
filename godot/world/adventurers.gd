@@ -50,6 +50,7 @@ static func _can(id: String) -> bool:
 	if d.mine.has(id) or id == "corwen" and d.dead: return false
 	if j.has("when") and not Save.d.get("went", []).has(j.when) and Save.d.zone != j.when: return false
 	if j.has("after") and _paid() < int(j.after): return false
+	if id == AdventurerData.RISE or id == "spikes" and Porter.cold() or id == "ledge" and (Chick.state() == "done" or Skies.flown() or Skies.still()): return false      # (that one always hangs; the mantis went with the river; and nothing stays on the ledge once the cloud has opened)
 	if j.get("rank", "D") == "C" and d.badge == "D" or j.has("met") and not Save.d.beasts.has(j.met): return false
 	if id == "ember" and Spill.lost("camp"): return false
 	if not d.done.has(id): return true
@@ -66,7 +67,14 @@ static func deal() -> void:
 	var was: Array = d.up.filter(func(id): return not d.took.has(id))
 	var rng := RandomNumberGenerator.new()
 	rng.seed = hash([today(), Save.d.name])
-	var pool := AdventurerData.JOBS.keys().filter(_can)
+	var all := AdventurerData.JOBS.keys().filter(_can)
+	var pool := all.filter(func(id): return job(id).get("rank", "D") == "D")
+	# (rank C: the stories first, and then one after another)
+	var high := all.filter(func(id): return job(id).get("rank", "D") == "C")
+	if not high.is_empty():
+		for i in today() % high.size(): high.append(high.pop_front())
+		high.sort_custom(func(a, b): return job(a).get("once", false) and not job(b).get("once", false))
+	d.high = high.slice(0, AdventurerData.HIGH)
 	for i in range(pool.size() - 1, 0, -1):
 		var k := rng.randi_range(0, i)
 		var x = pool[i]
@@ -81,6 +89,35 @@ static func deal() -> void:
 	d.day = today()
 
 
+## What hangs under the C: to be read until you wear one, and then yours to take.
+static func above() -> Array: return _d().get("high", []) if badge() == "C" else AdventurerData.ABOVE
+
+
+# ---------------------------------------------------------------- your group (v0.171)
+
+## {} until you are asked; then {name, mate, free_at}. mate "" with a name: whoever was in it is dead.
+static func group() -> Dictionary: return _of("group", {})
+static func mate() -> String: return group().get("mate", "")
+static func found(id: String, name_: String) -> void:
+	_d().group = {"name": name_, "mate": id, "free_at": -1.0}
+	People.add(id, "group")
+	Sound.play("learn")
+	Save.save()
+static func home(id: String) -> Variant:
+	return sq(AdventurerData.SEAT[id]) if AdventurerData.SEAT.has(id) and mate() == id and Run.zone != null and Run.zone.def.id == AdventurerData.HALL else null
+## Those who went up with you wear it too.
+static func role(n: Dictionary) -> String: return AdventurerWords.ROLE_C if badge() == "C" and AdventurerData.SEAT.has(n.id) else n.role
+## The master puts a C where the D was.
+static func rise() -> void:
+	var d := _d()
+	d.badge = "C"
+	d.day = -1
+	deal()
+	Run.toast(T(AdventurerWords.RISEN), Color("#ffd76a"))
+	Sound.play("learn")
+	Save.save()
+
+
 ## Two notices a day, of those that ask nothing.
 static func notices() -> Array:
 	var n := AdventurerData.NOTICES.size()
@@ -92,6 +129,7 @@ static func bars(id: String) -> String:
 	if not AdventurerData.JOBS.has(id): return AdventurerWords.RANK_C if AdventurerData.ABOVE.has(id) else "-"
 	if badge() == "" or refused(): return AdventurerWords.NO_RANK
 	if job(id).get("rank", "D") == "C" and badge() == "D": return AdventurerWords.RANK_C
+	if id == AdventurerData.RISE and _paid() < AdventurerData.RISE_AFTER: return AdventurerWords.RISE_NOT_YET
 	if _d().mine.size() >= AdventurerData.HOLDS: return AdventurerWords.FULL
 	if job(id).kind == "carry" and parcel() != "": return AdventurerWords.ONE_PARCEL
 	return ""
@@ -169,7 +207,7 @@ static func now(id: String) -> String:
 static func step(id: String) -> String:
 	var W := AdventurerWords
 	var m := mine(id)
-	if m.state == "back": return W.SHORT_BACK
+	if m.state == "back": return W.SHORT_RISE if id == AdventurerData.RISE else W.SHORT_BACK
 	if m.get("quiet", false): return W.SHORT_RAG
 	if m.get("led", false): return W.SHORT_LEAD
 	if HuntData.LOADS.has(id) and not m.has("k"): return HuntWords.SHORT_FROM[id]
@@ -189,6 +227,7 @@ static func notes(id: String) -> Array:
 		if d.badge != "" and not d.won.has(AdventurerData.TOO_MUCH): out.append([W.NOTE_LEFT, true])
 	elif id == AdventurerData.QUEST:
 		if d.rope: out.append([W.NOTE_ROPE if d.garrod in ["", "offer", "kept"] else W.NOTE_ROPE_OUT if d.garrod == "out" else W.NOTE_ROPE_KEPT, d.garrod in ["out", "paid"]])
+		if d.badge == "C" and mate() == "" and not d.get("group", {}).has("name"): out.append([W.NOTE_CHOOSE, false])
 		if d.ros == "told" and _known(): out.append([W.NOTE_ROS_TOLD, true])
 		elif d.ros != "" or mine("roswitha").get("met", false): out.append([W.NOTE_ROS, true])
 		out += Hunts.notes()
@@ -260,9 +299,9 @@ static func _spawn(id: String) -> void:
 	var all := []
 	var lv: int = Rules.zone_levels(j.zone)[0] + int(j.lv)
 	var kinds := []
-	for f in j.foes: for i in int(f[1]): kinds.append(f[0])
+	for f in j.foes: for i in int(f[1]): kinds.append([f[0], f[2] if f.size() > 2 else "normal"])
 	for i in kinds.size():
-		var e := Enemy.make(kinds[i], _free(sq(j.rag) + Vector2.from_angle(TAU * i / kinds.size() + .4) * AdventurerData.PACK * (.7 + .3 * (i % 2)), 20), lv)
+		var e := Enemy.make(kinds[i][0], _free(sq(j.rag) + Vector2.from_angle(TAU * i / kinds.size() + .4) * AdventurerData.PACK * (.7 + .3 * (i % 2)), 20), lv, kinds[i][1])
 		e.set_meta("adv", id)
 		w.world.add_creature(e)
 		all.append(e)
@@ -475,6 +514,7 @@ static func use(what: String) -> String:
 	if k.begins_with("load_"):
 		Hunts.load_up(k.trim_prefix("load_"))
 		return ""
+	if k == "throw" or k.begins_with("stone-"): return Deaf.use(k)
 	if k in ["pull", "catch", "free"] or k.begins_with("sign-"): return Hunts.use(k)
 	if k == "board":
 		deal()
@@ -493,6 +533,7 @@ static func use(what: String) -> String:
 static func absent(id: String, zone) -> bool:
 	if zone == null: return false
 	if id == "garrod": return _of("garrod", "") == "out"
+	if id in ["brida", "gorm"] and active(AdventurerData.RISE): return zone.id == AdventurerData.HALL      # (they are there already)
 	if Hired.buried(id): return zone.id == AdventurerData.HALL
 	if id != "marshal": return false
 	var down: bool = _of("trial", "") in ["on", "passed"] and badge() == ""
@@ -520,7 +561,20 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	var id: String = {"clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	if what in ["heap", "high", "choose", "group"]:
+		d.badge = "C"
+		d.done = {"hole": [4, 0], "deaf": [1, 0]}
+		d.hunts = {"deaf": "alive"}
+	if what in ["deaf", "deaf_end", "rise"]: d.done = {"hole": [4, 0]}
+	if what == "rise":
+		take("deaf")
+		d.mine.deaf.how = "alive"
+		d.hunts = {"deaf": "alive"}
+		_back("deaf")
+	if what in ["heap", "high", "group"]:
+		found("brida", "Trial")
+		Purse._d().coins = maxi(Purse.coins(), 300)
 	if id != "": take(id)
 	if what == "rope":
 		take("wenzel")
@@ -532,6 +586,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	if what == "house": return world.enter_zone("capgate", Vector2(2025, 3520))
 	if what in ["trial", "badge"]: return world.enter_zone(AdventurerData.PIT, sq([15, 19]))
 	if job(id).get("kind", "") == "hunt":
+		if id == "deaf": return _to_her(world, what)
 		if job(id).has("met") and not Save.d.beasts.has(job(id).met): Bestiary._open(job(id).met, job(id).zone)
 		for k in ["hunts"]: d.erase(k)
 		var from := sq(Hunts.place(id).trail[0])
@@ -547,3 +602,16 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	var at := sq(where(id).at if where(id).has("at") else job(id).rag)
 	world.enter_zone(where(id).zone, at)
 	Run.P.position = _free(at + Vector2(0, 380 if id != "wenzel" and id != "roswitha" else 130), 16)
+
+
+static func _to_her(world: GameWorld, what: String) -> void:
+	_d().erase("hunts")
+	world.enter_zone("quarry", sq([128.2, 57.0]))
+	if what != "deaf_end" or not Deaf.on(): return
+	Deaf._go()
+	var W := Hunts.w
+	W.part = 2
+	W.broken = true
+	W.e.position = sq(DeafData.MIDDLE)
+	W.e.hp = W.e.max * DeafData.PARTS[2]
+	Deaf._spent()

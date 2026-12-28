@@ -15,6 +15,10 @@ const SIGNS := {
 		"Lisbet's stone. The grass is trodden flat all round it, and under it there isn't a blade out of place.",
 		"A fox. There isn't one bite on it bigger than a fingernail.",
 		"A sack of grain that somebody has dropped, split open. Not a grain is missing. They live by the sea and eat what it leaves; they had no reason to come this far, and they didn't stop to eat."],
+	"deaf": ["The rock has been pushed up from below, in slabs, one after another. It comes over the edge of the step from the one underneath. It didn't go round the cliff.",
+		"Dust with claws in it: the stone creatures that lived on this step. All of them went the same way, down, and in a hurry.",
+		"A circle bitten out of the rock, as clean as if it were cheese. In the middle, half a hat.",
+		"The slabs come back here, to this wall, over and over, and there are grooves in it. She lives where there is no light at all. On the other side of this there is only a road."],
 }
 const SIGN_NAME := "A trail"
 const GO_ON := "Go on"
@@ -25,14 +29,16 @@ const NOTES := {
 	"iron": ["It is as long as a man, and it drips iron.", "Cold, it takes short steps, and it is harder than the rock.", "It looks for heat. Warm, its steps are longer.", "It is walking away from the lava, in a straight line."],
 	"beats": ["It has a piece of the deep ice inside it.", "Every so many steps, it leaves a ring of frost.", "What is wet around it freezes. So does it, if it is wet.", "It is walking away from the ice, towards the grass."],
 	"heap": ["It isn't one animal. It is a great many small ones.", "What you throw at it, it goes round.", "Together, they can kill a fox.", "They are from the seashore, and they are walking inland without stopping to eat."],
+	"deaf": ["It goes through the rock as if it were water, and it came up from below.", "What lived on that step has left it.", "It bites where something has just touched the ground.", "It keeps trying the east wall of the quarry."],
 }
 const NOTE_DONE := {
 	"iron": {"dead": "I killed the iron salamander.", "alive": "The iron salamander went back into the lava, and the iron came off her."},
 	"beats": {"dead": "I broke the one that beats.", "alive": "I took the splinter out of the one that beats. Without it, it was a rimeling."},
 	"heap": {"dead": "I killed the Heap, one handful at a time.", "alive": "I took the Heap back to the mud, behind its two white ones."},
+	"deaf": {"dead": "We killed the Deaf One, the three of us.", "alive": "We let the Deaf One go. She didn't go back down: she went on, to the east."},
 }
 
-const SHORT := {"iron": "Follow the trail that starts by the river of lava, on the Cinder Road", "beats": "Follow the trail that starts at the ice quarry, in Rimewater", "heap": "Follow the trail that comes in from the mud, south of the marsh's saltpans",
+const SHORT := {"iron": "Follow the trail that starts by the river of lava, on the Cinder Road", "beats": "Follow the trail that starts at the ice quarry, in Rimewater", "heap": "Follow the trail that comes in from the mud, south of the marsh's saltpans", "deaf": "Meet Brida and Gorm on the quarry's high step, north of the rail",
 	"ember": "Take the coal to Harl, at Hollowmere's gate", "iceblock": "Take the ice to Ysolde, in Hollowmere"}
 const SHORT_FROM := {"ember": "Take a live coal from the ash gatherers' fire, on the Cinder Road", "iceblock": "Take a block from the ice quarry, in Rimewater"}
 const SHORT_COLD := "Follow the trail that starts north of the hot springs, on the Cinder Road"
@@ -57,6 +63,7 @@ const PROOF := {
 	"iron": {"dead": "A claw of iron, to show for it.", "alive": "The iron has come off her in one piece, with the mould's mark on it. That will do as proof."},
 	"beats": {"dead": "The splinter broke with it. You keep a piece of its ice, which doesn't melt.", "alive": "It looks at its chest, and at you, and runs. You have the splinter."},
 	"heap": {"dead": "They don't know how to come together any more. You keep a white tail.", "alive": "They go into the mud like water. One of the white ones has left you a tuft of hair."},
+	"deaf": {"dead": "Gorm has cut you a plate of her back, as proof.", "alive": "She has left a piece of the crystal she breathes with. That will do as proof."},
 }
 
 const COAL_LOW := "The coal is going dark"

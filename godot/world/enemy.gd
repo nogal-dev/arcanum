@@ -71,6 +71,8 @@ var cast_at := -9.0
 var cast_len := 0.0
 var cast_ang := 0.0
 var cast_lead := 0.0      # (how long before it lands the archer lets go: MarshArt.nock)
+## Under the ground: nothing reaches it, nothing is seen of it (Deaf).
+var sunk := false
 ## What it is in the middle of (the Forge's creatures: ForgeFoes).
 var act := {}
 static var _tex := {}
@@ -251,7 +253,7 @@ func _draw_person() -> void:
 
 ## Bars, statuses, names and words, on their own node so the book's pictures leave them out (GameWorld.LABELS).
 func _draw_labels() -> void:
-	if Run.quiet or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
+	if Run.quiet or sunk or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
 	if def.has("person"): _person_labels(_labels)
 	elif Colossus.is_it(self) and (Colossus.together() or Colossus.asleep(self)): ColossusArt.labels(self, _labels)
 	else: _creature_labels(_labels)

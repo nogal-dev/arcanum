@@ -9,13 +9,33 @@ const INK := Color("#15131a")
 
 static func draw(v: Node2D) -> void:
 	var w := Adventurers.w
-	if w.zone.id == D.HALL: _chain(v)
+	if w.zone.id == D.HALL:
+		_chain(v)
+		_table(v)
 	if w.has("gates"): _pit(v)
 	for id in Adventurers._d().mine:
 		if not Adventurers.active(id) or Adventurers.where(id).get("zone", "") != w.zone.id: continue
 		if Adventurers.job(id).kind == "clear": _rag(v, Adventurers.sq(Adventurers.job(id).rag))
 		elif id == "wenzel": _wenzel(v, Adventurers.sq(Adventurers.job(id).at))
 		elif id == "roswitha": _salt(v, Adventurers.w.people[id].position + Vector2(38, 6))
+
+
+## Your group's table: its name burnt into the board, a stool that is yours, and one more.
+static func _table(v: Node2D) -> void:
+	var g := Adventurers.group()
+	if g.is_empty(): return
+	var c := Adventurers.sq(D.TABLE) + Vector2(0, -42)
+	v.draw_rect(Rect2(c + Vector2(-66, -13), Vector2(132, 26)), INK)
+	v.draw_rect(Rect2(c + Vector2(-64, -11), Vector2(128, 22)), Color("#8a5a34"))
+	v.draw_line(c + Vector2(-60, -7), c + Vector2(60, -7), Color("#a8744a"), 2, true)
+	var fs := 15
+	while fs > 8 and Look.BODY_BOLD.get_string_size(g.name, HORIZONTAL_ALIGNMENT_LEFT, -1, fs).x > 118: fs -= 1
+	v.draw_string(Look.BODY_BOLD, c + Vector2(-60, fs * .36), g.name, HORIZONTAL_ALIGNMENT_CENTER, 120, fs, Color("#2a1608"))
+	for p in [Vector2(-88, 0), Vector2(90, 34)]:
+		Shade.disc(v, c + p + Vector2(3, 4), 13)
+		v.draw_circle(c + p, 13, INK, true, -1, true)
+		v.draw_circle(c + p, 11, Color("#8d6240"), true, -1, true)
+		v.draw_circle(c + p, 6, Color("#a3764e"), true, -1, true)
 
 
 static func _chain(v: Node2D) -> void:
@@ -207,4 +227,4 @@ static func words(ci: CanvasItem) -> void:
 	if Hunts.can_blow(): return Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P.blow).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))
 	if not Run.talk_to.begins_with("adv:"): return
 	var k := Run.talk_to.get_slice(":", 1).get_slice("-", 0)
-	Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P[k] if HuntWords.P.has(k) else AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))
+	Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P[k] if HuntWords.P.has(k) else DeafWords.P[k] if DeafWords.P.has(k) else AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))

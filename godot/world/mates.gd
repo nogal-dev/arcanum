@@ -135,7 +135,7 @@ static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 		if m.id == "knell": Knell.hurt(m)
 		elif m.hp <= 0: Quarry.cart_broken(m)
 		return
-	var push := (m.position - from).normalized() * 160
+	var push := (m.position - from).normalized() * (0.0 if m.id == "gorm" else 160.0)
 	m.kx += push.x
 	m.ky += push.y
 	m.fear = MateData.SCARED_SECS
@@ -144,7 +144,8 @@ static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 		m.hp = 0
 		m.mind = "down"
 		m.down_t = MateData.DOWN
-		if m.hire != "": Hired._say("falls", true)
+		if Deaf.leads(m): m.say(DeafWords.FALLS[m.id], true)
+		elif m.hire != "": Hired._say("falls", true)
 		else: m.say(QuarryWords.FALLS[randi() % QuarryWords.FALLS.size()], true)
 		Run.ring(m.x, m.y, 26, Color("#c8b89a"), .4)
 
@@ -164,6 +165,9 @@ static func update(dt: float, zone: Zone) -> void:
 		if not m.is_processing(): m.set_process(true)
 		if m.mind == "down":
 			_down(m, dt, zone)
+			continue
+		if Deaf.leads(m):
+			Deaf.mind(m, dt, zone)
 			continue
 		m.hp = minf(m.max, m.hp + m.max * .02 * dt) if Run.time - m.hurt_at > 8 else m.hp
 		var foe := _nearest(m) if m.hire == "" else Hired.foe(m)

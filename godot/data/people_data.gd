@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "sanna", "tilde", "marl", "perkin", "wystan", "abel", "gil", "nessa", "halla", "lisle", "cuthbert", "odell", "tansy", "odger", "joss", "aldous", "bryn", "ilse", "eskil", "solveig", "yrsa", "hemming", "leif", "sunniva", "ragna", "torvald", "wren", "hesper", "corin", "dagny"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter", "marshal", "odile", "hobb", "lisbet"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter", "marshal", "odile", "hobb", "lisbet", "brida", "gorm", "bastian"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -84,6 +84,9 @@ const WHERE := {
 	"odile": "the capital, the adventurers' guild",
 	"hobb": "the capital, the adventurers' guild",
 	"lisbet": "the capital, the adventurers' guild",
+	"brida": "the capital, the adventurers' guild",
+	"gorm": "the capital, the adventurers' guild",
+	"bastian": "the capital, the adventurers' guild",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -149,6 +152,9 @@ const WHO := {
 	"odile": [["", "Keeps the guild's board, its counter and its nails. She pays by the paper, and only if you bring the rag."]],
 	"hobb": [["", "Adventurer, rank D. Stands in front of people and shouts, for forty a day."], ["hire:dead", "He went out with me, and I left him on the ground."]],
 	"lisbet": [["", "Adventurer, rank D. Shoots at what somebody else has already hit."], ["hire:dead", "She went out with me, and I left her on the ground."]],
+	"brida": [["", "Adventurer, rank C. Behind her shield nothing happens. She won't say where she was born."], ["group", "She is in my group. She doesn't leave people on the road, and asks the same of me."], ["hire:dead", "She went out with me, and I left her on the ground."]],
+	"gorm": [["", "Adventurer, rank C. Has a mace, few words, and a count of the beasts he has killed."], ["group", "He is in my group. He told me I hadn't asked where he learnt it."], ["hire:dead", "He went out with me, and I left him on the ground."]],
+	"bastian": [["", "The adventurers' surgeon. Heals as he goes, and can get you up off the ground once a day."], ["hire:dead", "He went out with me, and I left him on the ground."]],
 	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"wiredrawer": [["", "Pulls wire in the longest house of the workshops. Thirty years at it, and he still listens to every length."]],
 	"potter": [["", "Fires the tiles of half the city in three wood kilns, and talks to them as if they were mules."]],
@@ -275,6 +281,8 @@ const TROUBLE := {
 
 ## Everything else in the thread: [title, line].
 const LOG := {
+	"deaf": ["The Deaf One", "We went after her together, on the quarry's high step."],
+	"group": ["We are a group", "I asked, and it was yes."],
 	"hire": ["I paid for company", "By the day, out on the roads."],
 	"hire:hurt": ["Carried home from the road", "Nobody got to them in time. I didn't."],
 	"hire:sour": ["Walked away from me", "After what I did in front of them."],

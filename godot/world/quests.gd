@@ -48,7 +48,7 @@ static func def(id: String) -> Dictionary:
 
 ## The name of the person who gives a quest (a villager in Hollowmere).
 ## Who has something for you at the end: not always who asked (the drowned bell, v0.128).
-static func payer(q: Dictionary) -> String: return "wystan" if q.id == KnellData.QUEST and Knell.end() == "village" else Spill.payer() if q.id == SpillData.QUEST else q.giver
+static func payer(q: Dictionary) -> String: return "marshal" if q.id == AdventurerData.QUEST and Adventurers.mine(AdventurerData.RISE).get("state", "") == "back" else "wystan" if q.id == KnellData.QUEST and Knell.end() == "village" else Spill.payer() if q.id == SpillData.QUEST else q.giver
 
 
 static func giver_name(id: String) -> String:

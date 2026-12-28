@@ -139,7 +139,7 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 			var hw := sqrt(maxf(0, 1 - y * y)) * r * g.randf_range(.86, 1.08)
 			c.draw_line(at + Vector2(-hw, y * r + r * .1), at + Vector2(hw, y * r - r * .1), Color(INKC, .42), r * .07, true)
 		return
-	if id in ["beatling", "heap"]: return HuntArt.page(c, id, at, minf(box.size.x, box.size.y) / 2)
+	if id in ["beatling", "heap", "deaf"]: return HuntArt.page(c, id, at, minf(box.size.x, box.size.y) / 2)
 	if k == Bestiary.UNDERSTOOD: c.draw_circle(at, r, Color(Color(d.c), .85), true, -1, true)
 	else:
 		for i in 9:

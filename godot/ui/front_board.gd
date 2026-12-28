@@ -37,9 +37,10 @@ func _lay() -> void:
 		if d.took.has(all[i]) or d.gone.has(all[i]): _nails.append(D_AT[i])
 		else: spots[all[i]] = Rect2(D_AT[i] - Vector2(125, 160), Vector2(250, 320))
 	for i in 2: spots[Adventurers.notices()[i]] = Rect2(NOTE_AT[i] - Vector2(107, 85), Vector2(215, 170))
-	for i in 2:
-		if d.mine.has(AdventurerData.ABOVE[i]) or d.done.has(AdventurerData.ABOVE[i]): _nails.append(C_AT[i])
-		else: spots[AdventurerData.ABOVE[i]] = Rect2(C_AT[i] - Vector2(125, 160), Vector2(250, 320))
+	var high := Adventurers.above()
+	for i in high.size():
+		if d.mine.has(high[i]) or int(d.done.get(high[i], [0, -1])[1]) == Adventurers.today() or d.done.has(high[i]) and Adventurers.job(high[i]).get("once", false): _nails.append(C_AT[i])
+		else: spots[high[i]] = Rect2(C_AT[i] - Vector2(125, 160), Vector2(250, 320))
 	for i in 3: spots["folded-" + HIGH[i]] = Rect2(X_AT[i] - Vector2(75, 100), Vector2(150, 200))
 
 
@@ -133,7 +134,7 @@ func _small(id: String, c: Vector2, on: bool) -> void:
 
 
 func _of_rank(id: String, c: Vector2, sc: float) -> void:
-	if AdventurerData.ABOVE.has(id): _seal("red" if id == "deaf" else "c", "C", c, sc)
+	if AdventurerData.ABOVE.has(id) or AdventurerData.JOBS.get(id, {}).get("rank", "D") == "C": _seal("red" if id == "deaf" else "c", "C", c, sc)
 	elif AdventurerData.JOBS.has(id): _seal("d", "D", c, sc)
 
 

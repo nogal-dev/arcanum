@@ -116,6 +116,7 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Props.home(n.id)
 		if moved == null: moved = Missing.home(n.id)
 		if moved == null: moved = Thaw.home(n.id)
+		if moved == null: moved = Adventurers.home(n.id)
 		if moved == null: moved = Drop.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
@@ -400,7 +401,7 @@ func _draw_labels() -> void:
 		if (Commission.facing(n.id) != null or Hush.in_crowd(n.id)) and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)
 		if _roofs != null and _roofs.hides(at) and Run.talk_to != n.id: continue      # (it would only peep out from under the edge)
 		Look.wtext(L, Look.BODY_BOLD, 14, tr(Sinking.called(n)), at + Vector2(0, -30), Color.WHITE)
-		if not Sinking.behind(n.id): Look.wtext(L, f, 13, tr(n.role), at + Vector2(0, 36), Color("#cfc9ef"))
+		if not Sinking.behind(n.id): Look.wtext(L, f, 13, tr(Adventurers.role(n)), at + Vector2(0, 36), Color("#cfc9ef"))
 		if Run.talk_to == n.id:
 			Look.wtext(L, f, 13, tr("Press {key} to talk").format({"key": Controls.prompt("interact")}), at + Vector2(0, 52), Color("#ffd76a"))
 		# A reward waiting with this person: a gold "!" bobbing over their name.

@@ -80,6 +80,7 @@ static func away(e: Enemy, p: Vector2) -> float:
 
 ## Does something round, of this size, touch it?
 static func touch(e: Enemy, x: float, y: float, r: float) -> bool:
+	if e.sunk: return false
 	if not shaped(e): return Vector2(e.x - x, e.y - y).length() < r + e.r
 	var d := Vector2(x, y) - e.position
 	if d.length() > e.hits_out + r: return false
@@ -88,6 +89,7 @@ static func touch(e: Enemy, x: float, y: float, r: float) -> bool:
 
 ## Does a line this wide (half) go through it? How far along it first does, or -1.
 static func along(e: Enemy, x: float, y: float, x2: float, y2: float, half: float) -> float:
+	if e.sunk: return -1.0
 	if not shaped(e): return Run.on_segment(e.x, e.y, x, y, x2, y2, half + e.r)
 	return _along(e.hits, e.hits_out, e.position, x, y, x2, y2, half)
 
@@ -103,7 +105,7 @@ static func _along(parts: Array, out: float, at: Vector2, x: float, y: float, x2
 
 ## Does a front, going along `way` and this wide (half), run over it?
 static func front(e: Enemy, x: float, y: float, way: Vector2, deep: float, half: float) -> bool:
-	return _front(e.hits if shaped(e) else [[Vector2.ZERO, e.r]], e.position, Vector2(x, y), way, deep, half)
+	return not e.sunk and _front(e.hits if shaped(e) else [[Vector2.ZERO, e.r]], e.position, Vector2(x, y), way, deep, half)
 
 
 static func _front(parts: Array, at: Vector2, p: Vector2, way: Vector2, deep: float, half: float) -> bool:

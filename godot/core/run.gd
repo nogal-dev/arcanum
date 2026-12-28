@@ -231,7 +231,7 @@ func nearest_enemy(x: float, y: float, r: float, skip: Array = []) -> Enemy:
 	var best: Enemy = null
 	var bd := r
 	for e in E:
-		if e.hp <= 0 or skip.has(e) or (Storeys.on() and not Storeys.reaches(Storeys.yours_now(), e)): continue
+		if e.hp <= 0 or e.sunk or skip.has(e) or (Storeys.on() and not Storeys.reaches(Storeys.yours_now(), e)): continue
 		var d := Vector2(e.x - x, e.y - y).length()
 		if d < bd:
 			bd = d

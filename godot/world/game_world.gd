@@ -381,7 +381,7 @@ func _physics_process(dt: float) -> void:
 		Run.second_wind = 60
 		Run.toast(tr("Second wind!"), Color("#7ee07e"))
 	# (what stops the last blow: a witch who is only trying you, a rope)
-	if P.hp <= 0 and (Witch.stays_hand() or Artifacts.pull()): return
+	if P.hp <= 0 and (Witch.stays_hand() or Hired.raises() or Artifacts.pull()): return
 	if P.hp <= 0:
 		Run.mode = "dead"
 		Bestiary.lost()

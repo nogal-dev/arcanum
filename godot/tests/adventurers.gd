@@ -2,7 +2,7 @@ extends RefCounted
 ## The adventurers' guild (v0.168), part by part.
 ## node tools/godot/test.mjs adventurers [door | trial | middle | fallen | dark | board | clear | carry | hive | corwen | bleed | wenzel | paid | roswitha | told | spots | look | lookpit | lookout] [es]
 
-const PARTS := ["door", "trial", "middle", "fallen", "dark", "board", "clear", "carry", "hive", "corwen", "bleed", "wenzel", "paid", "roswitha", "told", "spots", "look", "lookpit", "lookout"]
+const PARTS := ["door", "trial", "middle", "fallen", "dark", "board", "clear", "carry", "hive", "corwen", "bleed", "wenzel", "paid", "roswitha", "told", "spots", "look", "lookpit", "lookout", "high"]
 const D := preload("res://data/adventurer_data.gd")
 const W := preload("res://data/adventurer_words.gd")
 var t
@@ -237,9 +237,9 @@ func _clear() -> void:
 		t.check(Adventurers.mine(id).state == "back", "%s: the rag is yours" % id)
 	var money := _money()
 	await t.main.world.enter_zone(D.HALL, Vector2(700, 300))
-	_pay("sight")
-	t.check(_money() - money == D.JOBS.sight.pay, "and she pays (%d)" % (_money() - money))
-	t.check(not Adventurers._can("sight"), "it doesn't go up again the same day")
+	_pay("ledge")
+	t.check(_money() - money == D.JOBS.ledge.pay, "and she pays (%d)" % (_money() - money))
+	t.check(not Adventurers._can("ledge"), "it doesn't go up again the same day")
 	t.check(Save.d.quests.board.state == "done", "with none left, the page is shut")
 	Adventurers.take("hole")
 	t.check(Save.d.quests.board.state == "active", "and opens with the next")
@@ -446,3 +446,36 @@ func _lookout() -> void:
 		if q[0] == "corwen": t.player().position = Adventurers.sq(Adventurers.where("corwen").at) + Vector2(0, 110)
 		await t.step(70)
 		await t.shot(q[1] + ".png")
+
+
+## With a C: what hangs on the right is yours to take, and changes.
+func _high() -> void:
+	await _go("high")
+	Adventurers._d().mine = {}
+	t.main.world.enter_zone(D.HALL, Adventurers.sq(D.AT_BOARD))
+	await t.step(5)
+	var up := Adventurers.above()
+	t.check(up.size() == 2 and up[0] == "heap", "two papers of rank C, the Heap first (%s)" % [up])
+	t.check(Adventurers._d().up.size() >= 4 and not Adventurers._d().up.any(func(id): return Adventurers.job(id).get("rank", "D") == "C" or id == "deaf"), "and those of rank D (%s)" % [Adventurers._d().up])
+	await _key()
+	await t.step(50)
+	var f = t.main.front.scene
+	await t.shot("adv_high.png")
+	f.at = up[1]
+	f.press()
+	await t.step(30)
+	await t.shot("adv_high_paper.png")
+	f.press()
+	await t.step(60)
+	t.check(Adventurers.active(up[1]) and not f.spots.has(up[1]), "you tear one off")
+	t.main.front.close()
+	await t.step(20)
+	var seen := {}
+	Adventurers._d().mine = {}
+	Adventurers._d().hunts["heap"] = "dead"
+	Adventurers._d().done["heap"] = [1, 0]
+	for i in 4:
+		Save.d.played += KarmaData.DAY
+		Adventurers.deal()
+		for id in Adventurers.above(): seen[id] = true
+	t.check(seen.has("spikes") and seen.has("woodcut") and seen.has("ledge") and not seen.has("heap"), "they go round (%s)" % [seen.keys()])
