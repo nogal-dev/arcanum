@@ -4,7 +4,7 @@ extends "res://tests/stone.gd"
 
 func run(runner) -> void:
 	t = runner
-	var parts := ["row", "wisp", "archer", "maw", "out", "water", "film"]
+	var parts := ["row", "wisp", "archer", "snap", "maw", "out", "water", "film"]
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in parts)
 	for part in parts:
 		if only.is_empty() or only.has(part):
@@ -72,14 +72,48 @@ func _archer() -> void:
 	e.cd = .1
 	var seen := []
 	var hp: float = t.player().hp
-	for i in 90:
+	var flew := -1
+	var hit := -1
+	var gone := 0.0
+	for i in 130:
 		await t.step(1)
+		for f in Run.FX:
+			if f.type == "arrow" and f.life - f.t >= f.from:
+				if flew < 0: flew = i
+				gone = 34 + (f.life - f.t - f.from) * MarshArt.ARROW_SPEED
+				if hit > 0 and i - hit in [2, 12, 26]: await t.shot("mire-arrow-%02d.png" % (i - flew))
+		if hit < 0 and t.player().hp < hp:
+			hit = i
+			e.cd = 99.0      # (one shot is enough)
+			t.check(absf(gone - e.position.distance_to(t.player().position)) < 60, "it hits you as the arrow gets to you (%.0f of %.0f)" % [gone, e.position.distance_to(t.player().position)])
 		var p := StoneArt.pose(e)
 		if not seen.has(p):
 			seen.append(p)
 			await t.shot("mire-bow-%s.png" % p)
 	t.check(seen == ["idle", "reach", "draw", "attack", "loose"], "she lifts it, nocks, draws and lets go %s" % [seen])
+	t.check(flew > 0 and flew < hit, "the arrow leaves the bow before it hits you (%d, %d)" % [flew, hit])
+	e.cd = 99.0
+	await t.step(70)
+	t.check(not Run.FX.any(func(f): return f.type == "arrow"), "and it doesn't stay for ever")
 	t.check(t.player().hp < hp, "and it hits whoever stays on the line")
+
+
+## On your shield it breaks.
+func _snap() -> void:
+	await _start()
+	var e := _foe("archer", Vector2(200, 0))
+	e.aggro = true
+	e.sp = 0
+	e.cd = .05
+	var hp: float = t.player().hp
+	var broke := false
+	for i in 75:
+		Run.shield.merge({"t": .5, "age": 1.0, "ang": 0.0, "el": "earth"}, true)
+		await t.step(1)
+		if not broke and Run.FX.any(func(f): return f.type == "arrow" and f.tr.get("snapped", false)):
+			broke = true
+			await t.shot("mire-snap.png")
+	t.check(broke and t.player().hp >= hp, "it breaks on your shield")
 
 
 func _lurker(off: Vector2) -> Enemy:
@@ -166,8 +200,8 @@ func _film() -> void:
 	await _start()
 	t.main.hud.hide()
 	var n := 0
-	for id in ["lurker", "wisp", "archer"]:
-		var e := _foe(id, Vector2(150, -30))
+	for id in (["archer"] if OS.get_cmdline_user_args().has("bow") else ["lurker", "wisp", "archer"]):
+		var e := _foe(id, Vector2(150, -30) if id != "archer" else Vector2(260, -70))
 		e.aggro = true
 		e.sp = 0 if id != "lurker" else e.sp
 		e.cd = .7

@@ -68,6 +68,7 @@ var rotation_face := PI / 2
 var cast_at := -9.0
 var cast_len := 0.0
 var cast_ang := 0.0
+var cast_lead := 0.0      # (how long before it lands the archer lets go: MarshArt.nock)
 static var _tex := {}
 
 

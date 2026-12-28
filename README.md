@@ -338,7 +338,7 @@ Element milestones are written as effects that run when a spell of any form hits
 
 **Orbs made of what they are (v0.160).** In the air and where they burst, orbs are no longer pictures: fire has a tail that licks and opens in a ring of flame, water is a drop that trembles and goes on in a sheet, wind is a small whirl that hits like a wall, lightning crackles in thin threads and leaps in a crooked bolt, sand whirls in hundreds of grains, steam boils up in lumps, and stone, blade, seed and ice break into bits of their own. And your mage breathes while standing still, harder after a run.
 
-**The marsh's creatures (v0.161).** The mist wisp is a hand of mist that swings a lantern: it draws it back, throws you the light inside and has to wait for it to fill again. The bog lurker is a plant with teeth: as its mouth opens, a bigger one opens in the ground under you, teeth first, and shuts a second later; walk and it has you, dash and you are out. The frost archer lifts her bow, nocks, draws and lets go.
+**The marsh's creatures (v0.161).** The mist wisp is a hand of mist that swings a lantern: it draws it back, throws you the light inside and has to wait for it to fill again. The bog lurker is a plant with teeth: as its mouth opens, a bigger one opens in the ground under you, teeth first, and shuts a second later; walk and it has you, dash and you are out. The frost archer lifts her bow, nocks, draws and lets go, and her arrow flies along the line, on to the ground behind you or to pieces on your shield.
 
 ## Credits
 

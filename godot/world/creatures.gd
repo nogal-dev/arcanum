@@ -118,6 +118,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 		"wave":
 			Run.WV.append(Spells.wave({"team": "enemy", "x": e.x, "y": e.y, "dx": ca, "dy": sa, "max": range_ + 60, "w": 50.0, "el": a.el, "dmg": dmg * 1.2}))
 	if Run.TE.size() > said: e.cast_len = Run.TE[-1].total
+	if e.def.id == "archer" and Run.TE.size() > said: MarshArt.nock(e, Run.TE[-1], P)
 
 
 ## Telegraphs whose time is up land (resolveTele).
@@ -133,9 +134,11 @@ static func resolve_tele() -> void:
 		if Artifacts.branded != null: Artifacts.brand_land(t)
 		if t.kind == "line":
 			var hit := Hits.you_along(t.x, t.y, t.x2, t.y2, t.w) >= 0
-			Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
+			if not t.has("arrow"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
 			# A line attack coming from in front of your raised shield is blocked.
-			if hit and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""))
+			if hit and Run.shield_faces(t.x, t.y):
+				Combat.blocked(t.el, t.form, t.get("who", ""))
+				if t.has("arrow"): MarshArt.snap(t)
 			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
 			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 		elif t.kind == "ring":

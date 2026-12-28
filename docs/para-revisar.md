@@ -8,7 +8,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Para verlo:** en la marisma; al Fuego fatuo y al Arquero también te los cruzas en Rimewater.
 
-**Lo que decidí yo:** el Fuego fatuo avisa antes de lanzar (medio segundo de impulso; antes, nada); en el agua el cepo se hunde en vez de cubrirse de tierra; si paras el golpe con el escudo, la boca no se cierra sobre ti. Los daños son los de antes. He cambiado sus notas del bestiario.
+**Lo que decidí yo:** la flecha del Arquero vuela (v0.161.1) y pasa por donde estás justo cuando te da; el Fuego fatuo avisa antes de lanzar (medio segundo de impulso; antes, nada); en el agua el cepo se hunde en vez de cubrirse de tierra; si paras el golpe con el escudo, la boca no se cierra sobre ti. Los daños son los de antes. He cambiado sus notas del bestiario.
 
 **Lo que me deja dudas:** si te vas andando nada más ver los dientes puede que salgas; solo he probado la huida con un dash.
 

@@ -41,7 +41,7 @@ static func pose(e: Enemy) -> String:
 		"archer":
 			if ago < .14: return "reach"
 			if ago < .32: return "draw"
-			if ago < e.cast_len: return "attack"
+			if ago < e.cast_len - e.cast_lead: return "attack"
 			if ago < e.cast_len + .22 and e.cast_len > 0: return "loose"
 	if StoneArt.dazed(e): return "idle"
 	var v := e.velocity.length()
@@ -78,6 +78,69 @@ static func light(ci: CanvasItem, at: Vector2, r: float, v: Vector2) -> void:
 	ci.draw_circle(at, r + 1.2, Color("#2a5a70"), true, -1, true)
 	ci.draw_circle(at, r, Color("#c9f3fb"), true, -1, true)
 	ci.draw_circle(at - Vector2(1.4, 1.8), r * .6, Color.WHITE, true, -1, true)
+
+
+# ---------------------------------------------------------------- the archer's arrow
+
+const ARROW_SPEED := 1000.0
+const STUCK := .7      # how long it stays in the ground
+
+
+## She lets go a little before her shot lands, so that the arrow is passing where you stood just as it does.
+static func nock(e: Enemy, shot: Dictionary, whom: Body) -> void:
+	e.cast_lead = clampf((e.position.distance_to(whom.position) - 34) / ARROW_SPEED, .05, .33)
+	shot.arrow = true
+	var life: float = shot.total + Vector2(shot.x, shot.y).distance_to(Vector2(shot.x2, shot.y2)) / ARROW_SPEED + STUCK
+	Run.FX.append({"type": "arrow", "x": shot.x, "y": shot.y, "t": life, "life": life, "c": Color.WHITE, "el": "frost", "tr": shot, "from": shot.total - e.cast_lead, "k": StoneArt.big(e)})
+
+
+## It breaks on your shield.
+static func snap(shot: Dictionary) -> void:
+	var a := Vector2(shot.x, shot.y)
+	var at := Run.P.position - a.direction_to(Run.P.position) * 24
+	shot.merge({"x2": at.x, "y2": at.y, "snapped": true}, true)
+	OrbFX.burst("frost", at, (at - a).angle(), .6)
+
+
+static func arrow(ci: CanvasItem, f: Dictionary) -> void:
+	var s: Dictionary = f.tr
+	var a := Vector2(s.x, s.y)
+	var b := Vector2(s.x2, s.y2)
+	var d := (b - a).normalized()
+	var on: float = f.life - f.t - f.from
+	if on < 0: return
+	var start: float = 34.0 * f.k
+	var whole := a.distance_to(b)
+	var gone: float = minf(start + on * ARROW_SPEED, whole)
+	var tip := a + d * gone
+	var stuck: float = on - (whole - start) / ARROW_SPEED
+	var n := d.orthogonal()
+	var fade := 1.0
+	# the cold it leaves in the air: thin, and gone soon
+	var tail := maxf(start, start + (on - .15) * ARROW_SPEED)
+	if tail < gone - 14:
+		var back := a + d * tail
+		for q: Array in [[0.0, 3.6, .5], [-5.0, 1.4, .4], [5.0, 1.4, .4]]:
+			var end: Vector2 = tip - d * (12 + absf(q[0]) * 3) + n * q[0]
+			if (end - back).dot(d) > 6: ci.draw_colored_polygon(PackedVector2Array([back + n * q[0], end + n * q[1], end - n * q[1]]), Color(Color("#d9f4ff"), q[2]))
+	if stuck > 0 and s.get("snapped", false): return
+	if stuck > 0:
+		fade = 1 - smoothstep(STUCK * .55, STUCK, stuck)
+		n = n.rotated(sin(stuck * 70) * .12 * maxf(0, 1 - stuck * 5))
+		d = -n.orthogonal() if (-n.orthogonal()).dot(d) > 0 else n.orthogonal()
+	else: ci.draw_line(tip + Vector2(4, 9), tip + Vector2(4, 9) - d * 20 * f.k, Color(0, 0, 0, .25), 3)
+	ci.draw_set_transform_matrix(Transform2D(d, d.orthogonal(), tip) * Transform2D.IDENTITY.scaled(Vector2.ONE * f.k * 1.2))
+	var ink := Color(Color("#14181f"), fade)
+	ci.draw_line(Vector2(-21, 0), Vector2(-5, 0), ink, 3.6, true)
+	ci.draw_line(Vector2(-20, 0), Vector2(-5, 0), Color(Color("#f2f8fc"), fade), 1.7, true)
+	for side: float in [-1.0, 1.0]:      # (its feathers are ice as well)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(-15, side * .8), Vector2(-23, side * 4.4), Vector2(-21, side * .8)]), ink)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(-16.4, side * 1.0), Vector2(-21.4, side * 3.1), Vector2(-20.4, side * 1.0)]), Color(Color("#9fd8f0"), fade))
+	if stuck <= 0:
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(3, 0), Vector2(-7.4, 4), Vector2(-9, 0), Vector2(-7.4, -4)]), ink)
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(.6, 0), Vector2(-6.6, 2.6), Vector2(-7.6, 0)]), Color("#8fb9cc"))
+		ci.draw_colored_polygon(PackedVector2Array([Vector2(.6, 0), Vector2(-6.6, -2.6), Vector2(-7.6, 0)]), Color("#e4f6fd"))
+	ci.draw_set_transform(Vector2.ZERO)
 
 
 # ---------------------------------------------------------------- the mouth in the ground
