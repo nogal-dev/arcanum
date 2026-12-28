@@ -69,7 +69,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 Para tener contra qué estrellarlos aunque todos tus hechizos sean de ataque. **Del dueño:** cada cierto tiempo levantas una roca pequeña; no hace daño; si sale debajo de alguien, solo lo empuja; si lanzas a alguien contra ella, le duele, la roca se rompe y da también a los que tenga detrás.
 
-Propuesta de Claude, sin aprobar:
+Propuesta de Claude, **aprobada por el dueño ese mismo día; no se crea todavía,** porque puede haber varios distintos (abajo):
 
 - **Se usa con el botón de los artefactos** (solo uno de esos a la vez), donde apuntas, hasta cinco casillas. Cada doce segundos, sin tener que llenarla con golpes. Una roca a la vez, de una casilla; se deshace a los ocho segundos.
 - **El que choca,** el choque de siempre (5 o 7 %). **Los de detrás,** hasta casilla y media, uno medio (5 %) con los trozos. A jefes, la mitad.
@@ -77,6 +77,18 @@ Propuesta de Claude, sin aprobar:
 - **No quita sitio al muro ni a los hechizos que dejan pared:** esos son más grandes, aguantan tres choques o hacen algo más.
 - **Qué es: una esquirla del Coloso** de la cantera. Se recomponía solo cada vez que lo tirabas; cuando por fin se parte para siempre, un trozo pequeño sigue queriendo juntarse, y rueda él solo hasta tus botas. En el suelo, las piedras acuden a él y hacen una roca. Llega pronto, en la primera zona. En el cinturón, tiembla un poco cuando está lista.
 - **Lo que hay que mirar:** la cantera ya da tres artefactos (canario, latido y plomada).
+
+### Más artefactos así (ideas del dueño, 28 de diciembre; para tenerlas en cuenta, sin diseñar)
+
+**La idea:** algunos artefactos pueden ser una herramienta pequeña para pelear, con la que los elementos juegan, cuando la cosa no da para un hechizo ni para uno único. No gastan un hueco de hechizo.
+
+| De qué | Choque | Con otros elementos |
+|---|---|---|
+| **Roca** (la esquirla, arriba) | Grande; se rompe y da a los de detrás | |
+| **Planta,** unas raíces | Medio | Se pueden quemar |
+| **Metal** | Fuerte; no estalla hacia atrás | Con fuego se pone al rojo, y estrellarse ahí duele algo más |
+
+**Ocurrencias de Claude, por ver:** el metal ya atrae el haz de rayo (`haces.md`); uno de hielo que, con fuego, deja un charco, y el charco también lleva el rayo. Como los de botón van de uno en uno, elegir cuál llevas es parte de la gracia. Cada uno saldrá de su propia historia cuando haya un sitio que lo pida: no se hacen todos por hacer la colección, que los artefactos tienen que ser pocos.
 
 ## En las novas
 
