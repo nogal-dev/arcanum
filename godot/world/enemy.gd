@@ -92,11 +92,12 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	e.tier = t
 	if ForgeFoes.is_it(e): e.r = ForgeFoes.feet(e)
 	if WaterFoes.is_it(e): WaterFoes.born(e)
+	if Hunts.is_it(e): e.r = d.r
 	e.lvl = level
 	e.cd = 1 + Run.rand() * 1.5
 	e.hx = at.x
 	e.hy = at.y
-	e.ename = d.name + (" (elite)" if t == "elite" else "")
+	e.ename = d.name + (" (elite)" if t == "elite" and not Hunts.is_it(e) else "")
 	e.dmg = d.dmg * dmg_mul
 	return e
 
@@ -169,7 +170,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 func shown_name() -> String:
 	if Witch.is_it(self) and Witch.named(): return tr(WitchWords.NAME)
 	if Nest.is_it(self) and Nest.named(): return tr(NestWords.NAME)
-	return tr("{name} (elite)").format({"name": tr(def.name)}) if tier == "elite" else tr(def.name)
+	return tr("{name} (elite)").format({"name": tr(def.name)}) if tier == "elite" and not Hunts.is_it(self) else tr(def.name)
 
 
 func _process(_dt: float) -> void: queue_redraw()
@@ -202,6 +203,7 @@ func _draw_it() -> void:
 	if Porter.is_it(self): return PorterArt.draw_it(self)
 	if ArchiveMaster.is_it(self): return ArchiveMaster.draw_it(self)
 	if def.id == "minegolem": return DeepSouth.draw_golem(self)
+	if Hunts.is_it(self): return HuntArt.draw_it(self)
 	if StoneArt.is_it(self): return StoneArt.draw_it(self)
 	var atks: Array = def.attacks
 	var a: Dictionary = atks[atk_idx % atks.size()]

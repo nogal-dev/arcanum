@@ -61,7 +61,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	if Forge.is_mother(t): m *= ForgeData.TAKES[Forge.temper()]
 	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
 	if ArchiveMaster.is_it(t): m *= ArchiveMaster.takes()
-	if t is Enemy: m *= Nest.takes(t)
+	if t is Enemy: m *= Nest.takes(t) * Hunts.takes(t)
 	if Lamps.is_sip(t): m *= Lamps.takes(t)
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
@@ -442,6 +442,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		return
 	Bestiary.struck(e, el)
 	Artifacts.struck(e, el)
+	Hunts.struck(e, el, String(opts.get("form", "")))
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return

@@ -18,14 +18,14 @@ static func rec(id: String) -> Dictionary: return Save.d.beasts.get(id, {})
 ## What you know of its size (SizeData): 0 nothing, 1 by eye, 2 how tall and wide, 3 all of it. Of those there is only one of, one is enough.
 static func sized(id: String) -> int:
 	var n := int(rec(id).get("n", 0)) + int(rec(id).get("held", 0))
-	if n > 0 and (tier(id) == "boss" or BestiaryData.ONCE.has(id)): return 3
+	if n > 0 and (tier(id) == "boss" or BestiaryData.ONCE.has(id) or BestiaryData.HUNTED.has(id)): return 3
 	var need: Array = SizeData.TIMES_FEWER.get(id, SizeData.TIMES)
 	return 0 if n <= 0 else 1 if n < need[0] else 2 if n < need[1] else 3
 
 
 ## "boss" for the masters and guardians, "elite" for a camp's chief (always one), else "normal".
 static func tier(id: String) -> String:
-	return "boss" if BestiaryData.GUARDIANS.has(id) or BestiaryData.MASTERS.has(id) or id == "gulp" else "elite" if id == "chief" else "normal"
+	return "boss" if BestiaryData.GUARDIANS.has(id) or BestiaryData.MASTERS.has(id) or id == "gulp" else "elite" if id == "chief" or BestiaryData.HUNTED.has(id) else "normal"
 
 
 # ---------- places ----------

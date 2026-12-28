@@ -4,6 +4,13 @@ class_name TreasureArt
 static func draw(ci: CanvasItem, id: String, c: Vector2, k: float) -> void:
 	ci.draw_set_transform(c, 0, Vector2.ONE * k)
 	match id:
+		"splinter":
+			var beat := maxf(0, 1 - fposmod(Time.get_ticks_msec() / 1000.0, 6.0) / .6)
+			for i in 4: ci.draw_arc(Vector2(0, -6), 58 + i * 9, 0, TAU, 40, Color("#8fdcff", .22 * beat * (1 - i * .2)), 5, true)
+			ci.draw_colored_polygon(PackedVector2Array([Vector2(-14, -96), Vector2(26, -30), Vector2(12, 90), Vector2(-30, 18)]), Color("#143a5c"))
+			ci.draw_colored_polygon(PackedVector2Array([Vector2(-12, -86), Vector2(20, -28), Vector2(9, 78), Vector2(-24, 16)]), Color("#4fa8de").lerp(Color("#c8f2ff"), beat))
+			ci.draw_colored_polygon(PackedVector2Array([Vector2(-12, -86), Vector2(2, -20), Vector2(-4, 40), Vector2(-24, 16)]), Color("#a8e2fa"))
+			ci.draw_line(Vector2(3, -52), Vector2(12, -26), Color("#f2fdff"), 4, true)
 		"knife":
 			ci.draw_colored_polygon(PackedVector2Array([Vector2(-92, 45), Vector2(-60, 13), Vector2(2, -22), Vector2(15, 0), Vector2(-52, 37)]), Color("#221a14"))
 			ci.draw_colored_polygon(PackedVector2Array([Vector2(-85, 41), Vector2(-58, 17), Vector2(4, -18), Vector2(12, -2), Vector2(-54, 33)]), Color("#9aa1a6"))

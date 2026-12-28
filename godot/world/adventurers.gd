@@ -50,6 +50,8 @@ static func _can(id: String) -> bool:
 	if d.mine.has(id) or id == "corwen" and d.dead: return false
 	if j.has("when") and not Save.d.get("went", []).has(j.when) and Save.d.zone != j.when: return false
 	if j.has("after") and _paid() < int(j.after): return false
+	if j.get("rank", "D") == "C" and d.badge == "D" or j.has("met") and not Save.d.beasts.has(j.met): return false
+	if id == "ember" and Spill.lost("camp"): return false
 	if not d.done.has(id): return true
 	return not j.get("once", false) and today() - int(d.done[id][1]) >= AdventurerData.REST
 
@@ -89,6 +91,7 @@ static func notices() -> Array:
 static func bars(id: String) -> String:
 	if not AdventurerData.JOBS.has(id): return AdventurerWords.RANK_C if AdventurerData.ABOVE.has(id) else "-"
 	if badge() == "" or refused(): return AdventurerWords.NO_RANK
+	if job(id).get("rank", "D") == "C" and badge() == "D": return AdventurerWords.RANK_C
 	if _d().mine.size() >= AdventurerData.HOLDS: return AdventurerWords.FULL
 	if job(id).kind == "carry" and parcel() != "": return AdventurerWords.ONE_PARCEL
 	return ""
@@ -111,6 +114,10 @@ static func take(id: String) -> void:
 static func parcel() -> String:
 	for id in _of("mine", {}): if job(id).kind == "carry" and active(id): return id
 	return ""
+
+
+## Is it on your back already? (The coal and the ice are fetched first: HuntData.LOADS.)
+static func loaded() -> bool: return parcel() != "" and (not HuntData.LOADS.has(parcel()) or mine(parcel()).has("k"))
 
 
 ## All your papers are one page of the journal: it waits to be paid as soon as one of them does.
@@ -144,6 +151,8 @@ static func _shut(id: String) -> void:
 
 static func pay_of(id: String) -> int:
 	var j := job(id)
+	if j.kind == "hunt": return int(j.alive if mine(id).get("how", "") == "alive" else j.pay)
+	if id == "iceblock": return roundi(float(j.pay) * maxf(.3, float(mine(id).get("k", 1.0))))
 	return roundi(float(j.pay) * float(mine(id).get("n", j.breaks)) / float(j.breaks)) if j.has("breaks") else int(j.pay)
 
 
@@ -163,6 +172,10 @@ static func step(id: String) -> String:
 	if m.state == "back": return W.SHORT_BACK
 	if m.get("quiet", false): return W.SHORT_RAG
 	if m.get("led", false): return W.SHORT_LEAD
+	if HuntData.LOADS.has(id) and not m.has("k"): return HuntWords.SHORT_FROM[id]
+	if id == "heap" and Hunts.on() and Hunts.w.lead: return HuntWords.SHORT_LEAD
+	if id == "iron" and Hunts.cold(): return HuntWords.SHORT_COLD
+	if HuntWords.SHORT.has(id): return HuntWords.SHORT[id]
 	return W.CORWEN_WHERE[where(id).zone] if id == "corwen" else W.SHORT[id]
 
 
@@ -178,6 +191,7 @@ static func notes(id: String) -> Array:
 		if d.rope: out.append([W.NOTE_ROPE if d.garrod in ["", "offer", "kept"] else W.NOTE_ROPE_OUT if d.garrod == "out" else W.NOTE_ROPE_KEPT, d.garrod in ["out", "paid"]])
 		if d.ros == "told" and _known(): out.append([W.NOTE_ROS_TOLD, true])
 		elif d.ros != "" or mine("roswitha").get("met", false): out.append([W.NOTE_ROS, true])
+		out += Hunts.notes()
 	return out
 
 
@@ -188,6 +202,7 @@ static func _known() -> bool: return _d().ros == "told" and Save.d.played - floa
 
 static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {}
+	Hunts.clear()
 	var D := AdventurerData
 	var there := []
 	for id in _of("mine", {}):
@@ -196,7 +211,8 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {"world": world, "zone": zone, "t": 0.0, "pack": {}, "people": {}, "call": 2.0, "buzz": 0.0, "sting": 0, "sting_t": 0.0, "blow": -9.0, "say_t": 99.0, "stay": false, "hum": 0}
 	if zone.id == D.PIT: _pit(zone)
 	for id in there:
-		if job(id).kind == "clear":
+		if job(id).kind == "hunt": Hunts.lay(world, zone, id)
+		elif job(id).kind == "clear":
 			if not mine(id).get("quiet", false): _spawn(id)
 		elif id != "wenzel": _put(id)
 	var v := Adventurers.new()
@@ -335,6 +351,8 @@ static func update(dt: float) -> void:
 	if w.has("gates"): _pit_update(dt)
 	if w.people.has("corwen"): _corwen(dt)
 	if parcel() != "" and job(parcel()).get("bees", false): _bees(dt)
+	Hunts.update(dt)
+	if HuntData.LOADS.has(parcel()) and loaded(): Hunts.carry(parcel(), dt)
 
 
 ## Corwen shouts until you find him; then he comes along, and says goodbye at the road.
@@ -382,6 +400,7 @@ static func calls() -> Array: return [w.people.corwen] if on() and w.people.has(
 
 
 static func fell(e: Enemy) -> void:
+	Hunts.fell(e)
 	if not on() or not e.has_meta("adv"): return
 	var id: String = e.get_meta("adv")
 	if not w.pack.has(id): return
@@ -395,6 +414,9 @@ static func fell(e: Enemy) -> void:
 ## A blow has got to you: something in the parcel too (Combat.hit_player).
 static func struck() -> void:
 	var id := parcel()
+	if HuntData.LOADS.has(id) and loaded() and not w.is_empty() and w.t - float(w.blow) >= AdventurerData.BLOW:
+		w.blow = w.t
+		return Hunts.jolt(id, -HuntData.LOADS[id].blow)
 	if id == "" or not job(id).has("breaks") or w.is_empty() or w.t - float(w.blow) < AdventurerData.BLOW: return
 	var m: Dictionary = _d().mine[id]
 	if int(m.n) <= 0: return
@@ -436,18 +458,24 @@ static func near(p: Vector2) -> String:
 			for i in 3: if not w.gates[i].open and p.distance_to(gate_at(i)) < D.BY_GATE: return "adv:gate-%d" % i
 		return ""
 	for id in _d().mine:
-		if not active(id) or job(id).kind == "carry" or where(id).zone != w.zone.id: continue
+		if HuntData.LOADS.has(id) and active(id) and HuntData.LOADS[id].zone == w.zone.id and not mine(id).has("k") and p.distance_to(sq(HuntData.LOADS[id].at)) < HuntData.BY_LOAD: return "adv:load_" + id
+		if not active(id) or where(id).zone != w.zone.id: continue
+		if job(id).kind in ["carry", "hunt"]: continue
 		if job(id).kind == "clear":
 			if p.distance_to(sq(job(id).rag)) < D.BY_RAG: return "adv:rag-" + id
 		elif id == "wenzel":
 			if p.distance_to(sq(job(id).at)) < D.BY_HIM: return "adv:wenzel"
 		elif w.people.has(id) and w.people[id].standing() and w.people[id].mind == "stay" and p.distance_to(w.people[id].position) < D.BY_HIM: return "adv:" + id
-	return ""
+	return Hunts.near(p)
 
 
 ## Returns what there is to talk to, if it opens a talk.
 static func use(what: String) -> String:
 	var k := what.get_slice(":", 1)
+	if k.begins_with("load_"):
+		Hunts.load_up(k.trim_prefix("load_"))
+		return ""
+	if k in ["pull", "catch", "free"] or k.begins_with("sign-"): return Hunts.use(k)
 	if k == "board":
 		deal()
 		Run.front_now = "board"
@@ -492,7 +520,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha"}.get(what, "")
+	var id: String = {"clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
 	if id != "": take(id)
 	if what == "rope":
 		take("wenzel")
@@ -503,6 +531,18 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.ros_at = -9e9
 	if what == "house": return world.enter_zone("capgate", Vector2(2025, 3520))
 	if what in ["trial", "badge"]: return world.enter_zone(AdventurerData.PIT, sq([15, 19]))
+	if job(id).get("kind", "") == "hunt":
+		if job(id).has("met") and not Save.d.beasts.has(job(id).met): Bestiary._open(job(id).met, job(id).zone)
+		for k in ["hunts"]: d.erase(k)
+		var from := sq(Hunts.place(id).trail[0])
+		world.enter_zone(job(id).zone, from)
+		Run.P.position = _free(from + Vector2(0, 70), 16)
+		return
+	if HuntData.LOADS.has(id):
+		var by := sq(HuntData.LOADS[id].at)
+		world.enter_zone(HuntData.LOADS[id].zone, by)
+		Run.P.position = _free(by + Vector2(0, 60), 16)
+		return
 	if id == "" or job(id).kind == "carry": return world.enter_zone(AdventurerData.HALL, sq([12.5, 6]))
 	var at := sq(where(id).at if where(id).has("at") else job(id).rag)
 	world.enter_zone(where(id).zone, at)

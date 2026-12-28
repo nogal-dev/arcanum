@@ -37,7 +37,9 @@ func _lay() -> void:
 		if d.took.has(all[i]) or d.gone.has(all[i]): _nails.append(D_AT[i])
 		else: spots[all[i]] = Rect2(D_AT[i] - Vector2(125, 160), Vector2(250, 320))
 	for i in 2: spots[Adventurers.notices()[i]] = Rect2(NOTE_AT[i] - Vector2(107, 85), Vector2(215, 170))
-	for i in 2: spots[AdventurerData.ABOVE[i]] = Rect2(C_AT[i] - Vector2(125, 160), Vector2(250, 320))
+	for i in 2:
+		if d.mine.has(AdventurerData.ABOVE[i]) or d.done.has(AdventurerData.ABOVE[i]): _nails.append(C_AT[i])
+		else: spots[AdventurerData.ABOVE[i]] = Rect2(C_AT[i] - Vector2(125, 160), Vector2(250, 320))
 	for i in 3: spots["folded-" + HIGH[i]] = Rect2(X_AT[i] - Vector2(75, 100), Vector2(150, 200))
 
 
@@ -166,7 +168,7 @@ func _big() -> void:
 		_figure(big, Rect2(-190, y - 18, 380, 236))
 		y += 236
 	else: y += 30
-	var said := T(p[1])
+	var said := T(HuntWords.PAPER_COLD if big == "iron" and Hunts.cold() else p[1])
 	if big == "corwen": said += " " + T(AdventurerWords.CORWEN_LAST[Adventurers.where("corwen").zone])
 	y = _lines(said, Vector2(0, y + 22), 640, 34, Look.BODY, INK_, 9, false)
 	if p[2] != "": _right("— " + T(p[2]), y + 26, 31, Look.BODY_ITALIC, PALE)
@@ -177,7 +179,7 @@ func _big() -> void:
 	_left(where, 372, 34, Look.BODY_BOLD, INK_)
 	if AdventurerData.JOBS.has(big):
 		var each: bool = AdventurerData.JOBS[big].has("breaks")
-		_left(T(AdventurerWords.PAY_EACH if each else AdventurerWords.PAY).format({"c": Purse.say(AdventurerData.JOBS[big].pay)}), 414, 32, Look.BODY, Color("#7a4a12"))
+		_left(T(AdventurerWords.PAY_HUNT if AdventurerData.JOBS[big].kind == "hunt" else AdventurerWords.PAY_EACH if each or big == "iceblock" else AdventurerWords.PAY).format({"c": Purse.say(AdventurerData.JOBS[big].pay)}), 414, 32, Look.BODY, Color("#7a4a12"))
 	_of_rank(big, Vector2(268, 372), 1.15)
 	draw_set_transform(Vector2.ZERO)
 
@@ -267,6 +269,33 @@ func _figure(id: String, r: Rect2) -> void:
 			draw_line(c + Vector2(4, -18) * k, c + Vector2(-6, 48) * k, Color(ch, .5), 5 * k, true)
 			for q in [Vector2(-18, -18), Vector2(14, 20)]: draw_circle(c + q * k, 5 * k, ch)
 			draw_line(c + Vector2(-18, -18) * k, c + Vector2(14, 20) * k, ch, 2 * k, true)
+		"ember":       # a pot with a light in it
+			_oval(c + Vector2(0, 8) * k, Vector2(44, 34) * k, ch, 4 * k)
+			_oval(c + Vector2(0, -14) * k, Vector2(32, 9) * k, ch, 3 * k)
+			draw_circle(c + Vector2(0, -15) * k, 5 * k, ch)
+			for i in 5: draw_line(c + Vector2((i - 2) * 13, -30) * k, c + Vector2((i - 2) * 19, -50) * k, ch, 3 * k, true)
+		"iceblock":
+			var bk := [Vector2(-46, -16), Vector2(6, -34), Vector2(50, -18), Vector2(50, 26), Vector2(-4, 46), Vector2(-46, 26)]
+			draw_polyline(PackedVector2Array((bk + [bk[0]]).map(func(q): return c + q * k)), ch, 3.4 * k, true)
+			draw_polyline(PackedVector2Array([c + bk[0] * k, c + Vector2(-2, 2) * k, c + bk[2] * k]), ch, 3 * k, true)
+			draw_line(c + Vector2(-2, 2) * k, c + bk[4] * k, ch, 3 * k, true)
+			for i in 3: _oval(c + Vector2(-30 + i * 30, 54) * k, Vector2(3, 5) * k, ch, 2.4 * k)
+		"iron":        # a lizard as whoever ran from it remembers it, and the axe
+			draw_polyline(PackedVector2Array([c + Vector2(88, 30) * k, c + Vector2(58, 4) * k, c + Vector2(30, 10) * k, c + Vector2(-34, 12) * k, c + Vector2(-60, 4) * k, c + Vector2(-86, 6) * k, c + Vector2(-88, -8) * k, c + Vector2(-62, -20) * k, c + Vector2(-30, -26) * k, c + Vector2(30, -20) * k, c + Vector2(62, -10) * k, c + Vector2(88, 30) * k]), ch, 3.6 * k, true)
+			draw_circle(c + Vector2(-66, -9) * k, 3.6 * k, ch)
+			for i in 4: draw_polyline(PackedVector2Array([c + Vector2(-86 + i * 8, 6) * k, c + Vector2(-82 + i * 8, 13) * k, c + Vector2(-78 + i * 8, 6) * k]), ch, 2.4 * k, true)
+			for x: float in [-34, -14, 18, 36]: draw_polyline(PackedVector2Array([c + Vector2(x, 10) * k, c + Vector2(x - 6, 34) * k, c + Vector2(x - 16, 36) * k]), ch, 3.4 * k, true)
+			for i in 7: draw_line(c + Vector2(-26 + i * 10, -22) * k, c + Vector2(-32 + i * 10, 6) * k, Color(ch, .4), 2.2 * k, true)
+			draw_line(c + Vector2(54, -52) * k, c + Vector2(74, -30) * k, ch, 3.6 * k, true)
+			draw_polyline(PackedVector2Array([c + Vector2(46, -50) * k, c + Vector2(60, -60) * k, c + Vector2(66, -48) * k, c + Vector2(54, -44) * k]), ch, 3 * k, true)
+		"beats":       # a stick man with claws, and rings out of its chest
+			for i in 4: _oval(c + Vector2(0, 2) * k, Vector2(16 + i * 22, 12 + i * 15) * k, Color(ch, .8 - i * .18), 2.6 * k)
+			draw_polyline(PackedVector2Array([c + Vector2(-16, 50) * k, c + Vector2(-8, 22) * k, c + Vector2(0, -22) * k, c + Vector2(8, 22) * k, c + Vector2(16, 50) * k]), ch, 4 * k, true)
+			for m in [-1, 1]:
+				draw_polyline(PackedVector2Array([c + Vector2(0, -14) * k, c + Vector2(m * 28, -8) * k, c + Vector2(m * 40, -32) * k]), ch, 4 * k, true)
+				for i in 3: draw_line(c + Vector2(m * 40, -32) * k, c + Vector2(m * (32 + i * 10), -46 + absf(i - 1) * 4) * k, ch, 2.4 * k, true)
+			draw_polyline(PackedVector2Array([c + Vector2(-12, -30) * k, c + Vector2(-7, -52) * k, c + Vector2(0, -38) * k, c + Vector2(7, -52) * k, c + Vector2(12, -30) * k, c + Vector2(0, -22) * k, c + Vector2(-12, -30) * k]), ch, 3 * k, true)
+			draw_circle(c + Vector2(0, 2) * k, 5.4 * k, ch)
 		"heap":        # what she saw: a big thing with a hole where the stone went
 			for i in 40:
 				var a := TAU * i / 40.0

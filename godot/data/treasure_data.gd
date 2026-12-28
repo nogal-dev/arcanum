@@ -23,6 +23,9 @@ const ITEMS := {
 		"looks": "\"Hala: this is for the capital. A year's lodging, and the school for your magic. Don't thank me and don't argue. I'm telling you at supper on Sunday, and I want to see your face. Your father.\"",
 		"later": [["rime:halla", "It is for Halla. The water came before Sunday."]],
 		"buy": {}},
+	"splinter": {"name": "A splinter of ice that beats", "c": "#9fe6ff", "from": "Out of the chest of the one that beat, in Rimewater.",
+		"looks": "The size of your hand, blue, and it doesn't melt. Every six seconds it gives a small knock, like somebody at a door who doesn't want to be a nuisance.", "later": [],
+		"buy": {"weigher": [35, "Thirty-five. It moved on the scales. I'd rather it hadn't."]}},
 }
 const BUYS := {"odo": "Would you buy something I've found?", "weigher": "What would you give me for this?"}
 const NO := {"odo": "I can't sell that to anybody. Keep it.", "weigher": "Paper weighs nothing. That stays with you."}

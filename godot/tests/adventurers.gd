@@ -390,7 +390,7 @@ func _told() -> void:
 func _spots() -> void:
 	for id in D.JOBS:
 		var j: Dictionary = D.JOBS[id]
-		if j.kind == "carry": continue
+		if j.kind in ["carry", "hunt"]: continue
 		for s in j.get("spots", [j]):
 			await t.main.world.enter_zone(s.zone, Adventurers.sq(s.at if s.has("at") else s.rag))
 			await t.step(3)

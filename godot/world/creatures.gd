@@ -95,6 +95,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
 				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "light"}, true)
 			elif ForgeFoes.is_it(e): ForgeFoes.spat(e, Run.PR[-1], ang, P, sp)
+			elif Hunts.is_it(e): Hunts.spat(e, Run.PR[-1], ang, P, sp)
 		"lance":
 			var len := range_ + 40
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})
@@ -301,6 +302,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if Nest.mind(e, dt, zone): continue
 		# those of the mud before the lighthouse, that go to any light of yours (v0.127)
 		if Beacon.drawn(e, dt, zone): continue
+		# what the adventurers are after (v0.170)
+		if Hunts.mind(e, dt, zone): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
 		if not e.aggro and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) * (ArtifactData.DARK_NEAR if Artifacts.dark() else 1.0) * Peaks.notices(e.position) and Q.hp > 0 \
 				and absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) < PeaksData.TOO_HIGH:

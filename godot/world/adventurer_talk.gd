@@ -13,6 +13,7 @@ static func _next(box: Dictionary, reopen: Callable) -> void:
 
 
 static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
+	if id.begins_with("adv:sign-"): return Quests._say({"name": HuntWords.SIGN_NAME, "role": "", "c": "#d8c8a0"}, T(Hunts.sign_text(int(id.get_slice("-", 1)))), [_bye(close, HuntWords.GO_ON)])
 	if id == "adv:corwen": return _corwen(Adventurers.npc("corwen"), close, reopen)
 	if id == "adv:wenzel": return _wenzel(close)
 	if id == "adv:roswitha": return _roswitha(Adventurers.npc("roswitha"), close, reopen)
@@ -27,7 +28,7 @@ static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 		"lisbet": return _lisbet(n, close, reopen)
 		"garrod": return _garrod(n, close, reopen)
 	var p := Adventurers.parcel()
-	if p != "" and Adventurers.job(p).to == id: return _parcel(p, n, close)
+	if p != "" and Adventurers.loaded() and Adventurers.job(p).to == id: return _parcel(p, n, close)
 	return {}
 
 
@@ -126,6 +127,9 @@ static func _paid(id: String, n: Dictionary, close: Callable, reopen: Callable) 
 			_next(Quests._say(n, T(W.O_ROS_TOLD).format({"c": c}), ok), reopen)}])
 	var said := W.O_CLEAR
 	if id == "corwen": said = W.O_CORWEN
+	elif HuntWords.O.has(id): said = HuntWords.O[id][1 if m.get("how", "") == "alive" else 0]
+	elif id == "ember": said = HuntWords.O_EMBER
+	elif id == "iceblock": said = HuntWords.O_ICE_LITTLE if m.k < .4 else HuntWords.O_ICE
 	elif Adventurers.job(id).has("bees"): said = W.O_BEES
 	elif Adventurers.job(id).has("breaks"): said = W.O_CARRY if m.n == Adventurers.job(id).breaks else W.O_SOME if m.n > 0 else W.O_NOTHING
 	_give(id, pay)
@@ -184,6 +188,10 @@ static func _garrod(n: Dictionary, close: Callable, reopen: Callable) -> Diction
 static func _parcel(p: String, n: Dictionary, close: Callable) -> Dictionary:
 	var m := Adventurers.mine(p)
 	var j := Adventurers.job(p)
+	if HuntData.LOADS.has(p):
+		return Quests._say(n, T(HuntWords.TO.ysolde_little if p == "iceblock" and m.k < .4 else HuntWords.TO[n.id]), [{"label": T(W.LEFT if p == "ember" else HuntWords.LEFT_ICE), "fn": func():
+			Adventurers._back(p, W.GIVEN)
+			close.call()}, _bye(close, "Not now")])
 	var whole: bool = not j.has("breaks") or int(m.n) == int(j.breaks)
 	var said: String = W.TO[n.id][0 if whole else 1] if whole or int(m.n) > 0 else W.NOTHING_LEFT
 	return Quests._say(n, T(said), [{"label": T(W.LEFT), "fn": func():

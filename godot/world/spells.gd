@@ -95,6 +95,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var el: String = slot.el
 	var form: String = slot.form
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
+	Hunts.cast(el)
 	Run.gem_el = el
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)

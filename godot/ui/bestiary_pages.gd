@@ -139,6 +139,7 @@ static func portrait(c: CanvasItem, id: String, box: Rect2, k: int) -> void:
 			var hw := sqrt(maxf(0, 1 - y * y)) * r * g.randf_range(.86, 1.08)
 			c.draw_line(at + Vector2(-hw, y * r + r * .1), at + Vector2(hw, y * r - r * .1), Color(INKC, .42), r * .07, true)
 		return
+	if id in ["beatling", "heap"]: return HuntArt.page(c, id, at, minf(box.size.x, box.size.y) / 2)
 	if k == Bestiary.UNDERSTOOD: c.draw_circle(at, r, Color(Color(d.c), .85), true, -1, true)
 	else:
 		for i in 9:
@@ -163,7 +164,7 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 ## Creatures the Cartographer has drawn from above.
 const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
 	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack",
-	"imp": "foes/forge/page-imp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem",
+	"imp": "foes/forge/page-imp", "ironimp": "foes/forge/page-ironimp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem",
 	"inkling": "foes/water/page-inkling", "paperfrog": "foes/water/page-paperfrog", "penfish": "foes/water/page-penfish", "scrollsnake": "foes/water/page-scrollsnake", "octoreader": "foes/water/page-octoreader", "inkcrab": "foes/water/page-inkcrab", "droplet": "foes/water/page-droplet", "eelstrike": "foes/water/page-eelstrike", "jelly": "foes/water/page-jelly"}      # (these, from above until they have a portrait)
 ## Their portraits, from the front. The files are all on one same frame, for the drawing beside you (BeastBeside); here each fills its card.
 const FRONTS := ["pebble", "spiker", "brute", "quaker"]
@@ -199,7 +200,8 @@ static func _plate(id: String, k: int) -> Control:
 	# (in Spanish, a creature is feminine and an outlaw is not)
 	cap = T(cap + "~p" if Bestiary.def_of(id).has("person") else cap)
 	c.draw.connect(func():
-		c.draw_set_transform(Vector2(Kit.px(95), Kit.px(94)), deg_to_rad(-1.6))
+		HuntArt.askew = Transform2D(deg_to_rad(-1.6), Vector2(Kit.px(95), Kit.px(94)))
+		c.draw_set_transform_matrix(HuntArt.askew)
 		var r := Rect2(-Vector2(Kit.px(88), Kit.px(84)), Vector2(Kit.px(176), Kit.px(168)))
 		c.draw_rect(Rect2(r.position + Vector2(0, 2), r.size), Color(.42, .29, .13, .33))
 		c.draw_rect(r, PAPER)
@@ -207,6 +209,7 @@ static func _plate(id: String, k: int) -> Control:
 		# (the tape stays above the drawing, never over a head)
 		portrait(c, id, Rect2(r.position + Vector2(Kit.px(12), Kit.px(16)), r.size - Vector2(Kit.px(24), Kit.px(26))), k)
 		if k == Bestiary.UNDERSTOOD: _seal(c, r.end - Vector2(9, 9))
+		HuntArt.askew = Transform2D()
 		c.draw_set_transform(Vector2(Kit.px(95), Kit.px(9)), deg_to_rad(-5))
 		c.draw_rect(Rect2(-Kit.px(28), -Kit.px(8), Kit.px(56), Kit.px(16)), Color("#e8dcb8dd"))
 		c.draw_set_transform(Vector2.ZERO)
@@ -221,7 +224,7 @@ static func _beast_page(b: Book, id: String) -> Control:
 	var k := Bestiary.stage(id)
 	var tier := Bestiary.tier(id)
 	var person := d.has("person")
-	var once := BestiaryData.ONCE.has(id)
+	var once := BestiaryData.ONCE.has(id) or BestiaryData.HUNTED.has(id)
 	var v := BookPages.page([_head(id, k)])
 
 	# what it does to you
@@ -278,7 +281,7 @@ static func _beast_page(b: Book, id: String) -> Control:
 	if k == Bestiary.UNDERSTOOD:
 		v.add_child(Kit.gap(2))
 		var got := Bestiary.lessons(id)
-		if once: v.add_child(BookPages.hint(T("The lamps burn again, and none have come up since.")))
+		if BestiaryData.ONCE.has(id): v.add_child(BookPages.hint(T("The lamps burn again, and none have come up since.")))
 		elif got.is_empty() or Bestiary.gain_of(id) <= 0: v.add_child(BookPages.hint(T("Now you see its attacks coming.")))
 		else: v.add_child(BookPages.hint(T("It taught you {what}, and now you see its attacks coming.").format({"what": Bestiary.names_of(got)})))
 	return v
@@ -365,6 +368,7 @@ static func _where(id: String) -> String:
 	var names := ", ".join(ps.map(Bestiary.place_name))
 	if BestiaryData.MASTERS.has(id): return names + " · " + T("master of the dungeon")
 	if BestiaryData.GUARDIANS.has(id): return names + " · " + T("guards the way")
+	if BestiaryData.HUNTED.has(id): return T("There was only one: {places}").format({"places": names})
 	if BestiaryData.ONCE.has(id): return T("Came up one night: {places}").format({"places": names})
 	return T("Lives in {places}").format({"places": names})
 

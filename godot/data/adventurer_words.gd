@@ -16,7 +16,11 @@ const PAPERS := {
 	"corwen": ["Corwen is lost again", "He went out to draw a map. He has a bag of ink and no sense of where he is. If you hear somebody shouting that he isn't lost, that's him. Bring him to the road.", "O., for the guild", ""],
 	"wenzel": ["Wenzel, rank D", "Went up for hawks' eggs by the frozen gully with Garrod, eleven days ago. Garrod came back. Wenzel's chair is by the window.", "The master of the house", "Galecrag"],
 	"roswitha": ["My wife is lost", "Roswitha. A wool hat in any weather, and one arm badly set. She isn't well and doesn't know what she says. She was seen on the road to the salt. I only want to be told where she is.", "A. Thole, chandler", "Saltmarsh"],
-	"heap": ["The Heap", "Big as a barn, in the marsh, by night. I threw a stone at it and it opened round the stone and shut again. Rank C or don't bother.", "Seen by Lisbet", "Saltmarsh"],
+	"ember": ["A live coal", "The brazier at the gate has gone out, and it was always lit from the ash gatherers' fire. From theirs, not from any fire. Don't run with it.", "Harl, at the gate", "Hollowmere"],
+	"iceblock": ["Ice, for a fever", "I have a carter upstairs who is burning up. The well's water isn't cold enough. A block from the ice quarry, already paid for, and don't dawdle: it won't wait for you.", "Ysolde", "Hollowmere"],
+	"iron": ["The iron salamander", "It sat on my campfire and I broke my axe on it. It wasn't that size, nor made of that. It came along the bank of the river of lava.", "A charcoal burner", "Cinder Road"],
+	"beats": ["The one that beats", "I went to look at my snares and my wet gloves froze on my hands. Then it stopped. Then again. It has a light in its chest. It had been eating the blocks at the ice quarry.", "Anders, who lays snares", "Rimewater"],
+	"heap": ["The Heap", "Big as a barn, in the marsh, coming in from the mud. I threw a stone at it and it opened round the stone and shut again. Rank C or don't bother.", "Seen by Lisbet", "Saltmarsh"],
 	"deaf": ["The Deaf One", "Stone, long, under the quarry. It doesn't see and it doesn't hear, and it knows where you put your feet. For whoever wants to go up to C. Not alone.", "The master of the house", "Greystone Quarry"],
 	"nails": ["To whoever takes the nails", "I count them. Every night. I am missing eleven.", "O.", ""],
 	"boot": ["Found: one boot", "Left foot. In the second pit cell. There is still some foot. Ask at the counter.", "O.", ""],
@@ -58,6 +62,7 @@ const PAY_EACH := "Pays up to {c}"
 const RANK := "rank {r}"
 const FOLDED := "Folded and sealed. Only rank {r} opens it."
 
+const PAY_HUNT := "Pays {c}. Alive, less."
 const P := {"board": "[{key}] Look at the board", "gate": "[{key}] Raise the gate", "rag": "[{key}] Untie the rag", "corwen": "[{key}] Talk to Corwen", "roswitha": "[{key}] Talk to her", "wenzel": "[{key}] Look closer"}
 
 # ---------------------------------------------------------------- the trial
@@ -187,4 +192,4 @@ const NOTE_ROS := "Roswitha isn't lost. It was her husband who broke her arm."
 const NOTE_ROS_TOLD := "I told her husband where Roswitha was. She turned up in the salt channel."
 
 const RANK_LINE := "Adventurers' guild"
-const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Wenzel", "wenzel"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"]]
+const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Wenzel", "wenzel"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"], ["The iron salamander", "iron"], ["The one that beats", "beats"], ["The Heap", "heap"], ["The live coal", "ember"], ["The block of ice", "iceblock"]]

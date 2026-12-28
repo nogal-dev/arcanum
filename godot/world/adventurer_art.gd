@@ -175,12 +175,13 @@ static func _salt(v: Node2D, p: Vector2) -> void:
 static func parcel(v: Node2D) -> void:
 	if not Adventurers.on() or Run.P == null or Run.P.hp <= 0: return
 	var id := Adventurers.parcel()
-	if id == "": return
+	if id == "" or not Adventurers.loaded(): return
 	var P := Run.P
 	var a := (P.aim - P.position).angle()
 	var sc: float = Player.SIZE.get(Save.d.get("race", "human"), 1.0)
 	v.draw_set_transform(P.position - Vector2.from_angle(a) * 12 * sc, a + PI / 2, Vector2.ONE * sc)
-	if id == "hive":
+	if HuntData.LOADS.has(id): HuntArt.load_(v, id)
+	elif id == "hive":
 		for q in [[13.0, INK], [11.4, Color("#c99a4e")], [8.4, Color("#a87a38")], [7.0, Color("#d8ac5e")], [3.6, Color("#a87a38")], [2.4, Color("#e6c07a")]]: v.draw_circle(Vector2(0, 3), q[0], q[1])
 		var angry: float = Adventurers.w.buzz + (1.0 if Adventurers.w.sting > 0 else 0.0)
 		for i in int(2 + angry * 12):
@@ -202,6 +203,8 @@ static func parcel(v: Node2D) -> void:
 
 
 static func words(ci: CanvasItem) -> void:
-	if not Adventurers.on() or Run.quiet or not Run.talk_to.begins_with("adv:"): return
+	if not Adventurers.on() or Run.quiet: return
+	if Hunts.can_blow(): return Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P.blow).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))
+	if not Run.talk_to.begins_with("adv:"): return
 	var k := Run.talk_to.get_slice(":", 1).get_slice("-", 0)
-	Look.wtext(ci, Look.BODY, 14, Adventurers.T(AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))
+	Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P[k] if HuntWords.P.has(k) else AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))

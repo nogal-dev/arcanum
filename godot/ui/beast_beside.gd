@@ -158,7 +158,7 @@ class Measures:
 
 
 	static func varies(who: String) -> float:
-		if Bestiary.tier(who) == "boss" or BestiaryData.ONCE.has(who): return 0.0
+		if Bestiary.tier(who) == "boss" or BestiaryData.ONCE.has(who) or BestiaryData.HUNTED.has(who): return 0.0
 		return SizeData.PEOPLE_VARY if not SizeData.WIDE.has(who) else SizeData.VARIES
 
 

@@ -19,7 +19,9 @@ const MASTERS := ["stoneheart", "forgemother", "archivist", "sovereign"]
 const OUTLAWS := "outlaws"
 ## Zones no road leads to any more, and creatures a place's own rooms set out.
 const CLOSED := ["deep2", "deep3"]
-const ALSO := {"deep": ["minegolem"], "capgate": ["sip", "gulp"]}
+## The adventurers' hunts: one of each, ever (HuntData).
+const HUNTED := ["ironimp", "beatling", "heap"]
+const ALSO := {"cinder": ["ironimp"], "rime": ["beatling"], "marsh": ["heap"], "deep": ["minegolem"], "capgate": ["sip", "gulp"]}
 ## Creatures of a single night (the capital's lamps): ending their quest completes their pages, and nothing more is taught.
 const ONCE := ["sip", "gulp"]
 ## Creatures whose element changes: in their pages only the form of an attack counts.
@@ -33,6 +35,9 @@ const INK := Color("#e8d8b0")
 const WAITING := ["warden2"]
 
 const NOTES := {
+	"ironimp": ["An ember salamander, the size of a man, with somebody's mould for a skin.", "Cold, nothing gets in. Hot, everything does, and she runs. I never found out where she was going."],
+	"beatling": ["A rimeling as tall as I am. Something in its chest keeps time.", "It froze itself every six seconds, if it was wet. I only had to make sure that it was."],
+	"heap": ["Big as a barn. It opened round my spell and closed again behind it.", "There were a hundred of them. Two were white, and the others only knew how to be together by looking at those."],
 	"imp": ["The first thing that burned me on the road out of Hollowmere.",
 		"It swells its throat and spits at where I am. Not standing still is enough."],
 	"devil": ["A knot of dust that turns on itself and looks for company.",
@@ -172,6 +177,9 @@ const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 
 ## What there is to find out about the masters (Bestiary.struck): its id, its name, what it is, and what to ask until then.
 const FACTS := {
+	"ironimp": [["cold", "Cold", "The iron hardly lets anything through, and she is slow.", "What gets through that skin?"], ["hot", "Red-hot", "Fire, steam or the nearness of lava soften her: she takes all of it, and runs.", "What would heat do to it?"]],
+	"beatling": [["ice", "Its ice", "The ice that has grown round it stops most of your magic.", "Why does my magic do so little to it?"], ["stiff", "Frozen", "Its own beat freezes it if it is wet, and then it breaks easily.", "What does its beat do to what is wet?"]],
+	"heap": [["whole", "Together", "It opens round what you throw at it, and closes again.", "Why does nothing touch it?"], ["loose", "Scattered", "What pushes or bursts parts them, and for a while they don't know what to do.", "What if they were apart?"]],
 	"forgemother": [
 		["cold", "Cold", "Her iron hardly lets your magic through.", "What is her iron like when it is cold?"],
 		["hot", "Red-hot", "Fire heats her, and then she takes more damage.", "What happens to cold iron near the fire?"],

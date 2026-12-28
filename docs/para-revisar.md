@@ -2,6 +2,24 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.170: las tres primeras cacerías
+
+**Qué trae:** la salamandra de hierro (Camino de Ceniza), el que late (Aguaescarcha) y el Montón (marisma), cada una con su rastro, cuatro cosas que mirar y dos finales; una brasa para Harl y un bloque de hielo para Ysolde.
+
+**Para verlo:** F1, filas de las cacerías. O en el tablón, con la chapa.
+
+**Lo que decidí yo:**
+- Devolverlas paga menos: 50 en vez de 80, y 80 en vez de 120, con algo de buen karma.
+- La brasa es para el brasero de Harl, en la puerta de Hollowmere; el hielo, para un carretero con fiebre que tiene Ysolde arriba, y paga según lo que quede.
+- La esquirla del que late es un tesoro, y en la capital dan 35 por ella.
+- Con la puerta de la Forja cerrada no hay río de lava: la salamandra está entonces en los manantiales, y ya no se la puede devolver.
+- El coche no te lleva con la brasa o el hielo encima, ni con el Montón detrás.
+- Dos rumores: un hacha rota y unos guantes que se hielan.
+
+**Lo que me deja dudas:** el Montón no se puede coger hasta que haya rango C (paso 4); de momento, solo por F1. Y si en frío la salamandra aguanta demasiado: le entra un 6 %.
+
+**De prestado:** las tres criaturas, los rastros, el tarro y el bloque están hechos por código.
+
 ## v0.169: contratar aventureros, los coches y la petaca
 
 **Qué trae:** Hobb y Lisbet se vienen contigo por 40 coronas al día (`aventureros.md`); los coches de Rusk entre la capital, Hollowmere, los cuatro caminos y Rimewater; y la petaca, una poción más de cada clase por 250.

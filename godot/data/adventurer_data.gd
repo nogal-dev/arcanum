@@ -31,12 +31,13 @@ const BY_GATE := 78.0
 const AT_BOARD := [11.5, 3.6]
 const BY_BOARD := 92.0
 const HOLDS := 3                # papers you can carry at once
-const UP := {"clear": 2, "carry": 1, "find": 1}
+const UP := {"clear": 2, "carry": 1, "find": 1, "hunt": 1}
 const REST := 2                 # days before the same paper can go up again
 const XP := 60
 
 ## rag: where the stake with the red rag is. foes: [kind, how many]. lv: over the zone's lowest level.
 ## to: who gets the parcel; breaks: how many things in it, one gone with each blow you take; bees: running wakes them.
+## A hunt (HuntData): met, the ordinary creature you must have seen first; alive, what is paid if it isn't dead. ember and iceblock are HuntData.LOADS.
 ## spots: where he is lost this time, and the road he has to be taken to. once: a story, that waits for you and doesn't come back.
 const JOBS := {
 	"hole": {"kind": "clear", "zone": "quarry", "rag": [148, 139], "foes": [["pebble", 4], ["brute", 1]], "lv": 1, "pay": 35},
@@ -56,6 +57,11 @@ const JOBS := {
 		{"zone": "crag", "at": [127, 104], "to": [119, 108]}], "pay": 30},
 	"wenzel": {"kind": "find", "zone": "crag", "at": [97, 179], "pay": 30, "once": true, "after": 2},
 	"roswitha": {"kind": "find", "zone": "marsh", "at": [112, 28.6], "pay": 40, "once": true, "after": 4},
+	"ember": {"kind": "carry", "zone": "hub", "to": "harl", "pay": 40},
+	"iceblock": {"kind": "carry", "zone": "hub", "to": "ysolde", "pay": 45, "when": "rime"},
+	"iron": {"kind": "hunt", "zone": "cinder", "pay": 80, "alive": 50, "once": true, "after": 1, "met": "imp"},
+	"beats": {"kind": "hunt", "zone": "rime", "pay": 80, "alive": 50, "once": true, "when": "rime", "met": "rimeling"},
+	"heap": {"kind": "hunt", "zone": "marsh", "pay": 120, "alive": 80, "once": true, "rank": "C"},
 }
 ## Papers of a higher rank: to be read, not taken.
 const ABOVE := ["heap", "deaf"]
