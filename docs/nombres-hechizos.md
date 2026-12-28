@@ -338,6 +338,12 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 
 ### Aura: un campo a tu alrededor que late
 
+**Con los efectos ya aprobados (`auras.md`), propuesta de Claude del 28 de diciembre, sin elegir** (favorito y otra opción): Fuego, Alma de hoguera o Pira. Agua, Leviatán o Aguas profundas. Tierra, Cielo de piedra o Peso del mundo. Viento, Ojo del tifón o Torbellino. Rayo, Jaula de chispas o Toque de queda. Acero, Erizo de hierro o Hierro vivo. Planta, Corro de brujas o Jardín venenoso. Hielo, Séquito de escarcha o Invierno a cuestas. Arena, Sequía o Siroco. Vapor, Fuelle incansable o Bochorno. Luz, Latido del alba o Halo sagrado. Oscuridad, Festín oscuro o Hambre infinita.
+
+**La lanza de fuego** ahora es un dragón, y «Senda ardiente» ya no lo nombra: propuesta, Dragón insaciable.
+
+Las ideas de antes, de cuando no había efectos:
+
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Corazón de hoguera | Heart of the Bonfire |

@@ -1,6 +1,12 @@
 # Repaso de lanzas y orbes (28 de diciembre)
 
-**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Las doce lanzas están aprobadas (28 de diciembre); los orbes, por mirar.** Daños sobre un golpe normal de 100.
+**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Las doce lanzas y los doce orbes están aprobados (28 de diciembre), sin montar.** Lo que vale es lo de estas dos láminas; lo de abajo cuenta cómo eran y por qué cambiaron.
+
+![Las doce lanzas](lanzas-final.png)
+
+![Los doce orbes](orbes-final.png)
+
+ Daños sobre un golpe normal de 100.
 
 Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son todavía una línea de su color: el dibujo es la idea, no lo que se ve. Hoy llegan a cinco casillas y media; decidido que lleguen a once y atraviesen a cinco (`formas.md`).
 
@@ -80,7 +86,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 
 **Del dueño:** ya no frena; frenar se queda para el de hielo. El polvo les dificulta la vista: los que disparan desde dentro fallan más, los más listos se salen para apuntar, y los que pegan de cerca pueden dar a un lado. **Es una posibilidad, no siempre:** alguno te llega.
 
-Detalles de Claude, **sin aprobar:**
+Detalles de Claude, **aprobados (dueño, 28 de diciembre):**
 
 - La nube dura tres segundos (hoy, algo más de uno) y mide casilla y cuarto a la redonda. 80 al que recibe el orbe; el polvo no hace daño.
 - **Falla la mitad de las veces.** A los élites, una de cada tres; a los jefes, una de cada cinco.
