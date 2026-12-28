@@ -281,25 +281,28 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 
 **Del dueño (28 de diciembre):** cada pueblo tendrá seguro una iglesia (en el oscuro, la de la oscuridad), una sucursal de gremio (aventureros en la luz; ladrones y asesinos en el oscuro) y una casa o un contacto de tu torre, para tener cerca sus misiones. **Pueden estar desde muy pronto, pero solo si ya tienes con ellos la relación suficiente** como para que quieran venir.
 
-**Propuesta de Claude, sin aprobar:** desde qué nivel, qué hace falta y dónde.
+**Repartidos entre el segundo nivel y el tercero, nunca en la Ciudad** (dueño): esa llega al final del todo, y a estos hay que poder usarlos durante el juego.
 
-| | Desde | Qué hace falta | Dónde | Cómo crece |
-|---|---|---|---|---|
-| **Tu torre** (los dos) | Nivel 1 | Ser de la torre. Si fundaste el pueblo con ella, viene sola | Al lado de tu casa | 1: una mesa en la taberna. 2: su casa. 3: pegada a la escuela, donde da clase |
-| **Aventureros** (luz) | Nivel 1 | Rango C. Si fundaste el pueblo con ellos, ya lo tienes | En el camino, junto a la puerta norte | 1: unos papeles clavados en la taberna. 2: la sucursal, con su tablón. 3: el patio de la prueba |
-| **Ladrones y asesinos** (oscuro) | Nivel 1 | Tu primer ascenso con ellos. Si fundaste el pueblo con ellos, ya lo tienes | Donde nadie mira: detrás de la tienda del contrabandista | 1: alguien en la última mesa de la taberna. 2: la trastienda. 3: el sótano, con salida al río |
-| **La iglesia de la Vela** (luz) | Nivel 2 | Que se fíen de ti: los monjes de la marisma, o la catedral | Frente a la plaza mayor | 2: una capilla con su llama. 3: la iglesia |
-| **La iglesia de la oscuridad** (oscuro) | Nivel 3 | Conocer a los corrompidos, o haber estado en la Estrella Hueca | Dentro de la roca, en lo más hondo | 3: una sala a oscuras. En Ciudad, la iglesia |
+**Propuesta de Claude, sin aprobar:** cuál en cada nivel, qué hace falta y dónde.
 
+| | Llega en | Qué hace falta | Dónde | Al llegar | En el tercer nivel |
+|---|---|---|---|---|---|
+| **Tu torre** (los dos) | Nivel 2 | Ser de la torre. Si fundaste el pueblo con ella, viene sola | Al lado de tu casa | Una casa con tu contacto | Pegada a la escuela, donde da clase |
+| **Aventureros** (luz) | Nivel 2 | Rango C. Si fundaste el pueblo con ellos, ya lo tienes | En el camino, junto a la puerta norte | La sucursal, con su tablón | Se le añade el patio de la prueba |
+| **Ladrones y asesinos** (oscuro) | Nivel 2 | Tu primer ascenso con ellos. Si fundaste el pueblo con ellos, ya lo tienes | Detrás de la tienda del contrabandista | La trastienda | Se le añade un sótano con salida al río |
+| **La iglesia de la Vela** (luz) | Nivel 3 | Que se fíen de ti los monjes de la marisma o la catedral | Frente a la plaza mayor | La iglesia, entera | |
+| **La iglesia de la oscuridad** (oscuro) | Nivel 3 | Conocer a los corrompidos, o haber estado en la Estrella Hueca | Dentro de la roca, en lo más hondo | La iglesia, entera | |
+
+- **En el tercer nivel están todos completos.** La Ciudad solo los hace más grandes a la vista.
 - **Cada uno tiene su solar guardado desde el primer día.** Si llegas a la relación más tarde, vienen entonces, y ya con el tamaño que toca a tu nivel.
 - **No se pagan ni hacen falta para subir.** Vienen porque quieren y traen lo suyo.
 - **No se eligen entre ellos.** Puedes tenerlos todos los de tu lado.
 - **Dan los encargos de siempre, más cerca.** Los ascensos siguen siendo en la sede: la capital, la torre o donde manden los ladrones.
 - **Se pueden ir.** Si rompes con ellos, cierran, y se quedan la puerta cerrada y la gente preguntando.
 
-**Por qué la iglesia no puede ser del nivel 1:** la Vela pide que siempre haya alguien despierto junto a la llama, y en el Refugio no sois bastantes para hacer turnos.
+**Por qué las iglesias van en el tercero:** la Vela pide que siempre haya alguien despierto junto a la llama, y antes no sois bastantes para hacer turnos. Además, se levantan en piedra, y la oscura necesita la roca abierta.
 
-**Cómo llega la llama (luz).** Cada iglesia la enciende de otra. La traes tú, andando, y no se puede apagar. Desde entonces hay siempre una luz en la capilla, y quien no tiene adónde ir duerme allí. En los asaltos es el refugio de los que no pelean.
+**Cómo llega la llama (luz).** Cada iglesia la enciende de otra. La traes tú, andando, y no se puede apagar. Desde entonces hay siempre una luz en la iglesia, y quien no tiene adónde ir duerme allí. En los asaltos es el refugio de los que no pelean.
 
 **Cómo es la de la oscuridad.** Al revés: una llama apagada y nadie despierto. No se reza en voz alta. La lleva uno de los que guardaban los libros de la catedral y los leyó, y lo que traes tú es una esquirla de la piedra de la Estrella Hueca. En los asaltos también es el refugio, el más hondo del pueblo. No a todos les gusta tenerla: Elke no entra.
 
