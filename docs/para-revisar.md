@@ -2,6 +2,20 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.159: el tamaño de cada criatura, en el bestiario
+
+**Qué trae:** las tarjetas llenas; la sección «Su tamaño» (a ojo, en metros y cuánto varían) y la hoja donde un lápiz te dibuja a su lado, a escala.
+
+**Para verlo:** Diario, Bestiario. El dibujo sale con 20 Brutos, Duendes o Púas, o con 5 Montículos. Prueba con razas distintas.
+
+**Lo que decidí yo:** lo que miden las razas; que el lápiz dibuje solo la primera vez; los números de cada criatura según cuántas hay.
+
+**Lo que me deja dudas:** el libro ya dice los tamaños nuevos, y en el mundo el Bruto y el Montículo siguen con los de antes.
+
+**De prestado:** tu mitad de abajo.
+
+**Queda por hacer:** la gente de frente y de cuerpo entero, y los retratos de las demás criaturas.
+
 ## v0.158.1: los retratos de las criaturas de piedra
 
 **Qué trae:** las cuatro salen de frente en el bestiario, a la misma escala y con los pies en la misma línea, para que se note el tamaño.

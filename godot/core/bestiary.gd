@@ -15,6 +15,12 @@ static func T(s: String) -> String: return TranslationServer.translate(s)
 static func has(id: String) -> bool: return BestiaryData.NOTES.has(id)
 static func def_of(id: String) -> Dictionary: return Bandits.kind(id)
 static func rec(id: String) -> Dictionary: return Save.d.beasts.get(id, {})
+## What you know of its size (SizeData): 0 nothing, 1 by eye, 2 how tall and wide, 3 all of it. Of those there is only one of, one is enough.
+static func sized(id: String) -> int:
+	var n := int(rec(id).get("n", 0)) + int(rec(id).get("held", 0))
+	if n > 0 and (tier(id) == "boss" or BestiaryData.ONCE.has(id)): return 3
+	var need: Array = SizeData.TIMES_FEWER.get(id, SizeData.TIMES)
+	return 0 if n <= 0 else 1 if n < need[0] else 2 if n < need[1] else 3
 
 
 ## "boss" for the masters and guardians, "elite" for a camp's chief (always one), else "normal".
@@ -183,13 +189,24 @@ static func fell(e: Enemy) -> void:
 	var id: String = e.def.id
 	if not has(id): return
 	var r := met(id)
+	var was := sized(id)
 	r.n = int(r.n) + 1
-	if r.n == 1: r.new = true
+	if e.has_meta("held"): r.held = maxi(0, int(r.get("held", 0)) - 1)      # (you had seen this one up close already)
+	if r.n == 1 or sized(id) != was: r.new = true
 	if e.tier == "elite" and tier(id) == "normal":
 		r.elite = int(r.elite) + 1
 		if r.elite == 1: r.new = true
 	r.lv = maxi(int(r.lv), e.lvl)
 	_check(id)
+
+
+## An outlaw who gives up stands still as well: how tall they are can be seen (SizeData), though it is no victory more.
+static func gave_up(e: Enemy) -> void:
+	if not has(e.def.id): return
+	var r := met(e.def.id)
+	var was := sized(e.def.id)
+	r.held = int(r.get("held", 0)) + 1
+	if sized(e.def.id) != was: r.new = true
 
 
 ## You fell: whoever hurt you last is remembered for it.

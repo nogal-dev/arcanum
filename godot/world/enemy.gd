@@ -34,7 +34,12 @@ var camp := ""
 var role := ""
 ## The Order's contract this creature belongs to (v0.66.1: the great beast's pack on the Rise), or "".
 var contract := ""
-var yielded := ""
+var yielded := "":
+	set(v):
+		if v in ["asking", "tied"] and not has_meta("held"):
+			set_meta("held", true)
+			Bestiary.gave_up(self)
+		yielded = v
 var yield_rolled := false
 var provoked := false
 var hidden_t := 0.0

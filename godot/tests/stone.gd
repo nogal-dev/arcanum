@@ -1,7 +1,7 @@
 extends RefCounted
 ## The spells' icons and the creatures of stone (v0.158): node tools/godot/test.mjs stone <part>
 
-const PARTS := ["bar", "book", "flight", "throw", "far", "poses", "land", "fronts"]
+const PARTS := ["bar", "book", "flight", "throw", "far", "poses", "land", "fronts", "size", "beside"]
 var t
 
 
@@ -193,9 +193,10 @@ func _fronts() -> void:
 	var tall := []
 	for id in ids:
 		var im := BestiaryPages._picture(id, Bestiary.UNDERSTOOD).get_image()
-		t.check(im.get_size() == Vector2i(480, 480), "%s: the same frame" % id)
-		tall.append(im.get_used_rect().size.y)
-	t.check(tall[0] < tall[1] and tall[1] < tall[2] and tall[2] < tall[3], "each as tall as it is %s" % [tall])
+		t.check(im.get_used_rect().size == im.get_size(), "%s fills its card" % id)
+		tall.append(BeastBeside.them(id).size.y)
+	t.check(tall[0] < tall[1] and tall[1] < tall[2] and tall[2] < tall[3], "and beside you, each as tall as it is %s" % [tall])
+	for i in 4: t.check(absf(tall[i] - SizeData.TALL[ids[i]] / 100.0) < .03, "%s: as tall in its drawing as it is written" % ids[i])
 	t.main.book.open_section("journal", "beasts")
 	await t.step(25)
 	for id in ids:
@@ -204,3 +205,92 @@ func _fronts() -> void:
 			break
 		await t.step(20)
 		await t.shot("front-%s.png" % id)
+
+
+func _press(key: String) -> void:
+	for b in t.main.book.find_children("*", "Button", true, false).filter(func(x): return x.get_meta("key", "") == key):
+		b.grab_focus()
+		b.pressed.emit()
+		break
+	await t.step(3)
+
+
+func _says(what: String) -> bool:
+	var all := ""
+	for c in t.main.book.find_children("*", "", true, false): if c is Label or c is RichTextLabel or c is Button: all += (c.get_parsed_text() if c is RichTextLabel else c.text) + "\n"
+	return all.contains(tr(what)) if not what.contains("{") else false
+
+
+## What you know of its size grows with how many you have beaten, and fewer are asked of those there are few of.
+func _size() -> void:
+	await t.from_save("mid")
+	Save.d.beasts = {}
+	Save.d.been = ["quarry"]
+	for id in BestiaryData.NOTES: t.check(SizeData.TALL.has(id) and (SizeData.WIDE.has(id) or Bestiary.def_of(id).has("person") or id in ["assassin", "archer", "tide", "shaman", "skylancer", "flarecaller", "emberlancer", "galecaller", "witch"]), "%s has its size written" % id)
+	var r := Bestiary._open("brute", "quarry")
+	Bestiary._open("quaker", "quarry").n = 5
+	Bestiary._open("colossus", "quarry").n = 1
+	for q in [[0, 0], [1, 1], [4, 1], [5, 2], [19, 2], [20, 3]]:
+		r.n = q[0]
+		t.check(Bestiary.sized("brute") == q[1], "%d brutes: %d" % q)
+	t.check(Bestiary.sized("quaker") == 3 and Bestiary.sized("colossus") == 3, "five toads are enough, and one Colossus")
+	var o := Bestiary._open("bandit", "quarry")
+	for i in 5:
+		var e := Enemy.make("bandit", Vector2.ZERO, 3)
+		e.yielded = "asking"
+		e.yielded = "tied"
+		if i == 4: Bestiary.fell(e)
+		e.free()
+	t.check(int(o.held) == 4 and int(o.n) == 1, "each counts once, tied or finished (%s, %s)" % [o.held, o.n])
+	t.check(Bestiary.sized("bandit") == 3 and int(o.n) == 1, "those who gave up can be measured, and are no victories")
+	t.main.book.open_section("journal", "beasts")
+	await _press("beast:brute")
+	for q in [[1, "A few more, and I will be able to measure it."], [5, "Are they all like this one?"], [20, "Draw it beside me"]]:
+		r.n = q[0]
+		t.main.book.refresh()
+		await t.step(20)
+		t.check(_says(q[1]), "with %d it says: %s" % q)
+		await t.shot("size-%d.png" % q[0])
+
+
+## The leaf where you draw yourself beside it.
+func _beside() -> void:
+	await t.from_save("mid")
+	Save.d.beasts = {}
+	Save.d.been = ["quarry"]
+	for id in ["pebble", "spiker", "quaker", "brute"]:
+		var r := Bestiary._open(id, "quarry")
+		r.n = 20
+		for a in Bestiary.attacks(id): r.atk[Bestiary.key(id, a.el, a.form)] = BestiaryData.NEED
+		r.done = true
+	t.main.book.open_section("journal", "beasts")
+	await _press("beast:brute")
+	await _press("beside")
+	t.check(BestiaryPages.beside == "brute" and Save.d.beasts.brute.drawn, "the leaf turns and you draw it")
+	await t.step(22)
+	await t.shot("beside-0.png")
+	await t.step(30)
+	await t.shot("beside-1.png")
+	await t.step(30)
+	await t.shot("beside-2.png")
+	await t.step(60)
+	await t.shot("beside-brute.png")
+	var f: Control = t.main.get_viewport().gui_get_focus_owner()
+	t.check(f != null and f.get_meta("key", "") == "beside", "the focus is on the way back")
+	await _press("beside")
+	t.check(BestiaryPages.beside == "", "and it goes back to its page")
+	for q in [["quaker", "dwarf", "f"], ["pebble", "elf", "f"], ["spiker", "orc", "m"], ["brute", "halfling", "m"]]:
+		Save.d.race = q[1]
+		Save.d.gender = q[2]
+		await _press("beast:" + q[0])
+		await _press("beside")
+		var sheet: BeastBeside = t.main.book.find_children("*", "BeastBeside", true, false)[0]
+		if q[0] != "brute":
+			t.check(sheet.t < 1, "the first time the pencil draws it")
+			sheet.t = 9.0
+		else: t.check(sheet.t > 9, "the second time it is there already")
+		await t.step(20)
+		var tall: float = sheet._me.size.y / sheet._it.size.y
+		t.check(absf(tall - SizeData.RACES[q[1]] / BeastBeside.Measures.tall(q[0])) < .02 * tall, "%s beside a %s, at their true sizes (%.2f)" % [q[0], q[1], tall])
+		await t.shot("beside-%s.png" % q[1])
+		await _press("beside")

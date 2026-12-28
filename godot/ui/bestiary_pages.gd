@@ -46,10 +46,13 @@ static func build(b: Book) -> Array:
 		for id in g[1]: row.add_child(_card(b, id))
 		left.add_child(row)
 	left.ready.connect(_keep_place.bind(left))
-	return [left, _beast_page(b.gsel) if b.gsel != "" else BookPages.page([])]
+	if beside != b.gsel or not BeastBeside.can(b.gsel): beside = ""
+	return [left, BookPages.page([]) if b.gsel == "" else _beside_page(b, b.gsel) if beside != "" else _beast_page(b, b.gsel)]
 
 
 static var _at := 0
+## The creature whose page is turned to the drawing of it beside you.
+static var beside := ""
 ## The page is built again with every card you pick: the list stays where it was, with the picked card in view. (Once laid
 ## out: until then its height isn't known, and following the focus would throw it to the end.)
 static func _keep_place(left: Control) -> void:
@@ -159,7 +162,7 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 
 ## Creatures the Cartographer has drawn from above.
 const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole"}
-## Their portraits, from the front: all on one same frame, so that each one's size beside the others is seen (owner). Never cut one by one.
+## Their portraits, from the front. The files are all on one same frame, for the drawing beside you (BeastBeside); here each fills its card.
 const FRONTS := ["pebble", "spiker", "brute", "quaker"]
 static var _pictures := {}
 ## A picture cut to what is drawn in it; without colour until the creature is understood. Null when it has none.
@@ -172,7 +175,7 @@ static func _picture(id: String, k: int) -> Texture2D:
 	if not _pictures.has(key):
 		var im: Image = load(path).get_image()
 		if im.is_compressed(): im.decompress()
-		if not FRONTS.has(id): im = im.get_region(im.get_used_rect())
+		im = im.get_region(im.get_used_rect())
 		if im.get_height() > 480: im.resize(480 * im.get_width() / im.get_height(), 480, Image.INTERPOLATE_LANCZOS)
 		if grey:
 			im.convert(Image.FORMAT_LA8)
@@ -209,7 +212,7 @@ static func _plate(id: String, k: int) -> Control:
 
 
 # ---------- the page ----------
-static func _beast_page(id: String) -> Control:
+static func _beast_page(b: Book, id: String) -> Control:
 	var r := Bestiary.rec(id)
 	var d := Bestiary.def_of(id)
 	var k := Bestiary.stage(id)
@@ -266,6 +269,7 @@ static func _beast_page(id: String) -> Control:
 		if tier != "normal": v.add_child(_fact(T("Control"), T("Stuns, freezes, roots and shoves work less on it each time, for a while.")))
 		elif int(r.elite) > 0: v.add_child(_fact(T("Elite"), T("Three times the health, blows 40% harder, and it resists being stunned, frozen, rooted or shoved.")))
 
+	if k != Bestiary.GLIMPSED: _size(b, id, v)
 	v.add_child(BookPages.h3(T("In your own hand")))
 	for i in (2 if k == Bestiary.UNDERSTOOD else 1): v.add_child(Kit.label(T(BestiaryData.NOTES[id][i]), 16, Color("#4a3420"), Look.BODY_ITALIC, true))
 	if k == Bestiary.UNDERSTOOD:
@@ -275,6 +279,52 @@ static func _beast_page(id: String) -> Control:
 		elif got.is_empty() or Bestiary.gain_of(id) <= 0: v.add_child(BookPages.hint(T("Now you see its attacks coming.")))
 		else: v.add_child(BookPages.hint(T("It taught you {what}, and now you see its attacks coming.").format({"what": Bestiary.names_of(got)})))
 	return v
+
+
+## Its size (the owner's idea, v0.159): by eye at first, and in metres once you have had a few of them lying still.
+static func _size(b: Book, id: String, v: Control) -> void:
+	var n := Bestiary.sized(id)
+	v.add_child(BookPages.h3(T(SizeData.HEAD)))
+	if n == 0:
+		v.add_child(_unknown(T(SizeData.NOT_YET)))
+		return
+	var M := BeastBeside.Measures
+	if n == 1:
+		v.add_child(_fact(T("By eye"), M.eye(id)))
+		v.add_child(_unknown(T(SizeData.MORE)))
+		return
+	var by := M.varies(id) if n == 3 else 0.0
+	var lines := BookPages.page([_fact(T(SizeData.TALL_AS), M.say(M.tall(id), by))])
+	lines.size_flags_horizontal = Control.SIZE_EXPAND_FILL
+	lines.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	if M.wide(id) > 0: lines.add_child(_fact(T(SizeData.WIDE_AS), M.say(M.wide(id), by)))
+	if n == 2: lines.add_child(_unknown(T(SizeData.HOW_MUCH)))
+	var row := Kit.hbox(10)
+	row.add_child(lines)
+	if BeastBeside.can(id): row.add_child(_leaf_button(b, T(SizeData.COMPARE), id, 1))
+	v.add_child(row)
+
+
+static func _leaf_button(b: Book, text: String, to: String, way: int) -> Button:
+	var c := Kit.button(text, func():
+		beside = to
+		b.refresh()
+		b._pages[-1].turn_in(way), "gbtn", 14)
+	c.set_meta("key", "beside")
+	c.size_flags_vertical = Control.SIZE_SHRINK_CENTER
+	c.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+	return c
+
+
+## The next leaf: the two of you, at your true sizes.
+static func _beside_page(b: Book, id: String) -> Control:
+	var r := Bestiary.rec(id)
+	var fresh: bool = not r.get("drawn", false)
+	r.drawn = true
+	var says := BeastBeside.Measures.eye(id)
+	if SizeData.OWN.has(id): says += " " + T(SizeData.OWN[id])
+	return BookPages.page([BookPages.h2(T(Bestiary.def_of(id).name)), BookPages.meta(T(SizeData.MEMORY)), BeastBeside.of(id, fresh),
+		Kit.label(says, 17, Color("#4a3420"), Look.BODY_ITALIC, true), Kit.gap(6), _leaf_button(b, T(SizeData.BACK), "", -1)])
 
 
 static func _head(id: String, k: int) -> Control:

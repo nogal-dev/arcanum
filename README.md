@@ -332,7 +332,9 @@ Element milestones are written as effects that run when a spell of any form hits
 
 **Icons and stone creatures (v0.158).** Every orb and lance has its own picture, on the spell bar, in the book and at the moment you make it, and each element's orb looks like itself in the air: a fireball with its tail behind, a spinning blade of steel, a boulder, a thorny seed. The other forms show their sign in the element's colour. The four common creatures of stone are drawn now: the pebble sprite whirls its arm and throws you its own fist, the spire spiker drives its claws into the ground, the stone brute lifts its club of an arm, and the quaking mound is a toad of rock that lights up from inside before it strikes.
 
-**Portraits (v0.158.1).** The four stone creatures are drawn from the front in the bestiary, all at one scale: the pebble sprite is a small thing at the foot of its card, and the brute fills it.
+**Portraits (v0.158.1).** The four stone creatures are drawn from the front in the bestiary.
+
+**How big it is (v0.159).** Each page of the bestiary has the creature's size, which you learn little by little: by eye when you have beaten one, how tall and wide once you have beaten a few, and at last how much one differs from another. Then you can turn the leaf and draw yourself beside it: a pencil goes over the page and there you both are, at your true sizes, you with your race and your clothes. Fewer are asked of the creatures there are few of, one is enough for a master, and outlaws who give up count. For now only the four stone creatures have the drawing.
 
 ## Credits
 

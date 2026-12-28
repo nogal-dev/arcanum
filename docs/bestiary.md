@@ -31,19 +31,14 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 - **De élite:** el triple de vida, golpes un 40% más fuertes y resistencia al control. Se escribe al vencer a la primera.
 - **De tu puño y letra:** una o dos frases en primera persona, una al conocerla y otra al comprenderla.
 
-## Medidas y comparación (idea del dueño, 28 de diciembre; sin montar)
+## Medidas y comparación (idea del dueño; montado en la v0.159)
 
-**Suyo:** en las tarjetas pequeñas, cada criatura llena la suya, sin escala común. El tamaño pasa a ser un dato del cuaderno: alto y ancho aproximados, con la variación. Un botón lleva a otra página del libro donde un lápiz la dibuja deprisa al lado de una persona, a escala. No se sabe de primeras, sino cuando ya has matado a unas cuantas («cuando ya has matado a 20, ya sabes cuánto mide un sapo de estos»).
-
-**Propuesto por Claude:**
-
-- La persona eres tú: tu mago, con su raza y su ropa, y debajo una frase corta de tu puño.
-- Tres pasos por victorias: con 1, a ojo («más alto que yo»); con 5, el alto y el dibujo; con 20, alto y ancho con su variación. De los que solo se vencen una vez, todo de golpe. De un forajido cuenta también el que se rinde.
-- Las medidas salen de la tabla de tamaños (`tamanos.md`): si cambia, cambian solas. Una casilla es metro y medio, y el mago humano, 1,75 m.
-- La foto grande de la derecha también se llena.
-- Sin dibujo de frente (casi todas, hoy) no hay página de comparación, pero sí medidas.
-
-**Falta del Cartógrafo:** tu mago de frente y de cuerpo entero (el de ahora llega a la cintura), y los retratos del resto.
+- **Las tarjetas y el retrato grande:** cada criatura llena su sitio, sin escala común.
+- **Su tamaño,** una sección de su página, en tres pasos (dueño, 28 de diciembre): a ojo; alto y ancho en metros; y al final cuánto varían y el dibujo. Con el dibujo ya se ve el ancho, así que nunca va antes que las medidas.
+- **Cuántas hacen falta depende de cuántas hay** (dueño): 5 y 20 las corrientes; 3 y 10 las que son entre 10 y 24 en el mundo; 2 y 5 las que son menos de 10, y los forajidos; 2 y 3 las muy raras. Los jefes, con una. Un forajido que se rinde también cuenta.
+- **El dibujo:** la hoja siguiente. Un lápiz os dibuja deprisa la primera vez; después ya está. La persona eres tú, con tu raza y tu ropa, a tu altura (humano 1,75 m; elfo 1,85; enano 1,35; mediano 1,10; orco 1,95: propuesta de Claude), y debajo una frase tuya que depende de ella.
+- Las medidas salen de la tabla de tamaños (`tamanos.md`), que sigue abierta: si cambia, cambian solas. Hasta que se aplique, el libro dice más ancho del que tienen en el mundo.
+- **Falta del Cartógrafo:** gente de frente y de cuerpo entero (dueño: «tampoco hace falta currárselo muchísimo, pero sí medio decente»; servirá para todas las escenas de frente), y los retratos de las demás criaturas. Tu mitad de abajo es de prestado.
 
 ## Las debilidades: hoy no existen
 

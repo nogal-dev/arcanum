@@ -25,3 +25,9 @@ Para cuando se monte la zona (`docs/zona-hollowmere.md`); sin exportar todavía.
 - **Dique:** `CARTO.strip('hmDike', {path, state})`, de 1,5 de ancho: earth, stakes, half, breached (la tierra sale a la izquierda del trazado), steel, roots, sand.
 - **`hmWendelBoat`** (1.7×4): buried u open. **`hmElevenStone`** (.5): `stage` 1 a 11, y `parts().light` dice dónde va `hmStoneLight` (.3). **`hmGroundLantern`** (.3): lit u out.
 - Sin agua ni halos pintados.
+
+## Campamento de viajeros (Cartógrafo v1128, para los cinco campos)
+
+- `CARTO.stamp("tcGround", {w, h, stage, tcr})`: suelo pisado, de 2 a 16 por lado; `stage` grass, ash o mud; `tcr` ruts o none.
+- `tcBigFire` (2.5): out o laid. `tcLogSeat` (2×.5), con tres plazas en `where().seats`. `tcTrough` (2×.6): water o empty.
+- `CARTO.strip("tcHitch", {path})`: postes para los animales, de 0,4 de ancho.
