@@ -20,7 +20,7 @@ Daños sobre un golpe normal de 100.
 |---|---|---|---|---|
 | **Fuego** | Una hilera de llamas pegadas, el doble de alta que tú. | Las criaturas no se atreven a cruzarla y dan la vuelta. Los proyectiles se queman. Lo que lances tú a través cambia: el agua sale hecha vapor, el hielo, agua, y el acero, al rojo. | 60 a quien la cruce, y se queda ardiendo. | Las llamas estallan y los devuelven: duele más que una pared, y arden. |
 | **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro sin poder atacar. Se traga los hechizos, tuyos y suyos, y cada elemento lo cambia. Pulsas otra vez y cae antes, hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. Más lo que haga el lago. | No chocan: entran y se quedan. |
-| **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, además un choque fuerte. | Como contra cualquier pared. |
+| **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, un choque fuerte y un segundo aturdidos. | Como contra cualquier pared. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
 | **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
 | **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. Con fuego se pone al rojo. |
@@ -65,7 +65,7 @@ Daños sobre un golpe normal de 100.
 
 ### Agua, en qué se convierte el lago
 
-**Idea del dueño, para que no funcione como el de fuego: el lago se traga lo que le lanzas.** Tus hechizos no pasan al otro lado, pero no se pierden: cada elemento cambia el lago a su manera (unos lo tiñen, otros lo mueven, lo hielan o le dejan algo dentro), y eso les pasa a los que estén en él. Se juega al revés que el de fuego: allí lanzas a través; aquí, primero los metes en el agua. Aprobados fuego, agua, viento, rayo, hielo, vapor, luz y oscuridad. Tierra, acero, planta y arena, rehechos con lo que dijo el dueño, sin aprobar. Sustituye a la tabla anterior, en la que los hechizos cruzaban.
+**Idea del dueño, para que no funcione como el de fuego: el lago se traga lo que le lanzas.** Tus hechizos no pasan al otro lado, pero no se pierden: cada elemento cambia el lago a su manera (unos lo tiñen, otros lo mueven, lo hielan o le dejan algo dentro), y eso les pasa a los que estén en él. Se juega al revés que el de fuego: allí lanzas a través; aquí, primero los metes en el agua. **Aprobado entero por el dueño (28 de diciembre).** Sustituye a la tabla anterior, en la que los hechizos cruzaban.
 
 ![El lago, según lo que le tires](muro-agua.png)
 
@@ -96,7 +96,20 @@ Daños sobre un golpe normal de 100.
 - **Congelado,** segundo y medio como cualquier hielo, y a los élites la mitad; el resto del tiempo es una pared de hielo.
 - **Mientras está en pie, tú tampoco puedes darles a los de detrás** a través de él: esa es la pega.
 
-### En los otros diez (propuesta, sin aprobar)
+### Tierra, paso a paso (propuesta, sin aprobar)
+
+![El muro de tierra](muro-tierra.png)
+
+1. **Sale del suelo.** Si hay alguien justo encima, lo escupe hacia el lado contrario a ti: 40. No pasa nada ni nadie, tampoco tus hechizos.
+2. **Pulsas otra vez y sale empujada** cuatro casillas, lejos de ti, con todos los que haya delante: 70 a cada uno, y se los lleva.
+3. **Si topa con algo macizo,** los aplasta en medio: un choque fuerte a todos y un segundo aturdidos. La pared se parte. Si no topa con nada, se para y sigue siendo una pared hasta que se le acabe el tiempo.
+
+- **Es el único de los doce que no reacciona con ningún elemento,** y a propósito: es una pared de piedra. Lo que se pierde ahí se gana en que aguanta y en que la mueves.
+- **Se empuja una vez.** Los que asomen por los lados se libran. A élites los arrastra igual, y el aturdido les dura la mitad. A los jefes, según `choques.md`: a uno enorme no lo mueve, y la pared se rompe contra él.
+- **Por un borde los tira:** la pared se para en el borde, ellos no.
+- **En qué se distingue:** el escudo de tierra se desploma sobre uno; la ola de tierra crece y llega lejos; esto los barre a todos a la vez y los aplasta donde tú has elegido.
+
+### En los otros nueve (propuesta, sin aprobar)
 
 **Los que se cruzan, con una sola regla cada uno:**
 
@@ -121,8 +134,6 @@ Daños sobre un golpe normal de 100.
 | **Arena** | Fuego | Se vuelve cristal: ya no crece ni se viene encima, pero estrellarse contra él corta. |
 | | Agua | Barro: al venirse encima los deja enterrados el doble. |
 | **Hielo** | Fuego | Se derrite y deja un charco. Lo demás rebota, como estaba. |
-
-**Tierra, nada:** una pared de piedra no la cruza nadie.
 
 ### Los demás
 
