@@ -282,6 +282,7 @@ func _beside() -> void:
 	for q in [["quaker", "dwarf", "f"], ["pebble", "elf", "f"], ["spiker", "orc", "m"], ["brute", "halfling", "m"]]:
 		Save.d.race = q[1]
 		Save.d.gender = q[2]
+		t.check(absf(BeastBeside.you().size.y / BeastBeside.you().high - 1) < .16, "%s: drawn as tall as you are, but for the hair" % q[1])
 		await _press("beast:" + q[0])
 		await _press("beside")
 		var sheet: BeastBeside = t.main.book.find_children("*", "BeastBeside", true, false)[0]
@@ -290,7 +291,7 @@ func _beside() -> void:
 			sheet.t = 9.0
 		else: t.check(sheet.t > 9, "the second time it is there already")
 		await t.step(20)
-		var tall: float = sheet._me.size.y / sheet._it.size.y
+		var tall: float = sheet._me.size.y * BeastBeside.you().high / BeastBeside.you().size.y / sheet._it.size.y
 		t.check(absf(tall - SizeData.RACES[q[1]] / BeastBeside.Measures.tall(q[0])) < .02 * tall, "%s beside a %s, at their true sizes (%.2f)" % [q[0], q[1], tall])
 		await t.shot("beside-%s.png" % q[1])
 		await _press("beside")

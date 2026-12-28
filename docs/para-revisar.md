@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.163: cada trampa sale distinta, y tú de cuerpo entero
+
+**Qué trae:** lo que dijiste al ver los vídeos de una en una. Grietas, raíces, copos, charcos, la raja del vapor y la jaula de rayos se inventan de nuevo en cada trampa, y crecen poco a poco. El agua se cierra en una sola ola y ya no se corta; la arena sale girando; la raja del vapor se queda bajo la nube y luego se cierra; el acero tiene una hoja enorme en el centro justo. Y en el bestiario sales entero, con botas, túnica y capa.
+
+**Para verlo:** lanza la misma trampa varias veces. Bestiario, una criatura de piedra que ya hayas entendido, «Dibujarla a mi lado».
+
+**Lo que decidí yo:** el 140 % del acero se lo lleva el más cercano al centro, pero solo si la hoja grande lo toca; si no hay nadie en medio, todos reciben 60. El agua, el acero y el vapor se ven un poco más de tiempo; el daño y cuándo pega no cambian. En la escarcha elegí el copo de nieve.
+
+**Lo que me deja dudas:** la hoja grande del acero tapa medio segundo a quien esté debajo.
+
 ## v0.162: las diez trampas
 
 **Qué trae:** cada elemento tiene su trampa, con los daños y los tiempos que aprobaste. Se arma, se asienta con un golpe seco, se queda quieta y salta.

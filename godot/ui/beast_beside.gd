@@ -1,7 +1,7 @@
 class_name BeastBeside
 extends Control
 ## A creature and you, side by side at their true sizes, in pencil (the owner's idea, v0.159): the first time, the pencil goes over the page and
-## draws them; from then on they are there. Your lower half is a stand-in (tools/front/legs.py) until the Cartographer has people down to their feet.
+## draws them; from then on they are there. You are whole, in your robe and your guild's cloak (tools/carto/whole.py, v0.163).
 
 const FIRST := .85         # seconds: it, you, and the measures
 const SECOND := .85
@@ -13,6 +13,7 @@ const LEAD := Color("#3b2a1c")
 
 static var _them := {}
 static var _you := {}
+static var _scale := 0.0      # (pixels a metre, the same for all of them)
 var id := ""
 var t := 99.0
 var _it: TextureRect
@@ -44,31 +45,13 @@ static func them(who: String) -> Dictionary:
 	return _them[who]
 
 
-## You from the front, whole: your portrait, with a robe's skirt and boots under it.
+## You from the front, whole, and how tall you are without counting what sticks out of your hair (`high`), in human mages.
 static func you() -> Dictionary:
-	var race: String = Save.d.get("race", "human")
-	var n := Player.art(race, str(Save.d.get("robe", "purple")))
+	var n := Player.sprite_name()
 	if not _you.has(n):
-		var bust: Image = load("res://assets/people/portraits/%s.png" % n).get_image()
-		if bust.is_compressed(): bust.decompress()
-		bust.convert(Image.FORMAT_RGBA8)
-		bust = bust.get_region(bust.get_used_rect())
-		var low := bust.get_region(Rect2i(0, bust.get_height() - 60, bust.get_width(), 60)).get_used_rect()
-		var legs: Image = load("res://assets/front/legs.webp").get_image()
-		if legs.is_compressed(): legs.decompress()
-		legs.convert(Image.FORMAT_RGBA8)
-		var k := low.size.x / 462.0 * .98
-		var tall: float = {"dwarf": .66, "halfling": .8}.get(race, 1.0)
-		legs.resize(roundi(legs.get_width() * k), roundi(legs.get_height() * k * tall), Image.INTERPOLATE_LANCZOS)
-		var w := maxi(bust.get_width(), legs.get_width())
-		var top := bust.get_height() - 26
-		var im := Image.create_empty(w, top + legs.get_height(), false, Image.FORMAT_RGBA8)
-		im.blend_rect(legs, Rect2i(Vector2i.ZERO, legs.get_size()), Vector2i((w - bust.get_width()) / 2 + low.get_center().x - legs.get_width() / 2, top))
-		im.blend_rect(bust, Rect2i(Vector2i.ZERO, bust.get_size()), Vector2i((w - bust.get_width()) / 2, 0))
-		im = im.get_region(im.get_used_rect())
-		im.generate_mipmaps()
-		var h: float = SizeData.RACES.get(race, SizeData.MAGE) / SizeData.MAGE
-		_you[n] = {"tex": ImageTexture.create_from_image(im), "size": Vector2(h * im.get_width() / im.get_height(), h)}
+		if _scale == 0: _scale = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/whole/whole.json")).px
+		var tex: Texture2D = load("res://assets/people/whole/%s.webp" % n)
+		_you[n] = {"tex": tex, "size": tex.get_size() / (_scale * SizeData.MAGE), "high": SizeData.RACES.get(Save.d.get("race", "human"), SizeData.MAGE) / SizeData.MAGE}
 	return _you[n]
 
 
@@ -133,12 +116,12 @@ func _draw() -> void:
 		var fs := Kit.fs(15)
 		var tall := Measures.tall(id)
 		var top := _it.position.y
-		var mine := _me.position.y
+		var mine: float = ground - _me.size.y * you().high / you().size.y
 		# (each says its height at its own end, so that two of a height don't write over each other)
 		draw_dashed_line(Vector2(Kit.px(4), top), Vector2(_it.position.x + _it.size.x, top), Color(MARK, .7 * f), 1, 5)
 		draw_string(Look.BODY_ITALIC, Vector2(Kit.px(4), top - Kit.px(5)), Measures.metres(tall), HORIZONTAL_ALIGNMENT_LEFT, -1, fs, Color(MARK, f))
 		draw_dashed_line(Vector2(_me.position.x, mine), Vector2(size.x - Kit.px(4), mine), Color(MARK, .7 * f), 1, 5)
-		draw_string(Look.BODY_ITALIC, Vector2(0, mine - Kit.px(5)), Measures.metres(_me.size.y / _it.size.y * them(id).size.y * SizeData.MAGE), HORIZONTAL_ALIGNMENT_RIGHT, size.x - Kit.px(4), fs, Color(MARK, f))
+		draw_string(Look.BODY_ITALIC, Vector2(0, mine - Kit.px(5)), Measures.metres(Measures.mine()), HORIZONTAL_ALIGNMENT_RIGHT, size.x - Kit.px(4), fs, Color(MARK, f))
 		draw_string(Look.BODY_ITALIC, Vector2(_me.position.x, ground + Kit.px(22)), T(SizeData.ME), HORIZONTAL_ALIGNMENT_CENTER, _me.size.x, fs, Color(LEAD, f))
 		var y := ground + Kit.px(16)
 		var x0 := _it.position.x

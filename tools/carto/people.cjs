@@ -13,6 +13,8 @@
 // With 'walk' [race] (v0.113.1): the calm walk and the two idle shifts, man and woman; with 'hips': where the belt is, in palms.json.
 // With 'women' (v0.110.1): the mage as a woman, everything there is of the man (portraits, poses, hands, rest, cloaks),
 // as mage-f-[race-]<robe>...png (Cartographer v1022+). A race after it draws only that one, so the five can run side by side.
+// With 'whole' [race] (Cartographer v1134+): the mage from the front down to the feet, man and woman, every robe and cloak, in
+// whole/, all in one frame and at one scale; whole.json there says where the soles, the crown and the middle are.
 const path = require('path');
 const { openCarto, savePng } = require('./carto.cjs');
 const [app, outDir = 'src/assets', ONLY, NAME] = process.argv.slice(2);  // ONLY 'portraits': only the dialogue portraits; 'foes': only FOES; 'guild': only GUILD; 'ash': only ASH; 'folk': only the villagers; 'quarry': only QUARRY; 'returned': only RETURNED; 'town': only TOWN and PASSERS (and a name after it: only that one); 'cloaks': only the mage in the Order's cloaks
@@ -245,6 +247,25 @@ const HANDS = [['push', '1'], ['push', '2'], ['push', '3'], ['carry', '1'], ['ca
         }
       }
       console.log('wrote', n, 'women', only || '');
+      return;
+    }
+    if (GODOT && ONLY === 'whole') {
+      const fs = require('fs'), only = process.argv[5], dir = path.join(outDir, 'whole'), PX = 320, frames = {};
+      let n = 0;
+      for (const [name0, spec0] of PEOPLE.filter(([n]) => n.startsWith('mage-'))) {
+        const race = spec0.race || 'human';
+        if (only && only !== race) continue;
+        for (const cloak of CLOAKS) for (const her of [false, true]) {
+          const name = `${her ? name0.replace('mage-', 'mage-f-') : name0}${cloak ? '-' + cloak : ''}`;
+          const spec = { ...spec0, t: 'npcWizardFront', face: 'on', full: true, staff: 'none', ...(her ? { sex: 'f', hairs: HER[race] } : {}), ...(cloak ? { cloak } : {}) };
+          savePng(await c.call((C, s, px) => C.person(s, { px }), spec, PX), path.join(dir, `${name}.png`));
+          const at = `${race}-${her ? 'f' : 'm'}`;
+          if (!frames[at]) frames[at] = await c.call((C, s, px) => C.personFrame(s, { px }), spec, PX);
+          n++;
+        }
+      }
+      fs.writeFileSync(path.join(dir, `frames-${only || 'all'}.json`), JSON.stringify(frames));
+      console.log('wrote', n, 'whole mages', only || '');
       return;
     }
     // The mage with nothing in hand, arms by the sides (v0.107): the wizard's plain pose, in every race, robe and cloak.

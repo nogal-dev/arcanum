@@ -1,6 +1,6 @@
 # Las trampas, elemento por elemento
 
-Hablado con el dueño el 28 de diciembre. **Montadas en la v0.162** (`world/traps.gd`, `trap_fx.gd`, `data/trap_data.gd`). Aquí está lo que hace cada una y por qué; faltan los nombres.
+Hablado con el dueño el 28 de diciembre. **Montadas en la v0.162** (`world/traps.gd`, `trap_fx.gd`, `data/trap_data.gd`). Aquí está lo que hace cada una y por qué; faltan los nombres. **Ninguna sale igual que otra** (idea del dueño, v0.163): grietas, raíces, copo, charco y jaula se inventan en cada trampa. La hoja grande del acero sale en el centro justo, no sobre el enemigo más cercano (dueño).
 
 Decidido por el dueño: que ninguna sea «una explosión de un color», y que la de planta del mago no sea una boca (el cepo es solo del Acechador del pantano, y cuenta como trampa de planta).
 

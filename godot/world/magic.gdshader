@@ -260,34 +260,59 @@ for (int j = 0; j < 2; j++) {
 return c;
 }
 
-// a trap of water: a still puddle. p: how much of it has come up; thick: how far its middle has sunk
+// (its outline: another one with each seed)
+float shore(vec2 dir, float seed) { return .72 + .30 * (n(dir * 1.3 + vec2(seed * 3.1, seed * 5.7)) * .62 + n(dir * 3.1 + vec2(seed * 2.3, 9.0)) * .38); }
+
+// a trap of water: a still puddle. p: how much of it there is; thick: how far its middle has sunk
 vec4 pool(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
-	float d = length(q), a = atan(q.y, q.x);
+	float d = length(q);
 	vec2 dir = q / max(d, .001);
-	float R = .95 * p * (.84 + .30 * fbm(dir * 1.5 + seed)) * (1.0 - .22 * thick);
+	float R = .94 * p * shore(dir, seed);
 	vec4 c = vec4(0.0);
-	if (d > R + .035) return c;
+	if (d > R + .03) return c;
 	if (d > R) return vec4(.10, .15, .20, .45);
 	float in_ = d / max(R, .01);
 	c = in_ > .80 ? cb : mix(cb, cc, .55);
 	if (in_ < .55) c = cc;
-	// (sunk, it is a bowl: darker and darker, with the light on its far wall)
+	// (sunk, it is a bowl: darker and darker, and its wall catches the light all round)
 	if (thick > .02) {
 		if (in_ < .75 * thick + .1) c = vec4(cc.rgb * .72, 1.0);
 		if (in_ < .45 * thick) c = vec4(cc.rgb * .45, 1.0);
-		if (abs(in_ - .80 * thick - .08) < .035 && q.y + q.x > -.1) c = ca;
+		if (thick > .25 && abs(in_ - .75 * thick - .1) < .016 + .012 * n(dir * 4.0 + seed)) c = mix(cb, ca, .6);
 	}
-	// a ripple now and then, and the sky on it
+	// a ripple now and then
 	float w = fract(t * .38 + seed);
-	if (thick < .02 && p > .98 && abs(in_ - w) < .018 * (1.2 - w) && fbm(dir * 3.0 + 5.0) > .38) c = mix(cb, ca, .8 - .5 * w);
-	if (in_ < .92 && in_ > .5 && thick < .3 && a < -1.5 && a > -2.5 && abs(in_ - .70 - .06 * sin(a * 7.0 + t)) < .035) c = ca;
+	if (thick < .02 && p > .9 && abs(in_ - w) < .022 * (1.1 - w) * (.5 + n(dir * 3.0 + seed))) c = mix(cb, ca, .7 - .6 * w);
 	if (in_ > .955) c = mix(cb, ca, .7);
 	c.a = .9;
 	return c;
 }
 
+// the water coming back over itself, a wall of it from every side at once: p, from the edge (0) to the middle (1)
+vec4 close_(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	vec2 dir = q / max(d, .001);
+	float go = p * p * (1.6 - .6 * p);
+	float in_ = .97 * (1.0 - go) * (.90 + .20 * n(dir * 3.4 + seed + go * 1.5)) - .06;      // (its front, uneven, but whole)
+	float wide = (.05 + .30 * go) * (.7 + .6 * n(dir * 2.6 + seed + 7.0));
+	vec4 c = vec4(0.0);
+	if (d < in_ || d > in_ + wide) {
+		// what it leaves behind it is a film of water, thinner the farther
+		float film = 1.0 - smoothstep(0.0, .45, d - in_ - wide);
+		if (d > in_ && d < .74 + .20 * n(dir * 3.0 + seed + 3.0) && film * (1.0 - p * .4) > .35 + .4 * n(q * 5.0 + seed)) c = vec4(cb.rgb, .38);
+		return c;
+	}
+	float k = (d - in_) / wide;
+	float strand = n(vec2(k * 2.0 - go * 5.0, seed) + dir * 7.0);
+	c = k < .26 ? ca : k < .60 ? (strand > .56 ? mix(cb, ca, .5) : cb) : cc;
+	if (k > .93) c = vec4(cc.rgb * .7, 1.0);
+	c.a = .95;
+	return c;
+}
+
 // the column of water that shoots up at you, from above: a crown of foam that opens and falls back
 vec4 spout(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	q *= 1.5;      // (its square is that much bigger, so that none of it is cut off)
 	float d = length(q);
 	vec2 dir = q / max(d, .001);
 	float up = sin(3.14159 * pow(clamp(p, 0.0, 1.0), .55));
@@ -300,7 +325,9 @@ vec4 spout(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, floa
 		float k = (d - max(hole, 0.0)) / max(front - max(hole, 0.0), .01);
 		float strand = fbm(vec2(atan(q.y, q.x) * 6.0, d * 3.0 - p * 7.0) + seed);
 		c = k > .80 ? ca : strand > .58 ? mix(cb, ca, .55) : k > .30 ? cb : cc;
-		c.a = .95 * (1.0 - smoothstep(.72, 1.0, p));
+		c.a = .95;
+		// it comes apart in shreds as it falls, each when its turn comes, and is not simply gone
+		if (fbm(q * 3.4 + seed * 1.7) * .75 + k * .30 < (p - .34) * 1.9) c = vec4(0.0);
 	}
 	// its head, coming up
 	float head = .46 * up * (1.0 - smoothstep(.35, .62, p));
@@ -329,21 +356,25 @@ vec4 rink(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float
 	return c;
 }
 
-// a trap of sand: a funnel. p: how open; thick: how far round it has turned
+// a trap of sand: a funnel. p: how open; thick: how far round it has turned. It opens turning: the sand begins to go round and sinks in the middle, more and more
 vec4 pit(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
 	float d = length(q), a = atan(q.y, q.x);
-	float R = .96 * p * (.92 + .10 * fbm(q / max(d, .001) * 2.0 + seed));
 	vec4 c = vec4(0.0);
-	if (d > R) return c;
-	float in_ = d / max(R, .01);
+	if (d > .99) return c;
+	float in_ = d / .96;
 	float turn = a + 2.6 * log(in_ + .06) + thick * 25.13274;
 	float arm = fbm(vec2(cos(turn), sin(turn)) * 1.9 + vec2(in_ * 1.6, seed)) + .10 * sin(turn * 3.0);
-	float deep = in_ + (arm - .5) * .42;
+	// (its arms reach out first, and what is between them follows)
+	float R = 1.55 * p * (.45 + .75 * arm);
+	float full = .955 * (.95 + .05 * n(q / max(d, .001) * 2.0 + seed));
+	if (in_ > min(R, full)) return c;
+	float sunk = smoothstep(.15, 1.0, p);
+	float deep = mix(.80, in_, sunk) + (arm - .5) * .42;
 	c = deep > .74 ? ca : deep > .47 ? cb : deep > .22 ? cc : vec4(cc.rgb * .62, 1.0);
-	if (in_ < .10) c = vec4(cc.rgb * .34, 1.0);
+	if (in_ < .10 * sunk) c = vec4(cc.rgb * .34, 1.0);
 	float g = h(floor(vec2(cos(turn), sin(turn)) * in_ * 26.0));
 	if (g > .90 && in_ > .14) c = g > .96 ? ca : cc;
-	c.a = in_ > .93 ? .55 : .95;
+	c.a = in_ > .93 || R - in_ < .05 ? .55 : .95;
 	return c;
 }
 
@@ -363,6 +394,7 @@ vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec
 	if (what == 12) return spout(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 13) return rink(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 14) return pit(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 15) return close_(q, p, seed, ca, cb, cc, cr, thick);
 	return vec4(0.0);
 }
 

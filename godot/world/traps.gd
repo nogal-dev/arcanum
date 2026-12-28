@@ -10,7 +10,7 @@ static func spring(r: Dictionary, k := 1.0) -> Dictionary:
 	var d: Dictionary = TrapData.KINDS[r.el]
 	var mine: bool = r.team == "player"
 	var w := {"r": r, "el": r.el, "x": r.x, "y": r.y, "R": r.r, "t": 0.0, "k": k, "n": 0, "got": [], "out": [], "mine": mine, "storey": r.get("storey", -1),
-		"life": d.life if mine else TrapData.THEIRS.get(r.el, d.life), "tier": int(r.mods.get("tier", 0)) if r.mods != null else 0, "seed": randi() % 50}
+		"life": d.life if mine else TrapData.THEIRS.get(r.el, d.life), "tier": int(r.mods.get("tier", 0)) if r.mods != null else 0, "seed": TrapFX.seed_of(r)}
 	if not mine and r.el == "water": w.t = d.blow      # (theirs strikes at once: what is seen of it is the column)
 	Run.SPRUNG.append(w)
 	if not mine: return w
@@ -37,8 +37,9 @@ static func spring(r: Dictionary, k := 1.0) -> Dictionary:
 				e.set_meta("ride", [w, v.angle(), v.length(), i])
 				i += 1
 		"steel":
+			# (the great blade comes up in the middle, always: only somebody it reaches takes it)
 			w.got.sort_custom(func(a, b): return _off(w, a) < _off(w, b))
-			for i in w.got.size(): _hit(w, w.got[i], d.hit if i == 0 else d.rest)
+			for i in w.got.size(): _hit(w, w.got[i], d.hit if i == 0 and _off(w, w.got[0]) - w.got[0].r < w.R * d.mid else d.rest)
 		"steam", "frost": for e in w.got: _hit(w, e, d.hit)
 	Storeys.acting = floor_
 	return w

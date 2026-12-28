@@ -342,25 +342,29 @@ func _solo(el: String) -> void:
 	cam.position_smoothing_enabled = false
 	cam.set_process(false)
 	cam.set_physics_process(false)
-	# two inside, one by the edge and one just outside
-	var foes := []
-	for q: Array in [["pebble", Vector2(10, 6)], ["spiker", Vector2(-42, 22)], ["pebble", Vector2(20, -46)], ["pebble", Vector2(98, 26)]]:
-		foes.append(_doll(c + q[1] - t.player().position, "normal", q[0]))
-	await t.step(6)
-	_put(el, c, 5.0)
-	DirAccess.make_dir_recursive_absolute(LOOK)
-	for i in 144:
-		# (on the ice they have to be going somewhere: that they slide is what there is to see)
-		if el == "frost" and i == 26:
-			for e in foes:
-				e.sp = 75.0
-				e.aggro = true
-		cam.global_position = c
-		cam.reset_smoothing()
-		for e in foes: if is_instance_valid(e): e.hp = 99999.0
-		Run.TX.clear()
-		await t.step(2)
-		t.main.get_viewport().get_texture().get_image().save_jpg("%s/solo-%s%03d.jpg" % [LOOK, el, i], .92)
+	for take in 3:
+		# two inside, one by the edge and one just outside
+		var foes := []
+		for q: Array in [["pebble", Vector2(10, 6)], ["spiker", Vector2(-42, 22)], ["pebble", Vector2(20, -46)], ["pebble", Vector2(98, 26)]]:
+			foes.append(_doll(c + q[1] - t.player().position, "normal", q[0]))
+		await t.step(6)
+		_put(el, c, 5.0)
+		Run.TR[-1].seed = 211 + take * 37 + MagicData.ELS.find(el) * 5
+		DirAccess.make_dir_recursive_absolute(LOOK)
+		for i in 140:
+			# (on the ice they have to be going somewhere: that they slide is what there is to see)
+			if el == "frost" and i == 26:
+				for e in foes:
+					e.sp = 75.0
+					e.aggro = true
+			cam.global_position = c
+			cam.reset_smoothing()
+			for e in foes: if is_instance_valid(e): e.hp = 99999.0
+			Run.TX.clear()
+			await t.step(2)
+			t.main.get_viewport().get_texture().get_image().save_jpg("%s/solo-%s%d-%03d.jpg" % [LOOK, el, take, i], .92)
+		_clean()
+		await t.step(4)
 	t.check(Run.TR.is_empty(), "%s: filmed" % el)
 
 

@@ -5,7 +5,7 @@ extends Node2D
 ## still its picture (Effects._orb_pic), with what it leaves behind it.
 ## Whoever draws asks for its own (on) while it draws, says what there is this time (fly, ground, top, zone), and this paints it over that one's drawing.
 
-enum { FLAME, BLAST, WHIRL, DROP, FAN, PUFF, GUST, GRAINS, BOIL, CLOUD, SWIRL, POOL, SPOUT, RINK, PIT }
+enum { FLAME, BLAST, WHIRL, DROP, FAN, PUFF, GUST, GRAINS, BOIL, CLOUD, SWIRL, POOL, SPOUT, RINK, PIT, CLOSE }
 
 const ELS := ["fire", "water", "earth", "wind", "lightning", "steel", "plant", "frost", "sand", "steam"]      # (the shader's order)
 const TONES := {"fire": ["#fff0b8", "#ffba45", "#f0662a"], "water": ["#e4f7ff", "#3f96ea", "#1f57ac"], "earth": ["#e3c391", "#b08a57", "#6d4f31"], "wind": ["#ffffff", "#b9cbd3", "#8399a3"],
@@ -18,6 +18,9 @@ const FLIES := {"fire": [FLAME, 3.5], "water": [DROP, 1.55], "wind": [WHIRL, 2.5
 const LASTS := {"fire": .7, "water": .62, "wind": .55, "earth": .8, "lightning": .34, "steel": .34, "plant": .95, "frost": .95, "sand": .5, "steam": .4}
 
 var _squares: Node2D
+var _low: Node2D      # (lines that go under the squares)
+var _lows := []
+var _rid := RID()      # (whose the triangles are, while they are being laid)
 var _quads := []
 var _lines := []
 var _frame := -1
@@ -44,6 +47,10 @@ static func on(ci: CanvasItem) -> OrbFX:
 
 func _init() -> void:
 	texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+	_low = Node2D.new()
+	_low.show_behind_parent = true
+	_low.draw.connect(_draw_low)
+	add_child(_low)
 	_squares = Node2D.new()
 	_squares.show_behind_parent = true
 	var m := ShaderMaterial.new()
@@ -55,12 +62,14 @@ func _init() -> void:
 
 func _process(_dt: float) -> void:
 	# whoever draws has nothing to say any more
-	if _frame < Engine.get_process_frames() - 1 and not (_quads.is_empty() and _lines.is_empty()): _clear()
+	if _frame < Engine.get_process_frames() - 1 and not (_quads.is_empty() and _lines.is_empty() and _lows.is_empty()): _clear()
 
 
 func _clear() -> void:
 	_quads.clear()
 	_lines.clear()
+	if not _lows.is_empty(): _low.queue_redraw()
+	_lows.clear()
 	queue_redraw()
 	_squares.queue_redraw()
 
@@ -69,6 +78,13 @@ func _paint() -> void:
 	var a := Time.get_ticks_usec()
 	for q in _quads: _squares.draw_primitive(q[0], q[1], q[2])
 	spent += Time.get_ticks_usec() - a
+
+
+func _draw_low() -> void:
+	_rid = _low.get_canvas_item()
+	for l in _lows: l.call()
+	_flush()
+	_rid = RID()
 
 
 func _draw() -> void:
@@ -91,10 +107,25 @@ var _k := PackedColorArray()
 var _i := PackedInt32Array()
 func _flush() -> void:
 	if _i.is_empty(): return
-	RenderingServer.canvas_item_add_triangle_array(get_canvas_item(), _i, _p, _k)
+	RenderingServer.canvas_item_add_triangle_array(_rid if _rid.is_valid() else get_canvas_item(), _i, _p, _k)
 	_p.clear()
 	_k.clear()
 	_i.clear()
+
+
+## Something that keeps still is worked out once and kept: `f` draws it round the middle (0, 0), and `key` says everything it depends on.
+static var _kept := {}
+func baked(key: String, at: Vector2, f: Callable) -> void:
+	_flush()
+	if not _kept.has(key):
+		if _kept.size() > 300: _kept.clear()
+		f.call()
+		_kept[key] = [_p.duplicate(), _k.duplicate(), _i.duplicate()]
+		_p.clear()
+		_k.clear()
+		_i.clear()
+	var m: Array = _kept[key]
+	if not m[2].is_empty(): RenderingServer.canvas_item_add_triangle_array(_rid if _rid.is_valid() else get_canvas_item(), m[2], Transform2D(0, at) * (m[0] as PackedVector2Array), m[1])
 
 
 ## One square of the shader: `half` its half side, `p` how far on it is, `thick` how solid.
@@ -108,6 +139,12 @@ func square(what: int, el: String, at: Vector2, half: float, turn: float, p: flo
 		uv.append(base + Vector2(.5, .5) + (c + Vector2.ONE) / 2)
 	var say := Color(clampf(p, 0, 1), (seed_ % 50) / 255.0, thick, a)
 	_quads.append([pts, PackedColorArray([say, say, say, say]), uv])
+
+
+## Lines under what the shader paints (no pictures nor turns there).
+func low(f: Callable) -> void:
+	_lows.append(f)
+	_low.queue_redraw()
 
 
 func lines(f: Callable, xf := Transform2D.IDENTITY) -> void: _lines.append([xf, f])
