@@ -42,6 +42,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 - **La de luz se queda clavada también,** pero la lanza sola; la de hielo lleva a alguien.
 
 - **Fuego, aprobada (dueño, 28 de diciembre).** Serpentea **hacia los lados**, y el gusano de arena de arriba abajo, para que no sean lo mismo. Va de lado a lado una casilla a cada parte de la línea, avanza recto hacia donde apuntas y da una vez a cada uno.
+- **Hielo, la brocheta (idea del dueño, para una maestría):** en vez de solo al primero, ensarta hasta a tres en fila, se los lleva y los deja helados juntos contra la pared. El de la pared se lleva el choque fuerte; los otros, la mitad, por chocar contra él (`choques.md`). Ningún otro hechizo ensarta a varios. De base, uno.
 - **Arena:** el gusano le estaba gustando al dueño; falta el sí.
 
 ## Orbes
