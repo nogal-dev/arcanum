@@ -1,6 +1,6 @@
 # Las cadenas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** Los nombres, propuestos abajo.
+**Efectos aprobados por el dueño, sin montar.** Los nombres, también, abajo.
 
 ![Boceto](cadenas.png)
 
@@ -38,19 +38,24 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 - **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
 - **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.
 
-## Nombres (propuesta)
+## Nombres
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Reguero de pólvora | Powder Trail | Mecha viva |
-| Agua | Golpe de mar | Breaker | Resaca, de la recámara |
-| Tierra | Canto rodado | Rolling Stone | Piedra partida |
-| Viento | Media luna | Half Moon | Viento errante |
-| Relámpago | Relámpago en cadena | Chain Lightning | Relámpago inquieto |
-| Acero | Cadena de púas | Barbed Chain | Eslabones de acero |
-| Planta | Hiedra sedienta | Thirsty Ivy | Raíz viajera |
-| Escarcha | Frío contagioso | Catching Cold | Beso del invierno |
-| Arena | Espejismo | Mirage | Falso reflejo |
-| Vapor | Punto de ebullición | Boiling Point | Fuga de vapor |
+Elegidos por el dueño el 28 de diciembre.
 
-**Media luna** pide que el bumerán se vea así: una hoja curva de viento que gira. «Resaca» ya es una mejora de agua: si se usa, hay que cambiar una de las dos.
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Mecha viva | Live Fuse |
+| Agua | Resaca | Undertow |
+| Tierra | Piedra partida | Splitting Stone |
+| Viento | Media luna | Half Moon |
+| Relámpago | Cadena de relámpagos | Chain Lightning |
+| Acero | Eslabones de acero | Steel Links |
+| Planta | Hiedra viajera | Travelling Ivy |
+| Escarcha | Beso del invierno | Winter's Kiss |
+| Arena | Espejismo | Mirage |
+| Vapor | Punto de ebullición | Boiling Point |
+
+- **Resaca** vale por los dos sentidos (dueño): el mar que arrastra, y cómo acaban ellos, amontonados y dando tumbos.
+- **Al montarla, cambiar una mejora de agua** que ya se llama Resaca (Undertow; los empapados van un 25 % más lentos). Propuesta: **Lastre** (Waterlogged).
+- **Piedra partida:** el pedrusco va por el aire y se parte al dar; no rueda. Otra idea, sin decidir: **Roca madre** (Mother Rock), que además es un término de verdad.
+- **Media luna:** el bumerán es una hoja curva de viento que gira.

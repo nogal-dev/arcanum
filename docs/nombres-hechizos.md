@@ -121,6 +121,23 @@ Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, 
 | Arena | Garganta de arena | Throat of Sand |
 | Vapor | Fumarola | Fumarole |
 
+### Cadena: salta de un enemigo a otro
+
+Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obliga a cambiar el nombre de una mejora de agua.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Mecha viva | Live Fuse |
+| Agua | Resaca | Undertow |
+| Tierra | Piedra partida | Splitting Stone |
+| Viento | Media luna | Half Moon |
+| Relámpago | Cadena de relámpagos | Chain Lightning |
+| Acero | Eslabones de acero | Steel Links |
+| Planta | Hiedra viajera | Travelling Ivy |
+| Escarcha | Beso del invierno | Winter's Kiss |
+| Arena | Espejismo | Mirage |
+| Vapor | Punto de ebullición | Boiling Point |
+
 ## La recámara
 
 Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
@@ -129,7 +146,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 |---|---|
 | Telón de llamas | Contrafuego |
 | Égida ardiente | Contrafuego (hay una mejora del escudo que se llama Égida) |
-| Resaca | Pleamar |
 | Cascada | Pleamar |
 | Losa sepulcral | Lápida |
 | Parapeto | Lápida |
@@ -156,26 +172,25 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Hielo fino | Hielo traicionero |
 | Boca del desierto | Garganta de arena |
 | Escape de vapor | Fumarola |
+| Reguero de pólvora | Mecha viva |
+| Golpe de mar | Resaca |
+| Canto rodado | Piedra partida |
+| Viento errante | Media luna |
+| Relámpago inquieto | Cadena de relámpagos |
+| Cadena de púas | Eslabones de acero |
+| Hiedra sedienta | Hiedra viajera |
+| Raíz viajera | Hiedra viajera |
+| Frío contagioso | Beso del invierno |
+| Falso reflejo | Espejismo |
+| Fuga de vapor | Punto de ebullición |
+| Salto de agua | Resaca |
+| Vasos comunicantes | Resaca |
+| Roca madre | Piedra partida |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
 
 **No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Cadena: salta de un enemigo a otro
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Reguero de pólvora | Powder Trail |
-| Agua | Salto de agua, Vasos comunicantes | Leaping Water, Communicating Vessels |
-| Tierra | Canto rodado | Rolling Stone |
-| Viento | Viento errante | Wandering Wind |
-| Relámpago | Relámpago en cadena | Chain Lightning |
-| Acero | Eslabones de acero | Steel Links |
-| Planta | Raíz viajera | Travelling Root |
-| Escarcha | Frío contagioso | Catching Cold |
-| Arena | Espejismo | Mirage |
-| Vapor | Fuga de vapor | Steam Leak |
 
 ### Órbita: orbes que giran a tu alrededor
 
