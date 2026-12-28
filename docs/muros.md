@@ -8,7 +8,7 @@
 
 Del escudo coge que te protege; de la lanza, que sale lejos. **El escudo dura un instante y va contigo; el muro se queda donde lo pones y cambia el sitio donde peleas.** Todos sirven solos: cortan el paso, protegen o hacen daño a quien se acerca.
 
-- **Los que no son macizos son como un portal** (dueño, 28 de diciembre): tus hechizos los atraviesan, y son la herramienta más natural del juego para cambiar otros hechizos. Que pasen sin más sería desaprovecharlos: todo muro que se pueda atravesar le hace algo a lo que lo cruza. Será trabajoso de montar, y el dueño lo sabe.
+- **Los que no son macizos son como un portal** (dueño, 28 de diciembre): tus hechizos los atraviesan, y son la herramienta más natural del juego para cambiar otros hechizos. Que pasen sin más sería desaprovecharlos: todo muro que no sea macizo le hace algo a tu hechizo, o tu hechizo a él, como en el de agua. Será trabajoso de montar, y el dueño lo sabe.
 - **Se pone donde apuntas,** hasta seis casillas, atravesado delante de ti: cinco casillas de largo y seis segundos.
 - **Uno a la vez.** Si pones otro, el primero se deshace.
 - **Los que tienen segundo toque** (tierra, acero, arena y oscuridad) se gastan o cambian al pulsar otra vez.
@@ -19,7 +19,7 @@ Daños sobre un golpe normal de 100.
 | Elemento | Cómo se ve | Qué hace | Daño | Si los estrellas contra él |
 |---|---|---|---|---|
 | **Fuego** | Una hilera de llamas pegadas, el doble de alta que tú. | Las criaturas no se atreven a cruzarla y dan la vuelta. Los proyectiles se queman. Lo que lances tú a través cambia: el agua sale hecha vapor, el hielo, agua, y el acero, al rojo. | 60 a quien la cruce, y se queda ardiendo. | Las llamas estallan y los devuelven: duele más que una pared, y arden. |
-| **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro: nada, y no puede atacar. Los proyectiles también. Al caer, suelta todo de golpe hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. | No chocan: entran y se quedan. |
+| **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro sin poder atacar. Se traga los hechizos, tuyos y suyos, y cada elemento lo cambia. Pulsas otra vez y cae antes, hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. Más lo que haga el lago. | No chocan: entran y se quedan. |
 | **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, además un choque fuerte. | Como contra cualquier pared. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
 | **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
@@ -63,29 +63,34 @@ Daños sobre un golpe normal de 100.
 - **Fuego bendito y maldito:** arden igual que con el fuego normal, además de lo suyo. La llama grande cuenta entre las ocho; hasta tres grandes a la vez. La sombra en llamas prende a quien golpea. Es la primera vez que luz y oscuridad se juntan con otro elemento, como estaba previsto (`luz-oscuridad.md`).
 - No hace falta tener aprendido el otro elemento: lo pone el fuego.
 
-### Agua, qué le hace a cada elemento (propuesta, sin aprobar)
+### Agua, en qué se convierte el lago (propuesta, sin aprobar)
 
-El fuego cambia lo que lo cruza. **El agua, además, puede cambiar ella:** hay hechizos que se quedan en el lago y lo transforman, con los enemigos dentro.
+**Idea del dueño, para que no funcione como el de fuego: el lago se traga lo que le lanzas.** Tus hechizos no pasan al otro lado, pero no se pierden: cada elemento cambia el lago a su manera (unos lo tiñen, otros lo mueven, lo hielan o le dejan algo dentro), y eso les pasa a los que estén en él. Se juega al revés que el de fuego: allí lanzas a través; aquí, primero los metes en el agua. El detalle de cada elemento es de Claude. Sustituye a la tabla anterior, en la que los hechizos cruzaban.
 
-![Lo que cruza el agua](muro-agua.png)
+![El lago, según lo que le tires](muro-agua.png)
 
-| Lanzas | Pasa | Qué cambia |
+**La regla para todos:** el golpe que se traga lo reciben **todos los de dentro, a la mitad**. Y además, el lago cambia hasta que cae:
+
+| Le tiras | El lago | Qué les pasa a los de dentro |
 |---|---|---|
-| Fuego | Vapor | El mismo hechizo, pero de vapor. |
-| Vapor | Agua | Se enfría y vuelve a ser agua: el mismo hechizo, pero de agua. |
-| Tierra | Barro | Pega igual y se les queda pegado: andan a la mitad dos segundos. |
-| Arena | Barro | Lo mismo que la tierra, y pierde lo que hacía la arena. |
-| Planta | Planta regada | Bebe y crece: el doble de grande, y su efecto dura la mitad más. |
-| Agua | Más agua | Sale el doble de gorda y un 25 % más fuerte. |
-| Viento | Aguacero | Se lleva agua: los deja empapados, y saca a los de dentro por el otro lado. |
-| Hielo | El lago se congela | No sale: todo el lago se hace hielo, con ellos congelados dentro. |
-| Rayo | El lago da calambre | Sale igual, y de paso le da el golpe entero a todos los de dentro. |
-| Luz | Agua bendita | Sale igual. El lago brilla: es una llama grande, y cerca de él te curas el doble. |
-| Oscuridad | Agua maldita | Sale igual. El lago se vuelve negro y oscurece la sombra de todos los de dentro. |
-| Acero | Acero mojado | Pega igual y los deja empapados: listos para un rayo. |
+| Fuego | Hierve | Los cuece: 60 más por segundo a todos los de dentro. |
+| Agua | Crece | Se hace el doble de grueso y cae como una ola: 100, no 50. |
+| Tierra | Barro | Al caer se quedan pegados al suelo: dos segundos sin andar. |
+| Viento | Remolino | Dan vueltas y chocan entre ellos. Al caer salen lanzados: choque fuerte. |
+| Rayo | Calambre | El golpe entero a todos los de dentro, no la mitad. |
+| Acero | Cuchillas | Quedan hojas girando dentro: el próximo golpe que se trague les hace el doble. |
+| Planta | Agua verde | Brotan algas venenosas: una dosis por segundo, hasta tres. |
+| Hielo | Se congela | Todos congelados dentro. Al acabar revienta: 90, no 50. |
+| Arena | Agua turbia | Salen con arena en los ojos: tres segundos fallando la mitad. |
+| Vapor | Burbujas | Como una botella agitada: al caer revienta hacia arriba y salen volando. |
+| Luz | Agua bendita | Es una llama grande, y a ti y a los tuyos os cura el doble cerca. |
+| Oscuridad | Agua maldita | Les oscurece la sombra cada segundo. Al tercero, se levanta. |
 
-- **Congelado,** los de dentro quedan como con cualquier hielo: segundo y medio, los élites la mitad. El lago pasa a ser una pared de hielo lisa hasta que se acabe, y al acabar se rompe en vez de caer: 50 igual.
-- **Los demás cambios del lago** le duran hasta que cae. Cuenta el último.
+- **Cómo meterlos:** levantarlo donde ya están, que los coge dentro; empujarlos o lanzarlos contra él, que entran en vez de chocar; o que lo intenten cruzar. Caben cuatro.
+- **Cuenta el último elemento** que le tires. Los proyectiles de los enemigos también se los traga y lo cambian, si no lo has cambiado tú: un mago de fuego puede cocer a los suyos.
+- **Pulsar otra vez** lo hace caer antes, hacia donde apuntas. Sin tocar nada, cae a los seis segundos.
+- **Congelado,** segundo y medio como cualquier hielo, y a los élites la mitad; el resto del tiempo es una pared de hielo.
+- **Mientras está en pie, tú tampoco puedes darles a los de detrás** a través de él: esa es la pega.
 
 ### En los otros diez (propuesta, sin aprobar)
 
@@ -122,6 +127,5 @@ El fuego cambia lo que lo cruza. **El agua, además, puede cambiar ella:** hay h
 - **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: es un espejo.
 - **En la tabla de `choques.md`:** fuego quema; acero, planta y luz cortan o pinchan; tierra y hielo, pared; arena, blando.
 - **Acero:** la reja atrae los rayos, como todo el metal.
-- **Agua:** caben cuatro dentro. Un rayo que la toque da a todos los de dentro, como en los charcos.
 - **Oscuridad:** no se puede abrir la segunda raja en una pared ni al otro lado de un barranco. Cada uno la cruza una vez cada dos segundos, para que nadie se quede dando vueltas.
 - **A élites,** el agarre, el agua y la valla les duran la mitad. **A los jefes,** según `choques.md`.
