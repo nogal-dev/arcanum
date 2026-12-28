@@ -91,7 +91,7 @@ static func nock(e: Enemy, shot: Dictionary, whom: Body) -> void:
 	e.cast_lead = clampf((e.position.distance_to(whom.position) - 34) / ARROW_SPEED, .05, .33)
 	shot.arrow = true
 	var life: float = shot.total + Vector2(shot.x, shot.y).distance_to(Vector2(shot.x2, shot.y2)) / ARROW_SPEED + STUCK
-	Run.FX.append({"type": "arrow", "x": shot.x, "y": shot.y, "t": life, "life": life, "c": Color.WHITE, "el": "frost", "tr": shot, "from": shot.total - e.cast_lead, "k": StoneArt.big(e)})
+	Run.FX.append({"type": "arrow", "x": shot.x, "y": shot.y, "t": life, "life": life, "c": Color.WHITE, "el": shot.el, "tr": shot, "from": shot.total - e.cast_lead, "k": StoneArt.big(e)})
 
 
 ## It breaks on your shield.
@@ -99,10 +99,11 @@ static func snap(shot: Dictionary) -> void:
 	var a := Vector2(shot.x, shot.y)
 	var at := Run.P.position - a.direction_to(Run.P.position) * 24
 	shot.merge({"x2": at.x, "y2": at.y, "snapped": true}, true)
-	OrbFX.burst("frost", at, (at - a).angle(), .6)
+	OrbFX.burst(shot.el, at, (at - a).angle(), .6)
 
 
 static func arrow(ci: CanvasItem, f: Dictionary) -> void:
+	if f.el == "fire": return ForgeFoes.spikes(ci, f)
 	var s: Dictionary = f.tr
 	var a := Vector2(s.x, s.y)
 	var b := Vector2(s.x2, s.y2)

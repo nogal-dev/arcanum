@@ -27,3 +27,7 @@ La versión grande de la tortuga es una cacería: `gremios-historias.md`, «Cace
 ## La marisma (en el juego desde la v0.161)
 
 El Fuego fatuo es un farol en una mano de niebla; el Acechador, una planta cepo, quieta mientras ataca (dueño); el Arquero de escarcha, una arquera de hielo. Dibujos del Cartógrafo, v1131. Faltan sus retratos de frente.
+
+## La Forja de Ascuas (en el juego desde la v0.164)
+
+Salamandra de ascuas, Gota de escoria, Olla a presión, Mantis de atizadores y Gólem de yunque, aprobadas por el dueño, con el daño de antes. Lo nuevo es el toque del crisol del gólem mientras gira: la mitad del estallido y un empujón, una vez por giro. Se quedan pensadas, sin dibujar: gólem de fundición, escarabajo del horno, polilla de fuego, cangrejo crisol y rinoceronte de hierro. Los crisoles son pesos de verdad colgados de su cadena; lo mismo serviría para un mayal, la bola de un preso o una lámpara colgada.

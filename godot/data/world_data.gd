@@ -40,7 +40,7 @@ const DUNGEONS := [
 ]
 
 const ENEMIES := {
-	"imp": {"id":"imp","name":"Ember imp","c":"#d9603a","r":11,"sp":70,"hp":30,"dmg":8,"xp":4,"attacks":[{"el":"fire","form":"orb","cd":2.2,"range":330}]},
+	"imp": {"id":"imp","name":"Ember salamander","c":"#d9603a","r":11,"sp":70,"hp":30,"dmg":8,"xp":4,"attacks":[{"el":"fire","form":"orb","cd":2.2,"range":330}]},
 	"brute": {"id":"brute","name":"Stone brute","c":"#8a6a4a","r":16,"sp":48,"hp":70,"dmg":14,"xp":7,"attacks":[{"el":"earth","form":"nova","cd":3.2,"range":110}]},
 	"devil": {"id":"devil","name":"Dust devil","c":"#b9b2a0","r":10,"sp":95,"hp":26,"dmg":9,"xp":5,"attacks":[{"el":"wind","form":"wave","cd":2.8,"range":300}]},
 	"warden": {"id":"warden","name":"Cinder Warden","c":"#b3452a","r":26,"sp":50,"hp":520,"dmg":16,"xp":80,"attacks":[{"el":"fire","form":"lance","cd":2.4,"range":340},{"el":"earth","form":"nova","cd":4,"range":140},{"el":"fire","form":"trap","cd":3.5,"range":380}]},
@@ -61,10 +61,10 @@ const ENEMIES := {
 	"quaker": {"id":"quaker","name":"Quaking mound","c":"#6b5a48","r":16,"sp":42,"hp":80,"dmg":14,"xp":9,"attacks":[{"el":"earth","form":"nova","cd":3.2,"range":120}]},
 	"golem": {"id":"golem","name":"Deep golem","c":"#5e5048","r":19,"sp":40,"hp":140,"dmg":15,"xp":14,"attacks":[{"el":"earth","form":"orb","cd":2.2,"range":330},{"el":"earth","form":"lance","cd":3,"range":340}]},
 	"stoneheart": {"id":"stoneheart","name":"The Stoneheart","c":"#8a7660","r":32,"sp":38,"hp":1300,"dmg":18,"xp":260,"armored":true,"attacks":[{"el":"earth","form":"orb","cd":1.6,"range":360},{"el":"earth","form":"trap","cd":3,"range":420},{"el":"earth","form":"lance","cd":2.6,"range":380},{"el":"earth","form":"trap","cd":3,"range":420},{"el":"earth","form":"nova","cd":3.6,"range":150}]},
-	"cinderling": {"id":"cinderling","name":"Cinderling","c":"#e0703a","r":10,"sp":80,"hp":34,"dmg":10,"xp":6,"attacks":[{"el":"fire","form":"orb","cd":1.9,"range":330}]},
-	"flarecaller": {"id":"flarecaller","name":"Flarecaller","c":"#c4502a","r":14,"sp":50,"hp":70,"dmg":14,"xp":9,"attacks":[{"el":"fire","form":"nova","cd":3,"range":130}]},
-	"emberlancer": {"id":"emberlancer","name":"Ember lancer","c":"#d8643a","r":12,"sp":58,"hp":55,"dmg":15,"xp":9,"attacks":[{"el":"fire","form":"lance","cd":2.5,"range":350}]},
-	"forgegolem": {"id":"forgegolem","name":"Forge golem","c":"#7a3a24","r":19,"sp":40,"hp":150,"dmg":16,"xp":15,"attacks":[{"el":"fire","form":"orb","cd":2,"range":330},{"el":"fire","form":"nova","cd":3.5,"range":140}]},
+	"cinderling": {"id":"cinderling","name":"Drop of slag","c":"#e0703a","r":10,"sp":80,"hp":34,"dmg":10,"xp":6,"attacks":[{"el":"fire","form":"orb","cd":1.9,"range":330}]},
+	"flarecaller": {"id":"flarecaller","name":"Pressure pot","c":"#c4502a","r":14,"sp":50,"hp":70,"dmg":14,"xp":9,"attacks":[{"el":"fire","form":"nova","cd":3,"range":130}]},
+	"emberlancer": {"id":"emberlancer","name":"Poker mantis","c":"#d8643a","r":12,"sp":58,"hp":55,"dmg":15,"xp":9,"attacks":[{"el":"fire","form":"lance","cd":2.5,"range":350}]},
+	"forgegolem": {"id":"forgegolem","name":"Anvil golem","c":"#7a3a24","r":19,"sp":40,"hp":150,"dmg":16,"xp":15,"attacks":[{"el":"fire","form":"orb","cd":2,"range":330},{"el":"fire","form":"nova","cd":3.5,"range":140}]},
 	"forgemother": {"id":"forgemother","name":"The Forgemother","c":"#ff6a3a","r":30,"sp":45,"hp":1500,"dmg":19,"xp":320,"attacks":[{"el":"fire","form":"orb","cd":1.4,"range":360},{"el":"fire","form":"orbit","cd":7,"range":500},{"el":"fire","form":"nova","cd":3.2,"range":150},{"el":"fire","form":"lance","cd":2.4,"range":380},{"el":"fire","form":"orb","cd":1.4,"range":360}]},
 	"droplet": {"id":"droplet","name":"Droplet","c":"#4a86c8","r":10,"sp":80,"hp":40,"dmg":11,"xp":7,"attacks":[{"el":"water","form":"orb","cd":1.9,"range":330}]},
 	"eelstrike": {"id":"eelstrike","name":"Eel","c":"#2f6a8a","r":12,"sp":85,"hp":60,"dmg":16,"xp":10,"attacks":[{"el":"water","form":"lance","cd":2.3,"range":360}]},
@@ -136,12 +136,12 @@ const SEALS := {
 
 const VILLAGER_LINES := {
 	"ysolde": ["Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Travellers say the marsh south of here has been colder every night. Strange, this time of year.","Maren was a battle mage once, you know. She will not talk about it."],
-	"wenna": ["The ash makes good soil, if only the rain would come.","My grandmother farmed this road before the fires. Stubborn, like me.","Imps trample the shoots for fun. Little devils."],
+	"wenna": ["The ash makes good soil, if only the rain would come.","My grandmother farmed this road before the fires. Stubborn, like me.","Salamanders trample the shoots to lie in the warm ash. Vermin."],
 	"ilse": ["Everything freezes here, sooner or later. Even the well.","I carry water to the whole hamlet. My arms are stronger than any guard's.","Watch the ice on the road. It looks solid until it isn't.","It beats, in there. Every half a minute, or thereabouts. Don't be wet when it does."],
 	"dunstan": ["Forty years cutting stone. The hill always wins in the end.","Those spikers live in the cracks. Don't put your hand where you can't see.","The best stone in the valley comes from this quarry. Ask anyone in Hollowmere."],
 	"odo": ["Pins, ribbons, salt, lamp oil. Anything you need, I carry it.","The crag gets fog every evening. Every single one.","The hawks go for the shiny things. I've lost three mirrors this month.","Three bowls, cut in the rock, one under another. I sat down by the lowest one to eat, once. It gives a little, if you put your weight on it."],
 	"corbin": ["Every season this road sinks a little more. The marsh wants it back.","I carry salt to Hollowmere and fish to the Archive monks. They never pay on time.","Watch the lurkers in the reeds. They wait for the carts to stop."],
-	"pell": ["The imps keep burning my fences. Every season the same.","You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.","Rain has been strange lately. It falls sideways when the wind comes off the crag."],
+	"pell": ["The salamanders keep burning my fences. Every season the same.","You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.","Rain has been strange lately. It falls sideways when the wind comes off the crag."],
 	"harl": ["Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Galecrag, north to the old quarry. Pick one; they are all rough at first.","Every road ends at a dungeon, and something big guards each door.","The old mine past the quarry: miners came back saying the walls breathe. Nobody goes down any more.","Word is, each time one of those dungeons falls, everything out there gets angrier. Keep that in mind."],
 	"osanna": ["A cart of wheat, and it all has to be flour by Friday. I've missed this.","The water comes through the keys now, and I pay for it like everyone. The price came down a bit. I wonder who said something."],
 	"gate_sergeant": ["Welcome to the capital. Keep your magic off the roofs and we'll get along.","Up the wide stairs is the market. Everything in this city starts or ends there.","The other quarters are shut until we know why the lamps go out. Captain's orders."],

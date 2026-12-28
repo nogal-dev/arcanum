@@ -71,6 +71,8 @@ var cast_at := -9.0
 var cast_len := 0.0
 var cast_ang := 0.0
 var cast_lead := 0.0      # (how long before it lands the archer lets go: MarshArt.nock)
+## What it is in the middle of (the Forge's creatures: ForgeFoes).
+var act := {}
 static var _tex := {}
 
 

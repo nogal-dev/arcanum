@@ -109,7 +109,7 @@ const TABLE := {
 ## Old Maren on her first spell: the same element as yours, on the wrong creature.
 const ASK_MAREN := "What was your first spell?"
 const TALES := {
-	"fire": "My first spell was fire, like yours. I threw it at an ember imp, very proud of myself. It lit up like a feast day and had its next one in the air before I did. I ran home with my sleeve smoking.",
+	"fire": "My first spell was fire, like yours. I threw it at an ember salamander, very proud of myself. It lit up like a feast day and had its next one in the air before I did. I ran home with my sleeve smoking.",
 	"water": "My first spell was water, like yours. I threw it at a droplet, of all things. It drank it to the last drop and came back for me, quicker than before. I was drying my boots for three days.",
 	"earth": "My first spell was earth, like yours. I threw it at a pebble sprite. It put my stone on its shoulder, as if I had made it a present, and threw me one of its own at once. I still have the mark.",
 	"wind": "My first spell was wind, like yours. I threw it at a dust devil. It only spun faster, and it was on me before I could laugh. I found my hat a week later.",

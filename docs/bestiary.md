@@ -21,7 +21,7 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 
 ![Una criatura solo vislumbrada](bestiary/glimpsed.jpg)
 
-**Comprender un ataque.** Cada ataque de cada criatura tiene una barra de 10 puntos. Recibirlo da 1, esquivarlo o pararlo 2, y la esquiva perfecta 3: la misma proporción con la que hoy enseñan maestría. Son unas cinco esquivas por hechizo, sin contar muertes, así que no hay que matar cien diablillos. Quien no esquiva bien también llega, más despacio. Junto a la barra, a su misma altura, pone «Visto», «Casi» o «Comprendido».
+**Comprender un ataque.** Cada ataque de cada criatura tiene una barra de 10 puntos. Recibirlo da 1, esquivarlo o pararlo 2, y la esquiva perfecta 3: la misma proporción con la que hoy enseñan maestría. Son unas cinco esquivas por hechizo, sin contar muertes, así que no hay que matar cien salamandras. Quien no esquiva bien también llega, más despacio. Junto a la barra, a su misma altura, pone «Visto», «Casi» o «Comprendido».
 
 ## Qué hay en una página
 

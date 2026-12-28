@@ -162,7 +162,8 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 
 ## Creatures the Cartographer has drawn from above.
 const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
-	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack"}      # (these, from above until they have a portrait)
+	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack",
+	"imp": "foes/forge/page-imp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem"}      # (these, from above until they have a portrait)
 ## Their portraits, from the front. The files are all on one same frame, for the drawing beside you (BeastBeside); here each fills its card.
 const FRONTS := ["pebble", "spiker", "brute", "quaker"]
 static var _pictures := {}

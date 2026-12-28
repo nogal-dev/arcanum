@@ -58,6 +58,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 	e.cast_at = Run.time
 	e.cast_ang = ang
 	e.cast_len = 0.0
+	if ForgeFoes.is_it(e) and ForgeFoes.attack(e, a, dmg, ang, P): return
 	match a.form:
 		"strike":
 			# a blow in front of them, short and quick to warn
@@ -88,6 +89,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 				var from := MarshArt.light_from(e, ang)
 				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
 				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "light"}, true)
+			elif ForgeFoes.is_it(e): ForgeFoes.spat(e, Run.PR[-1], ang, P, sp)
 		"lance":
 			var len := range_ + 40
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})
@@ -270,6 +272,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
 		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
+		if ForgeFoes.still(e) and (e.has_meta("dazed") or e.has_meta("aloft")): ForgeFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
@@ -302,6 +305,7 @@ static func update(dt: float, zone: Zone) -> void:
 		var round_ := false      # (they go by the way round)
 		if e.aggro and Q.hp > 0:
 			var atks: Array = e.def.attacks
+			if e.def.id == "forgegolem" and ForgeFoes.is_it(e) and not ForgeFoes.still(e): e.atk_idx = ForgeGolem.which(e, d)
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
 			var reach: float = a.range * (1 + Heights.reach(zone, e.position, Q.position))
 			var want: float = a.get("keep", minf(reach * .6, 220))
@@ -317,7 +321,7 @@ static func update(dt: float, zone: Zone) -> void:
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 or (e.clutched > Run.time and e.stun <= 0 and e.frozen <= 0) else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
-			if e.def.id in ["pebble", "wisp"] and d >= reach + 20: e.cd = maxf(e.cd, StoneArt.WIND)
+			if d >= reach + 20 and StoneArt.lead(e) > 0: e.cd = maxf(e.cd, StoneArt.lead(e))
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
@@ -334,6 +338,7 @@ static func update(dt: float, zone: Zone) -> void:
 				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
+				if ForgeFoes.is_it(e): ForgeFoes.rest(e)
 		elif not e.march.is_empty(): mv = Mates.marching(e)
 		else:
 			# Drift back home when not fighting.
@@ -342,6 +347,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close):
 			var to := steer(e, mv, zone)
 			mv = unstick(e, mv, zone) if to == Vector2.ZERO and round_ else to
-		if MarshArt.still(e): mv = Vector2.ZERO
+		if MarshArt.still(e) or ForgeFoes.still(e): mv = Vector2.ZERO
 		_going(e, mv * e.sp * f, dt)
 		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)
+		if ForgeFoes.is_it(e): ForgeFoes.step(e, dt)

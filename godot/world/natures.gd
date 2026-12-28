@@ -21,7 +21,7 @@ static func known(nature: String, el: String) -> bool: return Save.d.natures.get
 
 ## Your element el lands on it, about to leave its status.
 static func react(e: Enemy, el: String, done: float, mods: Dictionary) -> void:
-	if not on or e.hp <= 0 or e.trouble != "": return
+	if not on or e.hp <= 0 or e.trouble != "" or ForgeFoes.cool(e, el): return
 	var nature := of(e.def.id)
 	if nature == "" or not NatureData.TABLE[nature].has(el) or Run.time < e.nat_again.get(el, -9.0): return
 	var what: String = NatureData.TABLE[nature][el][0]

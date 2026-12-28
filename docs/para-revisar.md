@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.164: las criaturas de la Forja
+
+**Qué trae:** Salamandra de ascuas, Gota de escoria, Olla a presión, Mantis de atizadores y Gólem de yunque, con sus dibujos y sus avisos.
+
+**Para verlo:** la Forja de Ascuas; la salamandra, también en el Camino de Ceniza.
+
+**Lo que decidí yo:** el gólem lanza como mucho dos veces seguidas y luego va a por ti; el estallido del giro llega a los 2,5 s; la mantis te sigue con la mirada hasta poco antes de lanzar y no se mueve mientras le crecen las púas; aturdir a cualquiera de ellas corta lo que estaba haciendo.
+
+**Lo que me deja dudas:** ahora todas avisan, y la Forja puede quedar fácil. La explosión de la olla tapa medio segundo lo que hay debajo.
+
+**De prestado:** en el bestiario salen vistas desde arriba hasta tener retrato de frente.
+
 ## v0.163: cada trampa sale distinta, y tú de cuerpo entero
 
 **Qué trae:** lo que dijiste al ver los vídeos de una en una. Grietas, raíces, copos, charcos, la raja del vapor y la jaula de rayos se inventan de nuevo en cada trampa, y crecen poco a poco. El agua se cierra en una sola ola y ya no se corta; la arena sale girando; la raja del vapor se queda bajo la nube y luego se cierra; el acero tiene una hoja enorme en el centro justo. Y en el bestiario sales entero, con botas, túnica y capa.

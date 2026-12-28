@@ -730,6 +730,7 @@ static func enemy_died(e: Enemy) -> void:
 	Witch.fell(e)
 	Porter.fell(e)
 	Nest.fell(e)
+	if ForgeFoes.is_it(e): ForgeFoes.died(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

@@ -239,7 +239,7 @@ Las dos se recargan con tu magia, como la campanilla.
 - **La Forja vuelve a abrir, pero no enseguida (idea del dueño).** El metal es de más adelante. Primero dejas libre el volcán; más tarde, cuando hayas ayudado a la gente de la zona del acero, les cuentas que aquí hay una forja vacía. Vienen, encienden los hornos de arriba y sale humo por las chimeneas. Será de donde salga el **hierro y el acero,** igual que de la cantera la piedra. Si aún baja lava, te dicen que les avises cuando deje de hacerlo.
 - **La lluvia** no vuelve aquí: la retiene lo de Stormcrag. Al resolver aquella zona llueve en la ceniza, y a los días está verde.
 
-**Las criaturas** bajan con cada colada: son chispas que saltan del horno. Por eso van a menos cuando se cierra la puerta. Los diablillos pisan los brotes, como ya dice Wenna.
+**Las criaturas** bajan con cada colada: son chispas que saltan del horno. Por eso van a menos cuando se cierra la puerta. Las salamandras pisan los brotes, como ya dice Wenna.
 
 ## Lo que he comprobado
 

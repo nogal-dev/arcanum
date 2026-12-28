@@ -174,7 +174,7 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 
 | La corriente | Qué le ha pasado | Qué hace de nuevo |
 |---|---|---|
-| Diablillo de brasa | Cayó en un molde de la Forja y salió con la piel de hierro | En frío no le haces nada. Hay que calentarlo para que se ablande, y caliente corre más |
+| Salamandra de ascuas | Cayó en un molde de la Forja y salió con la piel de hierro | En frío no le haces nada. Hay que calentarlo para que se ablande, y caliente corre más |
 | Escarchín | Lleva dentro un trozo del hielo que corta Ragna | Tiene su propio latido: cada poco hiela lo que esté mojado a su alrededor, él incluido |
 | Erizo de roca | Vive en las tierras del acero, con chatarra de la ciudad entre las púas | Sus lanzas se quedan clavadas, y luego vuelven a él por el mismo camino |
 | Halcón del vendaval | Forró el nido con plumas del ave | Cuando se lanza trae una ráfaga, que te empuja y desvía los hechizos. Solo si el ave voló |

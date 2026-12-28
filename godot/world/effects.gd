@@ -52,6 +52,8 @@ func _ground() -> void:
 	for f in Run.FX:
 		if f.type == "maw":
 			if _on_view(f.tr): MarshArt.maw(self, f, false)
+		elif f.type == "drip":
+			if _on_view(f.tr): ForgeFoes.drip(self, f)
 		else: fx.ground(f)
 	for t in Run.TE:
 		if not _on_view(t): continue
@@ -200,7 +202,7 @@ func _air() -> void:
 		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
-		if f.type == "maw": continue
+		if f.type in ["maw", "drip"]: continue
 		if f.type == "arrow":
 			if _on_view(f.tr): MarshArt.arrow(self, f)
 			continue

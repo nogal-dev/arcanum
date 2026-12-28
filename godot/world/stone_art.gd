@@ -18,7 +18,7 @@ const DAZED := Color(.8, .76, .95)
 static var _tex := {}
 
 
-static func is_it(e: Enemy) -> bool: return KINDS.has(e.def.id)
+static func is_it(e: Enemy) -> bool: return KINDS.has(e.def.id) or ForgeFoes.is_it(e)
 
 
 static func pic(n: String) -> Texture2D:
@@ -31,7 +31,11 @@ static func big(e: Enemy) -> float: return e.r / float(e.def.r)
 
 
 ## Its middle to its edge, as it is seen.
-static func edge(e: Enemy) -> float: return OUT[e.def.id] * big(e) if is_it(e) else e.r
+static func edge(e: Enemy) -> float: return (ForgeFoeData.OUT if ForgeFoes.is_it(e) else OUT)[e.def.id] * big(e) if is_it(e) else e.r
+
+
+## How long it gathers what it throws before it leaves (0: it doesn't). Creatures keeps it back until you are within reach.
+static func lead(e: Enemy) -> float: return ForgeFoeData.LEAD.get(e.def.id, 0.0) if ForgeFoes.is_it(e) else (WIND if e.def.id in ["pebble", "wisp"] else 0.0)
 
 
 static func dazed(e: Enemy) -> bool: return e.frozen > 0 or e.stun > 0
@@ -53,7 +57,7 @@ static func pose(e: Enemy) -> String:
 
 ## Its fist is about to leave: it whirls its arm only if you are within reach (Creatures keeps it back until you are).
 static func winding(e: Enemy) -> bool:
-	if not e.aggro or e.cd <= 0 or e.cd > WIND or Run.P == null: return false
+	if not e.aggro or e.cd <= 0 or e.cd > lead(e) or Run.P == null: return false
 	return e.position.distance_to(_whom(e).position) < float(e.def.attacks[0].range) + 20
 
 
@@ -76,6 +80,7 @@ static func _face(e: Enemy) -> void:
 
 
 static func draw_it(e: Enemy) -> void:
+	if ForgeFoes.is_it(e): return ForgeFoes.draw_it(e)
 	_face(e)
 	var id: String = e.def.id
 	var now := pose(e)

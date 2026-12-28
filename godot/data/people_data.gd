@@ -156,7 +156,7 @@ const WHO := {
 const HEARD := {
 	"maren_mage": {"about": "maren", "from": "ysolde", "line": "Maren was a battle mage once, you know. She will not talk about it.", "say": "She was a battle mage once. She will not talk about it."},
 	"maren_bram": {"about": "maren", "from": "bram", "line": "Maren says if I practise I can make an orb of water. I made a puddle.", "say": "She told me I could make an orb of water if I practised. I made a puddle."},
-	"pell_fences": {"about": "pell", "from": "pell", "line": "The imps keep burning my fences. Every season the same.", "say": "The imps burn the fences every season. Up they go again, every season."},
+	"pell_fences": {"about": "pell", "from": "pell", "line": "The salamanders keep burning my fences. Every season the same.", "say": "The salamanders burn the fences every season. Up they go again, every season."},
 	"pell_field": {"about": "pell", "from": "pell", "line": "You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.", "say": "Thinks the best way to learn earth magic is to dig a field for a whole summer."},
 	"wenna_gran": {"about": "wenna", "from": "wenna", "line": "My grandmother farmed this road before the fires. Stubborn, like me.", "say": "Her grandmother farmed that road before the fires came. Stubbornness runs in the family."},
 	"corbin_monks": {"about": "corbin", "from": "corbin", "line": "I carry salt to Hollowmere and fish to the Archive monks. They never pay on time.", "say": "Carries salt to Hollowmere, and fish to the monks of the Archive, who never pay on time."},

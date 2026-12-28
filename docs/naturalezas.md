@@ -64,12 +64,12 @@ El porqué de cada una:
 
 | Naturaleza | Criaturas comunes |
 |---|---|
-| Brasa (4) | Diablillo de brasa, Ceniciento, Llamallamas, Lancero de brasa |
+| Brasa (4) | Salamandra de ascuas, Gota de escoria, Olla a presión, Mantis de atizadores |
 | Piedra (5) | Bruto de piedra, Duende de guijarro, Púa de aguja, Montículo temblón, Gólem de la mina |
 | Agua (4) | Gotita, Anguila, Medusa del archivo, Guardián ahogado |
 | Escarcha (3) | Arquero de escarcha, Escarchillo, Mole glacial |
 | Aire (6) | Remolino de polvo, Fuego fatuo de niebla, Halcón del vendaval, Céfiro, Llamavientos, Lancero del cielo |
-| Hierro (3) | Centinela de hierro, Gólem de la forja, Centinela de la tormenta |
+| Hierro (3) | Centinela de hierro, Gólem de yunque, Centinela de la tormenta |
 | Planta (1) | Acechador del pantano |
 | De carne y hueso (2) | Llamamareas, Chamán de la tormenta |
 
@@ -108,7 +108,7 @@ El resto de caminos y mazmorras tiene algo para los cuatro. En la Loma y en la H
 - La primera vez que pasa, sale la palabra sobre la criatura («Agrieta») y se escribe en su página, en **Lo que has descubierto**, como ya se hace con los señores.
 - Aviva se ve distinta: la criatura se enciende en su color y su página lo escribe como aviso.
 - Mientras falte alguna, la página deja una sola pregunta («¿Qué le hará el agua?»), nunca la respuesta.
-- Lo que descubres vale para toda la naturaleza: si sabes que el agua corta a un diablillo, lo sabes también de un ceniciento.
+- Lo que descubres vale para toda la naturaleza: si sabes que el agua corta a una salamandra, lo sabes también de una gota de escoria.
 - **No hace falta para comprender la criatura.** Si no, habría que probar elementos que aún no tienes.
 - Se tiene que ver, no solo leer: una grieta clara, vapor, la llama saltando de una a otra.
 

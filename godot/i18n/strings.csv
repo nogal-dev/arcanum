@@ -104,7 +104,7 @@ Fizzle,Fizzle,Se apaga
 {name} (elite),{name} (elite),{name} (élite)
 Second wind!,Second wind!,¡Segundo aliento!
 You wake up in Hollowmere. Nothing was lost.,You wake up in Hollowmere. Nothing was lost.,Despiertas en Hollowmere. No has perdido nada.
-Ember imp,Ember imp,Diablillo de brasa
+Ember salamander,Ember salamander,Salamandra de ascuas
 Stone brute,Stone brute,Bruto de piedra
 Dust devil,Dust devil,Remolino de polvo
 Cinder Warden,Cinder Warden,Guardián de Ceniza
@@ -125,10 +125,10 @@ Spire spiker,Spire spiker,Púa de aguja
 Quaking mound,Quaking mound,Montículo temblón
 Deep golem,Deep golem,Gólem de las profundidades
 The Stoneheart,The Stoneheart,El Corazón de Piedra
-Cinderling,Cinderling,Ceniciento
-Flarecaller,Flarecaller,Llamallamas
-Ember lancer,Ember lancer,Lancero de brasa
-Forge golem,Forge golem,Gólem de la forja
+Drop of slag,Drop of slag,Gota de escoria
+Pressure pot,Pressure pot,Olla a presión
+Poker mantis,Poker mantis,Mantis de atizadores
+Anvil golem,Anvil golem,Gólem de yunque
 The Forgemother,The Forgemother,La Madre Forja
 Droplet,Droplet,Gotita
 Eel,Eel,Anguila
@@ -221,7 +221,7 @@ Old Maren will teach you a second element.,Old Maren will teach you a second ele
 "Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Te damos la bienvenida al Hogar Tranquilo. No nos quedan habitaciones, pero el fuego calienta."
 "Travellers say the marsh south of here has been colder every night. Strange, this time of year.","Travellers say the marsh south of here has been colder every night. Strange, this time of year.","Los viajeros dicen que la marisma del sur está más fría cada noche. Raro, en esta época del año."
 "Maren was a battle mage once, you know. She will not talk about it.","Maren was a battle mage once, you know. She will not talk about it.","Maren fue maga de batalla, ¿sabes? No le gusta hablar de ello."
-The imps keep burning my fences. Every season the same.,The imps keep burning my fences. Every season the same.,Los diablillos me siguen quemando las vallas. Cada temporada lo mismo.
+The salamanders keep burning my fences. Every season the same.,The salamanders keep burning my fences. Every season the same.,Las salamandras me siguen quemando las vallas. Cada temporada lo mismo.
 "You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.","You want to learn earth magic? Dig a field for a summer. That teaches patience, at least.",¿Quieres aprender magia de tierra? Cava un campo un verano entero. Al menos aprenderás paciencia.
 Rain has been strange lately. It falls sideways when the wind comes off the crag.,Rain has been strange lately. It falls sideways when the wind comes off the crag.,La lluvia está rara últimamente. Cae de lado cuando el viento baja del risco.
 "Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Galecrag, north to the old quarry. Pick one; they are all rough at first.","Four roads leave Hollowmere: east to the Cinder Road, south to the Saltmarsh, west up to Galecrag, north to the old quarry. Pick one; they are all rough at first.","Cuatro caminos salen de Hollowmere: al este el Camino de Ceniza, al sur la Marisma Salada, al oeste, subiendo, el Risco del Vendaval, y al norte la vieja cantera. Elige uno; al principio todos son duros."
@@ -1431,7 +1431,7 @@ Ilse,Ilse,Ilse
 Water carrier,Water carrier,Aguadora
 "The ash makes good soil, if only the rain would come.","The ash makes good soil, if only the rain would come.","La ceniza hace buena tierra, si al menos llegara la lluvia."
 "My grandmother farmed this road before the fires. Stubborn, like me.","My grandmother farmed this road before the fires. Stubborn, like me.","Mi abuela ya cultivaba este camino antes de los fuegos. Testaruda, como yo."
-Imps trample the shoots for fun. Little devils.,Imps trample the shoots for fun. Little devils.,Los diablillos pisotean los brotes por diversión. Bichos.
+Salamanders trample the shoots to lie in the warm ash. Vermin.,Salamanders trample the shoots to lie in the warm ash. Vermin.,Las salamandras pisotean los brotes para tumbarse en la ceniza caliente. Bichos.
 "Everything freezes here, sooner or later. Even the well.","Everything freezes here, sooner or later. Even the well.","Aquí todo se hiela, tarde o temprano. Hasta el pozo."
 I carry water to the whole hamlet. My arms are stronger than any guard's.,I carry water to the whole hamlet. My arms are stronger than any guard's.,Llevo agua a toda la aldea. Tengo más brazo que cualquier guardia.
 Watch the ice on the road. It looks solid until it isn't.,Watch the ice on the road. It looks solid until it isn't.,Cuidado con el hielo del camino. Parece firme hasta que deja de serlo.
