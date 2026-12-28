@@ -1,0 +1,47 @@
+# Las barreras, elemento por elemento (escudo + nova, 28 de diciembre)
+
+**Propuesta de Claude, sin aprobar y sin montar.** «Una barrera a tu alrededor» es de `design.md`.
+
+![Boceto](barreras.png)
+
+## La idea
+
+Del escudo coge que para golpes; de la nova, que sale de ti hacia todos lados. **Te encierras, aguantas, y cuando la abres revienta.** La duda es cuándo abrirla: si esperas, pega más; si esperas demasiado, la abren ellos.
+
+- **Se queda donde la pones,** de dos casillas de radio, cinco segundos. Nadie puede entrar y tú puedes lanzar desde dentro.
+- **Aguanta tres golpes,** de cerca o de lejos, y cada uno la hace más fuerte.
+- **La abres pulsando otra vez.** Con el tercer golpe se abre sola, y con toda la fuerza. Si se acaba el tiempo, también se abre.
+- **Puedes salir:** se queda cerrada sin ti, y la abres desde donde estés.
+- **Al abrirla llega a cuatro casillas,** si no se dice otra cosa. Vuelve a los doce segundos.
+
+Daños sobre un golpe normal de 100.
+
+| Elemento | Qué es | Cerrada | Daño y detalle | Al abrirla | Daño y detalle |
+|---|---|---|---|---|---|
+| **Fuego** | Un huevo de fénix | Quema a quien lo toca. | 30, y arden | Nace el fénix y da una vuelta. | 90, y 40 por golpe parado, en una vuelta que se va abriendo hasta cuatro casillas; arden |
+| **Agua** | Una medusa | Pica a quien se arrima. | 25 por segundo a quien esté pegado, y se le duerme el brazo: pega la mitad de deprisa | Los atrae, y los echa a chorro. | Los atrae de cuatro casillas, 40, y los echa tres atrás con 50, y 40 por golpe parado; choque medio si topan con algo |
+| **Tierra** | Una tortuga de piedra | No le entra nada. | Nada. A cambio, desde dentro tampoco puedes lanzar | Echa a andar contigo encima. | Seis casillas hacia donde apuntas, atropellando: 100, y 30 por golpe parado; los aparta a los lados. Al llegar se deshace |
+| **Viento** | Una campana sin aire | Todo cae al suelo al entrar. | Los disparos se caen. Quien entra anda a la mitad y no puede lanzar hechizos | El aire vuelve y los estrella. | Entran todos de golpe, de cinco casillas, y chocan entre ellos en el centro: 60 y choque fuerte, y 30 por golpe parado |
+| **Rayo** | Una jaula de hierro | Cada golpe la carga. | 20 a quien la toca, y la carga se ve subir por los barrotes | Un rayo por cada golpe. | 60 a todos en cuatro casillas, y además un rayo de 60 por golpe parado, cada uno a quien quede en pie más cerca |
+| **Acero** | Una campana enorme | Quien le pega, se aturde. | Medio segundo aturdido, él y los que tenga pegados | Tañe, y los aturde a todos. | 80, y 30 por golpe parado; un segundo aturdidos en cinco casillas |
+| **Planta** | Un roble hueco | Dentro te curas. | Te cura un 3 % por segundo | Despierta, y barre con las ramas. | 80, y 30 por golpe parado, de un barrido que los tira dos casillas. Se queda seis segundos plantado y pega a quien se le acerque: 40 por segundo |
+| **Hielo** | Un iglú | Devuelve un bloque por golpe. | 40 al que ha pegado, y un paso atrás | Salen todos los bloques. | Doce bloques, menos los que ya hayan salido, resbalando seis casillas: 60 cada uno, dos por enemigo como mucho; el suelo queda helado tres segundos |
+| **Arena** | Una duna | Te mueves por debajo. | Nadie sabe dónde estás ni puede darte. Dura tres segundos, no cinco | Sales donde quieras, de golpe. | 90, y los tira al suelo un segundo; 20 más por casilla recorrida, hasta 190 |
+| **Vapor** | Un globo | Rebotan contra él. | Un paso atrás, y no pueden acercarse | Se desinfla y sale zumbando. | 70 a cada uno que toque; rebota ocho veces entre ellos y las paredes, y escalda. Dos rebotes más por golpe parado |
+| **Luz** | Un diamante | Parte el golpe en colores. | La mitad de lo que te iban a dar, repartida entre los tres más cercanos | Siete rayos, uno por color. | Cada rayo va a un enemigo, hasta siete: 80, y 30 por golpe parado; una llama a los pies de cada uno |
+| **Oscuridad** | Mil murciélagos | Los golpes te atraviesan. | No te dan, y a quien pega se le oscurece la sombra | Van a morderles y te traen vida. | 60 en tres segundos a cada uno, hasta seis; cada mordisco te cura, un 2 % por enemigo, y 1 % más por golpe parado. Les oscurecen la sombra |
+
+## Los que se saltan alguna regla
+
+- **Tierra:** la única que para lo que le echen, sin contar golpes, y la única desde la que no puedes lanzar. La fuerza, hasta tres golpes.
+- **Viento:** no tiene pared. Se puede entrar, pero ahí dentro no hay aire. A ti y a los tuyos no os afecta. Las armas de cerca sí te dan si entran.
+- **Arena:** no se queda quieta: vas por debajo, a tu paso normal. No para golpes, no te encuentran.
+- **Planta:** al despertar te deja salir por el hueco. El roble no se mueve, y los enemigos no van a por él.
+- **Oscuridad:** los murciélagos vuelven a ti y se deshacen.
+
+## Lo que hay que vigilar
+
+- **No es tu escudo:** lo que para no cuenta como bloqueo, ni perfecto, ni enseña escudo.
+- **El golpe grande de un jefe** la abre en el acto, con toda la fuerza, y a ti no te llega.
+- **La barrera mantenida** (escudo + canalización) será la que va contigo y gasta maná. Esta es quieta, corta y revienta.
+- **El diamante y la vidriera** (`muros.md`) parten la luz los dos: la vidriera, tus hechizos; el diamante, sus golpes.
