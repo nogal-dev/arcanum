@@ -1,6 +1,6 @@
 # Las auras, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin aprobar ni montar.** Los nombres vienen después de los efectos.
+**Sin montar.** Aprobada la de tierra; la de fuego gusta, con el dibujo cambiado; agua y viento, corregidas con lo que dijo el dueño; las demás, por ver. Los nombres vienen después de los efectos.
 
 ![Boceto](auras.png)
 
@@ -14,10 +14,10 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 
 | Elemento | Cómo se ve | Qué hace | Daño | Cómo se juega |
 |---|---|---|---|---|
-| **Fuego** | El suelo se pone al rojo a tu alrededor y salen llamas en anillos. Eres el centro de una hoguera. | Mientras no andes, la hoguera crece: de dos casillas a cuatro. Si andas, se encoge. | De 40 a 85 por segundo, según lo que haya crecido. | Eliges un sitio y no te mueves de él. |
-| **Agua** | Un lago oscuro bajo tus pies. Por debajo se ve la sombra de un pez enorme, dando vueltas. | El pez salta y muerde a quien apuntes, uno cada segundo. Cae con un chapuzón que da a los de al lado. | 90 el mordisco y 30 el chapuzón. | Apuntas tú, y muerde él. |
+| **Fuego** | Una sola hoguera, enorme, y tú dentro. Arde todo el suelo, sin huecos: nada suelto, nada que gire. | Mientras no andes, la hoguera crece: de dos casillas a cuatro. Si andas, se encoge. | De 40 a 85 por segundo, según lo que haya crecido. | Eliges un sitio y no te mueves de él. |
+| **Agua** | Un lago oscuro bajo tus pies. Por debajo se ve la sombra de un pez enorme, dando vueltas. | El agua les llega a la cintura: andan a poco más de la mitad. El pez muerde a quien apuntes, uno por segundo, y su chapuzón da a los de al lado. | 90 el mordisco y 30 el chapuzón. | El agua los frena, tú apuntas, y muerde él. |
 | **Tierra** | Tiembla el suelo y se arrancan trozos, que suben flotando a tu alrededor. Cada vez más, y más grandes. | Mientras flotan, paran proyectiles. Al soltar, caen todos de golpe sobre los de debajo y les cortan lo que hacían. | 25 por segundo. La caída, de 40 a 180, en tres segundos. | Aguantas, los dejas acercarse, y sueltas. |
-| **Viento** | Un huracán, y tú en el ojo: junto a ti no se mueve una hoja, y a tres casillas gira todo. | El muro de viento los arrastra de lado, y les cuesta llegar hasta ti. También desvía proyectiles. | 75 por segundo en el muro. Pegado a ti, nada. | Si alguien entra en la calma, retrocedes y lo metes en el muro. |
+| **Viento** | Un huracán, y tú en el ojo. Pegado al ojo gira rapidísimo; hacia fuera, cada vez más despacio. | Los lleva dando vueltas. Si topan con una roca, chocan. Al soltar, cada uno sale disparado hacia donde iba. | 75 por segundo en el muro. Choque medio al girar, y fuerte al soltarlos. | Arrímate a una roca, o pon tú una, y suelta a tiempo. |
 | **Rayo** | El aire zumba y saltan chispitas. A todos se les eriza el pelo. | Cada casilla que se mueva un enemigo le cuesta un chispazo. Da igual que ande o que lo empujes tú. | 20 por segundo, y 30 por casilla. | Mantienes el aura, y con otro hechizo los empujas. |
 | **Acero** | Un charco de hierro líquido, negro y brillante, que se eriza en púas, como un imán con limaduras. | Las púas se estiran todas hacia el que tengas más cerca. Si hay más, se reparten, hasta entre tres. | 120 por segundo a uno solo. Entre tres, 45 a cada uno. | Te pegas al más duro. |
 | **Planta** | Crece hierba por donde pisas, y detrás de ti se abren flores con dientes. | Cada segundo brota una flor que muerde a quien pase cerca. Se quedan seis segundos donde nacen, hasta cinco. | 30 por segundo a tu lado, y 30 por segundo cada flor. | Andas alrededor de ellos y los dejas rodeados. |
@@ -31,10 +31,13 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 
 ## Lo que hay que vigilar
 
-- **Fuego:** tarda tres segundos en crecer del todo. Andando se encoge en uno; no se apaga nunca, se queda en dos casillas. Esquivar no la encoge.
-- **Agua:** el pez es agua, no una criatura: no se le puede pegar. Si apuntas donde no hay nadie, muerde al más cercano. El lago no moja puzles ni cuenta como charco para cruzar nada, pero sí para el haz de rayo. A élites y jefes los muerde, sin moverlos.
+- **Fuego:** se tiene que ver como una masa de fuego seguida, sin llamas sueltas, para no confundirla con la órbita ni con las llamas de la luz (dueño). Tarda tres segundos en crecer del todo. Andando se encoge en uno; no se apaga nunca, se queda en dos casillas. Esquivar no la encoge.
+- **Agua:** el pez es agua, no una criatura: no se le puede pegar. Si apuntas donde no hay nadie, muerde al más cercano. **Los frena** (dueño): dentro andan al 60 %, y no pueden embestir ni dar saltos; los que vuelan no se frenan, pero el pez los alcanza. Los élites, al 80 %; los jefes, nada. El lago no moja puzles ni cuenta como charco para cruzar nada, pero sí para el haz de rayo. A élites y jefes los muerde, sin moverlos.
 - **Tierra:** las piedras flotan a la altura de la cabeza; paran proyectiles y se rompen al hacerlo, y esa ya no cae. A un jefe no le cortan los ataques grandes. Se distingue de la trampa en que nadie sale por los aires.
-- **Viento:** el muro va de casilla y media a tres y media. No los encierra ni los deja fuera del todo: solo los arrastra de lado. A élites, la mitad; a jefes no los mueve. Los proyectiles se tuercen, no vuelven: devolverlos es del escudo.
+- **Viento:** el muro va de casilla y media a tres y media. **No gira todo igual** (pregunta del dueño): una vuelta en segundo y medio pegado al ojo, y en cuatro por fuera. Tardan media vuelta en coger velocidad, y mientras andan pueden acabar saliendo por fuera o colándose en el ojo: no es una jaula.
+  - **Chocar girando:** roca, pared, árbol o algo que hayas puesto tú: choque medio (5 %), una vez cada dos segundos. Pierden la velocidad, el viento los rodea por fuera y vuelven a cogerla.
+  - **Al soltar,** cada uno sale recto hacia donde iba en ese momento, de dos casillas (los de fuera) a cinco (los del ojo): choque fuerte (7 %) contra lo que haya, y por un borde, caen. En eso se distingue de la nova de agua, que los suelta a todos juntos donde apuntas.
+  - Élites, la mitad; a jefes no los mueve. Los proyectiles se tuercen, no vuelven: devolverlos es del escudo.
 - **Rayo:** como mucho 130 por segundo a cada uno, para que un empujón largo no lo sea todo. Los empujones de otros hechizos cuentan, los de tus compañeros también. Las esquivas y los saltos de los enemigos, también.
 - **Acero:** llega a dos casillas y media. No para golpes ni guarda nada para soltarlo: eso es de la órbita.
 - **Planta:** las flores nacen donde estabas hace un segundo; si no andas, nacen a tu alrededor. A cada enemigo le muerden tres como mucho.

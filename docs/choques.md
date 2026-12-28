@@ -49,6 +49,22 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 **Por qué el cambio en una altura:** con los choques, estrellarlos contra una pared dolería y tirarlos por un escalón, no. Solo para enemigos: tú sigues pudiendo saltar una altura sin daño. **Caída y choque no se suman** en el mismo empujón.
 
+## Tus propias paredes
+
+**Idea del dueño (28 de diciembre):** que lo sólido que crees tú sirva para estrellarlos contra ello con otro hechizo, y no depender de que el mapa tenga una pared cerca. Al menos tierra, acero, planta y hielo; la arena, como mucho un choque medio. **El reparto es una propuesta de Claude, sin aprobar.**
+
+| Elemento | Un hechizo ya diseñado que deja algo | Con el muro (escudo + lanza) |
+|---|---|---|
+| Hielo | El haz, **aprobado**: la barrera, cuatro segundos | Sí |
+| Tierra | La ola: las rocas de la estampida se quedan amontonadas al final, seis segundos (nuevo) | Sí |
+| Acero | La lanza: las hojas que salen del suelo se quedan en pie cuatro segundos, como una verja (nuevo) | Sí |
+| Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
+| Arena | La ola, **aprobada**: la duna. Choque medio como mucho, por fuerte que vaya | Sin decidir |
+
+- El choque es el de siempre: cuenta la velocidad, no de qué sea la pared. Cada golpe la gasta; al tercero se rompe, como la barrera de hielo.
+- La roca que se conjura con el libro (v0.87) también vale, pero es para el mundo y no se saca en plena pelea.
+- No cierran puertas ni pasos: se deshacen solas.
+
 ## En las novas
 
 - **Viento: 70, más un choque fuerte (7 %).** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
