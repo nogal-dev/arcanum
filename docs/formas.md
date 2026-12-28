@@ -38,4 +38,4 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 | Forma | De qué sale | Qué sería |
 |---|---|---|
-| Invocación | De ninguna, y no se mezcla con ninguna (dueño) | Llamar a alguien que luche a tu lado. La enseñan los maestros repartidos por el mundo (`maestros.md`), y es muy tardía. Sin diseñar por elementos |
+| Invocación | De ninguna, y no se mezcla con ninguna (dueño) | Llamar a alguien que luche a tu lado. La enseñan los maestros repartidos por el mundo (`maestros.md`). Sin diseñar por elementos |
