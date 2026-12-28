@@ -344,7 +344,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 
 | Hechizo | Hoy | Propuesta | Otra opción |
 |---|---|---|---|
-| Lanza de fuego | Senda ardiente | Dragón insaciable | Sierpe de fuego |
+| Lanza de fuego | Senda ardiente | Dragón insaciable | Vuelo del dragón (el dueño quiere que lleve «dragón») |
 | Lanza de rayo | Relámpago bífido | Polos opuestos | Rayo imantado |
 | Lanza de planta | Látigo de espinas | Senda de cicuta | Espina ponzoñosa |
 | Lanza de vapor | Estela abrasadora | Estela creciente | Brecha humeante |
