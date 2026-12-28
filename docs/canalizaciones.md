@@ -18,7 +18,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Acero** | **Un taladro gigante** (dueño, por *Tengen Toppa*) que crece y gira cada vez más deprisa, y le resquebraja la coraza: recibe cada vez más daño de todo, hasta un 30 % | De 70 a 115, a uno; 150 de golpe al perforar |
 | **Planta** | **Le clavas semillas,** que le van brotando encima: cada una lo frena un poco más y le hace daño desde el primer momento. Al soltar revientan todas: a él y a los de al lado | 60, y otros 55 por cada segundo al soltar |
 | **Escarcha** | Aliento helado. **Se va helando** y a los dos segundos queda congelado; entonces **el frío rebota en él y sale por detrás en abanico**, helando a los que tenga a la espalda | 75, y 35 a cada uno de detrás |
-| **Arena** | Se vierte en el suelo y **dibujas una franja** que los frena. **Si cierras el dibujo, lo de dentro se hunde:** quien esté ahí queda atrapado | 60 a quien le caiga; 40 a cada uno al hundirse |
+| **Arena** | Se vierte en el suelo y **dibujas una franja** que los frena. **Si cierras el dibujo, la arena los entierra, y al soltar los aplasta** (dueño, guiño a Gaara, de *Naruto*) | 60 a quien le caiga; de 100 a 200 a cada uno al aplastarlos |
 | **Vapor** | **Te propulsa hacia atrás,** cada vez más deprisa, como un cohete. Girando la puntería, giras tú. **A bocajarro es un cañonazo** (dueño): el enemigo sale despedido hacia un lado y tú hacia el otro | De 110 pegado a 50 en la punta; 130 el cañonazo |
 
 ## Mientras sigues apretando
@@ -64,11 +64,13 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Clavado no anda, pero si ataca de lejos puede seguir haciéndolo. Los élites no se quedan clavados, solo muy lentos; los jefes, apenas frenados.
   - Si muere el principal, pasa a serlo el más cercano de los enganchados.
   - Contra cuatro no te salva: hay que haberlos frenado antes con otra cosa (dueño). Saltar a más de cuatro queda para la maestría.
-- **Arena** (aprobada):
+- **Arena** (aprobada; el final es del dueño, las cifras y el nombre, propuesta). **Réquiem de arena** (*Sand Requiem*): guiño al funeral de arena sin usar su nombre.
   - La franja dura cinco segundos y los deja a la mitad de velocidad.
-  - **Cerrar el dibujo:** da igual la figura, basta con que el final toque el principio, con margen. El suelo de dentro se hunde y los atrapa hasta la cintura dos segundos y medio. No andan, pero al que tengan al lado le pueden pegar. Hay que cerrarlo antes de que se borre el principio, así que no puede ser enorme.
+  - **Cerrar el dibujo:** da igual la figura, basta con que el final toque el principio, con margen. El suelo de dentro se hunde, la arena les sube por el cuerpo y los cubre. Hay que cerrarlo antes de que se borre el principio, así que no puede ser enorme.
+  - **Mientras aprietas** siguen enterrados, sin moverse ni atacar, hasta dos segundos y medio. **Soltar es cerrar el puño:** la arena se aprieta de golpe y los aplasta a todos, 100 si sueltas enseguida y 200 si aguantas hasta el final, cuando se cierra sola. Quien sobrevive sale andando a la mitad de velocidad.
+  - Es el premio más alto contra un grupo porque es lo más difícil de hacer. Sin sangre: quien muere ahí deja la arena lisa.
   - **Con mando, más generosa** (dueño): cierra aunque falte un buen trozo, y la punta se desliza despacio y sin temblar. Propuesta: si llevas tres cuartas partes de la vuelta, la completa sola. El margen se ajusta probando con un mando de verdad.
-  - Los élites se hunden un segundo;
+  - A los élites los entierra un segundo y luego se aplasta sola. A los jefes no los cubre: los frena y se llevan 100. No funciona sobre agua, lava ni donde no hay suelo.
 - **Vapor** (el cañonazo es del dueño; las cifras, propuesta):
   - **Cañonazo al empezar,** según lo cerca que esté: pegado a ti, 130 y sale despedido unos cuatro pasos, con choque fuerte si da contra algo; a dos pasos, la mitad de todo; más lejos, solo el chorro. Tú también sales disparado hacia atrás de golpe.
   - Necesita presión: tarda tres segundos en volver a cargarse, para que no sea mejor dar toques sin parar. Entre medias el chorro sale normal.
@@ -89,7 +91,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 | Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Taladra la coraza |
 | Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
 | Escarcha | Enfría; clava | Resbalan; hielo que revienta | Congela y el frío sale por detrás |
-| Arena | Polvo; frena doble | Los traga; muro | Dibujas, y si cierras se hunden |
+| Arena | Polvo; frena doble | Los traga; muro | Dibujas, los entierras y aprietas |
 | Vapor | Bocanada; pared | Nube; anillo que avanza | Te propulsa |
 
 ## Lo que hay que vigilar
