@@ -29,7 +29,7 @@ Daños sobre un golpe normal de 100.
 | **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Cada hechizo tuyo saca de ella una estatua que da su golpe. Al acabar, o si pulsas otra vez, lo que quede se les viene encima. | Las estatuas, el del hechizo. Al venirse encima, de 60 a 140 según lo que quede, y dos segundos sin andar. | Poco: es blando. |
 | **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando y cae de golpe; a ti te lleva cinco casillas adelante. Tus hechizos suben al cielo, y donde apuntabas cae otra cosa. Lo que te disparan pasa por encima de ti. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
 | **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Tu hechizo se parte en tres y deja su dibujo en el cristal. Su luz te ayuda a ti y les hace daño a ellos. Para sus disparos; al tercero se rompe. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
-| **Oscuridad** | Una raja negra en el aire, con los bordes deshilachados. | Sola, se traga los proyectiles. Pulsas otra vez y abres la segunda donde apuntas: lo que entra por una sale por la otra, tú también. | 60 a los enemigos que la cruzan. | No chocan: aparecen en otro sitio. |
+| **Oscuridad** | Una raja negra en el aire, con los bordes deshilachados. | Quien la toca, entra. Pulsas otra vez y abres la segunda donde apuntas: salen por ahí, y tú también. Tu hechizo decide a qué sitio da, y vuelven como se vuelve de allí. | 60 a los enemigos que la cruzan. | No chocan: aparecen en otro sitio. |
 
 ## Lo que hay que vigilar
 
@@ -393,7 +393,7 @@ Cinco agujeros en el suelo que resoplan, cada uno a su ritmo.
 - **A élites,** la mitad de tiempo colgados, sepultados o hechos muñeco. A los jefes no los levanta ni los encierra nada: se llevan el daño.
 - **Bajo techo también vale:** el hechizo sube hasta el techo y cae de ahí.
 
-### Luz, las doce vidrieras (propuesta, sin aprobar)
+### Luz, las doce vidrieras (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de luz](muro-luz.png)
 
@@ -428,11 +428,39 @@ Una vidriera como las de una catedral, de pie en el aire y **atravesada entre el
 - **La de luz es la llama de la Vigilia** (`religion.md`), la que nunca se deja apagar. Las doce podrían verse en la catedral de la capital, cuando se haga.
 - **A élites,** la mitad de tiempo clavados, dormidos o a ciegas. **A los jefes,** solo el daño y, si los ciega, medio segundo.
 
-### En el que queda (propuesta, sin aprobar)
+### Oscuridad, a dónde da la raja (propuesta, sin aprobar)
 
-| Muro | Qué le hace a lo que lo cruza |
-|---|---|
-| **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
+![El muro de oscuridad](muro-oscuridad.png)
+
+Una raja negra en el aire, con los bordes deshilachados, atravesada entre ellos y tú.
+
+- **Quien la toca, entra,** y un segundo después sale despedido: 60 de daño.
+- **Pulsas otra vez y abres la segunda** donde apuntas, hasta ocho casillas: salen por ahí. Tú también puedes cruzar, y a ti no te hace nada.
+- **Sus disparos entran** y salen por la segunda raja, hacia el que tengan más cerca. Si no la has abierto, se los traga.
+- **Si estrellas a uno contra ella,** no choca: entra.
+
+**La regla para tus hechizos:** el hechizo entra y decide a qué sitio da la raja. Se ve ese sitio por la abertura. Al entrar, la raja tira de los que tenga a dos casillas, y el que cae dentro se lleva tu hechizo y vuelve como se vuelve de allí. Cuenta el último que le lances.
+
+| Lanzas | La raja da a | Cómo vuelven | Daño, además del hechizo y de los 60 |
+|---|---|---|---|
+| Fuego | Un volcán por dentro | Vuelven ardiendo, y prenden a los que tengan cerca. | Arden, y prenden a los que estén a una casilla |
+| Agua | El fondo del mar | Vuelven empapados y con un pulpo agarrado a la cara. | Dos segundos ciegos, 25 por segundo del pulpo; al soltarse, salta a otro |
+| Tierra | Una mina que se hunde | Vuelven con el derrumbe entero detrás, cayéndoles encima. | 50 a los que estén a dos casillas de donde sale, y él, un segundo aturdido |
+| Viento | Lo alto del cielo | Vuelven cayendo desde muy arriba. | Caen de diez metros: choque fuerte, y a quien le caigan encima, medio |
+| Rayo | Una nube de tormenta | Vuelven cargados: sueltan chispazos a todo el que se acerque. | 25 cada chispazo, cuatro segundos; a los de los lados, no a él |
+| Acero | Un campo de batalla | Vuelven con flechas clavadas por todas partes. | 70, y las flechas se quedan: atraen el rayo, y un golpe de acero las hunde (40 más) |
+| Planta | Cien años de bosque | Vuelven cubiertos de musgo, y echan raíces donde caen. | 30 por segundo, dos segundos sin poder andar |
+| Hielo | Un glaciar | Vuelven dentro de un bloque de hielo, y resbalando. | Segundo y medio congelados; resbalan cinco casillas, y choque fuerte si topan con algo |
+| Arena | Una tumba | Vuelven vendados como momias: ni pegan ni disparan. | Dos segundos sin poder atacar; con fuego, las vendas arden enteras: 60 |
+| Vapor | Una caldera | Vuelven inflados como globos. Pínchalos y salen disparados. | Dos segundos flotando; el primer golpe los lanza seis casillas, y choque fuerte |
+| Luz | El centro del sol | Vuelven tan encendidos que tus hechizos van solos hacia ellos. | Cuatro segundos: tus hechizos se desvían hacia él si pasan a tres casillas, y le duelen un 25 % más; deja una llama |
+| Oscuridad | La nada | Primero vuelve su sombra, y pelea de tu lado. Él tarda más. | Tres segundos más dentro; su sombra pelea a tu lado ese tiempo, 25 por segundo |
+
+- **En qué se distingue:** no hace nada con tu hechizo ni saca nada: se los lleva a ellos. Es el que más pide empujarlos.
+- **La segunda raja decide dónde salen:** junto a tus trampas, contra una pared, al borde de un barranco o en medio de los suyos.
+- **Los sitios no son lugares del mapa.** Son lo que la noche guarda de cada elemento, y no se puede ir a pasear por ellos.
+- **Todos cuentan para la sombra:** el que vuelve la trae un grado más oscura.
+- **A élites,** la mitad de tiempo lo que les dure. **Los jefes** no caben, salvo los de tu tamaño cuando están vulnerables.
 
 ### Los demás
 
