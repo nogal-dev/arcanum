@@ -23,7 +23,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
 | Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | No |
-| Aura | Nova + canalización | Propuestos (`auras.md`) | No | No |
+| Aura | Nova + canalización | Sí (`auras.md`) | No | No |
 
 ## De mezclar con el escudo
 
