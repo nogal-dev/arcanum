@@ -242,7 +242,21 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **Eclipse se guarda para algo grande** (dueño: suena a hechizo final). Propuesta: para la fusión de luz y oscuridad, porque un eclipse es justo las dos a la vez.
 
-**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría.
+**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría. Una palabra y su adjetivo («hielo» y «helada») también valen. **De lo que no hay que abusar es de la coletilla:** «de hielo», «del hielo», «con hielo», una y otra vez (dueño).
+
+**Los que abusan, con arreglo propuesto por Claude, sin elegir** («viento» sale seis veces, «arena» cinco, «acero» tres y «desierto» tres):
+
+| Hoy | Propuesta |
+|---|---|
+| Garfio de viento (lanza) | Garfio invisible |
+| Quiebro del viento (escudo) | Quiebro airoso |
+| Viento acechante (trampa) | Ráfaga acechante |
+| Cañón de viento (haz) | Cañón huracanado |
+| Garganta de arena (trampa) | Garganta sedienta |
+| Arena voraz (haz) | Desgaste milenario |
+| Azote del desierto (lanza) | Azote de las dunas |
+| Fauces de acero (trampa) | Fauces férreas |
+| Eslabones de acero (cadena) | Eslabones forjados |
 
 ## La recámara
 
