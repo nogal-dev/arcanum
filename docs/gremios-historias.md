@@ -290,6 +290,8 @@ La prueba no es quitar, es **dejar:** entras de noche en una casa y pones un nud
 
 Nada de chapas: aquí nadie presume. Cada llave es de la casa grande, y manda quien tiene la última.
 
+**También ellos te mandan tomar la avanzadilla** y fundar el pueblo oscuro (dueño, 29 de diciembre; `asentamiento.md`). Propuesta: entre la llave de la escalera y la del desván, porque uno de los suyos está preso allí y a punto de hablar.
+
 | Llave | Qué abre | Trabajo que la da |
 |---|---|---|
 | Del portón | El patio y los primeros trabajos | El nudo negro |

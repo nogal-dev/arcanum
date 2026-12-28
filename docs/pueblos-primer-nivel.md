@@ -310,6 +310,26 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 
 **Para qué sirven, además:** son el sitio donde empiezas a aprender la magia de luz o la de oscuridad, solo hasta un punto. Para el resto te mandan a la catedral o a la Estrella Hueca (`religion.md`).
 
+### Por qué puerta entras, y las cartas
+
+![Las entradas y las cartas](zonas/pueblos-cartas.jpg)
+
+**Del dueño (29 de diciembre):**
+
+- **Al pueblo se llega por cualquiera de los gremios de su lado.** El de la luz lo encargan el Colegio del Cénit o los aventureros; el oscuro, el Círculo o los ladrones y asesinos. El pueblo es una de las cosas grandes del juego: nadie se queda sin él por el gremio que eligió.
+- **El otro gremio de ese lado te manda una carta** si no lo conoces cuando ya puedes tener su casa: se han enterado de que hay un pueblo y no saben quién lo lleva.
+
+**Propuesta de Claude, sin aprobar:**
+
+- **Cuándo:** unos días después de llegar al nivel 2.
+- **Qué pasa si contestas que sí.** Viene uno de los suyos y la primera prueba se hace en tu zona, sin viajar. Al pasarla ya eres del gremio y abren su casa. Las torres piden además subir a verlos una vez.
+- **Ya no hace falta un rango para que vengan** (antes, la C o el primer ascenso): basta con ser del gremio. Lo que da cada casa sigue dependiendo de tu rango.
+- **Si no contestas,** la carta se queda en tu mesa y vale siempre.
+- **Si ya los conoces** pero no eres de ellos, la carta lleva tu nombre. Si rompiste con ellos, no llega.
+- **Quien es de una torre** no recibe carta de la otra.
+- **Cómo lo saben:** los carreteros hablan (los de la luz); el Círculo vive al otro lado de la montaña; y los ladrones se enteran por el contrabandista de tu tienda.
+- **Las iglesias, igual, en el nivel 3:** la Vela escribe para preguntar si hay quien vele de noche. La oscura no escribe: una noche alguien llama a la puerta.
+
 ## Comprobado
 
 - **Hemming** lleva treinta años helado y el pueblo se vació hace veinte: lo conoció lleno.
