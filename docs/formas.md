@@ -27,18 +27,18 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
 | Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | No |
-| Aura | Nova + canalización | Sí (`auras.md`) | No | No |
+| Aura | Nova + canalización | Sí (`auras.md`) | Sí | No |
 
 ## De mezclar con el escudo
 
-Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí son para entendernos.
+Todavía no existen en el juego. La idea es de `design.md`. Las cuatro, aprobadas por el dueño el 28 de diciembre en los doce elementos, con luz y oscuridad; los daños son propuesta.
 
-| Forma | De qué sale | Qué sería |
-|---|---|---|
-| Escudos giratorios | Escudo + orbe | Varios escudos dando vueltas a tu alrededor |
-| Muro | Escudo + lanza | Una pared que se queda donde la pones; también para tus hechizos, y para estrellarlos contra ella (`choques.md`). Los doce, propuestos en `muros.md` |
-| Barrera | Escudo + nova | Te rodea por todos lados |
-| Barrera mantenida | Escudo + canalización | La enciendes y la apagas: gasta maná, pero puedes moverte y lanzar |
+| Forma | De qué sale | Qué es | Efectos | Nombres | Montada |
+|---|---|---|---|---|---|
+| Muro | Escudo + lanza | Una pared que se queda donde la pones; reacciona con tus hechizos, y sirve para estrellarlos contra ella (`choques.md`) | Sí (`muros.md`) | Sí | No |
+| Escudos giratorios | Escudo + orbe | Tres que dan vueltas a tu alrededor: cada uno lo gastas en parar un golpe o en lanzarlo | Sí (`escudos-giratorios.md`) | Sí | No |
+| Barrera | Escudo + nova | Te encierras, aguantas hasta tres golpes, y al abrirla revienta | Sí (`barreras.md`) | Sí | No |
+| Armadura | Escudo + canalización | La enciendes y la apagas, va contigo, y los golpes te quitan maná en vez de vida | Sí (`armaduras.md`) | Sí | No |
 
 ## Aparte
 
@@ -48,7 +48,7 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 ## Luz y oscuridad
 
-Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. El haz, aprobado también, en `haces.md`, y con nombre. Faltan las formas que vengan después.
+Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. El haz, aprobado también, en `haces.md`, y con nombre. El aura y las cuatro del escudo, también, cada una en su documento.
 
 ## Nombres en español: hielo, rayo y haz
 

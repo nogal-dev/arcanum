@@ -283,7 +283,7 @@ Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el
 
 ### Armaduras: escudo y canalización
 
-Efectos en `armaduras.md`, aprobados. Nombres elegidos por el dueño el 28 de diciembre, sin montar; falta el de vapor.
+Efectos en `armaduras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -296,7 +296,7 @@ Efectos en `armaduras.md`, aprobados. Nombres elegidos por el dueño el 28 de di
 | Planta | Cornamenta florida | Blossoming Antlers |
 | Hielo | Majestad ártica | Arctic Majesty |
 | Arena | Bestia sepultada | Buried Beast |
-| Vapor | sin decidir: Presurización corporal (del dueño), Cuerpo presurizado, Piel candente |  |
+| Vapor | Cuerpo presurizado | Pressurised Body |
 | Luz | Alas seráficas | Seraphic Wings |
 | Oscuridad | Huésped tenebroso | Tenebrous Guest |
 
@@ -475,6 +475,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Vuelo del serafín | Alas seráficas |
 | Parásito sombrío | Huésped tenebroso |
 | Bestia desatada | Bestia sepultada (no suena a arena) |
+| Presurización corporal | Cuerpo presurizado (la idea es del dueño) |
+| Piel candente | Cuerpo presurizado |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
