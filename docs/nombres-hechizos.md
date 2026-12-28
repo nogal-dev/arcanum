@@ -184,6 +184,26 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 | Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
 
+### Luz y oscuridad: en las nueve formas
+
+Elegidos por el dueño el 28 de diciembre, menos los tres en cursiva. Qué hace cada uno, en `luz-oscuridad.md`.
+
+| Forma | Luz | En inglés | Oscuridad | En inglés |
+|---|---|---|---|---|
+| Orbe | Luciérnaga | Firefly | *Corazón hueco*, por decidir | Hollow Heart |
+| Lanza | Estandarte solar | Sun Standard | Estaca de ébano | Ebony Stake |
+| Escudo | Vidriera | Stained Glass | Sombra guardiana | Guardian Shade |
+| Nova | Luz de faro | Lighthouse Beam | Medianoche | Midnight |
+| Canalización | *Coro de luces*, por decidir | Choir of Lights | Ladrón de sombras | Shadow Thief |
+| Trampa | Falso amanecer | False Dawn | *Boca de lobo*, por decidir | Wolf's Maw |
+| Cadena | Constelación | Constellation | Destino compartido | Shared Fate |
+| Órbita | Candelabro | Candelabra | Doble siniestro | Sinister Double |
+| Ola | Aurora | Aurora | Marea de pesadillas | Tide of Nightmares |
+
+**Eclipse se guarda para algo grande** (dueño: suena a hechizo final). Propuesta: para la fusión de luz y oscuridad, porque un eclipse es justo las dos a la vez.
+
+**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro.
+
 ## La recámara
 
 Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
@@ -260,6 +280,19 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Simún | Duna ambulante |
 | Niebla cómplice | Banco de niebla |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
+| Eclipse | reservado: algo grande, quizá la fusión de luz y oscuridad |
+| Terror nocturno | Marea de pesadillas (al dueño le gusta mucho para otra cosa) |
+| Titiritero | Ladrón de sombras (al dueño le gusta mucho para otra cosa) |
+| Amanecer | Aurora |
+| Chispa bendita | Luciérnaga |
+| Lanza del alba | Estandarte solar |
+| Noche de garras | Medianoche |
+| Procesión de velas | Candelabro |
+| Gemelo oscuro | Doble siniestro |
+| Pacto de sombras | Destino compartido |
+| Zodiaco | Constelación |
+| Sima | la trampa de oscuridad (suena más a tierra) |
+| Pozo sin fondo | la trampa de oscuridad (suena más a tierra) |
 
 ## Ideas para las demás formas
 

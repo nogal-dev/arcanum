@@ -75,19 +75,9 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 - **Órbita de oscuridad:** es la misma sombra tuya que la del escudo: si lo levantas mientras gira, viene a ponerse delante. Tu sombra no repite otros hechizos mantenidos.
 - **Ola de oscuridad:** los jefes no huyen: retroceden un paso y tardan más en lanzar su siguiente ataque. El miedo tiene su propio descanso (dueño): si vuelven y la ola les pasa otra vez por encima, reciben el daño, pero no huyen hasta seis segundos después del primer susto. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
 
-## Nombres (propuesta)
+## Nombres
 
-| Forma | Luz | Otras | Oscuridad | Otras |
-|---|---|---|---|---|
-| **Orbe** | Luciérnaga | Chispa bendita | Eclipse | Boca del abismo |
-| **Lanza** | Estandarte solar | Lanza del alba | Clavo de ébano | Estaca de sombra |
-| **Escudo** | Vidriera | Arco iris | Sombra guardiana | Guardaespaldas |
-| **Nova** | Faro | Luz de faro | Medianoche | Noche de garras |
-| **Canalización** | Lupa solar | Ojo del sol | Ladrón de sombras | Titiritero |
-| **Trampa** | Farol de polillas | Falso amanecer | Pozo sin fondo | Sima |
-| **Cadena** | Constelación | Zodiaco | Destino compartido | Pacto de sombras |
-| **Órbita** | Candelabro | Procesión de velas | Gemelo oscuro | Doble siniestro |
-| **Ola** | Amanecer | Aurora | Terror nocturno | Marea de pesadillas |
+En `nombres-hechizos.md`. Quince elegidos; faltan el orbe y la trampa de oscuridad y la canalización de luz.
 
 ## Benditos y malditos
 
