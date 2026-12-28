@@ -10,8 +10,8 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 
 | Elemento | Qué hace | Daño por segundo |
 |---|---|---|
-| **Fuego** | Lanzallamas que **se ensancha:** al principio coge a uno, y a los dos segundos a todos los de delante | 85 a cada uno |
-| **Agua** | Una manguera: **empuja sin parar** a quien da, y él se lleva por delante a los de detrás | 80, más choques medios |
+| **Fuego** | Lanzallamas que **se concentra** (dueño): empieza ancho y coge a todos los de delante, y en dos segundos y medio se cierra en un rayo fino que hace mucho más daño, pero solo al primero que toca, y hay que apuntarlo | De 65 a cada uno a 150 a uno solo |
+| **Agua** | Un chorro que **se abre** (dueño): empieza estrecho y empuja fuerte a uno, que se lleva por delante a los de detrás; en dos segundos y medio se abre y aparta a todos los de delante, más despacio | De 90 a uno, más choques medios, a 60 a cada uno, sin choques |
 | **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos | 95 |
 | **Viento** | **Lo levantas y lo llevas** donde apuntas, hasta dos segundos y medio. Arriba no ataca. Al soltar sale lanzado | 45, y 40 al soltarlo, más un choque fuerte |
 | **Relámpago** | **Se engancha:** no hay que seguir apuntando mientras esté a tu alcance. Si muere, salta solo al más cercano | 90 |
@@ -30,14 +30,16 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
 - **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
 - **Acero:** al llegar al 30 % se queda ahí mientras sigas.
-- **Fuego, agua, relámpago, arena y vapor** son constantes de por sí.
+- **Fuego:** se queda en rayo fino. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
+- **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
+- **Relámpago, arena y vapor** son constantes de por sí.
 
 ## Que no repitan
 
 | Elemento | Orbe y lanza | Trampa y nova | Canalización |
 |---|---|---|---|
-| Fuego | Explota; deja fuego | Llamarada; cobra lo que ardía | Se ensancha |
-| Agua | Salpica; los junta en la punta | Al centro; giran | Empujón que no para |
+| Fuego | Explota; deja fuego | Llamarada; cobra lo que ardía | Se cierra en un rayo |
+| Agua | Salpica; los junta en la punta | Al centro; giran | Se abre y los aparta |
 | Tierra | Golpe; pinchos en fila | Los lanza; corta ataques | Por debajo |
 | Viento | Empuja; atrae | Tornado; barre | Llevas a uno en el aire |
 | Relámpago | Salta; se divide | Retiene; más cuantos más | Se engancha |
@@ -53,6 +55,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Escarcha:** la mejora «Congelación profunda» ya congela al tercer enfriamiento. Que con ella tarde menos, no otra cosa. A un jefe solo lo frena.
 - **Vapor:** se para en los bordes, como al andar, y no sirve para cruzar huecos. En el encargo de Ilvo no te mueve.
 - **Tierra y los muros:** lo que está en otra altura o tras una puerta cerrada no se alcanza.
+- **Fuego:** cerrado es el que más pega de los diez, y solo a uno, como el acero. Se distinguen en que el acero sirve para lo que venga después y el fuego paga por apuntar. No atraviesa: atravesar es del rayo, que es otra forma.
 - **Agua y viento** usan `choques.md`: un choque cada dos segundos.
 - **Mejoras que ya existen:** «Split stream», «Penetrate» y «Torrent» encajan regular con la planta, la arena o la tierra. Para el repaso de las maestrías.
 - **Falta:** los nombres, después de los efectos, y qué hacen las de los enemigos.
