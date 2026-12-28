@@ -276,7 +276,7 @@ Efectos en `barreras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 
 | Acero | Tañido atronador | Thundering Toll | Campana titánica |
 | Planta | Roble iracundo | Wrathful Oak | Guardián del bosque |
 | Hielo | Refugio polar | Polar Refuge | Fortín de nieve |
-| Arena | Espejismo | Mirage | Emboscada de arena |
+| Arena | Emboscada de arena | Sand Ambush | Topo del desierto |
 | Vapor | Globo enloquecido | Maddened Balloon | Globo revoltoso |
 | Luz | Prisma | Prism | Diamante irisado |
 | Oscuridad | Manto de murciélagos | Cloak of Bats | Colonia vampírica |
