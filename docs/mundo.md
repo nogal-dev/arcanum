@@ -121,7 +121,7 @@
 - **El camino de la piedra lleva dos** porque ya tiene las huellas de la Andariega y tu pueblo.
 - **Los dos castillos no se repiten:** Gallows Crag está en una montaña y vive gente debajo; este está en el mar y parece vacío.
 - **Además, cosas sin nombre entre medias,** que no salen en el mapa: un carro volcado, un pozo, una tumba sola, un campamento de una noche. Unas cuentan algo y otras solo están.
-- **Algunos cambian con lo que haces:** si el camino de la piedra vuelve a abrirse, la familia de la posada puede volver a la vieja, y entonces la que se queda vacía es la otra.
+- **Algunos cambian con lo que haces:** si el camino de la piedra vuelve a abrirse, la familia de la posada puede volver a la vieja, y entonces la que se queda vacía es la otra. Si has liberado el pueblo de los forajidos, la compra el gremio de ladrones y asesinos sin que nadie lo sepa (propuesta, `ladrones.md`).
 
 ## Hasta dónde llega la lluvia del ave (27 de diciembre)
 

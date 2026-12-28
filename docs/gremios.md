@@ -152,7 +152,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 Se usa el mismo plano que el pueblo de la luz en sus primeros rangos, con otras casas en los mismos solares.
 
-**Si liberas el pueblo,** el gremio pierde su casa. Quien sea de los dos bandos tiene que elegir: ese día se acaba uno de ellos.
+**Si liberas el pueblo,** el gremio pierde su casa, pero no desaparece: se queda con una posada en el camino de la capital, y al final del juego hay una misión para acabar con él, y otra igual contra los aventureros para quien es malo (dueño, 29 de diciembre; `ladrones.md`).
 
 ## Artificieros: es la Rueda
 

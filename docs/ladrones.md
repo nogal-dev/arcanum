@@ -14,6 +14,36 @@
 - **Si lo liberas,** la bodega es tuya con la casa. Por el pasadizo se escapa el jefe esa noche, aunque los tuyos guarden el muelle. Antes de liberarlo, quien no es del gremio encuentra la trampilla cerrada.
 - **En la capital no hay sede.** Muchos trabajos son allí, y se va por el camino o con los cocheros.
 
+## Si liberas su pueblo: la posada
+
+![La posada y las dos misiones](ladrones-posada.jpg)
+
+**Del dueño (29 de diciembre):** quien es malo no acaba con los aventureros, así que quien es bueno tampoco debe quedarse sin este gremio al ocupar su pueblo. **Se instalan a las afueras de la capital,** regentando una posada o algo así: dentro no, porque el barrio viejo ya es de los magos oscuros. **Al final del juego hay una misión para acabar con ellos de verdad, y otra igual para el malo, contra los aventureros.**
+
+**Propuesta de Claude:**
+
+- **Cuál:** la posada del camino, en los llanos (`mundo.md`, lugar 1). Por delante pasa todo el que va a la capital.
+- **Cuándo:** cuando el jefe pierde el primer asalto. Compran la posada bien pagada y en mano. Si has abierto el camino de la piedra, la familia vuelve a la posada vieja; si no, se va a la capital.
+- **Quién da la cara:** una posadera nueva, a la que nadie del pueblo conoce. Selka, Veit y el jefe no se dejan ver.
+- **Las pistas,** que nadie te señala: seis ganchos y cinco llaves; la sopa de Marga; a los que durmieron allí les roban dos días después, lejos; y Renn, que no entra.
+- **Nada impide descubrirlo antes.** Si lo dices pronto, la guardia va, no encuentra nada y ellos saben que lo sabes.
+
+## Las dos misiones del final
+
+**La habitación que no se alquila** (bueno). Empieza con el nudo negro en tu almohada: es «El encargo con tu nombre» visto desde este lado (`gremios-historias.md`). Lleva a la posada, y debajo está otra vez el gremio.
+
+- **Cercarla,** con los aventureros y la guardia: tres salidas, y por la que no tapes se van.
+- **Bajar solo y hablar con el jefe.** Si sabes lo que le hicieron los Sin Tumba (El quinto), puede cerrar él la casa. Veit no se conforma.
+- **Leer los papeles en la plaza:** quién pagó por quién. El gremio se acaba, y media capital con él.
+- Si el jefe ya no está, porque El quinto acabó en sangre, manda Veit y la segunda manera no existe.
+
+**La casa vacía** (malo). La noche de la cacería grande el gremio de aventureros sale entero, y en la casa quedan el maestre, quien lleva las cuentas y dos heridos.
+
+- **Esperarlos.** Vuelven cansados y con bajas. Una matanza.
+- **Que no quede nada.** Cuentas, chapas y trofeos, sin tocar a nadie: ya no pueden pagar ni cobrar.
+- **Quedárosla.** Compras sus deudas, y desde entonces los papeles del tablón los pones tú.
+- Quienes se salven se juntan en la mesa de Hollowmere, con Iskra, y van a por ti.
+
 ## La casa grande y las llaves
 
 | Llave | Qué abre | Trabajo que la da |
