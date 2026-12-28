@@ -4,15 +4,15 @@
 
 ## La regla: cuenta lo rápido que vaya, no el elemento
 
-Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima, como las caídas** (dueño: una cifra fija dejaría de notarse contra enemigos con mucha vida). Las cifras son propuesta:
+Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima, como las caídas** (dueño: una cifra fija dejaría de notarse contra enemigos con mucha vida). Cifras del dueño (28 de diciembre), por ajustar jugando:
 
 | A qué velocidad da | Contra pared, roca o árbol | Quién empuja así |
 |---|---|---|
 | Despacio, un paso | 0 | La arena de la trampa, las lianas, lo que solo arrastra |
-| **Medio** | **4 %** | Agua: nova y lanza. Viento: lanza, que los trae hacia ti |
-| **Fuerte** | **6 %** | Viento: nova, trampa y orbe. Tierra: orbe |
+| **Medio** | **5 %** | Agua: nova y lanza. Viento: lanza, que los trae hacia ti |
+| **Fuerte** | **7 %** | Viento: nova, trampa y orbe. Tierra: orbe |
 
-- **Contra otro enemigo,** la mitad, y se la llevan los dos: 2 % o 3 %.
+- **Contra otro enemigo,** la mitad, y se la llevan los dos: 2,5 % o 3,5 %.
 - **Una vez por empujón,** y no más de una cada dos segundos por enemigo (antes, uno: con porcentajes, empujar sin parar rendiría demasiado): ni se apila en una esquina ni con lo que empuja sin parar.
 - **No crece con el hechizo:** es la pared la que hace daño, no tu magia. No cuenta como otro golpe para lo que se activa «por golpe».
 - **Los pesados y los élites** salen más despacio y chocan menos. A los jefes no se los estrella.
@@ -25,7 +25,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 | Alturas | Daño | Además |
 |---|---|---|
-| Una | Nada hoy. **Será el 5 %** (que duela, aprobado; la cifra, propuesta) | Aturdidos 0,6 segundos |
+| Una | Nada hoy. **Será el 5 %** (aprobado, sin montar) | Aturdidos 0,6 segundos |
 | Dos | 15 % de su vida | Igual |
 | Tres | 35 % | Igual |
 | Cuatro o más | 60 % | Igual |
@@ -35,8 +35,8 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 ## En las novas
 
-- **Viento: 70, más un choque fuerte (6 %).** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
-- **Agua: 70, más un choque medio (4 %).** Los 40 del final son el choque entre ellos cuando los sueltas, y ahí no se suma la mitad de arriba. Si los sueltas contra una pared, se suma el choque. Si mientras giran topan con una roca, reciben el choque y la corriente los sigue llevando.
+- **Viento: 70, más un choque fuerte (7 %).** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
+- **Agua: 70, más un choque medio (5 %).** Los 40 del final son el choque entre ellos cuando los sueltas, y ahí no se suma la mitad de arriba. Si los sueltas contra una pared, se suma el choque. Si mientras giran topan con una roca, reciben el choque y la corriente los sigue llevando.
 
 **Por cambiar en `trampas.md`:** la trampa de viento ponía 30 contra una pared; pasa a ser un choque fuerte.
 

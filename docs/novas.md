@@ -47,4 +47,21 @@
 - **Mejoras de la nova que ya existen:** Recoil (apartar) e Implode (atraer) chocan con el agua y la arena. Para el repaso de las maestrías.
 - **Madda** no cambia: lo que cuenta en los hornos es el aire que empuja la nova.
 - **Lo que se ve,** con efectos y no con dibujos, como las trampas. Las cuchillas pueden ser piezas.
-- **Sin decidir:** qué parte de esto hacen las novas de los enemigos, y los nombres, que vienen después.
+- **Sin decidir:** qué parte de esto hacen las novas de los enemigos.
+
+## Nombres (propuesta)
+
+Salidos de los efectos. Ninguno repite una mejora de maestría ni otro hechizo. Al aprobarse pasan a `nombres-hechizos.md`.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Cosecha de brasas | Ember Harvest |
+| Agua | Vorágine | Whirlpool |
+| Tierra | Pisotón de gigante | Giant's Stomp |
+| Viento | Cuatro vientos | Four Winds |
+| Relámpago | Corona de rayos | Crown of Lightning |
+| Acero | Doce filos | Twelve Edges |
+| Planta | Maraña | Tangle |
+| Escarcha | Ataúd de hielo | Ice Coffin |
+| Arena | Cárcel de arena | Prison of Sand |
+| Vapor | Bruma rastrera | Creeping Mist |
