@@ -132,6 +132,9 @@ const TOWN = [
   ['glass_girl', { t: 'npcGirlTop', col: 'blue', held: 'none' }],
   // the proving house's (v0.103)
   ['proof_hand', { t: 'npcVillagerTop', col: 'red' }],
+  // the adventurers' (v0.168); stand-ins until the Cartographer has its own
+  ['marshal', { t: 'npcWoodcutterTop', age: 'old', hairc: 'grey' }], ['odile', { t: 'npcScribeTop', sex: 'f', col: 'green' }], ['hobb', { t: 'npcMercenaryTop', col: 'red' }], ['lisbet', { t: 'npcHunterTop', sex: 'f' }],
+  ['garrod', { t: 'npcBountyHunterTop' }], ['corwen', { t: 'npcScribeTop', sex: 'm', col: 'brown' }], ['roswitha', { t: 'npcVillagerFTop', col: 'blue' }],
   // the shut mill's (v0.111)
   ['osanna', { t: 'npcDairyTop', col: 'green' }],
   // Nit when he works at the glassworks or sweeps the foundry

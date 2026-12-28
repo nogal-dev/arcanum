@@ -88,7 +88,7 @@ static func _npc(id: String) -> Dictionary:
 	for z in WorldData.ZONES.values():
 		for n in z.get("npcs", []):
 			if n.id == id: return n
-	return {}
+	return Adventurers.npc(id)
 
 
 static func _say(npc: Dictionary, text: String, options: Array, name := "") -> Dictionary:
@@ -111,6 +111,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "home:bell": return Homes.rope(close)
 	if npc_id == "rime:den": return RimeSecrets.den(close, reopen)
 	if npc_id == "missing:sled": return MissingTalk.sled(close, reopen)
+	var guild := AdventurerTalk.talk(npc_id, close, reopen)
+	if not guild.is_empty(): return guild
 	var n := _npc(npc_id)
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)
 	var storm := Storm.talk(npc_id, n, close, reopen)

@@ -690,6 +690,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 		Bestiary.last_foe = from.get("who", "")
 		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
 		Artifacts.chill(from)
+		Adventurers.struck()
 	if done <= 0 or el == "": return
 	apply_status(P, el, done, null, false, from.x, from.y)
 	# Facing magic teaches it, even magic you cannot cast yet.
@@ -739,6 +740,7 @@ static func enemy_died(e: Enemy) -> void:
 	Witch.fell(e)
 	Porter.fell(e)
 	Nest.fell(e)
+	Adventurers.fell(e)
 	if ForgeFoes.is_it(e): ForgeFoes.died(e)
 	if WaterFoes.is_it(e): WaterFoes.drop(e)
 	Sound.play("die", e.position)

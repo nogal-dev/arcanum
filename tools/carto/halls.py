@@ -101,6 +101,39 @@ HALLS = {
             ('smithBench', 23, 3, {}), ('shieldRack', 25.4, 3, {}), ('shieldRack', 26, 4.2, {}), ('weaponCrate', 26, 9.6, {}), ('desk', 22, 6, dict(r=3)), ('chest', 22, 3, {}), ('armorStand', 26, 6.6, {}), ('crate', 22, 9.8, {}),
             ('crate', 26, 19, {}), ('barrel', 24.9, 19, {}), ('armorStand', 22.2, 19, {}), ('shieldRack', 23.5, 19, dict(r=2)), ('barrel', 26, 11.1, {}),
         ]),
+    # The adventurers' guild (v0.168, docs/aventureros.md): the great room with the board, the counter and the tables; a side room with the
+    # stairs down to the pit. The stairs up have a chain across. Under it, the pit: an oval of sand among stone, three gates in its north
+    # wall, and the place they watch from. What moves (the gates, the chain, what is on the floor before them) is Godot's (world/adventurers.gd);
+    # places match data/adventurer_data.gd.
+    'advhall': dict(
+        size=(30, 21),
+        rooms=[(3, 3, 17, 15, 'b'), (20, 3, 7, 7, 'b'), (20, 10, 7, 8, 'a')],
+        gaps=[(10, 18, 3, 'h'), (20, 6, 2, 'v'), (20, 13, 2, 'v')], step=(10, 18, 3, 1),
+        bars=[(23.5, 11.4, .14, 4), (25.5, 11.4, .14, 4), (23.5, 15.3, 2.1, .2), (3.1, 4.4, .1, 4), (5, 4.4, .14, 4), (3.1, 8.3, 2, .16)],
+        things=[
+            ('questBoardTop', 9.5, 3, dict(w=4, mat='dark', meal='full')),
+            ('innCounter', 15, 6.4, dict(w=4)), ('shelf', 15.6, 3, dict(w=3)), ('barrel', 18.9, 3, {}), ('crate', 19, 4.1, {}), ('jug', 15.4, 6.4, {}), ('candles', 17.7, 6.4, {}),
+            ('stairsWoodRail', 3.1, 4.4, dict(w=2, h=4)),
+            ('fireplace', 3, 11, dict(w=2, r=3, efo='lit')), ('hideFloor', 5, 10.6, dict(w=2, h=2)),
+            ('tround', 7.4, 8.6, {}), ('stool', 6.6, 8.3, {}), ('stool', 8.4, 8.4, {}), ('stool', 7.5, 9.5, {}),
+            ('tround', 14.6, 11.2, {}), ('stool', 13.8, 11.6, {}), ('stool', 15.5, 10.8, {}), ('stool', 14.9, 12.1, {}), ('jug', 14.6, 11.2, {}),
+            ('tsq', 5.6, 14.6, dict(w=3)), ('bench', 5.6, 13.6, dict(w=3)), ('bench', 5.6, 15.6, dict(w=3)), ('dish', 6.2, 14.6, dict(meal='stew')), ('jug', 7.4, 14.6, {}),
+            ('tsq', 13.6, 15, dict(w=3)), ('bench', 13.6, 14, dict(w=3)), ('bench', 13.6, 16, dict(w=3)),
+            ('weaponRack', 6, 3, {}), ('trophyRack', 18.5, 9.5, dict(r=1)), ('bearRack', 18, 15.4, {}), ('barrel', 3, 17, {}), ('barrel', 4.1, 17, {}), ('crate', 18.9, 17, {}),
+            # the room where the cases are kept, and what came back of some
+            ('desk', 22, 3, {}), ('chair', 22.6, 4.1, dict(r=2)), ('chest', 26, 3, {}), ('chest', 24.6, 3, {}), ('shelf', 23, 9, dict(w=3, r=2)), ('bearRack', 24.9, 5.6, dict(r=1)), ('skullPedestal', 20, 9, {}), ('crate', 20, 3, {}),
+            # and the way down
+            ('stairsWoodRail', 23.6, 11.4, dict(w=2, h=4, r=2, dir='down')), ('shieldRack', 21, 10, {}), ('weaponCrate', 20, 16.9, {}), ('armorStand', 22.3, 17, {}), ('barrel', 26, 17, {}), ('bench', 26, 13.5, dict(r=1)),
+        ]),
+    'advpit': dict(
+        size=(30, 26),
+        rooms=[(5, 5, 20, 12, 'n'), (10, 17, 10, 6, 'a'), (7, 2, 3, 3, 'a'), (13, 2, 4, 3, 'a'), (20, 2, 3, 3, 'a')], blind=True, sand=(15, 11.2, 9.3, 5.4),
+        gaps=[(14, 17, 2, 'h'), (7, 5, 3, 'h'), (13, 5, 4, 'h'), (20, 5, 3, 'h')],
+        bars=[(17.9, 17.4, .14, 4), (19.9, 17.4, .14, 4), (17.9, 17.3, 2.1, .2)],
+        things=[
+            ('hay', 7.4, 2.4, {}), ('hay', 13.4, 2.6, dict(r=1)), ('hay', 15.4, 2.3, {}), ('bucket', 22, 2, {}), ('hay', 20.3, 2.5, dict(r=2)),
+            ('stairsWoodRail', 18, 17.4, dict(w=2, h=4)), ('bench', 10.4, 22, dict(w=3)), ('bucket', 13.7, 22, {}), ('weaponCrate', 10, 17, {}), ('barrel', 11.2, 17, {}), ('shieldRack', 16, 22, dict(r=2)),
+        ]),
     # The cellar under the shut mill (docs/capital-silencio.md): where Osanna shares out the water. The pump, the pipes, the
     # basins and the crack are Godot's (world/cellar.gd); their places match data/cellar_data.gd.
     'mill': dict(
@@ -154,6 +187,22 @@ def compose(name, h):
                 combat={'on': False, 'round': 1, 'turn': None}, light={'dark': False, 'auto': True}, floor0='Ground', grid=False, amb={}, blend=1, createdAt=0, updatedAt=0)
 
 
+def sanded(im, cx, cy, rx, ry):
+    """Sand strewn over the flags, thin at its edge, keeping the shadows that lie there."""
+    import numpy as np
+    from PIL import Image
+    r = np.random.default_rng(5); w, h = im.size; a = np.asarray(im).astype(np.float32); y, x = np.mgrid[0:h, 0:w].astype(np.float32) / PX
+    def fog(n): g = r.random((max(3, int(h / n)), max(3, int(w / n)))).astype(np.float32); return np.asarray(Image.fromarray(g).resize((w, h), Image.BICUBIC)) - .5
+    big, mid, fine = fog(150), fog(38), r.random((h, w)).astype(np.float32) - .5
+    d = ((abs(x - cx) / rx) ** 3 + (abs(y - cy) / ry) ** 3) ** (1 / 3) + big * .28 + mid * .10
+    k = np.clip((1.0 - d) / .16 + fine * .9, 0, 1)[..., None] * .94
+    rake = np.sin((np.hypot(x - cx + big * .6, (y - cy) * 1.5) * 9.0)) * .025        # (raked in rings, the way they leave it)
+    tone = np.array([196, 168, 118], np.float32) * (1 + big * .16 + mid * .10 + fine * .10 + rake)[..., None]
+    dark = np.asarray(im.convert('L').resize((w // 24, h // 24), Image.BOX).resize((w, h), Image.BICUBIC)).astype(np.float32) / 158     # what shade there is
+    a[..., :3] = a[..., :3] * (1 - k) + tone * np.clip(dark, .3, 1.06)[..., None] * k
+    return Image.fromarray(np.clip(a, 0, 255).astype(np.uint8), 'RGBA')
+
+
 if __name__ == '__main__':
     only = sys.argv[2:]
     for name, h in HALLS.items():
@@ -162,7 +211,9 @@ if __name__ == '__main__':
         json.dump(dict(doc=doc, px=PX, channels=h.get('channels', []), soot=h.get('soot', [])), open(DIR + 'job.json', 'w'))
         subprocess.run(['node', 'tools/carto/halls.cjs', sys.argv[1], DIR], check=True, timeout=110)
         from PIL import Image
-        im = Image.open(DIR + 'floor.png').convert('RGBA'); im.save(f'godot/assets/halls/{name}.webp', 'WEBP', quality=88, method=4)
+        im = Image.open(DIR + 'floor.png').convert('RGBA')
+        if 'sand' in h: im = sanded(im, *h['sand'])
+        im.save(f'godot/assets/halls/{name}.webp', 'WEBP', quality=88, method=4)
         sol = json.load(open(DIR + 'solids.json')); U = lambda v: round(v * T, 1); rects, circles = [], []
         for t, x, y, o in h['things']:                  # what the Cartographer lets you walk over, and here you shouldn't
             if t in SOLID: a, b = SOLID[t][::-1 if o.get('r', 0) % 2 else 1]; rects.append([U(x + .06), U(y + .06), U(a - .12), U(b - .12), 1])

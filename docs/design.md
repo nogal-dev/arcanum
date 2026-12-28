@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.167: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.168: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -495,6 +495,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.167
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.168 | Godot: the adventurers' guild, step one: its house in the capital with a hall and a pit, the trial (two of three gates, and the ground says which to leave shut), the board seen from the front and thirteen papers that change each day (clear, carry, find), two of them stories |
 | v0.167 | Godot: four of Rimewater's five secrets (the joke in the glass wood, the glove thief, the giant's pick, Halvard's savings) and the first treasures, with their page, to keep, sell or give |
 | v0.166 | Godot: the creatures of the water in their own art: six new ones made of ink and paper for the Drowned Archive, and eels and jellyfish in the marsh's deep water |
 | v0.165.1 | Godot: in Spanish frost is Hielo, lightning Rayo and the beam Haz |

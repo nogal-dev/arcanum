@@ -50,6 +50,7 @@ def big(h):
     F = lambda *q: fr(h, *q); S = lambda **k: dict(dict(rmat='slate', rkind='gable'), **k)
     if h['kind'] == 'foundry': deepen(h, 5); parts = [(F(0, 8, 5, 6), S(rmat='shingle', chim='yes', chx=2.5, chy=.9), '6'), (F(9, 8, 4, 4), S(rkind='flat', rtop='slab', rhat='yes'), '6'), (F(0, 0, 13, 8), S(rkind='hip', chim='no'), '8'), (F(3, 3, 7, 2), S(chim='no', rskl='yes'), '10')]
     elif h['kind'] == 'glass': deepen(h, 6); parts = [(F(6, 6, 4, 4), S(rkind='flat', rtop='tile', rpot='yes'), '3'), (F(0, 10, 9, 4), S(chim='yes', chx=.9, chy=.9, rskl='yes'), '6'), (F(0, 0, 10, 6), S(chim='yes', rdorm='yes', chx=1.8, chy=9), '10')]
+    elif h['kind'] == 'guild': parts = [(F(0, 5, 5, 4), S(rkind='flat', rtop='slab', rhat='yes'), '6'), (F(8, 5, 6, 4), S(chim='yes', chx=2, chy=1), '6'), (F(0, 0, 14, 6), S(rkind='hip', rdorm='yes', chim='yes', chx=2.2, chy=1.2), '10')]
     else: parts = [(F(0, 0, length(h), depth(h)), S(rskl='yes', chim='no'), '10')]
     take(h, parts, 3)
 

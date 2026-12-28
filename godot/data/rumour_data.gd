@@ -69,6 +69,11 @@ const RUMOURS := [
 		"talk": {"inn": {"key": 1, "lines": ["How many went down, that day at Greystone?", "Four. And ask any of them how many came up. They look at their boots."]}},
 		"truth": [["signe:tag", "True. She was behind a door, and the bar was on the outside."]]},
 
+	{"id": "papers", "title": "They pay by the paper", "place": "The capital", "quest": "badge",
+		"note": "In the capital there's a house where people pin up what they can't deal with, and whoever deals with it gets paid.",
+		"look": "At the foot of the stairway, inside the west gate. They only take whoever passes a trial.",
+		"talk": {"capgate": {"key": 1, "lines": ["My brother's gone to the adventurers. Says he wants a badge.", "The ones at the foot of the stairs? They pay by the paper. Has he got anybody to leave his things to?"]}, "hub": {"key": 1, "lines": ["Who's going to clear those lizards off the road? The guard?", "Pin up a paper with the adventurers, in the capital. They'll come for thirty crowns."]}},
+		"truth": [["q:badge", "True. First there are three gates, and I choose two."], ["done:badge", "True. I have a badge, and they pay at the counter."]]},
 	{"id": "sill", "title": "The split sill", "place": "The capital", "quest": "sill", "when": "works",
 		"note": "The sill of the capital's west gate has split in two, and nobody cuts stone that big any more.",
 		"look": "I walk over it every time I go in. The sergeant is right beside it.",
@@ -364,7 +369,7 @@ const PAPERS := [
 ## of the capital's is in the court its neighbours share.
 const SPOTS := {
 	"hub": [[28.2, 26.9, .15], [47.4, 24.2, 2.6]],
-	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78], [44.6, 64.0, .1], {"house": "inn", "storey": 1, "at": [2.5, 3.5], "turn": 1.571}],
+	"capgate": [[37.6, 75.4, .15], [65.2, 69.8, 2.6], [69.4, 89.4, -.25], [64.6, 48.0, 1.78], [37.4, 60.9, .1], {"house": "inn", "storey": 1, "at": [2.5, 3.5], "turn": 1.571}],
 	"workshops": [[59.4, 59.2, .7], [57.7, 94.0, .55], [89.0, 71.9, .4], [56.98, 32.09, .97]],
 }
 const LOOKS := {

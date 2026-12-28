@@ -29,7 +29,7 @@ static func where(n: Dictionary) -> Vector2:
 ## Gone indoors or fled: nobody to talk to.
 static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
-static func away(id: String) -> bool: return Thaw.absent(id, Run.zone) or Missing.absent(id, Run.zone) or Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
+static func away(id: String) -> bool: return Adventurers.absent(id, Run.zone) or Thaw.absent(id, Run.zone) or Missing.absent(id, Run.zone) or Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
 
 
 var _labels: Node2D

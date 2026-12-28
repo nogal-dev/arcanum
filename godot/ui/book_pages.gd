@@ -966,7 +966,7 @@ static func _profile() -> Array:
 	top.add_child(id)
 	var left := page([top, h3(T("Elements")), _glyphs(MagicData.ELS), h3(T("Forms")), _glyphs(MagicData.FORM_IDS), h3(T("Journey")),
 		stats([[T("Seals"), T("{n} of {m}").format({"n": Save.d.seals.size(), "m": WorldData.SEALS.size()})], [T("Arcane insight"), str(Rules.insight_level())],
-			[T("Creatures defeated"), str(Save.d.kills)], [T("Time played"), Kit.hm(Save.d.get("played", 0))]]),
+			[T("Creatures defeated"), str(Save.d.kills)], [T("Time played"), Kit.hm(Save.d.get("played", 0))]] + ([[T(AdventurerWords.RANK_LINE), T(AdventurerWords.RANK).format({"r": Adventurers.badge()})]] if Adventurers.badge() != "" else [])),
 		h3(T("Karma")), _karma()])
 	var mx := Rules.max_mana()
 	var cs := Rules.char_stat

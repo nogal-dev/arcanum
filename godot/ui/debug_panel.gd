@@ -252,6 +252,12 @@ func _ready() -> void:
 	box.add_child(wrow)
 	wrow.add_child(_label(tr("Water creatures")))
 	for q in [["The scriptorium", "desk"], ["The stacks", "stacks"], ["The canal", "canal"], ["The great channel's eels", "eels"], ["The jellyfish", "jellies"], ["The sea cave", "cave"]]: wrow.add_child(_button(tr(q[0]), func(): _water(q[1])))
+	# the adventurers' guild (v0.168)
+	var adrow := HBoxContainer.new()
+	adrow.add_theme_constant_override("separation", 8)
+	box.add_child(adrow)
+	adrow.add_child(_label(tr(AdventurerWords.RANK_LINE)))
+	for q in AdventurerWords.F1: adrow.add_child(_button(tr(q[0]), func(): _guild(q[1])))
 	# Rimewater's secrets (v0.167)
 	var rsrow := HBoxContainer.new()
 	rsrow.add_theme_constant_override("separation", 8)
@@ -537,6 +543,11 @@ func _sled(what: String) -> void:
 func _gale(what: String) -> void:
 	close()
 	GaleSecrets.rehearse(world, what)
+
+
+func _guild(what: String) -> void:
+	close()
+	Adventurers.rehearse(world, what)
 
 
 func _rime(what: String) -> void:

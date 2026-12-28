@@ -57,7 +57,8 @@ def plan():
     row('w1', OUT117, 'avN', 'gate', [None, 'barracks'], w); row('w2', OUT117, 'gate', 'avS', [None], w)
     row('w3', IN117, 'avN', 'N1', [None], w); row('w4', IN117, 'N1', 10.62, [5, 6], w)
     x, y = at(107.4, 7.4); stand(x, y, 7.4, 12, 11, 's', name='inn', street='yard', wedge=None, look=dict(q=w), **{a: v for a, v in room('inn').items() if a not in 'wh'})
-    row('w5', IN117, 4.15, 'main', [4, ('gap', 1.8), 5], w, yard=None); col('w6', -4, 3.6, 1, 99.4, 5, [8], dict(q=w))
+    # the adventurers' guild (docs/aventureros.md), at the foot of the gate's stairs: the first big house you see, with the inn behind it
+    stand(-106.7, -1.0, -3.6, 14, 9, 's', name='guild', street='main', wedge=None, doors=door('s', 14, 9), look=dict(q=w), kind='guild', wall='p')
     row('w7', IN117, -15.5, 'S1', [None], w); row('w8', IN117, 'S1', 'avS', ['baths'], w, yard=99.1)
     x, y = at(99.7, 13.9); stand(x, y, 13.9, 7, 6, 'w', name='cross', street='lane', wedge=None, look=dict(q=w), **{a: v for a, v in room('cross').items() if a not in 'wh'})
     row('w9', LANE, 'avN', 'N1', [None], w); row('w10', LANE, -16.1, 'S1', [None], w); row('w11', LANE, 'main', -15.7, [8, 'stable'], w, dp=4, front=103.2)

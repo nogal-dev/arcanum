@@ -2,6 +2,27 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.168: el gremio de aventureros, primer paso
+
+**Qué trae:** la casa del gremio en la capital, su tablón, la prueba del foso y trece papeles que se renuevan cada día (`aventureros.md`).
+
+**Para verlo:** F1, fila «Gremio de aventureros», doce sitios. O a pie: al pie de la escalinata, nada más pasar la puerta oeste.
+
+**Lo que decidí yo:**
+- La casa está al pie de la escalinata, junto a la posada, y no en lo alto: ocupa el sitio de tres casas cerradas. El patio de los vecinos sigue ahí, y se entra por la calle.
+- La prueba: tres rejas y hay que vencer lo de dos. El suelo delante de cada una dice qué hay. La del medio es demasiado para un novato, y lo que se examina es que la dejes cerrada; si la abres y ganas, también vale, con bronca.
+- Cada día salen dos papeles de limpiar, uno de llevar y uno de buscar. Tres encima como mucho y un solo paquete. Un papel hecho tarda dos días en volver. El día es todavía el de 20 minutos.
+- Lo que se rompe se paga por pieza: seis, y cada golpe que recibes rompe una. La colmena no se rompe: si corres seis segundos, te pican.
+- Corwen, un dibujante de mapas que siempre se pierde, puede morir, y entonces su papel no sale nunca más.
+- Dos historias de una sola vez: Wenzel, del gremio, al que su compañero cortó la cuerda, y Roswitha, a la que busca el marido que le rompió el brazo. Si le dices dónde está, la mata.
+- No cogen a un mago muy oscuro, ni a quien la capital persigue. Si lo eres después, no coges papeles nuevos, pero cobras los que llevas.
+
+**Lo que me deja dudas:**
+- Lo que pagan (30 a 40 por papel, 30 la prueba).
+- Las criaturas de cada limpieza salen un nivel por encima del mínimo de la zona.
+
+**De prestado:** el tablón, las rejas, los rastros, la estaca, Wenzel y los paquetes están hechos por código; las siete personas son modelos del Cartógrafo de prueba.
+
 ## v0.167: los secretos de Rimewater y los primeros tesoros
 
 **Qué trae:** cuatro de los cinco secretos (`zona-rimewater.md`) y la página de Tesoros. La llama helada espera a la mazmorra.

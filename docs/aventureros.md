@@ -1,6 +1,6 @@
 # El gremio de aventureros: plan de la primera versión
 
-**Plan de Claude, 28 de diciembre de 2026, para que lo corrija el dueño. Sin construir.** Lo aprobado antes está en `gremios.md` y `gremios-historias.md`.
+**Plan de Claude, 28 de diciembre de 2026, para que lo corrija el dueño. El paso 1 está en el juego desde la v0.168; lo demás, sin construir.** Lo aprobado antes está en `gremios.md` y `gremios-historias.md`.
 
 ## Contratar aventureros (idea del dueño, 28 de diciembre)
 
@@ -55,7 +55,7 @@ Los encargos que se renuevan pagan 25 a 40. **Contratar a alguien cuesta más o 
 
 ## La primera versión
 
-- **La casa,** en lo alto de la escalinata de la puerta: sala, tablón, mostrador, mesas y foso. La planta de arriba, cerrada hasta el rango B.
+- **La casa,** al pie de la escalinata de la puerta oeste, junto a la posada: sala, tablón, mostrador, mesas y foso. La planta de arriba, cerrada hasta el rango B.
 - **El tablón de la capital,** de frente, como se aprobó.
 - **La entrada:** una prueba a solas en el foso, y la chapa de la D.
 - **Tres cacerías.** En cada una, primero el rastro, y algo que no encaja (la Andariega):
@@ -72,7 +72,7 @@ Los encargos que se renuevan pagan 25 a 40. **Contratar a alguien cuesta más o 
 
 ## Orden
 
-1. La casa, el tablón, la prueba y los encargos que se renuevan.
+1. La casa, el tablón, la prueba y los encargos que se renuevan. **Hecho (v0.168).** Qué trae y qué se decidió, en `para-revisar.md`.
 2. Contratar, los carros y la petaca.
 3. Las tres cacerías y los dos de traer.
 4. La Sorda, el ascenso y tu grupo.

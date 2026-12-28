@@ -37,8 +37,8 @@ func _choose(d: Dictionary, part: String) -> Dictionary:
 func _data() -> void:
 	await t.from_save("new")
 	t.check(PurseData.PAY.keys().all(func(id): return not Quests.def(id).is_empty()), "every pay is a real quest's")
-	var none := WorldData.QUESTS.filter(func(q): return Purse.pays(q.id) <= 0 and q.id != "sled").map(func(q): return q.id)
-	t.check(none.is_empty(), "and every quest pays something, but Wren's, who gives you the sled %s" % [none])
+	var none := WorldData.QUESTS.filter(func(q): return Purse.pays(q.id) <= 0 and not q.id in ["sled", "board"]).map(func(q): return q.id)
+	t.check(none.is_empty(), "and every quest pays something, but Wren's, who gives you the sled, and the board, that pays by the paper %s" % [none])
 	t.check(PurseData.THANKS.keys().all(func(id): return TroubleData.TROUBLES.any(func(x): return x.id == id)), "the thanks are for real troubles")
 	t.check(PurseData.SELLERS.keys().all(func(id): return not Quests._npc(id).is_empty()), "the sellers exist")
 	var ids := Chests.all().map(func(c): return c.id)

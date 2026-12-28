@@ -105,7 +105,7 @@ func _porches() -> void:
 				await t.shot("capital-porch-%s-%s.png" % [z, h.id])
 		t.check(n > 1, "%s has porches you can walk on (%d)" % [z, n])
 		# the court its neighbours share, in from the street
-		var way: Array = {"capgate": [[33.4, 64.6], [37.0, 64.5], [41.5, 64.6], [43.6, 62.9]], "workshops": [[61.29, 29.36], [59.75, 30.46], [58.36, 31.44]]}[z]
+		var way: Array = {"capgate": [[33.4, 59.3], [36.5, 59.3], [40.0, 59.6]], "workshops": [[61.29, 29.36], [59.75, 30.46], [58.36, 31.44]]}[z]
 		t.teleport(Vector2(way[0][0], way[0][1]) * T)
 		t.check(await _go(way.slice(1)), "you can walk into the neighbours' court")
 		await t.step(40)

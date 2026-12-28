@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "sanna", "tilde", "marl", "perkin", "wystan", "abel", "gil", "nessa", "halla", "lisle", "cuthbert", "odell", "tansy", "odger", "joss", "aldous", "bryn", "ilse", "eskil", "solveig", "yrsa", "hemming", "leif", "sunniva", "ragna", "torvald", "wren", "hesper", "corin", "dagny"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter", "marshal", "odile"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -80,6 +80,8 @@ const WHERE := {
 	"wheel_master": "the capital, the Wheel",
 	"osanna": "the capital, the shut mill",
 	"carter": "the capital, the coach yard",
+	"marshal": "the capital, the adventurers' guild",
+	"odile": "the capital, the adventurers' guild",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -141,6 +143,8 @@ const WHO := {
 	"urchin": [["", "The boy who holds Old Wick's ladder. Everybody saw him by the lamps, and nobody asked him."]],
 	"founder": [["", "Casts bells in the capital's workshops, and shouts at whoever goes near one."]],
 	"glassblower": [["", "Blows glass in the capital's workshops, and always two of everything."]],
+	"marshal": [["", "Master of the adventurers. He counts who goes out and who comes in, and he does it with nine fingers."]],
+	"odile": [["", "Keeps the guild's board, its counter and its nails. She pays by the paper, and only if you bring the rag."]],
 	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"wiredrawer": [["", "Pulls wire in the longest house of the workshops. Thirty years at it, and he still listens to every length."]],
 	"potter": [["", "Fires the tiles of half the city in three wood kilns, and talks to them as if they were mules."]],
@@ -251,6 +255,8 @@ const QUESTS := {
 	"three": ["She wants to know what became of her sister. For twenty years they've told her nobody knows.", "Three knocks and one: there are people in here."],
 	"door": ["There is a light at night by the mine's door, the one they shut themselves. I have to go down there in the dark.", "A door they had shut twenty years ago, and somebody who knew how to open it."],
 	"mouths": ["Three mouths to shut, and a barrier to take down to the pit.", "They hold ten paces now, where they held fifty. And they threw the first stone themselves."],
+	"badge": ["Three gates in a pit. He wants what is behind two of them.", "A badge with a D on it. Everybody starts there."],
+	"board": ["I have papers of hers with me.", "Everything I took from the board is handed in."],
 	"bell": ["He has a bell that has to come out of its clay without a nick.", "It rings in the belfry by the market, with my element's voice."],
 }
 const QUEST_READY := "It's done. I have to go back and say so."

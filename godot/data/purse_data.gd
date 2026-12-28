@@ -17,7 +17,7 @@ const NOW := "You have {c}."
 ## What each quest pays when it is done; by how it ended, for those that end in several ways ("": any other).
 const PAY := {
 	"q1": 20, "q2": 40, "q3": 60, "q4": 100,
-	"lamps": 100, "bell": 60, "glass": 60, "ram": 60, "wire": 60, "kilns": 60, "hush": 100,
+	"badge": 30, "lamps": 100, "bell": 60, "glass": 60, "ram": 60, "wire": 60, "kilns": 60, "hush": 100,
 	"c_rope": 50, "c_pack": 50, "c_page": 50, "a_ashes": 70, "a_debt": 70, "a_fear": 70,
 	# the quarry has little to pay with until it cuts stone again; Rook's friends have more
 	"mouths": 20, "door": {"": 40, "deal": 150}, "pile": 100, "three": 100, "sill": 120,
