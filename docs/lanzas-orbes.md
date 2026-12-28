@@ -34,12 +34,15 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Arena | Un gusano de arena | Sale un gusano y avanza saltando: entra y sale del suelo. Se traga a los que pilla, hasta tres, y los escupe al final medio enterrados. | 90, y dos segundos sin poder andar | Enterrados pueden atacar, pero no moverse. |
 | Planta | Zarzas venenosas | Las zarzas se quedan cinco segundos y envenenan: una dosis al pisarlas, y otra por cada segundo encima. | 85, y 15 por segundo cada dosis, hasta tres | El mismo veneno del aura. Ya no sujetan. |
 | Vapor | Se abre como una cortina | El muro se va ensanchando hacia los dos lados, de una casilla a tres, y los empuja despacio delante de él. | 90, y hasta 60 a los que coja dentro | Parte la pelea en dos, contigo en un lado. |
-| Fuego | Un dragón de fuego | Lo mismo que hoy, pero lo que sale es un dragón que vuela serpenteando y deja la franja ardiendo. Con cada uno que atraviesa crece. | 100, y 10 más por cada uno; la franja, igual | Sobre todo es cómo se ve. |
+| Fuego | Un dragón de fuego | Sale un dragón que serpentea de lado a lado y deja ardiendo por donde pasa. Con cada uno que se come, crece. | 100, y 10 más por cada uno; el fuego del suelo, igual | Coge más ancho que una lanza recta. |
 
 - **A los jefes:** ni se atraen, ni se clavan en la pared, ni se los traga el gusano. Con el rayo se llevan la chispa; con el hielo, el daño y el freno; con la arena, el mordisco.
 - **Élites:** el gusano los suelta a medio camino, y el hielo los arrastra la mitad.
 - **Los nombres** siguen valiendo casi todos: bífido son dos puntas, y también dos polos; el azote del desierto le va mejor a un gusano que a un chorro.
 - **La de luz se queda clavada también,** pero la lanza sola; la de hielo lleva a alguien.
+
+- **Fuego, aprobada (dueño, 28 de diciembre).** Serpentea **hacia los lados**, y el gusano de arena de arriba abajo, para que no sean lo mismo. Va de lado a lado una casilla a cada parte de la línea, avanza recto hacia donde apuntas y da una vez a cada uno.
+- **Arena:** el gusano le estaba gustando al dueño; falta el sí.
 
 ## Orbes
 
