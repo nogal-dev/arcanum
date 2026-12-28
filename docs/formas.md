@@ -2,6 +2,8 @@
 
 Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis: once en el juego y cinco por venir. «No» en la última columna, en las once que ya existen, es que se usan pero sin los efectos propios de cada elemento.
 
+**Norma del dueño (28 de diciembre), para todo hechizo que falte por diseñar:** cada uno sirve por sí solo, aunque sea de alguna pequeña forma. Combinarlo con otros es lo que mola de la magia, y tiene que poder hacerse, pero es un extra, nunca todo su efecto.
+
 ## Base
 
 | Forma | Qué es | Efectos | Nombres | Montada |
