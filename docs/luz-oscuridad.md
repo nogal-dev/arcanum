@@ -10,6 +10,7 @@
 - El karma cambia lo deprisa que creces en cada una, pero no te cierra ninguna. Las dos, igual de fuertes y distintas.
 - No se funden con otros elementos: los vuelven benditos o malditos, primero por infusión.
 - La fusión de las dos es para muy tarde (`design-notes.md` §6).
+- **Tienen que reaccionar con las cosas tanto como los demás** (dueño, 28 de diciembre). Son las más difíciles de conseguir: no hace falta que sean mejores, pero en una tabla de «qué le pasa a cada elemento» nunca se quedan en «nada». Primer caso, el fuego bendito y el maldito del muro de fuego (`muros.md`).
 
 ## La luz: pone luces, y las luces te ayudan
 

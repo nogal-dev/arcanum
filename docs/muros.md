@@ -37,7 +37,7 @@ Daños sobre un golpe normal de 100.
 
 ### Fuego, qué le hace a cada elemento
 
-Idea del dueño: que se transforme, no que todo salga ardiendo. La tabla, de Claude, sin aprobar.
+Idea del dueño: que se transforme, no que todo salga ardiendo. Los ocho primeros, con su visto bueno. Los cuatro últimos no cambiaban; el dueño pidió que ganaran algo todos, y más la luz y la oscuridad, que son las más difíciles de conseguir. Lo que ganan, de Claude, sin aprobar; lo del rayo, idea del dueño: las llamas cargan el aire y lo conducen mejor.
 
 ![Lo que cruza el fuego](muro-fuego.png)
 
@@ -51,11 +51,15 @@ Idea del dueño: que se transforme, no que todo salga ardiendo. La tabla, de Cla
 | Planta | Planta en llamas | Los deja ardiendo, pero ya no agarra ni envenena: se ha quemado. |
 | Viento | Llamarada | Se lleva las llamas: los deja ardiendo. El muro baja a la mitad un segundo. |
 | Fuego | Más fuego | Sale el doble de gordo y un 25 % más fuerte. |
-| Vapor, rayo, luz y oscuridad | Igual | Nada: el fuego no les hace nada. |
+| Vapor | Vapor hirviendo | Sale mucho más caliente: escalda un 25 % más, y el doble de tiempo. |
+| Rayo | Rayo cargado | El aire de las llamas lo conduce mejor: más rápido, tres casillas más lejos y un 20 % más. |
+| Luz | Fuego bendito | Arden en blanco, y la llama que les deja a los pies es grande: dispara el triple. |
+| Oscuridad | Fuego maldito | Arden en negro. Les oscurece la sombra dos veces, y cuando se levanta, va en llamas. |
 
 
 - **Agua y hielo se convierten de verdad:** sale el mismo hechizo en el otro elemento, con su efecto y sus daños (orbe de agua, orbe de vapor). La maestría la gana el que lanzaste. Los demás siguen siendo lo que eran, con algo añadido.
 - Vale para lo que viaja: orbe, lanza, ola, cadena, canalización y haz. Una vez por hechizo.
+- **Fuego bendito y maldito:** arden igual que con el fuego normal, además de lo suyo. La llama grande cuenta entre las ocho; hasta tres grandes a la vez. La sombra en llamas prende a quien golpea. Es la primera vez que luz y oscuridad se juntan con otro elemento, como estaba previsto (`luz-oscuridad.md`).
 - No hace falta tener aprendido el otro elemento: lo pone el fuego.
 
 ### Los demás
