@@ -128,7 +128,7 @@ Por la mañana, dos de los carros no se van. **Es un Pueblo.**
 
 ### Qué se puede hacer
 
-1. **Esconder la entrada, esa misma noche,** tu primera obra: zarzas, derrumbe o niebla (ya decidido).
+1. **Esconder la entrada, esa misma noche,** tu primera obra: zarzas, derrumbe o niebla (ya decidido). **Quien no tenga planta, tierra ni vapor hace el derrumbe a mano, con los demás** (dueño, 28 de diciembre): entre todos hacéis palanca con las varas de las tiendas y echáis las rocas del borde al paso. Queda igual que el de tierra, y sirve igual en los asaltos.
 2. **El campamento falso.** La Orden sabe que tenía gente por aquí, y vendrá a mirar. Se llevan dos tiendas y las cenizas a un claro lejos de la hoya, para que lo encuentren vacío.
 3. **La lista de sospechosos** (vista de frente). En la tienda del mando: a quién iban a detener, y por qué. **Avisas a uno, y puede que se venga.** Hay culpables y hay quien no ha hecho nada. Uno es un hombre peligroso de verdad, y también querrá sitio. El último de la lista eres tú, mal descrito.
 4. **La cueva del río.** De noche se oye algo muy lejos, dentro. Es el Círculo, al otro lado de la montaña. De ahí saldrá el túnel.
