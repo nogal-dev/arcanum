@@ -64,7 +64,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Clavado no anda, pero si ataca de lejos puede seguir haciéndolo. Los élites no se quedan clavados, solo muy lentos; los jefes, apenas frenados.
   - Si muere el principal, pasa a serlo el más cercano de los enganchados.
   - Contra cuatro no te salva: hay que haberlos frenado antes con otra cosa (dueño). Saltar a más de cuatro queda para la maestría.
-- **Arena** (aprobada; el final es del dueño, las cifras y el nombre, propuesta). **Réquiem del desierto** (*Desert Requiem*): guiño al «Funeral del desierto» sin usar su nombre.
+- **Arena** (aprobada; el final y el visto bueno al nombre son del dueño; las cifras, propuesta). **Réquiem del desierto** (*Desert Requiem*): guiño al «Funeral del desierto» sin usar su nombre.
   - La franja dura cinco segundos y los deja a la mitad de velocidad.
   - **Cerrar el dibujo:** da igual la figura, basta con que el final toque el principio, con margen. El suelo de dentro se hunde, la arena les sube por el cuerpo y los cubre. Hay que cerrarlo antes de que se borre el principio, así que no puede ser enorme.
   - **Mientras aprietas** siguen enterrados, sin moverse ni atacar, hasta dos segundos y medio. **Soltar es cerrar el puño:** la arena se aprieta de golpe y los aplasta a todos, 100 si sueltas enseguida y 200 si aguantas hasta el final, cuando se cierra sola. Quien sobrevive sale andando a la mitad de velocidad.
@@ -105,3 +105,20 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Mejoras que ya existen:** «Split stream», «Penetrate» y «Torrent» encajan regular con la planta, la arena o la tierra. Para el repaso de las maestrías.
 - **Generar espadas y lanzarlas** (idea del dueño): será la **órbita de acero**; las espadas giran a tu alrededor y salen disparadas.
 - **Falta:** los demás nombres, después de los efectos, y qué hacen las de los enemigos.
+
+## Nombres
+
+Acero y arena, aprobados; los demás, propuesta. Cuando estén todos pasan a `nombres-hechizos.md`.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Aliento de dragón | Dragon's Breath |
+| Agua | Riada | Flash Flood |
+| Tierra | Bajo tus pies | Underfoot |
+| Viento | Mano del huracán | Hand of the Hurricane |
+| Relámpago | Corriente compartida | Shared Current |
+| **Acero** | **Perforacielos** | Skypiercer |
+| Planta | Mala hierba | Bad Weeds |
+| Escarcha | Prisma helado | Frozen Prism |
+| **Arena** | **Réquiem del desierto** | Desert Requiem |
+| Vapor | A todo vapor | Full Steam |
