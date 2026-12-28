@@ -17,7 +17,7 @@ Daños sobre un golpe normal de 100.
 
 | Elemento | Cómo se ve | Qué hace | Daño | Si los estrellas contra él |
 |---|---|---|---|---|
-| **Fuego** | Una hilera de llamas pegadas, el doble de alta que tú. No se ve lo que hay detrás. | Las criaturas no se atreven a cruzarla y dan la vuelta. Los proyectiles se queman. Lo que lances tú a través sale ardiendo, sea del elemento que sea. | 60 a quien la cruce, y se queda ardiendo. | Las llamas estallan y los devuelven: duele más que una pared, y arden. |
+| **Fuego** | Una hilera de llamas pegadas, el doble de alta que tú. | Las criaturas no se atreven a cruzarla y dan la vuelta. Los proyectiles se queman. Lo que lances tú a través cambia: el agua sale hecha vapor, el hielo, agua, y el acero, al rojo. | 60 a quien la cruce, y se queda ardiendo. | Las llamas estallan y los devuelven: duele más que una pared, y arden. |
 | **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro: nada, y no puede atacar. Los proyectiles también. Al caer, suelta todo de golpe hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. | No chocan: entran y se quedan. |
 | **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, además un choque fuerte. | Como contra cualquier pared. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
@@ -34,6 +34,32 @@ Daños sobre un golpe normal de 100.
 
 - **No saltarse el mapa:** ninguno cierra puertas ni pasos por los que tengas que volver, ni se pone sobre lava, agua honda o vacío. Con el vapor y la oscuridad solo llegas a donde podrías ir andando desde donde estás, y a tu misma altura.
 - **Las criaturas tienen que saber rodearlos.** Si no hay por dónde, atacan el muro: cada golpe suyo cuenta como un choque. Las tontas se meten en la valla, los chorros o el agua; las listas, no.
+
+### Fuego, qué le hace a cada elemento
+
+Idea del dueño: que se transforme, no que todo salga ardiendo. La tabla, de Claude, sin aprobar.
+
+![Lo que cruza el fuego](muro-fuego.png)
+
+| Lanzas | Sale | Qué cambia |
+|---|---|---|
+| Agua | Vapor | El mismo hechizo, pero de vapor. |
+| Hielo | Agua | Se derrite: el mismo hechizo, pero de agua. |
+| Acero | Acero al rojo | Pega igual y los deja ardiendo. Si se queda clavado, sigue al rojo. |
+| Tierra | Lava | La piedra sale fundida: donde da, deja un charquito de lava dos segundos. |
+| Arena | Cristal | Se funde y sale en esquirlas: cortan, un 25 % más, pero pierde lo que hacía la arena. |
+| Planta | Planta en llamas | Los deja ardiendo, pero ya no agarra ni envenena: se ha quemado. |
+| Viento | Llamarada | Se lleva las llamas: los deja ardiendo. El muro baja a la mitad un segundo. |
+| Fuego | Más fuego | Sale el doble de gordo y un 25 % más fuerte. |
+| Vapor, rayo, luz y oscuridad | Igual | Nada: el fuego no les hace nada. |
+
+
+- **Agua y hielo se convierten de verdad:** sale el mismo hechizo en el otro elemento, con su efecto y sus daños (orbe de agua, orbe de vapor). La maestría la gana el que lanzaste. Los demás siguen siendo lo que eran, con algo añadido.
+- Vale para lo que viaja: orbe, lanza, ola, cadena, canalización y haz. Una vez por hechizo.
+- No hace falta tener aprendido el otro elemento: lo pone el fuego.
+
+### Los demás
+
 - **Fuego y luz mejoran lo que pasa a través,** y el haz de viento también. No se suman: cuenta el mayor.
 - **Hielo:** lo que rebota puede darles a ellos, pero lo tuyo nunca te hace daño a ti. Cada disparo rebota una vez en el muro.
 - **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: es un espejo.
