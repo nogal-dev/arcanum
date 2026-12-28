@@ -119,7 +119,7 @@ En el pabellón del rey hay una pared de cabezas disecadas y, en medio, una plac
 
 | Cómo acaba | Qué queda |
 |---|---|
-| Lo llevas al bosque del rey | Wulf cobra. En otoño la placa ya no está vacía |
+| Lo guías vivo hasta el bosque del rey, para que lo cace él | Wulf cobra. En otoño la placa ya no está vacía |
 | Lo pasas al otro lado del río por el puente | No lo cazan. De vez en cuando lo ves en la otra orilla. Wulf se queda sin cobrar, y se encoge de hombros |
 | Lo matas tú | La cabeza es tuya o de Wulf. El rey se enfada con él |
 
