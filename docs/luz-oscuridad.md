@@ -1,6 +1,6 @@
 # Luz y oscuridad, como elementos (propuesta de Claude, 28 de diciembre)
 
-**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los hechizos, propuestos. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
+**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los dieciocho hechizos, aprobados también; faltan los nombres. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
 
 ![Boceto](luz-oscuridad.png)
 
@@ -31,7 +31,7 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**). Las dos novas y las dos canalizaciones, aprobadas. Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**). **Todo aprobado por el dueño el 28 de diciembre, con sus cambios.** Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
 
 ## Orbe, lanza y escudo
 
@@ -43,7 +43,7 @@
 | **Escudo, un proyectil** | Lo mismo: se deshace en colores | Tu sombra lo coge al vuelo y se lo traga |
 | **Escudo perfecto** | Además ciega a todos los del abanico, segundo y medio | Tu sombra se lanza a por quien te atacó, de cerca o de lejos, lo atraviesa y vuelve a tus pies. 90, y le oscurece la sombra dos veces |
 
-## Las demás formas (propuesta)
+## Las demás formas
 
 Dibujadas arriba, con las demás.
 
@@ -57,22 +57,37 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 | **Canalización** | Oscuridad | Le tiras de la sombra y se la arrancas en dos segundos y medio. Lucha contigo cinco segundos, y va siempre a por el que tengas cogido. | 60 por segundo. Cada sombra, 25 por segundo; al que tienes cogido, 40. |
 | **Trampa** | Luz | Un farol encendido. Los de cerca van hacia él como polillas, y cuando llegan, estalla y los ciega. | 100, y ciegos un segundo y medio. |
 | **Trampa** | Oscuridad | Un pozo de sombra. Caen dentro, desaparecen un segundo y salen por la sombra de otro, chocando con él. | 80, y un choque medio a los dos. |
-| **Cadena** | Luz | Une a los enemigos con hilos de luz, como una constelación. Los hilos aguantan tres segundos y queman al que los cruce. | 60, y 40 por cruzar un hilo. |
+| **Cadena** | Luz | Une a los enemigos con hilos de luz, que aguantan tres segundos y queman al que los cruce. Si cierran una figura, se enciende entera y les da otro golpe (dueño). | 60, y 40 por cruzar un hilo. Al completarse, 45 más. |
 | **Cadena** | Oscuridad | Ata sus sombras entre sí cuatro segundos. Lo que le hagas a uno, lo sienten los demás. | 45, y a los otros un 30 % de cada golpe. |
-| **Órbita** | Luz | Recoges tus llamas del suelo y giran contigo, también curándote. Al soltar, se quedan donde estés. | 30 por segundo, y 10 más por cada llama. |
+| **Órbita** | Luz | Enciendes tres llamas que giran contigo y recoges las que tengas cerca. Te curan, y al soltar se quedan donde estés. | 30 por segundo, y 10 más por cada llama. |
 | **Órbita** | Oscuridad | Tu propia sombra se despega y da vueltas a tu alrededor a zarpazos. Los hechizos que lances, ella los repite. | 45 por segundo. Sus copias, un 35 %. |
 | **Ola** | Luz | Un amanecer que nace a tu espalda. Al pasar por ti y los tuyos, os cura y os quita lo malo; luego sigue hacia ellos. | 80. Cura un 5 %, y apaga fuego, hielo o lentitud. |
-| **Ola** | Oscuridad | Una noche que avanza pegada al suelo. A quien cubre le entra el miedo, y sale corriendo lejos de ti. | 65, y dos segundos huyendo. |
+| **Ola** | Oscuridad | Una noche que avanza pegada al suelo. A quien cubre le entra el miedo, y sale corriendo lejos de ti. | 65, y dos segundos huyendo. El miedo, una vez cada seis segundos. |
 
 - **Nova de luz:** empieza hacia donde apuntas, así que el primero en llevarse el golpe lo eliges tú. Los haces llegan la mitad más lejos que las otras novas y se mueven contigo si andas. Los cortan las paredes y las rocas: detrás hay sombra, y ahí no dan.
-- **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
+- **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. Mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
 - **Canalización de oscuridad (cambios del dueño):** sin límite de sombras arrancadas; por lo que tardan y duran, saltando de uno a otro llevas dos a la vez. Eliges: seguir con el mismo, y se lleva más daño, o ir a por la sombra de otro. Si no tienes a nadie cogido, van a por el más cercano. Si sigues con el mismo, cuando su sombra se gasta le sale otra al momento, porque no has dejado de tirar. A un jefe, exactamente igual.
 - **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
 - **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
 - **Cadena de oscuridad:** lo que se reparte no se vuelve a repartir. Con uno solo, lo ata a su sombra, que se levanta.
-- **Órbita de luz sin llamas:** empieza con dos.
-- **Órbita de oscuridad:** es la misma sombra tuya que la del escudo: si lo levantas mientras gira, viene a ponerse delante. tu sombra no repite otros hechizos mantenidos.
-- **Ola de oscuridad:** los jefes no huyen: retroceden un paso y tardan más en lanzar su siguiente ataque. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
+- **Cadena de luz, figura completa:** hacen falta tres o más, que el último quede a cinco casillas o menos del primero, y que no estén en línea. Los círculos y los hilos se encienden del todo y dan el golpe a los que están unidos. A quien cruce luego un hilo, lo de siempre.
+- **Órbita de luz (dueño):** las tres llamas salen siempre, así nunca es inútil. Por eso empieza costando un golpe de maná (20) y luego gasta 12 por segundo, como las demás órbitas. Recoge las que estén a seis casillas, hasta ocho en total.
+- **Órbita de oscuridad:** es la misma sombra tuya que la del escudo: si lo levantas mientras gira, viene a ponerse delante. Tu sombra no repite otros hechizos mantenidos.
+- **Ola de oscuridad:** los jefes no huyen: retroceden un paso y tardan más en lanzar su siguiente ataque. El miedo tiene su propio descanso (dueño): si vuelven y la ola les pasa otra vez por encima, reciben el daño, pero no huyen hasta seis segundos después del primer susto. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
+
+## Nombres (propuesta)
+
+| Forma | Luz | Otras | Oscuridad | Otras |
+|---|---|---|---|---|
+| **Orbe** | Luciérnaga | Chispa bendita | Eclipse | Boca del abismo |
+| **Lanza** | Estandarte solar | Lanza del alba | Clavo de ébano | Estaca de sombra |
+| **Escudo** | Vidriera | Arco iris | Sombra guardiana | Guardaespaldas |
+| **Nova** | Faro | Luz de faro | Medianoche | Noche de garras |
+| **Canalización** | Lupa solar | Ojo del sol | Ladrón de sombras | Titiritero |
+| **Trampa** | Farol de polillas | Falso amanecer | Pozo sin fondo | Sima |
+| **Cadena** | Constelación | Zodiaco | Destino compartido | Pacto de sombras |
+| **Órbita** | Candelabro | Procesión de velas | Gemelo oscuro | Doble siniestro |
+| **Ola** | Amanecer | Aurora | Terror nocturno | Marea de pesadillas |
 
 ## Benditos y malditos
 
