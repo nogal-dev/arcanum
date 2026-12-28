@@ -10,7 +10,7 @@
 
 ## El primero (del dueño): las raíces que lanzan
 
-De tu mano salen raíces que se van extendiendo y encogiendo por el suelo. Cogen a los enemigos y **los lanzas donde quieras.** Planta. Salió al hablar del rayo de planta: el polen le gustaba también, y esa casilla ya estaba cogida.
+De tu mano salen raíces que se van extendiendo y encogiendo por el suelo. Cogen a los enemigos y **los lanzas donde quieras.** Planta. Salió al hablar del haz de planta: el polen le gustaba también, y esa casilla ya estaba cogida.
 
 Propuesta de detalle: mantienes, y las raíces buscan solas a los que haya delante, hasta cuatro. Al soltar, salen volando hacia donde apuntas y chocan con lo que haya. A un jefe no lo levantan: lo aprietan y le hacen más daño.
 

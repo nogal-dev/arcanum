@@ -33,7 +33,7 @@ En la órbita, **tu arma es dónde te pones.** Cada elemento gira a su manera y 
 - **Agua:** a élites los mueve la mitad; a jefes, según `choques.md`. No junta como la nova: los acerca y los aleja.
 - **Tierra:** a un jefe no le corta los ataques grandes.
 - **Planta:** cura solo si vas a por los frutos; duran cinco segundos. Nada de curarse quieto.
-- **Acero:** el libro se cierra de golpe al soltar. Con menos de tres espadas, no: salen sin más. Al dispararse, las espadas se quedan clavadas en el suelo cuatro segundos (dueño, 28 de diciembre): es metal para el rayo de relámpago (`rayos.md`).
+- **Acero:** el libro se cierra de golpe al soltar. Con menos de tres espadas, no: salen sin más. Al dispararse, las espadas se quedan clavadas en el suelo cuatro segundos (dueño, 28 de diciembre): es metal para el haz de rayo (`haces.md`).
 - **Viento:** hoy no se puede lanzar nada corriendo. Esta sería la única excepción, y solo ella: corriendo sigues sin poder lanzar lo demás.
 - **Relámpago:** no elige a quien no te haya visto, para no despertar a nadie sin querer.
 - **Aura:** será la otra que te rodea. La órbita son cosas que giran y dan; el aura tendrá que ser algo que cambie el sitio donde estás.

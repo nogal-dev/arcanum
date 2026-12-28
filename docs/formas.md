@@ -20,7 +20,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | No |
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
-| Rayo | Lanza + canalización | Propuestos (`rayos.md`) | No | No |
+| Haz (antes «rayo») | Lanza + canalización | A medias (`haces.md`) | No | No |
 | Aura | Nova + canalización | No | No | No |
 
 ## De mezclar con el escudo
@@ -42,16 +42,28 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 ## Luz y oscuridad
 
-Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. Falta el rayo, cuando se apruebe, y las que vengan después.
+Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. Falta el haz, cuando se apruebe, y las que vengan después.
+
+## Nombres en español: hielo, rayo y haz
+
+Decidido por el dueño el 28 de diciembre; **sin cambiar todavía en el juego.** Solo cambia el español; en inglés todo sigue igual.
+
+- **Frost:** el elemento es **Hielo**, no «Escarcha».
+- **Lightning:** el elemento es **Rayo**, no «Relámpago».
+- **Beam:** la forma es **Haz**, no «Rayo», para que no se confunda con el elemento.
+- Se quedan como están los nombres propios (la Bruja de la Escarcha, el Corazón de Escarcha) y los de hechizos que ya llevan «relámpago» o «escarcha».
+- En los documentos anteriores a esta fecha siguen los nombres viejos.
+
+En el juego hay que repasar a mano cada frase de `godot/i18n/strings.csv` que diga «escarcha», «relámpago» o «rayo» (la forma): no vale un cambiar todo de golpe.
 
 ## Alcances: la lanza llega más que el orbe
 
-Decidido por el dueño el 28 de diciembre; **sin montar.** Hoy es al revés: orbe 520 px (casi 11 casillas), rayo 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
+Decidido por el dueño el 28 de diciembre; **sin montar.** Hoy es al revés: orbe 520 px (casi 11 casillas), haz 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
 
 Números, con el visto bueno del dueño:
 
 - **Lanza: 11 casillas.** Para que no se descontrole, atraviesa a cinco como mucho (idea del dueño: un tope de enemigos). Subir ese tope puede ser una mejora de su maestría.
-- **Orbe: 9 casillas.** Rayo y canalización, como están.
+- **Orbe: 9 casillas.** Haz y canalización, como están.
 - **Las lanzas que hacen algo en la punta** (agua, relámpago y luz) acaban donde apuntas, hasta once casillas: eliges dónde cae su efecto. **Las demás siguen rectas hasta el final** (dueño): así dan también a quien se cruce después de lanzarlas.
 - **Las de los enemigos no cambian** con esto: su alcance es suyo y va con su aviso.
 
