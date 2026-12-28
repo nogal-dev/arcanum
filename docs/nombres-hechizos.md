@@ -148,7 +148,7 @@ Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obl
 | Relámpago | Cadena de relámpagos | Chain Lightning |
 | Acero | Eslabones forjados | Forged Links |
 | Planta | Hiedra viajera | Travelling Ivy |
-| Escarcha | Beso del invierno | Winter's Kiss |
+| Escarcha | Beso invernal | Wintry Kiss |
 | Arena | Espejismo | Mirage |
 | Vapor | Punto de ebullición | Boiling Point |
 
@@ -158,7 +158,7 @@ Efectos en `orbitas.md`. Elegidos el 28 de diciembre, sin montar.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Danza de brasas | Dance of Embers |
+| Fuego | Danza fatua | Will-o'-the-Wisp Dance |
 | Agua | Flujo y reflujo | Ebb and Flow |
 | Tierra | Mole errante | Wandering Boulder |
 | Viento | Viento en popa | Full Sail |
@@ -200,7 +200,7 @@ Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre,
 | Acero | Hilo de la parca | Reaper's Thread |
 | Planta | Sueño primaveral | Spring Slumber |
 | Hielo | Frontera gélida | Frozen Frontier |
-| Arena | Arena voraz | Voracious Sand |
+| Arena | Desgaste voraz | Voracious Wear |
 | Vapor | Géiser | Geyser |
 | Luz | Fulgor interior | Inner Radiance |
 | Oscuridad | Manos del abismo | Hands of the Abyss |
@@ -246,7 +246,7 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **Y cuenta dónde va la palabra** (dueño): «Garfio de viento» y «Viento acechante» conviven, porque en uno manda el garfio y en el otro el viento. Solo chocan dos nombres si comparten la palabra principal, o si comparten la que la acompaña.
 
-**Repasados los 132 con esa regla (28 de diciembre).** El dueño eligió Rosa desértica, Azote de las dunas, Garganta sedienta, Fauces férreas, Eslabones forjados y Flujo y reflujo. **Por elegir, propuestas de Claude:** Arena voraz (haz) por Desgaste voraz; Danza de brasas (órbita) por Danza insaciable; Beso del invierno (cadena) por Beso invernal, que lo sugirió el dueño.
+**Repasados los 132 con esa regla (28 de diciembre).** El dueño eligió Rosa desértica, Azote de las dunas, Garganta sedienta, Fauces férreas, Eslabones forjados, Flujo y reflujo, Desgaste voraz y Beso invernal, y puso él Danza fatua, por los fuegos fatuos.
 
 **Al proponer un cambio de nombre, decir qué hace el hechizo** (dueño), sobre todo si cambian las dos palabras. Mejor cambiar solo una.
 
@@ -290,13 +290,13 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Cadena de púas | Eslabones forjados |
 | Hiedra sedienta | Hiedra viajera |
 | Raíz viajera | Hiedra viajera |
-| Frío contagioso | Beso del invierno |
+| Frío contagioso | Beso invernal |
 | Falso reflejo | Espejismo |
 | Fuga de vapor | Punto de ebullición |
 | Salto de agua | Resaca |
 | Vasos comunicantes | Resaca |
 | Piedra partida | Roca madre |
-| Fuego insaciable | Danza de brasas |
+| Fuego insaciable | Danza fatua |
 | Vaivén de marea | Flujo y reflujo (era el de antes) |
 | Corona de rocío | Flujo y reflujo |
 | Luna de piedra | Mole errante |
@@ -364,6 +364,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Bochorno | Sobrepresión |
 | Frenesí mecánico | Sobrepresión |
 | Sangre de máquina | Sobrepresión |
+| Danza insaciable | Danza fatua |
 | Filo de agua | Suelto |
 | Hielo azul | Suelto |
 | Aguijón del desierto | Suelto |
