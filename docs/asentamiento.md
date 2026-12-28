@@ -360,6 +360,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
   - **Una detrás de cada frente,** a medio camino entre la puerta y la plaza mayor. Si se cuelan, ahí los paras.
   - **Se entra ancho y se sale estrecho.** Por la calle que sigue caben pocos, así que se amontonan en la plaza.
   - **Cada una con algo que aprovechar:** un toldo que se tira, un canal que los empapa, un escalón desde el que pegar.
+  - **Lo que hiciste con tu magia sirve en la pelea** (dueño, 28 de diciembre). Lo que al principio solo escondía el pueblo oscuro acaba siendo un arma: lanzas a los enemigos al fuego, contra las rocas o al vapor. En el de la luz, igual con su primera obra, cuando se diseñe.
   - **De día son sitios de verdad,** cada uno con su uso y su gente: el mercado, el muelle, el patio de entrenar.
   - **La plaza mayor sigue siendo la que se defiende.** Si llegan ahí, están en el refugio.
   - **Crecen con el pueblo:** el Refugio o Escondite tiene solo su fuego; el Pueblo o Guarida, una; la Villa o Fortaleza, todas.

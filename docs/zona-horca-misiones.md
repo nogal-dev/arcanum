@@ -80,6 +80,18 @@ Unas 210 × 250 casillas, del mismo ancho que la marisma. La mitad de arriba es 
 - **Si lo escondiste de otra forma** (`asentamiento.md`), la plaza lo recuerda: con el derrumbe, los bancos y el cerco del fuego son aquellas piedras; con la niebla, sale vapor tibio del suelo alrededor de la hoguera.
 - **No es la plaza que se defiende en los asaltos:** está pegada a la muralla. Esa es la de delante del tribunal.
 
+**Lo que te escondió también pelea** (idea del dueño, 28 de diciembre). Lanzas a los enemigos contra ello, con viento o con lo que empuje. Lo del primer asalto y por qué llegan ahí es propuesta de Claude.
+
+| Qué usaste | En el primer asalto, aún escondidos | En el último, ya plaza |
+|---|---|---|
+| **Zarzas** | Sujetan a quien intenta cruzarlas | Están ardiendo: a quien lanzas dentro se quema |
+| **Derrumbe** | Les sueltas las piedras de arriba | A quien lanzas contra las rocas se golpea y queda aturdido |
+| **Niebla** | No te ven hasta tenerte encima | El vapor sale hirviendo a ratos: quema a quien pille encima |
+
+- **Quién empuja:** el viento, y también el agua y la tierra, cada uno como ya lo hace. Vale para ti y para los magos que pongas allí.
+- **A ti también te hace daño,** y a los tuyos.
+- **Por qué van por ahí:** era la entrada de su campamento, y la recuerdan. En el empujón fuerte del último asalto, un grupo del lado norte rompe la muralla por ese punto. Se sabe antes: alguien los ve mirando ese trozo de muro.
+
 ### Las otras plazas (dueño, 28 de diciembre: varias, no una; cuáles, propuesta)
 
 La regla para los dos pueblos está en `asentamiento.md`, punto 8.
@@ -90,7 +102,7 @@ La regla para los dos pueblos está en `asentamiento.md`, punto 8.
 | **El muelle,** junto al río | Barcas, cajas y pescado | Para el lado 2. El suelo está mojado |
 | **El patio,** al este | Donde se entrena | Para el lado 3. Les pegas desde el escalón de arriba |
 | **La plaza mayor,** ante el tribunal | Donde sales a hablar | La que no pueden tomar |
-| **Las Zarzas** | La hoguera de cada noche | No atacan por ahí: allí se cuida a los heridos |
+| **Las Zarzas** | La hoguera de cada noche | El fuego, las rocas o el vapor, según lo que usaste. Entran por ahí en el empujón fuerte |
 
 **Lo que queda dentro y fuera.** El tribunal queda dentro, con la puerta del juez donde estaba. El cruce, los números, el búho, la posada y la casa de Averil quedan fuera, así que sus misiones valen antes y después.
 
