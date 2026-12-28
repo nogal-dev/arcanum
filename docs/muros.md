@@ -23,7 +23,7 @@ Daños sobre un golpe normal de 100.
 | **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, un choque fuerte y un segundo aturdidos. | Fuerte. La roca que toca revienta, y los trozos dan a los de detrás. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis, y el viento los dispara o los esparce. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
 | **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. Tus hechizos la cruzan y se llevan la corriente. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
-| **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. Con fuego se pone al rojo. |
+| **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Lo que lances la transmuta. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. |
 | **Planta** | Un seto espeso de espinos, que no para de crecer hacia los lados. | Empieza con dos casillas y llega a ocho. Quien lo toca se queda agarrado un segundo. Tapa el paso y los proyectiles. | 30 por segundo a los agarrados. | Se clavan y se quedan agarrados. Si lo prendes, arde entero. |
 | **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Todo lo que le das rebota, lo tuyo y lo suyo. Lo que te tiran vuelve hacia ellos, y tú puedes dar la vuelta a una esquina. | Lo que rebota, un 25 % más. Al cuarto golpe se rompe. | Como una pared, y luego salen patinando. |
 | **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Al acabar, o si pulsas otra vez, se viene encima de ellos y los deja medio enterrados. | De 60 a 140, según lo que haya tragado. Dos segundos sin andar. | Poco: es blando. |
@@ -145,7 +145,7 @@ Una fila de cinco remolinos que soplan todos hacia el mismo lado: **desde ti hac
 - **Los cuervos** son sombra: tres, cada uno a por un enemigo distinto, un picotazo de 25, y le oscurecen la sombra. Si solo hay uno, van los tres a por él y su sombra se levanta.
 - **A élites** los echa la mitad de lejos. A un jefe no lo mueve, pero tampoco lo cruza: tiene que rodearlo, menos los enormes, que lo deshacen al pasar.
 
-### Rayo, la corriente se va con tu hechizo (aprobado por el dueño, 28 de diciembre; el árbol y los daños, propuesta)
+### Rayo, la corriente se va con tu hechizo (aprobado por el dueño, 28 de diciembre, con el árbol; los daños, propuesta)
 
 ![El muro de rayo](muro-rayo.png)
 
@@ -185,7 +185,40 @@ Dos postes de luz y la corriente saltando entre ellos: una valla eléctrica.
 - **La piedra imán** tira también del metal suelto y de las cuchillas tuyas que estén clavadas.
 - **A élites,** pegados la mitad. A los jefes les da el calambre, pero no se quedan pegados.
 
-### En los otros siete (propuesta, sin aprobar)
+### Acero, la reja se forja con lo que le lanzas (propuesta, sin aprobar)
+
+![El muro de acero](muro-acero.png)
+
+Un círculo de alquimia largo en el suelo, y de él sube una reja con cinco pinchos hacia ellos.
+
+- **Ellos no pasan; los disparos sí,** entre los barrotes: los tuyos y los suyos.
+- **Pulsas otra vez y los pinchos se estiran de golpe,** dos casillas: 100 de daño. Una vez; luego queda la reja sin pinchos hasta que se acabe el tiempo.
+- **Si estrellas a uno contra ella,** se clava: el choque de lo que corta (`choques.md`).
+
+**La regla para tus hechizos:** pasan entre los barrotes y pegan como siempre. Pero la reja se queda con el elemento y se transmuta, y **al pulsar otra vez ya no salen pinchos normales.** Cuenta el último que le lances. Primero la cargas y luego la sueltas: es el único que se juega en dos tiempos.
+
+| Lanzas | La reja | Qué pasa al pulsar | Daño |
+|---|---|---|---|
+| Fuego | Al rojo | Pinchos al rojo vivo: los dejan ardiendo, y la reja quema a quien la toque. | 100, y arden; 30 a quien toque la reja |
+| Agua | Surtidores | Los pinchos son caños: cinco chorros a presión que los empujan. | 80, cuatro casillas para atrás, y un choque medio si dan contra algo |
+| Tierra | Puños de hierro | No pinchan, golpean: tres puños enormes que los mandan volando. | 80, y un choque fuerte si dan contra algo |
+| Viento | Púas voladoras | Los pinchos se sueltan y salen disparados en abanico. | 60 cada púa, a seis casillas |
+| Rayo | Cañón magnético | Un solo pincho, a toda velocidad, que lo atraviesa todo en línea. | 180 a cada uno de la línea, a once casillas; solo sale el del centro |
+| Acero | Doncella de hierro | Sale otra reja detrás de ellos, y las dos se cierran. | 100 de cada lado: 200 si están en medio |
+| Planta | Alambre de espino | De la reja crece alambre por el suelo: se enredan y se cortan. | 60, y 20 por segundo a los enredados, tres segundos |
+| Hielo | Puntas quebradizas | Se parten dentro: van lentos, y tu siguiente golpe las revienta. | 90, y 60 más al reventar |
+| Arena | Recién afilada | La arena la afila: parte corazas, y todo les duele más. | 100, y un 25 % más de todo, cuatro segundos |
+| Vapor | Pistones | Los pinchos entran y salen cuatro veces, como una máquina. | 40 cada vez: 160 si no se apartan |
+| Luz | Reja de velas | Una llama en cada punta. Al pincharlos, se quedan con ellas. | 100, y una llama a los pies de cada uno |
+| Oscuridad | Sombra de la reja | Lo que se estira es su sombra: seis casillas, y clava las de ellos. | 85, y segundo y medio sin poder alejarse de ella |
+
+- **En qué se distingue:** el fuego convierte el hechizo, el agua se lo queda, el viento lo esparce, el rayo le da un segundo golpe, y el acero lo guarda para el suyo.
+- **La inspiración es la alquimia de Full Metal Alchemist,** como en todo el acero: puños, cañones y rejas que salen del suelo.
+- **El cañón magnético** se guardó del muro de rayo, donde se parecía a la sierra del viento.
+- **Con las velas,** las cinco cuentan entre las ocho llamas que puedes tener.
+- **La reja atrae los rayos,** como todo el metal.
+
+### En los otros seis (propuesta, sin aprobar)
 
 **Los que se cruzan, con una sola regla cada uno:**
 
@@ -199,10 +232,6 @@ Dos postes de luz y la corriente saltando entre ellos: una valla eléctrica.
 
 | Muro | Con qué | Qué le pasa |
 |---|---|---|
-| **Acero** | Fuego | Al rojo: quema a quien la toque. |
-| | Rayo | Electrificada: 40 a quien la toque. |
-| | Luz | Los pinchos, al estirarse, dejan una llama a cada uno. |
-| | Oscuridad | La sombra de los pinchos se alarga: llegan una casilla más lejos. |
 | **Planta** | Agua | Crece de golpe hasta las ocho casillas. |
 | | Fuego | Arde entero (ya estaba). |
 | **Arena** | Fuego | Se vuelve cristal: ya no crece ni se viene encima, pero estrellarse contra él corta. |
@@ -215,6 +244,5 @@ Dos postes de luz y la corriente saltando entre ellos: una valla eléctrica.
 - **Hielo:** lo que rebota puede darles a ellos, pero lo tuyo nunca te hace daño a ti. Cada disparo rebota una vez en el muro.
 - **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: es un espejo.
 - **En la tabla de `choques.md`:** fuego quema; acero, planta y luz cortan o pinchan; tierra y hielo, pared; arena, blando.
-- **Acero:** la reja atrae los rayos, como todo el metal.
 - **Oscuridad:** no se puede abrir la segunda raja en una pared ni al otro lado de un barranco. Cada uno la cruza una vez cada dos segundos, para que nadie se quede dando vueltas.
 - **A élites,** el agarre, el agua y la valla les duran la mitad. **A los jefes,** según `choques.md`.
