@@ -22,7 +22,7 @@
 
 **Propuesta de Claude:**
 
-- **Cuál:** la posada del camino, en los llanos (`mundo.md`, lugar 1). Por delante pasa todo el que va a la capital.
+- **Cuál (aprobado por el dueño, 29 de diciembre):** la posada del camino, en los llanos (`mundo.md`, lugar 1). Por delante pasa todo el que va a la capital.
 - **Cuándo:** cuando el jefe pierde el primer asalto. Compran la posada bien pagada y en mano. Si has abierto el camino de la piedra, la familia vuelve a la posada vieja; si no, se va a la capital.
 - **Quién da la cara:** una posadera nueva, a la que nadie del pueblo conoce. Selka, Veit y el jefe no se dejan ver.
 - **Las pistas,** que nadie te señala: seis ganchos y cinco llaves; la sopa de Marga; a los que durmieron allí les roban dos días después, lejos; y Renn, que no entra.
