@@ -32,6 +32,7 @@ func run(runner) -> void:
 	# the browser's creatures are made of nothing in particular
 	Natures.on = false
 	ForgeFoes.on = false
+	WaterFoes.on = false
 	Hits.on = false             # (and all is hit in its circle)
 	Run.fixed_random = .5
 	var out := {"arena": [at.x, at.y], "results": []}

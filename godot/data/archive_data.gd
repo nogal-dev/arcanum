@@ -22,7 +22,7 @@ const CURRENT := 55.0
 const SINK := .2
 const SWEPT := .1
 ## Creatures at home in the water: quicker in it, slower when it leaves them on the floor.
-const SWIM := ["droplet", "eelstrike", "jelly", "warden2"]
+const SWIM := ["droplet", "eelstrike", "jelly", "warden2", "inkling", "paperfrog", "penfish", "scrollsnake", "octoreader", "inkcrab"]
 const SWIM_SPEED := {"wet": 1.15, "dry": .7}
 
 ## Conjuring on a room's water: how fast it fills or empties (levels a second), how long an open sluice is held off

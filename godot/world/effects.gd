@@ -54,6 +54,10 @@ func _ground() -> void:
 			if _on_view(f.tr): MarshArt.maw(self, f, false)
 		elif f.type == "drip":
 			if _on_view(f.tr): ForgeFoes.drip(self, f)
+		elif f.type == "blot":
+			if _on_view(f.tr): WaterFoes.blot(self, f)
+		elif f.type == "ripple":
+			if _on_view(f.tr): WaterFoes.ripple(self, f)
 		else: fx.ground(f)
 	for t in Run.TE:
 		if not _on_view(t): continue
@@ -200,9 +204,10 @@ func _air() -> void:
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
 		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
 		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
+		elif p.get("look", "") == "ink": WaterFoes.ink(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
-		if f.type in ["maw", "drip"]: continue
+		if f.type in ["maw", "drip", "blot", "ripple"]: continue
 		if f.type == "arrow":
 			if _on_view(f.tr): MarshArt.arrow(self, f)
 			continue

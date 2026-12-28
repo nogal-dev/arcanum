@@ -91,6 +91,7 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	e.def = d
 	e.tier = t
 	if ForgeFoes.is_it(e): e.r = ForgeFoes.feet(e)
+	if WaterFoes.is_it(e): WaterFoes.born(e)
 	e.lvl = level
 	e.cd = 1 + Run.rand() * 1.5
 	e.hx = at.x

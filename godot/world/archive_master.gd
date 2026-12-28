@@ -189,7 +189,7 @@ static func _tide_in(world: GameWorld) -> void:
 	for i in mini(MasterData.BRINGS - few, MasterData.BRINGS_MOST - w.brought):
 		w.brought += 1
 		var p := at([22 + (3 if i else -3), 6.4 if w.brought % 4 < 2 else 31.4])
-		var o := Enemy.make("droplet", p, w.e.lvl - 1, "normal")
+		var o := Enemy.make("penfish", p, w.e.lvl - 1, "normal")
 		o.aggro = true
 		world.add_creature(o)
 		_splash(p, 40)

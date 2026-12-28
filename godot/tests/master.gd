@@ -23,13 +23,13 @@ const LOW := 0.0
 const HIGH := 11.5
 
 
-## In the hall with him awake and the tide where it is asked, without the droplets.
+## In the hall with him awake and the tide where it is asked, without the fish.
 func _go(p: Vector2, phase := LOW, hp := .9) -> Enemy:
 	main.world.test_input = {}
 	Archive.phase = phase
 	Run.boss_down = {}
 	await t.from_save("late", "archiveboss", p, {"archive": {}, "lights": {}})
-	for e in Run.E: if e.trouble == "" and e.def.id == "droplet": e.hp = 0
+	for e in Run.E: if e.trouble == "" and e.def.id == "penfish": e.hp = 0
 	await t.step(2)
 	Run.banner.t = 0.0
 	var e: Enemy = Archive.w.e

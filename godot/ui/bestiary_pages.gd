@@ -163,7 +163,8 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 ## Creatures the Cartographer has drawn from above.
 const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
 	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack",
-	"imp": "foes/forge/page-imp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem"}      # (these, from above until they have a portrait)
+	"imp": "foes/forge/page-imp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem",
+	"inkling": "foes/water/page-inkling", "paperfrog": "foes/water/page-paperfrog", "penfish": "foes/water/page-penfish", "scrollsnake": "foes/water/page-scrollsnake", "octoreader": "foes/water/page-octoreader", "inkcrab": "foes/water/page-inkcrab", "droplet": "foes/water/page-droplet", "eelstrike": "foes/water/page-eelstrike", "jelly": "foes/water/page-jelly"}      # (these, from above until they have a portrait)
 ## Their portraits, from the front. The files are all on one same frame, for the drawing beside you (BeastBeside); here each fills its card.
 const FRONTS := ["pebble", "spiker", "brute", "quaker"]
 static var _pictures := {}
@@ -383,7 +384,7 @@ static func _attack(id: String, a: Dictionary) -> Control:
 	row.add_child(BookPages._glyph(a.form, Magic.color(el), true, 34) if el != "" else _blade(a.form, 34))
 	var title: String = T(BestiaryData.BLOWS[a.form]) if el == "" else Spellbook.noted(el, a.form)
 	if el != "" and title == Spellbook.plain(el, a.form): title = title.left(1).to_upper() + title.substr(1).to_lower()
-	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FIST if id == "pebble" else BestiaryData.LIGHT if id == "wisp" else BestiaryData.MAW if id == "lurker" else BestiaryData.FORMS[a.form]
+	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FIST if id == "pebble" else BestiaryData.LIGHT if id == "wisp" else BestiaryData.MAW if id == "lurker" else BestiaryData.THEIRS.get(id + ":" + a.form, BestiaryData.FORMS[a.form])
 	var t := Kit.rich("[b]%s[/b]  %s" % [Spellbook.bb(title), T(says)], 14, Kit.PAGE_INK)
 	var bar := BookPages.pbar(f, SEAL if f >= 1 else null)
 	bar.size_flags_horizontal = Control.SIZE_EXPAND_FILL

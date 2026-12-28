@@ -46,7 +46,7 @@ No lleva coraza (ya la llevan la Madre Forja y el Stoneheart): **se esconde en e
 
 ## Lo que se conserva
 
-La página de Thessaly (contrato de la Orden), en los depósitos, junto a lo que dejó el erudito que no volvió. Las gotas, anguilas y medusas.
+La página de Thessaly (contrato de la Orden), en los depósitos, junto a lo que dejó el erudito que no volvió. Las criaturas son las suyas desde la v0.166: ermitaños de tintero y de depósito, ranas de papel, serpientes de pergamino, pulpos lectores y peces pluma (`criaturas-nuevas.md`).
 
 Las esclusas del paso 3 las confirmó el dueño el 22 de diciembre.
 

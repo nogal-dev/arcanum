@@ -29,12 +29,13 @@ static func px(id: String) -> float: return book(id).get("px", 128.0)
 
 
 static func book(id: String) -> Dictionary:
-	if _book.is_empty(): _book = JSON.parse_string(FileAccess.get_file_as_string("res://assets/foes/forge/foes.json"))
+	if _book.is_empty(): 
+		for q in ["forge", "water"]: _book.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/foes/%s/foes.json" % q)))
 	return _book[id]
 
 
 static func pic(n: String) -> Texture2D:
-	if not _pics.has(n): _pics[n] = load("res://assets/foes/forge/%s.webp" % n)
+	if not _pics.has(n): _pics[n] = load("res://assets/foes/%s/%s.webp" % ["water" if WaterFoeData.OUT.has(n) or n in WaterFoes.INKS else "forge", n])
 	return _pics[n]
 
 
@@ -260,8 +261,8 @@ static func draw_it(e: Enemy) -> void:
 
 
 ## One of its pictures, with its shadow and where it can be hit.
-static func paint(e: Enemy, id: String, n: int, up: Vector2, turn: float, size: Vector2) -> void:
-	var t := pic(id)
+static func paint(e: Enemy, id: String, n: int, up: Vector2, turn: float, size: Vector2, sheet := "") -> void:
+	var t := pic(id if sheet == "" else sheet)
 	var from := cell(id, n)
 	var k := size * T / px(id)
 	var box := Rect2(-from.size / 2, from.size)

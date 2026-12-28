@@ -29,6 +29,9 @@ const GOLD := Color("#ffd76a")
 const INK := Color("#e8d8b0")
 
 ## In your own hand: when you first see it, and once you understand it.
+## Written already, but nowhere to be met yet: the drowned keeper waits for the river valley.
+const WAITING := ["warden2"]
+
 const NOTES := {
 	"imp": ["The first thing that burned me on the road out of Hollowmere.",
 		"It swells its throat and spits at where I am. Not standing still is enough."],
@@ -82,12 +85,24 @@ const NOTES := {
 		"Far away it throws, close up it spins, and it ends in a burst. The middle is the safest place there is. It is slow: I see it coming."],
 	"forgemother": ["She doesn't tire. Striking her cold is striking an anvil.",
 		"Hot, then quenched, like any other piece. She must have known."],
-	"droplet": ["The archive's damp, with a will.",
-		"One wets me. Three, one after another, are what hurts."],
-	"eelstrike": ["A shadow between two shelves, much too long.",
-		"It comes straight or it doesn't come. It doesn't know how to turn."],
-	"jelly": ["It floats among the books as if it were reading.",
-		"It only minds whoever comes close. I read it from a distance."],
+	"droplet": ["There is a little fish living in it. I don't know which of the two is after me.",
+		"It swells before it spits, and the fish hides at the back. One wets me; three, one after another, are what hurts."],
+	"eelstrike": ["I saw the lights under the boat and thought they were stars.",
+		"It gathers in curves, its lights come on, and it lunges. It doesn't leave the water: on dry land I am out of its reach."],
+	"jelly": ["So blue and so still that I nearly put my hand in to touch it.",
+		"When its bell shuts, its arms go out stiff on every side. Two steps back and there is nothing to fear."],
+	"inkling": ["The monks lost their inkwells one by one. I have found out who has them.",
+		"A quick pinch, and at the first blow it shuts itself in. Nothing gets into that glass: I wait, or I go for its brothers."],
+	"paperfrog": ["Somebody folded it once out of a wet page. It has kept hopping ever since.",
+		"It crouches before it spits, and the ink comes straight at me. A step aside, once I see it leave its mouth."],
+	"penfish": ["It writes on the water as it swims. I haven't managed to read it.",
+		"It bends into an S before it lunges, nib first. When the water leaves, it only flops: I wait for the tide to do my work."],
+	"scrollsnake": ["I took it for a scroll left on the floor. It had started unrolling when I saw its eyes.",
+		"Coiled, it waits for me to come. It reaches as far as it is long: I stay outside, and it has to undo itself to follow me."],
+	"octoreader": ["It has four books open and is reading all of them. I'm the one interrupting.",
+		"One book lights up, it flings its arms wide and a wave of ink goes out all round. Stunned, it loses its place."],
+	"inkcrab": ["Its shell is one of the archive's ink tanks. The monks filled their inkwells from it, until it walked away one night.",
+		"From close, the claw; from afar, ink off its pen, held just as the monks hold theirs. It weighs too much to hurry."],
 	"warden2": ["It still guards the shelves. The books drowned long ago.",
 		"It throws, then it thrusts. Between one and the other there is time for a spell of mine."],
 	"archivist": ["He knows the whole archive by heart. I am not in it.",
@@ -141,6 +156,18 @@ const FIST := "Its own fist, straight at where you are. Its arm goes all the way
 const LIGHT := "The light in its lantern, straight at where you are. It swings it back first."
 const MAW := "Opens a mouth in the ground under you. Its teeth show first; you still have time to get out."
 const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
+## Theirs and nobody else's, by creature and form.
+const THEIRS := {
+	"inkling:strike": "A quick pinch, from very close.",
+	"inkcrab:strike": "Its big claw, in front of it. It opens it well before.",
+	"paperfrog:orb": "A mouthful of ink, straight at where you are. It crouches first.",
+	"inkcrab:orb": "Ink off the tip of its pen, straight at where you are.",
+	"penfish:lance": "Lunges along a line, nib first.",
+	"scrollsnake:lance": "Strikes out of its coil, as far as it is long.",
+	"eelstrike:lance": "Lunges along a line with its mouth open. Its lights come on first.",
+	"octoreader:nova": "A wave of ink on every side. A stun cuts it short.",
+	"jelly:nova": "Throws its arms out stiff on every side, not very far.",
+}
 const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 
 ## What there is to find out about the masters (Bestiary.struck): its id, its name, what it is, and what to ask until then.

@@ -187,7 +187,7 @@ func _deep() -> void:
 func _swim() -> void:
 	await _go(2, _sq(39, 30))
 	var z: Zone = Run.zone
-	var e: Enemy = main.world.add_creature(Enemy.make("droplet", _sq(50, 45), 5, "normal"))
+	var e: Enemy = main.world.add_creature(Enemy.make("inkling", _sq(50, 45), 5, "normal"))
 	await t.step(1)
 	t.check(Heights.level(z, e.position) == 0 and Archive.pace(z, e) < 1, "stranded at low tide: slow, two levels below")
 	t.check(Heights.step(z, _sq(43, 28), _sq(41.5, 28)) != 0, "it can't climb the high shelf")

@@ -18,7 +18,7 @@ const DAZED := Color(.8, .76, .95)
 static var _tex := {}
 
 
-static func is_it(e: Enemy) -> bool: return KINDS.has(e.def.id) or ForgeFoes.is_it(e)
+static func is_it(e: Enemy) -> bool: return KINDS.has(e.def.id) or ForgeFoes.is_it(e) or WaterFoes.is_it(e)
 
 
 static func pic(n: String) -> Texture2D:
@@ -27,11 +27,11 @@ static func pic(n: String) -> Texture2D:
 
 
 ## How big this one is beside a common one of its kind.
-static func big(e: Enemy) -> float: return ForgeFoes.big(e) if ForgeFoes.is_it(e) else e.r / float(e.def.r)
+static func big(e: Enemy) -> float: return ForgeFoes.big(e) if ForgeFoes.is_it(e) else WaterFoes.big(e) if WaterFoes.is_it(e) else e.r / float(e.def.r)
 
 
 ## Its middle to its edge, as it is seen.
-static func edge(e: Enemy) -> float: return (ForgeFoeData.OUT if ForgeFoes.is_it(e) else OUT)[e.def.id] * big(e) if is_it(e) else e.r
+static func edge(e: Enemy) -> float: return (ForgeFoeData.OUT if ForgeFoes.is_it(e) else WaterFoeData.OUT if WaterFoes.is_it(e) else OUT)[e.def.id] * big(e) if is_it(e) else e.r
 
 
 ## How long it gathers what it throws before it leaves (0: it doesn't). Creatures keeps it back until you are within reach.
@@ -81,6 +81,7 @@ static func _face(e: Enemy) -> void:
 
 static func draw_it(e: Enemy) -> void:
 	if ForgeFoes.is_it(e): return ForgeFoes.draw_it(e)
+	if WaterFoes.is_it(e): return WaterFoes.draw_it(e)
 	_face(e)
 	var id: String = e.def.id
 	var now := pose(e)

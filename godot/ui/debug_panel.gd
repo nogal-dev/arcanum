@@ -246,6 +246,12 @@ func _ready() -> void:
 	box.add_child(mrow12)
 	mrow12.add_child(_label(tr("What grows down there")))
 	for q in [["Halla warns you", "halla"], ["At the blowhole", "blow"], ["By the mouth", "mouth"], ["In front of him", "him"], ["The tide inside", "flood"], ["At the hull", "hull"], ["Rowing the hull", "tow"], ["A house is missing", "gone"], ["With a house on", "house"]]: mrow12.add_child(_button(tr(q[0]), func(): _hermit(q[1])))
+	# the creatures of the water (v0.166): where each lives
+	var wrow := HBoxContainer.new()
+	wrow.add_theme_constant_override("separation", 8)
+	box.add_child(wrow)
+	wrow.add_child(_label(tr("Water creatures")))
+	for q in [["The scriptorium", "desk"], ["The stacks", "stacks"], ["The canal", "canal"], ["The great channel's eels", "eels"], ["The jellyfish", "jellies"], ["The sea cave", "cave"]]: wrow.add_child(_button(tr(q[0]), func(): _water(q[1])))
 	# the Cinder Road (v0.132): its places
 	var arow := HBoxContainer.new()
 	arow.add_theme_constant_override("separation", 8)
@@ -426,6 +432,24 @@ func _upstairs(what: String) -> void:
 		Homes._d().merge({"four": {}, "chain": -1e9, "rung": {}}, true)
 	world.enter_zone("capgate", Settle.spot("capgate", "inn", 7.4, 8) if what == "room" else Settle.spot("capgate", "bell", 2.2, 4.6))
 	Storeys.put(world.player, 1 if what == "room" else 2)
+
+
+func _water(what: String) -> void:
+	close()
+	if what in ["desk", "stacks", "canal", "cave"]:
+		var q: Array = {"desk": ["archive1", Vector2(700, 860)], "stacks": ["archive2", Vector2(576, 1372)], "canal": ["archive3", Vector2(384, 1536)], "cave": ["seacave", Vector2.ZERO]}[what]
+		var z: Dictionary = WorldData.ZONES[q[0]]
+		world.enter_zone(q[0], q[1] if q[1] != Vector2.ZERO else Vector2(z.spawn[0], z.spawn[1]))
+		return
+	var at := Vector2(47, 79) if what == "eels" else Vector2(108, 152)
+	world.enter_zone("marsh", at * Heights.TILE)
+	# on the nearest dry place, not in with them
+	for d in range(48, 900, 24):
+		for i in 24:
+			var p := at * Heights.TILE + Vector2.from_angle(TAU * i / 24) * d
+			if not WaterFoes.wet(p) and not Run.zone.bad_step(p, 16, 0, false):
+				Run.P.position = p
+				return
 
 
 func _ash(what: String) -> void:

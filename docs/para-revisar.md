@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.166: las criaturas del agua
+
+**Qué trae:** seis criaturas nuevas para el Archivo Anegado, y anguilas y medusas en el agua honda de la marisma. Tabla en `criaturas-nuevas.md`.
+
+**Para verlo:** F1, fila «Criaturas del agua», seis sitios.
+
+**Lo que decidí yo:**
+- Los peces pluma solo están donde hay agua siempre (el último tramo del canal) y en la sala de lectura. En la pelea del Archivista, la marea trae peces, no gotas.
+- Anguilas y medusas no salen nunca del agua: vienen hasta la orilla y se quedan ahí.
+- La serpiente espera enroscada unos dos segundos. Si no te acercas, se deshace y te sigue.
+- Aturdir a cualquiera antes del golpe se lo corta.
+- El daño de la ola del pulpo llega con la ola: hasta 0,18 s después del aviso.
+
+**Lo que me deja dudas:**
+- En el bestiario todas son «de agua», también los dos ermitaños: con el rayo o el hielo reaccionan como una gota.
+- El aviso de la medusa es corto (0,56 s), aunque casi no llega.
+
+**De prestado:** en el bestiario salen vistas desde arriba hasta tener retrato de frente.
+
 ## v0.165.1: Hielo, Rayo y Haz
 
 **Qué trae:** los nombres nuevos en español, en 55 frases, una a una.

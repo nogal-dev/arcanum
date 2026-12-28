@@ -37,7 +37,7 @@ func _data() -> void:
 		for id in Bestiary.natives(Bestiary.place_of(z)): all[id] = true
 	for id in BanditData.KINDS: all[id] = true
 	t.check(all.keys().all(func(id): return Bestiary.has(id)), "every creature of the world has a page (without: %s)" % [all.keys().filter(func(id): return not Bestiary.has(id))])
-	t.check(BestiaryData.NOTES.keys().all(func(id): return all.has(id)), "every page belongs to a creature you can meet (lost: %s)" % [BestiaryData.NOTES.keys().filter(func(id): return not all.has(id))])
+	t.check(BestiaryData.NOTES.keys().all(func(id): return all.has(id) != BestiaryData.WAITING.has(id)), "every page belongs to a creature you can meet (lost: %s)" % [BestiaryData.NOTES.keys().filter(func(id): return not all.has(id))])
 	print("   %d creatures" % all.size())
 	var no_line := []
 	for id in all:

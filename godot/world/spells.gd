@@ -39,6 +39,7 @@ static func overcrit_sound(tier: int) -> void:
 
 ## A projectile lands: an orb bursts as its element does (OrbFX), the rest leave a ring.
 static func _seen(p: Dictionary, at: Vector2, r: float, life: float, who = null) -> void:
+	if p.get("look", "") == "ink": return WaterFoes.splash(at)
 	if p.form != "orb" or not OrbFX.LASTS.has(p.el) or p.get("look", "") != "":
 		Run.ring(at.x, at.y, r, C(p.el), life)
 		return

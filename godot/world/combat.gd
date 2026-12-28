@@ -86,6 +86,7 @@ const TIER_INK := [Color.WHITE, Color.WHITE, Color("#ffd76a"), Color("#ffb3e6")]
 static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web := true, tier := 0) -> float:
 	if t.hp <= 0 or _is_trouble(t): return 0.0
 	if t is Enemy and Colossus.is_it(t) and Colossus.together(): return 0.0      # (that one is broken, not worn down)
+	if t is Enemy and WaterFoes.shut(t): return 0.0      # (inside its inkwell)
 	if t is Enemy:
 		# someone who yields is not touched by your magic; striking an outlaw makes the camp fight you
 		if t.yielded != "": return 0.0
@@ -110,6 +111,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 	# a chief the Order wants alive (contract c_rope) is beaten, not killed: it yields instead (v0.66.1)
 	if t.hp <= 0 and t is Enemy and Guild.spare_chief(t): t.hp = 1.0
 	if t is Enemy:
+		WaterFoes.stung(t)
 		Witch.spared(t)
 		Porter.spared(t)
 	Run.txt(t.x + Run.rand() * 14 - 7, t.y - t.r - 4, str(roundi(v)), Color("#ff8080") if t.team == "player" else c, false, 0.0, tier)
@@ -318,6 +320,7 @@ static func armour_open(e: Enemy) -> bool:
 ## opts: no_proc (skip on-hit milestones, so procs don't chain), form, no_status.
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
 	if e.hp <= 0 or not Storeys.reaches(Storeys.yours_now(), e): return
+	if WaterFoes.shut(e): return WaterFoes.knock(e)
 	# not a creature: a trouble in the world, which reacts to the element instead
 	if e.trouble.begins_with("seal"):
 		RuneTrial.hit(e)
@@ -734,6 +737,7 @@ static func enemy_died(e: Enemy) -> void:
 	Porter.fell(e)
 	Nest.fell(e)
 	if ForgeFoes.is_it(e): ForgeFoes.died(e)
+	if WaterFoes.is_it(e): WaterFoes.drop(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

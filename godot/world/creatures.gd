@@ -38,7 +38,9 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 			for turn in 7:
 				if not Settle.in_house(zone_id, at): break
 				at = Vector2(sp.x, sp.y) + (at - Vector2(sp.x, sp.y)).rotated(PI / 4)
-			world.add_creature(Enemy.make(types[k % types.size()], at, mini(hi, lvl), "elite" if elite else "normal"))
+			var kind: String = types[k % types.size()]
+			if WaterFoes.on and WaterFoeData.FEET.has(kind): at = WaterFoes.place(kind, at)
+			world.add_creature(Enemy.make(kind, at, mini(hi, lvl), "elite" if elite else "normal"))
 	Guild.populate(world, zone_id)
 	# A guardian you defeated stays down until you next load the game, so you can come back out of its dungeon in peace.
 	var boss = z.get("boss")
@@ -61,6 +63,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 	e.cast_ang = ang
 	e.cast_len = 0.0
 	if ForgeFoes.is_it(e) and ForgeFoes.attack(e, a, dmg, ang, P): return
+	if WaterFoes.is_it(e): return WaterFoes.attack(e, a, dmg, ang, P)
 	match a.form:
 		"strike":
 			# a blow in front of them, short and quick to warn
@@ -138,7 +141,7 @@ static func resolve_tele() -> void:
 		if Artifacts.branded != null: Artifacts.brand_land(t)
 		if t.kind == "line":
 			var hit := Hits.you_along(t.x, t.y, t.x2, t.y2, t.w) >= 0
-			if not t.has("arrow"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
+			if not t.has("arrow") and not t.has("body"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
 			# A line attack coming from in front of your raised shield is blocked.
 			if hit and Run.shield_faces(t.x, t.y):
 				Combat.blocked(t.el, t.form, t.get("who", ""))
@@ -146,7 +149,7 @@ static func resolve_tele() -> void:
 			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
 			elif Run.on_segment(P.x, P.y, t.x, t.y, t.x2, t.y2, t.w + P.r + 45) >= 0: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 		elif t.kind == "ring":
-			Run.ring(t.x, t.y, t.r, c, .4)
+			if not t.has("body"): Run.ring(t.x, t.y, t.r, c, .4)
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
 			var form = null if t.get("hazard", false) else t.form
 			if Hits.you_touch(t.x, t.y, t.r): Combat.hit_player(t.dmg, t.el, form, t)
@@ -261,7 +264,9 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.trouble != "": continue
 		# A creature that has noticed you keeps the fight on; casting teaches only in a fight.
 		if e.aggro and e.hp > 0: Run.fight = Run.FIGHT_TAIL
+		var whole := e.hp
 		Combat.tick_status(e, dt, true)
+		if WaterFoes.shut(e): e.hp = whole      # (nothing gets in, nor goes on hurting it there)
 		# (you, or whoever fights beside you)
 		var Q: Body = P if Mates.list.is_empty() and e.after == null else Mates.prey(e)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
@@ -275,6 +280,8 @@ static func update(dt: float, zone: Zone) -> void:
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
 		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
 		if ForgeFoes.still(e) and (e.has_meta("dazed") or e.has_meta("aloft")): ForgeFoes.drop(e)
+		var watery := WaterFoes.is_it(e)
+		if watery and (e.has_meta("dazed") or e.has_meta("aloft")): WaterFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
@@ -308,6 +315,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if e.aggro and Q.hp > 0:
 			var atks: Array = e.def.attacks
 			if e.def.id == "forgegolem" and ForgeFoes.is_it(e) and not ForgeFoes.still(e): e.atk_idx = ForgeGolem.which(e, d)
+			if watery: e.atk_idx = WaterFoes.which(e, d)
 			var a: Dictionary = atks[e.atk_idx % atks.size()]
 			var reach: float = a.range * (1 + Heights.reach(zone, e.position, Q.position))
 			var want: float = a.get("keep", minf(reach * .6, 220))
@@ -324,6 +332,7 @@ static func update(dt: float, zone: Zone) -> void:
 			e.cd -= dt * (1.0 if f > 0 or (e.clutched > Run.time and e.stun <= 0 and e.frozen <= 0) else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
 			if d >= reach + 20 and StoneArt.lead(e) > 0: e.cd = maxf(e.cd, StoneArt.lead(e))
+			if watery and not WaterFoes.ready(e): e.cd = maxf(e.cd, .1)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
@@ -341,6 +350,7 @@ static func update(dt: float, zone: Zone) -> void:
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1
 				if ForgeFoes.is_it(e): ForgeFoes.rest(e)
+				if watery: WaterFoes.rest(e)
 		elif not e.march.is_empty(): mv = Mates.marching(e)
 		else:
 			# Drift back home when not fighting.
@@ -349,7 +359,9 @@ static func update(dt: float, zone: Zone) -> void:
 		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close):
 			var to := steer(e, mv, zone)
 			mv = unstick(e, mv, zone) if to == Vector2.ZERO and round_ else to
-		if MarshArt.still(e) or ForgeFoes.still(e): mv = Vector2.ZERO
+		if MarshArt.still(e) or ForgeFoes.still(e) or (watery and WaterFoes.still(e)): mv = Vector2.ZERO
 		_going(e, mv * e.sp * f, dt)
-		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)
+		var go: Vector2 = mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e)
+		e.move(dt, WaterFoes.walk(e, go, dt) if watery else go, zone)
+		if watery: WaterFoes.step(e, dt)
 		if ForgeFoes.is_it(e): ForgeFoes.step(e, dt)
