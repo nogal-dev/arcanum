@@ -36,13 +36,17 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Los élites se sueltan solos al segundo y medio. A las criaturas muy grandes solo les hace daño. A los jefes, según cuál (`choques.md`).
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
 - **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
-- **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
-- **Acero** (el taladro es del dueño; las cifras, propuesta):
+- **Planta** (propuesta):
+  - Cada medio segundo se le clava una semilla, y se le ven los brotes creciendo encima. Caben diez, cinco segundos; después toca soltar.
+  - Puedes repartirlas: moviendo el chorro, cada uno lleva las suyas.
+  - **Al soltar** brotan todas a la vez: zarzas que le dan a él y a los que tenga a dos pasos, y lo dejan enraizado, hasta dos segundos si estaba lleno.
+  - **Si muere antes, brotan solas.** Sirve sembrar al débil para que reviente entre los demás.
+- **Acero** (el taladro es del dueño; aprobado entero). Se llama **Perforacielos** (*Skypiercer*):
   - Sale de tu mano por transmutación, del largo de un brazo, y en cinco segundos es más grande que tú. Cuanto más grande, más deprisa gira y más pega.
   - Cada segundo, un 6 % más de daño de todo; a los cinco, el 30 %. Le dura cuatro segundos al soltar. Si cambias de enemigo, el taladro vuelve a ser pequeño.
   - **A los cinco segundos lo perfora,** una vez: 150 de golpe, y la punta asoma por detrás. Desde ahí alcanza también al que tenga pegado a la espalda, con la mitad de daño.
   - No frena ni empuja: el acero no controla.
-  - Para la maestría: que el último nivel lo haga descomunal, de media pantalla.
+  - El último nivel de maestría lo hace descomunal, de media pantalla (aprobado).
 - **Fuego:** se queda en rayo fino. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
 - **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
 - **Relámpago** (dueño): el principal es al que apuntas; los demás se suman cuando están a unos dos pasos y medio de alguien ya enganchado, y se sueltan si se alejan. Cifras propuestas:
@@ -83,5 +87,5 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Fuego:** cerrado es el que más pega de los diez, y solo a uno, como el acero. Se distinguen en que el acero sirve para lo que venga después y el fuego paga por apuntar. No atraviesa: atravesar es del rayo, que es otra forma.
 - **Agua y viento** usan `choques.md`: un choque cada dos segundos.
 - **Mejoras que ya existen:** «Split stream», «Penetrate» y «Torrent» encajan regular con la planta, la arena o la tierra. Para el repaso de las maestrías.
-- **Generar espadas y lanzarlas** (idea del dueño): guardada para otra forma del acero; podría ir bien en la órbita, con las espadas girando a tu alrededor hasta que salen.
-- **Falta:** los nombres, después de los efectos, y qué hacen las de los enemigos.
+- **Generar espadas y lanzarlas** (idea del dueño): será la **órbita de acero**; las espadas giran a tu alrededor y salen disparadas.
+- **Falta:** los demás nombres, después de los efectos, y qué hacen las de los enemigos.
