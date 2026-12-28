@@ -104,6 +104,23 @@ Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 | Arena | Arena leal | Loyal Sand |
 | Vapor | Cortina de vapor | Steam Curtain |
 
+### Trampa: marca el suelo y revienta al poco
+
+Efectos en `trampas.md`, ya en el juego (v0.162). **Los nombres son una propuesta de Claude,** con la otra opción al lado.
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Volcán dormido | Sleeping Volcano | — |
+| Agua | Aguas mansas | Still Waters | Géiser |
+| Tierra | Puño enterrado | Buried Fist | Despertar de la montaña |
+| Viento | Torbellino | Whirlwind | Tolvanera |
+| Relámpago | Calma tensa | Uneasy Calm | Jaula de chispas |
+| Acero | Empalador | Impaler | Fauces de acero |
+| Planta | Raíces hambrientas | Hungry Roots | Abrazo de raíces |
+| Escarcha | Hielo traicionero | Treacherous Ice | Hielo negro, Hielo fino |
+| Arena | Garganta de arena | Throat of Sand | Boca del desierto. «Arenas movedizas» ya es una mejora de la arena |
+| Vapor | Fumarola | Fumarole | Escape de vapor |
+
 ## La recámara
 
 Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
@@ -145,21 +162,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Escarcha | Frío contagioso | Catching Cold |
 | Arena | Espejismo | Mirage |
 | Vapor | Fuga de vapor | Steam Leak |
-
-### Trampa: marca el suelo y revienta al poco
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Volcán dormido | Sleeping Volcano |
-| Agua | Géiser | Geyser |
-| Tierra | Socavón | Sinkhole |
-| Viento | Columna de viento | Pillar of Wind |
-| Relámpago | Calma tensa | Uneasy Calm |
-| Acero | Fauces de acero | Steel Jaws |
-| Planta | Atrapamoscas | Flytrap |
-| Escarcha | Hielo fino | Thin Ice |
-| Arena | Boca del desierto | Desert Maw |
-| Vapor | Fumarola | Fumarole |
 
 ### Órbita: orbes que giran a tu alrededor
 
