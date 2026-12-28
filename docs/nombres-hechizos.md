@@ -53,24 +53,26 @@ Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes 
 | Arena | Azote del desierto | Desert Scourge |
 | Vapor | Estela abrasadora | Scalding Wake |
 
-## Ideas para las demás formas
-
-**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
 ### Nova: un anillo que se abre desde ti
+
+Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar; el del acero, propuesta.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Estallido solar | Solar Burst |
-| Agua | Pleamar | High Tide |
-| Tierra | Terremoto | Earthquake |
+| Fuego | Cosecha de brasas | Ember Harvest |
+| Agua | Vorágine | Whirlpool |
+| Tierra | Pisotón de gigante | Giant's Stomp |
 | Viento | Cuatro vientos | Four Winds |
-| Relámpago | Retumbo | Rolling Thunder |
-| Acero | Mil filos | Thousand Edges |
-| Planta | Primavera súbita | Sudden Spring |
-| Escarcha | Helada negra | Black Frost |
-| Arena | Anillo de dunas | Ring of Dunes |
-| Vapor | Estallido de caldera | Boiler Burst |
+| Relámpago | Corona de rayos | Crown of Lightning |
+| Acero | Círculo de filos | Circle of Blades |
+| Planta | Maraña | Tangle |
+| Escarcha | Ataúd de hielo | Ice Coffin |
+| Arena | Prisión de arena | Prison of Sand |
+| Vapor | Bruma rastrera | Creeping Mist |
+
+## Ideas para las demás formas
+
+**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
 
 ### Canalización: un chorro continuo hacia un enemigo
 

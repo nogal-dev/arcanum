@@ -49,19 +49,6 @@
 - **Lo que se ve,** con efectos y no con dibujos, como las trampas. Las cuchillas pueden ser piezas.
 - **Sin decidir:** qué parte de esto hacen las novas de los enemigos.
 
-## Nombres (propuesta)
+## Nombres
 
-Salidos de los efectos. Ninguno repite una mejora de maestría ni otro hechizo. Al aprobarse pasan a `nombres-hechizos.md`.
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Cosecha de brasas | Ember Harvest |
-| Agua | Vorágine | Whirlpool |
-| Tierra | Pisotón de gigante | Giant's Stomp |
-| Viento | Cuatro vientos | Four Winds |
-| Relámpago | Corona de rayos | Crown of Lightning |
-| Acero | Doce filos | Twelve Edges |
-| Planta | Maraña | Tangle |
-| Escarcha | Ataúd de hielo | Ice Coffin |
-| Arena | Cárcel de arena | Prison of Sand |
-| Vapor | Bruma rastrera | Creeping Mist |
+En `nombres-hechizos.md`. El del acero cambió para no usar un número en dos (dueño): «Cuatro vientos» se queda.
