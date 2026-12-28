@@ -109,6 +109,7 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "lamps:grate": return Lamps.under(close)
 	if npc_id == "hush:seal": return HushTalk.seal(close)
 	if npc_id == "home:bell": return Homes.rope(close)
+	if npc_id == "rime:den": return RimeSecrets.den(close, reopen)
 	if npc_id == "missing:sled": return MissingTalk.sled(close, reopen)
 	var n := _npc(npc_id)
 	if npc_id == "gerda": return QuarrySecrets.talk(n, close, reopen)

@@ -49,6 +49,7 @@ func setup(zone_id: String) -> void:
 		AshSecrets.on_map(map)
 		GaleSecrets.on_map(map)
 		Pulse.on_map(map)
+		RimeSecrets.on_map(map)
 	else:
 		# Dungeon floors have no Cartographer picture yet: plain ground with specks, and rocks that are tall solids.
 		map = {"rects": [], "circles": def.get("rocks", []).map(func(r): return [r[0], r[1], r[2], TALL])}

@@ -41,7 +41,7 @@ const REFUSE_WORD := 5.0
 ## Chests with money in them. look: "chest", "bag" or "nest". when: a rumour's condition that has to hold for it to be there;
 ## camp: there once that camp is broken (at: in squares of its scene). The rest, in game units.
 const CHESTS := [
-	{"id": "river", "zone": "rime", "x": 4195, "y": 4032, "coins": 80, "look": "chest"},       # somebody's savings, where the frozen river ends
+	{"id": "river", "zone": "rime", "x": 4138, "y": 3965, "coins": 80, "look": "chest", "when": "rime:ice"},       # Halvard's savings, under the foot of the wall (v0.167)
 	{"id": "rock", "zone": "rise", "x": 600, "y": 1752, "coins": 50, "look": "chest"},        # what somebody left on the flat rock
 	{"id": "nest", "zone": "crag", "x": 4310, "y": 2640, "coins": 50, "look": "nest"},        # what the hawks take, on a crag nobody can walk to (v0.148)
 	{"id": "carter", "zone": "crag", "x": 4925, "y": 210, "coins": 90, "look": "chest", "when": "gale:snow"},      # the other half of what he was owed

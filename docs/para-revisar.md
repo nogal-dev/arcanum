@@ -2,6 +2,27 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.167: los secretos de Rimewater y los primeros tesoros
+
+**Qué trae:** cuatro de los cinco secretos (`zona-rimewater.md`) y la página de Tesoros. La llama helada espera a la mazmorra.
+
+**Para verlo:** F1, fila «Los secretos de Rimewater», diez sitios. El libro, Yo, Tesoros.
+
+**Lo que decidí yo:**
+- La canción se ve además de oírse: cada nota sale en un pentagrama pequeño. Ilse solo tararea cuando no tiene nada urgente (la gota, el primero que sale y el pozo, resueltos).
+- La navaja es de Eskil: Yrsa se la pidió prestada la mañana de la riada.
+- Si te llevas los guantes, la zorra se muda y no vuelve a haber huellas. En uno hay 35 coronas, que son de Anders.
+- La cascada tiene tres escalones; si estás en el charco cuando pasa el latido, te clava 1,4 s.
+- El cofre de Halvard se ha movido un poco: está bajo el hielo, al pie de la pared. Cada latido le devuelve el 40 % del hielo.
+- Halla no va a Rimewater aunque sepa que su padre vive: si falta una noche, alguien se cae por la calzada. Eso queda para «Treinta años».
+- Compran Odo y Edda, de la Lonja: la navaja, 2; el silbato, 40 y 60; la carta, nadie. Recuperarlo cuesta un cuarto más, y hay dos días.
+
+**Lo que me deja dudas:**
+- Si la canción sale demasiado fácil viéndola escrita.
+- El sitio de la página de Tesoros en el libro.
+
+**De prestado:** el tronco, el pico, la madriguera, los escalones y los dibujos de los tesoros están hechos por código.
+
 ## v0.166: las criaturas del agua
 
 **Qué trae:** seis criaturas nuevas para el Archivo Anegado, y anguilas y medusas en el agua honda de la marisma. Tabla en `criaturas-nuevas.md`.

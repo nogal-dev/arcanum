@@ -376,6 +376,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Props.is_stand_in(e):
 		Props.hit(e, el, str(opts.get("form", "")))
 		return
+	if RimeSecrets.is_stand_in(e):
+		RimeSecrets.hit(e, el, str(opts.get("form", "")))
+		return
 	if Pulse.is_stand_in(e):
 		Pulse.hit(e, el, str(opts.get("form", "")))
 		return

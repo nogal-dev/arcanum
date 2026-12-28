@@ -184,6 +184,9 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("thaw:"): Thaw.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("missing:"): Missing.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("props:"): Props.use(Run.talk_to)
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("rime:"):
+		var under := RimeSecrets.use(Run.talk_to)
+		if under != "": dialog.open(under)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("smoke:"):
 		if Run.talk_to == "smoke:letter": paper.open("letter")
 		Smoke.use(Run.talk_to)

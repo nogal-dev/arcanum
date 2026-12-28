@@ -48,7 +48,7 @@ func _data() -> void:
 ## You can stand by every chest, and walk to it from where the zone begins.
 func _places() -> void:
 	for c in PurseData.CHESTS:
-		await t.from_save("late", c.zone, Vector2.ZERO, {"seals": ["stone", "embers", "tides", "gales"], "gale": {"snow": "down"}})
+		await t.from_save("late", c.zone, Vector2.ZERO, {"seals": ["stone", "embers", "tides", "gales"], "gale": {"snow": "down"}, "rime": {"ice": true}})
 		if c.get("camp", false): _break_camp(c.zone)
 		await t.step(40)
 		var n = Run.zone.get_node_or_null("Chest_" + c.id)

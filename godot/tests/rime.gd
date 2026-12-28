@@ -252,7 +252,7 @@ func _chest() -> void:
 	await _in(Vector2(92, 80))
 	var c: Array = PurseData.CHESTS.filter(func(q): return q.id == "river")
 	var p := Vector2(c[0].x, c[0].y)
-	t.check(not Run.zone.blocks_magic(p, 8) and await _walk([[88.6, 83.4]]) and Run.P.position.distance_to(p) < 90, "the savings are by the wall, where the lake begins (%d)" % Run.P.position.distance_to(p))
+	t.check(not Run.zone.blocks_magic(p, 8) and await _walk([[87.6, 82.4]]) and Run.P.position.distance_to(p) < 90, "the savings are by the wall, where the lake begins (%d)" % Run.P.position.distance_to(p))
 	await t.shot("rime-chest.png")
 
 

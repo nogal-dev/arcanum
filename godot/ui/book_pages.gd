@@ -21,6 +21,7 @@ static func build(b: Book) -> Array:
 				"tree": return _tree()
 				"mirror": return _mirror()
 				"belt": return _belt()
+				"treasures": return _treasures()
 				_: return _profile()
 		_:
 			match b.tab:
@@ -1174,6 +1175,23 @@ static func _belt() -> Array:
 	b.disabled = Run.fight > 0
 	var right := [h2(T(A[id].name)), pic, para(T(A[id].does).format({"key": Controls.prompt("belt")}), 17), Kit.gap(4), meta(T(A[id].story)), hint(T(A[id].from)), Kit.gap(8), b]
 	if Run.fight > 0: right.append(hint(T(ArtifactData.NOT_NOW)))
+	return [page(left), page(right)]
+
+
+## What you have found and kept (v0.167, docs/tesoros.md): on the left what there is, on the right the one picked.
+static func _treasures() -> Array:
+	var W := TreasureData
+	var have: Array = Treasures._d().have if Treasures.any() else []
+	var left := [h2(T(W.TITLE)), hint(T(W.HINT))]
+	if have.is_empty(): return [page(left + [hint(T(W.NONE))]), page([])]
+	if not have.has(book.gsel): book.gsel = have[0]
+	left += [Kit.gap(6), list(have.map(func(id): return li(id, T(W.ITEMS[id].name), "", Color(W.ITEMS[id].c))))]
+	var id: String = book.gsel
+	var pic := Control.new()
+	pic.custom_minimum_size.y = Kit.px(230)
+	pic.draw.connect(func(): TreasureArt.draw(pic, id, pic.size / 2, Kit.px(1.0)))
+	var right := [h2(T(W.ITEMS[id].name)), pic, para(T(W.ITEMS[id].looks), 17), Kit.gap(4), hint(T(W.ITEMS[id].from))]
+	for s in Treasures.learnt(id): right += [Kit.gap(4), meta(s)]
 	return [page(left), page(right)]
 
 

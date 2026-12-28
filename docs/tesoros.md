@@ -1,6 +1,6 @@
 # Los tesoros
 
-**Idea del dueño, 28 de diciembre de 2026.** Quiere cosas que te encuentras y te llevas, que no son ni oro, ni poción, ni artefacto. Se pueden vender o guardar, y mucho después pueden servir con alguien. **Aprobado entero ese mismo día, sin construir.** El detalle es de Claude.
+**Idea del dueño, 28 de diciembre de 2026.** Quiere cosas que te encuentras y te llevas, que no son ni oro, ni poción, ni artefacto. Se pueden vender o guardar, y mucho después pueden servir con alguien. **Aprobado entero ese mismo día. En el juego desde la v0.167:** la página (en Yo, sitio provisional), vender y recuperar, y los tres de Rimewater (navaja, silbato y carta). El detalle es de Claude.
 
 ## Lo que pidió
 

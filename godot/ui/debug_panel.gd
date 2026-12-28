@@ -252,6 +252,12 @@ func _ready() -> void:
 	box.add_child(wrow)
 	wrow.add_child(_label(tr("Water creatures")))
 	for q in [["The scriptorium", "desk"], ["The stacks", "stacks"], ["The canal", "canal"], ["The great channel's eels", "eels"], ["The jellyfish", "jellies"], ["The sea cave", "cave"]]: wrow.add_child(_button(tr(q[0]), func(): _water(q[1])))
+	# Rimewater's secrets (v0.167)
+	var rsrow := HBoxContainer.new()
+	rsrow.add_theme_constant_override("separation", 8)
+	box.add_child(rsrow)
+	rsrow.add_child(_label(tr("Rimewater's secrets")))
+	for q in [["Ilse hums", "hum"], ["The glass trees", "trees"], ["The big tree", "bark"], ["The prints", "trail"], ["The den", "den"], ["All found, to be told", "found"], ["The waterfall", "climb"], ["The giant's pick", "pick"], ["Halvard's savings", "hoard"], ["The letter to Halla", "halla"]]: rsrow.add_child(_button(tr(q[0]), func(): _rime(q[1])))
 	# the Cinder Road (v0.132): its places
 	var arow := HBoxContainer.new()
 	arow.add_theme_constant_override("separation", 8)
@@ -531,6 +537,11 @@ func _sled(what: String) -> void:
 func _gale(what: String) -> void:
 	close()
 	GaleSecrets.rehearse(world, what)
+
+
+func _rime(what: String) -> void:
+	close()
+	RimeSecrets.rehearse(world, what)
 
 
 func _kite(what: String) -> void:

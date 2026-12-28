@@ -155,7 +155,7 @@ Nadie sabe si están muertos. No han cambiado nada en treinta años.
 11. **Donde acababa el río,** con los ahorros del padre de Halla.
 12. **El mirador,** en la roca, por encima de la cresta.
 
-## Los secretos (aprobados por el dueño, 27 de diciembre; los premios, propuestos en `premios.md`)
+## Los secretos (aprobados por el dueño, 27 de diciembre; en el juego desde la v0.167, menos la D, que va con la mazmorra)
 
 Cada uno con un verbo distinto, y todos usan algo de la zona: el latido, el hielo o la riada.
 
