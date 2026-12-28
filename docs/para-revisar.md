@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.160: los orbes, con efectos, y tu mago respira
+
+**Qué trae:** los diez orbes vuelan y revientan con efectos en vez de dibujos, los tuyos y los de los enemigos. Quieto, tu mago respira, y más deprisa si vienes de correr.
+
+**Para verlo:** lanza cualquiera; también salen al elegir elemento en una partida nueva.
+
+**Lo que decidí yo:** los críticos llevan su color por el contorno; la nube de arena es un remolino de granos y la de vapor, bultos que suben; las raíces de la planta son ahora brotes pequeños alrededor de los pies.
+
+**Lo que me deja dudas:** la llamarada tapa un momento a quien alcanza. Con cuarenta orbes y treinta estallidos a la vez, un fotograma pasa aquí de unos 5 a 14 ms: aguanta 60 por segundo, pero en un ordenador flojo habría que mirarlo.
+
+**Queda por hacer:** las trampas y las demás formas. Que respire también la gente.
+
 ## v0.159: el tamaño de cada criatura, en el bestiario
 
 **Qué trae:** las tarjetas llenas; la sección «Su tamaño» (a ojo, en metros y cuánto varían) y la hoja donde un lápiz te dibuja a su lado, a escala.

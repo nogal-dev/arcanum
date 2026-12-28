@@ -336,6 +336,8 @@ Element milestones are written as effects that run when a spell of any form hits
 
 **How big it is (v0.159).** Each page of the bestiary has the creature's size, which you learn little by little: by eye when you have beaten one, how tall and wide once you have beaten a few, and at last how much one differs from another. Then you can turn the leaf and draw yourself beside it: a pencil goes over the page and there you both are, at your true sizes, you with your race and your clothes. Fewer are asked of the creatures there are few of, one is enough for a master, and outlaws who give up count. For now only the four stone creatures have the drawing.
 
+**Orbs made of what they are (v0.160).** In the air and where they burst, orbs are no longer pictures: fire has a tail that licks and opens in a ring of flame, water is a drop that trembles and goes on in a sheet, wind is a small whirl that hits like a wall, lightning crackles in thin threads and leaps in a crooked bolt, sand whirls in hundreds of grains, steam boils up in lumps, and stone, blade, seed and ice break into bits of their own. And your mage breathes while standing still, harder after a run.
+
 ## Credits
 
 - Element, form and spell icons in the Godot version: our own, drawn with the Dungeon Cartographer.

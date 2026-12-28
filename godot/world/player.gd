@@ -47,6 +47,9 @@ var _look: Node2D
 var _sprite: Sprite2D
 var _was: Sprite2D            # how your hands were, melting away under how they are
 var _ease := 1.0
+var _air := 0.0               # where you are in your breath (0 to 1), how much it shows, and how winded you are from running
+var _air_k := 0.0
+var _winded := 0.0
 var _pace := 0.0              # how far into your steps you are
 var _book: Node2D
 var _belt: Node2D   # the grimoire while it hangs from your belt, under your robe's edge
@@ -103,6 +106,9 @@ func _ready() -> void:
 	_sprite.offset = Vector2(-71, -72)
 	_sprite.scale = Vector2.ONE * SPR
 	_look.add_child(_sprite)
+	_sprite.material = ShaderMaterial.new()
+	_sprite.material.shader = load("res://world/breathe.gdshader")
+	_was.material = _sprite.material
 	_book = Node2D.new()
 	_book.scale = Vector2.ONE * SPR
 	_book.draw.connect(_draw_book)
@@ -396,12 +402,25 @@ func _pick_pose(dt: float) -> void:
 			_var_left = randf_range(POSE_HOLD[0], POSE_HOLD[1])
 	_lit_was = Run.book_lit
 	_melt(dt)
+	_breathe(dt)
 	var turned := signf(_sprite.scale.x) != hand_side()
 	if want != pose or v != pose_var or turned:
 		var calm: bool = pose in CALM and want in CALM and not turned
 		pose = want
 		pose_var = v
 		refresh_look(calm)
+
+
+## Standing still you breathe (owner, 28 December): in, a little quicker than out; fast and deep for a while after a run.
+const BREATH := [3.4, 1.5]      # seconds a breath takes, rested and out of breath
+func _breathe(dt: float) -> void:
+	_winded = clampf(_winded + dt / 6 if running and velocity.length() > 20 else _winded - dt / 7, 0, 1)
+	var still := pose in ["rest", "book"] and velocity.length() < 20
+	_air_k = move_toward(_air_k, 1.0 if still else 0.0, dt * (2.0 if still else 6.0))
+	_air = fposmod(_air + dt / lerpf(BREATH[0], BREATH[1], _winded), 1.0)
+	var way := sin(PI * _air / .42 - PI / 2) if _air < .42 else cos(PI * (_air - .42) / .58)
+	_sprite.material.set_shader_parameter("air", way * _air_k * (1 + .5 * _winded))
+	_sprite.material.set_shader_parameter("arms", sin(_t * .9) * _air_k)
 
 
 ## Which of the walk's pictures you are at (one hand ahead, both level, the other, both level), or none if you stand.

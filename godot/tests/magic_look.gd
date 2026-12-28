@@ -3,6 +3,8 @@ extends RefCounted
 ## node tools/godot/test.mjs magic_look <one | two | trap>: the ten orbs in two sheets, and the trap of earth. Frames go to test/look/.
 const PARTS := {"one": ["fire", "water", "earth", "wind", "lightning"], "two": ["steel", "plant", "frost", "sand", "steam"], "trap": ["trap"]}
 const HIT := .5
+const SET := .65          # the trap of earth: its cracks have opened
+const SPRING := 1.15      # and after a jolt and a still moment, it springs
 const LAP := 1.6
 const TONES := {"fire": ["#fff0b8", "#ffba45", "#f0662a"], "water": ["#e4f7ff", "#3f96ea", "#1f57ac"], "earth": ["#e3c391", "#b08a57", "#6d4f31"], "wind": ["#ffffff", "#b9cbd3", "#8399a3"],
 	"lightning": ["#fffbd6", "#ffe14a", "#e8a21c"], "steel": ["#f4f9ff", "#b4c5d6", "#6a7d92"], "plant": ["#d6f08c", "#5fae3a", "#2c6426"], "frost": ["#ffffff", "#a9e4ff", "#4fa9dc"],
@@ -105,9 +107,9 @@ class Trial extends Node2D:
 		over.queue_redraw()
 
 	func _trap(x: float) -> void:
-		var up := x - .7
+		var up := x - SPRING
 		var h := maxf(0, sin(clampf(up / .62, 0, 1) * PI)) if up > 0 else 0.0
-		foe.position = Vector2(8, -4).lerp(Vector2(66, 22), clampf(up / .62, 0, 1))
+		foe.position = Vector2(lerpf(150, 8, clampf(x / (SPRING - .06), 0, 1)), -4) if up < 0 else Vector2(8, -4).lerp(Vector2(66, 22), clampf(up / .62, 0, 1))
 		foe.scale = Vector2.ONE * 48 / 128.0 * (1 + .75 * h)
 		foe.rotation = clampf(up / .62, 0, 1) * TAU if up > 0 else 0.0
 		foe.modulate = Color(2.2, 2.2, 2.2) if up > 0 and up < .07 else Color.WHITE
@@ -156,21 +158,21 @@ class Trial extends Node2D:
 
 	func _draw() -> void:
 		if el == "trap":
-			var up := now - .7
-			var arm := clampf(now / .7, 0, 1)
+			var up := now - SPRING
+			var arm := 1 - pow(1 - clampf(now / SET, 0, 1), 2.2)
+			var click := maxf(0, 1 - absf(now - SET - .05) / .09)      # (it settles: one short jolt, and then nothing moves)
 			var R := 70.0
 			var fade := 1 - clampf((up - 1.3) / .5, 0, 1)
 			if up < 0:
-				# the ground swells: a rounded mound, darker on its far side, with cracks that open
-				var s := arm + .03 * sin(now * 40) * arm
-				draw_circle(Vector2(5, 6), R * .62 * s, Color(0, 0, 0, .22), true, -1, true)
-				draw_circle(Vector2.ZERO, R * .60 * s, Color("#8f7144"), true, -1, true)
-				draw_circle(Vector2(-4, -5), R * .46 * s, Color("#a58550"), true, -1, true)
-				draw_circle(Vector2(-8, -9), R * .26 * s, Color("#b99a62"), true, -1, true)
+				# earth pushed up along the cracks, and a puff all round when it settles
+				for i in 14:
+					var a := i * TAU / 14 + .3
+					draw_circle(Vector2.from_angle(a) * R * (.16 + .5 * fposmod(i * .618, 1.0)) * arm, (2.0 + 2.2 * fposmod(i * .37, 1.0)) * arm, ink[i % 3], true, -1, true)
+				if click > 0: draw_arc(Vector2.ZERO, R * (1 + .10 * (1 - click)), 0, TAU, 64, Color(ink[0], click), 3.5 * click + .5, true)
 			for i in 9:
 				var a := i * TAU / 9 + sin(i * 4.1) * .25
 				var L := R * (.62 + .38 * absf(sin(i * 2.3))) * arm
-				var w := (2.0 + 2.6 * arm) * (1.0 if up < 0 else 1.5)
+				var w := (1.6 + 2.0 * arm + 1.8 * click + (.8 if now > SET else 0.0)) * (1.0 if up < 0 else 1.5)
 				if up > 0: L *= 1.2
 				var p0 := Vector2.from_angle(a) * 3.0
 				var p1 := Vector2.from_angle(a + .16) * L * .5
@@ -214,7 +216,7 @@ class Trial extends Node2D:
 
 	func _top(ci: Node2D) -> void:
 		if el == "trap":
-			var up := now - .7
+			var up := now - SPRING
 			bits(ci, Vector2.ZERO, clampf(up / .8, 0, 1), 20, 92, 8)
 			bits(ci, foe.position, clampf((up - .62) / .5, 0, 1), 8, 34, 3.5)
 			if up > .66 and up < 1.7: _stars(ci, foe.position + Vector2(0, -20), up)
@@ -331,7 +333,7 @@ func run(runner) -> void:
 		t.main.world.add_child(l)
 		all.append(l)
 	DirAccess.make_dir_recursive_absolute(OUT)
-	var n := 78 if part == "trap" else 48
+	var n := 92 if part == "trap" else 48
 	for i in n:
 		for l in all: l.tick(i / 30.0)
 		await t.step(2)

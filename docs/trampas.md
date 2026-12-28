@@ -1,6 +1,6 @@
 # Las trampas, elemento por elemento
 
-Hablado con el dueño el 28 de diciembre. **Nada está montado.** Hoy las diez son un círculo de color que revienta y deja el estado de su elemento. Aquí está lo que hará cada una; de ahí saldrán los dibujos y, al final, los nombres.
+Hablado con el dueño el 28 de diciembre. **Las trampas no están montadas** (los orbes sí, v0.160). Hoy las diez son un círculo de color que revienta y deja el estado de su elemento. Aquí está lo que hará cada una; de ahí saldrán los dibujos y, al final, los nombres.
 
 Decidido por el dueño: que ninguna sea «una explosión de un color», y que la de planta del mago no sea una boca (el cepo es solo del Acechador del pantano, y cuenta como trampa de planta).
 
@@ -43,6 +43,17 @@ Agua subida a petición del dueño («toda la presión del agua golpeándote des
 A élites y jefes les afecta menos, como todo control (`CONTROL`). El daño total no sube: si una pega varias veces, se reparte.
 
 **Medidas y momentos** (del código): radio 70 (1,46 casillas), más con mejoras; se arma en 0,9 s; con «Lie in wait» espera 8 s y con «Minefield» 60 s, hasta cinco a la vez, y salta a los 0,15 s de que entren. Las de los jefes llevan el dibujo de su elemento, y tiene que verse de quién es cada una.
+
+## Primero se arma y luego salta (dueño, 28 de diciembre)
+
+Nunca todo en un mismo movimiento. Propuesta de tiempos, probada en vídeo con la de tierra:
+
+1. **Se arma** (0,65 s): las grietas se abren.
+2. **Se asienta** (una décima): un golpe seco, el borde se enciende un instante. Es la señal de que está lista.
+3. **Quieta** (0,4 s): no se mueve nada. Con «Al acecho», así se queda hasta que alguien pisa.
+4. **Salta.**
+
+En total 1,15 s; hoy tu trampa tarda 0,9 y la de los enemigos 1,1.
 
 ## El cepo del Acechador (dueño, 28 de diciembre)
 

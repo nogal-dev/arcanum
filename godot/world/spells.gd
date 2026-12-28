@@ -37,6 +37,17 @@ static func overcrit_sound(tier: int) -> void:
 	Sound.play("overcrit", Run.P.position, 0.0 if tier < 3 else 3.0, 1.0 if tier < 3 else 1.3)
 
 
+## A projectile lands: an orb bursts as its element does (OrbFX), the rest leave a ring.
+static func _seen(p: Dictionary, at: Vector2, r: float, life: float, who = null) -> void:
+	if p.form != "orb" or not OrbFX.LASTS.has(p.el) or p.get("look", "") != "":
+		Run.ring(at.x, at.y, r, C(p.el), life)
+		return
+	var usual: float = MagicData.ORB_SIG[p.el].r
+	var reach: float = 0.0
+	if who != null: reach = p.cone * (1 + p.mods.area) * (1.6 if p.big else 1.0) if p.cone and p.mods != null else p.sr
+	OrbFX.burst(p.el, at, atan2(p.vy, p.vx), p.r / usual * (.75 if p.child else 1.0), reach if p.el in ["fire", "water"] else 0.0, who, int(Run.fx_ctx.get("tier", 0)))
+
+
 ## The look a spell object casts on its rings and lines: its critical tier and element (yours only).
 static func ctx_of(o: Dictionary) -> Dictionary:
 	var m = o.get("mods")
@@ -997,12 +1008,13 @@ static func update_spells(dt: float) -> void:
 				p.vy = sin(na) * sp
 		p.x += p.vx * dt
 		p.y += p.vy * dt
+		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
 		p.life -= dt
 		# Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
 		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r, int(p.get("storey", -1))):
 			p.life = 0.0
 			if p.team == "enemy": p.hit.append(P)
-			Run.ring(p.x, p.y, 14, C(p.el), .2)
+			_seen(p, Vector2(p.x, p.y), 14, .2)
 			# magic thrown at a trouble's walls still reaches it (a burning house is a building)
 			var tr = Run.trouble.get("ent")
 			if p.team == "player" and tr != null and not p.hit.has(tr) and Vector2(p.x - tr.x, p.y - tr.y).length() < tr.r + 60:
@@ -1044,7 +1056,7 @@ static func update_spells(dt: float) -> void:
 			if (not Mates.list.is_empty() and Mates.bolt(p)) or (Artifacts.branded != null and Artifacts.brand_bolt(p)):
 				p.life = 0.0
 				p.hit.append(P)
-				Run.ring(p.x, p.y, 24, C(p.el), .2)
+				_seen(p, Vector2(p.x, p.y), 24, .2)
 				continue
 			if not p.hit.has(P) and Hits.you_touch(p.x, p.y, p.r, true):
 				# Mid-dash it passes through you: a perfect dodge (hit_player counts it), and it can't hit you afterwards.
@@ -1055,7 +1067,7 @@ static func update_spells(dt: float) -> void:
 					p.life = 0.0
 					p.hit.append(P)
 					Combat.hit_player(p.dmg, p.el, p.form, p)
-					Run.ring(p.x, p.y, 24, C(p.el), .2)
+					_seen(p, Vector2(p.x, p.y), 24, .2)
 			continue
 		# every creature the orb touches: an orb made bigger by area can strike two close together, each with its own burst
 		var ts := Run.E.filter(func(e): return e.hp > 0 and not p.hit.has(e) and Hits.touch(e, p.x, p.y, p.r))
@@ -1063,7 +1075,7 @@ static func update_spells(dt: float) -> void:
 		for t in ts:
 			var mods: Dictionary = p.mods if p.mods != null else ZERO
 			var hit := Hits.struck(t, Vector2(p.x, p.y))      # (it bursts on the part it struck)
-			Run.ring(hit.x, hit.y, maxf(p.sr, 16), C(p.el), .22)
+			_seen(p, hit, maxf(p.sr, 16), .22, t)
 			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y)})
 			var spct: float = p.spct if p.spct != null else .35
 			# the splash hurts, but only the main target gets the element's status
@@ -1079,7 +1091,7 @@ static func update_spells(dt: float) -> void:
 				# a splash that carries on behind the target, in a cone along the orb's path
 				var a := atan2(p.vy, p.vx)
 				var L: float = p.cone * (1 + mods.area) * (1.6 if p.big else 1.0)
-				for da in [-.45, 0.0, .45]: Run.line(hit.x, hit.y, hit.x + cos(a + da) * L, hit.y + sin(a + da) * L, C(p.el), 3, .2)
+				if p.form != "orb": for da in [-.45, 0.0, .45]: Run.line(hit.x, hit.y, hit.x + cos(a + da) * L, hit.y + sin(a + da) * L, C(p.el), 3, .2)
 				for o in Run.enemies_near(hit.x, hit.y, L):
 					if ts.has(o) or o.trouble != "": continue
 					if absf(wrapf(atan2(o.y - hit.y, o.x - hit.x) - a, -PI, PI)) < .55: Combat.hit_enemy(o, p.dmg * (p.spct if p.spct else .5), p.el, mods, {"no_proc": true, "no_status": true})
@@ -1087,7 +1099,10 @@ static func update_spells(dt: float) -> void:
 			if p.chain:
 				var n := Run.nearest_enemy(t.x, t.y, 200, p.hit + ts)
 				if n:
-					Run.line(t.x, t.y, n.x, n.y, C(p.el), 3, .25)
+					if p.form == "orb" and p.el == "lightning":
+						OrbFX.leap(hit, Vector2(n.x, n.y), int(Run.fx_ctx.get("tier", 0)))
+						OrbFX.burst(p.el, Vector2(n.x, n.y), 0, .7, 0, n)
+					else: Run.line(t.x, t.y, n.x, n.y, C(p.el), 3, .25)
 					Combat.hit_enemy(n, p.dmg * p.chain, p.el, mods, {"no_proc": true})
 			p.hit.append(t)
 			if p.team == "player" and not p.child and not p.get("stepped", false):

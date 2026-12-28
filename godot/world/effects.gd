@@ -18,6 +18,7 @@ static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el
 
 
 func _init() -> void: texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS      # (the orbs' pictures are drawn small)
+func _ready() -> void: if layer != Layer.TEXT: OrbFX.on(self).square(OrbFX.FLAME, "fire", Vector2.ZERO, .5, 0, 0, 0, 0)      # (nobody sees it: the graphics card gets it ready as the game opens, not at the first spell)
 func _process(_dt: float) -> void: queue_redraw()
 
 
@@ -44,6 +45,9 @@ static func _on_view(q: Dictionary) -> bool: return not Storeys.on() or Storeys.
 
 func _ground() -> void:
 	var t_now := Run.time
+	var fx := OrbFX.on(self)
+	for p in Run.PR: if p.get("form", "") == "orb" and p.get("look", "") == "": Shade.disc(self, Vector2(p.x + 4, p.y + 9), p.r + 3, .55)
+	for f in Run.FX: fx.ground(f)
 	for t in Run.TE:
 		if not _on_view(t): continue
 		var c := C(t.el)
@@ -116,11 +120,7 @@ func _ground() -> void:
 						var wv := sin(i * 1.9) * 9
 						draw_line(p - nrm * wv, p + d / n + nrm * wv, Color("#3f8a3a", fade), 3, true)
 						draw_circle(p + nrm * wv, 2.5, Color("#7fbf5a", fade))
-			"dust":
-				for i in 6:
-					var a := i * 1.05 + t_now * 1.2
-					var rr: float = z.r * (.2 + .4 * hh(i + 3))
-					draw_circle(at + Vector2(cos(a), sin(a)) * rr, z.r * (.35 + .25 * z.t / z.life), Color(220 / 255.0, 198 / 255.0, 140 / 255.0, .32 * fade))
+			"dust", "puff": fx.zone(z, t_now, false)
 			# left by the Trail rune (v0.69)
 			"embers":
 				draw_circle(at, z.r, Color(1, 110 / 255.0, 40 / 255.0, .16 * fade))
@@ -147,7 +147,7 @@ func _ground() -> void:
 					var p: Vector2 = at + Vector2(cos(a), sin(a)) * z.r * .85 * hh(i + 6)
 					var d := Vector2(cos(a * 3), sin(a * 3)) * 7
 					draw_colored_polygon(PackedVector2Array([p - d, p + Vector2(-d.y, d.x) * .4, p + d * 1.4]), Color(c.lightened(.2), .85 * fade))
-			"puff", "steam":
+			"steam":
 				for i in 8:
 					var ph := fmod(t_now * .5 + i / 8.0, 1.0)
 					var a := hh(i + 5) * TAU
@@ -165,6 +165,8 @@ func _ground() -> void:
 
 
 func _air() -> void:
+	var fx := OrbFX.on(self)
+	for z in Run.ZN: if z.kind in ["dust", "puff"] and _on_view(z): fx.zone(z, Run.time, true)
 	Natures.draw(self)
 	Foretell.draw(self)
 	for w in Run.WV:
@@ -192,8 +194,11 @@ func _air() -> void:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
 		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
-		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy))
+		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
+		if f.type in ["burst", "leap"]:
+			fx.top(f, Run.time)
+			continue
 		var a: float = f.t / f.life
 		var c := Color(f.c, f.c.a * a)
 		var ft: int = int(f.get("tier", 0))
@@ -250,10 +255,10 @@ const RIM := {"fire": "#d0202a", "steel": "#4d6f9e", "earth": "#7a4a20", "plant"
 static func rim(el: String) -> Color: return Color(RIM.get(el, "#ffffff"))
 
 
-## The spell called orb has a picture for each element (v0.158, assets/spells/fly-*): these look where they go, these turn on themselves
-## (how fast), and the rest, lit from above, never turn.
-const LOOKS := ["fire", "plant", "frost"]
-const SPINS := {"steel": 15.0, "wind": 13.0, "lightning": 5.0, "sand": 4.0}
+## The orbs that are something solid have a picture (assets/spells/fly-*): these look where they go, these turn on themselves (how fast).
+## The rest are effects (v0.160, OrbFX).
+const LOOKS := ["plant", "frost"]
+const SPINS := {"steel": 26.0, "earth": 7.0}
 static var _fly := {}
 
 
@@ -264,9 +269,11 @@ static func flying(el: String) -> Texture2D:
 	return _fly[el]
 
 
-static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float, form := "orb", way := Vector2.RIGHT) -> void:
+static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t: float, form := "orb", way := Vector2.RIGHT, gone := 999.0, xf := Transform2D.IDENTITY) -> void:
 	var c := C(el)
-	var pic := flying(el) if form == "orb" else null
+	var fx := form == "orb" and OrbFX.ELS.has(el)
+	var pic := flying(el) if fx and not OrbFX.on(ci).fly(at, r, el, tier, t, way, gone, xf) else null
+	if fx and pic == null and tier <= 0: return
 	if tier <= 0:
 		if pic != null:
 			ci.draw_circle(at, r + 7, Color(c, .22), true, -1, true)
@@ -286,7 +293,8 @@ static func orb(ci: CanvasItem, at: Vector2, r: float, el: String, tier: int, t:
 	if tier >= 2:
 		var pulse := .5 + .5 * sin(t * 10)
 		ci.draw_circle(at, r * (2.1 + .35 * pulse), Color(k, .18 + .12 * pulse))
-	if pic != null:
+	if fx and pic == null: pass      # (its rim follows its outline, OrbFX)
+	elif pic != null:
 		ci.draw_circle(at, r + 11, Color(c, .3), true, -1, true)
 		ci.draw_circle(at, r + 7.5, k, true, -1, true)
 		_orb_pic(ci, pic, at, r, el, way)
@@ -305,7 +313,7 @@ static func _orb_pic(ci: CanvasItem, pic: Texture2D, at: Vector2, r: float, el: 
 	# (in the menus this may be drawn inside a turned and scaled canvas: the turn is made here, corner by corner)
 	var pts := PackedVector2Array()
 	for q: Vector2 in [Vector2(-1, -1), Vector2(1, -1), Vector2(1, 1), Vector2(-1, 1)]: pts.append(at + q.rotated(turn) * s / 2)
-	ci.draw_polygon(pts, PackedColorArray([Color.WHITE]), PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), pic)
+	ci.draw_primitive(pts, PackedColorArray([Color.WHITE]), PackedVector2Array([Vector2(0, 0), Vector2(1, 0), Vector2(1, 1), Vector2(0, 1)]), pic)
 
 
 static func _tier_of(o: Dictionary) -> int:

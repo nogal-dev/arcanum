@@ -1,0 +1,307 @@
+shader_type canvas_item;
+render_mode unshaded;
+// Magic seen in the world, in flat tones and crisp edges (v0.160, docs/trampas.md; laid by world/orb_fx.gd). Many of them are painted in one go: each square says
+// which drawing it is and of which element in its UV (whole numbers, two apart), and how far on it is, its seed and how solid in its colour.
+uniform float t = 0.0;
+// fire, water, earth, wind, lightning, steel, plant, frost, sand, steam: the lightest, the middle, the darkest, and what a critical wears round it
+const vec3 PALE[10] = vec3[10](vec3(1.000, 0.941, 0.722), vec3(0.894, 0.969, 1.000), vec3(0.890, 0.765, 0.569), vec3(1.000, 1.000, 1.000), vec3(1.000, 0.984, 0.839), vec3(0.957, 0.976, 1.000), vec3(0.839, 0.941, 0.549), vec3(1.000, 1.000, 1.000), vec3(0.984, 0.914, 0.741), vec3(1.000, 1.000, 1.000));
+const vec3 MID[10] = vec3[10](vec3(1.000, 0.729, 0.271), vec3(0.247, 0.588, 0.918), vec3(0.690, 0.541, 0.341), vec3(0.725, 0.796, 0.827), vec3(1.000, 0.882, 0.290), vec3(0.706, 0.773, 0.839), vec3(0.373, 0.682, 0.227), vec3(0.663, 0.894, 1.000), vec3(0.863, 0.722, 0.467), vec3(0.941, 0.851, 0.835));
+const vec3 DARK[10] = vec3[10](vec3(0.941, 0.400, 0.165), vec3(0.122, 0.341, 0.675), vec3(0.427, 0.310, 0.192), vec3(0.514, 0.600, 0.639), vec3(0.910, 0.635, 0.110), vec3(0.416, 0.490, 0.573), vec3(0.173, 0.392, 0.149), vec3(0.310, 0.663, 0.863), vec3(0.647, 0.498, 0.271), vec3(0.788, 0.635, 0.616));
+const vec3 RIM[10] = vec3[10](vec3(0.816, 0.125, 0.165), vec3(0.086, 0.251, 0.722), vec3(0.478, 0.290, 0.125), vec3(0.498, 0.812, 0.769), vec3(0.659, 0.486, 1.000), vec3(0.302, 0.435, 0.620), vec3(0.173, 0.541, 0.227), vec3(1.000, 1.000, 1.000), vec3(0.690, 0.478, 0.165), vec3(0.851, 0.439, 0.494));
+
+float h(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
+float n(vec2 q) {
+	vec2 i = floor(q), f = fract(q); f = f * f * (3.0 - 2.0 * f);
+	return mix(mix(h(i), h(i + vec2(1, 0)), f.x), mix(h(i + vec2(0, 1)), h(i + vec2(1, 1)), f.x), f.y);
+}
+float fbm(vec2 q) { return n(q) * .55 + n(q * 2.1 + 7.0) * .3 + n(q * 4.3 + 3.0) * .15; }
+
+
+// fire's own five colours, the same as its icon's
+vec4 tones(vec3 edge, float k) {
+	if (k > .78) return vec4(1.0, .94, .72, 1.0);
+	if (k > .56) return vec4(1.0, .73, .27, 1.0);
+	if (k > .34) return vec4(.98, .46, .16, 1.0);
+	if (k > .16) return vec4(edge, 1.0);
+	if (k > .09) return vec4(.22, .06, .05, .95);
+	return vec4(0.0);
+}
+
+// the orb of fire, flying to the right with its tail
+vec4 flame(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	vec2 c = q - vec2(.55, 0.0);
+	float back = max(-c.x, 0.0);
+	float wob = (fbm(vec2(q.x * 3.0 + t * 7.0, q.y * 4.0 + seed)) - .5);
+	c.y += wob * back * .55;
+	float w = .30 * (1.0 - back / 1.5);
+	float body = 1.0 - length(vec2(c.x > 0.0 ? c.x : c.x * .22, c.y * (.30 / max(w, .02)))) / .30;
+	float eat = fbm(vec2(q.x * 5.0 + t * 11.0, q.y * 7.0)) * back * 1.15;
+	return tones(cr, clamp(body * 1.1 - eat, 0.0, 1.0));
+}
+
+// its burst: p from 0 to 1
+vec4 blast(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	float a = atan(q.y, q.x);
+	float r = .92 * (1.0 - pow(1.0 - clamp(p * 2.2, 0.0, 1.0), 3.0));
+	vec2 dir = q / max(d, .001);
+	float edge = fbm(dir * 2.6 + vec2(seed, p * 1.5)) * .55 + fbm(q * 5.0 - dir * p * 4.0 + seed) * .45;
+	float body = 1.0 - d / max(r * (.62 + edge * .62), .001);
+	float hot = clamp(body * 2.6, 0.0, 1.0) * (1.25 - p * 1.35) + (edge - .5) * .35;
+	// it opens from the middle as it dies, and what is left is torn smoke
+	float hole = smoothstep(.0, .25, d - (p - .38) * 1.7 + (edge - .5) * .7);
+	float on = step(.0, body) * step(.5, hole);
+	vec4 c = tones(cr, clamp(hot, .10, 1.0));
+	if (hot < .16) c = vec4(.17, .13, .13, .62 * (1.0 - p));
+	c.a *= on;
+	// a flash at the very start
+	if (p < .10 && d < r * .9) c = vec4(1.0, .97, .86, 1.0);
+	return c;
+}
+
+// a small tornado seen from above
+vec4 whirl(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	vec4 c = vec4(0.0);
+	// thin threads of air wound round a funnel that sways: the higher, the wider and the clearer
+	for (int i = 0; i < 16; i++) {
+		float f = float(i) / 15.0;
+		vec2 mid = vec2(sin(t * 3.0 - f * 3.4), cos(t * 2.3 - f * 3.0)) * .17 * f;
+		vec2 v = (q - mid) * vec2(1.0 + .08 * sin(f * 9.0 + t * 4.0), 1.0);
+		float r = length(v), a = atan(v.y, v.x);
+		float s1 = h(vec2(float(i), 3.0));
+		// each thread is an arc of its own length, that winds inward behind its head
+		float at_ = fract((a + s1 * 6.28 + t * (15.0 - 7.0 * f)) / 6.28318);
+		float len = .45 + .35 * h(vec2(float(i), 8.0));
+		float R = (.05 + .68 * f) * (.86 + .14 * at_ / len) + .012 * sin(a * 3.0 + t * 9.0);
+		float th = (.012 + .030 * f) * sin(3.14159 * clamp(at_ / len, 0.0, 1.0));
+		float k = step(abs(r - R), th) * step(at_, len);
+		if (k > 0.0) c = vec4(mix(vec3(.60, .62, .60), vec3(.97, .99, 1.0), f), .95 - .15 * f);
+		else if (r < R && c.a < .30) c = vec4(.80, .86, .88, c.a + .022);
+	}
+	// the dust it lifts
+	float d = length(q), a = atan(q.y, q.x);
+	float dust = fbm(vec2(cos(a - t * 2.5), sin(a - t * 2.5)) * 2.2 + d * 3.0 - t);
+	if (c.a < .4 && d > .25 && d < .92 && dust > .60) c = vec4(.70, .63, .50, .5);
+	return c;
+}
+
+// the orb of water
+vec4 drop(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	// a drop of water in the air: a skin that trembles, its light and its shade
+	float a = atan(q.y, q.x), d = length(q);
+	float R = .52 + .045 * sin(a * 3.0 + t * 17.0) + .03 * sin(a * 5.0 - t * 23.0) + max(-q.x, 0.0) * .22 * (1.0 - smoothstep(.0, .5, abs(q.y)));
+	vec4 c = vec4(0.0);
+	if (d < R) {
+		c = cb;
+		if (length(q - vec2(-.10, -.12)) > R * .86) c = cc;
+		if (length(q - vec2(.10, -.14) - .02 * sin(t * 13.0)) < R * .46) c = mix(cb, ca, .45);
+		if (length(q - vec2(.16, -.22)) < R * .19) c = ca;
+		if (d > R - .055) c = vec4(cc.rgb * .55, 1.0);
+	}
+	return c;
+}
+
+// a sheet of water thrown on from the left edge
+vec4 fan(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	// a sheet of water thrown forward from the left edge, in a fan that tears into drops
+	vec2 v = q + vec2(.92, 0.0);
+	float d = length(v), a = atan(v.y, v.x);
+	float reach = 1.75 * (1.0 - pow(1.0 - clamp(p * 1.5, 0.0, 1.0), 2.5));
+	float fing = fbm(vec2(a * 5.0 + seed, 1.0)) * .7 + fbm(vec2(a * 14.0, d * 2.0 - p * 3.0)) * .5;
+	float front = reach * (.55 + fing * .62) * (1.0 - abs(a) * .55);
+	float tail = 1.95 * smoothstep(.18, 1.0, p) * (.75 + .5 * fbm(vec2(a * 9.0, 4.0)));
+	float hole = step(.40 + p * .24, fbm(v * 6.0 - vec2(p * 5.0, 0.0)) + .32 * (1.0 - p));
+	vec4 c = vec4(0.0);
+	if (abs(a) < .62 && d < front && d > tail && hole > 0.0) {
+		c = cb;
+		if (d > front - .13) c = ca;
+		else if (fbm(vec2(a * 16.0, d * 2.5 - p * 6.0)) > .56) c = mix(cb, ca, .5);
+		else if (d < tail + .16) c = cc;
+		c.a = .92;
+	}
+	return c;
+}
+
+// a puff that swells, tears and goes
+vec4 puff(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	// a puff in three flat tones: it swells, tears and goes
+	// (round lumps of different sizes, each on its own way out)
+	float grow = 1.0 - pow(1.0 - clamp(p * 1.7, 0.0, 1.0), 3.0);
+	float body = -1.0, high = 0.0, sum = 0.0;
+	float grain = (fbm(q * 6.0 + seed) - .5) * .07;
+	for (int i = 0; i < 13; i++) {
+		float f = float(i);
+		float a = f * 2.4 + h(vec2(f, seed)) * 1.1;
+		float far = (i == 0 ? 0.0 : .22 + .36 * h(vec2(f, seed + 4.0))) * grow * (1.0 + .25 * p);
+		float R = (.20 + .13 * h(vec2(f, seed + 9.0))) * grow * (1.0 - .55 * p * h(vec2(f, seed + 2.0)));
+		vec2 v = q - vec2(cos(a), sin(a)) * far;
+		float k = R - length(v) + grain;
+		body = max(body, k);
+		float w8 = exp(k * 16.0);
+		sum += w8;
+		high += w8 * (-v.y - v.x * .5) / max(R, .01);
+	}
+	high = high / sum + (fbm(q * 4.0 + seed) - .5) * .5;
+	float eat = fbm(q * 5.0 + seed + p) + .12 - p * p * .95;
+	vec4 c = vec4(0.0);
+	if (body > 0.0 && eat > 0.0) {
+		c = high > .38 ? ca : high > -.35 ? cb : cc;
+		if (body < .022) c = cc;
+		c.a = thick * (1.0 - smoothstep(.6, 1.0, p));
+	}
+	return c;
+}
+
+// the blow of the orb of wind, going to the right
+vec4 gust(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+vec4 c = vec4(0.0);
+float d = length(q), a = atan(q.y, q.x);
+float ahead = .5 + .5 * cos(a);
+// a wall of squeezed air goes out in front, and what is left of the blow all round
+for (int i = 0; i < 4; i++) {
+	float f = float(i);
+	float k = clamp(p * 1.5 - f * .13, 0.0, 1.0);
+	float R = (1.0 - pow(1.0 - k, 2.6)) * mix(.55, .97, ahead * ahead) * (1.0 - f * .10);
+	float gap = i == 0 ? 1.0 : smoothstep(-.35, .5, sin(a * (2.0 + f) + f * 2.3 + seed));
+	float th = min(.15, d * .3) * mix(.10, 1.0, ahead * ahead) * gap * (1.0 - k * k) * step(.01, k);
+	if (d < R && d > R - th) c = vec4(i == 0 ? ca.rgb : mix(cb.rgb, ca.rgb, .75 - f * .25), .96);
+	if (i == 0 && d < R && d > R - .022 && k < .93) c = vec4(cc.rgb, .9 * ahead);
+}
+return c;
+}
+
+// the orb of sand
+vec4 grains(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+// loose grains that whirl, and those it drops behind
+vec4 c = vec4(0.0);
+float d = length(q);
+float a = atan(q.y, q.x) + t * 9.0 + d * 3.0;
+vec2 w = vec2(cos(a), sin(a)) * d;
+float b = fbm(w * 3.2 + seed);
+if (d < .40 + (b - .5) * .3) c = b > .56 ? ca : b > .42 ? cb : cc;
+for (int i = 0; i < 26; i++) {
+	float f = float(i);
+	float s1 = h(vec2(f, 2.0)), s2 = h(vec2(f, 5.0));
+	vec2 at;
+	float r = .035 + .045 * s2;
+	if (i < 16) at = vec2(cos(f * 2.4 - t * (9.0 + 4.0 * s1)), sin(f * 2.4 - t * (9.0 + 4.0 * s1))) * (.40 + .22 * s1);
+	else { float g = fract(t * 2.4 + s1); at = vec2(-.35 - g * .62, (s2 - .5) * (.5 + .5 * g)); r *= 1.3 - g; }
+	if (length(q - at) < r) c = s2 > .6 ? ca : s2 > .25 ? cb : cc;
+}
+return c;
+}
+
+// the orb of steam
+vec4 boil(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+// soft lumps that boil, and shreds left behind
+vec4 c = vec4(0.0);
+float body = -1.0, high = 0.0;
+for (int i = 0; i < 9; i++) {
+	float f = float(i);
+	float g = fract(t * 1.6 + f / 9.0);
+	float s1 = h(vec2(f, seed));
+	vec2 at = i < 5 ? vec2(cos(f * 1.257 + t * 2.0), sin(f * 1.257 + t * 2.0)) * .22 + vec2(.1, 0.0) : vec2(-.15 - g * .7, (s1 - .5) * .5);
+	float r = i < 5 ? .30 + .05 * sin(t * 9.0 + f * 2.0) : .22 * (1.0 - g);
+	float k = r - length(q - at);
+	if (k > body) { body = k; high = (-(q.y - at.y) - (q.x - at.x) * .5) / max(r, .01); }
+}
+if (body > 0.0) { c = high > .2 ? ca : high > -.45 ? cb : cc; if (body < .035) c = cc; c.a = .92; }
+return c;
+}
+
+vec4 cloud(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+// hot steam on the spot: lumps that come up, swell and are gone, one after another. p: how much of its time has passed
+float body = -1.0, high = 0.0, sum = 0.0;
+float grain = fbm(q * 5.0 + seed) - .5;
+for (int i = 0; i < 20; i++) {
+	float f = float(i);
+	float g = fract(t * .75 + h(vec2(f, seed)));
+	float a = f * 2.4 + seed;
+	vec2 at = vec2(cos(a), sin(a)) * sqrt((f + .5) / 20.0) * .72 * min(1.0, .4 + p * 5.0) + vec2(.06, -.16) * g;
+	float r = (.17 + .12 * h(vec2(f, 3.0))) * sin(3.14159 * pow(g, .6)) * min(1.0, .3 + p * 6.0);
+	float k = r - length(q - at) + grain * .06;
+	body = max(body, k);
+	float w8 = exp(k * 18.0);
+	sum += w8;
+	high += w8 * (-(q.y - at.y) - (q.x - at.x) * .5) / max(r, .02);
+}
+vec4 c = vec4(0.0);
+high /= sum;
+if (body > 0.0) {
+	c = high > .25 ? ca : high > -.45 ? cb : cc;
+	if (body < .018) c = cc;
+	c.a = thick * (1.0 - smoothstep(.75, 1.0, p));
+}
+return c;
+}
+
+vec4 swirl(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+// sand that goes round: no cloud, but grains by the hundred over thin sheets of dust. p: how much of its time has passed
+float d = length(q), a = atan(q.y, q.x);
+vec4 c = vec4(0.0);
+float out_ = .97 * (1.0 - pow(1.0 - clamp(p * 6.0, 0.0, 1.0), 3.0));
+float left = 1.0 - smoothstep(.55, 1.0, p);
+if (d > out_) return c;
+float turn = a + d * 3.6 - t * 3.0;
+float sheet = fbm(vec2(cos(turn), sin(turn)) * 1.7 + vec2(d * 2.6, seed));
+if (sheet > .50 + d * .10) c = vec4(cb.rgb, .34 * left);
+if (sheet > .60 + d * .10) c = vec4(cb.rgb, .60 * left);
+for (int j = 0; j < 2; j++) {
+	float many = 13.0 + float(j) * 5.0;
+	float ring = floor(d * many);
+	float n_ = max(3.0, floor(ring * 3.4));
+	float s = a / 6.28318 + .5 - t * (.55 - .30 * d) - ring * .137 + float(j) * .31;
+	float cell = floor(fract(s) * n_);
+	float r1 = h(vec2(cell + float(j) * 40.0, ring + seed)), r2 = h(vec2(ring + 7.0, cell + seed));
+	vec2 in_ = vec2((fract(fract(s) * n_) - .5) * 6.28318 * d / n_, (fract(d * many) - .5) / many);
+	float size = (.007 + .026 * r2 * r2) * (.5 + .5 * left);
+	if (r1 < .55 * left * (1.15 - d * .5) && length(in_ * vec2(.55, 1.0)) < size) c = vec4(r2 > .78 ? ca.rgb : r2 > .34 ? cb.rgb : cc.rgb, 1.0);
+}
+return c;
+}
+
+vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	if (what == 0) return flame(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 1) return blast(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 2) return whirl(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 3) return drop(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 4) return fan(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 5) return puff(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 6) return gust(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 7) return grains(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 8) return boil(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 9) return cloud(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 10) return swirl(q, p, seed, ca, cb, cc, cr, thick);
+	return vec4(0.0);
+}
+
+void fragment() {
+	ivec2 id = ivec2(floor(UV / 2.0));
+	vec2 q = (UV - vec2(id) * 2.0 - .5) * 2.0 - 1.0;
+	int el = id.y / 2;
+	bool crit = id.y - el * 2 == 1;
+	vec4 say = COLOR;
+	float seed = floor(say.g * 255.0 + .5) * .37;
+	vec3 cr = crit ? RIM[el] : vec3(.76, .19, .10);
+	vec4 ca = vec4(PALE[el], 1.0), cb = vec4(MID[el], 1.0), cc = vec4(crit ? RIM[el] : DARK[el], 1.0);
+	// four looks at each point, so that the edges are clean; and a critical in the air has eight more round it, for a rim that follows its outline
+	// (all from one place: written twice, the graphics card takes seconds to get it ready)
+	vec2 dx = dFdx(q) * .25, dy = dFdy(q) * .25;
+	vec4 c = vec4(0.0);
+	bool rim = crit && (id.x == 0 || id.x == 3 || id.x == 7 || id.x == 8);
+	for (int i = 0; i < 12; i++) {
+		vec2 off;
+		if (i < 4) off = dx * (i < 2 ? -1.0 : 1.0) * (i == 0 || i == 3 ? 1.4 : .6) + dy * (i == 0 || i == 2 ? -1.0 : 1.0);
+		else {
+			if (!rim || c.a > 2.4) break;
+			off = vec2(cos(float(i) * .7854), sin(float(i) * .7854)) * .10;
+		}
+		vec4 s = paint(id.x, q + off, say.r, seed, ca, cb, cc, cr, say.b);
+		if (i < 4) c += vec4(s.rgb * s.a, s.a);
+		else if (s.a > .4) { c = vec4(RIM[el], 1.0) * 4.0; break; }
+	}
+	c *= .25;
+	c.rgb /= max(c.a, .001);
+	if (crit && id.x == 2) c.rgb = mix(c.rgb, RIM[el], .6);
+	COLOR = vec4(c.rgb, c.a * say.a);
+}

@@ -679,9 +679,8 @@ class Show:
 			var q := (t - StartData.RAISE) / fly
 			var from := MAGE + Vector2(44, 0)
 			var p := from.lerp(AT[0] - Vector2(16, 0), q)
-			for i in 5: draw_circle(p - Vector2(9 * (i + 1), 0), sig.r * (1 - i * .17), Color(c, .28 - i * .05), true, -1, true)
-			Effects.orb(self, p, sig.r, el, 0, _t)
-		if seen >= 0: _burst(seen, c, sig)
+			Effects.orb(self, p, sig.r, el, 0, _t, "orb", Vector2.RIGHT, p.x - from.x, Transform2D(0, Vector2.ONE * s, 0, Vector2.ZERO))
+		if seen >= 0: _burst(seen, sig)
 		draw_set_transform(Vector2.ZERO)
 
 	func _dummy(p: Vector2, flash: float) -> void:
@@ -695,32 +694,11 @@ class Show:
 		draw_arc(p, 9, 0, TAU, 24, Color("#8a4a2c"), 2.4, true)
 
 	## The burst itself, over everything.
-	func _burst(t: float, c: Color, sig: Dictionary) -> void:
+	func _burst(t: float, sig: Dictionary) -> void:
 		var p: Vector2 = AT[0]
-		var a := clampf(1 - t / .45, 0, 1)
-		if a <= 0: return
-		match el:
-			"fire":
-				var r: float = sig.splash * (1 - pow(1 - minf(1, t / .22), 3))
-				draw_circle(p, r, Color(c, .4 * a), true, -1, true)
-				draw_circle(p, r * .55, Color(1, .85, .5, .5 * a), true, -1, true)
-				draw_arc(p, r, 0, TAU, 48, Color(c.lightened(.3), a), 4, true)
-			"water":
-				var r: float = sig.cone * .8 * minf(1, t / .25)
-				var pts := PackedVector2Array([p])
-				for i in 13: pts.append(p + Vector2.from_angle(lerpf(-.55, .55, i / 12.0)) * maxf(1, r))
-				draw_colored_polygon(pts, Color(c, .35 * a))
-				for i in 14: draw_circle(p + Vector2.from_angle(lerpf(-.5, .5, fmod(i * .37, 1))) * r * (.4 + .6 * fmod(i * .61, 1)), 3.5, Color(c.lightened(.35), a), true, -1, true)
-			"wind":
-				for i in 5:
-					var y := (i - 2) * 9.0
-					draw_line(p + Vector2(t * 170 - 20, y), p + Vector2(t * 170 + 22 - absf(y) * .5, y), Color(c, .8 * a), 2.4, true)
-				draw_arc(p, 14 + 60 * t, -1.1, 1.1, 20, Color(c, a), 3, true)
-			"earth":
-				for i in 9:
-					var d := Vector2.from_angle(PI + lerpf(-1.3, 1.3, i / 8.0))
-					draw_circle(p + d * (10 + 80 * t), 5 - 3 * t, Color(c.darkened(.1 * (i % 3)), a), true, -1, true)
-				draw_arc(p, 12 + 60 * t, 0, TAU, 32, Color(c, .7 * a), 4, true)
+		if t >= OrbFX.LASTS[el]: return
+		OrbFX.on(self).at_time({"el": el, "life": OrbFX.LASTS[el], "r": maxf(sig.splash, sig.get("cone", 0.0)) if el in ["fire", "water"] else 0.0, "ang": 0.0, "k": 1.0, "tier": 0, "seed": 3}, p, t, _t,
+				Transform2D(0, Vector2.ONE * Kit.S, 0, Vector2.ZERO))
 
 	## What it leaves on them: burning, dazed, soaked.
 	func _after(i: int, p: Vector2, t: float, c: Color) -> void:
