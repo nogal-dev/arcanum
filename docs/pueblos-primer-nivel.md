@@ -1,6 +1,6 @@
-# Tus dos pueblos: los dos primeros niveles (28 de diciembre)
+# Tus dos pueblos: los tres primeros niveles (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, aprobada al cerrar el nivel. El segundo nivel, aprobado con cambios. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, aprobada al cerrar el nivel. El segundo nivel, aprobado, con sus parejas repasadas una a una. El tercero, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
 
@@ -161,7 +161,7 @@ A la mañana siguiente Oswin clava el primer poste de una casa. **Es una Guarida
 - **Los dos de una pareja cuestan lo mismo.** Nunca uno mejor y más caro. Pagas el oro, tienes el material que pide y eliges.
 - **Aquí se decide lo de la plaza,** y algo parecido en el pueblo oscuro.
 
-Lo que sigue es de Claude, **aprobado por el dueño** con sus cambios (28 de diciembre), menos lo marcado como propuesta.
+Lo que sigue es de Claude, **aprobado por el dueño** con sus cambios (28 de diciembre).
 
 **Cada obra pide 100 coronas y que te llegue madera.** La madera es un suministro (`asentamiento.md`): no se cuenta ni se gasta, llega o no llega. A la luz se la mandan los leñadores del este. Al oscuro le llega de noche por el río: los árboles de alrededor no se cortan, que son los que os tapan. La piedra es del tercer nivel.
 
@@ -206,18 +206,17 @@ Marga quiere el estanque, y uno al que vendieron ahí, el corro. Cora quiere la 
 | | Uno | Otro |
 |---|---|---|
 | **Luz** | **Los baños:** 20 más de maná máximo | **El zapatero:** corres un 10 % más rápido cuando no peleas |
-| **Oscuridad** | **El alambique:** una poción buena al día, de vida o de maná | **La cuba de ceniza** (propuesta): sales untado de una pasta, y lo que te frena, te hiela o te sujeta dura un tercio menos |
+| **Oscuridad** | **El alambique:** una poción buena al día, de vida o de maná | **La cuba de ceniza:** sales untado de una pasta, y lo que te frena, te hiela o te sujeta dura un tercio menos |
 
 **3. La defensa.** Se nota en todos los asaltos. **En este nivel, las dos de cada pareja pegan** (dueño); las que retrasan, sujetan o estrechan el paso van en el tercero.
 
 | | Uno | Otro |
 |---|---|---|
-| **Luz** | **La torre de la ballesta:** un puesto más, que pega de lejos y de uno en uno | **Los calderos de Marga** (propuesta): agua hirviendo desde encima de la puerta, a todos los que lleguen a ella, y tardan un rato en volver a hervir |
-| **Oscuridad** | **Las rocas colgadas:** caen cuesta abajo sobre el paso, una vez por asalto | **Los troncos colgados** (propuesta): dos troncos con cuerdas que barren el paso cada pocos segundos. Pegan menos que las rocas, pero todo el asalto |
+| **Luz** | **La torre de la ballesta:** un puesto más, que pega de lejos y de uno en uno | **Los calderos de Marga:** agua hirviendo desde encima de la puerta, a todos los que lleguen a ella, y tardan un rato en volver a hervir |
+| **Oscuridad** | **Las rocas colgadas:** caen cuesta abajo sobre el paso, una vez por asalto | **Los troncos colgados:** dos troncos con cuerdas que barren el paso cada pocos segundos. Pegan menos que las rocas, pero todo el asalto |
 
 - **Las rocas, sin tener que estar pendiente** (dueño: que alguien avise, y que más adelante puedan caer solas). Propuesta: arriba hay un vecino que grita «¡Ahora!» cuando hay muchos debajo, y las suelta en cuanto le contestas, estés donde estés. Desde el tercer nivel las tira él solo cuando se junta bastante gente, y puede volver a cargarlas.
-- **Para el tercer nivel del pueblo oscuro** (dueño): **la tintorería,** con una capa por la que las criaturas te notan desde la mitad de lejos, que aquí era demasiado fuerte; y **la perrera,** que le pega más a los malos. Además, unos perros ladrando no valen mientras el pueblo se esconde (Claude).
-- **Defensas que no pegan, para el tercer nivel** (dueño: el camino falso; lo demás, propuesta): en el oscuro, **el camino falso,** por el que una parte se pierde en el bosque y llega más tarde, o **la perrera,** que sujeta a los que se cuelan. En la luz, **los carros atravesados,** que obligan a pasar por un solo hueco; falta su pareja.
+- **Pasan al tercer nivel** (dueño): la tintorería, la perrera y el camino falso.
 - **Lo que no eliges no llega más adelante.** Es lo que hace distinto cada pueblo.
 - **Se puede cambiar** pagando otra vez lo mismo, para que nadie se quede atado a algo que no le gusta.
 - **Nada de esto te da más daño a ti.**
@@ -225,6 +224,58 @@ Marga quiere el estanque, y uno al que vendieron ahí, el corro. Cora quiere la 
 ### Cómo acaba
 
 Con lo de siempre construido, las tres parejas elegidas y el enemigo decidido, llega el **primer asalto:** un frente y dos personas en sus puestos. En la luz vuelve el jefe, por el norte. En la oscuridad, una patrulla que sí encuentra la entrada. Ganarlo es lo último de este nivel; **Villa** o **Fortaleza** llega más tarde, hacia Maestro en tu torre.
+
+## El tercer nivel: Villa y Fortaleza
+
+**Propuesta de Claude, sin aprobar,** salvo lo que se indica. Llega hacia Maestro en tu torre, con el primer asalto ganado. Aquí se pelean el segundo asalto, por dos lados, y el del final, por tres.
+
+**Cada obra pide 200 coronas y que te llegue piedra.** A la luz se la manda la cantera; en el oscuro es la parte del jefe de los bandidos, o la cuadrilla de huesos del nigromante (`asentamiento.md`).
+
+### Lo primero, al subir
+
+**Lo que taponaba se convierte en plaza.** En el oscuro, la de las Zarzas (dueño; `zona-horca-misiones.md`). En la luz, la del puente, hecha con lo que quitaste del camino: bancos de aquellos bloques, suelo de aquella grava o una verja con aquellas cuñas. Lo que sirvió de defensa sigue sirviendo.
+
+**Tu torre te pide a uno de tus vecinos** (ya en `gremios-historias.md`). Es la decisión de este nivel, y la misma en los dos: en la luz, Edric te manda encerrar a uno que no ha hecho nada; en la oscuridad, Noctis pide a alguien para la sala de los que pagan. **Lo entregas,** y el pueblo entero sabe lo que vale tu palabra; **lo escondes,** y hay que hacerlo bien; o **te plantas,** y tu torre lo recuerda. Quien no tenga torre lo vive igual: vienen a buscar a uno, y decides si abres la puerta.
+
+### Lo que tendrás siempre
+
+| | Villa (luz) | Fortaleza (oscuridad) |
+|---|---|---|
+| **La muralla y el foso,** tu obra con magia, sin oro | De tierra, planta o acero; con agua, brasas o hielo | Igual, y en la cuesta |
+| **La escuela** | Chicos con el don | Los que echaron de la Orden |
+| **El puerto** | En el golfo | Un embarcadero tapado, en el río |
+| **El banco de trabajo** | Para hacer herramientas sin ir a la capital | Igual |
+| **Tu casa,** sin pagar | Un balcón bajo, sobre la plaza | El segundo piso, con la terraza |
+
+### Lo que eliges
+
+**1. El mercado,** que ahora es una plaza de verdad y para el lado del norte.
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz** | **Los toldos:** les cortas las cuerdas y caen encima. Quien queda debajo no ve ni se mueve bien | **La acequia:** cruza la plaza, abres la compuerta y se los lleva hacia atrás |
+| **Oscuridad:** la feria | **El tablado:** tiene trampillas, y a quien esté encima le quitas el suelo | **Los espejos:** ven a varios como tú, y unos segundos atacan al que no es |
+
+**2. Para ti.** Más fuerte que en el segundo nivel, y también hasta que vuelves a dormir.
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz** | **La botica:** entre poción y poción esperas 5 segundos, y no 10 | **El patio de la fuente:** el maná te vuelve un 25 % más deprisa |
+| **Oscuridad** | **La tintorería** (dueño): una capa con la que las criaturas te notan desde la mitad de lejos | **La sangría:** cada enemigo que cae te devuelve 4 de vida |
+
+**3. La defensa.** Aquí van las que no pegan (dueño).
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz** | **Los carros atravesados:** quien se cuela tiene que pasar por un solo hueco, todos juntos | **El puente que se levanta:** una vez por asalto, por el sur no entra nadie en medio minuto |
+| **Oscuridad** | **El camino falso** (dueño): una parte se pierde en el bosque y llega más tarde | **La perrera** (dueño): los perros sujetan a los que se cuelan |
+
+- **Lo del segundo nivel sigue ahí,** y mejora solo: las rocas ya las tira el vecino cuando hay bastante gente debajo, y puede volver a cargarlas.
+- **Los calderos, la ballesta, los troncos y las rocas pasan a la puerta nueva,** porque la muralla se ha ido más lejos.
+
+### Cómo acaba
+
+Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, llega el **segundo asalto.** Ganado ese, el pueblo está listo para el del final, que no depende del pueblo sino de la historia de tu torre. Después de él, **Ciudad.**
 
 ## Comprobado
 
