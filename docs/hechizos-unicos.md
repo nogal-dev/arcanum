@@ -69,6 +69,8 @@ Cómo funcionan (aprobado por el dueño el 28 de diciembre):
 Efectos que ya se han hablado y no cupieron en su forma. No está decidido ninguno:
 
 - **Planta:** las raíces que lanzan (arriba).
+- **Veneno (dueño, 28 de diciembre):** no había nada de veneno, y quiere al menos un único de planta que envenene, además del aura si se aprueba (`auras.md`).
+- **Sangrar (dueño, quizá):** uno de acero. Idea de Claude: la sangre lleva hierro, y tú se lo sacas; de cada herida sale una cuchilla. Solo con los de carne.
 - **Luz:** la rendija, una línea finísima que se abre como una puerta entornada. O el anillo que salta de enemigo en enemigo.
 - **Oscuridad:** la sombra que le muerde cuando ataca. O **Titiritero**, un nombre que al dueño le encantó y que pide un hechizo: manejar a un enemigo con hilos.
 

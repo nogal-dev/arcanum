@@ -1,6 +1,6 @@
 # Las auras, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin montar.** Aprobada la de tierra; la de fuego gusta, con el dibujo cambiado; agua y viento, corregidas con lo que dijo el dueño; las demás, por ver. Los nombres vienen después de los efectos.
+**Sin montar.** Aprobadas fuego, agua, tierra, viento, rayo y acero, con los cambios del dueño. Planta y hielo, rehechas y sin aprobar. Arena, vapor, luz y oscuridad, por ver. Los nombres vienen después de los efectos.
 
 ![Boceto](auras.png)
 
@@ -20,14 +20,14 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 | **Viento** | Un huracán, y tú en el ojo. Pegado al ojo gira rapidísimo; hacia fuera, cada vez más despacio. | Los lleva dando vueltas. Si topan con una roca, chocan. Al soltar, cada uno sale disparado hacia donde iba. | 75 por segundo en el muro. Choque medio al girar, y fuerte al soltarlos. | Arrímate a una roca, o pon tú una, y suelta a tiempo. |
 | **Rayo** | El aire zumba y saltan chispitas. A todos se les eriza el pelo. | Cada casilla que se mueva un enemigo le cuesta un chispazo. Da igual que ande o que lo empujes tú. | 20 por segundo, y 30 por casilla. | Mantienes el aura, y con otro hechizo los empujas. |
 | **Acero** | Un charco de hierro líquido, negro y brillante, que se eriza en púas, como un imán con limaduras. | Las púas se estiran todas hacia el que tengas más cerca. Si hay más, se reparten, hasta entre tres. | 120 por segundo a uno solo. Entre tres, 45 a cada uno. | Te pegas al más duro. |
-| **Planta** | Crece hierba por donde pisas, y detrás de ti se abren flores con dientes. | Cada segundo brota una flor que muerde a quien pase cerca. Se quedan seis segundos donde nacen, hasta cinco. | 30 por segundo a tu lado, y 30 por segundo cada flor. | Andas alrededor de ellos y los dejas rodeados. |
-| **Hielo** | Una ventisca pequeña que va contigo. El suelo se pone blanco. | Quien se quede quieto un segundo y medio dentro, se congela. Y para pegarte, tienen que pararse. | 45 por segundo. Congelado, un segundo y medio. | Los dejas venir, y los rematas helados. |
+| **Planta** | Un corro de setas moradas brota a tu alrededor y echa un humo verde de esporas. | Veneno. Cada segundo que respiran es una dosis, y les salen manchas verdes. Al salir, el veneno sigue dentro. | 15 por segundo cada dosis, hasta seis: 90. Fuera se les va una por segundo. | Entras, los dejas respirar, y te vas. |
+| **Hielo** | Una ventisca espesa, y dentro van quedando estatuas de hielo iguales que tú. | Cada dos segundos dejas una estatua donde estás, hasta tres. Atacan a la que tengan más cerca, y al romperla les estalla. | 45 por segundo, y 80 cada estatua al estallar. | Andas entre ellas, y que se equivoquen. |
 | **Arena** | Todo se seca. Se agrietan como barro al sol, y de ellos salen hilos dorados hacia ti. | Les quita el agua y te la da en maná. Y secos arden mejor: tu fuego les dura el doble. | 50 por segundo. Con tres dentro sale gratis; con cinco, ganas maná. | Te metes donde haya más. |
 | **Vapor** | Te sale vapor de la piel y los hombros, a bufidos cada vez más seguidos, como una locomotora. | Te acelera a ti: tus otros hechizos se recargan hasta el doble de rápido. Tarda tres segundos en coger ritmo. | 35 por segundo, solo a los pegados a ti. | La mantienes, y no paras de lanzar lo demás. |
 | **Luz** | Un círculo de luz de día que late. Cada llama que hayas dejado abre el suyo, más pequeño. | Cada latido sale de ti y lo repiten tus llamas, estén donde estén. Y va dejando llamas nuevas. | 50 por segundo en el tuyo, y 25 en el de cada llama. | Llenas el sitio de llamas, y es todo tuyo. |
 | **Oscuridad** | Tu sombra se derrama como un charco negro, y en ella se abren bocas. | Muerde a quien la pisa, y te cura. Si no hay nadie dentro, tiene hambre igual: te muerde a ti. | 80 por segundo. Te cura un 1 % por segundo, o te quita un 3 %. | Siempre con alguien cerca. Suéltala a tiempo. |
 
-**Hielo y rayo son opuestos a propósito:** con el rayo, a quien se mueve le va mal; con el hielo, a quien se para.
+**Cambiadas el 28 de diciembre:** la de planta eran flores que mordían, y no convencían al dueño, que echaba de menos el veneno; la de hielo congelaba a quien se quedara quieto, que era la canalización de hielo puesta en círculo.
 
 ## A los que vuelan
 
@@ -37,9 +37,8 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 |---|---|
 | Agua | Ni el lago ni el chapuzón les hacen nada. El pez sí, y los tira al agua dos segundos |
 | Viento | Los arrastra el doble: no tienen dónde agarrarse |
-| Hielo | Si se congelan, caen al suelo |
 | Oscuridad | Las bocas les muerden la sombra que tienen debajo, y les duele igual |
-| Las demás | Igual que a cualquiera: las púas se estiran, las flores saltan, las piedras les caen encima |
+| Las demás | Igual que a cualquiera: las púas se estiran, respiran las esporas, las piedras les caen encima |
 
 **Cómo se avisa:** la descripción del hechizo dice solo la excepción («A los que vuelan solo les da el pez»), el bestiario ya dice quién vuela, y en el suelo se ve su sombra separada del cuerpo. Hay que mirarlo igual en las demás formas que van por el suelo.
 
@@ -54,8 +53,8 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
   - Élites, la mitad; a jefes no los mueve. Los proyectiles se tuercen, no vuelven: devolverlos es del escudo.
 - **Rayo:** como mucho 130 por segundo a cada uno, para que un empujón largo no lo sea todo. Los empujones de otros hechizos cuentan, los de tus compañeros también. Las esquivas y los saltos de los enemigos, también.
 - **Acero:** llega a dos casillas y media. No para golpes ni guarda nada para soltarlo: eso es de la órbita.
-- **Planta:** las flores nacen donde estabas hace un segundo; si no andas, nacen a tu alrededor. A cada enemigo le muerden tres como mucho.
-- **Hielo:** el tiempo parado se les acumula y se les va al moverse. Después de helarse, tres segundos sin poder helarse otra vez. Élites, la mitad de tiempo; a los jefes solo los frena.
+- **Planta (veneno, lo primero de veneno del juego):** casi no se nota mientras estás, y pega cuando te vas: seis segundos dentro son 90 por segundo al final, y unos 315 más ya fuera. Se ven las dosis en manchas sobre el enemigo. Las setas salen también si te quedas quieto, y van contigo: brotan por delante y se secan por detrás. No se suma con otro veneno: cuenta el que más dosis lleve. **Vale contra todos:** en la carne es veneno, y en la piedra, el hierro o las brasas, moho que se los come. Élites y jefes, igual, porque no les quita el control. La canalización de planta también acumula, pero revienta de golpe al soltar.
+- **Hielo (estatuas):** duran seis segundos y se deshacen solas, sin estallar. La primera sale al medio segundo. Quieto, salen a tu lado. Paran los golpes y los proyectiles de ellos, no tus hechizos. Al estallar da a una casilla y frena; no congela, que eso ya lo hacen casi todos los de hielo: lanza, nova, canalización, escudo, cadena, órbita y haz. **Son sólidas:** estrellar a alguien contra una también la rompe, con su choque y su estallido (`choques.md`). A los élites los engañan la mitad de las veces; a los jefes no, pero les estallan igual. El escudo de vapor perfecto deja también una silueta, pero una, y solo si bloqueas a tiempo.
 - **Arena:** gasta 17 de maná por segundo y devuelve seis por cada uno que tengas dentro, hasta cinco. Los de piedra o hierro no tienen agua: les hace daño, pero no dan maná. Lo de secos no sube el daño del fuego por golpe, solo lo que dura.
 - **Vapor:** no se acelera a sí misma ni acorta esquivas ni pociones. Al soltarla, el ritmo se pierde en dos segundos. Por eso hace el daño más bajo de todas.
 - **Luz:** la llama nueva, una cada dos segundos por enemigo, como en las que se mantienen. A un enemigo le dan como mucho tu círculo y dos llamas. Mientras dura, las llamas no lanzan destellos aparte.
