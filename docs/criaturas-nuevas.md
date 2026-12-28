@@ -44,7 +44,7 @@ Aprobadas por el dueño el 28 de diciembre. Dibujos del Cartógrafo, v1146.
 | Anguila de luces | ×1,8 | 60 | 16 | 0,91 s | Agua honda de la marisma y cueva |
 | Medusa azul | ×1,6 | 90 | 15 | 0,56 s | Agua honda de la marisma y cueva |
 
-El Guardián ahogado espera al valle del río: fuera del juego y sin página hasta entonces. Faltan los retratos de frente.
+El Guardián ahogado espera al valle del río: fuera del juego y sin página hasta entonces. Sus dibujos (`drownedKeeper`) aún no se han sacado: hay que hacerlo con el Cartógrafo v1147 o posterior, que le rehízo las manos y las mangas. Faltan los retratos de frente.
 
 ## La Forja de Ascuas (en el juego desde la v0.164)
 
