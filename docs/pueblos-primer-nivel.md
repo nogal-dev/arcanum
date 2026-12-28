@@ -1,6 +1,6 @@
-# Tus dos pueblos: el primer nivel (28 de diciembre)
+# Tus dos pueblos: los dos primeros niveles (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, contada dos veces y sin nada en contra. El segundo nivel, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
 
@@ -10,6 +10,8 @@
 
 - **Al principio, el único edificio es tu casa.** Ya está hecha: descansas, duermes y desde ella encargas las mejoras.
 - **Solo oro, sin materiales.** Aún no has llegado a tener ninguno. Se reutiliza lo que queda: las ruinas, las tiendas. Como mucho, hace falta la persona que va a ocupar el edificio.
+- **La única decisión del nivel es con qué magia haces tu primera línea de defensa:** cómo abres el camino en la luz y cómo tapas la entrada en la oscuridad.
+- **Las mismas tareas en los dos:** en la luz, además del camino, preparar los campos de fuera; en la oscuridad, el campamento falso.
 - **No hay nada que elegir en las obras.** Son tres y siempre las mismas: **la curandera y la taberna en los dos pueblos, y una especial en cada uno.** La taberna hace falta en ambos: da de comer a quien vive allí, y es lo que permite crecer.
 - **Solo se paga por lo que te da algo.** Las casas de la gente no se pagan.
 - **Con los tres edificios y las tareas básicas hechas** llega la misión que lo sube de nivel.
@@ -34,17 +36,18 @@
 **El orden:**
 
 1. Lo capturas. Tienes tu casa.
-2. Las tareas básicas. **Refugio:** qué pasa con Jonas y abrir el camino. **Escondite:** esconder la entrada, el campamento falso y qué pasa con Edwin.
+2. Las tareas básicas. **Refugio:** abrir el camino y arar los campos. **Escondite:** esconder la entrada y el campamento falso.
 3. Los tres edificios. Se pueden pagar desde el primer día, a la vez que lo anterior; la posta, cuando el camino esté abierto.
-4. Eliges a tu segundo al mando.
-5. La noche que lo sube de nivel.
+4. La noche que lo sube de nivel.
+
+**Pasan al segundo nivel:** el hoyo, qué haces con Jonas y con Edwin, y tu segundo al mando. En el primero, Jonas y los suyos se quedan ayudando en las obras, y Edwin tiene fiebre: Elke no deja que nadie lo toque.
 
 **Lo que no hace falta para subir:** el libro de ventas, la lista de sospechosos y quien quiera venir a vivir.
 
 ## Lo que comparten
 
 - **El nombre lo pones tú.**
-- **Una decisión sobre un enemigo que se ha quedado.** Es de la historia, no de las obras.
+- **Un enemigo que se ha quedado,** y sobre el que se decide en el segundo nivel.
 - **Una lista con nombres,** que te manda por el mundo a buscar a tus vecinos.
 - **Una primera obra con tu magia,** que no cuesta oro.
 - **Dónde duerme la gente:** en el Refugio, bajo toldos entre las paredes viejas; en el Escondite, en las tiendas que quedan. Se apañan solos.
@@ -56,14 +59,14 @@
 
 **De Claude, aprobado:** las parejas, cuándo se elige y qué cambia.
 
-| Pueblo | Entre quiénes | Cómo lo lleva | En la noche que sube de nivel |
+| Pueblo | Entre quiénes | Cómo lo lleva | En el primer asalto |
 |---|---|---|---|
-| Luz | **Marga** | Abre la puerta a todos | Caben todos, y el espía entra sin que nadie le pregunte |
-| Luz | **Ulric** | Cuenta, apunta y no se fía. A ti también te dice que no | Te señala al espía. Uno de los carros sigue de largo por las preguntas |
-| Oscuridad | **Oswin** | Prudente: nadie sale de noche sin avisar | Todo está recogido antes de que lleguen, y él tiembla |
-| Oscuridad | **Cora** | Lanzada: sale a buscar a los de la lista | Hay más gente dentro, y más ruido que tapar |
+| Luz | **Marga** | Abre la puerta a todos | Hay más manos, porque los que estaban de paso también pelean, y no saben dónde ponerse |
+| Luz | **Ulric** | Cuenta, apunta y no se fía. A ti también te dice que no | Cada uno está en su sitio desde el principio, y no hay nadie de más |
+| Oscuridad | **Oswin** | Prudente: nadie sale de noche sin avisar | Os enteráis antes, y los que no pelean ya están dentro |
+| Oscuridad | **Cora** | Lanzada: sale a buscar a los de la lista | Sale a su encuentro: llegan menos, y ella vuelve herida |
 
-- **Se elige cuando ya los conoces:** hechas las primeras cosas del pueblo, antes de esa noche. Hasta entonces lo lleva quien propuso quedarse, Marga u Oswin.
+- **Se elige al empezar el segundo nivel,** cuando ya los conoces y el pueblo es demasiado grande para llevarlo a ojo. Hasta entonces lo lleva quien propuso quedarse, Marga u Oswin.
 - **Ninguno es mejor.** Cambia cómo es el pueblo y lo que te cuentan al volver.
 - **Al otro se le nota.** Marga sigue mandando en la cocina y no lo disimula; Ulric dice que mejor, que tiene campo; Oswin cree que no te fías de él, y trabaja el doble; Cora deja el petate hecho junto a la puerta, y no se va.
 - **Se puede cambiar** cada vez que el pueblo sube de nivel.
@@ -83,16 +86,15 @@
 
 ### Qué se puede hacer
 
-1. **Jonas y los suyos.** Son tres familias. Marga los echaría; Vesna no.
-   - **Se quedan:** trabajan, y en el primer asalto saben por dónde vendrá el jefe. Uno de los que estuvo preso se marcha por no cruzárselos.
-   - **Se van:** el pueblo respira, y a uno te lo encuentras luego con el jefe.
-   - **A la guardia de la capital:** cobras, y Tilly se queda sola con Marga.
-2. **El libro de ventas** (vista de frente). Está en la casa grande: a quién vendieron, cuándo y por cuánto. Las señas del comprador están en clave. **Cada nombre es alguien a quien buscar,** poco a poco y por todo el mundo. Unos vuelven a casa, otros se vienen aquí, y de alguno solo encuentras dónde está enterrado. El jefe apuntaba al lado lo que sabía hacer cada uno.
-3. **Abrir el camino,** tu primera obra. Es el derrumbe que cortó el camino de la piedra hace veinte años, al sur de la zona, junto al borde con la cantera (`zonas/camino-derrumbe.jpg`). Desde entonces no pasan carros, y por eso se murió el pueblo. Lo quitas tú:
+1. **El libro de ventas** (vista de frente). Está en la casa grande: a quién vendieron, cuándo y por cuánto. Las señas del comprador están en clave. **Cada nombre es alguien a quien buscar,** poco a poco y por todo el mundo. Unos vuelven a casa, otros se vienen aquí, y de alguno solo encuentras dónde está enterrado. El jefe apuntaba al lado lo que sabía hacer cada uno.
+2. **Abrir el camino,** tu primera obra. Es el derrumbe que cortó el camino de la piedra hace veinte años, al sur de la zona, junto al borde con la cantera (`zonas/camino-derrumbe.jpg`). Desde entonces no pasan carros, y por eso se murió el pueblo. Lo quitas tú:
    - **Tierra** aparta los bloques enteros.
    - **Rayo** lo deja en grava.
    - **Acero** lo parte con cuñas.
    - **Los primeros carros que pasan se llevan las piedras al pueblo,** y se dejan en la entrada del puente, y allí sirve en los asaltos: contra los bloques se estrella quien lances, en la grava resbalan y en las cuñas se clavan. Quien no tenga esos elementos lo hace con los canteros, a pico, y quedan bloques.
+3. **Arar los campos** (idea del dueño; el cómo, de Claude). Llevan veinte años sin arar, y sin ellos la taberna no tiene qué servir. Ulric lleva el arado con la mula, y tú vas delante quitando lo que estorba: tocones, piedras y lo que ha hecho su nido debajo, que sale con el ruido. Los tocones se queman, se cortan o se arrancan; las piedras se parten o se apartan a mano. Si el arado da contra algo, Ulric se para, lo endereza y te mira. Son tres campos.
+   - **En el último, el arado saca una piedra:** el mojón de Medio Camino, que los forajidos enterraron. Marga lo pone en la entrada, debajo del nombre que le hayas dado.
+   - **Se ve crecer:** surcos ahora, trigo verde en el segundo nivel y segado antes del asalto.
 
 ### Quién puede venir ya
 
@@ -128,13 +130,8 @@ Por la mañana, dos de los carros no se van. **Es un Pueblo.**
 
 1. **Esconder la entrada, esa misma noche,** tu primera obra: zarzas, derrumbe o niebla (ya decidido).
 2. **El campamento falso.** La Orden sabe que tenía gente por aquí, y vendrá a mirar. Se llevan dos tiendas y las cenizas a un claro lejos de la hoya, para que lo encuentren vacío.
-3. **Edwin,** el soldado más joven, herido. Los demás han muerto o van a morir.
-   - **Lo sueltas:** vuelve con los que vienen a buscar. Lo que diga depende de cómo lo hayas tratado.
-   - **Lo tienes preso:** hay que darle de comer y vigilarlo, y una noche grita.
-   - **Lo matas:** nadie habla. Elke deja de tutearte.
-   - **Se queda:** solo si has hecho que Cora hable con él. Aprendieron juntos.
-4. **La lista de sospechosos** (vista de frente). En la tienda del mando: a quién iban a detener, y por qué. **Avisas a uno, y puede que se venga.** Hay culpables y hay quien no ha hecho nada. Uno es un hombre peligroso de verdad, y también querrá sitio. El último de la lista eres tú, mal descrito.
-5. **La cueva del río.** De noche se oye algo muy lejos, dentro. Es el Círculo, al otro lado de la montaña. De ahí saldrá el túnel.
+3. **La lista de sospechosos** (vista de frente). En la tienda del mando: a quién iban a detener, y por qué. **Avisas a uno, y puede que se venga.** Hay culpables y hay quien no ha hecho nada. Uno es un hombre peligroso de verdad, y también querrá sitio. El último de la lista eres tú, mal descrito.
+4. **La cueva del río.** De noche se oye algo muy lejos, dentro. Es el Círculo, al otro lado de la montaña. De ahí saldrá el túnel.
 
 ### Quién puede venir ya
 
@@ -147,28 +144,82 @@ Por la mañana, dos de los carros no se van. **Es un Pueblo.**
 
 ### La noche de callar
 
-Vienen a buscar a los suyos: doce, con faroles y un perro, y pasan una hora a diez pasos de la entrada. Dentro hay que tapar el fuego, sujetar a la mula, llevarle agua a uno que no para de toser, y Edwin, si sigue ahí. Todo depende de cómo lo dejaste: las zarzas no dejan pasar la luz, pero sí el ruido; las rocas, al revés; la niebla tapa las dos cosas a medias.
+Vienen a buscar a los suyos: doce, con faroles y un perro, y pasan una hora a diez pasos de la entrada. Dentro hay que tapar el fuego, sujetar a la mula, llevarle agua a uno que no para de toser y callar a Edwin, que con la fiebre llama a los suyos. Todo depende de cómo lo dejaste: las zarzas no dejan pasar la luz, pero sí el ruido; las rocas, al revés; la niebla tapa las dos cosas a medias.
 
 - **Si pasan de largo,** encuentran el campamento falso y se van.
 - **Si os oyen,** entran tres. Lo que hagas con ellos decide cuántos vuelven en el primer asalto.
 
 A la mañana siguiente Oswin clava el primer poste de una casa. **Es una Guarida.**
 
-## El segundo nivel, por encima
+## El segundo nivel: Pueblo y Guarida
+
+**Del dueño (28 de diciembre):**
+
+- **Hay edificios que tendrás sí o sí,** y otros en los que eliges **uno de dos:** el que más te interese para cómo quieres que sea tu pueblo. Así no hay dos pueblos iguales. Unos dan una mejora, otros un tipo de defensa.
+- **Los dos de una pareja cuestan lo mismo.** Nunca uno mejor y más caro. Pagas el oro, tienes el material que pide y eliges.
+- **Aquí se decide lo de la plaza,** y algo parecido en el pueblo oscuro.
+
+Lo que sigue es propuesta de Claude, sin aprobar.
+
+**Cada obra pide 100 coronas y que te llegue madera.** La madera es un suministro (`asentamiento.md`): no se cuenta ni se gasta, llega o no llega. A la luz se la mandan los leñadores del este. Al oscuro le llega de noche por el río: los árboles de alrededor no se cortan, que son los que os tapan. La piedra es del tercer nivel.
+
+### Lo primero, al subir
+
+1. **Eliges a tu segundo al mando.**
+2. **El enemigo que se quedó.** Con el pueblo lleno, ya no se puede dejar para mañana.
+
+**Jonas (luz).** Son tres familias de forajidos. Marga los echaría; Vesna no.
+- **Se quedan:** trabajan, y en el primer asalto saben por dónde vendrá el jefe. Uno de los que estuvo preso se marcha por no cruzárselos.
+- **Se van:** el pueblo respira, y a uno te lo encuentras luego con el jefe.
+- **A la guardia de la capital:** cobras, y Tilly se queda sola con Marga.
+
+**Edwin (oscuridad).** Ya está curado, y sabe dónde estáis.
+- **Lo sueltas:** vuelve con la patrulla del asalto. Lo que haya contado depende de cómo lo tratasteis.
+- **Lo tienes preso:** hay que vigilarlo, y durante el asalto te falta quien lo hace.
+- **Lo matas:** nadie habla. Elke deja de tutearte.
+- **Se queda:** solo si has hecho que Cora hable con él. Aprendieron juntos.
+
+### Lo que tendrás siempre
 
 | | Pueblo (luz) | Guarida (oscuridad) |
 |---|---|---|
-| Se ve | Casas de madera, empalizada, mercado, campos segados | Cabañas entre los árboles y la primera puerta en la roca |
-| Lo nuevo | El campo de entrenamiento, el pozo, una tienda | El campo de entrenamiento, la sala en la roca, quien compra sin preguntar, la barcaza |
-| Tu casa | La casa grande con el tejado arreglado | La sala en la roca |
-| Quién llega | Dunstan, con la piedra; Odo, con la tienda | Los que echaron de la Orden; más nombres de la lista |
-| Acaba con | El primer asalto: vuelve el jefe, por el norte | El primer asalto: una patrulla que sí encuentra la entrada |
+| **El campo de entrenamiento** | Junto a los campos | En un claro entre los árboles |
+| **La tienda** | Odo; si no puede ser, otro tendero | Lisle; si no, otro contrabandista. Compra sin preguntar |
+| **El cerco** | Una empalizada, con sus dos puertas | Puestos en los árboles y una puerta en el paso |
+| **Tu obra con magia,** sin oro | El pozo cegado | Abrir la roca. Dentro va tu casa |
 
-**El hoyo de las subastas,** que en el primer nivel se queda como estaba (pasa aquí porque es una obra en la que se elige). Marga quiere taparlo, y uno de los que vendieron ahí quiere que se vea siempre:
+### Lo que eliges
 
-- **Un estanque.**
-- **Un huerto.**
-- **Un corro:** los escalones se quedan, y es donde el pueblo se sienta a hablar.
+**1. El centro del pueblo.** Cambia cómo se ve y qué puedes usar allí en los asaltos.
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz:** el hoyo de las subastas | **Un estanque.** Lo que pasó ahí se tapa. A quien tires dentro sale empapado | **Un corro.** Los escalones se quedan y el pueblo se sienta a hablar. Pegas desde más alto |
+| **Oscuridad:** el poste donde ataban a los presos | **Una hoguera hundida.** Lo queman, y ahí se juntan todos. A quien tires dentro se quema | **El árbol de los nombres.** Plantan uno y cuelgan los nombres de los que no salieron. Sus raíces frenan a quien pasa |
+
+Marga quiere el estanque, y uno al que vendieron ahí, el corro. Cora quiere la hoguera, y Elke, el árbol.
+
+**2. Para ti.** Dura desde que lo usas hasta que vuelves a dormir, una vez al día, y se suma a la taberna.
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz** | **Los baños:** 20 más de maná máximo | **El zapatero:** corres un 10 % más rápido cuando no peleas |
+| **Oscuridad** | **El alambique:** una poción buena al día, de vida o de maná | **La tintorería:** una capa que no se ve de noche ni entre árboles. Las criaturas te notan desde la mitad de lejos |
+
+**3. La defensa.** Se nota en todos los asaltos.
+
+| | Uno | Otro |
+|---|---|---|
+| **Luz** | **La torre de la ballesta:** un puesto más, que pega de lejos y de uno en uno | **La perrera:** los perros sujetan a los que se cuelan y ladran hacia donde vienen |
+| **Oscuridad** | **Las rocas colgadas:** las sueltas tú una vez por asalto, cuesta abajo | **El camino falso:** una parte se pierde en el bosque y llega más tarde |
+
+- **Lo que no eliges no llega más adelante.** Es lo que hace distinto cada pueblo.
+- **Se puede cambiar** pagando otra vez lo mismo, para que nadie se quede atado a algo que no le gusta.
+- **Nada de esto da más daño.**
+
+### Cómo acaba
+
+Con lo de siempre construido, las tres parejas elegidas y el enemigo decidido, llega el **primer asalto:** un frente y dos personas en sus puestos. En la luz vuelve el jefe, por el norte. En la oscuridad, una patrulla que sí encuentra la entrada. Ganarlo es lo último de este nivel; **Villa** o **Fortaleza** llega más tarde, hacia Maestro en tu torre.
 
 ## Comprobado
 
