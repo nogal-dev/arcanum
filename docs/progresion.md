@@ -1,6 +1,6 @@
 # La progresión: niveles, árbol y premios (28 de diciembre)
 
-**Lo que vio el dueño:** se están diseñando muchas misiones sin decir qué dan, y si dan experiencia hay que definir mejor los niveles normales y el árbol, que llevan mucho sin tocarse. También está pendiente el repaso de las maestrías. **Lo de aquí es de Claude, sin aprobar.**
+**Lo que vio el dueño:** se están diseñando muchas misiones sin decir qué dan, y si dan experiencia hay que definir mejor los niveles normales y el árbol, que llevan mucho sin tocarse. También está pendiente el repaso de las maestrías. **El árbol y lo que cuesta cada nivel, aprobados en general por el dueño; los premios, sin aprobar. Nada construido.**
 
 ## Lo que hay hoy en el juego
 
@@ -41,7 +41,7 @@
 - **Una misión pequeña puede dar solo experiencia y algo de dinero,** y está bien.
 - **La experiencia se cuenta en misiones** (corregido: medio nivel por misión, como puse primero, llenaba el árbol con las 45 que ya hay). Pequeña, 50; normal, 100; grande, 200. Siempre lo mismo.
 
-## Propuesta: lo que cuesta cada nivel
+## Lo que cuesta cada nivel (aprobado en general)
 
 | Niveles | Misiones normales por nivel | En total |
 |---|---|---|
@@ -53,9 +53,11 @@
 - **Las criaturas ponen más o menos un tercio,** así que harían falta unas 60 o 65 misiones normales. Es una estimación: hay que medirlo jugando.
 - **Desde el 28 los niveles siguen dando vida y maná,** sin puntos.
 
-## Propuesta: el árbol
+## El árbol (aprobado en general)
 
 **La regla, del dueño (28 de diciembre):** aprender más rápido no puede ser una rama entera, solo una o dos mejoras fuertes en todo el árbol, para quien las quiera. Si el juego es interesante en todo momento, no hace falta correr hacia el final.
+
+**Otra regla, del dueño (28 de diciembre):** cada mejora tiene que valer el punto que cuesta. Puede dar dos o tres cosas distintas, si nacen de la misma idea: un cuerpo entrenado corre más y además carga mejor.
 
 **Dos notas al margen.** Sueltas, un punto cada una, sin pedir nada antes y sin que nada dependa de ellas:
 
@@ -69,7 +71,7 @@
 | Orden | Mejora | Qué hace |
 |---|---|---|
 | 1 | **Buen trago** | Las pociones curan y devuelven un 40 % más, y llevas cuatro de cada una en vez de tres |
-| 2 | **Brazos fuertes** | Andas a tu paso normal con algo en brazos |
+| 2 | **Cuerpo entrenado** | Andas y corres un 8 % más rápido. Con algo en brazos vas a tu paso normal, y empujas y arrastras un 25 % más rápido |
 | 3 | **Buena compañía** | Quien lucha a tu lado aguanta un 50 % más, y lo levantas en la mitad de tiempo |
 | 4 | **Caer encima** | Al saltar desde una altura, apartas y aturdes a quien tengas debajo. No hace daño |
 | 5 | **Primer golpe** | Tu primer hechizo contra quien no te ha visto hace un 60 % más de daño |
