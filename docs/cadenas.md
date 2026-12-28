@@ -46,7 +46,7 @@ Elegidos por el dueño el 28 de diciembre.
 |---|---|---|
 | Fuego | Mecha viva | Live Fuse |
 | Agua | Resaca | Undertow |
-| Tierra | Piedra partida | Splitting Stone |
+| Tierra | Roca madre | Mother Rock |
 | Viento | Media luna | Half Moon |
 | Relámpago | Cadena de relámpagos | Chain Lightning |
 | Acero | Eslabones de acero | Steel Links |
@@ -57,5 +57,5 @@ Elegidos por el dueño el 28 de diciembre.
 
 - **Resaca** vale por los dos sentidos (dueño): el mar que arrastra, y cómo acaban ellos, amontonados y dando tumbos.
 - **Al montarla, cambiar una mejora de agua** que ya se llama Resaca (Undertow; los empapados van un 25 % más lentos). Propuesta: **Lastre** (Waterlogged).
-- **Piedra partida:** el pedrusco va por el aire y se parte al dar; no rueda. Otra idea, sin decidir: **Roca madre** (Mother Rock), que además es un término de verdad.
+- **Roca madre** también va con doble sentido: es la roca que hay bajo el suelo, y aquí la piedra grande de la que salen las pequeñas. Va por el aire y se parte al dar; no rueda.
 - **Media luna:** el bumerán es una hoja curva de viento que gira.

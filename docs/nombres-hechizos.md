@@ -129,7 +129,7 @@ Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obl
 |---|---|---|
 | Fuego | Mecha viva | Live Fuse |
 | Agua | Resaca | Undertow |
-| Tierra | Piedra partida | Splitting Stone |
+| Tierra | Roca madre | Mother Rock |
 | Viento | Media luna | Half Moon |
 | Relámpago | Cadena de relámpagos | Chain Lightning |
 | Acero | Eslabones de acero | Steel Links |
@@ -174,7 +174,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Escape de vapor | Fumarola |
 | Reguero de pólvora | Mecha viva |
 | Golpe de mar | Resaca |
-| Canto rodado | Piedra partida |
+| Canto rodado | Roca madre |
 | Viento errante | Media luna |
 | Relámpago inquieto | Cadena de relámpagos |
 | Cadena de púas | Eslabones de acero |
@@ -185,7 +185,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Fuga de vapor | Punto de ebullición |
 | Salto de agua | Resaca |
 | Vasos comunicantes | Resaca |
-| Roca madre | Piedra partida |
+| Piedra partida | Roca madre |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
