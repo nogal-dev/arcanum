@@ -1,6 +1,6 @@
 # Tus dos pueblos: el primer nivel (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude, sin aprobar ni construir.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio le parece bien al dueño (28 de diciembre), menos la primera obra, que no se entendía y está aclarada abajo; el Escondite, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer día](zonas/pueblos-primer-dia.jpg)
 
@@ -38,11 +38,11 @@
    - **Un huerto.**
    - **Un corro:** los escalones se quedan, y es donde el pueblo se sienta a hablar.
 3. **El libro de ventas** (vista de frente). Está en la casa grande: a quién vendieron, cuándo y por cuánto. Las señas del comprador están en clave. **Cada nombre es alguien a quien buscar,** poco a poco y por todo el mundo. Unos vuelven a casa, otros se vienen aquí, y de alguno solo encuentras dónde está enterrado. El jefe apuntaba al lado lo que sabía hacer cada uno.
-4. **Abrir el camino,** tu primera obra. Hay que romper el derrumbe de la cantera:
+4. **Abrir el camino,** tu primera obra. Es el derrumbe que cortó el camino de la piedra hace veinte años, al sur de la zona, junto al borde con la cantera (`zonas/camino-derrumbe.jpg`). Desde entonces no pasan carros, y por eso se murió el pueblo. Lo quitas tú:
    - **Tierra** aparta los bloques enteros.
    - **Rayo** lo deja en grava.
    - **Acero** lo parte con cuñas.
-   - **Lo que sacas acaba en la entrada del puente,** y allí sirve en los asaltos: contra los bloques se estrella quien lances, en la grava resbalan y en las cuñas se clavan. Quien no tenga esos elementos lo hace con los canteros, a pico, y quedan bloques.
+   - **Los primeros carros que pasan se llevan las piedras al pueblo,** y se dejan en la entrada del puente, y allí sirve en los asaltos: contra los bloques se estrella quien lances, en la grava resbalan y en las cuñas se clavan. Quien no tenga esos elementos lo hace con los canteros, a pico, y quedan bloques.
 
 ### Quién puede venir ya
 
