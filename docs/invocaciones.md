@@ -48,7 +48,7 @@ Daños sobre un golpe normal tuyo de 100, de mayores.
 
 ## De mayores: la forma de la leyenda
 
-**Idea del dueño (28 de diciembre):** que la forma grande no sea la misma criatura en enorme, sino **aquello en lo que se convierte en las leyendas.** El zorro, el de nueve colas; ni blanco (Ninetales) ni naranja (el de Naruto): gris ceniza, con las colas de brasa. **Las demás y lo que hacen, propuesta de Claude, sin aprobar.**
+**Idea del dueño (28 de diciembre):** que la forma grande no sea la misma criatura en enorme, sino **aquello en lo que se convierte en las leyendas.** El zorro, el de nueve colas; ni blanco (Ninetales) ni naranja (el de Naruto): gris ceniza, con las colas de brasa. **Las otras once, de Claude, repasadas una a una y aprobadas por el dueño;** los daños, por ajustar.
 
 ![Boceto](invocaciones-leyenda.png)
 
@@ -70,6 +70,11 @@ Daños sobre un golpe normal tuyo de 100, de mayores.
 | **Vapor** | Un hipopótamo | Behemot | La Biblia: la bestia enorme del río, que muchos creen que era un hipopótamo | 120 al escupirlos, choque fuerte y escaldados. A los grandes y a los jefes, un mordisco de 150 |
 | **Luz** | Un león | León de oro | Grecia: el león al que ninguna flecha atravesaba la piel | 70 cada zarpazo. Los enemigos van a por él y se estrellan. Al irse, deja ocho llamas |
 | **Oscuridad** | Un gato negro | Gato de las almas | Escocia: el gato negro, con una mancha blanca en el pecho, que roba el alma a los muertos | 70 el zarpazo, con el gato y la sombra hechos uno. Se lleva a quien baje de un quinto de vida, y te cura un 3 % por cada uno. A los jefes, no |
+
+**Dos que el dueño no conocía:**
+
+- **El caballo de ocho patas** es Sleipnir, el de Odín, el más rápido de todos: corre por tierra, mar y aire, y baja al reino de los muertos. Nació de Loki, que se había transformado en yegua para distraer al caballo de un gigante.
+- **El gato de las almas** es el Cat Sìth de las Tierras Altas de Escocia: negro, del tamaño de un perro, con una mancha blanca en el pecho. Si pasaba por encima de un muerto antes del entierro, le robaba el alma, así que lo velaban día y noche. El nombre es nuestro.
 
 ## La promesa
 
