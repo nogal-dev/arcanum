@@ -1,6 +1,6 @@
 # Los escudos, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin aprobar ni montar.** Los nombres vienen después de los efectos.
+**Sin montar.** Efectos aprobados por el dueño, con el lanzamiento del viento suyo; el aspecto, lo de los proyectiles y las cifras, propuesta. Los nombres vienen después.
 
 ![Boceto](escudos.png)
 
@@ -14,24 +14,33 @@ En las demás formas decides cómo atacas. Aquí, **qué le pasa a quien te atac
 
 Daños sobre un golpe normal de 100.
 
-| Elemento | Al bloquear | Si es perfecto |
-|---|---|---|
-| **Fuego** | El golpe lo hace estallar hacia fuera, en abanico: 60 | El doble de grande, 120, y los tira hacia atrás (choque medio si dan contra algo) |
-| **Agua** | Se traga los proyectiles, y al bajar los suelta donde apuntes, con el daño que traían. A un golpe de cerca lo para y empuja un paso | Con la mitad más de daño, y todos a un mismo sitio |
-| **Tierra** | Una losa de piedra. Tras el golpe se desploma hacia delante: 80 a quien pille debajo, y medio segundo aturdido | El doble de larga, y un segundo largo en el suelo |
-| **Viento** | No lo para, lo desvía. Quien venía a por ti pasa de largo y queda detrás, de espaldas, medio segundo; los proyectiles siguen torcidos y pueden dar a otro | Tropieza y te da la espalda segundo y medio, y tu esquiva queda lista |
-| **Relámpago** | Una descarga vuelve a quien te atacó, a cualquier distancia: 70 | 110, le corta lo que estuviera haciendo y salta a otros dos |
-| **Acero** | Rebota: el que pega de cerca se queda descubierto medio segundo | Le rompes la guardia: durante dos segundos, tu próximo golpe es crítico |
-| **Planta** | Un seto que agarra a quien pega de cerca medio segundo, y florece: te cura un 2 % | Lo agarra segundo y medio, y te cura un 4 % |
-| **Escarcha** | Al que pega de cerca se le hiela el brazo: la mitad de lento, dos segundos | Congelado entero segundo y medio |
-| **Arena** | Al bajarlo, la arena se queda flotando contigo cuatro segundos y **para sola el próximo golpe, venga de donde venga** | Dos golpes en vez de uno |
-| **Vapor** | Estalla en una nube y te pierden de vista un segundo | Deja tu silueta dentro: durante tres segundos atacan a la sombra |
+| Elemento | Cómo se ve | Si te pegan de cerca | Si es un proyectil | Si es perfecto |
+|---|---|---|---|---|
+| **Fuego** | Una cortina de llamas en arco, desde el suelo hasta por encima de tu cabeza. | Estalla en su cara: 60. | Se quema en las llamas, y el estallido sale igual. | El doble de grande, 120, y los tira hacia atrás. |
+| **Agua** | Una ola levantada y quieta. Lo que se traga se ve nadando dentro. | Lo para y lo empuja un paso. | Se lo traga, y al bajar lo suelta donde apuntes. | Vuelven con la mitad más de daño. |
+| **Tierra** | Una losa tosca que sale del suelo, tan alta como tú. Se agrieta donde le dan. | Se le desploma encima: 80, y aturdido medio segundo. | Se queda clavado en la losa, que cae igual. | El doble de larga, y tarda un segundo en levantarse. |
+| **Viento** | Nada sólido: rachas que giran, con polvo y hojas. | Pasa de largo y te da la espalda medio segundo. | Se tuerce y sigue detrás de ti. Puede dar a otro. | Sale lanzado tres pasos hacia donde iba, y tu esquiva queda lista. |
+| **Relámpago** | Una malla de chispas muy junta, que zumba. | Descarga de 70 a quien te pega. | Se deshace, y la descarga va a quien lo tiró, esté donde esté. | 110, le corta lo que hacía y salta a otros dos. |
+| **Acero** | Un círculo de alquimia en el suelo y planchas que se cierran como un abanico. | Su arma rebota: medio segundo sin moverse ni atacar. | Rebota con un ¡clang! hacia un lado. Puede dar a otro. | Durante 2 s, tu próximo golpe es crítico, a quien sea. |
+| **Planta** | Un seto de zarzas trenzadas, con capullos. | Lo agarra medio segundo, y te cura un 2 %. | Se queda entre las ramas, y te cura igual. | Segundo y medio agarrado, y te cura un 4 %. |
+| **Escarcha** | Una placa de hielo transparente: ves a través. | Se le hiela el brazo: la mitad de lento, 2 s. | Se hiela y cae roto. Donde cae queda hielo que resbala, 3 s. | De cerca, congelado 1,5 s. Proyectil: el hielo ocupa el triple. |
+| **Arena** | Arena espesa en el aire, que se hunde donde le dan y vuelve a llenarse. | Lo para, y la arena se queda contigo 4 s. | Se lo traga, y lo mismo. | Se queda para dos golpes, no uno. |
+| **Vapor** | Una nube blanca muy apretada, que silba. | Estalla en una nube: te pierden de vista 1 s. | Se pierde en la nube, y lo mismo. | Deja tu silueta: atacan a la sombra 3 s. |
+
+**Todos son un arco delante de ti,** a un paso, de la anchura de hoy. No son una pared: duran seis décimas y se mueven contigo. Un choque medio o fuerte por lanzarlos sigue `choques.md` (fuego perfecto, medio; viento perfecto, fuerte).
+
+**La arena, paso a paso:**
+1. Levantas el escudo como cualquier otro.
+2. **Si no para nada, no te queda nada.** Hay que bloquear un golpe.
+3. Si bloquea, la arena se queda girando a tu alrededor cuatro segundos y para sola **uno** más, venga de donde venga. Si fue perfecto, **dos**.
+4. Los que para ella sola no la recargan.
+
+**El acero, qué es «rebotar»:** el arma o el brazo le sale despedido hacia arriba y se queda abierto, con los brazos en alto, medio segundo. Es el hueco para pegarle.
 
 La arena vuelve a ser un guiño a Gaara, al que la arena defiende sin que él haga nada.
 
 ## Lo que hay que vigilar
 
-- **Escarcha y planta, contra quien dispara de lejos,** solo paran (la planta cura igual). Tiene sentido: no los toca nadie.
 - **La cura de la planta** es una vez por escudo, no por proyectil. Es la única magia que cura al defenderse: si acaba siendo la mejor siempre, se baja.
 - **La arena** no se recarga con el golpe que para ella sola: hay que volver a bloquear.
 - **El acero** da un solo crítico, no todos los de esos dos segundos.
