@@ -75,7 +75,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **Cañonazo al empezar,** según lo cerca que esté: pegado a ti, 130 y sale despedido unos cuatro pasos, con choque fuerte si da contra algo; a dos pasos, la mitad de todo; más lejos, solo el chorro. Tú también sales disparado hacia atrás de golpe.
   - Necesita presión: se recarga en tres segundos, o en dos si vas propulsado, justo al llegar a toda velocidad. Así dar toques sin parar no compensa. Entre medias el chorro sale normal.
   - Al primer segundo vas como andando; a los dos, más deprisa que corriendo. Puedes girar mientras vas.
-  - **Si chocas tú con un enemigo, os duele a los dos** (dueño): yendo ya más deprisa que andando, 5 % de la vida máxima de cada uno, y se corta la propulsión. Él sale apartado y tú rebotas un paso. Contra una pared, lo mismo para ti (propuesta). Con una criatura enorme o un jefe, él ni se mueve. Como mucho una vez por segundo.
+  - **Si chocas tú con un enemigo, os duele a los dos** (dueño): yendo ya más deprisa que andando, 5 % de la vida máxima de cada uno, y se corta la propulsión. Él sale apartado y tú rebotas un paso. Contra una pared, lo mismo para ti (aprobado). Con una criatura enorme o un jefe, él ni se mueve. Como mucho una vez por segundo.
   - **Girar a tiempo** (dueño): si justo antes de chocar vuelves la puntería hacia él, sale otro cañonazo a bocajarro, no te haces daño y sales disparado hacia el otro lado. Cifras propuestas:
     - La puntería gira al instante, pero tu cuerpo sigue un momento con la inercia: por eso se puede hacer.
     - Vale desde un paso y medio antes hasta una décima después de tocarlo, para no ser injustos. A toda velocidad es cosa de un cuarto de segundo.
