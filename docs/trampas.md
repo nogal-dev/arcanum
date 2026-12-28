@@ -17,20 +17,22 @@ Decidido por el dueño: que ninguna sea «una explosión de un color», y que la
 | Arena | Embudo de arena | Los traga despacio hacia el centro y los retiene un poco | aprobada |
 | Vapor | Rendija que humea | Escape de vapor y una nube que debilita a quien esté dentro | aprobada |
 
-**Todas hacen daño** (dueño, 28 de diciembre), cada una a su manera y unas más que otras, aunque sea un mínimo. Reparto propuesto, sobre el daño de hoy (100 %):
+**Todas hacen daño** (dueño, 28 de diciembre), cada una a su manera y unas más que otras, y cuando algo pega dos veces se dice cuánto cada una. Sobre el daño de hoy (100), sin contar el estado de cada elemento (quemar, escaldar...):
 
-| | Cómo hace daño | Cuánto |
-|---|---|---|
-| Acero | El tajo del centro; el resto, la mitad | 140 % en el centro, 60 % fuera |
-| Fuego | La llamarada, y las brasas de fuera queman | 110 % |
-| Tierra | El golpe al salir, y otro al caer | 100 % |
-| Relámpago | Sacudida a sacudida, mientras los retiene | 90 % |
-| Agua | El choque de la columna | 85 % |
-| Vapor | Escalda al salir, y un poco más dentro de la nube | 80 % |
-| Viento | Al soltarlos; más si dan contra una pared | 70 % |
-| Planta | Los estruja mientras los agarra (dueño) | 70 % |
-| Arena | Raspa mientras los traga | 65 % |
-| Escarcha | Las piernas se les congelan mientras pisan el hielo (dueño) | 60 % |
+| | Primer daño | Segundo daño | Total |
+|---|---|---|---|
+| Acero | 140 al del centro, 60 a los demás | | 140 o 60 |
+| Fuego | 110 la llamarada | 30 las brasas, solo a los que estaban fuera | 110 o 30 |
+| Agua | 110 el choque de la columna | | 110 |
+| Tierra | 85 el golpe al salir | 15 al caer | 100 |
+| Vapor | 80 el escape | 20 la nube: 4 veces 5, si se quedan dentro | 80 a 100 |
+| Viento | 70 al soltarlos | 30 si dan contra una pared | 70 a 100 |
+| Relámpago | 30 por sacudida, 3 sacudidas en un segundo | | 90 |
+| Planta | 20 por apretón, 4 apretones | | 80 |
+| Arena | 13 por vuelta, 5 vueltas mientras los traga | | 65 |
+| Escarcha | 25 al helarse el suelo | 10 por segundo mientras pisan el hielo, hasta 3 | 25 a 55 |
+
+Agua subida a petición del dueño («toda la presión del agua golpeándote desde todas las direcciones»): pega como el fuego, pero no quema. Planta en golpes, idea suya. Los golpes repetidos cuentan como uno para lo que se activa «por golpe».
 
 **Que las que retienen no hagan lo mismo:**
 - Planta: la que más dura; no pueden andar, pero sí atacar.
@@ -42,9 +44,16 @@ A élites y jefes les afecta menos, como todo control (`CONTROL`). El daño tota
 
 **Medidas y momentos** (del código): radio 70 (1,46 casillas), más con mejoras; se arma en 0,9 s; con «Lie in wait» espera 8 s y con «Minefield» 60 s, hasta cinco a la vez, y salta a los 0,15 s de que entren. Las de los jefes llevan el dibujo de su elemento, y tiene que verse de quién es cada una.
 
+## El cepo del Acechador (dueño, 28 de diciembre)
+
+- **Su boca avisa:** la planta abre la suya al poner el cepo y la cierra un poco antes de que se cierre el de tus pies. Verla cerrar te da el tiempo justo de salir con el impulso si tienes reflejos; andando, no.
+- Propuesta: el cepo se cierra a los 1,1 s, como hoy; su boca, a los 0,75. Quedan 0,35 s, y se ajusta jugando.
+- Para que se vea en las dos: los dientes de las dos bocas empiezan a la vez y los suyos llegan antes.
+- Sin decidir: que se quede clavada en el suelo mientras ataca (propuesta de Claude: sí).
+
 ## Dibujo o efecto (dueño, 28 de diciembre)
 
-Su duda: mezclar dibujos con efectos puede quedar raro, y un tornado no se dibuja bien. «Si no, van a aparecer PNGs volando.» **Propuesta de Claude, con una prueba hecha y a falta de su visto bueno:**
+Su duda: mezclar dibujos con efectos puede quedar raro, y un tornado no se dibuja bien. «Si no, van a aparecer PNGs volando.» **Decidido (dueño, 28 de diciembre, tras ver la prueba):**
 
 - **Los dibujos del Cartógrafo, para la barra, el libro y cuando nace el hechizo.**
 - **Todo lo que pasa en el mundo, con efectos de Godot:** orbes en vuelo, explosiones y trampas, de principio a fin con la misma técnica, para que no cambie de estilo a la mitad.

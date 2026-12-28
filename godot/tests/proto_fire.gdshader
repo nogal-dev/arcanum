@@ -5,6 +5,10 @@ uniform int what = 0;
 uniform float p = 0.0;
 uniform float t = 0.0;
 uniform float seed = 0.0;
+uniform vec4 ca : source_color = vec4(1.0);      // the lightest, the middle and the darkest of an element
+uniform vec4 cb : source_color = vec4(.7, .7, .7, 1.0);
+uniform vec4 cc : source_color = vec4(.4, .4, .4, 1.0);
+uniform float thick = 1.0;
 
 float h(vec2 q) { return fract(sin(dot(q, vec2(127.1, 311.7))) * 43758.5453); }
 float n(vec2 q) {
@@ -50,6 +54,88 @@ void fragment() {
 		c.a *= on;
 		// a flash at the very start
 		if (p < .10 && d < r * .9) c = vec4(1.0, .97, .86, 1.0);
+		COLOR = c;
+	} else if (what == 3) {
+		// a drop of water in the air: a skin that trembles, its light and its shade
+		float a = atan(q.y, q.x), d = length(q);
+		float R = .52 + .045 * sin(a * 3.0 + t * 17.0) + .03 * sin(a * 5.0 - t * 23.0) + max(-q.x, 0.0) * .22 * (1.0 - smoothstep(.0, .5, abs(q.y)));
+		vec4 c = vec4(0.0);
+		if (d < R) {
+			c = cb;
+			if (length(q - vec2(-.10, -.12)) > R * .86) c = cc;
+			if (length(q - vec2(.10, -.14) - .02 * sin(t * 13.0)) < R * .46) c = mix(cb, ca, .45);
+			if (length(q - vec2(.16, -.22)) < R * .19) c = ca;
+			if (d > R - .055) c = vec4(cc.rgb * .55, 1.0);
+		}
+		COLOR = c;
+	} else if (what == 4) {
+		// a sheet of water thrown forward from the left edge, in a fan that tears into drops
+		vec2 v = q + vec2(.92, 0.0);
+		float d = length(v), a = atan(v.y, v.x);
+		float reach = 1.75 * (1.0 - pow(1.0 - clamp(p * 1.5, 0.0, 1.0), 2.5));
+		float fing = fbm(vec2(a * 5.0 + seed, 1.0)) * .7 + fbm(vec2(a * 14.0, d * 2.0 - p * 3.0)) * .5;
+		float front = reach * (.55 + fing * .62) * (1.0 - abs(a) * .55);
+		float tail = 1.95 * smoothstep(.18, 1.0, p) * (.75 + .5 * fbm(vec2(a * 9.0, 4.0)));
+		float hole = step(.40 + p * .24, fbm(v * 6.0 - vec2(p * 5.0, 0.0)) + .32 * (1.0 - p));
+		vec4 c = vec4(0.0);
+		if (abs(a) < .62 && d < front && d > tail && hole > 0.0) {
+			c = cb;
+			if (d > front - .13) c = ca;
+			else if (fbm(vec2(a * 16.0, d * 2.5 - p * 6.0)) > .56) c = mix(cb, ca, .5);
+			else if (d < tail + .16) c = cc;
+			c.a = .92;
+		}
+		COLOR = c;
+	} else if (what == 5) {
+		// a puff in three flat tones: it swells, tears and goes
+		// (round lumps of different sizes, each on its own way out)
+		float grow = 1.0 - pow(1.0 - clamp(p * 1.7, 0.0, 1.0), 3.0);
+		float body = -1.0, high = 0.0, sum = 0.0;
+		for (int i = 0; i < 13; i++) {
+			float f = float(i);
+			float a = f * 2.4 + h(vec2(f, seed)) * 1.1;
+			float far = (i == 0 ? 0.0 : .22 + .36 * h(vec2(f, seed + 4.0))) * grow * (1.0 + .25 * p);
+			float R = (.20 + .13 * h(vec2(f, seed + 9.0))) * grow * (1.0 - .55 * p * h(vec2(f, seed + 2.0)));
+			vec2 v = q - vec2(cos(a), sin(a)) * far;
+			float k = R - length(v) + (fbm(q * 6.0 + seed) - .5) * .07;
+			body = max(body, k);
+			float w8 = exp(k * 16.0);
+			sum += w8;
+			high += w8 * (-v.y - v.x * .5) / max(R, .01);
+		}
+		high = high / sum + (fbm(q * 4.0 + seed) - .5) * .5;
+		float eat = fbm(q * 5.0 + seed + p) + .12 - p * p * .95;
+		vec4 c = vec4(0.0);
+		if (body > 0.0 && eat > 0.0) {
+			c = high > .38 ? ca : high > -.35 ? cb : cc;
+			if (body < .022) c = cc;
+			c.a = thick * (1.0 - smoothstep(.6, 1.0, p));
+		}
+		COLOR = c;
+	} else if (what == 6) {
+		// a blow of air going out: crescents, one behind the other
+		float d = length(q), a = atan(q.y, q.x);
+		vec4 c = vec4(0.0);
+		for (int i = 0; i < 3; i++) {
+			float f = float(i);
+			float k = clamp(p * 1.35 - f * .12, 0.0, 1.0);
+			float R = .95 * (1.0 - pow(1.0 - k, 2.2)) * (1.0 - f * .06);
+			float arc = sin(a * (3.0 + f) + f * 2.0 + seed + p * 2.0);
+			float th = min(.085, d * .22) * smoothstep(-.1, .9, arc) * (1.0 - k) * step(.01, k) + .0;
+			if (abs(d - R) < th) c = vec4(mix(cb.rgb, ca.rgb, 1.0 - f * .4), .95);
+		}
+		COLOR = c;
+	} else if (what == 7) {
+		// a ball of loose stuff that spins (sand) or boils (steam), with its darker edge
+		float d = length(q), a = atan(q.y, q.x) + t * 9.0 * thick + d * 4.0 * thick;
+		vec2 w = vec2(cos(a), sin(a)) * d;
+		float b = fbm(w * 4.5 + vec2(seed, -t * 2.0 * (1.0 - thick)));
+		float R = .56 + (b - .5) * .30 + max(-q.x, 0.0) * .30;
+		vec4 c = vec4(0.0);
+		if (d < R) {
+			c = b > .56 ? ca : b > .42 ? cb : cc;
+			if (d > R - .06) c = cc;
+		} else if (q.x < -.2 && b > .60 + (-.2 - q.x) * .16 && abs(q.y) < .42) c = cb;
 		COLOR = c;
 	} else {
 		vec4 c = vec4(0.0);
