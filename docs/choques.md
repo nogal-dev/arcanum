@@ -71,7 +71,7 @@ Para tener contra qué estrellarlos aunque todos tus hechizos sean de ataque. **
 
 Propuesta de Claude, **aprobada por el dueño ese mismo día; no se crea todavía,** porque puede haber varios distintos (abajo):
 
-- **Se usa con el botón de los artefactos** (solo uno de esos a la vez), donde apuntas, hasta cinco casillas. Cada doce segundos, sin tener que llenarla con golpes. Una roca a la vez, de una casilla; se deshace a los ocho segundos.
+- **Se usa con el botón de los artefactos** (solo uno de esos a la vez), donde apuntas, hasta cinco casillas. **Cada quince segundos, contados desde que sale; si la rompes estrellando a alguien, cinco menos** (dueño): bien usada, una cada diez. Si se deshace sola o la rompen ellos, los quince enteros. Sin tener que llenarla con golpes. Una roca a la vez, de una casilla; se deshace a los ocho segundos.
 - **El que choca,** el choque de siempre (5 o 7 %). **Los de detrás,** hasta casilla y media, uno medio (5 %) con los trozos. A jefes, la mitad.
 - **Corta el paso, no los hechizos:** pasan por encima, tuyos y de ellos. No sale sobre lava, agua honda ni vacío, y no pisa placas ni cuenta como la roca conjurada, para no saltarse puzles.
 - **No quita sitio al muro ni a los hechizos que dejan pared:** esos son más grandes, aguantan tres choques o hacen algo más.
