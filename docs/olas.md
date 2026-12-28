@@ -41,13 +41,13 @@ En la ola, lo que cambia es **qué pasa con el terreno por donde avanza:** qué 
 
 | Elemento | Español | Inglés | Otra opción |
 |---|---|---|---|
-| Fuego | Entre dos fuegos | Between Two Fires | Marea de fuego |
-| Agua | Cresta de la ola | Crest of the Wave | Maremoto |
-| Tierra | Corrimiento de tierras | Landslide | Alud de rocas |
-| Viento | Golpe de timón | Turn of the Helm | Galerna |
-| Relámpago | Frente de tormenta | Storm Front | Tormenta en marcha |
-| Acero | Segadora | Reaper | Gran guadaña |
+| Fuego | Desfiladero ardiente | Burning Gorge | Marea de fuego |
+| Agua | Corcel de espuma | Steed of Foam | Maremoto |
+| Tierra | Estampida de rocas | Rock Stampede | Alud de rocas |
+| Viento | Vendaval domado | Tamed Gale | Galerna |
+| Relámpago | Marcha del trueno | March of Thunder | Frente de tormenta |
+| Acero | Guadaña del verdugo | Executioner's Scythe | Segadora |
 | Planta | Zarza rodante | Rolling Bramble | Estepicursor |
-| Escarcha | Avalancha | Avalanche | Nieve virgen |
-| Arena | Duna alzada, de la recámara | Risen Dune | Lomo del desierto |
+| Escarcha | Avalancha | Avalanche | Alud blanco |
+| Arena | Duna peregrina | Pilgrim Dune | Duna alzada, de la recámara |
 | Vapor | Niebla cómplice | Accomplice Fog | Banco de niebla |

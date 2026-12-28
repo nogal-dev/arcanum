@@ -21,6 +21,18 @@ Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes 
 - Mejor un adjetivo con sabor («ígnea», «eólica») que «de fuego» o «de viento», cuando suene natural (dueño).
 - Ninguno se repite, ni se llama como una mejora de maestría o un combo.
 
+### Reglas para que suene a hechizo (dueño, 28 de diciembre)
+
+Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasan todas antes de proponer un nombre.
+
+1. **Nombra una cosa.** La palabra principal es un sustantivo, y el nombre empieza por él o por su adjetivo. Nunca por una preposición, un artículo o un verbo conjugado.
+2. **Tres moldes:** sustantivo y adjetivo («Mecha viva»), una cosa de otra («Vals de espadas») o un sustantivo solo, si tiene fuerza («Vorágine»).
+3. **La prueba:** «He aprendido ___» y «¡Cuidado, lanza ___!». Si suena raro, fuera.
+4. **La cosa es lo que ves salir,** y la otra palabra cuenta qué hace o qué carácter tiene.
+5. **Corto:** de una a tres palabras, sin contar «de» o «del».
+6. **Un doble sentido solo suma** si antes cumple todo lo demás («Resaca», «Roca madre»). Una frase hecha no vale por ser graciosa.
+7. **Nada que suene a parte de carreteras,** a oficina o a cocina.
+
 ## Los nombres
 
 ### Orbe: un proyectil
