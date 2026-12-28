@@ -26,7 +26,7 @@ Daños sobre un golpe normal de 100.
 | **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Lo que lances la transmuta. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. |
 | **Planta** | Un seto espeso de espinos, que no para de crecer hacia los lados. | Empieza con dos casillas y llega a ocho. Quien lo toca se queda agarrado un segundo. Tapa el paso y los proyectiles. Se bebe tus hechizos y se convierte en otra planta. | 30 por segundo a los agarrados. | Se clavan y se quedan agarrados. Si lo prendes, arde entero. |
 | **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Lo que te tiran rebota y vuelve hacia ellos. Lo que le lanzas tú se queda congelado dentro, hasta tres hechizos. Pulsas otra vez, revienta y salen todos. | 60 los trozos del espejo, y lo que lleve dentro. Al cuarto golpe se rompe solo. | Como una pared, y luego salen patinando. |
-| **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Al acabar, o si pulsas otra vez, se viene encima de ellos y los deja medio enterrados. | De 60 a 140, según lo que haya tragado. Dos segundos sin andar. | Poco: es blando. |
+| **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Cada hechizo tuyo saca de ella una estatua que da su golpe. Al acabar, o si pulsas otra vez, lo que quede se les viene encima. | Las estatuas, el del hechizo. Al venirse encima, de 60 a 140 según lo que quede, y dos segundos sin andar. | Poco: es blando. |
 | **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando hacia arriba y cae de golpe. A ti no te quema: te lleva cinco casillas adelante, por encima de ellos. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
 | **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Lo que lances a través se parte en tres, uno de cada color. Para lo de ellos, y al tercer golpe se rompe en pedazos. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
 | **Oscuridad** | Una raja negra en el aire, con los bordes deshilachados. | Sola, se traga los proyectiles. Pulsas otra vez y abres la segunda donde apuntas: lo que entra por una sale por la otra, tú también. | 60 a los enemigos que la cruzan. | No chocan: aparecen en otro sitio. |
@@ -252,7 +252,7 @@ Un seto espeso de espinos, que está vivo y no para de crecer.
 - **El fuego de ellos también lo quema,** y entonces las brasas te dan a ti.
 - **A élites,** agarrados la mitad. A los jefes no los agarra: lo rompen, y se llevan el daño.
 
-### Hielo, el espejo que guarda tus hechizos (propuesta, sin aprobar)
+### Hielo, el espejo que guarda tus hechizos (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de hielo](muro-hielo.png)
 
@@ -271,23 +271,57 @@ Una pared de hielo pulida como un espejo.
 | Fuego | Fuego azul | Arde frío: les quema, y mientras arden van a la mitad. | Lo que queme, como siempre |
 | Agua | Granizada | Sube y cae hecha granizo gordo sobre todos los de esa zona. | 30 cada piedra, cinco |
 | Tierra | Roca patinadora | Helada, no se para: resbala y se lleva a todos hasta topar con algo. | Entero a cada uno, y un choque medio al parar; once casillas como mucho |
-| Viento | Viento polar | Por donde pasa, el suelo se hiela y ellos patinan. | Patinan tres segundos, como en la trampa |
+| Viento | Viento polar | Por donde pasa, el suelo se hiela y ellos patinan. | Patinan tres segundos; si chocan entre ellos o con algo, un choque medio |
 | Rayo | Rayo tieso | Se queda congelado en el aire. Quien lo toque se lleva la descarga. | 60 a quien lo toque, tres segundos |
 | Acero | Espejo roto | Tres cuchillas de espejo que rebotan de uno a otro. | 40 cada rebote, tres por cuchilla |
 | Planta | Árbol de cristal | Crece un árbol helado que deja caer carámbanos. | 50 cada carámbano, a quien pase por debajo, cuatro segundos |
 | Hielo | Iceberg | Sale de debajo del suelo, los lanza hacia arriba y se queda ahí. | 80, y queda tres segundos como pared |
-| Arena | Suelo helado | Se les endurece la tierra alrededor de los pies: no pueden andar. | Dos segundos sin andar; pueden atacar |
+| Arena | Suelo helado | Se les endurece la tierra alrededor de los pies: no pueden andar. | Dos segundos sin andar, aunque pueden atacar; al romperse la tierra, 30 |
 | Vapor | Niebla helada | Los cubre de escarcha: cada vez más lentos, hasta congelarse. | 15 por segundo; al tercero, congelados segundo y medio |
 | Luz | Diamante | La luz rebota por dentro y sale en rayos hacia todas partes. | 25 cada rayo, ocho; de cerca, a uno grande le dan varios |
 | Oscuridad | Reflejos | Del espejo salen los reflejos de ellos, y los atacan. | 25 por segundo cada reflejo, cuatro segundos |
 
 - **En qué se distingue:** los demás hacen algo con un hechizo; este junta hasta tres y los suelta de golpe. Es para prepararte: un jefe que va a quedar vulnerable, una puerta por la que van a entrar. La reja de acero solo recuerda el último, y no lo guarda: cambia sus pinchos.
+- **Todos hacen daño** (lo pidió el dueño): el del hechizo, entero, y además lo de la tabla.
 - **No multiplica nada:** cada hechizo te ha costado su maná y su tiempo. Lo que ganas es soltarlos juntos.
 - **Vale para lo que viaja:** orbe, lanza, ola, cadena. La canalización y el haz lo llenan si los mantienes un segundo.
 - **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: guarda lo tuyo.
 - **Los reflejos** salen de los que tenga delante el espejo, tres como mucho, y se deshacen a los cuatro segundos. De un jefe no sale.
 
-### En los otros cuatro (propuesta, sin aprobar)
+### Arena, las estatuas (propuesta, sin aprobar)
+
+![El muro de arena](muro-arena.png)
+
+Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse.
+
+- **Se traga lo que ellos te tiran,** y con cada disparo crece.
+- **Cada hechizo tuyo saca de ella una estatua:** la arena toma forma, da su golpe y se deshace. Eso gasta arena.
+- **Empieza con arena para dos estatuas,** y cada disparo que se traga da para otra más, hasta cinco. Cuanto más te disparen, más tienes para devolverles.
+- **Al acabar, o si pulsas otra vez,** la arena que quede se les viene encima: de 60 a 140, y medio enterrados dos segundos.
+- **Si estrellas a uno contra ella,** poco: es blanda.
+
+| Le lanzas | Sale | Qué hace | Daño |
+|---|---|---|---|
+| Fuego | Cobra de vidrio | La arena se funde: se alza, muerde y estalla en cristales. | Entero al mordido, y arde; 40 a los de alrededor |
+| Agua | Cocodrilo de barro | Muerde a uno y lo arrastra hasta el muro, a que le caiga encima. | Entero, y segundo y medio sin poder hacer nada |
+| Tierra | Elefante | Un pisotón que los derriba a todos. | Entero a dos casillas, y medio segundo en el suelo |
+| Viento | Genio | Sale de un remolino y de un soplido los manda lejos. | Entero, cuatro casillas para atrás, y un choque fuerte si dan contra algo |
+| Rayo | Escorpión | Clava el aguijón: paralizado, y la descarga salta a otro. | Entero, y segundo y medio paralizado; la mitad al otro |
+| Acero | Guerreros de terracota | Tres soldados avanzan en fila con las lanzas por delante. | 50 cada lanza, a cuatro casillas; los empujan |
+| Planta | Oasis | Van a beber como hipnotizados, y el charco se los traga. | Entero a los que caigan, y medio enterrados dos segundos |
+| Hielo | Lobos | Tres lobos de escarcha, cada uno a por el suyo. Los dejan lentos. | 50 cada uno, y lentos tres segundos |
+| Arena | Gigante | Asoma de cintura para arriba y los aplasta de una palmada. | Entero a todos los que pille en medio, y un choque medio |
+| Vapor | Toro | Resopla vapor y embiste en línea recta. | Entero a todos los de la línea, siete casillas, y una nube que escalda |
+| Luz | Esfinge | Abre los ojos y los barre con la mirada: los deja ciegos. | Entero, y ciegos segundo y medio |
+| Oscuridad | Escarabajos | Una plaga que corre por el suelo, se les sube y se come su sombra. | 25 por segundo a tres como mucho, tres segundos, y les oscurece la sombra |
+
+- **En qué se distingue:** es el único que se alimenta de ellos. Sus disparos lo hacen crecer y tus hechizos lo gastan. Las estatuas salen al momento, sin pulsar otra vez, al revés que en la reja.
+- **No son criaturas invocadas:** dan un solo golpe y se deshacen. No tienen vida ni se quedan contigo; eso es de la invocación, que está por diseñar.
+- **Cada una va hacia donde apuntabas,** al enemigo más cercano por ese lado.
+- **Todas hacen daño:** el del hechizo que lanzaste.
+- **El oasis** llama a los que estén a cinco casillas, dos segundos. A élites y jefes, no.
+
+### En los otros tres (propuesta, sin aprobar)
 
 **Los que se cruzan, con una sola regla cada uno:**
 
@@ -296,13 +330,6 @@ Una pared de hielo pulida como un espejo.
 | **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
 | **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
 | **Vapor** | El chorro lo levanta, como a ti: pasa por encima de lo que haya, enemigos o rocas, y cae desde arriba cinco casillas más allá, con un 25 % más. Los que se mantienen (canalización y haz) no: salen calientes y escaldan. |
-
-**Los que cambian ellos cuando les das:**
-
-| Muro | Con qué | Qué le pasa |
-|---|---|---|
-| **Arena** | Fuego | Se vuelve cristal: ya no crece ni se viene encima, pero estrellarse contra él corta. |
-| | Agua | Barro: al venirse encima los deja enterrados el doble. |
 
 ### Los demás
 
