@@ -226,7 +226,7 @@ Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28
 
 ### Muro: escudo y lanza
 
-Efectos en `muros.md`, aprobados. Nombres elegidos por el dueño el 28 de diciembre; falta el de vapor.
+Efectos en `muros.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar. Una solfatara es una grieta de volcán que echa vapor, prima de la fumarola.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -239,7 +239,7 @@ Efectos en `muros.md`, aprobados. Nombres elegidos por el dueño el 28 de diciem
 | Planta | Espesura | Thicket |
 | Hielo | Espejo boreal | Boreal Mirror |
 | Arena | Legión de estatuas | Legion of Statues |
-| Vapor | sin decidir: Ascensión, Solfatara, Resoplido del titán | |
+| Vapor | Solfatara | Solfatara |
 | Luz | Catedral de cristal | Glass Cathedral |
 | Oscuridad | Umbral entre mundos | Threshold Between Worlds |
 
@@ -372,6 +372,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Grieta entre mundos | Umbral entre mundos |
 | Cielo desplomado | el muro de vapor (no le convence al dueño) |
 | Lluvia imposible | el muro de vapor (no le convence al dueño) |
+| Ascensión | Solfatara |
+| Resoplido del titán | Solfatara |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
