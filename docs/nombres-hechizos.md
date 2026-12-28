@@ -113,7 +113,7 @@ Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, 
 | Fuego | Volcán durmiente | Sleeping Volcano |
 | Agua | Charco sin fondo | Bottomless Puddle |
 | Tierra | Puño enterrado | Buried Fist |
-| Viento | Viento al acecho | Lurking Wind |
+| Viento | Viento acechante | Lurking Wind |
 | Relámpago | Calma tensa | Uneasy Calm |
 | Acero | Fauces de acero | Steel Jaws |
 | Planta | Raíces hambrientas | Hungry Roots |

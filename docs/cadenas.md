@@ -1,0 +1,39 @@
+# Las cadenas, elemento por elemento (propuesta de Claude, 28 de diciembre)
+
+**Sin aprobar ni montar.** Los nombres vienen después de los efectos.
+
+![Boceto](cadenas.png)
+
+## Cómo es hoy
+
+Da al enemigo más cercano a donde apuntas y salta a otros dos, cada vez un poco más floja (100, 85, 72). Los diez elementos hacen lo mismo con otro color. Cuesta 12 de maná y vuelve en algo más de un segundo.
+
+## La idea
+
+En la cadena, lo que cambia es **qué pasa de un enemigo a otro.** Y como contra uno solo no hay a quién saltar, cada una dice qué hace entonces, para que no sea un hechizo tirado ante un jefe.
+
+Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres enemigos; las mejoras dan más.
+
+| Elemento | Qué hace | Daño | Si solo hay uno |
+|---|---|---|---|
+| **Fuego** | Salta dejando una mecha encendida en el suelo. Donde acaba, estalla. | 45 a cada uno, y el estallido 90, más 20 por salto. | Le da y le estalla encima. |
+| **Agua** | Una ola que se lleva a cada uno hasta el siguiente. Acaban todos en un montón. | 55 a cada uno, y 30 al chocar juntos. | Lo arrastra hacia donde apuntas. |
+| **Tierra** | Un pedrusco que se parte con cada golpe: uno, dos, cuatro trozos. | 110 el primero, 60 los dos siguientes, 30 los demás. | Se lleva los 110, y los trozos salen volando. |
+| **Viento** | Un bumerán: vuelve a tu mano. Si lo coges a tiempo, sale otra vez gratis. | 45 a cada uno al pasar. Hasta tres vueltas. | Va y viene: hasta tres golpes. |
+| **Relámpago** | El que más salta: ocho veces, y puede volver a uno que ya tocó. | 45 por salto, tres como mucho al mismo. | Una descarga de 100. |
+| **Acero** | Una cadena de verdad, que se les clava. Vuelves a pulsar, tiras y se la arrancas. | 40 al clavarse, y 70 al arrancarla. | Se le enrolla entera: 40, y 110 al tirar. |
+| **Planta** | Una hiedra que se agarra a uno y lo chupa. Pasa a quien lo roce, y si muere salta a los dos más cercanos. | 30 por segundo, cinco segundos en cada uno. | Lo chupa los cinco segundos. |
+| **Escarcha** | El frío va a más con cada salto, y el último se congela. | 60 a cada uno. El último, helado segundo y medio. | Queda muy lento, no helado. |
+| **Arena** | Un espejismo: cada uno confunde al siguiente contigo, y su próximo golpe es para él. | 60, más lo que se peguen entre ellos. | Da su próximo golpe al aire. |
+| **Vapor** | Los hincha a presión cuatro segundos. Le das a uno, revienta, y hace reventar a los demás. | 40, y 70 al reventar. A cada uno le alcanzan dos como mucho. | Revienta cuando le vuelves a dar. |
+
+## Lo que hay que vigilar
+
+- **Viento, cogerlo a tiempo:** pulsar otra vez cuando llega a ti, con un margen generoso para el mando. Si no lo coges, se deshace y no pierdes nada. Es la misma tecla: no puede salir otra cadena mientras vuela.
+- **Acero, tirar:** la cadena aguanta clavada tres segundos; si no tiras, se arranca sola y hace la mitad. El libro se cierra de golpe al tirar. No los mueve ni los sujeta: el acero es daño.
+- **Arena y el hierro de marcar** (artefacto) se parecen. El hierro dura ocho segundos con dos criaturas; esto es **un solo golpe** de cada una. A los jefes los hace fallar, no pegar a otro.
+- **Agua:** a élites los arrastra la mitad; a jefes, según `choques.md`. Si alguien no se puede mover, la ola sigue sin llevárselo.
+- **Planta:** a un mismo enemigo solo se le agarra una hiedra a la vez. No es como las semillas de «Malas hierbas»: aquellas las siembras tú y revientan; esta va por su cuenta.
+- **Relámpago** ya tiene una canalización que reparte entre varios sujetos: aquella los retiene; esta corre.
+- **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
+- **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.
