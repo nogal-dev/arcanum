@@ -13,11 +13,24 @@ Decidido por el dueño: que ninguna sea «una explosión de un color», y que la
 | Relámpago | Aire con electricidad estática, chispas sueltas | Una cárcel de chispas (dueño): electrochoque a todos los que estén dentro, y los retiene un tiempo a base de sacudidas | del dueño; un segundo, propuesta |
 | Acero | Círculo de alquimia | Cuchillas: golpe muy fuerte al del centro, flojo al resto | aprobada |
 | Planta | Semilla medio enterrada | Revienta en raíces que sujetan a todos | aprobada |
-| Escarcha | por decidir | por decidir | al dueño no le convence el hielo roto: con puntas se parecería al acero |
+| Escarcha | Suelo con escarcha fina | Una pista de hielo, plana y sin puntas: resbalan sin poder frenar ni girar, unos tres segundos, y el hielo les sube por las piernas y les hace daño (dueño) | del dueño |
 | Arena | Embudo de arena | Los traga despacio hacia el centro y los retiene un poco | aprobada |
 | Vapor | Rendija que humea | Escape de vapor y una nube que debilita a quien esté dentro | aprobada |
 
-**Escarcha, propuesta de Claude:** una pista de hielo. La escarcha se extiende por el suelo desde el centro, plana, sin puntas. Los enemigos se enfrían y resbalan: siguen de largo hacia donde iban, sin poder frenar ni girar. Dura unos tres segundos.
+**Todas hacen daño** (dueño, 28 de diciembre), cada una a su manera y unas más que otras, aunque sea un mínimo. Reparto propuesto, sobre el daño de hoy (100 %):
+
+| | Cómo hace daño | Cuánto |
+|---|---|---|
+| Acero | El tajo del centro; el resto, la mitad | 140 % en el centro, 60 % fuera |
+| Fuego | La llamarada, y las brasas de fuera queman | 110 % |
+| Tierra | El golpe al salir, y otro al caer | 100 % |
+| Relámpago | Sacudida a sacudida, mientras los retiene | 90 % |
+| Agua | El choque de la columna | 85 % |
+| Vapor | Escalda al salir, y un poco más dentro de la nube | 80 % |
+| Viento | Al soltarlos; más si dan contra una pared | 70 % |
+| Planta | Los estruja mientras los agarra (dueño) | 70 % |
+| Arena | Raspa mientras los traga | 65 % |
+| Escarcha | Las piernas se les congelan mientras pisan el hielo (dueño) | 60 % |
 
 **Que las que retienen no hagan lo mismo:**
 - Planta: la que más dura; no pueden andar, pero sí atacar.
@@ -28,3 +41,14 @@ Decidido por el dueño: que ninguna sea «una explosión de un color», y que la
 A élites y jefes les afecta menos, como todo control (`CONTROL`). El daño total no sube: si una pega varias veces, se reparte.
 
 **Medidas y momentos** (del código): radio 70 (1,46 casillas), más con mejoras; se arma en 0,9 s; con «Lie in wait» espera 8 s y con «Minefield» 60 s, hasta cinco a la vez, y salta a los 0,15 s de que entren. Las de los jefes llevan el dibujo de su elemento, y tiene que verse de quién es cada una.
+
+## Dibujo o efecto (dueño, 28 de diciembre)
+
+Su duda: mezclar dibujos con efectos puede quedar raro, y un tornado no se dibuja bien. «Si no, van a aparecer PNGs volando.» **Propuesta de Claude, con una prueba hecha y a falta de su visto bueno:**
+
+- **Los dibujos del Cartógrafo, para la barra, el libro y cuando nace el hechizo.**
+- **Todo lo que pasa en el mundo, con efectos de Godot:** orbes en vuelo, explosiones y trampas, de principio a fin con la misma técnica, para que no cambie de estilo a la mitad.
+- **Efectos de tonos planos y borde nítido, con los colores del icono,** no fuego realista ni brillos difusos: así pegan con las criaturas y los mapas.
+- Lo sólido (piedra, cuchilla, semilla, diente) puede tener una pieza dibujada dentro del efecto, porque es un objeto.
+
+La prueba: `node tools/godot/test.mjs magic_look` (`godot/tests/proto_fire.gdshader`): el orbe de fuego de hoy, el mismo con efectos y un tornado. El juego no ha cambiado.
