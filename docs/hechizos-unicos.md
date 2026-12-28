@@ -1,6 +1,6 @@
 # Hechizos únicos
 
-**Idea del dueño, 28 de diciembre de 2026.** Sin montar. Lo que pidió es suyo; el resto, propuesta de Claude por hablar.
+**Idea del dueño, 28 de diciembre de 2026.** **Aprobado ese mismo día, con el funcionamiento que propuso Claude. Sin montar.** Los hechizos de cada elemento están por diseñar.
 
 ## Lo que pidió
 
@@ -14,7 +14,7 @@ De tu mano salen raíces que se van extendiendo y encogiendo por el suelo. Cogen
 
 Propuesta de detalle: mantienes, y las raíces buscan solas a los que haya delante, hasta cuatro. Al soltar, salen volando hacia donde apuntas y chocan con lo que haya. A un jefe no lo levantan: lo aprietan y le hacen más daño.
 
-## Propuesta de cómo funcionan
+## Cómo funcionan
 
 1. **Ocupan un hueco de los cuatro,** como cualquier hechizo.
 2. **No son más fuertes que los tuyos: son distintos.** Si pegaran más, los normales sobrarían, y los normales son el corazón del juego.
