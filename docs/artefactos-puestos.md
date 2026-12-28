@@ -1,6 +1,6 @@
 # Los artefactos, puestos (28 de diciembre)
 
-**Idea del dueño:** los que tengan sentido se ven en el mago. No todos, y algunos solo en la vista de frente. El reparto es propuesta de Claude, **sin aprobar ni construir.**
+**Idea del dueño:** los que tengan sentido se ven en el mago. No todos, y algunos solo en la vista de frente. El reparto es de Claude, **aprobado por el dueño ese mismo día, sin construir.** Le gusta mucho que un juego enseñe lo que llevas puesto.
 
 **Hoy:** todo lo que llevas cuelga pequeño del cinturón, al lado contrario del libro. De frente no se ve ninguno.
 
