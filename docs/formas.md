@@ -48,11 +48,11 @@ Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve for
 
 Decidido por el dueño el 28 de diciembre; **sin montar.** Hoy es al revés: orbe 520 px (casi 11 casillas), rayo 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
 
-Números propuestos, por confirmar:
+Números, con el visto bueno del dueño:
 
 - **Lanza: 11 casillas.** Para que no se descontrole, atraviesa a cinco como mucho (idea del dueño: un tope de enemigos). Subir ese tope puede ser una mejora de su maestría.
 - **Orbe: 9 casillas.** Rayo y canalización, como están.
-- **Las lanzas que hacen algo en la punta** (agua, relámpago y luz) acaban donde apuntas, no siempre a once casillas; si no, su efecto caería lejos de la pelea.
+- **Las lanzas que hacen algo en la punta** (agua, relámpago y luz) acaban donde apuntas, hasta once casillas: eliges dónde cae su efecto. **Las demás siguen rectas hasta el final** (dueño): así dan también a quien se cruce después de lanzarlas.
 - **Las de los enemigos no cambian** con esto: su alcance es suyo y va con su aviso.
 
 ## Qué coge una forma derivada
