@@ -46,7 +46,7 @@ Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve for
 
 ## Nombres en español: hielo, rayo y haz
 
-Decidido por el dueño el 28 de diciembre; **sin cambiar todavía en el juego.** Solo cambia el español; en inglés todo sigue igual.
+Decidido por el dueño el 28 de diciembre; **cambiado en el juego (v0.165.1).** Solo cambia el español; en inglés todo sigue igual.
 
 - **Frost:** el elemento es **Hielo**, no «Escarcha».
 - **Lightning:** el elemento es **Rayo**, no «Relámpago».

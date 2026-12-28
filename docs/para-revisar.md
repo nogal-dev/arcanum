@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.165.1: Hielo, Rayo y Haz
+
+**Qué trae:** los nombres nuevos en español, en 55 frases, una a una.
+
+**Lo que decidí yo:** el arquero pasa a «Arquero de hielo»; «Escarchillo», el artefacto «El corazón de escarcha» y «Relámpago bífido» se quedan.
+
 ## v0.165: «Puntales», la cuarta misión de Rimewater
 
 **Qué trae:** el muro de hielo se mueve. Tres cajones de tablas se llenan de agua y el latido los convierte en pilares: calle, lago y cantera. A la vez, convences o no a la aldea de subir a la repisa.

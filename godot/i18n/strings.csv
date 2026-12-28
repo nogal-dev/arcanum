@@ -67,9 +67,9 @@ Steel,Steel,Acero
 Earth,Earth,Tierra
 Plant,Plant,Planta
 Water,Water,Agua
-Frost,Frost,Escarcha
+Frost,Frost,Hielo
 Wind,Wind,Viento
-Lightning,Lightning,Relámpago
+Lightning,Lightning,Rayo
 Steam,Steam,Vapor
 Sand,Sand,Arena
 Orb,Orb,Orbe
@@ -80,7 +80,7 @@ Nova,Nova,Nova
 Channel,Channel,Canalización
 Shield,Shield,Escudo
 Orbit,Orbit,Órbita
-Beam,Beam,Rayo
+Beam,Beam,Haz
 Aura,Aura,Aura
 Trap,Trap,Trampa
 Scald,Scald,Escaldadura
@@ -99,7 +99,7 @@ Creatures fight back,Creatures fight back,Las criaturas contraatacan
 You fall,You fall,Caes
 Everything you learned stays with you.,Everything you learned stays with you.,Todo lo que aprendiste sigue contigo.
 {name} earned: {desc},{name} earned: {desc},{name} conseguido: {desc}
-A surge of {el} understanding.,A surge of {el} understanding.,Una oleada de comprensión del {el}.
+A surge of {el} understanding.,A surge of {el} understanding.,Una oleada de comprensión de {el}.
 Fizzle,Fizzle,Se apaga
 {name} (elite),{name} (elite),{name} (élite)
 Second wind!,Second wind!,¡Segundo aliento!
@@ -111,7 +111,7 @@ Cinder Warden,Cinder Warden,Guardián de Ceniza
 Tide caller,Tide caller,Llamamareas
 Mist wisp,Mist wisp,Fuego fatuo de niebla
 Bog lurker,Bog lurker,Acechador del pantano
-Frost archer,Frost archer,Arquero de escarcha
+Frost archer,Frost archer,Arquero de hielo
 Rime Witch,Rime Witch,Bruja de la Escarcha
 Storm shaman,Storm shaman,Chamán de la tormenta
 Gale hawk,Gale hawk,Halcón del vendaval
@@ -192,7 +192,7 @@ Cinder Road (fire),Cinder Road (fire),Camino de Ceniza (fuego)
 Saltmarsh (water),Saltmarsh (water),Marisma Salada (agua)
 Galecrag (wind),Galecrag (wind),Risco del Vendaval (viento)
 Greystone Quarry (earth),Greystone Quarry (earth),Cantera Piedragrís (tierra)
-Rimewater (frost),Rimewater (frost),Aguaescarcha (escarcha)
+Rimewater (frost),Rimewater (frost),Aguaescarcha (hielo)
 Leave the mine,Leave the mine,Salir de la mina
 Onward,Onward,Adelante
 Leave the forge,Leave the forge,Salir de la forja
@@ -630,7 +630,7 @@ Chilled enemies take 15% more from everything and 25% more from earth.,Chilled e
 Deep freeze,Deep freeze,Congelación profunda
 Chilling an enemy three times freezes it solid.,Chilling an enemy three times freezes it solid.,Enfriar a un enemigo tres veces lo congela por completo.
 Flash freeze,Flash freeze,Congelación súbita
-Frost critical hits freeze the target for a second.,Frost critical hits freeze the target for a second.,Los golpes críticos de escarcha congelan al objetivo durante un segundo.
+Frost critical hits freeze the target for a second.,Frost critical hits freeze the target for a second.,Los golpes críticos de hielo congelan al objetivo durante un segundo.
 Three chills or one critical hit freeze an enemy solid.,Three chills or one critical hit freeze an enemy solid.,Tres enfriamientos o un golpe crítico congelan a un enemigo por completo.
 Frostbite,Frostbite,Mordedura helada
 Frozen enemies take damage over time.,Frozen enemies take damage over time.,Los enemigos congelados sufren daño con el tiempo.
@@ -640,8 +640,8 @@ Deep freeze and Flash freeze last 50% longer.,Deep freeze and Flash freeze last 
 Glacial,Glacial,Glacial
 A frozen enemy that dies shatters into icy shards.,A frozen enemy that dies shatters into icy shards.,Un enemigo congelado que muere estalla en esquirlas de hielo.
 Absolute zero,Absolute zero,Cero absoluto
-Every tenth frost hit freezes everything near the target.,Every tenth frost hit freezes everything near the target.,Cada décimo golpe de escarcha congela todo lo que rodea al objetivo.
-"Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Cada décimo golpe de escarcha congela a un grupo, y los enemigos congelados estallan al morir."
+Every tenth frost hit freezes everything near the target.,Every tenth frost hit freezes everything near the target.,Cada décimo golpe de hielo congela todo lo que rodea al objetivo.
+"Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Every tenth frost hit freezes a crowd, and frozen enemies shatter when they die.","Cada décimo golpe de hielo congela a un grupo, y los enemigos congelados estallan al morir."
 Gust,Gust,Racha
 Wind hits push 60% harder.,Wind hits push 60% harder.,Los golpes de viento empujan un 60% más fuerte.
 Gale,Gale,Vendaval
@@ -668,10 +668,10 @@ Tempest,Tempest,Tempestad
 Every tenth wind cast releases a gale that hurls everything around you away for 200%.,Every tenth wind cast releases a gale that hurls everything around you away for 200%.,Cada décimo hechizo de viento libera un vendaval que lanza lejos todo lo que te rodea con un 200%.
 Every tenth wind cast leaves a tornado and releases a gale.,Every tenth wind cast leaves a tornado and releases a gale.,Cada décimo hechizo de viento deja un tornado y libera un vendaval.
 Spark,Spark,Chispa
-Lightning hits jump to a nearby enemy for 30%.,Lightning hits jump to a nearby enemy for 30%.,Los golpes de relámpago saltan a un enemigo cercano con un 30%.
+Lightning hits jump to a nearby enemy for 30%.,Lightning hits jump to a nearby enemy for 30%.,Los golpes de rayo saltan a un enemigo cercano con un 30%.
 Static,Static,Estática
-Lightning hits have +15% critical chance.,Lightning hits have +15% critical chance.,Los golpes de relámpago tienen un +15% de probabilidad de crítico.
-Lightning sparks to a nearby enemy and crits 15% more often.,Lightning sparks to a nearby enemy and crits 15% more often.,El relámpago chispea a un enemigo cercano y hace críticos un 15% más a menudo.
+Lightning hits have +15% critical chance.,Lightning hits have +15% critical chance.,Los golpes de rayo tienen un +15% de probabilidad de crítico.
+Lightning sparks to a nearby enemy and crits 15% more often.,Lightning sparks to a nearby enemy and crits 15% more often.,El rayo chispea a un enemigo cercano y hace críticos un 15% más a menudo.
 Charged,Charged,Cargado
 Shock lasts 50% longer.,Shock lasts 50% longer.,La descarga dura un 50% más.
 Jolt,Jolt,Sacudida
@@ -680,17 +680,17 @@ Shocking an already shocked enemy stuns it briefly.,Shocking an already shocked 
 Conduit,Conduit,Conducto
 Shocked enemies take 50% more damage instead of 25%.,Shocked enemies take 50% more damage instead of 25%.,Los enemigos electrizados reciben un 50% más de daño en lugar de un 25%.
 Arc flash,Arc flash,Arco voltaico
-Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Los golpes de relámpago sobre un enemigo empapado saltan a todos los enemigos empapados cercanos.
-"Shocked enemies take 50% more, and lightning races through soaked enemies.","Shocked enemies take 50% more, and lightning races through soaked enemies.","Los enemigos electrizados reciben un 50% más, y el relámpago recorre a los enemigos empapados."
+Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Lightning hits on a soaked enemy jump to every soaked enemy nearby.,Los golpes de rayo sobre un enemigo empapado saltan a todos los enemigos empapados cercanos.
+"Shocked enemies take 50% more, and lightning races through soaked enemies.","Shocked enemies take 50% more, and lightning races through soaked enemies.","Los enemigos electrizados reciben un 50% más, y el rayo recorre a los enemigos empapados."
 Thunderclap,Thunderclap,Trueno
-Every fifth lightning hit calls a bolt down from the sky.,Every fifth lightning hit calls a bolt down from the sky.,Cada quinto golpe de relámpago hace caer un rayo del cielo.
+Every fifth lightning hit calls a bolt down from the sky.,Every fifth lightning hit calls a bolt down from the sky.,Cada quinto golpe de rayo hace caer otro del cielo.
 Surge,Surge,Oleada
-Every fifth lightning cast is free and starts no cooldown.,Every fifth lightning cast is free and starts no cooldown.,Cada quinto relámpago es gratis y no inicia recarga.
-"Every fifth lightning hit calls a bolt, and every fifth cast is free.","Every fifth lightning hit calls a bolt, and every fifth cast is free.","Cada quinto golpe de relámpago hace caer un rayo, y cada quinto hechizo es gratis."
+Every fifth lightning cast is free and starts no cooldown.,Every fifth lightning cast is free and starts no cooldown.,Cada quinto hechizo de rayo es gratis y no inicia recarga.
+"Every fifth lightning hit calls a bolt, and every fifth cast is free.","Every fifth lightning hit calls a bolt, and every fifth cast is free.","Cada quinto golpe de rayo hace caer otro del cielo, y cada quinto hechizo es gratis."
 Storm,Storm,Tormenta
 Shocked enemies near each other zap one another.,Shocked enemies near each other zap one another.,Los enemigos electrizados cercanos entre sí se descargan unos a otros.
 Discharge,Discharge,Descarga
-A shocked enemy that dies explodes in lightning.,A shocked enemy that dies explodes in lightning.,Un enemigo electrizado que muere explota en relámpagos.
+A shocked enemy that dies explodes in lightning.,A shocked enemy that dies explodes in lightning.,Un enemigo electrizado que muere explota en rayos.
 Shocked enemies zap each other and explode when they die.,Shocked enemies zap each other and explode when they die.,Los enemigos electrizados se descargan entre sí y explotan al morir.
 Haze,Haze,Calima
 Scalding lasts 50% longer.,Scalding lasts 50% longer.,La escaldadura dura un 50% más.
@@ -749,7 +749,7 @@ A wide arc that rolls forward from you.,A wide arc that rolls forward from you.,
 Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Hold to pour a continuous stream of magic into the enemy you aim at. Drains mana while held.,Mantén para verter un chorro continuo de magia sobre el enemigo al que apuntas. Gasta maná mientras lo mantienes.
 Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Raise a shield in front of you for a moment to block what is coming. Time it well; you cannot cast while it is up.,Alza un escudo ante ti un instante para bloquear lo que viene. Elige bien el momento: no puedes lanzar hechizos mientras está alzado.
 Hold to keep orbs circling you; they strike every enemy they touch.,Hold to keep orbs circling you; they strike every enemy they touch.,Mantén para que los orbes giren a tu alrededor; golpean a todo enemigo que tocan.
-Hold to fire a continuous ray toward your aim that pierces everything in its path.,Hold to fire a continuous ray toward your aim that pierces everything in its path.,Mantén para disparar un rayo continuo hacia tu punto de mira que atraviesa todo a su paso.
+Hold to fire a continuous ray toward your aim that pierces everything in its path.,Hold to fire a continuous ray toward your aim that pierces everything in its path.,Mantén para disparar un haz continuo hacia tu punto de mira que atraviesa todo a su paso.
 Hold to surround yourself with a field that pulses against every enemy inside.,Hold to surround yourself with a field that pulses against every enemy inside.,Mantén para rodearte de un campo que pulsa contra todo enemigo en su interior.
 Marks the ground at your aim; it erupts after a short delay.,Marks the ground at your aim; it erupts after a short delay.,Marca el suelo donde apuntas; estalla tras un breve retraso.
 Swift,Swift,Veloz
@@ -892,7 +892,7 @@ Penetrate,Penetrate,Penetrar
 The stream passes through its first target to the one behind.,The stream passes through its first target to the one behind.,El flujo atraviesa a su primer objetivo y llega al que está detrás.
 The stream pierces its target and splits to another nearby.,The stream pierces its target and splits to another nearby.,El flujo atraviesa a su objetivo y se divide hacia otro cercano.
 Efficient,Efficient,Eficiente
-"Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Todo hechizo mantenido (canalización, órbita, rayo, aura) gasta un 30% menos de maná."
+"Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Every held spell (channel, orbit, beam, aura) drains 30% less mana.","Todo hechizo mantenido (canalización, órbita, haz, aura) gasta un 30% menos de maná."
 Fluid,Fluid,Fluido
 You move 30% faster while channelling.,You move 30% faster while channelling.,Te mueves un 30% más rápido mientras canalizas.
 "Every held spell drains 30% less, and you move 30% faster while channelling.","Every held spell drains 30% less, and you move 30% faster while channelling.",Todo hechizo mantenido gasta un 30% menos y te mueves un 30% más rápido mientras canalizas.
@@ -949,30 +949,30 @@ Gravity,Gravity,Gravedad
 Circling orbs pull nearby enemies toward you.,Circling orbs pull nearby enemies toward you.,Los orbes que giran atraen hacia ti a los enemigos cercanos.
 "Huge, heavy orbs that pull enemies into their path.","Huge, heavy orbs that pull enemies into their path.",Orbes enormes y pesados que atraen a los enemigos a su camino.
 Focus,Focus,Enfoque
-The beam deals 20% more damage.,The beam deals 20% more damage.,El rayo hace un 20% más de daño.
-Wide beam,Wide beam,Rayo ancho
-The beam is 50% wider.,The beam is 50% wider.,El rayo es un 50% más ancho.
-The beam is 50% wider and 20% stronger.,The beam is 50% wider and 20% stronger.,El rayo es un 50% más ancho y un 20% más fuerte.
-Long beam,Long beam,Rayo largo
-The beam is 30% longer.,The beam is 30% longer.,El rayo es un 30% más largo.
+The beam deals 20% more damage.,The beam deals 20% more damage.,El haz hace un 20% más de daño.
+Wide beam,Wide beam,Haz ancho
+The beam is 50% wider.,The beam is 50% wider.,El haz es un 50% más ancho.
+The beam is 50% wider and 20% stronger.,The beam is 50% wider and 20% stronger.,El haz es un 50% más ancho y un 20% más fuerte.
+Long beam,Long beam,Haz largo
+The beam is 30% longer.,The beam is 30% longer.,El haz es un 30% más largo.
 Ignite,Ignite,Ignición
-The beam applies its status twice as long.,The beam applies its status twice as long.,El rayo aplica su estado durante el doble de tiempo.
-A longer beam that leaves long-lasting statuses.,A longer beam that leaves long-lasting statuses.,Un rayo más largo que deja estados duraderos.
+The beam applies its status twice as long.,The beam applies its status twice as long.,El haz aplica su estado durante el doble de tiempo.
+A longer beam that leaves long-lasting statuses.,A longer beam that leaves long-lasting statuses.,Un haz más largo que deja estados duraderos.
 Prism,Prism,Prisma
-The beam splits in two at its end.,The beam splits in two at its end.,El rayo se divide en dos al final.
-Twin rays,Twin rays,Rayos gemelos
-Two parallel rays at 60% damage.,Two parallel rays at 60% damage.,Dos rayos paralelos con un 60% de daño.
-"Two parallel rays at full damage, each splitting at its end.","Two parallel rays at full damage, each splitting at its end.","Dos rayos paralelos con todo su daño, cada uno dividiéndose al final."
+The beam splits in two at its end.,The beam splits in two at its end.,El haz se divide en dos al final.
+Twin rays,Twin rays,Haces gemelos
+Two parallel rays at 60% damage.,Two parallel rays at 60% damage.,Dos haces paralelos con un 60% de daño.
+"Two parallel rays at full damage, each splitting at its end.","Two parallel rays at full damage, each splitting at its end.","Dos haces paralelos con todo su daño, cada uno dividiéndose al final."
 Burn-in,Burn-in,Quemadura progresiva
-"Enemies kept in the beam take more damage the longer they stay, up to double.","Enemies kept in the beam take more damage the longer they stay, up to double.","Los enemigos que permanecen en el rayo reciben más daño cuanto más tiempo estén, hasta el doble."
+"Enemies kept in the beam take more damage the longer they stay, up to double.","Enemies kept in the beam take more damage the longer they stay, up to double.","Los enemigos que permanecen en el haz reciben más daño cuanto más tiempo estén, hasta el doble."
 Overheat,Overheat,Sobrecalentamiento
-"Every 2 seconds held, the beam flares along its whole line for 200%.","Every 2 seconds held, the beam flares along its whole line for 200%.","Cada 2 segundos manteniéndolo, el rayo destella a lo largo de toda su línea al 200%."
-The beam builds up on its targets and flares every 2 seconds.,The beam builds up on its targets and flares every 2 seconds.,El rayo se acumula sobre sus objetivos y destella cada 2 segundos.
-Sunbeam,Sunbeam,Rayo de sol
-The beam is three times as wide.,The beam is three times as wide.,El rayo es tres veces más ancho.
+"Every 2 seconds held, the beam flares along its whole line for 200%.","Every 2 seconds held, the beam flares along its whole line for 200%.","Cada 2 segundos manteniéndolo, el haz destella a lo largo de toda su línea al 200%."
+The beam builds up on its targets and flares every 2 seconds.,The beam builds up on its targets and flares every 2 seconds.,El haz se acumula sobre sus objetivos y destella cada 2 segundos.
+Sunbeam,Sunbeam,Haz de sol
+The beam is three times as wide.,The beam is three times as wide.,El haz es tres veces más ancho.
 Lens,Lens,Lente
-Beam hits have +25% critical chance.,Beam hits have +25% critical chance.,Los impactos del rayo tienen un +25% de probabilidad de crítico.
-A beam three times as wide that crits 25% more often.,A beam three times as wide that crits 25% more often.,Un rayo tres veces más ancho que hace crítico un 25% más a menudo.
+Beam hits have +25% critical chance.,Beam hits have +25% critical chance.,Los impactos del haz tienen un +25% de probabilidad de crítico.
+A beam three times as wide that crits 25% more often.,A beam three times as wide that crits 25% more often.,Un haz tres veces más ancho que hace crítico un 25% más a menudo.
 Wider aura,Wider aura,Aura amplia
 The aura is 25% larger.,The aura is 25% larger.,El aura es un 25% mayor.
 Potent,Potent,Potente
@@ -1205,13 +1205,13 @@ The fire took it before you could put it out.,The fire took it before you could 
 A building on fire,A building on fire,Un edificio en llamas
 Water douses the flames.,Water douses the flames.,El agua apaga las llamas.
 Sand smothers the fire.,Sand smothers the fire.,La arena sofoca el fuego.
-Frost chokes the flames.,Frost chokes the flames.,La escarcha ahoga las llamas.
+Frost chokes the flames.,Frost chokes the flames.,El hielo ahoga las llamas.
 "Steam dampens it, a little.","Steam dampens it, a little.","El vapor lo amortigua, un poco."
 Earth buries the embers.,Earth buries the embers.,La tierra entierra las brasas.
 Fire only feeds it!,Fire only feeds it!,¡El fuego solo lo alimenta!
 The wind fans the flames!,The wind fans the flames!,¡El viento aviva las llamas!
 Plants give it more to burn!,Plants give it more to burn!,¡Las plantas le dan más que quemar!
-Lightning sparks it higher!,Lightning sparks it higher!,¡El relámpago lo prende más alto!
+Lightning sparks it higher!,Lightning sparks it higher!,¡El rayo lo prende más alto!
 Steel clangs off. Nothing changes.,Steel clangs off. Nothing changes.,El acero rebota con estruendo. No cambia nada.
 "Yes, that's it! Keep going!","Yes, that's it! Keep going!","¡Sí, eso es! ¡Sigue!"
 "It's working, don't stop!","It's working, don't stop!","¡Funciona, no pares!"
@@ -1233,8 +1233,8 @@ doused the flames with water,doused the flames with water,apagaste las llamas co
 dousing the flames with water,dousing the flames with water,apagando las llamas con agua
 smothered the fire under sand,smothered the fire under sand,sofocaste el fuego bajo la arena
 smothering the fire under sand,smothering the fire under sand,sofocando el fuego bajo la arena
-choked the flames with frost,choked the flames with frost,ahogaste las llamas con escarcha
-choking the flames with frost,choking the flames with frost,ahogando las llamas con escarcha
+choked the flames with frost,choked the flames with frost,ahogaste las llamas con hielo
+choking the flames with frost,choking the flames with frost,ahogando las llamas con hielo
 damped the fire down with steam,damped the fire down with steam,amortiguaste el fuego con vapor
 damping the fire down with steam,damping the fire down with steam,amortiguando el fuego con vapor
 buried the embers under earth,buried the embers under earth,enterraste las brasas bajo la tierra
@@ -1245,8 +1245,8 @@ fanned the flames with wind,fanned the flames with wind,avivaste las llamas con 
 fanning the flames with wind,fanning the flames with wind,avivando las llamas con viento
 gave it more to burn,gave it more to burn,le diste más que quemar
 giving it more to burn,giving it more to burn,dándole más que quemar
-sparked it higher with lightning,sparked it higher with lightning,lo prendiste más alto con un relámpago
-sparking it higher with lightning,sparking it higher with lightning,prendiéndolo más alto con un relámpago
+sparked it higher with lightning,sparked it higher with lightning,lo prendiste más alto con un rayo
+sparking it higher with lightning,sparking it higher with lightning,prendiéndolo más alto con un rayo
 threw steel at it,threw steel at it,le lanzaste acero
 throwing steel at it,throwing steel at it,lanzándole acero
 Pell's farmhouse,Pell's farmhouse,la granja de Pell
@@ -1351,7 +1351,7 @@ A cart stuck in the mud,A cart stuck in the mud,Un carro atascado en el barro
 Stuck,Stuck,Atascado
 {name} is going under! {n}s,{name} is going under! {n}s,¡{name} se hunde! {n} s
 Earth firms up the ground under the wheels.,Earth firms up the ground under the wheels.,La tierra afirma el suelo bajo las ruedas.
-Frost hardens the mud into a track.,Frost hardens the mud into a track.,La escarcha endurece el barro como una pista.
+Frost hardens the mud into a track.,Frost hardens the mud into a track.,El hielo endurece el barro como una pista.
 Dry sand soaks up the mud.,Dry sand soaks up the mud.,La arena seca empapa el barro.
 Roots knit together under the wheels.,Roots knit together under the wheels.,Las raíces se entretejen bajo las ruedas.
 Steel under the wheels takes the weight.,Steel under the wheels takes the weight.,El acero bajo las ruedas aguanta el peso.
@@ -1501,7 +1501,7 @@ A steel spike bites into the ice.,A steel spike bites into the ice.,Una púa de 
 Lightning's heat bores into the ice.,Lightning's heat bores into the ice.,El calor del rayo perfora el hielo.
 Sand scours the ice thinner.,Sand scours the ice thinner.,La arena lija el hielo y lo adelgaza.
 "Water only freezes on top, thicker!","Water only freezes on top, thicker!","¡El agua solo se hiela encima, más gruesa!"
-Frost freezes it harder!,Frost freezes it harder!,¡La escarcha lo hiela aún más!
+Frost freezes it harder!,Frost freezes it harder!,¡El hielo lo congela aún más!
 The wind freezes it harder!,The wind freezes it harder!,¡El viento lo hiela aún más!
 Vines creep into the ice and get stuck!,Vines creep into the ice and get stuck!,¡Las enredaderas se meten en el hielo y se quedan atrapadas!
 It's melting! It's melting!,It's melting! It's melting!,¡Se derrite! ¡Se derrite!
@@ -1617,7 +1617,7 @@ A rush of mud washes the rocks off the road.,A rush of mud washes the rocks off 
 Sand fills the gaps into a ramp.,Sand fills the gaps into a ramp.,La arena rellena los huecos y hace una rampa.
 Steam only makes the rocks slippery!,Steam only makes the rocks slippery!,¡El vapor solo hace que las rocas resbalen!
 Fire cracks the rocks red hot!,Fire cracks the rocks red hot!,¡El fuego agrieta las rocas al rojo!
-Frost glues the rocks together!,Frost glues the rocks together!,¡La escarcha pega las rocas entre sí!
+Frost glues the rocks together!,Frost glues the rocks together!,¡El hielo pega las rocas entre sí!
 Roots bind the rocks in place!,Roots bind the rocks in place!,¡Las raíces atan las rocas donde están!
 The wind brings more stones down!,The wind brings more stones down!,¡El viento hace caer más piedras!
 That's it! The road's opening!,That's it! The road's opening!,¡Eso es! ¡El camino se abre!
@@ -2973,8 +2973,8 @@ Sweeps,Sweeps,Barre
 The glass of a lantern,The glass of a lantern,El cristal de un farol
 "Ilvo, the glassblower of the capital's workshops, needs a hand that knows when to stop.","Ilvo, the glassblower of the capital's workshops, needs a hand that knows when to stop.","Ilvo, el soplador de los talleres de la capital, necesita una mano que sepa cuándo parar."
 "I turn the pipe. If I sneeze, it's a different vase.","I turn the pipe. If I sneeze, it's a different vase.","Yo giro la caña. Si estornudo, sale otro jarrón."
-"You can channel, good, that's half of it. The other half is heat, and you haven't any. Fire would do, or lightning, or steam. Glass doesn't care for the rest. Come back when you have one of the three.","You can channel, good, that's half of it. The other half is heat, and you haven't any. Fire would do, or lightning, or steam. Glass doesn't care for the rest. Come back when you have one of the three.","Sabes canalizar, bien, eso es la mitad. La otra mitad es calor, y tú no tienes. Me valdría el fuego, o el relámpago, o el vapor. Al vidrio, lo demás le da igual. Vuelve cuando tengas uno de los tres."
-"By its colour. Dark red, it's going cold, and it cracks. Orange, there it is, and I blow. White, it runs onto the floor. Fire, lightning and steam warm it. If you overdo it, let it rest, or calm it with water, wind or frost, and mind the frost. The others do nothing to it: glass isn't a garden. And stay near that tub. It's spring water, you'll breathe better.","By its colour. Dark red, it's going cold, and it cracks. Orange, there it is, and I blow. White, it runs onto the floor. Fire, lightning and steam warm it. If you overdo it, let it rest, or calm it with water, wind or frost, and mind the frost. The others do nothing to it: glass isn't a garden. And stay near that tub. It's spring water, you'll breathe better.","Por el color. Rojo oscuro, se enfría y se raja. Naranja, ahí está, y yo soplo. Blanco, se escurre al suelo. El fuego, el relámpago y el vapor lo calientan. Si te pasas, déjalo descansar, o cálmalo con agua, viento o escarcha, y ojo con la escarcha. Los demás no le hacen nada: el vidrio no es un huerto. Y no te alejes de esa tina. Es agua del manantial, respirarás mejor."
+"You can channel, good, that's half of it. The other half is heat, and you haven't any. Fire would do, or lightning, or steam. Glass doesn't care for the rest. Come back when you have one of the three.","You can channel, good, that's half of it. The other half is heat, and you haven't any. Fire would do, or lightning, or steam. Glass doesn't care for the rest. Come back when you have one of the three.","Sabes canalizar, bien, eso es la mitad. La otra mitad es calor, y tú no tienes. Me valdría el fuego, o el rayo, o el vapor. Al vidrio, lo demás le da igual. Vuelve cuando tengas uno de los tres."
+"By its colour. Dark red, it's going cold, and it cracks. Orange, there it is, and I blow. White, it runs onto the floor. Fire, lightning and steam warm it. If you overdo it, let it rest, or calm it with water, wind or frost, and mind the frost. The others do nothing to it: glass isn't a garden. And stay near that tub. It's spring water, you'll breathe better.","By its colour. Dark red, it's going cold, and it cracks. Orange, there it is, and I blow. White, it runs onto the floor. Fire, lightning and steam warm it. If you overdo it, let it rest, or calm it with water, wind or frost, and mind the frost. The others do nothing to it: glass isn't a garden. And stay near that tub. It's spring water, you'll breathe better.","Por el color. Rojo oscuro, se enfría y se raja. Naranja, ahí está, y yo soplo. Blanco, se escurre al suelo. El fuego, el rayo y el vapor lo calientan. Si te pasas, déjalo descansar, o cálmalo con agua, viento o hielo, y ojo con el hielo. Los demás no le hacen nada: el vidrio no es un huerto. Y no te alejes de esa tina. Es agua del manantial, respirarás mejor."
 "There it is, and it's nobody's yet. Now yes, anything you like: touch it with your magic, once. It keeps the last thing that touches it, and that's the light your lantern will give.","There it is, and it's nobody's yet. Now yes, anything you like: touch it with your magic, once. It keeps the last thing that touches it, and that's the light your lantern will give.","Ahí la tienes, y todavía no es de nadie. Ahora sí, lo que tú quieras: tócala con tu magia, una vez. Se queda con lo último que la toca, y esa será la luz que dé tu farol."
 "That does nothing to glass. Heat, I need heat!","That does nothing to glass. Heat, I need heat!","Eso al vidrio no le hace nada. ¡Calor, necesito calor!"
 It has no heat to spare yet!,It has no heat to spare yet!,¡Todavía no le sobra calor!
@@ -3032,7 +3032,7 @@ The Grandmother is split. Talk to Stane in the proving house.,The Grandmother is
 Three holes in a line,Three holes in a line,Tres agujeros en línea
 "Yorre, the wire drawer of the capital's workshops, has never got three holes to look at each other.","Yorre, the wire drawer of the capital's workshops, has never got three holes to look at each other.","Yorre, el trefilero de los talleres de la capital, nunca ha conseguido que tres agujeros se miren entre sí."
 "I pull wire. It isn't a trade for the impatient. What I'm missing is something that goes straight through everything in front of it, and all you have with you is good intentions. The old teacher in your valley shows people a thing she calls a lance. Come back when you can throw one.","I pull wire. It isn't a trade for the impatient. What I'm missing is something that goes straight through everything in front of it, and all you have with you is good intentions. The old teacher in your valley shows people a thing she calls a lance. Come back when you can throw one.","Yo estiro alambre. No es oficio para impacientes. Me hace falta algo que atraviese en recto todo lo que pille, y tú solo traes buenas intenciones. La vieja maestra de tu valle enseña una cosa que llama lanza. Vuelve cuando sepas lanzar una."
-"A lance, good. Of what? No. It has to go through a finger of steel. Fire goes through steel, if it's narrow enough. So does water, pushed hard. Sand, lightning, steel itself if you know how to ask it. Come back with one of those.","A lance, good. Of what? No. It has to go through a finger of steel. Fire goes through steel, if it's narrow enough. So does water, pushed hard. Sand, lightning, steel itself if you know how to ask it. Come back with one of those.","Una lanza, bien. ¿De qué? No. Tiene que atravesar un dedo de acero. El fuego atraviesa el acero si va bien apretado. El agua, si la empujan fuerte. La arena, el relámpago, y el propio acero si se lo sabes pedir. Vuelve con uno de esos."
+"A lance, good. Of what? No. It has to go through a finger of steel. Fire goes through steel, if it's narrow enough. So does water, pushed hard. Sand, lightning, steel itself if you know how to ask it. Come back with one of those.","A lance, good. Of what? No. It has to go through a finger of steel. Fire goes through steel, if it's narrow enough. So does water, pushed hard. Sand, lightning, steel itself if you know how to ask it. Come back with one of those.","Una lanza, bien. ¿De qué? No. Tiene que atravesar un dedo de acero. El fuego atraviesa el acero si va bien apretado. El agua, si la empujan fuerte. La arena, el rayo, y el propio acero si se lo sabes pedir. Vuelve con uno de esos."
 "A wire is a bar that has gone through three holes, each one finer than the last. And the three have to look at each other. If one is off by a hair, the wire comes out like a pig's tail. I drill them one at a time, and in thirty years they have never once lined up. But if something made all three in one go...","A wire is a bar that has gone through three holes, each one finer than the last. And the three have to look at each other. If one is off by a hair, the wire comes out like a pig's tail. I drill them one at a time, and in thirty years they have never once lined up. But if something made all three in one go...","Un alambre es una barra que ha pasado por tres agujeros, cada uno más fino que el anterior. Y los tres tienen que mirarse entre sí. Si uno se desvía un pelo, el alambre sale como el rabo de un cerdo. Yo los hago de uno en uno, y en treinta años no me han cuadrado ni una vez. Pero si algo hiciera los tres de golpe..."
 I'll do it in one go,I'll do it in one go,Los haré de golpe
 "Slide the brass ring along the boards: your lance comes out through there, and a string shows you where it's going. Put the carts on the string. Each has a funnel with a plate at the bottom. What goes in wide is squeezed, comes out thinner, and flies on with more strength, like water when you put your thumb over the pipe. So, the wide plate first, then the middling one, then the fine one. If it gets to the end, it rings the bead.","Slide the brass ring along the boards: your lance comes out through there, and a string shows you where it's going. Put the carts on the string. Each has a funnel with a plate at the bottom. What goes in wide is squeezed, comes out thinner, and flies on with more strength, like water when you put your thumb over the pipe. So, the wide plate first, then the middling one, then the fine one. If it gets to the end, it rings the bead.","Desliza el anillo de latón por la tarima: tu lanza sale por ahí, y una cuerda te enseña adónde va. Pon los carros sobre la cuerda. Cada uno lleva un embudo con una placa al fondo. Lo que entra gordo se aprieta, sale más fino y sigue con más fuerza, como el agua cuando tapas el caño con el pulgar. Así que primero la placa ancha, luego la mediana y al final la fina. Si llega hasta el fondo, hace sonar la cuenta."
@@ -3124,7 +3124,7 @@ Novas,Novas,Novas
 Streams,Streams,Canalizaciones
 Shields,Shields,Escudos
 Orbits,Orbits,Órbitas
-Beams,Beams,Rayos
+Beams,Beams,Haces
 Auras,Auras,Auras
 Traps,Traps,Trampas
 On no key,On no key,Sin tecla
@@ -3142,7 +3142,7 @@ She taught me to choose my ground,She taught me to choose my ground,Me enseñó 
 "First the place, and then the breath.","First the place, and then the breath.","Primero el sitio, y luego el aliento."
 to choose your ground,to choose your ground,a elegir tu sitio
 "Three kilns, and I only have the one pair of lungs. What I'm missing is a breath that goes every way at once. The old teacher in your valley shows people something like that, she calls it a nova. Come back when you have it.","Three kilns, and I only have the one pair of lungs. What I'm missing is a breath that goes every way at once. The old teacher in your valley shows people something like that, she calls it a nova. Come back when you have it.","Tres hornos, y pulmones solo tengo un par. Me hace falta un aliento que vaya hacia todas partes a la vez. La vieja maestra de tu valle enseña algo así, lo llama nova. Vuelve cuando la tengas."
-"A nova, good. Of what? No. Not on a lit kiln, unless you want to go home without eyebrows. I need something that feeds a fire: more fire, lightning, hot steam, or plain wind, like a bellows. Come back with one of those.","A nova, good. Of what? No. Not on a lit kiln, unless you want to go home without eyebrows. I need something that feeds a fire: more fire, lightning, hot steam, or plain wind, like a bellows. Come back with one of those.","Una nova, bien. ¿De qué? No. Con un horno encendido, no, a menos que quieras volver a casa sin cejas. Necesito algo que alimente el fuego: más fuego, relámpago, vapor caliente o viento a secas, como un fuelle. Vuelve con algo de eso."
+"A nova, good. Of what? No. Not on a lit kiln, unless you want to go home without eyebrows. I need something that feeds a fire: more fire, lightning, hot steam, or plain wind, like a bellows. Come back with one of those.","A nova, good. Of what? No. Not on a lit kiln, unless you want to go home without eyebrows. I need something that feeds a fire: more fire, lightning, hot steam, or plain wind, like a bellows. Come back with one of those.","Una nova, bien. ¿De qué? No. Con un horno encendido, no, a menos que quieras volver a casa sin cejas. Necesito algo que alimente el fuego: más fuego, rayo, vapor caliente o viento a secas, como un fuelle. Vuelve con algo de eso."
 "Hear them? A wood fire breathes. It draws air in at the mouth and the flame hides, it lets it out and the flame looks out. And mine breathe each at its own pace, so out of every batch one lot comes out raw, another comes out black, and the rest crack. I blow into one, I run to the next, and by the time I get to the third, the first has gone off on its own again. Now, if somebody blew into all three at once...","Hear them? A wood fire breathes. It draws air in at the mouth and the flame hides, it lets it out and the flame looks out. And mine breathe each at its own pace, so out of every batch one lot comes out raw, another comes out black, and the rest crack. I blow into one, I run to the next, and by the time I get to the third, the first has gone off on its own again. Now, if somebody blew into all three at once...","¿Los oyes? El fuego de leña respira. Toma aire por la boca y la llama se esconde, lo echa y la llama se asoma. Y los míos respiran cada uno a su aire, así que de cada hornada unas tejas salen crudas, otras negras, y el resto se raja. Soplo en uno, corro al siguiente, y cuando llego al tercero, el primero ya va otra vez por su cuenta. Ahora, si alguien soplara en los tres a la vez..."
 I'll blow into all of them,I'll blow into all of them,Yo soplo en todos
 "Let your nova go here, in the yard. The flame ends two steps from you, but the air it pushes goes on along the ground, and the ash shows you where it is. A kiln starts its breath again when that air gets to its fire. So stand where it gets to all of them at the same time. Mind the old one, it has a long throat, and the air still has to go down it. And where you have already blown, there's a round patch without ash, so you won't try the same place twice.","Let your nova go here, in the yard. The flame ends two steps from you, but the air it pushes goes on along the ground, and the ash shows you where it is. A kiln starts its breath again when that air gets to its fire. So stand where it gets to all of them at the same time. Mind the old one, it has a long throat, and the air still has to go down it. And where you have already blown, there's a round patch without ash, so you won't try the same place twice.","Suelta tu nova aquí, en el patio. La llama se acaba a dos pasos de ti, pero el aire que empuja sigue por el suelo, y la ceniza te dice por dónde va. Un horno empieza a respirar de nuevo cuando ese aire llega a su fuego. Así que ponte donde les llegue a todos a la vez. Ojo con el viejo, que tiene la garganta larga y el aire aún tiene que recorrerla. Y donde ya hayas soplado queda un redondel sin ceniza, para que no pruebes dos veces en el mismo sitio."
@@ -3729,7 +3729,7 @@ I went up to look at the sea. She'd put a chair out. Nobody has put a chair out 
 She holds the causeway up. I can tell her that I know,She holds the causeway up. I can tell her that I know,Es ella quien sujeta la calzada. Puedo decirle que lo sé
 "She holds the causeway up. I can tell her I know, or show Wystan the pipe first","She holds the causeway up. I can tell her I know, or show Wystan the pipe first","Es ella quien sujeta la calzada. Puedo decírselo, o enseñarle antes la pipa a Wystan"
 Wystan is waiting at the edge of her ice,Wystan is waiting at the edge of her ice,Wystan espera al borde de su hielo
-"When she turns her back, wait. Earth, steel, frost or plant can hold the road with her","When she turns her back, wait. Earth, steel, frost or plant can hold the road with her","Cuando se dé la vuelta, espera. Tierra, acero, escarcha o planta pueden sujetar la calzada con ella"
+"When she turns her back, wait. Earth, steel, frost or plant can hold the road with her","When she turns her back, wait. Earth, steel, frost or plant can hold the road with her","Cuando se dé la vuelta, espera. Tierra, acero, hielo o planta pueden sujetar la calzada con ella"
 Tell Sanna,Tell Sanna,Decírselo a Sanna
 The one who freezes it,The one who freezes it,La que lo hiela
 "Sanna wants the woman on the ice gone. She lives out past the end of the causeway, in front of the Archive, and every stretch that sinks goes cold first.","Sanna wants the woman on the ice gone. She lives out past the end of the causeway, in front of the Archive, and every stretch that sinks goes cold first.","Sanna quiere fuera a la mujer del hielo. Está pasado el final de la calzada, delante del Archivo, y cada tramo que se hunde se enfría antes."
@@ -5416,7 +5416,7 @@ She let the rope down three times. I hadn't said a word.,She let the rope down t
 The one by the edge,The one by the edge,El del borde
 Sixty years saying that it had a bad temper.,Sixty years saying that it had a bad temper.,Sesenta años diciendo que tenía mal genio.
 The warm stone,The warm stone,La piedra tibia
-"The cold of your enemies doesn't get into you: their frost still hurts, but it neither slows you nor freezes you.","The cold of your enemies doesn't get into you: their frost still hurts, but it neither slows you nor freezes you.","El frío de tus enemigos no te entra: su escarcha sigue haciéndote daño, pero ni te frena ni te congela."
+"The cold of your enemies doesn't get into you: their frost still hurts, but it neither slows you nor freezes you.","The cold of your enemies doesn't get into you: their frost still hurts, but it neither slows you nor freezes you.","El frío de tus enemigos no te entra: su hielo sigue haciéndote daño, pero ni te frena ni te congela."
 It lay at the bottom of a spout on the Cinder Road that wouldn't have anybody near it. In your hand it has never gone cold.,It lay at the bottom of a spout on the Cinder Road that wouldn't have anybody near it. In your hand it has never gone cold.,Estaba en el fondo de un surtidor del Camino de Ceniza que no quería a nadie cerca. En tu mano no se ha enfriado nunca.
 I took it out of the spout that didn't want me there.,I took it out of the spout that didn't want me there.,La saqué del surtidor que no me quería allí.
 The old bank,The old bank,El ribazo viejo
@@ -7358,7 +7358,7 @@ One. Well. It's one more than there was. I'll sleep in my boots.,One. Well. It's
 "They're all still down here. If it falls, it falls on everybody. You could talk to them.","They're all still down here. If it falls, it falls on everybody. You could talk to them.","Siguen todos aquí abajo. Si se cae, se les cae encima a todos. Podrías hablar con ellos."
 "They've passed the hat round. For the boards, they say. But the boards were mine.","They've passed the hat round. For the boards, they say. But the boards were mine.","Han pasado el gorro. Por las tablas, dicen. Pero las tablas eran mías."
 "The wall of ice has moved a finger's width. Before anybody goes in, it has to be propped in three places.","The wall of ice has moved a finger's width. Before anybody goes in, it has to be propped in three places.","El muro de hielo se ha movido un dedo. Antes de que entre nadie, hay que apuntalarlo por tres sitios."
-"Leif's boxes are filled with water, and the beat makes pillars of it. Frost does it at once.","Leif's boxes are filled with water, and the beat makes pillars of it. Frost does it at once.","Los cajones de Leif se llenan de agua, y el latido la convierte en pilares. La escarcha lo hace al momento."
+"Leif's boxes are filled with water, and the beat makes pillars of it. Frost does it at once.","Leif's boxes are filled with water, and the beat makes pillars of it. Frost does it at once.","Los cajones de Leif se llenan de agua, y el latido la convierte en pilares. La magia de hielo lo hace al momento."
 "The ones from the ice go to water that hasn't frozen yet, and knock it out of the box.","The ones from the ice go to water that hasn't frozen yet, and knock it out of the box.","Los del hielo van al agua que aún no se ha helado, y la sacan del cajón."
 "Behind the front ones there are eight more people, where nobody gets from outside.","Behind the front ones there are eight more people, where nobody gets from outside.","Detrás de los de delante hay ocho personas más, donde desde fuera no se llega."
 The four in front will be the last to come out: the rest is leaning on them.,The four in front will be the last to come out: the rest is leaning on them.,Los cuatro de delante saldrán los últimos: en ellos se apoya lo demás.
