@@ -132,6 +132,8 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if not spill.is_empty(): return spill
 	var favour := FavourTalk.talk(npc_id, n, close, reopen)
 	if not favour.is_empty(): return favour
+	var props := PropsTalk.talk(npc_id, n, close, reopen)
+	if not props.is_empty(): return props
 	var missing := MissingTalk.talk(npc_id, n, close, reopen)
 	if not missing.is_empty(): return missing
 	var thaw := ThawTalk.talk(npc_id, n, close, reopen)

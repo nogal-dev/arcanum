@@ -94,7 +94,7 @@ static func on_lake(p: Vector2) -> bool: return Geometry2D.is_point_in_polygon(p
 
 ## (Sight.noise) A spell of yours has ended here.
 static func lands(p: Vector2, el: String) -> void:
-	if not on() or el not in ["fire", "steam", "sand", "frost"] or not on_lake(p): return
+	if not on() or el not in ["fire", "steam", "sand", "frost"] or not on_lake(p) or Props.covers(p): return
 	# (what is held in the hand reports every frame from where you stand, and that isn't where it goes)
 	if Run.P.position.distance_to(p) < 1 and Run.chan.any(func(c): return c.on): return
 	match el:

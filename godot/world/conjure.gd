@@ -325,6 +325,8 @@ static func _doing(el: String, verb: String) -> Array:
 	if not va.is_empty(): kin.call("vale", va.name, Save.d.notes.has("vale:%s:%s" % [verb, el]), "spill", va.p, func(): AshSecrets.conjure(el, verb, va.what))
 	var pu := Pulse.answers(el, verb)
 	if not pu.is_empty(): kin.call("pulse", pu.name, Save.d.notes.has("pulse:%s:%s" % [verb, el]), "river", pu.p, func(): Pulse.conjure(el, verb))
+	var pr := Props.answers(el, verb)
+	if not pr.is_empty(): kin.call("props", pr.name, Save.d.notes.has("props:%s:%s" % [verb, el]), "river", pr.p, func(): Props.conjure(el, verb, pr.id))
 	var fa := Favour.answers(el, verb)
 	if fa >= 0: kin.call("favour", Favour.answer_name(), Save.d.notes.has("favour:%s:%s" % [verb, el]), "favour", Favour.answer_at(fa), func(): Favour.conjure(el, verb, fa))
 	if not fw.is_empty(): kin.call("flow", FlowWords.HERE_BED if el in FlowData.DAM + ["steel"] else FlowWords.HERE, Save.d.notes.has("flow:%s:%s" % [verb, el]), "flow", fw.p, func(): Flow.conjure(el, verb, fw))

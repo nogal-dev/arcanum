@@ -1,6 +1,6 @@
 # Rimewater, hecha de nuevo (propuesta, 27 de diciembre)
 
-**Al dueño le gusta en general la historia y la mazmorra (27 de diciembre).** El plano y los detalles son propuesta de Claude. Es la primera de las zonas de fuera del círculo de Hollowmere. **El mapa y el latido están hechos (v0.154);** también las tres primeras misiones, «Una gota» (v0.155), «La primera» (v0.156) y «Falta uno» (v0.157); faltan la mazmorra, las demás misiones y los secretos. Nombres, fechas y medidas, provisionales. Las reglas comunes están en `zonas.md`.
+**Al dueño le gusta en general la historia y la mazmorra (27 de diciembre).** El plano y los detalles son propuesta de Claude. Es la primera de las zonas de fuera del círculo de Hollowmere. **El mapa y el latido están hechos (v0.154);** también las cuatro primeras misiones, «Puntales» (v0.165), «Una gota» (v0.155), «La primera» (v0.156) y «Falta uno» (v0.157); faltan la mazmorra, las demás misiones y los secretos. Nombres, fechas y medidas, provisionales. Las reglas comunes están en `zonas.md`.
 
 ## Lo que ya cuenta el juego
 

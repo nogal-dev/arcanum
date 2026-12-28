@@ -282,6 +282,11 @@ func _ready() -> void:
 	box.add_child(misrw)
 	misrw.add_child(_label(tr("One is missing")))
 	for q in [["Twelve beds", "call"], ["The cut", "told"], ["Ragna", "found"], ["With Sunniva", "her"], ["The sled goes", "race"], ["The sled stopped", "stopped"], ["The block, alone", "push"], ["With her lads", "helped"], ["Ashore", "home"], ["Torvald awake", "alive"], ["Torvald dead", "dead"], ["Sold", "sold"], ["Too late", "late"]]: misrw.add_child(_button(tr(q[0]), func(): _missing(q[1])))
+	var prrw := HBoxContainer.new()
+	prrw.add_theme_constant_override("separation", 8)
+	box.add_child(prrw)
+	prrw.add_child(_label(tr("Props")))
+	for q in [["The nail", "call", "alive"], ["The street", "street", "alive"], ["The lake", "lake", "alive"], ["The cut, with Ragna", "cut", "alive"], ["The cut, without her", "cut", "late"], ["The last one", "last", "alive"], ["It leans", "set", "alive"], ["Only two", "part", "dead"], ["On the ledge", "up", "alive"], ["All done", "done", "alive"]]: prrw.add_child(_button(tr(q[0]), func(): _props(q[1], q[2])))
 	var thrw := HBoxContainer.new()
 	thrw.add_theme_constant_override("separation", 8)
 	box.add_child(thrw)
@@ -452,6 +457,11 @@ func _favour(what: String) -> void:
 func _missing(what: String) -> void:
 	close()
 	Missing.rehearse(world, what)
+
+
+func _props(what: String, how: String) -> void:
+	close()
+	Props.rehearse(world, what, how)
 
 
 func _thaw(what: String) -> void:

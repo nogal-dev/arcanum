@@ -2,6 +2,26 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.165: «Puntales», la cuarta misión de Rimewater
+
+**Qué trae:** el muro de hielo se mueve. Tres cajones de tablas se llenan de agua y el latido los convierte en pilares: calle, lago y cantera. A la vez, convences o no a la aldea de subir a la repisa.
+
+**Para verlo:** F1, fila «Puntales», diez sitios.
+
+**Lo que decidí yo:**
+- Los moldes son las camas que Leif había hecho para los del hielo.
+- A quien sube a la repisa no lo tienes para pasar cubos.
+- Cada vecino tiene su pega y una sola respuesta que lo convence. Si fallas, puedes volver a hablarle. Sunniva no te escucha si dejaste ir a su padre.
+- Se puede acabar con uno o dos puntales: 25 coronas en vez de 40.
+
+**Lo que me deja dudas:**
+- La calle, solo con los cubos y sin que nadie moleste, se llena en un latido. Con criaturas son unos 90 segundos: puede hacerse larga.
+- Sin Ragna, empujar los tres bloques son unos 45 segundos.
+
+**De prestado:** cajones, pilares, bloques y escoba, dibujados por código.
+
+**Queda por hacer:** el aviso a la gente de río abajo, cuando exista el valle. Cuántos puntales hay y quién ha subido queda guardado, pero aún no cambia nada más: es para la mazmorra.
+
 ## v0.164.2: dos mantis sueltas
 
 **Qué trae:** dos mantis de atizadores, cada una sola, en los campos negros del Camino de Ceniza: una al norte de la puerta de la Forja y otra más arriba, al otro lado del río de lava.

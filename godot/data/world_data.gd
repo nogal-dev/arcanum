@@ -114,6 +114,7 @@ const QUESTS := [
 	{"id":"mirror","name":"The mirror","giver":"odo","desc":"Odo loses a mirror every week on the Galecrag, and blames the hawks. This time you have seen who takes them.","goal":{"kind":"zone"},"xp":300},
 	{"id":"drop","name":"A drop","giver":"ilse","desc":"At Rimewater there are people inside a wall of ice, and there have been for thirty years. Today it has dripped on Ilse for the first time.","goal":{"kind":"zone"},"xp":300},
 	{"id":"missing","name":"One is missing","giver":"leif","desc":"Fourteen went into the ice at Rimewater and one has come out. Leif has counted those who are left with a lamp, and there is one too few.","goal":{"kind":"zone"},"xp":350},
+	{"id":"props","name":"Props","giver":"leif","desc":"The wall of ice at Rimewater has moved, and there are still people behind it. Nobody goes in until it is propped, and in the whole valley there isn't a beam.","goal":{"kind":"zone"},"xp":350},
 	{"id":"first","name":"The first one","giver":"ilse","desc":"If the people in the ice are alive, they have to come out. Nobody has ever done it, and nobody at Rimewater can agree on who goes first.","goal":{"kind":"zone"},"xp":350},
 	{"id":"kite","name":"The kite","giver":"wren","desc":"The bridge over the Galecrag's chasm has been down for years. On the far side there is a girl with a kite and a great deal of string.","goal":{"kind":"zone"},"xp":300},
 	{"id":"sled","name":"The sled","giver":"wren","desc":"Nobody beats Wren down the frozen gully. She says so, and nobody has ever tried.","goal":{"kind":"zone"},"xp":250},

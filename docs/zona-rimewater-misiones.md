@@ -1,6 +1,6 @@
 # Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-Desarrollan la historia de `zona-rimewater.md`. Construidas las tres primeras (v0.155 a v0.157). Nombres, cifras, minutos y frases, provisionales. Los premios, propuestos en `premios.md`.
+Desarrollan la historia de `zona-rimewater.md`. Construidas las cuatro primeras (v0.155 a v0.157 y v0.165). Nombres, cifras, minutos y frases, provisionales. Los premios, propuestos en `premios.md`.
 
 ## La idea en una línea
 
@@ -91,7 +91,17 @@ Ragna no lo niega. Vende hielo que no se derrite, y uno de los bloques llevaba u
 
 **Paso a paso:** Leif cuenta las camas y no salen → la cantera, el corte y la bufanda → Ragna → el trineo en el lago, con sus dos porteadores → el bloque de vuelta, de latido a latido → abrirlo delante de Sunniva, con lo aprendido en «La primera».
 
-## 4. «Puntales»
+## 4. «Puntales» (hecha, v0.165)
+
+**Lo que decidí al construirla** (Claude):
+
+- **Los moldes son las camas** que Leif había hecho para los que salieran: no hay vigas en el valle.
+- **Una sola regla:** lo helado se queda, lo que aún es agua te lo sacan. La escarcha lo hiela sin esperar al latido.
+- **Los de los cubos son los mismos que suben.** A quien convenzas antes de llenar la calle, no está para ayudarte.
+- **Los cuatro de delante salen los últimos,** porque en ellos se apoya el resto. Por eso hay que entrar a por los ocho de detrás.
+- **Se puede dejar a medias** (uno o dos), y volver después a llenar los que falten.
+- **El aviso de río abajo no está:** espera al valle, como dice más abajo.
+
 
 Cada persona que sale deja un hueco, y la pared se resiente. Hay ocho más dentro, donde no se llega desde fuera. **Antes de entrar hay que sujetarla.**
 
