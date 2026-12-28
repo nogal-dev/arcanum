@@ -8,7 +8,7 @@
 
 Mantienes el botón y sale una línea continua de unas ocho casillas, que atraviesa a todos. Es la forma que más maná gasta, 20 por segundo. Todos los elementos hacen lo mismo con otro color.
 
-**Cada rayo tiene que ser una cosa** (dueño, 28 de diciembre): lo primero es qué sale de tu mano y cómo se dibuja en el juego; lo que hace sale de ahí.
+**Cada rayo tiene que ser una cosa** (dueño, 28 de diciembre): siempre tiene que estar escrito qué sale de tu mano y cómo se dibuja en el juego. **Pero se piensa al revés de como se cuenta:** primero un efecto que mole, y luego qué aspecto tiene ese efecto; nunca un dibujo al que se le busca un efecto.
 
 ## La idea
 
