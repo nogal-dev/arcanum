@@ -20,7 +20,7 @@ Daños sobre un golpe normal de 100.
 |---|---|---|---|---|
 | **Fuego** | Una hilera de llamas pegadas, el doble de alta que tú. | Las criaturas no se atreven a cruzarla y dan la vuelta. Los proyectiles se queman. Lo que lances tú a través cambia: el agua sale hecha vapor, el hielo, agua, y el acero, al rojo. | 60 a quien la cruce, y se queda ardiendo. | Las llamas estallan y los devuelven: duele más que una pared, y arden. |
 | **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro sin poder atacar. Se traga los hechizos, tuyos y suyos, y cada elemento lo cambia. Pulsas otra vez y cae antes, hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. Más lo que haga el lago. | No chocan: entran y se quedan. |
-| **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, un choque fuerte y un segundo aturdidos. | Como contra cualquier pared. |
+| **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, un choque fuerte y un segundo aturdidos. | Fuerte. La roca que toca revienta, y los trozos dan a los de detrás. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
 | **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
 | **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. Con fuego se pone al rojo. |
@@ -101,10 +101,12 @@ Daños sobre un golpe normal de 100.
 ![El muro de tierra](muro-tierra.png)
 
 1. **Sale del suelo.** Si hay alguien justo encima, lo escupe hacia el lado contrario a ti: 40. No pasa nada ni nadie, tampoco tus hechizos.
-2. **Pulsas otra vez y sale empujada** cuatro casillas, lejos de ti, con todos los que haya delante: 70 a cada uno, y se los lleva.
-3. **Si topa con algo macizo,** los aplasta en medio: un choque fuerte a todos y un segundo aturdidos. La pared se parte. Si no topa con nada, se para y sigue siendo una pared hasta que se le acabe el tiempo.
+2. **Si no vuelves a pulsar, se queda quieto y sirve para estampar** (idea del dueño, 28 de diciembre): lanzas a alguien contra él con otro hechizo y se lleva un choque fuerte. La roca que ha tocado revienta, y los trozos salen despedidos por el otro lado, en abanico, cuatro casillas: 60 a los que pillen, y los echan un paso atrás. *Propuesta de Claude:* solo revienta esa roca, no el muro entero. Son cinco, así que da para cinco, y cada una deja un hueco de una casilla por el que ya se puede pasar y disparar. A ti los trozos no te hacen daño.
+3. **Pulsas otra vez y sale empujada** cuatro casillas, lejos de ti, con todos los que haya delante: 70 a cada uno, y se los lleva.
+4. **Si topa con algo macizo,** los aplasta en medio: un choque fuerte a todos y un segundo aturdidos. La pared se parte. Si no topa con nada, se para y sigue siendo una pared hasta que se le acabe el tiempo.
 
 - **Es el único de los doce que no reacciona con ningún elemento,** y a propósito: es una pared de piedra. Lo que se pierde ahí se gana en que aguanta y en que la mueves.
+- **Se pueden juntar las dos cosas:** estampas a uno o dos y luego empujas las rocas que queden.
 - **Se empuja una vez.** Los que asomen por los lados se libran. A élites los arrastra igual, y el aturdido les dura la mitad. A los jefes, según `choques.md`: a uno enorme no lo mueve, y la pared se rompe contra él.
 - **Por un borde los tira:** la pared se para en el borde, ellos no.
 - **En qué se distingue:** el escudo de tierra se desploma sobre uno; la ola de tierra crece y llega lejos; esto los barre a todos a la vez y los aplasta donde tú has elegido.

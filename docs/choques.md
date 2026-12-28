@@ -99,7 +99,7 @@ Clavas a alguien con una estaca de hielo o de hierro, y luego lanzas un rayo: **
 | Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
 | Arena | La ola, **aprobada**: la duna. Choque medio como mucho, por fuerte que vaya | Sin decidir |
 
-- El choque es el de siempre: cuenta la velocidad y contra qué (arriba). Cada golpe la gasta; al tercero se rompe, como la barrera de hielo.
+- El choque es el de siempre: cuenta la velocidad y contra qué (arriba). Cada golpe la gasta; al tercero se rompe, como la barrera de hielo. El muro de tierra va por rocas: revienta la que tocan, y los trozos dan a los de detrás (`muros.md`).
 - La roca que se conjura con el libro (v0.87) también vale, pero es para el mundo y no se saca en plena pelea.
 - No cierran puertas ni pasos: se deshacen solas.
 
