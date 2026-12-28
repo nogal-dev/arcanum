@@ -31,7 +31,7 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**); con la misma regla se han cambiado el escudo y la nova de luz. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**); con la misma regla se ha cambiado la nova de luz. Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
 
 ## Orbe, lanza y escudo
 
@@ -39,9 +39,9 @@
 |---|---|---|
 | **Orbe** | Una llama que vuela. Al dar, una chispa vuelve y cura un 1 % a ti, o al compañero que esté más herido. 70 | Una bola negra y lenta. Al dar se abre como un agujero negro y se cierra, en menos de medio segundo: las sombras de los que están a dos casillas se estiran hacia él y los arrastran hasta el que has dado. 75, y 25 a los arrastrados; oscurece la sombra de todos. Si está solo, lo clava un instante. A los jefes no los mueve |
 | **Lanza** | Una lanza de sol: atraviesa a todos en línea recta y se queda clavada al final, o en la pared con la que choque, con un fogonazo de casilla y media. Sigue allí ocho segundos como una llama grande, que dispara el triple; una clavada a la vez, y no cuenta para las ocho. 85 a cada uno, y 40 el fogonazo | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
-| **Escudo, de cerca** | Un cristal de colores. El golpe sale por delante hecho rayos de colores, en abanico, a tres casillas. 35 a todos los que alcance | La sombra del que ataca se pone delante y lo para. 60 |
-| **Escudo, un proyectil** | Lo mismo: se deshace en colores | La sombra lo coge y se lo guarda |
-| **Escudo perfecto** | Además ciega a todos los del abanico, segundo y medio | La sombra se queda en pie y va a por él; el proyectil, se lo devuelve |
+| **Escudo, de cerca** | Un cristal de colores. El golpe sale por delante hecho rayos de colores, en cinco rayos en abanico, a tres casillas. 25 por rayo: a uno pequeño o lejano le da uno; a uno grande y pegado a ti, hasta cuatro | **Tu propia sombra** se levanta delante de ti, para el golpe y le da un zarpazo. 40 |
+| **Escudo, un proyectil** | Lo mismo: se deshace en colores | Tu sombra lo coge al vuelo y se lo traga |
+| **Escudo perfecto** | Además ciega a todos los del abanico, segundo y medio | Tu sombra se lanza a por quien te atacó, de cerca o de lejos, lo atraviesa y vuelve a tus pies. 90, y le oscurece la sombra dos veces |
 
 ## Las demás formas (propuesta)
 
@@ -70,7 +70,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 - **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
 - **Cadena de oscuridad:** lo que se reparte no se vuelve a repartir. Con uno solo, lo ata a su sombra, que se levanta.
 - **Órbita de luz sin llamas:** empieza con dos.
-- **Órbita de oscuridad:** tu sombra no repite otros hechizos mantenidos.
+- **Órbita de oscuridad:** es la misma sombra tuya que la del escudo: si lo levantas mientras gira, viene a ponerse delante. tu sombra no repite otros hechizos mantenidos.
 - **Ola de oscuridad:** los jefes no huyen; retroceden un paso. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
 
 ## Benditos y malditos
