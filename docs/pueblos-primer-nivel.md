@@ -1,6 +1,6 @@
 # Tus dos pueblos: los tres primeros niveles (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, aprobada al cerrar el nivel. El segundo nivel, aprobado, con sus parejas repasadas una a una. El tercero, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, aprobada al cerrar el nivel. El segundo nivel, aprobado, con sus parejas repasadas una a una. Las cartas y las cuatro maneras de tomar los pueblos, aprobadas (29 de diciembre). El tercero, aparcado por el dueño hasta que haya más mundo. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
 
@@ -229,6 +229,8 @@ Con lo de siempre construido, las tres parejas elegidas y el enemigo decidido, l
 
 ![El tercer nivel](zonas/pueblos-tercer-nivel.jpg)
 
+**APARCADO por el dueño (29 de diciembre).** Es el nivel en el que más tiempo vas a estar y donde se pelea la defensa final, así que se diseñará con más sistemas y más mundo hechos: de dónde salen la piedra, la madera, el mineral y la comida, y los gremios (primero, el de ladrones y asesinos). **Seguro que entran:** la iglesia, la sucursal y la casa de tu torre completas, y lo que el dueño mandó aquí (la tintorería, la perrera y el camino falso). Lo demás es un punto de partida, no una decisión.
+
 **Propuesta de Claude, sin aprobar,** salvo lo que se indica. Llega hacia Maestro en tu torre, con el primer asalto ganado. Aquí se pelean el segundo asalto, por dos lados, y el del final, por tres.
 
 **Cada obra pide 200 coronas y que te llegue piedra.** A la luz se la manda la cantera; en el oscuro es la parte del jefe de los bandidos, o la cuadrilla de huesos del nigromante (`asentamiento.md`).
@@ -328,6 +330,7 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 | **Círculo de Ceniza** | En tu hoguera, ya quemada (dueño): la ceniza se junta y sale una hoja negra con las letras al rojo. Cuando la lees, se deshace; si no contestas, vuelve a salir otra noche | Sin firma |
 | **Ladrones y asesinos** | Clavada con un cuchillo en la cabecera de tu cama (dueño). Del cuchillo cuelga la llave de tu casa | «Unos amigos», y una llave dibujada: sus rangos son llaves |
 
+- **Vistas de frente** (idea del dueño, 29 de diciembre): llegas al pueblo, te llaman a tu casa y ves la escena entera, como en la hoja. La de los ladrones, propone Claude, sin que te llame nadie: te despiertas y está ahí.
 - **El águila es la misma** que podrás llamar tú (`invocaciones.md`). Suelta la carta, te mira y se deshace en una ráfaga que levanta los papeles de la mesa.
 - **No llevan el nudo negro:** ese es el aviso de que van a matar a alguien, y se guarda para el encargo con tu nombre.
 
@@ -348,7 +351,7 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 
 **Del dueño (29 de diciembre):** el pueblo y lo que construyes son los mismos, pero **no puede tomarse exactamente igual** según quién te mande, y hay que mirar si la gente que vive allí tiene sentido en los dos casos.
 
-**Propuesta de Claude, sin aprobar:**
+**De Claude, aprobado por el dueño (29 de diciembre), con la gente de abajo:**
 
 | Quién te manda | Cómo se toma | Con quién | Lo que deja |
 |---|---|---|---|
