@@ -21,7 +21,9 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 ## Y cuenta también contra qué (norma del dueño, 28 de diciembre)
 
-**Del dueño:** no es lo mismo estrellarse contra una pared que contra el filo de una espada gigante o contra un muro ardiendo. El choque fuerte de arriba es el de una pared normal; contra algo que ya hace daño de por sí, tiene que doler más. **Las cifras son propuesta de Claude, sin aprobar.**
+**Del dueño:** no es lo mismo estrellarse contra una pared que contra el filo de una espada gigante o contra un muro ardiendo. El choque fuerte de arriba es el de una pared normal; contra algo que ya hace daño de por sí, tiene que doler más. **Cifras aprobadas (dueño, 28 de diciembre).**
+
+**Cómo se calcula cualquier choque nuevo** (dueño): una parte la pone la velocidad, otra aquello contra lo que se da, y encima puede haber un efecto de esa cosa.
 
 | Contra qué | Medio | Fuerte | Además |
 |---|---|---|---|

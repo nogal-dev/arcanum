@@ -76,4 +76,6 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Luz | Luciérnaga | Al dar, vuelve una chispa y te cura un 1 %, a ti o al compañero que esté peor. | 70 | Bien. Reciente. |
 | Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a dos casillas. | 75, y 25 a los arrastrados | Bien. Reciente. |
 
-**Son los más sencillos a propósito** (dueño), así que solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera.
+**Son los más sencillos a propósito** (dueño), así que solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera. **Sin aprobar.**
+
+![El orbe de viento](orbe-viento.png)
