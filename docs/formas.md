@@ -1,0 +1,41 @@
+# Todas las formas, y por dónde vamos (28 de diciembre)
+
+Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis: once en el juego y cinco por venir. «No» en la última columna, en las once que ya existen, es que se usan pero sin los efectos propios de cada elemento.
+
+## Base
+
+| Forma | Qué es | Efectos | Nombres | Montada |
+|---|---|---|---|---|
+| Orbe | Un proyectil | Sí | Sí | Sí (v0.160) |
+| Lanza | Una línea que lo atraviesa todo | Sí | Sí | Sí; falta el aspecto nuevo |
+| Nova | Un anillo que sale de ti | Sí (`novas.md`) | Sí | No |
+| Canalización | Un chorro que mantienes | Sí (`canalizaciones.md`) | Sí | No |
+| Escudo | Lo levantas delante de ti | Propuestos (`escudos.md`) | No | No |
+
+## De mezclar dos
+
+| Forma | De qué sale | Efectos | Nombres | Montada |
+|---|---|---|---|---|
+| Trampa | Orbe + nova | Sí (`trampas.md`) | No | Sí (v0.162) |
+| Cadena | Orbe + lanza | No | No | No |
+| Órbita | Orbe + canalización | Solo acero: espadas que giran y salen | No | No |
+| Ola | Lanza + nova | No | No | No |
+| Rayo | Lanza + canalización | No | No | No |
+| Aura | Nova + canalización | No | No | No |
+
+## De mezclar con el escudo
+
+Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí son para entendernos.
+
+| Forma | De qué sale | Qué sería |
+|---|---|---|
+| Escudos giratorios | Escudo + orbe | Varios escudos dando vueltas a tu alrededor |
+| Muro | Escudo + lanza | Una pared que se queda donde la pones; también para tus hechizos |
+| Barrera | Escudo + nova | Te rodea por todos lados |
+| Barrera mantenida | Escudo + canalización | La enciendes y la apagas: gasta maná, pero puedes moverte y lanzar |
+
+## Aparte
+
+| Forma | De qué sale | Qué sería |
+|---|---|---|
+| Invocación | De ninguna, y no se mezcla con ninguna (dueño) | Llamar a alguien que luche a tu lado. La enseñan los maestros repartidos por el mundo (`maestros.md`), y es muy tardía. Sin diseñar por elementos |
