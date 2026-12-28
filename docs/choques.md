@@ -57,7 +57,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 |---|---|---|
 | Hielo | El haz, **aprobado**: la barrera, cuatro segundos. Y las figuras del aura, **aprobada**: un choque cada una, y estallan | Sí |
 | Tierra | La ola: las rocas de la estampida se quedan amontonadas al final, seis segundos (nuevo) | Sí |
-| Acero | La lanza: las hojas que salen del suelo se quedan en pie cuatro segundos, como una verja (nuevo) | Sí |
+| Acero | La lanza: lo que sale del suelo se queda cuatro segundos: una verja de hojas o, si cambia de aspecto (`lanzas-orbes.md`), una espada enorme tumbada (nuevo) | Sí |
 | Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
 | Arena | La ola, **aprobada**: la duna. Choque medio como mucho, por fuerte que vaya | Sin decidir |
 

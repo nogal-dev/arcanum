@@ -29,11 +29,11 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 
 | Elemento | Idea | Qué hace | Daño | Además |
 |---|---|---|---|---|
-| Rayo | Dos polos | Los carga según los atraviesa: uno positivo, el siguiente negativo. Medio segundo después se atraen y chocan de dos en dos. | 105, y 45 a cada uno al chocar | Si queda uno suelto, le cae a él la chispa: 45. |
+| Rayo | Dos polos | Los carga según los atraviesa: uno positivo, el siguiente negativo. Al momento se atraen y chocan de dos en dos. | 105, y 45 a cada uno al chocar | Uno solo sale disparado contra una pared o un hierro. |
 | Hielo | Lo clava donde dé | Se lleva al primero clavado en la punta, hasta la pared o hasta el final, y lo deja helado ahí. Los demás reciben el golpe al pasar. | 90, y un choque fuerte contra la pared | Helado, segundo y medio en la pared; medio si no hay. |
 | Arena | Un gusano de arena | Sale un gusano y avanza saltando: entra y sale del suelo. Se traga a los que pilla, hasta tres, y los escupe al final medio enterrados. | 90, y dos segundos sin poder andar | Enterrados pueden atacar, pero no moverse. |
 | Planta | Zarzas venenosas | Las zarzas se quedan cinco segundos y envenenan: una dosis al pisarlas, y otra por cada segundo encima. | 85, y 15 por segundo cada dosis, hasta tres | El mismo veneno del aura. Ya no sujetan. |
-| Vapor | Se abre como una cortina | El muro se va ensanchando hacia los dos lados, de una casilla a tres, y los empuja despacio delante de él. | 90, y hasta 60 a los que coja dentro | Parte la pelea en dos, contigo en un lado. |
+| Vapor | Se abre como una cortina | Deja un muro de vapor que se ensancha, de una casilla a tres, en tres segundos. Quien quiera salir lo lleva pegado a los talones. | 90 la lanza. El vapor, 20 por segundo dentro | Tres segundos dentro: 60 más. |
 | Fuego | Un dragón de fuego | Sale un dragón que serpentea de lado a lado y deja ardiendo por donde pasa. Con cada uno que se come, crece. | 100, y 10 más por cada uno; el fuego del suelo, igual | Coge más ancho que una lanza recta. |
 
 - **A los jefes:** ni se atraen, ni se clavan en la pared, ni se los traga el gusano. Con el rayo se llevan la chispa; con el hielo, el daño y el freno; con la arena, el mordisco.
@@ -42,8 +42,13 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 - **La de luz se queda clavada también,** pero la lanza sola; la de hielo lleva a alguien.
 
 - **Fuego, aprobada (dueño, 28 de diciembre).** Serpentea **hacia los lados**, y el gusano de arena de arriba abajo, para que no sean lo mismo. Va de lado a lado una casilla a cada parte de la línea, avanza recto hacia donde apuntas y da una vez a cada uno.
-- **Hielo, la brocheta (idea del dueño, para una maestría):** en vez de solo al primero, ensarta hasta a tres en fila, se los lleva y los deja helados juntos contra la pared. El de la pared se lleva el choque fuerte; los otros, la mitad, por chocar contra él (`choques.md`). Ningún otro hechizo ensarta a varios. De base, uno.
-- **Arena:** el gusano le estaba gustando al dueño; falta el sí.
+- **Hielo, aprobada (dueño).** **La brocheta (idea del dueño, para una maestría):** en vez de solo al primero, ensarta hasta a tres en fila, se los lleva y los deja helados juntos contra la pared. El de la pared se lleva el choque fuerte; los otros, la mitad, por chocar contra él (`choques.md`). Ningún otro hechizo ensarta a varios. De base, uno.
+- **Arena y planta, aprobadas (dueño, 28 de diciembre).**
+- **Rayo, aprobado con un cambio del dueño:** que sirva también con uno solo. La lanza carga todo lo que toca, también paredes, rocas, árboles y hierros. Si queda un enemigo sin pareja, sale disparado contra lo más cercano de eso, hasta a cuatro casillas (seis si es hierro), se da un choque fuerte y se queda pegado medio segundo, como un globo frotado a una pared. Si no hay nada cerca, le cae la chispa: 45. Un jefe no se mueve, pero los demás sí van contra él; un élite recorre la mitad. (Distancias y tiempos, propuesta.)
+- **Vapor:** 90 es la lanza al atravesarlos; lo demás lo quema el vapor mientras estén dentro, 20 por segundo, y como dura tres, 60 como mucho. Ya no los empuja: se ensancha y los persigue.
+- **Acero, otro aspecto (propuesta):** el dueño vio que se parece a la de tierra, pinchos del suelo las dos. La de tierra se queda como está. La de acero sería **una sola espada enorme, tumbada**, que se forja sobre la marcha desde el círculo: cada tramo sale de dentro del anterior, más ancho. El efecto no cambia (cuanto más lejos, más daño), y así se ve por qué. Si al final se queda en pie, es una barrera tumbada a media altura en vez de una verja: cuatro segundos, no se pasa por ella y se les puede estrellar contra ella. Los hechizos sí pasan. «Filo transmutado» le va mejor que antes.
+
+![Rayo con uno solo, vapor y acero](lanzas-cambios.png)
 
 ## Orbes
 
