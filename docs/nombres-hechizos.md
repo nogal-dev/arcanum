@@ -181,7 +181,7 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 | Acero | Guadaña del verdugo | Executioner's Scythe |
 | Planta | Zarza rodante | Rolling Bramble |
 | Escarcha | Avalancha | Avalanche |
-| Arena | Duna errante | Wandering Dune |
+| Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
 
 ## La recámara
@@ -255,9 +255,9 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Bosque en marcha | Zarza rodante |
 | Alud glacial | Avalancha (al dueño le gusta «alud», pero no «blanco») |
 | Nieve virgen | Avalancha |
-| Duna peregrina | Duna errante |
-| Lomo del desierto | Duna errante |
-| Simún | Duna errante |
+| Duna peregrina | Duna ambulante |
+| Lomo del desierto | Duna ambulante |
+| Simún | Duna ambulante |
 | Niebla cómplice | Banco de niebla |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 

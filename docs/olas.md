@@ -52,5 +52,5 @@ Elegidos por el dueño el 28 de diciembre.
 | Acero | Guadaña del verdugo | Executioner's Scythe |
 | Planta | Zarza rodante | Rolling Bramble |
 | Escarcha | Avalancha | Avalanche |
-| Arena | Duna errante | Wandering Dune |
+| Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
