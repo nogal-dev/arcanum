@@ -94,7 +94,7 @@ Efectos en `escudos.md`, aprobados el 28 de diciembre, sin montar. **Los nombres
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Contrafuego | Backfire |
-| Agua | Pleamar | High Tide |
+| Agua | Pleamar | Standing Wave |
 | Tierra | Lápida | Tombstone |
 | Viento | Quiebro del viento | Wind's Sidestep |
 | Relámpago | Represalia fulminante | Thunderous Reprisal |

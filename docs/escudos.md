@@ -76,7 +76,7 @@ La arena vuelve a ser un guiño a Gaara, al que la arena defiende sin que él ha
 - La vista y la vibración se pueden quitar en las opciones, y el fotograma de impacto no es un destello de pantalla entera.
 - La ayuda ya existe en parte: la pausa (`Run.hitstop`) y el temblor con su opción. **Falta** la vibración del mando, que no hay ninguna en el juego.
 
-**Vale para más cosas:** la esquiva perfecta, los choques contra paredes y el giro a tiempo de la Caldera desbocada merecen lo mismo. El escudo es donde se prueba primero.
+**Vale para más cosas:** la esquiva perfecta, los choques contra paredes y el giro a tiempo de la Caldera desbocada merecen lo mismo. **Decidido por el dueño:** se prueba primero en el escudo, con la vibración del mando, y si queda bien se va llevando a donde toque.
 
 ## Lo que hay que vigilar
 
