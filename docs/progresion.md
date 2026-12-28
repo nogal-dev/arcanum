@@ -39,7 +39,50 @@
 | **Aprender** | Un nivel de maestría, un conjuro, un saber. De quien sabe de eso |
 
 - **Una misión pequeña puede dar solo experiencia y algo de dinero,** y está bien.
-- **La experiencia se mide en trozos de nivel,** no en un número suelto: pequeña, un cuarto; normal, medio; grande, uno entero. Así vale lo mismo al principio que al final. Para eso hay que rehacer la cuenta de los niveles.
+- **La experiencia se cuenta en misiones** (corregido: medio nivel por misión, como puse primero, llenaba el árbol con las 45 que ya hay). Pequeña, 50; normal, 100; grande, 200. Siempre lo mismo.
+
+## Propuesta: lo que cuesta cada nivel
+
+| Niveles | Misiones normales por nivel | En total |
+|---|---|---|
+| Hasta el 5 | Una | 4 |
+| Del 5 al 10 | Dos | 14 |
+| Del 10 al 20 | Cuatro | 54 |
+| Del 20 al 28, árbol completo | Cinco | 94 |
+
+- **Las criaturas ponen más o menos un tercio,** así que harían falta unas 60 o 65 misiones normales. Es una estimación: hay que medirlo jugando.
+- **Desde el 28 los niveles siguen dando vida y maná,** sin puntos.
+
+## Propuesta: el árbol
+
+**La regla, del dueño (28 de diciembre):** aprender más rápido no puede ser una rama entera, solo una o dos mejoras fuertes en todo el árbol, para quien las quiera. Si el juego es interesante en todo momento, no hace falta correr hacia el final.
+
+**Dos notas al margen.** Sueltas, un punto cada una, sin pedir nada antes y sin que nada dependa de ellas:
+
+| Nota | Qué hace |
+|---|---|
+| **Estudioso** | Ganas un 25 % más de maestría y de experiencia |
+| **Buen ojo** | Cada esquiva perfecta enseña el doble |
+
+**La quinta rama pasa a ser Camino,** lo que haces por el mundo:
+
+| Orden | Mejora | Qué hace |
+|---|---|---|
+| 1 | **Buen trago** | Las pociones curan y devuelven un 40 % más, y llevas cuatro de cada una en vez de tres |
+| 2 | **Brazos fuertes** | Andas a tu paso normal con algo en brazos |
+| 3 | **Buena compañía** | Quien lucha a tu lado aguanta un 50 % más, y lo levantas en la mitad de tiempo |
+| 4 | **Caer encima** | Al saltar desde una altura, apartas y aturdes a quien tengas debajo. No hace daño |
+| 5 | **Primer golpe** | Tu primer hechizo contra quien no te ha visto hace un 60 % más de daño |
+
+**Las otras cuatro se quedan casi igual.** En Protección, Determinación (+20 de salud y +20 de maná, un relleno) se cambia por **Pie firme:** los golpes de los enemigos te empujan la mitad. Solo los golpes: las ráfagas y los surtidores siguen llevándote, porque hay sitios a los que se llega así.
+
+**Fuera del árbol:** ver más niveles por delante en los hechizos (Erudito y Previsión) deja de costar puntos. Un nivel más al 10 y otro al 20.
+
+Son 27 mejoras: 25 en ramas y dos al margen. Quien no quiera las notas completa las ramas en el nivel 26.
+
+**Mirado:** ninguna quita sentido a un artefacto. La plomada sigue siendo lo único que quita el daño de las caídas; las suelas de fieltro, lo único que calla tus pasos.
+
+**Por mirar:** el humano (+15 % de experiencia) y el elfo (aprende antes lo nuevo) tienen el mismo problema, porque su ventaja se acaba cuando lo tienes todo.
 
 ## El orden que propongo
 
