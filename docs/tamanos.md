@@ -32,10 +32,12 @@ Lo que entra el dibujo en 50 paredes de la cantera, en casillas (la mitad por de
 | 0,92 | 0 / 0,25 / 0,29 | 0 / 0,04 / 0,04 |
 | 1,00 | 0 / 0,21 / 0,21 | 0 / 0 / 0 |
 
-Al golpear, el brazo del Bruto podría entrar hasta 0,48 con 0,92 (geometría, sin probar). Idea, sin probar: apartar el dibujo de la pared lo que sobre.
+**Apartar el dibujo de la pared, probado** (radio 0,92 los dos, 50 paredes): lo que asomaba queda en nada, quietos, andando y al golpear. El Bruto se aparta como mucho 0,27 casillas andando y 0,47 al golpear, y nunca hacia quien golpea; el Sapo, 0,15 y 0,05. De andar a golpear, el Bruto se corre hasta 0,42: hay que repartirlo en los 0,8 segundos del aviso para que no dé un tirón. Eso falta verlo en movimiento.
 
 **Grupos que no caben con el cuerpo entero:** cantera (29, 69). Con élites a 1,3, también cantera (48, 52), (80, 30) y (92, 32), Rimewater (30, 88) y marisma (163, 72).
 
-**El Archivista** alcanza un 4 % de su sala a 2,5 de ancho y un 51 % a 1,5 (con las librerías quietas). Su dibujo ya mide 2,5: hoy ya pisa las librerías.
+**El Archivista: dejarlo como está** (propuesta). Hoy choca con un radio de 0,79, no de 0,58 como dije. Visto en su sala, el cuerpo se para delante de las librerías y solo las pisan los flecos de la túnica y las manos; lo de 2,5 cuenta esos flecos. Bastaría con apartar el dibujo. Con un radio de 1,25 sí se quedaría encerrado (4 % de la sala).
 
-**Sin medir:** Coloso, Guardián de Ceniza, Señor de la Tempestad, Rimeheart, las puertas de las misiones y las cuevas pequeñas.
+**Los otros cuatro jefes,** chocando con el cuerpo entero (terreno que alcanzan cerca de su sitio): Guardián de Ceniza a 4,0, 86 %; Rimeheart a 2,6, 100 %; Señor de la Tempestad a 2,0, 75 %, casi como hoy; **Coloso a 3,9, 18 %**, por los bloques del foso (a 2,9, entre el 47 y el 59 %). O se queda en 2,9 o se despeja el foso.
+
+**Sin medir:** las puertas de las misiones y las cuevas pequeñas.
