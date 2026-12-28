@@ -65,6 +65,19 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 - La roca que se conjura con el libro (v0.87) también vale, pero es para el mundo y no se saca en plena pelea.
 - No cierran puertas ni pasos: se deshacen solas.
 
+### Un artefacto que pone una roca (idea del dueño, 28 de diciembre)
+
+Para tener contra qué estrellarlos aunque todos tus hechizos sean de ataque. **Del dueño:** cada cierto tiempo levantas una roca pequeña; no hace daño; si sale debajo de alguien, solo lo empuja; si lanzas a alguien contra ella, le duele, la roca se rompe y da también a los que tenga detrás.
+
+Propuesta de Claude, sin aprobar:
+
+- **Se usa con el botón de los artefactos** (solo uno de esos a la vez), donde apuntas, hasta cinco casillas. Cada doce segundos, sin tener que llenarla con golpes. Una roca a la vez, de una casilla; se deshace a los ocho segundos.
+- **El que choca,** el choque de siempre (5 o 7 %). **Los de detrás,** hasta casilla y media, uno medio (5 %) con los trozos. A jefes, la mitad.
+- **Corta el paso, no los hechizos:** pasan por encima, tuyos y de ellos. No sale sobre lava, agua honda ni vacío, y no pisa placas ni cuenta como la roca conjurada, para no saltarse puzles.
+- **No quita sitio al muro ni a los hechizos que dejan pared:** esos son más grandes, aguantan tres choques o hacen algo más.
+- **Qué es: una esquirla del Coloso** de la cantera. Se recomponía solo cada vez que lo tirabas; cuando por fin se parte para siempre, un trozo pequeño sigue queriendo juntarse, y rueda él solo hasta tus botas. En el suelo, las piedras acuden a él y hacen una roca. Llega pronto, en la primera zona. En el cinturón, tiembla un poco cuando está lista.
+- **Lo que hay que mirar:** la cantera ya da tres artefactos (canario, latido y plomada).
+
 ## En las novas
 
 - **Viento: 70, más un choque fuerte (7 %).** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
