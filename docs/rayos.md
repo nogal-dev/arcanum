@@ -8,24 +8,26 @@
 
 Mantienes el botón y sale una línea continua de unas ocho casillas, que atraviesa a todos. Es la forma que más maná gasta, 20 por segundo. Todos los elementos hacen lo mismo con otro color.
 
+**Cada rayo tiene que ser una cosa** (dueño, 28 de diciembre): lo primero es qué sale de tu mano y cómo se dibuja en el juego; lo que hace sale de ahí.
+
 ## La idea
 
 La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y lo atraviesa todo, y lo que cambia es **qué clase de línea es:** si se curva, rebota, se queda o la mueves con los pies. Daños sobre un golpe normal de 100, a cada uno que toque.
 
-| Elemento | Qué hace | Daño | Cómo se juega |
-|---|---|---|---|
-| **Fuego** | Un rayo fino con todo el calor en la punta. La punta dibuja en el suelo una raya al rojo, que medio segundo después va estallando detrás. | 40 por segundo la línea, y 90 el estallido, una vez por segundo a cada uno. | Llevas la punta donde quieras, cerca o lejos, y dibujas dónde estalla. |
-| **Agua** | Un chorro en arco que pasa por encima de enemigos y rocas, y cae donde apuntas. El charco va creciendo. | 70 por segundo a todos los del charco. | Para dar al de atrás, o a quien se esconde tras una roca. |
-| **Tierra** | Les echa el peso de la tierra encima: cada vez andan más despacio, y no pueden saltar ni embestir. | 65 por segundo. | Al soltar caen de rodillas, hasta un segundo. A los que vuelan los baja al suelo. |
-| **Viento** | Un túnel de viento. Lo que lances por dentro va el doble de rápido y llega más lejos. Lo suyo se desvía. | 45 por segundo, y un 25 % más a lo que pase por dentro. | Mantienes el túnel con un botón, y disparas con otro. |
-| **Relámpago** | Rebota en paredes, rocas y árboles, hasta tres veces. En campo abierto es el que más lejos llega. | 65 por segundo. Donde se cruza consigo mismo, el doble. | Buscas el ángulo para dar a quien no ves. |
-| **Acero** | Un hilo de acero, casi invisible. Clavas la punta donde apuntas, y el otro extremo va contigo. | 50 por segundo, y 110 a quien barras con él al moverte. | No mueves la puntería: te mueves tú, y el hilo los corta. |
-| **Planta** | Un rayo de polen. A los dos segundos y medio dentro se quedan dormidos, tres segundos. | 35 por segundo. | El primer golpe los despierta, y hace la mitad más de daño. |
-| **Escarcha** | Al soltarlo, el rayo entero se queda hecho hielo: una barrera de lado a lado, cuatro segundos. | 55 por segundo, y 80 si la rompes con alguien al lado. | Corta el paso y para proyectiles. Y tú decides cuándo romperla. |
-| **Arena** | Un chorro de arena que les va limando garras y armas. Cada segundo pegan un 10 % menos, hasta un 40 %. | 60 por segundo. | Elige al más peligroso. Les dura seis segundos. |
-| **Vapor** | La presión sube mientras lo mantienes: cada vez más ancho y más fuerte. A los cuatro segundos, revienta. | De 40 a 150 por segundo. | Suelta justo antes. Si te pasas, te quedas tres segundos sin él. |
-| **Luz** | Un rayo que los llena de luz. Al segundo y medio se les ven grietas brillantes, y revientan en destellos que dan a los de al lado. | 50 por segundo. Al reventar, 80 a él y 40 a los de cerca. | Llenas a uno y pasas a otro, o barres para llenarlos a todos. |
-| **Oscuridad** | Una raya de noche, llena de manos. Agarran a quien toca, y al girar el rayo te los llevas con él. | 50 por segundo. Contra una pared, además, un choque medio. | Los barres como con una escoba: a la pared, al abismo o a la lava. |
+| Elemento | Cómo se ve | Qué hace | Daño | Al moverlo |
+|---|---|---|---|---|
+| **Fuego** | Como un soplete: una línea fina y roja, y en la punta un punto casi blanco que suelta chispas y funde el suelo. | La punta dibuja una raya al rojo en el suelo, que medio segundo después va estallando detrás. | 40 por segundo la línea, y 90 el estallido, una vez por segundo a cada uno. | Solo estalla lo que dibuja la punta. La línea que va de ti a la punta no estalla nunca. |
+| **Agua** | Un chorro grueso, como el de una manguera, que sube y cae en arco. En el suelo se ve su sombra y el charco, que hierve de espuma. | Pasa por encima de enemigos y rocas, y da a todos los del charco, que va creciendo. | 70 por segundo a todos los del charco. | Solo da donde cae. Si lo mueves, el charco empieza otra vez pequeño. |
+| **Tierra** | Arrancas piedras y barro del suelo delante de ti, y salen volando en fila, sin parar. Debajo queda un surco. | Las piedras se les pegan al cuerpo hasta cubrirlos. Pesan: andan cada vez menos y no pueden saltar. Al soltar, caen de rodillas. | 65 por segundo. | De rodillas caen solo los que estén dentro del rayo cuando lo sueltas. |
+| **Viento** | Un tubo de aire: anillos casi transparentes que giran y se alejan de ti, arrastrando hojas y polvo. | Lo que lances por dentro va el doble de rápido y más lejos. Lo que te lancen a ti se desvía. | 45 por segundo, y un 25 % más a lo que pase por dentro. | El túnel va contigo. Solo ayuda a lo que esté dentro en ese momento. |
+| **Relámpago** | Un relámpago que no se apaga: grueso, tembloroso, con un chispazo en cada pared donde rebota. | Rebota en paredes, rocas y árboles, hasta tres veces. Buscas el ángulo para dar a quien no ves. | 65 por segundo. Donde se cruza consigo mismo, el doble. | Con todos los rebotes suma catorce casillas como mucho. |
+| **Acero** | Una cuchilla pequeña clavada donde apuntas, y de ella a tu mano un hilo tenso, por el que corre un brillo. | El hilo corta a todos los que toca. No mueves la puntería: te mueves tú, y barre. | 50 por segundo, y 110 a quien barras con él al moverte. | Corta más cuanto más rápido pasa: fuerte cerca de ti, casi nada junto a la punta clavada. |
+| **Planta** | En tu mano se abre una flor grande, y sopla un chorro de polen dorado que se va ensanchando y flota. | A los dos segundos y medio dentro se duermen, tres segundos. El golpe que los despierta hace la mitad más. | 35 por segundo. | Cada uno se duerme por el tiempo que pase dentro. El polen no despierta a los dormidos. |
+| **Escarcha** | Un rayo de aire helado, azul pálido, con copos dentro. El suelo de debajo se va poniendo blanco. | Al soltarlo se congela entero: una barrera de cristales, cuatro segundos, que corta el paso y para proyectiles. | 55 por segundo, y 80 si la rompes con alguien al lado. | Se hiela la línea donde esté al soltar, no todo lo que hayas barrido. |
+| **Arena** | Un chorro recto y muy apretado, como el que se usa para limpiar piedra. Donde da, saltan chispas y virutas. | Les lima garras y armas: cada segundo pegan un 10 % menos, hasta un 40 %. Les dura seis segundos. | 60 por segundo. | A cada uno le lima el tiempo que pase dentro, así que rinde más con uno que barriendo. |
+| **Vapor** | Un silbido blanco y fino, que se va haciendo ancho y ruidoso. Al final tiembla y el borde se pone naranja. | La presión sube mientras lo mantienes. A los cuatro segundos revienta, y te quedas tres sin él. | De 40 a 150 por segundo. | Cuanta más presión, más despacio gira. |
+| **Luz** | Un haz de sol, como el que entra por una ventana, con motas de polvo dentro. Cálido y con el borde limpio. | Se van llenando de luz. Al segundo y medio les salen grietas brillantes, y revientan. | 50 por segundo. Al reventar, 80 a él y 40 a los de cerca. | Cada uno se llena mientras está dentro. Si uno revienta, no llena a los demás. |
+| **Oscuridad** | Tu sombra se alarga por el suelo como una tira de noche, y de ella salen manos. | Las manos agarran a quien toca, y al girar te los llevas: a la pared, al abismo o a la lava. | 50 por segundo. Contra una pared, además, un choque medio. | Con alguien agarrado pesa, y gira más despacio. Los sujeta tres segundos como mucho. |
 
 ## Lo que hay que vigilar
 
