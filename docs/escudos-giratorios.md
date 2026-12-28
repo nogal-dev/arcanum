@@ -1,6 +1,6 @@
 # Los escudos giratorios, elemento por elemento (escudo + orbe, 28 de diciembre)
 
-**Propuesta de Claude, sin aprobar y sin montar.** La idea de varios escudos girando a tu alrededor es de `design.md`.
+**Los doce, aprobados por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. La idea de varios escudos girando a tu alrededor es de `design.md`.
 
 ![Boceto](escudos-giratorios.png)
 

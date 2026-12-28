@@ -243,6 +243,25 @@ Efectos en `muros.md`, aprobados. Los doce nombres, elegidos por el dueño el 28
 | Luz | Catedral de cristal | Glass Cathedral |
 | Oscuridad | Umbral entre mundos | Threshold Between Worlds |
 
+### Escudos giratorios: escudo y orbe
+
+Efectos en `escudos-giratorios.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Soles menguantes | Waning Suns | Último sol |
+| Agua | Perlas huecas | Hollow Pearls | Pompas carceleras |
+| Tierra | Cortejo de lunas | Retinue of Moons | Lunas hambrientas |
+| Viento | Remolinos de fuga | Whirls of Escape | Trío de ciclones |
+| Rayo | Bobinas encadenadas | Chained Coils | Trinidad galvánica |
+| Acero | Rodelas danzantes | Dancing Bucklers | Discos de asedio |
+| Planta | Vergel fugaz | Fleeting Orchard | Fruta tentadora |
+| Hielo | Copos afilados | Razor Flakes | Nevada de cuchillas |
+| Arena | Zarpas de duna | Dune Claws | Garras del oasis |
+| Vapor | Marmitas furiosas | Furious Cauldrons | Calderas al rojo |
+| Luz | Halos de clemencia | Halos of Mercy | Aureola triple |
+| Oscuridad | Máscaras de la discordia | Masks of Discord | Máscaras traidoras |
+
 ### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
