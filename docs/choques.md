@@ -19,6 +19,23 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 - **Por un borde** no es un choque: caen, como hoy.
 - **A ti no te pasa** cuando te empujan, de momento, ni a quien lucha contigo. **La excepción es la Caldera desbocada** (dueño): si vas de cohete y te estrellas, un choque medio, 5 % de tu vida (`canalizaciones.md`).
 
+## Y cuenta también contra qué (norma del dueño, 28 de diciembre)
+
+**Del dueño:** no es lo mismo estrellarse contra una pared que contra el filo de una espada gigante o contra un muro ardiendo. El choque fuerte de arriba es el de una pared normal; contra algo que ya hace daño de por sí, tiene que doler más. **Las cifras son propuesta de Claude, sin aprobar.**
+
+| Contra qué | Medio | Fuerte | Además |
+|---|---|---|---|
+| Blando: una duna, paja | 5 % | 5 % | |
+| Pared, roca, árbol, hielo liso | 5 % | 7 % | |
+| **Quema:** un muro ardiendo, metal al rojo, un tronco en llamas | 7 % | 10 % | Se queda ardiendo |
+| **Corta o pincha:** el espadón, una empalizada, zarzas gruesas | 8 % | 12 % | Si tiene veneno, una dosis |
+| **Las dos cosas:** el espadón al rojo | 10 % | 15 % | Se queda ardiendo |
+
+- **Vale para lo tuyo y para lo que haya en el mapa:** las estacas de un campamento, las brasas de la Forja. Es una razón para mirar dónde peleas.
+- **El fuego calienta el metal:** tu espadón clavado, si le das con fuego, se pone al rojo.
+- A los jefes, la mitad, como siempre: el espadón al rojo les quita un 7,5 %, y hay que tenerlos vulnerables.
+- **Al diseñar algo sólido** (un hechizo, un artefacto, un sitio) se dice en cuál de las cinco filas cae.
+
 ## Los jefes, uno por uno
 
 **No es que no se pueda: depende del jefe** (dueño, 28 de diciembre). Al diseñar cada uno se decide si tiene sentido moverlo, por tamaño, por lo que es y por la sala. Los tres casos, aprobados:
@@ -76,11 +93,11 @@ Clavas a alguien con una estaca de hielo o de hierro, y luego lanzas un rayo: **
 |---|---|---|
 | Hielo | El haz, **aprobado**: la barrera, cuatro segundos. Y las figuras del aura, **aprobada**: un choque cada una, y estallan | Sí |
 | Tierra | La ola: las rocas de la estampida se quedan amontonadas al final, seis segundos (nuevo) | Sí |
-| Acero | La lanza: el espadón se queda clavado cuatro segundos (propuesta, `lanzas-orbes.md`) | Sí |
+| Acero | La lanza: el espadón se queda clavado cuatro segundos (**aprobada**, `lanzas-orbes.md`): corta | Sí |
 | Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
 | Arena | La ola, **aprobada**: la duna. Choque medio como mucho, por fuerte que vaya | Sin decidir |
 
-- El choque es el de siempre: cuenta la velocidad, no de qué sea la pared. Cada golpe la gasta; al tercero se rompe, como la barrera de hielo.
+- El choque es el de siempre: cuenta la velocidad y contra qué (arriba). Cada golpe la gasta; al tercero se rompe, como la barrera de hielo.
 - La roca que se conjura con el libro (v0.87) también vale, pero es para el mundo y no se saca en plena pelea.
 - No cierran puertas ni pasos: se deshacen solas.
 
@@ -105,7 +122,7 @@ Propuesta de Claude, **aprobada por el dueño ese mismo día; no se crea todaví
 |---|---|---|
 | **Roca** (la esquirla, arriba) | Grande; se rompe y da a los de detrás | |
 | **Planta,** unas raíces | Medio | Se pueden quemar |
-| **Metal** | Fuerte; no estalla hacia atrás | Con fuego se pone al rojo, y estrellarse ahí duele algo más |
+| **Metal** | Fuerte; no estalla hacia atrás | Con fuego se pone al rojo, y estrellarse ahí quema (la tabla de arriba) |
 
 **Ocurrencias de Claude, por ver:** el metal ya atrae el haz de rayo (`haces.md`); uno de hielo que, con fuego, deja un charco, y el charco también lleva el rayo. Como los de botón van de uno en uno, elegir cuál llevas es parte de la gracia. Cada uno saldrá de su propia historia cuando haya un sitio que lo pida: no se hacen todos por hacer la colección, que los artefactos tienen que ser pocos.
 

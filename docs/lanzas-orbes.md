@@ -1,6 +1,6 @@
 # Repaso de lanzas y orbes (28 de diciembre)
 
-**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Los cambios son propuesta de Claude, sin aprobar.** Daños sobre un golpe normal de 100.
+**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Las doce lanzas están aprobadas (28 de diciembre); los orbes, por mirar.** Daños sobre un golpe normal de 100.
 
 Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son todavía una línea de su color: el dibujo es la idea, no lo que se ve. Hoy llegan a cinco casillas y media; decidido que lleguen a once y atraviesen a cinco (`formas.md`).
 
@@ -50,8 +50,8 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 
 ![Rayo con uno solo, y vapor](lanzas-cambios.png)
 
-- **Acero, otro aspecto (propuesta, sin aprobar):** el dueño vio que se parecía a la de tierra, pinchos del suelo las dos. Se probó una sola espada tumbada, tan larga como la lanza entera; **no vale porque una lanza se lanza** (dueño), y algo que va de tu mano al final no se sabe cómo desaparece. Ahora: sale una daga, y por el aire cruza tres círculos de alquimia, uno cada tres casillas; de cada uno sale más grande, hasta un espadón. **Cambia el efecto:** hoy sube con cada enemigo que atraviesa, y eso ya lo hace el dragón de fuego; así sube con la distancia. Al final se clava en la pared o en el suelo, se queda cuatro segundos y se deshace en chispas y limaduras.
-  - Clavada, es maciza: se les puede estrellar contra ella, y como es metal atrae tu rayo (`choques.md`, `haces.md`). Sustituye a la verja de hojas.
+- **Acero, otro aspecto, aprobada (dueño, 28 de diciembre):** el dueño vio que se parecía a la de tierra, pinchos del suelo las dos. Se probó una sola espada tumbada, tan larga como la lanza entera; **no vale porque una lanza se lanza** (dueño), y algo que va de tu mano al final no se sabe cómo desaparece. Ahora: sale una daga, y por el aire cruza tres círculos de alquimia, uno cada tres casillas; de cada uno sale más grande, hasta un espadón. **Cambia el efecto:** hoy sube con cada enemigo que atraviesa, y eso ya lo hace el dragón de fuego; así sube con la distancia. Al final se clava en la pared o en el suelo, se queda cuatro segundos y se deshace en chispas y limaduras.
+  - Clavada, es maciza: se les puede estrellar contra ella, y contra un filo duele más que contra una pared (dueño; `choques.md`), y como es metal atrae tu rayo (`choques.md`, `haces.md`). Sustituye a la verja de hojas.
   - La de luz también se queda clavada, pero como una llama; en esta cuenta que estorba.
   - La ola de tierra también pega más cuanto más lejos, pero allí es a todo lo ancho.
 
