@@ -1,6 +1,6 @@
-# Las canalizaciones, elemento por elemento (propuesta de Claude, 28 de diciembre)
+# Las canalizaciones, elemento por elemento (28 de diciembre)
 
-**Sin aprobar ni montar.** Hoy las diez son un chorro de color hacia un enemigo que deja su estado.
+**Diseñadas con el dueño y aprobadas, sin montar.** Las cifras son para empezar y se ajustan jugando. Hoy las diez son un chorro de color hacia un enemigo que deja su estado.
 
 ![Boceto](canalizaciones.png)
 
@@ -50,7 +50,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **A los cinco segundos lo perfora,** una vez: 150 de golpe, y la punta asoma por detrás. Desde ahí alcanza también al que tenga pegado a la espalda, con la mitad de daño.
   - No frena ni empuja: el acero no controla.
   - El último nivel de maestría lo hace descomunal, de media pantalla (aprobado).
-- **Fuego:** se queda en rayo fino. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
+- **Fuego:** se queda en rayo fino. La llama pasa de naranja a amarilla y a blanca según se concentra. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
 - **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
 - **Relámpago** (dueño): el principal es al que apuntas; los demás se suman cuando están a unos dos pasos y medio de alguien ya enganchado, y se sueltan si se alejan. Cifras propuestas:
 
@@ -142,21 +142,8 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 - **Agua y viento** usan `choques.md`: un choque cada dos segundos.
 - **Mejoras que ya existen:** «Split stream», «Penetrate» y «Torrent» encajan regular con la planta, la arena o la tierra. Para el repaso de las maestrías.
 - **Generar espadas y lanzarlas** (idea del dueño): será la **órbita de acero**; las espadas giran a tu alrededor y salen disparadas.
-- **Falta:** los demás nombres, después de los efectos, y qué hacen las de los enemigos.
+- **Falta:** qué hacen las de los enemigos.
 
 ## Nombres
 
-En negrita, aprobados; el del fuego, propuesta («Al rojo blanco» sonaba a misión, no a hechizo). «Prisma» se guarda para algo más quieto, y «A todo vapor» suena mal (dueño). Cuando estén todos pasan a `nombres-hechizos.md`.
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Mirada del sol | Gaze of the Sun |
-| **Agua** | **Desembocadura** | River Mouth |
-| **Tierra** | **Tierra embravecida** | Raging Earth |
-| **Viento** | **Mano del huracán** | Hand of the Hurricane |
-| **Relámpago** | **Corriente compartida** | Shared Current |
-| **Acero** | **Perforacielos** | Skypiercer |
-| **Planta** | **Malas hierbas** | Weeds |
-| **Escarcha** | **Aliento de ventisca** | Blizzard's Breath |
-| **Arena** | **Réquiem del desierto** | Desert Requiem |
-| **Vapor** | **Caldera desbocada** | Runaway Boiler |
+Los diez, aprobados, en `nombres-hechizos.md`.

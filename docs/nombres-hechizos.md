@@ -70,24 +70,26 @@ Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar; el del acero, p
 | Arena | Prisión de arena | Prison of Sand |
 | Vapor | Bruma rastrera | Creeping Mist |
 
-## Ideas para las demás formas
+### Canalización: un chorro continuo que mantienes
 
-**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Canalización: un chorro continuo hacia un enemigo
+Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre, sin montar. «Perforacielos» es un guiño a *Tengen Toppa*, y «Réquiem del desierto», a Gaara.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Lengua de fuego | Tongue of Fire |
-| Agua | Río bravo | Wild River |
-| Tierra | Río de piedra | River of Stone |
-| Viento | Viento incesante | Relentless Wind |
-| Relámpago | Corriente viva | Live Current |
-| Acero | Hilo de acero | Steel Thread |
-| Planta | Enredadera | Creeping Vine |
-| Escarcha | Cierzo | North Wind |
-| Arena | Arena del tiempo | Sands of Time |
-| Vapor | Chorro abrasador | Scalding Jet |
+| Fuego | Mirada solar | Solar Gaze |
+| Agua | Desembocadura | River Mouth |
+| Tierra | Tierra embravecida | Raging Earth |
+| Viento | Mano del huracán | Hand of the Hurricane |
+| Relámpago | Corriente compartida | Shared Current |
+| Acero | Perforacielos | Skypiercer |
+| Planta | Malas hierbas | Weeds |
+| Escarcha | Aliento de ventisca | Blizzard's Breath |
+| Arena | Réquiem del desierto | Desert Requiem |
+| Vapor | Caldera desbocada | Runaway Boiler |
+
+## Ideas para las demás formas
+
+**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
 
 ### Escudo: se alza delante de ti
 
@@ -168,7 +170,7 @@ Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar; el del acero, p
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Mirada del sol | Gaze of the Sun |
+| Fuego | (la que había, para la canalización: Mirada solar) | |
 | Agua | Filo de agua | Waterblade |
 | Tierra | Cincel de roca | Stone Chisel |
 | Viento | Aguja de viento | Needle of Wind |
