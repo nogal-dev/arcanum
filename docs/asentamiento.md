@@ -100,7 +100,7 @@ Después el pueblo vuelve a contar dos veces:
 ### 3. Los fundadores
 
 - **Cuatro o cinco, con nombre, oficio y página en Relaciones.** Que no juren todos a la vez: uno lo hace, otro desconfía, otro solo iba a quedarse una noche.
-- **Quien propone quedarse lleva el sitio.** Te cuenta las novedades, guarda las cartas y paga las obras.
+- **Quien propone quedarse lleva el sitio al principio; después eliges tú a tu segundo al mando, entre dos** (dueño, 28 de diciembre; `pueblos-primer-nivel.md`). Te cuenta las novedades, guarda las cartas y paga las obras.
 - **El nombre del pueblo lo pones tú,** como el de los hechizos.
 - **No hay menú de construcción.** Hay un plano sobre una mesa, visto de frente como el espejo del Archivo: ahí eliges qué se hace ahora.
 

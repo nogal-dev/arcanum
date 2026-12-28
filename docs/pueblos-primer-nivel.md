@@ -15,13 +15,32 @@
 - **Todavía no hay** tienda, campo de entrenamiento ni muralla.
 - **Se sube de nivel por una noche,** no por contar casas.
 
+## Tu segundo al mando (idea del dueño, 28 de diciembre)
+
+**Del dueño:** en los dos pueblos eliges entre dos quién es tu segundo al mando, el que mejor te haya caído. Es quien lleva el sitio cuando no estás.
+
+**Propuesta de Claude:** las parejas, cuándo se elige y qué cambia.
+
+| Pueblo | Entre quiénes | Cómo lo lleva | En la noche que sube de nivel |
+|---|---|---|---|
+| Luz | **Marga** | Abre la puerta a todos | Caben todos, y el espía entra sin que nadie le pregunte |
+| Luz | **Ulric** | Cuenta, apunta y no se fía. A ti también te dice que no | Te señala al espía. Uno de los carros sigue de largo por las preguntas |
+| Oscuridad | **Oswin** | Prudente: nadie sale de noche sin avisar | Todo está recogido antes de que lleguen, y él tiembla |
+| Oscuridad | **Cora** | Lanzada: sale a buscar a los de la lista | Hay más gente dentro, y más ruido que tapar |
+
+- **Se elige cuando ya los conoces:** hechas las primeras cosas del pueblo, antes de esa noche. Hasta entonces lo lleva quien propuso quedarse, Marga u Oswin.
+- **Ninguno es mejor.** Cambia cómo es el pueblo y lo que te cuentan al volver.
+- **Al otro se le nota.** Marga sigue mandando en la cocina y no lo disimula; Ulric dice que mejor, que tiene campo; Oswin cree que no te fías de él, y trabaja el doble; Cora deja el petate hecho junto a la puerta, y no se va.
+- **Se puede cambiar** cada vez que el pueblo sube de nivel.
+- **Vesna, Renn y Jonas no entran:** pueden no estar, porque se van contigo o los echas.
+
 ## El Refugio (luz)
 
 ### Quién hay
 
 | Quién | Qué dice al quedarse |
 |---|---|
-| **Marga** | Lo propone ella: «Veinte años esperando a que se fueran. Ahora no me voy yo». Lleva el sitio |
+| **Marga** | Lo propone ella: «Veinte años esperando a que se fueran. Ahora no me voy yo» |
 | **Vesna o Renn** | Quien no se haya ido a tu grupo de aventurero. Si lo liberaste con la torre, los dos. Vesna cura; Renn abre lo que está cerrado |
 | **Ulric,** de los campos | No te da las gracias. «Con ellos pagaba y me dejaban en paz. ¿A ti cuánto te pago?» |
 | **Jonas,** forajido, y su hija **Tilly** | Se ha rendido. La niña nació aquí y no conoce otro sitio |
