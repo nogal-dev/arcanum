@@ -1,6 +1,6 @@
-# Cuando un enemigo choca con algo (propuesta de Claude, 28 de diciembre)
+# Cuando un enemigo choca con algo, o se cae (28 de diciembre)
 
-**Del dueño:** los hechizos que desplazan enemigos deben hacer más daño si los estrellan contra algo, en las novas igual que en las trampas. No repite el efecto, solo la consecuencia. Preguntó cuánto, y si depende del elemento. **Lo que sigue está sin aprobar ni montar.** Hoy chocar no hace nada.
+**Del dueño:** los hechizos que desplazan enemigos deben hacer más daño si los estrellan contra algo, en las novas igual que en las trampas. No repite el efecto, solo la consecuencia. Preguntó cuánto, y si depende del elemento. **La regla es de Claude, aprobada por el dueño ese mismo día, sin montar.** Hoy chocar no hace nada.
 
 ## La regla: cuenta lo rápido que vaya, no el elemento
 
@@ -18,6 +18,20 @@ Vale para todo lo que empuje, de cualquier forma. Sobre un golpe normal de 100:
 - **Los pesados y los élites** salen más despacio y chocan menos. A los jefes no se los estrella.
 - **Por un borde** no es un choque: caen, como hoy.
 - **A ti no te pasa,** de momento, ni a quien lucha contigo.
+
+## Si caen por un borde
+
+**Ya está en el juego** (`HeightData.FALL`): depende de la altura, no del hechizo, y es una parte de su vida máxima. Los enemigos nunca se tiran solos: si caen es porque los han lanzado.
+
+| Alturas | Daño | Además |
+|---|---|---|
+| Una | Nada hoy. **Propuesta:** 20, como un choque medio | Aturdidos 0,6 segundos |
+| Dos | 15 % de su vida | Igual |
+| Tres | 35 % | Igual |
+| Cuatro o más | 60 % | Igual |
+| El vacío del Risco | No vuelven | |
+
+**Por qué el cambio en una altura:** con los choques, estrellarlos contra una pared dolería 20 o 30 y tirarlos por un escalón, nada. Son 20 fijos del hechizo, no parte de la vida, y solo para enemigos: tú sigues pudiendo saltar una altura sin daño. **Caída y choque no se suman** en el mismo empujón.
 
 ## En las novas
 
