@@ -283,22 +283,22 @@ Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el
 
 ### Armaduras: escudo y canalización
 
-Efectos en `armaduras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+Efectos en `armaduras.md`, aprobados. Diez nombres elegidos por el dueño el 28 de diciembre, sin montar; faltan arena y vapor.
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Avatar llameante | Blazing Avatar | Piel de ascuas |
-| Agua | Sierpe oceánica | Ocean Serpent | Sierpe enroscada |
-| Tierra | Gólem de granito | Granite Golem | Piel de montaña |
-| Viento | Paso ingrávido | Weightless Step | Pies de céfiro |
-| Rayo | Relámpago viviente | Living Lightning | Piel de relámpago |
-| Acero | Hermano alquímico | Alchemical Brother | Hermandad de acero |
-| Planta | Cornamenta florida | Blossoming Antlers | Ciervo sagrado |
-| Hielo | Majestad ártica | Arctic Majesty | Corona de carámbanos |
-| Arena | Demonio desatado | Unbound Demon | Medio demonio |
-| Vapor | Sangre candente | Searing Blood | Piel al rojo |
-| Luz | Alas seráficas | Seraphic Wings | Vuelo del serafín |
-| Oscuridad | Huésped tenebroso | Tenebrous Guest | Parásito sombrío |
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Avatar llameante | Blazing Avatar |
+| Agua | Sierpe oceánica | Ocean Serpent |
+| Tierra | Gólem de granito | Granite Golem |
+| Viento | Paso ingrávido | Weightless Step |
+| Rayo | Relámpago viviente | Living Lightning |
+| Acero | Hermano alquímico | Alchemical Brother |
+| Planta | Cornamenta florida | Blossoming Antlers |
+| Hielo | Majestad ártica | Arctic Majesty |
+| Arena | sin decidir: Bestia desatada, Bestia sepultada |  |
+| Vapor | sin decidir: Piel candente, Fiebre blanca |  |
+| Luz | Alas seráficas | Seraphic Wings |
+| Oscuridad | Huésped tenebroso | Tenebrous Guest |
 
 ### Luz y oscuridad: en las nueve primeras formas
 
@@ -462,6 +462,18 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Diamante irisado | Prisma irisado |
 | Manto vampírico | Manto de murciélagos (del dueño, también le gusta) |
 | Colonia vampírica | Manto de murciélagos |
+| Piel de ascuas | Avatar llameante |
+| Sierpe enroscada | Sierpe oceánica |
+| Piel de montaña | Gólem de granito |
+| Pies de céfiro | Paso ingrávido |
+| Piel de relámpago | Relámpago viviente |
+| Hermandad de acero | Hermano alquímico |
+| Ciervo sagrado | Cornamenta florida |
+| Corona de carámbanos | Majestad ártica |
+| Demonio desatado | la armadura de arena (suena a oscuridad) |
+| Sangre candente | la armadura de vapor (suena a magia de sangre) |
+| Vuelo del serafín | Alas seráficas |
+| Parásito sombrío | Huésped tenebroso |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
