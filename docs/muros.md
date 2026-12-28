@@ -8,6 +8,7 @@
 
 Del escudo coge que te protege; de la lanza, que sale lejos. **El escudo dura un instante y va contigo; el muro se queda donde lo pones y cambia el sitio donde peleas.** Todos sirven solos: cortan el paso, protegen o hacen daño a quien se acerca.
 
+- **Los que no son macizos son como un portal** (dueño, 28 de diciembre): tus hechizos los atraviesan, y son la herramienta más natural del juego para cambiar otros hechizos. Que pasen sin más sería desaprovecharlos: todo muro que se pueda atravesar le hace algo a lo que lo cruza. Será trabajoso de montar, y el dueño lo sabe.
 - **Se pone donde apuntas,** hasta seis casillas, atravesado delante de ti: cinco casillas de largo y seis segundos.
 - **Uno a la vez.** Si pones otro, el primero se deshace.
 - **Los que tienen segundo toque** (tierra, acero, arena y oscuridad) se gastan o cambian al pulsar otra vez.
@@ -96,6 +97,7 @@ El fuego cambia lo que lo cruza. **El agua, además, puede cambiar ella:** hay h
 | **Rayo** | Sale cargado: al dar, salta una chispa de 30 a otro. Con agua y acero, que conducen, dos chispas. Tierra, planta y arena no conducen: igual. |
 | **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
 | **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
+| **Vapor** | El chorro lo levanta, como a ti: pasa por encima de lo que haya, enemigos o rocas, y cae desde arriba cinco casillas más allá, con un 25 % más. Los que se mantienen (canalización y haz) no: salen calientes y escaldan. |
 
 **Los que cambian ellos cuando les das:**
 
@@ -111,7 +113,7 @@ El fuego cambia lo que lo cruza. **El agua, además, puede cambiar ella:** hay h
 | | Agua | Barro: al venirse encima los deja enterrados el doble. |
 | **Hielo** | Fuego | Se derrite y deja un charco. Lo demás rebota, como estaba. |
 
-**Tierra y vapor, nada:** una pared de piedra no la cruza nadie, y entre los chorros se pasa sin más.
+**Tierra, nada:** una pared de piedra no la cruza nadie.
 
 ### Los demás
 
