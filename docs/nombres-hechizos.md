@@ -180,7 +180,7 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 | Relámpago | Frente de tormenta | Storm Front |
 | Acero | Guadaña del verdugo | Executioner's Scythe |
 | Planta | Zarza rodante | Rolling Bramble |
-| Escarcha | Avalancha | Avalanche |
+| Escarcha | Alud glacial | Glacial Avalanche |
 | Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
 
@@ -253,8 +253,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Gran guadaña | Guadaña del verdugo |
 | Estepicursor | Zarza rodante |
 | Bosque en marcha | Zarza rodante |
-| Alud glacial | Avalancha (al dueño le gusta «alud», pero no «blanco») |
-| Nieve virgen | Avalancha |
+| Avalancha | Alud glacial |
+| Nieve virgen | Alud glacial |
 | Duna peregrina | Duna ambulante |
 | Lomo del desierto | Duna ambulante |
 | Simún | Duna ambulante |

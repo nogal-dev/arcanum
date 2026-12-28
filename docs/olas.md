@@ -36,7 +36,7 @@ En la ola, lo que cambia es **qué pasa con el terreno por donde avanza:** qué 
 - **Vapor:** a élites y jefes los despista la mitad de tiempo. La Cortina de vapor (escudo) también esconde, pero un segundo.
 - **Fuego:** la lanza deja fuego en el centro; esta, en los lados.
 - **Mejoras que chocan:** «Momentum» (arrastra) con el agua, «Tsunami» (crece) con la tierra, «Rebound» con el viento y la planta, «Crash» con la planta. Para el repaso de las maestrías.
-- **Zarza rodante:** «estepicursor» le hizo gracia al dueño, pero casi nadie lo conoce. Propuesta: que salga en la descripción del hechizo, «Una bola de zarzas que rueda sola: un estepicursor.»
+- **Zarza rodante:** «estepicursor» le hizo gracia al dueño, pero casi nadie lo conoce. Aprobado: sale en la descripción del hechizo, «Una bola de zarzas que rueda sola: un estepicursor.»
 
 ## Nombres
 
@@ -51,6 +51,6 @@ Elegidos por el dueño el 28 de diciembre.
 | Relámpago | Frente de tormenta | Storm Front |
 | Acero | Guadaña del verdugo | Executioner's Scythe |
 | Planta | Zarza rodante | Rolling Bramble |
-| Escarcha | Avalancha | Avalanche |
+| Escarcha | Alud glacial | Glacial Avalanche |
 | Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
