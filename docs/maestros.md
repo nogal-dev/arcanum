@@ -10,6 +10,7 @@
 - **Lo que se gana:** con unos, la forma de invocar; con los otros, hacerte tus propias pociones, o algo relacionado con ellas.
 - **Una cadena que merezca la pena debería durar al menos un par de horas,** con varias misiones. También para las que se hagan en adelante: las de hoy pasan un poco de la hora.
 - **De antes** (`design-notes.md`, formas especiales): nadie invoca en el mundo hasta que les roban los textos y salen copias. Desde entonces algunos enemigos invocan, pocos, y enfrentarte a ellos te enseña.
+- **Con una excepción: la Gran Maestra del Colegio** (dueño, 29 de diciembre). Sabe invocar porque ha explorado cosas que otros ni conocen, y su águila de viento te trae una carta al pueblo (`pueblos-primer-nivel.md`). Es la primera invocación que ves, y nadie te dice lo que es.
 
 Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 

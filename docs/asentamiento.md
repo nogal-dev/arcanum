@@ -74,7 +74,7 @@ Después el pueblo vuelve a contar dos veces:
 
 **Decidido por él:**
 
-- **Los dos gremios de cada lado pueden encargarte la misión** (dueño, 29 de diciembre): Colegio del Cénit o aventureros en la luz, Círculo o ladrones y asesinos en el oscuro. El que no te mandó te escribe después (`pueblos-primer-nivel.md`).
+- **Los dos gremios de cada lado pueden encargarte la misión** (dueño, 29 de diciembre): Colegio del Cénit o aventureros en la luz, Círculo o ladrones y asesinos en el oscuro. El que no te mandó te escribe después. **Con cada uno se toma de otra manera** (dueño): cuál, propuesto en `pueblos-primer-nivel.md`.
 - **También puede fundar pueblo quien no es de ninguna torre.** Hay quien quiere ser neutral, y llega por el gremio de aventureros (`gremios.md`).
 - **El campamento tiene mucha gente, y no vas solo.** Es una misión difícil.
 - **No te siguen por el mapa.** Quedas con ellos cerca de la entrada, para preparar una emboscada.

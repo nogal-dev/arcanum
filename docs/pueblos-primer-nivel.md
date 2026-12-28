@@ -319,7 +319,19 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 - **Al pueblo se llega por cualquiera de los gremios de su lado.** El de la luz lo encargan el Colegio del Cénit o los aventureros; el oscuro, el Círculo o los ladrones y asesinos. El pueblo es una de las cosas grandes del juego: nadie se queda sin él por el gremio que eligió.
 - **El otro gremio de ese lado te manda una carta** si no lo conoces cuando ya puedes tener su casa: se han enterado de que hay un pueblo y no saben quién lo lleva.
 
-**Propuesta de Claude, sin aprobar:**
+**Cómo llega cada carta (dueño, 29 de diciembre; los textos y los detalles, de Claude):**
+
+| Quién | Cómo llega | Firma |
+|---|---|---|
+| **Aventureros** | La trae un carretero | El gremio, con su sello |
+| **Colegio del Cénit** | La trae un águila de viento. **Es una invocación, y la manda la Gran Maestra** (dueño): ha explorado cosas que otros ni conocen. **Nadie te explica qué es:** es la primera vez que ves una | Solenne, de su puño |
+| **Círculo de Ceniza** | En tu hoguera, ya quemada (dueño): la ceniza se junta y sale una hoja negra con las letras al rojo. Cuando la lees, se deshace; si no contestas, vuelve a salir otra noche | Sin firma |
+| **Ladrones y asesinos** | Clavada con un cuchillo en la cabecera de tu cama (dueño). Del cuchillo cuelga la llave de tu casa | «Unos amigos», y una llave dibujada: sus rangos son llaves |
+
+- **El águila es la misma** que podrás llamar tú (`invocaciones.md`). Suelta la carta, te mira y se deshace en una ráfaga que levanta los papeles de la mesa.
+- **No llevan el nudo negro:** ese es el aviso de que van a matar a alguien, y se guarda para el encargo con tu nombre.
+
+**De Claude; al dueño le parece bien (29 de diciembre):**
 
 - **Cuándo:** unos días después de llegar al nivel 2.
 - **Qué pasa si contestas que sí.** Viene uno de los suyos y la primera prueba se hace en tu zona, sin viajar. Al pasarla ya eres del gremio y abren su casa. Las torres piden además subir a verlos una vez.
@@ -329,6 +341,32 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 - **Quien es de una torre** no recibe carta de la otra.
 - **Cómo lo saben:** los carreteros hablan (los de la luz); el Círculo vive al otro lado de la montaña; y los ladrones se enteran por el contrabandista de tu tienda.
 - **Las iglesias, igual, en el nivel 3:** la Vela escribe para preguntar si hay quien vele de noche. La oscura no escribe: una noche alguien llama a la puerta.
+
+### El mismo pueblo, tomado de otra manera
+
+![Las cuatro tomas y la gente](zonas/pueblos-tomas.jpg)
+
+**Del dueño (29 de diciembre):** el pueblo y lo que construyes son los mismos, pero **no puede tomarse exactamente igual** según quién te mande, y hay que mirar si la gente que vive allí tiene sentido en los dos casos.
+
+**Propuesta de Claude, sin aprobar:**
+
+| Quién te manda | Cómo se toma | Con quién | Lo que deja |
+|---|---|---|---|
+| **Aventureros** | La noche de la subasta. Entras con la ficha, como un comprador; Renn abre las cuadras y los tuyos guardan el muelle. Cuando suena el hierro, se pelea | Los dos de tu grupo | Has visto la cara a los compradores. Los forajidos van a la guardia, y se cobra |
+| **Colegio del Cénit** | Al amanecer, por el puente y con la capa puesta. Justo antes te ocupas tú solo de la barca: hielo, viento, hundirla | Un mago que ataca y otro que cubre con escudos | A los magos del jefe se los lleva la torre. Los encuentras luego en el sótano |
+| **Ladrones y asesinos** | De noche, en barca por el río, sin que se despierten. Si os oyen, hay que pelear | Selka abre las jaulas y Veit quita a los centinelas | Los atados se van en la barcaza, y no preguntas adónde |
+| **Círculo de Ceniza** | De frente, y cierras el paso a tu espalda. El capitán intenta irse por el río con el preso que iba a hablar | El compañero que entró contigo, que salta desde la ladera | El Círculo se lleva a los vivos. Los reconoces en la sala de los que pagan |
+
+- **Si vas con los dos gremios,** se juntan los dos planes, y eliges en qué parte estás tú (`asentamiento.md`).
+- **La noche del Círculo y la de los ladrones acaban igual en una cosa:** no se escapa nadie, y por eso la Orden tarda en enterarse.
+
+**La gente:**
+
+- **Los fundadores son los mismos,** porque ya estaban allí: Marga, Ulric, Jonas, Tilly y los de las cuadras; Oswin, Elke, Cora y Edwin.
+- **Cambia quién se añade.** Aventureros: Vesna o Renn (el otro va en tu grupo), y Brida, que nació allí. Colegio: Vesna y Renn, y el mago de los escudos, que es luego tu contacto y le cuenta a Edric lo que haces. Ladrones: uno de los suyos, que estaba preso. Círculo: un acólito que se perdió en el bosque, y tu compañero, que va y viene.
+- **Y cómo te miran.** A los aventureros los tutean desde el primer día. A los del Colegio les tienen miedo, porque los magos que conocían trabajaban para el jefe. Oswin no mira a la cara al del Círculo, porque iba a contar dónde viven; Elke sí: «A mí me cogieron por vosotros».
+- **Los que llegan después no cambian.** Repasados uno a uno: vienen por lo que hiciste por ellos o contra ellos, y ninguno porque seas de un gremio.
+- **La escuela del tercer nivel:** si no eres de una torre, no hay contacto que dé clase, y la das tú cuando estás. Los chicos vienen porque allí manda un mago, y eso lo eres siempre.
 
 ## Comprobado
 
