@@ -47,7 +47,7 @@
 - **Mejoras de la nova que ya existen:** Recoil (apartar) e Implode (atraer) chocan con el agua y la arena. Para el repaso de las maestrías.
 - **Madda** no cambia: lo que cuenta en los hornos es el aire que empuja la nova.
 - **Lo que se ve,** con efectos y no con dibujos, como las trampas. Las cuchillas pueden ser piezas.
-- **Sin decidir:** qué parte de esto hacen las novas de los enemigos.
+- **Las novas de los enemigos** son suyas, una por enemigo (`formas.md`).
 
 ## Nombres
 

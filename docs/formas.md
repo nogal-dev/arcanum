@@ -8,6 +8,10 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 
 **La tierra es roca (dueño, 28 de diciembre).** Para que no se parezca a la arena: cuando un elemento reacciona con algo, tierra es piedra, y lo que hace barro o polvo es la arena.
 
+**Los ataques de los enemigos son suyos (dueño, 28 de diciembre).** Alguno puede ser igual que uno tuyo, pero en general cada enemigo tiene su propia versión, con su animación, pensada cuando se hace ese enemigo: así tienen personalidad. **Cada ataque se clasifica como una forma y un elemento:** el giro del gólem de los crisoles, que acaba en estallido, es una nova; la flecha de la arquera, una lanza de hielo; el arpón del buzo (por hacer), una lanza de agua. Con tal de que se entienda como esa forma, no tiene que parecerse a la tuya. No se diseñan «las novas de los enemigos» en bloque.
+
+- **Para qué sirve la etiqueta** (ya va así en el juego): dice qué maestría te enseña al recibirlo, y qué señal roja lo anuncia (`bestiary.md`). La señal es la misma para la misma forma, aunque el ataque se vea distinto: que siga así.
+
 ## Base
 
 | Forma | Qué es | Efectos | Nombres | Montada |
