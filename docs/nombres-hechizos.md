@@ -42,7 +42,7 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 | Fuego | Bola ígnea | Fireball |
 | Agua | Perla marina | Sea Pearl |
 | Tierra | Pedrusco | Hurled Rock |
-| Viento | Bala eólica | Wind Bullet |
+| Viento | Peonza eólica | Wind Top |
 | Relámpago | Centella | Ball Lightning |
 | Acero | Cuchilla voladora | Flying Blade |
 | Planta | Semilla de zarza | Bramble Seed |
@@ -52,18 +52,20 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 
 ### Lanza: una línea que lo atraviesa todo
 
+**Cinco nombres cambiados por el dueño el 28 de diciembre,** al cambiar sus efectos (`lanzas-orbes.md`): fuego, rayo, planta y vapor, y el orbe de viento. En el juego siguen los de antes: Senda ardiente, Relámpago bífido, Látigo de espinas, Estela abrasadora y Bala eólica. «Dragón pírico» es del dueño.
+
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Senda ardiente | Burning Path |
+| Fuego | Dragón pírico | Pyric Dragon |
 | Agua | Espolón de marea | Tidal Ram |
 | Tierra | Colmillos de tierra | Earthen Fangs |
 | Viento | Garfio de viento | Wind Hook |
-| Relámpago | Relámpago bífido | Forked Lightning |
+| Relámpago | Polos opuestos | Opposite Poles |
 | Acero | Filo transmutado | Transmuted Edge |
-| Planta | Látigo de espinas | Thorn Whip |
+| Planta | Senda de cicuta | Hemlock Path |
 | Escarcha | Carámbano | Icicle |
 | Arena | Azote del desierto | Desert Scourge |
-| Vapor | Estela abrasadora | Scalding Wake |
+| Vapor | Brecha humeante | Smoking Rift |
 
 ### Nova: un anillo que se abre desde ti
 
@@ -311,6 +313,17 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Aguja en rojo | Géiser |
 | Luz desbordada | Fulgor interior |
 | Manos de la noche | Manos del abismo |
+| Dragón insaciable | Dragón pírico |
+| Vuelo del dragón | Dragón pírico |
+| Senda ardiente | Dragón pírico (era el de antes) |
+| Relámpago bífido | Polos opuestos (era el de antes) |
+| Rayo imantado | Polos opuestos |
+| Látigo de espinas | Senda de cicuta (era el de antes) |
+| Espina ponzoñosa | Senda de cicuta |
+| Estela creciente | Brecha humeante |
+| Bala eólica | Peonza eólica (era el de antes) |
+| Gusano de las dunas | Azote del desierto |
+| Polvareda | Rosa del desierto |
 | Filo de agua | Suelto |
 | Hielo azul | Suelto |
 | Aguijón del desierto | Suelto |
@@ -339,20 +352,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 ### Aura: un campo a tu alrededor que late
 
 **Con los efectos ya aprobados (`auras.md`), propuesta de Claude del 28 de diciembre, sin elegir** (favorito y otra opción): Fuego, Alma de hoguera o Pira. Agua, Leviatán o Aguas profundas. Tierra, Cielo de piedra o Peso del mundo. Viento, Ojo del tifón o Torbellino. Rayo, Jaula de chispas o Toque de queda. Acero, Erizo de hierro o Hierro vivo. Planta, Corro de brujas o Jardín venenoso. Hielo, Séquito de escarcha o Invierno a cuestas. Arena, Sequía o Siroco. Vapor, Fuelle incansable o Bochorno. Luz, Latido del alba o Halo sagrado. Oscuridad, Festín oscuro o Hambre infinita.
-
-**Orbes y lanzas que han cambiado de efecto** (`lanzas-orbes.md`): el dueño pidió repasar sus nombres. Propuesta de Claude, sin elegir:
-
-| Hechizo | Hoy | Propuesta | Otra opción |
-|---|---|---|---|
-| Lanza de fuego | Senda ardiente | Dragón insaciable | Vuelo del dragón (el dueño quiere que lleve «dragón») |
-| Lanza de rayo | Relámpago bífido | Polos opuestos | Rayo imantado |
-| Lanza de planta | Látigo de espinas | Senda de cicuta | Espina ponzoñosa |
-| Lanza de vapor | Estela abrasadora | Estela creciente | Brecha humeante |
-| Lanza de arena | Azote del desierto | Se queda | Gusano de las dunas |
-| Lanza de acero | Filo transmutado | Se queda | |
-| Lanza de hielo | Carámbano | Se queda | |
-| Orbe de viento | Bala eólica | Peonza eólica | Torbellino |
-| Orbe de arena | Rosa del desierto | Se queda | Polvareda |
 
 **Los dibujos de la barra (v0.158)** de los que cambian de efecto habrá que mirarlos también: al menos el de la lanza de fuego, la de rayo, la de arena, la de acero y el orbe de viento.
 

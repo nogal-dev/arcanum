@@ -44,7 +44,7 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 
 - **A los jefes, según cuál y cuándo** (`choques.md`): si es de tu tamaño y está vulnerable, todo le hace lo mismo que a cualquiera. Si no, con el rayo se lleva la chispa; con el hielo, el daño y el freno; con la arena, el mordisco.
 - **Élites:** el gusano los suelta a medio camino, y el hielo los arrastra la mitad.
-- **Los nombres** siguen valiendo casi todos: bífido son dos puntas, y también dos polos; el azote del desierto le va mejor a un gusano que a un chorro.
+- **Los nombres** de fuego, rayo, planta y vapor, y el del orbe de viento, los cambió el dueño ese día (`nombres-hechizos.md`).
 - **La de luz se queda clavada también,** pero la lanza sola; la de hielo lleva a alguien.
 
 - **Fuego, aprobada (dueño, 28 de diciembre).** Serpentea **hacia los lados**, y el gusano de arena de arriba abajo, para que no sean lo mismo. Va de lado a lado una casilla a cada parte de la línea, avanza recto hacia donde apuntas y da una vez a cada uno.
