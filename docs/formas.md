@@ -44,7 +44,7 @@ Todavía no existen en el juego. La idea es de `design.md`. Las cuatro, aprobada
 
 | Forma | De qué sale | Qué sería |
 |---|---|---|
-| Invocación | De ninguna, y no se mezcla con ninguna (dueño) | Llamar a alguien que luche a tu lado. La enseñan los maestros repartidos por el mundo (`maestros.md`). Sin diseñar por elementos |
+| Invocación | De ninguna, y no se mezcla con ninguna (dueño) | Llamar a alguien que luche a tu lado. La enseñan los maestros repartidos por el mundo (`maestros.md`). Una criatura por elemento, que crece contigo y se convierte en la de la leyenda (`invocaciones.md`). Sin montar |
 
 ## Luz y oscuridad
 
