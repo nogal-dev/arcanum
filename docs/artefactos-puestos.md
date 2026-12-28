@@ -12,7 +12,7 @@
 | | Cuerda de Halla | Cruzada del hombro a la cadera |
 | | Pluma del vendaval | Prendida en el gorro; se mueve con el viento |
 | | Canario de latón | En el hombro; abre el pico al cantar |
-| | Piedra templada | En el cinturón, con un poco de vaho si hace frío |
+| | Piedra tibia | En el cinturón, con un poco de vaho si hace frío |
 | **Solo de frente** | Corazón de escarcha | Al cuello, medio tapado por la túnica |
 | | Caracola | Al cuello, con un cordel |
 | | Nudo | Atado a la muñeca |
