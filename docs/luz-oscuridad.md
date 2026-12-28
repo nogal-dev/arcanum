@@ -43,7 +43,7 @@
 
 ## Las demás formas (propuesta)
 
-![Boceto](luz-oscuridad-2.png)
+Dibujadas arriba, con las demás.
 
 En la luz, cada forma **usa las llamas de una manera** (las dobla, las suma, las recoge). En la oscuridad, cada una **hace algo con la sombra** (la levanta, la arranca, la ata).
 
