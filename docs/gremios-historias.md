@@ -152,6 +152,8 @@ Cada bestia es una regla distinta, no más vida. Todas llevan una pista de la hi
 
 **Idea del dueño (27 de diciembre).** Algunas cacerías, las menores, son versiones más fuertes de una criatura corriente: más grande, evolucionada y con mecánicas nuevas. Así ya sabes un poco a qué vas. Otras siguen siendo bestias únicas, que solo existen en su cacería: las cinco de arriba.
 
+**El tamaño (dueño, 28 de diciembre):** las ampliaciones grandes se guardan para las cazas, que además llevan cosas de más, y un monstruo normal nunca debe confundirse con uno de caza. Cuánto crecen está por decidir (`tamanos.md`).
+
 **La regla para hacerlas** (propuesta de Claude):
 
 1. **La corriente, primero.** El encargo no sale hasta que te has cruzado con ella.
