@@ -31,11 +31,11 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 
 ## Lo que hay que vigilar
 
-**Repasados todos en movimiento (28 de diciembre)**, con la duda del dueño sobre el de fuego: al mantenerlo y barrer, qué parte hace el efecto, y que ninguno se lleve media pantalla de una vez. El de fuego, aprobado.
+**Repasados todos en movimiento (28 de diciembre)**, con la duda del dueño sobre el de fuego: al mantenerlo y barrer, qué parte hace el efecto, y que ninguno se lleve media pantalla de una vez. Los de fuego y agua, aprobados.
 
 - **Fuego (aclarado con el dueño):** solo estalla lo que dibuja la punta, nunca toda la línea. Al encenderlo, la punta sale de ti y llega hasta donde apuntas, así que lo primero que dibuja es una recta; luego, solo lo que recorra. La punta está donde apuntas, hasta ocho casillas, o en la pared con la que choque; con mando, la distancia es cuánto inclinas la palanca. Se ve como un punto casi blanco, con chispas, que funde el suelo; la línea hasta ti es fina y mucho más floja. Las explosiones, de una casilla a cada lado. Con la punta quieta, estalla ahí una vez por segundo.
 - **Tierra:** a jefes solo los frena; sin caer de rodillas, salvo los de tamaño de persona, medio segundo. **De rodillas solo caen los que estén dentro del rayo cuando lo sueltas,** y según lo que llevaran: hasta un segundo si han pasado dos dentro. Lo que pesa se les va en un segundo al salir.
-- **Agua:** solo da donde cae. El charco crece en dos segundos, de una casilla a dos de radio, mientras no lo muevas; si te lo llevas, empieza otra vez pequeño.
+- **Agua (aprobado por el dueño):** de la lanza coge que llega lejos, no que atraviesa: once casillas, el que más de todos los rayos. Solo da donde cae. El charco crece en dos segundos, de una casilla a dos de radio, mientras no lo muevas; si te lo llevas, empieza otra vez pequeño.
 - **Viento:** vale también para lo que lancen quienes luchan contigo. En el Risco se suma a las ráfagas.
 - **Acero:** el hilo da de sí diez casillas; si te alejas más, se suelta. Se clava en suelo, pared o roca, no en un enemigo. Lo ves tú siempre, con un brillo que lo recorre. El corte de barrer hace más cuanto más deprisa pase el hilo por ese punto: 110 cerca de ti, casi nada junto a la punta clavada. Una vez por segundo a cada uno.
 - **Planta:** a élites, la mitad de tiempo dormidos; los jefes solo se frenan, bostezando. Lo que no respira no se duerme: piedra, brasas, hierro. A esos les hace 60 por segundo. **El propio polen no los despierta:** a un dormido no le hace daño, aunque sigas encima. Al salir del rayo, el sueño se les va en dos segundos.
