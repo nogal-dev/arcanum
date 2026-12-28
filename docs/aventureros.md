@@ -1,6 +1,6 @@
 # El gremio de aventureros: plan de la primera versión
 
-**Plan de Claude, 28 de diciembre de 2026, para que lo corrija el dueño. El paso 1 está en el juego desde la v0.168; lo demás, sin construir.** Lo aprobado antes está en `gremios.md` y `gremios-historias.md`.
+**Plan de Claude, 28 de diciembre de 2026, para que lo corrija el dueño. Los pasos 1 y 2 están en el juego (v0.168 y v0.169); lo demás, sin construir.** Lo aprobado antes está en `gremios.md` y `gremios-historias.md`.
 
 ## Contratar aventureros (idea del dueño, 28 de diciembre)
 
@@ -73,7 +73,7 @@ Los encargos que se renuevan pagan 25 a 40. **Contratar a alguien cuesta más o 
 ## Orden
 
 1. La casa, el tablón, la prueba y los encargos que se renuevan. **Hecho (v0.168).** Qué trae y qué se decidió, en `para-revisar.md`.
-2. Contratar, los carros y la petaca.
+2. Contratar, los carros y la petaca. **Hecho (v0.169),** salvo Bastian, que pide rango C y llega con el paso 4.
 3. Las tres cacerías y los dos de traer.
 4. La Sorda, el ascenso y tu grupo.
 

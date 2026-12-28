@@ -69,6 +69,9 @@ const POTIONS := {
 }
 const TINT := {"life": "#e0465a", "mana": "#4a8cf0"}
 const CARRY := 3              # of each, whatever their kind
+## The flask (v0.169): once you have it, one more of each.
+const FLASK := "Flask with two bellies: one more potion of each kind"
+const FLASK_SAID := "My mother's. One belly for the red and one for the blue, and don't mix them. I did, once."
 const WAIT := 10.0            # between one drink and the next, shared
 const FULL := {"life": "You can't carry any more health potions.", "mana": "You can't carry any more mana potions."}
 const NO_NEED := {"life": "You aren't hurt.", "mana": "Your mana is full."}
@@ -82,7 +85,7 @@ const CARRIED := "Potions: {a} of health, {b} of mana."
 const SELLERS := {
 	"ysolde": {"goods": ["watered"], "stock": 3, "say": "Odo leaves me a few when he passes. Don't ask me how much of it is water.",
 		"out": "None left. When the caravan comes through again, I'll have more."},
-	"herbalist": {"goods": ["herbal"], "say": "I make these myself, and I sleep well at night. What do you need?"},
+	"herbalist": {"goods": ["herbal"], "flask": 250, "say": "I make these myself, and I sleep well at night. What do you need?"},
 	"blood_sorcerer": {"goods": ["ash"], "stock": 3, "say": "It works. Don't ask what the red is.", "out": "Gone. These things take time, and somebody's patience."},
 	"tailor": {"goods": [], "things": {"soles": 300}, "say": "Felt, three layers, to stitch on under your boots. A gentleman ordered them and never came back for them. He was a very quiet gentleman.",
 		"out": "The felt ones? You have them. I only made the one pair."},

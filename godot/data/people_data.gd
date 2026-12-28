@@ -12,7 +12,7 @@ const GROUPS := [
 	["The roads", ["wenna", "corbin", "odo", "dunstan", "thora", "jory", "berit", "ansel", "rook", "sanna", "tilde", "marl", "perkin", "wystan", "abel", "gil", "nessa", "halla", "lisle", "cuthbert", "odell", "tansy", "odger", "joss", "aldous", "bryn", "ilse", "eskil", "solveig", "yrsa", "hemming", "leif", "sunniva", "ragna", "torvald", "wren", "hesper", "corin", "dagny"]],
 	["The Sunward Order", ["porter", "master", "artificer", "archivist", "grandmaster"]],
 	["The Circle of Ash", ["contact", "warlock", "blood_sorcerer", "archmage"]],
-	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter", "marshal", "odile"]],
+	["The capital", ["lamplighter", "urchin", "gate_sergeant", "founder", "glassblower", "prover", "wiredrawer", "potter", "wheel_master", "osanna", "carter", "marshal", "odile", "hobb", "lisbet"]],
 ]
 ## The Circle's name is not written until you have been taken in.
 const STRANGERS := "Strangers"
@@ -82,6 +82,8 @@ const WHERE := {
 	"carter": "the capital, the coach yard",
 	"marshal": "the capital, the adventurers' guild",
 	"odile": "the capital, the adventurers' guild",
+	"hobb": "the capital, the adventurers' guild",
+	"lisbet": "the capital, the adventurers' guild",
 }
 ## The Contact, before you know the Circle.
 const WHERE_UNKNOWN := "who knows"
@@ -145,6 +147,8 @@ const WHO := {
 	"glassblower": [["", "Blows glass in the capital's workshops, and always two of everything."]],
 	"marshal": [["", "Master of the adventurers. He counts who goes out and who comes in, and he does it with nine fingers."]],
 	"odile": [["", "Keeps the guild's board, its counter and its nails. She pays by the paper, and only if you bring the rag."]],
+	"hobb": [["", "Adventurer, rank D. Stands in front of people and shouts, for forty a day."], ["hire:dead", "He went out with me, and I left him on the ground."]],
+	"lisbet": [["", "Adventurer, rank D. Shoots at what somebody else has already hit."], ["hire:dead", "She went out with me, and I left her on the ground."]],
 	"prover": [["", "Hits everything that leaves the capital's workshops, and stamps whatever is left standing."]],
 	"wiredrawer": [["", "Pulls wire in the longest house of the workshops. Thirty years at it, and he still listens to every length."]],
 	"potter": [["", "Fires the tiles of half the city in three wood kilns, and talks to them as if they were mules."]],
@@ -271,6 +275,10 @@ const TROUBLE := {
 
 ## Everything else in the thread: [title, line].
 const LOG := {
+	"hire": ["I paid for company", "By the day, out on the roads."],
+	"hire:hurt": ["Carried home from the road", "Nobody got to them in time. I didn't."],
+	"hire:sour": ["Walked away from me", "After what I did in front of them."],
+	"hire:dead": ["Dead on the road", "They were on the ground, and I went on."],
 	"l:nova": ["She taught me the nova", "Once my orb had reached mastery 5."],
 	"l:lance": ["She taught me the lance", "Once my orb had reached mastery 5."],
 	"l:shield": ["She taught me the shield", "Once my orb had reached mastery 5."],

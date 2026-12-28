@@ -111,6 +111,9 @@ static func talk(npc_id: String, close: Callable, reopen: Callable) -> Dictionar
 	if npc_id == "home:bell": return Homes.rope(close)
 	if npc_id == "rime:den": return RimeSecrets.den(close, reopen)
 	if npc_id == "missing:sled": return MissingTalk.sled(close, reopen)
+	if npc_id == "hired:talk": return Hired.talk(close)
+	var driver := Coach.driver(npc_id, close)
+	if not driver.is_empty(): return driver
 	var guild := AdventurerTalk.talk(npc_id, close, reopen)
 	if not guild.is_empty(): return guild
 	var n := _npc(npc_id)

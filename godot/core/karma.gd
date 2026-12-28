@@ -18,6 +18,7 @@ static func dark() -> float: return maxf(0, -value()) / KarmaData.RANGE
 
 static func shift(n: float) -> void:
 	Save.d.karma = clampf(value() + n, -KarmaData.RANGE, KarmaData.RANGE)
+	Hired.saw(n)
 
 
 ## Word of a deed, starting at zone: kind is "good" or "bad"; faction is whom it touched (word saved before v0.63

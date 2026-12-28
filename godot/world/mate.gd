@@ -47,6 +47,8 @@ var bark_at := -99.0
 var alpha := 1.0
 ## Somebody leads them just now, and nobody else gives them a place (world/colossus.gd).
 var busy := false
+## Paid to go with you, and by what name (world/hired.gd).
+var hire := ""
 var tex: Texture2D
 var _labels: Node2D
 
@@ -157,12 +159,15 @@ func _draw() -> void:
 	var p := pose()
 	var t := pic(id, p)
 	if t == null: t = tex
+	if hire != "": p = Hired.pose(self, p)
+	if hire != "" and p == "down": t = Hired.fallen(hire)
 	var tremble := Vector2(randf_range(-1, 1), randf_range(-1, 1)) * .8 if crouched() and Run.mode == "play" else Vector2.ZERO
 	var tone := Color(1, 1, 1, alpha)
 	if Run.time - hurt_at < .15: tone = Color(1.5, .9, .85, alpha)
 	if t != null:
-		draw_set_transform(tremble, look + PI / 2, Vector2.ONE * Player.SPR)
+		draw_set_transform(tremble, look + PI / 2 + (Hired.sway(self) if hire != "" else 0.0), Vector2.ONE * Player.SPR)
 		draw_texture(t, Vector2(-71, -72), tone)
+		if hire != "": Hired.draw_hands(self, p)
 		if p == "throw1":
 			if _palms.is_empty(): _palms = JSON.parse_string(FileAccess.get_file_as_string("res://assets/people/quarry/palms.json"))
 			var h = _palms.get(id, {}).get("throw1")
@@ -188,6 +193,7 @@ func _draw_labels() -> void:
 	if Run.quiet or alpha < .4: return
 	if say_t > 0: TroubleLayer.bubble_on(_labels, Vector2(0, -r - 32), say_text, minf(1, say_t * 3))
 	if mind == "down" and lasts > 0: Look.wtext(_labels, Look.BODY_BOLD, 14, tr(Quests._npc(id).name), Vector2(0, r + 30), Color("#ffb09a"))
+	if hire != "" and Run.talk_to == "hired:talk": Look.wtext(_labels, Look.BODY, 14, tr(HiredWords.PROMPT).format({"key": Controls.prompt("interact"), "name": tr(Quests._npc(id).name)}), Vector2(0, r + 26), Color("#ffd76a"))
 	if hp > 0 and hp < max and (kind == "cart" or Run.time - hurt_at < 6):
 		var w := 44.0 if kind == "cart" else 26.0
 		var y := -58.0 if kind == "cart" else -r - 9

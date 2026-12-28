@@ -9,7 +9,7 @@ extends Node2D
 ##
 ## Save.d.adventurers: badge "" / "D"; trial "" / "on" / "passed"; won, the gates beaten; seen, the ground looked at; mine {paper: {state "on" / "back"
 ## (to be paid), ...}}; done {paper: [times, day]}; day, up, gone and took, what hangs on the board; lost, how many times Corwen; dead, he is;
-## rope, you have seen it; garrod "" / "offer" / "kept" / "paid" / "out"; ros "" / "told" / "hid", ros_at; sister.
+## rope, you have seen it; hurt, sour, buried, double, struck and told, what has become of those you hired (Hired); garrod "" / "offer" / "kept" / "paid" / "out"; ros "" / "told" / "hid", ros_at; sister.
 
 static var w := {}
 static var _full = null
@@ -465,6 +465,7 @@ static func use(what: String) -> String:
 static func absent(id: String, zone) -> bool:
 	if zone == null: return false
 	if id == "garrod": return _of("garrod", "") == "out"
+	if Hired.buried(id): return zone.id == AdventurerData.HALL
 	if id != "marshal": return false
 	var down: bool = _of("trial", "") in ["on", "passed"] and badge() == ""
 	if zone.id == AdventurerData.PIT: return not (down or on() and w.stay)

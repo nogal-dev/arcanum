@@ -126,3 +126,5 @@ De cerca, a unos 200 px: una pluma del ave, blanca y azul, un nudo de cuerda muy
 5. Los artefactos.
 
 Lo que veáis de otra manera, decidlo antes de dibujarlo.
+
+**Listas en el Cartógrafo (v1153):** además de pared, rampa, puentes y tejados, las redes cortavientos: `windNet` (`len` 2 a 40, `stage` up, slack, down o hammock) y `windPost` (`end` o `mid`), un poste en cada punta y en cada junta, centrado en los `posts` de `parts()`. La red en pie viene sin sombra. Se cambian todas las piezas a la vez cuando estén.

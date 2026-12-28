@@ -258,6 +258,16 @@ func _ready() -> void:
 	box.add_child(adrow)
 	adrow.add_child(_label(tr(AdventurerWords.RANK_LINE)))
 	for q in AdventurerWords.F1: adrow.add_child(_button(tr(q[0]), func(): _guild(q[1])))
+	var hirerow := HBoxContainer.new()
+	hirerow.add_theme_constant_override("separation", 8)
+	box.add_child(hirerow)
+	hirerow.add_child(_label(tr("Hired")))
+	for q in HiredWords.F1: hirerow.add_child(_button(tr(q[0]), func(): _hire(q[1])))
+	var coachrow := HBoxContainer.new()
+	coachrow.add_theme_constant_override("separation", 8)
+	box.add_child(coachrow)
+	coachrow.add_child(_label(tr("The coaches")))
+	for z in CoachData.STOPS: coachrow.add_child(_button(tr(WorldData.ZONES[z].name), func(): _coach(z)))
 	# Rimewater's secrets (v0.167)
 	var rsrow := HBoxContainer.new()
 	rsrow.add_theme_constant_override("separation", 8)
@@ -545,6 +555,18 @@ func _gale(what: String) -> void:
 	GaleSecrets.rehearse(world, what)
 
 
+func _hire(what: String) -> void:
+	close()
+	Hired.rehearse(world, what)
+
+
+func _coach(zone: String) -> void:
+	close()
+	Purse._d().coins = maxi(Purse.coins(), 200)
+	for z in CoachData.STOPS: if not Save.d.went.has(z): Save.d.went.append(z)
+	world.enter_zone(zone, Vector2(CoachData.STOPS[zone].at[0], CoachData.STOPS[zone].at[1] + 46))
+
+
 func _guild(what: String) -> void:
 	close()
 	Adventurers.rehearse(world, what)
@@ -799,4 +821,4 @@ func _save_test_start() -> void:
 ## Three potions of each: a good one and two watered.
 func _potions() -> void:
 	for what in Purse.POTS:
-		for k in PurseData.CARRY: Purse.add(what, "herbal" if Purse.carries(what) == 0 else "watered")
+		for k in Purse.most(): Purse.add(what, "herbal" if Purse.carries(what) == 0 else "watered")

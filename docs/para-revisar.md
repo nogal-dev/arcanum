@@ -2,6 +2,26 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.169: contratar aventureros, los coches y la petaca
+
+**Qué trae:** Hobb y Lisbet se vienen contigo por 40 coronas al día (`aventureros.md`); los coches de Rusk entre la capital, Hollowmere, los cuatro caminos y Rimewater; y la petaca, una poción más de cada clase por 250.
+
+**Para verlo:** F1, filas «Contratados» y «Los coches». O a pie: en la sala del gremio, con la chapa.
+
+**Lo que decidí yo:**
+- En los pueblos no van detrás de ti: se sientan en la sala y su tiempo no corre.
+- Nunca empiezan una pelea; solo van a por lo que ya va a por alguien.
+- Si uno está en el suelo y vas a salir de la zona, el juego te avisa una vez. Si insistes, muere.
+- Perder la chapa por segunda vez es para siempre.
+- Lisbet cobra la mitad si le guardaste el secreto de su hermana.
+- El coche no te lleva con un paquete, en plena pelea, con uno de los tuyos en el suelo ni a mitad de una misión.
+- La petaca la vende Sefa, la herbolaria.
+- El día de alquiler son 40 minutos, pero el día del juego sigue siendo de 20: cambiarlo doblaría todas las esperas de las misiones.
+
+**Lo que me deja dudas:** cuánto aguantan de verdad en una mazmorra, y si 40 al día es caro.
+
+**De prestado:** Hobb y Lisbet no tienen postura de andar (se balancean), y el escudo de Hobb está hecho por código.
+
 ## v0.168: el gremio de aventureros, primer paso
 
 **Qué trae:** la casa del gremio en la capital, su tablón, la prueba del foso y trece papeles que se renuevan cada día (`aventureros.md`).

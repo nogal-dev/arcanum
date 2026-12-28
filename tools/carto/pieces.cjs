@@ -109,12 +109,13 @@ const S = {
 // and what the app already had, for what they carry out and what is hauled
 const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', haycart: 'trFarmCart' };
 const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
+const W = { coach: 'trCoachTeam' };      // (Rusk's coaches, at their stops: v0.169)
 
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
   // (for the game: how many pixels a square each has; and a strip, where its corner is)
-  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag'), rime: read('rime'), foes: read('foes') };
-  for (const d of ['crag', 'rime', 'foes']) fs.mkdirSync('godot/assets/' + d, { recursive: true });
+  const fs = require('fs'), book = d => `godot/assets/${d}/pieces.json`, read = d => fs.existsSync(book(d)) ? JSON.parse(fs.readFileSync(book(d), 'utf8')) : {}, ash = read('ash'), sizes = { ash, crag: read('crag'), rime: read('rime'), foes: read('foes'), road: read('road') };
+  for (const d of ['crag', 'rime', 'foes', 'road']) fs.mkdirSync('godot/assets/' + d, { recursive: true });
   try {
     const v = await c.call(C => C.info().build);
     if (!(+v.slice(1) >= 1092)) throw new Error(`needs Cartographer v1092 or newer (this is ${v})`);
@@ -143,7 +144,7 @@ const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
       }
       console.log(name);
     }
-    for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q])]) {
+    for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q]), ...Object.entries(W).map(q => ['road', ...q])]) {
       if (only.length && !only.includes(name)) continue;
       const s = await c.call(async (C, t) => {
         const i = new Image(); i.src = await C.person({ t, bsh: 'no' }, { px: 64 }); await i.decode();

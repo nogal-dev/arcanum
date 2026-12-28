@@ -17,11 +17,14 @@ static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 	if id == "adv:wenzel": return _wenzel(close)
 	if id == "adv:roswitha": return _roswitha(Adventurers.npc("roswitha"), close, reopen)
 	var n := Quests._npc(id)
+	if HiredData.WHO.has(id) and not (id == "lisbet" and (Adventurers._known() or Adventurers._d().ros == "hid" and Adventurers._d().sister == "")):
+		var paid := Hired.hall(id, n, close, reopen)
+		if not paid.is_empty(): return paid
 	match id:
 		"marshal": return _marshal(n, close, reopen)
 		"odile": return _odile(n, close, reopen)
-		"hobb": return Quests._say(n, T(W.HOBB_OUT) if Adventurers._of("garrod", "") == "out" and Run.rand() < .6 else _pick(W.HOBB), [_bye(close)])
-		"lisbet": return _lisbet(n, close)
+		"hobb": return Quests._say(n, T(W.HOBB_OUT) if Adventurers._of("garrod", "") == "out" and Run.rand() < .6 else _pick(W.HOBB), Hired.offer(id, n, close, reopen) + [_bye(close)])
+		"lisbet": return _lisbet(n, close, reopen)
 		"garrod": return _garrod(n, close, reopen)
 	var p := Adventurers.parcel()
 	if p != "" and Adventurers.job(p).to == id: return _parcel(p, n, close)
@@ -32,6 +35,10 @@ static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 
 static func _marshal(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var d := Adventurers._d()
+	if d.get("struck", false): return Quests._say(n, T(HiredWords.M_OUT), [_bye(close, "Leave")])
+	if d.get("buried", []).size() > 0 and not d.get("told", true):
+		d.told = true
+		return Quests._say(n, T(HiredWords.M_ONE), [_bye(close, "Leave")])
 	if d.badge != "":
 		if d.rope and d.garrod in ["", "offer", "kept"] and not d.mine.has("wenzel"):
 			return Quests._say(n, _pick(W.M_AFTER), [{"label": T(W.Q_TELL), "fn": func():
@@ -72,6 +79,7 @@ static func _cut() -> void:
 
 static func _odile(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var d := Adventurers._d()
+	if d.get("struck", false): return Quests._say(n, T(HiredWords.O_OUT), [_bye(close, "Leave")])
 	if d.badge == "": return Quests._say(n, T(W.O_NEW), [_bye(close)])
 	var opts := []
 	for id in d.mine:
@@ -139,7 +147,7 @@ static func _ros(how: String) -> void:
 
 # ---------------------------------------------------------------- the others
 
-static func _lisbet(n: Dictionary, close: Callable) -> Dictionary:
+static func _lisbet(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:
 	var d := Adventurers._d()
 	if d.ros == "hid" and d.sister == "":
 		var end := func(took: bool):
@@ -152,7 +160,7 @@ static func _lisbet(n: Dictionary, close: Callable) -> Dictionary:
 		var first: bool = d.sister == ""
 		d.sister = "lost"
 		return Quests._say(n, T(W.LISBET_TOLD if first else W.LISBET_COLD), [_bye(close, "Leave")])
-	return Quests._say(n, T(W.LISBET_HID_AFTER) if d.sister == "thanked" and Run.rand() < .5 else _pick(W.LISBET), [_bye(close)])
+	return Quests._say(n, T(W.LISBET_HID_AFTER) if d.sister == "thanked" and Run.rand() < .5 else _pick(W.LISBET), Hired.offer("lisbet", n, close, reopen) + [_bye(close)])
 
 
 static func _garrod(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary:

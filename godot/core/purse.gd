@@ -97,6 +97,8 @@ static func _settle() -> void:
 
 # ---------------------------------------------------------------- potions
 
+## How many of each you can carry: one more with the flask.
+static func most() -> int: return PurseData.CARRY + int(_d().get("flask", false))
 static func carries(what: String) -> int: return _d()[what].size()
 ## The best you carry of these: the one that goes first.
 static func best(what: String) -> String:
@@ -107,7 +109,7 @@ static func best(what: String) -> String:
 
 
 static func add(what: String, kind: String) -> bool:
-	if carries(what) >= PurseData.CARRY: return false
+	if carries(what) >= most(): return false
 	_d()[what].append(kind)
 	_d().drunk = true
 	return true
@@ -225,12 +227,20 @@ static func _counter(npc: String, d: Dictionary, line: String, close: Callable, 
 				var p: Dictionary = PurseData.POTIONS[k]
 				var c := price(npc, p.price)
 				opts.append({"label": T(PurseData.LINE).format({"name": T(p.names[what]), "c": say(c)}), "fn": func():
-					if carries(what) >= PurseData.CARRY: return again.call(T(PurseData.FULL[what]))
+					if carries(what) >= most(): return again.call(T(PurseData.FULL[what]))
 					if not spend(c): return again.call(T(PurseData.NO_MONEY))
 					add(what, k)
 					_sold(npc)
 					Save.save()
 					again.call(T(PurseData.BOUGHT))})
+		if s.has("flask") and not _d().get("flask", false):
+			var c := price(npc, s.flask)
+			opts.append({"label": T(PurseData.LINE).format({"name": T(PurseData.FLASK), "c": say(c)}), "fn": func():
+				if not spend(c): return again.call(T(PurseData.NO_MONEY))
+				_d().flask = true
+				Sound.play("learn")
+				Save.save()
+				again.call(T(PurseData.FLASK_SAID))})
 		for id in things:
 			var c := price(npc, s.things[id])
 			opts.append({"label": T(PurseData.LINE).format({"name": T(ArtifactData.ITEMS[id].name), "c": say(c)}), "fn": func():

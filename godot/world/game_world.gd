@@ -61,6 +61,7 @@ func begin() -> void:
 	Bestiary.adopt()
 	People.sync()
 	Artifacts.reset()
+	Hired.reset()
 	Purse.reset()
 	Hearth.fresh()
 	Run.slips.clear()
@@ -87,6 +88,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Save.d.zone = id
 	Save.d.px = at.x
 	Save.d.py = at.y
+	Hired.leave()
 	Portals.change(zone, id)
 	if zone:
 		# (out of the world at once: for one step its walls would still push you about in the new one)
@@ -159,6 +161,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	Props.lay(self, zone)
 	RimeSecrets.lay(self, zone)
 	Adventurers.lay(self, zone)
+	Coach.lay(zone)
 	QuarrySecrets.lay(self, zone)
 	Burrow.lay(self, zone)
 	Workshops.lay(zone)
@@ -184,6 +187,7 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.hop = {}
 	player.drop = {}
 	Storeys.put(player, 0)
+	Hired.lay(self, zone)
 	player.kx = 0
 	player.ky = 0
 	player.slide = Vector2.ZERO
@@ -281,6 +285,7 @@ func _physics_process(dt: float) -> void:
 	Spells.update_spells(dt)
 	_hazards(dt)
 	Mates.update(dt, zone)
+	Hired.update(dt)
 	Sight.update(dt)
 	Creatures.update(dt, zone)
 	Troubles.update(dt)
@@ -367,6 +372,7 @@ func _physics_process(dt: float) -> void:
 	# when the beam of a key is nearer)
 	if Grip.busy() or (Run.talk_to == "" and Grip.near(player)): Run.talk_to = "grip"
 	elif Run.talk_to.begins_with("door:") and Grip.near(player) and Grip.nearer(player.position, Settle.doors[int(Run.talk_to.substr(5))].middle()): Run.talk_to = "grip"
+	if Run.talk_to == "": Run.talk_to = Hired.near(player.position)
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player
@@ -453,6 +459,7 @@ func _process(dt: float) -> void:
 ## You wake up in Hollowmere with nothing lost (respawn).
 func respawn() -> void:
 	Run.mode = "play"
+	Hired._fell = true
 	player.reset()
 	Artifacts.rest()
 	# in the Sky Spire, at the last waystone you woke (v0.71)
@@ -581,6 +588,7 @@ func _exits() -> void:
 		if held == "": held = Spill.holds(ex)
 		if held == "": held = Nest.holds(ex)
 		if held == "": held = Storm.holds()
+		if held == "": held = Hired.holds()
 		if held != "":
 			if Run.time - _last_seal_msg > 3:
 				_last_seal_msg = Run.time

@@ -123,6 +123,7 @@ func _draw() -> void:
 	if Purse.any():
 		_potions(Vector2(152 if sphere else 296, -92 if sphere else -72))
 		left_edge += 74 * sc
+	if Hired.here(): _hired(Vector2(12, -254 if sphere else -182))
 	if Purse.shown > 0: _purse(Vector2(12, -186 if sphere else -116))
 	if Save.d.rested > 0:
 		var time := "%d:%02d" % [int(Save.d.rested / 60), int(fmod(Save.d.rested, 60))]
@@ -393,7 +394,8 @@ func _potions(at: Vector2) -> void:
 		var strong: float = clampf(PurseData.POTIONS[Purse.best(what)][what] / PurseData.POTIONS.herbal[what], .4, 1) if n else 0.0
 		PurseArt.bottle(self, box.position + Vector2(16, 19), 29, Color(PurseData.TINT[what]).lerp(Color("#b9b2cc"), .45 * (1 - strong)), 1.0 if n else 0.0, 1.0 if n else .4)
 		if Purse.wait > 0 and n: draw_rect(Rect2(box.position, Vector2(box.size.x, box.size.y * Purse.wait / PurseData.WAIT)), Color(.03, .02, .08, .62))
-		for k in PurseData.CARRY: draw_circle(box.position + Vector2(8 + k * 8, 39), 2.4, Color(PurseData.TINT[what]) if k < n else Color("#3a3666"), true, -1, true)
+		var most := Purse.most()
+		for k in most: draw_circle(box.position + Vector2(16 + (k - (most - 1) / 2.0) * minf(8, 24.0 / (most - 1)), 39), 2.4, Color(PurseData.TINT[what]) if k < n else Color("#3a3666"), true, -1, true)
 		var key := Controls.prompt("drink_" + what).replace("D-pad ", "")
 		var w := maxf(14, 6 + Look.BODY_BOLD.get_string_size(key, HORIZONTAL_ALIGNMENT_LEFT, -1, 10).x)
 		Look.rrect(self, Rect2(box.position + Vector2(16 - w / 2, -9), Vector2(w, 14)), 4, Color("#0d0b1c"))
@@ -401,6 +403,17 @@ func _potions(at: Vector2) -> void:
 
 
 ## Your purse, for a moment after something goes into it or out.
+## Whoever you have hired: name, what they can still bear, their mana and how long they stay.
+func _hired(at: Vector2) -> void:
+	var m := Hired.m
+	Look.rrect(self, Rect2(at, Vector2(168, 48)), 8, Color("#0d0b1cc8"))
+	Look.rrect_line(self, Rect2(at, Vector2(168, 48)), 8, Color(Look.GOLD, .5), 1.2)
+	draw_string(Look.BODY_BOLD, at + Vector2(10, 18), Hired.name_of(Hired.who()), HORIZONTAL_ALIGNMENT_LEFT, -1, 14, Color("#ffb09a") if m.mind == "down" else Color("#f1ecff"))
+	draw_string(Look.BODY, at + Vector2(10, 17), Hired.time(), HORIZONTAL_ALIGNMENT_RIGHT, 148, 12, Color("#ffb09a") if float(Save.d.hired.get("left", 0.0)) < HiredData.LATE else Color("#b9b2cc"))
+	_meter(Rect2(at + Vector2(10, 25), Vector2(148, 8)), maxf(0, m.hp / m.max), Color("#a3283e"), Color("#ff6b81"))
+	_meter(Rect2(at + Vector2(10, 36), Vector2(148, 5)), Hired.mana() / HiredData.MANA, Color("#2c47c9"), Color("#7d9bff"))
+
+
 func _purse(at: Vector2) -> void:
 	var a := minf(1, minf(Purse.shown, (4.0 - Purse.shown) * 5 + .2))
 	var n := str(Purse.coins())
@@ -694,7 +707,7 @@ func _call() -> void:
 ## It waits while a call is showing, since the call points the way itself.
 func _beacon() -> void:
 	# (and to somebody of yours on the ground who won't get up alone)
-	for m in OpenDoor.calls() + Surge.calls() + Spill.calls() + Storm.calls() + Adventurers.calls():
+	for m in OpenDoor.calls() + Surge.calls() + Spill.calls() + Storm.calls() + Adventurers.calls() + Hired.calls():
 		var at := _screen_or_edge(m.position, 26)
 		if at[0]: continue
 		var u: Vector2 = (at[1] - size / 2).normalized()

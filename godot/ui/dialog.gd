@@ -205,7 +205,7 @@ func close() -> void:
 func _show() -> void:
 	var own := Run.dialog_next.is_empty()      # (not a talk already begun)
 	var d := Quests.talk(_npc, close, _show)
-	if own: d = Treasures.talk(_npc, Purse.talk(_npc, RimeSecrets.more(_npc, d, close, _show), close, _show), close, _show)
+	if own: d = Coach.talk(_npc, Treasures.talk(_npc, Purse.talk(_npc, RimeSecrets.more(_npc, d, close, _show), close, _show), close, _show), close, _show)
 	if not visible: return
 	People.hear(d.text)
 	Rumours.hear(_npc, d.text)

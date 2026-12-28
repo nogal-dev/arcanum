@@ -34,11 +34,12 @@ static func by(id: String) -> Mate:
 	return null
 
 
-static func people() -> Array: return list.filter(func(m): return m.kind == "person")
+## (Whoever you have hired is nobody of the place's: no quest counts on them, nor gives them anything to do.)
+static func people() -> Array: return list.filter(func(m): return m.kind == "person" and m.hire == "")
 
 
 ## Everyone within that far of p says or does nothing here: how many still stand.
-static func near(p: Vector2, r: float) -> Array: return list.filter(func(m): return m.standing() and m.position.distance_to(p) < r)
+static func near(p: Vector2, r: float) -> Array: return list.filter(func(m): return m.standing() and m.hire == "" and m.position.distance_to(p) < r)
 
 
 # ---------------------------------------------------------------- what the creatures see
@@ -48,6 +49,7 @@ static func prey(e: Enemy) -> Body:
 	var P: Body = Run.P
 	if e.yielded != "" or e.trouble != "": return P
 	if e.after != null and is_instance_valid(e.after) and e.after.hp > 0: return e.after      # (set on somebody, and nothing else)
+	if Hired.dares(e): return Hired.m
 	if Run.time - e.angry < MateData.ANGRY and P.hp > 0: return P
 	var best := P
 	var bd := P.position.distance_to(e.position) if P.hp > 0 else INF
@@ -142,7 +144,8 @@ static func hurt(m: Mate, dmg: float, el: String, from: Vector2) -> void:
 		m.hp = 0
 		m.mind = "down"
 		m.down_t = MateData.DOWN
-		m.say(QuarryWords.FALLS[randi() % QuarryWords.FALLS.size()], true)
+		if m.hire != "": Hired._say("falls", true)
+		else: m.say(QuarryWords.FALLS[randi() % QuarryWords.FALLS.size()], true)
 		Run.ring(m.x, m.y, 26, Color("#c8b89a"), .4)
 
 
@@ -163,7 +166,7 @@ static func update(dt: float, zone: Zone) -> void:
 			_down(m, dt, zone)
 			continue
 		m.hp = minf(m.max, m.hp + m.max * .02 * dt) if Run.time - m.hurt_at > 8 else m.hp
-		var foe := _nearest(m)
+		var foe := _nearest(m) if m.hire == "" else Hired.foe(m)
 		var d := m.position.distance_to(foe.position) if foe != null else INF
 		m.foe = foe
 		m.cd -= dt
@@ -182,7 +185,10 @@ static func update(dt: float, zone: Zone) -> void:
 		elif m.wind > 0:
 			m.wind -= dt
 			if foe != null: m.look = lerp_angle(m.look, (foe.position - m.position).angle(), minf(1, dt * 14))
-			if m.wind <= 0 and foe != null: _throw(m, foe)
+			if m.wind <= 0 and foe != null:
+				if m.hire != "": Hired.shoot(m, foe)
+				else: _throw(m, foe)
+		elif m.hire != "" and foe != null: walk = Hired.act(m, foe, d, dt)
 		elif m.brave > 0 and foe != null and d < MateData.THROW and not m.busy: walk = _fight(m, foe, d)
 		else: walk = _errand(m)
 		walk += _apart(m)
@@ -205,13 +211,19 @@ static func _down(m: Mate, dt: float, zone: Zone) -> void:
 	# (some won't get up unless somebody is with them, nor last for ever)
 	if m.lasts > 0 and not hand:
 		m.bled += dt * (MateData.PRESSED if Run.E.any(func(e): return e.aggro and e.hp > 0 and e.yielded == "" and e.position.distance_to(m.position) < MateData.HELP + e.r) else 1.0)
-		if m.bled >= m.lasts: OpenDoor.dies(m)
+		if m.bled >= m.lasts:
+			if m.hire != "": Hired.finished(m)
+			else: OpenDoor.dies(m)
 		return
 	m.down_t -= dt * (MateData.HELPED if hand else 1.0)
 	if m.down_t > 0: return
 	m.mind = "stay"
 	m.hp = m.max * MateData.UP_WITH
 	m.fear = 0.0
+	if m.hire != "":
+		m.mind = "follow"
+		m.bled = 0.0
+		return Hired._say("up", true)
 	if m.brave > 0: m.say(QuarryWords.UP[randi() % QuarryWords.UP.size()])
 
 
@@ -330,6 +342,7 @@ static func _fly(dt: float) -> void:
 		s.t += dt / MateData.FLY
 		if s.hit and is_instance_valid(s.foe) and s.foe.hp > 0: s.at = s.foe.position
 		if s.t < 1: continue
+		if s.get("arrow", false) and is_instance_valid(s.foe) and s.foe.hp > 0: Hired.landed(s)
 		Run.ring(s.at.x, s.at.y, 9, Color("#c8b89a"), .2)
 		Sound.play("hit_earth", s.at, -9, randf_range(1.1, 1.4))
 		if s.hit and is_instance_valid(s.foe) and s.foe.hp > 0:
@@ -343,6 +356,9 @@ static func _fly(dt: float) -> void:
 static func draw_stones(ci: CanvasItem) -> void:
 	for s in stones:
 		var p: Vector2 = (s.from as Vector2).lerp(s.at, s.t)
+		if s.get("arrow", false):
+			Hired.arrow(ci, p, ((s.at as Vector2) - s.from).angle(), s.good)
+			continue
 		var up := sin(s.t * PI) * 34
 		Shade.disc(ci, p + Vector2(3, 5), 4)
 		ci.draw_circle(p - Vector2(0, up), 5.4, Color("#2a2620"))
