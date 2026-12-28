@@ -48,7 +48,7 @@ Que uno se abra y el otro se esconda es lo que más los separa: se ve en el mapa
 
 ### El pueblo de la oscuridad
 
-- **Dónde:** la otra cara de Gallows Crag, al sur de la marisma. Hoy ese mapa solo tiene salida al norte y lo demás es roca, así que cabe una zona nueva detrás. La Orden ha acampado a un lado de la montaña sin saber que el Círculo está al otro.
+- **Dónde** (cambiado por el dueño el 28 de diciembre): **la cara norte de la montaña,** al sur de la marisma, en el bosque de la horca (`zona-horca-misiones.md`). El castillo del Círculo queda detrás, en la cara sur. La Orden baja de la capital, acampa a este lado y no sabe que el Círculo está al otro.
 - **A quién tienen preso:** a todo el que les pareció sospechoso por los caminos, para que diga dónde está el Círculo. Una curandera, un aprendiz huido, un forajido al que perdonaste. Unos son del Círculo y otros no habían hecho nada.
 - **Por qué hay prisa:** uno está a punto de hablar.
 - **Por qué no vuelven a casa:** la Orden tiene apuntados sus nombres.
@@ -380,7 +380,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 **Lo que conviene tener en cuenta ya,** mientras se rehacen las zonas:
 - Que el camino de la piedra lleve a algún sitio y no solo a la capital.
 - Que los forajidos de cada zona vendan o rindan cuentas a un mismo pueblo, aunque aún no se vea.
-- Que Gallows Crag, cuando le toque, deje hueco para otra zona al otro lado de la montaña.
+- Que Gallows Crag quede al sur de la montaña, y el bosque de la horca, con tu pueblo, al norte.
 - Que haya un río junto a la zona nueva de Gallows Crag, y mar junto al pueblo del camino de la piedra (dueño, 26 de diciembre).
 - Que Dunstan pueda irse de la cantera sin romper nada: Jory, preparado para quedarse.
 - ~~Un primer suministro de madera más cerca.~~ No hace falta (dueño, 26 de diciembre): cuando tienes pueblo, ya conoces la capital, y el bosque está hacia el este.

@@ -1,11 +1,12 @@
-# El Risco de la Horca y su bosque (idea general aprobada por el dueño, 28 de diciembre)
+# El bosque de la horca (idea general aprobada por el dueño, 28 de diciembre)
 
 Idea general de Claude, aprobada. **El plano, las misiones y los secretos: `zona-horca-misiones.md` (propuesta),** que manda si algo no coincide. Nombres y cifras, provisionales.
 
 ## Lo que ya hay
 
 - **En el juego (Gallows Crag):** un risco con un castillo en ruinas y, debajo, las catacumbas del Círculo de Ceniza. Se llega por un paso escondido entre los juncos de la marisma. Tiene alturas, unas escaleras y un puesto viejo donde algo zumba de noche.
-- **Aprobado:** el bosque de alrededor; el cruce de la horca, donde alguien sigue dejando flores; la casa de la maestra de invocar; el camino de los faroles apagados, que va a la Estrella Hueca; y tu pueblo oscuro, al otro lado de la montaña, con su río.
+- **Aprobado:** el bosque de alrededor; el cruce de la horca, donde alguien sigue dejando flores; la casa de la maestra de invocar; el camino de los faroles apagados, que va a la Estrella Hueca; y tu pueblo oscuro, con su río.
+- **Desde el 28 de diciembre (dueño):** el castillo va detrás de la montaña, al sur, y tu pueblo delante, al norte, que es por donde llega la Orden.
 - **Lo que no dice nadie:** a quién colgaban ahí, y quién lo mandaba.
 
 ## La idea en una línea
@@ -14,7 +15,7 @@ Idea general de Claude, aprobada. **El plano, las misiones y los secretos: `zona
 
 ## Qué fue este sitio
 
-El castillo era el tribunal de toda la comarca. El juez mandaba colgar en el cruce, a la vista del camino. Hace cuarenta años colgó a un hombre que no había hecho nada, y se supo una semana después. El juez no volvió a salir. El camino se abandonó, los juncos lo taparon, y el Círculo se metió debajo, porque allí no iba nadie.
+Aquí se juzgaba a toda la comarca. El juez mandaba colgar en el cruce, a la vista del camino. Hace cuarenta años colgó a un hombre que no había hecho nada, y se supo una semana después. El juez no volvió a salir. El camino se abandonó, los juncos lo taparon, y el Círculo se metió bajo el castillo de detrás, porque allí no iba nadie.
 
 ## La principal: «La cuerda»
 
@@ -51,7 +52,7 @@ La horca, de cerca: los carteles, los nudos y las flores. Leer quién ató cada 
 ## Con quién linda
 
 - **Al norte,** la marisma, por los juncos.
-- **Al otro lado de la montaña,** tu pueblo oscuro. El río nace aquí.
+- **Al sur, tras la montaña,** el Risco de la Horca, con el castillo del Círculo. Tu pueblo oscuro nace en esta zona, donde sale el río.
 - **Al suroeste,** el camino de los faroles, hacia la Estrella Hueca. Se ve, y no se puede seguir hasta mucho después.
 
 ## Lo que hay que vigilar

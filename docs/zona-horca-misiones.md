@@ -1,4 +1,4 @@
-# El Risco de la Horca: el sitio, las misiones y los secretos (propuesta de Claude, 28 de diciembre)
+# El bosque de la horca: el sitio, las misiones y los secretos (propuesta de Claude, 28 de diciembre)
 
 Desarrolla `zona-horca.md`, cuya idea general aprobó el dueño el 28 de diciembre. **Lo de aquí está sin aprobar ni construir.** Nombres y cifras, provisionales. Los premios, en casa.
 
@@ -14,21 +14,34 @@ Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que n
 4. **La posada.** La última casa habitada. Antes dormían en ella las familias que venían a los juicios. Hoy viven de quien llega por mar sin querer que lo vean.
 5. **La cala.** Aquí desembarcaban a los presos. Ahora para la barcaza de los contrabandistas de la marisma.
 6. **El campo de los números.** Donde enterraban a los ahorcados, con un poste y un número. Sin nombres.
-7. **El castillo,** arriba, en el risco. Fue el tribunal. Debajo, las catacumbas del Círculo, como hoy.
-8. **El puesto viejo,** donde algo zumba de noche. Ya está en el juego.
+7. **El tribunal,** arriba, medio hundido. Aquí se juzgaba, a la vista del cruce.
+8. **La hoya.** Un hueco entre rocas con una sola entrada, donde nace el río. Está vacía hasta que la Orden acampa, y luego es tu pueblo oscuro. Las zarzas de la entrada las pones tú para esconderlo.
 9. **El roble del búho.**
 10. **La casa con guardián,** de la maestra de invocar. Su misión va con los maestros (`maestros.md`).
 11. **El camino de los faroles,** al oeste. Se anda un trecho y se corta.
 12. **La espalda de la colina de Halla:** una pared, vista desde abajo.
-13. **La montaña.** No se sube. Separa las dos mitades del bosque.
-14. **El paso tapado.** Una senda sigue la costa desde la cala y se mete entre la montaña y un espolón. Está cerrada por las zarzas, y se ve que sigue detrás.
+13. **La montaña.** No se sube. Detrás está el castillo del Círculo.
+14. **El paso.** Una senda sigue la costa desde la cala y se mete entre la montaña y un espolón. Lo cierra un derrumbe, y se ve que sigue detrás. La carta del Contacto dice por dónde pasar.
 
-## El bosque de la horca son dos zonas (duda del dueño, 28 de diciembre)
+## Son dos zonas, y el castillo va detrás (dueño, 28 de diciembre)
 
-- **Esta es la mitad de delante.** Detrás de la montaña hay otra, sin diseñar: la de tu pueblo oscuro (`asentamiento.md`). El río nace en la cara de atrás y baja hasta el mar por ese lado, así que aquí no se ve.
-- **La montaña hace falta:** la avanzadilla de la Orden desembarcó al otro lado y acampó allí sin saber que tenía al Círculo a un paso.
-- **Se pasa por el 14,** cuando llega la misión de tu pueblo: las zarzas se quitan, y después las vuelves a cerrar para que la Orden no lo encuentre. Más adelante, un túnel lo une con las catacumbas.
-- **Para quien no es del Círculo,** queda por decidir cuándo se abre.
+**Lo que vio el dueño:** con el castillo delante, los magos buenos, que vienen de la capital, al norte, habrían pasado por debajo sin verlo para ir a acampar detrás. Al revés cuadra.
+
+- **Delante, esta: el bosque de la horca.** Aquí acampa la Orden, y aquí nace tu pueblo oscuro.
+- **En medio, la montaña.**
+- **Detrás, el Risco de la Horca:** el castillo en ruinas y las catacumbas del Círculo, con el puesto viejo que zumba. Es el mapa que ya está en el juego, y se rehará aparte.
+
+**Por qué la Orden no lo encuentra:**
+
+- Las pistas la traen hasta aquí: gente del Círculo que se pierde en este bosque, y los ahorcados.
+- Desde aquí el castillo no se ve, y el paso está cerrado por un derrumbe desde hace cuarenta años. El Círculo sabe por dónde se cuela uno.
+- Saben que hay unas ruinas. Las miraron desde un barco, y no había nadie: el Círculo vive debajo.
+
+**Lo que mejora de paso:**
+
+- **El final del arco** (`gremios-historias.md`): la Orden, que baja del norte, llega primero a tu pueblo. Y cuando Noctis les dice que ese es el cuartel del Círculo, es fácil creerlo.
+- **Tu pueblo es lo que protege al Círculo:** quien venga a buscarlo se lo encuentra antes.
+- **Quien no es del Círculo** tiene aquí una zona entera sin toparse con él.
 
 ## La gente
 
@@ -70,7 +83,7 @@ Una noche propia. Piers ya duerme en el carro, camino del cruce. **Puedes averig
 
 - **En la posada:** el libro de huéspedes. Cinco nombres con el día que llegaron y sin el día que se fueron. En los cinco, la letra es de Dorrick. Y Piers no sabe escribir.
 - **En el sótano:** cinco pares de botas y una puerta que da a la cala.
-- **La verdad:** Dorrick vende huéspedes borrachos a los de debajo del castillo. Piers lo sabía, no se atrevió a contarlo, y Dorrick quiere quitárselo de encima sin mancharse. Ya le ha dado nombres a Averil otras veces.
+- **La verdad:** Dorrick vende huéspedes borrachos a los del castillo de detrás: se los llevan en barca, rodeando el cabo. Piers lo sabía, no se atrevió a contarlo, y Dorrick quiere quitárselo de encima sin mancharse. Ya le ha dado nombres a Averil otras veces.
 - **Para qué los quiere el Círculo** no se dice. Se entiende mucho después, si subes con ellos (`gremios-historias.md`, «la sala de los que pagan»).
 
 | Cómo acaba | Qué haces | Qué queda |
@@ -104,9 +117,9 @@ Dorrick te paga bien por matar a la bestia que se lleva a sus huéspedes. Hay al
 
 Rowan viene cada otoño desde la capital con una piedra tallada en un carrito. Es para su padre, Benet, el inocente. No sabe cuál de los números es, y cada año se la vuelve a llevar.
 
-1. **El registro** está en el castillo, en la sala del tribunal, entre papeles podridos. Dice el número: el 61.
+1. **El registro** está en el tribunal, entre papeles podridos. Dice el número: el 61.
 2. **Los postes se han caído.** Hay que encontrar las tumbas en un campo liso, y **la tierra removida se nota:** la escarcha cuaja distinto encima, el agua se hunde antes, la hierba crece más verde, y con tierra lo notas al tocarla. Con los demás elementos, una pala y contar desde el primero, que sigue en pie.
-3. **Ponéis la piedra.** Y él te pregunta quién deja flores en el cruce todos los años. **Averil tampoco sabía el número:** el registro está en el castillo, y con el Círculo debajo no se atreve a subir.
+3. **Ponéis la piedra.** Y él te pregunta quién deja flores en el cruce todos los años. **Averil tampoco sabía el número:** el registro está en el tribunal, y ella no ha vuelto a entrar desde que se cerró.
 
 | Cómo acaba | Qué queda |
 |---|---|
@@ -118,7 +131,7 @@ Rowan viene cada otoño desde la capital con una piedra tallada en un carrito. E
 
 - **A. La última sentencia.** La llave que sale en una de las bolas (se la llevaría un cuervo, por el brillo, y el búho se comió al cuervo) abre una puerta pequeña detrás de la silla del juez. Allí está él, sentado. La última hoja la firmó contra sí mismo. **Te llevas** su cadena de juez, un tesoro (`tesoros.md`): se vende muy bien, o se la das a Averil, que nunca supo dónde estaba su padre.
 - **B. El quinto farol.** Todos los faroles del camino están apagados. Si enciendes uno, se apaga en cuanto te alejas. **Los enciendes en orden y aguantan un poco más cada uno;** con el quinto encendido se ve, dentro del pie, un hueco con lo que dejó el último peregrino. **Te llevas** su insignia, un tesoro que no vale nada: la llama de la Vela, puesta del revés.
-- **C.** Siguen los dos que ya hay en el juego: lo que zumba en el puesto viejo y la runa del castillo.
+- **C.** Siguen los dos que ya hay en el juego: lo que zumba en el puesto viejo y la runa del castillo, en la zona de detrás.
 
 ## Los Apuntes
 
