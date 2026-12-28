@@ -27,7 +27,7 @@ Daños sobre un golpe normal de 100.
 | **Planta** | Un seto espeso de espinos, que no para de crecer hacia los lados. | Empieza con dos casillas y llega a ocho. Quien lo toca se queda agarrado un segundo. Tapa el paso y los proyectiles. Se bebe tus hechizos y se convierte en otra planta. | 30 por segundo a los agarrados. | Se clavan y se quedan agarrados. Si lo prendes, arde entero. |
 | **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Lo que te tiran rebota y vuelve hacia ellos. Lo que le lanzas tú se queda congelado dentro, hasta tres hechizos. Pulsas otra vez, revienta y salen todos. | 60 los trozos del espejo, y lo que lleve dentro. Al cuarto golpe se rompe solo. | Como una pared, y luego salen patinando. |
 | **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Cada hechizo tuyo saca de ella una estatua que da su golpe. Al acabar, o si pulsas otra vez, lo que quede se les viene encima. | Las estatuas, el del hechizo. Al venirse encima, de 60 a 140 según lo que quede, y dos segundos sin andar. | Poco: es blando. |
-| **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando hacia arriba y cae de golpe. A ti no te quema: te lleva cinco casillas adelante, por encima de ellos. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
+| **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando y cae de golpe; a ti te lleva cinco casillas adelante. Tus hechizos suben al cielo, y donde apuntabas cae otra cosa. Lo que te disparan pasa por encima de ti. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
 | **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Lo que lances a través se parte en tres, uno de cada color. Para lo de ellos, y al tercer golpe se rompe en pedazos. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
 | **Oscuridad** | Una raja negra en el aire, con los bordes deshilachados. | Sola, se traga los proyectiles. Pulsas otra vez y abres la segunda donde apuntas: lo que entra por una sale por la otra, tú también. | 60 a los enemigos que la cruzan. | No chocan: aparecen en otro sitio. |
 
@@ -288,7 +288,7 @@ Una pared de hielo pulida como un espejo.
 - **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: guarda lo tuyo.
 - **Los reflejos** salen de los que tenga delante el espejo, tres como mucho, y se deshacen a los cuatro segundos. De un jefe no sale.
 
-### Arena, las estatuas (propuesta, sin aprobar)
+### Arena, las estatuas (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de arena](muro-arena.png)
 
@@ -308,10 +308,10 @@ Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse.
 | Viento | Genio | Sale de un remolino y de un soplido los manda lejos. | Entero, cuatro casillas para atrás, y un choque fuerte si dan contra algo |
 | Rayo | Escorpión | Clava el aguijón: paralizado, y la descarga salta a otro. | Entero, y segundo y medio paralizado; la mitad al otro |
 | Acero | Guerreros de terracota | Tres soldados avanzan en fila con las lanzas por delante. | 50 cada lanza, a cuatro casillas; los empujan |
-| Planta | Oasis | Van a beber como hipnotizados, y el charco se los traga. | Entero a los que caigan, y medio enterrados dos segundos |
+| Planta | Oasis | Van a beber como hipnotizados, y el charco se los traga. | Entero a los que caigan, y medio enterrados dos segundos. A ti, dentro del charco, te cura un 2 % de tu vida por segundo, cuatro segundos |
 | Hielo | Lobos | Tres lobos de escarcha, cada uno a por el suyo. Los dejan lentos. | 50 cada uno, y lentos tres segundos |
 | Arena | Gigante | Asoma de cintura para arriba y los aplasta de una palmada. | Entero a todos los que pille en medio, y un choque medio |
-| Vapor | Toro | Resopla vapor y embiste en línea recta. | Entero a todos los de la línea, siete casillas, y una nube que escalda |
+| Vapor | Toro | Resopla vapor y embiste en línea recta. | Entero a todos los de la línea, siete casillas, y una nube que escalda; choque fuerte si los estampa contra algo |
 | Luz | Esfinge | Abre los ojos y los barre con la mirada: los deja ciegos. | Entero, y ciegos segundo y medio |
 | Oscuridad | Escarabajos | Una plaga que corre por el suelo, se les sube y se come su sombra. | 25 por segundo a tres como mucho, tres segundos, y les oscurece la sombra |
 
@@ -319,17 +319,50 @@ Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse.
 - **No son criaturas invocadas:** dan un solo golpe y se deshacen. No tienen vida ni se quedan contigo; eso es de la invocación, que está por diseñar.
 - **Cada una va hacia donde apuntabas,** al enemigo más cercano por ese lado.
 - **Todas hacen daño:** el del hechizo que lanzaste.
-- **El oasis** llama a los que estén a cinco casillas, dos segundos. A élites y jefes, no.
+- **El oasis** llama a los que estén a cinco casillas, dos segundos. A élites y jefes, no. Que te cure a ti si te metes es idea del dueño.
+- **Ciego, en todo el juego** (propuesta): deja de verte. Va dando tumbos hacia donde te vio por última vez y ataca ahí, aunque ya no estés; lo que dispara sale torcido y puede darle a otro de los suyos. Si le pegas, se gira hacia el golpe. Los jefes, medio segundo.
 
-### En los otros tres (propuesta, sin aprobar)
+### Vapor, lo que cae del cielo (propuesta, sin aprobar)
 
-**Los que se cruzan, con una sola regla cada uno:**
+![El muro de vapor](muro-vapor.png)
+
+Cinco agujeros en el suelo que resoplan, cada uno a su ritmo.
+
+- **Quien pisa uno sale volando** y cae de golpe: 70 de daño y un segundo sin poder hacer nada.
+- **A ti no te quema:** te lleva cinco casillas adelante, por encima de lo que haya.
+- **Lo que te disparan también sube,** y pasa por encima de ti.
+- **Pulsas otra vez y soplan los cinco a la vez.**
+
+**La regla para tus hechizos:** el chorro los manda al cielo, y donde estabas apuntando, hasta diez casillas, cae otra cosa. Pasa por encima de muros, rocas y enemigos. Tarda ocho décimas, y su sombra en el suelo dice dónde.
+
+| Lanzas | Cae | Qué hace | Daño |
+|---|---|---|---|
+| Fuego | Meteorito | Cae una bola de roca ardiendo y deja un cráter en llamas. | Entero a dos casillas, y arden; el cráter, 20 por segundo, tres segundos |
+| Agua | Lluvia de ranas | Ranas de agua que botan de uno a otro y revientan. | 35 cada bote, cinco ranas, tres botes; los dejan empapados |
+| Tierra | Columnas | Tres columnas que se clavan y se quedan: estámpalos contra ellas. | 60 cada una a quien pille debajo; se quedan seis segundos. Estamparse, choque fuerte |
+| Viento | Reventón | El aire cae a plomo: los aplasta y los barre hacia fuera. | Entero a tres casillas, y cuatro casillas hacia fuera; choque fuerte si dan contra algo |
+| Rayo | Rayo botador | Una bola de rayo que bota como loca. En cada bote, una descarga. | 50 cada bote, seis botes, a casilla y media |
+| Acero | Yunque | Un silbido, una sombra pequeña, y un yunque encima de uno. | Vez y media el golpe a uno, y un segundo aplastado |
+| Planta | Lianas | Bajan del cielo, los cogen por un pie y los cuelgan boca abajo. | Dos segundos colgados, a tres como mucho, 20 por segundo; y 70 al soltarlos. Lo que les hagas colgados, un 25 % más |
+| Hielo | Muñecos de nieve | Les cae la nieve encima y se quedan hechos muñecos de nieve. | Entero, y dos segundos de muñeco. El primer golpe fuerte los revienta: 40 a los de al lado |
+| Arena | Pirámide | Les cae encima y los deja sepultados. Luego se derrumba. | Entero, dos segundos encerrados, y 60 al derrumbarse |
+| Vapor | Todos arriba | Los cinco agujeros se juntan en uno enorme: suben altísimo y caen. | 150 al caer, a todos los que estén a tres casillas del muro, y segundo y medio sin poder hacer nada |
+| Luz | Arcoíris | Cae del cielo y barre el suelo, color a color. | 25 cada color, siete colores, a todos los que pille; una llama donde acaba |
+| Oscuridad | Luna negra | Baja despacio, los atrae debajo, y se posa encima. | Entero, y 60 más al posarse; les oscurece la sombra dos veces |
+
+- **En qué se distingue:** es el único que ataca desde arriba. Sirve para darle a quien se esconde detrás de algo.
+- **De verdad pasa:** a veces llueven ranas, que se las lleva una tromba; los reventones son aire frío que cae de una nube y arrasa hacia los lados; y hay quien ha visto bolas de rayo botar por el suelo.
+- **Los que tardan en caer** se pueden esquivar: por eso pegan más que los de los otros muros.
+- **Columnas:** cuentan como pared para los choques. Las tapan a ellos y a ti.
+- **A élites,** la mitad de tiempo colgados, sepultados o hechos muñeco. A los jefes no los levanta ni los encierra nada: se llevan el daño.
+- **Bajo techo también vale:** el hechizo sube hasta el techo y cae de ahí.
+
+### En los otros dos (propuesta, sin aprobar)
 
 | Muro | Qué le hace a lo que lo cruza |
 |---|---|
 | **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
 | **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
-| **Vapor** | El chorro lo levanta, como a ti: pasa por encima de lo que haya, enemigos o rocas, y cae desde arriba cinco casillas más allá, con un 25 % más. Los que se mantienen (canalización y haz) no: salen calientes y escaldan. |
 
 ### Los demás
 
