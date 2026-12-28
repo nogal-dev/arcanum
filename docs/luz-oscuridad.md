@@ -31,7 +31,7 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**). Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**). Las dos novas y las dos canalizaciones, aprobadas. Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
 
 ## Orbe, lanza y escudo
 
@@ -54,7 +54,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 | **Nova** | Luz | Un faro (idea del dueño): dos haces, uno a cada lado, que dan una vuelta entera en ocho décimas. Cada llama que tocan gira también, como un faro pequeño. | 45 por pasada, y pasan dos: 90. Los faros pequeños, 20. |
 | **Nova** | Oscuridad | Se hace de noche a tu alrededor. Las sombras de todos se levantan a la vez y les dan un zarpazo. | 75. Cuenta como dos golpes para la sombra. |
 | **Canalización** | Luz | Un rayo de sol, y cada llama le suma el suyo: todos van al punto donde apuntas, como con una lupa. | 50 por segundo, y 12 más por cada llama. |
-| **Canalización** | Oscuridad | Le tiras de la sombra hasta arrancársela, en dos segundos y medio. Entonces es tuya, y lucha a tu lado diez segundos. | 60 por segundo. Una arrancada a la vez. |
+| **Canalización** | Oscuridad | Le tiras de la sombra y se la arrancas en dos segundos y medio. Lucha contigo cinco segundos, y va siempre a por el que tengas cogido. | 60 por segundo. Cada sombra, 25 por segundo; al que tienes cogido, 40. |
 | **Trampa** | Luz | Un farol encendido. Los de cerca van hacia él como polillas, y cuando llegan, estalla y los ciega. | 100, y ciegos un segundo y medio. |
 | **Trampa** | Oscuridad | Un pozo de sombra. Caen dentro, desaparecen un segundo y salen por la sombra de otro, chocando con él. | 80, y un choque medio a los dos. |
 | **Cadena** | Luz | Une a los enemigos con hilos de luz, como una constelación. Los hilos aguantan tres segundos y queman al que los cruce. | 60, y 40 por cruzar un hilo. |
@@ -66,7 +66,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 
 - **Nova de luz:** empieza hacia donde apuntas, así que el primero en llevarse el golpe lo eliges tú. Los haces llegan la mitad más lejos que las otras novas y se mueven contigo si andas. Los cortan las paredes y las rocas: detrás hay sombra, y ahí no dan.
 - **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
-- **Canalización de oscuridad:** a un jefe no se le arranca la sombra; se le levanta. Con las tres sombras normales no cuenta: la arrancada va aparte.
+- **Canalización de oscuridad (cambios del dueño):** sin límite de sombras arrancadas; por lo que tardan y duran, saltando de uno a otro llevas dos a la vez. Eliges: seguir con el mismo, y se lleva más daño, o ir a por la sombra de otro. Si no tienes a nadie cogido, van a por el más cercano. Si sigues con el mismo, cuando su sombra se gasta le sale otra al momento, porque no has dejado de tirar. A un jefe se le arranca en cinco segundos, y es más pequeña que él.
 - **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
 - **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
 - **Cadena de oscuridad:** lo que se reparte no se vuelve a repartir. Con uno solo, lo ata a su sombra, que se levanta.
