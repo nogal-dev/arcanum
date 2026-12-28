@@ -1,6 +1,6 @@
 # Luz y oscuridad, como elementos (propuesta de Claude, 28 de diciembre)
 
-**El efecto de la oscuridad, aprobado por el dueño; el de la luz, por confirmar. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
+**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los hechizos, propuestos. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
 
 ![Boceto](luz-oscuridad.png)
 
@@ -13,13 +13,12 @@
 
 ## La luz: pone luces, y las luces te ayudan
 
-- **Cada hechizo de luz deja una llama en el suelo.** Hasta cinco, doce segundos cada una; si pones otra, se apaga la más vieja.
-- **Cuándo y dónde sale:** una por hechizo, **donde el hechizo acaba,** le dé a alguien o no. Si da, a los pies del enemigo; si no, donde se apaga. Así puedes ponerlas adrede.
-  - Orbe: donde da, o donde se deshace. Lanza: en la punta. Cadena: en el último. Ola: donde se para. Trampa: donde estaba, al saltar.
-  - Nova: a tus pies. Escudo: a tu lado, solo si para un golpe.
-  - Las que se mantienen (canalización, órbita, rayo, aura): una cada dos segundos, donde apuntas; con órbita y aura, a tus pies.
+- **Cada hechizo de luz deja una llama en el suelo.** Hasta ocho, doce segundos cada una; si pones otra, se apaga la más vieja.
+- **Cuándo y dónde sale:** **una a los pies de cada enemigo al que le des** (dueño: un hechizo ancho tiene que dejar muchas, como el fuego prende a muchos). Si no le das a nadie, una donde el hechizo se apaga: así puedes ponerlas adrede.
+  - La nova sin nadie cerca, a tus pies. El escudo, a tu lado, solo si para un golpe.
+  - Las que se mantienen, una cada dos segundos por enemigo; sin nadie, ninguna.
 - **La recién puesta no dispara con el hechizo que la enciende:** empieza con el siguiente.
-- **Cuando lanzas luz, todas lanzan un destello contigo** al enemigo que cada una tenga más cerca, hasta cinco casillas: 20 de daño. Con las que se mantienen, una vez por segundo.
+- **Cuando lanzas luz, todas lanzan un destello contigo** al enemigo que cada una tenga más cerca, hasta cinco casillas: 15 de daño. Con las que se mantienen, una vez por segundo.
 - **Junto a una,** tú y quienes luchan contigo recuperáis un 1 % de vida por segundo. Con varias juntas, lo mismo.
 - **Cómo se juega:** empiezas flojo y vas llenando el sitio de luces. Eliges dónde plantarte y lo conviertes en tu terreno.
 - **De dónde sale:** de la Vela. Hay una llama que no se puede apagar, y siempre alguien despierto a su lado.
@@ -41,6 +40,36 @@
 | **Escudo, de cerca** | Un cristal de colores. El golpe que para enciende una luz a tu lado. 30 | La sombra del que ataca se pone delante y lo para. 60 |
 | **Escudo, un proyectil** | Se deshace en destellos, y enciende la luz igual | La sombra lo coge y se lo guarda |
 | **Escudo perfecto** | Ciega a quien te pega, segundo y medio | La sombra se queda en pie y va a por él; el proyectil, se lo devuelve |
+
+## Las demás formas (propuesta)
+
+![Boceto](luz-oscuridad-2.png)
+
+En la luz, cada forma **usa las llamas de una manera** (las dobla, las suma, las recoge). En la oscuridad, cada una **hace algo con la sombra** (la levanta, la arranca, la ata).
+
+| Forma | Elemento | Qué hace | Daño |
+|---|---|---|---|
+| **Nova** | Luz | Un anillo de luz. Al llegar a cada llama tuya, esa llama abre otro anillo más pequeño, y así llega mucho más lejos. | 70, y 35 los anillos de las llamas. |
+| **Nova** | Oscuridad | Se hace de noche a tu alrededor. Las sombras de todos se levantan a la vez y les dan un zarpazo. | 75. Cuenta como dos golpes para la sombra. |
+| **Canalización** | Luz | Un rayo de sol, y cada llama le suma el suyo: todos van al punto donde apuntas, como con una lupa. | 50 por segundo, y 12 más por cada llama. |
+| **Canalización** | Oscuridad | Le tiras de la sombra hasta arrancársela, en dos segundos y medio. Entonces es tuya, y lucha a tu lado diez segundos. | 60 por segundo. Una arrancada a la vez. |
+| **Trampa** | Luz | Un farol encendido. Los de cerca van hacia él como polillas, y cuando llegan, estalla y los ciega. | 100, y ciegos un segundo y medio. |
+| **Trampa** | Oscuridad | Un pozo de sombra. Caen dentro, desaparecen un segundo y salen por la sombra de otro, chocando con él. | 80, y un choque medio a los dos. |
+| **Cadena** | Luz | Une a los enemigos con hilos de luz, como una constelación. Los hilos aguantan tres segundos y queman al que los cruce. | 60, y 40 por cruzar un hilo. |
+| **Cadena** | Oscuridad | Ata sus sombras entre sí cuatro segundos. Lo que le hagas a uno, lo sienten los demás. | 45, y a los otros un 30 % de cada golpe. |
+| **Órbita** | Luz | Recoges tus llamas del suelo y giran contigo, también curándote. Al soltar, se quedan donde estés. | 30 por segundo, y 10 más por cada llama. |
+| **Órbita** | Oscuridad | Tu propia sombra se despega y da vueltas a tu alrededor a zarpazos. Los hechizos que lances, ella los repite. | 45 por segundo. Sus copias, un 35 %. |
+| **Ola** | Luz | Un amanecer que nace a tu espalda. Al pasar por ti y los tuyos, os cura y os quita lo malo; luego sigue hacia ellos. | 80. Cura un 5 %, y apaga fuego, hielo o lentitud. |
+| **Ola** | Oscuridad | Una noche que avanza pegada al suelo. A quien cubre le entra el miedo, y sale corriendo lejos de ti. | 65, y dos segundos huyendo. |
+
+- **Canalización de luz:** mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. Nunca gastan las llamas.
+- **Canalización de oscuridad:** a un jefe no se le arranca la sombra; se le levanta. Con las tres sombras normales no cuenta: la arrancada va aparte.
+- **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
+- **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
+- **Cadena de oscuridad:** lo que se reparte no se vuelve a repartir. Con uno solo, lo ata a su sombra, que se levanta.
+- **Órbita de luz sin llamas:** empieza con dos.
+- **Órbita de oscuridad:** tu sombra no repite otros hechizos mantenidos.
+- **Ola de oscuridad:** los jefes no huyen; retroceden un paso. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
 
 ## Benditos y malditos
 

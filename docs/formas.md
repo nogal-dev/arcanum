@@ -42,4 +42,4 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 ## Luz y oscuridad
 
-Aparte de los diez elementos. Su idea y tres formas de prueba, propuestas en `luz-oscuridad.md`. Por hacer en las formas ya diseñadas: nova, canalización, trampa, cadena, órbita, ola y, cuando se apruebe, rayo.
+Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, propuestos en `luz-oscuridad.md`. Falta el rayo, cuando se apruebe, y las que vengan después.
