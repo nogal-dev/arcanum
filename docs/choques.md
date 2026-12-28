@@ -4,17 +4,17 @@
 
 ## La regla: cuenta lo rápido que vaya, no el elemento
 
-Vale para todo lo que empuje, de cualquier forma. Sobre un golpe normal de 100:
+Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima, como las caídas** (dueño: una cifra fija dejaría de notarse contra enemigos con mucha vida). Las cifras son propuesta:
 
 | A qué velocidad da | Contra pared, roca o árbol | Quién empuja así |
 |---|---|---|
 | Despacio, un paso | 0 | La arena de la trampa, las lianas, lo que solo arrastra |
-| **Medio** | **20** | Agua: nova y lanza. Viento: lanza, que los trae hacia ti |
-| **Fuerte** | **30** | Viento: nova, trampa y orbe. Tierra: orbe |
+| **Medio** | **4 %** | Agua: nova y lanza. Viento: lanza, que los trae hacia ti |
+| **Fuerte** | **6 %** | Viento: nova, trampa y orbe. Tierra: orbe |
 
-- **Contra otro enemigo,** la mitad, y se la llevan los dos: 10 o 15.
-- **Una vez por empujón,** y no más de una por segundo y enemigo: ni se apila en una esquina ni con lo que empuja sin parar.
-- **Crece con el hechizo** que empuja, y no cuenta como otro golpe para lo que se activa «por golpe».
+- **Contra otro enemigo,** la mitad, y se la llevan los dos: 2 % o 3 %.
+- **Una vez por empujón,** y no más de una cada dos segundos por enemigo (antes, uno: con porcentajes, empujar sin parar rendiría demasiado): ni se apila en una esquina ni con lo que empuja sin parar.
+- **No crece con el hechizo:** es la pared la que hace daño, no tu magia. No cuenta como otro golpe para lo que se activa «por golpe».
 - **Los pesados y los élites** salen más despacio y chocan menos. A los jefes no se los estrella.
 - **Por un borde** no es un choque: caen, como hoy.
 - **A ti no te pasa,** de momento, ni a quien lucha contigo.
@@ -25,21 +25,21 @@ Vale para todo lo que empuje, de cualquier forma. Sobre un golpe normal de 100:
 
 | Alturas | Daño | Además |
 |---|---|---|
-| Una | Nada hoy. **Propuesta:** 20, como un choque medio | Aturdidos 0,6 segundos |
+| Una | Nada hoy. **Será el 5 %** (que duela, aprobado; la cifra, propuesta) | Aturdidos 0,6 segundos |
 | Dos | 15 % de su vida | Igual |
 | Tres | 35 % | Igual |
 | Cuatro o más | 60 % | Igual |
 | El vacío del Risco | No vuelven | |
 
-**Por qué el cambio en una altura:** con los choques, estrellarlos contra una pared dolería 20 o 30 y tirarlos por un escalón, nada. Son 20 fijos del hechizo, no parte de la vida, y solo para enemigos: tú sigues pudiendo saltar una altura sin daño. **Caída y choque no se suman** en el mismo empujón.
+**Por qué el cambio en una altura:** con los choques, estrellarlos contra una pared dolería y tirarlos por un escalón, no. Solo para enemigos: tú sigues pudiendo saltar una altura sin daño. **Caída y choque no se suman** en el mismo empujón.
 
 ## En las novas
 
-- **Viento: 70, más 30.** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
-- **Agua: 70, más 20.** Los 40 del final son el choque entre ellos cuando los sueltas, y ahí no se suma la mitad de arriba. Si los sueltas contra una pared, 20 más. Si mientras giran topan con una roca, reciben esos 20 y la corriente los sigue llevando.
+- **Viento: 70, más un choque fuerte (6 %).** Los aparta con fuerza, unos dos pasos: con la espalda en una pared, los estrellas.
+- **Agua: 70, más un choque medio (4 %).** Los 40 del final son el choque entre ellos cuando los sueltas, y ahí no se suma la mitad de arriba. Si los sueltas contra una pared, se suma el choque. Si mientras giran topan con una roca, reciben el choque y la corriente los sigue llevando.
 
-En la trampa de viento ya se había puesto 30 contra una pared: es la misma cifra.
+**Por cambiar en `trampas.md`:** la trampa de viento ponía 30 contra una pared; pasa a ser un choque fuerte.
 
 ## Para las maestrías
 
-En `design-notes.md` estaba apuntado que una mejora futura diera daño al estrellarlos. Si chocar ya hace daño siempre, esa mejora puede aturdir al chocar.
+En `design-notes.md` estaba apuntado que una mejora futura diera daño al estrellarlos. Si chocar ya hace daño siempre, esa mejora puede aturdir al chocar o subir el porcentaje.

@@ -9,9 +9,9 @@
 | Elemento | Qué hace | Daño (hoy, 100) |
 |---|---|---|
 | **Fuego** | Una llamarada que prende a todos. **A los que ya ardían, todo lo que les quedaba por quemar les da de golpe** | 80, más lo que ardiera |
-| **Agua** | Un remolino contigo en el centro. Giran a tu alrededor segundo y medio, sin llegar a ti, y **los suelta a todos juntos donde apuntas** | 30 girando y 40 al chocar entre ellos: 70. Contra una pared, 20 más |
+| **Agua** | Un remolino contigo en el centro. Giran a tu alrededor segundo y medio, sin llegar a ti, y **los suelta a todos juntos donde apuntas** | 30 girando y 40 al chocar entre ellos: 70. Contra una pared, además un choque medio |
 | **Tierra** | Un pisotón. **Corta lo que estuvieran haciendo,** y pega más cuanto más cerca estén | De 60 en el borde a 130 pegados a ti |
-| **Viento** | **Barre:** se lleva los hechizos que vuelan hacia ti, sus nubes y el fuego del suelo, y los aparta unos dos pasos | 70, y 30 si dan contra algo |
+| **Viento** | **Barre:** se lleva los hechizos que vuelan hacia ti, sus nubes y el fuego del suelo, y los aparta unos dos pasos | 70, y un choque fuerte si dan contra algo |
 | **Relámpago** | Una descarga que pasa por todos los que alcance. **Cuantos más haya, más fuerte da a cada uno** | 70 con uno, 10 más por cada otro, hasta 120 |
 | **Acero** | Un círculo de alquimia y doce cuchillas alrededor. **Las que no dan a nadie se vuelven a por el más cercano** | 60 a cada uno; 150 si está solo |
 | **Planta** | Lianas que **los atan unos a otros** cuatro segundos: si empujas a uno, tira de los demás. Si está solo, queda atado al suelo | 75 |
