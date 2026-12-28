@@ -26,7 +26,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 | Caso | Para quién | Qué pasa |
 |---|---|---|
 | **No se mueve** | Los enormes o clavados al sitio | El empujón solo hace su daño |
-| **Solo abierto** | Los de tamaño de persona o poco más | Mientras está aturdido o abierto, se le puede empujar, enganchar y lanzar |
+| **Solo vulnerable** | Los de tamaño de persona o poco más | Mientras está vulnerable (abajo), se le puede hacer de todo: lanzarlo, clavarlo, congelarlo, tragárselo |
 | **Es su punto débil** | Alguno pequeño y rápido, en una sala cerrada | Se le puede lanzar siempre, y estrellarlo contra una pared es una de las formas de abrirlo |
 
 - **Contra un jefe el choque quita la mitad** (dueño): 3,5 % el fuerte y 2,5 % el medio. Además se queda aturdido y abierto, que es el premio de verdad.
@@ -34,6 +34,25 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 - Después de estrellarlo, **ocho segundos** sin poder repetirlo (propuesta). Con eso, a base de choques fuertes solos harían falta casi cuatro minutos para matarlo: ayuda, pero no es la forma de ganarle.
 - Si resulta demasiado fuerte, pasa a «solo abierto» o se le sube la resistencia (dueño).
 - **Primer uso pensado:** un jefe pequeño de sala cerrada, aún sin decidir cuál. Tenerlo en cuenta en las mazmorras que faltan.
+
+### El momento vulnerable (norma del dueño, 28 de diciembre)
+
+**Todos los jefes tienen uno, y te lo tienes que ganar.** No es el hueco entre dos golpes suyos, en el que te da tiempo a pegarle: es que has hecho algo bien (devolverle su golpe grande, aturdirlo del todo, darle en el punto débil) y se queda un momento como abobado. Cómo se consigue lo decide cada jefe.
+
+- **Si es más o menos de tu tamaño,** en ese momento tus hechizos le hacen lo mismo que a cualquiera: la lanza de hielo se lo lleva y lo clava en la pared, el gusano se lo traga, el rayo lo estampa. **Es a propósito que sea espectacular:** hacen falta varias cosas para llegar ahí.
+- **Si es muy grande,** no se mueve nunca. Su momento le sirve para recibir más daño.
+- **Fuera de ese momento,** ninguno se mueve: se lleva el daño, y el control, muy flojo.
+- **Donde una hoja de hechizos diga «a los jefes no los mueve»,** se entiende fuera de este momento, y también lo de congelar, tragar, levantar o dormir. No hace falta repetirlo en cada una.
+
+Propuesta de Claude, por probar: el momento dura unos cuatro segundos; lo que lo sujete dura lo que a un élite; y cada cosa funciona una vez por momento, para que no se encadene sin fin. Los jefes que ya hay habrá que repasarlos uno a uno: cuál es su momento, y si caben.
+
+### Lo que lleva clavado atrae el rayo (idea del dueño)
+
+Clavas a alguien con una estaca de hielo o de hierro, y luego lanzas un rayo: **se desvía hacia la estaca** y le hace más daño. Vale para cualquiera, no solo para jefes.
+
+- Detalle propuesto: tu hechizo de rayo se desvía hacia ella si pasa a tres casillas, como el haz de rayo con el metal (`haces.md`), y hace la mitad más de daño. **La estaca de hielo revienta y lo suelta;** la de hierro aguanta. Con hielo, eliges: tenerlo quieto o reventarla.
+- El haz de rayo rebota en el hielo del suelo y las paredes, pero en una estaca que alguien lleva clavada, entra: por dentro hay algo mojado y vivo.
+- Sirven la lanza de hielo y la cadena de acero, que ya se les clavan.
 
 ## Si caen por un borde
 
