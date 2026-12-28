@@ -51,6 +51,26 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 
 Comprar pociones sigue sirviendo al principio; lo tuyo llega después, con el viaje hecho.
 
+## Lanzar a dos manos (dueño, 28 de diciembre)
+
+**Lanzar un hechizo mientras mantienes otro no se sabe de serie: te lo enseña un maestro.** Hoy el juego deja hacerlo desde el principio; al montarlo hay que quitarlo.
+
+**Del dueño:**
+
+- **Mejor un maestro que un nudo del árbol.** Alguno de los de las órdenes de magos, y otro suelto por el mundo, para que no lo pierda quien no entre en ninguna.
+- **Cambia la postura:** el libro deja tu mano y se queda flotando abierto delante de ti, y lanzas con las dos.
+
+**No hay ningún hechizo que lo necesite** (dueño): saberlo mejora algunos (el aura de rayo o la de hielo, el haz de viento), pero todos sirven sueltos. Que siga siendo así con los que vengan.
+
+**Propuesta de Claude, sin aprobar:**
+
+- **Tres maestros, uno basta:** uno en el Colegio del Cénit, uno en el Círculo y uno por libre. En los gremios, al segundo rango; el de fuera, a mitad de juego y lejos, para que cueste parecido.
+- **Hasta entonces,** si mantienes uno y pulsas otro, sale el segundo y el primero se suelta, como si lo hubieras soltado tú. No se queda el botón muerto.
+- **Uno mantenido y otro, nunca tres.** Pueden ser dos mantenidos. Cada uno gasta su maná entero.
+- **La lección es de manos:** mantener una llama quieta con una mano mientras con la otra haces otra cosa, y que no tiemble.
+- **No cuenta como dos manos** lo que se mantiene solo por una maestría (`orbitas.md`, `auras.md`).
+- **Hace falta del Cartógrafo:** el mago con las dos manos libres y adelantadas, y el libro abierto suelto, en las cinco razas, hombre y mujer. Mirar antes qué posturas sirven ya.
+
 ## Para repasar con el dueño
 
 - **Los nombres y los sitios** de los siete maestros nuevos.
