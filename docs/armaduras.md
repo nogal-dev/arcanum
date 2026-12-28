@@ -1,6 +1,6 @@
 # Las armaduras, elemento por elemento (escudo + canalización, 28 de diciembre)
 
-**Propuesta de Claude, sin aprobar y sin montar.** Es la «barrera mantenida» de `design.md`: se enciende y se apaga, gasta maná mientras dura, y puedes moverte y lanzar con ella.
+**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños y el gasto son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. Es la «barrera mantenida» de `design.md`: se enciende y se apaga, gasta maná mientras dura, y puedes moverte y lanzar con ella.
 
 ![Boceto](armaduras.png)
 

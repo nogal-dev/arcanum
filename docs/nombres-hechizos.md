@@ -281,6 +281,25 @@ Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el
 | Luz | Prisma irisado | Iridescent Prism |
 | Oscuridad | Manto de murciélagos | Cloak of Bats |
 
+### Armaduras: escudo y canalización
+
+Efectos en `armaduras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Avatar llameante | Blazing Avatar | Piel de ascuas |
+| Agua | Sierpe oceánica | Ocean Serpent | Sierpe enroscada |
+| Tierra | Gólem de granito | Granite Golem | Piel de montaña |
+| Viento | Paso ingrávido | Weightless Step | Pies de céfiro |
+| Rayo | Relámpago viviente | Living Lightning | Piel de relámpago |
+| Acero | Hermano de hierro | Iron Brother | Hermandad de acero |
+| Planta | Cornamenta florida | Blossoming Antlers | Ciervo sagrado |
+| Hielo | Majestad ártica | Arctic Majesty | Corona de carámbanos |
+| Arena | Demonio desatado | Unbound Demon | Medio demonio |
+| Vapor | Sangre candente | Searing Blood | Piel al rojo |
+| Luz | Alas seráficas | Seraphic Wings | Vuelo del serafín |
+| Oscuridad | Huésped tenebroso | Tenebrous Guest | Parásito sombrío |
+
 ### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
