@@ -146,17 +146,17 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 
 ## Nombres
 
-Acero y arena, aprobados; los demás, propuesta. Cuando estén todos pasan a `nombres-hechizos.md`.
+En negrita, aprobados; los demás, propuesta. «Prisma» se guarda para algo más quieto, y «A todo vapor» suena mal (dueño). Cuando estén todos pasan a `nombres-hechizos.md`.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Aliento de dragón | Dragon's Breath |
-| Agua | Desembocadura | River Mouth |
-| Tierra | Bajo tus pies | Underfoot |
-| Viento | Mano del huracán | Hand of the Hurricane |
-| Relámpago | Corriente compartida | Shared Current |
+| Fuego | Al rojo blanco | White-Hot |
+| **Agua** | **Desembocadura** | River Mouth |
+| Tierra | Tierra embravecida | Raging Earth |
+| **Viento** | **Mano del huracán** | Hand of the Hurricane |
+| **Relámpago** | **Corriente compartida** | Shared Current |
 | **Acero** | **Perforacielos** | Skypiercer |
-| Planta | Mala hierba | Bad Weeds |
-| Escarcha | Prisma helado | Frozen Prism |
+| **Planta** | **Malas hierbas** | Weeds |
+| Escarcha | Aliento de ventisca | Blizzard's Breath |
 | **Arena** | **Réquiem del desierto** | Desert Requiem |
-| Vapor | A todo vapor | Full Steam |
+| Vapor | Caldera desbocada | Runaway Boiler |
