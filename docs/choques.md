@@ -21,7 +21,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 ## Los jefes, uno por uno
 
-**No es que no se pueda: depende del jefe** (dueño, 28 de diciembre). Al diseñar cada uno se decide si tiene sentido moverlo, por tamaño, por lo que es y por la sala. Los tres casos son propuesta:
+**No es que no se pueda: depende del jefe** (dueño, 28 de diciembre). Al diseñar cada uno se decide si tiene sentido moverlo, por tamaño, por lo que es y por la sala. Los tres casos, aprobados:
 
 | Caso | Para quién | Qué pasa |
 |---|---|---|
@@ -29,9 +29,9 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 | **Solo abierto** | Los de tamaño de persona o poco más | Mientras está aturdido o abierto, se le puede empujar, enganchar y lanzar |
 | **Es su punto débil** | Alguno pequeño y rápido, en una sala cerrada | Se le puede lanzar siempre, y estrellarlo contra una pared es una de las formas de abrirlo |
 
-- **Contra un jefe el choque no quita un porcentaje:** con mucha vida, un 7 % cada dos segundos lo mataría solo a empujones. El premio es que se queda aturdido y abierto; el daño, el del hechizo.
+- **Contra un jefe el choque quita la mitad** (dueño): 3,5 % el fuerte y 2,5 % el medio. Además se queda aturdido y abierto, que es el premio de verdad.
 - **Que no sea la única forma** de abrirlo: el que no lleve viento, agua o tierra necesita otra.
-- Después de estrellarlo, unos segundos sin poder repetirlo.
+- Después de estrellarlo, **ocho segundos** sin poder repetirlo (propuesta). Con eso, a base de choques fuertes solos harían falta casi cuatro minutos para matarlo: ayuda, pero no es la forma de ganarle.
 - Si resulta demasiado fuerte, pasa a «solo abierto» o se le sube la resistencia (dueño).
 - **Primer uso pensado:** un jefe pequeño de sala cerrada, aún sin decidir cuál. Tenerlo en cuenta en las mazmorras que faltan.
 
