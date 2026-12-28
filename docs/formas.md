@@ -43,3 +43,18 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 ## Luz y oscuridad
 
 Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. Falta el rayo, cuando se apruebe, y las que vengan después.
+
+## Alcances: la lanza llega más que el orbe
+
+Decidido por el dueño el 28 de diciembre; **sin montar.** Hoy es al revés: orbe 520 px (casi 11 casillas), rayo 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
+
+Números propuestos, por confirmar:
+
+- **Lanza: 11 casillas.** Para que no se descontrole, atraviesa a cinco como mucho (idea del dueño: un tope de enemigos). Subir ese tope puede ser una mejora de su maestría.
+- **Orbe: 9 casillas.** Rayo y canalización, como están.
+- **Las lanzas que hacen algo en la punta** (agua, relámpago y luz) acaban donde apuntas, no siempre a once casillas; si no, su efecto caería lejos de la pelea.
+- **Las de los enemigos no cambian** con esto: su alcance es suyo y va con su aviso.
+
+## Qué coge una forma derivada
+
+De cada forma de la que viene coge **una** propiedad, no todas (dueño, 28 de diciembre). De la lanza puede ser que atraviesa o que llega lejos.
