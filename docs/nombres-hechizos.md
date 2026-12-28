@@ -245,22 +245,22 @@ Efectos en `muros.md`, aprobados. Los doce nombres, elegidos por el dueño el 28
 
 ### Escudos giratorios: escudo y orbe
 
-Efectos en `escudos-giratorios.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+Efectos en `escudos-giratorios.md`, aprobados. Siete nombres elegidos por el dueño el 28 de diciembre; faltan cinco.
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Soles menguantes | Waning Suns | Último sol |
-| Agua | Perlas huecas | Hollow Pearls | Pompas carceleras |
-| Tierra | Cortejo de lunas | Retinue of Moons | Lunas hambrientas |
-| Viento | Remolinos de fuga | Whirls of Escape | Trío de ciclones |
-| Rayo | Bobinas encadenadas | Chained Coils | Trinidad galvánica |
-| Acero | Rodelas danzantes | Dancing Bucklers | Discos de asedio |
-| Planta | Vergel fugaz | Fleeting Orchard | Fruta tentadora |
-| Hielo | Copos afilados | Razor Flakes | Nevada de cuchillas |
-| Arena | Zarpas de duna | Dune Claws | Garras del oasis |
-| Vapor | Marmitas furiosas | Furious Cauldrons | Calderas al rojo |
-| Luz | Halos de clemencia | Halos of Mercy | Aureola triple |
-| Oscuridad | Máscaras de la discordia | Masks of Discord | Máscaras traidoras |
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | sin decidir: Herederos del sol, Soles crecientes | |
+| Agua | sin decidir: Pompas cautivadoras, Pompas carceleras | |
+| Tierra | sin decidir: Gravedad lunar, Cortejo de lunas | |
+| Viento | Remolinos de fuga | Whirls of Escape |
+| Rayo | Trinidad galvánica | Galvanic Trinity |
+| Acero | sin decidir: Discos danzantes, Escudos danzantes | |
+| Planta | sin decidir: Vergel fugaz, Fruta tentadora | |
+| Hielo | Copos afilados | Razor Flakes |
+| Arena | Garras del oasis | Claws of the Oasis |
+| Vapor | Marmitas furiosas | Furious Cauldrons |
+| Luz | Halos de clemencia | Halos of Mercy |
+| Oscuridad | Máscaras de discordia | Masks of Discord |
 
 ### Luz y oscuridad: en las nueve primeras formas
 
@@ -393,6 +393,16 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Lluvia imposible | el muro de vapor (no le convence al dueño) |
 | Ascensión | Solfatara |
 | Resoplido del titán | Solfatara |
+| Soles menguantes | los soles de fuego (parece que hacen menos) |
+| Perlas huecas | las burbujas de agua |
+| Trío de ciclones | Remolinos de fuga |
+| Bobinas encadenadas | Trinidad galvánica (al dueño también le gusta) |
+| Rodelas danzantes | los discos de acero (no le gusta «rodela») |
+| Nevada de cuchillas | Copos afilados |
+| Zarpas de duna | Garras del oasis |
+| Calderas al rojo | Marmitas furiosas |
+| Aureola triple | Halos de clemencia |
+| Máscaras traidoras | Máscaras de discordia |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
