@@ -283,7 +283,7 @@ Con lo de siempre construido, las tres parejas elegidas y el vecino decidido, ll
 
 **Repartidos entre el segundo nivel y el tercero, nunca en la Ciudad** (dueño): esa llega al final del todo, y a estos hay que poder usarlos durante el juego.
 
-**Propuesta de Claude, sin aprobar:** cuál en cada nivel, qué hace falta y dónde.
+**De Claude:** cuál en cada nivel y cómo crece, **aprobado por el dueño** (28 de diciembre); qué hace falta y dónde, contado y sin nada en contra.
 
 | | Llega en | Qué hace falta | Dónde | Al llegar | En el tercer nivel |
 |---|---|---|---|---|---|
