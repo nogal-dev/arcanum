@@ -20,7 +20,7 @@ Propuesta de detalle: mantienes, y las raíces buscan solas a los que haya delan
 
 Repasados los nueve de fuego que hay: ninguno lo hace. El más cercano es la trampa (Volcán durmiente), que es pequeña, espera a que la pisen y hace 110.
 
-Propuesta de detalle, por hablar:
+**Aprobado entero por el dueño el 28 de diciembre:**
 
 - **Lo pones donde apuntas,** hasta a ocho casillas. Mide seis de lado a lado.
 - **Se cierra solo, despacio; si te concentras en él, cada vez más deprisa (dueño).** Solo, cuatro segundos. Manteniendo el botón desde el principio, dos: empieza lento y se acelera.
@@ -42,6 +42,27 @@ Propuesta de detalle, por hablar:
 7. **En el libro, una página aparte,** con la letra de quien lo escribió, para que se vea que no es tuyo.
 
 **Son premios muy buenos** para los secretos y para las misiones, y quitan peso a los artefactos, que tienen que ser pocos (`tesoros.md`).
+
+## Los de dos elementos (idea del dueño)
+
+Dejar que el jugador combine hechizos a su gusto sería un sistema casi imposible; **un hechizo único hecho a mano que use dos elementos, no.** Solo donde salga algo chulo: ni todos los elementos con todos, ni uno por pareja. **Son los más difíciles de conseguir** de todos los únicos.
+
+Propuesta de cómo funcionan, por hablar:
+
+- **Aparte de los dos por elemento,** y pocos: seis u ocho en todo el juego.
+- **Hacen falta los dos elementos** para usarlo, y crece con la maestría **más baja** de las dos. Así sirve a quien ha trabajado ambos.
+- **Cuenta como los dos:** prende como el fuego y golpea como el acero, y enseña de los dos.
+- **Se tienen que ver los dos pasos,** primero un elemento y luego el otro. Si solo es un golpe con dos colores, no merece la pena.
+- **Estos sí pueden pegar algo más,** por lo que cuesta tenerlos.
+
+**Acero y fuego (del dueño).** Con alquimia sacas del suelo algo enorme de acero, un bloque o una espada, lo calientas con fuego hasta ponerlo al rojo vivo, y explota o cortas con él. Propuesta para tener las dos cosas:
+
+1. Pulsas: círculo de alquimia, y del suelo sale una espada más alta que tú.
+2. Mantienes: se calienta, de gris a rojo y de rojo a blanco.
+3. **Sueltas al rojo:** la espada da un tajo enorme delante de ti y deja el suelo ardiendo. Cuanto más caliente, más daño.
+4. **Aguantas hasta el blanco:** estalla donde está y salen trozos de metal fundido en todas direcciones.
+
+**Luz y oscuridad: Eclipse.** El nombre estaba reservado para algo grande que fuera de los dos (`nombres-hechizos.md`). Falta pensar el efecto.
 
 ## Ideas que se quedaron sin sitio
 
