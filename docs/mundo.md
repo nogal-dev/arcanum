@@ -43,7 +43,7 @@
 | El camino de la piedra | La carretera vieja, con tu pueblo de la luz |
 | La costa del norte | Acantilados y mar, entre el rayo y el bosque |
 | La costa de los pozos | La única tierra con agua al otro lado del desierto, con los desterrados |
-| El bosque de la horca | Gallows Crag y tu pueblo oscuro. Neutral en elementos, pero siniestro |
+| El bosque de la horca | Gallows Crag y tu pueblo oscuro. Neutral en elementos, pero siniestro. Son dos mapas, uno a cada lado de la montaña (`zona-horca-misiones.md`) |
 
 - **Una zona no es por fuerza un mapa:** las grandes pueden ser dos o tres.
 - **Cómo se une:** toda zona toca al menos dos. Al este se va por tres sitios: rodeando el anillo por el golfo, por el túnel y por la costa del vapor.

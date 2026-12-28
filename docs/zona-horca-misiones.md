@@ -20,7 +20,15 @@ Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que n
 10. **La casa con guardián,** de la maestra de invocar. Su misión va con los maestros (`maestros.md`).
 11. **El camino de los faroles,** al oeste. Se anda un trecho y se corta.
 12. **La espalda de la colina de Halla:** una pared, vista desde abajo.
-13. **La montaña.** No se sube. Al otro lado estará tu pueblo oscuro.
+13. **La montaña.** No se sube. Separa las dos mitades del bosque.
+14. **El paso tapado.** Una senda sigue la costa desde la cala y se mete entre la montaña y un espolón. Está cerrada por las zarzas, y se ve que sigue detrás.
+
+## El bosque de la horca son dos zonas (duda del dueño, 28 de diciembre)
+
+- **Esta es la mitad de delante.** Detrás de la montaña hay otra, sin diseñar: la de tu pueblo oscuro (`asentamiento.md`). El río nace en la cara de atrás y baja hasta el mar por ese lado, así que aquí no se ve.
+- **La montaña hace falta:** la avanzadilla de la Orden desembarcó al otro lado y acampó allí sin saber que tenía al Círculo a un paso.
+- **Se pasa por el 14,** cuando llega la misión de tu pueblo: las zarzas se quitan, y después las vuelves a cerrar para que la Orden no lo encuentre. Más adelante, un túnel lo une con las catacumbas.
+- **Para quien no es del Círculo,** queda por decidir cuándo se abre.
 
 ## La gente
 
