@@ -110,7 +110,7 @@ Daños sobre un golpe normal de 100.
 - **Por un borde los tira:** la pared se para en el borde, ellos no.
 - **En qué se distingue:** el escudo de tierra se desploma sobre uno; la ola de tierra crece y llega lejos; esto los barre a todos a la vez y los aplasta donde tú has elegido.
 
-#### Las piedras (propuesta, sin aprobar)
+#### Las piedras (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![Las piedras del muro de tierra](muro-tierra-piedras.png)
 
@@ -139,6 +139,8 @@ Era el único que no hacía nada con los hechizos, y al lado de los otros se que
 - **En qué se distingue:** es el único que se cambia por trozos. Los demás son todo de una cosa; este lo montas tú, y luego eliges contra qué roca los estampas.
 - **De verdad pasa:** el cuarzo da electricidad al golpearlo; la piedra pómez tiene tanto aire dentro que flota; el agua que se hiela en una grieta parte la roca; las geodas se hacen con agua caliente; el ámbar es resina que atrapó mosquitos; y los aztecas usaban la obsidiana de espejo.
 - **La de hierro** es la única que no revienta con el choque.
+- **Obsidiana:** al chocar, su sombra se refleja en el espejo y ahí se queda, pegada a la piedra y a sus pies, como una correa. Durante tres segundos puede moverse y atacar, pero si se aleja más de dos casillas, tira de él y lo devuelve. Esa piedra no revienta hasta que lo suelta.
+- **Piedra del sol:** el fogonazo es al chocar, y la llama se queda en el suelo donde estaba la roca, porque el hechizo es de luz. Dispara como las demás.
 - **El imán del muro de rayo** es otra cosa: allí la piedra vuela y tira de ellos.
 - **A élites,** la mitad de tiempo atrapados. A los jefes, el daño.
 
