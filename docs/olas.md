@@ -1,0 +1,37 @@
+# Las olas, elemento por elemento (propuesta de Claude, 28 de diciembre)
+
+**Sin aprobar ni montar.** Los nombres vienen después de los efectos.
+
+![Boceto](olas.png)
+
+## Cómo es hoy
+
+Un arco de unas dos casillas de ancho que avanza seis en línea recta y golpea a todos los que cruza. Cuesta 16 de maná y vuelve en algo más de dos segundos. Los diez elementos hacen lo mismo con otro color.
+
+## La idea
+
+En la ola, lo que cambia es **qué pasa con el terreno por donde avanza:** qué deja, a quién se lleva y si vas con ella. Daños sobre un golpe normal de 100.
+
+| Elemento | Qué hace | Daño | Cómo se juega |
+|---|---|---|---|
+| **Fuego** | Una llamarada ancha que avanza, y sus dos bordes siguen ardiendo: un pasillo del que no pueden salir sin quemarse. | 90, y 40 por cruzar un borde. Tres segundos. | Se quedan en fila para ti: el sitio perfecto para una lanza. |
+| **Agua** | Una ola grande que se los lleva por delante hasta el final. Si pulsas otra vez, te subes encima. | 70, y un choque medio donde rompe. | Para atacar, para escapar o para cruzar entre ellos. |
+| **Tierra** | Un corrimiento de tierras. Empieza pequeño, y va juntando rocas y ensanchándose. | De 50, a tu lado, a 140, al final. Allí los derriba medio segundo. | Al revés que la nova: esta es para los que están lejos. |
+| **Viento** | Un golpe de viento que diriges tú: gira hacia donde apuntas mientras avanza, y los empuja hacia allí. | 70, y un choque fuerte si dan contra algo. | La doblas por una esquina, o los barres hacia un barranco. |
+| **Relámpago** | No corre por el suelo: caen cuatro filas de rayos, cada una más lejos y más ancha. | 65 por fila. Al que huye en línea recta le dan varias. | Muy rápida. Entre fila y fila hay un hueco. |
+| **Acero** | Una hoja de guadaña enorme, y corta. Hace más daño cuanta menos vida les quede. | De 80, enteros, a 160, casi muertos. | Si mata a alguno, vuelve a estar lista al momento. Para rematar. |
+| **Planta** | Una bola de zarzas que rueda sola, rebota en las paredes y enrolla a los que pilla, hasta tres. | 25 por segundo dentro, y 60 cuando revienta, a los cuatro segundos. | La lanzas y te olvidas: los tiene fuera de la pelea. |
+| **Escarcha** | Una avalancha que deja nieve honda por donde pasa. Andan a un tercio, hundidos hasta la cintura. | 70. | Sobre esa nieve, tu escarcha los congela en la mitad de tiempo. A ti no te frena. |
+| **Arena** | Una duna que avanza. Al llegar, o cuando vuelves a pulsar, se queda seis segundos, y puedes subirte. | 65. | Desde arriba pegas más y llegas más lejos. A ellos les cuesta subir. |
+| **Vapor** | Un banco de niebla que avanza a tu paso. Mientras andas dentro no te ven, y atacan a ciegas. | 35 por segundo a quien coja dentro. Dura seis segundos. | Para acercarte sin que te den. Atacar desde dentro no te descubre. |
+
+## Lo que hay que vigilar
+
+- **Agua, subirse:** solo si estás cerca de ella. No cruza barrancos ni sube escalones: rompe en el borde, contigo a salvo. Encima no se puede lanzar nada. No sustituye a la Caldera desbocada: esta va recta y es corta.
+- **Agua y planta se los llevan.** El agua empuja a todos a la vez; la planta enrolla a tres. A élites, la mitad del tiempo o del camino. Los jefes no caben en la bola: les da y revienta. Con el agua, según `choques.md`.
+- **Arena:** la duna es una altura de verdad, de un nivel. Solo una a la vez, y no sirve para llegar a sitios altos que el mapa no deja alcanzar. Es lo más difícil de montar de las diez. El muro (escudo + lanza) para golpes; esta no.
+- **Escarcha:** el fuego derrite la nieve.
+- **Acero:** a jefes, el daño crece igual, pero no se recarga con ellos.
+- **Vapor:** a élites y jefes los despista la mitad de tiempo. La Cortina de vapor (escudo) también esconde, pero un segundo.
+- **Fuego:** la lanza deja fuego en el centro; esta, en los lados.
+- **Mejoras que chocan:** «Momentum» (arrastra) con el agua, «Tsunami» (crece) con la tierra, «Rebound» con el viento y la planta, «Crash» con la planta. Para el repaso de las maestrías.

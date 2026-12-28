@@ -138,6 +138,23 @@ Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obl
 | Arena | Espejismo | Mirage |
 | Vapor | Punto de ebullición | Boiling Point |
 
+### Órbita: algo gira a tu alrededor mientras la mantienes
+
+Efectos en `orbitas.md`. Elegidos el 28 de diciembre, sin montar.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Danza de brasas | Dance of Embers |
+| Agua | Vaivén de marea | Tidal Sway |
+| Tierra | Mole errante | Wandering Boulder |
+| Viento | Viento en popa | Full Sail |
+| Relámpago | Enjambre eléctrico | Electric Swarm |
+| Acero | Vals de espadas | Waltz of Swords |
+| Planta | Corona floral | Flower Crown |
+| Escarcha | Carrusel de nieve | Snow Carousel |
+| Arena | Arenas del tiempo | Sands of Time |
+| Vapor | Nebulosa | Nebula |
+
 ## La recámara
 
 Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
@@ -186,26 +203,22 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Salto de agua | Resaca |
 | Vasos comunicantes | Resaca |
 | Piedra partida | Roca madre |
+| Fuego insaciable | Danza de brasas |
+| Flujo y reflujo | Vaivén de marea |
+| Corona de rocío | Vaivén de marea |
+| Luna de piedra | Mole errante |
+| Luciérnagas de tormenta | Enjambre eléctrico |
+| Guardia de honor | Vals de espadas |
+| Jardín errante | Corona floral |
+| Ronda de pétalos | Corona floral |
+| Lunas de nieve | Carrusel de nieve |
+| Espiral de bruma | Nebulosa |
+| Séquito de nubes | Nebulosa |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
 
 **No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Órbita: orbes que giran a tu alrededor
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Danza de brasas | Dance of Embers |
-| Agua | Corona de rocío | Crown of Dew |
-| Tierra | Lunas de piedra | Stone Moons |
-| Viento | Torbellino | Whirlwind |
-| Relámpago | Luciérnagas de tormenta | Storm Fireflies |
-| Acero | Vals de cuchillas | Waltz of Blades |
-| Planta | Ronda de pétalos | Ring of Petals |
-| Escarcha | Carrusel de nieve | Snow Carousel |
-| Arena | Tolvanera | Sand Twister |
-| Vapor | Séquito de nubes | Retinue of Clouds |
 
 ### Ola: un arco ancho que avanza
 

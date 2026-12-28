@@ -1,6 +1,6 @@
 # Las órbitas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** La del acero es idea suya. Los nombres, propuestos abajo.
+**Efectos aprobados por el dueño, sin montar.** La del acero es idea suya. Los nombres, también, abajo.
 
 ![Boceto](orbitas.png)
 
@@ -46,19 +46,19 @@ Una mejora de maestría de la órbita: un toque la enciende y otro la apaga (el 
 - **Viento + Caldera desbocada** (dueño): las rachas toman la velocidad que lleves, la que sea, también la del cohete. Se puede con dos botones a la vez, porque el juego ya deja mantener dos hechizos; la mejora lo hace cómodo, sobre todo con mando. El daño, con un tope: 130 por segundo a toda velocidad.
 - Correr la apaga, como a todo, menos la de viento.
 
-## Nombres (propuesta)
+## Nombres
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Fuego insaciable | Insatiable Fire | Danza de brasas |
-| Agua | Flujo y reflujo | Ebb and Flow | Vaivén de la marea |
-| Tierra | Luna de piedra | Stone Moon | Mole errante |
-| Viento | Viento en popa | Full Sail | Torbellino, de la recámara |
-| Relámpago | Luciérnagas de tormenta | Storm Fireflies | Enjambre eléctrico |
-| Acero | Vals de espadas | Waltz of Swords | Guardia de honor |
-| Planta | Jardín errante | Wandering Garden | Ronda de pétalos |
-| Escarcha | Carrusel de nieve | Snow Carousel | Lunas de nieve |
-| Arena | Arenas del tiempo | Sands of Time | Tolvanera, de la recámara |
-| Vapor | Nebulosa | Nebula | Espiral de bruma |
+Elegidos por el dueño el 28 de diciembre.
 
-«Reloj de arena» no puede ser: ya es una mejora de la arena.
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Danza de brasas | Dance of Embers |
+| Agua | Vaivén de marea | Tidal Sway |
+| Tierra | Mole errante | Wandering Boulder |
+| Viento | Viento en popa | Full Sail |
+| Relámpago | Enjambre eléctrico | Electric Swarm |
+| Acero | Vals de espadas | Waltz of Swords |
+| Planta | Corona floral | Flower Crown |
+| Escarcha | Carrusel de nieve | Snow Carousel |
+| Arena | Arenas del tiempo | Sands of Time |
+| Vapor | Nebulosa | Nebula |
