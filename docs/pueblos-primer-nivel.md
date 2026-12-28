@@ -1,6 +1,6 @@
 # Tus dos pueblos: los dos primeros niveles (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, contada dos veces y sin nada en contra. El segundo nivel, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, aprobada al cerrar el nivel. El segundo nivel, aprobado con cambios. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
 
@@ -153,13 +153,15 @@ A la mañana siguiente Oswin clava el primer poste de una casa. **Es una Guarida
 
 ## El segundo nivel: Pueblo y Guarida
 
+![El segundo nivel](zonas/pueblos-segundo-nivel.jpg)
+
 **Del dueño (28 de diciembre):**
 
 - **Hay edificios que tendrás sí o sí,** y otros en los que eliges **uno de dos:** el que más te interese para cómo quieres que sea tu pueblo. Así no hay dos pueblos iguales. Unos dan una mejora, otros un tipo de defensa.
 - **Los dos de una pareja cuestan lo mismo.** Nunca uno mejor y más caro. Pagas el oro, tienes el material que pide y eliges.
 - **Aquí se decide lo de la plaza,** y algo parecido en el pueblo oscuro.
 
-Lo que sigue es propuesta de Claude, sin aprobar.
+Lo que sigue es de Claude, **aprobado por el dueño** con sus cambios (28 de diciembre), menos lo marcado como propuesta.
 
 **Cada obra pide 100 coronas y que te llegue madera.** La madera es un suministro (`asentamiento.md`): no se cuenta ni se gasta, llega o no llega. A la luz se la mandan los leñadores del este. Al oscuro le llega de noche por el río: los árboles de alrededor no se cortan, que son los que os tapan. La piedra es del tercer nivel.
 
@@ -194,7 +196,7 @@ Lo que sigue es propuesta de Claude, sin aprobar.
 
 | | Uno | Otro |
 |---|---|---|
-| **Luz:** el hoyo de las subastas | **Un estanque.** Lo que pasó ahí se tapa. A quien tires dentro sale empapado | **Un corro.** Los escalones se quedan y el pueblo se sienta a hablar. Pegas desde más alto |
+| **Luz:** el hoyo de las subastas | **Un estanque.** Lo que pasó ahí se tapa. A quien tires dentro sale empapado | **Un corro.** Los escalones se quedan y el pueblo se sienta a hablar. Pegas desde más alto, y a quien tires abajo le duele la caída (dueño): tiene dos alturas, que es desde donde ya hacen daño en el juego |
 | **Oscuridad:** el poste donde ataban a los presos | **Una hoguera hundida.** Lo queman, y ahí se juntan todos. A quien tires dentro se quema | **El árbol de los nombres.** Plantan uno y cuelgan los nombres de los que no salieron. Sus raíces frenan a quien pasa |
 
 Marga quiere el estanque, y uno al que vendieron ahí, el corro. Cora quiere la hoguera, y Elke, el árbol.
@@ -204,18 +206,21 @@ Marga quiere el estanque, y uno al que vendieron ahí, el corro. Cora quiere la 
 | | Uno | Otro |
 |---|---|---|
 | **Luz** | **Los baños:** 20 más de maná máximo | **El zapatero:** corres un 10 % más rápido cuando no peleas |
-| **Oscuridad** | **El alambique:** una poción buena al día, de vida o de maná | **La tintorería:** una capa que no se ve de noche ni entre árboles. Las criaturas te notan desde la mitad de lejos |
+| **Oscuridad** | **El alambique:** una poción buena al día, de vida o de maná | **La cuba de ceniza** (propuesta): sales untado de una pasta, y lo que te frena, te hiela o te sujeta dura un tercio menos |
 
-**3. La defensa.** Se nota en todos los asaltos.
+**3. La defensa.** Se nota en todos los asaltos. **En este nivel, las dos de cada pareja pegan** (dueño); las que retrasan, sujetan o estrechan el paso van en el tercero.
 
 | | Uno | Otro |
 |---|---|---|
-| **Luz** | **La torre de la ballesta:** un puesto más, que pega de lejos y de uno en uno | **La perrera:** los perros sujetan a los que se cuelan y ladran hacia donde vienen |
-| **Oscuridad** | **Las rocas colgadas:** las sueltas tú una vez por asalto, cuesta abajo | **El camino falso:** una parte se pierde en el bosque y llega más tarde |
+| **Luz** | **La torre de la ballesta:** un puesto más, que pega de lejos y de uno en uno | **Los calderos de Marga** (propuesta): agua hirviendo desde encima de la puerta, a todos los que lleguen a ella, y tardan un rato en volver a hervir |
+| **Oscuridad** | **Las rocas colgadas:** caen cuesta abajo sobre el paso, una vez por asalto | **Los troncos colgados** (propuesta): dos troncos con cuerdas que barren el paso cada pocos segundos. Pegan menos que las rocas, pero todo el asalto |
 
+- **Las rocas, sin tener que estar pendiente** (dueño: que alguien avise, y que más adelante puedan caer solas). Propuesta: arriba hay un vecino que grita «¡Ahora!» cuando hay muchos debajo, y las suelta en cuanto le contestas, estés donde estés. Desde el tercer nivel las tira él solo cuando se junta bastante gente, y puede volver a cargarlas.
+- **Para el tercer nivel del pueblo oscuro** (dueño): **la tintorería,** con una capa por la que las criaturas te notan desde la mitad de lejos, que aquí era demasiado fuerte; y **la perrera,** que le pega más a los malos. Además, unos perros ladrando no valen mientras el pueblo se esconde (Claude).
+- **Defensas que no pegan, para el tercer nivel** (dueño: el camino falso; lo demás, propuesta): en el oscuro, **el camino falso,** por el que una parte se pierde en el bosque y llega más tarde, o **la perrera,** que sujeta a los que se cuelan. En la luz, **los carros atravesados,** que obligan a pasar por un solo hueco; falta su pareja.
 - **Lo que no eliges no llega más adelante.** Es lo que hace distinto cada pueblo.
 - **Se puede cambiar** pagando otra vez lo mismo, para que nadie se quede atado a algo que no le gusta.
-- **Nada de esto da más daño.**
+- **Nada de esto te da más daño a ti.**
 
 ### Cómo acaba
 
