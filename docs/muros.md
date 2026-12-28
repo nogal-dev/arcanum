@@ -22,7 +22,7 @@ Daños sobre un golpe normal de 100.
 | **Agua** | Un trozo de lago puesto en pie, de una casilla de grueso, con ellos flotando dentro. | Quien entra se queda dentro sin poder atacar. Se traga los hechizos, tuyos y suyos, y cada elemento lo cambia. Pulsas otra vez y cae antes, hacia donde apuntas. | 25 por segundo dentro, y 50 al caer. Más lo que haga el lago. | No chocan: entran y se quedan. |
 | **Tierra** | Bloques de piedra que salen del suelo, uno al lado de otro, y encajan. | No pasa nada ni nadie. Pulsas otra vez y toda la pared sale empujada cuatro casillas, con ellos por delante. | 70 al empujar. Si los aplasta contra algo, un choque fuerte y un segundo aturdidos. | Fuerte. La roca que toca revienta, y los trozos dan a los de detrás. |
 | **Viento** | Una fila de remolinos que suben del suelo, con hojas y polvo. | Una puerta que solo se abre hacia un lado: tú y tus hechizos pasáis, y el viento los dispara o los esparce. Lo que venga de allí, enemigos y proyectiles, sale despedido por donde vino. | 50 a cada uno que echa. | No es sólido: es lo que los lanza. Choque fuerte. |
-| **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
+| **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. Tus hechizos la cruzan y se llevan la corriente. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
 | **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. Con fuego se pone al rojo. |
 | **Planta** | Un seto espeso de espinos, que no para de crecer hacia los lados. | Empieza con dos casillas y llega a ocho. Quien lo toca se queda agarrado un segundo. Tapa el paso y los proyectiles. | 30 por segundo a los agarrados. | Se clavan y se quedan agarrados. Si lo prendes, arde entero. |
 | **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Todo lo que le das rebota, lo tuyo y lo suyo. Lo que te tiran vuelve hacia ellos, y tú puedes dar la vuelta a una esquina. | Lo que rebota, un 25 % más. Al cuarto golpe se rompe. | Como una pared, y luego salen patinando. |
@@ -111,7 +111,7 @@ Daños sobre un golpe normal de 100.
 - **Por un borde los tira:** la pared se para en el borde, ellos no.
 - **En qué se distingue:** el escudo de tierra se desploma sobre uno; la ola de tierra crece y llega lejos; esto los barre a todos a la vez y los aplasta donde tú has elegido.
 
-### Viento, qué hace con lo que pasa (propuesta, sin aprobar)
+### Viento, qué hace con lo que pasa (los efectos, aprobados por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de viento](muro-viento.png)
 
@@ -123,20 +123,20 @@ Una fila de cinco remolinos que soplan todos hacia el mismo lado: **desde ti hac
 
 **La regla para tus hechizos:** lo pesado sale disparado, el doble de rápido y un 25 % más fuerte. Lo ligero se lo lleva el viento y se abre en abanico: el golpe entero al que apuntabas y la mitad a los demás que pille, a cuatro casillas. Y cada uno, además, a su manera:
 
-| Lanzas | Sale | Qué hace |
-|---|---|---|
-| Fuego | Remolino de fuego | Un tornado en llamas que avanza cuatro casillas y prende a quien toca. |
-| Agua | Chaparrón | Se deshace en lluvia: los empapa a todos, y mojados el rayo les salta. |
-| Tierra | Pedrada | Pesa: sale disparada, y al que le da lo tira de espaldas. |
-| Viento | Vendaval | Los dos vientos se juntan: el doble de ancho, y los echa el doble de lejos. |
-| Rayo | Nube de tormenta | Los remolinos se cargan y sueltan una nube que va tras ellos echando rayos. |
-| Acero | Sierra | Sale girando como un disco de sierra: atraviesa a todos los de la fila. |
-| Planta | Semillas al vuelo | Como un diente de león: cinco semillas, y brotan en quien caen. |
-| Hielo | Ventisca | Se rompe en copos y agujas: todos los del abanico quedan lentos. |
-| Arena | Tormenta de arena | Los envuelve y va con ellos tres segundos: fallan la mitad de los ataques. |
-| Vapor | Niebla ardiente | La nube no se queda quieta: el viento la empuja detrás de ellos. |
-| Luz | Farolillos | Saltan pavesas de luz: una llama a los pies de cada uno, hasta tres. |
-| Oscuridad | Cuervos | Se rasga en tres cuervos que pican y les oscurecen la sombra. |
+| Lanzas | Sale | Qué hace | Daño |
+|---|---|---|---|
+| Fuego | Remolino de fuego | Un tornado en llamas que avanza cuatro casillas y prende a quien toca. | Entero a cada uno que toque, y arden |
+| Agua | Chaparrón | Se deshace en lluvia: los empapa a todos, y mojados el rayo les salta. | Entero al que apuntabas, la mitad a los demás: sale a presión |
+| Tierra | Pedrada | Pesa: sale disparada, y al que le da lo tira de espaldas. | Un 25 % más, y medio segundo en el suelo |
+| Viento | Vendaval | Los dos vientos se juntan: el doble de ancho, y los echa el doble de lejos. | Entero a todos, y un choque fuerte si dan contra algo |
+| Rayo | Nube de tormenta | Los remolinos se cargan y sueltan una nube que va tras ellos echando rayos. | Entero al primero, y tres rayos de 40 |
+| Acero | Sierra | Sale girando como un disco de sierra: atraviesa a todos los de la fila. | Un 25 % más, a cada uno de la fila |
+| Planta | Semillas al vuelo | Como un diente de león: cinco semillas, y brotan en quien caen. | La mitad cada semilla, y un segundo sin andar |
+| Hielo | Ventisca | Se rompe en copos y agujas: todos los del abanico quedan lentos. | Entero al que apuntabas, la mitad a los demás |
+| Arena | Tormenta de arena | Los envuelve y va con ellos tres segundos: fallan la mitad de los ataques. | Entero al que apuntabas, y 15 por segundo a los de dentro |
+| Vapor | Niebla ardiente | La nube no se queda quieta: el viento la empuja detrás de ellos. | Entero al que apuntabas, y 20 por segundo a los de dentro, tres segundos |
+| Luz | Farolillos | Saltan pavesas de luz: una llama a los pies de cada uno, hasta tres. | Entero al que apuntabas, la mitad a los demás, y lo que tire cada llama |
+| Oscuridad | Cuervos | Se rasga en tres cuervos que pican y les oscurecen la sombra. | Entero al que apuntabas, y 25 cada cuervo |
 
 - **En qué se distingue:** el fuego convierte el hechizo en otro; el agua se lo queda; el viento lo esparce o lo dispara. Con el de viento, un hechizo para uno se vuelve un hechizo para muchos.
 - **Vale para lo que viaja:** orbe, lanza, ola, cadena, canalización y haz. Una vez por hechizo.
@@ -145,13 +145,48 @@ Una fila de cinco remolinos que soplan todos hacia el mismo lado: **desde ti hac
 - **Los cuervos** son sombra: tres, cada uno a por un enemigo distinto, un picotazo de 25, y le oscurecen la sombra. Si solo hay uno, van los tres a por él y su sombra se levanta.
 - **A élites** los echa la mitad de lejos. A un jefe no lo mueve, pero tampoco lo cruza: tiene que rodearlo, menos los enormes, que lo deshacen al pasar.
 
-### En los otros ocho (propuesta, sin aprobar)
+### Rayo, la corriente se va con tu hechizo (propuesta, sin aprobar)
+
+![El muro de rayo](muro-rayo.png)
+
+Dos postes de luz y la corriente saltando entre ellos: una valla eléctrica.
+
+- **Quien la toca se queda pegado,** temblando: 50 por segundo, dos segundos como mucho. **Quien toque a un pegado, también,** hasta cuatro en fila. Luego los suelta y no los vuelve a pegar hasta pasados tres segundos.
+- **Si estrellas a uno contra ella,** se queda pegado igual; no hay choque.
+- **La pega:** sus proyectiles la cruzan. Para gente, no para disparos.
+- **Tú y los tuyos** la cruzáis sin que os pase nada, y tus hechizos también.
+
+**La regla para tus hechizos:** pega lo mismo que siempre, y la corriente se va con él. Al dar hace lo que haría de verdad con cada elemento:
+
+| Lanzas | Sale | Qué hace | Daño además del hechizo |
+|---|---|---|---|
+| Fuego | Plasma | Una bola morada y blanca que al dar estalla el doble de grande. | 80 en todo el estallido, y no solo donde da |
+| Agua | Charco eléctrico | Deja un charco con corriente tres segundos: calambre a quien lo pise. | 40 por segundo |
+| Tierra | Piedra imán | La roca se queda imantada y tira de los que tenga a tres casillas. | 30 al chocar unos con otros junto a ella |
+| Viento | Trueno | Un estampido: los echa atrás, y a todos se les corta el ataque. | 40, y medio segundo aturdidos |
+| Rayo | Descarga total | Se va toda la corriente de golpe a cuatro enemigos. La valla se apaga. | 100 a cada uno; la valla vuelve a los dos segundos si le queda tiempo |
+| Acero | Cable | Se clava, y queda un cable hasta el poste: calambre a quien lo cruce. | 40 cada vez que lo crucen, tres segundos |
+| Planta | Setas del rayo | Donde cae brota un corro de setas que los envenena. | Una dosis de veneno por segundo, tres como mucho, como la lanza |
+| Hielo | Frío conductor | Salta a todos los que estén lentos o helados, por lejos que estén. | 40 a cada uno |
+| Arena | Fulgurita | La arena se funde en ramas de vidrio que se quedan, y cortan al pasar. | 40 por cruzarla, cuatro segundos |
+| Vapor | Neón | La nube se enciende como un letrero y deslumbra a los de dentro. | Ciegos segundo y medio, y escaldados |
+| Luz | Guirnalda | Tus llamas se unen con chispas, como un cable de bombillas. | 40 a quien las cruce, tres segundos |
+| Oscuridad | Rayo negro | Sale de abajo arriba, de la sombra de cada uno que la tenga oscura. | 50 a cada uno, y se la oscurece otra vez |
+
+- **De verdad pasa:** el rayo que cae en la arena deja ramas de vidrio, que se llaman fulguritas; las piedras imán lo son porque les cayó un rayo; donde cae, salen más setas; y el metal muy frío conduce sin perder nada.
+- **En qué se distingue:** el fuego convierte el hechizo, el agua se lo queda, el viento lo esparce, y el rayo le da un segundo golpe a donde llegue.
+- **Vale para lo que viaja,** una vez por hechizo, como los otros.
+- **Los tres que miran lo que ya hay valen también solos:** el hielo frena al que le da, así que a ese ya le salta; la oscuridad le oscurece la sombra, y de ahí sale el primer rayo negro; y si la llama de la luz es la única, se une con el poste.
+- **El cable** une la cuchilla, clavada donde acabe, con el poste más cercano: una segunda valla, más floja y sin pegar a nadie. Uno a la vez.
+- **La piedra imán** tira también del metal suelto y de las cuchillas tuyas que estén clavadas.
+- **A élites,** pegados la mitad. A los jefes les da el calambre, pero no se quedan pegados.
+
+### En los otros siete (propuesta, sin aprobar)
 
 **Los que se cruzan, con una sola regla cada uno:**
 
 | Muro | Qué le hace a lo que lo cruza |
 |---|---|
-| **Rayo** | Sale cargado: al dar, salta una chispa de 30 a otro. Con agua y acero, que conducen, dos chispas. Tierra, planta y arena no conducen: igual. |
 | **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
 | **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
 | **Vapor** | El chorro lo levanta, como a ti: pasa por encima de lo que haya, enemigos o rocas, y cae desde arriba cinco casillas más allá, con un 25 % más. Los que se mantienen (canalización y haz) no: salen calientes y escaldan. |
