@@ -91,6 +91,8 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 ## El gremio de ladrones y asesinos: la contrapartida
 
+**Rufianes de alquiler** (dueño, 28 de diciembre): como los aventureros que se contratan (`aventureros.md`), pero no se espantan de una maldad, no la cuentan y hasta te ayudan a hacerla.
+
 **Idea del dueño, 24 de diciembre. Decidido:**
 
 - **Es lo que tiene quien no puede ser aventurero** por haberse vuelto malvado.

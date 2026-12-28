@@ -10,11 +10,16 @@
 
 - **Desde el rango D, nada más entrar, y nunca a nadie de un rango mayor que el tuyo** (dueño, 28 de diciembre). Al subir, más gente se fía de ti, y la de tu rango es mejor: más vida, más aguante y más habilidades. Los de rangos anteriores siguen ahí (dueño), más baratos (propuesta).
 - **De uno en uno.** Con uno ya se reparten los enemigos.
-- **Aguantan y distraen más que matan.** Quien mata eres tú: el poder sigue siendo la magia, y así no te quitan aprendizaje. Los enemigos no se hacen más duros porque lleves a alguien, y aprendes y subes igual.
-- **Van contigo a todas partes, maestros de mazmorra incluidos.** No, donde la historia es a solas o en silencio: te esperan a la entrada y ese rato no cuenta. Tampoco a los ascensos, que se hacen con tu grupo.
-- **Si caen, los levantas.** Si no, quedan heridos y vuelven al gremio: pierdes los días que quedaran. **Si te vas de la zona y los dejas en el suelo, mueren,** su silla se queda vacía y el gremio lo sabe («Se vuelve con quien se sale»).
-- **Ven lo que haces.** Con una maldad delante se marchan, sin devolverte el dinero, y lo cuentan.
-- **El mago malvado** no entra en el gremio. Lo suyo llegará con los ladrones y asesinos: matones, que no se escandalizan.
+- **En los primeros rangos aguantan y distraen más que matan; de la B en adelante también matan** (dueño): en B muy poco, en A ya algunos, y en S intentan rematar, sin compararse contigo. Depende de a quién contrates: un sanador, aun de rango S, no mata, cura mucho.
+- **Tienen maná, y se les acaba** (dueño). Un sanador no es un pozo sin fondo: si lo gasta todo en ti y el maestro sigue en pie, se acabó. Propuesta: en pelea casi no lo recuperan; fuera, en un minuto.
+- **El sanador de rango S es lo más caro de todo** (dueño), porque es lo que más facilita el juego.
+- Los enemigos no se hacen más duros porque lleves a alguien, y aprendes y subes igual (propuesta).
+- **Van contigo a todas partes, maestros de mazmorra incluidos** (dueño). A los ascensos, solo tu grupo: el contratado se queda fuera. **Mientras no puede ir contigo, su tiempo se para** (dueño): si le quedaba medio día, al volver le queda medio día. Vale también para las partes a solas o en silencio.
+- **Si caen, los levantas. Si no llegas y los rematan, vuelven heridos al gremio** y pierdes los días que quedaran (dueño).
+- **Si te vas de la zona o huyes y los dejas en el suelo, mueren** (dueño), con una penalización en el gremio. Propuesta: la primera vez, su silla vacía, un aviso y todos cobran el doble durante tres días; la segunda, te quitan la chapa («Se vuelve con quien se sale»).
+- **No cuenta como abandono** (propuesta) que caigas tú: vuelve herido por su cuenta. Y si está en pie cuando te vas, sale corriendo detrás de ti.
+- **Si haces una maldad delante de ellos, se marchan, sin devolverte el dinero, y lo cuentan** (dueño).
+- **Los rufianes** (dueño): el gremio de ladrones y asesinos tendrá su versión, para quien vaya por ese camino. Ni se espantan ni lo cuentan, y hasta te ayudan con las maldades. Se hacen con ese gremio.
 
 | Quién (nombres provisionales) | Rango | Qué hace | Un día |
 |---|---|---|---|
@@ -28,9 +33,12 @@
 |---|---|---|
 | D | Una cosa: aguantar delante o disparar | 40 |
 | C | Dos: lo suyo y una ayuda (curarte, levantarte) | 80 |
-| B | Tres: además aprovechan tu magia (rematan lo helado, disparan a lo que has juntado) | 130 |
-| A | Lo mismo, y una habilidad grande de vez en cuando (un muro de escudo, una lluvia de flechas) | 200 |
-| S | Solo los Sin Tumba, y no se alquilan a cualquiera: uno, y una sola vez por encargo | 350 |
+| B | Tres: además aprovechan tu magia (rematan lo helado, disparan a lo que has juntado). Matan muy poco | 130 |
+| A | Lo mismo, y una habilidad grande de vez en cuando (un muro de escudo, una lluvia de flechas). Matan a algunos | 200 |
+| S | El mejor grupo del gremio. Buscan rematar por su cuenta | 350 |
+| S, sanador | Cura mucho y levanta; no mata | 500 |
+
+**Cuánto pegan, contando lo que pegas tú como 100** (propuesta, para probar): D y C, 5; B, 10; A, 20; S, 35. El sanador, 5 en cualquier rango.
 
 - **De tu grupo** (desde el ascenso a la C): uno de los tuyos viene un día gratis cada tres; si no quieres esperar, a mitad de precio. Cada semana, como dijo el dueño, serían casi cinco horas de juego.
 - **El que no elegiste** en cada ascenso también se puede contratar.
