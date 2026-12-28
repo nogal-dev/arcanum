@@ -29,15 +29,18 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 
 ## Lo que hay que vigilar
 
+**Repasados todos en movimiento (28 de diciembre)**, con la duda del dueño sobre el de fuego: al mantenerlo y barrer, qué parte hace el efecto, y que ninguno se lleve media pantalla de una vez. El de fuego, aprobado.
+
 - **Fuego (aclarado con el dueño):** solo estalla lo que dibuja la punta, nunca toda la línea. Al encenderlo, la punta sale de ti y llega hasta donde apuntas, así que lo primero que dibuja es una recta; luego, solo lo que recorra. La punta está donde apuntas, hasta ocho casillas, o en la pared con la que choque; con mando, la distancia es cuánto inclinas la palanca. Se ve como un punto casi blanco, con chispas, que funde el suelo; la línea hasta ti es fina y mucho más floja. Las explosiones, de una casilla a cada lado. Con la punta quieta, estalla ahí una vez por segundo.
-- **Tierra:** a jefes solo los frena; sin caer de rodillas, salvo los de tamaño de persona, medio segundo.
+- **Tierra:** a jefes solo los frena; sin caer de rodillas, salvo los de tamaño de persona, medio segundo. **De rodillas solo caen los que estén dentro del rayo cuando lo sueltas,** y según lo que llevaran: hasta un segundo si han pasado dos dentro. Lo que pesa se les va en un segundo al salir.
+- **Agua:** solo da donde cae. El charco crece en dos segundos, de una casilla a dos de radio, mientras no lo muevas; si te lo llevas, empieza otra vez pequeño.
 - **Viento:** vale también para lo que lancen quienes luchan contigo. En el Risco se suma a las ráfagas.
-- **Acero:** el hilo da de sí diez casillas; si te alejas más, se suelta. Se clava en suelo, pared o roca, no en un enemigo. Lo ves tú siempre, con un brillo que lo recorre.
-- **Planta:** a élites, la mitad de tiempo dormidos; los jefes solo se frenan, bostezando. Lo que no respira no se duerme: piedra, brasas, hierro. A esos les hace 60 por segundo.
-- **Escarcha:** una sola barrera a la vez. No cierra puertas ni pasos por los que tengas que volver: se deshace sola.
+- **Acero:** el hilo da de sí diez casillas; si te alejas más, se suelta. Se clava en suelo, pared o roca, no en un enemigo. Lo ves tú siempre, con un brillo que lo recorre. El corte de barrer hace más cuanto más deprisa pase el hilo por ese punto: 110 cerca de ti, casi nada junto a la punta clavada. Una vez por segundo a cada uno.
+- **Planta:** a élites, la mitad de tiempo dormidos; los jefes solo se frenan, bostezando. Lo que no respira no se duerme: piedra, brasas, hierro. A esos les hace 60 por segundo. **El propio polen no los despierta:** a un dormido no le hace daño, aunque sigas encima. Al salir del rayo, el sueño se les va en dos segundos.
+- **Escarcha:** una sola barrera a la vez. No cierra puertas ni pasos por los que tengas que volver: se deshace sola. Se hiela solo donde está la línea en el momento de soltar, no lo que hayas barrido. A quien pille en medio lo aparta al lado más cercano.
 - **Arena:** a jefes, hasta un 20 %. La trampa de vapor también debilita: no se suman, cuenta la mayor.
-- **Vapor:** la aguja se ve en el libro, y el mando tiembla más según sube. Reventar no te quita vida.
-- **Relámpago:** en un pasillo estrecho puede dar varias veces al mismo; el tope es el doble.
-- **Luz:** la llama de su efecto sale a los pies, una cada dos segundos, como en las demás que se mantienen. Lo que lleva lleno se le va en tres segundos si lo sueltas. A jefes, igual: les revienta cada segundo y medio.
-- **Oscuridad:** los agarrados siguen pudiendo atacar, y se sueltan si das un giro más rápido de lo que las manos aguantan. A cada uno lo sujetan tres segundos como mucho, y luego descansa otros tres. A los jefes no los mueven: las manos les arañan, 80 por segundo.
+- **Vapor:** la aguja se ve en el libro, y el mando tiembla más según sube. Reventar no te quita vida. Cuanta más presión, más despacio gira: a tope no se puede barrer la pantalla con él.
+- **Relámpago:** en un pasillo estrecho puede dar varias veces al mismo; el tope es el doble. Entre todos los tramos suma catorce casillas como mucho, para que en una sala no la llene entera.
+- **Luz:** la llama de su efecto sale a los pies, una cada dos segundos, como en las demás que se mantienen. Lo que lleva lleno se le va en tres segundos si lo sueltas. A jefes, igual: les revienta cada segundo y medio. Cada uno se llena solo mientras está dentro del rayo. El reventón hace daño a los de al lado, pero no los llena: no se encadena.
+- **Oscuridad:** los agarrados siguen pudiendo atacar. Con alguien agarrado, el rayo gira más despacio, porque pesa: en la punta, los lleva al paso de quien anda. A cada uno lo sujetan tres segundos como mucho, y luego descansa otros tres. A los jefes no los mueven: las manos les arañan, 80 por segundo.
 - **Mejoras que chocan:** «Burn-in» y «Overheat» con el vapor y el fuego, «Prism» con el agua y el acero, «Twin rays» con el acero. Para el repaso de las maestrías.
