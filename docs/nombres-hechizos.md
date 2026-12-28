@@ -106,20 +106,20 @@ Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 
 ### Trampa: marca el suelo y revienta al poco
 
-Efectos en `trampas.md`, ya en el juego (v0.162). **Los nombres son una propuesta de Claude,** con la otra opción al lado.
+Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre menos agua y viento; sin poner en el juego. **Tienen que sonar a trampa** (dueño): a algo escondido que espera.
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Volcán dormido | Sleeping Volcano | — |
-| Agua | Aguas mansas | Still Waters | Géiser |
-| Tierra | Puño enterrado | Buried Fist | Despertar de la montaña |
-| Viento | Torbellino | Whirlwind | Tolvanera |
-| Relámpago | Calma tensa | Uneasy Calm | Jaula de chispas |
-| Acero | Empalador | Impaler | Fauces de acero |
-| Planta | Raíces hambrientas | Hungry Roots | Abrazo de raíces |
-| Escarcha | Hielo traicionero | Treacherous Ice | Hielo negro, Hielo fino |
-| Arena | Garganta de arena | Throat of Sand | Boca del desierto. «Arenas movedizas» ya es una mejora de la arena |
-| Vapor | Fumarola | Fumarole | Escape de vapor |
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Volcán durmiente | Sleeping Volcano |
+| Agua | *Por elegir:* Charco sin fondo (propuesta), Aguas mansas, Remanso engañoso | Bottomless Puddle |
+| Tierra | Puño enterrado | Buried Fist |
+| Viento | *Por elegir:* Viento al acecho (propuesta), Nido de tornados | Lurking Wind |
+| Relámpago | Calma tensa | Uneasy Calm |
+| Acero | Fauces de acero | Steel Jaws |
+| Planta | Raíces hambrientas | Hungry Roots |
+| Escarcha | Hielo traicionero | Treacherous Ice |
+| Arena | Garganta de arena | Throat of Sand |
+| Vapor | Fumarola | Fumarole |
 
 ## La recámara
 
@@ -142,6 +142,17 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Guardián de arena | Arena leal |
 | Duna alzada | Arena leal |
 | Velo de bruma | Cortina de vapor |
+| Géiser | la trampa de agua (al dueño le gusta para otra cosa) |
+| Empalador | Fauces de acero |
+| Torbellino | la trampa de viento |
+| Tolvanera | la trampa de viento |
+| Jaula de chispas | Calma tensa |
+| Despertar de la montaña | Puño enterrado |
+| Abrazo de raíces | Raíces hambrientas |
+| Hielo negro | Hielo traicionero |
+| Hielo fino | Hielo traicionero |
+| Boca del desierto | Garganta de arena |
+| Escape de vapor | Fumarola |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
