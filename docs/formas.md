@@ -34,7 +34,7 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 | Forma | De qué sale | Qué sería |
 |---|---|---|
 | Escudos giratorios | Escudo + orbe | Varios escudos dando vueltas a tu alrededor |
-| Muro | Escudo + lanza | Una pared que se queda donde la pones; también para tus hechizos, y para estrellarlos contra ella (`choques.md`) |
+| Muro | Escudo + lanza | Una pared que se queda donde la pones; también para tus hechizos, y para estrellarlos contra ella (`choques.md`). Los doce, propuestos en `muros.md` |
 | Barrera | Escudo + nova | Te rodea por todos lados |
 | Barrera mantenida | Escudo + canalización | La enciendes y la apagas: gasta maná, pero puedes moverte y lanzar |
 
