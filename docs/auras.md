@@ -1,6 +1,6 @@
 # Las auras, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin montar.** Aprobadas fuego, agua, tierra, viento, rayo y acero, con los cambios del dueño. Planta y hielo, rehechas y sin aprobar. Arena, vapor, luz y oscuridad, por ver. Los nombres vienen después de los efectos.
+**Sin montar.** Aprobadas fuego, agua, tierra, viento, rayo, acero, planta y hielo, con los cambios del dueño. Arena, vapor, luz y oscuridad, por ver. Los nombres vienen después de los efectos.
 
 ![Boceto](auras.png)
 

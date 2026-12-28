@@ -55,7 +55,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 | Elemento | Un hechizo ya diseñado que deja algo | Con el muro (escudo + lanza) |
 |---|---|---|
-| Hielo | El haz, **aprobado**: la barrera, cuatro segundos. Y las figuras del aura, si se aprueba: un choque cada una, y estallan | Sí |
+| Hielo | El haz, **aprobado**: la barrera, cuatro segundos. Y las figuras del aura, **aprobada**: un choque cada una, y estallan | Sí |
 | Tierra | La ola: las rocas de la estampida se quedan amontonadas al final, seis segundos (nuevo) | Sí |
 | Acero | La lanza: las hojas que salen del suelo se quedan en pie cuatro segundos, como una verja (nuevo) | Sí |
 | Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
