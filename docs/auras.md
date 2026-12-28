@@ -29,13 +29,27 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 
 **Hielo y rayo son opuestos a propósito:** con el rayo, a quien se mueve le va mal; con el hielo, a quien se para.
 
+## A los que vuelan
+
+**Les pegan las doce** (pregunta del dueño). Hoy solo vuelan dos criaturas, las de la Aguja (`SpireData.FLYERS`), y van a la altura de la cabeza. Lo que cambia:
+
+| Aura | Con los que vuelan |
+|---|---|
+| Agua | Ni el lago ni el chapuzón les hacen nada. El pez sí, y los tira al agua dos segundos |
+| Viento | Los arrastra el doble: no tienen dónde agarrarse |
+| Hielo | Si se congelan, caen al suelo |
+| Oscuridad | Las bocas les muerden la sombra que tienen debajo, y les duele igual |
+| Las demás | Igual que a cualquiera: las púas se estiran, las flores saltan, las piedras les caen encima |
+
+**Cómo se avisa:** la descripción del hechizo dice solo la excepción («A los que vuelan solo les da el pez»), el bestiario ya dice quién vuela, y en el suelo se ve su sombra separada del cuerpo. Hay que mirarlo igual en las demás formas que van por el suelo.
+
 ## Lo que hay que vigilar
 
 - **Fuego:** se tiene que ver como una masa de fuego seguida, sin llamas sueltas, para no confundirla con la órbita ni con las llamas de la luz (dueño). Tarda tres segundos en crecer del todo. Andando se encoge en uno; no se apaga nunca, se queda en dos casillas. Esquivar no la encoge.
-- **Agua:** el pez es agua, no una criatura: no se le puede pegar. Si apuntas donde no hay nadie, muerde al más cercano. **Los frena** (dueño): dentro andan al 60 %, y no pueden embestir ni dar saltos; los que vuelan no se frenan, pero el pez los alcanza. Los élites, al 80 %; los jefes, nada. El lago no moja puzles ni cuenta como charco para cruzar nada, pero sí para el haz de rayo. A élites y jefes los muerde, sin moverlos.
+- **Agua:** el pez es agua, no una criatura: no se le puede pegar. Si apuntas donde no hay nadie, muerde al más cercano. **Los frena** (dueño): dentro andan al 60 %, y no pueden embestir ni dar saltos; a los que vuelan no los moja ni los frena, pero **si el pez les acierta, los tira al agua** (dueño): dos segundos abajo, frenados como los demás; un élite, uno. Los élites, al 80 %; los jefes, nada. El lago no moja puzles ni cuenta como charco para cruzar nada, pero sí para el haz de rayo. A élites y jefes los muerde, sin moverlos.
 - **Tierra:** las piedras flotan a la altura de la cabeza; paran proyectiles y se rompen al hacerlo, y esa ya no cae. A un jefe no le cortan los ataques grandes. Se distingue de la trampa en que nadie sale por los aires.
 - **Viento:** el muro va de casilla y media a tres y media. **No gira todo igual** (pregunta del dueño): una vuelta en segundo y medio pegado al ojo, y en cuatro por fuera. Tardan media vuelta en coger velocidad, y mientras andan pueden acabar saliendo por fuera o colándose en el ojo: no es una jaula.
-  - **Chocar girando:** roca, pared, árbol o algo que hayas puesto tú: choque medio (5 %), una vez cada dos segundos. Pierden la velocidad, el viento los rodea por fuera y vuelven a cogerla.
+  - **Chocar girando:** roca, pared, árbol o algo que hayas puesto tú: choque medio (5 %). **Se quedan apretados contra la roca** (dueño): el viento no los pasa al otro lado. Siguen llevándose el daño del viento, pero no otro choque, y solo vuelve a cogerlos cuando ellos andan y se quitan de la roca. Si la rozan de refilón, resbalan por el borde y siguen, sin choque. Justo detrás de una roca no hay viento, como con las rachas del Risco.
   - **Al soltar,** cada uno sale recto hacia donde iba en ese momento, de dos casillas (los de fuera) a cinco (los del ojo): choque fuerte (7 %) contra lo que haya, y por un borde, caen. En eso se distingue de la nova de agua, que los suelta a todos juntos donde apuntas.
   - Élites, la mitad; a jefes no los mueve. Los proyectiles se tuercen, no vuelven: devolverlos es del escudo.
 - **Rayo:** como mucho 130 por segundo a cada uno, para que un empujón largo no lo sea todo. Los empujones de otros hechizos cuentan, los de tus compañeros también. Las esquivas y los saltos de los enemigos, también.
