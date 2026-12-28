@@ -27,7 +27,7 @@ Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia e
 4. **El cementerio de los carreteros.**
 5. **El puente,** la entrada del sur, con dos vigilando.
 6. **Ninguna Parte.** Las chabolas se apoyan en las paredes bajas del pueblo viejo: las vigas se las llevaron los que se fueron, y casi toda la piedra la han vendido los forajidos. **Esas paredes son tus solares:** tu pueblo se levanta sobre el que hubo.
-7. **La casa grande,** la antigua casa de postas. Manda el jefe del gremio. Un día será tu casa.
+7. **La casa grande,** la antigua casa de postas. Manda el jefe del gremio, que está debajo, en la bodega (propuesta, `ladrones.md`). Un día será tu casa.
 8. **El hoyo de las subastas.** Una de las huellas cae en mitad del pueblo, y la usan para vender: lo robado y a las personas. Todos miran desde el borde.
 9. **Las cuadras.** Donde dormían los caballos encierran ahora a la gente.
 10. **El muelle viejo.** Los compradores vienen por mar, de noche.

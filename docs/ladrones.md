@@ -4,14 +4,24 @@
 
 ![El gremio](ladrones.jpg)
 
+## Dónde está
+
+**En Ninguna Parte, el pueblo de los forajidos** (dueño, 24 de diciembre; `zona-camino.md`), a mitad del camino de la piedra. Es el mismo que liberas si eres bueno.
+
+- **La casa grande es la antigua casa de postas y tiene una sola planta,** como en el plano. El dueño vio que la primera hoja le ponía piso y desván (29 de diciembre).
+- **El gremio está debajo** (propuesta): la bodega de los carreteros, con los cuartos de Selka y Veit, los papeles del jefe y un pasadizo que sale a la playa, apartado del muelle.
+- **Si eres malo,** no es un pueblo de adorno: se entra, se compra, se vende y se trabaja, y mejora con el dinero del gremio.
+- **Si lo liberas,** la bodega es tuya con la casa. Por el pasadizo se escapa el jefe esa noche, aunque los tuyos guarden el muelle. Antes de liberarlo, quien no es del gremio encuentra la trampilla cerrada.
+- **En la capital no hay sede.** Muchos trabajos son allí, y se va por el camino o con los cocheros.
+
 ## La casa grande y las llaves
 
 | Llave | Qué abre | Trabajo que la da |
 |---|---|---|
-| Del portón | El patio y la mesa de los trabajos | El nudo negro |
+| Del portón | La sala, con la mesa de los trabajos | El nudo negro |
 | Del almacén | El mercado de lo robado y los rufianes | La cena |
-| De la escalera | Los dos maestros, que hasta entonces no se dejan ver. Con ella os mandan a tomar la avanzadilla | El muerto que ya estaba muerto |
-| Del desván | Quién pagó por quién. Lo apunta el jefe, y nadie más sabe que está escrito | Los dos maestros, la misma noche |
+| De la escalera | La bodega, con los dos maestros, que hasta entonces no se dejan ver. Con ella os mandan a tomar la avanzadilla | El muerto que ya estaba muerto |
+| Del fondo | El último cuarto de la bodega: quién pagó por quién. Lo apunta el jefe, y nadie más sabe que está escrito | Los dos maestros, la misma noche |
 | De la casa | El gremio | Después de El funeral |
 
 **La mesa de los trabajos** hace lo que el tablón de los aventureros, al revés: nada escrito y ningún nombre en voz alta. Quien encarga algo deja una cosa del otro. Se mira de frente y coges la que quieras.
