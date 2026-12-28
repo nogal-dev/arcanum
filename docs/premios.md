@@ -53,7 +53,7 @@ Con las reglas de `progresion.md`. **Sin aprobar ni construir.** Cifras, provisi
 | El almacén de los bandidos | — | 40 y una poción de herbolaria |
 | «Capa sobre capa», la cima | Grande | **La capa de hielo** (artefacto) |
 
-**La capa de hielo:** cada treinta segundos te cubre una capa de hielo que para entero el siguiente golpe. Es la que la criatura se arranca contra la roca, así que te la llevas la remates o no. Si llegas cuando ya no hay latido, está a la sombra de esa misma roca. **Mirado:** no para caídas, ráfagas ni lava; el corazón de escarcha hiela a quien te pega, y esto evita el golpe.
+**La capa de hielo:** cada treinta segundos te cubre una capa de hielo que para entero el siguiente golpe. Es la que la criatura se arranca contra la roca, así que te la llevas la remates o no. Si llegas cuando ya no hay latido, está a la sombra de esa misma roca. **Mirado:** no para caídas, ráfagas ni lava; el corazón de escarcha hiela a quien te pega, y esto evita el golpe. **Se ve puesta:** `artefactos-puestos.md`.
 
 ## El Alto
 
