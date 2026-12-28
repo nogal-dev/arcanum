@@ -205,6 +205,25 @@ Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre,
 | Luz | Fulgor interior | Inner Radiance |
 | Oscuridad | Manos del abismo | Hands of the Abyss |
 
+### Aura: un campo a tu alrededor que mantienes
+
+Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28 de diciembre, sin montar. Falta el de vapor. «Alma de hogar» es del dueño, por *hearth*, el fuego del hogar; «Jaula ionizada» también es suyo.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Alma de hogar | Soul of the Hearth |
+| Agua | Leviatán | Leviathan |
+| Tierra | Peso del mundo | Weight of the World |
+| Viento | Ojo del tifón | Eye of the Typhoon |
+| Rayo | Jaula ionizada | Ionized Cage |
+| Acero | Erizo de hierro | Iron Urchin |
+| Planta | Jardín venenoso | Poison Garden |
+| Hielo | Séquito de escarcha | Frost Retinue |
+| Arena | Sequía | Drought |
+| Vapor | (por elegir) | |
+| Luz | Latido del alba | Heartbeat of Dawn |
+| Oscuridad | Festín oscuro | Dark Feast |
+
 ### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
@@ -251,7 +270,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Nido de tornados | la trampa de viento |
 | Aguas mansas | la trampa de agua |
 | Remanso engañoso | la trampa de agua |
-| Jaula de chispas | Calma tensa |
+| Jaula de chispas | Calma tensa, Jaula ionizada |
 | Despertar de la montaña | Puño enterrado |
 | Abrazo de raíces | Raíces hambrientas |
 | Hielo negro | Hielo traicionero |
@@ -300,7 +319,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Niebla cómplice | Banco de niebla |
 | Rúbrica de fuego | Reguero de pólvora |
 | Diluvio | Cascada celeste |
-| Peso del mundo | Penitencia pétrea (al dueño le gusta) |
 | Alas prestadas | Cañón de viento (al dueño le mola: algo que haga volar lo tuyo) |
 | Aguja de viento | Cañón de viento |
 | Telar eléctrico | Telar del trueno |
@@ -324,6 +342,17 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Bala eólica | Peonza eólica (era el de antes) |
 | Gusano de las dunas | Azote del desierto |
 | Polvareda | Rosa del desierto |
+| Alma de hoguera | Alma de hogar |
+| Pira | Alma de hogar |
+| Aguas profundas | Leviatán |
+| Cielo de piedra | Peso del mundo |
+| Toque de queda | Jaula ionizada |
+| Hierro vivo | Erizo de hierro |
+| Corro de brujas | Jardín venenoso (es el nombre real de un círculo de setas) |
+| Invierno a cuestas | Séquito de escarcha |
+| Siroco | Sequía |
+| Halo sagrado | Latido del alba |
+| Hambre infinita | Festín oscuro |
 | Filo de agua | Suelto |
 | Hielo azul | Suelto |
 | Aguijón del desierto | Suelto |
@@ -345,32 +374,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Sima | la trampa de oscuridad (suena más a tierra) |
 | Pozo sin fondo | la trampa de oscuridad (suena más a tierra) |
 
-## Ideas para las demás formas
-
-**No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Aura: un campo a tu alrededor que late
-
-**Con los efectos ya aprobados (`auras.md`), propuesta de Claude del 28 de diciembre, sin elegir** (favorito y otra opción): Fuego, Alma de hoguera o Pira. Agua, Leviatán o Aguas profundas. Tierra, Cielo de piedra o Peso del mundo. Viento, Ojo del tifón o Torbellino. Rayo, Jaula de chispas o Toque de queda. Acero, Erizo de hierro o Hierro vivo. Planta, Corro de brujas o Jardín venenoso. Hielo, Séquito de escarcha o Invierno a cuestas. Arena, Sequía o Siroco. Vapor, Fuelle incansable o Bochorno. Luz, Latido del alba o Halo sagrado. Oscuridad, Festín oscuro o Hambre infinita.
-
-**Los dibujos de la barra (v0.158)** de los que cambian de efecto habrá que mirarlos también: al menos el de la lanza de fuego, la de rayo, la de arena, la de acero y el orbe de viento.
-
-Las ideas de antes, de cuando no había efectos:
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Corazón de hoguera | Heart of the Bonfire |
-| Agua | Aguas profundas | Deep Water |
-| Tierra | Latido de la tierra | Heartbeat of the Earth |
-| Viento | Ojo del huracán | Eye of the Storm |
-| Relámpago | Aire cargado | Charged Air |
-| Acero | Campo magnético | Magnetic Field |
-| Planta | Jardín salvaje | Wild Garden |
-| Escarcha | Invierno a cuestas | Winter in Tow |
-| Arena | Siroco | Sirocco |
-| Vapor | Bochorno | Swelter |
-
 ## Para el aspecto, cuando toque
 
 - **Un icono propio para cada hechizo** (dueño). Hechos los 20 de orbes y lanzas (v0.158); los otros 90 llevan el signo de la forma, en el color del elemento.
 - **El orbe de acero, una cuchilla pequeña** (dueño), como las que deja el acero en el suelo en los problemas. Hecho en la v0.158: cada orbe tiene su dibujo en vuelo.
+- **Los dibujos de la barra (v0.158)** de los que cambian de efecto habrá que mirarlos también: al menos el de la lanza de fuego, la de rayo, la de arena, la de acero y el orbe de viento.
