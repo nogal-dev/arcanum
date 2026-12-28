@@ -12,7 +12,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 |---|---|---|
 | **Fuego** | Lanzallamas que **se ensancha:** al principio coge a uno, y a los dos segundos a todos los de delante | 85 a cada uno |
 | **Agua** | Una manguera: **empuja sin parar** a quien da, y él se lleva por delante a los de detrás | 80, más choques medios |
-| **Tierra** | **Va por debajo del suelo** y sale a los pies del que eliges. Pasa bajo rocas, muros y otros enemigos | 95 |
+| **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos | 95 |
 | **Viento** | **Lo levantas y lo llevas** donde apuntas, hasta dos segundos y medio. Arriba no ataca. Al soltar sale lanzado | 45, y 40 al soltarlo, más un choque fuerte |
 | **Relámpago** | **Se engancha:** no hay que seguir apuntando mientras esté a tu alcance. Si muere, salta solo al más cercano | 90 |
 | **Acero** | Un esmeril: **le arranca la coraza.** Cada medio segundo recibe un 3 % más de daño de todo, hasta un 30 %; le dura cuatro segundos | 115 |
@@ -20,6 +20,17 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Escarcha** | **Se va helando:** cada vez más lento, y a los dos segundos se congela mientras sigas, hasta dos segundos más. Si lo dejas, se deshiela al mismo ritmo | 75 |
 | **Arena** | Se vierte en el suelo, también donde no hay nadie: **dibujas una franja** que los frena cuatro segundos | 60 a quien le caiga |
 | **Vapor** | **Te empuja a ti hacia atrás:** atacas mientras te alejas, y dejas vapor en medio. Apuntando hacia atrás, avanzas | 75 |
+
+## Mientras sigues apretando
+
+Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener algo que hacer también a los diez segundos.
+
+- **Tierra:** un surco de tierra levantada, como el de un topo, va de tus pies a los suyos y se queda ahí. Debajo de él no paran de subir y hundirse piedras romas, unas seis por segundo, cada una por un lado: el suelo le hierve. Si anda, el surco lo sigue. No son pinchos, que son de la lanza. Al soltar, el surco se hunde.
+- **Viento:** a los dos segundos y medio se te cae él solo. Si sigues apretando, el viento le da como un chorro normal, y puedes volver a levantarlo tres segundos después.
+- **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
+- **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
+- **Acero:** al llegar al 30 % se queda ahí mientras sigas.
+- **Fuego, agua, relámpago, arena y vapor** son constantes de por sí.
 
 ## Que no repitan
 
