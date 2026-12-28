@@ -111,7 +111,7 @@ Propuesta de Claude:
 - **En tu pueblo se nota cuando pasa cerca.** Vibran las cosas, y la gente lo comenta: «Ya están los de la ciudad de acero, no paran los temblores».
 - **Es un motivo más para su misión.** Si eres bueno, llevarla a instalarse lejos también es dejar tranquilos a tus vecinos.
 
-**Lo que añade Claude (propuesta):**
+**Lo que añade Claude (aprobado por el dueño, 28 de diciembre):**
 
 - **Las fechas:** el primer túnel, hace sesenta años; el segundo, hace veinte, que es cuando se cortó el camino. Lleva veinte años dando la vuelta completa.
 - **Por qué hizo el primero:** por el mineral de Tierra y la piedra que hay detrás de la cantera. Después, como es larga como un barco, dar la vuelta le costaba días, y tenía que cruzar el mismo túnel dos veces.
