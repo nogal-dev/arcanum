@@ -244,16 +244,19 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría. Una palabra y su adjetivo («hielo» y «helada») también valen. **De lo que no hay que abusar es de la coletilla:** «de hielo», «del hielo», «con hielo», una y otra vez. **Una por elemento sí queda bien;** tres, no (dueño). La de viento es «Garfio de viento»; la de arena sería «Prisión de arena», y la de acero, «Abanico de acero».
 
-**Los que abusan, con arreglo propuesto por Claude, sin elegir** («viento» salía seis veces, «arena» cinco, «acero» tres y «desierto» tres):
+**Y cuenta dónde va la palabra** (dueño): «Garfio de viento» y «Viento acechante» conviven, porque en uno manda el garfio y en el otro el viento. Solo chocan dos nombres si comparten la palabra principal, o si comparten la que la acompaña.
 
-| Hoy | Propuesta |
+**Los que chocan dentro de un mismo elemento, con arreglo propuesto por Claude, sin elegir:**
+
+| Chocan | Cambiaría |
 |---|---|
-| Viento acechante (trampa) | Ráfaga acechante |
-| Garganta de arena (trampa) | Garganta sedienta |
-| Arena voraz (haz) | Desgaste milenario |
-| Azote del desierto (lanza) | Azote de las dunas |
-| Fauces de acero (trampa) | Fauces férreas |
-| Eslabones de acero (cadena) | Eslabones forjados |
+| Prisión de arena · Garganta de arena | Garganta sedienta |
+| Arena leal · Arena voraz | Desgaste milenario |
+| Rosa, Réquiem y Azote del desierto | Azote de las dunas |
+| Abanico, Fauces y Eslabones de acero | Fauces férreas, Eslabones forjados |
+| Cosecha de brasas · Danza de brasas | Fuego insaciable |
+| Espolón de marea · Vaivén de marea | Flujo y reflujo |
+| Cristal de invierno · Beso del invierno | Frío contagioso |
 
 ## La recámara
 
