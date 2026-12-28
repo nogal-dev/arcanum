@@ -30,6 +30,8 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 
 ## Gremio de aventureros
 
+**El plan de la primera versión, con los aventureros que se contratan (idea del dueño, 28 de diciembre), está en `aventureros.md`.**
+
 ![El sitio](capital/adventurers-site.jpg)
 
 **Dónde:** en el mercado, en lo alto de la escalinata de la puerta, con la posada a la espalda. Ocupa el sitio de dos casas (una de ellas se abre hoy). Que el barrio esté hecho no es problema: el plano es nuestro y se vuelve a sacar. En los muelles, más adelante, un segundo tablón para lo que venga por el río.

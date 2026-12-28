@@ -1,0 +1,66 @@
+# El gremio de aventureros: plan de la primera versión
+
+**Plan de Claude, 28 de diciembre de 2026, para que lo corrija el dueño. Sin construir.** Lo aprobado antes está en `gremios.md` y `gremios-historias.md`.
+
+## Contratar aventureros (idea del dueño, 28 de diciembre)
+
+**Dicho por el dueño:** en el gremio puedes pagar a otros aventureros para que vayan contigo. Es una ayuda para quien tiene menos experiencia o le cuesta pelear con varios a la vez, como las invocaciones de Elden Ring; quien no la quiera, no la usa, y nunca es obligatoria. Medianamente caros, por días (uno, dos, tres, los que pagues). Un día son 40 minutos. Cuando tengas grupo, uno de los tuyos puede venir gratis cada cierto tiempo, o por menos dinero.
+
+**Cómo lo haría (propuesta):**
+
+- **Desde el rango D, nada más entrar.** Quien necesita ayuda la necesita pronto. Los buenos llegan con tu rango.
+- **De uno en uno.** Con uno ya se reparten los enemigos.
+- **Aguantan y distraen más que matan.** Quien mata eres tú: el poder sigue siendo la magia, y así no te quitan aprendizaje. Los enemigos no se hacen más duros porque lleves a alguien, y aprendes y subes igual.
+- **Van contigo a todas partes, maestros de mazmorra incluidos.** No, donde la historia es a solas o en silencio: te esperan a la entrada y ese rato no cuenta. Tampoco a los ascensos, que se hacen con tu grupo.
+- **Si caen, los levantas.** Si no, quedan heridos y vuelven al gremio: pierdes los días que quedaran. **Si te vas de la zona y los dejas en el suelo, mueren,** su silla se queda vacía y el gremio lo sabe («Se vuelve con quien se sale»).
+- **Ven lo que haces.** Con una maldad delante se marchan, sin devolverte el dinero, y lo cuentan.
+- **El mago malvado** no entra en el gremio. Lo suyo llegará con los ladrones y asesinos: matones, que no se escandalizan.
+
+| Quién (nombres provisionales) | Rango | Qué hace | Un día |
+|---|---|---|---|
+| **Hobb,** veterano con escudo | D | Se planta delante y grita: van a por él | 40 |
+| **Lisbet,** ballestera | D | Dispara a lo que tú acabas de golpear, para que no se te acerque | 40 |
+| **Bastian,** cirujano de la casa | C | Pelea mal. Te cura un poco cada 40 segundos y te levanta una vez al día | 80 |
+
+- **De tu grupo** (desde el ascenso a la C): uno de los tuyos viene un día gratis cada tres; si no quieres esperar, a mitad de precio. Cada semana, como dijo el dueño, serían casi cinco horas de juego.
+- **El que no elegiste** en cada ascenso también se puede contratar.
+
+## En qué se gasta el oro
+
+Una partida entera da hoy unas 3.400 coronas entre misiones y cofres, y solo hay pociones y unas suelas.
+
+- **Contratar:** 40 u 80 al día.
+- **Carros de pago** entre sitios a los que ya has llegado: 10 a 20.
+- **La petaca:** una poción más de cada clase, 250.
+
+Los encargos que se renuevan pagan 25 a 40. **Contratar a alguien cuesta más o menos lo que da un encargo:** ayuda, y no se paga solo sin salir a trabajar.
+
+## La primera versión
+
+- **La casa,** en lo alto de la escalinata de la puerta: sala, tablón, mostrador, mesas y foso. La planta de arriba, cerrada hasta el rango B.
+- **El tablón de la capital,** de frente, como se aprobó.
+- **La entrada:** una prueba a solas en el foso, y la chapa de la D.
+- **Tres cacerías.** En cada una, primero el rastro, y algo que no encaja (la Andariega):
+
+| Cacería | Dónde | Qué tiene | Paga |
+|---|---|---|---|
+| **La salamandra de hierro** (D) | Camino de Ceniza | Cayó en un molde de la Forja. En frío no le haces nada; caliente se ablanda, pero corre más. Fuego, vapor o llevarla a la lava | 80 |
+| **La que late** (D) | Rimewater | Un bicho de hielo con un trozo del Corazón dentro. Tiene su propio latido: hiela lo mojado a su alrededor, él incluido. Mójalo y espera | 80 |
+| **El Montón** (C) | Marisma | De lejos, un animal enorme. Son cien pequeños juntos: si los separas, no saben qué hacer | 120 |
+
+- **El ascenso a la C: la Sorda,** en la cantera, con Brida y Gorm. Nota tus pasos en la piedra: quieto, te pierde. Al volver eliges a uno y le pones nombre al grupo.
+- **Dos de traer:** una brasa que se apaga si corres, y un hielo que hay que mantener frío.
+- **Encargos que se renuevan:** tres clases (limpiar un sitio, llevar algo, buscar a alguien), pocos a la vez y cada uno con su papel y su motivo.
+
+## Orden
+
+1. La casa, el tablón, la prueba y los encargos que se renuevan.
+2. Contratar, los carros y la petaca.
+3. Las tres cacerías y los dos de traer.
+4. La Sorda, el ascenso y tu grupo.
+
+## Lo difícil
+
+- **Que te sigan bien.** Hoy los compañeros solo pelean dentro de su zona. Tienen que cambiar de mapa contigo y no quedarse atrás en alturas, barcas, puentes y hielo. Si se pierden de vista, llegan ellos solos por detrás.
+- **El día** dura hoy 20 minutos en el juego; los 40 están aprobados, sin hacer. El alquiler contaría ya 40.
+- **Piezas del Cartógrafo:** la casa, el tablón, los tres contratados y las bestias. La lista, antes de pedirla, al dueño.
