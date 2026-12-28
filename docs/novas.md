@@ -1,6 +1,6 @@
 # Las novas, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin aprobar ni montar.** Hoy las diez son un anillo de color que da a todos y deja el estado de su elemento. Regla del dueño: no pueden hacer lo mismo que las trampas (`trampas.md`).
+**Al dueño le gustan las diez (28 de diciembre). Sin montar; las cifras, por probar.** Hoy las diez son un anillo de color que da a todos y deja el estado de su elemento. Regla del dueño: no pueden hacer lo mismo que las trampas (`trampas.md`).
 
 ![Boceto](novas.png)
 
@@ -9,9 +9,9 @@
 | Elemento | Qué hace | Daño (hoy, 100) |
 |---|---|---|
 | **Fuego** | Una llamarada que prende a todos. **A los que ya ardían, todo lo que les quedaba por quemar les da de golpe** | 80, más lo que ardiera |
-| **Agua** | Un remolino contigo en el centro. Giran a tu alrededor segundo y medio, sin llegar a ti, y **los suelta a todos juntos donde apuntas** | 30 girando y 40 al chocar: 70 |
+| **Agua** | Un remolino contigo en el centro. Giran a tu alrededor segundo y medio, sin llegar a ti, y **los suelta a todos juntos donde apuntas** | 30 girando y 40 al chocar entre ellos: 70. Contra una pared, 20 más |
 | **Tierra** | Un pisotón. **Corta lo que estuvieran haciendo,** y pega más cuanto más cerca estén | De 60 en el borde a 130 pegados a ti |
-| **Viento** | **Barre:** se lleva los hechizos que vuelan hacia ti, sus nubes y el fuego del suelo, y los aparta un paso | 70 |
+| **Viento** | **Barre:** se lleva los hechizos que vuelan hacia ti, sus nubes y el fuego del suelo, y los aparta unos dos pasos | 70, y 30 si dan contra algo |
 | **Relámpago** | Una descarga que pasa por todos los que alcance. **Cuantos más haya, más fuerte da a cada uno** | 70 con uno, 10 más por cada otro, hasta 120 |
 | **Acero** | Un círculo de alquimia y doce cuchillas alrededor. **Las que no dan a nadie se vuelven a por el más cercano** | 60 a cada uno; 150 si está solo |
 | **Planta** | Lianas que **los atan unos a otros** cuatro segundos: si empujas a uno, tira de los demás. Si está solo, queda atado al suelo | 75 |
@@ -40,6 +40,7 @@
 
 ## Lo que hay que vigilar
 
+- **Chocar contra algo** tiene su propia regla, igual para todas las formas: `choques.md`.
 - **Élites y jefes** resisten el control como siempre (`CONTROL`): el agua apenas los mueve, un jefe rompe el muro de arena, y la escarcha los frena en vez de encerrarlos.
 - **El viento y los hechizos enemigos** es lo mismo que `cruce-hechizos.md`, por hablar. Solo los desvía: devolvérselos es cosa del escudo.
 - **Descartado el fuego que se contagia:** ya es una mejora de maestría (Wildfire).
