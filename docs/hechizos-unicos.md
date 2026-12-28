@@ -23,7 +23,7 @@ Repasados los nueve de fuego que hay: ninguno lo hace. El más cercano es la tra
 Propuesta de detalle, por hablar:
 
 - **Lo pones donde apuntas,** hasta a ocho casillas. Mide seis de lado a lado.
-- **Se cierra solo.** No hay que mantenerlo: necesitas las manos libres para retenerlos.
+- **Se cierra solo.** No hay que mantenerlo, para que mientras puedas correr: correr corta los hechizos mantenidos. (Lanzar otro a la vez se podría de las dos maneras.)
 - **Las runas se encienden una a una,** cada vez más deprisa y con un sonido más agudo, para saber cuánto falta sin mirarlo.
 - **240 a todos los de dentro,** el golpe suelto más grande de fuego. Es más que cualquiera de los tuyos, pero avisa, tarda y se puede fallar entero. Doce segundos hasta poder repetirlo.
 - **Las criaturas no lo entienden y se quedan; la gente sí,** y sale corriendo del círculo. A los forajidos hay que sujetarlos.
