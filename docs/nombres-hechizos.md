@@ -110,7 +110,7 @@ Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 | Fuego | Contrafuego | Backfire |
 | Agua | Pleamar | Standing Wave |
 | Tierra | Lápida | Tombstone |
-| Viento | Quiebro del viento | Wind's Sidestep |
+| Viento | Quiebro airoso | Airy Sidestep |
 | Relámpago | Represalia fulminante | Thunderous Reprisal |
 | Acero | Abanico de acero | Steel Fan |
 | Planta | Rosaleda | Rose Garden |
@@ -195,7 +195,7 @@ Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre,
 | Fuego | Reguero de pólvora | Powder Trail |
 | Agua | Cascada celeste | Sky Cascade |
 | Tierra | Penitencia pétrea | Stone Penance |
-| Viento | Cañón de viento | Wind Cannon |
+| Viento | Cañón huracanado | Hurricane Cannon |
 | Rayo | Telar del trueno | Thunder Loom |
 | Acero | Hilo de la parca | Reaper's Thread |
 | Planta | Sueño primaveral | Spring Slumber |
@@ -242,16 +242,13 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **Eclipse se guarda para algo grande** (dueño: suena a hechizo final). Propuesta: para la fusión de luz y oscuridad, porque un eclipse es justo las dos a la vez.
 
-**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría. Una palabra y su adjetivo («hielo» y «helada») también valen. **De lo que no hay que abusar es de la coletilla:** «de hielo», «del hielo», «con hielo», una y otra vez (dueño).
+**No repetir palabra entre hechizos** cuando se pueda (dueño): si ya hay un «solar», que no haya otro. **Que se parezcan no importa** (dueño, 28 de diciembre): con tantos hechizos es normal. «Sobrepresión» y «Sobrecalentamiento» conviven; lo que no vale es la misma palabra, «Sobrecalentamiento» y «Olla sobrecalentada». Lo mismo con las mejoras de maestría. Una palabra y su adjetivo («hielo» y «helada») también valen. **De lo que no hay que abusar es de la coletilla:** «de hielo», «del hielo», «con hielo», una y otra vez. **Una por elemento sí queda bien;** tres, no (dueño). La de viento es «Garfio de viento»; la de arena sería «Prisión de arena», y la de acero, «Abanico de acero».
 
-**Los que abusan, con arreglo propuesto por Claude, sin elegir** («viento» sale seis veces, «arena» cinco, «acero» tres y «desierto» tres):
+**Los que abusan, con arreglo propuesto por Claude, sin elegir** («viento» salía seis veces, «arena» cinco, «acero» tres y «desierto» tres):
 
 | Hoy | Propuesta |
 |---|---|
-| Garfio de viento (lanza) | Garfio invisible |
-| Quiebro del viento (escudo) | Quiebro airoso |
 | Viento acechante (trampa) | Ráfaga acechante |
-| Cañón de viento (haz) | Cañón huracanado |
 | Garganta de arena (trampa) | Garganta sedienta |
 | Arena voraz (haz) | Desgaste milenario |
 | Azote del desierto (lanza) | Azote de las dunas |
@@ -269,7 +266,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Cascada | Pleamar |
 | Losa sepulcral | Lápida |
 | Parapeto | Lápida |
-| Viento en contra | Quiebro del viento |
+| Viento en contra | Quiebro airoso |
 | Chispa vengativa | Represalia fulminante |
 | Broquel de tormenta | Represalia fulminante |
 | Guardia férrea | Abanico de acero |
@@ -333,8 +330,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Niebla cómplice | Banco de niebla |
 | Rúbrica de fuego | Reguero de pólvora |
 | Diluvio | Cascada celeste |
-| Alas prestadas | Cañón de viento (al dueño le mola: algo que haga volar lo tuyo) |
-| Aguja de viento | Cañón de viento |
+| Alas prestadas | Cañón huracanado (al dueño le mola: algo que haga volar lo tuyo) |
+| Aguja de viento | Cañón huracanado |
 | Telar eléctrico | Telar del trueno |
 | Cuerda de acero | Hilo de la parca |
 | Polen primaveral | Sueño primaveral |
