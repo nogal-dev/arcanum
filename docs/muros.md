@@ -37,7 +37,7 @@ Daños sobre un golpe normal de 100.
 
 ### Fuego, qué le hace a cada elemento
 
-Idea del dueño: que se transforme, no que todo salga ardiendo. Los ocho primeros, con su visto bueno. Los cuatro últimos no cambiaban; el dueño pidió que ganaran algo todos, y más la luz y la oscuridad, que son las más difíciles de conseguir. Lo que ganan, de Claude, sin aprobar; lo del rayo, idea del dueño: las llamas cargan el aire y lo conducen mejor.
+**Aprobado por el dueño (28 de diciembre).** La idea es suya: que se transforme, no que todo salga ardiendo, y que los doce ganen algo, más aún la luz y la oscuridad, que son las más difíciles de conseguir. Lo del rayo también: las llamas cargan el aire y lo conducen mejor.
 
 ![Lo que cruza el fuego](muro-fuego.png)
 
@@ -61,6 +61,57 @@ Idea del dueño: que se transforme, no que todo salga ardiendo. Los ocho primero
 - Vale para lo que viaja: orbe, lanza, ola, cadena, canalización y haz. Una vez por hechizo.
 - **Fuego bendito y maldito:** arden igual que con el fuego normal, además de lo suyo. La llama grande cuenta entre las ocho; hasta tres grandes a la vez. La sombra en llamas prende a quien golpea. Es la primera vez que luz y oscuridad se juntan con otro elemento, como estaba previsto (`luz-oscuridad.md`).
 - No hace falta tener aprendido el otro elemento: lo pone el fuego.
+
+### Agua, qué le hace a cada elemento (propuesta, sin aprobar)
+
+El fuego cambia lo que lo cruza. **El agua, además, puede cambiar ella:** hay hechizos que se quedan en el lago y lo transforman, con los enemigos dentro.
+
+![Lo que cruza el agua](muro-agua.png)
+
+| Lanzas | Pasa | Qué cambia |
+|---|---|---|
+| Fuego | Vapor | El mismo hechizo, pero de vapor. |
+| Vapor | Agua | Se enfría y vuelve a ser agua: el mismo hechizo, pero de agua. |
+| Tierra | Barro | Pega igual y se les queda pegado: andan a la mitad dos segundos. |
+| Arena | Barro | Lo mismo que la tierra, y pierde lo que hacía la arena. |
+| Planta | Planta regada | Bebe y crece: el doble de grande, y su efecto dura la mitad más. |
+| Agua | Más agua | Sale el doble de gorda y un 25 % más fuerte. |
+| Viento | Aguacero | Se lleva agua: los deja empapados, y saca a los de dentro por el otro lado. |
+| Hielo | El lago se congela | No sale: todo el lago se hace hielo, con ellos congelados dentro. |
+| Rayo | El lago da calambre | Sale igual, y de paso le da el golpe entero a todos los de dentro. |
+| Luz | Agua bendita | Sale igual. El lago brilla: es una llama grande, y cerca de él te curas el doble. |
+| Oscuridad | Agua maldita | Sale igual. El lago se vuelve negro y oscurece la sombra de todos los de dentro. |
+| Acero | Acero mojado | Pega igual y los deja empapados: listos para un rayo. |
+
+- **Congelado,** los de dentro quedan como con cualquier hielo: segundo y medio, los élites la mitad. El lago pasa a ser una pared de hielo lisa hasta que se acabe, y al acabar se rompe en vez de caer: 50 igual.
+- **Los demás cambios del lago** le duran hasta que cae. Cuenta el último.
+
+### En los otros diez (propuesta, sin aprobar)
+
+**Los que se cruzan, con una sola regla cada uno:**
+
+| Muro | Qué le hace a lo que lo cruza |
+|---|---|
+| **Viento** | Lo macizo (tierra, acero, hielo) sale el doble de rápido y un 25 % más fuerte. Lo suelto (fuego, agua, vapor, arena, planta, viento, luz, oscuridad) se abre en abanico, el doble de ancho. El rayo, igual: el viento no lo mueve. |
+| **Rayo** | Sale cargado: al dar, salta una chispa de 30 a otro. Con agua y acero, que conducen, dos chispas. Tierra, planta y arena no conducen: igual. |
+| **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
+| **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
+
+**Los que cambian ellos cuando les das:**
+
+| Muro | Con qué | Qué le pasa |
+|---|---|---|
+| **Acero** | Fuego | Al rojo: quema a quien la toque. |
+| | Rayo | Electrificada: 40 a quien la toque. |
+| | Luz | Los pinchos, al estirarse, dejan una llama a cada uno. |
+| | Oscuridad | La sombra de los pinchos se alarga: llegan una casilla más lejos. |
+| **Planta** | Agua | Crece de golpe hasta las ocho casillas. |
+| | Fuego | Arde entero (ya estaba). |
+| **Arena** | Fuego | Se vuelve cristal: ya no crece ni se viene encima, pero estrellarse contra él corta. |
+| | Agua | Barro: al venirse encima los deja enterrados el doble. |
+| **Hielo** | Fuego | Se derrite y deja un charco. Lo demás rebota, como estaba. |
+
+**Tierra y vapor, nada:** una pared de piedra no la cruza nadie, y entre los chorros se pasa sin más.
 
 ### Los demás
 
