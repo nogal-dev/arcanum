@@ -21,7 +21,7 @@
 
 Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia el norte se va poniendo verde.
 
-1. **El derrumbe.** Tapa el camino de pared a pared, al sur del todo, pegado al borde con la cantera (`zonas/camino-derrumbe.jpg`). Es el que cortó el camino hace veinte años. Por el oeste queda un hueco por el que cabe una persona, pero no un carro: el sendero de los contrabandistas. Las seis piedras que ya hay en el mapa de la cantera son las que rodaron hacia ese lado.
+1. **El derrumbe.** Tapa el camino de pared a pared, al sur del todo, pegado al borde con la cantera (`zonas/camino-derrumbe.jpg`). Es el que cortó el camino hace veinte años. **La causa** (dueño): la ciudad de acero y vapor abrió su segundo túnel por esta misma montaña (`ciudades.md`, «El segundo túnel y el derrumbe»). Por el oeste queda un hueco por el que cabe una persona, pero no un carro: el sendero de los contrabandistas. Las seis piedras que ya hay en el mapa de la cantera son las que rodaron hacia ese lado.
 2. **Los hoyos,** quince, uno cada veinte casillas y a un lado y a otro, siguiendo la cuenta de los tres de la cantera.
 3. **La posada vieja,** vacía. La familia se fue a la de los llanos (`mundo.md`). Dentro, el libro de huéspedes, visto de frente. Aquí quedas con los tuyos la noche de la liberación.
 4. **El cementerio de los carreteros.**
@@ -36,8 +36,9 @@ Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia e
 13. **El campo de los viajeros,** antes del peaje. A las compañías no las tocan: pagan, y traen clientes.
 14. **El alto del vigía.** El mirador de la zona: se ve el pueblo de frente, tal como esté en tu partida. Antes de liberarlo sirve para contar guardias y ver por dónde entrar. Después, para verlo crecer.
 15. **La muralla de la capital,** en la esquina. Se ve, pero no hay puerta: se entra por el oeste, dando la vuelta por el Alto.
+16. **El túnel de la ciudad de acero.** Pasa por dentro de la montaña del sur y sale en la esquina de abajo a la derecha, con las huellas de la ciudad yéndose hacia el golfo.
 
-**Salidas:** el Alto y la capital, al norte; la cantera, al sur; y al este, bordeando el golfo, hacia la entrada de atrás de la ciudad de tierra (`ciudades.md`), cerrada por ahora.
+**Salidas:** el Alto y la capital, al norte; la cantera, al sur; y al este, bordeando el golfo, hacia la entrada de atrás de la ciudad de tierra (`ciudades.md`), cerrada por ahora: hay que cruzar las rodadas de la ciudad de acero.
 
 ## Antes de liberarlo
 
@@ -104,7 +105,7 @@ Los campos y las granjas están fuera de la muralla en todos los niveles: es lo 
 ## Lo que hay que tocar en otros sitios
 
 - **El golfo entra más hacia el oeste** en el mapa del continente (ya cambiado en `mundo-con-dibujos.jpg`).
-- **La ruta de la ciudad de acero** pasa rozando la esquina de abajo a la derecha: se aparta un poco.
+- **La ruta de la ciudad de acero** ya no hay que apartarla: cruza la esquina de abajo a la derecha por su túnel.
 - **En la cantera,** el otro cabo del sendero, junto al hoyo de los juncos.
 
 ## Sin decidir

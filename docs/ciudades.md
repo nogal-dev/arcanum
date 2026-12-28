@@ -101,6 +101,28 @@ Propuesta de Claude:
 - **Los indicios, repartidos:** una fecha tallada en la boca del túnel que coincide con la de Vegahonda; Aldous, que recuerda el suelo temblando toda la noche, a golpes iguales, como una máquina, antes de que subiera la lava; el cuaderno de ruta de la ciudad que viaja, con una página arrancada; y alguien de esa ciudad que no quiere mirar hacia el volcán.
 - **Cuando lo juntas, decides:** se lo cuentas a la gente de la ceniza, se lo callas, o lo usas para que te dejen pasar por el túnel.
 
+### El segundo túnel y el derrumbe (idea del dueño, 28 de diciembre)
+
+![Los dos túneles](ciudad-acero-tuneles.jpg)
+
+**Del dueño:** la ciudad se formó en la zona de acero, entre el fuego y el agua. Iba del agua al desierto y volvía. Primero abrió el túnel de la parte de tierra. Más tarde vio que le valía más ir en círculo que cambiar de sentido cada vez que llegaba al final, y abrió otro túnel por la cantera. De ahí el derrumbe del camino de la piedra.
+
+- **Sabían que con el primer taladro habían provocado algo.** Por eso dejaron pasar mucho tiempo, hasta que casi todos lo hubieran olvidado, y abrieron el segundo más lejos del volcán, para no repetir la catástrofe.
+- **En tu pueblo se nota cuando pasa cerca.** Vibran las cosas, y la gente lo comenta: «Ya están los de la ciudad de acero, no paran los temblores».
+- **Es un motivo más para su misión.** Si eres bueno, llevarla a instalarse lejos también es dejar tranquilos a tus vecinos.
+
+**Lo que añade Claude (propuesta):**
+
+- **Las fechas:** el primer túnel, hace sesenta años; el segundo, hace veinte, que es cuando se cortó el camino. Lleva veinte años dando la vuelta completa.
+- **Por qué hizo el primero:** por el mineral de Tierra y la piedra que hay detrás de la cantera. Después, como es larga como un barco, dar la vuelta le costaba días, y tenía que cruzar el mismo túnel dos veces.
+- **Los canteros oyeron los golpes y no supieron qué eran.** Fue el mismo invierno en que dieron con lo que latía en la mina. Creyeron que todo era lo mismo, y cerraron. Lo que late es verdad; los golpes de fuera, no eran suyos.
+- **La pista:** Marga cuenta que «tembló tres días, a golpes iguales, y al tercero se vino abajo la ladera». Es casi lo que dice Aldous del volcán. Quien haya oído a los dos puede atar cabos mucho antes de subir a esa ciudad.
+- **En la misión grande:** el cuaderno de ruta tiene dos páginas arrancadas y no una. Y **tu pueblo es otro de los sitios dañados:** en la reunión hablas también por él.
+- **Cómo se nota en tu pueblo:** solo mientras cruza el túnel, unos minutos. Se balancean los faroles, tintinean los platos de Marga, ladran los perros y cae polvo de las vigas. En el Refugio, con las paredes a medias, asusta más que en la Ciudad. No rompe nada ni hay que reparar.
+- **No todos se quejan:** Ulric lleva la cuenta de cada paso, los críos corren al alto del vigía a verla salir, y a un tendero le conviene, porque le compran.
+- **Con el volcán les salió bien, y por eso se creyeron a salvo.** Del derrumbe se enteraron después, y tampoco lo contaron.
+- **Si se instala lejos,** una noche alguien cae en la cuenta de que los platos llevan días sin sonar.
+
 ### La ciudad que viaja (idea del dueño, 26 de diciembre)
 
 **La de acero y vapor es una ciudad mecánica que se mueve entre zonas.** Va a las montañas a por mineral y vuelve al mar a por agua, que necesita para enfriarse. Puede salir en varios mapas, uno cada vez: la encuentras en uno y más tarde en otro. Su forma puede cambiar según dónde esté: sacando mineral, cogiendo agua o de viaje.
