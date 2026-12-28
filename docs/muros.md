@@ -28,7 +28,7 @@ Daños sobre un golpe normal de 100.
 | **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Lo que te tiran rebota y vuelve hacia ellos. Lo que le lanzas tú se queda congelado dentro, hasta tres hechizos. Pulsas otra vez, revienta y salen todos. | 60 los trozos del espejo, y lo que lleve dentro. Al cuarto golpe se rompe solo. | Como una pared, y luego salen patinando. |
 | **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Cada hechizo tuyo saca de ella una estatua que da su golpe. Al acabar, o si pulsas otra vez, lo que quede se les viene encima. | Las estatuas, el del hechizo. Al venirse encima, de 60 a 140 según lo que quede, y dos segundos sin andar. | Poco: es blando. |
 | **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando y cae de golpe; a ti te lleva cinco casillas adelante. Tus hechizos suben al cielo, y donde apuntabas cae otra cosa. Lo que te disparan pasa por encima de ti. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
-| **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Lo que lances a través se parte en tres, uno de cada color. Para lo de ellos, y al tercer golpe se rompe en pedazos. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
+| **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Tu hechizo se parte en tres y deja su dibujo en el cristal. Su luz te ayuda a ti y les hace daño a ellos. Para sus disparos; al tercero se rompe. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
 | **Oscuridad** | Una raja negra en el aire, con los bordes deshilachados. | Sola, se traga los proyectiles. Pulsas otra vez y abres la segunda donde apuntas: lo que entra por una sale por la otra, tú también. | 60 a los enemigos que la cruzan. | No chocan: aparecen en otro sitio. |
 
 ## Lo que hay que vigilar
@@ -322,14 +322,14 @@ Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse.
 - **El oasis** llama a los que estén a cinco casillas, dos segundos. A élites y jefes, no. Que te cure a ti si te metes es idea del dueño.
 - **Ciego, en todo el juego** (propuesta): deja de verte. Va dando tumbos hacia donde te vio por última vez y ataca ahí, aunque ya no estés; lo que dispara sale torcido y puede darle a otro de los suyos. Si le pegas, se gira hacia el golpe. Los jefes, medio segundo.
 
-### Vapor, lo que cae del cielo (propuesta, sin aprobar)
+### Vapor, lo que cae del cielo (aprobado por el dueño, 28 de diciembre; los daños, propuesta)
 
 ![El muro de vapor](muro-vapor.png)
 
 Cinco agujeros en el suelo que resoplan, cada uno a su ritmo.
 
 - **Cómo se coloca** (aviso del dueño): como los demás muros, los cinco agujeros van en fila **cruzados delante de ti**, de lado a lado, uno por casilla. Nunca uno detrás de otro alejándose de ti. El primer dibujo está visto desde arriba; los demás, de lado, y por eso ahí solo se ve un agujero, el que toca el hechizo.
-- **Quien pisa uno sale volando** y cae de golpe: 70 de daño y un segundo sin poder hacer nada.
+- **Quien pisa uno sale volando** tres metros y cae de golpe: 70 de daño, con la caída, y un segundo sin poder hacer nada.
 - **A ti no te quema:** te lleva cinco casillas adelante, por encima de lo que haya.
 - **Lo que te disparan también sube,** y pasa por encima de ti.
 - **Pulsas otra vez y soplan los cinco a la vez.**
@@ -340,29 +340,65 @@ Cinco agujeros en el suelo que resoplan, cada uno a su ritmo.
 |---|---|---|---|
 | Fuego | Meteorito | Cae una bola de roca ardiendo y deja un cráter en llamas. | Entero a dos casillas, y arden; el cráter, 20 por segundo, tres segundos |
 | Agua | Lluvia de ranas | Ranas de agua que botan de uno a otro y revientan. | 35 cada bote, cinco ranas, tres botes; los dejan empapados |
-| Tierra | Columnas | Tres columnas que se clavan y se quedan: estámpalos contra ellas. | 60 cada una a quien pille debajo; se quedan seis segundos. Estamparse, choque fuerte |
+| Tierra | Columnas | Tres columnas. Si aplastan a uno, se parten; si no, se quedan clavadas. | 100 al que le caiga justo encima, y un segundo aturdido; esa columna se parte. Las clavadas, seis segundos: estamparse, choque fuerte |
 | Viento | Reventón | El aire cae a plomo: los aplasta y los barre hacia fuera. | Entero a tres casillas, y cuatro casillas hacia fuera; choque fuerte si dan contra algo |
-| Rayo | Rayo botador | Una bola de rayo que bota como loca. En cada bote, una descarga. | 50 cada bote, seis botes, a casilla y media |
-| Acero | Yunque | Un silbido, una sombra pequeña, y un yunque encima de uno. | Vez y media el golpe a uno, y un segundo aplastado |
+| Rayo | Rayo botador | Una bola de rayo que bota como loca. En cada bote, una descarga. | 50 cada bote, seis botes: un círculo de casilla y media alrededor, a todos los que estén dentro |
+| Acero | Yunque | Un silbido, una sombra, y un yunque enorme: a quien pille, aplastado. | Vez y media el golpe a todos los que pille, y dos segundos planos en el suelo |
 | Planta | Lianas | Bajan del cielo, los cogen por un pie y los cuelgan boca abajo. | Dos segundos colgados, a tres como mucho, 20 por segundo; y 70 al soltarlos. Lo que les hagas colgados, un 25 % más |
 | Hielo | Muñecos de nieve | Les cae la nieve encima y se quedan hechos muñecos de nieve. | Entero, y dos segundos de muñeco. El primer golpe fuerte los revienta: 40 a los de al lado |
 | Arena | Pirámide | Les cae encima y los deja sepultados. Luego se derrumba. | Entero, dos segundos encerrados, y 60 al derrumbarse |
-| Vapor | Todos arriba | Los cinco agujeros se juntan en uno enorme: suben altísimo y caen. | 150 al caer, a todos los que estén a tres casillas del muro, y segundo y medio sin poder hacer nada |
+| Vapor | Todos arriba | Los cinco agujeros se juntan en uno enorme: suben altísimo y caen. | Suben diez metros: 100, y al caer un choque fuerte (7 % de su vida). A todos los que estén a tres casillas del muro |
 | Luz | Arcoíris | Cae del cielo y barre el suelo, color a color. | 25 cada color, siete colores, a todos los que pille; una llama donde acaba |
 | Oscuridad | Luna negra | Baja despacio, los atrae debajo, y se posa encima. | Entero, y 60 más al posarse; les oscurece la sombra dos veces |
 
 - **En qué se distingue:** es el único que ataca desde arriba. Sirve para darle a quien se esconde detrás de algo.
 - **De verdad pasa:** a veces llueven ranas, que se las lleva una tromba; los reventones son aire frío que cae de una nube y arrasa hacia los lados; y hay quien ha visto bolas de rayo botar por el suelo.
 - **Los que tardan en caer** se pueden esquivar: por eso pegan más que los de los otros muros.
-- **Columnas:** cuentan como pared para los choques. Las tapan a ellos y a ti.
+- **Columnas** (con lo del dueño): cuentan como pared para los choques, y dan refugio a ellos y a ti. La que aplasta a uno se parte y no se queda.
+- **Yunque** (con lo del dueño): ocupa dos casillas de ancho, así que si los has juntado antes caben dos o tres. No se rompe nunca, y se queda de pared hasta que se acabe el muro. Los que pilla se quedan planos como una hoja, y a los dos segundos recuperan la forma. A los jefes no los aplana.
+- **Reventón** (del dueño): si barre a uno hacia los agujeros, el muro lo lanza además hacia arriba, con sus 70. Vale para todo lo que los empuje ahí, sea de este muro o no.
 - **A élites,** la mitad de tiempo colgados, sepultados o hechos muñeco. A los jefes no los levanta ni los encierra nada: se llevan el daño.
 - **Bajo techo también vale:** el hechizo sube hasta el techo y cae de ahí.
 
-### En los otros dos (propuesta, sin aprobar)
+### Luz, las doce vidrieras (propuesta, sin aprobar)
+
+![El muro de luz](muro-luz.png)
+
+Una vidriera como las de una catedral, de pie en el aire y **atravesada entre ellos y tú.** Empieza con el cristal blanco.
+
+- **Tu hechizo la cruza y sale partido en tres,** en abanico: cada parte, la mitad del golpe.
+- **Y el cristal se queda con un dibujo,** según el elemento. Su luz tiñe el suelo a los dos lados, tres casillas a cada uno y todo lo largo del muro.
+- **Por tu lado te ayuda, por el suyo los castiga.** Tienes que estar dentro de la luz, y tus compañeros también la aprovechan. Cuenta el último hechizo.
+- **Para lo que te disparan.** Al tercer golpe se rompe, y los cristales salen hacia ellos: 60, a tres casillas.
+- **Pulsas otra vez** y la rompes tú, con lo mismo.
+- **Si estrellas a uno contra ella,** la atraviesa y se corta: choque de los que cortan. Cuenta como un golpe.
+
+| Lanzas | Dibujo | A ti | A ellos |
+|---|---|---|---|
+| Fuego | El sol | Tus hechizos salen ardiendo. | 40 por segundo |
+| Agua | La lluvia | Te va curando. | 20 por segundo, y con el piso mojado cualquier empujón los lleva el doble de lejos |
+| Tierra | La montaña | Nada te empuja, y te duele menos. | 30 por segundo, a la mitad de paso, y cualquier choque sube a fuerte |
+| Viento | Los pájaros | Corres más, y esquivas sin esperar. | 15 cada picotazo, tres por segundo repartidos entre todos |
+| Rayo | La tormenta | Lanzas el doble de rápido. | 50 cada rayo |
+| Acero | El caballero | Armadura de cristal: para dos golpes. | Un 25 % más de daño de todo; 20 por segundo |
+| Planta | La primavera | Tu maná vuelve el doble de rápido. | 20 por segundo; a los dos segundos dentro, dormidos otros dos, o hasta que les pegues |
+| Hielo | El invierno | Sus disparos se paran en el aire. | 25 por segundo, cada vez más lentos; a los dos segundos, congelados uno y medio |
+| Arena | El desierto | Un espejismo tuyo los distrae. | 20 por segundo, y pegan la mitad |
+| Vapor | Las nubes | Dentro de la luz no te ven. | 40 por segundo |
+| Luz | La llama | Te cura, y también a los tuyos. | 25 por segundo, y ciegos mientras estén dentro |
+| Oscuridad | La noche | Tu sombra repite tus hechizos. | 25 por segundo, y no pueden andar; pegar, sí |
+
+- **En qué se distingue:** es el único que te hace algo a ti. Los demás se plantan y te apartas; este pide que pelees a su sombra.
+- **Todas hacen daño:** las tres partes del hechizo, y además lo de la tabla.
+- **Mientras dure la luz:** si sales de ella se te va, y a ellos también. Las curas y los escudos que hayas ganado ya no se pierden.
+- **La armadura de cristal** no se suma a tu escudo: primero se gasta ella.
+- **La de luz es la llama de la Vigilia** (`religion.md`), la que nunca se deja apagar. Las doce podrían verse en la catedral de la capital, cuando se haga.
+- **A élites,** la mitad de tiempo clavados, dormidos o a ciegas. **A los jefes,** solo el daño y, si los ciega, medio segundo.
+
+### En el que queda (propuesta, sin aprobar)
 
 | Muro | Qué le hace a lo que lo cruza |
 |---|---|
-| **Luz** | Se parte en tres (ya estaba). Cualquier elemento. |
 | **Oscuridad** | Sale por la otra raja manchado de noche: además de lo suyo, oscurece la sombra a quien le dé. |
 
 ### Los demás
