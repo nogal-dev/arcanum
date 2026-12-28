@@ -47,7 +47,7 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 | Acero | Cuchilla voladora | Flying Blade |
 | Planta | Semilla de zarza | Bramble Seed |
 | Escarcha | Esquirla helada | Ice Shard |
-| Arena | Rosa del desierto | Desert Rose |
+| Arena | Rosa desértica | Desert Rose |
 | Vapor | Burbuja hirviente | Boiling Bubble |
 
 ### Lanza: una línea que lo atraviesa todo
@@ -64,7 +64,7 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 | Acero | Filo transmutado | Transmuted Edge |
 | Planta | Senda de cicuta | Hemlock Path |
 | Escarcha | Carámbano | Icicle |
-| Arena | Azote del desierto | Desert Scourge |
+| Arena | Azote de las dunas | Scourge of the Dunes |
 | Vapor | Brecha humeante | Smoking Rift |
 
 ### Nova: un anillo que se abre desde ti
@@ -129,10 +129,10 @@ Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, 
 | Tierra | Puño enterrado | Buried Fist |
 | Viento | Viento acechante | Lurking Wind |
 | Relámpago | Calma tensa | Uneasy Calm |
-| Acero | Fauces de acero | Steel Jaws |
+| Acero | Fauces férreas | Iron Jaws |
 | Planta | Raíces hambrientas | Hungry Roots |
 | Escarcha | Hielo traicionero | Treacherous Ice |
-| Arena | Garganta de arena | Throat of Sand |
+| Arena | Garganta sedienta | Thirsty Throat |
 | Vapor | Fumarola | Fumarole |
 
 ### Cadena: salta de un enemigo a otro
@@ -146,7 +146,7 @@ Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obl
 | Tierra | Roca madre | Mother Rock |
 | Viento | Media luna | Half Moon |
 | Relámpago | Cadena de relámpagos | Chain Lightning |
-| Acero | Eslabones de acero | Steel Links |
+| Acero | Eslabones forjados | Forged Links |
 | Planta | Hiedra viajera | Travelling Ivy |
 | Escarcha | Beso del invierno | Winter's Kiss |
 | Arena | Espejismo | Mirage |
@@ -159,7 +159,7 @@ Efectos en `orbitas.md`. Elegidos el 28 de diciembre, sin montar.
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Danza de brasas | Dance of Embers |
-| Agua | Vaivén de marea | Tidal Sway |
+| Agua | Flujo y reflujo | Ebb and Flow |
 | Tierra | Mole errante | Wandering Boulder |
 | Viento | Viento en popa | Full Sail |
 | Relámpago | Enjambre eléctrico | Electric Swarm |
@@ -246,17 +246,9 @@ Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad
 
 **Y cuenta dónde va la palabra** (dueño): «Garfio de viento» y «Viento acechante» conviven, porque en uno manda el garfio y en el otro el viento. Solo chocan dos nombres si comparten la palabra principal, o si comparten la que la acompaña.
 
-**Los que chocan dentro de un mismo elemento, con arreglo propuesto por Claude, sin elegir:**
+**Repasados los 132 con esa regla (28 de diciembre).** El dueño eligió Rosa desértica, Azote de las dunas, Garganta sedienta, Fauces férreas, Eslabones forjados y Flujo y reflujo. **Por elegir, propuestas de Claude:** Arena voraz (haz) por Desgaste voraz; Danza de brasas (órbita) por Danza insaciable; Beso del invierno (cadena) por Beso invernal, que lo sugirió el dueño.
 
-| Chocan | Cambiaría |
-|---|---|
-| Prisión de arena · Garganta de arena | Garganta sedienta |
-| Arena leal · Arena voraz | Desgaste milenario |
-| Rosa, Réquiem y Azote del desierto | Azote de las dunas |
-| Abanico, Fauces y Eslabones de acero | Fauces férreas, Eslabones forjados |
-| Cosecha de brasas · Danza de brasas | Fuego insaciable |
-| Espolón de marea · Vaivén de marea | Flujo y reflujo |
-| Cristal de invierno · Beso del invierno | Frío contagioso |
+**Al proponer un cambio de nombre, decir qué hace el hechizo** (dueño), sobre todo si cambian las dos palabras. Mejor cambiar solo una.
 
 ## La recámara
 
@@ -278,7 +270,7 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Guardián de arena | Arena leal |
 | Duna alzada | Arena leal |
 | Velo de bruma | Cortina de vapor |
-| Empalador | Fauces de acero |
+| Empalador | Fauces férreas |
 | Torbellino | la trampa de viento |
 | Tolvanera | la trampa de viento |
 | Nido de tornados | la trampa de viento |
@@ -289,13 +281,13 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Abrazo de raíces | Raíces hambrientas |
 | Hielo negro | Hielo traicionero |
 | Hielo fino | Hielo traicionero |
-| Boca del desierto | Garganta de arena |
+| Boca del desierto | Garganta sedienta |
 | Escape de vapor | Fumarola |
 | Golpe de mar | Resaca |
 | Canto rodado | Roca madre |
 | Viento errante | Media luna |
 | Relámpago inquieto | Cadena de relámpagos |
-| Cadena de púas | Eslabones de acero |
+| Cadena de púas | Eslabones forjados |
 | Hiedra sedienta | Hiedra viajera |
 | Raíz viajera | Hiedra viajera |
 | Frío contagioso | Beso del invierno |
@@ -305,8 +297,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Vasos comunicantes | Resaca |
 | Piedra partida | Roca madre |
 | Fuego insaciable | Danza de brasas |
-| Flujo y reflujo | Vaivén de marea |
-| Corona de rocío | Vaivén de marea |
+| Vaivén de marea | Flujo y reflujo (era el de antes) |
+| Corona de rocío | Flujo y reflujo |
 | Luna de piedra | Mole errante |
 | Luciérnagas de tormenta | Enjambre eléctrico |
 | Guardia de honor | Vals de espadas |
@@ -354,8 +346,8 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Espina ponzoñosa | Senda de cicuta |
 | Estela creciente | Brecha humeante |
 | Bala eólica | Peonza eólica (era el de antes) |
-| Gusano de las dunas | Azote del desierto |
-| Polvareda | Rosa del desierto |
+| Gusano de las dunas | Azote de las dunas |
+| Polvareda | Rosa desértica |
 | Alma de hoguera | Alma de hogar |
 | Pira | Alma de hogar |
 | Aguas profundas | Leviatán |
