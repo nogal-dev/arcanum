@@ -267,7 +267,7 @@ Con lo de siempre construido, las tres parejas elegidas y el enemigo decidido, l
 
 | | Uno | Otro |
 |---|---|---|
-| **Luz** | **Los carros atravesados:** quien se cuela tiene que pasar por un solo hueco, todos juntos | **El puente que se levanta:** una vez por asalto, por el sur no entra nadie en medio minuto |
+| **Luz** | **Los carros atravesados:** quien se cuela tiene que pasar por un solo hueco, todos juntos | **Los rastrillos:** una reja en cada puerta. Una vez por asalto dejas caer la que tú elijas, y por ahí no entra nadie en medio minuto |
 | **Oscuridad** | **El camino falso** (dueño): una parte se pierde en el bosque y llega más tarde | **La perrera** (dueño): los perros sujetan a los que se cuelan |
 
 - **Lo del segundo nivel sigue ahí,** y mejora solo: las rocas ya las tira el vecino cuando hay bastante gente debajo, y puede volver a cargarlas.
