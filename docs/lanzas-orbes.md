@@ -76,6 +76,22 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 | Luz | Luciérnaga | Al dar, vuelve una chispa y te cura un 1 %, a ti o al compañero que esté peor. | 70 | Bien. Reciente. |
 | Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a dos casillas. | 75, y 25 a los arrastrados | Bien. Reciente. |
 
-**Son los más sencillos a propósito** (dueño), así que solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera. **Sin aprobar.**
+### Arena: no les deja ver (idea del dueño, 28 de diciembre)
+
+**Del dueño:** ya no frena; frenar se queda para el de hielo. El polvo les dificulta la vista: los que disparan desde dentro fallan más, los más listos se salen para apuntar, y los que pegan de cerca pueden dar a un lado. **Es una posibilidad, no siempre:** alguno te llega.
+
+Detalles de Claude, **sin aprobar:**
+
+- La nube dura tres segundos (hoy, algo más de uno) y mide casilla y cuarto a la redonda. 80 al que recibe el orbe; el polvo no hace daño.
+- **Falla la mitad de las veces.** A los élites, una de cada tres; a los jefes, una de cada cinco.
+- **Se ve por qué ha fallado:** se frota los ojos y el golpe sale torcido de verdad. Un tiro desviado puede dar a otro enemigo.
+- El que recibe el orbe se lleva arena en los ojos: su siguiente ataque cuenta como desde dentro aunque ya haya salido, si es en el primer segundo.
+- A quien no tiene ojos ni apunta (lo que hace daño a su alrededor) no le hace nada más que el golpe.
+- A ti tu polvo no te estorba.
+- **No se pisa con** la ola de vapor, que te esconde a ti dentro de la niebla, ni con el Espejismo, la cadena de arena, que hace que se peguen entre ellos un golpe seguro.
+
+![El orbe de arena](orbe-arena.png)
+
+**Son los más sencillos a propósito** (dueño), así que, aparte del de arena, solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera. **Aprobado (dueño, 28 de diciembre).**
 
 ![El orbe de viento](orbe-viento.png)
