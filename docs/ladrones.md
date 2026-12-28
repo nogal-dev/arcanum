@@ -30,6 +30,8 @@
 
 ## Las dos misiones del final
 
+**Aparcadas por el dueño (29 de diciembre):** le vale que haya una por bando y lo dibujado; se piensan cuando toque hacerlas.
+
 **La habitación que no se alquila** (bueno). Empieza con el nudo negro en tu almohada: es «El encargo con tu nombre» visto desde este lado (`gremios-historias.md`). Lleva a la posada, y debajo está otra vez el gremio.
 
 - **Cercarla,** con los aventureros y la guardia: tres salidas, y por la que no tapes se van.
@@ -65,6 +67,38 @@
 
 **La paga:** si nadie se entera, la mitad más; si se sabe pero no quién, entera; si te han visto, la mitad y tu nombre corre. El karma cae siempre.
 
+**Aprobado por el dueño (29 de diciembre):** cómo es un trabajo.
+
+## Lo que quiere el cliente
+
+![La mesa de los trabajos](ladrones-mesa.jpg)
+
+**Del dueño (29 de diciembre):** depende de si hay que robar o matar, y a veces eliges tú. Unos clientes dicen que les da igual que acabe muerto; otros quieren un robo limpio. **Si lo haces mal cobras menos, o nada:** si muere, a lo mejor queda claro quién lo encargó, y lo pillan.
+
+**Propuesta de Claude:**
+
+| Cómo está la cosa en la mesa | Qué quieren | Si haces lo contrario |
+|---|---|---|
+| Sobre un paño blanco | Limpio: nadie herido, y a veces que ni se note | Alguien muere: no cobras, y prenden al cliente |
+| Suelta | Como tú veas | No hay contrario. Si muere alguien, lo llevas tú |
+| Con hilo negro | Que muera el dueño | Sigue vivo: no cobras, salvo que lo finjas y lleves la prueba |
+
+- **Quien cuida la mesa te repite lo que dijo el cliente,** sin dar nombres. Ahí está la pista de por qué.
+- **La paga:** lo que pidió y sin que se sepa, la mitad más; si se sabe que ha pasado algo pero no quién, entera; si te han visto, la mitad; lo contrario de lo que pidió, nada, y al día siguiente hay menos cosas en la mesa.
+
+## Los que se renuevan
+
+**Propuesta de Claude.** Tres cosas en la mesa cada día de juego, y como mucho una con hilo negro.
+
+- **Entrar en una casa** de verdad, de la capital o de los pueblos. Cambia quién duerme y quién vela.
+- **Lo que va de camino:** un mercader con escolta. Andando, dormido en la posada o por las malas.
+- **El cambiazo:** dejar uno falso en el sitio del bueno.
+- **Que se vaya:** asustar a alguien sin tocarlo.
+- **Sacar a uno** de un calabozo o de donde lo tengan.
+- **Uno que está de paso:** un cobrador, un testigo, uno que huye con dinero ajeno.
+
+**Los que se renuevan solo matan a gente de paso,** para que los pueblos no se vacíen. Matar a un vecino es siempre un encargo con su historia, una sola vez, y su casa se queda cerrada.
+
 ## Los cuatro primeros
 
 - **El nudo negro.** Un tasador de la capital le pesa de menos al gremio. Le dejas el nudo en la almohada mientras duerme. Suelo que cruje, un perro abajo, y la terraza de al lado. Dormido: paga y pone rejas. Despierto: tu primer testigo.
@@ -89,5 +123,5 @@
 ## Por decidir
 
 - El nombre: Claude propuso **la Cofradía** (`gremios.md`).
-- Los trabajos que se renuevan, uno por oficio, y lo que paga cada uno.
+- Lo que paga cada trabajo, en coronas.
 - El encargo con tu nombre, en detalle.
