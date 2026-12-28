@@ -356,6 +356,13 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 - **En el ataque del final sí puede caer alguien, para siempre,** por algo que decides tú: no llegas a los dos sitios y eliges a quién sacas.
 - **De dónde salen los magos:** los manda tu torre, más según tu rango. En el oscuro, del Círculo y de los que echaron de la Orden. Quien no tiene torre pone a sus aventureros, o a los del gremio de ladrones y asesinos.
 - **El oscuro se defiende escondido y cuesta arriba:** pasos falsos, niebla y desniveles por los que tirar a la gente.
+- **Varias plazas, no una** (dueño, 28 de diciembre; vale para los dos pueblos). Un pueblo grande tiene más de un sitio donde se junta la gente, y en los asaltos sirven para que no todo sean carreras por pasillos: hay sitio para pelear, y se puede juntar ahí a los enemigos y acabar con ellos de golpe. Lo que sigue es propuesta de Claude:
+  - **Una detrás de cada frente,** a medio camino entre la puerta y la plaza mayor. Si se cuelan, ahí los paras.
+  - **Se entra ancho y se sale estrecho.** Por la calle que sigue caben pocos, así que se amontonan en la plaza.
+  - **Cada una con algo que aprovechar:** un toldo que se tira, un canal que los empapa, un escalón desde el que pegar.
+  - **De día son sitios de verdad,** cada uno con su uso y su gente: el mercado, el muelle, el patio de entrenar.
+  - **La plaza mayor sigue siendo la que se defiende.** Si llegan ahí, están en el refugio.
+  - **Crecen con el pueblo:** el Refugio o Escondite tiene solo su fuego; el Pueblo o Guarida, una; la Villa o Fortaleza, todas.
 - **Las defensas tienen sus propios solares en el borde,** para no elegir entre una muralla y una casa.
 
 **Lo que falta en el juego:** hoy nadie pelea a tu lado. La primera vez será en la cantera nueva, con los canteros contra el Coloso (`zona-cantera.md`), y conviene hacerlo allí pensando ya en esto. El muro de magia es el mismo que está previsto para la fusión de escudo y lanza (`design.md`), así que se hace una vez.

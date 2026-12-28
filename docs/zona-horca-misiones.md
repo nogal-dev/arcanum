@@ -54,7 +54,7 @@ Unas 210 × 250 casillas, del mismo ancho que la marisma. La mitad de arriba es 
 |---|---|---|---|
 | **Escondite** | Unas 35 casillas | La hoya | Ninguno |
 | **Guarida** | Unas 75 | Sale de la hoya y sube el primer escalón | El primero, **por un lado:** la entrada de la hoya |
-| **Fortaleza** | Unas 125 por 95 | Toda la parte de en medio, con el tribunal, que pasa a ser tu gran sala | El segundo, **por dos:** la cuesta y el río. El del final, **por tres:** también la costa |
+| **Fortaleza** | Unas 140 por 95 | Toda la parte de en medio, con el tribunal, que pasa a ser tu gran sala | El segundo, **por dos:** la cuesta y el río. El del final, **por tres:** también la costa |
 | **Ciudad** | Unas 170 por 115 | La ladera entera y un trozo de llano, más lo excavado en la roca | Ninguno |
 
 **Los tres lados,** y por qué la Orden puede usarlos:
@@ -79,6 +79,18 @@ Unas 210 × 250 casillas, del mismo ancho que la marisma. La mitad de arriba es 
 - **Para qué sirve:** es donde se junta la gente por la noche. Allí se oyen los rumores y lo que opinan de ti.
 - **Si lo escondiste de otra forma** (`asentamiento.md`), la plaza lo recuerda: con el derrumbe, los bancos y el cerco del fuego son aquellas piedras; con la niebla, sale vapor tibio del suelo alrededor de la hoguera.
 - **No es la plaza que se defiende en los asaltos:** está pegada a la muralla. Esa es la de delante del tribunal.
+
+### Las otras plazas (dueño, 28 de diciembre: varias, no una; cuáles, propuesta)
+
+La regla para los dos pueblos está en `asentamiento.md`, punto 8.
+
+| Plaza | Qué es de día | En el asalto |
+|---|---|---|
+| **La feria,** pasada la puerta de la cuesta | El mercado, con toldos | Para el lado 1. Los toldos se tiran encima de ellos |
+| **El muelle,** junto al río | Barcas, cajas y pescado | Para el lado 2. El suelo está mojado |
+| **El patio,** al este | Donde se entrena | Para el lado 3. Les pegas desde el escalón de arriba |
+| **La plaza mayor,** ante el tribunal | Donde sales a hablar | La que no pueden tomar |
+| **Las Zarzas** | La hoguera de cada noche | No atacan por ahí: allí se cuida a los heridos |
 
 **Lo que queda dentro y fuera.** El tribunal queda dentro, con la puerta del juez donde estaba. El cruce, los números, el búho, la posada y la casa de Averil quedan fuera, así que sus misiones valen antes y después.
 
