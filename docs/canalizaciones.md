@@ -15,7 +15,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos, y **quien pise el surco tropieza** (dueño) | 95 al que eliges; el surco no hace daño |
 | **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
 | **Relámpago** | **La corriente se reparte** (dueño): a uno solo lo deja clavado; si se le acerca otro, salta también a él, y entre más se reparte, menos los para. Hasta cuatro en total | De 100 a uno solo a 140 entre cuatro |
-| **Acero** | Un esmeril: **le arranca la coraza.** Cada medio segundo recibe un 3 % más de daño de todo, hasta un 30 %; le dura cuatro segundos | 115 |
+| **Acero** | **Un taladro gigante** (dueño, por *Tengen Toppa*) que crece y gira cada vez más deprisa, y le resquebraja la coraza: recibe cada vez más daño de todo, hasta un 30 % | De 70 a 115, a uno; 150 de golpe al perforar |
 | **Planta** | **Le clavas semillas** mientras aguantas. Al soltar brotan todas: a él y a los de al lado | 55, y otro tanto por cada segundo al soltar |
 | **Escarcha** | **Se va helando:** cada vez más lento, y a los dos segundos se congela mientras sigas, hasta dos segundos más. Si lo dejas, se deshiela al mismo ritmo | 75 |
 | **Arena** | Se vierte en el suelo, también donde no hay nadie: **dibujas una franja** que los frena cuatro segundos | 60 a quien le caiga |
@@ -37,7 +37,12 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
 - **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
 - **Planta:** se clavan hasta cinco segundos de semillas. Después ya no caben más: toca soltar.
-- **Acero:** al llegar al 30 % se queda ahí mientras sigas.
+- **Acero** (el taladro es del dueño; las cifras, propuesta):
+  - Sale de tu mano por transmutación, del largo de un brazo, y en cinco segundos es más grande que tú. Cuanto más grande, más deprisa gira y más pega.
+  - Cada segundo, un 6 % más de daño de todo; a los cinco, el 30 %. Le dura cuatro segundos al soltar. Si cambias de enemigo, el taladro vuelve a ser pequeño.
+  - **A los cinco segundos lo perfora,** una vez: 150 de golpe, y la punta asoma por detrás. Desde ahí alcanza también al que tenga pegado a la espalda, con la mitad de daño.
+  - No frena ni empuja: el acero no controla.
+  - Para la maestría: que el último nivel lo haga descomunal, de media pantalla.
 - **Fuego:** se queda en rayo fino. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
 - **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
 - **Relámpago** (dueño): el principal es al que apuntas; los demás se suman cuando están a unos dos pasos y medio de alguien ya enganchado, y se sueltan si se alejan. Cifras propuestas:
@@ -63,7 +68,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 | Tierra | Golpe; pinchos en fila | Los lanza; corta ataques | Por debajo; tropiezan al venir |
 | Viento | Empuja; atrae | Tornado; barre | Los enganchas y los lanzas |
 | Relámpago | Salta; se divide | Retiene; más cuantos más | Clava a uno; se reparte entre varios |
-| Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Desgasta la coraza |
+| Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Taladra la coraza |
 | Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
 | Escarcha | Enfría; clava | Resbalan; hielo que revienta | Helada poco a poco |
 | Arena | Polvo; frena doble | Los traga; muro | Pinta el suelo |
@@ -78,4 +83,5 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 - **Fuego:** cerrado es el que más pega de los diez, y solo a uno, como el acero. Se distinguen en que el acero sirve para lo que venga después y el fuego paga por apuntar. No atraviesa: atravesar es del rayo, que es otra forma.
 - **Agua y viento** usan `choques.md`: un choque cada dos segundos.
 - **Mejoras que ya existen:** «Split stream», «Penetrate» y «Torrent» encajan regular con la planta, la arena o la tierra. Para el repaso de las maestrías.
+- **Generar espadas y lanzarlas** (idea del dueño): guardada para otra forma del acero; podría ir bien en la órbita, con las espadas girando a tu alrededor hasta que salen.
 - **Falta:** los nombres, después de los efectos, y qué hacen las de los enemigos.
