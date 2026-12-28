@@ -226,22 +226,22 @@ Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28
 
 ### Muro: escudo y lanza
 
-Efectos en `muros.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+Efectos en `muros.md`, aprobados. Ocho nombres elegidos por el dueño el 28 de diciembre; faltan cuatro.
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Crisol | Crucible | Telón de llamas |
-| Agua | Mar cautivo | Captive Sea | Lago erguido |
-| Tierra | Cinco menhires | Five Menhirs | Muralla mineral |
-| Viento | Puerta del vendaval | Gate of the Gale | Muralla de tornados |
-| Rayo | Cerco voltaico | Voltaic Fence | Alambrada |
-| Acero | Verja de lanzas | Fence of Spears | Rastrillo de guerra |
-| Planta | Espesura | Thicket | Seto indómito |
-| Hielo | Espejo boreal | Boreal Mirror | Espejo helado |
-| Arena | Templo sepultado | Buried Temple | Desfile de estatuas |
-| Vapor | Cielo desplomado | Falling Sky | Chimeneas del averno |
-| Luz | Catedral de cristal | Glass Cathedral | Rosetón |
-| Oscuridad | Grieta entre mundos | Rift Between Worlds | Umbral |
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Crisol | Crucible |
+| Agua | Mar cautivo | Captive Sea |
+| Tierra | sin decidir: Dedos del coloso, Quinteto de menhires | |
+| Viento | Puerta del vendaval | Gate of the Gale |
+| Rayo | Cerco voltaico | Voltaic Fence |
+| Acero | Rastrillo de guerra | War Portcullis |
+| Planta | Espesura | Thicket |
+| Hielo | Espejo boreal | Boreal Mirror |
+| Arena | sin decidir: Estatuas efímeras, Despertar de las estatuas, Legión de estatuas | |
+| Vapor | sin decidir: Lluvia imposible, Lluvia de prodigios, Catapulta de nubes | |
+| Luz | Catedral de cristal | Glass Cathedral |
+| Oscuridad | sin decidir: Umbral entre mundos, Grieta entre mundos | |
 
 ### Luz y oscuridad: en las nueve primeras formas
 
@@ -356,6 +356,16 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Aguja en rojo | Géiser |
 | Luz desbordada | Fulgor interior |
 | Manos de la noche | Manos del abismo |
+| Lago erguido | Mar cautivo |
+| Cinco menhires | el muro de tierra |
+| Muralla mineral | el muro de tierra |
+| Muralla de tornados | Puerta del vendaval |
+| Alambrada | Cerco voltaico |
+| Verja de lanzas | Rastrillo de guerra |
+| Seto indómito | Espesura |
+| Templo sepultado | el muro de arena (no dice lo que hace) |
+| Desfile de estatuas | el muro de arena |
+| Rosetón | Catedral de cristal (al dueño también le gusta) |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
