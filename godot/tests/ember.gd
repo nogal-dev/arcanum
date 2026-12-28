@@ -6,7 +6,7 @@ const FIVE := ["imp", "cinderling", "flarecaller", "emberlancer", "forgegolem"]
 
 func run(runner) -> void:
 	t = runner
-	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "size", "room", "film"]
+	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "size", "room", "stray", "film"]
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a.get_slice("-", 0) in parts)
 	for part in parts:
 		for a in only: if a.get_slice("-", 0) == part:
@@ -310,6 +310,27 @@ func _room() -> void:
 			var inside := z.bad_step(e.position, e.r - 1)
 			print("   %s %s %s at %s: %d of %d%s" % [z_, e.tier, e.def.id, (e.position / 48).snapped(Vector2.ONE * .1), got[1], got[0], ", IN A WALL" if inside else ""])
 			t.check(not inside and got[1] > got[0] * .55, "it has room")
+
+
+## Two mantises by themselves in the black fields, out of the Forge; none once its door is shut.
+func _stray() -> void:
+	await t.from_save("mid", "cinder")
+	await t.step(20)
+	var z: Zone = t.main.world.zone
+	var two := Run.E.filter(func(e): return e.def.id == "emberlancer")
+	t.check(two.size() == 2, "two of them (%d)" % two.size())
+	t.check(not Run.E.any(func(e): return e.def.id in ["forgegolem", "flarecaller", "cinderling"]), "and nothing else out of the Forge")
+	for e: Enemy in two:
+		var near: float = Run.E.filter(func(o): return o != e and o.trouble == "").map(func(o): return o.position.distance_to(e.position) / 48).min()
+		print("   at ", (e.position / 48).snapped(Vector2.ONE * .1), " lvl ", e.lvl, ", the nearest other %.1f squares away" % near)
+		t.check(e.tier == "normal" and not z.bad_step(e.position, e.r) and near > 6, "alone, and with room")
+	for i in 2:
+		var e: Enemy = two[i]
+		t.player().position = e.position + Vector2(-210, 40)
+		t.player().hp = 9999
+		await t.step(50)
+		await t.shot("ember-stray-%d.png" % i)
+		t.player().hp = 9999
 
 
 ## For the videos: one of them, three attacks. ember film-imp ...

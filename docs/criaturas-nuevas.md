@@ -30,4 +30,6 @@ El Fuego fatuo es un farol en una mano de niebla; el Acechador, una planta cepo,
 
 ## La Forja de Ascuas (en el juego desde la v0.164)
 
+**Dónde salen** (dueño, 28 de diciembre): el gólem, la olla y la escoria no pintan nada en un campo de hierba. Gólem y olla, solo en la Forja; la escoria, allí y donde ha habido lava; la salamandra, por la ceniza; y dos mantis sueltas en los campos negros (v0.164.2). Un gólem al aire libre, cuando una zona lo pida, se diseña de lo que haya en ella.
+
 Salamandra de ascuas, Gota de escoria, Olla a presión, Mantis de atizadores y Gólem de yunque, aprobadas por el dueño, con el daño de antes. Lo nuevo es el toque del crisol del gólem mientras gira: la mitad del estallido y un empujón, una vez por giro. Se quedan pensadas, sin dibujar: gólem de fundición, escarabajo del horno, polilla de fuego, cangrejo crisol y rinoceronte de hierro. Los crisoles son pesos de verdad colgados de su cadena; lo mismo serviría para un mayal, la bola de un preso o una lámpara colgada.

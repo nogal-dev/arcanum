@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.164.2: dos mantis sueltas
+
+**Qué trae:** dos mantis de atizadores, cada una sola, en los campos negros del Camino de Ceniza: una al norte de la puerta de la Forja y otra más arriba, al otro lado del río de lava.
+
+**Lo que decidí yo:** nunca son élite, tienen el nivel más alto de la zona y dejan de salir cuando se cierra la puerta de la Forja.
+
 ## v0.164.1: cada criatura de la Forja, a su tamaño
 
 **Qué trae:** el gólem mide 2,2 casillas de ancho (antes 1), la mantis 1,5 de largo (antes 0,95) y la olla un 20 % más. La salamandra y la escoria, igual.

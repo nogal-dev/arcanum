@@ -18,18 +18,20 @@ static func populate(world: GameWorld, zone_id: String) -> void:
 		seed[0] = (seed[0] * 9301 + 49297) % 233280
 		return seed[0] / 233280.0
 	var spawns: Array = z.get("spawns", [])
+	# (one by itself, "lone", is as strong as the zone gets, never an elite, and the packs don't count it)
+	var packs := maxi(1, spawns.filter(func(q): return not q.has("lone")).size() - 1)
 	var camp := Bandits.camp_pack(zone_id) if zone_id != OpenDoor.ZONE or not OpenDoor.night() else -1
 	for i in spawns.size():
 		var sp: Dictionary = spawns[i]
 		# a pack that is an outlaw camp (v0.65)
 		if i == camp:
-			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / maxi(1, spawns.size() - 1)) + 1))
+			Bandits.populate(world, zone_id, Vector2(sp.x, sp.y), mini(hi, lo + floori((hi - lo) * float(i) / packs) + 1))
 			continue
 		for k in Porter.pack(zone_id, Quarry.pack(zone_id, i, int(sp.n))):
 			var a: float = rnd.call() * PI * 2
 			var r: float = 20 + rnd.call() * 70
-			var lvl: int = lo + floori((hi - lo) * (float(i) / maxi(1, spawns.size() - 1)) + rnd.call() * 1.5)
-			var elite := k == 0 and i % 3 == 2
+			var lvl: int = lo + floori((hi - lo) * minf(1, float(i) / packs) + rnd.call() * 1.5)
+			var elite := k == 0 and i % 3 == 2 and not sp.has("lone")
 			var types: Array = sp.types
 			var at := Vector2(sp.x + cos(a) * r, sp.y + sin(a) * r)
 			# never inside a house: round the pack's middle to a clear side
