@@ -1,6 +1,6 @@
 # Tus dos pueblos: el primer nivel (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques; el Escondite, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer día](zonas/pueblos-primer-dia.jpg)
 
@@ -19,7 +19,7 @@
 
 **Del dueño:** en los dos pueblos eliges entre dos quién es tu segundo al mando, el que mejor te haya caído. Es quien lleva el sitio cuando no estás.
 
-**Propuesta de Claude:** las parejas, cuándo se elige y qué cambia.
+**De Claude, aprobado:** las parejas, cuándo se elige y qué cambia.
 
 | Pueblo | Entre quiénes | Cómo lo lleva | En la noche que sube de nivel |
 |---|---|---|---|
