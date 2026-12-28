@@ -30,7 +30,8 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Cada enemigo tropieza como mucho una vez cada dos segundos: frena, no los deja clavados. Los élites lo resisten como todo control; a los jefes solo los frena un poco, y a lo que vuela, nada.
 - **Viento** (dueño): los tienes enganchados mientras te quede maná, sin otro límite de tiempo.
   - Dan vueltas en la punta y no atacan. Entre ellos no se golpean. Al que solo le pasa por encima el resto del remolino no lo engancha.
-  - **Soltar moviendo** los lanza hacia donde iba la punta, más lejos cuanto más deprisa. **Soltar quieto** los deja caer en el sitio. Cada uno que dé contra algo se lleva un choque fuerte (7 %); los que salen juntos no chocan entre sí, pero sí con los que hubiera delante (la mitad cada uno).
+  - **Soltar moviendo** los lanza hacia donde iba la punta, más lejos cuanto más deprisa. **Soltar quieto** los empuja un poco, unos dos pasos, alejándolos de ti (dueño: que no castigue a quien no haga el gesto, sobre todo con mando). Contra algo, un choque fuerte (7 %) si los lanzas y uno medio (5 %) si solo los empujas; los que salen juntos no chocan entre sí, pero sí con los que hubiera delante (la mitad cada uno).
+  - **Con mando:** cuenta el movimiento del último cuarto de segundo, no el del instante justo de soltar. Así vale aunque la palanca ya esté volviendo al centro.
   - **Pesan** (propuesta): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
   - Los élites se sueltan solos al segundo y medio. A jefes y criaturas muy grandes solo les hace daño.
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
