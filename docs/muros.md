@@ -25,7 +25,7 @@ Daños sobre un golpe normal de 100.
 | **Rayo** | Dos postes de luz con la corriente saltando entre ellos. | Como una valla eléctrica: quien la toca se queda pegado, temblando. Y quien toque a ese, también, hasta cuatro en fila. Tus hechizos la cruzan y se llevan la corriente. | 50 por segundo pegados, dos segundos como mucho. | Se quedan pegados. |
 | **Acero** | Un círculo de alquimia largo, y de él sube una reja con pinchos hacia ellos. | Ellos no pasan; los hechizos sí, entre los barrotes. Lo que lances la transmuta. Pulsas otra vez y los pinchos se estiran de golpe. | 100 el pinchazo, a dos casillas de la reja. | Se clavan: duele más que una pared. |
 | **Planta** | Un seto espeso de espinos, que no para de crecer hacia los lados. | Empieza con dos casillas y llega a ocho. Quien lo toca se queda agarrado un segundo. Tapa el paso y los proyectiles. Se bebe tus hechizos y se convierte en otra planta. | 30 por segundo a los agarrados. | Se clavan y se quedan agarrados. Si lo prendes, arde entero. |
-| **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Todo lo que le das rebota, lo tuyo y lo suyo. Lo que te tiran vuelve hacia ellos, y tú puedes dar la vuelta a una esquina. | Lo que rebota, un 25 % más. Al cuarto golpe se rompe. | Como una pared, y luego salen patinando. |
+| **Hielo** | Una pared de hielo pulida como un espejo: os veis reflejados. | Lo que te tiran rebota y vuelve hacia ellos. Lo que le lanzas tú se queda congelado dentro, hasta tres hechizos. Pulsas otra vez, revienta y salen todos. | 60 los trozos del espejo, y lo que lleve dentro. Al cuarto golpe se rompe solo. | Como una pared, y luego salen patinando. |
 | **Arena** | Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse. | Se traga los proyectiles, y con cada uno crece. Al acabar, o si pulsas otra vez, se viene encima de ellos y los deja medio enterrados. | De 60 a 140, según lo que haya tragado. Dos segundos sin andar. | Poco: es blando. |
 | **Vapor** | Cinco agujeros en el suelo que resoplan, cada uno a su ritmo. | Quien pisa uno sale volando hacia arriba y cae de golpe. A ti no te quema: te lleva cinco casillas adelante, por encima de ellos. | 70 cada chorro, y un segundo sin poder hacer nada. | No es sólido: salen por los aires. |
 | **Luz** | Una vidriera de colores, de pie en el aire, que tiñe el suelo. | Lo que lances a través se parte en tres, uno de cada color. Para lo de ellos, y al tercer golpe se rompe en pedazos. | Cada parte, la mitad del golpe: si aciertas con las tres, vez y media. | Atraviesan el cristal y se cortan: duele más que una pared. |
@@ -218,7 +218,7 @@ Un círculo de alquimia largo en el suelo, y de él sube una reja con cinco pinc
 - **Con las velas,** las cinco cuentan entre las ocho llamas que puedes tener.
 - **La reja atrae los rayos,** como todo el metal.
 
-### Planta, en qué planta se convierte (propuesta, sin aprobar)
+### Planta, en qué planta se convierte (aprobado por el dueño, 28 de diciembre)
 
 ![El muro de planta](muro-planta.png)
 
@@ -233,10 +233,10 @@ Un seto espeso de espinos, que está vivo y no para de crecer.
 | Lanzas | El seto | Qué hace | Daño |
 |---|---|---|---|
 | Fuego | Piñas de incendio | Arde entero, y las piñas revientan: brasas que caen sobre ellos. | 60 en el sitio y 40 cada piña, cinco; arden. El seto se acaba en dos segundos |
-| Agua | Estirón | Crece de golpe a ocho casillas, y se curva para encerrarlos. | 30 por segundo a los agarrados; los de dentro tienen que romperlo o esperar |
+| Agua | Atrapamoscas | Bebe, y le salen tres bocas que muerden a quien se acerque. | 60 cada mordisco, uno por segundo cada boca |
 | Tierra | Bosque de piedra | Se petrifica. Nada lo rompe, y los agarrados no salen hasta el final. | 30 por segundo, el resto del tiempo; estamparse, como contra una pared maciza |
 | Viento | Hojas cortantes | Se queda pelado: todas las hojas salen volando y cortan. | 80, en abanico, a cinco casillas. Ya no tapa los disparos |
-| Rayo | Atrapamoscas | Le salen tres bocas que muerden a quien se acerque. | 60 cada mordisco, uno por segundo cada boca |
+| Rayo | Espasmo | La corriente lo retuerce: se cierra de golpe sobre ellos, y da calambre. | 70 al cerrarse, y luego 40 cada vez que lo toquen desde dentro; tienen que romperlo o esperar |
 | Acero | Bambú de acero | Del suelo, delante del seto, salen cañas afiladas como lanzas. | 100 a los que estén a dos casillas |
 | Planta | Seto andante | Saca las raíces del suelo y echa a andar hacia ellos. | 30 por segundo a los que va agarrando |
 | Hielo | Rosas de hielo | Se llena de rosas heladas: a quien agarra, lo congela. | 40, y congelados segundo y medio |
@@ -245,13 +245,49 @@ Un seto espeso de espinos, que está vivo y no para de crecer.
 | Luz | Girasoles | Cinco girasoles que se giran hacia ellos y disparan luz. | 50 por segundo entre las cinco, a siete casillas |
 | Oscuridad | Mandrágoras | Asoman la cabeza y gritan: los de cerca echan a correr. | 60, y dos segundos huyendo; una vez cada seis segundos, como la ola |
 
-- **De verdad pasa:** hay piñas que solo se abren con un incendio; la madera se vuelve piedra con el tiempo; la venus atrapamoscas cierra la boca con una chispa eléctrica; hay cactus cuyas bolas se le enganchan a quien pasa cerca; los girasoles jóvenes siguen al sol; y de la mandrágora se contaba que gritaba al arrancarla.
+- **De verdad pasa:** hay piñas que solo se abren con un incendio; la madera se vuelve piedra con el tiempo; la venus atrapamoscas crece en sitios encharcados, y come bichos porque ahí la tierra no alimenta; las plantas también se mueven con pequeñas corrientes eléctricas; hay cactus cuyas bolas se le enganchan a quien pasa cerca; los girasoles jóvenes siguen al sol; y de la mandrágora se contaba que gritaba al arrancarla.
 - **En qué se distingue:** los demás hacen algo con tu hechizo; este se lo come y cambia él. Es el único vivo: crece, muerde, anda y mira.
+- **El rayo y el agua, al revés de como estaban** (dueño): la corriente fuerza al seto a moverse, como a un músculo, y es el agua la que hace crecer algo.
 - **El que anda** va a la mitad del paso de una persona, hacia el enemigo más cercano, y no se sube a sitios ni cruza agua o lava. Los que agarra se quedan atrás cuando los suelta.
 - **El fuego de ellos también lo quema,** y entonces las brasas te dan a ti.
 - **A élites,** agarrados la mitad. A los jefes no los agarra: lo rompen, y se llevan el daño.
 
-### En los otros cinco (propuesta, sin aprobar)
+### Hielo, el espejo que guarda tus hechizos (propuesta, sin aprobar)
+
+![El muro de hielo](muro-hielo.png)
+
+Una pared de hielo pulida como un espejo.
+
+- **Lo que ellos te tiran rebota** y vuelve hacia ellos.
+- **Lo que tú le lanzas se queda congelado dentro,** y se ve: una llama quieta, un rayo a medio caer. Caben tres hechizos.
+- **Pulsas otra vez y revienta:** los trozos salen hacia ellos, 60 de daño a cuatro casillas, y detrás salen todos tus hechizos a la vez.
+- **Si no pulsas, revienta solo** a los seis segundos. Aguanta cuatro golpes; si lo rompen ellos, lo que llevaba dentro les sale igual.
+- **Si estrellas a uno contra él,** como contra una pared, y luego sale patinando. Cuenta como un golpe.
+
+**La regla:** cada hechizo sale con el golpe entero y mezclado con hielo:
+
+| Guardas | Sale | Qué hace | Daño además del hechizo |
+|---|---|---|---|
+| Fuego | Fuego azul | Arde frío: les quema, y mientras arden van a la mitad. | Lo que queme, como siempre |
+| Agua | Granizada | Sube y cae hecha granizo gordo sobre todos los de esa zona. | 30 cada piedra, cinco |
+| Tierra | Roca patinadora | Helada, no se para: resbala y se lleva a todos hasta topar con algo. | Entero a cada uno, y un choque medio al parar; once casillas como mucho |
+| Viento | Viento polar | Por donde pasa, el suelo se hiela y ellos patinan. | Patinan tres segundos, como en la trampa |
+| Rayo | Rayo tieso | Se queda congelado en el aire. Quien lo toque se lleva la descarga. | 60 a quien lo toque, tres segundos |
+| Acero | Espejo roto | Tres cuchillas de espejo que rebotan de uno a otro. | 40 cada rebote, tres por cuchilla |
+| Planta | Árbol de cristal | Crece un árbol helado que deja caer carámbanos. | 50 cada carámbano, a quien pase por debajo, cuatro segundos |
+| Hielo | Iceberg | Sale de debajo del suelo, los lanza hacia arriba y se queda ahí. | 80, y queda tres segundos como pared |
+| Arena | Suelo helado | Se les endurece la tierra alrededor de los pies: no pueden andar. | Dos segundos sin andar; pueden atacar |
+| Vapor | Niebla helada | Los cubre de escarcha: cada vez más lentos, hasta congelarse. | 15 por segundo; al tercero, congelados segundo y medio |
+| Luz | Diamante | La luz rebota por dentro y sale en rayos hacia todas partes. | 25 cada rayo, ocho; de cerca, a uno grande le dan varios |
+| Oscuridad | Reflejos | Del espejo salen los reflejos de ellos, y los atacan. | 25 por segundo cada reflejo, cuatro segundos |
+
+- **En qué se distingue:** los demás hacen algo con un hechizo; este junta hasta tres y los suelta de golpe. Es para prepararte: un jefe que va a quedar vulnerable, una puerta por la que van a entrar. La reja de acero solo recuerda el último, y no lo guarda: cambia sus pinchos.
+- **No multiplica nada:** cada hechizo te ha costado su maná y su tiempo. Lo que ganas es soltarlos juntos.
+- **Vale para lo que viaja:** orbe, lanza, ola, cadena. La canalización y el haz lo llenan si los mantienes un segundo.
+- **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: guarda lo tuyo.
+- **Los reflejos** salen de los que tenga delante el espejo, tres como mucho, y se deshacen a los cuatro segundos. De un jefe no sale.
+
+### En los otros cuatro (propuesta, sin aprobar)
 
 **Los que se cruzan, con una sola regla cada uno:**
 
@@ -267,13 +303,10 @@ Un seto espeso de espinos, que está vivo y no para de crecer.
 |---|---|---|
 | **Arena** | Fuego | Se vuelve cristal: ya no crece ni se viene encima, pero estrellarse contra él corta. |
 | | Agua | Barro: al venirse encima los deja enterrados el doble. |
-| **Hielo** | Fuego | Se derrite y deja un charco. Lo demás rebota, como estaba. |
 
 ### Los demás
 
 - **Fuego y luz mejoran lo que pasa a través,** y el haz de viento también. No se suman: cuenta el mayor.
-- **Hielo:** lo que rebota puede darles a ellos, pero lo tuyo nunca te hace daño a ti. Cada disparo rebota una vez en el muro.
-- **El haz de hielo ya deja una barrera** que encierra a quien pille y revienta. Esta no encierra a nadie: es un espejo.
 - **En la tabla de `choques.md`:** fuego quema; acero, planta y luz cortan o pinchan; tierra y hielo, pared; arena, blando.
 - **Oscuridad:** no se puede abrir la segunda raja en una pared ni al otro lado de un barranco. Cada uno la cruza una vez cada dos segundos, para que nadie se quede dando vueltas.
 - **A élites,** el agarre, el agua y la valla les duran la mitad. **A los jefes,** según `choques.md`.
