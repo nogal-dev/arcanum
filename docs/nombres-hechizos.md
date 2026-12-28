@@ -167,6 +167,23 @@ Efectos en `orbitas.md`. Elegidos el 28 de diciembre, sin montar.
 | Arena | Arenas del tiempo | Sands of Time |
 | Vapor | Nebulosa | Nebula |
 
+### Ola: un frente ancho que avanza
+
+Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Desfiladero ardiente | Burning Gorge |
+| Agua | Corcel de espuma | Steed of Foam |
+| Tierra | Estampida de rocas | Rock Stampede |
+| Viento | Vendaval domado | Tamed Gale |
+| Relámpago | Marcha del trueno | March of Thunder |
+| Acero | Guadaña del verdugo | Executioner's Scythe |
+| Planta | Zarza rodante | Rolling Bramble |
+| Escarcha | Avalancha | Avalanche |
+| Arena | Duna peregrina | Pilgrim Dune |
+| Vapor | Niebla cómplice | Accomplice Fog |
+
 ## La recámara
 
 Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
@@ -226,26 +243,26 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Lunas de nieve | Carrusel de nieve |
 | Espiral de bruma | Nebulosa |
 | Séquito de nubes | Nebulosa |
+| Marea de fuego | Desfiladero ardiente |
+| Maremoto | Corcel de espuma |
+| Alud de rocas | Estampida de rocas |
+| Corrimiento de tierras | Estampida de rocas |
+| Galerna | Vendaval domado |
+| Frente de tormenta | Marcha del trueno |
+| Segadora | Guadaña del verdugo |
+| Gran guadaña | Guadaña del verdugo |
+| Estepicursor | Zarza rodante |
+| Bosque en marcha | Zarza rodante |
+| Alud blanco | Avalancha |
+| Nieve virgen | Avalancha |
+| Lomo del desierto | Duna peregrina |
+| Simún | Duna peregrina |
+| Banco de niebla | Niebla cómplice |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
 
 **No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Ola: un arco ancho que avanza
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | Marea de fuego | Tide of Fire |
-| Agua | Maremoto | Tidal Wave |
-| Tierra | Corrimiento de tierras | Landslide |
-| Viento | Galerna | Squall |
-| Relámpago | Frente de tormenta | Storm Front |
-| Acero | Gran guadaña | Great Scythe |
-| Planta | Bosque en marcha | Marching Wood |
-| Escarcha | Avalancha | Avalanche |
-| Arena | Simún | Simoom |
-| Vapor | Banco de niebla | Fog Bank |
 
 ### Rayo: una línea continua hacia donde apuntas
 

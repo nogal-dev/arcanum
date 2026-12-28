@@ -1,6 +1,6 @@
 # Las olas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** Los nombres, propuestos abajo.
+**Efectos aprobados por el dueño, sin montar.** Los nombres, también, abajo.
 
 ![Boceto](olas.png)
 
@@ -37,17 +37,19 @@ En la ola, lo que cambia es **qué pasa con el terreno por donde avanza:** qué 
 - **Fuego:** la lanza deja fuego en el centro; esta, en los lados.
 - **Mejoras que chocan:** «Momentum» (arrastra) con el agua, «Tsunami» (crece) con la tierra, «Rebound» con el viento y la planta, «Crash» con la planta. Para el repaso de las maestrías.
 
-## Nombres (propuesta)
+## Nombres
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Desfiladero ardiente | Burning Gorge | Marea de fuego |
-| Agua | Corcel de espuma | Steed of Foam | Maremoto |
-| Tierra | Estampida de rocas | Rock Stampede | Alud de rocas |
-| Viento | Vendaval domado | Tamed Gale | Galerna |
-| Relámpago | Marcha del trueno | March of Thunder | Frente de tormenta |
-| Acero | Guadaña del verdugo | Executioner's Scythe | Segadora |
-| Planta | Zarza rodante | Rolling Bramble | Estepicursor |
-| Escarcha | Avalancha | Avalanche | Alud blanco |
-| Arena | Duna peregrina | Pilgrim Dune | Duna alzada, de la recámara |
-| Vapor | Niebla cómplice | Accomplice Fog | Banco de niebla |
+Elegidos por el dueño el 28 de diciembre.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Desfiladero ardiente | Burning Gorge |
+| Agua | Corcel de espuma | Steed of Foam |
+| Tierra | Estampida de rocas | Rock Stampede |
+| Viento | Vendaval domado | Tamed Gale |
+| Relámpago | Marcha del trueno | March of Thunder |
+| Acero | Guadaña del verdugo | Executioner's Scythe |
+| Planta | Zarza rodante | Rolling Bramble |
+| Escarcha | Avalancha | Avalanche |
+| Arena | Duna peregrina | Pilgrim Dune |
+| Vapor | Niebla cómplice | Accomplice Fog |
