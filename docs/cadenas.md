@@ -1,6 +1,6 @@
-# Las cadenas, elemento por elemento (propuesta de Claude, 28 de diciembre)
+# Las cadenas, elemento por elemento (28 de diciembre)
 
-**Sin aprobar ni montar.** Los nombres vienen después de los efectos.
+**Efectos aprobados por el dueño, sin montar.** Los nombres, propuestos abajo.
 
 ![Boceto](cadenas.png)
 
@@ -17,7 +17,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 | Elemento | Qué hace | Daño | Si solo hay uno |
 |---|---|---|---|
 | **Fuego** | Salta dejando una mecha encendida en el suelo. Donde acaba, estalla. | 45 a cada uno, y el estallido 90, más 20 por salto. | Le da y le estalla encima. |
-| **Agua** | Una ola que se lleva a cada uno hasta el siguiente. Acaban todos en un montón. | 55 a cada uno, y 30 al chocar juntos. | Lo arrastra hacia donde apuntas. |
+| **Agua** | Una ola que golpea a uno y lo empuja hasta el siguiente, y a los dos hasta el tercero. Acaban en un montón. | 55 a cada uno, y 30 al chocar juntos. | Lo empuja hacia atrás, y contra una pared se estrella. |
 | **Tierra** | Un pedrusco que se parte con cada golpe: uno, dos, cuatro trozos. | 110 el primero, 60 los dos siguientes, 30 los demás. | Se lleva los 110, y los trozos salen volando. |
 | **Viento** | Un bumerán: vuelve a tu mano. Si lo coges a tiempo, sale otra vez gratis. | 45 a cada uno al pasar. Hasta tres vueltas. | Va y viene: hasta tres golpes. |
 | **Relámpago** | El que más salta: ocho veces, y puede volver a uno que ya tocó. | 45 por salto, tres como mucho al mismo. | Una descarga de 100. |
@@ -32,8 +32,25 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 - **Viento, cogerlo a tiempo:** pulsar otra vez cuando llega a ti, con un margen generoso para el mando. Si no lo coges, se deshace y no pierdes nada. Es la misma tecla: no puede salir otra cadena mientras vuela.
 - **Acero, tirar:** la cadena aguanta clavada tres segundos; si no tiras, se arranca sola y hace la mitad. El libro se cierra de golpe al tirar. No los mueve ni los sujeta: el acero es daño.
 - **Arena y el hierro de marcar** (artefacto) se parecen. El hierro dura ocho segundos con dos criaturas; esto es **un solo golpe** de cada una. A los jefes los hace fallar, no pegar a otro.
-- **Agua:** a élites los arrastra la mitad; a jefes, según `choques.md`. Si alguien no se puede mover, la ola sigue sin llevárselo.
+- **Agua, hacia dónde va:** sola, siempre hacia el siguiente enemigo (dueño). Tú solo eliges al primero; pulsar otra vez lanza otra ola. Con uno solo, lo aleja de ti unos dos pasos: choque medio (5 %). El golpe entre ellos ya son los 30: no se suma el de `choques.md`. A élites los arrastra la mitad; a jefes, según `choques.md`. Si alguien no se puede mover, la ola sigue sin llevárselo.
 - **Planta:** a un mismo enemigo solo se le agarra una hiedra a la vez. No es como las semillas de «Malas hierbas»: aquellas las siembras tú y revientan; esta va por su cuenta.
 - **Relámpago** ya tiene una canalización que reparte entre varios sujetos: aquella los retiene; esta corre.
 - **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
 - **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.
+
+## Nombres (propuesta)
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Reguero de pólvora | Powder Trail | Mecha viva |
+| Agua | Golpe de mar | Breaker | Resaca, de la recámara |
+| Tierra | Canto rodado | Rolling Stone | Piedra partida |
+| Viento | Media luna | Half Moon | Viento errante |
+| Relámpago | Relámpago en cadena | Chain Lightning | Relámpago inquieto |
+| Acero | Cadena de púas | Barbed Chain | Eslabones de acero |
+| Planta | Hiedra sedienta | Thirsty Ivy | Raíz viajera |
+| Escarcha | Frío contagioso | Catching Cold | Escalofrío |
+| Arena | Espejismo | Mirage | Falso reflejo |
+| Vapor | Punto de ebullición | Boiling Point | Fuga de vapor |
+
+**Media luna** pide que el bumerán se vea así: una hoja curva de viento que gira. «Resaca» ya es una mejora de agua: si se usa, hay que cambiar una de las dos.

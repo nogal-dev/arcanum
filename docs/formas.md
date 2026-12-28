@@ -17,7 +17,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Forma | De qué sale | Efectos | Nombres | Montada |
 |---|---|---|---|---|
 | Trampa | Orbe + nova | Sí (`trampas.md`) | Sí, sin poner en el juego | Sí (v0.162) |
-| Cadena | Orbe + lanza | Propuestos (`cadenas.md`) | No | No |
+| Cadena | Orbe + lanza | Sí (`cadenas.md`) | Propuestos | No |
 | Órbita | Orbe + canalización | Solo acero: espadas que giran y salen | No | No |
 | Ola | Lanza + nova | No | No | No |
 | Rayo | Lanza + canalización | No | No | No |
