@@ -31,7 +31,7 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**); con la misma regla se ha cambiado la nova de luz. Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**). Los dos escudos, con los cambios del dueño: daño por rayo en el de luz, y en el de oscuridad te protege tu sombra y no la del enemigo, porque así también para proyectiles. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
 
 ## Orbe, lanza y escudo
 
@@ -51,7 +51,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 
 | Forma | Elemento | Qué hace | Daño |
 |---|---|---|---|
-| **Nova** | Luz | Un anillo de luz. Cada enemigo al que da y cada llama que toca abren otro anillo más pequeño, y así salta de unos a otros. | 70, y 35 los pequeños. A cada enemigo, dos golpes como mucho. |
+| **Nova** | Luz | Un faro (idea del dueño): dos haces, uno a cada lado, que dan una vuelta entera en ocho décimas. Cada llama que tocan gira también, como un faro pequeño. | 45 por pasada, y pasan dos: 90. Los faros pequeños, 20. |
 | **Nova** | Oscuridad | Se hace de noche a tu alrededor. Las sombras de todos se levantan a la vez y les dan un zarpazo. | 75. Cuenta como dos golpes para la sombra. |
 | **Canalización** | Luz | Un rayo de sol, y cada llama le suma el suyo: todos van al punto donde apuntas, como con una lupa. | 50 por segundo, y 12 más por cada llama. |
 | **Canalización** | Oscuridad | Le tiras de la sombra hasta arrancársela, en dos segundos y medio. Entonces es tuya, y lucha a tu lado diez segundos. | 60 por segundo. Una arrancada a la vez. |
@@ -64,6 +64,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 | **Ola** | Luz | Un amanecer que nace a tu espalda. Al pasar por ti y los tuyos, os cura y os quita lo malo; luego sigue hacia ellos. | 80. Cura un 5 %, y apaga fuego, hielo o lentitud. |
 | **Ola** | Oscuridad | Una noche que avanza pegada al suelo. A quien cubre le entra el miedo, y sale corriendo lejos de ti. | 65, y dos segundos huyendo. |
 
+- **Nova de luz:** empieza hacia donde apuntas, así que el primero en llevarse el golpe lo eliges tú. Los haces llegan la mitad más lejos que las otras novas y se mueven contigo si andas. Los cortan las paredes y las rocas: detrás hay sombra, y ahí no dan.
 - **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
 - **Canalización de oscuridad:** a un jefe no se le arranca la sombra; se le levanta. Con las tres sombras normales no cuenta: la arrancada va aparte.
 - **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
