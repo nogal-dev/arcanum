@@ -14,6 +14,21 @@ De tu mano salen raíces que se van extendiendo y encogiendo por el suelo. Cogen
 
 Propuesta de detalle: mantienes, y las raíces buscan solas a los que haya delante, hasta cuatro. Al soltar, salen volando hacia donde apuntas y chocan con lo que haya. A un jefe no lo levantan: lo aprietan y le hacen más daño.
 
+## El segundo (del dueño): el círculo de runas
+
+**Fuego.** Un círculo de runas que se va dibujando en el suelo, donde quepa un buen grupo. Tarda unos dos segundos y medio en cerrarse, así que tienes que apañártelas para que sigan dentro, con otro hechizo o como sea. Al cerrarse sale una columna de fuego hacia arriba, a una presión enorme.
+
+Repasados los nueve de fuego que hay: ninguno lo hace. El más cercano es la trampa (Volcán durmiente), que es pequeña, espera a que la pisen y hace 110.
+
+Propuesta de detalle, por hablar:
+
+- **Lo pones donde apuntas,** hasta a ocho casillas. Mide seis de lado a lado.
+- **Se cierra solo.** No hay que mantenerlo: necesitas las manos libres para retenerlos.
+- **Las runas se encienden una a una,** cada vez más deprisa y con un sonido más agudo, para saber cuánto falta sin mirarlo.
+- **240 a todos los de dentro,** el golpe suelto más grande de fuego. Es más que cualquiera de los tuyos, pero avisa, tarda y se puede fallar entero. Doce segundos hasta poder repetirlo.
+- **Las criaturas no lo entienden y se quedan; la gente sí,** y sale corriendo del círculo. A los forajidos hay que sujetarlos.
+- **Una mejora posible:** cada hechizo de fuego que caiga dentro enciende una runa más, y se cierra antes.
+
 ## Cómo funcionan
 
 1. **Ocupan un hueco de los cuatro,** como cualquier hechizo.
