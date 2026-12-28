@@ -1,19 +1,51 @@
 # Tus dos pueblos: el primer nivel (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. Los dos edificios que se pagan, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
-![El primer día](zonas/pueblos-primer-dia.jpg)
+![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
+
+## Cómo va el primer nivel (del dueño, 28 de diciembre)
+
+**Del dueño:**
+
+- **Al principio, el único edificio es tu casa.** Ya está hecha: descansas, duermes y desde ella encargas las mejoras.
+- **Solo oro, sin materiales.** Aún no has llegado a tener ninguno. Se reutiliza lo que queda: las ruinas, las tiendas. Como mucho, hace falta la persona que va a ocupar el edificio.
+- **No hay nada que elegir en las obras.** Son dos y siempre las mismas: la curandera y otra.
+- **Solo se paga por lo que te da algo.** Las casas de la gente no se pagan.
+- **Con los dos edificios y las tareas básicas hechas** llega la misión que lo sube de nivel.
+
+**Los dos edificios** (propuesta de Claude, sin aprobar; precios a ojo):
+
+| | Refugio (luz) | Escondite (oscuridad) |
+|---|---|---|
+| Tu casa | La casa grande | La tienda de quien mandaba |
+| **La curandera,** 60 coronas | **La casa de Vesna,** entre cuatro paredes viejas. Las camas se hacen con las puertas de las cuadras | **La casa de Elke:** el carro jaula, con un toldo. «Los barrotes, fuera. Lo primero» |
+| **El otro,** 100 coronas | **La cocina de Marga,** en las paredes junto a la casa grande. La mesa larga es la barrera del peaje | **La tienda de Cora:** los baúles de los soldados, con sus capas |
+
+- **La curandera** te rellena, una vez al día, las pociones flojas que te falten. También cuida a quien vaya contigo: si cae y vuelve herido, no pierdes los días que habías pagado.
+- **La cocina:** un plato al día, y sales con 20 más de vida máxima hasta que vuelvas a dormir. No repite la sopa de La Calma ni lo caliente de la cantera, que enseñan.
+- **Los disfraces:** con una capa de la Orden, una vez al día entras donde te temen y compras, duermes en la posada y los guardias no te echan. Se acaba si haces algo malo con ella puesta, y no engaña a quien te conoce por tu nombre.
+- **Quienes los ocupan ya están allí,** así que nunca te quedas atascado. Si Vesna va en tu grupo, la casa sigue siendo suya y atiende cuando estáis en el pueblo.
+- **Se encargan en la mesa del plano,** en el orden que quieras, y los ves hechos al volver de tu siguiente salida.
+
+**El orden:**
+
+1. Lo capturas. Tienes tu casa.
+2. Las tareas básicas. **Refugio:** qué pasa con Jonas y abrir el camino. **Escondite:** esconder la entrada, el campamento falso y qué pasa con Edwin.
+3. Los dos edificios. Se pueden pagar desde el primer día, a la vez que lo anterior.
+4. Eliges a tu segundo al mando.
+5. La noche que lo sube de nivel.
+
+**Lo que no hace falta para subir:** el libro de ventas, la lista de sospechosos y quien quiera venir a vivir.
 
 ## Lo que comparten
 
-- **Tu cama y una mesa con el plano,** donde eliges lo siguiente.
 - **El nombre lo pones tú.**
-- **Alguien que cura.**
-- **Una decisión sobre un enemigo que se ha quedado.**
+- **Una decisión sobre un enemigo que se ha quedado.** Es de la historia, no de las obras.
 - **Una lista con nombres,** que te manda por el mundo a buscar a tus vecinos.
-- **Una primera obra con tu magia.**
+- **Una primera obra con tu magia,** que no cuesta oro.
+- **Dónde duerme la gente:** en el Refugio, bajo toldos entre las paredes viejas; en el Escondite, en las tiendas que quedan. Se apañan solos.
 - **Todavía no hay** tienda, campo de entrenamiento ni muralla.
-- **Se sube de nivel por una noche,** no por contar casas.
 
 ## Tu segundo al mando (idea del dueño, 28 de diciembre)
 
@@ -52,12 +84,8 @@
    - **Se quedan:** trabajan, y en el primer asalto saben por dónde vendrá el jefe. Uno de los que estuvo preso se marcha por no cruzárselos.
    - **Se van:** el pueblo respira, y a uno te lo encuentras luego con el jefe.
    - **A la guardia de la capital:** cobras, y Tilly se queda sola con Marga.
-2. **El hoyo de las subastas.** Se decide entre todos, y no están de acuerdo: Marga quiere taparlo, y uno de los que vendieron ahí quiere que se vea siempre.
-   - **Un estanque.**
-   - **Un huerto.**
-   - **Un corro:** los escalones se quedan, y es donde el pueblo se sienta a hablar.
-3. **El libro de ventas** (vista de frente). Está en la casa grande: a quién vendieron, cuándo y por cuánto. Las señas del comprador están en clave. **Cada nombre es alguien a quien buscar,** poco a poco y por todo el mundo. Unos vuelven a casa, otros se vienen aquí, y de alguno solo encuentras dónde está enterrado. El jefe apuntaba al lado lo que sabía hacer cada uno.
-4. **Abrir el camino,** tu primera obra. Es el derrumbe que cortó el camino de la piedra hace veinte años, al sur de la zona, junto al borde con la cantera (`zonas/camino-derrumbe.jpg`). Desde entonces no pasan carros, y por eso se murió el pueblo. Lo quitas tú:
+2. **El libro de ventas** (vista de frente). Está en la casa grande: a quién vendieron, cuándo y por cuánto. Las señas del comprador están en clave. **Cada nombre es alguien a quien buscar,** poco a poco y por todo el mundo. Unos vuelven a casa, otros se vienen aquí, y de alguno solo encuentras dónde está enterrado. El jefe apuntaba al lado lo que sabía hacer cada uno.
+3. **Abrir el camino,** tu primera obra. Es el derrumbe que cortó el camino de la piedra hace veinte años, al sur de la zona, junto al borde con la cantera (`zonas/camino-derrumbe.jpg`). Desde entonces no pasan carros, y por eso se murió el pueblo. Lo quitas tú:
    - **Tierra** aparta los bloques enteros.
    - **Rayo** lo deja en grava.
    - **Acero** lo parte con cuñas.
@@ -74,7 +102,7 @@
 
 ### La primera noche llena
 
-Con el camino abierto, una tarde paran seis carros a la vez. Es la primera noche en veinte años en que faltan camas. Marga saca los platos de la casa de postas, que tenía enterrados. Hay que acomodar a todos, y uno de los carreteros no pregunta por la cena: **pregunta cuántos sois.**
+Con el camino abierto, una tarde paran seis carros a la vez. Es la primera noche en veinte años en que faltan camas. Marga saca los platos de la casa de postas, que tenía enterrados, y estrena la cocina. Hay que acomodar a todos, y uno de los carreteros no pregunta por la cena: **pregunta cuántos sois.**
 
 - **Si te das cuenta,** lo sigues hasta el camino y descubres que cuenta para el jefe. El primer asalto viene con menos gente, o por donde tú quieras.
 - **Si no,** el jefe sabe por dónde flojeáis.
@@ -132,6 +160,12 @@ A la mañana siguiente Oswin clava el primer poste de una casa. **Es una Guarida
 | Tu casa | La casa grande con el tejado arreglado | La sala en la roca |
 | Quién llega | Dunstan, con la piedra; Odo, con la tienda | Los que echaron de la Orden; más nombres de la lista |
 | Acaba con | El primer asalto: vuelve el jefe, por el norte | El primer asalto: una patrulla que sí encuentra la entrada |
+
+**El hoyo de las subastas,** que en el primer nivel se queda como estaba (pasa aquí porque es una obra en la que se elige). Marga quiere taparlo, y uno de los que vendieron ahí quiere que se vea siempre:
+
+- **Un estanque.**
+- **Un huerto.**
+- **Un corro:** los escalones se quedan, y es donde el pueblo se sienta a hablar.
 
 ## Comprobado
 
