@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.162: las diez trampas
+
+**Qué trae:** cada elemento tiene su trampa, con los daños y los tiempos que aprobaste. Se arma, se asienta con un golpe seco, se queda quieta y salta.
+
+**Para verlo:** lanza la trampa con cada elemento; la página del hechizo dice lo que hace. Las de los enemigos se ven igual, con el borde rojo.
+
+**Lo que decidí yo:** el agua también arrastra (y golpea) a los que estaban justo fuera del borde, un cuarto más allá. Con «Afterburst», la segunda vez hace la mitad de daño y sujeta la mitad de tiempo, y salta cuando la primera ha acabado lo suyo. Una trampa al acecho también se arma antes de poder saltar; antes estaba lista al instante. Las trampas de los enemigos solo pegan una vez, como hasta ahora: ni te retienen ni te lanzan. A los jefes no los levanta ninguna. En el hielo, un empujón los lleva mucho más lejos.
+
+**Lo que me deja dudas:** la roca de tierra tapa bastante a quien esté encima; y las trampas aguantan mejor a un grupo que antes, así que puede que alguna pelea salga más fácil.
+
+**Queda por hacer:** las demás formas con efectos. Que las trampas de un jefe te hagan a ti algo más que daño, si lo quieres.
+
 ## v0.161: las criaturas de la marisma
 
 **Qué trae:** el Fuego fatuo, el Acechador y el Arquero de escarcha con sus dibujos, y el cepo que se abre en el suelo bajo tus pies.

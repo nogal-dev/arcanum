@@ -340,6 +340,8 @@ Element milestones are written as effects that run when a spell of any form hits
 
 **The marsh's creatures (v0.161).** The mist wisp is a hand of mist that swings a lantern: it draws it back, throws you the light inside and has to wait for it to fill again. The bog lurker is a plant with teeth: as its mouth opens, a bigger one opens in the ground under you, teeth first, and shuts a second later; walk and it has you, dash and you are out. The frost archer lifts her bow, nocks, draws and lets go, and her arrow flies along the line, on to the ground behind you or to pieces on your shield.
 
+**The ten traps (v0.162).** Every element's trap is its own now. It sets itself, settles with a jolt that lights its edge, keeps still, and only then springs. Fire flares up and throws embers that burn whoever was just outside. Water sinks and closes like a drop in a glass, dragging everybody in, and shoots up. Earth's rock throws them into the air and they land stunned; wind lifts them, turns them round once and flings each one a different way, worse if there is a wall. Lightning is a cage where they can neither walk nor attack; plant holds them longer, but they do attack; frost is a sheet of ice where they can't stop or turn; sand swallows them slowly; steel strikes hardest whoever is in the middle; steam leaves a cloud where they hit less hard. A creature's trap has a red edge, so you always know whose it is.
+
 ## Credits
 
 - Element, form and spell icons in the Godot version: our own, drawn with the Dungeon Cartographer.

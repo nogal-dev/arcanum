@@ -64,6 +64,8 @@ var nat := {"crack": -9.0, "slow": -9.0, "shrink": -9.0, "sweep": -9.0, "stir": 
 var say_text := ""
 var say_t := 0.0
 var rotation_face := PI / 2
+## Held by the roots of a trap until then: it can't walk, but it does attack (Traps).
+var clutched := -9.0
 ## Its last attack: when, for how long it warns, and which way (StoneArt).
 var cast_at := -9.0
 var cast_len := 0.0
@@ -127,6 +129,7 @@ func make_dummy() -> Enemy:
 ## The moving part of updateEnemies: walking, knockback, ice, solids, the zone's edge, lava.
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
+	if not Run.SPRUNG.is_empty() or has_meta("glide"): walk = Traps.underfoot(self, walk, dt)
 	var shove := Vector2(kx, ky) * Natures.swept(self)
 	velocity = walk + shove
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
@@ -151,7 +154,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 		Combat.stun_e(self, HeightData.FALL_STUN)
 		Run.ring(x, y, 24 + 10 * fell, Color("#c8b89a"), .35)
 	# On ice, a push carries a creature far: blow them across the lake.
-	var d2 := exp(-1.3 * dt) if zone.on_ice(position) else decay
+	var d2 := exp(-1.3 * dt) if zone.on_ice(position) or Traps.slippery(self) else decay
 	kx *= d2
 	ky *= d2
 	position = position.clamp(Vector2(r, r), zone.size - Vector2(r, r))
@@ -230,10 +233,10 @@ func _draw_person() -> void:
 	var s := Player.SPR * (1.3 if tier == "elite" else 1.0)
 	var up := Artifacts.lift(self)
 	if up > 0: Shade.disc(self, Vector2(3, 4), r * .9, a)
-	draw_set_transform(Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s)
+	draw_set_transform(Vector2(-4, -26) * up, face + Traps.spin(self) + PI / 2, Vector2.ONE * s)
 	var pic := _picture()
 	draw_texture(pic, Vector2(-71, -72), Color(1, 1, 1, a) if frozen <= 0 else Color(.75, .92, 1, a))
-	Hits.lay(pic, Vector2(-4, -26) * up, face + PI / 2, Vector2.ONE * s, Vector2(71, 72))
+	Hits.lay(pic, Vector2(-4, -26) * up, face + Traps.spin(self) + PI / 2, Vector2.ONE * s, Vector2(71, 72))
 	draw_set_transform(Vector2.ZERO, 0, Vector2.ONE)
 	if yielded == "tied":
 		draw_arc(Vector2.ZERO, r + 2, 0, TAU, 24, Color("#a07a48"), 3, true)

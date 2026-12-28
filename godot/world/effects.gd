@@ -63,11 +63,8 @@ func _ground() -> void:
 		else: _dashed_circle(Vector2(t.x, t.y), t.r, col, 2, 5, 6)
 	for r in Run.TR:
 		if not _on_view(r) or r.get("look", "") == "maw": continue
-		var c := C(r.el)
-		var at := Vector2(r.x, r.y)
-		if r.team == "player" and _tier_of(r) > 0: _dashed_circle(at, r.r, rim(r.el), 4, 3 if r.trap else 7, 7 if r.trap else 5)
-		_dashed_circle(at, r.r, c, 2, 3 if r.trap else 7, 7 if r.trap else 5)
-		draw_circle(at, r.r, Color(c, .25 if r.team == "enemy" else .15))
+		TrapFX.waiting(fx, r, t_now)
+	for w in Run.SPRUNG: if _on_view(w): TrapFX.ground(fx, w, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -172,6 +169,7 @@ func _ground() -> void:
 func _air() -> void:
 	var fx := OrbFX.on(self)
 	for z in Run.ZN: if z.kind in ["dust", "puff"] and _on_view(z): fx.zone(z, Run.time, true)
+	for w in Run.SPRUNG: if _on_view(w): TrapFX.top(fx, w, Run.time)
 	Natures.draw(self)
 	Foretell.draw(self)
 	for w in Run.WV:

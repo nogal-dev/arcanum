@@ -1,6 +1,6 @@
 # Las trampas, elemento por elemento
 
-Hablado con el dueño el 28 de diciembre. **Las trampas no están montadas** (los orbes sí, v0.160). Hoy las diez son un círculo de color que revienta y deja el estado de su elemento. Aquí está lo que hará cada una; de ahí saldrán los dibujos y, al final, los nombres.
+Hablado con el dueño el 28 de diciembre. **Montadas en la v0.162** (`world/traps.gd`, `trap_fx.gd`, `data/trap_data.gd`). Aquí está lo que hace cada una y por qué; faltan los nombres.
 
 Decidido por el dueño: que ninguna sea «una explosión de un color», y que la de planta del mago no sea una boca (el cepo es solo del Acechador del pantano, y cuenta como trampa de planta).
 
@@ -46,7 +46,7 @@ A élites y jefes les afecta menos, como todo control (`CONTROL`). El daño tota
 
 ## Primero se arma y luego salta (dueño, 28 de diciembre)
 
-Nunca todo en un mismo movimiento. Propuesta de tiempos, probada en vídeo con la de tierra:
+Nunca todo en un mismo movimiento. Tiempos aprobados por el dueño, y así están en el juego (el cepo del Acechador sigue en 1,1 s):
 
 1. **Se arma** (0,65 s): las grietas se abren.
 2. **Se asienta** (una décima): un golpe seco, el borde se enciende un instante. Es la señal de que está lista.

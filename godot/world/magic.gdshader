@@ -260,6 +260,93 @@ for (int j = 0; j < 2; j++) {
 return c;
 }
 
+// a trap of water: a still puddle. p: how much of it has come up; thick: how far its middle has sunk
+vec4 pool(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q), a = atan(q.y, q.x);
+	vec2 dir = q / max(d, .001);
+	float R = .95 * p * (.84 + .30 * fbm(dir * 1.5 + seed)) * (1.0 - .22 * thick);
+	vec4 c = vec4(0.0);
+	if (d > R + .035) return c;
+	if (d > R) return vec4(.10, .15, .20, .45);
+	float in_ = d / max(R, .01);
+	c = in_ > .80 ? cb : mix(cb, cc, .55);
+	if (in_ < .55) c = cc;
+	// (sunk, it is a bowl: darker and darker, with the light on its far wall)
+	if (thick > .02) {
+		if (in_ < .75 * thick + .1) c = vec4(cc.rgb * .72, 1.0);
+		if (in_ < .45 * thick) c = vec4(cc.rgb * .45, 1.0);
+		if (abs(in_ - .80 * thick - .08) < .035 && q.y + q.x > -.1) c = ca;
+	}
+	// a ripple now and then, and the sky on it
+	float w = fract(t * .38 + seed);
+	if (thick < .02 && p > .98 && abs(in_ - w) < .018 * (1.2 - w) && fbm(dir * 3.0 + 5.0) > .38) c = mix(cb, ca, .8 - .5 * w);
+	if (in_ < .92 && in_ > .5 && thick < .3 && a < -1.5 && a > -2.5 && abs(in_ - .70 - .06 * sin(a * 7.0 + t)) < .035) c = ca;
+	if (in_ > .955) c = mix(cb, ca, .7);
+	c.a = .9;
+	return c;
+}
+
+// the column of water that shoots up at you, from above: a crown of foam that opens and falls back
+vec4 spout(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	vec2 dir = q / max(d, .001);
+	float up = sin(3.14159 * pow(clamp(p, 0.0, 1.0), .55));
+	float r = .20 + .72 * (1.0 - pow(1.0 - clamp(p * 1.7, 0.0, 1.0), 2.6));
+	float fing = n(dir * 3.2 + seed) * .62 + n(dir * 6.5 + seed + p * 2.0) * .38;
+	float front = r * (.42 + fing * 1.05);
+	float hole = (p - .22) * 1.55 * (.7 + .6 * n(dir * 4.0 + seed + 9.0));
+	vec4 c = vec4(0.0);
+	if (d < front && d > hole) {
+		float k = (d - max(hole, 0.0)) / max(front - max(hole, 0.0), .01);
+		float strand = fbm(vec2(atan(q.y, q.x) * 6.0, d * 3.0 - p * 7.0) + seed);
+		c = k > .80 ? ca : strand > .58 ? mix(cb, ca, .55) : k > .30 ? cb : cc;
+		c.a = .95 * (1.0 - smoothstep(.72, 1.0, p));
+	}
+	// its head, coming up
+	float head = .46 * up * (1.0 - smoothstep(.35, .62, p));
+	float hd = d + (fbm(q * 5.0 + seed + t * 3.0) - .5) * .18;
+	if (hd < head) c = hd < head * .62 ? vec4(1.0) : hd < head * .86 ? ca : cb;
+	return c;
+}
+
+// a trap of frost sprung: flat ice, with its sheen and its veins. p: how much of the ground it has taken; thick: how whole it still is
+vec4 rink(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q), a = atan(q.y, q.x);
+	float f = a / 6.28318 * 17.0 + 8.5;
+	float i = floor(f), u = fract(f);
+	float R = .97 * p * mix(.86 + .14 * h(vec2(i, seed)), .86 + .14 * h(vec2(mod(i + 1.0, 17.0), seed)), u);
+	vec4 c = vec4(0.0);
+	if (d > R) return c;
+	if (thick < 1.0 && fbm(q * 5.0 + seed) > thick * 1.25 - (d / max(R, .01) - .5) * .35) return c;
+	c = vec4(mix(cb.rgb, ca.rgb, .35), .86);
+	if (fbm(q * 2.3 + seed) > .52) c.rgb = mix(cb.rgb, ca.rgb, .12);
+	float s = fract((q.x * .8 + q.y) * 1.15 + fbm(q * 1.4 + seed) * .22 + .1);
+	if (s < .085 || (s > .13 && s < .155)) c = vec4(ca.rgb, .95);
+	float vein = abs(fbm(q * 2.6 + seed + 20.0) - .47);
+	if (vein < .007) c = vec4(mix(cc.rgb, cb.rgb, .25), .95);
+	if (d > R - .030) c = ca;
+	else if (d > R - .055) c = cc;
+	return c;
+}
+
+// a trap of sand: a funnel. p: how open; thick: how far round it has turned
+vec4 pit(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q), a = atan(q.y, q.x);
+	float R = .96 * p * (.92 + .10 * fbm(q / max(d, .001) * 2.0 + seed));
+	vec4 c = vec4(0.0);
+	if (d > R) return c;
+	float in_ = d / max(R, .01);
+	float turn = a + 2.6 * log(in_ + .06) + thick * 25.13274;
+	float arm = fbm(vec2(cos(turn), sin(turn)) * 1.9 + vec2(in_ * 1.6, seed)) + .10 * sin(turn * 3.0);
+	float deep = in_ + (arm - .5) * .42;
+	c = deep > .74 ? ca : deep > .47 ? cb : deep > .22 ? cc : vec4(cc.rgb * .62, 1.0);
+	if (in_ < .10) c = vec4(cc.rgb * .34, 1.0);
+	float g = h(floor(vec2(cos(turn), sin(turn)) * in_ * 26.0));
+	if (g > .90 && in_ > .14) c = g > .96 ? ca : cc;
+	c.a = in_ > .93 ? .55 : .95;
+	return c;
+}
+
 vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
 	if (what == 0) return flame(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 1) return blast(q, p, seed, ca, cb, cc, cr, thick);
@@ -272,6 +359,10 @@ vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec
 	if (what == 8) return boil(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 9) return cloud(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 10) return swirl(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 11) return pool(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 12) return spout(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 13) return rink(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 14) return pit(q, p, seed, ca, cb, cc, cr, thick);
 	return vec4(0.0);
 }
 

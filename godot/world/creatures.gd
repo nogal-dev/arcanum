@@ -107,7 +107,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 			for k in 6:
 				Run.EO.append({"owner": e, "ang": k * PI / 3, "R": 70.0 + (k % 2) * 60, "t": 6.0, "el": a.el, "dmg": dmg * .8, "x": e.x, "y": e.y, "hitAt": -9.0, "near": 9e9})
 		"trap":
-			Run.TR.append({"team": "enemy", "x": P.x, "y": P.y, "t": 1.1, "trap": false, "life": 0.0, "el": a.el, "dmg": dmg * 1.6, "r": 62.0, "mods": null})
+			Run.TR.append({"team": "enemy", "x": P.x, "y": P.y, "t": 1.1 if e.def.id == "lurker" else MagicData.TRAVEL.trapArm, "arm": MagicData.TRAVEL.trapArm, "age": 0.0, "trap": false, "life": 0.0, "el": a.el, "dmg": dmg * 1.6, "r": 62.0, "mods": null})
 			if e.def.id == "lurker": MarshArt.open(Run.TR[-1])
 		"beam":
 			# A long ray that warns, then burns along its line.
@@ -315,7 +315,7 @@ static func update(dt: float, zone: Zone) -> void:
 						mv = way
 						round_ = true
 			elif d < want * .5: mv = -dv / d * .5
-			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
+			e.cd -= dt * (1.0 if f > 0 or (e.clutched > Run.time and e.stun <= 0 and e.frozen <= 0) else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
 			if e.def.id in ["pebble", "wisp"] and d >= reach + 20: e.cd = maxf(e.cd, StoneArt.WIND)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:

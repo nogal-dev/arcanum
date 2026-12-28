@@ -81,7 +81,7 @@ static func draw_it(e: Enemy) -> void:
 	var now := pose(e)
 	var t := pic(id + "-" + now)
 	var k := big(e) * T / float(KINDS[id])
-	var turn := e.rotation_face + PI / 2
+	var turn := e.rotation_face + Traps.spin(e) + PI / 2
 	var way := Vector2.from_angle(e.rotation_face)
 	var size := Vector2.ONE * k
 	var up := Vector2(-4, -26) * Artifacts.lift(e)

@@ -197,5 +197,5 @@ const TRAVEL := {
 	"channel": 1100,
 	"beam": 1600,
 	"chainJump": 0.07,
-	"trapArm": 0.9,
+	"trapArm": 1.15,
 }

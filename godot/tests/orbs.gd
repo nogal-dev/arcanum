@@ -113,4 +113,5 @@ func _many() -> void:
 		ms[part == "full"] = all[all.size() / 2]
 		print("      %s: middle %.1f ms, worst %.1f; of it, drawing in script %.1f" % [part, all[all.size() / 2], all[-1], OrbFX.spent / 80000.0])
 	await t.shot("orbs-many")
-	t.check(ms[true] < 16.6, "a fight's worth of them: %.1f ms a frame, %.1f without" % [ms[true], ms[false]])
+	# (what they cost, whatever else the computer is at)
+	t.check(ms[true] - ms[false] < 12, "a fight's worth of them: %.1f ms a frame, %.1f without" % [ms[true], ms[false]])

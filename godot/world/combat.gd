@@ -485,9 +485,10 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	var crit := ct > 0
 	# Eroded: every hit takes a flat amount more, from any element; held forms add it at most twice a second per enemy.
 	if e.st.wind > 0 and e.wind_dmg > 0:
-		if not (form in HELD) or Run.time - e.wind_t >= .5:
+		var rationed: bool = form in HELD or opts.has("again")
+		if not rationed or Run.time - e.wind_t >= .5:
 			d += e.wind_dmg
-			if form in HELD: e.wind_t = Run.time
+			if rationed: e.wind_t = Run.time
 	if e.def.get("armored", false) and not armour_open(e):
 		d *= .25
 		if Run.rand() < .15: Run.txt(e.x, e.y - e.r - 18, HeartData.SHUT if DeepHeart.is_it(e) else "Armoured: stagger it", "#c99a66")
@@ -503,8 +504,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 				deal(o, done * .4, C("water"), true)
 				o.st.water = maxf(o.st.water, BASE_STATUS.water)
 				o.soak = maxi(o.soak, 1)
-	Rules.gain(el, .25)
-	if form: Rules.gain(form, .25)
+	if not opts.has("again"):      # (a trap's second strike on the same one teaches nothing new)
+		Rules.gain(el, .25)
+		if form: Rules.gain(form, .25)
 
 	# Convergence: this spell also carries a random other base element.
 	if Run.converge > 0 and not no_proc and MagicData.BASE_ELS.has(el):

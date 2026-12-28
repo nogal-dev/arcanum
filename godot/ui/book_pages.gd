@@ -364,7 +364,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 	var m := Rules.mods_for(el, form)
 	var held := MagicData.HELD.has(form)
 	var base: Dictionary = MagicData.FORM_BASE[form]
-	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else MagicData.LANCE_SIG.get(el) if form == "lance" else null
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else MagicData.LANCE_SIG.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else null
 	v.add_child(h3(T("What it does")))
 	var ed: String = T(MagicData.ELEMENTS[el].desc)
 	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))

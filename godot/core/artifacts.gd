@@ -428,7 +428,7 @@ static func aloft(e: Enemy, dt: float, zone: Zone) -> bool:
 static func lift(e: Enemy) -> float:
 	if not e.has_meta("aloft"): return 0.0
 	var a: Array = e.get_meta("aloft")
-	return sin(PI * clampf((Run.time - a[0]) / maxf(.05, a[1] - a[0]), 0, 1))
+	return sin(PI * clampf((Run.time - a[0]) / maxf(.05, a[1] - a[0]), 0, 1)) * (a[2] if a.size() > 2 else 1.0)
 ## (Combat) A master near her only walks slower.
 static func winds(e: Body) -> float:
 	return ArtifactData.WINGS_SLOW if not winged.is_empty() and e is Enemy and e.tier == "boss" and e.position.distance_to(Run.P.position) < ArtifactData.WINGS_FAR else 1.0

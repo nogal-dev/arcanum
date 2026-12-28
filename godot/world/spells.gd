@@ -624,7 +624,8 @@ static func _trap(el: String, base: float, mods: Dictionary, tx: float, ty: floa
 		tm = mods.duplicate()
 		tm.statusDur += 1
 	var place := func(px: float, py: float):
-		Run.TR.append({"team": "player", "x": px, "y": py, "t": 0.0 if trap else MagicData.TRAVEL.trapArm * (.6 if M("trap", "Quick") else 1.0) / (1 + mods.speed), "trap": trap,
+		var arm: float = MagicData.TRAVEL.trapArm * (.6 if M("trap", "Quick") else 1.0) / (1 + mods.speed)
+		Run.TR.append({"team": "player", "x": px, "y": py, "t": 0.0 if trap else arm, "arm": arm, "age": 0.0, "trap": trap,
 			"life": 60.0 if M("trap", "Minefield") else (8.0 if trap else 0.0), "el": el, "dmg": base * k, "r": 70 * (1 + mods.area) * (1.3 if M("trap", "Wide trap") else 1.0), "mods": tm})
 	if n == 1: place.call(x, y)
 	else:
@@ -1150,14 +1151,16 @@ static func update_spells(dt: float) -> void:
 		if p.team == "enemy" and p.life <= 0 and not p.hit.has(P) and p.near < P.r + 34: Combat.dodged(p.el, p.form, false, p.get("who", ""))
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
+	Traps.update(dt)
 	for r in Run.TR:
 		if r.team == "player": Storeys.acting = r.get("storey", -1)
+		r.age = r.get("age", 0.0) + dt
 		if r.trap:
 			r.life -= dt
-			var victim: bool = r.team == "player" and Run.E.any(func(e): return e.hp > 0 and Hits.touch(e, r.x, r.y, r.r * .6) and Storeys.reaches(Storeys.yours_now(), e))
+			var victim: bool = r.team == "player" and Traps.ready(r) and Run.E.any(func(e): return e.hp > 0 and Hits.touch(e, r.x, r.y, r.r * .6) and Storeys.reaches(Storeys.yours_now(), e))
 			if victim and r.t <= 0:
 				r.trap = false
-				r.t = .15
+				r.t = TrapData.TRODDEN
 			elif r.life <= 0:
 				r.trap = false
 				r.t = .01
@@ -1238,20 +1241,15 @@ static func update_spells(dt: float) -> void:
 
 
 static func erupt(r: Dictionary) -> void:
-	if r.get("look", "") != "maw": Run.ring(r.x, r.y, r.r, C(r.el), .4)
-	var mods: Dictionary = r.mods if r.mods != null else ZERO
+	if r.get("look", "") != "maw": Traps.spring(r)
 	if r.team == "player":
 		Sight.noise(Vector2(r.x, r.y), r.el)
 		var got := Run.enemies_near(r.x, r.y, r.r)
-		for e in got: Combat.hit_enemy(e, r.dmg, r.el, mods, {"form": "trap"})
 		if r.dmg > 0: trail(r.el, r.mods, r.x, r.y)
 		if not got.is_empty(): step_by(r.mods, got[0])
 		if M("trap", "Afterburst") and r.dmg > 0:
-			var rr: Dictionary = r.duplicate()
-			rr.dmg = r.dmg * .5
-			Run.after(.45, func():
-				Run.ring(rr.x, rr.y, rr.r, C(rr.el), .3)
-				for e in Run.enemies_near(rr.x, rr.y, rr.r): Combat.hit_enemy(e, rr.dmg, rr.el, mods, {"form": "trap", "no_proc": true}))
+			# (once it has done what it does: Traps)
+			Run.after(TrapData.KINDS[r.el].again, func(): Traps.spring(r, .5))
 		if M("trap", "Chain reaction"):
 			for o in Run.TR:
 				if not is_same(o, r) and o.team == "player" and Vector2(o.x - r.x, o.y - r.y).length() < 140:

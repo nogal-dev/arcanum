@@ -23,6 +23,7 @@ var E: Array = []
 ## Projectiles, traps, waves, ground zones, summons (tornadoes, saplings), enemy telegraphs.
 var PR: Array = []
 var TR: Array = []
+var SPRUNG: Array = []      # (traps that have gone off and are doing what they do: Traps)
 var WV: Array = []
 var ZN: Array = []
 var SU: Array = []
@@ -152,7 +153,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
