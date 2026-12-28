@@ -226,22 +226,22 @@ Efectos en `auras.md`. Los doce elementos a la vez. Elegidos por el dueño el 28
 
 ### Muro: escudo y lanza
 
-Efectos en `muros.md`, aprobados. Ocho nombres elegidos por el dueño el 28 de diciembre; faltan cuatro.
+Efectos en `muros.md`, aprobados. Nombres elegidos por el dueño el 28 de diciembre; falta el de vapor.
 
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Crisol | Crucible |
 | Agua | Mar cautivo | Captive Sea |
-| Tierra | sin decidir: Dedos del coloso, Quinteto de menhires | |
+| Tierra | Dedos del coloso | Fingers of the Colossus |
 | Viento | Puerta del vendaval | Gate of the Gale |
 | Rayo | Cerco voltaico | Voltaic Fence |
 | Acero | Rastrillo de guerra | War Portcullis |
 | Planta | Espesura | Thicket |
 | Hielo | Espejo boreal | Boreal Mirror |
-| Arena | sin decidir: Estatuas efímeras, Despertar de las estatuas, Legión de estatuas | |
-| Vapor | sin decidir: Lluvia imposible, Lluvia de prodigios, Catapulta de nubes | |
+| Arena | Legión de estatuas | Legion of Statues |
+| Vapor | sin decidir: Ascensión, Solfatara, Resoplido del titán | |
 | Luz | Catedral de cristal | Glass Cathedral |
-| Oscuridad | sin decidir: Umbral entre mundos, Grieta entre mundos | |
+| Oscuridad | Umbral entre mundos | Threshold Between Worlds |
 
 ### Luz y oscuridad: en las nueve primeras formas
 
@@ -366,6 +366,12 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Templo sepultado | el muro de arena (no dice lo que hace) |
 | Desfile de estatuas | el muro de arena |
 | Rosetón | Catedral de cristal (al dueño también le gusta) |
+| Quinteto de menhires | Dedos del coloso |
+| Estatuas efímeras | Legión de estatuas |
+| Despertar de las estatuas | Legión de estatuas |
+| Grieta entre mundos | Umbral entre mundos |
+| Cielo desplomado | el muro de vapor (no le convence al dueño) |
+| Lluvia imposible | el muro de vapor (no le convence al dueño) |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
