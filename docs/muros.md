@@ -328,6 +328,7 @@ Una pared de arena suelta, que se hunde donde le dan y vuelve a llenarse.
 
 Cinco agujeros en el suelo que resoplan, cada uno a su ritmo.
 
+- **Cómo se coloca** (aviso del dueño): como los demás muros, los cinco agujeros van en fila **cruzados delante de ti**, de lado a lado, uno por casilla. Nunca uno detrás de otro alejándose de ti. El primer dibujo está visto desde arriba; los demás, de lado, y por eso ahí solo se ve un agujero, el que toca el hechizo.
 - **Quien pisa uno sale volando** y cae de golpe: 70 de daño y un segundo sin poder hacer nada.
 - **A ti no te quema:** te lleva cinco casillas adelante, por encima de lo que haya.
 - **Lo que te disparan también sube,** y pasa por encima de ti.
