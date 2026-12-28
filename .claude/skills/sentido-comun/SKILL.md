@@ -27,6 +27,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 - ¿El tamaño pega con su uso? Un puente enorme en una vereda necesita una razón.
 - ¿Pega con lo de alrededor: viento, calor, altura, agua, criaturas, la zona vecina?
 - ¿El orden en el camino es el orden en que pasaron las cosas?
+- Lo que hay en un sitio (una señal, una nota, un objeto), **¿quién lo puso y cómo pudo llegar hasta ahí?** Y en el dibujo, ¿se ve en qué sitio está?
 
 ## El tiempo
 

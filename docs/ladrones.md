@@ -77,7 +77,9 @@
 
 **Propuesta de Claude:**
 
-| Cómo está la cosa en la mesa | Qué quieren | Si haces lo contrario |
+**En la mesa no está lo que hay que robar** (el dueño lo entendió así por un dibujo mal hecho, 29 de diciembre). El cliente deja en el gremio algo fácil de conseguir que diga de quién se trata: un botón de la casaca del capitán. Lo que hay que traer, la copa de su despacho, lo cuenta quien cuida la mesa. En la casa del otro nadie ha tocado nada.
+
+| Cómo está el botón en la mesa | Qué quieren | Si haces lo contrario |
 |---|---|---|
 | Sobre un paño blanco | Limpio: nadie herido, y a veces que ni se note | Alguien muere: no cobras, y prenden al cliente |
 | Suelta | Como tú veas | No hay contrario. Si muere alguien, lo llevas tú |
