@@ -17,9 +17,9 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Relámpago** | **La corriente se reparte** (dueño): a uno solo lo deja clavado; si se le acerca otro, salta también a él, y entre más se reparte, menos los para. Hasta cuatro en total | De 100 a uno solo a 140 entre cuatro |
 | **Acero** | **Un taladro gigante** (dueño, por *Tengen Toppa*) que crece y gira cada vez más deprisa, y le resquebraja la coraza: recibe cada vez más daño de todo, hasta un 30 % | De 70 a 115, a uno; 150 de golpe al perforar |
 | **Planta** | **Le clavas semillas** mientras aguantas. Al soltar brotan todas: a él y a los de al lado | 55, y otro tanto por cada segundo al soltar |
-| **Escarcha** | **Se va helando:** cada vez más lento, y a los dos segundos se congela mientras sigas, hasta dos segundos más. Si lo dejas, se deshiela al mismo ritmo | 75 |
-| **Arena** | Se vierte en el suelo, también donde no hay nadie: **dibujas una franja** que los frena cuatro segundos | 60 a quien le caiga |
-| **Vapor** | **Te empuja a ti hacia atrás:** atacas mientras te alejas, y dejas vapor en medio. Apuntando hacia atrás, avanzas | 75 |
+| **Escarcha** | Aliento helado. **Se va helando** y a los dos segundos queda congelado; entonces **el frío rebota en él y sale por detrás en abanico**, helando a los que tenga a la espalda | 75, y 35 a cada uno de detrás |
+| **Arena** | Se vierte en el suelo y **dibujas una franja** que los frena. **Si cierras el dibujo, lo de dentro se hunde:** quien esté ahí queda atrapado | 60 a quien le caiga; 40 a cada uno al hundirse |
+| **Vapor** | **Te propulsa hacia atrás,** cada vez más deprisa, como un cohete. Girando la puntería, giras tú. Dejas una nube en la que te pierden de vista | 75, solo de cerca |
 
 ## Mientras sigues apretando
 
@@ -35,7 +35,9 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **Pesan** (aprobado): cada uno después del primero gasta un tercio más de maná, y la punta se mueve algo más despacio.
   - Los élites se sueltan solos al segundo y medio. A las criaturas muy grandes solo les hace daño. A los jefes, según cuál (`choques.md`).
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
-- **Escarcha:** cuando acaba de estar congelado, sigue muy lento y con daño, y no se vuelve a congelar hasta tres segundos después.
+- **Escarcha** (propuesta):
+  - Congelado sigue mientras aprietes, hasta tres segundos. Mientras tanto hace de prisma: tres chorros más flojos salen por detrás de él. A quien den se va helando también, a la mitad de ritmo.
+  - Al deshelarse sigue muy lento, y no se vuelve a congelar hasta tres segundos después. Los élites, la mitad de tiempo; los jefes no se congelan, así que con ellos no hay abanico.
 - **Planta** (propuesta):
   - Cada medio segundo se le clava una semilla, y se le ven los brotes creciendo encima. Caben diez, cinco segundos; después toca soltar.
   - Puedes repartirlas: moviendo el chorro, cada uno lleva las suyas.
@@ -61,7 +63,15 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Clavado no anda, pero si ataca de lejos puede seguir haciéndolo. Los élites no se quedan clavados, solo muy lentos; los jefes, apenas frenados.
   - Si muere el principal, pasa a serlo el más cercano de los enganchados.
   - Contra cuatro no te salva: hay que haberlos frenado antes con otra cosa (dueño). Saltar a más de cuatro queda para la maestría.
-- **Arena y vapor** son constantes de por sí.
+- **Arena** (propuesta):
+  - La franja dura cinco segundos y los deja a la mitad de velocidad.
+  - **Cerrar el dibujo:** da igual la figura, basta con que el final toque el principio, con margen. El suelo de dentro se hunde y los atrapa hasta la cintura dos segundos y medio. No andan, pero al que tengan al lado le pueden pegar. Hay que cerrarlo antes de que se borre el principio, así que no puede ser enorme.
+  - Los élites se hunden un segundo; a los jefes solo los frena. No funciona sobre agua, lava ni donde no hay suelo.
+- **Vapor** (propuesta):
+  - Al primer segundo vas como andando; a los dos, más deprisa que corriendo. Puedes girar mientras vas.
+  - **A toda velocidad, a quien te lleves por delante lo apartas** de un empujón; si da contra algo, choque medio.
+  - El chorro llega poco, unos tres pasos: si te alejas ya no les das. O escapas o quemas.
+  - Tras la nube los enemigos tardan un segundo en volver a encontrarte.
 
 ## Que no repitan
 
@@ -74,9 +84,9 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
 | Relámpago | Salta; se divide | Retiene; más cuantos más | Clava a uno; se reparte entre varios |
 | Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Taladra la coraza |
 | Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
-| Escarcha | Enfría; clava | Resbalan; hielo que revienta | Helada poco a poco |
-| Arena | Polvo; frena doble | Los traga; muro | Pinta el suelo |
-| Vapor | Bocanada; pared | Nube; anillo que avanza | Te mueve a ti |
+| Escarcha | Enfría; clava | Resbalan; hielo que revienta | Congela y el frío sale por detrás |
+| Arena | Polvo; frena doble | Los traga; muro | Dibujas, y si cierras se hunden |
+| Vapor | Bocanada; pared | Nube; anillo que avanza | Te propulsa |
 
 ## Lo que hay que vigilar
 
