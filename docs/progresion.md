@@ -61,6 +61,17 @@
 - **No se ajusta ahora.** Faltan muchas zonas, misiones, encuentros y cazas. Según crezca el mundo, crece el árbol, o hay más cosas en las que gastar la experiencia. No se tocan los premios de las misiones para que cuadre.
 - **De ahí sale una regla** (Claude): los finales de una misma misión dan la misma experiencia, sean buenos o malos. Solo da menos no hacer nada. Si no, quien eligiera un final se quedaría sin llegar al máximo; y aun así tiene que sobrar un poco.
 
+### Sin nivel máximo (dueño, 28 de diciembre)
+
+**No hay tope.** La curva sigue siempre: desde el 20, cinco misiones por nivel, sin fin. Con cada zona que se diseña se vuelve a calcular a qué nivel se llegaría haciéndolo todo, y con el juego acabado se reordena el árbol contando con ese número. El juego de hoy ya funciona así: no tiene tope.
+
+| | Experiencia | Nivel, solo con misiones | Con las criaturas (a ojo, un tercio del total) |
+|---|---|---|---|
+| Lo construido: 45 misiones, contadas todas como normales | 4500 | 17 | 22 |
+| Más lo diseñado: `premios.md` y el bosque de la horca | 7600 | 24 | **32** |
+
+**No cuenta:** Hollowmere, los apuros, los secretos ya construidos y las zonas por diseñar. Los puntos que sobran del árbol se guardan para cuando crezca.
+
 ## El árbol (aprobado en general)
 
 **La regla, del dueño (28 de diciembre):** aprender más rápido no puede ser una rama entera, solo una o dos mejoras fuertes en todo el árbol, para quien las quiera. Si el juego es interesante en todo momento, no hace falta correr hacia el final.
