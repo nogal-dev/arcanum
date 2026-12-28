@@ -1,6 +1,6 @@
-# El bosque de la horca: el sitio, las misiones y los secretos (propuesta de Claude, 28 de diciembre)
+# El bosque de la horca: el sitio, las misiones y los secretos (aprobados por el dueño, 28 de diciembre)
 
-Desarrolla `zona-horca.md`, cuya idea general aprobó el dueño el 28 de diciembre. **Lo de aquí está sin aprobar ni construir.** Nombres y cifras, provisionales. Los premios, en casa.
+Desarrolla `zona-horca.md`, cuya idea general aprobó el dueño el 28 de diciembre. **Aprobado, sin construir.** Nombres y cifras, provisionales. Las piezas para el Cartógrafo: `zonas/pedido-horca.md`.
 
 ![El plano](zonas/horca-plano.png)
 
@@ -196,6 +196,21 @@ Rowan viene cada otoño desde la capital con una piedra tallada en un carrito. E
 - **B. El quinto farol.** Todos los faroles del camino están apagados. Si enciendes uno, se apaga en cuanto te alejas. **Los enciendes en orden y aguantan un poco más cada uno;** con el quinto encendido se ve, dentro del pie, un hueco con lo que dejó el último peregrino. **Te llevas** su insignia, un tesoro que no vale nada: la llama de la Vela, puesta del revés.
 - **C.** Siguen los dos que ya hay en el juego: lo que zumba en el puesto viejo y la runa del castillo, en la zona de detrás.
 
+## Lo que te llevas (propuesta de Claude, sin aprobar)
+
+Con la medida de `progresion.md`.
+
+| Misión | Experiencia | Y además |
+|---|---|---|
+| La principal, con las pruebas | Grande | Averil te da una dosis de su infusión cada cierto tiempo. Se echa en la olla de un campamento y se duermen los que beban |
+| La principal, si la entregas | Grande | 100 coronas de la guardia |
+| La principal, si te quedas el libro | Grande | El libro |
+| La principal, si no haces nada | La mitad | Nada |
+| Entregar a Dorrick | — | 40 coronas |
+| «Cuando se callan» | Pequeña | 60 coronas si lo matas; si lo dejas, su trozo de bosque es seguro |
+| «Un número» | Pequeña | Rowan no tiene dinero. Talla piedra, y puede acabar viviendo en tu pueblo |
+| Los dos secretos | Pequeña | Un tesoro cada uno |
+
 ## Los Apuntes
 
 | Cuándo | Qué pone |
@@ -230,4 +245,4 @@ Rowan viene cada otoño desde la capital con una piedra tallada en un carrito. E
 - **Ver a Averil antes:** en Hollowmere, la marisma y la capital, con su mula y sus flores. Vende algo útil de verdad.
 - **La barcaza** ya sale en «Tres destellos» y «La noche en los juncos». Si echaste a los contrabandistas del faro, Dorrick tiene menos huéspedes y está de peor humor.
 - **Las catacumbas** no cambian: siguen cerradas a quien no es de los suyos.
-- **Falta:** los premios, las piezas para el Cartógrafo y qué vende Averil.
+- **Falta:** qué vende Averil.

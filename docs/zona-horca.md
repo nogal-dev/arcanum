@@ -1,6 +1,6 @@
 # El bosque de la horca (idea general aprobada por el dueño, 28 de diciembre)
 
-Idea general de Claude, aprobada. **El plano, las misiones y los secretos: `zona-horca-misiones.md` (propuesta),** que manda si algo no coincide. Nombres y cifras, provisionales.
+Idea general de Claude, aprobada. **El plano, las misiones y los secretos: `zona-horca-misiones.md` (aprobados),** que manda si algo no coincide. Nombres y cifras, provisionales.
 
 ## Lo que ya hay
 
