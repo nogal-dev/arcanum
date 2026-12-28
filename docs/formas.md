@@ -19,7 +19,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Trampa | Orbe + nova | Sí (`trampas.md`) | Sí, sin poner en el juego | Sí (v0.162) |
 | Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | No |
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
-| Ola | Lanza + nova | Propuestos (`olas.md`) | No | No |
+| Ola | Lanza + nova | Sí (`olas.md`) | Propuestos | No |
 | Rayo | Lanza + canalización | No | No | No |
 | Aura | Nova + canalización | No | No | No |
 
