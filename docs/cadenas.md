@@ -49,7 +49,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 | Relámpago | Relámpago en cadena | Chain Lightning | Relámpago inquieto |
 | Acero | Cadena de púas | Barbed Chain | Eslabones de acero |
 | Planta | Hiedra sedienta | Thirsty Ivy | Raíz viajera |
-| Escarcha | Frío contagioso | Catching Cold | Escalofrío |
+| Escarcha | Frío contagioso | Catching Cold | Beso del invierno |
 | Arena | Espejismo | Mirage | Falso reflejo |
 | Vapor | Punto de ebullición | Boiling Point | Fuga de vapor |
 
