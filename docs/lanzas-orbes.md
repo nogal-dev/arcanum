@@ -1,0 +1,63 @@
+# Repaso de lanzas y orbes (28 de diciembre)
+
+**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Los cambios son propuesta de Claude, sin aprobar.** Daños sobre un golpe normal de 100.
+
+Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son todavía una línea de su color: el dibujo es la idea, no lo que se ve. Hoy llegan a cinco casillas y media; decidido que lleguen a once y atraviesen a cinco (`formas.md`).
+
+## Lanzas
+
+![Lanzas](lanzas.png)
+
+| Elemento | Nombre | Qué hace | Daño | Qué me parece |
+|---|---|---|---|---|
+| Fuego | Senda ardiente | Deja una franja de fuego por donde ha pasado, dos segundos. | 100, y hasta 75 si se quedan encima | Vale, pero es la más normal. Le daría otro aspecto. |
+| Agua | Espolón de marea | Un chorro a presión que se los lleva a todos hasta la punta y los deja amontonados. | 85, y un choque medio si dan contra algo | Bien. Junta gente y estrella. |
+| Tierra | Colmillos de tierra | Corre una grieta, y detrás van saliendo pinchos de piedra, uno tras otro. Aturde medio segundo. | 95 | Bien. Se ve muy claro y corta ataques. |
+| Viento | Garfio de viento | Los engancha y los trae hacia ti. | 85, y un choque medio si dan contra algo | Bien. Lo contrario que la de agua. |
+| Rayo | Relámpago bífido | Al llegar a la punta se parte en dos y salta a otros dos enemigos. | 105, y 60 a cada uno de los dos | Floja. Saltar ya lo hacen el orbe y la cadena. |
+| Acero | Filo transmutado | Un círculo de alquimia a tus pies, y salen hojas del suelo, cada vez más grandes. | 115 al primero, y 20 % más a cada uno de detrás | Bien. Las hojas podrían quedarse de verja. |
+| Planta | Látigo de espinas | Deja una línea de zarzas tres segundos. Quien la pise se queda sin andar un momento. | 85, y 13 al pisarlas | Floja. Sujetar ya lo hacen el orbe, la trampa y la nova. |
+| Hielo | Carámbano | Hiela al primero medio segundo y frena a los demás. | 90 | Floja. Congelar lo hacen casi todos los de hielo. |
+| Arena | Azote del desierto | Un chorro de arena que los frena el doble de lo normal. | 90 | La más floja. Frenar, y nada más. |
+| Vapor | Estela abrasadora | Deja un muro de vapor que quema a quien lo cruce, dos segundos. | 90, y hasta 54 si se quedan dentro | Justita: es la de fuego en blanco. |
+| Luz | Estandarte solar | Se queda clavada al final con un fogonazo, y sigue ahí ocho segundos como una llama grande. | 85, y 40 el fogonazo | Bien. La aprobaste hace poco. |
+| Oscuridad | Estaca de ébano | Les clava la sombra al suelo: no pueden alejarse de ella segundo y medio. | 85 | Bien. La aprobaste hace poco. |
+
+### Lo que cambiaría
+
+![Propuestas](lanzas-nuevas.png)
+
+| Elemento | Idea | Qué hace | Daño | Además |
+|---|---|---|---|---|
+| Rayo | Dos polos | Los carga según los atraviesa: uno positivo, el siguiente negativo. Medio segundo después se atraen y chocan de dos en dos. | 105, y 45 a cada uno al chocar | Si queda uno suelto, le cae a él la chispa: 45. |
+| Hielo | Lo clava donde dé | Se lleva al primero clavado en la punta, hasta la pared o hasta el final, y lo deja helado ahí. Los demás reciben el golpe al pasar. | 90, y un choque fuerte contra la pared | Helado, segundo y medio en la pared; medio si no hay. |
+| Arena | Un gusano de arena | Sale un gusano y avanza saltando: entra y sale del suelo. Se traga a los que pilla, hasta tres, y los escupe al final medio enterrados. | 90, y dos segundos sin poder andar | Enterrados pueden atacar, pero no moverse. |
+| Planta | Zarzas venenosas | Las zarzas se quedan cinco segundos y envenenan: una dosis al pisarlas, y otra por cada segundo encima. | 85, y 15 por segundo cada dosis, hasta tres | El mismo veneno del aura. Ya no sujetan. |
+| Vapor | Se abre como una cortina | El muro se va ensanchando hacia los dos lados, de una casilla a tres, y los empuja despacio delante de él. | 90, y hasta 60 a los que coja dentro | Parte la pelea en dos, contigo en un lado. |
+| Fuego | Un dragón de fuego | Lo mismo que hoy, pero lo que sale es un dragón que vuela serpenteando y deja la franja ardiendo. Con cada uno que atraviesa crece. | 100, y 10 más por cada uno; la franja, igual | Sobre todo es cómo se ve. |
+
+- **A los jefes:** ni se atraen, ni se clavan en la pared, ni se los traga el gusano. Con el rayo se llevan la chispa; con el hielo, el daño y el freno; con la arena, el mordisco.
+- **Élites:** el gusano los suelta a medio camino, y el hielo los arrastra la mitad.
+- **Los nombres** siguen valiendo casi todos: bífido son dos puntas, y también dos polos; el azote del desierto le va mejor a un gusano que a un chorro.
+- **La de luz se queda clavada también,** pero la lanza sola; la de hielo lleva a alguien.
+
+## Orbes
+
+![Orbes](orbes.png)
+
+| Elemento | Nombre | Qué hace | Daño | Qué me parece |
+|---|---|---|---|---|
+| Fuego | Bola ígnea | Estalla y da a los de alrededor. Solo arde el que recibe la bola. | 100, y 70 a los de al lado | Bien. La de toda la vida. |
+| Agua | Perla marina | Salpica en abanico a los que haya detrás. | 90, y 50 a los de detrás | Bien. |
+| Tierra | Pedrusco | Lento y pesado: lo echa para atrás y lo aturde un momento. | 110, y un choque fuerte | Bien. |
+| Viento | Bala eólica | Muy rápido, y lo echa para atrás. | 85, y un choque fuerte | Es el de tierra, pero más flojo y rápido. |
+| Rayo | Centella | Da a uno y salta al que tenga más cerca. | 105, y 63 al otro | Bien, si la lanza deja de saltar. |
+| Acero | Cuchilla voladora | La que más pega, y atraviesa a uno. | 135 | Bien. Simple y contundente. |
+| Planta | Semilla de zarza | Le salen raíces y no puede andar un momento. | 85 | Bien, si la lanza deja de sujetar. |
+| Hielo | Esquirla helada | Lo frena el doble de lo normal. | 85 | Justito, pero es el más sencillo a propósito. |
+| Arena | Rosa del desierto | Deja una nube de polvo pequeña que frena. | 80, y un poco en el polvo | Justito. Frena menos que el de hielo. |
+| Vapor | Burbuja hirviente | Deja una nubecita que quema segundo y medio. | 85, y hasta 30 en la nube | Bien. |
+| Luz | Luciérnaga | Al dar, vuelve una chispa y te cura un 1 %, a ti o al compañero que esté peor. | 70 | Bien. Reciente. |
+| Oscuridad | Corazón hueco | Se abre como un agujero negro y arrastra a los que estén a dos casillas. | 75, y 25 a los arrastrados | Bien. Reciente. |
+
+**Son los más sencillos a propósito** (dueño), así que solo cambiaría el de viento, porque se parece al de tierra: que en vez de echarlo atrás **lo levante por los aires** algo menos de un segundo. Arriba no puede atacar, y si le das con otra cosa en ese momento, sale volando hacia allí, con un choque fuerte. Él solo ya sirve: 85 y le corta lo que hiciera.
