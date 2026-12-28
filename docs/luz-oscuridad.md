@@ -31,14 +31,14 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**); con la misma regla se han cambiado la lanza, el escudo y la nova de luz.
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados (el de oscuridad tenía un mordisco cuando el enemigo atacaba, y al dueño le sonó a trampa: **un orbe da y pasa algo en ese momento**); con la misma regla se han cambiado el escudo y la nova de luz. Las dos lanzas, aprobadas (la de luz se doblaba de uno a otro, y eso es una cadena: **una lanza es una línea recta que atraviesa**).
 
 ## Orbe, lanza y escudo
 
 | Forma | Luz | Oscuridad |
 |---|---|---|
 | **Orbe** | Una llama que vuela. Al dar, una chispa vuelve y cura un 1 % a ti, o al compañero que esté más herido. 70 | Una bola negra y lenta. Al dar se abre como un agujero negro y se cierra, en menos de medio segundo: las sombras de los que están a dos casillas se estiran hacia él y los arrastran hasta el que has dado. 75, y 25 a los arrastrados; oscurece la sombra de todos. Si está solo, lo clava un instante. A los jefes no los mueve |
-| **Lanza** | Un rayo de sol. Al dar al primero se dobla hacia el siguiente más cercano, y otra vez en cada llama que toca. Sin nadie más cerca, sigue recto. A cada enemigo, una vez. 90 | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
+| **Lanza** | Una lanza de sol: atraviesa a todos en línea recta y se queda clavada al final, o en la pared con la que choque, con un fogonazo de casilla y media. Sigue allí ocho segundos como una llama grande, que dispara el triple; una clavada a la vez, y no cuenta para las ocho. 85 a cada uno, y 40 el fogonazo | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
 | **Escudo, de cerca** | Un cristal de colores. El golpe sale por delante hecho rayos de colores, en abanico, a tres casillas. 35 a todos los que alcance | La sombra del que ataca se pone delante y lo para. 60 |
 | **Escudo, un proyectil** | Lo mismo: se deshace en colores | La sombra lo coge y se lo guarda |
 | **Escudo perfecto** | Además ciega a todos los del abanico, segundo y medio | La sombra se queda en pie y va a por él; el proyectil, se lo devuelve |
@@ -47,7 +47,7 @@
 
 Dibujadas arriba, con las demás.
 
-En la luz, cada forma **usa las llamas de una manera** (las dobla, las suma, las recoge). En la oscuridad, cada una **hace algo con la sombra** (la levanta, la arranca, la ata).
+En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, las recoge). En la oscuridad, cada una **hace algo con la sombra** (la levanta, la arranca, la ata).
 
 | Forma | Elemento | Qué hace | Daño |
 |---|---|---|---|
