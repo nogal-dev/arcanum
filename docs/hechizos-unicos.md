@@ -70,7 +70,10 @@ Efectos que ya se han hablado y no cupieron en su forma. No está decidido ningu
 
 - **Planta:** las raíces que lanzan (arriba).
 - **Veneno (dueño, 28 de diciembre):** no había nada de veneno, y quiere al menos un único de planta que envenene, además del aura si se aprueba (`auras.md`).
-- **Sangrar (dueño, quizá):** uno de acero. Idea de Claude: la sangre lleva hierro, y tú se lo sacas; de cada herida sale una cuchilla. Solo con los de carne.
+- **Sangrar (propuesta del dueño, 28 de diciembre; qué hace, por pensar):** una **maestría de acero**: lo que cortas con acero sangra. No es el efecto del elemento, que sigue siendo resquebrajar (reciben más daño de todo). Así no hay que buscarle sitio en ningún hechizo.
+  - Notas de Claude: solo sangran los de carne, así que contra piedra, hielo o hierro la maestría tiene que dar otra cosa o no elegirse a ciegas. Y que no sea el veneno en rojo, que ya se acumula y sigue haciendo daño: por ejemplo, que sangren al moverse o al atacar, y quietos no.
+- **Magia de sangre (propuesta del dueño, 28 de diciembre):** uno o dos hechizos únicos. Es casi magia de agua, **un agua oscura**.
+  - Notas de Claude: encaja como uno de los de dos elementos, **agua y oscuridad**. Dos ideas: que se pague con tu vida en vez de con maná, y que se lleve la sangre de quien ya esté sangrando, aunque también sirva sin eso. Otra, que se quedó sin sitio: la sangre lleva hierro, y de cada herida sale una cuchilla.
 - **Luz:** la rendija, una línea finísima que se abre como una puerta entornada. O el anillo que salta de enemigo en enemigo.
 - **Oscuridad:** la sombra que le muerde cuando ataca. O **Titiritero**, un nombre que al dueño le encantó y que pide un hechizo: manejar a un enemigo con hilos.
 
