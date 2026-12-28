@@ -176,13 +176,13 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 | Fuego | Desfiladero ardiente | Burning Gorge |
 | Agua | Corcel de espuma | Steed of Foam |
 | Tierra | Estampida de rocas | Rock Stampede |
-| Viento | Vendaval domado | Tamed Gale |
-| Relámpago | Marcha del trueno | March of Thunder |
+| Viento | Galerna | Squall |
+| Relámpago | Frente de tormenta | Storm Front |
 | Acero | Guadaña del verdugo | Executioner's Scythe |
 | Planta | Zarza rodante | Rolling Bramble |
 | Escarcha | Avalancha | Avalanche |
-| Arena | Duna peregrina | Pilgrim Dune |
-| Vapor | Niebla cómplice | Accomplice Fog |
+| Arena | Duna errante | Wandering Dune |
+| Vapor | Banco de niebla | Fog Bank |
 
 ## La recámara
 
@@ -247,17 +247,18 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Maremoto | Corcel de espuma |
 | Alud de rocas | Estampida de rocas |
 | Corrimiento de tierras | Estampida de rocas |
-| Galerna | Vendaval domado |
-| Frente de tormenta | Marcha del trueno |
+| Vendaval domado | Galerna |
+| Marcha del trueno | Frente de tormenta (al dueño le gusta para otra cosa) |
 | Segadora | Guadaña del verdugo |
 | Gran guadaña | Guadaña del verdugo |
 | Estepicursor | Zarza rodante |
 | Bosque en marcha | Zarza rodante |
-| Alud blanco | Avalancha |
+| Alud glacial | Avalancha (al dueño le gusta «alud», pero no «blanco») |
 | Nieve virgen | Avalancha |
-| Lomo del desierto | Duna peregrina |
-| Simún | Duna peregrina |
-| Banco de niebla | Niebla cómplice |
+| Duna peregrina | Duna errante |
+| Lomo del desierto | Duna errante |
+| Simún | Duna errante |
+| Niebla cómplice | Banco de niebla |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
