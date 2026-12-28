@@ -264,22 +264,22 @@ Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el
 
 ### Barreras: escudo y nova
 
-Efectos en `barreras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+Efectos en `barreras.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
 
-| Elemento | Español | Inglés | Otra opción |
-|---|---|---|---|
-| Fuego | Cuna del fénix | Cradle of the Phoenix | Fénix naciente |
-| Agua | Abrazo de medusa | Jellyfish Embrace | Medusa hechicera |
-| Tierra | Tortuga milenaria | Ancient Tortoise | Caparazón andante |
-| Viento | Aire robado | Stolen Air | Campana de vacío |
-| Rayo | Tormenta embotellada | Bottled Storm | Esfera de plasma |
-| Acero | Tañido atronador | Thundering Toll | Campana titánica |
-| Planta | Roble iracundo | Wrathful Oak | Guardián del bosque |
-| Hielo | Refugio polar | Polar Refuge | Fortín de nieve |
-| Arena | Emboscada de arena | Sand Ambush | Topo del desierto |
-| Vapor | Globo enloquecido | Maddened Balloon | Globo revoltoso |
-| Luz | Prisma | Prism | Diamante irisado |
-| Oscuridad | Manto de murciélagos | Cloak of Bats | Colonia vampírica |
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Cuna del fénix | Cradle of the Phoenix |
+| Agua | Abrazo de medusa | Jellyfish Embrace |
+| Tierra | Tortuga milenaria | Ancient Tortoise |
+| Viento | Campana de vacío | Vacuum Bell |
+| Rayo | Esfera de plasma | Plasma Sphere |
+| Acero | Tañido atronador | Thundering Toll |
+| Planta | Guardián del bosque | Guardian of the Forest |
+| Hielo | Refugio polar | Polar Refuge |
+| Arena | Emboscada de arena | Sand Ambush |
+| Vapor | Globo enloquecido | Maddened Balloon |
+| Luz | Prisma irisado | Iridescent Prism |
+| Oscuridad | Manto de murciélagos | Cloak of Bats |
 
 ### Luz y oscuridad: en las nueve primeras formas
 
@@ -430,6 +430,19 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Discos danzantes | Escudos danzantes |
 | Discos de asedio | Escudos danzantes |
 | Fruta tentadora | Vergel fugaz |
+| Fénix naciente | Cuna del fénix |
+| Medusa hechicera | Abrazo de medusa |
+| Caparazón andante | Tortuga milenaria |
+| Aire robado | Campana de vacío |
+| Tormenta embotellada | Esfera de plasma (dice lo que es) |
+| Campana titánica | Tañido atronador |
+| Roble iracundo | Guardián del bosque |
+| Fortín de nieve | Refugio polar |
+| Topo del desierto | Emboscada de arena |
+| Globo revoltoso | Globo enloquecido |
+| Diamante irisado | Prisma irisado |
+| Manto vampírico | Manto de murciélagos (del dueño, también le gusta) |
+| Colonia vampírica | Manto de murciélagos |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
@@ -461,7 +474,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Filo de agua | Suelto |
 | Hielo azul | Suelto |
 | Aguijón del desierto | Suelto |
-| Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 | Eclipse | reservado: algo grande, quizá la fusión de luz y oscuridad |
 | Terror nocturno | Marea de pesadillas (al dueño le gusta mucho para otra cosa) |
 | Titiritero | Ladrón de sombras (al dueño le gusta mucho para otra cosa) |
