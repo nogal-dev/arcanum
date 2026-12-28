@@ -76,7 +76,7 @@ Clavas a alguien con una estaca de hielo o de hierro, y luego lanzas un rayo: **
 |---|---|---|
 | Hielo | El haz, **aprobado**: la barrera, cuatro segundos. Y las figuras del aura, **aprobada**: un choque cada una, y estallan | Sí |
 | Tierra | La ola: las rocas de la estampida se quedan amontonadas al final, seis segundos (nuevo) | Sí |
-| Acero | La lanza: lo que sale del suelo se queda cuatro segundos: una verja de hojas o, si cambia de aspecto (`lanzas-orbes.md`), una espada enorme tumbada (nuevo) | Sí |
+| Acero | La lanza: el espadón se queda clavado cuatro segundos (propuesta, `lanzas-orbes.md`) | Sí |
 | Planta | Ninguno: la zarza rueda y las lianas sujetan | Sí, y al que choca lo agarra un momento |
 | Arena | La ola, **aprobada**: la duna. Choque medio como mucho, por fuerte que vaya | Sin decidir |
 

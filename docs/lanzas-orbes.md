@@ -45,10 +45,17 @@ Los orbes tienen su aspecto hecho desde la v0.160. Las lanzas, en el juego, son 
 - **Hielo, aprobada (dueño).** **La brocheta (idea del dueño, para una maestría):** en vez de solo al primero, ensarta hasta a tres en fila, se los lleva y los deja helados juntos contra la pared. El de la pared se lleva el choque fuerte; los otros, la mitad, por chocar contra él (`choques.md`). Ningún otro hechizo ensarta a varios. De base, uno.
 - **Arena y planta, aprobadas (dueño, 28 de diciembre).**
 - **Rayo, aprobado con un cambio del dueño:** que sirva también con uno solo. La lanza carga todo lo que toca, también paredes, rocas, árboles y hierros. Si queda un enemigo sin pareja, sale disparado contra lo más cercano de eso, hasta a cuatro casillas (seis si es hierro), se da un choque fuerte y se queda pegado medio segundo, como un globo frotado a una pared. Si no hay nada cerca, le cae la chispa: 45. Un jefe que no esté vulnerable no se mueve, pero los demás sí van contra él; un élite recorre la mitad. (Distancias y tiempos, propuesta.)
-- **Vapor:** 90 es la lanza al atravesarlos; lo demás lo quema el vapor mientras estén dentro, 20 por segundo, y como dura tres, 60 como mucho. Ya no los empuja: se ensancha y los persigue.
-- **Acero, otro aspecto (propuesta):** el dueño vio que se parece a la de tierra, pinchos del suelo las dos. La de tierra se queda como está. La de acero sería **una sola espada enorme, tumbada**, que se forja sobre la marcha desde el círculo: cada tramo sale de dentro del anterior, más ancho. El efecto no cambia (cuanto más lejos, más daño), y así se ve por qué. Si al final se queda en pie, es una barrera tumbada a media altura en vez de una verja: cuatro segundos, no se pasa por ella y se les puede estrellar contra ella. Los hechizos sí pasan. «Filo transmutado» le va mejor que antes.
+- **Vapor, aprobada (dueño, 28 de diciembre):** 90 es la lanza al atravesarlos; lo demás lo quema el vapor mientras estén dentro, 20 por segundo, y como dura tres, 60 como mucho. Ya no los empuja: se ensancha y los persigue.
+- **Tierra, aprobada como está,** con la grieta y los pinchos (dueño, 28 de diciembre).
 
-![Rayo con uno solo, vapor y acero](lanzas-cambios.png)
+![Rayo con uno solo, y vapor](lanzas-cambios.png)
+
+- **Acero, otro aspecto (propuesta, sin aprobar):** el dueño vio que se parecía a la de tierra, pinchos del suelo las dos. Se probó una sola espada tumbada, tan larga como la lanza entera; **no vale porque una lanza se lanza** (dueño), y algo que va de tu mano al final no se sabe cómo desaparece. Ahora: sale una daga, y por el aire cruza tres círculos de alquimia, uno cada tres casillas; de cada uno sale más grande, hasta un espadón. **Cambia el efecto:** hoy sube con cada enemigo que atraviesa, y eso ya lo hace el dragón de fuego; así sube con la distancia. Al final se clava en la pared o en el suelo, se queda cuatro segundos y se deshace en chispas y limaduras.
+  - Clavada, es maciza: se les puede estrellar contra ella, y como es metal atrae tu rayo (`choques.md`, `haces.md`). Sustituye a la verja de hojas.
+  - La de luz también se queda clavada, pero como una llama; en esta cuenta que estorba.
+  - La ola de tierra también pega más cuanto más lejos, pero allí es a todo lo ancho.
+
+![La de acero](lanza-acero.png)
 
 ## Orbes
 
