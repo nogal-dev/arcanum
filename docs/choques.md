@@ -17,7 +17,7 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 - **No crece con el hechizo:** es la pared la que hace daño, no tu magia. No cuenta como otro golpe para lo que se activa «por golpe».
 - **Los pesados y los élites** salen más despacio y chocan menos. A los jefes, según cuál (abajo).
 - **Por un borde** no es un choque: caen, como hoy.
-- **A ti no te pasa,** de momento, ni a quien lucha contigo.
+- **A ti no te pasa** cuando te empujan, de momento, ni a quien lucha contigo. **La excepción es la Caldera desbocada** (dueño): si vas de cohete y te estrellas, un choque medio, 5 % de tu vida (`canalizaciones.md`).
 
 ## Los jefes, uno por uno
 
