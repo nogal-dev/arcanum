@@ -8,7 +8,7 @@
 
 **Cómo lo haría (propuesta):**
 
-- **Desde el rango D, nada más entrar.** Quien necesita ayuda la necesita pronto. Los buenos llegan con tu rango.
+- **Desde el rango D, nada más entrar, y nunca a nadie de un rango mayor que el tuyo** (dueño, 28 de diciembre). Al subir, más gente se fía de ti, y la de tu rango es mejor: más vida, más aguante y más habilidades. Los de rangos anteriores siguen ahí, más baratos (propuesta).
 - **De uno en uno.** Con uno ya se reparten los enemigos.
 - **Aguantan y distraen más que matan.** Quien mata eres tú: el poder sigue siendo la magia, y así no te quitan aprendizaje. Los enemigos no se hacen más duros porque lleves a alguien, y aprendes y subes igual.
 - **Van contigo a todas partes, maestros de mazmorra incluidos.** No, donde la historia es a solas o en silencio: te esperan a la entrada y ese rato no cuenta. Tampoco a los ascensos, que se hacen con tu grupo.
@@ -21,6 +21,16 @@
 | **Hobb,** veterano con escudo | D | Se planta delante y grita: van a por él | 40 |
 | **Lisbet,** ballestera | D | Dispara a lo que tú acabas de golpear, para que no se te acerque | 40 |
 | **Bastian,** cirujano de la casa | C | Pelea mal. Te cura un poco cada 40 segundos y te levanta una vez al día | 80 |
+
+**Lo que cambia con el rango** (propuesta; cada uno hace una cosa más que los de antes):
+
+| Rango | Qué saben hacer | Un día |
+|---|---|---|
+| D | Una cosa: aguantar delante o disparar | 40 |
+| C | Dos: lo suyo y una ayuda (curarte, levantarte) | 80 |
+| B | Tres: además aprovechan tu magia (rematan lo helado, disparan a lo que has juntado) | 130 |
+| A | Lo mismo, y una habilidad grande de vez en cuando (un muro de escudo, una lluvia de flechas) | 200 |
+| S | Solo los Sin Tumba, y no se alquilan a cualquiera: uno, y una sola vez por encargo | 350 |
 
 - **De tu grupo** (desde el ascenso a la C): uno de los tuyos viene un día gratis cada tres; si no quieres esperar, a mitad de precio. Cada semana, como dijo el dueño, serían casi cinco horas de juego.
 - **El que no elegiste** en cada ascenso también se puede contratar.
