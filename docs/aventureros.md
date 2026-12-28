@@ -8,7 +8,7 @@
 
 **Cómo lo haría (propuesta):**
 
-- **Desde el rango D, nada más entrar, y nunca a nadie de un rango mayor que el tuyo** (dueño, 28 de diciembre). Al subir, más gente se fía de ti, y la de tu rango es mejor: más vida, más aguante y más habilidades. Los de rangos anteriores siguen ahí, más baratos (propuesta).
+- **Desde el rango D, nada más entrar, y nunca a nadie de un rango mayor que el tuyo** (dueño, 28 de diciembre). Al subir, más gente se fía de ti, y la de tu rango es mejor: más vida, más aguante y más habilidades. Los de rangos anteriores siguen ahí (dueño), más baratos (propuesta).
 - **De uno en uno.** Con uno ya se reparten los enemigos.
 - **Aguantan y distraen más que matan.** Quien mata eres tú: el poder sigue siendo la magia, y así no te quitan aprendizaje. Los enemigos no se hacen más duros porque lleves a alguien, y aprendes y subes igual.
 - **Van contigo a todas partes, maestros de mazmorra incluidos.** No, donde la historia es a solas o en silencio: te esperan a la entrada y ese rato no cuenta. Tampoco a los ascensos, que se hacen con tu grupo.
