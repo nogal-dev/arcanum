@@ -245,17 +245,17 @@ Efectos en `muros.md`, aprobados. Los doce nombres, elegidos por el dueño el 28
 
 ### Escudos giratorios: escudo y orbe
 
-Efectos en `escudos-giratorios.md`, aprobados. Siete nombres elegidos por el dueño el 28 de diciembre; faltan cinco.
+Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el dueño el 28 de diciembre, sin montar.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | sin decidir: Herederos del sol, Soles crecientes | |
-| Agua | sin decidir: Pompas cautivadoras, Pompas carceleras | |
-| Tierra | sin decidir: Gravedad lunar, Cortejo de lunas | |
+| Fuego | Herederos del sol | Heirs of the Sun |
+| Agua | Pompas carceleras | Jailer Bubbles |
+| Tierra | Gravedad lunar | Lunar Gravity |
 | Viento | Remolinos de fuga | Whirls of Escape |
 | Rayo | Trinidad galvánica | Galvanic Trinity |
-| Acero | sin decidir: Discos danzantes, Escudos danzantes | |
-| Planta | sin decidir: Vergel fugaz, Fruta tentadora | |
+| Acero | Escudos danzantes | Dancing Shields |
+| Planta | Vergel fugaz | Fleeting Orchard |
 | Hielo | Copos afilados | Razor Flakes |
 | Arena | Garras del oasis | Claws of the Oasis |
 | Vapor | Marmitas furiosas | Furious Cauldrons |
@@ -403,6 +403,14 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Calderas al rojo | Marmitas furiosas |
 | Aureola triple | Halos de clemencia |
 | Máscaras traidoras | Máscaras de discordia |
+| Último sol | Herederos del sol |
+| Soles crecientes | Herederos del sol |
+| Pompas cautivadoras | Pompas carceleras (demasiado largo) |
+| Cortejo de lunas | Gravedad lunar |
+| Lunas hambrientas | Gravedad lunar |
+| Discos danzantes | Escudos danzantes |
+| Discos de asedio | Escudos danzantes |
+| Fruta tentadora | Vergel fugaz |
 | Dragón insaciable | Dragón pírico |
 | Vuelo del dragón | Dragón pírico |
 | Senda ardiente | Dragón pírico (era el de antes) |
