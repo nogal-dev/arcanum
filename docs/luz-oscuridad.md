@@ -37,7 +37,7 @@
 
 | Forma | Luz | Oscuridad |
 |---|---|---|
-| **Orbe** | Una llama que vuela. Al dar, una chispa vuelve y cura un 1 % a ti, o al compañero que esté más herido. 70 | Una bola negra y lenta. Al dar se abre como un agujero negro y se cierra, en menos de medio segundo: las sombras de los que están a dos casillas se estiran hacia él y los arrastran hasta el que has dado. 75, y 25 a los arrastrados; oscurece la sombra de todos. Si está solo, lo clava un instante. A los jefes no los mueve |
+| **Orbe** | Una llama que vuela. Al dar, una chispa vuelve y cura un 1 % a ti, o al compañero que esté más herido. 70 | Una bola negra y lenta. Al dar se abre como un agujero negro y se cierra, en menos de medio segundo: las sombras de los que están a dos casillas se estiran hacia él y los arrastran hasta el que has dado. 75, y 25 a los arrastrados; oscurece la sombra de todos. Si está solo, lo clava un instante. A los jefes no los mueve, pero se lleva los dos daños: 100 |
 | **Lanza** | Una lanza de sol: atraviesa a todos en línea recta y se queda clavada al final, o en la pared con la que choque, con un fogonazo de casilla y media. Sigue allí ocho segundos como una llama grande, que dispara el triple; una clavada a la vez, y no cuenta para las ocho. 85 a cada uno, y 40 el fogonazo | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
 | **Escudo, de cerca** | Un cristal de colores. El golpe sale por delante hecho rayos de colores, en cinco rayos en abanico, a tres casillas. 25 por rayo: a uno pequeño o lejano le da uno; a uno grande y pegado a ti, hasta cuatro | **Tu propia sombra** se levanta delante de ti, para el golpe y le da un zarpazo. 40 |
 | **Escudo, un proyectil** | Lo mismo: se deshace en colores | Tu sombra lo coge al vuelo y se lo traga |
@@ -66,13 +66,13 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 
 - **Nova de luz:** empieza hacia donde apuntas, así que el primero en llevarse el golpe lo eliges tú. Los haces llegan la mitad más lejos que las otras novas y se mueven contigo si andas. Los cortan las paredes y las rocas: detrás hay sombra, y ahí no dan.
 - **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
-- **Canalización de oscuridad (cambios del dueño):** sin límite de sombras arrancadas; por lo que tardan y duran, saltando de uno a otro llevas dos a la vez. Eliges: seguir con el mismo, y se lleva más daño, o ir a por la sombra de otro. Si no tienes a nadie cogido, van a por el más cercano. Si sigues con el mismo, cuando su sombra se gasta le sale otra al momento, porque no has dejado de tirar. A un jefe se le arranca en cinco segundos, y es más pequeña que él.
+- **Canalización de oscuridad (cambios del dueño):** sin límite de sombras arrancadas; por lo que tardan y duran, saltando de uno a otro llevas dos a la vez. Eliges: seguir con el mismo, y se lleva más daño, o ir a por la sombra de otro. Si no tienes a nadie cogido, van a por el más cercano. Si sigues con el mismo, cuando su sombra se gasta le sale otra al momento, porque no has dejado de tirar. A un jefe, exactamente igual.
 - **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
 - **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
 - **Cadena de oscuridad:** lo que se reparte no se vuelve a repartir. Con uno solo, lo ata a su sombra, que se levanta.
 - **Órbita de luz sin llamas:** empieza con dos.
 - **Órbita de oscuridad:** es la misma sombra tuya que la del escudo: si lo levantas mientras gira, viene a ponerse delante. tu sombra no repite otros hechizos mantenidos.
-- **Ola de oscuridad:** los jefes no huyen; retroceden un paso. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
+- **Ola de oscuridad:** los jefes no huyen: retroceden un paso y tardan más en lanzar su siguiente ataque. Huyen de ti, así que cuidado con mandarlos hacia más enemigos.
 
 ## Benditos y malditos
 
@@ -85,7 +85,7 @@ Toda sombra necesita una luz: **una sombra que lucha junto a una de tus llamas e
 ## Lo que hay que vigilar
 
 - **Que se vean.** La luz, casi blanca con halo dorado, para no confundirla con el rayo ni la arena. La oscuridad, negra con borde morado, que se distinga también de noche.
-- **Jefes:** su sombra se levanta al sexto golpe, no al tercero, y es algo más pequeña que ellos.
+- **Jefes (dueño, 28 de diciembre): tienen que funcionar igual de bien contra ellos,** más aún siendo dos elementos que se consiguen tarde. El daño y las sombras, enteros: se levantan al tercer golpe y se arrancan en lo mismo que las demás, con el mismo daño. Su sombra se dibuja algo más pequeña que él solo para que se le vea. Lo que baja es lo de siempre, el control: moverlos, clavarlos o cegarlos dura menos.
 - **La sombra no recibe daño,** pero los enemigos se giran hacia ella: también te los quita de encima. A los jefes no los distrae.
 - **Parecidos:** el hierro de marcar y el Espejismo hacen que se peleen entre criaturas; aquí cada uno pelea con la suya.
 - **Nada de más daño contra criaturas oscuras o de luz:** las naturalezas nunca cambian el daño (`naturalezas.md`). La idea vieja de `design-notes.md` se quita.
