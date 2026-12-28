@@ -31,3 +31,11 @@ Para cuando se monte la zona (`docs/zona-hollowmere.md`); sin exportar todavía.
 - `CARTO.stamp("tcGround", {w, h, stage, tcr})`: suelo pisado, de 2 a 16 por lado; `stage` grass, ash o mud; `tcr` ruts o none.
 - `tcBigFire` (2.5): out o laid. `tcLogSeat` (2×.5), con tres plazas en `where().seats`. `tcTrough` (2×.6): water o empty.
 - `CARTO.strip("tcHitch", {path})`: postes para los animales, de 0,4 de ancho.
+
+## Vistas de frente (Cartógrafo v1130; final)
+
+En su carpeta `encargos/arcanum-hollowmere-frente/` (`README.md`; `node src/export.mjs out` las vuelve a sacar): capas en webp a ×1,5 y un json de cajas por escena.
+
+- `hollowmere-board` (1920×1200): pared y tablón, cuatro clases de papel con su clavo, sus sitios (`board-slots`), las cajas de texto y la del retrato del «se busca». Debajo de cada papel queda el clavo con un trozo roto.
+- `osbert-notebook` (1920×1200): mostrador, libro con dos páginas en blanco, la hoja que pasa, tachones, y un tachón suelto (`strike`) para lo que escriba el juego. Hay que saltarse las líneas de `notebook-taken-lines`.
+- `well-stone` (1200×600): piedra limpia y musgo encima; el centro de cada una de las siete cabezas en `well-stone-seats`.
