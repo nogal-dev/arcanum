@@ -1,6 +1,6 @@
 # Luz y oscuridad, como elementos (propuesta de Claude, 28 de diciembre)
 
-**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los dieciocho hechizos, aprobados también; faltan los nombres. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
+**El efecto de la oscuridad, aprobado por el dueño; el de la luz, con la regla de abajo, también. Los dieciocho hechizos, aprobados también, con sus nombres. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
 
 ![Boceto](luz-oscuridad.png)
 
@@ -77,7 +77,7 @@ En la luz, cada forma **usa las llamas de una manera** (las planta, las suma, la
 
 ## Nombres
 
-En `nombres-hechizos.md`. Quince elegidos; faltan el orbe y la trampa de oscuridad y la canalización de luz.
+En `nombres-hechizos.md`. Los dieciocho, elegidos por el dueño.
 
 ## Benditos y malditos
 

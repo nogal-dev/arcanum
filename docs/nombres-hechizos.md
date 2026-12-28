@@ -186,16 +186,16 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 
 ### Luz y oscuridad: en las nueve formas
 
-Elegidos por el dueño el 28 de diciembre, menos los tres en cursiva. Qué hace cada uno, en `luz-oscuridad.md`.
+Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
 
 | Forma | Luz | En inglés | Oscuridad | En inglés |
 |---|---|---|---|---|
-| Orbe | Luciérnaga | Firefly | *Corazón hueco*, por decidir | Hollow Heart |
+| Orbe | Luciérnaga | Firefly | Corazón hueco | Hollow Heart |
 | Lanza | Estandarte solar | Sun Standard | Estaca de ébano | Ebony Stake |
 | Escudo | Vidriera | Stained Glass | Sombra guardiana | Guardian Shade |
 | Nova | Luz de faro | Lighthouse Beam | Medianoche | Midnight |
-| Canalización | *Coro de luces*, por decidir | Choir of Lights | Ladrón de sombras | Shadow Thief |
-| Trampa | Falso amanecer | False Dawn | *Boca de lobo*, por decidir | Wolf's Maw |
+| Canalización | Coro de luces | Choir of Lights | Ladrón de sombras | Shadow Thief |
+| Trampa | Falso amanecer | False Dawn | Boca del lobo | Wolf's Maw |
 | Cadena | Constelación | Constellation | Destino compartido | Shared Fate |
 | Órbita | Candelabro | Candelabra | Doble siniestro | Sinister Double |
 | Ola | Aurora | Aurora | Marea de pesadillas | Tide of Nightmares |
@@ -291,6 +291,9 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Gemelo oscuro | Doble siniestro |
 | Pacto de sombras | Destino compartido |
 | Zodiaco | Constelación |
+| Boca del abismo | Corazón hueco |
+| Ojo del sol | Coro de luces |
+| Umbral | Boca del lobo |
 | Sima | la trampa de oscuridad (suena más a tierra) |
 | Pozo sin fondo | la trampa de oscuridad (suena más a tierra) |
 

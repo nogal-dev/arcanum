@@ -42,4 +42,4 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 ## Luz y oscuridad
 
-Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`; faltan sus nombres. Falta el rayo, cuando se apruebe, y las que vengan después.
+Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. Falta el rayo, cuando se apruebe, y las que vengan después.
