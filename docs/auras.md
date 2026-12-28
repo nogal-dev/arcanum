@@ -60,4 +60,14 @@ De la nova coge que te rodea; de la canalización, que se mantiene. **La órbita
 - **Luz:** la llama nueva, una cada dos segundos por enemigo, como en las que se mantienen. A un enemigo le dan como mucho tu círculo y dos llamas. Mientras dura, las llamas no lanzan destellos aparte.
 - **Oscuridad:** gasta la mitad de maná. Cura hasta un 1 % por segundo, haya uno o haya cinco. No te mata: por debajo del 20 % de vida se cierra sola. Los de práctica no la alimentan. Los golpes cuentan para su efecto (la sombra que se levanta), uno por segundo.
 - **Mejoras que chocan:** «Repel» y «Gravity well» con el viento y la tierra; «Mana well» con la arena; «Sanctum» con la oscuridad; «Release» con la tierra. Para el repaso de las maestrías.
-- **Sin mantener el botón:** la mejora pensada para la órbita (un toque la enciende y otro la apaga, y gasta la mitad más) vale también aquí.
+
+## Maestría superior: el aura que se planta
+
+**Idea del dueño (28 de diciembre), para las doce:** la enciendes, se queda donde está, se canaliza sola y tú te mueves dentro de ella con las manos libres.
+
+Propuesta de Claude, sin aprobar:
+
+- **Que sea una elección de dos,** como las demás maestrías: o se planta en el sitio, o va contigo sin mantener el botón (la que ya estaba pensada para la órbita: un toque la enciende y otro la apaga). Más adelante, las dos.
+- Una a la vez. Gasta la mitad más de maná y se apaga con otro toque, sin maná, o a los tres segundos de salirte.
+- Lo que te da a ti (el maná de la arena, la vida de la oscuridad, el ritmo del vapor) solo te llega estando dentro.
+- **Cada una cambia un poco por estar plantada:** la hoguera crece aunque andes; el huracán gira alrededor de su ojo, no de ti; las figuras de hielo se quedan repartidas como estatuas y tú andas entre ellas; la tierra cae al apagarla. Con la de oscuridad, si no hay nadie más dentro, el que está dentro eres tú.
