@@ -95,6 +95,28 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 - **No hacen falta dibujos nuevos:** el libro ya sabe abrirse y cerrarse en la mano (`HeldBook.draw`, `open`). Falta el sonido.
 - **El taladro no,** porque su momento llega mientras aprietas. Si alguna otra forma tiene un final así, también lo usa.
 
+## El brillo del libro (idea del dueño, 28 de diciembre)
+
+**La página brilla según lo fuerte que esté el hechizo en ese momento.** Poco al principio y más cuanto más cerca del punto álgido; cada una a su manera. Fuego y acero son del dueño; el resto, propuesta.
+
+| Elemento | Cómo brilla |
+|---|---|
+| Fuego | Sube en dos segundos y medio, y se queda en lo más alto hasta que sueltas o se acaba el maná |
+| Acero | Sube en cinco segundos; al perforar, un destello, y después se queda fuerte y fijo |
+| Escarcha | Sube en dos segundos; destello al congelarlo, fuerte mientras el frío sale por detrás, y baja al deshelarse |
+| Agua | Al revés: empieza pequeño e intenso, y se va extendiendo por la página y suavizando |
+| Tierra | Late con cada piedra que sale |
+| Relámpago | Chispea; con uno clavado, fuerte y seguido, y con más, repartido en parpadeos suaves |
+| Vapor | Destello con el cañonazo, y luego sube hasta que vas a toda velocidad |
+| Viento | Un escalón más por cada uno que enganchas, y se cierra de golpe |
+| Planta | Un poco más con cada semilla; lleno del todo quiere decir «suelta ya» |
+| Arena | Tenue mientras dibujas; al cerrar la figura salta, y sube hasta que se cierra de golpe |
+
+- **Sirve para jugar:** se sabe en qué punto vas sin ninguna barra.
+- **El último segundo de maná,** el brillo tiembla, en todas: avisa de que se acaba.
+- Los destellos son uno solo y suaves, nunca luces que parpadeen deprisa.
+- El libro ya admite el brillo (`glow` en `HeldBook.draw`): solo hay que decirle cuánto en cada momento.
+
 ## Que no repitan
 
 | Elemento | Orbe y lanza | Trampa y nova | Canalización |
