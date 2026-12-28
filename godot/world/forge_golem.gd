@@ -21,7 +21,7 @@ static func _spin_end() -> float: return _spin_stops() + ForgeFoeData.SPIN.rest 
 
 
 ## Which of its two attacks comes next: a couple from afar, then it comes for you; and close up, always the spin.
-static func which(e: Enemy, d: float) -> int: return 1 if d < ForgeFoeData.NEAR * StoneArt.big(e) or e.act.get("throws", 0) >= ForgeFoeData.THROWS else 0
+static func which(e: Enemy, d: float) -> int: return 1 if d < ForgeFoeData.NEAR or e.act.get("throws", 0) >= ForgeFoeData.THROWS else 0
 
 
 static func _ready(e: Enemy) -> void:
@@ -77,7 +77,7 @@ static func step(e: Enemy, dt: float) -> void:
 	var w := e.act
 	if e.frozen > 0: return
 	if e.stun > 0 and w.do != "": stop(e)
-	w.ph += dt * clampf(e.velocity.length() / 26.0, .4, 1.7)
+	w.ph += dt * clampf(e.velocity.length() / 26.0 / StoneArt.big(e), .4, 1.7)
 	# it turns slowly: it is big
 	if e.stun <= 0 and w.do != "spin" and not (w.do == "throw" and w.t > ForgeFoeData.THROW.rel):
 		var to := e.rotation_face
@@ -88,7 +88,7 @@ static func step(e: Enemy, dt: float) -> void:
 	if w.do == "spin":
 		w.th += _whirl(w.t) * w.side * dt
 		if w.tele == null and w.t >= ForgeFoeData.BURST_AT - ForgeFoeData.WARN:
-			w.tele = {"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": w.a.range, "w": 0.0, "t": ForgeFoeData.WARN, "total": ForgeFoeData.WARN, "el": w.a.el, "form": "nova", "dmg": w.dmg * 1.3}
+			w.tele = {"kind": "ring", "x": e.x, "y": e.y, "x2": 0.0, "y2": 0.0, "r": ForgeFoeData.BURST_R, "w": 0.0, "t": ForgeFoeData.WARN, "total": ForgeFoeData.WARN, "el": w.a.el, "form": "nova", "dmg": w.dmg * 1.3}
 			_say(e, w.tele)
 			Run.TE.append(w.tele)
 		if w.tele != null: w.tele.merge({"x": e.x, "y": e.y}, true)
@@ -248,13 +248,13 @@ static func _streak(e: Enemy, i: int, up: Vector2, big: float) -> void:
 
 
 static func _crucible(e: Enemy, i: int, hand: Vector2, up: Vector2, big: float) -> void:
-	var k := T / ForgeFoes.PX * big
+	var k := T / ForgeFoes.px(ID) * big
 	var tint := StoneArt.COLD if e.frozen > 0 else Color.WHITE
 	var a: Vector2 = hand - e.position + up
 	var b: Vector2 = e.act.C[i] - e.position + up
 	var d := b - a
 	var turn := d.angle()
-	Shade.oval(e, b + Vector2(3, 5), 6.4 * big)
+	Shade.oval(e, b + Vector2(3, 5) * big, 6.4 * big)
 	# its chain, link after link, flat and on edge
 	var n := maxi(2, roundi((d.length() - 6 * big) / (3.5 * big)))
 	for j in n:

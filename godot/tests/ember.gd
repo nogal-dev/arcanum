@@ -6,7 +6,7 @@ const FIVE := ["imp", "cinderling", "flarecaller", "emberlancer", "forgegolem"]
 
 func run(runner) -> void:
 	t = runner
-	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "film"]
+	var parts := ["row", "spit", "pot", "cool", "mantis", "throw", "spin", "wall", "stun", "forge", "size", "room", "film"]
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a.get_slice("-", 0) in parts)
 	for part in parts:
 		for a in only: if a.get_slice("-", 0) == part:
@@ -28,8 +28,8 @@ func _alone(id: String, off: Vector2, cd := .1) -> Enemy:
 func _row() -> void:
 	await _start()
 	var row := []
-	for i in 5: row.append(_foe(FIVE[i], Vector2(-170 + i * 85, -90)))
-	for i in 5: row.append(_foe(FIVE[i], Vector2(-170 + i * 85, 100), "elite"))
+	for i in 5: row.append(_foe(FIVE[i], Vector2(-240 + i * 120, -90)))
+	for i in 5: row.append(_foe(FIVE[i], Vector2(-240 + i * 120, 100), "elite"))
 	for e in row:
 		e.sp = 0
 		e.cd = 99.0
@@ -42,8 +42,8 @@ func _row() -> void:
 	await t.shot("ember-hits.png")
 	Hits.show = false
 	for e in row:
-		t.check(not e.hits.is_empty() and e.hits_out < 52, "%s %s is hit in what is seen of it (%.0f for %.0f)" % [e.def.id, e.tier, e.hits_out, e.r])
-	t.check(row[4].act.C.all(func(c): return c.distance_to(row[4].position) > 20 and c.distance_to(row[4].position) < 55), "the golem's crucibles hang by it")
+		t.check(not e.hits.is_empty() and e.hits_out < 95, "%s %s is hit in what is seen of it (%.0f for %.0f)" % [e.def.id, e.tier, e.hits_out, e.r])
+	t.check(row[4].act.C.all(func(c): return c.distance_to(row[4].position) > 40 and c.distance_to(row[4].position) < 112), "the golem's crucibles hang by it")
 
 
 ## The salamander and the slag swell first, and the ball leaves their mouth.
@@ -162,7 +162,7 @@ func _throw() -> void:
 			e.cd = 99.0
 		if shot < 0 and not Run.PR.is_empty():
 			shot = Run.time - began
-			t.check(e.act.do == "throw" and Run.PR[0].r == 10 and Run.PR[0].who == "forgegolem", "a ball out of its crucible")
+			t.check(e.act.do == "throw" and absf(Run.PR[0].r - 14.7) < .1 and Run.PR[0].who == "forgegolem", "a ball out of its crucible")
 			t.check((Run.PR[0].x - e.x) < -25, "in front of it (%.0f)" % (Run.PR[0].x - e.x))
 		if began > 0 and not ts.is_empty() and Run.time - began >= ts[0]: await t.shot("ember-throw-%03d.png" % roundi(ts.pop_front() * 100))
 	t.check(shot > 1.6 and shot <= 2.0, "it leaves at %.2f s" % shot)
@@ -170,7 +170,7 @@ func _throw() -> void:
 
 
 func _spin() -> void:
-	var e := await _alone("forgegolem", Vector2(48, 0))
+	var e := await _alone("forgegolem", Vector2(88, 0))
 	var P: Player = t.player()
 	var began := -1.0
 	var falls := []
@@ -198,7 +198,7 @@ func _spin() -> void:
 	t.check(falls.size() == 2, "one blow of a crucible and the burst")
 	t.check(falls.size() == 2 and absf(falls[1][0] - 2.5) < .06 and falls[0][1] < falls[1][1] * .6, "the burst at 2.5 s, twice as hard")
 	t.check(pushed > 150, "and a crucible shoves you (%.0f)" % pushed)
-	t.check(e.act.C.all(func(c): return c.distance_to(e.position) < 60), "they come to rest by it")
+	t.check(e.act.C.all(func(c): return c.distance_to(e.position) < 112), "they come to rest by it")
 
 
 ## Against something tall the crucibles don't go through.
@@ -208,12 +208,12 @@ func _wall() -> void:
 	var at := Vector2.ZERO
 	for i in 4000:
 		var p: Vector2 = t.player().position + Vector2.from_angle(i * .61) * (200 + i * .9)
-		if at == Vector2.ZERO and not z.bad_step(p, 22, 0, false) and z.blocks_magic(p + Vector2(62, 0), 12) and z.blocks_magic(p + Vector2(62, -20), 12) and z.blocks_magic(p + Vector2(62, 20), 12): at = p
+		if at == Vector2.ZERO and not z.bad_step(p, 42, 0, false) and z.blocks_magic(p + Vector2(84, 0), 12) and z.blocks_magic(p + Vector2(84, -30), 12) and z.blocks_magic(p + Vector2(84, 30), 12): at = p
 	t.check(at != Vector2.ZERO, "a wall (%s)" % [at / 48])
-	t.player().position = at + Vector2(-90, 0)
+	t.player().position = at + Vector2(-110, 0)
 	await t.step(20)
 	for o in Run.E: o.hp = 0
-	var e := _foe("forgegolem", Vector2(90, 0))
+	var e := _foe("forgegolem", Vector2(110, 0))
 	e.sp = 0
 	e.aggro = true
 	t.player().hp = 9999
@@ -226,7 +226,7 @@ func _wall() -> void:
 			n += 1
 			for c in e.act.C: if z.blocks_magic(c, 2): inside += 1
 		if i in [110, 150]: await t.shot("ember-wall-%d.png" % i)
-	t.check(n > 100 and inside < n / 12, "they knock on the wall and don't go through (%d of %d)" % [inside, n * 2])
+	t.check(n > 100 and inside < n / 8, "they knock on the wall and don't go through (%d of %d)" % [inside, n * 2])
 
 
 ## Stunned in the middle of the spin: no burst.
@@ -264,6 +264,52 @@ func _forge() -> void:
 		if i in [60, 130, 200]: await t.shot("ember-forge-%d.png" % i)
 	print("   ms a frame: %.1f" % ((Time.get_ticks_usec() - from) / 240000.0))
 	t.check(P.hp > 0, "nothing breaks")
+
+
+## Beside you, each at its size.
+func _size() -> void:
+	await _start()
+	Run.quiet = true
+	t.main.hud.hide()
+	var row := [_foe("imp", Vector2(-150, 0)), _foe("cinderling", Vector2(-85, 0)), _foe("flarecaller", Vector2(70, 0)), _foe("emberlancer", Vector2(140, 0)), _foe("forgegolem", Vector2(245, 0)), _foe("emberlancer", Vector2(90, 110), "elite"), _foe("forgegolem", Vector2(245, 130), "elite")]
+	for e in row:
+		e.sp = 0
+		e.cd = 99.0
+		e.rotation_face = PI / 2
+	var cam: Camera2D = t.main.world.camera
+	cam.zoom = Vector2.ONE * 1.95
+	cam.position_smoothing_enabled = false
+	cam.set_process(false)
+	cam.set_physics_process(false)
+	cam.global_position = t.player().position + Vector2(75, 60)
+	await t.step(30)
+	await t.shot("ember-size.png")
+	t.check(row[4].r == 40 and row[3].r == 22, "they stand on more ground")
+
+
+## They fit where they live: not in a wall, and nearly all the ground a small one gets to.
+func _room() -> void:
+	for z_ in ["forge2", "forge3", "forge4"]:
+		await t.from_save("mid", z_)
+		await t.step(20)
+		var z: Zone = t.main.world.zone
+		for e in Run.E:
+			if e.trouble != "" or not ForgeFoeData.FEET.has(e.def.id): continue
+			var got := []
+			for r: float in [e.def.r, e.r]:
+				var seen := {Vector2i.ZERO: true}
+				var todo := [Vector2i.ZERO]
+				while not todo.is_empty() and seen.size() < 900:
+					var c: Vector2i = todo.pop_back()
+					for d in [Vector2i.LEFT, Vector2i.RIGHT, Vector2i.UP, Vector2i.DOWN]:
+						var q: Vector2i = c + d
+						if seen.has(q) or absi(q.x) > 14 or absi(q.y) > 14 or z.bad_step(e.position + Vector2(q) * 24, r - 1): continue
+						seen[q] = true
+						todo.append(q)
+				got.append(seen.size())
+			var inside := z.bad_step(e.position, e.r - 1)
+			print("   %s %s %s at %s: %d of %d%s" % [z_, e.tier, e.def.id, (e.position / 48).snapped(Vector2.ONE * .1), got[1], got[0], ", IN A WALL" if inside else ""])
+			t.check(not inside and got[1] > got[0] * .55, "it has room")
 
 
 ## For the videos: one of them, three attacks. ember film-imp ...

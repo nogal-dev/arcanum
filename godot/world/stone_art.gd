@@ -27,7 +27,7 @@ static func pic(n: String) -> Texture2D:
 
 
 ## How big this one is beside a common one of its kind.
-static func big(e: Enemy) -> float: return e.r / float(e.def.r)
+static func big(e: Enemy) -> float: return ForgeFoes.big(e) if ForgeFoes.is_it(e) else e.r / float(e.def.r)
 
 
 ## Its middle to its edge, as it is seen.

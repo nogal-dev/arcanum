@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.164.1: cada criatura de la Forja, a su tamaño
+
+**Qué trae:** el gólem mide 2,2 casillas de ancho (antes 1), la mantis 1,5 de largo (antes 0,95) y la olla un 20 % más. La salamandra y la escoria, igual.
+
+**Para verlo:** la Forja de Ascuas, de la fundición en adelante.
+
+**Lo que decidí yo:** el estallido del gólem llega a 3,5 casillas (antes 2,9), para que no quede dentro de sus propios crisoles; con eso ya no empieza a girar cuando estás fuera de su alcance. Los élites de gólem solo crecen un 12 %, no un 30 %, o serían como la Madre Forja. En el bestiario, la mantis te saca la cabeza y la olla te llega a la barbilla.
+
+**Lo que me deja dudas:** los crisoles barren el doble de sitio: el gólem es más peligroso de cerca.
+
 ## v0.164: las criaturas de la Forja
 
 **Qué trae:** Salamandra de ascuas, Gota de escoria, Olla a presión, Mantis de atizadores y Gólem de yunque, con sus dibujos y sus avisos.

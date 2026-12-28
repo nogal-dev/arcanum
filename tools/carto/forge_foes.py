@@ -41,16 +41,16 @@ def cell(id, clip, i):
     b = book[id]; n = b['clips'][clip]['at'] + i; c = b['cell']
     return Image.open(F + id + '.webp').convert('RGBA').crop((n % b['wide'] * c, n // b['wide'] * c, (n % b['wide'] + 1) * c, (n // b['wide'] + 1) * c)), b['frames'][n]
 for id, clip, i in (('imp', 'walk', 2), ('cinderling', 'spit', 5), ('flarecaller', 'idle', 0), ('emberlancer', 'aim', 10), ('forgegolem', 'idle', 0)):
-    im, f = cell(id, clip, i)
+    b = book[id]; b.setdefault('px', 128); im, f = cell(id, clip, i)
     if id == 'forgegolem':
-        S = 340; o = Image.new('RGBA', (S, S)); o.alpha_composite(im, (S // 2 - im.width // 2, S // 2 - im.height // 2)); im = o
+        S = 680; o = Image.new('RGBA', (S, S)); o.alpha_composite(im, (S // 2 - im.width // 2, S // 2 - im.height // 2)); im = o
         for (hx, hy), (cx, cy) in zip(f['hands'], ((-22, 27), (21, 28))):
-            k = 128 / U; L = math.hypot(cx - hx, cy - hy); a = math.degrees(math.atan2(cy - hy, cx - hx))
+            k = b['px'] / U; L = math.hypot(cx - hx, cy - hy); a = math.degrees(math.atan2(cy - hy, cx - hx))
             for j in range(5):
                 q = Image.open(F + ('linkSide' if j % 2 else 'link') + '.webp').convert('RGBA').rotate(-a, Image.BICUBIC)
                 t = (j + .5) / 5 * (L - 6) / L
                 im.alpha_composite(q, (round(S / 2 + (hx + (cx - hx) * t) * k - q.width / 2), round(S / 2 + (hy + (cy - hy) * t) * k - q.height / 2)))
             q = Image.open(F + 'crucible.webp').convert('RGBA').rotate(90 - a, Image.BICUBIC)
             im.alpha_composite(q, (round(S / 2 + cx * k - q.width / 2), round(S / 2 + cy * k - q.height / 2)))
-    im = im.crop(im.getbbox()); im = im.resize((im.width * 2, im.height * 2), Image.LANCZOS)
+    im = im.crop(im.getbbox()); n = 256 / b['px']; im = im.resize((round(im.width * n), round(im.height * n)), Image.LANCZOS)
     im.save(F + 'page-' + id + '.webp', quality=94)

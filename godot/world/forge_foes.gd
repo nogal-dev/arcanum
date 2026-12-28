@@ -6,7 +6,6 @@ class_name ForgeFoes
 ## `e.act`: what it is in the middle of, and how long it has been at it.
 
 const T := 48.0
-const PX := 128.0
 const INK := Color("#1c1016")
 
 ## Off for the tests that compare the fights with the browser's.
@@ -17,6 +16,16 @@ static var _pics := {}
 
 
 static func is_it(e: Enemy) -> bool: return on and ForgeFoeData.OUT.has(e.def.id)
+
+
+static func _grown(e: Enemy) -> float: return 1.0 if e.tier != "elite" else (ForgeFoeData.ELITE_GOLEM if e.def.id == "forgegolem" else ForgeFoeData.ELITE)
+static func big(e: Enemy) -> float: return ForgeFoeData.SCALE.get(e.def.id, 1.0) * _grown(e)
+## What it stands on, for walls and for the others.
+static func feet(e: Enemy) -> float: return ForgeFoeData.FEET.get(e.def.id, float(e.def.r)) * _grown(e)
+
+
+## How many pixels a square its pictures have; and the loose ones, by the name of whose they are.
+static func px(id: String) -> float: return book(id).get("px", 128.0)
 
 
 static func book(id: String) -> Dictionary:
@@ -130,7 +139,7 @@ static func cool(e: Enemy, el: String) -> bool:
 ## A frame of it.
 static func step(e: Enemy, dt: float) -> void:
 	if e.def.id == "forgegolem": return ForgeGolem.step(e, dt)
-	e.act.ph = e.act.get("ph", 0.0) + dt * clampf(e.velocity.length() / maxf(e.sp, 1), .4, 1.6)
+	e.act.ph = e.act.get("ph", 0.0) + dt * clampf(e.velocity.length() / maxf(e.sp, 1) / big(e), .4, 1.6)
 	if e.act.get("do", "") == "": 
 		if e.def.id == "cinderling": _drips(e, dt)
 		return
@@ -192,7 +201,7 @@ static func _drips(e: Enemy, dt: float) -> void:
 static func drip(ci: CanvasItem, f: Dictionary) -> void:
 	var age: float = f.life - f.t
 	var t := pic("fresh" if age < .7 else ("warm" if age < 1.5 else "cold"))
-	ci.draw_set_transform(Vector2(f.x, f.y), f.turn, Vector2.ONE * T / PX * f.k * minf(1, .4 + age * 4))
+	ci.draw_set_transform(Vector2(f.x, f.y), f.turn, Vector2.ONE * T / px("cinderling") * f.k * minf(1, .4 + age * 4))
 	ci.draw_texture(t, -t.get_size() / 2, Color(1, 1, 1, clampf(f.t / .7, 0, 1)))
 	ci.draw_set_transform(Vector2.ZERO)
 
@@ -222,11 +231,11 @@ static func spikes(ci: CanvasItem, f: Dictionary) -> void:
 			ci.draw_line(tip + Vector2(4, 9), tip + Vector2(4, 9) - d * 12 * f.k, Color(0, 0, 0, .25), 3)
 			var back: Vector2 = a + d * tail + n * side * 5 * f.k
 			if (tip - back).dot(d) > 16:
-				ci.draw_colored_polygon(PackedVector2Array([back, tip - d * 8 + n * 4.2, tip - d * 8 - n * 4.2]), Color("#e8622a", .7))
-				ci.draw_colored_polygon(PackedVector2Array([back.lerp(tip, .35), tip - d * 8 + n * 2, tip - d * 8 - n * 2]), Color("#ffc45a", .9))
+				ci.draw_colored_polygon(PackedVector2Array([back, tip - d * 8 + n * 4.2 * f.k, tip - d * 8 - n * 4.2 * f.k]), Color("#e8622a", .7))
+				ci.draw_colored_polygon(PackedVector2Array([back.lerp(tip, .35), tip - d * 8 + n * 2 * f.k, tip - d * 8 - n * 2 * f.k]), Color("#ffc45a", .9))
 		var shake := sin(stuck * 70 + side) * .14 * maxf(0, 1 - stuck * 5) if stuck > 0 else 0.0
 		var c := Color.WHITE.lerp(Color(.42, .3, .28), smoothstep(.1, .45, stuck)) if stuck > 0 else Color.WHITE
-		ci.draw_set_transform(tip - d * 8 * f.k, d.angle() + PI / 2 + shake + side * .02, Vector2.ONE * T / PX * f.k * 1.15)
+		ci.draw_set_transform(tip - d * 8 * f.k, d.angle() + PI / 2 + shake + side * .02, Vector2.ONE * T / px("emberlancer") * f.k * 1.15)
 		ci.draw_texture(t, -t.get_size() / 2, Color(c, fade))
 		ci.draw_set_transform(Vector2.ZERO)
 
@@ -254,9 +263,9 @@ static func draw_it(e: Enemy) -> void:
 static func paint(e: Enemy, id: String, n: int, up: Vector2, turn: float, size: Vector2) -> void:
 	var t := pic(id)
 	var from := cell(id, n)
-	var k := size * T / PX
+	var k := size * T / px(id)
 	var box := Rect2(-from.size / 2, from.size)
-	Shade.tex(e, t, Transform2D(turn, k, 0, Vector2(3, 4) + (up if up.length() < 10 else Vector2.ZERO)), box, 1.0, from)
+	Shade.tex(e, t, Transform2D(turn, k, 0, Vector2(3, 4) * absf(size.y) + (up if up.length() < 10 else Vector2.ZERO)), box, 1.0, from)
 	e.draw_set_transform(up, turn, k)
 	e.draw_texture_rect_region(t, box, from, StoneArt.COLD if e.frozen > 0 else (StoneArt.DAZED if e.stun > 0 else Color.WHITE))
 	e.draw_set_transform(Vector2.ZERO)

@@ -11,6 +11,8 @@
 - **Ningún monstruo puede verse atravesando una pared.** Antes se mueven o se rehacen los grupos.
 - Bruto 145 % y Sapo 130 % en los retratos.
 
+- **La Forja ya está en el juego a su tamaño** (28 de diciembre, v0.164.1): gólem 195 % y 2,2 casillas de ancho; mantis 140 % y 1,1; olla 80 % y 0,82; salamandra 0,65 y escoria 0,52, sin cambiar. Las demás siguen esperando a la tabla.
+
 ## Por decidir
 
 1. **Los élites.** Hoy: en uno de cada tres grupos, el primero; los jefes de los forajidos, Lisle y el primero de un grupo de los gremios. Triple de vida, 40 % más de daño, resistencia al control, 2,5 veces la experiencia y 1,3 veces más grandes. Propuesta: que no crezcan y lleven una marca propia; quitarlos o no, cuando haya cazas.

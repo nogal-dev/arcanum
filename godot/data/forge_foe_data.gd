@@ -6,7 +6,13 @@ class_name ForgeFoeData
 const LEAD := {"imp": .595, "cinderling": .54}
 ## From their middle to where it leaves, in units.
 const MOUTH := {"imp": 21.6, "cinderling": 14.4}
-## How far they reach, for what is written round them.
+## How big they are drawn, by the Cartographer's own measure (v0.164.1, the owner's: a golem isn't smaller than a man, nor the mantis), and how
+## much ground they need under them, in units. An elite grows as the rest do, but the golem, that would be as big as the Forgemother.
+const SCALE := {"flarecaller": 1.2, "emberlancer": 1.55, "forgegolem": 2.1}
+const FEET := {"flarecaller": 17.0, "emberlancer": 22.0, "forgegolem": 40.0}
+const ELITE := 1.3
+const ELITE_GOLEM := 1.12
+## How far they reach, for what is written round them, at the size they were drawn.
 const OUT := {"imp": 20.0, "cinderling": 14.0, "flarecaller": 20.0, "emberlancer": 22.0, "forgegolem": 28.0}
 
 ## The pressure pot: it puts its lid on and turns red (you see the ring), and it blows; water or frost before that, and it only cools.
@@ -28,9 +34,10 @@ const WARN := .8            # its burst is told this long before
 const BURST_AT := 2.5       # just as it reaches its top speed
 const TOUCH := .625         # of its damage: a crucible that hits you as it spins, once in each spin
 const SHOVE := 300.0
-const BALL_R := 10.0
+const BURST_R := 170.0      # its ring: past its crucibles, and past where it begins to turn
+const BALL_R := 7.0
 const THROWS := 2           # so many from afar, and then it comes for you
-const NEAR := 120.0         # this near it spins, whatever it was about to do
+const NEAR := 150.0         # this near it spins, whatever it was about to do
 const CHAIN := .46
 const SLACK := .2
 const BODY := .52

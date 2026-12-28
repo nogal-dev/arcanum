@@ -89,11 +89,12 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	e.max = e.hp
 	e.sp = d.sp
 	e.def = d
+	e.tier = t
+	if ForgeFoes.is_it(e): e.r = ForgeFoes.feet(e)
 	e.lvl = level
 	e.cd = 1 + Run.rand() * 1.5
 	e.hx = at.x
 	e.hy = at.y
-	e.tier = t
 	e.ename = d.name + (" (elite)" if t == "elite" else "")
 	e.dmg = d.dmg * dmg_mul
 	return e
