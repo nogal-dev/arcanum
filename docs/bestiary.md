@@ -38,7 +38,7 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 - **Cuántas hacen falta depende de cuántas hay** (dueño): 5 y 20 las corrientes; 3 y 10 las que son entre 10 y 24 en el mundo; 2 y 5 las que son menos de 10, y los forajidos; 2 y 3 las muy raras. Los jefes, con una. Un forajido que se rinde también cuenta.
 - **El dibujo:** la hoja siguiente. Un lápiz os dibuja deprisa la primera vez; después ya está. La persona eres tú, con tu raza y tu ropa, a tu altura (humano 1,75 m; elfo 1,85; enano 1,35; mediano 1,10; orco 1,95: propuesta de Claude), y debajo una frase tuya que depende de ella.
 - Las medidas salen de la tabla de tamaños (`tamanos.md`), que sigue abierta: si cambia, cambian solas. Hasta que se aplique, el libro dice más ancho del que tienen en el mundo.
-- **Falta del Cartógrafo:** gente de frente y de cuerpo entero (dueño: «tampoco hace falta currárselo muchísimo, pero sí medio decente»; servirá para todas las escenas de frente), y los retratos de las demás criaturas. Tu mitad de abajo es de prestado.
+- **Falta del Cartógrafo:** gente de frente y de cuerpo entero (dueño: «tampoco hace falta currárselo muchísimo, pero sí medio decente»; servirá para todas las escenas de frente; pedido el 28 de diciembre, `para-cartografo-gente-de-frente.md`, con tantas rondas de revisor como hagan falta: no puede quedar raro), y los retratos de las demás criaturas. Tu mitad de abajo es de prestado.
 
 ## Las debilidades: hoy no existen
 
