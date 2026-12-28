@@ -14,7 +14,7 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 
 | Elemento | Qué hace | Daño | Cómo se juega |
 |---|---|---|---|
-| **Fuego** | Un rayo fino que lo va marcando todo. Un instante después, la línea por donde pasó estalla. | 40 por segundo, y 90 el estallido, una vez por segundo a cada uno. | Lo pasas de lado a lado, y ves reventar toda la fila. |
+| **Fuego** | Un rayo fino con todo el calor en la punta. La punta dibuja en el suelo una raya al rojo, que medio segundo después va estallando detrás. | 40 por segundo la línea, y 90 el estallido, una vez por segundo a cada uno. | Llevas la punta donde quieras, cerca o lejos, y dibujas dónde estalla. |
 | **Agua** | Un chorro en arco que pasa por encima de enemigos y rocas, y cae donde apuntas. El charco va creciendo. | 70 por segundo a todos los del charco. | Para dar al de atrás, o a quien se esconde tras una roca. |
 | **Tierra** | Les echa el peso de la tierra encima: cada vez andan más despacio, y no pueden saltar ni embestir. | 65 por segundo. | Al soltar caen de rodillas, hasta un segundo. A los que vuelan los baja al suelo. |
 | **Viento** | Un túnel de viento. Lo que lances por dentro va el doble de rápido y llega más lejos. Lo suyo se desvía. | 45 por segundo, y un 25 % más a lo que pase por dentro. | Mantienes el túnel con un botón, y disparas con otro. |
@@ -29,7 +29,7 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 
 ## Lo que hay que vigilar
 
-- **Fuego:** a uno solo, dejándolo quieto encima, también le estalla una vez por segundo.
+- **Fuego (aclarado con el dueño):** solo estalla lo que dibuja la punta, nunca toda la línea. Al encenderlo, la punta sale de ti y llega hasta donde apuntas, así que lo primero que dibuja es una recta; luego, solo lo que recorra. La punta está donde apuntas, hasta ocho casillas, o en la pared con la que choque; con mando, la distancia es cuánto inclinas la palanca. Se ve como un punto casi blanco, con chispas, que funde el suelo; la línea hasta ti es fina y mucho más floja. Las explosiones, de una casilla a cada lado. Con la punta quieta, estalla ahí una vez por segundo.
 - **Tierra:** a jefes solo los frena; sin caer de rodillas, salvo los de tamaño de persona, medio segundo.
 - **Viento:** vale también para lo que lancen quienes luchan contigo. En el Risco se suma a las ráfagas.
 - **Acero:** el hilo da de sí diez casillas; si te alejas más, se suelta. Se clava en suelo, pared o roca, no en un enemigo. Lo ves tú siempre, con un brillo que lo recorre.
