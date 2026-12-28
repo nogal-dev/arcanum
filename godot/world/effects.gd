@@ -4,7 +4,7 @@ extends Node2D
 ## the GROUND layer under the creatures (telegraphs, traps, ground zones, summons), the AIR layer over them (waves,
 ## projectiles, rings and lines, aura, orbs, shield), and the TEXT layer over everything (floating numbers and words).
 
-enum Layer { GROUND, AIR, TEXT }
+enum Layer { GROUND, AIR, OVER, TEXT }
 
 var layer := Layer.GROUND
 
@@ -18,7 +18,7 @@ static func C(el: String) -> Color: return Color(MagicData.ELEMENTS[el].c) if el
 
 
 func _init() -> void: texture_filter = TEXTURE_FILTER_LINEAR_WITH_MIPMAPS      # (the orbs' pictures are drawn small)
-func _ready() -> void: if layer != Layer.TEXT: OrbFX.on(self).square(OrbFX.FLAME, "fire", Vector2.ZERO, .5, 0, 0, 0, 0)      # (nobody sees it: the graphics card gets it ready as the game opens, not at the first spell)
+func _ready() -> void: if layer < Layer.OVER: OrbFX.on(self).square(OrbFX.FLAME, "fire", Vector2.ZERO, .5, 0, 0, 0, 0)      # (nobody sees it: the graphics card gets it ready as the game opens, not at the first spell)
 func _process(_dt: float) -> void: queue_redraw()
 
 
@@ -26,6 +26,8 @@ func _draw() -> void:
 	match layer:
 		Layer.GROUND: _ground()
 		Layer.AIR: _air()
+		Layer.OVER:      # (over you: what has you in its teeth)
+			for f in Run.FX: if f.type == "maw" and _on_view(f.tr): MarshArt.maw(self, f, true)
 		Layer.TEXT: _text()
 
 
@@ -47,7 +49,10 @@ func _ground() -> void:
 	var t_now := Run.time
 	var fx := OrbFX.on(self)
 	for p in Run.PR: if p.get("form", "") == "orb" and p.get("look", "") == "": Shade.disc(self, Vector2(p.x + 4, p.y + 9), p.r + 3, .55)
-	for f in Run.FX: fx.ground(f)
+	for f in Run.FX:
+		if f.type == "maw":
+			if _on_view(f.tr): MarshArt.maw(self, f, false)
+		else: fx.ground(f)
 	for t in Run.TE:
 		if not _on_view(t): continue
 		var c := C(t.el)
@@ -57,7 +62,7 @@ func _ground() -> void:
 		elif t.kind == "ring": draw_circle(Vector2(t.x, t.y), t.r, col)
 		else: _dashed_circle(Vector2(t.x, t.y), t.r, col, 2, 5, 6)
 	for r in Run.TR:
-		if not _on_view(r): continue
+		if not _on_view(r) or r.get("look", "") == "maw": continue
 		var c := C(r.el)
 		var at := Vector2(r.x, r.y)
 		if r.team == "player" and _tier_of(r) > 0: _dashed_circle(at, r.r, rim(r.el), 4, 3 if r.trap else 7, 7 if r.trap else 5)
@@ -194,8 +199,10 @@ func _air() -> void:
 		var m = p.get("mods")
 		var tier: int = int(m.get("tier", 0)) if m is Dictionary and p.get("team", "player") != "enemy" else 0
 		if p.get("look", "") == "fist": StoneArt.fist(self, Vector2(p.x, p.y), p.r, Run.time * 13)
+		elif p.get("look", "") == "light": MarshArt.light(self, Vector2(p.x, p.y), p.r, Vector2(p.vx, p.vy))
 		else: orb(self, Vector2(p.x, p.y), p.r, p.el, tier, Run.time + hh(p.x * .01), p.get("form", ""), Vector2(p.vx, p.vy), p.get("gone", 999.0))
 	for f in Run.FX:
+		if f.type == "maw": continue
 		if f.type in ["burst", "leap"]:
 			fx.top(f, Run.time)
 			continue

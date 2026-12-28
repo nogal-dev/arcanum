@@ -83,6 +83,11 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 				var from := StoneArt.fist_from(e, ang)
 				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
 				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "fist"}, true)
+			elif e.def.id == "wisp":
+				# (the light out of its lantern: v0.161)
+				var from := MarshArt.light_from(e, ang)
+				var to := (P.position - from).normalized() if P.position.distance_to(from) > 24 else Vector2(ca, sa)
+				Run.PR[-1].merge({"x": from.x, "y": from.y, "vx": to.x * sp, "vy": to.y * sp, "look": "light"}, true)
 		"lance":
 			var len := range_ + 40
 			Run.TE.append({"kind": "line", "x": e.x, "y": e.y, "x2": e.x + ca * len, "y2": e.y + sa * len, "r": 0.0, "w": 16.0, "t": .75, "total": .75, "el": a.el, "form": "lance", "dmg": dmg * 1.4})
@@ -103,6 +108,7 @@ static func attack(e: Enemy, a: Dictionary, P: Body = Run.P) -> void:
 				Run.EO.append({"owner": e, "ang": k * PI / 3, "R": 70.0 + (k % 2) * 60, "t": 6.0, "el": a.el, "dmg": dmg * .8, "x": e.x, "y": e.y, "hitAt": -9.0, "near": 9e9})
 		"trap":
 			Run.TR.append({"team": "enemy", "x": P.x, "y": P.y, "t": 1.1, "trap": false, "life": 0.0, "el": a.el, "dmg": dmg * 1.6, "r": 62.0, "mods": null})
+			if e.def.id == "lurker": MarshArt.open(Run.TR[-1])
 		"beam":
 			# A long ray that warns, then burns along its line.
 			var len := range_ + 80
@@ -308,7 +314,7 @@ static func update(dt: float, zone: Zone) -> void:
 			elif d < want * .5: mv = -dv / d * .5
 			e.cd -= dt * (1.0 if f > 0 else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
-			if e.def.id == "pebble" and d >= reach + 20: e.cd = maxf(e.cd, StoneArt.WIND)
+			if e.def.id in ["pebble", "wisp"] and d >= reach + 20: e.cd = maxf(e.cd, StoneArt.WIND)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
@@ -333,5 +339,6 @@ static func update(dt: float, zone: Zone) -> void:
 		if mv != Vector2.ZERO and not (apart and e.aggro and Storeys.close):
 			var to := steer(e, mv, zone)
 			mv = unstick(e, mv, zone) if to == Vector2.ZERO and round_ else to
+		if MarshArt.still(e): mv = Vector2.ZERO
 		_going(e, mv * e.sp * f, dt)
 		e.move(dt, mv * e.sp * f * Natures.pace(e) * Archive.pace(zone, e), zone)

@@ -4,8 +4,8 @@ class_name StoneArt
 ## Pictures in assets/foes (tools/carto/pieces.cjs): facing north, all of one creature's postures on one frame.
 
 const T := 48.0
-const KINDS := {"pebble": 128.0, "spiker": 128.0, "brute": 96.0, "quaker": 96.0}      # pixels a square in its pictures
-const OUT := {"pebble": 19.0, "spiker": 23.0, "brute": 30.0, "quaker": 30.0}          # how far they reach, for what is written round them
+const KINDS := {"pebble": 128.0, "spiker": 128.0, "brute": 96.0, "quaker": 96.0, "wisp": 128.0, "lurker": 128.0, "archer": 128.0}      # pixels a square in its pictures
+const OUT := {"pebble": 19.0, "spiker": 23.0, "brute": 30.0, "quaker": 30.0, "wisp": 22.0, "lurker": 25.0, "archer": 22.0}          # how far they reach, for what is written round them
 ## The sprite's arm: back, up, front and down, and once more as far as the front, where the fist leaves it (seconds for each).
 const TURN := ["back", "up", "front", "down", "back", "up"]
 const STEP := .08
@@ -38,6 +38,7 @@ static func dazed(e: Enemy) -> bool: return e.frozen > 0 or e.stun > 0
 
 
 static func pose(e: Enemy) -> String:
+	if MarshArt.is_it(e): return MarshArt.pose(e)
 	if dazed(e): return "idle"
 	var ago := Run.time - e.cast_at
 	if e.def.id == "pebble":
@@ -67,6 +68,7 @@ static func fist_from(e: Enemy, ang: float) -> Vector2: return e.position + FIST
 static func _face(e: Enemy) -> void:
 	if dazed(e): return
 	var to := e.rotation_face
+	if MarshArt.still(e): return
 	if Run.time - e.cast_at < e.cast_len: to = e.cast_ang
 	elif e.aggro and Run.P != null: to = (_whom(e).position - e.position).angle()
 	elif e.velocity.length() > 5: to = e.velocity.angle()
@@ -76,20 +78,24 @@ static func _face(e: Enemy) -> void:
 static func draw_it(e: Enemy) -> void:
 	_face(e)
 	var id: String = e.def.id
-	var t := pic(id + "-" + pose(e))
+	var now := pose(e)
+	var t := pic(id + "-" + now)
 	var k := big(e) * T / float(KINDS[id])
 	var turn := e.rotation_face + PI / 2
 	var way := Vector2.from_angle(e.rotation_face)
 	var size := Vector2.ONE * k
 	var up := Vector2(-4, -26) * Artifacts.lift(e)
+	var float_ := Vector2(5, 8) if id == "wisp" else Vector2.ZERO      # (it hangs in the air: its shadow falls farther off)
 	# as the blow lands: the club comes down ahead of it, the toad flattens
 	var since := Run.time - e.cast_at - e.cast_len
 	if e.cast_len > 0 and since >= 0 and since < .22 and not dazed(e):
 		var f := 1 - since / .22
-		if id == "quaker": size *= Vector2(1 + .12 * f, 1 - .08 * f)
+		if id == "archer": up -= way * 3 * f
+		elif id == "quaker": size *= Vector2(1 + .12 * f, 1 - .08 * f)
 		else: up += way * 6 * f
 	var box := Rect2(-t.get_size() / 2, t.get_size())
-	Shade.tex(e, t, Transform2D(turn, size, 0, Vector2(3, 4) + (up if up.length() < 10 else Vector2.ZERO)), box)
+	Shade.tex(e, t, Transform2D(turn, size, 0, Vector2(3, 4) + float_ + (up if up.length() < 10 else Vector2.ZERO)), box)
+	if id == "wisp": MarshArt.rays(e, now, up, turn, big(e))
 	e.draw_set_transform(up, turn, size)
 	e.draw_texture_rect(t, box, false, COLD if e.frozen > 0 else (DAZED if e.stun > 0 else Color.WHITE))
 	e.draw_set_transform(Vector2.ZERO)

@@ -14,6 +14,7 @@ SETS = [
     ('people/foes/*.png', 1.4, 3.1), ('people/marsh/halla.png', 1.217, 3.1), ('people/marsh/halla-walk*.png', 1.217, 3.1), ('people/marsh/halla-push*.png', 1.217, 3.1),
     ('deep/mine/golem-stand.webp', 64 / 48, 4), ('deep/mine/golem-strike.webp', 64 / 48, 4), ('deep/mine/heart-*-body.webp', 64 / 48, 4),
     ('foes/pebble-[!f]*.webp', 128 / 48, 2.2), ('foes/pebble-front.webp', 128 / 48, 2.2), ('foes/spiker-*.webp', 128 / 48, 2.2), ('foes/brute-*.webp', 2, 3), ('foes/quaker-*.webp', 2, 2.5),
+    ('foes/wisp-*.webp', 128 / 48, .8), ('foes/lurker-*.webp', 128 / 48, 1.2), ('foes/archer-*.webp', 128 / 48, 1),
     ('forge/mother-stand-c*.webp', 0, 4), ('forge/mother-raise-c*.webp', 0, 4),
     ('quarry/colossus-body-?.webp', 64 / 48, 4), ('quarry/colossus-left-*.webp', 64 / 48, 4), ('quarry/colossus-right-*.webp', 64 / 48, 4), ('quarry/colossus-sleep.webp', 64 / 48, 4), ('quarry/colossus-rise*.webp', 64 / 48, 4),
     ('marsh/crab.webp', 96 / 58, 4), ('marsh/crab-bruised.webp', 96 / 58, 4), ('marsh/crabclaw-*.webp', 96 / 58, 4), ('marsh/crableg-*.webp', 96 / 58, 3), ('marsh/bow-worn.webp', 2, 4), ('marsh/roofshell.webp', 1.92, 4),
@@ -28,6 +29,26 @@ ERASE = {
     'people/foes/lookout': [[34, 30, 59, 46]], 'people/foes/lookout-walk1': [[34, 30, 59, 46]], 'people/foes/lookout-walk2': [[34, 30, 59, 46]],
     'people/foes/rook-pick1': [[95, 78, 140, 100]],
 }
+
+
+# creatures whose own drawing says where they are solid (pieces.cjs writes it): circles and stretches, in squares from the middle
+SAID = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'foe_hits.json')))
+
+
+def said(name, im, k):
+    q, big = SAID[name], 4
+    m = Image.new('L', (im.width * big, im.height * big))
+    d = ImageDraw.Draw(m)
+    at = lambda x, y: ((im.width / 2 + x * q['px']) * big, (im.height / 2 + y * q['px']) * big)
+    def dot(x, y, r):
+        x, y = at(x, y)
+        r *= q['px'] * big
+        d.ellipse([x - r, y - r, x + r, y + r], fill=255)
+    for h in q['hit']:
+        if h['shape'] == 'circle': dot(h['x'], h['y'], h['r'])
+        else:
+            for i in range(41): dot(h['x1'] + (h['x2'] - h['x1']) * i / 40, h['y1'] + (h['y2'] - h['y1']) * i / 40, h['thick'] / 2)
+    return np.array(m.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)) > 110
 
 
 def far_from(mask):
@@ -100,6 +121,7 @@ def main():
             small = im.resize((max(1, round(im.width * k)), max(1, round(im.height * k))), Image.LANCZOS)
             a = np.array(small)[:, :, 3] > 110
             for b in ERASE.get(name, []): a[int(b[1] * k):int(b[3] * k), int(b[0] * k):int(b[2] * k)] = False
+            if name in SAID: a = said(name, im, k)
             circles, solid, cover, spill = fit(a, thin * u * k)
             old[name] = [[round(float((x + .5) / k), 1), round(float((y + .5) / k), 1), round(float(r / k), 1)] for x, y, r in circles]
             print('%-34s %2d circles, %3d%% covered, %2d%% over' % (name, len(circles), cover * 100, spill * 100), '' if cover > .9 and spill < .1 else '  <--')

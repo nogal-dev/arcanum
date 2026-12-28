@@ -60,7 +60,7 @@ En total 1,15 s; hoy tu trampa tarda 0,9 y la de los enemigos 1,1.
 - **Su boca avisa:** la planta abre la suya al poner el cepo y la cierra un poco antes de que se cierre el de tus pies. Verla cerrar te da el tiempo justo de salir con el impulso si tienes reflejos; andando, no.
 - Propuesta: el cepo se cierra a los 1,1 s, como hoy; su boca, a los 0,75. Quedan 0,35 s, y se ajusta jugando.
 - Para que se vea en las dos: los dientes de las dos bocas empiezan a la vez y los suyos llegan antes.
-- Sin decidir: que se quede clavada en el suelo mientras ataca (propuesta de Claude: sí).
+- Decidido (dueño): la planta se queda quieta mientras ataca. **En el juego desde la v0.161** (`world/marsh_art.gd`).
 
 ## Dibujo o efecto (dueño, 28 de diciembre)
 

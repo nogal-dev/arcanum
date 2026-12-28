@@ -21,7 +21,7 @@ var test_input := {}
 
 func _ready() -> void:
 	# drawing order: the zone, the ground layer, creatures, the air layer, you, floating text (over roofs and the dark)
-	for spec in [["Ground", Effects.Layer.GROUND, 1], ["Air", Effects.Layer.AIR, 3], ["Text", Effects.Layer.TEXT, 7]]:
+	for spec in [["Ground", Effects.Layer.GROUND, 1], ["Air", Effects.Layer.AIR, 3], ["Over", Effects.Layer.OVER, 5], ["Text", Effects.Layer.TEXT, 7]]:
 		var fx := Effects.new()
 		fx.name = spec[0]
 		fx.layer = spec[1]

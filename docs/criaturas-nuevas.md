@@ -23,3 +23,7 @@ Los diseños son bocetos del Cartógrafo; los eligió el dueño el 27 de diciemb
 | **Tortuga de túmulo** (`piedra-quaker.jpg` A) | Una piedra pesada que cae donde estás | Los campos de alrededor de la capital | No ataca si la dejas en paz. Dentro del caparazón no le haces nada; levanta la losa para tirar |
 
 La versión grande de la tortuga es una cacería: `gremios-historias.md`, «Cacerías menores».
+
+## La marisma (en el juego desde la v0.161)
+
+El Fuego fatuo es un farol en una mano de niebla; el Acechador, una planta cepo, quieta mientras ataca (dueño); el Arquero de escarcha, una arquera de hielo. Dibujos del Cartógrafo, v1131. Faltan sus retratos de frente.

@@ -40,9 +40,9 @@ const NOTES := {
 		"Line, circle, mark on the ground. Once I could tell them apart, it had nothing left to teach me."],
 	"tide": ["It moves its hands and the marsh answers.",
 		"Its water doesn't fly at me: it reaches me. If I'm far enough, there is nobody to reach."],
-	"wisp": ["A light in the mist. It wasn't somebody with a lantern.",
-		"Quick, and so are its shots. I move before it throws, not after."],
-	"lurker": ["I took it for a bush until the bush looked at me.",
+	"wisp": ["A lantern in the mist. There was a hand holding it, and nobody behind the hand.",
+		"It swings the light back before it lets it go. I move then, not after."],
+	"lurker": ["I took it for a plant, until it opened down the middle and there were teeth.",
 		"It never aims at me, but at the ground I stand on. I leave it the ground."],
 	"archer": ["It draws a bow of ice and takes its time. It has plenty.",
 		"The line shows before the arrow. Whoever crosses it, instead of running along it, gets away."],
@@ -138,6 +138,8 @@ const FORMS := {
 	"stab": "Lunges at you, then strikes where you were.",
 }
 const FIST := "Its own fist, straight at where you are. Its arm goes all the way round first."
+const LIGHT := "The light in its lantern, straight at where you are. It swings it back first."
+const MAW := "Opens a mouth in the ground under you. Its teeth show first; you still have time to get out."
 const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
 const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 

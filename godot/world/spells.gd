@@ -1238,7 +1238,7 @@ static func update_spells(dt: float) -> void:
 
 
 static func erupt(r: Dictionary) -> void:
-	Run.ring(r.x, r.y, r.r, C(r.el), .4)
+	if r.get("look", "") != "maw": Run.ring(r.x, r.y, r.r, C(r.el), .4)
 	var mods: Dictionary = r.mods if r.mods != null else ZERO
 	if r.team == "player":
 		Sight.noise(Vector2(r.x, r.y), r.el)
@@ -1260,5 +1260,8 @@ static func erupt(r: Dictionary) -> void:
 	else:
 		if not Mates.list.is_empty(): Mates.burst(r)
 		var d := Vector2(Run.P.x - r.x, Run.P.y - r.y).length()
-		if Hits.you_touch(r.x, r.y, r.r): Combat.hit_player(r.dmg, r.el, "trap", r)
+		if Hits.you_touch(r.x, r.y, r.r):
+			var hp: float = Run.P.hp
+			Combat.hit_player(r.dmg, r.el, "trap", r)
+			r.got = Run.P.hp < hp      # (the lurker's mouth shuts over you, unless you got away or stopped it)
 		elif d < r.r + 50: Combat.dodged(r.el, "trap", false, r.get("who", ""))

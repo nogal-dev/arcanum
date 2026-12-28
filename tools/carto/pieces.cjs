@@ -94,6 +94,10 @@ const F = {
   spiker: ['stoneMole', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 128, ...bare })],
   brute: ['stoneBrute', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 96, ...bare })],
   quaker: ['stoneToad', each(['idle', 'move1', 'move2', 'attack'], 'stage', { px: 96, ...bare })],
+  // the marsh's (v0.161; v1131+): the lantern's rays are the game's
+  wisp: ['marshWisp', each(['s0', 's1', 's2', 's3', 's4', 's5', 's6', 's7', 'pull', 'wind', 'fling', 'loose', 'fill'], 'stage', { px: 128, glow: false, ...bare })],
+  lurker: ['marshPlant', each(['idle', 'breath', 'move1', 'move2', 'crack', 'half', 'attack'], 'stage', { px: 128, ...bare })],
+  archer: ['marshArcher', each(['idle', 'move1', 'move2', 'reach', 'draw', 'attack', 'loose'], 'stage', { px: 128, ...bare })],
 };
 // strips: the line it follows, in squares of the zone (the same as FavourData.SLANT, and ash.py's ROOTS and WALL)
 const ROOTS = [[68, 81], [60, 88], [50, 95], [40, 90], [31.6, 87.4]];
@@ -162,6 +166,10 @@ const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
       console.log(name);
     }
     for (const d in sizes) fs.writeFileSync(book(d), JSON.stringify(sizes[d]));
+    // (the marsh's creatures say themselves where they are solid: hits.py measures that instead of the picture)
+    const said = 'tools/carto/foe_hits.json', hits = fs.existsSync(said) ? JSON.parse(fs.readFileSync(said, 'utf8')) : {};
+    for (const n in seen) if (/^(wisp|lurker|archer)-/.test(n) && seen[n].where) hits['foes/' + n] = { px: 128, hit: seen[n].where.hit, light: seen[n].where.light };
+    fs.writeFileSync(said, JSON.stringify(hits));
     fs.writeFileSync('test/pieces.json', JSON.stringify(seen, null, 1));
   } finally { await c.close(); }
 })().catch(e => { console.error(e); process.exit(1); });

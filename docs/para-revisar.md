@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.161: las criaturas de la marisma
+
+**Qué trae:** el Fuego fatuo, el Acechador y el Arquero de escarcha con sus dibujos, y el cepo que se abre en el suelo bajo tus pies.
+
+**Para verlo:** en la marisma; al Fuego fatuo y al Arquero también te los cruzas en Rimewater.
+
+**Lo que decidí yo:** el Fuego fatuo avisa antes de lanzar (medio segundo de impulso; antes, nada); en el agua el cepo se hunde en vez de cubrirse de tierra; si paras el golpe con el escudo, la boca no se cierra sobre ti. Los daños son los de antes. He cambiado sus notas del bestiario.
+
+**Lo que me deja dudas:** si te vas andando nada más ver los dientes puede que salgas; solo he probado la huida con un dash.
+
+**De prestado:** en el bestiario salen vistos desde arriba hasta tener retrato de frente.
+
 ## v0.160: los orbes, con efectos, y tu mago respira
 
 **Qué trae:** los diez orbes vuelan y revientan con efectos en vez de dibujos, los tuyos y los de los enemigos. Quieto, tu mago respira, y más deprisa si vienes de correr.
