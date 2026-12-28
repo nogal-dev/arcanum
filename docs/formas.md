@@ -20,7 +20,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | No |
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
-| Haz (antes «rayo») | Lanza + canalización | Aprobados (`haces.md`) | No | No |
+| Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | No |
 | Aura | Nova + canalización | No | No | No |
 
 ## De mezclar con el escudo
@@ -42,7 +42,7 @@ Todavía no existen en el juego. La idea es de `design.md`; los nombres de aquí
 
 ## Luz y oscuridad
 
-Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. El haz, aprobado también, en `haces.md`, sin nombre todavía. Faltan las formas que vengan después.
+Aparte de los diez elementos. Su efecto, aprobado. Sus hechizos en las nueve formas ya diseñadas, aprobados, en `luz-oscuridad.md`, y con nombre. El haz, aprobado también, en `haces.md`, y con nombre. Faltan las formas que vengan después.
 
 ## Nombres en español: hielo, rayo y haz
 

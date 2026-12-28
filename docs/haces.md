@@ -1,6 +1,6 @@
 # Los haces, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Los doce, aprobados por el dueño (28 de diciembre). Nada montado.** Los nombres, por elegir. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
+**Los doce, aprobados por el dueño (28 de diciembre). Nada montado.** Los nombres, elegidos también, en `nombres-hechizos.md`. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
 
 ![Boceto](haces.png)
 

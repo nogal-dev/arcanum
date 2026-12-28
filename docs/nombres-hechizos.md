@@ -184,7 +184,26 @@ Efectos en `olas.md`. Elegidos el 28 de diciembre, sin montar.
 | Arena | Duna ambulante | Walking Dune |
 | Vapor | Banco de niebla | Fog Bank |
 
-### Luz y oscuridad: en las nueve formas
+### Haz: una línea continua hacia donde apuntas
+
+Efectos en `haces.md`. Los doce elementos a la vez. Elegidos el 28 de diciembre, sin montar. «Hilo de la parca» es por las Parcas, que cortan el hilo de la vida.
+
+| Elemento | Español | Inglés |
+|---|---|---|
+| Fuego | Reguero de pólvora | Powder Trail |
+| Agua | Cascada celeste | Sky Cascade |
+| Tierra | Penitencia pétrea | Stone Penance |
+| Viento | Cañón de viento | Wind Cannon |
+| Rayo | Telar del trueno | Thunder Loom |
+| Acero | Hilo de la parca | Reaper's Thread |
+| Planta | Sueño primaveral | Spring Slumber |
+| Hielo | Frontera gélida | Frozen Frontier |
+| Arena | Arena voraz | Voracious Sand |
+| Vapor | Géiser | Geyser |
+| Luz | Fulgor interior | Inner Radiance |
+| Oscuridad | Manos del abismo | Hands of the Abyss |
+
+### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
 
@@ -224,7 +243,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Guardián de arena | Arena leal |
 | Duna alzada | Arena leal |
 | Velo de bruma | Cortina de vapor |
-| Géiser | la trampa de agua (al dueño le gusta para otra cosa) |
 | Empalador | Fauces de acero |
 | Torbellino | la trampa de viento |
 | Tolvanera | la trampa de viento |
@@ -238,7 +256,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Hielo fino | Hielo traicionero |
 | Boca del desierto | Garganta de arena |
 | Escape de vapor | Fumarola |
-| Reguero de pólvora | Mecha viva |
 | Golpe de mar | Resaca |
 | Canto rodado | Roca madre |
 | Viento errante | Media luna |
@@ -279,6 +296,24 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Lomo del desierto | Duna ambulante |
 | Simún | Duna ambulante |
 | Niebla cómplice | Banco de niebla |
+| Rúbrica de fuego | Reguero de pólvora |
+| Diluvio | Cascada celeste |
+| Peso del mundo | Penitencia pétrea (al dueño le gusta) |
+| Alas prestadas | Cañón de viento (al dueño le mola: algo que haga volar lo tuyo) |
+| Aguja de viento | Cañón de viento |
+| Telar eléctrico | Telar del trueno |
+| Cuerda de acero | Hilo de la parca |
+| Polen primaveral | Sueño primaveral |
+| Polen dorado | Sueño primaveral |
+| Frontera blanca | Frontera gélida |
+| Muralla polar | Frontera gélida |
+| Presión indomable | Géiser |
+| Aguja en rojo | Géiser |
+| Luz desbordada | Fulgor interior |
+| Manos de la noche | Manos del abismo |
+| Filo de agua | Suelto |
+| Hielo azul | Suelto |
+| Aguijón del desierto | Suelto |
 | Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 | Eclipse | reservado: algo grande, quizá la fusión de luz y oscuridad |
 | Terror nocturno | Marea de pesadillas (al dueño le gusta mucho para otra cosa) |
@@ -300,21 +335,6 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 ## Ideas para las demás formas
 
 **No son sus nombres.** Se escribieron antes de tener los efectos, y no obligan a nada. Al diseñar una forma se miran por si alguno da una buena idea; si el efecto acaba siendo otro, el nombre cambia con él.
-
-### Rayo: una línea continua hacia donde apuntas
-
-| Elemento | Español | Inglés |
-|---|---|---|
-| Fuego | (la que había, para la canalización: Mirada solar) | |
-| Agua | Filo de agua | Waterblade |
-| Tierra | Cincel de roca | Stone Chisel |
-| Viento | Aguja de viento | Needle of Wind |
-| Relámpago | Relámpago sin fin | Endless Lightning |
-| Acero | Acero candente | White-hot Steel |
-| Planta | Rayo verde | Green Flash |
-| Escarcha | Hielo azul | Blue Ice |
-| Arena | Aguijón del desierto | Desert Sting |
-| Vapor | Presión máxima, Soplete de vapor | Full Pressure, Steam Torch |
 
 ### Aura: un campo a tu alrededor que late
 
