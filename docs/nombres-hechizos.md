@@ -340,7 +340,21 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 
 **Con los efectos ya aprobados (`auras.md`), propuesta de Claude del 28 de diciembre, sin elegir** (favorito y otra opción): Fuego, Alma de hoguera o Pira. Agua, Leviatán o Aguas profundas. Tierra, Cielo de piedra o Peso del mundo. Viento, Ojo del tifón o Torbellino. Rayo, Jaula de chispas o Toque de queda. Acero, Erizo de hierro o Hierro vivo. Planta, Corro de brujas o Jardín venenoso. Hielo, Séquito de escarcha o Invierno a cuestas. Arena, Sequía o Siroco. Vapor, Fuelle incansable o Bochorno. Luz, Latido del alba o Halo sagrado. Oscuridad, Festín oscuro o Hambre infinita.
 
-**La lanza de fuego** ahora es un dragón, y «Senda ardiente» ya no lo nombra: propuesta, Dragón insaciable.
+**Orbes y lanzas que han cambiado de efecto** (`lanzas-orbes.md`): el dueño pidió repasar sus nombres. Propuesta de Claude, sin elegir:
+
+| Hechizo | Hoy | Propuesta | Otra opción |
+|---|---|---|---|
+| Lanza de fuego | Senda ardiente | Dragón insaciable | Sierpe de fuego |
+| Lanza de rayo | Relámpago bífido | Polos opuestos | Rayo imantado |
+| Lanza de planta | Látigo de espinas | Senda de cicuta | Espina ponzoñosa |
+| Lanza de vapor | Estela abrasadora | Estela creciente | Brecha humeante |
+| Lanza de arena | Azote del desierto | Se queda | Gusano de las dunas |
+| Lanza de acero | Filo transmutado | Se queda | |
+| Lanza de hielo | Carámbano | Se queda | |
+| Orbe de viento | Bala eólica | Peonza eólica | Torbellino |
+| Orbe de arena | Rosa del desierto | Se queda | Polvareda |
+
+**Los dibujos de la barra (v0.158)** de los que cambian de efecto habrá que mirarlos también: al menos el de la lanza de fuego, la de rayo, la de arena, la de acero y el orbe de viento.
 
 Las ideas de antes, de cuando no había efectos:
 
