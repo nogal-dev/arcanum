@@ -1,6 +1,6 @@
 # Tus dos pueblos: el primer nivel (28 de diciembre)
 
-**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. Los dos edificios que se pagan, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
+**El dueño pidió** la primera versión de cada pueblo, recién conquistado, y quizá la segunda: qué hay, qué se puede hacer y quién podría mudarse al principio. **Lo que sigue es propuesta de Claude. El Refugio, aprobado por el dueño (28 de diciembre), con el derrumbe y sus bloques. El Escondite, aprobado también, con las parejas para tu segundo al mando. De los tres edificios que se pagan: aprobados la curandera, la taberna en los dos y los disfraces; la posta, sin aprobar. Nada construido.** Las reglas generales están en `asentamiento.md`; los sitios, en `zona-camino.md` y `zona-horca-misiones.md`. Nombres provisionales.
 
 ![El primer nivel, al empezar y al acabar](zonas/pueblos-primer-nivel.jpg)
 
@@ -10,21 +10,24 @@
 
 - **Al principio, el único edificio es tu casa.** Ya está hecha: descansas, duermes y desde ella encargas las mejoras.
 - **Solo oro, sin materiales.** Aún no has llegado a tener ninguno. Se reutiliza lo que queda: las ruinas, las tiendas. Como mucho, hace falta la persona que va a ocupar el edificio.
-- **No hay nada que elegir en las obras.** Son dos y siempre las mismas: la curandera y otra.
+- **No hay nada que elegir en las obras.** Son tres y siempre las mismas: **la curandera y la taberna en los dos pueblos, y una especial en cada uno.** La taberna hace falta en ambos: da de comer a quien vive allí, y es lo que permite crecer.
 - **Solo se paga por lo que te da algo.** Las casas de la gente no se pagan.
-- **Con los dos edificios y las tareas básicas hechas** llega la misión que lo sube de nivel.
+- **Con los tres edificios y las tareas básicas hechas** llega la misión que lo sube de nivel.
 
-**Los dos edificios** (propuesta de Claude, sin aprobar; precios a ojo):
+**Los tres edificios** (quién lleva la taberna oscura, la posta, los precios y lo que dan son de Claude; precios a ojo):
 
 | | Refugio (luz) | Escondite (oscuridad) |
 |---|---|---|
 | Tu casa | La casa grande | La tienda de quien mandaba |
 | **La curandera,** 60 coronas | **La casa de Vesna,** entre cuatro paredes viejas. Las camas se hacen con las puertas de las cuadras | **La casa de Elke:** el carro jaula, con un toldo. «Los barrotes, fuera. Lo primero» |
-| **El otro,** 100 coronas | **La cocina de Marga,** en las paredes junto a la casa grande. La mesa larga es la barrera del peaje | **La tienda de Cora:** los baúles de los soldados, con sus capas |
+| **La taberna,** 80 coronas | **La de Marga,** en las paredes junto a la casa grande. La mesa larga es la barrera del peaje | **La de Oswin,** pegada a la roca: el humo se va por una grieta y no se ve desde fuera. «Dormir no duermo. Por lo menos, que haya algo caliente» |
+| **El especial,** 120 coronas | **La posta de Ulric,** en las viejas cuadras, que era lo que fueron. Sin puertas: una cuerda | **La tienda de Cora:** los baúles de los soldados, con sus capas |
 
 - **La curandera** te rellena, una vez al día, las pociones flojas que te falten. También cuida a quien vaya contigo: si cae y vuelve herido, no pierdes los días que habías pagado.
-- **La cocina:** un plato al día, y sales con 20 más de vida máxima hasta que vuelvas a dormir. No repite la sopa de La Calma ni lo caliente de la cantera, que enseñan.
-- **Los disfraces:** con una capa de la Orden, una vez al día entras donde te temen y compras, duermes en la posada y los guardias no te echan. Se acaba si haces algo malo con ella puesta, y no engaña a quien te conoce por tu nombre.
+- **La taberna:** un plato al día, y sales con 20 más de vida máxima hasta que vuelvas a dormir. No repite la sopa de La Calma ni lo caliente de la cantera, que enseñan. **Hasta que no está hecha, no se queda nadie nuevo:** no hay con qué darle de comer.
+- **La posta** (solo luz): un carro sale de tu pueblo y te lleva gratis, una vez al día, a cualquier parada de coche que ya conozcas, y otro te trae de vuelta. Los demás viajes, a su precio. Necesita el camino abierto. Si salvaste a Gil, es él quien lleva las riendas.
+- **Los disfraces** (solo oscuridad): con una capa de la Orden, una vez al día entras donde te temen y compras, duermes en la posada y los guardias no te echan. Se acaba si haces algo malo con ella puesta, y no engaña a quien te conoce por tu nombre.
+- **Por qué esos dos:** el pueblo de la luz vive de que se llegue a él, y el oscuro, de que no sepan quién eres.
 - **Quienes los ocupan ya están allí,** así que nunca te quedas atascado. Si Vesna va en tu grupo, la casa sigue siendo suya y atiende cuando estáis en el pueblo.
 - **Se encargan en la mesa del plano,** en el orden que quieras, y los ves hechos al volver de tu siguiente salida.
 
@@ -32,7 +35,7 @@
 
 1. Lo capturas. Tienes tu casa.
 2. Las tareas básicas. **Refugio:** qué pasa con Jonas y abrir el camino. **Escondite:** esconder la entrada, el campamento falso y qué pasa con Edwin.
-3. Los dos edificios. Se pueden pagar desde el primer día, a la vez que lo anterior.
+3. Los tres edificios. Se pueden pagar desde el primer día, a la vez que lo anterior; la posta, cuando el camino esté abierto.
 4. Eliges a tu segundo al mando.
 5. La noche que lo sube de nivel.
 
@@ -96,13 +99,13 @@
 | Quién | Si… | Por qué aquí |
 |---|---|---|
 | **Hemming,** el carretero del hielo | Lo sacaste vivo | Durmió aquí hace treinta años, cuando esto estaba lleno. Marga lo reconoce: ella tiene treinta más, y él no |
-| **Gil,** el de la marisma | Lo salvaste | La barcaza que lo esperaba venía a este muelle. Pide encargarse de las cuadras |
+| **Gil,** el de la marisma | Lo salvaste | La barcaza que lo esperaba venía a este muelle. Pide llevar las riendas de la posta |
 | **Uno de los que esconde Ysolde** | Acabó bien «No quedan habitaciones» | Se escapó de aquí. «Quiero verlo con las puertas quitadas» |
 | **Rowan,** el que talla piedra | Encontraste a su padre | Marga le encarga las lápidas de los carreteros, que están sin nombre |
 
 ### La primera noche llena
 
-Con el camino abierto, una tarde paran seis carros a la vez. Es la primera noche en veinte años en que faltan camas. Marga saca los platos de la casa de postas, que tenía enterrados, y estrena la cocina. Hay que acomodar a todos, y uno de los carreteros no pregunta por la cena: **pregunta cuántos sois.**
+Con el camino abierto, una tarde paran seis carros a la vez. Es la primera noche en veinte años en que faltan camas. Marga saca los platos de la casa de postas, que tenía enterrados, y estrena la taberna. Hay que acomodar a todos, y uno de los carreteros no pregunta por la cena: **pregunta cuántos sois.**
 
 - **Si te das cuenta,** lo sigues hasta el camino y descubres que cuenta para el jefe. El primer asalto viene con menos gente, o por donde tú quieras.
 - **Si no,** el jefe sabe por dónde flojeáis.
@@ -156,7 +159,7 @@ A la mañana siguiente Oswin clava el primer poste de una casa. **Es una Guarida
 | | Pueblo (luz) | Guarida (oscuridad) |
 |---|---|---|
 | Se ve | Casas de madera, empalizada, mercado, campos segados | Cabañas entre los árboles y la primera puerta en la roca |
-| Lo nuevo | El campo de entrenamiento, el pozo, la parada de carros, una tienda | El campo de entrenamiento, la sala en la roca, quien compra sin preguntar, la barcaza |
+| Lo nuevo | El campo de entrenamiento, el pozo, una tienda | El campo de entrenamiento, la sala en la roca, quien compra sin preguntar, la barcaza |
 | Tu casa | La casa grande con el tejado arreglado | La sala en la roca |
 | Quién llega | Dunstan, con la piedra; Odo, con la tienda | Los que echaron de la Orden; más nombres de la lista |
 | Acaba con | El primer asalto: vuelve el jefe, por el norte | El primer asalto: una patrulla que sí encuentra la entrada |
