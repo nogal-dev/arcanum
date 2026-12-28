@@ -1,6 +1,6 @@
 # Los haces, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin aprobar ni montar.** Los nombres vienen después de los efectos. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
+**Los doce, aprobados por el dueño (28 de diciembre). Nada montado.** Los nombres, por elegir. La forma se llama **haz** en español, y los elementos **hielo** y **rayo** (dueño, 28 de diciembre).
 
 ![Boceto](haces.png)
 
@@ -31,7 +31,7 @@ La canalización se ocupa de quien tienes cerca y delante. El haz llega lejos y 
 
 ## Lo que hay que vigilar
 
-**Repasados todos en movimiento (28 de diciembre)**, con la duda del dueño sobre el de fuego: al mantenerlo y barrer, qué parte hace el efecto, y que ninguno se lleve media pantalla de una vez. Los de fuego, agua, tierra, viento, rayo, acero, planta, hielo y arena, aprobados.
+**Repasados todos en movimiento (28 de diciembre)**, con la duda del dueño sobre el de fuego: al mantenerlo y barrer, qué parte hace el efecto, y que ninguno se lleve media pantalla de una vez. Aprobados los doce.
 
 - **Fuego (aclarado con el dueño):** solo estalla lo que dibuja la punta, nunca toda la línea. Al encenderlo, la punta sale de ti y llega hasta donde apuntas, así que lo primero que dibuja es una recta; luego, solo lo que recorra. La punta está donde apuntas, hasta ocho casillas, o en la pared con la que choque; con mando, la distancia es cuánto inclinas la palanca. Se ve como un punto casi blanco, con chispas, que funde el suelo; la línea hasta ti es fina y mucho más floja. Las explosiones, de una casilla a cada lado. Con la punta quieta, estalla ahí una vez por segundo.
 - **Tierra:** a jefes solo los frena; sin caer de rodillas, salvo los de tamaño de persona, medio segundo. **De rodillas solo caen los que estén dentro del haz cuando lo sueltas,** y según lo que llevaran: hasta un segundo si han pasado dos dentro. Lo que pesa se les va en un segundo al salir.
