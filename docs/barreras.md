@@ -1,6 +1,6 @@
 # Las barreras, elemento por elemento (escudo + nova, 28 de diciembre)
 
-**Propuesta de Claude, sin aprobar y sin montar.** «Una barrera a tu alrededor» es de `design.md`.
+**Las doce, aprobadas por el dueño el 28 de diciembre;** los daños son propuesta, por ajustar jugando. **Sin montar.** Los nombres, en `nombres-hechizos.md`. «Una barrera a tu alrededor» es de `design.md`.
 
 ![Boceto](barreras.png)
 

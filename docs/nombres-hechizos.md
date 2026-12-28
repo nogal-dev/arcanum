@@ -262,6 +262,25 @@ Efectos en `escudos-giratorios.md`, aprobados. Los doce nombres, elegidos por el
 | Luz | Halos de clemencia | Halos of Mercy |
 | Oscuridad | Máscaras de discordia | Masks of Discord |
 
+### Barreras: escudo y nova
+
+Efectos en `barreras.md`, aprobados. **Los nombres, propuesta sin aprobar** (28 de diciembre).
+
+| Elemento | Español | Inglés | Otra opción |
+|---|---|---|---|
+| Fuego | Cuna del fénix | Cradle of the Phoenix | Fénix naciente |
+| Agua | Abrazo de medusa | Jellyfish Embrace | Medusa hechicera |
+| Tierra | Tortuga milenaria | Ancient Tortoise | Caparazón andante |
+| Viento | Aire robado | Stolen Air | Campana de vacío |
+| Rayo | Tormenta embotellada | Bottled Storm | Esfera de plasma |
+| Acero | Tañido atronador | Thundering Toll | Campana titánica |
+| Planta | Roble iracundo | Wrathful Oak | Guardián del bosque |
+| Hielo | Refugio polar | Polar Refuge | Fortín de nieve |
+| Arena | Espejismo | Mirage | Emboscada de arena |
+| Vapor | Globo enloquecido | Maddened Balloon | Globo revoltoso |
+| Luz | Prisma | Prism | Diamante irisado |
+| Oscuridad | Manto de murciélagos | Cloak of Bats | Colonia vampírica |
+
 ### Luz y oscuridad: en las nueve primeras formas
 
 Elegidos por el dueño el 28 de diciembre. Qué hace cada uno, en `luz-oscuridad.md`.
