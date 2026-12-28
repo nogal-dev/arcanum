@@ -1,6 +1,6 @@
 # Los escudos, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Sin montar.** Efectos aprobados por el dueño, con el lanzamiento del viento suyo; el aspecto, lo de los proyectiles y las cifras, propuesta. Los nombres vienen después.
+**Aprobados por el dueño, sin montar.** Las cifras son para empezar. Faltan los nombres.
 
 ![Boceto](escudos.png)
 
@@ -38,6 +38,45 @@ Daños sobre un golpe normal de 100.
 **El acero, qué es «rebotar»:** el arma o el brazo le sale despedido hacia arriba y se queda abierto, con los brazos en alto, medio segundo. Es el hueco para pegarle.
 
 La arena vuelve a ser un guiño a Gaara, al que la arena defiende sin que él haga nada.
+
+## Que se sienta (dueño, 28 de diciembre)
+
+**El escudo tiene que reaccionar al golpe donde le dan,** no ser algo aparte que lo borra. Es algo que se hará dos mil veces: que apetezca siempre y no canse nunca. **El bloqueo normal, un mínimo; el perfecto, un premio.** Hoy bloquear es un aro pequeño y un texto, y el perfecto, el mismo aro con el texto dorado.
+
+| | Normal | Perfecto |
+|---|---|---|
+| **El escudo** | Se hunde o vibra en el punto del golpe | Se enciende entero desde ese punto, con el borde del crítico |
+| **Pausa** | Ninguna | Todo se queda quieto unas ocho centésimas, y sigue |
+| **Fotograma de impacto** | No | Uno: el escudo y quien golpea, en blanco y el color del elemento |
+| **Tu mago** | El brazo cede un poco | Se planta; levanta polvo con los pies |
+| **La vista** | Quieta | Un empujón corto hacia donde venía el golpe |
+| **Sonido** | El del material, seco | El mismo más hondo, con una nota limpia encima |
+| **Mando** | Un toque leve | Un golpe corto y fuerte |
+
+**Cada uno a su manera** (de lo que está hecho):
+
+| Elemento | Cómo recibe el golpe | El perfecto |
+|---|---|---|
+| Fuego | Las llamas se aplastan y rebotan | Se vuelven blancas antes de estallar |
+| Agua | Ondas desde el punto | La ola entera se tensa como un tambor |
+| Tierra | Una grieta y polvo | Se parte de arriba abajo con un crujido, y cae |
+| Viento | Las rachas se doblan alrededor | Un giro completo que se lo lleva |
+| Relámpago | La malla chisporrotea ahí | Toda se enciende, y el rayo sale de ese punto |
+| Acero | Chispas y un ¡clang! | Suena como una campana, y brilla el círculo del suelo |
+| Planta | Las ramas ceden y saltan hojas | Se abren todas las flores a la vez |
+| Escarcha | Se astilla en estrella | La estrella corre por toda la placa y pasa al enemigo |
+| Arena | Se hunde y se vuelve a llenar | Se cierra como un puño alrededor del golpe |
+| Vapor | Un hueco que se tapa solo | Un silbido y un anillo blanco |
+
+**Para que no canse:**
+- Todo dura menos de un tercio de segundo, y nunca te quita el control más que esas ocho centésimas.
+- Si paras varios proyectiles seguidos, la pausa solo sale con el primero; los demás, el mínimo.
+- El sonido cambia un poco de tono cada vez, para que no se oiga dos veces igual.
+- Los perfectos seguidos suben una nota, hasta cuatro. Al fallar uno, vuelve abajo.
+- La vista y la vibración se pueden quitar en las opciones, y el fotograma de impacto no es un destello de pantalla entera.
+- La ayuda ya existe en parte: la pausa (`Run.hitstop`) y el temblor con su opción. **Falta** la vibración del mando, que no hay ninguna en el juego.
+
+**Vale para más cosas:** la esquiva perfecta, los choques contra paredes y el giro a tiempo de la Caldera desbocada merecen lo mismo. El escudo es donde se prueba primero.
 
 ## Lo que hay que vigilar
 
