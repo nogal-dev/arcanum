@@ -41,10 +41,10 @@ Vale para todo lo que empuje, de cualquier forma. **En parte de su vida máxima,
 
 - **Si es más o menos de tu tamaño,** en ese momento tus hechizos le hacen lo mismo que a cualquiera: la lanza de hielo se lo lleva y lo clava en la pared, el gusano se lo traga, el rayo lo estampa. **Es a propósito que sea espectacular:** hacen falta varias cosas para llegar ahí.
 - **Si es muy grande** (cuatro veces tú), no sale volando nunca: como mucho se tambalea un poco (dueño). Su momento sirve para hacerle más daño.
-- **Fuera de ese momento, el de tu tamaño tampoco se queda tieso** (dueño: que pare una lanza de hielo con el pecho y ni se mueva no tiene sentido). Propuesta: se le ve aguantar. Retrocede un paso arrastrando los pies, o la aparta, la rompe o la esquiva, cada jefe a su manera; no choca ni pierde lo que estaba haciendo.
+- **Fuera de ese momento, el de tu tamaño tampoco se queda tieso** (dueño: que pare una lanza de hielo con el pecho y ni se mueva no tiene sentido). Se le ve aguantar (aprobado). Retrocede un paso arrastrando los pies, o la aparta, la rompe o la esquiva, cada jefe a su manera; no choca ni pierde lo que estaba haciendo.
 - **Donde una hoja de hechizos diga «a los jefes no los mueve»,** se entiende fuera de este momento, y también lo de congelar, tragar, levantar o dormir. No hace falta repetirlo en cada una.
 
-Propuesta de Claude, por probar: el momento dura unos cuatro segundos; lo que lo sujete dura lo que a un élite; y cada cosa funciona una vez por momento, para que no se encadene sin fin. Los jefes que ya hay habrá que repasarlos uno a uno: cuál es su momento, y si caben.
+Aprobado por el dueño, por ajustar jugando: el momento dura unos cuatro segundos; lo que lo sujete dura lo que a un élite; y cada cosa funciona una vez por momento, para que no se encadene sin fin. Los jefes que ya hay habrá que repasarlos uno a uno: cuál es su momento, y si caben.
 
 ### Lo que lleva clavado atrae el rayo (idea del dueño)
 
