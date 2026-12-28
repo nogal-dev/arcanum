@@ -31,15 +31,17 @@
 - **Cómo se juega:** contra uno solo tienes un aliado, y contra muchos, el primero que cae empieza la cadena.
 - **De dónde sale:** de lo que cayó en la Estrella Hueca, que se alimenta del poder de otros.
 
-## Las tres formas de prueba
+**Regla (dueño, 28 de diciembre): ningún hechizo se queda solo en el efecto.** Cada uno hace algo propio aunque no haya ninguna llama ni ninguna sombra preparada. Los dos orbes, aprobados con ese cambio; con la misma regla se han cambiado la lanza, el escudo y la nova de luz.
+
+## Orbe, lanza y escudo
 
 | Forma | Luz | Oscuridad |
 |---|---|---|
-| **Orbe** | Una llama que vuela y se queda encendida donde da. 80 | Una mancha lenta que se le mete en la sombra; si ya está en pie, la hace crecer. 80 |
-| **Lanza** | Un rayo de sol. Cada luz que toca lo dobla hacia el enemigo más cercano. 90 | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
-| **Escudo, de cerca** | Un cristal de colores. El golpe que para enciende una luz a tu lado. 30 | La sombra del que ataca se pone delante y lo para. 60 |
-| **Escudo, un proyectil** | Se deshace en destellos, y enciende la luz igual | La sombra lo coge y se lo guarda |
-| **Escudo perfecto** | Ciega a quien te pega, segundo y medio | La sombra se queda en pie y va a por él; el proyectil, se lo devuelve |
+| **Orbe** | Una llama que vuela. Al dar, una chispa vuelve y cura un 1 % a ti, o al compañero que esté más herido. 70 | Una mancha lenta que se esconde en su sombra: cuando ataca, su propia sombra le muerde (35), sin cortarle el ataque; uno esperando como mucho, seis segundos. Si ya está en pie, la hace crecer. 60 |
+| **Lanza** | Un rayo de sol. Al dar al primero se dobla hacia el siguiente más cercano, y otra vez en cada llama que toca. Sin nadie más cerca, sigue recto. A cada enemigo, una vez. 90 | Una estaca de sombra que clava las sombras: no pueden alejarse de la suya segundo y medio. 85 |
+| **Escudo, de cerca** | Un cristal de colores. El golpe sale por delante hecho rayos de colores, en abanico, a tres casillas. 35 a todos los que alcance | La sombra del que ataca se pone delante y lo para. 60 |
+| **Escudo, un proyectil** | Lo mismo: se deshace en colores | La sombra lo coge y se lo guarda |
+| **Escudo perfecto** | Además ciega a todos los del abanico, segundo y medio | La sombra se queda en pie y va a por él; el proyectil, se lo devuelve |
 
 ## Las demás formas (propuesta)
 
@@ -49,7 +51,7 @@ En la luz, cada forma **usa las llamas de una manera** (las dobla, las suma, las
 
 | Forma | Elemento | Qué hace | Daño |
 |---|---|---|---|
-| **Nova** | Luz | Un anillo de luz. Al llegar a cada llama tuya, esa llama abre otro anillo más pequeño, y así llega mucho más lejos. | 70, y 35 los anillos de las llamas. |
+| **Nova** | Luz | Un anillo de luz. Cada enemigo al que da y cada llama que toca abren otro anillo más pequeño, y así salta de unos a otros. | 70, y 35 los pequeños. A cada enemigo, dos golpes como mucho. |
 | **Nova** | Oscuridad | Se hace de noche a tu alrededor. Las sombras de todos se levantan a la vez y les dan un zarpazo. | 75. Cuenta como dos golpes para la sombra. |
 | **Canalización** | Luz | Un rayo de sol, y cada llama le suma el suyo: todos van al punto donde apuntas, como con una lupa. | 50 por segundo, y 12 más por cada llama. |
 | **Canalización** | Oscuridad | Le tiras de la sombra hasta arrancársela, en dos segundos y medio. Entonces es tuya, y lucha a tu lado diez segundos. | 60 por segundo. Una arrancada a la vez. |
@@ -62,7 +64,7 @@ En la luz, cada forma **usa las llamas de una manera** (las dobla, las suma, las
 | **Ola** | Luz | Un amanecer que nace a tu espalda. Al pasar por ti y los tuyos, os cura y os quita lo malo; luego sigue hacia ellos. | 80. Cura un 5 %, y apaga fuego, hielo o lentitud. |
 | **Ola** | Oscuridad | Una noche que avanza pegada al suelo. A quien cubre le entra el miedo, y sale corriendo lejos de ti. | 65, y dos segundos huyendo. |
 
-- **Canalización de luz:** mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. Nunca gastan las llamas.
+- **Canalización de luz:** la primera llama sale en cuanto das, no a los dos segundos. mientras dura, las llamas no lanzan destellos aparte; sus rayos ya son eso. No gasta las llamas.
 - **Canalización de oscuridad:** a un jefe no se le arranca la sombra; se le levanta. Con las tres sombras normales no cuenta: la arrancada va aparte.
 - **Trampa de luz:** el farol atrae a cuatro casillas. A los jefes no los atrae, pero los ciega medio segundo.
 - **Trampa de oscuridad:** si no hay otro, sale por donde cayó, con la sombra ya levantada. A un jefe no se lo traga: le da y le cuenta tres golpes.
