@@ -6,7 +6,7 @@
 
 ## Cómo es hoy
 
-Mantienes el botón y sale una línea continua de unas ocho casillas, que atraviesa a todos. Es la forma que más maná gasta, 20 por segundo. Los diez elementos hacen lo mismo con otro color.
+Mantienes el botón y sale una línea continua de unas ocho casillas, que atraviesa a todos. Es la forma que más maná gasta, 20 por segundo. Todos los elementos hacen lo mismo con otro color.
 
 ## La idea
 
@@ -24,6 +24,8 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 | **Escarcha** | Al soltarlo, el rayo entero se queda hecho hielo: una barrera de lado a lado, cuatro segundos. | 55 por segundo, y 80 si la rompes con alguien al lado. | Corta el paso y para proyectiles. Y tú decides cuándo romperla. |
 | **Arena** | Un chorro de arena que les va limando garras y armas. Cada segundo pegan un 10 % menos, hasta un 40 %. | 60 por segundo. | Elige al más peligroso. Les dura seis segundos. |
 | **Vapor** | La presión sube mientras lo mantienes: cada vez más ancho y más fuerte. A los cuatro segundos, revienta. | De 40 a 150 por segundo. | Suelta justo antes. Si te pasas, te quedas tres segundos sin él. |
+| **Luz** | Un rayo que los llena de luz. Al segundo y medio se les ven grietas brillantes, y revientan en destellos que dan a los de al lado. | 50 por segundo. Al reventar, 80 a él y 40 a los de cerca. | Llenas a uno y pasas a otro, o barres para llenarlos a todos. |
+| **Oscuridad** | Una raya de noche, llena de manos. Agarran a quien toca, y al girar el rayo te los llevas con él. | 50 por segundo. Contra una pared, además, un choque medio. | Los barres como con una escoba: a la pared, al abismo o a la lava. |
 
 ## Lo que hay que vigilar
 
@@ -36,4 +38,6 @@ La canalización se ocupa de quien tienes cerca y delante. El rayo llega lejos y
 - **Arena:** a jefes, hasta un 20 %. La trampa de vapor también debilita: no se suman, cuenta la mayor.
 - **Vapor:** la aguja se ve en el libro, y el mando tiembla más según sube. Reventar no te quita vida.
 - **Relámpago:** en un pasillo estrecho puede dar varias veces al mismo; el tope es el doble.
+- **Luz:** la llama de su efecto sale a los pies, una cada dos segundos, como en las demás que se mantienen. Lo que lleva lleno se le va en tres segundos si lo sueltas. A jefes, igual: les revienta cada segundo y medio.
+- **Oscuridad:** los agarrados siguen pudiendo atacar, y se sueltan si das un giro más rápido de lo que las manos aguantan. A cada uno lo sujetan tres segundos como mucho, y luego descansa otros tres. A los jefes no los mueven: las manos les arañan, 80 por segundo.
 - **Mejoras que chocan:** «Burn-in» y «Overheat» con el vapor y el fuego, «Prism» con el agua y el acero, «Twin rays» con el acero. Para el repaso de las maestrías.
