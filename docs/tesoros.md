@@ -32,6 +32,11 @@
 | **El anillo de Godric,** con el sello de recaudador | Una granja de El Alto | Bien, y el que lo compra pregunta | Emeric sabe de quién es. Y con ese sello se puede firmar el papel que abre el almacén de Lambert |
 | **Una lamparilla de barro,** tibia aunque esté apagada | La casa enterrada de El Alto | Dos coronas | En la catedral de la Vela se callan todos al verla. Es de los primeros que velaron |
 | **La carta de Halvard** a su hija | Con sus ahorros, en Rimewater | No | Halla, o él mismo |
+| **La cuerda de Ivo,** con tres nudos y un cartel: «Una noche sin viento» (propuesta) | La pared de Colm, en Las cuestas | No | Hesper, su mujer, en La Calma |
+| **La moneda fría,** que nunca se ha calentado (propuesta) | Te la da Asta, en el valle del río | Bien | Halla pagó con ella la barca cuando se fue |
+| **La navaja de Eskil** (propuesta) | Clavada en el árbol grande del bosque de cristal | Dos coronas | Eskil |
+| **Un silbato de hueso,** largo como tu brazo (propuesta) | Colgado del pico del gigante, en Rimewater | Bien | El dueño del pico, en la ciudad del hielo |
+| **Un trozo de la piel del Corazón** (propuesta) | Entre los restos de la riada, si lo matas | Muy bien | En la ciudad del hielo, a nadie le gusta verla |
 
 ## Lo que hay que vigilar
 

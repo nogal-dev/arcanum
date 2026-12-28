@@ -62,7 +62,7 @@ No habla: es una criatura de un elemento, y con esas no se habla (`saberes.md`).
 | La dejas ir | Es del tamaño de un perro, y se va corriendo por la chimenea. Desde entonces se la ve de vez en cuando en la boca de Rimewater, y no te ataca |
 | Llegas cuando ya no hay latido (según lo que hicieras con el Corazón) | No le salen capas nuevas, y la pelea es más fácil. Si dejas pasar varios días, se ha deshecho sola: la encuentras pequeña, dormida al sol |
 
-**Qué hay arriba además:** el premio, por decidir en casa. No hace falta otro mirador, porque el del Risco está al lado; el catalejo de Osk sirve también aquí.
+**Qué hay arriba además:** el premio, propuesto en `premios.md`: la capa de hielo. No hace falta otro mirador, porque el del Risco está al lado; el catalejo de Osk sirve también aquí.
 
 ## Lo que cambia según otras misiones
 
@@ -73,4 +73,4 @@ No habla: es una criatura de un elemento, y con esas no se habla (`saberes.md`).
 
 - Dos mapas: las cuevas, unas 130 × 90 casillas, y la cima, unas 50 × 45.
 - **Niveles:** el Risco es de las primeras zonas y Rimewater no. El camino del Risco a la sala, fácil; hacia Rimewater, más duro; la cima, lo que más.
-- **Falta:** el premio de la cima, las criaturas de la sala y las piezas para el Cartógrafo.
+- **Falta:** las criaturas de la sala y las piezas para el Cartógrafo.

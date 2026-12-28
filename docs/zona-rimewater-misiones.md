@@ -1,6 +1,6 @@
 # Las misiones de Rimewater, paso a paso (aprobadas por el dueño el 27 de diciembre)
 
-Desarrollan la historia de `zona-rimewater.md`. Construidas las tres primeras (v0.155 a v0.157). Nombres, cifras, minutos y frases, provisionales. Los premios se piensan en casa.
+Desarrollan la historia de `zona-rimewater.md`. Construidas las tres primeras (v0.155 a v0.157). Nombres, cifras, minutos y frases, provisionales. Los premios, propuestos en `premios.md`.
 
 ## La idea en una línea
 
@@ -190,4 +190,4 @@ Los que has sacado, unos días después. **Sin peleas.** Vas de casa en casa:
 - **Sacar a catorce personas igual cansaría:** cinco se hacen de frente, y los de dentro son parte de los puzles de cada casa.
 - **El pozo de Ilse** sigue siendo el apuro de la zona, y ahora se entiende por qué se hiela.
 - **Duración:** a ojo, una hora sin la mazmorra. Está sin medir.
-- **Los secretos** están en `zona-rimewater.md`. **Falta:** los premios y las piezas para el Cartógrafo.
+- **Los secretos** están en `zona-rimewater.md`. Las piezas para el Cartógrafo, en `zonas/pedido-rimewater.md`.

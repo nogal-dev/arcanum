@@ -1,6 +1,6 @@
 # Las misiones de El Alto, paso a paso (aprobadas por el dueño el 28 de diciembre)
 
-Desarrollan `zona-alto.md`, cuya idea general está aprobada (el pan, y las piedras como hilo de los alrededores). **Aprobado, sin construir.** Nombres, cifras y frases, provisionales. Los premios, en casa. Las piezas para el Cartógrafo: `zonas/pedido-alto.md`.
+Desarrollan `zona-alto.md`, cuya idea general está aprobada (el pan, y las piedras como hilo de los alrededores). **Aprobado, sin construir.** Nombres, cifras y frases, provisionales. Los premios, propuestos en `premios.md`. Las piezas para el Cartógrafo: `zonas/pedido-alto.md`.
 
 ![Dónde pasa cada cosa](zonas/alto-misiones.png)
 
@@ -146,4 +146,4 @@ Si sabes hablar con animales (`saberes.md`), puedes decirle adónde ir, y no se 
 - **El fuego en el trigo.** Quien empezó con él no puede quedar castigado: los barbechos y los caminos están sin trigo, y un campo quemado se paga con dinero, no con que te odien. Solo la noche de los carros cuesta de verdad.
 - **Si la capital no te quiere,** Aldith no te abre el almacén; queda el sello de Godric, si lo tienes, o romper la puerta.
 - **Que «La llama» no se parezca** al farol de Ilvo: aquel lo llevas unos pasos; aquí es toda la zona, y de noche.
-- **Falta:** los premios, y casar el tumulto con el mercado ya construido.
+- **Falta:** casar el tumulto con el mercado ya construido.
