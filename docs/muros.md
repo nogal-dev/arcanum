@@ -145,7 +145,7 @@ Una fila de cinco remolinos que soplan todos hacia el mismo lado: **desde ti hac
 - **Los cuervos** son sombra: tres, cada uno a por un enemigo distinto, un picotazo de 25, y le oscurecen la sombra. Si solo hay uno, van los tres a por él y su sombra se levanta.
 - **A élites** los echa la mitad de lejos. A un jefe no lo mueve, pero tampoco lo cruza: tiene que rodearlo, menos los enormes, que lo deshacen al pasar.
 
-### Rayo, la corriente se va con tu hechizo (propuesta, sin aprobar)
+### Rayo, la corriente se va con tu hechizo (aprobado por el dueño, 28 de diciembre; el árbol y los daños, propuesta)
 
 ![El muro de rayo](muro-rayo.png)
 
@@ -162,21 +162,25 @@ Dos postes de luz y la corriente saltando entre ellos: una valla eléctrica.
 |---|---|---|---|
 | Fuego | Plasma | Una bola morada y blanca que al dar estalla el doble de grande. | 80 en todo el estallido, y no solo donde da |
 | Agua | Charco eléctrico | Deja un charco con corriente tres segundos: calambre a quien lo pise. | 40 por segundo |
-| Tierra | Piedra imán | La roca se queda imantada y tira de los que tenga a tres casillas. | 30 al chocar unos con otros junto a ella |
+| Tierra | Piedra imán | La roca se queda imantada y tira de los que tenga a tres casillas. | Un choque medio al juntarse contra ella |
 | Viento | Trueno | Un estampido: los echa atrás, y a todos se les corta el ataque. | 40, y medio segundo aturdidos |
 | Rayo | Descarga total | Se va toda la corriente de golpe a cuatro enemigos. La valla se apaga. | 100 a cada uno; la valla vuelve a los dos segundos si le queda tiempo |
 | Acero | Cable | Se clava, y queda un cable hasta el poste: calambre a quien lo cruce. | 40 cada vez que lo crucen, tres segundos |
-| Planta | Setas del rayo | Donde cae brota un corro de setas que los envenena. | Una dosis de veneno por segundo, tres como mucho, como la lanza |
+| Planta | Árbol fulminado | Brota un árbol de golpe, le cae un rayo y revienta en astillas. | 70 a todos los que estén a dos casillas y media; y queda el tocón |
 | Hielo | Frío conductor | Salta a todos los que estén lentos o helados, por lejos que estén. | 40 a cada uno |
 | Arena | Fulgurita | La arena se funde en ramas de vidrio que se quedan, y cortan al pasar. | 40 por cruzarla, cuatro segundos |
 | Vapor | Neón | La nube se enciende como un letrero y deslumbra a los de dentro. | Ciegos segundo y medio, y escaldados |
 | Luz | Guirnalda | Tus llamas se unen con chispas, como un cable de bombillas. | 40 a quien las cruce, tres segundos |
 | Oscuridad | Rayo negro | Sale de abajo arriba, de la sombra de cada uno que la tenga oscura. | 50 a cada uno, y se la oscurece otra vez |
 
-- **De verdad pasa:** el rayo que cae en la arena deja ramas de vidrio, que se llaman fulguritas; las piedras imán lo son porque les cayó un rayo; donde cae, salen más setas; y el metal muy frío conduce sin perder nada.
+- **De verdad pasa:** el rayo que cae en la arena deja ramas de vidrio, que se llaman fulguritas; las piedras imán lo son porque les cayó un rayo; donde cae, la savia de un árbol hierve de golpe y lo hace estallar; y el metal muy frío conduce sin perder nada.
 - **En qué se distingue:** el fuego convierte el hechizo, el agua se lo queda, el viento lo esparce, y el rayo le da un segundo golpe a donde llegue.
 - **Vale para lo que viaja,** una vez por hechizo, como los otros.
 - **Los tres que miran lo que ya hay valen también solos:** el hielo frena al que le da, así que a ese ya le salta; la oscuridad le oscurece la sombra, y de ahí sale el primer rayo negro; y si la llama de la luz es la única, se une con el poste.
+- **El árbol fulminado** (en lugar de unas setas que al dueño le parecían flojas; pidió algo con madera): crece en medio segundo donde da el hechizo, y sus raíces sujetan a ese enemigo mientras tanto. Entonces le cae el rayo y revienta. Queda el tocón negro cuatro segundos: tapa el paso y sirve para estampar a otro contra él.
+
+![El árbol fulminado](muro-rayo-arbol.png)
+
 - **El cable** une la cuchilla, clavada donde acabe, con el poste más cercano: una segunda valla, más floja y sin pegar a nadie. Uno a la vez.
 - **La piedra imán** tira también del metal suelto y de las cuchillas tuyas que estén clavadas.
 - **A élites,** pegados la mitad. A los jefes les da el calambre, pero no se quedan pegados.
