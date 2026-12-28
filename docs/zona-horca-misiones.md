@@ -6,7 +6,7 @@ Desarrolla `zona-horca.md`, cuya idea general aprobó el dueño el 28 de diciemb
 
 ## El sitio
 
-Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que no se acaba nunca, hojas moradas y pardas, niebla baja, y los cuervos. Tres alturas: el bosque, la ladera y el risco. Enemigos de nivel medio, como hoy.
+Unas 210 × 250 casillas, del mismo ancho que la marisma. La mitad de arriba es el bosque con sus misiones; la de abajo es para tu ciudad. Bosque de otoño que no se acaba nunca, hojas moradas y pardas, niebla baja, y los cuervos. Tres alturas: el bosque, la ladera y el risco. Enemigos de nivel medio, como hoy.
 
 1. **El paso de los juncos.** Por donde se entra desde la marisma. Unas huellas de carro, con una rueda que deja una marca rara a cada vuelta: le falta un trozo.
 2. **El cruce de la horca.** Tres caminos y una viga con cuatro ganchos.
@@ -15,13 +15,14 @@ Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que n
 5. **La cala.** Aquí desembarcaban a los presos. Ahora para la barcaza de los contrabandistas de la marisma.
 6. **El campo de los números.** Donde enterraban a los ahorcados, con un poste y un número. Sin nombres.
 7. **El tribunal,** arriba, medio hundido. Aquí se juzgaba, a la vista del cruce.
-8. **La hoya.** Un hueco entre rocas con una sola entrada, donde nace el río. Está vacía hasta que la Orden acampa, y luego es tu pueblo oscuro. Las zarzas de la entrada las pones tú para esconderlo.
+8. **La hoya.** Un hueco entre rocas al pie de la ladera, con una sola entrada. El río sale ya ancho de una cueva. Está vacía hasta que la Orden acampa, y luego es donde empieza tu pueblo oscuro. Las zarzas de la entrada las pones tú para esconderlo.
 9. **El roble del búho.**
 10. **La casa con guardián,** de la maestra de invocar. Su misión va con los maestros (`maestros.md`).
 11. **El camino de los faroles,** al oeste. Se anda un trecho y se corta.
 12. **La espalda de la colina de Halla:** una pared, vista desde abajo.
 13. **La montaña.** No se sube. Detrás está el castillo del Círculo.
 14. **El paso.** Una senda sigue la costa desde la cala y se mete entre la montaña y un espolón. Lo cierra un derrumbe, y se ve que sigue detrás. La carta del Contacto dice por dónde pasar.
+15. **La ladera,** en tres escalones, con el tribunal arriba. Al principio es solo bosque. Por aquí sube tu pueblo hasta ser ciudad.
 
 ## Son dos zonas, y el castillo va detrás (dueño, 28 de diciembre)
 
@@ -42,6 +43,29 @@ Unas 210 × 170 casillas, del mismo ancho que la marisma. Bosque de otoño que n
 - **El final del arco** (`gremios-historias.md`): la Orden, que baja del norte, llega primero a tu pueblo. Y cuando Noctis les dice que ese es el cuartel del Círculo, es fácil creerlo.
 - **Tu pueblo es lo que protege al Círculo:** quien venga a buscarlo se lo encuentra antes.
 - **Quien no es del Círculo** tiene aquí una zona entera sin toparse con él.
+
+## De escondite a ciudad (dueño, 28 de diciembre)
+
+![Cómo crece](zonas/horca-crece.jpg)
+
+**Lo que pidió:** que se pueda atacar por tres sitios, subiendo de uno a tres, y que haya sitio para acabar en ciudad, igual que el pueblo de la luz.
+
+| Rango | Tamaño | Hasta dónde llega | Asalto |
+|---|---|---|---|
+| **Escondite** | Unas 35 casillas | La hoya | Ninguno |
+| **Guarida** | Unas 75 | Sale de la hoya y sube el primer escalón | El primero, **por un lado:** la entrada de la hoya |
+| **Fortaleza** | Unas 125 por 95 | Toda la parte de en medio, con el tribunal, que pasa a ser tu gran sala | El segundo, **por dos:** la cuesta y el río. El del final, **por tres:** también la costa |
+| **Ciudad** | Unas 170 por 115 | La ladera entera y un trozo de llano, más lo excavado en la roca | Ninguno |
+
+**Los tres lados,** y por qué la Orden puede usarlos:
+
+1. **La cuesta,** al norte, desde el cruce. Es por donde se llega andando.
+2. **El río,** al oeste. Suben en barcas desde el mar.
+3. **La costa,** al este. Desembarcan en la cala de la posada y siguen la senda.
+
+**Hasta cuándo se esconde.** El Escondite y la Guarida, del todo. La Fortaleza ya no cabe detrás de unas zarzas: se sabe que hay algo. **La Ciudad no lo necesita:** para atacarla habría que traer un ejército (dueño).
+
+**Lo que queda dentro y fuera.** El tribunal queda dentro, con la puerta del juez donde estaba. El cruce, los números, el búho, la posada y la casa de Averil quedan fuera, así que sus misiones valen antes y después.
 
 ## La gente
 

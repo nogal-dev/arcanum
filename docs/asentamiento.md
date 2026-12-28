@@ -141,6 +141,8 @@ Los tamaños, lo que hay en cada rango y los nombres del oscuro son propuesta m�
 | Villa | Fortaleza | 100 | La plaza, la gran muralla, la escuela | Hacia Maestro. Aquí se pelea el asalto final |
 | Ciudad | Ciudad | 150 | Muchas más casas y calles con gente | Gran Maestro |
 
+**Los dos llegan a ciudad, y del mismo tamaño** (dueño, 28 de diciembre). El sitio del oscuro ya está dibujado, rango a rango: `zona-horca-misiones.md`.
+
 - **Cada rango tiene su cerco** (decidido). La empalizada del pueblo se queda dentro al crecer, y donde estaba queda una calle en curva, como en las ciudades de verdad. La muralla hecha con tu magia es la de la villa.
 - **La ciudad crece como una de verdad** (decidido): hacia fuera, con campos de cultivo alrededor. La muralla puede ampliarse un poco, y tu casa crece hasta ser la del alcalde. Construyen fuera porque el último asalto ya ha pasado y no tienen miedo. La ciudad oscura deja de esconderse.
 - **Un rango sube por algo que pasa,** no por contar casas, y se ve al volver de una salida.
@@ -349,7 +351,7 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 
 - **La batalla empieza cuando tú avisas** (decidido): el enemigo está acampado a la vista, y tocas la campana del centro de la plaza. En el refugio puede ser un hierro colgado que se golpea; más adelante, una campana de verdad (más arriba, «Lo que haces tú»). Así irse a buscar gente no choca con la historia. Al perder despiertas en tu pueblo, antes del asalto y sin perder nada, como en el resto del juego.
 - **El consejo dice algo útil:** nombra a alguien que aún puede venir. Si ya no queda nadie, te propone cambiar los puestos.
-- **Los frentes de cada uno.** En el de la luz, las dos entradas del camino y el lado del campo. En el oscuro, el paso, el sendero de arriba y el bosque de abajo.
+- **Los frentes de cada uno.** En el de la luz, las dos entradas del camino y el lado del campo. En el oscuro, la cuesta (norte), el río (oeste) y la costa (este), dibujados en `zonas/horca-crece.jpg`.
 - **En la batalla nadie muere ni se rompe nada** (al dueño le parece bien, y lo del ataque final también). Quien cae se retira y al día siguiente está con una venda. Si pierdes, se repite. No es por suavizar: perder a un vecino por un golpe suelto solo haría recargar.
 - **En el ataque del final sí puede caer alguien, para siempre,** por algo que decides tú: no llegas a los dos sitios y eliges a quién sacas.
 - **De dónde salen los magos:** los manda tu torre, más según tu rango. En el oscuro, del Círculo y de los que echaron de la Orden. Quien no tiene torre pone a sus aventureros, o a los del gremio de ladrones y asesinos.
