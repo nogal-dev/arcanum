@@ -63,9 +63,9 @@ Daños sobre un golpe normal de 100.
 - **Fuego bendito y maldito:** arden igual que con el fuego normal, además de lo suyo. La llama grande cuenta entre las ocho; hasta tres grandes a la vez. La sombra en llamas prende a quien golpea. Es la primera vez que luz y oscuridad se juntan con otro elemento, como estaba previsto (`luz-oscuridad.md`).
 - No hace falta tener aprendido el otro elemento: lo pone el fuego.
 
-### Agua, en qué se convierte el lago (propuesta, sin aprobar)
+### Agua, en qué se convierte el lago
 
-**Idea del dueño, para que no funcione como el de fuego: el lago se traga lo que le lanzas.** Tus hechizos no pasan al otro lado, pero no se pierden: cada elemento cambia el lago a su manera (unos lo tiñen, otros lo mueven, lo hielan o le dejan algo dentro), y eso les pasa a los que estén en él. Se juega al revés que el de fuego: allí lanzas a través; aquí, primero los metes en el agua. El detalle de cada elemento es de Claude. Sustituye a la tabla anterior, en la que los hechizos cruzaban.
+**Idea del dueño, para que no funcione como el de fuego: el lago se traga lo que le lanzas.** Tus hechizos no pasan al otro lado, pero no se pierden: cada elemento cambia el lago a su manera (unos lo tiñen, otros lo mueven, lo hielan o le dejan algo dentro), y eso les pasa a los que estén en él. Se juega al revés que el de fuego: allí lanzas a través; aquí, primero los metes en el agua. Aprobados fuego, agua, viento, rayo, hielo, vapor, luz y oscuridad. Tierra, acero, planta y arena, rehechos con lo que dijo el dueño, sin aprobar. Sustituye a la tabla anterior, en la que los hechizos cruzaban.
 
 ![El lago, según lo que le tires](muro-agua.png)
 
@@ -75,17 +75,21 @@ Daños sobre un golpe normal de 100.
 |---|---|---|
 | Fuego | Hierve | Los cuece: 60 más por segundo a todos los de dentro. |
 | Agua | Crece | Se hace el doble de grueso y cae como una ola: 100, no 50. |
-| Tierra | Barro | Al caer se quedan pegados al suelo: dos segundos sin andar. |
+| Tierra | Riada | Se llena de rocas. Al caer siguen rodando cuatro casillas: 70, y derriban. |
 | Viento | Remolino | Dan vueltas y chocan entre ellos. Al caer salen lanzados: choque fuerte. |
 | Rayo | Calambre | El golpe entero a todos los de dentro, no la mitad. |
-| Acero | Cuchillas | Quedan hojas girando dentro: el próximo golpe que se trague les hace el doble. |
-| Planta | Agua verde | Brotan algas venenosas: una dosis por segundo, hasta tres. |
+| Acero | Peces de acero | Cinco cuchillas nadan solas y los muerden. Al caer, saltan a por los de fuera. |
+| Planta | Algas | Nubes de veneno, una dosis por segundo. Al caer siguen enredados: lentos. |
 | Hielo | Se congela | Todos congelados dentro. Al acabar revienta: 90, no 50. |
-| Arena | Agua turbia | Salen con arena en los ojos: tres segundos fallando la mitad. |
+| Arena | Barro | Al caer se quedan pegados al suelo: dos segundos sin andar. |
 | Vapor | Burbujas | Como una botella agitada: al caer revienta hacia arriba y salen volando. |
 | Luz | Agua bendita | Es una llama grande, y a ti y a los tuyos os cura el doble cerca. |
 | Oscuridad | Agua maldita | Les oscurece la sombra cada segundo. Al tercero, se levanta. |
 
+- **Ideas del dueño (28 de diciembre):** los peces de acero, que atacan solos; las algas, que enredan, con nubecitas de veneno en vez de teñir todo el agua; y que el barro sea de la arena y no de la tierra, que en estas cosas es roca.
+- **Peces de acero:** cinco, cada uno muerde una vez por segundo, 15 cada mordisco, repartidos entre los de dentro. Al caer el agua cada uno da un salto a por el enemigo de fuera más cercano, a cuatro casillas como mucho: 30. Luego se quedan en el suelo dando coletazos y se deshacen.
+- **Algas:** el veneno, como el de las zarzas de la lanza, hasta tres dosis. Al caer el agua andan a la mitad tres segundos.
+- **Riada:** las rocas dan también a los que estaban detrás, sin haberse metido en el agua.
 - **Cómo meterlos:** levantarlo donde ya están, que los coge dentro; empujarlos o lanzarlos contra él, que entran en vez de chocar; o que lo intenten cruzar. Caben cuatro.
 - **Cuenta el último elemento** que le tires. Los proyectiles de los enemigos también se los traga y lo cambian, si no lo has cambiado tú: un mago de fuego puede cocer a los suyos.
 - **Pulsar otra vez** lo hace caer antes, hacia donde apuntas. Sin tocar nada, cae a los seis segundos.

@@ -6,6 +6,8 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 
 **Los jefes (dueño, 28 de diciembre):** todos tienen un momento en que quedan vulnerables si te lo ganas. Si son de tu tamaño, ahí tus hechizos les hacen lo mismo que a cualquiera: lanzarlos, clavarlos, congelarlos. Ningún hechizo dice «a los jefes nunca» (`choques.md`).
 
+**La tierra es roca (dueño, 28 de diciembre).** Para que no se parezca a la arena: cuando un elemento reacciona con algo, tierra es piedra, y lo que hace barro o polvo es la arena.
+
 ## Base
 
 | Forma | Qué es | Efectos | Nombres | Montada |
