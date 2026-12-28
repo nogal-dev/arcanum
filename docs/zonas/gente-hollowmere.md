@@ -18,3 +18,10 @@ Para cuando se monte la zona (`docs/zona-hollowmere.md`); sin exportar todavía.
 - **Posturas nuevas, para cualquiera** (`wpose`): `stake` (`wvar` 1 mazo en alto, 2 al golpear), `dig` (`wvar` 1 clava la pala, 2 levanta tierra), `paint` (con `npose:'kneel'`).
 - **Las demás:** quieto o andando, `wpose` idle o walk; sentado, `npose` sit; la rueda entre dos, `wpose` push; escondido, `npose` kneel y `wpose` cower; dormido, `npose` sleep.
 - Tobin, Maren, Ysolde, Pell, Harl y Bram siguen con sus piezas de ahora (`tools/carto/people.cjs`).
+
+## Las piezas de las misiones (Cartógrafo v1127)
+
+- **Compuerta:** `hmSluice` (6×3, el marco; `parts().where` da `leaf`, `wheel` y `pushers`), `hmSluiceLeaf` (4.4×.5) y `hmSluiceWheel` (1.4×1). `stage` open (oxidada, hoja subida) o closed (arreglada, hoja bajada). Los que la giran, `wpose` push.
+- **Dique:** `CARTO.strip('hmDike', {path, state})`, de 1,5 de ancho: earth, stakes, half, breached (la tierra sale a la izquierda del trazado), steel, roots, sand.
+- **`hmWendelBoat`** (1.7×4): buried u open. **`hmElevenStone`** (.5): `stage` 1 a 11, y `parts().light` dice dónde va `hmStoneLight` (.3). **`hmGroundLantern`** (.3): lit u out.
+- Sin agua ni halos pintados.

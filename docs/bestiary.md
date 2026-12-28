@@ -31,6 +31,20 @@ El dibujo cuenta cuánto sabes, como el mapa que se aprende:
 - **De élite:** el triple de vida, golpes un 40% más fuertes y resistencia al control. Se escribe al vencer a la primera.
 - **De tu puño y letra:** una o dos frases en primera persona, una al conocerla y otra al comprenderla.
 
+## Medidas y comparación (idea del dueño, 28 de diciembre; sin montar)
+
+**Suyo:** en las tarjetas pequeñas, cada criatura llena la suya, sin escala común. El tamaño pasa a ser un dato del cuaderno: alto y ancho aproximados, con la variación. Un botón lleva a otra página del libro donde un lápiz la dibuja deprisa al lado de una persona, a escala. No se sabe de primeras, sino cuando ya has matado a unas cuantas («cuando ya has matado a 20, ya sabes cuánto mide un sapo de estos»).
+
+**Propuesto por Claude:**
+
+- La persona eres tú: tu mago, con su raza y su ropa, y debajo una frase corta de tu puño.
+- Tres pasos por victorias: con 1, a ojo («más alto que yo»); con 5, el alto y el dibujo; con 20, alto y ancho con su variación. De los que solo se vencen una vez, todo de golpe. De un forajido cuenta también el que se rinde.
+- Las medidas salen de la tabla de tamaños (`tamanos.md`): si cambia, cambian solas. Una casilla es metro y medio, y el mago humano, 1,75 m.
+- La foto grande de la derecha también se llena.
+- Sin dibujo de frente (casi todas, hoy) no hay página de comparación, pero sí medidas.
+
+**Falta del Cartógrafo:** tu mago de frente y de cuerpo entero (el de ahora llega a la cintura), y los retratos del resto.
+
 ## Las debilidades: hoy no existen
 
 Lo he comprobado: **ninguna criatura común reacciona distinto a un elemento que a otro.** La única diferencia es la lava, que hace la cuarta parte a las que lanzan fuego. Una lista «prueba los diez elementos» como la de las notas de campo diría lo mismo en todas las páginas, así que no la he puesto.
