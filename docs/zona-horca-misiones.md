@@ -65,6 +65,21 @@ Unas 210 × 250 casillas, del mismo ancho que la marisma. La mitad de arriba es 
 
 **Hasta cuándo se esconde.** El Escondite y la Guarida, del todo. La Fortaleza ya no cabe detrás de unas zarzas: se sabe que hay algo. **La Ciudad no lo necesita:** para atacarla habría que traer un ejército (dueño).
 
+### La plaza de las Zarzas (idea del dueño, 28 de diciembre)
+
+![La plaza](zonas/horca-plaza.jpg)
+
+**Lo que pidió:** que las zarzas no se quiten sin más. Fueron lo único que os escondía, así que ese sitio acaba siendo especial: se pica la roca de alrededor, se hace una plaza, las zarzas se queman y se las vuelve a hacer crecer para tener hoguera por las noches.
+
+**Propuesta de Claude para el resto:**
+
+- **Cuándo:** al pasar de Guarida a Fortaleza. La piedra que se pica es la primera de la muralla.
+- **La noche que se queman.** Está todo el pueblo. Es el momento en que dejáis de esconderos, y no a todos les hace gracia: alguno dice que ahora os verá cualquiera.
+- **Cada noche.** De día hay un hoyo redondo con zarzas verdes y diez bancos de piedra. Al caer la tarde alguien las enciende, y por la mañana vuelven a crecer con magia de planta. La primera vez lo haces tú; después, un vecino.
+- **Para qué sirve:** es donde se junta la gente por la noche. Allí se oyen los rumores y lo que opinan de ti.
+- **Si lo escondiste de otra forma** (`asentamiento.md`), la plaza lo recuerda: con el derrumbe, los bancos y el cerco del fuego son aquellas piedras; con la niebla, sale vapor tibio del suelo alrededor de la hoguera.
+- **No es la plaza que se defiende en los asaltos:** está pegada a la muralla. Esa es la de delante del tribunal.
+
 **Lo que queda dentro y fuera.** El tribunal queda dentro, con la puerta del juez donde estaba. El cruce, los números, el búho, la posada y la casa de Averil quedan fuera, así que sus misiones valen antes y después.
 
 ## La gente

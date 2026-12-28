@@ -119,7 +119,7 @@ Después el pueblo vuelve a contar dos veces:
 |---|---|---|
 | Luz | Abrir el camino | Tierra, las rocas a los lados; rayo, gravilla para el firme; acero, cuñas que las parten |
 | Luz | El pozo cegado | Agua, vuelve el manantial; tierra, se abre hasta el fondo; acero, una bomba de mano |
-| Oscuridad | Esconder el paso | Planta, zarzas; tierra, un derrumbe; vapor, una niebla que no se va |
+| Oscuridad | Esconder el paso | Planta, zarzas; tierra, un derrumbe; vapor, una niebla que no se va. Al llegar a Fortaleza, ese paso se convierte en una plaza con su hoguera (`zona-horca-misiones.md`) |
 | Oscuridad | Abrir la roca | Tierra, una sala redonda; acero, un túnel recto y apuntalado; arena, paredes lisas |
 | Los dos | La luz de la noche | Fuego, antorchas; rayo, faroles; planta, setas que brillan |
 
