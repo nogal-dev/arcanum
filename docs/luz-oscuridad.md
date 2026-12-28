@@ -1,6 +1,6 @@
 # Luz y oscuridad, como elementos (propuesta de Claude, 28 de diciembre)
 
-**Sin aprobar ni montar.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
+**El efecto de la oscuridad, aprobado por el dueño; el de la luz, por confirmar. Nada montado.** El dueño quiere definirlas ahora y hacer sus hechizos en las formas que ya están diseñadas, antes de seguir con las demás (28 de diciembre). Primero la idea de cada una, probada en tres formas; cuando guste, el resto.
 
 ![Boceto](luz-oscuridad.png)
 
@@ -14,7 +14,12 @@
 ## La luz: pone luces, y las luces te ayudan
 
 - **Cada hechizo de luz deja una llama en el suelo.** Hasta cinco, doce segundos cada una; si pones otra, se apaga la más vieja.
-- **Cuando lanzas luz, todas lanzan un destello contigo** al enemigo más cercano a cada una: 20 de daño.
+- **Cuándo y dónde sale:** una por hechizo, **donde el hechizo acaba,** le dé a alguien o no. Si da, a los pies del enemigo; si no, donde se apaga. Así puedes ponerlas adrede.
+  - Orbe: donde da, o donde se deshace. Lanza: en la punta. Cadena: en el último. Ola: donde se para. Trampa: donde estaba, al saltar.
+  - Nova: a tus pies. Escudo: a tu lado, solo si para un golpe.
+  - Las que se mantienen (canalización, órbita, rayo, aura): una cada dos segundos, donde apuntas; con órbita y aura, a tus pies.
+- **La recién puesta no dispara con el hechizo que la enciende:** empieza con el siguiente.
+- **Cuando lanzas luz, todas lanzan un destello contigo** al enemigo que cada una tenga más cerca, hasta cinco casillas: 20 de daño. Con las que se mantienen, una vez por segundo.
 - **Junto a una,** tú y quienes luchan contigo recuperáis un 1 % de vida por segundo. Con varias juntas, lo mismo.
 - **Cómo se juega:** empiezas flojo y vas llenando el sitio de luces. Eliges dónde plantarte y lo conviertes en tu terreno.
 - **De dónde sale:** de la Vela. Hay una llama que no se puede apagar, y siempre alguien despierto a su lado.
