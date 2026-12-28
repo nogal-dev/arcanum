@@ -113,7 +113,7 @@ Acero y arena, aprobados; los demás, propuesta. Cuando estén todos pasan a `no
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Aliento de dragón | Dragon's Breath |
-| Agua | Riada | Flash Flood |
+| Agua | Desembocadura | River Mouth |
 | Tierra | Bajo tus pies | Underfoot |
 | Viento | Mano del huracán | Hand of the Hurricane |
 | Relámpago | Corriente compartida | Shared Current |
