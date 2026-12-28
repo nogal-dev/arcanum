@@ -87,6 +87,9 @@ const SELLERS := {
 		"out": "None left. When the caravan comes through again, I'll have more."},
 	"herbalist": {"goods": ["herbal"], "flask": 250, "say": "I make these myself, and I sleep well at night. What do you need?"},
 	"blood_sorcerer": {"goods": ["ash"], "stock": 3, "say": "It works. Don't ask what the red is.", "out": "Gone. These things take time, and somebody's patience."},
+	# (only at night, behind the store: v0.172)
+	"fence": {"goods": ["herbal"], "stock": 2, "price": 1.5, "say": "They fell off a cart. Carts do that. It's more than in the capital, and the capital is a long way off.",
+		"out": "That was all that fell. Come back tomorrow night, carts being what they are."},
 	"tailor": {"goods": [], "things": {"soles": 300}, "say": "Felt, three layers, to stitch on under your boots. A gentleman ordered them and never came back for them. He was a very quiet gentleman.",
 		"out": "The felt ones? You have them. I only made the one pair."},
 }

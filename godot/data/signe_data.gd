@@ -38,8 +38,8 @@ const CRATE := [93.4, 47.4, 14]         # a crate of ore with your name on it, b
 # ---- when: in days of play (KarmaData.DAY)
 const EVENING := .3                    # before Dunstan's house is empty
 const MORNING := .6                    # before he tells everybody, and she is buried
-const CLEARS := 3.5                    # before they clear the north of the high step, and find the door
-const CLEARS_IF_NOT := 1.5             # sooner, if you came back with nothing
+const CLEARS := 2.0                    # before they clear the north of the high step, and find the door
+const CLEARS_IF_NOT := 1.0             # sooner, if you came back with nothing
 
 # ---- what it moves
 const XP := 260                        # for telling (whatever you tell)

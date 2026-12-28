@@ -23,6 +23,10 @@ static var _eyes := [-9.0, 0, false]
 static var _any := false
 
 
+## Dark enough for only the light to count: a quest's night, or any night out of doors.
+static func dark() -> bool: return night or Daytime.night()
+
+
 static func T(s: String) -> String: return TranslationServer.translate(s)
 
 
@@ -55,6 +59,7 @@ static func aware(e: Enemy) -> bool: return not e.wits.is_empty() and e.hp > 0 a
 static func lights() -> Array:
 	var out := []
 	if lamps.is_valid(): out.append_array(lamps.call())
+	elif not night and _any: out.append_array(Daytime.campfire())
 	for e in Run.E:
 		if e.wits.is_empty() or not e.wits.lamp or e.hp <= 0 or e.yielded != "": continue
 		var L: Dictionary = e.wits.lamp if e.wits.lamp is Dictionary else SightData.LANTERN
@@ -86,7 +91,7 @@ static func beam(a: float, half: float) -> float: return 1 - smoothstep(half * .
 
 ## How much light falls on a point (1 by day).
 static func lit(p: Vector2) -> float:
-	if not night: return 1.0
+	if not dark(): return 1.0
 	var sum := 0.0
 	var up := Heights.has(Run.zone)
 	var my := Heights.level(Run.zone, p) if up else 0.0
@@ -129,14 +134,15 @@ static func clear_line(a: Vector2, b: Vector2) -> bool:
 static func sees(e: Enemy, p: Vector2, light := -1.0) -> float:
 	var d := e.position.distance_to(p)
 	if d < SightData.BUMP: return SightData.SURE[0]
-	if d > (SightData.FAR_NIGHT if night else SightData.FAR): return 0.0
+	var black := dark()
+	if d > (SightData.FAR_NIGHT if black else SightData.FAR): return 0.0
 	if absf(wrapf((p - e.position).angle() - e.rotation_face, -PI, PI)) > SightData.HALF: return 0.0
 	var up := 1.0
 	if Heights.has(Run.zone) and Heights.level(Run.zone, p) > Heights.level(Run.zone, e.position) + .5: up = SightData.UP
-	var far: float = (SightData.FAR_NIGHT if night else SightData.FAR) * up * e.wits.get("far", 1.0) * (ArtifactData.DARK_FAR if Artifacts.dark() and p.distance_to(Run.P.position) < 40 else 1.0)
+	var far: float = (SightData.FAR_NIGHT if black else SightData.FAR) * up * e.wits.get("far", 1.0) * (ArtifactData.DARK_FAR if Artifacts.dark() and p.distance_to(Run.P.position) < 40 else 1.0)
 	if d > far: return 0.0
 	var k := 1.0
-	if night and d > SightData.TOUCH:
+	if black and d > SightData.TOUCH:
 		var l := light if light >= 0 else lit(p)
 		if l < SightData.LIT: return 0.0
 		k = clampf(l / SightData.LIT_FULL, .25, 1)
@@ -160,6 +166,7 @@ static func hear(p: Vector2, r: float) -> void:
 
 ## A spell of yours that lands: loud or soft, by its element.
 static func noise(p: Vector2, el: String) -> void:
+	Nightlife.noise(p, el)
 	ReedNight.lands(p, el)
 	Witch.lands(p, el)
 	Pulse.lands(p, el)

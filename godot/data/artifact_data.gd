@@ -69,7 +69,7 @@ const ITEMS := {
 		"from": "In a hut nailed under the edge of the Galecrag, beside a notebook."},
 	"feather": {"name": "The gale feather", "c": "#e8f2f8",
 		"does": "{key} raises it, and she comes down: for eight seconds she beats her wings over you, and each beat lifts whoever is near off the ground, where they can't attack. Whoever gets too close is thrown far away. Masters are only slowed. Your spells fill it as they land.",
-		"story": "As long as your arm. It never quite lies still, not even inside a book, and it always points at the sky.",
+		"story": "The length of your arm. It never quite lies still, not even inside a book, and it always points at the sky.",
 		"from": "It came down on La Calma after the rain, with nobody holding it."},
 	"shell": {"name": "The shell", "c": "#e8b8a0",
 		"does": "When you come to a place where something of yours is still to be found, it murmurs. It doesn't say what, or where.",

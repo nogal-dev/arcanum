@@ -107,7 +107,7 @@ static func _why(h: Dictionary, s: Dictionary) -> String:
 	if not on() or not HomeData.WHO.has(h.id): return ""
 	if h.id == "bell" and chained() and int(s.lo) == 0: return "chain"
 	if _against(): return "hostile"
-	return "night" if Lamps.night() and ZoneMarks.away(HomeData.WHO[h.id]) else ""
+	return "night" if (Lamps.night() or Daytime.night()) and ZoneMarks.away(HomeData.WHO[h.id]) else ""
 
 
 static func shut(h: Dictionary, s: Dictionary) -> bool: return _why(h, s) != ""
@@ -173,12 +173,16 @@ static func near(p: Vector2) -> String:
 	return best
 
 
+## Long enough since you last slept here.
+static func sleepy() -> bool: return Save.d.played - float(Lamps._d().slept) >= KarmaData.DAY * .5
+
+
 static func use(what: String) -> void:
 	if not on(): return
 	var id := what.get_slice(":", 2)
 	match what.get_slice(":", 1):
 		"bed":
-			if Save.d.played - float(Lamps._d().slept) < KarmaData.DAY: live._say = {"text": T(HomeData.AWAKE), "t": 0.0}
+			if not sleepy(): live._say = {"text": T(HomeData.AWAKE), "t": 0.0}
 			else: Lamps.sleep()
 		"keep": for k in HomeData.KEEPS: if k[1] == id: live._say = {"text": T(k[3]), "t": 0.0}
 		"look":

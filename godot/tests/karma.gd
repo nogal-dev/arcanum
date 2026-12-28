@@ -142,7 +142,7 @@ func _spread() -> void:
 	t.check(Karma.roads("cinder", "hub") == 1 and Karma.roads("cinder", "crag") == 2, "roads: Cinder is one road from Hollowmere, two from Galecrag")
 	Karma.word("cinder", "bad", 20)
 	var at := Karma.arrival("cinder", "hub", 20)
-	t.check(at >= day, "word takes at least a day to cross a road (%.1f days)" % (at / day))
+	t.check(at >= day * .5, "word takes at least half a day to cross a road (%.1f days)" % (at / day))
 	Save.d.played += at * .5
 	t.check(Karma.known("hub", "bad") == 0.0, "halfway, Hollowmere hasn't heard")
 	Save.d.played += at * .5

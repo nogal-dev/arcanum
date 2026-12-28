@@ -88,6 +88,7 @@ static func rough(z: Zone, p: Vector2) -> bool:
 
 static func pace(p: Vector2) -> float: return PulseData.SOAKS if on() and not w.holes.is_empty() and not hole_at(p).is_empty() else 1.0
 ## How hard it grips there: 1 by the Heart.
+static func heart() -> Vector2: return w.heart
 static func strength(p: Vector2) -> float: return clampf(1.0 - p.distance_to(w.heart) / PulseData.FAR, PulseData.LEAST, 1.0)
 static func on_lake(p: Vector2) -> bool: return Geometry2D.is_point_in_polygon(p, w.lake) or w.zone._point(p, Zone.L_ICE, true)
 

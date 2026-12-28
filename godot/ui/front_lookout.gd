@@ -24,6 +24,7 @@ const FLASH := 24.0         # the smugglers' three flashes
 ## Where each thing is, and how near the glass has to be to it.
 const SPOTS := {"farm": [2010, 790, 46], "camp": [2200, 688, 34], "vega": [2150, 724, 30], "light": [3392, 738, 40], "halla": [3112, 736, 30], "stilts": [2905, 862, 62],
 	"reeds": [3090, 842, 60], "hub": [1650, 854, 96], "quarry": [640, 764, 190], "lava": [2400, 716, 80], "volcano": [2390, 570, 110], "rime": [3690, 780, 130]}
+const HUB_LIT := [[1588, 846], [1612, 858], [1640, 842], [1662, 862], [1700, 850], [1728, 860]]
 const HOMES := [1, 2, 4, 5, 0, 7, 6, 3]    # back to front
 const SMOKES := [[1602, 838, .5, "#e8dcd4"], [1660, 830, .55, "#e8dcd4"], [1716, 844, .5, "#e8dcd4"]]
 
@@ -41,6 +42,7 @@ var _on := ""
 var _said := ""
 var _said_t := 0.0
 var _by_mouse := Vector2.INF
+var _over: Node2D            # what the night doesn't darken: lit windows, fire, stars and what is written
 
 
 func build() -> void:
@@ -48,6 +50,9 @@ func build() -> void:
 	texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
 	if _where.is_empty(): _where = JSON.parse_string(FileAccess.get_file_as_string("res://assets/front/lookout.json"))
 	_soft = Skies.soft()
+	_over = Node2D.new()
+	_over.draw.connect(_shines)
+	add_child(_over)
 	_isle = force_isle or randi() % ISLE_ONE_IN == 0
 	if not GaleSecrets._of("looked", false):
 		GaleSecrets._d().looked = true
@@ -76,6 +81,8 @@ func _tell(s: String) -> void:
 
 
 func update(dt: float) -> void:
+	self_modulate = Daytime.sky().lightened(.12)      # (the hour it is; from up here a little more is seen)
+	_over.queue_redraw()
 	_k = move_toward(_k, 1.0 if up else 0.0, dt / RAISE)
 	_said_t += dt
 	var v := Controls.move_vector()
@@ -216,11 +223,45 @@ func _draw() -> void:
 	var bare := 1 - smoothstep(0, .7, _k)
 	if bare > 0: _put("near", Vector2.INF, Color(1, 1, 1, bare))
 	if _k > 0: _lens()
+
+
+## What shines at night, over the picture once the hour has darkened it: who is awake is seen from here.
+func _shines() -> void:
+	if view == null: return
+	var g := Daytime.glow()
+	if g > 0:
+		if Daytime.night(): for i in 70: _light(Vector2(fposmod(i * 397.0, 2600) - 60, 96 + fposmod(i * 83.0, 300)), SKY * .3, 2.4 + i % 3, Color("#eef0ff", (.35 + .3 * sin(t * .9 + i * 2.3)) * g))
+		var warm := Color("#ffc46a", .85 * g)
+		for q in HUB_LIT: _light(Vector2(q[0], q[1]), 1, 6, warm)
+		if not Spill.lost("farm"): _light(Vector2(2010, 792), 1, 7, warm)
+		if not Spill.lost("camp"): _light(Vector2(2200, 692), 1, 7, warm)
+		_light(Vector2(2161, 722), 1, 4, warm)
+		if _halla(): _light(Vector2(3119, 737), 1, 7, warm)
+		for i in 8: if i >= _sunk() and i % 3 != 1:
+			var a: Array = _where["stilt-%d" % i]
+			_light(Vector2(a[0] + 14, a[1] + 15), 1, 6, warm)
+		if Beacon.lit(): _light(Vector2(3392, 720), 1, 34, Color(Color(MagicData.ELEMENTS[Beacon.el()].c).lightened(.25), g))
+		if Colossus.works(): for i in 3: _light(Vector2(478 + i * 29, 818), 1, 6, warm)
+		if not Porter.cold():
+			for q in [[2340, 674, 60], [2310, 700, 64], [2400, 720, 80], [2510, 746, 100]]: _light(Vector2(q[0], q[1]), 1, q[2] * .8, Color("#ff6a20", .4 * g))
+			_light(Vector2(2394, 510), 1, 60, Color("#ff8a3c", .5 * g))
+		var torn := Storm.roofs()
+		for i in HOMES: if not (torn.has(i) or torn.has(float(i))) and (Skies.how() != "late" or i in [0, 3]) and (i % 3 != 2 or not Daytime.night()):
+			var a: Array = _where["calma-%d" % i]
+			_light(Vector2(a[0] + 74, a[1] + 62), NEAR, 20, warm)
 	if _said != "" and _said_t < STRIP:
 		# (over the sky; with the glass up, under it)
-		draw_set_transform(Vector2(0, 110 if up else -700))
-		_strip(T(_said))
-		draw_set_transform(Vector2.ZERO)
+		_over.draw_set_transform(Vector2(0, 110 if up else -700))
+		_strip(T(_said), _over)
+		_over.draw_set_transform(Vector2.ZERO)
+
+
+func _light(p: Vector2, f: float, r: float, c: Color) -> void:
+	var k := smoothstep(0, 1, _k)
+	var z := lerpf(1, ZOOM, k)
+	var q := aim.lerp(MID, k) + (p + Vector2(-left * f, 0) - aim) * z
+	if _k > 0 and q.distance_to(MID) > lerpf(1500, 500, k) - 10: return      # (outside the glass)
+	for s in [[2.2, .45], [1.0, 1.0]]: _over.draw_texture_rect(_soft, Rect2(q - Vector2.ONE * r * s[0] * z, Vector2.ONE * r * 2 * s[0] * z), false, Color(c, c.a * s[1]))
 
 
 func _sky() -> void:

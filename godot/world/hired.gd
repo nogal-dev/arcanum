@@ -87,6 +87,10 @@ static func alone() -> bool:
 		or Sinking.out() or Witch.mode() == "fight" and Witch.w.trial or Favour.mode() != "" or Quarry.marching() or Colossus.together() or Sled.busy() or Tide.aboard() or Deaf.keeps()
 
 
+## Waiting by a fire is part of the time you pay for (Daytime).
+static func waited(secs: float) -> void: if who() != "": _d().left = maxf(1.0, float(_d().left) - secs)
+
+
 # ---------------------------------------------------------------- coming in and going out
 
 ## (Last of all on entering a zone: you are already in your place.)

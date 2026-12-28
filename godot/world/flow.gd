@@ -738,6 +738,7 @@ static func sleep() -> void:
 	d.state = "dry"
 	w.cold = 1.0
 	w.ph = ""
+	Daytime.morning()
 	Artifacts.rest()
 	Save.d.rested = minf(Rules.RESTED_CAP, Save.d.rested + FlowData.REST)
 	Run.P.hp = Run.P.max

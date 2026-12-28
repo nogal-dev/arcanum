@@ -2,7 +2,8 @@ class_name Night
 extends Node2D
 ## The dark of a quest's night (v0.118): where the light falls is what they see (Sight), so every light is drawn with the
 ## shadows of whatever hides you. The lights are painted, each cut out by what is in its way, on a small picture of what the
-## screen shows; and that picture darkens the world, over everything but words. Any place can have it: Sight.night turns
+## screen shows; and that picture darkens the world, over everything but words. Since v0.172 it is also the light of every hour out of doors, with its own colours and town lights
+## (Daytime). Any place can have it: Sight.night turns
 ## it on, and Sight.lights() says what shines.
 
 ## How much smaller than the world its picture is, and how far past what stops it a light still shows (the face of a block).
@@ -38,8 +39,9 @@ var _polys: Array = []
 
 
 static func lay(zone: Zone) -> void:
+	if zone.has_node("NightLight"): return
 	var n := Night.new()
-	n.name = "Night"
+	n.name = "NightLight"
 	zone.add_child(n)
 
 
@@ -57,7 +59,7 @@ func _ready() -> void:
 	_view.render_target_update_mode = SubViewport.UPDATE_DISABLED
 	add_child(_view)
 	_ground = Node2D.new()
-	_ground.draw.connect(func(): _ground.draw_rect(_box, DARK))
+	_ground.draw.connect(func(): _ground.draw_rect(_box, DARK if Sight.night else Daytime.tint()))
 	_view.add_child(_ground)
 	_shine = Node2D.new()
 	var add := CanvasItemMaterial.new()
@@ -100,7 +102,7 @@ func _lips() -> void:
 
 
 func _process(_dt: float) -> void:
-	var on := Sight.night and get_parent() == Run.zone and Run.P != null
+	var on := get_parent() == Run.zone and Run.P != null and (Sight.night or Daytime.tint() != Color.WHITE)
 	visible = on
 	_view.render_target_update_mode = SubViewport.UPDATE_ALWAYS if on else SubViewport.UPDATE_DISABLED
 	if not on: return
@@ -133,6 +135,7 @@ static func shape(half: float) -> ImageTexture:
 		for x in n:
 			var v := Vector2(x + .5, y + .5) / n * 2 - Vector2.ONE
 			var f := Sight.fade(1 - v.length())
+			if half < 0: f = smoothstep(0, 1, 1 - v.length())      # (one with no edge at all: windows, and what you see round you)
 			if half > 0: f *= Sight.beam(absf(v.angle()), half)
 			im.set_pixel(x, y, Color(f, f, f, 1))
 	_shapes[k] = ImageTexture.create_from_image(im)
@@ -141,6 +144,9 @@ static func shape(half: float) -> ImageTexture:
 
 func _draw_lights() -> void:
 	var see := _box.grow(30)
+	if not Sight.night:
+		_by_hour(see)
+		return
 	_paint([Run.P.position, YOURS[0], YOURS[1], null, YOURS[2]], false)
 	for l in Sight.lights():
 		if see.grow(l[1]).has_point(l[0]): _paint(l, true)
@@ -150,6 +156,22 @@ func _draw_lights() -> void:
 		if p.team == "player" and p.el != "" and not SightData.GLOWS.has(p.el): _paint([Vector2(p.x, p.y), SightData.GLIMMER, GLIMMER, null, MagicData.ELEMENTS[p.el].c], false)
 	if Engine.get_process_frames() % 240 == 0:
 		for k in _kept.keys(): if Run.time - _kept[k].t > 4: _kept.erase(k)
+
+
+## Outside a quest's night: what you see round you, the lamps of the place, and what you and they carry, as much as the hour lets it shine.
+func _by_hour(see: Rect2) -> void:
+	var k := Daytime.glow()
+	if k <= 0: return
+	_paint([Run.P.position, DaytimeData.YOURS[0], DaytimeData.YOURS[1] * k, null, DaytimeData.YOURS[2], -1.0], false)
+	for l in Daytime.lights(see): _paint(l, l[1] < 260 and l[1] > 200)
+	for l in Sight.lights():
+		if not see.grow(l[1]).has_point(l[0]): continue
+		var q: Array = l.duplicate()
+		q[2] *= k
+		_paint(q, true)
+	for p in Run.PR + Run.EO:
+		var el: String = p.get("el", "") if p is Dictionary else p.el
+		if el != "" and MagicData.ELEMENTS.has(el): _paint([Vector2(p.x, p.y), SightData.GLIMMER * 1.4, GLIMMER * k, null, MagicData.ELEMENTS[el].c], false)
 
 
 ## One light: a fan of triangles from it to whatever stops it, with its own picture over.

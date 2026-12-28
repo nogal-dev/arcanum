@@ -525,6 +525,9 @@ v0.170: the first three hunts. A hunted beast is an ordinary `Enemy` whose defin
 
 v0.171: the Deaf One. An `Enemy` can now be `sunk` (under the ground): `Hits`, `Run.nearest_enemy` and its own labels skip it. Her body is a stretch of a path, measured by its length (`Deaf.along`). Companions who belong to one scene are ordinary `Mate`s that `Deaf.mind` moves instead of `Mates`. `Hired` now also answers for a line that stops at Brida (`Creatures.resolve_tele`) and for getting you up (`GameWorld`, beside `Artifacts.pull`).
 
+v0.172: day and night. `Save.d.sky` is what has to be added to `played` to get the hour (`Daytime.hour()`), set the first time it is asked, so any old save starts in the morning. The dark is the same `Night` of the quests' nights, laid in every zone of `DaytimeData.OPEN` and tinted by the hour; its node is called `NightLight` ("Night" is the capital lamps' own). `Sight.night` is still only a quest's night; `Sight.dark()` is either. In the capital a door is called by its house: who owns it is `Bedtime.owner`.
+
+
 v0.167: Rimewater's secrets and the treasures. `RimeSecrets.more` is applied to whatever `Quests.talk` answers, in the dialog window, and adds its options only when the last one is a goodbye, so a quest always goes first. The stopped waterfall's solids are taken out of the map as it is laid (`on_map`) and its three ledges walled by hand. Her prints need no timer: each is shown by how long ago the beat's ring went over it.
 
 v0.165: "Props". A box keeps two numbers, `ice` (saved) and `water` (not saved); `Pulse.w.ring` crossing it turns one into the other. Its stand-in creatures are called `leifbox-...`, since "prop" is the mine's and "mould" the Forge's: **a new stand-in's name must not begin like another's** (`Combat.hit_enemy` asks each file in turn), and a test should hit it through `Combat.hit_enemy`, not only through its own `hit`.

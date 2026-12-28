@@ -10,6 +10,7 @@ const PER_WALK := 3
 const SPEED := 52.0
 const ASIDE := 44.0  # nearer than this, they stop and look at you
 
+var _t := 0.0
 var _all: Array = []  # {spr, pts, i, dir, wait, pos, speed}
 
 
@@ -42,7 +43,14 @@ func _process(dt: float) -> void:
 	var P := Run.P
 	# few are out the night the lamps die
 	var night := Lamps.night()
-	for k in _all.size(): _all[k].spr.visible = not night or k % 4 == 0
+	# (every night fewer, and each goes in or comes out while you aren't looking)
+	var late := Daytime.dark_out()
+	for k in _all.size():
+		var out: bool = not night or k % 4 == 0
+		if late and k % 5 != 0: out = false
+		if out != _all[k].spr.visible and P != null and not night and not Daytime.rushing() and _t > 1 and P.position.distance_to(_all[k].pos) < 700: out = not out
+		_all[k].spr.visible = out
+	_t += dt
 	# the quarter is silent: they stop where they are, and listen
 	var four := Homes.still()
 	var hush := Hush.silent() or four

@@ -40,7 +40,7 @@ static func laid(i: int) -> float:
 
 # ---------------------------------------------------------------- where everybody is
 
-static func new_day() -> void: _day = int(Save.d.played / KarmaData.DAY)
+static func new_day() -> void: _day = Daytime.day()
 
 
 ## Those who have moved: Wren once she can cross, and Odo on the days he climbs up to sell.
@@ -418,7 +418,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		Save.d.quests[KiteData.QUEST] = {"state": "done" if done() else "active", "n": 0}
 		at = {"done": [57.4, 150.6], "village": [57.6, 78.0]}.get(what, KiteData.STAND)
 	if what == "down":      # (a day when the children are in Hollowmere)
-		if int(Save.d.played / KarmaData.DAY) % 2 == 0: Save.d.played += KarmaData.DAY
+		if Daytime.day() % 2 == 0: Save.d.played += KarmaData.DAY
 		return world.enter_zone("hub", Vector2(1500, 1268))
 	world.enter_zone(KiteData.ZONE, sq(at))
 

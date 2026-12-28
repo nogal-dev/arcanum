@@ -409,7 +409,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	Kite.rehearse(world, "village")
 	Save.d.quests.erase(SledData.QUEST)
 	Save.d.erase("sled")
-	if int(Save.d.played / KarmaData.DAY) % 2 == 1: Save.d.played += KarmaData.DAY
+	if Daytime.day() % 2 == 1: Save.d.played += KarmaData.DAY
 	if what != "wren":
 		ask()
 		_d().state = {"race": "asked", "second": "first", "sulk": "sulk"}.get(what, "done")

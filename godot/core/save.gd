@@ -144,7 +144,7 @@ func meta_now() -> Dictionary:
 	var best = null
 	for e in MagicData.BASE_ELS:
 		if d.xp[e] > 0 and (best == null or d.xp[e] > d.xp[best]): best = e
-	return {"el": best, "lvl": d.lvl, "zone": d.zone, "insight": Rules.insight_level(), "played": d.played, "lastSeen": d.lastSeen, "gender": d.get("gender", "m")}
+	return {"el": best, "lvl": d.lvl, "zone": d.zone, "insight": Rules.insight_level(), "played": float(d.played) - float(d.get("waited", 0.0)), "lastSeen": d.lastSeen, "gender": d.get("gender", "m")}
 
 
 ## A slot's card, or null if the slot is empty.

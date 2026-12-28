@@ -198,7 +198,7 @@ static func left(npc: String) -> int:
 
 
 static func price(npc: String, base: int) -> int:
-	var k := 1.0
+	var k: float = PurseData.SELLERS[npc].get("price", 1.0)
 	if Karma.stage(Save.d.zone)[1] in ["remembered", "famous"]: k *= PurseData.LIKED
 	if npc == "ysolde" and _odo() == "done": k *= PurseData.ODO_SAVED.price
 	return maxi(1, roundi(base * k))

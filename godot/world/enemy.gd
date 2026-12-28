@@ -53,6 +53,8 @@ var wits := {}
 var fade := 1.0
 ## How they are when nothing is up: "" standing, or another of their pictures ("sit" by a fire, "pick1", "cower").
 var pose := ""
+## Asleep where it lives, at night (Nightlife, v0.172).
+var asleep := false
 ## The sips of the capital (v0.96, world/lamps.gd): the element they last drank, and the lamp they are drinking (-1: none).
 var drank := ""
 var drinking := -1
@@ -261,6 +263,11 @@ func _draw_labels() -> void:
 
 func _creature_labels(L: Node2D) -> void:
 	var r := StoneArt.edge(self)
+	if asleep:
+		for i in 3:
+			var k := fmod(Run.time * .35 + i / 3.0 + x * .013, 1.0)
+			Look.wtext(L, Look.BODY_BOLD, 10 + int(5 * k), "z", Vector2(8 + 10 * k + sin(k * 9) * 3, -r - 4 - 26 * k), Color("#d8dcff", sin(k * PI) * .9))
+		return
 	var si := 0
 	for k in st:
 		if st[k] > 0:
@@ -295,7 +302,7 @@ func _person_labels(L: Node2D) -> void:
 			L.draw_circle(Vector2(-r + si * 8, r + 6), 3, Color(MagicData.ELEMENTS[k].c))
 			si += 1
 	# (in the dark, nothing says where somebody is but their light)
-	if Sight.night and hp >= max and Sight.aware(self): return
+	if Sight.dark() and hp >= max and Sight.aware(self): return
 	L.draw_rect(Rect2(-r, -r - 9, r * 2, 4), Color(0, 0, 0, .6))
 	L.draw_rect(Rect2(-r, -r - 9, r * 2 * maxf(0, hp / max), 4), Color("#ff5d73") if tier == "boss" else Color("#7ee07e"))
 	if tier != "normal": Look.wtext(L, Look.BODY_BOLD, 13, "%s · %d" % [shown_name(), lvl], Vector2(0, -r - 14), Color.WHITE)

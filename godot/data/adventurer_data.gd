@@ -32,7 +32,7 @@ const AT_BOARD := [11.5, 3.6]
 const BY_BOARD := 92.0
 const HOLDS := 3                # papers you can carry at once
 const UP := {"clear": 2, "carry": 1, "find": 1, "hunt": 1}
-const REST := 2                 # days before the same paper can go up again
+const REST := 1                 # days before the same paper can go up again
 const XP := 60
 
 ## rag: where the stake with the red rag is. foes: [kind, how many]. lv: over the zone's lowest level.

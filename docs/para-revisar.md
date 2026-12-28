@@ -2,6 +2,25 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.172: el día y la noche
+
+**Qué trae:** un día de 40 minutos en todas las zonas de fuera; esperar junto a un fuego o en una cama; gente que se acuesta y tiendas que cierran; forajidos que de noche solo ven lo iluminado; criaturas que duermen y otras que salen; y las noches de las misiones, que esperan a que acabes.
+
+**Para verlo:** F1, fila «La hora».
+
+**Lo que decidí yo:**
+- Abiertos de noche en la capital: la posada, el horno, la herbolaria y la cantina de los talleres. La fundición, el soplador y la casa de pruebas cierran.
+- En Hollowmere, de noche, alguien detrás de la tienda: vende pociones a 45 (en la capital, 30), dos por noche, y compra tesoros más barato.
+- Duermen los halcones, las salamandras de ascuas, las mantis, las mareas y los acechadores. Los despiertan un hechizo que haga ruido, correr cerca o pisarlos.
+- Una misión con noche propia pone el reloj a medianoche al empezar, y al acabar es por la mañana.
+- Lo que tardaba varios días se ha acortado para no tardar el doble: las noticias por los caminos tardan lo mismo que antes en minutos. Las tres noches de Rook y los tres días a doble precio del gremio siguen siendo tres, porque lo dicen los textos: ahora duran el doble, pero se pueden esperar.
+
+**Lo que me deja dudas:** si la noche es demasiado oscura o demasiado clara para jugar 16 minutos seguidos, y si molesta que el encargo que ibas a cobrar esté durmiendo.
+
+**Por mirar:** el pueblo de la marisma va más lento que las demás zonas (unas 40 imágenes por segundo de día y 33 de noche, con el PC ocupado en otras cosas; la capital y Hollowmere pasan de 90).
+
+**Texto corregido:** la misión de Tobin decía «baja» a una mazmorra, y a la Aguja del Cielo se sube: ahora dice «explora», y se llama «Al final del camino» en vez de «Bajo el camino».
+
 ## v0.171: la Sorda, el rango C y tu grupo
 
 **Qué trae:** la cacería del papel rojo, en la cantera, con Brida y Gorm; el rango C; tu grupo, con nombre y mesa; Bastian el cirujano; y papeles de rango C en el tablón.

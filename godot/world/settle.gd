@@ -104,6 +104,19 @@ static func in_house(zone_id: String, p: Vector2) -> bool:
 	return false
 
 
+## The house you are in: [its middle, how far its corners are], or [].
+static func room_at(zone_id: String, p: Vector2) -> Array:
+	for it in SettleData.ZONES.get(zone_id, []):
+		if it.has("pen") or not data().pieces[it.p].has("roof"): continue
+		var s: Vector2 = Vector2(data().pieces[it.p].w, data().pieces[it.p].h) * TroubleArt.TILE
+		if Rect2(Vector2(it.x, it.y) - s / 2, s).has_point(p): return [Vector2(it.x, it.y), s.length() * .7]
+	if Run.zone != null and Run.zone.def.id == zone_id:
+		for h in Run.zone.map.get("houses", []):
+			var o := way(h).affine_inverse() * p
+			for q in h.wings: if Rect2(q[0], q[1], q[2], q[3]).has_point(o): return [way(h) * Vector2(q[0] + q[2] / 2.0, q[1] + q[3] / 2.0), Vector2(q[2], q[3]).length() * .7]
+	return []
+
+
 ## A town's closed houses, which are part of its picture (map.shut: [middle x, y, wide, long, turned], in degrees), each as a
 ## transform and the box it turns, `more` units larger.
 static func shut_boxes(map: Dictionary, more := 0.0) -> Array:
@@ -142,7 +155,7 @@ static func use_door(i: int) -> void:
 ## The door of the house where this villager lives, if it stands in this zone.
 static func home_of(npc: String) -> Door:
 	for d in doors:
-		if d.home == npc: return d
+		if d.home == npc or d.storey == 0 and Bedtime.owner(d) == npc: return d
 	return null
 
 

@@ -582,6 +582,7 @@ func _process(_dt: float) -> void:
 	queue_redraw()
 	_light.queue_redraw()
 	_smoke.queue_redraw()
+	_smoke.modulate = Daytime.tint()
 
 
 func _seen(far := 760.0) -> bool:

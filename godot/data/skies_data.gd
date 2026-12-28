@@ -39,7 +39,7 @@ const NEAR := 108.0
 # ---- the ash
 const ROAD := [[42, 60], [46, 60], [62, 66], [80, 60], [98, 64], [116, 70], [134, 72], [150, 66], [166, 68]]
 const TUFTS := 760
-const GROWS := 3.0            # days until it is as thick as it gets
+const GROWS := 2.0            # days until it is as thick as it gets
 const FIELD := [29.8, 45.2, 7.0, 5.8]
 
 # ---- the feather

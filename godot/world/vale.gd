@@ -85,6 +85,7 @@ func _process(dt: float) -> void:
 	t += dt
 	queue_redraw()
 	_air.queue_redraw()
+	_air.modulate = Daytime.tint()
 
 
 ## The valley's gate, in the volcano's side.

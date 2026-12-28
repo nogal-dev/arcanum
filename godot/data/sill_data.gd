@@ -70,7 +70,7 @@ const HOME := [19.9, 26.2]             # where you are when the cart has gone
 const NIGHT := [["pebble", 74.4, 47.4], ["spiker", 71.2, 46.8], ["pebble", 77.6, 46.2]]
 const NIGHTS := 300.0
 
-const BREAKS := 3.0                    # days before a cracked one splits
+const BREAKS := 2.0                    # days before a cracked one splits
 const XP := 90
 const KARMA := {"quiet": -12.0, "dust": -4.0, "leave": 1.0}
 const BAD := {"quiet": 14.0, "broke": 12.0}

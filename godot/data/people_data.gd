@@ -222,7 +222,7 @@ const HEARD := {
 const QUESTS := {
 	"q1": ["Twelve creatures have to go from the roads out of Hollowmere.", "Twelve creatures fewer. The roads are a little quieter."],
 	"q2": ["One of the four guardians at the ends of the roads has to fall.", "{who} fell."],
-	"q3": ["Down into a dungeon, to face whoever rules it.", "{who} fell, at the bottom of it all."],
+	"q3": ["Into a dungeon, to face whoever rules it.", "{who} fell, at the very end of it."],
 	"q4": ["The guardians of all four roads have to fall.", "All four fell. The valley's roads are open."],
 	"c_rope": ["The chief of an outlaw camp, alive.", "Brought in alive, tied up and in a foul temper."],
 	"c_pack": ["A great beast has come down on the Rise with its pack.", "The road up the Rise is safe again."],

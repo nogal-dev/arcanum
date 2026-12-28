@@ -244,6 +244,7 @@ func _process(dt: float) -> void:
 	_sounds(dt)
 	queue_redraw()
 	_over.queue_redraw()
+	_over.modulate = Daytime.tint()
 	_jets.queue_redraw()
 
 

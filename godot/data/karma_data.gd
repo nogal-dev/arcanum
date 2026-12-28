@@ -23,16 +23,16 @@ const WORD_SOLVE := {"perfect": 20.0, "good": 15.0, "works": 10.0}
 const WORD_PER_KARMA := 2.0
 const WORD_RAZED := 40.0
 ## Word travels the roads the way people do, by cart and on foot: days per road, so a rumour takes a night or two,
-## or more, to reach the next place. Until day and night exist, a day is DAY seconds of play.
-const DAY := 1200.0
+## or more, to reach the next place. A day is DAY seconds of play, from one sunrise to the next (v0.172: twice what it was).
+const DAY := DaytimeData.DAY
 ## Days for word to cross one road, unless ROADS says otherwise for that pair of zones (either order).
-const ROAD_DAYS := 1.5
+const ROAD_DAYS := .75
 const ROADS := {}
 ## The graver the deed, the faster it travels: a deed of GRAVE strength goes twice as fast, a small one a little slower.
 const GRAVE := 40.0
 const SPEED := [.75, 2.0]
 ## Word doesn't arrive all at once: the first travellers bring it over this part of a day.
-const ARRIVING := .5
+const ARRIVING := .25
 ## How much of it is left after each road.
 const FALLOFF := .7
 

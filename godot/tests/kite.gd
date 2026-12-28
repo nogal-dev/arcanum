@@ -226,6 +226,8 @@ func _village() -> void:
 	t.check(Run.talk_to == "calma:net", "a net")
 	await t.tap("interact")
 	await t.tap("interact")
+	WaitView.me._go(60.0)
+	await t.step(3)
 	t.check(Run.P.mana > 5, "you sleep in it")
 	Run.P.position = Kite.sq(KiteData.WALL) + Vector2(0, 60)
 	await t.step(5)

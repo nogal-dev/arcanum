@@ -209,11 +209,11 @@ Gate guard,Gate guard,Guardia de la puerta
 Village child,Village child,Niño del pueblo
 Trouble on the roads,Trouble on the roads,Problemas en los caminos
 A road guardian,A road guardian,Un guardián del camino
-Beneath the road,Beneath the road,Bajo el camino
+At the end of the road,At the end of the road,Al final del camino
 All four roads,All four roads,Los cuatro caminos
 Defeat 12 creatures on any of the four roads out of Hollowmere.,Defeat 12 creatures on any of the four roads out of Hollowmere.,Derrota 12 criaturas en cualquiera de los cuatro caminos que salen de Hollowmere.
 Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.,Each road ends at a dungeon with a guardian in front of it. Defeat any one of them.,Cada camino acaba en una mazmorra con un guardián delante. Derrota a cualquiera de ellos.
-Go down into any of the four dungeons and defeat the master at the bottom.,Go down into any of the four dungeons and defeat the master at the bottom.,Baja a cualquiera de las cuatro mazmorras y derrota al amo del fondo.
+Explore any of the four dungeons and defeat the master at the end of it.,Explore any of the four dungeons and defeat the master at the end of it.,Explora cualquiera de las cuatro mazmorras y derrota al amo del fondo.
 Defeat the guardians of all four roads.,Defeat the guardians of all four roads.,Derrota a los guardianes de los cuatro caminos.
 Old Maren will teach you a second element.,Old Maren will teach you a second element.,La vieja Maren te enseñará un segundo elemento.
 "Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Welcome to the Quiet Hearth. We have no rooms free, but the fire is warm.","Te damos la bienvenida al Hogar Tranquilo. No nos quedan habitaciones, pero el fuego calienta."
@@ -6196,7 +6196,7 @@ all ready,all ready,lista
 After the bird,After the bird,Después del pájaro
 The gale feather,The gale feather,La pluma del vendaval
 "{key} raises it, and she comes down: for eight seconds she beats her wings over you, and each beat lifts whoever is near off the ground, where they can't attack. Whoever gets too close is thrown far away. Masters are only slowed. Your spells fill it as they land.","{key} raises it, and she comes down: for eight seconds she beats her wings over you, and each beat lifts whoever is near off the ground, where they can't attack. Whoever gets too close is thrown far away. Masters are only slowed. Your spells fill it as they land.","{key} la alza, y ella baja: durante ocho segundos bate las alas sobre ti, y cada aletazo levanta del suelo a quien esté cerca, y en el aire no puede atacar. A quien se acerca demasiado lo lanza lejos. A los amos solo los frena. Tus hechizos la van llenando cuando aciertan."
-"As long as your arm. It never quite lies still, not even inside a book, and it always points at the sky.","As long as your arm. It never quite lies still, not even inside a book, and it always points at the sky.","Larga como tu brazo. Nunca se está quieta del todo, ni dentro de un libro, y siempre apunta al cielo."
+"The length of your arm. It never quite lies still, not even inside a book, and it always points at the sky.","The length of your arm. It never quite lies still, not even inside a book, and it always points at the sky.","Larga como tu brazo. Nunca se está quieta del todo, ni dentro de un libro, y siempre apunta al cielo."
 "It came down on La Calma after the rain, with nobody holding it.","It came down on La Calma after the rain, with nobody holding it.","Cayó sobre La Calma después de la lluvia, sin que nadie la sujetara."
 The gale feather stands on end: she's listening.,The gale feather stands on end: she's listening.,La pluma del vendaval se pone de punta: te está escuchando.
 The feather hangs limp. Your spells have to fill it.,The feather hangs limp. Your spells have to fill it.,La pluma cuelga floja. La tienen que llenar tus hechizos.
@@ -7534,7 +7534,7 @@ It is Eskil's. Yrsa borrowed it the morning of the water.,It is Eskil's. Yrsa bo
 "It weighs what it weighs. Two crowns, for the horn.","It weighs what it weighs. Two crowns, for the horn.","Pesa lo que pesa. Dos coronas, por el asta."
 A bone whistle,A bone whistle,Un silbato de hueso
 "Hung from a giant's pick, in the frozen waterfall of Rimewater.","Hung from a giant's pick, in the frozen waterfall of Rimewater.","Colgado del pico de un gigante, en la cascada helada de Rimewater."
-"As long as your arm, and made from a single bone. You have to use both cheeks. It gives a note so low that you feel it in your teeth before you hear it.","As long as your arm, and made from a single bone. You have to use both cheeks. It gives a note so low that you feel it in your teeth before you hear it.","Largo como tu brazo, y hecho de un solo hueso. Hay que soplar con los dos carrillos. Da una nota tan grave que la notas en los dientes antes de oírla."
+"The length of your arm, and made from a single bone. You have to use both cheeks. It gives a note so low that you feel it in your teeth before you hear it.","The length of your arm, and made from a single bone. You have to use both cheeks. It gives a note so low that you feel it in your teeth before you hear it.","Largo como tu brazo, y hecho de un solo hueso. Hay que soplar con los dos carrillos. Da una nota tan grave que la notas en los dientes antes de oírla."
 "Forty. ... What animal is that from? No, don't tell me. I sleep out in the open.","Forty. ... What animal is that from? No, don't tell me. I sleep out in the open.","Cuarenta. ... ¿De qué animal es? No, no me lo digas. Duermo al raso."
 "Sixty. I have weighed ivory, and I have weighed whale. This is neither. Where did you say you'd found it?","Sixty. I have weighed ivory, and I have weighed whale. This is neither. Where did you say you'd found it?","Sesenta. He pesado marfil, y he pesado ballena. Esto no es ninguna de las dos cosas. ¿Dónde has dicho que lo encontraste?"
 A letter from Halvard,A letter from Halvard,Una carta de Halvard
@@ -8277,3 +8277,47 @@ Time.,Time.,La hora.
 A digger,A digger,Un cavador
 Rank C,Rank C,Rango C
 Choosing,Choosing,Eligiendo
+Nobody you know,Nobody you know,Nadie que conozcas
+Only here at night,Only here at night,Solo está de noche
+"You haven't seen me. I haven't seen you either, if it helps.","You haven't seen me. I haven't seen you either, if it helps.","No me has visto. Yo a ti tampoco, si te sirve."
+The guard looks at the road. Nobody looks at the back of the store.,The guard looks at the road. Nobody looks at the back of the store.,El guardia mira al camino. Detrás de la tienda no mira nadie.
+Things get lost. I find them. It's a trade like any other.,Things get lost. I find them. It's a trade like any other.,Las cosas se pierden. Yo las encuentro. Es un oficio como otro cualquiera.
+Press {key} to wait by the fire,Press {key} to wait by the fire,Pulsa {key} para esperar junto al fuego
+Press {key} to wait at the inn,Press {key} to wait at the inn,Pulsa {key} para esperar en la posada
+Wait until,Wait until,Esperar hasta
+Not with something after you.,Not with something after you.,No con algo detrás de ti.
+Something has found you.,Something has found you.,Algo te ha encontrado.
+At night people go home and shut their doors. By a fire or in a bed you can wait for the morning.,At night people go home and shut their doors. By a fire or in a bed you can wait for the morning.,De noche la gente se va a casa y cierra la puerta. Junto a un fuego o en una cama puedes esperar a la mañana.
+Shut until morning.,Shut until morning.,Cerrado hasta mañana.
+Gate's open. I only look at what comes in.,Gate's open. I only look at what comes in.,La puerta está abierta. Yo solo miro lo que entra.
+"The springs are louder at night. No, they aren't. It's the rest that shuts up.","The springs are louder at night. No, they aren't. It's the rest that shuts up.","De noche los surtidores suenan más. No, qué va. Es lo demás, que se calla."
+Sixty years without a sky. I'm not going to waste one sleeping.,Sixty years without a sky. I'm not going to waste one sleeping.,Sesenta años sin cielo. No voy a malgastar uno durmiendo.
+I work at night. You know what at.,I work at night. You know what at.,Yo trabajo de noche. Ya sabes en qué.
+Somebody has to stay awake up here. That's the whole trade.,Somebody has to stay awake up here. That's the whole trade.,Aquí arriba alguien tiene que estar despierto. En eso consiste el oficio.
+At my age you don't sleep. You wait for it to be a decent hour.,At my age you don't sleep. You wait for it to be a decent hour.,A mi edad no se duerme. Se espera a que sea una hora decente.
+MY TURN TO WATCH! ... Sorry. My turn to watch.,MY TURN TO WATCH! ... Sorry. My turn to watch.,¡ME TOCA VIGILAR! ... Perdona. Me toca vigilar.
+"I count them at night. With the lamp behind, you see them better.","I count them at night. With the lamp behind, you see them better.",Los cuento de noche. Con la lámpara detrás se los ve mejor.
+I'll go in a minute. That's what I tell her every night.,I'll go in a minute. That's what I tell her every night.,Me voy en un minuto. Eso le digo todas las noches.
+We don't shut. Somebody always arrives.,We don't shut. Somebody always arrives.,No cerramos. Siempre llega alguien.
+"Bread for the morning is made now. If you want it hot, this is the hour.","Bread for the morning is made now. If you want it hot, this is the hour.","El pan de la mañana se hace ahora. Si lo quieres caliente, esta es la hora."
+"People fall ill at night. So I'm open at night, and I sleep when I can.","People fall ill at night. So I'm open at night, and I sleep when I can.",La gente se pone mala de noche. Así que abro de noche y duermo cuando puedo.
+I go round twice. The second time is to be sure.,I go round twice. The second time is to be sure.,Doy dos vueltas. La segunda es para asegurarme.
+Me? I'm going home. In a bit.,Me? I'm going home. In a bit.,¿Yo? Me voy a casa. Dentro de un rato.
+"The foundry's late shift eats at this hour. Sit down, if you find room.","The foundry's late shift eats at this hour. Sit down, if you find room.","El último turno de la fundición cena a esta hora. Siéntate, si encuentras sitio."
+Lovely night. Nobody about.,Lovely night. Nobody about.,Qué noche más buena. No hay nadie.
+"They fell off a cart. Carts do that. It's more than in the capital, and the capital is a long way off.","They fell off a cart. Carts do that. It's more than in the capital, and the capital is a long way off.","Se cayeron de un carro. Los carros hacen esas cosas. Es más caro que en la capital, y la capital queda muy lejos."
+"That was all that fell. Come back tomorrow night, carts being what they are.","That was all that fell. Come back tomorrow night, carts being what they are.","Es todo lo que se cayó. Vuelve mañana por la noche, que los carros ya se sabe."
+"One. I'd be ashamed to be seen with it, and nobody sees me.","One. I'd be ashamed to be seen with it, and nobody sees me.","Una. Me daría vergüenza que me vieran con eso, y a mí no me ve nadie."
+"Thirty, and I don't ask. If you want to be asked, go to the capital.","Thirty, and I don't ask. If you want to be asked, go to the capital.","Treinta, y no pregunto. Si quieres que te pregunten, vete a la capital."
+Twenty. Does it do that all night?,Twenty. Does it do that all night?,Veinte. ¿Hace eso toda la noche?
+I have something to sell,I have something to sell,Tengo algo que vender
+That has a name on it. I don't touch names.,That has a name on it. I don't touch names.,Eso lleva un nombre puesto. Los nombres no los toco.
+"Quick, and keep it low.","Quick, and keep it low.","Rápido, y en voz baja."
+What thing? I didn't see any thing.,What thing? I didn't see any thing.,¿Qué cosa? Yo no he visto ninguna cosa.
+You're lucky it hasn't been lost again.,You're lucky it hasn't been lost again.,Tienes suerte de que no se haya vuelto a perder.
+Sunrise,Sunrise,Amanecer
+Midday,Midday,Mediodía
+Sunset,Sunset,Atardecer
+Midnight,Midnight,Medianoche
+The hour,The hour,La hora
+!,!,!

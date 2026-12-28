@@ -27,7 +27,7 @@ static func where(n: Dictionary) -> Vector2:
 
 
 ## Gone indoors or fled: nobody to talk to.
-static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or away(id)
+static func gone(id: String) -> bool: return Run.people.get(id, {}).get("gone", false) or Run.people.get(id, {}).get("abed", false) or away(id)
 ## Not here at all just now: in bed, or at another trade.
 static func away(id: String) -> bool: return Adventurers.absent(id, Run.zone) or Thaw.absent(id, Run.zone) or Missing.absent(id, Run.zone) or Lamps.absent(id) or Commission.absent(id, Run.zone) or Hush.absent(id, Run.zone) or Quarry.absent(id, Run.zone) or Smoke.absent(id, Run.zone) or Favour.absent(id, Run.zone) or Spill.absent(id, Run.zone) or Sinking.absent(id, Run.zone) or ReedNight.absent(id, Run.zone) or Witch.absent(id, Run.zone) or Beacon.absent(id, Run.zone) or Knell.absent(id, Run.zone) or Surge.absent(id, Run.zone) or Kite.absent(id, Run.zone) or Storm.absent(id, Run.zone) or Skies.absent(id, Run.zone)
 
@@ -119,6 +119,24 @@ func _process(dt: float) -> void:
 		if moved == null: moved = Adventurers.home(n.id)
 		if moved == null: moved = Drop.home(n.id)
 		var home: Vector2 = moved if moved != null else Vector2(n.x, n.y)
+		# at night they are in bed (v0.172)
+		if Bedtime.due(n.id) and not alarm and not (fear and me.fled) and not Bedtime.hosts(n.id):
+			if not me.has("abed") and (_here <= dt * 2 or Daytime.rushing() or Bedtime.nightly(n.id) or Bedtime.unseen(me.at)): _to_bed(n, me)
+			if me.has("abed"): continue
+			var bed := Bedtime.door(n.id, me.at)
+			if bed != Vector2.INF:
+				me.at = me.at.move_toward(bed, DaytimeData.WALK * dt)
+				if _people.has(n.id):
+					_people[n.id].position = me.at
+					_people[n.id].rotation = (bed - me.at).angle() + PI / 2 if me.at.distance_to(bed) > 1 else _people[n.id].rotation
+				if me.at.distance_to(bed) < 6: _to_bed(n, me)
+				continue
+		elif me.has("abed"):
+			var out := Bedtime.door(n.id, home)
+			if Bedtime.nightly(n.id) and not Bedtime.unseen(home) and _here > 1 and not Daytime.rushing(): continue      # (nobody sees that one arrive)
+			me.erase("abed")
+			me.at = home if out == Vector2.INF or _here <= dt * 2 or Daytime.rushing() or Bedtime.nightly(n.id) or Bedtime.unseen(home) else out
+			Bedtime.lock(n.id, false)
 		var d: float = P.position.distance_to(me.at) if P != null else 1e9
 		var toward: Vector2 = (P.position - me.at).normalized() if P != null and d > 1 else Vector2.DOWN
 		var look := PI / 2
@@ -198,7 +216,9 @@ func _process(dt: float) -> void:
 		if busy != null and Commission.busy(n.id): look = busy
 		# a word as you come near
 		var near: bool = d < KarmaData.NEAR
-		if near and not me.near and tier != "" and not alarm and not fear:
+		var late := Bedtime.says(n.id) if near and not me.near and not alarm and not fear and Run.mode == "play" else ""
+		if late != "": _bark(n, me, [late], true)
+		elif near and not me.near and tier != "" and not alarm and not fear:
 			var news := Homes.barks()          # (the bell has been rung, and it wasn't nothing)
 			_bark(n, me, news if not news.is_empty() else KarmaData.BARKS["famous" if _stage == "famous" else tier], false)
 		me.near = near
@@ -224,6 +244,12 @@ func _process(dt: float) -> void:
 			Save.d.rested = minf(Rules.RESTED_CAP, Save.d.rested + KarmaData.GIFT_REST)
 			Run.toast(tr(KarmaData.BUNDLE_TOAST).format({"name": tr(b.name), "m": roundi(Save.d.rested / 60)}), Color("#c9a0a0"))
 	queue_redraw()
+
+
+func _to_bed(n: Dictionary, me: Dictionary) -> void:
+	me.abed = true
+	Bedtime.lock(n.id, true)
+	if _people.has(n.id): _people[n.id].visible = false
 
 
 ## Something left so that you go (once a day from each person), with a word.
@@ -312,7 +338,7 @@ func _bark(n: Dictionary, me: Dictionary, lines: Array, now: bool) -> void:
 
 func _draw() -> void:
 	# (over the dark of the capital's night, v0.96)
-	_labels.z_index = 5 if Lamps.night(zone) or Sight.night else 0
+	_labels.z_index = 5 if Lamps.night(zone) or Sight.night else 7 if Daytime.dark_out() and Daytime.open_air(zone) else 0
 	_labels.queue_redraw()
 
 
@@ -350,6 +376,7 @@ func _draw_labels() -> void:
 			Look.rrect(L, pl, 4, Color("#0d0b1cd0"))
 			Look.rrect_line(L, pl, 4, Look.BRASS, 1.2)
 			Ink.draw(L, Look.TITLE, 13, label, pl.get_center(), Color("#f1e6c8"))
+			if Bedtime.hall_shut(ex.to): Look.wtext(L, f, 13, tr(DaytimeData.SHUT), c + Vector2(0, -up - 12), Color("#9a948c"))
 			if Run.talk_to == "enter:%d" % zone.def.exits.find(ex):
 				Look.wtext(L, f, 13, tr(HallData.ENTER).format({"key": Controls.prompt("interact"), "place": label}), c + Vector2(0, -up - 12), Color("#ffd76a"))
 			continue
@@ -372,6 +399,7 @@ func _draw_labels() -> void:
 		var w := f.get_string_size(label + " →", HORIZONTAL_ALIGNMENT_LEFT, -1, 14).x
 		if ex.x < 50: Look.wtext(L, f, 14, "← " + label, Vector2(ex.x + ex.w + 8 + w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
 		else: Look.wtext(L, f, 14, label + " →", Vector2(ex.x - 8 - w / 2, ex.y + ex.h / 2 + 4), Color("#e8e2ff"))
+	if Run.talk_to.begins_with("wait:") and Run.P != null: Look.wtext(L, f, 14, Daytime.prompt(Run.talk_to), Run.P.position + Vector2(0, 46), Color("#ffd76a"))
 	# the bell: rings spreading from the Hall of the Seven
 	if _rang >= 0 and Run.time - _rang < 4:
 		var b := Vector2(KarmaData.BELL[0], KarmaData.BELL[1])
@@ -387,7 +415,7 @@ func _draw_labels() -> void:
 	for n in zone.def.get("npcs", []):
 		var me: Dictionary = Run.people[n.id]
 		if _roofs == null: _roofs = zone.find_child("Roofs", true, false)
-		if (me.gone and not me.has("inside")) or away(n.id): continue
+		if (me.gone and not me.has("inside")) or me.has("abed") or away(n.id): continue
 		var at: Vector2 = me.at
 		if Run.P != null and at.distance_squared_to(Run.P.position) > FAR * FAR: continue      # (well off the screen)
 		if Storeys.on() and not Storeys.seen(int(n.get("storey", 0)), at): continue
@@ -395,7 +423,7 @@ func _draw_labels() -> void:
 			me.say_t -= get_process_delta_time()
 			TroubleLayer.bubble_on(L, at + Vector2(0, -50), me.say, minf(1, me.say_t * 3) * me.a)
 		if me.gone: continue  # shut in at home: only their voice
-		if not _people.has(n.id):
+		if not _people.has(n.id) and Mates.by(n.id) == null:
 			L.draw_circle(at + Vector2(3, 4), 14, Color(0, 0, 0, .4))
 			L.draw_circle(at, 14, Color(n.c))
 		if (Commission.facing(n.id) != null or Hush.in_crowd(n.id)) and Run.talk_to != n.id: continue      # (at the pipe: names would cover the glass)

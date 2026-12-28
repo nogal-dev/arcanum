@@ -58,7 +58,7 @@ func _next(way: Vector2) -> String:
 
 
 ## What there is to say of the place you have read, on a strip of paper along the bottom: it stays until you go on to another.
-func _strip(s: String) -> void:
+func _strip(s: String, on: CanvasItem = self) -> void:
 	if s == "": return
 	var f := Look.BODY
 	var lines := []
@@ -71,10 +71,10 @@ func _strip(s: String) -> void:
 	lines.append(line)
 	var h := 44.0 * lines.size() + 44
 	var r := Rect2(SIZE.x / 2 - 680, 900 - h / 2, 1360, h)
-	draw_rect(Rect2(r.position + Vector2(8, 12), r.size), Color(0, 0, 0, .35))
-	draw_rect(r, Color("#e9dfc6"))
-	draw_rect(r.grow(-9), Color("#b79f74"), false, 2)
-	for i in lines.size(): draw_string(f, Vector2(r.position.x, r.position.y + 57 + 44 * i), lines[i], HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 34, Color("#33261a"))
+	on.draw_rect(Rect2(r.position + Vector2(8, 12), r.size), Color(0, 0, 0, .35))
+	on.draw_rect(r, Color("#e9dfc6"))
+	on.draw_rect(r.grow(-9), Color("#b79f74"), false, 2)
+	for i in lines.size(): on.draw_string(f, Vector2(r.position.x, r.position.y + 57 + 44 * i), lines[i], HORIZONTAL_ALIGNMENT_CENTER, r.size.x, 34, Color("#33261a"))
 
 
 ## Boards, side by side, each a little different.

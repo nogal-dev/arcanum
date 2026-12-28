@@ -1,6 +1,10 @@
 # El tiempo y el día y la noche
 
-27 de diciembre. Plan general, para orientar. No está construido y no hace falta dejarlo todo definido.
+27 de diciembre. **El día y la noche están en el juego (v0.172); el tiempo, sin construir.**
+
+**Tiendas (dueño, 28 de diciembre):** de día las hay en todas partes. De noche cierran casi todas. En un pueblo, si vende alguien, es alguien de mala fama en una esquina. En la capital quedan varias abiertas, solo donde tiene sentido, y en las ciudades grandes que vengan, según su tamaño y cómo sean. Nunca todas abiertas: para comprar siempre puedes esperar a la mañana.
+
+**Queda por hacer de la noche:** las criaturas que solo salen de noche (se proponen aparte), un secreto que solo se vea a oscuras y sombras que giren con el sol (medir antes en una zona).
 
 ## Lo que quiere el dueño
 
@@ -14,7 +18,7 @@
 ## Lo que ya hay en el juego
 
 - **La oscuridad de las misiones de noche** ya funciona: luces que alumbran de verdad y sombras que te esconden (`world/night.gd`). Hoy la enciende cada misión por su cuenta.
-- **Los días ya se cuentan, aunque no se vean:** un día son 20 minutos de juego (`KarmaData.DAY`). Con eso va lo que se sabe de ti, lo que pasa «días después», las tiendas y la sopa de La Calma.
+- **Un día son 40 minutos de juego** (`KarmaData.DAY`; hasta la v0.171 eran 20). Con eso va lo que se sabe de ti, lo que pasa «días después», las tiendas y la sopa de La Calma.
 - **Lluvia y tormenta,** hechas para la misión del Risco del Vendaval, y su niebla y sus rachas. La niebla y la marea de la marisma.
 
 ## Propuesta de Claude, por hablar
@@ -48,7 +52,7 @@
 |---|---|---|
 | **Criaturas** | Las de siempre | Unas duermen y otras salen. Un par por zona que solo se ven de noche, y no por eso más fuertes |
 | **Gente** | En la calle y trabajando | En casa o en la taberna. Pocos paseantes y luz en las ventanas |
-| **Lo que necesitas** | Tiendas y encargos abiertos | Siempre queda alguien: que nunca tengas que esperar solo para comprar |
+| **Lo que necesitas** | Tiendas y encargos abiertos | Casi todas cerradas; unas pocas abiertas en la capital |
 | **Forajidos** | Ven lo que tienen delante | Solo lo que ilumina una luz, como ya hacen en las misiones |
 | **Tu magia** | | La luz que conjuras sirve para algo fuera de las mazmorras |
 | **Secretos** | | Alguno que solo se ve a oscuras: algo que brilla, una luz donde no vive nadie |

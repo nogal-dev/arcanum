@@ -921,7 +921,7 @@ func _speed() -> void:
 
 
 func _costs(where: String) -> void:
-	var night: Night = Run.zone.get_node("Night")
+	var night: Night = Run.zone.get_node("NightLight")
 	var out := []
 	var time := func(name: String, n: int, what: Callable) -> void:
 		var t0 := Time.get_ticks_usec()

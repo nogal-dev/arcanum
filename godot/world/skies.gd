@@ -279,6 +279,7 @@ func _here() -> bool: return on() and Run.P != null and is_same(w.zone, get_pare
 func _process(_dt: float) -> void:
 	if not _here(): return
 	for n in [self, _air, _words]: n.queue_redraw()
+	_air.modulate = Daytime.tint(w.zone)
 
 
 static func _sees(p: Vector2) -> bool: return Run.P.position.distance_to(p) < 1300

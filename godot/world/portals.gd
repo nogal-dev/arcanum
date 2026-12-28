@@ -30,7 +30,7 @@ static func near(zone: Zone, p: Vector2) -> String:
 	if Hush.on() and (Hush.quiet() or Hush.w.wake >= 0): return ""      # (nobody is in there: they are all out listening)
 	for i in zone.def.exits.size():
 		var ex: Dictionary = zone.def.exits[i]
-		if ex.get("ask", false) and p.distance_to(middle(ex)) < HallData.NEAR: return "enter:%d" % i
+		if ex.get("ask", false) and not Bedtime.hall_shut(ex.to) and p.distance_to(middle(ex)) < HallData.NEAR: return "enter:%d" % i
 	return ""
 
 

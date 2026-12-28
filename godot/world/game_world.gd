@@ -188,6 +188,9 @@ func enter_zone(id: String, at: Vector2) -> void:
 	player.drop = {}
 	Storeys.put(player, 0)
 	Hired.lay(self, zone)
+	if Daytime.open_air(zone): Night.lay(zone)
+	Daytime.enter(zone)
+	Nightlife.lay(self, zone)
 	player.kx = 0
 	player.ky = 0
 	player.slide = Vector2.ZERO
@@ -228,12 +231,14 @@ func _physics_process(dt: float) -> void:
 	Artifacts.update(dt)
 	Purse.update(dt)
 	Save.d.played += dt
+	Daytime.update(dt)
 	var t := test_input
 	player.move = t.get("move", Controls.move_vector())
 	# the view goes for a moment to what you have set off (Stoneheart Deep's slab): you wait
 	var away := Deep.glancing() or OpenDoor.glancing() or Witch.glancing() or Chick.glancing() or Kite.glancing() or Storm.glancing()
 	away = away or GaleSecrets.glancing() or Sled.lifted()
 	if Artifacts.peers(player.move, dt): away = true
+	if Daytime.rushing(): away = true
 	if away: player.move = Vector2.ZERO
 	var walked := not Run.escort.is_empty()
 	# walked out by a guard: you go where he takes you, at a walk (KarmaData.ESCORT_LONG later he just puts you out)
@@ -287,6 +292,7 @@ func _physics_process(dt: float) -> void:
 	Mates.update(dt, zone)
 	Hired.update(dt)
 	Sight.update(dt)
+	Nightlife.update(dt, zone)
 	Creatures.update(dt, zone)
 	Troubles.update(dt)
 	var alive := []
@@ -373,6 +379,8 @@ func _physics_process(dt: float) -> void:
 	if Grip.busy() or (Run.talk_to == "" and Grip.near(player)): Run.talk_to = "grip"
 	elif Run.talk_to.begins_with("door:") and Grip.near(player) and Grip.nearer(player.position, Settle.doors[int(Run.talk_to.substr(5))].middle()): Run.talk_to = "grip"
 	if Run.talk_to == "": Run.talk_to = Hired.near(player.position)
+	if Run.talk_to == "": Run.talk_to = Daytime.near(player.position)
+	if Daytime.rushing(): Run.talk_to = ""
 
 	Run.second_wind = maxf(0, Run.second_wind - dt)
 	var P := player

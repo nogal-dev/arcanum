@@ -38,7 +38,7 @@ func run(runner) -> void:
 	await _down()
 	t.check(Sled.state() == "sulk", "the one that counts")
 	Save.d.played += SledData.SULKS + 5
-	if int(Save.d.played / KarmaData.DAY) % 2 == 1: Save.d.played += KarmaData.DAY
+	if Daytime.day() % 2 == 1: Save.d.played += KarmaData.DAY
 	t.main.world.enter_zone("crag", Sled.sq([60.6, 72.6]))
 	await t.step(25)
 	Run.fight = 0

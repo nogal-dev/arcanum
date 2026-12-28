@@ -104,13 +104,14 @@ func _process(dt: float) -> void:
 	_bubbles.queue_redraw()
 	if Run.mode != "play" or Run.P == null: return
 	var there := _open()
+	var late := Daytime.night()      # (nobody stands talking in the street; the inn is another matter)
 	for q in _pairs:
 		for s in q.who:
-			s.visible = there
+			s.visible = there and not late
 			if q.storey > 0:
 				s.z_as_relative = false
 				s.z_index = Storeys.z_at(q.storey, s.position, 2)
-				s.visible = there and Storeys.seen(q.storey, s.position)
+				s.visible = there and not late and Storeys.seen(q.storey, s.position)
 	for s in _tables: s.visible = there and (not Storeys.on() or Storeys.seen(0, s.position))
 	if not there:
 		_talk = {}
@@ -135,7 +136,7 @@ func _face(s: Sprite2D, P: Vector2, dt: float) -> void:
 
 ## The pair you have come up to starts talking.
 func _begin(P: Vector2) -> void:
-	if Run.fight > 0 or Lamps.fighting(): return
+	if Run.fight > 0 or Lamps.fighting() or Daytime.night(): return
 	var near := _pairs.filter(func(q): return q.rest <= 0 and q.storey == Run.P.storey and q.at.distance_to(P) < RumourData.START)
 	near.sort_custom(func(a, b): return a.at.distance_to(P) < b.at.distance_to(P))
 	for q in near:
@@ -199,6 +200,9 @@ func _go_on(dt: float, P: Vector2) -> void:
 # ---------- the fire of the Lit Lamp ----------
 static func sitting() -> bool: return _me != null and not _me._sitting.is_empty()
 
+
+## They have already told you all they had for now: the fire is only good to wait by.
+static func told() -> bool: return Save.d.played - float(Save.d.get("inn_at", -1e9)) <= RumourData.INN_REST
 
 static func sit() -> void:
 	if _me == null or sitting(): return
@@ -303,5 +307,5 @@ func _draw_bubbles() -> void:
 	var key := {"key": Controls.prompt("interact")}
 	for q in _papers:
 		if Run.talk_to == "paper:" + q.id: Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.READ).format(key), _at(q) + Vector2(0, -30), Color("#ffd76a"))
-	if Run.talk_to == "fire": Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.SIT).format(key), _at(RumourData.FIRE.at) + Vector2(0, 46), Color("#ffd76a"))
+	if Run.talk_to == "fire": Look.wtext(_bubbles, Look.BODY, 13, tr(DaytimeData.WAIT if told() else RumourData.SIT).format(key), _at(RumourData.FIRE.at) + Vector2(0, 46), Color("#ffd76a"))
 	elif not _sitting.is_empty() and _sitting.t < 6: Look.wtext(_bubbles, Look.BODY, 13, tr(RumourData.UP), Run.P.position + Vector2(0, 46), Color("#cfc9ef", clampf(6 - _sitting.t, 0, 1)))

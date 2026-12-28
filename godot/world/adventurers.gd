@@ -29,7 +29,7 @@ static func _of(k: String, no = null) -> Variant: return Save.d.adventurers.get(
 static func on() -> bool: return not w.is_empty() and Run.zone != null and is_same(w.zone, Run.zone)
 static func badge() -> String: return _of("badge", "")
 static func refused() -> bool: return Karma.value() <= AdventurerData.TOO_DARK or Karma.hostile("capgate")
-static func today() -> int: return int(Save.d.played / KarmaData.DAY)
+static func today() -> int: return Daytime.day()
 static func npc(id: String) -> Dictionary: return AdventurerData.OUTSIDE.get(id, {})
 
 

@@ -42,6 +42,7 @@ func _ready() -> void:
 	layer.add_child(birth)
 	book.birth = birth
 	layer.add_child(NamePad.new())
+	layer.add_child(WaitView.new())
 	debug = DebugPanel.new()
 	debug.world = world
 	layer.add_child(debug)
@@ -146,7 +147,11 @@ func _unhandled_input(e: InputEvent) -> void:
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("archive:"): Archive.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("tide:"): Tide.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("paper:"): paper.open(Run.talk_to.substr(6))
-	elif e.is_action_pressed("interact") and Run.talk_to == "fire": Gossip.sit()
+	elif e.is_action_pressed("interact") and Run.talk_to == "fire":
+		if Gossip.told() and Daytime.bars() == "": WaitView.me.ask()
+		else: Gossip.sit()
+	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("wait:"): WaitView.me.ask()
+	elif e.is_action_pressed("interact") and WaitView.BEDS.has(Run.talk_to): WaitView.me.ask(Run.talk_to)
 	elif e.is_action_pressed("interact") and (Run.talk_to.begins_with("lamps:") or Run.talk_to == "hush:seal"): dialog.open(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("home:") and Run.talk_to != "home:bell": Homes.use(Run.talk_to)
 	elif e.is_action_pressed("interact") and Run.talk_to.begins_with("enter:"): Portals.enter(world, int(Run.talk_to.substr(6)))

@@ -28,7 +28,7 @@ const CAMPS := {
 	"quarry": {"id": "quarry", "name": "The quarry camp", "pack": 7, "kinds": ["chief", "bandit", "thug", "bandit_archer", "bandit_archer"]},
 	"marsh": {"id": "marsh", "name": "The reed camp", "pack": 7, "kinds": ["chief", "bandit", "assassin", "bandit_archer", "cultist"], "cult": "water"},
 }
-const BROKEN_DAYS := 3.0
+const BROKEN_DAYS := 2.0
 ## Roles in a camp (where each stands: Bandits.populate). The first bandit or thug keeps watch; others sit by the fire.
 const ROLE := {"chief": "fire", "bandit_archer": "edge", "assassin": "tents", "cultist": "tent"}
 ## The shout: once one of the camp has seen you, the rest come ALARM_DELAY seconds later. Inside the camp (within

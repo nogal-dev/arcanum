@@ -191,9 +191,13 @@ func _inn() -> void:
 	await t.step(4)
 	await t.shot("homes-bed.png")
 	await _press("home:bed")
+	WaitView.me._go(1000.0)
+	await t.step(2)
 	t.check(Save.d.rested >= LampData.BED_REST and Run.P.hp == Run.P.max, "a night in your own bed")
 	await t.step(140)
 	await _press("home:bed")
+	WaitView.me._go(1000.0)
+	await t.step(2)
 	t.check(Homes.live._say.get("text", "") == TranslationServer.translate(HomeData.AWAKE), "and not two in a row")
 	# the terrace, and the two who talk there
 	Run.P.position = at("inn", Vector2(1.6, 1.6))

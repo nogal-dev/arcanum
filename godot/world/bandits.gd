@@ -45,6 +45,12 @@ static func spot(at: Vector2, data: Dictionary, p) -> Vector2:
 	return at + (Vector2(p.x, p.y) - Vector2(data.w, data.h) / 2.0) * TroubleArt.TILE
 
 
+## Its fire, by whose light they see at night.
+static func fire(zone_id: String) -> Vector2:
+	var data := scene(zone_id)
+	return spot(camp_at(zone_id), data, data.stages.live.fire)
+
+
 ## The camp itself: tents, fire, the lookout, the cart, the loot, horses, the palisade; live or broken, with their
 ## solids (tall ones block magic too). Laid in the zone under the people.
 static func lay_camp(zone: Zone) -> void:
@@ -115,6 +121,8 @@ static func populate(world: GameWorld, zone_id: String, at: Vector2, lvl: int) -
 		# the sentry and the archers look out, the rest into the fire or about the camp
 		var out_ := role in ["watch", "edge"]
 		Sight.give(e, (where - fire).angle() if out_ else (gate - where).angle() if role in ["tents", "tent"] else (fire - where).angle(), .85 if out_ else .5)
+		# (the sentry and whoever walks between the tents carry a lantern: it only shines when it is dark)
+		e.wits.lamp = role in ["watch", "tent"]
 		if kinds[k] == "cultist" and c.has("cult"):
 			e.def = e.def.duplicate(true)
 			for atk in e.def.attacks: atk.el = c.cult
