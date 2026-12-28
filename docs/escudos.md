@@ -1,6 +1,6 @@
 # Los escudos, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Aprobados por el dueño, sin montar.** Las cifras son para empezar. Faltan los nombres.
+**Aprobados por el dueño, sin montar.** Las cifras son para empezar. Los nombres, en `nombres-hechizos.md`.
 
 ![Boceto](escudos.png)
 
@@ -87,4 +87,4 @@ La arena vuelve a ser un guiño a Gaara, al que la arena defiende sin que él ha
 - **El libro se cierra de golpe** en el agua, al devolverlos (`canalizaciones.md`).
 - **El encargo de los arietes** no cambia: allí solo aguantan los cinco que tienen cuerpo.
 - **Mejoras que chocan:** «Reflejo» (los proyectiles vuelven) es ya lo del agua; «Estallido» se parece al fuego. Para el repaso de las maestrías.
-- **Falta:** los nombres, y qué hacen los escudos de los enemigos.
+- **Falta:** qué hacen los escudos de los enemigos.

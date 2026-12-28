@@ -89,7 +89,7 @@ Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre, sin montar. «Perf
 
 ### Escudo: se alza delante de ti
 
-Efectos en `escudos.md`, aprobados el 28 de diciembre, sin montar. **Los nombres son una propuesta de Claude;** el del vapor lo prefería ya el dueño.
+Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -103,6 +103,29 @@ Efectos en `escudos.md`, aprobados el 28 de diciembre, sin montar. **Los nombres
 | Escarcha | Cristal de invierno | Winter Glass |
 | Arena | Arena leal | Loyal Sand |
 | Vapor | Cortina de vapor | Steam Curtain |
+
+## La recámara
+
+Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de diciembre). También al revés: si uno ya puesto le va mejor a otro hechizo, se lo lleva, y el suyo coge su otra opción de aquí. Mirarla siempre antes de inventar nombres nuevos.
+
+| Nombre | Era la otra opción de |
+|---|---|
+| Telón de llamas | Contrafuego |
+| Égida ardiente | Contrafuego (hay una mejora del escudo que se llama Égida) |
+| Resaca | Pleamar |
+| Cascada | Pleamar |
+| Losa sepulcral | Lápida |
+| Parapeto | Lápida |
+| Viento en contra | Quiebro del viento |
+| Chispa vengativa | Represalia fulminante |
+| Broquel de tormenta | Represalia fulminante |
+| Guardia férrea | Abanico de acero |
+| Seto vivo | Rosaleda |
+| Espejo helado | Cristal de invierno |
+| Guardián de arena | Arena leal |
+| Duna alzada | Arena leal |
+| Velo de bruma | Cortina de vapor |
+| Prisma | Suelto: para algo que se quede quieto, quizá una barrera |
 
 ## Ideas para las demás formas
 

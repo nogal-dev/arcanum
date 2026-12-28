@@ -10,7 +10,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Lanza | Una línea que lo atraviesa todo | Sí | Sí | Sí; falta el aspecto nuevo |
 | Nova | Un anillo que sale de ti | Sí (`novas.md`) | Sí | No |
 | Canalización | Un chorro que mantienes | Sí (`canalizaciones.md`) | Sí | No |
-| Escudo | Lo levantas delante de ti | Sí (`escudos.md`) | No | No |
+| Escudo | Lo levantas delante de ti | Sí (`escudos.md`) | Sí | No |
 
 ## De mezclar dos
 
