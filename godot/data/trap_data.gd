@@ -24,7 +24,7 @@ const KINDS := {
 		"desc": "Blades come up all over it: very hard on the one in the middle, less on the rest."},
 	"plant": {"hit": .2, "times": 4, "every": .5, "hold": 2.0, "again": 1.8, "life": 2.35,
 		"desc": "Bursts into roots that hold them and squeeze four times. They can't walk, but they can still attack."},
-	"frost": {"hit": .25, "ice": .05, "every": .5, "times": 6, "grip": 35.0, "again": .6, "life": 3.4,
+	"frost": {"hit": .25, "ice": .05, "every": .5, "times": 6, "grip": 18.0, "pace": .42, "again": .6, "life": 3.4,
 		"desc": "Turns the ground to ice: they slide without being able to stop or turn, and the ice climbs their legs."},
 	"sand": {"hit": .13, "times": 5, "every": .4, "pull": 46.0, "again": 1.7, "life": 2.3,
 		"desc": "Swallows them slowly toward the middle. They can get out, but it takes them a while."},

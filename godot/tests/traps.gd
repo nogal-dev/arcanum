@@ -1,6 +1,7 @@
 extends "res://tests/stone.gd"
 ## The ten traps (v0.162, Traps, TrapFX): node tools/godot/test.mjs traps <part>
 ## cast: thrown for real, with what mastery changes in them; harm: what each does to whoever it catches; hold: who can walk and attack; wait: those that lie in wait; again: Afterburst; theirs: a creature's;
+## solo-<element>: that one alone, from close, for a video (the owner wants them one at a time);
 ## one, two: five elements each, frames to test/look; many: how long a frame takes.
 const ALL := ["cast", "harm", "hold", "wait", "again", "theirs", "strong", "one", "two", "red", "many"]
 const HALF := {"one": ["fire", "water", "earth", "wind", "lightning"], "two": ["steel", "plant", "frost", "sand", "steam"]}
@@ -9,6 +10,10 @@ const LOOK := "C:/Users/Nogal/Documents/ClaudeCode/Arcanum/test/look"
 
 func run(runner) -> void:
 	t = runner
+	for el in MagicData.ELS:
+		if OS.get_cmdline_user_args().has("solo-" + el):
+			await _solo(el)
+			return
 	var only := Array(OS.get_cmdline_user_args()).filter(func(a): return a in ALL)
 	for part in ALL:
 		if only.is_empty() or only.has(part):
@@ -153,6 +158,20 @@ func _hold() -> void:
 			"plant": t.check(still > 45 and seen.has("cast"), "plant: it doesn't walk (%d of 60) but it attacks (%s)" % [still, seen.get("cast", "never")])
 			"frost": t.check(seen.has("glide"), "frost: it slides (%.0f)" % e.position.distance_to(at))
 			"sand": t.check(still < 45, "sand: it can move (%.0f away from the middle)" % e.position.distance_to(c))
+	# (ice: somebody who walks right across it takes about three seconds)
+	_clean()
+	await t.step(3)
+	var ice: Vector2 = t.player().position + Vector2(0, -190)
+	var walker := _doll(Vector2(0, -250))
+	_put("frost", ice)
+	await t.step(68)
+	walker.sp = 75.0
+	walker.aggro = true
+	var on := 0
+	for i in 220:
+		await t.step(1)
+		if walker.has_meta("glide"): on += 1
+	t.check(on > 140, "frost: who walks across it is on it %.1f s" % (on / 60.0))
 	# sand gathers those who stand, and somebody who wants to get out does, slowly
 	_clean()
 	await t.step(3)
@@ -309,6 +328,40 @@ func _film(part: String) -> void:
 		await t.step(3)
 		t.main.get_viewport().get_texture().get_image().save_jpg("%s/trap-%s%02d.jpg" % [LOOK, part, i], .92)
 	t.check(Run.TR.is_empty() and Run.SPRUNG.is_empty(), "%s: all have sprung and gone" % part)
+
+
+func _solo(el: String) -> void:
+	await _open()
+	var c: Vector2 = t.player().position
+	t.player().position = c + Vector2(0, 300)
+	await t.step(20)
+	t.main.hud.hide()
+	Run.quiet = true
+	var cam: Camera2D = t.main.world.camera
+	cam.zoom = Vector2.ONE * 2.3
+	cam.position_smoothing_enabled = false
+	cam.set_process(false)
+	cam.set_physics_process(false)
+	# two inside, one by the edge and one just outside
+	var foes := []
+	for q: Array in [["pebble", Vector2(10, 6)], ["spiker", Vector2(-42, 22)], ["pebble", Vector2(20, -46)], ["pebble", Vector2(98, 26)]]:
+		foes.append(_doll(c + q[1] - t.player().position, "normal", q[0]))
+	await t.step(6)
+	_put(el, c, 5.0)
+	DirAccess.make_dir_recursive_absolute(LOOK)
+	for i in 144:
+		# (on the ice they have to be going somewhere: that they slide is what there is to see)
+		if el == "frost" and i == 26:
+			for e in foes:
+				e.sp = 75.0
+				e.aggro = true
+		cam.global_position = c
+		cam.reset_smoothing()
+		for e in foes: if is_instance_valid(e): e.hp = 99999.0
+		Run.TX.clear()
+		await t.step(2)
+		t.main.get_viewport().get_texture().get_image().save_jpg("%s/solo-%s%03d.jpg" % [LOOK, el, i], .92)
+	t.check(Run.TR.is_empty(), "%s: filmed" % el)
 
 
 func _many() -> void:

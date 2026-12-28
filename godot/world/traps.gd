@@ -196,9 +196,10 @@ static func underfoot(e: Enemy, walk: Vector2, dt: float) -> Vector2:
 	if not on:
 		if e.has_meta("glide"): e.remove_meta("glide")
 		return walk
-	# ice: it goes on the way it was going, and turning takes it for ever
-	var g: Vector2 = e.get_meta("glide") if e.has_meta("glide") else walk.normalized() * maxf(walk.length(), e.sp * .8 if walk.length() > 1 else 0.0)
-	g = g.move_toward(walk, TrapData.KINDS.frost.grip * dt)
+	# ice: it goes on the way it was going, its feet slipping under it so that it hardly gets anywhere, and turning takes it for ever
+	var want: Vector2 = walk.limit_length(e.sp * TrapData.KINDS.frost.pace)
+	var g: Vector2 = e.get_meta("glide") if e.has_meta("glide") else want
+	g = g.move_toward(want, TrapData.KINDS.frost.grip * dt)
 	e.set_meta("glide", g)
 	return walk.lerp(g, 1.0 if e.tier == "normal" else MagicData.CONTROL[e.tier].moveTake)
 
@@ -207,6 +208,8 @@ static func underfoot(e: Enemy, walk: Vector2, dt: float) -> Vector2:
 static func slippery(e: Enemy) -> bool: return e.has_meta("glide")
 ## (Drawing) How far round it has turned in the air.
 static func spin(e: Enemy) -> float:
+	# (on a trap's ice, it staggers)
+	if e.has_meta("glide") and e.stun <= 0 and e.frozen <= 0: return .38 * sin(Run.time * 7.5 + e.hx) * minf(1, (e.get_meta("glide") as Vector2).length() / 15)
 	if not e.has_meta("aloft"): return 0.0
 	var a: Array = e.get_meta("aloft")
 	return clampf((Run.time - a[0]) / maxf(.05, a[1] - a[0]), 0, 1) * TAU * a[3] if a.size() > 3 else 0.0

@@ -8,7 +8,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Para verlo:** lanza la trampa con cada elemento; la página del hechizo dice lo que hace. Las de los enemigos se ven igual, con el borde rojo.
 
-**Lo que decidí yo:** el agua también arrastra (y golpea) a los que estaban justo fuera del borde, un cuarto más allá. Con «Afterburst», la segunda vez hace la mitad de daño y sujeta la mitad de tiempo, y salta cuando la primera ha acabado lo suyo. Una trampa al acecho también se arma antes de poder saltar; antes estaba lista al instante. Las trampas de los enemigos solo pegan una vez, como hasta ahora: ni te retienen ni te lanzan. A los jefes no los levanta ninguna. En el hielo, un empujón los lleva mucho más lejos.
+**Lo que decidí yo:** el agua también arrastra (y golpea) a los que estaban justo fuera del borde, un cuarto más allá. Con «Afterburst», la segunda vez hace la mitad de daño y sujeta la mitad de tiempo, y salta cuando la primera ha acabado lo suyo. Una trampa al acecho también se arma antes de poder saltar; antes estaba lista al instante. Las trampas de los enemigos solo pegan una vez, como hasta ahora: ni te retienen ni te lanzan. A los jefes no los levanta ninguna. En el hielo, un empujón los lleva mucho más lejos; andando patinan y se tambalean, y tardan unos tres segundos en salir (v0.162.1: antes lo cruzaban en uno).
 
 **Lo que me deja dudas:** la roca de tierra tapa bastante a quien esté encima; y las trampas aguantan mejor a un grupo que antes, así que puede que alguna pelea salga más fácil.
 
