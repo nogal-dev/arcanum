@@ -106,14 +106,14 @@ Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 
 ### Trampa: marca el suelo y revienta al poco
 
-Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre menos agua y viento; sin poner en el juego. **Tienen que sonar a trampa** (dueño): a algo escondido que espera.
+Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, sin poner en el juego. **Tienen que sonar a trampa** (dueño): a algo escondido que espera.
 
 | Elemento | Español | Inglés |
 |---|---|---|
 | Fuego | Volcán durmiente | Sleeping Volcano |
-| Agua | *Por elegir:* Charco sin fondo (propuesta), Aguas mansas, Remanso engañoso | Bottomless Puddle |
+| Agua | Charco sin fondo | Bottomless Puddle |
 | Tierra | Puño enterrado | Buried Fist |
-| Viento | *Por elegir:* Viento al acecho (propuesta), Nido de tornados | Lurking Wind |
+| Viento | Viento al acecho | Lurking Wind |
 | Relámpago | Calma tensa | Uneasy Calm |
 | Acero | Fauces de acero | Steel Jaws |
 | Planta | Raíces hambrientas | Hungry Roots |
@@ -146,6 +146,9 @@ Nombres que se quedaron fuera y pueden servir para otra forma (dueño, 28 de dic
 | Empalador | Fauces de acero |
 | Torbellino | la trampa de viento |
 | Tolvanera | la trampa de viento |
+| Nido de tornados | la trampa de viento |
+| Aguas mansas | la trampa de agua |
+| Remanso engañoso | la trampa de agua |
 | Jaula de chispas | Calma tensa |
 | Despertar de la montaña | Puño enterrado |
 | Abrazo de raíces | Raíces hambrientas |
