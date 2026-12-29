@@ -48,7 +48,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **No te dice dónde están: te da un dibujo.** De cada uno, el gerente guarda la última hoja que mandó, un trozo de mapa sin nombre ni explicación. Tienes que reconocer el sitio porque has estado allí, y eso premia conocer el mundo. Al llegar, encuentras sus marcas de tiza y las sigues.
 
-**Cada uno tiene un motivo para no haber vuelto.** Quince, repartidos (nueve aprobados y seis por aprobar); dónde vive cada uno, más abajo.
+**Cada uno tiene un motivo para no haber vuelto.** Quince, repartidos (aprobados todos); dónde vive cada uno, más abajo.
 
 - **La ciudad de acero y vapor** (idea del dueño, 29 de diciembre): vive en una casa de la propia ciudad, que ya se mueve sola. El resto es de Claude, aprobado el mismo día con el cambio del final:
   - **Por qué no ha vuelto:** la ciudad no pasa por la capital, y él no se baja, porque se perdería un trozo.
@@ -94,11 +94,11 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **De las tres últimas zonas no hay plano todavía:** su sitio exacto se repasa cuando lo haya.
 
-### El mapa en piezas, y seis más (de Claude, por aprobar)
+### El mapa en piezas, y seis más (aprobado por el dueño, 29 de diciembre)
 
 ![El puzle](cartografos-puzle.jpg)
 
-**Del dueño (29 de diciembre):** falta uno en el desierto; ver si hay más huecos, repartir el mapa en piezas contando la de tu pueblo, y que ninguna quede enorme. Los bordes son aproximados.
+**Del dueño (29 de diciembre):** falta uno en el desierto; ver si hay más huecos, repartir el mapa en piezas contando la de tu pueblo, y que ninguna quede enorme. Los bordes son aproximados. **La tuya, pequeña:** eres el nuevo (dueño).
 
 **Qué se ha visto al repartir.** Con los nueve quedaban sin nadie el desierto, el fuego, la costa del norte, los pozos, la Estrella Hueca y el golfo con la ciudad del agua. Con seis más, la pieza mayor es la arena (un 11 % de la tierra) y ninguna otra pasa del 9 %.
 
@@ -114,10 +114,28 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 | Agua | Una casa pegada a la cúpula de la ciudad del agua. Dibuja el fondo del mar por la ventana. La cúpula encoge, y cada cierto tiempo le toca mudarse hacia dentro | «Le dije que en el mar no hay nada que dibujar. Me contestó que eso es porque nunca miro debajo» |
 
 - **El gerente pone la capital:** es lo único que ha visto con sus ojos.
-- **Tu pieza** es la del pueblo de la luz, alrededor del camino de la piedra. **Si tu pueblo es el oscuro,** la tuya es el blanco que dejó el del Círculo en el bosque de la horca. Entonces el camino de la piedra lo trae el de la cantera, con el pueblo de los forajidos dibujado de lejos.
+- **Tu pieza depende de tu pueblo** (abajo, «Si tu pueblo es el oscuro»).
 - **«La hoja de más»** es la zona de debajo del volcán: la trae el de acero y vapor, o la haces tú.
 - **Dos piezas que juntas dicen algo:** el de los pozos marca los que se han quedado ciegos, y el de acero y vapor, su ruta. Al encajarlas en la mesa se ve que es la misma línea (`ciudades.md`, el daño en el desierto).
 - **Las sillas** del dibujo de la mesa son trece y las piezas, otras: es un boceto anterior.
+
+### Si tu pueblo es el oscuro (lo preguntó el dueño, 29 de diciembre; la solución, de Claude, por aprobar)
+
+![Las dos partidas](cartografos-dos-pueblos.jpg)
+
+**Los dos huecos están siempre, seas lo que seas, y cada partida llena uno.**
+
+| | Pueblo del camino de la piedra | Bosque de la horca |
+|---|---|---|
+| Quién dibuja lo de alrededor | El de la cantera | El del Círculo |
+| Qué hay en el hueco | «No me dejaron entrar»: era de forajidos | Un blanco dejado adrede, con su firma |
+| **Si eres de la luz** | **Tu pieza** | Se queda en blanco |
+| **Si eres de la oscuridad** | Se queda con su nota | **Tu pieza** |
+
+- **El mapa se acaba igual en las dos:** un hueco dejado adrede también es un dato, y el gerente lo da por bueno.
+- **Mide menos** (alrededor de un 1 % de la tierra), porque es un trozo del bosque y no una zona entera.
+- **En la oscuridad lo pones de tres maneras** (la tabla de más abajo): con su nombre, con un bosque inventado, o en blanco con tu firma junto a la suya.
+- **Es quien te lo pide:** «Ese trozo lo dejé yo en blanco. Ahora es tuyo. Tú dirás qué ponemos».
 
 **El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
