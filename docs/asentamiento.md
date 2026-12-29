@@ -222,7 +222,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 
 #### Dos sitios para cada cosa
 
-**Del dueño (29 de diciembre):** cada suministro se puede conseguir al menos en dos sitios, si tiene sentido: uno lógico y otro más perdido, para quien llegue antes a ese. Uno puede ser una misión y el otro, solo pagar a alguien. Quien no encuentre ninguno tiene los rumores. **Cuáles, propuesta de Claude, por aprobar:**
+**Del dueño (29 de diciembre):** cada suministro se puede conseguir al menos en dos sitios, si tiene sentido: uno lógico y otro más perdido, para quien llegue antes a ese. Uno puede ser una misión y el otro, solo pagar a alguien. Quien no encuentre ninguno tiene los rumores. **Cuáles, aprobados el mismo día:**
 
 ![De dónde llega cada cosa](suministros.jpg)
 
@@ -235,8 +235,21 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 
 - **Si no tienes ninguno,** un rumor habla de uno solo de los dos, el que pille más cerca.
 - **Si tienes los dos,** eliges de quién, y cambia cómo se ve el pueblo (piedra gris o rojiza). Nunca es mejor uno.
-- **Si pierdes los dos,** Odo, o el perista en el oscuro, lo trae igual, y cada obra cuesta la mitad más. Nadie se queda atascado.
+- **Si los pierdes todos,** Odo, o el perista en el oscuro, lo trae igual, y cada obra cuesta la mitad más. Nadie se queda atascado.
 - **Lo que se paga,** se paga una vez: 100 coronas (propuesta).
+- **Dos es lo mínimo, no el tope** (dueño): falta por hacer más de medio continente. Cada zona nueva puede traer otro sitio, y se añade a la lista sin tocar lo demás. Al diseñar una zona, preguntarse si alguien de allí mandaría algo.
+- **Tu dinero les monta el negocio** (dueño): quien vive de vagar no puede servir a un pueblo entero, así que lo que pagas es para que se establezca; quien ya tiene techo, abre una oficina o mejora lo suyo. Se paga una vez y un par de días después se ve hecho, con el primer envío saliendo. **Qué monta cada uno, propuesta:**
+
+![Antes y con tu dinero](suministros-negocio.jpg)
+
+  | Quién | Antes | Con tu dinero |
+  |---|---|---|
+  | **El chatarrero** | Va detrás de la ciudad de acero y vapor con un carro de mano, y duerme donde le pilla la noche | Una casa hecha de chatarra donde la ciudad ya no pasa: primero una lona, luego un puesto con su montón |
+  | **Los enanos de Tierra** | La piedra sobrante se amontona | Una oficina de envíos en la boca del túnel, con el nombre de tu pueblo en la pared |
+  | **Sten** | Trabaja solo y no duerme. Si se le quemó la carbonera, no le queda nada | Un cobertizo con sierra y alguien que vigile de noche. Si lo había perdido todo, así se levanta |
+  | **Los leñadores, de noche** | Tienen troncos y ninguna manera de sacarlos sin que se vea | Una barca grande y una caseta entre los árboles, con un farol tapado. Solo hay alguien de noche |
+  | **Wulf** | Caza alguna pieza para él; más se le estropea | Un ahumadero que parece una leñera. En otoño, cuando viene el rey, lo apaga |
+
 - **Más tarde, otro hierro para la luz:** cuando vuelva a encenderse la Forja (`zona-hollowmere.md`).
 
 ### Lo que haces tú (idea del dueño, 24 de diciembre)
