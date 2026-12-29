@@ -24,7 +24,7 @@ Standing rules, from them:
 - **Note problems for them.** When you notice a risk, an imbalance or a loose end, say so, even if you are not fixing it now.
 - **Reviewers' complaints left undone go in `docs/quejas-revisores.md`** (owner, 23 December), grouped by what they are about, with the reason; go over it now and then.
 - **Outside reviewers only for final art** (owner, 23 December, firmly): never for stand-ins, prototypes or anything the Cartographer will redraw. Provisional designs need no review; look at them yourself, show them and go on.
-- **This is a big game.** The owner has decided it (16 December): stop steering toward keeping it small, don't trim ideas to save scope, and don't frame proposals as "the smallest version". Size each feature for what it should be; they don't mind the game or the files growing.
+- **This is a big game.** The owner has decided it (16 December): stop steering toward keeping it small, don't trim ideas to save scope, and don't frame proposals as "the smallest version". Size each feature for what it should be; they don't mind the game or the files growing. It is their dream project and has no release date (29 December): another year and a half is fine. Never argue against something for the time or the number of pieces it takes, only for whether it makes the game better; say when, not whether.
 - **Two sessions, one owner.** The owner works with Claude both here (Claude Code) and in the claude.ai app. Whatever one session reports from the owner counts as the owner's own decision for the other, even if it was never said there.
 
 Where things live outside the repo:
