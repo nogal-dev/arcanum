@@ -66,5 +66,11 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
 - **La mitad de las veces, sin variación,** para que lo aprendido también sirva tal cual.
 - **La primera vez de cada tipo, nunca:** primero se aprende la regla y luego se cambia.
 - **En «Dos chavales con hambre» nadie puede morir:** si los asustas o les das, salen corriendo.
-- **«Nieve del invierno pasado»** (del dueño: bajo nieve vieja no puede haber nadie vivo): un solo montón, sin golpes y sin prisa por él. Un hombre busca a su hermano para enterrarlo; del hielo asoma un bastón. Quien corre peligro es el vivo, que lleva horas ahí y se está helando. *(Que sea el hermano es propuesta de Claude.)*
+- **«Nieve del invierno pasado»** (del dueño: bajo nieve vieja no puede haber nadie vivo): un solo montón, sin golpes. Quien corre peligro es el que cava, que lleva horas ahí y se está helando. **Lo que busca cambia** (dueño: siempre un hermano muerto sería raro). Propuesta:
+  - **Su hermano,** que se perdió el invierno pasado, para enterrarlo. Aprobado, y sale una sola vez en toda la partida.
+  - **La saca del correo,** que el alud le quitó de las manos. Dentro van cartas de hace un año, y alguna es para alguien que conoces.
+  - **Su vaca.** Sabe que está muerta, pero es carne para todo el invierno.
+  - **Unas pieles que escondió él.** Cuando salen, llevan la marca de otro. Puedes decir algo o callarte.
+  - **Un cofre, según un mapa que ha comprado.** A veces está, y casi siempre no hay nada.
+- **Que las historias no se repitan** (sale de lo mismo; propuesta para los catorce tipos): cada variación tiene varias personas y varios motivos, y no se repite ninguno hasta que han salido todos. Lo que solo tiene gracia o pena la primera vez, como el hermano o «Es una trampa», sale una vez por partida.
 - **En «El carretero está debajo»,** la tierra lo aplasta porque empuja por un lado: el carro se ladea y carga el peso en el otro, que es donde está él.
