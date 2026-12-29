@@ -81,6 +81,13 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 | Planta | No | Estricta, y solo deciden los elfos |
 | Viento | No | No dejan subir a nadie |
 
+**Seis clases de encargo que se renuevan** (el dueño pregunta el 29 de diciembre si no deberían ser seis, como los de los ladrones; `aventureros-encargos.jpg`). En el juego (v0.172) hay tres: limpiar un sitio (nueve sitios), llevar algo delicado (seis cosas) y buscar a alguien (solo Corwen). **Propuesta de Claude, por aprobar:**
+
+- **Escoltar un carro:** es el mismo que asaltan los del otro gremio (`ladrones.md`).
+- **La guardia de noche:** a alguien le falta algo cada noche, y te quedas hasta que amanece a ver qué es. Se apoya en el día y la noche, que ya están.
+- **Cogerlo vivo:** cansar o encerrar a una criatura y devolverla a su sitio. Si muere, no cobras.
+- **Buscar a alguien:** dos o tres personas más, aparte de Corwen.
+
 **Rangos D, C, B, A y S** (dueño, 25 de diciembre), con una chapa que se lleva a la vista. No se sube solo por cantidad: cada ascenso es una misión de sello rojo, a la que se va acompañado.
 
 **Los otros aventureros** son un reparto fijo, no figurantes. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); los seis entre los que eliges, y quiénes son los Sin Tumba, el grupo famoso de la casa, están en `gremios-historias.md`.

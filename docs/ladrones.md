@@ -90,7 +90,7 @@
 
 ## Los que se renuevan
 
-**Propuesta de Claude.** Tres cosas en la mesa cada día de juego, y como mucho una con hilo negro.
+**De Claude, aprobado por el dueño (29 de diciembre), con la mesa y lo que quiere el cliente.** Tres cosas en la mesa cada día de juego, y como mucho una con hilo negro.
 
 - **Entrar en una casa** de verdad, de la capital o de los pueblos. Cambia quién duerme y quién vela.
 - **Lo que va de camino:** un mercader con escolta. Andando, dormido en la posada o por las malas.
