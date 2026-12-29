@@ -1,0 +1,40 @@
+# Los problemas: nuevos, y que vuelvan
+
+**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Lo de aquí es una propuesta, sin aprobar y sin construir.** Los seis de ahora: `godot/data/troubles_data.gd`.
+
+![Los ocho nuevos](problemas-nuevos.jpg)
+![Los que vuelven](problemas-vuelven.jpg)
+
+## Ya decidido antes
+
+- Los que tienen nombre pasan una sola vez (24 de diciembre, `design-notes.md` §6). Hoy, salvado no vuelve; perdido, vuelve a los cinco minutos: eso se quita. Un perdido se queda perdido, y sus ruinas necesitan un final.
+- El encargo «Cenizas» del Círculo no depende de que quede ninguno: el problema lo empiezas tú (`torres.md`).
+- Los que se repiten no se escriben en el libro ni llevan dibujos: solo la tarjeta pequeña de la recompensa.
+- Un elemento hace lo que haría de verdad, y nada donde no pinta nada (23 de diciembre). Los ocho nuevos no fuerzan los diez.
+
+## Los ocho nuevos
+
+Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno se juega a su manera, y todos tienen algo que hacer con las manos.
+
+| Problema | Si sale mal |
+|---|---|
+| El pocero (Ebbe, Camino de Ceniza) | Las paredes lo entierran |
+| Sube la marea (Gunnar, marisma) | Se ahoga; o vive y pierde el trineo. Con la marisma seca para siempre no llega a pasar |
+| Bajo la nieve (Sigrun, Rimewater) | Los golpes dejan de oírse |
+| El puente que cede (Ralf, Risco) | Cae la mula, o los dos si él entra a por ella. Hace falta el puente de «La cometa» |
+| El carro sin freno (Hanne, cantera) | Llega abajo: heridos, o un muerto. Los canteros con nombre se apartan |
+| Hierba seca (Dunja, pradera del Risco) | Se queda sin heno ese invierno, y la pradera negra unos días |
+| De frente (Ivar y Dorit, puente de la lava) | Uno tira al otro el carro, y no se hablan nunca más. Con el río apagado también vale: son así |
+| El asalto (Crispin, marisma) | Lo dejan sin nada, o lo matan si peleas y lo descuidas |
+
+**Con otras cosas del juego:** en «El asalto» cuenta lo que piensan de ti los forajidos. La mula de Ralf lleva sal a La Calma. Si Ebbe vive, puede ser quien haga el pozo de tu pueblo.
+
+## Cómo vuelven
+
+- **Uno cada veinte minutos** de andar por fuera, más o menos (para probar). Nunca dos a la vez, ni el mismo tipo dos veces seguidas, ni durante una misión con prisa.
+- **Solo los tipos que ya has vivido** con su persona.
+- **En sitios preparados,** varios por zona, cada uno con su causa y su pega. Nunca en un punto al azar.
+- **Manda el mundo:** la sequía deja de salir si vuelve la lluvia, y entonces salen el barro en la ceniza y los ríos crecidos; sin rachas no hay niebla que baje; con la puerta de la Forja cerrada no hay fuego de la lava.
+- **Si pasas de largo** se acaba sin ti y ves el resto al volver. Nadie te culpa.
+- **Lo que da:** maestría, menos que la primera vez, y unas monedas fijas si las tienen. Se puede decir que no. Se puede cobrar antes de ayudar, y corre la voz.
+- **Alguno vuelve:** a uno de cada varios te lo encuentras otra vez, según lo que hiciste. Es de donde pueden salir vecinos para tu pueblo.
