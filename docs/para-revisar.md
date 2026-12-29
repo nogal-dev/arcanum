@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.174: escoltar un carro
+
+**Qué trae:** los tres carros del gremio (harina, aceite y telas). F1: «Harina», «Aceite» y «Telas».
+
+**Lo que decidí yo:** quien prende el aceite son salamandras que escupen al carro y no a ti, así que si las matas a tiempo no arde nada; antes era una chispa sin dueño. Tobbe no para por una tela perdida, los otros dos sí esperan. En el tablón hay un papel de cada clase al día: limpiar baja de dos a uno.
+
+**Lo que me deja dudas:** la harina es la más corta. Su camino en la cantera es corto, unos 50 segundos de marcha y lo que tardes en pelear; las otras dos, 80. El plan decía tres minutos.
+
 ## v0.173: orbes más pequeños
 
 **Qué trae:** el estallido del fuego pasa de 1,5 casillas a 1, el cono de agua de 2,6 a 2 y el soplo del viento se dibuja a 0,9 en vez de 2. La nube de arena, a 1,25. Ningún orbe se dibuja ya más allá de donde hace daño. El icono de fuego es el nuevo.

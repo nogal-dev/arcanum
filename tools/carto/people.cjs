@@ -139,6 +139,8 @@ const TOWN = [
   ['garrod', { t: 'npcBountyHunterTop' }], ['corwen', { t: 'npcScribeTop', sex: 'm', col: 'brown' }], ['roswitha', { t: 'npcVillagerFTop', col: 'blue' }],
   // who drives Rusk's coaches out on the roads (v0.169)
   ['driver_f', { t: 'npcCapitalCarterTop', sex: 'f' }], ['driver_m', { t: 'npcCapitalCarterTop', age: 'young', beard: 'short' }],
+  // those whose carts you see safe along the road (v0.174)
+  ['bertil', { t: 'npcBakerTop', age: 'old', hairc: 'grey' }], ['hazel', { t: 'npcCapitalCarterTop', sex: 'f', age: 'old', hairc: 'grey' }], ['tobbe', { t: 'npcMerchantTop', age: 'young', col: 'blue' }],
   // the shut mill's (v0.111)
   ['osanna', { t: 'npcDairyTop', col: 'green' }],
   // Nit when he works at the glassworks or sweeps the foundry

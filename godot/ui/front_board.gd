@@ -169,7 +169,7 @@ func _big() -> void:
 		_figure(big, Rect2(-190, y - 18, 380, 236))
 		y += 236
 	else: y += 30
-	var said := T(HuntWords.PAPER_COLD if big == "iron" and Hunts.cold() else p[1])
+	var said := T(HuntWords.PAPER_COLD if big == "iron" and Hunts.cold() else EscortWords.COLD if big == "cloth" and not Escort.gusty() else p[1])
 	if big == "corwen": said += " " + T(AdventurerWords.CORWEN_LAST[Adventurers.where("corwen").zone])
 	y = _lines(said, Vector2(0, y + 22), 640, 34, Look.BODY, INK_, 9, false)
 	if p[2] != "": _right("— " + T(p[2]), y + 26, 31, Look.BODY_ITALIC, PALE)
@@ -265,6 +265,34 @@ func _figure(id: String, r: Rect2) -> void:
 			for i in 5: _oval(c + Vector2(0, (i * 17 - 34) * k), Vector2([20, 32, 38, 40, 36][i], 9) * k, ch, 3 * k)
 			draw_circle(c + Vector2(0, 32 * k), 6 * k, ch)
 			for q in [Vector2(56, -30), Vector2(-60, -6), Vector2(64, 14), Vector2(-50, -40)]: draw_circle(c + q * k, 2.6 * k, ch)
+		"flour", "oil", "cloth":      # the cart, from one side, and what it fears
+			draw_line(c + Vector2(-70, 20) * k, c + Vector2(26, 20) * k, ch, 4 * k, true)
+			for x: float in [-52, 6]:
+				_oval(c + Vector2(x, 34) * k, Vector2(14, 14) * k, ch, 3.4 * k)
+				draw_circle(c + Vector2(x, 34) * k, 3 * k, ch)
+			draw_line(c + Vector2(26, 20) * k, c + Vector2(52, 12) * k, ch, 3 * k, true)
+			draw_polyline(PackedVector2Array([c + Vector2(48, 48) * k, c + Vector2(52, 12) * k, c + Vector2(76, 10) * k, c + Vector2(78, 48) * k]), ch, 3.4 * k, true)      # (the horse)
+			draw_polyline(PackedVector2Array([c + Vector2(76, 10) * k, c + Vector2(86, -12) * k, c + Vector2(96, -4) * k]), ch, 4 * k, true)
+			for i in 3:
+				var o := c + Vector2(-54 + i * 30, 4) * k
+				if id == "flour": _oval(o, Vector2(12, 13) * k, ch, 2.8 * k)
+				elif id == "oil":
+					draw_rect(Rect2(o - Vector2(11, 14) * k, Vector2(22, 28) * k), ch, false, 2.8 * k)
+					draw_line(o - Vector2(11, 0) * k, o + Vector2(11, 0) * k, ch, 2 * k, true)
+				elif i < 2: draw_rect(Rect2(o - Vector2(13, 4) * k, Vector2(26, 14) * k), ch, false, 2.8 * k)
+			if id == "oil": for q in [Vector2(-24, -28), Vector2(-54, -22)]:
+				draw_polyline(PackedVector2Array([c + (q + Vector2(-7, 14)) * k, c + (q + Vector2(-9, 2)) * k, c + (q + Vector2(0, -20)) * k, c + (q + Vector2(9, 2)) * k, c + (q + Vector2(6, 14)) * k]), ch, 3 * k, true)
+			elif id == "cloth":
+				for q in [Vector2(-30, -30), Vector2(-78, -44)]:
+					var wave := PackedVector2Array()
+					for i in 13: wave.append(c + (q + Vector2(i * 4 - 24, 7 * sin(i * .8))) * k)
+					for i in 13: wave.append(c + (q + Vector2(24 - i * 4, 18 + 7 * sin((12 - i) * .8))) * k)
+					wave.append(wave[0])
+					draw_polyline(wave, ch, 2.8 * k, true)
+			else: for x: float in [-90, -104]:      # (and two who run, with a sack each)
+				draw_circle(c + Vector2(x, 30) * k, 5 * k, ch)
+				draw_polyline(PackedVector2Array([c + Vector2(x - 6, 50) * k, c + Vector2(x, 38) * k, c + Vector2(x + 5, 50) * k]), ch, 2.8 * k, true)
+				_oval(c + Vector2(x, 18) * k, Vector2(8, 7) * k, ch, 2.4 * k)
 		"wenzel":      # two on a rope, and the gully
 			draw_polyline(PackedVector2Array([c + Vector2(-70, 50) * k, c + Vector2(-34, -44) * k, c + Vector2(6, -20) * k, c + Vector2(40, -52) * k, c + Vector2(74, 50) * k]), ch, 3 * k, true)
 			draw_line(c + Vector2(4, -18) * k, c + Vector2(-6, 48) * k, Color(ch, .5), 5 * k, true)

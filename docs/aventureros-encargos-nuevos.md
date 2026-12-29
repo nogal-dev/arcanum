@@ -1,6 +1,6 @@
 # Los encargos nuevos del gremio
 
-**Propuesta de Claude, 29 de diciembre; sin aprobar ni construir.** Las clases y que paguen según cómo salga están aprobadas (`gremios.md`); lo de aquí es el cómo.
+**Aprobado por el dueño el 29 de diciembre. El carro está hecho (v0.174); los otros tres, no.** Las clases y que paguen según cómo salga están aprobadas (`gremios.md`); lo de aquí es el cómo.
 
 ![Los encargos nuevos](aventureros-encargos-nuevos.jpg)
 

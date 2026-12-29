@@ -13,6 +13,9 @@ const PAPERS := {
 	"lampglass": ["Six lamp glasses, to Rimewater", "For Leif, the carpenter. He goes about the ice at night with a lamp and no glass on it. You're paid by what gets there whole.", "Jessup, tools", "Rimewater"],
 	"eggs": ["Six goose eggs, to the Saltmarsh", "For Sanna, in the village on stilts. They're warm, and I want them to stay warm. Don't get hit with them on you.", "Dorrit, of the market", "Saltmarsh"],
 	"hive": ["A hive, with bees, to Hollowmere", "For old Maren. Her bees died and she won't say why. They sleep if you walk. They don't if you run.", "Sefa, herbalist", "Hollowmere"],
+	"flour": ["Flour, to the quarry", "Six sacks every fortnight, and every fortnight I get there with four. They come out of the rocks, about so high, take one each and run. It isn't even to eat.", "Bertil, miller", "Greystone Quarry"],
+	"oil": ["Lamp oil, up the Cinder Road", "Six barrels for the ash gatherers. Barrels of oil, lizards that spit fire, and me sitting in front. I don't need anybody brave. I need somebody with water, or quick hands.", "Hazel, carter", "Cinder Road"],
+	"cloth": ["Cloth, through the wind", "Six bolts, good ones, to my pitch in the travellers' field. Last time I got there with two, and there is a scarecrow up there better dressed than me.", "Tobbe, draper", "Galecrag"],
 	"corwen": ["Corwen is lost again", "He went out to draw a map. He has a bag of ink and no sense of where he is. If you hear somebody shouting that he isn't lost, that's him. Bring him to the road.", "O., for the guild", ""],
 	"wenzel": ["Wenzel, rank D", "Went up for hawks' eggs by the frozen gully with Garrod, eleven days ago. Garrod came back. Wenzel's chair is by the window.", "The master of the house", "Galecrag"],
 	"roswitha": ["My wife is lost", "Roswitha. A wool hat in any weather, and one arm badly set. She isn't well and doesn't know what she says. She was seen on the road to the salt. I only want to be told where she is.", "A. Thole, chandler", "Saltmarsh"],
@@ -38,6 +41,8 @@ const SHORT := {      # for the journal and the card on the screen: what you hav
 	"wheels": "Clear the road where the snow begins, in Rimewater", "sight": "Clear the bend in the road below the capital's gate",
 	"flasks": "Take the flasks to Ysolde, in Hollowmere", "lampglass": "Take the lamp glasses to Leif, in Rimewater",
 	"eggs": "Take the eggs to Sanna, in the marsh", "hive": "Take the hive to Maren, in Hollowmere",
+	"flour": "Go with Bertil's cart, from where the road comes into the quarry", "oil": "Go with Hazel's cart, from where the Cinder Road begins",
+	"cloth": "Go with Tobbe's cart, from where the road comes into the Galecrag",
 	"wenzel": "Look for Wenzel by the frozen gully, in the Galecrag", "roswitha": "Look for Roswitha on the road to the salt, in the marsh",
 	"spikes": "Clear the black field by the diggers' old road, on the Cinder Road", "woodcut": "Clear the willows north of the village on stilts, in the marsh",
 	"ledge": "Clear the wet ledge where the Galecrag's path goes into the cloud",
@@ -233,4 +238,4 @@ const NOTE_ROS := "Roswitha isn't lost. It was her husband who broke her arm."
 const NOTE_ROS_TOLD := "I told her husband where Roswitha was. She turned up in the salt channel."
 
 const RANK_LINE := "Adventurers' guild"
-const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Wenzel", "wenzel"], ["The Deaf One", "deaf"], ["Her end", "deaf_end"], ["Rank C", "rise"], ["Choosing", "choose"], ["Your group", "group"], ["Papers of rank C", "high"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"], ["The iron salamander", "iron"], ["The one that beats", "beats"], ["The Heap", "heap"], ["The live coal", "ember"], ["The block of ice", "iceblock"]]
+const F1 := [["The house", "house"], ["The trial", "trial"], ["The badge", "badge"], ["The board", "board"], ["To clear", "clear"], ["The flasks", "carry"], ["The hive", "hive"], ["Corwen", "corwen"], ["Flour", "flour"], ["Lamp oil", "oil"], ["Cloth", "cloth"], ["Wenzel", "wenzel"], ["The Deaf One", "deaf"], ["Her end", "deaf_end"], ["Rank C", "rise"], ["Choosing", "choose"], ["Your group", "group"], ["Papers of rank C", "high"], ["The rope", "rope"], ["Roswitha", "roswitha"], ["Roswitha, told", "told"], ["The iron salamander", "iron"], ["The one that beats", "beats"], ["The Heap", "heap"], ["The live coal", "ember"], ["The block of ice", "iceblock"]]

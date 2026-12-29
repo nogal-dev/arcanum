@@ -200,6 +200,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Smaller orbs (v0.173).** An orb's burst is no longer drawn farther than it hurts. Fire bursts one square round the enemy it hits, water splashes two squares behind it, wind's gust stays close to whoever it struck, and sand's cloud is a touch wider. How much they hurt hasn't changed; a wider burst is something you win with masteries and runes. Fire's orb has a new picture.
 
+**See the cart safe (v0.174).** The adventurers' board has a new kind of paper: go with a cart along its road. It waits where the road from Hollowmere comes into the zone, moves while you are near and stops if you are not, or if there is a fight. It carries six things, and you are paid for those that get there. Bertil takes flour to the quarry, and small stone thieves run off with the sacks: hit them and they let go. Hazel takes lamp oil up the Cinder Road, and salamanders spit at it: put out a barrel with water, frost or sand before it lights the next, or pull it off the cart. Tobbe takes cloth to the Galecrag's travellers' field, and every gust carries a bolt away. The board now has one paper of each kind a day, never the same as the day before.
+
+
 
 
 **Rimewater's secrets (v0.167).** Four things to find, with nothing marked. Ilse hums a tune without its end, and in the glass wood five trees ring, each with its own note: played in order, the ice falls off the big tree and uncovers half a joke, cut thirty years ago by somebody who is still in the ice. Everybody in the village has lost one glove and blames the rest: just after each beat the frost draws the thief's prints for a few seconds. A wooden handle thicker than your leg sticks out of the stopped waterfall, and the way up is made of water that the beat turns into steps. And under the foot of the wall there is a chest that the ice closes again little by little, with somebody's savings and a letter that was never handed over.

@@ -374,6 +374,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Missing.is_stand_in(e):
 		Missing.hit(e, el, str(opts.get("form", "")))
 		return
+	if Escort.is_stand_in(e):
+		Escort.hit(e, el, str(opts.get("form", "")))
+		return
 	if Props.is_stand_in(e):
 		Props.hit(e, el, str(opts.get("form", "")))
 		return
@@ -390,6 +393,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 		Nest.hit(e, el, str(opts.get("form", "")))
 		return
 	Nest.struck(e)
+	Escort.struck(e)
 	if GaleSecrets.is_stand_in(e):
 		GaleSecrets.hit(e, el, str(opts.get("form", "")))
 		return

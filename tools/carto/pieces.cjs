@@ -109,7 +109,7 @@ const S = {
 // and what the app already had, for what they carry out and what is hauled
 const O = { hive: 'beehive', bale: 'haybale', chair: 'chair', sledge: 'glSled', haycart: 'trFarmCart' };
 const R = { grave: 'graveOpen', pail: 'bucket' };      // (Rimewater, v0.155)
-const W = { coach: 'trCoachTeam' };      // (Rusk's coaches, at their stops: v0.169)
+const W = { coach: 'trCoachTeam', cart: ['trFarmCart', { meal: 'empty' }], horse: 'trDraftHorse', barrel: 'barrel' };      // (Rusk's coaches, at their stops: v0.169; and the carts you go along with: v0.174)
 
 (async () => {
   const c = await openCarto(process.argv[2]), only = process.argv.slice(3), seen = {};
@@ -146,12 +146,13 @@ const W = { coach: 'trCoachTeam' };      // (Rusk's coaches, at their stops: v0.
     }
     for (const [dir, name, t] of [...Object.entries(O).map(q => ['ash', ...q]), ...Object.entries(R).map(q => ['rime', ...q]), ...Object.entries(W).map(q => ['road', ...q])]) {
       if (only.length && !only.includes(name)) continue;
-      const s = await c.call(async (C, t) => {
-        const i = new Image(); i.src = await C.person({ t, bsh: 'no' }, { px: 64 }); await i.decode();
+      const s = await c.call(async (C, [t, o = {}]) => {
+        const i = new Image(); i.src = await C.person({ t, bsh: 'no', ...o }, { px: 64 }); await i.decode();
         const q = document.createElement('canvas'); q.width = i.width; q.height = i.height; const g = q.getContext('2d'); g.drawImage(i, 0, 0);
         const a = g.getImageData(0, 0, q.width, q.height), d = a.data; for (let n = 0; n < d.length; n += 4) if (d[n + 3] < 165 && d[n] + d[n + 1] + d[n + 2] < 60) d[n + 3] = 0;
-        g.putImageData(a, 0, 0); return q.toDataURL('image/webp', .92);
-      }, t);
+        g.putImageData(a, 0, 0); if (t === 'trFarmCart' && o.meal) g.drawImage(q, 98, 78, 32, 32, 98, 164, 32, 32);      // (planks over its own little barrel: what it carries is the game's)
+        return q.toDataURL('image/webp', .92);
+      }, [t].flat());
       savePng(s, `godot/assets/${dir}/${name}.webp`); sizes[dir][name] = [64]; console.log(name);
     }
     for (const [name, [strip, kinds]] of Object.entries(S)) {

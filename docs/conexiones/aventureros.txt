@@ -1,0 +1,16 @@
+# El gremio de los aventureros. Cómo se escribe está en docs/conexiones/LEEME.md. Lo que ya había antes de v0.174 sigue en por-apuntar.txt.
+
+[encargo:flour] La harina de Bertil, escoltada
+estado: hecha
+que: Un carro con seis sacos, desde la entrada de la cantera hasta las casas. Los duendes de piedra cogen uno y corren. No sale si arrasaste la zanja (problema:rockslide).
+> zona:quarry | siempre | el carro va por su camino hasta las casas | data/escort_data.gd ~ "flour": {"who": "bertil"
+
+[encargo:oil] El aceite de Hazel, escoltado
+estado: hecha
+que: Seis barriles, desde el principio del Camino de Ceniza hasta las tiendas. Las salamandras escupen y el fuego pasa de uno a otro. No sale antes de la colada (mision:flow) ni si las tiendas se perdieron la gran noche (mision:spill).
+> zona:cinder | siempre | el carro sube hasta las tiendas | data/escort_data.gd ~ "oil": {"who": "hazel"
+
+[encargo:cloth] Las telas de Tobbe, escoltadas
+estado: hecha
+que: Seis rollos, desde la entrada del Risco hasta el campo de los viajeros. Cada racha se lleva uno; si ya no hay rachas (mision:nest, mision:storm), los halcones.
+> zona:crag | siempre | el carro va hasta el campo de los viajeros | data/escort_data.gd ~ "cloth": {"who": "tobbe"

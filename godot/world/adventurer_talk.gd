@@ -15,6 +15,7 @@ static func _next(box: Dictionary, reopen: Callable) -> void:
 static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 	if id.begins_with("adv:sign-"): return Quests._say({"name": HuntWords.SIGN_NAME, "role": "", "c": "#d8c8a0"}, T(Hunts.sign_text(int(id.get_slice("-", 1)))), [_bye(close, HuntWords.GO_ON)])
 	if id in ["adv:brida", "adv:gorm"]: return Deaf.talk(id.get_slice(":", 1), close, reopen)
+	if id == "adv:cart": return Escort.talk(close)
 	if id == "adv:corwen": return _corwen(Adventurers.npc("corwen"), close, reopen)
 	if id == "adv:wenzel": return _wenzel(close)
 	if id == "adv:roswitha": return _roswitha(Adventurers.npc("roswitha"), close, reopen)

@@ -30,7 +30,7 @@ static func on() -> bool: return not w.is_empty() and Run.zone != null and is_sa
 static func badge() -> String: return _of("badge", "")
 static func refused() -> bool: return Karma.value() <= AdventurerData.TOO_DARK or Karma.hostile("capgate")
 static func today() -> int: return Daytime.day()
-static func npc(id: String) -> Dictionary: return AdventurerData.OUTSIDE.get(id, {})
+static func npc(id: String) -> Dictionary: return EscortWords.WHO.get(id, AdventurerData.OUTSIDE.get(id, {}))
 
 
 # ---------------------------------------------------------------- the papers
@@ -53,6 +53,7 @@ static func _can(id: String) -> bool:
 	if id == AdventurerData.RISE or id == "spikes" and Porter.cold() or id == "ledge" and (Chick.state() == "done" or Skies.flown() or Skies.still()): return false      # (that one always hangs; the mantis went with the river; and nothing stays on the ledge once the cloud has opened)
 	if j.get("rank", "D") == "C" and d.badge == "D" or j.has("met") and not Save.d.beasts.has(j.met): return false
 	if id == "ember" and Spill.lost("camp"): return false
+	if j.kind == "escort" and not Escort.can(id): return false
 	if not d.done.has(id): return true
 	return not j.get("once", false) and today() - int(d.done[id][1]) >= AdventurerData.REST
 
@@ -80,7 +81,9 @@ static func deal() -> void:
 		var x = pool[i]
 		pool[i] = pool[k]
 		pool[k] = x
-	# (the stories first: they wait for you until you take them)
+	# (never the same as yesterday, if there is another; and the stories first: they wait for you until you take them)
+	var past: Array = d.up
+	pool = pool.filter(func(id): return not past.has(id)) + pool.filter(func(id): return past.has(id))
 	pool = pool.filter(func(id): return job(id).get("once", false)) + pool.filter(func(id): return not job(id).get("once", false))
 	d.up = []
 	for kind in AdventurerData.UP: d.up += pool.filter(func(id): return job(id).kind == kind).slice(0, AdventurerData.UP[kind])
@@ -242,6 +245,7 @@ static func _known() -> bool: return _d().ros == "told" and Save.d.played - floa
 static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {}
 	Hunts.clear()
+	Escort.clear()
 	var D := AdventurerData
 	var there := []
 	for id in _of("mine", {}):
@@ -251,6 +255,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	if zone.id == D.PIT: _pit(zone)
 	for id in there:
 		if job(id).kind == "hunt": Hunts.lay(world, zone, id)
+		elif job(id).kind == "escort": Escort.lay(world, zone, id)
 		elif job(id).kind == "clear":
 			if not mine(id).get("quiet", false): _spawn(id)
 		elif id != "wenzel": _put(id)
@@ -391,6 +396,7 @@ static func update(dt: float) -> void:
 	if w.people.has("corwen"): _corwen(dt)
 	if parcel() != "" and job(parcel()).get("bees", false): _bees(dt)
 	Hunts.update(dt)
+	Escort.update(dt)
 	if HuntData.LOADS.has(parcel()) and loaded(): Hunts.carry(parcel(), dt)
 
 
@@ -499,13 +505,14 @@ static func near(p: Vector2) -> String:
 	for id in _d().mine:
 		if HuntData.LOADS.has(id) and active(id) and HuntData.LOADS[id].zone == w.zone.id and not mine(id).has("k") and p.distance_to(sq(HuntData.LOADS[id].at)) < HuntData.BY_LOAD: return "adv:load_" + id
 		if not active(id) or where(id).zone != w.zone.id: continue
-		if job(id).kind in ["carry", "hunt"]: continue
+		if job(id).kind in ["carry", "hunt", "escort"]: continue
 		if job(id).kind == "clear":
 			if p.distance_to(sq(job(id).rag)) < D.BY_RAG: return "adv:rag-" + id
 		elif id == "wenzel":
 			if p.distance_to(sq(job(id).at)) < D.BY_HIM: return "adv:wenzel"
 		elif w.people.has(id) and w.people[id].standing() and w.people[id].mind == "stay" and p.distance_to(w.people[id].position) < D.BY_HIM: return "adv:" + id
-	return Hunts.near(p)
+	var cart := Escort.near(p)
+	return cart if cart != "" else Hunts.near(p)
 
 
 ## Returns what there is to talk to, if it opens a talk.
@@ -516,6 +523,9 @@ static func use(what: String) -> String:
 		return ""
 	if k == "throw" or k.begins_with("stone-"): return Deaf.use(k)
 	if k in ["pull", "catch", "free"] or k.begins_with("sign-"): return Hunts.use(k)
+	if k == "burn":
+		Escort.throw_off()
+		return ""
 	if k == "board":
 		deal()
 		Run.front_now = "board"
@@ -561,7 +571,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	var id: String = {"flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
 	if what in ["heap", "high", "choose", "group"]:
 		d.badge = "C"
 		d.done = {"hole": [4, 0], "deaf": [1, 0]}
@@ -592,6 +602,12 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		var from := sq(Hunts.place(id).trail[0])
 		world.enter_zone(job(id).zone, from)
 		Run.P.position = _free(from + Vector2(0, 70), 16)
+		return
+	if job(id).get("kind", "") == "escort":
+		if id == "oil" and not Flow.over(): Save.d.flow = {"state": "done", "end": "held", "led": [[0, "gate"], [1, "sand"], [2, "crust"]]}
+		var from := sq(EscortData.CARTS[id].way[0])
+		world.enter_zone(job(id).zone, from)
+		Run.P.position = _free(from + Vector2(90, 60), 16)
 		return
 	if HuntData.LOADS.has(id):
 		var by := sq(HuntData.LOADS[id].at)
