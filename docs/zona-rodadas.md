@@ -131,7 +131,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 **Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas, los caracoles se van con la ciudad, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
-## Cómo queda después (aprobado por el dueño, 29 de diciembre; el convoy de viaje, por aprobar)
+## Cómo queda después (aprobado por el dueño, 29 de diciembre, con el convoy de viaje)
 
 Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde aquí. Lo dibuja `tools/planos/zonas/rodadas_despues.py`.
 
@@ -147,7 +147,7 @@ Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde
   - **Tiene la forma de la ciudad:** cuatro carros y dos más largos, todos sobre orugas, que hacen de muralla, la calle mayor en medio, los del acero delante, los del vapor detrás y la plaza en el centro. Quien estuvo en la ciudad reconoce por dónde anda.
   - **La taberna** son dos tiendas cosidas por la mitad, una de cada color. En la ciudad hay una por barrio; aquí solo cabe una, y los dos taberneros comparten la mesa y no el barril.
   - **Lo demás:** la herrería en el carro del horno, el baño con el agua de la caldera, la curandera, dos mostradores que son el costado de un carro abatido, y una lámpara encendida con la llama de la iglesia, que velan por turnos.
-  - **De viaje** (el dueño quiere poder encontrárselo por el camino; el cómo, de Claude, por aprobar). Son los mismos carros en fila, unas 80 casillas de largo, como era la ciudad.
+  - **De viaje** (el dueño quiere poder encontrárselo por el camino; el cómo, de Claude, aprobado). Son los mismos carros en fila, unas 80 casillas de largo, como era la ciudad.
 
 ![De viaje](zonas/rodadas-convoy-viaje.jpg)
 
