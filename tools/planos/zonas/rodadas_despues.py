@@ -12,14 +12,14 @@ def flock(d,q,seed):
         for _ in range(7):
             a,b=x+r.uniform(-6,6),y+r.uniform(-4,4); d.ellipse([(a-1)*S,(b-.7)*S,(a+1)*S,(b+.7)*S],fill=(240,236,222),outline=(104,96,84),width=2); d.ellipse([(a+.7)*S,(b-.4)*S,(a+1.5)*S,(b+.4)*S],fill=(70,62,58))
 def lejos():
-    n=base('lejos'); m=n['m']; d=n['d']=ImageDraw.Draw(m); box=n['box']; P=n['P']; q=n['sm']([(205,214),(180,215),(148,209),(117,192),(96,160),(80,126),(74,100),(80,72),(84,62)],20)
+    n=base('lejos'); m=n['m']; d=n['d']=ImageDraw.Draw(m); box=n['box']; P=n['P']; q=n['sm']([(205,214),(180,215),(148,209),(117,192),(96,160),(86,136),(84,120),(84,80),(84,62)],20)
     for w,c in((5.4,(112,96,72)),(4.4,(150,130,98))):
         for x,y in q: d.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=c)
     # a small gate cut in each great door
     box(84,61.5,7,5.6,0,(38,34,36)); box(198.5,215,7,5.6,90,(38,34,36))
-    for x,y,a in((71,96,-86),(71.6,108,-94),(73.6,120,-100)):
-        box(x,y,9,5.6,a,(92,86,86),(44,38,38),5); box(x,y,6.4,3.6,a,(166,92,64)); d.ellipse(P([(x-1.2,y-1.2),(x+1.2,y+1.2)]),fill=(196,132,74),outline=(60,46,40),width=3)
-    flock(d,((110,172),(128,190),(168,176),(118,128)),3)
+    import importlib.util; sp=importlib.util.spec_from_file_location('convoy','tools/planos/zonas/convoy.py'); co=importlib.util.module_from_spec(sp); sp.loader.exec_module(co)
+    c=co.camp(24).resize((co.W*S,co.H*S),Image.LANCZOS); m.paste(c,(64*S,80*S),c); d=n['d']=ImageDraw.Draw(m)
+    flock(d,((128,96),(128,190),(168,176),(118,128)),3)
     box(171,176,7,5,38,(150,96,60),(70,46,34),5); box(171,176,7,.6,38,(110,70,46)); house(n)
     return m
 def house(n):
@@ -54,7 +54,7 @@ def hundida():
     for x,y in((204,176),(207,160),(203,258)):
         for i in range(9): z=1.2+i*.5; a=x-i*1.6+math.sin(i)*1.2; b=y-i*3; e.ellipse([(a-z)*S,(b-z)*S,(a+z)*S,(b+z)*S],fill=(216,210,204,120-i*11))
     m.paste(q,(0,0),q); d=n['d']=ImageDraw.Draw(m); box(84,61.5,40,5.4,0,(30,26,28)); return m
-WHAT=(('Se instala lejos',lejos,(((56,92),'Los convoyes paran donde paraba ella'),((140,190),'Hierba en los surcos, y un rebaño'),((182,168),'La caseta de Gerda'),((164,106),'El chatarrero ya tiene casa'),((102,64),'Los túneles, abiertos a pie'))),
+WHAT=(('Se instala lejos',lejos,(((57,94),'El campamento de los convoyes, donde\nparaba ella: tres días sí y tres no'),((140,190),'Hierba en los surcos, y un rebaño'),((182,168),'La caseta de Gerda'),((164,106),'El chatarrero ya tiene casa'),((102,64),'Los túneles, abiertos a pie'))),
  ('Cambia la ruta a medias',medias,(((84,48),'El túnel nuevo, cerrado: tu pueblo\nya no tiembla'),((148,90),'El apartadero, otra vez en marcha:\nllevan el motor a la otra punta'),((112,176),'Se queda más días, y más barro'),((164,120),'El chatarrero vende más que nunca'))),
  ('Se hunde con el túnel',hundida,(((182,226),'La boca, tapada, con un agujero\npor donde cabe una persona'),((126,200),'Los que han salido'),((168,184),'La puerta caída, con los nombres'),((192,170),'El humo sigue saliendo del monte'),((84,48),'El túnel nuevo, abierto y vacío'))))
 w,h=210*4,280*4; G=50; im=Image.new('RGB',(G+3*(w+G),150+h+420),(252,244,228)); D=ImageDraw.Draw(im)

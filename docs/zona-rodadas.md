@@ -30,7 +30,7 @@ La «vía de mineral abandonada» que iba a salir de la cantera hacia el este (`
    - **Se mira de frente** (la vista de frente de esta zona): arriba, la fecha tallada, la misma noche de Vegahonda. En el túnel nuevo, la del derrumbe del camino de la piedra.
 7. **El agujero ciego.** El segundo túnel lo empezaron aquí, y se les vino encima. Dentro, un diente del taladro roto y **tres nombres rayados en él,** los de quienes murieron. La ciudad nunca los contó, y es otra prueba para la misión grande.
 8. **La chatarra.** Lo que suelta: ruedas altas como una casa, planchas. Viven criaturas. El sitio del erizo de roca que lleva chatarra entre las púas (`gremios-historias.md`).
-9. **El apartadero viejo** (cambio del dueño, 29 de diciembre: una fortaleza no cabe girando). Durante cuarenta años entraba y salía por el mismo túnel, y nunca giraba: **pasaban el motor de una punta a la otra** y salía por donde había venido. Costaba días y mucha gente, y por eso hizo el segundo túnel. De Claude: lo llevaban en cuatro trozos, un horno cada vez, por este ramal, y quedan los dos tornos que tiraban. Hace veinte años que no se usa, y ha vuelto la hierba: **así se ve lo que pasaría si se parase.** Dentro acampa el chatarrero. Es donde un día se hace la casa con tu dinero (`asentamiento.md`).
+9. **El apartadero viejo** (cambio del dueño, 29 de diciembre: una fortaleza no cabe girando). Durante cuarenta años entraba y salía por el mismo túnel, y nunca giraba: **pasaban el motor de una punta a la otra** y salía por donde había venido. Costaba días y mucha gente, y por eso hizo el segundo túnel. De Claude: lo llevaban en cuatro trozos, un horno cada vez, por este ramal, y quedan los dos tornos que tiraban. Hace veinte años que no se usa, y ha vuelto una hierba rala y descolorida, del mismo tono que el resto del valle: **así se ve lo que pasaría si se parase.** Dentro acampa el chatarrero. Es donde un día se hace la casa con tu dinero (`asentamiento.md`).
 10. **La granja aplastada.** Lo que pisó la primera noche, hace sesenta años. Las paredes y hasta una sartén, planas en el suelo. Los de dentro se habían ido, asustados por los golpes en la montaña. Eran los abuelos de Gerda, la pastora de la cantera.
 11. **La vaguada.** La bajada al bosque, entre árboles.
 
@@ -139,7 +139,19 @@ Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde
 
 ### Se instala lejos
 - **Pasa por última vez,** de un túnel al otro, y no vuelve. Primero queda el barro; a los pocos días asoma la hierba, y al tiempo los surcos son dos cunetas verdes con charcas.
-- **Los convoyes** van por un camino estrecho en medio de la franja y paran en el muelle, o junto a su hueco si la ciudad se lo comió. Te puedes subir.
+- **Los convoyes** van por un camino estrecho en medio de la franja. Te puedes subir.
+- **Su campamento** (idea del dueño: que se instale unos días y sea una versión mini de la ciudad, sin pasarse; el cómo, de Claude; `tools/planos/zonas/convoy.py`). Se monta donde paraba ella, junto al muelle o junto a su hueco, y está **tres días sí y tres no.** Son dos convoyes que dan la vuelta, con gente distinta.
+
+![El campamento](zonas/rodadas-convoy.jpg)
+
+  - **Tiene la forma de la ciudad:** seis carros sobre orugas que hacen de muralla, la calle mayor en medio, los del acero delante, los del vapor detrás y la plaza en el centro. Quien estuvo en la ciudad reconoce por dónde anda.
+  - **La taberna** son dos tiendas cosidas por la mitad, una de cada color. En la ciudad hay una por barrio; aquí solo cabe una, y los dos taberneros comparten la mesa y no el barril.
+  - **Lo demás:** la herrería en el carro del horno, el baño con el agua de la caldera, la curandera, dos mostradores que son el costado de un carro abatido, y una lámpara encendida con la llama de la iglesia, que velan por turnos.
+  - **Para ti:** el baño te cura y te deja algo bueno un rato, como la olla de La Calma; se vende cada vez algo de las otras paradas; y es donde te enteras de lo que ha pasado lejos, porque vienen de allí.
+  - **De noche** encienden los faroles de la calle y viene gente de la cantera.
+  - **Duermen en hamacas y alguien las mece:** a los nacidos en la ciudad les marea estar quietos.
+  - **Los tres días que no están** quedan el fuego frío, la paja y los cuadros pálidos de las tiendas.
+  - **En las otras paradas** (el túnel, junto al desierto y la costa) es el mismo campamento, con lo que se vende al revés.
 - **Los túneles se cruzan a pie,** por una puerta pequeña cortada en la grande.
 - **Los dos guardas** se quedan. Con tan poco que vigilar comparten una sola caseta, y ya se hablan: discuten todo el día.
 - **Gerda** encuentra el rebaño de su abuela y levanta una caseta al lado de la granja. Lo aplastado no lo toca.
