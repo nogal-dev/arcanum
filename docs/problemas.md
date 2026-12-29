@@ -1,6 +1,6 @@
 # Los problemas: nuevos, y que vuelvan
 
-**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Aprobados por el dueño siete de los ocho nuevos y la manera de volver, con sus cambios (abajo).** «Bajo la nieve» estaba mal contado y se lo he vuelto a explicar: por confirmar. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
+**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Aprobados por el dueño los ocho nuevos y la manera de volver, con sus cambios (abajo).** Las variaciones, propuesta. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
 
 ![Los ocho nuevos](problemas-nuevos.jpg)
 ![Los que vuelven](problemas-vuelven.jpg)
@@ -50,7 +50,19 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
 - **Solo los tipos que ya has vivido** con su persona.
 - **En sitios preparados,** varios por zona, cada uno con su causa y su pega. Nunca en un punto al azar.
 - **Manda el mundo:** la sequía deja de salir si vuelve la lluvia, y entonces salen el barro en la ceniza y los ríos crecidos; sin rachas no hay niebla que baje; con la puerta de la Forja cerrada no hay fuego de la lava.
-- **Las pegas** (al dueño le gustan; hay que pensarlas bien, una a una y donde tengan sentido): una regla de más en ese sitio, que puede hacer que un elemento que servía ya no sirva. Por hacer.
+- **Las variaciones:** una regla de más en ese sitio (abajo).
 - **Si pasas de largo** se acaba sin ti y ves el resto al volver. Nadie te culpa. **Salvo si quien pedía ayuda te vio y no paraste** (dueño): se acuerda, te guarda algo de rencor y te lo dice la próxima vez que os veáis. No toca ni karma ni fama.
 - **Lo que da:** maestría, menos que la primera vez, y unas monedas fijas si las tienen. Se puede decir que no. Se puede cobrar antes de ayudar, y corre la voz.
 - **Alguno vuelve:** a uno de cada varios te lo encuentras otra vez, según lo que hiciste. Es de donde pueden salir vecinos para tu pueblo.
+
+## Las variaciones (propuesta)
+
+Al dueño le gusta la idea; pide pensarlas bien y ponerlas solo donde tengan sentido.
+
+![Las variaciones](problemas-variaciones.jpg)
+
+- **La variación es del sitio,** no se sortea: sale de lo que hay allí (la sal, en la marisma; la ceniza caliente, en el Camino de Ceniza).
+- **Se ve o te la dicen antes de lanzar nada.** Nunca falla algo que sabías sin que pudieras saber por qué.
+- **La mitad de las veces, sin variación,** para que lo aprendido también sirva tal cual.
+- **La primera vez de cada tipo, nunca:** primero se aprende la regla y luego se cambia.
+- **En «Dos chavales con hambre» nadie puede morir:** si los asustas o les das, salen corriendo.
