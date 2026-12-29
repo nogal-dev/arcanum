@@ -10,7 +10,7 @@
 | Ceniza | Polilla de fuego | 25 | 4 por brasa, tres brasas | 1 s | 4 o 5 | Se va con ella |
 | Marisma | Garza nocturna | 60 | 16 el chorro, tres casillas | 0,6 s | 1 | La distingues de un poste |
 | Marisma | Coro de sapos | 15 cada uno | 12 la ola | 1,5 s | 5 | |
-| Risco | Comadrejas de hoz | 35 cada una | 4 la que tira, 12 la que corta; la tercera las tapa con un remolino | 0,7 s | 3 | |
+| Risco | Comadreja de viento | 35 | 11 | 1 s | 1 a 3 | |
 | Risco | Chotacabras | 30 | 6, y te echa dos casillas | si lo pisas | sueltos | Le brillan los ojos |
 | Aguaescarcha | Gusanos de hielo | 30 | 11 | 0,9 s | 4 | No asoman junto a un fuego |
 | Aguaescarcha | Araña de escarcha | 70 | 13, y el hilo te sujeta un segundo | 0,7 s | 1 | Se ven los hilos |
@@ -20,10 +20,22 @@
   - **Si se tira él mismo o pica con el cuerpo, enseña la mitad de esa forma** (murciélago y escorpión): se parece a una lanza, pero no es magia (idea del dueño; la mitad, propuesta de Claude).
   - Solo elemento: polilla (fuego), comadrejas (viento) y gusanos (hielo).
   - Puede ser cualquier forma, básica o derivada.
-- **Las comadrejas no curan** (dueño: ¿por qué iba a curar una comadreja?). En la leyenda la tercera lleva un tarro de ungüento, pero en el juego nadie lo sabría. Ahora levanta polvo o nieve suelta y no se ve de dónde salen las otras dos.
-- **De dónde salen:** el escarabajo pelotero, la garza (martinete), el sapo corredor de las marismas, el chotacabras al que le brillan los ojos en los caminos y el gusano de hielo de los glaciares son de verdad y viven de noche. Las tres comadrejas son una leyenda japonesa, las *kamaitachi*.
+- **La comadreja, sencilla** (dueño): todas iguales. Corre a tu alrededor cada vez más cerca y, al cerrar la vuelta, corta. Las tres de la leyenda son una cacería (abajo).
+- **De dónde salen:** el escarabajo pelotero, la garza (martinete), el sapo corredor de las marismas, el chotacabras al que le brillan los ojos en los caminos y el gusano de hielo de los glaciares son de verdad y viven de noche.
 - **Lo que son:** piedra en la cantera, fuego en la ceniza, agua en la marisma, viento en el Risco y hielo en Aguaescarcha.
 - **Repasado:** en el Risco iba un búho, pero el bosque de la horca ya tiene el suyo. El chotacabras nunca se pone a menos de cinco casillas de un borde. La araña no teje en los cinco árboles que suenan.
 - **Al anochecer** llegan poco a poco y al amanecer se van. De día quedan rastros: los murciélagos colgados del foso como losas, algún hilo a medio derretir.
 - **Sustituyen** a las criaturas de día que hoy salen más de noche (`DaytimeData.NIGHT_OUT`). La Loma Solana y el Peñasco de la Horca se quedan como están hasta que se rehagan.
 - **Dan** lo mismo que las de día de su fuerza y tienen su página en el bestiario.
+
+## La cacería: las tres hoces
+
+Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*kamaitachi*: una tira, otra corta y otra cura, y el corte ni sangra ni duele) son una caza del gremio, no la criatura común. En el bestiario, una frase alude a la leyenda. **El resto es propuesta de Claude.**
+
+- **Papel de rango C,** 120 coronas, 80 si acaba bien. Gente que cruza el Risco de noche llega con un corte limpio en la pierna que no sangra y huele a hierbas.
+- **El rastro,** cuatro cosas: una bota cortada sin una gota de sangre, huellas de tres en fila, un pegote de ungüento en una piedra y una cabaña con tarros vacíos y una cama hecha.
+- **Qué les ha pasado:** una curandera que vivía sola en la montaña las crio de pequeñas. Murió este invierno; en La Calma creen que bajó al valle, como cada año. La tercera lleva su tarro al cuello y hace lo que le vio hacer; las otras cortan para que tenga a quién curar.
+- **Salen solo de noche.** De día se sigue el rastro, y en el claro de los viajeros se espera.
+- **La pelea:** 55 de vida cada una (la Sorda tiene 150). La primera te tira (4), la segunda corta (14) y la tercera cura a las otras un 15 % cada 6 segundos. Si le das mientras cura, se le corta. El viento le quita el tarro un rato.
+- **Los dos finales:** matarlas; o, cuando la tercera se te acerca con el tarro, quedarte quieto y dejarte curar. Entonces paran, y desde esa noche siguen a quien pasa herido y lo curan. Al gremio le llevas el tarro vacío como prueba.
+- **La frase del bestiario:** «En una tierra muy al este cuentan lo mismo: una tira, otra corta y otra cura, tan deprisa que lo tomas por el viento».

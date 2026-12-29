@@ -12,7 +12,8 @@ Lámina de lo que hace cada una: `criaturas-noche.jpg`. Primero, bocetos para qu
 | 4 | Polilla de fuego | 0,8 | volar, sacudir las alas, dar vueltas a una luz | 2 dibujos de alas |
 | 5 | Garza nocturna | 1,3 | quieta a una pata, andar, echar el cuello atrás, lanzar el pico, echar a volar | |
 | 6 | Sapo corredor | 0,5 | **correr, no saltar** (así van los de verdad), hinchar la garganta en 3 tamaños, cantar, callarse encogido | 3 tonos de piel |
-| 7 | Comadreja de hoz | 0,9 | correr, saltar, la zancadilla, el corte, girar sobre sí misma | 3 pelajes; la hoz es de hueso y le sale de la pata delantera |
+| 7 | Comadreja de viento | 0,9 | correr en curva, saltar, el corte de paso | 3 pelajes |
+| 7b | Las tres hoces (cacería) | 1,3 | lo de la 7; además, la primera la zancadilla, la segunda el corte con una hoz de hueso en la pata, la tercera destapar el tarro y untar | tres pelajes distintos y más viejos; el tarro al cuello, aparte |
 | 8 | Chotacabras | 0,7; volando, 1,2 | tumbado con los ojos cerrados y abiertos, reventar hacia arriba, volar, posarse | |
 | 9 | Gusano de hielo | 0,5 de grueso, asoma 0,8 | asomar, buscar, morder, esconderse, derretirse con el sol | el agujero en el hielo |
 | 10 | Araña de escarcha | 1,4 con patas | andar, tejer, morder, quieta en el hilo | hilo como tira que se alarga, sus dos anclajes, el hilo roto y a medio derretir |
