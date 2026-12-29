@@ -18,7 +18,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 |---|---|---|---|
 | **Fuego** | Salta dejando una mecha encendida en el suelo. Donde acaba, estalla. | 45 a cada uno, y el estallido 90, más 20 por salto. | Le da y le estalla encima. |
 | **Agua** | Una ola que golpea a uno y lo empuja hasta el siguiente, y a los dos hasta el tercero. Acaban en un montón. | 55 a cada uno, y 30 al chocar juntos. | Lo empuja hacia atrás, y contra una pared se estrella. |
-| **Tierra** | Un pedrusco que se parte con cada golpe: uno, dos, cuatro trozos. | 110 el primero, 60 los dos siguientes, 30 los demás. | Se lleva los 110, y los trozos salen volando. |
+| **Tierra** | Un pedrusco que se parte con cada golpe: uno, dos, cuatro trozos. | 110 el primero, 60 los dos siguientes, 30 los demás. | Se lleva los 110, se parte en dos, y las dos piedras se quedan un rato (dueño, 29 de diciembre; abajo). |
 | **Viento** | Un bumerán: vuelve a tu mano. Si lo coges a tiempo, sale otra vez gratis. | 45 a cada uno al pasar. Hasta tres vueltas. | Va y viene: hasta tres golpes. |
 | **Relámpago** | El que más salta: ocho veces, y puede volver a uno que ya tocó. | 45 por salto, tres como mucho al mismo. | Una descarga de 100. |
 | **Acero** | Una cadena de verdad, que se les clava. Vuelves a pulsar, tiras y se la arrancas. | 40 al clavarse, y 70 al arrancarla. | Se le enrolla entera: 40, y 110 al tirar. |
@@ -29,6 +29,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 
 ## Lo que hay que vigilar
 
+- **Tierra con uno solo** (dueño, 29 de diciembre: que se parta en dos piedras que se queden; no paran hechizos y sirven para lanzar a alguien contra ellas). **Números de Claude, por aprobar:** una casilla cada una, bajas, a casilla y media de su borde por detrás, tan juntas que no se cuela entre ellas. Duran seis segundos, dos como mucho en total. Choque de roca (`choques.md`), y se rompe solo la que recibe el golpe. Al caer no hacen daño.
 - **Viento, cogerlo a tiempo:** pulsar otra vez cuando llega a ti, con un margen generoso para el mando. Si no lo coges, se deshace y no pierdes nada. Es la misma tecla: no puede salir otra cadena mientras vuela.
 - **Acero, tirar:** la cadena aguanta clavada tres segundos; si no tiras, se arranca sola y hace la mitad. El libro se cierra de golpe al tirar. No los mueve ni los sujeta: el acero es daño.
 - **Arena y el hierro de marcar** (artefacto) se parecen. El hierro dura ocho segundos con dos criaturas; esto es **un solo golpe** de cada una. A los jefes los hace fallar, no pegar a otro.
