@@ -88,6 +88,8 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **Cogerlo vivo:** cansar o encerrar a una criatura y devolverla a su sitio. Si muere, no cobras.
 - **Buscar a alguien:** dos o tres personas más, aparte de Corwen.
 
+**Pagan según cómo salga solo donde se te confía algo** (aprobado por el dueño, 29 de diciembre): el carro, por la carga que llega; la guardia, por lo que has salvado; cogerlo vivo, entera si llega sano, algo menos si llega malherido y nada si muere. Limpiar un sitio y buscar a alguien siguen pagando fijo.
+
 **Rangos D, C, B, A y S** (dueño, 25 de diciembre), con una chapa que se lleva a la vista. No se sube solo por cantidad: cada ascenso es una misión de sello rojo, a la que se va acompañado.
 
 **Los otros aventureros** son un reparto fijo, no figurantes. Cogen encargos del tablón, te los encuentras fuera, a veces se te adelantan y a veces hay que sacarlos de un lío. **Son con quienes formas tu grupo** (propuesta); los seis entre los que eliges, y quiénes son los Sin Tumba, el grupo famoso de la casa, están en `gremios-historias.md`.
