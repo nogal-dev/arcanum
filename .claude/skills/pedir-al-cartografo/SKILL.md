@@ -39,10 +39,10 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 |---|---|
 | Qué es | Un animal, máquina u objeto que se reconozca, y lo raro que tiene: «un tejón ancho y bajo con una plancha curva a la espalda» |
 | Aspecto | Forma del cuerpo, colores, materiales, gastado o nuevo, y **qué se ve desde arriba,** que es como se juega |
-| Tamaño | En casillas, con la medida que manda: de largo, de ala a ala, de ancho |
+| Tamaño | En casillas, con la medida que manda (de largo, de ala a ala) **y la otra.** Si solo asoma una parte, qué lleva la que se ve |
 | Ataque | Aviso, golpe y después, en segundos |
-| Posturas | Una por cada cosa que hace, también la de quedar vendida |
-| Piezas sueltas | Lo que se mueve, se cae, se lanza o brilla por su cuenta |
+| Posturas | Una por cada cosa que hace, también la de quedar vendida, y si en cada una está quieto o anda |
+| Piezas sueltas | Lo que se mueve, se cae, se lanza o brilla por su cuenta, y si gira ello solo o el bicho entero. Si son varias distintas, se describen todas |
 | Variantes | Si van en grupo, dos o tres, para que no parezcan la misma |
 | Vida y daño | Para empezar, comparados con una que ya esté en el juego |
 

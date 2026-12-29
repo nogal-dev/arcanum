@@ -55,7 +55,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 | Tejón de plancha | Acero y escudo | 1,4 | 100 | 16 | Madrigueras bajo las planchas, de uno en uno o en pareja |
 | Hormiga león de virutas | Acero y trampa | 1,2 ella; el embudo, 4 de ancho | 80 | 18 | Montones de virutas al borde de la chatarra |
 | Caracol de caldera | Vapor y canalización | 1,3 | 70 | 9 cada medio segundo | Los charcos calientes de los surcos |
-| Quitapiedras | Acero y ola | 2 de ancho | 150 | 20 | Dentro de la franja, uno por cada surco |
+| Quitapiedras | Acero y ola | 2 de ancho, 2,4 de largo | 150 | 20 | Dentro de la franja, uno por cada surco |
 | **Carnero de vaho** | Vapor y aura | 1,6 de largo | 90 | 14 la embestida, 4 cada medio segundo la nube | Tumbados en los surcos calientes, de dos en dos o de tres en tres |
 | **Lombriz de aros** (la pesada) | Acero y órbita; vapor y trampa | 9 de largo y 1,2 de grueso; asoma 4 | 260 | 16 los aros, 20 el chorro | Bajo los surcos, sola; cuatro en el valle |
 
@@ -74,7 +74,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 **Los finales las mueven de sitio, nunca las quitan del juego** (cada una lo dice abajo). Si la ciudad se instala en la costa del vapor, es allí donde hay más de todas.
 
 ### Urraca de tuercas
-- **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico o en las patas, una tuerca del tamaño de un puño.
+- **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico, asomando por delante para que se vea desde arriba, una tuerca del tamaño de un puño.
 - **Ataque:** coge una tuerca del suelo, sube, la aguanta 0,7 segundos con las alas abiertas y la suelta de una sacudida hacia ti. La tuerca se queda en el suelo.
 - **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por otra. Ese es tu momento.
 - **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento. La tuerca, aparte. Dos o tres versiones, con las chapas en sitios distintos, porque van en grupo.
@@ -93,10 +93,10 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 ### Caracol de caldera
 - **Aspecto:** un caracol gris rosado y húmedo que vive en un trozo de caldera: una bola de cobre verdoso con remaches, una válvula arriba y un tubo doblado que asoma por encima de la cabeza. Deja un rastro mojado que humea.
-- **Ataque:** se para, la válvula tiembla y silba durante un segundo, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti.
+- **Ataque:** se para, la válvula tiembla y silba durante un segundo, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti. **Gira solo el tubo,** sobre la caldera; el caracol no se mueve del sitio.
 - **Cómo se pelea:** gira más despacio de lo que tú andas, así que le das la vuelta. Cada chorro lo deja vacío, y tiene que volver a beber a un charco. Si le hielas el charco, no hay más.
 - **Avisa de la ciudad:** nota el temblor antes que nadie y, como es lento, sale antes. **Si ves a los caracoles irse de los surcos, viene la ciudad,** y aún no ha sonado la campana.
-- **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo. La válvula, aparte. Dos calderas distintas.
+- **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo. La válvula y el tubo, cada uno aparte. Dos calderas distintas.
 
 ### Quitapiedras
 - **Aspecto:** una máquina de la ciudad, no un animal. Una cuña de hierro como la de delante de una locomotora, con dientes abajo, montada en dos orugas pequeñas. Encima, un cuerpo de barril con remaches y un solo farol amarillo que gira para mirar. Abollada y con barro. Sin brazos ni cara.
@@ -111,12 +111,12 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **La nube (el aura):** una nube de vapor de casilla y media a su alrededor, que va con él. Dentro te quemas, y a él casi no se le ve: solo los cuernos. Si van varios, las nubes se juntan y no sabes dónde está cada uno.
 - **El ataque:** golpea el suelo dos veces con la pata (0,8 segundos) y embiste cinco casillas en línea recta. **Sale tan deprisa que deja la nube atrás.**
 - **Cómo se pelea:** después de embestir va sin nube, seco y mareado, y tarda tres segundos en volver a echarla. Ese es el momento. El viento se la quita antes. El hielo le hiela la lana: anda despacio y no hay nube hasta que se le deshace. El fuego la hace más grande.
-- **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco, con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
+- **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco (quieto y andando a tumbos), con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
 - **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda. Solo les pasa a los de este valle.
 
 ### Lombriz de aros
 - **De dónde sale:** una lombriz de tierra que se alimenta de la grasa que la ciudad gotea en los surcos. De pequeña se metía por los tubos tirados; creció, y se le quedaron puestos los aros. Por dentro está llena del agua caliente que traga.
-- **Aspecto:** cuerpo de lombriz, rosa oscuro, húmedo y con brillo de grasa negra, con sus anillos marcados. Encajados a lo largo, siete aros de hierro distintos: uno con remaches, uno de tubería de cobre, uno dentado, uno oxidado. Entre aro y aro la carne abulta. Cabeza sin ojos, en punta roma, con una boca redonda que echa un hilo de vapor. Desde arriba se ve media lombriz en arco saliendo de un agujero de tierra removida.
+- **Aspecto:** cuerpo de lombriz, rosa oscuro, húmedo y con brillo de grasa negra, con sus anillos marcados. Encajados en las cuatro casillas que asoman, siete aros de hierro distintos: uno con remaches, uno de tubería de cobre, uno dentado, uno oxidado, un fleje de tonel, una llanta de rueda con medio radio roto y uno con un trozo de cadena colgando. Lo que queda bajo tierra no lleva ninguno, y no se ve nunca. Entre aro y aro la carne abulta. Cabeza sin ojos, en punta roma, con una boca redonda que echa un hilo de vapor. Desde arriba se ve media lombriz en arco saliendo de un agujero de tierra removida.
 - **Ataque de acero, los aros:** se retuerce (un segundo; chirrían) y los aros se le sueltan y giran tumbados a su alrededor, a tres casillas, durante tres segundos. Luego vuelven y se le encajan.
 - **Ataque de vapor, los agujeros:** se hunde y va dejando tres agujeros, el último debajo de ti. Cada uno silba, y a los 1,2 segundos revienta en un chorro que te lanza hacia arriba. Después sale por uno de ellos.
 - **Cómo se pelea:**
