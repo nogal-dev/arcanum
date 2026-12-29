@@ -85,6 +85,7 @@ final bridge: hay puente para siempre, y la gente lo usa.
 > sitio:calma | antes de acabarla | se puede llegar conjurando un paso, pero Wren te manda volver al otro lado a por la cometa | world/kite.gd ~ T(KiteWords.O_NORTH), [{"label": T(KiteWords.Q_KITE)
 > mision:sled | al acabar | se abre | world/sled.gd ~ static func _free() -> bool: return Kite.done()
 > mision:storm | con puente y el campo de Wenna salvado | puede subir ella misma a la mesa | world/storm.gd ~ field.state != "lost" and Kite.done()
+> problema:fraying | con el puente puesto | puede pasar | docs/problemas.md ~ Hace falta el puente de «La cometa»
 
 [mision:nest] El nido
 estado: hecha

@@ -1,0 +1,49 @@
+# Los problemas nuevos (docs/problemas.md): aprobados, sin construir. Los identificadores son provisionales, hasta que estén en el juego.
+
+[problema:wellman] El pocero
+estado: aprobada
+que: Ebbe: un pozo se le cae encima.
+sitio: zona:cinder
+doc: docs/problemas.md
+
+[problema:tidefisher] Sube la marea
+estado: aprobada
+que: Gunnar: el agua lo rodea en el barro.
+sitio: zona:marsh
+doc: docs/problemas.md
+
+[problema:snowslide] Bajo la nieve
+estado: aprobada
+que: Sigrun: un alud la entierra viva; golpea desde dentro.
+sitio: zona:rime
+doc: docs/problemas.md
+
+[problema:fraying] El puente que cede
+estado: aprobada
+que: Ralf: su mula se planta en medio y la cuerda se deshila.
+sitio: zona:crag
+doc: docs/problemas.md
+
+[problema:runaway] El carro sin freno
+estado: aprobada
+que: Hanne: baja cargado de piedra hacia la gente.
+sitio: zona:quarry
+doc: docs/problemas.md
+
+[problema:drygrass] Hierba seca
+estado: aprobada
+que: Dunja: una línea de fuego avanza hacia sus almiares.
+sitio: zona:crag
+doc: docs/problemas.md
+
+[problema:headon] De frente
+estado: aprobada
+que: Ivar y Dorit: dos hermanos en un puente estrecho, y ninguno recula.
+sitio: zona:cinder
+doc: docs/problemas.md
+
+[problema:holdup] El asalto
+estado: aprobada
+que: Crispin: dos forajidos lo paran; les vendió una cura falsa.
+sitio: zona:marsh
+doc: docs/problemas.md

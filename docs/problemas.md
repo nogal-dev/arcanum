@@ -1,6 +1,6 @@
 # Los problemas: nuevos, y que vuelvan
 
-**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Aprobados por el dueño los ocho nuevos y la manera de volver, con sus cambios (abajo).** Las variaciones, propuesta. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
+**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Aprobados por el dueño los ocho nuevos y la manera de volver, con sus cambios (abajo).** También las variaciones, con sus correcciones; qué elementos sirven en cada una lo deja a Claude. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
 
 ![Los ocho nuevos](problemas-nuevos.jpg)
 ![Los que vuelven](problemas-vuelven.jpg)
@@ -55,9 +55,9 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
 - **Lo que da:** maestría, menos que la primera vez, y unas monedas fijas si las tienen. Se puede decir que no. Se puede cobrar antes de ayudar, y corre la voz.
 - **Alguno vuelve:** a uno de cada varios te lo encuentras otra vez, según lo que hiciste. Es de donde pueden salir vecinos para tu pueblo.
 
-## Las variaciones (propuesta)
+## Las variaciones (aprobadas, 29 de diciembre)
 
-Al dueño le gusta la idea; pide pensarlas bien y ponerlas solo donde tengan sentido.
+**Regla del dueño: en una variación, lo mejor nunca es lo que ya era lo mejor.** Puede seguir ayudando, pero si basta con repetir lo aprendido no hay variación. Se repasaron las 28 con esa regla.
 
 ![Las variaciones](problemas-variaciones.jpg)
 
@@ -66,3 +66,5 @@ Al dueño le gusta la idea; pide pensarlas bien y ponerlas solo donde tengan sen
 - **La mitad de las veces, sin variación,** para que lo aprendido también sirva tal cual.
 - **La primera vez de cada tipo, nunca:** primero se aprende la regla y luego se cambia.
 - **En «Dos chavales con hambre» nadie puede morir:** si los asustas o les das, salen corriendo.
+- **«Nieve del invierno pasado»** (del dueño: bajo nieve vieja no puede haber nadie vivo): un solo montón, sin golpes y sin prisa por él. Un hombre busca a su hermano para enterrarlo; del hielo asoma un bastón. Quien corre peligro es el vivo, que lleva horas ahí y se está helando. *(Que sea el hermano es propuesta de Claude.)*
+- **En «El carretero está debajo»,** la tierra lo aplasta porque empuja por un lado: el carro se ladea y carga el peso en el otro, que es donde está él.

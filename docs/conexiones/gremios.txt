@@ -373,6 +373,7 @@ que: El jefe, un bandido, un asesino, un arquero y un sectario. Roto, queda vac�
 > zona:marsh | siempre | está ahí | data/bandit_data.gd ~ "marsh": {"id": "marsh", "name": "The reed camp"
 > mision:reeds | si ya lo habías roto | esa noche hay menos | world/reed_night.gd ~ if not d.few or q.get("four", false): _put(q, lv, d.few)
 > mision:reeds | si les caes bien | el jefe te deja llevarte a uno | world/reed_night.gd ~ if Bandits.friendly(ReedData.ZONE) and w.get("given", "") != id and not seen():
+> problema:holdup | si les caes bien | puedes mediar | docs/problemas.md ~ cuenta lo que piensan de ti los forajidos
 
 [criatura:bandit] Bandido
 estado: hecha
