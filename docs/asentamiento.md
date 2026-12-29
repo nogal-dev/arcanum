@@ -220,6 +220,25 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 - **En el pueblo oscuro no te la regalan.** La cantera ya tiene previsto un final en el que te quedas con la parte del jefe de los bandidos (`zona-cantera.md`): esa sería su piedra.
 - **La madera hace falta la primera.** Al principio se puede tirar de lo que dejaron los forajidos: las chabolas que se desmontan, sus empalizadas y sus carros. Los leñadores están en la linde del bosque de la ciudad de la planta (`ciudades.md`), y acabe como acabe su conflicto hay madera (dueño, 26 de diciembre). **No hace falta antes** (dueño): el pueblo llega con el tercer rango de una torre, y para eso ya has estado en la capital. El bosque está hacia el este de la capital, así que lo conocerás ya, o alguien te lo dirá: «los leñadores que cortan al este podrían ayudarte».
 
+#### Dos sitios para cada cosa
+
+**Del dueño (29 de diciembre):** cada suministro se puede conseguir al menos en dos sitios, si tiene sentido: uno lógico y otro más perdido, para quien llegue antes a ese. Uno puede ser una misión y el otro, solo pagar a alguien. Quien no encuentre ninguno tiene los rumores. **Cuáles, propuesta de Claude, por aprobar:**
+
+![De dónde llega cada cosa](suministros.jpg)
+
+| | Luz | Luz, el otro | Oscuro | Oscuro, el otro |
+|---|---|---|---|---|
+| **Piedra** | La cantera, cuando vuelve a trabajar (ya se juega) | Los enanos de Tierra, pagando: les sobra de excavar | La cantera, la parte del jefe de los forajidos | La cuadrilla de huesos del nigromante, por un favor |
+| **Madera** | Los leñadores del este | Sten, el carbonero (`zona-cuestas.md`), pagando: ya corta pinos | Los leñadores, de noche por el río, pagando | Lisle, por un trato: vigas de barcos hundidos (su misión ya se juega) |
+| **Hierro** | El mercado de Tierra, con una misión por pensar | Un chatarrero en las tierras del acero, pagando: recoge lo que suelta la ciudad | La Hermandad del Nudo: un carro que no llega | El mismo chatarrero |
+| **Comida** | Las granjas del trigo, si esa noche come el pueblo o comen todos (`zona-alto-misiones.md`) | Wenna, si salvaste su granja (ya se juega) | Lambert, si le hiciste rico | Wulf, pagando: caza del bosque del rey |
+
+- **Si no tienes ninguno,** un rumor habla de uno solo de los dos, el que pille más cerca.
+- **Si tienes los dos,** eliges de quién, y cambia cómo se ve el pueblo (piedra gris o rojiza). Nunca es mejor uno.
+- **Si pierdes los dos,** Odo, o el perista en el oscuro, lo trae igual, y cada obra cuesta la mitad más. Nadie se queda atascado.
+- **Lo que se paga,** se paga una vez: 100 coronas (propuesta).
+- **Más tarde, otro hierro para la luz:** cuando vuelva a encenderse la Forja (`zona-hollowmere.md`).
+
 ### Lo que haces tú (idea del dueño, 24 de diciembre)
 
 **Decidido por él: explorar más no te da algo que otros no puedan tener, te lo hace más tuyo.** Todo se puede conseguir. Pero si eres del gremio que sabe hacerlo, lo haces tú y lo personalizas.
