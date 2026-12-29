@@ -48,7 +48,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **No te dice dónde están: te da un dibujo.** De cada uno, el gerente guarda la última hoja que mandó, un trozo de mapa sin nombre ni explicación. Tienes que reconocer el sitio porque has estado allí, y eso premia conocer el mundo. Al llegar, encuentras sus marcas de tiza y las sigues.
 
-**Cada uno tiene un motivo para no haber vuelto.** Unos seis, repartidos. Ideas:
+**Cada uno tiene un motivo para no haber vuelto.** Nueve, repartidos; los del salar y el bosque de los elfos, por contar. Ideas:
 
 - **Marisma:** quiere dibujar una costa que cambia con cada marea, y no termina nunca.
 - **Stormcrag:** cuelga de una pared con una cuerda, porque desde abajo no se ve bien.
@@ -69,14 +69,30 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 - **Vienen los cartógrafos que has encontrado** y cada uno pone su trozo, como un puzle. Los de quienes no has encontrado se quedan en blanco.
 - **Tú puedes haber estado ahí y no haber dado con ellos.** «Pero si yo he pasado por ahí». «¿Y no has visto a tal? Pues sin él no podemos acabar el mapa». Así sabes dónde te queda algo por encontrar, y el juego no te manda a buscarlo.
-- **De Claude, por aprobar:**
+- **Los que han venido hablan de los que faltan,** y lo que cuentan te acerca sin decirte el sitio (dueño): una manía, un sueño, algo que siempre quiso ver. Da para pensar en una zona y en qué clase de rincón mirar, nunca «búscalo en tal casa». Las frases, abajo.
+- **De Claude, aprobado por el dueño:**
   - **Las sillas.** Hay una por cada uno. Las de quienes faltan están vacías, con una tarjeta y su nombre. La tuya no estaba puesta, porque nadie sabía que tu trozo faltaba.
-  - **Quien los conoce, habla de ellos:** «A esta le prometí un compás». Nadie dice dónde están, y cada uno suelta algo de cómo es.
   - **La fiesta se hace igual,** aunque solo hayas encontrado a uno: tres personas en una mesa enorme.
   - **El mapa se queda colgado en la oficina, con sus huecos.** Cada cartógrafo que encuentres después llega, pone su trozo y se sienta en su silla. La recompensa va por trozos.
   - **Al poner el último,** la segunda fiesta, la de verdad, en la calle.
   - **La hoja que guarda el gerente** de cada uno solo te la da si se la pides. Es la segunda ayuda, para quien se atasque.
   - **Siempre se puede acabar:** de quien ha muerto se trae su último mapa, y la zona de debajo del volcán, si no la dibuja él, la dibujas tú.
+
+**Lo que dicen de cada uno** (de Claude, por aprobar; los dos últimos salen de los ejemplos del dueño). Lo dice quien esté sentado; si solo hay uno, lo que falte lo cuenta el gerente.
+
+| Quién falta | Lo que dicen | Lo que te hace pensar |
+|---|---|---|
+| Marisma | «Le dijeron que hay costas que no se pueden dibujar, y se lo tomó como una apuesta» | Una costa que cambia: las mareas |
+| Risco del Vendaval | «Nunca quiso mirar un monte desde abajo. Dice que duerme mejor con los pies colgando» | Lo alto, y en una pared |
+| Cantera | «Para él, el mundo empieza donde se acaba la luz» | Bajo tierra |
+| Risco de la Horca | «Me escribió que allí no hay nada que ver. Y nadie manda una carta para decir eso» | Un sitio que alguien quiere tapar |
+| Ciudad de acero y vapor | «Odia andar. Decía que un día sería su casa la que anduviera por él» | La fortaleza |
+| Quien se ha perdido | «En los cruces tira siempre a la izquierda. Siempre. No le digas que te lo he contado» | Seguir un camino como lo haría él |
+| La que murió | «Quería ver dónde nacen los ríos. Escribía cada mes, y hace dos años que no» | Las montañas del hielo |
+| El salar, en el norte | «Le contaron que hay un sitio donde se anda por encima del cielo. Se fue con lo puesto» | La sal mojada, que hace de espejo. No se dice «salinas»: también las hay en la marisma |
+| El bosque de los elfos | «De niño se subía a los árboles para no ir a cenar. Decía que un día no bajaría» | El bosque, y mirar hacia arriba |
+
+Con esos dos son nueve, y contigo diez.
 
 **El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
