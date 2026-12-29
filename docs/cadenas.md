@@ -39,6 +39,15 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 - **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
 - **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.
 
+## Los dibujos
+
+Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con sus iconos. Están en `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\cadenas\`, empezando por `LEEME.md`; los GIF son la referencia del movimiento. Si un tiempo no cuadra, manda este documento: en los GIF, la segunda piedra se deshace antes de los seis segundos y el hilo de luz contra uno solo dura menos de tres. Lo que añaden, del dueño:
+
+- **Agua:** en suelo abierto se apaga de atrás hacia delante, sin estrecharse, en medio segundo. Contra una pared se aplasta, corre pegada a ella hacia los dos lados y se escurre.
+- **Viento:** tiene que parecer aire, no metal: medio transparente, sin borde negro, tajos ni chispas.
+- **Luz:** lo que vuela es una estrella que gira despacio, y tú tienes el mismo círculo que los enemigos, clavado donde lanzaste.
+- **Tierra:** las dos piedras son mitades distintas, con la cara del corte plana y más clara.
+
 ## Nombres
 
 Elegidos por el dueño el 28 de diciembre.
