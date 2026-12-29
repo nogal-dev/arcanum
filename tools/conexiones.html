@@ -1,0 +1,24 @@
+<!doctype html><html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width"><title>Arcanum: qué conecta con qué</title>
+<style>
+body{margin:0;background:#17161c;color:#e9e4da;font:17px/1.5 Segoe UI,system-ui,sans-serif}main{max-width:900px;margin:auto;padding:24px 18px 80px}
+input{width:100%;box-sizing:border-box;padding:13px 16px;font:inherit;font-size:20px;background:#24222b;color:inherit;border:2px solid #57506a;border-radius:8px}
+input:focus{outline:0;border-color:#e0b65a}h1{margin:24px 0 2px;font-size:30px}h2{font-size:18px;margin:26px 0 6px;color:#e0b65a}
+a{color:#9fd0f5;cursor:pointer;text-decoration:none}a:hover,a:focus{text-decoration:underline}.k{color:#a9a2b5;font-size:15px}
+.l{padding:9px 0;border-top:1px solid #302d39}.l b{font-weight:600}.no{color:#f0a070}.list{columns:2;margin-top:18px}.list div{break-inside:avoid;padding:2px 0}@media(max-width:600px){.list{columns:1}}
+</style><main><input id="q" placeholder="Busca a alguien, una misión, un objeto…" autofocus><div id="o"></div></main><script>
+const D=/*DATOS*/null,A=D.all,$=i=>document.getElementById(i),P=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
+E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
+K={mision:'Misión',zona:'Zona',persona:'Persona',artefacto:'Artefacto',tesoro:'Tesoro',problema:'Problema',rumor:'Rumor',encargo:'Encargo',sello:'Sello',criatura:'Criatura',sitio:'Sitio'},
+kind=i=>K[i.split(':')[0]]||'',link=i=>A[i]?`<a href="#${i}">${E(A[i].name)}</a>`:`<span class="no">${E(i)}</span> <span class="k">sin ficha todavía</span>`,
+row=(i,w,t)=>`<div class="l"><b>${link(i)}</b> <span class="k">${kind(i)}</span><br>${w&&w!='siempre'?`<span class="k">${E(w[0].toUpperCase()+w.slice(1))}:</span> `:''}${E(t)}</div>`;
+function list(q){const p=P(q),h=Object.values(A).filter(i=>P(i.name+' '+i.id+' '+(i.que||'')).includes(p)).sort((a,b)=>P(b.name).includes(p)-P(a.name).includes(p)||a.name.localeCompare(b.name));
+const w=q?D.falta.filter(i=>i.includes(p)):[];
+$('o').innerHTML=`<div class="list">${h.map(i=>`<div>${link(i.id)} <span class="k">${kind(i.id)}</span></div>`).join('')}</div>`+(w.length?`<h2>En el juego, sin ficha todavía</h2><p>${w.map(E).join(', ')}</p>`:h.length?'':'<p>No hay nada apuntado con eso.</p>')}
+function show(id){const i=A[id];if(!i)return list('');const go=i.links.filter(l=>!l.own),own=i.links.filter(l=>l.own),come=Object.values(A).flatMap(o=>o.links.filter(l=>l.to==id).map(l=>({...l,from:o.id})));
+$('o').innerHTML=`<h1>${E(i.name)}</h1><span class="k">${kind(id)} · ${i.estado=='hecha'?'ya se juega':i.estado=='idea'?'solo idea':'aprobada, sin hacer'}</span>${i.que?`<p>${E(i.que)}</p>`:''}`+
+own.map(l=>`<div><span class="k">${l.own=='da'?'La da':'Está en'}</span> ${link(l.to)}</div>`).join('')+
+(i.ends.length?'<h2>Cómo puede acabar</h2>'+i.ends.map(e=>`<div class="l">${E(e[1][0].toUpperCase()+e[1].slice(1))}</div>`).join(''):'')+
+(go.length?'<h2>Lo que cambia</h2>'+go.map(l=>row(l.to,l.when,l.what)).join(''):'')+(come.length?'<h2>Lo que le llega de otras cosas</h2>'+come.map(l=>row(l.from,l.own?'':l.when,l.own?l.what2:l.what)).join(''):'');scrollTo(0,0)}
+const go=()=>{const h=decodeURIComponent(location.hash.slice(1));if(h){$('q').value='';show(h)}else list($('q').value)};
+$('q').oninput=()=>{try{history.replaceState(0,'','#')}catch{}list($('q').value)};onhashchange=go;go();
+</script></html>

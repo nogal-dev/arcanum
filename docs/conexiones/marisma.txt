@@ -1,0 +1,368 @@
+# La marisma (Saltmarsh). Cómo se escribe está en docs/conexiones/LEEME.md
+# > destino | condición | qué pasa | prueba (archivo ~ trozo de código, o un documento si aún no está hecho)
+
+[zona:marsh] La marisma
+estado: hecha
+que: Segunda zona alrededor de Hollowmere, junto al mar. La marea sube y baja sola; tres campanas la cambian de golpe.
+doc: docs/zona-marisma.md, docs/zona-marisma-misiones.md
+> zona:rime | siempre | por su camino del oeste se llega a Rimewater | data/world_data.gd ~ "to":"rime","tx":9500
+> zona:gallows | siempre | el camino escondido por los juncos | data/world_data.gd ~ "to":"gallows","tx":1152,"ty":90
+> zona:archive1 | con la marea grande pasada | se entra por la ventana del anillo de hielo | world/surge.gd ~ static func due() -> bool:
+
+[zona:seacave] La cueva del mar
+estado: hecha
+que: Bajo la colina de Halla, con una marea propia más corta. El bufadero te saca por arriba.
+> zona:marsh | siempre | se entra al pie del acantilado con la marea baja | data/hermit_data.gd ~ const ZONE := "marsh"
+
+[sello:tides] El Archivo Ahogado, acabado
+estado: hecha
+que: Sale al vencer al Archivista. El agua de la marisma baja para siempre.
+> zona:marsh | con el sello | la marea queda baja para siempre | world/tide.gd ~ TideData.AFTER if Save.d.seals.has("tides")
+> mision:surge | si acabas el Archivo antes | no hay marea grande, y Sanna te da igual el segundo gancho | world/surge.gd ~ static func owed()
+> mision:surge | con el sello | las casas hundidas salen del agua | world/surge.gd ~ static func houses() -> int: return 0 if not _is() or Save.d.seals.has("tides")
+> mision:knell | con el sello | la campana no se remolca: va en carro | world/knell.gd ~ static func dry() -> bool: return Save.d.seals.has("tides")
+> mision:hermit | con el sello | el casco está en otro sitio, en el canal | world/hermit.gd ~ HermitData.HULL_AFTER if Surge.state()
+
+[problema:cartmud] El carro de Corbin en el barro
+estado: hecha
+> persona:corbin | si lo salvas | te debe una | world/sinking.gd ~ Troubles.state("cartmud")
+> mision:sinking | si lo salvas | Sanna te abre la puerta; si no, habla por la rendija | world/sinking.gd ~ static func behind
+> mision:beacon | si lo salvas | Corbin puede esconderse en las barcas de la trampa | world/beacon.gd ~ "corbin": return Sinking.helped()
+
+[mision:sinking] El camino que se hunde
+estado: hecha
+codigo: Sinking
+que: Acompañas el carro de la sal y hay tres luces en la niebla. La que dejas para el final ya ha pasado.
+da: persona:sanna
+final yellow: la amarilla la última. Se llevan a Marl y la sal se pierde en el barro.
+final blue: la azul la última. La sal cae al canal y los tres se salvan.
+final pale: las pálidas las últimas. Perkin está en el agua: lo sacas o muere. Solo así llega la sal al barco.
+> persona:marl | amarilla la última | se lo llevan al campamento de los juncos | world/reed_night.gd ~ d.marl = not Sinking._d().marl
+> persona:perkin | pálidas la última y no llegas | muere | world/sinking.gd ~ "sinking_hand" if d.perkin else "sinking_late"
+> persona:tilde | siempre | empuja el carro con Marl | data/sinking_data.gd ~ const CREW := {"tilde"
+> mision:reeds | al acabar | se abre | world/reed_night.gd ~ Sinking.state() == "done"
+> mision:witch | al acabar | Sanna le echa la culpa a la luz azul; la calzada solo se hunde cuando el carro ha pasado | world/witch.gd ~ static func _can_go()
+> mision:beacon | si Marl sigue libre | puede ir en la trampa | world/beacon.gd ~ "marl": return Sinking._d().marl
+> mision:surge | si Marl vive | ayuda con los sacos en el dique | world/surge.gd ~ static func _marl()
+
+[mision:reeds] La noche en los juncos
+estado: hecha
+codigo: ReedNight
+que: Sacas a los atados del campamento antes de que llegue la barca. Al día siguiente, los faroles y otro tramo que se hunde.
+da: persona:sanna
+final quiet: los sacas sin que te vean. El campamento se vacía.
+final fight: los sacas peleando.
+final lost: alguno se va en la barca, vendido.
+final fire: arde el carrizal, y con él quien siga atado. Queda negro para siempre.
+final deal: el jefe te da a uno porque le caes bien.
+> persona:gil | según el final | libre, vendido o quemado | world/reed_night.gd ~ for id in got: People.add(id, "reeds_" + got[id])
+> persona:marl | si se lo llevaron | libre, vendido o quemado | world/reed_night.gd ~ if d.marl_is == "safe": Sinking._d().marl = true
+> persona:nessa | en los faroles | puede ahogarse, como Perkin, Tilde, Marl o Gil | data/reed_data.gd ~ const WALK := {
+> persona:perkin | en los faroles | puede ahogarse | data/reed_data.gd ~ "perkin": 52.0
+> persona:tilde | en los faroles | puede ahogarse | data/reed_data.gd ~ "tilde": 54.2
+> persona:lowen | si miras los juncos cortados del oeste | encuentras su barca, con la cuerda cortada y una argolla | world/reed_night.gd ~ d.lowen = "seen"
+> persona:wystan | si le cuentas lo de Lowen | se va costa arriba a buscarlo | world/reed_talk.gd ~ d.lowen = "told"
+> persona:abel | si viste los tres destellos | se lo cuentas a Sanna | world/reed_talk.gd ~ "reeds_tower"
+> mision:witch | al acabar | se abre | world/witch.gd ~ static func due() -> bool: return ReedNight.state() == "done"
+> mision:beacon | al acabar | se abre | world/beacon.gd ~ static func due() -> bool: return ReedNight.state() == "done"
+> mision:beacon | si Gil está libre | puede ir en la trampa | world/beacon.gd ~ return ReedNight._d().gil == "safe"
+> mision:surge | al acabar | hace falta para que empiece | world/surge.gd ~ ReedNight.state() == "done" and ReedNight.mode() == ""
+> mision:surge | si le contaste lo de Lowen | Wystan no está esa noche, y nadie saca a Halla | world/surge.gd ~ "wystan": return ReedNight._d().lowen != "told"
+> mision:hermit | sin encontrar la barca de Lowen | la caracola suena en la marisma | world/hermit.gd ~ "marsh": return ReedNight.state() == "done" and ReedNight._d().lowen == ""
+> sitio:lookout | si arden los juncos | se ven quemados desde el mirador | ui/front_lookout.gd ~ if ReedNight.burnt("marsh")
+
+[mision:witch] La que lo hiela
+estado: hecha
+codigo: Witch
+que: Sanna quiere que acabes con la mujer del hielo, que en verdad sujeta la calzada cada noche. También se la puede conocer antes de que nadie lo pida.
+da: persona:sanna
+final dead: la matas. Arde su casa y se hunden tres tramos de la calzada para siempre.
+final trust: se fía de ti y te dice su nombre. A Sanna le dices la verdad o que murió, o lo cuenta Wystan.
+> persona:halla | según el final | muerta, o vive en su casa con una cama para ti | world/witch.gd ~ static func absent
+> persona:wystan | si le enseñas la pipa y lo llevas a los pilotes | ve el hielo con sus ojos | world/witch.gd ~ _d().wystan = "seen"
+> persona:nessa | si le das el gorro de Perkin | sabe quién lo secó | world/witch_talk.gd ~ "witch_boycap"
+> artefacto:frostheart | si la matas | te lo llevas | world/witch.gd ~ Artifacts.give("frostheart")
+> artefacto:rope | si se fía | te la da | world/witch.gd ~ Artifacts.give("rope")
+> mision:surge | resuelta de cualquier forma | hace falta para que empiece | world/surge.gd ~ Witch.end() != ""
+> mision:surge | si Halla vive | hiela el pueblo entero; sin ella caen dos casas más | world/surge.gd ~ if Witch.end() == "trust":
+> mision:surge | si Wystan vio el hielo | salta al agua a por ella | world/surge.gd ~ static func friend()
+> mision:hermit | si se fía | Halla te avisa de lo que crece debajo | world/hermit.gd ~ if id == "halla" and Witch.end() == "trust"
+> mision:beacon | con esta a medias | la gente no comenta lo del faro | world/beacon_talk.gd ~ Witch.state() in ["asked", "tell"]
+> mision:knell | con esta a medias | la gente no comenta lo de la campana | world/knell_talk.gd ~ Witch.state() in ["asked", "tell"]
+> tesoro:letter | si se fía | puedes darle la carta de Halvard | world/rime_secrets.gd ~ People.add("halla", "rime_letter")
+> mision:q4 | si la matas o se fía | cuenta como guardiana para Tobin, aunque cojas el encargo después | world/porter.gd ~ Witch.gone(WitchData.ZONE)
+> sitio:lookout | según el final | su casa se ve encendida, a oscuras o quemada | ui/front_lookout.gd ~ static func _halla()
+
+[mision:beacon] Tres destellos
+estado: hecha
+codigo: Beacon
+que: Unos contrabandistas han echado a Abel de su faro y lo usan para guiar la barca que se lleva a la gente.
+da: persona:abel
+final out: los echas y Abel vuelve.
+final trap: los engañas con ayuda de quienes te deben algo. Alguno puede morir.
+final sold: entregas a Abel y cobras.
+final lost: cambias de idea tarde y se lo llevan.
+> persona:abel | vendido o perdido | desaparece del pueblo | world/beacon.gd ~ if id == "abel" and gone_abel(): return true
+> persona:lisle | siempre | se rinde; atado, cuenta lo del pueblo donde venden gente | world/beacon_talk.gd ~ People.add("lisle", "beacon_town")
+> persona:corbin | en la trampa | puede morir, para siempre | world/beacon.gd ~ "beacon_dead" if d.dead.has(id)
+> persona:tilde | en la trampa | puede morir, para siempre | data/beacon_data.gd ~ const HELP := ["corbin", "tilde", "marl", "gil"]
+> persona:marl | en la trampa | puede morir, para siempre | data/beacon_data.gd ~ const HELP := ["corbin", "tilde", "marl", "gil"]
+> persona:gil | en la trampa | puede morir, para siempre | data/beacon_data.gd ~ const HELP := ["corbin", "tilde", "marl", "gil"]
+> persona:sanna | después | te pregunta dónde está Abel | world/beacon_talk.gd ~ func _where
+> artefacto:glass | si Abel enciende la lámpara | te lo da | world/beacon.gd ~ Artifacts.give("glass")
+> artefacto:blind | si lo vendes | te pagan con él | world/beacon.gd ~ Artifacts.give("blind")
+> mision:surge | con el faro encendido | ves dónde está cada uno en el agua | world/surge.gd ~ if on() and w.ph == "row" and Beacon.lit()
+> mision:surge | sin Abel | no está entre los que hay que sacar | world/surge.gd ~ "abel": return not Beacon.gone_abel()
+> mision:reeds | si alguien muere en la trampa | ya no sale en ningún sitio | world/reed_night.gd ~ or Beacon.fallen(id)
+> mision:sinking | en la tarde del faro | la gente del pueblo no está en su sitio | world/sinking.gd ~ or Beacon.taken(zone.id)
+> mision:knell | en la tarde del faro | no se puede trabajar en la campana | world/knell.gd ~ if ReedNight.mode() != "" or Beacon.mode() != ""
+> mision:hermit | en la tarde del faro | nadie comenta lo del cangrejo | world/hermit.gd ~ if ReedNight.mode() != "" or Beacon.mode() != ""
+> sitio:lookout | encendido o no | se ve el haz con tu color, o los tres destellos | ui/front_lookout.gd ~ if Beacon.held()
+
+[mision:knell] La campana hundida
+estado: hecha
+codigo: Knell
+que: Sacas del barro la campana de los monjes con cuatro toneles y la marea, y decides dónde se cuelga.
+da: persona:cuthbert
+final hermitage: para los monjes. Quitan los ladrillos de la ventana.
+final village: para el pueblo. Los monjes recogen y se van.
+> persona:cuthbert | según el final | se queda o se va de la ermita | world/knell.gd ~ People.add("cuthbert", "knell_gone")
+> persona:odell | si le preguntas por la ventana | cuenta que encerraron a uno en el Archivo | world/knell_talk.gd ~ People.add("odell", "knell_truth")
+> persona:wystan | mientras la remolcas | te la pide para el pueblo | world/knell_talk.gd ~ People.add("wystan", "knell_asks")
+> artefacto:handbell | para la ermita | te la dan | world/knell.gd ~ Artifacts.give("handbell")
+> mision:reeds | esa noche | no se puede trabajar en la campana, y si Wystan se ahogó no viene a pedirla | world/knell.gd ~ not ReedNight.lost("wystan")
+> mision:surge | en la ermita | da más tiempo a la gente del agua | world/surge.gd ~ SurgeData.WARNED if Knell.end() == "hermitage"
+> mision:surge | en el pueblo | solo quedan dos personas en el agua | world/surge.gd ~ 2 if Knell.end() == "village" else 3
+
+[mision:surge] La marea grande
+estado: hecha
+codigo: Surge
+que: Una noche el mar va a por el pueblo. No se puede perder: se pierde el pueblo a trozos. Lo que hiciste antes decide quién acude.
+da: persona:sanna
+final saved: Wystan saca a Halla del agua.
+final lost: nadie se mueve, y Halla queda dentro del Archivo hasta que lo acabes.
+final dead: Halla ya estaba muerta. Caen dos casas más.
+> persona:halla | según el final | salvada por Wystan, o en el Archivo hasta que lo acabes | world/surge.gd ~ "saved" if friend() else "lost"
+> persona:wystan | si vio el hielo y está | salta a por ella | world/surge.gd ~ People.add("wystan", "surge_saved")
+> persona:nessa | si no llegas | se ahoga | data/surge_data.gd ~ const PEOPLE := ["nessa", "gil", "corbin", "abel"]
+> persona:gil | si no llegas | se ahoga | data/surge_data.gd ~ const PEOPLE := ["nessa", "gil", "corbin", "abel"]
+> persona:corbin | si no llegas | se ahoga | data/surge_data.gd ~ const PEOPLE := ["nessa", "gil", "corbin", "abel"]
+> persona:abel | con el faro apagado y si no llegas | se ahoga | world/surge.gd ~ not (id == "abel" and Beacon.lit())
+> persona:sanna | al amanecer | te da el cinturón del barquero, con el segundo gancho | world/surge.gd ~ Artifacts._d().hooks = 2
+> mision:reeds | si alguien se ahoga | ya no sale en ningún sitio | world/reed_night.gd ~ or Surge.drowned(id)
+> mision:sinking | esa noche | la gente del pueblo no está en su sitio | world/sinking.gd ~ or Surge.mode() != ""
+> mision:knell | esa noche | no se puede trabajar en la campana | world/knell.gd ~ or Surge.taken(zone.id)
+> mision:hermit | si pasa sin resolver lo del cangrejo | se lleva una casa del pueblo y ya no se le puede mudar | world/hermit.gd ~ static func _takes()
+> sitio:lookout | según las casas perdidas | faltan casas sobre pilotes | ui/front_lookout.gd ~ Surge.houses()
+
+[mision:hermit] Lo que crece ahí abajo
+estado: hecha
+codigo: Hermit
+que: En la cueva vive un cangrejo que lleva puesto medio barco y necesita algo más grande.
+da: persona:halla
+final dead: lo matas.
+final moved: le llevas la otra mitad del barco y se va al mar.
+final house: lo dejas y, tras la marea grande, se lleva una casa. Entonces solo queda matarlo.
+> persona:halla | si se fía de ti | tiene algo que decir de cada final | world/hermit.gd ~ People.add("halla", "hermit_" + d.end)
+> artefacto:shell | en su concha vieja | te la llevas | world/hermit.gd ~ Artifacts.give("shell")
+> mision:surge | con el casco a remolque | la marea grande no empieza | world/surge.gd ~ not Hermit.towing()
+> sitio:lookout | si se llevó una casa | falta una más en el pueblo | ui/front_lookout.gd ~ Hermit.worn() == "house"
+
+[sitio:lookout] El mirador del Risco
+estado: hecha
+que: Desde el puesto del vigía se ve el estado de cinco zonas de tu partida. Todo cambio grande de una zona tiene que verse desde aquí.
+> zona:crag | siempre | está en el Risco del Vendaval | ui/front_lookout.gd ~ extends FrontWitch
+
+[persona:sanna] Sanna
+estado: hecha
+que: Manda en las salinas y en el pueblo.
+sitio: zona:marsh
+> encargo:eggs | siempre | recibe el paquete del gremio de aventureros | data/adventurer_data.gd ~ "to": "sanna"
+
+[persona:wystan] Wystan
+estado: hecha
+que: El barquero. Perdió a su hermano Lowen detrás de una luz, y es quien más odia a la Bruja.
+sitio: zona:marsh
+> persona:lowen | siempre | es su hermano | data/people_data.gd ~ His brother Lowen went after a yellow light
+
+[persona:lowen] Lowen
+estado: aprobada
+que: Hermano de Wystan. Todos lo dan por ahogado, pero lo vendieron.
+> sitio:pueblo-forajidos | cuando se haga | aparece vivo allí | docs/zona-marisma-misiones.md
+
+[sitio:pueblo-forajidos] El pueblo del camino de la piedra
+estado: aprobada
+que: Donde venden a los que se lleva la barca. Un día será el pueblo de la luz.
+doc: docs/asentamiento.md
+> zona:quarry | siempre | está a mitad del camino de la piedra, entre la cantera y la capital | data/people_data.gd ~ halfway along the stone road
+
+[persona:tilde] Tilde
+estado: hecha
+que: Salinera, mujer de Marl. Dice cuándo se para el carro.
+sitio: zona:marsh
+> persona:marl | siempre | es su marido | data/people_data.gd ~ Pushes the salt cart with her husband
+
+[persona:marl] Marl
+estado: hecha
+que: Salinero, marido de Tilde. Siguió una vez una luz azul y volvió.
+sitio: zona:marsh
+
+[persona:perkin] Perkin
+estado: hecha
+que: Diecisiete años. Lleva el farol delante del carro.
+sitio: zona:marsh
+> persona:nessa | siempre | es su madre | data/people_data.gd ~ Perkin's mother
+
+[persona:nessa] Nessa
+estado: hecha
+que: Madre de Perkin.
+sitio: zona:marsh
+
+[persona:abel] Abel
+estado: hecha
+que: El farero, treinta y un años en el faro.
+sitio: zona:marsh
+
+[persona:gil] Gil
+estado: hecha
+que: Carretero de la capital que vino a por sal y acabó atado en los juncos.
+sitio: zona:marsh
+
+[persona:lisle] Lisle
+estado: hecha
+que: Jefe de los contrabandistas del faro. Educado, y pone precio a la gente.
+sitio: zona:marsh
+> sitio:pueblo-forajidos | atado | te cuenta dónde venden a la gente | world/beacon_talk.gd ~ People.add("lisle", "beacon_town")
+
+[persona:halla] Halla, la Bruja de la Escarcha
+estado: hecha
+que: Hiela cada noche los pilotes de la calzada para que no se hunda.
+sitio: zona:marsh
+
+[persona:cuthbert] Cuthbert
+estado: hecha
+que: El mayor de los tres monjes que quedan del Archivo. Tocó la campana treinta y cuatro años.
+sitio: zona:marsh
+> zona:archive1 | hace años | cerraron la ventana sabiendo que uno quedaba dentro | world/knell_talk.gd ~ "knell_window"
+
+[persona:odell] Odell
+estado: hecha
+que: El más joven de los monjes. Aún pone un plato para el que dejaron.
+sitio: zona:marsh
+
+[persona:corbin] Corbin
+estado: hecha
+que: Carretero. Lleva sal a Hollowmere y pescado a los monjes.
+sitio: zona:marsh
+
+[criatura:witch] La Bruja de la Escarcha
+estado: hecha
+> persona:halla | siempre | es ella: cuando sabes su nombre, el bestiario lo dice | core/bestiary.gd ~ Witch.named()
+[criatura:hermit] El cangrejo ermitaño
+estado: hecha
+> mision:hermit | siempre | es el del fondo de la cueva | data/hermit_data.gd ~ const FOE := {"hermit"
+[criatura:wisp] Niebla
+estado: hecha
+que: Va hacia cualquier luz.
+sitio: zona:marsh
+> mision:sinking | siempre | son las luces pálidas | docs/zona-marisma-misiones.md
+> mision:beacon | siempre | guardan el paso de barro al faro, y se apartan con una luz tuya | world/beacon.gd ~ static func drawn
+[criatura:lurker] Acechador del pantano
+estado: hecha
+sitio: zona:marsh
+[criatura:archer] Arquera de escarcha
+estado: hecha
+sitio: zona:marsh
+[criatura:tide] Llamamareas
+estado: hecha
+sitio: zona:marsh
+[criatura:droplet] La gota
+estado: hecha
+sitio: zona:marsh, zona:seacave
+[criatura:eelstrike] Anguila farol
+estado: hecha
+que: No sale del agua honda.
+sitio: zona:marsh, zona:seacave
+[criatura:jelly] Medusa azul
+estado: hecha
+que: No sale del agua honda.
+sitio: zona:marsh, zona:seacave
+[criatura:heap] El Montón
+estado: hecha
+> encargo:heap | siempre | es la presa de ese encargo | data/adventurer_data.gd ~ "heap": {"kind": "hunt"
+[criatura:archivist] El Archivista Abisal
+estado: hecha
+que: Señor del Archivo Ahogado.
+sitio: zona:archiveboss
+> sello:tides | al vencerlo | baja la marea para siempre | data/world_data.gd ~ "boss":"archivist","el":"water"
+
+[artefacto:frostheart] El corazón de escarcha
+estado: hecha
+que: Quien te pega de cerca se congela un momento.
+
+[artefacto:rope] La cuerda de Halla
+estado: hecha
+que: El golpe que te mataría te deja con un hilo de vida, una vez hasta que descansas.
+> mision:surge | si la tienes | Wystan te la arranca de las manos para saltar | world/surge.gd ~ Artifacts.has("rope")
+
+[artefacto:blind] El farol ciego
+estado: hecha
+que: Apaga las luces de alrededor y casi no se te ve.
+
+[artefacto:glass] El cristal del faro
+estado: hecha
+que: Te lleva a tu última hoguera al aire libre y te trae de vuelta.
+
+[artefacto:handbell] La campanilla
+estado: hecha
+que: Se llena con tus golpes. Al sonar, los que están cerca se paran y te pierden.
+
+[artefacto:shell] La caracola
+estado: hecha
+que: Murmura al entrar en una zona donde te queda un secreto. Cada zona nueva tiene que apuntar ahí los suyos (Hermit.secret_in).
+> zona:marsh | con secretos por encontrar | murmura | world/hermit.gd ~ static func secret_in
+> zona:quarry | con secretos por encontrar | murmura | world/hermit.gd ~ "quarry":
+> zona:crag | con secretos por encontrar | murmura | world/hermit.gd ~ "crag": return
+> zona:rime | con secretos por encontrar | murmura | world/hermit.gd ~ "rime": return
+> zona:cinder | con secretos por encontrar | murmura | world/hermit.gd ~ "cinder": return
+
+[encargo:willows] Los sauces, para limpiar
+estado: hecha
+sitio: zona:marsh
+
+[encargo:woodcut] El bosque ahogado, para limpiar
+estado: hecha
+sitio: zona:marsh
+
+[encargo:eggs] El paquete para Sanna
+estado: hecha
+sitio: zona:marsh
+
+[encargo:roswitha] Roswitha
+estado: hecha
+que: Le dices a su marido dónde está, y ella muere, o dices que no encontraste a nadie.
+sitio: zona:marsh
+
+[encargo:heap] El Montón
+estado: hecha
+que: Cien ratones juntos. Si coges los dos blancos, los demás te siguen al barro.
+sitio: zona:marsh
+
+[rumor:lights] Luces en la marisma
+estado: hecha
+> mision:sinking | siempre | te habla de ella | data/rumour_data.gd ~ "quest": "sinking"
+[rumor:mule] Una mula sin carretero
+estado: hecha
+> mision:reeds | tras el carro de la sal | te habla de ella | data/rumour_data.gd ~ "quest": "reeds"
+[rumor:flashes] Un faro que guiña
+estado: hecha
+> mision:beacon | tras los juncos | te habla de ella | data/rumour_data.gd ~ "quest": "beacon"
+[rumor:under] Una campana bajo el agua
+estado: hecha
+> mision:knell | tras el carro de la sal | te habla de ella | data/rumour_data.gd ~ "quest": "knell"
+[rumor:breath] Una colina que respira
+estado: hecha
+> mision:hermit | tras el carro de la sal | te habla de ella | data/rumour_data.gd ~ "quest": "hermit"
+[rumor:hill] La casa a la que nadie sube
+estado: hecha
+> mision:witch | tras los juncos | te habla de ella | data/rumour_data.gd ~ "quest": "witch"

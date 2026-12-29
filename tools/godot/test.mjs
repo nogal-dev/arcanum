@@ -3,8 +3,13 @@
 // Usage: node tools/godot/test.mjs <name> [--show] [args for the test]   (--show puts the window on screen)
 // It imports first, so new scripts and classes are known; a script that fails to parse stops the run at once
 // (otherwise the game would sit waiting with no main script).
+// Before anything, the map of what is connected to what (docs/conexiones): whatever is new and isn't in it stops the run (the owner's rule).
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
+import { check } from '../conexiones.mjs';
+
+const unmapped = check();
+if (unmapped.length) { console.log(unmapped.join('\n')); console.log(`\n${unmapped.length} thing(s) to put right in docs/conexiones before testing (how: docs/conexiones/LEEME.md).`); process.exit(1); }
 
 const name = process.argv[2] || 'skeleton', show = process.argv.includes('--show');
 const extra = process.argv.slice(3).filter(a => a !== '--show');

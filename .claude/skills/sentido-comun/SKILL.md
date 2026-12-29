@@ -14,6 +14,7 @@ Ejemplos de lo que se coló y tuvo que ver él: una báscula para carros de pied
 1. **Abre el plano y ponte dentro.** Mira la imagen, no la memoria. Recorre cada sitio a pie y cada misión paso a paso, en orden.
 2. **Hazle a cada cosa las preguntas de abajo.** Contéstalas con un dato, no con «supongo que sí».
 3. **Comprueba lo ya escrito** con `grep` en `docs/`, `godot/data/` y «The game today»: fechas, nombres, quién vive, qué está construido.
+   Mira también **qué conecta con ello**: `node tools/conexiones.mjs <nombre>` y `si <identificador>` (`docs/conexiones/LEEME.md`). Lo nuevo se apunta ahí al construirlo; si no, las pruebas no arrancan.
 4. **Arregla y repite** con lo que has cambiado: un arreglo puede romper otra cosa (la báscula se bajó del monte y entonces quedó después de los carros que decía haber pesado).
 5. **Cuéntalo en una línea o dos:** qué no cuadraba y cómo queda. Si algo solo lo puede decidir él, pregúntalo.
 
