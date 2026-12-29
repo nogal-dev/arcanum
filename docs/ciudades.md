@@ -284,12 +284,17 @@ Propuesta de Claude, por aprobar:
 ![La fortaleza](ciudad-acero-fortaleza.png)
 
 - **Tiene lo de dos ciudades** (dueño): los barrios no se llevan bien, así que mucho está repetido, uno por barrio (la taberna seguro, la armería seguramente). El ayuntamiento puede ser de los dos. Y puede haber **un barrio mixto,** de los que sí se llevan.
-- **De Claude, por aprobar:**
+- **De Claude, repasado por el dueño y le vale (29 de diciembre):**
   - **Por fuera, 52 casillas de ancho y 80 de largo,** taladro incluido, sobre seis orugas más altas que una casa.
   - **Por dentro, su propio mapa,** hasta vez y media lo de fuera, en tres pisos: abajo el motor, los talleres y los almacenes; en la cubierta los barrios y la plaza; arriba los tejados, los puentes y el puente de mando. Unas cien casas entre los tres.
   - **Uno por barrio:** taberna, herrería y armería, panadería y comidas, baños, tienda y guardia. Y no venden lo mismo: los del acero, hojas y escudos; los del vapor, aparatos.
   - **Uno para todos:** ayuntamiento (dos puertas y una raya en medio), mercado de la plaza, curandera, escuela con dos turnos, posada para forasteros y gremio de aventureros.
   - **El barrio mixto cuelga encima de la plaza,** sobre puentes, porque ese aire no era de nadie. Ningún barrio lo ha reconocido.
+- **Una iglesia de la Vela** (la echó en falta el dueño; el cómo, de Claude, por aprobar). Una sola, pequeña, en la plaza, porque la llama no se puede partir.
+  - **La llama** cuelga de una lámpara que se queda siempre derecha, aunque la ciudad se bambolee.
+  - **La velan por turnos,** una noche alguien del acero y otra alguien del vapor. Al cambiar el turno se dan las buenas noches, y para muchos es lo único que se dicen.
+  - **Hay discusión:** los orcos de los hornos dicen que su fuego ya es una llama que no se apaga y con gente despierta al lado, y que ellos no necesitan iglesia.
+  - **Tres lamparillas sin nombre** en un rincón. Quien las cuida sabe que son tres muertos de un túnel y no quién ordenó callarlo. Son los tres nombres del agujero ciego (`zona-rodadas.md`): si se los llevas, los escribe, y ya tienes a alguien de dentro para la reunión.
 - **Delante, el taladro y los hornos:** la mitad del acero, de enanos y orcos. **Detrás, las calderas y las chimeneas:** la mitad del vapor, de los gnomos. **En medio, la plaza,** y de punta a punta la calle mayor, con casas apiladas y sujetas con cadenas.
 - **Se nota que se mueve:** las lámparas se balancean, los platos están clavados a la mesa y el suelo tiembla.
 - **El mareo:** al forastero le marea cuando anda. A los nacidos allí les pasa al revés, como a los marineros al pisar tierra: les marea cuando se para.
