@@ -64,6 +64,7 @@ A cada golpe las farolas dan un bajón y su luz corre por el suelo hacia el ladr
 | **Solo Osanna** | Carga con todo. El molino queda sellado y a oscuras. Pierdes karma: sabes que no fue solo ella | Todo vuelve a sonar, pero los martillos se paran cuando pasas tú |
 | **Que lo arreglen ellos** | Dices que era una tubería vieja. Reparan la fuga y hacen farolas para el barrio viejo. Si Aldith rompió el sello por ti, le estás mintiendo a quien se fio | Vuelven todos los ruidos y uno más: el del molino, que gira a la vista |
 
+- **Con toda la verdad, Osanna se muda** (dueño, 29 de diciembre; sin montar: hoy desaparece y nadie lo explica). No la encierran: paga su multa, pero le han cerrado el molino y no quiere cruzarse cada mañana con los que firmaron. **Lo cuenta Linnet,** que era su amiga: se fue en uno de los coches de Rusk y no dejó que nadie bajara a despedirla. El sitio es propuesta: **los molinos de agua del norte de la capital,** al otro lado del río (`zona-alto.md`, la tabla de los cuatro lados), donde el agua no la cobra nadie. Cuando se haga ese lado, está allí y se puede hablar con ella.
 - **La tercera pide cuatro encargos:** con dos te hablan, pero no te hacen caso en algo así. Orsola te lo avisa antes de cerrar la última llave, por si quieres esperar.
 - **Ninguna te cierra nada:** los encargos, los maestros que enseñan y la Rueda siguen abiertos con las tres.
 - **Después, el barrio vuelve a arrancar** de arriba abajo, taller a taller, delante de ti.
