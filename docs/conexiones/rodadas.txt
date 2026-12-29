@@ -1,0 +1,37 @@
+# Las rodadas y la ciudad que pasa por ellas (previsto)
+
+[sitio:rodadas] Las rodadas
+estado: aprobada
+que: El valle al este de la cantera, por donde pasa y se para la ciudad de acero y vapor. Sus dos túneles y el agujero ciego.
+doc: docs/zona-rodadas.md
+> zona:quarry | cuando se haga | el sendero del borde este de la cantera sigue aquí | docs/zona-rodadas.md
+> sitio:ciudad-acero | cuando se haga | un día de cada cuatro está parada aquí; según cómo acabe, pasan solo convoyes o el túnel se hunde | docs/zona-rodadas.md
+
+[sitio:ciudad-acero] La ciudad de acero y vapor
+estado: aprobada
+que: Una fortaleza que anda, dos ciudades en una. Iglesia de la Vela en la plaza y la casa de un cartógrafo arriba.
+doc: docs/ciudades.md, docs/cartografos.md
+> sitio:rodadas | cuando se haga | los tres nombres del agujero ciego le ganan a quien cuida la iglesia | docs/ciudades.md
+
+[persona:chatarrero] El chatarrero
+estado: aprobada
+que: Va detrás de la ciudad recogiendo lo que suelta. Acampa en el apartadero viejo.
+sitio: sitio:rodadas
+doc: docs/asentamiento.md, docs/zona-rodadas.md
+
+[mision:se-cae] Lo que se cae
+estado: aprobada
+que: El carro del chatarrero, atascado en un surco, y la ciudad que viene.
+sitio: sitio:rodadas
+da: persona:chatarrero
+doc: docs/zona-rodadas.md
+> persona:chatarrero | al acabar | vive y te vende hierro para tu pueblo, o muere | docs/zona-rodadas.md
+
+[mision:piedra-a-bordo] Piedra a bordo
+estado: aprobada
+que: Volver a venderle piedra a la ciudad, o no.
+sitio: sitio:rodadas
+da: persona:thora
+doc: docs/zona-rodadas.md
+> persona:berit | cuando se haga | está en contra, por lo que le ha hecho al monte | docs/zona-rodadas.md
+> zona:quarry | con trato | gana dinero y tiembla más; sin él, la ciudad se lleva el muelle | docs/zona-rodadas.md

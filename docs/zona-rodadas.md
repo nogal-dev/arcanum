@@ -1,6 +1,6 @@
-# Las rodadas (los sitios, aprobados el 29 de diciembre; las misiones, por hablar)
+# Las rodadas (aprobada, 29 de diciembre)
 
-**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Lo demás es de Claude: las misiones, las criaturas y los finales, por aprobar, y el nombre, provisional.
+**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Las dos misiones, aprobadas también. De Claude y sin hablar: las criaturas y cómo queda después. El nombre es provisional.
 
 ![El plano](zonas/rodadas-plano.png)
 
