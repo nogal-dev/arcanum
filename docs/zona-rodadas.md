@@ -45,7 +45,7 @@ Secundarias; la grande es la de la ciudad.
 - **«Lo que se cae».** El chatarrero tiene el carro atascado en un surco y suena la campana. Él no lo suelta: lleva dentro lo de todo el año. Lo sacas a tiempo con las manos o con magia; o lo sacas a él a rastras, y pierde el carro y te lo echa en cara; o muere. Si vive, es quien te vende hierro para tu pueblo.
 - **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, **la ciudad se come el muelle** (dueño, 29 de diciembre): es todo de piedra ya cortada y nadie va a traerle más, así que se para al lado como siempre y lo recicla entero. Vuelves otro día y quedan el hueco y la grúa tirada, y ya no hay dónde volver a venderle. Berit: «¿Ves? Se lo iba a llevar igual».
 
-## Criaturas (cinco aprobadas por el dueño, 29 de diciembre; la sexta, por aprobar)
+## Criaturas (cinco aprobadas por el dueño, 29 de diciembre; la sexta y la pesada, por aprobar)
 
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
@@ -57,6 +57,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 | Caracol de caldera | Vapor y canalización | 1,3 | 70 | 9 cada medio segundo | Los charcos calientes de los surcos |
 | Quitapiedras | Acero y ola | 2 de ancho | 150 | 20 | Dentro de la franja, uno por cada surco |
 | **Carnero de vaho** (por aprobar) | Vapor y aura | 1,6 de largo | 90 | 14 la embestida, 4 cada medio segundo la nube | Tumbados en los surcos calientes, de dos en dos o de tres en tres |
+| **Lombriz de aros** (la pesada, por aprobar) | Acero y órbita; vapor y trampa | 9 de largo y 1,2 de grueso; asoma 4 | 260 | 16 los aros, 20 el chorro | Bajo los surcos, dos en todo el valle |
 
 ### Urraca de tuercas
 - **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico o en las patas, una tuerca del tamaño de un puño.
@@ -99,7 +100,20 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco, con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
 - **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda.
 
-**Cuando suena la campana:** los carneros se suben al borde, las urracas vuelan, el tejón se mete en la madriguera, la hormiga león se hunde, los caracoles ya se han ido y el quitapiedras se aparta y espera con el farol apagado. Cuando la ciudad se va hay chatarra nueva, y todos vuelven.
+### Lombriz de aros (el dueño pidió una pesada de acero y vapor que no fuera un gólem; esta es de Claude, por aprobar)
+- **De dónde sale:** una lombriz de tierra que se alimenta de la grasa que la ciudad gotea en los surcos. De pequeña se metía por los tubos tirados; creció, y se le quedaron puestos los aros. Por dentro está llena del agua caliente que traga.
+- **Aspecto:** cuerpo de lombriz, rosa oscuro, húmedo y con brillo de grasa negra, con sus anillos marcados. Encajados a lo largo, siete aros de hierro distintos: uno con remaches, uno de tubería de cobre, uno dentado, uno oxidado. Entre aro y aro la carne abulta. Cabeza sin ojos, en punta roma, con una boca redonda que echa un hilo de vapor. Desde arriba se ve media lombriz en arco saliendo de un agujero de tierra removida.
+- **Ataque de acero, los aros:** se retuerce (un segundo; chirrían) y los aros se le sueltan y giran tumbados a su alrededor, a tres casillas, durante tres segundos. Luego vuelven y se le encajan.
+- **Ataque de vapor, los agujeros:** se hunde y va dejando tres agujeros, el último debajo de ti. Cada uno silba, y a los 1,2 segundos revienta en un chorro que te lanza hacia arriba. Después sale por uno de ellos.
+- **Cómo se pelea:**
+  - Con los aros puestos, casi todo le resbala. **Mientras giran está desnuda,** y entre ellos y su cuerpo hay un hueco donde no te dan: o esperas fuera, o te cuelas dentro y le das de cerca.
+  - Un aro que choca con una pared, una roca o un muro tuyo se cae y ya no vuelve. Así la vas dejando sin armadura.
+  - Si tapas un agujero mientras silba (tierra, hielo, acero o una roca llevada en brazos), la presión se le queda dentro, y sale hinchada y mareada cuatro segundos.
+  - El rayo salta de aro en aro y le da en todos.
+- **Posturas:** asomada quieta, retorciéndose, desnuda, hundiéndose, saliendo, hinchada y mareada. El cuerpo, en trozos que se doblen. Los siete aros, aparte, de canto y tumbados. El agujero: abierto, silbando con la tierra temblando y tapado.
+- **Según el final:** sin ciudad no hay grasa. Si se instala lejos, se va detrás de los convoyes. Si se hunde en el túnel, la lombriz baja con ella, y junto a la boca tapada se oyen silbar los agujeros.
+
+**Cuando suena la campana:** la lombriz baja a lo hondo, los carneros se suben al borde, las urracas vuelan, el tejón se mete en la madriguera, la hormiga león se hunde, los caracoles ya se han ido y el quitapiedras se aparta y espera con el farol apagado. Cuando la ciudad se va hay chatarra nueva, y todos vuelven.
 
 **Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas y ningún caracol, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
