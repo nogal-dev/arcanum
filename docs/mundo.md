@@ -140,3 +140,15 @@
 | **Las costas, la marisma, el bosque y el salar del rayo** | Llueve como siempre: esa agua viene del mar | Igual |
 
 Así los que viven en la costa no saben que falta lluvia, y los de dentro creen que solo les pasa a ellos.
+
+## Pendiente: el continente con todos sus estados (idea del dueño, 29 de diciembre; sin hacer)
+
+**Del dueño:** una herramienta como un mapa mental, pero solo del continente: el mapa con cada zona puesta en su sitio, aunque de momento sean dibujos, y cada zona con todos los estados en que puede quedar (Las rodadas, sus tres finales). Unos dependen de otros: que se arregle la cantera puede cambiar otra zona, y hay zonas que no cambian si no cambia otra. Sirve para ver cuánta variación hay de verdad: **cuántos continentes distintos, que tengan sentido, pueden salir.** No corre prisa: se hace cuando esté todo.
+
+**Cómo lo haría (de Claude, por hablar):**
+
+- **Pinchas una zona y pasa de un estado a otro.** Se cambia su dibujo en el mapa, y con ella las que arrastra. Lo que no puede darse con lo ya elegido sale apagado y dice por qué.
+- **Tres cuentas, y no una:** los estados de cada zona, las combinaciones que se pueden dar y las que se notan de verdad a la vista. Con muchas zonas que no dependen entre sí, la segunda saldrá enorme y dirá poco.
+- **Lo más útil para diseñar:** las zonas que solo tienen un estado, las que no le importan a ninguna otra y las combinaciones que se contradicen.
+- **Con lo que ya hay:** `tools/planos/` coloca las zonas, y `docs/conexiones/` ya lleva los finales y a qué afectan. Los estados salen de ahí, sin escribirlos dos veces; lo que falta es decir qué finales cambian el mapa y cuáles se excluyen.
+- **Desde ya:** cada zona que cambie se dibuja en todos sus finales, como `zonas/rodadas-despues.jpg`, y así las piezas estarán hechas.
