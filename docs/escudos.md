@@ -19,7 +19,7 @@ Daños sobre un golpe normal de 100.
 | **Fuego** | Una cortina de llamas en arco, desde el suelo hasta por encima de tu cabeza. | Estalla en su cara: 60. | Se quema en las llamas, y el estallido sale igual. | El doble de grande, 120, y los tira hacia atrás. |
 | **Agua** | Una ola levantada y quieta. Lo que se traga se ve nadando dentro. | Lo para y lo empuja un paso. | Se lo traga, y al bajar lo suelta donde apuntes. | Vuelven con la mitad más de daño. |
 | **Tierra** | Una losa tosca que sale del suelo, tan alta como tú. Se agrieta donde le dan. | Se le desploma encima: 80, y aturdido medio segundo. | Se queda clavado en la losa, que cae igual. | El doble de larga, y tarda un segundo en levantarse. |
-| **Viento** | Nada sólido: rachas que giran, con polvo y hojas. | Pasa de largo y te da la espalda medio segundo. | Se tuerce y sigue detrás de ti. Puede dar a otro. | Da tres cuartos de vuelta a tu alrededor y sale lanzado tres pasos **hacia donde apuntes** (dueño, 29 de diciembre). Tu esquiva queda lista. |
+| **Viento** | Nada sólido: rachas que giran, con polvo y hojas. | Pasa de largo y te da la espalda medio segundo. | Se tuerce y cae detrás de ti, sin fuerza. Solo da a quien esté pegado. | Da tres cuartos de vuelta a tu alrededor y sale lanzado tres pasos **hacia donde apuntes** (dueño, 29 de diciembre). Un proyectil sale detrás de ti, con fuerza y lejos. Tu esquiva queda lista. |
 | **Relámpago** | Una malla de chispas muy junta, que zumba. | Descarga de 70 a quien te pega. | Se deshace, y la descarga va a quien lo tiró, esté donde esté. | 110, le corta lo que hacía y salta a otros dos. |
 | **Acero** | Un círculo de alquimia en el suelo y planchas que se cierran como un abanico. | Su arma rebota: medio segundo sin moverse ni atacar. | Rebota con un ¡clang! hacia un lado. Puede dar a otro. | Durante 2 s, tu próximo golpe es crítico, a quien sea. |
 | **Planta** | Un seto de zarzas trenzadas, con capullos. | Lo agarra medio segundo, y te cura un 2 %. | Se queda entre las ramas, y te cura igual. | Segundo y medio agarrado, y te cura un 4 %. |
@@ -29,8 +29,11 @@ Daños sobre un golpe normal de 100.
 
 **Todos son un arco delante de ti,** a un paso, de la anchura de hoy. No son una pared: duran seis décimas y se mueven contigo. Un choque medio o fuerte por lanzarlos sigue `choques.md` (fuego perfecto, medio; viento perfecto, fuerte).
 
-**El viento perfecto** (dueño, 29 de diciembre, tras ver las dos versiones): antes salía hacia donde iba, detrás de ti. Así lo tiras tú contra otro o contra la pared que elijas. La vuelta dura 0,34 s y el vuelo 0,46. El golpe normal no cambia. **De Claude, por aprobar:**
-- **El proyectil perfecto** se tuerce y sigue detrás de ti, como el normal, y te deja la esquiva lista. Devolverlos a donde apuntes es lo del agua, y si lo hacen los dos se parecen demasiado.
+**El viento perfecto** (dueño, 29 de diciembre, tras ver las dos versiones): antes salía hacia donde iba, detrás de ti. Así lo tiras tú contra otro o contra la pared que elijas. La vuelta dura 0,34 s y el vuelo 0,46. El golpe normal no cambia.
+
+**El proyectil** (dueño, 29 de diciembre): con el normal cae detrás de ti sin fuerza, y solo da a quien esté pegado. Con el perfecto sale **detrás de ti con fuerza y lejos,** y da a quien pille. No es como el agua: se apunta al revés, porque sale siempre justo por el lado contrario al que miras. De Claude, para empezar: el normal cae a dos casillas; el perfecto llega a nueve, más rápido que venía, con el daño que traía (el agua es la que lo sube).
+
+**De Claude, por aprobar:**
 - **A un jefe** solo le da la vuelta en su momento vulnerable, y si es de tu tamaño (`choques.md`). Fuera de él, se lleva el golpe, retrocede un paso arrastrando los pies y te queda la esquiva. Al enorme no lo mueve nunca.
 - **Si hay una pared pegada a ti,** gira por el otro lado; si tampoco cabe, sale derecho a donde apuntes.
 
