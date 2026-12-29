@@ -1,0 +1,298 @@
+# El Risco del Vendaval (Galecrag). Cómo se escribe está en docs/conexiones/LEEME.md
+# > destino | condición | qué pasa | prueba (archivo ~ trozo de código, o un documento si aún no está hecho)
+# Lo que cambia fuera según acabe el ave (lluvia, viento, quién comenta qué) lo lleva world/skies.gd, y está apuntado en la misión que lo causa: mision:nest o mision:storm.
+
+[zona:crag] El Risco del Vendaval
+estado: hecha
+que: La zona del viento, que se sube de sur a norte. Las rachas son los aletazos de un ave encadenada en la cumbre, y la lluvia de medio mundo está atada con ella.
+doc: docs/zona-stormcrag.md, docs/zona-stormcrag-misiones.md
+> zona:hub | siempre | por el camino del este se baja a Hollowmere | data/world_data.gd ~ "to":"hub","tx":90,"ty":1128
+> zona:rime | siempre | por el sur se llega a Rimewater | data/world_data.gd ~ "to":"rime","tx":6480,"ty":100
+> zona:rise | siempre | el viejo camino empedrado sube al norte | data/world_data.gd ~ "to":"rise","tx":1776,"ty":2310
+> zona:spire1 | con la cadena resuelta | se entra a la Aguja del Cielo | data/world_data.gd ~ "to":"spire1","tx":2400,"ty":4680
+
+[zona:gale] La montaña del viento, de ensayo
+estado: hecha
+que: Un mapa de prueba, solo desde el panel F1.
+> zona:crag | siempre | sus reglas (alturas, vacío, nube, rachas y puentes de cuerda) son las del Risco | world/peaks.gd ~ static func gust(p: Vector2) -> Array:
+
+[zona:shelter] La cueva vieja
+estado: hecha
+que: Bajo La Calma, tapiada desde hace cuarenta años. Dentro, criaturas y una fila de capas de niño; la más pequeña es de Hesper.
+> zona:crag | siempre | se sale a La Calma | data/world_data.gd ~ "to":"crag","tx":1051,"ty":2800
+> mision:storm | abierta y sin criaturas | el pueblo se refugia ahí y pasas la noche fuera sujetando redes; si no, corres de puerta en puerta | world/storm.gd ~ d.state = "night" if d.state == "work" and d.cave == 2 else "run"
+
+[zona:eyrie] Detrás de las pilas
+estado: hecha
+que: El cuarto donde La Calma pintó al ave, con la gente bailando bajo la lluvia. Lo pintó la abuela de Dagny.
+> zona:crag | siempre | se sale junto a la última pila | data/world_data.gd ~ "to":"crag","tx":1085,"ty":5466
+> mision:storm | si has mirado la pintura entera | es una de las tres pruebas para la mesa | world/storm.gd ~ if Basins.seen() and not d.proofs.has("paint")
+
+[sitio:calma] La Calma
+estado: hecha
+que: Ocho casas sobre la nube, unidas por puentes de cuerda. Sopa una vez al día, hamacas donde descansar, y un muro de nombres que acaba hace cuarenta otoños. Viven Hesper, Corin, Mirrie, Isa, Wren, Dagny, Tove, Ansgar y Brill.
+sitio: zona:crag
+> mision:nest | si miras la fila de cestas o preguntas a Hesper para quién es la suya | puedes pedirle a Hesper la historia de Ivo | world/nest.gd ~ (d.seen or d.get("hint", false))
+
+[sitio:pilas] Las tres pilas
+estado: hecha
+que: Tres cuencos en la roca, uno bajo otro. Con agua, vapor o fuego se llena el de arriba, y el último mueve la piedra del ave.
+sitio: zona:crag
+> zona:eyrie | al llenarse la última | se abre la puerta | world/basins.gd ~ if open() and p.distance_to(sq(StormData.DOOR)) < 78: return "basins:in"
+
+[sitio:halcones] El pico de los halcones
+estado: hecha
+que: Nadie llega andando: hay que lanzarse de un borde con la racha detrás. Tiene la runa de Búsqueda, el dinero del nido y tres espejos de Odo. Una cuerda vieja baja al pueblo.
+sitio: zona:crag
+> runa:seeking | siempre | está en el cofre | data/rune_data.gd ~ {"id": "hawks", "zone": "crag"
+> persona:odo | si le llevas los tres espejos | te paga cuarenta coronas, encantado de que también fueran los halcones | world/gale_secrets.gd ~ People.add("odo", "hawks")
+
+[sitio:puerto-viejo] El puerto viejo, bajo la nieve
+estado: hecha
+que: Un golpe de fuego, rayo o tierra, o quitar el poste y esperar una racha, tira la nieve. Debajo, Edric, el carretero que subió el ancla de Ivo, con un cofre.
+sitio: zona:crag
+> persona:hesper | si has visto al carretero y ella sabe la verdad de Ivo | se lo cuentas: Ivo nunca supo que Edric había muerto | world/gale_secrets.gd ~ _of("carter", false) and not _of("edric", false) and Nest.told()
+> mision:nest | siempre | el ancla y la cadena que subió son las que sujetan al ave | data/rumour_data.gd ~ For: Ivo, of the village at the top.
+> zona:marsh | siempre | el ancla salió del barco hundido del banco de arena | data/rumour_data.gd ~ off the wreck on the sandbank
+
+[sitio:maga-piedra] La maga de piedra
+estado: hecha
+que: Está bajo la nieve, en el oeste. Si te sientas a su lado aprendes un nivel de viento, una vez. Desde lo alto, su sombra en la nube es la que sobra.
+sitio: zona:crag
+
+[mision:mirror] El espejo
+estado: hecha
+codigo: Chick
+que: Una cría de viento roba los espejos de Odo. Te la ganas con coronas, le pones nombre y juntos enfocáis cinco espejos.
+da: persona:odo
+final lit: la luz va de espejo en espejo y la cría abre la nube a su paso, para siempre.
+> persona:odo | al empezar | te da botones si no tienes una corona que dejarle | world/chick.gd ~ _d().buttons = ChickData.BUTTONS
+> persona:odo | al acabar | perdona a los halcones, y sus espejos se quedan en las peñas | data/people_data.gd ~ He has forgiven the hawks.
+> zona:crag | al acabar | se ve por el camino de subida y las criaturas se apartan de él | world/chick.gd ~ static func _off_the_light
+> mision:kite | con la cría amiga y la caravana de Odo salvada | por el puente nuevo sube también Odo algunos días | world/kite.gd ~ Chick.state() in ["friend", "done"]
+> mision:nest | si la cría es tu amiga | Corin te pide que se la lleves | world/nest.gd ~ if not Chick.friend(): return Quests._say
+> mision:storm | si es tu amiga y no la espantaste | prueba con las alas las redes que levantas | world/prep.gd ~ if not Chick.friend() or Save.d.chick.get("wary", false): return
+> artefacto:feather | si es tu amiga | al levantar la pluma baja ella; si no, la sombra de su madre | world/artifact_art.gd ~ if Chick.friend():
+> encargo:ledge | al acabar | ya no lo cuelgan en el tablón: nada se queda en ese saliente | world/adventurers.gd ~ id == "ledge" and (Chick.state() == "done"
+
+[mision:kite] La cometa
+estado: hecha
+codigo: Kite
+que: El puente de la sima lleva once años caído. Coges la cuerda de la cometa de Wren y tiras hasta tender otro, con Ansgar y Brill.
+da: persona:wren
+final bridge: hay puente para siempre, y la gente lo usa.
+> persona:wren | al acabar | cruza la primera, y un día sí y otro no está en Hollowmere con Mirrie | world/kite.gd ~ var down: bool = done() and _day % 2 == 1
+> sitio:calma | antes de acabarla | se puede llegar conjurando un paso, pero Wren te manda volver al otro lado a por la cometa | world/kite.gd ~ T(KiteWords.O_NORTH), [{"label": T(KiteWords.Q_KITE)
+> mision:sled | al acabar | se abre | world/sled.gd ~ static func _free() -> bool: return Kite.done()
+> mision:storm | con puente y el campo de Wenna salvado | puede subir ella misma a la mesa | world/storm.gd ~ field.state != "lost" and Kite.done()
+
+[mision:nest] El nido
+estado: hecha
+codigo: Nest
+que: Ivo, el marido de Hesper, subió hace cuarenta años a sujetar una noche la cadena del ave que traía la tormenta. Muere sin soltarla, y tú decides qué hacer con ella. Empieza con Hesper, en la puerta de la Aguja o al subir al nido.
+da: persona:hesper
+final loose: abres el grillete. El ave espera a la corriente de la Aguja para volar.
+final nailed: clavas el ancla. Todo sigue igual, sin lluvia, y La Calma te invita a cenar. Más tarde aún se puede soltar.
+final sold: le entregas la cría a Corin. La madre deja de aletear y en dos días no queda viento, para siempre.
+> zona:spire1 | hasta que decides qué hacer con la cadena | la puerta de la Aguja no se abre | world/nest.gd ~ static func door_free() -> bool:
+> criatura:tempest | al vencerlo | no vuelve a salir | world/nest.gd ~ static func gone(type: String) -> bool:
+> persona:hesper | con Ivo muerto | le dices la verdad y le das el anillo, o que no había nadie, y entonces sigue subiendo cestas hasta que se lo cuentes | world/nest.gd ~ give.call("lie", W.H_LIE)
+> persona:corin | según el final | dobla las cuerdas, vuelve a dormir, o te paga entre todos y no duerme | data/nest_words.gd ~ They sleep right through. Both of them. ... I don't, much.
+> mision:mirror | si entregas a la cría | desaparece, y si la misión estaba a medias se pierde; si ya estaba acabada, el camino abierto en la nube se queda | world/nest.gd ~ Chick.lose()
+> mision:mirror | si gritas antes de que caiga la red | la cría vive, pero no se deja tocar más | world/nest.gd ~ Save.d.chick.wary = true
+> artefacto:knot | al día siguiente de entregar a la cría | te lo da Corin | world/nest.gd ~ Artifacts.give("knot")
+> mision:storm | si abres el grillete | se abre | world/nest.gd ~ if what == "loose": Storm.begin()
+> mision:storm | si Hesper sabe la verdad | lo cuenta ella en la mesa: es una de las tres pruebas | world/storm.gd ~ if Nest.told() and not d.proofs.has("ivo")
+> mision:storm | si Hesper no sabe la verdad | esa noche está fuera con la cesta y puede morir | world/storm.gd ~ if not Nest.told(): out.append("hesper")
+> mision:storm | si le dijiste que no a Corin, o espantaste a la cría | esa noche está fuera sujetando un puente y puede morir | world/storm.gd ~ if Nest._of("corin", "") in ["no", "scared"]
+> mision:kite | sin viento | Wren lanza la cometa corriendo, sin esperar racha | world/kite.gd ~ Nest.breath() <= 0 and w.t > 9
+> mision:sled | sin viento | las rachas ya no te empujan en el barranco | world/sled.gd ~ sin(PI * blows[1]) * Nest.breath()
+> mision:hermit | si entregas a la cría | la caracola deja de contar lo del pico de los halcones, que ya no se alcanza | world/hermit.gd ~ if c.id in ["hawks", "nest"] and Nest.chain() == "sold": continue
+> sitio:halcones | sin viento | no se puede llegar nunca más | world/peaks.gd ~ if not on() or Nest.breath() <= 0: return ["", 0.0]
+> mision:q2 | al vencer a Ivo | cuenta como guardián para Tobin, aunque cojas el encargo después | world/porter.gd ~ NestData.WHO: Nest.gone(NestData.WHO)
+> mision:q4 | al vencer a Ivo | cuenta como guardián para Tobin, aunque cojas el encargo después | world/porter.gd ~ NestData.WHO: Nest.gone(NestData.WHO)
+> zona:crag | sin viento | la nube baja una altura y se espesa, y una noche La Calma baila con los banderines colgando | world/skies.gd ~ static func lower() -> float:
+> zona:cinder | sin viento | la ceniza cae recta y se queda; no volverá a llover | data/skies_words.gd ~ It doesn't blow away any more. It falls, and there it stays.
+> zona:hub | sin viento | Bram ya no ve al pájaro, y Pell, Harl e Ysolde lo notan | data/skies_words.gd ~ I used to see a bird made of wind.
+> zona:hub | clavada | nadie cree a Bram | data/skies_words.gd ~ Nobody believes me. Some days I don't believe me.
+> persona:odo | clavada o sin viento | se sigue perdiendo en la niebla, o da la vuelta larga | data/skies_words.gd ~ I go round the long way now.
+> persona:wenna | clavada o sin viento | sigue sin lluvia y lo comenta; sin viento barre el campo dos veces al día | data/skies_words.gd ~ The ash comes down straight now.
+> persona:tansy | sin viento | lo comenta: nunca han recogido tanta ceniza | data/skies_words.gd ~ We've never gathered so much.
+> persona:odger | sin viento | el vapor sube recto y no le gusta | data/skies_words.gd ~ Nothing alive goes straight up.
+> persona:pell | sin viento | no puede aventar el grano | data/skies_words.gd ~ I throw the grain up to clean it
+> encargo:cloth | sin viento | las telas se las llevan los halcones y no las rachas | world/escort.gd ~ static func gusty() -> bool: return Nest.breath() > 0
+> encargo:ledge | sin viento | ya no lo cuelgan en el tablón | world/adventurers.gd ~ or Skies.flown() or Skies.still()
+> sitio:lookout | sin viento | el humo sube recto, las nubes no se mueven y los banderines cuelgan | ui/front_lookout.gd ~ if Skies.still(): return 0.0
+
+[mision:storm] La tormenta
+estado: hecha
+codigo: Storm
+que: El ave volará y traerá la primera tormenta en cuarenta años. Convences al pueblo con dos pruebas de tres, preparas redes, nudos y cueva, y pasas la noche. También se puede empezar desde la cadena, antes de abrirla, si la Aguja ya está acabada.
+da: persona:dagny
+final ready: con el pueblo convencido y la cueva limpia. Se salvan, aunque lo que no ataste pierde el tejado. Buen karma y buena fama.
+final late: sin avisar o con la cueva sin limpiar. Caen cinco casas de ocho y quedan solo Hesper y Brill arriba. Mal karma, mala fama y sin paga.
+> persona:hesper | si no sabía lo de Ivo y no llegas | muere | world/storm.gd ~ _buries("hesper", StormWords.DIES.hesper)
+> persona:corin | si estaba fuera y no lo llevas a la cueva a tiempo | muere | data/storm_words.gd ~ The bridge goes, and Corin with it.
+> mision:nest | si encuentras fuera a Hesper esa noche | le cuentas por fin la verdad | world/storm.gd ~ Nest._d().told = "late"
+> persona:wenna | si salvaste su campo y hay puente | sube ella misma a la mesa; si no, te da un puñado de tierra | world/storm.gd ~ d.soil = "wenna" if comes else "got"
+> mision:flow | con la colada a medias | Wenna no te da la tierra; siempre puedes cogerla tú del campo | world/storm.gd ~ or not Flow.state() in ["", "done"]
+> persona:dagny | si se salvan | todos le preguntan a ella cuándo parará de llover | data/people_data.gd ~ now they all ask her when it will stop
+> persona:dagny | si leíste el cuaderno de Osk | con lluvia, escribe ella la última palabra | world/gale_secrets.gd ~ W.DAGNY_RAIN if Skies.flown() else W.DAGNY[k]
+> persona:dagny | sin avisar | pierde su casa, vive en Hollowmere y te da la espalda | data/skies_words.gd ~ Old Dagny has heard you.
+> persona:corin | sin avisar | vive en Hollowmere y no te habla | data/skies_words.gd ~ Corin goes on with his knot.
+> persona:wren | sin avisar | vive en Hollowmere y no te habla | data/skies_words.gd ~ Wren walks straight past you.
+> persona:hesper | sin avisar, y si vive | se queda arriba y cuelga una lámpara cuando llueve | data/skies_words.gd ~ I hang a lamp up when it rains.
+> mision:sled | sin avisar | no hay carrera: el trineo se queda arriba y es tuyo, y la cesta de Brill ya no te sube | world/sled.gd ~ if Skies.moved() and state() != "done": _d().state = "left"
+> artefacto:feather | tras volar, de cualquier manera | cae en La Calma, o al otro lado del puente del sur si no avisaste | world/skies.gd ~ Artifacts.give("feather")
+> sitio:pilas | tras la tormenta | la lluvia las llena sola y la puerta se abre | world/basins.gd ~ if Storm.flown() and Storm.end() != "" and not open()
+> sitio:halcones | tras volar | el viento va siempre al este, y se puede saltar hacia allí en cualquier momento | world/peaks.gd ~ if not Skies.flown():
+> sitio:puerto-viejo | tras volar | con el poste quitado, la nieve cae sin esperar racha | world/gale_secrets.gd ~ or Skies.flown() and w.t > 4: loosen
+> sitio:maga-piedra | tras volar | las dos sombras solo se ven cuando llueve, que es cuando hay nube | world/gale_secrets.gd ~ or Skies.veil() < .5: return Vector2.ZERO
+> zona:crag | tras volar | se acaban las rachas y la nube solo viene con la lluvia; si avisaste, un barril bajo cada alero que quede | world/skies.gd ~ if h == "ready": _barrels(zone)
+> zona:cinder | tras volar | llueve cada dieciocho minutos y crece hierba junto al camino, más cada día | world/skies.gd ~ if id == SkiesData.ASH and flown(): v._green(zone)
+> zona:hub | tras volar | llueve, Bram presume de razón y, si la cría es tu amiga, se posa en el pozo | world/skies.gd ~ static func bird() -> bool: return flown() and Chick.friend()
+> zona:hub | sin avisar | viven allí los siete que perdieron la casa; solo Isa te habla | data/skies_data.gd ~ const GONE_DOWN := {"tove"
+> problema:dryfield | tras volar, si el campo de Wenna sigue seco | brota | world/skies.gd ~ elif field == null or field.state != "done"
+> mision:spill | tras volar, si la granja quedó bajo el negro | brota hierba encima, y la familia lo comenta | world/skies.gd ~ static func burnt() -> bool: return Spill.end() == "farm"
+> persona:wenna | tras volar | siembra fuera del muro; si perdió la granja, no sabe si arrancar la hierba o arrodillarse | data/skies_words.gd ~ I've sown outside the wall.
+> persona:bryn | tras volar | lo comenta: agua, sesenta años tarde | data/skies_words.gd ~ Sixty years too late, but water.
+> persona:tansy | tras volar | la ceniza mojada no pasa por el cedazo, y tendrán que aprender otro oficio | data/skies_words.gd ~ Wet ash weighs three times as much
+> persona:joss | tras volar | las cabras encuentran la hierba del camino | data/skies_words.gd ~ Then they found the grass by the road.
+> persona:odger | tras volar | oye silbar los chorros con la lluvia | data/skies_words.gd ~ The spouts hiss when it falls on them.
+> persona:aldous | tras volar | la oye en el tejado | data/skies_words.gd ~ I thought it was more ash, but ash doesn't knock.
+> persona:pell | tras volar | la lluvia ya cae recta, y él lo había plantado todo torcido | data/skies_words.gd ~ I'd planted everything leaning.
+> persona:odo | tras volar | ni una niebla, pero se moja; sin avisar, ya no tiene a quién vender arriba | data/skies_words.gd ~ Not one fog! Now I get wet.
+> encargo:cloth | tras volar | las telas se las llevan los halcones y no las rachas | world/nest.gd ~ if Storm.flown() or Storm.glancing(): return 0.0
+> encargo:ledge | tras volar | ya no lo cuelgan en el tablón | world/adventurers.gd ~ or Skies.flown() or Skies.still()
+> sitio:lookout | según el final | se ven los tejados que faltan, por dónde va la lluvia y el verde en la ceniza | ui/front_lookout.gd ~ var torn := Storm.roofs()
+
+[mision:sled] El trineo
+estado: hecha
+codigo: Sled
+que: Una carrera contra Wren por el barranco helado, de la nieve a la pradera. La primera que ganas no cuenta; tras la segunda no te habla un rato.
+da: persona:wren
+final yours: el trineo es tuyo, y la cesta de Brill te sube cuando quieras.
+final left: el pueblo se perdió y ella se fue. El trineo se queda arriba, sin carrera.
+> persona:wren | mientras dura la carrera | te espera arriba y no baja a Hollowmere | world/kite.gd ~ if id == "wren" and Sled.keeps(): return zone.id == "hub"
+> zona:crag | al acabar, o si se lo pides a Brill | la cesta te sube desde el pie de la nube hasta La Calma | world/sled.gd ~ lift(sq(SledData.HIGH) + Vector2(0, 34))
+
+[problema:fogroad] La caravana de Odo en la niebla
+estado: hecha
+sitio: zona:crag
+> persona:odo | si lo salvas, la cría es tu amiga y hay puente | un día de cada tres sube a vender a La Calma | world/kite.gd ~ get("fogroad", {}).get("state", "") == "done": return sq(KiteData.ODO_UP)
+> zona:hub | si lo salvas | Ysolde tiene más pociones y más baratas, porque se las trae él; si se perdió, menos | core/purse.gd ~ npc == "ysolde" and _odo() == "done"
+
+[persona:wren] Wren
+estado: hecha
+que: Once años, y no sabe perder. Presume de haber hecho el puente, porque lanzó la cuerda.
+sitio: zona:crag
+
+[persona:hesper] Hesper
+estado: hecha
+que: Setenta años. Llena una cesta cada semana y no mira hacia arriba.
+sitio: zona:crag, sitio:calma
+
+[persona:corin] Corin
+estado: hecha
+que: El cordelero, padre de Mirrie y de Isa. Su padre fue con Ivo a comprar la cadena. Quiere que sus hijas no sepan nunca lo que es un trueno.
+sitio: zona:crag, sitio:calma
+
+[persona:dagny] La vieja Dagny
+estado: hecha
+que: Ochenta y tres años. La única que habla de la lluvia sin bajar la voz.
+sitio: zona:crag, sitio:calma
+> sitio:lookout | siempre | el vigía que esperó allí diecinueve años era Osk, su marido | data/gale_secret_words.gd ~ Osk's. My husband's. ... He had the horn.
+> zona:eyrie | siempre | la pintura la hizo su abuela | data/storm_words.gd ~ My grandmother painted them, inside the mountain
+
+[persona:odo] Odo
+estado: hecha
+que: El buhonero de la caravana, al pie del Risco. Echa la culpa a los halcones de los espejos que le faltan.
+sitio: zona:crag
+
+[artefacto:feather] La pluma del vendaval
+estado: hecha
+que: Se llena con tus hechizos. Ocho segundos de aletazos que levantan a quien está cerca y lanzan lejos a quien se arrima; a los jefes solo los frena.
+
+[artefacto:knot] El nudo
+estado: hecha
+que: Se llena con tus hechizos. Tres segundos en los que todo lo lanzado, tuyo y suyo, se queda quieto en el aire. Lleva dentro una pluma blanca.
+
+[artefacto:spy] El catalejo de Osk
+estado: hecha
+que: Desde un sitio alto, fuera de combate, miras lejos sin moverte. Está en la garita del vigía.
+> sitio:lookout | si lo tienes | desde la barandilla miras de cerca cada sitio | ui/front_lookout.gd ~ if not Artifacts.has("spy"): return false
+
+[criatura:hawk] Halcón del vendaval
+estado: hecha
+que: De noche duerme. Se lleva lo que brilla.
+sitio: zona:crag, zona:rise, zona:gale
+> sitio:halcones | siempre | es su nido, con lo que han robado | data/purse_data.gd ~ "id": "nest", "zone": "crag"
+> mision:storm | la noche de la tormenta | salen con ella, y los golpes de viento se los llevan | data/storm_data.gd ~ const FLOCK := [["hawk", "hawk"]
+
+[criatura:tempest] El Señor de la Tempestad
+estado: hecha
+que: Guarda la cumbre. No pasa de donde llega la cadena, y cuando el ave tira no puede defenderse.
+sitio: zona:crag
+> persona:hesper | siempre | es Ivo, su marido; al saber su nombre, el bestiario lo dice | core/bestiary.gd ~ NestWords.NAME if id == NestData.WHO and Nest.named()
+
+[criatura:zephyr] Céfiro
+estado: hecha
+sitio: zona:spire1, zona:spire2, zona:spire3, zona:spire4, zona:spireboss
+> encargo:ledge | siempre | son parte de lo que hay que limpiar en ese saliente del Risco | data/adventurer_data.gd ~ "foes": [["zephyr", 3]
+
+[criatura:galecaller] Llamavientos
+estado: hecha
+sitio: zona:spire2, zona:spire3, zona:spire4
+
+[criatura:skylancer] Lancero del cielo
+estado: hecha
+sitio: zona:spire3, zona:spire4
+
+[criatura:stormsentry] Centinela de la tormenta
+estado: hecha
+sitio: zona:spire3, zona:spire4
+
+[rumor:shiny] Tres espejos en un mes
+estado: hecha
+que: Lo cuenta Odo.
+> mision:mirror | siempre | te habla de lo que hay detrás: no eran solo los halcones | data/rumour_data.gd ~ ["q:mirror", "The hawks had nothing to do with it.
+> sitio:halcones | siempre | los halcones guardan lo que brilla en su nido | data/rumour_data.gd ~ ["chest:nest", "Half true.
+[rumor:bird] Un pájaro hecho de viento
+estado: hecha
+que: Lo cuenta Bram, y nadie le cree.
+> mision:mirror | siempre | te habla de ella | data/rumour_data.gd ~ "title": "A bird made of wind", "place": "Galecrag", "quest": "mirror"
+[rumor:calma] Un pueblo por encima de las nubes
+estado: hecha
+> sitio:calma | siempre | te habla de él | data/rumour_data.gd ~ True. Eight houses on six rocks, and soup.
+> mision:kite | siempre | avisa de que el puente cayó hace años | data/rumour_data.gd ~ The road up goes over a chasm, and its bridge fell years ago.
+[rumor:thunder] El trueno que nunca trae lluvia
+estado: hecha
+que: Lo cuenta Tove.
+> mision:nest | cuando ya has estado en La Calma | te habla de ella sin nombrarla: es el ave tirando de la cadena | data/rumour_data.gd ~ It was a bird, pulling at a chain
+[rumor:chained] La torre encadenada
+estado: hecha
+que: Lo cuenta un forajido al que dejas ir.
+> mision:nest | siempre | te habla de ella | data/rumour_data.gd ~ "place": "Galecrag", "quest": "nest"
+[rumor:sled] Nieve en el prado
+estado: hecha
+> mision:sled | con el puente puesto | te habla de ella | data/rumour_data.gd ~ "quest": "sled", "when": "done:kite"
+[rumor:post] El que siguió mirando
+estado: hecha
+que: Lo cuenta Ansgar, o el cuaderno del propio vigía.
+> sitio:lookout | cuando ya has estado en La Calma | te lleva a la garita del vigía | data/rumour_data.gd ~ "title": "The one who kept looking", "place": "Galecrag", "when": "calma"
+> artefacto:spy | cuando ya has estado en La Calma | está en esa garita | world/gale_secrets.gd ~ "glass": Artifacts.give("spy")
+[rumor:halfpaid] La otra mitad
+estado: hecha
+> persona:wystan | cuando ya has estado en La Calma | lo cuenta él: su padre vendió el ancla | data/rumour_data.gd ~ My father sold an anchor once, off a wreck
+> sitio:puerto-viejo | cuando ya has estado en La Calma | te habla de él | data/rumour_data.gd ~ "title": "The other half", "place": "Galecrag", "when": "calma"
+[rumor:twoshadows] Una sombra de más
+estado: hecha
+que: Lo cuenta Tove.
+> sitio:maga-piedra | cuando ya has estado en La Calma | te habla de ella | data/rumour_data.gd ~ "title": "One shadow too many", "place": "Galecrag", "when": "calma"
+[rumor:bowls] Tres pilas
+estado: hecha
+que: Lo cuenta Odo.
+> sitio:pilas | siempre | te habla de ellas | data/rumour_data.gd ~ They were for the rain. And behind the last one there's a room.
+[rumor:glints] Destellos en los pinos
+estado: hecha
+> mision:mirror | siempre | son los cinco espejos | data/rumour_data.gd ~ "title": "Flashes in the pines", "place": "Galecrag", "quest": "mirror"

@@ -1,0 +1,234 @@
+# Las cuatro mazmorras, sus sellos, sus criaturas y las runas
+
+[sello:stone] El sello de Piedra
+estado: hecha
+que: Los enemigos aturdidos reciben más daño de todo, y tú menos.
+> mision:door | si lo tienes o ya has entrado en la mina | la mina ya estaba abierta para ti | world/open_door.gd ~ static func been() -> bool:
+> mision:three | con el sello | lo que late abajo está en calma, que es media misión | world/signe.gd ~ static func still() -> bool:
+
+[sello:embers] El sello de Ascuas
+estado: hecha
+que: Tus quemaduras hacen más, y saltan al morir quien arde.
+> mision:wheel | con el sello | se puede girar la rueda que cierra la puerta de la lava | world/porter.gd ~ if not cold() and Save.d.seals.has("embers")
+> mision:spill | si acabaste la Forja antes | la Forja no se cierra hasta que pase la gran noche | world/spill.gd ~ not over() and not Save.d.seals.has("embers")
+
+[sello:gales] El sello de Vendavales
+estado: hecha
+que: Te mueves más deprisa y los enemigos desgastados reciben más.
+> mision:storm | con el grillete abierto | el ave echa a volar y llega la tormenta | world/storm.gd ~ static func due() -> bool: return Nest.chain() == "loose" and Save.d.seals.has("gales")
+> mision:nest | si acabaste la Aguja antes | la cadena ya no cierra su puerta | world/nest.gd ~ static func door_free()
+
+[sitio:mundo] El nivel del mundo
+estado: hecha
+que: Cada sello sube el nivel de todas las zonas peligrosas.
+> sello:stone | al ganarlo | sube el nivel de las criaturas de fuera | core/rules.gd ~ WORLD_STEP * Save.d.seals.size()
+> sello:embers | al ganarlo | sube el nivel de las criaturas de fuera | core/rules.gd ~ WORLD_STEP * Save.d.seals.size()
+> sello:tides | al ganarlo | sube el nivel de las criaturas de fuera | core/rules.gd ~ WORLD_STEP * Save.d.seals.size()
+> sello:gales | al ganarlo | sube el nivel de las criaturas de fuera | core/rules.gd ~ WORLD_STEP * Save.d.seals.size()
+
+[zona:deep1] Stoneheart Deep, la mina
+estado: hecha
+que: Un piso grande que va de pesos: la balanza, los puntales, la vía y los gólems. Las cuatro galerías abren la losa.
+> zona:quarry | siempre | se sale al fondo del pozo | data/world_data.gd ~ "to":"quarry"
+> zona:deepboss | con las cuatro galerías | bajo la losa está su señor | world/deep_heart.gd ~ Stoneheart Deep's slab (zone deepboss)
+
+[zona:deep2] Stoneheart Deep, planta 2 (cerrada)
+estado: hecha
+que: Queda en el juego, pero ningún camino lleva a ella.
+> zona:deep1 | siempre | era su continuación, y la mina nueva la sustituye | data/bestiary_data.gd ~ const CLOSED := ["deep2", "deep3"]
+
+[zona:deep3] Stoneheart Deep, planta 3 (cerrada)
+estado: hecha
+que: Queda en el juego, pero ningún camino lleva a ella.
+> zona:deep1 | siempre | era su continuación, y la mina nueva la sustituye | data/bestiary_data.gd ~ const CLOSED := ["deep2", "deep3"]
+
+[zona:deepboss] El corazón de la mina
+estado: hecha
+> sello:stone | al vencer al Corazón de Piedra | lo ganas | data/world_data.gd ~ "boss":"stoneheart","el":"earth"
+
+[zona:forge1] La Forja: el patio de escoria
+estado: hecha
+> zona:cinder | siempre | se sale al Camino de Ceniza | data/world_data.gd ~ "key":"forge","name":"The Ember Forge","el":"fire"
+> zona:forge2 | siempre | se sube en el montacargas | data/forge_data.gd ~ 2: {"zone": "forge2"
+
+[zona:forge2] La Forja: la fundición
+estado: hecha
+que: Un canal roto a propósito esconde una sala.
+> zona:forge3 | siempre | se sigue por el montacargas | data/forge_data.gd ~ 3: {"zone": "forge3"
+
+[zona:forge3] La Forja: los fuelles
+estado: hecha
+> zona:forge4 | siempre | se sigue por el montacargas | data/forge_data.gd ~ 4: {"zone": "forge4"
+
+[zona:forge4] La Forja: los moldes
+estado: hecha
+> zona:forgeboss | al abrir la puerta con las piezas fundidas | se llega a su señora | data/forge_data.gd ~ 5: {"zone": "forgeboss"
+
+[zona:forgeboss] El yunque de la Madre de la Forja
+estado: hecha
+> sello:embers | al vencerla | lo ganas | data/world_data.gd ~ "boss":"forgemother","el":"fire"
+> mision:wheel | con ella vencida | aquí está la rueda que cierra la puerta de la lava | world/porter.gd ~ PorterData.ROOM
+
+[zona:archive1] El Archivo Ahogado: el escritorio
+estado: hecha
+que: El agua de cada sala sigue la marea si no cierras su compuerta.
+> zona:marsh | siempre | se sale a la marisma | data/world_data.gd ~ "key":"archive","name":"The Drowned Archive"
+> zona:archive2 | siempre | por aquí se va a los depósitos | data/world_data.gd ~ "to":"archive2"
+> zona:archive3 | al abrir el paso | por aquí se va al canal | data/world_data.gd ~ "to":"archive3"
+
+[zona:archive2] El Archivo Ahogado: los depósitos
+estado: hecha
+> zona:archive1 | siempre | se vuelve al escritorio | data/world_data.gd ~ "to":"archive1"
+
+[zona:archive3] El Archivo Ahogado: el canal
+estado: hecha
+que: Las esclusas, los estantes que flotan y los baños de los monjes.
+> zona:archiveboss | al abrir la compuerta grande | se llega a su señor | data/world_data.gd ~ "to":"archiveboss"
+
+[zona:archiveboss] La sala de lectura inundada
+estado: hecha
+
+[zona:spire1] La Aguja: la sala
+estado: hecha
+> zona:crag | siempre | se sale a lo alto del Risco | data/world_data.gd ~ "key":"spire","name":"The Sky Spire"
+> zona:spire2 | siempre | te sube la corriente | data/spire_data.gd ~ 2: {"zone": "spire2"
+
+[zona:spire2] La Aguja: la galería
+estado: hecha
+> zona:spire3 | siempre | te sube la corriente | data/spire_data.gd ~ 3: {"zone": "spire3"
+
+[zona:spire3] La Aguja: el puente
+estado: hecha
+que: El rayo cae siempre en la misma varilla y se mete en una pared.
+> zona:spire4 | siempre | te sube la corriente | data/spire_data.gd ~ 4: {"zone": "spire4"
+
+[zona:spire4] La Aguja: el campanario
+estado: hecha
+> zona:spireboss | siempre | te sube la corriente | data/spire_data.gd ~ 5: {"zone": "spireboss"
+
+[zona:spireboss] La Aguja: la cima
+estado: hecha
+> sello:gales | al vencer al Soberano | lo ganas | data/world_data.gd ~ "boss":"sovereign","el":"wind"
+
+[runa:inversion] Runa de Inversión
+estado: hecha
+que: Los elementos rápidos se vuelven lentos, y al revés.
+> zona:deep1 | llenando de arena el depósito colgado | está ahí | data/rune_data.gd ~ "rune": "inversion"
+
+[runa:seeking] Runa de Búsqueda
+estado: hecha
+que: El hechizo tuerce hacia el enemigo más cercano.
+> zona:crag | en el risco de los halcones, donde solo te lleva el viento | está ahí | data/rune_data.gd ~ "rune": "seeking"
+
+[runa:distance] Runa de Distancia
+estado: hecha
+que: Lo que nace en ti nace donde apuntas.
+> zona:cinder | en el trozo de valle que la lava nunca tocó | está ahí | data/rune_data.gd ~ "rune": "distance"
+
+[runa:resonance] Runa de Resonancia
+estado: hecha
+que: El hechizo suena otra vez un segundo después, a media fuerza.
+> zona:archive3 | detrás de los libros de los baños | está ahí | data/rune_data.gd ~ "rune": "resonance"
+
+[runa:trail] Runa de Rastro
+estado: hecha
+que: Deja su elemento en el suelo.
+> zona:forge2 | tras el canal roto | está ahí | data/rune_data.gd ~ "rune": "trail"
+
+[runa:step] Runa de Paso
+estado: hecha
+que: Te lleva a donde cae el hechizo.
+> zona:spire3 | detrás de la varilla del rayo | está ahí | data/rune_data.gd ~ "rune": "step"
+
+[runa:gemini] Runa de Géminis
+estado: hecha
+que: Lanza dos a la vez, más flojos.
+> zona:gallows | en un cofre de Gallows Crag | está ahí | data/rune_data.gd ~ "rune": "gemini"
+
+[criatura:minegolem] Gólem de la mina
+estado: hecha
+que: Lo hicieron los mineros y sigue andando sin ellos. Su peso sirve en los puzles.
+sitio: zona:deep1
+
+[criatura:golem] Gólem de las profundidades
+estado: hecha
+que: Solo sale en la planta 3, que está cerrada: hoy no se le puede encontrar.
+sitio: zona:deep3
+
+[criatura:stoneheart] El Corazón de Piedra
+estado: hecha
+que: Señor de la mina. Cavaron hasta que algo les contestó latiendo.
+sitio: zona:deepboss
+
+[criatura:forgegolem] Gólem del yunque
+estado: hecha
+que: Lanza crisoles y gira con ellos.
+sitio: zona:forge3, zona:forge4
+
+[criatura:forgemother] La Madre de la Forja
+estado: hecha
+que: Señora de la Forja. Fría, es como pegarle a un yunque.
+sitio: zona:forgeboss
+
+[criatura:sovereign] El Soberano
+estado: hecha
+que: Señor de la Aguja.
+sitio: zona:spireboss
+
+[criatura:inkling] Ermitaño del tintero
+estado: hecha
+que: Se encierra la primera vez que le haces daño.
+sitio: zona:archive1, zona:archive2
+
+[criatura:paperfrog] Rana de papel mojado
+estado: hecha
+que: Escupe tinta.
+sitio: zona:archive1
+
+[criatura:scrollsnake] Serpiente de pergamino
+estado: hecha
+que: Se enrosca y espera a que te acerques.
+sitio: zona:archive2
+
+[criatura:octoreader] Pulpo lector
+estado: hecha
+que: Lee cuatro libros a la vez. Suelta una ola de tinta que un aturdimiento corta.
+sitio: zona:archive2
+
+[criatura:penfish] Pez pluma
+estado: hecha
+que: Solo embiste en el agua.
+sitio: zona:archive3, zona:archiveboss
+
+[criatura:inkcrab] Ermitaño del tanque de tinta
+estado: hecha
+que: Lleva puesto un tanque que robó a los monjes.
+sitio: zona:archive3
+
+[criatura:warden2] Guardián ahogado
+estado: hecha
+que: Fuera del juego hasta que se haga el valle del río.
+> sitio:valle | cuando se haga | sale allí | data/bestiary_data.gd ~ const WAITING := ["warden2"]
+
+[sitio:valle] El valle del río
+estado: aprobada
+que: Zona neutral entre Rimewater y la marisma.
+doc: docs/zona-valle.md
+> zona:rime | cuando se haga | la une con la marisma | docs/zona-valle.md
+> zona:marsh | cuando se haga | la une con Rimewater | docs/zona-valle.md
+
+[rumor:books] El monje que volvía seco
+estado: hecha
+> runa:resonance | siempre | te pone tras ella | data/rumour_data.gd ~ The monk who came back dry
+
+[rumor:channel] El canal que rompió
+estado: hecha
+> runa:trail | siempre | te pone tras ella | data/rumour_data.gd ~ The channel he broke
+
+[rumor:rod] Adónde va el rayo
+estado: hecha
+> runa:step | siempre | te pone tras ella | data/rumour_data.gd ~ Where the lightning goes
+
+[rumor:tank] La broma del capataz
+estado: hecha
+> runa:inversion | siempre | te pone tras ella | data/rumour_data.gd ~ The foreman's joke

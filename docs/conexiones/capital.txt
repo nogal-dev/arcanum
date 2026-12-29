@@ -1,0 +1,306 @@
+# La capital: el barrio oeste (capgate) y los talleres (workshops). Cómo se escribe está en docs/conexiones/LEEME.md
+# > destino | condición | qué pasa | prueba (archivo ~ trozo de código, o un documento si aún no está hecho)
+
+[zona:capgate] La capital: el barrio oeste
+estado: hecha
+que: La puerta oeste, el mercado, la posada, los baños y el patio escondido con su rejilla. No hay criaturas, salvo las que suben por la rejilla la noche de las farolas.
+doc: docs/capital.md, docs/capital-acabado.md, docs/capital-farolas.md
+> zona:rise | siempre | por la puerta oeste se sale al Alto | data/world_data.gd ~ "to":"rise","tx":3270,"ty":1152
+> zona:advhall | siempre | la casa de los aventureros, al pie de la escalinata | data/world_data.gd ~ "to":"advhall","tx":552,"ty":816
+> zona:workshops | con las farolas encendidas | se cruza la avenida por cuatro sitios; antes hay estacas | world/workshops.gd ~ static func shut(ex: Dictionary) -> bool: return ex.get("needs", "") == "avenue" and not open()
+
+[zona:workshops] La capital: los talleres
+estado: hecha
+que: Un canal con tres saltos, norias y un taller en cada esquina. Si el barrio está en tu contra, los cinco maestros no te dan trabajo ni te enseñan.
+doc: docs/capital-talleres.md
+> zona:foundry | siempre | se entra por su puerta | data/world_data.gd ~ "to":"foundry","tx":648,"ty":940
+> zona:glass | siempre | se entra por su puerta | data/world_data.gd ~ "to":"glass","tx":1150,"ty":336
+> zona:proof | siempre | se entra por su puerta | data/world_data.gd ~ "to":"proof","tx":1246,"ty":720
+> zona:mill | desde que revienta el suelo hasta que contestas en el patio | se baja por el agujero del molino | world/hush.gd ~ "hush:down": Sound.play("hit_water", mill(HushData.HOLE)) w.world.enter_zone(CellarData.ZONE
+
+[zona:foundry] La fundición
+estado: hecha
+que: La nave de Ottar, con el taller de moldes de Idony y el almacén. Tam gira la mesa.
+
+[zona:glass] La vidriería
+estado: hecha
+que: El taller de Ilvo. Bettany gira la caña si no la gira Nit.
+> zona:glassup | siempre | por la escalera | data/world_data.gd ~ "to":"glassup","tx":1133,"ty":566
+
+[zona:glassup] La vidriería, arriba
+estado: hecha
+que: Una pieza de cada cosa que Ilvo ha hecho y no se ha roto, y la ventana donde se deja el cristal del farol.
+
+[zona:proof] La casa de pruebas
+estado: hecha
+que: La de los arietes de Stane. Dag lleva el torno.
+
+[zona:mill] El sótano del molino parado
+estado: hecha
+que: La bomba de Osanna, seis grifos con la marca de cada taller y la grieta por la que suben los sorbos. Después de contestar en el patio ya no se baja: está lleno de agua.
+
+[zona:floors] Una casa de dos pisos (de prueba)
+estado: hecha
+que: Mapa de prueba, solo desde el panel F1. Nadie llega a él jugando.
+doc: docs/pisos.md
+> zona:capgate | siempre | de aquí salieron las casas con pisos de la capital | docs/pisos.md
+
+[mision:lamps] Las farolas que se apagan
+estado: hecha
+codigo: Lamps
+que: Una noche propia. Enciendes farolas muertas con cualquier elemento, sigues su luz hasta la rejilla y vences lo que se la bebe. Debajo hay una tubería cortada con una herramienta de los talleres.
+da: persona:lamplighter
+final free: hablas por Nit ante el guardia, o lo sacas luego del cuartel. Se queda libre.
+final held: te callas, o te vas sin contestar. Nit pasa la noche en el cuartel.
+final accused: dices que fue él. Al saberse la verdad, el barrio piensa peor de ti.
+> zona:workshops | al cobrar | quitan las estacas y se abre el barrio, con sus cinco encargos | world/workshops.gd ~ static func open() -> bool: return Lamps.state() == "done"
+> zona:capgate | al acabar | las farolas que encendiste en la calle se quedan con el color de tu elemento | world/lamps.gd ~ if d.state == "done" or (d.state == "ready" and w.at[i].distance_to(grate()) < w.wave): return d.trails.get(str(i), "warm")
+> zona:capgate | si absorbes una farola, cuando sea | no vuelve a arder nunca, y el barrio lo tiene en cuenta | world/lamps.gd ~ if _drunk(i): return ""
+> persona:lamplighter | al acabar, si encendiste la suya | arde con tu color y te lo cuenta | world/lamps.gd ~ T(LampData.WICK_COLOR[own])
+> persona:lamplighter | si absorbiste alguna farola | te pregunta por ella, como quien no quiere la cosa | world/lamps.gd ~ T(LampData.WICK_DRUNK)
+> persona:urchin | según lo que digas de él | te lo recuerda después; si lo acusaste, no quiere hablar contigo | data/lamp_data.gd ~ "accused": ["You said it was me.", "Go away."]
+> persona:urchin | si lo acusaste | duerme en la fundición y no en casa de Wick | data/home_data.gd ~ Nit sleeps at the foundry
+> zona:glass | si hablaste por él | Nit trabaja allí y Bettany ya no está | world/commission.gd ~ return nit != "free" if npc == "urchin"
+> zona:foundry | si lo acusaste | Nit barre allí y no levanta la vista | world/commission.gd ~ npc == "urchin" and nit != "accused"
+> persona:gate_sergeant | con Nit en el cuartel esa noche | lo suelta si le enseñas tres rastros de luz, o por la palabra de la Orden si eres de ella | world/lamps.gd ~ if Guild.member("sun") or trails().size() >= LampData.NEEDED
+> persona:gate_sergeant | al acabar | reconoce el sello de los talleres y te dice lo que piensa de lo que hiciste con Nit | world/lamps.gd ~ T(LampData.SERGEANT_STAMP)
+> mision:hush | al acabar | el corte y el sello del collar son lo que Orsola te explica | data/hush_words.gd ~ The pipe under the lamps was cut with one of our tools
+> mision:sill | esa noche | Aldith no te habla del umbral | world/sill_talk.gd ~ if Karma.hostile(SillData.GATE) or Lamps.night(): return {}
+> sitio:cuarto-posada | al acabar | Berta te abre la habitación y es tuya | world/homes.gd ~ _lock(d, Lamps.state() != "done", HomeData.KEPT)
+> sitio:cuarto-posada | al acabar | llega la lata de cerillas de Wick | data/home_data.gd ~ ["lamps", "tin"
+> criatura:sip | al acabar | su página del bestiario queda completa | core/bestiary.gd ~ if Save.d.get("lamps", {}).get("state", "") == "done": complete_once()
+> criatura:gulp | al acabar | su página del bestiario queda completa | data/bestiary_data.gd ~ const ONCE := ["sip", "gulp"]
+> sitio:cloaca | más adelante | lo que se bebe la luz viene de debajo de la ciudad | docs/capital.md
+
+[mision:bell] La campana en su barro
+estado: hecha
+codigo: Foundry
+que: El encargo del orbe. Rompes el barro solo donde brilla y al final le das un golpe: la campana se queda con la voz de ese elemento. Ottar te sube un nivel el orbe.
+da: persona:founder
+final done: la campana sale y se cuelga en el mercado. Si la estropeas, se funde otra y se repite.
+> zona:capgate | al acabar | cuelga en el campanario y toca sola de vez en cuando | world/foundry.gd ~ if zone.id in ["capgate", "workshops"] and state() == "done"
+> zona:workshops | al acabar | también se oye desde aquí | world/foundry.gd ~ from the workshops it is heard from the north
+> sitio:campanario | al acabar | cambia la campana rajada por la tuya, y entonces puedes elegir cuántos toques das | world/homes.gd ~ static func hung() -> bool: return Foundry.state() == "done"
+> mision:hush | al acabar | es uno de los encargos que cuentan: dos para que Orsola hable, cuatro para el arreglo | world/hush_talk.gd ~ q.goal.kind == "work" and q.id != HushData.QUEST
+> sitio:cuarto-posada | al acabar | llega una campana del tamaño de un dedal | data/home_data.gd ~ ["bell", "bell"
+
+[mision:glass] El cristal de un farol
+estado: hecha
+codigo: Glassworks
+que: El encargo de la canalización. Mantienes el vidrio a su punto, lo tocas con un elemento y lo subes a la ventana. Ilvo te sube un nivel la canalización. Hace falta saber canalizar y tener fuego, rayo o vapor.
+da: persona:glassblower
+final done: el cristal queda en la ventana con la luz de tu elemento. Si se rompe, hay otro.
+> zona:glassup | al acabar | tu cristal se queda en la ventana y tiñe la luz | world/glassworks.gd ~ Upstairs, by the window: its cradle, and your glass with the light through it
+> persona:urchin | si hablaste por él en las farolas | te gira la caña mientras trabajas | world/glassworks.gd ~ static func turner() -> String
+> mision:hush | al acabar | es uno de los encargos que cuentan | world/hush_talk.gd ~ q.goal.kind == "work" and q.id != HushData.QUEST
+> sitio:cuarto-posada | al acabar | llega una gota de vidrio con una burbuja | data/home_data.gd ~ ["glass", "drop"
+> sitio:rueda | cuando se haga | es el cristal de tu farol, con el elemento que guardó | docs/capital-cloaca.md
+
+[mision:ram] El golpe de un ariete
+estado: hecha
+codigo: Proving
+que: El encargo del escudo. Paras arietes en su momento justo y al final a la Abuela, que se parte. Stane te sube un nivel el escudo. Hace falta saber levantar uno y tener tierra, acero, arena, escarcha o planta.
+da: persona:prover
+final done: la Abuela se parte. Si fallas, se repite la ronda.
+> zona:workshops | al acabar | la cabeza de la Abuela queda junto a la puerta, con la marca de tu escudo | world/proving.gd ~ if zone.id == "workshops" and state() == "done"
+> zona:proof | al acabar | puedes practicar cuando quieras, sin premio | world/proving.gd ~ T(ProofData.PRACTISE)
+> mision:hush | al acabar | es uno de los encargos que cuentan | world/hush_talk.gd ~ q.goal.kind == "work" and q.id != HushData.QUEST
+> sitio:cuarto-posada | al acabar | llega una astilla de la Abuela | data/home_data.gd ~ ["ram", "splinter"
+> sitio:rueda | cuando se haga | pone el sello de «probado» en tu farol | docs/capital-cloaca.md
+
+[mision:wire] Tres agujeros en línea
+estado: hecha
+codigo: Wireworks
+que: El encargo de la lanza. Atraviesas tres placas de un tiro para que pase el cobre. Yorre te sube un nivel la lanza. Hace falta saber lanzarla y tener fuego, agua, arena, rayo o acero.
+da: persona:wiredrawer
+final done: el cobre pasa por los tres agujeros. Se puede repetir hasta que sale.
+> zona:workshops | al acabar | un cable cruza el canal con la comida de los barqueros, y puedes volver a tirar | world/wireworks.gd ~ Commission.finish(WireData.QUEST, "lance", WireData.LEARNED) _hang(Run.zone)
+> mision:hush | al acabar | es uno de los encargos que cuentan | world/hush_talk.gd ~ q.goal.kind == "work" and q.id != HushData.QUEST
+> sitio:cuarto-posada | al acabar | llega un rollo de hilo de cobre | data/home_data.gd ~ ["wire", "coil"
+> sitio:rueda | cuando se haga | es el hilo del que cuelga tu farol | docs/capital-cloaca.md
+
+[mision:kilns] Un solo aliento
+estado: hecha
+codigo: Kilns
+que: El encargo de la nova. Buscas el sitio desde el que tu aire llega a la vez a los tres hornos. Madda te sube un nivel la nova. Hace falta saber hacerla y tener fuego, rayo, vapor o viento.
+da: persona:potter
+final done: los tres hornos respiran a la vez para siempre.
+> zona:workshops | al acabar | tus tejas tapan el tejado de la cantina y ya no llueve en la sopa; puedes volver a soplar | world/kilns.gd ~ load(DIR + ("tiles" if state() == "done" else "tarp") + ".webp")
+> mision:hush | al acabar | es uno de los encargos que cuentan | world/hush_talk.gd ~ q.goal.kind == "work" and q.id != HushData.QUEST
+> sitio:cuarto-posada | al acabar | llega una teja con el pulgar de Madda | data/home_data.gd ~ ["kilns", "tile"
+> sitio:rueda | cuando se haga | es la cazoleta de tu farol | docs/capital-cloaca.md
+
+[mision:hush] El barrio que se calla
+estado: hecha
+codigo: Hush
+que: Cierras las tres llaves del agua y lo que aún suena es el ladrón: Osanna, que pinchó la tubería de las farolas para dar agua a seis talleres. Todos lo sabían y lo firmaron. En el patio decides qué se cuenta. Orsola no habla hasta que has hecho dos encargos.
+da: persona:wheel_master
+final truth: toda la verdad. Multa para cada firma, y Linnet y Sorrel cierran. Buen karma; el barrio te lo guarda.
+final osanna: solo ella. Se la llevan y el molino queda cerrado. Mal karma.
+final fix: que reventó una tubería vieja y la Rueda la arregla. Pide cuatro encargos hechos. Buen karma, menos si Aldith rompió su sello por ti.
+> persona:osanna | contado solo su nombre | se la lleva la guardia, y no da ningún otro | data/hush_words.gd ~ She hasn't said another name. Not one.
+> persona:osanna | con el arreglo | vuelve a moler y vive en el barrio | world/hush.gd ~ end() != "fix" if id == "osanna"
+> persona:osanna | contada toda la verdad | el molino queda cerrado por la Corona, y a ella ya no se la ve por el barrio | world/hush.gd ~ if Hush.end() in ["truth", "osanna"] and Hush.w.wake < 0: _barred
+> persona:wheel_master | según el final | te ofrece una silla en la Rueda, o te trata con frialdad; el trabajo no te lo quita | data/hush_words.gd ~ There's a chair for you in this house whenever you want it.
+> persona:gate_sergeant | si le pides que quite el sello de arriba | lo rompe ella; si luego mientes, se acordará | data/hush_words.gd ~ I broke a seal for you, mage, so I'd hear it from you.
+> persona:gate_sergeant | si rompes tú el sello | lo dice delante de todos en el patio | data/hush_words.gd ~ And there's a seal of the Crown's up there, on the ground.
+> persona:founder | según el final | una frase suya: paga la multa, recuerda a Osanna o presume de la tubería nueva | data/hush_words.gd ~ "founder": "The new pipe was cast here.
+> persona:glassblower | según el final | una frase suya: firmó, ya no canta, o hace los cristales de las farolas nuevas | data/hush_words.gd ~ I've stopped singing.
+> persona:prover | según el final | una frase suya | data/hush_words.gd ~ One woman against the whole quarter.
+> persona:wiredrawer | contado solo el nombre de Osanna | confiesa que hizo el alambre de su bomba | data/hush_words.gd ~ I pulled the wire for her pump.
+> persona:potter | según el final | una frase suya; con el arreglo hace las tejas del molino | data/hush_words.gd ~ I'm making the tiles for the mill's roof.
+> persona:urchin | según el final | una frase suya; con el arreglo enciende él las farolas nuevas | data/hush_words.gd ~ Wick lets me light the new ones by myself.
+> persona:master | si eres de la Orden | te dice qué esperaba la Orden de ti | data/hush_words.gd ~ That is what the Order hoped to hear.
+> persona:warlock | si eres del Círculo | se queja de que no se lo contaras antes a ellos | data/hush_words.gd ~ You told the guard where the pipe was cut before you told us.
+> zona:workshops | contada toda la verdad | cierran los talleres de Linnet y Sorrel, y no vuelven a sonar | data/hush_words.gd ~ const CLOSED := {"weaver"
+> zona:workshops | contado solo el nombre de Osanna | paran las herramientas cuando pasas cerca | world/hush.gd ~ static func shunned(p: Vector2) -> bool: return end() == "osanna"
+> zona:workshops | con el arreglo | la noria del molino vuelve a girar | world/hush.gd ~ static func milling() -> bool: return end() == "fix"
+> zona:capgate | con el arreglo | cuatro farolas nuevas en la calle del muro | world/hush.gd ~ if zone.id == "capgate" and end() == "fix": _new_lamps(zone)
+> mision:kilns | en el silencio | los tres hornos se apagan un rato y luego vuelven | world/hush.gd ~ Madda shuts her kilns
+> mision:sill | desde que se calla el barrio hasta que contestas | Aldith no te pide el umbral | world/sill_talk.gd ~ if not Sill.due() or Hush.quiet(): return {}
+> sitio:rueda | cuando se haga | con ella terminada, Orsola te llama a su gremio | docs/artificieros.md
+> sitio:cloaca | cuando se haga | se baja por la grieta del molino, y quién te espera depende del final | docs/capital-cloaca.md
+
+[sitio:campanario] La campana del mercado
+estado: hecha
+que: Se sube por la torre y se tira de la cuerda, que tiene cuatro nudos. El hermano Aum la cuida.
+sitio: zona:capgate
+> zona:capgate | con tres toques | la gente corre con cubos, el barrio piensa peor de ti y Aum pone una cadena en la escalera un rato | world/homes.gd ~ for z in HomeData.ZONES: Karma.word(z, "bad", HomeData.FALSE_ALARM)
+> zona:workshops | con tres toques | también aquí piensan peor de ti | data/home_data.gd ~ const ZONES := ["capgate", "workshops"]
+> zona:capgate | con cuatro toques, una sola vez | se encienden todas las farolas con el elemento de la campana, durante un rato, y nadie lo explica | world/homes.gd ~ static func lamp(i: int) -> String:
+> persona:lamplighter | tras los cuatro toques | se queja: cuarenta años con la escalera, y bastaba con tocar | data/home_data.gd ~ Nobody ever told me I could just ring.
+> persona:master | tras los cuatro toques | vio en qué orden se encendían y te pide que lo calles | data/home_data.gd ~ I would rather you told nobody that you noticed.
+> persona:warlock | tras los cuatro toques | llevaban mucho esperando que alguien lo hiciera | data/home_data.gd ~ We have waited a long time for somebody to do that
+
+[sitio:cuarto-posada] Tu habitación en la posada
+estado: hecha
+que: Encima de la chimenea, gratis para siempre. Dormir cura y da un rato de maestría y experiencia dobles. En la repisa llega un recuerdo de cada trabajo.
+sitio: zona:capgate
+
+[sitio:rueda] La Rueda, el gremio de los artificieros
+estado: aprobada
+que: La casa ya está y Orsola también; el gremio, sus rangos y la forja no. Los dos primeros rangos dan el farol y el carrete.
+sitio: zona:workshops
+doc: docs/artificieros.md, docs/capital-cloaca.md
+> persona:wheel_master | cuando se haga | te llama con dos encargos hechos | docs/artificieros.md
+> mision:three | para la prueba de oficial | Orsola no te la da hasta que llega el mineral de la cantera | docs/artificieros.md
+> sitio:cloaca | con el farol, de aprendiz | se abre | docs/artificieros.md
+
+[sitio:cloaca] La cloaca
+estado: idea
+que: Bajo toda la ciudad. Los restos de los talleres se mezclan y salen los elementos derivados. Más adentro, hacia la Corona, sigue lo que se bebe el agua.
+doc: docs/capital-cloaca.md
+> zona:capgate | cuando se haga | un atajo sale por la reja del patio escondido | docs/capital-cloaca.md
+> criatura:sip | cuando se haga | van a la luz de tu farol, y toman el color de la corriente que beben | docs/capital-cloaca.md
+> criatura:gulp | cuando se haga | hay dos al final del primer tramo | docs/capital-cloaca.md
+
+[persona:lamplighter] El viejo Wick
+estado: hecha
+que: El farolero. Cuarenta años con la misma escalera.
+sitio: zona:capgate
+> persona:urchin | siempre | le da un cobre por sujetar la escalera y le guarda una cama | data/home_data.gd ~ "id": "smallbed"
+
+[persona:urchin] Nit
+estado: hecha
+que: El chico que sujeta la escalera de Wick. Conoce todos los agujeros de la ciudad y no le gusta la oscuridad.
+sitio: zona:capgate
+
+[persona:gate_sergeant] La sargento Aldith
+estado: hecha
+que: Manda la guardia de la puerta oeste. Baja a los talleres cuando hay que preguntar algo.
+sitio: zona:capgate
+> encargo:sight | siempre | lo pide ella: ve a las criaturas desde la puerta y no puede salir | data/adventurer_words.gd ~ "sight": ["In sight of my wall"
+
+[persona:founder] Ottar
+estado: hecha
+que: El maestro fundidor. Su madre encendió los hornos hace once años.
+sitio: zona:foundry
+> persona:osanna | hace años | la madre de Ottar le enseñó a usar la sierra | data/people_data.gd ~ His mother taught her to use the saw.
+
+[persona:glassblower] Ilvo
+estado: hecha
+que: Sopla vidrio, siempre dos piezas de cada. Suyos son los cristales de las farolas del mercado.
+sitio: zona:glass
+> encargo:flasks | siempre | los seis frascos salen de su taller | data/adventurer_words.gd ~ "Ilvo's glassworks"
+
+[persona:prover] Stane
+estado: hecha
+que: Golpea todo lo que sale de los talleres y sella lo que queda en pie.
+sitio: zona:proof
+
+[persona:wiredrawer] Yorre
+estado: hecha
+que: Estira alambre en la casa más larga del barrio, desde hace treinta años.
+sitio: zona:workshops
+
+[persona:potter] Madda
+estado: hecha
+que: Cuece las tejas de media ciudad en tres hornos de leña. Le debía las suyas a la cantina desde otoño.
+sitio: zona:workshops
+
+[persona:wheel_master] Orsola
+estado: hecha
+que: Maestra de la Rueda, el gremio de los talleres. Firmó que no diría quién quita el agua.
+sitio: zona:workshops
+
+[persona:osanna] Osanna
+estado: hecha
+que: La molinera. Cuando la Corona subió el agua tres veces en un año, cortó la tubería de las farolas y la repartió a seis talleres. No sabía qué subía por la grieta.
+sitio: zona:mill
+> zona:capgate | antes de empezar | por su corte se apagan las farolas del norte | data/hush_words.gd ~ cut the pipe of the lamps. From here I share it out.
+
+[persona:artificer] El artificiero Brannoc
+estado: hecha
+que: El de la Orden. Lee las runas y las inscribe en tus hechizos. No enseña a quien va muy a lo oscuro. No es de la Rueda.
+sitio: zona:tower2
+> persona:porter | si traes runas sin leer | el portero manda a buscarlo y baja a la sala | core/runes.gd ~ Run.brannoc_down = true
+> zona:quarry | si no eres de la Orden | te manda a por sus cinceles, junto al campamento de los forajidos | data/rune_data.gd ~ const CHISELS := {"zone": "quarry"
+> zona:tower0 | con los cinceles de vuelta | su prueba de los tres sellos, y luego te enseña; a los de la Orden, sin prueba | world/rune_trial.gd ~ The trial is three seals in the tower's hall
+> persona:blood_sorcerer | si eres del Círculo | allí te enseña ella en su lugar | core/runes.gd ~ if not Guild.member("ash"): return {}
+
+[artefacto:soles] Las suelas de fieltro
+estado: hecha
+que: Las vende Ines, la sastra, por 300 coronas. Solo hay un par.
+sitio: zona:capgate
+> criatura:bandit | si las llevas puestas | los forajidos no te oyen correr | world/sight.gd ~ if P.running and not Artifacts.worn("soles")
+
+[criatura:sip] Sorbo
+estado: hecha
+que: Un charco que se levanta, hecho de lo que se escapó de la tubería. Te deja por cualquier luz y mientras bebe está indefenso. Su magia es del elemento de lo último que bebió.
+sitio: zona:capgate, zona:mill
+> mision:lamps | esa noche | suben por la rejilla del patio en dos oleadas | data/lamp_data.gd ~ const WAVES := [4, 5]
+> mision:hush | en el sótano | suben por la grieta hasta que abres los seis grifos | world/cellar.gd ~ var e := Enemy.make("sip", _crack_at()
+
+[criatura:gulp] El Gran Trago
+estado: hecha
+que: El grande, uno solo. Cerrado recibe la mitad de daño; bebiendo, el doble. Al secar una farola, revienta alrededor.
+sitio: zona:capgate
+> mision:lamps | tras las dos oleadas | dobla los barrotes y sale el último | world/lamps.gd ~ _rise("gulp")
+
+[rumor:lamps] Las farolas del norte
+estado: hecha
+> mision:lamps | siempre | te habla de ella | data/rumour_data.gd ~ "quest": "lamps"
+[rumor:papers] Pagan por papel
+estado: hecha
+> mision:badge | siempre | te habla de los aventureros y de su prueba | data/rumour_data.gd ~ "id": "papers", "title": "They pay by the paper", "place": "The capital", "quest": "badge"
+[rumor:four] Cuatro marcas junto a una torre
+estado: hecha
+> sitio:campanario | siempre | te habla del cuarto toque; te lo cuenta Lorne, el librero, o medio plano en su casa | data/rumour_data.gd ~ "truth": [["four"
+[rumor:bell] Nueve días con una campana
+estado: hecha
+> mision:bell | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "bell", "when": "workshops"
+[rumor:glass] Una mano que sepa parar
+estado: hecha
+> mision:glass | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "glass", "when": "workshops"
+[rumor:ram] Trae un escudo
+estado: hecha
+> mision:ram | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "ram", "when": "workshops"
+[rumor:wire] Tres agujeros en línea
+estado: hecha
+> mision:wire | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "wire", "when": "workshops"
+[rumor:kilns] Las tejas que no llegan
+estado: hecha
+> mision:kilns | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "kilns", "when": "workshops"
+[rumor:mill] Del molino no habla nadie
+estado: hecha
+> mision:hush | con los talleres abiertos | te habla de ella | data/rumour_data.gd ~ "quest": "hush", "when": "workshops"

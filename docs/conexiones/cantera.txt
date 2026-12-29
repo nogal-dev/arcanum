@@ -1,0 +1,248 @@
+# La cantera (Greystone Quarry). Cómo se escribe está en docs/conexiones/LEEME.md
+
+[zona:quarry] La cantera de Piedragrís
+estado: hecha
+que: Una de las cuatro zonas alrededor de Hollowmere. Un pozo en escalones con la mina al fondo y ocho canteros que aguantan una barrera.
+doc: docs/zona-cantera.md, docs/zona-cantera-misiones.md
+> zona:hub | siempre | por el sur se llega a Hollowmere | data/world_data.gd ~ "to":"hub","tx":1440,"ty":90
+
+[zona:burrow] La galería de los puntales
+estado: hecha
+que: Detrás de la boca del norte. La sostienen cinco puntales podridos.
+> zona:quarry | siempre | se sale a la cantera | data/world_data.gd ~ "to":"quarry","tx":3614,"ty":1412
+> mision:mouths | si los tiras de dentro afuera, o con fuego | la boca del norte queda bien cerrada; en otro orden, a medias | world/burrow.gd ~ Quarry._d()["north"] = w.end
+
+[zona:covered] La galería tapada
+estado: hecha
+que: En el norte del escalón alto. Tres lámparas, una puerta atrancada por fuera y Signe detrás. Se puede entrar sin que nadie te lo pida.
+> zona:quarry | siempre | se sale al escalón alto | data/world_data.gd ~ "to":"quarry","tx":3966,"ty":812
+
+[zona:under] Bajo el corro
+estado: hecha
+que: Un cuarto bajo las piedras del corro. Se abre al llevar a su sitio la que anda sola.
+> zona:quarry | siempre | se sale al corro | data/world_data.gd ~ "to":"quarry","tx":1152,"ty":1056
+> artefacto:plumb | la primera vez que bajas | la descuelgas | world/quarry_secrets.gd ~ Artifacts.give("plumb")
+
+[problema:rockslide] El derrumbe del camino
+estado: hecha
+> persona:dunstan | siempre | es quien pide ayuda; con el camino despejado te lleva a la barrera | world/quarry.gd ~ static func leads() -> bool:
+> mision:mouths | si echaste más monte encima | Thora no te pide nada hasta que cierras dos bocas por tu cuenta | world/quarry_talk.gd ~ if Quarry.razed() and not d.fetched
+> persona:jory | si echaste más monte y cierras dos bocas | sale a buscarte a preguntar por qué | world/quarry.gd ~ if state() == "" and razed() and shut() == 2
+> mision:door | si echaste más monte y nadie te habla | los bandidos abren la mina igual, sin noche ninguna | world/open_door.gd ~ (Quarry.razed() and Quarry.state() == "" and not Quarry._d().fetched)
+> encargo:flour | si echaste más monte | no sale | world/escort.gd ~ "flour": return not Quarry.razed()
+
+[mision:mouths] Tres bocas
+estado: hecha
+codigo: Quarry
+que: Cierras las tres bocas por las que salen las criaturas y bajas la barrera con tres carros. Una boca cerrada antes de que te lo pidan cuenta igual.
+da: persona:thora
+final three: llegan los tres carros y la barrera queda entera.
+final two: llegan dos. La puerta de Dunstan acaba en la barrera.
+final one: llega uno. La barrera queda con huecos.
+> zona:quarry | cada boca cerrada | se van las criaturas que vivían de ella | world/quarry.gd ~ if QuarryData.PACKS[id].has(i): return 0
+> persona:jory | en la oleada | tira la primera piedra, y desde entonces todos pelean | world/quarry.gd ~ if at.call(6.0): _say("jory", QuarryWords.LEAVE_HER)
+> persona:berit | en la oleada | una criatura se planta delante de ella | world/quarry.gd ~ v.brute = _rise("brute", berit.position
+> persona:dunstan | con menos de tres carros | su puerta está en la barrera y en su casa cuelga una manta | world/quarry_homes.gd ~ if d.home == "dunstan" and Quarry.state() == "held" and int(Quarry._d().carts) < 3
+> persona:rook | según cómo cerraste la del este | te alaba las cuñas o te echa en cara la roca rota | world/open_door_talk.gd ~ DoorWords.R_TAKEN if Quarry.mouth("east") == "whole"
+> mision:door | con la barrera abajo | se abre: no queda ni una criatura al fondo | world/open_door.gd ~ static func due() -> bool: return state() == "" and Quarry.state() == "held"
+
+[mision:door] La puerta abierta
+estado: hecha
+codigo: OpenDoor
+que: Una noche bajas solo al fondo del pozo: unos bandidos están abriendo la mina, y quien quita las grapas trabajó aquí.
+da: persona:dunstan
+final unseen: nadie te ve. El cajón entero, y vuelven dos familias a la fila.
+final seen: te ven y los canteros bajan a pelear. Medio cajón y una familia; pueden morir cuatro.
+final deal: aceptas las tres noches de Rook y dices que no había nadie. A los tres días muere Ansel y nadie sabe que fuiste tú.
+> persona:rook | según lo que decidas | atado en la fila, suelto o muerto | world/open_door.gd ~ People.add("rook", {BanditData.SPARE: "free"
+> persona:ansel | si te ven y cae sin nadie al lado | muere; también pueden Roald, Merrin y Aila | data/door_data.gd ~ const MORTAL := ["ansel", "roald", "merrin", "aila"]
+> persona:ansel | tres días después del trato | muere en la barrera | world/open_door.gd ~ if not d.dead.has("ansel"): d.dead.append("ansel")
+> persona:thora | al acabar | recuerda cómo fue la noche | world/open_door.gd ~ People.add("thora", "door_" + how)
+> artefacto:heartbeat | con el trato | tu mitad te espera tras el carro viejo | world/open_door.gd ~ Artifacts.give("heartbeat")
+> artefacto:canary | con el trato | ya no te lo dan | world/signe.gd ~ if not OpenDoor.end() == "deal": Artifacts.give("canary")
+> zona:deep1 | hasta que pasa esa noche | la mina está cerrada; después queda un hueco para ti, o la puerta de par en par con el trato | world/open_door.gd ~ if d.state == "done": return "forced" if d.end == "deal" else "gap"
+> mision:pile | al acabar; con el trato, cuando ya ha muerto Ansel | se abre | world/colossus.gd ~ OpenDoor.end() in ["unseen", "seen"] or OpenDoor.turned()
+> mision:pile | con el trato | el Coloso ya está despierto, faltan Ansel y Berit y el cubo está vacío | world/colossus.gd ~ "stage": "empty" if OpenDoor.turned() else "full"
+> mision:three | con Rook atado | te dice dónde está la galería si le cortas la cuerda | world/signe_talk.gd ~ if id == "rook": return _rook(n, close, reopen)
+> mision:sill | si Ansel murió | Berit está sola delante del corro | world/sill_talk.gd ~ var one := OpenDoor.fell("ansel")
+
+[mision:pile] Un montón de piedras
+estado: hecha
+codigo: Colossus
+que: Bajan todos, y el montón de bloques de la mina es el Coloso. Solo se rompe para siempre con tres cuñas mojadas.
+da: persona:thora
+final whole: suben todos.
+final lost: alguno muere allí abajo.
+> persona:ansel | si cae y nadie se queda a su lado | muere; también pueden Roald, Merrin y Aila | world/colossus.gd ~ static func died(id: String) -> void:
+> persona:thora | al acabar | recuerda si subieron todos | world/colossus.gd ~ People.add("thora", "pile_done" if whole else "pile_lost")
+> criatura:colossus | al partirlo | no vuelve a levantarse | world/colossus.gd ~ return 1 if state() == "fight" else -1
+> mision:mouths | al acabar | la barrera pasa delante de la mina | world/quarry.gd ~ static func line() -> int: return 3 if Colossus.works()
+> mision:three | al acabar | se abre | world/signe.gd ~ static func due() -> bool: return Colossus.works() and state() == ""
+> mision:sill | al acabar | se abre, si en la cantera no te odian | world/sill.gd ~ static func due() -> bool: return state() == "" and Colossus.works()
+> mision:q4 | roto para siempre | cuenta como guardián para Tobin, aunque cojas el encargo después | world/quests.gd ~ if Colossus.state() in ["over", "done"]: count(next, "colossus")
+> zona:quarry | al acabar | la cantera trabaja: martillos, carros y la vagoneta entre el fondo y el borde | world/quarry_works.gd ~ static func riding() -> bool:
+> zona:hub | al acabar | hay piedra de aquí en la herrería y un umbral nuevo en el Salón | world/quarry_works.gd ~ if zone.id == "hub": return _abroad(zone)
+> sitio:lookout | al acabar | se la ve trabajando desde el mirador | ui/front_lookout.gd ~ if Colossus.works(): _works()
+
+[mision:three] Tres y uno
+estado: hecha
+codigo: Signe
+que: Bajaron cuatro a subir los pesos de la mina y subieron tres. La que falta es Signe, la hermana de Thora: Dunstan atrancó la puerta con ella dentro.
+da: persona:thora
+final thora: se lo cuentas a Thora. Dunstan se va a vivir solo a la cantera vieja.
+final truth: le das la chapa a Dunstan y le dices la verdad. Lo cuenta él.
+final lie: se la das y le dices que fue rápido. Cuando despejan el norte se descubre la mentira.
+final lamp: a Thora solo le llevas la lámpara y una historia amable. También se descubre.
+final none: solo le dices que el contrapeso estaba izado. Es ella quien te lleva a la galería.
+> zona:covered | siempre | allí están las lámparas, la puerta y Signe | data/signe_data.gd ~ const ZONE := "covered"
+> zona:deep1 | siempre | dentro están el tablero de las chapas y su nombre en tiza | world/signe.gd ~ if not zone.id in [QuarryData.ZONE, SigneData.ZONE, "deep1"]: return
+> persona:dunstan | si Thora lo sabe por ti o descubre la historia de la lámpara | se va de la fila | world/signe.gd ~ d.out = d.out or d.told == "lamp"
+> persona:dunstan | si le diste la chapa | trabaja al lado de Thora | world/signe.gd ~ SigneData.OLD if gone() else SigneData.BESIDE if beside()
+> persona:thora | si mentiste y despejan el norte | te espera junto al camino y no vuelve a hablarte, ni ella ni la fila | world/signe.gd ~ People.add("thora", "signe_cold")
+> persona:rook | si le cortas la cuerda | cuenta dónde está la galería y se va | world/signe_talk.gd ~ OpenDoor._d().rook = "free"
+> artefacto:canary | al aceptarla, si no hubo trato con Rook | Thora te lo da | world/signe.gd ~ Artifacts.give("canary")
+> artefacto:heartbeat | si ya habías cogido tu mitad | te lo da | world/signe.gd ~ if OpenDoor.state() == "done" and OpenDoor._d().half == "taken": Artifacts.give("heartbeat")
+> mision:mouths | si te retiran la palabra | las casas de la fila se cierran | world/quarry_homes.gd ~ d.locked = not open_() or Signe.cold()
+> mision:sill | si te retiran la palabra | Jory te explica las tres maneras en vez de Thora | world/sill_talk.gd ~ id == ("jory" if Signe.cold() else "thora")
+> persona:wheel_master | cuando se haga la historia de los artificieros | la primera caja de mineral, que manda Thora, es con lo que empieza | docs/artificieros.md ~ Thora manda la primera caja de mineral
+
+[mision:sill] Una sola piedra
+estado: hecha
+codigo: Sill
+que: La puerta oeste de la capital necesita un umbral de una pieza. El que mandes es el que pisas después.
+da: persona:gate_sergeant
+final cut: lo cortas con Jory, y lleva su marca.
+final cracked: mandas la rajada tapada con polvo. A los días se parte.
+final found: uno de los numerados. Si no era el sano, también se parte.
+final quiet: te llevas un Quieto. Se mueve un palmo cada vez que vuelves y la puerta ya no cierra.
+> zona:capgate | al mandarlo | queda en la puerta oeste | world/sill.gd ~ if zone.id == SillData.GATE: return live._lay_gate(zone)
+> persona:gate_sergeant | si se parte | pierdes nombre en la capital: ella había respondido por la piedra | world/sill.gd ~ People.add("gate_sergeant", "sill_broke")
+> persona:carter | con uno de los numerados | Rusk reconoce el número | world/sill_talk.gd ~ People.add("carter", "sill_number")
+> persona:jory | si mandas la suya rajada | no le pone su marca, y lo recuerda | world/sill_talk.gd ~ People.add("jory", "sill_dust")
+> persona:berit | si vas a por un Quieto | la apartas con magia, y no lo olvida | world/sill.gd ~ People.add(id, "sill_shoved" if id == "berit"
+> persona:ansel | si vas a por un Quieto | lo apartas y se cae | world/sill.gd ~ else "sill_shoved_him")
+> mision:mouths | si te llevas un Quieto | las criaturas vuelven a la barrera de noche | world/sill.gd ~ if not Sill.broken() or not Sill.state() in ["laid", "done"]: return
+> zona:under | si te llevas un Quieto | se cierra para siempre | world/quarry_secrets.gd ~ if Sill.broken() and d.home
+> artefacto:plumb | si te llevas un Quieto antes de cogerla | se pierde: la piedra que anda ya no te sigue | world/quarry_secrets.gd ~ if Sill.broken(): return
+
+[persona:thora] Thora
+estado: hecha
+que: Manda en la cantera. Hermana de Signe, la que no subió.
+sitio: zona:quarry
+
+[persona:dunstan] Dunstan
+estado: hecha
+que: Cuarenta años cortando piedra. Fue uno de los cuatro que bajaron, y quien atrancó la puerta.
+sitio: zona:quarry
+
+[persona:jory] Jory
+estado: hecha
+que: El aprendiz. Suyas son las cuñas de la boca del este.
+sitio: zona:quarry
+
+[persona:berit] Berit
+estado: hecha
+que: Hace la sopa y lleva el cubo contra el Coloso.
+sitio: zona:quarry
+> persona:ansel | siempre | es su marido | data/door_words.gd ~ const B_ALONE := ["Thirty-one years
+
+[persona:ansel] Ansel
+estado: hecha
+que: El más viejo de la fila, y otro de los cuatro que bajaron.
+sitio: zona:quarry
+> mision:three | siempre | su lámpara es una de las tres de la galería | data/signe_data.gd ~ const LAMPS := [["ansel"
+
+[persona:rook] Rook
+estado: hecha
+que: Fue cantero, y otro de los cuatro. Ahora abre la mina con los bandidos.
+sitio: zona:quarry
+> mision:door | esa noche | te ofrece el trato de las tres noches | world/open_door_talk.gd ~ OpenDoor.give_nights()
+
+[artefacto:canary] El canario de latón
+estado: hecha
+que: Canta antes de un golpe que no ves venir, y todo va más despacio medio segundo.
+
+[artefacto:heartbeat] El latido
+estado: hecha
+que: Late cada cuatro segundos. Lo que lanzas justo en el latido no cuesta maná.
+> zona:under | siempre | late a la vez que la pared del cuarto | world/quarry_secrets.gd ~ It beats as the ore does, every four seconds
+
+[artefacto:plumb] La plomada
+estado: hecha
+que: Las caídas no te hacen daño.
+
+[encargo:deaf] La Sorda
+estado: hecha
+que: La caza que te sube a rango C, con Brida y Gorm. Sale tras pagarte otros encargos.
+sitio: zona:quarry
+final dead: la matáis. Paga más.
+final alive: la dejáis ir.
+> persona:brida | al cobrarlo | recuerda la caza, y desde el rango C se la puede contratar | world/adventurer_talk.gd ~ for id in ["brida", "gorm"]: People.add(id, "deaf")
+> persona:gorm | al cobrarlo | recuerda la caza, y desde el rango C se le puede contratar | world/adventurer_talk.gd ~ for id in ["brida", "gorm"]: People.add(id, "deaf")
+> encargo:heap | hasta cobrarlo | cuelga del tablero, pero es de rango C y no lo puedes coger | data/adventurer_data.gd ~ const ABOVE := ["heap", "deaf"]
+> mision:door | esa noche | la Sorda no está | world/deaf.gd ~ if OpenDoor.on() and OpenDoor.night() or Quarry.marching() or Colossus.together(): return Hunts.clear()
+> mision:mouths | mientras bajan los carros | la Sorda no está | world/deaf.gd ~ if OpenDoor.on() and OpenDoor.night() or Quarry.marching() or Colossus.together(): return Hunts.clear()
+> mision:pile | mientras estáis con el Coloso | la Sorda no está | world/deaf.gd ~ if OpenDoor.on() and OpenDoor.night() or Quarry.marching() or Colossus.together(): return Hunts.clear()
+
+[criatura:pebble] Duende de guijarro
+estado: hecha
+que: Te tira su propio puño, que le vuelve a crecer.
+sitio: zona:quarry, zona:burrow, zona:deep1, zona:deepboss
+
+[criatura:spiker] Púa de aguja
+estado: hecha
+que: Clava las garras en el suelo.
+sitio: zona:quarry, zona:burrow, zona:deep1
+
+[criatura:brute] Bruto de piedra
+estado: hecha
+que: Levanta la porra antes de dar.
+sitio: zona:quarry, zona:cinder
+
+[criatura:quaker] Montículo temblón
+estado: hecha
+que: Un sapo de roca que se ilumina antes de golpear el suelo.
+sitio: zona:quarry
+
+[criatura:rook] Rook
+estado: hecha
+> persona:rook | siempre | es él | data/door_data.gd ~ "rook": {"id": "rook", "name": "Rook"
+
+[criatura:colossus] El Coloso de la cantera
+estado: hecha
+que: Dormido parece un montón de bloques. Si vas solo es un guardián como los demás, y se vuelve a juntar.
+sitio: zona:quarry
+> mision:q2 | si lo vences | vale como guardián para Tobin | data/world_data.gd ~ "name":"A road guardian","giver":"tobin"
+
+[criatura:deaf] La Sorda
+estado: hecha
+que: No ve ni oye: va a lo que toca el suelo. Quieto, te pierde.
+> encargo:deaf | siempre | es la presa de ese encargo | data/hunt_data.gd ~ "heap": "heap", "deaf": "deaf"}
+
+[rumor:mine] La mina que respira
+estado: hecha
+> zona:deep1 | siempre | te habla de ella | data/rumour_data.gd ~ "id": "mine", "title": "The mine that breathes"
+[rumor:barred] Atrancadas antes de que anochezca
+estado: hecha
+> mision:mouths | siempre | te habla de ella | data/rumour_data.gd ~ "title": "Barred before dusk", "place": "Greystone Quarry", "quest": "mouths"
+[rumor:staples] Una puerta que no se abre
+estado: hecha
+> mision:door | si sueltas a un bandido | te habla de ella | data/rumour_data.gd ~ "title": "A door that doesn't open", "place": "Greystone Quarry", "quest": "door"
+[rumor:signe] Bajaron cuatro
+estado: hecha
+> mision:three | siempre; también en el libro de turnos del cofre del islote | te habla de ella | data/rumour_data.gd ~ "title": "Four went down", "place": "Greystone Quarry", "quest": "three"
+[rumor:hat] Medio sombrero
+estado: hecha
+> encargo:deaf | con la chapa de aventurero | te habla de ella | data/rumour_data.gd ~ "title": "Half a hat", "place": "Greystone Quarry", "when": "done:badge"
+[rumor:sill] El umbral partido
+estado: hecha
+> mision:sill | con la cantera en marcha | te habla de ella | data/rumour_data.gd ~ "quest": "sill", "when": "works"
+[rumor:clover] Trébol
+estado: hecha
+> zona:covered | siempre | Gerda ha perdido una oveja, que te lleva hasta el escalón de la galería | data/rumour_data.gd ~ "title": "Clover"
+[rumor:nine] Nueve, u ocho
+estado: hecha
+> zona:under | siempre | al corro le falta una piedra; si la llevas, se abre | data/rumour_data.gd ~ "title": "Nine, or eight"
+[rumor:leans] Algo que se apoya
+estado: hecha
+> mision:pile | tras la puerta abierta | te habla de ella | data/rumour_data.gd ~ "quest": "pile", "when": "done:door"

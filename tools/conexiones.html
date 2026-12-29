@@ -8,7 +8,7 @@ a{color:#9fd0f5;cursor:pointer;text-decoration:none}a:hover,a:focus{text-decorat
 </style><main><input id="q" placeholder="Busca a alguien, una misión, un objeto…" autofocus><div id="o"></div></main><script>
 const D=/*DATOS*/null,A=D.all,$=i=>document.getElementById(i),P=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase(),
 E=s=>String(s).replace(/[&<>"]/g,c=>'&#'+c.charCodeAt()+';'),
-K={mision:'Misión',zona:'Zona',persona:'Persona',artefacto:'Artefacto',tesoro:'Tesoro',problema:'Problema',rumor:'Rumor',encargo:'Encargo',sello:'Sello',criatura:'Criatura',sitio:'Sitio'},
+K={mision:'Misión',zona:'Zona',persona:'Persona',artefacto:'Artefacto',tesoro:'Tesoro',problema:'Problema',rumor:'Rumor',encargo:'Encargo',sello:'Sello',criatura:'Criatura',runa:'Runa',sitio:'Sitio'},
 kind=i=>K[i.split(':')[0]]||'',link=i=>A[i]?`<a href="#${i}">${E(A[i].name)}</a>`:`<span class="no">${E(i)}</span> <span class="k">sin ficha todavía</span>`,
 row=(i,w,t)=>`<div class="l"><b>${link(i)}</b> <span class="k">${kind(i)}</span><br>${w&&w!='siempre'?`<span class="k">${E(w[0].toUpperCase()+w.slice(1))}:</span> `:''}${E(t)}</div>`;
 function list(q){const p=P(q),h=Object.values(A).filter(i=>P(i.name+' '+i.id+' '+(i.que||'')).includes(p)).sort((a,b)=>P(b.name).includes(p)-P(a.name).includes(p)||a.name.localeCompare(b.name));

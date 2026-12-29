@@ -1,0 +1,356 @@
+# El Camino de Ceniza (Cinder Road). Cómo se escribe está en docs/conexiones/LEEME.md
+
+[zona:cinder] El Camino de Ceniza
+estado: hecha
+que: Tercera zona alrededor de Hollowmere. Verde al oeste, con la granja de Wenna, y negra al este, con el río de lava, Vegahonda enterrada y la Forja al fondo.
+doc: docs/zona-ceniza.md, docs/zona-ceniza-misiones.md
+> zona:hub | siempre | por el oeste se llega a Hollowmere | data/world_data.gd ~ "to":"hub","tx":2830,"ty":1176
+
+[zona:vega] Bajo Vegahonda
+estado: hecha
+que: La cocina de Aldous y las casas de al lado, bajo la ceniza.
+> zona:cinder | siempre | se baja por la chimenea que humea | world/smoke.gd ~ return w.world.enter_zone(SmokeData.BELOW, sq(SmokeData.SPAWN))
+
+[zona:tube] El túnel vacío
+estado: hecha
+que: El hueco que deja la lava al irse. Atajo entre el lado del lago y la granja.
+> zona:cinder | con el río apagado | sus dos bocas dan al valle | world/porter.gd ~ if p.distance_to(sq(D.EAST)) < D.MOUTH_BY
+> sitio:valle-verde | si nunca hiciste el puente de lava | se sube por la grieta | world/ash_secrets.gd ~ "vale:up": w.world.enter_zone(AshSecretData.ZONE
+
+[sitio:valle-verde] El valle como era
+estado: hecha
+que: Un trozo verde tras el barranco: un banco, un manzano y un cofre con una runa. Se rompe el borde mientras pasa la lava, y el brazo que cae al barranco queda de puente.
+sitio: zona:cinder
+> mision:flow | si rompes el borde durante la colada | se abre el paso, y la lava de abajo se para ocho segundos | world/ash_secrets.gd ~ Flow.w.hold = maxf(Flow.w.hold, AshSecretData.RELIEF)
+> mision:spill | si lo rompes en la gran noche | se abre el paso, y la lava de abajo se para ocho segundos | world/ash_secrets.gd ~ return Spill.on() and Spill.w.head > AshSecretData.PASSES + 2
+> persona:wenna | si le llevas una manzana | planta dos brotes junto a la granja, o junto a las tiendas si la perdió | world/ash_secrets.gd ~ d.where = "camp" if Spill.lost("farm") else "farm"
+
+[sitio:arbol-terco] El árbol terco
+estado: hecha
+que: Cinco raíces secas que beben agua, vapor, planta o el cubo de la granja. Con las cinco vuelve el manantial.
+sitio: zona:cinder
+> persona:wenna | con el manantial | le sube el pozo, y te paga | world/ash_secrets.gd ~ People.add("wenna", "spring")
+> mision:spill | con el manantial | la lava baja más despacio hacia la granja | world/ash_secrets.gd ~ if not spring() or way != "farm"
+
+[sitio:surtidor-arisco] El surtidor que no te deja acercarte
+estado: hecha
+que: Sopla mientras estés cerca, por lo que tiene en el fondo. Se le absorbe el vapor o se hiela y metes la mano, o se empuja desde abajo con tierra, acero o raíces.
+sitio: zona:cinder
+> artefacto:warmstone | al vaciarlo | te la da, y desde entonces sopla a compás como los demás | world/ash_secrets.gd ~ Artifacts.give("warmstone")
+> persona:odger | al vaciarlo | queda apuntado en su página | world/ash_secrets.gd ~ People.add("odger", "warm")
+
+[problema:dryfield] El campo de Wenna
+estado: hecha
+que: El calor se ha bebido el pozo y el campo se muere. Quemárselo la pone en tu contra para siempre.
+sitio: zona:cinder
+> persona:wenna | si lo arrasas | no vuelve a hablarte, ni nadie de la granja | world/flow_talk.gd ~ if field != null and field.get("razed", false): return {} if id == "wenna"
+> mision:flow | si ya había pasado antes | la colada no llega nunca | world/flow.gd ~ Troubles.state("dryfield") == null and Run.mode == "play"
+> mision:flow | si lo arrasas | Wenna no te enseña las estacas, y se acaba mal | world/flow.gd ~ if st.get("razed", false):
+> mision:wallwork | si lo arrasas | Wenna no te pide el muro | world/favour.gd ~ return Flow.state() == "done" and not razed()
+> mision:pasture | si lo arrasas | la granja no sube a ayudar con el pasto | world/favour.gd ~ return Flow.state() == "done" and not razed()
+> mision:smoke | si lo arrasas | no puedes dar la carta a Wenna ni a Bryn | world/smoke_talk.gd ~ return Flow.state() in ["", "done"] and not (field != null and field.get("razed", false))
+> mision:spill | si lo arrasas | Bryn no te pide nada | world/spill.gd ~ Smoke.letter() != "bryn" and not Favour.razed()
+> mision:storm | si el campo vive y ya hay puente | Wenna sube ella misma a La Calma; si no hay puente o se perdió, te da un puñado de tierra | world/storm.gd ~ var comes: bool = field != null and field.state != "lost" and Kite.done()
+
+[mision:flow] La colada
+estado: hecha
+codigo: Flow
+que: Una lengua de lava baja por el cauce hacia la granja, y se la desvía por tres hoyos. Empieza sola al acercarte. Lo que se enfría se queda para siempre.
+doc: docs/lava.md
+da: persona:wenna
+sitio: zona:cinder
+final held: llenas tres hoyos. Se para en el muro de la familia.
+final door: llenas dos. Se para a tres pasos de la casa.
+final shed: llenas uno. Se lleva el cobertizo.
+final hives: no llenas ninguno. Se lleva también las colmenas.
+> problema:dryfield | a la mañana siguiente | el pozo se ha secado y empieza; antes, espera | world/flow.gd ~ static func waits(trouble: String)
+> persona:wenna | al acabar | recuerda hasta dónde llegó, y te enseña las estacas | world/flow.gd ~ People.add("wenna", "flow_" + d.end)
+> mision:smoke | si aún no ha pasado | Aldous te cuenta lo suyo, pero antes te manda a la linde | world/smoke_talk.gd ~ [go if Flow.over() else edge]
+> mision:wallwork | al acabar | Wenna quiere un muro que aguante sin ti | world/favour.gd ~ return Flow.state() == "done" and not razed()
+> mision:pasture | al acabar | la granja se fía de ti y sube con heno si se lo pides | world/favour.gd ~ return Flow.state() == "done" and not razed()
+> mision:spill | si aún no ha pasado | la gran noche no puede empezar | world/spill.gd ~ Smoke.state() == "done" and Flow.over()
+> encargo:oil | al acabar | puede salir su papel | world/escort.gd ~ "oil": return Flow.over() and not Spill.lost("camp")
+
+[mision:herd] Las cabras de la roca
+estado: hecha
+codigo: Herd
+que: La lava rodea la roca donde pastan seis cabras, con Joss encima. Hay que hacerles un paso, y la vieja no baja sin su cabrito.
+da: persona:tansy
+sitio: zona:cinder
+final all: las seis y el cabrito, que te sigue cuando pasas por el campamento.
+final some: falta alguna cabra, o el cabrito.
+final joss: solo Joss. Él te da las gracias; Tansy no, porque vivían de ellas.
+final walked: no la hiciste y el río se apagó. Se bajan ellas solas.
+> persona:joss | según el final | lo recuerda | world/herd.gd ~ People.add("joss", "herd_" + end())
+> persona:tansy | según el final | lo recuerda | world/herd.gd ~ People.add("tansy", "herd_" + e)
+> mision:pasture | si se salvó alguna cabra | Tansy te pide el pasto | world/favour.gd ~ else Herd.state() == "done" and Herd.out() > 0
+> mision:wallwork | si no volvió solo Joss | los ceniceros se fían de ti y bajan a hacer el muro | world/favour.gd ~ return (Herd.state() == "done" and Herd.end() != "joss")
+> mision:spill | si sacaste al cabrito | si nadie avisa al campamento, Odger muere por volver a buscarlo; si no, vuelve por la criba de su madre | world/spill.gd ~ "kid" if Herd.state() == "done" and Herd._d().kid else "sieve"
+> mision:spill | a medias | la gran noche no puede empezar | world/spill.gd ~ or not Herd.state() in ["", "done"]
+
+[mision:spout] El grande
+estado: hecha
+codigo: Spout
+que: El surtidor grande lleva un mes parado porque la fuerza se le va por cuatro bocas. Se tapan todas o se deja una abierta, que silba cuando la lava va a moverse.
+da: persona:odger
+sitio: zona:cinder
+final hot: tapas las cuatro. El grande te sube ocho casillas sin quemarte, y la tina te cura del todo.
+final whistle: dejas una abierta. La tina cura la mitad, y esa boca avisa.
+> persona:odger | según el final | lo recuerda; prefiere la boca que silba | world/spout.gd ~ People.add("odger", "spout_" + how)
+> mision:spill | si dejaste una abierta | el silbido despierta al campamento aunque nadie lo haga, y Odger no muere | world/spill.gd ~ if w.past and w.way == "camp" and not w.woke.camp and Spout.end() == "whistle"
+> mision:spill | a medias | la gran noche no puede empezar | world/spill.gd ~ or not Spout.state() in ["", "done"]
+> mision:wallwork | acabada | los ceniceros se fían de ti y bajan a hacer el muro | world/favour.gd ~ or Spout.end() != "" and Spout.state() == "done"
+> mision:smoke | siempre | el surtidor suelto te lanza al saliente donde están la estaca que falta y la carta | world/spout.gd ~ Smoke.sq(SmokeData.LANDS)
+
+[mision:smoke] El humo
+estado: hecha
+codigo: Smoke
+que: Aldous vive bajo la única chimenea que humea. Te cuenta la noche en que abrió la puerta del valle y te manda contar los anillos secos del poste: uno, como entonces. La carta que falta decide el resto.
+da: persona:aldous
+sitio: zona:cinder, zona:vega
+final aldous: le das la carta a él. Sale a la luz y se sienta fuera.
+final wenna: se la das a Wenna. Vuelve a tallar ese año y la estaca vuelve a su hueco.
+final bryn: se la das a Bryn. La lee dos veces.
+final nadie: te la callas, o no la encuentras.
+> persona:aldous | con la carta, o si lo convences tras juntar a los dos pueblos | sale de su agujero | world/smoke.gd ~ People.add("aldous", "out")
+> persona:wenna | si le das la carta | sabe lo que su abuela no llegó a mandar | world/smoke.gd ~ People.add(id, "letter_" + id)
+> persona:bryn | si le das la carta | sabe que su padre estaba dentro esa noche | world/smoke.gd ~ People.add(id, "letter_" + id)
+> artefacto:bellows | en la última casa de debajo | está en un clavo | world/smoke.gd ~ Artifacts.give("bellows")
+> mision:spill | al acabar | Aldous puede empezar la gran noche cuando le digas | world/spill.gd ~ Smoke.state() == "done" and Flow.over()
+> mision:spill | si la carta fue para Bryn | no te pide lo del campamento, y ayuda | world/spill.gd ~ return bryn() == "letter" or Smoke.letter() == "bryn"
+> mision:pasture | si la carta fue para Wenna | te da el heno por su abuela | world/favour_talk.gd ~ W.ASK_HAY_LETTER if Smoke.letter() == "wenna"
+> mision:wallwork | si la carta fue para Wenna | cambia lo que dice cuando Aldous baja a verlos | world/favour.gd ~ Smoke.letter() != "wenna": w.scene[6]
+> mision:hermit | con la carta o la casa de debajo sin encontrar | la caracola que sale de esa misión murmura en este valle | world/hermit.gd ~ return Smoke.hidden() or AshSecrets.hidden()
+> mision:wheel | si Aldous ha salido | sube contigo a ver al Guardián; si no, hay que romperlo | world/porter.gd ~ state() == "asked" and how() == "" and Smoke.out() and not Spill.deal()
+
+[mision:wallwork] El muro
+estado: hecha
+codigo: Favour
+que: Wenna quiere un muro que aguante sin ti. O este favor o el pasto, nunca los dos.
+da: persona:wenna
+sitio: zona:cinder
+final magic: con tu magia. Es el que menos aguanta.
+final hand: piedra a piedra, con Wat y Nell.
+final together: bajan los ceniceros y lo hacen en diagonal, de piedra negra. Los dos pueblos se reconcilian.
+> mision:pasture | si coges este | el pasto se pierde para siempre, y al revés | world/favour.gd ~ if pick() != "": return false
+> persona:wenna | si lo hacéis juntos | se reconcilia con los ceniceros | world/favour.gd ~ for id in ["wenna", "tansy", "bess", "odger"]: People.add(id, "together")
+> persona:tansy | si lo hacéis juntos | se reconcilia con la granja | world/favour.gd ~ for id in ["wenna", "tansy", "bess", "odger"]: People.add(id, "together")
+> persona:odger | si lo hacéis juntos | Bess le contesta al silbido | world/favour.gd ~ for id in ["wenna", "tansy", "bess", "odger"]: People.add(id, "together")
+> persona:aldous | si lo llevas con los dos pueblos | juntos, lo escuchan; si aún no se hablan, se gritan por encima de él | world/favour.gd ~ People.add("aldous", "quarrel")
+> mision:spill | en la gran noche | aguanta 7 segundos el de magia, 14 el de mano y 55 el negro | data/spill_data.gd ~ const WALLS := {"": 0.0, "magic": 7.0
+> mision:spill | juntos y con Aldous delante | se puede ir todos al desagüe y no perder ninguna casa | world/spill.gd ~ static func can_drain() -> bool: return Favour.together() and Favour.met()
+> mision:spill | a medias | la gran noche no puede empezar | world/spill.gd ~ or not Favour.state() in ["", "done"]
+> mision:herd | si lo hacéis juntos | las cabras pasan el invierno bajo los frutales de la granja | world/herd.gd ~ Favour.wintering()
+
+[mision:pasture] El pasto
+estado: hecha
+codigo: Favour
+que: Las cabras de Tansy comen hierba con ceniza. O este favor o el muro, nunca los dos.
+da: persona:tansy
+sitio: zona:cinder
+final washed: limpias seis trozos de hierba con agua, vapor, viento o planta. Dura unos días y vuelve a estar gris.
+final night: metes las cabras de noche en el prado de la granja. La granja deja de hablarte un rato, y más si os ven.
+final together: la granja sube con heno. Los dos pueblos se reconcilian.
+> persona:wenna | si lo haces de noche | lo recuerda, y peor si te vieron | world/favour.gd ~ People.add("wenna", "favour_caught" if d.caught else "favour_night")
+> persona:tansy | si lo hacéis juntos | se reconcilia con la granja, como con el muro | world/favour.gd ~ for id in ["wenna", "tansy", "bess", "odger"]: People.add(id, "together")
+> persona:aldous | si lo llevas con los dos pueblos | lo mismo que con el muro: lo escuchan solo si ya se hablan | world/favour.gd ~ People.add("aldous", "quarrel")
+> mision:spill | juntos y con Aldous delante | se puede ir todos al desagüe y no perder ninguna casa | world/spill.gd ~ static func can_drain() -> bool: return Favour.together() and Favour.met()
+> mision:spill | si os juntasteis y se pierden las tiendas | el campamento nuevo está en los frutales y no en el camino | world/spill.gd ~ return "orchard" if Favour.together() else "road"
+> mision:spill | a medias | la gran noche no puede empezar | world/spill.gd ~ or not Favour.state() in ["", "done"]
+> mision:herd | si lo hacéis juntos | las cabras pasan el invierno bajo los frutales de la granja | world/herd.gd ~ Favour.wintering()
+
+[mision:spill] La gran noche
+estado: hecha
+codigo: Spill
+ajeno: mision:door
+que: La lava no se puede parar, solo mandarla a un lado. Aldous la empieza cuando se lo digas, y no con otra cosa del valle a medias. La víspera, Bryn te pide que vaya a las tiendas y que no avises.
+da: persona:aldous
+sitio: zona:cinder
+final farm: la granja queda bajo lo negro, y los suyos viven con los ceniceros.
+final camp: las tiendas quedan bajo lo negro, y los suyos viven cerca de la granja. Si habías dicho que sí a Bryn y nadie avisó, se van para siempre.
+final drain: los dos pueblos abren el desagüe y no se pierde ninguna casa. Quien pica puede morir.
+> zona:forge1 | hasta que pasa | la Forja está cerrada | world/spill.gd ~ begins_with("forge") and not over()
+> persona:odger | va a las tiendas y nadie las despierta | muere | world/spill.gd ~ if side == "camp": w.dies = "odger"
+> persona:tansy | trato con Bryn | se va para siempre, con todo el campamento | world/spill.gd ~ return deal() and id in SpillData.FOLK.camp
+> persona:joss | trato con Bryn | se va para siempre | world/spill.gd ~ return deal() and id in SpillData.FOLK.camp
+> persona:tansy | en el desagüe, si cae y nadie la atiende | muere | data/spill_data.gd ~ const DIG := {"wat"
+> persona:joss | en el desagüe, si cae y nadie lo atiende | muere | data/spill_data.gd ~ const DIG := {"wat"
+> persona:wenna | en el desagüe, si cae y nadie la atiende | muere | data/spill_data.gd ~ const DIG := {"wat"
+> persona:bryn | en el desagüe, si leyó la carta, cae y nadie lo atiende | muere | data/spill_data.gd ~ "bryn": [225.0, 94.0, -40.0]
+> persona:wenna | si se pierde la granja | vive en el campamento | data/spill_data.gd ~ const FARM_AT := {"wenna"
+> persona:bryn | trato con él | valla el sitio de las tiendas y te paga | world/spill.gd ~ People.add("bryn", "spill_deal")
+> persona:aldous | trato con Bryn | si se había visto con los dos pueblos, no vuelve a hablarte | world/spill_talk.gd ~ if id == "aldous" and Favour.met(): lines = [W.A_NEVER]
+> artefacto:iron | si aceptas la paga de Bryn | te lo da | world/spill.gd ~ Artifacts.give("iron")
+> artefacto:stake | si abrís el desagüe | te la dan en la mesa, por la mañana | world/spill.gd ~ else: Artifacts.give("stake")
+> mision:wheel | hasta que pasa | Aldous no te habla del Guardián | world/porter_talk.gd ~ if not Spill.over():
+> mision:wheel | si se abrió el desagüe | la rueda gira a la primera; si no, hay que picarlo después | world/porter.gd ~ static func drained() -> bool: return Spill._of("drained", false)
+> mision:wheel | trato con Bryn | nadie quiere picar el desagüe, y la puerta no se cierra nunca | world/porter.gd ~ PorterWords.BLOCKED_DEAL if Spill.deal()
+> mision:smoke | cuando pasa | el poste enseña más anillos secos | world/smoke.gd ~ SmokeData.DRY_AFTER if Spill.over()
+> mision:herd | si se pierden las tiendas | el redil cambia de sitio | world/spill.gd ~ if lost("camp"): return sq(SpillData.PENS[new_camp()])
+> mision:spout | si se pierden las tiendas | ya no hay tina | world/spout.gd ~ not Spill.lost("camp") and Run.fight <= 0
+> encargo:ember | si se pierden las tiendas | ya no sale | world/adventurers.gd ~ if id == "ember" and Spill.lost("camp"): return false
+> encargo:oil | si se pierden las tiendas | ya no sale | world/escort.gd ~ "oil": return Flow.over() and not Spill.lost("camp")
+> sitio:lookout | si se pierde una de las dos | desde arriba se ve lo negro donde estaba | ui/front_lookout.gd ~ W.FARM_GONE if Spill.lost("farm")
+
+[mision:wheel] La puerta desde dentro
+estado: hecha
+codigo: Porter
+ajeno: mision:pile, mision:witch, mision:nest
+que: Aldous hizo al Guardián para que nadie volviera a entrar, y nadie le dijo hasta cuándo. Dentro de la Forja, vencida su Madre, una rueda cierra la puerta de la lava.
+da: persona:aldous
+sitio: zona:cinder, zona:forgeboss
+final kneels: Aldous se lo dice él mismo, y el Guardián se queda de portero.
+final broken: lo rompes. Puedes llevarle un trozo a Aldous.
+> persona:aldous | según el final | tiene quien le haga compañía en la puerta, o no | world/porter.gd ~ People.add("aldous", "wheel_"
+> criatura:warden | según el final | deja de pelear para siempre o se rompe | world/porter.gd ~ var over := {PorterData.WHO: how() != ""
+> mision:q4 | según el final, de rodillas o roto | cuenta como guardián para Tobin, aunque cojas el encargo después | world/porter.gd ~ var over := {PorterData.WHO: how() != ""
+> zona:cinder | con la rueda cerrada | el río queda negro y se pisa, y hay la mitad de criaturas | world/porter.gd ~ static func pack(zone_id: String, n: int)
+> zona:tube | con la rueda cerrada | se abre | world/porter.gd ~ if p.distance_to(sq(D.EAST)) < D.MOUTH_BY
+> mision:herd | si no la habías hecho | las cabras se bajan solas de la roca | world/porter.gd ~ "end": "walked"
+> mision:smoke | con la rueda cerrada | el poste tiene secos todos los anillos | world/smoke.gd ~ return SmokeData.RINGS if Porter.cold()
+> persona:bryn | si leyó la carta y no hiciste lo suyo | baja a picar el desagüe con Wat, Joss y Tansy | data/porter_data.gd ~ const CREW := ["wat", "joss", "tansy", "bryn"]
+> persona:tansy | si se quedó sin abrir el desagüe | baja a picarlo | data/porter_data.gd ~ const CREW := ["wat", "joss", "tansy", "bryn"]
+> persona:joss | si se quedó sin abrir el desagüe | baja a picarlo | data/porter_data.gd ~ const CREW := ["wat", "joss", "tansy", "bryn"]
+> encargo:iron | con la rueda cerrada | el rastro acaba en las fuentes, porque ya no hay lava | world/hunts.gd ~ static func cold() -> bool: return Porter.cold()
+> encargo:spikes | con la rueda cerrada | ya no sale | world/adventurers.gd ~ id == "spikes" and Porter.cold()
+> sitio:lookout | con la rueda cerrada | desde arriba el río se ve negro | ui/front_lookout.gd ~ W.LAVA_COLD if Porter.cold()
+
+[persona:wenna] Wenna
+estado: hecha
+que: Manda en la granja del último verde. Vive con Wat, su marido, Nell, su hija, y la tía Bess. Su abuela clavó la primera estaca.
+sitio: zona:cinder
+> persona:bryn | siempre | es su primo | data/people_data.gd ~ "Wenna's cousin.
+
+[persona:aldous] Aldous
+estado: hecha
+que: Era el capataz de la Forja. Hace sesenta años abrió la puerta del valle, salvó a doscientas personas y la lava enterró Vegahonda. Se cree odiado y nadie sabe que vive.
+sitio: zona:vega, zona:cinder
+> criatura:warden | siempre | lo hizo él, para que nadie volviera a entrar | data/porter_words.gd ~ On the fifth I cast one that doesn't get tired
+
+[persona:bryn] Bryn
+estado: hecha
+que: El primo amable de Wenna. Siempre sabe de quién es cada tierra. Su padre murió esa noche dentro de la Forja, y a él le dijeron que estaba en la feria.
+sitio: zona:cinder
+
+[persona:tansy] Tansy
+estado: hecha
+que: Manda en los ceniceros, cinco tiendas sobre trineos.
+sitio: zona:cinder
+
+[persona:odger] Odger
+estado: hecha
+que: Un viejo cenicero nacido en Vegahonda, como Bess, la tía de Wenna. Entiende el volcán por los surtidores.
+sitio: zona:cinder
+
+[persona:joss] Joss
+estado: hecha
+que: El cabrero de los ceniceros, casi un crío.
+sitio: zona:cinder
+
+[artefacto:bellows] El fuelle de bolsillo
+estado: hecha
+que: Una esquiva perfecta aparta a los que tienes encima, sin hacerles daño.
+
+[artefacto:warmstone] La piedra tibia
+estado: hecha
+que: La escarcha de los enemigos te hace daño, pero ni te frena ni te congela.
+
+[artefacto:iron] El hierro de marcar
+estado: hecha
+que: Con su tecla marca a una criatura, y unos segundos ella y las demás se pelean. A los jefes, no. Lo llenan tus golpes.
+
+[artefacto:stake] La estaca de linde
+estado: hecha
+que: Con su tecla la clavas, y unos segundos ninguna criatura salvo los jefes cruza la línea. Lo que lanzan sí entra. La llenan tus golpes.
+
+[rumor:stakes] Una estaca por primavera
+estado: hecha
+> mision:flow | hasta que pasa | apunta a la granja y sus estacas | data/rumour_data.gd ~ "quest": "flow"
+
+[rumor:crows] Los cuervos del Camino de Ceniza
+estado: hecha
+> mision:herd | hasta que pasa | apunta a la roca de las cabras | data/rumour_data.gd ~ "quest": "herd"
+
+[rumor:spouts] Un surtidor callado
+estado: hecha
+> mision:spout | hasta que pasa | apunta a las fuentes | data/rumour_data.gd ~ "quest": "spout"
+
+[rumor:salt] A media hora andando
+estado: hecha
+> mision:wallwork | hasta que se hace un favor | apunta a los dos pueblos que no se hablan | data/rumour_data.gd ~ "quest": "wallwork"
+
+[rumor:doorkeeper] No sale detrás de ti
+estado: hecha
+> mision:wheel | hasta que pasa | apunta al Guardián, que no se aparta de su puerta | data/rumour_data.gd ~ "quest": "wheel"
+
+[rumor:bignight] Sesenta años justos
+estado: hecha
+> mision:spill | cuando ya conoces a Aldous | apunta a la gran noche | data/rumour_data.gd ~ "quest": "spill", "when": "q:smoke"
+
+[rumor:chimney] Humo de una casa enterrada
+estado: hecha
+> mision:smoke | hasta que pasa | apunta a la chimenea de Aldous | data/rumour_data.gd ~ "quest": "smoke"
+
+[rumor:gap] La estaca que no está
+estado: hecha
+que: También lo cuenta Bess, la tía de Wenna.
+> mision:smoke | desde la colada | apunta a la carta, al pie de la estaca que falta | data/rumour_data.gd ~ "when": "q:flow|done:flow"
+
+[rumor:axe] El hacha rota
+estado: hecha
+> encargo:iron | hasta que se resuelve | apunta a la salamandra de hierro | data/rumour_data.gd ~ ["hunt:iron", "True. She was dressed in iron."]
+
+[rumor:shy] No quiere compañía
+estado: hecha
+> sitio:surtidor-arisco | cuando ya has estado en la zona | apunta a él | data/rumour_data.gd ~ ["stone", "It had a stone at the bottom
+
+[rumor:orchard] El trozo que no tocó
+estado: hecha
+> sitio:valle-verde | cuando ya has estado en la zona | apunta a él | data/rumour_data.gd ~ ["orchard", "True. There is grass, a bench
+
+[criatura:imp] Salamandra de ascuas
+estado: hecha
+sitio: zona:cinder, zona:tube
+
+[criatura:devil] Remolino de polvo
+estado: hecha
+sitio: zona:cinder, zona:crag, zona:shelter, zona:rise, zona:gallows
+
+[criatura:warden] Guardián de Ceniza
+estado: hecha
+que: El guardián de hierro de la puerta de la Forja. No se aparta de ella.
+sitio: zona:cinder
+
+[criatura:cinderling] Gota de escoria
+estado: hecha
+que: En el valle solo sale de noche.
+sitio: zona:tube, zona:forge1, zona:forge2, zona:forge3, zona:forge4, zona:forgeboss
+> zona:cinder | de noche | sale junto con los remolinos | data/daytime_data.gd ~ "cinder": [["cinderling", "devil"], 3, 4]
+
+[criatura:emberlancer] Mantis de atizadores
+estado: hecha
+que: En el valle hay dos, cada una por su lado, hasta que se cierra la puerta de la lava.
+sitio: zona:cinder, zona:forge3, zona:forge4
+
+[criatura:flarecaller] Olla a presión
+estado: hecha
+sitio: zona:forge2, zona:forge3, zona:forge4
+
+[criatura:ironimp] Salamandra de hierro
+estado: hecha
+que: Una salamandra de ascuas vestida de hierro. Fría casi nada le hace daño; caliente, todo.
+sitio: zona:cinder
+
+[encargo:iron] La salamandra de hierro
+estado: hecha
+que: Una caza, una sola vez. Paga 80 muerta y 50 si vuelve a la lava.
+sitio: zona:cinder
+final dead: la matas, en caliente.
+final alive: caliente y tranquila junto a la lava, vuelve a entrar y suelta el hierro.
+> criatura:ironimp | siempre | es la pieza | data/hunt_data.gd ~ const BEAST := {"iron": "ironimp"
+> criatura:imp | si aún no has visto ninguna | el papel no sale | data/adventurer_data.gd ~ "alive": 50, "once": true, "after": 1, "met": "imp"
+
+[encargo:ember] Una brasa viva
+estado: hecha
+que: Se lleva una brasa del fuego de los ceniceros al brasero de Harl, en la entrada de Hollowmere. Paga 40. Se apaga por el camino, y antes si corres.
+sitio: zona:cinder, zona:hub

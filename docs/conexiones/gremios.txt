@@ -1,0 +1,430 @@
+# Los gremios: la Orden Solana, el Círculo de Ceniza, los aventureros y los forajidos. Cómo se escribe está en docs/conexiones/LEEME.md
+# Los encargos de escolta (harina, aceite, telas) están en aventureros.txt; las cacerías, en la zona de cada una.
+
+# ---------------------------------------------------------------- la Orden Solana
+
+[sitio:orden-solana] La Orden Solana
+estado: hecha
+que: El gremio de la luz, en su torre de la Loma Solana. Pide karma +20 para entrar, y tres rangos por encargos y karma. Solo se puede estar en una torre. Si tu karma baja, te guardan la capa y te cierran las escaleras. Se llamará Colegio del Cenit.
+doc: docs/torres.md, docs/gremios-historias.md, docs/design-notes.md
+> zona:tower1 | al entrar en la Orden | se te abre el estudio | data/guild_data.gd ~ {"name": "Apprentice", "floor": 1
+> zona:tower2 | con dos encargos y karma +35 | se te abre el taller | data/guild_data.gd ~ "floor": 2, "contracts": 2, "karma": 35.0
+> zona:tower3 | con los tres encargos y karma +60 | se te abre el observatorio | data/guild_data.gd ~ "floor": 3, "contracts": 3, "karma": 60.0
+> sitio:circulo-ceniza | si eres de la Orden | el Contacto no te admite hasta que la dejes | data/guild_ash_data.gd ~ You wear the Order's colours
+> persona:artificer | si eres de la Orden | te enseña a inscribir runas sin encargo ni prueba | core/runes.gd ~ if not Guild.member("sun"):
+> mision:lamps | si eres de la Orden | tu palabra basta para que la sargento suelte a Nit; si no, hacen falta los rastros | world/lamps.gd ~ if Guild.member("sun") or trails().size() >= LampData.NEEDED:
+> mision:hush | si eres de la Orden | Edric te dice qué le parece lo que contaste en el patio | world/hush_talk.gd ~ if guild.has(id) and not Guild.member(guild[id]): return {}
+
+[persona:porter] Osric, el portero
+estado: hecha
+que: Guarda la puerta de la Torre Solana y dice quién sube.
+sitio: zona:tower0
+> sitio:orden-solana | con karma +20, o +10 si pasaste la prueba de Brannoc | te admite, te guarda la capa y te deja irte | world/guild.gd ~ RuneData.PROVEN_KARMA if D(id) == GuildData and Runes.proven()
+
+[persona:master] Maestro Edric
+estado: hecha
+que: Enseña en la torre y reparte los encargos de la Orden.
+sitio: zona:tower1
+> mision:bell | tras dar cuatro toques con la campana nueva | vio desde la torre en qué orden contestaron las farolas, y te pide que no lo cuentes | data/home_data.gd ~ I would rather you told nobody that you noticed.
+
+[persona:archivist] Archivista Thessaly
+estado: hecha
+que: Guarda los libros de la Orden. No tiene nada que ver con el Archivista Abisal, que es la criatura.
+sitio: zona:tower1
+
+[persona:grandmaster] Gran maestra Solenne
+estado: hecha
+que: Dirige la Orden. Te recibe una vez, cuando llegas al último rango.
+sitio: zona:tower3
+> sitio:circulo-ceniza | cuando se hagan las historias de las torres | tiene preso en el sótano al antiguo Archimago del Círculo | docs/gremios-historias.md ~ Lo capturó Solenne
+
+[mision:c_rope] El jefe de los bandidos
+estado: hecha
+codigo: general
+que: Romper un campamento de forajidos y traer vivo a su jefe. Mientras la llevas, ningún golpe tuyo lo mata: se rinde siempre.
+da: persona:master
+final done: el jefe queda atado para los guardias y el campamento, roto.
+> criatura:chief | si lo atas y cae el campamento | cumplido; si lo matas o lo rematas, ese campamento ya no vale y toca otro | world/guild.gd ~ if st.get("chief", false) and not st.get("failed", false): complete("c_rope")
+> sitio:campamento-cantera | siempre | vale este | data/bandit_data.gd ~ "quarry": {"id": "quarry", "name": "The quarry camp"
+> sitio:campamento-juncos | siempre | vale este, pero no la noche de los juncos (mision:reeds): allí atar al jefe no cuenta | world/bandits.gd ~ if gone.camp == ReedData.CAMP: return ReedNight.out(gone)
+> sitio:orden-solana | al cobrar | cuenta para el rango y da karma bueno | data/guild_data.gd ~ const CONTRACT_KARMA := 2.0
+
+[mision:c_pack] La manada de la Loma
+estado: hecha
+codigo: general
+que: Una centinela de tormenta y tres halcones, que solo están ahí mientras llevas el encargo.
+da: persona:master
+final done: muere la manada entera.
+> zona:rise | mientras la llevas | la manada baja a la Loma | world/guild.gd ~ if zone_id == "rise" and contract_on("c_pack"):
+> criatura:stormsentry | siempre | es la bestia que manda la manada | data/guild_data.gd ~ const PACK := ["stormsentry", "hawk", "hawk", "hawk"]
+> criatura:hawk | siempre | son los tres que la siguen | data/guild_data.gd ~ const PACK := ["stormsentry", "hawk", "hawk", "hawk"]
+> sitio:orden-solana | al cobrar | cuenta para el rango y da karma bueno | data/guild_data.gd ~ const CONTRACT_KARMA := 2.0
+
+[mision:c_page] La página perdida
+estado: hecha
+codigo: general
+que: Una página que Thessaly prestó a un estudioso que no volvió del Archivo Ahogado. Antes hay que poder entrar en el Archivo (mision:surge).
+da: persona:master
+final done: recoges la página del suelo.
+> zona:archive2 | mientras la llevas | la página está en el segundo piso | data/world_data.gd ~ "goal":{"kind":"page","zone":"archive2"}
+> persona:archivist | al cobrar | entra en tus Relaciones: le has devuelto su página | core/people.gd ~ out.append(["archivist", "page", {}])
+> sitio:orden-solana | al cobrar | cuenta para el rango y da karma bueno | data/guild_data.gd ~ const CONTRACT_KARMA := 2.0
+
+[zona:rise] La Loma Solana
+estado: hecha
+que: Al norte del Risco del Vendaval, por la carretera empedrada. Arriba está la torre, y al este la puerta de la capital.
+> zona:tower0 | siempre | la puerta de la torre | data/world_data.gd ~ "to":"tower0","tx":480,"ty":750
+> zona:capgate | siempre | la carretera acaba en la puerta oeste de la capital | data/world_data.gd ~ "to":"capgate","tx":90,"ty":3216
+
+[zona:tower0] La Torre Solana: el vestíbulo
+estado: hecha
+que: Abierto a cualquiera que venga en paz. Aquí se pasa la prueba de los tres sellos de Brannoc.
+> zona:tower1 | si eres de la Orden y tu karma sigue con ella | la escalera de subida | data/world_data.gd ~ "to":"tower1","tx":730,"ty":504,"label":"Upstairs"
+
+[zona:tower1] La Torre Solana: el estudio
+estado: hecha
+que: La biblioteca y el aula, con los aprendices Pim y Tamsin.
+> zona:tower2 | desde el segundo rango | la escalera de subida | data/world_data.gd ~ "to":"tower2","tx":230,"ty":504,"label":"Upstairs"
+
+[zona:tower2] La Torre Solana: el taller
+estado: hecha
+que: El taller de Brannoc.
+> zona:tower3 | en el último rango | la escalera de subida | data/world_data.gd ~ "to":"tower3","tx":730,"ty":504,"label":"Upstairs"
+
+[zona:tower3] La Torre Solana: el observatorio
+estado: hecha
+que: Lo más alto de la torre, con Solenne, la astrónoma Vela y el guardián Kael.
+
+# ---------------------------------------------------------------- el Círculo de Ceniza
+
+[sitio:circulo-ceniza] El Círculo de Ceniza
+estado: hecha
+que: El gremio oscuro, en las catacumbas del Risco de la Horca. Pide karma -20 para entrar, y tres rangos por encargos y karma. Si tu karma sube, te guardan la capa y te cierran las escaleras.
+doc: docs/torres.md, docs/gremios-historias.md, docs/design-notes.md
+> zona:ash1 | al entrar en el Círculo | se te abre la sala de los ritos | data/guild_ash_data.gd ~ {"name": "Initiate", "floor": 1
+> zona:ash2 | con dos encargos y karma -35 | se te abre el santuario | data/guild_ash_data.gd ~ "floor": 2, "contracts": 2, "karma": -35.0
+> sitio:orden-solana | si eres del Círculo | Osric no te admite hasta que lo dejes, ni hace bajar a Brannoc | data/guild_data.gd ~ You wear the Circle's colours
+> persona:blood_sorcerer | si eres del Círculo | te enseña a inscribir runas, sin encargo ni prueba | core/runes.gd ~ if not Guild.member("ash"): return {}
+> mision:lamps | si eres del Círculo | esa noche hay uno de los suyos en la capital, y habla contigo | world/lamps.gd ~ if id == LampData.ASH: return not (night() and Guild.member("ash"))
+> mision:hush | si eres del Círculo | Morrow te dice qué le parece lo que contaste en el patio | world/hush_talk.gd ~ if guild.has(id) and not Guild.member(guild[id]): return {}
+
+[persona:contact] El Contacto
+estado: hecha
+que: El portero del Círculo. Lleva un sombrero ancho, y nadie dice su nombre.
+sitio: zona:ash0
+> zona:gallows | con karma -20, sin gremio y fuera de sitio seguro | te alcanza por el camino y te da la carta con el paso escondido | world/guild.gd ~ if member() or way_known() or zone.def.get("safe", false)
+> sitio:circulo-ceniza | con karma -20 | te admite, te guarda la capa y te deja irte | data/guild_ash_data.gd ~ const PORTER := "contact"
+
+[persona:warlock] Brujo Morrow
+estado: hecha
+que: Reparte los encargos del Círculo. Paga por resultados.
+sitio: zona:ash1
+> mision:bell | tras dar cuatro toques con la campana nueva | dice que el Círculo llevaba mucho tiempo esperándolo, y no explica por qué | data/home_data.gd ~ We have waited a long time for somebody to do that without being asked.
+
+[persona:blood_sorcerer] Hechicera Ilsabet
+estado: hecha
+que: Lee runas para el Círculo y vende sus pociones, tan flojas como las de Ysolde.
+sitio: zona:ash1
+
+[persona:archmage] Archimago Noctis
+estado: hecha
+que: Dirige el Círculo. Te recibe una vez, cuando llegas al último rango.
+sitio: zona:ash2
+> sitio:orden-solana | cuando se haga el final de los gremios | le hace llegar a la Orden que tu pueblo es el cuartel del Círculo, y vienen a por él | docs/gremios-historias.md ~ Noctis les hace llegar que tu pueblo es el cuartel general
+
+[mision:a_ashes] Cenizas
+estado: hecha
+codigo: general
+que: Dejar caer uno de los seis apuros por tu mano, con más daño que ayuda. Cada apuro pasa una sola vez: si ya no queda ninguno, no se puede cumplir.
+da: persona:warlock
+final done: el apuro acaba arrasado.
+> problema:farmfire | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> problema:cartmud | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> problema:dryfield | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> problema:frozenwell | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> problema:rockslide | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> problema:fogroad | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
+> sitio:circulo-ceniza | al cobrar | cuenta para el rango y da karma malo | data/guild_ash_data.gd ~ const CONTRACT_KARMA := -2.0
+
+[mision:a_debt] La deuda de la cantera
+estado: hecha
+codigo: general
+que: Los forajidos de la cantera cogieron dinero del Círculo y no pagaron. Hay que romper su campamento y acabar con su jefe.
+da: persona:warlock
+final done: cae el jefe y el campamento queda roto.
+> sitio:campamento-cantera | si cae el jefe y luego el resto | cumplido; si el campamento ya estaba roto, hay que esperar a que vuelva | world/guild.gd ~ if camp == AshData.DEBT_CAMP and contract_on("a_debt")
+> criatura:chief | el de la cantera | tiene que caer; atarlo también cuenta, aunque el encargo pide rematarlo | world/guild.gd ~ if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt")
+> sitio:circulo-ceniza | al cobrar | cuenta para el rango y da karma malo | data/guild_ash_data.gd ~ const CONTRACT_KARMA := -2.0
+
+[mision:a_fear] Un nombre que temer
+estado: hecha
+codigo: general
+que: Que un sitio cualquiera te tenga miedo. Se cumple solo si ya te lo tenían.
+da: persona:warlock
+final done: un sitio te teme o da la alarma al verte.
+> sitio:circulo-ceniza | al cobrar | cuenta para el rango y da karma malo | data/guild_ash_data.gd ~ const CONTRACT_KARMA := -2.0
+> mision:badge | si es la capital la que da la alarma | los aventureros ya no te quieren | world/adventurers.gd ~ Karma.value() <= AdventurerData.TOO_DARK or Karma.hostile("capgate")
+
+[zona:gallows] Risco de la Horca
+estado: hecha
+que: Zona escondida al sur de la marisma, tras los juncos. Una torre del homenaje en ruinas con las catacumbas debajo. Fuera está la Hoja Arcana, del Círculo. En un cofre junto a la ruina, la runa Géminis.
+> zona:ash0 | siempre | por la ruina se baja a las catacumbas | data/world_data.gd ~ "to":"ash0","tx":456,"ty":190
+
+[zona:ash0] Las catacumbas: el osario
+estado: hecha
+que: La entrada del Círculo. Aquí para también Corvin, el aprendiz oscuro.
+> zona:ash1 | si eres del Círculo y tu karma sigue con él | la escalera de bajada | data/world_data.gd ~ "to":"ash1","tx":648,"ty":638
+
+[zona:ash1] Las catacumbas: la sala de los ritos
+estado: hecha
+que: Donde trabaja el Círculo: Morrow, Ilsabet, Vesk, Feyn y Ghast.
+> zona:ash2 | desde el segundo rango | la escalera de bajada | data/world_data.gd ~ "to":"ash2","tx":168,"ty":590
+
+[zona:ash2] Las catacumbas: el santuario
+estado: hecha
+que: Donde está Noctis. Es lo más hondo.
+
+# ---------------------------------------------------------------- los aventureros
+
+[mision:badge] Lo que hay detrás de dos
+estado: hecha
+codigo: general
+que: La prueba del foso: tres puertas, y hay que vencer lo que sale de dos. El suelo de delante dice qué es, y la del medio es la que conviene dejar cerrada.
+da: persona:marshal
+final left: dejas cerrada la del medio. Esa era la prueba.
+final opened: la abres y ganas. Te da la chapa igual, a regañadientes.
+> mision:board | con la chapa | puedes coger papeles del tablón | world/adventurers.gd ~ if badge() == "" or refused(): return AdventurerWords.NO_RANK
+> persona:hobb | con la chapa | puedes contratarlo | world/hired.gd ~ if Adventurers.badge() == "" or Adventurers.refused() or who() == id: return []
+> persona:lisbet | con la chapa | puedes contratarla | world/hired.gd ~ if Adventurers.badge() == "" or Adventurers.refused() or who() == id: return []
+> criatura:imp | primera puerta | salen dos | data/adventurer_data.gd ~ const BEHIND := [[["imp", "normal", 0]
+> criatura:brute | puerta del medio | sale uno de élite | data/adventurer_data.gd ~ [["brute", "elite", 3]]
+> criatura:droplet | tercera puerta | salen tres | data/adventurer_data.gd ~ [["droplet", "normal", 0], ["droplet", "normal", 0], ["droplet", "normal", 0]]
+
+[mision:board] Papeles del tablón
+estado: hecha
+codigo: general
+que: Todo lo que llevas del tablón, en una sola página del diario. Tres papeles a la vez y un solo paquete. Con karma -20 o menos, o con la capital en contra, no te dejan coger más.
+da: persona:odile
+final paid: cobras cada papel en el mostrador, y el que se repite puede volver a salir otro día.
+doc: docs/aventureros.md
+> encargo:deaf | con cuatro papeles pagados | puedes coger el papel rojo | world/adventurers.gd ~ if id == AdventurerData.RISE and _paid() < AdventurerData.RISE_AFTER
+> persona:marshal | al volver de la Sorda | te da el rango C, y con él los papeles de esa letra | world/adventurer_talk.gd ~ Adventurers.rise()
+> encargo:heap | con rango C | se puede coger | data/adventurer_data.gd ~ "alive": 80, "once": true, "rank": "C"
+> encargo:spikes | con rango C | se puede coger | world/adventurers.gd ~ if j.get("rank", "D") == "C" and d.badge == "D"
+> encargo:woodcut | con rango C | se puede coger | world/adventurers.gd ~ if j.get("rank", "D") == "C" and d.badge == "D"
+> encargo:ledge | con rango C | se puede coger | world/adventurers.gd ~ if j.get("rank", "D") == "C" and d.badge == "D"
+> persona:brida | con rango C | puedes contratarla, o pedirle que sea de tu grupo | world/adventurer_talk.gd ~ if g.is_empty(): return Quests._say(n, T(W.JOIN[id])
+> persona:gorm | con rango C | puedes contratarlo, o pedirle que sea de tu grupo | world/adventurer_talk.gd ~ if g.is_empty(): return Quests._say(n, T(W.JOIN[id])
+> persona:bastian | con rango C | puedes contratarlo | data/hired_data.gd ~ "bastian": {"rank": "C"
+> persona:carter | con un paquete a la espalda | no te lleva en su coche, ni él ni los suyos | world/coach.gd ~ if Adventurers.loaded(): return CoachData.PARCEL
+
+[persona:marshal] El maestre
+estado: hecha
+que: Lleva el gremio de aventureros. Cuenta a quien sale y a quien vuelve, con nueve dedos. Su única regla es volver con quien te fuiste.
+sitio: zona:advhall, zona:advpit
+> mision:badge | si dejas morir a dos de los que contratas | tacha tu nombre: sin chapa y sin papeles, para siempre | world/hired.gd ~ if d.buried.size() >= HiredData.NO_BADGE:
+
+[persona:odile] Odile
+estado: hecha
+que: Lleva el tablón y el mostrador del gremio, y cuenta los clavos. Sin el trapo no paga.
+sitio: zona:advhall
+
+[persona:hobb] Hobb
+estado: hecha
+que: Aventurero de rango D, con escudo. Grita y van a por él. Cuarenta coronas al día.
+sitio: zona:advhall
+> persona:marshal | si lo dejas en el suelo y te vas | muere; te avisa de la regla y todos cobran el doble tres días | world/hired.gd ~ d.double = Save.d.played + HiredData.DOUBLE * KarmaData.DAY
+
+[persona:lisbet] Lisbet
+estado: hecha
+que: Ballestera de rango D. Dispara a lo que tú acabas de golpear. Cuarenta coronas al día. Es hermana de Roswitha, y la que vio y dibujó el Montón.
+sitio: zona:advhall
+> encargo:roswitha | si callaste dónde está | te lo agradece con treinta coronas y te cobra la mitad | world/hired.gd ~ static func grateful(id: String) -> bool: return id == "lisbet"
+> encargo:roswitha | un día después de decir dónde está | deja de hablarte y ya no se la puede contratar | world/adventurer_talk.gd ~ return Quests._say(n, T(W.LISBET_TOLD if first else W.LISBET_COLD)
+> encargo:heap | siempre | el papel sale de lo que ella vio | data/adventurer_words.gd ~ "Seen by Lisbet"
+> persona:marshal | si la dejas en el suelo y te vas | muere; te avisa de la regla y todos cobran el doble tres días | world/hired.gd ~ d.double = Save.d.played + HiredData.DOUBLE * KarmaData.DAY
+
+[persona:brida] Brida
+estado: hecha
+que: Aventurera con escudo grande, de rango C desde que volvéis de la Sorda. Nada en línea recta la pasa, y devuelve parte del hechizo que pase junto a ella. No dice de dónde es.
+sitio: zona:advhall
+> encargo:deaf | mientras llevas el papel | te espera en la cantera y no está en la sala | world/adventurers.gd ~ if id in ["brida", "gorm"] and active(AdventurerData.RISE)
+> persona:gorm | si la eliges a ella | él no entra en tu grupo, pero se le puede contratar | world/adventurer_talk.gd ~ if g.mate != id: return Quests._say
+> persona:marshal | si la dejas en el suelo y te vas | muere; te avisa de la regla, todos cobran el doble tres días, y si era tu compañera el sitio queda vacío | world/hired.gd ~ if Adventurers.mate() == id: d.group.mate = ""
+> sitio:pueblo-forajidos | cuando se haga | nació allí, y lo calla hasta que vais a liberarlo | docs/gremios-historias.md ~ Nació en el pueblo de los forajidos
+
+[persona:gorm] Gorm
+estado: hecha
+que: Aventurero orco con maza, de rango C desde que volvéis de la Sorda. Parte lo que esté helado, aturdido o agrietado. Cuenta las bestias que mata; en los planes, fue verdugo.
+sitio: zona:advhall
+> encargo:deaf | mientras llevas el papel | te espera en la cantera y no está en la sala | world/adventurers.gd ~ if id in ["brida", "gorm"] and active(AdventurerData.RISE)
+> persona:brida | si lo eliges a él | ella no entra en tu grupo, pero se la puede contratar | world/adventurer_talk.gd ~ if g.mate != id: return Quests._say
+> persona:marshal | si lo dejas en el suelo y te vas | muere; te avisa de la regla, todos cobran el doble tres días, y si era tu compañero el sitio queda vacío | world/hired.gd ~ if Adventurers.mate() == id: d.group.mate = ""
+
+[persona:bastian] Bastian
+estado: hecha
+que: El cirujano del gremio, rango C. Te cura un poco cada cuarenta segundos y te levanta una vez al día. Ochenta coronas.
+sitio: zona:advhall
+> persona:marshal | si lo dejas en el suelo y te vas | muere; te avisa de la regla y todos cobran el doble tres días | world/hired.gd ~ d.double = Save.d.played + HiredData.DOUBLE * KarmaData.DAY
+
+[persona:carter] Rusk
+estado: hecha
+que: El cochero de la capital, en el patio de los coches. Sus conductores están en Hollowmere, en los cuatro caminos y en Aguaescarcha, y solo te llevan a donde ya hayas estado.
+sitio: zona:capgate
+> encargo:horses | siempre | el papel lo cuelga él | data/adventurer_words.gd ~ "Rusk, coachman", "Galecrag"
+> zona:hub | siempre | hay coche | data/coach_data.gd ~ "hub": {"who": "driver_hub"
+> zona:quarry | siempre | hay coche, junto al campo de los viajeros | data/coach_data.gd ~ "quarry": {"who": "driver_quarry"
+> zona:marsh | siempre | hay coche, junto al campo de los viajeros | data/coach_data.gd ~ "marsh": {"who": "driver_marsh"
+> zona:cinder | siempre | hay coche, junto al campo de los viajeros | data/coach_data.gd ~ "cinder": {"who": "driver_cinder"
+> zona:crag | siempre | hay coche, junto al campo de los viajeros | data/coach_data.gd ~ "crag": {"who": "driver_crag"
+> zona:rime | siempre | hay coche, junto al campo de los viajeros | data/coach_data.gd ~ "rime": {"who": "driver_rime"
+
+[zona:advhall] El gremio de aventureros
+estado: hecha
+que: La casa al pie de la escalinata de la puerta oeste de la capital. El tablón, el mostrador y las mesas; el piso de arriba está cerrado hasta el rango B, que aún no existe. Quien muere por tu culpa deja la silla vacía.
+> zona:advpit | siempre | la escalera baja al foso | data/world_data.gd ~ "to":"advpit","tx":912,"ty":1062
+
+[zona:advpit] El foso del gremio
+estado: hecha
+que: Tres puertas de reja y un banco donde despiertas si caes. Puedes volver a intentarlo enseguida.
+> mision:badge | siempre | aquí se pasa la prueba | data/adventurer_data.gd ~ const PIT := "advpit"
+
+[encargo:hole] Cosas de piedra en el abrevadero
+estado: hecha
+que: Para limpiar: cuatro duendes de guijarro y un bruto, en la vieja hondonada al este de las casas.
+sitio: zona:quarry
+
+[encargo:stakes] Queman los carros en las estacas
+estado: hecha
+que: Para limpiar: cuatro salamandras y un remolino de polvo, en la hilera de estacas.
+sitio: zona:cinder
+
+[encargo:horses] Halcones contra mis caballos
+estado: hecha
+que: Para limpiar: cuatro halcones y un remolino de polvo, en la carretera empedrada del valle largo.
+sitio: zona:crag
+
+[encargo:wheels] Ruedas heladas
+estado: hecha
+que: Para limpiar: cuatro escarchillos y una arquera, donde el camino entra en la nieve. Solo sale si ya has estado en Aguaescarcha.
+sitio: zona:rime
+
+[encargo:sight] A la vista de mi muralla
+estado: hecha
+que: Para limpiar: tres halcones y un chamán, en la curva bajo la carretera de la torre.
+sitio: zona:rise
+
+[encargo:spikes] El que tira los brazos
+estado: hecha
+que: Para limpiar, de rango C: una mantis de élite y tres salamandras, junto al camino viejo de los excavadores. Deja de salir cuando se cierra la puerta de la Forja y se apaga el río (mision:wheel).
+sitio: zona:cinder
+
+[encargo:ledge] La cornisa mojada
+estado: hecha
+que: Para limpiar, de rango C: tres céfiros y un remolino de polvo de élite, donde el camino entra en la nube. Lo cuelga la gente de La Calma. Deja de salir si abres la nube con los espejos (mision:mirror), si el pájaro echa a volar (mision:storm) o si se acaba el viento (mision:nest).
+sitio: zona:crag
+
+[encargo:flasks] Seis frascos, a Hollowmere
+estado: hecha
+que: Un paquete frágil para Ysolde, de la posada: un golpe, un frasco menos, y se cobra por los que llegan.
+sitio: zona:hub
+
+[encargo:lampglass] Seis tubos de lámpara, a Aguaescarcha
+estado: hecha
+que: Un paquete frágil: un golpe, un tubo menos. Solo sale si ya has estado en Aguaescarcha.
+sitio: zona:rime
+> persona:leif | siempre | lo recibe; son para la lámpara con la que cuenta a la gente del hielo | data/adventurer_data.gd ~ "to": "leif"
+
+[encargo:hive] Una colmena, con abejas, a Hollowmere
+estado: hecha
+que: De Sefa, la herbolaria. Si corres se despiertan y pican, aunque nunca matan.
+sitio: zona:hub
+> persona:maren | siempre | la recibe; las suyas murieron el invierno que quiso enseñarles | data/adventurer_data.gd ~ "to": "maren"
+
+[encargo:corwen] Corwen se ha perdido otra vez
+estado: hecha
+que: Un dibujante de mapas que se pierde cada vez en una zona distinta: cantera, marisma, Camino de Ceniza y Risco. Lo acompañas al camino. Si cae y nadie está con él, muere y su papel no vuelve a salir.
+sitio: zona:quarry, zona:marsh, zona:cinder, zona:crag
+> persona:marshal | si muere | habla de otra silla vacía junto a la ventana | world/adventurer_talk.gd ~ T(W.M_WINDOW) if d.dead
+> persona:odile | si muere | no hay paga | world/adventurer_talk.gd ~ if id == "corwen" and Adventurers._d().dead:
+
+[encargo:wenzel] Wenzel, rango D
+estado: hecha
+que: Está muerto junto al barranco helado, con la cuerda cortada a cuchillo. La cortó Garrod, su compañero. Sale tras dos papeles pagados, una sola vez.
+sitio: zona:crag
+> persona:odile | al volver | le dices que la cuerda estaba cortada, o que se cayó | world/adventurer_talk.gd ~ T(W.O_WENZEL)
+> persona:marshal | si dices que se cayó | aún puedes contarle la verdad a él, mientras no cojas las sesenta coronas de Garrod | world/adventurer_talk.gd ~ if d.rope and d.garrod in ["", "offer", "kept"]
+> persona:hobb | si se sabe | Garrod se va sin chapa, y Hobb cuenta cómo mentía cada día | world/adventurer_talk.gd ~ T(W.HOBB_OUT) if Adventurers._of("garrod", "") == "out"
+
+# ---------------------------------------------------------------- los forajidos
+
+[sitio:campamento-cantera] El campamento de la cantera
+estado: hecha
+que: El jefe, un bandido, un matón y dos arqueros. Roto, queda vacío dos días y luego vienen otros. Si les caes bien, no te atacan.
+> zona:quarry | siempre | está ahí | data/bandit_data.gd ~ "quarry": {"id": "quarry", "name": "The quarry camp"
+> mision:door | si ya lo habías roto | esa noche hay siete abajo en vez de doce | world/open_door.gd ~ if d.few and not q.get("seven", false): continue
+> mision:door | si les caes bien | todos son amigos | world/open_door_talk.gd ~ if Bandits.friendly(QuarryData.ZONE)
+> mision:a_debt | siempre | es el campamento que el Círculo quiere romper | data/guild_ash_data.gd ~ const DEBT_CAMP := "quarry"
+> persona:artificer | si te hizo el encargo | sus cinceles robados están al lado | data/rune_data.gd ~ const CHISELS := {"zone": "quarry"
+
+[sitio:campamento-juncos] El campamento del juncal
+estado: hecha
+que: El jefe, un bandido, un asesino, un arquero y un sectario. Roto, queda vacío dos días y luego vienen otros, salvo que arda el juncal (mision:reeds): entonces no vuelve nadie.
+> zona:marsh | siempre | está ahí | data/bandit_data.gd ~ "marsh": {"id": "marsh", "name": "The reed camp"
+> mision:reeds | si ya lo habías roto | esa noche hay menos | world/reed_night.gd ~ if not d.few or q.get("four", false): _put(q, lv, d.few)
+> mision:reeds | si les caes bien | el jefe te deja llevarte a uno | world/reed_night.gd ~ if Bandits.friendly(ReedData.ZONE) and w.get("given", "") != id and not seen():
+
+[criatura:bandit] Bandido
+estado: hecha
+que: Pelea de cerca. Los del farol en la mina y los contrabandistas del faro son de su misma página del bestiario.
+sitio: sitio:campamento-cantera, sitio:campamento-juncos
+> mision:door | esa noche | son los de los faroles | data/door_data.gd ~ "lantern": {"id": "bandit"
+> mision:beacon | siempre | son los contrabandistas | data/beacon_data.gd ~ "smuggler": {"id": "bandit"
+> mision:sinking | con la luz amarilla | te esperan en la emboscada | data/sinking_data.gd ~ const LURKING := [[["thug"
+[criatura:thug] Matón
+estado: hecha
+que: Grande y lento, con un garrote.
+sitio: sitio:campamento-cantera
+> mision:door | esa noche | hay uno junto a una hoguera | data/door_data.gd ~ {"id": "east1", "kind": "thug"
+> mision:reeds | esa noche | es quien vigila a los atados | data/reed_data.gd ~ {"id": "keeper", "kind": "thug"
+> mision:sinking | con la luz amarilla | puede estar en la emboscada | data/sinking_data.gd ~ const LURKING := [[["thug"
+[criatura:bandit_archer] Arquero bandido
+estado: hecha
+que: Se queda en el borde del campamento, donde no llega la luz.
+sitio: sitio:campamento-cantera, sitio:campamento-juncos
+> mision:door | esa noche | hay dos, junto a las hogueras | data/door_data.gd ~ {"id": "west1", "kind": "bandit_archer"
+> mision:reeds | esa noche | guardan el puente y la orilla | data/reed_data.gd ~ {"id": "bridge", "kind": "bandit_archer"
+[criatura:assassin] Asesino
+estado: hecha
+que: Casi no se le ve hasta que estás cerca.
+sitio: sitio:campamento-juncos
+[criatura:chief] Jefe bandido
+estado: hecha
+que: Manda en su campamento. Es siempre de élite, y se rinde menos que los otros.
+sitio: sitio:campamento-cantera, sitio:campamento-juncos
+> mision:reeds | si les caes bien | es quien te da a uno de los atados | world/reed_night.gd ~ e.role == "chief" and standing(e) and e.position.distance_to(p) < 62
+[criatura:cultist] Sectario
+estado: hecha
+que: El único forajido que hace magia. En los juncos, de agua.
+sitio: sitio:campamento-juncos
+> zona:gallows | si se rinde y lo dejas ir | te cuenta el paso escondido, si aún no lo sabías | world/guild.gd ~ if e.def.id != "cultist" or way_known(): return
+[criatura:lisle] Lisle
+estado: hecha
+> persona:lisle | siempre | es él, cuando pelea | data/beacon_data.gd ~ "lisle": {"id": "lisle", "name": "Lisle"
+
+# ---------------------------------------------------------------- rumores
+
+[rumor:order] La torre donde enseñan
+estado: hecha
+> zona:tower0 | siempre | te habla de ella | data/rumour_data.gd ~ They take in people with the gift, and teach them not to.
+[rumor:runes] Quien lee las piedras
+estado: hecha
+> persona:artificer | siempre | te habla de él | data/rumour_data.gd ~ There's a man in the Sunward Tower who reads them.
+[rumor:rock] Lo que dejaron en la roca
+estado: hecha
+que: Lo cuenta un forajido al que dejas ir. Es un cofre con cincuenta coronas.
+> zona:rise | siempre | te habla del cofre de la roca plana, al oeste del camino | data/purse_data.gd ~ {"id": "rock", "zone": "rise"
+[rumor:lookout] Lo que zumba en el risco
+estado: hecha
+que: Lo cuenta un forajido al que dejas ir. Es un cofre con cuarenta coronas, y el zumbido era el viento en la tapa.
+> zona:gallows | si ya conoces el paso escondido | te habla del cofre de la vieja atalaya | data/rumour_data.gd ~ "place": "Gallows Crag", "when": "way:gallows"

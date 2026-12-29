@@ -1,0 +1,357 @@
+# Rimewater y Hollowmere. Cómo se escribe está en docs/conexiones/LEEME.md
+# > destino | condición | qué pasa | prueba (archivo ~ trozo de código, o un documento si aún no está hecho)
+
+[zona:hub] Hollowmere
+estado: hecha
+que: El pueblo del principio, sin criaturas. De él salen los cuatro caminos. Está por rehacer (docs/zona-hollowmere.md).
+doc: docs/zona-hollowmere.md
+> zona:cinder | siempre | se sale por el este | data/world_data.gd ~ "to":"cinder","tx":90,"ty":2880
+> zona:marsh | siempre | se sale por el sur | data/world_data.gd ~ "to":"marsh","tx":2208,"ty":100
+> zona:crag | siempre | se sale por el oeste | data/world_data.gd ~ "to":"crag","tx":6610,"ty":9384
+> zona:quarry | siempre | se sale por el norte | data/world_data.gd ~ "to":"quarry","tx":5664,"ty":7949
+
+[zona:rime] Rimewater (Aguaescarcha)
+estado: hecha
+que: Una riada del glaciar que se heló al caer hace treinta años, con catorce personas dentro, vivas. Cada treinta segundos el Corazón late y hiela lo que esté mojado. Faltan la mazmorra y las misiones que van detrás.
+doc: docs/zona-rimewater.md, docs/zona-rimewater-misiones.md
+> zona:crag | siempre | por el norte se sale al pie del Risco | data/world_data.gd ~ "to":"crag","tx":1104,"ty":10650
+> artefacto:warmstone | si la llevas | el latido no te hiela aunque estés en el agua | world/combat.gd ~ static func freeze_e(t: Body, s: float) -> void: if not warm(t)
+
+[sitio:riada] Por dentro de la riada
+estado: aprobada
+que: La mazmorra de Rimewater. Dentro quedan ocho personas, y arriba el Corazón, que es una salamandra dormida. Según qué hagas con ella, la pared cae, se deshace o sigue.
+doc: docs/zona-rimewater-misiones.md
+> zona:rime | cuando se haga | según lo que decidas arriba, el pueblo se pierde, se salva o sigue en invierno | docs/zona-rimewater-misiones.md
+> criatura:rimeheart | cuando se haga | deja de estar en el lago | docs/zona-rimewater.md
+> persona:halvard | cuando se haga | está arriba del todo, y se le puede sacar | docs/zona-rimewater-misiones.md
+
+[sitio:bodega] La bodega del señor de la capital
+estado: aprobada
+que: Donde acaba el bloque de Torvald si no vuelve al pueblo. Sigue vivo dentro.
+doc: docs/zona-rimewater-misiones.md
+> persona:torvald | cuando se haga | se le puede encontrar mucho después | docs/zona-rimewater-misiones.md
+
+# ---------------------------------------------------------------- las misiones de Rimewater
+
+[mision:drop] Una gota
+estado: hecha
+codigo: Drop
+que: La pared ha goteado e Ilse te pide que mires tú. Hay tres pruebas de que están vivos (el dibujo, el reloj, el pez); con dos tocas la campana y se lo dices a todos, o les mientes.
+da: persona:ilse
+final all: con las tres pruebas. Lo cree todo el pueblo.
+final some: con dos pruebas. Eskil y Sunniva no te creen.
+final dead: dices que están muertos. No cobras, y todo lo demás se para hasta que lo confieses.
+final late: mentiste, y luego se lo confiesas a Ilse.
+> persona:ilse | si mientes | da la vuelta por otra calle para no pasar por delante de su madre, hasta que se lo confieses | world/drop.gd ~ return sq(DropData.ILSE) if told() != "dead" and well_done() else null
+> persona:eskil | si lo creen todos | deja sus tumbas vacías y se sienta junto a Yrsa, hasta que salga alguien | world/drop.gd ~ if id == "eskil" and told() == "all" and Thaw.state() != "done"
+> persona:ragna | desde que suena la campana | sabe que están vivos, y se lo calla | data/missing_words.gd ~ I heard it. I said nothing, and I sent the sled off early.
+> problema:frozenwell | mientras no acabe | el pozo no se hiela | world/drop.gd ~ return id == "frozenwell" and state() != "done"
+> mision:first | con la verdad dicha, aunque sea tarde | se abre; con la mentira, no | world/thaw.gd ~ ThawData.PAIL.has(Drop.told())
+> mision:first | según cuántos te creyeron | hay más o menos manos: los cubos llegan antes y pueden con un bloque más grande | data/thaw_data.gd ~ const HEAVY := {"all": 3.4, "some": 2.9, "late": 2.5}
+> mision:missing | si encontraste el pez vivo | se lo dices a Ragna y se pone de tu lado | world/missing_talk.gd ~ Drop._d().fish == "alive"
+> persona:halla | si dijiste la verdad a la primera y ya le diste la carta | puedes contarle que su padre está vivo; si mentiste, aunque lo confesaras, no sale | world/rime_secrets.gd ~ if s.father or Drop.told() not in ["all", "some"]: return [bye]
+
+[mision:first] La primera
+estado: hecha
+codigo: Thaw
+que: Alguien tiene que ser el primero en salir del hielo, y con él aprenden todos. Eliges tú: Solveig, Yrsa o el carretero. Si apagas tres veces su luz, muere.
+da: persona:ilse
+final alive: se despierta y se queda a vivir en el pueblo.
+final dead: no se despierta. Eskil llena una de sus tumbas, y no cobras.
+> persona:solveig | si la eliges | sale del hielo, viva o muerta | data/thaw_data.gd ~ const PERSON := {"solveig": "solveig"
+> persona:yrsa | si la eliges | sale del hielo, viva o muerta | data/thaw_data.gd ~ "yrsa": "yrsa", "carter": "hemming"}
+> persona:hemming | si eliges al carretero | sale vivo y dice cómo se llama; muerto, nadie llega a saberlo | data/thaw_data.gd ~ "carter": "hemming"}
+> persona:ilse | si muere Solveig | carga con haberla pedido la primera | data/thaw_words.gd ~ And then I asked for her first.
+> persona:eskil | si vive Yrsa | le lleva leña y no le dice que es su marido | data/thaw_words.gd ~ Tell her I'm the gravedigger. That's true.
+> persona:eskil | si muere Yrsa | la entierra él | data/thaw_words.gd ~ Now I have somebody to bury. I said that's what I wanted.
+> persona:leif | siempre | oye crujir la pared, y no deja sacar a nadie más hasta sujetarla | data/thaw_words.gd ~ Nobody else comes out until we've propped it.
+> mision:missing | al acabar, viva o muerta | se abre | world/missing.gd ~ static func open() -> bool: return Thaw.state() == "done"
+> mision:missing | si vive | Ragna la ha visto por la calle, y eso la convence | world/missing_talk.gd ~ if Thaw.end() == "alive": out.append(_then(W.Q_SEEN[Thaw.who()]
+> mision:missing | si muere | Ragna dice que ahí tienes la prueba de que están muertos: solo valen el pez o Sunniva | world/missing_talk.gd ~ elif said != W.R_DEAD
+> mision:props | quien salió vivo | sube a la repisa con quien lo acompaña: Solveig con Ilse, Yrsa con Gro, Hemming con Anders | data/props_data.gd ~ const WITH := {"solveig": "ilse", "yrsa": "gro", "hemming": "anders"
+> mision:props | si vive Yrsa | Eskil dice que suba ella; él se queda en su puerta | world/props_talk.gd ~ W.E_NO_YRSA if Thaw.end() == "alive" and Thaw.who() == "yrsa"
+> tesoro:knife | si vive Yrsa | sabes el final del chiste, y puedes contárselo entero a Eskil | world/rime_secrets.gd ~ static func _knows_end()
+> tesoro:knife | si muere Yrsa | nadie sabrá cómo acaba el chiste | world/rime_secrets.gd ~ var dead: bool = Thaw.who() == "yrsa" and Thaw.end() == "dead"
+
+[mision:missing] Falta uno
+estado: hecha
+codigo: Missing
+que: Leif cuenta a los del hielo y falta Torvald. Ragna lo serró creyéndolo muerto y va en un trineo hacia la capital. Lo traes por el hielo, de latido en latido. Puede empezar mirando el corte de Ragna, sin que lo pida nadie.
+da: persona:leif
+final alive: Torvald despierta y vive con su hija.
+final dead: vuelve al pueblo y no despierta. Lo entierra Eskil.
+final sold: Ragna te paga sesenta coronas por callar, y él va a la bodega.
+final let: tienes el trineo delante y lo dejas seguir.
+final late: no alcanzas el trineo.
+> persona:torvald | según el final | vive con Sunniva, está enterrado o acaba en la bodega | world/missing.gd ~ if id == "torvald": return not (end() == "alive"
+> persona:ragna | si la convences | para el trineo, y sus dos mozos te ayudan con el bloque | world/missing.gd ~ People.add("ragna", "missing_" + way)
+> persona:ragna | si la echas o no le preguntas | se va para siempre con sus sierras | world/missing.gd ~ return id == "ragna" and (how() == "forced"
+> persona:ragna | si le cuentas a Sunniva que lo dejaste ir | la echan del pueblo; si le mientes, se queda | world/missing.gd ~ _d().said in ["let", "late"])
+> persona:sunniva | si le enseñas la punta de la bufanda | reconoce el punto de su madre y va contigo a ver a Ragna, que se convence | world/missing_talk.gd ~ if d.her: out.append(_then(W.Q_HER
+> persona:sunniva | si a él se lo llevaron | te pregunta, y le dices la verdad o que solo había una bufanda | world/missing_talk.gd ~ _then(W.Q_LIE, say.call("lie", W.S_LIE)
+> persona:sunniva | si le dices que lo dejaste ir | no vuelve a hablarte | data/missing_words.gd ~ "let": ["..."], "lie"
+> persona:leif | si mientes a Sunniva | no se lo cree: él contó tres veces | data/missing_words.gd ~ const L_AFTER_LIE
+> persona:eskil | si muere | lo entierra al lado de su mujer, Ingrid | data/missing_words.gd ~ Beside Ingrid. She had kept him the place.
+> sitio:bodega | vendido, dejado ir o tarde | está allí, vivo dentro del bloque | data/missing_words.gd ~ In a cellar in the capital there is a man in a block of ice, alive.
+> mision:props | con cualquier final | se abre | world/props.gd ~ static func open() -> bool: return Missing.state() == "done"
+> mision:props | si Ragna sigue en el pueblo | ya hay dos bloques puestos en la cantera y ella echa el agua; sin ella empujas los tres y va Leif con una olla | world/props.gd ~ d.seated = 2 if ragna() else 0
+> mision:props | según cómo acabó Torvald | cambia lo que convence a Sunniva de subir a la repisa; si lo dejaste ir y se lo dijiste, no sube | world/props_talk.gd ~ if id == "sunniva" and Missing.end() == "let"
+
+[mision:props] Puntales
+estado: hecha
+codigo: Props
+que: La pared se ha movido. Leif ha hecho tres cajas con las camas; las llenas de agua y el latido las vuelve pilares. A la vez puedes convencer a cuatro de que suban a la repisa. Falta el aviso a los de río abajo, que espera al valle.
+da: persona:leif
+final whole: tres pilares.
+final part: uno o dos, y «con esto tendrá que valer». Los que faltan se pueden llenar después.
+> persona:ilse | si la convences | sube a la repisa; si aún no está llena la caja de la calle, ya no pasa cubos | world/props.gd ~ and not stands("street") and not gone_up(id)
+> persona:sunniva | si la convences | sube a la repisa, con su padre si vive | data/props_data.gd ~ const ASKED := ["ilse", "gro", "anders", "sunniva"]
+> persona:eskil | siempre | no sube: se sienta donde oiga la campana | data/props_words.gd ~ const E_BELL
+> persona:leif | si han subido tres y has acabado | sube él también | world/props.gd ~ if id == "leif": return state() == "done" and _d().up.size() >= 3
+> persona:leif | a medias | duerme con las botas puestas, y la pared sigue moviéndose | data/props_words.gd ~ Leif sleeps with his boots on.
+> sitio:riada | según los pilares y quién haya subido | sin sujetar se cerrarán pasos dentro; si la pared cae, mueren los que no se fueron | docs/zona-rimewater-misiones.md
+
+# ---------------------------------------------------------------- los secretos
+
+[tesoro:knife] La navaja oxidada
+estado: hecha
+que: De Eskil. Está clavada en el árbol grande del bosque de cristal, junto al principio del chiste de Yrsa. El hielo del árbol cae al tocar cinco árboles en orden, y a la canción que tararea Ilse le falta el final.
+sitio: zona:rime
+> persona:eskil | si le cuentas el chiste | se ríe por primera vez desde el agua, o espera a que salga Yrsa, o ya nadie sabe el final | world/rime_secrets.gd ~ People.add("eskil", "rime_joke_" + how)
+> persona:eskil | si se la das | la limpia y se la queda | world/rime_secrets.gd ~ Treasures.part("knife", "eskil")
+> persona:yrsa | si vive y Eskil se ha reído | él le cuenta el principio, y ella empieza a mirarle las manos | world/rime_secrets.gd ~ People.add("yrsa", "rime_began")
+> persona:ilse | con la canción entera | le cantas el final que había perdido | world/rime_secrets.gd ~ if s.sung and s.hum != "told"
+> persona:odo | si se la vendes | dos coronas | data/treasure_data.gd ~ "buy": {"odo": [2,
+
+[tesoro:whistle] El silbato de hueso
+estado: hecha
+que: Cuelga del pico de un gigante, Hrodvar, en lo alto de la cascada helada. Se sube con tres escalones de agua que hiela el latido. El signo del pico es el de la ciudad del hielo.
+sitio: zona:rime
+> persona:leif | si le hablas del pico | dice que esa madera no es del valle | data/rime_secret_words.gd ~ You don't get ash that size in this valley.
+> persona:ragna | si le hablas del pico | dice que es para abrir una puerta de hielo desde el otro lado | data/rime_secret_words.gd ~ For a door, I'd say. A big one, from the other side.
+> persona:odo | si se lo vendes | cuarenta coronas | data/treasure_data.gd ~ "buy": {"odo": [40,
+
+[tesoro:letter] La carta de Halvard
+estado: hecha
+que: Con sus ahorros (80 coronas), en el cofre que hay bajo el hielo al pie de la pared. Eran para que Halla estudiara magia en la capital. No la compra nadie.
+sitio: zona:rime
+> persona:halla | si se la das | la lee cada noche antes de bajar a la calzada; puedes darle también el dinero, que ella guarda | world/rime_secrets.gd ~ Treasures.part("letter", "halla")
+> persona:halvard | siempre | la escribió él, y el agua llegó antes del domingo en que iba a dársela | data/treasure_data.gd ~ The water came before Sunday.
+
+[sitio:zorra] La zorra de los guantes
+estado: hecha
+que: Falta un guante en cada casa de Rimewater, y unos se acusan a otros. Sus huellas solo se ven tras el latido y llevan a una madriguera con tres cachorros. Dentro de un guante están los ahorros de Anders (35 coronas).
+> zona:rime | si dejas los guantes y lo cuentas | el pueblo cuelga uno para ella | world/rime_secrets.gd ~ static func _peg() -> bool: return _of("told", false) and _of("glove", "") == "left"
+> zona:rime | si te los llevas | la zorra se muda, y la madriguera queda vacía | world/rime_secrets.gd ~ return "rime:gone" if _of("glove", "") == "taken"
+> persona:sunniva | si lo cuentas y la zorra se quedó los guantes | le teje uno al año, sin pareja | data/rime_secret_words.gd ~ Then I'll make her one a year.
+> persona:leif | si lo cuentas y la zorra se quedó los guantes | hace la percha donde cuelga | data/rime_secret_words.gd ~ I made the peg.
+> persona:ragna | si lo cuentas y la zorra se quedó los guantes | pide perdón a Sunniva, a quien culpaba | data/rime_secret_words.gd ~ I said sorry to Sunniva.
+> persona:ilse | si lo cuentas y la zorra se quedó los guantes | se reconcilia con Gro | data/rime_secret_words.gd ~ Gro and I have had supper together.
+
+[tesoro:splinter] La esquirla de hielo que late
+estado: hecha
+que: Un trozo del hielo hondo de la riada. Da un golpe cada seis segundos y no se derrite. La compran en la Lonja de la capital y el perista de Hollowmere.
+sitio: zona:rime
+
+# ---------------------------------------------------------------- la gente de Rimewater
+
+[persona:ilse] Ilse
+estado: hecha
+que: Lleva el agua. Tiene treinta y nueve años, y era una niña de nueve al otro lado de la mano de su madre cuando llegó la riada.
+sitio: zona:rime
+> persona:solveig | siempre | es su madre, y ahora es ocho años más joven que ella | data/people_data.gd ~ Ilse's mother, who is eight years younger than her.
+
+[persona:solveig] Solveig
+estado: hecha
+que: Subió a todo el pueblo al campanario y se quedó atrás. Está en la pared con la mano levantada, la más cercana a la superficie.
+sitio: zona:rime
+
+[persona:eskil] Eskil
+estado: hecha
+que: El enterrador, sesenta y cinco años. Ha cavado seis tumbas para los del hielo y están vacías.
+sitio: zona:rime
+> persona:yrsa | siempre | es su mujer | data/people_data.gd ~ Eskil's wife. She is thirty-two and he is sixty-five
+
+[persona:yrsa] Yrsa
+estado: hecha
+que: Se quedó helada a mitad de un chiste, a los treinta y dos años. Es la que está más honda de los tres que puedes elegir.
+sitio: zona:rime
+
+[persona:hemming] Hemming, el carretero
+estado: hecha
+que: Pasaba por allí hace treinta años y nadie sabía su nombre. Su reloj es una de las pruebas de que están vivos.
+sitio: zona:rime
+> zona:hub | si vive | aún quiere entregar allí su carga, con treinta años de retraso (la entrega no está hecha) | data/thaw_words.gd ~ I've a load for Hollowmere, and they pay me by the day.
+
+[persona:leif] Leif
+estado: hecha
+que: El carpintero. Hace camas para los del hielo, y los cuenta.
+sitio: zona:rime
+
+[persona:sunniva] Sunniva
+estado: hecha
+que: Teje. Nació el año siguiente a la riada y nunca ha visto a su padre.
+sitio: zona:rime
+> persona:torvald | siempre | es su padre, y es más joven que ella | data/people_data.gd ~ Sunniva's father, and younger than she is.
+
+[persona:torvald] Torvald
+estado: hecha
+que: Carpintero, veintisiete años. Volvió a por una bufanda y lo cogió el agua. Su mujer, Ingrid, ya ha muerto.
+sitio: zona:rime
+
+[persona:ragna] Ragna
+estado: hecha
+que: Corta hielo de la riada y lo vende. No es del pueblo.
+sitio: zona:rime
+
+[persona:halvard] Halvard
+estado: aprobada
+que: El padre de Halla. Está arriba del todo del hielo, y Leif lo cuenta entre los que quedan. Aún no se le puede sacar.
+> persona:halla | siempre | es su hija; ella se fue tras cuatro inviernos sin poder deshacer el hielo | data/rime_secret_words.gd ~ I spent four winters at that wall.
+> persona:halla | cuando se haga | si vive, puedes reunirlos; si la mataste, se lo tendrás que decir tú | docs/zona-rimewater.md
+
+[problema:frozenwell] El pozo helado
+estado: hecha
+que: El pozo de Rimewater, que pide abrir Ilse. Si sale mal, se puede volver a intentar al cabo de un rato.
+sitio: zona:rime
+> persona:ilse | según cómo acabe | te da las gracias, o te echa a gritos si lo destrozaste | data/troubles_data.gd ~ You smashed our well! Get away!
+> mision:first | hasta que lo abras | nadie llama a decidir quién sale | world/thaw.gd ~ and Drop.well_done()
+
+# ---------------------------------------------------------------- Hollowmere
+
+[persona:tobin] El guardián Tobin
+estado: hecha
+que: Cuida los caminos del valle y da los cuatro primeros encargos. Si el pueblo te teme, no da ninguno nuevo, pero paga lo acabado.
+sitio: zona:hub
+
+[persona:maren] La vieja Maren
+estado: hecha
+que: Fue maga de batalla y enseña magia: la nova, la lanza y el escudo con el orbe a maestría 5, y la canalización tras acabar cualquier mazmorra. Si el pueblo te teme, no enseña.
+sitio: zona:hub
+> persona:artificer | si llevas una runa sin leer | te manda a Brannoc, en la Torre Solana | data/rune_data.gd ~ their artificer, Brannoc, reads such things.
+> zona:rise | si tiendes a la luz y no eres de ningún gremio | te cuenta que la Orden querrá conocerte | world/guild.gd ~ static func maren_hint
+> sello:tides | con este o cualquier otro sello | te enseña la canalización | world/quests.gd ~ if not d.seals.is_empty() and not Rules.unlocked("channel")
+> sello:stone | con este o cualquier otro sello | te enseña la canalización | world/quests.gd ~ if not d.seals.is_empty() and not Rules.unlocked("channel")
+> sello:gales | con este o cualquier otro sello | te enseña la canalización | world/quests.gd ~ if not d.seals.is_empty() and not Rules.unlocked("channel")
+> sello:embers | con este o cualquier otro sello | te enseña la canalización | world/quests.gd ~ if not d.seals.is_empty() and not Rules.unlocked("channel")
+
+[persona:pell] Pell
+estado: hecha
+que: Lleva la granja de Hollowmere. Las salamandras le queman las vallas cada temporada.
+sitio: zona:hub
+
+[problema:farmfire] La granja de Pell en llamas
+estado: hecha
+sitio: zona:hub
+> persona:pell | si la salvas | te da las gracias y recuerda con qué elemento fue | data/troubles_data.gd ~ I still remember how you doused the flames with your water.
+> persona:pell | si la quemas tú | no te habla: te echa a gritos y llama a la guardia | data/troubles_data.gd ~ You! You burned my house down!
+
+[mision:q1] Problemas en los caminos
+estado: hecha
+codigo: general
+que: Vencer a doce criaturas en cualquiera de los cuatro caminos de Hollowmere.
+da: persona:tobin
+final done: doce criaturas menos.
+> mision:q2 | al cobrarla | se abre | data/world_data.gd ~ "requires":"q1"
+
+[mision:q2] Un guardián del camino
+estado: hecha
+codigo: general
+que: Vencer a uno de los cuatro guardianes que hay ante las mazmorras: el de Ceniza, la Bruja, el Señor de la Tempestad o el Coloso.
+da: persona:tobin
+final done: cae uno cualquiera.
+> persona:maren | al cobrarla | te enseña un segundo elemento base, el que elijas, una vez | world/quests.gd ~ d.quests.q2.state == "done" and not d.lessons.has("element")
+> mision:q3 | al cobrarla | se abre | data/world_data.gd ~ "requires":"q2"
+
+[mision:q3] Al final del camino
+estado: hecha
+codigo: general
+que: Vencer al señor de una de las cuatro mazmorras de los caminos.
+da: persona:tobin
+final done: cae uno cualquiera.
+> mision:q4 | al cobrarla | se abre | data/world_data.gd ~ "requires":"q3"
+
+[mision:q4] Los cuatro caminos
+estado: hecha
+codigo: general
+que: Que falten los cuatro guardianes. El Corazón de Rimewater no cuenta. Los que ya faltan para siempre se suman solos al coger el encargo o al cambiar de zona.
+da: persona:tobin
+final done: los cuatro han caído.
+> persona:tobin | al cobrarla | no tiene más encargos | data/people_data.gd ~ Says I have done more for this valley than anyone could ask.
+
+# ---------------------------------------------------------------- criaturas
+
+[criatura:rimeling] Escarchillo
+estado: hecha
+que: La criatura más corriente de Rimewater. De noche salen más.
+sitio: zona:rime
+> mision:props | con agua sin helar en una caja | salen del hielo, van a ella y la derraman | world/props.gd ~ var e := Enemy.make("rimeling", p
+[criatura:glacier] Mole glacial
+estado: hecha
+que: Sale en cuatro grupos, en la mitad de la zona más cercana a la riada.
+sitio: zona:rime
+[criatura:rimeheart] El Corazón de Escarcha
+estado: hecha
+que: Guardián suelto en el lago, por ahora. No cuenta para los encargos de Tobin.
+sitio: zona:rime
+[criatura:beatling] El que late
+estado: hecha
+que: Un escarchillo que se comió hielo del fondo y lleva una esquirla en el pecho. Hiela lo mojado cada seis segundos, y a sí mismo.
+sitio: zona:rime
+> encargo:beats | siempre | es la presa de ese encargo | data/adventurer_data.gd ~ "beats": {"kind": "hunt"
+> criatura:rimeling | si le sacas la esquirla | vuelve a ser uno corriente y se va | world/hunts.gd ~ _goes(e, "rimeling")
+[criatura:shaman] Chamán de la tormenta
+estado: hecha
+sitio: zona:crag, zona:rise, zona:gallows
+> encargo:sight | siempre | hay uno entre los que hay que echar | data/adventurer_data.gd ~ ["shaman", 1]
+[criatura:sentinel] Centinela de hierro
+estado: hecha
+que: Una armadura sin nadie dentro.
+sitio: zona:crag
+
+# ---------------------------------------------------------------- encargos
+
+[encargo:beats] El que late
+estado: hecha
+que: Lo pide Anders. El rastro empieza en la cantera de hielo y se aleja de ella. Paga 80 coronas muerto y 50 vivo.
+sitio: zona:rime
+final dead: lo rompes, y la esquirla con él.
+final alive: le sacas la esquirla mientras está helado, y se va.
+> tesoro:splinter | si se la sacas vivo | te la quedas | world/hunts.gd ~ Treasures.give("splinter")
+
+[encargo:iceblock] El bloque de hielo para Ysolde
+estado: hecha
+que: Para bajarle la fiebre a un carretero de la posada. Se derrite fuera de la nieve, y pagan por lo que llega.
+sitio: zona:rime
+> zona:hub | siempre | se entrega en la posada | data/adventurer_data.gd ~ "iceblock": {"kind": "carry", "zone": "hub", "to": "ysolde"
+
+# ---------------------------------------------------------------- rumores
+
+[rumor:cold] Invierno pasada la marisma
+estado: hecha
+> zona:rime | siempre | te habla de ella, y de cómo se llega | data/rumour_data.gd ~ "id": "cold"
+[rumor:savings] Donde acaba el río
+estado: hecha
+> tesoro:letter | siempre | te lleva al cofre donde está | data/rumour_data.gd ~ ["chest:river", "True.
+[rumor:wetgloves] Guantes que se hielan solos
+estado: hecha
+> encargo:beats | tras haber estado en Rimewater | te habla de él | data/rumour_data.gd ~ "id": "wetgloves"
+[rumor:icefolk] Gente en el hielo
+estado: hecha
+> mision:drop | siempre | te habla de ella | data/rumour_data.gd ~ "quest": "drop"
+[rumor:bigblock] Hielo largo como un hombre
+estado: hecha
+> mision:missing | cuando ha salido el primero | te habla de ella | data/rumour_data.gd ~ "quest": "missing", "when": "done:first"
+> sitio:bodega | cuando ha salido el primero | el criado cuenta que su amo ha puesto una silla delante | data/rumour_data.gd ~ He's had a chair put in front of where it will go.
+[rumor:tune] Árboles que suenan
+estado: hecha
+> tesoro:knife | siempre | te habla de los árboles que la guardan | data/rumour_data.gd ~ ["rime:sung", "True.
+[rumor:gloves] Siempre uno
+estado: hecha
+> sitio:zorra | siempre | te habla de los guantes que faltan | data/rumour_data.gd ~ ["rime:fox", "A white fox
+[rumor:haft] Un tronco en la cascada
+estado: hecha
+> tesoro:whistle | siempre | te habla del mango del que cuelga | data/rumour_data.gd ~ ["rime:pick", "It's a pick.
+[rumor:nail] Un clavo en la nieve
+estado: hecha
+> mision:props | tras lo de Torvald | te habla de ella | data/rumour_data.gd ~ "quest": "props", "when": "done:missing"

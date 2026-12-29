@@ -10,10 +10,11 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
-const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.join(ROOT, 'docs/conexiones');
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..'), DIR = path.resolve(ROOT, process.env.CONEXIONES || 'docs/conexiones');      // (CONEXIONES: otra carpeta, para trabajar en una copia)
 const PENDING = 'por-apuntar.txt', STATES = ['hecha', 'aprobada', 'idea'];
 const cache = {};
 const read = f => cache[f] ??= fs.existsSync(path.join(ROOT, f)) ? fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\r/g, '') : null;
+const note = f => fs.existsSync(path.join(DIR, f)) ? fs.readFileSync(path.join(DIR, f), 'utf8').replace(/\r/g, '') : '';
 const code = f => read(f.startsWith('docs/') ? f : 'godot/' + f);
 const flat = s => s.replace(/\s+/g, ' ');
 const plain = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
@@ -24,7 +25,7 @@ export function load() {
   const all = {}, bad = [];
   for (const file of fs.readdirSync(DIR).filter(f => f.endsWith('.txt') && f !== PENDING)) {
     let it = null;
-    read('docs/conexiones/' + file).split('\n').forEach((line, i) => {
+    note(file).split('\n').forEach((line, i) => {
       const at = `${file}:${i + 1}`, head = line.match(/^\[([a-z]+:[\w-]+)\] (.+)$/);
       if (!line.trim() || line.startsWith('#')) return;
       if (head) {
@@ -49,7 +50,7 @@ export function load() {
   return { all, bad };
 }
 
-const pending = () => (read(`docs/conexiones/${PENDING}`) || '').split('\n').map(l => l.split('#')[0].trim()).filter(Boolean);
+const pending = () => note(PENDING).split('\n').map(l => l.split('#')[0].trim()).filter(Boolean);
 
 // ---------------------------------------------------------------- lo que hay en el juego
 
@@ -66,9 +67,10 @@ export function inventory() {
   for (const m of g.slice(i, g.indexOf('\n]', i)).matchAll(/\[((?:"\w+"(?:, )?)+)\]/g)) for (const p of m[1].matchAll(/"(\w+)"/g)) add('persona', p[1]);
   each('artifact_data.gd', /^\t"(\w+)": \{"name"/gm, 'artefacto');
   each('treasure_data.gd', /^\t"(\w+)": \{"name"/gm, 'tesoro');
+  each('rune_data.gd', /"rune": ?"(\w+)"\}/g, 'runa');
   each('troubles_data.gd', /^\t\{"id": ?"(\w+)", ?"kind"/gm, 'problema');
   each('rumour_data.gd', /^\t\{"id": ?"(\w+)", ?"title"/gm, 'rumor');
-  for (const f of data) each(f, /"(\w+)": ?\{"id": ?"\1", ?"name": ?"[^"]*", ?"c": ?"#/g, 'criatura');
+  for (const f of data) each(f, /"(\w+)": ?\{"id": ?"\1", ?"name": ?"[^"]*", ?"c": ?"#\w+", ?"r"/g, 'criatura');
   each('adventurer_data.gd', /^\t"(\w+)": \{"kind"/gm, 'encargo');
   return Object.keys(out).sort();
 }
@@ -78,7 +80,7 @@ export function inventory() {
 export function check() {
   const { all, bad } = load(), inv = inventory(), have = new Set(inv), wait = pending(), waits = new Set(wait);
   const say = (at, s) => bad.push(`${at}  ${s}`);
-  for (const k of ['mision', 'zona', 'persona', 'artefacto', 'tesoro', 'problema', 'rumor', 'encargo', 'sello', 'criatura'])
+  for (const k of ['mision', 'zona', 'persona', 'artefacto', 'tesoro', 'problema', 'rumor', 'encargo', 'sello', 'criatura', 'runa'])
     if (!inv.some(x => x.startsWith(k + ':'))) say('tools/conexiones.mjs', `no encuentro ningún «${k}» en el juego: habrá cambiado cómo se escriben sus datos`);
   for (const id of inv) if (!all[id] && !waits.has(id)) say('NUEVO', `${id} está en el juego y no en el índice`);
   for (const id of wait) if (all[id]) say(PENDING, `${id} ya está apuntado: quítalo de la lista`); else if (!have.has(id)) say(PENDING, `${id} ya no está en el juego: quítalo de la lista`);
@@ -104,12 +106,12 @@ export function check() {
       else if (bit && !flat(code(f)).includes(flat(bit))) say(l.at, `la prueba ya no está en ${f}: ${bit}`);
       else if (!bit && !f.startsWith('docs/')) say(l.at, `falta el trozo de código: archivo ~ trozo`);
     }
-    // lo que el código dice y el índice calla
-    if (!it.codigo) continue;
+    // lo que el código dice y el índice calla (tomar prestada una función de dibujar o de colocar no es una conexión)
+    if (!it.codigo || it.codigo === 'general') continue;      // (general: la llevan los archivos de siempre, Quests o Guild)
     const cls = it.codigo, own = files.filter(f => new RegExp(`^(?:class_name ${cls}(?:Talk|Art)?)\\b`, 'm').test(code(f)));
     if (!own.length) { say(it.at, `${it.id}: no hay ninguna clase ${cls}`); continue; }
     const text = own.map(f => code(f).split(/\n(?=(?:static )?func )/).filter(b => !/^static func rehearse\b/.test(b)).join('\n')).join('\n');
-    for (const o of Object.values(all)) if (o.codigo && o !== it && new RegExp(`\\b${o.codigo}\\.\\w`).test(text) && !linked(it.id, o.id)) say(it.at, `el código de ${it.id} mira a ${o.id} y no están conectadas`);
+    for (const o of Object.values(all)) if (o.codigo && o !== it && new RegExp(`\\b${o.codigo}\\.(?!_(?!d\\b|of\\b|g\\b)|(?:pic|sq|rehearse|died)\\b)\\w`).test(text) && !(it.ajeno || '').split(', ').includes(o.id) && !Object.values(all).some(x => x.codigo === o.codigo && Object.values(all).some(y => y.codigo === it.codigo && linked(y.id, x.id)))) say(it.at, `el código de ${it.id} mira a ${o.id} y no están conectadas`);
     for (const m of text.matchAll(/People\.add\("(\w+)"/g)) if (!linked(it.id, 'persona:' + m[1])) say(it.at, `${it.id} le apunta algo a persona:${m[1]} y no están conectadas`);
     for (const m of text.matchAll(/Artifacts\.give\("(\w+)"\)/g)) if (!linked(it.id, 'artefacto:' + m[1])) say(it.at, `${it.id} da artefacto:${m[1]} y no están conectados`);
   }
