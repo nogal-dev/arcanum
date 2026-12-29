@@ -48,7 +48,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **No te dice dónde están: te da un dibujo.** De cada uno, el gerente guarda la última hoja que mandó, un trozo de mapa sin nombre ni explicación. Tienes que reconocer el sitio porque has estado allí, y eso premia conocer el mundo. Al llegar, encuentras sus marcas de tiza y las sigues.
 
-**Cada uno tiene un motivo para no haber vuelto.** Nueve, repartidos; dónde vive cada uno, más abajo.
+**Cada uno tiene un motivo para no haber vuelto.** Quince, repartidos (nueve aprobados y seis por aprobar); dónde vive cada uno, más abajo.
 
 - **La ciudad de acero y vapor** (idea del dueño, 29 de diciembre): vive en una casa de la propia ciudad, que ya se mueve sola. El resto es de Claude, aprobado el mismo día con el cambio del final:
   - **Por qué no ha vuelto:** la ciudad no pasa por la capital, y él no se baja, porque se perdería un trozo.
@@ -72,7 +72,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
   - **La hoja que guarda el gerente** de cada uno solo te la da si se la pides. Es la segunda ayuda, para quien se atasque.
   - **Siempre se puede acabar:** de quien ha muerto se trae su último mapa, y la zona de debajo del volcán, si no la dibuja él, la dibujas tú.
 
-### Dónde vive cada uno, y lo que cuentan de él (de Claude, por aprobar)
+### Dónde vive cada uno, y lo que cuentan de él (aprobado por el dueño, 29 de diciembre)
 
 ![Las nueve casas](cartografos-casas.jpg)
 
@@ -92,7 +92,32 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 | El salar | Una caseta baja al final de la calle, sobre postes, y la única con un cable que baja a tierra. Dibuja la ciudad y su reflejo, y hay luces que no le cuadran: es una pista de lo que hay debajo (`ciudades.md`) | «Le contaron que hay un sitio donde se anda por encima del cielo. Se fue con lo puesto» | La sal mojada. No se dice «salinas»: también las hay en la marisma |
 | El bosque de los elfos | Una casa en un árbol de la linde, hecha por él: arriba, en la ciudad, solo dejan vivir a elfos. Le falta la copa del árbol grande, que no le dejan ver | «De niño se subía a los árboles para no ir a cenar. Decía que un día no bajaría» | Un bosque, y mirar hacia arriba |
 
-Nueve, y contigo diez. **De las tres últimas zonas no hay plano todavía:** su sitio exacto se repasa cuando lo haya.
+**De las tres últimas zonas no hay plano todavía:** su sitio exacto se repasa cuando lo haya.
+
+### El mapa en piezas, y seis más (de Claude, por aprobar)
+
+![El puzle](cartografos-puzle.jpg)
+
+**Del dueño (29 de diciembre):** falta uno en el desierto; ver si hay más huecos, repartir el mapa en piezas contando la de tu pueblo, y que ninguna quede enorme. Los bordes son aproximados.
+
+**Qué se ha visto al repartir.** Con los nueve quedaban sin nadie el desierto, el fuego, la costa del norte, los pozos, la Estrella Hueca y el golfo con la ciudad del agua. Con seis más, la pieza mayor es la arena (un 11 % de la tierra) y ninguna otra pasa del 9 %.
+
+![Los seis nuevos](cartografos-casas-2.jpg)
+
+| Zona | Dónde vive, y por qué | La frase |
+|---|---|---|
+| Arena | Una casa de adobe junto a un pozo seco, en una ruta de caravanas. Los vulpinos le traen agua y él les dice por dónde ir. Las dunas se mueven, así que se guía por las estrellas. De día duerme en el fondo del pozo, que está fresco | «Duerme de día y dibuja de noche. Dice que allí lo único que no se mueve son las estrellas» |
+| Fuego | Una casa redonda con horno en la ciudad del fuego. Pinta los mapas en platos. Dibujó la ceniza desde el lado de Hollowmere y, como la sierra no se cruza, dio toda la vuelta para ver qué había detrás | «Se le quemaban todos los mapas. Lo último que mandó no era una carta: era un plato» |
+| Costa del norte, y el campo de la capital | Una de las tres casas colgadas (`mundo.md`, 10). **Es el miembro que viene de la Orden** y se escribe con el del Círculo: así los dos tienen sitio | «Se marea hasta en un charco, y le tocó la costa. La dibuja desde la ventana» |
+| Estrella Hueca | El refugio de los peregrinos, en el camino de los faroles, pasado el corte. Mantiene uno encendido y no se aleja más de donde deja de verlo: ahí se acaba su mapa, y el resto lo termina si lo acompañas | «Dibuja caminos por los que ya no anda nadie. El último tenía farolas, y todas apagadas» |
+| Los pozos | Un carro de caravana: es el único que no para. Se le encuentra en el patio de las caravanas (`mundo.md`, 12) | «En sus mapas los pozos salen más grandes que los pueblos. Dice que van por orden de importancia» |
+| Agua | Una casa pegada a la cúpula de la ciudad del agua. Dibuja el fondo del mar por la ventana. La cúpula encoge, y cada cierto tiempo le toca mudarse hacia dentro | «Le dije que en el mar no hay nada que dibujar. Me contestó que eso es porque nunca miro debajo» |
+
+- **El gerente pone la capital:** es lo único que ha visto con sus ojos.
+- **Tu pieza** es la del pueblo de la luz, alrededor del camino de la piedra. **Si tu pueblo es el oscuro,** la tuya es el blanco que dejó el del Círculo en el bosque de la horca. Entonces el camino de la piedra lo trae el de la cantera, con el pueblo de los forajidos dibujado de lejos.
+- **«La hoja de más»** es la zona de debajo del volcán: la trae el de acero y vapor, o la haces tú.
+- **Dos piezas que juntas dicen algo:** el de los pozos marca los que se han quedado ciegos, y el de acero y vapor, su ruta. Al encajarlas en la mesa se ve que es la misma línea (`ciudades.md`, el daño en el desierto).
+- **Las sillas** del dibujo de la mesa son trece y las piezas, otras: es un boceto anterior.
 
 **El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
