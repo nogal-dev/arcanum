@@ -1,6 +1,6 @@
 # Los problemas: nuevos, y que vuelvan
 
-**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Al dueño le gustan «El pocero» y «Sube la marea»**, y que cada uno se juegue a su manera; los otros seis los está repasando. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
+**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Aprobados por el dueño siete de los ocho nuevos y la manera de volver, con sus cambios (abajo).** «Bajo la nieve» estaba mal contado y se lo he vuelto a explicar: por confirmar. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
 
 ![Los ocho nuevos](problemas-nuevos.jpg)
 ![Los que vuelven](problemas-vuelven.jpg)
@@ -34,10 +34,10 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
 |---|---|
 | El pocero (Ebbe, Camino de Ceniza) | Las paredes lo entierran |
 | Sube la marea (Gunnar, marisma) | Se ahoga; o vive y pierde el trineo. Con la marisma seca para siempre no llega a pasar |
-| Bajo la nieve (Sigrun, Rimewater) | Los golpes dejan de oírse |
+| Bajo la nieve (Sigrun, Rimewater). Un alud la ha enterrado viva en uno de tres montones. Ella golpea por dentro, y tus pasos la tapan: hay que pararse a escuchar | Los golpes dejan de oírse |
 | El puente que cede (Ralf, Risco) | Cae la mula, o los dos si él entra a por ella. Hace falta el puente de «La cometa» |
 | El carro sin freno (Hanne, cantera) | Llega abajo: heridos, o un muerto. Los canteros con nombre se apartan |
-| Hierba seca (Dunja, pradera del Risco) | Se queda sin heno ese invierno, y la pradera negra unos días |
+| Hierba seca (Dunja, pradera del Risco). Se parece a la granja en que hay fuego (dueño); se juega distinto, porque es una línea que avanza y se corta por delante | Se queda sin heno ese invierno, y la pradera negra unos días |
 | De frente (Ivar y Dorit, puente de la lava) | Uno tira al otro el carro, y no se hablan nunca más. Con el río apagado también vale: son así |
 | El asalto (Crispin, marisma) | Lo dejan sin nada, o lo matan si peleas y lo descuidas |
 
@@ -45,10 +45,12 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
 
 ## Cómo vuelven
 
+- **Los seis de antes y los ocho nuevos, en la misma bolsa.** Los dos de fuego no salen seguidos.
 - **Uno cada veinte minutos** de andar por fuera, más o menos (para probar). Nunca dos a la vez, ni el mismo tipo dos veces seguidas, ni durante una misión con prisa.
 - **Solo los tipos que ya has vivido** con su persona.
 - **En sitios preparados,** varios por zona, cada uno con su causa y su pega. Nunca en un punto al azar.
 - **Manda el mundo:** la sequía deja de salir si vuelve la lluvia, y entonces salen el barro en la ceniza y los ríos crecidos; sin rachas no hay niebla que baje; con la puerta de la Forja cerrada no hay fuego de la lava.
-- **Si pasas de largo** se acaba sin ti y ves el resto al volver. Nadie te culpa.
+- **Las pegas** (al dueño le gustan; hay que pensarlas bien, una a una y donde tengan sentido): una regla de más en ese sitio, que puede hacer que un elemento que servía ya no sirva. Por hacer.
+- **Si pasas de largo** se acaba sin ti y ves el resto al volver. Nadie te culpa. **Salvo si quien pedía ayuda te vio y no paraste** (dueño): se acuerda, te guarda algo de rencor y te lo dice la próxima vez que os veáis. No toca ni karma ni fama.
 - **Lo que da:** maestría, menos que la primera vez, y unas monedas fijas si las tienen. Se puede decir que no. Se puede cobrar antes de ayudar, y corre la voz.
 - **Alguno vuelve:** a uno de cada varios te lo encuentras otra vez, según lo que hiciste. Es de donde pueden salir vecinos para tu pueblo.
