@@ -1,6 +1,6 @@
 # La Rueda, el gremio de los artificieros: cómo se juega
 
-**Propuesta de Claude, 29 de diciembre de 2026, por aprobar. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
+**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. Las herramientas y cómo se hacen, por aprobar. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
 
 ![La Rueda](artificieros.jpg)
 
@@ -21,11 +21,11 @@ Sus juegos ya están hechos (v0.100 a v0.108). La Rueda te pasa **un pedido al d
 - **La forja de la Rueda** (idea del dueño, 23 de diciembre): debajo del gremio, varios puestos a la vez y mesas en medio. Cada puesto pide un gesto de los cinco talleres. Se eligen entre los que ya has aprendido. Lo nuevo es la prisa y la ruta.
 - **Probar un invento:** te dan algo a medio hacer, lo usas ahí fuera y vuelves a contarlo.
 
-## Hacer una herramienta
+## Hacer una herramienta (por aprobar)
 
 Ya estaba pensado para el farol (`capital-cloaca.md`), y vale para todas: se monta en el banco, de frente, con una pieza de cada taller, no se puede fallar, y al final se le pone un elemento. **Se quita** repetir ahí los cinco gestos, que estaba en `gremios.md`.
 
-## Las herramientas
+## Las herramientas (por aprobar)
 
 - **Con los ascensos:** el farol, el carrete y el aprendiz de latón.
 - **Recetas sueltas:** el frasco de esencia, las suelas de clavos y el reloj (nuevo: avisa de lo que falta para la marea, el latido del hielo o la racha del Risco).
