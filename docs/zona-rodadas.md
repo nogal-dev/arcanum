@@ -45,9 +45,53 @@ Secundarias; la grande es la de la ciudad.
 - **«Lo que se cae».** El chatarrero tiene el carro atascado en un surco y suena la campana. Él no lo suelta: lleva dentro lo de todo el año. Lo sacas a tiempo con las manos o con magia; o lo sacas a él a rastras, y pierde el carro y te lo echa en cara; o muere. Si vive, es quien te vende hierro para tu pueblo.
 - **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, **la ciudad se come el muelle** (dueño, 29 de diciembre): es todo de piedra ya cortada y nadie va a traerle más, así que se para al lado como siempre y lo recicla entero. Vuelves otro día y quedan el hueco y la grúa tirada, y ya no hay dónde volver a venderle. Berit: «¿Ves? Se lo iba a llevar igual».
 
-## Criaturas
+## Criaturas (de Claude, por aprobar)
 
-Algo más duras que las de la cantera. De piedra en el lado oeste; de hierro, junto a la chatarra, y esas están por diseñar: el acero solo tiene una criatura común en el juego.
+Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14).
+
+| Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
+|---|---|---|---|---|---|
+| Urraca de tuercas | Acero y orbe | 1 de largo, 1,6 con las alas abiertas | 45 | 11 | La chatarra, en grupos de tres o cuatro |
+| Tejón de plancha | Acero y escudo | 1,4 | 100 | 16 | Madrigueras bajo las planchas, de uno en uno o en pareja |
+| Hormiga león de virutas | Acero y trampa | 1,2 ella; el embudo, 4 de ancho | 80 | 18 | Montones de virutas al borde de la chatarra |
+| Caracol de caldera | Vapor y canalización | 1,3 | 70 | 9 cada medio segundo | Los charcos calientes de los surcos |
+| Quitapiedras | Acero y ola | 2 de ancho | 150 | 20 | Dentro de la franja, uno por cada surco |
+
+### Urraca de tuercas
+- **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico o en las patas, una tuerca del tamaño de un puño.
+- **Ataque:** coge una tuerca del suelo, sube, la aguanta un momento y la suelta de una sacudida hacia ti. La tuerca se queda en el suelo.
+- **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por otra. Ese es tu momento.
+- **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento.
+
+### Tejón de plancha
+- **Aspecto:** un tejón ancho y bajo, con su cara de rayas blancas y negras. Lleva a la espalda una plancha curva y oxidada, con remaches y un borde doblado, sujeta por los años que lleva durmiendo debajo. Uñas largas, llenas de tierra.
+- **Ataque:** se pone de pie, coge la plancha con las dos patas y la planta delante. Aguanta así dos segundos: lo que le tires de frente no le hace nada. Luego carga con ella y te empuja.
+- **Cómo se pelea:** por los lados o por detrás. El rayo pasa por el hierro y le da igual. Si le esquivas la carga, se queda a cuatro patas con la plancha encima de la cabeza, sin ver, un segundo y medio.
+- **Posturas:** a cuatro patas, de pie con la plancha delante, cargando, y con la plancha en la cabeza. La plancha, en pieza aparte.
+
+### Hormiga león de virutas
+- **Aspecto:** enterrada, solo se ve un embudo de virutas brillantes, rizadas y de color gris azulado, con dos puntas asomando en el centro. Fuera es un bicho rechoncho y peludo, pardo, de patas cortas, y sus pinzas son dos dientes de sierra.
+- **Ataque:** cuando pisas el embudo, las virutas resbalan hacia el centro y te llevan, despacio. A los 1,3 segundos cierra las pinzas, y solo daña en el centro.
+- **Cómo se pelea:** andas hacia fuera o esquivas. Después del cierre se queda con medio cuerpo fuera un momento. La tierra, el agua o el viento le deshacen el embudo, y entonces sale y es torpe.
+- **Posturas:** enterrada, pinzas abiertas, cerradas, medio fuera, andando hacia atrás (como las de verdad). El embudo, quieto y resbalando.
+
+### Caracol de caldera
+- **Aspecto:** un caracol gris rosado y húmedo que vive en un trozo de caldera: una bola de cobre verdoso con remaches, una válvula arriba y un tubo doblado que asoma por encima de la cabeza. Deja un rastro mojado que humea.
+- **Ataque:** se para, la válvula tiembla y silba, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti.
+- **Cómo se pelea:** gira más despacio de lo que tú andas, así que le das la vuelta. Cada chorro lo deja vacío, y tiene que volver a beber a un charco. Si le hielas el charco, no hay más.
+- **Avisa de la ciudad:** nota el temblor antes que nadie y, como es lento, sale antes. **Si ves a los caracoles irse de los surcos, viene la ciudad,** y aún no ha sonado la campana.
+- **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo.
+
+### Quitapiedras
+- **Aspecto:** una máquina de la ciudad, no un animal. Una cuña de hierro como la de delante de una locomotora, con dientes abajo, montada en dos orugas pequeñas. Encima, un cuerpo de barril con remaches y un solo farol amarillo que gira para mirar. Abollada y con barro. Sin brazos ni cara.
+- **Qué hace ahí:** le limpia los surcos a la ciudad. Empuja fuera todo lo que encuentra: chatarra, criaturas y a ti. **Si sales de la franja, te deja en paz** y sigue con lo suyo.
+- **Ataque:** baja la cuña, los dientes se clavan y empuja de golpe: una ola de tierra y hierros en abanico, que te arrastra hacia el borde.
+- **Cómo se pelea:** la cuña lo tapa por delante. Por detrás lleva la caldera a la vista. Gira despacio.
+- **Posturas:** andando, cuña abajo, el empujón, parada con el farol apagado. Farol y orugas, en piezas aparte.
+
+**Cuando suena la campana:** las urracas vuelan, el tejón se mete en la madriguera, la hormiga león se hunde, los caracoles ya se han ido y el quitapiedras se aparta y espera con el farol apagado. Cuando la ciudad se va hay chatarra nueva, y todos vuelven.
+
+**Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas y ningún caracol, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
 ## Cómo queda después
 
