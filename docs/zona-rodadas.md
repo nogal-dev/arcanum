@@ -1,6 +1,6 @@
-# Las rodadas (propuesta, 29 de diciembre)
+# Las rodadas (los sitios, aprobados el 29 de diciembre; las misiones, por hablar)
 
-**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. Lo que sigue es de Claude, por aprobar, con el nombre provisional.
+**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Lo demás es de Claude: las misiones, las criaturas y los finales, por aprobar, y el nombre, provisional.
 
 ![El plano](zonas/rodadas-plano.png)
 
@@ -21,22 +21,22 @@ La «vía de mineral abandonada» que iba a salir de la cantera hacia el este (`
 
 ## Los sitios
 
-1. **Las rodadas.** Dos pares de surcos hondos, con charcos. En esa franja no queda nada en pie.
-2. **Donde se para.** Un día de cada cuatro está aquí, y ocupa medio valle. **Se oye venir:** campana en el túnel, el suelo tiembla y las criaturas se apartan. Hay un minuto para salir de los surcos: lo que se quede, tú o una criatura, lo aplasta. Al principio del juego solo la ves desde abajo: no se sube sin que te llamen.
+1. **Las rodadas.** Una franja de 48 casillas de ancho, con los surcos de las orugas a los dos lados y charcos. En esa franja no queda nada en pie.
+2. **Donde se para.** Un día de cada cuatro está aquí, y ocupa medio valle: es una fortaleza de 52 casillas de ancho y 80 de largo, no un tren (dueño, 29 de diciembre; `ciudades.md`). **Se oye venir:** campana en el túnel, el suelo tiembla y las criaturas se apartan. Hay un minuto para salir de los surcos: lo que se quede, tú o una criatura, lo aplasta. Al principio del juego solo la ves desde abajo: no se sube sin que te llamen.
 3. **El muelle de carga.** Lo hicieron los canteros a la altura de la cubierta. Lleva veinte años vacío. Cuando la cantera vuelve a trabajar, se usa.
 4. **Los bocados.** Como nadie le vendía piedra, la arrancaba ella del monte: huecos cuadrados. Si le vuelven a vender, no hay más.
-5. **El túnel nuevo,** de hace veinte años, con puerta de hierro. Se abre solo para ella.
+5. **El túnel nuevo,** de hace veinte años, con puerta de hierro. Se abre solo para ella. Los dos túneles son tan anchos como ella.
 6. **El túnel viejo,** de hace sesenta. **Dos guardas,** una orca de los hornos y un gnomo de las calderas, cada uno en su caseta a un lado de la boca. No se hablan. Valen las tres maneras de pasar que ya estaban (`ciudades.md`); a escondidas es entrar pegado a ella antes de que cierren.
    - **Se mira de frente** (la vista de frente de esta zona): arriba, la fecha tallada, la misma noche de Vegahonda. En el túnel nuevo, la del derrumbe del camino de la piedra.
 7. **El agujero ciego.** El segundo túnel lo empezaron aquí, y se les vino encima. Dentro, un diente del taladro roto y **tres nombres rayados en él,** los de quienes murieron. La ciudad nunca los contó, y es otra prueba para la misión grande.
 8. **La chatarra.** Lo que suelta: ruedas altas como una casa, planchas. Viven criaturas. El sitio del erizo de roca que lleva chatarra entre las púas (`gremios-historias.md`).
-9. **La vuelta vieja.** Durante cuarenta años entraba y salía por el mismo túnel, y giraba aquí. Hace veinte que no pasa, y ha vuelto la hierba: **así se ve lo que pasaría si se parase.** Dentro acampa el chatarrero. Es donde un día se hace la casa con tu dinero (`asentamiento.md`).
+9. **El apartadero viejo** (cambio del dueño, 29 de diciembre: una fortaleza no cabe girando). Durante cuarenta años entraba y salía por el mismo túnel, y nunca giraba: **pasaban el motor de una punta a la otra** y salía por donde había venido. Costaba días y mucha gente, y por eso hizo el segundo túnel. De Claude: lo llevaban en cuatro trozos, un horno cada vez, por este ramal, y quedan los dos tornos que tiraban. Hace veinte años que no se usa, y ha vuelto la hierba: **así se ve lo que pasaría si se parase.** Dentro acampa el chatarrero. Es donde un día se hace la casa con tu dinero (`asentamiento.md`).
 10. **La granja aplastada.** Lo que pisó la primera noche, hace sesenta años. Las paredes y hasta una sartén, planas en el suelo. Los de dentro se habían ido, asustados por los golpes en la montaña. Eran los abuelos de Gerda, la pastora de la cantera.
 11. **La vaguada.** La bajada al bosque, entre árboles.
 
 ## Quién sabe qué
 
-Los canteros conocen la ciudad de siempre: la oían pasar y le vendían piedra. Lo que no supieron es que los golpes de hace veinte años eran un túnel, porque creían que siempre daba la vuelta por el viejo. Así sigue valiendo lo aprobado en `ciudades.md`. **Al construirla,** que Thora o Dunstan hablen de ella: hoy no la nombra nadie.
+Los canteros conocen la ciudad de siempre: la oían pasar y le vendían piedra. Lo que no supieron es que los golpes de hace veinte años eran un túnel, porque creían que seguía saliendo por el viejo. Así sigue valiendo lo aprobado en `ciudades.md`. **Al construirla,** que Thora o Dunstan hablen de ella: hoy no la nombra nadie.
 
 ## Misiones
 

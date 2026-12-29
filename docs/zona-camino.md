@@ -36,7 +36,7 @@ Unas 270 × 270 casillas. Al sur, hierba seca y peñas, como la cantera; hacia e
 13. **El campo de los viajeros,** antes del peaje. A las compañías no las tocan: pagan, y traen clientes.
 14. **El alto del vigía.** El mirador de la zona: se ve el pueblo de frente, tal como esté en tu partida. Antes de liberarlo sirve para contar guardias y ver por dónde entrar. Después, para verlo crecer.
 15. **La muralla de la capital,** en la esquina. Se ve, pero no hay puerta: se entra por el oeste, dando la vuelta por el Alto.
-16. **El túnel de la ciudad de acero.** Pasa por dentro de la montaña del sur y sale en la esquina de abajo a la derecha, con las huellas de la ciudad yéndose hacia el golfo.
+16. **El túnel de la ciudad de acero.** Pasa por dentro de la montaña del sur y sale justo al otro lado de la esquina de abajo a la derecha. Es tan ancho como la ciudad, 52 casillas (`zona-rodadas.md`), así que en este mapa solo se sabe que está: tiembla el suelo cuando pasa. La boca y las huellas se ven más al este.
 
 **Salidas:** el Alto y la capital, al norte; la cantera, al sur; y al este, bordeando el golfo, hacia la entrada de atrás de la ciudad de tierra (`ciudades.md`), cerrada por ahora: hay que cruzar las rodadas de la ciudad de acero.
 

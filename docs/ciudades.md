@@ -105,7 +105,7 @@ Propuesta de Claude:
 
 ![Los dos túneles](ciudad-acero-tuneles.jpg)
 
-**Del dueño:** la ciudad se formó en la zona de acero, entre el fuego y el agua. Iba del agua al desierto y volvía. Primero abrió el túnel de la parte de tierra. Más tarde vio que le valía más ir en círculo que cambiar de sentido cada vez que llegaba al final, y abrió otro túnel por la cantera. De ahí el derrumbe del camino de la piedra.
+**Del dueño:** la ciudad se formó en la zona de acero, entre el fuego y el agua. Iba del agua al desierto y volvía. Primero abrió el túnel de la parte de tierra. Más tarde vio que le valía más ir en círculo que cambiar de sentido cada vez que llegaba al final, y abrió otro túnel por la cantera. **Cambiar de sentido era pasar el motor de una punta a la otra y engancharlo allí** (dueño, 29 de diciembre): tiempo y mano de obra en cada extremo. Con el círculo cerrado, el motor se queda siempre delante. De ahí el derrumbe del camino de la piedra.
 
 - **Sabían que con el primer taladro habían provocado algo.** Por eso dejaron pasar mucho tiempo, hasta que casi todos lo hubieran olvidado, y abrieron el segundo más lejos del volcán, para no repetir la catástrofe.
 - **En tu pueblo se nota cuando pasa cerca.** Vibran las cosas, y la gente lo comenta: «Ya están los de la ciudad de acero, no paran los temblores».
@@ -114,7 +114,7 @@ Propuesta de Claude:
 **Lo que añade Claude (aprobado por el dueño, 28 de diciembre):**
 
 - **Las fechas:** el primer túnel, hace sesenta años; el segundo, hace veinte, que es cuando se cortó el camino. Lleva veinte años dando la vuelta completa.
-- **Por qué hizo el primero:** por el mineral de Tierra y la piedra que hay detrás de la cantera. Después, como es larga como un barco, dar la vuelta le costaba días, y tenía que cruzar el mismo túnel dos veces.
+- **Por qué hizo el primero:** por el mineral de Tierra y la piedra que hay detrás de la cantera. Después, cambiar el motor de punta le costaba días, y tenía que cruzar el mismo túnel dos veces.
 - **Los canteros oyeron los golpes y no supieron qué eran.** Fue el mismo invierno en que dieron con lo que latía en la mina. Creyeron que todo era lo mismo, y cerraron. Lo que late es verdad; los golpes de fuera, no eran suyos.
 - **La pista:** Marga cuenta que «tembló tres días, a golpes iguales, y al tercero se vino abajo la ladera». Es casi lo que dice Aldous del volcán. Quien haya oído a los dos puede atar cabos mucho antes de subir a esa ciudad.
 - **En la misión grande:** el cuaderno de ruta tiene dos páginas arrancadas y no una. Y **tu pueblo es otro de los sitios dañados:** en la reunión hablas también por él.
@@ -279,8 +279,18 @@ Propuesta de Claude, por aprobar:
 
 ### La ciudad de acero y vapor, por dentro (primera versión, al dueño le parece bien, 26 de diciembre)
 
-- **Larga y estrecha, como un barco enorme que anda por tierra.** La forma se afinará más adelante.
-- **Delante, el taladro y los hornos:** la mitad del acero, de enanos y orcos. **Detrás, las calderas y las chimeneas:** la mitad del vapor, de los gnomos. **En medio, la calle mayor,** con casas apiladas y sujetas con cadenas.
+- **Una fortaleza que anda, ancha y con varios pisos, no un tren ni un barco** (dueño, 29 de diciembre; sustituye a lo de «larga y estrecha»). El tamaño, en el espíritu del castillo ambulante; la forma, nuestra, y va por sus rodadas. Encima hay casas, puestos, plazas y sitios donde juntarse. Los bocetos anteriores donde sale como un barco (`ciudad-acero-ruta.png`, `ciudad-acero-antes-despues.png`, `ciudad-acero-con-el-tiempo.png`) se quedan viejos en eso.
+
+![La fortaleza](ciudad-acero-fortaleza.png)
+
+- **Tiene lo de dos ciudades** (dueño): los barrios no se llevan bien, así que mucho está repetido, uno por barrio (la taberna seguro, la armería seguramente). El ayuntamiento puede ser de los dos. Y puede haber **un barrio mixto,** de los que sí se llevan.
+- **De Claude, por aprobar:**
+  - **Por fuera, 52 casillas de ancho y 80 de largo,** taladro incluido, sobre seis orugas más altas que una casa.
+  - **Por dentro, su propio mapa,** hasta vez y media lo de fuera, en tres pisos: abajo el motor, los talleres y los almacenes; en la cubierta los barrios y la plaza; arriba los tejados, los puentes y el puente de mando. Unas cien casas entre los tres.
+  - **Uno por barrio:** taberna, herrería y armería, panadería y comidas, baños, tienda y guardia. Y no venden lo mismo: los del acero, hojas y escudos; los del vapor, aparatos.
+  - **Uno para todos:** ayuntamiento (dos puertas y una raya en medio), mercado de la plaza, curandera, escuela con dos turnos, posada para forasteros y gremio de aventureros.
+  - **El barrio mixto cuelga encima de la plaza,** sobre puentes, porque ese aire no era de nadie. Ningún barrio lo ha reconocido.
+- **Delante, el taladro y los hornos:** la mitad del acero, de enanos y orcos. **Detrás, las calderas y las chimeneas:** la mitad del vapor, de los gnomos. **En medio, la plaza,** y de punta a punta la calle mayor, con casas apiladas y sujetas con cadenas.
 - **Se nota que se mueve:** las lámparas se balancean, los platos están clavados a la mesa y el suelo tiembla.
 - **El mareo:** al forastero le marea cuando anda. A los nacidos allí les pasa al revés, como a los marineros al pisar tierra: les marea cuando se para.
 - **En el juego:** por fuera se ve en la zona donde esté parada, ocupando un lado del mapa. Se sube por una rampa y dentro es su propio mapa, que cambia un poco según esté parada o de viaje.
@@ -515,7 +525,7 @@ Lo que se probó y no se sostiene, para no repetirlo:
 - **Desentierran Vegahonda** y ayudan a que vuelva a vivir gente allí (dueño). Propuesta de Claude: que los primeros en volver sean los que nacieron en él, como Odger y la tía Bess.
 - **El último viaje** es abrirse paso por la zona difícil que se había dejado abierta, y deja hecho el camino al este.
 - **La zona pasa a ser uno de los grandes centros del continente** (dueño): un pueblo muerto que revive, una ciudad grande con trabajo de mineral y de mar, y **un puerto de su mismo estilo,** de máquinas y vapor. Choca con la capital, que es ciudad de fantasía pura, y es más pequeña que ella. Boceto del antes y el después en `ciudad-acero-antes-despues.png`.
-- **La ciudad se va deshaciendo para hacerse una de verdad** (dueño; boceto en `ciudad-acero-con-el-tiempo.png`). Nada más terminar la misión, llega y se para: es la misma de siempre, con su forma de barco, pero quieta. Si te vas y vuelves al tiempo, la han empezado a desmontar. Ya no necesitan moverse, y no tiran nada: lo aprovechan todo, y se reconocen las piezas en la ciudad nueva.
+- **La ciudad se va deshaciendo para hacerse una de verdad** (dueño; boceto en `ciudad-acero-con-el-tiempo.png`). Nada más terminar la misión, llega y se para: es la misma de siempre, con su forma de fortaleza, pero quieta. Si te vas y vuelves al tiempo, la han empezado a desmontar. Ya no necesitan moverse, y no tiran nada: lo aprovechan todo, y se reconocen las piezas en la ciudad nueva.
   - **Las ruedas** (dueño) mueven maquinaria y cintas que llevan cosas por la ciudad.
   - **Las demás** (de Claude, aprobado, como lo que sigue): **las primeras ruedas, para los convoyes;** **el taladro** desentierra Vegahonda y luego se queda de pie en la plaza; **las chimeneas,** en la fundición; **las planchas del casco,** en muros, barcos y el muelle; **las cadenas** que sujetaban las casas, en las grúas del puerto.
   - **La calle mayor no se mueve del sitio** (Claude): las casas bajan al suelo a sus dos lados, y así reconoces por dónde andabas.
