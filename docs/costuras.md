@@ -26,9 +26,9 @@
 
 **Las montañas siguen** (dueño): si una zona tiene montaña en una esquina, la vecina también. El último bosque, en sus dos esquinas de la derecha, por las laderas de la ceniza; Las cuestas, a la izquierda, por el Risco; el valle del río, arriba por la sierra del Risco y abajo por la de Rimewater. Y el arroyo va siempre al lado del camino, nunca por encima.
 
-### Las once zonas juntas
+### Las trece zonas juntas
 
-**Desde el 28 de diciembre son doce:** se añadió el bosque de la horca debajo de la marisma, del mismo ancho y más largo, para que quepa tu ciudad (`zona-horca-misiones.md`). Casan el camino de los juncos (x 17), la colina de Halla (x 29 a 106), el acantilado y el mar. **Regla del dueño:** cada zona nueva se añade a este mapa al proponerla, y se le mandan los dos.
+**Desde el 28 de diciembre son doce:** se añadió el bosque de la horca debajo de la marisma, del mismo ancho y más largo, para que quepa tu ciudad (`zona-horca-misiones.md`). Casan el camino de los juncos (x 17), la colina de Halla (x 29 a 106), el acantilado y el mar. **Regla del dueño:** cada zona nueva se añade a este mapa al proponerla, y se le mandan los dos. **El 29 de diciembre, trece:** Las rodadas, el valle entre la cantera y las montañas de Tierra (`zona-rodadas.md`).
 
 Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jpg`). Mirado borde a borde el 28 de diciembre. **Estas esquinas sustituyen a las de «El plano en casillas»:**
 
@@ -45,6 +45,7 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 | Marisma | 0, 228 | 210 × 190 |
 | El valle del río | -182, 128 | 182 × 190 |
 | Rimewater | -382, 77 | 200 × 144 |
+| Las rodadas (propuesta, 29 de diciembre) | 180, -280 | 210 × 280; las diez últimas filas, solo desde x 130 |
 
 **Corregido en los planos:** Hollowmere, con sus cuatro salidas y el arroyo donde los esperan las vecinas (el campo de los viajeros pasa a la izquierda del camino de la marisma); el escalón de los prados sigue por el valle; el cauce de Las cuestas entra más abajo, para no dar contra la roca del Risco.
 

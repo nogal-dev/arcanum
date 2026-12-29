@@ -29,7 +29,7 @@
 | **Acero** | **Las tierras por donde pasa la ciudad,** alrededor del anillo | Grande, en forma de herradura |
 | **Vapor** | **La costa al sur del volcán,** donde el calor se junta con el mar | Pequeña y muy difícil |
 
-- **Acero:** el suelo aplastado, huellas enormes, chatarra que la ciudad ha ido soltando durante décadas y colinas de hierro. No lo hizo la naturaleza, lo hizo ella. Si la ciudad se para, vuelve a crecer la hierba.
+- **Acero:** el suelo aplastado, huellas enormes, chatarra que la ciudad ha ido soltando durante décadas y colinas de hierro. No lo hizo la naturaleza, lo hizo ella. Si la ciudad se para, vuelve a crecer la hierba. Su trozo oeste, junto a la cantera, tiene plano propuesto: `zona-rodadas.md`.
 - **Vapor:** es la zona difícil que ya estaba decidida al sur del volcán, y donde la ciudad puede acabar instalándose. Está entre la ceniza y el mar: fuego y agua dan vapor.
 - **La oscuridad** tiene una, la Estrella Hueca, en la esquina suroeste (`religion.md`). La luz no tiene: su sitio es la catedral.
 

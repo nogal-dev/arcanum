@@ -140,7 +140,7 @@ Propuesta de Claude:
 - **Nunca se va contigo dentro sin avisar,** ni te deja a medias una misión.
 - **La Forja:** la gente que la reabre llega con la ciudad (`zona-ceniza.md`).
 - **El lado oscuro:** pesa muchísimo y no se aparta. Lo que esté en su camino, sea un campo o un pueblo, lo aplasta.
-- **Al hacer las zonas de esa parte,** dejar un hueco grande y llano donde quepa.
+- **Al hacer las zonas de esa parte,** dejar un hueco grande y llano donde quepa. El de la cantera ya está dibujado (propuesta): `zona-rodadas.md`.
 
 ### Las parejas
 
