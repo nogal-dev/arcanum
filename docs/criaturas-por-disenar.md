@@ -4,6 +4,8 @@
 
 **La tabla entera, por elementos y formas:** `criaturas-tabla.jpg` (se rehace con `python tools/tabla-criaturas.py`).
 
+**La meta (dueño, 29 de diciembre): llenar la tabla con el tiempo.** No es demasiado: el primer Pokémon tenía 151, y cada uno con muchos ataques. Son 132 casillas, y quedan 109 vacías. Al menos una en cada una y dos en las que se pueda, zona a zona. Se piensa primero la criatura y luego se mira qué casilla ocupa; las grandes pueden ocupar dos.
+
 **Reglas del dueño:**
 - **La magia de los enemigos llega con su diseño nuevo.** No usan tus hechizos: cada uno tiene su propio ataque, que se puede parecer.
 - **La maestría sale de la forma de ese ataque.** Un escorpión que clava la cola enseña lanza. Si es físico, como alguien que te ataca con una lanza de verdad, también, pero menos.
