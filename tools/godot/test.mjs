@@ -7,10 +7,12 @@
 import { spawn, spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import { check } from '../conexiones.mjs';
+import { sweep } from '../frames.mjs';
 
 const unmapped = check();
 if (unmapped.length) { console.log(unmapped.join('\n')); console.log(`\n${unmapped.length} thing(s) to put right in docs/conexiones before testing (how: docs/conexiones/LEEME.md).`); process.exit(1); }
 
+sweep();
 const name = process.argv[2] || 'skeleton', show = process.argv.includes('--show');
 const extra = process.argv.slice(3).filter(a => a !== '--show');
 const tools = 'C:/Tools/Godot', exe = fs.existsSync(tools) && fs.readdirSync(tools).find(f => /^Godot.*console\.exe$/.test(f));
