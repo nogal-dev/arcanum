@@ -43,7 +43,7 @@ Los canteros conocen la ciudad de siempre: la oían pasar y le vendían piedra. 
 Secundarias; la grande es la de la ciudad.
 
 - **«Lo que se cae».** El chatarrero tiene el carro atascado en un surco y suena la campana. Él no lo suelta: lleva dentro lo de todo el año. Lo sacas a tiempo con las manos o con magia; o lo sacas a él a rastras, y pierde el carro y te lo echa en cara; o muere. Si vive, es quien te vende hierro para tu pueblo.
-- **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, el siguiente bocado se lleva el muelle.
+- **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, **la ciudad se come el muelle** (dueño, 29 de diciembre): es todo de piedra ya cortada y nadie va a traerle más, así que se para al lado como siempre y lo recicla entero. Vuelves otro día y quedan el hueco y la grúa tirada, y ya no hay dónde volver a venderle. Berit: «¿Ves? Se lo iba a llevar igual».
 
 ## Criaturas
 

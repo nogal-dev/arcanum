@@ -34,4 +34,4 @@ sitio: sitio:rodadas
 da: persona:thora
 doc: docs/zona-rodadas.md
 > persona:berit | cuando se haga | está en contra, por lo que le ha hecho al monte | docs/zona-rodadas.md
-> zona:quarry | con trato | gana dinero y tiembla más; sin él, la ciudad se lleva el muelle | docs/zona-rodadas.md
+> zona:quarry | con trato | gana dinero y tiembla más; sin él, la ciudad recicla el muelle, que es de piedra, y no queda nada | docs/zona-rodadas.md
