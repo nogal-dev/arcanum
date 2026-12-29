@@ -124,7 +124,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 
 
 static func speed_factor(e: Body, by_player_milestones: bool) -> float:
-	if e.stun > 0 or e.frozen > 0 or e.st.plant > 0: return 0.0
+	if e.stun > 0 or e.frozen > 0 or e.st.plant > 0 or Lances.buried(e): return 0.0
 	# (wading a ford or a flood, or carried by a wind you conjured)
 	var f := Crossing.pace(e.position) * Sinking.pace(e.position) * Pulse.pace(e.position) * Artifacts.winds(e)
 	if e.held > 0: f *= .25
@@ -449,6 +449,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	Artifacts.struck(e, el)
 	Hunts.struck(e, el, String(opts.get("form", "")))
 	if not Run.NOVAS.is_empty(): Novas.struck(e, opts)
+	if e.has_meta("upheld"): OrbWays.struck(e, opts)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return

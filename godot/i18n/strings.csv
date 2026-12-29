@@ -1024,22 +1024,10 @@ Every fourth trap cast also places traps under up to three enemies.,Every fourth
 "Strikes, then jumps to the nearest other enemy.","Strikes, then jumps to the nearest other enemy.",Golpea y luego salta al enemigo más cercano.
 "A heavy slug: hits hardest, and punches through one enemy.","A heavy slug: hits hardest, and punches through one enemy.",Un proyectil pesado: golpea con más fuerza y atraviesa a un enemigo.
 Slow and heavy: knocks back and briefly stuns what it hits.,Slow and heavy: knocks back and briefly stuns what it hits.,Lenta y pesada: empuja hacia atrás y aturde brevemente a lo que golpea.
-"Fast, and knocks the enemy it hits back.","Fast, and knocks the enemy it hits back.","Rápida, y hace retroceder al enemigo que golpea."
 "Splashes on through, hitting enemies in a cone behind its target.","Splashes on through, hitting enemies in a cone behind its target.",Salpica al atravesar y golpea a los enemigos en un cono tras su objetivo.
-Bursts into a puff of dust that slows enemies inside for a moment.,Bursts into a puff of dust that slows enemies inside for a moment.,Estalla en una nube de polvo que ralentiza un momento a los enemigos que hay dentro.
 Chills its target hard: twice the usual slow.,Chills its target hard: twice the usual slow.,Enfría con fuerza a su objetivo: el doble de ralentización de lo normal.
 "Roots the enemy it hits, briefly.","Roots the enemy it hits, briefly.",Enraíza brevemente al enemigo que golpea.
 Leaves a small puff of steam that scalds anyone in it for a moment.,Leaves a small puff of steam that scalds anyone in it for a moment.,Deja una pequeña nube de vapor que escalda un momento a quien esté dentro.
-Leaves a strip of burning ground along its line for a couple of seconds.,Leaves a strip of burning ground along its line for a couple of seconds.,Deja una franja de suelo en llamas a lo largo de su línea durante un par de segundos.
-"A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.","A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip.",Un chorro a alta presión: empuja todo lo que golpea hasta el extremo y lo amontona en la punta.
-"Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch.","Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch.","Grietas recorren el suelo y tras ellas brotan púas de piedra, una tras otra, que aturden todo lo que atrapan."
-A vacuum line that drags the enemies it hits toward you.,A vacuum line that drags the enemies it hits toward you.,Una línea de vacío que arrastra hacia ti a los enemigos que golpea.
-"Forks at its tip, jumping to up to two more enemies nearby.","Forks at its tip, jumping to up to two more enemies nearby.",Se bifurca en la punta y salta hasta a dos enemigos cercanos más.
-"Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before.","Transmutación: hojas de acero brotan del suelo a lo largo de la línea, y cada hoja más lejana golpea un 20% más fuerte que la anterior."
-"An icicle that pins the first enemy in a short freeze, and chills the rest.","An icicle that pins the first enemy in a short freeze, and chills the rest.",Un carámbano que inmoviliza al primer enemigo con una breve congelación y enfría al resto.
-Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted.,Deja una línea de enredaderas con espinas durante unos segundos: quien la cruce queda enraizado un instante.
-A sandblast that mires everything in the line at double strength.,A sandblast that mires everything in the line at double strength.,Una ráfaga de arena que atasca todo lo que hay en la línea con el doble de fuerza.
-Leaves a wall of scalding steam along its line for a couple of seconds.,Leaves a wall of scalding steam along its line for a couple of seconds.,Deja un muro de vapor hirviente a lo largo de su línea durante un par de segundos.
 {n} damage,{n} damage,daño de {n}
 cooldown recovery with {n},cooldown recovery with {n},velocidad de recarga de {n}
 {S} duration,{S} duration,duración de {S}
@@ -3075,23 +3063,17 @@ Press {key} to slide the ring,Press {key} to slide the ring,Pulsa {key} para des
 Fireball,Fireball,Bola ígnea
 Sea Pearl,Sea Pearl,Perla marina
 Hurled Rock,Hurled Rock,Pedrusco
-Wind Bullet,Wind Bullet,Bala eólica
 Ball Lightning,Ball Lightning,Centella
 Flying Blade,Flying Blade,Cuchilla voladora
 Bramble Seed,Bramble Seed,Semilla de zarza
 Ice Shard,Ice Shard,Esquirla helada
-Desert Rose,Desert Rose,Rosa del desierto
+Desert Rose,Desert Rose,Rosa desértica
 Boiling Bubble,Boiling Bubble,Burbuja hirviente
-Burning Path,Burning Path,Senda ardiente
 Tidal Ram,Tidal Ram,Espolón de marea
 Earthen Fangs,Earthen Fangs,Colmillos de tierra
 Wind Hook,Wind Hook,Garfio de viento
-Forked Lightning,Forked Lightning,Relámpago bífido
 Transmuted Edge,Transmuted Edge,Filo transmutado
-Thorn Whip,Thorn Whip,Látigo de espinas
 Icicle,Icicle,Carámbano
-Desert Scourge,Desert Scourge,Azote del desierto
-Scalding Wake,Scalding Wake,Estela abrasadora
 You have learned,You have learned,Has aprendido
 Rename,Rename,Renombrar
 Its first name: {name},Its first name: {name},Nombre original: {name}
@@ -8419,3 +8401,21 @@ Hungry Roots,Hungry Roots,Raíces hambrientas
 Treacherous Ice,Treacherous Ice,Hielo traicionero
 Thirsty Throat,Thirsty Throat,Garganta sedienta
 Fumarole,Fumarole,Fumarola
+"A dragon of fire that goes from side to side. It grows with everyone it bites, and hits the next one harder; the ground burns where it has been.","A dragon of fire that goes from side to side. It grows with everyone it bites, and hits the next one harder; the ground burns where it has been.","Un dragón de fuego que va de lado a lado. Crece con cada uno que muerde y al siguiente le pega más, y el suelo arde por donde ha pasado."
+A jet that carries everyone it hits to where you aim and leaves them there in a heap.,A jet that carries everyone it hits to where you aim and leaves them there in a heap.,Un chorro que se lleva a todos los que golpea hasta donde apuntas y allí los deja amontonados.
+"A crack runs out along the ground and fangs of rock come up behind it, each bigger than the last. They stun whoever they catch.","A crack runs out along the ground and fangs of rock come up behind it, each bigger than the last. They stun whoever they catch.","Una grieta corre por el suelo y detrás salen colmillos de roca, cada uno mayor que el anterior. Aturden a quien pillan."
+Hooks everyone it goes through and brings them back to you.,Hooks everyone it goes through and brings them back to you.,Engancha a todos los que atraviesa y te los trae.
+"Charges them one plus and one minus, and a moment later they are drawn together and crash, two by two. One left over flies at the nearest wall, rock or tree.","Charges them one plus and one minus, and a moment later they are drawn together and crash, two by two. One left over flies at the nearest wall, rock or tree.","Los carga, uno más y otro menos, y al momento se atraen y chocan de dos en dos. Si sobra uno, sale volando hacia la pared, la roca o el árbol más cercano."
+"A dagger that comes out bigger from each of three circles: the farther it gets, the harder it hits. It stays stuck at the end for four seconds, and whoever is thrown against its edge is cut.","A dagger that comes out bigger from each of three circles: the farther it gets, the harder it hits. It stays stuck at the end for four seconds, and whoever is thrown against its edge is cut.","Una daga que sale más grande de cada uno de tres círculos: cuanto más lejos llega, más pega. Se queda clavada al final cuatro segundos, y quien salga lanzado contra su filo se corta."
+"Brambles that stay for five seconds and poison whoever treads on them, more for every second they stand there.","Brambles that stay for five seconds and poison whoever treads on them, more for every second they stand there.","Zarzas que se quedan cinco segundos y envenenan a quien las pisa, más por cada segundo que siga encima."
+Carries off the first one it hits on its point and leaves it frozen where it stops: three times as long if that is a wall.,Carries off the first one it hits on its point and leaves it frozen where it stops: three times as long if that is a wall.,Se lleva en la punta al primero que golpea y lo deja congelado donde se para: el triple de tiempo si es contra una pared.
+"A sand worm leaps in and out of the ground, swallows up to three and spits them out at the end half buried: for two seconds they can't walk.","A sand worm leaps in and out of the ground, swallows up to three and spits them out at the end half buried: for two seconds they can't walk.","Un gusano de arena que salta fuera y dentro del suelo, se traga hasta a tres y los escupe al final medio enterrados: durante dos segundos no pueden andar."
+Leaves a wall of steam that goes on widening for three seconds and scalds whoever is inside.,Leaves a wall of steam that goes on widening for three seconds and scalds whoever is inside.,Deja un muro de vapor que se va ensanchando durante tres segundos y escalda a quien esté dentro.
+"Lifts whoever it hits into the air for a moment, and cuts short what they were doing. Strike them while they are up there and they go flying.","Lifts whoever it hits into the air for a moment, and cuts short what they were doing. Strike them while they are up there and they go flying.","Levanta por los aires un momento a quien golpea y le corta lo que estuviera haciendo. Si le das ahí arriba, sale volando."
+"Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray.","Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray.","Deja una nube de polvo durante tres segundos. Desde dentro no ven, y la mitad de lo que lanzan sale desviado."
+Pyric Dragon,Pyric Dragon,Dragón pírico
+Wind Top,Wind Top,Peonza eólica
+Opposite Poles,Opposite Poles,Polos opuestos
+Hemlock Path,Hemlock Path,Senda de cicuta
+Scourge of the Dunes,Scourge of the Dunes,Azote de las dunas
+Smoking Rift,Smoking Rift,Brecha humeante

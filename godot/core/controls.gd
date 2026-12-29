@@ -51,7 +51,7 @@ const DEADZONE := .25
 const STICK_REACH := 260.0
 ## The aim assist: how far either side of the stick's direction it looks for a creature, and how far away.
 const ASSIST_ANGLE := deg_to_rad(10)
-const ASSIST_REACH := {"orb": 520.0, "lance": 300.0, "chain": 420.0, "trap": 420.0, "wave": 330.0, "channel": 240.0, "beam": 400.0}
+const ASSIST_REACH := {"orb": MagicData.ORB_LONG, "lance": LanceData.LONG, "chain": 420.0, "trap": 420.0, "wave": 330.0, "channel": 240.0, "beam": 400.0}
 
 signal device_changed(device: Device)
 
@@ -189,7 +189,7 @@ func aim_point(from: Vector2, world: CanvasItem) -> Vector2:
 
 ## Where a spell of this form goes, from `aim`. With the controller and the assist on, a creature within a few
 ## degrees of the stick's direction (and in the form's reach) takes the aim: chain starts on it, trap lands on it.
-## Without a creature, a trap goes as far as it can. Never with the mouse.
+## Without a creature, a trap or a lance goes as far as it can. Never with the mouse.
 func spell_aim(from: Vector2, aim: Vector2, form: String) -> Vector2:
 	if device != Device.PAD: return aim
 	var dir := (aim - from).normalized()
@@ -197,7 +197,7 @@ func spell_aim(from: Vector2, aim: Vector2, form: String) -> Vector2:
 	if Save.settings.get("aimAssist", true) and ASSIST_REACH.has(form):
 		var t := assist_target(from, dir, ASSIST_REACH[form])
 		if t: return t.position
-	return from + dir * (2000.0 if form == "trap" else STICK_REACH)
+	return from + dir * (2000.0 if form in ["trap", "lance"] else STICK_REACH)
 
 
 ## The creature the assist picks: inside the cone, the one closest to the stick's line.

@@ -52,7 +52,7 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 
 ### Lanza: una línea que lo atraviesa todo
 
-**Cinco nombres cambiados por el dueño el 28 de diciembre,** al cambiar sus efectos (`lanzas-orbes.md`): fuego, rayo, planta y vapor, y el orbe de viento. En el juego siguen los de antes: Senda ardiente, Relámpago bífido, Látigo de espinas, Estela abrasadora y Bala eólica. «Dragón pírico» es del dueño.
+**Cinco nombres cambiados por el dueño el 28 de diciembre,** al cambiar sus efectos (`lanzas-orbes.md`): fuego, rayo, planta y vapor, y el orbe de viento. En el juego desde la v0.176. Los de antes: Senda ardiente, Relámpago bífido, Látigo de espinas, Estela abrasadora y Bala eólica. «Dragón pírico» es del dueño.
 
 | Elemento | Español | Inglés |
 |---|---|---|

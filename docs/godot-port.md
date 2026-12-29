@@ -533,6 +533,9 @@ v0.174: the adventurers' carts (`world/escort.gd`). A cart is laid with the pape
 
 v0.175: the ten novas (`world/novas.gd`, `nova_fx.gd`) and clashes (`world/crash.gd`). Novas no longer match the browser, on purpose: leave them out when reading `parity.mjs`.
 
+v0.176: the ten lances (`world/lances.gd`, `lance_fx.gd`), poison (`world/poison.gd`) and the orbs of wind and sand (`world/orb_ways.gd`). Lances, those two orbs and how far orbs go no longer match the browser, on purpose.
+
+
 
 
 

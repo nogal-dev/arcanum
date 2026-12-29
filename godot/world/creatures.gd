@@ -141,6 +141,7 @@ static func resolve_tele() -> void:
 			continue
 		if not Mates.list.is_empty(): Mates.land(t)
 		if Artifacts.branded != null: Artifacts.brand_land(t)
+		if t.has("stray") and t.kind == "line": OrbWays.own_line(t)
 		if t.kind == "line":
 			var hit := Hits.you_along(t.x, t.y, t.x2, t.y2, t.w) >= 0
 			if not t.has("arrow") and not t.has("body"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
@@ -287,6 +288,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if watery and (e.has_meta("dazed") or e.has_meta("aloft")): WaterFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
+		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
 		if e.has_meta("whirl") and Novas.whirled(e, dt, zone): continue
 		# people think for themselves first (yielding, hiding, friendly outlaws)
@@ -341,6 +343,10 @@ static func update(dt: float, zone: Zone) -> void:
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
 			if d >= reach + 20 and StoneArt.lead(e) > 0: e.cd = maxf(e.cd, StoneArt.lead(e))
 			if watery and not WaterFoes.ready(e): e.cd = maxf(e.cd, .1)
+			var clear := OrbWays.out_of(e, reach)
+			if clear != Vector2.ZERO:
+				mv = clear
+				e.cd = maxf(e.cd, .1)
 			if e.cd <= 0 and not apart and d < reach + 20 and e.stun <= 0 and e.frozen <= 0:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
@@ -354,6 +360,7 @@ static func update(dt: float, zone: Zone) -> void:
 						if Storeys.on(): lists[i][k].storey = e.storey
 						if i < 2: lists[i][k].lv = lv
 						Natures.shorten(e, lists[i][k])
+				OrbWays.astray(e, lists, had)
 				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)
 				e.atk_idx += 1

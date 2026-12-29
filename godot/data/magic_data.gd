@@ -2,14 +2,16 @@
 # Edit by hand from now on, and run tools/godot/check-data.mjs while src/ still exists.
 class_name MagicData
 
+## How far an orb goes: nine squares.
+const ORB_LONG := 432.0
 const ORB_SIG := {
 	"fire": {"dmg":1,"speed":1,"r":7,"splash":48,"splashPct":0.7,"desc":"Explodes on impact, hurting everything around it; only the enemy it hits catches fire."},
 	"lightning": {"dmg":1.05,"speed":1.15,"r":6,"splash":0,"splashPct":0,"chain":0.6,"desc":"Strikes, then jumps to the nearest other enemy."},
 	"steel": {"dmg":1.35,"speed":1,"r":6,"splash":0,"splashPct":0,"pierce":1,"desc":"A heavy slug: hits hardest, and punches through one enemy."},
 	"earth": {"dmg":1.1,"speed":0.72,"r":10,"splash":0,"splashPct":0,"knock":300,"stun":0.35,"desc":"Slow and heavy: knocks back and briefly stuns what it hits."},
-	"wind": {"dmg":0.85,"speed":1.45,"r":6,"splash":20,"splashPct":0.3,"knock":250,"desc":"Fast, and knocks the enemy it hits back."},
+	"wind": {"dmg":0.85,"speed":1.45,"r":6,"splash":0,"splashPct":0,"lift":true,"desc":"Lifts whoever it hits into the air for a moment, and cuts short what they were doing. Strike them while they are up there and they go flying."},
 	"water": {"dmg":0.9,"speed":1,"r":8,"splash":0,"splashPct":0.55,"cone":96,"desc":"Splashes on through, hitting enemies in a cone behind its target."},
-	"sand": {"dmg":0.8,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Bursts into a puff of dust that slows enemies inside for a moment."},
+	"sand": {"dmg":0.8,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray."},
 	"frost": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"chill":2,"desc":"Chills its target hard: twice the usual slow."},
 	"plant": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"desc":"Roots the enemy it hits, briefly."},
 	"steam": {"dmg":0.85,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"puff","desc":"Leaves a small puff of steam that scalds anyone in it for a moment."},
@@ -143,19 +145,6 @@ const CRIT_COEF := {"orb": 1.0, "lance": .8, "chain": .8, "trap": .8, "wave": .7
 ## overcrit. Each tier multiplies the hit by this again (1.5, 2.25, 3.4): reaching them takes a late-game build.
 const CRIT_MULT := 1.5
 
-const LANCE_SIG := {
-	"fire": {"dmg":1,"desc":"Leaves a strip of burning ground along its line for a couple of seconds."},
-	"water": {"dmg":0.85,"desc":"A high-pressure jet: shoves everything it hits to the far end, bunching them at the tip."},
-	"earth": {"dmg":0.95,"desc":"Cracks run out along the ground and stone spikes burst up behind them, one after another, stunning whatever they catch."},
-	"wind": {"dmg":0.85,"desc":"A vacuum line that drags the enemies it hits toward you."},
-	"lightning": {"dmg":1.05,"desc":"Forks at its tip, jumping to up to two more enemies nearby."},
-	"steel": {"dmg":1.15,"desc":"Transmutation: steel blades burst from the ground along the line, each blade further along it hitting 20% harder than the one before."},
-	"frost": {"dmg":0.9,"desc":"An icicle that pins the first enemy in a short freeze, and chills the rest."},
-	"plant": {"dmg":0.85,"desc":"Leaves a line of thorny vines for a few seconds: anyone crossing it is briefly rooted."},
-	"sand": {"dmg":0.9,"desc":"A sandblast that mires everything in the line at double strength."},
-	"steam": {"dmg":0.9,"desc":"Leaves a wall of scalding steam along its line for a couple of seconds."},
-}
-
 const NEIGH := {
 	"orb": ["lance","nova","chain","trap","orbit"],
 	"lance": ["orb","nova","chain","wave","beam"],
@@ -191,7 +180,6 @@ const SHIELD_POOL := [
 const SPILL := 0.25
 
 const TRAVEL := {
-	"lance": 1400,
 	"nova": 650,
 	"aura": 520,
 	"channel": 1100,

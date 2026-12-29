@@ -2,6 +2,21 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.176: las diez lanzas, y los orbes de viento y arena
+
+**Qué trae:** cada lanza con su efecto, su aspecto, su icono y su nombre; el veneno; el orbe de viento que levanta y el de arena que ciega. La lanza llega a 11 casillas y atraviesa a cinco; el orbe, a 9.
+
+**Lo que decidí yo:**
+- **Las paredes, los árboles y las rocas paran las lanzas.** Antes las atravesaban, pero la espada y el carámbano necesitan clavarse en algo.
+- La lanza se acaba en el quinto enemigo.
+- El dragón ajusta su vaivén para pasar justo por donde apuntas, o por el primero que tenga delante.
+- La de tierra pega 124 y no 95: la tierra siempre pega un tercio más, y ya era así antes.
+- A los jefes no se los lleva ninguna; a los fuertes, solo la mitad del camino.
+
+**Falta:** que tus rayos salten a la espada clavada se queda para cuando se haga el haz. Por ahora solo atrae al que sobra en la lanza de rayo.
+
+**Por probar jugando:** si 11 casillas son demasiadas, y si el veneno (hasta 45 por segundo) se pasa.
+
 ## v0.175: las diez novas
 
 **Qué trae:** cada nova con su efecto, su aspecto, su icono y su nombre, y los nombres de las trampas. Se prueban desde F1, poniendo «nova» en una tecla.

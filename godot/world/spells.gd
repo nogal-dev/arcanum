@@ -11,7 +11,7 @@ const ZERO := {"dmg": 0.0, "area": 0.0, "cdr": 0.0, "range": 0.0, "speed": 0.0, 
 ## Time between the steps of magic that travels (lances, rings).
 const STEP := 1.0 / 60
 ## Zones left on the ground by element signatures: radius and seconds.
-const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [60, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2],
+const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [60, 3], "puff": [50, 1.5],
 	# left by the Trail rune (v0.69)
 	"embers": [70, 3], "mud": [80, 3.5], "static": [75, 3], "blades": [65, 3]}
 
@@ -158,9 +158,10 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var rn: Array = mods.runes
 	# Seeking: a lance bends toward an enemy near your aim (v0.69)
 	if rn.has("seeking") and form == "lance":
-		var a := _seek_aim(P.position, atan2(ty - P.y, tx - P.x), 300 * (1 + mods.range))
-		tx = P.x + cos(a) * 100
-		ty = P.y + sin(a) * 100
+		var a := _seek_aim(P.position, atan2(ty - P.y, tx - P.x), LanceData.LONG * (1 + mods.range))
+		var far := Vector2(tx - P.x, ty - P.y).length()
+		tx = P.x + cos(a) * far
+		ty = P.y + sin(a) * far
 	# Distance: a nova or a wave starts where you aim
 	if rn.has("distance") and form in ["nova", "wave"]: mods.at = far_point(Vector2(tx, ty), mods)
 	var cast := func(b: float):
@@ -288,7 +289,7 @@ static func update_zones(dt: float) -> void:
 		z.cd -= dt
 		var inside: Array = Run.enemies_near(z.x, z.y, z.r) if not z.has("x2") else []
 		var tick: bool = z.cd <= 0
-		if tick: z.cd = .25 if z.kind == "ice" else (.4 if z.kind == "flame" else .5)
+		if tick: z.cd = .25 if z.kind == "ice" else .5
 		match z.kind:
 			"whirl":
 				# drags everything toward the middle, and soaks it
@@ -324,21 +325,7 @@ static func update_zones(dt: float) -> void:
 			"steam":
 				if tick:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .22, z.el, z.mods, {"no_proc": true})
-			"flame", "steamwall", "vines":
-				# a strip along a lance's line: who stands on it?
-				var on := Run.E.filter(func(e): return e.hp > 0 and Storeys.reaches(Storeys.yours_now(), e) and Hits.along(e, z.x, z.y, z.x2, z.y2, z.w) >= 0)
-				if z.kind == "vines":
-					for e in on:
-						if not z.got.has(e):
-							z.got.append(e)
-							if e.trouble == "": Combat.root_e(e, 1)
-							Combat.hit_enemy(e, z.dmg * .15, z.el, z.mods, {"no_proc": true, "no_status": true})
-				elif tick:
-					for e in on: Combat.hit_enemy(e, z.dmg * .15, z.el, z.mods, {"no_proc": true})
-			"dust":
-				# a light puff: the sand status slows them a little while they stand in it
-				if tick:
-					for e in inside: Combat.hit_enemy(e, z.dmg * .04, z.el, z.mods, {"no_proc": true})
+			"dust": pass      # (it only blinds them: OrbWays)
 			"puff":
 				if tick:
 					for e in inside: Combat.hit_enemy(e, z.dmg * .12, z.el, z.mods, {"no_proc": true})
@@ -398,11 +385,11 @@ static func _orb(el: String, base: float, mods: Dictionary, tx: float, ty: float
 	for k in n:
 		var a := a0 + (k - (n - 1) / 2.0) * .14
 		Run.PR.append(proj({
-			"x": P.x, "y": P.y, "vx": cos(a) * speed, "vy": sin(a) * speed, "life": 520 * (1 + mods.range) / speed,
+			"x": P.x, "y": P.y, "vx": cos(a) * speed, "vy": sin(a) * speed, "life": MagicData.ORB_LONG * (1 + mods.range) / speed,
 			"el": el, "form": "orb", "dmg": base * sig.dmg * each * (3 if meteor else 1), "r": (2 if meteor else 1) * sig.r * (1 + mods.area), "mods": mods,
 			"pierce": int(sig.get("pierce", 0)) + (1 if M("orb", "Pierce") else 0) + (1 if carried(el, mods, "wind", "Razor") else 0) + (1 if carried(el, mods, "steel", "Piercing") else 0),
 			"spct": sig.splashPct, "knock": sig.get("knock", 0.0), "stun": sig.get("stun", 0.0), "chain": sig.get("chain", 0.0), "zone": sig.get("zone"), "big": meteor,
-			"cone": sig.get("cone", 0.0), "chill": sig.get("chill", 0.0),
+			"cone": sig.get("cone", 0.0), "lift": sig.has("lift"), "chill": sig.get("chill", 0.0),
 			"bounce": bounce, "fall": fall, "homing": carried(el, mods, "steel", "Magnetic") or mods.get("runes", []).has("seeking"),
 			"scatter": .22 if M("orb", "Scatter") else -1.0, "splitImpact": M("orb", "Split"), "sr": (2 if meteor else 1) * sig.splash * (1 + mods.area),
 		}))
@@ -424,11 +411,10 @@ static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 	if Wireworks.takes(el, mods, Vector2(tx, ty)): return      # (through Yorre's ring, in the wire house)
 	var P := Run.P
 	var a0 := atan2(ty - P.y, tx - P.x)
-	var sd: float = MagicData.LANCE_SIG[el].dmg
-	var len: float = 260 * (1 + mods.range) * (1.3 if M("lance", "Reach") else 1.0)
-	var hw: float = 14 * (1 + mods.area)
-	# The lance grows from your gem toward your aim, hitting each creature as its tip reaches them. Spell speed grows it faster.
-	var speed: float = MagicData.TRAVEL.lance * (1 + mods.speed)
+	# (it grows from you toward your aim and hits each one as it gets to them: Lances)
+	var len: float = LanceData.LONG * (1 + mods.range) * (1.3 if M("lance", "Reach") else 1.0)
+	var hw: float = LanceData.HALF * (1 + mods.area)
+	var aim := Vector2(tx - P.x, ty - P.y).length()
 	var angles := [-.32, 0.0, .32] if M("lance", "Sweep") else [0.0]
 	# Parallel lances: Twin (two at 75%), Triple (three at 55%), both (three at 75%).
 	var offs := [-18, 0, 18] if M("lance", "Triple") else ([-13, 13] if M("lance", "Twin") else [0])
@@ -436,107 +422,17 @@ static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: flo
 	for j in angles.size():
 		var da: float = angles[j]
 		Run.after(j * .07, func():
-			for o in offs: _fire_lance(el, base, mods, sd, hw, speed, a0 + da, o, k, len))
+			for o in offs: Lances.open(el, a0 + da, o, len, hw, base, mods, k, aim))
 	if M("lance", "Seeker"):
 		var near := Run.E.filter(func(e): return e.hp > 0)
 		near.sort_custom(func(p, q): return Vector2(p.x - tx, p.y - ty).length() < Vector2(q.x - tx, q.y - ty).length())
 		near = near.slice(1, 3)
 		for j in near.size():
 			var e: Enemy = near[j]
-			Run.after(.1 + j * .08, func(): _fire_lance(el, base, mods, sd, hw, speed, atan2(e.y - P.y, e.x - P.x), 0, .6, Vector2(e.x - P.x, e.y - P.y).length() + 30))
-
-
-static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw: float, speed: float, a: float, off: float, k: float, L: float) -> void:
-	var P := Run.P
-	var ca := cos(a)
-	var sa := sin(a)
-	var x := P.x - sa * off
-	var y := P.y + ca * off
-	var x2 := x + ca * L
-	var y2 := y + sa * L
-	var s := {"d": 0.0, "j": 0, "got": []}
-	s.strike = func(e: Enemy):
-		# steel: each blade further along the line hits harder than the one before
-		var j: int = s.j
-		var m := (1.25 if j == 0 and M("lance", "Thrust") else 1.0) * (1 + .15 * j if M("lance", "Skewer") else 1.0) * (1 + .2 * j if el == "steel" else 1.0)
-		Combat.hit_enemy(e, base * k * sd * m, el, mods, {"form": "lance"})
-		if j == 0 and M("lance", "Impale"): Combat.stun_e(e, .6)
-		if e.trouble == "":
-			if el == "water":
-				var tip := maxf(0, L - Vector2(e.x - x, e.y - y).length())
-				var f := minf(520, tip * 3.2)
-				Combat.shove(e, ca * f, sa * f)
-				Crash.fling(e, Crash.FAIR)
-			elif el == "wind":
-				var d := maxf(0, Vector2(e.x - P.x, e.y - P.y).length() - 70)
-				var f := minf(620, d * 3.2)
-				Combat.shove(e, -ca * f, -sa * f)
-				Crash.fling(e, Crash.FAIR)
-			elif el == "frost" and j == 0:
-				Combat.freeze_e(e, .6)
-				Run.ring(e.x, e.y, e.r + 8, "#dff4ff", .3)
-			elif el == "sand" and e.st.sand > 0: e.mag.sand = maxf(e.mag.sand, 2)
-			elif el == "earth": Combat.stun_e(e, .5)
-		s.j += 1
-	# once the lance has reached its full length
-	s.finish = func():
-		Sight.noise(Vector2(x2, y2), el)
-		if el == "lightning":
-			# forks at the tip, to up to two more creatures nearby
-			var done: Array = s.got.duplicate()
-			for f in 2:
-				var n := Run.nearest_enemy(x2, y2, 170, done)
-				if n == null: break
-				Run.line(x2, y2, n.x, n.y, C("lightning"), 3, .25)
-				Combat.hit_enemy(n, base * k * sd * .6, el, mods, {"no_proc": true, "form": "lance"})
-				done.append(n)
-		trail(el, mods, x2, y2)
-		if not s.got.is_empty(): step_by(mods, s.got[-1])
-		# lines left on the ground
-		var lz = "flame" if el == "fire" else ("vines" if el == "plant" else ("steamwall" if el == "steam" else null))
-		if lz: Run.ZN.append({"kind": lz, "x": x, "y": y, "x2": x2, "y2": y2, "w": hw + 6, "r": L, "t": 0.0, "life": 3.0 if lz == "vines" else 2.0, "cd": .2, "el": el, "dmg": base * k * sd, "mods": lingering(mods), "got": []})
-		if M("lance", "Recall"):
-			Run.after(.15, func():
-				Run.line(x2, y2, x, y, C(el), hw * .8, .25)
-				# echoes keep the element's lance damage and steel's harder blades further along the line
-				var hits := _line_hits(x, y, x2, y2, hw)
-				for jj in hits.size(): Combat.hit_enemy(hits[jj], base * k * sd * .7 * (1 + .2 * jj if el == "steel" else 1.0), el, mods, {"form": "lance", "no_proc": true}))
-		if M("lance", "Linger"):
-			Run.after(1, func():
-				Run.line(x, y, x2, y2, C(el), hw * .7, .25)
-				var hits := _line_hits(x, y, x2, y2, hw)
-				for jj in hits.size(): Combat.hit_enemy(hits[jj], base * k * sd * .5 * (1 + .2 * jj if el == "steel" else 1.0), el, mods, {"form": "lance", "no_proc": true}))
-		s.clear()  # the steps are done: let go of them
-	if el == "steel":
-		Run.ring(P.x, P.y, 34, "#e8e4ff", .35)
-		Run.ring(P.x, P.y, 24, C("steel"), .35)
-	s.step = func():
-		var d0: float = s.d
-		var d1 := minf(L, d0 + speed * STEP)
-		var sx := x + ca * d0
-		var sy := y + sa * d0
-		var ex := x + ca * d1
-		var ey := y + sa * d1
-		if el == "earth":
-			# cracks run along the ground, and the spikes burst up behind them a moment later, one after another
-			Run.line(sx, sy, ex, ey, "#7a5a3a", 4, .35)
-			Run.after(.3, func():
-				Run.line(sx, sy, ex, ey, C("earth"), hw * 1.3, .35)
-				if s.is_empty(): return
-				for e in _line_hits(x, y, x2, y2, hw, d0, d1, L):
-					if not s.got.has(e):
-						s.got.append(e)
-						s.strike.call(e))
-		else:
-			Run.line(sx, sy, ex, ey, C(el), hw, .3)
-			for e in _line_hits(x, y, x2, y2, hw, d0, d1, L):
-				if not s.got.has(e):
-					s.got.append(e)
-					s.strike.call(e)
-		s.d = d1
-		if d1 < L: Run.after(STEP, s.step)
-		else: Run.after(.31 if el == "earth" else 0.0, s.finish)
-	s.step.call()
+			Run.after(.1 + j * .08, func():
+				if not is_instance_valid(e): return
+				var far := e.position.distance_to(P.position)
+				Lances.open(el, P.position.angle_to_point(e.position), 0, minf(len, far + 30), hw, base, mods, .6, far))
 
 
 static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
@@ -1067,6 +963,11 @@ static func update_spells(dt: float) -> void:
 				p.hit.append(P)
 				_seen(p, Vector2(p.x, p.y), 24, .2)
 				continue
+			if p.has("stray") and OrbWays.own(p):
+				p.life = 0.0
+				p.hit.append(P)
+				_seen(p, Vector2(p.x, p.y), 24, .2)
+				continue
 			if not p.hit.has(P) and Hits.you_touch(p.x, p.y, p.r, true):
 				# Mid-dash it passes through you: a perfect dodge (hit_player counts it), and it can't hit you afterwards.
 				if P.iframes > 0:
@@ -1085,7 +986,13 @@ static func update_spells(dt: float) -> void:
 			var mods: Dictionary = p.mods if p.mods != null else ZERO
 			var hit := Hits.struck(t, Vector2(p.x, p.y))      # (it bursts on the part it struck)
 			_seen(p, hit, maxf(p.sr, 16), .22, t)
-			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y)})
+			var sandy: bool = t.st.sand > 0
+			Combat.hit_enemy(t, p.dmg, p.el, mods, {"form": p.form, "no_proc": p.child and p.mods == null, "at": Vector2(p.x, p.y), "fly": Vector2(p.vx, p.vy)})
+			if p.form == "orb" and p.el == "sand" and t.trouble == "":
+				# (in its eyes; it doesn't slow them: that is frost's)
+				if not sandy: t.mag.sand = 0.0
+				t.set_meta("grit", Run.time + LanceData.EYES)
+			if p.get("lift", false) and t.trouble == "": OrbWays.lift(t)
 			var spct: float = p.spct if p.spct != null else .35
 			# the splash hurts, but only the main target gets the element's status
 			if p.sr > 0 and spct > 0:
@@ -1162,6 +1069,7 @@ static func update_spells(dt: float) -> void:
 
 	Traps.update(dt)
 	Novas.update(dt)
+	Lances.update(dt)
 	for r in Run.TR:
 		if r.team == "player": Storeys.acting = r.get("storey", -1)
 		r.age = r.get("age", 0.0) + dt

@@ -72,6 +72,7 @@ func _ground() -> void:
 		TrapFX.waiting(fx, r, t_now)
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.ground(fx, w, t_now)
 	for w in Run.NOVAS: NovaFX.ground(fx, w, t_now)
+	for w in Run.LANCES: LanceFX.ground(fx, w, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -109,26 +110,6 @@ func _ground() -> void:
 							var u := s / 8.0
 							pts.append(at.lerp(mid, u).lerp(mid.lerp(end, u), u))
 						draw_polyline(pts, Color("#3f8a3a", fade), 4, true)
-			"flame", "steamwall", "vines":
-				var d := Vector2(z.x2 - z.x, z.y2 - z.y)
-				var L := d.length() if d.length() > 0 else 1.0
-				var n := maxi(3, roundi(L / 22))
-				for i in n + 1:
-					var f := float(i) / n
-					var p := at + d * f
-					if z.kind == "flame":
-						var fl := .7 + .3 * sin(t_now * 9 + i * 1.7)
-						var r := (9 + 6 * hh(i + 1)) * fl
-						draw_circle(p, r * 1.6, Color(1, 120 / 255.0, 40 / 255.0, .55 * fade))
-						draw_circle(p - Vector2(0, r * .3), r * .6, Color(1, 220 / 255.0, 120 / 255.0, .8 * fade))
-					elif z.kind == "steamwall":
-						var ph := fmod(t_now * .6 + hh(i), 1.0)
-						draw_circle(p - Vector2(0, ph * 24), 12 + 10 * ph, Color(242 / 255.0, 214 / 255.0, 208 / 255.0, .4 * (1 - ph) * fade))
-					else:
-						var nrm := Vector2(-d.y, d.x) / L
-						var wv := sin(i * 1.9) * 9
-						draw_line(p - nrm * wv, p + d / n + nrm * wv, Color("#3f8a3a", fade), 3, true)
-						draw_circle(p + nrm * wv, 2.5, Color("#7fbf5a", fade))
 			"dust", "puff": fx.zone(z, t_now, false)
 			# left by the Trail rune (v0.69)
 			"embers":
@@ -178,6 +159,9 @@ func _air() -> void:
 	for z in Run.ZN: if z.kind in ["dust", "puff"] and _on_view(z): fx.zone(z, Run.time, true)
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.top(fx, w, Run.time)
 	for w in Run.NOVAS: NovaFX.top(fx, w, Run.time)
+	for w in Run.LANCES: LanceFX.top(fx, w, Run.time)
+	fx.lines(Poison.draw.bind(fx))
+	fx.lines(OrbWays.draw.bind(fx))
 	Natures.draw(self)
 	Foretell.draw(self)
 	for w in Run.WV:

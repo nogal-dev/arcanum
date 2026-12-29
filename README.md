@@ -204,6 +204,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Ten novas (v0.175).** Each element's nova does something of its own round you. Fire sets everybody alight and makes those already burning take the rest at once. Water spins them round you and throws them where you aim. Earth is a giant's foot that cuts their attacks short. Wind sweeps away creatures and flying spells. Lightning hits harder the more it catches. Steel's spikes turn back on whoever is near. Plant ties them together: push one and the rest follow. Frost shuts them in ice that bursts. Sand raises a wall only you can cross. Steam opens slowly, twice as far. Creatures thrown against a wall, or against each other, are now hurt by it, and so are those thrown off a ledge.
 
+**Ten lances, and two orbs (v0.176).** Lances now go farther than orbs, eleven squares, through five creatures at most, and each element's does something of its own. Fire is a dragon that grows with everyone it bites. Water carries them all to where you aim. Earth's fangs burst up behind a crack. Wind hooks them and brings them back. Lightning charges them so that they crash into each other. Steel's sword grows as it flies and stays stuck, an edge to throw them against. Plant's brambles poison. Frost carries one off and freezes it against the wall. Sand is a worm that swallows them and spits them out half buried. Steam is a wall that goes on widening. Wind's orb lifts whoever it hits, and from inside the dust of sand's orb creatures miss.
+
+
 
 
 

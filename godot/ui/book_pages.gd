@@ -365,7 +365,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 	var m := Rules.mods_for(el, form)
 	var held := MagicData.HELD.has(form)
 	var base: Dictionary = MagicData.FORM_BASE[form]
-	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else MagicData.LANCE_SIG.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else null
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else null
 	v.add_child(h3(T("What it does")))
 	var ed: String = T(MagicData.ELEMENTS[el].desc)
 	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
@@ -378,9 +378,9 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		sp.add_child(rich(T(sig.desc), 15))
 		v.add_child(sp)
 	var worth: float = base.dmg * (1 + m.dmg)
-	var dmg := str(roundi(worth * (sig.dmg if sig and form != "nova" else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
-	# (a nova may hit twice, or more or less hard: NovaData says how that is written)
-	if form == "nova" and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k))))
+	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
+	# (a nova or a lance may hit twice, or more or less hard: their data say how that is written)
+	if form in ["nova", "lance"] and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k))))
 	var rows := [[T("Damage per second") if held else T("Damage per hit"), dmg],
 		[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
 	if not held: rows.append([T("Cooldown"), "%.2f s" % Spells.cooldown_of(el, form)])

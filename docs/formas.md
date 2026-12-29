@@ -22,7 +22,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Forma | Qué es | Efectos | Nombres | Montada |
 |---|---|---|---|---|
 | Orbe | Un proyectil | Sí | Sí | Sí (v0.160) |
-| Lanza | Una línea que lo atraviesa todo | Sí | Sí | Como antes; falta montar los cambios de `lanzas-orbes.md` |
+| Lanza | Una línea que lo atraviesa todo | Sí | Sí | Sí (v0.176); faltan luz y oscuridad |
 | Nova | Un anillo que sale de ti | Sí (`novas.md`) | Sí | Sí (v0.175); faltan luz y oscuridad |
 | Canalización | Un chorro que mantienes | Sí (`canalizaciones.md`) | Sí | No |
 | Escudo | Lo levantas delante de ti | Sí (`escudos.md`) | Sí | No |
@@ -73,7 +73,7 @@ En el juego hay que repasar a mano cada frase de `godot/i18n/strings.csv` que di
 
 ## Alcances: la lanza llega más que el orbe
 
-Decidido por el dueño el 28 de diciembre; **sin montar.** Hoy es al revés: orbe 520 px (casi 11 casillas), haz 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
+Decidido por el dueño el 28 de diciembre; **orbe y lanza montados en la v0.176,** lo demás no. Antes era al revés: orbe 520 px (casi 11 casillas), haz 380 (8), lanza 260 (5 y media), canalización 220 (4 y media). Una lanza está hecha para volar lejos y atravesar; un orbe, no.
 
 Números, con el visto bueno del dueño:
 
