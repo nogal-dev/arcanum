@@ -2,6 +2,17 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.175: las diez novas
+
+**Qué trae:** cada nova con su efecto, su aspecto, su icono y su nombre, y los nombres de las trampas. Se prueban desde F1, poniendo «nova» en una tecla.
+
+**Lo que decidí yo:**
+- El daño por choque vale ya para todo lo que lanza por los aires: la nova, la trampa, la lanza y el orbe de viento, la nova y la lanza de agua, y el orbe de tierra.
+- La mejora «Retroceso» no hace nada en la de agua, porque la de agua ya decide adónde van.
+- «Eco» repite cada nova a su ritmo, cuando la primera ha acabado lo suyo.
+
+**Por probar jugando:** si la de fuego se queda corta (80). Y la de planta, que con un solo enemigo solo lo ata al suelo.
+
 ## v0.174.1: cabos sueltos
 
 - **Círculo:** «Cenizas» cuenta lo que ya hubieras arrasado antes. «La deuda de la cantera» exige matar al jefe: atado o suelto no vale, y te lo dice.

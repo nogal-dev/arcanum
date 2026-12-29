@@ -466,10 +466,12 @@ static func _fire_lance(el: String, base: float, mods: Dictionary, sd: float, hw
 				var tip := maxf(0, L - Vector2(e.x - x, e.y - y).length())
 				var f := minf(520, tip * 3.2)
 				Combat.shove(e, ca * f, sa * f)
+				Crash.fling(e, Crash.FAIR)
 			elif el == "wind":
 				var d := maxf(0, Vector2(e.x - P.x, e.y - P.y).length() - 70)
 				var f := minf(620, d * 3.2)
 				Combat.shove(e, -ca * f, -sa * f)
+				Crash.fling(e, Crash.FAIR)
 			elif el == "frost" and j == 0:
 				Combat.freeze_e(e, .6)
 				Run.ring(e.x, e.y, e.r + 8, "#dff4ff", .3)
@@ -544,7 +546,7 @@ static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
 		supernova = Run.counters.novas % 4 == 0
 	nova(el, base, mods, 2.0 if supernova else 1.0, 2.0 if supernova else 1.0)
 	Kilns.gust(el, mods)
-	if M("nova", "Echo"): Run.after(.5, func(): nova(el, base, mods, .5))
+	if M("nova", "Echo"): Run.after(NovaData.KINDS[el].again, func(): nova(el, base, mods, .5))
 
 
 static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
@@ -926,9 +928,12 @@ static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.
 	var cy := o.y
 	if M("nova", "Implode"):
 		for e in Run.enemies_near(cx, cy, R * 1.4): Combat.shove(e, (cx - e.x) * 3, (cy - e.y) * 3)
-	if size > 1: Run.ring(cx, cy, R * .7, Color.WHITE, .5)
 	if k >= .5: trail(el, mods, cx, cy)
 	var dense := 1.25 if M("nova", "Dense") else 1.0
+	# each element's own, from a real cast (v0.175); the weak one of Pulse is only a ring
+	if k >= .5:
+		Novas.open(el, o, R, base * k * dense, mods, k, el == "water" and not mods.has("at"))
+		return
 	# the ring spreads out from you, faster with spell speed, hitting each creature as it reaches them
 	spread(cx, cy, R, MagicData.TRAVEL.nova * (1 + mods.speed), C(el), .45, func(e: Enemy):
 		var d := Vector2(e.x - cx, e.y - cy).length()
@@ -1090,6 +1095,7 @@ static func update_spells(dt: float) -> void:
 			if p.knock and t.trouble == "":
 				var a := atan2(p.vy, p.vx)
 				Combat.shove(t, cos(a) * p.knock, sin(a) * p.knock)
+				Crash.fling(t, Crash.HARD)
 			if p.stun and t.trouble == "": Combat.stun_e(t, p.stun)
 			if p.cone:
 				# a splash that carries on behind the target, in a cone along the orb's path
@@ -1155,6 +1161,7 @@ static func update_spells(dt: float) -> void:
 	Run.PR = Run.PR.filter(func(p): return p.life > 0) + spawned
 
 	Traps.update(dt)
+	Novas.update(dt)
 	for r in Run.TR:
 		if r.team == "player": Storeys.acting = r.get("storey", -1)
 		r.age = r.get("age", 0.0) + dt

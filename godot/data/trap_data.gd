@@ -16,7 +16,7 @@ const KINDS := {
 		"desc": "Sinks and closes like a drop in a glass, dragging them in, and a column of water shoots up."},
 	"earth": {"hit": .85, "land": .15, "air": .62, "high": 1.7, "drift": 330.0, "stun": .7, "again": .95, "life": 1.75,
 		"desc": "A rock bursts out of the ground and throws them into the air. They land stunned."},
-	"wind": {"hit": .7, "wall": .3, "air": .8, "high": 1.3, "throw": 900.0, "watch": .5, "again": 1.0, "life": 1.05,
+	"wind": {"hit": .7, "air": .8, "high": 1.3, "throw": 900.0, "again": 1.0, "life": 1.05,
 		"desc": "A small whirlwind lifts them, turns them round once and throws each one a different way. Hitting a wall hurts."},
 	"lightning": {"hit": .3, "times": 3, "every": .45, "hold": 1.0, "again": 1.2, "life": 1.12,
 		"desc": "A cage of sparks shakes them three times. While it lasts they can neither walk nor attack."},

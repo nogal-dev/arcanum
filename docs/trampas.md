@@ -26,7 +26,7 @@ Decidido por el dueño: que ninguna sea «una explosión de un color», y que la
 | Agua | 110 el choque de la columna | | 110 |
 | Tierra | 85 el golpe al salir | 15 al caer | 100 |
 | Vapor | 80 el escape | 20 la nube: 4 veces 5, si se quedan dentro | 80 a 100 |
-| Viento | 70 al soltarlos | 30 si dan contra una pared | 70 a 100 |
+| Viento | 70 al soltarlos | Un choque fuerte (7 % de su vida) si dan contra algo (v0.175) | 70 y el choque |
 | Relámpago | 30 por sacudida, 3 sacudidas en un segundo | | 90 |
 | Planta | 20 por apretón, 4 apretones | | 80 |
 | Arena | 13 por vuelta, 5 vueltas mientras los traga | | 65 |

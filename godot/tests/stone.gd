@@ -53,7 +53,7 @@ func _foe(id: String, off: Vector2, tier := "normal") -> Enemy:
 func _bar() -> void:
 	await _start()
 	t.check(MagicData.ELS.all(func(el): return Icons.of_spell(el, "orb") != null and Icons.of_spell(el, "lance") != null), "every orb and lance has its picture")
-	t.check(Icons.of_spell("fire", "nova") == null, "the other forms, not yet")
+	t.check(Icons.of_spell("fire", "wave") == null, "the other forms, not yet")
 	t.check(Icons.of_spell("fire", "orb").get_image().has_mipmaps(), "and they shrink well")
 	for i in 3:
 		var set_: Array = [[["fire", "orb"], ["water", "lance"], ["earth", "orb"], ["wind", "lance"]], [["lightning", "orb"], ["steel", "lance"], ["plant", "orb"], ["frost", "lance"]], [["sand", "orb"], ["steam", "lance"], ["fire", "nova"], ["water", "channel"]]][i]

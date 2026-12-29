@@ -5,7 +5,7 @@ extends Node2D
 ## still its picture (Effects._orb_pic), with what it leaves behind it.
 ## Whoever draws asks for its own (on) while it draws, says what there is this time (fly, ground, top, zone), and this paints it over that one's drawing.
 
-enum { FLAME, BLAST, WHIRL, DROP, FAN, PUFF, GUST, GRAINS, BOIL, CLOUD, SWIRL, POOL, SPOUT, RINK, PIT, CLOSE }
+enum { FLAME, BLAST, WHIRL, DROP, FAN, PUFF, GUST, GRAINS, BOIL, CLOUD, SWIRL, POOL, SPOUT, RINK, PIT, CLOSE, BLAZE, VORTEX, DUNE, MIST }
 
 const ELS := ["fire", "water", "earth", "wind", "lightning", "steel", "plant", "frost", "sand", "steam"]      # (the shader's order)
 const TONES := {"fire": ["#fff0b8", "#ffba45", "#f0662a"], "water": ["#e4f7ff", "#3f96ea", "#1f57ac"], "earth": ["#e3c391", "#b08a57", "#6d4f31"], "wind": ["#ffffff", "#b9cbd3", "#8399a3"],

@@ -71,6 +71,7 @@ func _ground() -> void:
 		if not _on_view(r) or r.get("look", "") == "maw": continue
 		TrapFX.waiting(fx, r, t_now)
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.ground(fx, w, t_now)
+	for w in Run.NOVAS: NovaFX.ground(fx, w, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -176,6 +177,7 @@ func _air() -> void:
 	var fx := OrbFX.on(self)
 	for z in Run.ZN: if z.kind in ["dust", "puff"] and _on_view(z): fx.zone(z, Run.time, true)
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.top(fx, w, Run.time)
+	for w in Run.NOVAS: NovaFX.top(fx, w, Run.time)
 	Natures.draw(self)
 	Foretell.draw(self)
 	for w in Run.WV:

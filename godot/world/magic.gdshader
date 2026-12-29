@@ -378,6 +378,121 @@ vec4 pit(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float 
 	return c;
 }
 
+vec2 rot(vec2 v, float a) { float s = sin(a), c = cos(a); return vec2(v.x * c - v.y * s, v.x * s + v.y * c); }
+
+// the nova of fire: a ring of flames that all lean the same way and go round that way. p: how much of its time has passed; its edge is at .78
+vec4 blaze(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	vec2 dir = q / max(d, .001);
+	float R = .78 * (1.0 - pow(1.0 - clamp(p / .47, 0.0, 1.0), 1.7));
+	float tear = smoothstep(.50, 1.0, p);
+	float out_ = d - R;
+	vec2 v = rot(dir, -2.4 * p - out_ * 3.4);
+	float tong = n(v * 5.2 + seed) * .62 + n(v * 10.5 + seed + 5.0) * .38;
+	float high = (.05 + .42 * tong * tong) * min(1.0, .3 + p * 3.0);
+	float deep = min(R, (.10 + .13 * n(rot(dir, -2.4 * p + out_ * 2.0) * 4.0 + seed + 2.0)) * min(1.0, .3 + p * 3.0));
+	float body = out_ > 0.0 ? 1.0 - out_ / high : 1.0 + out_ / max(deep, .01);
+	// it breaks into loose flames
+	float eat = (n(v * 3.4 + seed + 11.0) * .7 + n(v * 8.0 + vec2(out_ * 9.0, seed)) * .3) * tear * 1.75;
+	return tones(cr, clamp(body * 1.12 - eat, 0.0, 1.0));
+}
+
+// the nova of water: a whirlpool with a dry middle. p: how open; thick: how much of it has gone out, by the side its square looks to
+vec4 vortex(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q), a = atan(q.y, q.x);
+	vec2 dir = q / max(d, .001);
+	vec4 c = vec4(0.0);
+	vec2 v = rot(dir, -t * 1.6);
+	// (what is left of it is what hasn't got round to the way out: a crescent, thinner from its tail)
+	float left = 1.0;
+	if (thick > 0.0) left = clamp((1.0 - thick * 1.05 - fract(1.0 - a / 6.28318)) * 3.0 + .10, 0.0, 1.0);
+	if (left <= 0.0) return c;
+	float edge = .90 * p * (.95 + .10 * n(v * 3.2 + seed));
+	float hole = .21 * p * (.94 + .12 * n(v * 2.6 + seed + 4.0));
+	float mid = .56 * p;
+	edge = mix(mid, edge, left); hole = mix(mid, hole, left);
+	if (d > edge || d < hole) return c;
+	// long threads that go round, wound inward
+	vec2 w = rot(dir, -t * 3.4 - 1.7 * log(d + .12));
+	float s = n(w * 2.0 + vec2(d * 13.0, seed)) * .55 + n(w * 4.0 + vec2(d * 26.0, seed + 3.0)) * .45;
+	c = cb;
+	if (s > .61) c = mix(cb, ca, .45);
+	if (s > .71) c = ca;
+	if (s < .38) c = mix(cb, cc, .6);
+	if (s < .28) c = cc;
+	if (d < hole + .035 || d > edge - .022) c = cc;
+	if (d > edge - .028 - .085 * pow(n(v * 11.0 + seed), 2.0) && d < edge - .018) c = ca;
+	c.a = .93;
+	return c;
+}
+
+// the nova of sand: a wall that turns, with shreds torn off it outward. p: how far out it is (its middle at .82 when 1); thick: how whole
+vec4 dune(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	vec2 dir = q / max(d, .001);
+	float R = .82 * p;
+	float off = d - R;
+	vec2 v = rot(dir, -t * 2.2 - off * 5.0);
+	float lump = n(v * 4.4 + seed) * .6 + n(v * 9.0 + seed + 4.0) * .4;
+	float wide = (.045 + .05 * lump) * min(1.0, thick * 1.4);
+	float wisp = off > 0.0 ? (.02 + .34 * pow(n(v * 6.0 + seed + 8.0), 3.0)) : .02 + .10 * pow(n(rot(dir, -t * 1.8 + off * 6.0) * 6.0 + seed), 3.0);
+	float k = 1.0 - max(abs(off) - wide, 0.0) / wisp;
+	vec4 c = vec4(0.0);
+	float eat = n(rot(dir, -t * 3.0) * 7.0 + vec2(d * 14.0, seed));
+	if (k <= 0.0 || eat > thick * 1.25) {
+		// (loose grains round about)
+		vec2 g = rot(q, -t * 2.4) * 46.0;
+		if (abs(off) < .13 * thick && h(floor(g) + seed) > .955 && length(fract(g) - .5) < .40) return h(floor(g)) > .5 ? ca : cb;
+		return c;
+	}
+	float band = n(rot(dir, -t * 3.4) * 3.6 + vec2(d * 20.0, seed));
+	c = band > .60 ? ca : band > .36 ? cb : cc;
+	if (abs(off) > wide) c = k > .5 ? cb : cc;
+	c.a = abs(off) > wide ? .85 : .97;
+	return c;
+}
+
+// the nova of steam: a slow ring of lumps that run into each other. p: how far out (its middle at .84 when 1); thick: how much of it is left
+vec4 mist(vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
+	float d = length(q);
+	float R = .84 * p;
+	vec4 c = vec4(0.0);
+	if (abs(d - R) > .16) return c;
+	vec2 dir = q / max(d, .001);
+	q += (vec2(n(q * 9.0 + seed + t * .5), n(q * 9.0 + seed + 20.0 - t * .5)) - .5) * .045;
+	d = length(q);
+	float a = atan(q.y, q.x) / 6.28318 + .5;
+	float body = -1.0, high = 0.0, sum = 0.0;
+	for (int j = 0; j < 3; j++) {
+		float many = 19.0 + float(j) * 8.0;
+		float go = (j == 1 ? -t : t) * .30 + float(j) * .4;
+		float f = a * many + go;
+		for (int k = -1; k <= 1; k++) {
+			float i = floor(f) + float(k);
+			float id = mod(i - floor(go), many);
+			float r1 = h(vec2(id + seed, float(j) + 3.0)), r2 = h(vec2(id, seed + float(j)));
+			float at_a = (i + .5 + (r2 - .5) * .5 - go) / many * 6.28318 - 3.14159;
+			vec2 at = vec2(cos(at_a), sin(at_a)) * (R + (r1 - .5) * .10);
+			float r = (.040 + .040 * r2) * (.85 + .15 * sin(t * 2.5 + id * 2.0)) * min(1.0, .45 + p);
+			vec2 v = q - at;
+			float b = r - length(v);
+			body = max(body, b);
+			float w8 = exp(b * 60.0);
+			sum += w8;
+			high += w8 * (-v.y - v.x * .5) / r;
+		}
+	}
+	high = high / sum + (fbm(q * 7.0 + seed) - .5) * .9;
+	// it thins in rags, and gaps open in it
+	float eat = n(dir * 3.6 + seed) * .55 + fbm(q * 9.0 + seed - t * .15) * .55;
+	if (body > 0.0 && eat > 1.02 - thick * 1.15) {
+		c = high > .34 ? ca : high > -.34 ? cb : cc;
+		if (body < .006 || eat < 1.045 - thick * 1.15) c = cc;
+		c.a = .50 + .42 * thick;
+	}
+	return c;
+}
+
 vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec3 cr, float thick) {
 	if (what == 0) return flame(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 1) return blast(q, p, seed, ca, cb, cc, cr, thick);
@@ -395,6 +510,10 @@ vec4 paint(int what, vec2 q, float p, float seed, vec4 ca, vec4 cb, vec4 cc, vec
 	if (what == 13) return rink(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 14) return pit(q, p, seed, ca, cb, cc, cr, thick);
 	if (what == 15) return close_(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 16) return blaze(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 17) return vortex(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 18) return dune(q, p, seed, ca, cb, cc, cr, thick);
+	if (what == 19) return mist(q, p, seed, ca, cb, cc, cr, thick);
 	return vec4(0.0);
 }
 

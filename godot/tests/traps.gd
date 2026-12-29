@@ -197,8 +197,9 @@ func _hold() -> void:
 		for i in 170:
 			for e in row: _bare(e)
 			await t.step(1)
+		# (a doll has 99999 of life: seven per cent of it is what the blow takes)
 		var lost: Array = row.map(func(e): return roundi(99999.0 - e.hp))
-		t.check(lost.any(func(v): return absi(v - 100) <= 4) and lost.all(func(v): return v <= 104), "wind: 70, and 30 more for who hits a wall (%s)" % [lost])
+		t.check(lost.any(func(v): return absi(v - 70 - 7000) <= 60) and lost.all(func(v): return absi(v - 70) <= 4 or absi(v - 70 - 7000) <= 60 or absi(v - 70 - 3500) <= 60 or absi(v - 70 - 7000) <= 60), "wind: 70, and a strong blow for who hits a wall (%s)" % [lost])
 
 
 func _wait() -> void:

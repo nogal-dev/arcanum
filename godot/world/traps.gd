@@ -111,28 +111,15 @@ static func _go(w: Dictionary, was: float) -> void:
 		"wind":
 			for e in w.got.duplicate():
 				if not _here(e): w.got.erase(e)
-				elif not e.has_meta("aloft") and not e.has_meta("flung"):
+				elif not e.has_meta("aloft"):
 					# let go: each its own way
 					var way: Vector2 = Vector2.from_angle(float(e.get_meta("ride")[1]) + TAU + .9) if e.has_meta("ride") else (e.position - Vector2(w.x, w.y)).normalized()
 					e.remove_meta("ride")
 					_hit(w, e, d.hit)
 					if _here(e):
 						Combat.shove(e, way.x * d.throw * _k(w), way.y * d.throw * _k(w))
-						e.set_meta("flung", [Run.time, e.position])
-				elif e.has_meta("flung"):
-					var f: Array = e.get_meta("flung")
-					var sp := Vector2(e.kx, e.ky)
-					# (it was going fast and something has stopped it)
-					var over: bool = Run.time - f[0] > d.watch or sp.length() < 160
-					if e.get_slide_collision_count() > 0 and sp.length() >= 160:
-						_hit(w, e, d.wall)
-						e.kx *= .1
-						e.ky *= .1
-						Run.shake = maxf(Run.shake, .12)
-						over = true
-					if over:
-						e.remove_meta("flung")
-						w.got.erase(e)
+						Crash.fling(e, Crash.HARD)
+					w.got.erase(e)
 			# (nobody's flight is over before its trap is)
 			if not w.got.is_empty(): w.life = maxf(w.life, w.t + .1)
 		"lightning":

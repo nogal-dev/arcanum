@@ -8,6 +8,8 @@ const EDGE_HOLD := .4
 ## Damage of a fall, as a share of maximum health, by how many levels you fall (0, 1, 2, 3, and
 ## four or more, v0.141).
 const FALL := [0.0, 0.0, .15, .35, .6]
+## A creature thrown down a single level is hurt too (v0.175), as if it had been thrown against a wall; you jump it for nothing.
+const FALL_ONE := .05
 ## A creature pushed off an edge is stunned a moment on landing (resisted by elites and bosses, as all control).
 const FALL_STUN := .6
 ## How long a fall takes on screen.

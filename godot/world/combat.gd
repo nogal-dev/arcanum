@@ -448,6 +448,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	Bestiary.struck(e, el)
 	Artifacts.struck(e, el)
 	Hunts.struck(e, el, String(opts.get("form", "")))
+	if not Run.NOVAS.is_empty(): Novas.struck(e, opts)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return

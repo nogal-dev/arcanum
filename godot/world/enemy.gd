@@ -139,8 +139,10 @@ func make_dummy() -> Enemy:
 func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var decay := exp(-6 * dt)
 	if not Run.SPRUNG.is_empty() or has_meta("glide"): walk = Traps.underfoot(self, walk, dt)
+	if not Run.NOVAS.is_empty(): walk = Novas.underfoot(self, walk, dt)
 	var shove := Vector2(kx, ky) * Natures.swept(self)
 	velocity = walk + shove
+	if not Run.NOVAS.is_empty(): velocity = Novas.gate(self, velocity, dt)
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
 	var was := Storeys.height(self)
 	var out := Storeys.outdoors(self)
@@ -154,11 +156,13 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	var from := position
 	move_and_slide()
 	var fell := Storeys.came_down(self, was, out, from)
+	if fell >= 1 and has_meta("hurled"): remove_meta("hurled")      # (the fall is enough)
+	if has_meta("hurled"): Crash.check(self, shove)
 	if Peaks.on() and Heights.in_void(zone, position):
 		Peaks.gone(self)
 		return
 	if fell >= 1:
-		var dmg := Heights.fall_damage(fell, max)
+		var dmg := maxf(Heights.fall_damage(fell, max), HeightData.FALL_ONE * max)
 		if dmg > 0: Combat.deal(self, dmg, Color("#e8dcc0"), true)
 		Combat.stun_e(self, HeightData.FALL_STUN)
 		Run.ring(x, y, 24 + 10 * fell, Color("#c8b89a"), .35)

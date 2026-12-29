@@ -1,6 +1,6 @@
 # Los nombres de los hechizos
 
-Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre: los orbes y las lanzas, que ya tienen su efecto.
+Idea del dueño, 23 de diciembre. **Hecho en la v0.105.** Con nombre en el juego: orbes, lanzas, novas y trampas.
 
 ## Cómo funciona
 
@@ -69,7 +69,7 @@ Salieron de «Entre dos fuegos», que es una frase hecha, no un hechizo. Se pasa
 
 ### Nova: un anillo que se abre desde ti
 
-Efectos en `novas.md`. Aprobados el 28 de diciembre, sin montar.
+Efectos en `novas.md`. Aprobados el 28 de diciembre, en el juego desde la v0.175.
 
 | Elemento | Español | Inglés |
 |---|---|---|
@@ -120,7 +120,7 @@ Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
 
 ### Trampa: marca el suelo y revienta al poco
 
-Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, sin poner en el juego. **Tienen que sonar a trampa** (dueño): a algo escondido que espera.
+Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, en el juego desde la v0.175. **Tienen que sonar a trampa** (dueño): a algo escondido que espera.
 
 | Elemento | Español | Inglés |
 |---|---|---|

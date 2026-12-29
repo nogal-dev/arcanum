@@ -389,7 +389,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.174.1: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.175: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -495,6 +495,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.174
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.175 | Godot: the ten novas, each with its own effect, look, icon and name; clashes against walls and each other; the traps' names. |
 | v0.174.1 | Godot: loose ends: the Circle's two contracts and the Order's chief count what they ask for, the shell stops murmuring for a secret that can't be had, Halla can be told after a late confession, Rimewater changes from the lookout. |
 | v0.174 | Godot: the adventurers' carts: flour that thieves run off with, lamp oil that burns, cloth that the gusts take; one paper of each kind a day on the board. |
 | v0.173 | Godot: orbs' bursts smaller (fire 70 to 48, water's cone 125 to 96, wind only as drawn, sand 58 to 60) and none drawn farther than it hurts. |

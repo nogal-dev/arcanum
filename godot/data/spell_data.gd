@@ -7,6 +7,8 @@ const NAMES := {
 		"steel": "Flying Blade", "plant": "Bramble Seed", "frost": "Ice Shard", "sand": "Desert Rose", "steam": "Boiling Bubble"},
 	"lance": {"fire": "Burning Path", "water": "Tidal Ram", "earth": "Earthen Fangs", "wind": "Wind Hook", "lightning": "Forked Lightning",
 		"steel": "Transmuted Edge", "plant": "Thorn Whip", "frost": "Icicle", "sand": "Desert Scourge", "steam": "Scalding Wake"},
+	"nova": {"fire": "Ember Harvest", "water": "Whirlpool", "earth": "Giant's Stomp", "wind": "Four Winds", "lightning": "Crown of Lightning", "steel": "Circle of Blades", "plant": "Tangle", "frost": "Ice Coffin", "sand": "Prison of Sand", "steam": "Creeping Mist"},
+	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole"},
 }
 const MAX := 24          # letters in a name of yours
 

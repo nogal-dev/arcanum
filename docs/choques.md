@@ -79,7 +79,7 @@ Clavas a alguien con una estaca de hielo o de hierro, y luego lanzas un rayo: **
 
 | Alturas | Daño | Además |
 |---|---|---|
-| Una | Nada hoy. **Será el 5 %** (aprobado, sin montar) | Aturdidos 0,6 segundos |
+| Una | 5 % (v0.175) | Aturdidos 0,6 segundos |
 | Dos | 15 % de su vida | Igual |
 | Tres | 35 % | Igual |
 | Cuatro o más | 60 % | Igual |

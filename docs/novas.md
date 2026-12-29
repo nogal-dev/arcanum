@@ -1,6 +1,6 @@
 # Las novas, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Al dueño le gustan las diez (28 de diciembre). Sin montar; las cifras, por probar.** Hoy las diez son un anillo de color que da a todos y deja el estado de su elemento. Regla del dueño: no pueden hacer lo mismo que las trampas (`trampas.md`).
+**Aprobadas por el dueño (28 de diciembre) y montadas en la v0.175;** las cifras, por probar jugando. Regla del dueño: no pueden hacer lo mismo que las trampas (`trampas.md`).
 
 ![Boceto](novas.png)
 

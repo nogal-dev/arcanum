@@ -202,6 +202,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **See the cart safe (v0.174).** The adventurers' board has a new kind of paper: go with a cart along its road. It waits where the road from Hollowmere comes into the zone, moves while you are near and stops if you are not, or if there is a fight. It carries six things, and you are paid for those that get there. Bertil takes flour to the quarry, and small stone thieves run off with the sacks: hit them and they let go. Hazel takes lamp oil up the Cinder Road, and salamanders spit at it: put out a barrel with water, frost or sand before it lights the next, or pull it off the cart. Tobbe takes cloth to the Galecrag's travellers' field, and every gust carries a bolt away. The board now has one paper of each kind a day, never the same as the day before.
 
+**Ten novas (v0.175).** Each element's nova does something of its own round you. Fire sets everybody alight and makes those already burning take the rest at once. Water spins them round you and throws them where you aim. Earth is a giant's foot that cuts their attacks short. Wind sweeps away creatures and flying spells. Lightning hits harder the more it catches. Steel's spikes turn back on whoever is near. Plant ties them together: push one and the rest follow. Frost shuts them in ice that bursts. Sand raises a wall only you can cross. Steam opens slowly, twice as far. Creatures thrown against a wall, or against each other, are now hurt by it, and so are those thrown off a ledge.
+
+
 
 
 

@@ -531,6 +531,9 @@ v0.173: smaller bursts. Fire's splash and water's cone now differ from the brows
 
 v0.174: the adventurers' carts (`world/escort.gd`). A cart is laid with the paper and runs along a line of its zone's own road; creatures that are about it carry the meta `escort` and are moved by `Escort.mind`.
 
+v0.175: the ten novas (`world/novas.gd`, `nova_fx.gd`) and clashes (`world/crash.gd`). Novas no longer match the browser, on purpose: leave them out when reading `parity.mjs`.
+
+
 
 
 
