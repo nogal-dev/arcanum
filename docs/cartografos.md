@@ -48,20 +48,14 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **No te dice dónde están: te da un dibujo.** De cada uno, el gerente guarda la última hoja que mandó, un trozo de mapa sin nombre ni explicación. Tienes que reconocer el sitio porque has estado allí, y eso premia conocer el mundo. Al llegar, encuentras sus marcas de tiza y las sigues.
 
-**Cada uno tiene un motivo para no haber vuelto.** Nueve, repartidos; los del salar y el bosque de los elfos, por contar. Ideas:
+**Cada uno tiene un motivo para no haber vuelto.** Nueve, repartidos; dónde vive cada uno, más abajo.
 
-- **Marisma:** quiere dibujar una costa que cambia con cada marea, y no termina nunca.
-- **Stormcrag:** cuelga de una pared con una cuerda, porque desde abajo no se ve bien.
-- **Cantera:** solo hace mapas de lo que hay debajo.
-- **Gallows Crag:** ha dejado un hueco en blanco a propósito. Sabe lo que hay ahí y no quiere que nadie vaya. **Es el miembro del Círculo** (más abajo).
 - **La ciudad de acero y vapor** (idea del dueño, 29 de diciembre): vive en una casa de la propia ciudad, que ya se mueve sola. El resto es de Claude, aprobado el mismo día con el cambio del final:
   - **Por qué no ha vuelto:** la ciudad no pasa por la capital, y él no se baja, porque se perdería un trozo.
   - **La hoja que tiene el gerente:** una línea que se cierra sobre sí misma, sin nombre. Quien haya visto los surcos o los dos túneles puede reconocerla.
   - **Lo que guarda:** un mapa por vuelta, que juntos enseñan el daño que va haciendo la ciudad (`ciudades.md`).
   - **Si la ciudad se instala** (dueño): primero dibuja esa zona, la de debajo del volcán, y cuando la acaba se va a vivir a un convoy, porque no aguanta en una casa quieta. Su hoja vale para el centenario.
   - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. De Claude, por aprobar: se dibuja andándola, como cualquier mapa, y no hace falta matar nada. En la mesa es un hueco más: él viene con el trozo de la ruta, y reconoce que ese otro no se ha atrevido a hacerlo. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
-- **Uno que se ha perdido,** y le da una vergüenza terrible.
-- **Una que murió.** Encuentras su último mapa, acabado, y se lo llevas al gerente.
 
 **Se celebra con quien hayas encontrado (dueño, 29 de diciembre).** No hace falta tener el mapa entero, solo tu parte, que es tu pueblo. Con ella ya puedes empezarlo.
 
@@ -78,21 +72,27 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
   - **La hoja que guarda el gerente** de cada uno solo te la da si se la pides. Es la segunda ayuda, para quien se atasque.
   - **Siempre se puede acabar:** de quien ha muerto se trae su último mapa, y la zona de debajo del volcán, si no la dibuja él, la dibujas tú.
 
-**Lo que dicen de cada uno** (de Claude, por aprobar; los dos últimos salen de los ejemplos del dueño). Lo dice quien esté sentado; si solo hay uno, lo que falte lo cuenta el gerente.
+### Dónde vive cada uno, y lo que cuentan de él (de Claude, por aprobar)
 
-| Quién falta | Lo que dicen | Lo que te hace pensar |
-|---|---|---|
-| Marisma | «Le dijeron que hay costas que no se pueden dibujar, y se lo tomó como una apuesta» | Una costa que cambia: las mareas |
-| Risco del Vendaval | «Nunca quiso mirar un monte desde abajo. Dice que duerme mejor con los pies colgando» | Lo alto, y en una pared |
-| Cantera | «Para él, el mundo empieza donde se acaba la luz» | Bajo tierra |
-| Risco de la Horca | «Me escribió que allí no hay nada que ver. Y nadie manda una carta para decir eso» | Un sitio que alguien quiere tapar |
-| Ciudad de acero y vapor | «Odia andar. Decía que un día sería su casa la que anduviera por él» | La fortaleza |
-| Quien se ha perdido | «En los cruces tira siempre a la izquierda. Siempre. No le digas que te lo he contado» | Seguir un camino como lo haría él |
-| La que murió | «Quería ver dónde nacen los ríos. Escribía cada mes, y hace dos años que no» | Las montañas del hielo |
-| El salar, en el norte | «Le contaron que hay un sitio donde se anda por encima del cielo. Se fue con lo puesto» | La sal mojada, que hace de espejo. No se dice «salinas»: también las hay en la marisma |
-| El bosque de los elfos | «De niño se subía a los árboles para no ir a cenar. Decía que un día no bajaría» | El bosque, y mirar hacia arriba |
+![Las nueve casas](cartografos-casas.jpg)
 
-Con esos dos son nueve, y contigo diez.
+**Regla del dueño (29 de diciembre):** primero el sitio, y la frase sale de él. Y cada uno **vive** en algún lado: una casa, una tienda, una cueva. Nadie suelto en medio de la nada, salvo que haya una buena razón.
+
+**Las cartas:** nunca ponen desde dónde escriben. Se les olvida, porque para ellos es evidente. Las frases las dice quien esté sentado; si falta quien la sabe, la dice el gerente.
+
+| Zona | Dónde vive, y por qué | La frase | Qué te dice |
+|---|---|---|---|
+| Marisma | Una casa que flota, amarrada en los esteros del noreste, pasadas las salinas. Sube y baja con la marea y tiende una hoja por cada una. Tilde y Marl la conocen de vista. Con el Archivo resuelto la marea deja de moverse tanto, y por fin acaba | «Le dije que una costa se dibuja en una tarde. Me contestó: “¿La de la marea alta o la de la baja?”» | Una costa con mareas |
+| Risco del Vendaval | Una tienda atada con cuerdas en la punta de la repisa pelada, encima de la nube y apartada del camino. La Calma le da sopa. Le falta justo lo que tiene debajo, porque lo tapa la nube. Si sueltas al ave, se despeja y termina | «Quería dibujar el mundo entero de una sentada. Decía que solo hacía falta subir lo bastante» | Lo más alto que conoces |
+| Cantera | Una tienda junto al corro de los Quietos, con cuerdas de medir. No le sale nunca igual, porque una de las piedras anda cuando no la miran, y él siempre está mirando el papel. Si la llevas a casa, su mapa cierra. Es otra pista de ese secreto | «Se fue a medir unas piedras. En su última carta decía que cada vez le salían en otro sitio. Yo creo que bebe» | Un sitio de piedras; y quien haya visto andar la novena cae al momento |
+| Bosque de la horca | Un cuarto alquilado en la posada de la cala. Es el del Círculo. Por su ventana pasa la senda del paso, y ve quién va hacia el castillo | «Mandó un bosque precioso; gastó toda la tinta morada. Y en medio, un trozo en blanco. Él, que dibuja hasta los charcos» | El único bosque morado, y que ahí se tapa algo |
+| Ciudad de acero y vapor | Su casa, arriba, en la popa (`ciudades.md`) | «Odia andar. Decía que un día sería su casa la que anduviera por él» | La casa que anda |
+| Dentro de la sierra: quien se ha perdido | Cayó por la grieta del prado de Odo y no supo salir. Acampa en el redil viejo, con la charca al lado, y por una tabla suelta le quita la comida a los bandidos del valle, que por eso oyen «algo» al otro lado. Le da tanta vergüenza que dice que está allí a propósito. Mientras, ha dibujado las cuevas enteras | «Lo último que mandó lo escribió desde el carro de un vendedor de espejos. Iba a dar un paseo corto» | Odo, y la grieta que tiene al lado |
+| Camino del hielo: la que murió | Un refugio de piedra para viajeros. La pilló el invierno. Los goliats la enterraron al lado, con un poste, y dejaron la mesa como estaba, sin saber a quién avisar. El mapa está acabado | «Quería ver dónde nacen los ríos. Escribía cada mes, y hace dos años que no» | El glaciar, de donde bajan los ríos |
+| El salar | Una caseta baja al final de la calle, sobre postes, y la única con un cable que baja a tierra. Dibuja la ciudad y su reflejo, y hay luces que no le cuadran: es una pista de lo que hay debajo (`ciudades.md`) | «Le contaron que hay un sitio donde se anda por encima del cielo. Se fue con lo puesto» | La sal mojada. No se dice «salinas»: también las hay en la marisma |
+| El bosque de los elfos | Una casa en un árbol de la linde, hecha por él: arriba, en la ciudad, solo dejan vivir a elfos. Le falta la copa del árbol grande, que no le dejan ver | «De niño se subía a los árboles para no ir a cenar. Decía que un día no bajaría» | Un bosque, y mirar hacia arriba |
+
+Nueve, y contigo diez. **De las tres últimas zonas no hay plano todavía:** su sitio exacto se repasa cuando lo haya.
 
 **El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
