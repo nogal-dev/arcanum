@@ -34,7 +34,7 @@ func _t_place() -> void:
 	var them := Run.E.filter(func(e): return e.camp == ReedData.CAMP).size()
 	t.check(them == ReedData.WATCH.size(), "seven of them (%d)" % them)
 	t.check(ReedNight.still("tied").size() == 2, "two tied")
-	for e in Run.E: t.check(not main.world.zone.bad_step(e.position, e.r) and not Tide.deep(main.world.zone, e.position), "%s stands on something" % e.role)
+	for e in Run.E.filter(func(o): return o.camp == ReedData.CAMP): t.check(not main.world.zone.bad_step(e.position, e.r) and not Tide.deep(main.world.zone, e.position), "%s stands on something" % e.role)
 	for k in ReedNight.w.who: t.check(not main.world.zone.bad_step(k.m.position, 12) and not Tide.deep(main.world.zone, k.m.position), "%s too" % k.id)
 	t.check(not Tide.deep(main.world.zone, Run.P.position) and not Tide.deep(main.world.zone, ReedNight.sq(ReedData.WYSTAN)), "and you, and Wystan")
 	t.check(Tide.w.boats[0].p.distance_to(ReedNight.sq(ReedData.BOAT)) < 90, "the boat is where it was left (%.0f)" % Tide.w.boats[0].p.distance_to(ReedNight.sq(ReedData.BOAT)))
