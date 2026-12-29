@@ -1,12 +1,12 @@
 # La Rueda, el gremio de los artificieros: cómo se juega
 
-**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea, y cómo se fabrica. **Primero se hacen solo los dos primeros rangos** (dueño); cómo, por aprobar. La Obra, su historia, queda apuntada para más adelante. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
+**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea, y cómo se fabrica. **Primero se hacen solo los dos primeros rangos** (dueño), con sus pasos aprobados. La Obra, su historia, queda apuntada para más adelante. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
 
 ![La Rueda](artificieros.jpg)
 
 ## Primera versión: dos rangos
 
-**Del dueño (29 de diciembre):** como los otros gremios, primero una primera versión con los dos primeros rangos y sus dos herramientas; lo demás, apuntado para el futuro. **Los pasos son propuesta, por aprobar.**
+**Del dueño (29 de diciembre):** como los otros gremios, primero una primera versión con los dos primeros rangos y sus dos herramientas; lo demás, apuntado para el futuro. **Los pasos, aprobados.**
 
 ![Dos rangos](artificieros-rangos.jpg)
 
@@ -115,8 +115,3 @@ Mirar esta lista antes de proponer otro.
 **Obra de maestro:** el tercer gancho, y un regalo a elegir, **que el dueño no quiere decidir hasta que estén las zonas.** Ideas sueltas: una estufa para las casas de Rimewater (quemaron las camas para los puntales), un puente levadizo donde se hundió la calzada de la marisma, o un reloj en una torre de la capital.
 
 **Lo que se quita del plan anterior, porque ya estaba:** el corazón que solo se abre al latir (la mina; y Rimewater también tiene uno que late); calmarla siguiéndole el latido; Tarn muriendo agarrado a la válvula en cualquier caso (se parece a Ivo con su cadena); y tres regalos que ya existen: grúa en la cantera, luz del faro y cesta de La Calma.
-
-## Por decidir
-
-- Los pasos de la primera versión.
-- Lo que paga cada pedido.
