@@ -45,7 +45,7 @@ Secundarias; la grande es la de la ciudad.
 - **«Lo que se cae».** El chatarrero tiene el carro atascado en un surco y suena la campana. Él no lo suelta: lleva dentro lo de todo el año. Lo sacas a tiempo con las manos o con magia; o lo sacas a él a rastras, y pierde el carro y te lo echa en cara; o muere. Si vive, es quien te vende hierro para tu pueblo.
 - **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, **la ciudad se come el muelle** (dueño, 29 de diciembre): es todo de piedra ya cortada y nadie va a traerle más, así que se para al lado como siempre y lo recicla entero. Vuelves otro día y quedan el hueco y la grúa tirada, y ya no hay dónde volver a venderle. Berit: «¿Ves? Se lo iba a llevar igual».
 
-## Criaturas (cinco aprobadas por el dueño, 29 de diciembre; la sexta y la pesada, por aprobar)
+## Criaturas (aprobadas por el dueño, 29 de diciembre; dónde más salen, de Claude, por aprobar)
 
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
@@ -56,8 +56,22 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 | Hormiga león de virutas | Acero y trampa | 1,2 ella; el embudo, 4 de ancho | 80 | 18 | Montones de virutas al borde de la chatarra |
 | Caracol de caldera | Vapor y canalización | 1,3 | 70 | 9 cada medio segundo | Los charcos calientes de los surcos |
 | Quitapiedras | Acero y ola | 2 de ancho | 150 | 20 | Dentro de la franja, uno por cada surco |
-| **Carnero de vaho** (por aprobar) | Vapor y aura | 1,6 de largo | 90 | 14 la embestida, 4 cada medio segundo la nube | Tumbados en los surcos calientes, de dos en dos o de tres en tres |
-| **Lombriz de aros** (la pesada, por aprobar) | Acero y órbita; vapor y trampa | 9 de largo y 1,2 de grueso; asoma 4 | 260 | 16 los aros, 20 el chorro | Bajo los surcos, dos en todo el valle |
+| **Carnero de vaho** | Vapor y aura | 1,6 de largo | 90 | 14 la embestida, 4 cada medio segundo la nube | Tumbados en los surcos calientes, de dos en dos o de tres en tres |
+| **Lombriz de aros** (la pesada) | Acero y órbita; vapor y trampa | 9 de largo y 1,2 de grueso; asoma 4 | 260 | 16 los aros, 20 el chorro | Bajo los surcos, sola; cuatro en el valle |
+
+**Ninguna es única (dueño, 29 de diciembre):** un bicho que ves por ahí no puede salir en un solo sitio ni acabarse con un final. Eso se queda para los jefes. Salen aquí por primera vez, y viven allí donde haya lo que necesitan:
+
+| Criatura | Dónde más |
+|---|---|
+| Urraca de tuercas | Todas las tierras del acero; sueltas, en el camino de la piedra |
+| Tejón de plancha | Las tierras del acero y el camino de la piedra, donde haya chapa tirada |
+| Hormiga león de virutas | Las tierras del acero, que es lo más grande que hay de chatarra |
+| Caracol de caldera | Las fuentes calientes de la ceniza (allí, con cascos de caldera de la Forja), las tierras del acero y la costa del vapor |
+| Quitapiedras | Todos los surcos de las tierras del acero, y el camino de los convoyes |
+| Carnero de vaho | Las tierras del acero y la costa del vapor: el rebaño se ha ido repartiendo por los surcos en sesenta años |
+| Lombriz de aros | Bajo todos los surcos de las tierras del acero, los túneles y la costa del vapor |
+
+**Los finales las mueven de sitio, nunca las quitan del juego** (cada una lo dice abajo). Si la ciudad se instala en la costa del vapor, es allí donde hay más de todas.
 
 ### Urraca de tuercas
 - **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico o en las patas, una tuerca del tamaño de un puño.
@@ -91,16 +105,16 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **Cómo se pelea:** la cuña lo tapa por delante. Por detrás lleva la caldera a la vista. Gira despacio.
 - **Posturas:** andando, cuña abajo, el empujón, parada con el farol apagado. Farol y orugas, en piezas aparte.
 
-### Carnero de vaho (el dueño pidió otra de vapor; esta es de Claude, por aprobar)
+### Carnero de vaho
 - **De dónde sale:** son los del rebaño de la granja aplastada. Los abuelos de Gerda huyeron aquella noche y las ovejas se quedaron. Llevan sesenta años durmiendo en los surcos, que guardan el calor de la ciudad, y bebiendo el agua caliente que suelta. La lana ya no se les seca nunca.
 - **Aspecto:** un carnero grande y pesado, de cuernos en espiral, grises y con cal pegada. La lana, larga y chorreando, en mechones apelmazados de color blanco sucio con manchas de óxido. Hocico y patas rosados, sin pelo, del calor. Desde arriba: un óvalo de lana revuelta y dos espirales. Seco parece otro, más flaco, con la lana caída.
 - **La nube (el aura):** una nube de vapor de casilla y media a su alrededor, que va con él. Dentro te quemas, y a él casi no se le ve: solo los cuernos. Si van varios, las nubes se juntan y no sabes dónde está cada uno.
 - **El ataque:** golpea el suelo dos veces con la pata (0,8 segundos) y embiste cinco casillas en línea recta. **Sale tan deprisa que deja la nube atrás.**
 - **Cómo se pelea:** después de embestir va sin nube, seco y mareado, y tarda tres segundos en volver a echarla. Ese es el momento. El viento se la quita antes. El hielo le hiela la lana: anda despacio y no hay nube hasta que se le deshace. El fuego la hace más grande.
 - **Posturas:** tumbado, andando, rascando el suelo, embistiendo, mareado y seco, con la lana helada. Los cuernos, aparte, para que se vean por encima de la nube. Dos o tres versiones, con distinta cornamenta. La nube la hace el juego.
-- **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda.
+- **Qué se cuenta de ellos:** Gerda sabe que su abuela perdió el rebaño y no sabe que sigue ahí. Si se lo dices, tiene algo que decir. **Si la ciudad se instala lejos,** los surcos se enfrían, la lana se les seca y vuelven a ser ovejas corrientes: son las que trae Gerda. Solo les pasa a los de este valle.
 
-### Lombriz de aros (el dueño pidió una pesada de acero y vapor que no fuera un gólem; esta es de Claude, por aprobar)
+### Lombriz de aros
 - **De dónde sale:** una lombriz de tierra que se alimenta de la grasa que la ciudad gotea en los surcos. De pequeña se metía por los tubos tirados; creció, y se le quedaron puestos los aros. Por dentro está llena del agua caliente que traga.
 - **Aspecto:** cuerpo de lombriz, rosa oscuro, húmedo y con brillo de grasa negra, con sus anillos marcados. Encajados a lo largo, siete aros de hierro distintos: uno con remaches, uno de tubería de cobre, uno dentado, uno oxidado. Entre aro y aro la carne abulta. Cabeza sin ojos, en punta roma, con una boca redonda que echa un hilo de vapor. Desde arriba se ve media lombriz en arco saliendo de un agujero de tierra removida.
 - **Ataque de acero, los aros:** se retuerce (un segundo; chirrían) y los aros se le sueltan y giran tumbados a su alrededor, a tres casillas, durante tres segundos. Luego vuelven y se le encajan.
@@ -111,11 +125,11 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
   - Si tapas un agujero mientras silba (tierra, hielo, acero o una roca llevada en brazos), la presión se le queda dentro, y sale hinchada y mareada cuatro segundos.
   - El rayo salta de aro en aro y le da en todos.
 - **Posturas:** asomada quieta, retorciéndose, desnuda, hundiéndose, saliendo, hinchada y mareada. El cuerpo, en trozos que se doblen. Los siete aros, aparte, de canto y tumbados. El agujero: abierto, silbando con la tierra temblando y tapado.
-- **Según el final:** sin ciudad no hay grasa. Si se instala lejos, se va detrás de los convoyes. Si se hunde en el túnel, la lombriz baja con ella, y junto a la boca tapada se oyen silbar los agujeros.
+- **Según el final:** si la ciudad se instala lejos, aquí queda una, detrás de los convoyes, y las demás se van a la costa del vapor, donde hay grasa de sobra. Si se hunde en el túnel, siguen aquí las cuatro y salen más cerca de la boca: la grasa se escapa por debajo.
 
 **Cuando suena la campana:** la lombriz baja a lo hondo, los carneros se suben al borde, las urracas vuelan, el tejón se mete en la madriguera, la hormiga león se hunde, los caracoles ya se han ido y el quitapiedras se aparta y espera con el farol apagado. Cuando la ciudad se va hay chatarra nueva, y todos vuelven.
 
-**Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas y ningún caracol, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
+**Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas, los caracoles se van con la ciudad, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
 ## Cómo queda después
 

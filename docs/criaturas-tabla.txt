@@ -33,8 +33,10 @@ Ciempiés de guijarros | earth orb | montañas de Tierra
 Oruga de rocas | earth wave | el túnel
 Tortuga de túmulo | earth orb | alrededor de la capital
 Guarda ahogado | water orb, water lance | valle del río
-Urraca de tuercas | steel orb | Las rodadas
-Tejón de plancha | steel shield | Las rodadas
-Hormiga león de virutas | steel trap | Las rodadas
-Caracol de caldera | steam channel | Las rodadas
-Quitapiedras | steel wave | Las rodadas
+Urraca de tuercas | steel orb | Las rodadas y tierras del acero
+Tejón de plancha | steel shield | Las rodadas y tierras del acero
+Hormiga león de virutas | steel trap | Las rodadas y tierras del acero
+Caracol de caldera | steam channel | Las rodadas y tierras del acero
+Quitapiedras | steel wave | Las rodadas y tierras del acero
+Carnero de vaho | steam aura | Las rodadas y tierras del acero
+Lombriz de aros | steel orbit, steam trap | Las rodadas y tierras del acero

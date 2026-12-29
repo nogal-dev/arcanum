@@ -26,11 +26,12 @@ A la otra sesión se le habla en español y en primera persona, sin «el dueño 
 **Se piensa en este orden:**
 
 1. **De qué vive y por qué está ahí.** Tiene que salir del sitio: una zona de chatarra da bichos que usan chatarra. En un campo de hierba no pinta nada un gólem de forja.
-2. **El ataque,** uno y claro, que salga de su cuerpo o de su vida. No usa tus hechizos: tiene lo suyo, que se puede parecer.
-3. **Cómo se le gana:** el momento en que queda vendida (se queda sin munición, no ve, tiene que beber).
-4. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
-5. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
-6. **Qué la distingue** de las que ya hay, por silueta y por ataque.
+2. **Dónde más sale.** Un bicho corriente se ve muchas veces: vive en dos o más zonas, varios en cada una, y ningún final lo quita del juego, solo lo cambia de sitio. Lo pesado, igual, aunque vaya solo. Si algo sale una vez en toda la partida, es un jefe o una cacería.
+3. **El ataque,** uno y claro (dos, si es pesado), que salga de su cuerpo o de su vida. No usa tus hechizos: tiene lo suyo, que se puede parecer.
+4. **Cómo se le gana:** el momento en que queda vendida (se queda sin munición, no ve, tiene que beber).
+5. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
+6. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
+7. **Qué la distingue** de las que ya hay, por silueta y por ataque.
 
 **Qué se escribe:**
 
@@ -86,7 +87,7 @@ Al elegirse, se apunta en `docs/criaturas-tabla.txt` y se rehace con `python too
 - [ ] ¿Se reconoce desde arriba, y no se confunde con otra?
 - [ ] ¿Hay una postura o un estado por cada cosa que hace?
 - [ ] ¿Tamaños, tiempos y piezas sueltas de todo?
-- [ ] ¿Tiene sentido donde vive, y se ha dicho qué enseña?
+- [ ] ¿Tiene sentido donde vive, se ve en más de un sitio y se ha dicho qué enseña?
 - [ ] ¿Está claro qué dibuja él y qué pone el juego?
 - [ ] ¿Lo ha aprobado el dueño?
 
