@@ -65,7 +65,7 @@ Elegidos por el dueño el 28 de diciembre.
 
 ## Los dibujos del Cartógrafo (29 de diciembre)
 
-Los doce, con luz y oscuridad, y sus iconos, están en `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\orbitas\`, empezando por `LEEME.md`; los GIF son la referencia del movimiento. Según el Cartógrafo, el dueño los ha aprobado todos menos el de arena, cuyo último arreglo aún no ha visto. En los GIF los tiempos están acortados: cuántas bolas o espadas hay y cuándo, lo manda este documento. Lo que añaden:
+Los doce, con luz y oscuridad, y sus iconos, están en `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\orbitas\`, empezando por `LEEME.md`; los GIF son la referencia del movimiento. Aprobados los doce por el dueño, según el Cartógrafo. En los GIF los tiempos están acortados: cuántas bolas o espadas hay y cuándo, lo manda este documento. Lo que añaden:
 
 - **Fuego:** bola y cola son una sola llama, con cola corta para que quepan las ocho.
 - **Agua:** un río en círculo cerrado, con las olas por dentro, para que no se confunda con la cadena.
