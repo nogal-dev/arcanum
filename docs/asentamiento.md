@@ -238,7 +238,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
 - **Si los pierdes todos,** Odo, o el perista en el oscuro, lo trae igual, y cada obra cuesta la mitad más. Nadie se queda atascado.
 - **Lo que se paga,** se paga una vez: 100 coronas (propuesta).
 - **Dos es lo mínimo, no el tope** (dueño): falta por hacer más de medio continente. Cada zona nueva puede traer otro sitio, y se añade a la lista sin tocar lo demás. Al diseñar una zona, preguntarse si alguien de allí mandaría algo.
-- **Tu dinero les monta el negocio** (dueño): quien vive de vagar no puede servir a un pueblo entero, así que lo que pagas es para que se establezca; quien ya tiene techo, abre una oficina o mejora lo suyo. Se paga una vez y un par de días después se ve hecho, con el primer envío saliendo. **Qué monta cada uno, propuesta:**
+- **Tu dinero les monta el negocio** (dueño): quien vive de vagar no puede servir a un pueblo entero, así que lo que pagas es para que se establezca; quien ya tiene techo, abre una oficina o mejora lo suyo. Se paga una vez y un par de días después se ve hecho, con el primer envío saliendo. **Qué monta cada uno, aprobado el 29 de diciembre** («le da muchísima vida al juego»):
 
 ![Antes y con tu dinero](suministros-negocio.jpg)
 
@@ -250,6 +250,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
   | **Los leñadores, de noche** | Tienen troncos y ninguna manera de sacarlos sin que se vea | Una barca grande y una caseta entre los árboles, con un farol tapado. Solo hay alguien de noche |
   | **Wulf** | Caza alguna pieza para él; más se le estropea | Un ahumadero que parece una leñera. En otoño, cuando viene el rey, lo apaga |
 
+- **A quien le llega dinero, se le nota** (la razón es del dueño: si cobran todas las semanas, no iban a seguir viviendo igual de mal). Tú pagas una vez; después les compra el pueblo, sin que tengas que hacer nada. Propuesta, por aprobar: que valga para toda la gente a la que le compras mucho o ayudas a ganarse la vida, con un solo cambio a la vista cada uno, y que diga de dónde ha salido.
 - **Más tarde, otro hierro para la luz:** cuando vuelva a encenderse la Forja (`zona-hollowmere.md`).
 
 ### Lo que haces tú (idea del dueño, 24 de diciembre)
