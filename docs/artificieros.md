@@ -1,12 +1,27 @@
 # La Rueda, el gremio de los artificieros: cómo se juega
 
-**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea, y cómo se fabrica. **La Obra, su historia (abajo), por aprobar.** Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
+**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea, y cómo se fabrica. **Primero se hacen solo los dos primeros rangos** (dueño); cómo, por aprobar. La Obra, su historia, queda apuntada para más adelante. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
 
 ![La Rueda](artificieros.jpg)
 
+## Primera versión: dos rangos
+
+**Del dueño (29 de diciembre):** como los otros gremios, primero una primera versión con los dos primeros rangos y sus dos herramientas; lo demás, apuntado para el futuro. **Los pasos son propuesta, por aprobar.**
+
+![Dos rangos](artificieros-rangos.jpg)
+
+1. **Orsola te llama** con dos encargos hechos y «El barrio que se calla» terminada (v0.111).
+2. **Un turno de prueba** en la forja, con dos puestos.
+3. **El farol:** aprendiz. Abre la cloaca (`capital-cloaca.md`).
+4. **Cuatro trabajos,** a 40. Cada día hay dos pedidos de talleres terminados y un turno. (Con uno solo al día serían más de dos horas y media de juego.)
+5. **La grúa que no para,** la prueba. Hace falta que haya llegado el mineral de la cantera; si no, Orsola no te la da todavía.
+6. **El carrete:** oficial. Turnos de cuatro puestos y probar inventos, a 65; recetas del frasco y del reloj. Las suelas de clavos, ya de aprendiz.
+
+Si preguntas por el siguiente rango: «Primero gasta ese carrete. Luego hablamos».
+
 ## Los cinco talleres, con pedidos nuevos
 
-Sus juegos ya están hechos (v0.100 a v0.108). La Rueda te pasa **un pedido al día,** de cualquiera de los cinco talleres que hayas terminado. Mismo sitio y mismo gesto, con una vuelta nueva. Lo que haces se queda en algún sitio del mundo.
+Sus juegos ya están hechos (v0.100 a v0.108). La Rueda te pasa **dos pedidos al día,** de cualquiera de los cinco talleres que hayas terminado. Mismo sitio y mismo gesto, con una vuelta nueva. Lo que haces se queda en algún sitio del mundo.
 
 | Taller | Lo que ya se juega | El pedido nuevo | Se queda en |
 |---|---|---|---|
@@ -69,9 +84,9 @@ Mirar esta lista antes de proponer otro.
 | Llenar cajas antes del latido | «Props», en Rimewater |
 | Una carrera | El trineo de Wren |
 
-## La Obra, por pasos
+## La Obra, por pasos (para más adelante)
 
-**Propuesta de Claude, 29 de diciembre, por aprobar.** Rehace el plan general de `gremios-historias.md`, mirado contra lo que ya se juega.
+**Repasada con el dueño el 29 de diciembre: lo pensado se guarda, y se decide cuando el gremio llegue a su rango más alto.** Rehace el plan general de `gremios-historias.md`, mirado contra lo que ya se juega.
 
 ![La Obra](artificieros-obra.jpg)
 
@@ -95,11 +110,11 @@ Mirar esta lista antes de proponer otro.
 
 **Quién muere:** nadie fijo. El barquero, si tardas; y Tarn, si callaste dónde estaba. Stane pierde un brazo, y desde entonces le llevas tú la palanca: su pedido nuevo.
 
-**Obra de maestro:** el tercer gancho, y un regalo a elegir: una estufa para las casas de Rimewater (quemaron las camas para los puntales), un puente levadizo donde se hundió la calzada de la marisma, o un reloj en una torre de la capital.
+**Obra de maestro:** el tercer gancho, y un regalo a elegir, **que el dueño no quiere decidir hasta que estén las zonas.** Ideas sueltas: una estufa para las casas de Rimewater (quemaron las camas para los puntales), un puente levadizo donde se hundió la calzada de la marisma, o un reloj en una torre de la capital.
 
 **Lo que se quita del plan anterior, porque ya estaba:** el corazón que solo se abre al latir (la mina; y Rimewater también tiene uno que late); calmarla siguiéndole el latido; Tarn muriendo agarrado a la válvula en cualquier caso (se parece a Ivo con su cadena); y tres regalos que ya existen: grúa en la cantera, luz del faro y cesta de La Calma.
 
 ## Por decidir
 
-- La Obra.
+- Los pasos de la primera versión.
 - Lo que paga cada pedido.

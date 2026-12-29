@@ -390,7 +390,7 @@ Propuesta de Claude para el detalle:
 
 ## Artificieros: La Obra
 
-**Rehecha por pasos el 29 de diciembre en `artificieros.md`** (propuesta, por aprobar). Lo de abajo es el plan general de partida.
+**Rehecha por pasos el 29 de diciembre en `artificieros.md`** (guardada para más adelante: primero, los dos primeros rangos). Lo de abajo es el plan general de partida.
 
 **Plan general, hablado con el dueño el 26 de diciembre. PENDIENTE de repasarlo con él paso a paso, en casa y con el ordenador, antes de detallar o construir nada:** ya ha dicho que cambiará algunas cosas.
 
