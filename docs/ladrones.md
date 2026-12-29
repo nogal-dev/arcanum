@@ -155,7 +155,7 @@ Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos:
 
 ![Lo que paga el gremio](ladrones-pagas.jpg)
 
-**Propuesta de Claude, por aprobar.** En coronas, la paga entera; si te han visto, la mitad; si nadie se entera, la mitad más.
+**De Claude, aprobado por el dueño (29 de diciembre); se ajustará jugando.** En coronas, la paga entera; si te han visto, la mitad; si nadie se entera, la mitad más.
 
 | Trabajo | Entera |
 |---|---|
@@ -188,4 +188,4 @@ Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos:
 
 ## Por decidir
 
-- Lo que paga cada trabajo: propuesto arriba.
+- Los sitios donde matar al rey, con la capital entera (`gremios-historias.md`).
