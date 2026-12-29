@@ -144,12 +144,12 @@ Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde
 
 ![El campamento](zonas/rodadas-convoy.jpg)
 
-  - **Tiene la forma de la ciudad:** seis carros sobre orugas que hacen de muralla, la calle mayor en medio, los del acero delante, los del vapor detrás y la plaza en el centro. Quien estuvo en la ciudad reconoce por dónde anda.
+  - **Tiene la forma de la ciudad:** cuatro carros y dos más largos, todos sobre orugas, que hacen de muralla, la calle mayor en medio, los del acero delante, los del vapor detrás y la plaza en el centro. Quien estuvo en la ciudad reconoce por dónde anda.
   - **La taberna** son dos tiendas cosidas por la mitad, una de cada color. En la ciudad hay una por barrio; aquí solo cabe una, y los dos taberneros comparten la mesa y no el barril.
   - **Lo demás:** la herrería en el carro del horno, el baño con el agua de la caldera, la curandera, dos mostradores que son el costado de un carro abatido, y una lámpara encendida con la llama de la iglesia, que velan por turnos.
   - **Para ti:** el baño te cura y te deja algo bueno un rato, como la olla de La Calma; se vende cada vez algo de las otras paradas; y es donde te enteras de lo que ha pasado lejos, porque vienen de allí.
   - **De noche** encienden los faroles de la calle y viene gente de la cantera.
-  - **Duermen en hamacas y alguien las mece:** a los nacidos en la ciudad les marea estar quietos.
+  - **Duermen en los dos carros largos** de los lados, uno por barrio, llenos de hamacas (idea del dueño). **El motor no se apaga nunca,** y ese vaivén las mece: a los nacidos en la ciudad les marea estar quietos y no pegan ojo sin él. De noche, el campamento zumba. Si pides hamaca, puedes dormir allí.
   - **Los tres días que no están** quedan el fuego frío, la paja y los cuadros pálidos de las tiendas.
   - **En las otras paradas** (el túnel, junto al desierto y la costa) es el mismo campamento, con lo que se vende al revés.
 - **Los túneles se cruzan a pie,** por una puerta pequeña cortada en la grande.

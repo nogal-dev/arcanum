@@ -22,7 +22,21 @@ def camp(K):
         if kind=='forge': dot(x,y-1.6,1.4,(238,142,54),(90,44,30)); dot(x,y+2,.7,(44,40,42))
         if kind=='boiler': dot(x,y-1.2,1.7,(198,132,74)); dot(x,y-1.2,.7,(120,80,52)); dot(x,y+2.4,.6,(44,40,42))
     STEEL,STEAM=(152,88,64),(84,132,130)
-    cart(7,9,STEEL,'forge',1); cart(33,9,STEEL,'',-1); cart(7,43,STEAM,'boiler',0); cart(33,43,STEAM,'',-1); cart(5,26.5,(130,120,112),'',0); cart(35.4,26.5,(130,120,112),'',0)
+    cart(7,9,STEEL,'forge',1); cart(33,9,STEEL,'',-1); cart(7,43,STEAM,'boiler',0); cart(33,43,STEAM,'',-1)
+    # the two that sleep them: longer, their engine always running. One is drawn with its roof off
+    def sleeper(x,y,roof,open_):
+        for s in(-1,1): box(x+s*3.4,y,1.1,15.4,0,(70,64,64)); [box(x+s*3.4,y-7.3+i*.8,1.1,.2,0,(98,90,86),None) for i in range(19)]
+        box(x,y,6,14.6,0,dark(roof,.8)); box(x,y,5,13.6,0,(120,92,68) if open_ else roof)
+        if open_:
+            for i in range(6):
+                for s in(-1,1): q=y-3.9+i*1.9; d.line(P([(x+s*.4,q),(x+s*2.4,q)]),fill=(60,48,40),width=L); d.ellipse(P([(x+s*1.4-.85,q-.55),(x+s*1.4+.85,q+.55)]),fill=((206,186,142),(172,112,92),(118,150,146))[i%3],outline=(60,48,40),width=max(1,L//2))
+        else:
+            for i in range(1,9): d.line(P([(x-2.5,y-6.8+i*1.52),(x+2.5,y-6.8+i*1.52)]),fill=dark(roof,.86),width=max(1,L//2))
+        box(x,y-5.9,3.4,1.5,0,(84,78,78)); dot(x,y-5.9,.55,(238,142,54),(60,46,40))
+        q=Image.new('RGBA',im.size,(0,0,0,0)); e=ImageDraw.Draw(q)
+        for i in range(5): z=.5+i*.22; e.ellipse(P([(x+i*.7-z,y-6.4-i*.75-z),(x+i*.7+z,y-6.4-i*.75+z)]),fill=(226,222,214,150-i*26))
+        im.alpha_composite(q.filter(ImageFilter.GaussianBlur(K*.12)))
+    sleeper(4.6,26.5,STEEL,True); d=ImageDraw.Draw(im); sleeper(35.6,26.5,STEAM,False); d=ImageDraw.Draw(im)
     # the smith's anvil and the tubs of hot water
     box(13.2,6,1.5,.8,0,(96,98,104)); dot(13.4,9.2,.7,(96,120,132)); box(13.4,12,2,1.2,20,(128,94,62))
     for x,y in((12.6,40),(12.6,44),(15.2,42)): dot(x,y,1.3,(142,104,70)); dot(x,y,1,(140,186,194),None)
@@ -32,15 +46,14 @@ def camp(K):
         for i in range(1,5): u=-w/2+i*w/5; d.line(P([(x+q[0]*u+q[1]*h/2,y+q[1]*u-q[0]*h/2),(x+q[0]*u-q[1]*h/2,y+q[1]*u+q[0]*h/2)]),fill=dark(c,.88),width=max(1,L//2))
     tent(28.3,17.2,4.6,5.6,90,(188,110,82)); 
     tent(28.3,22,5,5.6,90,(110,164,158)); d.line(P([(25.5,19.6),(31.1,19.6)]),fill=(244,232,200),width=L)
-    dot(31.4,15.4,.6,(122,84,52)); dot(31.4,23.8,.6,(122,84,52)); box(24.2,19.4,1.2,7,0,(156,114,72))
+    dot(31.2,15.4,.5,(122,84,52)); dot(31.2,23.4,.5,(122,84,52)); box(24.2,19.4,1.2,7,0,(156,114,72))
     for y in(16.8,18.6,20.4,22): dot(23.1,y,.42,(118,82,52)); 
     for x,y in((26.6,28.6),(28.6,30.6)): dot(x,y,.9,(156,114,72)); [dot(x+math.cos(a)*1.4,y+math.sin(a)*1.4,.38,(118,82,52)) for a in(0,2.1,4.2)]
     # the square: the fire, and the lamp lit from the church's flame
     dot(20,29.6,1.5,(104,96,90)); dot(20,29.6,1,(238,142,54),(120,58,34))
     q=Image.new('RGBA',im.size,(0,0,0,0)); e=ImageDraw.Draw(q); e.ellipse(P([(12.4,22.4),(16.6,26.6)]),fill=(255,224,130,110)); im.alpha_composite(q.filter(ImageFilter.GaussianBlur(K*.5))); d=ImageDraw.Draw(im); box(14.5,24.5,1,1,45,(92,84,80)); dot(14.5,24.5,.5,(255,236,150),(150,110,50))
-    # where they sleep: hammocks between posts, under an awning
-    for x,y,c in((26.4,36.2,(186,160,112)),(13.6,48,(150,102,74))):
-        box(x,y,6.6,3.2,0,c); [d.line(P([(x-2.4+i*1.6,y-1.4),(x-2.4+i*1.6,y+1.4)]),fill=dark(c,.8),width=L) for i in range(4)]
+    # what they have bought from the quarry
+    for i in range(7): box(25.6+(i%4)*1.6+(i//4)*.8,36.6+(i//4)*1.3,1.4,1.1,r.uniform(-5,5),(198,192,176))
     tent(13,17.4,4.4,4,0,(224,214,190)); box(10,17.4,1,3,0,(128,94,62)); [dot(10,16.4+i*.7,.32,c) for i,c in enumerate(((96,146,84),(178,120,160),(214,190,96),(96,146,84)))]
     # a string of lanterns over the street, and people
     for y in(13.6,38.6):
@@ -53,7 +66,7 @@ if __name__=='__main__':
     for _ in range(500): x,y,z=g.uniform(0,w),g.uniform(0,h),g.uniform(40,130); d.ellipse([x-z,y-z,x+z,y+z],fill=g.choice(((122,138,80),(132,142,88),(138,140,92),(118,132,80))))
     m=m.filter(ImageFilter.GaussianBlur(30)); d=ImageDraw.Draw(m); d.rectangle([21*K,0,27*K,h],fill=(150,132,98))
     c=camp(K); s=Image.new('RGBA',c.size,(0,0,0,0)); m.paste(c,(4*K,2*K),c); d=ImageDraw.Draw(m)
-    N=(((7,2.4),'La herrería','El carro del horno. Los del acero, delante,\ncomo en la ciudad'),((33.6,2.4),'Hojas y escudos',''),((34.2,18.4),'La taberna','Dos tiendas cosidas. En la ciudad hay una por\nbarrio; aquí solo cabe una, y la comparten'),((16.8,22.6),'La lámpara de la Vela','Encendida con la llama de la iglesia.\nLa velan por turnos'),((13,14.2),'La curandera',''),((16.8,30.4),'La plaza','Un fuego, y gente de la cantera'),((8.6,37),'El baño','Agua caliente del carro de la caldera'),((33.6,36.6),'Aparatos, y cosas de las otras paradas','Pescado del mar, vidrio del desierto'),((18.4,48.6),'Donde duermen','En hamacas, y alguien las mece: a los nacidos\nallí les marea estar quietos'))
+    N=(((7,2.4),'La herrería','El carro del horno. Los del acero, delante,\ncomo en la ciudad'),((33.6,2.4),'Hojas y escudos',''),((27.6,14.2),'La taberna','Dos tiendas cosidas. En la ciudad hay una por\nbarrio; aquí solo cabe una, y la comparten'),((16.8,22.6),'La lámpara de la Vela','Encendida con la llama de la iglesia.\nLa velan por turnos'),((13,14.2),'La curandera',''),((16.8,30.4),'La plaza','Un fuego, gente de la cantera y la piedra\nque les han comprado'),((8.6,37),'El baño','Agua caliente del carro de la caldera'),((33.6,36.6),'Aparatos, y cosas de las otras paradas','Pescado del mar, vidrio del desierto'),((10.4,33),'Donde duermen','Dos carros largos, uno por barrio, llenos de\nhamacas. El motor no se apaga nunca y las\nmece: a los nacidos allí les marea estar quietos'))
     for i,((x,y),_,_) in enumerate(N): X,Y=(x+4)*K,(y+2)*K; d.ellipse([X-30,Y-30,X+30,Y+30],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),str(i+1),font=F(36),fill='white',anchor='mm')
     im=Image.new('RGB',(w+960,h+150),(252,244,228)); im.paste(m,(40,110)); D=ImageDraw.Draw(im); D.rectangle([40,110,40+w,110+h],outline=(66,48,38),width=5); D.text((40,26),'El campamento de los convoyes: la ciudad, en pequeño',font=F(54),fill=(44,34,30)); X=w+90; y=120
     for i,(_,a,b) in enumerate(N):
