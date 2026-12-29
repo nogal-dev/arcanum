@@ -62,3 +62,16 @@ Elegidos por el dueño el 28 de diciembre.
 | Escarcha | Carrusel de nieve | Snow Carousel |
 | Arena | Arenas del tiempo | Sands of Time |
 | Vapor | Nebulosa | Nebula |
+
+## Los dibujos del Cartógrafo (29 de diciembre)
+
+Los doce, con luz y oscuridad, y sus iconos, están en `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\orbitas\`, empezando por `LEEME.md`; los GIF son la referencia del movimiento. Según el Cartógrafo, el dueño los ha aprobado todos menos el de arena, cuyo último arreglo aún no ha visto. En los GIF los tiempos están acortados: cuántas bolas o espadas hay y cuándo, lo manda este documento. Lo que añaden:
+
+- **Fuego:** bola y cola son una sola llama, con cola corta para que quepan las ocho.
+- **Agua:** un río en círculo cerrado, con las olas por dentro, para que no se confunda con la cadena.
+- **Tierra:** tres rocas distintas, al azar en cada lanzamiento. Cambia la forma, no el área de golpe.
+- **Viento:** corrientes que nacen y se deshacen, nada de piezas fijas dando vueltas. Al correr, el anillo se llena.
+- **Acero:** las espadas se crean con un destello, y ya no salen al rojo. **Posible maestría:** calentarlas, y que sigan calientes también clavadas en el suelo.
+- **Planta:** completa no se queda quieta: los dos tallos se deslizan en direcciones contrarias y los pétalos laten.
+- **Arena:** los dos chorros salen de ti, crecen en espiral y luego giran en el mismo sentido en que se abren.
+- **Luz:** cada bola flota a su ritmo y los hilos se doblan; no gira como una pieza rígida.
