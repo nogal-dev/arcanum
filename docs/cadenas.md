@@ -33,7 +33,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 - **Acero, tirar:** la cadena aguanta clavada tres segundos; si no tiras, se arranca sola y hace la mitad. El libro se cierra de golpe al tirar. No los mueve ni los sujeta: el acero es daño.
 - **Arena y el hierro de marcar** (artefacto) se parecen. El hierro dura ocho segundos con dos criaturas; esto es **un solo golpe** de cada una. A los jefes los hace fallar, no pegar a otro.
 - **Agua, hacia dónde va:** sola, siempre hacia el siguiente enemigo (dueño). Tú solo eliges al primero; pulsar otra vez lanza otra ola. Con uno solo, lo aleja de ti unos dos pasos: choque medio (5 %). El golpe entre ellos ya son los 30: no se suma el de `choques.md`. A élites los arrastra la mitad; a jefes, según `choques.md`. Si alguien no se puede mover, la ola sigue sin llevárselo.
-- **Planta:** a un mismo enemigo solo se le agarra una hiedra a la vez. No es como las semillas de «Malas hierbas»: aquellas las siembras tú y revientan; esta va por su cuenta.
+- **Planta:** a un mismo enemigo solo se le agarra una hiedra a la vez. No es como las raíces de «Malas hierbas»: aquellas salen de ti, las sujetas tú y revientan al soltar; esta va por su cuenta.
 - **Relámpago** ya tiene una canalización que reparte entre varios sujetos: aquella los retiene; esta corre.
 - **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
 - **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.

@@ -16,7 +16,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 | **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
 | **Relámpago** | **La corriente se reparte** (dueño): a uno solo lo deja clavado; si se le acerca otro, salta también a él, y entre más se reparte, menos los para. Hasta cuatro en total | De 100 a uno solo a 140 entre cuatro |
 | **Acero** | **Un taladro gigante** (dueño, por *Tengen Toppa*) que crece y gira cada vez más deprisa, y le resquebraja la coraza: recibe cada vez más daño de todo, hasta un 30 % | De 70 a 115, a uno; 150 de golpe al perforar |
-| **Planta** | **Le clavas semillas,** que le van brotando encima: cada una lo frena un poco más y le hace daño desde el primer momento. Al soltar revientan todas: a él y a los de al lado | 60, y otros 55 por cada segundo al soltar |
+| **Planta** | **Raíces que crecen por el suelo** (dueño, 29 de diciembre), cada una a su velocidad. Rodean al primero que alcanzan y, sin soltarlo, siguen creciendo hacia el siguiente. Al soltar, revientan en zarzas todos los enredados | 60 al primero y 25 a cada uno de los demás; al soltar, 55 a cada uno por cada segundo que lleve enredado |
 | **Escarcha** | Aliento helado. **Se va helando** y a los dos segundos queda congelado; entonces **el frío rebota en él y sale por detrás en abanico**, helando a los que tenga a la espalda | 75, y 35 a cada uno de detrás |
 | **Arena** | Se vierte en el suelo y **dibujas una franja** que los frena. **Si cierras el dibujo, la arena los entierra, y al soltar los aplasta** (dueño, guiño a Gaara, de *Naruto*) | 60 a quien le caiga; de 100 a 200 a cada uno al aplastarlos |
 | **Vapor** | **Te propulsa hacia atrás,** cada vez más deprisa, como un cohete. Girando la puntería, giras tú. **A bocajarro es un cañonazo** (dueño): el enemigo sale despedido hacia un lado y tú hacia el otro | De 110 pegado a 50 en la punta; 130 el cañonazo |
@@ -36,16 +36,20 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Los élites se sueltan solos al segundo y medio. A las criaturas muy grandes solo les hace daño. A los jefes, según cuál (`choques.md`).
   - Las paredes paran la punta: no los pasas a través ni los aplastas contra ellas sin soltar.
 - **Escarcha** (aprobada):
+  - Llega algo más lejos que las demás (dueño, 29 de diciembre): cinco casillas y media en vez de cuatro y media (la cifra, propuesta).
   - Congelado sigue mientras aprietes, hasta tres segundos. Mientras tanto hace de prisma: tres chorros más flojos salen por detrás de él. A quien den se va helando también, a la mitad de ritmo.
   - Al deshelarse sigue muy lento, y no se vuelve a congelar hasta tres segundos después. Los élites, la mitad de tiempo; los jefes no se congelan, así que con ellos no hay abanico.
-- **Planta** (propuesta):
-  - Cada medio segundo se le clava una semilla. Caben diez, cinco segundos; después toca soltar.
-  - **Hace algo desde la primera** (dueño: que no parezca que no pasa nada): los brotes se le enredan en las piernas, un 5 % más lento con cada una, hasta la mitad. Y se ven crecer.
-  - Puedes repartirlas: moviendo el chorro, cada uno lleva las suyas.
-  - **Al soltar** brotan todas a la vez: zarzas que le dan a él y a los que tenga a dos pasos, y lo dejan enraizado, hasta dos segundos si estaba lleno.
-  - **Si muere antes, brotan solas.** Sirve sembrar al débil para que reviente entre los demás.
+- **Planta** (la idea de las raíces es del dueño, 29 de diciembre: las semillas parecían una ráfaga de orbes, y una canalización tiene que ser algo constante; las cifras y el detalle, propuesta):
+  - Salen de tus pies hacia donde apuntas, hasta cuatro casillas y media, unas más deprisa que otras. A la primera que toca a alguien se le suman las demás y lo van rodeando.
+  - **Hace algo desde el primer momento:** cada segundo rodeado, un 10 % más lento, hasta la mitad a los cinco.
+  - **Desde él siguen creciendo** hacia el más cercano que esté a tres casillas, más o menos una por segundo; luego, al otro. Hasta cuatro. A diferencia del relámpago, tarda en llegar y no pierde fuerza por repartirse.
+  - **Quien pisa una raíz queda enganchado** y cuenta entre los cuatro. Si ya hay cuatro, no le pasa nada: tropezar es de la tierra.
+  - Si apuntas a otro lado, las de tus pies van hacia allí; los enredados siguen enredados. Uno que se aleja más de cinco casillas del anterior las arranca.
+  - **Al soltar** revientan en zarzas y dejan enraizado a cada uno, hasta dos segundos si llevaba cinco. Solo a los enredados.
+  - **Si uno muere antes, sus raíces revientan ahí mismo** y le dan a quien tenga al lado. La red no se corta.
+  - A los jefes los frena la mitad y no los enraíza.
 - **Acero** (el taladro es del dueño; aprobado entero). Se llama **Perforacielos** (*Skypiercer*):
-  - Sale de tu mano por transmutación, del largo de un brazo, y en cinco segundos es más grande que tú. Cuanto más grande, más deprisa gira y más pega.
+  - Sale de tu mano por transmutación **ya largo y fino, y engorda girando** (dueño, 29 de diciembre), sin barra. En cinco segundos es más grueso que tú. Cuanto más gordo, más deprisa gira y más pega. **Solo se alarga en el golpe final.**
   - Cada segundo, un 6 % más de daño de todo; a los cinco, el 30 %. Le dura cuatro segundos al soltar. Si cambias de enemigo, el taladro vuelve a ser pequeño.
   - **A los cinco segundos lo perfora,** una vez: 150 de golpe, y la punta asoma por detrás. Desde ahí alcanza también al que tenga pegado a la espalda, con la mitad de daño.
   - No frena ni empuja: el acero no controla.
@@ -92,7 +96,7 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 |---|---|
 | **Arena** | Al aplastar, solo si habías cerrado el dibujo. Con la otra mano cierras el puño a la vez |
 | **Viento** | Al soltar, solo si tenías a alguien enganchado |
-| **Planta** | Al soltar, si alguien lleva semillas |
+| **Planta** | Al soltar, si hay alguien enredado |
 
 - **Solo si pasa algo.** Así el cierre también te dice que ha salido bien: si no había nadie, no suena.
 - **No retrasa nada.** El efecto sale en el mismo instante en que se juntan las tapas, una décima después de soltar como mucho, y puedes lanzar otro hechizo en el acto: el libro se abre otra vez solo.
@@ -114,7 +118,7 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 | Relámpago | Chispea; con uno clavado, fuerte y seguido, y con más, repartido en parpadeos suaves |
 | Vapor | Destello con el cañonazo, y luego sube hasta que vas a toda velocidad; arriba del todo, el cañonazo vuelve a estar listo |
 | Viento | Un escalón más por cada uno que enganchas, y se cierra de golpe |
-| Planta | Un poco más con cada semilla; lleno del todo quiere decir «suelta ya» |
+| Planta | Sube mientras las raíces aprietan, y da un salto con cada uno que alcanzan; lleno del todo quiere decir «suelta ya» |
 | Arena | Tenue mientras dibujas; al cerrar la figura salta, y sube hasta que se cierra de golpe |
 
 - **Sirve para jugar:** se sabe en qué punto vas sin ninguna barra.
@@ -132,7 +136,7 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 | Viento | Empuja; atrae | Tornado; barre | Los enganchas y los lanzas |
 | Relámpago | Salta; se divide | Retiene; más cuantos más | Clava a uno; se reparte entre varios |
 | Acero | Atraviesa; hojas en fila | Centro; vuelve al más cercano | Taladra la coraza |
-| Planta | Enraíza; zarzas | Raíces; los ata | Siembra y brota al soltar |
+| Planta | Enraíza; zarzas | Raíces; los ata | Raíces que pasan de uno a otro |
 | Escarcha | Enfría; clava | Resbalan; hielo que revienta | Congela y el frío sale por detrás |
 | Arena | Polvo; frena doble | Los traga; muro | Dibujas, los entierras y aprietas |
 | Vapor | Bocanada; pared | Nube; anillo que avanza | Te propulsa |
