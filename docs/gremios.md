@@ -81,7 +81,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 | Planta | No | Estricta, y solo deciden los elfos |
 | Viento | No | No dejan subir a nadie |
 
-**Seis clases de encargo que se renuevan** (el dueño pregunta el 29 de diciembre si no deberían ser seis, como los de los ladrones; `aventureros-encargos.jpg`). En el juego (v0.172) hay tres: limpiar un sitio (nueve sitios), llevar algo delicado (seis cosas) y buscar a alguien (solo Corwen). **Propuesta de Claude, por aprobar:**
+**Seis clases de encargo que se renuevan** (el dueño pregunta el 29 de diciembre si no deberían ser seis, como los de los ladrones; `aventureros-encargos.jpg`). En el juego (v0.172) hay tres: limpiar un sitio (nueve sitios), llevar algo delicado (seis cosas) y buscar a alguien (solo Corwen). **Aprobadas por el dueño (29 de diciembre), sin montar:**
 
 - **Escoltar un carro:** es el mismo que asaltan los del otro gremio (`ladrones.md`).
 - **La guardia de noche:** a alguien le falta algo cada noche, y te quedas hasta que amanece a ver qué es. Se apoya en el día y la noche, que ya están.
