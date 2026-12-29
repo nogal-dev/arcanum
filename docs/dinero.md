@@ -65,7 +65,7 @@ Quiénes y qué, propuesta:
 | **Ysolde** | 10 pociones | El estante lleno | Una poción más cada vez |
 | **Sefa** | 10 pociones | Un toldo y una balanza nueva | 2 coronas menos por poción |
 | **El perista** | 5 pociones | Una puerta con cerrojo | Tiene una más |
-| **Rusk** | 10 viajes | Un coche nuevo, con techo | Nada: vas más cómodo |
+| **Rusk** | 10 viajes | Un coche nuevo, con techo | Te echas la siesta en el viaje, en vez de ir atento al camino: bajas descansado y andas y corres un 5 % más deprisa durante 10 minutos (la siesta es del dueño; el 5 %, propuesta). Otro viaje vuelve a contar los 10, no suma |
 | **Ines** | Al comprarle las suelas | Otro maniquí en la tienda | Nada |
 
 - Para quien está en tu grupo cuentan todos los días que venga, también los que no cobra.
