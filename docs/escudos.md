@@ -31,7 +31,7 @@ Daños sobre un golpe normal de 100.
 
 **El viento perfecto** (dueño, 29 de diciembre, tras ver las dos versiones): antes salía hacia donde iba, detrás de ti. Así lo tiras tú contra otro o contra la pared que elijas. La vuelta dura 0,34 s y el vuelo 0,46. El golpe normal no cambia.
 
-**El proyectil** (dueño, 29 de diciembre): con el normal cae detrás de ti sin fuerza, y solo da a quien esté pegado. Con el perfecto sale **detrás de ti con fuerza y lejos,** y da a quien pille. No es como el agua: se apunta al revés, porque sale siempre justo por el lado contrario al que miras. De Claude, para empezar: el normal cae a dos casillas; el perfecto llega a nueve, más rápido que venía, con el daño que traía (el agua es la que lo sube).
+**El proyectil** (dueño, 29 de diciembre): con el normal cae detrás de ti sin fuerza, y solo da a quien esté pegado. Con el perfecto sale **detrás de ti con fuerza y lejos,** y da a quien pille. No es como el agua: se apunta al revés, porque sale siempre justo por el lado contrario **al que entró,** mires donde mires. Se desvía lo justo para rodearte, un cuarto de círculo, sin dar la vuelta entera, y sale solo un poco más rápido (en la guía, de 8 a 10 casillas por segundo). El anillo cerrado es solo del golpe de cerca; aquí, el arco con borde dorado y una estela larga. De Claude, para empezar: el normal cae a dos casillas; el perfecto llega a nueve, con el daño que traía (el agua es la que lo sube).
 
 **De Claude, por aprobar:**
 - **A un jefe** solo le da la vuelta en su momento vulnerable, y si es de tu tamaño (`choques.md`). Fuera de él, se lleva el golpe, retrocede un paso arrastrando los pies y te queda la esquiva. Al enorme no lo mueve nunca.
