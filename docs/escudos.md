@@ -19,7 +19,7 @@ Daños sobre un golpe normal de 100.
 | **Fuego** | Una cortina de llamas en arco, desde el suelo hasta por encima de tu cabeza. | Estalla en su cara: 60. | Se quema en las llamas, y el estallido sale igual. | El doble de grande, 120, y los tira hacia atrás. |
 | **Agua** | Una ola levantada y quieta. Lo que se traga se ve nadando dentro. | Lo para y lo empuja un paso. | Se lo traga, y al bajar lo suelta donde apuntes. | Vuelven con la mitad más de daño. |
 | **Tierra** | Una losa tosca que sale del suelo, tan alta como tú. Se agrieta donde le dan. | Se le desploma encima: 80, y aturdido medio segundo. | Se queda clavado en la losa, que cae igual. | El doble de larga, y tarda un segundo en levantarse. |
-| **Viento** | Nada sólido: rachas que giran, con polvo y hojas. | Pasa de largo y te da la espalda medio segundo. | Se tuerce y sigue detrás de ti. Puede dar a otro. | Sale lanzado tres pasos hacia donde iba, y tu esquiva queda lista. |
+| **Viento** | Nada sólido: rachas que giran, con polvo y hojas. | Pasa de largo y te da la espalda medio segundo. | Se tuerce y sigue detrás de ti. Puede dar a otro. | Da tres cuartos de vuelta a tu alrededor y sale lanzado tres pasos **hacia donde apuntes** (dueño, 29 de diciembre). Tu esquiva queda lista. |
 | **Relámpago** | Una malla de chispas muy junta, que zumba. | Descarga de 70 a quien te pega. | Se deshace, y la descarga va a quien lo tiró, esté donde esté. | 110, le corta lo que hacía y salta a otros dos. |
 | **Acero** | Un círculo de alquimia en el suelo y planchas que se cierran como un abanico. | Su arma rebota: medio segundo sin moverse ni atacar. | Rebota con un ¡clang! hacia un lado. Puede dar a otro. | Durante 2 s, tu próximo golpe es crítico, a quien sea. |
 | **Planta** | Un seto de zarzas trenzadas, con capullos. | Lo agarra medio segundo, y te cura un 2 %. | Se queda entre las ramas, y te cura igual. | Segundo y medio agarrado, y te cura un 4 %. |
@@ -28,6 +28,11 @@ Daños sobre un golpe normal de 100.
 | **Vapor** | Una nube blanca muy apretada, que silba. | Estalla en una nube: te pierden de vista 1 s. | Se pierde en la nube, y lo mismo. | Deja tu silueta: atacan a la sombra 3 s. |
 
 **Todos son un arco delante de ti,** a un paso, de la anchura de hoy. No son una pared: duran seis décimas y se mueven contigo. Un choque medio o fuerte por lanzarlos sigue `choques.md` (fuego perfecto, medio; viento perfecto, fuerte).
+
+**El viento perfecto** (dueño, 29 de diciembre, tras ver las dos versiones): antes salía hacia donde iba, detrás de ti. Así lo tiras tú contra otro o contra la pared que elijas. La vuelta dura 0,34 s y el vuelo 0,46. El golpe normal no cambia. **De Claude, por aprobar:**
+- **El proyectil perfecto** se tuerce y sigue detrás de ti, como el normal, y te deja la esquiva lista. Devolverlos a donde apuntes es lo del agua, y si lo hacen los dos se parecen demasiado.
+- **A un jefe** solo le da la vuelta en su momento vulnerable, y si es de tu tamaño (`choques.md`). Fuera de él, se lleva el golpe, retrocede un paso arrastrando los pies y te queda la esquiva. Al enorme no lo mueve nunca.
+- **Si hay una pared pegada a ti,** gira por el otro lado; si tampoco cabe, sale derecho a donde apuntes.
 
 **La arena, paso a paso:**
 1. Levantas el escudo como cualquier otro.
@@ -77,6 +82,13 @@ La arena vuelve a ser un guiño a Gaara, al que la arena defiende sin que él ha
 - La ayuda ya existe en parte: la pausa (`Run.hitstop`) y el temblor con su opción. **Falta** la vibración del mando, que no hay ninguna en el juego.
 
 **Vale para más cosas:** la esquiva perfecta, los choques contra paredes y el giro a tiempo de la Caldera desbocada merecen lo mismo. **Decidido por el dueño:** se prueba primero en el escudo, con la vibración del mando, y si queda bien se va llevando a donde toque.
+
+## Los dibujos (Cartógrafo, 29 de diciembre)
+
+Los doce, con sus iconos, aprobados por el dueño: `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\escudos\`, empezando por `LEEME.md`. Lo que cambia sobre la tabla:
+- **Tierra perfecta:** la losa se vuelve piedra oscura, con las grietas de oro encendidas.
+- **Relámpago:** la malla acaba en punta en los dos extremos.
+- **Oscuridad:** la sombra tiene tu forma, con tu gorro y tu capa, y vale también para la órbita.
 
 ## Lo que hay que vigilar
 
