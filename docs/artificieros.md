@@ -1,6 +1,6 @@
 # La Rueda, el gremio de los artificieros: cómo se juega
 
-**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea; cómo se fabrica, por aprobar. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
+**Aprobado por el dueño el 29 de diciembre de 2026: los pedidos nuevos de los cinco talleres y los dos juegos nuevos. También las herramientas (cinco tal cual) y quitar las tres que sobran. El reloj, también, con su idea, y cómo se fabrica. **La Obra, su historia (abajo), por aprobar.** Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
 
 ![La Rueda](artificieros.jpg)
 
@@ -41,7 +41,7 @@ Ya estaba pensado para el farol (`capital-cloaca.md`), y vale para todas: se mon
 - **Dentro, un tubo de cristal en anillo con un líquido** (idea del dueño): sube según se acerca algo, y cuando se llena, pasa. Cambia de color como por magia según la zona. Marca lo próximo que pasa donde estás: las tiendas que cierran o abren, la marea (tras el Archivo, más floja), la racha del Risco (o la lluvia, si soltaste al pájaro), el latido mientras dure. Cuando haya tiempo atmosférico (`tiempo.md`), avisa de lo que viene.
 - **Junto a un fuego** esperas hasta la hora que digas, y no solo hasta una de las cuatro.
 
-**Cómo se fabrica** (del dueño, que se haga el tubo de vidrio y se le meta un líquido; los pasos, propuesta):
+**Cómo se fabrica** (del dueño, que se haga el tubo de vidrio y se le meta un líquido; los pasos, aprobados):
 
 1. **El tubo:** en el taller de Ilvo, cerrando el vidrio en un anillo mientras le mantienes el calor.
 2. **El líquido:** agua de la marisma, que sigue subiendo y bajando aunque te la lleves lejos. Un frasco, una vez.
@@ -69,8 +69,37 @@ Mirar esta lista antes de proponer otro.
 | Llenar cajas antes del latido | «Props», en Rimewater |
 | Una carrera | El trineo de Wren |
 
+## La Obra, por pasos
+
+**Propuesta de Claude, 29 de diciembre, por aprobar.** Rehace el plan general de `gremios-historias.md`, mirado contra lo que ya se juega.
+
+![La Obra](artificieros-obra.jpg)
+
+**Cómo empieza.** Ya está en el juego: al callar el corazón de la mina, Thora manda la primera caja de mineral para «el gremio de la rueda». Con un trozo dentro, una herramienta anda sola. Desde que callaste el suyo, los trozos buscan otro corazón: juntos, se van detrás del más grande. Por eso nadie lo había visto antes.
+
+| Rango | Misión | Qué pasa |
+|---|---|---|
+| Aprendiz | El farol | Se hace y se baja con él a la cloaca (`capital-cloaca.md`). Al barrio nunca le ha llegado agua para todos (`capital-silencio.md`): de ahí la bomba |
+| Oficial | La grúa que no para | Un barquero colgado sobre el muelle. Subes con el carrete, aún a medio hacer, y sacas el mineral. Si tardas, cae y muere |
+| Maestro | El taller sin sello | Una herramienta de fuera destroza el brazo a Stane. El rastro lleva a un molino del Alto, junto al río, y a Tarn, maestro de la Rueda al que echaron por usar mineral en la primera época de la mina. Enseña a hacer el muñeco **sin mineral,** con un elemento por corazón |
+
+**Qué haces con Tarn:** llevarlo ante Orsola (se queda), entregarlo a la guardia (nadie escucha sus avisos) o callarte dónde está (se entera tarde y viene solo).
+
+**El final.** Encienden la bomba en la plaza, y todo lo que lleva mineral va hacia ella y se pone en pie. No se mata a golpes: se desmonta. Cada pieza se suelta con el juego de su taller, y su dueño pelea a tu lado. El muñeco es lo único que no le obedece, y es quien entra.
+
+| Final | Qué queda |
+|---|---|
+| La rompes | El mineral se prohíbe: barrio a salvo y sin agua nueva, y la cantera más pobre |
+| Le cambias el corazón (con Tarn) | El muñeco se queda dentro, con tu magia. Hay agua. Fenn te ayuda a hacer otro |
+| Vendes el corazón | Dices que se ha roto. El Círculo paga, y vuelve en `final.md` |
+
+**Quién muere:** nadie fijo. El barquero, si tardas; y Tarn, si callaste dónde estaba. Stane pierde un brazo, y desde entonces le llevas tú la palanca: su pedido nuevo.
+
+**Obra de maestro:** el tercer gancho, y un regalo a elegir: una estufa para las casas de Rimewater (quemaron las camas para los puntales), un puente levadizo donde se hundió la calzada de la marisma, o un reloj en una torre de la capital.
+
+**Lo que se quita del plan anterior, porque ya estaba:** el corazón que solo se abre al latir (la mina; y Rimewater también tiene uno que late); calmarla siguiéndole el latido; Tarn muriendo agarrado a la válvula en cualquier caso (se parece a Ivo con su cadena); y tres regalos que ya existen: grúa en la cantera, luz del faro y cesta de La Calma.
+
 ## Por decidir
 
-- La Obra, mirada también contra esta lista: su corazón que solo se abre al latir se parece al de la mina, y la grúa, a la de la cantera.
+- La Obra.
 - Lo que paga cada pedido.
-- Los pasos para fabricar el reloj.
