@@ -85,7 +85,7 @@ func unlocked(id: String) -> bool:
 func _raw_unlocked(id: String) -> bool:
 	var dd := Magic.def(id)
 	if Magic.is_el(id):
-		if dd.kind == "base": return level_of(id) >= 1
+		if dd.kind in ["base", "late"]: return level_of(id) >= 1
 	else:
 		if dd.kind == "start": return true
 		if dd.kind == "base": return level_of(id) >= MagicData.FORM_FIRST
@@ -100,7 +100,7 @@ func has_level(id: String, L: int) -> bool: return unlocked(id) and level_of(id)
 # ---------- what the spellbook shows ----------
 ## Base elements and the starting forms are always shown; derived ones appear once seen or understood.
 func visible(id: String) -> bool:
-	return Magic.def(id).kind != "derived" or unlocked(id) or Save.d.seen.has(id)
+	return not Magic.def(id).kind in ["derived", "late"] or unlocked(id) or Save.d.seen.has(id)
 
 
 func reveal(id: String) -> void:
@@ -116,7 +116,7 @@ const INSIGHT_STEP := 5
 func total_mastery() -> int:
 	var t := 0
 	for id in Magic.ALL_IDS:
-		if unlocked(id): t += level_of(id)
+		if unlocked(id) and not id in MagicData.LATE: t += level_of(id)
 	return t
 
 
@@ -281,7 +281,7 @@ func pending(id: String) -> int:
 
 func total_pending() -> int:
 	var n := 0
-	for id in Magic.ALL_IDS: n += pending(id)
+	for id in Magic.ALL_IDS: if not id in MagicData.LATE: n += pending(id)      # (they have no page in the book yet)
 	return n
 
 # ---------- character ----------

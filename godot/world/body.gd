@@ -62,7 +62,7 @@ func _init() -> void:
 
 ## Every status and effect cleared (blankEnt in the browser).
 func blank() -> void:
-	for e in MagicData.ELS:
+	for e in MagicData.ELS + MagicData.LATE:
 		st[e] = 0.0
 		mag[e] = 1.0
 	held = 0; ice_t = 0; burn_dps = 0; burn_stacks = 0; root_dps = 0; steam_dps = 0; sand_dps = 0; bleed_dps = 0; erode = 0; wind_dmg = 0; wind_t = -9

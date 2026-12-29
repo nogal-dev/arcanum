@@ -189,7 +189,7 @@ static func burn_max() -> int:
 
 
 static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: bool, from_x: float, from_y: float, infused := false) -> void:
-	if el == "frost" and warm(t): return
+	if not BASE_STATUS.has(el) or (el == "frost" and warm(t)): return      # (light and darkness leave none: Flames, Umbra)
 	# A status applied through an infusion only gets the milestones the spell carries.
 	var pm := func(id: String, n: String) -> bool:
 		return by_player and M(id, n) and (not infused or (mods != null and mods.get("carry", []).has(n)))
@@ -322,6 +322,7 @@ static func armour_open(e: Enemy) -> bool:
 static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts := {}) -> void:
 	if e.hp <= 0 or not Storeys.reaches(Storeys.yours_now(), e): return
 	if WaterFoes.shut(e): return WaterFoes.knock(e)
+	if e.trouble != "" and el in MagicData.LATE: return      # (what light and darkness do to things is not decided yet)
 	# not a creature: a trouble in the world, which reacts to the element instead
 	if e.trouble.begins_with("seal"):
 		RuneTrial.hit(e)
@@ -521,6 +522,8 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 				deal(o, done * .4, C("water"), true)
 				o.st.water = maxf(o.st.water, BASE_STATUS.water)
 				o.soak = maxi(o.soak, 1)
+	if el == "light": Flames.hit(e, base, mods, opts)
+	elif el == "dark": Umbra.hit(e, base, mods, opts)
 	if not opts.has("again"):      # (a trap's second strike on the same one teaches nothing new)
 		Rules.gain(el, .25)
 		if form: Rules.gain(form, .25)

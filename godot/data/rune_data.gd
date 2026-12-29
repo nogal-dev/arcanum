@@ -31,7 +31,7 @@ const SLOTS_AT := [0, 30, 40]
 
 ## Inversion: each element's pace (how fast its magic travels, as the game feels it), turned around between the slowest
 ## and the fastest: a spell's speed is multiplied by (slowest + fastest - pace) / pace.
-const PACE := {"lightning": 1.6, "wind": 1.45, "fire": 1.1, "steel": 1.0, "frost": 1.0, "steam": .95, "water": .9, "sand": .9, "plant": .85, "earth": .72}
+const PACE := {"lightning": 1.6, "wind": 1.45, "fire": 1.1, "steel": 1.0, "frost": 1.0, "steam": .95, "water": .9, "sand": .9, "plant": .85, "earth": .72, "light": 1.0, "dark": .62}
 ## Seeking: lances and beams bend toward an enemy within this angle of your aim; chains reach further.
 const SEEK_CONE := .44
 const SEEK_REACH := 1.5
@@ -43,7 +43,7 @@ const ECHO_K := .5
 const ECHO_CD := 1.5
 ## Trail: what each element leaves on the ground (zones in Spells.ZONE_SIZE).
 const TRAIL := {"fire": "embers", "water": "whirl", "earth": "mud", "wind": "gust", "lightning": "static", "steel": "blades",
-	"plant": "seed", "frost": "ice", "steam": "steam", "sand": "dust"}
+	"plant": "seed", "frost": "ice", "steam": "steam", "sand": "dust", "light": "", "dark": ""}
 ## Step: its own cooldown.
 const STEP_CD := 3.0
 ## Gemini: how strong each, and how far apart (radians for a V, units for traps and parallel rays).

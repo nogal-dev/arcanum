@@ -8,7 +8,7 @@ const MOST := 5            # (and how many it goes through)
 const HALF := 14.0         # (half its width)
 const LEAST := 2 * SQ      # (those that end where you aim never end nearer than this)
 ## Those that do something at their tip end where you aim.
-const TIPS := ["water", "lightning"]
+const TIPS := ["water", "lightning", "light"]
 
 const KINDS := {
 	"fire": {"dmg": [1.0], "hit": 1.0, "more": .1, "reach": 1.05, "sway": 48.0, "half": 2.65 * SQ, "mouth": 34.0, "burn": 2.0, "tick": .4, "stay": .15, "after": 2.2,
@@ -31,6 +31,10 @@ const KINDS := {
 		"desc": "A sand worm leaps in and out of the ground, swallows up to three and spits them out at the end half buried: for two seconds they can't walk."},
 	"steam": {"dmg": [.9], "hit": .9, "stay": .1, "every": .5, "times": 6, "reach": .35, "from": .5 * SQ, "to": 1.5 * SQ, "open": 3.0, "after": 3.5,
 		"desc": "Leaves a wall of steam that goes on widening for three seconds and scalds whoever is inside."},
+	"light": {"dmg": [.85, .4], "sep": "+", "hit": .85, "flash": .4, "round": 1.5 * SQ, "reach": .3, "after": .6,
+		"desc": "Goes through them all and stays standing at the end for eight seconds, with a burst of light as it lands: a great flame that fires three times as hard."},
+	"dark": {"dmg": [.85], "hit": .85, "nail": 1.5, "reach": .5, "after": .5,
+		"desc": "Nails their shadows to the ground: for a second and a half they can't get away from them."},
 }
 
 ## Thrown against your blade (docs/choques.md): it cuts, and red hot it burns too. [fair, hard]

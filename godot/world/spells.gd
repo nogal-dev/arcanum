@@ -95,6 +95,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	var el: String = slot.el
 	var form: String = slot.form
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
+	if el in MagicData.LATE and not form in LateData.FORMS: return Run.toast(TranslationServer.translate(LateData.NOT_YET), Color("#cfc9ef"))
 	Hunts.cast(el)
 	Deaf.cast(el)
 	Run.gem_el = el
@@ -168,6 +169,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 		if rn.has("gemini") and Runes.fits("gemini", form): _twin(form, el, b * RuneData.TWIN_K, mods, tx, ty)
 		else: _form(form, el, b, mods, tx, ty)
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
+	if el == "light": Flames.fire(base, mods)
 	cast.call(base)
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
@@ -231,6 +233,8 @@ static func far_point(aim: Vector2, mods: Dictionary) -> Vector2:
 static func trail(el: String, mods, x: float, y: float) -> void:
 	if mods == null or not mods.get("runes", []).has("trail"): return
 	var kind: String = RuneData.TRAIL.get(el, "puff")
+	if el == "light": Flames.put(Vector2(x, y), MagicData.FORM_BASE.orb.dmg, mods)
+	if kind == "": return
 	var dmg: float = MagicData.FORM_BASE.orb.dmg * (1 + mods.get("dmg", 0.0))
 	if kind == "gust":
 		Run.SU.append({"kind": "tornado", "x": x, "y": y, "t": 2.5, "el": el, "dmg": dmg * .25, "cd": 0.0})
@@ -408,7 +412,7 @@ static func _line_hits(x: float, y: float, x2: float, y2: float, hw: float, d0 :
 
 
 static func _lance(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
-	if Wireworks.takes(el, mods, Vector2(tx, ty)): return      # (through Yorre's ring, in the wire house)
+	if not el in MagicData.LATE and Wireworks.takes(el, mods, Vector2(tx, ty)): return      # (through Yorre's ring, in the wire house)
 	var P := Run.P
 	var a0 := atan2(ty - P.y, tx - P.x)
 	# (it grows from you toward your aim and hits each one as it gets to them: Lances)
@@ -828,7 +832,7 @@ static func nova(el: String, base: float, mods: Dictionary, k: float, size := 1.
 	var dense := 1.25 if M("nova", "Dense") else 1.0
 	# each element's own, from a real cast (v0.175); the weak one of Pulse is only a ring
 	if k >= .5:
-		Novas.open(el, o, R, base * k * dense, mods, k, el == "water" and not mods.has("at"))
+		Novas.open(el, o, R, base * k * dense, mods, k, el in ["water", "light"] and not mods.has("at"))
 		return
 	# the ring spreads out from you, faster with spell speed, hitting each creature as it reaches them
 	spread(cx, cy, R, MagicData.TRAVEL.nova * (1 + mods.speed), C(el), .45, func(e: Enemy):
@@ -993,6 +997,9 @@ static func update_spells(dt: float) -> void:
 				if not sandy: t.mag.sand = 0.0
 				t.set_meta("grit", Run.time + LanceData.EYES)
 			if p.get("lift", false) and t.trouble == "": OrbWays.lift(t)
+			if p.form == "orb" and t.trouble == "":
+				if p.el == "light": Flames.spark(hit)
+				elif p.el == "dark": Umbra.hole(t, hit, p.dmg / MagicData.ORB_SIG.dark.dmg, mods)
 			var spct: float = p.spct if p.spct != null else .35
 			# the splash hurts, but only the main target gets the element's status
 			if p.sr > 0 and spct > 0:
@@ -1056,6 +1063,7 @@ static func update_spells(dt: float) -> void:
 		# the Trail and Step runes act where an orb ends (v0.69)
 		if p.team == "player" and p.life <= 0 and p.form == "orb" and not p.child and not p.get("ended", false):
 			p.ended = true
+			if p.el == "light" and p.hit.is_empty(): Flames.put(Vector2(p.x, p.y) - Vector2(p.vx, p.vy).normalized() * 10, p.dmg / MagicData.ORB_SIG.light.dmg, p.mods if p.mods != null else ZERO)
 			trail(p.el, p.mods, p.x, p.y)
 			Sight.noise(Vector2(p.x, p.y), p.el)
 		if p.team == "player" and p.life <= 0 and p.zone and not p.zoned and not p.child:
@@ -1070,6 +1078,8 @@ static func update_spells(dt: float) -> void:
 	Traps.update(dt)
 	Novas.update(dt)
 	Lances.update(dt)
+	Flames.update(dt)
+	Umbra.update(dt)
 	for r in Run.TR:
 		if r.team == "player": Storeys.acting = r.get("storey", -1)
 		r.age = r.get("age", 0.0) + dt

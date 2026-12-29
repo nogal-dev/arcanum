@@ -32,6 +32,7 @@ static func _dot(fx: OrbFX, p: Vector2, r: float, c: Color) -> void: if r > .2: 
 
 
 static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if w.el in MagicData.LATE: return
 	var ink := inks(w.el)
 	match w.el:
 		"fire": fx.lines(_burning.bind(fx, w, ink, t))
@@ -46,6 +47,7 @@ static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
 
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if w.el in MagicData.LATE: return fx.lines((LateFX.spear if w.el == "light" else LateFX.stake).bind(fx, w))
 	var ink := inks(w.el)
 	match w.el:
 		"fire": fx.lines(_dragon.bind(fx, w, ink))

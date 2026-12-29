@@ -19,6 +19,7 @@ static func open(el: String, at: Vector2, R: float, base: float, mods: Dictionar
 		"plant": w.merge({"ring": [], "rest": {}, "alone": false})
 		"frost": w.merge({"ice": [], "shards": [], "bursts": []})
 		"sand": w.merge({"side": {}, "touch": {}, "marks": []})
+		"light": w.merge({"seen": {}, "small": []})
 		"steam":
 			w.far = minf(R * d.far, Kilns.flame(at))
 			w.ticks = {}
@@ -71,7 +72,7 @@ static func update(dt: float) -> void:
 		w.t += dt
 		Storeys.acting = w.storey
 		Run.fx_ctx = Spells.ctx_of(w)
-		if w.follow and w.t < NovaData.KINDS.water.spin:
+		if w.follow and w.t < NovaData.KINDS[w.el].get("spin", INF):
 			w.x = Run.P.x
 			w.y = Run.P.y
 		_spread(w)
@@ -86,6 +87,7 @@ static func _spread(w: Dictionary) -> void:
 	var d: Dictionary = NovaData.KINDS[w.el]
 	var x: float = w.t
 	var late := 0.0
+	if w.el == "light": return
 	if w.el == "steam":
 		if x > d.open: return
 		w.r = lerpf(w.R * d.from, w.far, x / d.open)
@@ -169,6 +171,7 @@ static func _met(w: Dictionary, e: Enemy) -> void:
 				cut(e)
 				Combat.freeze_e(e, till - w.t)
 		"sand": _hit(w, e, d.hit)
+		"dark": Umbra.loom(w, e)
 
 
 static func _go(w: Dictionary, was: float) -> void:
@@ -233,7 +236,80 @@ static func _go(w: Dictionary, was: float) -> void:
 				if c.has("gone"): continue
 				if _here(c.e): c.at = c.e.position
 				if now >= c.till or c.hit or not _here(c.e): _break(w, c)
+		"light": _beams(w, was)
+		"dark":
+			if at.call(d.claw):
+				Sound.play("hit_dark", _c(w))
+				for e in w.met.filter(func(q): return _here(q) and q.trouble == ""):
+					_hit(w, e, d.hit)
+					if _here(e): Umbra.darken(e, w.base, w.mods)
 		"sand": pass
+
+
+## (Light) Which way the first beam looks; the other, right behind you.
+static func turned(w: Dictionary, t: float) -> float:
+	var d: Dictionary = NovaData.KINDS.light
+	return w.way.angle() + TAU * clampf((t - d.from) / d.turn, 0, 1)
+
+
+## How far a beam gets that way: walls, trees and rocks cut it.
+static func lit(from: Vector2, way: Vector2, far: float, storey: int) -> float:
+	var at := 20.0
+	while at < far:
+		if Run.zone.blocks_magic(from + way * at, 4, storey): return at
+		at += 12
+	return far
+
+
+## Has a beam gone over p between those two angles? 1 or 2: which of them; 0, neither.
+static func _swept(c: Vector2, p: Vector2, r: float, a: float, b: float, far: float, storey: int) -> int:
+	var v := p - c
+	var L := v.length()
+	if L > far + r: return 0
+	if L < r + 8: return 1
+	var half := asin(clampf((r + 7) / L, 0, 1))
+	for i in 2:
+		var x := fposmod(v.angle() - a - i * PI + half, TAU)
+		if x > b - a + half * 2: continue
+		return i + 1 if lit(c, v / L, L, storey) >= L - r - 4 else 0
+	return 0
+
+
+static func _beams(w: Dictionary, was: float) -> void:
+	var d: Dictionary = NovaData.KINDS.light
+	var c := _c(w)
+	var far: float = w.R * d.far
+	if w.t < d.from: return
+	if was < d.from + d.turn:
+		var a := turned(w, was)
+		var b := turned(w, w.t)
+		for e in Run.enemies_near(c.x, c.y, far):
+			if e.trouble != "" or not _here(e): continue
+			var n: Array = w.seen.get_or_add(e, [-9.0, -9.0])
+			var i := _swept(c, e.position, e.r, a, b, far, w.storey)
+			# (against you, one and the other all the same)
+			if i > 0 and c.distance_to(e.position) < e.r + 8 and n[0] > 0: i = 2 if w.t - n[0] > d.turn / 2 else 0
+			if i == 0 or n[i - 1] > 0: continue
+			n[i - 1] = w.t
+			w.met.append(e)
+			w.get_or_add("glints", []).append([e, w.t, e.position])
+			_hit(w, e, d.hit)
+		for f in Run.FLAMES:
+			if f.t < w.t - .05: continue      # (not those this very nova has lit)
+			if w.small.any(func(q): return is_same(q.f, f)) or _swept(c, f.p, 6, a, b, far, w.storey) == 0: continue
+			w.small.append({"f": f, "p": f.p, "t": w.t, "a": (f.p - c).angle(), "hit": []})
+			w.life = maxf(w.life, w.t + d.turn + .25)
+	for q in w.small:
+		var x: float = w.t - q.t
+		if x > d.turn: continue
+		var a: float = q.a + TAU * maxf(0, x - (w.t - was)) / d.turn
+		var b: float = q.a + TAU * x / d.turn
+		for e in Run.enemies_near(q.p.x, q.p.y, d.small_far):
+			if q.hit.has(e) or e.trouble != "" or not _here(e) or _swept(q.p, e.position, e.r, a, b, d.small_far, w.storey) == 0: continue
+			q.hit.append(e)
+			w.get_or_add("glints", []).append([e, w.t, e.position])
+			Combat.hit_enemy(e, w.base * d.small, "light", w.mods, {"form": "nova", "from_nova": true, "again": true, "no_proc": true, "no_status": true})
+	if was < d.from + d.turn and w.t >= d.from + d.turn and w.met.is_empty(): Flames.put(c + Vector2(0, 14), w.base, w.mods)
 
 
 ## In the whirlpool: one behind another, so that they come out of it together.

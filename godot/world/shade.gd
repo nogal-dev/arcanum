@@ -129,7 +129,7 @@ func _process(_dt: float) -> void:
 			continue
 		_of[id].z = height(ci)
 		_of[id].takes = Shade.takes(ci)
-		_of[id].on = not _of[id].list.is_empty() and ci.is_visible_in_tree()
+		_of[id].on = not _of[id].list.is_empty() and ci.is_visible_in_tree() and not ci.has_meta("shadowless")
 		if _of[id].on and _of[id].takes: need[_of[id].z - 1] = true
 	for z in need: _group(z)
 	for z in groups:

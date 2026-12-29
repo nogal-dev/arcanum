@@ -40,6 +40,7 @@ static func open(el: String, a: float, off: float, L: float, half: float, base: 
 		"frost": w.s = {"on": null}
 		"sand": w.s = {"in": [], "spat": []}
 		"steam": w.s = {"ticks": {}}
+		"light": if w.L > 60: w.L -= 14      # (it stands before the wall, not in it)
 	w.life = d.reach + d.get("back", 0.0) + d.after
 	Run.LANCES.append(w)
 	return w
@@ -162,6 +163,7 @@ static func _met(w: Dictionary, e: Enemy, j: int) -> void:
 			Combat.shove(e, s.x, s.y)
 		"water": _bear(w, e, "tip", {"i": j}, Crash.FAIR)
 		"wind": _bear(w, e, "hook", {"i": j, "from": _far(w, e)}, Crash.FAIR)
+		"dark": Umbra.nail(e, d.nail)
 		"lightning": w.s.signs[e] = 1 if j % 2 == 0 else -1
 		"frost": if w.s.on == null and _bear(w, e, "tip", {"i": 0}, Crash.HARD): w.s.on = e
 		"sand":
@@ -215,6 +217,10 @@ static func _there(w: Dictionary) -> void:
 				w.s.set = w.t
 			Sound.play("hit_frost", at)
 		"steel": _stick(w)
+		"light":
+			Flames.stand(at, w.way, w.base * w.k, w.mods)
+			Sound.play("hit_light", at)
+			for e in Run.enemies_near(at.x, at.y, d.round): if e.trouble == "": _hit(w, e, d.flash)
 
 
 static func _borne_by(e, w: Dictionary) -> bool: return is_instance_valid(e) and e.hp > 0 and e.has_meta("borne") and is_same(e.get_meta("borne").w, w)

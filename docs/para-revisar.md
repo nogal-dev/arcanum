@@ -2,6 +2,21 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.177: luz y oscuridad, con orbe, lanza y nova
+
+**Qué trae:** los seis primeros hechizos de los dos elementos, solo desde el panel F1 (columna Elemento).
+
+**Lo que decidí yo:**
+- La sombra oscurecida se nota a los pies: borde morado fino con un golpe y más grueso con dos. Se olvida a los diez segundos.
+- Mientras la sombra lucha, los golpes nuevos preparan la siguiente, pero no sale hasta que la primera acaba.
+- Las llamas disparan antes a quien ya está peleando que a quien no te ha visto, y no a través de paredes.
+- El faro solo hace girar las llamas que ya estaban; las que enciende él mismo, no.
+- A los fuertes, el agujero negro los arrastra solo la mitad del camino.
+- En las cosas del mundo (problemas, mecanismos) todavía no hacen nada: hay que decidirlo cosa por cosa.
+- Sonidos prestados: la luz usa el del hielo más agudo, y la oscuridad el de la tierra más grave.
+
+**Por probar jugando:** si la luz arranca demasiado floja sin llamas, y si con ocho llamas dispara demasiado.
+
 ## v0.176: las diez lanzas, y los orbes de viento y arena
 
 **Qué trae:** cada lanza con su efecto, su aspecto, su icono y su nombre; el veneno; el orbe de viento que levanta y el de arena que ciega. La lanza llega a 11 casillas y atraviesa a cinco; el orbe, a 9.

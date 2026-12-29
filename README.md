@@ -206,6 +206,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Ten lances, and two orbs (v0.176).** Lances now go farther than orbs, eleven squares, through five creatures at most, and each element's does something of its own. Fire is a dragon that grows with everyone it bites. Water carries them all to where you aim. Earth's fangs burst up behind a crack. Wind hooks them and brings them back. Lightning charges them so that they crash into each other. Steel's sword grows as it flies and stays stuck, an edge to throw them against. Plant's brambles poison. Frost carries one off and freezes it against the wall. Sand is a worm that swallows them and spits them out half buried. Steam is a wall that goes on widening. Wind's orb lifts whoever it hits, and from inside the dust of sand's orb creatures miss.
 
+**Light and darkness (v0.177).** The two late elements have their first three spells each, to be tried from the F1 panel only. Light leaves flames on the ground that fire whenever you cast light, heal whoever stands by them and light the night: Firefly, whose spark comes back and heals; Sun Standard, a lance that stays standing where it lands; and Lighthouse Beam, two beams that go once round you. Darkness turns their strength against them: at the third blow a creature's own shadow rises and fights it, and if it falls the shadow goes for the next. Hollow Heart opens a black hole that drags whoever is near by their shadows, Ebony Stake nails shadows to the ground, and Midnight raises everybody's at once.
+
+
 
 
 

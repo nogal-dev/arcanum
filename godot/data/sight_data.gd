@@ -37,7 +37,7 @@ const LOUD := 430.0
 const SOFT := 95.0
 const LOUD_ONES := ["fire", "lightning", "earth", "steel"]
 ## The spells that give light enough to be seen by, and how far.
-const GLOWS := {"fire": 170.0, "lightning": 190.0}
+const GLOWS := {"fire": 170.0, "lightning": 190.0, "light": 230.0}
 const GLIMMER := 90.0
 
 ## Taken from behind, they give up without a fight: how near, and how far round from where they look you have to be.

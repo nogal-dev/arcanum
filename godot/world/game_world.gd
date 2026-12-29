@@ -21,6 +21,7 @@ var test_input := {}
 
 func _ready() -> void:
 	# drawing order: the zone, the ground layer, creatures, the air layer, you, floating text (over roofs and the dark)
+	add_child(LateFX.Shapes.make(true))      # (shadows on their feet, under what is in the air)
 	for spec in [["Ground", Effects.Layer.GROUND, 1], ["Air", Effects.Layer.AIR, 3], ["Over", Effects.Layer.OVER, 5], ["Text", Effects.Layer.TEXT, 7]]:
 		var fx := Effects.new()
 		fx.name = spec[0]
@@ -28,6 +29,7 @@ func _ready() -> void:
 		fx.z_index = spec[2]
 		if spec[1] == Effects.Layer.TEXT: fx.visibility_layer = LABELS
 		add_child(fx)
+	add_child(LateFX.Shapes.make(false))      # (and lying on the ground, over what else is on it)
 	# conjuring: the circle on the ground under you, the motes and the stream in the air
 	for spec in [["ConjureGround", ConjureFX.Layer.GROUND, 1], ["ConjureAir", ConjureFX.Layer.AIR, 3]]:
 		var cf := ConjureFX.new()

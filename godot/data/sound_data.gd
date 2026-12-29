@@ -35,6 +35,9 @@ const SOUNDS := {
 	"hit_sand": {"db": -2, "pv": .12, "max": 4, "gap": .06, "far": 1100},
 	"hit_plant": {"db": -2, "pv": .1, "max": 4, "gap": .06, "far": 1100},
 	"hit_steam": {"db": -2, "pv": .1, "max": 4, "gap": .06, "far": 1100},
+	# (light and darkness, until they have their own)
+	"hit_light": {"db": -4, "pv": .1, "max": 4, "gap": .06, "far": 1100, "of": "hit_frost", "pitch": 1.4},
+	"hit_dark": {"db": -2, "pv": .06, "max": 4, "gap": .06, "far": 1100, "of": "hit_earth", "pitch": .68},
 	"die": {"db": 0, "pv": .1, "max": 3, "gap": .05, "far": 1100},
 	# the Sky Spire
 	"wind_loop": {"db": 0, "bus": "amb"},

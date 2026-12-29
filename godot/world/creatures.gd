@@ -273,6 +273,7 @@ static func update(dt: float, zone: Zone) -> void:
 		if WaterFoes.shut(e): e.hp = whole      # (nothing gets in, nor goes on hurting it there)
 		# (you, or whoever fights beside you)
 		var Q: Body = P if Mates.list.is_empty() and e.after == null else Mates.prey(e)
+		if not Run.SHADES.is_empty() and e.after == null: Q = Umbra.bait(e, Q)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1

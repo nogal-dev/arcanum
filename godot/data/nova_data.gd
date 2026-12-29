@@ -24,4 +24,8 @@ const KINDS := {
 		"desc": "A wall of sand turns round the edge for three seconds. They can't cross it, and touching it hurts them; you can walk out."},
 	"steam": {"dmg": [.5], "hit": .5, "stay": .17, "every": .4, "times": 3, "from": .22, "far": 2.0, "wide": 17.0, "open": 3.5, "again": .8, "life": 4.0,
 		"desc": "A slow ring that goes on opening to twice as far. It scalds whoever crosses it, and more whoever stays in it."},
+	"light": {"dmg": [.45, .45], "sep": "+", "hit": .45, "open": .92, "from": .12, "turn": .8, "far": 1.5, "small": .2, "small_far": 1.75 * 48.0, "again": 1.0, "life": 1.2,
+		"desc": "Two beams, one on each side of you, go round once, starting where you aim: each of them passes over everyone. Any flame they touch turns like a small lighthouse. Walls cut them short."},
+	"dark": {"dmg": [.75], "hit": .75, "open": .34, "claw": .86, "again": 1.0, "life": 1.75,
+		"desc": "Night falls round you. Everyone's shadow rises at once and claws them, and is darkened twice."},
 }

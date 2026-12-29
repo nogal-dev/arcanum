@@ -7,15 +7,16 @@ extends Node2D
 
 enum { FLAME, BLAST, WHIRL, DROP, FAN, PUFF, GUST, GRAINS, BOIL, CLOUD, SWIRL, POOL, SPOUT, RINK, PIT, CLOSE, BLAZE, VORTEX, DUNE, MIST }
 
-const ELS := ["fire", "water", "earth", "wind", "lightning", "steel", "plant", "frost", "sand", "steam"]      # (the shader's order)
+const ELS := ["fire", "water", "earth", "wind", "lightning", "steel", "plant", "frost", "sand", "steam", "light", "dark"]      # (the shader's order)
 const TONES := {"fire": ["#fff0b8", "#ffba45", "#f0662a"], "water": ["#e4f7ff", "#3f96ea", "#1f57ac"], "earth": ["#e3c391", "#b08a57", "#6d4f31"], "wind": ["#ffffff", "#b9cbd3", "#8399a3"],
 	"lightning": ["#fffbd6", "#ffe14a", "#e8a21c"], "steel": ["#f4f9ff", "#b4c5d6", "#6a7d92"], "plant": ["#d6f08c", "#5fae3a", "#2c6426"], "frost": ["#ffffff", "#a9e4ff", "#4fa9dc"],
-	"sand": ["#fbe9bd", "#dcb877", "#a57f45"], "steam": ["#ffffff", "#f0d9d5", "#c9a29d"]}
+	"sand": ["#fbe9bd", "#dcb877", "#a57f45"], "steam": ["#ffffff", "#f0d9d5", "#c9a29d"],
+	"light": ["#ffffff", "#fff0bd", "#f3d98a"], "dark": ["#b78bff", "#6d3fb8", "#2a1746"]}
 const DARK := Color("#1c1016")
 ## What flies as an effect: which drawing, and how wide (times its radius and five).
 const FLIES := {"fire": [FLAME, 3.5], "water": [DROP, 1.55], "wind": [WHIRL, 2.5], "sand": [GRAINS, 1.9], "steam": [BOIL, 1.7]}
 ## How long each burst is seen.
-const LASTS := {"fire": .7, "water": .62, "wind": .55, "earth": .8, "lightning": .34, "steel": .34, "plant": .95, "frost": .95, "sand": .5, "steam": .4}
+const LASTS := {"fire": .7, "water": .62, "wind": .55, "earth": .8, "lightning": .34, "steel": .34, "plant": .95, "frost": .95, "sand": .5, "steam": .4, "light": .4, "dark": .3}
 
 var _squares: Node2D
 var _low: Node2D      # (lines that go under the squares)
@@ -161,6 +162,9 @@ func fly(at: Vector2, r: float, el: String, tier: int, t: float, way: Vector2, g
 		square(FLIES[el][0], el, at - (Vector2.from_angle(turn) * half * .4 if el == "fire" else Vector2.ZERO), half, 0.0 if el == "wind" else turn, 1.0, 7, t, tier, 1.0, 1.0, xf)
 		lines(_tail.bind(at, el, k, turn, t, gone), xf)
 		return true
+	if el in MagicData.LATE:
+		lines((LateFX.firefly if el == "light" else LateFX.hollow).bind(self, at, k, turn, t, tier, gone), xf)
+		return true
 	if el == "lightning":
 		lines(_spark_ball.bind(at, k, turn, t, tier, gone), xf)
 		return true
@@ -284,6 +288,7 @@ func _top(f: Dictionary, c: Vector2, x: float, t: float) -> void:
 	var k: float = f.k
 	var p: float = x / f.life
 	var more: float = 1.0 + .5 * f.tier
+	if f.el in MagicData.LATE: return LateFX.burst(self, f, c, x)
 	if f.tier > 0 and not f.el in ["fire", "water", "wind"]: ring(c, (18 + 40 * (1 - pow(1 - p, 3))) * k, 3.0, Color(Effects.rim(f.el), .8 * (1 - p)))
 	match f.el:
 		"fire": bits(c, clampf(x / .6, 0, 1), int(14 * more), maxf(f.r * .9, 30 * k), 2.8, ink, f, PI, 1.0, false)

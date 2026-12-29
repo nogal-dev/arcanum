@@ -29,6 +29,14 @@
 - **Sustituyen** a las criaturas de día que hoy salen más de noche (`DaytimeData.NIGHT_OUT`). La Loma Solana y el Peñasco de la Horca se quedan como están hasta que se rehagan.
 - **Dan** lo mismo que las de día de su fuerza y tienen su página en el bestiario.
 
+## Las del Risco, ya dibujadas (29 de diciembre)
+
+En el Cartógrafo v1172 (`instructions/night-creatures.md`), con `stage` = clip y fotograma; `parts()` da hit, eyes, launch y clips. Sin montar aquí.
+
+- `windWeasel`: idle, walk, leap, cut. `pullerSickle`: además spin, look, shove. `bladeSickle`: además spin, look. `jarSickle`: además spin, look, heal. `nightjar`: idle, wake, burst, walk.
+- `spin` gira en sentido horario con la cabeza delante: es para meterlas en el torbellino.
+- El chotacabras nunca enseña la boca. Su aviso es `wake` y el principio de `burst`.
+
 ## La cacería: las tres hoces
 
 Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*kamaitachi*: una tira, otra corta y otra cura, y el corte ni sangra ni duele) son una caza del gremio, no la criatura común. En el bestiario, una frase alude a la leyenda. **El resto es propuesta de Claude.**

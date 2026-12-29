@@ -52,8 +52,9 @@ func _variants(id: String) -> Array:
 	if not _bank.has(id):
 		var v := []
 		var n := 0
-		while ResourceLoader.exists("%s%s_%d.ogg" % [DIR, id, n]):
-			v.append(load("%s%s_%d.ogg" % [DIR, id, n]))
+		var of: String = SoundData.SOUNDS.get(id, {}).get("of", id)      # (some borrow another's, at a pitch of their own)
+		while ResourceLoader.exists("%s%s_%d.ogg" % [DIR, of, n]):
+			v.append(load("%s%s_%d.ogg" % [DIR, of, n]))
 			n += 1
 		_bank[id] = v
 	return _bank[id]
@@ -100,7 +101,7 @@ func play(id: String, at = null, db := 0.0, pitch := 0.0) -> void:
 	p.bus = "amb" if d.get("bus", "fx") == "amb" else "fx"
 	p.volume_db = float(d.get("db", 0)) + db
 	var pv := float(d.get("pv", 0))
-	p.pitch_scale = pitch if pitch > 0 else 1.0 + randf_range(-pv, pv)
+	p.pitch_scale = pitch if pitch > 0 else float(d.get("pitch", 1.0)) + randf_range(-pv, pv)
 	p.finished.connect(p.queue_free)
 	p.play()
 	live.append(p)

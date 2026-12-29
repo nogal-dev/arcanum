@@ -535,6 +535,9 @@ v0.175: the ten novas (`world/novas.gd`, `nova_fx.gd`) and clashes (`world/crash
 
 v0.176: the ten lances (`world/lances.gd`, `lance_fx.gd`), poison (`world/poison.gd`) and the orbs of wind and sand (`world/orb_ways.gd`). Lances, those two orbs and how far orbs go no longer match the browser, on purpose.
 
+v0.177: light and darkness (`data/late_data.gd`, `world/flames.gd`, `umbra.gd`, `late_fx.gd`), which the browser never had.
+
+
 
 
 

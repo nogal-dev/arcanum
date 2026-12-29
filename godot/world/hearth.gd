@@ -297,6 +297,7 @@ static func lights() -> Array:
 		var w: Array = HearthData.WISP_WIND if wisp.stirred else HearthData.WISP
 		out.append([wisp.p, wisp.p, w[0] * minf(1, wisp.left / 6.0), w[1] * minf(1, wisp.left / 4.0)])
 	if not camp.is_empty(): out.append([camp.p, camp.p, HearthData.CAMP[0] * (1 + .03 * sin(Run.time * 9)), HearthData.CAMP[1] * minf(1, camp.left / 5.0)])
+	out.append_array(Flames.lights())
 	for k in kept():
 		var q := _at(k)
 		if q.distance_to(P.position) > 1300 or not k.lit: continue

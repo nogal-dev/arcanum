@@ -26,6 +26,8 @@ var TR: Array = []
 var SPRUNG: Array = []      # (traps that have gone off and are doing what they do: Traps)
 var NOVAS: Array = []      # (your novas while they unfold: Novas)
 var LANCES: Array = []      # (and your lances: Lances)
+var FLAMES: Array = []      # (light's, on the ground: Flames)
+var SHADES: Array = []      # (shadows that have risen: Umbra)
 var WV: Array = []
 var ZN: Array = []
 var SU: Array = []
@@ -155,7 +157,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})

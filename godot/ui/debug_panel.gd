@@ -43,7 +43,7 @@ func _ready() -> void:
 	for h in ["", tr("Element"), tr("Form"), tr("Infused with")]: grid.add_child(_label(h))
 	for i in 4:
 		grid.add_child(_label(Controls.prompt("cast_%d" % (i + 1))))
-		var el := _options([""] + MagicData.ELS, func(id): return tr(MagicData.ELEMENTS[id].name) if id != "" else "—")
+		var el := _options([""] + MagicData.ELS + MagicData.LATE, func(id): return tr(MagicData.ELEMENTS[id].name) if id != "" else "—")
 		var form := _options([""] + MagicData.FORM_IDS, func(id): return tr(MagicData.FORMS[id].name) if id != "" else "—")
 		var inf := _options([""] + MagicData.ELS, func(id): return tr(MagicData.ELEMENTS[id].name) if id != "" else "—")
 		grid.add_child(el)

@@ -1,6 +1,6 @@
 # Repaso de lanzas y orbes (28 de diciembre)
 
-**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Las doce lanzas y los doce orbes están aprobados (28 de diciembre). Montados los de los diez elementos en la v0.176; faltan los de luz y oscuridad.** Lo que vale es lo de estas dos láminas; lo de abajo cuenta cómo eran y por qué cambiaron.
+**Pedido por el dueño:** se diseñaron antes que las demás formas y sin dibujos, y quería ver si alguno se había quedado flojo. Lo de hoy sale del código (v0.166). **Las doce lanzas y los doce orbes están aprobados (28 de diciembre). Montados los de los diez elementos en la v0.176; los de luz y oscuridad, en la v0.177.** Lo que vale es lo de estas dos láminas; lo de abajo cuenta cómo eran y por qué cambiaron.
 
 ![Las doce lanzas](lanzas-final.png)
 

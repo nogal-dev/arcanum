@@ -142,6 +142,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 	if not Run.NOVAS.is_empty(): walk = Novas.underfoot(self, walk, dt)
 	var shove := Vector2(kx, ky) * Natures.swept(self)
 	velocity = walk + shove
+	if has_meta("nailed"): velocity = Umbra.leash(self, velocity, dt)
 	if not Run.NOVAS.is_empty(): velocity = Novas.gate(self, velocity, dt)
 	# Heights (v0.68): creatures never walk off an edge, but a hard push throws them over, and the fall hurts and stuns.
 	var was := Storeys.height(self)

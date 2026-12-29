@@ -14,8 +14,14 @@ const ORB_SIG := {
 	"sand": {"dmg":0.8,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Leaves a cloud of dust for three seconds. From inside it they can't see, and half of what they throw goes astray."},
 	"frost": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"chill":2,"desc":"Chills its target hard: twice the usual slow."},
 	"plant": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"desc":"Roots the enemy it hits, briefly."},
+	"light": {"dmg":0.7,"speed":1,"r":8,"splash":0,"splashPct":0,"desc":"A spark of it comes back and heals you, or whoever fights beside you and is worst hurt."},
+	"dark": {"dmg":0.75,"speed":0.62,"r":9,"splash":0,"splashPct":0,"desc":"Slow. It opens where it hits and drags whoever is near by their shadows onto the one it struck. Alone, that one is nailed there for an instant."},
 	"steam": {"dmg":0.85,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"puff","desc":"Leaves a small puff of steam that scalds anyone in it for a moment."},
 }
+
+## Light and darkness (v0.177, docs/luz-oscuridad.md): a pair apart from the ten, learnt late. Nothing in the game gives them yet, so they are in no list of ELS:
+## only the F1 panel puts them in your hands.
+const LATE := ["light","dark"]
 
 const BASE_ELS := ["fire","earth","water","wind"]
 
@@ -70,6 +76,8 @@ const ELEMENTS := {
 	"lightning": {"id":"lightning","name":"Lightning","c":"#ffe45c","kind":"derived","parents":["wind","fire"],"ang":-135,"status":"Shocked","desc":"Enemies take 25% more damage.","miles":[[3,"Spark","Lightning hits jump to a nearby enemy for 30%.","Static","Lightning hits have +15% critical chance.","Lightning sparks to a nearby enemy and crits 15% more often."],[6,"Charged","Shock lasts 50% longer.","Jolt","Shocking an already shocked enemy stuns it briefly.","Shock lasts longer, and shocking it again stuns."],[10,"Conduit","Shocked enemies take 50% more damage instead of 25%.","Arc flash","Lightning hits on a soaked enemy jump to every soaked enemy nearby.","Shocked enemies take 50% more, and lightning races through soaked enemies."],[15,"Thunderclap","Every fifth lightning hit calls a bolt down from the sky.","Surge","Every fifth lightning cast is free and starts no cooldown.","Every fifth lightning hit calls a bolt, and every fifth cast is free."],[20,"Storm","Shocked enemies near each other zap one another.","Discharge","A shocked enemy that dies explodes in lightning.","Shocked enemies zap each other and explode when they die."]]},
 	"steam": {"id":"steam","name":"Steam","c":"#f2c9c0","kind":"derived","parents":["fire","water"],"ang":0,"status":"Scalded","desc":"Burns over time and weakens enemy attacks.","miles":[[3,"Haze","Scalding lasts 50% longer.","Humid","Scalded enemies are soaked too.","Scalding lasts 50% longer and soaks its target."],[6,"Blister","Scalding deals 40% more damage over time.","Searing mist","Scalded enemies take 15% more fire and water damage.","Scalding burns 40% hotter, and scalded enemies take more fire and water damage."],[10,"Blind","A third of scalded enemies' attacks fizzle.","Choke","Scalded enemies move 25% slower.","Scalded enemies are slowed, and a third of their attacks fizzle."],[15,"Cloudburst","Every sixth steam hit bursts into a scalding cloud around the target.","Lingering cloud","A scalded enemy that dies scalds everything near it.","Steam bursts every sixth hit, and scalded enemies spread it when they die."],[20,"Whiteout","Steam hits scald every enemy near the target.","Superheated","Steam deals 30% more damage to scalded enemies.","Steam scalds crowds and hits scalded enemies 30% harder."]]},
 	"sand": {"id":"sand","name":"Sand","c":"#e0c48a","kind":"derived","parents":["earth","wind"],"ang":0,"status":"Mired","desc":"Slows enemies by 40%.","miles":[[3,"Grit","Mired lasts 50% longer.","Dust","Sand hits also mire enemies next to the target.","Mired lasts 50% longer and spreads to enemies beside the target."],[6,"Abrasion","Mired enemies take damage over time.","Sandblast","Sand hits have +15% critical chance.","Mired enemies are worn down over time, and sand crits 15% more often."],[10,"Quicksand","Mired enemies are slowed by 60% instead.","Bury","Miring an already mired enemy stuns it briefly.","Mired enemies are slowed by 60% and stunned when mired again."],[15,"Dust devil","Every eighth sand cast leaves a whirling dust devil.","Dune","Every eighth sand cast also sends a wave of sand rolling forward.","Every eighth sand cast leaves a dust devil and sends a dune rolling."],[20,"Erosion","Every hit on a mired enemy makes it take 5% more damage, up to 30%.","Sandglass","A mired enemy that dies mires everything near it.","Mired enemies erode with every hit and mire everything near them when they die."]]},
+	"light": {"id":"light","name":"Light","c":"#fff0bd","kind":"late","parents":[],"ang":0,"status":"Lit","tag":"Lights that stay and help you","desc":"Leaves a flame at the feet of everyone it hits. Whenever you cast light, every flame fires with you; beside one you heal.","miles":[]},
+	"dark": {"id":"dark","name":"Darkness","c":"#8f5be0","kind":"late","parents":[],"ang":0,"status":"Darkened","tag":"Their own strength against them","desc":"Each hit darkens their shadow. At the third it rises and fights them.","miles":[]},
 }
 
 const ELS := ["fire","steel","earth","plant","water","frost","wind","lightning","steam","sand"]
@@ -87,6 +95,8 @@ const EL_SPEED := {
 	"fire": 0,
 	"water": -0.12,
 	"earth": -0.25,
+	"light": 0,
+	"dark": 0,
 	"lightning": 0.25,
 	"frost": 0.015,
 	"steam": -0.06,
@@ -167,6 +177,8 @@ const NEIGH := {
 	"lightning": [],
 	"steam": [],
 	"sand": [],
+	"light": [],
+	"dark": [],
 }
 
 const SHIELD_POOL := [

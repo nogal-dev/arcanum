@@ -12,6 +12,9 @@ static func _out(w: Dictionary, x: float) -> float: return w.R * (1 - pow(1 - cl
 
 ## What of it is under everybody.
 static func ground(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if w.el in MagicData.LATE:
+		if w.el == "dark": fx.lines(LateFX.midnight.bind(fx, w, t))
+		return
 	var c := _c(w)
 	var x: float = w.t
 	if w.el == "water":
@@ -284,6 +287,7 @@ static func _whole(w: Dictionary) -> float:
 
 
 static func top(fx: OrbFX, w: Dictionary, t: float) -> void:
+	if w.el in MagicData.LATE: return fx.lines((LateFX.beams if w.el == "light" else LateFX.claws).bind(fx, w))
 	var c := _c(w)
 	var R: float = w.R
 	var x: float = w.t

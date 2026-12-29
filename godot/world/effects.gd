@@ -71,6 +71,7 @@ func _ground() -> void:
 		if not _on_view(r) or r.get("look", "") == "maw": continue
 		TrapFX.waiting(fx, r, t_now)
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.ground(fx, w, t_now)
+	fx.lines(LateFX.ground.bind(fx, t_now))
 	for w in Run.NOVAS: NovaFX.ground(fx, w, t_now)
 	for w in Run.LANCES: LanceFX.ground(fx, w, t_now)
 	for z in Run.ZN:
@@ -160,6 +161,7 @@ func _air() -> void:
 	for w in Run.SPRUNG: if _on_view(w): TrapFX.top(fx, w, Run.time)
 	for w in Run.NOVAS: NovaFX.top(fx, w, Run.time)
 	for w in Run.LANCES: LanceFX.top(fx, w, Run.time)
+	fx.lines(LateFX.top.bind(fx, Run.time))
 	fx.lines(Poison.draw.bind(fx))
 	fx.lines(OrbWays.draw.bind(fx))
 	Natures.draw(self)
@@ -250,7 +252,7 @@ func _air() -> void:
 ## critical wears the rim, an overcrit adds a pulsing halo and sparks that circle it, a double overcrit a second ring
 ## of sparks turning the other way and a flare behind.
 const RIM := {"fire": "#d0202a", "steel": "#4d6f9e", "earth": "#7a4a20", "plant": "#2c8a3a", "water": "#1640b8",
-	"frost": "#ffffff", "wind": "#7fcfc4", "lightning": "#a87cff", "steam": "#d9707e", "sand": "#b07a2a"}
+	"frost": "#ffffff", "wind": "#7fcfc4", "lightning": "#a87cff", "steam": "#d9707e", "sand": "#b07a2a", "light": "#e08a1e", "dark": "#ff6ad0"}
 
 
 static func rim(el: String) -> Color: return Color(RIM.get(el, "#ffffff"))

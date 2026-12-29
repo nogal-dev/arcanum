@@ -37,6 +37,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG', 'data.magic.ORB_LONG', 'data.magic.ORB_SIG.sand', 'data.magic.TRAVEL.lance',  // sand is Mired, a slow only (v0.60.3)
   'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.ORB_SIG.wind', 'data.magic.ORB_SIG.fire.splash', 'data.magic.ORB_SIG.water.cone', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
   'data.magic.ELEMENTS.water.miles.3',  // Geyser is Upwelling, the name kept for steam's conjuring (v0.86.1)
+  'data.magic.LATE', ...['ELEMENTS', 'ORB_SIG', 'EL_SPEED', 'NEIGH'].flatMap(k => ['light', 'dark'].map(e => `data.magic.${k}.${e}`)),  // light and darkness (v0.177)
   'data.magic.EL_POOL.1',  // the status by its name in the option texts (v0.60.5)
 
   ...['color', 'danger', 'lost_after', 'lost_line', 'razed_line', 'lost_title', 'razed_title'].map(k => 'data.troubles.KINDS.fire.' + k)];

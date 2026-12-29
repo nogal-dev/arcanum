@@ -4,11 +4,15 @@ class_name SpellData
 
 const NAMES := {
 	"orb": {"fire": "Fireball", "water": "Sea Pearl", "earth": "Hurled Rock", "wind": "Wind Top", "lightning": "Ball Lightning",
-		"steel": "Flying Blade", "plant": "Bramble Seed", "frost": "Ice Shard", "sand": "Desert Rose", "steam": "Boiling Bubble"},
+		"steel": "Flying Blade", "plant": "Bramble Seed", "frost": "Ice Shard", "sand": "Desert Rose", "steam": "Boiling Bubble",
+		"light": "Firefly", "dark": "Hollow Heart"},
 	"lance": {"fire": "Pyric Dragon", "water": "Tidal Ram", "earth": "Earthen Fangs", "wind": "Wind Hook", "lightning": "Opposite Poles",
-		"steel": "Transmuted Edge", "plant": "Hemlock Path", "frost": "Icicle", "sand": "Scourge of the Dunes", "steam": "Smoking Rift"},
-	"nova": {"fire": "Ember Harvest", "water": "Whirlpool", "earth": "Giant's Stomp", "wind": "Four Winds", "lightning": "Crown of Lightning", "steel": "Circle of Blades", "plant": "Tangle", "frost": "Ice Coffin", "sand": "Prison of Sand", "steam": "Creeping Mist"},
-	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole"},
+		"steel": "Transmuted Edge", "plant": "Hemlock Path", "frost": "Icicle", "sand": "Scourge of the Dunes", "steam": "Smoking Rift",
+		"light": "Sun Standard", "dark": "Ebony Stake"},
+	"nova": {"fire": "Ember Harvest", "water": "Whirlpool", "earth": "Giant's Stomp", "wind": "Four Winds", "lightning": "Crown of Lightning", "steel": "Circle of Blades", "plant": "Tangle", "frost": "Ice Coffin", "sand": "Prison of Sand", "steam": "Creeping Mist",
+		"light": "Lighthouse Beam", "dark": "Midnight"},
+	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
+		"light": "False Dawn", "dark": "Wolf's Maw"},
 }
 const MAX := 24          # letters in a name of yours
 
