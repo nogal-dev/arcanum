@@ -9,7 +9,8 @@
 - **No se compran.** Cada uno tiene su historia, corta.
 - **No pelean, y son inmortales** (dueño). Sin explicación: el gato tiene nueve vidas, «pero quien dice nueve dice nueve mil», y el perro «es el ser más poderoso del universo». Haber nacido perro.
 - **Se nota en las peleas** (propuesta de Claude): no se esconden. El perro se sienta en medio y se rasca, y los golpes no le hacen ni caso. Nunca estorban ni paran nada por ti.
-- **En el bestiario** (propuesta de Claude), una página para cada uno. Perro: «No se conoce nada que le haga daño». Gato: «Vidas: 8.997», y de vez en cuando baja una.
+- **En el bestiario,** una página para cada uno, en broma (dueño, 29 de diciembre). Los textos, abajo.
+- **En los libros de historia** también está, para quien quiera comprobarlo (dueño): en este mundo los perros y los gatos no pueden morir, y ya está.
 - **No dan nada útil:** ni vida, ni maná, ni pistas de secretos (eso ya lo hace la concha). Se les acaricia porque sí.
 - **Les pones nombre,** como a los hechizos.
 - **Puedes tenerlos todos.** En casa viven juntos, y uno de los perros, el que elijas, va contigo.
@@ -34,6 +35,32 @@
 - **Si aprendes a hablar con los animales** (`saberes.md`), el perro está contento de todo y el gato tiene quejas.
 - **Con el gato negro de la oscuridad** (`invocaciones.md`), los tuyos se quedan mirando su sombra.
 - **En el encargo con tu nombre** (`ladrones.md`), junto al nudo hay un hueso bien mordido.
+
+## Los textos (de Claude, por repasar)
+
+**Perro**
+
+- Naturaleza: perro.
+- Debilidades: la barriga. Detrás de la oreja izquierda.
+- Ataques: no le hacen falta.
+- «No se conoce nada que le haga daño. El último que lo intentó fue un dragón, y ahora le tira el palo.»
+
+**Gato**
+
+- Naturaleza: la que le apetezca.
+- Debilidades: las cajas.
+- Vidas: 8.997. (De vez en cuando baja una, y nadie sabe en qué la ha gastado.)
+- «Se decía que tenía nueve. Quien las contó se cansó pronto.»
+
+**La hoja de un libro de historia.** Se lee como los demás papeles (`paper_view.gd`). Sitio propuesto: la estantería de la casa de Maren.
+
+> *Historia breve del mundo, capítulo cuarto: De los perros y los gatos*
+>
+> Los perros y los gatos no mueren. Se ha comprobado.
+>
+> Hay quien pregunta la razón. Son las mismas personas que han visto a un hombre lanzar fuego con las manos esa misma mañana, y no han preguntado nada.
+>
+> Capítulo quinto: De las guerras.
 
 ## Qué hace falta
 
