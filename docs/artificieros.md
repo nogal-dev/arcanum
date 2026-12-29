@@ -1,51 +1,58 @@
 # La Rueda, el gremio de los artificieros: cómo se juega
 
-**Propuesta de Claude, 29 de diciembre de 2026, por aprobar. Nada construido.** Primer paso del repaso que pidió el dueño. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
+**Propuesta de Claude, 29 de diciembre de 2026, por aprobar. Nada construido.** Primer paso del repaso que pidió el dueño. La primera versión proponía seis turnos, y el dueño vio que se repetían con lo que ya hay; esta sale de leer el código. Lo decidido está en `gremios.md`; su historia, La Obra, en `gremios-historias.md`, y se repasa después.
 
 ![La Rueda](artificieros.jpg)
 
-## Un turno en la forja
+## Los cinco talleres, con pedidos nuevos
 
-**Del dueño (23 de diciembre):** los puestos piden, corres, lanzas el hechizo que toca, y hay mesas y gente en medio.
+Sus juegos ya están hechos (v0.100 a v0.108). La Rueda te pasa **un pedido al día,** de cualquiera de los cinco talleres que hayas terminado. Mismo sitio y mismo gesto, con una vuelta nueva. Lo que haces se queda en algún sitio del mundo.
 
-- **Se lee sin texto.** Cada puesto se pone del color de lo que pide, y se ve cómo va a peor.
-- **El turno se elige entre los elementos que dominas** (propuesta). Lo que no domines se hace a mano, con cubos y fuelles, y tarda más. Se puede entrar al gremio con solo dos elementos.
-- **La forma cuenta:** un orbe pasa por encima de una mesa, una lanza da a dos puestos en fila.
-- **Si fallas,** esa pieza se paga menos. Nunca se pierde el turno.
+| Taller | Lo que ya se juega | El pedido nuevo | Se queda en |
+|---|---|---|---|
+| Ottar, orbe | Doce trozos de barro, solo las grietas que brillan, mesa que gira; tres golpes al bronce y se estropea. No se puede repetir | Un ancla que se balancea de la cadena | La barca de Wystan |
+| Ilvo, canalización | Cada parte del vidrio a su calor, en tres rondas. No se puede repetir | Dos cañas a la vez | Las botellas de la curandera |
+| Stane, escudo | Arietes que se paran en su momento, y la Abuela. Se repite sin premio | La palanca la llevas tú, y el escudo es de otro: buscarle el fallo | Los escudos de la guardia |
+| Yorre, lanza | Tres placas en línea, de una lanza. Se repite sin premio | Una placa sube y baja sola | Los puentes de La Calma |
+| Madda, nova | El punto desde el que el aire llega a los tres hornos a la vez. Se repite sin premio | Que prendan en orden, y no a la vez | Los tejados de tu pueblo |
 
-## Seis turnos
+## Dos nuevos
 
-Uno al día, de día. Paga por lo que sale bien.
-
-| Turno | Qué haces | Paga |
-|---|---|---|
-| El horno y la cuba | Calentar una pieza, llevarla en las manos y enfriarla antes de que se apague. Es la prueba de entrada | 40 |
-| La caldera | Fuego para que suba la presión y frío para que baje | 40 |
-| Bajar la campana | Sujetarla mientras la grúa la baja, con viento o con lo que la frene | 50 |
-| Arde el taller | Apagar el fuego sin mojar la pólvora | 50 |
-| Colar el metal | Muros para llevar el metal a cada molde, con las reglas de la lava (`lava.md`) | 50 |
-| Probar un invento | Te dan algo a medio hacer, lo usas ahí fuera y cuentas qué pasa | 60 |
+- **La forja de la Rueda** (idea del dueño, 23 de diciembre): debajo del gremio, varios puestos a la vez y mesas en medio. Cada puesto pide un gesto de los cinco talleres. Se eligen entre los que ya has aprendido. Lo nuevo es la prisa y la ruta.
+- **Probar un invento:** te dan algo a medio hacer, lo usas ahí fuera y vuelves a contarlo.
 
 ## Hacer una herramienta
 
-1. **La pieza** te la da el taller al que ayudaste: el cristal de Ilvo, el alambre de Yorre, el latón de Ottar. No se recoge nada.
-2. **Los gestos,** en tu banco, con los de los cinco encargos. Hacerlo bien la deja más bonita, nunca mejor.
-3. **El corazón:** un elemento, entre los que tengan sentido en esa herramienta.
+Ya estaba pensado para el farol (`capital-cloaca.md`), y vale para todas: se monta en el banco, de frente, con una pieza de cada taller, no se puede fallar, y al final se le pone un elemento. **Se quita** repetir ahí los cinco gestos, que estaba en `gremios.md`.
 
-## Las seis herramientas
+## Las herramientas
 
-| Herramienta | Cómo se consigue | Qué hace |
-|---|---|---|
-| El farol | Aprendiz | Luz en el cinturón, siempre encendida |
-| El carrete | Oficial | Clavas una estaca y un tirón te devuelve a ella; sube donde haya argolla |
-| El aprendiz de latón | Maestro | Un muñeco: las criaturas van a por él, y te sujeta una rueda o el farol |
-| El frasco de esencia | Receta | Guarda un elemento que absorbes y te deja conjurarlo una vez |
-| Las suelas de clavos | Receta | No resbalas en el hielo |
-| El reloj (nuevo) | Receta | Avisa de lo que falta para la marea, el latido del hielo o la racha del Risco |
+- **Con los ascensos:** el farol, el carrete y el aprendiz de latón.
+- **Recetas sueltas:** el frasco de esencia, las suelas de clavos y el reloj (nuevo: avisa de lo que falta para la marea, el latido del hielo o la racha del Risco).
+- **Se quitan** (propuesta): la lente, que lo dice el bestiario; el señuelo, que lo hace el muñeco; y la caja fría, que le quita la gracia al encargo del bloque de hielo.
 
-**Se quitan** (propuesta): la lente, porque lo dice el bestiario; el señuelo, porque lo hace el muñeco; y la caja fría, porque le quita la gracia al encargo del bloque de hielo.
+## Los juegos pequeños que ya hay
+
+Mirar esta lista antes de proponer otro.
+
+| Qué se hace | Dónde está ya |
+|---|---|
+| Mantener algo a su temperatura | El vidrio de Ilvo |
+| Dar en el sitio justo y solo ahí | La campana de Ottar |
+| Pararlo en su momento | Los arietes de Stane |
+| Poner cosas en línea | El alambre de Yorre; los espejos del Risco |
+| Buscar el punto que llega a todos | Los hornos de Madda |
+| Llevar metal o lava con muros y compuertas | La Fragua; «La colada» de la ceniza |
+| Llevar algo que se estropea | El cristal de Ilvo; los frascos, la colmena, la brasa y el hielo de los aventureros |
+| Apagar un fuego | La granja de Pell |
+| Girar ruedas y grifos | Las tres llaves y el molino; la rueda de la Fragua; las compuertas del Archivo |
+| Empujar, equilibrar, pesar | Stoneheart Deep; el alféizar de la cantera; el bloque de Torvald |
+| Tapar bocas y tensar cuerdas | Los surtidores de la ceniza; La Calma antes de la tormenta |
+| Abrir hielo poco a poco | «The first one», en Rimewater |
+| Llenar cajas antes del latido | «Props», en Rimewater |
+| Una carrera | El trineo de Wren |
 
 ## Por decidir
 
-- Si se quitan esas tres.
-- La Obra: quién muere, si muere alguien, y la prueba de cada ascenso.
+- La Obra, mirada también contra esta lista: su corazón que solo se abre al latir se parece al de la mina, y la grúa, a la de la cantera.
+- Lo que paga cada pedido.
