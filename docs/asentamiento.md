@@ -250,7 +250,7 @@ Cuando el pueblo necesita piedra o madera, no la recoges tú: **consigues que al
   | **Los leñadores, de noche** | Tienen troncos y ninguna manera de sacarlos sin que se vea | Una barca grande y una caseta entre los árboles, con un farol tapado. Solo hay alguien de noche |
   | **Wulf** | Caza alguna pieza para él; más se le estropea | Un ahumadero que parece una leñera. En otoño, cuando viene el rey, lo apaga |
 
-- **A quien le llega dinero, se le nota** (la razón es del dueño: si cobran todas las semanas, no iban a seguir viviendo igual de mal). Tú pagas una vez; después les compra el pueblo, sin que tengas que hacer nada. Propuesta, por aprobar: que valga para toda la gente a la que le compras mucho o ayudas a ganarse la vida, con un solo cambio a la vista cada uno, y que diga de dónde ha salido.
+- **A quien le llega dinero, se le nota** (la razón es del dueño: si cobran todas las semanas, no iban a seguir viviendo igual de mal). Tú pagas una vez; después les compra el pueblo, sin que tengas que hacer nada. Vale para toda la gente a la que pagas a menudo (aprobado; `dinero.md`).
 - **Más tarde, otro hierro para la luz:** cuando vuelva a encenderse la Forja (`zona-hollowmere.md`).
 
 ### Lo que haces tú (idea del dueño, 24 de diciembre)

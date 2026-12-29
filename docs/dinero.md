@@ -45,6 +45,32 @@ Cantidades fijas, no porcentajes: así la de un pueblo se queda corta con el tie
 
 - **Suelas de fieltro** (Ines, 300): los forajidos no te oyen correr.
 
+## A quien le entra dinero, se le nota (aprobado por el dueño, 29 de diciembre; sin montar)
+
+Quien cobra de ti a menudo no sigue viviendo igual de mal. Empezó con quienes mandan cosas a tu pueblo (`asentamiento.md`, «Tu dinero les monta el negocio») y vale para toda la gente a la que pagas.
+
+- **Un solo cambio por persona,** a la vista, una vez y para siempre. Ella te lo dice, una vez.
+- **Puede beneficiarte un mínimo** (dueño): lo justo para que se vea que es mejor, nunca tanto que haya que buscarlo. Pasa solo, por usar a esa gente. **Nada lo anuncia de antemano,** ni barra ni marca: si a unos les pasa y a otros no, también está bien.
+- **A los contratados,** del orden de 5 más de vida o uno más por golpe (dueño: «de 14 a 16 pasa a 15 a 16»). En el juego sus cifras van en proporción, así que es un 5 %.
+
+Quiénes y qué, propuesta:
+
+| Quién | Cuándo | Qué se ve | Qué cambia |
+|---|---|---|---|
+| **Hobb** | 5 días contigo | Un escudo nuevo | 5 % más de vida |
+| **Lisbet** | 5 días | Un arco nuevo | 5 % más de daño |
+| **Brida** | 5 días | Un peto sin abolladuras | 5 % más de vida |
+| **Gorm** | 5 días | La maza con cabeza nueva | 5 % más de daño |
+| **Bastian** | 5 días | Un maletín de cuero | Cura un 19 % en vez de un 18 % |
+| **Ysolde** | 10 pociones | El estante lleno | Una poción más cada vez |
+| **Sefa** | 10 pociones | Un toldo y una balanza nueva | 2 coronas menos por poción |
+| **El perista** | 5 pociones | Una puerta con cerrojo | Tiene una más |
+| **Rusk** | 10 viajes | Un coche nuevo, con techo | Nada: vas más cómodo |
+| **Ines** | Al comprarle las suelas | Otro maniquí en la tienda | Nada |
+
+- Para quien está en tu grupo cuentan todos los días que venga, también los que no cobra.
+- Quien venda o cobre algo nuevo debería traer su línea en esta tabla.
+
 ## Más adelante
 
 La petaca (una poción más de cada), carros y barcas de pago, obras de tu aldea, materiales de los artífices, libros de conjuros compuestos, el perista de los ladrones, los contratos repetibles de los aventureros. El arte de la moneda, la bolsa, el nido y las pociones es provisional (`world/purse_art.gd`).
