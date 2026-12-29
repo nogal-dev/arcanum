@@ -1,0 +1,35 @@
+# Lo que la tabla de criaturas no puede leer del juego (tools/tabla-criaturas.py la dibuja en criaturas-tabla.jpg).
+# Las comunes que ya están en el juego salen solas de world_data.gd. Una criatura nueva se apunta aquí al diseñarla,
+# y se quita cuando entra en el juego.
+
+[circulo] sin diseño todavía: al dibujarlas, quitarlas de aquí
+devil hawk zephyr galecaller skylancer stormsentry shaman sentinel tide rimeling glacier
+
+[unicas] jefes y guardianes: no cuentan como variedad
+warden witch rimeheart colossus stoneheart forgemother archivist sovereign tempest
+
+[fuera] en los datos, pero no en el juego
+golem warden2
+
+[comunes] comunes que viven en otro archivo
+minegolem = Gólem de la mina | earth nova, earth orb
+
+[golpe] del juego, con su diseño, que no enseñan elemento ni forma
+Ermitaño de tintero
+
+[pensadas] con el diseño elegido y sin montar: nombre | elemento forma, elemento forma ("solo": su elemento, sin forma) | dónde
+Murciélago de pizarra | earth lance | cantera, noche
+Escarabajo pelotero | earth orb | cantera, noche
+Escorpión de rescoldo | fire lance | ceniza, noche
+Polilla de fuego | fire solo | ceniza, noche
+Garza nocturna | water lance | marisma, noche
+Coro de sapos | water wave | marisma, noche
+Comadreja de viento | wind solo | Risco, noche
+Chotacabras | wind nova | Risco, noche
+Gusanos de hielo | frost solo | Aguaescarcha, noche
+Araña de escarcha | frost trap | Aguaescarcha, noche
+Erizo de roca | earth lance | montañas de Tierra
+Ciempiés de guijarros | earth orb | montañas de Tierra
+Oruga de rocas | earth wave | el túnel
+Tortuga de túmulo | earth orb | alrededor de la capital
+Guarda ahogado | water orb, water lance | valle del río

@@ -2,6 +2,8 @@
 
 29 de diciembre, sacado del juego (v0.175). **Es una lista, no un diseño:** la criatura y su ataque los piensa el dueño con el Cartógrafo.
 
+**La tabla entera, por elementos y formas:** `criaturas-tabla.jpg` (se rehace con `python tools/tabla-criaturas.py`).
+
 **Reglas del dueño:**
 - **La magia de los enemigos llega con su diseño nuevo.** No usan tus hechizos: cada uno tiene su propio ataque, que se puede parecer.
 - **La maestría sale de la forma de ese ataque.** Un escorpión que clava la cola enseña lanza. Si es físico, como alguien que te ataca con una lanza de verdad, también, pero menos.
