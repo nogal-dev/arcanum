@@ -279,7 +279,7 @@ Propuesta de Claude, por aprobar:
 
 ### La ciudad de acero y vapor, por dentro (primera versión, al dueño le parece bien, 26 de diciembre)
 
-- **Una fortaleza que anda, ancha y con varios pisos, no un tren ni un barco** (dueño, 29 de diciembre; sustituye a lo de «larga y estrecha»). El tamaño, en el espíritu del castillo ambulante; la forma, nuestra, y va por sus rodadas. Encima hay casas, puestos, plazas y sitios donde juntarse. Los bocetos anteriores donde sale como un barco (`ciudad-acero-ruta.png`, `ciudad-acero-antes-despues.png`, `ciudad-acero-con-el-tiempo.png`) se quedan viejos en eso.
+- **Una fortaleza que anda, ancha y con varios pisos, no un tren ni un barco** (dueño, 29 de diciembre; sustituye a lo de «larga y estrecha»). El tamaño, en el espíritu del castillo ambulante; la forma, nuestra, y va por sus rodadas. Encima hay casas, puestos, plazas y sitios donde juntarse. Se quedan viejos `ciudad-acero-antes-despues.png` y `ciudad-acero-con-el-tiempo.png`, donde sale como un barco, y `ciudad-acero-ruta.png`, al que le falta el segundo túnel.
 
 ![La fortaleza](ciudad-acero-fortaleza.png)
 
