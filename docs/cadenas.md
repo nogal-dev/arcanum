@@ -29,7 +29,7 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 
 ## Lo que hay que vigilar
 
-- **Tierra con uno solo** (dueño, 29 de diciembre: que se parta en dos piedras que se queden; no paran hechizos y sirven para lanzar a alguien contra ellas). **Números de Claude, por aprobar:** una casilla cada una, bajas, a casilla y media de su borde por detrás, tan juntas que no se cuela entre ellas. Duran seis segundos, dos como mucho en total. Choque de roca (`choques.md`), y se rompe solo la que recibe el golpe. Al caer no hacen daño.
+- **Tierra con uno solo** (dueño, 29 de diciembre: que se parta en dos piedras que se queden; no paran hechizos y sirven para lanzar a alguien contra ellas). **Aprobado el mismo día:** una casilla cada una, cortan el paso a pie (a ti también), caen detrás de él y casi juntas, duran seis segundos, dos como mucho en total, y se rompe solo la que recibe el golpe. **Detalles de Claude, sin contárselos:** a casilla y media de su borde, con menos de media casilla de hueco; choque de roca (`choques.md`); al caer no hacen daño.
 - **Viento, cogerlo a tiempo:** pulsar otra vez cuando llega a ti, con un margen generoso para el mando. Si no lo coges, se deshace y no pierdes nada. Es la misma tecla: no puede salir otra cadena mientras vuela.
 - **Acero, tirar:** la cadena aguanta clavada tres segundos; si no tiras, se arranca sola y hace la mitad. El libro se cierra de golpe al tirar. No los mueve ni los sujeta: el acero es daño.
 - **Arena y el hierro de marcar** (artefacto) se parecen. El hierro dura ocho segundos con dos criaturas; esto es **un solo golpe** de cada una. A los jefes los hace fallar, no pegar a otro.
