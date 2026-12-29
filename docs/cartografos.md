@@ -132,7 +132,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **Las dos piezas miden lo mismo,** alrededor de un 3 % de la tierra.
 
-**La razón (de Claude, por aprobar): juró no dibujarlo.** El Círculo lo dejó entrar en los dos sitios con esa condición: puede dibujar el mundo entero, menos el castillo y sus alrededores. Lleva años cumpliéndolo, y le duele, porque es el único blanco de toda su obra. Tú no has jurado nada, y el pueblo que hay delante es tuyo: «Yo di mi palabra. A ti no te la han pedido».
+**La razón (aprobada por el dueño): juró no dibujarlo.** El Círculo lo dejó entrar en los dos sitios con esa condición: puede dibujar el mundo entero, menos el castillo y sus alrededores. Lleva años cumpliéndolo, y le duele, porque es el único blanco de toda su obra. Tú no has jurado nada, y el pueblo que hay delante es tuyo: «Yo di mi palabra. A ti no te la han pedido».
 
 - **Lo que dibujes no delata al Círculo:** del Risco se ven unas ruinas, y eso ya lo sabe todo el mundo. Lo que hay debajo lo pones o no (la tabla de más abajo).
 - **En la luz,** ese blanco es una pista: quien lo dibuja todo ha dejado un trozo sin explicar.
@@ -142,7 +142,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 **Por qué nadie lo había dibujado:**
 - **Luz:** era de forajidos. Quien entraba con instrumentos de medir salía sin ellos.
-- **Oscuridad:** era una avanzadilla secreta de la Orden.
+- **Oscuridad:** el de la horca juró no dibujar el castillo ni sus alrededores, y la avanzadilla de la Orden era secreta.
 
 **Si aún no tienes pueblo,** puedes ir buscando a la gente igual. Los trozos se van quedando en la oficina, y el gerente espera: sin el tuyo no hay fiesta.
 

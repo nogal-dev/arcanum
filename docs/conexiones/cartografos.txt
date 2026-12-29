@@ -1,0 +1,26 @@
+# El gremio de cartógrafos (previsto)
+
+[sitio:cartografos] El gremio de cartógrafos
+estado: aprobada
+que: Una oficina pequeña en la capital, con el gerente, y quince cartógrafos repartidos por el mundo. Aceptan a cualquiera, bueno o malo.
+sitio: zona:capgate
+doc: docs/cartografos.md
+> mision:centenario | cuando hayas encontrado al menos a uno | cada uno que encuentras trae su pieza | docs/cartografos.md
+> sitio:ciudad-acero | cuando se haga | uno vive arriba, en la popa; si la ciudad se instala, dibuja esa zona y se va a un convoy, y si no, la dibujas tú | docs/cartografos.md
+> zona:marsh | cuando se haga | uno vive en una casa que flota en los esteros del noreste, y acaba su mapa cuando se calma la marea | docs/cartografos.md
+> zona:crag | cuando se haga | uno vive en una tienda sobre la nube, y termina si sueltas al ave | docs/cartografos.md
+> zona:quarry | cuando se haga | uno acampa junto al corro de piedras, y su mapa cierra si llevas a casa la que anda | docs/cartografos.md
+
+[mision:centenario] El centenario
+estado: aprobada
+que: El mapa del continente, por piezas. Se empieza con tu pueblo fundado, y vienen los que hayas encontrado.
+sitio: sitio:cartografos
+doc: docs/cartografos.md
+> sitio:pueblo-forajidos | si eres de la luz | es tu pieza; si eres oscuro, se queda con la nota «No me dejaron entrar» | docs/cartografos.md
+> zona:gallows | si eres oscuro | el Risco y tu pueblo son tu pieza; si eres de la luz, se quedan en blanco | docs/cartografos.md
+
+[persona:cartografo-horca] El cartógrafo de la horca
+estado: aprobada
+que: Del Círculo y del gremio a la vez. Vive en la posada de la cala. Juró no dibujar el castillo ni sus alrededores.
+doc: docs/cartografos.md
+> mision:centenario | siempre | deja en blanco el sur de la horca, y si eres oscuro te toca a ti | docs/cartografos.md
