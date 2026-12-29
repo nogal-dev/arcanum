@@ -1,4 +1,4 @@
-# Pedido al Cartógrafo: las criaturas de la noche (borrador, sin enviar)
+# Pedido al Cartógrafo: las criaturas de la noche (enviado el 29 de diciembre)
 
 Lámina de lo que hace cada una: `criaturas-noche.jpg`. Primero, bocetos para que elija el dueño. Después, desde arriba para el mundo y un retrato de frente de cada una para el bestiario.
 
