@@ -1,6 +1,6 @@
 # Las rodadas (aprobada, 29 de diciembre)
 
-**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Las dos misiones, aprobadas también. De Claude y sin hablar: las criaturas y cómo queda después. El nombre es provisional.
+**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Las dos misiones, aprobadas también. De Claude y sin hablar: cómo queda después. El nombre es provisional.
 
 ![El plano](zonas/rodadas-plano.png)
 
@@ -45,7 +45,7 @@ Secundarias; la grande es la de la ciudad.
 - **«Lo que se cae».** El chatarrero tiene el carro atascado en un surco y suena la campana. Él no lo suelta: lleva dentro lo de todo el año. Lo sacas a tiempo con las manos o con magia; o lo sacas a él a rastras, y pierde el carro y te lo echa en cara; o muere. Si vive, es quien te vende hierro para tu pueblo.
 - **«Piedra a bordo».** Con la cantera trabajando, Thora quiere volver a venderle a la ciudad, y Berit no, por lo del monte. Llevas la primera carga al muelle y hablas con quien compra. Si hay trato, se acaban los bocados y la cantera gana dinero, pero tiembla más, porque la ciudad para más rato. Si no lo hay, **la ciudad se come el muelle** (dueño, 29 de diciembre): es todo de piedra ya cortada y nadie va a traerle más, así que se para al lado como siempre y lo recicla entero. Vuelves otro día y quedan el hueco y la grúa tirada, y ya no hay dónde volver a venderle. Berit: «¿Ves? Se lo iba a llevar igual».
 
-## Criaturas (aprobadas por el dueño, 29 de diciembre; dónde más salen, de Claude, por aprobar)
+## Criaturas (aprobadas por el dueño, 29 de diciembre, y enviadas al Cartógrafo: `zonas/pedido-rodadas-criaturas.md`)
 
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 

@@ -1,4 +1,4 @@
-# Para el Cartógrafo: siete criaturas de acero y vapor (de Arcanum)
+# Para el Cartógrafo: siete criaturas de acero y vapor (de Arcanum, enviado el 29 de diciembre)
 
 Viven de lo que va tirando una ciudad enorme de acero y vapor que anda sobre orugas: tuercas, planchas, virutas, agua hirviendo, grasa. Son criaturas corrientes: salen muchas veces y en varias zonas.
 
