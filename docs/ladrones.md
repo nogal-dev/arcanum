@@ -116,6 +116,8 @@
 
 **Cuándo:** entre la llave de la escalera y la del fondo, la primera noche que duermes en una cama. El nudo está en la almohada. Con la llave del fondo sería tarde: allí se lee quién pagó.
 
+**Si tienes perro** (`gatos-perros.md`), junto al nudo hay un hueso bien mordido.
+
 **La regla de la casa:** un trabajo pagado se hace, pero a uno de los suyos se le avisa y se le dan tres noches. A la tercera va Veit. El cliente no conoce la regla.
 
 **Cómo se averigua,** sin que nadie te lo señale:
