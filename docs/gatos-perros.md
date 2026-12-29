@@ -1,13 +1,15 @@
 # Gatos y perros
 
-**Idea del dueño, 29 de diciembre de 2026: «la cosa más importante del juego».** Tienes una casa y una ciudad, y no puedes tener gato ni perro. **Lo demás es propuesta de Claude, por aprobar. Nada construido.**
+**Idea del dueño, 29 de diciembre de 2026: «la cosa más importante del juego».** Tienes una casa y una ciudad, y no puedes tener gato ni perro. **Lo demás es de Claude, aprobado por el dueño el mismo día. Nada construido.**
 
 ![Gatos y perros](gatos-perros.jpg)
 
 ## Las reglas
 
 - **No se compran.** Cada uno tiene su historia, corta.
-- **No pelean, no les hacen daño y no se mueren.** Si hay pelea se esconden, y las criaturas no los ven.
+- **No pelean, y son inmortales** (dueño). Sin explicación: el gato tiene nueve vidas, «pero quien dice nueve dice nueve mil», y el perro «es el ser más poderoso del universo». Haber nacido perro.
+- **Se nota en las peleas** (propuesta de Claude): no se esconden. El perro se sienta en medio y se rasca, y los golpes no le hacen ni caso. Nunca estorban ni paran nada por ti.
+- **En el bestiario** (propuesta de Claude), una página para cada uno. Perro: «No se conoce nada que le haga daño». Gato: «Vidas: 8.997», y de vez en cuando baja una.
 - **No dan nada útil:** ni vida, ni maná, ni pistas de secretos (eso ya lo hace la concha). Se les acaricia porque sí.
 - **Les pones nombre,** como a los hechizos.
 - **Puedes tenerlos todos.** En casa viven juntos, y uno de los perros, el que elijas, va contigo.
