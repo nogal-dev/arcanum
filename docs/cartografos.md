@@ -119,23 +119,24 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 - **Dos piezas que juntas dicen algo:** el de los pozos marca los que se han quedado ciegos, y el de acero y vapor, su ruta. Al encajarlas en la mesa se ve que es la misma línea (`ciudades.md`, el daño en el desierto).
 - **Las sillas** del dibujo de la mesa son trece y las piezas, otras: es un boceto anterior.
 
-### Si tu pueblo es el oscuro (lo preguntó el dueño, 29 de diciembre; la solución, de Claude, por aprobar)
+### Si tu pueblo es el oscuro (dueño, 29 de diciembre)
 
 ![Las dos partidas](cartografos-dos-pueblos.jpg)
 
-**Los dos huecos están siempre, seas lo que seas, y cada partida llena uno.**
+**Del dueño:** el cartógrafo de la horca se queda en la horca. Si eres malo, tu pieza es tu pueblo **y también el Risco de la Horca,** porque eres de los de allí y puedes ir. Y tiene que haber una razón para que esa parte la dibujes tú y no él.
 
-| | Pueblo del camino de la piedra | Bosque de la horca |
+| | Pueblo del camino de la piedra | Sur de la horca: tu pueblo y el Risco |
 |---|---|---|
-| Quién dibuja lo de alrededor | El de la cantera | El del Círculo |
-| Qué hay en el hueco | «No me dejaron entrar»: era de forajidos | Un blanco dejado adrede, con su firma |
-| **Si eres de la luz** | **Tu pieza** | Se queda en blanco |
-| **Si eres de la oscuridad** | Se queda con su nota | **Tu pieza** |
+| **Si eres de la luz** | **Tu pieza** | El de la horca lo deja en blanco, con su firma |
+| **Si eres de la oscuridad** | El de la cantera pone una nota: «No me dejaron entrar» | **Tu pieza** |
 
-- **El mapa se acaba igual en las dos:** un hueco dejado adrede también es un dato, y el gerente lo da por bueno.
-- **Mide menos** (alrededor de un 1 % de la tierra), porque es un trozo del bosque y no una zona entera.
-- **En la oscuridad lo pones de tres maneras** (la tabla de más abajo): con su nombre, con un bosque inventado, o en blanco con tu firma junto a la suya.
-- **Es quien te lo pide:** «Ese trozo lo dejé yo en blanco. Ahora es tuyo. Tú dirás qué ponemos».
+**Las dos piezas miden lo mismo,** alrededor de un 3 % de la tierra.
+
+**La razón (de Claude, por aprobar): juró no dibujarlo.** El Círculo lo dejó entrar en los dos sitios con esa condición: puede dibujar el mundo entero, menos el castillo y sus alrededores. Lleva años cumpliéndolo, y le duele, porque es el único blanco de toda su obra. Tú no has jurado nada, y el pueblo que hay delante es tuyo: «Yo di mi palabra. A ti no te la han pedido».
+
+- **Lo que dibujes no delata al Círculo:** del Risco se ven unas ruinas, y eso ya lo sabe todo el mundo. Lo que hay debajo lo pones o no (la tabla de más abajo).
+- **En la luz,** ese blanco es una pista: quien lo dibuja todo ha dejado un trozo sin explicar.
+- **El mapa se acaba igual en las dos partidas:** un hueco dejado adrede también es un dato.
 
 **El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
@@ -151,7 +152,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 
 | Qué pones | Qué pasa |
 |---|---|
-| El pueblo, con su nombre | Que lo sepan. Te temen más |
+| El pueblo, con su nombre, y las ruinas detrás | Que lo sepan. Te temen más |
 | Un bosque o una ciénaga inventados | Nadie lo busca. El gerente se da cuenta, y no dice nada |
 | Un hueco con tu firma | Para ellos vale: un hueco dejado a propósito también es un dato |
 
