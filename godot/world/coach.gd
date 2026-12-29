@@ -56,7 +56,7 @@ static func bars() -> String:
 	if Run.fight > 0: return CoachData.FIGHT
 	if not Hired.calls().is_empty(): return CoachData.DOWN
 	if Adventurers.loaded(): return CoachData.PARCEL
-	if Escort.going() or Hired.alone() or Hunts.w.get("lead", false) or Missing.on() and Missing.state() in ["race", "push", "home"] or Adventurers.mine("corwen").get("led", false): return CoachData.BUSY
+	if Escort.going() or Hired.alone() or Hunts.w.get("lead", false) or Missing.on() and Missing.state() in ["race", "push", "home"] or Seek.leading() or Adventurers.mine("corwen").get("led", false): return CoachData.BUSY
 	return ""
 
 

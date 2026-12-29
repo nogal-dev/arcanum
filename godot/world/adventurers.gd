@@ -9,7 +9,7 @@ extends Node2D
 ##
 ## Save.d.adventurers: badge "" / "D"; trial "" / "on" / "passed"; won, the gates beaten; seen, the ground looked at; mine {paper: {state "on" / "back"
 ## (to be paid), ...}}; done {paper: [times, day]}; day, up, gone and took, what hangs on the board; lost, how many times Corwen; dead, he is;
-## rope, you have seen it; hurt, sour, buried, double, struck and told, what has become of those you hired (Hired); garrod "" / "offer" / "kept" / "paid" / "out"; ros "" / "told" / "hid", ros_at; sister.
+## rope, you have seen it; fitch and fitch_day, how his last one ended and when (Seek); hurt, sour, buried, double, struck and told, what has become of those you hired (Hired); garrod "" / "offer" / "kept" / "paid" / "out"; ros "" / "told" / "hid", ros_at; sister.
 
 static var w := {}
 static var _full = null
@@ -30,7 +30,7 @@ static func on() -> bool: return not w.is_empty() and Run.zone != null and is_sa
 static func badge() -> String: return _of("badge", "")
 static func refused() -> bool: return Karma.value() <= AdventurerData.TOO_DARK or Karma.hostile("capgate")
 static func today() -> int: return Daytime.day()
-static func npc(id: String) -> Dictionary: return EscortWords.WHO.get(id, AdventurerData.OUTSIDE.get(id, {}))
+static func npc(id: String) -> Dictionary: return EscortWords.WHO.get(id, SeekWords.WHO.get(id, AdventurerData.OUTSIDE.get(id, {})))
 
 
 # ---------------------------------------------------------------- the papers
@@ -41,7 +41,8 @@ static func active(id: String) -> bool: return mine(id).get("state", "") == "on"
 ## Where a paper sends you now (Corwen is never lost twice in the same place).
 static func where(id: String) -> Dictionary:
 	var j := job(id)
-	return j.spots[int(mine(id).get("spot", _d().lost)) % j.spots.size()] if j.has("spots") else j
+	return j.spots[int(mine(id).get("spot", _spot(id))) % j.spots.size()] if j.has("spots") else j
+static func _spot(id: String) -> int: return int(_d().lost) if id == "corwen" else Seek.next_spot(id)
 
 
 static func _can(id: String) -> bool:
@@ -53,6 +54,7 @@ static func _can(id: String) -> bool:
 	if id == AdventurerData.RISE or id == "spikes" and Porter.cold() or id == "ledge" and (Chick.state() == "done" or Skies.flown() or Skies.still()): return false      # (that one always hangs; the mantis went with the river; and nothing stays on the ledge once the cloud has opened)
 	if j.get("rank", "D") == "C" and d.badge == "D" or j.has("met") and not Save.d.beasts.has(j.met): return false
 	if id == "ember" and Spill.lost("camp"): return false
+	if id in SeekData.IDS and not Seek.can(id): return false
 	if j.kind == "escort" and not Escort.can(id) or j.kind == "alive" and not Cage.can(id): return false
 	if not d.done.has(id): return true
 	return not j.get("once", false) and today() - int(d.done[id][1]) >= AdventurerData.REST
@@ -143,7 +145,7 @@ static func take(id: String) -> void:
 	var m := {"state": "on"}
 	var j := job(id)
 	if j.has("breaks"): m.n = int(j.breaks)
-	if j.has("spots"): m.spot = int(d.lost)
+	if j.has("spots") or id == "agda": m.spot = _spot(id)
 	d.mine[id] = m
 	d.took.append(id)
 	Run.toast(T(AdventurerWords.TAKEN).format({"name": T(AdventurerWords.PAPERS[id][0])}), Color("#ffd76a"))
@@ -194,6 +196,7 @@ static func pay_of(id: String) -> int:
 	var j := job(id)
 	if j.kind == "hunt": return int(j.alive if mine(id).get("how", "") == "alive" else j.pay)
 	if j.kind == "alive": return Cage.pay(id, int(j.pay))
+	if id == "fitch" and mine(id).get("how", "given") != "given": return 0
 	if id == "iceblock": return roundi(float(j.pay) * maxf(.3, float(mine(id).get("k", 1.0))))
 	return roundi(float(j.pay) * float(mine(id).get("n", j.breaks)) / float(j.breaks)) if j.has("breaks") else int(j.pay)
 
@@ -213,7 +216,8 @@ static func step(id: String) -> String:
 	var m := mine(id)
 	if m.state == "back": return W.SHORT_RISE if id == AdventurerData.RISE else W.SHORT_BACK
 	if m.get("quiet", false): return W.SHORT_RAG
-	if m.get("led", false): return W.SHORT_LEAD
+	if m.get("led", false) and id == "corwen": return W.SHORT_LEAD
+	if id in SeekData.IDS: return Seek.step(id)
 	if HuntData.LOADS.has(id) and not m.has("k"): return HuntWords.SHORT_FROM[id]
 	if id == "heap" and Hunts.on() and Hunts.w.lead: return HuntWords.SHORT_LEAD
 	if id == "iron" and Hunts.cold(): return HuntWords.SHORT_COLD
@@ -248,11 +252,12 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	Hunts.clear()
 	Escort.clear()
 	Cage.clear()
+	Seek.clear()
 	var D := AdventurerData
 	var there := []
 	for id in _of("mine", {}):
 		if active(id) and job(id).kind != "carry" and where(id).zone == zone.id: there.append(id)
-	if not zone.id in [D.HALL, D.PIT] and there.is_empty() and parcel() == "": return
+	if not zone.id in [D.HALL, D.PIT] and there.is_empty() and parcel() == "" and not Seek.wants(zone.id): return
 	w = {"world": world, "zone": zone, "t": 0.0, "pack": {}, "people": {}, "call": 2.0, "buzz": 0.0, "sting": 0, "sting_t": 0.0, "blow": -9.0, "say_t": 99.0, "stay": false, "hum": 0}
 	if zone.id == D.PIT: _pit(zone)
 	for id in there:
@@ -261,7 +266,8 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 		elif job(id).kind == "alive": Cage.lay(world, zone, id)
 		elif job(id).kind == "clear":
 			if not mine(id).get("quiet", false): _spawn(id)
-		elif id != "wenzel": _put(id)
+		elif not id in ["wenzel"] + SeekData.IDS: _put(id)
+	Seek.lay(world, zone, there.filter(func(id): return id in SeekData.IDS))
 	var v := Adventurers.new()
 	v.name = "Adventurers"
 	v.z_index = 1
@@ -401,6 +407,7 @@ static func update(dt: float) -> void:
 	Hunts.update(dt)
 	Escort.update(dt)
 	Cage.update(dt)
+	Seek.update(dt)
 	if HuntData.LOADS.has(parcel()) and loaded(): Hunts.carry(parcel(), dt)
 
 
@@ -510,12 +517,14 @@ static func near(p: Vector2) -> String:
 	for id in _d().mine:
 		if HuntData.LOADS.has(id) and active(id) and HuntData.LOADS[id].zone == w.zone.id and not mine(id).has("k") and p.distance_to(sq(HuntData.LOADS[id].at)) < HuntData.BY_LOAD: return "adv:load_" + id
 		if not active(id) or where(id).zone != w.zone.id: continue
-		if job(id).kind in ["carry", "hunt", "escort", "alive"]: continue
+		if job(id).kind in ["carry", "hunt", "escort", "alive"] or id in SeekData.IDS: continue
 		if job(id).kind == "clear":
 			if p.distance_to(sq(job(id).rag)) < D.BY_RAG: return "adv:rag-" + id
 		elif id == "wenzel":
 			if p.distance_to(sq(job(id).at)) < D.BY_HIM: return "adv:wenzel"
 		elif w.people.has(id) and w.people[id].standing() and w.people[id].mind == "stay" and p.distance_to(w.people[id].position) < D.BY_HIM: return "adv:" + id
+	var lost := Seek.near(p)
+	if lost != "": return lost
 	var cart := Escort.near(p)
 	return cart if cart != "" else Hunts.near(p)
 
@@ -526,6 +535,7 @@ static func use(what: String) -> String:
 	if k.begins_with("load_"):
 		Hunts.load_up(k.trim_prefix("load_"))
 		return ""
+	if k.begins_with("barrel-"): return Seek.knock(int(k.get_slice("-", 1)))
 	if k == "throw" or k.begins_with("stone-"): return Deaf.use(k)
 	if k in ["pull", "catch", "free"] or k.begins_with("sign-"): return Hunts.use(k)
 	if k == "burn":
@@ -548,6 +558,7 @@ static func use(what: String) -> String:
 static func absent(id: String, zone) -> bool:
 	if zone == null: return false
 	if id == "garrod": return _of("garrod", "") == "out"
+	if id == "fitch": return not Seek.inside() and _of("fitch", "") != "paid"
 	if id in ["brida", "gorm"] and active(AdventurerData.RISE): return zone.id == AdventurerData.HALL      # (they are there already)
 	if Hired.buried(id): return zone.id == AdventurerData.HALL
 	if id != "marshal": return false
@@ -576,7 +587,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"hay": "hay", "fold": "fold", "trough": "trough", "flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	var id: String = {"agda": "agda", "fitch": "fitch", "osgood": "osgood", "osgood2": "osgood", "osgood3": "osgood", "hay": "hay", "fold": "fold", "trough": "trough", "flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
 	if what in ["heap", "high", "choose", "group"]:
 		d.badge = "C"
 		d.done = {"hole": [4, 0], "deaf": [1, 0]}
@@ -590,6 +601,8 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	if what in ["heap", "high", "group"]:
 		found("brida", "Trial")
 		Purse._d().coins = maxi(Purse.coins(), 300)
+	if what in ["osgood2", "osgood3"]: d.done.osgood = [int(what[-1]) - 1, -9]
+	if id == "fitch": Purse._d().coins = maxi(Purse.coins(), 60)
 	if id != "": take(id)
 	if what == "rope":
 		take("wenzel")
@@ -627,9 +640,10 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		Run.P.position = _free(by + Vector2(0, 60), 16)
 		return
 	if id == "" or job(id).kind == "carry": return world.enter_zone(AdventurerData.HALL, sq([12.5, 6]))
-	var at := sq(where(id).at if where(id).has("at") else job(id).rag)
+	if id == "agda" and not Daytime.dark_out(): Daytime._pass(Daytime.until(DaytimeData.NIGHT + 60))
+	var at := sq(where(id).rims[0]) + Vector2(0, -210) if where(id).has("rims") else sq(where(id).at if where(id).has("at") else where(id).to if where(id).has("to") else job(id).rag)
 	world.enter_zone(where(id).zone, at)
-	Run.P.position = _free(at + Vector2(0, 380 if id != "wenzel" and id != "roswitha" else 130), 16)
+	Run.P.position = _free(at + Vector2(0, {"wenzel": 130, "roswitha": 130, "agda": 300, "fitch": 40, "osgood": -330 if where(id).zone == "marsh" else -260 if where(id).zone == "quarry" else 0}.get(id, 380)), 16)
 
 
 static func _to_her(world: GameWorld, what: String) -> void:

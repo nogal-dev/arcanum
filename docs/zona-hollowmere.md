@@ -200,7 +200,7 @@ Cada una empieza cuando vuelve lo suyo, y se hace entera en el pueblo. Que no se
 - **Torben** (nombre provisional), **su padre.** Fue el último pescador. Es quien pinta su barca cada primavera, en mitad de la hierba. No pisa el campo de su hijo.
 - **Wendel** (nombre provisional), **el hermano mayor.** Salió a pescar una noche, el año antes de que se secara el lago, y no volvió. Era un hombre hecho y derecho.
 
-**Lo que calla Pell.** Arando encontró la barca de Wendel, con él dentro. No se lo dijo a nadie, y desde entonces hay un trozo de campo que rodea con el arado y nunca toca. **Su padre lleva cuarenta años esperando el agua para salir a buscarlo.**
+**Lo que calla Pell.** Arando encontró la barca de Wendel, con él dentro. No se lo dijo a nadie, y desde entonces hay un trozo de campo que rodea con el arado y nunca toca. **Su padre lleva cuarenta años esperando el agua para salir a buscarlo.** Ya hay una pista en el juego (v0.179): Agda espera de noche en el embarcadero viejo, cuenta tres faroles y el cuarto se queda parado sobre el campo de Pell. Wendel le había pedido que se casara con él, y ella iba a contestarle a la vuelta.
 
 ### Cómo va
 

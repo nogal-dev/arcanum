@@ -152,6 +152,7 @@ static func lights(box: Rect2) -> Array:
 	# (you are indoors: whoever lives there has a light on)
 	var h := Settle.room_at(zone.def.id, Run.P.position)
 	if not h.is_empty(): out.append([h[0], maxf(DaytimeData.ROOM[0], h[1]), DaytimeData.ROOM[1] * k, null, DaytimeData.ROOM[2], -1.0])
+	if Seek.on(): out += Seek.lights(k)
 	if Escort.on(): out.append([Escort.seat(), EscortData.LAMP[1], .9 * k, null, EscortData.LAMP[0], -1.0])
 	if Beacon.lit() and zone.def.id == "marsh": out.append([Vector2(BeaconData.TOWER[0], BeaconData.TOWER[1]) * 48, DaytimeData.BEACON[0], DaytimeData.BEACON[1] * k, null, MagicData.ELEMENTS[Beacon.el()].c])
 	return out

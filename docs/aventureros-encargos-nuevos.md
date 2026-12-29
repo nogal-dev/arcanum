@@ -1,6 +1,6 @@
 # Los encargos nuevos del gremio
 
-**Aprobado por el dueño el 29 de diciembre. El carro está hecho (v0.174) y «cogerlo vivo» también (v0.178); los otros dos, no.** Las clases y que paguen según cómo salga están aprobadas (`gremios.md`); lo de aquí es el cómo.
+**Aprobado por el dueño el 29 de diciembre. El carro está hecho (v0.174) y «cogerlo vivo» (v0.178) y «buscar a alguien» (v0.179) también; la guardia de noche, no.** Las clases y que paguen según cómo salga están aprobadas (`gremios.md`); lo de aquí es el cómo.
 
 ![Los encargos nuevos](aventureros-encargos-nuevos.jpg)
 

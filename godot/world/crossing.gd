@@ -49,6 +49,7 @@ static func lay(zone: Zone) -> void:
 	all = []
 	if not CrossData.SITES.has(zone.id) or zone.id == PorterData.ZONE and Porter.cold(): return      # (nothing left to cross, v0.138)
 	for s in [CrossData.SITES[zone.id]] + CrossData.MORE.get(zone.id, []):
+		if s.has("only") and not Seek.laid(s.id): continue
 		var c := Crossing.new()
 		c.name = "Crossing" + ("" if all.is_empty() else str(all.size()))
 		c.site = s
@@ -78,7 +79,7 @@ func _start(zone: Zone) -> void:
 	_over.z_index = 3
 	_over.draw.connect(_draw_over)
 	add_child(_over)
-	var tex: Texture2D = load("res://assets/shores/%s.png" % zone.id)
+	var tex: Texture2D = load("res://assets/shores/%s.png" % site.get("shore", zone.id))
 	var box: Array = site.get("box", [0, 0, zone.size.x, zone.size.y])
 	_corner = Vector2(box[0], box[1])
 	_glow = _shore(tex, Vector2(box[2], box[3]), preload("res://world/shore_glow.gdshader"))

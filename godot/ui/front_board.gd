@@ -170,12 +170,13 @@ func _big() -> void:
 		y += 236
 	else: y += 30
 	var said := T(HuntWords.PAPER_COLD if big == "iron" and Hunts.cold() else EscortWords.COLD if big == "cloth" and not Escort.gusty() else p[1])
+	if SeekWords.LAST.has(big): said += " " + T(SeekWords.LAST[big][Seek.next_spot(big) % 3])
 	if big == "corwen": said += " " + T(AdventurerWords.CORWEN_LAST[Adventurers.where("corwen").zone])
 	y = _lines(said, Vector2(0, y + 22), 640, 34, Look.BODY, INK_, 9, false)
 	if p[2] != "": _right("— " + T(p[2]), y + 26, 31, Look.BODY_ITALIC, PALE)
 	if note: return draw_set_transform(Vector2.ZERO)
 	var where: String = T(p[3]) if p[3] != "" else ""
-	if big == "corwen": where = T(WorldData.ZONES[Adventurers.where("corwen").zone].name)
+	if big == "corwen" or SeekWords.LAST.has(big): where = T(WorldData.ZONES[Adventurers.where(big).zone].name)
 	draw_line(Vector2(-320, 322), Vector2(320, 322), Color(INK_, .35), 2)
 	_left(where, 372, 34, Look.BODY_BOLD, INK_)
 	if AdventurerData.JOBS.has(big):
@@ -213,7 +214,7 @@ func _figure(id: String, r: Rect2) -> void:
 	var ch := Color(.16, .11, .09, .85)
 	var j: Dictionary = AdventurerData.JOBS.get(id, {})
 	if j.get("kind", "") == "clear" and not j.foes[0][0] in ["hawk", "tide", "rimeling"]: return BestiaryPages.portrait(self, j.foes[0][0], r, Bestiary.GLIMPSED)
-	if id in ["corwen", "roswitha"]:
+	if id in ["corwen", "roswitha"] + SeekData.IDS:
 		if not _drawn.has(id):      # (in ink)
 			var im: Image = load("res://assets/people/portraits/%s.png" % id).get_image()
 			if im.is_compressed(): im.decompress()

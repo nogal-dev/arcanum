@@ -228,4 +228,4 @@ static func words(ci: CanvasItem) -> void:
 	if not Run.talk_to.begins_with("adv:"): return
 	var k := Run.talk_to.get_slice(":", 1).get_slice("-", 0)
 	if EscortWords.P.has(k): return
-	Look.wtext(ci, Look.BODY, 14, Adventurers.T(HuntWords.P[k] if HuntWords.P.has(k) else DeafWords.P[k] if DeafWords.P.has(k) else AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))
+	Look.wtext(ci, Look.BODY, 14, Adventurers.T(SeekWords.P[k] if SeekWords.P.has(k) else HuntWords.P[k] if HuntWords.P.has(k) else DeafWords.P[k] if DeafWords.P.has(k) else AdventurerWords.P[k]).format({"key": Controls.prompt("interact")}), Run.P.position + Vector2(0, 50), Color("#ffd76a"))

@@ -23,6 +23,9 @@ const SITES := {
 
 ## A zone's other places to cross (v0.134): the ring of lava round the goats' rock on the Cinder Road. Its line closes on itself.
 const MORE := {
+	# (v0.179: the channel between the marsh and the monks' island of reeds; only while Osgood is on the other side, and what is laid there goes with the water)
+	"marsh": [{"id": "reedgap", "kind": "river", "w": 268.0, "most": 1, "wood": [0, 0], "only": true, "shore": "reedgap", "box": [3936, 4896, 960, 720],
+		"path": [[4090, 5000], [4210, 5110], [4368, 5196], [4500, 5250], [4630, 5330], [4750, 5440]]}],
 	"cinder": [{"id": "goatring", "kind": "lava", "w": 82.0, "most": 2, "wood": [0, 0], "cut": true, "box": [7200, 1632, 4032, 3552],
 		"path": [[8794, 4306], [8820, 4258], [8858, 4212], [8906, 4169], [8958, 4132], [9013, 4108], [9070, 4100], [9130, 4103], [9189, 4116], [9243, 4136], [9289, 4163], [9326, 4199], [9357, 4244], [9378, 4295], [9388, 4349], [9378, 4403], [9345, 4450], [9298, 4490], [9242, 4525], [9184, 4553], [9129, 4571], [9075, 4578], [9020, 4576], [8966, 4566], [8917, 4549], [8875, 4526], [8841, 4493], [8813, 4453], [8794, 4407], [8786, 4357], [8794, 4306]]}],
 }

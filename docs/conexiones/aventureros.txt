@@ -29,3 +29,19 @@ que: Sin puño, cuatro segundos, se deja empujar hasta la jaula. Las ovejas no p
 estado: hecha
 que: Te sigue, y en lo seco pierde vida; el agua (magia o un cubo) hace charcos.
 > zona:marsh | siempre | abrevadero, charcos y tina en la parada de coches | data/cage_data.gd ~ "trough": {"what": "droplet"
+
+[encargo:agda] Agda sale de noche
+estado: hecha
+que: En el viejo embarcadero de Hollowmere, solo de noche. Si esperas con ella diecisiete segundos, la acompañas a casa. Si le dices que no hay lago, huye; a la tercera se va sola y hay que volver otra noche. Cuenta tres faroles; el cuarto se queda sobre el campo de Pell (el pescador que no volvió, docs/zona-hollowmere.md). Si ha vuelto la lluvia (mision:storm), lo dice.
+> zona:hub | siempre | hay un embarcadero viejo en la hierba | data/seek_data.gd ~ const JETTY
+
+[encargo:fitch] Nuestro buen amigo Fitch
+estado: hecha
+que: En uno de tres barriles, cerca de la parada de coches de la cantera, el Camino de Ceniza o el Risco. Llevarlo al coche (30), decir que no está (nada, y volverá a deber) o pagar sus 25 (no vuelve a salir).
+> zona:advhall | si lo llevas al gremio | se queda en la sala ese día; si pagaste su deuda, barre allí para siempre | world/adventurers.gd ~ if id == "fitch": return not Seek.inside()
+> zona:capgate | si lo llevas al gremio | los dos que lo buscan esperan ese día en la puerta del gremio | data/seek_data.gd ~ const DOOR
+
+[encargo:osgood] Osgood, otra vez
+estado: hecha
+que: Cada vez en un sitio: la isla de juncos de la marisma, la grieta del prado del Risco y la roca del corte inundado de la cantera. Se le hace un camino conjurando. Si los monjes se fueron (mision:knell), a la isla lo llevó otra persona.
+> zona:marsh | mientras está en la isla | se puede conjurar un paso hasta la isla de los monjes | data/cross_data.gd ~ "id": "reedgap"

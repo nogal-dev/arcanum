@@ -19,6 +19,7 @@ static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 	if id == "adv:corwen": return _corwen(Adventurers.npc("corwen"), close, reopen)
 	if id == "adv:wenzel": return _wenzel(close)
 	if id == "adv:roswitha": return _roswitha(Adventurers.npc("roswitha"), close, reopen)
+	if id in ["adv:agda", "adv:fitch", "adv:pair", "adv:osgood"]: return SeekTalk.talk(id.get_slice(":", 1), close, reopen)
 	var n := Quests._npc(id)
 	if HiredData.WHO.has(id) and not (id == "lisbet" and (Adventurers._known() or Adventurers._d().ros == "hid" and Adventurers._d().sister == "")):
 		var paid := Hired.hall(id, n, close, reopen)
@@ -29,6 +30,7 @@ static func talk(id: String, close: Callable, reopen: Callable) -> Dictionary:
 		"hobb": return Quests._say(n, T(W.HOBB_OUT) if Adventurers._of("garrod", "") == "out" and Run.rand() < .6 else _pick(W.HOBB), Hired.offer(id, n, close, reopen) + [_bye(close)])
 		"lisbet": return _lisbet(n, close, reopen)
 		"garrod": return _garrod(n, close, reopen)
+		"fitch": return SeekTalk.hall(n, close)
 		"brida", "gorm": return _pair(id, n, close, reopen)
 		"bastian": return Quests._say(n, _pick(W.BASTIAN), Hired.offer(id, n, close, reopen) + [_bye(close)])
 	var p := Adventurers.parcel()
@@ -141,6 +143,7 @@ static func _paid(id: String, n: Dictionary, close: Callable, reopen: Callable) 
 			_next(Quests._say(n, T(W.O_ROS_TOLD).format({"c": c}), ok), reopen)}])
 	var said := W.O_CLEAR
 	if id == "corwen": said = W.O_CORWEN
+	elif id in SeekData.IDS: said = SeekWords.AT[m.get("how", "given") if id == "fitch" else id]
 	elif HuntWords.O.has(id): said = HuntWords.O[id][1 if m.get("how", "") == "alive" else 0]
 	elif Adventurers.job(id).kind == "alive": said = Cage.paid(id)
 	elif id == "ember": said = HuntWords.O_EMBER

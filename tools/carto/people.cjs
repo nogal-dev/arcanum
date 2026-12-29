@@ -141,6 +141,9 @@ const TOWN = [
   ['driver_f', { t: 'npcCapitalCarterTop', sex: 'f' }], ['driver_m', { t: 'npcCapitalCarterTop', age: 'young', beard: 'short' }],
   // those whose carts you see safe along the road (v0.174)
   ['bertil', { t: 'npcBakerTop', age: 'old', hairc: 'grey' }], ['hazel', { t: 'npcCapitalCarterTop', sex: 'f', age: 'old', hairc: 'grey' }], ['tobbe', { t: 'npcMerchantTop', age: 'young', col: 'blue' }],
+  // those somebody is looking for, and the two who look for Fitch (v0.179)
+  ['agda', { t: 'npcElderWomanTop', col: 'blue' }], ['fitch', { t: 'npcVillagerTop', age: 'young', col: 'ochre' }], ['osgood', { t: 'npcApothecaryTop', sex: 'm', age: 'old', col: 'green' }],
+  ['collector1', { t: 'npcThugTop' }], ['collector2', { t: 'npcMercenaryTop', col: 'ochre' }],
   // the shut mill's (v0.111)
   ['osanna', { t: 'npcDairyTop', col: 'green' }],
   // Nit when he works at the glassworks or sweeps the foundry

@@ -210,6 +210,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Take it alive (v0.178).** The guild needs creatures for its pit, and pays for them alive: 50 crowns, 35 if badly hurt, nothing if dead. A salamander sleeps in a haystack by Wenna's farm: cool it with water, frost or a bucket and carry it to the cage before it heats up again, without setting fire to the hay. A stone sprite hides among Gerda's sheep: once it has thrown its fist, push it while it grows another. And a living drop in a horse trough follows you wherever it is wet, and dries out where it isn't, so you make puddles for it.
 
+**Somebody to look for (v0.179).** Three new papers on the guild's board, 30 crowns each. Agda goes out at night to wait for the boats of a lake that dried up forty years ago: tell her so and she runs away; wait with her a while and she comes home on your arm. Fitch owes money and hides in a barrel, but he has hiccups: take him to the guild, say you haven't seen him, or pay what he owes. And Osgood collects plants from places he can't get back from, somewhere else each time, so you conjure him a way out.
+
+
 
 
 

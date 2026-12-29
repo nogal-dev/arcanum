@@ -2,6 +2,20 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.179: buscar a alguien
+
+**Qué trae:** tres encargos que se repiten, de 30 coronas (F1, «Agda», «Fitch», «Osgood, on the island», «Osgood, in the crack» y «Osgood, on the rock»).
+
+**Lo que decidí yo:**
+- Agda espera en un embarcadero viejo, en la hierba de detrás de las casas. Esperar con ella son diecisiete segundos, mientras cruzan luciérnagas como tres faroles. El cuarto se queda sobre el campo de Pell: es una pista de la historia del pescador que no volvió («El lago», `docs/zona-hollowmere.md`), y nadie la explica.
+- Si le dices que no hay lago, se asusta y te cuesta un poco de karma. A la tercera se va sola a casa, y hay que volver otra noche.
+- Fitch se esconde en uno de tres barriles y lo delata el hipo. Los que lo buscan se llaman Crake y Mudge.
+- Si pagas su deuda no cobras el encargo, así que te cuesta 25. A cambio no vuelve a deber y barre la sala del gremio para siempre.
+- Osgood va por turnos a la isla de juncos de los monjes, a la grieta del prado del Risco y a la roca del corte inundado. En la grieta solo sirven tierra, acero, planta, hielo y viento.
+- No quiere volver en barca: hay que hacerle un camino.
+
+**Por probar jugando:** si los diecisiete segundos con Agda se hacen largos, y si el hipo basta para dar con Fitch.
+
 ## v0.178: cogerlo vivo
 
 **Qué trae:** tres encargos del gremio (F1, «The haystack», «The stone sheep» y «The trough»): la salamandra del pajar de Wat, el duende de piedra entre las ovejas de Gerda y la gota del abrevadero.
