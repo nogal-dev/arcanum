@@ -15,6 +15,8 @@
 3. **El farol:** aprendiz. Abre la cloaca (`capital-cloaca.md`).
 4. **Cuatro trabajos,** a 40. Cada día hay dos pedidos de talleres terminados y un turno. (Con uno solo al día serían más de dos horas y media de juego.)
 5. **La grúa que no para,** la prueba. Hace falta que haya llegado el mineral de la cantera; si no, Orsola no te la da todavía.
+   - **Ninguna muerte cierra un rango** (de una duda del dueño, 29 de diciembre). Se asciende por parar la grúa, viva o no el barquero. Si te caes, la grúa sigue dando vueltas y lo intentas otra vez: lo que ya no vuelve es él.
+   - **Vivo** (propuesta): paga la mitad más, y desde entonces te lleva en su barca por el canal. **Muerto:** la paga normal, su barca se queda atada en el muelle, y los demás barqueros no te hablan durante unos días.
 6. **El carrete:** oficial. Turnos de cuatro puestos y probar inventos, a 65; recetas del frasco y del reloj. Las suelas de clavos, ya de aprendiz.
 
 Si preguntas por el siguiente rango: «Primero gasta ese carrete. Luego hablamos».
