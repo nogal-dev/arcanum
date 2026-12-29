@@ -72,5 +72,10 @@ Los seis de ahora son una barra que baja a base de hechizos. Estos no: cada uno 
   - **Su vaca.** Sabe que está muerta, pero es carne para todo el invierno.
   - **Unas pieles que escondió él.** Cuando salen, llevan la marca de otro. Puedes decir algo o callarte.
   - **Un cofre, según un mapa que ha comprado.** A veces está, y casi siempre no hay nada.
-- **Que las historias no se repitan** (sale de lo mismo; propuesta para los catorce tipos): cada variación tiene varias personas y varios motivos, y no se repite ninguno hasta que han salido todos. Lo que solo tiene gracia o pena la primera vez, como el hermano o «Es una trampa», sale una vez por partida.
+- **Que las historias no se repitan** (sale de lo mismo; propuesta para los catorce tipos): cada variación tiene varias personas y varios motivos, y no se repite ninguno hasta que han salido todos. Lo que solo tiene gracia o pena la primera vez, como el hermano, sale una vez por partida.
+- **Los de «Es una trampa» vuelven si los dejas ir** (dueño: «¡Anda! Pues si sois vosotros otra vez»). Son siempre los mismos tres. Los encuentros, propuesta:
+  1. **La trampa,** con el carro vacío.
+  2. **En otra zona,** mucho después. El mismo truco, pero hoy le toca a otro hacer de víctima, y lo hace fatal. Al reconocerte, se les cae el teatro.
+  3. **Los asaltan de verdad.** Piden ayuda y nadie les cree, tú incluido si quieres. Si los salvas, lo dejan: montan un puesto, o piden sitio en tu pueblo. Si pasas de largo, al volver está su carro y ellos no.
+  - **Si mataste a uno,** los otros dos vuelven una vez, y no hacen teatro: van a por ti. Si los entregaste atados, no hay más encuentros.
 - **En «El carretero está debajo»,** la tierra lo aplasta porque empuja por un lado: el carro se ladea y carga el peso en el otro, que es donde está él.
