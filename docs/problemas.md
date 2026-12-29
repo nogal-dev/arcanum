@@ -1,6 +1,6 @@
 # Los problemas: nuevos, y que vuelvan
 
-**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Lo de aquí es una propuesta, sin aprobar y sin construir.** Los seis de ahora: `godot/data/troubles_data.gd`.
+**Del dueño, 29 de diciembre:** hacen falta más problemas propios, con su persona y su sitio, y que los tipos que ya has visto te sigan saliendo por el mundo, en otros lugares. **Al dueño le gustan «El pocero» y «Sube la marea»**, y que cada uno se juegue a su manera; los otros seis los está repasando. Nada construido. Los seis de ahora: `godot/data/troubles_data.gd`.
 
 ![Los ocho nuevos](problemas-nuevos.jpg)
 ![Los que vuelven](problemas-vuelven.jpg)
@@ -10,7 +10,21 @@
 - Los que tienen nombre pasan una sola vez (24 de diciembre, `design-notes.md` §6). Hoy, salvado no vuelve; perdido, vuelve a los cinco minutos: eso se quita. Un perdido se queda perdido, y sus ruinas necesitan un final.
 - El encargo «Cenizas» del Círculo no depende de que quede ninguno: el problema lo empiezas tú (`torres.md`).
 - Los que se repiten no se escriben en el libro ni llevan dibujos: solo la tarjeta pequeña de la recompensa.
-- Un elemento hace lo que haría de verdad, y nada donde no pinta nada (23 de diciembre). Los ocho nuevos no fuerzan los diez.
+- Un elemento hace lo que haría de verdad, y nada donde no pinta nada (23 de diciembre). Los ocho nuevos no fuerzan los diez a servir.
+
+## Probar cuesta (dueño, 29 de diciembre)
+
+**Todos los elementos se pueden usar en todos los problemas,** y cada uno mejora, empeora o no hace nada. Si solo reaccionan los que funcionan, no hay nada que probar ni que pensar. Y el que no hace nada también cuenta: ya no te llevas el máximo de maestría.
+
+![Los doce elementos](problemas-elementos.jpg)
+
+Los detalles son propuesta:
+
+- **A la primera,** el premio entero. Cada elemento que no hacía nada o que lo empeoraba baja la nota un escalón: perfecto, bien, vale. De «vale» no baja.
+- **Solo cuenta lo que lanzas al problema,** no lo que das a una criatura que esté al lado.
+- **Descubrir qué hace un elemento** sigue enseñando un poco la primera vez, y el libro lo apunta.
+- **Vale también para los seis de antes.** Y cuando un tipo vuelve, su sitio cambia algo, para que lo apuntado ayude pero no lo resuelva solo.
+- **Luz y oscuridad** llegan tarde y no son cosas físicas (dueño): hacen algo donde tiene sentido, y nunca son lo mejor. No hacen falta en ninguno.
 
 ## Los ocho nuevos
 
