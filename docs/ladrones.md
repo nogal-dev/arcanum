@@ -108,6 +108,45 @@
 - **El muerto que ya estaba muerto.** La tumba tiene piedras. Vive en otro pueblo; paga su hermano, que lo heredó todo y acaba de recibir una carta suya. Lo matas, le finges otra muerte y lo entierras delante del hermano, o le dices quién ha pagado y a los días el muerto es el hermano.
 - **Los dos maestros, la misma noche.** Selka quiere el libro y Veit al dueño, y ninguno sabe lo del otro. Matar primero llena la casa de gente; robar primero le pone guardia. Lo difícil: que el robo lo haga salir corriendo, solo y de noche, adonde te conviene.
 
+## El encargo con tu nombre
+
+![El encargo con tu nombre](ladrones-nombre.jpg)
+
+**Propuesta de Claude (29 de diciembre), por aprobar.** Alguien a quien hiciste daño ha pagado por ti, y el trabajo lo tiene tu propio gremio.
+
+**Cuándo:** entre la llave de la escalera y la del fondo, la primera noche que duermes en una cama. El nudo está en la almohada. Con la llave del fondo sería tarde: allí se lee quién pagó.
+
+**La regla de la casa:** un trabajo pagado se hace, pero a uno de los suyos se le avisa y se le dan tres noches. A la tercera va Veit. El cliente no conoce la regla.
+
+**Cómo se averigua,** sin que nadie te lo señale:
+
+1. En la mesa hay algo que dice que eres tú, y solo lo pudo dejar una persona.
+2. Quien cuida la mesa te repite sus palabras.
+3. Quien pagó vendió algo suyo para hacerlo, y en su casa se nota el hueco.
+4. El perista de Hollowmere, que es por donde llegan al gremio los que no lo conocen, recuerda algo por unas coronas.
+
+**Quién:** sale la persona peor parada de las que hayas dejado, si sigue viva.
+
+| Quién | Si tú | En la mesa | Lo que pide para retirarlo |
+|---|---|---|---|
+| Osanna | dijiste que lo del agua fue solo cosa suya | Una llave del agua | Que firmes en su libro y se sepa: tu nombre cae en el barrio |
+| Thora | le ocultaste lo de Signe | El tazón de lata en que bebías en su casa | Que lo digas en la trinchera, delante de todos |
+| Sunniva | dejaste que se llevaran a Torvald, y lo sabe | Un trozo de su bufanda | Que se lo traigas de la bodega de la capital |
+| Joss | hiciste lo que quería Bryn, y murió Odger | El cuerno que no tocó nadie | El hierro de marcar |
+| Sanna | entregaste a Abel | Un cabo de la barca en que te lo llevaste | El dinero y el farol ciego |
+| La señora de «La cena» | le robaste y te callaste | El collar falso, que encontró entre las cosas de su marido | La verdad, y ayudarla a recuperar el bueno |
+
+Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos: el tasador, si te vio la cara, o el hermano del muerto.
+
+**Cómo acaba:**
+
+- **Matar a quien pagó.** Sin cliente no hay trabajo. Su casa se queda cerrada. Si te equivocas de persona, el encargo sigue en pie.
+- **Hacerte el muerto.** Quien pagó viene a verte; de frente, con los ojos entornados, oyes lo que te diría si estuvieras vivo. En su tierra eres un muerto, y solo puedes ir con la capucha puesta. Si te reconocen, empieza otra vez.
+- **Ir a hablar.** Lo que pide cuesta, y nunca es solo dinero. Si lo cumples, lo retira; no te perdona por fuerza.
+- **Aguantar la tercera noche.** Veit solo entra donde no hay luz, y usa contra ti lo que haces tú en los trabajos. Al alba lo deja, y te respeta. Si te coge no te mata: da el trabajo por hecho, eres un muerto en esa tierra, y se lo debes en «Los dos maestros, la misma noche».
+
+**Después,** en los papeles del jefe está el tuyo: quién pagó y cuánto.
+
 ## Lo que da el gremio
 
 - **La capucha,** al entrar: de noche no te reconocen si no te ven de cerca; de día, con ella puesta, te siguen los guardias.
@@ -126,4 +165,4 @@
 
 - El nombre: Claude propuso **la Cofradía** (`gremios.md`).
 - Lo que paga cada trabajo, en coronas.
-- El encargo con tu nombre, en detalle.
+- El encargo con tu nombre: propuesto arriba, por aprobar.
