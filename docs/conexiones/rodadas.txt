@@ -11,6 +11,10 @@ doc: docs/zona-rodadas.md
 estado: aprobada
 que: Una fortaleza que anda, dos ciudades en una. Iglesia de la Vela en la plaza y la casa de un cartógrafo arriba.
 doc: docs/ciudades.md, docs/cartografos.md
+> sitio:rodadas | si se instala lejos | vuelve la hierba, los convoyes acampan tres días sí y tres no, y los túneles se cruzan a pie | docs/zona-rodadas.md
+> sitio:rodadas | si cambia la ruta por tu pueblo | deja el túnel nuevo, el apartadero vuelve a usarse y se queda más días | docs/zona-rodadas.md
+> sitio:rodadas | si se hunde con el túnel | la boca queda tapada, los que salieron acampan en los surcos y el túnel nuevo se queda abierto | docs/zona-rodadas.md
+> zona:quarry | si se instala lejos | Gerda, la pastora, encuentra el rebaño de su abuela y levanta una caseta junto a la granja | docs/zona-rodadas.md
 > sitio:rodadas | cuando se haga | los tres nombres del agujero ciego le ganan a quien cuida la iglesia | docs/ciudades.md
 
 [persona:chatarrero] El chatarrero

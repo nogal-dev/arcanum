@@ -13,10 +13,10 @@ def flock(d,q,seed):
             a,b=x+r.uniform(-6,6),y+r.uniform(-4,4); d.ellipse([(a-1)*S,(b-.7)*S,(a+1)*S,(b+.7)*S],fill=(240,236,222),outline=(104,96,84),width=2); d.ellipse([(a+.7)*S,(b-.4)*S,(a+1.5)*S,(b+.4)*S],fill=(70,62,58))
 def lejos():
     n=base('lejos'); m=n['m']; d=n['d']=ImageDraw.Draw(m); box=n['box']; P=n['P']; q=n['sm']([(205,214),(180,215),(148,209),(117,192),(96,160),(86,136),(84,120),(84,80),(84,62)],20)
-    for w,c in((5.4,(112,96,72)),(4.4,(150,130,98))):
+    for w,c in((9,(112,96,72)),(8,(150,130,98))):
         for x,y in q: d.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=c)
     # a small gate cut in each great door
-    box(84,61.5,7,5.6,0,(38,34,36)); box(198.5,215,7,5.6,90,(38,34,36))
+    box(84,61.5,10,5.6,0,(38,34,36)); box(198.5,215,10,5.6,90,(38,34,36))
     import importlib.util; sp=importlib.util.spec_from_file_location('convoy','tools/planos/zonas/convoy.py'); co=importlib.util.module_from_spec(sp); sp.loader.exec_module(co)
     c=co.camp(24).resize((co.W*S,co.H*S),Image.LANCZOS); m.paste(c,(64*S,80*S),c); d=n['d']=ImageDraw.Draw(m)
     flock(d,((128,96),(128,190),(168,176),(118,128)),3)

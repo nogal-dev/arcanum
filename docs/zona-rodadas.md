@@ -1,6 +1,6 @@
 # Las rodadas (aprobada, 29 de diciembre)
 
-**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Las dos misiones, aprobadas también. De Claude y sin hablar: cómo queda después. El nombre es provisional.
+**Del dueño:** entre la cantera, Las peñas, el último bosque y la ceniza había un hueco en el mapa del mundo. Quiere que haya algo, porque por ahí pasa la ciudad de acero y no puede ser todo montaña. Solo el diseño: no se construye todavía. El dueño ha repasado los once sitios y le valen, con dos cambios suyos: la ciudad es una fortaleza ancha, no un tren, y el sitio 9. Las dos misiones, aprobadas también. Cómo queda después, aprobado también. El nombre es provisional.
 
 ![El plano](zonas/rodadas-plano.png)
 
@@ -131,7 +131,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 **Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas, los caracoles se van con la ciudad, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
-## Cómo queda después (propuesta de Claude, 29 de diciembre)
+## Cómo queda después (aprobado por el dueño, 29 de diciembre; el convoy de viaje, por aprobar)
 
 Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde aquí. Lo dibuja `tools/planos/zonas/rodadas_despues.py`.
 
@@ -147,6 +147,16 @@ Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde
   - **Tiene la forma de la ciudad:** cuatro carros y dos más largos, todos sobre orugas, que hacen de muralla, la calle mayor en medio, los del acero delante, los del vapor detrás y la plaza en el centro. Quien estuvo en la ciudad reconoce por dónde anda.
   - **La taberna** son dos tiendas cosidas por la mitad, una de cada color. En la ciudad hay una por barrio; aquí solo cabe una, y los dos taberneros comparten la mesa y no el barril.
   - **Lo demás:** la herrería en el carro del horno, el baño con el agua de la caldera, la curandera, dos mostradores que son el costado de un carro abatido, y una lámpara encendida con la llama de la iglesia, que velan por turnos.
+  - **De viaje** (el dueño quiere poder encontrárselo por el camino; el cómo, de Claude, por aprobar). Son los mismos carros en fila, unas 80 casillas de largo, como era la ciudad.
+
+![De viaje](zonas/rodadas-convoy-viaje.jpg)
+
+    - **Cada cosa tiene su sitio:** los mostradores son el costado del carro, y al subirlos se cierra; las tiendas van enrolladas en el techo con la mesa; las tinas, boca abajo; la lámpara cuelga entre los dos dormitorios, sin apagarse.
+    - **Delante va un quitapiedras** pequeño apartando lo que haya en el camino. Quien lo conoció como enemigo lo ve trabajar para ellos.
+    - **Va un poco más despacio que tú andando.** Algunos van a pie al lado, y se habla con ellos en marcha. No se entra en los carros; se sube por el escalón de atrás y se va en el techo hasta la parada siguiente.
+    - **Dónde te lo encuentras:** en el valle, al llegar y al irse; dentro del túnel, a oscuras, con todos los faroles encendidos; y en cualquier zona de su ruta.
+    - **A veces está parado a medio camino:** una oruga salida, un derrumbe, criaturas encima. Si ayudas, ese viaje te llevan gratis y en la taberna invitan los dos.
+    - **Montar y recoger se ve:** los carros se colocan, bajan los costados y levantan las tiendas en medio minuto. La gente de la cantera viene a mirar.
   - **Para ti:** el baño te cura y te deja algo bueno un rato, como la olla de La Calma; se vende cada vez algo de las otras paradas; y es donde te enteras de lo que ha pasado lejos, porque vienen de allí.
   - **De noche** encienden los faroles de la calle y viene gente de la cantera.
   - **Duermen en los dos carros largos** de los lados, uno por barrio, llenos de hamacas (idea del dueño). **El motor no se apaga nunca,** y ese vaivén las mece: a los nacidos en la ciudad les marea estar quietos y no pegan ojo sin él. De noche, el campamento zumba. Si pides hamaca, puedes dormir allí.
