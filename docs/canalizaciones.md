@@ -46,9 +46,9 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **Quien pisa una raíz queda enganchado** y cuenta entre los cuatro. Si ya hay cuatro, no le pasa nada: tropezar es de la tierra.
   - Si apuntas a otro lado, las de tus pies van hacia allí; los enredados siguen enredados. Uno que se aleja más de cinco casillas del anterior las arranca.
   - **Al soltar, toda la red se vuelve zarza a la vez,** desde tus pies hasta el último, y deja enraizado a cada uno, hasta dos segundos si llevaba cinco. **Luego se recoge hacia ti,** mucho más deprisa de lo que creció, para no desaparecer en la nada (dueño, 29 de diciembre). El tirón, lo más fluido que se pueda: que se vea correr cada raíz por su camino hasta los pies.
-    - **Se recoge de la punta a los pies, soltando a cada uno al pasar** (propuesta). Sale solo: el último enganchado es el que menos tiempo lleva, así que se suelta antes, y el primero, el último. Entre uno y otro hay menos de medio segundo, y se ve como un solo tirón seguido.
-    - **Si te mueves mientras duran,** se quedan clavadas donde soltaste y al recogerse van hacia donde estés (propuesta). Si estás a más de cinco casillas, se hunden en el suelo donde nacieron.
-    - **Los tramos entre uno y otro son solo dibujo** (propuesta): el daño es para los enredados. Las zarzas que hacen daño al pisarlas son de la lanza.
+    - **Se recoge de la punta a los pies, soltando a cada uno al pasar** (aprobado). Sale solo: el último enganchado es el que menos tiempo lleva, así que se suelta antes, y el primero, el último. Entre uno y otro hay menos de medio segundo, y se ve como un solo tirón seguido.
+    - **Si te mueves mientras duran,** se quedan clavadas donde soltaste y al recogerse van hacia donde estés (aprobado). Si estás a más de cinco casillas, se hunden en el suelo donde nacieron.
+    - **Los tramos entre uno y otro son solo dibujo** (aprobado): el daño es para los enredados. Las zarzas que hacen daño al pisarlas son de la lanza.
   - **Si uno muere antes, sus raíces revientan ahí mismo** y le dan a quien tenga al lado. La red no se corta.
   - A los jefes los frena la mitad y no los enraíza.
 - **Acero** (el taladro es del dueño; aprobado entero). Se llama **Perforacielos** (*Skypiercer*):
@@ -158,7 +158,7 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 
 ## Los dibujos
 
-Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con sus iconos (el de planta, rehecho, aún sin que lo vea). Están en `encargos/arcanum-hechizos/entrega/canales/`, en la carpeta del Cartógrafo; se empieza por `LEEME.md`, y los GIF son la referencia del movimiento. Si un tiempo no cuadra, manda este documento.
+Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con sus iconos (también el de planta, rehecho). Están en `encargos/arcanum-hechizos/entrega/canales/`, en la carpeta del Cartógrafo; se empieza por `LEEME.md`, y los GIF son la referencia del movimiento. Si un tiempo no cuadra, manda este documento.
 
 ## Nombres
 
