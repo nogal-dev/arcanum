@@ -152,7 +152,7 @@ static func words(id: String) -> String:
 		"light": return W.LIGHT if Beacon.lit() else W.LIGHT_OUT
 		"stilts": return W.STILTS_LESS if _sunk() > 0 else W.STILTS
 		"reeds": return W.REEDS
-		"rime": return W.RIME
+		"rime": return W.RIME_UP if Props.all_up() else W.RIME_ALIVE if Drop.state() == "done" else W.RIME
 		"halla":
 			if Witch.burnt(): return W.HALLA_BURNT
 			if not Witch.gone("marsh"): return W.HALLA
@@ -214,6 +214,7 @@ func _draw() -> void:
 	_marsh()
 	for q in SMOKES: _smoke(Vector2(q[0], q[1]), q[2], Color(q[3]))
 	if Skies.moved(): for q in [[1580, 850], [1690, 834], [1740, 852]]: _smoke(Vector2(q[0], q[1]), .5, Color("#e8dcd4"))
+	for q in [[3606, 756], [3622, 753]] if Props.all_up() else [[3592, 796], [3614, 799]]: _smoke(Vector2(q[0], q[1]), .4, Color("#8d95a8"))
 	if Colossus.works(): _works()
 	_rain(Vector2(1650, 860), 420, _raining("hub"))
 	_rain(Vector2(2280, 740), 400, _raining("cinder"))

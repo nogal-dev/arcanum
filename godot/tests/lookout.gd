@@ -101,6 +101,16 @@ func _words() -> void:
 	Save.d.witch = {"state": "done", "end": "dead"}
 	Save.d.surge = {"state": "done", "houses": 2}
 	t.check(L.words("light") == LookoutWords.LIGHT and L.words("lava") == LookoutWords.LAVA_COLD and L.words("farm") == LookoutWords.FARM_GONE and L.words("camp") == LookoutWords.CAMP and L.words("halla") == LookoutWords.HALLA_BURNT and L.words("stilts") == LookoutWords.STILTS_LESS, "and as you left it")
+	Save.d.drop = {"state": "done", "told": "all"}
+	t.check(L.words("rime") == LookoutWords.RIME_ALIVE, "you know who is in the ice")
+	Save.d.erase("props")
+	Props._d().merge({"state": "done", "up": PropsData.ASKED.duplicate()}, true)
+	t.check(L.words("rime") == LookoutWords.RIME_UP, "and that they have moved up")
+	for c in Chests.all(): if c.get("zone", "") == "quarry": Runes._d().chests.append(c.id)
+	Save.d.hill = {"home": false, "split": true, "chest": true}
+	t.check(Hermit.secret_in("quarry"), "the ring can still open")
+	Save.d.sill = {"state": "done", "how": "quiet"}
+	t.check(Sill.broken() and not Hermit.secret_in("quarry"), "with one of them taken, the shell keeps quiet")
 
 
 func _looks() -> void:
@@ -113,6 +123,9 @@ func _looks() -> void:
 	s.left = 1880.0
 	await t.step(10)
 	await t.shot("lookout-right.png")
+	Props._d().merge({"state": "done", "up": PropsData.ASKED.duplicate()}, true)
+	await t.step(60)
+	await t.shot("lookout-right-up.png")
 
 
 func _states() -> void:

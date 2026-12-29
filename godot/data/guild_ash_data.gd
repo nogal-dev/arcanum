@@ -61,6 +61,7 @@ const JOINED := "You joined the Circle of Ash as an Initiate. The hall of rites,
 const WORK := "The Circle doesn't pay for prayers. It pays for results. Here is work."
 const WORK_NONE := "Nothing for now. Go and make some noise; work finds those who are feared."
 const WORK_DONE := "Done, and done well. The Circle remembers who is useful."
+const DEBT_FAIL := "The Circle wanted this one dead. It won't count."
 const NOT_MEMBER := "I don't give work to strangers. Speak to the Contact first."
 
 ## Rising in rank.

@@ -132,6 +132,7 @@ const S_AFTER := {"late": ["A gentleman with a cellar. How many can there be?", 
 const L_AFTER_LET := ["Twelve beds. And Ragna's hut is empty: we threw her out. We'd have liked to throw somebody else out too.", "Sunniva doesn't come out."]
 const L_AFTER_LATE := ["Twelve in the ice, and one in a cellar. We threw Ragna out. It didn't make me feel any better.", "If you go to the capital, look down."]
 const L_AFTER_LIE := ["Only a scarf, you say. ... I counted three times."]
+const L_AFTER_ONE := "Twelve in the ice, one out here and one of Eskil's graves. It adds up. I wish it added up some other way."
 
 const AFTER := {
 	"alive": {

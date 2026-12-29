@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.174.1: cabos sueltos
+
+- **Círculo:** «Cenizas» cuenta lo que ya hubieras arrasado antes. «La deuda de la cantera» exige matar al jefe: atado o suelto no vale, y te lo dice.
+- **Orden:** el jefe atado la noche de los juncos cuenta, si esa noche se vacía el campamento.
+- **La caracola** deja de sonar en la cantera por el corro si te llevaste un Quieto.
+- **Halla** puede saber que su padre vive aunque lo confesaras tarde. **Leif** cuenta bien si el primero murió. **Gerda** habla del corro.
+- **Desde el mirador,** Aguaescarcha cambia: lo que dices de ella y de dónde sale el humo.
+
 ## v0.174: escoltar un carro
 
 **Qué trae:** los tres carros del gremio (harina, aceite y telas). F1: «Harina», «Aceite» y «Telas».

@@ -45,11 +45,12 @@ final late: mentiste, y luego se lo confiesas a Ilse.
 > persona:ilse | si mientes | da la vuelta por otra calle para no pasar por delante de su madre, hasta que se lo confieses | world/drop.gd ~ return sq(DropData.ILSE) if told() != "dead" and well_done() else null
 > persona:eskil | si lo creen todos | deja sus tumbas vacías y se sienta junto a Yrsa, hasta que salga alguien | world/drop.gd ~ if id == "eskil" and told() == "all" and Thaw.state() != "done"
 > persona:ragna | desde que suena la campana | sabe que están vivos, y se lo calla | data/missing_words.gd ~ I heard it. I said nothing, and I sent the sled off early.
+> sitio:lookout | al acabar | al mirar Aguaescarcha dices que ahí dentro hay gente | ui/front_lookout.gd ~ W.RIME_ALIVE if Drop.state() == "done"
 > problema:frozenwell | mientras no acabe | el pozo no se hiela | world/drop.gd ~ return id == "frozenwell" and state() != "done"
 > mision:first | con la verdad dicha, aunque sea tarde | se abre; con la mentira, no | world/thaw.gd ~ ThawData.PAIL.has(Drop.told())
 > mision:first | según cuántos te creyeron | hay más o menos manos: los cubos llegan antes y pueden con un bloque más grande | data/thaw_data.gd ~ const HEAVY := {"all": 3.4, "some": 2.9, "late": 2.5}
 > mision:missing | si encontraste el pez vivo | se lo dices a Ragna y se pone de tu lado | world/missing_talk.gd ~ Drop._d().fish == "alive"
-> persona:halla | si dijiste la verdad a la primera y ya le diste la carta | puedes contarle que su padre está vivo; si mentiste, aunque lo confesaras, no sale | world/rime_secrets.gd ~ if s.father or Drop.told() not in ["all", "some"]: return [bye]
+> persona:halla | si se sabe la verdad, aunque la confesaras tarde, y ya le diste la carta | puedes contarle que su padre está vivo | world/rime_secrets.gd ~ if s.father or Drop.told() not in ["all", "some", "late"]: return [bye]
 
 [mision:first] La primera
 estado: hecha
@@ -106,6 +107,7 @@ final whole: tres pilares.
 final part: uno o dos, y «con esto tendrá que valer». Los que faltan se pueden llenar después.
 > persona:ilse | si la convences | sube a la repisa; si aún no está llena la caja de la calle, ya no pasa cubos | world/props.gd ~ and not stands("street") and not gone_up(id)
 > persona:sunniva | si la convences | sube a la repisa, con su padre si vive | data/props_data.gd ~ const ASKED := ["ilse", "gro", "anders", "sunniva"]
+> sitio:lookout | si han subido los cuatro | el humo sale de la repisa | ui/front_lookout.gd ~ if Props.all_up() else
 > persona:eskil | siempre | no sube: se sienta donde oiga la campana | data/props_words.gd ~ const E_BELL
 > persona:leif | si han subido tres y has acabado | sube él también | world/props.gd ~ if id == "leif": return state() == "done" and _d().up.size() >= 3
 > persona:leif | a medias | duerme con las botas puestas, y la pared sigue moviéndose | data/props_words.gd ~ Leif sleeps with his boots on.

@@ -534,7 +534,8 @@ static func secret_in(zone_id: String) -> bool:
 	match zone_id:
 		"quarry":
 			var h: Dictionary = Save.d.get("hill", {}) if Save.d.get("hill") is Dictionary else {}
-			return not (h.get("home", false) and h.get("split", false) and h.get("chest", false) and Artifacts.has("plumb"))
+			var ring: bool = Sill.broken() or h.get("home", false) and Artifacts.has("plumb")      # (one of them gone: it never opens)
+			return not (ring and h.get("split", false) and h.get("chest", false))
 		"marsh": return ReedNight.state() == "done" and ReedNight._d().lowen == ""
 		"crag": return GaleSecrets.hidden()
 		"rime": return RimeSecrets.hidden()

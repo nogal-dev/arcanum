@@ -31,7 +31,8 @@ func _at(q: Array) -> void:
 func _t_place() -> void:
 	await _night("boat")
 	t.check(ReedNight.mode() == "night" and Sight.night, "it is night")
-	t.check(Run.E.size() == ReedData.WATCH.size(), "seven of them (%d)" % Run.E.size())
+	var them := Run.E.filter(func(e): return e.camp == ReedData.CAMP).size()
+	t.check(them == ReedData.WATCH.size(), "seven of them (%d)" % them)
 	t.check(ReedNight.still("tied").size() == 2, "two tied")
 	for e in Run.E: t.check(not main.world.zone.bad_step(e.position, e.r) and not Tide.deep(main.world.zone, e.position), "%s stands on something" % e.role)
 	for k in ReedNight.w.who: t.check(not main.world.zone.bad_step(k.m.position, 12) and not Tide.deep(main.world.zone, k.m.position), "%s too" % k.id)
@@ -76,7 +77,7 @@ func _t_steps() -> void:
 
 func _t_free() -> void:
 	await _night("boat")
-	for e in Run.E: e.wits.far = 0.0
+	for e in Run.E: if not e.wits.is_empty(): e.wits.far = 0.0
 	await _at([45.0, 114.6])
 	await t.step(2)
 	t.check(Run.talk_to.begins_with("reeds:untie"), "you can untie them (%s)" % Run.talk_to)
@@ -110,7 +111,9 @@ func _t_free() -> void:
 	Run.fade = 0
 	await t.step(60)
 	await t.shot("reeds-safe.png")
+	Save.d.quests.c_rope = {"state": "active", "n": 0, "chief": true}
 	ReedNight.dawn()
+	t.check(Guild.contract_state("c_rope") == "ready", "their chief tied up that night is the Order's")
 	await t.step(6)
 	t.check(ReedNight.state() == "tell" and ReedNight._d().end == "quiet" and Sinking._d().marl, "quiet, and Marl is home (%s)" % ReedNight._d().end)
 	t.check(Bandits.broken("marsh"), "the camp is empty")
@@ -280,7 +283,7 @@ func _t_lowen() -> void:
 
 func _t_creek() -> void:
 	await _night("boat")
-	for e in Run.E: e.wits.far = 0.0
+	for e in Run.E: if not e.wits.is_empty(): e.wits.far = 0.0
 	Run.P.iframes = 0.0
 	for i in 60:
 		main.world.test_input = {"move": _aim(Tide.w.boats[0].p)}
@@ -308,7 +311,8 @@ func _t_few() -> void:
 	t.check(ReedNight.due() and not Quests.talk("sanna", func(): pass, func(): pass).is_empty(), "Sanna calls you")
 	ReedNight.dusk()
 	await t.step(6)
-	t.check(Run.E.size() == 4, "only four came back (%d)" % Run.E.size())
+	var them := Run.E.filter(func(e): return e.camp == ReedData.CAMP).size()
+	t.check(them == 4, "only four came back (%d)" % them)
 	Run.P.hp = 0
 	await t.step(5)
 	await _until(func(): return Run.mode == "play" and Run.P.hp > 0, 600)

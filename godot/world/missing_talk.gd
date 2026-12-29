@@ -106,7 +106,10 @@ static func _after(id: String, n: Dictionary, d: Dictionary, close: Callable, re
 	if end in ["alive", "dead"]:
 		var said: Dictionary = W.AFTER[end]
 		if id == "ragna": return Quests._say(n, DropTalk._pick("miss_ra", W.R_AFTER), bye)
-		return Quests._say(n, DropTalk._pick("miss_" + end + id, said[id]), bye) if said.has(id) else {}
+		if not said.has(id): return {}
+		var lines: Array = said[id].duplicate()
+		if id == "leif" and end == "alive" and Thaw.end() == "dead": lines[0] = W.L_AFTER_ONE
+		return Quests._say(n, DropTalk._pick("miss_" + end + id, lines), bye)
 	match id:
 		"ragna": return Quests._say(n, DropTalk._pick("miss_rs", W.R_AFTER_SOLD if end == "sold" else W.R_AFTER_LET), bye)
 		"sunniva":

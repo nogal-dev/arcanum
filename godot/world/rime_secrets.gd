@@ -516,7 +516,7 @@ static func _halla(d: Dictionary, reopen: Callable) -> Dictionary:
 		Run.dialog_next = f.call()
 		reopen.call()}
 	var alive := func() -> Array:
-		if s.father or Drop.told() not in ["all", "some"]: return [bye]
+		if s.father or Drop.told() not in ["all", "some", "late"]: return [bye]
 		return [then.call(W.Q_ALIVE, func():
 			s.father = true
 			People.add("halla", "rime_father")

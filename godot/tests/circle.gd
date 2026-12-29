@@ -4,7 +4,7 @@ extends RefCounted
 ## Warlock's contracts.
 ## Run one part alone: node tools/godot/test.mjs circle <part>
 
-const PARTS := ["way", "contact", "cultist", "join", "one", "work", "debt", "look"]
+const PARTS := ["way", "contact", "cultist", "join", "one", "work", "ashes", "debt", "look"]
 const CAMP := Vector2(1411, 3331)
 const DARK := {"karma": -25.0}
 const MEMBER := {"karma": -25.0, "guild": {"id": "ash", "rank": 0}}
@@ -149,12 +149,29 @@ func _work() -> void:
 	t.check(Guild.contract_on("a_fear") != feared, "a name to fear: done only where a place fears you")
 
 
+## What you razed before he asked counts too.
+func _ashes() -> void:
+	await t.from_save("bandits", "ash1", Vector2(432, 560), MEMBER.merged({"razed": 1}, true))
+	Quests.talk("warlock", none, none).options[0].fn.call()
+	Quests.talk("warlock", none, none).options[0].fn.call()
+	t.check(Guild.contract_state("a_ashes") == "ready", "done as soon as you take it")
+	t.check(Quests.talk("warlock", none, none).text == tr(AshData.WORK_DONE), "and he pays")
+
+
 func _debt() -> void:
 	await t.from_save("bandits", "quarry", CAMP + Vector2(-260, 0), MEMBER.merged({"quests": {"a_debt": {"state": "active", "n": 0}}}, true))
 	var camp := Run.E.filter(func(e): return e.camp != "")
 	for e in camp: e.hp = 0
 	await t.step(3)
 	t.check(Guild.contract_state("a_debt") == "ready", "the quarry camp broken, its chief finished: the debt is paid")
+	await t.from_save("bandits", "quarry", CAMP + Vector2(-260, 0), MEMBER.merged({"quests": {"a_debt": {"state": "active", "n": 0}}}, true))
+	var chief: Enemy = Run.E.filter(func(e): return e.camp == "quarry" and e.def.id == "chief")[0]
+	chief.yielded = "tied"
+	Guild.on_bound(chief)
+	Combat.enemy_died(chief)
+	for e in Run.E.filter(func(e): return e.camp == "quarry" and e != chief): e.hp = 0
+	await t.step(3)
+	t.check(Bandits.broken("quarry") and Guild.contract_on("a_debt"), "tied up instead: it doesn't count")
 
 
 func _look() -> void:

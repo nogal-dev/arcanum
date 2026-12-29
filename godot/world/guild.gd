@@ -148,6 +148,17 @@ static func _rope() -> Dictionary: return Save.d.quests.get("c_rope", {})
 
 static func on_bound(e: Enemy) -> void:
 	if e.def.id == "chief" and contract_on("c_rope"): _rope().chief = true
+	_unpaid(e)
+
+
+## The Circle wants this chief dead by your hand: tied up or let go, the camp has to wait until it comes back.
+static func _unpaid(e: Enemy) -> void:
+	if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt"): Run.toast(T(AshData.DEBT_FAIL), Color("#c97060"))
+
+
+## The night in the reeds begins, or is over with the camp still standing: nothing done there counts for c_rope.
+static func rope_clear() -> void:
+	if contract_on("c_rope"): _rope().merge({"chief": false, "failed": false}, true)
 
 
 ## Finishing one who yielded spoils this camp for the contract (another camp, or this one when it comes back, will do).
@@ -169,7 +180,7 @@ static func on_camp_broken(camp := "") -> void:
 
 
 static func on_death(e: Enemy) -> void:
-	if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt"): Save.d.quests.a_debt.chief = true
+	if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and e.yielded != "tied" and contract_on("a_debt"): Save.d.quests.a_debt.chief = true
 	if e.def.id == "chief" and e.camp != "" and e.yielded != "tied" and contract_on("c_rope"): rope_fail()
 	if e.contract != "" and contract_on(e.contract):
 		if not Run.E.any(func(o): return o != e and o.contract == e.contract and o.hp > 0): complete(e.contract)
@@ -215,6 +226,12 @@ static func leave() -> void:
 static func on_trouble_razed() -> void: complete("a_ashes")
 
 
+## What you razed before being asked counts too. (With all six saved it can't be done: docs/torres.md has the contract that
+## takes its place, a trouble you start yourself.)
+static func ashes_check() -> void:
+	if int(Save.d.get("razed", 0)) > 0: complete("a_ashes")
+
+
 ## A place that fears you (a_fear): checked as you go from place to place and when you speak to the Warlock.
 static func fear_check() -> void:
 	if not contract_on("a_fear"): return
@@ -226,6 +243,7 @@ static func fear_check() -> void:
 
 ## A spared cultist tells you of the hidden way (once).
 static func on_spared(e: Enemy) -> void:
+	_unpaid(e)
 	if e.def.id != "cultist" or way_known(): return
 	e.say(T(AshData.CULTIST_HINT))
 	know_way()
@@ -373,7 +391,9 @@ static func _giver(id: String, n: Dictionary, close: Callable, reopen: Callable)
 	var d := Save.d
 	var g = D(id)
 	if not member(id): return Quests._say(n, T(g.NOT_MEMBER), [{"label": T("Farewell"), "fn": close}])
-	if id == "ash": fear_check()
+	if id == "ash":
+		fear_check()
+		ashes_check()
 	var rd := Quests.ready(g.GIVER)
 	if not rd.is_empty():
 		var q: Dictionary = rd[0]
@@ -406,7 +426,9 @@ static func _giver(id: String, n: Dictionary, close: Callable, reopen: Callable)
 					if d.pinned.size() < 3 and not d.pinned.has(q.id): d.pinned.append(q.id)
 					Run.toast(T("New quest: {name}.").format({"name": T(q.name)}), Color("#ffd76a"))
 					Save.save()
-					if id == "ash": fear_check()
+					if id == "ash":
+						fear_check()
+						ashes_check()
 					close.call()},
 				{"label": T("Not now"), "fn": close}])
 			reopen.call()})

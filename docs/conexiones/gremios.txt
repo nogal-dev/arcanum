@@ -46,7 +46,7 @@ da: persona:master
 final done: el jefe queda atado para los guardias y el campamento, roto.
 > criatura:chief | si lo atas y cae el campamento | cumplido; si lo matas o lo rematas, ese campamento ya no vale y toca otro | world/guild.gd ~ if st.get("chief", false) and not st.get("failed", false): complete("c_rope")
 > sitio:campamento-cantera | siempre | vale este | data/bandit_data.gd ~ "quarry": {"id": "quarry", "name": "The quarry camp"
-> sitio:campamento-juncos | siempre | vale este, pero no la noche de los juncos (mision:reeds): allí atar al jefe no cuenta | world/bandits.gd ~ if gone.camp == ReedData.CAMP: return ReedNight.out(gone)
+> sitio:campamento-juncos | siempre | vale este, y también la noche de los juncos (mision:reeds) si esa noche se vacía | world/reed_night.gd ~ Guild.on_camp_broken(ReedData.CAMP)
 > sitio:orden-solana | al cobrar | cuenta para el rango y da karma bueno | data/guild_data.gd ~ const CONTRACT_KARMA := 2.0
 
 [mision:c_pack] La manada de la Loma
@@ -135,7 +135,7 @@ sitio: zona:ash2
 [mision:a_ashes] Cenizas
 estado: hecha
 codigo: general
-que: Dejar caer uno de los seis apuros por tu mano, con más daño que ayuda. Cada apuro pasa una sola vez: si ya no queda ninguno, no se puede cumplir.
+que: Dejar caer uno de los seis apuros por tu mano, con más daño que ayuda. Vale también si ya habías arrasado uno antes. Cada apuro salvado no vuelve: con los seis salvados no se puede cumplir, y lo que lo cambia está aprobado en docs/torres.md.
 da: persona:warlock
 final done: el apuro acaba arrasado.
 > problema:farmfire | si lo arrasas con el encargo cogido | cumplido | world/troubles.gd ~ Guild.on_trouble_razed()
@@ -153,7 +153,7 @@ que: Los forajidos de la cantera cogieron dinero del Círculo y no pagaron. Hay 
 da: persona:warlock
 final done: cae el jefe y el campamento queda roto.
 > sitio:campamento-cantera | si cae el jefe y luego el resto | cumplido; si el campamento ya estaba roto, hay que esperar a que vuelva | world/guild.gd ~ if camp == AshData.DEBT_CAMP and contract_on("a_debt")
-> criatura:chief | el de la cantera | tiene que caer; atarlo también cuenta, aunque el encargo pide rematarlo | world/guild.gd ~ if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt")
+> criatura:chief | el de la cantera | tiene que morir; atado o suelto no cuenta, y hay que esperar a que vuelva el campamento | world/guild.gd ~ if e.def.id == "chief" and e.camp == AshData.DEBT_CAMP and contract_on("a_debt")
 > sitio:circulo-ceniza | al cobrar | cuenta para el rango y da karma malo | data/guild_ash_data.gd ~ const CONTRACT_KARMA := -2.0
 
 [mision:a_fear] Un nombre que temer

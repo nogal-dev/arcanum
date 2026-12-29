@@ -150,6 +150,7 @@ static func talk(n: Dictionary, close: Callable, reopen: Callable) -> Dictionary
 	if d.gerda == "":
 		d.gerda = "met"
 		return Quests._say(n, tt(SigneWords.G_FIRST), bye)
+	if Sill.broken() and Sill.state() in ["laid", "done"] and Run.rand() < .5: return Quests._say(n, QuarryTalk._one(SillWords.AFTER.quiet.gerda), bye)
 	if d.gerda == "met" and Run.rand() < .6: return Quests._say(n, tt(SigneWords.G_FIRST), bye)
 	return Quests._say(n, QuarryTalk._one(SigneWords.G_LINES), QuarryTalk._bye(close))
 

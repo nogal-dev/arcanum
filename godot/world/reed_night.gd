@@ -60,6 +60,7 @@ static func _night() -> void:
 	Run.people.wystan.at = sq(ReedData.WYSTAN)
 	Sight.night = true
 	Sight.lamps = lamps
+	Guild.rope_clear()
 	Night.faint = glimmers
 	Night.lay(w.zone)
 	Tide.set_high(false)
@@ -532,6 +533,8 @@ static func dawn() -> void:
 		var camps: Dictionary = Save.d.get("camps", {})
 		camps[ReedData.ZONE] = Save.d.played
 		Save.d.camps = camps
+		Guild.on_camp_broken(ReedData.CAMP)
+	Guild.rope_clear()
 	for id in got: People.add(id, "reeds_" + got[id])
 	People.add("sanna", "reeds_" + ("burnt" if got.values().has("burnt") else d.end))
 	Save.d.quests[ReedData.QUEST].state = "ready"

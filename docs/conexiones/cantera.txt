@@ -115,6 +115,7 @@ final cut: lo cortas con Jory, y lleva su marca.
 final cracked: mandas la rajada tapada con polvo. A los días se parte.
 final found: uno de los numerados. Si no era el sano, también se parte.
 final quiet: te llevas un Quieto. Se mueve un palmo cada vez que vuelves y la puerta ya no cierra.
+> mision:hermit | si te llevas un Quieto | la caracola deja de contar el secreto del corro, que ya no se abre | world/hermit.gd ~ var ring: bool = Sill.broken()
 > zona:capgate | al mandarlo | queda en la puerta oeste | world/sill.gd ~ if zone.id == SillData.GATE: return live._lay_gate(zone)
 > persona:gate_sergeant | si se parte | pierdes nombre en la capital: ella había respondido por la piedra | world/sill.gd ~ People.add("gate_sergeant", "sill_broke")
 > persona:carter | con uno de los numerados | Rusk reconoce el número | world/sill_talk.gd ~ People.add("carter", "sill_number")
