@@ -131,8 +131,32 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 **Según el final:** si la ciudad se instala lejos, ya no cae nada: quedan pocas urracas, los caracoles se van con la ciudad, y un solo quitapiedras limpia el camino estrecho de los convoyes. Si el túnel se hunde con ella dentro, **los quitapiedras siguen limpiando los surcos para una ciudad que no va a volver.**
 
-## Cómo queda después
+## Cómo queda después (propuesta de Claude, 29 de diciembre)
 
-- **La ciudad se instala lejos:** pasan solo convoyes, por un camino estrecho. La hierba tapa los surcos, Gerda trae las ovejas y el chatarrero tiene su casa.
-- **Cambia la ruta a medias:** depende de si llevaste a la reunión a los de la cantera o a tu pueblo.
-- **La catástrofe:** el túnel viejo se hunde con ella dentro. La boca queda tapada, y en las casetas no hay nadie.
+Los tres finales de la misión grande de la ciudad (`ciudades.md`), vistos desde aquí. Lo dibuja `tools/planos/zonas/rodadas_despues.py`.
+
+![Los tres finales](zonas/rodadas-despues.jpg)
+
+### Se instala lejos
+- **Pasa por última vez,** de un túnel al otro, y no vuelve. Primero queda el barro; a los pocos días asoma la hierba, y al tiempo los surcos son dos cunetas verdes con charcas.
+- **Los convoyes** van por un camino estrecho en medio de la franja y paran en el muelle, o junto a su hueco si la ciudad se lo comió. Te puedes subir.
+- **Los túneles se cruzan a pie,** por una puerta pequeña cortada en la grande.
+- **Los dos guardas** se quedan. Con tan poco que vigilar comparten una sola caseta, y ya se hablan: discuten todo el día.
+- **Gerda** encuentra el rebaño de su abuela y levanta una caseta al lado de la granja. Lo aplastado no lo toca.
+- **El chatarrero** ya no recibe nada nuevo. Con lo que hay tiene para muchos años de hierro, así que a tu pueblo le sigue llegando.
+
+### Cambia la ruta a medias
+Cambia lo que pidan los que llevaste a la reunión:
+- **Si fueron los de tu pueblo o los del camino de la piedra:** deja de usar el túnel nuevo. Entonces vuelve a entrar y salir por el viejo, como antes, y **el apartadero se pone otra vez en marcha:** los tornos tiran de los hornos, de uno en uno, hasta la otra punta. Se queda más días, y se pierde la hierba que había vuelto. Tu pueblo ya no tiembla. A cambio, Tierra la aguanta dos veces por vuelta, y Gerda no vuelve por aquí.
+- **Si fueron los de la cantera:** no le da más bocados al monte y paga la piedra. Lo demás sigue igual.
+- **Si fueron todos ellos,** las dos cosas. **Si no fue nadie de aquí,** el valle no cambia.
+- **El chatarrero** está encantado: con tanta gente parada, vende más que nunca. Lo dice sin mirarte mucho.
+
+### Se hunde con el túnel
+- **La boca vieja está tapada,** y del monte sigue saliendo humo por las grietas: dentro quedan hornos encendidos.
+- **Los canteros abrieron un agujero** por donde cabe una persona. Saben sacar gente de debajo de una piedra, y vinieron hasta los que la odiaban. Si no quedan canteros, lo abren desde dentro, y salen menos.
+- **Los que salieron acampan en la franja,** bajo planchas del casco y toldos del mercado. No se alejan de la boca: esperan a los demás. Al tiempo quedan menos tiendas.
+- **La puerta del túnel, caída en el suelo,** tiene rayados los nombres de los que faltan. Si encontraste los tres del agujero ciego, puedes decirlos, y alguien los pone los primeros.
+- **En las casetas no hay nadie.** Los dos guardas entraron juntos a sacar gente. Es lo único que hicieron a la vez, y no salieron.
+- **El túnel nuevo se queda abierto y vacío.** Por él se llega andando al otro lado del monte, sobre las huellas de una ciudad que no va a volver.
+- **El chatarrero** no toca nada de lo que ha salido por ese agujero.
