@@ -73,16 +73,6 @@ Dibujo: `zonas/anillo-junto.jpg` (y dentro del continente, `mundo-con-dibujos.jp
 
 **Aprobado (dueño, 27 de diciembre): si se puede llegar, hay algo.** No quiere un continente por el que se pueda ir a todas partes y esté vacío. En unos sitios más y en otros menos: la casa abandonada de alguien, un ermitaño, la ruina de un castillo pequeño, la cueva de unos animales, un atajo. Vale para todo el mapa, no solo para las alturas. Lo de planear y volar está en `volar.md`.
 
-**Tres clases de pared, que se distingan a la vista** (de Claude, bien recibido):
-
-| Pared | Cómo se ve | Se sube |
-|---|---|---|
-| Escalón | Un nivel, con el borde claro y hierba arriba | Cuando aprendas a subir |
-| Pared | Dos o tres niveles | Con mucha maestría, o por un camino que hay que encontrar |
-| Límite | Muy alta y oscura, sin escalones, con nieve o nubes arriba | Nunca |
-
-- **Si se puede subir, arriba hay algo:** un secreto, un atajo, un mirador, otra manera de entrar en un sitio. Si no hay nada, se dibuja como límite.
-- **Los límites no se dibujan como escalones,** que es lo que engaña hoy en la ceniza.
 - **Pelear desde arriba** ya da un 15 % más de daño y alcance por nivel. Las criaturas que no llegan a ti tendrán que apartarse o cubrirse, o será un abuso.
 - **Las cinco zonas de paso nacen con alturas de verdad.** Las hechas, cuando se les toquen los bordes. La primera, la ladera norte de la ceniza: con cabras arriba, y sin poder cruzar la sierra, que es parte de su historia.
 

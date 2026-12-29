@@ -1,0 +1,87 @@
+---
+name: disenar-mapas
+description: Cómo diseñar y dibujar en Arcanum un plano de zona, un pueblo, una mazmorra o el mapa del mundo - que cuente una historia, que case con las zonas de al lado (caminos, ríos, montañas, alturas, colores), que tenga el tamaño y el sentido que toca, y cómo se enseña al dueño. Úsala al empezar cualquier plano o mapa, o al cambiar uno. Para criaturas y piezas sueltas, pedir-al-cartografo.
+---
+
+# Planos y mapas
+
+Léela una vez, al empezar. Antes de enseñarlo, repasa solo la lista del final.
+
+**Los mapas sí se dibujan aquí,** y el dueño decide mejor viéndolos: un plano con números desde el primer mensaje, con poco texto al lado.
+
+## Antes de dibujar
+
+1. **Dónde cae:** `docs/mundo.md` (zonas, lindes, qué elemento), `docs/zonas/anillo-junto.jpg` y `docs/mundo-con-dibujos.jpg`.
+2. **Las vecinas:** sus documentos y sus planos. Apunta por qué casilla de cada borde sale cada camino, río, pared y costa.
+3. **Lo que el juego ya cuenta de ese sitio:** diálogos, rumores, bestiario, `node tools/conexiones.mjs <nombre>`.
+
+## Pensar el sitio
+
+1. **La historia primero:** de qué vivía, qué pasó, qué queda. La forma sale de ahí, no de un rectángulo con un camino. Cada zona se recorre de una manera distinta.
+2. **Primero la escena, luego el sitio donde va.** Nunca poner algo porque queda un hueco o porque ahí acaba un camino.
+3. **Todo ramal lleva a algo con nombre:** un sitio, una persona, un secreto, una vista. Nunca a un claro con criaturas y ya.
+4. **Si se puede llegar, hay algo,** también en las alturas. Si no hay nada, se dibuja como límite.
+5. **El peligro tiene motivo:** por qué hay criaturas ahí y por qué no llegan al pueblo. Se ponen por manadas, lejos de donde vive o acampa gente.
+6. **Hay vuelta:** un atajo que se abre desde el fondo.
+7. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
+8. **Secretos con verbos distintos:** conjurar, saltar, mover, seguir un rastro. El premio no se alcanza sin resolverlos.
+9. **El mundo cambia:** cómo queda después de cada final, y qué se nota en las zonas vecinas.
+10. **Al menos una vista de frente** donde tenga sentido (`docs/vista-de-frente.md`), y un campo para los viajeros junto al camino: una franja larga para unos cinco carros, no un círculo.
+
+Una zona de paso no lleva misión principal: un sitio propio, un par de secundarias y un secreto.
+
+## Tamaños
+
+- **Se mide en casillas.** Andando se hacen unas cuatro por segundo: 200 casillas son 50 segundos en línea recta.
+- **Zonas:** entre 130 y 250 de lado. De tamaños distintos, y las que se tocan comparten bien el borde. Las de paso, 100 a 190.
+- **Camino,** 2 de ancho; sendero, 1,2 a 1,8. Casa corriente, unas 6 × 5. Lo que tenga que caber (una ciudad que anda, cinco carros) se dibuja a su tamaño dentro del plano, para ver que cabe y que gira.
+- **Las mazmorras, lejos del pueblo.** Solo la capital es enorme; las demás ciudades, un tercio o menos.
+
+## Que case con las vecinas
+
+**Lo que toca un borde sigue al otro lado,** en la misma casilla, con la misma altura y el mismo color.
+
+- **Caminos:** misma casilla y mismo ancho. Todo camino del borde tiene su continuación.
+- **Ríos:** nacen en un sitio alto, bajan, y acaban en un mar, un lago o un pantano. Nunca se cortan. Un río no sube ni pasa por encima de un camino sin puente. La lava puede salir de la tierra, pero se dibuja por dónde sale y dónde acaba.
+- **Montañas:** si una zona tiene montaña en una esquina, la vecina también. Entre cuatro mapas no queda un hueco que no sea de nadie.
+- **Alturas:** el mismo nivel a los dos lados. Suben y bajan poco a poco, y se escribe qué nivel es.
+- **Suelo:** el elemento se va notando poco a poco cerca de la linde (escarcha en la hierba, ceniza en las hojas). Nada de nieve que se corta en una línea recta.
+- **Lo ya construido manda.** La zona nueva se adapta; a la hecha, como mucho se le retoca el borde, y se apunta en `docs/costuras.md` lo que falta.
+
+**Tres clases de pared, que se distingan a la vista:**
+
+| Pared | Cómo se ve | Se sube |
+|---|---|---|
+| Escalón | Un nivel, borde claro y hierba arriba | Cuando aprendas a subir |
+| Pared | Dos o tres niveles | Con mucha maestría, o por un camino que hay que encontrar |
+| Límite | Muy alta y oscura, sin escalones | Nunca |
+
+## Dibujarlo
+
+Los programas están en `tools/planos/`, y se lanzan desde la raíz:
+
+- **`zonas/`:** el de cada zona ya dibujada. Para una nueva se copia el más parecido y se guarda ahí, nunca en una carpeta temporal. El más completo es `rodadas.py`: su variable `CLEAN` saca el plano sin números ni marco, y `fort.py` es la ciudad que pone encima.
+- **`zonas.json`:** la caja de cada zona, en casillas desde la esquina de Hollowmere. La nueva se añade ahí y en la tabla de `docs/costuras.md`.
+- **`anillo.py meter "<zona>" plano.png`:** la mete en el mapa junto. El plano va limpio: sin marco, números ni rótulos.
+- **`anillo.py bordes "<zona>"`:** saca sus cuatro bordes de cerca, con las casillas numeradas.
+- **`anillo.py rotular`** rehace `anillo-junto.jpg`, y **`mundo.py`**, el del continente.
+
+**Cómo se ve un plano:** ocho píxeles por casilla; título arriba; círculos rojos numerados y a la derecha su nombre con una línea; en cada borde, un cartelito con adónde va; puntos rojos pequeños para las criaturas. Los números no tapan lo que señalan. Entre sitios que cambian, dos planos al lado: antes y después, o uno por final.
+
+Si hay opciones, todas en una lámina, cada una con su nombre y su dibujo.
+
+## Enseñarlo
+
+Se mandan dos imágenes: **el plano de la zona y el mapa entero con ella puesta.** En el chat, qué es el sitio, lo que se hace en él y lo que hay que decidir. Con el sí: su documento, `mundo.md` si cambia el reparto, y su ficha en las conexiones. Las piezas que falten se piden después.
+
+## Antes de enseñarlo
+
+- [ ] Los cuatro bordes mirados de cerca con `bordes`: caminos, ríos, paredes, alturas y colores siguen.
+- [ ] Se llega andando a todo lo que tiene número, y nada importante está detrás de un límite.
+- [ ] Cada camino lleva a algo, y cada sitio tiene algo que hacer.
+- [ ] Alguien habría puesto cada cosa ahí: agua cerca del pueblo, trabajo pesado en llano, camino para quien vive arriba (`sentido-comun`).
+- [ ] Lo grande cabe y pasa por donde dice que pasa.
+- [ ] Los números y rótulos se leen en un móvil y no tapan nada.
+- [ ] Van las dos imágenes.
+
+Si el dueño corrige algo que valga para más mapas, se cambia aquí, y no se apunta en ningún otro sitio.

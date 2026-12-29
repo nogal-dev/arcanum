@@ -47,7 +47,7 @@ Secundarias; la grande es la de la ciudad.
 
 ## Criaturas (de Claude, por aprobar)
 
-Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14).
+Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
 | Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
 |---|---|---|---|---|---|
@@ -59,13 +59,13 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 ### Urraca de tuercas
 - **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico o en las patas, una tuerca del tamaño de un puño.
-- **Ataque:** coge una tuerca del suelo, sube, la aguanta un momento y la suelta de una sacudida hacia ti. La tuerca se queda en el suelo.
+- **Ataque:** coge una tuerca del suelo, sube, la aguanta 0,7 segundos con las alas abiertas y la suelta de una sacudida hacia ti. La tuerca se queda en el suelo.
 - **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por otra. Ese es tu momento.
-- **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento.
+- **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento. La tuerca, aparte. Dos o tres versiones, con las chapas en sitios distintos, porque van en grupo.
 
 ### Tejón de plancha
 - **Aspecto:** un tejón ancho y bajo, con su cara de rayas blancas y negras. Lleva a la espalda una plancha curva y oxidada, con remaches y un borde doblado, sujeta por los años que lleva durmiendo debajo. Uñas largas, llenas de tierra.
-- **Ataque:** se pone de pie, coge la plancha con las dos patas y la planta delante. Aguanta así dos segundos: lo que le tires de frente no le hace nada. Luego carga con ella y te empuja.
+- **Ataque:** se pone de pie, coge la plancha con las dos patas y la planta delante. Aguanta así dos segundos: lo que le tires de frente no le hace nada. Luego rasca el suelo 0,6 segundos y carga con ella: tres casillas en línea recta, y te empuja.
 - **Cómo se pelea:** por los lados o por detrás. El rayo pasa por el hierro y le da igual. Si le esquivas la carga, se queda a cuatro patas con la plancha encima de la cabeza, sin ver, un segundo y medio.
 - **Posturas:** a cuatro patas, de pie con la plancha delante, cargando, y con la plancha en la cabeza. La plancha, en pieza aparte.
 
@@ -77,15 +77,15 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 ### Caracol de caldera
 - **Aspecto:** un caracol gris rosado y húmedo que vive en un trozo de caldera: una bola de cobre verdoso con remaches, una válvula arriba y un tubo doblado que asoma por encima de la cabeza. Deja un rastro mojado que humea.
-- **Ataque:** se para, la válvula tiembla y silba, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti.
+- **Ataque:** se para, la válvula tiembla y silba durante un segundo, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti.
 - **Cómo se pelea:** gira más despacio de lo que tú andas, así que le das la vuelta. Cada chorro lo deja vacío, y tiene que volver a beber a un charco. Si le hielas el charco, no hay más.
 - **Avisa de la ciudad:** nota el temblor antes que nadie y, como es lento, sale antes. **Si ves a los caracoles irse de los surcos, viene la ciudad,** y aún no ha sonado la campana.
-- **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo.
+- **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo. La válvula, aparte. Dos calderas distintas.
 
 ### Quitapiedras
 - **Aspecto:** una máquina de la ciudad, no un animal. Una cuña de hierro como la de delante de una locomotora, con dientes abajo, montada en dos orugas pequeñas. Encima, un cuerpo de barril con remaches y un solo farol amarillo que gira para mirar. Abollada y con barro. Sin brazos ni cara.
 - **Qué hace ahí:** le limpia los surcos a la ciudad. Empuja fuera todo lo que encuentra: chatarra, criaturas y a ti. **Si sales de la franja, te deja en paz** y sigue con lo suyo.
-- **Ataque:** baja la cuña, los dientes se clavan y empuja de golpe: una ola de tierra y hierros en abanico, que te arrastra hacia el borde.
+- **Ataque:** baja la cuña, los dientes se clavan (un segundo, con el farol fijo en ti) y empuja de golpe: una ola de tierra y hierros en abanico, que te arrastra hacia el borde.
 - **Cómo se pelea:** la cuña lo tapa por delante. Por detrás lleva la caldera a la vista. Gira despacio.
 - **Posturas:** andando, cuña abajo, el empujón, parada con el farol apagado. Farol y orugas, en piezas aparte.
 

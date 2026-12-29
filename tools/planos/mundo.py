@@ -1,0 +1,95 @@
+# The whole continent with every zone drawn on it: python tools/planos/mundo.py (from the root). Writes docs/mundo-con-dibujos.jpg.
+# A new zone of the ring goes in Z and in NEW, and its name in the list of U().
+import sys,glob,re
+import numpy as np
+from PIL import Image,ImageDraw,ImageFont,ImageFilter
+Image.MAX_IMAGE_PIXELS=None
+sc='tools/planos/base'; K=1.6; G=1.6; SQ=1.5*K; M='godot/assets/maps/'
+F=lambda z: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',int(z*K))
+im=Image.open(sc+'/base.png').convert('RGB'); im=im.resize((int(1800*K*G),)*2,Image.LANCZOS)
+def whole(z): return Image.open(f'{sc}/full-{z}.png').convert('RGB')
+def marsh():
+    a=whole('marsh'); g=np.asarray(Image.open(M+'marsh/ground.png').convert('RGB').resize(a.size,Image.BILINEAR))[...,0].astype(float)
+    d=.34-np.interp(g,[0,27,227,255],[-1.4,-.1,.62,1.2]); A=np.asarray(a).astype(float)
+    kn=[0,.12,.45,1,1.7]; col=np.stack([np.interp(d,kn,[(.47,.36,.25,.165,.11)[i] for i in range(5)]),np.interp(d,kn,(.71,.63,.52,.415,.31)),np.interp(d,kn,(.69,.64,.60,.54,.455))],-1)*255
+    al=np.where(d>0,np.interp(d,kn,(.4,.62,.86,.96,.96)),0)[...,None]; a=Image.fromarray((A*(1-al)+col*al).astype('uint8'))
+    for f in glob.glob(M+'marsh/over/*.webp'):
+        i,j=map(int,re.search(r'(\d+)-(\d+)\.webp$',f).groups()); q=Image.open(f).convert('RGBA'); q=q.resize((280,304),Image.LANCZOS); a.paste(q,(i*280,j*304),q)
+    return a
+def crop(f,b): return Image.open(f).convert('RGB').crop(b)
+def paste(q,cx,cy,w,h,edge=5,line=(60,42,28)):
+    w,h=int(w*SQ),int(h*SQ); q=q.resize((w,h),Image.LANCZOS); x,y=int(cx*K-w/2),int(cy*K-h/2)
+    m=Image.new('L',(w,h)); ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],int(9*K),fill=255)
+    im.paste(q,(x,y),m); ImageDraw.Draw(im).rounded_rectangle([x,y,x+w,y+h],int(9*K),outline=line,width=edge)
+# --- the capital: both quarters over the round of its whole hill
+cx,cy=858*G,452*G
+R=136*SQ; X,Y=cx*K,cy*K
+lay=Image.new('RGB',im.size); m=Image.new('L',im.size); d=ImageDraw.Draw(im)
+d.ellipse([X-R,Y-R,X+R,Y+R],fill=(196,184,160),outline=(60,42,28),width=8)
+for r in (117,88,69,53,30): d.ellipse([X-r*SQ,Y-r*SQ,X+r*SQ,Y+r*SQ],outline=(150,136,112),width=5)
+for n,ox,oy,w,h in (('capgate',148,67,116,134),('workshops',118,-11,128,128)):
+    q=Image.open(f'{M}{n}.webp').convert('RGB').resize((int(w*SQ),int(h*SQ)),Image.LANCZOS); p=(int(X-ox*SQ),int(Y-oy*SQ)); lay.paste(q,p); m.paste(255,(p[0],p[1],p[0]+q.width,p[1]+q.height))
+c=Image.new('L',im.size); ImageDraw.Draw(c).ellipse([X-R,Y-R,X+R,Y+R],fill=255)
+from PIL import ImageChops
+im.paste(lay,(0,0),ImageChops.multiply(c,m)); d=ImageDraw.Draw(im); d.ellipse([X-R,Y-R,X+R,Y+R],outline=(60,42,28),width=8)
+PLAN=(250,236,200)
+paste(crop('docs/zonas/alto-plano.png',(42,102,1800,1380)),cx-136*1.5-165,cy+20,220,160,8,PLAN)
+hx,hy=573*G,1126*G; jt=Image.open(sc+'/anillo.webp').convert('RGB')
+sea=im.getpixel((int(1000*G*K),int(1560*G*K))); print('sea',sea)
+at=lambda x,y:((hx+(x-90)*1.5)*K,(hy+(y-64)*1.5)*K)
+from PIL import ImageChops as IC
+bay=[(205,190),(232,176),(300,190),(380,220),(560,250),(760,700),(372,690),(345,660),(300,610),(255,560),(212,524),(205,418)]
+m=Image.new('L',im.size); ImageDraw.Draw(m).polygon([at(*q) for q in bay],fill=255); m=m.filter(ImageFilter.GaussianBlur(26)).point(lambda v:255 if v>127 else 0)
+land=Image.new('L',im.size); big=m.resize((im.width//4,im.height//4)).filter(ImageFilter.MaxFilter(9)).resize(im.size)
+A=np.asarray(im).astype(int); issea=(abs(A-np.array(sea)).sum(-1)<14)
+im.paste((112,160,184),(0,0),IC.subtract(big,Image.fromarray((issea*255).astype('uint8')))); im.paste(sea,(0,0),m)
+Z={'q':(0,-280,180,170),'c':(-270,-147,140,224),'a':(310,0,250,112),'m':(0,228,210,190),'r':(-382,77,200,144),'p':(0,-110,180,110),'u':(-130,-20,130,148),'b':(180,-10,130,138),'d':(0,128,210,100),'v':(-182,128,182,190),'h':(0,0,180,128),'g':(-182,77,52,51),'x':(0,418,210,250),'n':(180,-280,210,280)}
+NEW='pubdvhxn'
+e=ImageDraw.Draw(im); ice=im.getpixel(tuple(int(v) for v in at(-330,300))); print('ice',ice)
+e.polygon([at(*q) for q in ((-310,215),(-180,215),(-180,300),(5,300),(-3,352),(-45,350),(-120,385),(-250,385),(-262,330),(-310,250))],fill=ice); e.rectangle([*at(-184,75),*at(-128,130)],fill=(96,92,90))
+sh=Image.new('L',im.size); ds=ImageDraw.Draw(sh)
+for b in Z.values(): ds.rectangle([*at(b[0]-3,b[1]-3),*at(b[0]+b[2]+3,b[1]+b[3]+3)],fill=255)
+im.paste((60,42,28),(0,0),sh)
+for k,b in Z.items():
+    q=jt.crop(((b[0]+400)*5,(b[1]+300)*5,(b[0]+b[2]+400)*5,(b[1]+b[3]+300)*5)); a,c=at(b[0],b[1]),at(b[0]+b[2],b[1]+b[3]); im.paste(q.resize((round(c[0])-round(a[0]),round(c[1])-round(a[1])),Image.LANCZOS),(round(a[0]),round(a[1])))
+gm=Image.new('L',im.size); ImageDraw.Draw(gm).polygon([(int(a*K),int(b*K)) for a,b in ((1262,935),(1300,936),(1360,915),(1450,905),(1520,1000),(1500,1120),(1400,1178),(1262,1172))],fill=255); gm=gm.filter(ImageFilter.GaussianBlur(12)).point(lambda v:255 if v>127 else 0); 
+A=np.asarray(im).astype(int); lnd=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); gm=IC.multiply(gm,lnd.filter(ImageFilter.MaxFilter(15)))
+e2=gm.filter(ImageFilter.MaxFilter(17)); nb=Image.fromarray(((A[...,2]<A[...,0]+30)*255).astype('uint8')); im.paste((112,86,60),(0,0),IC.multiply(e2,nb)); im.paste((134,178,192),(0,0),gm); im.paste(sea,(0,0),gm.filter(ImageFilter.MinFilter(41)).filter(ImageFilter.GaussianBlur(8)))
+ce=Image.new('L',im.size); ImageDraw.Draw(ce).ellipse([X-R-6,Y-R-6,X+R+6,Y+R+6],fill=255); pm=Image.new('L',im.size); ImageDraw.Draw(pm).rectangle([2030,1440,2130,1484],fill=255); im.paste((216,207,152),(0,0),IC.subtract(IC.subtract(pm,gm),ce))
+Z['s']=(64,-550,270,270); NEW+='s'; q=Image.open(sc+'/cam0.png').convert('RGB'); a,c=at(64,-550),at(334,-280); q=q.resize((round(c[0]-a[0]),round(c[1]-a[1])),Image.LANCZOS)
+mm=Image.new('L',q.size,255); ImageDraw.Draw(mm).ellipse([X-R-a[0],Y-R-a[1],X+R-a[0],Y+R-a[1]],fill=0); im.paste(q,(round(a[0]),round(a[1])),mm)
+d=ImageDraw.Draw(im)
+d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.line([at(180,-280),at(180,-10)],fill=PLAN,width=4)
+for k in 'bpudvhxs': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
+r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
+paste(r,hx-170*1.5,hy-300*1.5,96,64)
+# --- the cities that are only an idea: rounds, not to scale
+k=1800/495
+def city(n,b,cx,cy,w,ww=495):
+    q0=Image.open(f'docs/ciudad-{n}.png').convert('RGB'); kk=q0.width/ww; q=q0.crop([int(v*kk) for v in b]); h=w*q.height/q.width; W,H=int(w*K),int(h*K); q=q.resize((W,H),Image.LANCZOS)
+    m=Image.new('L',(W,H)); ImageDraw.Draw(m).ellipse([0,0,W-1,H-1],fill=255); x,y=int(cx*K-W/2),int(cy*K-H/2); im.paste(q,(x,y),m)
+    dd=ImageDraw.Draw(im)
+    for t in range(0,360,12): dd.arc([x-4,y-4,x+W+4,y+H+4],t,t+7,fill='white',width=9)
+for a in (('agua',(0,46,341,387),1195,555,210),('arena',(5,40,345,350),1435,1050,250),('fuego',(125,20,340,382),1200,1085,150),('planta',(0,0,345,428),1240,285,205),('rayo',(5,30,320,335),425,220,210),('hielo',(20,55,470,365),130,700,205),('tierra',(5,30,490,384),957,840,265)): city(a[0],a[1],a[2]*G,a[3]*G,a[4])
+d=ImageDraw.Draw(im)
+def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
+def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
+for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
+a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto'); T(cx+60,cy-40,'La capital',36); T(hx-255,hy-300*1.5-48-20,'La Loma del Alba',26)
+for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
+for a in ((165,240,'Rayo, la sierra'),(800,215,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
+G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
+def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
+r=16*K
+leg(0,lambda a,b:d.rounded_rectangle([a-r*1.4,b-r,a+r*1.4,b+r],12,fill=(120,140,80),outline=(60,42,28),width=8),'Mapa que ya está en el juego')
+leg(1,lambda a,b:d.rounded_rectangle([a-r*1.4,b-r,a+r*1.4,b+r],12,fill=(120,140,80),outline=(225,196,130),width=10),'Plano, sin hacer (borde claro)')
+leg(2,lambda a,b:[d.arc([a-r,b-r,a+r,b+r],t,t+20,fill=(150,120,60),width=9) for t in range(0,360,36)],'Boceto de una ciudad (tamaño libre)')
+leg(3,lambda a,b:d.text((a,b),'Aa',font=F(20),fill=(70,58,40),anchor='mm'),'Solo el nombre: sin dibujo todavía')
+def tun(p):
+    p=[(1450+1.5*x,1300+1.5*y) for x,y in p]; q=[(a[0]+(b[0]-a[0])*t/30,a[1]+(b[1]-a[1])*t/30) for a,b in zip(p,p[1:]) for t in range(31)]
+    for w,c in((34,(66,60,58)),(30,(38,34,36))):
+        for x,y in q: d.ellipse([x-w,y-w,x+w,y+w],fill=c)
+    for i in range(3,len(q)-6,12): d.line(q[i:i+6],fill=(196,40,40),width=8)
+d=ImageDraw.Draw(im); tun([(490,862),(600,877),(760,876),(890,855)])
+im.save('docs/mundo-con-dibujos.jpg',quality=88); print(im.size)

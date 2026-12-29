@@ -23,17 +23,7 @@ Las cinco grandes salen de la misma receta (`tools/carto/compose.py`): 100×60 c
 - **Hollowmere también se rehace.**
 - Las imágenes nuevas de los mapas viejos no se ponen: sirvieron para ver que los suelos, los árboles y las sombras de ahora funcionan.
 
-## Cómo se hace cada una
-
-1. **La historia del sitio.** De qué vivía, qué pasó y qué queda. Sale de lo que el juego ya cuenta: mirar antes diálogos, rumores, bestiario y mazmorra.
-2. **La forma sale de la historia,** no de un rectángulo con un camino. Cada zona se recorre de una manera distinta.
-3. **Todo ramal lleva a algo** que tiene nombre: un sitio, una persona, un secreto o una vista. Nunca a un claro con criaturas y ya.
-4. **El peligro tiene motivo.** Por qué hay criaturas ahí y por qué no llegan al pueblo.
-5. **Hay vuelta.** Un atajo que se abre desde el fondo, para no deshacer todo el camino.
-6. **Secretos con verbos distintos:** conjurar, saltar, mover, seguir un rastro. Cada uno con los elementos que tengan sentido y nada más, y sin pedir nada que haya que saber de fuera del juego.
-7. **El mundo cambia** con lo que haces: después del rescate, de la misión y de la mazmorra.
-8. **Dos o tres sitios que se reconocen de lejos,** y tramos tranquilos entre ellos. Más grande no es más criaturas.
-9. **Los bordes se piensan antes:** por dónde se ampliará el mundo.
+**Cómo se piensa, se dibuja y se comprueba un plano:** en el skill `disenar-mapas`.
 
 ## Lo que tiene que seguir estando
 
@@ -90,9 +80,6 @@ Que cada misión se juegue con un verbo distinto. La cantera es **recuperar**: u
 
 ## El mundo tiene sentido (dueño, 26 de diciembre)
 
-- **Un río no se corta en el borde de una zona.** Nace en algún sitio, normalmente una montaña, baja, pasa por las zonas que le toque y acaba en algo: el mar, un lago o un pantano. Lo que no puede es cortarse en seco, ni en mitad de un mapa ni en su borde. Si sale por el borde de un mapa, en el siguiente tiene que entrar.
-- **La lava puede saltarse un poco la norma.** Puede venir por debajo de la tierra y salir a la superficie en una zona volcánica, sin que haya un volcán en erupción, y acabar en un lago de lava. Si tiene sentido que baje de un volcán, también vale. Eso sí, hay que dibujar bien por dónde sale y dónde acaba.
-- **Lo mismo con el mar, la costa y las montañas:** lo que toca un borde sigue al otro lado.
 - **La forma del continente está por ver:** una isla grande, o mar por casi todos los lados y una cordillera que lo cierre por uno.
 
 **Al diseñar una zona (propuesta),** apuntar por qué borde entra y sale cada río, y mirar esta lista:

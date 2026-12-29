@@ -1,0 +1,93 @@
+---
+name: pedir-al-cartografo
+description: Cómo describir en Arcanum algo que va a dibujar el Cartógrafo (criaturas, jefes, hechizos y efectos, objetos, piezas de una zona, suelos, gente) para que el dueño lo apruebe y otro agente lo entienda sin preguntar. Úsala al empezar a proponer o encargar cualquiera de esas cosas. No es para planos ni mapas (disenar-mapas).
+---
+
+# Describir algo para que lo dibuje otro
+
+Léela una vez, al empezar. Antes de enviar, repasa solo la lista del final.
+
+**Tú propones y describes; el Cartógrafo dibuja.** Nada de bocetos tuyos de criaturas o piezas: hechos deprisa salen peor que una buena descripción (dueño).
+
+Quien lo lee no conoce el juego ni esta conversación. Tiene que poder dibujarlo sin preguntar nada.
+
+## El camino
+
+1. **Mira lo que hay:** `docs/criaturas-tabla.jpg` y `criaturas-nuevas.md` si es una criatura, el documento de la zona, `docs/cadenas.md` y los demás de cada forma si es un hechizo, y las piezas que ya tiene el Cartógrafo.
+2. **Piénsalo** (abajo, según lo que sea) y pásale `sentido-comun`.
+3. **Al dueño, en el chat,** en palabras corrientes: cómo es, qué hace y cómo se pelea o se usa. Lo técnico va en el documento y se le dice que está.
+4. **Con su sí,** el pedido: `docs/zonas/pedido-<zona>.md` si es de una zona, `docs/<tema>-pedido.md` si no. Se manda a la sesión del Cartógrafo con la ruta entera. Antes del sí no se manda nada.
+5. **Lo que llega** se mira de cerca contra lo pedido. Lo aprobado y dónde está se apunta en el documento de esa cosa.
+
+A la otra sesión se le habla en español y en primera persona, sin «el dueño ha pedido».
+
+## Una criatura
+
+**Se piensa en este orden:**
+
+1. **De qué vive y por qué está ahí.** Tiene que salir del sitio: una zona de chatarra da bichos que usan chatarra. En un campo de hierba no pinta nada un gólem de forja.
+2. **El ataque,** uno y claro, que salga de su cuerpo o de su vida. No usa tus hechizos: tiene lo suyo, que se puede parecer.
+3. **Cómo se le gana:** el momento en que queda vendida (se queda sin munición, no ve, tiene que beber).
+4. **Qué enseña.** Su elemento, y una forma **solo si el ataque es de verdad esa forma.** Si no, «Tierra, sin forma». Canalizar, en general, lo hace alguien mágico.
+5. **Qué casilla llena** en la tabla de criaturas. Se mira después, nunca se inventa el bicho para la casilla. La meta es una en cada una, con el tiempo.
+6. **Qué la distingue** de las que ya hay, por silueta y por ataque.
+
+**Qué se escribe:**
+
+| Dato | Cómo |
+|---|---|
+| Qué es | Un animal, máquina u objeto que se reconozca, y lo raro que tiene: «un tejón ancho y bajo con una plancha curva a la espalda» |
+| Aspecto | Forma del cuerpo, colores, materiales, gastado o nuevo, y **qué se ve desde arriba,** que es como se juega |
+| Tamaño | En casillas, con la medida que manda: de largo, de ala a ala, de ancho |
+| Ataque | Aviso, golpe y después, en segundos |
+| Posturas | Una por cada cosa que hace, también la de quedar vendida |
+| Piezas sueltas | Lo que se mueve, se cae, se lanza o brilla por su cuenta |
+| Variantes | Si van en grupo, dos o tres, para que no parezcan la misma |
+| Vida y daño | Para empezar, comparados con una que ya esté en el juego |
+
+Si imita a un animal, que haga lo que hace el de verdad: el pelotero empuja de espaldas y el sapo corredor corre.
+
+Una grande de caza necesita además algo que le haya pasado y se le note. Un jefe, un momento de quedar vendido que te ganes (`docs/choques.md`).
+
+Primero se piden **bocetos para que el dueño elija.** Después, desde arriba para el mundo y un retrato de frente para el bestiario.
+
+Al elegirse, se apunta en `docs/criaturas-tabla.txt` y se rehace con `python tools/tabla-criaturas.py`. Se quita cuando entra en el juego: esas salen solas.
+
+## Un hechizo o un efecto
+
+- **Se piensa primero un efecto que mole, y luego cómo se ve.** Se cuenta al revés: primero qué sale de la mano y qué aspecto tiene, luego qué hace. «Un haz de tierra que los aplasta» no se puede dibujar; «piedras arrancadas del suelo que se les pegan», sí.
+- Los momentos con sus tiempos: sale, vuela, da, lo que queda, se apaga. Y qué pasa contra uno solo y contra una pared.
+- Tiene grosor y materia: nunca una línea de color. Tonos planos y bordes limpios.
+- No se dibuja más allá de lo que daña.
+- Cada hechizo sirve por sí solo. El nombre sale del efecto y es un sustantivo (`docs/nombres-hechizos.md`).
+- Lo que haga el juego (luz, polvo, brasas) se dice, para que no lo pinte.
+
+## Piezas de una zona
+
+- **Solo piezas sueltas.** Habitaciones, escenas, mazmorras y mapas se montan aquí.
+- **Empieza por la zona en tres líneas:** qué es, qué pasó allí y qué aspecto tiene. Con la ruta de su plano.
+- **De cada pieza,** tamaño, partes y estados (vacío, lleno, roto), y cómo tiene que verse en ese sitio: una granja de campo lleva tejado de madera, no de teja de ciudad.
+- **Reutilizar, adaptar o hacer nuevo lo decide el Cartógrafo.** Dile lo que crees que ya tiene, por su nombre, y que conteste pieza a pieza antes de dibujar.
+- **Lo que cambia de largo o sale de su escena va en tiras:** el dibujo se repite sin estirarse, con esquinas (90° y 45°), puntas y cruces. Nunca «hasta la casa del vecino».
+- **Suelos: que no se note la repetición.** Bordes que casen, varias versiones y varias direcciones. Se comprueban 40 × 40 casillas vistas de lejos.
+
+## Para todo lo que se pide
+
+- Vista recta desde arriba, mirando al norte. Medidas en casillas.
+- **Fondo transparente.** Si la pieza trae barro o ceniza, el borde se difumina; nunca un rectángulo.
+- Sin sombra propia ni halos pintados: los pone el juego. Lo que brilla se señala.
+- Lo que se mueve, en imagen aparte, con el punto por el que gira.
+- Textos grabados: se deja el hueco y los escribimos aquí.
+- La gente se saca con las mismas opciones que el resto; si cambia el peinado o la barba, se rehace el grupo entero.
+
+## Antes de enviarlo
+
+- [ ] ¿Lo dibujaría alguien que solo lea esto? Quita «como el otro», «el de siempre» y los nombres que solo entendemos nosotros.
+- [ ] ¿Se reconoce desde arriba, y no se confunde con otra?
+- [ ] ¿Hay una postura o un estado por cada cosa que hace?
+- [ ] ¿Tamaños, tiempos y piezas sueltas de todo?
+- [ ] ¿Tiene sentido donde vive, y se ha dicho qué enseña?
+- [ ] ¿Está claro qué dibuja él y qué pone el juego?
+- [ ] ¿Lo ha aprobado el dueño?
+
+Si el dueño o el Cartógrafo corrigen algo que valga para más veces, se cambia aquí, y no se apunta en ningún otro sitio.
