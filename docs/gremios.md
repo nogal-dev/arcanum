@@ -119,7 +119,7 @@ Cada gremio responde a una pregunta distinta, y así no se pisan:
 - **En qué se distingue del Círculo.** El Círculo quiere que te teman: uno de sus encargos es que un sitio entero te tenga miedo. Aquí se cobra por que nadie sepa que has sido tú. El mismo daño, y lo contrario de lo que se busca.
 - **Dos oficios, dos maestros, un jefe.** Una ladrona y un asesino que no se tragan, y un jefe que los mantiene juntos porque los dos le dan dinero. Cada uno da sus trabajos.
 - **Una sola escala de rangos, que son las llaves de la casa grande** (`gremios-historias.md`)**, y suben los trabajos de cualquiera de los dos.** Así se puede llegar arriba sin matar a nadie, o sin robar nada. Los exámenes sí son uno de cada, y el de asesino se puede resolver sin matar (más abajo).
-- **Un nombre corto: la Cofradía.** Es la palabra de los ladrones de Sevilla en Cervantes, y en aquella casa también se apuntaban cuchilladas por encargo, así que sirve para los dos oficios. Falta el inglés.
+- **Se llama la Cofradía del Nudo** (dueño, 29 de diciembre); en corto, la Cofradía. Es la palabra de los ladrones de Sevilla en Cervantes, y en aquella casa también se apuntaban cuchilladas por encargo, así que sirve para los dos oficios. Falta el inglés.
 
 | Aventureros | Ladrones | Asesinos |
 |---|---|---|

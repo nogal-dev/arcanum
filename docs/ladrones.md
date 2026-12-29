@@ -1,4 +1,6 @@
-# El gremio de ladrones y asesinos: cómo se juega
+# La Cofradía del Nudo, el gremio de ladrones y asesinos: cómo se juega
+
+**El nombre lo eligió el dueño el 29 de diciembre;** en corto, la Cofradía. En inglés, propuesta de Claude: *the Brotherhood of the Knot*.
 
 **Propuesta de Claude, 29 de diciembre de 2026, para que la corrija el dueño. Nada construido.** El dueño quiere diseñarlo antes que el tercer nivel de los pueblos. Lo decidido está en `gremios.md`; su historia grande, El funeral, y sus maestros, en `gremios-historias.md`.
 
@@ -186,5 +188,4 @@ Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos:
 
 ## Por decidir
 
-- **El nombre.** Tres: **la Cofradía del Nudo** (en corto, la Cofradía; la que recomienda Claude), la Casa Grande, la Tercera Noche.
 - Lo que paga cada trabajo: propuesto arriba.
