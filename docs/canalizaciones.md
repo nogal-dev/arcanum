@@ -39,7 +39,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - Llega algo más lejos que las demás (dueño, 29 de diciembre): cinco casillas y media en vez de cuatro y media (la cifra, propuesta).
   - Congelado sigue mientras aprietes, hasta tres segundos. Mientras tanto hace de prisma: tres chorros más flojos salen por detrás de él. A quien den se va helando también, a la mitad de ritmo.
   - Al deshelarse sigue muy lento, y no se vuelve a congelar hasta tres segundos después. Los élites, la mitad de tiempo; los jefes no se congelan, así que con ellos no hay abanico.
-- **Planta** (la idea de las raíces es del dueño, 29 de diciembre: las semillas parecían una ráfaga de orbes, y una canalización tiene que ser algo constante; las cifras y el detalle, propuesta):
+- **Planta** (la idea de las raíces es del dueño, 29 de diciembre: las semillas parecían una ráfaga de orbes, y una canalización tiene que ser algo constante; aprobada así, y las cifras se ajustan jugando):
   - Salen de tus pies hacia donde apuntas, hasta cuatro casillas y media, unas más deprisa que otras. A la primera que toca a alguien se le suman las demás y lo van rodeando.
   - **Hace algo desde el primer momento:** cada segundo rodeado, un 10 % más lento, hasta la mitad a los cinco.
   - **Desde él siguen creciendo** hacia el más cercano que esté a tres casillas, más o menos una por segundo; luego, al otro. Hasta cuatro. A diferencia del relámpago, tarda en llegar y no pierde fuerza por repartirse.
