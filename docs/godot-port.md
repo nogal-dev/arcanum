@@ -527,6 +527,9 @@ v0.171: the Deaf One. An `Enemy` can now be `sunk` (under the ground): `Hits`, `
 
 v0.172: day and night. `Save.d.sky` is what has to be added to `played` to get the hour (`Daytime.hour()`), set the first time it is asked, so any old save starts in the morning. The dark is the same `Night` of the quests' nights, laid in every zone of `DaytimeData.OPEN` and tinted by the hour; its node is called `NightLight` ("Night" is the capital lamps' own). `Sight.night` is still only a quest's night; `Sight.dark()` is either. In the capital a door is called by its house: who owns it is `Bedtime.owner`.
 
+v0.173: smaller bursts. Fire's splash and water's cone now differ from the browser's on purpose (exceptions in `check-data.mjs`), so parity scenarios with several creatures near a fire or water orb part there.
+
+
 
 v0.167: Rimewater's secrets and the treasures. `RimeSecrets.more` is applied to whatever `Quests.talk` answers, in the dialog window, and adds its options only when the last one is a goodbye, so a quest always goes first. The stopped waterfall's solids are taken out of the map as it is laid (`on_map`) and its three ledges walled by hand. Her prints need no timer: each is shown by how long ago the beat's ring went over it.
 

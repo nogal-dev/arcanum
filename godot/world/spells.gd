@@ -11,7 +11,7 @@ const ZERO := {"dmg": 0.0, "area": 0.0, "cdr": 0.0, "range": 0.0, "speed": 0.0, 
 ## Time between the steps of magic that travels (lances, rings).
 const STEP := 1.0 / 60
 ## Zones left on the ground by element signatures: radius and seconds.
-const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [58, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2],
+const ZONE_SIZE := {"whirl": [95, 1.4], "cloud": [85, 3], "ice": [75, 4], "seed": [75, 1.8], "steam": [80, 3.5], "dust": [60, 1.3], "puff": [50, 1.5], "flame": [0, 2], "vines": [0, 3], "steamwall": [0, 2],
 	# left by the Trail rune (v0.69)
 	"embers": [70, 3], "mud": [80, 3.5], "static": [75, 3], "blades": [65, 3]}
 

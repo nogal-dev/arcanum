@@ -267,11 +267,12 @@ func at_time(f: Dictionary, c: Vector2, x: float, t: float, xf := Transform2D.ID
 	var k: float = f.k
 	var d := Vector2.from_angle(f.ang)
 	match f.el:
-		"fire": square(BLAST, "fire", c, maxf(f.r * 1.22, 32 * k), 0, p, f.seed, t, f.tier, 1.0, 1.0, xf)
+		# (no burst is drawn farther than it reaches: v0.173)
+		"fire": square(BLAST, "fire", c, maxf(f.r * 1.06, 32 * k), 0, p, f.seed, t, f.tier, 1.0, 1.0, xf)
 		"water":
-			if f.r > 0: square(FAN, "water", c + d * f.r * .58, f.r * .63, f.ang, p, f.seed, t, f.tier, 1.0, 1.0, xf)
+			if f.r > 0: square(FAN, "water", c + d * f.r * .5, f.r * .54, f.ang, p, f.seed, t, f.tier, 1.0, 1.0, xf)
 			else: square(FAN, "water", c + d * 24 * k, 30 * k, f.ang, p, f.seed, t, f.tier, 1.0, 1.0, xf)
-		"wind": square(GUST, "wind", c, 96 * k, f.ang, p, f.seed, t, f.tier, 1.0, 1.0, xf)
+		"wind": square(GUST, "wind", c, 52 * k, f.ang, p, f.seed, t, f.tier, 1.0, 1.0, xf)
 		"earth": square(PUFF, "earth", c, 46 * k, 0, p, f.seed, t, f.tier, .8, 1.0, xf)
 		"frost": square(PUFF, "frost", c, 32 * k, 0, minf(p * 2.2, 1), f.seed, t, f.tier, .6, 1.0, xf)
 		"steam": square(PUFF, "steam", c, 40 * k, 0, p, f.seed, t, f.tier, .7, 1.0, xf)
@@ -285,12 +286,12 @@ func _top(f: Dictionary, c: Vector2, x: float, t: float) -> void:
 	var more: float = 1.0 + .5 * f.tier
 	if f.tier > 0 and not f.el in ["fire", "water", "wind"]: ring(c, (18 + 40 * (1 - pow(1 - p, 3))) * k, 3.0, Color(Effects.rim(f.el), .8 * (1 - p)))
 	match f.el:
-		"fire": bits(c, clampf(x / .6, 0, 1), int(14 * more), maxf(f.r * 1.3, 40 * k), 3.2, ink, f, PI, 1.0, false)
+		"fire": bits(c, clampf(x / .6, 0, 1), int(14 * more), maxf(f.r * .9, 30 * k), 2.8, ink, f, PI, 1.0, false)
 		"water":
 			var far: float = maxf(f.r, 44 * k)
 			var g := clampf(x / .55, 0, 1)
 			for i in int(12 * more):
-				var at := c + Vector2.from_angle(f.ang + .75 * (rnd(f.seed + i) * 2 - 1)) * far * (.4 + .72 * rnd(f.seed * 3 + i)) * (1 - pow(1 - g, 2.2))
+				var at := c + Vector2.from_angle(f.ang + .75 * (rnd(f.seed + i) * 2 - 1)) * far * (.4 + .56 * rnd(f.seed * 3 + i)) * (1 - pow(1 - g, 2.2))
 				var s := (4.6 - 1.5 * (i % 3)) * (1 - g * g)
 				if s < .4: continue
 				disc(at, s, ink[2])
@@ -302,12 +303,12 @@ func _top(f: Dictionary, c: Vector2, x: float, t: float) -> void:
 			var d := Vector2.from_angle(f.ang)
 			if g < 1:
 				for i in 9:
-					var y := (i - 4) * 9.0 * k
-					var head := c + d.rotated((i - 4) * .06) * (34 + 96 * go - absf(i - 4) * 9) * k + d.orthogonal() * y * (.6 + .6 * go)
-					var L: float = (30 + 34 * rnd(f.seed + i)) * k * (1 - g * .6)
+					var y := (i - 4) * 5.0 * k
+					var head := c + d.rotated((i - 4) * .06) * (12 + 32 * go - absf(i - 4) * 3) * k + d.orthogonal() * y * (.6 + .6 * go)
+					var L: float = (16 + 16 * rnd(f.seed + i)) * k * (1 - g * .6)
 					var side := d.orthogonal() * sin(i * 2.0) * 3
 					ribbon([head, head - d * L * .3 + side, head - d * L * .7 - side, head - d * L], [0.0, 1.7 * (1 - g), 1.1 * (1 - g), 0.0], Color(ink[0], .95))
-			bits(c, clampf(x / .55, 0, 1), int(14 * more), 120 * k, 3.6, [Color("#cdbb93"), Color("#a08a5e"), ink[0]], f, .8)
+			bits(c, clampf(x / .55, 0, 1), int(12 * more), 39 * k, 2.6, [Color("#cdbb93"), Color("#a08a5e"), ink[0]], f, .8)
 		"earth": bits(c, clampf(x / .6, 0, 1), int(13 * more), 62 * k, 6.5 * k, ink, f)
 		"lightning":
 			var tick := int(t * 26)
@@ -517,5 +518,5 @@ func zone(z: Dictionary, t: float, over: bool) -> void:
 	var p := clampf(z.t / z.life, 0, 1)
 	var s := int(absf(z.x) + absf(z.y)) % 50
 	var at := Vector2(z.x, z.y)
-	if z.kind == "dust": square(SWIRL, "sand", at, z.r * 1.03, 0, p, s, t, 0, 1.0, .45 if over else 1.0)
+	if z.kind == "dust": square(SWIRL, "sand", at, z.r, 0, p, s, t, 0, 1.0, .45 if over else 1.0)
 	else: square(CLOUD, "steam", at, z.r * 1.12, 0, p, s, t, 0, .30 if over else .85)

@@ -35,7 +35,7 @@ const GODOT_ONLY = ['data.troubles.CONJURE', 'data.troubles.WHEEL', 'data.troubl
   'data.world.VILLAGER_LINES.wenna', 'data.world.VILLAGER_LINES.ilse', 'data.world.ZONES.cinder.npcs', 'data.world.ZONES.rime.npcs',
   'data.world.ZONES.cinder.spawns.1',  // the imps moved off Wenna's field (v0.58)
   'data.magic.ELEMENTS.sand.status', 'data.magic.ELEMENTS.sand.desc', 'data.magic.ELEMENTS.sand.miles', 'data.magic.LANCE_SIG.sand.desc',  // sand is Mired, a slow only (v0.60.3)
-  'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.ORB_SIG.wind', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
+  'data.magic.ELEMENTS.wind.status', 'data.magic.ELEMENTS.wind.desc', 'data.magic.ELEMENTS.wind.miles', 'data.magic.ORB_SIG.wind', 'data.magic.ORB_SIG.fire.splash', 'data.magic.ORB_SIG.water.cone', 'data.world.SEALS.gales.desc',  // wind is Eroded, flat damage per hit (v0.60.4)
   'data.magic.ELEMENTS.water.miles.3',  // Geyser is Upwelling, the name kept for steam's conjuring (v0.86.1)
   'data.magic.EL_POOL.1',  // the status by its name in the option texts (v0.60.5)
 

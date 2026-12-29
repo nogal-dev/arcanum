@@ -3,12 +3,12 @@
 class_name MagicData
 
 const ORB_SIG := {
-	"fire": {"dmg":1,"speed":1,"r":7,"splash":70,"splashPct":0.7,"desc":"Explodes on impact, hurting everything around it; only the enemy it hits catches fire."},
+	"fire": {"dmg":1,"speed":1,"r":7,"splash":48,"splashPct":0.7,"desc":"Explodes on impact, hurting everything around it; only the enemy it hits catches fire."},
 	"lightning": {"dmg":1.05,"speed":1.15,"r":6,"splash":0,"splashPct":0,"chain":0.6,"desc":"Strikes, then jumps to the nearest other enemy."},
 	"steel": {"dmg":1.35,"speed":1,"r":6,"splash":0,"splashPct":0,"pierce":1,"desc":"A heavy slug: hits hardest, and punches through one enemy."},
 	"earth": {"dmg":1.1,"speed":0.72,"r":10,"splash":0,"splashPct":0,"knock":300,"stun":0.35,"desc":"Slow and heavy: knocks back and briefly stuns what it hits."},
 	"wind": {"dmg":0.85,"speed":1.45,"r":6,"splash":20,"splashPct":0.3,"knock":250,"desc":"Fast, and knocks the enemy it hits back."},
-	"water": {"dmg":0.9,"speed":1,"r":8,"splash":0,"splashPct":0.55,"cone":125,"desc":"Splashes on through, hitting enemies in a cone behind its target."},
+	"water": {"dmg":0.9,"speed":1,"r":8,"splash":0,"splashPct":0.55,"cone":96,"desc":"Splashes on through, hitting enemies in a cone behind its target."},
 	"sand": {"dmg":0.8,"speed":1,"r":8,"splash":0,"splashPct":0,"zone":"dust","desc":"Bursts into a puff of dust that slows enemies inside for a moment."},
 	"frost": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"chill":2,"desc":"Chills its target hard: twice the usual slow."},
 	"plant": {"dmg":0.85,"speed":1,"r":7,"splash":0,"splashPct":0,"desc":"Roots the enemy it hits, briefly."},

@@ -2,6 +2,12 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.173: orbes más pequeños
+
+**Qué trae:** el estallido del fuego pasa de 1,5 casillas a 1, el cono de agua de 2,6 a 2 y el soplo del viento se dibuja a 0,9 en vez de 2. La nube de arena, a 1,25. Ningún orbe se dibuja ya más allá de donde hace daño. El icono de fuego es el nuevo.
+
+**Lo que me deja dudas:** si el fuego se queda corto contra grupos. Pega el 100 % al que toca y el 70 % a los de alrededor; si se nota flojo, ese 70 % subiría a 80 %.
+
 ## v0.172: el día y la noche
 
 **Qué trae:** un día de 40 minutos en todas las zonas de fuera; esperar junto a un fuego o en una cama; gente que se acuesta y tiendas que cierran; forajidos que de noche solo ven lo iluminado; criaturas que duermen y otras que salen; y las noches de las misiones, que esperan a que acabes.
