@@ -55,7 +55,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
   - **La hoja que tiene el gerente:** una línea que se cierra sobre sí misma, sin nombre. Quien haya visto los surcos o los dos túneles puede reconocerla.
   - **Lo que guarda:** un mapa por vuelta, que juntos enseñan el daño que va haciendo la ciudad (`ciudades.md`).
   - **Si la ciudad se instala** (dueño): primero dibuja esa zona, la de debajo del volcán, y cuando la acaba se va a vivir a un convoy, porque no aguanta en una casa quieta. Su hoja vale para el centenario.
-  - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. Se dibuja solo explorándola, como cualquier mapa, sin tener que matar nada (dueño, 29 de diciembre). De Claude, por aprobar: En la mesa es un hueco más: él viene con el trozo de la ruta, y reconoce que ese otro no se ha atrevido a hacerlo. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
+  - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. Se dibuja solo explorándola, como cualquier mapa, sin tener que matar nada (dueño, 29 de diciembre). Lo que sigue, de Claude, aprobado el mismo día: en la mesa es un hueco más: él viene con el trozo de la ruta, y reconoce que ese otro no se ha atrevido a hacerlo. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
 
 **Se celebra con quien hayas encontrado (dueño, 29 de diciembre).** No hace falta tener el mapa entero, solo tu parte, que es tu pueblo. Con ella ya puedes empezarlo.
 
