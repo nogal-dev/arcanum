@@ -112,7 +112,7 @@
 
 ![El encargo con tu nombre](ladrones-nombre.jpg)
 
-**Propuesta de Claude (29 de diciembre), por aprobar.** Alguien a quien hiciste daño ha pagado por ti, y el trabajo lo tiene tu propio gremio.
+**De Claude, aprobado por el dueño (29 de diciembre).** Alguien a quien hiciste daño ha pagado por ti, y el trabajo lo tiene tu propio gremio.
 
 **Cuándo:** entre la llave de la escalera y la del fondo, la primera noche que duermes en una cama. El nudo está en la almohada. Con la llave del fondo sería tarde: allí se lee quién pagó.
 
@@ -149,6 +149,27 @@ Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos:
 
 **Después,** en los papeles del jefe está el tuyo: quién pagó y cuánto.
 
+## Lo que paga
+
+![Lo que paga el gremio](ladrones-pagas.jpg)
+
+**Propuesta de Claude, por aprobar.** En coronas, la paga entera; si te han visto, la mitad; si nadie se entera, la mitad más.
+
+| Trabajo | Entera |
+|---|---|
+| Que se vaya | 40 |
+| Entrar en una casa | 50 |
+| Lo que va de camino, y el cambiazo | 60 |
+| Sacar a uno | 70 |
+| Uno que está de paso | 90 |
+| El nudo negro | 40 |
+| La cena | 100 |
+| El muerto que ya estaba muerto | 120 |
+| Los dos maestros, la misma noche | 150 |
+
+- **Solo un trabajo a la vez:** se mira de día y se hace de noche. Así se gana parecido a un aventurero (30 a 65 por encargo, 80 a 150 por cacería), y nadie se hace malo por el dinero.
+- **Gastos:** callar a un testigo, 15; un rufián, 40 al día, como Hobb.
+
 ## Lo que da el gremio
 
 - **La capucha,** al entrar: de noche no te reconocen si no te ven de cerca; de día, con ella puesta, te siguen los guardias.
@@ -165,6 +186,5 @@ Si no le has hecho nada a ninguna, sale alguien de los cuatro primeros trabajos:
 
 ## Por decidir
 
-- El nombre: Claude propuso **la Cofradía** (`gremios.md`).
-- Lo que paga cada trabajo, en coronas.
-- El encargo con tu nombre: propuesto arriba, por aprobar.
+- **El nombre.** Tres: **la Cofradía del Nudo** (en corto, la Cofradía; la que recomienda Claude), la Casa Grande, la Tercera Noche.
+- Lo que paga cada trabajo: propuesto arriba.
