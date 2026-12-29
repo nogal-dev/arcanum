@@ -235,7 +235,7 @@ static func _nearest(m: Mate) -> Enemy:
 	var best: Enemy = null
 	var bd := MateData.THROW + 60.0
 	for e: Enemy in Run.E:
-		if e.hp <= 0 or e.trouble != "" or e.yielded != "" or Colossus.left_alone(e) or (e.camp != "" and not e.aggro): continue
+		if e.hp <= 0 or e.trouble != "" or e.yielded != "" or Colossus.left_alone(e) or Cage.left_alone(e) or (e.camp != "" and not e.aggro): continue
 		var d := e.position.distance_to(m.position)
 		if d < bd:
 			bd = d

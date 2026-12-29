@@ -14,3 +14,18 @@ que: Seis barriles, desde el principio del Camino de Ceniza hasta las tiendas. L
 estado: hecha
 que: Seis rollos, desde la entrada del Risco hasta el campo de los viajeros. Cada racha se lleva uno; si ya no hay rachas (mision:nest, mision:storm), los halcones.
 > zona:crag | siempre | el carro va hasta el campo de los viajeros | data/escort_data.gd ~ "cloth": {"who": "tobbe"
+
+[encargo:hay] La salamandra del pajar de Wat, viva
+estado: hecha
+que: Dormida en el heno húmedo del prado de Wenna. Con agua, hielo o un cubo se enfría y se lleva en brazos doce segundos. Si arde el heno, 15 coronas menos. No sale antes de la colada (mision:flow) ni si la granja se perdió la gran noche (mision:spill).
+> zona:cinder | siempre | hay un pajar y una jaula en el prado de la granja | data/cage_data.gd ~ "hay": {"what": "imp"
+
+[encargo:fold] El duende de piedra entre las ovejas, vivo
+estado: hecha
+que: Sin puño, cuatro segundos, se deja empujar hasta la jaula. Las ovejas no pueden morir.
+> zona:quarry | siempre | rebaño y jaula junto a la casa de Gerda | data/cage_data.gd ~ "fold": {"what": "pebble"
+
+[encargo:trough] La gota del abrevadero, viva
+estado: hecha
+que: Te sigue, y en lo seco pierde vida; el agua (magia o un cubo) hace charcos.
+> zona:marsh | siempre | abrevadero, charcos y tina en la parada de coches | data/cage_data.gd ~ "trough": {"what": "droplet"

@@ -31,7 +31,7 @@ const BY_GATE := 78.0
 const AT_BOARD := [11.5, 3.6]
 const BY_BOARD := 92.0
 const HOLDS := 3                # papers you can carry at once
-const UP := {"clear": 1, "carry": 1, "find": 1, "escort": 1, "hunt": 1}
+const UP := {"clear": 1, "carry": 1, "find": 1, "escort": 1, "alive": 1, "hunt": 1}
 const REST := 1                 # days before the same paper can go up again
 const XP := 60
 
@@ -39,6 +39,7 @@ const XP := 60
 ## to: who gets the parcel; breaks: how many things in it, one gone with each blow you take; bees: running wakes them.
 ## A hunt (HuntData): met, the ordinary creature you must have seen first; alive, what is paid if it isn't dead. ember and iceblock are HuntData.LOADS.
 ## An escort (EscortData.CARTS) starts where the road comes into its zone; breaks, what is in the cart.
+## alive: a creature to be got into a cage (CageData.JOBS).
 ## spots: where he is lost this time, and the road he has to be taken to. once: a story, that waits for you and doesn't come back.
 const JOBS := {
 	"hole": {"kind": "clear", "zone": "quarry", "rag": [148, 139], "foes": [["pebble", 4], ["brute", 1]], "lv": 1, "pay": 35},
@@ -54,6 +55,9 @@ const JOBS := {
 	"flour": {"kind": "escort", "zone": "quarry", "breaks": 6, "pay": 50},
 	"oil": {"kind": "escort", "zone": "cinder", "breaks": 6, "pay": 50},
 	"cloth": {"kind": "escort", "zone": "crag", "breaks": 6, "pay": 50},
+	"hay": {"kind": "alive", "zone": "cinder", "pay": 50},
+	"fold": {"kind": "alive", "zone": "quarry", "pay": 50},
+	"trough": {"kind": "alive", "zone": "marsh", "pay": 50},
 	"corwen": {"kind": "find", "spots": [
 		{"zone": "quarry", "at": [36, 149], "to": [100, 139]},
 		{"zone": "marsh", "at": [24, 16], "to": [47, 20]},

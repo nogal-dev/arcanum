@@ -537,6 +537,9 @@ v0.176: the ten lances (`world/lances.gd`, `lance_fx.gd`), poison (`world/poison
 
 v0.177: light and darkness (`data/late_data.gd`, `world/flames.gd`, `umbra.gd`, `late_fx.gd`), which the browser never had.
 
+v0.178: the papers to take a creature alive (`world/cage.gd`, kind `alive` in `AdventurerData.JOBS`). The creature is an ordinary one that `Cage.mind` holds back and `Cage.cap` keeps from dying at one blow; cold, it is a rock of `Grip`'s with the creature hidden (`sunk`) meanwhile, and without its fist it is one of `Grip.things`.
+
+
 
 
 

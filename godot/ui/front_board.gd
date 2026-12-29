@@ -5,8 +5,8 @@ extends FrontWitch
 
 const INK_ := Color("#33241a")
 const PALE := Color("#6b5642")
-const D_AT := [Vector2(255, 440), Vector2(620, 420), Vector2(985, 446), Vector2(255, 830), Vector2(620, 850)]
-const NOTE_AT := [Vector2(950, 745), Vector2(985, 945)]
+const D_AT := [Vector2(205, 440), Vector2(478, 420), Vector2(751, 446), Vector2(1024, 428), Vector2(205, 830), Vector2(478, 850), Vector2(751, 834)]
+const NOTE_AT := [Vector2(1010, 745), Vector2(1022, 945)]
 const C_AT := [Vector2(1370, 440), Vector2(1660, 432)]
 const X_AT := [Vector2(1330, 925), Vector2(1510, 913), Vector2(1690, 929)]
 const HIGH := ["B", "A", "S"]
@@ -293,6 +293,24 @@ func _figure(id: String, r: Rect2) -> void:
 				draw_circle(c + Vector2(x, 30) * k, 5 * k, ch)
 				draw_polyline(PackedVector2Array([c + Vector2(x - 6, 50) * k, c + Vector2(x, 38) * k, c + Vector2(x + 5, 50) * k]), ch, 2.8 * k, true)
 				_oval(c + Vector2(x, 18) * k, Vector2(8, 7) * k, ch, 2.4 * k)
+		"hay", "fold", "trough":      # a cage with its door open, and what is to go in it
+			var o := c + Vector2(46, 6) * k
+			draw_rect(Rect2(o - Vector2(34, 32) * k, Vector2(68, 64) * k), ch, false, 3.4 * k)
+			for i in 4: draw_line(o + Vector2(-20 + i * 14, -30) * k, o + Vector2(-20 + i * 14, 30) * k, ch, 2.4 * k, true)
+			var q := c + Vector2(-46, 8) * k
+			if id == "hay":
+				draw_polyline(PackedVector2Array([q + Vector2(-38, 30) * k, q + Vector2(-28, -8) * k, q + Vector2(0, -34) * k, q + Vector2(28, -8) * k, q + Vector2(38, 30) * k, q + Vector2(-38, 30) * k]), ch, 3 * k, true)
+				for i in 9: draw_line(q + Vector2(-24 + i * 6, 22 - 6 * (i % 3)) * k, q + Vector2(-20 + i * 5, 6 - 7 * (i % 3)) * k, ch, 1.8 * k, true)
+				draw_arc(q + Vector2(0, 30) * k, 11 * k, PI, TAU, 10, ch, 4 * k, true)
+			elif id == "fold": for i in 3:
+				var s := q + Vector2([-24, 20, 0][i], [-12, -8, 24][i]) * k
+				_oval(s, Vector2(16, 11) * k, ch, (2.6 if i < 2 else 4.4) * k)
+				draw_circle(s + Vector2(17, -4) * k, 5 * k, ch)
+				for x: float in [-7, 7]: draw_line(s + Vector2(x, 10) * k, s + Vector2(x, 19) * k, ch, 2.4 * k, true)
+			else:
+				draw_polyline(PackedVector2Array([q + Vector2(-36, 4) * k, q + Vector2(-30, 30) * k, q + Vector2(30, 30) * k, q + Vector2(36, 4) * k]), ch, 3.4 * k, true)
+				_oval(q + Vector2(0, -8) * k, Vector2(17, 16) * k, ch, 3 * k)
+				draw_colored_polygon(PackedVector2Array([q + Vector2(-8, -8) * k, q + Vector2(2, -13) * k, q + Vector2(9, -8) * k, q + Vector2(2, -3) * k]), ch)
 		"wenzel":      # two on a rope, and the gully
 			draw_polyline(PackedVector2Array([c + Vector2(-70, 50) * k, c + Vector2(-34, -44) * k, c + Vector2(6, -20) * k, c + Vector2(40, -52) * k, c + Vector2(74, 50) * k]), ch, 3 * k, true)
 			draw_line(c + Vector2(4, -18) * k, c + Vector2(-6, 48) * k, Color(ch, .5), 5 * k, true)

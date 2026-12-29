@@ -97,6 +97,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	if not Rules.unlocked(el) or not Rules.unlocked(form) or MagicData.HELD.has(form): return
 	if el in MagicData.LATE and not form in LateData.FORMS: return Run.toast(TranslationServer.translate(LateData.NOT_YET), Color("#cfc9ef"))
 	Hunts.cast(el)
+	Cage.cast(el)
 	Deaf.cast(el)
 	Run.gem_el = el
 	Run.cast_on_book(form, i)

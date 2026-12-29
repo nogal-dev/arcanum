@@ -70,6 +70,7 @@ final hives: no llenas ninguno. Se lleva también las colmenas.
 > mision:pasture | al acabar | la granja se fía de ti y sube con heno si se lo pides | world/favour.gd ~ return Flow.state() == "done" and not razed()
 > mision:spill | si aún no ha pasado | la gran noche no puede empezar | world/spill.gd ~ Smoke.state() == "done" and Flow.over()
 > encargo:oil | al acabar | puede salir su papel | world/escort.gd ~ "oil": return Flow.over() and not Spill.lost("camp")
+> encargo:hay | al acabar | puede salir su papel | world/cage.gd ~ "hay": return Flow.over() and not Spill.lost("farm")
 
 [mision:herd] Las cabras de la roca
 estado: hecha
@@ -190,6 +191,7 @@ final drain: los dos pueblos abren el desagüe y no se pierde ninguna casa. Quie
 > mision:spout | si se pierden las tiendas | ya no hay tina | world/spout.gd ~ not Spill.lost("camp") and Run.fight <= 0
 > encargo:ember | si se pierden las tiendas | ya no sale | world/adventurers.gd ~ if id == "ember" and Spill.lost("camp"): return false
 > encargo:oil | si se pierden las tiendas | ya no sale | world/escort.gd ~ "oil": return Flow.over() and not Spill.lost("camp")
+> encargo:hay | si se pierde la granja | ya no sale | world/cage.gd ~ "hay": return Flow.over() and not Spill.lost("farm")
 > sitio:lookout | si se pierde una de las dos | desde arriba se ve lo negro donde estaba | ui/front_lookout.gd ~ W.FARM_GONE if Spill.lost("farm")
 
 [mision:wheel] La puerta desde dentro

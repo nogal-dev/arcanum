@@ -208,6 +208,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Light and darkness (v0.177).** The two late elements have their first three spells each, to be tried from the F1 panel only. Light leaves flames on the ground that fire whenever you cast light, heal whoever stands by them and light the night: Firefly, whose spark comes back and heals; Sun Standard, a lance that stays standing where it lands; and Lighthouse Beam, two beams that go once round you. Darkness turns their strength against them: at the third blow a creature's own shadow rises and fights it, and if it falls the shadow goes for the next. Hollow Heart opens a black hole that drags whoever is near by their shadows, Ebony Stake nails shadows to the ground, and Midnight raises everybody's at once.
 
+**Take it alive (v0.178).** The guild needs creatures for its pit, and pays for them alive: 50 crowns, 35 if badly hurt, nothing if dead. A salamander sleeps in a haystack by Wenna's farm: cool it with water, frost or a bucket and carry it to the cage before it heats up again, without setting fire to the hay. A stone sprite hides among Gerda's sheep: once it has thrown its fist, push it while it grows another. And a living drop in a horse trough follows you wherever it is wet, and dries out where it isn't, so you make puddles for it.
+
+
 
 
 

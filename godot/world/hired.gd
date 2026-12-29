@@ -234,7 +234,7 @@ static func foe(x: Mate) -> Enemy:
 	var best: Enemy = null
 	var bd := INF
 	for e: Enemy in Run.E:
-		if e.hp <= 0 or not e.aggro or e.trouble != "" or e.yielded != "" or Colossus.left_alone(e): continue
+		if e.hp <= 0 or not e.aggro or e.trouble != "" or e.yielded != "" or Colossus.left_alone(e) or Cage.left_alone(e): continue
 		var d := e.position.distance_to(x.position)
 		if e.position.distance_to(Run.P.position) > HiredData.LEASH: continue
 		if x.hire == "lisbet":

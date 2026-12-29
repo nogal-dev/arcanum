@@ -47,6 +47,7 @@ static func pose(e: Enemy) -> String:
 	var ago := Run.time - e.cast_at
 	if e.def.id == "pebble":
 		if ago < .16: return "throw"
+		if Cage.is_it(e) and Cage.bare(): return "throw" if Cage.w.bare > .7 else "regrow"
 		if ago < .7: return "regrow"
 		if winding(e): return TURN[clampi(int((WIND - e.cd) / STEP), 0, TURN.size() - 1)]
 	elif ago < e.cast_len + .1: return "attack"

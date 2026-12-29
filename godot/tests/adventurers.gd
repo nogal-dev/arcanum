@@ -179,7 +179,7 @@ func _board() -> void:
 	if not f is FrontBoard: return
 	await t.shot("adv_board" + ".png")
 	var up: Array = Adventurers._d().up
-	t.check(up.size() == 4, "four papers of rank D (%s)" % [up])
+	t.check(up.size() == 5, "five papers of rank D (%s)" % [up])
 	f.at = up[0]
 	f.press()
 	await t.step(30)
@@ -390,7 +390,7 @@ func _told() -> void:
 func _spots() -> void:
 	for id in D.JOBS:
 		var j: Dictionary = D.JOBS[id]
-		if j.kind in ["carry", "hunt"]: continue
+		if j.kind in ["carry", "hunt", "alive", "escort"]: continue
 		for s in j.get("spots", [j]):
 			await t.main.world.enter_zone(s.zone, Adventurers.sq(s.at if s.has("at") else s.rag))
 			await t.step(3)

@@ -2,6 +2,21 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.178: cogerlo vivo
+
+**Qué trae:** tres encargos del gremio (F1, «The haystack», «The stone sheep» y «The trough»): la salamandra del pajar de Wat, el duende de piedra entre las ovejas de Gerda y la gota del abrevadero.
+
+**Lo que decidí yo:**
+- El gremio los quiere vivos para el foso, donde se hace la prueba.
+- Ningún golpe les quita más de un quinto de la vida, para que un mago fuerte no los mate sin querer. Quien va contigo no los ataca.
+- Hay dos cubos de agua en el pajar y otros dos junto al abrevadero, para quien no lleve agua ni hielo.
+- La salamandra también prende el heno si te escupe y le da.
+- La gota pierde en lo seco un quinto de su vida por segundo, y mientras no escupe. Llevada perfecta, sin hacer charcos, llega con la mitad.
+- El de la salamandra no sale antes de la colada, ni si la granja se perdió.
+- El tablón tiene ahora sitio para siete papeles D, contando el de la guardia de noche.
+
+**Por probar jugando:** si los doce segundos de la salamandra son justos o sobran, y si la gota se seca demasiado deprisa.
+
 ## v0.177: luz y oscuridad, con orbe, lanza y nova
 
 **Qué trae:** los seis primeros hechizos de los dos elementos, solo desde el panel F1 (columna Elemento).

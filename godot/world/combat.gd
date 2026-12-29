@@ -94,7 +94,7 @@ static func deal(t: Body, amount: float, c: Color, by_player: bool, share_web :=
 			for o in Run.E:
 				if o.camp == t.camp: o.provoked = true
 			t.aggro = true
-	var v := amount * taken_mult(t, by_player)
+	var v := Cage.cap(t, amount * taken_mult(t, by_player))
 	if t.team == "player":
 		var P: Player = t
 		if P.iframes > 0: return 0.0
@@ -378,6 +378,9 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	if Escort.is_stand_in(e):
 		Escort.hit(e, el, str(opts.get("form", "")))
 		return
+	if Cage.is_stand_in(e):
+		Cage.hit(e, el)
+		return
 	if Props.is_stand_in(e):
 		Props.hit(e, el, str(opts.get("form", "")))
 		return
@@ -449,6 +452,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	Bestiary.struck(e, el)
 	Artifacts.struck(e, el)
 	Hunts.struck(e, el, String(opts.get("form", "")))
+	Cage.struck(e, el)
 	if not Run.NOVAS.is_empty(): Novas.struck(e, opts)
 	if e.has_meta("upheld"): OrbWays.struck(e, opts)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)

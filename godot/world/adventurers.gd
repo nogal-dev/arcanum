@@ -53,7 +53,7 @@ static func _can(id: String) -> bool:
 	if id == AdventurerData.RISE or id == "spikes" and Porter.cold() or id == "ledge" and (Chick.state() == "done" or Skies.flown() or Skies.still()): return false      # (that one always hangs; the mantis went with the river; and nothing stays on the ledge once the cloud has opened)
 	if j.get("rank", "D") == "C" and d.badge == "D" or j.has("met") and not Save.d.beasts.has(j.met): return false
 	if id == "ember" and Spill.lost("camp"): return false
-	if j.kind == "escort" and not Escort.can(id): return false
+	if j.kind == "escort" and not Escort.can(id) or j.kind == "alive" and not Cage.can(id): return false
 	if not d.done.has(id): return true
 	return not j.get("once", false) and today() - int(d.done[id][1]) >= AdventurerData.REST
 
@@ -193,6 +193,7 @@ static func _shut(id: String) -> void:
 static func pay_of(id: String) -> int:
 	var j := job(id)
 	if j.kind == "hunt": return int(j.alive if mine(id).get("how", "") == "alive" else j.pay)
+	if j.kind == "alive": return Cage.pay(id, int(j.pay))
 	if id == "iceblock": return roundi(float(j.pay) * maxf(.3, float(mine(id).get("k", 1.0))))
 	return roundi(float(j.pay) * float(mine(id).get("n", j.breaks)) / float(j.breaks)) if j.has("breaks") else int(j.pay)
 
@@ -246,6 +247,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	w = {}
 	Hunts.clear()
 	Escort.clear()
+	Cage.clear()
 	var D := AdventurerData
 	var there := []
 	for id in _of("mine", {}):
@@ -256,6 +258,7 @@ static func lay(world: GameWorld, zone: Zone) -> void:
 	for id in there:
 		if job(id).kind == "hunt": Hunts.lay(world, zone, id)
 		elif job(id).kind == "escort": Escort.lay(world, zone, id)
+		elif job(id).kind == "alive": Cage.lay(world, zone, id)
 		elif job(id).kind == "clear":
 			if not mine(id).get("quiet", false): _spawn(id)
 		elif id != "wenzel": _put(id)
@@ -397,6 +400,7 @@ static func update(dt: float) -> void:
 	if parcel() != "" and job(parcel()).get("bees", false): _bees(dt)
 	Hunts.update(dt)
 	Escort.update(dt)
+	Cage.update(dt)
 	if HuntData.LOADS.has(parcel()) and loaded(): Hunts.carry(parcel(), dt)
 
 
@@ -446,6 +450,7 @@ static func calls() -> Array: return [w.people.corwen] if on() and w.people.has(
 
 static func fell(e: Enemy) -> void:
 	Hunts.fell(e)
+	Cage.fell(e)
 	if not on() or not e.has_meta("adv"): return
 	var id: String = e.get_meta("adv")
 	if not w.pack.has(id): return
@@ -505,7 +510,7 @@ static func near(p: Vector2) -> String:
 	for id in _d().mine:
 		if HuntData.LOADS.has(id) and active(id) and HuntData.LOADS[id].zone == w.zone.id and not mine(id).has("k") and p.distance_to(sq(HuntData.LOADS[id].at)) < HuntData.BY_LOAD: return "adv:load_" + id
 		if not active(id) or where(id).zone != w.zone.id: continue
-		if job(id).kind in ["carry", "hunt", "escort"]: continue
+		if job(id).kind in ["carry", "hunt", "escort", "alive"]: continue
 		if job(id).kind == "clear":
 			if p.distance_to(sq(job(id).rag)) < D.BY_RAG: return "adv:rag-" + id
 		elif id == "wenzel":
@@ -571,7 +576,7 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	var id: String = {"hay": "hay", "fold": "fold", "trough": "trough", "flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
 	if what in ["heap", "high", "choose", "group"]:
 		d.badge = "C"
 		d.done = {"hole": [4, 0], "deaf": [1, 0]}
@@ -608,6 +613,13 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		var from := sq(EscortData.CARTS[id].way[0])
 		world.enter_zone(job(id).zone, from)
 		Run.P.position = _free(from + Vector2(90, 60), 16)
+		return
+	if job(id).get("kind", "") == "alive":
+		if id == "hay" and not Flow.over(): Save.d.flow = {"state": "done", "end": "held", "led": [[0, "gate"], [1, "sand"], [2, "crust"]]}
+		if id == "hay" and Troubles.state("dryfield") == null: Save.d.troubles.dryfield = {"state": "done", "at": 0.0, "el": "water", "fit": "perfect", "look": "", "by": "you"}
+		var to := sq(CageData.JOBS[id].cage).lerp(sq(CageData.JOBS[id].at), .4) + Vector2(0, 150)
+		world.enter_zone(job(id).zone, to)
+		Run.P.position = _free(to, 16)
 		return
 	if HuntData.LOADS.has(id):
 		var by := sq(HuntData.LOADS[id].at)

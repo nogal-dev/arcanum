@@ -142,6 +142,7 @@ static func _paid(id: String, n: Dictionary, close: Callable, reopen: Callable) 
 	var said := W.O_CLEAR
 	if id == "corwen": said = W.O_CORWEN
 	elif HuntWords.O.has(id): said = HuntWords.O[id][1 if m.get("how", "") == "alive" else 0]
+	elif Adventurers.job(id).kind == "alive": said = Cage.paid(id)
 	elif id == "ember": said = HuntWords.O_EMBER
 	elif id == "iceblock": said = HuntWords.O_ICE_LITTLE if m.k < .4 else HuntWords.O_ICE
 	elif Adventurers.job(id).has("bees"): said = W.O_BEES
