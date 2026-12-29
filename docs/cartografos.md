@@ -11,7 +11,7 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 - **Una mejora que enseñe lo completa que tienes una zona, sin números.** Dos ideas suyas: un orbe que se llena de líquido, o un borde dorado alrededor del mapa cuando ya lo tienes todo, como en los metroidvanias.
 - **Rumores de secretos** por todo el continente.
 - **Encontrar a sus miembros es una misión.** Se acerca el centenario del gremio, y el gerente no consigue dar con ellos porque están desperdigados.
-- **El centenario solo se completa cuando ya has fundado tu pueblo** (`asentamiento.md`), en el rango que sea. El trozo de mapa que falta es siempre el de tu pueblo, y lo pones tú.
+- **El centenario solo se empieza cuando ya has fundado tu pueblo** (antes, «se completa»; dueño, 29 de diciembre) (`asentamiento.md`), en el rango que sea. El trozo de mapa que falta es siempre el de tu pueblo, y lo pones tú.
 - **Aprobado:** el marco que se llena de tinta dorada, y la misión del centenario como está planteada abajo.
 - **El Diario tendrá una pestaña de Gremios,** con el principal (tu torre) y los secundarios: artesanos, aventureros, cartógrafos y los que vengan.
 
@@ -59,17 +59,32 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
   - **La hoja que tiene el gerente:** una línea que se cierra sobre sí misma, sin nombre. Quien haya visto los surcos o los dos túneles puede reconocerla.
   - **Lo que guarda:** un mapa por vuelta, que juntos enseñan el daño que va haciendo la ciudad (`ciudades.md`).
   - **Si la ciudad se instala** (dueño): primero dibuja esa zona, la de debajo del volcán, y cuando la acaba se va a vivir a un convoy, porque no aguanta en una casa quieta. Su hoja vale para el centenario.
-  - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. De Claude, por aprobar: se dibuja andándola, como cualquier mapa, y no hace falta matar nada. En la mesa del centenario se ven entonces dos huecos: ese, que todos sabían que faltaba y nadie quiso ir a hacer, y el de tu pueblo, que nadie esperaba. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
+  - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. De Claude, por aprobar: se dibuja andándola, como cualquier mapa, y no hace falta matar nada. En la mesa es un hueco más: él viene con el trozo de la ruta, y reconoce que ese otro no se ha atrevido a hacerlo. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
 - **Uno que se ha perdido,** y le da una vergüenza terrible.
 - **Una que murió.** Encuentras su último mapa, acabado, y se lo llevas al gerente.
 
-**El final:** la oficina es demasiado pequeña y la fiesta sale a la calle. Cada uno pone su mapa en la mesa y, al juntarlos, encajan en uno solo del continente. **Queda un hueco que nadie ha dibujado,** porque cada uno creía que era de otro. Es tu pueblo. Pones tu hoja y encaja (decidido).
+**Se celebra con quien hayas encontrado (dueño, 29 de diciembre).** No hace falta tener el mapa entero, solo tu parte, que es tu pueblo. Con ella ya puedes empezarlo.
+
+![La mesa](cartografos-mesa.jpg)
+
+- **Vienen los cartógrafos que has encontrado** y cada uno pone su trozo, como un puzle. Los de quienes no has encontrado se quedan en blanco.
+- **Tú puedes haber estado ahí y no haber dado con ellos.** «Pero si yo he pasado por ahí». «¿Y no has visto a tal? Pues sin él no podemos acabar el mapa». Así sabes dónde te queda algo por encontrar, y el juego no te manda a buscarlo.
+- **De Claude, por aprobar:**
+  - **Las sillas.** Hay una por cada uno. Las de quienes faltan están vacías, con una tarjeta y su nombre. La tuya no estaba puesta, porque nadie sabía que tu trozo faltaba.
+  - **Quien los conoce, habla de ellos:** «A esta le prometí un compás». Nadie dice dónde están, y cada uno suelta algo de cómo es.
+  - **La fiesta se hace igual,** aunque solo hayas encontrado a uno: tres personas en una mesa enorme.
+  - **El mapa se queda colgado en la oficina, con sus huecos.** Cada cartógrafo que encuentres después llega, pone su trozo y se sienta en su silla. La recompensa va por trozos.
+  - **Al poner el último,** la segunda fiesta, la de verdad, en la calle.
+  - **La hoja que guarda el gerente** de cada uno solo te la da si se la pides. Es la segunda ayuda, para quien se atasque.
+  - **Siempre se puede acabar:** de quien ha muerto se trae su último mapa, y la zona de debajo del volcán, si no la dibuja él, la dibujas tú.
+
+**El final, con el mapa entero:** la oficina es demasiado pequeña y la fiesta sale a la calle. Todos los trozos encajan en uno solo del continente. **El de tu pueblo no lo había dibujado nadie,** porque cada uno creía que era de otro, y es el que pones tú en la primera reunión (decidido).
 
 **Por qué nadie lo había dibujado:**
 - **Luz:** era de forajidos. Quien entraba con instrumentos de medir salía sin ellos.
 - **Oscuridad:** era una avanzadilla secreta de la Orden.
 
-**Si aún no tienes pueblo,** puedes ir buscando a la gente igual. El gerente va extendiendo las hojas en la mesa, el hueco se ve venir, y él espera: sin eso no hay fiesta. De paso es una pista de que allí hay algo, sin decir qué.
+**Si aún no tienes pueblo,** puedes ir buscando a la gente igual. Los trozos se van quedando en la oficina, y el gerente espera: sin el tuyo no hay fiesta.
 
 **Lo que ganas:** tu pueblo sale en el mapa del continente, con el nombre que le pusiste.
 

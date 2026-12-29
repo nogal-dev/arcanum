@@ -80,7 +80,7 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 | **La vidriera** | La catedral de la Vela | Según la luz que le das, cuenta una cosa u otra |
 | **El libro de huéspedes** | La posada vieja | Los últimos nombres antes de que se cortara el camino. Alguno lo conoces |
 | **Las cartas de los gremios** | Tu casa, en tu pueblo | Idea del dueño (29 de diciembre): cómo llega cada una, el águila de viento, la hoja que se quema al revés y la clavada en la cabecera (`pueblos-primer-nivel.md`) |
-| **La mesa del centenario** | Los cartógrafos | Juntas los mapas y ves el hueco de tu pueblo |
+| **La mesa del centenario** | Los cartógrafos | Juntas los trozos, pones el de tu pueblo y ves los huecos de quienes no has encontrado |
 
 ### Las reglas
 
