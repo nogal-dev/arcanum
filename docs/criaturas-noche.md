@@ -21,6 +21,7 @@
   - Solo elemento: polilla (fuego), comadrejas (viento) y gusanos (hielo).
   - Puede ser cualquier forma, básica o derivada.
 - **La comadreja, sencilla** (dueño): todas iguales. Corre a tu alrededor cada vez más cerca y, al cerrar la vuelta, corta. Las tres de la leyenda son una cacería (abajo).
+- **Diseños elegidos** (dueño, 29 de diciembre, sobre los bocetos del Cartógrafo): la garza es la **B, Agua**, azul y con plumas en olas; el sapo, el **A, Corredor**, con su raya amarilla. El C, de barro, le hace gracia por si más adelante cambia de color según el sitio; de momento no. El Risco está sin elegir. Los dibujos finales, cuando estén decididas todas las zonas.
 - **De dónde salen:** el escarabajo pelotero, la garza (martinete), el sapo corredor de las marismas, el chotacabras al que le brillan los ojos en los caminos y el gusano de hielo de los glaciares son de verdad y viven de noche.
 - **Lo que son:** piedra en la cantera, fuego en la ceniza, agua en la marisma, viento en el Risco y hielo en Aguaescarcha.
 - **Repasado:** en el Risco iba un búho, pero el bosque de la horca ya tiene el suyo. El chotacabras nunca se pone a menos de cinco casillas de un borde. La araña no teje en los cinco árboles que suenan.
