@@ -54,11 +54,12 @@ Idea del dueño, 24 de diciembre. **Sin diseñar del todo ni construir.** Se jun
 - **Stormcrag:** cuelga de una pared con una cuerda, porque desde abajo no se ve bien.
 - **Cantera:** solo hace mapas de lo que hay debajo.
 - **Gallows Crag:** ha dejado un hueco en blanco a propósito. Sabe lo que hay ahí y no quiere que nadie vaya. **Es el miembro del Círculo** (más abajo).
-- **La ciudad de acero y vapor** (idea del dueño, 29 de diciembre): vive en una casa de la propia ciudad, que ya se mueve sola. El resto es de Claude, por aprobar:
+- **La ciudad de acero y vapor** (idea del dueño, 29 de diciembre): vive en una casa de la propia ciudad, que ya se mueve sola. El resto es de Claude, aprobado el mismo día con el cambio del final:
   - **Por qué no ha vuelto:** la ciudad no pasa por la capital, y él no se baja, porque se perdería un trozo.
   - **La hoja que tiene el gerente:** una línea que se cierra sobre sí misma, sin nombre. Quien haya visto los surcos o los dos túneles puede reconocerla.
   - **Lo que guarda:** un mapa por vuelta, que juntos enseñan el daño que va haciendo la ciudad (`ciudades.md`).
-  - **Si la ciudad se instala,** no aguanta en una casa quieta y se va a vivir a un convoy.
+  - **Si la ciudad se instala** (dueño): primero dibuja esa zona, la de debajo del volcán, y cuando la acaba se va a vivir a un convoy, porque no aguanta en una casa quieta. Su hoja vale para el centenario.
+  - **Si no se instala, esa hoja la haces tú** (dueño), en una zona muerta y de las más peligrosas. De Claude, por aprobar: se dibuja andándola, como cualquier mapa, y no hace falta matar nada. En la mesa del centenario se ven entonces dos huecos: ese, que todos sabían que faltaba y nadie quiso ir a hacer, y el de tu pueblo, que nadie esperaba. Si la hiciste tú y la ciudad se instala después, él la vuelve a dibujar, porque ya no se parece en nada, y guarda la tuya al lado: es la única que queda de cómo era.
 - **Uno que se ha perdido,** y le da una vergüenza terrible.
 - **Una que murió.** Encuentras su último mapa, acabado, y se lo llevas al gerente.
 
