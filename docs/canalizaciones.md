@@ -10,7 +10,7 @@ Daño por segundo, sobre el de hoy (100). El gasto de maná no cambia.
 
 | Elemento | Qué hace | Daño por segundo |
 |---|---|---|
-| **Fuego** | Lanzallamas que **se concentra** (dueño): empieza ancho y coge a todos los de delante, y en dos segundos y medio se cierra en un rayo fino que hace mucho más daño, pero solo al primero que toca, y hay que apuntarlo | De 65 a cada uno a 150 a uno solo |
+| **Fuego** | Lanzallamas que **se concentra** (dueño): empieza ancho y coge a todos los de delante, y en dos segundos y medio se cierra en una llama estrecha que hace mucho más daño, pero solo al primero que toca, y hay que apuntarla | De 65 a cada uno a 150 a uno solo |
 | **Agua** | Un chorro que **se abre** (dueño): empieza estrecho y empuja fuerte a uno, que se lleva por delante a los de detrás; en dos segundos y medio se abre y aparta a todos los de delante, más despacio | De 90 a uno, más choques medios, a 60 a cada uno, sin choques |
 | **Tierra** | **Va por debajo del suelo** y le sale a los pies, sin parar, al que eliges. Pasa bajo rocas, muros y otros enemigos, y **quien pise el surco tropieza** (dueño) | 95 al que eliges; el surco no hace daño |
 | **Viento** | Un remolino tumbado, que gira a lo largo. **A quien toca la punta se queda enganchado en ella** y se mueve con ella; pasándola por otros, los enganchas también. Al soltar en movimiento, salen lanzados todos (dueño) | 45 a cada enganchado, y un choque fuerte al lanzarlos |
@@ -50,7 +50,7 @@ Una canalización es constante (dueño, 28 de diciembre): todas tienen que tener
   - **A los cinco segundos lo perfora,** una vez: 150 de golpe, y la punta asoma por detrás. Desde ahí alcanza también al que tenga pegado a la espalda, con la mitad de daño.
   - No frena ni empuja: el acero no controla.
   - El último nivel de maestría lo hace descomunal, de media pantalla (aprobado).
-- **Fuego:** se queda en rayo fino. La llama pasa de naranja a amarilla y a blanca según se concentra. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
+- **Fuego:** se queda en un lanzallamas fino, nunca en un láser (dueño, 29 de diciembre: el rayo se confundía con el Haz, y cambiaba demasiado de principio a fin). Cerrada mide media casilla de ancho, con lenguas de fuego hasta la punta, y se corta en el primero que toca: si toca a dos a la vez, el más cercano a ti. El centro pasa de naranja a amarillo y a blanco; el borde sigue naranja. Si sueltas y vuelves a apretar, empieza ancho otra vez: a toques es para grupos, y aguantando, para uno.
 - **Agua:** se queda abierta y los tiene a raya. A toques es para estrellar a uno.
 - **Relámpago** (dueño): el principal es al que apuntas; los demás se suman cuando están a unos dos pasos y medio de alguien ya enganchado, y se sueltan si se alejan. Cifras propuestas:
 
@@ -126,7 +126,7 @@ En las que hacen algo fuerte al soltar, **el libro se cierra de golpe y eso es l
 
 | Elemento | Orbe y lanza | Trampa y nova | Canalización |
 |---|---|---|---|
-| Fuego | Explota; deja fuego | Llamarada; cobra lo que ardía | Se cierra en un rayo |
+| Fuego | Explota; deja fuego | Llamarada; cobra lo que ardía | Se cierra en una llama estrecha |
 | Agua | Salpica; los junta en la punta | Al centro; giran | Se abre y los aparta |
 | Tierra | Golpe; pinchos en fila | Los lanza; corta ataques | Por debajo; tropiezan al venir |
 | Viento | Empuja; atrae | Tornado; barre | Los enganchas y los lanzas |
