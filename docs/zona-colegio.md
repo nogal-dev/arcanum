@@ -68,6 +68,8 @@ Los números, como en el dibujo:
 
 **El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal.
 
+**Las clases y sus asignaturas** están en `colegio-clases.md`.
+
 ### Cómo funciona el hechizo (dueño, 30 de diciembre)
 
 - **Una runa es un catalizador.** Grabar un hechizo no es lanzarlo: lo amplifica, pero alguien tiene que estar dándole maná todo el tiempo.
