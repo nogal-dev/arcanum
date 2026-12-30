@@ -69,7 +69,7 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **La terminas tú,** cuando ya eres Gran Maestro: conoces la historia de los hermanos y has visto en algún sitio la otra parte.
 - **Se enciende entre dos:** tú das maná a la de arriba y Solenne a la de abajo. El círculo se cierra, y el maná del edificio empieza a dar la vuelta, a reciclarse y a repartirse en los giros.
 
-**Detalles de Claude, por aprobar:**
+**Detalles de Claude** (el dueño ha dicho que sí a la casa redonda; lo demás se le ha enseñado y no ha cambiado nada):
 
 - **El fresco:** el cielo de noche y la fundadora, ella sola, levantando el Aro. Es la mentira oficial, pintada encima de la prueba. **Las estrellas no son las de verdad:** quien lo pintó fue tapando las runas, y donde había un cruce de trazos puso una estrella. Se puede notar desde la primera vez que subes.
 - **Dónde está el dibujo entero:** en la cueva del hermano, que también es redonda (`brazaletes.md`). Él lo acabó en su pared, para nadie. La ves en tercero sin saber qué es, y la puedes copiar en tu cuaderno (`cuaderno-dibujos.md`). Si no la copiaste, hay que volver.

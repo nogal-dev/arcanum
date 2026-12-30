@@ -92,16 +92,26 @@ Los números, como en el dibujo:
 
 **La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. 
 
-**Propuesta de Claude, por aprobar** (`zonas/aro-entrada.jpg` y `zonas/aro-entrada-dentro.jpg`, `tools/planos/colegio_entrada.py`): tres maneras de verlo por fuera, con el mismo interior.
+**La entrada, decidida por el dueño (30 de diciembre; `zonas/aro-entrada.jpg` y `zonas/aro-entrada-dentro.jpg`, `tools/planos/colegio_entrada.py`):**
 
-- **A. La cuna:** de piedra, sobria. **B. La gradería** (la recomendada): todo escalones, donde se sienta el Colegio entero, y desde ahí se ve el torneo de entrada en el patio. **C. La loma:** hierba encima.
-- **El tejado se hunde en forma de cuenco,** en cualquiera de las tres: el aro que gira barre una bola, y contra un tejado plano chocaría.
-- **El Aro sube un poco** respecto a los dibujos de antes: el de dentro pasa a seis casillas del suelo para que quepa la sala. El de fuera sigue enterrado diez.
-- **El techo de la sala es la panza del cuenco,** con las runas brillando encima de quien entra.
-- **En el centro, la escalera al comedor:** el punto de abajo del aro que gira, que no se mueve de sitio.
-- **A los lados, las dos curvas:** el suelo se dobla y sube por la pared, y ahí empieza el pasillo de las clases. Es donde cambia el peso.
-- **Lo demás de la sala:** portería; tablón de notas, la tuya junto a la de tu amigo; cuadros de las promociones, de ocho en ocho, y en uno falta una cara; despacho de Edric; cuarto de los faroles; ropero, con los ocho ganchos del torneo; y el almacén, con una reja por la que bajan bandejas de comida (pista de El sótano).
-- **En el patio, delante de la puerta,** la fundadora con la mano tendida a un pedestal vacío (`brazaletes.md`).
+- **Por delante,** según llegas de la ciudad, una **gradería:** todo escalones, donde se sienta el Colegio. **Por detrás,** hacia el muelle, una **loma** de hierba, y el musgo ha empezado a subirse por los lados del aro de fuera. Solo por detrás.
+- **Delante entra cualquiera:** hay una admisión larga en medio de la sala, y quien no es mago espera ahí a que vengan a por él. Ahí van también los **cuadros de las promociones,** para presumir de quien se ha graduado.
+- **Detrás, solo magos y quien trabaja aquí:** el tablón de notas, para que nadie de fuera se lleve una, la escalera y las dos curvas.
+- **En la pared del fondo:** en medio, quien da los encargos; a un lado, faroles y ropero en una habitación grande; al otro, el almacén y la reja que baja. La cárcel no puede estar junto a la puerta.
+- **Los encargos no los da Edric:** es el segundo al mando, y lleva los de ascenso, como supervisor de parte de Solenne. Los de cada día los da otro personaje, ajeno a las clases, con quien vas cogiendo trato y que te cuenta rumores del Colegio si hablas con él.
+
+**Lo que ya se le había propuesto y no ha cambiado:** el tejado hundido en cuenco, porque el aro que gira barre una bola; el Aro, un poco más alto que en los dibujos de antes (el de dentro, a seis casillas del suelo); las runas en el techo de la sala; la escalera del centro al comedor; y las dos curvas, donde el suelo sube por la pared y cambia el peso.
+
+**Propuesta de Claude, por aprobar:**
+
+- **La puerta de atrás, en la loma,** da al almacén: por ahí entra lo que llega al muelle. Y por ahí metieron a la gente del sótano, sin pasar por la admisión.
+- **Quien da los encargos: Barnaby,** sesenta y tantos, con chaleco y un lápiz en la oreja. Se quedó en segundo curso, hace más de cuarenta años, y nunca se fue. Lo sabe todo de todos, y lo cuenta según el trato que tengáis:
+  - al principio, solo el encargo y un chiste malo;
+  - con unos cuantos hechos, rumores de los profesores y dónde está lo escondido;
+  - con más, que sube cena para veinticuatro y baja para treinta, y no le salen las cuentas (pista de El sótano);
+  - al final, quién falta en el cuadro.
+- **El cuadro en el que falta una cara** es el de su año, y la cara rascada es la de **Noctis,** que era su mejor amigo. El Colegio la borró cuando se fue al Círculo, como antes borró al hermano. Es el espejo de lo tuyo: tú también tienes ahora un mejor amigo, y a Lucan.
+- **Edric** tiene el despacho arriba, junto a la sala de reuniones. El día de un ascenso baja, y os lo encontráis los dos con Barnaby.
 
 **Cómo se pasa de un aro al otro.** El de dentro gira sobre dos puntos que no se mueven de sitio: arriba y abajo.
 
@@ -151,5 +161,5 @@ El castillo del acantilado y el templo quedan en la mitad este.
 ## Por decidir
 
 - Las ideas del dueño sobre la torre, el gremio y ser mago.
-- Si Noctis estudió aquí y fue el mejor alumno de Solenne (`torres.md`).
+- Si Noctis estudió aquí y fue el mejor alumno de Solenne (`torres.md`), y si es la cara que falta en el cuadro.
 - Cómo queda la zona tras cada final, cuando se cierre El sótano.
