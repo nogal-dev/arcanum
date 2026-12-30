@@ -90,7 +90,18 @@ Los números, como en el dibujo:
 - **De noche se pasa de un aro al otro por los dos lados,** a media altura, que es donde se tocan. Uno da a la biblioteca y el otro a la enfermería. Abajo no hay paso.
 - **Si una noche no se tumba,** es que el Gran Maestro no duerme.
 
-**La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. Sin dibujar todavía. Por ver con él: dónde quedan las runas, que estaban en el suelo de ese mismo sitio (de Claude: en el techo de esa sala, encima de quien entra).
+**La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. 
+
+**Propuesta de Claude, por aprobar** (`zonas/aro-entrada.jpg` y `zonas/aro-entrada-dentro.jpg`, `tools/planos/colegio_entrada.py`): tres maneras de verlo por fuera, con el mismo interior.
+
+- **A. La cuna:** de piedra, sobria. **B. La gradería** (la recomendada): todo escalones, donde se sienta el Colegio entero, y desde ahí se ve el torneo de entrada en el patio. **C. La loma:** hierba encima.
+- **El tejado se hunde en forma de cuenco,** en cualquiera de las tres: el aro que gira barre una bola, y contra un tejado plano chocaría.
+- **El Aro sube un poco** respecto a los dibujos de antes: el de dentro pasa a seis casillas del suelo para que quepa la sala. El de fuera sigue enterrado diez.
+- **El techo de la sala es la panza del cuenco,** con las runas brillando encima de quien entra.
+- **En el centro, la escalera al comedor:** el punto de abajo del aro que gira, que no se mueve de sitio.
+- **A los lados, las dos curvas:** el suelo se dobla y sube por la pared, y ahí empieza el pasillo de las clases. Es donde cambia el peso.
+- **Lo demás de la sala:** portería; tablón de notas, la tuya junto a la de tu amigo; cuadros de las promociones, de ocho en ocho, y en uno falta una cara; despacho de Edric; cuarto de los faroles; ropero, con los ocho ganchos del torneo; y el almacén, con una reja por la que bajan bandejas de comida (pista de El sótano).
+- **En el patio, delante de la puerta,** la fundadora con la mano tendida a un pedestal vacío (`brazaletes.md`).
 
 **Cómo se pasa de un aro al otro.** El de dentro gira sobre dos puntos que no se mueven de sitio: arriba y abajo.
 
