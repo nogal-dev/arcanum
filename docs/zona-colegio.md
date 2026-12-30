@@ -12,10 +12,10 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 
 ## La zona (propuesta)
 
-Unas 208 × 250 casillas, neutral. De la puerta de la ciudad a la torre hay unas 110.
+Unas 220 × 235 casillas, neutral, justo encima de El Alto y con su mismo ancho. El río queda abajo, en El Alto, y rodea la muralla.
 
 1. **El Colegio,** en una colina de tres terrazas.
-2. **La puerta de los pueblos,** en la muralla, con un puente. Es nueva: hay que contarla al hacer ese barrio. A la torre se llega también desde El Alto, sin pasar por la capital.
+2. **La puerta de los pueblos,** en la muralla, con un puente; cae ya en el mapa de la capital. Es nueva: hay que contarla al hacer ese barrio. A la torre se llega también desde El Alto, sin pasar por la capital.
 3. **La calle de los alumnos,** entre la puerta y la torre: taberna, velas, papel y túnicas de segunda mano. Los alumnos suben de día y bajan al atardecer con farolillos.
 4. **Las huertas del río,** con molinos. Es la aldea del norte que pedía `mundo.md`.
 5. **El campo de los viajeros.**

@@ -54,9 +54,9 @@ def hill(im,q,ox=0,oy=0):
     for k in(3.4,2.5,1.6): a,b=P(x-k,y-k); c,e=P(x+k,y+k); d.pieslice([a,b,c,e],80,280,fill=(196,188,168),outline=(90,80,70),width=L)
 if __name__=='__main__':
     import subprocess,os,tempfile
-    q=16; X0,Y0,WW,HH=66,92,72,84; tmp=os.path.join(tempfile.gettempdir(),'colegio16.png')          # the zone's plan, twice as big, and its middle
+    q=16; X0,Y0,WW,HH=136,98,72,84; tmp=os.path.join(tempfile.gettempdir(),'colegio16.png')          # the zone's plan, twice as big, and its middle
     subprocess.run([sys.executable,os.path.join(os.path.dirname(os.path.abspath(__file__)),'colegio.py'),tmp],env={**os.environ,'CLEAN':'1','Q':'16'},check=True)
-    im=Image.open(tmp).convert('RGB').crop((X0*q,Y0*q,(X0+WW)*q,(Y0+HH)*q)); os.remove(tmp); W,H=im.size; d=ImageDraw.Draw(im); P=lambda x,y:((x+100-CX-X0)*q,(y+134-CY-Y0)*q)
+    im=Image.open(tmp).convert('RGB').crop((X0*q,Y0*q,(X0+WW)*q,(Y0+HH)*q)); os.remove(tmp); W,H=im.size; d=ImageDraw.Draw(im); P=lambda x,y:((x+170-CX-X0)*q,(y+140-CY-Y0)*q)
     N=[('La escalera','siempre abierta: nadie pregunta quién eres hasta la torre',28.5,79),
        ('Las diez plazas','una por elemento: aquí practican, y puedes medirte con ellos',4.4,48),
        ('La cuadra y la cuesta de los carros','los sacos suben por aquí',56.6,72.6),

@@ -21,17 +21,9 @@ def paste(q,cx,cy,w,h,edge=5,line=(60,42,28)):
     w,h=int(w*SQ),int(h*SQ); q=q.resize((w,h),Image.LANCZOS); x,y=int(cx*K-w/2),int(cy*K-h/2)
     m=Image.new('L',(w,h)); ImageDraw.Draw(m).rounded_rectangle([0,0,w-1,h-1],int(9*K),fill=255)
     im.paste(q,(x,y),m); ImageDraw.Draw(im).rounded_rectangle([x,y,x+w,y+h],int(9*K),outline=line,width=edge)
-# --- the capital: both quarters over the round of its whole hill
-cx,cy=858*G,452*G
-R=136*SQ; X,Y=cx*K,cy*K
-lay=Image.new('RGB',im.size); m=Image.new('L',im.size); d=ImageDraw.Draw(im)
-d.ellipse([X-R,Y-R,X+R,Y+R],fill=(196,184,160),outline=(60,42,28),width=8)
-for r in (117,88,69,53,30): d.ellipse([X-r*SQ,Y-r*SQ,X+r*SQ,Y+r*SQ],outline=(150,136,112),width=5)
-for n,ox,oy,w,h in (('capgate',148,67,116,134),('workshops',118,-11,128,128)):
-    q=Image.open(f'{M}{n}.webp').convert('RGB').resize((int(w*SQ),int(h*SQ)),Image.LANCZOS); p=(int(X-ox*SQ),int(Y-oy*SQ)); lay.paste(q,p); m.paste(255,(p[0],p[1],p[0]+q.width,p[1]+q.height))
-c=Image.new('L',im.size); ImageDraw.Draw(c).ellipse([X-R,Y-R,X+R,Y+R],fill=255)
-from PIL import ImageChops
-im.paste(lay,(0,0),ImageChops.multiply(c,m)); d=ImageDraw.Draw(im); d.ellipse([X-R,Y-R,X+R,Y+R],outline=(60,42,28),width=8)
+# --- the capital: its round comes from zonas/capital.py, and is laid further down
+cx,cy=858*G,452*G; R=136*SQ; X,Y=cx*K,cy*K; d=ImageDraw.Draw(im)
+sys.path.insert(0,'tools/planos/zonas'); import capital; ROUND,RM=capital.city(SQ)
 PLAN=(250,236,200)
 hx,hy=573*G,1126*G; jt=Image.open(sc+'/anillo.webp').convert('RGB')
 sea=im.getpixel((int(1000*G*K),int(1560*G*K))); print('sea',sea)
@@ -62,15 +54,27 @@ d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.lin
 for k in 'bpudvhxs': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
 r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
 # the old rise is not laid: its hill is part of El Alto's plan (tools/planos/zonas/colina.py)
-# --- the College's own zone, north of the river, and the river round the capital's wall (2.4 px a square: 208 x 250 from X-637, Y-757)
+# --- the capital as a square with its corners, and what touches it: 2.4 px a square, all of it edge to edge
 import subprocess,os,tempfile
-tmp=os.path.join(tempfile.gettempdir(),'colegio.png'); subprocess.run([sys.executable,'tools/planos/zonas/colegio.py',tmp],env={**os.environ,'CLEAN':'1'},check=True)
-land=(216,207,152); X,Y=int(cx*K),int(cy*K); zx,zy=X-637,Y-757; d=ImageDraw.Draw(im)
-d.line([(X-850,Y-152),(X-760,Y-180),(X-637,Y-222),(X-540,Y-262),(X-400,Y-290),(X-250,Y-270)],fill=land,width=50,joint='curve')
-for r,c in((R+32,(58,96,124)),(R+30,(92,142,176))): d.arc([X-r,Y-r,X+r,Y+r],208,372,fill=c,width=30)
-c=Image.open(tmp).convert('RGB').resize((499,600),Image.LANCZOS); os.remove(tmp); mm=Image.new('L',c.size,255); ImageDraw.Draw(mm).ellipse([X-R-zx,Y-R-zy,X+R-zx,Y+R-zy],fill=0); im.paste(c,(zx,zy),mm)
-d=ImageDraw.Draw(im); d.line([(zx,zy+600),(zx,zy),(zx+499,zy),(zx+499,Y-R-14)],fill=PLAN,width=8)
-paste(crop('docs/zonas/alto-plano.png',(42,102,1800,1380)),cx-136*1.5-165,cy+20,220,160,8,PLAN)
+def plan(n,w,h):
+    t=os.path.join(tempfile.gettempdir(),n+'.png'); subprocess.run([sys.executable,f'tools/planos/zonas/{n}.py',t],env={**os.environ,'CLEAN':'1'},check=True)
+    p=Image.open(t).convert('RGB').resize((round(w*SQ),round(h*SQ)),Image.LANCZOS); os.remove(t); return p
+X,Y=int(cx*K),int(cy*K); x0,y0=X-326,Y-364; jx,jy=map(round,at(334,-280)); jy0=round(at(64,-550)[1]); d=ImageDraw.Draw(im)
+d.line([(X-850,Y-152),(X-760,Y-180),(X-637,Y-222),(X-540,Y-262),(X-400,Y-290),(X-250,Y-270)],fill=(216,207,152),width=84,joint='curve')
+c=plan('capital',288,288); m=Image.new('L',c.size,255); ImageDraw.Draw(m).rectangle([0,jy0-y0,jx-x0,c.height],fill=0); im.paste(c,(x0,y0),m)          # (the stone road's own corner shows there)
+b=y0+c.height; d.polygon([(jx,b),(x0+int(96*SQ),b),(x0+int(88*SQ),b+20),(jx,b+44)],fill=(226,206,150))
+d.polygon([(x0+int(99*SQ),b),(x0+c.width,b),(x0+c.width,b+60),(jx+4,b+60),(jx+4,b+46),(x0+int(90*SQ),b+20)],fill=(134,178,192)); d.polygon([(jx+2,b),(x0+int(92*SQ),b),(x0+int(86*SQ),b+14),(jx+2,b+32)],fill=(132,150,84))
+# the bay and the gulf in one water: pale by the shore, deep away from it, melting into what the base has
+u0,v0,u1,v1=jx-140,Y-172,x0+1100,b+330; reg=im.crop((u0,v0,u1,v1)); a=np.asarray(reg).astype(float); wat=(a[...,2]>a[...,0]+34)&(a[...,2]>a[...,1]+4); rx,ry=X-u0,Y-v0
+yy,xx=np.mgrid[0:a.shape[0],0:a.shape[1]]; wat&=(xx-rx)**2+(yy-ry)**2>R*R
+sml=lambda q_,s_: np.asarray(Image.fromarray((q_*255).astype('uint8')).resize((a.shape[1]//4,a.shape[0]//4)).filter(ImageFilter.GaussianBlur(s_/4)).resize((a.shape[1],a.shape[0]),Image.BICUBIC)).astype(float)/255
+far=np.clip(sml(wat.astype(float),42)*2.1-1.05,0,1)[...,None]; new=np.array([134,178,192])*(1-far)+np.array([72,120,170])*far
+fe=np.minimum.reduce([np.clip((a.shape[1]-xx)/330,0,1),np.clip((a.shape[0]-yy)/230,0,1),np.clip(yy/60+(xx<x0+691-u0)*1.,0,1),np.clip((xx-12)/16,0,1)])[...,None]*wat[...,None]
+im.paste(Image.fromarray((a*(1-fe)+new*fe).clip(0,255).astype('uint8')),(u0,v0))
+im.paste(ROUND,(X-ROUND.width//2,Y-ROUND.height//2),RM)
+c=plan('alto',220,185); im.paste(c,(x0-c.width,jy0-c.height)); ay=jy0-c.height; ax=x0-c.width
+c=plan('colegio',220,235); im.paste(c,(ax,ay-c.height)); d=ImageDraw.Draw(im)
+d.rectangle([ax,ay-c.height,x0,jy0],outline=PLAN,width=4); d.line([(ax,ay),(x0,ay)],fill=PLAN,width=4); d.line([(x0,jy0),(x0,y0),(x0+691,y0),(x0+691,b),(jx,b)],fill=PLAN,width=4)
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
@@ -84,9 +88,10 @@ def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
-a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto',30,(255,222,120)); T(cx-240,cy-462+80,'El Colegio',26,(255,222,120)); T(cx+60,cy-40,'La capital',36)
+a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-300,cy-345,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
+for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Jardines\ny academia'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
-for a in ((165,240,'Rayo, la sierra'),(1035,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
+for a in ((165,240,'Rayo, la sierra'),(930,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
 r=16*K

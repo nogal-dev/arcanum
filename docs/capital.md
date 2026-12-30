@@ -11,6 +11,8 @@ Diseño en marcha (23 de diciembre). **Construido (v0.95): el primer barrio, la 
 - **Grande de verdad:** un mapa grande en el que también se juega, con muchas casas, misiones y cosas que hacer. Se hace por secciones.
 - Misiones, secundarias, secretos y una mazmorra de alcantarillado debajo.
 
+**En el mapa del mundo la capital va en un cuadrado** (dueño, 30 de diciembre), de 288 casillas de lado: la ciudad redonda y, en las esquinas, el río que rodea la muralla, el golfo y campo, para que case con El Alto, el Colegio y el camino de la piedra. Los barrios sin hacer se ven como secciones con su nombre. Lo dibuja `tools/planos/zonas/capital.py`; al construir un barrio, se añade en `BUILT` y sale su mapa. De qué mapa del juego serán esas esquinas está por decidir.
+
 ## Cambios del dueño (23 de diciembre, sin construir)
 
 ![El plano con los cambios](capital/districts.png)
