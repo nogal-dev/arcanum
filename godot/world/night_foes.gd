@@ -25,6 +25,8 @@ static func born(e: Enemy) -> void:
 
 
 ## Nobody would tell it from a stone, unless its eyes shine or it has got up.
+## Lying there, with nothing done to it: no bar over a stone.
+static func asleep(e: Enemy) -> bool: return e.def.id == "nightjar" and doing(e) == "" and e.hp >= e.max
 static func unseen(e: Enemy) -> bool: return e.def.id == "nightjar" and doing(e) == "" and not glints(e)
 
 

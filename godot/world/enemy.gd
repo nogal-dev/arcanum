@@ -263,7 +263,7 @@ func _draw_person() -> void:
 ## Bars, statuses, names and words, on their own node so the book's pictures leave them out (GameWorld.LABELS).
 func _draw_labels() -> void:
 	if Run.quiet or sunk or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
-	if Sickles.calm(self): return
+	if Sickles.calm(self) or NightFoes.asleep(self): return
 	if def.has("person"): _person_labels(_labels)
 	elif Colossus.is_it(self) and (Colossus.together() or Colossus.asleep(self)): ColossusArt.labels(self, _labels)
 	else: _creature_labels(_labels)
