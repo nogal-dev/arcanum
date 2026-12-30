@@ -549,6 +549,9 @@ v0.182: the twelve shields (`world/shields.gd`, `shield_fx.gd`, `data/shield_dat
 
 v0.183: the twelve chains (`world/chains.gd`, `chain_fx.gd`, `data/chain_data.gd`). `Spells._chain` only opens one, and everything else unfolds in `Run.LINKS`. `Chains.button` gets each fresh press of a slot before casting. No longer the same as the browser's: `parity.mjs` with a chain will differ.
 
+v0.184: Inversion by spell. `RuneData.FLIP` (form, then element; row "" for waves, traps and beams) replaces `PACE`; `Runes.pace(el, form)`, `pace_text` for the book. `mods.flip` carries the factor beside `mods.speed`, which already has it: channels read `Channels.flip(w)` for what isn't a speed (fire's `shut`, water's `open`, steel, frost, darkness, steam's push; slow lightning and light join others one by one). A slowed lance lives longer, and lightning's pull waits for its end (`Lances._late`). Test `flip` measures every one with and without.
+
+
 
 
 

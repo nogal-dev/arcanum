@@ -2,6 +2,18 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.184: la runa de Inversión, hechizo a hechizo
+
+**Qué trae:** Inversión mira lo que tarda de verdad cada hechizo. La página del hechizo dice cuánto cambia.
+
+**Lo que decidí yo:**
+- El tope: ni más del 150 % más rápido ni más del 60 % más lento.
+- Los del centro, con un empujón: planta, agua, acero y tierra más rápidas en lanza; fuego, arena y oscuridad más rápidas en cadena, y vapor y acero más lentas.
+- El fuego canalizado tarda más en cerrarse. El rayo y la luz salen despacio y se enganchan de uno en uno.
+- En ola, trampa y haz, que van igual con todos los elementos, manda el carácter del elemento.
+
+**Para mirar jugando:** si el taladro de acero (3,3 s en vez de 5) y la lanza de arena (0,7 s en vez de 1,3) quedan demasiado buenos; si el rayo lento sirve para algo.
+
 ## v0.183: las doce cadenas
 
 **Qué trae:** cada cadena pasa de un enemigo a otro a su manera, y todas hacen algo distinto si solo hay uno. Luz y oscuridad, desde el panel F1.

@@ -2227,7 +2227,21 @@ Dark apprentice,Dark apprentice,Aprendiz oscuro
 A man,A man,Un mago
 A woman,A woman,Una maga
 Inversion,Inversion,Inversión
-"Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.","Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.","Da la vuelta al ritmo del elemento: los elementos más rápidos se vuelven los más lentos, y los más lentos, los más rápidos."
+"Fast spells become slow, and vice versa.","Fast spells become slow, and vice versa.","Los hechizos rápidos se vuelven lentos, y viceversa."
+"This one goes {n}% faster.","This one goes {n}% faster.","Este va un {n} % más rápido."
+"This one goes {n}% slower.","This one goes {n}% slower.","Este va un {n} % más lento."
+"This one takes longer to close.","This one takes longer to close.","Esta tarda más en cerrarse."
+"This one opens sooner.","This one opens sooner.","Esta se abre antes."
+"Its furrow runs twice as fast.","Its furrow runs twice as fast.","Su surco corre el doble de rápido."
+"Its tip follows you more slowly.","Its tip follows you more slowly.","Su punta te sigue más despacio."
+"It leaves your hand slowly, and those near join in one by one.","It leaves your hand slowly, and those near join in one by one.","Sale despacio de la mano, y los de cerca se enganchan de uno en uno."
+"The drill goes through sooner.","The drill goes through sooner.","El taladro atraviesa antes."
+"Its roots run faster.","Its roots run faster.","Sus raíces corren más."
+"It freezes sooner.","It freezes sooner.","Congela antes."
+"You draw faster.","You draw faster.","Dibujas más deprisa."
+"It takes longer to push you.","It takes longer to push you.","Tarda más en empujarte."
+"It leaves your hand slowly, and the flames join in one by one.","It leaves your hand slowly, and the flames join in one by one.","Sale despacio de la mano, y las llamas se suman de una en una."
+"Their shadow comes off sooner.","Their shadow comes off sooner.","Su sombra se suelta antes."
 Seeking,Seeking,Búsqueda
 What it sends out turns toward the nearest enemy.,What it sends out turns toward the nearest enemy.,Lo que lanza se tuerce hacia el enemigo más cercano.
 Distance,Distance,Lejanía

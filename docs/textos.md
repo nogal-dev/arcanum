@@ -39,7 +39,7 @@ Lo mismo con los demás: fracturar es del acero, electrizar del rayo, envenenar 
 | Diario, Hechos | What you have done in the world, as it happened: the people you helped, and the ones you failed or wronged. Every mage's record is different. | Nada: el título y la página ya lo dicen |
 | Árbol | This tree is about you, not your spells: health, mana, movement and defence. Changing your mind is always free. | You can change it whenever you like, for free. |
 | Maestrías | You can switch between the two options of any level you have reached at any time, for free. Click the other one to swap. | Click the other option to swap, for free. |
-| Runa de Inversión | Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest. | Fast elements become slow, and vice versa. («Los elementos rápidos se vuelven lentos, y viceversa»: del dueño) |
+| Runa de Inversión | Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest. | Fast elements become slow, and vice versa. (Puesto en la v0.184, con «hechizos» en vez de «elementos»; «Los elementos rápidos se vuelven lentos, y viceversa»: del dueño) |
 | Sellos | The first clear of each dungeon leaves a seal: a lasting reward. | Each dungeon leaves a seal the first time you clear it. |
 
 ## Para repasar

@@ -87,7 +87,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.183)
+## The game today (Godot, v0.184)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -112,7 +112,7 @@ Core principles (from the owner):
 - **Shadows of one tone** (v0.156.2, `world/shade.gd`): two shadows the game draws are no darker where they cross. **Whatever moves never draws its own:** it says its shape (`Shade.disc`, `oval`, `tex`, `box`, `line`, `shape`), and all of them are painted as one layer; creatures always, others once they ask (`Shade.join`). Things that lie still draw theirs through it too, and a creature's isn't added to them. Those painted in the maps still add, and so may two still things side by side.
 - In Spanish (v0.165.1, the owner's call) frost is **Hielo**, lightning **Rayo** and the beam **Haz**; proper names (Bruja de la Escarcha, Corazón de Escarcha), spells' names and the white frost on things keep their words.
 - Mastery with choices and milestones, deep mastery, arcane insight. Teaches only in a fight. Critical hits in three tiers, seen on the spell (look 0.1).
-- Spell runes: seven (Inversion, Seeking, Distance, Resonance, Trail, Step, Gemini), found in chests, inscribed on a spell; Brannoc's errand and trial.
+- Spell runes: seven (Inversion, Seeking, Distance, Resonance, Trail, Step, Gemini), found in chests, inscribed on a spell; Brannoc's errand and trial. **Inversion goes by spell** (v0.184, owner; `RuneData.FLIP`, factors from each one's real time, between ×.4 and ×2.5 and never so little that it doesn't show; on channels, how fast they close, open or spread); the orbs still go by element until the owner approves speeds of their own. **A rune is adapted to a form before being forbidden on it** (owner): the forms each one fits are to be gone over, the shield first. Tests: `flip`.
 - **Designed, not built:** shield fusions: + orb (shields circling you), **+ lance (a wall placed in front of you)**, + nova (barrier), + channel (toggled barrier); the water nova as whirlpool, sand nova as prison; signatures of the other forms.
 
 **Conjuring** (F: a ring round the mage, by steps: where, element, what, and, for what stays put, the exact spot up to 5 squares away; absorbing is one of the choices)
@@ -398,4 +398,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.183: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.184: one row per version in `docs/design.md`, newest on top.

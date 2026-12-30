@@ -82,7 +82,8 @@ static func _mods_of_slot(i: int, el: String, form: String) -> Dictionary:
 		mods.carry = infusion.carry
 	# the runes inscribed on this spell (v0.69); Inversion turns the element's pace around
 	mods.runes = Runes.on(el, form)
-	if mods.runes.has("inversion"): mods.speed = (1 + mods.speed) * Runes.pace(el) - 1
+	mods.flip = Runes.pace(el, form) if mods.runes.has("inversion") else 1.0
+	mods.speed = (1 + mods.speed) * mods.flip - 1
 	return mods
 
 

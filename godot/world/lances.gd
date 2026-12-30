@@ -41,7 +41,7 @@ static func open(el: String, a: float, off: float, L: float, half: float, base: 
 		"sand": w.s = {"in": [], "spat": []}
 		"steam": w.s = {"ticks": {}}
 		"light": if w.L > 60: w.L -= 14      # (it stands before the wall, not in it)
-	w.life = d.reach + d.get("back", 0.0) + d.after
+	w.life = d.reach / minf(1, 1 + mods.speed) + d.get("back", 0.0) + d.after
 	Run.LANCES.append(w)
 	return w
 
@@ -293,8 +293,11 @@ static func stage(at: float) -> int: return clampi(int(at / LanceData.KINDS.stee
 
 # ---- lightning
 
+## (slowed by the Inversion rune, they are pulled together that much later)
+static func _late(w: Dictionary) -> float: return maxf(0, w.ended - LanceData.KINDS[w.el].reach)
+
 static func _poles(w: Dictionary, d: Dictionary) -> void:
-	if w.t < d.pull or w.ended < 0: return
+	if w.ended < 0 or w.t - _late(w) < d.pull: return
 	if w.s.pairs == null:
 		w.s.pairs = []
 		var on: Array = w.met.filter(func(e): return _here(e) and e.trouble == "" and not e.has_meta("borne"))
@@ -313,7 +316,7 @@ static func _poles(w: Dictionary, d: Dictionary) -> void:
 					_bear(w, q[0], "pole", {"from": q[0].position, "to": q[0].position + q[1] * room * q[2] / (wa + wb)}, 0.0)
 					q[0].remove_meta("hurled")
 		if on.size() % 2: _alone(w, on[-1], d)
-	if w.t >= d.meet and not w.s.has("met"):
+	if w.t - _late(w) >= d.meet and not w.s.has("met"):
 		w.s.met = true
 		for q in w.s.pairs:
 			var at := []
@@ -474,7 +477,7 @@ static func borne(e: Enemy, dt: float, zone: Zone) -> bool:
 			else: to = w.o + w.way * maxf(back, LanceData.KINDS.wind.near + m.i * 16) + w.side * [0, 14, -14, 20, -20][m.i]
 		"pole":
 			var d: Dictionary = LanceData.KINDS.lightning
-			to = m.from.lerp(m.to, pow(clampf((w.t - d.pull) / (d.meet - d.pull), 0, 1), 1.8))
+			to = m.from.lerp(m.to, pow(clampf((w.t - _late(w) - d.pull) / (d.meet - d.pull), 0, 1), 1.8))
 		"fly":
 			to = e.position + e.position.direction_to(m.to) * 900 * dt
 			if w.t > m.till or e.position.distance_to(m.to) < 14: return _let_go(e, Vector2.ZERO)

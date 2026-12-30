@@ -105,11 +105,16 @@ static func brannoc_teaches() -> bool: return Save.d.get("karma", 0.0) > -20.0
 
 
 ## Inversion: the factor on a spell's speed.
-static func pace(el: String) -> float:
-	var p: float = RuneData.PACE.get(el, 1.0)
-	var lo: float = RuneData.PACE.values().min()
-	var hi: float = RuneData.PACE.values().max()
-	return (lo + hi - p) / p
+static func pace(el: String, form: String) -> float:
+	var row: Dictionary = RuneData.FLIP.get(form, RuneData.FLIP[""])
+	return row.get(el, 1.0)
+
+
+## And how the book says it.
+static func pace_text(el: String, form: String) -> String:
+	if form == "channel": return TranslationServer.translate(RuneData.FLIP_SAYS[el])
+	var f := pace(el, form)
+	return TranslationServer.translate(RuneData.FLIP_FAST if f > 1 else RuneData.FLIP_SLOW).format({"n": roundi(absf(f - 1) * 100)})
 
 
 ## Someone who could teach you to read the runes you carry. Returns a dialogue, or {} if they have nothing to say of it.

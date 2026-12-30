@@ -209,7 +209,7 @@ static func _land(w: Dictionary, l: Dictionary) -> void:
 		var other := _next(w, l.b)
 		if other != null:
 			var way := _next(w, l.b, w.met.keys() + [other])
-			if way != null: _leg(w, l.b, way, 1, {"side": true, "t0": w.t + d.gap})
+			if way != null: _leg(w, l.b, way, 1, {"side": true, "t0": w.t + d.gap / w.v})
 	var to := _next(w, l.b)
 	if l.i + 1 < w.n and to != null: _leg(w, l.b, to, l.i + 1, {"t0": w.t + d.gap / w.v})
 	else:

@@ -9,7 +9,7 @@ const ORDER := ["inversion", "seeking", "distance", "resonance", "trail", "step"
 
 ## name, what it does in the grimoire, and the forms it fits (on the others its slot shows as not fitting).
 const RUNES := {
-	"inversion": {"name": "Inversion", "desc": "Turns the element's pace around: the fastest elements become the slowest, and the slowest the fastest.",
+	"inversion": {"name": "Inversion", "desc": "Fast spells become slow, and vice versa.",
 		"forms": ["orb", "lance", "chain", "wave", "trap", "channel", "beam"]},
 	"seeking": {"name": "Seeking", "desc": "What it sends out turns toward the nearest enemy.",
 		"forms": ["orb", "chain", "trap", "orbit", "lance", "beam"]},
@@ -29,9 +29,29 @@ const RUNES := {
 ## the game is bigger now, so there may be more, or some may open earlier.
 const SLOTS_AT := [0, 30, 40]
 
-## Inversion: each element's pace (how fast its magic travels, as the game feels it), turned around between the slowest
-## and the fastest: a spell's speed is multiplied by (slowest + fastest - pace) / pace.
-const PACE := {"lightning": 1.6, "wind": 1.45, "fire": 1.1, "steel": 1.0, "frost": 1.0, "steam": .95, "water": .9, "sand": .9, "plant": .85, "earth": .72, "light": 1.0, "dark": .62}
+## Inversion: what it multiplies each spell's speed by (owner, 30 December: by spell, not by element). It comes from how long
+## each one really takes: the fast go as slow as the slow ones, and the other way round, up to FLIP_MOST, so that nothing
+## is too quick to follow. Those in the middle got a push by hand, one way or the other, so that it always shows (nothing
+## between .85 and 1.2). Waves, traps and beams all take the same whatever their element, so there it goes by its nature.
+## Channels are nearly instant: what changes is how fast they close, open or spread (FLIP_SAYS).
+const FLIP_MOST := [.4, 2.5]
+const FLIP := {
+	# (the orbs wait for their own speeds: these are still the element's)
+	"orb": {"lightning": .4, "wind": .53, "fire": 1.02, "steel": 1.22, "frost": 1.22, "steam": 1.34, "water": 1.47, "sand": 1.47, "plant": 1.61, "earth": 2.08, "light": 1.22, "dark": 2.5},
+	"lance": {"lightning": .4, "light": .4, "steam": .4, "dark": .5, "wind": .57, "frost": .7, "plant": 1.3, "water": 1.3, "steel": 1.3, "earth": 1.4, "fire": 2.2, "sand": 2.5},
+	"chain": {"lightning": .4, "light": .55, "wind": .6, "steam": .65, "steel": .7, "plant": 1.3, "fire": 1.5, "sand": 1.5, "dark": 1.6, "earth": 1.85, "water": 2.0, "frost": 2.1},
+	"channel": {"lightning": .4, "light": .5, "wind": .6, "steam": .6, "fire": .7, "frost": 1.35, "water": 1.5, "sand": 1.5, "steel": 1.5, "dark": 1.6, "plant": 1.7, "earth": 2.1},
+	"": {"lightning": .4, "wind": .53, "light": .6, "fire": .75, "steel": 1.25, "frost": 1.25, "steam": 1.35, "water": 1.45, "sand": 1.45, "plant": 1.6, "earth": 2.1, "dark": 2.5},
+}
+## What the book says under it on each spell.
+const FLIP_FAST := "This one goes {n}% faster."
+const FLIP_SLOW := "This one goes {n}% slower."
+const FLIP_SAYS := {
+	"fire": "This one takes longer to close.", "water": "This one opens sooner.", "earth": "Its furrow runs twice as fast.",
+	"wind": "Its tip follows you more slowly.", "lightning": "It leaves your hand slowly, and those near join in one by one.",
+	"steel": "The drill goes through sooner.", "plant": "Its roots run faster.", "frost": "It freezes sooner.", "sand": "You draw faster.",
+	"steam": "It takes longer to push you.", "light": "It leaves your hand slowly, and the flames join in one by one.", "dark": "Their shadow comes off sooner.",
+}
 ## Seeking: lances and beams bend toward an enemy within this angle of your aim; chains reach further.
 const SEEK_CONE := .44
 const SEEK_REACH := 1.5

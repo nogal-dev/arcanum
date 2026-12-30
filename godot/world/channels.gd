@@ -249,7 +249,10 @@ static func cracked(e: Body) -> float:
 
 # ---------- fire
 
-static func shut(w: Dictionary) -> float: return _ease((w.t if w.ended < 0 else w.ended) / K("fire").shuts)
+## The Inversion rune: how much faster or slower it closes, opens or spreads.
+static func flip(w: Dictionary) -> float: return w.mods.get("flip", 1.0)
+
+static func shut(w: Dictionary) -> float: return _ease((w.t if w.ended < 0 else w.ended) * flip(w) / K("fire").shuts)
 
 static func _fire(w: Dictionary, d: Dictionary) -> void:
 	var p := shut(w)
@@ -264,7 +267,7 @@ static func _fire(w: Dictionary, d: Dictionary) -> void:
 
 # ---------- water
 
-static func open(w: Dictionary) -> float: return _ease(((w.t if w.ended < 0 else w.ended) - K("water").from) / (K("water").opens - K("water").from))
+static func open(w: Dictionary) -> float: return _ease(((w.t if w.ended < 0 else w.ended) * flip(w) - K("water").from) / (K("water").opens - K("water").from))
 
 static func _water(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var p := open(w)
@@ -343,7 +346,7 @@ static func _wind(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var n: int = s.on.size()
 	# its tip goes where you aim, slower the more it carries; walls stop it
 	var to: Vector2 = w.o + w.way * clampf(minf(w.aim.distance_to(w.o), w.full), d.near, maxf(d.near, w.full))
-	s.tip = s.tip.move_toward(to, d.fast * (1 + w.mods.speed * .5) / (1 + d.heavy * maxi(0, n - 1)) * dt)
+	s.tip = s.tip.move_toward(to, d.fast * (1 + ((1 + w.mods.speed) / flip(w) - 1) * .5) * flip(w) / (1 + d.heavy * maxi(0, n - 1)) * dt)
 	var v: Vector2 = s.tip - w.o
 	if v.length() > 1:
 		var free := Lances._free(w.o, v.normalized(), v.length() + 14, w.storey) - 10
@@ -448,6 +451,10 @@ static func _lightning(w: Dictionary, d: Dictionary) -> void:
 					bd = far
 					j = i
 			if j < 0 or not _seen(net[j].position, e, w.storey): continue
+			# (slow lightning takes its time from one to the next)
+			if pass_ == 1 and flip(w) < 1:
+				if w.t - s.get("joined", 0.0) < .2 / flip(w): continue
+				s.joined = w.t
 			net.append(e)
 			from.append(j)
 			if pass_ == 1:
@@ -490,7 +497,7 @@ static func _steel(w: Dictionary, d: Dictionary, dt: float) -> void:
 		s.g = 0.0
 		s.through = -1.0
 		s.out = 0.0
-	s.g += dt
+	s.g += dt * flip(w)
 	w.end = maxf(30, on[0][1] + 5)
 	w.rows = [[e, lerpf(d.dmg[0], d.dmg[1], grown(w))]]
 	e.set_meta("cracked", [minf(d.most, d.crack * s.g), Run.time + d.lasts])
@@ -662,7 +669,7 @@ static func _frost(w: Dictionary, d: Dictionary, dt: float) -> void:
 		if _here(o) and o != e and not Combat.warm(o):
 			o.st.frost = maxf(o.st.frost, 1.0)
 			o.mag.frost = maxf(o.mag.frost, 1.0)
-	var rate: float = dt * (d.deep if Rules.mile("frost", "Deep freeze") else 1.0)
+	var rate: float = dt * flip(w) * (d.deep if Rules.mile("frost", "Deep freeze") else 1.0)
 	for o in chilled:
 		if o.tier == "boss" or Run.time < float(o.get_meta("thawed", -9.0)) or _ice_of(w, o) != null: continue
 		s.cold[o] = s.cold.get(o, 0.0) + rate * chilled[o]
@@ -717,7 +724,7 @@ static func _sand(w: Dictionary, d: Dictionary, dt: float) -> void:
 	var pad := Controls.device == Controls.Device.PAD
 	var free: float = w.free - 8 if w.free < w.full else w.full
 	var to: Vector2 = w.o + w.way * clampf(w.aim.distance_to(w.o), 30, maxf(30, free))
-	s.tip = s.tip.move_toward(to, (d.calm if pad else d.fast) * dt)
+	s.tip = s.tip.move_toward(to, (d.calm if pad else d.fast) * flip(w) * dt)
 	if s.tip.distance_to(w.o) > w.full + 30: s.tip = w.o + (s.tip - w.o).limit_length(w.full + 30)
 	w.end = w.o.distance_to(s.tip)
 	w.glow = .32
@@ -866,7 +873,7 @@ static func _steam(w: Dictionary, d: Dictionary, dt: float) -> void:
 			P.thrust = -w.way * d.kick
 			v = P.thrust
 	if still: return
-	s.push = minf(2, s.push + dt)
+	s.push = minf(2, s.push + dt * flip(w))
 	var fast: float = d.walk * s.push if s.push < 1 else lerpf(d.walk, d.run, s.push - 1)
 	# (you turn at once; your body takes a moment)
 	P.thrust = v.lerp(-w.way * maxf(fast, minf(v.length(), d.run) if v.dot(-w.way) > 0 else 0.0), minf(1, dt * 3.6))
@@ -962,6 +969,7 @@ static func _light(w: Dictionary, d: Dictionary) -> void:
 		var far: float = h.distance_to(w.s.at)
 		if far > d.from or far > 24 and Novas.lit(h, h.direction_to(w.s.at), far - 20, f.storey) < far - 20: continue
 		w.s.from.append(h)
+		if flip(w) < 1 and w.s.from.size() > w.t * flip(w) / .15: break
 	if e: w.rows = [[e, d.dmg[0] + d.flame * w.s.from.size()]]
 	w.glow = .5 + .08 * w.s.from.size()
 
@@ -985,7 +993,7 @@ static func _dark(w: Dictionary, d: Dictionary, dt: float) -> void:
 	if e == null: return
 	w.end = on[0][1] + 6
 	w.rows = [[e, d.dmg[0]]]
-	s.tear += dt
+	s.tear += dt * flip(w)
 	w.glow = .4 + .6 * s.tear / d.tears
 	s.pic = Umbra.shape(e)
 	if s.tear < d.tears: return
