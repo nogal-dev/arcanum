@@ -35,17 +35,29 @@
 
 Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos subes de rango y se abre el curso siguiente.
 
-| Curso | Formas (dueño) | Elementos (dueño) | Conjuros | Runas | Alquimia | Historia | Al acabar el curso |
+| Curso | Formas (dueño) | Elementos (dueño) | Conjuros (dueño) | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|---|
 | 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | Uno nuevo | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Otro | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
-| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | Uno grande | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
-| 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
+| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Dos que se combinan | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | Ver cuáles ayudan y cuáles empeoran | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Un artefacto: un conjuro listo para pelear | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
 - **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
   - **Cada +1 es un nivel entero** (dueño), con lo que se elige en su árbol de maestría.
   - **Si aún no tienes una forma, la clase te la enseña** (dueño): te la abre y te quedas con su nivel 1. Al Colegio no se llega al principio del juego, así que es buen momento. Al montarlo: hoy una derivada pide nivel 3 suyo y nivel 5 en las dos de las que sale, y aprenderla en clase tiene que saltárselo.
   - **El hechizo único de cuarto combina varias formas en uno** (dueño). Falta pensarlo.
+- **Conjuros, curso a curso (dueño, 30 de diciembre):**
+  - **Primero:** un conjuro nuevo.
+  - **Segundo:** dos que se combinen con otros, como el palo que luego se quema y es una antorcha. Si no tuviera sentido, uno; no se crean por crear.
+  - **Tercero: juzgar.** Al conjurar en un problema ves cuáles ayudan (karma bueno) y cuáles lo empeoran (karma malo). **Nunca cuánto ni cuál es el mejor:** si hay cuatro buenos, te dice cuatro.
+  - **Cuarto: un artefacto** que lleva preparado **un** conjuro en versión de combate, algo potenciada: con el de agua, una nube enorme que empapa una zona; con el de fuego, un trozo grande de suelo en llamas. Se usa al momento, sin abrir el libro, y luego tarda en recargarse. Para cambiarlo hay que entrar en el libro. (La otra opción era un conjuro que solo se aprendiera aquí.)
+  - **Propuesta de Claude, por aprobar:**
+    - **Primero, la aguja** (acero): gira hacia el metal escondido que haya cerca. Ya estaba pensada (`conjurar-aqui-mismo.md`), y sirve en todo el mapa.
+    - **Segundo, la niebla y la brisa** (vapor y viento), también de ahí: la niebla te esconde de guardias y forajidos; la brisa barre hojas, ceniza y polvo y descubre lo que tapan; y brisa sobre niebla, la niebla avanza hacia donde apuntas contigo dentro.
+    - **Ningún sitio del mundo pide uno de estos tres como única salida:** quien no va a clase no se queda atascado.
+    - **Tercero, cómo se ve:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. **Y desde entonces ya no vale «no lo sabía»:** si eliges uno que empeora, cuenta como hecho a propósito.
+    - **Cuarto, «La cinta»:** la cinta de tela de tu libro, la de marcar la página. La dejas en un conjuro y el libro se abre solo por ahí. Va en el cinturón, con la tecla de los artefactos.
+    - **No pega más que un hechizo:** cambia el terreno (moja, arde, tapa, resbala), y tus hechizos hacen el resto. Es la excepción a que los conjuros no se piensen para pelear.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
   - **Propuesta de Claude:** el de cuarto, de los que juntan dos elementos (`hechizos-unicos.md`), y si te falta algún elemento la clase te lo enseña, como en Formas. La luz y la oscuridad quedan fuera.
@@ -81,7 +93,7 @@ Con lo que ya hay (`rumores.md`): parejas que hablan, y la nota que te cae. **D�
 | Runas | «Me queda Runas para ser Maestra.» «¿Es verdad lo del final?» «A mi compañera le cabe una runa más. Donde antes no cabía.» | Dicen que quien aprueba Runas de tercero aprende a meter una runa donde ya no cabe |
 | Formas | «Antes de Formas no le daba a una vaca.» «¿Y ahora?» «Ahora la vaca me tiene miedo.» | En Formas, por lo visto, se aprende en una tarde lo que en meses de camino |
 | Elementos | «Salí de Elementos sin cejas.» «¿Y vas a volver?» «El fuego me sale mejor que nunca. Las cejas crecen.» | Alguien perdió las cejas en Elementos, y piensa volver |
-| Conjuros | «El de cuarto no está en ningún libro. Lo he buscado.» «¿Y en la parte cerrada?» «Baja la voz.» | En Conjuros enseñan uno que no viene en los libros |
+| Conjuros | «El de cuarto ni abre el libro.» «Lo abre, pero ya está por la página.» «¿Cómo que ya está?» | Los de cuarto de Conjuros tienen un truco para no andar buscando la página |
 | Alquimia | «¿Qué bebes?» «Lo de clase. Un trago en la hoguera y me dura el día entero.» «¿Y la cola?» «¿Qué cola?» | En Alquimia enseñan un trago que se toma en la hoguera y dura. Mirarse por detrás, después |
 | Historia | «A los de tercero les abren la verja de la biblioteca.» «Mi hermano entró. No quiere hablar de eso.» | En tercero de Historia te dejan pasar la verja de la biblioteca |
 
