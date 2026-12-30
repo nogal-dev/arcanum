@@ -10,7 +10,7 @@
 
 **Decidido después, el mismo día** (sobre la propuesta de Claude):
 
-- **Las seis asignaturas y su premio** le valen: Formas, Elementos, Conjuros, Runas, Criaturas e Historia (`zonas/colegio-clases.jpg`, `tools/planos/colegio_clases.py`).
+- **Las seis asignaturas y su premio** le valen: Formas, Elementos, Conjuros, Runas, Alquimia e Historia. Alquimia entra en lugar de Criaturas: las criaturas se aprenden por el mundo, y como premio de clase quedaban pobres (dueño, 30 de diciembre) (`zonas/colegio-clases.jpg`, `tools/planos/colegio_clases.py`).
 - **24 lecciones cortas que son seis juegos.** El mismo cada año, más difícil. Como ya te han enseñado a jugarlo, en el último año se puede pedir bastante más sin que nadie se atasque.
 - **Vas cuando quieras, de día.** Nadie pasa lista ni se suspende.
 - **Dos rangos distintos: el de mago y el académico.** Las clases no hacen falta para el de mago (quizá más adelante, si se ve que no es difícil). Se apunta en algún sitio cada clase que completas, y al acabar un curso subes de rango académico. **Con los dos al máximo se te reconoce como el mago absoluto.**
@@ -28,24 +28,25 @@
 | **Elementos** | Qué pasa cuando dos se juntan | Adivinar qué sale antes de mezclar |
 | **Conjuros** | Resolver sin atacar | Una maqueta con un lío dentro |
 | **Runas** | Grabar un hechizo | Trazarla con buen pulso. La da Brannoc |
-| **Criaturas** | Leer a un bicho antes de que se mueva | Uno vivo delante: ¿qué va a hacer? |
+| **Alquimia** | Pociones que se toman en la hoguera (`maestros.md`) | Copiar la del profesor sin saber qué lleva: cada ingrediente cambia una sola cosa que se ve (color, humo, burbujas) y la vas ajustando. Cada año, más ingredientes y más raros. Si te equivocas, le pasa algo a tu compañero, y se le quita |
 | **Historia** | De dónde sale todo, y lo que no cuentan | Un test con respuestas malísimas |
 
 ## La cartilla (propuesta de Claude, por aprobar; `zonas/colegio-cartilla.jpg`, `tools/planos/colegio_cartilla.py`)
 
 Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos subes de rango y se abre el curso siguiente.
 
-| Curso | Formas y Elementos | Conjuros | Runas | Criaturas | Historia | Al acabar el curso |
+| Curso | Formas y Elementos | Conjuros | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|
-| 1.º Bachiller | 2 niveles cada una, de lo que elijas | Uno nuevo | Leerlas y grabarlas | Entiendes del todo a una | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | Otros 2 | Otro | Una runa | A dos | Otra pista, y algo que no cuadra | La llave del laboratorio |
-| 3.º Doctor | Otros 2 | Uno grande | **Un hueco más en un hechizo** | A tres | La parte cerrada de la biblioteca | Tu nombre en la pared |
-| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Ves venir los golpes de todas | La verdad sobre el Aro | Das la última clase |
+| 1.º Bachiller | 2 niveles cada una, de lo que elijas | Uno nuevo | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | Otros 2 | Otro | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | Otros 2 | Uno grande | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
 - **Mago absoluto: el Cénit** (dueño, 30 de diciembre). Con los dos rangos al máximo todavía no lo eres: hace falta **el examen final, y te lo hace el Cénit anterior, Solenne.** Las seis pruebas del tirón, en su versión difícil, cuando quieras, con todo completado y pasada la batalla final. **No es solo un examen escrito.** Al aprobarlo, el Aro pasa a ti (`torres.md`).
   - **La parte práctica es un duelo con Solenne:** ver «El duelo», abajo.
+- **En la biblioteca, un par de libros sobre criaturas difíciles** (dueño): si te paras a buscarlos, aprendes de ellas.
 - **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
 - **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
 
@@ -57,9 +58,9 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 - **No se ve todos los días:** encima del aro tumbado, todo alrededor, hay gradas y puestos.
 - **Viene gente de todas partes,** según lo que hayas hecho en tu partida: gente a la que salvaste o ayudaste, los de tu pueblo, los de las ciudades que liberaste, algún cartógrafo.
 
-**Propuesta de Claude, por aprobar:**
+**Propuesto por Claude y aprobado:**
 
-- **Una grada por sitio,** y se llena más o menos según cómo quedó. Donde te guardan rencor, vacía. Quien murió y habría venido tiene una vela en su sitio.
+- **Muchas gradas, cortas, una por sitio** (dueño: no se reparten todavía, hasta que existan los sitios). Se llenan más o menos según cómo quedó cada uno. Donde te guardan rencor, vacía. Quien murió y habría venido tiene una vela en su sitio.
 - **El campo para los hechizos** en el borde, así que a la gente no le pasa nada, y cada golpe deja ondas.
 - **El público es parte del duelo:** cada grada grita lo suyo, y se calla de golpe cuando te falta poco.
 - **A mitad, Solenne suelta el Aro** con todo el mundo encima. O lo coges tú sin dejar de pelear, o fallas. Después te enteras de que ella no lo había soltado del todo.
@@ -76,9 +77,9 @@ Con lo que ya hay (`rumores.md`): parejas que hablan, y la nota que te cae. **D�
 | Formas | «Antes de Formas no le daba a una vaca.» «¿Y ahora?» «Ahora la vaca me tiene miedo.» | En Formas, por lo visto, se aprende en una tarde lo que en meses de camino |
 | Elementos | «Salí de Elementos sin cejas.» «¿Y vas a volver?» «El fuego me sale mejor que nunca. Las cejas crecen.» | Alguien perdió las cejas en Elementos, y piensa volver |
 | Conjuros | «El de cuarto no está en ningún libro. Lo he buscado.» «¿Y en la parte cerrada?» «Baja la voz.» | En Conjuros enseñan uno que no viene en los libros |
-| Criaturas | «La de Criaturas ni se gira cuando le van a morder. Se aparta y sigue hablando.» | La profesora de Criaturas sabe por dónde viene el golpe antes de que venga |
+| Alquimia | «¿Qué bebes?» «Lo de clase. Un trago en la hoguera y me dura el día entero.» «¿Y la cola?» «¿Qué cola?» | En Alquimia enseñan un trago que se toma en la hoguera y dura. Mirarse por detrás, después |
 | Historia | «A los de tercero les abren la verja de la biblioteca.» «Mi hermano entró. No quiere hablar de eso.» | En tercero de Historia te dejan pasar la verja de la biblioteca |
 
 Y uno fuera, en la capital, para quien aún no ha ido: «Mi sobrina lleva un mes en el Colegio y ya enciende la lumbre desde la cama.» «Pues la mía lleva un año y ha vuelto diciendo que mi casa está torcida.»
 
-**Fuera a propósito:** Pociones, porque la alquimia ya tiene sus maestros por el mundo (`maestros.md`); Vuelo, casi al final del juego (`volar.md`); los duelos, en los campos de práctica.
+**Fuera a propósito:** Vuelo, casi al final del juego (`volar.md`); los duelos, en los campos de práctica.

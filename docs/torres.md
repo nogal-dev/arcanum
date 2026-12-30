@@ -64,7 +64,7 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 
 1. **El primer día.** Lo levantas tú y las runas pasan a tu color. No puedes salir del Colegio: si te alejas, el Aro se inclina, se oyen platos en el comedor y vuelves corriendo. Dura poco, es para reírse. Solenne, que ha hecho la maleta, la deja en el suelo.
 2. **La idea sale de la capital.** Su círculo lleva siglos cerrado sin que nadie le dé maná, porque lo alimenta el agua del manantial (`final.md`). Hace falta algo que corra siempre, y en un colegio lo que corre siempre es la magia que se desperdicia.
-3. **Una pieza por asignatura,** cada una con su juego, ya difícil: Historia encuentra el trazo que falta; Elementos, con qué se graba; Runas, grabarlo; Conjuros, probarlo en una maqueta del Aro; Formas, llenarlo por primera vez; Criaturas, sacar al bicho que ya se ha mudado al hueco caliente.
+3. **Una pieza por asignatura,** cada una con su juego, ya difícil: Historia encuentra el trazo que falta; Elementos, cómo se equilibran los diez para que ninguno tire del Aro; Alquimia, la mezcla que rellena el trazo; Runas, grabarlo; Conjuros, probarlo en una maqueta del Aro; Formas, llenarlo por primera vez.
 4. **Soltar.** Suelta ella, sueltas tú. El Aro baja un palmo, y todo el Colegio contiene la respiración. Se queda.
 5. **Ella se va a la isla,** y si vas con ella, sin su conjuro: con sus orejas y sus plumas.
 

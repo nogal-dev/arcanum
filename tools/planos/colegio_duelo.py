@@ -19,19 +19,18 @@ for k in range(6): circ((B-26)*(k+1)/7+8,None,(140,210,244),1)
 for r in(B*.8,B*.68): circ(r,None,(84,160,214),2)
 for a in range(0,360,20): u=math.radians(a); d.line([P(B*.69,u),P(B*.79,u+.08)],fill=(84,160,214),width=2*Z)
 G=[((112,120,132),(180,120,70)),((70,130,150),(96,160,150)),((196,96,50),(96,120,60)),((230,190,90),(200,90,70)),((190,214,232),(120,150,190)),((150,120,80),(110,140,90)),((150,60,60),(90,70,110)),((70,150,90),(120,180,110)),((60,60,70),(170,60,50)),((210,150,210),(80,170,190))]
-num=[]
-# ten stands, five and five, between the two trapdoors
-for i in range(10):
-    s=i%5; base=0 if i<5 else math.pi; span=math.radians(136)/5; a0=base+math.radians(22)+s*span; a1=a0+span; m=(a0+a1)/2
+# many short stands, nine a side, between the two trapdoors
+for i in range(18):
+    s=i%9; base=0 if i<9 else math.pi; span=math.radians(136)/9; a0=base+math.radians(22)+s*span; a1=a0+span; m=(a0+a1)/2
     for k,r in enumerate((B+44,B+88,B+132)):
-        band(r+12,r-12,a0+.045,a1-.045,(164,118,78)); n=int((span-.12)*r/15)
+        band(r+12,r-12,a0+.03,a1-.03,(164,118,78)); n=max(3,int((span-.08)*r/15))
         for j in range(n):
-            if i==4 and k==0 and j==n//2: x,y=P(r,a0+.07+(span-.14)*j/(n-1)); d.rectangle([x-3*Z,y-7*Z,x+3*Z,y+7*Z],fill=(244,238,220),outline=INK); d.ellipse([x-4*Z,y-16*Z,x+4*Z,y-6*Z],fill=(255,206,90)); continue
+            if i==4 and k==0 and j==n//2: x,y=P(r,a0+.05+(span-.10)*j/(n-1)); d.rectangle([x-3*Z,y-7*Z,x+3*Z,y+7*Z],fill=(244,238,220),outline=INK); d.ellipse([x-4*Z,y-16*Z,x+4*Z,y-6*Z],fill=(255,206,90)); continue
             if random.random()<.12: continue
-            x,y=P(r,a0+.07+(span-.14)*j/(n-1)); man(x,y,random.choice(G[i]))
-    num.append((m,i+1))
+            x,y=P(r,a0+.05+(span-.10)*j/(n-1)); man(x,y,random.choice(G[(i*7)%10]))
+    if s%2: continue
     # a stall at the outer edge behind every stand, with a striped awning
-    c=((206,70,60),(70,140,190),(90,160,90),(226,170,60),(150,90,170))[i%5]
+    c=((206,70,60),(70,140,190),(90,160,90),(226,170,60),(150,90,170))[(i//2)%5]
     for t in range(6): u=m-.105+.035*t; band(A-24,A-66,u,u+.035,c if t%2 else (244,238,224))
     x,y=P(A-80,m-.05); man(x,y,random.choice(G[(i+3)%10])); x,y=P(A-80,m+.06); man(x,y,random.choice(G[(i+6)%10]))
     x,y=P(A-14,m-.17); d.ellipse([x-5*Z,y-5*Z,x+5*Z,y+5*Z],fill=(255,220,120),outline=INK,width=Z)
@@ -54,15 +53,14 @@ for x,c in((cx-142,(70,150,90)),(cx+142,(236,232,240))): d.ellipse([(x-19)*Z,(cy
 T=lambda x,y,t,z=20,b='b',c=(244,238,222),an='lm': d.text((x*Z,y*Z),t,font=F(z,b),fill=c,anchor=an)
 T(cx-142,cy+40,'tú',22,c=INK,an='mm'); T(cx+142,cy+40,'Solenne',22,c=INK,an='mm')
 def tag(x,y,n,c=(178,38,34)): d.ellipse([(x-16)*Z,(y-16)*Z,(x+16)*Z,(y+16)*Z],fill=c,outline=(250,240,220),width=2*Z); T(x,y-1,str(n),18,an='mm')
-for m,n in num: x,y=P(B+110,m-.0); tag(x/Z,y/Z,n)
 T(30,44,'El duelo por ser el Cénit',38); T(30,84,'De noche, encima del aro tumbado, visto desde arriba',20,'',(190,196,224))
-X=1390; T(X,150,'Quién viene a verlo',26); T(X,180,'según lo que hayas hecho en tu partida',17,'',(190,196,224))
-for i,(n,t) in enumerate((('La cantera','Thora, Jory, Dunstan'),('La marisma','Wystan, Sanna y Halla'),('El Camino de Ceniza','la granja y las tiendas, juntas'),('La Calma','Wren, de pie en el banco'),('Rimewater','los que salieron del hielo'),('Hollowmere','Tobin, Maren y Pell'),('La capital','los talleres y el mercado'),('Tu pueblo','todos los que viven en él'),('Los aventureros','tu grupo, en primera fila'),('De muy lejos','las ciudades, y algún cartógrafo'))): y=226+i*56; tag(X+16,y,i+1); T(X+44,y-11,n,21); T(X+44,y+14,t,16,'',(190,196,224))
-y=820; T(X,y,'Lo demás',26)
+X=1390; T(X,300,'Las gradas',26)
+for k,t in enumerate(('Muchas y cortas, una por cada sitio','que haya en el juego. Cuáles, cuando','estén hechos.','','Cada una se llena según cómo dejaste','ese sitio. Donde te guardan rencor,','está vacía.')): T(X,340+k*27,t,18,'',(210,214,234))
+T(X,590,'Lo demás',26)
 def item(y,dr,n,t): dr(X+20,y); T(X+50,y-11,n,21); T(X+50,y+14,t,16,'',(190,196,224))
-item(866,lambda x,y:d.ellipse([(x-15)*Z,(y-15)*Z,(x+15)*Z,(y+15)*Z],fill=(112,190,232),outline=(206,244,255),width=3*Z),'El campo de maná','lo hace ella; donde solo había aire')
-item(926,lambda x,y:d.rectangle([(x-15)*Z,(y-15)*Z,(x+15)*Z,(y+15)*Z],fill=(250,214,130),outline=INK,width=2*Z),'El techo, abierto','por aquí sube la gente')
-item(986,lambda x,y:[d.rectangle([(x-15+t*7.5)*Z,(y-13)*Z,(x-7.5+t*7.5)*Z,(y+13)*Z],fill=((206,70,60),(244,238,224))[t%2]) for t in range(4)],'Los puestos','comida, apuestas y Odo con sus espejos')
-item(1046,lambda x,y:[d.rectangle([(x-3)*Z,(y-7)*Z,(x+3)*Z,(y+13)*Z],fill=(244,238,220)),d.ellipse([(x-5)*Z,(y-18)*Z,(x+5)*Z,(y-6)*Z],fill=(255,206,90))],'Un sitio con una vela','por quien murió y habría venido')
-item(1106,lambda x,y:[d.line([((x-16)*Z,(y+h)*Z),((x-4)*Z,(y+h)*Z)],fill=(236,228,206),width=2*Z) or d.line([((x+4)*Z,(y+h)*Z),((x+16)*Z,(y+h)*Z)],fill=(236,228,206),width=2*Z) for h in(-8,8)],'El aro que está de pie','pasa por encima, muy alto')
+item(636,lambda x,y:d.ellipse([(x-15)*Z,(y-15)*Z,(x+15)*Z,(y+15)*Z],fill=(112,190,232),outline=(206,244,255),width=3*Z),'El campo de maná','lo hace ella; donde solo había aire')
+item(696,lambda x,y:d.rectangle([(x-15)*Z,(y-15)*Z,(x+15)*Z,(y+15)*Z],fill=(250,214,130),outline=INK,width=2*Z),'El techo, abierto','por aquí sube la gente')
+item(756,lambda x,y:[d.rectangle([(x-15+t*7.5)*Z,(y-13)*Z,(x-7.5+t*7.5)*Z,(y+13)*Z],fill=((206,70,60),(244,238,224))[t%2]) for t in range(4)],'Los puestos','comida, apuestas y Odo con sus espejos')
+item(816,lambda x,y:[d.rectangle([(x-3)*Z,(y-7)*Z,(x+3)*Z,(y+13)*Z],fill=(244,238,220)),d.ellipse([(x-5)*Z,(y-18)*Z,(x+5)*Z,(y-6)*Z],fill=(255,206,90))],'Un sitio con una vela','por quien murió y habría venido')
+item(876,lambda x,y:[d.line([((x-16)*Z,(y+h)*Z),((x-4)*Z,(y+h)*Z)],fill=(236,228,206),width=2*Z) or d.line([((x+4)*Z,(y+h)*Z),((x+16)*Z,(y+h)*Z)],fill=(236,228,206),width=2*Z) for h in(-8,8)],'El aro que está de pie','pasa por encima, muy alto')
 im.resize((W,H),Image.LANCZOS).save(sys.argv[1],quality=91)

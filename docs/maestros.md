@@ -39,6 +39,20 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 
 ## Alquimia
 
+**Pociones de hoguera (dueño, 30 de diciembre; le falta darle una vuelta):**
+
+- **Nunca lo de siempre:** diez de veneno, diez de dormir y cuarenta mil en el inventario guardadas para un jefe.
+- **Pocas, buenas y con efectos interesantes.** Aprendes a hacer una y ya es tuya: **se recarga sola con el tiempo,** sin buscar materiales ni comprarla.
+- **Eliges cuál, y te la tomas sola al llegar a la hoguera** o al dormir. No hay que pensar si la gastas ahora o la guardas.
+- **Se aprenden en dos sitios:** en clase de Alquimia (`colegio-clases.md`) y con gente repartida por el mundo.
+
+**Propuesta de Claude, por aprobar:**
+
+- **Una puesta cada vez,** y dura hasta la siguiente hoguera. Llevas una y se te nota.
+- **Cambian cómo haces algo, no un número:** la sopa y las siestas ya dan números. De ejemplo: ojos de gato (de noche ves como de día, y de día te deslumbras un poco), piel de corteza (el primer golpe de cada pelea no te hace nada), lengua suelta (la gente te cuenta una cosa de más, y tú también).
+- **El Colegio enseña el oficio y cuatro pociones;** los maestros de fuera, las suyas, más raras. Quien no va al Colegio empieza con cualquiera de ellos.
+- **Las de vida y maná siguen como están,** con su tecla: son de urgencia y son otra cosa.
+
 **Haces tus pociones sin recoger veinte hierbas.** Un frasco que se rellena en tu hoguera, y tu magia hace el trabajo: calentar, enfriar, destilar. Las cantidades son fijas, como en `dinero.md`.
 
 | Maestro | Qué enseña |
