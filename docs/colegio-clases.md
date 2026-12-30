@@ -37,9 +37,9 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 
 | Curso | Formas (dueño) | Elementos (dueño) | Conjuros (dueño) | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|---|
-| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas, grabarlas y una runa | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | Los versos rúnicos y otra runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
-| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas, grabarlas y una runa | Poción: ojos de gato | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | Los versos rúnicos y otra runa | El gotero, un artefacto que bebe por ti | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Dos: piel de corteza y fondo falso | La parte cerrada de la biblioteca | Tu nombre en la pared |
 | 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Un artefacto: un conjuro listo para pelear | **La runa Relevo** | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
 - **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
@@ -59,6 +59,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **Segundo, el índice de runas, los versos rúnicos** (`versos-runicos.md`)**, tu primer verso y otra runa de las suyas** (propuesta: Búsqueda).
   - **Tercero, un hueco más** en un hechizo. Propuesta de Claude: el que elijas, y se puede cambiar; ese llega a cuatro runas, cuando los demás se quedan en tres.
   - **Cuarto, una runa muy buena, «Relevo»** (aprobada): donde acaba el hechizo sale otro de los tuyos, el del hueco siguiente (del cuarto, el primero). Gasta el maná y la espera de los dos, y no encadena más de dos. No pisa al hechizo único de Formas: aquel está hecho a mano, y esto lo montas tú.
+- **Alquimia, curso a curso (dueño, 30 de diciembre; `maestros.md`):** primero, la poción de ojos de gato; segundo, un artefacto que bebe por ti las de vida y maná cuando te hacen falta; tercero, dos pociones, piel de corteza y fondo falso; cuarto, la tuya, mezclando dos.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
   - **Propuesta de Claude:** el de cuarto, de los que juntan dos elementos (`hechizos-unicos.md`), y si te falta algún elemento la clase te lo enseña, como en Formas. La luz y la oscuridad quedan fuera.
