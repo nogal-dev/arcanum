@@ -92,7 +92,7 @@ def ranks(out):
     def lab(r,a,y,t,u,c):
         p=P(r,a); d.line([p,(862*Z,y*Z)],fill=INK,width=2*Z); d.ellipse([p[0]-5*Z,p[1]-5*Z,p[0]+5*Z,p[1]+5*Z],fill=INK); d.rectangle([862*Z,(y-14)*Z,886*Z,(y+14)*Z],fill=c,outline=INK,width=2*Z); d.text((898*Z,(y-2)*Z),t,font=F(23*Z),fill=INK,anchor='lm'); d.text((898*Z,(y+22)*Z),u,font=F(16*Z),fill=(96,78,68),anchor='lm')
     lab(212,math.radians(171),100,'El cónclave','y el Gran Maestro, arriba del todo',(236,206,110))
-    for i,(n,u) in reversed(list(enumerate((('Aprendiz','los que acaban de llegar'),('Erudito','segundo rango'),('Custodio','tercer rango'),('Maestro','cuarto rango'))))): lab(230,lo+st*(i+.5),(600,470,335,215)[i],n,u,C[i])
+    for i,(n,u) in reversed(list(enumerate((('Aspirante','los que acaban de llegar'),('Discípulo','segundo rango'),('Erudito','tercer rango'),('Maestro','cuarto rango'))))): lab(230,lo+st*(i+.5),(600,470,335,215)[i],n,u,C[i])
     p=((cx+70*k)*Z,g*Z); d.line([p,(862*Z,712*Z)],fill=INK,width=2*Z); d.rectangle([862*Z,698*Z,886*Z,726*Z],fill=(120,206,255),outline=INK,width=2*Z); d.text((898*Z,710*Z),'Círculo de runas',font=F(23*Z),fill=INK,anchor='lm'); d.text((898*Z,734*Z),'le ayuda a sostenerlo',font=F(16*Z),fill=(96,78,68),anchor='lm')
     lab(214,math.radians(9),805,'Lo enterrado','justo debajo de las runas',(72,54,48))
     im.resize((w,h),Image.LANCZOS).save(out,quality=90)

@@ -95,7 +95,7 @@ Después el pueblo vuelve a contar dos veces:
 - **Nadie muere.** Quien cae se queda de rodillas hasta que lo levantan. Si pierdes, vuelves a la emboscada.
 - **Con todos es más fácil, y está bien:** el campamento es siempre el mismo, y es el premio por conocer a más gente.
 - **En el oscuro, lo mismo con el gremio de ladrones y asesinos** (`gremios.md`): los del Círculo, los del gremio, o todos. Del gremio van uno de cada oficio: la ladrona abre las celdas y el asesino quita de en medio a los centinelas. Ninguno de los dos aguanta delante, así que con ellos se entra callando. Entre los presos de la avanzadilla hay uno de los suyos. Así también puede fundar el pueblo oscuro quien no sea del Círculo.
-- **Si luego entras en la torre,** el pueblo ya cuenta para ser Custodio o Heraldo.
+- **Si luego entras en la torre,** el pueblo ya cuenta para ser Erudito o Heraldo.
 - **La primera vez que alguien pelea a tu lado será en la cantera,** con los canteros y el Coloso (`zona-cantera.md`). Esto viene detrás y se apoya en aquello.
 
 ### 3. Los fundadores
@@ -436,4 +436,4 @@ Casi todo se apoya en sistemas que ya existen: rumores, reputación, hazañas y 
 
 **Hasta dónde crece el pueblo de quien no tiene torre.** La ciudad llega con Gran Maestro, y la misión final también lo pide (`final.md`). Propongo que el rango más alto de los aventureros, la S, dé la ciudad, y que para la misión final haya que elegir torre. No corre prisa.
 
-**Decidido (dueño, 24 de diciembre):** dos sitios distintos, no uno; el de la luz es un pueblo de forajidos que se libera, a mitad del camino de la piedra; el oscuro sale de una avanzadilla de los magos buenos cerca del Círculo; con esta misión llegas a Custodio; quien no es de ninguna torre también puede fundarlo, por los aventureros; el ataque del final del arco pasa primero por aquí.
+**Decidido (dueño, 24 de diciembre):** dos sitios distintos, no uno; el de la luz es un pueblo de forajidos que se libera, a mitad del camino de la piedra; el oscuro sale de una avanzadilla de los magos buenos cerca del Círculo; con esta misión llegas a Erudito; quien no es de ninguna torre también puede fundarlo, por los aventureros; el ataque del final del arco pasa primero por aquí.

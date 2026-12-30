@@ -38,7 +38,7 @@ T(cx,cy-20,'el que gira',30,an='mm'); T(cx,cy+18,'por aquí se ve el cielo',20,'
 def lab(p,x,y,t,an='mm'): d.line([p,(x*Z,y*Z)],fill=INK,width=2*Z); w=d.textlength(t,font=F(19))/Z/2+10; d.rounded_rectangle([(x-w)*Z,(y-16)*Z,(x+w)*Z,(y+16)*Z],8*Z,fill=PAPER,outline=INK,width=2*Z); T(x,y-1,t,19,an='mm')
 lab(P(380,math.pi-.3),812,112,'el cónclave'); lab(P(303,lo+st*8.2),cx+120,cy-120,'el pasillo'); lab(P(R1,-(lo+st*7.5)+.078),cx-110,cy-120,'las puertas'); lab(P(400,.12),cx+235,968,'lo enterrado')
 lab(P(303,lo+st*3),cx+96,cy+126,'solo pasas si tienes el rango')
-for y,c,t in((204,C[0],'Aprendiz'),(170,C[1],'Erudito'),(136,C[2],'Custodio'),(102,C[3],'Maestro')): d.rectangle([40*Z,(y-12)*Z,64*Z,(y+12)*Z],fill=c,outline=INK,width=2*Z); T(74,y-1,t,20,c=INK)
+for y,c,t in((204,C[0],'Aspirante'),(170,C[1],'Discípulo'),(136,C[2],'Erudito'),(102,C[3],'Maestro')): d.rectangle([40*Z,(y-12)*Z,64*Z,(y+12)*Z],fill=c,outline=INK,width=2*Z); T(74,y-1,t,20,c=INK)
 # one class, close
 X,Y,S=980,120,3.3; T(X,92,'Una clase, como la ves tú jugando',25); d.rectangle([X*Z,Y*Z,(X+590)*Z,(Y+412)*Z],fill=STONE,outline=INK,width=3*Z); d.rectangle([(X+12)*Z,(Y+12)*Z,(X+578)*Z,(Y+66)*Z],fill=HALL,outline=INK,width=Z)
 d.rectangle([(X+150)*Z,(Y+78)*Z,(X+440)*Z,(Y+400)*Z],fill=C[1],outline=INK,width=3*Z); q=lambda u,v:((X+295+u*S*1.25)*Z,(Y+82+v*3.12)*Z); room(q,2.5)

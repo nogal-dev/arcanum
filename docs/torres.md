@@ -21,19 +21,19 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 
 **Decidido (dueño, 26 de diciembre): el gremio de los magos buenos se llama el Colegio del Cénit** (*Zenith College*), y **la Orden del Alba son los caballeros de la Vela,** la religión (`religion.md`). En el juego se cambia de una vez al rehacer las torres; hasta entonces, donde los documentos digan Orden Solana u Orden del Alba hablando de magos, es el Colegio.
 
-**El segundo rango pasa de Hermano o Hermana,** que suena a convento, **a Erudito o Erudita** (decidido, 26 de diciembre). También se cambia en el juego al rehacer las torres.
+**Los rangos del Colegio: Aspirante, Discípulo o Discípula, Erudito o Erudita, Maestro o Maestra** (decidido por el dueño, 30 de diciembre). Custodio se quita, porque suena a paladín o a mago malo, y Mago también, porque en el mundo se llama así a cualquiera. Hermano o Hermana, el segundo del juego de hoy, suena a convento. Se cambia en el juego al rehacer las torres.
 
 ## Los rangos
 
 | | Colegio del Cénit | Círculo de Ceniza | Cómo se llega |
 |---|---|---|---|
-| 1 | Aprendiz | Iniciado | Te admiten |
-| 2 | Erudito o Erudita | Adepto | Encargos |
-| 3 (nuevo) | **Custodio o Custodia** | **Heraldo o Heralda** | **La misión que funda tu pueblo** |
+| 1 | Aspirante | Iniciado | Te admiten |
+| 2 | Discípulo o Discípula | Adepto | Encargos |
+| 3 (nuevo) | **Erudito o Erudita** | **Heraldo o Heralda** | **La misión que funda tu pueblo** |
 | 4 | Maestro o Maestra | Señor o Señora de Ceniza | Un ascenso que pone a prueba tu pueblo |
 | Título | Gran Maestro o Gran Maestra | Archimago o Archimaga | El final del arco |
 
-- **Custodio** es quien tiene algo a su cuidado, y desde esa misión lo tienes. El rango y el pueblo se explican el uno al otro.
+- **Aspirante** (propuesta): ya duermes y estudias allí, pero estás a prueba. Con los primeros encargos dejas de estarlo y eres Discípulo.
 - **El título no pide número de encargos ni karma extra** (propuesta). Lo da la historia, una vez.
 
 ## El final del arco (el detalle, propuesta)

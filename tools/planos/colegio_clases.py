@@ -66,7 +66,7 @@ G=30; W=PW*3+G*4; RH=PH+132; H=90+RH*2+330; o=D(W,H,PAPER); o.t(G,44,'Seis asign
 for i,(n,f,a,b) in enumerate(S): x=G+(i%3)*(PW+G); y=84+(i//3)*RH; im=f().im; o.im.paste(im,(x*Z,(y+38)*Z)); o.d.rectangle([x*Z,(y+38)*Z,(x+PW)*Z,(y+38+PH)*Z],outline=(90,72,58),width=3*Z); o.t(x,y+18,n,25,c=(150,34,34),an='lm'); o.t(x,y+PH+56,a,17,'',an='lm'); o.t(x,y+PH+80,b,17,an='lm')
 y=84+RH*2+20; o.t(G,y+10,'Seis clases por rango: una para cada asignatura',25,c=(150,34,34),an='lm')
 C=[(170,204,140),(142,184,226),(188,162,220),(238,182,122)]; N=['Formas','Elementos','Conjuros','Runas','Criaturas','Historia']
-for k,(n,t) in enumerate((('Aprendiz','lo básico, y mucha broma'),('Erudito','dos cosas a la vez'),('Custodio','ya sale mal de verdad'),('Maestro','la última la das tú'))):
+for k,(n,t) in enumerate((('Aspirante','lo básico, y mucha broma'),('Discípulo','dos cosas a la vez'),('Erudito','ya sale mal de verdad'),('Maestro','la última la das tú'))):
     yy=y+44+k*60; o.t(G,yy+14,n,21,an='lm'); o.t(G,yy+38,t,15,'',(92,74,64),'lm')
     for i in range(6): x=290+i*205; o.r(x,yy,x+195,yy+50,C[k]); o.t(x+97,yy+24,N[i],18)
 o.im.resize((W,H),Image.LANCZOS).save(sys.argv[1],quality=91); print(W,H)

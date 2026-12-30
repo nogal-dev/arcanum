@@ -60,7 +60,7 @@ El dueño quiere ahí dormitorios, comedor, sala de reuniones, y salas especiale
 Los números, como en el dibujo:
 
 1. **Comedor,** abajo en el centro, ancho y simétrico; todos los rangos juntos. 2. **Cocina,** a un lado. 12. **Sala común,** al otro.
-- **Cuatro secciones de habitaciones, una por rango,** hacia las cuatro esquinas (dueño). Propuesto por Claude: cuanto más rango, más arriba y menos gente por habitación. 11. **Aprendices,** todos juntos, con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 3. **Eruditos,** de cuatro en cuatro. 9. **Custodios,** cada uno la suya, pequeña. 6. **Maestros,** una grande con estudio. **Tu cama está en la de tu rango, y al subir te mudas;** ahí descansas y esperas.
+- **Cuatro secciones de habitaciones, una por rango,** hacia las cuatro esquinas (dueño). Propuesto por Claude: cuanto más rango, más arriba y menos gente por habitación. 11. **Aspirantes,** todos juntos, con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 3. **Discípulos,** de cuatro en cuatro. 9. **Eruditos,** cada uno la suya, pequeña. 6. **Maestros,** una grande con estudio. **Tu cama está en la de tu rango, y al subir te mudas;** ahí descansas y esperas.
 - 4. **Enfermería,** pegada al 5. **Laboratorio.** 10. **Biblioteca,** con una parte cerrada.
 - 7. **Taller de runas,** donde se graban las de tus hechizos (en el juego lo enseña Brannoc, en la torre; propuesto). 8. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 13. **Casa del Gran Maestro.**
 

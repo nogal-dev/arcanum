@@ -12,9 +12,9 @@ def wrap(s,n):
 r(16,16,W-16,H-16,PAPER,(60,40,32),4,14)
 t(50,58,'Cartilla del Colegio del Cénit',36); t(50,98,'Cada clase acaba en su examen, y si lo pasas, un sello. Con los seis de un curso subes de rango y se abre el siguiente.',19,'',(92,74,64))
 S=['Formas','Elementos','Conjuros','Runas','Criaturas','Historia']; C=[(176,208,146),(150,190,228),(196,172,224),(240,190,132)]
-Y=[('1.º','Bachiller','Aprendiz',['2 niveles de la forma que elijas','2 niveles del elemento que elijas','Un conjuro nuevo','Aprendes a leer runas y a grabarlas','Entiendes del todo a una criatura','La pista de un tesoro']),
-   ('2.º','Licenciado','Erudito',['Otros 2 de la forma que elijas','Otros 2 del elemento que elijas','Otro conjuro','Una runa','A dos criaturas','La pista de otro, y algo que no cuadra']),
-   ('3.º','Doctor','Custodio',['Otros 2 de la forma que elijas','Otros 2 del elemento que elijas','Un conjuro grande','Un hueco de runa más en un hechizo','A tres criaturas','Entras en la parte cerrada de la biblioteca']),
+Y=[('1.º','Bachiller','Aspirante',['2 niveles de la forma que elijas','2 niveles del elemento que elijas','Un conjuro nuevo','Aprendes a leer runas y a grabarlas','Entiendes del todo a una criatura','La pista de un tesoro']),
+   ('2.º','Licenciado','Discípulo',['Otros 2 de la forma que elijas','Otros 2 del elemento que elijas','Otro conjuro','Una runa','A dos criaturas','La pista de otro, y algo que no cuadra']),
+   ('3.º','Doctor','Erudito',['Otros 2 de la forma que elijas','Otros 2 del elemento que elijas','Un conjuro grande','Un hueco de runa más en un hechizo','A tres criaturas','Entras en la parte cerrada de la biblioteca']),
    ('4.º','Catedrático','Maestro',['Otros 2 de la forma que elijas','Otros 2 del elemento que elijas','Uno que solo se aprende aquí','Una runa muy buena (por decidir)','Ves venir los golpes de todas','La verdad sobre el Aro'])]
 x0,cw=290,172; 
 for i,n in enumerate(S): t(x0+i*cw+cw/2,142,n,21,an='mm')
