@@ -21,7 +21,7 @@ static func _here(e) -> bool: return is_instance_valid(e) and e.hp > 0 and e.yie
 
 ## (Combat.hit_enemy) One of your dark spells has struck it.
 static func hit(e: Enemy, base: float, mods: Dictionary, opts: Dictionary) -> void:
-	if opts.has("again") or e.trouble != "": return
+	if opts.has("again") or e.trouble != "" or opts.get("form", "") == "channel": return      # (a channel pulls it off: Channels)
 	darken(e, base, mods)
 
 
@@ -75,7 +75,7 @@ static func update(dt: float) -> void:
 	Run.SHADES = Run.SHADES.filter(func(s): return s.t < s.life)
 	# (whoever's shadow is somewhere else has none at its feet)
 	for e in Run.E:
-		var away: bool = e.has_meta("nailed") or not Run.SHADES.is_empty() and risen(e) or _pulled(e) or _loomed(e)
+		var away: bool = e.has_meta("nailed") or not Run.SHADES.is_empty() and risen(e) or _pulled(e) or _loomed(e) or Channels.torn(e)
 		if away != e.has_meta("shadowless"):
 			if away: e.set_meta("shadowless", true)
 			else: e.remove_meta("shadowless")
@@ -91,6 +91,10 @@ static func _fight(s: Dictionary, dt: float) -> void:
 		var now := shape(s.of)
 		s.pic = now
 		s.face0 = s.of.rotation_face
+	var held = Channels.prey(s.get("thief"))      # (torn off by hand, it goes for the one you hold)
+	if held != null and not is_same(held, s.on):
+		s.on = held
+		s.side = held.position.direction_to(s.p)
 	if not _here(s.on):
 		var next = null
 		for e in Run.E:
@@ -115,7 +119,7 @@ static func _fight(s: Dictionary, dt: float) -> void:
 	if s.t < s.tick or s.p.distance_to(to) > 26: return
 	s.tick = s.t + LateData.EVERY
 	s.claws = Run.time
-	Combat.deal(e, s.dmg * LateData.EVERY * (LateData.BY_LIGHT if s.lit else 1.0), Color("#b78bff"), true)
+	Combat.deal(e, s.dmg * LateData.EVERY * (LateData.BY_LIGHT if s.lit else 1.0) * (ChannelData.KINDS.dark.yours if is_same(held, e) else 1.0), Color("#b78bff"), true)
 	if e.yielded == "": e.aggro = true
 
 

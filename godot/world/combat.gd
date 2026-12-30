@@ -62,6 +62,7 @@ static func taken_mult(t: Body, by_player: bool) -> float:
 	if DeepHeart.is_it(t) and DeepHeart.w.wide > 0: m *= HeartData.WIDE
 	if ArchiveMaster.is_it(t): m *= ArchiveMaster.takes()
 	if t is Enemy: m *= Nest.takes(t) * Hunts.takes(t)
+	if t.has_meta("cracked"): m *= 1 + Channels.cracked(t)      # (by the drill)
 	if Lamps.is_sip(t): m *= Lamps.takes(t)
 	# Status strength (t.mag) scales each status's main number.
 	if t.st.lightning > 0: m *= 1 + (.5 if by_player and M("lightning", "Conduit") else .25) * t.mag.lightning
@@ -128,6 +129,7 @@ static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	# (wading a ford or a flood, or carried by a wind you conjured)
 	var f := Crossing.pace(e.position) * Sinking.pace(e.position) * Pulse.pace(e.position) * Artifacts.winds(e)
 	if e.held > 0: f *= .25
+	if e.has_meta("paced"): f *= Channels.pace(e)
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
 	if e.st.water > 0 and by_player_milestones and M("water", "Undertow"): f *= .75
 	if e.st.earth > 0 and by_player_milestones and M("earth", "Anchor"): f *= .6
@@ -237,7 +239,7 @@ static func apply_status(t: Body, el: String, hit_dmg: float, mods, by_player: b
 			if pm.call("water", "Drench"): dur *= 2
 			if by_player and _seal("tides"): dur *= 1.5
 		"frost":
-			if pm.call("frost", "Deep freeze"):
+			if pm.call("frost", "Deep freeze") and not Channels.breathing:
 				t.chill_n += 1
 				if t.chill_n >= 3:
 					t.chill_n = 0

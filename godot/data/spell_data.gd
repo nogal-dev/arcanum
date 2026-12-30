@@ -11,6 +11,8 @@ const NAMES := {
 		"light": "Sun Standard", "dark": "Ebony Stake"},
 	"nova": {"fire": "Ember Harvest", "water": "Whirlpool", "earth": "Giant's Stomp", "wind": "Four Winds", "lightning": "Crown of Lightning", "steel": "Circle of Blades", "plant": "Tangle", "frost": "Ice Coffin", "sand": "Prison of Sand", "steam": "Creeping Mist",
 		"light": "Lighthouse Beam", "dark": "Midnight"},
+	"channel": {"fire": "Solar Gaze", "water": "River Mouth", "earth": "Raging Earth", "wind": "Hand of the Hurricane", "lightning": "Shared Current", "steel": "Skypiercer", "plant": "Weeds", "frost": "Blizzard's Breath", "sand": "Desert Requiem", "steam": "Runaway Boiler",
+		"light": "Choir of Lights", "dark": "Shadow Thief"},
 	"trap": {"fire": "Sleeping Volcano", "water": "Bottomless Puddle", "earth": "Buried Fist", "wind": "Lurking Wind", "lightning": "Uneasy Calm", "steel": "Iron Jaws", "plant": "Hungry Roots", "frost": "Treacherous Ice", "sand": "Thirsty Throat", "steam": "Fumarole",
 		"light": "False Dawn", "dark": "Wolf's Maw"},
 }

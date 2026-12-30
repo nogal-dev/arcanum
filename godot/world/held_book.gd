@@ -153,6 +153,14 @@ static func hand_light(ci: CanvasItem, hand: Vector2, sc: float, col: Color, cas
 		ci.draw_circle(hand + Vector2(0, -5) * sc, 3.8 * sc * (.6 + .4 * cast), Color(col.lerp(Color.WHITE, .4), .95 * cast), true, -1.0, true)
 
 
+## Clapped shut: a breath of dust out of its pages, in the element's colours.
+static func puff(ci: CanvasItem, hand: Vector2, sc: float, q: float, ink: Array) -> void:
+	for i in 13:
+		var a := i * TAU / 13 + OrbFX.rnd(i) * .5
+		var far := (7 + 21 * OrbFX.rnd(i * 3) * (1 - pow(1 - q, 2.4))) * sc
+		ci.draw_circle(hand + Vector2(cos(a), sin(a) * .8) * far, (3.6 - 1.6 * OrbFX.rnd(i * 7)) * sc * (1 - q * q), ink[i % 3], true, -1.0, true)
+
+
 ## Where the book's middle goes over the hand that holds it: shut on the palm, floating a little ahead when open.
 static func palm_spot(book: Vector2, sc: float, side: int, open: float, bob := 0.0) -> Vector2:
 	return book + Vector2(side * 3.0, -5 + bob * .5).lerp(Vector2(side * 2.0, -14 + bob), clampf(open, 0, 1)) * sc

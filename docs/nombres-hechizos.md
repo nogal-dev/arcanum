@@ -86,7 +86,7 @@ Efectos en `novas.md`. Aprobados el 28 de diciembre, en el juego desde la v0.175
 
 ### Canalización: un chorro continuo que mantienes
 
-Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre, sin montar. «Perforacielos» es un guiño a *Tengen Toppa*, y «Réquiem del desierto», a Gaara.
+Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre; montados en la v0.181. «Perforacielos» es un guiño a *Tengen Toppa*, y «Réquiem del desierto», a Gaara.
 
 | Elemento | Español | Inglés |
 |---|---|---|

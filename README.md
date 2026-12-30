@@ -214,6 +214,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The Galecrag's nights (v0.180).** Two creatures that only come out after dark. The wind weasel runs round you, closer each time, and cuts when it has closed the ring: step out of it on one side. The nightjar sleeps on the warm road and passes for a stone; tread on it and it throws you two squares. And a new hunt of rank C, the three sickles: people who wait for the coach at night fall over and get up with a clean cut that doesn't bleed and smells of herbs. By day you follow the trail; by night you wait. You can kill the three, or let them finish and ask them why.
 
+**The twelve channels (v0.181).** The spell you hold down is no longer a coloured line. Fire closes from a flamethrower into one fierce flame; water opens from a jet into a fan. Earth digs its way under walls. Wind catches whoever its tip touches, and you swing them and let go. Lightning nails one enemy and shares itself with those who come near; steel drills until it goes right through, and leaves cracks that make everything hurt more. Roots run from one enemy to the next and turn to brambles when you let go. Frost freezes the first and comes out behind onto the rest. With sand you draw a figure on the ground, and whoever is inside when you close it is buried. Steam throws you backwards, faster than you can run, and if you turn just before you crash it fires like a cannon. Light has every flame on the ground join its beam, and darkness pulls their shadows off them.
+
+
 
 
 

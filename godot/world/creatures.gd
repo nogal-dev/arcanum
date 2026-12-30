@@ -302,6 +302,7 @@ static func update(dt: float, zone: Zone) -> void:
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
+		if e.has_meta("hooked") and Channels.hooked(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
 		if e.has_meta("whirl") and Novas.whirled(e, dt, zone): continue
 		# people think for themselves first (yielding, hiding, friendly outlaws)

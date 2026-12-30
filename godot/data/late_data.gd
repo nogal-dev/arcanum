@@ -3,8 +3,8 @@ class_name LateData
 
 const SQ := 48.0
 ## What is built of them so far.
-const FORMS := ["orb", "lance", "nova"]
-const NOT_YET := "Light and darkness only have orbs, lances and novas for now."
+const FORMS := ["orb", "lance", "nova", "channel"]
+const NOT_YET := "Light and darkness only have orbs, lances, novas and channels for now."
 
 ## Light: the flames on the ground.
 const MOST := 8

@@ -543,6 +543,9 @@ v0.179: the papers to look for somebody (`world/seek.gd`, its data in `SeekData`
 
 v0.180: the Galecrag's nights (`world/night_foes.gd`, `Nightlife` puts them out) and the three sickles (`world/sickles.gd`). The sickles are one of the `Hunts`, but `Hunts` holds only their trail: `Sickles` brings them as pictures inside the whirl and makes them creatures when they step out. `Creatures.throw_you` now throws as far as it says (it fell short, since your push fades).
 
+v0.181: the twelve channels (`world/channels.gd`, `channel_fx.gd`, `data/channel_data.gd`), in place of `Spells._channel`. `Spells.hold_slot` calls `Channels.hold` each frame you hold it, and `Channels.update` notices the frame you didn't, so letting go (or running out of mana, or being stunned) needs no call of its own. What isn't a creature is only reached along the middle ray, with none of the element's own rules: that is what Ilvo's glass and the wedges need. Pushed by your own steam goes in `Player.thrust`, apart from blows, so that you stop at edges as when walking. No longer the same as the browser's: `parity.mjs` with a channel will differ.
+
+
 
 
 

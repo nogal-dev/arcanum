@@ -26,6 +26,9 @@ var mana := 60.0
 var max_mana := 60.0
 ## Your walking velocity, which lags behind your input on ice (W.slide).
 var slide := Vector2.ZERO
+## Pushed by your own steam (v0.181, Channels): unlike a blow, it stops at edges as walking does.
+var thrust := Vector2.ZERO
+var propelled := false
 var dash_cd := 0.0
 var _stride := 0.0
 var iframes := 0.0
@@ -208,7 +211,7 @@ func step(dt: float, run_held: bool, dash_held: bool) -> void:
 	var want := mv * speed
 	if ice: slide += (want - slide) * minf(1.0, 1.4 * dt)
 	else: slide = want
-	velocity = slide + Vector2(kx, ky)
+	velocity = slide * (.45 if propelled else 1.0) + Vector2(kx, ky) + thrust
 	# Heights (v0.68): cliffs stop you; at an edge you stop, and pushing on a moment (or a dash, or a blow) takes you over.
 	var over = Storeys.over(self, mv) if moving and hop.is_empty() else null
 	var out := Storeys.outdoors(self)
@@ -475,6 +478,10 @@ func _draw_book() -> void:
 	var in_hand := "book1" if pose in ["rest", "walk", "run"] or Grip.busy() else key  # steady, though your hands swing as you run
 	var held := false
 	for c in Run.chan: held = held or c.on
+	# (it claps shut by itself, and opens again)
+	var since := Run.time - Channels.slam
+	var ajar := 1.0 if since < 0 or since > .42 else smoothstep(.2, .42, since)
+	var lit: float = Run.book_lit * (Run.book_glow if held else 1.0)
 	var form = Run.book_form
 	if form == null:
 		for sl in Save.d.slots:
@@ -487,9 +494,10 @@ func _draw_book() -> void:
 		var hand := palm(race, in_hand, "book")
 		HeldBook.flying(_book, hip(race), HeldBook.palm_spot(hand, sc, side, 0.0), sc, side, smoothstep(0.0, 1.0, book_at), col if Run.gem_el != null else Color("#ffe2a0"),
 				HeldBook.growth(), HeldBook.ribbons())
-		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, Run.book_lit)
+		if pose == "cast": HeldBook.hand_light(_book, palm(race, key, "cast"), sc, col, lit)
 		return
-	HeldBook.on_hands(_book, palm(race, in_hand, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, book_at - 1,
-			str(form if form != null else "orb"), col, Run.book_lit, HeldBook.growth(), HeldBook.ribbons(),
+	HeldBook.on_hands(_book, palm(race, in_hand, "book"), palm(race, key, "cast"), SIZE.get(race, 1.0), side, (book_at - 1) * ajar,
+			str(form if form != null else "orb"), col, lit, HeldBook.growth(), HeldBook.ribbons(),
 			(Run.book_turn if Run.book_dir > 0 else -maxf(Run.book_turn, .001)) if Run.book_turn >= 0 else -1.0, _t if held else 0.0,
-			Run.book_lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)
+			lit if pose == "cast" else 0.0, sin(_t * 2.2) * 1.2)
+	if since >= 0 and since < .5: HeldBook.puff(_book, palm(race, in_hand, "book"), SIZE.get(race, 1.0), since / .5, OrbFX.inks(Channels.slam_el))

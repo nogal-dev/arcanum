@@ -2,6 +2,22 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.181: las doce canalizaciones
+
+**Qué trae:** cada elemento hace lo suyo mientras lo mantienes. Luz y oscuridad, desde el panel F1.
+
+**Lo que decidí yo:**
+- Los muros paran todas menos la de tierra, que va por debajo.
+- La punta del remolino va adonde apuntas (entre 1,5 y 4,5 casillas), y el taladro llega a 2,7.
+- La planta no enraíza mientras la mantienes, solo al soltar; y lo que revienta no tiene tope de segundos.
+- Con el vapor, chocar contra un muro en un sitio seguro no te hace daño.
+- A los jefes no se les engancha, entierra ni congela; todo lo demás les hace su daño.
+
+**Por probar jugando:**
+- El apretón de la arena (de 100 a 200, según lo que aguantes) puede quedarse corto para lo que cuesta dibujar la figura.
+- El vapor: si a dos segundos vas demasiado rápido para girarte a tiempo (hay casilla y media de margen, y una décima después de tocar).
+- La planta aguantada mucho rato pega muy fuerte al soltar.
+
 ## v0.180: las noches del Risco
 
 **Qué trae:** la comadreja de viento, el chotacabras y la cacería de las tres hoces (F1, «The three sickles» para el rastro, «The three, at night» para esperarlas y «They come to heal you» para lo de después).

@@ -26,6 +26,7 @@ var TR: Array = []
 var SPRUNG: Array = []      # (traps that have gone off and are doing what they do: Traps)
 var NOVAS: Array = []      # (your novas while they unfold: Novas)
 var LANCES: Array = []      # (and your lances: Lances)
+var CHANS: Array = []      # (your channels, while you hold them and a moment after: Channels)
 var FLAMES: Array = []      # (light's, on the ground: Flames)
 var SHADES: Array = []      # (shadows that have risen: Umbra)
 var WV: Array = []
@@ -112,6 +113,8 @@ var gem_el = null
 var book_form = null
 var book_slot := -1
 var book_lit := 0.0
+## How bright the page is while you channel, by how strong the spell is at that moment (v0.181).
+var book_glow := 1.0
 var book_turn := -1.0
 var book_pages := 0
 var book_dir := 1
@@ -157,7 +160,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})

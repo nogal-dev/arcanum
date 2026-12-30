@@ -454,7 +454,7 @@ class Shapes extends Node2D:
 
 	var _any := false
 	func _process(_dt: float) -> void:
-		var some: bool = not Run.SHADES.is_empty() or Run.NOVAS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
+		var some: bool = not Run.SHADES.is_empty() or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
 		if some or _any: queue_redraw()
 		_any = some
 
@@ -503,6 +503,8 @@ class Shapes extends Node2D:
 			for s in Run.SHADES:
 				# (tied by the feet to whom it belongs, while they live)
 				if is_instance_valid(s.of) and s.of.hp > 0 and is_same(s.of, s.on): _lying([{"c": 7.0, "x": Transform2D.IDENTITY}], 7, s.of.position, (s.p - s.of.position) * smoothstep(0, .35, s.life - s.t), 1.0, 1.2)
+			for w in Run.CHANS:
+				if w.el == "dark" and w.ended < 0 and w.s.has("pic") and is_instance_valid(w.s.on) and w.s.on.hp > 0: _lying(w.s.pic, w.s.on.r, w.s.on.position, ChannelFX.pulled(w), 1.0, 2.0)
 			for e in Run.E:
 				if e.hp <= 0 or e.sunk: continue
 				if e.has_meta("nailed"):

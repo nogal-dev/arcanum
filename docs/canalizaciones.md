@@ -1,6 +1,8 @@
 # Las canalizaciones, elemento por elemento (28 de diciembre)
 
-**Diseñadas con el dueño y aprobadas, sin montar.** Las cifras son para empezar y se ajustan jugando. Hoy las diez son un chorro de color hacia un enemigo que deja su estado.
+**Diseñadas con el dueño y aprobadas; montadas las doce en la v0.181** (`world/channels.gd`, `channel_fx.gd`, cifras en `data/channel_data.gd`). Las cifras son para empezar y se ajustan jugando.
+
+**Lo que se decidió al montarlas (Claude):** los muros paran todas menos la de tierra. Un toque cada 0,15 segundos. La punta del viento va adonde apuntas, entre 1,5 y 4,5 casillas. El taladro llega a 2,7 casillas. La planta, mientras la mantienes, no enraíza: eso es al soltar. El chorro de vapor no hace daño contra muros en sitios seguros. A los jefes no se les engancha, entierra ni congela.
 
 ![Boceto](canalizaciones.png)
 

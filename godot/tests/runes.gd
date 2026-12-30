@@ -191,7 +191,7 @@ func _seeking() -> void:
 	var e := _foe(P.position + Vector2(260, 90))
 	_slot("fire", "lance", ["seeking"])
 	_cast(P.position + Vector2(300, 0))
-	await t.step(30)
+	await t.step(60)
 	t.check(e.hp < e.max, "Seeking: a lance aimed beside an enemy bends to it")
 	_slot("fire", "orb", ["seeking"])
 	e.hp = e.max

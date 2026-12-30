@@ -625,54 +625,12 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	var ca := cos(a)
 	var sa := sin(a)
 	match form:
-		"channel": _channel(ch, el, base, mods, c, ca, sa, dt)
+		"channel": Channels.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001))
 		"beam": _beam(ch, el, base, mods, c, a, ca, sa, dt)
 		"orbit": _orbit(ch, el, base, mods, c, dt)
 		_: _aura(ch, el, base, mods, c)
 	Run.fx_ctx = {}
 	Sight.noise(P.position, el)
-
-
-static func _channel(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, ca: float, sa: float, dt: float) -> void:
-	var P := Run.P
-	# the stream reaches out from your gem first, faster with spell speed; it only hits what it has reached
-	var full: float = 220 * (1 + mods.range) * (1.2 if M("channel", "Steady") else 1.0)
-	ch.reach = minf(full, ch.reach + MagicData.TRAVEL.channel * (1 + mods.speed) * dt)
-	var range: float = ch.reach
-	var hits := Run.E.filter(func(e): return e.hp > 0 and Hits.along(e, P.x, P.y, P.x + ca * range, P.y + sa * range, 14) >= 0)
-	hits.sort_custom(func(p, q): return Vector2(p.x - P.x, p.y - P.y).length() < Vector2(q.x - P.x, q.y - P.y).length())
-	var t: Enemy = hits[0] if hits.size() > 0 else null
-	var pen: bool = M("channel", "Penetrate") and hits.size() > 1
-	# (it ends where it touches them, not in their middle)
-	var ends: float = Hits.along(hits[1] if pen else t, P.x, P.y, P.x + ca * range, P.y + sa * range, 14) if t else range
-	var ex: float = P.x + ca * ends
-	var ey: float = P.y + sa * ends
-	if t and Glassworks.is_stand_in(t):      # (a long thing, not a creature with a middle)
-		var q := Glassworks.where(Vector2(ca, sa), t.position)
-		ex = q.x
-		ey = q.y
-	Run.line(P.x, P.y, ex, ey, c, 4 + Run.rand() * 3, .06)
-	if t and ch.t <= 0:
-		ch.t = .15 / (1 + mods.cdr)
-		var k := (1 + (minf(.5, ch.held * .1) if M("channel", "Intensify") else 0.0)) * (1.2 if M("channel", "Focus point") else 1.0)
-		# Gemini: a second stream to the next enemy, each at 60% (v0.69)
-		if mods.runes.has("gemini"):
-			k *= RuneData.TWIN_K
-			var o2 := Run.nearest_enemy(P.x, P.y, range, [t])
-			if o2:
-				Run.line(P.x, P.y, o2.x, o2.y, c, 3 + Run.rand() * 2, .1)
-				Combat.hit_enemy(o2, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3})
-		Combat.hit_enemy(t, base * k, el, mods, {"form": "channel", "no_proc": Run.rand() > .3, "way": Vector2(ca, sa)})
-		if pen: Combat.hit_enemy(hits[1], base * k * .7, el, mods, {"form": "channel", "no_proc": true})
-		if M("channel", "Siphon"): P.mana = minf(P.max_mana, P.mana + P.max_mana * .02)
-		if M("channel", "Split stream"):
-			var o := Run.nearest_enemy(t.x, t.y, 100, [t])
-			if o and not Glassworks.is_stand_in(t):
-				Run.line(t.x, t.y, o.x, o.y, c, 3, .08)
-				Combat.hit_enemy(o, base * k * .5, el, mods, {"form": "channel", "no_proc": true})
-		if M("channel", "Torrent") and floori(ch.held / 3) > floori((ch.held - .15) / 3):
-			Run.ring(t.x, t.y, 40, c, .3)
-			Combat.hit_enemy(t, base * 3, el, mods, {"form": "channel"})
 
 
 static func _beam(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, a: float, ca: float, sa: float, dt: float) -> void:
@@ -1079,6 +1037,7 @@ static func update_spells(dt: float) -> void:
 	Traps.update(dt)
 	Novas.update(dt)
 	Lances.update(dt)
+	Channels.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:
