@@ -44,6 +44,15 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 - **Es la aguja de un reloj:** el de dentro da una vuelta al día. A mediodía y a medianoche los dos se alinean.
 - **Para cargar un conjuro, el de dentro se acelera** hasta parecer una esfera, y la energía se junta en el centro. Si gira deprisa, algo pasa, y lo ve toda la capital.
 
+**Por dentro** (idea del dueño, 30 de diciembre; `zonas/aro-dentro.jpg`, `tools/planos/colegio_aro_dentro.py`):
+
+- **Un pasillo recorre todo el aro por el lado de dentro,** y por él se sube. Da a las clases, cada una con su puerta.
+- **Cada clase es una clase normal:** la pizarra y el profesor, hacia el centro del aro; el fondo, hacia fuera.
+- **Un hechizo recorre todo el aro y ajusta la gravedad a cada habitación.** Visto desde fuera, están dando clase en ángulo; ellos no lo notan. El aro tiene que ser más ancho para que quepan pasillo y clases.
+- Juega con que el juego se ve desde arriba.
+
+**Cómo lo entiende Claude, por confirmar:** el suelo es la cara de atrás del aro, así que **el aro visto de frente es el plano del mapa**: un anillo que se recorre entero sin escaleras ni cargas, y subir por el mapa es subir de verdad. Con esto ya nadie está boca abajo en el cónclave: todos están tumbados respecto a la calle. Si la cara de delante es de cristal, desde el patio se ven las clases por el techo, y el mirador es mirar hacia arriba y ver la ciudad ahí. Puertas de rango cortan el pasillo.
+
 **Propuesto por Claude, sin aprobar:** para que encaje así, el borde de fuera del que gira es un poco curvo, como una rodaja de bola. Las runas quedan justo encima de lo enterrado. El círculo también marca dónde no ponerse, porque el aro barre el suelo ahí. El reparto de tramos por rango del dibujo (tres a cada lado) es solo para verlo.
 
 **Propuesto por Claude, sin aprobar:**
