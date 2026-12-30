@@ -63,17 +63,24 @@ Al dueño le valen los demás; el taller de runas es nuevo y está por ver. **Qu
 
 **El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal.
 
+### Cómo funciona el hechizo (dueño, 30 de diciembre)
+
+- **Una runa es un catalizador.** Grabar un hechizo no es lanzarlo: lo amplifica, pero alguien tiene que estar dándole maná todo el tiempo.
+- **De día,** el Gran Maestro sostiene el hechizo entero: la gravedad de cada sitio y el movimiento del aro de dentro. Pide mucho maná y concentración.
+- **De noche** solo hace falta una parte muy pequeña: que el aro de fuera aguante y no se incline, y que el de dentro siga tumbado. Tumbado, todo está plano, la gravedad es la normal y nada se mueve. Ese poco maná lo da dormido, sin darse cuenta.
+
+**Lo que sale de ahí** (de Claude, sin aprobar): el Gran Maestro no puede irse lejos ni muchos días, y por eso Solenne nunca sale del Colegio; si le falta el maná, el Aro falla, y el preso del sótano roba justo eso; al heredar el puesto, quien lo sostiene eres tú.
+
 ### De noche se tumba (idea del dueño, 30 de diciembre; `zonas/aro-noche.gif`)
 
 **Cuando el colegio duerme, el aro de dentro se tumba** y queda horizontal, perpendicular al otro. Así el Gran Maestro no tiene que concentrarse en el hechizo, recupera maná y duerme a gusto. Solo está de pie de día, mientras hay movimiento.
 
 **Lo que sale de ahí** (de Claude, sin aprobar):
 
-- **Tumbado, el suelo de las habitaciones queda abajo de verdad.** No hace falta girarle la gravedad a nadie: por eso descansa. Las runas solo tienen que sostenerlo en el aire.
+- **Tumbado, el suelo de las habitaciones queda abajo de verdad.** No hace falta girarle la gravedad a nadie.
 - **El techo de cristal mira al cielo:** todos duermen bajo las estrellas.
 - **Desde arriba, que es como se juega, de noche se ve el aro entero,** con sus habitaciones encendidas, flotando sobre el patio.
 - **De noche se pasa de un aro al otro por los dos lados,** a media altura, que es donde se tocan. Uno cae en los dormitorios y el otro junto a la enfermería. Abajo no hay paso.
-- **El hechizo del aro de fuera** está grabado en la piedra y aguanta solo, porque ese no se mueve. Si no, de noche se caerían las mesas de las clases.
 - **Si una noche no se tumba,** es que el Gran Maestro no duerme.
 
 **La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. Sin dibujar todavía. Por ver con él: dónde quedan las runas, que estaban en el suelo de ese mismo sitio (de Claude: en el techo de esa sala, encima de quien entra).
