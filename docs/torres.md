@@ -36,6 +36,23 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **Aspirante** (propuesta): ya duermes y estudias allí, pero estás a prueba. Con los primeros encargos dejas de estarlo y eres Discípulo.
 - **El título no pide número de encargos ni karma extra** (propuesta). Lo da la historia, una vez.
 
+## Quién es el Gran Maestro (historia del dueño, 30 de diciembre)
+
+- **Es el Cénit:** ha llegado arriba en la magia y en el estudio (`colegio-clases.md`). Es lo lógico en quien hace flotar un aro de piedra de millones de toneladas. No ha habido otro en doscientos años.
+- **Es de los alados, y el primero que nació sin alas.** Por qué nacen así, en `ciudades.md`, «La ciudad del viento».
+- **Lo echaron de la isla,** vagó por el mundo, descubrió la magia y que dentro tenía mucha más que nadie, y decidió usarla para el bien. Con los años que vive su raza, tuvo tiempo de estudiarlo todo, y acabó de Gran Maestro. El detalle se irá hablando.
+
+**Propuesta de Claude, por aprobar:**
+
+- **Es Solenne,** que ya es la Gran Maestra. Nació hace unos trescientos años y es el Cénit desde hace doscientos.
+- **Todos creen que es elfa,** por la edad. Pistas: siempre lleva el pelo cubierto (tiene plumas), vive en el punto más alto del Colegio, y mira al cielo cuando pasa la isla. La silla del viento del cónclave está vacía, y ella es la única que nunca lo comenta.
+- **Ella tampoco sabe el porqué.** Cree que llegó a pesar de no tener alas, no gracias a eso. Se descubre juntando a Solenne, a Ebba (`zona-penas.md`) y a los desterrados, y se lo cuentas tú.
+- **Quien la echó sigue vivo y puede que mande en la isla,** porque viven muchísimo. Contarlo arriba pesa en los tres finales de esa ciudad.
+- **No contradice su frase,** «La luz no es un regalo. Es trabajo»: nacer con maná no enseña nada. Tú llegas sin ese regalo.
+- **Lleva doscientos años sin poder irse,** porque nadie más puede sostener el Aro. Si eres Gran Maestro y no Cénit, el puesto es tuyo pero el Aro lo sigue sosteniendo ella. **Al ser Cénit lo sostienes tú,** las runas pasan a tu color, y ella queda libre para volver a la isla.
+- **En el camino oscuro** ataca tu pueblo lejos de sus runas y sosteniendo el Aro a la vez: por eso se la puede vencer.
+- **Noctis no pudo ser su compañero de estudios,** porque ella ya llevaba siglos allí: fue su mejor alumno.
+
 ## El final del arco (el detalle, propuesta)
 
 **Cada torre lo resuelve a su manera,** como ya dicen hoy sus dos jefes:

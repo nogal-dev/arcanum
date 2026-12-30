@@ -134,11 +134,11 @@ El castillo del acantilado y el templo quedan en la mitad este.
 ## La colina
 
 - **La torre es la aguja de un reloj de sol.** Once piedras, de las siete a las cinco.
-- **La piedra del sur** es la número doce y la sombra no le llega nunca. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Solenne y Noctis, juntos** (por decidir), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
+- **La piedra del sur** es la número doce y la sombra no le llega nunca. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Noctis** (por decidir; Solenne ya era entonces la Gran Maestra), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
 - **Pistas de El sótano:** los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
 
 ## Por decidir
 
 - Las ideas del dueño sobre la torre, el gremio y ser mago.
-- Si Noctis estudió aquí con Solenne.
+- Si Noctis estudió aquí y fue el mejor alumno de Solenne (`torres.md`).
 - Cómo queda la zona tras cada final, cuando se cierre El sótano.

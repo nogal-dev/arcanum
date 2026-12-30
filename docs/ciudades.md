@@ -397,7 +397,10 @@ Propuesta de Claude, por aprobar:
 - **Entre un trozo y otro hay corrientes de viento.** Tú no vuelas: cruzas con ellas o conjurando un paso, como en los abismos de Stormcrag.
 - **En el centro de la isla grande hay un hueco** por el que se ve el suelo pasar, y por ahí bajan las cestas para comerciar.
 - **La pista que se ve andando:** unos pocos puentes nuevos, tapados con telas de fiesta. Si preguntas, son adornos. Son para los que no pueden volar.
-- **Por qué nacen cada vez más sin poder volar:** son pocos y llevan siglos casándose solo entre ellos.
+- **Por qué algunos nacen sin alas** (dueño, 30 de diciembre): cuando un alado nace con demasiada afinidad con la magia, su cuerpo se queda con todo el maná que iba a hacerle las alas. Nace sin ellas y con muchísimo más maná que nadie. **No es un fallo: son los más poderosos de su raza,** y con magia acabarían volando igual. **Los alados no lo saben:** estudian poco la magia, los esconden y nadie lo ha investigado.
+- **Los alados viven muchísimo,** cerca de lo que vive un elfo, quizá algo menos (dueño, 30 de diciembre).
+- **Por qué nacen cada vez más así:** son pocos y llevan siglos casándose solo entre ellos. (Propuesta de Claude: por eso la afinidad se junta y crece en las mejores familias, y por eso en el pueblo de los desterrados, donde se mezclan, algunos hijos vuelan.)
+- **La primera que nació sin alas** está en `torres.md`, «Quién es el Gran Maestro».
 - **Antes, a quien nacía así lo echaban abajo.** Ahora son tantos, y de familias tan importantes, que los esconden.
 - **Los que echaron tienen un pueblo propio** (dueño), pequeño y algo escondido. Se han ido juntando allí todos los que los alados despreciaron.
   - **Viven aparte del resto:** a los alados se les tiene rencor por racistas, y a ellos también, aunque los echaran, porque son de su raza.

@@ -44,7 +44,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
-- **Mago absoluto: el Cénit.** Gran Maestro y Catedrático a la vez. Hace doscientos años que nadie lo es. Las runas del Aro brillan para siempre del color de tu elemento.
+- **Mago absoluto: el Cénit.** Gran Maestro y Catedrático a la vez. En doscientos años solo lo ha sido una persona, quien lleva el Colegio (dueño; `torres.md`, «Quién es el Gran Maestro»). Las runas del Aro brillan para siempre del color de tu elemento.
 - **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
 - **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
 
