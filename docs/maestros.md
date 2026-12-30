@@ -48,8 +48,20 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 
 **Propuesta de Claude, por aprobar:**
 
-- **Una puesta cada vez,** y dura hasta la siguiente hoguera. Llevas una y se te nota.
-- **Cambian cómo haces algo, no un número:** la sopa y las siestas ya dan números. De ejemplo: ojos de gato (de noche ves como de día, y de día te deslumbras un poco), piel de corteza (el primer golpe de cada pelea no te hace nada), lengua suelta (la gente te cuenta una cosa de más, y tú también).
+- **Una puesta cada vez,** y dura un día del juego (40 minutos). La que has bebido tarda otro día en rellenarse, así que tener varias sirve para ir alternando. Si no tocas nada, en la hoguera te tomas la elegida o, si está vacía, la siguiente.
+- **Cambian cómo haces algo, no un número:** la sopa y las siestas ya dan números.
+- **Cada una te deja algo raro a la vista** mientras dura, sin que moleste para jugar (ya hay un rumor de una alumna con cola).
+- **Las cuatro del Colegio:**
+
+| Curso | Poción | Qué hace | Lo raro |
+|---|---|---|---|
+| 1.º | **Ojos de gato** | De noche ves como de día. En lo negro de una mazmorra ves el doble, pero sigue haciendo falta luz | Te sale cola |
+| 2.º | **Piel de corteza** | El primer golpe de cada pelea no te hace nada | Te brotan hojas en el pelo |
+| 3.º | **Fondo falso** | La primera vez que te quedas sin maná en una pelea, se te llena entero | Hipo, con chispas de tu elemento |
+| 4.º | **La tuya** | Mezclas dos de las que sepas, de clase o de fuera, y hace lo de las dos. Le pones nombre | Lo raro de las dos |
+
+- **Una pelea nueva** cuenta cuando llevas diez segundos sin nadie encima, para que no se rellene entrando y saliendo.
+- **De los maestros de fuera,** otras más raras. De ejemplo, lengua suelta: la gente te cuenta una cosa de más, y tú también.
 - **El Colegio enseña el oficio y cuatro pociones;** los maestros de fuera, las suyas, más raras. Quien no va al Colegio empieza con cualquiera de ellos.
 - **Las de vida y maná siguen como están,** con su tecla: son de urgencia y son otra cosa.
 
