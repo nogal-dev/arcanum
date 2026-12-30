@@ -37,9 +37,9 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 
 | Curso | Formas (dueño) | Elementos (dueño) | Conjuros (dueño) | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|---|
-| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | Uno nuevo | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Dos que se combinan | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
-| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | Ver cuáles ayudan y cuáles empeoran | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
 | 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Un artefacto: un conjuro listo para pelear | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
 - **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
@@ -47,20 +47,13 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **Si aún no tienes una forma, la clase te la enseña** (dueño): te la abre y te quedas con su nivel 1. Al Colegio no se llega al principio del juego, así que es buen momento. Al montarlo: hoy una derivada pide nivel 3 suyo y nivel 5 en las dos de las que sale, y aprenderla en clase tiene que saltárselo.
   - **El hechizo único de cuarto combina varias formas en uno** (dueño). Falta pensarlo.
 - **Conjuros, curso a curso (dueño, 30 de diciembre):**
-  - **Primero:** un conjuro nuevo.
-  - **Segundo:** dos que se combinen con otros, como el palo que luego se quema y es una antorcha. Si no tuviera sentido, uno; no se crean por crear.
-  - **Tercero: juzgar.** Al conjurar en un problema ves cuáles ayudan (karma bueno) y cuáles lo empeoran (karma malo). **Nunca cuánto ni cuál es el mejor:** si hay cuatro buenos, te dice cuatro.
-  - **Cuarto: un artefacto** que lleva preparado **un** conjuro en versión de combate, algo potenciada: con el de agua, una nube enorme que empapa una zona; con el de fuego, un trozo grande de suelo en llamas. Se usa al momento, sin abrir el libro, y luego tarda en recargarse. Para cambiarlo hay que entrar en el libro. (La otra opción era un conjuro que solo se aprendiera aquí.)
-  - **Propuesta de Claude, por aprobar:**
-    - **El conjuro básico de cada elemento no se enseña aquí** (dueño): lo tienes al tener el elemento (`conjurar-aqui-mismo.md`).
-    - **Los dos primeros cursos, solo con los cuatro elementos básicos:** los derivados no los abre la clase de Elementos hasta tercero. Por eso no vale la aguja, que es de acero.
-    - **Primero, la mano de viento.** Coge de lejos una cosa ligera que veas y te la trae: una llave encima de una mesa, un papel al otro lado de una sima. Hasta seis casillas, de una en una. No mueve palancas ni lleva peso, y **si alguien te ve, es robar.**
-    - **Segundo, el barro y la burbuja.** Los dos salen del charco, y los dos admiten otro encima:
-      - **Barro** (charco y tierra): coge la forma de lo que aprietas en él. **Con fuego se cuece** y te quedas una copia: una llave, un sello. De un solo uso, y solo de cerraduras corrientes.
-      - **Burbuja** (charco y viento): mete dentro algo que no podrías llevar por el agua o por el aire, y flota. **Con la brisa** va hacia donde apuntas. Revienta si toca algo que pincha. Dentro no cabes tú: moverse no es conjurar.
-    - **Ningún sitio del mundo pide uno de estos como única salida:** quien no va a clase no se queda atascado.
-    - **Tercero, cómo se ve:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. **Y desde entonces ya no vale «no lo sabía»:** si eliges uno que empeora, cuenta como hecho a propósito.
-  - **El artefacto es la cinta de tu libro,** la de marcar la página (`cinta-del-libro.md`). No hace daño: prepara el terreno (dueño).
+  - **Primero, la mano de viento** (`mano-de-viento.md`): atrae y coge cosas que están un poco lejos. Nada que rompa un puzle.
+  - **Segundo, entender lo que te rodea.** Al conjurar en un problema ves cuáles ayudan (karma bueno) y cuáles lo empeoran (karma malo). **Nunca cuánto ni cuál es el mejor:** si hay cuatro buenos, te dice cuatro.
+  - **Tercero, conjuración avanzada:** la mano de viento lanza un hechizo por ti en combate.
+  - **Cuarto, un artefacto:** la cinta de tu libro (`cinta-del-libro.md`), un conjuro listo para pelear. No hace daño: prepara el terreno.
+  - Tercero y cuarto le valen en cualquier orden. **Propuesta de Claude:** la mano antes, porque sirve de adelanto de lanzar a dos manos, y si llega la última ya no adelanta nada.
+  - **El conjuro básico de cada elemento no se enseña aquí:** lo tienes al tener el elemento (`conjurar-aqui-mismo.md`).
+  - **Propuesta de Claude, por aprobar, para segundo:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. Desde entonces ya no vale «no lo sabía»: si eliges uno que empeora, cuenta como hecho a propósito.
 - **Runas, curso a curso** (propuesta de Claude, por aprobar; el tercero ya está decidido):
   - **Primero no puede ser solo aprender a grabarlas:** hoy Brannoc las enseña a quien le traiga una, y mucha gente llegará sabiendo. A quien ya sabe, la clase le da una runa.
   - **Segundo, «Regreso»:** lo que lanzas vuelve a tu mano y golpea otra vez por el camino.

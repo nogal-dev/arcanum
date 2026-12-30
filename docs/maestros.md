@@ -81,7 +81,7 @@ Comprar pociones sigue sirviendo al principio; lo tuyo llega después, con el vi
 
 - **Tres maestros, uno basta:** uno en el Colegio del Cénit, uno en el Círculo y uno por libre. En los gremios, al segundo rango; el de fuera, a mitad de juego y lejos, para que cueste parecido.
 - **Hasta entonces,** si mantienes uno y pulsas otro, sale el segundo y el primero se suelta, como si lo hubieras soltado tú. No se queda el botón muerto.
-- **Uno mantenido y otro, nunca tres.** Pueden ser dos mantenidos. Cada uno gasta su maná entero.
+- **Uno mantenido y otro, nunca tres con tus manos.** El tercero solo puede ponerlo la mano de viento (`mano-de-viento.md`; dueño, 30 de diciembre). Pueden ser dos mantenidos. Cada uno gasta su maná entero.
 - **La lección es de manos:** mantener una llama quieta con una mano mientras con la otra haces otra cosa, y que no tiemble.
 - **No cuenta como dos manos** lo que se mantiene solo por una maestría (`orbitas.md`, `auras.md`).
 - **Hace falta del Cartógrafo:** el mago con las dos manos libres y adelantadas, y el libro abierto suelto, en las cinco razas, hombre y mujer. Mirar antes qué posturas sirven ya.
