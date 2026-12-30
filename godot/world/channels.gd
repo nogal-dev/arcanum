@@ -1030,7 +1030,7 @@ static func _clap(w: Dictionary) -> void:
 	slam = Run.time
 	slam_el = w.el
 	Sound.play("book_close", Run.P.position, 4, .75)
-	if Controls.device == Controls.Device.PAD: Input.start_joy_vibration(0, .3, .7, .14)
+	Controls.rumble(.3, .7, .14)
 
 
 ## (Run.clear_zone)

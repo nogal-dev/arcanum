@@ -545,6 +545,9 @@ v0.180: the Galecrag's nights (`world/night_foes.gd`, `Nightlife` puts them out)
 
 v0.181: the twelve channels (`world/channels.gd`, `channel_fx.gd`, `data/channel_data.gd`), in place of `Spells._channel`. `Spells.hold_slot` calls `Channels.hold` each frame you hold it, and `Channels.update` notices the frame you didn't, so letting go (or running out of mana, or being stunned) needs no call of its own. What isn't a creature is only reached along the middle ray, with none of the element's own rules: that is what Ilvo's glass and the wedges need. Pushed by your own steam goes in `Player.thrust`, apart from blows, so that you stop at edges as when walking. No longer the same as the browser's: `parity.mjs` with a channel will differ.
 
+v0.182: the twelve shields (`world/shields.gd`, `shield_fx.gd`, `data/shield_data.gd`). `Run.shield` is as it was, and `Combat.blocked` still decides whether a block is perfect and what it teaches; it now also takes where the blow came from (`{x, y, dmg, by}`, and `vx` if it was thrown) and hands it to `Shields.block`. A new attack that a shield can stop must pass it, or the shield has nobody to answer. No longer the same as the browser's: `parity.mjs` with a shield will differ.
+
+
 
 
 

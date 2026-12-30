@@ -459,9 +459,10 @@ func _physics_process(dt: float) -> void:
 ## Screen shake (presentation only: the camera's offset, never the world), and the death screen's count.
 func _process(dt: float) -> void:
 	Artifacts.real(dt / Engine.time_scale)
+	Shields.real(dt / Engine.time_scale)
 	var m := Run.shake * 22 if Save.settings.get("shake", true) else 0.0
 	camera.offset = Vector2((randf() - .5) * m, (randf() - .5) * m) if m > 0 else Vector2.ZERO
-	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away() + Kite.look_away() + Storm.look_away() + Sled.look_away() + Artifacts.peered()
+	camera.offset += Deep.look_away() + Proving.look_away() + Wireworks.look_away() + Kilns.look_away() + Gossip.look_away() + OpenDoor.look_away() + Witch.look_away() + Chick.look_away() + Kite.look_away() + Storm.look_away() + Sled.look_away() + Artifacts.peered() + Shields.look_away()
 	if not Run.snap_req.is_empty() and not Run.snap_busy: _snap(Run.snap_req)
 	if Run.mode == "dead":
 		Run.dead_t -= dt

@@ -454,7 +454,7 @@ class Shapes extends Node2D:
 
 	var _any := false
 	func _process(_dt: float) -> void:
-		var some: bool = not Run.SHADES.is_empty() or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
+		var some: bool = not Run.SHADES.is_empty() or not Shields.decoy.is_empty() or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
 		if some or _any: queue_redraw()
 		_any = some
 
@@ -491,8 +491,21 @@ class Shapes extends Node2D:
 		var out: Vector2 = (l.e.position - Novas._c(w)).normalized() if l.e.position.distance_to(Novas._c(w)) > 1 else Vector2.RIGHT
 		return l.e.position + out.rotated(1.75 * l.side) * (l.e.r * 1.5 + 12)
 
+	## The shape of you that steam leaves (ShieldFX).
+	func _yours() -> void:
+		var d: Dictionary = Shields.decoy
+		if d.is_empty(): return
+		var gone := clampf((Run.time - d.till) / .45, 0, 1)
+		var a := minf(1, (Run.time - d.from) / .2) * (1 - gone)
+		var at := Transform2D(d.look, Vector2.ONE * (1 + .3 * gone), 0, d.p)
+		for i in 8: _one(d.pic, Transform2D(0, Vector2.from_angle(i * PI / 4) * 1.7) * at, Color("#7d5f5b", a))
+		_one(d.pic, at, Color("#ead3ce", a))
+		_one(d.pic, Transform2D(0, Vector2(-1, -1.5)) * at.scaled_local(Vector2.ONE * .84), Color("#f8ebe8", a))
+		_one(d.pic, Transform2D(0, Vector2(-2.5, -3)) * at.scaled_local(Vector2.ONE * .5), Color("#ffffff", a))
+
 	func _draw() -> void:
 		if up:
+			_yours()
 			for s in Run.SHADES:
 				var rise := smoothstep(0, LateData.RISES, s.t)
 				var a := smoothstep(0, .35, s.life - s.t)

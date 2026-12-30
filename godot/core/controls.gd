@@ -213,3 +213,8 @@ func assist_target(from: Vector2, dir: Vector2, reach: float) -> Enemy:
 			best_a = a
 			best = e
 	return best
+
+
+## A touch on the controller, if one is in use and the player wants it: the light motor, the strong one, and how long.
+func rumble(light: float, strong: float, secs: float) -> void:
+	if device == Device.PAD and Save.settings.get("rumble", true): Input.start_joy_vibration(0, light, strong, secs)

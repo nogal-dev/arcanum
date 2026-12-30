@@ -155,6 +155,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	# The critical tier is rolled now, for the whole cast (owner, 21 December): every enemy this cast reaches takes
 	# the same tier, and later the spell itself will show it. Forms that strike many keep less of the chance.
 	mods.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
+	if Shields.sharp(form): mods.tier = maxi(1, mods.tier)
 	if mods.tier >= 2: overcrit_sound(mods.tier)
 	var base: float = fb.dmg
 	var rn: Array = mods.runes
@@ -366,7 +367,8 @@ static func _shield(el: String, base: float, mods: Dictionary, tx: float, ty: fl
 	var P := Run.P
 	var dur := .6 * (1.5 if M("shield", "Lasting") else 1.0)
 	Run.shield = {"t": dur, "total": dur, "age": 0.0, "ang": atan2(ty - P.y, tx - P.x), "half": .95 * (1.4 if M("shield", "Wide") else 1.0) * (1 + mods.area),
-		"R": 44.0, "el": el, "mods": mods, "dmg": base * (1 + mods.dmg), "touched": {}}
+		"R": 44.0, "el": el, "base": base, "mods": mods, "dmg": base * (1 + mods.dmg), "touched": {}}
+	Shields.raise(Run.shield)
 	for j in 4: release(j)
 
 
@@ -611,6 +613,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	ch.crit_t = ch.get("crit_t", 0.0) - dt
 	if not ch.has("tier") or ch.crit_t <= 0 or ch.held <= dt:
 		ch.tier = Combat.crit_tier(Combat.crit_chance(mods, form))
+		if Shields.sharp(form): ch.tier = maxi(1, ch.tier)
 		ch.crit_t = 1.0
 		if ch.tier >= 2: overcrit_sound(ch.tier)
 	mods.tier = ch.tier
@@ -913,10 +916,9 @@ static func update_spells(dt: float) -> void:
 			p.near = minf(p.near, d)
 			if Run.shield.t > 0 and not p.hit.has(P) and Run.shield_covers(p.x, p.y, p.r):
 				# Blocked by your shield; with Reflect it flies back as yours.
-				Combat.blocked(p.el, p.form, p.get("who", ""))
-				Run.ring(p.x, p.y, 16, C(Run.shield.el), .2)
+				Combat.blocked(p.el, p.form, p.get("who", ""), p)
 				if M("shield", "Reflect"):
-					p.merge({"team": "player", "vx": -p.vx, "vy": -p.vy, "hit": [], "mods": Run.shield.mods, "life": 1.2, "child": true, "wall": 0}, true)
+					p.merge({"team": "player", "vx": -p.vx, "vy": -p.vy, "hit": [], "mods": Run.shield.mods, "life": 1.2, "child": true, "wall": 0, "by": null}, true)
 				else:
 					p.life = 0.0
 					p.hit.append(P)
@@ -925,6 +927,10 @@ static func update_spells(dt: float) -> void:
 				p.life = 0.0
 				p.hit.append(P)
 				_seen(p, Vector2(p.x, p.y), 24, .2)
+				continue
+			if not Shields.decoy.is_empty() and Shields.mist(p):
+				p.life = 0.0
+				p.hit.append(P)
 				continue
 			if p.has("stray") and OrbWays.own(p):
 				p.life = 0.0
@@ -1038,6 +1044,7 @@ static func update_spells(dt: float) -> void:
 	Novas.update(dt)
 	Lances.update(dt)
 	Channels.update(dt)
+	Shields.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:

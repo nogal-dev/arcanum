@@ -279,7 +279,7 @@ static func _waves(P: Player, dt: float) -> void:
 		if Hits.you_front(v.p.x, v.p.y, v.way, 20, W.half - 6):
 			v.hit = true
 			var from: Vector2 = P.position - v.way * 60
-			if Run.shield_faces(from.x, from.y): Combat.blocked("water", "wave", "archivist")
+			if Run.shield_faces(from.x, from.y): Combat.blocked("water", "wave", "archivist", {"x": from.x, "y": from.y, "dmg": v.dmg})
 			else:
 				var free: bool = P.iframes > 0
 				Combat.hit_player(v.dmg, "water", "wave", {"x": from.x, "y": from.y, "who": "archivist"})

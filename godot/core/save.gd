@@ -13,7 +13,7 @@ var slot := 0
 var folder := "user://"
 
 ## Settings shared by all slots.
-var settings := {"dmgNumbers": true, "shake": true, "hud": "normal", "health": "sphere", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
+var settings := {"dmgNumbers": true, "shake": true, "rumble": true, "hud": "normal", "health": "sphere", "lang": "", "aimAssist": true, "binds": {}, "sound": "normal", "ambience": "normal", "foretell": true}
 
 
 func _ready() -> void:

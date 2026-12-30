@@ -216,6 +216,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The twelve channels (v0.181).** The spell you hold down is no longer a coloured line. Fire closes from a flamethrower into one fierce flame; water opens from a jet into a fan. Earth digs its way under walls. Wind catches whoever its tip touches, and you swing them and let go. Lightning nails one enemy and shares itself with those who come near; steel drills until it goes right through, and leaves cracks that make everything hurt more. Roots run from one enemy to the next and turn to brambles when you let go. Frost freezes the first and comes out behind onto the rest. With sand you draw a figure on the ground, and whoever is inside when you close it is buried. Steam throws you backwards, faster than you can run, and if you turn just before you crash it fires like a cannon. Light has every flame on the ground join its beam, and darkness pulls their shadows off them.
 
+**The twelve shields (v0.182).** A shield used to stop a blow and little else. Now each element does something to whoever strikes it, and a block at the last moment does a great deal more. Fire bursts in their face. Water swallows what they throw and hurls it all where you aim. Earth is a slab that topples onto them. Wind lets them run past you, or takes them round you and throws them away. Lightning answers however far they are; steel leaves them open and your next spell sharp. Brambles hold them and heal you, ice freezes them, and sand stays circling you for the next blow. Steam leaves your shape behind for them to fight. Light sends the blow back as five coloured rays, and in the dark it is your own shadow that stands up in front of you. A perfect block rings, a note higher each time in a row.
+
+
 
 
 

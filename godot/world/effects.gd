@@ -75,6 +75,7 @@ func _ground() -> void:
 	for w in Run.NOVAS: NovaFX.ground(fx, w, t_now)
 	for w in Run.LANCES: LanceFX.ground(fx, w, t_now)
 	for w in Run.CHANS: ChannelFX.ground(fx, w, t_now)
+	ShieldFX.ground(fx, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -163,6 +164,7 @@ func _air() -> void:
 	for w in Run.NOVAS: NovaFX.top(fx, w, Run.time)
 	for w in Run.LANCES: LanceFX.top(fx, w, Run.time)
 	for w in Run.CHANS: ChannelFX.top(fx, w, Run.time)
+	ShieldFX.top(fx, Run.time)
 	fx.lines(LateFX.top.bind(fx, Run.time))
 	fx.lines(Poison.draw.bind(fx))
 	fx.lines(ChannelFX.cracks.bind(fx))
@@ -242,16 +244,6 @@ func _air() -> void:
 			for i in 17: pts.append(ac + Vector2(cos(i * TAU / 16 + Run.time), sin(i * TAU / 16 + Run.time)) * Run.aura.r)
 			_motes_on(pts, Run.aura.el, at_, Run.time)
 	for o in Run.orbs: orb(self, Vector2(o.x, o.y), o.r, o.el, int(o.get("tier", 0)), Run.time + o.x * .01, "")
-	var s := Run.shield
-	if s.t > 0:
-		var c := C(s.el)
-		var perfect: bool = s.age <= .2
-		var al := minf(1, s.t / .1) * (1.0 if perfect else .8)
-		draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(c, al * .25), 22, true)
-		var st := _tier_of(s)
-		if st > 0: draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(rim(s.el), al), (9 if perfect else 6) + 5, true)
-		draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color(c, al), 9 if perfect else 6, true)
-		if perfect: draw_arc(P.position, s.R, s.ang - s.half, s.ang + s.half, 24, Color.WHITE, 2, true)
 
 
 ## A critical cast looks different from the gem on (v0.76, owner's idea): each element has a second shade, its rim; a

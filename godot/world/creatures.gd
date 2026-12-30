@@ -147,7 +147,7 @@ static func resolve_tele() -> void:
 			if not t.has("arrow") and not t.has("body"): Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": t.x2, "y2": t.y2, "r": 0.0, "c": c, "w": t.w, "life": .25, "t": .25})
 			# A line attack coming from in front of your raised shield is blocked.
 			if hit and Run.shield_faces(t.x, t.y):
-				Combat.blocked(t.el, t.form, t.get("who", ""))
+				Combat.blocked(t.el, t.form, t.get("who", ""), t)
 				if t.has("arrow"): MarshArt.snap(t)
 			elif hit and Hired.covers(t): Combat.dodged(t.el, t.form, false, t.get("who", ""))
 			elif hit: Combat.hit_player(t.dmg, t.el, t.form, t)
@@ -169,7 +169,7 @@ static func resolve_tele() -> void:
 		else:
 			# A chain locks on where you were; step out of its reach to dodge.
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
-			if d < t.r and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""))
+			if d < t.r and Run.shield_faces(t.x, t.y): Combat.blocked(t.el, t.form, t.get("who", ""), t)
 			elif d < t.r:
 				Run.FX.append({"type": "line", "x": t.x, "y": t.y, "x2": P.x, "y2": P.y, "r": 0.0, "c": c, "w": 3.0, "life": .25, "t": .25})
 				Combat.hit_player(t.dmg, t.el, t.form, t)
@@ -285,6 +285,7 @@ static func update(dt: float, zone: Zone) -> void:
 		# (you, or whoever fights beside you)
 		var Q: Body = P if Mates.list.is_empty() and e.after == null else Mates.prey(e)
 		if not Run.SHADES.is_empty() and e.after == null: Q = Umbra.bait(e, Q)
+		if not Shields.decoy.is_empty() and e.after == null: Q = Shields.bait(e, Q)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
@@ -298,11 +299,12 @@ static func update(dt: float, zone: Zone) -> void:
 		if ForgeFoes.still(e) and (e.has_meta("dazed") or e.has_meta("aloft")): ForgeFoes.drop(e)
 		var watery := WaterFoes.is_it(e)
 		if watery and (e.has_meta("dazed") or e.has_meta("aloft")): WaterFoes.drop(e)
-		if (NightFoes.is_it(e) or Sickles.is_it(e)) and (e.has_meta("dazed") or e.has_meta("aloft") or e.has_meta("borne") or e.has_meta("whirl")): NightFoes.drop(e)
+		if (NightFoes.is_it(e) or Sickles.is_it(e)) and (e.has_meta("dazed") or e.has_meta("aloft") or e.has_meta("borne") or e.has_meta("whirl") or e.has_meta("spun")): NightFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
 		if e.has_meta("hooked") and Channels.hooked(e, dt, zone): continue
+		if e.has_meta("spun") and Shields.spun(e, dt, zone): continue
 		if e.has_meta("aloft") and Artifacts.aloft(e, dt, zone): continue
 		if e.has_meta("whirl") and Novas.whirled(e, dt, zone): continue
 		# people think for themselves first (yielding, hiding, friendly outlaws)
@@ -369,12 +371,14 @@ static func update(dt: float, zone: Zone) -> void:
 				var lists := [Run.TE, Run.PR, Run.WV, Run.TR, Run.EO]
 				var had := lists.map(func(l): return l.size())
 				attack(e, a, Q)
+				Shields.fooled(Q, e.position)
 				# what they cast remembers who cast it (the bestiary) and, for its bolts and marks, how high they stood
 				# (higher ground hits harder, v0.68)
 				var lv := Storeys.height(e)
 				for i in lists.size():
 					for k in range(had[i], lists[i].size()):
 						lists[i][k].who = e.def.id
+						lists[i][k].by = e
 						if Storeys.on(): lists[i][k].storey = e.storey
 						if i < 2: lists[i][k].lv = lv
 						Natures.shorten(e, lists[i][k])

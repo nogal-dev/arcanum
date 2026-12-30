@@ -467,7 +467,7 @@ static func land(t: Dictionary) -> void:
 	var d := P.position.distance_to(c)
 	var from: Vector2 = w.at if w.at.distance_to(P.position) > 4 else c
 	if d < t.r + ColossusData.COVER and P.hp > 0 and Run.shield_faces(from.x, from.y):
-		Combat.blocked("earth", t.form, "colossus")
+		Combat.blocked("earth", t.form, "colossus", t)
 		if Mates.list.any(func(m): return m.standing() and m.position.distance_to(c) < t.r + m.r): Run.txt(c.x, c.y - 40, T(ColossusWords.COVERED), "#ffd76a", true)
 		return
 	for m in Mates.list.duplicate():

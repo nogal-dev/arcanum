@@ -25,7 +25,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Lanza | Una línea que lo atraviesa todo | Sí | Sí | Sí (v0.176; luz y oscuridad, v0.177) |
 | Nova | Un anillo que sale de ti | Sí (`novas.md`) | Sí | Sí (v0.175; luz y oscuridad, v0.177) |
 | Canalización | Un chorro que mantienes | Sí (`canalizaciones.md`) | Sí | Sí (v0.181) |
-| Escudo | Lo levantas delante de ti | Sí (`escudos.md`) | Sí | No |
+| Escudo | Lo levantas delante de ti | Sí (`escudos.md`) | Sí | Sí (v0.182) |
 
 ## De mezclar dos
 

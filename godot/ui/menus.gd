@@ -293,6 +293,7 @@ func _options() -> Control:
 	v.add_child(_toggle("shake", tr("Screen shake"), tr("Shake the view a little when you are hit hard.")))
 	v.add_child(_seg("health", tr("Health and mana"), tr("A sphere with a mana arc, or two bars."), [["sphere", tr("Sphere")], ["bars", tr("Bars")]]))
 	v.add_child(_seg("hud", tr("Interface size"), tr("Size of the health, spells and quest panels."), [["small", tr("Small")], ["normal", tr("Normal")], ["large", tr("Large")]]))
+	v.add_child(_toggle("rumble", tr("Vibration"), tr("The controller shakes when you stop a blow.")))
 	v.add_child(_toggle("aimAssist", tr("Aim assist on the stick"), tr("With a controller, spells lean a little toward the creature you aim near.")))
 	v.add_child(_toggle("foretell", tr("Warnings you have learned"), tr("A red sign just before a creature uses an attack you understand.")))
 	var vols := [["off", tr("Off")], ["low", tr("Low")], ["normal", tr("Normal")], ["high", tr("High")]]

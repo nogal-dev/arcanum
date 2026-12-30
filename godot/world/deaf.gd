@@ -419,7 +419,7 @@ static func _gravel(dt: float) -> void:
 			Combat.dodged("earth", "wave", false, "deaf")
 			continue
 		if Run.shield_faces(e.x, e.y):
-			Combat.blocked("earth", "wave", "deaf")
+			Combat.blocked("earth", "wave", "deaf", {"x": e.x, "y": e.y, "by": e, "dmg": e.dmg * DeafData.GRAVEL})
 			continue
 		Combat.hit_player(e.dmg * DeafData.GRAVEL, "earth", "wave", {"x": e.x, "y": e.y, "who": "deaf"})
 	W.gravel = W.gravel.filter(func(g): return g.r < DeafData.GRAVEL_R + 80)

@@ -103,7 +103,7 @@ Efectos en `canalizaciones.md`. Aprobados el 28 de diciembre; montados en la v0.
 
 ### Escudo: se alza delante de ti
 
-Efectos en `escudos.md`. Aprobados el 28 de diciembre, sin montar.
+Efectos en `escudos.md`. Aprobados el 28 de diciembre; montados en la v0.182.
 
 | Elemento | Español | Inglés |
 |---|---|---|

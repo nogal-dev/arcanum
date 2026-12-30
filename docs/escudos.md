@@ -1,6 +1,8 @@
 # Los escudos, elemento por elemento (propuesta de Claude, 28 de diciembre)
 
-**Aprobados por el dueño, sin montar.** Las cifras son para empezar. Los nombres, en `nombres-hechizos.md`.
+**Aprobados por el dueño y montados los doce en la v0.182** (`world/shields.gd`, `shield_fx.gd`, cifras en `data/shield_data.gd`). Las cifras son para empezar.
+
+**Lo que se decidió al montarlos (Claude):** la losa de tierra solo te cubre hasta que cae, unas cuatro décimas desde el primer golpe. El rayo perfecto salta a otros dos que estén a tres casillas y media, 55 a cada uno. El agua perfecta empuja más. El hielo mide casi una casilla de radio, y algo más de casi una y media si es perfecto. A los jefes no les da la vuelta el viento, y pierden de vista la mitad de tiempo. La sombra llega a nueve casillas. El crítico del acero lo gasta el siguiente hechizo que no sea otro escudo. Lo que tiran a tu silueta de vapor se pierde en ella. Los nombres, en `nombres-hechizos.md`.
 
 ![Boceto](escudos.png)
 

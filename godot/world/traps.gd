@@ -181,6 +181,7 @@ static func underfoot(e: Enemy, walk: Vector2, dt: float) -> Vector2:
 		if w.el == "sand":
 			if w.t < d.times * d.every and v.length() > 6: walk += v.normalized() * d.pull * Combat.control(e, "move", dt)
 		elif w.t < d.times * d.every and not Spire.flyer(e): on = true
+	if not on and not Shields.ice.is_empty() and not Spire.flyer(e): on = Shields.slips(e)
 	if not on:
 		if e.has_meta("glide"): e.remove_meta("glide")
 		return walk

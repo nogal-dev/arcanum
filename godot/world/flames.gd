@@ -26,7 +26,7 @@ static func _here(e) -> bool: return is_instance_valid(e) and e.hp > 0 and e.yie
 
 ## (Combat.hit_enemy) One of your light spells has struck it.
 static func hit(e: Enemy, base: float, mods: Dictionary, opts: Dictionary) -> void:
-	if opts.has("again") or e.trouble != "": return
+	if opts.has("again") or e.trouble != "" or opts.get("form", "") == "shield": return
 	if opts.get("form", "") in MagicData.HELD:
 		if Run.time - _held.get(e, -9.0) < LateData.HELD_EVERY: return
 		_held[e] = Run.time

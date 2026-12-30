@@ -668,9 +668,9 @@ static func learn_by_facing(id: String, amount: float) -> void:
 
 
 ## Creature magic stopped by your shield (who: the creature's id, for the bestiary; also below). A block in the shield's first 0.2 seconds is a perfect block.
-static func blocked(el: String, form, who := "") -> void:
+static func blocked(el: String, form, who := "", from := {}) -> void:
 	var s := Run.shield
-	var perfect: bool = s.age <= .2
+	var perfect: bool = s.age <= ShieldData.PERFECT
 	Bestiary.faced(who, el, form, BestiaryData.PERFECT if perfect else BestiaryData.DODGE)
 	var k := 3 * (1.5 if perfect else 1.0) * (1 + Rules.char_stat("dodgeLearn") + Rules.race_fx("dodgeLearn"))
 	learn_by_facing(el, k)
@@ -679,6 +679,7 @@ static func blocked(el: String, form, who := "") -> void:
 	if M("shield", "Retort"): Run.retort = true
 	if perfect and M("shield", "Sanctuary"): Run.sanct = 3
 	Run.txt(Run.P.x, Run.P.y - 26, "Perfect block" if perfect else "Blocked", "#ffd76a" if perfect else "#cfe", perfect)
+	Shields.block(el, form, who, from, perfect)
 
 
 static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
@@ -690,6 +691,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 			_dash_dodge_at = Run.time
 			dodged(el, form, true, from.get("who", ""))
 		return
+	if Shields.guarded(from): return
 	# Elements work the same on you, but softer: earth hits 15% harder, and water crashes at 3 layers for 25% more.
 	if el == "earth": dmg *= 1.15
 	# from higher ground, harder (v0.68)
@@ -704,6 +706,7 @@ static func hit_player(dmg: float, el: String, form, from: Dictionary) -> void:
 	var done := deal(P, dmg, C(el), false)
 	if done > 0:
 		Sound.play("hurt", P.position)
+		Shields.streak = 0
 		Bestiary.last_foe = from.get("who", "")
 		Bestiary.faced(Bestiary.last_foe, el, form, BestiaryData.HIT)
 		Artifacts.chill(from)

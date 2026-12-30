@@ -144,6 +144,13 @@ func refresh_look(eased := false) -> void:
 	_sprite.scale.x = SPR * hand_side()
 
 
+## Your picture in one of your poses.
+func posed(p: String) -> Texture2D:
+	var tex := "%s-%s" % [sprite_name(), p]
+	if not _tex.has(tex): _tex[tex] = load("res://assets/people/%s.png" % tex)
+	return _tex[tex]
+
+
 ## One picture into another: the new one comes over the old, and then the old goes, so your body never shows through.
 func _melt(dt: float) -> void:
 	_ease = minf(1.0, _ease + dt / EASE)
@@ -333,7 +340,7 @@ func _process(dt: float) -> void:
 	elif GaleSecrets.glancing(): hold = PI / 2
 	_look.rotation = (hold if hold != null else (aim - position).angle()) + PI / 2
 	# leaning out over an edge while you push toward it (v0.68): the longer you push, the further out
-	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Vector2.ZERO
+	_look.position = move.normalized() * 6.0 * minf(1.0, edge_t / HeightData.EDGE_HOLD) if edge_t > 0 else Shields.gives()
 	_carry_book(dt, held)
 	_pick_pose(dt)
 	modulate.a = .5 if iframes > 0 else 1.0

@@ -184,7 +184,7 @@ static func _touches(e: Enemy, i: int, fast: float, k: float) -> void:
 	var from := {"x": c.x, "y": c.y}
 	_say(e, from)
 	if P.iframes <= 0: w.hurt = true
-	if Run.shield_faces(c.x, c.y): Combat.blocked(w.a.el, "nova", ID)
+	if Run.shield_faces(c.x, c.y): Combat.blocked(w.a.el, "nova", ID, {"x": c.x, "y": c.y, "by": e, "body": true})
 	else:
 		if P.iframes <= 0:
 			var way: Vector2 = (w.V[i].normalized() + (P.position - e.position).normalized()).normalized() * ForgeFoeData.SHOVE

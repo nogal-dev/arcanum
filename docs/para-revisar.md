@@ -2,6 +2,23 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.182: los doce escudos
+
+**Qué trae:** cada escudo le hace algo distinto a quien te golpea, y mucho más si el bloqueo es perfecto. Luz y oscuridad, desde el panel F1.
+
+**Lo que decidí yo:**
+- La losa de tierra te cubre solo hasta que cae (cuatro décimas desde el primer golpe).
+- El rayo perfecto salta a otros dos a tres casillas y media, 55 a cada uno.
+- A los jefes el viento no les da la vuelta, y el vapor los engaña la mitad de tiempo.
+- El crítico del acero lo gasta el siguiente hechizo que no sea otro escudo.
+- La vibración del mando se quita en opciones, y el empujón de la vista va con «temblor de pantalla».
+
+**Por probar jugando:**
+- Si dos décimas para el perfecto se cogen bien con todos los ataques.
+- El viento perfecto, para mandar a alguien por un precipicio: puede ser demasiado fácil.
+- La planta cura poco (2 y 4 %) pero cada dos segundos.
+- Las maestrías Reflejo y Estallido hacen ahora casi lo mismo que el agua y el fuego: hay que cambiarlas en el repaso de maestrías.
+
 ## v0.181: las doce canalizaciones
 
 **Qué trae:** cada elemento hace lo suyo mientras lo mantienes. Luz y oscuridad, desde el panel F1.

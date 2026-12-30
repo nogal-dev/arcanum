@@ -198,6 +198,7 @@ static func _blow(i: int) -> void:
 	if not up: return _fall(i, "dropped" if Run.time - w.up < 1.0 else "none")
 	if not ProofData.SOLID.has(s.el): return _fall(i, "soft")
 	var how: Dictionary = ProofData.SOLID[s.el]
+	if not how.get("breaks", false) or s.age <= ProofData.PERFECT: Shields.show(h, s.age <= ProofData.PERFECT)
 	if s.age <= ProofData.PERFECT: return _stop(i, s.el, how)
 	if how.get("breaks", false): return _fall(i, "shatter")
 	# held, but a little early: it pushes you back
