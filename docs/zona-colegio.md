@@ -25,7 +25,7 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 
 ## El Aro (elegido por el dueño, 30 de diciembre)
 
-**Un anillo de piedra enorme, de pie** (boceto en `zonas/colegio-edificios.jpg`, letra A). Dentro, el suelo te sigue: se anda siempre recto, sin escaleras. En lo más alto está el cónclave, boca abajo, con el mundo encima de la cabeza.
+**Un anillo de piedra enorme, de pie** (boceto en `zonas/colegio-edificios.jpg`, letra A). Se recorre entero por dentro, sin escaleras. En lo más alto está el cónclave.
 
 **Lo que le gusta o añade el dueño:**
 
@@ -51,7 +51,22 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 - **Un hechizo recorre todo el aro y ajusta la gravedad a cada habitación.** Visto desde fuera, están dando clase en ángulo; ellos no lo notan. El aro tiene que ser más ancho para que quepan pasillo y clases.
 - Juega con que el juego se ve desde arriba.
 
-**Cómo lo entiende Claude, por confirmar:** el suelo es la cara de atrás del aro, así que **el aro visto de frente es el plano del mapa**: un anillo que se recorre entero sin escaleras ni cargas, y subir por el mapa es subir de verdad. Con esto ya nadie está boca abajo en el cónclave: todos están tumbados respecto a la calle. Si la cara de delante es de cristal, desde el patio se ven las clases por el techo, y el mirador es mirar hacia arriba y ver la ciudad ahí. Puertas de rango cortan el pasillo.
+**El suelo es la cara de atrás del aro** (aprobado por el dueño, 30 de diciembre; lo que más le gusta, que la sala del cónclave mire hacia arriba y vea la capital de frente). Así que **el aro visto de frente es el plano del mapa**: un anillo que se recorre entero sin escaleras ni cargas, y subir por el mapa es subir de verdad. Con esto ya nadie está boca abajo en el cónclave: todos están tumbados respecto a la calle. Si la cara de delante es de cristal, desde el patio se ven las clases por el techo, y el mirador es mirar hacia arriba y ver la ciudad ahí. Puertas de rango cortan el pasillo.
+
+### El aro que gira: donde se vive (reparto de Claude, por aprobar)
+
+El dueño quiere ahí dormitorios, comedor, sala de reuniones, y salas especiales como un laboratorio. En `zonas/aro-vida.jpg` (`tools/planos/colegio_aro_vida.py`). Su pasillo va por el lado de fuera, pegado al del otro aro, y las habitaciones dan al hueco:
+
+1. **Entrada,** encima de las runas. 2. **Comedor,** todos los rangos juntos. 3. **Cocina.** 4. **Enfermería,** pegada al 5. **Laboratorio.** 6. **Sala sin peso,** la única a la que no llega el hechizo: todo flota. 7. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 8. **Casa del Gran Maestro.** 9. **Habitaciones de los maestros.** 10. **Biblioteca,** con una parte cerrada. 11. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 12. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 13. **Sala común.**
+
+**Cómo se pasa de un aro al otro.** El de dentro gira sobre dos puntos que no se mueven de sitio: arriba y abajo.
+
+- **Abajo,** por las runas, se entra siempre. **Arriba,** la casa del Gran Maestro da siempre al cónclave, y solo él pasa.
+- **A mediodía se alinean** y los dos pasillos se tocan: se abren todas las puertas y la gente cruza a comer.
+- **A medianoche se alinean del revés:** la misma puerta da al otro lado del aro. Sirve para un secreto.
+- El techo de cristal da la vuelta con el día: desde la cama se ve pasar la capital, el mar y la montaña.
+
+**Fuera se queda** lo que no cabe o es peligroso: campos de práctica, invernaderos, puerto, bosque y la calle de los alumnos, donde vive la mayoría. La biblioteca, el comedor y las residencias del primer reparto (`colegio-reparto.jpg`) pasan adentro, y las diez casas ya no hacen falta como aulas.
 
 **Propuesto por Claude, sin aprobar:** para que encaje así, el borde de fuera del que gira es un poco curvo, como una rodaja de bola. Las runas quedan justo encima de lo enterrado. El círculo también marca dónde no ponerse, porque el aro barre el suelo ahí. El reparto de tramos por rango del dibujo (tres a cada lado) es solo para verlo.
 
