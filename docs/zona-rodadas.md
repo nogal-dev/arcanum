@@ -82,7 +82,9 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 ### Urraca de tuercas
 - **Aspecto:** una urraca del tamaño de un perro mediano, negra y blanca, con brillo azul en la cola. Algunas plumas de las alas son tiras de chapa, metidas entre las suyas. En el pico, asomando por delante para que se vea desde arriba, una tuerca del tamaño de un puño.
 - **Ataque:** coge una tuerca del suelo, sube, la aguanta 0,7 segundos con las alas abiertas y la suelta de una sacudida hacia ti. La tuerca se queda en el suelo.
-- **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por otra. Ese es tu momento.
+- **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por ella. Ese es tu momento.
+- **Si le pegas con la tuerca en el pico, se muerde la lengua** (dueño, 30 de diciembre): se le cae y se queda aturdida un rato.
+- **La avispada** (dueño, 30 de diciembre; `enemigos-que-aprenden.md`): si la tuerca te da, rebota y le vuelve al pico. Propuesto: si la esquivas, cae detrás de ti y tiene que ir a por ella; si la paras con el escudo, cae a tus pies.
 - **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento. La tuerca, aparte. Dos o tres versiones, con las chapas en sitios distintos, porque van en grupo.
 
 ### Tejón de plancha
@@ -100,8 +102,9 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 
 ### Caracol de caldera
 - **Aspecto:** un caracol gris rosado y húmedo que vive en un trozo de caldera: una bola de cobre verdoso con remaches, una válvula arriba y un tubo doblado que asoma por encima de la cabeza. Deja un rastro mojado que humea.
-- **Ataque:** se para, la válvula tiembla y silba durante un segundo, y por el tubo sale un chorro de vapor de tres segundos que gira despacio detrás de ti. **Gira solo el tubo,** sobre la caldera; el caracol no se mueve del sitio.
-- **Cómo se pelea:** gira más despacio de lo que tú andas, así que le das la vuelta. Cada chorro lo deja vacío, y tiene que volver a beber a un charco. Si le hielas el charco, no hay más.
+- **Ataque:** se para, la válvula tiembla y silba durante un segundo, y por el tubo sale un chorro de vapor de tres segundos que gira detrás de ti. **Gira solo el tubo,** sobre la caldera; el caracol no se mueve del sitio.
+- **Cómo apunta** (dueño, 30 de diciembre; vale para cualquier enemigo que canalice): quieto te da, andando te da, corriendo no. Ni apunta al instante ni basta con ponerse a su espalda. Propuesto: el chorro barre a 4,7 casillas por segundo medidas donde tú estás (andando vas a 4; corriendo, a 5,5), así funciona igual de cerca que de lejos. A dos casillas son unos 135 grados por segundo.
+- **Cómo se pelea:** corriendo a su alrededor, sin poder lanzar hechizos, o cortando el chorro. Cada chorro lo deja vacío, y tiene que volver a beber a un charco. Si le hielas el charco, no hay más.
 - **Avisa de la ciudad:** nota el temblor antes que nadie y, como es lento, sale antes. **Si ves a los caracoles irse de los surcos, viene la ciudad,** y aún no ha sonado la campana.
 - **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo. La válvula y el tubo, cada uno aparte. Dos calderas distintas.
 
