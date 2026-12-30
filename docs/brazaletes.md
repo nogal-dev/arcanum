@@ -16,7 +16,7 @@ Los libros dicen que el Aro lo levantó una sola fundadora. Lo levantaron dos he
 - **Se juntan mirando.** Coges los dos en la mano, con los del Colegio al fondo, y los pones concéntricos. Al alinear los cuatro salta un conjuro que estaba guardado en ellos: te da el verso, y **los dos brazaletes se unen en uno, que hace lo de ambos y algo mejor.**
 - **Así estaban pensados.** Al separarse los hermanos, ese poder se quedó partido. Es el primer artefacto doble del juego.
 
-## Propuesta de Claude, por aprobar
+## Los detalles (de Claude, aprobados el 30 de diciembre)
 
 **Lo que hacen,** los tres pasivos, sin tecla y sin subir el daño:
 

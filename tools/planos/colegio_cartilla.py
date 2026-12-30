@@ -27,7 +27,7 @@ for k,(n,ac,rk,g) in enumerate(Y):
         X,Yc=x+cw/2,y+40; got=(k,i) in done
         if got: d.ellipse([(X-22)*Z,(Yc-22)*Z,(X+22)*Z,(Yc+22)*Z],outline=RED,width=3*Z); d.ellipse([(X-16)*Z,(Yc-16)*Z,(X+16)*Z,(Yc+16)*Z],outline=RED,width=1*Z); d.line([((X-8)*Z,Yc*Z),((X-2)*Z,(Yc+7)*Z),((X+10)*Z,(Yc-8)*Z)],fill=RED,width=4*Z,joint='curve')
         else: [d.arc([(X-20)*Z,(Yc-20)*Z,(X+20)*Z,(Yc+20)*Z],a,a+16,fill=(170,146,124),width=2*Z) for a in range(0,360,30)]
-    x=x0+6*cw+8; r(x,y+10,W-54,y+146,(250,232,180),(140,116,96),2,6); t((x+W-54)/2,y+42,ac,20,c=RED,an='mm'); t((x+W-54)/2,y+96,['Una banda en\nla túnica','La llave del\nlaboratorio','Tu nombre en\nla pared','Das la última\nclase tú'][k],17,'',an='mm')
+    x=x0+6*cw+8; r(x,y+10,W-54,y+146,(250,232,180),(140,116,96),2,6); t((x+W-54)/2,y+42,ac,20,c=RED,an='mm'); t((x+W-54)/2,y+96,['Un compañero de\nclase va contigo','Laboratorio: las\nmejores pociones,\na mitad de precio','Tu tesis: un\nhechizo a mitad\nde maná','Tres alumnos van\na vivir a tu pueblo'][k],17,'',an='mm')
 y=852; r(44,y,W-44,y+194,(52,58,96),(30,30,54),3,10)
 def ring(x,y,R,c,w): d.ellipse([(x-R)*Z,(y-R)*Z,(x+R)*Z,(y+R)*Z],outline=c,width=w*Z)
 for x,a,b in((190,'Gran Maestro','rango de mago, al máximo'),(530,'Catedrático','rango académico, al máximo'),(890,'El examen final','te lo hace Solenne, el Cénit de ahora')): t(x,y+78,a,28,c=(250,236,196),an='mm'); t(x,y+116,b,17,'',(206,206,226),'mm')
