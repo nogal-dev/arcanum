@@ -56,8 +56,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
     - **Segundo, la niebla y la brisa** (vapor y viento), también de ahí: la niebla te esconde de guardias y forajidos; la brisa barre hojas, ceniza y polvo y descubre lo que tapan; y brisa sobre niebla, la niebla avanza hacia donde apuntas contigo dentro.
     - **Ningún sitio del mundo pide uno de estos tres como única salida:** quien no va a clase no se queda atascado.
     - **Tercero, cómo se ve:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. **Y desde entonces ya no vale «no lo sabía»:** si eliges uno que empeora, cuenta como hecho a propósito.
-    - **Cuarto, «La cinta»:** la cinta de tela de tu libro, la de marcar la página. La dejas en un conjuro y el libro se abre solo por ahí. Va en el cinturón, con la tecla de los artefactos.
-    - **No pega más que un hechizo:** cambia el terreno (moja, arde, tapa, resbala), y tus hechizos hacen el resto. Es la excepción a que los conjuros no se piensen para pelear.
+  - **El artefacto es la cinta de tu libro,** la de marcar la página (`cinta-del-libro.md`). No hace daño: prepara el terreno (dueño).
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
   - **Propuesta de Claude:** el de cuarto, de los que juntan dos elementos (`hechizos-unicos.md`), y si te falta algún elemento la clase te lo enseña, como en Formas. La luz y la oscuridad quedan fuera.
