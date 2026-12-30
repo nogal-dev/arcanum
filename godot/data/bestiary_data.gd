@@ -20,8 +20,8 @@ const OUTLAWS := "outlaws"
 ## Zones no road leads to any more, and creatures a place's own rooms set out.
 const CLOSED := ["deep2", "deep3"]
 ## The adventurers' hunts: one of each, ever (HuntData).
-const HUNTED := ["ironimp", "beatling", "heap", "deaf"]
-const ALSO := {"cinder": ["ironimp"], "rime": ["beatling"], "marsh": ["heap"], "quarry": ["deaf"], "deep": ["minegolem"], "capgate": ["sip", "gulp"]}
+const HUNTED := ["ironimp", "beatling", "heap", "deaf", "sickles"]
+const ALSO := {"cinder": ["ironimp"], "rime": ["beatling"], "marsh": ["heap"], "quarry": ["deaf"], "crag": ["windweasel", "nightjar", "sickles"], "deep": ["minegolem"], "capgate": ["sip", "gulp"]}
 ## Creatures of a single night (the capital's lamps): ending their quest completes their pages, and nothing more is taught.
 const ONCE := ["sip", "gulp"]
 ## Creatures whose element changes: in their pages only the form of an attack counts.
@@ -35,6 +35,9 @@ const INK := Color("#e8d8b0")
 const WAITING := ["warden2"]
 
 const NOTES := {
+	"windweasel": ["A streak in the grass, going round me. It went round again, closer.", "It cuts when the ring is closed, along one line. I leave the ring on one side, and it cuts the air."],
+	"nightjar": ["I nearly trod on that stone. It had eyes.", "It isn't after anybody. It sleeps on the road because the road is still warm, and it wants me to look where I put my feet."],
+	"sickles": ["One knocks you down, one cuts you, and the last one heals you. In that order.", "In a land far to the east they tell the same thing: one trips, one cuts and one heals, so fast that you take it for the wind."],
 	"ironimp": ["An ember salamander, the size of a man, with somebody's mould for a skin.", "Cold, nothing gets in. Hot, everything does, and she runs. I never found out where she was going."],
 	"beatling": ["A rimeling as tall as I am. Something in its chest keeps time.", "It froze itself every six seconds, if it was wet. I only had to make sure that it was."],
 	"heap": ["Big as a barn. It opened round my spell and closed again behind it.", "There were a hundred of them. Two were white, and the others only knew how to be together by looking at those."],
@@ -164,6 +167,9 @@ const MAW := "Opens a mouth in the ground under you. Its teeth show first; you s
 const BOUNCE := "Bounces off the walls several times, while it lunges across the room."
 ## Theirs and nobody else's, by creature and form.
 const THEIRS := {
+	"windweasel:strike": "A cut along one line, once it has closed its ring round you.",
+	"nightjar:nova": "Opens its wings all at once, if you tread on it, and throws you two squares off.",
+	"sickles:strike": "One shoves you off your feet along a line; another cuts along a longer one.",
 	"inkling:strike": "A quick pinch, from very close.",
 	"inkcrab:strike": "Its big claw, in front of it. It opens it well before.",
 	"paperfrog:orb": "A mouthful of ink, straight at where you are. It crouches first.",
@@ -178,6 +184,7 @@ const BLOWS := {"strike": "Blow", "shot": "Arrow", "stab": "Lunge"}
 
 ## What there is to find out about the masters (Bestiary.struck): its id, its name, what it is, and what to ask until then.
 const FACTS := {
+	"sickles": [["stopped", "While she heals", "Any blow cuts it short, and it takes her a while to begin again.", "What if I strike the one with the jar?"], ["jar", "The jar", "Wind carries it off, and until she has it back nobody is healed.", "What would she do without her jar?"]],
 	"ironimp": [["cold", "Cold", "The iron hardly lets anything through, and she is slow.", "What gets through that skin?"], ["hot", "Red-hot", "Fire, steam or the nearness of lava soften her: she takes all of it, and runs.", "What would heat do to it?"]],
 	"beatling": [["ice", "Its ice", "The ice that has grown round it stops most of your magic.", "Why does my magic do so little to it?"], ["stiff", "Frozen", "Its own beat freezes it if it is wet, and then it breaks easily.", "What does its beat do to what is wet?"]],
 	"deaf": [["under", "Under the rock", "Nothing touches her, and she goes to whatever touches the ground.", "How does she know where I am?"], ["full", "With a stone in her mouth", "Her teeth stick in it, and she can't go down until she gets rid of it.", "What if she bit something else?"], ["shut", "Shut up", "Her plates let nothing through until they are cracked. Cold does it at once.", "Can that be opened?"]],

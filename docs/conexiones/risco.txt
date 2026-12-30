@@ -297,3 +297,36 @@ que: Lo cuenta Odo.
 [rumor:glints] Destellos en los pinos
 estado: hecha
 > mision:mirror | siempre | son los cinco espejos | data/rumour_data.gd ~ "title": "Flashes in the pines", "place": "Galecrag", "quest": "mirror"
+[rumor:cleancut] Un corte que no sangra
+estado: hecha
+que: Lo cuentan dos que hablan junto a la puerta de la capital.
+> encargo:sickles | cuando ya has estado en el Risco | apunta a ese papel | data/rumour_data.gd ~ ["hunt:sickles", "True. There were three of them
+
+# ---------------------------------------------------------------- de noche (v0.180)
+
+[sitio:cabana-aslaug] La cabaña de la curandera
+estado: hecha
+que: En el primer escalón, junto al camino. Aslaug murió el invierno pasado y la enterraron las tres comadrejas que crio. En La Calma creen que bajó al valle.
+sitio: zona:crag
+> persona:hesper | si has mirado dentro o las piedras de detrás | puedes preguntarle por ella y decirle que ha muerto | world/sickles.gd ~ if not id in ["hesper", "dagny"] or not (_saw(3) or _saw(4))
+> persona:dagny | si has mirado dentro o las piedras de detrás | puedes preguntarle por ella y decirle que ha muerto | world/sickles.gd ~ if not id in ["hesper", "dagny"] or not (_saw(3) or _saw(4))
+[encargo:sickles] Las tres hoces
+estado: hecha
+que: Una caza de rango C, una sola vez, y solo de noche: se espera en el claro de los viajeros. Una te tira, otra te corta y la última te cura. Paga 120 muertas y 80 vivas.
+sitio: zona:crag
+final dead: las matas. La última no se defiende.
+final alive: te dejas curar y les hablas. Dejan de cortar y te llevas el tarro vacío.
+> criatura:sickles | siempre | son la pieza; si acaba bien, de noche curan una vez a quien pasa malherido, tú incluido | world/sickles.gd ~ static func _hurt() -> bool:
+> sitio:cabana-aslaug | si has visto las piedras | puedes decirles el nombre de Aslaug; y si acaba bien, sus tarros vuelven a estar llenos | world/sickles.gd ~ if _saw(4): ask.push_front
+[criatura:sickles] Las tres hoces
+estado: hecha
+que: Tres comadrejas de viento más grandes, criadas por una curandera. La tercera hace lo que le vio hacer.
+sitio: zona:crag
+[criatura:windweasel] Comadreja de viento
+estado: hecha
+que: Sale de noche, de una a tres. Te da vueltas cada vez más cerca y, al cerrar el círculo, corta.
+sitio: zona:crag
+[criatura:nightjar] Chotacabras
+estado: hecha
+que: De noche se echa en los caminos y parece una piedra. Si lo pisas, te echa a dos casillas y se va.
+sitio: zona:crag

@@ -110,6 +110,7 @@ static func talk(id: String, n: Dictionary, close: Callable, reopen: Callable) -
 	out.append_array(Nest.asks(id, n, close, reopen))
 	out.append_array(Sled.asks(id, n, close, reopen))
 	out.append_array(GaleSecrets.asks(id, n, close, reopen))
+	out.append_array(Sickles.asks(id, n, close, reopen))
 	for q in f.ask: if id != "hesper" or not Nest._of("story", false) and not Nest.told(): out.append({"label": T(q[0]), "fn": func():
 		if id == "hesper": Nest._d().hint = true
 		next.call(q[1])

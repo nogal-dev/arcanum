@@ -18,6 +18,7 @@ static func draw_it(e: Enemy) -> void:
 		"beatling": _beatling(e)
 		"heap": _heap(e)
 		"deaf": DeafArt.beast(e)
+		"sickles": Sickles.draw_it(e)
 
 
 static func _pts(a: Array, m := 1.0) -> PackedVector2Array:
@@ -184,6 +185,7 @@ static func ground(v: Node2D) -> void:
 			"iron": _belly(v, q)
 			"beats": _step(v, q)
 			"heap": _many(v, q)
+			"sickles": _three(v, q)
 			"deaf": if not Deaf.busy(): DeafArt.slab(v, q[0], q[1], 1.0, int(q[2] * 400))
 	var h := Hunts.place(id)
 	for i in h.signs.size():
@@ -235,6 +237,16 @@ static func _many(v: Node2D, q: Array) -> void:
 			v.draw_circle(c + Vector2.from_angle(a) * b[1] * sqrt((i + .5) / (b[1] * 1.3)), 1.5, Color(.12, .08, .06, .6), true, -1, true)
 
 
+## Three abreast, and light.
+static func _three(v: Node2D, q: Array) -> void:
+	var f := Vector2.from_angle(q[1])
+	var s := f.orthogonal()
+	for k in 3: _paw(v, q[0] + s * ((k - 1) * 17 + q[3] * 3.5) + f * (k % 2) * 9, q[1], .5)
+static func _paw(v: Node2D, p: Vector2, a: float, k: float, c := Color(.13, .09, .06)) -> void:
+	v.draw_circle(p, 2.7, Color(c, k), true, -1, true)
+	for i in 4: v.draw_circle(p + Vector2.from_angle(a + (i - 1.5) * .5) * 4.9, 1.2, Color(c, k), true, -1, true)
+
+
 static func _blot(v: Node2D, c: Vector2, r: float, col: Color, seed_ := 0) -> void:
 	v.draw_colored_polygon(Pulse._rough(c, r, seed_), col)
 
@@ -258,7 +270,23 @@ static func _sign(v: Node2D, id: String, i: int, p: Vector2) -> void:
 				v.draw_line(p + Vector2.from_angle(a) * 8, p + Vector2.from_angle(a + .2) * 31, INK, 9, true)
 				v.draw_line(p + Vector2.from_angle(a) * 9, p + Vector2.from_angle(a + .2) * 29, Color("#4a3a30"), 5.4, true)
 			for k in 8: _rock(v, p + Vector2.from_angle(k * TAU / 8 + .3) * (42 + 16 * OrbFX.rnd(k)), 7, k + 9)
-		"iron3", "beats3", "deaf3": pass
+		"iron3", "beats3", "deaf3", "sickles3", "sickles4": pass
+		"sickles0":      # a boot on its side, open down the leg
+			var pts := PackedVector2Array([Vector2(-9, -24), Vector2(8, -25), Vector2(8, 0), Vector2(20, 6), Vector2(22, 14), Vector2(-9, 15)])
+			var xf := Transform2D(.7, p)
+			Shade.shape(v, Transform2D(0, Vector2(4, 6)) * (xf * pts))
+			_shard(v, xf * pts, Color("#6a4730"), INK, 2.6)
+			_shard(v, xf * PackedVector2Array([Vector2(-11, 13), Vector2(23, 13), Vector2(23, 17), Vector2(-11, 17)]), Color("#3a2a20"), INK, 1.6)
+			v.draw_colored_polygon(xf * PackedVector2Array([Vector2(-2, -25), Vector2(4, -25), Vector2(1, -2)]), INK)
+			v.draw_line(xf * Vector2(-6, -21), xf * Vector2(-6, 8), Color("#8f6546"), 2.4, true)
+		"sickles1":
+			for k in 3: for s in 5: _paw(v, p + Vector2(-34 + s * 17, (k - 1) * 17 + 3 * sin(s * 2.0 + k)), PI, .7)
+			for k in 16: v.draw_line(p + Vector2.from_angle(k * .39) * (46 + 7 * OrbFX.rnd(k)), p + Vector2.from_angle(k * .39 + .22) * (52 + 9 * OrbFX.rnd(k)), Color(.20, .15, .08, .4), 2, true)
+		"sickles2":
+			_rock(v, p, 19, 4)
+			for q in [[-5, -7, 6.0], [2, -4, 5.0], [8, 1, 3.4], [-9, -1, 3.0]]: v.draw_circle(p + Vector2(q[0], q[1]), q[2], Color("#7fb07a"), true, -1, true)
+			v.draw_circle(p + Vector2(-6, -9), 2, Color("#c4e2b4"), true, -1, true)
+			_paw(v, p + Vector2(27, 10), 2.6, .55, Color("#5c9560"))
 		"deaf0", "deaf1", "deaf2": DeafArt.sign_(v, i, p)
 		"beats0":
 			var pts := PackedVector2Array([p + Vector2(-34, -24), p + Vector2(8, -30), p + Vector2(4, -17), p + Vector2(15, -11), p + Vector2(8, -2), p + Vector2(19, 7), p + Vector2(12, 24), p + Vector2(-30, 22)])

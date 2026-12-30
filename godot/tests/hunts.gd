@@ -76,7 +76,7 @@ func _board() -> void:
 	Adventurers._d().up = []
 	Adventurers.deal()
 	print("   up: ", Adventurers._d().up)
-	t.check(Adventurers._d().up.size() == 5 and Adventurers._d().up.any(func(i): return i in ["iron", "beats"]), "one hunt among the five")
+	t.check(Adventurers._d().up.size() == AdventurerData.UP.size() and Adventurers._d().up.any(func(i): return i in ["iron", "beats"]), "one hunt among them")
 	Adventurers._d().up = ["iron", "beats", "ember", "iceblock", "hole"]
 	Run.front_now = "board"
 	await t.step(50)

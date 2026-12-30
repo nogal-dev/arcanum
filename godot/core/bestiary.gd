@@ -262,7 +262,7 @@ static func lessons(id: String) -> Array:
 	for a in attacks(id):
 		if a.el == "": continue
 		for x in [rec(id).get("el", a.el), a.form]:
-			if not out.has(x): out.append(x)
+			if not out.has(x) and Magic.ALL_IDS.has(x): out.append(x)
 	return out
 
 

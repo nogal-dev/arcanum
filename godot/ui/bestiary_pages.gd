@@ -162,7 +162,7 @@ static func _puddle(c: CanvasItem, id: String, at: Vector2, r: float, tint: Colo
 
 
 ## Creatures the Cartographer has drawn from above.
-const PICTURES := {"forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
+const PICTURES := {"windweasel": "foes/night/page-windweasel", "nightjar": "foes/night/page-nightjar", "sickles": "foes/night/page-sicklejar", "forgemother": "forge/mother-stand-hot", "minegolem": "deep/mine/golem-stand", "stoneheart": "deep/mine/heart-stand-whole",
 	"wisp": "foes/wisp-s6", "lurker": "foes/lurker-half", "archer": "foes/archer-attack",
 	"imp": "foes/forge/page-imp", "ironimp": "foes/forge/page-ironimp", "cinderling": "foes/forge/page-cinderling", "flarecaller": "foes/forge/page-flarecaller", "emberlancer": "foes/forge/page-emberlancer", "forgegolem": "foes/forge/page-forgegolem",
 	"inkling": "foes/water/page-inkling", "paperfrog": "foes/water/page-paperfrog", "penfish": "foes/water/page-penfish", "scrollsnake": "foes/water/page-scrollsnake", "octoreader": "foes/water/page-octoreader", "inkcrab": "foes/water/page-inkcrab", "droplet": "foes/water/page-droplet", "eelstrike": "foes/water/page-eelstrike", "jelly": "foes/water/page-jelly"}      # (these, from above until they have a portrait)
@@ -264,9 +264,10 @@ static func _beast_page(b: Book, id: String) -> Control:
 	v.add_child(BookPages.h3(T("What it is like")))
 	if k == Bestiary.GLIMPSED: v.add_child(_unknown(T("You will know once you face it.")))
 	else:
-		if tier != "boss" and not person and not once: v.add_child(_fact(T("Notices you"), T("Some {n} paces away, and calls those near it.").format({"n": roundi(360 / SQ)})))
+		if id == "nightjar": v.add_child(_fact(T("Keeps still"), T("It goes for nobody. It flies off if you tread on it, or strike it.")))
+		elif tier != "boss" and not person and not once: v.add_child(_fact(T("Notices you"), T("Some {n} paces away, and calls those near it.").format({"n": roundi(360 / SQ)})))
 		if d.get("hidden", false): v.add_child(_fact(T("Hides"), T("You hardly see it until you are close.")))
-		v.add_child(_fact(T("How close"), _distance(all)))
+		if id != "nightjar": v.add_child(_fact(T("How close"), _distance(all)))
 		if SpireData.FLYERS.has(id): v.add_child(_fact(T("Flies"), T("It crosses the open air.")))
 		if person: v.add_child(_fact(T("In its camp"), T("If one sees you, the rest come a moment later.")))
 		if person and id != "cultist": v.add_child(_fact(T("Giving up"), T("Badly hurt, it may drop its weapon.")))
@@ -368,6 +369,7 @@ static func _where(id: String) -> String:
 	var names := ", ".join(ps.map(Bestiary.place_name))
 	if BestiaryData.MASTERS.has(id): return names + " · " + T("master of the dungeon")
 	if BestiaryData.GUARDIANS.has(id): return names + " · " + T("guards the way")
+	if id == "sickles": return T("There were only three: {places}").format({"places": names})
 	if BestiaryData.HUNTED.has(id): return T("There was only one: {places}").format({"places": names})
 	if BestiaryData.ONCE.has(id): return T("Came up one night: {places}").format({"places": names})
 	return T("Lives in {places}").format({"places": names})
@@ -385,9 +387,10 @@ static func _attack(id: String, a: Dictionary) -> Control:
 	var el: String = Bestiary.rec(id).get("el", a.el) if a.el != "" else ""
 	var f := Bestiary.points(id, a.el, a.form) / float(BestiaryData.NEED)
 	var row := Kit.hbox(10)
-	row.add_child(BookPages._glyph(a.form, Magic.color(el), true, 34) if el != "" else _blade(a.form, 34))
-	var title: String = T(BestiaryData.BLOWS[a.form]) if el == "" else Spellbook.noted(el, a.form)
-	if el != "" and title == Spellbook.plain(el, a.form): title = title.left(1).to_upper() + title.substr(1).to_lower()
+	var arm: bool = el == "" or BestiaryData.BLOWS.has(a.form)      # (a claw with wind on it is still a claw)
+	row.add_child(_blade(a.form, 34) if arm else BookPages._glyph(a.form, Magic.color(el), true, 34))
+	var title: String = T(BestiaryData.BLOWS[a.form]) if arm else Spellbook.noted(el, a.form)
+	if not arm and title == Spellbook.plain(el, a.form): title = title.left(1).to_upper() + title.substr(1).to_lower()
 	var says: String = BestiaryData.BOUNCE if id == "sovereign" and a.form == "chain" else BestiaryData.FIST if id == "pebble" else BestiaryData.LIGHT if id == "wisp" else BestiaryData.MAW if id == "lurker" else BestiaryData.THEIRS.get(id + ":" + a.form, BestiaryData.FORMS[a.form])
 	var t := Kit.rich("[b]%s[/b]  %s" % [Spellbook.bb(title), T(says)], 14, Kit.PAGE_INK)
 	var bar := BookPages.pbar(f, SEAL if f >= 1 else null)

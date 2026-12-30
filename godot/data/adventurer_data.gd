@@ -73,6 +73,7 @@ const JOBS := {
 	"iron": {"kind": "hunt", "zone": "cinder", "pay": 80, "alive": 50, "once": true, "after": 1, "met": "imp"},
 	"beats": {"kind": "hunt", "zone": "rime", "pay": 80, "alive": 50, "once": true, "when": "rime", "met": "rimeling"},
 	"heap": {"kind": "hunt", "zone": "marsh", "pay": 120, "alive": 80, "once": true, "rank": "C"},
+	"sickles": {"kind": "hunt", "zone": "crag", "pay": 120, "alive": 80, "once": true, "rank": "C"},
 	"deaf": {"kind": "hunt", "zone": "quarry", "pay": 150, "alive": 100, "once": true},
 	"spikes": {"kind": "clear", "zone": "cinder", "rag": [168, 30], "foes": [["emberlancer", 1, "elite"], ["imp", 3]], "lv": 3, "pay": 65, "rank": "C"},
 	"woodcut": {"kind": "clear", "zone": "marsh", "rag": [80, 51], "foes": [["archer", 2], ["lurker", 1, "elite"], ["wisp", 2]], "lv": 3, "pay": 65, "rank": "C"},

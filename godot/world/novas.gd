@@ -63,6 +63,7 @@ static func cut(e: Enemy) -> void:
 	Run.TE = Run.TE.filter(func(t): return t.get("who", "") != e.def.id or Vector2(t.x, t.y).distance_to(e.position) > 70)
 	if ForgeFoes.is_it(e): ForgeFoes.drop(e)
 	if WaterFoes.is_it(e): WaterFoes.drop(e)
+	if NightFoes.is_it(e): NightFoes.drop(e)
 	e.cd = maxf(e.cd, .6)
 
 

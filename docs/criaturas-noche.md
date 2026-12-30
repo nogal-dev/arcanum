@@ -1,6 +1,6 @@
 # Criaturas que solo salen de noche
 
-29 de diciembre. **Le gustan al dueño, con sus cambios ya puestos; sin construir.** Lámina: `criaturas-noche.jpg`. Sale de `tiempo.md`: un par por zona, que no son más fuertes por ser de noche.
+29 de diciembre. **Le gustan al dueño, con sus cambios ya puestos. Las del Risco y su cacería están hechas (v0.180); las de las otras cuatro zonas, no.** Lámina: `criaturas-noche.jpg`. Sale de `tiempo.md`: un par por zona, que no son más fuertes por ser de noche.
 
 | Zona | Criatura | Vida | Daño | Aviso | Cuántas | Qué hace la luz |
 |---|---|---|---|---|---|---|
@@ -31,7 +31,7 @@
 
 ## Las del Risco, ya dibujadas (29 de diciembre)
 
-En el Cartógrafo v1172 (`instructions/night-creatures.md`), con `stage` = clip y fotograma; `parts()` da hit, eyes, launch y clips. Sin montar aquí.
+En el Cartógrafo v1172 (`instructions/night-creatures.md`), con `stage` = clip y fotograma; `parts()` da hit, eyes, launch y clips. Montadas en v0.180.
 
 - `windWeasel`: idle, walk, leap, cut. `pullerSickle`: además spin, look, shove. `bladeSickle`: además spin, look. `jarSickle`: además spin, look, heal. `nightjar`: idle, wake, burst, walk.
 - `spin` gira en sentido horario con la cabeza delante: es para meterlas en el torbellino.
@@ -39,7 +39,7 @@ En el Cartógrafo v1172 (`instructions/night-creatures.md`), con `stage` = clip 
 
 ## La cacería: las tres hoces
 
-Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*kamaitachi*: una tira, otra corta y otra cura, y el corte ni sangra ni duele) son una caza del gremio, no la criatura común. En el bestiario, una frase alude a la leyenda. **El resto es propuesta de Claude.**
+Idea del dueño, 29 de diciembre: las tres comadrejas de la leyenda japonesa (*kamaitachi*: una tira, otra corta y otra cura, y el corte ni sangra ni duele) son una caza del gremio, no la criatura común. En el bestiario, una frase alude a la leyenda. **El resto es propuesta de Claude.** Hecha en v0.180 (`world/sickles.gd`); la curandera se llama Aslaug, y detrás de su cabaña están las piedras con que la enterraron.
 
 - **Papel de rango C,** 120 coronas, 80 si acaba bien. Gente que cruza el Risco de noche llega con un corte limpio en la pierna que no sangra y huele a hierbas.
 - **El rastro,** cuatro cosas: una bota cortada sin una gota de sangre, huellas de tres en fila, un pegote de ungüento en una piedra y una cabaña con tarros vacíos y una cama hecha.

@@ -587,8 +587,8 @@ static func rehearse(world: GameWorld, what: String) -> void:
 		d.trial = "passed"
 		d.won = [0, 2]
 		Save.d.quests[AdventurerData.BADGE] = {"state": "done", "n": 0}
-	var id: String = {"agda": "agda", "fitch": "fitch", "osgood": "osgood", "osgood2": "osgood", "osgood3": "osgood", "hay": "hay", "fold": "fold", "trough": "trough", "flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
-	if what in ["heap", "high", "choose", "group"]:
+	var id: String = {"sickles": "sickles", "three": "sickles", "agda": "agda", "fitch": "fitch", "osgood": "osgood", "osgood2": "osgood", "osgood3": "osgood", "hay": "hay", "fold": "fold", "trough": "trough", "flour": "flour", "oil": "oil", "cloth": "cloth", "clear": "hole", "carry": "flasks", "hive": "hive", "corwen": "corwen", "wenzel": "wenzel", "roswitha": "roswitha", "iron": "iron", "beats": "beats", "heap": "heap", "deaf": "deaf", "deaf_end": "deaf", "high": "spikes", "ember": "ember", "iceblock": "iceblock"}.get(what, "")
+	if what in ["heap", "high", "choose", "group", "sickles", "three", "tended", "night"]:
 		d.badge = "C"
 		d.done = {"hole": [4, 0], "deaf": [1, 0]}
 		d.hunts = {"deaf": "alive"}
@@ -611,10 +611,25 @@ static func rehearse(world: GameWorld, what: String) -> void:
 	if what == "told":
 		d.ros = "told"
 		d.ros_at = -9e9
+	if what == "night":
+		d.hunts.sickles = "alive"      # (only the ordinary ones)
+		world.enter_zone(SickleData.ZONE, sq([78.4, 183.0]))
+		if not Daytime.dark_out(): Daytime._pass(Daytime.until(DaytimeData.NIGHT + 60))
+		return
+	if what == "tended":
+		d.hunts.sickles = "alive"
+		world.enter_zone(SickleData.ZONE, sq([58, 198.4]))
+		if not Daytime.dark_out(): Daytime._pass(Daytime.until(DaytimeData.NIGHT + 60))
+		Run.P.hp = Run.P.max * .4
+		return
 	if what == "house": return world.enter_zone("capgate", Vector2(2025, 3520))
 	if what in ["trial", "badge"]: return world.enter_zone(AdventurerData.PIT, sq([15, 19]))
 	if job(id).get("kind", "") == "hunt":
 		if id == "deaf": return _to_her(world, what)
+		if what == "three":
+			world.enter_zone(SickleData.ZONE, sq(SickleData.FIRE) + Vector2(-60, 90))
+			if not Daytime.dark_out(): Daytime._pass(Daytime.until(DaytimeData.NIGHT + 60))
+			return
 		if job(id).has("met") and not Save.d.beasts.has(job(id).met): Bestiary._open(job(id).met, job(id).zone)
 		for k in ["hunts"]: d.erase(k)
 		var from := sq(Hunts.place(id).trail[0])

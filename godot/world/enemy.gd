@@ -96,6 +96,7 @@ static func make(type: String, at: Vector2, level: int, t := "normal") -> Enemy:
 	e.tier = t
 	if ForgeFoes.is_it(e): e.r = ForgeFoes.feet(e)
 	if WaterFoes.is_it(e): WaterFoes.born(e)
+	if NightFoes.is_it(e): NightFoes.born(e)
 	if Hunts.is_it(e): e.r = d.r
 	e.lvl = level
 	e.cd = 1 + Run.rand() * 1.5
@@ -179,6 +180,7 @@ func move(dt: float, walk: Vector2, zone: Zone) -> void:
 func shown_name() -> String:
 	if Witch.is_it(self) and Witch.named(): return tr(WitchWords.NAME)
 	if Nest.is_it(self) and Nest.named(): return tr(NestWords.NAME)
+	if Sickles.is_it(self): return tr(SickleWords.NAMES[Sickles.who(self)])
 	return tr("{name} (elite)").format({"name": tr(def.name)}) if tier == "elite" and not Hunts.is_it(self) else tr(def.name)
 
 
@@ -261,6 +263,7 @@ func _draw_person() -> void:
 ## Bars, statuses, names and words, on their own node so the book's pictures leave them out (GameWorld.LABELS).
 func _draw_labels() -> void:
 	if Run.quiet or sunk or (ArchiveMaster.is_it(self) and ArchiveMaster.hidden()): return
+	if Sickles.calm(self): return
 	if def.has("person"): _person_labels(_labels)
 	elif Colossus.is_it(self) and (Colossus.together() or Colossus.asleep(self)): ColossusArt.labels(self, _labels)
 	else: _creature_labels(_labels)

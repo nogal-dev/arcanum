@@ -353,6 +353,10 @@ func _figure(id: String, r: Rect2) -> void:
 			for q in [Vector2(-36, -6), Vector2(-22, -8)]: draw_circle(c + q * k, 3.4 * k, ch)
 			draw_line(c + Vector2(-78, 50) * k, c + Vector2(-78, 34) * k, ch, 2.4 * k)      # (a man, to say how big)
 			draw_circle(c + Vector2(-78, 30) * k, 3.4 * k, ch)
+		"sickles":     # a leg with a clean cut across it, and three strokes of wind going off
+			draw_polyline(PackedVector2Array([c + Vector2(-34, -52) * k, c + Vector2(-30, -6) * k, c + Vector2(-36, 34) * k, c + Vector2(-34, 48) * k, c + Vector2(16, 48) * k, c + Vector2(14, 38) * k, c + Vector2(-10, 30) * k, c + Vector2(-4, -6) * k, c + Vector2(0, -52) * k]), ch, 3.6 * k, true)
+			draw_line(c + Vector2(-46, 14) * k, c + Vector2(12, -8) * k, ch, 5 * k, true)
+			for i in 3: draw_arc(c + Vector2(40, 30 - i * 24) * k, (30 - i * 3) * k, -2.4, -.5, 14, Color(ch, .9 - i * .15), 3.4 * k, true)
 		"deaf":        # a foot, and rings round it
 			for i in 4: _oval(c + Vector2(-30, 22) * k, Vector2(16 + i * 20, 6 + i * 8) * k, Color(ch, .85 - i * .18), 2.6 * k)
 			draw_circle(c + Vector2(-30, 20) * k, 6 * k, ch)

@@ -541,6 +541,9 @@ v0.178: the papers to take a creature alive (`world/cage.gd`, kind `alive` in `A
 
 v0.179: the papers to look for somebody (`world/seek.gd`, its data in `SeekData`). They are of the old kind `find`, but `Seek` lays them instead of `Adventurers._put`; whoever moves is a `Mate`. `CrossData.MORE` can have a crossing with a shore picture of its own (`shore`) that is only there while it is needed (`only`, asked of `Seek.laid`).
 
+v0.180: the Galecrag's nights (`world/night_foes.gd`, `Nightlife` puts them out) and the three sickles (`world/sickles.gd`). The sickles are one of the `Hunts`, but `Hunts` holds only their trail: `Sickles` brings them as pictures inside the whirl and makes them creatures when they step out. `Creatures.throw_you` now throws as far as it says (it fell short, since your push fades).
+
+
 
 
 

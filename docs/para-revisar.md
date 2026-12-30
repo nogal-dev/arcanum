@@ -2,6 +2,22 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.180: las noches del Risco
+
+**Qué trae:** la comadreja de viento, el chotacabras y la cacería de las tres hoces (F1, «The three sickles» para el rastro, «The three, at night» para esperarlas y «They come to heal you» para lo de después).
+
+**Lo que decidí yo:**
+- La comadreja tarda unos 3,4 segundos en cerrar el círculo y nunca cortan dos a la vez.
+- Hay unos siete chotacabras por noche, cada noche en otros sitios de los caminos.
+- La curandera se llama Aslaug. Detrás de la cabaña hay un quinto rastro, que no hace falta ver: la enterraron ellas, a empujones con las piedras. Si lo has visto, puedes decirles su nombre, y contárselo a Hesper y a Dagny.
+- Mientras hacen lo suyo sin que las ataques, la tercera te devuelve toda la vida que te han quitado (como mucho, media).
+- En la pelea, si la primera te tira, la segunda corta enseguida.
+- Si solo queda la del tarro, no se defiende: va de una a otra intentando curarlas. Irte y dejarla cuenta como haberlas matado.
+- Si acaba bien, vienen una vez por noche si estás con menos del 55 % de la vida y sin pelea, y te curan la mitad.
+- El papel solo sale en el tablón con el rango C.
+
+**Por probar jugando:** si el empujón y el corte seguidos son demasiado, y si se ve bien al chotacabras a tiempo.
+
 ## v0.179: buscar a alguien
 
 **Qué trae:** tres encargos que se repiten, de 30 coronas (F1, «Agda», «Fitch», «Osgood, on the island», «Osgood, in the crack» y «Osgood, on the rock»).

@@ -109,11 +109,11 @@ const SLEEPS := ["hawk", "imp", "emberlancer", "tide", "lurker"]
 const HEARS := 95.0           # nearer than this, one that sleeps wakes
 const HEARS_RUN := 210.0      # if you run
 const HEARS_SPELL := 330.0    # where a loud spell lands
-## What comes out at night besides, by place: [kind, ...], how many together, and one pack for each so many of the day's.
+## What comes out at night besides, by place (the lone ones, in NightFoeData): [kind, ...], how many together (or [fewest, most]), and one pack for each so many of the day's.
 const NIGHT_OUT := {
 	"cinder": [["cinderling", "devil"], 3, 4],
 	"marsh": [["wisp", "archer"], 3, 4],
-	"crag": [["shaman", "devil"], 3, 4],
+	"crag": [["windweasel"], [1, 3], 3],
 	"quarry": [["quaker", "pebble"], 2, 4],
 	"rime": [["wisp", "rimeling"], 3, 3],
 	"rise": [["shaman", "devil"], 2, 3],

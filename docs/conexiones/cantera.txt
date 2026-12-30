@@ -218,7 +218,7 @@ sitio: zona:quarry
 [criatura:deaf] La Sorda
 estado: hecha
 que: No ve ni oye: va a lo que toca el suelo. Quieto, te pierde.
-> encargo:deaf | siempre | es la presa de ese encargo | data/hunt_data.gd ~ "heap": "heap", "deaf": "deaf"}
+> encargo:deaf | siempre | es la presa de ese encargo | data/hunt_data.gd ~ "heap": "heap", "deaf": "deaf", "sickles": "sickles"}
 
 [rumor:mine] La mina que respira
 estado: hecha

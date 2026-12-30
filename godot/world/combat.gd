@@ -758,6 +758,7 @@ static func enemy_died(e: Enemy) -> void:
 	Adventurers.fell(e)
 	if ForgeFoes.is_it(e): ForgeFoes.died(e)
 	if WaterFoes.is_it(e): WaterFoes.drop(e)
+	if NightFoes.is_it(e): NightFoes.drop(e)
 	Sound.play("die", e.position)
 	var diff: int = Save.d.lvl - e.lvl
 	var scale := .3 if diff > 3 else (.7 if diff > 1 else 1.0)

@@ -41,7 +41,7 @@ const NATURES := {
 	"stone": {"name": "Made of stone", "who": ["brute", "pebble", "spiker", "quaker", "minegolem", "colossus"]},
 	"water": {"name": "Made of water", "who": ["droplet", "eelstrike", "jelly", "warden2", "inkling", "paperfrog", "penfish", "scrollsnake", "octoreader", "inkcrab"]},
 	"frost": {"name": "Made of frost", "who": ["archer", "rimeling", "glacier", "witch", "rimeheart"]},
-	"air": {"name": "Made of air", "who": ["devil", "wisp", "hawk", "zephyr", "galecaller", "skylancer", "tempest"]},
+	"air": {"name": "Made of air", "who": ["devil", "wisp", "hawk", "zephyr", "galecaller", "skylancer", "tempest", "windweasel", "nightjar", "sickles"]},
 	"iron": {"name": "Made of iron", "who": ["sentinel", "forgegolem", "stormsentry"]},
 	"plant": {"name": "Made of plants", "who": ["lurker"]},
 }

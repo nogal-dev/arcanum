@@ -199,6 +199,9 @@ func _air() -> void:
 		if f.type == "arrow":
 			if _on_view(f.tr): MarshArt.arrow(self, f)
 			continue
+		if f.type == "slash":
+			NightFoes.slash(self, f)
+			continue
 		if f.type in ["burst", "leap"]:
 			fx.top(f, Run.time)
 			continue

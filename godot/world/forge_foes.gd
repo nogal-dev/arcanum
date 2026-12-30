@@ -30,12 +30,12 @@ static func px(id: String) -> float: return book(id).get("px", 128.0)
 
 static func book(id: String) -> Dictionary:
 	if _book.is_empty(): 
-		for q in ["forge", "water"]: _book.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/foes/%s/foes.json" % q)))
+		for q in ["forge", "water", "night"]: _book.merge(JSON.parse_string(FileAccess.get_file_as_string("res://assets/foes/%s/foes.json" % q)))
 	return _book[id]
 
 
 static func pic(n: String) -> Texture2D:
-	if not _pics.has(n): _pics[n] = load("res://assets/foes/%s/%s.webp" % ["water" if WaterFoeData.OUT.has(n) or n in WaterFoes.INKS else "forge", n])
+	if not _pics.has(n): _pics[n] = load("res://assets/foes/%s/%s.webp" % ["water" if WaterFoeData.OUT.has(n) or n in WaterFoes.INKS else "night" if n in NightFoes.SHEETS else "forge", n])
 	return _pics[n]
 
 

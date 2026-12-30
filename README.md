@@ -212,6 +212,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Somebody to look for (v0.179).** Three new papers on the guild's board, 30 crowns each. Agda goes out at night to wait for the boats of a lake that dried up forty years ago: tell her so and she runs away; wait with her a while and she comes home on your arm. Fitch owes money and hides in a barrel, but he has hiccups: take him to the guild, say you haven't seen him, or pay what he owes. And Osgood collects plants from places he can't get back from, somewhere else each time, so you conjure him a way out.
 
+**The Galecrag's nights (v0.180).** Two creatures that only come out after dark. The wind weasel runs round you, closer each time, and cuts when it has closed the ring: step out of it on one side. The nightjar sleeps on the warm road and passes for a stone; tread on it and it throws you two squares. And a new hunt of rank C, the three sickles: people who wait for the coach at night fall over and get up with a clean cut that doesn't bleed and smells of herbs. By day you follow the trail; by night you wait. You can kill the three, or let them finish and ask them why.
+
+
 
 
 

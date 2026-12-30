@@ -156,7 +156,10 @@ static func resolve_tele() -> void:
 			if not t.has("body"): Run.ring(t.x, t.y, t.r, c, .4)
 			var d := Vector2(P.x - t.x, P.y - t.y).length()
 			var form = null if t.get("hazard", false) else t.form
-			if Hits.you_touch(t.x, t.y, t.r): Combat.hit_player(t.dmg, t.el, form, t)
+			if Hits.you_touch(t.x, t.y, t.r):
+				var was := P.hp
+				Combat.hit_player(t.dmg, t.el, form, t)
+				if t.has("push") and P.hp < was: throw_you(t, t.push)
 			elif d < t.r + 50: Combat.dodged(t.el, form, false, t.get("who", ""))
 			# Falling rocks do not care whose side you are on.
 			if t.get("hazard", false):
@@ -172,6 +175,14 @@ static func resolve_tele() -> void:
 				Combat.hit_player(t.dmg, t.el, t.form, t)
 			else: Combat.dodged(t.el, t.form, false, t.get("who", ""))
 	Run.TE = Run.TE.filter(func(t): return t.t > 0)
+
+
+## You go that far, whatever it is that throws you.
+static func throw_you(t: Dictionary, far: float) -> void:
+	var way := Run.P.position - Vector2(t.x, t.y)
+	var u := way.normalized() if way.length() > 2 else -Vector2.from_angle(Run.P.velocity.angle())
+	Run.P.kx += u.x * far * 7      # (a push dies away at seven a second: Player)
+	Run.P.ky += u.y * far * 7
 
 
 ## The Forgemother's circling orbs (updateOrbs).
@@ -283,10 +294,11 @@ static func update(dt: float, zone: Zone) -> void:
 		if far == e.is_processing(): e.set_process(not far)
 		if far: continue
 		# in sight: its page in the bestiary opens (an assassin, once it shows itself)
-		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
+		if d < BestiaryData.SIGHT and not Save.d.beasts.has(e.def.id) and Bestiary.has(e.def.id) and not NightFoes.unseen(e) and not (e.def.get("hidden", false) and e.hidden_t >= 0): Bestiary.met(e.def.id, e.position)
 		if ForgeFoes.still(e) and (e.has_meta("dazed") or e.has_meta("aloft")): ForgeFoes.drop(e)
 		var watery := WaterFoes.is_it(e)
 		if watery and (e.has_meta("dazed") or e.has_meta("aloft")): WaterFoes.drop(e)
+		if (NightFoes.is_it(e) or Sickles.is_it(e)) and (e.has_meta("dazed") or e.has_meta("aloft") or e.has_meta("borne") or e.has_meta("whirl")): NightFoes.drop(e)
 		# (the hand bell, v0.128: it has lost you)
 		if e.has_meta("dazed") and Artifacts.dazed(e, dt, zone): continue
 		if e.has_meta("borne") and Lances.borne(e, dt, zone): continue
@@ -314,6 +326,8 @@ static func update(dt: float, zone: Zone) -> void:
 		if Escort.mind(e, dt, zone): continue
 		# what is to be taken alive, while it can't or won't (v0.178)
 		if Cage.mind(e, dt, zone): continue
+		# those of the night (v0.180)
+		if NightFoes.mind(e, dt, zone, Q): continue
 		var apart := not Storeys.together(e, Q)      # (on another floor of a house)
 		if not e.aggro and not e.asleep and e.wits.is_empty() and not apart and d < (460 if e.tier == "boss" else 360 if e.march.is_empty() else Mates.IN_THE_WAY) * (ArtifactData.DARK_NEAR if Artifacts.dark() else 1.0) * Peaks.notices(e.position) and Q.hp > 0 \
 				and absf(Heights.level(zone, e.position) - Heights.level(zone, Q.position)) < PeaksData.TOO_HIGH:

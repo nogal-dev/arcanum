@@ -32,8 +32,13 @@ static func _places(zone: Zone) -> void:
 			var p: Vector2 = o + Vector2.from_angle(TAU * (float(k) / 16 + float(absi(hash([zone.def.id, i])) % 100) / 100)) * DaytimeData.AWAY[k % 2]
 			if not Rect2(Vector2.ONE * 150, zone.size - Vector2.ONE * 300).has_point(p) or zone.in_lava(p) or keep.any(func(q): return q.distance_to(p) < DaytimeData.CLEAR): continue
 			if absf(Heights.level(zone, p) - Heights.level(zone, o)) > .1 or not _free(zone, p): continue
-			w.spots.append([p, i])
+			w.spots.append([p, i, how[0], _many(how[1], i)])
 			break
+	for q in NightFoes.lone(zone): w.spots.append([q[0], 0, [q[1]], 1])
+
+
+## How many of them this time: another number each day, where it isn't always the same.
+static func _many(n, i: int) -> int: return int(n) if not n is Array else int(n[0]) + absi(hash([Daytime.day(), i, "many"])) % (int(n[1]) - int(n[0]) + 1)
 
 
 static func _free(zone: Zone, p: Vector2) -> bool:
@@ -44,14 +49,13 @@ static func _free(zone: Zone, p: Vector2) -> bool:
 
 ## at_once: you have just arrived, or the sky has gone by.
 static func _come(at_once: bool) -> void:
-	var how: Array = DaytimeData.NIGHT_OUT[w.zone.def.id]
 	var lv := Rules.zone_levels(w.zone.def.id)
 	var many: int = maxi(1, w.zone.def.spawns.size() - 1)
 	for s in w.spots:
-		if s.size() > 2 or (s[0].distance_to(Run.P.position) < (DaytimeData.CLEAR if at_once else DaytimeData.UNSEEN)): continue
+		if s.size() > 4 or (s[0].distance_to(Run.P.position) < (DaytimeData.CLEAR if at_once else DaytimeData.UNSEEN)): continue
 		var pack := []
-		for k in int(how[1]):
-			var e := Enemy.make(how[0][k % how[0].size()], s[0] + Vector2.from_angle(TAU * k / how[1]) * 34, clampi(lv[0] + floori((lv[1] - lv[0]) * float(s[1]) / many) + 1, lv[0], lv[1]))
+		for k in int(s[3]):
+			var e := Enemy.make(s[2][k % s[2].size()], s[0] + (Vector2.from_angle(TAU * k / s[3]) * 34 if s[3] > 1 else Vector2.ZERO), clampi(lv[0] + floori((lv[1] - lv[0]) * float(s[1]) / many) + 1, lv[0], lv[1]))
 			e.set_meta("nightly", true)
 			pack.append(w.world.add_creature(e))
 		s.append(pack)
@@ -70,15 +74,15 @@ static func update(dt: float, _zone: Zone) -> void:
 
 
 static func _go() -> void:
-	for s in w.spots: if s.size() > 2:
+	for s in w.spots: if s.size() > 4:
 		var left := false
-		for e in s[2]:
+		for e in s[4]:
 			if not is_instance_valid(e) or e.is_queued_for_deletion() or e.hp <= 0 or not Run.E.has(e): continue
 			if e.aggro or not Bedtime.unseen(e.position) and not Daytime.rushing(): left = true
 			else:
 				Run.E.erase(e)
 				e.queue_free()
-		if not left: s.resize(2)
+		if not left: s.resize(4)
 
 
 static func _sleep(e: Enemy, night: bool) -> void:
