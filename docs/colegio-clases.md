@@ -52,9 +52,13 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **Tercero: juzgar.** Al conjurar en un problema ves cuáles ayudan (karma bueno) y cuáles lo empeoran (karma malo). **Nunca cuánto ni cuál es el mejor:** si hay cuatro buenos, te dice cuatro.
   - **Cuarto: un artefacto** que lleva preparado **un** conjuro en versión de combate, algo potenciada: con el de agua, una nube enorme que empapa una zona; con el de fuego, un trozo grande de suelo en llamas. Se usa al momento, sin abrir el libro, y luego tarda en recargarse. Para cambiarlo hay que entrar en el libro. (La otra opción era un conjuro que solo se aprendiera aquí.)
   - **Propuesta de Claude, por aprobar:**
-    - **Primero, la aguja** (acero): gira hacia el metal escondido que haya cerca. Ya estaba pensada (`conjurar-aqui-mismo.md`), y sirve en todo el mapa.
-    - **Segundo, la niebla y la brisa** (vapor y viento), también de ahí: la niebla te esconde de guardias y forajidos; la brisa barre hojas, ceniza y polvo y descubre lo que tapan; y brisa sobre niebla, la niebla avanza hacia donde apuntas contigo dentro.
-    - **Ningún sitio del mundo pide uno de estos tres como única salida:** quien no va a clase no se queda atascado.
+    - **El conjuro básico de cada elemento no se enseña aquí** (dueño): lo tienes al tener el elemento (`conjurar-aqui-mismo.md`).
+    - **Los dos primeros cursos, solo con los cuatro elementos básicos:** los derivados no los abre la clase de Elementos hasta tercero. Por eso no vale la aguja, que es de acero.
+    - **Primero, la mano de viento.** Coge de lejos una cosa ligera que veas y te la trae: una llave encima de una mesa, un papel al otro lado de una sima. Hasta seis casillas, de una en una. No mueve palancas ni lleva peso, y **si alguien te ve, es robar.**
+    - **Segundo, el barro y la burbuja.** Los dos salen del charco, y los dos admiten otro encima:
+      - **Barro** (charco y tierra): coge la forma de lo que aprietas en él. **Con fuego se cuece** y te quedas una copia: una llave, un sello. De un solo uso, y solo de cerraduras corrientes.
+      - **Burbuja** (charco y viento): mete dentro algo que no podrías llevar por el agua o por el aire, y flota. **Con la brisa** va hacia donde apuntas. Revienta si toca algo que pincha. Dentro no cabes tú: moverse no es conjurar.
+    - **Ningún sitio del mundo pide uno de estos como única salida:** quien no va a clase no se queda atascado.
     - **Tercero, cómo se ve:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. **Y desde entonces ya no vale «no lo sabía»:** si eliges uno que empeora, cuenta como hecho a propósito.
   - **El artefacto es la cinta de tu libro,** la de marcar la página (`cinta-del-libro.md`). No hace daño: prepara el terreno (dueño).
 - **Runas, curso a curso** (propuesta de Claude, por aprobar; el tercero ya está decidido):
