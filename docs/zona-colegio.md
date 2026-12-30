@@ -57,9 +57,14 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 
 El dueño quiere ahí dormitorios, comedor, sala de reuniones, y salas especiales como un laboratorio. En `zonas/aro-vida.jpg` (`tools/planos/colegio_aro_vida.py`). Su pasillo va por el lado de fuera, pegado al del otro aro, y las habitaciones dan al hueco:
 
-1. **Comedor,** grande, abajo en el centro y simétrico hacia los dos lados (dueño); todos los rangos juntos. 2. **Cocina,** pegada a un lado (dueño). 3. **Enfermería,** pegada al 4. **Laboratorio.** 5. **Taller de runas,** donde se graban las de tus hechizos (en el juego lo enseña Brannoc, en la torre). 6. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 7. **Habitaciones de los maestros.** 8. **Biblioteca,** con una parte cerrada. 9. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 10. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 11. **Sala común,** al otro lado del comedor (le parece perfecto).
+Los números, como en el dibujo:
 
-Al dueño le valen los demás; el taller de runas es nuevo y está por ver. **Quitada la sala sin peso:** sin el hechizo, quien entrara se caería.
+1. **Comedor,** abajo en el centro, ancho y simétrico; todos los rangos juntos. 2. **Cocina,** a un lado. 12. **Sala común,** al otro.
+- **Cuatro secciones de habitaciones, una por rango,** hacia las cuatro esquinas (dueño). Propuesto por Claude: cuanto más rango, más arriba y menos gente por habitación. 11. **Aprendices,** todos juntos, con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 3. **Eruditos,** de cuatro en cuatro. 9. **Custodios,** cada uno la suya, pequeña. 6. **Maestros,** una grande con estudio. **Tu cama está en la de tu rango, y al subir te mudas;** ahí descansas y esperas.
+- 4. **Enfermería,** pegada al 5. **Laboratorio.** 10. **Biblioteca,** con una parte cerrada.
+- 7. **Taller de runas,** donde se graban las de tus hechizos (en el juego lo enseña Brannoc, en la torre; propuesto). 8. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 13. **Casa del Gran Maestro.**
+
+**Quitada la sala sin peso:** sin el hechizo, quien entrara se caería.
 
 **El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal.
 
@@ -80,7 +85,7 @@ Al dueño le valen los demás; el taller de runas es nuevo y está por ver. **Qu
 - **Tumbado, el suelo de las habitaciones queda abajo de verdad.** No hace falta girarle la gravedad a nadie.
 - **El techo de cristal mira al cielo:** todos duermen bajo las estrellas.
 - **Desde arriba, que es como se juega, de noche se ve el aro entero,** con sus habitaciones encendidas, flotando sobre el patio.
-- **De noche se pasa de un aro al otro por los dos lados,** a media altura, que es donde se tocan. Uno cae en los dormitorios y el otro junto a la enfermería. Abajo no hay paso.
+- **De noche se pasa de un aro al otro por los dos lados,** a media altura, que es donde se tocan. Uno da a la biblioteca y el otro a la enfermería. Abajo no hay paso.
 - **Si una noche no se tumba,** es que el Gran Maestro no duerme.
 
 **La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. Sin dibujar todavía. Por ver con él: dónde quedan las runas, que estaban en el suelo de ese mismo sitio (de Claude: en el techo de esa sala, encima de quien entra).

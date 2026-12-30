@@ -24,33 +24,43 @@ class Room:              # u: along the ring in pixels at its middle; v: from th
     def bed(s,u,v,c=(120,146,196)): s.rect(u,v,12,17,(240,234,216)); s.rect(u,v-3,12,10,c)
 R=[]
 def room(a,b,c): R.append(Room(a,b,c)); return R[-1]
-r=room(-42,42,(238,206,160)); ROBE=[(96,150,70),BLUE,(120,84,160),(206,120,50)]                    # 1 dining: long tables that follow the ring, an aisle in the middle
+r=room(-36,36,(238,206,160)); ROBE=[(96,150,70),BLUE,(120,84,160),(206,120,50)]                    # 1 dining: long tables that follow the ring, an aisle in the middle
 for k,v in enumerate((20,50,80)):
     for sg in(-1,1):
-        band(208+(v+5)*1.48,208+(v-5)*1.48,sg*.07,sg*.665,WOOD,1); rr=208+v*1.48; n=int((.665-.1)*rr/17)
+        band(208+(v+5)*1.48,208+(v-5)*1.48,sg*.07,sg*.565,WOOD,1); rr=208+v*1.48; n=int((.565-.1)*rr/17)
         for t in range(n):
-            a=.1+(.55*t/(n-1))
+            a=.1+(.45*t/(n-1))
             for e in(-14,14): x,y=P(rr+e,sg*a); c=random.choice(ROBE); d.ellipse([x-5*Z,y-5*Z,x+5*Z,y+5*Z],fill=c,outline=INK,width=Z); d.ellipse([x-2.6*Z,y-2.6*Z,x+2.6*Z,y+2.6*Z],fill=(112,76,52))
-r=room(42,63,(214,150,120)); r.rect(0,16,56,12,(120,110,104)); [r.dot(u,16,4,(240,140,60)) for u in(-16,0,16)]; r.rect(0,52,40,14,WOOD); r.man(0,33,(240,240,236)); r.rect(-28,80,14,16,WOOD)    # 3
-r=room(63,88,(226,240,232)); [(r.bed(u,20,(196,220,206)),r.bed(u,76,(196,220,206))) for u in(-36,-12,12,36)]; r.man(0,48,(240,240,236)); r.dot(12,24,3.4,(110,170,90),None)                       # 4
-r=room(88,128,(190,206,176)); [r.rect(u,46,30,20,WOOD) for u in(-44,0,44)]; [r.dot(u+random.uniform(-9,9),46+random.uniform(-5,5),3.6,c) for u in(-44,0,44) for c in((214,92,50),(90,170,200),(150,90,190))]; r.dot(44,78,12,(70,60,56),None); r.rect(0,10,120,8,WOOD); r.man(-20,66); r.man(22,28)   # 5
-r=room(128,166,(204,196,232)); r.rect(-52,48,9,80,(130,86,60)); [(r.dot(u,48,17,STONE),r.dot(u,48,11,(120,200,240)),r.dot(u,48,7,STONE,None)) for u in(-14,34)]; r.man(-14,14,RED); r.man(34,82); r.rect(66,50,12,40,WOOD); r.man(10,80)     # 5 runes
-r=room(166,194,(236,206,150)); r.dot(0,48,25,WOOD); [r.man(35*math.cos(k*.628),48+22*math.sin(k*.628),RED) for k in range(10)]                     # 6
-r=room(194,214,(240,196,150)); [(r.bed(u,24,RED),r.rect(u,74,12,12,WOOD)) for u in(-36,-12,12,36)]; [r.rect(u,48,2,88,STONE) for u in(-24,0,24)]   # 9
-r=room(214,251,(214,184,146)); [r.rect(u,v,9,34,(130,86,60)) for u in range(-80,81,20) for v in(24,72)]; [r.man(u,48) for u in(-60,10,70)]         # 10
-r=room(251,263,(180,226,170)); r.bed(-12,22,(70,150,90)); r.rect(12,22,16,12,WOOD); r.man(4,56,(70,120,84)); r.rect(12,84,18,8,WOOD)                # 11
-r=room(263,297,(170,196,230)); [(r.bed(u,20),r.bed(u,78)) for u in range(-72,73,24)]; r.bed(72,78,(240,234,216)); r.man(-40,48); r.man(30,50)   # 12
-r=room(297,318,(206,176,196)); r.dot(-14,50,17,(150,70,70)); r.dot(30,18,9,(240,140,60)); [r.man(-14+24*math.cos(k*1.3),50+17*math.sin(k*1.3)) for k in range(5)]; r.rect(34,80,18,14,WOOD)   # 13
+MINE=(70,150,90)
+def dorm(a,b,k):          # the higher the rank, the fewer to a room; the green bed is yours
+    r=room(a,b,C[k])
+    if k==0: [r.bed(u,v,MINE if (u,v)==(-10,78) else (240,234,216) if (u,v)==(50,78) else (120,146,196)) for u in(-50,-30,-10,10,30,50) for v in(20,78)]; r.man(20,48,(96,150,70)); r.man(-34,50,(96,150,70))
+    elif k==1: r.rect(0,48,3,92,STONE); [r.bed(u,v,MINE if (u,v)==(18,20) else (120,146,196)) for u in(-46,-18,18,46) for v in(20,76)]; r.man(-32,48); r.man(32,50)
+    elif k==2: [r.rect(u,48,3,92,STONE) for u in(-30,0,30)]; [(r.bed(u,20,MINE if u==-15 else (120,146,196)),r.rect(u,76,14,12,WOOD)) for u in(-45,-15,15,45)]; r.man(45,50,(120,84,160))
+    else: [r.rect(u,48,3,92,STONE) for u in(-20,20)]; [(r.bed(u-8,20,MINE if u==0 else RED),r.rect(u+10,50,9,30,WOOD),r.rect(u-2,82,22,8,(130,86,60))) for u in(-40,0,40)]; r.man(-46,56,(206,120,50))
+    return r
+r=room(36,53,(214,150,120)); r.rect(0,16,56,12,(120,110,104)); [r.dot(u,16,4,(240,140,60)) for u in(-16,0,16)]; r.rect(0,52,40,14,WOOD); r.man(0,33,(240,240,236)); r.rect(-24,80,14,16,WOOD)
+dorm(53,80,1)
+r=room(80,99,(226,240,232)); [(r.bed(u,20,(196,220,206)),r.bed(u,76,(196,220,206))) for u in(-30,-10,10,30)]; r.man(0,48,(240,240,236)); r.dot(10,24,3.4,(110,170,90),None)
+r=room(99,126,(190,206,176)); [r.rect(u,46,28,20,WOOD) for u in(-38,0,38)]; [r.dot(u+random.uniform(-9,9),46+random.uniform(-5,5),3.6,c) for u in(-38,0,38) for c in((214,92,50),(90,170,200),(150,90,190))]; r.dot(38,78,12,(70,60,56),None); r.rect(0,10,80,8,WOOD); r.man(-20,66); r.man(22,28)
+dorm(126,153,3)
+r=room(153,180,(214,206,226)); r.rect(-48,48,9,70,(130,86,60)); [(r.dot(u,48,15,STONE),r.dot(u,48,10,(120,200,240)),r.dot(u,48,6,STONE,None)) for u in(-14,26)]; r.man(-14,16,RED); r.man(26,80); r.rect(50,50,10,40,WOOD)
+r=room(180,207,(236,206,150)); r.dot(0,48,25,WOOD); [r.man(35*math.cos(k*.628),48+22*math.sin(k*.628),RED) for k in range(10)]
+dorm(207,234,2)
+r=room(234,280,(214,184,146)); [r.rect(u,v,9,34,(130,86,60)) for u in range(-100,101,20) for v in(24,72)]; [r.man(u,48) for u in(-60,10,70)]
+dorm(280,307,0)
+r=room(307,324,(206,176,196)); r.dot(-12,48,15,(150,70,70)); r.dot(24,18,8,(240,140,60)); [r.man(-12+22*math.cos(k*1.3),48+15*math.sin(k*1.3)) for k in range(5)]; r.rect(26,82,16,12,WOOD)
 T=lambda x,y,t,z=20,b='b',c=INK,an='lm': d.text((x*Z,y*Z),t,font=F(z,b),fill=c,anchor=an)
 def num(x,y,n): d.ellipse([(x-15)*Z,(y-15)*Z,(x+15)*Z,(y+15)*Z],fill=(178,38,34),outline=PAPER,width=2*Z); T(x,y-1,str(n),18,c=PAPER,an='mm')
 for i,r in enumerate(R): x,y=P(180,r.m); num(x/Z,y/Z,i+1)
 hx,hy=cx,cy-474; d.rectangle([(hx-34)*Z,(hy-32)*Z,(hx+34)*Z,(hy+2)*Z],fill=(236,214,160),outline=INK,width=2*Z); d.polygon([((hx-44)*Z,(hy-32)*Z),((hx+44)*Z,(hy-32)*Z),(hx*Z,(hy-66)*Z)],fill=(150,60,46),outline=INK); d.rectangle([(hx-7)*Z,(hy-22)*Z,(hx+7)*Z,(hy+2)*Z],fill=(96,62,44),outline=INK,width=Z); [d.rectangle([(hx+u-6)*Z,(hy-24)*Z,(hx+u+6)*Z,(hy-12)*Z],fill=(250,224,140),outline=INK,width=Z) for u in(-21,21)]
-num(hx+68,hy-24,12); T(24,36,'El aro que gira: donde se vive',34); T(cx,cy-14,'el hueco',28,an='mm'); T(cx,cy+20,'todas las habitaciones dan aquí',18,'',an='mm')
-L=[('Comedor','ancho y en el centro; todos los rangos juntos'),('Cocina','pegada al comedor'),('Enfermería','pegada al laboratorio, por algo'),('Laboratorio','pociones y pruebas; el techo, negro'),('Taller de runas','donde se graban las de tus hechizos'),('Sala de reuniones','la de los maestros, para lo de cada día'),('Maestros','una habitación para cada uno'),('Biblioteca','con una parte cerrada'),('Tu habitación','cambia según subes de rango'),('Dormitorios','una cama hecha, y nadie dice de quién'),('Sala común','al otro lado del comedor: fuego y sofás'),('Casa del Gran Maestro','fuera, en lo más alto del aro que no se mueve')]
-for i,(n,t) in enumerate(L): y=104+i*53; num(1024,y,i+1); T(1050,y-10,n,21); T(1050,y+14,t,16,'',(92,74,64))
-T(1008,800,'Cómo está el aro, visto desde el cielo',23)
+num(hx+68,hy-24,13); T(24,36,'El aro que gira: donde se vive',34); T(cx,cy-14,'el hueco',28,an='mm'); T(cx,cy+20,'todas las habitaciones dan aquí',18,'',an='mm')
+L=[('Comedor','ancho y en el centro; todos los rangos juntos'),('Cocina','pegada al comedor'),('Habitaciones de los Eruditos','de cuatro en cuatro'),('Enfermería','pegada al laboratorio, por algo'),('Laboratorio','pociones y pruebas; el techo, negro'),('Habitaciones de los Maestros','una grande para cada uno, con su estudio'),('Taller de runas','donde se graban las de tus hechizos'),('Sala de reuniones','la de los maestros, para lo de cada día'),('Habitaciones de los Custodios','pequeñas, pero cada uno la suya'),('Biblioteca','con una parte cerrada'),('Habitaciones de los Aprendices','todos juntos; una cama hecha, y nadie dice de quién'),('Sala común','al otro lado del comedor: fuego y sofás'),('Casa del Gran Maestro','fuera, en lo más alto del aro que no se mueve')]
+d.rectangle([1016*Z,770*Z,1034*Z,784*Z],fill=(70,150,90),outline=INK,width=Z); T(1050,776,'La cama verde es la tuya: subes de rango y te mudas',18)
+for i,(n,t) in enumerate(L): y=96+i*51; num(1024,y,i+1); T(1050,y-10,n,21); T(1050,y+14,t,16,'',(92,74,64))
+T(1008,826,'Cómo está el aro, visto desde el cielo',23)
 for i,(n,t,a) in enumerate((('Mediodía','alineados: se abren\ntodas las puertas',0),('Resto del día','solo se pasa por\nabajo, al comedor',58),('De noche','se tumba, y se pasa\npor los dos lados',None))):
-    x,y=1100+i*200,900; d.ellipse([(x-62)*Z,(y-62)*Z,(x+62)*Z,(y+62)*Z],fill=(196,186,164),outline=INK,width=2*Z)
+    x,y=1100+i*200,918; d.ellipse([(x-62)*Z,(y-62)*Z,(x+62)*Z,(y+62)*Z],fill=(196,186,164),outline=INK,width=2*Z)
     def bar(R_,e,t_,c): co,si=math.cos(t_),math.sin(t_); d.polygon([((x+u*co-v*si)*Z,(y+u*si+v*co)*Z) for u,v in((-R_,-e),(R_,-e),(R_,e),(-R_,e))],fill=c,outline=INK)
     
     if a is None: d.ellipse([(x-46)*Z,(y-46)*Z,(x+46)*Z,(y+46)*Z],fill=(120,146,196),outline=INK,width=Z); d.ellipse([(x-26)*Z,(y-26)*Z,(x+26)*Z,(y+26)*Z],fill=(196,186,164),outline=INK,width=Z); bar(58,9,0,(232,222,200))

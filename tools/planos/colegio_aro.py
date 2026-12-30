@@ -56,7 +56,7 @@ def scene(bg,ang,ghost=0,glow=0,beam=0,tip=0):
         if beam: tx,ty=652*Z,404*Z; w=26*Z*beam; e.polygon([(x,y-w),(x,y+w),(tx,ty+w*.3),(tx,ty-w*.3)],fill=255); e.ellipse([tx-40*Z*beam,ty-22*Z*beam,tx+40*Z*beam,ty+22*Z*beam],fill=255)
         im=Image.blend(im,Image.new('RGB',im.size,(34,32,62)),.42*min(1,glow+beam)); im.paste((255,214,120),(0,0),L.filter(ImageFilter.GaussianBlur(16*Z))); im.paste((255,252,232),(0,0),L.filter(ImageFilter.GaussianBlur(4*Z)).point(lambda v:int(max(0,v-90)*1.5)))
     return im.resize((W,H),Image.BILINEAR)
-ROOMS=[(-42,42,(238,206,160)),(42,63,(214,150,120)),(63,88,(226,240,232)),(88,128,(190,206,176)),(128,166,(204,196,232)),(166,194,(236,206,150)),(194,214,(240,196,150)),(214,251,(214,184,146)),(251,263,(180,226,170)),(263,297,(170,196,230)),(297,318,(206,176,196))]
+ROOMS=[(-36,36,(238,206,160)),(36,53,(214,150,120)),(53,80,(142,184,226)),(80,99,(226,240,232)),(99,126,(190,206,176)),(126,153,(238,182,122)),(153,180,(214,206,226)),(180,207,(236,206,150)),(207,234,(188,162,220)),(234,280,(214,184,146)),(280,307,(170,204,140)),(307,324,(206,176,196))]
 def above(ang,tip=0):
     im=Image.new('RGB',(TW*Z,H*Z),(142,160,92)); d=ImageDraw.Draw(im); x,y,k=TW/2,280,.56; d.ellipse([(x-138)*Z,(y-138)*Z,(x+138)*Z,(y+138)*Z],fill=(196,186,164),outline=(120,110,98),width=2*Z)
     for h in range(12): a=math.pi*2*h/12; q=lambda r:((x+r*math.cos(a))*Z,(y+r*math.sin(a))*Z); u=q(124); d.ellipse([u[0]-6*Z,u[1]-6*Z,u[0]+6*Z,u[1]+6*Z],fill=(240,234,216),outline=INK,width=Z)
