@@ -76,7 +76,7 @@ Los números, como en el dibujo:
 - **De día,** el Gran Maestro sostiene el hechizo entero: la gravedad de cada sitio y el movimiento del aro de dentro. Pide mucho maná y concentración.
 - **De noche** solo hace falta una parte muy pequeña: que el aro de fuera aguante y no se incline, y que el de dentro siga tumbado. Tumbado, todo está plano, la gravedad es la normal y nada se mueve. Ese poco maná lo da dormido, sin darse cuenta.
 
-**Lo que sale de ahí** (de Claude, sin aprobar): el Gran Maestro no puede irse lejos ni muchos días, y por eso Solenne nunca sale del Colegio; si le falta el maná, el Aro falla, y el preso del sótano roba justo eso; al heredar el puesto, quien lo sostiene eres tú.
+**Lo que sale de ahí** (de Claude, sin aprobar): el Gran Maestro no puede irse lejos ni muchos días, y por eso Solenne nunca sale del Colegio; si le falta el maná, el Aro falla, y el preso del sótano roba justo eso; al ser el Cénit lo sostienes tú, hasta que entre los dos lo hacéis permanente (`torres.md`, «Que se sostenga solo»).
 
 ### De noche se tumba (idea del dueño, 30 de diciembre; `zonas/aro-noche.gif`)
 

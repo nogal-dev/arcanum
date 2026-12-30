@@ -36,22 +36,39 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **Aspirante** (propuesta): ya duermes y estudias allí, pero estás a prueba. Con los primeros encargos dejas de estarlo y eres Discípulo.
 - **El título no pide número de encargos ni karma extra** (propuesta). Lo da la historia, una vez.
 
-## Quién es el Gran Maestro (historia del dueño, 30 de diciembre)
+## Quién es el Gran Maestro: Solenne (historia del dueño, 30 de diciembre)
 
 - **Es el Cénit:** ha llegado arriba en la magia y en el estudio (`colegio-clases.md`). Es lo lógico en quien hace flotar un aro de piedra de millones de toneladas. No ha habido otro en doscientos años.
-- **Es de los alados, y el primero que nació sin alas.** Por qué nacen así, en `ciudades.md`, «La ciudad del viento».
-- **Lo echaron de la isla,** vagó por el mundo, descubrió la magia y que dentro tenía mucha más que nadie, y decidió usarla para el bien. Con los años que vive su raza, tuvo tiempo de estudiarlo todo, y acabó de Gran Maestro. El detalle se irá hablando.
+- **Es de los alados, y la primera que nació sin alas,** hace unos trescientos años. Por qué nacen así, en `ciudades.md`, «La ciudad del viento».
+- **La echaron de la isla,** vagó por el mundo, descubrió la magia y que dentro tenía mucha más que nadie, y decidió usarla para el bien. Tuvo tiempo de estudiarlo todo, y acabó de Gran Maestra.
+- **Todos creen que es elfa,** por la edad. Lleva un conjuro sobre sí misma que le pone las orejas de punta: es lo único que podría delatarla.
+- **Sabe perfectamente por qué nacen sin alas.** Tras trescientos años estudiando magia y viendo pasar gente, siente el maná de cualquiera. Lleva mucho tiempo planeando cómo arreglarlo y no ha podido, porque no puede salir de allí. (Claude había propuesto que no lo supiera: descartado.)
+- **Quien la echó sigue vivo.**
+- **Ser el Cénit la libera:** vuelve a la isla, con tu ayuda, a explicarlo todo y a que dejen de echar a los recién nacidos.
+- **Y no te ata a ti.** Entre los dos mejoráis la runa de abajo y la hacéis **el primer hechizo permanente, que no necesita a nadie dándole maná:** se alimenta de otra cosa, por ejemplo del que se escapa a los alumnos al practicar. Puede ser una misión después de ser el Cénit: el primer día lo levantas tú, y uno de los dos va a hablar con el otro porque así no se puede seguir.
 
 **Propuesta de Claude, por aprobar:**
 
-- **Es Solenne,** que ya es la Gran Maestra. Nació hace unos trescientos años y es el Cénit desde hace doscientos.
-- **Todos creen que es elfa,** por la edad. Pistas: siempre lleva el pelo cubierto (tiene plumas), vive en el punto más alto del Colegio, y mira al cielo cuando pasa la isla. La silla del viento del cónclave está vacía, y ella es la única que nunca lo comenta.
-- **Ella tampoco sabe el porqué.** Cree que llegó a pesar de no tener alas, no gracias a eso. Se descubre juntando a Solenne, a Ebba (`zona-penas.md`) y a los desterrados, y se lo cuentas tú.
-- **Quien la echó sigue vivo y puede que mande en la isla,** porque viven muchísimo. Contarlo arriba pesa en los tres finales de esa ciudad.
-- **No contradice su frase,** «La luz no es un regalo. Es trabajo»: nacer con maná no enseña nada. Tú llegas sin ese regalo.
-- **Lleva doscientos años sin poder irse,** porque nadie más puede sostener el Aro. Si eres Gran Maestro y no Cénit, el puesto es tuyo pero el Aro lo sigue sosteniendo ella. **Al ser Cénit lo sostienes tú,** las runas pasan a tu color, y ella queda libre para volver a la isla.
+- **Plumas:** los alados las tienen entre el pelo. El mismo conjuro las tapa.
+- **Cuándo se descubre.** En la luz, en la última pelea, cuando el preso le arranca la magia: se le cae el conjuro delante de todos. Pistas antes: la silla del viento vacía, de la que ella nunca habla, y que mira al cielo cuando pasa la isla.
+- **Por qué no bastó con mandar recado:** escribió, y arriba no creen a quien no vuela. Tienen que verlo.
+- **Ebba** (`zona-penas.md`) fue alumna suya: es la prueba de que se puede volar con magia.
+- **Su frase,** «La luz no es un regalo. Es trabajo»: nacer con maná no enseña nada. Tú llegas sin ese regalo.
+- **Gran Maestro sin ser el Cénit:** el puesto es tuyo, pero el Aro lo sigue sosteniendo ella, y ni ella vuelve ni hay misión.
 - **En el camino oscuro** ataca tu pueblo lejos de sus runas y sosteniendo el Aro a la vez: por eso se la puede vencer.
-- **Noctis no pudo ser su compañero de estudios,** porque ella ya llevaba siglos allí: fue su mejor alumno.
+- **Noctis** fue su mejor alumno, no su compañero: ella ya llevaba allí más de siglo y medio.
+
+### La misión: Que se sostenga solo (propuesta de Claude, por aprobar)
+
+1. **El primer día.** Lo levantas tú y las runas pasan a tu color. No puedes salir del Colegio: si te alejas, el Aro se inclina, se oyen platos en el comedor y vuelves corriendo. Dura poco, es para reírse. Solenne, que ha hecho la maleta, la deja en el suelo.
+2. **La idea sale de la capital.** Su círculo lleva siglos cerrado sin que nadie le dé maná, porque lo alimenta el agua del manantial (`final.md`). Hace falta algo que corra siempre, y en un colegio lo que corre siempre es la magia que se desperdicia.
+3. **Una pieza por asignatura,** cada una con su juego, ya difícil: Historia encuentra el trazo que falta; Elementos, con qué se graba; Runas, grabarlo; Conjuros, probarlo en una maqueta del Aro; Formas, llenarlo por primera vez; Criaturas, sacar al bicho que ya se ha mudado al hueco caliente.
+4. **Soltar.** Suelta ella, sueltas tú. El Aro baja un palmo, y todo el Colegio contiene la respiración. Se queda.
+5. **Ella se va a la isla,** y si vas con ella, sin su conjuro: con sus orejas y sus plumas.
+
+- **Es lo contrario del sótano y de Noctis:** ellos le quitan la magia a la gente; esto solo recoge la que se cae. Si no hay alumnos, se apaga: el Colegio se sostiene porque hay quien aprende.
+- **De noche** no hay clases, pero el aro está tumbado y casi no pide.
+- **Con la ciudad del viento:** si aún no la has resuelto, llevarla a ella abre el camino a la reconciliación. Si ya acabó de otra manera, va a cambiarlo, y se nota. Si murió en el camino oscuro, la isla se resuelve con sus tres finales, sin ella.
 
 ## El final del arco (el detalle, propuesta)
 
