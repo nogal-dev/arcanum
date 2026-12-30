@@ -20,7 +20,9 @@ Sin construir. Va con `colegio-clases.md` (las clases) y `torres.md` (los rangos
 - **Lo paran desde fuera:** Solenne de lejos, con un hechizo que os separa y sin dejarse ver, o su segundo, que cae en mitad de la arena.
 - **Puede acabar de varias maneras:** se va con la magia mala para llegar a tu altura; cambia de idea y reconoce que se equivocaba con quien no es noble; o los magos malos se aprovechan de él, lo convierten en una bestia de maná descontrolado y tienes que acabar con ella.
 
-## Propuesta de Claude, por aprobar
+## Los detalles (de Claude)
+
+**El torneo y los tres finales de Lucan, aprobados por el dueño el 30 de diciembre.** Los otros compañeros y cómo se elige al mejor amigo se le han enseñado y no ha cambiado nada, pero no los ha aprobado con esas palabras.
 
 ### El torneo (`zonas/colegio-torneo.jpg`, `tools/planos/colegio_torneo.py`)
 
