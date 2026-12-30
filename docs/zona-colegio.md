@@ -33,6 +33,14 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 - **El aro sigue por debajo del suelo.** Ahí hay cosas encerradas, o un grimorio oscuro, o parte de uno.
 - **Más adelante, sin decidir:** que se abra un portal en medio, o que el Gran Maestro lance un conjuro desde él, cargando la energía en el centro y disparándola.
 
+**El Aro doble** (idea del dueño, 30 de diciembre; por confirmar): dos aros, y uno gira. Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif` (`tools/planos/colegio_aro.py`). Propuesto por Claude sobre eso:
+
+- **El de fuera está quieto,** clavado en el suelo: es el colegio, con su trozo enterrado. **El de dentro cuelga de él y gira sobre sí mismo:** es el de los maestros. Se tocan solo arriba, y por ahí se pasa de uno a otro.
+- **Es la aguja del reloj.** Da una vuelta al día, con una punta dorada que señala la hora en las piedras del patio. Desde arriba se lee muy bien. Sustituye a la sombra de la torre.
+- **A mediodía y a medianoche los dos aros se alinean** y parecen uno solo. Son los momentos para que se abra algo.
+- **Para cargar un conjuro, el de dentro se acelera** hasta parecer una esfera, y la energía se junta en el centro.
+- **Cuando gira deprisa, algo pasa:** lo ve toda la capital.
+
 **Propuesto por Claude, sin aprobar:**
 
 - **La pista del sótano:** si dentro se anda en círculo, ¿por qué hay una pared que no te deja dar la vuelta?
