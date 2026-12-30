@@ -10,6 +10,15 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 - Al noroeste de la capital, pasado el río, frente al barrio de los pueblos. Está cerca de la capital y de los barrios donde vive la gente, y lo suyo es que haya alumnos que vivan en la ciudad.
 - La costa del norte se parte en dos: la izquierda, para la torre; la derecha, hacia el bosque, para más combates y misiones sueltas.
 
+## El Colegio es un colegio de verdad (dueño, 30 de diciembre)
+
+- **El mundo es rico en maná y la magia no es de unos pocos:** hasta los monstruos la hacen. La torre es a la vez donde se reúne la élite y donde estudia quien quiere, y la élite les da clase.
+- **No es solo la torre:** es un colegio entero.
+- **La zona crece hacia el este,** más o menos hasta donde acabaría el barrio de los pueblos si se alargaran sus dos lados hasta la costa. No tan grande.
+- **De la zona de abajo le gusta casi todo;** se adapta a esto. Tiene más cambios pensados, por contar.
+
+**Propuesto por Claude, sin aprobar** (`zonas/colegio-reparto.jpg`, `tools/planos/zonas/colegio_reparto.py`): unas 356 casillas de ancho y 235 de alto, sin la esquina del río, que es de la capital. La torre se queda en su colina; al este, el patio grande con las aulas, la biblioteca, el comedor, las residencias, los campos de práctica y los invernaderos; la calle de los alumnos baja del patio al puente. Lo salvaje sigue al oeste. El plano de cerca se rehace cuando esté hablado.
+
 ## La zona (propuesta)
 
 Unas 220 × 235 casillas, neutral, justo encima de El Alto y con su mismo ancho. El río queda abajo, en El Alto, y rodea la muralla.
