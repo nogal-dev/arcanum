@@ -57,6 +57,12 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
     - **Ningún sitio del mundo pide uno de estos tres como única salida:** quien no va a clase no se queda atascado.
     - **Tercero, cómo se ve:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. **Y desde entonces ya no vale «no lo sabía»:** si eliges uno que empeora, cuenta como hecho a propósito.
   - **El artefacto es la cinta de tu libro,** la de marcar la página (`cinta-del-libro.md`). No hace daño: prepara el terreno (dueño).
+- **Runas, curso a curso** (propuesta de Claude, por aprobar; el tercero ya está decidido):
+  - **Primero no puede ser solo aprender a grabarlas:** hoy Brannoc las enseña a quien le traiga una, y mucha gente llegará sabiendo. A quien ya sabe, la clase le da una runa.
+  - **Segundo, «Regreso»:** lo que lanzas vuelve a tu mano y golpea otra vez por el camino.
+  - **Tercero, el hueco de más:** en **un** hechizo, el que elijas, y se puede cambiar. Los otros llegan a tres; ese, a cuatro (`design.md` decía tres como mucho).
+  - **Cuarto, «Relevo»:** donde acaba el hechizo sale otro de los tuyos, el que tengas en el hueco siguiente. Gasta el maná y la espera de los dos. Una lanza que acaba en nova, un orbe que deja una trampa. No encadena más de dos.
+  - **No pisa al hechizo único de Formas:** aquel está hecho a mano y es siempre el mismo; esto lo montas tú con lo que ya tienes.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
   - **Propuesta de Claude:** el de cuarto, de los que juntan dos elementos (`hechizos-unicos.md`), y si te falta algún elemento la clase te lo enseña, como en Formas. La luz y la oscuridad quedan fuera.
