@@ -45,10 +45,26 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
 - **Mago absoluto: el Cénit** (dueño, 30 de diciembre). Con los dos rangos al máximo todavía no lo eres: hace falta **el examen final, y te lo hace el Cénit anterior, Solenne.** Las seis pruebas del tirón, en su versión difícil, cuando quieras, con todo completado y pasada la batalla final. **No es solo un examen escrito.** Al aprobarlo, el Aro pasa a ti (`torres.md`).
-  - **La parte práctica es un duelo con Solenne** (dueño, 30 de diciembre): los dos magos más poderosos del continente, uno contra el otro. No os matáis: hay que hacerle hincar la rodilla. De noche y con el aro tumbado, pero **puesto de otra manera que las demás noches;** el dueño lo va a pintar sobre `zonas/aro-arriba.png` (`tools/planos/colegio_aro_arriba.py`).
-  - **Propuesta de Claude,** sin respuesta todavía: a mitad, sin avisar, **suelta el Aro:** o lo coges tú mientras sigues peleando, o se cae. Eso es lo que de verdad examina. Si fallas, lo sujeta ella y vuelves otro día.
+  - **La parte práctica es un duelo con Solenne:** ver «El duelo», abajo.
 - **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
 - **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
+
+## El duelo (dueño, 30 de diciembre; `zonas/aro-duelo.jpg`, `tools/planos/colegio_duelo.py`)
+
+- **Los dos magos más poderosos del continente, uno contra el otro.** No os matáis: hay que hacerle hincar la rodilla.
+- **De noche, encima del aro tumbado.** Donde los dos aros se juntan, a izquierda y derecha, se abre el techo para poder subir y salir.
+- **En el hueco del centro,** donde solo hay aire, Solenne hace un **campo de maná,** y ahí se pelea.
+- **No se ve todos los días:** encima del aro tumbado, todo alrededor, hay gradas y puestos.
+- **Viene gente de todas partes,** según lo que hayas hecho en tu partida: gente a la que salvaste o ayudaste, los de tu pueblo, los de las ciudades que liberaste, algún cartógrafo.
+
+**Propuesta de Claude, por aprobar:**
+
+- **Una grada por sitio,** y se llena más o menos según cómo quedó. Donde te guardan rencor, vacía. Quien murió y habría venido tiene una vela en su sitio.
+- **El campo para los hechizos** en el borde, así que a la gente no le pasa nada, y cada golpe deja ondas.
+- **El público es parte del duelo:** cada grada grita lo suyo, y se calla de golpe cuando te falta poco.
+- **A mitad, Solenne suelta el Aro** con todo el mundo encima. O lo coges tú sin dejar de pelear, o fallas. Después te enteras de que ella no lo había soltado del todo.
+- **Si fallas,** ella lo dice en alto y te da la mano. Se repite otra noche, sin que nadie se burle.
+- **Al acabar, en la fiesta, se te acercan tres con un encargo** (`final.md`): es aquí.
 
 ## Los rumores (escritos por Claude, por aprobar)
 
