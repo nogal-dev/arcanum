@@ -35,15 +35,19 @@
 
 Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos subes de rango y se abre el curso siguiente.
 
-| Curso | Formas y Elementos | Conjuros | Runas | Alquimia | Historia | Al acabar el curso |
-|---|---|---|---|---|---|---|
-| 1.º Bachiller | 2 niveles cada una, de lo que elijas | Uno nuevo | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | Otros 2 | Otro | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
-| 3.º Doctor | Otros 2 | Uno grande | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
-| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
+| Curso | Formas (dueño) | Elementos | Conjuros | Runas | Alquimia | Historia | Al acabar el curso |
+|---|---|---|---|---|---|---|---|
+| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | 2 niveles del que elijas | Uno nuevo | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Otros 2 | Otro | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | +1 en las otras seis derivadas | Otros 2 | Uno grande | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 4.º Catedrático | Un hechizo único | Otros 2 | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
+- **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
+  - **Por confirmar con el dueño:** que «un punto» sea un nivel entero.
+  - **Propuesta de Claude:** si aún no tienes abierta una forma, la clase te la abre. Hoy una derivada pide nivel 3 suyo y nivel 5 en las dos de las que sale; sin esto, el premio sería un nivel en algo que no puedes usar.
+  - **Falta pensar el único.** Que salga de lo que se enseña aquí: varias formas en un solo hechizo.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
-- **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
+- **En Elementos, por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
 - **Mago absoluto: el Cénit** (dueño, 30 de diciembre). Con los dos rangos al máximo todavía no lo eres: hace falta **el examen final, y te lo hace el Cénit anterior, Solenne.** Las seis pruebas del tirón, en su versión difícil, cuando quieras, con todo completado y pasada la batalla final. **No es solo un examen escrito.** Al aprobarlo, el Aro pasa a ti (`torres.md`).
   - **La parte práctica es un duelo con Solenne:** ver «El duelo», abajo.
 - **En la biblioteca, un par de libros sobre criaturas difíciles** (dueño): si te paras a buscarlos, aprendes de ellas.
