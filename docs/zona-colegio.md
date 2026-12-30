@@ -66,7 +66,7 @@ Los números, como en el dibujo:
 
 **Quitada la sala sin peso:** sin el hechizo, quien entrara se caería.
 
-**El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal.
+**El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal. **Es redonda, como un tapón,** y en su techo, debajo de un fresco, está la otra mitad del hechizo (dueño; `torres.md`, `zonas/aro-techo.jpg`).
 
 **Las clases y sus asignaturas** están en `colegio-clases.md`.
 

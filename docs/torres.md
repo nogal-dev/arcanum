@@ -58,18 +58,35 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 - **En el camino oscuro** ataca tu pueblo lejos de sus runas y sosteniendo el Aro a la vez: por eso se la puede vencer.
 - **Noctis** fue su mejor alumno, no su compañero: ella ya llevaba allí más de siglo y medio.
 
-### La misión: Que se sostenga solo (propuesta de Claude, por aprobar)
+### La misión: Que se sostenga solo (dueño, 30 de diciembre; `zonas/aro-techo.jpg`, `tools/planos/colegio_techo.py`)
 
-**Cuándo:** después de la batalla final y de aprobar el examen que te hace el Cénit (`colegio-clases.md`; `final.md`, «Después del final hay misiones de verdad»). Hasta entonces lo sostiene ella.
+**Dicho por el dueño** (cambia la propuesta anterior de Claude):
 
-1. **El primer día.** Lo levantas tú y las runas pasan a tu color. No puedes salir del Colegio: si te alejas, el Aro se inclina, se oyen platos en el comedor y vuelves corriendo. Dura poco, es para reírse. Solenne, que ha hecho la maleta, la deja en el suelo.
-2. **La idea sale de la capital.** Su círculo lleva siglos cerrado sin que nadie le dé maná, porque lo alimenta el agua del manantial (`final.md`). Hace falta algo que corra siempre, y en un colegio lo que corre siempre es la magia que se desperdicia.
-3. **Una pieza por asignatura,** cada una con su juego, ya difícil: Historia encuentra el trazo que falta; Elementos, cómo se equilibran los diez para que ninguno tire del Aro; Alquimia, la mezcla que rellena el trazo; Runas, grabarlo; Conjuros, probarlo en una maqueta del Aro; Formas, llenarlo por primera vez.
-4. **Soltar.** Suelta ella, sueltas tú. El Aro baja un palmo, y todo el Colegio contiene la respiración. Se queda.
+- **La casa del Gran Maestro es redonda, como un tapón,** en lo más alto del Aro.
+- **Su techo tiene un fresco enorme, y debajo está la segunda mitad del hechizo de abajo.** No se terminó porque el hermano se fue. Para ocultarla se pintó encima, y con los años quedó tapada del todo.
+- **Las dos mitades están en línea recta y enfrentadas,** una arriba y otra abajo: funcionando las dos, lo que hay en medio queda entero dentro del hechizo.
+- **Solenne se dio cuenta tras años en el puesto,** y desde entonces intenta recomponerla, pero no tiene todas las piezas.
+- **La terminas tú,** cuando ya eres Gran Maestro: conoces la historia de los hermanos y has visto en algún sitio la otra parte.
+- **Se enciende entre dos:** tú das maná a la de arriba y Solenne a la de abajo. El círculo se cierra, y el maná del edificio empieza a dar la vuelta, a reciclarse y a repartirse en los giros.
+
+**Detalles de Claude, por aprobar:**
+
+- **El fresco:** el cielo de noche y la fundadora, ella sola, levantando el Aro. Es la mentira oficial, pintada encima de la prueba. **Las estrellas no son las de verdad:** quien lo pintó fue tapando las runas, y donde había un cruce de trazos puso una estrella. Se puede notar desde la primera vez que subes.
+- **Dónde está el dibujo entero:** en la cueva del hermano, que también es redonda (`brazaletes.md`). Él lo acabó en su pared, para nadie. La ves en tercero sin saber qué es, y la puedes copiar en tu cuaderno (`cuaderno-dibujos.md`). Si no la copiaste, hay que volver.
+- **Por qué Solenne no podía sola:** le faltaban los trazos, y además hacen falta dos personas a la vez, cada una en una punta. Lo hicieron dos hermanos para dos hermanos.
+- **El día de los brazaletes,** cuando el Aro deja de pesarle un instante, se le desprende un trozo de pintura y debajo hay un trazo encendido. Así sabe que lo que has hecho tiene que ver con su techo, y te lo enseña.
+- **Cuándo:** después de ser el Cénit (`colegio-clases.md`), porque hasta entonces lo sostiene ella.
+
+**Pasos:**
+
+1. **El primer día.** Lo levantas tú y las runas pasan a tu color. Si te alejas, el Aro se inclina y vuelves corriendo. Dura poco, es para reírse.
+2. **El techo, visto de frente,** tumbado en la cama de Solenne: quitas la pintura que queda sin rascar la piedra, con lo aprendido en Alquimia.
+3. **Los trazos que faltan,** con el dibujo de la cueva al lado y el pulso de Runas.
+4. **Encenderlo.** Ella baja y tú te quedas. Desde arriba ves su luz venir. El Aro baja un palmo, todo el Colegio contiene la respiración, y se queda.
 5. **Ella se va a la isla,** y si vas con ella, sin su conjuro: con sus orejas y sus plumas.
 
-- **Es lo contrario del sótano y de Noctis:** ellos le quitan la magia a la gente; esto solo recoge la que se cae. Si no hay alumnos, se apaga: el Colegio se sostiene porque hay quien aprende.
-- **De noche** no hay clases, pero el aro está tumbado y casi no pide.
+- **De dónde sale el maná:** el que se escapa a los alumnos al practicar repone lo que se pierde en cada vuelta. Es lo contrario del sótano y de Noctis, que se lo quitan a la gente. Si no hay alumnos, se apaga.
+- **La capital hace lo mismo** con el agua de su manantial, que nadie tiene que empujar (`final.md`).
 - **Con la ciudad del viento:** si aún no la has resuelto, llevarla a ella abre el camino a la reconciliación. Si ya acabó de otra manera, va a cambiarlo, y se nota. Si murió en el camino oscuro, la isla se resuelve con sus tres finales, sin ella.
 
 ## El final del arco (el detalle, propuesta)
