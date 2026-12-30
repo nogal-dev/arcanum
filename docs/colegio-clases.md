@@ -37,9 +37,9 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 
 | Curso | Formas (dueño) | Elementos (dueño) | Conjuros (dueño) | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|---|
-| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas, grabarlas y una runa | Poción: ojos de gato | El brazalete de la que se quedó | Un compañero de clase va contigo |
+| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas, grabarlas y una runa | Poción: ojos de gato | El brazalete de la que se quedó | Tu mejor amigo de clase va contigo |
 | 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | Los versos rúnicos y otra runa | El gotero, un artefacto que bebe por ti | Géminis, y algo que no cuadra | La llave del laboratorio: las mejores pociones, a mitad |
-| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Dos: piel de corteza y fondo falso | El brazalete del que se fue | Tu tesis: un hechizo tuyo a mitad de maná |
+| 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Dos: piel de corteza y fondo falso | El brazalete del que se fue | Tu tesis, de un elemento y una forma: hechizos a mitad de maná |
 | 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Un artefacto: un conjuro listo para pelear | **La runa Relevo** | Inventas la tuya, mezclando dos, y dos frascos que se rellenan | La verdad sobre el Aro: el verso del daño y los dos brazaletes en uno | Tres alumnos tuyos se van a vivir a tu pueblo |
 
 - **Formas, curso a curso (dueño, 30 de diciembre):** ya no eliges; cada año toca un grupo. Primero las cuatro básicas de ataque; segundo, el escudo con muro, escudos giratorios, barrera y armadura; tercero, trampa, cadena, órbita, ola, haz y aura; cuarto, un hechizo único (`hechizos-unicos.md`). La invocación queda fuera: no es una derivada.
@@ -65,10 +65,10 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **Segundo, algo que no cuadra:** un grabado de la fundación con una persona y dos sombras. Lleva a la runa Géminis, que quiere decir «hermano». Al construirlo hay que sacarla del cofre del Risco de la Horca y ver cómo la consigue quien no va al Colegio.
   - **Tercero, el brazalete del que se fue.** La pista, en el diario de la parte cerrada de la biblioteca.
   - **Cuarto, la verdad:** alineas los dos brazaletes con los dos aros, lees el verso del daño (`versos-runicos.md`; pide Relevo, que se gana ese año en Runas) y los brazaletes se hacen uno.
-- **Al acabar cada curso (propuesta de Claude, por aprobar).** Las clases dan magia; el curso entero da gente y sitio. Lo de antes (la banda, tu nombre en la pared, dar la última clase) se queda como ceremonia, no como premio.
-  - **Primero, un compañero de clase va contigo.** Es uno de los de tu año, gratis, y eliges cuál: cada uno lleva un elemento básico distinto. Se le recoge en el Colegio, ocupa el sitio de quien contratas a los aventureros (uno cada vez) y sigue sus mismas reglas: si cae y lo dejas en el suelo, se muere, y su pupitre se queda vacío.
+- **Al acabar cada curso (aprobado por el dueño, 30 de diciembre, con sus cambios).** Las clases dan magia; el curso entero da gente y sitio. La banda, tu nombre en la pared y dar la última clase se quedan como ceremonia.
+  - **Primero, un compañero de clase:** tu mejor amigo, que eliges a lo largo del primer año, y que al graduaros se viene contigo gratis (`companeros-colegio.md`).
   - **Segundo, la llave del laboratorio.** Las pociones del alquimista, las mejores que hay, te las haces tú a mitad de precio.
-  - **Tercero, tu tesis.** Eliges un hechizo tuyo, con el nombre que le pusiste, y desde entonces gasta la mitad de maná. Se puede cambiar escribiendo otra. En los campos de práctica, los de primero lo intentan copiar.
+  - **Tercero, tu tesis (dueño).** No es de un hechizo, sino **de un elemento o de una forma, o de uno de cada** (se verá según lo fuerte que salga). Eso no se cambia nunca. Dentro de ello eliges un hechizo que gasta la mitad de maná, y ese sí lo cambias cuando quieras. Si son dos, no pueden caer en el mismo hechizo y dejarlo gratis. Propuesta de Claude: uno de cada.
   - **Cuarto, tres alumnos.** Das la última clase, la de tu tesis, y tres de los que la oyen se van a vivir a tu pueblo. Lo defienden cuando lo atacan, lanzando tu hechizo. Si aún no tienes pueblo, esperan en el Colegio.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
@@ -77,7 +77,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - **La parte práctica es un duelo con Solenne:** ver «El duelo», abajo.
 - **En la biblioteca, un par de libros sobre criaturas difíciles** (dueño): si te paras a buscarlos, aprendes de ellas.
 - **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
-- **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
+- **Compañeros de tu año,** siempre los mismos (`companeros-colegio.md`). Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
 
 ## El duelo (dueño, 30 de diciembre; `zonas/aro-duelo.jpg`, `tools/planos/colegio_duelo.py`)
 
