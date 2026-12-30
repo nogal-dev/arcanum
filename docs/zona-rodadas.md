@@ -55,6 +55,8 @@ Secundarias; la grande es la de la ciudad.
 
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
+**Dibujos aprobados** (dueño con el Cartógrafo, 30 de diciembre): urraca, tejón, hormiga león y caracol, dos diseños de cada una. Avisará cuando se puedan exportar.
+
 | Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
 |---|---|---|---|---|---|
 | Urraca de tuercas | Acero y orbe | 1 de largo, 1,6 con las alas abiertas | 45 | 11 | La chatarra, en grupos de tres o cuatro |
@@ -85,7 +87,7 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **Cómo se pelea:** sin tuerca no hace nada, y tiene que bajar a por ella. Ese es tu momento.
 - **Si le pegas con la tuerca en el pico, se muerde la lengua** (dueño, 30 de diciembre): se le cae y se queda aturdida un rato.
 - **La avispada** (dueño, 30 de diciembre; `enemigos-que-aprenden.md`): si la tuerca te da, rebota y le vuelve al pico. Propuesto: si la esquivas, cae detrás de ti y tiene que ir a por ella; si la paras con el escudo, cae a tus pies.
-- **Al pegarle suelta tres trozos de chapa** que conducen el rayo (dueño, 30 de diciembre; la regla, en `entorno.md`): uno gris y uno marrón de las alas y uno azul de la cola.
+- **Al pegarle suelta tres trozos de chapa** que conducen el rayo (dueño, 30 de diciembre; la regla, en `entorno.md`): uno gris y uno marrón de las alas y uno azul de la cola. Caen a una o dos casillas, y desde entonces se le ve el hueco.
 - **Posturas:** andando a saltitos, picoteando, volando con tuerca y sin ella, el lanzamiento. La tuerca, aparte. Dos o tres versiones, con las chapas en sitios distintos, porque van en grupo.
 
 ### Tejón de plancha
