@@ -24,7 +24,7 @@
 
 ## Se quedaron sin sitio
 
-Le gustaron al dueño, y ya no van en clase. Propuesta de Claude: como conjuros compuestos que se aprenden en libros sueltos por el mundo.
+Le gustaron al dueño, y ya no van en clase. **Pendientes:** quiere meterlos y ya buscará dónde (30 de diciembre). En Historia, no: no pegan.
 
 - **Barro** (charco y tierra): coge la forma de lo que aprietas en él. Con fuego se cuece y te quedas una copia: una llave, un sello. De un solo uso, y solo de cerraduras corrientes.
 - **Burbuja** (charco y viento): mete dentro algo y flota por encima del agua o de una sima. Con la brisa va hacia donde apuntas. Dentro no cabes tú.

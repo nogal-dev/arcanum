@@ -41,6 +41,6 @@
 | Mano, hermano, espejo, lejos | Mano de hermano en el espejo, y nada queda lejos | 10 % más de daño |
 | Voz, mano, huella, hermano (especial) | La voz y la mano dejan huella en el hermano | Si lanzas los cuatro en su orden, el último sale dos veces |
 
-- El de daño pide Relevo, que no se tiene hasta cuarto. El especial, también.
+- El de daño está repartido entre los dos aros del Colegio y los dos brazaletes (`brazaletes.md`), y pide Relevo, que no se tiene hasta cuarto. El especial, también.
 - Los números son de partida. Los signos del dibujo, provisionales.
 - **En inglés** la lectura se escribe aparte: lo que manda son las cuatro palabras y su orden.
