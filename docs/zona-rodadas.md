@@ -90,8 +90,9 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 ### Tejón de plancha
 - **Aspecto:** un tejón ancho y bajo, con su cara de rayas blancas y negras. Lleva a la espalda una plancha curva y oxidada, con remaches y un borde doblado, sujeta por los años que lleva durmiendo debajo. Uñas largas, llenas de tierra.
 - **Ataque:** se pone de pie, coge la plancha con las dos patas y la planta delante. Aguanta así dos segundos: lo que le tires de frente no le hace nada. Luego rasca el suelo 0,6 segundos y carga con ella: tres casillas en línea recta, y te empuja.
-- **Cómo se pelea:** por los lados o por detrás. El rayo pasa por el hierro y le da igual. Si le esquivas la carga, se queda a cuatro patas con la plancha encima de la cabeza, sin ver, un segundo y medio.
-- **Posturas:** a cuatro patas, de pie con la plancha delante, cargando, y con la plancha en la cabeza. La plancha, en pieza aparte.
+- **Cómo se pelea:** por los lados o por detrás. El rayo pasa por el hierro y le da igual. Si le esquivas la carga, cae de espaldas con la plancha en la cara, la empuja, rueda hasta quedar a cuatro patas, se mete debajo y se gira (aprobado por el dueño con el Cartógrafo, 30 de diciembre; sustituye al segundo y medio sin ver).
+- **Cuánto dura:** en el dibujo, unos 6 segundos desde que falla hasta que vuelve a encararte; la velocidad se ajusta al montarlo. Propuesta de Claude: unos 4, porque tiene poca vida y en 6 muere siempre a la primera. Se aceleran tramos enteros, sin saltarse fotogramas del giro.
+- **Posturas:** a cuatro patas, de pie con la plancha delante, cargando, y la caída entera hasta ponerse otra vez debajo. La plancha, en pieza aparte.
 
 ### Hormiga león de virutas
 - **Cambiada por el dueño el 30 de diciembre** (nos lo pasó el Cartógrafo; los números son de ejemplo y se ajustan al construirla).
