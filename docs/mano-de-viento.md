@@ -9,7 +9,7 @@
 - **Es el primer acercamiento a lanzar a dos manos,** más flojo que el de verdad, porque a la mano hay que prestarle atención y no puedes tenerla siempre.
 - **Se suma al de verdad** (`maestros.md`). Con los dos, lanzas con tus dos manos cuando quieras y la de viento pone un tercero a su ritmo. Da igual cuál aprendas antes.
 
-## Propuesta de Claude, por aprobar
+## En detalle (de Claude, aprobado por el dueño el mismo día; los números, por ajustar jugando)
 
 - **Coger:** cosas ligeras que veas, de una en una, hasta seis casillas: una llave, un papel, un sombrero. No mueve palancas ni lleva peso. **Si alguien te ve, es robar.**
 - **Cada ocho segundos.** El hechizo sale entero: lo flojo es que no decides cuándo.
