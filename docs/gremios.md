@@ -199,7 +199,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 **Cómo lo haría (propuesta):**
 - **Un solo sistema:** los fabricados y los encontrados van en el mismo cinturón, con las tres reglas de arriba.
 - **Los encontrados son únicos y raros,** no se pueden fabricar y cuentan de dónde salen. Los fabricados llevan tu corazón, así que cambian con tu elemento.
-- **Unos se usan y otros solo se llevan.** Los que se usan tienen su dirección de la cruceta; los que solo se llevan no gastan botón.
+- **Unos se usan y otros solo se llevan.** **Uno activo como mucho, y los demás, pasivos** (dueño, 30 de diciembre), tengas los ganchos que tengas. Si un día se viera muy limitante, se podría llevar más de uno, pero **siempre con la misma tecla:** un botón cambia cuál está puesto, y nunca se usan dos a la vez.
 - **Se empieza con un gancho** y los otros dos se ganan.
   - **Dónde** (dueño, 30 de diciembre): el segundo, con el cinturón del barquero, en la marea grande de la marisma; el tercero, **en lo alto del gremio de artífices** (hoy, con la obra de maestro).
   - **Los ganchos se ganan** con algo gordo de la historia. Nunca bolsillos sueltos repartidos por el mundo, como en Hollow Knight. Quien lo hace todo lleva más que quien no, y no pasa nada si algún día hay más de tres, pero nada de diez.
@@ -247,7 +247,7 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 ## Cuidado con
 
 - **La recolección en cantidad.** Si cada receta pide muchas cosas, se vuelve una lista de la compra. Uno o dos materiales por herramienta, cada uno con su historia.
-- **Los botones.** Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho. Para uno que se use en combate, como la campanilla de la marisma, mejor apretar el stick derecho, que también está libre: con la cruceta sueltas el de andar.
+- **Los botones** (de antes; manda la norma de uno activo, arriba). Propuesto en `capital-cloaca.md`: la cruceta del mando está libre en el juego, una dirección por gancho. Para uno que se use en combate, como la campanilla de la marisma, mejor apretar el stick derecho, que también está libre: con la cruceta sueltas el de andar.
 - **Repetir a los gremios de magia.** El Alba ya encarga capturar jefes de forajidos: los aventureros van a por bestias y sitios, no a por bandidos.
 - **El sigilo.** Las criaturas te notan solo por la distancia, no por si te ven, así que hoy no hay manera de esconderse. Lo estrena la noche de la cantera (`zona-cantera.md`), y los ladrones y asesinos van detrás. También les hacen falta los testigos, acordados y sin construir (`design-notes.md` §6), y poder atacar a gente corriente, que hoy no se puede.
 - **Los contratos repetidos.** Cada objetivo con su historia. Una lista de nombres que tachar aburre y no pesa.
