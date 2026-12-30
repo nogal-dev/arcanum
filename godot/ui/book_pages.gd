@@ -365,7 +365,7 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 	var m := Rules.mods_for(el, form)
 	var held := MagicData.HELD.has(form)
 	var base: Dictionary = MagicData.FORM_BASE[form]
-	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else null
+	var sig = MagicData.ORB_SIG.get(el) if form == "orb" else LanceData.KINDS.get(el) if form == "lance" else TrapData.KINDS.get(el) if form == "trap" else NovaData.KINDS.get(el) if form == "nova" else ChannelData.KINDS.get(el) if form == "channel" else ShieldData.KINDS.get(el) if form == "shield" else ChainData.KINDS.get(el) if form == "chain" else null
 	v.add_child(h3(T("What it does")))
 	var ed: String = T(MagicData.ELEMENTS[el].desc)
 	v.add_child(para(T(MagicData.FORMS[form].desc) + " " + T("Hits leave {status}: {desc}").format({"status": T(MagicData.ELEMENTS[el].status), "desc": ed.left(1).to_lower() + ed.substr(1)}), 15))
@@ -378,13 +378,14 @@ static func _does(v: VBoxContainer, el: String, form: String) -> void:
 		sp.add_child(rich(T(sig.desc), 15))
 		v.add_child(sp)
 	var worth: float = base.dmg * (1 + m.dmg)
-	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
+	var dmg := str(roundi(worth * (sig.dmg if sig and not form in ["nova", "lance", "channel", "shield", "chain"] else 1.0) * (1.3 if el == "earth" else 1.0) / (_held_tick(form, m.cdr) if held else 1.0)))
 	# (a nova or a lance may hit twice, or more or less hard: their data say how that is written)
 	if form in ["nova", "lance"] and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k))))
 	# (a channel, by the second)
 	if form == "channel" and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * k * (1.3 if el == "earth" else 1.0) / _held_tick(form, m.cdr)))))
 	# (a shield, in time and perfect; most do none)
 	if form == "shield" and sig: dmg = " / ".join(sig.dmg.map(func(k): return str(roundi(worth * ShieldData.HIT * k))))
+	if form == "chain" and sig: dmg = (" %s " % sig.get("sep", "")).join(sig.dmg.map(func(k): return str(roundi(worth * ChainData.HIT * k))))
 	var rows := [[T("Damage per second") if held else T("Damage per hit"), dmg],
 		[T("Mana"), T("{n} per second").format({"n": "%.1f" % (base.mana * maxf(.2, 1 + m.mana))}) if held else str(roundi(base.mana * maxf(.2, 1 + m.mana)))]]
 	if dmg == "": rows.pop_front()

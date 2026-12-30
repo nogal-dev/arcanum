@@ -791,10 +791,8 @@ Leech,Leech,Sanguijuela
 Each enemy the chain hits gives back 1 mana.,Each enemy the chain hits gives back 1 mana.,Cada enemigo que golpea la cadena te devuelve 1 de maná.
 The chain returns to its first target and feeds you mana.,The chain returns to its first target and feeds you mana.,La cadena vuelve a su primer objetivo y te alimenta de maná.
 Overcharge,Overcharge,Sobrecarga
-Each jump hits harder instead of weaker.,Each jump hits harder instead of weaker.,Cada salto golpea más fuerte en lugar de más débil.
 Storm chain,Storm chain,Cadena de tormenta
 Two more jumps.,Two more jumps.,Dos saltos más.
-"Two more jumps, each hitting harder than the last.","Two more jumps, each hitting harder than the last.","Dos saltos más, cada uno más fuerte que el anterior."
 Web,Web,Telaraña
 Chained enemies share 20% of the damage any of them takes.,Chained enemies share 20% of the damage any of them takes.,Los enemigos encadenados comparten el 20% del daño que recibe cualquiera de ellos.
 Static web,Static web,Telaraña estática
@@ -8704,7 +8702,6 @@ Wolf's Maw,Wolf's Maw,Boca del lobo
 "Point-blank it is a cannon shot. After that the jet pushes you backwards, faster and faster, and you steer by aiming. Turn on someone just before you crash and it fires again.","Point-blank it is a cannon shot. After that the jet pushes you backwards, faster and faster, and you steer by aiming. Turn on someone just before you crash and it fires again.","A bocajarro es un cañonazo. Después el chorro te empuja hacia atrás, cada vez más rápido, y te diriges apuntando. Gírate hacia alguien justo antes de chocar y vuelve a disparar."
 "A beam of light, and every flame on the ground adds its own on the same enemy.","A beam of light, and every flame on the ground adds its own on the same enemy.","Un rayo de luz, y cada llama que haya en el suelo suma el suyo sobre el mismo enemigo."
 "You pull at their shadow until it comes off, and it fights the one you are holding. As many as you can tear off.","You pull at their shadow until it comes off, and it fights the one you are holding. As many as you can tear off.","Tiras de su sombra hasta arrancársela, y la sombra pelea contra el que tienes sujeto. Tantas como puedas arrancar."
-"Light and darkness only have orbs, lances, novas and channels for now.","Light and darkness only have orbs, lances, novas and channels for now.","Luz y oscuridad solo tienen orbe, lanza, nova y canalización por ahora."
 "Solar Gaze","Solar Gaze","Mirada solar"
 "River Mouth","River Mouth","Desembocadura"
 "Raging Earth","Raging Earth","Tierra embravecida"
@@ -8730,7 +8727,6 @@ Wolf's Maw,Wolf's Maw,Boca del lobo
 "Bursts in a cloud and they lose sight of you for a second. A perfect block leaves your shape in the steam, and they attack it for three.","Bursts in a cloud and they lose sight of you for a second. A perfect block leaves your shape in the steam, and they attack it for three.","Estalla en una nube y te pierden de vista un segundo. Un bloqueo perfecto deja tu silueta en el vapor, y la atacan durante tres."
 "The blow goes back out as five rays; whoever is big or close catches several. It lights a flame at your side. A perfect block blinds everyone in front of it.","The blow goes back out as five rays; whoever is big or close catches several. It lights a flame at your side. A perfect block blinds everyone in front of it.","El golpe vuelve a salir en cinco rayos; quien es grande o está cerca recibe varios. Enciende una llama a tu lado. Un bloqueo perfecto ciega a todos los que tiene delante."
 "Your own shadow stands before you: it claws whoever strikes you and swallows what they throw. After a perfect block it goes after them, however far, and darkens their shadow twice.","Your own shadow stands before you: it claws whoever strikes you and swallows what they throw. After a perfect block it goes after them, however far, and darkens their shadow twice.","Tu propia sombra se planta delante de ti: araña a quien te golpea y se traga lo que te lanzan. Tras un bloqueo perfecto va a por quien haya sido, por lejos que esté, y le oscurece la sombra dos veces."
-"Light and darkness only have orbs, lances, novas, channels and shields for now.","Light and darkness only have orbs, lances, novas, channels and shields for now.","Luz y oscuridad solo tienen orbe, lanza, nova, canalización y escudo por ahora."
 "Vibration","Vibration","Vibración"
 "The controller shakes when you stop a blow.","The controller shakes when you stop a blow.","El mando vibra cuando paras un golpe."
 "Backfire","Backfire","Contrafuego"
@@ -8745,3 +8741,30 @@ Wolf's Maw,Wolf's Maw,Boca del lobo
 "Steam Curtain","Steam Curtain","Cortina de vapor"
 "Stained Glass","Stained Glass","Vidriera"
 "Guardian Shade","Guardian Shade","Sombra guardiana"
+"A spark runs from one to the next and leaves a lit fuse behind it. Where it ends it blows up, and harder the more it has jumped.","A spark runs from one to the next and leaves a lit fuse behind it. Where it ends it blows up, and harder the more it has jumped.","Una chispa corre de uno a otro y deja detrás una mecha encendida. Donde acaba, explota, y más fuerte cuanto más haya saltado."
+"A wave that strikes one and carries it into the next, and both into the third, until they are all in a heap. One by itself is swept away from you.","A wave that strikes one and carries it into the next, and both into the third, until they are all in a heap. One by itself is swept away from you.","Una ola que golpea a uno y lo arrastra hasta el siguiente, y a los dos hasta el tercero, y acaban todos en un montón. A uno solo se lo lleva lejos de ti."
+"A boulder that breaks in two with every blow: one, two, four. If there is only one enemy, both halves stay behind it for six seconds: something to throw it against.","A boulder that breaks in two with every blow: one, two, four. If there is only one enemy, both halves stay behind it for six seconds: something to throw it against.","Una roca que se parte en dos con cada golpe: una, dos, cuatro. Si solo hay un enemigo, las dos mitades se quedan seis segundos detrás de él: ya tienes contra qué lanzarlo."
+"A curved blade of air that comes back to your hand. Press again as it reaches you and it flies once more for nothing, up to three times.","A curved blade of air that comes back to your hand. Press again as it reaches you and it flies once more for nothing, up to three times.","Una hoja curva de aire que vuelve a tu mano. Pulsa otra vez cuando te llegue y saldrá de nuevo sin gastar maná, hasta tres veces."
+"The one that jumps the most: eight times, and it may come back to somebody it has already struck, three times at most. One by itself takes it all at once.","The one that jumps the most: eight times, and it may come back to somebody it has already struck, three times at most. One by itself takes it all at once.","La que más salta: ocho veces, y puede volver a quien ya ha golpeado, tres veces como mucho. Uno solo se lo lleva todo de golpe."
+"A real chain with barbs, that stays in them. Press again and you tear it out of all of them at once. Leave it three seconds and it comes away by itself, for half.","A real chain with barbs, that stays in them. Press again and you tear it out of all of them at once. Leave it three seconds and it comes away by itself, for half.","Una cadena de verdad, con púas, que se les queda clavada. Pulsa otra vez y se la arrancas a todos a la vez. Si la dejas tres segundos, se suelta sola y hace la mitad."
+"Ivy that takes hold of one and sucks it dry for five seconds. Whoever brushes against it catches it too, and if it dies, the ivy leaps to the two nearest.","Ivy that takes hold of one and sucks it dry for five seconds. Whoever brushes against it catches it too, and if it dies, the ivy leaps to the two nearest.","Una hiedra que se agarra a uno y lo seca durante cinco segundos. A quien lo roce se le pega también, y si muere, salta a los dos más cercanos."
+"The cold grows with each jump: each is slower than the last, and the final one freezes. One by itself is left very slow.","The cold grows with each jump: each is slower than the last, and the final one freezes. One by itself is left very slow.",El frío crece con cada salto: cada uno queda más lento que el anterior y el último se congela. Uno solo queda muy lento.
+"A mirage: each of them takes the next one for you, and its next blow is for that one. One by itself, or a master, strikes at the air.","A mirage: each of them takes the next one for you, and its next blow is for that one. One by itself, or a master, strikes at the air.","Un espejismo: cada uno toma al siguiente por ti, y su próximo golpe es para él. Uno solo, o un maestro, golpea el aire."
+"It swells them up with pressure for four seconds. Hit one with anything and it bursts, and sets off the rest.","It swells them up with pressure for four seconds. Hit one with anything and it bursts, and sets off the rest.","Los hincha de presión durante cuatro segundos. Dale a uno con lo que sea y revienta, y hace reventar a los demás."
+"Threads of light from where you stand to one enemy, and on to the next, that burn whoever crosses them. If they close a figure, all of it lights up.","Threads of light from where you stand to one enemy, and on to the next, that burn whoever crosses them. If they close a figure, all of it lights up.","Hilos de luz desde donde estás hasta un enemigo, y de ese al siguiente, que queman a quien los cruce. Si cierran una figura, se enciende entera."
+"Ties their shadows together for four seconds: whatever you do to one, the others feel a third of it. One by itself is tied to its own shadow, which rises against it.","Ties their shadows together for four seconds: whatever you do to one, the others feel a third of it. One by itself is tied to its own shadow, which rises against it.","Ata sus sombras durante cuatro segundos: lo que le hagas a uno, los demás lo sienten en un tercio. Uno solo queda atado a su propia sombra, que se levanta contra él."
+Live Fuse,Live Fuse,Mecha viva
+Mother Rock,Mother Rock,Roca madre
+Half Moon,Half Moon,Media luna
+Chain Lightning,Chain Lightning,Cadena de relámpagos
+Forged Links,Forged Links,Eslabones forjados
+Travelling Ivy,Travelling Ivy,Hiedra viajera
+Wintry Kiss,Wintry Kiss,Beso invernal
+Mirage,Mirage,Espejismo
+Boiling Point,Boiling Point,Punto de ebullición
+Constellation,Constellation,Constelación
+Shared Fate,Shared Fate,Destino compartido
+Waterlogged,Waterlogged,Lastre
+"Light and darkness only have orbs, lances, novas, channels, shields and chains for now.","Light and darkness only have orbs, lances, novas, channels, shields and chains for now.","Luz y oscuridad solo tienen orbe, lanza, nova, canalización, escudo y cadena por ahora."
+Each jump hits 15% harder than the one before.,Each jump hits 15% harder than the one before.,Cada salto golpea un 15 % más fuerte que el anterior.
+"Two more jumps, each hitting 15% harder than the last.","Two more jumps, each hitting 15% harder than the last.","Dos saltos más, y cada uno golpea un 15 % más fuerte que el anterior."

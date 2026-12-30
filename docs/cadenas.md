@@ -1,12 +1,20 @@
 # Las cadenas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** Los nombres, también, abajo.
+**Aprobadas por el dueño y montadas las doce en la v0.183** (`world/chains.gd`, `chain_fx.gd`, cifras en `data/chain_data.gd`).
+
+**Lo que se decidió al montarlas (Claude):**
+- Las dos piedras de la tierra cortan el paso, pero no los hechizos.
+- La ola arrastra la mitad a los fuertes, y a los jefes no los mueve.
+- Solo hay una hiedra por enemigo.
+- Lo que no es una criatura (un incendio, una cuña, un artilugio) recibe una cadena normal, sin nada de esto.
+- Para recoger el viento o arrancar el acero hay que volver a pulsar: dejar el botón apretado no vale.
+- Las maestrías que hablan de saltos (Bifurcación, Regreso, Golpe doble) hacen en cada elemento lo más parecido que tiene sentido. Regreso no hace nada en la de viento, que ya vuelve. Quedan por repasar con las demás.
 
 ![Boceto](cadenas.png)
 
-## Cómo es hoy
+## Cómo era
 
-Da al enemigo más cercano a donde apuntas y salta a otros dos, cada vez un poco más floja (100, 85, 72). Los diez elementos hacen lo mismo con otro color. Cuesta 12 de maná y vuelve en algo más de un segundo.
+Daba al enemigo más cercano a donde apuntas y salta a otros dos, cada vez un poco más floja (100, 85, 72). Los diez elementos hacen lo mismo con otro color. Cuesta 12 de maná y vuelve en algo más de un segundo.
 
 ## La idea
 
@@ -59,13 +67,13 @@ Elegidos por el dueño el 28 de diciembre.
 | Tierra | Roca madre | Mother Rock |
 | Viento | Media luna | Half Moon |
 | Relámpago | Cadena de relámpagos | Chain Lightning |
-| Acero | Eslabones de acero | Steel Links |
+| Acero | Eslabones forjados | Forged Links |
 | Planta | Hiedra viajera | Travelling Ivy |
-| Escarcha | Beso del invierno | Winter's Kiss |
+| Escarcha | Beso invernal | Wintry Kiss |
 | Arena | Espejismo | Mirage |
 | Vapor | Punto de ebullición | Boiling Point |
 
 - **Resaca** vale por los dos sentidos (dueño): el mar que arrastra, y cómo acaban ellos, amontonados y dando tumbos.
-- **Al montarla, cambiar una mejora de agua** que ya se llama Resaca (Undertow; los empapados van un 25 % más lentos). Propuesta: **Lastre** (Waterlogged).
+- La mejora de agua que se llamaba Resaca (los empapados van un 25 % más lentos) se llama **Lastre** (Waterlogged) desde la v0.183.
 - **Roca madre** también va con doble sentido: es la roca que hay bajo el suelo, y aquí la piedra grande de la que salen las pequeñas. Va por el aire y se parte al dar; no rueda.
 - **Media luna:** el bumerán es una hoja curva de viento que gira.

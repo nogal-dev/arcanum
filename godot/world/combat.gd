@@ -131,7 +131,7 @@ static func speed_factor(e: Body, by_player_milestones: bool) -> float:
 	if e.held > 0: f *= .25
 	if e.has_meta("paced"): f *= Channels.pace(e)
 	if e.st.frost > 0: f *= 1 - minf(.8, (.4 if by_player_milestones and M("frost", "Chill") else .25) * e.mag.frost)
-	if e.st.water > 0 and by_player_milestones and M("water", "Undertow"): f *= .75
+	if e.st.water > 0 and by_player_milestones and M("water", "Waterlogged"): f *= .75
 	if e.st.earth > 0 and by_player_milestones and M("earth", "Anchor"): f *= .6
 	# Sand holds: 40% slower (60% with Quicksand), but only 20% on you, like other statuses that hit you softer.
 	if e.st.sand > 0: f *= 1 - minf(.8, (.2 if e.team == "player" else .6 if by_player_milestones and M("sand", "Quicksand") else .4) * e.mag.sand)
@@ -457,6 +457,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	Cage.struck(e, el)
 	if not Run.NOVAS.is_empty(): Novas.struck(e, opts)
 	if e.has_meta("upheld"): OrbWays.struck(e, opts)
+	if e.has_meta("boil"): Chains.struck(e)
 	e.angry = Run.time      # (who fights beside you is safe from it for a while)
 	# (the Archivist, under the water, v0.94)
 	if ArchiveMaster.shrugs(e, el): return
@@ -520,6 +521,7 @@ static func hit_enemy(e: Enemy, base: float, el: String, mods: Dictionary, opts 
 	var was_staggered: bool = e.st.earth > 0
 	var was_burning: bool = e.st.fire > 0
 	var done := deal(e, d, TIER_INK[mini(ct, TIER_INK.size() - 1)] if crit else C(el), true, true, ct)
+	if not Run.LINKS.is_empty(): Chains.felt(e, done)
 	if crash:
 		Run.txt(e.x, e.y - 30, "Crash", C("water"), true)
 		Run.ring(e.x, e.y, 64, C("water"), .4)

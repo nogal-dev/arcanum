@@ -286,6 +286,7 @@ static func update(dt: float, zone: Zone) -> void:
 		var Q: Body = P if Mates.list.is_empty() and e.after == null else Mates.prey(e)
 		if not Run.SHADES.is_empty() and e.after == null: Q = Umbra.bait(e, Q)
 		if not Shields.decoy.is_empty() and e.after == null: Q = Shields.bait(e, Q)
+		if e.has_meta("mirage"): Q = Chains.bait(e, Q)
 		var dv := Vector2(Q.x - e.x, Q.y - e.y)
 		var d := dv.length()
 		if d == 0: d = 1
@@ -382,6 +383,7 @@ static func update(dt: float, zone: Zone) -> void:
 						if Storeys.on(): lists[i][k].storey = e.storey
 						if i < 2: lists[i][k].lv = lv
 						Natures.shorten(e, lists[i][k])
+				if e.has_meta("mirage"): Chains.misled(e, lists, had)
 				OrbWays.astray(e, lists, had)
 				e.nat.shrink = -9.0
 				e.cd = a.cd * (.8 if e.tier == "boss" else .9) * (.85 + Run.rand() * .3)

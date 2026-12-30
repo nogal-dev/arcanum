@@ -28,7 +28,7 @@ Regla general, idea del dueño (27 de diciembre). No está construida, salvo lo 
 
 - **De cualquier enemigo hecho de metal saltan trozos al pegarle.** Se quedan en el suelo de 6 a 8 segundos, se pisan sin chocar y **el rayo salta por ellos y llega más lejos.** Había pocos conductores.
 
-**Cómo salta hoy el rayo** (mirado en el código): la cadena, 3,3 casillas entre salto y salto y tres enemigos (hasta seis con maestría), cada uno al 85 % del anterior; el orbe, un solo salto de 4,2 casillas al 60 %; de hierro a hierro por naturaleza, 3,1 casillas y dos enemigos. Nada del suelo conduce todavía. La lanza de rayo ya manda al que queda suelto contra las cuchillas clavadas.
+**Cómo salta hoy el rayo** (mirado en el código): la cadena (desde la v0.183), 3,3 casillas entre salto y salto, ocho saltos de 45 y tres como mucho al mismo; el orbe, un solo salto de 4,2 casillas al 60 %; de hierro a hierro por naturaleza, 3,1 casillas y dos enemigos. Nada del suelo conduce todavía. La lanza de rayo ya manda al que queda suelto contra las cuchillas clavadas.
 
 **Aprobado por el dueño** (30 de diciembre, con el Cartógrafo):
 

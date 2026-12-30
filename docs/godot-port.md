@@ -547,6 +547,9 @@ v0.181: the twelve channels (`world/channels.gd`, `channel_fx.gd`, `data/channel
 
 v0.182: the twelve shields (`world/shields.gd`, `shield_fx.gd`, `data/shield_data.gd`). `Run.shield` is as it was, and `Combat.blocked` still decides whether a block is perfect and what it teaches; it now also takes where the blow came from (`{x, y, dmg, by}`, and `vx` if it was thrown) and hands it to `Shields.block`. A new attack that a shield can stop must pass it, or the shield has nobody to answer. No longer the same as the browser's: `parity.mjs` with a shield will differ.
 
+v0.183: the twelve chains (`world/chains.gd`, `chain_fx.gd`, `data/chain_data.gd`). `Spells._chain` only opens one, and everything else unfolds in `Run.LINKS`. `Chains.button` gets each fresh press of a slot before casting. No longer the same as the browser's: `parity.mjs` with a chain will differ.
+
+
 
 
 

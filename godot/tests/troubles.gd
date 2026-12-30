@@ -159,7 +159,7 @@ func _marks() -> void:
 	# every element has its marks on the house, over the states the fire leaves (fire itself is the scorch)
 	var missing := []
 	for el in MagicData.ELEMENTS:
-		if el != "fire" and TroubleArt.mark("farmfire", "intact", el, 1, "base", "e") == null: missing.append(el)
+		if el != "fire" and not el in MagicData.LATE and TroubleArt.mark("farmfire", "intact", el, 1, "base", "e") == null: missing.append(el)
 	t.check(missing.is_empty(), "the Cartographer's marks for all ten elements (missing: %s)" % ", ".join(missing))
 	t.check(TroubleArt.mark("farmfire", "scorch", "plant", .5, "base") != TroubleArt.mark("farmfire", "scorch", "plant", 1, "base"), "marks grow with what the element did")
 	await t.from_save("fire")

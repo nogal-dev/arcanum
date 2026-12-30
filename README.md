@@ -218,6 +218,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The twelve shields (v0.182).** A shield used to stop a blow and little else. Now each element does something to whoever strikes it, and a block at the last moment does a great deal more. Fire bursts in their face. Water swallows what they throw and hurls it all where you aim. Earth is a slab that topples onto them. Wind lets them run past you, or takes them round you and throws them away. Lightning answers however far they are; steel leaves them open and your next spell sharp. Brambles hold them and heal you, ice freezes them, and sand stays circling you for the next blow. Steam leaves your shape behind for them to fight. Light sends the blow back as five coloured rays, and in the dark it is your own shadow that stands up in front of you. A perfect block rings, a note higher each time in a row.
 
+**The twelve chains (v0.183).** A chain used to be the same hit three times over. Now what matters is what goes from one enemy to the next. A fuse that burns and blows up at the end, a wave that sweeps them into a heap, a boulder that splits with every blow, a blade of air that you catch and throw again. Lightning jumps eight times. Steel stays hooked in them until you tear it out. Ivy travels by itself, cold grows until the last one freezes, and a mirage makes each take the next for you. Steam swells them until one bursts and sets off the others. Light draws figures between them, and darkness ties their shadows, so that what you do to one the others feel. Each also does something of its own when there is only one enemy.
+
+
 
 
 

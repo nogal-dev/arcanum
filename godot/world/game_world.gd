@@ -261,6 +261,9 @@ func _physics_process(dt: float) -> void:
 	player.step(dt, false if walked or (Grip.busy() and not Grip.delicate()) else t.get("run", Controls.run_down(player.move != Vector2.ZERO)), false if walked or away else t.get("dash", Input.is_action_pressed("dash")))
 
 	# casting: one action per slot; held forms run while their button is down
+	var out := [false, false, false, false]      # (a chain already out answers to its own key: caught, or torn off)
+	if not Conjure.is_open() and not Run.eat_click:
+		for i in 4: out[i] = Save.d.slots[i].form == "chain" and Chains.button(i, slots[i])
 	var unbroken := 1.0
 	for i in 4:
 		if Run.chan[i].on and Save.d.slots[i].form == "channel" and Rules.mile("channel", "Unbroken"): unbroken = 1.3
@@ -288,7 +291,7 @@ func _physics_process(dt: float) -> void:
 			if f != null and MagicData.HELD.has(f):
 				if down: Spells.hold_slot(i, dt, a.x, a.y)
 				else: Spells.release(i)
-			elif down: Spells.cast_slot(i, a.x, a.y)
+			elif down and not out[i]: Spells.cast_slot(i, a.x, a.y)
 
 	Spells.update_spells(dt)
 	_hazards(dt)

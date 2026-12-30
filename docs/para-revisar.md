@@ -2,6 +2,22 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.183: las doce cadenas
+
+**Qué trae:** cada cadena pasa de un enemigo a otro a su manera, y todas hacen algo distinto si solo hay uno. Luz y oscuridad, desde el panel F1.
+
+**Lo que decidí yo:**
+- Las dos piedras de la tierra cortan el paso, pero no los hechizos.
+- La ola arrastra la mitad a los fuertes, y a los jefes no los mueve.
+- Solo hay una hiedra por enemigo.
+- Hay que volver a pulsar para recoger el viento o arrancar el acero.
+
+**Por probar jugando:**
+- Si da tiempo a recoger la hoja de viento en mitad de una pelea.
+- Si los tres segundos del acero antes de soltarse solo son pocos o muchos.
+- La oscuridad con un golpe muy fuerte: los demás sienten el 30 %.
+- El rayo contra dos o tres enemigos, que es donde más daño hace.
+
 ## v0.182: los doce escudos
 
 **Qué trae:** cada escudo le hace algo distinto a quien te golpea, y mucho más si el bloqueo es perfecto. Luz y oscuridad, desde el panel F1.

@@ -25,6 +25,7 @@ static func check(e: Enemy, shove: Vector2) -> void:
 		if way.dot(e.get_slide_collision(i).get_normal()) < -.35:
 			var into := e.get_slide_collision(i).get_collider()
 			blow(e, h[1], into if into != null and into.has_meta("edge") else null)
+			if into != null and into.has_meta("boulder"): Chains.broke(into)
 			e.kx *= .1
 			e.ky *= .1
 			e.remove_meta("hurled")

@@ -32,7 +32,7 @@ Para llevar la cuenta: ponerlo al día cada vez que una forma avance. Dieciséis
 | Forma | De qué sale | Efectos | Nombres | Montada |
 |---|---|---|---|---|
 | Trampa | Orbe + nova | Sí (`trampas.md`) | Sí | Sí (v0.162) |
-| Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | No |
+| Cadena | Orbe + lanza | Sí (`cadenas.md`) | Sí | Sí (v0.183) |
 | Órbita | Orbe + canalización | Sí (`orbitas.md`) | Sí | No |
 | Ola | Lanza + nova | Sí (`olas.md`) | Sí | No |
 | Haz (antes «rayo») | Lanza + canalización | Sí (`haces.md`) | Sí | No |

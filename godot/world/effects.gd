@@ -76,6 +76,7 @@ func _ground() -> void:
 	for w in Run.LANCES: LanceFX.ground(fx, w, t_now)
 	for w in Run.CHANS: ChannelFX.ground(fx, w, t_now)
 	ShieldFX.ground(fx, t_now)
+	ChainFX.ground(fx, t_now)
 	for z in Run.ZN:
 		if not _on_view(z): continue
 		var fade := clampf(minf(z.t / .15, (z.life - z.t) / .4), 0, 1)
@@ -165,6 +166,7 @@ func _air() -> void:
 	for w in Run.LANCES: LanceFX.top(fx, w, Run.time)
 	for w in Run.CHANS: ChannelFX.top(fx, w, Run.time)
 	ShieldFX.top(fx, Run.time)
+	ChainFX.top(fx, Run.time)
 	fx.lines(LateFX.top.bind(fx, Run.time))
 	fx.lines(Poison.draw.bind(fx))
 	fx.lines(ChannelFX.cracks.bind(fx))

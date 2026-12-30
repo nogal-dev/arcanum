@@ -450,12 +450,35 @@ class Shapes extends Node2D:
 			_flat.shader.code = "shader_type canvas_item;\nvarying vec4 ink;\nvoid vertex() { ink = COLOR; }\nvoid fragment() { COLOR = vec4(ink.rgb, ink.a * smoothstep(.3, .6, texture(TEXTURE, UV).a)); }"
 		n.material = _flat
 		n.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+		if standing:
+			n._sandy = Node2D.new()
+			var m := ShaderMaterial.new()
+			m.shader = Shader.new()
+			# (a picture in sand: its own lines and shapes, in four tones)
+			m.shader.code = """shader_type canvas_item;
+varying vec4 ink;
+void vertex() { ink = COLOR; }
+void fragment() {
+	vec4 q = texture(TEXTURE, UV);
+	float v = dot(q.rgb, vec3(.3, .5, .2)) / max(q.a, .01);
+	vec3 c = mix(vec3(.42, .28, .12), vec3(.72, .54, .28), smoothstep(.13, .19, v));
+	c = mix(c, vec3(.9, .77, .53), smoothstep(.29, .34, v));
+	c = mix(c, vec3(.99, .92, .75), smoothstep(.62, .68, v));
+	COLOR = vec4(c, ink.a * q.a);
+}"""
+			n._sandy.material = m
+			n._sandy.texture_filter = CanvasItem.TEXTURE_FILTER_LINEAR_WITH_MIPMAPS
+			n._sandy.draw.connect(n._mirages)
+			n.add_child(n._sandy)
 		return n
 
+	var _sandy: Node2D
 	var _any := false
 	func _process(_dt: float) -> void:
-		var some: bool = not Run.SHADES.is_empty() or not Shields.decoy.is_empty() or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
-		if some or _any: queue_redraw()
+		var some: bool = not Run.SHADES.is_empty() or not Shields.decoy.is_empty() or Run.LINKS.any(func(w): return w.el == "sand") or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
+		if some or _any:
+			queue_redraw()
+			if _sandy: _sandy.queue_redraw()
 		_any = some
 
 	func _one(pic: Array, x: Transform2D, c: Color) -> void:
@@ -502,6 +525,30 @@ class Shapes extends Node2D:
 		_one(d.pic, at, Color("#ead3ce", a))
 		_one(d.pic, Transform2D(0, Vector2(-1, -1.5)) * at.scaled_local(Vector2.ONE * .84), Color("#f8ebe8", a))
 		_one(d.pic, Transform2D(0, Vector2(-2.5, -3)) * at.scaled_local(Vector2.ONE * .5), Color("#ffffff", a))
+
+	## You, made of sand: laid over whoever another takes for you, or by itself (ChainFX).
+	func _mirages() -> void:
+		for w in Run.LINKS:
+			if w.el != "sand": continue
+			for q in w.s.get("pairs", []):
+				var m: Dictionary = q[1]
+				if m.body != null and is_instance_valid(m.body): m.p = m.body.position
+				elif m.body == null and is_instance_valid(m.on) and m.on.hp > 0: m.p = m.on.position
+				if is_instance_valid(q[0]): m.look = m.p.angle_to_point(q[0].position)
+				var pic := Shields.yours("cast1")
+				var come := smoothstep(0, .3, Run.time - m.from)
+				var gone := clampf((Run.time - m.gone) / .45, 0, 1) if m.has("gone") else 0.0
+				var a := come * (1 - gone)
+				if a <= .02: continue
+				# (it ripples, as hot air does, and at the end runs away along the ground)
+				var wave := Vector2(1 + .035 * sin(Run.time * 7 + w.seed), 1 - .035 * sin(Run.time * 7 + w.seed)) * Vector2(1 + gone * .5, 1 - gone * .3)
+				var at := Transform2D(m.get("look", 0.0), wave, .05 * sin(Run.time * 4.3 + w.seed), m.p)
+				for q2 in pic:
+					_sandy.draw_set_transform_matrix(at * q2.x)
+					# (and who it hides shows through it now and then)
+					var c := Color(1, 1, 1, a * (.86 - .1 * sin(Run.time * 3.1 + w.seed)))
+					if q2.from.has_area(): _sandy.draw_texture_rect_region(q2.t, q2.r, q2.from, c)
+					else: _sandy.draw_texture_rect(q2.t, q2.r, false, c)
 
 	func _draw() -> void:
 		if up:

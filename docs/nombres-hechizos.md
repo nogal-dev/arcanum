@@ -137,7 +137,7 @@ Efectos en `trampas.md`, ya en el juego (v0.162). Aprobados el 28 de diciembre, 
 
 ### Cadena: salta de un enemigo a otro
 
-Efectos en `cadenas.md`. Elegidos el 28 de diciembre, sin montar. «Resaca» obliga a cambiar el nombre de una mejora de agua.
+Efectos en `cadenas.md`. Elegidos el 28 de diciembre; montadas en la v0.183. La mejora de agua que se llamaba «Resaca» es ahora «Lastre».
 
 | Elemento | Español | Inglés |
 |---|---|---|

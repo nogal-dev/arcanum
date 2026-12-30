@@ -102,6 +102,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	Run.gem_el = el
 	Run.cast_on_book(form, i)
 	var mods := _mods_of_slot(i, el, form)
+	mods.slot = i
 	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
 	# A cast-level milestone runs if it is the spell's own element, or one its infusion carries.
 	var em := func(x: String, n: String) -> bool: return carried(el, mods, x, n)
@@ -452,60 +453,7 @@ static func _nova_cast(el: String, base: float, mods: Dictionary) -> void:
 	if M("nova", "Echo"): Run.after(NovaData.KINDS[el].again, func(): nova(el, base, mods, .5))
 
 
-static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
-	var P := Run.P
-	var seek: bool = mods.get("runes", []).has("seeking")
-	var cur := Run.nearest_enemy(tx, ty, 240 if seek else 160)
-	if cur == null: cur = Run.nearest_enemy(P.x, P.y, 320)
-	if cur == null: return
-	var jumps := 3 + (1 if M("chain", "Arc") else 0) + (2 if M("chain", "Storm chain") else 0)
-	var reach: float = 160 * (1 + mods.range) * (1.4 if M("chain", "Long arc") else 1.0) * (RuneData.SEEK_REACH if seek else 1.0)
-	var stp := 1.15 if M("chain", "Overcharge") else .85
-	var first := cur
-	var id := web_id
-	web_id += 1
-	var s := {"done": [], "k": 1.0, "prev": cur, "j": 1}
-	var strike := func(from: Vector2, e: Enemy, k: float):
-		Run.line(from.x, from.y, e.x, e.y, C(el), 3)
-		Combat.hit_enemy(e, base * k, el, mods, {"form": "chain"})
-		s.done.append(e)
-		if M("chain", "Web"):
-			e.web = 3
-			e.web_id = id
-		if M("chain", "Static web"): Combat.stun_e(e, .3)
-		if M("chain", "Leech"): P.mana = minf(P.max_mana, P.mana + 1)
-	strike.call(P.position, cur, 1.0)
-	if M("chain", "Double strike"):
-		Run.after(.12, func():
-			if first.hp > 0:
-				Run.line(P.x, P.y, first.x, first.y, C(el), 3)
-				Combat.hit_enemy(first, base, el, mods, {"form": "chain", "no_proc": true}))
-	# each jump takes a moment, shorter with spell speed
-	var delay: float = MagicData.TRAVEL.chainJump / (1 + mods.speed)
-	var back := func():
-		var prev: Enemy = s.prev
-		if M("chain", "Return") and prev != first and first.hp > 0:
-			Run.line(prev.x, prev.y, first.x, first.y, C(el), 3)
-			Combat.hit_enemy(first, base * s.k, el, mods, {"form": "chain", "no_proc": true})
-		var last: Enemy = s.prev
-		if is_instance_valid(last):
-			trail(el, mods, last.x, last.y)
-			step_by(mods, last)
-		s.clear()
-	s.jump = func():
-		if s.j >= jumps: return back.call()
-		var prev: Enemy = s.prev
-		var next := Run.nearest_enemy(prev.x, prev.y, reach, s.done)
-		if next == null: return back.call()
-		s.k *= stp
-		strike.call(prev.position, next, s.k)
-		if s.j == 1 and M("chain", "Fork"):
-			var f := Run.nearest_enemy(prev.x, prev.y, reach, s.done)
-			if f: strike.call(prev.position, f, s.k)
-		s.prev = next
-		s.j += 1
-		Run.after(delay, s.jump)
-	Run.after(delay, s.jump)
+static func _chain(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void: Chains.open(el, base, mods, Vector2(tx, ty))
 
 
 static func _trap(el: String, base: float, mods: Dictionary, tx: float, ty: float) -> void:
@@ -1045,6 +993,7 @@ static func update_spells(dt: float) -> void:
 	Lances.update(dt)
 	Channels.update(dt)
 	Shields.update(dt)
+	Chains.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:
