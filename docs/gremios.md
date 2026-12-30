@@ -201,6 +201,8 @@ El gremio que ya estaba en la propuesta de los talleres (`capital-talleres.md`) 
 - **Los encontrados son únicos y raros,** no se pueden fabricar y cuentan de dónde salen. Los fabricados llevan tu corazón, así que cambian con tu elemento.
 - **Unos se usan y otros solo se llevan.** Los que se usan tienen su dirección de la cruceta; los que solo se llevan no gastan botón.
 - **Se empieza con un gancho** y los otros dos se ganan.
+  - **Dónde** (dueño, 30 de diciembre): el segundo, con el cinturón del barquero, en la marea grande de la marisma; el tercero, **en lo alto del gremio de artífices** (hoy, con la obra de maestro).
+  - **Los ganchos se ganan** con algo gordo de la historia. Nunca bolsillos sueltos repartidos por el mundo, como en Hollow Knight. Quien lo hace todo lleva más que quien no, y no pasa nada si algún día hay más de tres, pero nada de diez.
 - Los cofres siguen dando runas, que son para los hechizos. Los artefactos son para ti.
 
 **Ideas de herramientas**
