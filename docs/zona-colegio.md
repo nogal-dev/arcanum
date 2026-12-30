@@ -41,7 +41,7 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 - **El de dentro no está enganchado a nada.** Lo mueve la magia del Gran Maestro, y por eso gira.
 - **Debajo hay un círculo de runas grabado en el suelo,** que amplifica su poder y le ayuda a sostener el hechizo. Hay más conjuros grabados así.
 - **Encajan al centímetro.** Cuando los dos quedan en el mismo plano, no hay hueco entre ellos: lo justo para que no se toquen.
-- **Es la aguja de un reloj:** el de dentro da una vuelta al día. A mediodía y a medianoche los dos se alinean.
+- **Es la aguja de un reloj:** el de dentro gira despacio mientras es de día. A mediodía los dos se alinean, y de noche se tumba (más abajo).
 - **Para cargar un conjuro, el de dentro se acelera** hasta parecer una esfera, y la energía se junta en el centro. Si gira deprisa, algo pasa, y lo ve toda la capital.
 
 **Por dentro** (idea del dueño, 30 de diciembre; `zonas/aro-dentro.jpg`, `tools/planos/colegio_aro_dentro.py`):
@@ -57,15 +57,31 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 
 El dueño quiere ahí dormitorios, comedor, sala de reuniones, y salas especiales como un laboratorio. En `zonas/aro-vida.jpg` (`tools/planos/colegio_aro_vida.py`). Su pasillo va por el lado de fuera, pegado al del otro aro, y las habitaciones dan al hueco:
 
-1. **Comedor,** grande, abajo en el centro y simétrico hacia los dos lados (dueño); todos los rangos juntos. 2. **Cocina,** pegada a un lado (dueño). 3. **Enfermería,** pegada al 4. **Laboratorio.** 5. **Sala sin peso,** la única a la que no llega el hechizo: todo flota. 6. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 7. **Casa del Gran Maestro.** 8. **Habitaciones de los maestros.** 9. **Biblioteca,** con una parte cerrada. 10. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 11. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 12. **Sala común,** al otro lado del comedor (propuesta: se acaba de comer y se pasa al fuego).
+1. **Comedor,** grande, abajo en el centro y simétrico hacia los dos lados (dueño); todos los rangos juntos. 2. **Cocina,** pegada a un lado (dueño). 3. **Enfermería,** pegada al 4. **Laboratorio.** 5. **Taller de runas,** donde se graban las de tus hechizos (en el juego lo enseña Brannoc, en la torre). 6. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 7. **Habitaciones de los maestros.** 8. **Biblioteca,** con una parte cerrada. 9. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 10. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 11. **Sala común,** al otro lado del comedor (le parece perfecto).
+
+Al dueño le valen los demás; el taller de runas es nuevo y está por ver. **Quitada la sala sin peso:** sin el hechizo, quien entrara se caería.
+
+**El Gran Maestro no vive en el aro que gira** (dueño): vive en lo más alto del otro, encima del cónclave, en una casa derecha y con la gravedad normal.
+
+### De noche se tumba (idea del dueño, 30 de diciembre; `zonas/aro-noche.gif`)
+
+**Cuando el colegio duerme, el aro de dentro se tumba** y queda horizontal, perpendicular al otro. Así el Gran Maestro no tiene que concentrarse en el hechizo, recupera maná y duerme a gusto. Solo está de pie de día, mientras hay movimiento.
+
+**Lo que sale de ahí** (de Claude, sin aprobar):
+
+- **Tumbado, el suelo de las habitaciones queda abajo de verdad.** No hace falta girarle la gravedad a nadie: por eso descansa. Las runas solo tienen que sostenerlo en el aire.
+- **El techo de cristal mira al cielo:** todos duermen bajo las estrellas.
+- **Desde arriba, que es como se juega, de noche se ve el aro entero,** con sus habitaciones encendidas, flotando sobre el patio.
+- **De noche se pasa de un aro al otro por los dos lados,** a media altura, que es donde se tocan. Uno cae en los dormitorios y el otro junto a la enfermería. Abajo no hay paso.
+- **El hechizo del aro de fuera** está grabado en la piedra y aguanta solo, porque ese no se mueve. Si no, de noche se caerían las mesas de las clases.
+- **Si una noche no se tumba,** es que el Gran Maestro no duerme.
 
 **La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. Sin dibujar todavía. Por ver con él: dónde quedan las runas, que estaban en el suelo de ese mismo sitio (de Claude: en el techo de esa sala, encima de quien entra).
 
 **Cómo se pasa de un aro al otro.** El de dentro gira sobre dos puntos que no se mueven de sitio: arriba y abajo.
 
-- **Abajo,** se entra siempre, al comedor. **Arriba,** la casa del Gran Maestro da siempre al cónclave, y solo él pasa.
+- **Abajo,** de día se entra siempre, al comedor. Arriba da al cónclave.
 - **A mediodía se alinean** y los dos pasillos se tocan: se abren todas las puertas y la gente cruza a comer.
-- **A medianoche se alinean del revés:** la misma puerta da al otro lado del aro. Sirve para un secreto.
 - El techo de cristal da la vuelta con el día: desde la cama se ve pasar la capital, el mar y la montaña.
 
 **Fuera se queda** lo que no cabe o es peligroso: campos de práctica, invernaderos, puerto, bosque y la calle de los alumnos, donde vive la mayoría. La biblioteca, el comedor y las residencias del primer reparto (`colegio-reparto.jpg`) pasan adentro, y las diez casas ya no hacen falta como aulas.
