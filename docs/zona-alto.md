@@ -96,6 +96,18 @@
 - **El pueblo del trigo,** en el sitio que el juego ya guardaba para uno, con su granero grande.
 - **Alrededor:** cuatro o cinco granjas, el monasterio, el pabellón del rey, el cementerio, la roca plana y el campo de los viajeros. El río, al norte.
 
+## La colina del Colegio (30 de diciembre; propuesta, sin aprobar)
+
+El dueño pidió rehacer la Loma del Alba, que tiene el mapa viejo. Ya estaba dentro de esta zona, así que se dibuja de cerca su esquina: `zonas/alto-colina.jpg` (`tools/planos/zonas/colina.py`, que también la pinta en el plano entero). Ocupa más que antes: 60 × 54 casillas.
+
+- **La idea:** la torre es la aguja de un reloj de sol y la colina, la esfera. Once piedras en el borde de la segunda terraza, de las siete a las cinco.
+- **Tres terrazas:** abajo, las diez plazas de práctica, la huerta y los frutales; en medio, la cocina y las casas de los alumnos; arriba, la torre. A pie se sube por las escaleras del sur; los carros, por la cuesta del este, hasta la cocina.
+- **Secreto, la piedra del sur.** Son doce piedras y a nadie le extraña, pero a la del sur la sombra no llega nunca. Todos la usan de banco. Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. De noche, apagándolos, se ven las marcas y se levanta. Debajo está el escondite de los alumnos de hace cuarenta años: nombres rascados en la pared, entre ellos **Solenne y Noctis, juntos,** y al fondo una puerta tapiada, templada al tacto. Premio: un trozo de esa piedra, un tesoro que alumbra un poco.
+- **Pistas de El sótano:** los respiraderos, y el pan de más (para treinta, y comen veinticuatro). La cocinera cree que roban los alumnos. Nada se explica hasta esa historia.
+- **Vuelta:** la escalera de atrás, del embarcadero, se abre desde arriba.
+- **Por decidir (dueño):** si Noctis estudió aquí con Solenne.
+- **Falta:** cómo queda la colina tras cada final, cuando se cierre El sótano; sus piezas para el Cartógrafo.
+
 ## Lo que hay que vigilar
 
 - **La hermana de la carta** fue a la torre por lo de su piedra y no volvió. La torre tiene un sótano (`gremios-historias.md`). Aquí solo se sabe que entró.

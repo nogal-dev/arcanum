@@ -1,4 +1,5 @@
-import sys,math,random
+import sys,math,random,os
+sys.path.insert(0,os.path.dirname(os.path.abspath(__file__))); import colina
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 q=8; W,H=220*q,160*q; random.seed(11)
 F=lambda n: ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',n)
@@ -27,12 +28,14 @@ for f in [(50,132,24,10,.2),(46,146,24,10,.15)]: field(*f,kind='v')
 river=curve([(-4,20),(30,13),(70,11),(120,16),(170,10),(226,18)])
 thick(river,(58,96,124),92); thick(river,(92,142,176),78)
 # colina de la torre
-for r,c in((21,(136,150,84)),(16,(158,170,100)),(11,(182,190,122))): d.ellipse([(38-r*1.15)*q,(50-r)*q,(38+r*1.15)*q,(50+r)*q],fill=c,outline=(92,100,60),width=5)
+# (la pinta colina.py, después del camino)
 road=curve([(22,164),(28,140),(30,112),(40,90),(66,82),(100,88),(140,84),(180,82),(224,80)])
-for p in (curve([(140,84),(139,60),(138,34),(136,17),(136,-4)]),curve([(148,84),(142,104),(140,130),(142,164)]),curve([(40,90),(40,74),(38,60)]),curve([(30,118),(40,121)]),curve([(180,82),(196,100),(202,108)]),curve([(170,82),(178,60),(188,42)])): thick(p,(174,144,98),17)
+for p in (curve([(140,84),(139,60),(138,34),(136,17),(136,-4)]),curve([(148,84),(142,104),(140,130),(142,164)]),curve([(40,90),(36,84),(34,78)]),curve([(30,118),(40,121)]),curve([(180,82),(196,100),(202,108)]),curve([(170,82),(178,60),(188,42)])): thick(p,(174,144,98),17)
 thick(road,(150,118,78),36); thick(road,(190,160,112),26)
 d.rectangle([133*q,8*q,139*q,24*q],fill=(150,112,72),outline=(70,50,36),width=5)
-def tree(x,y,r=2.2): d.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=random.choice([(74,104,58),(86,116,62),(66,96,56)]),outline=(42,62,38),width=2)
+colina.hill(im,q); d=ImageDraw.Draw(im)
+def tree(x,y,r=2.2):
+    if ((x-34)/33)**2+((y-51)/31)**2>1: d.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=random.choice([(74,104,58),(86,116,62),(66,96,56)]),outline=(42,62,38),width=2)
 for i in range(120):
     a,b=random.gauss(194,9),random.gauss(36,6)
     if math.hypot(a-191,b-37)>6 and 24<b<54 and a<222 and abs(a-(178+(60-b)*.55))>3: tree(a,b)
@@ -42,13 +45,13 @@ def house(x,y,w,h,c=(150,84,58),a=0):
     d.polygon([R(-w/2,-h/2),R(w/2,-h/2),R(w/2,h/2),R(-w/2,h/2)],fill=c,outline=(58,38,32),width=4); d.line([R(-w/2,0),R(w/2,0)],fill=(58,38,32),width=3)
 house(150,75,15,9,(172,70,52))
 for x,y,a in((132,76,.05),(126,93,-.05),(134,94,.02),(156,93,.05),(164,92,-.04),(163,74,0),(170,75,.05),(141,95,0)): house(x,y,6,5,a=a)
-for x,y in((96,46),(98,134),(160,38),(174,126),(64,38)): house(x,y,7,5); house(x+6,y+5,4,4,(132,96,66))
+for x,y in((96,46),(98,134),(160,38),(174,126),(68,46)): house(x,y,7,5); house(x+6,y+5,4,4,(132,96,66))
 house(120,22,6,5,(118,98,86)); d.ellipse([122.5*q,19*q,127.5*q,24*q],outline=(84,58,40),width=6)
 house(52,120,12,8,(120,104,112)); house(61,121,5,9,(120,104,112))
 house(191,37,10,7,(96,82,104)); house(208,90,6,5,(92,100,130))
 for i in range(5):
     for j in range(3): d.rectangle([(200+i*3)*q,(108+j*3.4)*q,(201.2+i*3)*q,(110+j*3.4)*q],fill=(206,204,196),outline=(80,78,76),width=2)
-d.ellipse([29*q,41*q,47*q,59*q],fill=(236,228,204),outline=(74,60,52),width=7); d.ellipse([33.5*q,45.5*q,42.5*q,54.5*q],fill=(222,166,58),outline=(120,84,34),width=4)
+
 d.polygon([(8*q,106*q),(18*q,103*q),(22*q,110*q),(15*q,116*q),(7*q,113*q)],fill=(170,164,150),outline=(76,70,62),width=6)
 # campo de los viajeros
 d.ellipse([58*q,90*q,92*q,106*q],fill=(190,172,118),outline=(140,122,80),width=4)
@@ -69,7 +72,7 @@ for i in range(-7,8):
 f=F(30)
 def num(n,x,y):
     X,Y=x*q,y*q; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(158,34,34),outline=(255,248,232),width=4); d.text((X,Y),str(n),font=f,fill='white',anchor='mm')
-for n,x,y in((1,150,66),(2,38,36),(3,96,40),(4,124,28),(5,56,110),(6,191,28),(7,207,122),(8,14,98),(9,75,88),(10,200,92),(11,110,100),(12,82,150)): num(n,x,y)
+for n,x,y in((1,150,66),(2,45,44),(3,96,40),(4,124,28),(5,56,110),(6,191,28),(7,207,122),(8,14,98),(9,75,88),(10,200,92),(11,110,100),(12,82,150)): num(n,x,y)
 L=560; o=Image.new('RGB',(W+80,H+130+L),(251,244,226)); o.paste(im,(40,100)); d=ImageDraw.Draw(o)
 d.rectangle([37,97,43+W,103+H],outline=(90,72,58),width=5)
 d.text((40,22),'El Alto y la campiña de la capital',font=F(50),fill=(48,36,34))

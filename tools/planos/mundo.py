@@ -62,7 +62,7 @@ d=ImageDraw.Draw(im)
 d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.line([at(180,-280),at(180,-10)],fill=PLAN,width=4)
 for k in 'bpudvhxs': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
 r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
-paste(r,hx-170*1.5,hy-300*1.5,96,64)
+# the old rise is not laid: its hill is part of El Alto's plan (tools/planos/zonas/colina.py)
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
@@ -76,7 +76,7 @@ def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
-a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto'); T(cx+60,cy-40,'La capital',36); T(hx-255,hy-300*1.5-48-20,'La Loma del Alba',26)
+a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto'); T(cx+60,cy-40,'La capital',36)
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
 for a in ((165,240,'Rayo, la sierra'),(800,215,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
