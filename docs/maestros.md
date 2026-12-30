@@ -72,7 +72,7 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 - **Maná:** si lanzas un hechizo que no puedes pagar, te bebes la poción que haga falta y el hechizo sale.
 - **Vida:** si un golpe te fuera a matar, te cura antes. **No es revivir:** hacen falta pociones.
 
-**Propuesta de Claude, por aprobar:**
+**En detalle (de Claude; le vale al dueño):**
 
 - **El nombre, y cómo es:** un frasquito colgado del cinturón con un tubo fino que te sube hasta el cuello.
 - **Pasivo:** ocupa un gancho y no gasta la tecla de los artefactos.
@@ -82,6 +82,18 @@ Lo demás es propuesta de Claude; al dueño le parece bien como plan general.
 - **Se apaga cada una por separado** en el libro, por si quieres guardar las de vida.
 - **Con otras cosas:** primero Fondo falso y luego el maná del gotero; primero el gotero y, si no queda nada, la cuerda de Halla. La mano de viento no le hace beber.
 - **Te lo dan con una poción de cada,** para probarlo.
+
+### Tus dos frascos, en cuarto
+
+**Idea del dueño, 30 de diciembre.** Además de la poción de hoguera que inventas, en cuarto te dan dos frascos tuyos, uno de vida y otro de maná.
+
+- **Hueco aparte:** no cuentan entre las que puedes llevar, y ahí solo cabe la tuya.
+- **Curan bastante bien:** mejor que las básicas, peor que la mejor que se pueda comprar. Lo mejor tiene que seguir siendo comprarlas.
+- **Se rellenan solos** en la hoguera, una vez al día o cada veinte minutos.
+- **Con el gotero:** desde cuarto siempre tiene de dónde tirar, aunque no lleves ninguna comprada.
+- Más adelante, quizá se puedan hacer también las buenas. Por ver.
+
+**Propuesta de Claude, los números:** 120 de vida y 70 de maná (la de la herbolaria da 80 y 50; la del alquimista, 180 y 100). Se rellenan al sentarte en una hoguera o dormir, si han pasado veinte minutos. **Se beben antes que las compradas,** porque vuelven solas.
 
 ### Los de fuera
 
