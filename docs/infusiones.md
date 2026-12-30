@@ -19,10 +19,17 @@
 
 **Te lo enseña el tercero** (dueño): no lo descubres tú, porque el jugador no tendría manera de hacerlo.
 
+## Los maestros (dueño)
+
+- **Son cuatro, y en una partida llegas a tres:** el del Colegio o el de los oscuros, y los dos sueltos.
+- **Cada uno lo domina entero,** pero solo ellos: por eso son maestros.
+- **Te enseñan según lo que ya sepas.** A quien llega sin tener ni idea, lo básico; nadie le explica a un principiante lo que se le cuenta a quien ya lo domina casi todo.
+- **Una lección cada uno, y búscate la vida.** Los del mundo la dan como recompensa de una misión: la haces, te enseñan, y ya no necesitan nada más de ti. «Bastante es que te enseñe esto. Si quieres más, busca a otro.»
+
 **Propuesta de Claude, por aprobar:**
 
-- **Los cuatro maestros saben las tres lecciones, y cada uno te da una:** la que te toque. Los tres pasos son siempre los mismos, vengas de donde vengas.
-- **Por qué no te las da todas el mismo:** «Si solo aprendes de mí, infundirás como yo. Vuelve cuando te haya enseñado otro». Cada uno te dice por dónde anda alguno de los demás, y ese es el rumor que lleva al siguiente.
+- **Que la misión sea la misma llegues cuando llegues,** y solo cambie la lección del final.
+- **Al despedirse, sueltan de mala gana por dónde anda otro,** para que buscar tenga un hilo.
 - **Qué enseña cada lección, y qué haces tú en ella** (vista de frente, con las manos):
   1. **Meter:** llevas una llama dentro de otra magia sin que se apague.
   2. **Sujetar:** con un derivado dentro, todo tiembla, y lo aguantas hasta que se calma.
