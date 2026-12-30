@@ -84,6 +84,7 @@ De los baños que ya hizo (v1007) sirven la bañera, las tuberías y el suelo. E
 
 ### Las reglas
 
+- **Lo que ves de cerca se puede dibujar en el cuaderno** (dueño, 30 de diciembre): `cuaderno-dibujos.md`.
 - **Al menos una por zona,** de cerca o de lejos, y nunca dos zonas seguidas con lo mismo.
 - **Siempre haces, descubres o cambia algo.** Si basta una frase, se queda en frase.
 - **Cada puzle, una vez.** No habrá un segundo espejo con signos.

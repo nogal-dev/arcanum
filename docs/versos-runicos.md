@@ -11,23 +11,25 @@
 - **Fácil de montar:** al preparar tus hechizos eliges «Aplicar verso». Si ya lo has descubierto y tienes sus runas, van solas al primer, segundo, tercer y cuarto hueco, y tú pones en cada uno el hechizo que quieras.
 - **Las runas cambian cómo funciona un hechizo; los versos empujan un poco una estadística de los cuatro:** área, duración, recarga. Alguno puede ser especial, si cuesta conseguirlo.
 - **El de daño existe, pero pide runas difíciles,** para que no llegue pronto.
+- **En clase te descubren tu primer verso, para cuando tengas sus runas.** La de primero y la de segundo son dos de las cuatro: solo te faltan otras dos.
+- **Esas dos, en misiones que casi seguro has hecho** de camino a la capital, una quizá ya en Hollowmere. Cuáles, se ve cuando toque.
+- **Se descubren por el mundo, no a base de probar:** en paredes, libros, canciones y rumores, o cuatro runas grabadas en una vista de frente. **Todo queda guardado** en notas y rumores (`cuaderno-dibujos.md`).
 
-## Propuesta de Claude, por aprobar
+## Propuesta de Claude (le vale en general; los detalles y los números, por ver)
 
-- **Runas de barro.** Quien llega a segundo con una o dos runas no podría montar ningún verso, y sería la misma decepción que se ha quitado de primero. En clase moldeas las que te falten **para tu primer verso:** valen como palabra y no hacen nada más. Al encontrar la de verdad, ocupa su sitio.
 - **Si la runa no le va al hechizo, cuenta como palabra** y no hace nada más. Sin esto, quien lleve un escudo no podría montar ninguno: hoy ninguna runa le va.
 - **Con un verso puesto, las cuatro runas son de los huecos,** no de los hechizos: cambias el hechizo y la runa se queda. Al quitarlo, vuelve cada una a donde estaba. Las demás runas de cada hechizo siguen igual.
 - **Un verso a la vez.** Ocupa un hueco de runa por hechizo: al principio, el único que hay. Se elige entre tus runas donde mejor te van o el verso.
-- **Se descubren por el mundo:** tallados, en libros, en canciones y en boca de la gente, enteros o a trozos. Los que tienes a medias salen con sus huecos, y puedes acertarlos probando. A ciegas no sale: con nueve runas hay más de tres mil órdenes.
-- **Lo que encuentres antes de la clase se guarda** como un garabato que no entiendes, y se lee al aprender.
+- **A veces los encuentras a medias:** salen con sus huecos, y lo que falta está en otro sitio.
+- **La de segundo, Búsqueda.** Al construirlo hay que sacarla del peñasco de los halcones, y Estela y Paso de sus cofres de la Forja y la Aguja, y poner ahí otro premio.
 - **La mano de viento no cuenta:** el verso es de tus cuatro hechizos.
 
 | Runa | Palabra | | Runa | Palabra |
 |---|---|---|---|---|
 | Inversión | Espejo | | Paso | Pie |
 | Búsqueda | Ojo | | Géminis | Hermano |
-| Lejanía | Lejos | | Regreso (nueva, la de primero) | Casa |
-| Resonancia | Voz | | Relevo (nueva, la de cuarto, por decidir) | Mano |
+| Lejanía | Lejos | | Regreso (nueva, la de primero; aprobada) | Casa |
+| Resonancia | Voz | | Relevo (nueva, la de cuarto; aprobada) | Mano |
 | Estela | Huella | | | |
 
 | Verso | Se lee | Da |

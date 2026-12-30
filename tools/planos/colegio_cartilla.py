@@ -13,9 +13,9 @@ r(16,16,W-16,H-16,PAPER,(60,40,32),4,14)
 t(50,58,'Cartilla del Colegio del Cénit',36); t(50,98,'Cada clase acaba en su examen, y si lo pasas, un sello. Con los seis de un curso subes de rango y se abre el siguiente.',19,'',(92,74,64))
 S=['Formas','Elementos','Conjuros','Runas','Alquimia','Historia']; C=[(176,208,146),(150,190,228),(196,172,224),(240,190,132)]
 Y=[('1.º','Bachiller','Aspirante',['+1 en orbe, lanza, nova y canalización','+1 en fuego, agua, tierra y viento','La mano de viento','Leer runas, grabarlas y una runa','Tu primera poción de hoguera','La pista de un tesoro']),
-   ('2.º','Licenciado','Discípulo',['+1 en escudo y en sus cuatro derivadas','Infundir hechizos con los básicos','Ver qué conjuros ayudan y cuáles no','El índice y los versos rúnicos','Otra poción','La pista de otro, y algo que no cuadra']),
+   ('2.º','Licenciado','Discípulo',['+1 en escudo y en sus cuatro derivadas','Infundir hechizos con los básicos','Ver qué conjuros ayudan y cuáles no','Los versos rúnicos y otra runa','Otra poción','La pista de otro, y algo que no cuadra']),
    ('3.º','Doctor','Erudito',['+1 en las otras seis derivadas','+1 en los seis derivados','La mano lanza un hechizo por ti','Un hueco de runa más en un hechizo','Una de las fuertes','Entras en la parte cerrada de la biblioteca']),
-   ('4.º','Catedrático','Maestro',['Un hechizo único de varias formas','Un hechizo único de dos elementos','Un artefacto: un conjuro listo para pelear','Una runa muy buena (por decidir)','Inventas la tuya y le pones nombre','La verdad sobre el Aro'])]
+   ('4.º','Catedrático','Maestro',['Un hechizo único de varias formas','Un hechizo único de dos elementos','Un artefacto: un conjuro listo para pelear','La runa Relevo: de un hechizo sale otro','Inventas la tuya y le pones nombre','La verdad sobre el Aro'])]
 x0,cw=290,172; 
 for i,n in enumerate(S): t(x0+i*cw+cw/2,142,n,21,an='mm')
 t(x0+6*cw+92,142,'Al acabar el curso',21,c=RED,an='mm')
