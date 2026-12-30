@@ -23,14 +23,26 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 
 **Dicho por el dueño:** hay demasiadas torres en la fantasía. Tiene que comunicar que ahí se reúne la élite de la magia del continente, y no puede ser una torre corriente, ni un castillo, un palacio o unas ruinas. Una torre muy rara, que no se parezca a ninguna, podría valer. El edificio de los malos se verá aparte, quizá hacia abajo.
 
-**Cuatro propuestas de Claude, por elegir** (`zonas/colegio-edificios.jpg`, `tools/planos/colegio_edificios.py`):
+## El Aro (elegido por el dueño, 30 de diciembre)
 
-- **A. El Aro** (la recomendada). Un anillo de piedra enorme, de pie. Dentro, el suelo te sigue: se anda siempre recto, sin escaleras, y en lo más alto, donde está el cónclave, estás boca abajo y ves el mundo encima de la cabeza. A mediodía la luz entra por el hueco. **Desde fuera parece un arco. Es un círculo entero, y el trozo enterrado es el sótano.** La pista está a la vista: si dentro se anda en círculo, ¿por qué hay una pared que no te deja dar la vuelta?
-- **B. Las diez casas.** Una por elemento, hecha como en su ciudad, alrededor de un patio. Van por raíles y se juntan cuando hay cónclave.
-- **C. La torre caída.** Se cayó hace trescientos años y siguieron viviendo dentro.
-- **D. El Ruedo.** Un hueco de escalones con aulas; el cónclave, en el fondo, a la vista de todos.
+**Un anillo de piedra enorme, de pie** (boceto en `zonas/colegio-edificios.jpg`, letra A). Dentro, el suelo te sigue: se anda siempre recto, sin escaleras. En lo más alto está el cónclave, boca abajo, con el mundo encima de la cabeza.
 
-Elegido uno, cambian el reloj de sol, el mirador y el «piso a piso» de El sótano (`gremios-historias.md`).
+**Lo que le gusta o añade el dueño:**
+
+- **Verlo de frente, y un mirador arriba** desde el que se ve la ciudad.
+- **El aro sigue por debajo del suelo.** Ahí hay cosas encerradas, o un grimorio oscuro, o parte de uno.
+- **Más adelante, sin decidir:** que se abra un portal en medio, o que el Gran Maestro lance un conjuro desde él, cargando la energía en el centro y disparándola.
+
+**Propuesto por Claude, sin aprobar:**
+
+- **La pista del sótano:** si dentro se anda en círculo, ¿por qué hay una pared que no te deja dar la vuelta?
+- **Llave y cerradura.** El círculo de la capital es la cerradura del ser que duerme debajo, y el cónclave la sostiene en el final de la luz (`final.md`). Lo harían desde el Aro: los diez cargan el centro y disparan hacia la ciudad. Hay dos círculos, uno tumbado y otro de pie, hechos por la misma gente, y nadie se acuerda de para qué.
+- **El portal** es lo que quería abrir el preso del sótano: por eso sube, y por eso la última pelea es arriba.
+- **En el final oscuro,** el Aro se parte. Queda medio arco en pie, que se ve desde todas partes.
+- **Las diez casas,** a sus pies, como aulas de cada elemento, cada una hecha como en su ciudad.
+- **De la torre de hoy:** el reloj de sol lo da la sombra del Aro, y a mediodía la luz entra por el hueco. Los pisos pasan a ser tramos del anillo, y tu rango dice hasta dónde andas.
+
+**Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
 ## La zona (propuesta)
 

@@ -2,6 +2,8 @@
 
 La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta lo que se vaya decidiendo. **Sin diseñar del todo ni construir.** La historia de cada una, como plan general (26 de diciembre, por terminar con el dueño en casa), está en `gremios-historias.md`.
 
+**Desde el 30 de diciembre, la del Colegio ya no es una torre:** es el Aro, dentro de un colegio de verdad (`zona-colegio.md`). Donde aquí diga torre o pisos hablando de los magos buenos, es eso.
+
 ## Decidido por el dueño (24 de diciembre)
 
 - **Las torres y sus ramas cambian,** con más misiones que los tres encargos de hoy.
