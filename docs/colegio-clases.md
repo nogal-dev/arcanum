@@ -37,8 +37,8 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 
 | Curso | Formas (dueño) | Elementos (dueño) | Conjuros (dueño) | Runas | Alquimia | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|---|
-| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas y grabarlas | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
-| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | Una runa | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 1.º Bachiller | +1 en orbe, lanza, nova y canalización | +1 en fuego, agua, tierra y viento | La mano de viento | Leerlas, grabarlas y una runa | Tu primera poción de hoguera | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | +1 en escudo y en sus cuatro derivadas | Aprendes a infundir hechizos con los básicos | Ver cuáles ayudan y cuáles empeoran | El índice y los versos rúnicos | Otra | Otra pista, y algo que no cuadra | La llave del laboratorio |
 | 3.º Doctor | +1 en las otras seis derivadas | +1 en los seis derivados | La mano lanza un hechizo por ti | **Un hueco más en un hechizo** | Una de las fuertes | La parte cerrada de la biblioteca | Tu nombre en la pared |
 | 4.º Catedrático | Un hechizo único de varias formas | Un hechizo único de elementos | Un artefacto: un conjuro listo para pelear | **Una runa muy buena** (por decidir) | Inventas la tuya, mezclando dos, y le pones nombre | La verdad sobre el Aro | Das la última clase |
 
@@ -54,12 +54,11 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
   - Tercero y cuarto le valen en cualquier orden. **Propuesta de Claude:** la mano antes, porque sirve de adelanto de lanzar a dos manos, y si llega la última ya no adelanta nada.
   - **El conjuro básico de cada elemento no se enseña aquí:** lo tienes al tener el elemento (`conjurar-aqui-mismo.md`).
   - **Propuesta de Claude, por aprobar, para segundo:** en el libro, la runa del que ayuda arde quieta, la del que empeora tiembla y la del que no hace nada está apagada. Desde entonces ya no vale «no lo sabía»: si eliges uno que empeora, cuenta como hecho a propósito.
-- **Runas, curso a curso** (propuesta de Claude, por aprobar; el tercero ya está decidido):
-  - **Primero no puede ser solo aprender a grabarlas:** hoy Brannoc las enseña a quien le traiga una, y mucha gente llegará sabiendo. A quien ya sabe, la clase le da una runa.
-  - **Segundo, «Regreso»:** lo que lanzas vuelve a tu mano y golpea otra vez por el camino.
-  - **Tercero, el hueco de más:** en **un** hechizo, el que elijas, y se puede cambiar. Los otros llegan a tres; ese, a cuatro (`design.md` decía tres como mucho).
-  - **Cuarto, «Relevo»:** donde acaba el hechizo sale otro de los tuyos, el que tengas en el hueco siguiente. Gasta el maná y la espera de los dos. Una lanza que acaba en nova, un orbe que deja una trampa. No encadena más de dos.
-  - **No pisa al hechizo único de Formas:** aquel está hecho a mano y es siempre el mismo; esto lo montas tú con lo que ya tienes.
+- **Runas, curso a curso (dueño, 30 de diciembre):**
+  - **Primero, leerlas, grabarlas y una runa,** para poder probarlo nada más aprender aunque no hayas encontrado ninguna. **Propuesta de Claude:** que sea «Regreso», nueva y solo de aquí (lo que lanzas vuelve a tu mano y golpea otra vez por el camino), y así quien ya sabía grabar también gana algo.
+  - **Segundo, el índice de runas y los versos rúnicos** (`versos-runicos.md`).
+  - **Tercero, un hueco más** en un hechizo. Propuesta de Claude: el que elijas, y se puede cambiar; ese llega a cuatro runas, cuando los demás se quedan en tres.
+  - **Cuarto, una runa muy buena,** por decidir. **Propuesta de Claude, «Relevo»:** donde acaba el hechizo sale otro de los tuyos, el del hueco siguiente (del cuarto, el primero). Gasta el maná y la espera de los dos, y no encadena más de dos. No pisa al hechizo único de Formas: aquel está hecho a mano, y esto lo montas tú.
 - **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Elementos, curso a curso (dueño, 30 de diciembre):** primero, un nivel en cada básico; segundo, las infusiones (`infusiones.md`); tercero, un nivel en cada derivado; cuarto, un hechizo único de elementos.
   - **Propuesta de Claude:** el de cuarto, de los que juntan dos elementos (`hechizos-unicos.md`), y si te falta algún elemento la clase te lo enseña, como en Formas. La luz y la oscuridad quedan fuera.
