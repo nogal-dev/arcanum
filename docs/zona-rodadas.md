@@ -55,7 +55,7 @@ Secundarias; la grande es la de la ciudad.
 
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
-**Dibujos aprobados** (dueño con el Cartógrafo, 30 de diciembre): urraca, tejón, hormiga león y caracol, dos diseños de cada una. Avisará cuando se puedan exportar.
+**Dibujos aprobados** (dueño con el Cartógrafo, 30 de diciembre): urraca, tejón, hormiga león y caracol, dos diseños de cada una. **Ya se pueden exportar** (Cartógrafo v1174): `rutMagpie`, `rutBadger`, `rutAntlion` con su foso `rutPit`, `rutSnail` y las piezas sueltas `rutScraps`. Los clips, sus tiempos y qué da `parts()` están en `rut-creatures.md`, en la carpeta `instructions` del Cartógrafo. Faltan la esquina de chapa que suelta el tejón y los trozos del gólem yunque.
 
 | Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
 |---|---|---|---|---|---|
