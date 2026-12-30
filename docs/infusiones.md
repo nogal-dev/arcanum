@@ -15,12 +15,20 @@
 
 **Por qué, si parece lo más fácil, es lo último.** Hasta la mejor gente que sabe infundir se atasca aquí: el maná del primero se alimenta del segundo y sigue siendo el mismo hechizo. No lo potencia. Por eso casi nadie lo hace: lo tienen por gastar el doble de maná en lanzar lo de siempre. **Quien lo domina saca todo lo que ese hechizo puede dar,** y multiplica su poder más allá de lo normal.
 
+**Se puede probar desde la primera lección, y sale mal** (aprobado): el mismo hechizo, por el doble de maná. Así la pregunta la contesta el juego y no un cartel, y el día que sale bien se nota.
+
+**Te lo enseña el tercero** (dueño): no lo descubres tú, porque el jugador no tendría manera de hacerlo.
+
 **Propuesta de Claude, por aprobar:**
 
-- **Cómo lo cuentan.** Quien te da la primera lección: «¿Fuego con fuego? Pruébalo. El primero se come al segundo, se queda igual de gordo y tú sin maná». Quien te da la tercera: «Los dos se reconocen, y por eso se juntan. Que no se reconozcan».
-- **Por qué hacen falta tres maestros, sean los que sean.** Cada uno infunde a su manera. Un fuego hecho con una mano y otro hecho con otra no se reconocen: se empujan en vez de juntarse. Con dos maneras no llega, porque las gastas en aprender a sujetar el hechizo. Así vale cualquiera de los cuatro como tercero, y ninguno tiene que saber hacerlo.
-- **Se puede probar desde la primera lección,** y pasa justo eso: el mismo hechizo, por el doble de maná. Así la pregunta la contesta el juego y no un cartel, y el día que sale bien se nota.
-- **Cómo se ve cuando sale:** el hechizo de siempre con otro igual dentro, girando al revés.
+- **Los cuatro maestros saben las tres lecciones, y cada uno te da una:** la que te toque. Los tres pasos son siempre los mismos, vengas de donde vengas.
+- **Por qué no te las da todas el mismo:** «Si solo aprendes de mí, infundirás como yo. Vuelve cuando te haya enseñado otro». Cada uno te dice por dónde anda alguno de los demás, y ese es el rumor que lleva al siguiente.
+- **Qué enseña cada lección, y qué haces tú en ella** (vista de frente, con las manos):
+  1. **Meter:** llevas una llama dentro de otra magia sin que se apague.
+  2. **Sujetar:** con un derivado dentro, todo tiembla, y lo aguantas hasta que se calma.
+  3. **Separar:** dos fuegos iguales se juntan en cuanto se rozan. Te enseña a hacer girar el segundo al revés que el primero, y a mantener los dos girando sin que se toquen hasta que se sostienen solos.
+- **Cómo lo cuentan.** En la primera: «¿Fuego con fuego? Pruébalo. El primero se come al segundo, se queda igual de gordo y tú sin maná». En la tercera: «Iguales se comen. Haz que el de dentro gire al revés y se empujarán el uno al otro para siempre».
+- **Cómo se ve cuando sale:** el hechizo de siempre con otro igual dentro, girando al revés. Es justo lo que has aprendido a hacer.
 - **Qué hace con cada elemento,** por diseñar. Que sea lo suyo llevado al extremo y no solo más daño.
 
 ## Lo que hay hoy en el juego
