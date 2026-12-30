@@ -113,11 +113,25 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **Posturas:** andando, metido en la caldera, silbando, echando el chorro, bebiendo. La válvula y el tubo, cada uno aparte. Dos calderas distintas.
 
 ### Quitapiedras
-- **Aspecto:** una máquina de la ciudad, no un animal. Una cuña de hierro como la de delante de una locomotora, con dientes abajo, montada en dos orugas pequeñas. Encima, un cuerpo de barril con remaches y un solo farol amarillo que gira para mirar. Abollada y con barro. Sin brazos ni cara.
+- **Cambiado por el dueño el 30 de diciembre** (nos lo pasó el Cartógrafo): lo lleva un autómata. Elegidos los dibujos 1 y 3, con cambios.
+- **Aspecto:** una máquina de la ciudad, no un animal. Delante, una **cuña de quitanieves:** a ras de suelo, curvada, levanta lo que pilla y lo echa a los lados. Dos orugas pequeñas y un cuerpo de barril con remaches, abollado y con barro. **Arriba, el farol es un pequeño autómata metido en un hueco del tanque.**
 - **Qué hace ahí:** le limpia los surcos a la ciudad. Empuja fuera todo lo que encuentra: chatarra, criaturas y a ti. **Si sales de la franja, te deja en paz** y sigue con lo suyo.
-- **Ataque:** baja la cuña, los dientes se clavan (un segundo, con el farol fijo en ti) y empuja de golpe: una ola de tierra y hierros en abanico, que te arrastra hacia el borde.
-- **Cómo se pelea:** la cuña lo tapa por delante. Por detrás lleva la caldera a la vista. Gira despacio.
-- **Posturas:** andando, cuña abajo, el empujón, parada con el farol apagado. Farol y orugas, en piezas aparte.
+- **La carga** (dueño): va contra ti muy rápido. Si la esquivas en el último momento y tienes algo sólido detrás, choca y **el autómata sale volando.** Tiene que volver corriendo al tanque para poder cargar otra vez, y mientras está en el suelo le puedes pegar o aturdir. Es la manera fácil de ganarle.
+
+**Propuesta de Claude, por aprobar:**
+
+- **Todos hacen las dos cosas:** de cerca (menos de cuatro casillas), clava la cuña un segundo y empuja la ola de tierra; de lejos, carga. Si la carga fuera solo de algunos, la mitad no tendría manera fácil.
+- **Contra qué choca, si en la franja no queda nada en pie: contra lo que él mismo ha ido apartando.** A los dos bordes hay cordones de chatarra y piedra, altos hasta la cintura, a trozos y con huecos para pasar. También valen las puertas de los túneles, la ciudad parada y lo tuyo: un muro, una roca, el espadón clavado, un bloque de hielo.
+- **La carga en números:** avisa 0,7 segundos con el farol fijo en ti y la línea en el suelo; ya no gira. Nueve casillas por segundo, hasta diez casillas. Si te da, 20 y te echa dos casillas a un lado. Si no choca con nada, derrapa y tarda un segundo en girarse.
+- **Qué más lo tira:** un aturdimiento completo, o un solo golpe de 40 o más por detrás o por un lado. El rayo no: le agarrota las orugas un segundo.
+- **Una sola vida,** 150, para los dos. Dentro, la cuña lo tapa por delante, y por detrás tiene la caldera a la vista, así que se le puede ganar sin tirarlo. Fuera, el autómata recibe un 50 % más. Si cae él, se acabó la máquina.
+- **Fuera, en números:** vuela medio segundo y cae a dos o tres casillas del tanque; 1,8 segundos aturdido; vuelve a 3 casillas por segundo (tú andando vas a 4) y tarda 0,7 en meterse. Unos cuatro segundos en total.
+- **Vuelve por el camino más corto** y no te esquiva: rodea lo que haya, tú incluido. Pesa poco, así que el viento o el agua lo mandan lejos. Si le cierras el paso del todo, se queda dando golpecitos a tu muro.
+- **La máquina vacía:** parada, a oscuras y echando humo. Se choca con ella, tapa hechizos, conduce el rayo como un trozo de metal y no se le quita vida.
+- **Lo que suelta** (`entorno.md`), una vez, en el primer choque: dos planchas de la cuña y una tapa de la caldera.
+- **Se distingue de las otras dos cargas de la zona:** el tejón va corto y tapado, el carnero deja la nube atrás, y esta es la larga y la que se estrella.
+
+- **Posturas:** andando, cuña clavada, el empujón, cargando, el choque, vacía a oscuras, y la máquina sin lo que ha soltado. Del autómata: asomado en su hueco girando, volando, aturdido en el suelo, corriendo, trepando al hueco, y dando golpes a un muro. Unas 0,7 casillas, con el farol encendido por cabeza: va con él, y de noche se ve correr la lucecita.
 
 ### Carnero de vaho
 - **De dónde sale:** son los del rebaño de la granja aplastada. Los abuelos de Gerda huyeron aquella noche y las ovejas se quedaron. Llevan sesenta años durmiendo en los surcos, que guardan el calor de la ciudad, y bebiendo el agua caliente que suelta. La lana ya no se les seca nunca.
