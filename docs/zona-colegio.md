@@ -19,6 +19,19 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 
 **Propuesto por Claude, sin aprobar** (`zonas/colegio-reparto.jpg`, `tools/planos/zonas/colegio_reparto.py`): unas 356 casillas de ancho y 235 de alto, sin la esquina del río, que es de la capital. La torre se queda en su colina; al este, el patio grande con las aulas, la biblioteca, el comedor, las residencias, los campos de práctica y los invernaderos; la calle de los alumnos baja del patio al puente. Lo salvaje sigue al oeste. El plano de cerca se rehace cuando esté hablado.
 
+## El edificio principal no es una torre (dueño, 30 de diciembre)
+
+**Dicho por el dueño:** hay demasiadas torres en la fantasía. Tiene que comunicar que ahí se reúne la élite de la magia del continente, y no puede ser una torre corriente, ni un castillo, un palacio o unas ruinas. Una torre muy rara, que no se parezca a ninguna, podría valer. El edificio de los malos se verá aparte, quizá hacia abajo.
+
+**Cuatro propuestas de Claude, por elegir** (`zonas/colegio-edificios.jpg`, `tools/planos/colegio_edificios.py`):
+
+- **A. El Aro** (la recomendada). Un anillo de piedra enorme, de pie. Dentro, el suelo te sigue: se anda siempre recto, sin escaleras, y en lo más alto, donde está el cónclave, estás boca abajo y ves el mundo encima de la cabeza. A mediodía la luz entra por el hueco. **Desde fuera parece un arco. Es un círculo entero, y el trozo enterrado es el sótano.** La pista está a la vista: si dentro se anda en círculo, ¿por qué hay una pared que no te deja dar la vuelta?
+- **B. Las diez casas.** Una por elemento, hecha como en su ciudad, alrededor de un patio. Van por raíles y se juntan cuando hay cónclave.
+- **C. La torre caída.** Se cayó hace trescientos años y siguieron viviendo dentro.
+- **D. El Ruedo.** Un hueco de escalones con aulas; el cónclave, en el fondo, a la vista de todos.
+
+Elegido uno, cambian el reloj de sol, el mirador y el «piso a piso» de El sótano (`gremios-historias.md`).
+
 ## La zona (propuesta)
 
 Unas 220 × 235 casillas, neutral, justo encima de El Alto y con su mismo ancho. El río queda abajo, en El Alto, y rodea la muralla.
