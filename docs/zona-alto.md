@@ -75,9 +75,11 @@
 
 **Con qué se une a las piedras:** quien se queda sin grano vende su piedra. Según cómo acabe el pan, en este lado del anillo quedan más o menos.
 
+**La torre ya no está aquí** (dueño, 30 de diciembre): esta es la zona de las granjas y la gente de a pie. El Colegio tiene su propia zona al otro lado del río, por el puente del norte: `zona-colegio.md`. En su sitio queda el bosque del oeste. La roca plana, la carta de Ysmay y las botas de Merek siguen igual: ella cruzó el puente.
+
 ## Cómo es el sitio
 
-- **Trigo hasta donde alcanza la vista,** setos, carros y graneros, con la torre en su colina al oeste y la capital siempre al fondo. Aquí y allá, algún redondel negro.
+- **Trigo hasta donde alcanza la vista,** setos, carros y graneros, con un bosque al oeste, la torre asomando al otro lado del río y la capital siempre al fondo. Aquí y allá, algún redondel negro.
 - **La regla: el trigo es alto.**
   - **Lo que anda por dentro deja un surco,** y se ve moverse sin saber qué es. Tú también lo dejas.
   - **Arde.** El fuego y el rayo cuestan caros aquí: lo que quemes es la cosecha de alguien.
@@ -88,25 +90,13 @@
 
 ![El plano](zonas/alto-plano.png)
 
-- **Unas 220 × 160 casillas.** La torre al oeste y la puerta de la capital al este.
+- **Unas 220 × 160 casillas.** El bosque al oeste y la puerta de la capital al este.
 - **Todo cuelga del camino,** que es por donde pasan los carros del grano: del pueblo a la puerta hay un solo tramo, y es el de la noche de los carros.
 - **La fila de piedras** cruza el mapa de norte a sur, casi recta. Unas caen dentro del trigo, una junto al molino y otra al otro lado del río.
 - **Cuatro salidas:** los llanos y el Risco, el norte por el puente, el camino de la piedra y la capital.
 - **Barbechos:** campos que este año descansan, sin trigo. Ahí se pelea sin quemar nada.
 - **El pueblo del trigo,** en el sitio que el juego ya guardaba para uno, con su granero grande.
 - **Alrededor:** cuatro o cinco granjas, el monasterio, el pabellón del rey, el cementerio, la roca plana y el campo de los viajeros. El río, al norte.
-
-## La colina del Colegio (30 de diciembre; propuesta, sin aprobar)
-
-El dueño pidió rehacer la Loma del Alba, que tiene el mapa viejo. Ya estaba dentro de esta zona, así que se dibuja de cerca su esquina: `zonas/alto-colina.jpg` (`tools/planos/zonas/colina.py`, que también la pinta en el plano entero). Ocupa más que antes: 60 × 54 casillas.
-
-- **La idea:** la torre es la aguja de un reloj de sol y la colina, la esfera. Once piedras en el borde de la segunda terraza, de las siete a las cinco.
-- **Tres terrazas:** abajo, las diez plazas de práctica, la huerta y los frutales; en medio, la cocina y las casas de los alumnos; arriba, la torre. A pie se sube por las escaleras del sur; los carros, por la cuesta del este, hasta la cocina.
-- **Secreto, la piedra del sur.** Son doce piedras y a nadie le extraña, pero a la del sur la sombra no llega nunca. Todos la usan de banco. Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. De noche, apagándolos, se ven las marcas y se levanta. Debajo está el escondite de los alumnos de hace cuarenta años: nombres rascados en la pared, entre ellos **Solenne y Noctis, juntos,** y al fondo una puerta tapiada, templada al tacto. Premio: un trozo de esa piedra, un tesoro que alumbra un poco.
-- **Pistas de El sótano:** los respiraderos, y el pan de más (para treinta, y comen veinticuatro). La cocinera cree que roban los alumnos. Nada se explica hasta esa historia.
-- **Vuelta:** la escalera de atrás, del embarcadero, se abre desde arriba.
-- **Por decidir (dueño):** si Noctis estudió aquí con Solenne.
-- **Falta:** cómo queda la colina tras cada final, cuando se cierre El sótano; sus piezas para el Cartógrafo.
 
 ## Lo que hay que vigilar
 

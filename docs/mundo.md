@@ -41,7 +41,8 @@
 | Los llanos del oeste | El camino largo del Risco del Vendaval al Alto. Es el hueco más grande que hay hoy |
 | El Alto y la campiña de la capital | El campo que da de comer a la capital, y el río |
 | El camino de la piedra | La carretera vieja, con tu pueblo de la luz (`zona-camino.md`) |
-| La costa del norte | Acantilados y mar, entre el rayo y el bosque |
+| El Colegio y su orilla | La mitad oeste de la costa del norte: la torre de los magos, al otro lado del río (dueño, 30 de diciembre; `zona-colegio.md`) |
+| La costa del norte | La mitad este: acantilados y mar, hasta el bosque. Más combates y misiones sueltas |
 | La costa de los pozos | La única tierra con agua al otro lado del desierto, con los desterrados |
 | El bosque de la horca | Gallows Crag y tu pueblo oscuro. Neutral en elementos, pero siniestro. Son dos mapas: al norte el bosque, con tu pueblo, y al sur, tras la montaña, el castillo (`zona-horca-misiones.md`) |
 
@@ -64,7 +65,7 @@
 | **Acero** | Las tierras por donde pasa | **La que viaja.** Como la del viento, no está quieta en ninguna zona | Nada. La mazmorra se queda donde está, y la ciudad pasa de largo |
 | **Vapor** | La costa al sur del volcán | La misma que la del acero, porque es doble | Nada. Al final la ciudad puede acabar aquí, cuando la zona ya esté resuelta |
 
-**Salen 25 zonas en vez de 22.** Las tres nuevas no son vecinas de Hollowmere, así que no tocan nada hecho.
+**Salen 25 zonas en vez de 22** (26 desde el 30 de diciembre, con la del Colegio). Las tres nuevas no son vecinas de Hollowmere, así que no tocan nada hecho.
 
 **Se mueve un pueblo:** el de la costa sur del desierto (el 6), porque la costa ha bajado. Sigue siendo lo primero que ves al salir vivo de la costa del vapor.
 

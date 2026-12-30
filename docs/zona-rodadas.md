@@ -47,6 +47,12 @@ Secundarias; la grande es la de la ciudad.
 
 ## Criaturas (aprobadas por el dueño, 29 de diciembre, y enviadas al Cartógrafo: `zonas/pedido-rodadas-criaturas.md`)
 
+**Cambios del dueño, 30 de diciembre** (por el Cartógrafo; mandan sobre el pedido):
+
+- **Dos dibujos por criatura, para no cansar, salvo en los jefes.** Hacen exactamente lo mismo. Si lo que lanza es una pieza, lleva el material de su dueño (tuercas de acero o de bronce), pero cuenta como el mismo ataque y da la misma maestría. Es la misma criatura en el bestiario.
+- **Elegidos:** urraca, coraza de chapa o coleccionista; tejón, plancha doblada o chapa ondulada; hormiga león, hierro o bronce; caracol, bola de cobre verdoso o caldera tumbada.
+- **Las trampas de los enemigos normales siguen las reglas de las tuyas:** dan si estás dentro, y no te persiguen.
+
 Algo más duras que las de la cantera. En el lado oeste, las de piedra de la cantera, y algún erizo de roca con chatarra entre las púas. Lo nuevo es de acero y vapor, y **todas viven de lo que la ciudad tira.** Los dibujos los hace el Cartógrafo a partir de esto. Tamaños en casillas; vida y daño, para empezar (el bruto de piedra tiene 70 y 14). Todas se ven desde arriba, sin sombra ni brillos: la luz del farol, el vapor y el polvo los pone el juego.
 
 | Criatura | Enseña | Tamaño | Vida | Daño | Dónde |
@@ -86,10 +92,11 @@ Algo más duras que las de la cantera. En el lado oeste, las de piedra de la can
 - **Posturas:** a cuatro patas, de pie con la plancha delante, cargando, y con la plancha en la cabeza. La plancha, en pieza aparte.
 
 ### Hormiga león de virutas
-- **Aspecto:** enterrada, solo se ve un embudo de virutas brillantes, rizadas y de color gris azulado, con dos puntas asomando en el centro. Fuera es un bicho rechoncho y peludo, pardo, de patas cortas, y sus pinzas son dos dientes de sierra.
-- **Ataque:** cuando pisas el embudo, las virutas resbalan hacia el centro y te llevan, despacio. A los 1,3 segundos cierra las pinzas, y solo daña en el centro.
-- **Cómo se pelea:** andas hacia fuera o esquivas. Después del cierre se queda con medio cuerpo fuera un momento. La tierra, el agua o el viento le deshacen el embudo, y entonces sale y es torpe.
-- **Posturas:** enterrada, pinzas abiertas, cerradas, medio fuera, andando hacia atrás (como las de verdad). El embudo, quieto y resbalando.
+- **Cambiada por el dueño el 30 de diciembre** (nos lo pasó el Cartógrafo; los números son de ejemplo y se ajustan al construirla).
+- **Aspecto:** enterrada, el suelo no cambia: solo un círculo irregular de virutas sueltas y dos puntas en el centro. Fuera es un bicho rechoncho y peludo, pardo, de patas cortas, y sus pinzas son dos dientes de sierra.
+- **Ataque:** al pisar el círculo, de 4 casillas de ancho, el suelo se hunde, en cualquier terreno; te frena y te arrastra al centro. El freno crece: flojo al entrar (al 92 % de tu velocidad) y fuerte al final (al 25 %), con un arrastre de 0,1 a 0,5 casillas por segundo. A los 1,6 segundos avisa: asoma la cabeza y cierra las pinzas dos veces. A los 2,2 salta hacia arriba, en su sitio, y daña a todo el que esté a 1,5 casillas del centro; la media de fuera solo frena.
+- **Cómo se pelea:** salir enseguida es fácil; esperar, no. Después del salto queda fuera y aturdida algo más de un segundo, luego se entierra hacia atrás y la trampa vuelve a estar lista. La tierra, el agua o el viento le deshacen el hoyo, y entonces sale y es torpe.
+- **Posturas:** enterrada, asomando con las pinzas abiertas y cerradas, saltando, aturdida fuera, andando hacia atrás (como las de verdad). El suelo, quieto y hundiéndose.
 
 ### Caracol de caldera
 - **Aspecto:** un caracol gris rosado y húmedo que vive en un trozo de caldera: una bola de cobre verdoso con remaches, una válvula arriba y un tubo doblado que asoma por encima de la cabeza. Deja un rastro mojado que humea.

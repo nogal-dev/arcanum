@@ -33,7 +33,6 @@ c=Image.new('L',im.size); ImageDraw.Draw(c).ellipse([X-R,Y-R,X+R,Y+R],fill=255)
 from PIL import ImageChops
 im.paste(lay,(0,0),ImageChops.multiply(c,m)); d=ImageDraw.Draw(im); d.ellipse([X-R,Y-R,X+R,Y+R],outline=(60,42,28),width=8)
 PLAN=(250,236,200)
-paste(crop('docs/zonas/alto-plano.png',(42,102,1800,1380)),cx-136*1.5-165,cy+20,220,160,8,PLAN)
 hx,hy=573*G,1126*G; jt=Image.open(sc+'/anillo.webp').convert('RGB')
 sea=im.getpixel((int(1000*G*K),int(1560*G*K))); print('sea',sea)
 at=lambda x,y:((hx+(x-90)*1.5)*K,(hy+(y-64)*1.5)*K)
@@ -63,6 +62,15 @@ d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.lin
 for k in 'bpudvhxs': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
 r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
 # the old rise is not laid: its hill is part of El Alto's plan (tools/planos/zonas/colina.py)
+# --- the College's own zone, north of the river, and the river round the capital's wall (2.4 px a square: 208 x 250 from X-637, Y-757)
+import subprocess,os,tempfile
+tmp=os.path.join(tempfile.gettempdir(),'colegio.png'); subprocess.run([sys.executable,'tools/planos/zonas/colegio.py',tmp],env={**os.environ,'CLEAN':'1'},check=True)
+land=(216,207,152); X,Y=int(cx*K),int(cy*K); zx,zy=X-637,Y-757; d=ImageDraw.Draw(im)
+d.line([(X-850,Y-152),(X-760,Y-180),(X-637,Y-222),(X-540,Y-262),(X-400,Y-290),(X-250,Y-270)],fill=land,width=50,joint='curve')
+for r,c in((R+32,(58,96,124)),(R+30,(92,142,176))): d.arc([X-r,Y-r,X+r,Y+r],208,372,fill=c,width=30)
+c=Image.open(tmp).convert('RGB').resize((499,600),Image.LANCZOS); os.remove(tmp); mm=Image.new('L',c.size,255); ImageDraw.Draw(mm).ellipse([X-R-zx,Y-R-zy,X+R-zx,Y+R-zy],fill=0); im.paste(c,(zx,zy),mm)
+d=ImageDraw.Draw(im); d.line([(zx,zy+600),(zx,zy),(zx+499,zy),(zx+499,Y-R-14)],fill=PLAN,width=8)
+paste(crop('docs/zonas/alto-plano.png',(42,102,1800,1380)),cx-136*1.5-165,cy+20,220,160,8,PLAN)
 # --- the cities that are only an idea: rounds, not to scale
 k=1800/495
 def city(n,b,cx,cy,w,ww=495):
@@ -76,9 +84,9 @@ def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
 for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
-a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto'); T(cx+60,cy-40,'La capital',36)
+a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-369,cy-83,'El Alto',30,(255,222,120)); T(cx-240,cy-462+80,'El Colegio',26,(255,222,120)); T(cx+60,cy-40,'La capital',36)
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
-for a in ((165,240,'Rayo, la sierra'),(800,215,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
+for a in ((165,240,'Rayo, la sierra'),(1035,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
 G2=1; x0,y0=1010*G+240,1545*G+60; d.rectangle([x0*K,y0*K,(x0+800)*K,(y0+300)*K],fill=(250,244,226),outline=(110,92,66),width=8)
 def leg(i,draw,t): draw((x0+45)*K,(y0+48+i*68)*K); d.text(((x0+90)*K,(y0+48+i*68)*K),t,font=F(30),fill=(60,48,36),anchor='lm')
 r=16*K
