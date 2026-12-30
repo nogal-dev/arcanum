@@ -8,25 +8,40 @@
 - **Pocas asignaturas,** y cada rango aprende más de cada una. Como hay seis clases por rango, lo mejor serían seis asignaturas: una por aula.
 - **El Círculo tendrá algo parecido,** pero no un colegio con clases. Se piensa aparte.
 
-## Propuesta de Claude, por hablar (`zonas/colegio-clases.jpg`, `tools/planos/colegio_clases.py`)
+**Decidido después, el mismo día** (sobre la propuesta de Claude):
 
-| Asignatura | De qué va | La prueba | Lo que te llevas |
-|---|---|---|---|
-| **Formas** | Lanzar bien | Dianas que se mueven | Maestría de una forma |
-| **Elementos** | Qué pasa cuando dos se juntan | Adivinar qué sale antes de mezclar | Maestría de un elemento |
-| **Conjuros** | Resolver sin atacar | Una maqueta con un lío dentro | Conjuros nuevos |
-| **Runas** | Grabar un hechizo | Trazarla con buen pulso | Maestría, y entender las runas que encuentras. La da Brannoc |
-| **Criaturas** | Leer a un bicho antes de que se mueva | Uno vivo delante: ¿qué va a hacer? | Páginas del bestiario |
-| **Historia** | De dónde sale todo, y lo que no cuentan | Un test con respuestas malísimas | Rumores y pistas |
+- **Las seis asignaturas y su premio** le valen: Formas, Elementos, Conjuros, Runas, Criaturas e Historia (`zonas/colegio-clases.jpg`, `tools/planos/colegio_clases.py`).
+- **24 lecciones cortas que son seis juegos.** El mismo cada año, más difícil. Como ya te han enseñado a jugarlo, en el último año se puede pedir bastante más sin que nadie se atasque.
+- **Vas cuando quieras, de día.** Nadie pasa lista ni se suspende.
+- **Dos rangos distintos: el de mago y el académico.** Las clases no hacen falta para el de mago (quizá más adelante, si se ve que no es difícil). Se apunta en algún sitio cada clase que completas, y al acabar un curso subes de rango académico. **Con los dos al máximo se te reconoce como el mago absoluto.**
+- **Tiene que compensar, y más en los últimos años.** Quien pruebe la primera clase tiene que pensar que merece la pena hacer el resto. Si da lo mismo que pegarle a dos enemigos, nadie vuelve. Quien no va, consigue menos, como con las secundarias de cualquier juego. (Claude había propuesto poca maestría para que nadie se quedara atrás: descartado.)
+- **Runas** puede dar un hueco de runa.
 
-**Cómo iría:**
+## Las asignaturas
 
-- **24 lecciones,** seis por rango, de unos pocos minutos. Seis juegos que crecen, no 24 distintos.
-- **Solo de día,** cuando quieras. Nadie pasa lista y no se suspende: se repite. No hacen falta para subir de rango; el rango solo abre las aulas de más arriba.
-- **Al acabar las seis de un rango,** un examen que las junta.
-- **De Maestro, la última la das tú,** a los que empiezan.
-- **Compañeros de tu año,** dos o tres, siempre los mismos, a los que ves crecer. Uno aprende algo que no debía en Historia. Un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
+| Asignatura | De qué va | La prueba |
+|---|---|---|
+| **Formas** | Lanzar bien | Dianas que se mueven |
+| **Elementos** | Qué pasa cuando dos se juntan | Adivinar qué sale antes de mezclar |
+| **Conjuros** | Resolver sin atacar | Una maqueta con un lío dentro |
+| **Runas** | Grabar un hechizo | Trazarla con buen pulso. La da Brannoc |
+| **Criaturas** | Leer a un bicho antes de que se mueva | Uno vivo delante: ¿qué va a hacer? |
+| **Historia** | De dónde sale todo, y lo que no cuentan | Un test con respuestas malísimas |
 
-**Lo que se deja fuera a propósito:** Pociones, porque la alquimia ya tiene sus maestros repartidos por el mundo (`maestros.md`); Vuelo, que va casi al final del juego (`volar.md`); y los duelos, que irían fuera de clase, en los campos de práctica.
+## La cartilla (propuesta de Claude, por aprobar; `zonas/colegio-cartilla.jpg`, `tools/planos/colegio_cartilla.py`)
 
-**Con cuidado:** la maestría que dan tiene que ser poca, para que nadie se sienta obligado a ir.
+Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos, un examen que los junta.
+
+| Curso | Formas y Elementos | Conjuros | Runas | Criaturas | Historia | El examen |
+|---|---|---|---|---|---|---|
+| 1.º Bachiller | 2 niveles cada una, de lo que elijas | Uno nuevo | Leerlas y grabarlas | Entiendes del todo a una | La pista de un tesoro | Una banda en la túnica |
+| 2.º Licenciado | Otros 2 | Otro | Una runa | A dos | Otra pista, y algo que no cuadra | La llave del laboratorio |
+| 3.º Doctor | Otros 2 | Uno grande | **Un hueco más en un hechizo** | A tres | La parte cerrada de la biblioteca | Tu nombre en la pared |
+| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | Una que solo existe aquí | Ves venir los golpes de todas | La verdad sobre el Aro | Das la última clase |
+
+- **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
+- **Mago absoluto: el Cénit.** Gran Maestro y Catedrático a la vez. Hace doscientos años que nadie lo es. Las runas del Aro brillan para siempre del color de tu elemento.
+- **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
+- **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
+
+**Fuera a propósito:** Pociones, porque la alquimia ya tiene sus maestros por el mundo (`maestros.md`); Vuelo, casi al final del juego (`volar.md`); los duelos, en los campos de práctica.
