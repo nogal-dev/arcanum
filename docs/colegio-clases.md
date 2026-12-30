@@ -15,7 +15,10 @@
 - **Vas cuando quieras, de día.** Nadie pasa lista ni se suspende.
 - **Dos rangos distintos: el de mago y el académico.** Las clases no hacen falta para el de mago (quizá más adelante, si se ve que no es difícil). Se apunta en algún sitio cada clase que completas, y al acabar un curso subes de rango académico. **Con los dos al máximo se te reconoce como el mago absoluto.**
 - **Tiene que compensar, y más en los últimos años.** Quien pruebe la primera clase tiene que pensar que merece la pena hacer el resto. Si da lo mismo que pegarle a dos enemigos, nadie vuelve. Quien no va, consigue menos, como con las secundarias de cualquier juego. (Claude había propuesto poca maestría para que nadie se quedara atrás: descartado.)
-- **Runas** puede dar un hueco de runa.
+- **La prueba de cada clase es el examen de esa asignatura.** Al pasarlo tienes la asignatura aprobada ese curso. No hay otro examen aparte.
+- **Curso a curso:** hay que aprobar las seis de un curso para pasar al siguiente. No se pueden hacer del tirón las cuatro de Runas.
+- **Runas: el hueco de más se gana en tercero,** el curso que te lleva a Maestro, porque es lo que más se nota jugando y no debe quedar para el final. **El último año da una runa muy buena,** por decidir cuál.
+- **Los rumores animan a ir** (idea del dueño): pasas cerca de alumnos más avanzados, los oyes hablar de lo que da un examen, y te cae el rumor, dicho como se dice un rumor y no como un dato.
 
 ## Las asignaturas
 
@@ -30,18 +33,34 @@
 
 ## La cartilla (propuesta de Claude, por aprobar; `zonas/colegio-cartilla.jpg`, `tools/planos/colegio_cartilla.py`)
 
-Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos, un examen que los junta.
+Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller, Licenciado, Doctor y Catedrático. Con los seis sellos subes de rango y se abre el curso siguiente.
 
-| Curso | Formas y Elementos | Conjuros | Runas | Criaturas | Historia | El examen |
+| Curso | Formas y Elementos | Conjuros | Runas | Criaturas | Historia | Al acabar el curso |
 |---|---|---|---|---|---|---|
 | 1.º Bachiller | 2 niveles cada una, de lo que elijas | Uno nuevo | Leerlas y grabarlas | Entiendes del todo a una | La pista de un tesoro | Una banda en la túnica |
 | 2.º Licenciado | Otros 2 | Otro | Una runa | A dos | Otra pista, y algo que no cuadra | La llave del laboratorio |
 | 3.º Doctor | Otros 2 | Uno grande | **Un hueco más en un hechizo** | A tres | La parte cerrada de la biblioteca | Tu nombre en la pared |
-| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | Una que solo existe aquí | Ves venir los golpes de todas | La verdad sobre el Aro | Das la última clase |
+| 4.º Catedrático | Otros 2 | Uno que solo se aprende aquí | **Una runa muy buena** (por decidir) | Ves venir los golpes de todas | La verdad sobre el Aro | Das la última clase |
 
+- **Qué abre cada rango** (por decidir): el de mago abre el pasillo del Aro, así que se anda por donde te toca; el académico, las clases. Así nadie se queda sin subir por no estudiar, ni sin estudiar por no haber fundado aún su pueblo.
 - **Por qué dos niveles siempre y no más cada año:** cada nivel cuesta más que el anterior, así que el premio crece solo. Con los números de hoy, dos niveles de un elemento son 183 puntos en el nivel 6, 1.096 en el 15 y 9.764 en el 26, y lanzar un hechizo en combate da uno. Cuatro niveles al final serían más que todo lo practicado hasta entonces.
 - **Mago absoluto: el Cénit.** Gran Maestro y Catedrático a la vez. Hace doscientos años que nadie lo es. Las runas del Aro brillan para siempre del color de tu elemento.
 - **De Gran Maestro se puede seguir yendo a clase,** y al profesor le tiembla la tiza.
 - **Compañeros de tu año,** dos o tres, siempre los mismos. Uno pregunta demasiado en Historia; un día no viene, su cama está hecha y nadie dice nada: está en el sótano.
+
+## Los rumores (escritos por Claude, por aprobar)
+
+Con lo que ya hay (`rumores.md`): parejas que hablan, y la nota que te cae. **Dónde:** en el comedor a mediodía, que es donde se mezclan los rangos, y junto a las puertas del pasillo. Cada uno sale cuando aún no has llegado a ese curso.
+
+| Asignatura | Lo que oyes | Lo que se te apunta |
+|---|---|---|
+| Runas | «Me queda Runas para ser Maestra.» «¿Es verdad lo del final?» «A mi compañera le cabe una runa más. Donde antes no cabía.» | Dicen que quien aprueba Runas de tercero aprende a meter una runa donde ya no cabe |
+| Formas | «Antes de Formas no le daba a una vaca.» «¿Y ahora?» «Ahora la vaca me tiene miedo.» | En Formas, por lo visto, se aprende en una tarde lo que en meses de camino |
+| Elementos | «Salí de Elementos sin cejas.» «¿Y vas a volver?» «El fuego me sale mejor que nunca. Las cejas crecen.» | Alguien perdió las cejas en Elementos, y piensa volver |
+| Conjuros | «El de cuarto no está en ningún libro. Lo he buscado.» «¿Y en la parte cerrada?» «Baja la voz.» | En Conjuros enseñan uno que no viene en los libros |
+| Criaturas | «La de Criaturas ni se gira cuando le van a morder. Se aparta y sigue hablando.» | La profesora de Criaturas sabe por dónde viene el golpe antes de que venga |
+| Historia | «A los de tercero les abren la verja de la biblioteca.» «Mi hermano entró. No quiere hablar de eso.» | En tercero de Historia te dejan pasar la verja de la biblioteca |
+
+Y uno fuera, en la capital, para quien aún no ha ido: «Mi sobrina lleva un mes en el Colegio y ya enciende la lumbre desde la cama.» «Pues la mía lleva un año y ha vuelto diciendo que mi casa está torcida.»
 
 **Fuera a propósito:** Pociones, porque la alquimia ya tiene sus maestros por el mundo (`maestros.md`); Vuelo, casi al final del juego (`volar.md`); los duelos, en los campos de práctica.
