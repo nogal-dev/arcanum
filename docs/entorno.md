@@ -24,6 +24,21 @@ Regla general, idea del dueño (27 de diciembre). No está construida, salvo lo 
 
 **Ya hay un caso en el juego:** en el Risco del Vendaval, las rachas llevan tus hechizos más lejos a favor y menos en contra (v0.141).
 
+## Trozos de metal que conducen (dueño, 30 de diciembre; sin construir)
+
+- **De cualquier enemigo hecho de metal saltan trozos al pegarle.** Se quedan en el suelo de 6 a 8 segundos, se pisan sin chocar y **el rayo salta por ellos y llega más lejos.** Había pocos conductores.
+
+**Cómo salta hoy el rayo** (mirado en el código): la cadena, 3,3 casillas entre salto y salto y tres enemigos (hasta seis con maestría), cada uno al 85 % del anterior; el orbe, un solo salto de 4,2 casillas al 60 %; de hierro a hierro por naturaleza, 3,1 casillas y dos enemigos. Nada del suelo conduce todavía. La lanza de rayo ya manda al que queda suelto contra las cuchillas clavadas.
+
+**Propuesta de Claude, por aprobar:**
+
+- **El trozo es un puente, no un blanco:** solo se usa si desde él se llega a un enemigo. No gasta salto ni quita fuerza, y cada uno cuenta una vez por hechizo.
+- **Siete segundos,** y parpadean en el último (del Cartógrafo).
+- **Cada enemigo suelta los suyos una vez,** no a cada golpe: si no, el suelo se llena y el rayo llega siempre.
+- **También le sirven al rayo de los enemigos,** como el resto de esta regla.
+- **Lo que ya cae al suelo conduce mientras esté ahí:** la tuerca de la urraca, los aros caídos de la lombriz, las virutas de la hormiga león.
+- **Quién suelta trozos:** la urraca (tres), el quitapiedras (dientes y remaches) y el tejón (una esquina de la plancha). De los que ya están en el juego, el centinela de hierro, el de la tormenta y el gólem yunque.
+
 ## Propuesta de Claude, por hablar
 
 **Para que se entienda sin explicarlo:**
