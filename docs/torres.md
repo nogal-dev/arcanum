@@ -60,6 +60,8 @@ La Orden Solana y el Círculo de Ceniza van a cambiar bastante. Aquí se junta l
 
 ### La misión: Que se sostenga solo (propuesta de Claude, por aprobar)
 
+**Cuándo:** después de la batalla final y de ser el Cénit (`final.md`, «Después del final hay misiones de verdad»). Hasta entonces lo sostiene ella.
+
 1. **El primer día.** Lo levantas tú y las runas pasan a tu color. No puedes salir del Colegio: si te alejas, el Aro se inclina, se oyen platos en el comedor y vuelves corriendo. Dura poco, es para reírse. Solenne, que ha hecho la maleta, la deja en el suelo.
 2. **La idea sale de la capital.** Su círculo lleva siglos cerrado sin que nadie le dé maná, porque lo alimenta el agua del manantial (`final.md`). Hace falta algo que corra siempre, y en un colegio lo que corre siempre es la magia que se desperdicia.
 3. **Una pieza por asignatura,** cada una con su juego, ya difícil: Historia encuentra el trazo que falta; Elementos, con qué se graba; Runas, grabarlo; Conjuros, probarlo en una maqueta del Aro; Formas, llenarlo por primera vez; Criaturas, sacar al bicho que ya se ha mudado al hueco caliente.

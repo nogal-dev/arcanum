@@ -31,6 +31,20 @@ Propuesta de Claude:
 - **Los dos sitios cambian poco a poco,** y en parte según lo que decidas.
 - **Pocas decisiones, y que cambien algo de verdad.** No es otro pueblo que construir: para eso ya está el tuyo (`asentamiento.md`).
 
+## Después del final hay misiones de verdad (norma del dueño, 30 de diciembre)
+
+- **Lo que le fastidia de muchos juegos:** matas al malo final, eres el más fuerte del mundo y ahí se acaba todo. Nadie te pide nada, como si con eso se hubiera arreglado hasta el hambre.
+- **Es justo al revés:** ahora que eres el mago más poderoso es cuando más se te puede pedir. Se guardan misiones para cuando el jugador cree que ya no queda nada, después de la gran celebración.
+- **Muchas de las de Solenne y el Aro van aquí,** después de ser el Cénit (`torres.md`).
+
+**Ya pensadas para entonces:** «Que se sostenga solo» y la vuelta de Solenne a la isla, volar (`volar.md`), el último nivel de tu pueblo (`asentamiento.md`), la que acaba con el gremio de ladrones o con el de aventureros (`gremios.md`), y rehacer la fortaleza o gobernar la capital (aquí mismo).
+
+**Propuesta de Claude, por aprobar:**
+
+- **Tres clases de encargo:** lo que solo tú puedes hacer; lo que pasa porque eres tú (alguien que quiere que le enseñes, un sitio que te tiene miedo, quien viene a retarte); y lo pequeño de siempre, porque a Tansy se le siguen escapando las cabras y le da igual quién seas.
+- **La fiesta no cierra nada:** en plena celebración se te acercan tres personas, una detrás de otra, y cada una trae algo.
+- **El Aro no pasa a ti hasta después de la batalla final,** aunque ya seas el Cénit. Quien lo sostiene no puede alejarse, y en la capital haces falta tú: Solenne aguanta hasta entonces.
+
 ## La capital después, si te la quedas (ideas del dueño, 26 de diciembre)
 
 La partida sigue después del final, así que la ciudad se rediseña por partes para que se vea lo que pasó. **Son ideas, para verlas cuando toque:**
