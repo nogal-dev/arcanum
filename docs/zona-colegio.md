@@ -33,13 +33,18 @@ Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zo
 - **El aro sigue por debajo del suelo.** Ahí hay cosas encerradas, o un grimorio oscuro, o parte de uno.
 - **Más adelante, sin decidir:** que se abra un portal en medio, o que el Gran Maestro lance un conjuro desde él, cargando la energía en el centro y disparándola.
 
-**El Aro doble** (idea del dueño, 30 de diciembre; por confirmar): dos aros, y uno gira. Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif` (`tools/planos/colegio_aro.py`). Propuesto por Claude sobre eso:
+### Doble, y uno gira (idea del dueño, aprobado el 30 de diciembre)
 
-- **El de fuera está quieto,** clavado en el suelo: es el colegio, con su trozo enterrado. **El de dentro cuelga de él y gira sobre sí mismo:** es el de los maestros. Se tocan solo arriba, y por ahí se pasa de uno a otro.
-- **Es la aguja del reloj.** Da una vuelta al día, con una punta dorada que señala la hora en las piedras del patio. Desde arriba se lee muy bien. Sustituye a la sombra de la torre.
-- **A mediodía y a medianoche los dos aros se alinean** y parecen uno solo. Son los momentos para que se abra algo.
-- **Para cargar un conjuro, el de dentro se acelera** hasta parecer una esfera, y la energía se junta en el centro.
-- **Cuando gira deprisa, algo pasa:** lo ve toda la capital.
+Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por dentro, en `zonas/aro-rangos.jpg` (`tools/planos/colegio_aro.py`). El dueño va a seguir contando la idea desde aquí.
+
+- **El de fuera está quieto** y es el colegio. **Las clases son los tramos del círculo, y suben con el rango:** quien acaba de empezar, cerca del suelo; arriba del todo, el Gran Maestro y la sala del cónclave.
+- **El de dentro no está enganchado a nada.** Lo mueve la magia del Gran Maestro, y por eso gira.
+- **Debajo hay un círculo de runas grabado en el suelo,** que amplifica su poder y le ayuda a sostener el hechizo. Hay más conjuros grabados así.
+- **Encajan al centímetro.** Cuando los dos quedan en el mismo plano, no hay hueco entre ellos: lo justo para que no se toquen.
+- **Es la aguja de un reloj:** el de dentro da una vuelta al día. A mediodía y a medianoche los dos se alinean.
+- **Para cargar un conjuro, el de dentro se acelera** hasta parecer una esfera, y la energía se junta en el centro. Si gira deprisa, algo pasa, y lo ve toda la capital.
+
+**Propuesto por Claude, sin aprobar:** para que encaje así, el borde de fuera del que gira es un poco curvo, como una rodaja de bola. Las runas quedan justo encima de lo enterrado. El círculo también marca dónde no ponerse, porque el aro barre el suelo ahí. El reparto de tramos por rango del dibujo (tres a cada lado) es solo para verlo.
 
 **Propuesto por Claude, sin aprobar:**
 
