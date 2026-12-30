@@ -57,11 +57,13 @@ Animado en `zonas/aro-doble.gif` y `zonas/aro-doble-disparo.gif`; el corte por d
 
 El dueño quiere ahí dormitorios, comedor, sala de reuniones, y salas especiales como un laboratorio. En `zonas/aro-vida.jpg` (`tools/planos/colegio_aro_vida.py`). Su pasillo va por el lado de fuera, pegado al del otro aro, y las habitaciones dan al hueco:
 
-1. **Entrada,** encima de las runas. 2. **Comedor,** todos los rangos juntos. 3. **Cocina.** 4. **Enfermería,** pegada al 5. **Laboratorio.** 6. **Sala sin peso,** la única a la que no llega el hechizo: todo flota. 7. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 8. **Casa del Gran Maestro.** 9. **Habitaciones de los maestros.** 10. **Biblioteca,** con una parte cerrada. 11. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 12. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 13. **Sala común.**
+1. **Comedor,** grande, abajo en el centro y simétrico hacia los dos lados (dueño); todos los rangos juntos. 2. **Cocina,** pegada a un lado (dueño). 3. **Enfermería,** pegada al 4. **Laboratorio.** 5. **Sala sin peso,** la única a la que no llega el hechizo: todo flota. 6. **Sala de reuniones** de los maestros, para lo de cada día (el cónclave es aparte). 7. **Casa del Gran Maestro.** 8. **Habitaciones de los maestros.** 9. **Biblioteca,** con una parte cerrada. 10. **Tu habitación,** que cambia con tu rango; ahí descansas y esperas. 11. **Dormitorios,** con una cama hecha de la que nadie habla: quien dormía ahí está en el sótano. 12. **Sala común,** al otro lado del comedor (propuesta: se acaba de comer y se pasa al fuego).
+
+**La entrada no va aquí** (dueño, 30 de diciembre). Va en **un edificio central al pie del Aro,** uno solo, más o menos un trapecio, que tapa toda la parte baja y la enterrada. Tiene la puerta a la calle y la sala donde llega la gente nueva, y dentro la gravedad es la normal. Sin dibujar todavía. Por ver con él: dónde quedan las runas, que estaban en el suelo de ese mismo sitio (de Claude: en el techo de esa sala, encima de quien entra).
 
 **Cómo se pasa de un aro al otro.** El de dentro gira sobre dos puntos que no se mueven de sitio: arriba y abajo.
 
-- **Abajo,** por las runas, se entra siempre. **Arriba,** la casa del Gran Maestro da siempre al cónclave, y solo él pasa.
+- **Abajo,** se entra siempre, al comedor. **Arriba,** la casa del Gran Maestro da siempre al cónclave, y solo él pasa.
 - **A mediodía se alinean** y los dos pasillos se tocan: se abren todas las puertas y la gente cruza a comer.
 - **A medianoche se alinean del revés:** la misma puerta da al otro lado del aro. Sirve para un secreto.
 - El techo de cristal da la vuelta con el día: desde la cama se ve pasar la capital, el mar y la montaña.
