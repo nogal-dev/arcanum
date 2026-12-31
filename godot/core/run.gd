@@ -27,6 +27,7 @@ var SPRUNG: Array = []      # (traps that have gone off and are doing what they 
 var NOVAS: Array = []      # (your novas while they unfold: Novas)
 var LANCES: Array = []      # (and your lances: Lances)
 var CHANS: Array = []      # (your channels, while you hold them and a moment after: Channels)
+var ORBITS := []       # your orbits, while you hold them and as they go (Orbits)
 var LINKS := []        # your chains, while they go from one to the next (Chains)
 var SHIELDS := []      # your shields and what they leave behind them (Shields)
 var FLAMES: Array = []      # (light's, on the ground: Flames)
@@ -47,7 +48,6 @@ var counters := {}
 var pulse_t := 0.0
 var orbs: Array = []
 var aura := {"r": 0.0, "el": "fire"}
-var orbit_hit := {}
 var beam_hits := {}
 ## Seconds left in which hits carry an extra element (Convergence).
 var converge := 0.0
@@ -162,7 +162,7 @@ func _init() -> void:
 func clear_zone() -> void:
 	for e in E:
 		if is_instance_valid(e): e.queue_free()
-	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
+	E = []; PR = []; TR = []; SPRUNG = []; NOVAS = []; LANCES = []; CHANS = []; Channels.wipe(); ORBITS = []; Orbits.wipe(); SHIELDS = []; Shields.wipe(); Chains.wipe(LINKS); LINKS = []; FLAMES = []; Flames.wipe(); Umbra.wipe(SHADES); SHADES = []; WV = []; ZN = []; SU = []; TE = []; FX = []; TX = []; delayed = []; EO = []; cfx = {}
 	calls = []
 	chan = []
 	for i in 4: chan.append({"t": 0.0, "held": 0.0, "on": false, "ang": 0.0, "reach": 0.0})
@@ -170,7 +170,6 @@ func clear_zone() -> void:
 		"lightningHits": 0, "tempoCasts": 0, "convergeCasts": 0, "earthHits": 0, "backdraft": 0, "upwelling": 0, "novas": 0}
 	orbs = []
 	aura = {"r": 0.0, "el": "fire"}
-	orbit_hit = {}
 	beam_hits = {}
 	shield = {"t": 0.0, "total": 0.0, "age": 0.0, "ang": 0.0, "half": 0.0, "R": 44.0, "el": "fire", "mods": null, "dmg": 0.0, "touched": {}}
 

@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.186: las doce órbitas
+
+**Qué trae:** cada elemento gira a su manera y te pide moverte de otra forma, con los números que aprobaste. Luz y oscuridad, solo desde F1.
+
+**Lo que decidí yo:** al acabar, cada una se deshace a su manera en menos de un segundo; a la maestría «Satélite», donde no hay cosas que contar (agua, arena, vapor, oscuridad), le he puesto un 25 % más de daño; la runa Gemelos da un segundo anillo.
+
+**Para mirar jugando:** si el fuego lleno (100 por segundo a todos los que tengas pegados) se queda como la única que merece la pena; si la marea del agua se deja seguir; si la roca de la tierra tapa demasiado; si se cogen los frutos de la planta en mitad de una pelea; si la del viento, corriendo, hace que nadie te alcance.
+
 ## v0.185: las doce lanzas con la runa de Búsqueda
 
 **Qué trae:** la lanza ya no se tuerce hacia uno: va de un enemigo al siguiente, cada elemento a su manera, según los dibujos que aprobaste.
@@ -10,7 +18,7 @@ Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin q
 
 **Lo que decidí yo:** el dragón, el círculo del acero, el giro del hielo y los agujeros de la arena no gastan de las once casillas; si una curva fuera a chocar con algo que en línea recta se libra, va recta.
 
-**Para mirar jugando:** si es demasiado fuerte. Si lo es, bajaría el número de enemigos antes que el daño.
+**Si es fuerte, está bien** (dueño, 31 de diciembre): la runa teledirige, y para eso está. No hay nada que bajar.
 
 ## v0.184.1: cada orbe, a su velocidad
 

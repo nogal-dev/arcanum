@@ -154,7 +154,7 @@ Efectos en `cadenas.md`. Elegidos el 28 de diciembre; montadas en la v0.183. La 
 
 ### Órbita: algo gira a tu alrededor mientras la mantienes
 
-Efectos en `orbitas.md`. Elegidos el 28 de diciembre, sin montar.
+Efectos en `orbitas.md`. Elegidos el 28 de diciembre, montados en la v0.186.
 
 | Elemento | Español | Inglés |
 |---|---|---|

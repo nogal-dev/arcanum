@@ -271,9 +271,13 @@ func _physics_process(dt: float) -> void:
 	Conjure.update(dt)
 	Crossing.update(dt)
 	Hearth.update(dt)
-	if player.running or Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands():
+	var tied: bool = Run.shield.t > 0 or Conjure.is_open() or walked or away or Grip.busy() or Sled.busy() or Kite.holds() or Prep.hands() or Storm.hands()
+	if player.running or tied:
 		# (no spells while you choose what to conjure, or while its circle forms)
-		for i in 4: Spells.release(i)
+		for i in 4:
+			# (wind's orbit is the only thing you can keep up at a run)
+			if not tied and slots[i] and Orbits.sails(i) and (not Run.eat_click or t.has("slots")) and not Knell.hands() and not Hermit.hands(): Spells.hold_slot(i, dt, player.aim.x, player.aim.y)
+			else: Spells.release(i)
 	else:
 		# you can cast anywhere, the village included (it only teaches out in the world)
 		if Run.eat_click and not Input.is_mouse_button_pressed(MOUSE_BUTTON_LEFT): Run.eat_click = false

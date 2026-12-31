@@ -272,7 +272,9 @@ const SLEEP := 1500.0
 static func update(dt: float, zone: Zone) -> void:
 	var P := Run.P
 	update_orbs(dt)
-	for t in Run.TE: t.t -= dt
+	# (inside a circle of your sand time goes slowly for them: what they are about to do, too)
+	var sandy := Run.ORBITS.any(func(w): return w.el == "sand" and w.ended < 0)
+	for t in Run.TE: t.t -= dt * (Orbits.clock(t.by.position, t.by) if sandy and t.get("by") is Enemy and is_instance_valid(t.by) else 1.0)
 	resolve_tele()
 	Run.fight = maxf(0, Run.fight - dt)
 	for e: Enemy in Run.E:
@@ -340,7 +342,8 @@ static func update(dt: float, zone: Zone) -> void:
 				# (a camp has its own alarm: world/bandits.gd)
 				if o.trouble == "" and o.yielded == "" and o.camp == "" and Vector2(o.x - e.x, o.y - e.y).length() < 180: o.aggro = true
 		if e.aggro and d > 1300 and not Sight.night: e.aggro = false
-		var f := Combat.speed_factor(e, true)
+		var pace := Orbits.clock(e.position, e) if sandy else 1.0
+		var f := Combat.speed_factor(e, true) * pace
 		var mv := Vector2.ZERO
 		var round_ := false      # (they go by the way round)
 		if e.aggro and Q.hp > 0:
@@ -360,7 +363,7 @@ static func update(dt: float, zone: Zone) -> void:
 						mv = way
 						round_ = true
 			elif d < want * .5: mv = -dv / d * .5
-			e.cd -= dt * (1.0 if f > 0 or (e.clutched > Run.time and e.stun <= 0 and e.frozen <= 0) else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
+			e.cd -= dt * pace * (1.0 if f > 0 or (e.clutched > Run.time and e.stun <= 0 and e.frozen <= 0) else 0.0) * (.75 if e.st.frost > 0 and M("frost", "Numb") else 1.0)
 			# (the pebble sprite has to whirl its arm first: it waits until you are within reach)
 			if d >= reach + 20 and StoneArt.lead(e) > 0: e.cd = maxf(e.cd, StoneArt.lead(e))
 			if watery and not WaterFoes.ready(e): e.cd = maxf(e.cd, .1)

@@ -921,10 +921,7 @@ Sanctuary,Sanctuary,Santuario
 A perfect block makes you take 30% less damage for 3 seconds.,A perfect block makes you take 30% less damage for 3 seconds.,Un bloqueo perfecto te hace recibir un 30% menos de daño durante 3 segundos.
 "The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.","The shield flies forward when it drops, and perfect blocks protect you for 3 seconds.",El escudo sale despedido hacia delante al caer y los bloqueos perfectos te protegen durante 3 segundos.
 Satellite,Satellite,Satélite
-One more orb circles you.,One more orb circles you.,Un orbe más gira a tu alrededor.
 Heavy orbit,Heavy orbit,Órbita pesada
-Circling orbs hit 30% harder.,Circling orbs hit 30% harder.,Los orbes que giran golpean un 30% más fuerte.
-"One more orb, and all of them hit 30% harder.","One more orb, and all of them hit 30% harder.","Un orbe más, y todos golpean un 30% más fuerte."
 Wide orbit,Wide orbit,Órbita amplia
 Orbs circle 30% further out.,Orbs circle 30% further out.,Los orbes giran un 30% más lejos.
 Twin rings,Twin rings,Anillos gemelos
@@ -8779,7 +8776,34 @@ Boiling Point,Boiling Point,Punto de ebullición
 Constellation,Constellation,Constelación
 Shared Fate,Shared Fate,Destino compartido
 Waterlogged,Waterlogged,Lastre
-"Light and darkness only have orbs, lances, novas, channels, shields and chains for now.","Light and darkness only have orbs, lances, novas, channels, shields and chains for now.","Luz y oscuridad solo tienen orbe, lanza, nova, canalización, escudo y cadena por ahora."
 Each jump hits 15% harder than the one before.,Each jump hits 15% harder than the one before.,Cada salto golpea un 15 % más fuerte que el anterior.
 "Two more jumps, each hitting 15% harder than the last.","Two more jumps, each hitting 15% harder than the last.","Dos saltos más, y cada uno golpea un 15 % más fuerte que el anterior."
 "This lance goes from one enemy to the next.","This lance goes from one enemy to the next.","Esta lanza va de un enemigo al siguiente."
+"It feeds on those it hits. It begins with three balls and each blow adds one, up to eight. After a second without hitting anybody it starts to lose them.","It feeds on those it hits. It begins with three balls and each blow adds one, up to eight. After a second without hitting anybody it starts to lose them.","Se alimenta de los que golpea. Empieza con tres bolas y cada golpe añade una, hasta ocho. Tras un segundo sin golpear a nadie, empieza a perderlas."
+"It rises and falls like the tide. As it opens it pushes them away, and as it comes back it drags them toward you.","It rises and falls like the tide. As it opens it pushes them away, and as it comes back it drags them toward you.",Sube y baja como la marea. Al abrirse los empuja lejos y al volver los arrastra hacia ti.
+"A single rock, huge and slow. It throws whoever it catches and cuts short what they were doing.","A single rock, huge and slow. It throws whoever it catches and cuts short what they were doing.","Una sola roca, enorme y lenta. Lanza a quien pilla y le corta lo que estuviera haciendo."
+"The only one you can keep up while you run. The faster you go, the faster it turns and the harder it hits, and it pushes them out of your way.","The only one you can keep up while you run. The faster you go, the faster it turns and the harder it hits, and it pushes them out of your way.","La única que puedes mantener mientras corres. Cuanto más rápido vas, más rápido gira y más fuerte golpea, y te los aparta del camino."
+"Five sparks that leap by themselves at whoever is after you, up to four squares away, and come back. They share themselves out.","Five sparks that leap by themselves at whoever is after you, up to four squares away, and come back. They share themselves out.","Cinco chispas que saltan solas a quien va a por ti, a cuatro casillas como mucho, y vuelven. Se reparten entre todos."
+"It forges a sword every half second, up to eight, and they cut as they turn. Let go and they all fly to where you aim: each does as much again.","It forges a sword every half second, up to eight, and they cut as they turn. Let go and they all fly to where you aim: each does as much again.","Forja una espada cada medio segundo, hasta ocho, y cortan al girar. Suelta y todas vuelan adonde apuntas: cada una hace otro tanto."
+"Where its flowers hit, a fruit falls. Walk over it and it heals you 2%; if they tread on it, they crush it.","Where its flowers hit, a fruit falls. Walk over it and it heals you 2%; if they tread on it, they crush it.","Donde golpean sus flores cae un fruto. Pásale por encima y te cura un 2%; si lo pisan ellos, lo aplastan."
+"Snowballs that grow while they hit nobody. In three seconds they are full, and whoever a full one hits is frozen.","Snowballs that grow while they hit nobody. In three seconds they are full, and whoever a full one hits is frozen.","Bolas de nieve que crecen mientras no golpean a nadie. En tres segundos están llenas, y a quien golpea una llena lo congela."
+"Inside the circle, time goes slowly for them: their steps, their attacks and the spells that come in. Not for you.","Inside the circle, time goes slowly for them: their steps, their attacks and the spells that come in. Not for you.","Dentro del círculo el tiempo va despacio para ellos: sus pasos, sus ataques y los hechizos que entran. Para ti, no."
+"They don't stay beside you: they open out in a spiral, growing, until they come undone four squares away.","They don't stay beside you: they open out in a spiral, growing, until they come undone four squares away.","No se quedan a tu lado: se abren en espiral, cada vez más grandes, hasta deshacerse a cuatro casillas."
+"Three flames go round with you, and call those on the ground. Each one adds its own. They heal you, and stay where you let go. Lighting it costs 20 mana.","Three flames go round with you, and call those on the ground. Each one adds its own. They heal you, and stay where you let go. Lighting it costs 20 mana.","Tres llamas giran contigo y llaman a las que haya en el suelo. Cada una suma lo suyo. Te curan, y se quedan donde sueltas. Encenderla cuesta 20 de maná."
+"Your own shadow gets up and goes round you, clawing. Whatever spell you cast, it repeats, at 35%.","Your own shadow gets up and goes round you, clawing. Whatever spell you cast, it repeats, at 35%.","Tu propia sombra se levanta y da vueltas a tu alrededor a zarpazos. El hechizo que lances, ella lo repite, al 35%."
+Will-o'-the-Wisp Dance,Will-o'-the-Wisp Dance,Danza fatua
+Ebb and Flow,Ebb and Flow,Flujo y reflujo
+Wandering Boulder,Wandering Boulder,Mole errante
+Full Sail,Full Sail,Viento en popa
+Electric Swarm,Electric Swarm,Enjambre eléctrico
+Waltz of Swords,Waltz of Swords,Vals de espadas
+Flower Crown,Flower Crown,Corona floral
+Snow Carousel,Snow Carousel,Carrusel de nieve
+Sands of Time,Sands of Time,Arenas del tiempo
+Nebula,Nebula,Nebulosa
+Candelabra,Candelabra,Candelabro
+Sinister Double,Sinister Double,Doble siniestro
+"One more circles you. Where they can't be counted, 25% more damage.","One more circles you. Where they can't be counted, 25% more damage.","Una más gira a tu alrededor. Donde no se pueden contar, un 25% más de daño."
+What circles you hits 30% harder.,What circles you hits 30% harder.,Lo que gira a tu alrededor golpea un 30% más fuerte.
+"One more, and all of them hit 30% harder.","One more, and all of them hit 30% harder.","Una más, y todas golpean un 30% más fuerte."
+"Light and darkness only have orbs, lances, novas, channels, shields, chains and orbits for now.","Light and darkness only have orbs, lances, novas, channels, shields, chains and orbits for now.","Luz y oscuridad solo tienen orbe, lanza, nova, canalización, escudo, cadena y órbita por ahora."

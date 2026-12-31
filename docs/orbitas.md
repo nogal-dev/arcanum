@@ -1,10 +1,10 @@
 # Las órbitas, elemento por elemento (28 de diciembre)
 
-**Efectos aprobados por el dueño, sin montar.** La del acero es idea suya. Los nombres, también, abajo.
+**Efectos aprobados por el dueño, montados en la v0.186** (`world/orbits.gd`, `data/orbit_data.gd`). La del acero es idea suya. Los nombres, también, abajo.
 
 ![Boceto](orbitas.png)
 
-## Cómo es hoy
+## Cómo era
 
 Mientras mantienes el botón, tres orbes giran a algo más de una casilla de ti y golpean a quien tocan. Gasta 12 de maná por segundo. Mientras tanto puedes andar, pero no correr, como con cualquier hechizo. Los diez elementos hacen lo mismo con otro color.
 
@@ -34,7 +34,7 @@ En la órbita, **tu arma es dónde te pones.** Cada elemento gira a su manera y 
 - **Tierra:** a un jefe no le corta los ataques grandes.
 - **Planta:** cura solo si vas a por los frutos; duran cinco segundos. Nada de curarse quieto.
 - **Acero:** el libro se cierra de golpe al soltar. Con menos de tres espadas, no: salen sin más. Al dispararse, las espadas se quedan clavadas en el suelo cuatro segundos (dueño, 28 de diciembre): es metal para el haz de rayo (`haces.md`).
-- **Viento:** hoy no se puede lanzar nada corriendo. Esta sería la única excepción, y solo ella: corriendo sigues sin poder lanzar lo demás.
+- **Viento:** no se puede lanzar nada corriendo. Esta es la única excepción, y solo ella: corriendo sigues sin poder lanzar lo demás.
 - **Relámpago:** no elige a quien no te haya visto, para no despertar a nadie sin querer.
 - **Aura:** será la otra que te rodea. La órbita son cosas que giran y dan; el aura tendrá que ser algo que cambie el sitio donde estás.
 - **Mejoras que chocan:** «Fling» (soltar los orbes) ya lo hace el acero; «Gravity» con el agua; «Planetary» con la tierra; «Satellite» con el fuego, el acero y la tierra. Para el repaso de las maestrías.
@@ -52,8 +52,8 @@ Elegidos por el dueño el 28 de diciembre.
 
 | Elemento | Español | Inglés |
 |---|---|---|
-| Fuego | Danza de brasas | Dance of Embers |
-| Agua | Vaivén de marea | Tidal Sway |
+| Fuego | Danza fatua | Will-o'-the-Wisp Dance |
+| Agua | Flujo y reflujo | Ebb and Flow |
 | Tierra | Mole errante | Wandering Boulder |
 | Viento | Viento en popa | Full Sail |
 | Relámpago | Enjambre eléctrico | Electric Swarm |

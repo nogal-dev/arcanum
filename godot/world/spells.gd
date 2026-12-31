@@ -169,6 +169,7 @@ static func cast_slot(i: int, tx: float, ty: float) -> void:
 	Run.fx_ctx = {"tier": mods.tier, "el": el}
 	if el == "light": Flames.fire(base, mods)
 	cast.call(base)
+	if not Run.ORBITS.is_empty(): Orbits.copy(form, el, base, mods, Vector2(tx, ty))
 	# Resonance: it sounds again a second later, where you aimed, at half strength
 	if rn.has("resonance") and Runes.fits("resonance", form): Run.after(RuneData.ECHO_T, func(): cast.call(base * RuneData.ECHO_K))
 	Run.fx_ctx = {}
@@ -526,7 +527,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	var slot: Dictionary = Save.d.slots[i]
 	var P := Run.P
 	var ch: Dictionary = Run.chan[i]
-	if slot.el == null or slot.form == null or not MagicData.HELD.has(slot.form) or P.stun > 0 or P.frozen > 0:
+	if slot.el == null or slot.form == null or not MagicData.HELD.has(slot.form) or (slot.el in MagicData.LATE and not slot.form in LateData.FORMS) or P.stun > 0 or P.frozen > 0:
 		ch.on = false
 		return
 	var el: String = slot.el
@@ -539,6 +540,9 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	var mods := _mods_of_slot(i, el, form)
 	mods.range += Heights.reach(Run.zone, Run.P.position, Run.P.aim) + Peaks.reach(Run.P.position, Run.P.aim)  # higher ground reaches farther (v0.68), and so does the wind behind it (v0.141)
 	var drain: float = MagicData.FORM_BASE[form].mana * maxf(.2, 1 + mods.mana) * (.7 if M("channel", "Efficient") else 1.0) * dt
+	# (light calls its flames at a cost, and has to be started)
+	if form == "orbit" and el == "light" and not ch.on:
+		drain += OrbitData.KINDS.light.costs * maxf(.2, 1 + mods.mana)
 	if P.mana < drain:
 		release(i)
 		return
@@ -573,7 +577,7 @@ static func hold_slot(i: int, dt: float, tx: float, ty: float) -> void:
 	match form:
 		"channel": Channels.hold(ch, el, base, mods, Vector2(tx, ty), dt, drain / maxf(dt, .001))
 		"beam": _beam(ch, el, base, mods, c, a, ca, sa, dt)
-		"orbit": _orbit(ch, el, base, mods, c, dt)
+		"orbit": Orbits.hold(ch, el, base, mods, Vector2(tx, ty), dt)
 		_: _aura(ch, el, base, mods, c)
 	Run.fx_ctx = {}
 	Sight.noise(P.position, el)
@@ -631,47 +635,6 @@ static func _beam(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 			if not hit.has(e): Run.beam_hits.erase(e)
 
 
-static func _orbit(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color, dt: float) -> void:
-	var P := Run.P
-	var n := 3 + (1 if M("orbit", "Satellite") else 0)
-	var R := 62 * (1.3 if M("orbit", "Wide orbit") else 1.0)
-	var big := 2.0 if M("orbit", "Planetary") else 1.0
-	# runes (v0.69): Gemini doubles the orbs at 60%; Distance keeps them where you aimed; Seeking reaches out to an enemy
-	var rk := 1.0
-	if mods.runes.has("gemini"):
-		n *= 2
-		rk = RuneData.TWIN_K
-	var cen: Vector2 = ch.at if ch.get("at") != null else P.position
-	if mods.runes.has("seeking"):
-		var e := Run.nearest_enemy(cen.x, cen.y, R * 2.2)
-		if e: R = clampf(cen.distance_to(e.position), R, R * 2)
-	ch.ang += dt * 3 * (1.4 if M("orbit", "Swift orbit") else 1.0) * (1 + mods.speed)
-	Run.orbs = []
-	var rings := [[R, 1]]
-	if M("orbit", "Twin rings"): rings.append([R * .55, -1])
-	if M("orbit", "Gravity"):
-		for e in Run.enemies_near(cen.x, cen.y, R + 80): Combat.shove(e, (cen.x - e.x) * 20 * dt, (cen.y - e.y) * 20 * dt, dt)
-	for rg in rings:
-		for k in n:
-			var oa: float = rg[1] * ch.ang + k * TAU / n
-			var ox: float = cen.x + cos(oa) * rg[0]
-			var oy: float = cen.y + sin(oa) * rg[0]
-			var r: float = 8 * big * (1 + mods.area * .5)
-			if M("orbit", "Shield"):
-				for q in Run.PR:
-					if q.team == "enemy" and Vector2(q.x - ox, q.y - oy).length() < r + q.r + 4:
-						q.life = 0.0
-						q.hit.append(P)
-						Run.ring(q.x, q.y, 14, c, .2)
-			Run.orbs.append({"x": ox, "y": oy, "r": r, "el": el, "tier": int(mods.get("tier", 0))})
-			for e in Run.E:
-				if e.hp <= 0 or not Hits.touch(e, ox, oy, r): continue
-				var last: float = Run.orbit_hit.get(e, -9.0)
-				if Run.time - last < .4: continue
-				Run.orbit_hit[e] = Run.time
-				Combat.hit_enemy(e, base * big * rk * (1.3 if M("orbit", "Heavy orbit") else 1.0), el, mods, {"form": "orbit"})
-
-
 static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: Color) -> void:
 	var P := Run.P
 	var R: float = 100 * (1 + mods.area) * (1.25 if M("aura", "Wider aura") else 1.0)
@@ -695,23 +658,13 @@ static func _aura(ch: Dictionary, el: String, base: float, mods: Dictionary, c: 
 		if M("aura", "Sanctum"): P.hp = minf(P.max, P.hp + P.max * .01)
 
 
-## Letting go of a held spell. Orbit with Fling hurls its orbs outward.
+## Letting go of a held spell. (Channels and orbits see by themselves that nobody holds them.)
 static func release(i: int) -> void:
 	var ch: Dictionary = Run.chan[i]
 	var slot: Dictionary = Save.d.slots[i]
 	if not ch.on: return
 	ch.on = false
 	var P := Run.P
-	if slot.form == "orbit":
-		if slot.el != null and M("orbit", "Fling"):
-			for o in Run.orbs:
-				var a := atan2(o.y - P.y, o.x - P.x)
-				Run.PR.append(proj({"x": o.x, "y": o.y, "vx": cos(a) * 480, "vy": sin(a) * 480, "life": .8, "el": o.el, "form": "orbit", "dmg": MagicData.FORM_BASE.orbit.dmg * 2.0, "r": o.r,
-					"mods": Rules.mods_for(slot.el, "orbit"), "pierce": 1, "child": true, "sr": 20.0}))
-		Run.orbs = []
-	if slot.form == "orbit" and M("orbit", "Collapse"):
-		Run.ring(P.x, P.y, 220, "#b9a8ff", .3)
-		for e in Run.enemies_near(P.x, P.y, 220): Combat.shove(e, (P.x - e.x) * 4, (P.y - e.y) * 4)
 	if slot.form == "aura" and slot.el != null and M("aura", "Release") and Run.aura.r > 0:
 		var R: float = Run.aura.r * 1.3
 		var el: String = slot.el
@@ -820,10 +773,12 @@ static func update_spells(dt: float) -> void:
 				var na := a + clampf(d, -4 * dt, 4 * dt)
 				p.vx = cos(na) * sp
 				p.vy = sin(na) * sp
-		p.x += p.vx * dt
-		p.y += p.vy * dt
+		# (inside a circle of your sand time goes slowly for what they throw)
+		var slow := Orbits.clock(Vector2(p.x, p.y), p.get("by")) if p.team == "enemy" and not Run.ORBITS.is_empty() else 1.0
+		p.x += p.vx * dt * slow
+		p.y += p.vy * dt * slow
 		p.gone = p.get("gone", 0.0) + Vector2(p.vx, p.vy).length() * dt
-		p.life -= dt
+		p.life -= dt * slow
 		# Trees, boulders and walls stop magic, yours and theirs: they are cover. (Low rocks, water and lava don't.)
 		if Run.zone.blocks_magic(Vector2(p.x, p.y), p.r, int(p.get("storey", -1))):
 			p.life = 0.0
@@ -989,6 +944,7 @@ static func update_spells(dt: float) -> void:
 	Channels.update(dt)
 	Shields.update(dt)
 	Chains.update(dt)
+	Orbits.update(dt)
 	Flames.update(dt)
 	Umbra.update(dt)
 	for r in Run.TR:

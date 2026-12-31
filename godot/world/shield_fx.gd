@@ -880,7 +880,11 @@ static func _rays(fx: OrbFX, w: Dictionary, b: Dictionary) -> void:
 ## Your own shadow, stood up: shoulders, a head and two long arms with claws, open wide until it closes them on something.
 static func _guard(fx: OrbFX, w: Dictionary) -> void:
 	var s := shade(w)
-	if s.is_empty(): return
+	if not s.is_empty(): figure(fx, s)
+
+
+## Your shadow on its feet: {p, look, a, white, hand, claw, slash, on, shut}.
+static func figure(fx: OrbFX, s: Dictionary) -> void:
 	var v := _dir(s.look)
 	var o := v.orthogonal()
 	var k: float = lerpf(.35, 1.0, s.a)
@@ -1039,9 +1043,16 @@ static func _rest(fx: OrbFX, t: float) -> void:
 		for m in 4: LateFX._star(fx, e.position + _dir(t * 5 + m * TAU / 4) * (e.r + 4) * k, 5.6 * k, t * 5 + m, Color("#ffe08a") if m % 2 else Color("#fffbe6"))
 
 
+## Is this shield keeping your shadow before you, or off after somebody?
+static func holds_shadow(w: Dictionary) -> bool:
+	return w.el == "dark" and (w.down < 0 or w.hits.any(func(b): return b.pf and b.by != null and b.e < 1.1))
+
+
 ## Your own shadow, up before you: {p, look, rise (0 to 1), a, white, arms}. Nothing if it isn't.
 static func shade(w: Dictionary) -> Dictionary:
 	if w.el != "dark": return {}
+	var lent := Orbits.shadow()
+	if not lent.is_empty() and lent.away <= 0: return {}
 	var b = null
 	for h in w.hits: if b == null or h.pf and not b.pf or h.e < b.e and not b.pf: b = h
 	var out = b != null and b.pf and b.has("gone") or b != null and b.pf and b.e < .3 and b.by != null
@@ -1061,6 +1072,11 @@ static func shade(w: Dictionary) -> Dictionary:
 		var back := smoothstep(.62, .98, e)
 		p = p.lerp(past, go).lerp(o + _dir(ang) * .7 * SQ, back)
 		look = o.direction_to(on).angle() + (PI if back > 0 and back < 1 else 0.0)
+	if not lent.is_empty():      # (it comes from where it was going round you, and goes back there)
+		a = 1.0
+		if lent.away < 1:
+			p = Vector2(lent.p).lerp(p, smoothstep(0, 1, lent.away))
+			look = lerp_angle(lent.look, look, lent.away)
 	if a <= .02: return {}
 	var struck: bool = b != null and b.e < 1.0
 	var near_: bool = struck and (b.near or out)

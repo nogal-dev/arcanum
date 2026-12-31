@@ -390,7 +390,7 @@ Planned:
 
 ## Status and notes (night of 15 December)
 
-The browser game is at v0.48, its last version; the port to Godot 4 is at v0.185: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
+The browser game is at v0.48, its last version; the port to Godot 4 is at v0.186: outlaws with camps, eyes and ears, troubles where they make sense (a quarry cutting, a farm, a hamlet), guards who act, the guild of light in its tower on the Sunward Rise and the Circle of Ash under its keep on Gallows Crag, and heights inside maps (cliffs, terraces, falls, higher ground), spell runes, and sound (plan and progress in `docs/godot-port.md`). Code: [github.com/nogal-dev/arcanum](https://github.com/nogal-dev/arcanum).
 
 | Version | What it added |
 | --- | --- |
@@ -496,6 +496,7 @@ The browser game is at v0.48, its last version; the port to Godot 4 is at v0.185
 | v0.148 | Godot: Wren's sled down the frozen gully, twice, and Brill's basket up; the Galecrag's last four secrets, a spyglass, and a wind that carries whoever dashes off an edge with it behind |
 | v0.148.1 | Godot: Ivo and his ring in the Cartographer's art, with the chain grown into his arms |
 | v0.149 | Godot: a field for a company of travellers beside the road in each of the four zones round Hollowmere |
+| v0.186 | Godot: the twelve orbits, light and darkness too, each asking you to stand and move in its own way; wind's can be held while running. |
 | v0.185 | Godot: the twelve lances with the Seeking rune, from the owner's approved drawings: each goes from one enemy to the next in its own way, where before the rune only turned the aim. |
 | v0.184.1 | Godot: each orb flies at its own speed (owner), where eight of them went alike, and Inversion on orbs follows from it. |
 | v0.184 | Godot: the Inversion rune goes by spell and not by element (owner), with a limit both ways and never too little to notice; on channels it changes how fast they close, open or spread. |

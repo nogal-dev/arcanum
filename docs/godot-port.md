@@ -555,6 +555,9 @@ v0.184.1: orb speeds of their own in `MagicData.ORB_SIG` (the browser's stay as 
 
 v0.185: a lance with Seeking has a way of its own (`Seeker`, `w.path`: points every six pixels, planned again ahead of the tip as its targets move, `w.times` for when it went by each). `Lances.at`, `dir`, `when` and `_on_it` answer for both kinds, so the rules and the drawing ask there and never use `w.o + w.way * s` for a lance that may bend. Five elements bend (`RuneData.SEEK_BENDS`); if the bend would run into something that a straight way clears, it goes straight.
 
+v0.186: the orbits (`Orbits`, `Run.ORBITS`). While held, the state hangs from the slot (`ch.orbit`) and `Orbits.hold` moves it; once let go it lives by itself until its end is over. `Orbits.spots(w)` says where each thing is, for the rules and the drawing both. `Orbits.clock(p, who)` is how fast time goes at a point (sand): whatever counts an enemy's time (steps, warnings, cooldowns, its spells in the air) multiplies by it. `Orbits.copy` is darkness repeating your spell; a copy never copies. Wind's is let through while running in `game_world.gd` (`Orbits.sails`).
+
+
 
 
 

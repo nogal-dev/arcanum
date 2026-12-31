@@ -222,6 +222,9 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **The twelve chains (v0.183).** A chain used to be the same hit three times over. Now what matters is what goes from one enemy to the next. A fuse that burns and blows up at the end, a wave that sweeps them into a heap, a boulder that splits with every blow, a blade of air that you catch and throw again. Lightning jumps eight times. Steel stays hooked in them until you tear it out. Ivy travels by itself, cold grows until the last one freezes, and a mirage makes each take the next for you. Steam swells them until one bursts and sets off the others. Light draws figures between them, and darkness ties their shadows, so that what you do to one the others feel. Each also does something of its own when there is only one enemy.
 
+**The twelve orbits (v0.186).** Three orbs used to turn round you, whatever the element. Now where you stand is your weapon, and each asks you to move in its own way. Fire feeds on whoever it hits and dies down if you keep away; snowballs are the opposite, and grow until they touch somebody. Water comes and goes like a tide, pushing them off and dragging them back. Earth is a single boulder, slow and huge. Wind is the only spell you can hold while you run, and the faster you go the harder it hits. Lightning's sparks jump by themselves. Steel forges swords that all fly where you aim when you let go. Flowers drop fruit that heals you if you go and get it. Inside sand's circle time runs slower for them. Steam opens in a spiral that fills everything around. Light gathers every flame nearby, and darkness stands your own shadow up beside you, repeating what you cast.
+
+
 
 
 

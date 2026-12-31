@@ -119,7 +119,7 @@ static func update(dt: float) -> void:
 
 ## (Hearth.lights) They light the dark, and give you away in it.
 static func lights() -> Array:
-	var out := []
+	var out := Orbits.lights()
 	for f in Run.FLAMES:
 		if f.p.distance_to(Run.P.position) > 1300: continue
 		var s: Array = LateData.SHINES_BIG if f.big else LateData.SHINES
