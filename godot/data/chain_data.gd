@@ -12,6 +12,19 @@ const NEAR := 160.0           # (from where you aim to the first, and from one t
 const FROM_YOU := 320.0
 const OVER := 1.15            # (Overcharge, each jump)
 
+## With the Seeking rune (v0.193, ChainSeeker). `fade`: what the first, second and third touch of the same one do; `back`: those whose Return is one more jump;
+## `out`, `turn`, `far`: which way it goes out of him, and how far, when he is the only one; `stops`: those that wait longer before going on.
+const SEEK := {"fade": [1.0, .6, .4], "back": ["fire", "water", "steel", "frost", "sand", "steam", "dark"], "out": .65, "turn": 4.44, "far": 1.5 * SQ,
+	"stops": {"plant": .22, "dark": .16, "frost": .07},
+	"carry": 1.7 * SQ, "tires": 7.0,                          # (water: how far it takes them before it turns)
+	"rock": .3334,                                            # (earth: each half, as it comes back)
+	"bolt": .2, "beat": .13,                                  # (lightning, against one: each of its jumps)
+	"barb": .35,                                              # (steel: what each further bite adds to the pull)
+	"sap": [.3, .48, .6],                                     # (plant: a second, with one stem, two and three)
+	"ghosts": {"elite": 2, "boss": 1}, "waits": 4.0,          # (sand: how many of you each takes, 3 if it isn't here)
+	"swells": .3,                                             # (steam: how much more it bursts for each further touch)
+	"nail": 2.5 * SQ}                                         # (light: how far away its own points are)
+
 const KINDS := {
 	"fire": {"dmg": [.45, .9], "sep": "+", "leg": .26, "gap": .05, "wait": .3, "blast": .9, "more": .2, "blow": [55.0, 70.0], "after": 1.2,
 		"desc": "A spark runs from one to the next and leaves a lit fuse behind it. Where it ends it blows up, and harder the more it has jumped."},

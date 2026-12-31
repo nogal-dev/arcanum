@@ -4,7 +4,7 @@ class_name Chains
 ## another), on (those it has touched, in order: {e, p, t, ...}), met, s (each element's own), ...}.
 ## A leg: {a (from), e (to whom, or null: to you), b (where that is), t0, d (how long it takes), at (when it got there, or -1), i (which one), side (it goes no further)}.
 ## What isn't a creature (a commission's, a wedge, a wall of ice) is struck as by any spell, and nothing of the element's own happens there (`plain`).
-## Creatures' chains are their own (Creatures.attack).
+## Creatures' chains are their own (Creatures.attack). With the Seeking rune (w.seek), whom it goes to and how it comes back is ChainSeeker's.
 
 static var rocks := []      # (earth's two halves: {p, from, t, fall, till, j, seed, body, ex, broke})
 static var _was := [false, false, false, false]
@@ -74,11 +74,13 @@ static func open(el: String, base: float, mods: Dictionary, to: Vector2) -> Dict
 	if mods.get("runes", []).has("distance"): o = first.position.move_toward(o, minf(first.r + 34, first.position.distance_to(o)))
 	var w := {"el": el, "o": o, "t": 0.0, "ended": -1.0, "base": base, "mods": mods, "tier": int(mods.get("tier", 0)), "seed": randi() % 1000, "slot": int(mods.get("slot", -1)),
 		"storey": Storeys.yours_now() if Storeys.on() else -1, "v": 1.0 + mods.speed, "legs": [], "on": [], "met": {}, "plain": plain, "web": Spells.web_id, "first": first, "marks": [],
+		"seek": not plain and mods.get("runes", []).has("seeking"), "had": {},
 		"n": ChainData.MOST + (1 if M("Arc") else 0) + (2 if M("Storm chain") else 0),
 		"reach": ChainData.NEAR * (1 + mods.range) * (1.4 if M("Long arc") else 1.0) * (RuneData.SEEK_REACH if mods.get("runes", []).has("seeking") else 1.0), "s": {}}
 	Spells.web_id += 1
 	# (those that have no side ways of their own go to one more)
 	if M("Fork") and el in ["water", "wind", "lightning", "light", "plant"]: w.n += 1
+	if w.seek and M("Return") and el in ChainData.SEEK.back: w.n += 1
 	if not plain:
 		match el:
 			"water": w.s = {"p": o, "a": o.angle_to_point(first.position), "to": first, "from": o, "carry": [], "trail": [], "over": -1.0, "wall": false, "go": 0.0, "left": -1.0}
@@ -91,6 +93,12 @@ static func open(el: String, base: float, mods: Dictionary, to: Vector2) -> Dict
 			"steam": w.s = {"got": {}}
 			"light": w.s = {"since": -1.0, "shut": -1.0, "crossed": {}}
 			"dark": w.s = {"since": -1.0, "felt": []}
+	if w.seek:
+		match el:
+			"water": w.s.merge({"pts": [], "push": -1.0, "n": 0})
+			"earth": w.s.one = ChainSeeker.next(w, first.position, first, {}, true).is_empty()
+			"lightning": if M("Return"): w.s.left += 1
+			"light": w.s.nodes = []
 	Run.LINKS.append(w)
 	if el != "water" or plain: _leg(w, o, first, 0)
 	return w
@@ -143,6 +151,9 @@ static func _finish(w: Dictionary, last) -> void:
 	if last != null and is_instance_valid(last):
 		Spells.trail(w.el, w.mods, last.x, last.y)
 		Spells.step_by(w.mods, last)
+	if w.seek:
+		if M("Return") and w.el in ["earth", "light", "plant"] and _there(w.first): _extra(w, w.first, K(w.el).dmg[0] * ChainData.SEEK.fade[2])
+		return
 	if M("Return") and not is_same(last, w.first) and _there(w.first) and w.el != "wind":
 		_extra(w, w.first, K(w.el).dmg[0])
 		w.marks.append({"k": "back", "p": last.position if is_instance_valid(last) else w.o, "to": w.first.position, "t": Run.time, "life": .25})
@@ -164,8 +175,10 @@ static func update(dt: float) -> void:
 		if w.ended < 0:
 			for l in w.legs.duplicate():
 				if l.at >= 0: continue
-				if l.e == null: l.b = Run.P.position
+				if l.has("spot"): pass
+				elif l.e == null: l.b = Run.P.position
 				elif is_instance_valid(l.e) and l.e.hp > 0: l.b = l.e.position
+				if l.has("petal"): l.a = l.b
 				if w.t >= l.t0 + l.d:
 					l.at = w.t
 					_land(w, l)
@@ -173,7 +186,9 @@ static func update(dt: float) -> void:
 				if not w.legs.any(func(l): return l.at < 0): _over(w)
 			else: match w.el:
 				"fire": _fire(w)
-				"water": _water(w, dt)
+				"water":
+					if w.seek: ChainSeeker.wave(w, dt)
+					else: _water(w, dt)
 				"earth": if not w.legs.any(func(l): return l.at < 0): _over(w)
 				"wind": _wind(w)
 				"steel": _steel(w)
@@ -206,9 +221,16 @@ static func _land(w: Dictionary, l: Dictionary) -> void:
 		"lightning": return _bolt(w, l)
 		"plant": return _clings(w, l)
 		"light":
+			if w.seek: return ChainSeeker.star(w, l)
 			if l.has("closes"): return _shuts(w)
 	var h := {"e": e, "p": l.b, "t": w.t, "r": e.r if is_instance_valid(e) else 14.0, "seed": l.seed, "side": l.side, "i": l.i}
-	if up:
+	if up and w.seek:
+		if w.el == "dark" and w.had.has(e): ChainSeeker.claw(w, l)
+		else:
+			h = ChainSeeker.touch(w, l, d.dmg[0])
+			_marks(w, h)
+			if w.el == "sand" and (h.n > 1 or ChainSeeker.next(w, l.b, e, w.had).get("self", false)): ChainSeeker.ghost(w, e, l.i)
+	elif up:
 		w.on.append(h)
 		_strike(w, e, d.dmg[0], l.i)
 		_marks(w, h)
@@ -218,6 +240,7 @@ static func _land(w: Dictionary, l: Dictionary) -> void:
 		if other != null:
 			var way := _next(w, l.b, w.met.keys() + [other])
 			if way != null: _leg(w, l.b, way, 1, {"side": true, "t0": w.t + d.gap / w.v})
+	if w.seek: return ChainSeeker.go_on(w, l, h if up else null)
 	var to := _next(w, l.b)
 	if l.i + 1 < w.n and to != null: _leg(w, l.b, to, l.i + 1, {"t0": w.t + d.gap / w.v})
 	else:
@@ -243,13 +266,15 @@ static func _last(w: Dictionary, l: Dictionary, h) -> void:
 		"fire": w.s = {"boom": w.t + d.wait, "h": h, "p": l.b, "jumps": maxi(0, w.legs.size() - 1)}
 		"frost":
 			if h == null: return
-			if w.on.size() < 2: Channels._slow(h.e, "kiss", d.alone, d.alone_for)
+			if w.on.size() < 2 and h.get("n", 1) < 2 or w.seek and h.e.tier == "boss": Channels._slow(h.e, "kiss", d.alone, d.alone_for)
 			elif h.e.hp > 0:
 				Novas.cut(h.e)
 				Combat.freeze_e(h.e, d.freezes)
 				w.s.ice = {"h": h, "t": w.t, "till": w.t + maxf(h.e.frozen, .2)}
 				Sound.play("hit_frost", h.p, 3, .8)
-		"sand": _mirage(w)
+		"sand":
+			if w.seek: ChainSeeker.mirages(w)
+			else: _mirage(w)
 		"steel":
 			w.s.since = w.t
 			if w.on.is_empty(): _over(w)
@@ -378,13 +403,19 @@ static func _spent(w: Dictionary) -> void:
 # ---------- earth
 
 static func _breaks(w: Dictionary, l: Dictionary) -> void:
+	if l.has("home"): return ChainSeeker.home(w, l)
 	var d := K("earth")
 	var gen: int = mini(l.i, 2)
 	if _there(l.e):
 		w.on.append({"e": l.e, "p": l.b, "t": w.t, "r": l.e.r, "seed": l.seed, "i": gen})
+		w.had[l.e] = 1
 		_strike(w, l.e, d.dmg[gen], 0)
 		if gen == 0: Run.shake = maxf(Run.shake, .16)
 	var way: Vector2 = l.a.direction_to(l.b)
+	if w.s.one and w.seek:
+		_finish(w, l.e)
+		for j in 3 if M("Fork") else 2: ChainSeeker.bounce(w, l, j)
+		return
 	if w.s.one:
 		_finish(w, l.e)
 		return _halves(w, l.b, l.e.r if is_instance_valid(l.e) else 16.0, way)
@@ -395,6 +426,16 @@ static func _breaks(w: Dictionary, l: Dictionary) -> void:
 		pieces = 1
 	var any := false
 	for j in pieces:
+		if w.seek:
+			var go := ChainSeeker.next(w, l.b, l.e, w.met, true)
+			if not go.is_empty():
+				any = true
+				ChainSeeker.leg(w, l.b, go, l.i + 1, {"t0": w.t + d.crack})
+				continue
+			if gen == 0:
+				any = true
+				ChainSeeker.bounce(w, l, j)
+				continue
 		var to := _next(w, l.b)
 		if to == null:
 			w.s.crumbs.append({"p": l.b, "way": way.rotated((j - .5) * 1.1), "t": w.t + d.crack, "r": d.r[mini(gen + 1, 2)], "seed": l.seed + j})
@@ -405,10 +446,10 @@ static func _breaks(w: Dictionary, l: Dictionary) -> void:
 
 
 ## Nobody else to hit: its two halves come down behind him, nearly at once, and stay.
-static func _halves(w: Dictionary, p: Vector2, r: float, way: Vector2) -> void:
+static func _halves(w: Dictionary, p: Vector2, r: float, way: Vector2, only := -1) -> void:
 	var d := K("earth")
-	for o in rocks: if o.broke < 0: o.till = minf(o.till, Run.time)
-	for j in 2:
+	for o in rocks: if o.broke < 0 and not is_same(o.w, w): o.till = minf(o.till, Run.time)
+	for j in 2 if only < 0 else [only]:
 		var side: Vector2 = way.orthogonal() * (-1 if j else 1) * d.apart
 		var at: Vector2 = p
 		var ok := false
@@ -420,7 +461,7 @@ static func _halves(w: Dictionary, p: Vector2, r: float, way: Vector2) -> void:
 		if not ok:
 			w.s.crumbs.append({"p": p, "way": (way + side.normalized()).normalized(), "t": w.t + d.crack, "r": d.r[1], "seed": w.seed + j})
 			continue
-		rocks.append({"p": at, "from": p + side * .3, "t": Run.time + d.crack, "fall": d.falls - .06 * j, "till": Run.time + d.falls + d.stays + .12 * j, "j": j, "seed": w.seed, "body": null, "ex": [], "broke": -1.0,
+		rocks.append({"p": at, "from": p + side * .3, "t": Run.time + d.crack, "fall": d.falls - .06 * j, "till": Run.time + d.falls + d.stays + .12 * j, "j": j, "seed": w.seed, "body": null, "ex": [], "broke": -1.0, "w": w,
 			"way": way, "storey": w.storey, "side": side, "from_a": 0.0})
 
 
@@ -428,6 +469,7 @@ static func _rocks(_dt: float) -> void:
 	# (a mirage nobody has struck at in all its time)
 	for w in Run.LINKS: if w.el == "sand": for q in w.s.get("pairs", []): if not q[1].has("gone") and (not is_instance_valid(q[0]) or q[0].hp <= 0 or Run.time > q[1].till):
 		if is_instance_valid(q[0]) and q[0].has_meta("mirage") and is_same(q[0].get_meta("mirage"), q[1]): _forget(q[0])
+		elif is_instance_valid(q[0]) and q[0].hp > 0 and q[0].has_meta("mirage") and q[0].get_meta("mirage").get("more", []).any(func(o): return is_same(o, q[1])): q[1].till = Run.time + .5
 		else: _pours(q[1])
 	if rocks.is_empty(): return
 	for r in rocks:
@@ -485,10 +527,23 @@ static func _blown(w: Dictionary, l: Dictionary) -> void:
 		return
 	if _there(l.e):
 		if not w.on.any(func(h): return is_same(h.e, l.e)): w.on.append({"e": l.e, "p": l.b, "t": w.t, "r": l.e.r, "seed": l.seed, "i": l.i})
-		if s.pass == 1: _strike(w, l.e, d.dmg[0], l.i)
+		if w.seek and s.got.has(l.e): _hit(w, l.e, d.dmg[0] * ChainData.SEEK.fade[1], {"no_proc": true, "again": true})
+		elif s.pass == 1: _strike(w, l.e, d.dmg[0], l.i)
 		else: _hit(w, l.e, d.dmg[0], {"no_proc": true})
 		w.marks.append({"k": "puff", "p": l.b, "r": l.e.r, "t": Run.time, "life": .3})
 	s.got.append(l.e)
+	if w.seek:
+		var had := {}
+		for e in s.got: had[e] = 1
+		var go := ChainSeeker.next(w, l.b, l.e, had, s.get("back", false)) if s.got.size() < w.n else {}
+		if not go.is_empty():
+			if go.has("self") or had.has(go.e): s.back = true      # (once on each trip, on its way home)
+			ChainSeeker.leg(w, l.b, go, l.i + 1, {"out": w.o.angle_to_point(l.b) + .25} if go.has("self") else {})
+			return
+		if s.pass == 1: _finish(w, l.e)
+		var via := Vector2.INF if ChainSeeker.clear(w, l.b, Run.P.position) else ChainSeeker.via(w, l.b, Run.P.position, 900)
+		ChainSeeker.leg(w, l.b, {"e": null, "mids": [] if via == Vector2.INF else [via]}, l.i + 1, {"bend": -.2 * signf(l.bend)})
+		return
 	var to := _next(w, l.b, s.got) if s.got.size() < w.n else null
 	if to != null: _leg(w, l.b, to, l.i + 1)
 	else:
@@ -507,6 +562,7 @@ static func _again(w: Dictionary) -> void:
 	if e == null: return _over(w)
 	s.pass += 1
 	s.got = []
+	s.back = false
 	if w.slot >= 0: Run.cast_on_book("chain", w.slot)
 	Controls.rumble(.15, .3, .08)
 	_leg(w, Run.P.position, e, 0)
@@ -527,17 +583,24 @@ static func in_time(w: Dictionary) -> bool:
 static func _bolt(w: Dictionary, l: Dictionary) -> void:
 	var d := K("lightning")
 	var s: Dictionary = w.s
-	var alone: bool = l.i == 0 and _next(w, l.b) == null
+	if w.seek and l.i == 0: s.self = ChainSeeker.next(w, l.b, l.e, w.had).get("self", false)
+	var alone: bool = l.i == 0 and not w.seek and _next(w, l.b) == null
 	s.alone = alone
+	var each: float = ChainData.SEEK.bolt if s.get("self", false) else d.dmg[0]
 	s.left -= 1
 	if _there(l.e):
 		var n: int = s.count.get(l.e, 0)
 		s.count[l.e] = n + 1
 		if n == 0:
 			w.on.append({"e": l.e, "p": l.b, "t": w.t, "r": l.e.r, "seed": l.seed, "i": l.i})
-			_strike(w, l.e, d.alone if alone else d.dmg[0], 0)
-		else: _hit(w, l.e, d.dmg[0], {"no_proc": true, "again": true})
+			_strike(w, l.e, d.alone if alone else each, 0)
+		else: _hit(w, l.e, each, {"no_proc": true, "again": true})
 	if alone or s.left <= 0: return _finish(w, l.e)
+	if w.seek:
+		var go := ChainSeeker.next(w, l.b, l.e, s.count, false, 99 if s.self else d.same)
+		if go.is_empty(): return _finish(w, l.e)
+		ChainSeeker.leg(w, l.b, go, l.i + 1, {"t0": w.t + (ChainData.SEEK.beat if go.has("self") else d.gap) / w.v})
+		return
 	# whoever it has struck least, and the nearest of them
 	var best: Enemy = null
 	var bn: int = d.same
@@ -567,7 +630,7 @@ static func pull(w: Dictionary, loose := false) -> void:
 	s.loose = loose
 	var share: float = (d.alone if w.on.size() == 1 else d.dmg[1]) * (d.half if loose else 1.0)
 	Run.fx_ctx = {"tier": w.tier, "el": w.el}
-	for h in w.on: if _there(h.e): _hit(w, h.e, share, {"again": true, "no_proc": true})
+	for h in w.on: if _there(h.e): _hit(w, h.e, share + ChainData.SEEK.barb * (h.get("n", 1) - 1) * (d.half if loose else 1.0), {"again": true, "no_proc": true})
 	Run.fx_ctx = {}
 	Sound.play("hit_steel", w.on[0].p, 0 if loose else 4, .85)
 	if not loose:
@@ -607,10 +670,22 @@ static func _ivied() -> Array:
 
 
 static func _clings(w: Dictionary, l: Dictionary) -> void:
+	_holds(w, l)
+	if not w.seek or l.i + 1 >= w.n or l.i > 0 and not l.has("run"): return
+	# (with Seeking it doesn't wait for somebody to brush against it)
+	var go := ChainSeeker.next(w, l.b, l.e, w.had)
+	if not go.is_empty(): ChainSeeker.leg(w, l.b, go, l.i + 1, {"t0": w.t + ChainData.SEEK.stops.plant / w.v, "run": true})
+
+
+static func _holds(w: Dictionary, l: Dictionary) -> void:
 	if not _there(l.e): return
+	w.had[l.e] = int(w.had.get(l.e, 0)) + 1
+	for h in w.s.ivy: if is_same(h.e, l.e) and h.off < 0:
+		h.stems.append([w.t, l.a.angle_to_point(l.b) if not ChainSeeker.bent(l) else (l.petal if l.has("petal") else (l.mids[-1] as Vector2).angle_to_point(l.b) + PI)])
+		return
 	# (only one at a time on each of them)
 	for o in Run.LINKS: if o.el == "plant" and not o.plain: for h in o.s.ivy: if is_same(h.e, l.e) and h.off < 0: h.off = o.t
-	var h := {"e": l.e, "p": l.b, "t": w.t, "r": l.e.r, "seed": l.seed, "i": l.i, "tick": 0.0, "n": 0, "off": -1.0, "dead": false, "from": l.a}
+	var h := {"e": l.e, "p": l.b, "t": w.t, "r": l.e.r, "seed": l.seed, "i": l.i, "tick": 0.0, "n": 0, "off": -1.0, "dead": false, "from": l.a, "stems": []}
 	w.s.ivy.append(h)
 	w.on.append(h)
 	w.met[l.e] = true
@@ -636,7 +711,7 @@ static func _plant(w: Dictionary, dt: float) -> void:
 			h.tick += d.each
 			var o := {"no_status": true, "no_proc": true}
 			if h.n > 0: o.again = true
-			var share: float = d.dmg[0] * d.each
+			var share: float = ChainData.SEEK.sap[mini(h.stems.size(), 2)] * d.each
 			if h.n == 0: _strike(w, h.e, share, h.i, o)
 			else: _hit(w, h.e, share, o)
 			h.n += 1
@@ -691,8 +766,15 @@ static func _mirage(w: Dictionary) -> void:
 
 static func _forget(e: Enemy) -> void:
 	if not e.has_meta("mirage"): return
-	_pours(e.get_meta("mirage"))
+	var m: Dictionary = e.get_meta("mirage")
+	_pours(m)
 	e.remove_meta("mirage")
+	# (with Seeking there may be another you waiting behind)
+	var more: Array = m.get("more", []).filter(func(o): return not o.has("gone"))
+	if more.is_empty() or e.hp <= 0: return
+	more[0].more = more.slice(1)
+	more[0].till = maxf(more[0].till, Run.time + ChainData.SEEK.waits)
+	e.set_meta("mirage", more[0])
 static func _pours(m: Dictionary) -> void:
 	if m.has("gone"): return
 	if m.body != null and is_instance_valid(m.body):
@@ -749,7 +831,7 @@ static func _steam(w: Dictionary) -> void:
 		if h.has("burst"): continue
 		if not is_instance_valid(h.e) or h.e.hp <= 0: h.pop = minf(h.get("pop", w.t), w.t) if h.get("pop", -1.0) >= 0 else w.t
 		if h.get("pop", -1.0) < 0:
-			if w.t - h.t > d.lasts:
+			if w.t - h.get("last", h.t) > d.lasts:
 				h.burst = -1.0      # (it lets it go, and nothing happens)
 				_cool(w, h)
 			continue
@@ -765,7 +847,7 @@ static func _steam(w: Dictionary) -> void:
 		for e in Run.enemies_near(h.p.x, h.p.y, d.blow * (1 + w.mods.area)):
 			if not _here(e) or w.s.got.get(e, 0) >= d.most: continue
 			w.s.got[e] = w.s.got.get(e, 0) + 1
-			_hit(w, e, d.dmg[1], {"again": true, "no_proc": true, "no_status": true})
+			_hit(w, e, d.dmg[1] * (1 + ChainData.SEEK.swells * (h.get("n", 1) - 1)), {"again": true, "no_proc": true, "no_status": true})
 		_bursting = false
 	if not w.legs.any(func(l): return l.at < 0) and not w.on.any(func(h): return not h.has("burst")): _over(w)
 
@@ -778,6 +860,11 @@ static func _cool(w: Dictionary, h: Dictionary) -> void: if is_instance_valid(h.
 ## The threads there are now: [[from, to], ...]. The first, from where you cast it.
 static func threads(w: Dictionary) -> Array:
 	var out := []
+	if w.s.has("nodes"):
+		var N: Array = w.s.nodes.map(func(n): return ChainSeeker._node(n))
+		for i in N.size(): out.append([w.o if i == 0 else N[i - 1], N[i]])
+		if w.s.shut >= 0 and N.size() > 2: out.append([N[-1], N[0]])
+		return out
 	for i in w.on.size(): out.append([w.o if i == 0 else w.on[i - 1].p, w.on[i].p])
 	if w.s.shut >= 0: out.append([w.on[-1].p, w.on[0].p])
 	return out
@@ -785,7 +872,7 @@ static func threads(w: Dictionary) -> Array:
 
 ## From the last back to the first, if there is a figure to close.
 static func _close(w: Dictionary) -> void:
-	if w.on.size() < 3: return
+	if w.on.size() < 3 or w.seek: return
 	var a: Vector2 = w.on[-1].p
 	var b: Vector2 = w.on[0].p
 	if a.distance_to(b) > K("light").shuts * (1 + w.mods.range) or not _here(w.on[0].e) or not _seen(a, w.on[0].e): return

@@ -234,6 +234,8 @@ Up at the hot springs, old Odger tells you to take a step back before he says go
 
 **Runes on what you hold (v0.191).** A channel can bend to whoever is near your aim, come out of a circle eight squares away, leave its element where it touches, take you beside the last one it hit and, a second after you let go, do it all again by itself. An orbit can go at another pace, leave its element where you tread, take you beside an enemy as you light it, and stay turning by itself where you let it go.
 
+**Chains that seek (v0.193).** With the Seeking rune, a chain goes round corners to find the next one, and with nobody new left it comes back to those it has already touched, or to the only enemy there is, until its jumps run out. Each element comes back in its own way: a spark that curls along the ground and blows up on him, a wave that turns round and strikes from behind, two halves of a boulder that bounce back at him, three barbs torn out at once, a thread of light that nails its own points to the ground to close its figure, his own shadow clawing him each time the cord returns. Each further touch does less.
+
 **Artifacts you can see at work (v0.192).** Halla's rope flies out, bites the ground and hauls you off by the waist. The knot ties every spell in the air with threads of light that tremble before they give. Ice climbs over whoever struck you, from the side they touched. The bellows blow, the bell's sound spreads in rings, frost goes off you as breath, the grass gives under felt soles and the shell murmurs in waves. And the plumb line does something else now: nothing pushes you, neither a blow nor the wind. Its stone drops, sinks and holds you, and comes ploughing along if you walk. Falls hurt again.
 
 

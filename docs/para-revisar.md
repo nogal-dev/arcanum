@@ -2,6 +2,14 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.193: las cadenas con Búsqueda
+
+**Qué trae:** doblan esquinas y, cuando no queda nadie nuevo, vuelven a los que ya han tocado, o al único que haya. Cifras en `cadenas.md`, las aprobadas.
+
+**Lo que decidí yo:** en oscuridad contra uno solo, la sombra lucha sus cinco segundos de siempre y además da los zarpazos. En arena, si ve a otro enemigo, el primer golpe se lo lleva ese, como hasta ahora, y los magos falsos paran los siguientes. Si el agua choca contra un muro llevándose a alguien, es el choque de siempre y ahí acaba. «Retorno» es un salto más al 40 %.
+
+**Para mirar jugando:** si con dos enemigos detrás de una esquina se entiende por dónde ha ido.
+
 ## v0.192: los artefactos se ven actuar, y la plomada nueva
 
 **Qué trae:** los nueve dibujos aprobados, y la plomada: con ella nada te empuja.

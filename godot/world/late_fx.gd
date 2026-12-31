@@ -480,7 +480,7 @@ void fragment() {
 	var _sandy: Node2D
 	var _any := false
 	func _process(_dt: float) -> void:
-		var some: bool = not Run.SHADES.is_empty() or not Shields.decoy.is_empty() or Run.LINKS.any(func(w): return w.el == "sand") or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
+		var some: bool = not Run.SHADES.is_empty() or not Shields.decoy.is_empty() or Run.LINKS.any(func(w): return w.el in ["sand", "dark"]) or Run.NOVAS.any(func(w): return w.el == "dark") or Run.CHANS.any(func(w): return w.el == "dark") or Run.E.any(func(e): return e.has_meta("nailed") or e.has_meta("darkened"))
 		if some or _any:
 			queue_redraw()
 			if _sandy: _sandy.queue_redraw()
@@ -596,4 +596,30 @@ void fragment() {
 					var jump := maxf(0, 1 - absf(x - claw - .05) / .13) * 9
 					_shade(l.pic, Transform2D((-v).angle() - l.face, Vector2.ONE * lerpf(.8, 1.12, k), 0, p - v.normalized() * jump + Vector2(-3, -5) * k), a, 1.9, true)
 				elif not on_feet and not up: _lying(l.pic, l.e.r, l.e.position + v * .25, v * 1.6 * out * a, 1.0)
+		if up: _claws()
 		draw_set_transform_matrix(Transform2D.IDENTITY)
+
+	## (ChainSeeker.claw) His own shadow stands up for a moment and claws him; if it was up already, only its claws are seen.
+	func _claws() -> void:
+		for w in Run.LINKS:
+			if w.el != "dark": continue
+			for m in w.marks:
+				if m.k != "claw": continue
+				var x: float = Run.time - m.t
+				var c: Vector2 = m.e.position if is_instance_valid(m.e) else m.p
+				if not m.up:
+					var k: float = smoothstep(0, m.late * .7, x) * (1 - smoothstep(m.late + .2, m.life, x))
+					var out: Vector2 = Vector2.from_angle(.5) * (m.r * 1.5 + 12)
+					var jump := maxf(0, 1 - absf(x - m.late) / .13) * 12
+					_shade(m.pic, Transform2D((-out).angle() - m.face, Vector2(lerpf(1.6, 1, k), lerpf(.5, 1, k)) * maxf(k, .02), 0, c + out - out.normalized() * jump + Vector2(-3, -5) * k), k, 1.9, k > .6)
+				var v: float = (x - m.late + .03) / .28
+				if v <= 0 or v >= 1: continue
+				draw_set_transform_matrix(Transform2D.IDENTITY)
+				for i in 3:
+					var a: Vector2 = c + Vector2(6 + (i - 1) * 8, -20 * m.side)
+					var b: Vector2 = c + Vector2(-4 + (i - 1) * 8, 20 * m.side)
+					b = a.lerp(b, minf(1, v * 3.5))
+					var n: Vector2 = (b - a).orthogonal().normalized() * 3.4 * (1 - v * v)
+					var mid := a.lerp(b, .5) + Vector2(-5, 0)
+					if a.distance_to(b) < 3 or n.length() < .4: continue
+					for z: Array in [[2.0, INK], [1.0, SOFT]]: draw_colored_polygon([a, mid + n * z[0], b, mid - n * z[0]], z[1])

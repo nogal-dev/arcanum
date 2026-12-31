@@ -28,7 +28,8 @@ const RUNES := {
 const ON := {
 	"orb": {"distance": "It starts where you aim, up to 8 squares away, and flies its whole way from there. It gets there over rocks and walls."},
 	"lance": {"distance": "It starts where you aim, up to 8 squares away, and goes its whole way from there. It gets there over rocks and walls."},
-	"chain": {"distance": "It starts at the enemy you aim at, even with a wall in between."},
+	"chain": {"distance": "It starts at the enemy you aim at, even with a wall in between.",
+		"seeking": "It goes half as far again to find the next one, and round corners. First those it hasn't touched; then it comes back to them, or to the only one there is, until its jumps run out. Each further touch does less."},
 	"trap": {"distance": "You can set it twice as far away."},
 	"channel": {
 		"seeking": "It bends to whoever is near where you aim. With sand, half a turn is enough to close what you draw.",

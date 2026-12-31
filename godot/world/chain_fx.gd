@@ -26,12 +26,15 @@ static func _off(w: Dictionary) -> float: return w.t - w.ended if w.ended >= 0 e
 ## How far on this leg is, and where that is: they bend a little, now one way and now the other.
 static func _q(w: Dictionary, l: Dictionary) -> float: return 1.0 if l.at >= 0 else clampf((w.t - l.t0) / l.d, 0, 1)
 static func _at(l: Dictionary, q: float) -> Vector2:
+	if ChainSeeker.bent(l): return ChainSeeker.at(l, q)
 	var v: Vector2 = l.b - l.a
 	var from: Vector2 = l.a + (v.normalized() * HAND if l.i == 0 else Vector2.ZERO) * (1 - q)
 	return from + v * q + v.orthogonal() * sin(q * PI) * l.bend
 static func _line(l: Dictionary, a: float, b: float) -> Array:
-	var n := clampi(int(l.a.distance_to(l.b) * (b - a) / 7), 3, 40)
+	var n := clampi(int(ChainSeeker.far(l) * (b - a) / 7), 3, 60)
 	return range(n + 1).map(func(i): return _at(l, lerpf(a, b, float(i) / n)))
+## Which way it is going there.
+static func _way(l: Dictionary, q := .5) -> Vector2: return _at(l, clampf(q, .03, .97) - .03).direction_to(_at(l, clampf(q, .03, .97) + .03)) if ChainSeeker.bent(l) else l.a.direction_to(l.b)
 static func _even(pts: Array, x: float) -> Array:
 	var out := []
 	out.resize(pts.size())
@@ -153,8 +156,8 @@ static func _fire(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var boom: float = w.s.get("boom", INF)
 	# each one it has struck, alight for a second
 	for h in w.on:
-		var e: float = w.t - h.t
-		var k := minf(e / .12, 1) * (1 - seg(e, .7, 1.0))
+		var e: float = w.t - h.get("last", h.t)
+		var k: float = minf(e / .12, 1) * (.85 + .15 * h.get("n", 1)) * (1 - seg(e, .7, 1.0))
 		if k <= 0 or w.t > boom: continue
 		for i in 10: _tongue(fx, h.p + _dir(i * TAU / 10 + h.seed) * (h.r + 1), i * TAU / 10 + h.seed + .5, (10 + 5 * sin(t * 13 + i * 2.3)) * k, 3.6 * k, .8, ink, rim)
 	if not w.s.has("boom"): return
@@ -332,14 +335,17 @@ static func _boulders(fx: OrbFX, w: Dictionary) -> void:
 	var rim := _edge(w, SOIL)
 	for l in w.legs:
 		var r: float = d.whole if w.s.one else d.r[mini(l.i, 2)]
+		if l.has("home"):
+			_back(fx, w, l, d.stone if w.s.one else d.r[1], rim)
+			continue
 		if l.at < 0:
 			var q := _q(w, l)
 			if w.t < l.t0: continue
 			var out: float = minf(1, (w.t - l.t0) / .1)
-			_lump(fx, _at(l, q), r * (.7 + .3 * out), (w.t - l.t0) * 9 * (1 if l.seed % 2 else -1), l.seed, rim, 9 * absf(sin(q * PI * maxf(1, roundf(l.a.distance_to(l.b) / 80)))))
+			_lump(fx, _at(l, q), r * (.7 + .3 * out), (w.t - l.t0) * 9 * (1 if l.seed % 2 else -1), l.seed, rim, 9 * absf(sin(q * PI * maxf(1, roundf(ChainSeeker.far(l) / 80)))))
 			continue
 		var z: float = w.t - l.at
-		var p = _at(l, 1.0) - l.a.direction_to(l.b) * 8
+		var p = _at(l, 1.0) - _way(l, 1.0) * 8
 		if z < d.crack:
 			_lump(fx, p, r, l.d * 9, l.seed, rim)
 			_cracked(fx, p, r, l.seed, l.seed)
@@ -348,6 +354,24 @@ static func _boulders(fx: OrbFX, w: Dictionary) -> void:
 		var z: float = w.t - c.t
 		if z < 0 or z > .5: continue
 		_lump(fx, c.p + c.way * 34 * eo(z / .4), c.r * .8 * (1 - seg(z, .2, .5)), z * 8, c.seed, rim)
+
+
+## (Seeking) One of its pieces, that bounces off the ground and comes back at him.
+static func _back(fx: OrbFX, w: Dictionary, l: Dictionary, r: float, rim: Color) -> void:
+	if w.t < l.t0: return
+	var q := _q(w, l)
+	var mark := _at(l, .5)
+	var z: float = w.t - l.t0 - l.d * .5
+	if z > 0 and z < 1.4: _dot(fx, mark, r * .7, Color(SOIL, .35 * (1 - seg(z, .8, 1.4))))
+	_dust(fx, mark, r * .5, z, l.seed)
+	if l.at >= 0:
+		_dust(fx, l.b, r * .8, w.t - l.at, l.seed + 3)
+		return
+	var h := 26 * absf(sin(q * TAU))
+	var turn: float = (w.t - l.t0) * 8 * (1 if l.home % 2 else -1) + l.seed
+	var p := _at(l, q)
+	if w.s.one: _half(fx, p - Vector2(h * .2, h * .5), r * (.8 + .2 * minf(1, q * 4) + h * .004), turn, w.seed + l.home, rim)
+	else: _lump(fx, p, r, turn, l.seed, rim, h * .6)
 
 
 ## Half a boulder: `a`: which way its cut face looks.
@@ -473,11 +497,19 @@ static func _bolts(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var last: bool = is_same(l, w.legs[-1])
 		var life := .5 if alone or last else .34
 		if z > life: continue
-		var k := (1 - z / life) * (1.75 if alone else 1.0)
+		var k := (1 - z / life) * (1.75 if alone or last and w.s.get("self", false) and w.s.left <= 0 else 1.0)
 		var a := _at(l, 0)
 		var b: Vector2 = l.b
 		var tick := int(t * 22) + int(l.seed)
 		var way := a.direction_to(b)
+		if ChainSeeker.bent(l):
+			# (off the ground, and back)
+			var spot: Vector2 = l.mids[0] if l.has("mids") else l.b + _dir(l.petal) * l.R
+			fx.zap(a, spot, 4.4 * k, tick + 9, [ink[1], ink[2]], rim, false)
+			fx.zap(a, spot, 2.6 * k, tick + 9, [Color.WHITE, ink[1]], ink[1], false)
+			for i in 4: fx.zap(spot, spot + _dir(i * 1.7 + tick) * (9 + 7 * _rnd(tick + i)), 1.6 * k, tick + i * 7, [ink[0], ink[1]], rim)
+			a = spot
+			way = a.direction_to(b)
 		for i in 3:      # (what forks off it)
 			var u := .2 + .25 * i + .1 * _rnd(tick + i)
 			var from := a.lerp(b, u)
@@ -507,6 +539,17 @@ static func _through(w: Dictionary, t: float) -> Array:
 		var to: Vector2 = h.p if h != null else l.b
 		var q := _q(w, l)
 		if q <= 0: continue
+		if ChainSeeker.bent(l):
+			# (pulled tight, its loops close on him, and round a corner it runs straighter)
+			var m := maxi(5, int(ChainSeeker.far(l) * q / 11))
+			var close := .62 * eo((w.t - w.s.pulled) / .13) if tight > 0 else 0.0
+			for i in range(1, m + 1):
+				var u := q * i / m
+				var v := ChainSeeker.held(l, u, from, to)
+				if l.has("petal"): v = v.lerp(to, close)
+				out[0].append(v + _dir(i * .8 + t * 4) * 1.6 * (1 - tight) * (0.0 if i == m else 1.0))
+			at = to
+			continue
 		var n := maxi(4, int(from.distance_to(to) * q / 12))
 		var o := from.direction_to(to).orthogonal()
 		var sway: float = l.bend * from.distance_to(to) * (1 - tight) + (2.0 * sin(t * 47) if tight > 0 and w.t - w.s.pulled < .15 else 0.0)
@@ -517,7 +560,7 @@ static func _through(w: Dictionary, t: float) -> Array:
 			at = to
 			if l.i == 0: first = to
 	# one by itself: it goes round and round it
-	if w.on.size() == 1 and (w.s.since >= 0):
+	if w.on.size() == 1 and (w.s.since >= 0) and w.on[0].get("n", 1) < 2:
 		var h: Dictionary = w.on[0]
 		var way := P.position.direction_to(h.p)
 		var turns := 2.3 * eo((w.t - w.s.since) / .45)
@@ -543,10 +586,20 @@ static func _barbs(fx: OrbFX, w: Dictionary, _t: float) -> void:
 	var ink := I("iron", ShieldFX.IRON)
 	var rim := _edge(w, Color("#1c2733"))
 	for l in w.legs:
-		if l.at < 0 and w.t > l.t0: _barb(fx, _at(l, _q(w, l)), l.a.angle_to_point(l.b), 1.0, ink, rim)
+		if l.at < 0 and w.t > l.t0: _barb(fx, _at(l, _q(w, l)), _way(l, _q(w, l)).angle(), 1.0, ink, rim)
+		elif ChainSeeker.bent(l) and l.at >= 0 and w.s.pulled < 0:
+			# (one more for every time it has bitten)
+			for h in w.on: if is_same(h.e, l.e):
+				var a := _way(l, 1.0).angle()
+				_barb(fx, h.p - _dir(a) * 5, a, .85, ink, rim)
+				if w.t - l.at < .3: fx.bits(h.p, (w.t - l.at) / .3, 8, 28, 3.2, [ink[0], Color("#ffd98a"), ink[1]], {"seed": l.seed, "ang": a}, 1.2, 2.2, false)
 	for i in w.on.size():
 		var h: Dictionary = w.on[i]
 		var a: float = (w.on[i - 1].p if i > 0 else Run.P.position).angle_to_point(h.p)
+		if w.seek and i > 0:
+			for l in w.legs: if l.at >= 0 and is_same(l.e, h.e):
+				a = _way(l, 1.0).angle()
+				break
 		var z: float = w.t - h.t
 		if z < .3: fx.bits(h.p, z / .3, 9, 30, 3.4, [ink[0], Color("#ffd98a"), ink[1]], {"seed": h.seed, "ang": a}, 1.2, 2.2, false)
 		var out: float = w.t - w.s.pulled if w.s.pulled >= 0 else -1.0
@@ -599,10 +652,19 @@ static func _ivy(fx: OrbFX, w: Dictionary, t: float) -> void:
 	for l in w.legs:
 		var q := _q(w, l)
 		var late := seg(w.t - l.at, .05, .5) if l.at >= 0 else 0.0
+		if l.has("run") and l.at >= 0:
+			# (it stays rooted there for as long as it holds him)
+			late = 1.0
+			for h in w.s.ivy: if is_same(h.e, l.e): late = seg(w.t - h.off, 0, .5) if h.off >= 0 else 0.0
 		if q <= 0 or late >= 1: continue
 		var pts := _line(l, late, q)
 		var o: Vector2 = l.a.direction_to(l.b).orthogonal()
-		_stem(fx, range(pts.size()).map(func(i): return pts[i] + o * 5 * sin(i * 1.05 + l.seed)), 1.0, l.seed, ink, rim)
+		if ChainSeeker.bent(l):
+			o = _way(l).orthogonal()
+			var spot := _at(l, .5)
+			var root := seg(q, .55, .85) * (1 - late)
+			for i in 4: if root > 0: fx.ribbon(range(6).map(func(j): return spot + _dir([.3, 1.9, 3.0, 4.9][i] + l.seed + .3 * sin(j * .8 + i)) * [14, 9, 13, 10][i] * root * j / 5.0), range(6).map(func(j): return 2.2 * (1 - j / 5.5)), ink[3])
+		_stem(fx, range(pts.size()).map(func(i): return pts[i] + o * (5 if not ChainSeeker.bent(l) else 2.5) * sin(i * 1.05 + l.seed)), 1.0 if not l.has("run") else .85, l.seed, ink, rim)
 	var sap := [Color("#f1ffb8"), Color("#a9e84a")]
 	for h in w.s.ivy:
 		var z: float = w.t - h.t
@@ -615,10 +677,14 @@ static func _ivy(fx: OrbFX, w: Dictionary, t: float) -> void:
 		var n := maxi(3, int(26 * k))
 		var pts := range(n).map(func(i): return h.p + _dir(turn + i / 26.0 * TAU * 1.35) * (R - 5.5 * i / 26.0 + .7 * sin(i * .55 + t * 3)))
 		_stem(fx, pts, .85, h.seed, use, rim, 1.0, 4)
+		for j in h.stems.size():
+			var g: float = eo((w.t - h.stems[j][0]) / .6) * (1 - gone)
+			var m := maxi(3, int(20 * g))
+			_stem(fx, range(m).map(func(i): return h.p + _dir(h.stems[j][1] - (i / 20.0 * TAU * .95) * (1 if j % 2 else -1)) * (R + 4.5 - 11 * j + .8 * sin(i * .6 + t * 3 + j))), .72, h.seed + 5 * j, use, rim, 1.0, 5)
 		if h.off < 0 and z > .5:
 			# (what it takes from it goes along the stem)
-			for i in 5:
-				var u := fposmod(t * .7 + i / 5.0, 1.0)
+			for i in 5 + 3 * h.stems.size():
+				var u := fposmod(t * (.7 + .2 * h.stems.size()) + i / (5.0 + 3 * h.stems.size()), 1.0)
 				var p: Vector2 = pts[clampi(int((1 - u) * (n - 1)), 0, n - 1)]
 				_dot(fx, p, 3.6 * sin(u * PI) + .8, rim)
 				_dot(fx, p, 2.7 * sin(u * PI) + .5, sap[1])
@@ -672,7 +738,7 @@ static func _kiss(fx: OrbFX, w: Dictionary, t: float) -> void:
 	var ice = w.s.ice
 	for h in w.on:
 		if ice != null and is_same(ice.h, h): continue
-		var z: float = w.t - h.t
+		var z: float = w.t - h.get("last", h.t)
 		var k := eo(z / .14) * (1 - seg(z, 1.0, 1.6))
 		for i in 5 + 2 * h.i:
 			var a: float = i * TAU / (5 + 2 * h.i) + h.seed
@@ -704,12 +770,12 @@ static func _grains(fx: OrbFX, w: Dictionary, t: float) -> void:
 		for i in 46:
 			var u := z - .55 * i / 46.0 - .04 * _rnd(l.seed + i)
 			if u < 0 or u > 1: continue
-			var o: Vector2 = l.a.direction_to(l.b).orthogonal()
+			var o: Vector2 = _way(l, u).orthogonal()
 			spots.append([_at(l, u) + o * (sin(u * 11 - t * 14) * 5 + (_rnd(l.seed * 3 + i) - .5) * (7 + i * .3)), (4.6 * (1 - i / 60.0)) * (.55 + .6 * _rnd(i)), i])
 		for q in spots: _dot(fx, q[0], q[1] + 1.3, rim)
 		for q in spots: _dot(fx, q[0], q[1], ink[q[2] % 4])
 	for h in w.on:
-		var z: float = (w.t - h.t) / .45
+		var z: float = (w.t - h.get("last", h.t)) / .45
 		if z >= 1: continue
 		for i in 14:
 			var a: float = i * TAU / 14 + h.seed
@@ -749,7 +815,7 @@ static func _boil(fx: OrbFX, w: Dictionary, t: float) -> void:
 			if not is_instance_valid(h.e) or b == -1.0: continue
 			var full := seg(w.t - h.t, .1, lasts)
 			var k := eo((w.t - h.t) / .5)
-			_swollen[h.e] = 1 + (.2 + .18 * full) * k + .035 * sin(t * (9 + 14 * full)) * k
+			_swollen[h.e] = 1 + (.2 + .18 * full) * k + .17 * (h.get("n", 1) - 1) * eo((w.t - h.get("last", h.t)) / .35) + .035 * sin(t * (9 + 14 * full)) * k
 			# it leaks, more and more
 			for j in 3:
 				var a: float = h.seed + j * 2.2 + .25 * sin(t * 3 + j)
@@ -802,11 +868,16 @@ static func _fading(w: Dictionary) -> float: return 1 - seg(_off(w), 0, .35)
 
 static func _figure(fx: OrbFX, w: Dictionary) -> void:
 	if w.s.shut < 0: return
-	var pts: Array = w.on.map(func(h): return h.p)
+	var pts: Array = w.on.map(func(h): return h.p) if not w.s.has("nodes") else w.s.nodes.map(func(n): return ChainSeeker._node(n))
 	var c := Vector2.ZERO
 	for p in pts: c += p / pts.size()
 	var z: float = w.t - w.s.shut
 	var k := (.22 + .58 * (1 - seg(z, 0, .35))) * _fading(w)
+	if w.s.has("nodes"):
+		# (round a corner it may bend inwards)
+		var cut := Geometry2D.triangulate_polygon(PackedVector2Array(pts))
+		for i in range(0, cut.size(), 3): fx._plain([pts[cut[i]], pts[cut[i + 1]], pts[cut[i + 2]]], Color(LateFX.GOLD if z > .12 else LateFX.PALE, k))
+		return
 	for i in pts.size(): fx._plain([c, pts[i], pts[(i + 1) % pts.size()]], Color(LateFX.GOLD if z > .12 else LateFX.PALE, k))
 
 
@@ -843,6 +914,15 @@ static func _threads(fx: OrbFX, w: Dictionary, t: float) -> void:
 	# a ring at every place of it, yours too
 	var spots := [[w.o, w.t, 14.0]]
 	for h in w.on: spots.append([h.p, w.t - h.t, h.r])
+	for n in w.s.get("nodes", []):
+		if not n.has("p"): continue
+		# (a point of its own, nailed to the ground)
+		var g := eo((w.t - n.t) / .2) * a
+		if g <= .05: continue
+		fx.ring(n.p, 13 * g, 4.2, Color(rim, a))
+		fx.ring(n.p, 13 * g, 2.2, Color(LateFX.GOLD, a))
+		LateFX._star(fx, n.p, 11.5 * g * (1 + .3 * flash), .4 + t * .6, Color(rim, a))
+		LateFX._star(fx, n.p, 9.5 * g * (1 + .3 * flash), .4 + t * .6, Color(LateFX.PALE, a))
 	for i in spots.size():
 		var k := eo(spots[i][1] / .2) * a
 		var R: float = maxf(spots[i][2] + 10, 25) * k
@@ -875,17 +955,40 @@ static func _cord(fx: OrbFX, w: Dictionary, t: float) -> void:
 	for l in w.legs:
 		if l.at < 0 and w.t > l.t0: runs.append([l.a if l.i > 0 else _at(l, 0), _at(l, _q(w, l)), l.seed, null])
 	var last = null
-	for h in w.on:
+	if w.seek:
+		runs = []
+		for l in w.legs:
+			if w.t <= l.t0: continue
+			var from: Vector2 = _at(l, 0)
+			var to: Vector2 = l.b
+			var on = null
+			for h in w.on:
+				if is_same(h.e, l.e):
+					to = h.p
+					on = h
+			if l.has("petal"): from = to
+			elif l.i > 0:
+				for o in w.legs: if o.i == l.i - 1 and not o.side: for h in w.on: if is_same(h.e, o.e): from = h.p
+			# (what comes back to the only one there is goes into him; the first one leaves your hand)
+			var cut := 0.0
+			if l.at >= 0 and (l.has("petal") or l.i == 0): cut = seg(w.t - l.at, .05, .35)
+			if cut >= 1: continue
+			runs.append([from, to, l.seed, on, l, cut, _q(w, l)])
+	for h in w.on if not w.seek else []:
 		if last != null: runs.append([(w.on[0] if h.side else last).p, h.p, h.seed, h])
 		elif w.t - h.t < .3: runs.append([w.o.lerp(h.p, seg(w.t - h.t, 0, .3)), h.p, h.seed, null])
 		if not h.side: last = h
 	for q in runs:
 		var p: Vector2 = q[0]
-		var L := p.distance_to(q[1])
+		var road: bool = q.size() > 4 and ChainSeeker.bent(q[4])
+		var L := p.distance_to(q[1]) if not road else ChainSeeker.far(q[4])
 		if L < 4: continue
-		var o := p.direction_to(q[1]).orthogonal()
-		var n := clampi(int(L / 7), 5, 30)
-		var pts := range(n + 1).map(func(i): return p.lerp(q[1], float(i) / n) + o * (4.5 * sin(i * .85 + t * 5 + q[2]) + 2 * sin(i * 1.9 - t * 7)) * minf(1, minf(i, n - i) * .4))
+		var o := p.direction_to(q[1]).orthogonal() if not road else _way(q[4]).orthogonal()
+		var n := clampi(int(L / 7), 5, 40)
+		var go := func(u: float) -> Vector2:
+			if q.size() < 5: return p.lerp(q[1], u)
+			return ChainSeeker.held(q[4], lerpf(q[5], q[6], u), p, q[1])
+		var pts := range(n + 1).map(func(i): return go.call(float(i) / n) + o * (4.5 * sin(i * .85 + t * 5 + q[2]) + 2 * sin(i * 1.9 - t * 7)) * minf(1, minf(i, n - i) * .4))
 		var ws := range(n + 1).map(func(i): return (3.0 + .9 * sin(i * 1.3 + t * 6)) * a)
 		fx.ribbon(pts, ws.map(func(x): return x + 1.7 * a), rim)
 		fx.ribbon(pts, ws, LateFX.INK)

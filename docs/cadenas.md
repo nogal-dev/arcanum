@@ -47,6 +47,25 @@ Daños sobre un golpe normal de 100. Salvo que se diga otra cosa, toca a tres en
 - **Vapor:** lo revienta cualquier golpe tuyo, también de otro hechizo.
 - **Mejoras que chocan:** «Horquilla» (se divide) con la tierra, «Retorno» con el viento, «Golpe doble» con el acero. Para el repaso de las maestrías.
 
+## Con la runa de Búsqueda
+
+**Aprobado por el dueño el 31 de diciembre y montado (v0.193)**, con dibujos en `entrega/cadenas-busqueda/`. Va primero a los que no ha tocado, doblando la esquina si hace falta (alcance ×1,5 en todo el camino). Cuando no queda nadie nuevo vuelve a uno ya tocado, o al único que haya, hasta gastar sus saltos. El segundo toque al mismo hace el 60 %; del tercero en adelante, el 40 %. Contra uno solo, sobre un golpe normal de 100:
+
+| Elemento | Cómo vuelve | Golpes | Lo segundo |
+|---|---|---|---|
+| Fuego | La chispa da vueltas por el suelo y la mecha lo rodea | 45, 27, 18 | explota: 130 |
+| Agua | Lo lleva, lo pasa, da la vuelta y le da por detrás | 55, 33, 22 | 30 si acaban amontonados |
+| Tierra | Las dos mitades botan y vuelven, una por cada lado, y se quedan seis segundos | 110 | 33 cada mitad |
+| Viento | Pasa dos veces en cada viaje | 45 y 27 | tres viajes si lo coges |
+| Rayo | Rebota en el suelo a su alrededor | 8 de 20 | nada |
+| Acero | Lo muerde tres veces | 40, 24, 16 | al tirar, 180; la mitad si se suelta solo |
+| Planta | Hasta tres tallos | 30, 48 y 60 por segundo | nada |
+| Hielo | Al último toque, el bloque | 60, 36, 24 | congela 1,5 s; a los jefes solo los frena |
+| Arena | Cada pasada deja un mago falso | 60, 36, 24 | falla tres golpes; los fuertes dos, los jefes uno |
+| Vapor | Se hincha más cada vez | 40, 24, 16 | revienta: 70, 91 o 112 según los toques |
+| Luz | Clava sus propias puntas en el suelo | 60 | 45 al cerrar la figura; los hilos, 40 |
+| Oscuridad | Su propia sombra se alza y le da un zarpazo cada vez | 45 | zarpazos de 27 y 18, y la sombra lucha cinco segundos |
+
 ## Los dibujos
 
 Los doce, con luz y oscuridad, aprobados por el dueño el 29 de diciembre, con sus iconos. Están en `C:\Users\Nogal\Documents\ClaudeCode\Artifacts\DND\encargos\arcanum-hechizos\entrega\cadenas\`, empezando por `LEEME.md`; los GIF son la referencia del movimiento. Si un tiempo no cuadra, manda este documento: en los GIF, la segunda piedra se deshace antes de los seis segundos y el hilo de luz contra uno solo dura menos de tres. Lo que añaden, del dueño:
