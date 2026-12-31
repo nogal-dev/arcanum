@@ -273,6 +273,25 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 - **Y además, alguna secundaria.**
 - **Misiones entre ciudades** (dueño, 26 de diciembre): encargos que empiezan en una y se resuelven en otra, como una carta o alguien a quien buscar. La primera idea, entre el hielo y la tierra.
 
+### El plano de la ciudad del fuego (propuesta de Claude, 31 de diciembre)
+
+![El plano](zonas/fuego-plano.jpg)
+
+Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36). Sigue lo de aquí abajo; **lo nuevo, por aprobar:**
+
+- **La boca:** una cara de azulejos en el monte, y por la boca sale la lava de la Forja. Con el canal frío tiene los ojos apagados.
+- **La mesa larga,** en redondo junto al horno más viejo. Come todo el mundo junto, y a ti te sientan nada más llegar.
+- **El canal frío:** si no desatascaste la Forja, lleva sesenta años vacío y han puesto el mercado dentro. Si la lava vuelve, lo han tenido que quitar.
+- **El mirador** (vista de frente): los barrios están puestos por colores a propósito, y desde arriba la ciudad es un plato pintado. Le falta un trozo: el barrio nuevo, que lleva el color de tu fuego.
+- **Las barreras,** de donde sacan el barro, con el agua del fondo.
+- **La leñera,** llena de leña traída del bosque viejo. Con la lava de vuelta, sobra.
+- **El monte de los rotos:** los cacharros y casas que se han rajado en siglos. Esconde algo; qué, por pensar.
+- **La casa redonda del cartógrafo** de los platos (`cartografos.md`) es una de las del barrio de leña.
+
+**Salidas:** al norte, las tierras del acero; al este, el desierto, con el campo de los viajeros; al sur, la costa del vapor, muy dura. Con la ceniza no hay paso: está el volcán en medio.
+
+**Por pensar:** qué te da de su elemento, sus misiones y sus criaturas.
+
 ### La ciudad del fuego, por dentro (boceto en `ciudad-fuego.png`)
 
 **Del dueño (26 de diciembre):** crece en anillos, pero **en semicírculo,** no como la capital. El centro, lo más viejo, está pegado a la ladera y a la lava, y se extiende hacia el llano. Es una ciudad de montaña distinta de la de Tierra: está en la falda, no dentro.
@@ -504,7 +523,7 @@ De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y
 
 ![La runa](zonas/tierra-runa.jpg)
 
-**Lo que añade Claude, por aprobar** (`tools/planos/tierra_runa.py`):
+**Los detalles** (`tools/planos/tierra_runa.py`; que sea «Regreso», aprobado por el dueño; lo demás, de Claude):
 
 - **Es la runa «Regreso»,** la que te enseñan en primero en el Colegio: lo que sale, vuelve. Quien la conozca la reconoce. Hecha por ellos, lo que vuelve es el mineral.
 - **Aquí se cruzan dos líneas ley,** y por eso se tallaron aquí.
@@ -514,7 +533,7 @@ De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y
 - **Si se rompe un trazo, la veta deja de crecer.** Si vendes el secreto, los soldados cogen lo que más brilla, que es la propia runa, y entonces sí se acaba.
 - **Que no se confunda con el círculo de la capital** (`final.md`): aquel es un cierre hecho con agua y calles; este es una palabra escrita, y da en vez de encerrar.
 
-**Las líneas ley son nuevas para todo el mundo del juego.** Por pensar: por dónde pasan, qué más hay donde se cruzan, y si a alguien le falta el maná que se queda esta runa.
+**Las líneas ley** son de todo el continente: en `mundo.md`.
 
 **Por pensar:** qué te da la ciudad de su elemento, y sus misiones.
 

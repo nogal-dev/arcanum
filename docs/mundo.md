@@ -153,3 +153,9 @@ Así los que viven en la costa no saben que falta lluvia, y los de dentro creen 
 - **Lo más útil para diseñar:** las zonas que solo tienen un estado, las que no le importan a ninguna otra y las combinaciones que se contradicen.
 - **Con lo que ya hay:** `tools/planos/` coloca las zonas, y `docs/conexiones/` ya lleva los finales y a qué afectan. Los estados salen de ahí, sin escribirlos dos veces; lo que falta es decir qué finales cambian el mapa y cuáles se excluyen.
 - **Desde ya:** cada zona que cambie se dibuja en todos sus finales, como `zonas/rodadas-despues.jpg`, y así las piezas estarán hechas.
+
+## Las líneas ley (idea del dueño, 31 de diciembre; sin diseñar)
+
+Los caminos por los que corre el maná, de punta a punta del continente. **Donde se cruzan hay zonas de poder:** ahí puede haber una mazmorra, o más enemigos y más fuertes, y así tiene sentido que estén donde están. La primera: la ciudad de la tierra, donde los primeros enanos tallaron su runa (`ciudades.md`).
+
+**Por pensar:** por dónde pasan (deberían unir las mazmorras que ya hay), cómo se notan andando, qué les pasa a tus hechizos encima (`entorno.md`), y si a alguien le falta el maná que otro se queda.
