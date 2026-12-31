@@ -475,7 +475,7 @@ El aspecto del espejo ya estaba aprobado. **El resto, de Claude, aprobado tambi�
 - **Una misión entre las dos** (idea del dueño, por diseñar): alguien del hielo te pide que lleves una carta o que encuentres a un familiar suyo en la ciudad de la tierra.
 - **Propuesta de Claude, por hablar:** los viejos llevan años sin noticias, porque de la ciudad de la tierra no salen cartas. Llevar una sería también un motivo para que te dejen bajar.
 
-### El plano de la ciudad de la tierra (propuesta de Claude, 31 de diciembre)
+### El plano de la ciudad de la tierra (le vale al dueño en general, 31 de diciembre)
 
 ![Por arriba](zonas/tierra-arriba.jpg)
 
@@ -493,6 +493,20 @@ Programas: `tools/planos/zonas/tierra.py` y `tierra_abajo.py`. 210 × 260 casill
 - **Los bancales** están al noreste, donde da el sol, y no llegan: por eso compran comida. Abajo comen de los huertos de setas.
 
 **Cómo casa:** el ascensor de arriba cae encima de la sala de carga, y la Boca, encima de la plaza honda. El túnel sigue el de Las rodadas. Falta por dibujar el camino del golfo, que es de la zona de en medio.
+
+**Las salas, como un hormiguero (dueño, 31 de diciembre):** cada una a una altura. La plaza honda, justo debajo de la Boca; de ella salen cavernas hacia los lados, cada vez más hondas, según fueron picando, hasta la lava. El plano desde arriba dice dónde cae cada una; las alturas, este corte (`tools/planos/zonas/tierra_perfil.py`):
+
+![Cortada de lado](zonas/tierra-perfil.jpg)
+
+De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y los goliats; la sala de carga, el frente y las fraguas. Entre salas se baja por rampas.
+
+**Por qué la veta no se acaba (propuesta de Claude, por aprobar; no había ninguna explicación escrita).** Debajo de la lava hay un corazón como el Stoneheart de la cantera, mucho más grande y dormido, y la veta es lo que sale de él: si la cortan, vuelve a crecer.
+
+- **Une lo que ya está en el juego.** La mina de la cantera empezó siguiendo una veta tibia hasta algo que latía, y sus vetas se encienden con cada latido. El artefacto del latido dice que late «a la vez que otra cosa, muy abajo», y sigue latiendo aunque el Stoneheart haya muerto: esa otra cosa es esta.
+- **Los canteros lo taparon con una losa y se volvió furioso. Los enanos llevan siglos viviendo encima** sin molestarlo: pican siempre detrás del latido, nunca encima.
+- **Lo saben a medias:** oyen que late y no saben qué es. Nadie ha llegado.
+- **La pista:** el mineral en bruto late. Por eso en el mercado solo venden lingotes, que al fundirse se callan, y el que late solo sube por el ascensor.
+- **Si lo matas o lo despiertan, la veta deja de crecer** y lo que dicen fuera, que se acaba, pasa a ser verdad. Es lo que está en juego si vendes el secreto.
 
 **Por pensar:** qué te da la ciudad de su elemento, y sus misiones.
 
