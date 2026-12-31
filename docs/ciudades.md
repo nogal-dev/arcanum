@@ -280,12 +280,15 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36). Sigue lo de aquí abajo; **lo nuevo, por aprobar:**
 
 - **La boca:** una cara, con ojos y boca, hecha en el monte con trozos de cerámica por los primeros alfareros, y por la boca sale la lava de la Forja. Con el canal frío tiene los ojos apagados.
-- **La forma: un árbol de lava** (propuesta de Claude, el dueño dijo que se probara, 31 de diciembre; sustituye al semicírculo, que se parecía a las demás ciudades y no casaba con un monte irregular). El canal sale de la boca y se parte en ramas; para cocer hace falta lava, así que cada barrio es un racimo de casas junto a una rama, con su color. Lo más viejo se mete en los pliegues del monte, y cada rama acaba en una balsa.
+- **La forma: un árbol de lava** (idea de Claude sobre lo que pidió el dueño, aprobada el 31 de diciembre; sustituye al semicírculo, que se parecía a las demás ciudades y no casaba con un monte irregular). El canal sale de la boca y se parte en ramas; para cocer hace falta lava, así que cada barrio es un racimo de casas junto a una rama. Lo más viejo se mete en los pliegues del monte, y cada rama acaba en una balsa.
 - **La mesa larga:** larga y estrecha, sigue la orilla de la lava desde el horno más viejo, en el hueco donde el tronco se parte por primera vez. Come todo el mundo junto, y a ti te sientan nada más llegar. Crece un trozo cada año, cuando se cuece un barrio; el último llevará el color de tu fuego.
 - **El canal frío:** si no desatascaste la Forja, lleva sesenta años vacío y han puesto el mercado dentro. Si la lava vuelve, lo han tenido que quitar.
 - **El mirador** (vista de frente): desde arriba la ciudad es un árbol de fuego con hojas de colores, y le falta una: el barrio nuevo, que lleva el color de tu fuego. Con la Forja atascada, el árbol está negro.
 - **Las barreras,** de donde sacan el barro, con el agua del fondo.
-- **La leñera,** llena de leña traída del bosque viejo. Con la lava de vuelta, sobra.
+- **Los colores van mezclados,** sin orden de edad (dueño, 31 de diciembre): el color lo da la pintura, no la lava.
+- **Los barrios de leña** (dueño): el fuego no calentaba bastante, así que las casas son más frágiles y el color no agarró. Desvaídas y a trozos, con grietas remendadas, alguna apuntalada y alguna hundida.
+- **Edificios de ciudad** (los pidió el dueño; la lista, de Claude, aprobada el 31 de diciembre): el ayuntamiento, una cúpula grande con cinco pequeñas; la sucursal de los aventureros, junto al camino; la curandera; los baños, que calienta la lava; el almacén de barro y pinturas; los talleres, junto a las balsas; una iglesia de la Vela, pequeña. Entre las casas, familias grandes en dos cúpulas unidas y unas pocas ricas de varios colores, sin barrio rico: todos comen en la misma mesa.
+- **La leñera y la posada de los leñadores** (el dueño vio que la leña comprada no podía quedarse ahí para siempre; la posada, de Claude, aprobada el 31 de diciembre). Si la lava vuelve, ya nadie compra leña y los leñadores del bosque de los elfos se quedan sin trabajo por tu culpa. Unos cuantos vienen a preguntar, ven los montones y se quedan: con ellos levantan una posada junto al campo de los viajeros, lejos de la lava, la única casa de madera de una ciudad de barro. Va por fases: cada vez que vuelves hay menos montones y más posada. Terminada, la llevan ellos y puedes dormir en ella. Si la lava no vuelve, los montones se gastan y se vuelven a llenar.
 - **El monte de los rotos:** los cacharros y casas que se han rajado en siglos. Esconde algo; qué, por pensar.
 - **La casa redonda del cartógrafo** de los platos (`cartografos.md`) es una de las del barrio de leña.
 
@@ -302,7 +305,7 @@ Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36)
 Propuesta de Claude, por aprobar:
 
 - **Casas redondas** con cúpulas vidriadas. Cada año se cuece un barrio, con su color.
-- **La pista que se ve andando:** los barrios viejos son grandes y de muchos colores; los de los últimos sesenta años, cocidos con leña, pequeños, pardos y lejos de las ramas, porque sin lava daba igual dónde ponerlos.
+- **La pista que se ve andando:** los barrios viejos están enteros y brillan; los de los últimos sesenta años, cocidos con leña, son pequeños y frágiles, con el color perdido, y están lejos de las ramas, porque sin lava daba igual dónde ponerlos.
 - **El canal** sale de la montaña, cruza la ciudad en ramas y cada una acaba en una balsa, de donde se coge la lava para cocer. Está negro y vacío hasta que se desatasca la Forja.
 - **La misión principal y final es cocer el barrio nuevo** (aprobado como objetivo; el cómo, sin definir). Idea suelta para entonces: justo antes de lanzar el fuego ves a un ladrón dentro, que solo has visto tú, y decides si lo paras todo, entras a sacarlo o te callas.
 - **Queda para siempre** un barrio con el color de tu fuego.
@@ -412,7 +415,7 @@ Propuesta de Claude, por aprobar:
 - **En la linde, el pueblo de los leñadores,** humanos la mayoría. Delante del bosque hay un campo de tocones: los de más lejos, grises y viejos; los de junto a los árboles, recién cortados.
 - **La unión con la ciudad del fuego:** lleva sesenta años cociendo con leña, desde que se atascó la Forja, y esa leña sale de aquí. Por eso el bosque ha retrocedido tanto.
 - **Lo que hiciste en la Forja decide lo que encuentras:**
-  - **La desatascaste:** el fuego ya no compra leña. El bosque respira, pero los leñadores se han quedado sin trabajo por tu culpa, y los elfos quieren echarlos.
+  - **La desatascaste:** el fuego ya no compra leña. El bosque respira, pero los leñadores se han quedado sin trabajo por tu culpa, y los elfos quieren echarlos. Unos cuantos se han ido a la ciudad del fuego a levantar una posada con la leña que sobró.
   - **Sigue atascada:** cada mes se corta más, y ya van por los primeros hijos del árbol gigante. Hasta ahora cortaban bosque corriente, y los elfos protestaban y nada más. Esto no lo van a consentir.
 - **Objetivo final: que se acabe la pelea por la linde** (el cómo, sin definir):
   - **Un acuerdo:** los elfos enseñan a los de fuera a hacer crecer árboles, algo que nunca han querido enseñar a nadie. Los tocones vuelven a ser bosque, y los leñadores viven de cuidarlo. **La madera** te la mandan ellos, sin que los elfos se enfaden.
