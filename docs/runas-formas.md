@@ -1,0 +1,56 @@
+# Qué hace cada runa en cada forma (propuesta de Claude, 31 de diciembre)
+
+**Sin aprobar y sin montar.** Sale de una regla del dueño (30 de diciembre): una runa se ajusta a una forma antes que prohibirla. De los 77 cruces de runa y forma, 41 ya van y 36 estaban en blanco: los siete del escudo y otros 29. A los 36 les he encontrado algo, así que ninguna runa queda prohibida en ninguna forma.
+
+![El escudo](runas-escudo.png)
+
+![Las demás formas](runas-formas.png)
+
+Daños sobre un golpe normal de 100. Las cifras son para empezar.
+
+## El escudo
+
+Regla para casi todas: **solo pasa algo si paras un golpe.** Levantarlo por levantarlo sigue sin servir.
+
+| Runa | Qué hace |
+|---|---|
+| **Inversión** | Cambia cuánto está arriba (hoy 0,6 s) y lo que tarda en volver (hoy 2 s). Rápidos, como el rayo: hasta 1,2 s, y hasta 4 de espera. Lentos, como la tierra: 0,35 s, y 1 de espera. Las dos décimas del perfecto no cambian |
+| **Búsqueda** | Se pone solo delante del golpe que llega, venga de donde venga. El momento lo pones tú. Lo que devuelve busca a quien te atacó |
+| **Lejanía** | Lo levantas delante de quien apuntes, hasta a 8 casillas, de cara a él. Le para el golpe al salir, vaya para quien vaya, y le hace lo suyo allí. A ti no te cubre |
+| **Resonancia** | Un segundo después se levanta otra vez él solo, donde estés, y te deja lanzar. Devuelve la mitad y nunca es perfecto. Tarda la mitad más en volver |
+| **Estela** | Deja su elemento en el suelo a los pies de quien te pegó, o donde se para el disparo |
+| **Paso** | Apareces a la espalda de quien te pegó o te disparó, hasta a 9 casillas. Cada 3 segundos |
+| **Géminis** | Uno delante y otro a tu espalda. Los dos paran del todo; lo que hacen después, al 60 % |
+| **Regreso** (sin montar) | El escudo sale volando hacia quien te atacó y vuelve a tu mano: 50 al ir y 25 al volver, a todos los que cruce |
+| **Relevo** (sin montar) | Sale solo tu siguiente hechizo hacia quien te atacó. Gasta su maná y su espera |
+
+## Las demás formas
+
+| Runa | Forma | Qué hace |
+|---|---|---|
+| **Lejanía** | Orbe y lanza | Nacen donde apuntas, hasta a 8 casillas, y desde ahí hacen su recorrido entero. Pasan por encima de rocas y muros, y no tocan a quien tengas cerca |
+| | Cadena | Empieza en quien apuntes aunque no lo veas |
+| | Trampa | Llega a 16 casillas, no a 8 |
+| | Canalización y haz | Salen de un círculo abierto donde apuntas y siguen hacia delante. El vapor así no te empuja |
+| **Búsqueda** | Nova | Le sale una lengua hacia cada enemigo de fuera, hasta vez y media de lejos. El remolino y el muro de arena crecen enteros |
+| | Ola | Se tuerce hacia el más cercano |
+| | Canalización | Se dobla hacia quien tengas cerca de la puntería. Con la arena, media vuelta basta para cerrar el dibujo |
+| | Aura | Se va a por el más cercano, hasta a 5 casillas de ti, y lo sigue |
+| **Inversión** | Nova | Las que se abren de golpe tardan alrededor de un segundo; la de vapor, de 3,5 s a 1,4; luz y tierra, casi el doble de rápidas |
+| | Órbita y aura | La vuelta y lo que crece van al otro ritmo, con el mismo daño por segundo. La roca, de 1,5 s a 0,8 |
+| **Resonancia** | Canalización, haz, órbita, aura | Al segundo de soltar se repite sola donde la soltaste, lo que duró (hasta 2 s) y a media fuerza. El eco gasta la mitad de maná |
+| **Estela** | Canalización, haz, órbita, aura | Cada segundo, una mancha donde tocan, o donde pisas en las de alrededor. Tres a la vez |
+| | Tierra, en todas | Piedras sueltas en vez de barro, que es de la arena: tropiezan medio segundo |
+| | Oscuridad, en todas | Un charco de sombra: cada segundo dentro cuenta como un golpe para levantarles la suya |
+| **Paso** | Nova | Si le da a alguien, apareces en el borde, hacia donde apuntas |
+| | Ola | Al romper, junto al último al que le dio |
+| | Canalización y haz | Al soltar, junto al último al que dabas |
+| | Órbita y aura | Al encenderla, junto a quien apuntes, hasta a 6 casillas |
+| **Géminis** | Nova y aura | Una en ti y otra a 3 casillas, hacia donde apuntas, al 60 %. A quien coja el cruce le dan las dos |
+
+## Lo que hay que vigilar
+
+- **Lejanía en cadena y trampa es lo más flojo:** ya nacen casi donde apuntas. Sirven, pero nadie se la pondrá ahí teniendo una nova.
+- **Ola, haz y aura** tienen sus doce efectos diseñados y sin montar. Sus cruces se montan con ellas, no antes.
+- **Los versos** (`versos-runicos.md`) decían que una runa que no le va a un hechizo cuenta solo como palabra. Si esto se aprueba, ya no pasa nunca.
+- **«Retorno», la maestría de la cadena, y la runa «Regreso»** suenan a lo mismo. Mejor cambiarle el nombre a la maestría cuando se repasen.
