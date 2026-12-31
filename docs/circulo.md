@@ -117,7 +117,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 
   ![El pacto](circulo-pacto.jpg)
 
-  Detalles de Claude, por aprobar (`tools/planos/circulo_pacto.py`):
+  Detalles de Claude, aprobados por el dueño el mismo día; los números, por ajustar jugando (`tools/planos/circulo_pacto.py`):
   - **Cada seis segundos, con alguien a ocho casillas.** Vale para cualquiera de ese elemento o de esa forma, sin marcar cuál, y sale con el primero que lances. En la barra, los que saldrían gratis lo ponen.
   - **Lo paga el que esté más cerca.** Se queda pálido un momento y un hilo azul va de él a tu mano. No pierde vida ni deja de atacar.
   - **En los que se mantienen,** gratis los tres primeros segundos.
