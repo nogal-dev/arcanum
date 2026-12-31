@@ -279,8 +279,8 @@ Resuelve lo del aliviadero, que echa la lava justo hacia donde está ahora esta 
 
 Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36). Sigue lo de aquí abajo; **lo nuevo, por aprobar:**
 
-- **La boca:** una cara de azulejos en el monte, y por la boca sale la lava de la Forja. Con el canal frío tiene los ojos apagados.
-- **La mesa larga,** en redondo junto al horno más viejo. Come todo el mundo junto, y a ti te sientan nada más llegar.
+- **La boca:** una cara, con ojos y boca, hecha en el monte con trozos de cerámica por los primeros alfareros, y por la boca sale la lava de la Forja. Con el canal frío tiene los ojos apagados.
+- **La mesa larga** (aprobada por el dueño, 31 de diciembre): una herradura de barro cocido alrededor del horno más viejo, en una plaza a un lado del canal y abierta hacia él. Come todo el mundo junto, y a ti te sientan nada más llegar. Crece un trozo cada año, cuando se cuece un barrio; el último llevará el color de tu fuego.
 - **El canal frío:** si no desatascaste la Forja, lleva sesenta años vacío y han puesto el mercado dentro. Si la lava vuelve, lo han tenido que quitar.
 - **El mirador** (vista de frente): los barrios están puestos por colores a propósito, y desde arriba la ciudad es un plato pintado. Le falta un trozo: el barrio nuevo, que lleva el color de tu fuego.
 - **Las barreras,** de donde sacan el barro, con el agua del fondo.

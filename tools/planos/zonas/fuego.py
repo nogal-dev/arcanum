@@ -1,7 +1,7 @@
 # The city of fire: python tools/planos/zonas/fuego.py out.jpg (CLEAN=1: no numbers, labels or frame)
 import math,random,sys,os
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-CLEAN=bool(os.environ.get('CLEAN')); S=8; MW,MH=210,190; X0,Y0=40,90; SZ=(MW*S,MH*S); CX,CY=52,94
+CLEAN=bool(os.environ.get('CLEAN')); S=8; MW,MH=210,190; X0,Y0=40,90; SZ=(MW*S,MH*S); CX,CY=52,94; TX,TY=61.5,77
 F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z)
 mix=lambda a,b,t:tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3)); P=lambda p:[(x*S,y*S) for x,y in p]; L=lambda:Image.new('L',SZ)
 def sm(p,n=16):
@@ -69,7 +69,8 @@ def draw(cold=False):
             for i in range(n):
                 t=-87+(i+.5)*174/n+(j%2)*1; x,y=pol(r,t); lane=[abs(math.radians(t-u))*r for u in(-60,-30,30,60)]
                 if min(lane)<3.3 or abs(y-94)<6.7: continue
-                c=PL[ring][int(min(abs(t),89)//30)]; dome(x,y,2.45,mix(c,g.choice(((255,240,210),(60,30,30),c)),g.uniform(0,.12)))
+                c=PL[ring][int(min(abs(t),89)//30)]; c=mix(c,g.choice(((255,240,210),(60,30,30),c)),g.uniform(0,.12))
+                if math.hypot(x-TX,y-TY)>12.6: dome(x,y,2.45,c)
     # the last sixty years, fired with wood
     for r in(54.6,58.9,62.8):
         n=int(math.pi*r/5)
@@ -81,10 +82,21 @@ def draw(cold=False):
     k.ellipse(P([(110,108),(146,144)]),fill=255); a=L(); ImageDraw.Draw(a).ellipse(P([(117,115),(138,136)]),fill=190); m.paste((214,188,146),(0,0),a.filter(ImageFilter.GaussianBlur(20))); d=ImageDraw.Draw(m)
     for i,(r,t) in enumerate([(73,q_) for q_ in(18,23,28,33)]+[(79,q_) for q_ in(20,25,30)]): x,y=pol(r,t); dome(x,y,2.5,RAW,True)
     for x,y in((131,131),(136,118)): d.rectangle(P([(x-1.6,y-1),(x+1.6,y+1)]),fill=(150,108,70),outline=(60,42,32),width=3)
-    # the long table, round the oldest oven
-    d.arc(P([(CX-10.6,CY-10.6),(CX+10.6,CY+10.6)]),-74,-34,fill=(120,78,50),width=int(1.8*S)); d.arc(P([(CX-10.6,CY-10.6),(CX+10.6,CY+10.6)]),34,74,fill=(120,78,50),width=int(1.8*S))
-    for t in list(range(-72,-34,6))+list(range(37,75,6)): x,y=pol(9.7,t); d.ellipse(P([(x-.6,y-.6),(x+.6,y+.6)]),fill=(TUR,AMA,CAL,TEJ)[t%4],outline=(60,40,30))
-    dome(56.5,84.4,3.6,(150,70,48)); 
+    # the long table: a horseshoe round the oldest oven, in a square of its own beside the channel, open toward the lava
+    TP=lambda r,t:(TX+r*math.cos(math.radians(t)),TY+r*math.sin(math.radians(t))); u=S/8
+    d.ellipse(P([(TX-10.6,TY-10.6),(TX+10.6,TY+10.6)]),fill=(236,214,170),outline=(176,134,92),width=int(4*u))
+    ring=lambda r0,r1,a,b,c,o,w:d.polygon(P([TP(r1,a+(b-a)*i/8) for i in range(9)]+[TP(r0,b-(b-a)*i/8) for i in range(9)]),fill=c,outline=o,width=int(w*u))
+    A0,A1=138,402
+    d.polygon(P([(x+.5,y+.9) for x,y in [TP(8,A0+(A1-A0)*i/40) for i in range(41)]+[TP(6,A1-(A1-A0)*i/40) for i in range(41)]]),fill=(170,132,92))
+    for r in(4.6,9.1): [ring(r,r+.8,A0+4+q*32.4,A0+4+q*32.4+28,(134,88,56),(66,44,34),2) for q in range(8)]
+    n=22; w=(A1-A0)/n
+    for q in range(n): ring(6,8,A0+q*w,A0+(q+1)*w,(255,140,50) if q==n-1 else mix((TEJ,CAL,TUR,AMA,MOR)[q*3%5],(255,246,224),.12),(66,44,34),2)
+    for q in range(n):                                                     # a plate on each stretch, and who sits at it, on both sides
+        for r,h in((6.5,.36),(7.5,.36)): x,y=TP(r,A0+(q+.5)*w); d.ellipse(P([(x-h,y-h),(x+h,y+h)]),fill=(252,246,230),outline=(90,66,50),width=max(1,int(u)))
+        for r,z in((5,5),(9.5,7)):
+            if (q*z+z)%6==0: continue
+            x,y=TP(r,A0+(q+.5)*w); d.ellipse(P([(x-.62,y-.62),(x+.62,y+.62)]),fill=((118,140,84),(176,112,80),(96,120,70),(200,160,120))[(q*z)%4],outline=(50,36,30),width=max(1,int(2*u))) 
+    dome(TX,TY,3.1,(150,70,48)); d.ellipse(P([(TX-.9,TY+1.2),(TX+.9,TY+2.7)]),fill=(255,176,70),outline=(52,36,30),width=int(2*u))
     # clay pits: steps cut in red earth, with water at the bottom
     k.ellipse(P([(162,128),(196,158)]),fill=255)
     for i,(r,c) in enumerate(((14,(172,96,64)),(11,(156,82,54)),(8,(140,70,46)),(5,(96,132,136)))): d.polygon(P(rough([(179+r*1.15*math.cos(u*.63),143+r*.92*math.sin(u*.63)) for u in range(10)],i+3,.5,3)),fill=c,outline=(92,50,36)); 
@@ -132,7 +144,7 @@ def draw(cold=False):
     for y in(86.6,101.4): d.ellipse(P([(35.6,y-1.6),(38.8,y+1.6)]),fill=(255,214,120) if not cold else (90,80,76),outline=(40,26,24),width=4)
     gl=Image.new('RGB',SZ); e=ImageDraw.Draw(gl)
     if not cold: e.line(P(sm(can)),fill=(120,48,12),width=13*S); e.ellipse(P([(107,82),(131,106)]),fill=(130,54,14))
-    e.ellipse(P([(53,81),(60,88)]),fill=(80,40,12)); m=ImageChops.screen(m,gl.filter(ImageFilter.GaussianBlur(34)))
+    e.ellipse(P([(TX-3,TY),(TX+3,TY+4)]),fill=(70,34,10)); m=ImageChops.screen(m,gl.filter(ImageFilter.GaussianBlur(34)))
     return m
 m=draw()
 if CLEAN: m.save(sys.argv[1]); sys.exit()
@@ -141,14 +153,15 @@ for x,y in((92,8),(182,14),(200,120),(80,182),(190,176),(152,158)): d.ellipse(P(
 im=Image.new('RGB',(X0+SZ[0]+880,Y0+SZ[1]+560),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); INK=(44,34,30)
 d.text((X0,16),'La ciudad del fuego',font=F(50),fill=INK)
 def N(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-25,Y-25,X+25,Y+25],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(30),fill='white',anchor='mm')
-for q in((29,94,'1'),(64,86,'2'),(85,88,'3'),(77,56,'4'),(91,46,'5'),(130,86,'6'),(142,126,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12'),(26,113,'13')): N(*q)
+for q in((29,94,'1'),(47.5,79,'2'),(85,88,'3'),(77,56,'4'),(91,46,'5'),(130,86,'6'),(142,126,'7'),(20,42,'8'),(179,134,'9'),(168,38,'10'),(166,162,'11'),(154,88,'12'),(26,113,'13')): N(*q)
 def B(x,y,t,a='mm'): X,Y=X0+x*S,Y0+y*S; b=d.textbbox((X,Y),t,font=F(27),anchor=a); d.rectangle([b[0]-10,b[1]-8,b[2]+10,b[3]+10],fill=(252,246,228),outline=(92,70,48),width=2); d.text((X,Y),t,font=F(27),fill=INK,anchor=a)
 B(154,5,'A las tierras del acero','lm'); B(207,103,'Al desierto','rm'); B(121,185,'A la costa del vapor','lm'); B(3,10,'El volcán','lm'); B(3,150,'A la Forja','lm')
 X=X0+SZ[0]+70; Y=Y0+14
-for i,(a,b) in enumerate((('La boca','Una cara de azulejos en el monte. Por\nella sale la lava de la Forja'),('La mesa larga','Junto al horno más viejo. Aquí come\ntodo el mundo, y tú también'),('El canal','Cruza la ciudad con tres puentes'),('Los barrios viejos','Cocidos con lava, cada uno de su color.\nBrillan como platos'),('Los sesenta años de leña','Sin lava: casas pequeñas y pardas'),('La balsa','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: la ciudad es un plato\npintado, y le falta un trozo'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','La leña viene de muy lejos. Con la\nlava de vuelta, sobra'),('El monte de los rotos','Todo lo que se ha rajado en siglos.\nAquí hay algo escondido'),('El campo de los viajeros','Camino del desierto'),('La galería de la Forja','Lleva por dentro del monte hasta la\nForja y el camino de ceniza'))):
+for i,(a,b) in enumerate((('La boca','Una cara de azulejos en el monte. Por\nella sale la lava de la Forja'),('La mesa larga','Una herradura con el horno más viejo\nen medio. Aquí come todo el mundo'),('El canal','Cruza la ciudad con tres puentes'),('Los barrios viejos','Cocidos con lava, cada uno de su color.\nBrillan como platos'),('Los sesenta años de leña','Sin lava: casas pequeñas y pardas'),('La balsa','De aquí cogen la lava para cocer'),('El barrio nuevo','De barro crudo. Lo cueces tú'),('El mirador','De frente: la ciudad es un plato\npintado, y le falta un trozo'),('Las barreras','De aquí sale el barro, y el agua'),('La leñera','La leña viene de muy lejos. Con la\nlava de vuelta, sobra'),('El monte de los rotos','Todo lo que se ha rajado en siglos.\nAquí hay algo escondido'),('El campo de los viajeros','Camino del desierto'),('La galería de la Forja','Lleva por dentro del monte hasta la\nForja y el camino de ceniza'))):
     d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(29),fill='white',anchor='mm'); d.text((X+48,Y-6),a,font=F(36),fill=INK); d.multiline_text((X+48,Y+41),b,font=F(28),fill=(96,80,66),spacing=6); Y+=94+34*b.count('\n')
 d.ellipse([X-11,Y+12,X+11,Y+34],fill=(140,40,40),outline='white',width=3); d.text((X+48,Y),'Criaturas',font=F(30),fill=INK)
 c=draw(True); bx=(26,66,136,122); Y=Y0+SZ[1]+40
 for i,(q,t) in enumerate(((m0:=draw(),'Si desatascaste la Forja'),(c,'Si no: el canal está frío y han puesto el mercado dentro'))):
     q=q.crop(tuple(v*S for v in bx)).resize((760,387),Image.LANCZOS); x=X0+i*860; im.paste(q,(x,Y+56)); d.rectangle([x,Y+56,x+760,Y+443],outline=(66,48,38),width=5); d.text((x,Y),t,font=F(32),fill=INK)
+S,SZ=20,(MW*20,MH*20); q=draw().crop(tuple(int(v*S) for v in (40,65,83.2,87))).resize((760,387),Image.LANCZOS); x=X0+1720; im.paste(q,(x,Y+56)); d.rectangle([x,Y+56,x+760,Y+443],outline=(66,48,38),width=5); d.text((x,Y),'La mesa, de cerca',font=F(32),fill=INK)
 im.save(sys.argv[1],quality=90); print(im.size)
