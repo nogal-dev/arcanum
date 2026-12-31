@@ -290,7 +290,7 @@ Programa: `tools/planos/zonas/fuego.py`. 210 × 190 casillas, esquina (620, -36)
 
 **Salidas:** al norte, las tierras del acero; al este, el desierto, con el campo de los viajeros; al sur, la costa del vapor, muy dura.
 
-**La galería de la Forja** (idea del dueño, 31 de diciembre: si la Forja vuelve a trabajar, tiene que haber un camino fácil hasta la ciudad). Va por dentro del volcán, junto al canal de la lava, del desagüe del camino de ceniza a una puerta de azulejos al lado de la boca. **Cuándo se abre, por decidir;** propuesta de Claude: era el camino de los alfareros y se hundió la noche en que se atascó el desagüe. Si la lava ha vuelto, la desentierran al acabar la misión principal de la ciudad, y así la primera vez llegas por el camino largo. Cuando se reabre la Forja se llena de carros. Con la salida de Bryn no se abre hasta entonces.
+**La galería de la Forja** (idea del dueño, 31 de diciembre: si la Forja vuelve a trabajar, tiene que haber un camino fácil hasta la ciudad). Va por dentro del volcán, junto al canal de la lava, del desagüe del camino de ceniza a una puerta de azulejos al lado de la boca. **Se abre al acabar la misión principal de la ciudad** (aprobado, 31 de diciembre): era el camino de los alfareros y se hundió la noche en que se atascó el desagüe. Si la lava ha vuelto, la desentierran entonces, y así la primera vez llegas por el camino largo. Cuando se reabre la Forja se llena de carros. Con la salida de Bryn no se abre hasta entonces.
 
 **Por pensar:** qué te da de su elemento, sus misiones y sus criaturas.
 
