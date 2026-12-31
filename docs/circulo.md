@@ -63,7 +63,7 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 | Puntería | Formas | Los blancos se mueven porque están vivos | El Filo Arcano |
 | Desborde | Elementos | Meter más de lo que aguantas, sin soltarlo | Morrow |
 | Estragos | Conjuros | La misma maqueta con un lío: se trata de arruinarla sin que se sepa que has sido tú | Feyn |
-| Marcas | Runas | Se graban con hierro | Alaric (propuesto, abajo) |
+| Marcas | Runas | Se pintan con sangre (dueño) | Alaric |
 | Venenos | Alquimia | Te bebes lo que haces | Ilsabet |
 | Secretos | Historia | La cuenta un muerto que estuvo allí, y no siempre quiere | Vesk |
 
@@ -71,11 +71,10 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 - **Por qué lo hace la gente:** Noctis promete que quien cierre el cuarto no volverá a necesitar a nadie. Es mentira: él los tiene y vive de los que pagan.
 - **Nadie te llama a clase.** Pagas la lección con un favor, o se la ganas en el foso a quien ya la tiene.
 - **El reflejo de Cénit** (los dos rangos al máximo) **sería Nadir,** el punto contrario del cielo.
-- **Los premios valen lo mismo que los del Colegio,** curso a curso, sin ser los mismos: propuestos abajo.
+- **Los premios valen lo mismo que los del Colegio,** curso a curso, sin ser los mismos: abajo.
 - **Corvin, el aprendiz del osario, es tu compañero** de «El que entró contigo», que no tenía nombre. Su cama está al lado de la tuya. Si lo entregas, se queda hecha.
-- **El maestro de Marcas:** propuesto abajo.
 
-### Los premios de los cuatro anillos (propuesta de Claude, 31 de diciembre, por aprobar; `tools/planos/circulo_anillos.py`)
+### Los premios de los cuatro anillos (de Claude; aprobados en general por el dueño, 31 de diciembre, con dos cambios suyos: las marcas de sangre y los versos propios; `tools/planos/circulo_anillos.py`)
 
 ![Los cuatro anillos](zonas/circulo-anillos.jpg)
 
@@ -91,30 +90,32 @@ Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juego
 - **Echarle la culpa a otro:** cuando te ven hacer algo malo, una vez por sitio, señalas a otro que estuviera allí. Tu fama no lo nota y la suya sí, para siempre. El karma lo nota igual: es lo que eres.
 - **La máscara** (artefacto con tecla): un minuto sin que nadie te reconozca. Entras donde te temen o te buscan, y los forajidos te toman por uno de los suyos. Se cae si atacas, y lo que hagas entonces ya es tuyo. Se diferencia de la culpa en que esta es para antes.
 - **Diezmo:** cada golpe del hechizo te devuelve un poco de su maná, con tope en la mitad. **Herencia:** si el hechizo mata, sale otra vez desde el muerto hacia el más cercano, al 60 %, dos veces como mucho.
-- **Los dos hermanos partieron el idioma.** Diezmo se lee «Casa», como Regreso, y Herencia se lee «Mano», como Relevo. Así los versos salen con las runas de cualquiera de los dos gremios.
-- **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Falta quien no es de ninguno.
+- **Los versos del Círculo no son los del Aro** (dueño): son los mismos retorcidos, en `versos-runicos.md`. Diezmo se lee «Sangre» y Herencia, «Ceniza».
+- **Géminis:** su cofre está en el castillo del juez, y Alaric tiene la llave. Quien es del Colegio llega a él por la clase de Historia. Quien no es de ninguno la saca del cofre por su cuenta (propuesta).
 - **Venenos.** Olfato: ves por dónde anda quien está herido, aunque haya una pared. Piel de sapo: quien te pega de cerca se envenena. Hacerse el muerto: una vez por toma, al caer te quedas tres segundos en el suelo, te dejan en paz y te levantas con un quinto de vida. La sanguijuela, un artefacto pasivo: chupa de lo que derrotas y rellena tus frascos.
-- **Los brazaletes van al revés que en el Colegio.** Primero el de él, en su casa de la montaña. En el segundo, el mural de esa cueva tiene dos letras distintas. En el tercero, el de ella: está en la estatua del patio del Colegio, y hay que entrar a por él. En el cuarto, los alineas con el Aro a mediodía, como los del Colegio, pero desde el camino: se ve de lejos y no hace falta entrar.
+- **Los brazaletes van al revés que en el Colegio.** Primero el de él, en su casa de la montaña. En el segundo, el mural de esa cueva tiene dos letras distintas. En el tercero, el de ella: está en la estatua del patio del Colegio, y hay que entrar a por él. En el cuarto, lees los aros al revés que ellos, de dentro afuera, y te sale el verso del Círculo. Los alineas a mediodía, como los del Colegio, pero desde el camino: se ve de lejos y no hace falta entrar.
 - **Tu hilo,** el reflejo de la tesis: atas a un enemigo y, mientras siga vivo y a ocho casillas, uno de tus hechizos lo paga él con su vida en vez de tú con maná. No hace más daño a los demás. Es lo mismo que hace Noctis con la gente, y nadie te lo dice.
 - **Corvin,** solo si no lo has traicionado; si no, viene otro iniciado, que cobra.
 - **El almacén:** las cosas del puerto a mitad de precio, y te compran lo robado.
 
-### Alaric, el maestro de Marcas (propuesta)
+### Alaric, el maestro de Marcas
 
-Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado del juez:** hacía los postes de los ahorcados y les ponía el número con un hierro. Cuando el juez se encerró, los demás criados se fueron y él se quedó. Así lo encontró Noctis. Es quien poda los manzanos del castillo, por costumbre y sin decírselo a nadie: es lo que vio el explorador de la Orden.
+- **Las marcas se pintan con sangre** (dueño), tuya y con el dedo. El detalle, propuesta de Claude: se seca enseguida, así que en su prueba hay que acabar la runa antes de que cuaje, donde en el Colegio lo que cuenta es el pulso. En tus hechizos la marca se ve roja y gotea.
+
+Unos sesenta y cinco años, manos quemadas, habla poco. **De joven era el criado del juez:** hacía los postes de los ahorcados y les ponía el número con un hierro. «El hierro es para los muertos. A los vivos, con lo suyo.» Cuando el juez se encerró, los demás criados se fueron y él se quedó. Así lo encontró Noctis. Es quien poda los manzanos del castillo, por costumbre y sin decírselo a nadie: es lo que vio el explorador de la Orden.
 
 - **Grabó el 61,** el del inocente. Oyó a Benet jurarlo y lo grabó igual. Sabe cuál es cada tumba, así que a quien es del Círculo le puede decir cuál es el de Rowan («Un número») sin buscar el registro.
 - **Se niega a grabar nombres,** solo números. Si le llevas el de Benet, graba el primero.
 - **No es bueno ni arrepentido:** «Yo no los colgaba. Yo ponía el número».
 
-### Lo que cuesta una lección (propuesta)
+### Lo que cuesta una lección
 
 - **Con un favor.** Cada encargo que haces para el Círculo te deja uno. También los hay pequeños, para no depender de los grandes: traer un ingrediente, llevar un paquete, mentir a alguien.
 - **En el foso.** Retas a quien ya la sabe. Si ganas, el maestro te la enseña delante de él, y ese no lo olvida. Si pierdes, no puedes volver a retarle ese día. Dos retos por anillo, para que el foso no lo sea todo.
 - **Fiada.** La aprendes ya y la cobran cuando les viene bien. Una deuda a la vez. Si te niegas a pagar, ese trozo del anillo se abre y su premio se apaga hasta que cumplas.
 - **La prueba es la misma** la pagues como la pagues.
 
-### El Nadir (propuesta)
+### El Nadir
 
 El Archimago con los cuatro anillos cerrados. Noctis ya no está, así que **te examina el hermano que levantó los zigurats,** llamado por Vesk: las seis pruebas y luego un duelo en el piso 5, la punta del zigurat de arriba, que sigue en pie y en seco acabe como acabe lo de Noctis. Si ganas, la ceniza vuelve a girar entre las dos puntas, del color de tu elemento.
 

@@ -15,13 +15,39 @@
 - **Esas dos, en misiones que casi seguro has hecho** de camino a la capital, una quizá ya en Hollowmere. Cuáles, se ve cuando toque.
 - **Se descubren por el mundo, no a base de probar:** en paredes, libros, canciones y rumores, o cuatro runas grabadas en una vista de frente. **Todo queda guardado** en notas y rumores (`cuaderno-dibujos.md`).
 
+## Los del Aro, los del Círculo y los de nadie (31 de diciembre)
+
+**Idea del dueño:** los versos del Círculo no son los mismos. Los efectos generales (área, velocidad...) pueden estar en los dos gremios, pero **cada uno los consigue a su manera**. Su ejemplo: con uno el hechizo crece según vuela o dura; con el otro sale ya más grande, pero a veces más pequeño. Algunos del Círculo son versiones retorcidas de los del Aro; cada gremio tiene además alguno muy suyo, y hay otros que se descubren por el mundo.
+
+**Las frases, los efectos y los números, propuesta de Claude, por aprobar** (`tools/planos/versos_circulo.py`):
+
+![Los del Aro y los del Círculo](versos-circulo.jpg)
+
+- **Un verso del Círculo es el del Aro dicho de atrás adelante y con sangre,** con dos palabras cambiadas: Casa pasa a ser **Sangre** (la runa Diezmo) y Mano, **Ceniza** (Herencia). Son los mismos signos vueltos del revés. Quien se dé cuenta puede adivinar uno desde el otro.
+- **El Aro da más cuanto mejor lo haces. El Círculo lo da de golpe y se cobra algo.**
+- **Para leer al revés hay que saber marcar con sangre:** lo enseña Alaric.
+
+| Qué | El Aro | El Círculo |
+|---|---|---|
+| Velocidad | De nada a un 30 % más, según vuelan | Salen un 40 % más rápidos y acaban un 10 % más lentos |
+| Área | De nada a un 25 % más, según vuelan o duran | La mitad salen un 30 % más grandes y la otra mitad un 10 % más pequeños. **La marca del libro se hincha o se encoge antes, y sabes cuál toca** |
+| Duración | Un 25 % más mientras estés a cinco casillas | Un 15 % menos, pero si alguien muere dentro vuelve a empezar |
+| Espera | Cada hechizo distinto seguido la acorta: 5, 10 y 15 % | Puedes lanzar antes de tiempo: un 2 % de tu vida por segundo que falte. Nunca te mata |
+| Daño | Hasta un 12 % más, cuanta más vida tengas | Hasta un 20 % más, cuanta menos tengas |
+
+- **Solo del Aro:** el especial, si lanzas los cuatro en su orden, el último sale dos veces.
+- **Solo del Círculo:** «Del hermano, la huella: sangre al pie» (Hermano, huella, sangre, pie). Los hechizos se tuercen un poco hacia quien esté por debajo de media vida. **Es el primero que enseñan:** Diezmo y Géminis las da Alaric, y faltan Estela y Paso, las mismas dos que le faltan a quien va al Colegio.
+- **De nadie, solo con runas que cualquiera puede encontrar:** Ojo, lejos, huella, pie, un 10 % más de alcance. Pie, huella, voz, lejos, un 10 % menos de maná. Espejo, pie, ojo, voz: si te paras un segundo, el siguiente hechizo tiene más fácil el crítico.
+- **Búsqueda y Géminis se quedan también en sus cofres** del mundo, para que las tenga quien no es de ningún gremio. El gremio te las da si no las tienes; si ya las tienes, te da un verso de los de nadie.
+- **La tabla de abajo,** con los porcentajes fijos, es la primera versión: valen las palabras y su orden, no lo que da.
+
 ## Propuesta de Claude (le vale en general; los detalles y los números, por ver)
 
 - **Si la runa no le va al hechizo, cuenta como palabra** y no hace nada más. Sin esto, quien lleve un escudo no podría montar ninguno: hoy ninguna runa le va.
 - **Con un verso puesto, las cuatro runas son de los huecos,** no de los hechizos: cambias el hechizo y la runa se queda. Al quitarlo, vuelve cada una a donde estaba. Las demás runas de cada hechizo siguen igual.
 - **Un verso a la vez.** Ocupa un hueco de runa por hechizo: al principio, el único que hay. Se elige entre tus runas donde mejor te van o el verso.
 - **A veces los encuentras a medias:** salen con sus huecos, y lo que falta está en otro sitio.
-- **La de segundo, Búsqueda.** Al construirlo hay que sacarla del peñasco de los halcones, y Estela y Paso de sus cofres de la Forja y la Aguja, y poner ahí otro premio.
+- **La de segundo, Búsqueda.** Sigue también en el peñasco de los halcones (arriba). Al construirlo hay que sacar Estela y Paso de sus cofres de la Forja y la Aguja, y poner ahí otro premio.
 - **La mano de viento no cuenta:** el verso es de tus cuatro hechizos.
 
 | Runa | Palabra | | Runa | Palabra |

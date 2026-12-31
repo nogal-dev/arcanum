@@ -16,9 +16,9 @@ t(46,56,'Los cuatro anillos de ceniza',38); t(46,98,'Cada lección cierra un tro
 r(1160,38,1190,68,(74,48,40),EMB,2,5); t(1202,53,'solo del Círculo',20); r(1420,38,1450,68,(58,49,58),(98,84,96),2,5); t(1462,53,'igual que en el Colegio',20)
 S=[('Puntería','Formas'),('Desborde','Elementos'),('Estragos','Conjuros'),('Marcas','Runas'),('Venenos','Alquimia'),('Secretos','Historia')]
 Y=[[('+1 en orbe, lanza, nova y canalización',0),('+1 en fuego, agua, tierra y viento',0),('La mano de ceniza: apaga luces y hace ruido lejos',1),('Leer runas, grabarlas, y la runa Diezmo: cada golpe te devuelve maná',1),('Poción: hueles a los heridos tras las paredes',1),('El brazalete del que se fue',1)],
-   [('+1 en escudo y en sus cuatro derivadas',0),('Infundir hechizos con los básicos',0),('Echarle la culpa a otro',1),('Los versos rúnicos, y la runa Géminis',1),('La sanguijuela te rellena los frascos',1),('Una pared con dos mitades, y algo que no cuadra',1)],
+   [('+1 en escudo y en sus cuatro derivadas',0),('Infundir hechizos con los básicos',0),('Echarle la culpa a otro',1),('Sus propios versos rúnicos, y la runa Géminis',1),('La sanguijuela te rellena los frascos',1),('Una pared con dos mitades, y algo que no cuadra',1)],
    [('+1 en las otras seis derivadas',0),('+1 en los seis derivados',0),('La mano agarra a quien va a por ti',1),('Un hueco de runa más en un hechizo',0),('Pociones: piel de sapo y hacerse el muerto',1),('Robas el brazalete de ella, en el Colegio',1)],
-   [('Hechizo único: Titiritero',1),('Hechizo único de sangre, que pagas con vida',1),('La máscara: nadie sabe quién eres',1),('La runa Herencia: el hechizo pasa del muerto al siguiente',1),('Tu poción, y dos frascos que se rellenan solos',0),('El verso del daño, y los dos en uno',0)]]
+   [('Hechizo único: Titiritero',1),('Hechizo único de sangre, que pagas con vida',1),('La máscara: nadie sabe quién eres',1),('La runa Herencia: el hechizo pasa del muerto al siguiente',1),('Tu poción, y dos frascos que se rellenan solos',0),('El verso del daño al revés, y los dos en uno',1)]]
 E=[('Corvin va contigo','si no lo has traicionado'),('El almacén del puerto','a mitad de precio, y te compran lo robado sin preguntar'),('Tu hilo','un hechizo tuyo lo paga el enemigo que tengas atado'),('Tres iniciados','van a vivir a tu pueblo')]
 x0,cw=196,206
 for i,(a,b) in enumerate(S): t(x0+i*cw+cw/2-3,140,a,24,an='mm'); t(x0+i*cw+cw/2-3,166,'allí, '+b,16,'',DIM,'mm')
@@ -39,5 +39,5 @@ x=1024; r(x,y+4,W-34,y+290,(26,18,34),VIO,3,10); X,Yc=x+116,y+146
 for q,R in enumerate((84,66,48,30)): d.ellipse([(X-R)*Z,(Yc-R)*Z,(X+R)*Z,(Yc+R)*Z],outline=(150,136,132) if q%2 else EMB,width=9*Z)
 d.ellipse([(X-13)*Z,(Yc-13)*Z,(X+13)*Z,(Yc+13)*Z],fill=(6,4,10),outline=VIO,width=2*Z)
 t(x+226,y+48,'El Nadir',40,c=VIO); t(x+226,y+94,'El punto contrario al Cénit.',21,'',DIM); t(x+226,y+178,wrap('El Archimago con los cuatro anillos cerrados. No queda nadie vivo para examinarte: lo hace el muerto que levantó todo esto.',450,21),21,'')
-t(46,y+246,wrap('El maestro que faltaba: Alaric, que marca con hierro. De joven ponía los números a los ahorcados del juez. Es quien poda el huerto.',950,22),22,'',c=(250,206,130))
+t(46,y+246,wrap('El maestro que faltaba: Alaric, que marca con sangre. De joven ponía los números a los ahorcados del juez. Es quien poda el huerto.',950,22),22,'',c=(250,206,130))
 im.resize((W,H),Image.LANCZOS).save(sys.argv[1],quality=91)

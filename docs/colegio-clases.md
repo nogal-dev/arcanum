@@ -62,7 +62,7 @@ Una página del libro, con un sello por clase. **Rangos académicos:** Bachiller
 - **Alquimia, curso a curso (dueño, 30 de diciembre; `maestros.md`):** primero, la poción de ojos de gato; segundo, un artefacto que bebe por ti las de vida y maná cuando te hacen falta; tercero, dos pociones, piel de corteza y fondo falso; cuarto, la tuya, mezclando dos, y dos frascos propios de vida y maná que se rellenan solos.
 - **Historia, curso a curso (dueño, 30 de diciembre; `brazaletes.md`):** los cuatro años cuentan una sola historia, los hermanos del Aro.
   - **Primero, el brazalete de la que se quedó.** Un grabado antiguo dice dónde está.
-  - **Segundo, algo que no cuadra:** un grabado de la fundación con una persona y dos sombras. Lleva a la runa Géminis, que quiere decir «hermano». Al construirlo hay que sacarla del cofre del Risco de la Horca y ver cómo la consigue quien no va al Colegio.
+  - **Segundo, algo que no cuadra:** un grabado de la fundación con una persona y dos sombras. Lleva a la runa Géminis, que quiere decir «hermano». Propuesta del 31 de diciembre: sigue en su cofre del Risco de la Horca para quien no va a clase (`versos-runicos.md`).
   - **Tercero, el brazalete del que se fue.** La pista, en el diario de la parte cerrada de la biblioteca.
   - **Cuarto, la verdad:** alineas los dos brazaletes con los dos aros, lees el verso del daño (`versos-runicos.md`; pide Relevo, que se gana ese año en Runas) y los brazaletes se hacen uno.
 - **Al acabar cada curso (aprobado por el dueño, 30 de diciembre, con sus cambios).** Las clases dan magia; el curso entero da gente y sitio. La banda, tu nombre en la pared y dar la última clase se quedan como ceremonia.
