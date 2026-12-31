@@ -165,25 +165,22 @@ Los números, como en el dibujo:
 19. **La fila de piedras** de `zona-alto.md`: pasa justo por debajo del Aro.
 20. **El campo de los viajeros.** 21. **Las huertas del río.**
 
-### La rueda (la idea es del dueño, 31 de diciembre)
+### La rueda (aprobada; la idea es del dueño, 31 de diciembre)
 
 `zonas/colegio-arena.jpg` y `colegio-arena-mitades.jpg` (`tools/planos/colegio_arena.py`). Plaza de 22 casillas de ancho, patios hasta 52 y gradas hasta 64. Dos pasillos entran por debajo de las gradas, uno por lado.
 
-**Lo que pidió el dueño:** que los elementos se noten de verdad en el duelo.
-
-1. **Un día de clase,** diez patios sueltos.
+1. **Un día de clase,** diez patios sueltos: cinco arriba y cinco abajo.
 2. **Tiembla el suelo.** Cada patio va como en un ascensor de magia. Los que no se usan bajan unos pisos y una tapa de piedra los cierra.
-3. **Los elegidos crecen** hasta llenar media arena cada uno, y sacan más cosas suyas: de una fuente, tres y un riachuelo.
-4. **Al empezar el combate** se cierran los pasillos y queda una arena cerrada.
+3. **Los dos que quedan giran por la rueda** hasta estar enfrentados, uno arriba y otro abajo. Si estaban pegados, primero se separan.
+4. **Se abren hacia los lados** hasta llenar media arena cada uno, y sacan más cosas suyas: de una fuente, tres y un riachuelo.
+5. **Entran los magos** por los pasillos, que quedan en la linde de las dos mitades.
+6. **Al empezar el combate** se cierran los pasillos y queda una arena cerrada, con la barrera de maná delante de las gradas.
 
-En un dos contra dos son cuatro, un cuarto para cada uno.
+En un dos contra dos son cuatro, un cuarto para cada uno. Si los dos llevan el mismo elemento, la arena entera es de ese.
 
-**Propuesto por Claude, sin aprobar:**
+**Se transforma en los tres duelos del torneo,** no solo en la final: así cada rival es otra arena.
 
-- **La rueda gira** antes de que crezcan, para que los dos queden enfrente aunque sus patios estén juntos. Cada mago entra por su mitad. El mismo mecanismo que el Aro.
-- **Se transforma en los tres duelos del torneo,** no solo en la final: así cada rival es otra arena.
-- **Si los dos llevan el mismo elemento,** la arena entera es de ese.
-- **Lo que hay sirve a los dos,** y a los dos les molesta. Cambia la forma de pelear, casi nunca el daño (`entorno.md`):
+**Lo que hay sirve a los dos,** y a los dos les molesta. Cambia la forma de pelear, casi nunca el daño (`entorno.md`):
 
 | Elemento | Su mitad |
 |---|---|
@@ -197,8 +194,6 @@ En un dos contra dos son cuatro, un cuarto para cada uno.
 | Rayo | Postes: un rayo que da en uno salta al siguiente |
 | Vapor | Chorros a su ritmo, que esconden y empujan |
 | Arena | Dunas que frenan, hoyos que tragan |
-
-- **La barrera** de las gradas es el campo de maná de los duelos.
 
 ### La casa de los posos (aprobada por el dueño, 31 de diciembre)
 

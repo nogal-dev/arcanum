@@ -55,23 +55,26 @@ def middle(p): p.disc(C,C,R0,fill=SAND,outline=PEDGE,width=p.L); p.disc(C,C,3.6,
 def corridors(p):
     for a in(0,180): pie(p,C,C,R0-.4,R2+.6,a-6,a+6,SAND,PEDGE,1)
 def fight(p,parts,ways=False,grow=1.0,barrier=True):
-    base(p); n=len(parts); [half(p,e,180+i*360/n+(45 if n==4 else 0),360/n,grow) for i,e in enumerate(parts)]
+    base(p); n=len(parts); [half(p,e,(270 if n==2 else 225)+i*360/n,360/n,grow) for i,e in enumerate(parts)]
     middle(p)
     if ways: corridors(p)
     if barrier: p.disc(C,C,R1+.5,outline=(150,214,240),width=p.L*3)
-WATER,BOLT=(74,140,200),(236,206,74)
-def s1(p): p.way([(0,C),(74,C)],3.4,SAND); wheel(p,C,C,(),0)
-def s2(p):          # eight go down, and stone closes over them
-    base(p); STONE=(176,168,152)
+FIRE,WATER=(222,92,46),(74,140,200); STONE=(176,168,152)
+def yard(p,e,mid): pie(p,C,C,R0,R1,mid-16,mid+16,YARDS[e][1]); YARDS[e][0](p,*at(19.4,mid)); pie(p,C,C,R0-.6,R0+.7,mid-16,mid+16,EL[e],INK,1)
+def lids(p,shut=True):
+    base(p)
     for i,(a0,a1) in enumerate(SECT):
-        m=(a0+a1)/2
-        if i in(0,5):
-            e=7 if i==0 else 1; pie(p,C,C,R0,R1,a0,a1,YARDS[e][1]); YARDS[e][0](p,*at(19.4,m)); pie(p,C,C,R0-.6,R0+.7,a0,a1,EL[e],INK,1); continue
-        pie(p,C,C,R0,R1,a0,a1,(52,46,50)); g=[14.5,12,9,5,14.5,12,9,5][(i-1)%5 if i<5 else i-6]          # how far each lid still has to go
-        pie(p,C,C,R0,R1,a0,a0+16-g,STONE,INK,1); pie(p,C,C,R0,R1,a1-16+g,a1,STONE,INK,1)
-    middle(p); corridors(p)
-def s3(p): fight(p,(1,7),True,1,False); mage(p,17,C,WATER); mage(p,57,C,BOLT)
-def s4(p): fight(p,(1,7)); mage(p,30,40,WATER); mage(p,44,34,BOLT)
+        pie(p,C,C,R0,R1,a0,a1,STONE if shut else (52,46,50),INK,1)
+        if not shut: g=[13,10,7,4][i%4]; pie(p,C,C,R0,R1,a0,a0+16-g,STONE,INK,1); pie(p,C,C,R0,R1,a1-16+g,a1,STONE,INK,1)
+def arrow(p,a0,a1,r=22.6):
+    A=[a0+(a1-a0)*i/30 for i in range(31)]; pts=[p.P(*at(r,a)) for a in A]; s=1 if a1>a0 else -1; tip=[p.P(*at(r,a1+7*s)),p.P(*at(r+2,a1-1*s)),p.P(*at(r-2,a1-1*s))]
+    p.d.line(pts,fill=(158,34,34),width=int(q*1.1)); p.d.polygon(tip,fill=(158,34,34))
+def s1(p): p.way([(0,C),(74,C)],3.4,SAND); wheel(p,C,C,(),0)
+def s2(p): lids(p,False); yard(p,0,26); yard(p,1,58); middle(p); corridors(p)          # eight go down, and stone closes over them
+def s3(p): lids(p); yard(p,0,270); yard(p,1,90); middle(p); corridors(p); arrow(p,8,-66)
+def s4(p): lids(p); half(p,0,270,180,.55); half(p,1,90,180,.55); middle(p); corridors(p); [arrow(p,m+s*56,m+s*70,18.5) for m in(270,90) for s in(-1,1)]
+def s5(p): fight(p,(0,1),True,1,False); mage(p,17,C,FIRE); mage(p,57,C,WATER)
+def s6(p): fight(p,(0,1)); mage(p,34,30,FIRE); mage(p,41,44,WATER)
 def view(f):
     im=Image.new('RGB',(74*q,74*q),(146,164,96)); f(Pen(im,q)); return im
 def sheet(out,title,cells,cols,PW,line):
@@ -80,9 +83,10 @@ def sheet(out,title,cells,cols,PW,line):
         X,Y=G+i%cols*(PW+G),110+i//cols*H; d.text((X,Y),t,font=F(40),fill=INK); d.multiline_text((X,Y+52),s,font=F(28,''),fill=(92,74,64),spacing=6); Y+=line; o.paste(view(f).resize((PW,PW),Image.LANCZOS),(X,Y)); d.rectangle([X-3,Y-3,X+PW+2,Y+PW+2],outline=(90,72,58),width=5)
     o.save(out,quality=88); print(o.size)
 if __name__=='__main__':
-    sheet(sys.argv[1],'La arena que se transforma',[('1. Un día de clase','Diez patios sueltos y una plaza en medio.',s1),('2. Tiembla el suelo','Dos giran hasta quedar enfrente. Los otros ocho bajan.',s2),
-     ('3. Crecen','Cada elemento llena su mitad. Entras por la tuya.',s3),('4. Empieza el duelo','Los pasillos se cierran y sube la barrera de las gradas.',s4)],2,1000,108)
+    sheet(sys.argv[1],'La arena que se transforma',[('1. Un día de clase','Diez patios sueltos y una plaza en medio.\nLes toca a fuego y agua, que están pegados.',s1),('2. Tiembla el suelo','Los otros ocho bajan unos pisos\ny la piedra los tapa.',s2),
+     ('3. Se separan','Los dos giran por la rueda\nhasta quedar uno enfrente del otro.',s3),('4. Crecen','Cada uno se abre hacia los lados\ny saca más cosas suyas.',s4),
+     ('5. Entran los magos','Una mitad arriba y otra abajo.\nLos pasillos quedan justo en medio.',s5),('6. Empieza el duelo','Los pasillos se cierran\ny sube la barrera de las gradas.',s6)],3,760,150)
     D=lambda a,b:(lambda p:fight(p,(a,b)))
-    sheet(sys.argv[2],'Lo que pone cada elemento en su mitad',[('Fuego | Hielo','Braseros que se vuelcan y grietas que queman.\nHielo que resbala y puntas que se rompen.',D(0,6)),('Agua | Rayo','Fuentes y un riachuelo que apaga y frena.\nPostes: un rayo salta de uno a otro.',D(1,7)),
-     ('Tierra | Viento','Rocas para cubrirse, que se pueden romper.\nRachas que empujan a quien pasa.',D(2,3)),('Acero | Planta','Planchas hincadas que paran hechizos.\nSetos y árboles que tapan y arden.',D(4,5)),
-     ('Vapor | Arena','Chorros a su ritmo, que esconden y empujan.\nDunas que frenan y hoyos que tragan.',D(8,9)),('Dos contra dos','Un cuarto para cada uno.',lambda p:fight(p,(1,0,7,5)))],3,760,150)
+    sheet(sys.argv[2],'Lo que pone cada elemento en su mitad',[('Fuego arriba, hielo abajo','Braseros que se vuelcan y grietas que queman.\nHielo que resbala y puntas que se rompen.',D(0,6)),('Agua arriba, rayo abajo','Fuentes y un riachuelo que apaga y frena.\nPostes: un rayo salta de uno a otro.',D(1,7)),
+     ('Tierra arriba, viento abajo','Rocas para cubrirse, que se pueden romper.\nRachas que empujan a quien pasa.',D(2,3)),('Acero arriba, planta abajo','Planchas hincadas que paran hechizos.\nSetos y árboles que tapan y arden.',D(4,5)),
+     ('Vapor arriba, arena abajo','Chorros a su ritmo, que esconden y empujan.\nDunas que frenan y hoyos que tragan.',D(8,9)),('Dos contra dos','Un cuarto para cada uno.',lambda p:fight(p,(1,0,7,5)))],3,760,150)
