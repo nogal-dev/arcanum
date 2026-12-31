@@ -1,8 +1,8 @@
 # El Colegio del Cénit y su orilla
 
-30 de diciembre. **El sitio, el Aro, su entrada y el plano de la zona están aprobados por el dueño; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
+30 de diciembre. **El sitio, el Aro, su entrada y el reparto general de la zona están aprobados por el dueño; lo de alrededor del Aro se ha vuelto a dibujar con lo que pidió y está por aprobar; lo demás, donde no diga otra cosa, es propuesta de Claude. Nada está construido.** El dueño quiere rehacer bastante la torre, el gremio y cómo se vive el ser mago: sus ideas mandan sobre lo de aquí. Lo decidido del gremio está en `torres.md` y su historia, en `gremios-historias.md`.
 
-Planos: `zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zonas/colegio.py` y `colina.py`).
+Planos: `zonas/colegio-plano.jpg`, `colegio-colina.jpg`, `colegio-cerca.jpg` y `colegio-posos.jpg` (`tools/planos/zonas/colegio.py`, `colina.py`, `colegio_cerca.py`; lo de alrededor del Aro, en `campus.py`; `tools/planos/colegio_posos.py`).
 
 ## Lo que dijo el dueño
 
@@ -134,32 +134,56 @@ Los números, como en el dibujo:
 
 **Descartadas:** las diez casas como edificio principal, la torre caída y el Ruedo.
 
-## La zona, dibujada otra vez con el Aro (aprobada por el dueño, 31 de diciembre)
+## La zona (reparto general aprobado; lo de alrededor del Aro, rehecho el 31 de diciembre, por aprobar)
 
-`zonas/colegio-plano.jpg` y `zonas/colegio-colina.jpg` (`tools/planos/zonas/colegio.py` y `colina.py`). Sustituye al reparto de antes (`colegio-reparto.jpg`) y a la colina con la torre.
+**Lo que pidió el dueño, 31 de diciembre:**
 
-356 × 235 casillas, neutral, menos la esquina de abajo a la derecha, que es de la capital (220 × 163 en adelante). Debajo de su mitad oeste está El Alto. **La gente, al este; lo salvaje, al oeste.** No hay criaturas cerca de donde viven los alumnos.
+- El pueblo, un poco más grande y menos pegado a la entrada del Colegio: sale del puente y se reparte por los dos caminos.
+- Campos de práctica, invernaderos y demás, como instalaciones de una escuela, no cosas sueltas.
+- Una academia buena no tira sus restos al bosque (eso le pega más a los malos). En vez del prado de los fallos, un sitio decente donde se procesan, con una mini mazmorra y quizá un bicho.
+- El puerto de detrás, algo mayor: un pueblo pesquero pequeño, unido a la escuela, con una taberna donde van los alumnos después de clase.
 
-1. **El Aro,** en una colina de dos escalones, un poco más al norte y al este que la torre: 90 casillas de lado a lado, de cara a la capital.
+356 × 235 casillas, neutral, menos la esquina de abajo a la derecha, que es de la capital (220 × 163 en adelante). Debajo de su mitad oeste está El Alto. **La gente, al este; lo salvaje, al oeste.**
+
+1. **El Aro,** en una colina de dos escalones: 90 casillas de lado a lado, de cara a la capital.
 2. **La gradería y el patio,** con la fundadora, su pedestal vacío al lado y la piedra del sur.
 3. **La loma y la puerta de atrás.** Una rampa baja al puerto, sin escalones, porque suben carros.
-4. **Las piedras de las horas:** siete, de las nueve a las tres, en la hierba de detrás. A mediodía el sol pasa por el hueco del Aro, y la mancha de luz cae siempre en la piedra de la hora que es. No es la sombra: es la luz.
-5. **La calle de los alumnos,** con una plazuela y un pozo: baja hasta el puente de la capital y sigue en su plano. Taberna, velas, papel y túnicas de segunda mano. Ahí viven casi todos: suben de día y bajan al atardecer con farolillos.
-6. **Los campos de práctica:** uno por elemento, en corro, y en medio la arena del torneo de entrada. Lejos de los cristales.
-7. **Los invernaderos,** para Alquimia, al sol y con árboles contra el viento del mar.
-8. **El salto:** una tabla sobre el acantilado y una red debajo, donde practican los de viento. Buen sitio para Nerys, la alada que nació sin alas (`companeros-colegio.md`).
-9. **El puerto** que ya estaba en `mundo.md` (pueblo 3).
-10. **Las casas colgadas** (lugar 10), con el cartógrafo que viene de la Orden.
-11. **El prado de los fallos:** lo que sale mal en el Colegio se tira aquí, y por eso hay criaturas.
-12. **El bosque del viento.** 13. **Los árboles partidos,** la linde con el rayo.
-14. **La fila de piedras** de `zona-alto.md`, con el mismo círculo que allí: pasa justo por debajo del Aro.
-15. **El campo de los viajeros.** 16. **Las huertas del río,** la aldea del norte que pedía `mundo.md`.
+4. **Las piedras de las horas:** siete, de las nueve a las tres, en la hierba de detrás. El sol pasa por el hueco del Aro, y la mancha de luz cae en la piedra de la hora que es. No es la sombra: es la luz.
+5. **El paseo,** del pueblo a la escalinata, con árboles y faroles y nada construido.
+6. **El pueblo de los alumnos,** unas treinta casas. Medio pueblo cae en el plano de la capital, y `capital.py` lo dibuja del mismo sitio. Ahí viven casi todos.
+7. **Su plaza:** pozo, puestos, la posada, las túnicas de segunda mano, el papel y las velas, y el boticario.
+8. **Los patios de práctica:** un recinto con su muro y una galería cubierta para los días de lluvia. Diez patios, cada uno con lo suyo: braseros, estanque, rocas, banderas, dianas, setos, hielo, postes, respiraderos y dunas.
+9. **La arena,** en medio del recinto, con gradas alrededor: el torneo de entrada y los duelos.
+10. **El jardín de Alquimia:** el invernadero grande en cruz, los bancales y la casa de las calderas.
+11. **El manzanar.** Hierba y sombra.
+12. **El salto:** una tabla sobre el acantilado y una red debajo, donde practican los de viento. Buen sitio para Nerys (`companeros-colegio.md`).
+13. **El puerto:** una docena de casas, tres muelles, la lonja, quien hace barcas y un faro.
+14. **La taberna del puerto,** con mesas fuera. Aquí se oye lo que en clase no se cuenta: buen sitio para rumores y para tu mejor amigo.
+15. **Las casas colgadas** (lugar 10 de `mundo.md`), con el cartógrafo que viene de la Orden.
+16. **La casa de los posos,** abajo.
+17. **El bosque del viento.** 18. **Los árboles partidos,** la linde con el rayo.
+19. **La fila de piedras** de `zona-alto.md`: pasa justo por debajo del Aro.
+20. **El campo de los viajeros.** 21. **Las huertas del río.**
+
+### La casa de los posos (propuesta de Claude)
+
+Apartada, al borde del bosque, porque a veces algo revienta. Cada día llega un carro del Colegio con botellas, papeles y hechizos a medias. Se separan por elementos en diez pilas, y lo limpio se aprovecha: el agua va a las huertas y la ceniza, a los bancales. Por eso hay menos criaturas por aquí, no más.
+
+Debajo, una mini mazmorra de tres salas:
+
+1. **La criba:** tambores que giran. Los paras o los empujas con magia y cruzas por dentro.
+2. **Las diez llaves,** de frente: los restos llegan mezclados y hay que mandar cada uno por su tubo.
+3. **El fondo:** lo que no se deja separar cae aquí y lleva años juntándose. Es **el Poso,** todo lo que ha salido mal en el Colegio en una sola cosa. Único, así que es un jefe, y le falta su momento vulnerable (`choques.md`).
+
+**La pista de El sótano:** en el plano hay diez tubos y abajo llegan once. El de más baja negro desde el Aro, y ningún alumno hace magia oscura: es lo que le sacan al antiguo Archimago del Círculo, preso abajo. Quien cuida la casa lo ha dicho dos veces, y le han contestado que son manchas viejas.
+
+**Por decidir:** quién la cuida, en qué curso se baja, qué da y cómo se pelea con el Poso.
 
 La puerta de los pueblos, en la muralla, cae en el mapa de la capital y hay que contarla al hacer ese barrio. Al Colegio se llega también desde El Alto, sin pasar por la capital. El castillo del acantilado y el templo quedan más al este, en la costa del norte.
 
 **La piedra del sur** está en medio del patio y no marca ninguna hora. **Es una de las piedras con marcas de la fila.** Brilla a oscuras, y no se ha visto porque los faroles del patio no se apagan. No se mueve: lo que se levanta es la losa de al lado. Debajo, el escondite de los alumnos de hace cuarenta años, con nombres rascados en la pared, entre ellos **Noctis** (propuesto: lo hicieron Barnaby y él), y al fondo una puerta tapiada y templada. Premio: un trozo de piedra que alumbra un poco (`tesoros.md`).
 
-**Pistas de El sótano:** los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
+**Pistas de El sótano:** el undécimo tubo de la casa de los posos, los respiraderos, y cena para treinta cuando se quedan a dormir veinticuatro.
 
 ## Por decidir
 

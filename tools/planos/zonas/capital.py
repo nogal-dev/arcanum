@@ -38,7 +38,7 @@ def city(S,g=9):
     for t in(-25,25): x,y=p(133,t); e.ellipse([x-5*g,y-5*g,x+5*g,y+5*g],fill=255)
     k=round(280*S); return im.resize((k,k),Image.LANCZOS),m.resize((k,k),Image.LANCZOS)
 if __name__=='__main__':
-    q=4; N=288; W=N*q; KX,KY,KR=136,152,136; random.seed(6)
+    q=8; N=288; W=N*q; KX,KY,KR=136,152,136; random.seed(6)
     n=np.random.default_rng(3).normal(size=(28,28)); n=np.asarray(Image.fromarray(((n+3)/6*255).clip(0,255).astype('uint8')).resize((W,W),Image.BICUBIC)).astype(float)/255-.5
     im=Image.fromarray(np.stack([146+n*34,162+n*22,96+n*26],-1).clip(0,255).astype('uint8')); d=ImageDraw.Draw(im)
     def thick(p,c,w):
@@ -53,17 +53,13 @@ if __name__=='__main__':
     for k,c in((3.4,(226,206,150)),(1.4,(134,178,192))): thick(co,c,k*2)
     def sea(k): return [((x+k*.9)*q,(y+k)*q) for x,y in co]+[(W*2,W*2),(W*2,co[0][1]*q)]
     for k,c in((0,(134,178,192)),(5,(112,160,184)),(11,(96,142,168))): d.polygon(sea(k),fill=c)
-    # the road from the College's street to the bridge, and a path from the north round to the coast
+    # the students' town and the bridge
     S=(190,160,112); E=(150,118,78); g=lambda r:(KX+r*math.cos(math.radians(232)),KY+r*math.sin(math.radians(232)))
-    road=[(-4,24.6),(12,25.4),(28,27.6),g(KR+15)]
-    street=[(29,-4),(30,6),(34,17),(39,26),g(KR+15)]          # the students' street comes down from the College and meets it at the bridge
-    for c,w in((E,3.7),(S,3)): thick(road,c,w); thick(street,c,w)
+    import campus; campus.town(im,q,220,163); d=ImageDraw.Draw(im)          # the students' town, half of it in the College's plan
     thick([g(KR+15),g(KR-2)],(70,50,36),4.8); thick([g(KR+15),g(KR-2)],(158,120,78),3.8)
-    for x,y,a in((8,19.5,.05),(17,20.5,.1),(9,31,.05),(19,32.5,.15),(23.6,3,1.45),(35.6,4,1.4),(26,12,1.35),(38.4,12.4,1.2),(43.4,21,1.1)):
-        c,s=math.cos(a),math.sin(a); d.polygon([((x+u*c-v*s)*q,(y+u*s+v*c)*q) for u,v in((-3,-2.3),(3,-2.3),(3,2.3),(-3,2.3))],fill=random.choice([(150,84,58),(72,96,140),(150,110,66)]),outline=(58,38,32),width=2)
     def tree(x,y,r):
         e=math.hypot(x-KX,y-KY)
-        if e<KR+16 and (y<160 or x>200) or x>258 and y>74 or e<KR+4 or y>150 and x>100 or x<48 and 12<y<40 or 18<x<50 and y<30: return
+        if e<KR+16 and (y<160 or x>200) or x>258 and y>74 or e<KR+4 or y>150 and x>100 or any(math.hypot(x+220-h[0],y+163-h[1])<r+4.6 for h in campus.HOUSES) or any(math.hypot(x+220-a,y+163-b)<r+2.6 for w,_ in campus.TOWNWAYS for a,b in w[::6]) or x<62 and y<56: return
         d.ellipse([(x-r)*q,(y-r)*q,(x+r)*q,(y+r)*q],fill=random.choice([(74,104,58),(86,116,62),(66,96,56)]),outline=(42,62,38),width=1)
     for x,y,s,m in((262,22,12,70),(276,60,8,40),(278,120,6,22),(14,4,8,12),(60,3,8,10),(12,262,9,46),(48,282,9,40),(6,226,3,8)):
         for i in range(m): tree(random.gauss(x,s),random.gauss(y,s),random.uniform(1.5,2.4))
