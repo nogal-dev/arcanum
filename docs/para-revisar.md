@@ -2,6 +2,16 @@
 
 Lo que ha salido desde el 25 de diciembre mientras el dueño estaba fuera, sin que nadie lo haya jugado a mano. Por versión: qué trae, qué decidí yo por mi cuenta y qué me deja dudas. Todo se puede empezar desde el panel F1.
 
+## v0.196: los cruces con su dibujo final
+
+**Qué trae:** conjurar sobre el río, la lava y las simas, con los dibujos aprobados: cómo se forma cada cruce, qué le hace un segundo elemento y cómo se deshace. Las reglas no cambian.
+
+**Lo que decidí yo:** los cruces que se deshacen tardan entre 1,5 y 2,1 s (antes 1,4), y las raíces o lianas que arden, 3,6 s, para que se vea entero. Dejan de sostenerte en el mismo instante que antes: al empezar. El fuego sobre el agua se dibuja con llamas del juego, no con las del encargo.
+
+**Para mirar jugando:** la crecida del río es lo que más cuesta de dibujar (unos 20 ms por paso en mis pruebas, cuando lo demás va a 16,5).
+
+**Sin decidir:** el Cartógrafo propone que la costra de hielo sobre la lava se rompa trozo a trozo donde pisas. Hoy aguanta 20 s y se rompe entera.
+
 ## v0.195: los escudos con Búsqueda
 
 **Qué trae:** el escudo se ve girar hasta el golpe, y lo que hace de cerca también se lo hace a quien te dispara de lejos. Cifras en `escudos.md`, las aprobadas.

@@ -1,6 +1,6 @@
 # Conjurar en el mundo: tabla completa (aprobada por el dueño el 20 de diciembre)
 
-Los cruces (río, lava y sima) están construidos desde la v0.80, con dibujo provisional hecho por código. **Los dibujos finales del río ya están** (31 de diciembre, sin montar): `Artifacts/DND/encargos/arcanum-conjuros/entrega/rio/LEEME.md`. Miden lo que se pisa y encajan con los tres ríos de hoy (8, 7 y 3 tramos). También está cómo se deshacen los que se quedan (piedra, acero, raíces, vidrio, hielo con rocas) cuando se pasa el tope de cruces, en 1,5 s del centro a las orillas: mismo LEEME y `codigo/undo.js`. La lava y la sima se están dibujando.
+Los cruces (río, lava y sima) están construidos desde la v0.80, y **con su dibujo final desde la v0.196**, también cómo se deshace cada uno. Los originales, en `Artifacts/DND/encargos/arcanum-conjuros/entrega/`.
 
 Letras como en los Troubles: **P** perfecto, **G** bien, **W** funciona, **N** no sirve pero se ve algo, **X** lo empeora.
 

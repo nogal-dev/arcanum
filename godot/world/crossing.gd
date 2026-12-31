@@ -2,11 +2,12 @@ class_name Crossing
 extends Node2D
 ## Conjuring at the world's crossings (v0.80): a river, a river of lava or a chasm answers as a whole, wherever you
 ## stand on its bank. What you conjure forms step by step from your side to the other, opens the way for everyone, and
-## stays or comes undone (step by step too). Tables in data/cross_data.gd. The drawings are stand-ins, in code, until the
-## Cartographer's strips arrive.
+## stays or comes undone (step by step too). Tables in data/cross_data.gd. How it all looks is in world/crossing_art.gd (what
+## you cross on) and crossing_fx.gd (what leaves no way across); the river low or out of its bed and the lava grown, in
+## crossing_flow.gdshader.
 ##
 ## A crossing: {as, p (its middle), n (from your bank to the other), k (how formed, 0..1), until (Save.d.played, or 0),
-## going}. Where one stands, the solids of the water, lava or gap are cut to its shape (_cut).
+## going, s (seconds since it began to form, or since a second element changed it), e (since it began to come undone)}. Where one stands, the solids of the water, lava or gap are cut to its shape (_cut).
 
 static var live: Crossing
 ## Every place to cross in the zone (most have one); live is the one nearest to you.
@@ -29,6 +30,10 @@ var _over: Node2D
 ## Drawn along its real shore: the light while you conjure, and the water or lava when it rises or falls.
 var _glow: Node2D
 var _level: Node2D
+var _mist: Node2D
+var _art: CrossingArt
+## How much of what a flood or the lava left behind still shows on its banks.
+var _stain := 0.0
 var _corner := Vector2.ZERO
 var _shown := 0.0
 var _hot := 0.0
@@ -84,8 +89,13 @@ func _start(zone: Zone) -> void:
 	_corner = Vector2(box[0], box[1])
 	_glow = _shore(tex, Vector2(box[2], box[3]), preload("res://world/shore_glow.gdshader"))
 	_glow.z_index = 3
-	_level = _shore(tex, Vector2(box[2], box[3]), preload("res://world/shore_band.gdshader"))
+	_level = _shore(tex, Vector2(box[2], box[3]), preload("res://world/crossing_flow.gdshader"))
 	_level.show_behind_parent = true
+	_level.material.set_shader_parameter("width", float(site.w))
+	_art = CrossingArt.new(self, tex, Vector2(box[2], box[3]))
+	add_child(_art)
+	_mist = _shore(tex, Vector2(box[2], box[3]), preload("res://world/crossing_mist.gdshader"))
+	_mist.z_index = 3
 	_cut()
 
 
@@ -114,17 +124,6 @@ func _length() -> float:
 	var l := 0.0
 	for i in pts.size() - 1: l += pts[i].distance_to(pts[i + 1])
 	return l
-
-
-## The layers of water or lava, each [colour, how far out from the shore].
-func _bands(layers: Array) -> void:
-	var cols := PackedColorArray()
-	var outs := PackedFloat32Array()
-	for i in 3:
-		cols.append(layers[i][0] if i < layers.size() else Color(0, 0, 0, 0))
-		outs.append(layers[i][1] if i < layers.size() else 0.0)
-	_level.material.set_shader_parameter("cols", cols)
-	_level.material.set_shader_parameter("outs", outs)
 
 
 ## The light along the shore: only while you choose, and not once you chose to conjure right here instead.
@@ -272,7 +271,7 @@ static func pace(p: Vector2) -> float:
 static func burns(zone: Zone, p: Vector2) -> bool:
 	if not here() or live.get_parent() != zone: return false
 	for c in all:
-		if c.burning.any(func(b): return b.t > .8 and p.distance_to(b.p) < CrossData.PATCH_R): return true
+		if c.burning.any(func(b): return b.t > .8 and b.t < CrossData.PATCH_SECS and p.distance_to(b.p) < CrossData.PATCH_R): return true
 		if c.grow <= 0 or c.list.any(func(x): return open_to_walk(x) and c.on(p, x)): continue
 		if p.distance_to(c.nearest(p)) < c.site.w / 2 + CrossData.GROW_WIDE * c._swell(): return true
 	return false
@@ -360,13 +359,13 @@ func _take(el: String, verb: String, a: Dictionary) -> void:
 	if not mix.is_empty():
 		if does["as"] == "":
 			mix.going = true
-			_spots(mix.p, 5, 60)
+			mix.burnt = true
 			Sound.play("hit_fire", at)
 		else:
 			mix["as"] = does["as"]
 			mix.until = 0.0
 			mix.told = false
-			mix.set_from = Run.time
+			mix.s = 0.0
 			if not known: _teach(el, does.fit, CrossData.MIX_SHARE, at)
 	else:
 		if good and not m.solved:
@@ -376,11 +375,11 @@ func _take(el: String, verb: String, a: Dictionary) -> void:
 		elif not m.solved and not m.tries.has(note): m.tries.append(note)
 		if does.has("as"):
 			var secs: float = CrossData.LOOKS[does["as"]].secs
-			list.append({"as": does["as"], "p": at, "n": a.n, "k": 0.0, "until": Save.d.played + secs if secs > 0 else 0.0, "going": false, "told": false})
+			list.append({"as": does["as"], "p": at, "n": a.n, "k": 0.0, "until": Save.d.played + secs if secs > 0 else 0.0, "going": false, "told": false, "s": 0.0})
 			# it holds only so many: the oldest comes undone
 			var standing := list.filter(func(x): return not x.going)
 			if standing.size() > site.most: standing[0].going = true
-		else: _do(does.do, at, a.n)
+		else: _do(does.do, at, a.n, el)
 	if verb == "absorb" and Save.d.played - m.drunk > CrossData.DRINK_AGAIN:
 		m.drunk = Save.d.played
 		var got := minf(Run.P.max_mana * CrossData.DRINK, Run.P.max_mana - Run.P.mana)
@@ -405,13 +404,9 @@ func _harm(note: String, known: bool, at: Vector2) -> void:
 		Karma.word(Run.zone.id, "bad", CrossData.HARM * KarmaData.WORD_PER_KARMA)
 
 
-func _spots(at: Vector2, n: int, spread: float) -> void:
-	for i in n: burning.append({"p": at + Vector2.from_angle(randf() * TAU) * randf() * spread, "t": -i * .12})
-
-
 ## What an element does without leaving a crossing.
-func _do(what: String, at: Vector2, n: Vector2) -> void:
-	fx.append({"do": what, "p": at, "n": n, "t": 0.0, "life": {"fog": 9.0, "foam": 4.0, "steam": 3.5, "zap": .9, "sparks": 1.6, "melt": 3.0, "fall": 1.8}.get(what, 1.0)})
+func _do(what: String, at: Vector2, n: Vector2, el := "") -> void:
+	fx.append({"do": what, "el": el, "p": at, "n": n, "t": 0.0, "life": {"fog": 9.0, "foam": 4.0, "steam": 3.5, "zap": 1.7, "sparks": 1.6, "melt": 3.0, "fall": 2.0, "spit": 2.6, "climb": 4.0}.get(what, .1)})
 	match what:
 		"ford":
 			flood = 0.0
@@ -425,9 +420,11 @@ func _do(what: String, at: Vector2, n: Vector2) -> void:
 				if x["as"] == "sandbar": x.going = true
 		"grow": grow = CrossData.GROW_SECS
 		"spit":
-			for i in 9: burning.append({"p": at - n * (site.w / 2 + randf_range(10, 130)) + n.orthogonal() * randf_range(-170, 170), "t": -randf() * 1.2})
+			for i in 9:
+				var to: Vector2 = at - n * (site.w / 2 + randf_range(10, 130)) + n.orthogonal() * randf_range(-170, 170)
+				burning.append({"p": to, "t": -randf_range(.7, 1.9), "from": at + at.direction_to(to) * 22, "fly": .6})
 		"climb":
-			for i in 8: burning.append({"p": at - n * (site.w / 2 + 6 + i * 20) + n.orthogonal() * 34 * sin(i * 1.4), "t": -i * .15})
+			for i in 8: burning.append({"p": at - n * (site.w / 2 + 6 + i * 20) + n.orthogonal() * 34 * sin(i * 1.4), "t": -.7 - i * .15})
 		"zap":
 			Sound.play("thunder", at)
 			var all: Array = Run.E.filter(func(e): return e.trouble == "")
@@ -459,7 +456,9 @@ func _tick(dt: float) -> void:
 				c.going = true
 				_keep()
 		var was: bool = open_to_walk(c)
-		c.k = clampf(c.k + dt / (-CrossData.UNDO if c.going else L.form), 0, 1)
+		c.s = c.get("s", 99.0) + dt
+		if c.going: c.e = c.get("e", 0.0) + dt
+		c.k = clampf(c.k + dt / (-(CrossData.BURN if c.get("burnt", false) else L.get("undo", CrossData.UNDO)) if c.going else L.form), 0, 1)
 		if was != open_to_walk(c):
 			changed = true
 			if was: _drop(c)
@@ -475,7 +474,7 @@ func _tick(dt: float) -> void:
 	for f in fx: f.t += dt
 	fx = fx.filter(func(f): return f.t < f.life)
 	for b in burning: b.t += dt
-	burning = burning.filter(func(b): return b.t < CrossData.PATCH_SECS)
+	burning = burning.filter(func(b): return b.t < CrossData.PATCH_SECS + 1.6)      # (it no longer burns, but its mark is still there)
 
 
 ## What you stood on is gone: the river carries you to the nearest bank, soaked; a chasm hurts; lava needs no help.
@@ -505,20 +504,58 @@ func _end_ford() -> void:
 		if b.position.distance_to(nearest(b.position)) < site.w / 2 and not list.any(func(x): return open_to_walk(x) and on(b.position, x)): _wash(b)
 
 
-# ---------------------------------------------------------------- drawing (stand-ins)
-
-const STONE := Color("#8b8a86")
-const INK := Color("#26221f")
+# ---------------------------------------------------------------- drawing
 
 func _process(dt: float) -> void:
 	_light(dt)
-	_level.visible = flood > 0 or ford > 0 or grow > 0
+	_flow(dt)
+	_art.refresh()
 	queue_redraw()
 	_over.queue_redraw()
 
 
+## How far the river has got out of its bed, and how far it has sunk into it.
+func swollen() -> float: return clampf(minf((CrossData.FLOOD_SECS - flood) / 2.4, flood / 2.0), 0, 1)
+func sunk() -> float: return clampf(minf((CrossData.FORD_SECS - ford) / 1.9, ford / 2.0), 0, 1)
+
+
+## The river low or out, or the lava grown; and the steam that lies along them.
+func _flow(dt: float) -> void:
+	var k := sunk() if ford > 0 else swollen() if flood > 0 else _swell() if grow > 0 else 0.0
+	_stain = maxf(k, move_toward(_stain, 0, dt / 1.5)) if flood > 0 or grow > 0 else move_toward(_stain, 0, dt / 1.5)
+	_level.visible = k > 0 or _stain > 0
+	if _level.visible:
+		var m: ShaderMaterial = _level.material
+		m.set_shader_parameter("what", 0 if ford > 0 else 2 if site.kind == "lava" else 1)
+		m.set_shader_parameter("k", k)
+		m.set_shader_parameter("burnt", _stain)
+		m.set_shader_parameter("wide", CrossData.GROW_WIDE if site.kind == "lava" else CrossData.FLOOD_WIDE)
+		m.set_shader_parameter("way", _way(Run.P.position))
+		m.set_shader_parameter("corner", _corner)
+		CrossingArt.tide(m)
+	var fog: Array = fx.filter(func(f): return f.do == "fog") if site.kind != "chasm" else []
+	_mist.visible = not fog.is_empty()
+	if fog.is_empty(): return
+	var m: ShaderMaterial = _mist.material
+	var f: Dictionary = fog[-1]
+	m.set_shader_parameter("from", f.p - _corner)
+	m.set_shader_parameter("way", _way(f.p))
+	m.set_shader_parameter("grown", 1 - pow(1 - minf(1, f.t / 2.1), 3))
+	m.set_shader_parameter("gone", clampf((f.t - f.life + 2.5) / 2.4, 0, 1))
+	if site.kind == "lava":
+		m.set_shader_parameter("thick", 1.8)
+		m.set_shader_parameter("pale", Color("#fffaf7"))
+		m.set_shader_parameter("dark", Color("#baaaa6"))
+
+
+## Which way it runs beside p.
+func _way(p: Vector2) -> Vector2:
+	var d: Vector2 = at_length(along(p))[1]
+	return -d if d.y < 0 else d
+
+
 ## The stretch of the middle line near you (the rest is off screen).
-func _stretch(d := 1150.0) -> PackedVector2Array:
+func stretch(d := 1150.0) -> PackedVector2Array:
 	var l := along(Run.P.position)
 	var out := PackedVector2Array()
 	var s := maxf(0, l - d)
@@ -528,280 +565,51 @@ func _stretch(d := 1150.0) -> PackedVector2Array:
 	return out
 
 
+## The mine's own gangway, dragged over by its chain, and not one you conjured.
+func mines(c: Dictionary) -> bool: return c["as"] == "steel" and site.id == "deepgap" and c.p.distance_to(Deep.at(DeepData.GANGWAY)) < 4
+
+
+## The two walkways that are not conjured; the rest is CrossingArt's.
 func _draw() -> void:
 	if Run.P == null: return
-	var W: float = site.w
-	if flood > 0:
-		var k := clampf(minf((CrossData.FLOOD_SECS - flood) / 2.5, flood / 4.0), 0, 1)
-		var s := _stretch()
-		_bands([[Color("#4a7480", .42 * k), CrossData.FLOOD_WIDE * k], [Color("#5f97a8", .3 * k), CrossData.FLOOD_WIDE * .6 * k]])
-		for i in range(2, s.size() - 2, 3):
-			var h := Effects.hh(s[i].x)
-			var o := (s[i + 1] - s[i - 1]).normalized()
-			var e := s[i] + o.orthogonal() * (h - .5) * (W + CrossData.FLOOD_WIDE * 1.6 * k) + o * fmod(Run.time * 26 + h * 90, 90)
-			draw_line(e, e + o * (18 + 20 * h), Color("#d6eef4", .35 * k), 2.2, true)
-	if ford > 0:
-		var k := clampf(minf((CrossData.FORD_SECS - ford) / 2.0, ford / 3.0), 0, 1)
-		var s := _stretch()
-		_bands([[Color("#453d2e", .96 * k), 0.0], [Color("#6a5f45", .95 * k), W * -.1], [Color("#5c98a8", .5 * k), W * -.36]])
-		for i in range(1, s.size() - 1, 1):
-			var o := (s[i + 1] - s[i]).normalized().orthogonal()
-			var h := Effects.hh(s[i].x * .37 + s[i].y)
-			_rock(s[i] + o * (h - .5) * W * .72, 5 + 9 * Effects.hh(h * 91), h * 9, STONE.darkened(.25), k)
-	if grow > 0:
-		var k := _swell()
-		var s := _stretch()
-		var wide := W + CrossData.GROW_WIDE * 2 * k
-		_bands([[Color("#3a1710", .9 * k), CrossData.GROW_WIDE * k + 9], [Color("#c2461a", k), CrossData.GROW_WIDE * k]])
-		# (crust and bright patches over it, drifting, so it reads as the same lava)
-		for i in range(1, s.size() - 1):
-			var o := (s[i + 1] - s[i - 1]).normalized()
-			for q in 7:
-				var h := Effects.hh(s[i].x * .7 + q * 17.3)
-				var e := s[i] + o.orthogonal() * ((q + h) / 7.0 - .5) * wide * .92 + o * (h * 24 + 5 * sin(Run.time * .8 + h * 20))
-				_rock_soft(e, 7 + 11 * h, h * 9, Color("#7a2410", .75 * k) if q % 3 else Color("#ff9a34", .8 * k))
-	for b in burning:
-		if b.t < 0: continue
-		var k := clampf(minf(b.t / .8, (CrossData.PATCH_SECS - b.t) / 2.0), 0, 1)
-		draw_circle(b.p, CrossData.PATCH_R * (.4 + .6 * k), Color("#3a1a10", .7 * k))
-		for q in 5:
-			var a: float = q * TAU / 5 + b.p.x
-			var up := 8 + 9 * absf(sin(Run.time * 7 + q * 2 + b.p.y))
-			var o: Vector2 = b.p + Vector2.from_angle(a) * CrossData.PATCH_R * .5 * k
-			draw_colored_polygon(PackedVector2Array([o + Vector2(-7, 4), o + Vector2(7, 4), o + Vector2(0, -up * k - 3)]), Color("#ff8a2a" if q % 2 else "#ffc24a", .9 * k))
-	for c in list: _draw_crossing(c)
+	if ford > 0: _bed()
+	var L := reach()
+	for c in list:
+		var k: float = c.k
+		if c["as"] == "gangway":
+			# (an old iron one of the Forge's, pushed over by hand, v0.134)
+			draw_set_transform(c.p, c.n.angle())
+			Herd.plank(self, Rect2(-L - 14, -CrossData.HALF * .72, L * 2 + 28, CrossData.HALF * 1.44), minf(1, k * 3))
+		elif mines(c):
+			draw_set_transform(c.p, c.n.angle())
+			var t := MineArt.tex("gangway")
+			var s := Vector2(L * 2 / (3.5 * MineArt.PX), MineArt.K)
+			draw_texture_rect(t, Rect2(-t.get_size() * s / 2 + Vector2(-L * 1.4 * (1 - k), 0), t.get_size() * s), false, Color(1, 1, 1, minf(1, k * 2)))
 	draw_set_transform(Vector2.ZERO)
 
 
-## In a crossing's own axes: x from your bank (-L) to the other (L), y across it (-H to H). k: how formed.
-var _drawn := {}
-
-func _draw_crossing(c: Dictionary) -> void:
-	_drawn = c
-	var L := reach()
-	var H := half(c)
-	draw_set_transform(c.p, c.n.angle())
-	var k: float = c.k
-	# about to go, it frays
-	var fray := clampf(1 - (c.until - Save.d.played) / CrossData.FRAY, 0, 1) if c.until > 0 else 0.0
-	var sd: float = c.p.x * .13 + c.p.y * .07
-	match c["as"]:
-		"stone": _stones(L, H, k, sd, STONE)
-		"steel": _steel(L, H, k)
-		"gangway": _gangway(L, H, k)
-		"roots": _braid(L, H, k, sd, Color("#6d4a2c"), 6, 10.0)
-		"vines": _vines(L, H, k)
-		"ice", "icecrust": _ice(L, H, k, sd, fray)
-		"reinforced":
-			_ice(L, H, 1.0 if not c.going else k, sd, 0)
-			_stones(L, H * .8, k if c.going else minf(1, (Run.time - c.get("set_from", -9.0)) / 1.4), sd, STONE, .55)
-		"sandbar": _patch(L, H, k * (1 - .35 * fray), sd, Color("#c9ad74"), Color("#a88c58"))
-		"glassbar", "glass":
-			_patch(L, H, k, sd, Color("#7fb8a4", .82), Color("#d8f4e6", .9))
-			_cracks(L, H, k, sd, Color("#e8fff4", .75))
-			for i in 4: draw_line(Vector2(lerpf(-L, L, (i + .3) / 4), -H * .5), Vector2(lerpf(-L, L, (i + .5) / 4), H * .1), Color(1, 1, 1, .4 * k), 3, true)
-		"obsidian":
-			_patch(L, H, k, sd, Color("#17131c"), Color("#4a3d5c"))
-			for i in 9:
-				if (i + .5) / 9 < k:
-					var o := Vector2(lerpf(-L, L, (i + .5) / 9), (Effects.hh(sd + i * 3) - .5) * H * 1.3)
-					draw_colored_polygon(PackedVector2Array([o + Vector2(-13, 3), o + Vector2(0, -8), o + Vector2(12, -2), o + Vector2(2, 6)]), Color("#3b3148"))
-					draw_line(o + Vector2(-11, 1), o + Vector2(0, -7), Color("#9a8cc0", .8), 1.5, true)
-		"cooled":
-			_patch(L, H, k, sd, Color("#2c2624"), Color("#4a403b"))
-			_cracks(L, H, k, sd, Color("#c8501c", .25 + .15 * sin(Run.time * 1.7)))
-			_cracks(L, H, k, sd + 7, Color("#15110f", .8))
-		"slabs", "settled":
-			for i in 5:
-				var a := (i + .5) / 5
-				var f := clampf(k * 6 - i, 0, 1)
-				# they go under one by one, from your side
-				if c["as"] == "slabs": f *= 1 - clampf(fray * 5.5 - i, 0, 1) * .8
-				for q in 2:
-					var o := Vector2(lerpf(-L, L, a), (q - .5) * H * .95) + Vector2(0, 2 * sin(Run.time * 1.3 + i + q * 2) if c["as"] == "slabs" else 0.0)
-					_slab(o, L / 5 * .92, H * .44, f, sd + i * 5 + q, c["as"] == "settled")
-		"scar":
-			_patch(L, H * 1.05, k, sd, Color("#6b4a2e"), Color("#7d5a3a"))
-			var line := PackedVector2Array()
-			for i in 13: line.append(Vector2((Effects.hh(sd + i) - .5) * 16, lerpf(-H, H, i / 12.0)))
-			draw_polyline(line, Color("#2e1d12", .9 * k), 7 - 3 * k, true)
-			for i in 10: _rock(Vector2((Effects.hh(sd + i * 2) - .5) * 44, (Effects.hh(sd + i * 5) - .5) * H * 1.8), 3 + 4 * Effects.hh(sd + i), i, Color("#8a6a4a"), k)
-		"updraft":
-			draw_rect(Rect2(-L * .8, -H, L * 1.6, H * 2), Color("#cfeee2", .16 * k * (1 - .6 * fray)))
-			for i in 26:
-				var h := Effects.hh(sd + i * 3)
-				var u := fmod(Run.time * (.5 + h * .5) + h * 7, 1.0)
-				var o := Vector2(lerpf(-L, L, Effects.hh(sd + i)), (h - .5) * H * 1.8)
-				draw_arc(o, 8 + 22 * u, u * 5 + h * 6, u * 5 + h * 6 + 2.2, 12, Color("#e8fff4", .95 * k * (1 - u) * (1 - .6 * fray)), 3, true)
+## What the river leaves on its bed: pools, weeds laid down by the water that went, stones and a fish.
+func _bed() -> void:
+	var k := clampf((sunk() - .45) / .4, 0, 1)
+	if k <= 0: return
+	var t := CrossingArt.pic("river")
+	var L := stretch(900)
+	for i in range(1, L.size() - 1, 2):
+		var n := L[i].x * .37 + L[i].y
+		var o := (L[i + 1] - L[i - 1]).normalized()
+		var side := 1 if CrossingArt.rnd(n) < .5 else -1
+		var p: Vector2 = L[i] + o.orthogonal() * side * site.w * (.27 + .13 * CrossingArt.rnd(n * 3))
+		draw_set_transform(p, o.angle() - PI / 2, Vector2.ONE * .375 * (.8 + .5 * CrossingArt.rnd(n * 7)))
+		match int(CrossingArt.rnd(n * 5) * 5):
+			0: draw_texture_rect_region(t, Rect2(-54, -60, 107, 120), Rect2(107 * (i % 5), 0, 107, 120), Color(1, 1, 1, k))
+			1, 2: draw_texture_rect_region(t, Rect2(-34, -72, 68, 145), Rect2(535 + 68 * (i % 4), 0, 68, 145), Color(1, 1, 1, k))
+	draw_set_transform(Vector2.ZERO)
 
 
-func _rock_soft(p: Vector2, r: float, a: float, c: Color) -> void:
-	var q := PackedVector2Array()
-	for i in 7: q.append(p + Vector2.from_angle(a + TAU * i / 7) * r * (.75 + .35 * Effects.hh(a * 3 + i)))
-	draw_colored_polygon(q, c)
-
-
-func _rock(p: Vector2, r: float, a: float, c: Color, k: float) -> void:
-	if k * r < 1: return
-	var q := PackedVector2Array()
-	for i in 7: q.append(p + Vector2.from_angle(a + TAU * i / 7) * r * k * (.8 + .3 * Effects.hh(a * 3 + i)))
-	draw_colored_polygon(q, c)
-	q.append(q[0])
-	draw_polyline(q, INK, 1.6, true)
-
-
-func _stones(L: float, H: float, k: float, sd: float, col: Color, size := 1.0) -> void:
-	var cols := int(L * 2 / 27)
-	draw_rect(Rect2(-L, -H * .85, L * 2 * k, H * 1.7), Color(0, 0, 0, .28 * size))
-	for i in cols:
-		for j in 4:
-			var h := Effects.hh(sd + i * 7 + j * 13)
-			# each comes up a little before the next, with a small overshoot
-			var f := clampf(k * (cols + 3) - i - h * 2, 0, 1)
-			f = f * (1 + .25 * sin(f * PI))
-			_rock(Vector2(-L + (i + .5) * L * 2 / cols + (h - .5) * 8, (j - 1.5) * H * .5 + (Effects.hh(h * 77) - .5) * 9), (16 + 4 * h) * size, h * 9, col.lerp(Color("#6f6a62"), Effects.hh(h * 31)).lightened(.08 * h), f)
-
-
-## An old iron walkway of the Forge's, pushed over by hand (v0.134).
-func _gangway(L: float, H: float, k: float) -> void: Herd.plank(self, Rect2(-L - 14, -H * .72, L * 2 + 28, H * 1.44), minf(1, k * 3))
-
-
-func _steel(L: float, H: float, k: float) -> void:
-	# (the mine's own gangway, dragged over by its chain)
-	if site.id == "deepgap" and _drawn.p.distance_to(Deep.at(DeepData.GANGWAY)) < 4:
-		var t := MineArt.tex("gangway")
-		var s := Vector2(L * 2 / (3.5 * MineArt.PX), MineArt.K)
-		draw_texture_rect(t, Rect2(-t.get_size() * s / 2 + Vector2(-L * 1.4 * (1 - k), 0), t.get_size() * s), false, Color(1, 1, 1, minf(1, k * 2)))
-		return
-	var n := maxi(3, int(L * 2 / 30))
-	for i in n:
-		var f := clampf(k * (n + 1) - i, 0, 1)
-		if f <= 0: continue
-		var x0 := -L + i * L * 2 / n
-		var w := L * 2 / n - 2
-		draw_rect(Rect2(x0, -H * .9 * f, w, H * 1.8 * f), Color("#5d666f") if i % 2 else Color("#68727c"))
-		draw_rect(Rect2(x0, -H * .9 * f, w, H * 1.8 * f), Color("#23272c"), false, 1.6)
-		for s in [-1.0, 1.0]:
-			draw_rect(Rect2(x0 - 1, s * H * .88 * f - 4, w + 2, 8), Color("#3a4148"))
-			draw_circle(Vector2(x0 + w / 2, s * H * .88 * f), 2, Color("#b8c2cc"))
-		if f < 1: draw_line(Vector2(x0 + w / 2, -H), Vector2(x0 + w / 2, H), Color("#dff0ff", 1 - f), 4, true)
-
-
-## Strands from both banks that meet and braid in the middle.
-func _braid(L: float, H: float, k: float, sd: float, col: Color, n: int, w: float) -> void:
-	for pass_n in 2:
-		for i in n:
-			for s in [-1.0, 1.0]:
-				var q := PackedVector2Array()
-				var far := L * (1 - 1.06 * k)
-				var x := L + 12
-				while x > far:
-					var u := x / L
-					q.append(Vector2(s * x, (i - (n - 1) / 2.0) / n * H * 1.75 + sin(u * 5 * s + i * 2.1 + sd) * 11 * (1.1 - absf(u) * .5)))
-					x -= 9
-				if q.size() < 2: continue
-				draw_polyline(q, INK if pass_n == 0 else col.lerp(Color("#8a6238"), Effects.hh(i + sd)), w + (4 if pass_n == 0 else 0), true)
-				if pass_n == 1 and k >= 1 and i % 2 == 0:
-					for z in 2: draw_circle(q[(4 + z * 5 + i) % q.size()] + Vector2(0, 6), 4, Color("#5f8a3a"))
-
-
-func _vines(L: float, H: float, k: float) -> void:
-	var n := int(L * 2 / 13)
-	for i in n:
-		if absf((i + .5) / n - .5) * 2 < 1 - k: continue
-		var x := -L + (i + .5) * L * 2 / n
-		draw_line(Vector2(x, -H * .72), Vector2(x + 3 * sin(i * 2.0), H * .72), INK, 9)
-		draw_line(Vector2(x, -H * .72), Vector2(x + 3 * sin(i * 2.0), H * .72), Color("#5a6b34") if i % 2 else Color("#6d7d3e"), 6)
-	for s in [-1.0, 1.0]:
-		for side in [-1.0, 1.0]:
-			var q := PackedVector2Array()
-			for i in 13: q.append(Vector2(s * lerpf(L + 10, L * (1 - k), i / 12.0), side * H * .74 + 4 * sin(i * 1.1 + side)))
-			draw_polyline(q, INK, 10, true)
-			draw_polyline(q, Color("#4d7a34"), 6.5, true)
-
-
-func _ice(L: float, H: float, k: float, sd: float, fray: float) -> void:
-	var n := maxi(4, int(L * 2 / 32))
-	for i in n:
-		var f := clampf(k * (n + 1) - i, 0, 1)
-		if f <= 0: continue
-		var gap := 6 * fray
-		var x0 := -L + i * L * 2 / n + gap
-		var x1 := -L + (i + 1) * L * 2 / n - gap
-		var a := H * (.82 + .2 * Effects.hh(sd + i)) * f * (1 - .3 * fray)
-		var b := H * (.82 + .2 * Effects.hh(sd + i + 1)) * f * (1 - .3 * fray)
-		var q := PackedVector2Array([Vector2(x0, -a), Vector2(x1, -b), Vector2(x1, b), Vector2(x0, a)])
-		draw_colored_polygon(q, Color("#bfe6f5", .92 - .25 * fray))
-		draw_line(q[0], q[1], Color("#f4fdff"), 3, true)
-		draw_line(q[3], q[2], Color("#7fb6cf"), 3, true)
-		draw_line(Vector2(x0 + 6, -a * .5), Vector2(x1 - 4, -b * .1), Color(1, 1, 1, .55), 2, true)
-	_cracks(L, H * .8, k, sd, Color("#5f9ab8", .35 + .6 * fray))
-
-
-func _cracks(L: float, H: float, k: float, sd: float, col: Color) -> void:
-	for i in 5:
-		var x := lerpf(-L, L, (i + .5) / 5)
-		if (i + .5) / 5 > k: break
-		var q := PackedVector2Array()
-		for j in 6: q.append(Vector2(x + (Effects.hh(sd + i * 9 + j) - .5) * 30, lerpf(-H, H, j / 5.0) * .85))
-		draw_polyline(q, col, 2, true)
-
-
-## One rough-edged piece of ground that grows from your bank to the other.
-func _patch(L: float, H: float, k: float, sd: float, col: Color, edge: Color) -> void:
-	if k <= .03: return
-	var up := PackedVector2Array()
-	var down := PackedVector2Array()
-	var end := lerpf(-L, L, k)
-	for i in 15:
-		var x := lerpf(-L, end, i / 14.0)
-		up.append(Vector2(x, -H * (.86 + .16 * Effects.hh(sd + i))))
-		down.append(Vector2(x, H * (.86 + .16 * Effects.hh(sd + 40 + i))))
-	down.reverse()
-	var q := up + down
-	draw_colored_polygon(q, col)
-	draw_polyline(up, edge, 3, true)
-	draw_polyline(down, edge.darkened(.2), 3, true)
-
-
-func _slab(o: Vector2, a: float, b: float, f: float, sd: float, cold: bool) -> void:
-	if f <= .02: return
-	var q := PackedVector2Array()
-	for i in 8: q.append(o + Vector2(cos(TAU * i / 8) * a, sin(TAU * i / 8) * b) * f * (.9 + .22 * Effects.hh(sd + i)))
-	draw_colored_polygon(q, Color("#5b524d").lerp(Color("#c4481a"), (1 - f) * .6))
-	q.append(q[0])
-	draw_polyline(q, Color("#1c1513") if not cold else Color("#a9dcef"), 2.4, true)
-	draw_line(o + Vector2(-a * .5, -b * .2) * f, o + Vector2(a * .4, -b * .35) * f, Color(1, 1, 1, .18 if not cold else .5), 2, true)
-
-
-## Over the people: mist, foam, sparks, and the glow of a place that can answer while the book is raised.
+## Over the people: what flies, and the glow of a place that can answer while the book is raised.
 func _draw_over() -> void:
 	if Run.P == null: return
-	for f in fx:
-		var u: float = f.t / f.life
-		var a := clampf(minf(u * 5, (1 - u) * 3), 0, 1)
-		var t: Vector2 = f.n.orthogonal()
-		match f.do:
-			"fog", "steam":
-				for i in 16:
-					var h := Effects.hh(i * 3.7)
-					_over.draw_circle(f.p + t * (h - .5) * 420 + f.n * (Effects.hh(i * 9.1) - .5) * site.w + Vector2(14 * sin(Run.time * .6 + i), -(50 * u if f.do == "steam" else 0.0)), 34 + 26 * h, Color(1, 1, 1, .1 * a))
-			"foam":
-				for i in 9:
-					var o: Vector2 = f.p + t * ((i - 4) * 34 + 20 * u) + f.n * sin(i * 2.4) * site.w * .3
-					_over.draw_arc(o, 12 + 16 * u, i, i + 2.6, 12, Color(1, 1, 1, .7 * a), 2.5, true)
-			"zap", "sparks":
-				if int(f.t * 24) % 3 == 2: continue
-				for i in 5:
-					var q := PackedVector2Array()
-					for j in 7: q.append(f.p + t * ((i - 2) * 62 + (j - 3) * 13) + f.n * (randf() - .5) * site.w * .7)
-					_over.draw_polyline(q, Color("#fff6a8", a), 2.4, true)
-			"melt":
-				for i in 4: _over.draw_rect(Rect2(f.p + t * (i - 1.5) * 30 - Vector2(11, 11) * (1 - u), Vector2(22, 22) * (1 - u)), Color("#8b95a3").lerp(Color("#ff8a2a"), minf(1, u * 2)))
-			"fall":
-				for i in 14:
-					var h := Effects.hh(i * 5.3)
-					_over.draw_circle(f.p + t * (h - .5) * 60 + f.n * (Effects.hh(i * 2.9) - .5) * 26, 5 * (1 - u), Color("#e8dcc0", .8 * (1 - u)))
+	CrossingFX.over(_over, self)
 	if not Conjure.is_open() or Run.quiet or Conjure.offering(): return
 	# (the light along the shore is _light's)
 	if Run.conj.place == "here" and Run.conj.places.has("crossing"): return

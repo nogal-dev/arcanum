@@ -87,7 +87,7 @@ Core principles (from the owner):
 - Maybe: creatures from the Cartographer's races, a camera distance option, shield fusions, dungeon maps from the Cartographer.
 - The owner's other Claude session in the Cartographer may make better aftermath art; when it arrives, it replaces the code-drawn aftermaths in `drawTroubles`/`aftermath` in `render.ts`.
 
-## The game today (Godot, v0.195)
+## The game today (Godot, v0.196)
 
 **Check here before proposing anything** (owner, 22 December: I kept proposing things the game already has, or saying it lacks things it has). Never say "the game has no X" or propose X from memory: read this section, then `grep` `godot/` and `README.md`, then `docs/design-notes.md` for what is already decided or rejected. **Update this section with every version**, together with README. It is a list of what exists; details are in README ("The Godot version" on) and the numbers in `godot/data/`.
 
@@ -118,7 +118,7 @@ Core principles (from the owner):
 
 **Conjuring** (F: a ring round the mage, by steps: where, element, what, and, for what stays put, the exact spot up to 5 squares away; absorbing is one of the choices)
 - Troubles: all six answer all ten elements. Blessings from absorbing.
-- Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasms (Galecrag, Stoneheart Deep) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore.
+- Crossings: the river (Saltmarsh), the lava (Cinder Road) and the chasms (Galecrag, Stoneheart Deep) answer all ten; bridges that stay or fade, a second conjuring on top, absorbing for mana; glow along the real shore. **In final art since v0.196** (the Cartographer's; `world/crossing_art.gd` what can be walked on, `crossing_fx.gd` what can't, `crossing_flow.gdshader` the river and the lava out of their beds): each one forms and comes undone in its own way, and what a second element does to it runs from your bank to the other. The rules are as they were. `node tools/godot/test.mjs crossing_look <site>-<element>[-<second>][-off or -end]` films one.
 - Right here: campfire (with ring, spring, breeze and leaving gifts), will-o'-wisp, spark lantern, stalk, torch, glowing mushrooms, a rock (v0.87: a weight that stays, one at a time). The other elements do nothing right here yet (table approved by the owner, not built: `docs/conjurar-aqui-mismo.md`).
 - Secrets behind elements: the Forge's broken channel (conjure steel), the Spire's lightning rod (strike it with lightning), Stoneheart Deep's hanging tank (fill it with sand) and the Drowned Archive's mirror (mist it with steam; it shows four signs, and dots under them that say the order of four books to pull).
 - **Not built:** brambles, rockslides closing hidden places, hidden chests, the lake, absorbing from pools and braziers, known compounds in one cast, books that teach them, conjurings earned by mastery.
@@ -357,6 +357,8 @@ Big zones outside: `python tools/carto/quarry.py <cartografo.html> [col-row ...]
 
 `python tools/carto/ash.py <cartografo.html> [col-row ...]` does the same for the Cinder Road (40 tiles, two minutes; `data` writes its data, the lava's picture with the way it flows, its shore for conjuring, and the bed the quest's lava comes down, with its three hollows (`flow()`); `bits` the bridge). **A zone's tiles must divide it exactly:** the game gives them all one size, so a narrower one at the edge comes out stretched.
 
+The crossings' pieces: `python tools/carto/crossings.py <delivery folder> [pictures | pieces | ground]` (six minutes for the pictures) cuts what the Cartographer left into `godot/assets/crossings/`, with `pieces.json`.
+
 The travellers' fields are `Field` in `tools/carto/travel.py`, one per zone, set in each zone's own script: it takes away only what the scatter had put on it, so the rest of the map doesn't move. Draw one zone after another: the four at once run out of memory.
 
 The loose pieces of the zones' quests (v0.131): `node tools/carto/pieces.cjs <cartografo.html> [name ...]` (v1067+) writes the quarry's sills, graves, Signe's things, rope ladder, canary, heartbeat, ring stones and sheep, and the marsh's punts (`Tide.punt` draws one), Lowen's boat, charred reeds and what is in Halla's house, and since v0.152 the causeway's loose boards, the offerings, the boatman's belt and the hermit crab in parts. The Cinder Road's pieces are there too (v1092+; `godot/assets/ash/`, and the Galecrag's in `godot/assets/crag/`, sizes in each `pieces.json`; walls and roots are drawn along their own lines), and `ash.py tents` the tents put up again. The ring and Halla's fence of ice are in the maps' tiles (`quarry.py`, `marsh.py`).
@@ -399,4 +401,4 @@ Dungeons are composed by our own tools from Cartographer pieces (`spire.cjs`, `f
 - v0.46–v0.47: element roles and signatures for the orb and the lance.
 - v0.47.1–v0.47.2: version from `package.json`, the self-contained `dist/arcanum.html`, descriptions that match the code.
 - v0.48: control resistance on elites and bosses, per kind; combos only where statuses meet; every form travels from the gem (speed matters everywhere); area makes every orb bigger; "+X% damage to {status} enemies" counts only that element's status.
-- Godot, v0.49 to v0.195: one row per version in `docs/design.md`, newest on top.
+- Godot, v0.49 to v0.196: one row per version in `docs/design.md`, newest on top.

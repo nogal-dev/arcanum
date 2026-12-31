@@ -114,7 +114,7 @@ func _river() -> void:
 	ice.until = Save.d.played + 1
 	await t.step(30)
 	await t.shot("v080-ice-going.png")
-	await t.step(140)
+	await t.step(160)
 	t.check(c.list.is_empty() and Run.P.position.distance_to(c.nearest(Run.P.position)) > c.site.w / 2, "the ice melts under you, and the river leaves you on a bank")
 	t.check(not Run.zone.bad_step(Run.P.position, 10), "on open ground")
 
@@ -326,6 +326,7 @@ func _mix() -> void:
 	await t.step(20)
 	await t.shot("v080-roots-burn.png")
 	await _form()
+	await t.step(90)
 	t.check(c.list.is_empty(), "fire burns them away")
 
 

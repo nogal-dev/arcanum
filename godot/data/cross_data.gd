@@ -82,10 +82,10 @@ const DOES := {
 ## undone, half their width, and the line when they are about to go.
 const LOOKS := {
 	"stone": {"secs": 0, "form": 2.2}, "steel": {"secs": 0, "form": 1.8}, "roots": {"secs": 0, "form": 2.2},
-	"ice": {"secs": 180, "form": 1.6, "gone": "The ice is giving way!"},
-	"sandbar": {"secs": 75, "form": 1.8, "slow": .55, "gone": "The current is taking the sandbar!"},
+	"ice": {"secs": 180, "form": 1.6, "undo": 2.0, "gone": "The ice is giving way!"},
+	"sandbar": {"secs": 75, "form": 1.8, "undo": 2.1, "slow": .55, "gone": "The current is taking the sandbar!"},
 	"obsidian": {"secs": 0, "form": 2.0}, "cooled": {"secs": 0, "form": 2.4, "half": 110.0},
-	"slabs": {"secs": 90, "form": 1.8, "gone": "The slabs are going under!"},
+	"slabs": {"secs": 90, "form": 1.8, "undo": 2.0, "gone": "The slabs are going under!"},
 	"gangway": {"secs": 0, "form": .3},
 	"glass": {"secs": 0, "form": 2.0}, "icecrust": {"secs": 20, "form": 1.2, "gone": "The crust is breaking!"},
 	"scar": {"secs": 0, "form": 2.2}, "vines": {"secs": 0, "form": 1.8},
@@ -96,7 +96,9 @@ const LOOKS := {
 const HALF := 48.0
 ## Seconds before the end when it starts to give way (the line shows, the look frays).
 const FRAY := 6.0
-const UNDO := 1.4
+const UNDO := 1.5
+## How long a bridge of roots or vines burns, from when it catches.
+const BURN := 3.6
 
 ## Compound conjurings: what a second element makes of a crossing that is already there ("" burns it away).
 const MIX := {
