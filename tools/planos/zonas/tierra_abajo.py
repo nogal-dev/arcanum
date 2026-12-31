@@ -17,7 +17,7 @@ def blob(x,y,a,b,s,am=.07):
     return [(x+a*k*math.cos(t),y+b*k*math.sin(t)) for t in [i*math.tau/90 for i in range(90)] for k in [1+am*math.sin(3*t+f[0])+am*.7*math.sin(5*t+f[1])+am*.4*math.sin(11*t+f[2])]]
 # halls: x, y, half width, half height, floor
 H=dict(plaza=(95,56,27,25,(128,102,74)),enanos=(41,44,29,24,(120,92,68)),goliats=(38,99,28,21,(112,110,112)),gemas=(150,43,28,21,(124,98,84)),huertos=(94,104,22,15,(82,66,56)),fraguas=(92,147,34,14,(110,72,54)),carga=(152,137,23,18,(118,96,76)),frente=(27,147,21,16,(104,80,60)),vieja=(163,90,17,13,(116,92,56)))
-W_=[([(95,56),(68,48),(41,44)],5),([(95,56),(122,46),(150,43)],5),([(95,56),(72,82),(38,99)],5),([(95,70),(94,104)],5),([(38,99),(66,106),(94,104)],4),([(94,104),(90,126),(92,147)],5),([(92,147),(124,146),(152,137)],7),([(38,99),(26,122),(27,147)],4),([(27,147),(58,152),(92,147)],4),([(150,43),(160,66),(163,90)],2.6),([(163,90),(166,112),(152,137)],2.6),([(41,44),(30,72),(38,99)],4)]
+W_=[([(95,56),(68,48),(41,44)],5),([(95,56),(122,46),(150,43)],5),([(95,56),(72,82),(38,99)],5),([(95,70),(94,104)],5),([(38,99),(66,106),(94,104)],4),([(94,104),(90,126),(92,147)],5),([(92,147),(124,146),(152,137)],7),([(38,99),(26,122),(27,147)],4),([(27,147),(58,152),(92,147)],4),([(150,43),(160,66),(163,90)],2.6),([(163,90),(166,112),(152,137)],2.6),([(41,44),(30,72),(38,99)],4),([(24,150),(14,160),(9,168)],2.6)]
 fl=L(); df=ImageDraw.Draw(fl); col=Image.new('RGB',SZ,(108,84,64)); dc=ImageDraw.Draw(col)
 for p,w in W_: q=sm(p); [df.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=255) for x,y in q]
 for i,(x,y,a,b,c) in enumerate(H.values()): q=P(blob(x,y,a,b,i+2)); df.polygon(q,fill=255); dc.polygon(P(blob(x,y,a+3,b+3,i+2)),fill=c)
@@ -29,7 +29,7 @@ glow=Image.new('RGB',SZ); dg=ImageDraw.Draw(glow)
 def lit(x,y,r,c): dg.ellipse(P([(x-r,y-r),(x+r,y+r)]),fill=c)
 d=ImageDraw.Draw(m)
 # the lava, along the south, under the forges
-lv=sm([(-4,168),(24,170),(48,167),(70,163),(96,165),(122,163),(140,166),(166,170),(194,167)])
+lv=sm([(60,168),(70,163),(96,165),(122,163),(140,166),(166,170),(194,167)])
 for w,c in((15,(70,28,20)),(12,(206,70,24)),(7,(244,132,40)),(2.6,(255,214,110))): [d.ellipse(P([(x-w/2,y-w/2),(x+w/2,y+w/2)]),fill=c) for a,b in zip(lv,lv[1:]) for x,y in(a,((a[0]+b[0])/2,(a[1]+b[1])/2))]
 dg.line(P(lv),fill=(150,60,16),width=20*S)
 # the vein: one trunk that opens into finer and finer branches
@@ -85,6 +85,7 @@ def heap(x,y,r,n):
 heap(155,135,3,26); heap(139,130,4,34); heap(166,146,4,34); heap(142,147,3.4,26)
 # the face: the vein opens like the veins of a leaf; ladders and picks
 vein([(9,140),(18,144),(30,143),(42,137)],1.6,12); vein([(12,155),(24,151),(38,156)],1.2,14); heap(31,150,2.6,18); heap(18,150,2,12)
+for i in range(3): d.line(P([(14.4+i*1.1,156.6-i*1.5),(18+i*1.1,159.6-i*1.5)]),fill=(150,112,74),width=12)
 # the old hall: golden again, all of it
 for i in range(11): a=i*.571; x,y=163+14*math.cos(a),90+10.6*math.sin(a); vein([(x,y),(163+8*math.cos(a+.2),90+6*math.sin(a+.2)),(163+3.4*math.cos(a+.1),90+2.6*math.sin(a+.1))],.9,40+i,1)
 lit(163,90,15,(110,72,10)); d.rectangle(P([(158.6,74.6),(163.4,77.4)]),fill=(70,60,58),outline=(24,18,18),width=5)
@@ -92,8 +93,8 @@ glow=glow.filter(ImageFilter.GaussianBlur(26)); m=ImageChops.screen(m,glow.point
 im=Image.new('RGB',(X0+SZ[0]+840,Y0+SZ[1]+40),(252,244,228)); im.paste(m,(X0,Y0)); d=ImageDraw.Draw(im); d.rectangle([X0,Y0,X0+SZ[0],Y0+SZ[1]],outline=(66,48,38),width=6); INK=(44,34,30)
 d.text((X0,14),'La ciudad de la tierra, por debajo',font=F(52),fill=INK)
 def N(x,y,t): X,Y=X0+x*S,Y0+y*S; d.ellipse([X-26,Y-26,X+26,Y+26],fill=(166,28,34),outline='white',width=4); d.text((X,Y-2),t,font=F(31),fill='white',anchor='mm')
-for q in((103,61,'1'),(41,31,'2'),(37,90,'3'),(150,32,'4'),(94,93.5,'5'),(92,137,'6'),(147,125,'7'),(24,136,'8'),(163,90,'9')): N(*q)
+for q in((103,61,'1'),(41,31,'2'),(37,90,'3'),(150,32,'4'),(94,93.5,'5'),(92,137,'6'),(147,125,'7'),(24,136,'8'),(163,90,'9'),(23,164,'10')): N(*q)
 X=X0+SZ[0]+70; Y=Y0+20
-for i,(a,b) in enumerate((('La plaza honda','Al pie de la Boca. Un redondel de\ncielo, y el agua que cae de arriba'),('El barrio de los enanos','Casas en la roca y en los pilares.\nDe puerta en puerta, cobre y faroles'),('El barrio de los goliats','La sala más fresca. Todo te queda\ngrande: puertas, sillas, escalones'),('Las mesas de los gnomos','Tallan las gemas. Toda la sala\nbrilla de colores'),('Los huertos de setas','Lo que se come aquí. Alumbran\nde azul y de morado'),('Las fraguas','Encima de la lava. Cada una abre\nsu canal'),('La sala de carga','Aquí se ve lo que sale de verdad:\nel ascensor no para'),('El frente','Donde se pica. La veta se abre\ncada vez en más ramas'),('La sala vieja','Cerrada con llave. La vaciaron hace\ntrescientos años, y vuelve a ser de oro'))):
-    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(30),fill='white',anchor='mm'); d.text((X+48,Y-6),a,font=F(37),fill=INK); d.multiline_text((X+48,Y+42),b,font=F(29),fill=(96,80,66),spacing=6); Y+=158
+for i,(a,b) in enumerate((('La plaza honda','Al pie de la Boca. Un redondel de\ncielo, y el agua que cae de arriba'),('El barrio de los enanos','Casas en la roca y en los pilares.\nDe puerta en puerta, cobre y faroles'),('El barrio de los goliats','La sala más fresca. Todo te queda\ngrande: puertas, sillas, escalones'),('Las mesas de los gnomos','Tallan las gemas. Toda la sala\nbrilla de colores'),('Los huertos de setas','Lo que se come aquí. Alumbran\nde azul y de morado'),('Las fraguas','Encima de la lava. Cada una abre\nsu canal'),('La sala de carga','Aquí se ve lo que sale de verdad:\nel ascensor no para'),('El frente','Donde se pica. La veta se abre\ncada vez en más ramas'),('La sala vieja','Cerrada con llave. La vaciaron hace\ntrescientos años, y vuelve a ser de oro'),('La galería tapiada','Baja hasta un trazo de la runa. Aquí\nno se pica'))):
+    d.ellipse([X-27,Y,X+27,Y+54],fill=(166,28,34),outline='white',width=3); d.text((X,Y+25),str(i+1),font=F(30),fill='white',anchor='mm'); d.text((X+48,Y-6),a,font=F(37),fill=INK); d.multiline_text((X+48,Y+42),b,font=F(29),fill=(96,80,66),spacing=6); Y+=150
 im.save(sys.argv[1],quality=90); print(im.size)

@@ -106,7 +106,7 @@ d.rectangle(P([(101,178),(109,201)]),fill=(110,98,84),outline=(58,52,50),width=5
 box(105,183,11,5,0,(122,116,112),lw=5); box(105,183,4,5.4,0,(78,54,38),lw=4)
 box(160,193,14,12,0,(112,98,82),(44,38,38),6); box(160,193,9,8,0,(28,24,26),(148,140,130),8); box(160,193,6,5,0,(206,152,58),(80,60,40),4); d.line(P([(153,187),(167,199)]),fill=(90,84,80),width=6); d.line(P([(167,187),(153,199)]),fill=(90,84,80),width=6)
 # chimneys in the mountain: too many for a mine that is ending
-sk=Image.new('RGBA',SZ); ds=ImageDraw.Draw(sk); CH=((20,92),(24,122),(26,150),(44,178),(66,190),(126,188),(178,178),(190,152),(194,124),(190,98),(176,70))
+sk=Image.new('RGBA',SZ); ds=ImageDraw.Draw(sk); CH=[(105+88*math.cos(a),118+76*math.sin(a)) for a in [math.radians(i) for i in (-48,-24,0,24,46,68,112,136,160,185,215)]]          # over the strokes of the rune below
 for x,y in CH:
     for i in range(9): r=1.6+i*.55; u,v=x+i*1.9,y-i*1.5+math.sin(i)*.8; ds.ellipse(P([(u-r,v-r),(u+r,v+r)]),fill=(206,200,194,150-i*15))
 sk=sk.filter(ImageFilter.GaussianBlur(9)); m.paste(sk,(0,0),sk); d=ImageDraw.Draw(m)

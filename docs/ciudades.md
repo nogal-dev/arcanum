@@ -500,13 +500,21 @@ Programas: `tools/planos/zonas/tierra.py` y `tierra_abajo.py`. 210 × 260 casill
 
 De arriba abajo: la plaza; los gnomos y los enanos; los huertos, la sala vieja y los goliats; la sala de carga, el frente y las fraguas. Entre salas se baja por rampas.
 
-**Por qué la veta no se acaba (propuesta de Claude, por aprobar; no había ninguna explicación escrita).** Debajo de la lava hay un corazón como el Stoneheart de la cantera, mucho más grande y dormido, y la veta es lo que sale de él: si la cortan, vuelve a crecer.
+**Por qué la veta no se acaba: una runa gigante (idea del dueño, 31 de diciembre).** Bajo la montaña, rodeando el pueblo, hay una runa enorme escrita con la propia veta. La tallaron los primeros enanos hace eones. Recoge el maná del entorno y de las **líneas ley,** que atraviesan el continente, y con él el mineral no para de crecer. Se descartó un corazón dormido como el Stoneheart: repetía lo de la cantera, que está al lado.
 
-- **Une lo que ya está en el juego.** La mina de la cantera empezó siguiendo una veta tibia hasta algo que latía, y sus vetas se encienden con cada latido. El artefacto del latido dice que late «a la vez que otra cosa, muy abajo», y sigue latiendo aunque el Stoneheart haya muerto: esa otra cosa es esta.
-- **Los canteros lo taparon con una losa y se volvió furioso. Los enanos llevan siglos viviendo encima** sin molestarlo: pican siempre detrás del latido, nunca encima.
-- **Lo saben a medias:** oyen que late y no saben qué es. Nadie ha llegado.
-- **La pista:** el mineral en bruto late. Por eso en el mercado solo venden lingotes, que al fundirse se callan, y el que late solo sube por el ascensor.
-- **Si lo matas o lo despiertan, la veta deja de crecer** y lo que dicen fuera, que se acaba, pasa a ser verdad. Es lo que está en juego si vendes el secreto.
+![La runa](zonas/tierra-runa.jpg)
+
+**Lo que añade Claude, por aprobar** (`tools/planos/tierra_runa.py`):
+
+- **Es la runa «Regreso»,** la que te enseñan en primero en el Colegio: lo que sale, vuelve. Quien la conozca la reconoce. Hecha por ellos, lo que vuelve es el mineral.
+- **Aquí se cruzan dos líneas ley,** y por eso se tallaron aquí.
+- **Por dónde se llega:** una galería tapiada baja desde el frente hasta un trozo del anillo. La lava solo cubre la parte del sur; llegó después, desde el volcán.
+- **Los trazos no se pican.** Los de ahora cumplen la norma y casi nadie recuerda por qué: los mayores dicen que da mala suerte. Lo descubres tú al reconocer la runa.
+- **La pista de arriba:** las once chimeneas están encima del anillo. Unidas en el mapa, se ve.
+- **Si se rompe un trazo, la veta deja de crecer.** Si vendes el secreto, los soldados cogen lo que más brilla, que es la propia runa, y entonces sí se acaba.
+- **Que no se confunda con el círculo de la capital** (`final.md`): aquel es un cierre hecho con agua y calles; este es una palabra escrita, y da en vez de encerrar.
+
+**Las líneas ley son nuevas para todo el mundo del juego.** Por pensar: por dónde pasan, qué más hay donde se cruzan, y si a alguien le falta el maná que se queda esta runa.
 
 **Por pensar:** qué te da la ciudad de su elemento, y sus misiones.
 

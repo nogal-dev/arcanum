@@ -1,7 +1,7 @@
 # The city of earth cut open, seen from the side: python tools/planos/zonas/tierra_perfil.py out.jpg
 import math,random,sys
 from PIL import Image,ImageDraw,ImageFont,ImageFilter,ImageChops
-W,H=2200,2180; g=random.Random(8); F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z)
+W,H=2200,2500; g=random.Random(8); F=lambda z:ImageFont.truetype('C:/Windows/Fonts/segoeuib.ttf',z)
 mix=lambda a,b,t:tuple(int(a[i]+(b[i]-a[i])*t) for i in range(3)); GY=470; LAVA=1790
 m=Image.new('RGB',(W,H)); d=ImageDraw.Draw(m)
 for y in range(H): d.line([0,y,W,y],fill=mix((150,184,206),(224,222,206),min(1,y/GY)) if y<GY else mix((96,78,64),(48,30,28),min(1,(y-GY)/1250)))
@@ -90,19 +90,26 @@ d.rectangle([1170,GY-2,1764,GY+30],fill=(100,80,64),outline=(34,24,22),width=6)
 # the houses above
 for x,c in((560,(178,104,58)),(640,(112,114,120)),(720,(160,92,54)),(800,(178,104,58)),(1240,(160,92,54)),(1320,(178,104,58)),(1400,(112,114,120))): hut(x,GY+2,60,46,c)
 d.rectangle([1100,396,1172,GY-6],fill=(142,140,142),outline=(40,34,34),width=5); d.polygon([(1088,396),(1110,362),(1162,362),(1184,396)],fill=(112,110,114),outline=(40,34,34)); door(1136,GY-6,24,44)
-# the lava, and what may beat under it
-for y0,c in((LAVA,(206,70,24)),(LAVA+16,(244,132,40)),(LAVA+58,(255,190,84))): d.polygon([(0,H)]+[(x,y0+9*math.sin(x/70)+5*math.sin(x/31)) for x in range(0,W+20,20)]+[(W,H)],fill=c)
-b=Image.new('L',(W,H)); ImageDraw.Draw(b).rectangle([0,1960,W,H],fill=255); m.paste((70,36,28),(0,0),b.filter(ImageFilter.GaussianBlur(34))); d=ImageDraw.Draw(m); dg.rectangle([0,LAVA-30,W,1930],fill=(120,50,12))
-vein([(1130,2060),(1230,1960),(1330,1830),(1400,1760)],19,21,2); vein([(1080,2060),(920,1960),(760,1840),(650,1760)],19,22,2)
-q=[(1105+(150+16*math.sin(3*t)+9*math.sin(5*t+1))*math.cos(t),2090+(74+8*math.sin(4*t))*math.sin(t)) for t in [i*math.tau/60 for i in range(60)]]; d.polygon(q,fill=(196,126,34),outline=(90,50,16))
-dg.polygon(q,fill=(200,130,30)); d.line(q+q[:1],fill=(255,226,140),width=7)
-for i in range(9): a=i*.7; vein([(1105,2090),(1105+105*math.cos(a),2090+50*math.sin(a))],5,90+i,2)
+# the lava; under it the great rune, lying flat, and the ley line that feeds it
+for y0,c in((LAVA,(206,70,24)),(LAVA+16,(244,132,40)),(LAVA+58,(255,190,84))): d.polygon([(690,H),(640,1960),(560+(y0-LAVA)*.7,1870),(520+(y0-LAVA)*.9,y0+20)]+[(x,y0+9*math.sin(x/70)+5*math.sin(x/31)) for x in range(int(560+(y0-LAVA)*.9),W+20,20)]+[(W,H)],fill=c)
+b=Image.new('L',(W,H)); ImageDraw.Draw(b).rectangle([0,1900,W,H],fill=255); m.paste((48,30,34),(0,0),b.filter(ImageFilter.GaussianBlur(24))); d=ImageDraw.Draw(m); dg.rectangle([540,LAVA-30,W,1870],fill=(120,50,12))
+for i in range(9):
+    q=[(x,2372+(i-4)*15+20*math.sin(x/210+i*.5)) for x in range(-20,W+40,20)]; c=((96,70,190),(120,110,236),(150,190,255))[i%3]; d.line(q,fill=c,width=(16,9,5)[i%3],joint='curve'); dg.line(q,fill=(38,34,96),width=40)
+RX,RY=1010,2080; E3=lambda u,v:(RX+u*820,RY+v*128)
+for x in range(300,1760,210): d.line([(x,2360),(x+(RX-x)*.1,2190)],fill=(120,110,236),width=5); dg.line([(x,2360),(x+(RX-x)*.1,2190)],fill=(50,44,120),width=26)
+def gold(q,w): dg.line(q,fill=(130,82,12),width=w+34); [d.line(q,fill=c,width=int(ww),joint='curve') for c,ww in(((122,74,20),w+9),((238,178,54),w),((255,236,160),w*.35))]
+ramp((262,1660),(236,1990),46); d=ImageDraw.Draw(m)
+for y in(1700,1722,1744): d.line([(226,y),(292,y-12)],fill=(150,112,74),width=13)
+for k,w in((1,24),(.8,9)): gold([E3(k*math.cos(i*math.tau/90),k*math.sin(i*math.tau/90)) for i in range(92)],w)
+# the sign of Regreso (its word: Casa), the same strokes as in versos_runicos.py
+for l in([(0,5),(5,0),(10,5)],[(2,3),(2,10),(8,10),(8,3)]): gold([E3((x-5)/8.4,(y-5)/8.4) for x,y in l],19)
+for x,p in((-.5,[(570,1880),(630,1760)]),(.5,[(1420,1850),(1400,1760)])): a=E3(x,-math.sqrt(1-x*x)); vein([a]+p,17,int(abs(x)*30),2)
 m=ImageChops.screen(m,glow.filter(ImageFilter.GaussianBlur(30))); d=ImageDraw.Draw(m)
 def T(x,y,t,n=36,a='lm',c=(255,250,235)): d.multiline_text((x,y),t,font=F(n),fill=c,anchor=a,stroke_width=6,stroke_fill=(36,24,20),spacing=2)
 def N(x,y,t,name,right=True):
     d.ellipse([x-30,y-30,x+30,y+30],fill=(166,28,34),outline='white',width=4); d.text((x,y-2),t,font=F(35),fill='white',anchor='mm'); T(x+42,y,name)
 d.text((40,26),'La ciudad de la tierra, cortada de lado',font=F(62),fill=(255,250,235),stroke_width=7,stroke_fill=(44,34,30))
-for x,y,t,n in((905,590,'1','La plaza honda'),(205,664,'2','Los enanos'),(1420,690,'4','Los gnomos'),(230,1012,'3','Los goliats'),(830,980,'5','Los huertos de setas'),(1400,1036,'9','La sala vieja'),(180,1400,'8','El frente'),(850,1430,'6','Las fraguas'),(1530,1335,'7','La sala de carga')): N(x,y,t,n)
+for x,y,t,n in((905,590,'1','La plaza honda'),(205,664,'2','Los enanos'),(1420,690,'4','Los gnomos'),(230,1012,'3','Los goliats'),(830,980,'5','Los huertos de setas'),(1400,1036,'9','La sala vieja'),(180,1400,'8','El frente'),(850,1430,'6','Las fraguas'),(1530,1335,'7','La sala de carga'),(330,1850,'10','Tapiada')): N(x,y,t,n)
 T(1000,350,'La Boca',34,'mm'); T(2030,1150,'El\nascensor',32,'lm'); T(1965,230,'Los de acero',32,'mm'); T(1460,520,'El paso a pie',30,'mm')
-T(1290,2095,'¿Qué hay debajo? Propuesta:\nlo que hace crecer la veta',36)
+T(1690,1965,'La runa gigante',40,'mm'); T(1100,2446,'La línea ley: el maná que cruza el continente',38,'mm')
 m.save(sys.argv[1],quality=90); print(m.size)
