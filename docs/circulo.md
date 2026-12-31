@@ -1,6 +1,6 @@
 # El castillo del Círculo de Ceniza
 
-31 de diciembre. **La forma es idea del dueño: dos zigurats enfrentados.** Lo marcado como de Claude está sin aprobar.
+31 de diciembre. **La forma es idea del dueño: dos zigurats enfrentados.** Los pisos y las lecciones, de Claude, los aprobó el dueño el mismo día. La zona de encima está en `zona-risco-horca.md`.
 
 ![Los dos zigurats](zonas/circulo-zigurats.jpg)
 
@@ -32,7 +32,7 @@
 - **El zigurat de arriba, para aprender.** Dos pisos de lecciones, al menos.
 - **Cada piso es cuadrado y grande,** así que se reparte en planta, con varias salas.
 
-## Los pisos, en planta (propuesta de Claude, sin aprobar; `tools/planos/circulo_plantas.py`)
+## Los pisos, en planta (de Claude; aprobado por el dueño, 31 de diciembre; `tools/planos/circulo_plantas.py`)
 
 De 56 casillas de lado el más grande a 24 el más pequeño, todos a la misma escala.
 
@@ -54,7 +54,7 @@ De 56 casillas de lado el más grande a 24 el más pequeño, todos a la misma es
 
 **La escalera de atrás** sube desde «los que llegan» hasta el piso 7 sin abrirse a ningún otro. En el 8 está tapiada y en el 9 pasa entre la cocina y la despensa. De noche se oyen pasos dentro de la pared, mucho antes de que sepas qué son.
 
-### Las seis lecciones (propuesta)
+### Las seis lecciones (aprobadas)
 
 Cada una es el reflejo de una del Colegio, para que sirvan los mismos seis juegos con otra intención.
 

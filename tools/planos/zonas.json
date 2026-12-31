@@ -1,4 +1,4 @@
-{"px": 5, "origen": [-400, -300], "zonas": [
+{"px": 5, "origen": [-400.0, -300.0], "zonas": [
  {"n": "Hollowmere", "caja": [0, 0, 180, 128], "rotulo": [90, 8]},
  {"n": "Cantera", "caja": [0, -280, 180, 170], "rotulo": [90, -268]},
  {"n": "Risco del Vendaval", "caja": [-270, -147, 140, 224], "rotulo": [-200, -136]},
@@ -11,5 +11,6 @@
  {"n": "Los prados bajos", "caja": [0, 128, 210, 100], "rotulo": [118, 138], "plano": true},
  {"n": "El valle del río", "caja": [-182, 128, 182, 190], "rotulo": [-90, 302], "plano": true},
  {"n": "El bosque de la horca", "caja": [0, 418, 210, 250], "rotulo": [95, 654], "plano": true},
- {"n": "Las rodadas", "caja": [180, -280, 210, 280], "rotulo": [300, -70], "plano": true}
+ {"n": "Las rodadas", "caja": [180, -280, 210, 280], "rotulo": [300, -70], "plano": true},
+ {"n": "Risco de la Horca", "caja": [0, 668, 240, 115], "rotulo": [120, 772], "plano": true}
 ]}

@@ -34,8 +34,8 @@ m=Image.new('L',im.size); ImageDraw.Draw(m).polygon([at(*q) for q in bay],fill=2
 land=Image.new('L',im.size); big=m.resize((im.width//4,im.height//4)).filter(ImageFilter.MaxFilter(9)).resize(im.size)
 A=np.asarray(im).astype(int); issea=(abs(A-np.array(sea)).sum(-1)<14)
 im.paste((112,160,184),(0,0),IC.subtract(big,Image.fromarray((issea*255).astype('uint8')))); im.paste(sea,(0,0),m)
-Z={'q':(0,-280,180,170),'c':(-270,-147,140,224),'a':(310,0,250,112),'m':(0,228,210,190),'r':(-382,77,200,144),'p':(0,-110,180,110),'u':(-130,-20,130,148),'b':(180,-10,130,138),'d':(0,128,210,100),'v':(-182,128,182,190),'h':(0,0,180,128),'g':(-182,77,52,51),'x':(0,418,210,250),'n':(180,-280,210,280)}
-NEW='pubdvhxn'
+Z={'q':(0,-280,180,170),'c':(-270,-147,140,224),'a':(310,0,250,112),'m':(0,228,210,190),'r':(-382,77,200,144),'p':(0,-110,180,110),'u':(-130,-20,130,148),'b':(180,-10,130,138),'d':(0,128,210,100),'v':(-182,128,182,190),'h':(0,0,180,128),'g':(-182,77,52,51),'x':(0,418,210,250),'n':(180,-280,210,280),'k':(0,668,240,115)}
+NEW='pubdvhxnk'
 e=ImageDraw.Draw(im); ice=im.getpixel(tuple(int(v) for v in at(-330,300))); print('ice',ice)
 e.polygon([at(*q) for q in ((-310,215),(-180,215),(-180,300),(5,300),(-3,352),(-45,350),(-120,385),(-250,385),(-262,330),(-310,250))],fill=ice); e.rectangle([*at(-184,75),*at(-128,130)],fill=(96,92,90))
 sh=Image.new('L',im.size); ds=ImageDraw.Draw(sh)
@@ -51,7 +51,7 @@ Z['s']=(64,-550,270,270); NEW+='s'; q=Image.open(sc+'/cam0.png').convert('RGB');
 mm=Image.new('L',q.size,255); ImageDraw.Draw(mm).ellipse([X-R-a[0],Y-R-a[1],X+R-a[0],Y+R-a[1]],fill=0); im.paste(q,(round(a[0]),round(a[1])),mm)
 d=ImageDraw.Draw(im)
 d.line([at(180,-280),at(390,-280),at(390,0),at(310,0)],fill=PLAN,width=4); d.line([at(180,-280),at(180,-10)],fill=PLAN,width=4)
-for k in 'bpudvhxs': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
+for k in 'bpudvhxks': b=Z[k]; d.rectangle([*at(b[0],b[1]),*at(b[0]+b[2],b[1]+b[3])],outline=PLAN,width=4)
 r=Image.open(M+'rise.webp').convert('RGB'); print('rise',r.size)
 # the old rise is not laid: its hill is part of El Alto's plan (tools/planos/zonas/colina.py)
 # --- the capital as a square with its corners, and what touches it: 2.4 px a square, all of it edge to edge
@@ -87,8 +87,8 @@ d=ImageDraw.Draw(im)
 def T(x,y,t,n=30,col=(255,250,235),st=(40,28,20)): d.multiline_text((x*K,y*K),t,font=F(n),fill=col,anchor='mm',align='center',spacing=4,stroke_width=int(4*K),stroke_fill=st)
 def U(x,y,t,n=30,col=(255,250,235)): a=at(x,y); T(a[0]/K,a[1]/K,t,n,col)
 for a in ((90,-265,'Cantera'),(105,400,'Marisma'),(435,14,'Camino de ceniza'),(-200,-132,'Risco del Vendaval'),(-280,92,'Rimewater'),(90,14,'Hollowmere')): U(*a)
-for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
-a_=at(80,722); paste(Image.open(M+'gallows.webp').convert('RGB'),a_[0]/K,a_[1]/K,60,50); d=ImageDraw.Draw(im); U(80,686,'Risco de la Horca',26); T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
+for a in ((90,-60,'Las peñas'),(-65,105,'Las cuestas'),(245,108,'El último bosque'),(105,216,'Los prados bajos'),(-105,302,'El valle del río'),(275,-85,'Las rodadas'),(100,652,'El bosque de la horca'),(120,765,'Risco de la Horca'),(190,-330,'El camino de la piedra')): U(*a,26,(255,222,120))
+T(cx-340,cy+130,'El Alto',26,(255,222,120)); T(cx-424,cy-209,'El Colegio',26,(255,222,120)); T(cx+265,cy+195,'La capital',36)
 for t,r,n in((180,84,'Puerta\ny mercado'),(240,92,'Los\npueblos'),(300,92,'Barrio\nviejo'),(2,72,'Muelles'),(60,88,'Barrio\nnoble'),(120,86,'Talleres'),(0,0,'La Corona')): T(cx+r*SQ/K*np.cos(np.radians(t)),cy+r*SQ/K*np.sin(np.radians(t)),n,17,(255,250,235))
 for a in ((1195,634,'Agua'),(1435,1138,'Arena'),(1204,1174,'Fuego'),(1240,378,'Planta'),(425,294,'Rayo'),(130,755,'Hielo'),(957,914,'Tierra')): T(a[0]*G,a[1]*G,a[2],32,(255,214,120))
 for a in ((165,240,'Rayo, la sierra'),(985,205,'La costa del norte'),(1560,300,'Planta,\nel bosque viejo'),(330,600,'Los llanos\ndel oeste'),(1165,840,'Acero'),(1460,755,'La costa\nde los pozos'),(1500,1330,'Arena,\nel desierto hondo'),(1110,1250,'Vapor'),(225,1650,'La Estrella Hueca')): T(a[0]*G,a[1]*G,a[2],28,(70,58,40),(246,238,216))
