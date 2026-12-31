@@ -89,7 +89,7 @@ Aventureros, en este primer barrio, y artificieros, que son la Rueda de los tall
 1. Puerta y mercado, con la misión de las farolas (diseño en `capital-farolas.md`).
 2. Talleres: **el barrio está hecho (v0.99)**, para recorrerlo. Hechos también los cinco encargos (v0.100 a v0.108) y la misión (v0.111, `capital-silencio.md`). Falta la primera parte de la cloaca (`capital-cloaca.md`).
    - **Antes, dejar bien estos dos barrios** (dueño, 24 de diciembre): `capital-acabado.md`. El terreno y las casas giradas están (v0.112), las casas también (v0.113) y sus plantas de arriba (v0.114).
-3. Barrio de los pueblos (plano propuesto: `capital-pueblos.md`).
+3. Barrio de los pueblos (plano aprobado: `capital-pueblos.md`). **Al construirlo se cambia también la losa de toda la ciudad** (abajo, «El suelo»).
 4. Barrio viejo, con la base escondida.
 5. Muelles.
 6. Jardines y academia.
@@ -114,6 +114,10 @@ Las escaleras del Cartógrafo solo giran de cuarto en cuarto, y junto a un canal
 - **Porche de madera:** algunas casas no tendrán la puerta a ras de la calle, sino sobre una tarima con techo y uno o dos peldaños. En los muelles, el barrio viejo, los pueblos y las aldeas; en los barrios ricos, peldaños y rellano de piedra.
 - **Casas que enganchan entre sí:** juntas de tejado, alturas distintas, casa de esquina, pasos por debajo y plantas que vuelan sobre la calle.
 - Están en el punto 5 del mismo pedido, añadido el 23 de diciembre. El porche ocupa calle: se deja sitio al redibujar.
+
+## El suelo: una piedra más clara (dueño, 31 de diciembre; sin hacer)
+
+Los dos barrios construidos salen muy grises y oscuros. **Toda la capital pasa a una losa más clara y cálida,** del color de los bocetos: calles `#C2B7A2`, avenidas `#CEC2A6`, plazas `#D6CCB4`. Se busca o se pide la losa cuando se vaya a construir el barrio de los pueblos, y entonces se repintan también la puerta y los talleres. Hoy el suelo sale del adoquín (`cobble`) y de la losa `a` de `tools/carto/city.py`. Los muros de las terrazas tienen que seguir distinguiéndose del suelo.
 
 ## Dársenas redondas (dueño, 23 de diciembre)
 

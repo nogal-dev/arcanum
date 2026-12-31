@@ -1,6 +1,6 @@
 # El barrio de los pueblos
 
-31 de diciembre. **Propuesta de Claude, por aprobar. Nada está construido.** El dueño pidió su boceto antes que el castillo del Círculo: es el barrio al que llega el puente del Colegio, duermen en él algunos alumnos, y quería una posada grande cerca de la puerta para los magos, además de las cosas típicas. Lo decidido antes sobre su sitio, sus canales y su dársena está en `capital.md`.
+31 de diciembre. **Aprobado por el dueño, con la posada y su undécima puerta. Nada está construido.** El dueño pidió su boceto antes que el castillo del Círculo: es el barrio al que llega el puente del Colegio, duermen en él algunos alumnos, y quería una posada grande cerca de la puerta para los magos, además de las cosas típicas. Lo decidido antes sobre su sitio, sus canales y su dársena está en `capital.md`.
 
 ![El plano](capital/peoples.jpg)
 
@@ -36,7 +36,7 @@ Gente de las diez ciudades, cada una con su manera de construir, en una ladera d
 
 Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio con galerías. Cada pueblo tiene allí un cuarto con su puerta. Media casa son alumnos que pagan por meses; la otra media, viajeros. La del mercado es otra cosa: de paso, para una noche.
 
-**El gancho:** se llama de las Diez Puertas y hay once. La de los alados está en el tejado, donde nadie sube, y no la ha usado nadie. En los papeles de la casa pone que la pagó una elfa hace casi trescientos años. **Propuesta: fue Solenne,** que se hace pasar por elfa (`torres.md`), al poco de llegar al Colegio, por si algún día bajaba uno de los suyos y no tenía dónde dormir. Es una pista más de quién es, y cuando ella vuelva a la isla, la puerta se abre: baja alguien.
+**El gancho:** se llama de las Diez Puertas y hay once. La de los alados está en el tejado, donde nadie sube, y no la ha usado nadie. En los papeles de la casa pone que la pagó una elfa hace casi trescientos años. **Fue Solenne,** que se hace pasar por elfa (`torres.md`), al poco de llegar al Colegio, por si algún día bajaba uno de los suyos y no tenía dónde dormir. Es una pista más de quién es, y cuando ella vuelva a la isla, la puerta se abre: baja alguien.
 
 ![En la ciudad](zonas/capital-pueblos.jpg)
 
@@ -49,4 +49,3 @@ Lo dibuja `tools/planos/posada_puertas.py`. Cuatro alas alrededor de un patio co
 ## Por decidir
 
 - Quién lleva la posada, y qué misiones salen del barrio.
-- Si la undécima puerta es de Solenne.
